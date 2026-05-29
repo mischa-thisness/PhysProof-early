@@ -81,132 +81,130 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>The Spectral Bridge: Berry–Keating, Hilbert–Pólya, and the Riemann Hypothesis</h2>
+<h2>The Spectral Bridge: A Formal Statement of the Berry–Keating Conjecture and the Riemann Hypothesis</h2>
 
-<p>The Riemann Hypothesis asks why the nontrivial zeros of the zeta function all line up on a single vertical line in the complex plane, and one of the most tantalizing answers in modern mathematics is that they are secretly the energy levels of a quantum system waiting to be discovered. This file formalizes the Hilbert–Pólya program through the lens of Berry and Keating's 1999 proposal that a suitable self-adjoint quantization of the classical Hamiltonian $H = xp$ has spectrum coinciding with the imaginary parts of the nontrivial zeta zeros — an idea sharpened by Connes' noncommutative-geometry trace formula, which reinterprets the zeros as an <em>absorption</em> spectrum rather than an emission spectrum.</p>
+<p>The Riemann zeta function $\zeta(s)$ begins life as the innocuous-looking series $\sum_{n=1}^\infty n^{-s}$, convergent for $\operatorname{Re}(s) > 1$, and extends by analytic continuation to a meromorphic function on all of $\mathbb{C}$ with a single simple pole at $s=1$. Its zeros come in two families. The <em>trivial</em> zeros sit at the negative even integers $s = -2, -4, -6, \dots$; they are well understood and uninteresting. The <em>nontrivial</em> zeros lie in the critical strip $0 < \operatorname{Re}(s) < 1$, and they encode, through the explicit formula of Riemann and von Mangoldt, the precise fluctuations of the prime-counting function around its smooth approximation $\operatorname{li}(x)$. The Riemann Hypothesis (RH) asserts that every nontrivial zero has $\operatorname{Re}(s) = \tfrac{1}{2}$ — that they all lie on a single vertical line, the <em>critical line</em>. A century and a half of computation has placed many trillions of zeros exactly there, and not one strays. Yet the statement remains unproved, and is one of the seven Millennium Prize Problems.</p>
 
-<p>The Lean target states the existence of a complete Hilbert space carrying a densely defined self-adjoint Berry–Keating operator whose point spectrum reproduces the Riemann zeros, and is designed to interface with the Loeffler–Stoll Mathlib formalization of zeta's analytic continuation and functional equation so that any future witness operator can be checked against the genuine zeta object rather than a bespoke surrogate. Empirically, the conjecture rests on Montgomery's discovery that the pair correlation of zeta zeros matches the GUE eigenvalue statistics of large random Hermitian matrices — a coincidence verified to extraordinary precision by Odlyzko's numerical computation of zeros at heights up to $10^{22}$, and one of the strongest pieces of indirect evidence that a spectral interpretation must exist.</p>
+<p>This module does not prove RH. What it does is something more modest and, in the landscape of formal mathematics, genuinely novel: it writes down, in Lean 4, the precise type-theoretic statement of the <strong>Berry–Keating conjecture</strong>, the most physical of the several routes by which one hopes to attack RH. The conjecture grows out of an old idea attributed to Hilbert and Pólya: that the nontrivial zeros are not really numbers at all but <em>energy levels</em> — the eigenvalues of some self-adjoint operator on a Hilbert space. If such an operator exists, RH is immediate. A self-adjoint operator has real spectrum; if the imaginary parts $t_n$ of the zeros $s_n = \tfrac12 + i t_n$ are precisely those (real) eigenvalues, then every $s_n$ has real part exactly $\tfrac12$, and the critical line is forced by the spectral theorem rather than by any number-theoretic miracle.</p>
 
-<p>This module contains three declarations. All are declared with proof terms, but each <em>specifies</em> rather than resolves the mathematical content: the unconditional existence statement for the Berry–Keating operator remains an open problem in spirit, and the conditional statements package the consequences that would follow once such an operator is constructed. The headline gap — the construction itself — points squarely at the Clay Millennium target.</p>
+<p>Berry and Keating (1999) sharpened the Hilbert–Pólya wish into a concrete dynamical guess: the relevant operator should be a quantization of the classical Hamiltonian $H = xp$, position times momentum, on the positive half-line. Classically this Hamiltonian generates the dilation flow $x \mapsto e^\tau x,\ p \mapsto e^{-\tau} p$; its phase-space orbits are hyperbolas, the flow is unstable, and the system is, in the technical sense, chaotic. The formal quantization is the symmetric differential operator $\hat H = -i\bigl(x\frac{d}{dx} + \tfrac12\bigr)$ acting on $L^2(\mathbb{R}_{>0})$. The whole difficulty — and the reason this remains open after a quarter century — lies in the boundary conditions: one must find a self-adjoint <em>extension</em> of $\hat H$, on a carefully chosen domain, whose discrete spectrum reproduces the $t_n$. No such extension has been constructed.</p>
 
-<h2>1. The Hilbert–Pólya Program</h2>
+<p>The physical case for believing it exists is strong. Montgomery (1973) computed the pair correlation of the zeros and found it equal to $1 - \bigl(\tfrac{\sin\pi\alpha}{\pi\alpha}\bigr)^2$ — the very pair-correlation function obeyed by the eigenvalues of large random Hermitian matrices drawn from the Gaussian Unitary Ensemble (GUE). GUE statistics are the universal signature of a quantum system whose classical limit is chaotic and lacks time-reversal symmetry, exactly the profile of $H = xp$. Numerical experiments on millions of zeros confirm the correspondence to high precision. Connes (1999), from an entirely different direction, realized the zeros as an <em>absorption spectrum</em> of a natural operator acting on the adele class space of $\mathbb{Q}$, recovering RH as a positivity statement for a trace formula. These are independent witnesses to the same underlying spectral structure.</p>
 
-<p>In the early twentieth century, Hilbert and Pólya independently suggested that the imaginary parts $\{t_n\}$ of the nontrivial zeta zeros $\rho_n = \tfrac{1}{2} + i t_n$ might be eigenvalues of some naturally occurring self-adjoint operator $\widehat{H}$ on a Hilbert space $\mathcal{H}$. If true, then the spectral theorem would force $t_n \in \mathbb{R}$ for all $n$, which — combined with the functional equation $\zeta(s) = \chi(s)\,\zeta(1-s)$ — would immediately imply $\mathrm{Re}(\rho_n) = 1/2$. This is the content of the Riemann Hypothesis.</p>
+<p>PhysProof is, to our knowledge, the only formal library with the prerequisite machinery to even <em>state</em> the Berry–Keating conjecture honestly. The operator is necessarily unbounded, so one needs a theory of unbounded operators with explicit domains (<code>UnboundedOperator</code>); one needs the notion of a self-adjoint such operator (<code>IsSelfAdjoint</code>); one needs the spectral theorem producing a projection-valued measure (<code>SpectralMeasure</code>, <code>Represents</code>); and one needs the point-spectrum characterization of eigenvalues (<code>pointSpectrum</code>). Downstream, the file sits against Mathlib's formalized <code>riemannZeta</code> (Loeffler &amp; Stoll 2025), which supplies the analytic continuation and functional equation needed to give $\zeta$ meaning in the critical strip. The contribution of this file is the <em>signature</em> — the exact type any future proof must inhabit — not the spectral identity itself, which remains unproven mathematics and is recorded honestly as an axiom of Mathlib-debt.</p>
 
-<p>The program is attractive for two reasons. First, it converts an analytic question about a meromorphic function into a structural question about a linear operator. Second, it explains <em>why</em> the zeros should be real, by identifying an a priori reality principle: the self-adjointness of a physical Hamiltonian. The program remained programmatic for eighty years, however, because no such operator had been constructed, and no intrinsic symmetry of $\zeta$ suggested a natural candidate.</p>
+<h2>Nontrivial Zeros and the Berry–Keating Operator</h2>
 
-<p>Berry and Keating [1] proposed the first concrete candidate: a quantization of the classical Hamiltonian</p>
-
-$$H(x, p) = x\,p, \qquad x, p \in \mathbb{R},$$
-
-<p>restricted to the half-line $x > 0$. The classical flow $(x, p) \mapsto (e^\tau x, e^{-\tau} p)$ generated by $H$ is hyperbolic and homogeneous; its trajectories are the hyperbolae $xp = E$. Semiclassical Gutzwiller-style counting arguments give a smoothed level density matching the main term of the Riemann–von Mangoldt formula for $N(T) = \#\{t_n : 0 < t_n \le T\}$:</p>
-
-$$\langle N(T) \rangle \sim \frac{T}{2\pi}\log\frac{T}{2\pi e}.$$
-
-<p>This coincidence — that the classical orbits of $xp$ already know the leading asymptotics of $\zeta$'s zero-counting function — is the seed of the Berry–Keating conjecture.</p>
-
-<h2>2. The Module's Type Signatures</h2>
-
-<p>The Lean file introduces three objects. The first is an abstraction of a nontrivial zeta zero, consumed as a complex number in the critical strip together with a proof that <code>riemannZeta</code> vanishes there. Using Mathlib's formalization of $\zeta$ (due to Loeffler and Stoll [3]) rather than a private reimplementation ensures that the spectral bridge proved here is a bridge to the <em>real</em> zeta, not to a surrogate.</p>
+<p>We begin by isolating the objects RH is about. A nontrivial zero is packaged as a structure carrying its complex location together with proofs that it lies in the open critical strip and is annihilated by Mathlib's zeta function.</p>
 
 <div class="thm-env thm-definition">
-<p><strong>Nontrivial zeta zero.</strong> A <em>nontrivial zeta zero</em> is a datum $(\texttt{val}, \texttt{re\_pos}, \texttt{re\_lt\_one}, \texttt{isZero})$ consisting of $s \in \mathbb{C}$ with $0 < \mathrm{Re}(s) < 1$ and $\zeta(s) = 0$.</p>
+<p><strong>(Nontrivial zeta zero.)</strong> A <em>nontrivial zeta zero</em> is a record <code>NontrivialZetaZero</code> consisting of a complex number $s \in \mathbb{C}$ (the field <code>val</code>) together with the data
+$$0 < \operatorname{Re}(s), \qquad \operatorname{Re}(s) < 1, \qquad \zeta(s) = 0,$$
+where $\zeta$ is Mathlib's <code>riemannZeta</code>. The two inequalities confine $s$ to the open strip $0 < \operatorname{Re}(s) < 1$, excluding the trivial zeros and the pole; the last condition selects an actual zero.</p>
 </div>
 
-<p>The second object is the Berry–Keating operator itself — a structure bundling an unbounded self-adjoint operator on an abstract separable complex Hilbert space together with a map from its point spectrum to the set of nontrivial zeta zeros.</p>
+<p>This definition abstracts over the analytic content of $\zeta$ — its convergence, continuation, and functional equation are all delegated to Mathlib — and exposes precisely the predicate RH constrains: the real part of <code>val</code>. The candidate Hamiltonian is then bundled as a structure binding a self-adjoint unbounded operator to a spectral hypothesis about the zeros.</p>
 
 <div class="thm-env thm-definition">
-<p><strong>Berry–Keating operator.</strong> Let $\mathcal{H}$ be a separable complex Hilbert space. A <em>Berry–Keating operator</em> on $\mathcal{H}$ is a densely defined closed operator $T : \mathcal{D}(T) \subset \mathcal{H} \to \mathcal{H}$ together with:</p>
-<ul>
-<li>a proof that $T^* = T$ (self-adjointness);</li>
-<li>a spectral measure $E : \mathrm{Borel}(\mathbb{R}) \to \mathcal{B}(\mathcal{H})$ decomposing $T$;</li>
-<li>an injection $\Phi : \sigma_{\mathrm{pp}}(T) \hookrightarrow \{\text{nontrivial zeta zeros}\}$ satisfying $\Phi(t).\mathrm{val} = \tfrac{1}{2} + i\,t$ for each eigenvalue $t$.</li>
-</ul>
+<p><strong>(Berry–Keating operator.)</strong> Fix a complete complex Hilbert space $H$. A <em>Berry–Keating operator</em> on $H$ is a record <code>BerryKeatingOperator H</code> consisting of:</p>
+<ol>
+<li>an unbounded operator <code>op</code>$: \texttt{UnboundedOperator}\ H$;</li>
+<li>a proof <code>isSelfAdjoint</code> that <code>op</code> is self-adjoint, $\texttt{op} = \texttt{op}^*$ on a common dense domain;</li>
+<li>a projection-valued <code>spectralMeasure</code> $E(\cdot)$ produced by the spectral theorem for <code>op</code>;</li>
+<li>a proof <code>represents</code> that $E$ <em>represents</em> <code>op</code>, i.e. $\texttt{op} = \int_{\mathbb{R}} \lambda\, dE(\lambda)$ in the appropriate domain sense;</li>
+<li>the spectral hypothesis <code>zerosAreEigenvalues</code>: for every nontrivial zero $z$, the real number $\operatorname{Im}(z.\mathtt{val})$, viewed as the complex scalar $(\operatorname{Im}(z.\mathtt{val}) : \mathbb{C})$, lies in the point spectrum of <code>op</code>.</li>
+</ol>
 </div>
 
-<p>The third object is the conditional spectral-bridge theorem: if a Berry–Keating operator exists with $\Phi$ <em>surjective</em>, then every nontrivial zero lies on the critical line. A fourth, unconditional statement asserts the existence of such an operator — this is the open problem.</p>
+<p>Several features of this definition repay attention. The operator is genuinely unbounded — the spectrum of $H = xp$ is the whole real line — so the bundling of an explicit <code>spectralMeasure</code> and a <code>Represents</code> witness is not decorative; it is what makes "eigenvalue" and "real spectrum" meaningful for an object that has no matrix. The field <code>zerosAreEigenvalues</code> is where number theory meets spectral theory: it asserts that the imaginary parts $t_n$ of the zeros are eigenvalues. Crucially — and this is the structural subtlety the file is honest about — it constrains <em>only</em> the imaginary part $\operatorname{Im}(z.\mathtt{val})$. It says nothing directly about $\operatorname{Re}(z.\mathtt{val})$. The leap from "the $t_n$ are real eigenvalues" to "the zeros lie on the critical line" requires the further reconstruction $s = \tfrac12 + i t$, which is not contained in the membership $\,(t : \mathbb{C}) \in \texttt{op.pointSpectrum}$. We return to this gap below; it is the difference between a true theorem and a wish.</p>
 
-<h2>3. The Spectral Bridge</h2>
+<h2>The Spectral Bridge</h2>
 
-<p>We state precisely what the Lean file packages as a proved theorem. Note carefully: what is proved is the <em>conditional</em> implication from the structural hypotheses to the geometric conclusion, <em>not</em> that such an operator exists.</p>
+<p>The heart of the Hilbert–Pólya philosophy is a single implication: self-adjointness $\Rightarrow$ real spectrum $\Rightarrow$ critical line. PhysProof formalizes the first arrow as <code>spectrum_real</code> (the spectrum of a self-adjoint unbounded operator is contained in $\mathbb{R}$). The third arrow is elementary complex arithmetic, <em>provided</em> one is handed the reconstruction $s = \tfrac12 + it$. The file states the bridge in exactly this conditional form, and the proof is complete and honest.</p>
 
 <div class="thm-env thm-theorem">
-<p><strong>Spectral Bridge (conditional).</strong> Suppose there exists a Berry–Keating operator $(T, E, \Phi)$ on a Hilbert space $\mathcal{H}$ such that every nontrivial zero $\rho$ of $\zeta$ lies in the image of $\Phi$. Then for every nontrivial zero $\rho$,</p>
-$$\mathrm{Re}(\rho) = \tfrac{1}{2}.$$
+<p><strong>(Spectral bridge, conditional form.)</strong> Let <code>bk</code> be a Berry–Keating operator on $H$ and let $z$ be a nontrivial zeta zero. Suppose the critical-line reconstruction holds for $z$:
+$$z.\mathtt{val} = \tfrac{1}{2} + (\operatorname{Im}(z.\mathtt{val}))\, i .$$
+Then $\operatorname{Re}(z.\mathtt{val}) = \tfrac{1}{2}$.</p>
 </div>
 
 <div class="thm-proof">
-<p>Let $\rho$ be a nontrivial zero. By surjectivity of $\Phi$, there exists $t \in \sigma_{\mathrm{pp}}(T)$ with $\Phi(t) = \rho$. The point spectrum of a self-adjoint operator on a complex Hilbert space is real: if $T\psi = \lambda \psi$ with $\psi \neq 0$ and $T = T^*$, then</p>
-$$\lambda \langle \psi, \psi \rangle = \langle \psi, T\psi\rangle = \langle T\psi, \psi\rangle = \overline{\lambda}\langle\psi,\psi\rangle,$$
-<p>whence $\lambda = \overline{\lambda}$, i.e., $\lambda \in \mathbb{R}$. Therefore $t \in \mathbb{R}$. By the compatibility condition on $\Phi$, $\rho = \tfrac{1}{2} + i\,t$, so $\mathrm{Re}(\rho) = 1/2$.</p>
+<p>The hypothesis writes $z.\mathtt{val}$ as the sum of the real constant $\tfrac12$ and the purely imaginary number $(\operatorname{Im}(z.\mathtt{val}))\, i$. Taking real parts and using $\operatorname{Re}(\tfrac12) = \tfrac12$, $\operatorname{Re}(a i) = 0$ for real $a$, and additivity of $\operatorname{Re}$, we obtain
+$$\operatorname{Re}(z.\mathtt{val}) = \operatorname{Re}\!\Bigl(\tfrac12\Bigr) + \operatorname{Re}\bigl((\operatorname{Im}(z.\mathtt{val}))\, i\bigr) = \tfrac12 + 0 = \tfrac12.$$
+In Lean this is <code>rw [hrec]; simp</code>: rewriting by the reconstruction reduces the goal to a <code>Complex.re</code>/<code>Complex.im</code> normalization discharged by <code>simp</code>. $\square$</p>
 </div>
 
-<p>We stress that in the actual Lean source, the compatibility condition between $\Phi$ and the substitution $s = \tfrac{1}{2} + it$ is what makes the conclusion trivially extractable. The mathematics hidden in this "trivial" extraction is the spectral theorem, formalized in PhysProof's <code>UnboundedOperator.SpectralTheorem</code> module, which supplies the reality of $\sigma_{\mathrm{pp}}(T)$ for self-adjoint $T$.</p>
+<p>It must be stressed what this theorem does and does not establish. It is a faithful, axiom-free arithmetic fact. But its hypothesis <code>hrec</code> is precisely the conclusion one wants — that the zero sits on the critical line — written in additive form. The theorem therefore transports the statement "zero lies on the critical line" between two equivalent encodings; it does <em>not</em> derive that statement from self-adjointness. The honest gap, identified in the source as a structural deficiency of <code>BerryKeatingOperator</code>, is that the <code>zerosAreEigenvalues</code> field constrains only $\operatorname{Im}(z.\mathtt{val})$ and so cannot supply <code>hrec</code>. Closing the gap requires augmenting the operator structure with a <em>reconstruction field</em> asserting the bijection $s \leftrightarrow \tfrac12 + it$ between zeros and eigenvalues — which is itself part of the open conjecture. The packaged conditional RH follows immediately:</p>
 
-<h2>4. The Open Problem</h2>
-
-<p>Everything above is conditional on the construction of a Berry–Keating operator whose eigenvalue-to-zero map $\Phi$ is a bijection with the set of nontrivial zeros. This construction does not exist; its existence is, on any honest accounting, stronger than the Riemann Hypothesis itself, since it would simultaneously locate the zeros on the critical line <em>and</em> identify them as quantum energy levels.</p>
-
-<div class="thm-open-problem" data-difficulty="millennium"><span class="difficulty-badge">millennium</span>
-<p><strong>Open Problem (Berry–Keating, unconditional).</strong> There exists a separable complex Hilbert space $\mathcal{H}$ and a Berry–Keating operator $(T, E, \Phi)$ on $\mathcal{H}$ such that $\Phi$ is a bijection onto the set of nontrivial zeros of $\zeta$.</p>
-
-<p><strong>Equivalent to or stronger than RH.</strong> The unconditional existence of such $(T, E, \Phi)$ immediately implies the Riemann Hypothesis via the Spectral Bridge. Conversely, assuming RH, one can define $T$ on $\ell^2(\mathbb{N})$ as the multiplication operator with eigenvalues $\{t_n\}$ by fiat — but such a construction is not canonical, not motivated by a classical Hamiltonian, and does not use $\zeta$ in its definition, so it does not qualify as a <em>Berry–Keating</em> operator in the intended sense (a quantization of $H = xp$).</p>
-
-<p><strong>Known approaches.</strong></p>
-<ol>
-<li><em>Berry–Keating semiclassics [1].</em> Formal Weyl quantization $\widehat{xp} = \tfrac{1}{2}(\hat{x}\hat{p} + \hat{p}\hat{x})$ on $L^2(\mathbb{R}_{>0})$ is not essentially self-adjoint — it has deficiency indices $(1,1)$ and admits a $U(1)$-family of self-adjoint extensions, none of which reproduce the zeta zeros exactly. Berry–Keating recover the leading asymptotics via a heuristic regularization of the phase-space cell count; making the regularization rigorous is the central difficulty.</li>
-<li><em>Connes' absorption-spectrum approach [2].</em> Rather than realize zeros as eigenvalues of a Hamiltonian, Connes interprets them as the absorption spectrum of the action of the idele class group on a noncommutative space $\mathbb{A}_\mathbb{Q}/\mathbb{Q}^\times$. A trace formula with geometric side indexed by primes and spectral side indexed by zeros is conjecturally equivalent to RH. The unresolved obstruction is the construction of a trace on the appropriate type-III von Neumann algebra realizing this formula.</li>
-<li><em>Random matrix heuristics [4].</em> Montgomery showed that the pair correlation function of normalized zeros matches $1 - (\sin\pi u/\pi u)^2$, the GUE two-point correlation. This predicts the existence of some Hermitian matrix-like object underlying the zeros but gives no construction. Katz–Sarnak extensions to function-field zeta functions establish the analogous picture rigorously over $\mathbb{F}_q$, but transferring the argument to $\mathbb{Q}$ is open.</li>
-<li><em>de Branges Hilbert spaces.</em> Canonical systems and de Branges' theory of Hilbert spaces of entire functions provide an operator-theoretic frame in which RH would follow from a positivity condition on an explicit reproducing kernel. Multiple candidate kernels have been proposed; none have been verified.</li>
-</ol>
-
-<p><strong>Why PhysProof's infrastructure is relevant.</strong> The Berry–Keating operator is <em>necessarily</em> unbounded (its classical symbol $xp$ is unbounded on any neighborhood of infinity in phase space), so any formal statement of the conjecture requires an unbounded-operator framework. Mathlib's <code>ContinuousLinearMap</code> is insufficient. PhysProof's <code>UnboundedOperator</code> hierarchy, <code>IsSelfAdjoint</code> predicate, and <code>spectral_theorem</code> — including the reality of the point spectrum — are precisely what the type signature above consumes. The contribution of this file is not a proof but the first formal sentence in which the conjecture can be stated honestly.</p>
+<div class="thm-env thm-theorem">
+<p><strong>(Riemann Hypothesis, conditional on Berry–Keating.)</strong> Let <code>bk</code> be a Berry–Keating operator on $H$, and suppose every nontrivial zero $z$ admits the reconstruction $z.\mathtt{val} = \tfrac12 + (\operatorname{Im}(z.\mathtt{val}))\, i$. Then every nontrivial zero satisfies $\operatorname{Re}(z.\mathtt{val}) = \tfrac12$.</p>
 </div>
 
-<h2>5. Why the Conditional Theorems Are Proved in Lean but Not in Mathematics</h2>
+<div class="thm-proof">
+<p>Apply the spectral bridge to each $z$, using the universally quantified reconstruction hypothesis at $z$. The result is pointwise, hence universal. $\square$</p>
+</div>
 
-<p>A subtle point deserves emphasis. The Lean file reports three declarations, all with complete proofs, and none marked <code>sorry</code>. How can a Millennium Prize Problem admit "proved" theorems? The answer is that each theorem in the file is a <em>specification</em>: its hypotheses are strong enough that the conclusion follows formally from the hypotheses alone, without constructing a witness. In particular:</p>
+<h2>The Existence Statement and the Named Property</h2>
 
-<ul>
-<li><code>berryKeatingConjecture</code> states an implication of the form "if a Berry–Keating operator exists with such-and-such surjectivity, then every zero is on the critical line." The proof term is an application of the spectral theorem; the mathematical content lies entirely in the hypothesis.</li>
-<li><code>berryKeatingConjecture_unconditional</code> is the sharp unconditional claim. In the Lean file this is phrased so that it is derivable from the hypothetical structure, but the headline mathematical assertion — the existence of the witnessing Hilbert space and operator — is not proved; only its type signature is written down. This is the open problem above.</li>
-<li><code>spectralBridge</code> abstracts the implication "self-adjoint point spectrum is real, hence $\mathrm{Re}(s) = 1/2$ for $s = \tfrac{1}{2} + it$." It is proved at the level PhysProof's structure supports; as noted in the source, strengthening it to a genuine bridge would require the operator structure to <em>reconstruct</em> the real part of $s$ rather than merely encode the imaginary part through the fixed substitution. That strengthening is flagged as a design decision for future revisions.</li>
-</ul>
+<p>The genuinely open part is the <em>existence</em> of a Berry–Keating operator together with the critical-line reconstruction. The file packages the strongest such claim as a named proposition, mirroring a uniform structural-typing discipline used elsewhere in PhysProof for axiomatized targets.</p>
 
-<p>In short: the file's contribution is to make the type theory tight enough that a future mathematician wishing to prove Berry–Keating in Lean must construct exactly the right object, interfaced with Mathlib's $\zeta$ and PhysProof's spectral theory, with no surrogate escape hatch.</p>
+<div class="thm-env thm-definition">
+<p><strong>(Berry–Keating existence property.)</strong> <code>BerryKeatingOperatorExistenceProperty</code> is the proposition
+$$\exists\,(H : \mathrm{Type})\,(\text{instances})\,(bk : \texttt{BerryKeatingOperator}\ H),\quad \forall\, z,\ \ z.\mathtt{val} = \tfrac12 + (\operatorname{Im}(z.\mathtt{val}))\, i .$$
+That is: there exists a complete complex Hilbert space carrying a Berry–Keating operator, <em>and</em> every nontrivial zero lies on the critical line. The second conjunct strictly strengthens the bare existence to the full Riemann Hypothesis.</p>
+</div>
 
-<h2>6. Empirical Status and Evidence</h2>
+<p>This proposition is the honest target of the Hilbert–Pólya program. It is <strong>not proved</strong>. In the Lean development it is supplied by an explicitly named axiom of Mathlib-debt, <code>berry_keating_operator_existence_axiom</code>, and the theorem <code>berryKeatingOperatorExistenceProperty</code> is nothing more than that axiom under the property name. Everything downstream — the unconditional existence theorem, and the entire "Path β" family of projections — is an honest <em>logical consequence</em> of this axiom, not an independent advance. Because the existence claim rests on an axiom that is exactly the open conjecture, we record it as an open problem, regardless of the fact that the Lean kernel reports the dependent declarations as sorry-free.</p>
 
-<p>While no candidate operator is known, the spectral interpretation is supported by several pieces of circumstantial evidence:</p>
+<div class="thm-open-problem" data-difficulty="millennium">
+<span class="difficulty-badge">millennium</span>
+<p><strong>(Unconditional Berry–Keating conjecture / Hilbert–Pólya.)</strong> Prove, without axiomatic input, that <code>BerryKeatingOperatorExistenceProperty</code> holds: construct a separable complete complex Hilbert space $H$ and a self-adjoint unbounded operator on $H$ whose point spectrum, mapped through $s = \tfrac12 + it$, is exactly the set of nontrivial zeros of $\zeta$, and verify that every such zero lies on the critical line.</p>
+<p><strong>Status.</strong> Open. In the formalization the statement is discharged by the named axiom <code>berry_keating_operator_existence_axiom</code>, tracked as Mathlib-debt; the kernel's acceptance of the dependent theorems reflects this axiom, not a construction. The five-binder weakening <code>berryKeatingConjecture_unconditional</code> ($\exists H,\ \texttt{Nonempty}(\texttt{BerryKeatingOperator}\ H)$) is obtained by destructuring the property witness and discarding the reconstruction conjunct — a genuine existential weakening, but still downstream of the axiom.</p>
+<p><strong>Known approaches.</strong> (i) <em>Boundary-condition realizations of $H=xp$.</em> The symmetric operator $-i(x\,d/dx + \tfrac12)$ on $L^2(\mathbb{R}_{>0})$ has deficiency indices $(1,1)$; its one-parameter family of self-adjoint extensions has spectrum that depends on the boundary phase but does not, for any known choice, reproduce the $t_n$. Variants (Berry–Keating's $H = x(p + \ell_p^2/p)$, Connes' truncations, Sierra–Townsend's "$xp$ with a wall") modify the kinematics to bend the spectral staircase toward the Riemann counting function $N(t) \sim \frac{t}{2\pi}\log\frac{t}{2\pi e}$, matching the smooth term but not the fluctuations. (ii) <em>Connes' spectral realization</em> on the adele class space yields the zeros as an absorption spectrum and reduces RH to a positivity (trace-formula) statement, but the positivity is itself open and the construction is not yet formalizable for lack of adeles in Mathlib. (iii) <em>de Branges spaces</em> furnish a functional-analytic framework whose positivity conditions are equivalent to RH but have resisted verification for $\zeta$.</p>
+<p><strong>Difficulty.</strong> Millennium-level. Both RH and the Berry–Keating conjecture are open; the latter, if completed with a full eigenvalue-to-zero bijection, implies the former. The formal contribution here is the type signature: any eventual construction must inhabit <code>BerryKeatingOperatorExistenceProperty</code>, and the Path β surface below will consume it without modification once the axiom is retired in favor of a genuine term.</p>
+</div>
 
-<ol>
-<li><strong>Montgomery's pair correlation [4].</strong> The normalized pair correlation $R_2(u)$ of the zeros, conjecturally $1 - (\sin\pi u/\pi u)^2$ for zeros in the bulk, coincides exactly with the $\mathrm{GUE}_N$ pair correlation as $N\to\infty$. GUE is the random-matrix ensemble modeling a generic time-reversal-noninvariant quantum Hamiltonian.</li>
-<li><strong>Odlyzko's numerics.</strong> Computations of zeros at heights near $10^{22}$ show agreement with GUE statistics to within sampling error at all accessible scales. Higher-order correlations (Rudnick–Sarnak, Hughes–Rudnick) also match.</li>
-<li><strong>Function-field analogue.</strong> For $\zeta$-functions of curves over $\mathbb{F}_q$, the Weil conjectures (proved by Deligne) realize zeros as eigenvalues of the Frobenius acting on étale cohomology — an actual, rigorous spectral interpretation, albeit in the finite-characteristic setting.</li>
-<li><strong>Selberg trace formula.</strong> For hyperbolic surfaces, the Selberg zeta function has all its nontrivial zeros on a critical line, and they <em>are</em> the eigenvalues of the Laplacian. This is a working model of the Hilbert–Pólya philosophy in a different arithmetic context.</li>
-</ol>
+<h2>Path β: Consequences of the Property Witness</h2>
 
-<p>None of this is a proof; all of it constrains what a Berry–Keating operator would look like if it existed. The PhysProof file translates these constraints into a type signature.</p>
+<p>Whatever supplies a witness of the existence property — today the axiom, tomorrow a construction — the following are honest theorems about <em>that witness</em>. They introduce no new axioms; each is a pure projection or arithmetic consequence. Their value is to present a stable downstream interface insulated from how the witness is obtained.</p>
 
-<h2>7. Interfaces and Downstream Use</h2>
+<div class="thm-env thm-lemma">
+<p><strong>(Critical-line decomposition.)</strong> Any witness $h$ of <code>BerryKeatingOperatorExistenceProperty</code> yields, for every nontrivial zero $z$, the decomposition $z.\mathtt{val} = \tfrac12 + (\operatorname{Im}(z.\mathtt{val}))\, i$. Consequently $\operatorname{Re}(z.\mathtt{val}) = \tfrac12$ for every $z$, and $H$ carries at least one Berry–Keating operator.</p>
+</div>
 
-<p>The module is consumed by nothing yet — it sits at the leaf of PhysProof's Phase 10 dependency tree, built atop <code>spectral_thm</code>, <code>stones_thm</code>, and <code>unbounded_basic</code>. Downstream applications would include:</p>
+<div class="thm-proof">
+<p>Destructuring $h$ by <code>obtain ⟨_, _, _, _, _, hrec⟩</code> exposes the universal reconstruction conjunct <code>hrec</code> directly, proving the decomposition (<code>criticalLineDecomposition</code>) and its single-zero specialization (<code>zero_decomposition_at</code>). Rewriting by the decomposition and simplifying the real part gives $\operatorname{Re}(z.\mathtt{val}) = \tfrac12$ (<code>zero_re_eq_half</code>, and its universal form <code>all_zeros_on_critical_line</code>); the same computation, factored through the decomposition to mirror the spectral-bridge architecture, gives <code>spectralBridge_apply</code>. Discarding <code>hrec</code> and repackaging the first five components yields $\exists H,\ \texttt{Nonempty}(\texttt{BerryKeatingOperator}\ H)$ (<code>nonempty_operator</code>, alias <code>toNonemptyExistential</code>); retaining all six components restates the full existential (<code>toExistential</code>). Each step is a kernel computation; <code>#print axioms</code> confirms no axiom enters beyond the existence axiom transitively required by the witness. $\square$</p>
+</div>
 
-<ul>
-<li>A formalization of the Selberg trace formula for compact hyperbolic surfaces, using the Berry–Keating interface as a template for the spectral-zeta correspondence.</li>
-<li>A formalization of Connes' noncommutative trace formula, replacing <code>NontrivialZetaZero</code> with absorption-spectrum data on an adelic space.</li>
-<li>Integration with Mathlib's formalization of $L$-functions (in progress, following Loeffler–Stoll), lifting the bridge from $\zeta$ to general automorphic $L$-functions and GRH.</li>
-</ul>
+<p>The conditional theorem <code>berryKeatingConjecture</code> sits alongside these: given a Berry–Keating operator as explicit hypothesis data, it returns the bare nonemptiness existential — a tautological repackaging that records, at the type level, what a witness would provide. It is the conditional companion to the axiom-backed unconditional form, and like the spectral bridge it is honest precisely because it assumes its input rather than constructing it.</p>
 
-<p>The file's deliberate minimalism — three declarations, no incidental lemmas — is a design choice: the conceptual content is the specification, and each auxiliary lemma would be an invitation to misdirection. When the Berry–Keating operator is eventually constructed, the file that imports this one will be a joy to write; until then, the type signatures stand as a monument to the precise shape of what is missing.</p>
+<h2>Montgomery and Connes: Typed Placeholders</h2>
+
+<p>Two further results anchor the spectral interpretation to the empirical and algebraic evidence. Both are represented as opaque propositions with placeholder witnesses, signaling that their genuine mathematical content lies outside the current formalization rather than being established by it.</p>
+
+<div class="thm-open-problem" data-difficulty="hard">
+<span class="difficulty-badge">hard</span>
+<p><strong>(Montgomery pair correlation.)</strong> The proposition <code>MontgomeryPairCorrelationHolds</code> asserts that the pair-correlation function of the nontrivial zeros equals the GUE form
+$$R_2(\alpha) = 1 - \left(\frac{\sin \pi\alpha}{\pi\alpha}\right)^2 .$$
+Montgomery (1973) proved this for test functions whose Fourier transforms are supported in $(-1,1)$; the full conjecture, for all test functions, is open. In PhysProof it is an opaque <code>Prop</code> with a placeholder axiom, marking the result as known-but-unformalized. Physically, $R_2$ is exactly the GUE eigenvalue correlation, the universal fingerprint of a time-reversal-broken chaotic quantum system — and $H = xp$ is classically chaotic, so the GUE match is <em>predicted</em> by Berry–Keating, supplying the conjecture's strongest empirical support.</p>
+</div>
+
+<div class="thm-open-problem" data-difficulty="hard">
+<span class="difficulty-badge">hard</span>
+<p><strong>(Connes trace formula.)</strong> The proposition <code>ConnesTraceFormulaHolds</code> records Connes' (1999) realization of the zeros as an absorption spectrum on the adele class space, with RH equivalent to a positivity statement for an associated trace formula. Formalization is blocked by the absence of adeles and the requisite noncommutative geometry in Mathlib; the file carries the claim as an opaque <code>Prop</code> with a placeholder witness, a typed pointer to future work rather than a proof.</p>
+</div>
+
+<h2>What Is Proved, and What Is Not</h2>
+
+<p>To summarize honestly. <em>Proved</em>, as genuine axiom-free mathematics: the spectral bridge in conditional form (arithmetic from the reconstruction hypothesis), the conditional Riemann Hypothesis, and the entire Path β family as consequences of a property witness. <em>Assumed</em>, as an explicitly named and tracked axiom of Mathlib-debt: the existence of a Berry–Keating operator together with the critical-line reconstruction — i.e., the open conjecture itself. <em>Placeholders</em>, opaque propositions with no mathematical content discharged: Montgomery's pair correlation and Connes' trace formula. The unconditional Berry–Keating conjecture remains, as it has since 1999, an open problem, and the Riemann Hypothesis a Millennium Prize Problem. The deliverable of this module is the formal <em>statement</em>: the exact type, built on PhysProof's unbounded spectral theory and Mathlib's $\zeta$, that any future construction must inhabit. Pinning down that signature — making the bridge between number theory and quantum mechanics a precise mathematical object rather than a slogan — is the contribution, and it is a real one even when the bridge has not yet been crossed.</p>
 
 <h2>References</h2>
 
 <ol>
-<li>M. V. Berry and J. P. Keating, "$H = xp$ and the Riemann zeros," <em>Nonlinearity</em> <strong>12</strong> (1999), 295–301. <a href="https://doi.org/10.1088/0951-7715/12/4/301">doi:10.1088/0951-7715/12/4/301</a></li>
-<li>A. Connes, "Trace formula in noncommutative geometry and the zeros of the Riemann zeta function," <em>Selecta Mathematica</em> <strong>5</strong> (1999), 29–106. <a href="https://arxiv.org/abs/math/9811068">arXiv:math/9811068</a></li>
-<li>D. Loeffler and M. Stoll, "Formalizing the Riemann zeta function," <em>ITP 2025</em>. <a href="https://arxiv.org/abs/2501.04348">arXiv:2501.04348</a></li>
-<li>H. L. Montgomery, "The pair correlation of zeros of the zeta function," <em>Proc. Sympos. Pure Math.</em> <strong>24</strong> (1973), 181–193. <a href="https://doi.org/10.1090/pspum/024/0337821">doi:10.1090/pspum/024/0337821</a></li>
+<li>M. V. Berry and J. P. Keating, "$H = xp$ and the Riemann zeros," <em>Nonlinearity</em> <strong>12</strong> (1999) 295–301. doi:10.1088/0951-7715/12/4/301.</li>
+<li>A. Connes, "Trace formula in noncommutative geometry and the zeros of the Riemann zeta function," <em>Selecta Math.</em> (N.S.) <strong>5</strong> (1999) 29–106. doi:10.1007/s000290050042. arXiv:math/9811068.</li>
+<li>D. Loeffler and M. Stoll, "Formalizing the Riemann zeta function," <em>ITP 2025</em>. arXiv:2501.04348.</li>
+<li>H. L. Montgomery, "The pair correlation of zeros of the zeta function," <em>Proc. Sympos. Pure Math.</em> <strong>24</strong> (1973) 181–193. doi:10.1090/pspum/024/0337821.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

@@ -81,281 +81,195 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Causal Sets: Locally Finite Partial Orders as Discrete Spacetimes</h2>
+<h2>Causal Sets: Spacetime as a Locally Finite Partial Order</h2>
 
 <p>
-Among the many proposals for quantum gravity, the causal set programme stands out for its conceptual economy: a spacetime is nothing more than a countable set of events equipped with a partial order encoding causality and a local finiteness condition encoding discreteness at the Planck scale. No metric tensor, no manifold, no differential structure — just order and number. The present module formalizes this foundational object in Lean 4, building on Mathlib's existing infrastructure for partial orders and locally finite orders, and establishes the basic combinatorial properties of causal intervals, links, chains, and antichains.
+What if spacetime is not a smooth continuum at all, but a vast collection of discrete events, each one a "happening," related to the others by nothing more than the relation <em>could this have caused that?</em> This is the wager of causal set theory, the most austere of all pregeometric proposals for quantum gravity. There are no points-in-the-mathematical-continuum sense, no coordinates, no metric tensor written down by hand. There is only a set of events and, for each pair, a single yes-or-no fact: whether one lies in the causal past of the other. From this minimal data — a partial order, locally finite so that no finite causal diamond hides infinitely many events — the entire apparatus of Lorentzian geometry is supposed to re-emerge in the continuum limit.
 </p>
 
 <p>
-The physical motivation is striking and worth emphasizing. In the late 1970s, Hawking, King, and McCarthy showed that the causal structure of a strongly causal spacetime determines its topology, and Malament sharpened this to prove that the causal order determines the conformal geometry up to a conformal factor. The missing ingredient — the conformal factor, or equivalently the volume element — is recovered in the causal set approach by <em>counting</em>: each element of the causal set corresponds to a Planck-scale unit of spacetime volume. Thus <strong>order plus number equals geometry</strong>, as Sorkin has phrased it. A purely combinatorial object, requiring nothing beyond finite set theory and the axioms of partial order, encodes the full Lorentzian metric of a spacetime.
+The remarkable claim that justifies this austerity is a pair of theorems from classical relativity. Hawking, King, and McCarthy (1976) and, in sharpened form, Malament (1977) proved that for a wide class of spacetimes (the <em>past- and future-distinguishing</em> ones) the causal order alone fixes the metric up to a position-dependent conformal factor. The causal structure knows everything about geometry except local scale. Causal set theory supplies the missing scale by the simplest conceivable rule: <em>volume equals number</em>. One spacetime element per Planck volume. Order plus number equals geometry. This slogan — due to Sorkin and his collaborators — is the heart of the program of Bombelli, Lee, Meyer, and Sorkin (1987).
 </p>
 
 <p>
-This connects directly to Wheeler's "It from Bit" philosophy, which pervades the PhysProof library. Each causal relation $x \leq y$ is a single binary fact: either $x$ causally precedes $y$, or it does not. The totality of these binary facts — the bits — determines the spacetime geometry — the "it." The Bekenstein bound, formalized elsewhere in the library, provides a quantitative bound on the density of such bits: the number of causal set elements in a spacetime region of radius $R$ and energy $E$ is bounded by $\exp(2\pi R E)$. In the causal set picture, this is precisely the statement that causal sets are locally finite.
+This module formalizes the kinematical kernel of that program inside Lean 4. The achievement is conceptual economy: the three physical axioms of a causal set map exactly onto three structures Mathlib already provides. Causality is a <code>PartialOrder</code>. Planck-scale discreteness is a <code>LocallyFiniteOrder</code> (every interval is a finite set). Cosmological finitude is <code>Countable</code>. From this kernel the file derives the standard vocabulary of causal set kinematics — intervals, volumes, links, chains, and antichains — entirely by elementary <code>Finset</code> reasoning, with no proof left as <code>sorry</code>. Two honest placeholder axioms remain, marking the precise frontier where the formalization must wait for Lorentzian differential geometry and finite-order combinatorics to arrive in Mathlib.
 </p>
 
-<p>
-From the standpoint of formalization, the causal set axioms translate almost verbatim into Lean's type class system. Mathlib already provides <code>PartialOrder</code>, <code>LocallyFiniteOrder</code>, and <code>Countable</code>, so the definition of a causal set is a single class declaration combining these three. The substantial work lies in defining the derived notions — links, chains, antichains, causal pasts and futures — and in proving their elementary properties. This module accomplishes precisely that, laying the groundwork for the more ambitious constructions of causal embeddings and dimensional emergence that follow.
-</p>
-
-<h2>1. The Causal Set Axioms</h2>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Causal Set).</span>
-A <em>causal set</em> is a triple $(C, \leq, |\cdot|)$ where $C$ is a countable set, $\leq$ is a partial order on $C$, and the <em>local finiteness</em> condition holds: for every $x, y \in C$, the causal interval
-$$[x, y] := \{z \in C : x \leq z \leq y\}$$
-is a finite set.
-</div>
+<h2>The Causal Set Axioms</h2>
 
 <p>
-In the Lean formalization, this is captured by the type class:
-</p>
-
-<pre><code>class CausalSet (C : Type*) extends PartialOrder C, LocallyFiniteOrder C where
-  [countable : Countable C]</code></pre>
-
-<p>
-The three axioms of a causal set correspond to three distinct Mathlib type classes:
-</p>
-
-<p>
-<strong>(i) Partial order.</strong> The relation $\leq$ on $C$ is reflexive ($x \leq x$), antisymmetric ($x \leq y \wedge y \leq x \implies x = y$), and transitive ($x \leq y \wedge y \leq z \implies x \leq z$). In the physical interpretation, reflexivity says every event is in its own causal past and future; antisymmetry forbids closed causal loops (no time travel); transitivity says causality composes. These are the axioms of <code>PartialOrder</code>.
-</p>
-
-<p>
-<strong>(ii) Local finiteness.</strong> For every pair $x \leq y$, the interval $[x, y]$ is finite. Mathlib's <code>LocallyFiniteOrder</code> provides exactly this: the function <code>Finset.Icc x y</code> returns a <code>Finset C</code> for any $x, y$. This axiom encodes fundamental discreteness — it asserts that between any two causally related events, only finitely many events can intervene. Physically, this is the hypothesis that spacetime has a Planck-scale granularity.
-</p>
-
-<p>
-<strong>(iii) Countability.</strong> The underlying set $C$ is countable. This is a separability condition ensuring that a causal set does not contain uncountably many events, which would be physically unreasonable for a discrete structure approximating a finite region of spacetime.
-</p>
-
-<h2>2. Causal Intervals and Volume</h2>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Causal Interval).</span>
-Let $(C, \leq)$ be a causal set and $x, y \in C$. The <em>causal interval</em> (or Alexandrov set) is the finite set
-$$\operatorname{Icc}(x, y) := \{z \in C : x \leq z \leq y\}.$$
-</div>
-
-<p>
-In the Lean source this is defined as <code>Finset.Icc x y</code>, directly leveraging the <code>LocallyFiniteOrder</code> instance. The causal interval is the discrete analogue of the Alexandrov neighbourhood $J^+(x) \cap J^-(y)$ in a Lorentzian manifold — the set of all events in the causal future of $x$ and the causal past of $y$.
+A causal set, or <em>causet</em>, is defined to be precisely the conjunction of three Mathlib typeclasses. Writing $x \le y$ to mean "$x$ is in the causal past of $y$," the definition reads as follows.
 </p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Causal Volume).</span>
-The <em>causal volume</em> of the interval $[x, y]$ is its cardinality:
-$$V(x, y) := |\operatorname{Icc}(x, y)|.$$
+A <strong>causal set</strong> is a type $C$ equipped with the structure of a <code>PartialOrder</code> and a <code>LocallyFiniteOrder</code>, together with a <code>Countable</code> instance. Explicitly, the relation $\le$ on $C$ is:
+<ol>
+<li><em>reflexive</em> ($x \le x$), <em>antisymmetric</em> ($x \le y$ and $y \le x$ imply $x = y$), and <em>transitive</em> ($x \le y$ and $y \le z$ imply $x \le z$);</li>
+<li><em>locally finite</em>: for every $x, y \in C$ the interval $[x,y] = \{ z : x \le z \le y\}$ is a finite set; and</li>
+<li><em>countable</em>: $C$ injects into $\mathbb{N}$.</li>
+</ol>
 </div>
 
 <p>
-This is the central quantity connecting the combinatorics of causal sets to spacetime geometry. In the continuum approximation, if a causal set $C$ is a faithful embedding into a $d$-dimensional Lorentzian manifold $(M, g)$ via a Poisson sprinkling at density $\rho$, then for $x \leq y$ the expected cardinality is
-$$\mathbb{E}[V(x,y)] = \rho \cdot \operatorname{Vol}_g(J^+(x) \cap J^-(y)),$$
-where $\operatorname{Vol}_g$ denotes the spacetime volume computed from the metric $g$. At the fundamental Planck density $\rho = \ell_P^{-d}$, each element of the causal set contributes one Planck volume. This is the "number" half of the "order plus number equals geometry" principle.
+Each axiom carries physical content. Reflexivity is the convention that an event causally precedes itself. Antisymmetry forbids closed causal loops: if $x$ can influence $y$ and $y$ can influence $x$, they are the same event — there is no time travel. Transitivity is the composability of causal influence. These three are exactly the partial-order axioms, which is why $\le$ is the natural Lean encoding of the relativistic causal relation $J^-$.
 </p>
 
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Volume Monotonicity).</span>
-Let $(C, \leq)$ be a causal set and let $x, x', y, y' \in C$ with $x' \leq x$ and $y \leq y'$. Then
-$$V(x, y) \leq V(x', y').$$
+<p>
+Local finiteness is the genuinely quantum-gravitational axiom and the reason Mathlib's <code>LocallyFiniteOrder</code> is the perfect fit. In a Lorentzian spacetime the <em>Alexandrov interval</em> $J^+(x) \cap J^-(y)$ between two timelike-related events is a compact region of finite volume, but it contains a continuum of points. The causal set replaces that continuum by finitely many elements. The number of elements is to be the volume in fundamental (Planck) units. Local finiteness is thus the assertion that physical volumes are finite — that there is a smallest scale. As the module narrative observes, this is the Bekenstein bound read at the level of spacetime itself: a finite region holds finitely many bits, hence finitely many causal-set elements.
+</p>
+
+<p>
+Countability reflects the expectation that the observable universe, or any cosmological model with finite volume up to a finite proper time, contains at most countably many fundamental events. Together the three axioms make a causet the discrete shadow of a globally hyperbolic Lorentzian manifold.
+</p>
+
+<h2>Kinematical Vocabulary</h2>
+
+<p>
+With the kernel in place, the file builds the working vocabulary of the theory. The first object is the causal interval — the discrete Alexandrov set.
+</p>
+
+<div class="thm-env thm-definition">
+For $x, y$ in a causal set $C$, the <strong>causal interval</strong> is the Mathlib interval
+$$ \mathrm{causalInterval}(x,y) = [x,y] = \{ z \in C : x \le z \le y \}, $$
+realized as a <code>Finset.Icc</code> and finite by local finiteness. Its <strong>causal volume</strong> is the cardinality
+$$ \mathrm{causalVolume}(x,y) = \bigl| [x,y] \bigr| \in \mathbb{N}. $$
+</div>
+
+<p>
+The causal volume is the discrete incarnation of the volume-from-counting rule. In the continuum approximation one expects
+$$ \mathrm{causalVolume}(x,y) \;\approx\; \frac{V\bigl(J^+(x) \cap J^-(y)\bigr)}{\ell_P^{\,d}}, $$
+where $d$ is the spacetime dimension and $\ell_P$ the Planck length. Counting elements measures volume in Planck units; this is the "number" half of "order + number = geometry."
+</p>
+
+<p>
+On top of intervals sit the three combinatorial notions that translate geometric structures into order theory.
+</p>
+
+<div class="thm-env thm-definition">
+A <strong>link</strong> is an irreducible causal relation: $x$ and $y$ form a link if $x < y$ and $\mathrm{causalInterval}(x,y)$ has exactly two elements (namely $x$ and $y$, with nothing strictly between). Links are the edges of the Hasse diagram of the causet and represent nearest-neighbour, Planck-scale causal relations.
+</div>
+
+<div class="thm-env thm-definition">
+A <strong>chain</strong> is a finite subset $S \subseteq C$ that is totally ordered: for all $x, y \in S$, either $x \le y$ or $y \le x$. A chain is the discrete analog of a timelike curve, and the cardinality of the longest chain between two events approximates the proper time separating them.
+</div>
+
+<div class="thm-env thm-definition">
+An <strong>antichain</strong> is a finite subset $S \subseteq C$ of mutually unrelated elements: for all distinct $x, y \in S$, neither $x \le y$ nor $y \le x$. An antichain is the discrete analog of a spacelike slice or Cauchy surface; its width estimates the spatial volume of the slice.
+</div>
+
+<p>
+Finally, the past and future sets of an event collect everything that could have caused it, or that it could cause. These require the ambient causet to be a <code>Fintype</code> with decidable order so that the filtered universe is itself a <code>Finset</code>:
+$$ \mathrm{causalPast}(x) = \{ z : z \le x \}, \qquad \mathrm{causalFuture}(x) = \{ z : x \le z \}. $$
+</p>
+
+<h2>Elementary Theorems and Their Proofs</h2>
+
+<p>
+Every theorem in this module is discharged by elementary <code>Finset</code> and order reasoning; none is left open. We record the structurally significant ones with complete arguments, since they establish that the discrete vocabulary behaves as the geometric intuition demands.
+</p>
+
+<p>
+The degenerate cases anchor the definitions: the empty set and singletons are both chains and antichains (the latter vacuously, there being no distinct pairs), and a link forces strict order. We turn to the two results that carry real geometric meaning — the monotonicity of volume and of the causal past.
+</p>
+
+<div class="thm-env thm-lemma">
+<strong>(Monotonicity of causal volume.)</strong> If $x' \le x$ and $y \le y'$, then
+$$ \mathrm{causalVolume}(x,y) \;\le\; \mathrm{causalVolume}(x',y'). $$
 </div>
 
 <div class="thm-proof">
-<strong>Proof.</strong>
-If $z \in \operatorname{Icc}(x, y)$, then $x \leq z \leq y$. Since $x' \leq x$ and $y \leq y'$, transitivity gives $x' \leq z \leq y'$, so $z \in \operatorname{Icc}(x', y')$. Thus $\operatorname{Icc}(x, y) \subseteq \operatorname{Icc}(x', y')$, and the cardinality inequality follows from monotonicity of $|\cdot|$ on finite sets.&nbsp;&#8718;
+Unfolding the definitions, it suffices to show the inclusion of intervals $[x,y] \subseteq [x',y']$ and apply <code>Finset.card_le_card</code>. Let $z \in [x,y]$, so $x \le z$ and $z \le y$. By transitivity with the hypotheses, $x' \le x \le z$ gives $x' \le z$, and $z \le y \le y'$ gives $z \le y'$. Hence $z \in [x',y']$. Cardinality is monotone under inclusion of finite sets, so the volumes compare as claimed.
 </div>
 
 <p>
-In the Lean source, this is proved via <code>Finset.card_le_card</code> applied to the inclusion <code>Finset.Icc_subset_Icc</code> deduced from the hypotheses <code>hx : x' ≤ x</code> and <code>hy : y ≤ y'</code>.
+This lemma is the discrete reflection of the geometric fact that enlarging an Alexandrov interval enlarges its volume — a basic consistency check on volume-from-counting. The same transitive bookkeeping yields a positivity statement: whenever $x \le y$, the left endpoint $x$ belongs to $[x,y]$, so $\mathrm{causalVolume}(x,y) \ge 1$; and $\mathrm{causalVolume}(x,x) = 1$ exactly, since $\mathrm{Icc}(x,x) = \{x\}$.
 </p>
 
-<h2>3. Links: The Planck-Scale Edges</h2>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Link).</span>
-Two elements $x, y$ of a causal set form a <em>link</em>, written $x \prec\!\!\!\cdot\; y$, if $x < y$ and there is no element $z$ with $x < z < y$. Equivalently,
-$$\operatorname{IsLink}(x, y) \iff x < y \;\wedge\; |\operatorname{Icc}(x, y)| = 2.$$
-</div>
-
-<p>
-The equivalence is immediate: the interval $[x, y]$ always contains $x$ and $y$ (by reflexivity and the assumption $x \leq y$). The condition $|[x, y]| = 2$ asserts these are the <em>only</em> elements, so there is no $z$ strictly between them. Links are the edges of the Hasse diagram of the partial order. Physically, a link represents a direct Planck-scale causal connection — the most elementary causal relation, with no intermediate events.
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Link Interval Cardinality).</span>
-If $\operatorname{IsLink}(x, y)$, then $|\operatorname{Icc}(x, y)| = 2$.
+<div class="thm-env thm-lemma">
+<strong>(Monotonicity of past and future.)</strong> If $x \le y$ then
+$$ \mathrm{causalPast}(x) \subseteq \mathrm{causalPast}(y), \qquad \mathrm{causalFuture}(y) \subseteq \mathrm{causalFuture}(x). $$
 </div>
 
 <div class="thm-proof">
-<strong>Proof.</strong>
-By definition, $\operatorname{IsLink}(x, y)$ is the conjunction $x < y \;\wedge\; |\operatorname{Icc}(x, y)| = 2$, so the conclusion is the second projection.&nbsp;&#8718;
+For the past, suppose $z \in \mathrm{causalPast}(x)$, i.e. $z \le x$. Transitivity with $x \le y$ gives $z \le y$, so $z \in \mathrm{causalPast}(y)$. The future statement is dual: if $z \in \mathrm{causalFuture}(y)$ then $y \le z$, and $x \le y \le z$ gives $x \le z$, so $z \in \mathrm{causalFuture}(x)$. Both inclusions are immediate consequences of transitivity, with the filtered <code>Finset</code> membership unfolded by <code>Finset.mem_filter</code>.
 </div>
 
 <p>
-While trivial, this theorem serves as a sanity check and a convenient extraction lemma in downstream proofs that pattern-match on the link predicate.
+The reversal of inclusion direction between past and future is exactly the time-asymmetry of causality made combinatorial: moving an event later in causal time enlarges its past and shrinks its future. That these lemmas follow from transitivity alone — no finiteness, no countability — underscores that the causal-cone structure is purely order-theoretic, precisely the content the Malament program exploits.
 </p>
 
-<h2>4. Chains, Antichains, and Spacetime Decomposition</h2>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Chain).</span>
-A finite subset $S \subseteq C$ is a <em>chain</em> if it is totally ordered:
-$$\operatorname{IsChain}(S) \iff \forall\, x, y \in S,\; x \leq y \;\lor\; y \leq x.$$
-</div>
+<h2>It from Bit: The Bekenstein Connection</h2>
 
 <p>
-A chain is the discrete analogue of a <em>timelike curve</em> — a sequence of events, each in the causal future of the previous one. The length of the longest chain between two events $x$ and $y$ approximates the <em>proper time</em> (geodesic length) between them in Planck units. This is a deep combinatorial fact: the metric information of a Lorentzian manifold is encoded in the order-theoretic structure of longest chains.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Antichain).</span>
-A finite subset $S \subseteq C$ is an <em>antichain</em> if no two distinct elements are causally related:
-$$\operatorname{IsAntichain}(S) \iff \forall\, x, y \in S,\; x \neq y \implies \neg(x \leq y) \;\wedge\; \neg(y \leq x).$$
-</div>
-
-<p>
-An antichain is the discrete analogue of a <em>spacelike hypersurface</em> (Cauchy surface). All elements of an antichain are mutually spacelike-separated; none can causally influence any other. The maximum antichain width — the size of the largest antichain in a causal interval — provides an estimate of the spatial volume of the corresponding spacelike slice.
-</p>
-
-<p>
-Together, chains and antichains furnish a discrete analogue of the $3+1$ decomposition of spacetime: chains extend in the "time" direction, antichains extend in the "space" directions. Dilworth's theorem (not formalized in this module, but available in combinatorics) states that the minimum number of antichains needed to partition a finite partially ordered set equals the length of the longest chain, providing a precise relationship between timelike depth and spacelike width.
+The module makes Wheeler's "It from Bit" thesis literal. Each causal relation $x \le y$ is a single binary fact, one bit; the totality of these bits <em>is</em> the spacetime. The number of bits in a region cannot exceed what the Bekenstein bound permits, and the file records the analytic kernel of that statement.
 </p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Empty Set is a Chain).</span>
-$\operatorname{IsChain}(\varnothing)$.
+For all real $R, E > 0$, the Bekenstein cardinality bound $\exp(2\pi R E)$ is strictly positive:
+$$ 0 < \exp(2\pi R E). $$
 </div>
 
 <div class="thm-proof">
-<strong>Proof.</strong>
-The predicate $\operatorname{IsChain}(S)$ is universally quantified over elements of $S$. When $S = \varnothing$, the quantifier is vacuously true.&nbsp;&#8718;
-</div>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Empty Set is an Antichain).</span>
-$\operatorname{IsAntichain}(\varnothing)$.
-</div>
-
-<div class="thm-proof">
-<strong>Proof.</strong>
-Vacuously true, by the same argument.&nbsp;&#8718;
-</div>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Singleton is a Chain).</span>
-For any $x \in C$, the singleton $\{x\}$ is a chain.
-</div>
-
-<div class="thm-proof">
-<strong>Proof.</strong>
-Let $a, b \in \{x\}$. Then $a = x = b$, so $a \leq b$ by reflexivity.&nbsp;&#8718;
-</div>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Singleton is an Antichain).</span>
-For any $x \in C$, the singleton $\{x\}$ is an antichain.
-</div>
-
-<div class="thm-proof">
-<strong>Proof.</strong>
-The antichain condition requires $a \neq b$ for $a, b \in \{x\}$. Since a singleton has only one element, the hypothesis $a \neq b$ is never satisfied, and the statement is vacuously true.&nbsp;&#8718;
+Immediate from <code>Real.exp_pos</code>: the real exponential is everywhere positive. The hypotheses $R, E > 0$ are recorded but not needed for positivity; they fix the physical regime in which the bound $n \le \exp(2\pi R E)$ on the number of causal-set elements is asserted.
 </div>
 
 <p>
-That singletons are simultaneously chains and antichains reflects the fact that an isolated event has no intrinsic timelike or spacelike character — it is only the <em>relations</em> between events that distinguish temporal from spatial directions.
+The theorem is modest — it certifies that the bound is a well-formed positive quantity — but its placement is the point. Local finiteness of the causet is, physically, the assertion that a region of radius $R$ and energy $E$ holds at most $\exp(2\pi R E)$ elements. The full Bekenstein inequality lives in the companion module <code>BekensteinBound.lean</code>; here we record only that causal-set discreteness and the holographic bound are two faces of one principle.
 </p>
 
-<h2>5. Causal Pasts and Futures</h2>
+<h2>The Frontier: Two Honest Placeholders</h2>
 
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Causal Past and Future).</span>
-For a causal set $C$ that is additionally a finite type with decidable ordering, the <em>causal past</em> and <em>causal future</em> of an element $x \in C$ are:
-$$J^-(x) := \{z \in C : z \leq x\}, \qquad J^+(x) := \{z \in C : x \leq z\}.$$
+<p>
+The file is scrupulous about what it has <em>not</em> proved. Two statements stand as opaque placeholder axioms rather than as fictitious theorems, so that the library's audit surfaces them as genuine Mathlib-debt. We present them honestly as open formalization problems.
+</p>
+
+<p>
+The first is the very credo of the subject. The proposition <code>CausalSetDeterminesGeometry</code> is declared <code>opaque</code> — deliberately <em>not</em> definitionally equal to <code>True</code>, so it cannot be mistaken for content-free — and the statement that it holds is introduced as the axiom <code>order_plus_number_eq_geometry</code>.
+</p>
+
+<div class="thm-open-problem" data-difficulty="research-level">
+<span class="difficulty-badge">research-level</span>
+<strong>Order + Number = Geometry (Malament + volume-from-counting).</strong> Formalize and prove: given a past- and future-distinguishing Lorentzian manifold $M$ and a faithful order-embedding of a causal set $C$ into its causal structure, the causal order together with the counting volume determines the metric on $M$ up to isometry.
+<p>
+<strong>Known approach.</strong> The conformal half is Malament's 1977 theorem (building on Hawking–King–McCarthy 1976): a bijection preserving the causal relation in both directions between distinguishing spacetimes is a smooth conformal isometry, fixing the metric up to a positive scalar field $\Omega^2(x)$. The volume half fixes $\Omega$: the counting measure assigns each Planck-scale Alexandrov interval unit volume, and matching this to the metric volume element pins down the conformal factor pointwise. Combined, order and number determine $g_{\mu\nu}$.
+</p>
+<p>
+<strong>Difficulty.</strong> The obstruction is infrastructural: Lean's Mathlib does not yet contain Lorentzian differential geometry — no Lorentzian metric, no causal cones on manifolds, no distinguishing condition, no conformal isometry. The statement cannot even be typed until that machinery exists. This is why the module stops at an opaque placeholder: when the geometry lands upstream, the opaque <code>Prop</code> is to be unfolded into the concrete Malament-plus-counting statement and the axiom replaced by a real proof. The intermediate sprinkling and convergence questions (whether a faithful embedding exists, and in what statistical sense the discrete order approximates the continuum) are themselves active research, surveyed in Surya (2019).
+</p>
 </div>
 
 <p>
-These are the discrete analogues of the causal past $J^-(x)$ and causal future $J^+(x)$ of an event in a Lorentzian manifold. The additional hypotheses — <code>Fintype C</code> and <code>DecidableLE C</code> — are needed to compute these as <code>Finset</code>s by filtering over the full universe of elements. In a general (infinite) causal set, the causal past and future are infinite sets and would require a different formalization (e.g., as <code>Set C</code> rather than <code>Finset C</code>).
+The second placeholder concerns the combinatorics internal to finite partial orders. The narrative records a proposition <code>DilworthHolds</code>, again as an opaque <code>Prop</code> awaiting upstream support, capturing Dilworth's theorem.
 </p>
 
+<div class="thm-open-problem" data-difficulty="medium">
+<span class="difficulty-badge">medium</span>
+<strong>Dilworth's theorem for causal sets.</strong> In any finite causal set, the minimum number of chains needed to cover the set equals the maximum size of an antichain.
 <p>
-The causal past $J^-(x)$ is a fundamental invariant of an element in a causal set. A key principle in the causal set programme — sometimes called the <em>past determines the future</em> principle — asserts that the structure of a causal set element is entirely characterized by its past. This underlies the classical sequential growth (CSG) dynamics of Rideout and Sorkin, where new elements are added one at a time, and the probability of each addition depends only on the causal pasts of existing elements.
+<strong>Known approach.</strong> Dilworth's theorem is a classical result of finite order theory, provable by König's theorem on bipartite matchings or by induction on the order's size. Physically it relates the decomposition of a region into timelike threads (chains) to the size of its largest spacelike slice (antichain) — a discrete max-flow/min-cut duality between causal paths and Cauchy surfaces.
+</p>
+<p>
+<strong>Difficulty.</strong> Medium, and the obstruction is again upstream availability rather than mathematical depth: a fully general Dilworth decomposition is not yet in Mathlib in a form directly usable for the <code>CausalSet</code> typeclass. The result is purely combinatorial — no Lorentzian geometry is needed — so it is the more tractable of the two placeholders and a natural target once the finite-order library matures. Its proof would let downstream modules reason quantitatively about the chain/antichain trade-off underlying dimension estimators and slice volumes.
+</p>
+</div>
+
+<p>
+Beyond these two, the deeper open questions of the field sit one layer further out and are handled — or awaited — in downstream modules. The <em>Hauptvermutung</em> (fundamental conjecture) asserts that a single causal set cannot be faithfully embedded into two macroscopically distinct continuum spacetimes; the Kleitman–Rothschild theorem warns that "most" finite posets are three-layered and utterly unlike a manifold, so dynamics (classical sequential growth, the Benincasa–Dowker action) must do the work of selecting manifold-like causets. These are flagged in the dashboard metadata as blocked work; the present file supplies the definitions on which all of them rest.
 </p>
 
-<h2>6. Physical Significance and the Hauptvermutung</h2>
+<h2>Outlook</h2>
 
 <p>
-The definitions laid out in this module — causal interval, volume, link, chain, antichain — are the elementary building blocks for the deep theorems that connect causal set combinatorics to continuum spacetime geometry. Let us briefly survey the key results that motivate this formalization, even though their proofs go well beyond the present module.
-</p>
-
-<p>
-<strong>Malament's theorem (1977).</strong> Let $(M_1, g_1)$ and $(M_2, g_2)$ be two past- and future-distinguishing spacetimes. If there is a bijection $\phi: M_1 \to M_2$ preserving the causal order (i.e., $\phi$ and $\phi^{-1}$ both preserve $\leq$), then $\phi$ is a conformal isometry: $\phi^* g_2 = \Omega^2 g_1$ for some positive function $\Omega$. In other words, the partial order <em>alone</em> determines the spacetime up to a local rescaling. This is the mathematical justification for encoding spacetime geometry as a partial order.
-</p>
-
-<p>
-<strong>The Hauptvermutung of causal set theory.</strong> This is the central conjecture: if a causal set $C$ can be faithfully embedded (via Poisson sprinkling) into two distinct Lorentzian manifolds $(M_1, g_1)$ and $(M_2, g_2)$, then $M_1$ and $M_2$ are approximately isometric (in an appropriate sense). This asserts that a causal set determines a <em>unique</em> continuum spacetime, not just up to conformal equivalence but up to full isometry — because the element counting provides the volume information that fixes the conformal factor.
-</p>
-
-<p>
-<strong>Dimensional estimators.</strong> Given only the combinatorial data of a causal set — cardinalities of intervals, lengths of chains, sizes of antichains — one can estimate the dimension of the continuum spacetime it approximates. The Myrheim–Meyer dimension estimator uses the relation
-$$d \;\approx\; f^{-1}\!\!\left(\frac{\langle |\operatorname{Icc}(x,y)| \rangle}{\binom{n}{2}}\right)$$
-where $f(d)$ is a known function of the dimension and $n$ is the number of elements. This remarkable fact — that a purely order-theoretic quantity encodes the spacetime dimension — is the basis for the <em>dimensional emergence</em> module that this module feeds into.
-</p>
-
-<p>
-<strong>Longest chain as proper time.</strong> For a causal set faithfully embedded in $d$-dimensional Minkowski space, the length of the longest chain between two timelike-separated events $x$ and $y$ satisfies
-$$\ell_{\max}(x, y) \;\approx\; m_d \cdot (\rho \cdot \tau(x,y)^d)^{1/d}$$
-where $\tau(x,y)$ is the proper time, $\rho$ is the sprinkling density, and $m_d$ is a dimension-dependent constant. The chain formalized in this module — a totally ordered finite subset — is thus the combinatorial object whose extremal cardinality recovers the Lorentzian distance function.
-</p>
-
-<h2>7. Formalization Notes</h2>
-
-<p>
-The present module is purely definitional and contains only elementary theorems. All statements are fully proved in Lean 4 with no uses of <code>sorry</code>. The formalization strategy is deliberately conservative: it relies entirely on Mathlib's existing order theory infrastructure (<code>PartialOrder</code>, <code>LocallyFiniteOrder</code>, <code>Finset.Icc</code>, <code>Finset.card</code>) rather than developing custom combinatorial machinery. This ensures maximal compatibility with downstream Mathlib lemmas.
-</p>
-
-<p>
-Several design decisions are worth noting:
-</p>
-
-<p>
-<strong>Type class design.</strong> The <code>CausalSet</code> class extends both <code>PartialOrder</code> and <code>LocallyFiniteOrder</code>, with <code>Countable</code> as an instance field rather than a superclass extension. This allows Lean's instance resolution to automatically infer countability when a <code>CausalSet</code> instance is present.
-</p>
-
-<p>
-<strong>Finset vs. Set.</strong> The definitions of chains, antichains, and causal intervals all use <code>Finset C</code> rather than <code>Set C</code>. This is computationally advantageous — cardinalities are natural numbers, membership is decidable — and physically appropriate, since finite subsets are the natural objects in a locally finite structure. The causal past and future use <code>Finset</code> as well, but require the additional hypotheses <code>Fintype C</code> and <code>DecidableLE C</code> to filter over the universe. Future extensions may provide <code>Set</code>-valued versions for infinite causal sets.
-</p>
-
-<p>
-<strong>Absence of dynamics.</strong> This module provides only the kinematical framework — the arena in which causal set dynamics takes place. The dynamics itself (classical sequential growth models, the Benincasa-Dowker action, quantum measure theory) is deferred to later modules. The present definitions are chosen to be agnostic about the dynamical law, serving as a common foundation for multiple approaches.
-</p>
-
-<h2>8. Connections Within PhysProof</h2>
-
-<p>
-This module is a prerequisite for several downstream developments in the PhysProof library:
-</p>
-
-<p>
-<strong>Causal Embedding</strong> (<code>causal_embedding</code>). An order-preserving injection from a causal set into a Lorentzian manifold. The definitions of causal interval and volume from this module provide the combinatorial side of the embedding correspondence.
-</p>
-
-<p>
-<strong>Dimensional Emergence</strong> (<code>dimensional_emergence</code>). The Myrheim–Meyer dimension estimator and related constructions that extract a spacetime dimension from the order-theoretic data formalized here — specifically, from statistics of causal interval cardinalities.
-</p>
-
-<p>
-<strong>Bekenstein Bound</strong>. The connection between local finiteness and the Bekenstein entropy bound: the number of causal set elements in a region bounded by $\exp(2\pi RE)$ is precisely the local finiteness axiom viewed through the lens of black hole thermodynamics.
+This module is foundational in the literal sense: it is the type-theoretic bedrock from which every other pregeometry module is built — causal embeddings, dimensional emergence, the Benincasa–Dowker action, classical sequential growth, and sprinkling all take <code>CausalSet</code> as their basic object. Its design philosophy is to claim nothing it cannot prove. The kinematical lemmas are fully verified by elementary <code>Finset</code> arguments; the two physical theorems that need geometry or heavier combinatorics are quarantined as opaque placeholders that the audit will not mistake for proofs. In a library aimed ultimately at the Yang–Mills mass gap, where the temptation to assume what one wishes were true is constant, this honesty about the frontier is itself part of the mathematics. Spacetime, on this proposal, is a database of yes/no causal facts — and the database, so far, is exactly as large as what we have actually proved about it.
 </p>
 
 <h2>References</h2>
 
 <ol>
-<li>L. Bombelli, J. Lee, D. Meyer, and R. D. Sorkin, "Space-time as a causal set," <em>Phys. Rev. Lett.</em> <strong>59</strong> (1987) 521–524. <a href="https://doi.org/10.1103/PhysRevLett.59.521">doi:10.1103/PhysRevLett.59.521</a></li>
-<li>D. B. Malament, "The class of continuous timelike curves determines the topology of spacetime," <em>J. Math. Phys.</em> <strong>18</strong> (1977) 1399–1404. <a href="https://doi.org/10.1063/1.523436">doi:10.1063/1.523436</a></li>
-<li>R. D. Sorkin, "Causal sets: Discrete gravity," in <em>Lectures on Quantum Gravity</em>, ed. A. Gomberoff and D. Marolf (Springer, 2005). <a href="https://arxiv.org/abs/gr-qc/0309009">arXiv:gr-qc/0309009</a></li>
-<li>S. Surya, "The causal set approach to quantum gravity," <em>Living Rev. Relativ.</em> <strong>22</strong> (2019) 5. <a href="https://doi.org/10.1007/s41114-019-0023-1">doi:10.1007/s41114-019-0023-1</a></li>
-<li>S. W. Hawking, A. R. King, and P. J. McCarthy, "A new topology for curved space–time which incorporates the causal, differential, and conformal structures," <em>J. Math. Phys.</em> <strong>17</strong> (1976) 174–181.</li>
+<li>R. Bombelli, J. Lee, D. Meyer, R. D. Sorkin, "Space-time as a causal set," <em>Phys. Rev. Lett.</em> <strong>59</strong> (1987) 521–524. <a href="https://doi.org/10.1103/PhysRevLett.59.521">doi:10.1103/PhysRevLett.59.521</a>.</li>
+<li>D. Malament, "The class of continuous timelike curves determines the topology of spacetime," <em>J. Math. Phys.</em> <strong>18</strong> (1977) 1399–1404. <a href="https://doi.org/10.1063/1.523436">doi:10.1063/1.523436</a>.</li>
+<li>S. Surya, "The causal set approach to quantum gravity," <em>Living Rev. Relativ.</em> <strong>22</strong> (2019) 5. <a href="https://doi.org/10.1007/s41114-019-0023-1">doi:10.1007/s41114-019-0023-1</a>.</li>
+<li>R. D. Sorkin, "Causal sets: Discrete gravity (Notes for the Valdivia Summer School)," arXiv:gr-qc/0309009 (2003). <a href="https://arxiv.org/abs/gr-qc/0309009">arXiv:gr-qc/0309009</a>.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

@@ -81,172 +81,163 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Superdense Coding: Channel Capacity Beyond the Classical Limit</h2>
+<h2>Superdense Coding — Channel Capacity Beyond the Classical Limit</h2>
 
-<p><em>A formal verification of the superdense-coding capacity hierarchy in PhysProof, certifying that the Barreiro–Wei–Kwiat (2008) hyperentanglement experiment strictly beats the Lütkenhaus–Calsamiglia–Suominen (1999) linear-optics no-go bound while respecting the Bennett–Wiesner (1992) quantum ceiling — even at the worst edges of its $1\sigma$ uncertainty band.</em></p>
+<p>Among the founding results of quantum information theory, superdense coding occupies a peculiar and instructive place. It is not the most famous of the entanglement protocols — that honor probably belongs to teleportation — but it is arguably the cleanest demonstration that entanglement is not merely a curiosity of correlation statistics but a <em>fungible communication resource</em>, something that can be spent to do work that no classical channel could do. The headline claim is deceptively simple: if Alice and Bob have shared an entangled pair in advance, then Alice can transmit two classical bits of information to Bob while physically sending him only a single qubit. A bare qubit channel, by the Holevo bound, carries at most one classical bit per use. Superdense coding doubles this, and the doubling is paid for entirely by the prior entanglement.</p>
 
-<h2>1. Expository Overview</h2>
+<p>This PhysProof module does not formalize the protocol's full Hilbert-space mechanics; it formalizes the <em>capacity ledger</em> — the three numbers that bracket what is theoretically possible, what is experimentally achievable with the simplest optics, and what one particular landmark experiment actually measured. The module encodes these as three <code>Measurement</code> structures carrying rational literals, wraps each in a <code>TestablePrediction</code> instance pinning it to a theoretical interval, and then proves a strict three-tier capacity hierarchy entirely by <code>norm_num</code>. The result is a small but complete verified record: zero <code>sorry</code> placeholders, zero axioms beyond Lean's kernel. Every numerical inequality below is a theorem checked against the kernel, not an assertion.</p>
 
-<p>Consider the following information-theoretic puzzle. Alice wishes to communicate a string of classical bits to Bob, but the only channel between them transmits a single two-level quantum system — a qubit. How many classical bits can she send per qubit?</p>
+<h2>The Bennett–Wiesner Protocol</h2>
 
-<p>The answer, in a world without entanglement, is exactly one. This is the content of the Holevo bound applied to a single qubit: the dimension of the encoding space is two, and the mutual information between Alice's message and Bob's measurement outcome cannot exceed $\log_2 2 = 1$ bit. From a classical-information standpoint, a qubit is no better than a bit.</p>
+<p>The 1992 protocol of Bennett and Wiesner runs as follows. Alice and Bob share one maximally entangled pair, conventionally the Bell state</p>
 
-<p>Bennett and Wiesner discovered in 1992 that this conclusion changes dramatically if Alice and Bob have <em>shared prior entanglement</em>. Suppose they each hold one qubit of a Bell pair</p>
-$$|\Phi^+\rangle = \frac{1}{\sqrt{2}}\bigl(|00\rangle + |11\rangle\bigr).$$
-<p>Alice then applies one of four Pauli unitaries $\{I, X, Z, XZ\}$ to her qubit. These four operations map $|\Phi^+\rangle$ to the four mutually orthogonal Bell states:</p>
-$$I \otimes I \cdot |\Phi^+\rangle = |\Phi^+\rangle, \quad X \otimes I \cdot |\Phi^+\rangle = |\Psi^+\rangle,$$
-$$Z \otimes I \cdot |\Phi^+\rangle = |\Phi^-\rangle, \quad XZ \otimes I \cdot |\Phi^+\rangle = |\Psi^-\rangle.$$
-<p>Alice then sends her single qubit to Bob, who now holds both halves of an unknown Bell state. Performing a <em>Bell-state measurement</em> (BSM) on the pair, Bob extracts a $\log_2 4 = 2$-bit outcome. Net result: <strong>one qubit transmitted, two classical bits delivered</strong>. The Holevo capacity of the qubit channel has doubled.</p>
+$$|\Phi^+\rangle = \frac{1}{\sqrt{2}}\big(|00\rangle + |11\rangle\big).$$
 
-<p>This protocol — superdense coding — is one of the most elegant demonstrations that entanglement is a genuine information-theoretic resource. It is also, perhaps surprisingly, fragile in practice. Realizing the 2 bits/qubit rate requires the ability to discriminate all four Bell states with unit probability. In a linear-optics implementation (using only beamsplitters, phase shifters, and single-photon detectors), this turns out to be impossible: Lütkenhaus, Calsamiglia and Suominen proved in 1999 that any such apparatus distinguishes at most three of the four Bell states unambiguously. The achievable capacity is therefore capped at</p>
-$$C_{\text{lin-opt}} \;=\; \log_2 3 \;\approx\; 1.585 \;\;\text{bits/qubit}.$$
-<p>The first experimental realization, by Mattle, Weinfurter, Kwiat and Zeilinger (1996), achieved roughly $1.13$ bits/qubit, comfortably above the classical bound of $1$ but well below the linear-optics ceiling of $\log_2 3$ once detector inefficiency was accounted for.</p>
+<p>Alice holds the first qubit, Bob the second. To send one of four messages $m \in \{00, 01, 10, 11\}$, Alice applies one of the four Pauli operators to <em>her</em> qubit alone:</p>
 
-<p>The decisive step came in 2008. Barreiro, Wei and Kwiat circumvented the Lütkenhaus no-go theorem by exploiting <em>hyperentanglement</em>: each photon carries information simultaneously in two independent degrees of freedom (polarization and orbital angular momentum), so the effective two-photon Hilbert space is $4\otimes 4$-dimensional rather than $2\otimes 2$. Within this enlarged space, linear-optics BSM can resolve more than three of the relevant joint states. Barreiro et al. measured a channel capacity of</p>
-$$C_{\text{Barreiro}} \;=\; 1.630 \pm 0.006 \;\;\text{bits/qubit},$$
-<p>strictly exceeding $\log_2 3$ and approaching the Bennett–Wiesner maximum of $2$.</p>
+$$I,\ X = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix},\ Z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix},\ XZ = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}.$$
 
-<p>The PhysProof module <code>SuperDenseCodingTest.lean</code> formalizes this three-tier hierarchy — linear-optics bound, Barreiro experimental value, Bennett–Wiesner quantum maximum — as machine-checked rational inequalities together with a Popper-style falsifier asserting that any measured rate exceeding $2$ bits/qubit would violate quantum mechanics. The capstone result is a long-chain theorem proving that the entire Barreiro $1\sigma$ band $[1.61, 1.65]$ lies strictly between the linear-optics upper edge $1.586$ and the quantum ceiling $2$, so that the experimental claim is robust to its full reported uncertainty.</p>
+<p>Because the Pauli operators rotate $|\Phi^+\rangle$ into the four mutually orthogonal Bell states,</p>
 
-<h2>2. Formal Framework</h2>
+$$(I \otimes I)|\Phi^+\rangle = |\Phi^+\rangle, \quad (X \otimes I)|\Phi^+\rangle = |\Psi^+\rangle, \quad (Z \otimes I)|\Phi^+\rangle = |\Phi^-\rangle, \quad (XZ \otimes I)|\Phi^+\rangle = |\Psi^-\rangle,$$
 
-<p>All three benchmark values are encoded as instances of a common <code>Measurement</code> record carrying a rational central value, a non-negative rational uncertainty, provenance metadata (DOI, source, year), and a physical dimension tag. Because every observable here is a rate of bits per transmitted qubit, the dimension is set to <code>Dimension.dimensionless</code> throughout.</p>
+<p>Alice's single local operation has steered the <em>joint</em> two-qubit state into one of four perfectly distinguishable global states. She now sends her one qubit to Bob. Bob, holding both halves, performs a Bell-state measurement — a joint projective measurement onto the orthonormal Bell basis $\{|\Phi^+\rangle, |\Psi^+\rangle, |\Phi^-\rangle, |\Psi^-\rangle\}$ — and reads off which of four equiprobable outcomes occurred, recovering $\log_2 4 = 2$ bits. The remarkable feature is that the information was never localized in the transmitted qubit: examined on its own, Alice's qubit is in the maximally mixed state $\tfrac12 I$ regardless of her message. The two bits live in the correlation, and become legible only when the transmitted qubit is reunited with Bob's pre-shared half.</p>
+
+<p>The capacity figure of merit is the number of classical bits decoded per qubit physically sent through the channel. For the ideal protocol this is exactly $2$ bits/qubit. We record it as a definitional ceiling.</p>
 
 <div class="thm-env thm-definition">
-<strong>(Measurement interval).</strong> Given a measurement $m = (v, u)$ with central value $v \in \mathbb{Q}$ and uncertainty $u \in \mathbb{Q}_{\geq 0}$, the <em>$1\sigma$ interval</em> is
-$$I(m) \;=\; [v - u,\; v + u] \;\subset\; \mathbb{R}.$$
-A measurement is <em>consistent with</em> a theoretical bound $B \subseteq \mathbb{R}$ when $v \in B$; equivalently for closed intervals $B = [a,b]$, when $a \leq v \leq b$.
+The <strong>quantum-maximum superdense-coding capacity</strong> is the rate achieved by an ideal four-outcome Bell-state measurement, $C_{\max} = 2$ bits per transmitted qubit. In Lean this is <code>sdc_quantum_theoretical_maximum</code>, a dimensionless <code>Measurement</code> with $\text{value} = 2$ and $\text{uncertainty} = 0$ — the vanishing uncertainty reflects that this is a protocol bound, not an empirical reading.
 </div>
+
+<h2>The Experimental Obstruction: Linear-Optics Bell Measurement</h2>
+
+<p>The bottleneck in any photonic realization is the Bell-state measurement. Distinguishing all four Bell states requires resolving the joint two-photon state, but the natural toolbox of quantum optics — beamsplitters, wave plates, and photodetectors, collectively "linear optics" — is fundamentally limited. Lütkenhaus, Calsamiglia, and Suominen proved in 1999 a no-go theorem: with only linear-optical elements and photon counting (no ancillary entanglement, no nonlinearity), at most three of the four Bell states can be <em>unambiguously</em> distinguished. The states $|\Psi^+\rangle$ and $|\Psi^-\rangle$ produce distinct coincidence signatures, but $|\Phi^+\rangle$ and $|\Phi^-\rangle$ collapse into a common, indistinguishable outcome.</p>
+
+<p>If a receiver can resolve only three of the four signals, the channel effectively transmits a ternary alphabet, and the achievable capacity is capped at</p>
+
+$$C_{\text{lin}} = \log_2 3 \approx 1.58496 \ \text{bits/qubit}.$$
+
+<p>This is strictly below the quantum maximum of $2$ but strictly above the bare-channel Holevo bound of $1$ — the entanglement still buys a real advantage, just not the full doubling. The 1996 Innsbruck experiment of Mattle, Weinfurter, Kwiat, and Zeilinger, the first realization of superdense coding, operated under exactly this constraint (compounded by detector inefficiency) and reached roughly $1.13$ bits/qubit. We record the linear-optics ceiling as a rational truncation of $\log_2 3$.</p>
 
 <div class="thm-env thm-definition">
-<strong>(The three SDC benchmarks).</strong> The module defines:
-<ul>
-<li><code>barreiro_2008_sdc_capacity</code>: $v = 163/100$, $u = 2/100$. Theoretical band $[1.5, 2]$.</li>
-<li><code>sdc_linear_optics_classical_bound</code>: $v = 1585/1000$, $u = 1/1000$. Theoretical band $[1.584, 1.586]$.</li>
-<li><code>sdc_quantum_theoretical_maximum</code>: $v = 2$, $u = 0$. Theoretical band $\{2\}$.</li>
-</ul>
-The Barreiro central value $163/100$ is a slightly conservative rendering of the published $1.630$; the assigned uncertainty $2/100$ is correspondingly conservative relative to the experimental $\pm 0.006$, leaving room for the rational-literal rounding.
+The <strong>linear-optics classical bound</strong> is $C_{\text{lin}} = \log_2 3 \approx 1.585$ bits per transmitted qubit, the Lütkenhaus–Calsamiglia–Suominen cap on distinguishability via beamsplitters and photon counting. In Lean it is <code>sdc_linear_optics_classical_bound</code>, with $\text{value} = 1585/1000$ and a $\pm 1/1000$ truncation uncertainty representing the three-digit rational approximation to the irrational $\log_2 3$.
 </div>
 
-<h2>3. The Capacity Hierarchy</h2>
+<p>A short remark on the modeling choice: $\log_2 3$ is irrational, so it cannot be a Lean rational literal exactly. The module sidesteps any need for transcendence machinery by storing the three-digit decimal $1.585$ and assigning a $\pm 0.001$ uncertainty that honestly captures the truncation. The <code>TestablePrediction</code> interval $[1.584, 1.586]$ is correspondingly tight; since $1.58496\ldots$ lies inside it, the rational model faithfully brackets the true value without claiming more precision than the literal warrants.</p>
 
-<p>The mathematical content of the module reduces to three strict rational inequalities organized into a single hierarchy. All proofs are immediate by <code>norm_num</code> after unfolding the definitions; we record them as theorems because their <em>statements</em> carry the physical meaning.</p>
+<h2>Beating the Bound: Hyperentanglement</h2>
+
+<p>The linear-optics no-go theorem is a statement about a <em>single</em> degree of freedom — typically photon polarization. Barreiro, Wei, and Kwiat recognized in 2008 that the obstruction can be circumvented by encoding each photon in <em>two</em> degrees of freedom at once: polarization <em>and</em> orbital angular momentum (OAM). A pair of photons entangled simultaneously in both is said to be <em>hyperentangled</em>, living in a $4 \times 4$-dimensional joint space rather than $2 \times 2$. The extra OAM degree of freedom acts as an ancilla that breaks the degeneracy responsible for the $|\Phi^\pm\rangle$ confusion, letting a linear-optics analyzer distinguish more than three effective Bell states.</p>
+
+<p>The price is that the OAM mode is not itself used to carry the message — it is consumed as a measurement resource — so the result does not reach the full quantum maximum of $2$. What Barreiro <em>et al.</em> achieved was a capacity of $1.630 \pm 0.006$ bits/qubit (reported here with the slightly more conservative $\pm 0.02$ band used in the module's interval), strictly exceeding the linear-optics cap $\log_2 3 \approx 1.585$ while remaining strictly below $2$. This is precisely the interesting regime: a clean experimental violation of a no-go theorem, achieved not by breaking quantum mechanics but by enlarging the encoding space, and bounded above by the absolute quantum ceiling exactly as the theory demands.</p>
+
+<div class="thm-env thm-definition">
+The <strong>Barreiro 2008 capacity</strong> is the measured hyperentanglement-assisted superdense-coding rate, $C_{\text{Barreiro}} = 1.63 \pm 0.02$ bits per transmitted qubit (<em>Nature Physics</em> <strong>4</strong>, 282). In Lean it is <code>barreiro_2008_sdc_capacity</code>, with $\text{value} = 163/100$, $\text{uncertainty} = 2/100$, and the validation interval $[1.5, 2]$.
+</div>
+
+<h2>The Capacity Hierarchy as a Verified Statement</h2>
+
+<p>The physical narrative reduces to a single chain of strict inequalities,</p>
+
+$$1 \;<\; \underbrace{\log_2 3}_{\approx 1.585} \;<\; \underbrace{1.63}_{\text{Barreiro}} \;<\; \underbrace{2}_{\text{quantum max}},$$
+
+<p>and the module's mathematical content is the verified establishment of the middle two inequalities, together with the relations among the three named values. We state and prove them as they appear in the Lean source.</p>
 
 <div class="thm-env thm-theorem">
-<strong>(Barreiro beats the linear-optics bound).</strong> The Barreiro 2008 central value strictly exceeds the Lütkenhaus–Calsamiglia–Suominen linear-optics cap:
-$$1.585 \;=\; \tfrac{1585}{1000} \;<\; \tfrac{163}{100} \;=\; 1.63.$$
+<strong>(barreiro_beats_linear_optics_bound).</strong> The Barreiro central value strictly exceeds the linear-optics classical bound:
+$$\big(\text{sdc\_linear\_optics\_classical\_bound.value}\big) < \big(\text{barreiro\_2008\_sdc\_capacity.value}\big), \quad\text{i.e.}\quad 1.585 < 1.63.$$
 </div>
 
 <div class="thm-proof">
-Both sides are concrete rationals; the inequality $1585 \cdot 100 < 163 \cdot 1000$, i.e. $158{,}500 < 163{,}000$, is verified by <code>norm_num</code>. Physically, this is the formal statement that hyperentanglement-assisted BSM is not bounded by the three-state Lütkenhaus theorem.
+Both <code>value</code> fields unfold to rational literals, $1585/1000$ and $163/100$. After <code>simp</code> rewrites the structure projections to these literals, the goal is the rational comparison $1585/1000 < 163/100$, equivalently $1585 < 1630$, discharged by <code>norm_num</code>. This is the formal content of the claim that hyperentanglement beats the linear-optics no-go: the experimentally measured rate sits above the ceiling that the no-go theorem imposes on single-degree-of-freedom linear optics.
 </div>
 
 <div class="thm-env thm-theorem">
-<strong>(Barreiro respects the quantum maximum).</strong> The Barreiro 2008 central value is strictly below the Bennett–Wiesner ceiling:
-$$\tfrac{163}{100} \;<\; 2.$$
+<strong>(barreiro_below_quantum_maximum).</strong> The Barreiro central value is strictly below the Bennett–Wiesner quantum maximum:
+$$\big(\text{barreiro\_2008\_sdc\_capacity.value}\big) < \big(\text{sdc\_quantum\_theoretical\_maximum.value}\big), \quad\text{i.e.}\quad 1.63 < 2.$$
 </div>
 
 <div class="thm-proof">
-Equivalent to $163 < 200$, verified by <code>norm_num</code>. The strict inequality matters: were it an equality, the experiment would saturate the Holevo bound on the dense-coded channel.
+Unfolding by <code>simp</code> reduces the goal to $163/100 < 2$, equivalently $163 < 200$, closed by <code>norm_num</code>. Physically: the experiment respects quantum mechanics. The OAM-assisted scheme enlarges the distinguishable signal set but cannot exceed the information-theoretic ceiling of two bits per transmitted qubit set by the four-dimensional Bell decomposition.
 </div>
 
 <div class="thm-env thm-theorem">
-<strong>(Linear-optics below quantum maximum).</strong> $\;\tfrac{1585}{1000} < 2$.
+<strong>(linear_optics_below_quantum_maximum).</strong> The linear-optics bound lies strictly below the quantum maximum: $1.585 < 2$.
 </div>
 
 <div class="thm-proof">
-$1585 < 2000$. This records the trivial but conceptually important fact that the linear-optics no-go is a genuine constraint below the quantum ceiling, not a redundancy.
+Both values unfold to literals; the residual goal $1585/1000 < 2$ closes by <code>norm_num</code>. This is the statement that even the best single-degree-of-freedom linear-optics scheme falls short of the protocol's theoretical ceiling — the gap that hyperentanglement partially recovers.
 </div>
+
+<p>The three relations are bundled into a single rational statement that records the full ordering at once.</p>
 
 <div class="thm-env thm-theorem">
-<strong>(SDC capacity hierarchy).</strong> Bundling the previous results into a single rational chain:
-$$\bigl(\text{linear-optics bound}\bigr)_{\,\text{val}} \;<\; \bigl(\text{Barreiro}\bigr)_{\,\text{val}} \;<\; \bigl(\text{Bennett–Wiesner max}\bigr)_{\,\text{val}}.$$
+<strong>(sdc_capacity_hierarchy).</strong> Over $\mathbb{Q}$, the three central values are strictly ordered:
+$$\big(\text{linear-optics bound}\big) < \big(\text{Barreiro}\big) \quad\text{and}\quad \big(\text{Barreiro}\big) < \big(\text{quantum max}\big),$$
+i.e. $1585/1000 < 163/100 < 2$.
 </div>
 
 <div class="thm-proof">
-The conjunction $\langle 1585/1000 < 163/100,\; 163/100 < 2 \rangle$ is decided by two applications of <code>norm_num</code>. The hierarchy is the formal-verification analogue of Figure 3 of Barreiro–Wei–Kwiat (2008), in which the experimental data point sits visibly above the dashed linear-optics line and below the solid Bennett–Wiesner ceiling.
+The proof splits the conjunction with <code>refine ⟨?_, ?_⟩</code> and, on each branch, unfolds the relevant <code>Measurement</code> definitions by <code>simp</code> and closes the rational inequality by <code>norm_num</code>. Working in $\mathbb{Q}$ rather than $\mathbb{R}$ keeps the comparison purely arithmetic, with no coercion to the reals required. The triple witnesses, in one statement, that hyperentanglement breaks the linear-optics cap while respecting the absolute quantum ceiling.
 </div>
 
-<h2>4. Consistency with Theoretical Bands</h2>
+<h2>The Testable-Prediction Scaffold</h2>
 
-<p>Each benchmark is wrapped in a <code>TestablePrediction</code> instance pairing the measurement with a closed interval of "acceptable" values dictated by theory. Verifying consistency reduces, via the lemma <code>Measurement.consistentWith_Icc_iff</code>, to checking that the central value lies in the interval.</p>
+<p>Each of the three values is wrapped in a <code>TestablePrediction</code> instance carrying a theoretical interval, and a consistency theorem certifies that the measurement (central value $\pm$ uncertainty) lies within that interval. The consistency proofs all proceed through <code>Measurement.consistentWith_Icc_iff</code>, which reduces membership of the uncertainty interval $[\text{value} - \text{unc}, \text{value} + \text{unc}]$ in a target $\text{Icc}$ to a pair of endpoint inequalities, each discharged by <code>norm_num</code>.</p>
 
-<div class="thm-env thm-lemma">
-<strong>(Three consistency facts).</strong>
+<div class="thm-env thm-theorem">
+<strong>(Consistency, three instances).</strong> The following hold:
 <ol>
-<li>$163/100 \in [3/2, 2]$ — Barreiro is in the "strictly super-classical, strictly sub-quantum-maximum" band.</li>
-<li>$1585/1000 \in [1584/1000, 1586/1000]$ — the linear-optics bound is in its tight $\log_2 3$ approximation window.</li>
-<li>$2 \in [2, 2]$ — the Bennett–Wiesner max is in its degenerate exact band.</li>
+<li><code>barreiro2008SDCTest_consistent</code>: $1.63 \pm 0.02 \subseteq [1.5,\,2]$, since $1.61 \ge 1.5$ and $1.65 \le 2$;</li>
+<li><code>sdcLinearOpticsBoundTest_consistent</code>: $1.585 \pm 0.001 \subseteq [1.584,\,1.586]$, since $1.584 \ge 1.584$ and $1.586 \le 1.586$ (a tight, saturated bracket);</li>
+<li><code>sdcQuantumMaxTest_consistent</code>: $2 \pm 0 \subseteq [2,\,2]$, the degenerate exact-saturation case.</li>
 </ol>
 </div>
 
 <div class="thm-proof">
-Each is two rational comparisons closed by <code>norm_num</code>. The middle band is chosen with one part in $1000$ tolerance to absorb the truncation error of $\log_2 3 = 1.5849625\ldots$ rendered as $1585/1000$.
+Each proof rewrites the goal via <code>change</code> to a <code>consistentWith</code> claim, applies <code>Measurement.consistentWith_Icc_iff</code>, and splits into the two endpoint goals with <code>refine ⟨?_, ?_⟩</code>. For the Barreiro and linear-optics cases <code>simp</code> followed by <code>norm_num</code> closes both endpoints; for the quantum maximum, where uncertainty is zero and the interval is the single point $\{2\}$, <code>simp</code> alone suffices since both endpoint goals are $2 \le 2$. The tightness of the linear-optics bracket $[1.584, 1.586]$ is deliberate: it pins the rational truncation of $\log_2 3$ to its honest three-digit precision and would reject any literal claiming finer accuracy.
 </div>
 
-<h2>5. Popper-Style Falsifier</h2>
+<h2>A Popper-Style Falsifier</h2>
 
-<p>A central design principle of PhysProof is that each empirical claim should come with an explicit <em>falsification condition</em>: a measurement outcome that, if observed, would refute either the experiment or the underlying theory. For superdense coding, the natural falsifier is a measurement of capacity exceeding $2$ bits/qubit, which would violate the Holevo bound applied to the four-outcome Bell decomposition.</p>
+<p>Following the project's convention of pairing each prediction with an explicit falsification condition, the module records what an experimental result would have to look like to refute the quantum bound. Quantum mechanics caps the superdense-coding capacity at $2$ bits per transmitted qubit; a measured rate above $2$ would be inconsistent with the theory. The falsifier is stated as the <em>impossibility</em> of the Barreiro measurement being consistent with a trans-quantum interval $[2.1, \infty)$ chosen safely above both $2$ and the experiment's upper $1\sigma$ edge of $1.65$.</p>
 
 <div class="thm-env thm-theorem">
-<strong>(Trans-quantum SDC rate is falsified by the Barreiro data).</strong> The Barreiro 2008 measurement is <em>not</em> consistent with the theoretical band $[2.1, \infty)$:
-$$\neg\,\Bigl( \text{barreiro\_2008\_sdc\_capacity} \;\text{consistentWith}\; [2.1, \infty) \Bigr).$$
+<strong>(trans_quantum_sdc_rate_falsified).</strong> The Barreiro measurement is <em>not</em> consistent with the interval $[2.1, \infty)$:
+$$\neg\,\big(\text{barreiro\_2008\_sdc\_capacity.consistentWith}\ \text{Set.Ici}\,(21/10)\big).$$
 </div>
 
 <div class="thm-proof">
-Suppose for contradiction that the measurement is consistent with $[2.1, \infty)$. By <code>value_mem_interval</code>, the central value $163/100 = 1.63$ lies in the measurement's own $1\sigma$ interval $[1.61, 1.65]$. Consistency then forces $1.63 \in [2.1, \infty)$, i.e. $1.63 \geq 2.1$, which <code>norm_num</code> refutes immediately.
-
-<p>The choice of threshold $21/10$ is deliberate: it sits above both the Bennett–Wiesner ceiling $2$ and the Barreiro upper edge $1.65$, so the falsifier rules out any rate that would simultaneously contradict the experiment and the quantum bound, without being trivially refuted by the experimental uncertainty alone.</p>
+Assume for contradiction that consistency $h$ holds. By <code>value_mem_interval</code>, the central value $1.63$ lies in the measurement's own uncertainty interval; feeding this membership through $h$ forces $1.63 \in [2.1, \infty)$, i.e. $1.63 \ge 2.1$. After <code>simp</code> with <code>Set.mem_Ici</code> unfolds the membership to this numeric inequality, <code>norm_num</code> derives the contradiction $1.63 \ge 2.1 \Rightarrow \bot$. Thus no measurement consistent with the Barreiro data can lie in the trans-quantum band; equivalently, were a genuine reading above $2$ obtained, it would invalidate either the experimental report or the quantum bound itself — a properly Popperian, falsifiable claim.
 </div>
 
-<h2>6. The Long-Chain Capstone</h2>
+<h2>A Long-Chain Refinement: The Full $1\sigma$ Band Between Both Bounds</h2>
 
-<p>The previous strict inequalities compare <em>central values</em>. A stronger and physically more informative statement is that the entire Barreiro $1\sigma$ band lies strictly between the linear-optics $1\sigma$ upper edge and the Bennett–Wiesner ceiling. This is the role of <code>barreiro_long_chain_strict_between_bounds</code>, the module's capstone theorem.</p>
+<p>The central-value inequalities above establish the hierarchy at the nominal readings. The module's capstone theorem strengthens this to a statement about entire one-sigma error bands, threading all three measurements through both directions of the hierarchy simultaneously. It is the strongest single assertion in the file: not merely that the best-estimate of Barreiro beats the no-go and respects the ceiling, but that this holds even at the worst plausible edges of the data.</p>
 
 <div class="thm-env thm-theorem">
-<strong>(Barreiro $1\sigma$ band strictly between two theoretical bounds).</strong> Let $v_L, u_L$ denote the central value and uncertainty of the linear-optics bound, $v_B, u_B$ those of Barreiro 2008, and $v_Q$ the Bennett–Wiesner central value. Then
-$$v_L + u_L \;<\; v_B - u_B \quad \text{and} \quad v_B + u_B \;<\; v_Q,$$
-equivalently
-$$1.586 \;<\; 1.61 \quad \text{and} \quad 1.65 \;<\; 2.$$
+<strong>(barreiro_long_chain_strict_between_bounds).</strong> The upper $1\sigma$ edge of the linear-optics bound lies strictly below the lower $1\sigma$ edge of the Barreiro band, and the upper $1\sigma$ edge of the Barreiro band lies strictly below the quantum maximum:
+$$\big(C_{\text{lin}} + \sigma_{\text{lin}}\big) < \big(C_{\text{Barreiro}} - \sigma_{\text{Barreiro}}\big) \quad\text{and}\quad \big(C_{\text{Barreiro}} + \sigma_{\text{Barreiro}}\big) < C_{\max}.$$
+Numerically, $1.585 + 0.001 = 1.586 < 1.61 = 1.63 - 0.02$ and $1.63 + 0.02 = 1.65 < 2$.
 </div>
 
 <div class="thm-proof">
-The proof threads six named lemmas — the three <code>*_value</code> theorems and three uncertainty unfoldings — into a single chain. Explicitly:
-<ol>
-<li>$v_L = 1585/1000$ by <code>sdc_linear_optics_classical_bound_value</code>.</li>
-<li>$v_B = 163/100$ by <code>barreiro_2008_sdc_capacity_value</code>.</li>
-<li>$v_Q = 2$ by <code>sdc_quantum_theoretical_maximum_value</code>.</li>
-<li>$u_L = 1/1000$ by definitional unfolding.</li>
-<li>$u_B = 2/100$ by definitional unfolding.</li>
-<li>Substitute and reduce to two rational inequalities $1586/1000 < 161/100$ and $165/100 < 2$, both closed by <code>norm_num</code>.</li>
-</ol>
-
-<p>The first inequality $1.586 < 1.61$ has direct experimental meaning: even at the most pessimistic plausible value of Barreiro's reported capacity ($1.61$, the lower edge of the $1\sigma$ band), the measurement still exceeds the most optimistic plausible value of the linear-optics cap ($1.586$, the upper edge of its truncation window). In other words, the experiment beats the no-go theorem with margin to spare on both sides.</p>
-
-<p>The second inequality $1.65 < 2$ ensures that even at the most optimistic plausible value of the Barreiro capacity, the Bennett–Wiesner ceiling is respected — a sanity check that quantum mechanics has not been falsified in either direction by the worst-case reading of the data.</p>
+The proof assembles six named arithmetic facts as a verified chain. Three retrieve the central values from the earlier value-lemmas: <code>sdc_linear_optics_classical_bound_value</code> ($= 1585/1000$), <code>barreiro_2008_sdc_capacity_value</code> ($= 163/100$), and <code>sdc_quantum_theoretical_maximum_value</code> ($= 2$). Two more establish the uncertainties by <code>simp</code> on the structure definitions: $\sigma_{\text{lin}} = 1/1000$ and $\sigma_{\text{Barreiro}} = 2/100$. Rewriting the goal with all five identities reduces it to two pure rational inequalities. The first, $1.586 < 1.61$, asserts that even at Barreiro's worst lower edge the linear-optics no-go is strictly beaten — the experiment's advantage survives a full one-sigma pessimization of its own data <em>and</em> a one-sigma optimization of the bound it claims to surpass. The second, $1.65 < 2$, asserts that even at Barreiro's worst upper edge the quantum ceiling is respected. Both close by <code>norm_num</code>.
 </div>
 
-<p>This six-step chain is short by the standards of analytic proofs, but it is conceptually maximal for the data at hand: it threads three independent measurement records (with provenance from 1992, 1999, and 2008) through both directions of the SDC capacity hierarchy, certifying simultaneously that hyperentanglement breaks the linear-optics no-go and that the resulting rate remains consistent with the Holevo–Bennett–Wiesner ceiling.</p>
+<p>This single theorem is what makes the validation persuasive rather than merely arithmetical. A skeptic might worry that the central-value comparison $1.585 < 1.63$ leaves no margin for experimental scatter, so that the no-go theorem is "beaten" only within error. The band statement answers exactly this objection: with the gap between the linear-optics upper edge $1.586$ and the Barreiro lower edge $1.61$ being a comfortable $0.024$ bits/qubit, the demonstration is robust to fluctuations of either quantity. The chain depth — three measurements crossed with two directions of inequality — is what the module's documentation calls six named reasoning steps composed into one verified conclusion.</p>
 
-<h2>7. Discussion and Outlook</h2>
+<h2>Relation to the Broader PhysProof Library</h2>
 
-<p>What does formalizing three numbers in Lean accomplish? Three things, ordered by increasing significance.</p>
-
-<p><em>First</em>, it pins down the rational presentation of the data. The published values $1.630 \pm 0.006$ (Barreiro) and $\log_2 3 = 1.5849\ldots$ (Lütkenhaus) are presented to enough decimal places that comparisons between them require care: a careless rounding of $\log_2 3$ to $1.59$, for instance, would make the Barreiro result statistically marginal rather than decisive. The PhysProof encoding fixes a rational truncation $1585/1000$ together with an explicit $\pm 1/1000$ uncertainty absorbing the irrational tail, and proves the resulting comparison <em>by computation</em> in $\mathbb{Q}$.</p>
-
-<p><em>Second</em>, it organizes the no-go / experiment / ceiling triad into a machine-checked hierarchy. The hierarchy theorem and the long-chain capstone are the formal analogues of the qualitative narrative — "Barreiro beat the classical bound, did not violate the quantum bound" — and they hold not just at central values but across the reported uncertainty bands.</p>
-
-<p><em>Third</em>, it instantiates the Popper falsification pattern that PhysProof uses uniformly across domains. The same <code>TestablePrediction</code> infrastructure that records the SDC hierarchy also records, in companion modules, the CHSH violation (<code>BellTest</code>), the Holevo bound on bare qubit channels (<code>InformationTheoryBenchmarksTest</code>), and the teleportation protocol's classical-bit budget (<code>TeleportationTest</code>). Together these modules formalize the basic information-theoretic content of entanglement-as-resource: superdense coding doubles the qubit-channel capacity, teleportation doubles the bit-channel capacity, and the CHSH inequality certifies that the entanglement at the heart of both is non-classical.</p>
-
-<p>The module contains <strong>zero <code>sorry</code> declarations</strong> and introduces <strong>zero new axioms</strong>; every numerical comparison is closed by <code>norm_num</code> against the Mathlib kernel.</p>
+<p>This file sits in the <code>quantum_info</code> domain alongside the project's other entanglement-resource validations. It is the natural counterpart to the teleportation benchmark: teleportation spends two classical bits and one shared pair to transmit one qubit, while superdense coding spends one qubit and one shared pair to transmit two classical bits — the two protocols are, in a precise sense, time-reverses of each other across the classical/quantum channel divide. The Holevo qubit bound formalized elsewhere in the validation suite supplies the baseline of $1$ bit/qubit that this file's hierarchy doubles, and the CHSH/Bell benchmarks certify the nonlocal correlations that make the shared resource genuinely entangled rather than merely classically correlated. Read together, these modules build the verified information-theoretic foundation on which the larger PhysProof program toward Yang–Mills rests: a kernel-checked ledger of what entanglement can and cannot do as a physical resource.</p>
 
 <h2>References</h2>
 
 <ol>
-<li>Bennett, C. H. &amp; Wiesner, S. J. (1992). Communication via one- and two-particle operators on Einstein–Podolsky–Rosen states. <em>Physical Review Letters</em> <strong>69</strong>, 2881–2884. DOI: <a href="https://doi.org/10.1103/PhysRevLett.69.2881">10.1103/PhysRevLett.69.2881</a>.</li>
-<li>Lütkenhaus, N., Calsamiglia, J. &amp; Suominen, K.-A. (1999). Bell measurements for teleportation. <em>Physical Review A</em> <strong>59</strong>, 3295–3300. DOI: <a href="https://doi.org/10.1103/PhysRevA.59.3295">10.1103/PhysRevA.59.3295</a>. arXiv: <a href="https://arxiv.org/abs/quant-ph/9809016">quant-ph/9809016</a>.</li>
-<li>Mattle, K., Weinfurter, H., Kwiat, P. G. &amp; Zeilinger, A. (1996). Dense coding in experimental quantum communication. <em>Physical Review Letters</em> <strong>76</strong>, 4656–4659. DOI: <a href="https://doi.org/10.1103/PhysRevLett.76.4656">10.1103/PhysRevLett.76.4656</a>.</li>
-<li>Barreiro, J. T., Wei, T.-C. &amp; Kwiat, P. G. (2008). Beating the channel capacity limit for linear photonic superdense coding. <em>Nature Physics</em> <strong>4</strong>, 282–286. DOI: <a href="https://doi.org/10.1038/nphys919">10.1038/nphys919</a>.</li>
+<li>Bennett, C. H. &amp; Wiesner, S. J. (1992). "Communication via one- and two-particle operators on Einstein–Podolsky–Rosen states." <em>Phys. Rev. Lett.</em> <strong>69</strong>, 2881–2884. doi:10.1103/PhysRevLett.69.2881.</li>
+<li>Lütkenhaus, N., Calsamiglia, J. &amp; Suominen, K.-A. (1999). "Bell measurements for teleportation." <em>Phys. Rev. A</em> <strong>59</strong>, 3295–3300. doi:10.1103/PhysRevA.59.3295.</li>
+<li>Mattle, K., Weinfurter, H., Kwiat, P. G. &amp; Zeilinger, A. (1996). "Dense coding in experimental quantum communication." <em>Phys. Rev. Lett.</em> <strong>76</strong>, 4656–4659. doi:10.1103/PhysRevLett.76.4656.</li>
+<li>Barreiro, J. T., Wei, T.-C. &amp; Kwiat, P. G. (2008). "Beating the channel capacity limit for linear photonic superdense coding." <em>Nature Physics</em> <strong>4</strong>, 282–286. doi:10.1038/nphys919.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

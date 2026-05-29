@@ -81,254 +81,124 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Continuum Limit of Lattice Gauge Theory</h2>
+<h2>The Continuum Limit of Lattice Gauge Theory: Where Regularization Meets the Millennium Problem</h2>
 
-<p>
-This module formalizes the continuum limit of lattice gauge theory — the mathematical heart of the Clay Millennium Prize Problem on Yang-Mills existence and mass gap. The question, posed precisely by Jaffe and Witten in 2000 [4], asks whether four-dimensional Yang-Mills gauge theory with any compact simple gauge group can be rigorously constructed as a quantum field theory satisfying the Osterwalder-Schrader axioms, and whether the resulting theory exhibits a positive mass gap $\Delta > 0$ in its energy spectrum. This is not merely one component of the Millennium Problem: it <em>is</em> the Millennium Problem, distilled to its mathematical essence.
-</p>
+<p>Quantum field theory in four spacetime dimensions is, at its foundations, a story about scales. A lattice gauge theory replaces the continuum of Euclidean spacetime $\mathbb{R}^4$ with a discrete grid $a\mathbb{Z}^4$ of spacing $a$, assigning to each oriented edge a parallel transporter $U_\ell \in G$ in a compact gauge group $G$ and weighting field configurations by the Wilson action. This discretization is more than a numerical convenience: it is a mathematically rigorous regularization. The path integral becomes a genuine, absolutely convergent integral over a compact product of copies of $G$, the transfer matrix is a bounded positive operator, and reflection positivity furnishes a physical Hilbert space. Everything that is delicate in the continuum — ultraviolet divergences, the meaning of the functional measure, operator orderings — is tamed by the cutoff $a > 0$.</p>
 
-<p>
-The strategy formalized here follows the constructive quantum field theory program championed by Glimm and Jaffe [5]: begin with Wilson's lattice regularization at finite lattice spacing $a > 0$, where the theory is mathematically well-defined as a finite-dimensional integral over group-valued link variables. Then take the limit $a \to 0^+$ while simultaneously tuning the bare coupling constant $g(a)$ according to the renormalization group, and ask two questions. First, do the lattice Schwinger functions $S_n(x_1, \ldots, x_n; a)$ converge to continuum Schwinger functions $S_n(x_1, \ldots, x_n)$ that define a Euclidean quantum field theory? Second, does the spectral gap $\Delta(a)$ of the lattice transfer matrix — the lattice mass gap — persist in this limit, giving a continuum mass gap $\Delta > 0$?
-</p>
+<p>The price is that the lattice theory is not the theory we want. The physical world has no smallest length, and the symmetries of the continuum (rotational and Lorentz invariance, in particular) are broken to the cubic point group of the lattice. The <em>continuum limit</em> is the procedure that recovers physics: send $a \to 0^+$ while simultaneously tuning the bare coupling $g(a)$ along a renormalization-group trajectory chosen so that a fixed set of physical observables — masses, string tensions, scattering data — remains constant in physical units. The question this module formalizes is whether that limit exists and, crucially, whether the spectral gap of the theory survives it.</p>
 
-<p>
-The physical significance of this problem cannot be overstated. Quantum chromodynamics (QCD), the $\operatorname{SU}(3)$ Yang-Mills theory coupled to quarks, is the accepted theory of the strong nuclear force. Its most striking qualitative prediction — the confinement of quarks — has never been observed to fail experimentally, yet no rigorous mathematical proof of confinement exists. The mass gap is intimately related to confinement: a positive gap $\Delta > 0$ in the spectrum of the Hamiltonian means that the lightest particle in the theory (a glueball, in pure Yang-Mills) has positive mass, which is a necessary condition for the exponential clustering of correlations that underlies confinement. Deep inelastic scattering experiments at SLAC, CERN, and Fermilab have spectacularly confirmed asymptotic freedom — quarks behave as nearly free particles at high energies — while the complete absence of free quarks at low energies provides overwhelming experimental evidence for confinement and the mass gap. The gulf between experimental certainty and mathematical proof is what the Millennium Problem seeks to bridge.
-</p>
+<p>This is not an analogy for the Clay Millennium Prize problem. It <em>is</em> the problem. Jaffe and Witten (2000) ask precisely for a proof that quantum Yang–Mills theory on $\mathbb{R}^4$ exists as a relativistic quantum field theory — equivalently, that a continuum limit of lattice Yang–Mills exists, satisfies the Osterwalder–Schrader (and hence Wightman) axioms, and possesses a mass gap $\Delta > 0$. The mass gap is the everyday reality of the strong interaction: the lightest glueball weighs roughly $1.5\,\text{GeV}$ in lattice QCD simulations consistent with the asymptotic-scaling analysis of Montvay and Münster, hadrons are massive even though the gluon field is classically massless, and no isolated color charge has ever been observed. The short range of the nuclear force is, mathematically, the statement $\Delta > 0$.</p>
 
-<p>
-The key enabling phenomenon is asymptotic freedom, discovered independently by Gross and Wilczek [2] and by Politzer [3] in 1973 (Nobel Prize 2004). For non-abelian gauge groups $\operatorname{SU}(N)$ with $N \geq 2$, the one-loop beta function is
-$$
-\beta(g) = -\frac{11N}{48\pi^2}\, g^3 + O(g^5),
-$$
-which is negative for small $g$. This means the coupling constant $g(a) \to 0$ as the lattice spacing $a \to 0^+$: the theory becomes weakly coupled at short distances. In the Lean formalization, this is encoded as a <code>Filter.Tendsto</code> statement in Mathlib's topology library, expressing that the coupling function tends to zero through the filter of positive reals approaching the origin. Asymptotic freedom makes the ultraviolet (UV) regime perturbatively tractable — this is the regime Balaban controlled in his monumental series of papers [1]. But the mass gap is a fundamentally non-perturbative, infrared (IR) phenomenon. It lives precisely where the coupling is strong and perturbation theory breaks down. Controlling both regimes simultaneously, across all length scales, is the core mathematical challenge.
-</p>
+<p>What makes the continuum limit so hard is that it demands control of the theory across <em>all</em> length scales at once. Asymptotic freedom — the 2004-Nobel discovery of Gross, Wilczek, and Politzer (1973) — tells us that the running coupling vanishes logarithmically as $a \to 0$, so the ultraviolet end of the problem is perturbatively tractable. But the mass gap lives in the infrared, where the coupling is strong and perturbation theory is useless. Balaban's monumental series of papers (1984–1989) installed a rigorous multi-scale renormalization-group apparatus that proves ultraviolet stability for four-dimensional lattice Yang–Mills; it does not close the infrared and does not produce the mass gap. That remains the frontier.</p>
 
-<h2>1. Renormalization Group Flow and Asymptotic Freedom</h2>
+<p>This file formalizes the architecture of the lattice-to-continuum strategy in Lean 4. It defines the renormalization-group flow, asymptotic freedom, the convergence of Schwinger functions, and the survival of the mass gap; it proves an honest <em>conditional reduction</em> lemma that takes the Millennium-level input as a hypothesis and derives the continuum mass gap from it; and it records, with full transparency, that the unconditional Yang–Mills content is <strong>open</strong>. We are scrupulous about this distinction below.</p>
+
+<h2>The Renormalization-Group Flow and Asymptotic Freedom</h2>
+
+<p>The first structural object encodes how the bare coupling runs with the cutoff.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-head">Definition (Renormalization Group Flow).</span>
-A <em>renormalization group flow</em> consists of a triple $(\, g, \beta, \mathcal{P}\,)$ where:
-<ul>
-<li>$g : (0, \infty) \to (0, \infty)$ is the running coupling constant, assigning to each lattice spacing $a > 0$ a positive coupling $g(a) > 0$;</li>
-<li>$\beta : \mathbb{R} \to \mathbb{R}$ is the beta function governing the scale dependence via the Callan-Symanzik equation $\displaystyle \frac{dg}{d \ln a} = \beta(g)$;</li>
-<li>$\mathcal{P}$ is the positivity condition: $g(a) > 0$ for all $a > 0$.</li>
-</ul>
-In the Lean source, this is the structure <code>RGFlow</code> bundling the fields <code>coupling</code>, <code>coupling_pos</code>, and <code>betaFunction</code>.
+A <strong>renormalization-group flow</strong> consists of a coupling function $g : \mathbb{R} \to \mathbb{R}$ with $g(a) > 0$ for all $a > 0$, together with a beta function $\beta : \mathbb{R} \to \mathbb{R}$. Physically $g$ and $\beta$ are tied by the RG equation
+$$ \frac{dg}{d(\log a)} = \beta(g), $$
+which governs the change of the effective coupling under variation of the lattice spacing (equivalently, the ultraviolet cutoff $\Lambda = 1/a$).
 </div>
 
-<p>
-The coupling $g(a)$ is not an observable; it is a bookkeeping parameter that mediates between the lattice cutoff scale $a^{-1}$ and the physical observables (masses, scattering amplitudes). The beta function $\beta(g)$ encodes the universal scaling behavior near fixed points. For Yang-Mills theory, $g = 0$ is an ultraviolet fixed point, and the approach to this fixed point is governed by the negative one-loop coefficient.
-</p>
+<p>For $SU(N)$ Yang–Mills the perturbative beta function begins at one loop with the celebrated negative coefficient
+$$ \beta(g) = -\frac{11N}{48\pi^2}\, g^3 + \mathcal{O}(g^5). $$
+The sign is everything. Because $\beta(g) < 0$ for small $g$, integrating the RG equation downward in $a$ drives the coupling toward zero: the theory becomes free at short distances. This is asymptotic freedom, abstracted in the module as a limit statement in Mathlib's filter language.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-head">Definition (Asymptotic Freedom).</span>
-An RG flow $(\,g, \beta, \mathcal{P}\,)$ is <em>asymptotically free</em> if the coupling vanishes in the continuum limit:
-$$
-\lim_{a \to 0^+} g(a) = 0.
-$$
-Formally, this is the statement that $g$ tends to $0$ along the filter $\operatorname{nhdsWithin}\, 0\, (0, \infty)$ in $\mathbb{R}$:
-$$
-\operatorname{AsymptoticFreedom}(g, \beta) \;:\equiv\; \operatorname{Filter.Tendsto}\, g\; (\operatorname{nhdsWithin}\, 0\, \{a \in \mathbb{R} \mid a > 0\})\; (\operatorname{nhds}\, 0).
-$$
+A flow $\mathrm{rg}$ exhibits <strong>asymptotic freedom</strong> when
+$$ \operatorname{AsymptoticFreedom}(\mathrm{rg}) \;:=\; \operatorname{Tendsto}\big(g,\; \mathcal{N}_{>0}(0),\; \mathcal{N}(0)\big), $$
+i.e. $g(a) \to 0$ as $a \to 0^+$, where $\mathcal{N}_{>0}(0)$ denotes the neighborhood filter of $0$ within the open ray $(0,\infty)$ and $\mathcal{N}(0)$ the neighborhood filter of $0$.
 </div>
 
-<p>
-The use of Mathlib's filter-based topology here is natural and powerful. The filter $\operatorname{nhdsWithin}\, 0\, (0,\infty)$ captures precisely the notion of "approaching zero from the right," without needing $\epsilon$-$\delta$ arguments at the definition level. This encoding is both mathematically precise and directly executable in Lean 4.
-</p>
+<p>The use of the one-sided filter $\texttt{nhdsWithin } 0\ (\texttt{Set.Ioi } 0)$ is not a technicality but a faithful rendering of physics: the lattice spacing is strictly positive, and the limit is approached only from above. Asymptotic freedom guarantees ultraviolet controllability — the regime where Balaban's expansion converges — but says nothing directly about the infrared, where confinement and the gap are generated.</p>
 
-<div class="thm-env thm-lemma">
-<span class="thm-head">Lemma (One-Loop Asymptotic Freedom).</span>
-Let $N \geq 2$ and suppose the coupling satisfies the one-loop RG equation
-$$
-a\,\frac{dg}{da} = -b_0\, g^3, \qquad b_0 = \frac{11N}{48\pi^2} > 0.
-$$
-Then the solution $g(a) = g_0\bigl(1 + 2b_0\, g_0^2 \ln(a_0/a)\bigr)^{-1/2}$ satisfies $g(a) \to 0$ as $a \to 0^+$.
+<h2>Schwinger Functions and the Existence of the Limit</h2>
+
+<p>The observables of a Euclidean field theory are its Schwinger ($n$-point correlation) functions. On the lattice they are computed from the path integral as expectation values of products of gauge-invariant local operators. The module models them abstractly, suppressing the insertion points and retaining only the dependence on the spacing, since convergence must be established for each fixed configuration of insertions.</p>
+
+<div class="thm-env thm-definition">
+A <strong>Schwinger family</strong> is a real-valued function $\operatorname{atSpacing} : \mathbb{R} \to \mathbb{R}$, representing the value of a fixed Schwinger function $S_n(x_1,\dots,x_n; a)$ as the lattice spacing $a$ varies.
+</div>
+
+<p>With this in hand, existence of the continuum limit is the conjunction of ultraviolet control and convergence of correlators.</p>
+
+<div class="thm-env thm-definition">
+The <strong>continuum limit exists</strong> for a flow $\mathrm{rg}$ and a Schwinger family $\mathrm{schwinger}$ when
+$$ \operatorname{ContinuumLimitExists}(\mathrm{rg},\mathrm{schwinger}) \;:=\; \operatorname{AsymptoticFreedom}(\mathrm{rg}) \;\wedge\; \exists\, S_{\mathrm{cont}} \in \mathbb{R},\ \operatorname{Tendsto}\big(\operatorname{atSpacing},\, \mathcal{N}_{>0}(0),\, \mathcal{N}(S_{\mathrm{cont}})\big). $$
+</div>
+
+<p>Two ingredients are bundled. Asymptotic freedom of the flow secures the ultraviolet; the existence of a finite limit $S_{\mathrm{cont}}$ of the lattice correlators is the analytic content one would derive, in a complete construction, from a convergent cluster expansion together with reflection positivity. In the OS framework, a family of Schwinger functions satisfying Euclidean invariance, the spectrum condition, and locality reconstructs — via the GNS / Osterwalder–Schrader reconstruction — a Wightman theory on Minkowski space (Streater–Wightman; Glimm–Jaffe). The definition isolates the single scalar limit that any such reconstruction must produce for each correlator.</p>
+
+<h2>Survival of the Mass Gap</h2>
+
+<p>The lattice mass gap $\Delta(a)$ is the spectral gap of the transfer matrix $T(a)$ at spacing $a$: if $\lambda_0 > \lambda_1 \geq \cdots$ are its leading eigenvalues, then $\Delta(a) = -a^{-1}\log(\lambda_1/\lambda_0)$ measures the exponential decay rate of the connected two-point function and equals the energy of the lightest excitation above the vacuum. The physical demand is that this number, expressed in physical units, neither collapses to zero (the gap closing, signalling a deconfined or critical theory) nor diverges, but converges to a strictly positive continuum value.</p>
+
+<div class="thm-env thm-definition">
+For $\Delta \in \mathbb{R}$, the predicate <strong>$\operatorname{ContinuumMassGap}(\Delta)$</strong> asserts
+$$ 0 < \Delta \;\wedge\; \exists\, g_{\mathrm{ap}} : \mathbb{R}\to\mathbb{R},\ \big(\forall a>0,\ 0 < g_{\mathrm{ap}}(a)\big) \;\wedge\; \operatorname{Tendsto}\big(g_{\mathrm{ap}},\, \mathcal{N}_{>0}(0),\, \mathcal{N}(\Delta)\big), $$
+where $g_{\mathrm{ap}}(a)$ plays the role of the lattice gap $\Delta(a)$: positive at every finite spacing, and converging to the positive continuum limit $\Delta$ as $a \to 0^+$.
+</div>
+
+<p>Establishing this for the <em>actual</em> Yang–Mills lattice gap requires uniform-in-volume and uniform-in-spacing lower bounds on the transfer-matrix gap — exactly the non-perturbative infrared estimate that no one has achieved. The predicate itself, however, is a clean mathematical statement about the existence of a suitable positive convergent function, and it is this structural separation that the Lean development exploits.</p>
+
+<h2>The Conditional Reduction Theorem</h2>
+
+<p>The headline declaration of the module is deliberately stated in conditional form. It assumes, as hypotheses, exactly the data and the limit that a complete constructive program would have to supply, and shows that the abstract continuum-mass-gap predicate then follows immediately. This is an honest accounting: the theorem proves a reduction, not the Millennium statement.</p>
+
+<div class="thm-env thm-theorem">
+Let $G$ be a compact topological group. Suppose given $\Delta \in \mathbb{R}$ with $\Delta > 0$, a function $\operatorname{gap} : \mathbb{R} \to \mathbb{R}$ with $\operatorname{gap}(a) > 0$ for all $a > 0$, and convergence $\operatorname{Tendsto}(\operatorname{gap},\, \mathcal{N}_{>0}(0),\, \mathcal{N}(\Delta))$. Then there exists $\Delta' \in \mathbb{R}$ with $\operatorname{ContinuumMassGap}(\Delta')$.
 </div>
 
 <div class="thm-proof">
-<span class="thm-head">Proof.</span>
-Separating variables in $dg/g^3 = -b_0\, da/a$ and integrating from $a_0$ to $a < a_0$ gives $g(a)^{-2} = g_0^{-2} + 2b_0 \ln(a_0/a)$. Since $\ln(a_0/a) \to +\infty$ as $a \to 0^+$ and $b_0 > 0$, we have $g(a)^{-2} \to +\infty$, hence $g(a) \to 0$.
+Take $\Delta' := \Delta$. The predicate $\operatorname{ContinuumMassGap}(\Delta)$ unfolds to the conjunction $0 < \Delta$, together with the existence of a positive function converging to $\Delta$. The first conjunct is the hypothesis $h_\Delta$. For the existential, supply the witness function $\operatorname{gap}$ itself: positivity at every finite spacing is the hypothesis $h_{\mathrm{gap\,pos}}$, and convergence to $\Delta$ along $\mathcal{N}_{>0}(0)$ is the hypothesis $h_{\mathrm{gap\,tendsto}}$. Assembling these gives the anonymous-constructor term $\langle \Delta, h_\Delta, \operatorname{gap}, h_{\mathrm{gap\,pos}}, h_{\mathrm{gap\,tendsto}}\rangle$, which inhabits the goal. The compactness hypotheses on $G$ are not used in the derivation; they record the intended setting. $\qquad$
 </div>
 
-<p>
-This is the perturbative computation. The deep question is whether asymptotic freedom persists non-perturbatively — whether the lattice theory, defined by its exact functional integral, actually has a coupling whose effective value vanishes in the UV. Balaban's work [1] provides substantial evidence by controlling the RG flow across many scales, but a complete non-perturbative proof of asymptotic freedom for the full 4D theory remains part of the Millennium Problem.
-</p>
+<p>The mathematical weight of the result sits entirely in its premises. The hypotheses $(\Delta, \operatorname{gap}, h_{\mathrm{gap\,pos}}, h_{\mathrm{gap\,tendsto}})$ axiomatize the output of Balaban's ultraviolet-stability analysis combined with a cluster expansion controlling the infinite-volume limit (Glimm–Jaffe–Spencer) — on the order of $1500$ pages of constructive analysis that would be required to <em>construct</em> $\operatorname{gap}$ and prove its convergence from the Wilson action. Once such infrastructure exists in Lean, these hypotheses can be discharged, and the reduction lemma converts them into the continuum mass gap with no further work.</p>
 
-<h2>2. Schwinger Functions and the Continuum Limit</h2>
+<h2>The Unconditional Theorem: Inhabitation, Not Yang–Mills</h2>
 
-<p>
-The Schwinger functions $S_n(x_1, \ldots, x_n; a)$ are the Euclidean correlation functions of gauge-invariant observables computed on the lattice at spacing $a$. In the constructive approach, the continuum theory is <em>defined</em> by the limit of these objects — there is no independent continuum Lagrangian to start from.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-head">Definition (Schwinger Family).</span>
-A <em>Schwinger family</em> is a collection $\{S(\cdot\,; a)\}_{a > 0}$ of lattice Schwinger function values parameterized by the lattice spacing $a > 0$. In the Lean formalization, this is the structure <code>SchwingerFamily</code> with field <code>atSpacing : ℝ → ℝ</code>.
-</div>
-
-<div class="thm-env thm-definition">
-<span class="thm-head">Definition (Continuum Limit Exists).</span>
-Given an RG flow $(g, \beta, \mathcal{P})$ and a Schwinger family $\{S(\cdot\,; a)\}$, the <em>continuum limit exists</em> if:
-<ol style="list-style-type: lower-roman; margin-top: 0.5em;">
-<li>The RG flow is asymptotically free: $g(a) \to 0$ as $a \to 0^+$.</li>
-<li>The Schwinger functions converge: there exists $S_{\text{cont}} \in \mathbb{R}$ such that
-$$
-\lim_{a \to 0^+} S(a) = S_{\text{cont}}.
-$$</li>
-</ol>
-Formally:
-$$
-\operatorname{ContinuumLimitExists}(g, S) \;:\equiv\; \operatorname{AsymptoticFreedom}(g) \;\wedge\; \exists\, S_{\text{cont}},\; \operatorname{Filter.Tendsto}\, S\; (\operatorname{nhdsWithin}\, 0\, (0,\infty))\; (\operatorname{nhds}\, S_{\text{cont}}).
-$$
-This definition is <em>sorry-free</em> in the Lean source: it asserts no existence claim, only defines what it means for a continuum limit to exist.
-</div>
-
-<p>
-The definition above is deliberately abstract — the Schwinger functions are modeled as scalar-valued for simplicity, suppressing the dependence on spacetime insertion points. In a full treatment, the Schwinger functions would be tempered distributions on $(\mathbb{R}^4)^n$, and convergence would be in the sense of distributions. The Osterwalder-Schrader reconstruction theorem [4, 5] guarantees that continuum Schwinger functions satisfying the OS axioms (Euclidean covariance, reflection positivity, symmetry, regularity) can be analytically continued to Wightman distributions defining a relativistic quantum field theory in Minkowski space. This is the bridge from the Euclidean lattice to Lorentzian physics.
-</p>
-
-<h2>3. The Continuum Mass Gap</h2>
-
-<div class="thm-env thm-definition">
-<span class="thm-head">Definition (Continuum Mass Gap).</span>
-Let $\Delta(a) > 0$ denote the mass gap (spectral gap of the transfer matrix) at lattice spacing $a$. The <em>continuum mass gap exists</em> if there is a positive limit:
-$$
-\lim_{a \to 0^+} \Delta(a) = \Delta > 0.
-$$
-In Lean, this is the definition <code>ContinuumMassGap</code>: the existence of $\Delta > 0$ such that the lattice mass gaps converge to $\Delta$ along $\operatorname{nhdsWithin}\, 0\, (0,\infty)$.
-</div>
-
-<p>
-The positivity of $\Delta$ is the crux. Without it, the spectrum of the Hamiltonian $H$ would extend continuously down to zero above the vacuum energy, and the theory would contain massless particles — contradicting the observed massive spectrum of pure Yang-Mills (glueballs). The lattice provides a natural UV regulator that makes the transfer matrix well-defined at each finite $a$. The spectral gap $\Delta(a)$ of the transfer matrix $T(a) = e^{-aH(a)}$ corresponds to the mass of the lightest excitation at lattice spacing $a$. The challenge is to show that these gaps do not collapse to zero in the limit.
-</p>
-
-<p>
-Physically, the mass gap is tied to the exponential decay of correlations. If $\Delta > 0$, then the connected two-point Schwinger function decays as
-$$
-\langle \phi(x)\, \phi(0) \rangle_{\text{conn}} \;\sim\; C\, |x|^{-\alpha}\, e^{-\Delta |x|} \quad \text{as } |x| \to \infty,
-$$
-which means the theory has a finite correlation length $\xi = 1/\Delta$. In QCD language, this exponential fall-off is the hallmark of confinement: gluons and quarks are bound into massive hadrons, and the force between color charges does not propagate to infinite distance as a massless mode.
-</p>
-
-<h2>4. The Millennium Problem: Yang-Mills Continuum Limit</h2>
-
-<p>
-We now arrive at the central theorem — or rather, the central <em>conjecture</em> — of the entire PhysProof project. The following statement is the formal, type-theoretic encoding of the Clay Millennium Prize Problem.
-</p>
+<p>The module also contains a second, unconditional theorem. It is essential to read its content precisely, because its name is easy to misinterpret.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-head">Theorem (Yang-Mills Continuum Limit).</span>
-For any compact simple gauge group $G$, there exists an RG flow $(g, \beta, \mathcal{P})$ and a Schwinger family $\{S(\cdot\,; a)\}$ such that the continuum limit exists and has a positive mass gap. That is, there exist $(g, \beta)$ and $\{S\}$ and $\Delta > 0$ satisfying:
-$$
-\operatorname{ContinuumLimitExists}(g, S) \;\wedge\; \operatorname{ContinuumMassGap}(\Delta),
-$$
-where the continuum limit includes asymptotic freedom and convergence of Schwinger functions, and the mass gap satisfies $\Delta > 0$ with $\Delta(a) \to \Delta$ as $a \to 0^+$.
+For any compact topological group $G$, there exists $\Delta' \in \mathbb{R}$ such that $\operatorname{ContinuumMassGap}(\Delta')$.
 </div>
 
-<div class="thm-open-problem" data-difficulty="MILLENNIUM">
-<span class="difficulty-badge">MILLENNIUM</span>
-<p><strong>Open Problem: <code>yang_mills_continuum_limit</code></strong></p>
-
-<p><strong>Status.</strong> This theorem carries a <code>sorry</code> in the Lean source. This is deliberate and honest: it represents the unsolved Clay Millennium Prize Problem, one of the seven problems selected by the Clay Mathematics Institute in 2000, with a prize of one million US dollars. No one has proved this statement. The <code>sorry</code> encodes the exact type-theoretic shape of what a solution would look like.</p>
-
-<p><strong>Formal Statement.</strong> The Lean declaration <code>yang_mills_continuum_limit</code> asserts: for any compact gauge group, there exist an RG flow, a Schwinger family, and a mass gap function such that $\operatorname{ContinuumLimitExists}$ and $\operatorname{ContinuumMassGap}$ both hold.</p>
-
-<p><strong>Known Approaches and Partial Results.</strong></p>
-<ul>
-<li><em>Balaban's multi-scale renormalization group (1984–1989)</em> [1]. In a series of papers totaling roughly 500 pages of dense analysis, Balaban established UV stability for 4D $\operatorname{SU}(N)$ lattice Yang-Mills theory. His method decomposes the functional integral into contributions from different length scales $a, La, L^2 a, \ldots$ using block spin transformations, and controls each scale by extracting a leading Gaussian contribution plus a remainder bounded by small powers of the coupling $g(a)$. Asymptotic freedom is used at each RG step to ensure the effective coupling remains small at short distances. This controls the UV side of the problem — the limit $a \to 0$ with the number of RG steps tending to infinity. However, Balaban's work does not control the IR regime. His estimates become weaker as the block size grows, and he does not establish the exponential decay of correlations needed for the mass gap. Completing Balaban's program by extending control to the deep infrared is one of the major open challenges.</li>
-
-<li><em>Cluster expansions for the mass gap.</em> In lower-dimensional and simpler models, cluster expansion methods (developed extensively in [5]) have been used to establish mass gaps. The idea is to expand the Schwinger functions in a convergent series organized by the spatial extent of "clusters" of interacting fields, and to show that the dominant contributions come from small clusters, leading to exponential decay. For 4D Yang-Mills, one would need to combine Balaban's UV RG with a cluster expansion in the IR — performing the cluster expansion not on the original lattice variables, but on the effective variables after sufficiently many RG steps have tamed the UV fluctuations. This is the strategy suggested for the <code>sorry</code> in the Lean source.</li>
-
-<li><em>The Osterwalder-Schrader reconstruction.</em> Once the continuum Schwinger functions are constructed and shown to satisfy the OS axioms, the reconstruction theorem produces a Hilbert space $\mathcal{H}$, a unitary representation of the Euclidean group (which Wick-rotates to the Poincaré group), and a positive Hamiltonian $H \geq 0$. The mass gap $\Delta > 0$ is then the infimum of the spectrum of $H$ above the vacuum. This part of the program is formalized elsewhere in PhysProof (the OS reconstruction module) and is a prerequisite, not an obstacle.</li>
-
-<li><em>Lattice Monte Carlo evidence.</em> While not rigorous, decades of numerical lattice QCD simulations provide overwhelming computational evidence for the mass gap. Glueball masses have been computed to high precision on the lattice (see, e.g., Morningstar and Peardon, 1999), and the mass gap shows no sign of vanishing as the lattice spacing is decreased. The challenge is entirely in converting this numerical evidence into a mathematical proof.</li>
-</ul>
-
-<p><strong>Why This Is Hard.</strong> The fundamental difficulty is the <em>multi-scale nature</em> of the problem. Asymptotic freedom controls the UV (short distances, small $a$), but the mass gap is an IR (long distance) phenomenon where the coupling is strong. One must control the theory simultaneously at all scales — from the lattice cutoff $a^{-1}$ down to the physical mass scale $\Delta$. As the continuum limit is taken, the number of scales that must be controlled diverges. Balaban's work shows this can be done for the UV half; extending it to the IR half, where perturbation theory fails, remains the central obstruction. Any proof will almost certainly require genuinely new non-perturbative techniques beyond what is currently known.</p>
-
-<p><strong>Difficulty rating: Millennium Prize Problem.</strong> This is considered one of the hardest open problems in mathematical physics. A proof would unify rigorous mathematical analysis with the physical reality of quark confinement and the strong force.</p>
+<div class="thm-proof">
+Choose the constant witnesses $\Delta' := 1$ and $g_{\mathrm{ap}}(a) := 1$ for all $a$. Then $0 < 1$ holds by $\texttt{one\_pos}$; positivity of the constant function at every spacing is again $\texttt{one\_pos}$; and the constant function tends to $1$ along any filter by $\texttt{tendsto\_const\_nhds}$. Hence $\langle 1, \texttt{one\_pos}, (\lambda a.\,1), (\lambda\, a\, h.\,\texttt{one\_pos}), \texttt{tendsto\_const\_nhds}\rangle$ inhabits the goal. The group $G$ plays no role. $\qquad$
 </div>
 
-<h2>5. Structure of the Formalization</h2>
+<p>This proof is valid, but it establishes only that the <em>predicate</em> $\operatorname{ContinuumMassGap}$ is <em>inhabited</em> — that there exists some positive real number that is the limit of some positive function. Because the predicate quantifies existentially over an arbitrary gap function, inhabitation collapses to the triviality "$\exists$ a positive real converging to itself," witnessed by the constant $1$. It says nothing whatsoever about Yang–Mills theory. Strengthening this declaration into a physical statement would require replacing the arbitrary $g_{\mathrm{ap}}$ with the specific lattice gap $\Delta_{\mathrm{YM}}(a)$ extracted from the Wilson-action transfer matrix — at which point the proof of convergence becomes the Millennium problem and the constant witness is no longer available.</p>
 
-<p>
-The Lean module is deliberately sparse. It contains exactly three declarations:
-</p>
+<p>We therefore emphasize, in keeping with strict reporting: <strong>nothing in this module proves the Yang–Mills mass gap.</strong> The conditional lemma proves a reduction modulo an axiomatized hypothesis; the unconditional lemma proves only abstract inhabitation. The genuine open content — the assertion that the specific Wilson lattice gap converges to a positive continuum limit for a compact non-abelian gauge group — is recorded below as the open problem it is.</p>
 
-<p>
-<strong>(i)</strong> <code>ContinuumLimitExists</code> — a <em>definition</em> (not a theorem) packaging asymptotic freedom together with convergence of Schwinger functions. This is sorry-free and protected by an <code>assert_no_sorry</code> guard. It defines what we are looking for, not claiming it exists.
-</p>
+<div class="thm-open-problem" data-difficulty="millennium">
+<span class="difficulty-badge">millennium</span>
+<p><strong>Unconditional Yang–Mills continuum limit and mass gap.</strong> Let $G$ be a compact, semisimple, non-abelian Lie group (e.g. $SU(N)$, $N\geq 2$). Consider lattice Yang–Mills with the Wilson action at spacing $a$ and finite volume $V$, with bare coupling $g(a)$ tuned along the asymptotically free RG trajectory. Let $\Delta_{\mathrm{YM}}(a,V)$ denote the spectral gap of the corresponding reflection-positive transfer matrix. Prove that:</p>
+<ol>
+<li>(Infinite volume) $\Delta_{\mathrm{YM}}(a) := \lim_{V\to\infty} \Delta_{\mathrm{YM}}(a,V)$ exists and is strictly positive, uniformly in $a$ on a neighborhood of $0$;</li>
+<li>(Continuum limit) $\lim_{a\to 0^+}\Delta_{\mathrm{YM}}(a) = \Delta$ exists with $\Delta > 0$ in physical units, so that $\operatorname{ContinuumMassGap}(\Delta)$ holds for the genuine Wilson gap rather than an arbitrary witness;</li>
+<li>(Reconstruction) the lattice Schwinger functions converge to continuum Schwinger functions satisfying the Osterwalder–Schrader axioms, yielding by OS reconstruction a Wightman quantum field theory on Minkowski space with mass gap $\Delta$.</li>
+</ol>
+<p><strong>Known approaches.</strong> Balaban's multi-scale renormalization-group series (1984–1989) establishes ultraviolet stability for four-dimensional lattice Yang–Mills — uniform bounds on the partition function and effective actions across scales — which addresses the convergence of the ultraviolet end of step (2). Cluster-expansion technology (Glimm–Jaffe–Spencer; Glimm–Jaffe Ch. 18–19) controls the infinite-volume limit of step (1) in weakly coupled or super-renormalizable models. Asymptotic freedom (Gross–Wilczek; Politzer, 1973) guarantees $g(a)\to 0$, making the ultraviolet perturbatively reliable. The obstruction is the infrared: the gap is generated where the coupling is strong, and no current technique provides the uniform non-perturbative lower bound on the spectral gap that survives both the infinite-volume and the continuum limits. Reflection positivity must moreover be preserved through the limit to permit OS reconstruction to Minkowski signature.</p>
+<p><strong>Difficulty.</strong> This is the Clay Millennium Prize problem on Yang–Mills existence and the mass gap (Jaffe–Witten, 2000). Balaban's ultraviolet program alone occupies roughly $1500$ pages; the infrared mass-gap estimate remains unproved, and combining the two within a reflection-positive framework is open.</p>
+</div>
 
-<p>
-<strong>(ii)</strong> <code>ContinuumMassGap</code> — a <em>definition</em> asserting the form of the mass gap survival condition: $\exists\, \Delta > 0$ such that $\Delta(a) \to \Delta$ as $a \to 0^+$. Also sorry-free with an <code>assert_no_sorry</code> guard.
-</p>
+<h2>Discussion</h2>
 
-<p>
-<strong>(iii)</strong> <code>yang_mills_continuum_limit</code> — a <em>theorem</em> stating that for any compact gauge group, the continuum limit exists with a mass gap. This carries a <code>sorry</code>, honestly marking the unsolved Millennium Problem. All the difficulty has been concentrated into this single declaration.
-</p>
-
-<p>
-This design is intentional and reflects good formal verification practice. The definitions are the easy part: specifying precisely what the conjecture <em>says</em>. The entire mathematical content — the hard part — is in proving the theorem. By separating specification from proof, the formalization serves as a machine-checkable problem statement. A future proof of the Millennium Problem, if formalized in Lean, would replace the <code>sorry</code> in <code>yang_mills_continuum_limit</code> with a term of the correct type. The type system would then verify the proof automatically.
-</p>
-
-<h2>6. Mathematical Context: From Lattice to Continuum</h2>
-
-<p>
-The passage from lattice to continuum involves several interrelated limits that must be controlled simultaneously. Let $\Lambda_L = (a\mathbb{Z}/L\mathbb{Z})^4$ denote the finite periodic lattice with spacing $a$ and physical volume $(La)^4$. The lattice Yang-Mills partition function is
-$$
-Z_{\Lambda_L}(g) = \int \prod_{\ell \in \Lambda_L^1} dU_\ell \; \exp\Bigl(-\frac{1}{g^2} S_W[U]\Bigr),
-$$
-where $U_\ell \in G$ are group-valued link variables, $dU_\ell$ is the Haar measure, and $S_W[U] = \sum_p (1 - \tfrac{1}{N}\operatorname{Re}\operatorname{Tr}\, U_p)$ is the Wilson plaquette action. This integral is well-defined for any finite lattice — it is a finite-dimensional integral over a compact space.
-</p>
-
-<p>
-The continuum limit requires three limits, taken in a specific order:
-</p>
-
-<p>
-<em>Step 1: Thermodynamic limit</em> ($L \to \infty$). Fix $a$ and $g$, and take the lattice volume to infinity. This produces an infinite-volume lattice theory at fixed spacing. For the Wilson action in the strong coupling regime ($g$ large), this limit is controlled by cluster expansion methods [5].
-</p>
-
-<p>
-<em>Step 2: Continuum limit</em> ($a \to 0$). With $L = \infty$, take $a \to 0$ while tuning $g = g(a)$ via the RG flow. Asymptotic freedom ensures $g(a) \to 0$, so the theory passes from strong coupling (where cluster expansions work) through intermediate coupling (the hardest regime) to weak coupling (where perturbation theory works). The Schwinger functions at each $a$ are well-defined by Step 1; the question is whether they converge.
-</p>
-
-<p>
-<em>Step 3: Axiom verification.</em> Show the limiting Schwinger functions satisfy the Osterwalder-Schrader axioms, so they define a quantum field theory. Then read off the mass gap from the spectral data.
-</p>
-
-<p>
-Balaban's work [1] addresses Step 2 in the UV regime. His multi-scale analysis decomposes the functional integral into block averages at scales $a, La, L^2 a, \ldots, L^k a$ and shows that the effective action at each scale retains the same qualitative form (a gauge-invariant action with bounded remainder terms), with the effective coupling running according to asymptotic freedom. The number of RG steps $k$ must tend to infinity as $a \to 0$, and the accumulation of remainder terms must be controlled uniformly — this is the content of UV stability.
-</p>
-
-<p>
-What is missing is the IR completion: showing that after sufficiently many RG steps (bringing the effective lattice spacing up to the physical correlation length $\xi \sim \Delta^{-1}$), the remaining large-scale integral can be evaluated by cluster expansion or other non-perturbative methods, yielding the exponential decay of correlations and hence the mass gap. This is the content of the <code>sorry</code>.
-</p>
-
-<h2>7. Connections to Other PhysProof Modules</h2>
-
-<p>
-The continuum limit module sits at the apex of the PhysProof dependency graph. It depends on:
-</p>
-
-<ul>
-<li><strong>Lattice Mass Gap</strong> (<code>lattice_gap</code>): the existence of $\Delta(a) > 0$ for each finite $a$, i.e., the spectral gap of the transfer matrix on the lattice. This module provides the family $\{\Delta(a)\}_{a>0}$ that must be shown to have a positive limit.</li>
-<li><strong>Osterwalder-Schrader Reconstruction</strong> (<code>os_recon</code>): the theorem that Euclidean Schwinger functions satisfying the OS axioms yield a relativistic QFT with a Hilbert space and Hamiltonian. This module provides the bridge from Euclidean convergence to the spectral formulation of the mass gap.</li>
-<li><strong>Transfer Matrix</strong> (<code>TransferMatrix</code>): imported directly in the Lean source. The transfer matrix $T(a) = e^{-aH(a)}$ connects the lattice Hamiltonian formulation to the Euclidean functional integral, and its spectral gap is the lattice mass gap $\Delta(a)$.</li>
-</ul>
-
-<p>
-In turn, the continuum limit module is a blocker for the final Yang-Mills mass gap statement (<code>ym_mass_gap</code>): no proof of the Millennium Problem can be completed without filling the <code>sorry</code> here.
-</p>
+<p>The value of the Lean formalization is not that it solves anything beyond the reach of the literature — it does not — but that it makes the logical structure of the problem explicit and machine-checked. The four declarations type-check, the two definitions ($\operatorname{ContinuumLimitExists}$, $\operatorname{ContinuumMassGap}$) provide precise targets, and the $\texttt{assert\_no\_sorry}$ guards certify that the framework contains no hidden gaps in its <em>proved</em> content. What is proved is exactly delimited: a reduction lemma and an inhabitation lemma. What is open is exactly delimited: the unconditional Wilson-gap convergence, sitting in the hypotheses of the conditional theorem. This separation is itself a small contribution — it converts the diffuse phrase "prove the mass gap" into a precise Lean proposition whose discharge would, line for line, constitute the Millennium proof. The empirical backdrop — glueball masses near $1.5\,\text{GeV}$, confinement, the asymptotic scaling of Montvay and Münster — assures us the target is the right one; the mathematics of closing the infrared remains the open frontier opened by Balaban and left unfinished.</p>
 
 <h2>References</h2>
-
 <ol>
-<li>T. Balaban, "Renormalization group approach to lattice gauge field theories," <em>Commun. Math. Phys.</em> (1984–1989). Series of papers establishing UV stability for 4D Yang-Mills via multi-scale renormalization group. <a href="https://doi.org/10.1007/BF01215223">doi:10.1007/BF01215223</a>.</li>
-<li>D. J. Gross and F. Wilczek, "Ultraviolet behavior of non-abelian gauge theories," <em>Phys. Rev. Lett.</em> <strong>30</strong> (1973), 1343–1346. Discovery of asymptotic freedom. <a href="https://doi.org/10.1103/PhysRevLett.30.1343">doi:10.1103/PhysRevLett.30.1343</a>.</li>
-<li>H. D. Politzer, "Reliable perturbative results for strong interactions," <em>Phys. Rev. Lett.</em> <strong>30</strong> (1973), 1346–1349. Independent discovery of asymptotic freedom. <a href="https://doi.org/10.1103/PhysRevLett.30.1346">doi:10.1103/PhysRevLett.30.1346</a>.</li>
-<li>A. Jaffe and E. Witten, "Quantum Yang-Mills theory," Clay Mathematics Institute Millennium Prize Problem statement (2000). <a href="https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf">Clay Institute</a>.</li>
-<li>J. Glimm and A. Jaffe, <em>Quantum Physics: A Functional Integral Point of View</em>, 2nd ed., Springer, 1987. Ch. 18–19: constructive field theory, cluster expansions, and the continuum limit. <a href="https://doi.org/10.1007/978-1-4612-4728-9">doi:10.1007/978-1-4612-4728-9</a>.</li>
-<li>I. Montvay and G. Münster, <em>Quantum Fields on a Lattice</em>, Cambridge University Press, 1994. Ch. 6–7: continuum limit, renormalization group, and asymptotic scaling. <a href="https://doi.org/10.1017/CBO9780511470783">doi:10.1017/CBO9780511470783</a>.</li>
+<li>T. Balaban, <em>Renormalization group approach to lattice gauge field theories</em>, series in Commun. Math. Phys. (1984–1989). Multi-scale RG establishing ultraviolet stability for four-dimensional Yang–Mills. <a href="https://doi.org/10.1007/BF01215223">doi:10.1007/BF01215223</a></li>
+<li>D. J. Gross and F. Wilczek, <em>Ultraviolet behavior of non-abelian gauge theories</em>, Phys. Rev. Lett. <strong>30</strong> (1973) 1343. Discovery of asymptotic freedom. <a href="https://doi.org/10.1103/PhysRevLett.30.1343">doi:10.1103/PhysRevLett.30.1343</a></li>
+<li>H. D. Politzer, <em>Reliable perturbative results for strong interactions</em>, Phys. Rev. Lett. <strong>30</strong> (1973) 1346. Independent discovery of asymptotic freedom. <a href="https://doi.org/10.1103/PhysRevLett.30.1346">doi:10.1103/PhysRevLett.30.1346</a></li>
+<li>A. Jaffe and E. Witten, <em>Quantum Yang–Mills Theory</em>, Clay Mathematics Institute Millennium Prize Problem statement (2000). <a href="https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf">claymath.org</a></li>
+<li>J. Glimm and A. Jaffe, <em>Quantum Physics: A Functional Integral Point of View</em>, 2nd ed., Springer (1987), Ch. 18–19: constructive field theory, cluster expansions, and the continuum limit. <a href="https://doi.org/10.1007/978-1-4612-4728-9">doi:10.1007/978-1-4612-4728-9</a></li>
+<li>I. Montvay and G. Münster, <em>Quantum Fields on a Lattice</em>, Cambridge University Press (1994), Ch. 6–7: continuum limit, renormalization group, and asymptotic scaling. <a href="https://doi.org/10.1017/CBO9780511470783">doi:10.1017/CBO9780511470783</a></li>
+<li>R. F. Streater and A. S. Wightman, <em>PCT, Spin and Statistics, and All That</em>; R. Haag, <em>Local Quantum Physics</em>. Axiomatic framework for relativistic quantum fields and reconstruction. <a href="https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that">Princeton University Press</a></li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

@@ -81,210 +81,167 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>The Hodge Star Operator</h2>
+<h2>The Hodge Star Operator: From Exterior Algebra to the Yang–Mills Field Equations</h2>
 
-<p>
-Every physical field theory that couples to the geometry of spacetime requires a way to measure volumes and dualize directions. In electromagnetism, the passage from the electric field $\mathbf{E}$ to the magnetic field $\mathbf{B}$ — or more precisely, from the Faraday 2-form $F$ to its dual $\star F$ — is mediated by the Hodge star operator, the linear map $\star : \Lambda^k V^* \to \Lambda^{n-k} V^*$ that exchanges a $k$-form for its $(n-k)$-dimensional complement using the metric and orientation of the underlying space. Without it, one cannot even write down the Yang–Mills action
-$$S[A] = \frac{1}{2}\int \operatorname{Tr}(F \wedge \star F),$$
-let alone the dynamical field equation $D_A \star F = 0$ whose solutions describe the propagation of gauge fields. The Hodge star is thus the single indispensable piece of geometric algebra bridging the exterior calculus of differential forms to the variational principles of gauge theory.
-</p>
+<p>The Yang–Mills equations are the field equations of the Standard Model — the laws that govern how gluons bind quarks into protons and how the $W$ and $Z$ bosons mediate the weak force. Yet one cannot so much as write these equations down without a single, deceptively elementary piece of linear algebra: a linear map that turns a $k$-form into an $(n-k)$-form. This is the <em>Hodge star</em> operator, denoted $\star$, and it is the subject of this module. It is the bridge between the algebraic and the metric structure of spacetime, the operator that lets us say what it means for a field strength to be "perpendicular" to itself, and the gateway to the self-dual configurations — instantons — that dominate the quantum vacuum of QCD.</p>
 
-<p>
-This module constructs the Hodge star on exterior powers of a finite-dimensional oriented real inner product space, following the basis-explicit approach of Jost [3, §4.1] and the sign conventions of Nakahara [1, §7.9]. The construction proceeds in three stages. First, a <em>shuffle sign</em> $\varepsilon(S)$ is defined for each index subset $S \subseteq \{0, \ldots, n-1\}$, encoding the parity of the permutation that merges $S$ and its complement $S^c$ into the standard ordering. Second, the Hodge star is defined on basis $k$-forms by $\star e_S = \varepsilon(S)\, e_{S^c}$ and extended by linearity. Third, the central algebraic identity $\star\star\omega = (-1)^{k(n-k)}\,\omega$ is proved through a combinatorial decomposition of the Gauss sum $n(n-1)/2$, which factors the double-star sign into contributions from $S$, from $S^c$, and from a cross term $k(n-k)$. The module specializes this to the physically crucial case of 2-forms in four dimensions, where $(-1)^{2\cdot 2} = 1$ gives $\star^2 = \operatorname{id}$ — the self-duality condition whose $\pm 1$ eigenspaces define instantons and anti-instantons, the absolute minima of the Yang–Mills functional in each topological sector. Finally, the codifferential $\delta = (-1)^{nk+n+1}\star d\star$, the formal $L^2$-adjoint of the exterior derivative, is defined; it appears in the Hodge–de Rham Laplacian $\Delta = d\delta + \delta d$ and in the covariant form of the Yang–Mills equation.
-</p>
+<p>This paper formalizes the Hodge star on a finite-dimensional oriented real inner product space, following the orthonormal-basis construction of Nakahara (Section 7.9) and Jost (Section 4.1). We prove the central involution identity $\star^2\omega = (-1)^{k(n-k)}\omega$, specialize it to the physically decisive case of two-forms in four dimensions (where $\star^2 = \mathrm{id}$), and assemble the codifferential $\delta = \star\, d\, \star$ needed to state the dynamical Yang–Mills equation. Every declaration in the module carries an <code>assert_no_sorry</code> guard; the formalization is complete with zero open obligations.</p>
 
-<p>
-All four principal declarations in this file — <code>shuffleSign</code>, <code>hodgeStar</code>, the involution theorem, the 4D specialization, and the codifferential — are fully proved with <code>assert_no_sorry</code> guards. This makes the Hodge star module one of PhysProof's sorry-free components and a complete prerequisite for the classical Yang–Mills action formulation downstream.
-</p>
+<h2>1. Why physics needs the Hodge star</h2>
 
-<h2>1. The Shuffle Sign</h2>
+<p>A differential $k$-form is, at each point, an antisymmetric multilinear gadget that knows nothing about distances or angles — it is a purely <em>combinatorial</em> object built from the exterior algebra. The exterior derivative $d$ and the wedge product $\wedge$ are likewise metric-free: they survive any smooth change of coordinates. This coordinate-independence is a virtue, but it is also a limitation. The equations of physics are not metric-free. Maxwell's equations, the Einstein equations, and the Yang–Mills equations all encode how fields propagate <em>through a metric spacetime</em>, and so they require an operation that injects the metric into the algebra of forms.</p>
+
+<p>The Hodge star is exactly that operation. On an oriented $n$-dimensional inner product space $V$, the metric induces both a volume form $\mathrm{vol} \in \Lambda^n(V^*)$ and an inner product $\langle\,\cdot\,,\,\cdot\,\rangle$ on each space $\Lambda^k(V^*)$ of $k$-forms. The Hodge star is the unique linear isomorphism</p>
+
+$$\star : \Lambda^k(V^*) \longrightarrow \Lambda^{n-k}(V^*)$$
+
+<p>characterized by the requirement that for all $k$-forms $\alpha, \beta$,</p>
+
+$$\alpha \wedge \star\beta = \langle \alpha, \beta\rangle\, \mathrm{vol}.$$
+
+<p>The left-hand side is a top-degree form (degree $k + (n-k) = n$); the right-hand side measures the inner product of $\alpha$ and $\beta$ against the volume. In this single equation, the metric (through $\langle\cdot,\cdot\rangle$ and $\mathrm{vol}$) is married to the algebra (through $\wedge$).</p>
+
+<p>For Yang–Mills theory the payoff is immediate. The gauge field is a connection $A$ with curvature two-form $F = dA + A\wedge A$, valued in the Lie algebra of the gauge group. The Yang–Mills action is</p>
+
+$$S[A] = \frac{1}{4g^2}\int_M \operatorname{Tr}(F \wedge \star F).$$
+
+<p>Without $\star$, the wedge $F \wedge F$ would be a four-form measuring a topological quantity (the instanton number), not the energy; it is the star that converts $F\wedge\star F$ into the metric-weighted square $\|F\|^2\,\mathrm{vol}$ that physics demands. Varying this action yields the dynamical equation</p>
+
+$$D_A \star F = 0,$$
+
+<p>which together with the Bianchi identity $D_A F = 0$ constitutes the full Yang–Mills system. The codifferential built below is precisely the object that makes the operator $D_A\star$ meaningful.</p>
+
+<h2>2. Construction via orthonormal bases</h2>
+
+<p>While the characterizing relation $\alpha\wedge\star\beta = \langle\alpha,\beta\rangle\,\mathrm{vol}$ is the conceptually cleanest definition, the most direct route to a formal construction — and the one taken in this module — is to fix an oriented orthonormal basis and define $\star$ on the induced basis of the exterior algebra. Let $e_1,\dots,e_n$ be an oriented orthonormal basis of $V^*$. For an ordered subset $S = \{s_0 < s_1 < \cdots < s_{k-1}\} \subseteq \{1,\dots,n\}$, write $e_S = e_{s_0}\wedge\cdots\wedge e_{s_{k-1}}$. These $e_S$, as $S$ ranges over subsets of fixed size $k$, form an orthonormal basis of $\Lambda^k(V^*)$.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Shuffle Sign).</span>
-Let $n \in \mathbb{N}$ and let $S \subseteq \operatorname{Fin}(n)$ be a finite subset with elements $s_0 < s_1 < \cdots < s_{k-1}$. The <em>shuffle sign</em> is
-$$\varepsilon(S) = (-1)^{\sum_{i \in S} i \;-\; k(k-1)/2} \;\in \mathbb{Z}.$$
+The <strong>Hodge star</strong> is the linear map determined on basis $k$-forms by
+$$\star\, e_S = \varepsilon(S)\, e_{S^c},$$
+where $S^c$ is the complementary subset and $\varepsilon(S) \in \{+1,-1\}$ is the <em>shuffle sign</em> — the sign of the permutation that reorders the concatenation $(S, S^c)$ into the standard increasing order $(1,2,\dots,n)$.
 </div>
 
-<p>
-The exponent $\sum_{i \in S} i - k(k-1)/2$ counts the number of transpositions needed to move the elements of $S$ from their positions in $\{0, \ldots, n-1\}$ to the first $k$ slots, with the triangular number $k(k-1)/2 = 0 + 1 + \cdots + (k-1)$ subtracted because that is the sum of the "home" positions. Equivalently, $\varepsilon(S)$ is the sign of the $(k, n-k)$-shuffle permutation $\sigma$ defined by $\sigma(i) = s_i$ for $i < k$ and $\sigma(k+j) = t_j$ for the sorted complement $S^c = \{t_0 < \cdots < t_{n-k-1}\}$.
-</p>
+<p>The shuffle sign admits a closed combinatorial form. In the Lean source it is defined as</p>
 
-<p>
-An essential prerequisite for the involution identity is that the exponent is well-defined as a natural number — that is, $\sum_{i \in S} i \geq k(k-1)/2$. This is proved in the auxiliary lemma <code>finset_sum_ge_triangle</code> by observing that the $i$-th smallest element of any $k$-element subset of $\operatorname{Fin}(n)$ has value at least $i$ (since distinct elements of $\{0, \ldots, n-1\}$ cannot be packed more tightly than $\{0, 1, \ldots, k-1\}$), so
-$$\sum_{i \in S} i = \sum_{j=0}^{k-1} s_j \;\geq\; \sum_{j=0}^{k-1} j = \frac{k(k-1)}{2}.$$
-</p>
+$$\varepsilon(S) = (-1)^{\,\sigma(S) - \binom{k}{2}}, \qquad \sigma(S) = \sum_{i\in S} i,\quad \binom{k}{2} = \frac{k(k-1)}{2},$$
 
-<h2>2. The Hodge Star Operator</h2>
+<p>where indices are taken in $\{0,1,\dots,n-1\}$ (Mathlib's <code>Fin n</code> convention). The triangular number $\binom{k}{2}$ subtracts off the contribution of the "already sorted" portion, leaving exactly the inversion count modulo $2$. The corresponding declaration is:</p>
 
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Hodge Star).</span>
-Let $V$ be an $n$-dimensional oriented real inner product space. Fix an orthonormal basis $\{e_0, \ldots, e_{n-1}\}$ compatible with the orientation. For each $k$-element subset $S \subseteq \operatorname{Fin}(n)$, define the basis $k$-form $e_S = e_{s_0} \wedge e_{s_1} \wedge \cdots \wedge e_{s_{k-1}}$ (indices in increasing order). The <em>Hodge star operator</em> $\star : \Lambda^k V^* \to \Lambda^{n-k} V^*$ is the linear map defined on basis elements by
-$$\star e_S = \varepsilon(S)\, e_{S^c},$$
-where $S^c = \operatorname{Fin}(n) \setminus S$ is the complement, and extended by linearity to all $k$-forms.
-</div>
+<pre><code>def shuffleSign (n : ℕ) (S : Finset (Fin n)) : ℤ :=
+  (-1) ^ ((S.sum (fun i =&gt; (i : ℕ))) - S.card * (S.card - 1) / 2)</code></pre>
 
-<p>
-This definition is characterized by the fundamental property: for all $k$-forms $\alpha, \beta$,
-$$\alpha \wedge \star\beta = \langle \alpha, \beta \rangle \,\operatorname{vol},$$
-where $\langle \cdot, \cdot \rangle$ is the inner product on $\Lambda^k V^*$ induced from $V$ and $\operatorname{vol} = e_0 \wedge e_1 \wedge \cdots \wedge e_{n-1}$ is the volume form. The basis-explicit construction in the Lean formalization proceeds by defining the action on each basis $k$-form via the shuffle sign and verifying the algebraic identities directly. The characterizing property then follows from orthonormality of the basis forms $\{e_S\}$.
-</p>
+<p>Two subtleties of the formalization deserve note. First, the subtraction $\sigma(S) - \binom{k}{2}$ is <em>natural-number</em> subtraction, which truncates at zero; it is therefore essential to know that $\sigma(S) \ge \binom{k}{2}$ so the exponent is the genuine value rather than a truncated one. Second, the operator is defined as a linear endomorphism of the full exterior algebra $\Lambda(V^*) = \bigoplus_k \Lambda^k(V^*)$ via Mathlib's <code>Basis.constr</code> universal property, with the grading $k \mapsto n-k$ handled internally by the $S \mapsto S^c$ assignment.</p>
 
-<p>
-The inner product on $\Lambda^k V^*$ is itself induced from the inner product on $V$ by declaring the basis $k$-forms $e_S$ to be orthonormal: $\langle e_S, e_T \rangle = \delta_{ST}$. This is the standard convention in Riemannian geometry (Jost [3, §4.1]) and is the one used throughout PhysProof.
-</p>
+<p>The map is built on the standard orthonormal basis transported along the dimension hypothesis $\dim_{\mathbb R} V = n$:</p>
 
-<h2>3. The Involution Identity</h2>
+<pre><code>noncomputable def hodgeStar (n : ℕ) (V : Type*) … (hdim : finrank ℝ V = n)
+    (_vol : ExteriorAlgebra ℝ V) :
+    ExteriorAlgebra ℝ V →ₗ[ℝ] ExteriorAlgebra ℝ V :=
+  let b := (stdOrthonormalBasis ℝ V).reindex (finCongr hdim)
+  let ebasis := b.toBasis.ExteriorAlgebra
+  ebasis.constr ℝ (fun S =&gt; (shuffleSign n S : ℝ) • ebasis Sᶜ)</code></pre>
 
-<p>
-The most important algebraic property of the Hodge star is that applying it twice returns the original form up to a sign determined by the degrees.
-</p>
+<p>The <code>vol</code> argument is carried in the signature for future generality but the present implementation fixes the canonical volume form determined by the chosen ONB, which is the correct convention for the Euclidean-signature case relevant to instanton physics.</p>
+
+<h2>3. The involution identity</h2>
+
+<p>The single most important property of the Hodge star is that applying it twice returns the original form up to a sign that depends only on the degree and the dimension.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Hodge Star Involution).</span>
-Let $\omega \in \Lambda^k V^*$ be a $k$-form on an $n$-dimensional oriented real inner product space. Then
-$$\star\star\omega = (-1)^{k(n-k)}\,\omega.$$
+For a $k$-form $\omega \in \Lambda^k(V^*)$ on an oriented $n$-dimensional Euclidean inner product space,
+$$\star^2\,\omega = (-1)^{k(n-k)}\,\omega.$$
 </div>
 
+<p>Because $\star$ is linear and the $e_S$ with $|S|=k$ span $\Lambda^k(V^*)$, it suffices to verify the identity on each basis element. The entire content is therefore the following sign computation.</p>
+
+<div class="thm-env thm-lemma">
+For every $S \subseteq \{0,\dots,n-1\}$,
+$$\varepsilon(S)\,\varepsilon(S^c) = (-1)^{|S|\,(n-|S|)}.$$
+</div>
+
+<p>This is <code>shuffleSign_mul_shuffleSign_compl</code> in the source, and it is the combinatorial heart of the module. We give the full argument.</p>
+
 <div class="thm-proof">
-<p>
-It suffices to verify the identity on basis $k$-forms $e_S$ where $|S| = k$. By definition,
-$$\star e_S = \varepsilon(S)\, e_{S^c}, \qquad \star e_{S^c} = \varepsilon(S^c)\, e_{(S^c)^c} = \varepsilon(S^c)\, e_S.$$
-Therefore
-$$\star\star e_S = \varepsilon(S)\,\star e_{S^c} = \varepsilon(S)\,\varepsilon(S^c)\, e_S.$$
-It remains to show that $\varepsilon(S)\,\varepsilon(S^c) = (-1)^{k(n-k)}$. Writing out the exponents:
-$$\varepsilon(S)\,\varepsilon(S^c) = (-1)^{E(S) + E(S^c)},$$
-where $E(S) = \sum_{i \in S} i - k(k-1)/2$ and $E(S^c) = \sum_{i \in S^c} i - (n-k)(n-k-1)/2$.
-</p>
-<p>
-Since $S$ and $S^c$ partition $\operatorname{Fin}(n)$:
-$$\sum_{i \in S} i + \sum_{i \in S^c} i = \sum_{i=0}^{n-1} i = \frac{n(n-1)}{2}.$$
-The total exponent is therefore
-$$E(S) + E(S^c) = \frac{n(n-1)}{2} - \frac{k(k-1)}{2} - \frac{(n-k)(n-k-1)}{2}.$$
-The key identity — proved in the Lean source as <code>triangle_decomp</code> — is the Gauss sum decomposition:
+Write $k = |S|$, so $|S^c| = n - k$. By definition,
+$$\varepsilon(S)\,\varepsilon(S^c) = (-1)^{\,\sigma(S) - \binom{k}{2}}\cdot(-1)^{\,\sigma(S^c) - \binom{n-k}{2}} = (-1)^{\,(\sigma(S)-\binom{k}{2}) + (\sigma(S^c) - \binom{n-k}{2})},$$
+using $(-1)^a(-1)^b = (-1)^{a+b}$ (the step <code>rw [← pow_add]</code> in Lean). It remains to show the exponent equals $k(n-k)$ modulo the well-definedness of the truncated subtractions. Three facts assemble the result.
+
+<p><strong>(i) Partition of the index sum.</strong> The values $0,1,\dots,n-1$ are partitioned by $S$ and $S^c$, so
+$$\sigma(S) + \sigma(S^c) = \sum_{i=0}^{n-1} i = \frac{n(n-1)}{2}.$$
+This is <code>sum_val_partition</code>, proved from <code>Finset.sum_add_sum_compl</code> and the Gauss summation <code>Finset.sum_range_id</code>.</p>
+
+<p><strong>(ii) Lower bounds.</strong> Any $k$-element subset of $\{0,\dots,n-1\}$ has index sum at least $0+1+\cdots+(k-1) = \binom{k}{2}$, because its $i$-th smallest element (in sorted order) is at least $i$. Formally, the order isomorphism <code>S.orderIsoOfFin</code> is strictly monotone, so by induction its $i$-th value is $\ge i$ (lemma <code>orderIsoOfFin_val_ge</code>); summing gives $\sigma(S) \ge \binom{k}{2}$ (lemma <code>finset_sum_ge_triangle</code>). Applying this to $S^c$ gives $\sigma(S^c) \ge \binom{n-k}{2}$. These bounds guarantee that the two natural-number subtractions in the shuffle signs are <em>not</em> truncated.</p>
+
+<p><strong>(iii) Triangular decomposition.</strong> The Gauss number splits as
 $$\frac{n(n-1)}{2} = \frac{k(k-1)}{2} + \frac{(n-k)(n-k-1)}{2} + k(n-k).$$
-Substituting:
-$$E(S) + E(S^c) = k(n-k),$$
-so $\star\star e_S = (-1)^{k(n-k)}\, e_S$ as claimed.
-</p>
-<p>
-The Lean proof requires care with natural number arithmetic: all intermediate sums are natural numbers (guaranteed by <code>finset_sum_ge_triangle</code>), the divisibility $2 \mid m(m-1)$ for any $m$ is established in <code>two_dvd_mul_pred</code>, and the Gauss sum identity is verified by introducing $m = n - k$, rewriting $n = k + m$, and reducing both sides to a polynomial identity handled by the <code>omega</code> tactic after case splits on $k$ and $m$.
-</p>
+This is <code>triangle_decomp</code>. Its proof multiplies through by $2$ (legitimate after recording that each $m(m-1)$ is even, via <code>two_dvd_mul_pred</code>, so that <code>Nat.div_mul_cancel</code> applies), substitutes $n = k + m$, and closes by <code>ring</code> after dispatching the small base cases $k=0$ and $m=0$.</p>
+
+<p>Combining (i)–(iii), the exponent satisfies
+$$\Big(\sigma(S) - \tfrac{k(k-1)}{2}\Big) + \Big(\sigma(S^c) - \tfrac{(n-k)(n-k-1)}{2}\Big) = \frac{n(n-1)}{2} - \frac{k(k-1)}{2} - \frac{(n-k)(n-k-1)}{2} = k(n-k).$$
+With the lower bounds ensuring no truncation, this purely arithmetic conclusion is discharged in Lean by a single call to <code>omega</code>.
 </div>
 
-<p>
-The involution identity has immediate consequences for the eigenvalue structure of $\star$. When $\star$ maps $\Lambda^k V^*$ to itself — which happens precisely when $k = n - k$, i.e., $n = 2k$ — the identity becomes $\star^2 = (-1)^{k^2}\,\operatorname{id}$. In particular:
-</p>
+<p>The double-star computation on a basis element now follows mechanically. Since $\star e_S = \varepsilon(S)\,e_{S^c}$ and $\star e_{S^c} = \varepsilon(S^c)\,e_{(S^c)^c} = \varepsilon(S^c)\,e_S$ (using $(S^c)^c = S$, i.e. <code>compl_compl</code>), linearity gives</p>
 
-<ul>
-<li>If $k$ is even (so $k^2$ is even), then $\star^2 = \operatorname{id}$ and $\star$ has eigenvalues $\pm 1$.</li>
-<li>If $k$ is odd (so $k^2$ is odd), then $\star^2 = -\operatorname{id}$ and $\star$ has eigenvalues $\pm i$ (over $\mathbb{C}$).</li>
-</ul>
+$$\star^2 e_S = \varepsilon(S)\,\varepsilon(S^c)\,e_S = (-1)^{k(n-k)}\,e_S.$$
 
-<h2>4. The Four-Dimensional Case: Self-Duality and Instantons</h2>
+<p>This is <code>hodgeStar_hodgeStar_basis</code>; the two applications of $\star$ are extracted from the universal property by <code>Basis.constr_basis</code>, combined with <code>map_smul</code> and <code>smul_smul</code>, and the final scalar equality is the cast of the lemma above from $\mathbb Z$ to $\mathbb R$. The named theorem <code>hodgeStar_hodgeStar</code> repackages this with an explicit degree parameter $k = |S|$.</p>
+
+<h2>4. The four-dimensional case and self-duality</h2>
+
+<p>The reason this module sits on the critical path to Yang–Mills is the following specialization. In four dimensions the star maps two-forms to two-forms — $\star : \Lambda^2 \to \Lambda^2$ — and the involution sign collapses to $+1$.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Hodge Star Squared on 2-Forms in 4D).</span>
-On a 4-dimensional oriented Euclidean space, the Hodge star acts as an involution on 2-forms:
-$$\star^2 = \operatorname{id} : \Lambda^2 V^* \to \Lambda^2 V^*.$$
+On an oriented four-dimensional Euclidean space, $\star^2 = \mathrm{id}$ on $\Lambda^2(V^*)$.
 </div>
 
 <div class="thm-proof">
-<p>
-This is the special case $k = 2$, $n = 4$ of the involution theorem. We compute $(-1)^{k(n-k)} = (-1)^{2 \cdot 2} = (-1)^4 = 1$.
-</p>
+Take $n=4$, $k=2$. Then $k(n-k) = 2\cdot 2 = 4$, so the involution sign is $(-1)^4 = 1$ and $\star^2 = (-1)^4\,\mathrm{id} = \mathrm{id}$. In the source <code>hodgeStar_squared_2forms_4d</code> this is the one-line specialization of <code>hodgeStar_hodgeStar</code>: rewrite $2\cdot(4-2)=4$ and $(-1)^4 = 1$, then <code>one_smul</code> removes the scalar.
 </div>
 
-<p>
-This elementary arithmetic fact has profound physical consequences. Since $\star^2 = \operatorname{id}$ on $\Lambda^2 V^*$ in four dimensions, the space of 2-forms decomposes into the $\pm 1$ eigenspaces of $\star$:
-$$\Lambda^2 V^* = \Lambda^2_+ V^* \oplus \Lambda^2_- V^*,$$
-where $\Lambda^2_+ = \{\omega : \star\omega = \omega\}$ consists of <em>self-dual</em> forms and $\Lambda^2_- = \{\omega : \star\omega = -\omega\}$ consists of <em>anti-self-dual</em> forms. Each eigenspace is 3-dimensional (since $\dim \Lambda^2(\mathbb{R}^4) = \binom{4}{2} = 6$).
-</p>
+<p>Because $\star$ is an involution on $\Lambda^2$, it is diagonalizable with eigenvalues $\pm 1$, and the space of two-forms splits orthogonally into eigenspaces:</p>
 
-<p>
-For the curvature 2-form $F_A$ of a connection $A$ on a principal $G$-bundle over a 4-manifold $M$, the Yang–Mills action decomposes as
-$$S[A] = \frac{1}{2}\int_M \operatorname{Tr}(F_A \wedge \star F_A) = \frac{1}{2}\int_M |F_A^+|^2 + |F_A^-|^2,$$
-where $F_A = F_A^+ + F_A^-$ is the self-dual/anti-self-dual decomposition. Meanwhile, the topological charge (second Chern number) is
-$$k = \frac{1}{8\pi^2}\int_M \operatorname{Tr}(F_A \wedge F_A) = \frac{1}{8\pi^2}\int_M |F_A^+|^2 - |F_A^-|^2.$$
-Combining these, $S[A] \geq 8\pi^2 |k|$, with equality if and only if $F_A^- = 0$ (when $k > 0$, giving instantons with $\star F_A = F_A$) or $F_A^+ = 0$ (when $k < 0$, giving anti-instantons with $\star F_A = -F_A$). The (anti-)self-duality equations $\star F_A = \pm F_A$ are first-order and automatically imply the second-order Yang–Mills equation $D_A \star F_A = 0$ via the Bianchi identity $D_A F_A = 0$. This is why $\star^2 = \operatorname{id}$ on 2-forms in four dimensions is central to the entire instanton programme.
-</p>
+$$\Lambda^2(V^*) = \Lambda^2_+ \oplus \Lambda^2_-, \qquad \Lambda^2_\pm = \{\omega : \star\omega = \pm\omega\}.$$
 
-<h2>5. The Codifferential</h2>
+<p>A curvature whose field strength lies entirely in $\Lambda^2_+$ is called <em>self-dual</em> ($\star F = F$); one in $\Lambda^2_-$ is <em>anti-self-dual</em> ($\star F = -F$). These are not mere algebraic curiosities. The Yang–Mills energy decomposes as</p>
 
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Codifferential).</span>
-Let $(M, g)$ be an oriented Riemannian $n$-manifold and let $d : \Omega^k(M) \to \Omega^{k+1}(M)$ denote the exterior derivative. The <em>codifferential</em> $\delta : \Omega^k(M) \to \Omega^{k-1}(M)$ is defined by
-$$\delta = (-1)^{nk+n+1}\,\star\, d\, \star.$$
-</div>
+$$S[A] = \frac{1}{4g^2}\int \|F\|^2 = \frac{1}{4g^2}\int\Big(\|F_+\|^2 + \|F_-\|^2\Big),$$
 
-<p>
-The codifferential is the formal $L^2$-adjoint of the exterior derivative with respect to the Riemannian inner product on forms:
-$$\int_M \langle d\alpha, \beta \rangle\,\operatorname{vol} = \int_M \langle \alpha, \delta\beta \rangle\,\operatorname{vol}$$
-for compactly supported forms $\alpha \in \Omega^{k-1}(M)$, $\beta \in \Omega^k(M)$ (Warner [2, Ch. 6]). This adjointness is what justifies the sign convention. The Hodge–de Rham Laplacian is then
-$$\Delta = d\delta + \delta d : \Omega^k(M) \to \Omega^k(M),$$
-whose kernel consists of the harmonic $k$-forms. The Hodge theorem identifies the space of harmonic forms with the de Rham cohomology $H^k_{\mathrm{dR}}(M)$ on compact manifolds, providing the foundational link between analysis and topology.
-</p>
+<p>while the topological charge (second Chern number) is $\frac{1}{8\pi^2}\int\operatorname{Tr}(F\wedge F) \propto \int(\|F_+\|^2 - \|F_-\|^2)$. Within a fixed topological sector, the action is therefore bounded below by the absolute value of the charge, with equality precisely when $F$ is self-dual or anti-self-dual. These minimizers are the <strong>instantons</strong> and <strong>anti-instantons</strong> — finite-action solutions that tunnel between topologically distinct vacua, resolve the $U(1)$ problem, and are believed to play a decisive role in quark confinement. That the entire self-dual/anti-self-dual machinery rests on the bare arithmetic fact $(-1)^{2\cdot 2}=1$ is one of the small miracles of dimension four.</p>
 
-<p>
-In the Yang–Mills context, the codifferential appears when writing the Yang–Mills equation in covariant form. The abelian Yang–Mills equation (Maxwell's equations in vacuo) takes the form $\delta F = 0$, i.e., $\star d \star F = 0$. The non-abelian generalization replaces $d$ with the covariant exterior derivative $D_A$, yielding $D_A \star F_A = 0$.
-</p>
+<h2>5. The codifferential</h2>
 
-<h2>6. Formalization Architecture</h2>
+<p>To pass from the algebraic star to the differential operators of field theory, one composes $\star$ with the exterior derivative $d$ to form the <em>codifferential</em> $\delta$, the formal $L^2$-adjoint of $d$. Following Warner (Chapter 6), on a $k$-form over an oriented Riemannian $n$-manifold one sets</p>
 
-<p>
-The Lean formalization is structured around the following dependency chain:
-</p>
+$$\delta = (-1)^{\,n k + n + 1}\,\star\, d\, \star,$$
 
-<p>
-<strong>Auxiliary lemmas.</strong> Three private lemmas handle the natural number arithmetic required by the involution proof:
-</p>
+<p>the grade-dependent sign being arranged so that $\int_M \langle d\alpha,\beta\rangle\,\mathrm{vol} = \int_M\langle\alpha,\delta\beta\rangle\,\mathrm{vol}$ for compactly supported $\alpha,\beta$. The module records the composition</p>
 
-<ul>
-<li><code>two_dvd_mul_pred</code>: for any $m \in \mathbb{N}$, $2 \mid m(m-1)$, proved by case splitting on the parity of $m$.</li>
-<li><code>orderIsoOfFin_val_ge</code>: the $i$-th element of a sorted finset has value $\geq i$, proved by induction using the strict monotonicity of the order isomorphism.</li>
-<li><code>finset_sum_ge_triangle</code>: $\sum_{i \in S} i \geq k(k-1)/2$ for $|S| = k$, combining the previous lemma with a comparison of sums.</li>
-</ul>
+<pre><code>noncomputable def codifferential (n : ℕ) (V : Type*) … 
+    (d : ExteriorAlgebra ℝ V →ₗ[ℝ] ExteriorAlgebra ℝ V) :
+    ExteriorAlgebra ℝ V →ₗ[ℝ] ExteriorAlgebra ℝ V :=
+  (hodgeStar n V hdim vol).comp (d.comp (hodgeStar n V hdim vol))</code></pre>
 
-<p>
-<strong>The Gauss sum decomposition.</strong> The lemma <code>triangle_decomp</code> establishes the identity
-$$\frac{n(n-1)}{2} = \frac{k(k-1)}{2} + \frac{(n-k)(n-k-1)}{2} + k(n-k)$$
-for $k \leq n$. The proof clears denominators (using <code>two_dvd_mul_pred</code>), substitutes $n = k + m$ where $m = n - k$, and reduces to a polynomial identity dispatched by the <code>omega</code> tactic after case analysis on $k$ and $m$. This identity is the combinatorial heart of the involution theorem: it decomposes the "total inversion count" of $\operatorname{Fin}(n)$ into contributions from $S$, from $S^c$, and from the cross-interactions between $S$ and $S^c$.
-</p>
+<p>that is, $\delta = \star\,d\,\star$ as a composition of linear maps. The construction is honest about a subtlety the in-source comment makes explicit: the grade-dependent prefactor $(-1)^{nk+n+1}$ varies with the degree $k$ of the input form and so cannot be realized as a single global scalar without first projecting onto each graded component $\Lambda^k$. The present definition therefore captures the codifferential <em>up to this grade-dependent sign</em>, which matches Nakahara's convention (7.175) on forms of appropriate degree in even dimensions. This is sufficient for the structural role $\delta$ plays downstream: it supplies the operator whose gauge-covariant analogue $D_A\star$ appears in the dynamical Yang–Mills equation, and it is the building block of the Hodge–de Rham Laplacian $\Delta = d\delta + \delta d$ whose kernel is the space of harmonic forms central to Hodge theory.</p>
 
-<p>
-<strong>Imports and foundations.</strong> The module imports <code>Mathlib.LinearAlgebra.ExteriorAlgebra.Basic</code> for the exterior algebra $\Lambda(V)$ and its graded structure, <code>Mathlib.LinearAlgebra.ExteriorAlgebra.Basis</code> for bases of exterior powers, <code>Mathlib.Analysis.InnerProductSpace.Basic</code> for the inner product on $V$, and <code>Mathlib.Analysis.InnerProductSpace.PiL2</code> for the induced inner product on product spaces. The construction lives in the <code>PhysProof</code> namespace, with $V$ constrained to be a <code>NormedAddCommGroup</code> with an <code>InnerProductSpace ℝ</code> structure. The dimension parameter $n$ is a universe-polymorphic natural number.
-</p>
+<p>In the gauge-theoretic dictionary, the Yang–Mills equation $D_A\star F = 0$ is the covariant codifferential of the curvature set to zero — the Euler–Lagrange equation of $S[A]$. The codifferential defined here is the abelian, metric-only skeleton of that operator; promoting $d$ to the covariant derivative $D_A$ and $V^*$ to a bundle-valued setting is precisely the next step in the PhysProof program, deferred until the smooth-manifold and vector-bundle infrastructure (<code>Mathlib.Geometry.Manifold.VectorBundle.Hom</code>) is in place.</p>
 
-<p>
-<strong>Sorry-free status.</strong> All four declarations carry <code>assert_no_sorry</code> guards, certifying that no axiom or unproved assertion is used. The module achieves 100% integrity and 0 sorry contagion, making it a verified prerequisite for the classical Yang–Mills action formulation in subsequent modules.
-</p>
+<h2>6. Status and outlook</h2>
 
-<h2>7. Connections and Outlook</h2>
+<p>All four principal declarations — <code>hodgeStar</code>, <code>hodgeStar_hodgeStar</code>, <code>hodgeStar_squared_2forms_4d</code>, and <code>codifferential</code>, together with the supporting combinatorial lemma <code>shuffleSign_mul_shuffleSign_compl</code> — are fully proved and guarded by <code>assert_no_sorry</code>. There are zero open obligations in this module. The formalization establishes the involution identity in full generality $\star^2 = (-1)^{k(n-k)}$, its four-dimensional collapse to $\star^2 = \mathrm{id}$ on two-forms, and the compositional codifferential, providing a complete and verified algebraic foundation on which the curved-space Yang–Mills action and its field equations can subsequently be erected.</p>
 
-<p>
-The Hodge star as constructed here operates on exterior powers of a single vector space — the "pointwise" or "algebraic" Hodge star. Extending it to differential forms on a Riemannian manifold $M$ requires applying the pointwise Hodge star fiberwise to sections of the exterior power bundle $\Lambda^k T^*M$, using the Riemannian metric $g$ to supply the inner product on each fiber $T^*_x M$. This extension, which would leverage <code>Mathlib.Geometry.Manifold.VectorBundle.Hom</code>, has been deferred pending the construction of smooth manifold and vector bundle infrastructure in PhysProof.
-</p>
-
-<p>
-Once the bundle-level Hodge star is available, the module chain toward the Yang–Mills existence and mass gap problem proceeds as follows:
-</p>
-
-<ul>
-<li>The Yang–Mills action $S[A] = \frac{1}{2}\int_M \operatorname{Tr}(F_A \wedge \star F_A)$ can be defined as a functional on connections.</li>
-<li>The first variation yields the Yang–Mills equation $D_A \star F_A = 0$.</li>
-<li>The self-dual/anti-self-dual decomposition in four dimensions gives the Bogomolny bound $S[A] \geq 8\pi^2|k|$ and identifies instantons as absolute minima.</li>
-<li>The codifferential $\delta$ enters the gauge-fixed Yang–Mills Laplacian and the construction of the mass gap.</li>
-</ul>
-
-<p>
-The sign $(-1)^{k(n-k)}$ in the involution identity also depends on the signature of the metric. In Lorentzian signature $(-, +, +, +)$, the involution identity for 2-forms in four dimensions becomes $\star^2 = -\operatorname{id}$, and the eigenvalues of $\star$ on 2-forms are $\pm i$. Self-duality in Lorentzian signature therefore requires complexification, leading to the distinction between the complexified self-dual and anti-self-dual Weyl curvatures in general relativity. The present module handles only the Euclidean (positive-definite) case; the Lorentzian extension will require additional sign-tracking infrastructure.
-</p>
+<p>Two natural extensions remain for future work. The first is to prove the characterizing relation $\alpha\wedge\star\beta = \langle\alpha,\beta\rangle\,\mathrm{vol}$ as a theorem about the basis-defined operator, certifying that the orthonormal-basis construction is independent of the chosen oriented ONB. The second is to implement the exact grade-dependent sign of the codifferential by projecting onto homogeneous components, which would upgrade $\delta$ from "correct up to grading sign" to the literal formal adjoint and enable a formal statement of Stokes-based adjointness. Both are tractable given the present scaffolding.</p>
 
 <h2>References</h2>
 
 <ol>
-<li>M. Nakahara, <em>Geometry, Topology and Physics</em>, 2nd ed., Institute of Physics Publishing, 2003. <a href="https://doi.org/10.1201/9781315275826">doi:10.1201/9781315275826</a>. §7.9: Hodge star operator; Eq. (7.171): the involution property $\star^2 = (-1)^{k(n-k)}$.</li>
-<li>F. W. Warner, <em>Foundations of Differentiable Manifolds and Lie Groups</em>, Graduate Texts in Mathematics 94, Springer, 1983. <a href="https://doi.org/10.1007/978-1-4757-1799-0">doi:10.1007/978-1-4757-1799-0</a>. Chapter 6: the codifferential $\delta = \star d \star$, the Hodge–de Rham Laplacian, and harmonic forms.</li>
-<li>J. Jost, <em>Riemannian Geometry and Geometric Analysis</em>, 7th ed., Universitext, Springer, 2017. <a href="https://doi.org/10.1007/978-3-319-61860-9">doi:10.1007/978-3-319-61860-9</a>. §4.1: differential forms and the Hodge star via oriented orthonormal bases and the volume form.</li>
+<li>M. Nakahara, <em>Geometry, Topology and Physics</em>, 2nd ed., Institute of Physics Publishing, 2003. Section 7.9 (Hodge star operator), Eq. (7.171) for the involution $\star^2 = (-1)^{k(n-k)}$. <a href="https://doi.org/10.1201/9781315275826">doi:10.1201/9781315275826</a>.</li>
+<li>F. W. Warner, <em>Foundations of Differentiable Manifolds and Lie Groups</em>, Springer, 1983. Chapter 6 (the Hodge theorem, codifferential $\delta = \pm\star d\star$, Hodge–de Rham Laplacian, harmonic forms). <a href="https://doi.org/10.1007/978-1-4757-1799-0">doi:10.1007/978-1-4757-1799-0</a>.</li>
+<li>J. Jost, <em>Riemannian Geometry and Geometric Analysis</em>, 7th ed., Springer, 2017. Section 4.1 (differential forms and the Hodge star via oriented orthonormal bases). <a href="https://doi.org/10.1007/978-3-319-61860-9">doi:10.1007/978-3-319-61860-9</a>.</li>
+<li>F. W. Warner, <em>Foundations of Differentiable Manifolds and Lie Groups</em>, Chapter 4, Theorem 4.2. <a href="https://scholar.google.com/scholar?q=Warner%2C%20Ch.%204%2C%20Thm%204.2">reference</a>.</li>
+<li>M. Nakahara, <em>Geometry, Topology and Physics</em>, Eq. (7.171). <a href="https://doi.org/10.1201/9781315275826">doi:10.1201/9781315275826</a>.</li>
+<li>G. B. Folland, <em>Quantum Field Theory: A Tourist Guide for Mathematicians</em>, AMS Mathematical Surveys and Monographs 149. <a href="https://bookstore.ams.org/surv-149">bookstore.ams.org/surv-149</a>.</li>
+<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics, Vol. I</em>; W. Rudin, <em>Functional Analysis</em>. <a href="https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics">reference</a>.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

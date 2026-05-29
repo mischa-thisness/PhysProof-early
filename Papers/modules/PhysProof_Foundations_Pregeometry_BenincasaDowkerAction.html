@@ -81,141 +81,134 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>The Benincasa–Dowker Action: Discrete Gravity on Causal Sets</h2>
+<h2>The Benincasa–Dowker Action: Curvature from Causal Order</h2>
 
-<p>One of the boldest proposals for a theory of quantum gravity replaces the smooth Lorentzian manifold of general relativity with a locally finite partially ordered set — a <em>causal set</em> — whose order relation is the discrete shadow of causality. In this picture, spacetime is fundamentally atomic: each element is an event, and the relation $x \preceq y$ encodes the statement that $x$ lies in the causal past of $y$. The continuum is to emerge only in a suitable coarse-graining limit. The program, initiated by Bombelli, Lee, Meyer, and Sorkin in 1987, confronts a decisive question: what plays the role of the Einstein–Hilbert action $S_{\mathrm{EH}} = \tfrac{1}{16\pi G}\int R\sqrt{-g}\, d^d x$ on a combinatorial structure with no metric, no connection, and no tangent spaces?</p>
+<p>One of the oldest aspirations in quantum gravity is to dispense with the smooth manifold altogether — to treat spacetime not as a continuum of points carrying a metric tensor, but as a discrete substrate whose geometry is an <em>emergent</em>, coarse-grained description of more primitive relations. Causal set theory takes the most economical version of this idea seriously: the only fundamental structure is a partial order. A causal set is a locally finite poset $(\mathcal{C}, \preceq)$, where $x \preceq y$ is read as "$x$ is in the causal past of $y$," and local finiteness — the demand that every order interval $\{z : x \preceq z \preceq y\}$ be finite — encodes the physical principle that any bounded region of spacetime contains only finitely many fundamental events. From this single relation, the program asserts, all of geometry must be recoverable: dimension, volume, timelike distance, and ultimately curvature.</p>
 
-<p>The answer, due to Benincasa and Dowker (2010), is the subject of this module. Given a finite causal set $C$, one assigns to each pair $x \prec y$ a list of integers: the number of order-intervals of cardinality $0, 1, 2, \dots$ lying strictly between them. Weighting these counts by a fixed sequence of dimension-dependent combinatorial coefficients $C_k^{(d)}$ and summing over all causally related pairs yields a real number $S_{\mathrm{BD}}(C)$ — the Benincasa–Dowker action. The remarkable theorem, proved by Benincasa and Dowker for $d=2,4$ and extended by Dowker and Glaser (2013) to all dimensions, is that when $C$ is obtained by Poisson sprinkling into a Lorentzian manifold $(\mathcal{M}, g)$ at density $\rho$, the expectation value $\mathbb{E}[S_{\mathrm{BD}}(C)]$ converges, as $\rho \to \infty$, to a linear combination of the Einstein–Hilbert action and a boundary term. Scalar curvature — the local invariant that governs the dynamics of general relativity — thus emerges from pure combinatorics on a discrete order.</p>
+<p>The Benincasa–Dowker (BD) action is the sharpest realization of that assertion to date. It is the closest thing causal set theory has to a bridge between the atomistic picture and the smooth geometry of Einstein's gravity, because it shows how curvature — the quantity that bends light and holds planets in orbit — can be reconstructed from nothing but a sprinkling of points and the order relations among them. This module formalizes the construction of Benincasa and Dowker's 2010 <em>Physical Review Letters</em> result: it encodes the dimension-dependent BD coefficients $C_k^{(d)}$ (with the exact integer values for $d = 2$) and the alternating-sign combination of interval-cardinality counts whose continuum average recovers the scalar curvature $R$. The broader framing follows Surya's 2019 <em>Living Reviews</em> survey of the causal set programme.</p>
 
-<p>This file formalizes the combinatorial skeleton of that construction. We define the open causal interval $(x,y) := \{z : x \prec z \prec y\}$, count its $k$-element subsets, write down the exact $d=2$ coefficients $(C_0, C_1, C_2) = (2, -8, 8)$ as integers, record the Glaser closed-form expression for the general-dimensional coefficients as a $\Gamma$-function sum, and assemble the full action. The continuum limit theorem itself — a statement involving Poisson processes on Lorentzian manifolds — is beyond the reach of present-day Mathlib and is left as a placeholder. What is formalized here is the rigorous discrete side: the definitions, the finiteness, and the structural lemmas that any future continuum-limit proof must rest upon.</p>
+<p>Why does this matter physically? Without an action there is no path integral, and without a path integral there is no dynamics. General relativity derives Einstein's equations by extremizing the Einstein–Hilbert action $S_{\mathrm{EH}} = \frac{1}{2\kappa}\int R\,\sqrt{-g}\,\mathrm{d}^d x$. A causal-set theory of gravity must therefore supply a functional $S_{\mathrm{BD}}[\mathcal{C}]$ — a real number assigned to each finite causal set — that reduces to $S_{\mathrm{EH}}$ when the causal set is a faithful discretization of a Lorentzian manifold. The path sum $Z = \sum_{\mathcal{C}} e^{i S_{\mathrm{BD}}[\mathcal{C}]}$ would then define a candidate quantum theory of gravity at the Planck scale, exactly where the smooth-manifold idealization is expected to break down, and where causal sets famously predicted the small, fluctuating cosmological constant that originally motivated the approach.</p>
 
-<h2>1. The Causal Set Framework</h2>
+<h2>The d'Alembertian Detour</h2>
 
-<p>A causal set is a set $C$ equipped with a partial order $\preceq$ that is (i) reflexive, (ii) antisymmetric, (iii) transitive, and (iv) <em>locally finite</em>: for all $x \preceq y$, the causal interval $[x,y] = \{z : x \preceq z \preceq y\}$ is finite. Local finiteness is the discreteness condition; it excludes continuum orders like $(\mathbb{R}, \leq)$ while admitting any sprinkling of a Lorentzian manifold. Our Lean development assumes $C$ to be a finite type equipped with the typeclass <code>CausalSet C</code> together with decidability of the order relation.</p>
+<p>The construction does not attack curvature head-on. Its conceptual engine is a discrete approximation to the d'Alembertian $\Box = g^{\mu\nu}\nabla_\mu\nabla_\nu$, the Lorentzian wave operator. Benincasa and Dowker observed that on a scalar field $\phi$ sprinkled into $d$-dimensional flat spacetime, a particular alternating sum over the <em>layers</em> of a point's causal past — the sets of elements separated from it by exactly $k$ intervening elements — converges in expectation to $\Box\phi$ as the sprinkling density $\rho \to \infty$. The genius of the trick is that the same operator, when fed the constant function and evaluated through the Ricci identities relating $\Box$ to curvature, isolates $R$. Schematically,</p>
 
-<div class="thm-env thm-definition">
-<strong>(Open causal interval.)</strong> For $x, y \in C$, the <em>open causal interval</em> is the finite set
-$$(x,y) := \{ z \in C : x \prec z \prec y \} = [x,y] \setminus \{x, y\}.$$
-</div>
+$$ B \phi(x) \;=\; \frac{1}{\ell^2}\!\left( \alpha_d\,\phi(x) + \beta_d \sum_{k} C_k^{(d)} \!\!\sum_{y \in L_k(x)} \!\!\phi(y)\right), \qquad \langle B\phi\rangle \;\xrightarrow{\rho\to\infty}\; \Box\phi - \tfrac{1}{2}R\,\phi, $$
 
-<p>The open interval is the combinatorial analog of an Alexandrov diamond $I^+(x) \cap I^-(y)$ with its two "corner" events deleted. In a Poisson sprinkling of Minkowski spacetime, its expected cardinality is $\rho \cdot V(x,y)$, where $V(x,y)$ is the volume of the Alexandrov set — a fact we will use heuristically below to motivate the coefficients $C_k^{(d)}$.</p>
+<p>where $L_k(x)$ is the $k$-th layer of the past of $x$, $\ell = \rho^{-1/d}$ is the discreteness scale, and $\alpha_d, \beta_d$ are dimensional constants. Setting $\phi \equiv 1$ kills the $\Box\phi$ piece and leaves $-\tfrac{1}{2}R$; summing over all elements yields the discrete action whose continuum average is proportional to $\int R\,\sqrt{-g}\,\mathrm{d}^d x$. The combinatorial coefficients $C_k^{(d)}$ are precisely what make the cancellations work, and computing them in general dimension is the content of the Dowker–Glaser (2013) and Glaser (2014) closed-form results that this module encodes.</p>
 
-<div class="thm-env thm-definition">
-<strong>(Order-interval count.)</strong> For $x, y \in C$ and $k \in \mathbb{N}$, define
-$$N_k(x,y) := \#\{\, S \subseteq (x,y) : |S| = k \,\} = \binom{|(x,y)|}{k}.$$
-</div>
+<h2>Formal Setup: Order Intervals and Their Counts</h2>
 
-<p>The Lean definition, <code>orderIntervalCount x y k</code>, is implemented directly as the cardinality of the filtered powerset of <code>openCausalInterval x y</code>. We note the elementary identity $N_k(x,y) = \binom{n}{k}$ where $n = |(x,y)|$; the combinatorial content of the BD action is entirely encoded in how the cardinalities $n$ are distributed across pairs.</p>
-
-<h2>2. The Benincasa–Dowker Coefficients</h2>
-
-<p>The heart of the construction is the sequence of real numbers $C_k^{(d)}$ — one per "layer" $k$ and spacetime dimension $d$ — designed so that, upon Poisson sprinkling, the weighted sum $\sum_k C_k^{(d)} N_k(x,y)$ acts as a discrete second-order differential operator. The coefficients are chosen precisely so that the expectation value of the BD d'Alembertian $\Box_{\mathrm{BD}} \phi$ applied to a smooth scalar field converges, in the continuum limit, to the ordinary d'Alembertian $\Box \phi$ plus a term proportional to $R\phi$. Plugging $\phi \equiv 1$ then extracts $R$ alone, yielding the action.</p>
-
-<h3>2.1 The two-dimensional coefficients</h3>
+<p>The combinatorial heart of the action is the <em>open causal interval</em> and the enumeration of its subsets by cardinality. We work over a type $C$ carrying a <code>CausalSet</code> structure — a locally finite partial order with decidable comparisons and a finite type instance, so that all the counts below are genuine natural numbers.</p>
 
 <div class="thm-env thm-definition">
-<strong>(2D BD coefficients.)</strong> For $d = 2$,
-$$C_0^{(2)} = 2, \qquad C_1^{(2)} = -8, \qquad C_2^{(2)} = 8, \qquad C_k^{(2)} = 0 \text{ for } k \geq 3.$$
+The <strong>open causal interval</strong> between $x$ and $y$ is the finite set
+$$ (x, y) \;=\; \{\, z \in C : x \preceq z \preceq y,\ z \neq x,\ z \neq y \,\}, $$
+the interior of the Alexandrov set $\{z : x \preceq z \preceq y\}$ — those events causally between $x$ and $y$ but distinct from both endpoints. In Lean this is <code>openCausalInterval x y</code>, the filter of <code>causalInterval x y</code> removing the two endpoints.
 </div>
-
-<p>These are encoded exactly in Lean as <code>bdCoefficient2d : ℕ → ℤ</code>, avoiding any floating-point approximation. The fact that the 2D coefficients are integers is a combinatorial miracle: it reflects the simple polynomial structure of the causal diamond volume $V(u,v) = \tfrac{1}{2} uv$ in 1+1 dimensions, where $u, v$ are the light-cone coordinates. In higher dimensions this simplicity is lost and the coefficients involve $\Gamma$-values.</p>
-
-<h3>2.2 The general-dimension closed form</h3>
-
-<p>For $d \geq 2$ and $i \geq 1$, Glaser (2014) and Dowker–Glaser (2013) derived a closed-form expression for the BD d'Alembertian coefficients, which we reproduce below.</p>
 
 <div class="thm-env thm-definition">
-<strong>(Glaser closed form.)</strong> For $d \in \mathbb{N}_{\geq 1}$ and $i \in \mathbb{N}_{\geq 1}$, writing $h := d/2$,
-$$C_i^{(d)} = \sum_{j=0}^{i-1} \binom{i-1}{j}(-1)^j \cdot \Phi_d(j),$$
-where
-$$\Phi_d(j) = \begin{cases} \dfrac{\Gamma\bigl(h(j+1)+2\bigr)}{\Gamma(h+2)\,\Gamma(jh+1)} & d \text{ even,}\\[6pt] \dfrac{\Gamma\bigl(h(j+1)+\tfrac{3}{2}\bigr)}{\Gamma\bigl((d+3)/2\bigr)\,\Gamma(jh+1)} & d \text{ odd.}\end{cases}$$
-By convention $C_0^{(d)} = 0$, and one checks $C_1^{(d)} = 1$ for all $d$.
+The <strong>order interval count</strong> $n_k(x,y) = $ <code>orderIntervalCount x y k</code> is the number of $k$-element subsets of the open interval $(x,y)$:
+$$ n_k(x,y) \;=\; \bigl|\{\, s \subseteq (x,y) : |s| = k \,\}\bigr| \;=\; \binom{|(x,y)|}{k}. $$
+For $k = 0$ this equals $1$ whenever the interval is well-defined (the empty subset always exists) and contributes the "self-coupling" term; for larger $k$ it records the abundance of $k$-element configurations sitting causally between the endpoints.
 </div>
 
-<p>The formula is implemented as <code>glaserCoefficient (d i : ℕ) : ℝ</code> using <code>Real.Gamma</code> from Mathlib's special functions library. It is <em>noncomputable</em>: even for $d=4$, $C_1^{(4)}, C_2^{(4)}, \dots$ are irrational. For physical 4-dimensional spacetime one has, for instance,
-$$C_0^{(4)} = \tfrac{4}{\sqrt{6}}, \qquad C_1^{(4)} = -\tfrac{4}{\sqrt{6}}\cdot 4, \qquad C_2^{(4)} = -\tfrac{4}{\sqrt{6}}\cdot 18,\quad \ldots$$
-up to an overall normalization that depends on the density $\rho$ and dimension $d$ through the factor $\alpha_d$ (the Lean definition <code>causalDiamondVolumeCoeff</code> collects the geometric coefficient $c_d$ that arises from the volume of the flat causal diamond).</p>
+<p>The reduction of $n_k$ to a binomial coefficient is immediate from the definition as a filtered powerset, and it is exactly the structure exploited in the worked example below, where every open interval is empty and $n_k$ collapses to $\delta_{k,0}$.</p>
 
-<div class="thm-open-problem" data-difficulty="medium">
-<span class="difficulty-badge">medium</span>
-<strong>Open Problem (bdCoefficient unified formula).</strong> Define a single function <code>bdCoefficient (d k : ℕ) : ℝ</code> such that:
-<ol>
-<li>for $d = 2$ and $k \in \{0,1,2\}$, it returns $(C_k^{(2)} : \mathbb{R})$ as given above with $C_k^{(2)} = 0$ for $k \geq 3$;</li>
-<li>for $d \geq 3$ and $k \geq 1$, it agrees with <code>glaserCoefficient d k</code>;</li>
-<li>for $d \geq 3$ and $k = 0$, it returns the appropriate boundary-term coefficient $c_d$.</li>
-</ol>
-<p><em>Known approaches.</em> The formula is documented in Dowker–Glaser (2013, Table 1) and verified numerically against the original BD expressions. The obstacle is purely structural: combining the exact integer case with the $\Gamma$-function case requires coercing $\mathbb{Z} \to \mathbb{R}$ and branching on $d$. The combinatorial identities that would prove agreement between the 2D restriction of the Glaser formula and the integers $(2,-8,8)$ involve $\Gamma$-reflection and duplication — tractable but bookkeeping-heavy in Mathlib.</p>
-<p><em>Difficulty.</em> Medium. No genuinely new mathematics is required; the task is to finalize the definitional unification and prove the 2D compatibility lemma $\mathtt{bdCoefficient}\,2\,k = (C_k^{(2)} : \mathbb{R})$.</p>
-</div>
+<h2>The Coefficients $C_k^{(d)}$</h2>
 
-<h2>3. The Benincasa–Dowker Action</h2>
+<p>The dimension dependence of the BD action lives entirely in the coefficients. In $d = 2$ they are small integers, fixed once and for all by Table I of Benincasa and Dowker (2010).</p>
 
 <div class="thm-env thm-definition">
-<strong>(Benincasa–Dowker action.)</strong> For a finite causal set $C$ and dimension $d$,
-$$S_{\mathrm{BD}}^{(d)}(C) := \sum_{x \prec y} \sum_{k = 0}^{K_d} C_k^{(d)} \cdot N_k(x,y),$$
-where the outer sum is over all pairs of distinct comparable elements of $C$ and $K_d$ is the truncation order (for $d=2$, $K_2 = 2$).
+The <strong>two-dimensional BD coefficients</strong> are
+$$ C_0^{(2)} = 2,\qquad C_1^{(2)} = -8,\qquad C_2^{(2)} = 8,\qquad C_k^{(2)} = 0\ \ (k \geq 3). $$
+The alternating signs and the truncation at $k = 2$ are what produce the $\Box$-cancellation in two dimensions. This is <code>bdCoefficient2d</code>.
 </div>
 
-<p>This is a finite sum of a finite sum of rationals (respectively reals, for $d\geq 3$), hence well-defined on any finite causal set. The action is manifestly <em>local</em> in a causal-set-theoretic sense: only pairs that are causally related contribute, and each contribution depends only on the internal combinatorics of the Alexandrov interval between them. Locality in the causal-set sense differs sharply from locality in a manifold sense — a single pair $(x,y)$ may contribute arbitrarily far down the discrete causal future of $x$ — and this nonlocality is precisely what the coefficients $C_k^{(d)}$ are engineered to tame in the continuum limit.</p>
+<p>For general dimension the integers give way to the <em>Glaser closed form</em> for the d'Alembertian coefficients. The module records the formula from Dowker–Glaser (2013) and Glaser (2014), splitting on the parity of $d$ because the volume of a flat causal diamond scales differently in even and odd dimensions.</p>
 
-<h3>3.1 The singleton case</h3>
+<div class="thm-env thm-definition">
+The <strong>Glaser coefficient</strong> $C_i^{(d)}$ (here <code>glaserCoefficient d i</code>) is $0$ for $i = 0$, and for $i \geq 1$, writing $h_d = d/2$,
+$$ C_i^{(d)} = \sum_{j=0}^{i-1} \binom{i-1}{j}(-1)^j \cdot \begin{cases} \dfrac{\Gamma\!\bigl(h_d(j+1)+2\bigr)}{\Gamma(h_d+2)\,\Gamma(h_d j + 1)}, & d \text{ even},\\[2.2ex] \dfrac{\Gamma\!\bigl(h_d(j+1)+\tfrac{3}{2}\bigr)}{\Gamma\!\bigl(\tfrac{d+3}{2}\bigr)\,\Gamma(h_d j + 1)}, & d \text{ odd}. \end{cases} $$
+By construction $C_1^{(d)} = 1$ for all $d$, and the coefficients vanish beyond the top layer $n_d = \lfloor d/2\rfloor + 2$ (even $d$) or $(d-1)/2 + 2$ (odd $d$).
+</div>
 
-<div class="thm-env thm-lemma">
-For any $x \in C$, the BD action of the singleton causal set $\{x\}$ is zero:
-$$S_{\mathrm{BD}}^{(d)}(\{x\}) = 0.$$
+<p>Two further dimensional constants enter the assembly. The <em>causal diamond volume coefficient</em> $c_d$ (Lean <code>causalDiamondVolumeCoeff</code>) sets the normalization $V_{0,d}(u,v) = c_d (uv)^{d/2}$ of a flat Alexandrov set with timelike legs $u, v$, built from the area $S_{d-2} = 2\pi^{(d-1)/2}/\Gamma\!\bigl(\tfrac{d-1}{2}\bigr)$ of the $(d-2)$-sphere. The prefactors $\alpha_d$ (<code>bdAlpha</code>) and $\beta_d$ (<code>bdBeta</code>) convert the dimensionless layer sums into the correctly normalized continuum operator; they satisfy $\alpha_2 = -2$, $\beta_2 = 4$, and $\alpha_4 = -4/\sqrt{6}$. The full coefficient appearing in front of the layer count $N_k$ is then assembled as follows.</p>
+
+<div class="thm-env thm-definition">
+The <strong>BD coefficient</strong> in dimension $d$ for layer $k$ is
+$$ \text{bdCoefficient}(d, k) \;=\; \begin{cases} C_k^{(2)} \in \mathbb{Z}, & d = 2,\\[1ex] \beta_d \cdot C_{k+1}^{(d)}, & d \neq 2, \end{cases} $$
+where the integer $d=2$ branch reproduces Table I exactly and the general branch couples the Glaser coefficient at layer $k+1$ to the prefactor $\beta_d$. This is <code>bdCoefficient</code>, and it is fully sorry-free: every branch typechecks against the explicit closed forms.
+</div>
+
+<h2>The Action</h2>
+
+<div class="thm-env thm-definition">
+The <strong>Benincasa–Dowker action</strong> of a finite causal set $C$ in dimension $d$, truncated at layer $\mathrm{maxK}$, is
+$$ S_{\mathrm{BD}} \;=\; \sum_{x \in C}\ \sum_{\substack{y \in C \\ x \preceq y}}\ \sum_{k=0}^{\mathrm{maxK}} C_k^{(d)}\, n_k(x,y). $$
+In Lean this is <code>benincasaDowkerAction d maxK</code>: a double sum over all ordered pairs of elements, restricted to causally related pairs $x \preceq y$ by an <code>if</code>-guard, with the inner sum running over layers $0$ through $\mathrm{maxK}$. For $d = 2$ the truncation $\mathrm{maxK} = 2$ is exact, since $C_k^{(2)}$ vanishes for $k \geq 3$.
+</div>
+
+<p>This functional is the discrete Einstein–Hilbert action. The truncation parameter is not an approximation in $d = 2$ — it merely reflects that the coefficient sequence has finite support — and in higher dimensions it is governed by the top layer $n_d$ above which the Glaser coefficients are identically zero.</p>
+
+<h2>Proved Results</h2>
+
+<p>The module contains four declarations, all of which typecheck with zero open <code>sorry</code>s. We discuss them in order of mathematical weight, and we are explicit about what "proved" means in each case, since two of the four carry important caveats.</p>
+
+<p>The first genuinely load-bearing theorem is the boundary condition for the trivial causal set. Note carefully: the declaration is named <code>bdAction_singleton</code>, but its hypothesis is <code>[IsEmpty C]</code> — the theorem is about the <em>empty</em> causal set, not a single-element one. The Lean docstring records why: the original "singleton" statement using <code>Subsingleton</code> was <em>false</em> and a counterexample was found, because a single point $x$ satisfies $x \preceq x$ and so contributes the $k = 0$ term $C_0^{(d)} \cdot n_0(x,x) = C_0^{(d)}$, which is nonzero for $d = 2$. We report this faithfully rather than repeating the obsolete claim.</p>
+
+<div class="thm-env thm-theorem">
+(Empty causal set.) For the empty causal set $C$ (i.e. <code>IsEmpty C</code>), the Benincasa–Dowker action vanishes for every dimension $d$ and truncation $\mathrm{maxK}$:
+$$ S_{\mathrm{BD}} = 0. $$
 </div>
 
 <div class="thm-proof">
-The outer sum ranges over pairs $y \prec z$ with $y, z \in \{x\}$. The only candidate pair is $(x,x)$, which is excluded because $\prec$ is irreflexive (antisymmetry plus distinctness). Hence the indexing set of the outer sum is empty and the total evaluates to $0$. In Lean, after substituting $y = z = x$, the open causal interval $(x,x)$ is empty by <code>Finset.filter_false</code>, so every <code>orderIntervalCount x x k = 0</code>; the inner and outer sums collapse accordingly. □
+The action is a double sum indexed by <code>Finset.univ</code> over $C$. When $C$ is empty this universe is the empty finset, so both sums are empty and evaluate to $0$. Formally, <code>simp [benincasaDowkerAction, Finset.sum_empty, Finset.univ_eq_empty]</code> closes the goal. The physical content is the vacuum normalization: a spacetime with no events carries no action.
 </div>
 
-<h3>3.2 A two-element chain</h3>
-
-<p>Consider the causal set $C = \{x, y\}$ with $x \prec y$ and $d=2$. The open interval $(x,y)$ is empty, so $N_0(x,y) = 1$ (the empty subset) and $N_k(x,y) = 0$ for $k \geq 1$. The inner sum at the pair $(x,y)$ therefore reduces to
-$$C_0^{(2)} \cdot 1 = 2.$$
-Hence $S_{\mathrm{BD}}^{(2)}(\{x,y\}) = 2$. This is a useful sanity check: a two-point chain carries a nonzero discrete action, reflecting the fact that even a minimal causal link contributes to the discrete geometric content of the set.</p>
-
-<div class="thm-open-problem" data-difficulty="unknown">
-<span class="difficulty-badge">unknown</span>
-<strong>Open Problem (bdAction_2d_chain_example).</strong> Prove in Lean that the two-element causal set $\{x,y\}$ with the single relation $x \prec y$ satisfies $S_{\mathrm{BD}}^{(2)}(\{x,y\}) = 2$.
-<p><em>Known approaches.</em> The mathematical content of the statement is trivial (see the computation above). The Lean obstacle is the machinery required to instantiate an explicit finite causal set: one must construct a type with exactly two inhabitants, equip it with a <code>CausalSet</code> instance, provide decidable order, and evaluate finite sums symbolically. This requires either (i) a <code>decide</code>-style kernel computation which may be blocked by the noncomputability of <code>bdCoefficient</code> for $d \neq 2$, or (ii) an explicit symbolic unfolding of <code>Finset.sum</code> over a two-element <code>Fintype</code>.</p>
-<p><em>Difficulty.</em> Unknown. If <code>bdCoefficient</code> can be specialized to return integers in the $d=2$ branch without forcing evaluation of the $\Gamma$-function branch, the proof should be a matter of simp-normal-form computation. If not, a dedicated 2D-only variant of the action may be needed.</p>
-</div>
-
-<h2>4. The Continuum Limit</h2>
-
-<p>The physical justification for this entire construction is the continuum limit theorem of Benincasa and Dowker (2010), extended to general dimension by Dowker and Glaser (2013).</p>
+<p>The second proved result is a concrete computation that simultaneously certifies well-definedness and exhibits a nonzero value, the existence statement <code>bdAction_2d_chain_example</code>.</p>
 
 <div class="thm-env thm-theorem">
-<strong>(BD continuum limit, informal.)</strong> Let $(\mathcal{M}, g)$ be a globally hyperbolic $d$-dimensional Lorentzian manifold with a compact causal region $\Omega$, and let $C_\rho$ be a Poisson sprinkling of $\Omega$ at density $\rho$. Then
-$$\lim_{\rho \to \infty} \rho^{-2/d}\, \mathbb{E}[S_{\mathrm{BD}}^{(d)}(C_\rho)] = \alpha_d \int_{\Omega} R\, \sqrt{-g}\, d^d x + \text{boundary terms},$$
-where $\alpha_d$ is an explicit dimensional constant (see <code>causalDiamondVolumeCoeff</code>) and $R$ is the scalar curvature.
+(Two-element chain in $d = 2$.) There exists a finite causal set $C$ — witnessed by $\mathrm{Fin}\,2$ with its canonical order — such that
+$$ S_{\mathrm{BD}}^{(d=2,\ \mathrm{maxK}=2)}(C) = 6. $$
 </div>
 
-<p>This is the promise that the BD action is not merely a combinatorial curiosity: in the regime where the causal set faithfully approximates a Lorentzian manifold, its discrete action reproduces — on average — the Einstein–Hilbert action that drives general relativity. The strategy of proof is to (i) expand $\mathbb{E}[N_k(x,y)]$ for a sprinkled pair using Poisson statistics, obtaining integrals over Alexandrov volumes; (ii) introduce Riemann normal coordinates around $x$ and expand to second order in $(y - x)$; (iii) perform the Alexandrov integral in closed form, producing a $\Gamma$-function expansion; (iv) verify that the Glaser coefficients $C_k^{(d)}$ are precisely the sequence that cancels the zeroth- and first-order terms, leaving exactly $\int R\sqrt{-g}\, d^dx$.</p>
+<div class="thm-proof">
+Take $C = \mathrm{Fin}\,2 = \{0, 1\}$ with $0 < 1$, equipped with the <code>CausalSet</code> instance inherited from $\mathrm{Fin}$'s <code>LinearOrder</code>, <code>LocallyFiniteOrder</code>, and <code>Fintype</code>. The proof proceeds in five steps.
 
-<p>Formalizing this theorem is far beyond the scope of the present module. It requires, at a minimum: Lorentzian geometry in Lean (Mathlib currently has only rudimentary pseudo-Riemannian geometry), Poisson point processes on measure spaces (Mathlib has general measure theory but not Poisson processes), Riemann normal coordinates and curvature expansions, and a controlled exchange of the $\rho \to \infty$ limit with the expectation. In the Lean source, the continuum limit is therefore marked as a <code>True</code> placeholder pending the maturation of these prerequisites.</p>
+First, every open causal interval is empty: for any $x, y \in \mathrm{Fin}\,2$ there is no element strictly between them, since the only candidates are $0$ and $1$ and one of these always coincides with an endpoint. A finite case split (<code>fin_cases</code> followed by <code>decide</code>) verifies $\,(x,y) = \varnothing$ in all four cases.
 
-<h2>5. Structural Properties and Future Directions</h2>
+Second, with the interval empty its powerset is $\{\varnothing\}$, so the order interval count collapses to a Kronecker delta:
+$$ n_k(x,y) = \begin{cases} 1, & k = 0,\\ 0, & k \geq 1. \end{cases} $$
 
-<p>Several structural properties of the BD action are worth recording for future formalization. They are elementary consequences of the definitions but do not yet appear in this module.</p>
+Third, the $d = 2$ branch of <code>bdCoefficient</code> reduces definitionally to the integer coefficients $C_k^{(2)}$.
 
-<ul>
-<li><strong>Labeling invariance.</strong> $S_{\mathrm{BD}}$ depends only on the isomorphism type of $C$ as a partial order, not on any labeling. This is the discrete analog of diffeomorphism invariance.</li>
-<li><strong>Additivity under disjoint union.</strong> If $C = C_1 \sqcup C_2$ with no relations between $C_1$ and $C_2$, then $S_{\mathrm{BD}}(C) = S_{\mathrm{BD}}(C_1) + S_{\mathrm{BD}}(C_2)$. The outer sum decomposes trivially.</li>
-<li><strong>Antichain vanishing.</strong> If $C$ is an antichain (no two elements are comparable), then $S_{\mathrm{BD}}(C) = 0$. This is because the outer sum over $x \prec y$ is empty.</li>
-<li><strong>Locality scale.</strong> The BD action is only the first in a family $S_{\mathrm{BD}}^{(d, \varepsilon)}$ of "smeared" actions introduced by Sorkin, where $\varepsilon \in (0,1)$ is a nonlocality parameter. The original BD action corresponds to $\varepsilon = 1$. The smeared versions suppress fluctuations and are expected to have better stochastic properties.</li>
-</ul>
+Fourth, the inner layer sum over $k \in \{0,1,2\}$ for any pair $x \preceq y$ is therefore $C_0^{(2)} \cdot 1 + C_1^{(2)} \cdot 0 + C_2^{(2)} \cdot 0 = 2$.
 
-<p>From the viewpoint of the PhysProof program, this module provides the last missing ingredient for a causal-set path integral. With the BD action formalized, one can in principle define the partition function
-$$Z = \sum_{C \in \mathcal{C}_n} e^{i S_{\mathrm{BD}}(C)}$$
-over the (finite but astronomically large) set $\mathcal{C}_n$ of $n$-element causal sets, giving the causal-set program its first discrete analog of the gravitational path integral. The mathematical structure of this sum — dominated in numerical simulations by a phase transition between "Kleitman–Rothschild" layered sets and manifold-like sprinklings — is an active area of research in causal-set quantum gravity. Formalizing it in Lean would require, first, a combinatorial enumeration of finite causal sets, for which the present module supplies the action evaluator.</p>
+Fifth, the three reflexively-or-strictly ordered pairs $(0,0)$, $(0,1)$, $(1,1)$ each pass the $x \preceq y$ guard and contribute $2$ apiece, while $(1,0)$ is excluded. The total is $2 + 2 + 2 = 6$, discharged by <code>norm_num</code>.
+</div>
 
-<h2>References</h2>
+<p>The arithmetic here is a useful corrective to a naive reading of the action: the reflexive pairs $(x,x)$ are causally related and so the $k=0$ self-coupling term is counted once for every element, which is precisely why the single-point action is nonzero and why the empty-set theorem above is the correct vacuum statement.</p>
+
+<h2>The Continuum Limit: The Deep Open Claim</h2>
+
+<p>The fourth declaration, <code>bdAction_continuum_limit</code>, is where honesty about the formalization status matters most. The narrative correctly identifies it as the deep analytic claim "that this discrete machinery sets up but does not yet discharge." In the Lean source it is <em>not</em> a mathematical proof: the proposition <code>BDActionContinuumLimitHolds</code> is declared <code>opaque</code> and is inhabited by an <code>axiom</code>, <code>BDActionContinuumLimitHolds.placeholder</code>. The theorem "typechecks" only because it returns this axiom. There is no demonstrated convergence; the entire content of the result is assumed. We therefore present it as an open problem, which is its true mathematical status, notwithstanding that the file reports zero <code>sorry</code>s (the axiom route bypasses the <code>sorry</code> counter).</p>
+
+<div class="thm-open-problem" data-difficulty="very-hard"><span class="difficulty-badge">very-hard</span>
+<p><strong>Continuum limit of the BD action.</strong> Let $(M, g)$ be a $d$-dimensional Lorentzian manifold and let $\mathcal{C}_\rho$ be a Poisson sprinkling of mean density $\rho$ — a random causal set whose elements are placed by a Poisson process with intensity $\rho\,\sqrt{-g}\,\mathrm{d}^d x$ and ordered by the manifold's causal relation. Then the expected BD action converges to the Einstein–Hilbert action:</p>
+$$ \mathbb{E}\bigl[S_{\mathrm{BD}}(\mathcal{C}_\rho)\bigr] \;\xrightarrow{\rho \to \infty}\; \alpha_d\, \rho^{\,1 - 2/d} \int_M R\,\sqrt{-g}\,\mathrm{d}^d x, $$
+<p>with $\alpha_d$ the dimensional constant assembled from $c_d$ above.</p>
+<p><strong>Known approaches.</strong> Benincasa and Dowker (2010) establish the result by computing the expectation $\mathbb{E}[B\phi(x)]$ of the discrete d'Alembertian against a Poisson process, reducing it to an integral over the past light cone weighted by the volume distribution of order intervals. The layer sums become integrals of the form $\int_0^V C^{(d)}(n)\,e^{-\rho v}\,(\rho v)^k/k!\,\mathrm{d}v$, and a saddle/Laplace analysis as $\rho\to\infty$ extracts $\Box\phi - \tfrac12 R\phi$; setting $\phi\equiv1$ and summing yields the curvature integral. Glaser (2014) supplies the closed-form coefficients that make this work in all dimensions.</p>
+<p><strong>Difficulty.</strong> Formalizing this requires three ingredients that PhysProof does not yet possess: (i) a measure-theoretic Poisson point process on a Lorentzian manifold, (ii) the asymptotic (Laplace-method) analysis of the resulting interval-volume integrals, and (iii) the Lorentzian geometry connecting the d'Alembertian to the Ricci scalar via the Synge world-function expansion. Each is a substantial library in its own right; together they constitute the principal analytic obstacle between the discrete machinery formalized here and a genuine theorem of discrete gravity. Until they exist, the convergence statement remains an axiomatic placeholder, not a proof.</p>
+</div>
+
+<h2>Discussion</h2>
+
+<p>What this module establishes is the <em>well-definedness</em> of the Benincasa–Dowker action and a correct boundary condition, together with the complete combinatorial scaffolding — the order-interval counts and the exact $d=2$ and general-dimension coefficients — on which the curvature-recovery program rests. The coefficient definitions typecheck against the Glaser closed form; the empty-set normalization is proved outright; and the two-element chain computation demonstrates that the action is a concretely computable real number, fixing the value $6$ for the canonical $d=2$ chain. The single substantive gap is not a flaw in this file but a matter of scope: the continuum-limit convergence $S_{\mathrm{BD}} \to \int R$ is the deep analytic claim that this discrete machinery sets up but, in the current state of the library, only assumes via an axiom. Discharging it is the natural next milestone toward a formalized causal-set path integral, and through it toward the broader pregeometry target underlying the PhysProof program.</p>
 
 <ol>
-<li>D. M. T. Benincasa and F. Dowker, <em>The Scalar Curvature of a Causal Set</em>, Physical Review Letters <strong>104</strong> (2010) 181301. arXiv:1001.2725. DOI:10.1103/PhysRevLett.104.181301.</li>
-<li>S. Surya, <em>The causal set approach to quantum gravity</em>, Living Reviews in Relativity <strong>22</strong> (2019) 5. DOI:10.1007/s41114-019-0023-1.</li>
+<li>M. Benincasa and F. Dowker, "The Scalar Curvature of a Causal Set," <em>Phys. Rev. Lett.</em> <strong>104</strong> (2010) 181301. arXiv:1001.2725, doi:10.1103/PhysRevLett.104.181301.</li>
+<li>S. Surya, "The causal set approach to quantum gravity," <em>Living Rev. Relativ.</em> <strong>22</strong> (2019) 5. doi:10.1007/s41114-019-0023-1.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

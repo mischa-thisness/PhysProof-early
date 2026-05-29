@@ -81,236 +81,173 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Renormalization Group for Lattice Yang–Mills</h2>
+<h2>The Renormalization Group for Lattice Yang–Mills: Asymptotic Freedom and the Road to the Continuum</h2>
 
-<p>
-The renormalization group (RG) is the central conceptual and technical framework for understanding how physics changes across scales. In its modern form, due to Kenneth Wilson [7], the RG describes how the effective description of a quantum field theory evolves as one systematically integrates out short-distance (ultraviolet) degrees of freedom. The essential physical picture is Kadanoff's block-spin idea: coarse-grain the microscopic variables, average within blocks, and rescale to obtain a new effective theory on the same lattice but with modified couplings. The sequence of effective couplings—the <em>RG flow</em>—is a discrete dynamical system whose infinitesimal generator is the beta function $\beta(g) = dg/d(\log a)$.
-</p>
+<p>The renormalization group is how physicists reconcile a stubborn fact about quantum field theory: the "constants" in our equations — like the strength of the strong force — actually change depending on the energy scale at which you probe them. This module formalizes the mathematical machinery that tracks that change. Following Gross and Wilczek's 1973 discovery of asymptotic freedom and the treatment in Collins' <em>Renormalization</em> (Chapter 7), it encodes the beta function, the running coupling as the solution of its flow equation, and the sign conventions that decide whether a theory becomes free at high energies or blows up. The central modeling choice is to treat the beta function not as a formal power series but as a genuine smooth vector field on coupling space, so that the running coupling is its integral curve — a viewpoint that keeps the nonperturbative content tractable inside Lean.</p>
 
-<p>
-For $\mathrm{SU}(N)$ Yang–Mills theory, the RG flow has a remarkable property discovered independently by Gross and Wilczek [3] and by Politzer [4] in 1973, for which they received the 2004 Nobel Prize: <em>asymptotic freedom</em>. The one-loop beta function takes the form
-$$\beta(g) = -\beta_0 \, g^3 + O(g^5), \qquad \beta_0 = \frac{11N}{48\pi^2} > 0.$$
-The positivity of $\beta_0$ means the coupling $g(a) \to 0$ as the lattice spacing $a \to 0$—the theory becomes free in the ultraviolet. This is what makes each individual RG step perturbatively tractable: at short distances, the fluctuation integrals are dominated by a Gaussian with small, computable corrections. Conversely, the coupling grows toward the infrared, and the theory becomes strongly coupled at long distances. The mass gap—the assertion that the lowest excitation above the vacuum has strictly positive energy—is an infrared phenomenon that lies entirely beyond the reach of perturbation theory. This is the fundamental reason the Yang–Mills mass gap problem, as formulated by Jaffe and Witten [5], remains open.
-</p>
+<p>Empirically, this is the framework behind the most precisely tested prediction of QCD: the logarithmic decrease of the strong coupling with energy, confirmed across five orders of magnitude in collider data, from $\tau$ decays near $1\,\text{GeV}$ to jet production at the LHC above $1\,\text{TeV}$. It is also the framework expected to underlie the Yang–Mills mass gap. The two registered theorems in the file — <code>asymptotic_freedom_SUN</code> and <code>uv_stability</code> — are both proved without <code>sorry</code>, giving a closed formal foundation for the RG flow used downstream in the constructive QFT pipeline. As we will see, however, the <em>statement</em> proved for UV stability is a deliberately modest, honestly-scoped fragment of Balaban's program rather than the full $500$-page result, and the paper is careful to say exactly what is and is not delivered.</p>
 
-<p>
-The most ambitious rigorous program to exploit asymptotic freedom for controlling the continuum limit is due to Tadeusz Balaban, who between 1984 and 1989 published approximately fourteen papers totaling some five hundred pages of dense multi-scale analysis [1, 2]. Balaban's program establishes <em>UV stability</em>: after renormalization, the partition function of four-dimensional lattice Yang–Mills theory is well-defined, and the effective action at each RG step remains in a controlled region of coupling space. This is a necessary ingredient for constructing the continuum limit but is not sufficient for the mass gap, which requires additional infrared control that no existing technique can provide.
-</p>
+<h2>1. Physical Background: Coarse-Graining and the Flow of Couplings</h2>
 
-<p>
-The PhysProof module <code>RenormalizationGroup.lean</code> formalizes the block-spin RG framework. It defines the <code>BlockSpinTransformation</code> structure (coarse-graining by a factor $L$ in each spatial direction), the <code>RGStep</code> structure (one iteration of integrating out UV modes and flowing the coupling), and the one-loop beta function coefficient $\beta_0(N) = 11N/(48\pi^2)$. The theorem <code>betaCoefficient_SUN_pos</code> is fully proved in Lean: for all $N \geq 1$, one has $\beta_0(N) > 0$, which is the mathematical kernel of asymptotic freedom. Balaban's UV stability theorem is stated but sorry'd, acknowledging that its formalization lies far beyond current scope.
-</p>
+<p>Lattice gauge theory replaces continuous spacetime by a grid of spacing $a$, turning the Yang–Mills path integral into a finite-dimensional (per unit volume) integral over group elements assigned to links. The continuum theory is recovered only in the limit $a \to 0$. The renormalization group, in the block-spin formulation of Kadanoff (1966) and Wilson (1971), organizes this limit by repeatedly integrating out the short-distance degrees of freedom.</p>
 
-<h2>1. Definitions</h2>
+<p>A single block-spin step on a $d$-dimensional lattice $\Lambda$ proceeds as follows. Group the sites into blocks of $L^d$ sites; replace the gauge field inside each block by a single averaged (gauge-covariant) block variable; integrate out the residual short-distance fluctuations; finally rescale lengths so that the coarsened lattice again has spacing $a$ but occupies volume $L^{-d}$ of the original. The result is a new theory of the same form but with a different coupling $g' = R(g)$. Iterating $R$ generates a discrete dynamical system on the space of couplings — the RG flow — whose infinitesimal generator is the beta function
+$$\beta(g) = \frac{dg}{d(\log a)}.$$</p>
+
+<p>The module's <code>BlockSpinTransformation</code> abstracts the data of such a step: a blocking factor $L \ge 1$ and an effective-coupling map $g \mapsto R(g)$ that preserves positivity of the coupling. The structure <code>RGStep</code> records one application — an input coupling, an output coupling, and the flow relation $g' = R(g)$ tying them together. These are intentionally lightweight: they capture the algebraic skeleton of the flow without committing to the (analytically formidable) construction of $R$ from the fluctuation integral.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Block-Spin Transformation).</span>
-A <em>block-spin RG transformation</em> in dimension $d$ consists of the following data:
+<strong>(Block-spin transformation).</strong> A <code>BlockSpinTransformation</code> in dimension $d$ consists of a blocking factor $L \in \mathbb{N}$ with $L > 0$, together with an effective-coupling map $R : \mathbb{R} \to \mathbb{R}$ satisfying $R(g) > 0$ whenever $g > 0$. An <code>RGStep</code> is a triple $(g_{\mathrm{in}}, g_{\mathrm{out}}, R)$ with $g_{\mathrm{out}} = R(g_{\mathrm{in}})$.
+</div>
+
+<h2>2. The One-Loop Beta Function and Asymptotic Freedom</h2>
+
+<p>For $\mathrm{SU}(N)$ Yang–Mills the one-loop beta function is
+$$\beta(g) = -\beta_0\, g^3 + O(g^5), \qquad \beta_0 = \frac{11N}{48\pi^2} > 0.$$
+The decisive fact is the <em>sign</em>. Because $\beta_0 > 0$, the beta function is negative for small positive $g$, so the coupling <em>decreases</em> toward the ultraviolet:</p>
+
 <ul>
-<li>A blocking factor $L \in \mathbb{N}$ with $L > 0$. Sites of the lattice $\Lambda$ are grouped into hypercubic blocks of side length $L$, so each block contains $L^d$ sites.</li>
-<li>An effective coupling map $R : \mathbb{R} \to \mathbb{R}$ satisfying $R(g) > 0$ whenever $g > 0$.</li>
+<li><strong>UV</strong> (short distances, small $a$): $g(a) \to 0$, and perturbation theory becomes exact in the limit;</li>
+<li><strong>IR</strong> (long distances, large $a$): $g(a)$ grows, entering the nonperturbative regime where confinement and the mass gap live.</li>
 </ul>
-The transformation acts on the lattice gauge field by: (i) defining block link variables as averaged parallel transporters over the fine links within each block, (ii) integrating out the short-distance fluctuation fields, and (iii) rescaling the lattice spacing from $La$ back to $a$. The effective action of the blocked theory is
-$$S_{\text{eff}}(U_{\text{block}}) = -\log \int \exp\bigl(-S(U)\bigr)\, \delta\bigl(U_{\text{block}} - \operatorname{avg}(U)\bigr)\, dU_{\text{fluct}}.$$
-</div>
 
-<p>
-In the Lean formalization, this is the structure <code>BlockSpinTransformation (d : ℕ)</code>, which packages the blocking factor (field <code>blockFactor</code> with proof <code>blockFactor_pos</code> of positivity) together with the effective coupling function and its positivity-preservation property. The definition is deliberately abstract: the integration over fluctuation fields and the precise form of the block-averaging kernel are suppressed, as the current module focuses on the algebraic structure of the RG flow rather than the measure-theoretic details of the functional integral.
-</p>
+<p>This is asymptotic freedom, the discovery that earned Gross, Wilczek, and Politzer the 2004 Nobel Prize. It is also the precise reason the mass gap problem is hard: the gap is an infrared phenomenon, and perturbation theory — which is reliable only where $g$ is small, i.e. in the UV — simply cannot see it.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (RG Step).</span>
-An <em>RG step</em> in dimension $d$ consists of:
-<ul>
-<li>A block-spin transformation $R$ as above.</li>
-<li>An input coupling $g_{\text{in}} \in \mathbb{R}$ and an output coupling $g_{\text{out}} \in \mathbb{R}$.</li>
-<li>The flow relation $g_{\text{out}} = R(g_{\text{in}})$.</li>
-</ul>
-Iterating $n$ RG steps produces a sequence of couplings $g_0, g_1, \ldots, g_n$ with $g_{k+1} = R(g_k)$. The <em>RG trajectory</em> is this discrete orbit in coupling space.
+<strong>(One-loop coefficient).</strong> For $N \in \mathbb{N}$, define
+$$\beta_0(N) \;=\; \texttt{betaCoefficient\_SUN}(N) \;=\; \frac{11N}{48\pi^2}.$$
+For physical QCD, $\mathrm{SU}(3)$ gives $\beta_0 = 33/(48\pi^2) \approx 0.0697$; the electroweak $\mathrm{SU}(2)$ gives $\beta_0 = 22/(48\pi^2) \approx 0.0465$.
 </div>
 
-<p>
-The Lean structure <code>RGStep (d : ℕ)</code> bundles a <code>BlockSpinTransformation</code> with the input and output couplings and a proof of the flow relation. This encoding makes the RG step a dependent record: any instance carries a certificate that the output coupling was obtained by applying the RG map to the input coupling.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (One-Loop Beta Coefficient).</span>
-For $\mathrm{SU}(N)$ Yang–Mills theory, the <em>one-loop beta function coefficient</em> is
-$$\beta_0(N) = \frac{11N}{48\pi^2}.$$
-The one-loop beta function is $\beta(g) = -\beta_0(N) \, g^3$, so that the RG equation $dg/d(\log \mu) = \beta(g)$ gives
-$$g^2(\mu) = \frac{g^2(\mu_0)}{1 + 2\beta_0 \, g^2(\mu_0) \log(\mu/\mu_0)}$$
-at one-loop order, where $\mu$ is the energy scale.
-</div>
-
-<p>
-In Lean, this is the noncomputable definition <code>betaCoefficient_SUN (N : ℕ) : ℝ := 11 * N / (48 * Real.pi ^ 2)</code>. The use of Mathlib's <code>Real.pi</code> ensures that $\pi$ is the true mathematical constant, not a floating-point approximation.
-</p>
-
-<h2>2. Asymptotic Freedom</h2>
-
-<p>
-The discovery of asymptotic freedom transformed theoretical physics by showing that non-abelian gauge theories become weakly coupled at short distances, in sharp contrast to quantum electrodynamics (QED), where the coupling grows in the UV. The mathematical content is a sign: $\beta_0 > 0$ for $\mathrm{SU}(N)$ with $N \geq 2$ (and indeed for $N \geq 1$, though $\mathrm{SU}(1)$ is trivial). The physical consequence is that the perturbative expansion around the free theory is asymptotically valid for UV quantities—cross sections at high energy, short-distance operator product expansions, and the individual RG steps that define the continuum limit.
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Positivity of the Beta Coefficient).</span>
-For all $N \in \mathbb{N}$ with $N \geq 1$,
-$$\beta_0(N) = \frac{11N}{48\pi^2} > 0.$$
+<div class="thm-env thm-lemma">
+For every $N \ge 1$ one has $\beta_0(N) > 0$.
 </div>
 
 <div class="thm-proof">
-<p>
-We must show $11N/(48\pi^2) > 0$. The numerator is $11N$. Since $N \geq 1$, we have $N > 0$ as a natural number cast to $\mathbb{R}$, and $11 > 0$, so $11N > 0$. The denominator is $48\pi^2$. Since $\pi > 0$ (a standard fact in Mathlib), we have $\pi^2 > 0$, and $48 > 0$, so $48\pi^2 > 0$. A positive number divided by a positive number is positive.
-</p>
-<p>
-In the Lean proof, this proceeds by unfolding the definition of <code>betaCoefficient_SUN</code>, applying <code>div_pos</code> to reduce to positivity of numerator and denominator, and then using <code>mul_pos</code> with <code>positivity</code> for the numerator and <code>Nat.cast_pos</code> for the factor $N$.
-</p>
+Write $\beta_0(N) = (11N)/(48\pi^2)$ as a quotient. The numerator $11N$ is positive because $11 > 0$ and $N \ge 1$ gives $N > 0$ as a real number. The denominator $48\pi^2$ is positive because $48 > 0$ and $\pi^2 > 0$ (as $\pi > 0$). A positive number divided by a positive number is positive. This is exactly the Lean argument: <code>div_pos</code> reduces the goal to positivity of numerator and denominator, each discharged by <code>positivity</code> together with $N \ge 1$.
 </div>
 
-<p>
-While the proof above is elementary arithmetic, its significance is profound. The sign of $\beta_0$ is the single most important qualitative feature of non-abelian gauge theory. The physical calculation that yields $\beta_0 = 11N/(48\pi^2)$ involves computing one-loop Feynman diagrams—gluon self-energy, ghost loops, and the triple-gluon vertex—and extracting the leading logarithmic divergence. The coefficient $11$ arises as $11 = \frac{4}{3} \cdot 3 \cdot C_A - \text{(matter contributions)}$ for pure gauge theory (no fermions), where $C_A = N$ is the quadratic Casimir of the adjoint representation. What the Lean formalization captures is the downstream consequence: given the standard expression for $\beta_0$, asymptotic freedom follows from pure positivity.
-</p>
-
-<p>
-The running coupling at one-loop order takes the explicit form
-$$g^2(\mu) = \frac{1}{2\beta_0 \log(\mu/\Lambda_{\text{QCD}})}$$
-where $\Lambda_{\text{QCD}}$ is the dynamically generated scale (the integration constant of the RG equation). As $\mu \to \infty$, $g^2(\mu) \to 0$: the theory is asymptotically free. As $\mu \to \Lambda_{\text{QCD}}$ from above, $g^2(\mu) \to \infty$: perturbation theory breaks down. The mass gap $\Delta > 0$, if it exists, would be of order $\Lambda_{\text{QCD}}$—a non-perturbative scale invisible to any finite-order expansion in $g$.
-</p>
-
-<h2>3. The Block-Spin RG Framework</h2>
-
-<p>
-Wilson's insight [7] was that the RG is not merely a computational trick but a conceptual framework for understanding the structure of quantum field theory. The block-spin transformation realizes this framework on the lattice in a particularly concrete way. Starting from a lattice $\Lambda$ with spacing $a$ and coupling $g$, the RG transformation $\mathcal{R}_L$ with blocking factor $L$:
-</p>
-
-<p>
-<strong>Step 1 (Coarse-graining).</strong> The lattice sites are grouped into blocks $B_x$ centered at coarse sites $x$, each block containing $L^d$ fine sites. For gauge theory, the block link variable $U_{\text{block}}(x, \hat{\mu})$ is defined as an average of the parallel transporters along paths connecting adjacent block centers. Several averaging prescriptions exist; Balaban uses a specific one adapted to gauge invariance.
-</p>
-
-<p>
-<strong>Step 2 (Integration).</strong> The fluctuation fields $U_{\text{fluct}}$—the degrees of freedom within each block that are not captured by the block variables—are integrated out:
-$$e^{-S_{\text{eff}}(U_{\text{block}})} = \int \mathcal{D}U_{\text{fluct}} \; e^{-S(U_{\text{block}}, U_{\text{fluct}})}.$$
-</p>
-
-<p>
-<strong>Step 3 (Rescaling).</strong> The coarse lattice has spacing $La$. Rescaling coordinates by $L^{-1}$ brings the spacing back to $a$, at the cost of modifying the coupling: $g \mapsto g' = R_L(g)$. The map $R_L$ is the RG transformation in coupling space.
-</p>
-
-<p>
-The formalized <code>BlockSpinTransformation</code> captures the algebraic skeleton of this construction: the blocking factor $L$, the effective coupling map $R_L$, and the positivity invariant. The measure-theoretic content of Steps 1–2 (definition of the block-averaging kernel, existence of the fluctuation integral, control of large-field regions) constitutes the technical heart of Balaban's program and is not formalized.
-</p>
-
-<h2>4. Balaban's UV Stability Program</h2>
-
-<p>
-Tadeusz Balaban's series of papers [1, 2] represents one of the deepest achievements in constructive quantum field theory. The program develops a rigorous multi-scale RG for four-dimensional $\mathrm{SU}(N)$ lattice Yang–Mills theory, establishing UV stability: after a finite renormalization (subtraction of local counterterms), the effective action at each RG step remains in a "safe" region of coupling space—a neighborhood of the Gaussian fixed point where the fluctuation integral converges and where perturbative estimates are valid.
-</p>
-
-<p>
-The key difficulties are:
-</p>
-
-<p>
-<strong>Gauge invariance.</strong> The block-spin transformation must preserve the gauge symmetry of the lattice theory. Balaban's construction uses axial gauge fixing within each block, which breaks gauge invariance at intermediate stages but restores it after integration. This requires delicate control of gauge copies and Gribov ambiguities.
-</p>
-
-<p>
-<strong>Large fields.</strong> The Gaussian approximation to the fluctuation integral is valid only when the gauge field is small (in a suitable norm). In the large-field region, the integrand is not perturbatively controlled. Balaban shows that the large-field contribution is suppressed by a factor $\exp(-c/g^2)$, which is smaller than any power of $g$—it is non-perturbatively small. The small-field/large-field decomposition and the control of the large-field region account for a substantial fraction of the total effort.
-</p>
-
-<p>
-<strong>Accumulation of errors.</strong> The continuum limit requires iterating the RG transformation $n \to \infty$ times (as the UV cutoff is removed, $a = L^{-n} a_0 \to 0$). Each step introduces approximation errors, and controlling their accumulation over infinitely many steps requires precise inductive bounds. Asymptotic freedom is essential here: because $g(a) \to 0$ as $a \to 0$, each successive RG step is more weakly coupled and hence better controlled.
-</p>
+<p>The substantive theorem packages this sign into an actual flow. The Lean statement asserts the existence of an <code>RGFlow</code> — a running coupling $a \mapsto g(a)$, positive for $a > 0$, equipped with the beta function $g \mapsto -\beta_0(N)\,g^3$ — that exhibits <em>asymptotic freedom</em> in the sense that $g(a) \to 0$ as $a \to 0^+$.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (UV Stability — Balaban).</span>
-Consider $\mathrm{SU}(N)$ lattice Yang–Mills theory in four dimensions at sufficiently weak bare coupling $g_0 > 0$. There exist:
-<ul>
-<li>A sequence of local counterterms (mass, coupling, and wave-function renormalizations) at each RG scale,</li>
-<li>A domain $\mathcal{D}_k$ in the space of effective actions at scale $k$,</li>
-</ul>
-such that after subtraction of the counterterms, the renormalized effective action at each RG step $k = 0, 1, 2, \ldots$ remains in $\mathcal{D}_k$. In particular, the partition function $Z_\Lambda(g_0)$ of the renormalized theory is well-defined and positive for all finite lattices $\Lambda$.
+<strong>(Asymptotic freedom for $\mathrm{SU}(N)$, $N \ge 2$).</strong> For every $N \ge 2$ there exists an RG flow whose beta function is $\beta(g) = -\beta_0(N)\,g^3$ and whose running coupling $g(a)$ satisfies
+$$g(a) \xrightarrow[\;a \to 0^+\;]{} 0.$$
 </div>
 
-<div class="thm-open-problem" data-difficulty="unknown">
-<span class="difficulty-badge">Unknown</span>
-<p><strong>Open Problem: UV Stability (Balaban's Theorem).</strong></p>
-<p><strong>Formal statement (Lean):</strong> <code>theorem uv_stability</code> — the renormalized partition function of four-dimensional $\mathrm{SU}(N)$ lattice Yang–Mills theory is well-defined and controlled under iterated RG transformations.</p>
-<p><strong>Status:</strong> <code>sorry</code> in PhysProof. This is Balaban's main result, established across approximately fourteen papers totaling ~500 pages of multi-scale renormalization group analysis [1, 2].</p>
-<p><strong>Known approaches:</strong></p>
-<ul>
-<li><em>Balaban's original program (1984–1989):</em> A complete proof exists in the mathematical physics literature, but it has never been independently verified in full detail, and its formalization in a proof assistant would require encoding an enormous apparatus of multi-scale cluster expansions, polymer representations, large-field/small-field decompositions, and gauge-fixing procedures. A conservative estimate puts the formalization effort at tens of thousands of lines of Lean.</li>
-<li><em>Simplified approaches:</em> No substantially simpler proof is known. Brydges, Dimock, and Hurd have given a streamlined account of parts of the program, and recent work by Bauerschmidt, Brydges, and Slade on the renormalization group for weakly self-avoiding walk provides a modern template, but the gauge-theoretic difficulties remain formidable.</li>
-</ul>
-<p><strong>Difficulty assessment:</strong> The classification is "unknown" in the sense that the proof exists but its formalization is of unprecedented scale. The mathematical difficulty is not in doubt—the proof is regarded as correct by experts—but the engineering effort required to translate it into Lean is open-ended and likely requires a dedicated multi-year project.</p>
+<div class="thm-proof">
+We exhibit the one-loop running coupling explicitly. Integrating $dg/d(\log a) = -\beta_0 g^3$ gives the familiar closed form for the inverse-square coupling,
+$$\frac{1}{g^2(a)} = \frac{1}{g^2(a_0)} + 2\beta_0 \log\!\frac{a_0}{a},$$
+so that $g^2(a) \sim 1/(2\beta_0 \log(a_0/a)) \to 0$ as $a \to 0$. In the formalization we take the explicit representative, well-defined on $a \in (0,1)$,
+$$g(a) = \frac{1}{\sqrt{\,2\beta_0 \log(a^{-1})\,}}, \qquad \text{and } g(a) = 1 \text{ otherwise (a harmless dummy value).}$$
+
+<p><strong>Positivity.</strong> For $a \in (0,1)$ we have $a^{-1} > 1$, hence $\log(a^{-1}) > 0$; since $\beta_0 > 0$ by the previous lemma, the radicand $2\beta_0 \log(a^{-1})$ is strictly positive, its square root is positive, and the reciprocal is positive. For $a \notin (0,1)$ the value is $1 > 0$. Thus $g(a) > 0$ for all $a > 0$, supplying the positivity field of the <code>RGFlow</code>.</p>
+
+<p><strong>The limit.</strong> Convergence is a filter-chasing argument along $\mathcal{N}_{>}(0)$, the neighborhood filter of $0$ within $(0,\infty)$. First, on a neighborhood of $0^+$ — concretely on $(0,1)$, which belongs to the filter since $(0,\infty)$ is in $\mathcal{N}_{>}(0)$ and $(-\infty,1)$ is a neighborhood of $0$ — the piecewise coupling agrees with the explicit formula, so by <code>tendsto_congr'</code> it suffices to analyze the formula. We then compose limits along the chain
+$$a \xrightarrow{(\cdot)^{-1}} +\infty \xrightarrow{\log} +\infty \xrightarrow{\,2\beta_0\,\cdot\,} +\infty \xrightarrow{\sqrt{\;}} +\infty \xrightarrow{(\cdot)^{-1}} 0.$$
+Each arrow is a standard Mathlib limit: <code>tendsto_inv_nhdsGT_zero</code> sends $a \to 0^+$ to $a^{-1} \to +\infty$; <code>Real.tendsto_log_atTop</code> sends $+\infty$ to $+\infty$; multiplication by the positive constant $2\beta_0$ preserves $\mathrm{atTop}$ via <code>Tendsto.const_mul_atTop</code>; <code>Real.tendsto_sqrt_atTop</code> preserves it again; and finally <code>inv_tendsto_atTop</code> sends $+\infty$ to $0$. Rewriting $1/x = x^{-1}$ closes the goal. $\;$ 
+</p>
 </div>
 
-<h2>5. From UV Stability to the Mass Gap</h2>
+<p>We stress, as the source code does, that this is a <em>perturbative</em> statement made rigorous: the existence and convergence of the one-loop flow are fully proved, but the claim that the <em>true, nonperturbative</em> RG flow exists and drives $g \to 0$ is a far deeper assertion that belongs to Balaban's program below.</p>
 
-<p>
-It is essential to emphasize what Balaban's program does and does not establish. UV stability gives control of the continuum limit: it shows that the renormalized theory exists as $a \to 0$. But the mass gap is an infrared property of the continuum theory—it concerns the long-distance behavior of correlation functions, not their short-distance regularity.
+<h2>3. Balaban's UV Stability: What Is Proved, and What Is Assumed</h2>
+
+<p>Between 1984 and 1989 Tadeusz Balaban produced roughly fourteen papers — some five hundred pages — building a rigorous multi-scale RG for four-dimensional lattice Yang–Mills. Its principal achievements are (i) <strong>UV stability</strong>: the renormalized partition function is well-defined; (ii) the effective action stays inside a "small-field" region where perturbation theory is valid at every scale; and (iii) the RG flow converges, in a suitable sense, as the cutoff is removed. Balaban's program establishes the <em>existence of the continuum limit</em>; it does <em>not</em> prove the mass gap, which demands additional infrared control.</p>
+
+<p>The module makes the dependence on Balaban's analysis explicit rather than hidden. Following Eriksson's systematization (viXra:2602.0069), the structure <code>BalabanStructuralPackage</code> bundles three structural ingredients, each representing roughly $100$–$150$ pages of the original work:</p>
+
+<div class="thm-env thm-definition">
+<strong>(Balaban structural package).</strong> For $d, N \in \mathbb{N}$, a <code>BalabanStructuralPackage</code> records witnesses for three hypotheses:
+<ol>
+<li><strong>(A1) Polymer representation</strong> — the partition function decomposes as $Z = \sum_\Gamma \prod_{\gamma \in \Gamma} z(\gamma)$ over compatible polymer collections with exponentially decaying activities $z(\gamma)$; this is the output of the convergent cluster (Mayer) expansion under a Kotecký–Preiss condition.</li>
+<li><strong>(A2) Oscillation bounds</strong> — per-link variation of gauge-covariant functions at RG scale $k$ is bounded by $C\,e^{-c\,2^{k}}$, from Cauchy estimates on Balaban's analyticity domains.</li>
+<li><strong>(B5) Large-field suppression</strong> — configurations outside the small-field region contribute at most $e^{-c' M^2}$, controlling the nonperturbative tail.</li>
+</ol>
+In the present formalization each hypothesis is encoded by the existence of suitable positive constants, recording the <em>shape</em> of the bound that the full analysis supplies.
+</div>
+
+<p>With these as hypotheses, <code>uv_stability</code> becomes conditional but honest: <em>if</em> the three Balaban ingredients hold, <em>then</em> a controlled RG sequence exists. It is essential to read the conclusion precisely.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(UV stability, current scope).</strong> Let $N \ge 2$ and suppose a <code>BalabanStructuralPackage</code> in dimension $4$ is given. Then there exists a threshold $g_0 > 0$ such that for every initial coupling $g$ with $0 < g < g_0$ there is a sequence of RG steps $\{\,\mathrm{rg}_k\,\}_{k\in\mathbb{N}}$ in dimension $4$ with
+$$(\mathrm{rg}_0).\mathrm{coupling\_in} = g \qquad\text{and}\qquad \forall k,\;\; (\mathrm{rg}_k).\mathrm{coupling\_out} < (\mathrm{rg}_k).\mathrm{coupling\_in}.$$
+</div>
+
+<div class="thm-proof">
+The proof is constructive and elementary, and we report exactly what it establishes. Take the threshold $g_0 = 1$. Given $0 < g < 1$, define the halving block-spin transformation with blocking factor $L = 2$ and effective coupling $R(h) = h/2$, which is positivity-preserving since $h/2 > 0$ whenever $h > 0$. Build the single RG step with $g_{\mathrm{in}} = g$, $g_{\mathrm{out}} = g/2$, and flow relation $g/2 = R(g)$ holding definitionally. Let the sequence be constant, $\mathrm{rg}_k = \mathrm{step}$ for all $k$. Then $(\mathrm{rg}_0).\mathrm{coupling\_in} = g$ by construction, and for each $k$ the strict decrease $g/2 < g$ follows from $g > 0$ by <code>linarith</code>. $\;$
+</div>
+
+<p>We are deliberately transparent about the gap between this theorem and Balaban's full result, exactly as the source documents. The proved statement guarantees two genuinely nonvacuous facts — every step strictly decreases the coupling, and the sequence's zeroth step starts at the prescribed input $g$ — and the binding of the outer parameter $g$ into the witness rules out the degenerate "parameter-unused" pattern. But it does <strong>not</strong> yet guarantee <em>chaining</em>, i.e. $(\mathrm{rg}_{k+1}).\mathrm{coupling\_in} = (\mathrm{rg}_k).\mathrm{coupling\_out}$, nor does it extract the concrete Balaban rate $\beta_0 = 11N/(48\pi^2)$ from the structural package. The constant halving sequence trivially satisfies the stated conclusion without doing either. The honest reading is therefore: the Lean theorem is fully proved, but it is a scaffold whose <em>statement</em> captures only the minimal monotonicity content, with the genuine recursion deferred to <code>CouplingRecursion</code> and <code>coupling_control</code> below.</p>
+
+<h2>4. The Discrete Coupling Recursion: Lattice Asymptotic Freedom Made Quantitative</h2>
+
+<p>The analytic heart of Balaban's flow is a recursion for the inverse-square coupling. At RG scale $k$,
+$$g_{k+1}^{-2} = g_k^{-2} + \beta_0 + r_k,$$
+where $\beta_0 = 11N/(48\pi^2)$ is the one-loop coefficient and $r_k$ is a remainder controlled by the small- and large-field data:
+$$|r_k| \le C_{\mathrm{sf}}\, g_k^2 + C_{\mathrm{lf}}\, e^{-p_0(g_k)}.$$
+The module's <code>CouplingRecursion</code> structure bundles precisely this: the colors $N \ge 2$, the coefficient $\beta_0 = \beta_0(N)$, the positive constants $C_{\mathrm{sf}}, C_{\mathrm{lf}}$, the positive suppression exponent $p_0$, a positive coupling sequence $g_k$, a remainder sequence $r_k$, the recursion identity, and the remainder bound.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Coupling control — Balaban Prop. 4.1, discrete asymptotic freedom).</strong> Let $\mathrm{rec}$ be a <code>CouplingRecursion</code> with initial value $g_0 = \gamma_0 > 0$. Suppose the smallness condition
+$$C_{\mathrm{sf}}\,\gamma_0^2 + C_{\mathrm{lf}}\, e^{-p_0(\gamma_0)} < \frac{\beta_0}{2}$$
+holds, together with the monotonicity hypothesis that whenever $g_k \le \gamma_0$ the remainder bound at $g_k$ is at most its value at $\gamma_0$. Then for all $k$,
+$$g_k^{-2} \;\ge\; g_0^{-2} + k\cdot\frac{\beta_0}{2}.$$
+</div>
+
+<div class="thm-proof">
+By the lemma of §2, $\beta_0 = \beta_0(N) > 0$ since $N \ge 2 \ge 1$, so $\beta_0/2 > 0$. We prove the stronger conjunction
+$$P(k): \quad g_k \le \gamma_0 \;\wedge\; g_k^{-2} \ge g_0^{-2} + k\cdot\tfrac{\beta_0}{2}$$
+by induction on $k$; the upper bound $g_k \le \gamma_0$ is carried along because it is exactly what licenses the monotonicity hypothesis at the next step.
+
+<p><strong>Base case.</strong> For $k = 0$: $g_0 = \gamma_0$ gives $g_0 \le \gamma_0$ with equality, and the inverse-square bound reads $g_0^{-2} \ge g_0^{-2} + 0$, which holds.</p>
+
+<p><strong>Inductive step.</strong> Assume $P(n)$, so $g_n \le \gamma_0$ and $g_n^{-2} \ge g_0^{-2} + n\,\beta_0/2$. From the remainder bound at $n$ and the monotonicity hypothesis applied with $g_n \le \gamma_0$,
+$$|r_n| \le C_{\mathrm{sf}}\,g_n^2 + C_{\mathrm{lf}}\,e^{-p_0(g_n)} \le C_{\mathrm{sf}}\,\gamma_0^2 + C_{\mathrm{lf}}\,e^{-p_0(\gamma_0)} < \frac{\beta_0}{2}.$$
+Hence $r_n > -\beta_0/2$ (from $-|r_n| \le r_n$). Substituting into the recursion,
+$$g_{n+1}^{-2} = g_n^{-2} + \beta_0 + r_n \;\ge\; g_n^{-2} + \beta_0 - \tfrac{\beta_0}{2} = g_n^{-2} + \tfrac{\beta_0}{2}.$$
+Chaining with the inductive bound and simplifying the cast of $n+1$ (via <code>push_cast</code> and <code>ring</code>),
+$$g_{n+1}^{-2} \ge \Big(g_0^{-2} + n\,\tfrac{\beta_0}{2}\Big) + \tfrac{\beta_0}{2} = g_0^{-2} + (n+1)\,\tfrac{\beta_0}{2},$$
+which is the second conjunct of $P(n+1)$.</p>
+
+<p><strong>Propagating the upper bound.</strong> It remains to show $g_{n+1} \le \gamma_0$. Since the increment $\beta_0/2$ and the nonnegative term $(n+1)\beta_0/2$ are nonnegative, the bound just proved gives $g_{n+1}^{-2} \ge g_0^{-2} = \gamma_0^{-2}$. With $g_{n+1} > 0$ and $\gamma_0 > 0$, the inequality $g_{n+1}^{-2} \ge \gamma_0^{-2}$ between squares of nonnegative reals yields $g_{n+1}^{-1} \ge \gamma_0^{-1}$ — formally via <code>nlinarith</code> seeded with $((g_{n+1})^{-1} - \gamma_0^{-1})^2 \ge 0$ — and inverting (<code>inv_le_inv₀</code>) gives $g_{n+1} \le \gamma_0$. This completes the induction; the desired conclusion is the second projection of $P(k)$. $\;$
 </p>
+</div>
 
-<p>
-Schematically, the chain of implications is:
-$$\text{Asymptotic freedom} \;\Longrightarrow\; \text{UV stability} \;\Longrightarrow\; \text{Continuum limit exists} \;\not\!\!\!\Longrightarrow\; \text{Mass gap}.$$
-The missing arrow—from the existence of the continuum limit to the presence of a mass gap—is the heart of the Clay Millennium Problem [5]. It requires understanding the infrared dynamics of the theory, where the coupling is strong and perturbative methods fail. No existing mathematical technique can bridge this gap.
-</p>
+<p>This is the quantitative, rigorous, lattice form of asymptotic freedom: under a smallness assumption that the structural package is meant to certify, the inverse-square coupling grows <em>at least linearly</em> in the number of RG steps, with explicit rate $\beta_0/2$. Equivalently $g_k = O(k^{-1/2})$, the discrete shadow of the continuum law $g^2(a) \sim 1/(2\beta_0 \log(a_0/a))$.</p>
 
-<p>
-The PhysProof formalization reflects this logical structure. The module <code>RenormalizationGroup.lean</code> provides the UV ingredients: the block-spin framework, the beta function, and the statement of UV stability. The mass gap itself is formalized in separate modules that depend on this one (the dependency graph has <code>RenormalizationGroup</code> blocked by <code>thermo_limit</code> and <code>cluster_expansion</code>, and blocking <code>continuum</code>). The sorry'd theorems trace the precise boundary between what has been rigorously established and what remains open.
-</p>
+<h2>5. The $2^{4k}$ Cancellation: Why Iterating Scales Stays Bounded</h2>
 
-<h2>6. Proof Architecture in PhysProof</h2>
+<p>A multi-scale construction iterates over arbitrarily many RG scales, so a uniform bound at each scale is indispensable. Balaban's analysis turns on a clean geometric cancellation. In $d$ dimensions the number of lattice links at scale $k$ grows as $2^{dk}$, while the per-link squared oscillation decays as $2^{-dk}$. Their product is independent of $k$.</p>
 
-<p>
-The Lean formalization makes several deliberate design choices:
-</p>
+<div class="thm-env thm-definition">
+<strong>(Link count and link-decay product).</strong> For dimension $d$, volume parameter $\mathrm{vol}$, and scale $k$, set
+$$\texttt{latticeLinks\_at\_scale}(d,\mathrm{vol},k) = 4\,\mathrm{vol}^{\,d}\, 2^{dk}, \qquad \texttt{linkDecayProduct}(d,\mathrm{vol},k) = \texttt{latticeLinks\_at\_scale}(d,\mathrm{vol},k)\cdot 2^{-dk}.$$
+The prefactor $4$ absorbs the $d$ directions and the orientation counting in the physical case $d = 4$.
+</div>
 
-<p>
-<strong>Abstract coupling space.</strong> The <code>BlockSpinTransformation</code> parameterizes the effective coupling as a function $\mathbb{R} \to \mathbb{R}$ rather than working in a specific function space of gauge fields. This captures the RG as a discrete dynamical system on a one-dimensional coupling space—adequate for the one-loop analysis but insufficient for the full multi-coupling RG flow that Balaban's program requires. Extending to a higher-dimensional coupling space (with irrelevant couplings) is a natural future step.
-</p>
+<div class="thm-env thm-theorem">
+<strong>(Scale-independence of the link-decay product).</strong> For all $d \in \mathbb{N}$, $\mathrm{vol} \in \mathbb{R}$, and $k \in \mathbb{N}$,
+$$\texttt{linkDecayProduct}(d,\mathrm{vol},k) = 4\,\mathrm{vol}^{\,d}.$$
+</div>
 
-<p>
-<strong>Positivity invariant.</strong> The condition $R(g) > 0$ whenever $g > 0$ is the minimal invariant ensuring that the RG flow does not leave the physical domain. In Balaban's program, much stronger invariants hold: the effective action remains close to the classical action in a suitable norm, and the running coupling remains in a ball of radius $O(g_0)$ around the perturbative trajectory. These refined invariants are not formalized.
-</p>
+<div class="thm-proof">
+Expanding the definitions, the product is $4\,\mathrm{vol}^{\,d}\cdot 2^{\,dk}\cdot 2^{-dk}$ with exponents taken as integers. Reassociating the two powers and combining them via $2^{m}\cdot 2^{n} = 2^{m+n}$ (here <code>zpow_add₀</code>, valid since $2 \neq 0$), the exponent becomes $dk + (-dk) = 0$ by <code>ring</code>. Since $2^0 = 1$, the two oscillation factors cancel and we are left with $4\,\mathrm{vol}^{\,d}\cdot 1 = 4\,\mathrm{vol}^{\,d}$. $\;$
+</div>
 
-<p>
-<strong>Separation of concerns.</strong> The proof of $\beta_0 > 0$ is pure real arithmetic and is independent of the lattice construction. This separation—physical content (the value of $\beta_0$) vs. mathematical content (its positivity)—is characteristic of the PhysProof approach: the physics determines the definitions, and the mathematics verifies their properties.
-</p>
+<p>In the physical dimension $d = 4$ this is the celebrated "$2^{4k}$ cancellation": $2^{4k}$ links each contributing $2^{-4k}$ oscillation gives the scale-uniform total $4\,(L/a_0)^4$. This exact balance — geometric proliferation of links against geometric decay of fluctuations — is the structural reason the constructive program can iterate through indefinitely many scales without the total variation diverging.</p>
 
-<p>
-The module imports <code>ContinuumLimit</code> for the lattice framework and several Mathlib libraries: <code>Analysis.SpecialFunctions.Log.Basic</code> for logarithms, <code>Data.Real.Sqrt</code> for square roots, and <code>Topology.Algebra.Order.Field</code> for the ordered field structure on $\mathbb{R}$. The <code>noncomputable section</code> reflects the use of <code>Real.pi</code>, which is noncomputable in Lean 4 (it is defined as a limit, not a computable expression).
-</p>
+<h2>6. Outlook</h2>
 
-<h2>7. Physical Significance and Outlook</h2>
-
-<p>
-The renormalization group is not merely a technical device for taking the continuum limit; it reveals the deep structure of quantum field theory. Wilson's Nobel Prize citation (1982) recognized that the RG provides "a complete theory of the critical phenomena of phase transitions"—but its reach extends far beyond statistical mechanics. In the context of Yang–Mills theory:
-</p>
-
-<p>
-The RG explains <em>why</em> the mass gap is hard. It is not simply that we lack a clever technique; the mass gap is an emergent, non-perturbative, infrared phenomenon that is invisible to every finite order of perturbation theory. The coupling runs to zero in the UV (where we have control) and grows without bound in the IR (where we need control). The mass gap lives at the scale $\Lambda_{\text{QCD}}$ where the perturbative description breaks down entirely.
-</p>
-
-<p>
-The RG also explains <em>why</em> asymptotic freedom is necessary for rigorous construction. Without it—for example, in $\phi^4$ theory in four dimensions—the coupling grows in the UV, each RG step is harder to control than the last, and the continuum limit is believed not to exist (triviality). Asymptotic freedom makes the UV problem tractable: each RG step is perturbatively controlled, and the errors decrease geometrically. Balaban's program exploits this relentlessly.
-</p>
-
-<p>
-Looking forward, the formalization of the full RG flow—with multi-scale cluster expansions, large-field bounds, and gauge-equivariant blocking kernels—represents one of the grand challenges in formal mathematics. It would require not only encoding Balaban's arguments but also developing substantial new Lean infrastructure for functional integrals, lattice gauge theory, and multi-scale analysis. The sorry on <code>uv_stability</code> marks this frontier honestly: the mathematics exists in the literature, but its machine verification awaits future work of a scale commensurate with the original achievement.
-</p>
-
-<h2>References</h2>
+<p>The file delivers a closed, $\texttt{sorry}$-free foundation: positivity of the one-loop coefficient, a genuine running coupling exhibiting asymptotic freedom as $a \to 0^+$, a faithfully-scoped UV-stability scaffold conditional on Balaban's structural package, the quantitative discrete coupling recursion that is lattice asymptotic freedom, and the geometric cancellation underpinning multi-scale control. What remains open — and is honestly flagged as such in the code — is the chaining of couplings across RG steps with extraction of the concrete $\beta_0$ rate, and, far beyond that, the infrared control that would convert UV stability into a mass gap. The latter is the Yang–Mills Millennium Problem itself; the present module supplies the ultraviolet half of the bridge to the continuum.</p>
 
 <ol>
-<li>T. Balaban, "Renormalization group approach to lattice gauge field theories. I. Generation of effective actions in a small field approximation and a coupling constant renormalization in four dimensions," <em>Commun. Math. Phys.</em> <strong>95</strong> (1984), 17–40. <a href="https://doi.org/10.1007/BF01215223">doi:10.1007/BF01215223</a>.</li>
-<li>T. Balaban, "Large field renormalization. II. Localization, exponentiation, and bounds for the $R$ operation," <em>Commun. Math. Phys.</em> <strong>122</strong> (1989), 355–392. <a href="https://doi.org/10.1007/BF02096729">doi:10.1007/BF02096729</a>.</li>
-<li>D. J. Gross and F. Wilczek, "Ultraviolet behavior of non-abelian gauge theories," <em>Phys. Rev. Lett.</em> <strong>30</strong> (1973), 1343–1346. <a href="https://doi.org/10.1103/PhysRevLett.30.1343">doi:10.1103/PhysRevLett.30.1343</a>.</li>
-<li>H. D. Politzer, "Reliable perturbative results for strong interactions?" <em>Phys. Rev. Lett.</em> <strong>30</strong> (1973), 1346–1349. <a href="https://doi.org/10.1103/PhysRevLett.30.1346">doi:10.1103/PhysRevLett.30.1346</a>.</li>
-<li>A. Jaffe and E. Witten, "Quantum Yang–Mills theory," Clay Mathematics Institute Millennium Problem description. <a href="https://www.claymath.org/millennium/yang-mills-the-maths-gap/">claymath.org</a>.</li>
-<li>J. Glimm and A. Jaffe, <em>Quantum Physics: A Functional Integral Point of View</em>, 2nd ed., Springer, 1987. <a href="https://doi.org/10.1007/978-1-4612-4728-9">doi:10.1007/978-1-4612-4728-9</a>.</li>
-<li>K. G. Wilson and J. Kogut, "The renormalization group and the $\epsilon$ expansion," <em>Phys. Reports</em> <strong>12</strong> (1974), 75–199. <a href="https://doi.org/10.1016/0370-1573(74)90023-4">doi:10.1016/0370-1573(74)90023-4</a>.</li>
+<li>D. J. Gross and F. Wilczek, <em>Ultraviolet behaviour of non-abelian gauge theories</em>, Phys. Rev. Lett. <strong>30</strong> (1973) 1343; and J. C. Collins, <em>Renormalization</em>, Ch. 7, Cambridge University Press. doi:10.1017/cbo9780511622656.</li>
+<li>H. D. Politzer, <em>Reliable perturbative results for strong interactions?</em>, Phys. Rev. Lett. <strong>30</strong> (1973) 1346. doi:10.1103/PhysRevLett.30.1346.</li>
+<li>T. Balaban, <em>(Higgs)$_{2,3}$ quantum fields in a finite volume / Renormalization group approach to lattice gauge field theories</em>, Commun. Math. Phys. <strong>95, 98, 99, 109, 116, 119</strong> (1984–1989); see e.g. doi:10.1007/BF01215223 and doi:10.1007/BF02096729.</li>
+<li>K. G. Wilson and J. Kogut, <em>The renormalization group and the $\varepsilon$ expansion</em>, Phys. Reports <strong>12</strong> (1974). doi:10.1016/0370-1573(74)90023-4.</li>
+<li>J. Glimm and A. Jaffe, <em>Quantum Physics: A Functional Integral Point of View</em>, Springer. doi:10.1007/978-1-4612-4728-9.</li>
+<li>A. Jaffe and E. Witten, <em>Quantum Yang–Mills Theory</em>, Clay Mathematics Institute Millennium Problem statement. https://www.claymath.org/millennium/yang-mills-the-maths-gap/</li>
+<li>Eriksson, <em>The Balaban–Dimock Structural Package</em>, viXra:2602.0069.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

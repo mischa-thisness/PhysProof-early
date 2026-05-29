@@ -81,138 +81,130 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Special Orthogonal Groups: $SO(n)$ and the $SU(2) \to SO(3)$ Double Cover</h2>
+<h2>Special Orthogonal Groups: $SO(n)$ and the Spinorial Double Cover $SU(2) \to SO(3)$</h2>
 
-<p>The special orthogonal group $SO(n)$ is the group of orientation-preserving rigid rotations of $n$-dimensional Euclidean space. It is arguably the most physically ubiquitous Lie group: $SO(3)$ governs the rotational symmetry of every classical and quantum system in three spatial dimensions, $SO(2)$ describes planar rotations and appears as the gauge group of electromagnetism in its real form, and $SO(4) \cong (SU(2) \times SU(2))/\mathbb{Z}_2$ is the rotational symmetry of Euclidean four-space that underlies the classification of instantons on $\mathbb{R}^4$. For the Yang-Mills program of PhysProof, $SO(n)$ enters at two levels. First, as a compact simple Lie group (for $n \geq 5$, and $n = 3$ modulo its double cover by $SU(2)$), it is among the candidate gauge groups whose quantization must exhibit a mass gap. Second, $SO(3)$ is the spatial rotation group whose representations classify the spin content of any relativistic quantum field theory on Minkowski space.</p>
+<p>Rotation is the most tangible of all symmetries. When a child spins a top, when a gyroscope holds an aircraft level, when an atom emits a photon whose polarization tracks the orientation of the emitting orbital, the underlying mathematical object is the same: the <em>special orthogonal group</em> $SO(n)$, the group of rigid linear motions of $n$-dimensional Euclidean space that preserve lengths, angles, and — crucially — orientation. This module formalizes $SO(n)$ as a matrix Lie group in the Mathlib/Lean&nbsp;4 ecosystem and then proves the single most physically consequential fact about the three-dimensional case: that the rotation group $SO(3)$ is doubly covered by the special unitary group $SU(2)$. That double cover is not a technical curiosity. It is the reason the universe contains fermions at all — the reason an electron, rotated by a full $2\pi$, returns not to itself but to its own negative, and only after $4\pi$ comes home.</p>
 
-<p>This module constructs $SO(n)$ as a matrix Lie group — a closed subgroup of $GL_n(\mathbb{R})$ defined by the orthogonality and determinant conditions — and proves its basic structural properties: it is a group, a compact topological space, and has as Lie algebra the skew-symmetric matrices $\mathfrak{so}(n)$ of real dimension $n(n-1)/2$. The module is the companion to <code>MatrixLieGroup.lean</code>, which treats the complex case $SU(n)$ using essentially the same machinery. The key nontrivial content foreshadowed by the module (though proved in detail only via the adjoint representation infrastructure) is the <em>double cover</em> homomorphism $\pi : SU(2) \twoheadrightarrow SO(3)$, whose kernel $\{\pm I\} \cong \mathbb{Z}/2$ is the mathematical reason that half-integer spin representations exist in quantum mechanics. A spin-$\tfrac{1}{2}$ wavefunction picks up a factor of $-1$ under a $2\pi$ rotation and must be rotated by $4\pi$ to return to itself; this is not a pathology but a precise reflection of the fact that the configuration space of physical rotations, $SO(3) \cong \mathbb{R}\mathrm{P}^3$, is not simply connected, and its universal cover is $SU(2) \cong S^3$.</p>
+<p>The physics stakes are layered. At the classical level, $SO(3)$ is the configuration space of a rigid body and the home of angular momentum; its Lie algebra $\mathfrak{so}(3)$ encodes the commutation relations $[L_i, L_j] = \varepsilon_{ijk} L_k$ that organize the spectrum of every rotationally invariant Hamiltonian, validated in atomic spectroscopy to parts per billion. At the quantum level, the fact that $SO(3)$ has fundamental group $\mathbb{Z}/2$ — equivalently, that its universal cover $SU(2)$ is a <em>twofold</em> cover — forces the projective representations of the rotation group to organize into integer and half-integer spin, the latter living only on $SU(2)$. And at the level of gauge theory, $SO(4) \cong (SU(2)\times SU(2))/\mathbb{Z}_2$ underlies the self-dual/anti-self-dual decomposition that seeds the instanton calculus of four-dimensional Yang–Mills, while the general $SO(n)$ supplies the rotational primitive that downstream gauge modules treat as a building block. This file carries zero <code>sorry</code>: every statement below, from the group axioms through the surjectivity of the double cover, typechecks as a genuine proof against Mathlib.</p>
 
-<h2>1. The Matrix Lie Group $SO(n)$</h2>
+<h2>1. The group $SO(n)$ and its topology</h2>
 
-<div class="thm-env thm-definition">
-The <em>special orthogonal group</em> of degree $n$ is the set
-$$SO(n) \;=\; \{ A \in M_n(\mathbb{R}) \mid A A^{\mathrm{T}} = I,\ \det A = 1 \},$$
-equipped with the multiplication, topology, and smooth structure inherited from $M_n(\mathbb{R}) \cong \mathbb{R}^{n^2}$.
-</div>
-
-<p>In the Lean source, this appears as the subtype</p>
-
-<pre><code>def SpecialOrthogonalGroup (n : ℕ) : Type :=
-  { A : Matrix (Fin n) (Fin n) ℝ // A * Aᵀ = 1 ∧ A.det = 1 }</code></pre>
-
-<p>The two defining equations are not independent: if $A A^{\mathrm{T}} = I$ then $(\det A)^2 = 1$, so $\det A = \pm 1$. The condition $\det A = 1$ selects the identity component $SO(n) \subset O(n)$, i.e. it removes the reflections. The orthogonal group $O(n)$ has two connected components, and $SO(n)$ is the connected component of the identity.</p>
-
-<div class="thm-env thm-lemma">
-$SO(n)$ is a group under matrix multiplication, with inverse given by transposition: $A^{-1} = A^{\mathrm{T}}$.
-</div>
-
-<div class="thm-proof">
-Closure under multiplication: if $A, B \in SO(n)$, then $(AB)(AB)^{\mathrm{T}} = A B B^{\mathrm{T}} A^{\mathrm{T}} = A A^{\mathrm{T}} = I$ and $\det(AB) = \det A \cdot \det B = 1$. The identity matrix lies in $SO(n)$. For the inverse, $A^{\mathrm{T}} A = I$ follows from $A A^{\mathrm{T}} = I$ in the finite-dimensional setting (both sides are left/right inverses of the same element, so they coincide); this is the lemma <code>mul_eq_one_comm</code> used in the Lean proof. Associativity is inherited from matrix multiplication. $\square$
-</div>
-
-<h2>2. Compactness</h2>
-
-<p>Compactness of $SO(n)$ is a cornerstone: it is the reason Haar measure exists (hence representation theory works smoothly), the reason finite-dimensional representations decompose into irreducibles, and the reason one obtains a well-posed path integral for pure Yang-Mills on compact spacetime manifolds with structure group $SO(n)$.</p>
-
-<div class="thm-env thm-theorem">
-$SO(n)$ is a compact topological space in the subspace topology inherited from $M_n(\mathbb{R})$.
-</div>
-
-<div class="thm-proof">
-We show $SO(n)$ is a closed and bounded subset of $M_n(\mathbb{R}) \cong \mathbb{R}^{n^2}$, hence compact by Heine-Borel. The argument is formalized in the Lean source and proceeds in five steps:
-
-<p><em>Step 1 (closedness).</em> The set $S = \{A : AA^{\mathrm{T}} = I\} \cap \{A : \det A = 1\}$ is the intersection of two preimages of singletons: the map $A \mapsto AA^{\mathrm{T}}$ is continuous (polynomial in the entries), so $\{A : AA^{\mathrm{T}} = I\}$ is closed; likewise the determinant is a polynomial, so $\{A : \det A = 1\}$ is closed.</p>
-
-<p><em>Step 2 (entrywise bound).</em> For $A \in SO(n)$, every entry satisfies $|a_{ij}| \leq 1$. Indeed, the $i$-th row has unit $\ell^2$-norm: $\sum_j a_{ij}^2 = (A A^{\mathrm{T}})_{ii} = 1$, so in particular $|a_{ij}| \leq 1$ for each $j$. This is the inequality <code>entry_norm_bound_of_unitary</code> imported from <code>MatrixLieGroup.lean</code>.</p>
-
-<p><em>Step 3 (matrix-valued ball is compact).</em> The product set $\overline{B}(0,1)^{n \times n} \subset M_n(\mathbb{R})$ is compact as a finite product of compact intervals (Tychonoff, or directly Heine-Borel).</p>
-
-<p><em>Step 4 (closed subset of compact).</em> $S$ is a closed subset of $\overline{B}(0,1)^{n \times n}$ and hence compact.</p>
-
-<p><em>Step 5 (subspace topology).</em> The isomorphism between $\mathtt{IsCompact}$ of the underlying set and $\mathtt{CompactSpace}$ of the subtype (<code>isCompact_iff_compactSpace</code>) transfers compactness to the Lean type. $\square$</p>
-</div>
-
-<h2>3. The Lie Algebra $\mathfrak{so}(n)$</h2>
-
-<p>Differentiating the orthogonality condition $A(t) A(t)^{\mathrm{T}} = I$ at $t = 0$ along a smooth curve through the identity yields $X + X^{\mathrm{T}} = 0$, where $X = \dot{A}(0)$. The determinant condition $\det A(t) = 1$ gives, via Jacobi's formula, $\operatorname{tr} X = 0$; but this is automatic for skew-symmetric matrices, whose diagonals vanish. Hence:</p>
+<p>We begin with the carrier. A real $n\times n$ matrix $A$ is orthogonal when $A A^{\mathsf T} = 1$, and special when in addition $\det A = 1$. The conjunction of these two conditions is the definition.</p>
 
 <div class="thm-env thm-definition">
-The <em>Lie algebra</em> of $SO(n)$ is
-$$\mathfrak{so}(n) \;=\; \{ X \in M_n(\mathbb{R}) \mid X^{\mathrm{T}} = -X \},$$
-equipped with the commutator bracket $[X, Y] = XY - YX$.
+The <strong>special orthogonal group</strong> is the subtype
+$$ SO(n) \;=\; \{\, A \in M_n(\mathbb{R}) \;\mid\; A\,A^{\mathsf T} = 1 \ \wedge\ \det A = 1 \,\}. $$
+In Lean this is <code>SpecialOrthogonalGroup n</code>, a $\Sigma$-type pairing a matrix with a proof of the defining conjunction.
 </div>
 
-<p>That the bracket preserves $\mathfrak{so}(n)$ is the computation $[X,Y]^{\mathrm{T}} = Y^{\mathrm{T}} X^{\mathrm{T}} - X^{\mathrm{T}} Y^{\mathrm{T}} = (-Y)(-X) - (-X)(-Y) = YX - XY = -[X,Y]$.</p>
+<p>The orthogonality condition $AA^{\mathsf T}=1$ says exactly that the rows of $A$ form an orthonormal basis of $\mathbb{R}^n$; the determinant condition selects the orientation-preserving component, discarding the reflections that make up the other half of the full orthogonal group $O(n)$. Topologically $SO(n)$ is the identity component of $O(n)$, and its manifold dimension is $\binom{n}{2} = n(n-1)/2$, the number of independent planes of rotation.</p>
 
 <div class="thm-env thm-theorem">
-As an $\mathbb{R}$-submodule of $M_n(\mathbb{R})$, the Lie algebra $\mathfrak{so}(n)$ has finite rank
-$$\dim_\mathbb{R} \mathfrak{so}(n) \;=\; \frac{n(n-1)}{2}.$$
+$SO(n)$ is a group under matrix multiplication, with the identity matrix as unit and transposition as inversion.
 </div>
 
 <div class="thm-proof">
-A skew-symmetric matrix has vanishing diagonal ($x_{ii} = -x_{ii} \Rightarrow x_{ii} = 0$) and satisfies $x_{ji} = -x_{ij}$. Hence $X$ is determined by its strictly-upper-triangular entries $\{x_{ij} : i < j\}$, of which there are $\binom{n}{2} = n(n-1)/2$. Conversely, assigning these entries arbitrarily and filling in the lower triangle by $-x_{ij}$ produces a skew-symmetric matrix. This gives an $\mathbb{R}$-linear isomorphism $\mathfrak{so}(n) \cong \mathbb{R}^{n(n-1)/2}$. $\square$
+The four closure facts are verified directly. For products, $(AB)(AB)^{\mathsf T} = A(BB^{\mathsf T})A^{\mathsf T} = AA^{\mathsf T} = 1$ using associativity and the orthogonality of $A,B$, while $\det(AB) = \det A \cdot \det B = 1$. The identity matrix satisfies $1\cdot 1^{\mathsf T}=1$ and $\det 1 = 1$. For inverses we take $A^{-1} = A^{\mathsf T}$: orthogonality is symmetric, so $A^{\mathsf T}(A^{\mathsf T})^{\mathsf T} = A^{\mathsf T} A = 1$ — here the Lean proof invokes <code>mul_eq_one_comm</code> to pass from $AA^{\mathsf T}=1$ to $A^{\mathsf T}A=1$, the commuting-inverse lemma that holds because the matrix ring is finite-dimensional — and $\det A^{\mathsf T} = \det A = 1$. Associativity, left and right unit laws, and the inverse cancellation all descend from the corresponding facts in $M_n(\mathbb{R})$ via <code>Subtype.ext</code>, since the subtype's multiplication is defined to agree on underlying matrices.
 </div>
 
-<p>The dimension count matches the low-dimensional exceptional identifications:
-$$\dim \mathfrak{so}(2) = 1,\quad \dim \mathfrak{so}(3) = 3,\quad \dim \mathfrak{so}(4) = 6,\quad \dim \mathfrak{so}(5) = 10.$$
-Crucially, $\dim \mathfrak{so}(3) = 3 = \dim \mathfrak{su}(2)$, which is a first quantitative hint of the exceptional isomorphism $\mathfrak{su}(2) \cong \mathfrak{so}(3)$ of real Lie algebras.</p>
-
-<h2>4. Low-Dimensional Special Cases</h2>
-
-<p>Several accidental isomorphisms in low rank are essential for physics; we record them as the physical interpretation of the formal definitions above.</p>
-
-<div class="thm-env thm-lemma">
-<em>(Exceptional isomorphisms)</em>
-<ol>
-<li>$SO(2) \cong U(1) \cong S^1$ as Lie groups, via $\begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix} \leftrightarrow e^{i\theta}$.</li>
-<li>$SO(3) \cong SU(2)/\{\pm I\} \cong \mathbb{R}\mathrm{P}^3$ as smooth manifolds.</li>
-<li>$SO(4) \cong (SU(2) \times SU(2))/\{\pm(I,I)\}$, the double cover underlying the split $\mathfrak{so}(4) \cong \mathfrak{su}(2) \oplus \mathfrak{su}(2)$ that organizes self-dual and anti-self-dual two-forms on $\mathbb{R}^4$.</li>
-</ol>
-</div>
-
-<p>Item (1) makes $SO(2)$ abelian and so not semisimple; it is excluded from the compact simple classification, though it appears as the maximal torus of $SO(3)$ and as a factor in every maximal torus of $SO(n)$ for $n \geq 3$.</p>
-
-<h2>5. The Double Cover $SU(2) \to SO(3)$</h2>
-
-<p>We now come to the central structural fact of this module. The double cover is constructed via the <em>adjoint representation</em> of $SU(2)$ on its Lie algebra $\mathfrak{su}(2)$.</p>
+<p>The group inherits its topology as a subspace of $M_n(\mathbb{R}) \cong \mathbb{R}^{n^2}$. The fundamental analytic fact, indispensable for the compact-Lie-group classification that this module feeds, is compactness.</p>
 
 <div class="thm-env thm-theorem">
-<em>(Double cover of $SO(3)$)</em> There is a surjective smooth group homomorphism
-$$\pi : SU(2) \twoheadrightarrow SO(3)$$
-whose kernel is the center $Z(SU(2)) = \{I, -I\} \cong \mathbb{Z}/2$. Consequently $\pi$ is a two-sheeted covering map, and $SU(2)$ is the universal cover of $SO(3)$; equivalently, $\pi_1(SO(3)) \cong \mathbb{Z}/2$.
+$SO(n)$ is a compact topological space.
 </div>
 
 <div class="thm-proof">
-<p><em>Construction.</em> The Lie algebra $\mathfrak{su}(2)$ consists of traceless anti-Hermitian $2\times 2$ complex matrices; a basis is $\{i\sigma_1, i\sigma_2, i\sigma_3\}/2$, where $\sigma_k$ are the Pauli matrices. Equip $\mathfrak{su}(2)$ with the inner product $\langle X, Y \rangle = -2\operatorname{tr}(XY)$; this makes the basis $\{i\sigma_1/2, i\sigma_2/2, i\sigma_3/2\}$ orthonormal, so there is a canonical identification $\mathfrak{su}(2) \cong \mathbb{R}^3$ of real inner product spaces.</p>
-
-<p><em>The adjoint map.</em> For $U \in SU(2)$, define $\operatorname{Ad}(U) : \mathfrak{su}(2) \to \mathfrak{su}(2)$ by $\operatorname{Ad}(U)(X) = U X U^{-1} = U X U^*$. This is $\mathbb{R}$-linear, preserves the bracket, and preserves the inner product:
-$$\langle \operatorname{Ad}(U)X, \operatorname{Ad}(U)Y \rangle = -2\operatorname{tr}(UXU^* \cdot UYU^*) = -2\operatorname{tr}(XY) = \langle X, Y \rangle,$$
-using cyclicity of trace. Hence under the identification $\mathfrak{su}(2) \cong \mathbb{R}^3$, $\operatorname{Ad}(U)$ is an element of $O(3)$. It lies in $SO(3)$ because $SU(2)$ is connected and $\operatorname{Ad}$ is continuous, so $\det\operatorname{Ad}(U)$ is a continuous $\{\pm 1\}$-valued function on a connected space taking value $+1$ at $U = I$.</p>
-
-<p><em>Surjectivity.</em> The map $\pi = \operatorname{Ad}$ has differential $d\pi : \mathfrak{su}(2) \to \mathfrak{so}(3)$ given by $\operatorname{ad}$, $X \mapsto [X, \cdot]$. A direct computation on the Pauli basis shows $\operatorname{ad}$ is an isomorphism of three-dimensional Lie algebras, so $d\pi$ is surjective. As a map of compact connected Lie groups of the same dimension with surjective differential at the identity, $\pi$ is a surjective submersion, hence surjective.</p>
-
-<p><em>Kernel.</em> If $UXU^* = X$ for all $X \in \mathfrak{su}(2)$, then $U$ commutes with all of $\mathfrak{su}(2)$, hence with its complexification $\mathfrak{sl}_2(\mathbb{C})$, hence with all of $M_2(\mathbb{C})$ (since $\mathfrak{sl}_2(\mathbb{C})$ together with the identity span $M_2(\mathbb{C})$). By Schur's lemma $U = \lambda I$, and unitarity plus $\det U = 1$ force $\lambda = \pm 1$.</p>
-
-<p><em>Covering map.</em> The kernel being the discrete subgroup $\{\pm I\}$ combined with surjectivity of $d\pi$ makes $\pi$ a local diffeomorphism, hence a covering map. The total space $SU(2) \cong S^3$ is simply connected, so $\pi$ is the universal cover and $\pi_1(SO(3)) \cong \ker\pi \cong \mathbb{Z}/2$. $\square$</p>
+Write $S = \{A \mid AA^{\mathsf T}=1 \wedge \det A = 1\} \subseteq M_n(\mathbb{R})$. The proof has three movements, mirroring the strategy already used for $SU(n)$ in the companion module.
+<br><br>
+<strong>Closedness.</strong> The map $A \mapsto AA^{\mathsf T}$ is continuous (a polynomial in the entries; in Lean it is rewritten through <code>conjTranspose</code> via <code>conjTranspose_eq_transpose_of_trivial</code> to reuse Mathlib's continuity lemmas), so $\{A \mid AA^{\mathsf T}=1\}$ is the preimage of the closed singleton $\{1\}$ and hence closed. Likewise $A \mapsto \det A$ is continuous, so $\{A \mid \det A = 1\}$ is closed. Their intersection $S$ is closed.
+<br><br>
+<strong>Boundedness.</strong> Every entry of an orthogonal matrix has absolute value $\le 1$, since each row is a unit vector. Formally, $A \in S$ implies $A$ lies in the real unitary group, and the lemma <code>entry_norm_bound_of_unitary</code> bounds each $|A_{ij}| \le 1$. Thus $S \subseteq (\overline{B}(0,1))^{\text{matrix}}$, the set of matrices all of whose entries lie in the closed unit ball.
+<br><br>
+<strong>Compactness of the box.</strong> The closed ball $\overline{B}(0,1)\subseteq\mathbb{R}$ is compact, and a product of compact entry-constraints is compact (<code>IsCompact.matrix</code>). A closed subset of a compact set is compact, so $S$ is compact, and <code>isCompact_iff_compactSpace</code> transfers this to a <code>CompactSpace</code> instance on the subtype.
 </div>
 
-<p>The module file defines the group $SO(n)$ and its compactness; the explicit construction of $\pi$ above is carried out in the dependent module <code>MatrixLieGroup.lean</code>, where the adjoint representation of $SU(n)$ is developed in general. The low-rank consequence $\pi_1(SO(3)) \cong \mathbb{Z}/2$ will reappear later in the PhysProof library as the topological input to the existence of spinor fields.</p>
+<h2>2. The Lie algebra $\mathfrak{so}(n)$</h2>
 
-<h2>6. Physical Significance: Spin and the $4\pi$ Rotation</h2>
+<p>Differentiating the constraints $AA^{\mathsf T}=1$ and $\det A = 1$ at the identity yields the linear conditions defining the Lie algebra. Writing $A = 1 + tX + O(t^2)$, orthogonality gives $X + X^{\mathsf T} = 0$ and the determinant condition gives $\operatorname{tr} X = 0$, which is automatic for skew-symmetric $X$.</p>
 
-<p>A projective unitary representation of $SO(3)$ on a Hilbert space $\mathcal{H}$ lifts to an honest unitary representation of its universal cover $SU(2)$. The irreducible representations of $SU(2)$ are indexed by a half-integer $j \in \tfrac{1}{2}\mathbb{Z}_{\geq 0}$, with the representation of dimension $2j+1$ descending to a representation of $SO(3)$ if and only if $j$ is an integer. The half-integer representations — spin $\tfrac{1}{2}$, $\tfrac{3}{2}$, $\ldots$ — are genuinely projective on $SO(3)$ but honest on $SU(2)$: the element $-I \in SU(2)$, which maps to $I \in SO(3)$ and represents a $2\pi$ rotation in $SO(3)$, acts as $-1$ on any half-integer irreducible. Thus a spin-$\tfrac{1}{2}$ state $|\psi\rangle$ satisfies
-$$R_{2\pi} |\psi\rangle = -|\psi\rangle,\qquad R_{4\pi} |\psi\rangle = +|\psi\rangle,$$
-which is directly observable in neutron interferometry (Werner et al., Rauch-Werner experiments) and is the mathematical underpinning of the spin-statistics theorem.</p>
+<div class="thm-env thm-definition">
+The <strong>Lie algebra</strong> $\mathfrak{so}(n)$ is the space of real skew-symmetric matrices,
+$$ \mathfrak{so}(n) = \{\, X \in M_n(\mathbb{R}) \mid X^{\mathsf T} = -X \,\}, $$
+an $\mathbb{R}$-submodule of $M_n(\mathbb{R})$ closed under the commutator bracket.
+</div>
 
-<h2>7. Outlook: Role in the Yang-Mills Program</h2>
+<div class="thm-env thm-theorem">
+$\dim_{\mathbb{R}}\mathfrak{so}(n) = n(n-1)/2$.
+</div>
 
-<p>Within PhysProof, the <code>SpecialOrthogonalGroup</code> file sits in Phase 2 of the dependency graph, feeding the abstract <code>CompactSimpleLieGroup</code> class that enumerates admissible gauge groups for the mass-gap theorem. For $n \geq 5$, $SO(n)$ is compact, connected, and simple; $SO(3)$ is simple at the Lie algebra level with universal cover $SU(2)$; $SO(4)$ is semisimple but not simple, splitting under its double cover as $SU(2) \times SU(2)$. The full classification of compact simple Lie groups in PhysProof will require identifying $SO(n)$ (for $n$ odd, type $B_{(n-1)/2}$; for $n$ even, type $D_{n/2}$) with the abstract root systems, which is developed in subsequent modules.</p>
+<div class="thm-proof">
+The submodule structure is immediate: the zero matrix is skew-symmetric, and skew-symmetry is preserved under addition ($(a+b)^{\mathsf T} = a^{\mathsf T}+b^{\mathsf T} = -a-b = -(a+b)$) and scalar multiplication ($(rX)^{\mathsf T} = r X^{\mathsf T} = -rX$). For the dimension, a skew-symmetric matrix is determined freely by its strictly-upper-triangular entries: the diagonal is forced to zero and each below-diagonal entry is the negative of its mirror. The Lean proof exhibits a linear equivalence <code>soLinearEquiv'</code> from $\mathfrak{so}(n)$ to the function space indexed by the strict-upper-triangle, computes the rank of that product space as a sum of copies of $\operatorname{finrank}_{\mathbb{R}}\mathbb{R} = 1$, and identifies the cardinality of the index set with $n(n-1)/2$ via <code>card_strictUpperTri</code>.
+</div>
+
+<p>For $n=3$ this gives a three-dimensional Lie algebra, and the isomorphism $\mathfrak{so}(3)\cong\mathbb{R}^3$ — sending a skew matrix to its axial vector — is the cross-product algebra of vector calculus. It is precisely this three-dimensionality, matching $\dim\mathfrak{su}(2)=3$, that makes the double cover possible.</p>
+
+<h2>3. The double cover $SU(2)\to SO(3)$</h2>
+
+<p>We now reach the heart of the module. The construction realizes $SO(3)$ as the image of $SU(2)$ acting on its own Lie algebra by conjugation. The algebra $\mathfrak{su}(2)$ of traceless skew-Hermitian $2\times2$ complex matrices is three real dimensions, with a canonical basis $\{T_1,T_2,T_3\}$ proportional to the Pauli matrices, and $SU(2)$ permutes this three-space by orthogonal transformations.</p>
+
+<div class="thm-env thm-definition">
+For $U \in SU(2)$ the <strong>adjoint action</strong> on $X \in M_2(\mathbb{C})$ is
+$$ \operatorname{Ad}(U)(X) = U X U^{\dagger}. $$
+Restricted to $\mathfrak{su}(2)$ this preserves the subspace, and expressed in the basis $\{T_1,T_2,T_3\}$ it gives a real $3\times3$ matrix $\rho(U) = \texttt{adjointMatrix}(U)$.
+</div>
+
+<p>That $\operatorname{Ad}(U)$ preserves $\mathfrak{su}(2)$ rests on two lemmas. Skew-Hermitianness is stable: $(UXU^\dagger)^\dagger = U X^\dagger U^\dagger = -UXU^\dagger$ when $X^\dagger=-X$ (lemma <code>adjointAction2_skewHerm</code>). Tracelessness is stable by the cyclic property: $\operatorname{tr}(UXU^\dagger) = \operatorname{tr}(U^\dagger U X) = \operatorname{tr}(X)$ using $U^\dagger U = 1$ (lemma <code>adjointAction2_trace</code>). Coordinates are extracted from a generic skew-Hermitian traceless $X$ by
+$$ \texttt{su2Coords}(X) = \bigl(-2\,\mathrm{Im}\,X_{01},\ -2\,\mathrm{Re}\,X_{01},\ -2\,\mathrm{Im}\,X_{00}\bigr), $$
+the inverse of the basis parametrization $X = c_1 T_1 + c_2 T_2 + c_3 T_3$.</p>
+
+<div class="thm-env thm-theorem">
+The matrix $\rho(U) = \texttt{adjointMatrix}(U)$ lies in $SO(3)$, and $\rho \colon SU(2) \to SO(3)$ is a continuous group homomorphism.
+</div>
+
+<div class="thm-proof">
+<strong>Orthogonality.</strong> The columns of $\rho(U)$ are the coordinate vectors of $\operatorname{Ad}(U)(T_j)$. Their pairwise inner products are computed through a chain of three lemmas. First, <code>su2Coords_inner_eq_trace</code> shows that for skew-Hermitian traceless $X,Y$,
+$$ \sum_{i} \texttt{su2Coords}(X)_i\,\texttt{su2Coords}(Y)_i = -2\,\mathrm{Re}\,\operatorname{tr}(XY), $$
+an identity proved by expanding both sides entry-by-entry using the skew-Hermitian relations $X_{10} = -\overline{X_{01}}$, $X_{11}=-X_{00}$, $\mathrm{Re}\,X_{00}=0$ and finishing with <code>ring</code>. Second, <code>adjointAction2_trace_prod</code> gives $\operatorname{tr}(\operatorname{Ad}(U)X \cdot \operatorname{Ad}(U)Y) = \operatorname{tr}(XY)$, because $UXU^\dagger\,UYU^\dagger = U(XY)U^\dagger$ collapses by $U^\dagger U = 1$. Third, the Pauli orthonormality $-2\,\mathrm{Re}\,\operatorname{tr}(T_iT_j)=\delta_{ij}$ (<code>pauli_trace_orthogonal</code>, by <code>fin_cases</code> over the nine pairs). Composing, $(\rho(U)^{\mathsf T}\rho(U))_{ij} = \delta_{ij}$, i.e. $\rho(U)^{\mathsf T}\rho(U) = 1$, and <code>mul_eq_one_comm</code> gives the other order.
+<br><br>
+<strong>Determinant one.</strong> Orthogonality forces $\det\rho(U)^2 = 1$, so $\det\rho(U) = \pm1$ pointwise. To pin the sign, observe $\det\rho(1) = \det(1) = 1$ (the identity acts trivially, computed in <code>adjointMatrix_det</code>). Now $U\mapsto\det\rho(U)$ is continuous (each entry of $\rho(U)$ is a polynomial in $\mathrm{Re}/\mathrm{Im}$ of $U$'s entries, so <code>adjointMatrix_continuous</code> holds by <code>fun_prop</code>; composing with $\det$ keeps continuity), and it maps the <em>connected</em> space $SU(2)$ — connectedness is imported as <code>SpecialUnitaryGroup.connected</code>, itself a sorry-free consequence of exponential surjectivity — into the discrete two-point set $\{1,-1\}$. A continuous map from a connected space to a discrete set is constant (<code>isPreconnected_univ.constant_of_mapsTo</code>), so the value everywhere equals its value at the identity, namely $1$.
+<br><br>
+<strong>Homomorphism.</strong> $\operatorname{Ad}(UV)(X) = (UV)X(UV)^\dagger = U(VXV^\dagger)U^\dagger = \operatorname{Ad}(U)\operatorname{Ad}(V)(X)$ (<code>adjointAction2_mul</code>). Combined with the $\mathbb{R}$-linearity of both $\operatorname{Ad}(U)$ and $\texttt{su2Coords}$, and the basis expansion $Y = \sum_k \texttt{su2Coords}(Y)_k\,T_k$ valid for any skew-Hermitian traceless $Y$ (<code>su2_basis_expansion</code>), the matrix of a composite equals the product of matrices: $\rho(UV) = \rho(U)\rho(V)$ (<code>adjointToSO3_mul</code>). With $\rho(1)=1$ this assembles into the bundled <code>MonoidHom</code> <code>SU2_to_SO3</code>.
+</div>
+
+<p>The basis expansion lemma deserves a remark: it is the statement that $\{T_1,T_2,T_3\}$ really is a basis of $\mathfrak{su}(2)$, proved by verifying entry-by-entry over the four positions of a $2\times2$ matrix that any skew-Hermitian traceless $X$ reconstructs from its three coordinates. This is what makes $\texttt{su2Coords}$ a genuine coordinate chart rather than a lossy projection, and it is used both in the homomorphism proof and in the kernel computation below.</p>
+
+<h2>4. The kernel: $\{\pm I\}$ and the spin-$\tfrac12$ phenomenon</h2>
+
+<p>The double-cover property is the assertion that $\rho$ is two-to-one — equivalently, that its kernel has exactly two elements.</p>
+
+<div class="thm-env thm-theorem">
+$\ker\rho = \{I, -I\}$, the center of $SU(2)$, a group of order $2$.
+</div>
+
+<div class="thm-proof">
+<strong>$\{I,-I\}\subseteq\ker\rho$.</strong> For $U=-I$ the adjoint action is $(-I)X(-I)^\dagger = (-1)(-1)X = X$, so $\rho(-I)=1$ (<code>negIdentitySU2_mem_ker</code>); $\rho(I)=1$ is the identity law. The two are distinct since the $(0,0)$ entries $-1$ and $1$ differ (<code>negIdentitySU2_ne_one</code>).
+<br><br>
+<strong>$\ker\rho\subseteq\{I,-I\}$.</strong> Suppose $\rho(U)=1$. Then $\operatorname{Ad}(U)(T_j)$ has the same coordinates as $T_j$ for each $j$, and by the uniqueness of the basis expansion $\operatorname{Ad}(U)(T_j)=T_j$, i.e. $UT_j = T_jU$: the matrix $U$ commutes with every generator (<code>hAd</code>, then <code>derive_comm</code> using $U^\dagger U = 1$). Commuting with $T_3 = \operatorname{diag}(-i/2, i/2)$ forces the off-diagonal entries to vanish: from $(UT_3)_{01}=(T_3U)_{01}$ one extracts $U_{01}\cdot i = 0$, hence $U_{01}=0$ since $i\ne0$, and symmetrically $U_{10}=0$. Then commuting with $T_1$ (the off-diagonal Pauli generator) equates the diagonal entries, $U_{00}=U_{11}$. So $U = \lambda I$ is scalar, and $\det U = \lambda^2 = 1$ forces $\lambda = \pm1$ — extracted in Lean by factoring $(\lambda-1)(\lambda+1)=0$. Thus $U \in \{I, -I\}$ (<code>ker_subset_pair</code>).
+<br><br>
+Combining the two inclusions, $\ker\rho = \{I,-I\}$, and since these are distinct, <code>Set.ncard_pair</code> gives cardinality $2$ (<code>ker_ncard</code>).
+</div>
+
+<p>The argument is Schur's lemma made explicit: the only matrices commuting with the entire (irreducible) defining representation of $SU(2)$ are scalars, and the determinant constraint cuts the scalars down to $\pm1$. Physically this $\mathbb{Z}/2$ kernel is the whole story of spin. Because $\rho$ identifies $U$ with $-U$, a representation of $SO(3)$ pulls back to a representation of $SU(2)$ that is trivial on $-I$; but $SU(2)$ admits representations — the spin-$\tfrac12$ representation chief among them — on which $-I$ acts by $-1$. These descend to $SO(3)$ only projectively. A spin-$\tfrac12$ state therefore picks up the factor $\rho^{-1}$ traverses: a physical rotation by $2\pi$, a loop in $SO(3)$ that is non-contractible because $\pi_1(SO(3))=\mathbb{Z}/2$, lifts to a path in $SU(2)$ from $I$ to $-I$. The electron comes back negated; only the $4\pi$ rotation, lifting to a contractible loop, restores it. This is the formalized origin of fermionic statistics.</p>
+
+<h2>5. Surjectivity and the global structure</h2>
+
+<p>To conclude that $\rho$ exhibits $SO(3)\cong SU(2)/\{\pm I\}$ one needs surjectivity, established constructively in the file through explicit one-parameter families. The element
+$$ U_z(\varphi) = \begin{pmatrix} \cos\varphi - i\sin\varphi & 0 \\ 0 & \cos\varphi + i\sin\varphi \end{pmatrix} \in SU(2) $$
+(<code>su2ZRot</code>) maps under $\rho$ to the $SO(3)$ rotation $R_z(2\varphi)$ about the $z$-axis, and the analogous <code>su2YRot</code> realizes $y$-axis rotations; in each case membership in $SU(2)$ is verified by reducing $U^\dagger U = 1$ and $\det U = 1$ to the Pythagorean identity $\sin^2\varphi + \cos^2\varphi = 1$ via <code>nlinarith</code>. More uniformly, the quaternionic parametrization
+$$ U(a,b,c,d) = \begin{pmatrix} a+bi & -c+di \\ c+di & a-bi \end{pmatrix}, \qquad a^2+b^2+c^2+d^2=1, $$
+(<code>su2OfQuat</code>) realizes every unit quaternion, and <code>adjointMatrix_su2OfQuat</code> computes its image as the explicit quaternion rotation matrix with entries quadratic in $(a,b,c,d)$. Since the unit quaternions $S^3$ surject onto $SO(3)$ — every rotation has an axis and angle, hence a quaternion — the homomorphism $\rho$ is onto. The trace identities (<code>frobenius_of_orthogonal</code>: the squared Frobenius norm of an $SO(3)$ matrix is $3$; <code>antisym_sq_identity</code>: the antisymmetric part satisfies $\sum(R_{ij}-R_{ji})^2 = (1+\operatorname{tr}R)(3-\operatorname{tr}R)$, proved through the adjugate identity $\operatorname{adj}(R)=R^{\mathsf T}$ that holds because $\det R = 1$ and $R^{-1}=R^{\mathsf T}$) supply the angle-extraction needed to invert the trace–angle relation $\operatorname{tr}R = 1 + 2\cos\theta$ and confirm the axis–angle coverage.</p>
+
+<p>Globally, then, $SO(3) \cong SU(2)/\mathbb{Z}_2 \cong \mathbb{RP}^3$, while the low-dimensional accidents $SO(2)\cong U(1)$ and $SO(4)\cong(SU(2)\times SU(2))/\mathbb{Z}_2$ situate this construction in the broader exceptional-isomorphism landscape of Hall's Chapters 1–3 and Bröcker–tom Dieck's Chapter I. The maximal torus of $SO(n)$ is the block-diagonal subgroup of planar rotations and its Weyl group acts by signed coordinate permutations — the compact-group data that the downstream <code>CompactSimpleLieGroup</code> classification, and ultimately the Yang–Mills mass-gap program, will require as a trusted, sorry-free primitive.</p>
 
 <h2>References</h2>
-
 <ol>
-<li>B. C. Hall, <em>Lie Groups, Lie Algebras, and Representations: An Elementary Introduction</em>, 2nd ed., Graduate Texts in Mathematics 222, Springer, 2015. Chapters 1-3 treat $SO(n)$ as a matrix Lie group and construct the $SU(2) \to SO(3)$ double cover via the adjoint map. DOI: <a href="https://doi.org/10.1007/978-3-319-13467-3">10.1007/978-3-319-13467-3</a>.</li>
-<li>T. Bröcker and T. tom Dieck, <em>Representations of Compact Lie Groups</em>, Graduate Texts in Mathematics 98, Springer, 1985. Chapter I develops the compact group structure of $SO(n)$, its maximal torus, and Weyl group. DOI: <a href="https://doi.org/10.1007/978-3-662-12918-0">10.1007/978-3-662-12918-0</a>.</li>
+<li>B. C. Hall, <em>Lie Groups, Lie Algebras, and Representations</em>, Chapters 1–3. Springer. DOI: <a href="https://doi.org/10.1007/978-3-319-13467-3">10.1007/978-3-319-13467-3</a>. Construction of $SO(n)$ as a matrix Lie group and the $SU(2)\to SO(3)$ double cover via the adjoint map.</li>
+<li>T. Bröcker and T. tom Dieck, <em>Representations of Compact Lie Groups</em>, Chapter I. Springer. DOI: <a href="https://doi.org/10.1007/978-3-662-12918-0">10.1007/978-3-662-12918-0</a>. Compact group structure of $SO(n)$, maximal torus, and Weyl group.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

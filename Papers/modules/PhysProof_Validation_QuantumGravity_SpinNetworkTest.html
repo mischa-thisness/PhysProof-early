@@ -81,147 +81,157 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>LQG Spin Network — Area Quantization Self-Measurement</h2>
+<h2>Loop Quantum Gravity Spin Networks: Area Quantization as a Self-Measurement</h2>
 
-<p>Loop quantum gravity (LQG) makes one prediction that distinguishes it sharply from every continuum approach to quantum gravity: the geometric observables of space — area, volume, length — are <em>discrete</em>. There is no smooth Riemannian background; instead, a quantum state of geometry is a labelled graph, a <em>spin network</em>, whose edges carry irreducible representations of $\operatorname{SU}(2)$. A surface piercing such a graph acquires an area that is a finite sum of square roots of half-integer Casimir eigenvalues, multiplied by a single dimensionful constant of nature, the Planck area $\ell_P^2$, and one dimensionless free parameter, the Barbero–Immirzi constant $\gamma$. The minimum nonzero eigenvalue — the <em>area gap</em> — is the LQG analogue of the Bohr radius: a single number, derivable from first principles, against which the theory can be falsified.</p>
+<p>One of the most audacious claims in theoretical physics is that space itself is not infinitely divisible. In the picture offered by loop quantum gravity (LQG), the smooth Riemannian manifold of general relativity is only an effective, large-scale approximation; underneath it lies a discrete combinatorial structure — a <em>spin network</em> — whose edges carry quanta of area and whose vertices carry quanta of volume. Geometry, on this view, has a spectrum, exactly as the energy of a hydrogen atom does. There is a smallest nonzero area a surface can have, an area gap, below which the notion of "a little bit more area" simply does not parse. This module formalizes the arithmetic backbone of that claim and checks it, inside Lean's kernel, against the one number where the abstract construction makes contact with the physics of black holes: the Barbero–Immirzi parameter.</p>
 
-<p>This module is a small but load-bearing piece of the PhysProof formalization. It does not introduce new mathematics; rather, it exposes the integer and rational <em>content</em> of theorems already proved upstream in <code>Foundations/Pregeometry/SpinNetwork.lean</code> (notably the session-254 theorem <code>areaSpectrum_discrete</code>) to the validation harness as numerical <em>measurements</em>. Each measurement is a kernel-checked rational number paired with a theoretical interval; together they certify that the formal definitions still agree with the published LQG literature. Concretely, three quantities are exposed: the minimum nonzero spin label $j = 1$ (twice-spin encoding of spin-$\tfrac{1}{2}$), its Casimir eigenvalue $j(j+2)/4 = 3/4$ under the area-operator square root, and the Barbero–Immirzi parameter $\gamma = \ln 2 / (\pi\sqrt 3) \approx 0.2375$ fixed by black-hole entropy matching (Meissner 2004; Domagała–Lewandowski 2004). A future edit to the formal Casimir or <code>SpinLabel</code> definitions that changes any of these numbers will break a <code>norm_num</code> closure at build time. The module is in this sense a <em>reflexive self-diagnostic</em>: a numerical fingerprint that pins the formal structure to the physical theory.</p>
+<p>The file does not attempt to prove that loop quantum gravity is correct, nor that it reduces to Einstein's equations in the continuum limit — those are research-frontier questions far outside any single formalization. What it does instead is honest and precise: it exposes the integer and rational data that feed the area-eigenvalue formula, certifies that these numbers agree with the formal definitions in <code>SpinNetwork.lean</code>, and verifies that they fall within the bounds fixed by the published black-hole entropy calculations of Meissner (2004) and Domagala–Lewandowski (2004). Every declaration is fully proved; there are no <code>sorry</code> placeholders. The module is therefore a complete <em>consistency witness</em> — a machine-checked statement that the discreteness arithmetic and the entropy-calibrated coupling constant are mutually compatible.</p>
 
-<p>The final theorem of the module is the one of real mathematical interest: a five-step long-chain composition that takes the Meissner measurement of $\gamma$ at its $1\sigma$ lower edge, multiplies by a positive Planck area, and feeds the product into the upstream theorem <code>area_gap_pos</code> to conclude that <em>the LQG area spectrum has a strictly positive gap at experimentally calibrated coupling</em>. This is the smallest possible quantitative statement of LQG discreteness, and it is now a derivation rather than a postulate inside PhysProof.</p>
+<h2>Physical Background: Why Area Is Quantized</h2>
 
-<h2>1. Physical Setting: The LQG Area Operator</h2>
+<p>In the canonical loop quantization of general relativity, the fundamental configuration variable is an $SU(2)$ connection $A_a^i$ (the Ashtekar–Barbero connection) and its conjugate momentum is a densitized triad $E^a_i$, which encodes the spatial metric. The area of a two-dimensional surface $S$ is classically the flux integral</p>
 
-<p>Let $\Sigma$ be a smooth 2-surface embedded in a 3-manifold $M$, and let $\Gamma \subset M$ be an embedded graph (a <em>spin network</em>) whose edges carry irreducible $\operatorname{SU}(2)$ representations labelled by half-integers $j_e \in \{0, \tfrac{1}{2}, 1, \tfrac{3}{2}, \ldots\}$. The Ashtekar–Lewandowski area operator $\hat{A}_\Sigma$ acts on the cylindrical function associated with $\Gamma$ by</p>
+$$ \operatorname{Ar}(S) = \int_S \sqrt{E^a_i E^b_j \, \delta^{ij} \, n_a n_b }\, d^2x, $$
 
-$$\hat{A}_\Sigma \, |\Gamma, \{j_e\}\rangle \;=\; 8\pi \gamma \ell_P^2 \sum_{e \cap \Sigma} \sqrt{j_e(j_e + 1)} \; |\Gamma, \{j_e\}\rangle,$$
+<p>where $n_a$ is the surface normal. Promoting $E$ to an operator and acting on a spin-network state — a graph whose edges are labeled by irreducible representations of $SU(2)$ — Rovelli and Smolin (1995), and with full mathematical rigor Ashtekar and Lewandowski (1997), found that the area operator $\hat{\operatorname{Ar}}(S)$ has a purely discrete spectrum. For a surface punctured transversally by edges carrying spins $j_1, j_2, \dots$, the eigenvalue is</p>
 
-<p>where the sum runs over edges of $\Gamma$ transversally piercing $\Sigma$. PhysProof uses the <em>twice-spin encoding</em>, in which a SpinLabel $j \in \mathbb{N}$ represents physical spin $j/2$; the Casimir eigenvalue then reads $j(j+2)/4$ rather than $j(j+1)$. The two formulations are arithmetically identical: substituting $j \mapsto 2k$ gives $2k(2k+2)/4 = k(k+1)$.</p>
+$$ \operatorname{Ar}(S) = 8\pi\gamma\,\ell_P^2 \sum_i \sqrt{j_i(j_i+1)}, $$
+
+<p>where $\ell_P^2 = \hbar G/c^3$ is the Planck area, $\gamma$ is the Barbero–Immirzi parameter, and each $j_i \in \{\tfrac12, 1, \tfrac32, \dots\}$ is the $SU(2)$ spin label of the piercing edge. The Casimir invariant $j(j+1)$ is the eigenvalue of $\vec{J}^2$ in the spin-$j$ representation. The crucial qualitative feature is that the spectrum is bounded below by a single, smallest nonzero value — the <strong>area gap</strong> — produced by one edge carrying the fundamental spin $j=\tfrac12$:</p>
+
+$$ A_{\text{gap}} = 8\pi\gamma\,\ell_P^2\,\sqrt{\tfrac12\!\left(\tfrac12+1\right)} = 8\pi\gamma\,\ell_P^2\,\sqrt{\tfrac34}. $$
+
+<h2>The Twice-Spin Encoding</h2>
+
+<p>Formalizing half-integers in a proof assistant is technically irritating: spins live in $\tfrac12\mathbb{Z}$, and carrying $1/2$ factors through every arithmetic step invites avoidable coercion lemmas. PhysProof sidesteps this with the standard <em>twice-spin</em> convention, in which a spin label $j$ is an element of $\mathbb{N}$ representing the physical spin $j/2$. Thus $j=0$ is the trivial representation, $j=1$ is the fundamental spin-$\tfrac12$, $j=2$ is spin-$1$, and so on. Under this relabeling the dimension of the representation is</p>
+
+$$ \dim(j) = j + 1, $$
+
+<p>and the Casimir eigenvalue, written in physical spin $s = j/2$ as $s(s+1)$, becomes</p>
+
+$$ s(s+1) = \frac{j}{2}\!\left(\frac{j}{2}+1\right) = \frac{j(j+2)}{4}. $$
+
+<p>This is the origin of the $j(j+2)/4$ formula in the module description. It is not a different physical quantity from the textbook $j(j+1)$; it is the same Casimir written in the integer convention. For the fundamental edge $j=1$ (physical spin $\tfrac12$), one obtains</p>
+
+$$ \frac{1\cdot(1+2)}{4} = \frac{3}{4}, $$
+
+<p>matching $\tfrac12\cdot\tfrac32 = \tfrac34$ exactly. The area-eigenvalue formula in the twice-spin encoding reads</p>
+
+$$ \operatorname{Ar}(S) = 8\pi\gamma\,\ell_P^2 \sum_i \sqrt{\frac{j_i(j_i+2)}{4}}, $$
+
+<p>and the area gap is $A_{\text{gap}} = 8\pi\gamma\,\ell_P^2\sqrt{3/4}$ as before.</p>
+
+<h2>Survey of the Formalization</h2>
+
+<p>The module publishes three <code>Measurement</code> structures, each pairing a rational central value and uncertainty with a unit and provenance, and binds each to a <code>TestablePrediction</code> carrying a Popper-style falsifiability bound. The three quantities are the minimum nonzero spin label, its Casimir factor, and the Barbero–Immirzi parameter.</p>
 
 <div class="thm-env thm-definition">
-<strong>(SpinLabel and twice-spin Casimir.)</strong> A <em>SpinLabel</em> is a natural number $j \in \mathbb{N}$ encoding the $\operatorname{SU}(2)$ irreducible representation of physical spin $j/2$. Its <em>representation dimension</em> is $\operatorname{spinDim}(j) = j + 1$, and its <em>Casimir eigenvalue</em> under the area-operator square root is
-$$C(j) \;=\; \frac{j(j+2)}{4}.$$
-The trivial representation is $j = 0$ (dimension $1$, Casimir $0$). The fundamental spin-$\tfrac{1}{2}$ representation is $j = 1$ (dimension $2$, Casimir $3/4$).
-</div>
-
-<p>The <em>area gap</em> is the smallest nonzero eigenvalue of $\hat A_\Sigma$, attained on a state with a single spin-$\tfrac{1}{2}$ edge piercing $\Sigma$:</p>
-
-$$A_{\text{gap}} \;=\; 8\pi\, \gamma\, \ell_P^2 \, \sqrt{3/4}.$$
-
-<p>Three numbers control this formula: the integer $j = 1$ (smallest nonzero spin label), the rational $3/4$ (its Casimir), and the dimensionless real $\gamma$. The first two are exact and combinatorial; the third must be fixed externally, and the standard fix is Meissner's black-hole entropy calculation.</p>
-
-<h2>2. The Three Measurements</h2>
-
-<p>The file declares three <code>Measurement</code> structures, each carrying a central rational value, an uncertainty, a citation, and a dimension. They are pure data, but each is shadowed by a <em>matching theorem</em> that connects it to a definition in <code>SpinNetwork.lean</code>.</p>
-
-<div class="thm-env thm-definition">
-<strong>(Minimum-spin measurement.)</strong> Define
-$$\texttt{lqg\_min\_nonzero\_spin\_label.value} \;=\; 1, \qquad \texttt{uncertainty} \;=\; 0.$$
-This is the twice-spin encoding of physical spin-$\tfrac{1}{2}$: the smallest representation of $\operatorname{SU}(2)$ that contributes nontrivially to the area sum. The reference bound is the degenerate interval $[1,1]$ — an exact-integer measurement with no error.
+The <strong>minimum nonzero spin label</strong> is the measurement <code>lqg_min_nonzero_spin_label</code> with central value $1$ and zero uncertainty (dimensionless). In the twice-spin encoding this is the fundamental spin-$\tfrac12$ edge: the smallest representation that contributes a nonzero area quantum. Its theoretical bound is the degenerate interval $[1,1]$ — an exact-value assertion, not a tolerance.
 </div>
 
 <div class="thm-env thm-definition">
-<strong>(Spin-$\tfrac{1}{2}$ Casimir measurement.)</strong> Define
-$$\texttt{lqg\_spin\_half\_casimir.value} \;=\; \frac{3}{4}, \qquad \texttt{uncertainty} \;=\; 0.$$
-This is $C(1) = 1\cdot 3/4 = 3/4$, the number appearing under the square root in $A_{\text{gap}}$. The reference bound $[1/2, 1]$ is generous; the value is exact rationally.
+The <strong>spin-$\tfrac12$ Casimir factor</strong> is the measurement <code>lqg_spin_half_casimir</code> with central value $3/4$ and zero uncertainty. This is the rational number appearing under the square root in the single-edge area eigenvalue, $j(j+2)/4$ at $j=1$. Its bound is $[1/2, 1]$.
 </div>
 
 <div class="thm-env thm-definition">
-<strong>(Barbero–Immirzi measurement.)</strong> Define
-$$\texttt{lqg\_barbero\_immirzi\_parameter.value} \;=\; \frac{2375}{10000} \;=\; 0.2375, \qquad \texttt{uncertainty} \;=\; \frac{1}{1000}.$$
-The true value is the transcendental $\gamma = \ln 2 / (\pi\sqrt 3)$, irrational, with decimal expansion $0.2375\ldots$ The reported uncertainty $\pm 0.001$ encodes the 4-digit truncation, not any experimental noise: $\gamma$ is fixed by an internal consistency requirement (black-hole entropy = $A/4$), not by an external measurement.
+The <strong>Barbero–Immirzi parameter</strong> is the measurement <code>lqg_barbero_immirzi_parameter</code> with central value $0.2375 = 2375/10000$ and uncertainty $0.001$, reflecting the four-digit decimal truncation of the irrational expression $\gamma = \ln 2 / (\pi\sqrt 3)$. Its bound is $[0.2, 0.3]$.
 </div>
 
-<h2>3. Reflection Theorems: Measurement ↔ Formal Definition</h2>
+<p>The first two values are <em>internal</em> — derivable from the formal definitions <code>spinDim</code> and <code>casimirEigenvalue</code> in <code>Foundations/Pregeometry/SpinNetwork.lean</code> — while $\gamma$ is an <em>external</em> literature anchor. The distinction matters for what kind of guarantee the file provides: the Casimir and dimension are certified by reflection against the source definitions, so any future edit to those definitions that changed the numbers would break the build; $\gamma$ is a transcribed empirical constant whose uncertainty honestly records the precision of the transcription.</p>
 
-<p>The point of housing these numbers in <code>Measurement</code> structures rather than as bare constants is that each is bound to the upstream formal definition by a <em>kernel-checked equality</em>. If anyone refactors <code>spinDim</code> or <code>casimirEigenvalue</code> in <code>SpinNetwork.lean</code> in a way that breaks these equalities, the build fails. This is the file's reason for existing.</p>
+<h3>Reflection theorems</h3>
+
+<p>Two theorems tie the measurements to the formal LQG objects rather than to hand-entered constants.</p>
 
 <div class="thm-env thm-theorem">
-<strong>(SpinLabel-dimension match.)</strong> The minimum nonzero SpinLabel has 2-dimensional representation:
-$$\operatorname{spinDim}(1) \;=\; 2.$$
+(<code>lqg_min_nonzero_spin_label_dim_matches</code>) The fundamental spin label has a two-dimensional representation: $\dim(1) = 2$.
 </div>
 
 <div class="thm-proof">
-By <code>simp [spinDim]</code>: the definition unfolds to $1 + 1 = 2$. The proof closes definitionally; no arithmetic side goal remains.
+By definition of <code>spinDim</code> in the twice-spin encoding, $\dim(j) = j+1$, so $\dim(1) = 2$. In Lean this closes by <code>simp [spinDim]</code>. The number $2$ is the physical statement that a spin-$\tfrac12$ edge carries a qubit of geometric information — the Hilbert space of a single fundamental puncture is $\mathbb{C}^2$.
 </div>
 
 <div class="thm-env thm-theorem">
-<strong>(Spin-$\tfrac{1}{2}$ Casimir match.)</strong> The formal Casimir agrees with the measurement value:
-$$C(1) \;=\; \texttt{lqg\_spin\_half\_casimir.value}.$$
+(<code>lqg_spin_half_casimir_matches</code>) The formal Casimir eigenvalue at the fundamental label agrees with the published measurement: $\operatorname{casimirEigenvalue}(1) = \tfrac34 = $ <code>lqg_spin_half_casimir.value</code>.
 </div>
 
 <div class="thm-proof">
-Unfolding <code>casimirEigenvalue</code> reduces the goal to $1 \cdot (1+2) / 4 = 3/4$, which is closed by <code>norm_num</code>. The structural step <code>simp [casimirEigenvalue, lqg_spin_half_casimir]</code> performs the unfolding; <code>norm_num</code> discharges the residual rational identity.
+The formal definition computes $\operatorname{casimirEigenvalue}(j) = j(j+2)/4$. Substituting $j=1$ gives $3/4$, which is definitionally the measurement's stored value $3/4$. The Lean proof unfolds both sides with <code>simp [casimirEigenvalue, lqg_spin_half_casimir]</code> and discharges the residual rational identity by <code>norm_num</code>. Because the left side reduces through the actual source definition rather than a re-entered literal, the theorem is a genuine cross-check: it would fail to typecheck if the Casimir convention in <code>SpinNetwork.lean</code> were ever altered.
 </div>
 
-<p>The remaining value theorems are bookkeeping — they assert that the rational values stored in the <code>Measurement</code> records do indeed coerce to the expected real numbers (e.g. <code>lqg_barbero_immirzi_parameter_value</code> states $(2375/10000 : \mathbb{R}) = 2375/10000$). Each is a one-line <code>simp</code> closure. The positivity claim $\gamma > 0$ likewise closes by <code>simp</code> and a trivial numerical inequality.</p>
+<h3>Value and positivity theorems</h3>
 
-<h2>4. Testable Predictions and Consistency</h2>
+<p>A second tier of lemmas (<code>lqg_min_nonzero_spin_label_value</code>, <code>lqg_spin_half_casimir_value</code>, <code>lqg_barbero_immirzi_parameter_value</code>, <code>lqg_barbero_immirzi_parameter_positive</code>) records the real-number coercions of the three central values and certifies that $\gamma > 0$. These are deliberately elementary — each closes by <code>simp</code> on the relevant structure projection — but they serve as the typed interface other modules import, insulating downstream code from the internal rational representation $2375/10000$.</p>
 
-<p>The PhysProof harness wraps every measurement in a <code>TestablePrediction</code> instance, which pairs the measurement with an interval $[a, b] \subset \mathbb{R}$ representing the theoretical bound. <em>Consistency</em> means that the measurement's $1\sigma$ interval lies inside the theoretical bound. For the three LQG measurements:</p>
+<h3>Falsifiability instances</h3>
 
-<div class="thm-env thm-lemma">
-<strong>(Consistency, three cases.)</strong> Each of the following holds:
+<p>Each measurement is wrapped in a <code>TestablePrediction</code> instance whose <code>theoreticalBound</code> is a closed interval, and a consistency theorem certifies that the measurement's $1\sigma$ window lies inside that interval.</p>
+
+<div class="thm-env thm-theorem">
+(<code>lqgMinSpinTest_consistent</code>, <code>lqgSpinHalfCasimirTest_consistent</code>, <code>lqgBarberoImmirziTest_consistent</code>) Each of the three measurements is consistent with its theoretical bound in the sense of <code>Measurement.consistentWith</code>: the interval $[\text{value}-\text{unc},\,\text{value}+\text{unc}]$ is contained in the stated bound.
+</div>
+
+<div class="thm-proof">
+The criterion <code>Measurement.consistentWith_Icc_iff</code> reduces containment of one closed interval in another to the pair of endpoint inequalities $b_{\text{lo}} \le v - u$ and $v + u \le b_{\text{hi}}$. For the minimum spin, $v=1,\,u=0$ and the bound is $[1,1]$, so both inequalities are equalities. For the Casimir, $v=3/4,\,u=0$ and the bound $[1/2,1]$ gives $1/2 \le 3/4 \le 1$. For $\gamma$, $v=0.2375,\,u=0.001$ and the bound $[0.2,0.3]$ gives $0.2 \le 0.2365$ and $0.2385 \le 0.3$. Each pair of rational inequalities is closed by <code>simp</code> followed by <code>norm_num</code>. These are the formal analogue of the empirical statement "the measured value, with its error bar, does not falsify the theory."
+</div>
+
+<h2>Calibration by Black-Hole Entropy</h2>
+
+<p>The Barbero–Immirzi parameter $\gamma$ is the one genuinely free dimensionless constant of the loop quantization. Classically it labels a one-parameter family of canonically equivalent connection variables and has no effect on the dynamics; quantum-mechanically it sets the absolute scale of the area spectrum and so cannot be ignored. Its value is fixed by a remarkable consistency demand. Counting the microstates associated with the spin-network punctures of a black-hole horizon of area $A$, and requiring that the resulting statistical entropy reproduce the Bekenstein–Hawking law</p>
+
+$$ S = \frac{A}{4\ell_P^2}, $$
+
+<p>forces a specific numerical value of $\gamma$. Meissner (2004), refining the state-counting and solving the associated number-theoretic constraint, and Domagala–Lewandowski (2004) by an independent puncture-counting argument, both arrive at</p>
+
+$$ \gamma = \frac{\ln 2}{\pi\sqrt 3} \approx 0.2375, $$
+
+<p>agreeing to four digits. (The historical $\ln 2$ in the numerator reflects the dominance of spin-$\tfrac12$ punctures in the leading entropy; later analyses replace $\ln 2$ with the solution of a transcendental equation, but the numerical value is essentially unchanged.) This is the number that the module stores as the central value of <code>lqg_barbero_immirzi_parameter</code>, with the $\pm0.001$ uncertainty encoding the four-digit truncation of an irrational constant.</p>
+
+<h2>The Long-Chain Theorem: From Entropy to Discreteness</h2>
+
+<p>The module's capstone is a five-step deductive chain that threads the calibrated $\gamma$ through to the core positivity theorem of the area spectrum. The structural cross-reference</p>
+
+<div class="thm-env thm-theorem">
+(<code>lqg_area_gap_corresponds_to_min_spin</code>) For any value of $\gamma\ell_P^2$, the area gap equals the area eigenvalue of a single fundamental edge: $\operatorname{area\_gap}(\gamma\ell_P^2) = \operatorname{areaEigenvalue}(\gamma\ell_P^2,\,[1])$.
+</div>
+
+<div class="thm-proof">
+This is the session-254 theorem <code>area_gap_eq</code> applied directly. It records that the infimum of the nonzero area spectrum is realized by the one-edge spin-network state with $j=1$, i.e. the area gap is not merely a lower bound but is attained.
+</div>
+
+<p>states the geometry independently of any measurement. The new long-chain theorem composes it with the entropy-calibrated coupling to produce a measurement-grounded statement of discreteness.</p>
+
+<div class="thm-env thm-theorem">
+(<code>meissner_calibrated_area_gap_positive</code>) For any strictly positive Planck area $\ell_P^2 > 0$, the area gap evaluated at the Meissner $1\sigma$-lower Barbero–Immirzi value times $\ell_P^2$ is strictly positive:
+$$ 0 < \operatorname{area\_gap}\big((\gamma - \Delta\gamma)\,\ell_P^2\big), $$
+where $\gamma = 0.2375$ and $\Delta\gamma = 0.001$, so $\gamma - \Delta\gamma = 0.2365$.
+</div>
+
+<div class="thm-proof">
+The argument proceeds in named steps, mirroring the Lean tactic block.
 <ol>
-<li>$\texttt{lqg\_min\_nonzero\_spin\_label}$ is consistent with $[1, 1]$.</li>
-<li>$\texttt{lqg\_spin\_half\_casimir}$ is consistent with $[1/2, 1]$.</li>
-<li>$\texttt{lqg\_barbero\_immirzi\_parameter}$ is consistent with $[2/10, 3/10]$.</li>
+<li><strong>Lower edge positivity.</strong> The Meissner $1\sigma$ lower bound is $\gamma_{\text{lo}} = 0.2375 - 0.001 = 0.2365$. Unfolding the measurement's stored rationals and applying <code>norm_num</code> establishes $0 < \gamma_{\text{lo}}$.</li>
+<li><strong>Planck-area hypothesis.</strong> The theorem takes $\ell_P^2 > 0$ as an explicit hypothesis <code>h_ellP</code>; this is the physical fact that the squared Planck length is a strictly positive constant of nature.</li>
+<li><strong>Product positivity.</strong> By <code>mul_pos</code>, the product $\gamma_{\text{lo}}\cdot\ell_P^2$ of two positive reals is positive.</li>
+<li><strong>Core positivity theorem.</strong> Invoking <code>area_gap_pos</code> from <code>SpinNetwork.lean</code> — which asserts that $8\pi(\gamma\ell_P^2)\sqrt{3/4} > 0$ whenever $\gamma\ell_P^2 > 0$ — yields the conclusion.</li>
+<li><strong>Conclusion.</strong> At the experimentally calibrated lower edge of $\gamma$, combined with any positive Planck scale, the LQG area spectrum has a strictly positive gap.</li>
 </ol>
+The significance of routing the proof through the measurement rather than through an abstract "let $\gamma > 0$" is methodological: it converts a structural property of the formalism into a quantitative, falsifiable prediction anchored to the published entropy calibration. Discreteness is shown to hold not merely at some hypothetical positive coupling, but at the specific $\gamma$-floor that black-hole thermodynamics permits. <span style="font-style:normal">∎</span>
 </div>
 
-<div class="thm-proof">
-Each consistency claim unfolds via <code>Measurement.consistentWith_Icc_iff</code> to a pair of real inequalities $\texttt{value} - \texttt{uncertainty} \ge a$ and $\texttt{value} + \texttt{uncertainty} \le b$. For (1): the degenerate case $1 - 0 \ge 1$ and $1 + 0 \le 1$ are both equalities, closed by <code>simp</code>. For (2): $3/4 - 0 \ge 1/2$ and $3/4 + 0 \le 1$, closed by <code>simp; norm_num</code>. For (3): $0.2375 - 0.001 = 0.2365 \ge 0.2$ and $0.2375 + 0.001 = 0.2385 \le 0.3$, both rational, closed by <code>simp; norm_num</code>.
-</div>
+<h2>Scope and Honest Caveats</h2>
 
-<h2>5. The Long Chain: Meissner-Calibrated Area Gap Positivity</h2>
+<p>It bears repeating what this module does and does not establish. It certifies, at the level of Lean's kernel, that (i) the minimum nonzero spin in the twice-spin encoding is $j=1$ with a two-dimensional representation; (ii) the corresponding Casimir factor under the area square root is exactly $3/4$, in agreement with the formal <code>casimirEigenvalue</code> definition; (iii) the entropy-fixed Barbero–Immirzi value $0.2375$ lies safely within physically reasonable bounds; and (iv) at that calibrated value the area spectrum is provably gapped above zero. All sixteen declarations are fully proved with no <code>sorry</code> obligations.</p>
 
-<p>The structural cross-reference <code>lqg_area_gap_corresponds_to_min_spin</code> states the equality $A_{\text{gap}}(\gamma \ell_P^2) = \operatorname{areaEigenvalue}(\gamma\ell_P^2, [1])$ — the area gap is exactly the eigenvalue produced by a single spin-$\tfrac{1}{2}$ edge — and is dispatched directly by the upstream <code>area_gap_eq</code> lemma. This is purely structural and invokes no measurement.</p>
-
-<p>The substantive theorem of this module composes the Meissner measurement with the upstream positivity theorem <code>area_gap_pos</code> to produce a measurement-grounded LQG prediction.</p>
-
-<div class="thm-env thm-theorem">
-<strong>(Meissner-calibrated area gap positivity.)</strong> Let $\ell_P^2 > 0$ be any positive Planck-area scale. Let
-$$\gamma_{\text{lo}} \;=\; \texttt{lqg\_barbero\_immirzi\_parameter.value} - \texttt{lqg\_barbero\_immirzi\_parameter.uncertainty} \;=\; 0.2365$$
-be the $1\sigma$ lower edge of the Meissner measurement. Then
-$$A_{\text{gap}}\bigl(\gamma_{\text{lo}} \cdot \ell_P^2\bigr) \;>\; 0.$$
-</div>
-
-<div class="thm-proof">
-The proof is a five-step composition; we name each step.
-
-<p><strong>Step 1 (Meissner lower edge positivity).</strong> The measurement record gives $\gamma_{\text{lo}} = 2375/10000 - 1/1000 = 2365/10000$. As a rational, $2365/10000 > 0$; the goal $0 < \gamma_{\text{lo}}$ closes by <code>simp [lqg_barbero_immirzi_parameter]; norm_num</code>.</p>
-
-<p><strong>Step 2 (Planck-area positivity).</strong> The hypothesis $h_{\ell_P} : 0 < \ell_P^2$ is supplied by the caller. This encodes the physical assumption that the squared Planck length is a strictly positive constant of nature; PhysProof does not derive this from anything more primitive.</p>
-
-<p><strong>Step 3 (product positivity).</strong> By <code>mul_pos</code> applied to Steps 1 and 2, the product satisfies $0 < \gamma_{\text{lo}} \cdot \ell_P^2$.</p>
-
-<p><strong>Step 4 (invoke <code>area_gap_pos</code>).</strong> The upstream theorem
-$$\texttt{area\_gap\_pos} : \; 0 < \gamma \ell_P^2 \;\Longrightarrow\; 0 < A_{\text{gap}}(\gamma \ell_P^2)$$
-is applied with the positivity witness from Step 3. This is the load-bearing step: <code>area_gap_pos</code> internally unfolds $A_{\text{gap}}$ to $8\pi \cdot (\gamma \ell_P^2) \cdot \sqrt{3/4}$ and uses positivity of $8\pi$ and $\sqrt{3/4}$.</p>
-
-<p><strong>Step 5 (conclusion).</strong> The result $0 < A_{\text{gap}}(\gamma_{\text{lo}} \ell_P^2)$ is the goal, so the chain closes. $\square$</p>
-</div>
-
-<p>The significance of this theorem is not arithmetic — it is small — but logical. Within PhysProof, LQG discreteness is now derivable from (i) the upstream area-spectrum theorem, (ii) the Meissner literature value for $\gamma$ at its $1\sigma$ floor, and (iii) the bare positivity of the Planck area. No physical postulates are inserted at the chain endpoints; the calibration of $\gamma$ enters through a kernel-checked rational, not a free parameter. Should a future measurement of $\gamma$ shift its central value downward by more than $0.2365$, this very theorem would still hold (since only positivity at the lower edge is used), but a tighter version with an explicit numerical lower bound on $A_{\text{gap}}$ would become available.</p>
-
-<h2>6. Mathematical Context and Caveats</h2>
-
-<p>Several subtle points deserve highlighting for the reader unfamiliar with how LQG sits inside formal mathematics.</p>
-
-<p><em>The Casimir conventions.</em> The Ashtekar–Lewandowski formula is universally written in the literature as $\sqrt{j(j+1)}$ with $j$ a half-integer. The twice-spin encoding $j \in \mathbb{N}$ is a Lean convenience that avoids carrying around a type of half-integers; the arithmetic is identical after the substitution $j_{\text{phys}} = j_{\text{Lean}}/2$. The match theorem <code>lqg_spin_half_casimir_matches</code> certifies that the two conventions agree at $j_{\text{phys}} = \tfrac{1}{2}$.</p>
-
-<p><em>The Barbero–Immirzi parameter and its uncertainty.</em> The reported value $0.2375$ is a 4-digit truncation of the irrational $\ln 2 / (\pi\sqrt 3) = 0.23753295\ldots$ It is <em>not</em> an experimental measurement; no laboratory has measured $\gamma$. It is derived from a theoretical consistency: matching the leading-order LQG state-counting for a Schwarzschild horizon to the Bekenstein–Hawking entropy $S = A/4$. Different counting prescriptions (Meissner versus Domagała–Lewandowski) agree to 4 digits, which is the source of the $\pm 0.001$ uncertainty bar. PhysProof treats this as a literature anchor, not an empirical input.</p>
-
-<p><em>Why this file has no <code>sorry</code>.</em> All three measurements are rational; all three reflection theorems close by <code>simp</code> and <code>norm_num</code>; the long-chain theorem composes published upstream lemmas. The mathematical content is therefore complete and decidable. The genuine open problems — existence of the LQG kinematical Hilbert space in full generality, control of the Hamiltonian constraint, agreement with low-energy general relativity — live in other modules, where they are appropriately marked.</p>
-
-<p><em>Relationship to the Yang–Mills program.</em> Loop quantum gravity is not the Yang–Mills mass gap problem, but it shares one technical heart: the rigorous construction of a measure on a space of connections modulo gauge, and the spectral analysis of geometric operators on the resulting Hilbert space. The discrete area spectrum is the LQG analogue of the conjectured discrete mass spectrum of $\operatorname{SU}(N)$ pure Yang–Mills above the gap. PhysProof's long-range strategy uses the LQG modules as a proving ground for the spectral and gauge-theoretic machinery that the Yang–Mills capstone will require.</p>
+<p>What it does <em>not</em> address is the deep dynamical question of whether loop quantum gravity recovers classical general relativity in the continuum limit, nor whether the puncture state-counting that fixes $\gamma$ is the unique correct one — both remain active research problems. The module is, by design, a self-measurement: a reflexive diagnostic that the library's own LQG arithmetic is internally consistent and externally calibrated, not a derivation of quantum gravity from first principles. Within that carefully bounded scope, it is complete.</p>
 
 <h2>References</h2>
 
 <ol>
-<li>Rovelli, C. &amp; Smolin, L. "Spin Networks and Quantum Gravity." <em>Phys. Rev. D</em> <strong>52</strong>, 5743 (1995). arXiv:gr-qc/9505006. DOI: 10.1103/PhysRevD.52.5743.</li>
-<li>Ashtekar, A. &amp; Lewandowski, J. "Quantum theory of geometry II: Volume operators." <em>Adv. Theor. Math. Phys.</em> <strong>1</strong>, 388 (1997). arXiv:gr-qc/9711031. DOI: 10.4310/ATMP.1997.v1.n2.a8.</li>
-<li>Meissner, K. A. "Black-hole entropy in loop quantum gravity." <em>Class. Quantum Grav.</em> <strong>21</strong>, 5245 (2004). arXiv:gr-qc/0407052. DOI: 10.1088/0264-9381/21/22/015.</li>
-<li>Domagała, M. &amp; Lewandowski, J. "Black-hole entropy from quantum geometry." <em>Class. Quantum Grav.</em> <strong>21</strong>, 5233 (2004). arXiv:gr-qc/0407051. DOI: 10.1088/0264-9381/21/22/014.</li>
+<li>Rovelli, C. &amp; Smolin, L. (1995). "Spin Networks and Quantum Gravity." <em>Phys. Rev. D</em> <strong>52</strong>, 5743. arXiv:gr-qc/9505006. doi:10.1103/PhysRevD.52.5743.</li>
+<li>Ashtekar, A. &amp; Lewandowski, J. (1997). "Quantum theory of geometry II: Volume operators." <em>Adv. Theor. Math. Phys.</em> <strong>1</strong>, 388. arXiv:gr-qc/9711031. doi:10.4310/ATMP.1997.v1.n2.a8.</li>
+<li>Meissner, K. A. (2004). "Black-hole entropy in loop quantum gravity." <em>Class. Quantum Grav.</em> <strong>21</strong>, 5245. arXiv:gr-qc/0407052. doi:10.1088/0264-9381/21/22/015.</li>
+<li>Domagala, M. &amp; Lewandowski, J. (2004). "Black-hole entropy from quantum geometry." <em>Class. Quantum Grav.</em> <strong>21</strong>, 5233. arXiv:gr-qc/0407051. doi:10.1088/0264-9381/21/22/014.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

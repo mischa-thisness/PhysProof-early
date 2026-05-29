@@ -81,365 +81,159 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>The Free Massive Scalar Field: Construction and Wightman Axiom Verification</h2>
+<h2>The Free Massive Scalar Field: Segal Quantization, the Mass Shell, and the Mass Gap in PhysProof</h2>
 
-<p>
-The free massive scalar field of mass $m > 0$ occupies a singular position in the landscape of quantum field theory: it is simultaneously the simplest nontrivial example and the proving ground on which the entire axiomatic framework is tested. The field describes a single species of spinless, non-interacting relativistic particle satisfying the Klein–Gordon equation $(\Box + m^2)\phi = 0$, where $\Box = \partial_t^2 - \nabla^2$ is the d'Alembertian. Every textbook on axiomatic QFT constructs this field and verifies that it satisfies the Wightman axioms — yet no proof assistant has ever carried out this verification in full. PhysProof targets the free scalar field as its first complete construction, and the present module assembles the core infrastructure: the mass shell with its Lorentz-invariant measure, the one-particle Hilbert space, the mass shell restriction map from Schwartz space, the Segal field operators, and the beginnings of the Wightman axiom verification.
-</p>
+<p>The free massive scalar field is the hydrogen atom of relativistic quantum field theory: the simplest system in which the constraints of special relativity, quantum mechanics, and locality can all be satisfied simultaneously and exactly. It describes a single species of spinless, non-interacting particle of mass $m > 0$, with field amplitudes obeying the Klein–Gordon equation $(\square + m^2)\,\phi = 0$. Every textbook of quantum field theory opens with it, not because it captures the physics of any real interacting world, but because it is the unique fully solvable model against which all approximations and all deeper constructions must be calibrated. In PhysProof — a Lean 4 library that aims to formalize physics from first principles toward the Yang–Mills existence and mass-gap problem — the free scalar field is the first complete construction target. Verifying that it satisfies the Wightman axioms in a proof assistant would be the first such complete verification ever carried out, and its mass gap, exactly equal to the particle mass $m$, is the model that the conjectured Yang–Mills gap must eventually be compared against.</p>
 
-<p>
-The physical picture is clean. A free scalar particle of mass $m$ has four-momentum $p = (p_0, \mathbf{p})$ constrained to the <em>mass shell</em> $\Omega_m = \{p \in \mathbb{R}^4 : p_0 = \omega_{\mathbf{p}},\; p_0 > 0\}$, where $\omega_{\mathbf{p}} = \sqrt{|\mathbf{p}|^2 + m^2}$ is the on-shell energy. The natural Lorentz-invariant measure on $\Omega_m$ is $d\Omega_m = d^3\mathbf{p}\,/\,(2\omega_{\mathbf{p}})$, and the one-particle Hilbert space is $\mathfrak{h} = L^2(\Omega_m, d\Omega_m)$. The multi-particle state space is the bosonic Fock space $\mathcal{F}_+(\mathfrak{h})$, and the field operator is the Segal quantization $\phi(f) = a(\tilde{f}) + a^\dagger(\overline{\tilde{f}})$, where $\tilde{f}$ denotes the Fourier transform of the test function $f \in \mathcal{S}(\mathbb{R}^4)$ restricted to the mass shell. The Hamiltonian $H = \int \omega_{\mathbf{p}}\, a^\dagger(\mathbf{p})\,a(\mathbf{p})\, \frac{d^3\mathbf{p}}{(2\pi)^3}$ has spectrum $\sigma(H) = \{0\} \cup [m, \infty)$, giving a mass gap of exactly $m$.
-</p>
+<p>This module, <code>PhysProof/Physics/QFT/FreeField/ScalarField.lean</code>, formalizes the analytic backbone of that construction. It builds the one-particle Hilbert space $L^2(\Omega_m, d\Omega_m)$ carrying the Lorentz-invariant mass-shell measure $d^3p / (2\omega_p)$, lifts Schwartz test functions on Minkowski space to that space by Fourier transformation and restriction to the mass shell, and assembles the smeared Segal field operator $\phi(f) = a(\tilde f) + a^\dagger(\tilde f)$ on the bosonic Fock space $\mathcal{F}_+(\mathcal{H})$. The physical payoff is the spectrum $\sigma(H) = \{0\} \cup [m, \infty)$ of the free Hamiltonian, the textbook mass gap. This threshold is not a mathematical curiosity: it is visible experimentally as the production threshold in single-particle cross sections and as the exponential clustering of correlation functions at separations much larger than the Compton wavelength $1/m$, a behavior measured in lattice simulations and reflected in the sharp masses tabulated for the pion and $\sigma$ meson. The construction here follows the classical pipeline of Reed and Simon (Vol. II, §X.7), the Wightman-axiomatic framing of Streater and Wightman, and the mass-gap characterization of Glimm and Jaffe.</p>
 
-<p>
-The formalization in PhysProof proceeds through five stages, each requiring its own infrastructure. What makes the project challenging is not any single step — each is standard — but the cumulative weight of all the measure theory, functional analysis, and harmonic analysis needed to make the construction fully rigorous. The on-shell energy infrastructure and mass shell measure are sorry-free. The one-particle space is constructed via Mathlib's $L^2$ machinery. The mass shell restriction, which sends a Schwartz test function to its Fourier transform evaluated on the mass shell, is fully formalized including $L^2$ membership and nontriviality. The Segal field operator is defined and its action on the vacuum is proved. The key theorem <code>freeScalarField_isWightman</code>, establishing that the construction is nontrivial, is proved modulo infrastructure that is itself now sorry-free. What remains open is the full Wightman theory structure (requiring Poincaré representations and Fock space covariance not yet built) and the mass gap theorem (requiring spectral analysis of the free Hamiltonian on Fock space).
-</p>
+<p>A word on honesty of status, which this paper takes seriously. The analytic core — the on-shell energy, the mass-shell measure, the temperate-growth estimates, the Fourier restriction map, and the nontriviality theorem — is fully proved in Lean with no <code>sorry</code>. The full <code>WightmanTheory</code> structure for the free field is assembled, but seven of its Poincaré-related fields (the second-quantized representation, the energy–momentum operators, the spectral and joint-spectral measures, covariance, locality, and the linearity of the Segal field) are currently supplied as <em>named</em> <code>private axiom</code> declarations standing in for Mathlib infrastructure not yet built. The mass-gap and two-point theorems are stated and proved in <em>conditional</em> form: they reduce the physics to hypotheses about that axiomatized spectral measure. We flag each of these points where it arises rather than presenting the construction as more closed than it is.</p>
 
-<h2>1. The Mass Shell and Lorentz-Invariant Measure</h2>
+<h2>The Mass Shell and Its Invariant Measure</h2>
+
+<p>The kinematics of a free relativistic particle of mass $m$ lives on the positive mass shell, the set of four-momenta $p = (p_0, \vec p)$ with $p_0 = \omega_p := \sqrt{|\vec p|^2 + m^2}$ and $p_0 > 0$. Because the energy is a function of the three-momentum, the shell is parametrized by $\vec p \in \mathbb{R}^3$; in Lean this is recorded by <code>massShell</code> being <code>Set.univ</code> over <code>EuclideanSpace ℝ (Fin 3)</code>, with the geometry carried entirely by the on-shell energy function.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (On-Shell Energy).</span>
-For $m > 0$ and $\mathbf{p} \in \mathbb{R}^3$, the <em>on-shell energy</em> is
-$$\omega_{\mathbf{p}} = \sqrt{\|\mathbf{p}\|^2 + m^2}.$$
-The <em>mass shell</em> is the positive-energy hyperboloid $\Omega_m = \{(p_0, \mathbf{p}) \in \mathbb{R}^4 : p_0 = \omega_{\mathbf{p}}\}$, parametrized by $\mathbf{p} \in \mathbb{R}^3$.
+<p><strong>(On-shell energy.)</strong> For $m > 0$ and $\vec p \in \mathbb{R}^3$, the on-shell energy is $\omega_p := \sqrt{\lVert \vec p\rVert^2 + m^2}$.</p>
 </div>
 
-<p>
-The on-shell energy infrastructure in PhysProof is completely sorry-free. The following properties are all fully proved:
-</p>
+<p>The arithmetic and analytic properties of $\omega_p$ are the foundation of everything downstream, and all are proved in Lean without any <code>sorry</code>. We collect them.</p>
 
 <div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (On-Shell Energy Properties).</span>
-Let $m > 0$ and $\mathbf{p} \in \mathbb{R}^3$. Then:
-<br>(i) $\omega_{\mathbf{p}} > 0$ for all $\mathbf{p}$;
-<br>(ii) $\omega_{\mathbf{p}}^2 = \|\mathbf{p}\|^2 + m^2$ (mass shell relation);
-<br>(iii) $\omega_{\mathbf{p}} \geq m$ for all $\mathbf{p}$, with equality iff $\mathbf{p} = 0$;
-<br>(iv) $\omega_{\mathbf{0}} = m$ (rest mass);
-<br>(v) $\mathbf{p} \mapsto \omega_{\mathbf{p}}$ is $C^\infty$;
-<br>(vi) $\omega_{\mathbf{p}}$ and all its derivatives have at most polynomial growth (temperate growth).
+<p>The on-shell energy satisfies: $\omega_p > 0$; the mass-shell relation $\omega_p^2 = \lVert\vec p\rVert^2 + m^2$; the gap bound $\omega_p \geq m$ with $\omega_0 = m$; the rest-frame characterization $\omega_p = m \iff \vec p = 0$; smoothness $\omega_\cdot \in C^\infty(\mathbb{R}^3)$; and temperate growth. Moreover for $n$ momenta $p_1, \dots, p_n$ one has the multiparticle bound $\sum_{i=1}^n \omega_{p_i} \geq n\,m$.</p>
 </div>
 
 <div class="thm-proof">
-These follow from elementary properties of $x \mapsto \sqrt{x^2 + c}$ for $c > 0$. Positivity is immediate since $\|\mathbf{p}\|^2 + m^2 > 0$. The bound $\omega_{\mathbf{p}} \geq m$ follows from $\|\mathbf{p}\|^2 \geq 0$, with equality iff $\|\mathbf{p}\| = 0$. Smoothness holds because $\|\mathbf{p}\|^2 + m^2 > 0$ keeps us away from the singular point of the square root. Temperate growth: $\omega_{\mathbf{p}} \leq m + \|\mathbf{p}\|$, so $\omega_{\mathbf{p}}$ is bounded by a polynomial of degree $1$ in $\|\mathbf{p}\|$. For derivatives, each differentiation of $(\|\mathbf{p}\|^2 + m^2)^{1/2}$ reduces the power by one, so all iterated derivatives are bounded by polynomials.
+<p>Positivity and the mass-shell relation are immediate from $\lVert\vec p\rVert^2 + m^2 > 0$ together with $(\sqrt{x})^2 = x$ for $x \geq 0$. For the gap bound, monotonicity of $\sqrt{\cdot}$ gives $m = \sqrt{m^2} \leq \sqrt{\lVert\vec p\rVert^2 + m^2} = \omega_p$, with equality forcing $\lVert\vec p\rVert^2 = 0$, hence $\vec p = 0$ by definiteness of the norm. Smoothness is the composition of $\sqrt{\cdot}$, which is $C^\infty$ away from the origin, with the strictly positive $C^\infty$ map $\vec p \mapsto \lVert\vec p\rVert^2 + m^2$. Temperate growth is obtained by the factorization $\omega_p = m\,\bigl(1 + \lVert m^{-1}\vec p\rVert^2\bigr)^{1/2}$: the function $x \mapsto (1 + \lVert x\rVert^2)^{1/2}$ has temperate growth (a Mathlib result), this property is stable under precomposition with the continuous linear map $\vec p \mapsto m^{-1}\vec p$ and under multiplication by the constant $m$. The multiparticle bound is term-by-term summation of $\omega_{p_i} \geq m$. $\;$</p>
 </div>
 
+<p>The physical content of these elementary facts is precisely the mass gap in embryo: every single-particle energy is at least $m$, the bound is saturated only at rest, and an $n$-particle state carries energy at least $n m$. The spectrum can therefore have nothing in the open interval $(0, m)$ — this is the entire mechanism, lifted later to the Hamiltonian through second quantization.</p>
+
+<p>The shell carries a distinguished measure, the unique (up to scale) Lorentz-invariant measure supported on it.</p>
+
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Mass Shell Measure).</span>
-The <em>Lorentz-invariant measure</em> on the mass shell is the measure on $\mathbb{R}^3$ defined by
-$$d\Omega_m(\mathbf{p}) = \frac{d^3\mathbf{p}}{2\,\omega_{\mathbf{p}}\,(2\pi)^3},$$
-i.e., the measure absolutely continuous with respect to Lebesgue measure with density $\rho(\mathbf{p}) = 1/(2\omega_{\mathbf{p}}(2\pi)^3)$.
+<p><strong>(Mass-shell measure.)</strong> $d\Omega_m$ is the measure on $\mathbb{R}^3$ absolutely continuous with respect to Lebesgue measure with density $\tfrac{1}{2\omega_p}$:
+$$ d\Omega_m = \frac{d^3p}{2\,\omega_p}, \qquad \omega_p = \sqrt{\lVert\vec p\rVert^2 + m^2}. $$</p>
 </div>
+
+<p>Lorentz invariance of $d^3p/(2\omega_p)$ is the standard fact that this is the pushforward of the invariant $\delta(p^2 - m^2)\,\theta(p_0)\,d^4p$; in this file the measure is taken as the working object and its analytic properties are established directly. Three are essential and all are proved:</p>
 
 <div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (Mass Shell Measure Properties).</span>
-The measure $d\Omega_m$ satisfies:
-<br>(i) $\rho(\mathbf{p}) = 1/(2\omega_{\mathbf{p}}(2\pi)^3) > 0$ for all $\mathbf{p}$;
-<br>(ii) $\rho(\mathbf{p}) \leq 1/(2m(2\pi)^3)$;
-<br>(iii) $d\Omega_m \leq \frac{1}{2m(2\pi)^3} \cdot d^3\mathbf{p}$;
-<br>(iv) $d\Omega_m$ is $\sigma$-finite;
-<br>(v) $d\Omega_m$ has temperate growth;
-<br>(vi) $d\Omega_m$ charges every nonempty open set (it is an open-positive measure).
+<p>The density obeys $0 < \tfrac{1}{2\omega_p} \leq \tfrac{1}{2m}$. Consequently $d\Omega_m \leq \tfrac{1}{2m}\,d^3p$, the measure $d\Omega_m$ is $\sigma$-finite, has temperate growth, and is an open-positive measure (it charges every nonempty open set).</p>
 </div>
 
 <div class="thm-proof">
-(i) follows from $\omega_{\mathbf{p}} > 0$. (ii) follows from $\omega_{\mathbf{p}} \geq m$. (iii) is immediate from (ii) since $d\Omega_m$ is absolutely continuous with bounded density. (iv) follows from (iii): $d\Omega_m$ is dominated by a constant times Lebesgue measure, which is $\sigma$-finite. (v) Temperate growth of $d\Omega_m$ follows from the density bound and polynomial growth of the density's derivatives. (vi) The density $\rho$ is strictly positive and continuous, so $d\Omega_m(U) = \int_U \rho\, d^3\mathbf{p} > 0$ for any nonempty open $U$. This open-positivity property is essential for the nontriviality proof.
+<p>The density bound is $\omega_p \geq m$ run through $x \mapsto 1/(2x)$. Domination by Lebesgue measure then follows by monotonicity of <code>withDensity</code>, and $\sigma$-finiteness from $\sigma$-finiteness of Lebesgue measure for an $\mathbb{R}_{\geq 0}$-valued density. Temperate growth transfers from Lebesgue measure along the bound $d\Omega_m \leq \tfrac{1}{2m}\,d^3p$ via stability of integrable polynomial weights under a finite measure-scaling. Open-positivity is the strict positivity of the density: the support of $\vec p \mapsto \tfrac{1}{2\omega_p}$ is all of $\mathbb{R}^3$, so the lower integral of the density over any nonempty open set $U$ equals the Lebesgue measure of $U$, which is positive. $\;$</p>
 </div>
 
-<h2>2. The One-Particle Hilbert Space</h2>
+<p>Open-positivity is more than bookkeeping: it is exactly what lets us conclude that a <em>continuous</em> function vanishing $d\Omega_m$-almost everywhere vanishes identically, which is the lever used later to prove the field is nontrivial.</p>
 
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (One-Particle Space).</span>
-The <em>one-particle Hilbert space</em> of the free scalar field of mass $m$ is
-$$\mathfrak{h} = L^2(\mathbb{R}^3, d\Omega_m),$$
-the space of equivalence classes of square-integrable complex-valued functions on $\mathbb{R}^3$ with respect to the mass shell measure $d\Omega_m$. The inner product is
-$$\langle f, g \rangle_{\mathfrak{h}} = \int_{\mathbb{R}^3} \overline{f(\mathbf{p})}\, g(\mathbf{p})\, d\Omega_m(\mathbf{p}).$$
-</div>
+<h2>Fourier Restriction and the One-Particle Space</h2>
 
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (One-Particle Space Structure).</span>
-$\mathfrak{h} = L^2(\mathbb{R}^3, d\Omega_m)$ is a separable complex Hilbert space. Specifically, it carries the structures <code>NormedAddCommGroup</code>, <code>InnerProductSpace ℂ</code>, and <code>CompleteSpace</code>.
-</div>
+<p>A classical solution of the Klein–Gordon equation is determined by its initial data, equivalently by the restriction of its space-time Fourier transform to the mass shell. The quantum field smears against a test function $f \in \mathcal{S}(\mathbb{R}^4)$, and the corresponding one-particle wavefunction is the Fourier transform $\widehat{f}$ restricted to $\Omega_m$. Making this rigorous as a map into $L^2(d\Omega_m)$ is the central analytic task of the module.</p>
 
-<div class="thm-proof">
-These instances are inherited directly from Mathlib's general $L^p$ space machinery. Since $d\Omega_m$ is a $\sigma$-finite measure on $\mathbb{R}^3$ (a second-countable measurable space), the space $L^2(\mathbb{R}^3, d\Omega_m)$ automatically inherits all the required Hilbert space structure from <code>MeasureTheory.Lp</code>. Separability follows from $\sigma$-finiteness of the measure on a second-countable space.
-</div>
-
-<h2>3. Mass Shell Restriction</h2>
-
-<p>
-The mass shell restriction map is the bridge between spacetime test functions and one-particle states. Given a test function $f \in \mathcal{S}(\mathbb{R}^4, \mathbb{R})$, its mass shell restriction $\tilde{f}\big|_{\Omega_m}$ is obtained by taking the Fourier transform of $f$ (viewed as a complex-valued Schwartz function) and evaluating it on the mass shell via the embedding $\mathbf{p} \mapsto (\omega_{\mathbf{p}}, \mathbf{p})$.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Mass Shell Embedding).</span>
-The <em>mass shell embedding</em> is the smooth map $\iota_m : \mathbb{R}^3 \to \mathbb{R}^4$ defined by
-$$\iota_m(\mathbf{p}) = (\omega_{\mathbf{p}},\, p_1,\, p_2,\, p_3).$$
-</div>
+<p>The restriction is implemented through the mass-shell embedding $\iota_m : \mathbb{R}^3 \to \mathbb{R}^4$, $\vec p \mapsto (\omega_p, p_1, p_2, p_3)$, whose analytic regularity is exactly what makes pullback of Schwartz functions well-defined.</p>
 
 <div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (Mass Shell Embedding Properties).</span>
-The embedding $\iota_m$ satisfies:
-<br>(i) $\iota_m$ is continuous and $C^\infty$;
-<br>(ii) $\|\iota_m(\mathbf{p})\| \leq m + 2\|\mathbf{p}\|$ (upper bound);
-<br>(iii) $\|\mathbf{p}\| \leq \|\iota_m(\mathbf{p})\|$ (lower bound);
-<br>(iv) $\|\mathbf{p}\| \leq (1 + \|\iota_m(\mathbf{p})\|)^1$ (polynomial bound);
-<br>(v) $\iota_m$ has temperate growth: it is smooth and all iterated derivatives are polynomially bounded.
+<p><strong>(Temperate growth of the embedding.)</strong> The embedding $\iota_m$ is $C^\infty$, satisfies the two-sided bound $\lVert\vec p\rVert \leq \lVert\iota_m(\vec p)\rVert \leq m + 2\lVert\vec p\rVert$, and has temperate growth: all iterated derivatives are polynomially bounded. In particular it satisfies the lower polynomial bound $\lVert\vec p\rVert \leq C\,(1 + \lVert\iota_m(\vec p)\rVert)^k$ with $k = 1$, $C = 1$.</p>
 </div>
 
 <div class="thm-proof">
-Continuity and smoothness of $\iota_m$ follow from the smoothness of $\omega_{\mathbf{p}}$ and the identity components. For the upper bound, $\|\iota_m(\mathbf{p})\|^2 = \omega_{\mathbf{p}}^2 + \|\mathbf{p}\|^2 = 2\|\mathbf{p}\|^2 + m^2$, so $\|\iota_m(\mathbf{p})\| \leq \sqrt{2}\|\mathbf{p}\| + m \leq m + 2\|\mathbf{p}\|$. The lower bound is immediate since $\iota_m$ extends $\mathbf{p}$ by prepending a positive coordinate. Temperate growth of $\iota_m$ follows from temperate growth of $\omega_{\mathbf{p}}$ together with the identity components.
+<p>Writing the squared Euclidean norm of $\iota_m(\vec p)$ as $\omega_p^2 + \sum_{j} p_j^2 = (\lVert\vec p\rVert^2 + m^2) + \lVert\vec p\rVert^2 = 2\lVert\vec p\rVert^2 + m^2$ gives both bounds: the upper one because $2\lVert\vec p\rVert^2 + m^2 \leq (m + 2\lVert\vec p\rVert)^2$, the lower one because the spatial components of $\iota_m(\vec p)$ are literally the components of $\vec p$. For temperate growth, decompose $\iota_m(\vec p) = S(\vec p) + \omega_p\, e_0$ where $S$ is the linear spatial inclusion (a continuous linear map, hence of temperate growth) and $\omega_p\,e_0$ is the temperate function $\omega_p$ (established above) times a constant vector; temperate growth is closed under sums and such products. $\;$</p>
+</div>
+
+<p>With the embedding under control, restriction is defined by precomposition. Because the spatial Fourier transform produces complex values while the physical test functions are real, the file first embeds $f \in \mathcal{S}(\mathbb{R}^4, \mathbb{R})$ into $\mathcal{S}(\mathbb{R}^4, \mathbb{C})$ via <code>toComplexSchwartz</code> (postcomposition with the continuous-linear $\mathbb{R}\hookrightarrow\mathbb{C}$, whose Schwartz seminorm estimates are checked explicitly).</p>
+
+<div class="thm-env thm-definition">
+<p><strong>(Mass-shell restriction.)</strong> For $f \in \mathcal{S}(\mathbb{R}^4)$, set $\tilde f(\vec p) := \bigl(\mathcal{F}(f_{\mathbb{C}})\bigr)(\omega_p, p_1, p_2, p_3)$, the Fourier transform of the complexified test function evaluated on the mass shell. As a Schwartz map on $\mathbb{R}^3$, this is $\widehat{f}\circ \iota_m$ obtained through <code>SchwartzMap.compCLM</code>; its class in $L^2(d\Omega_m)$ is denoted <code>massShellRestriction</code> $m\,h_m\,f$.</p>
+</div>
+
+<div class="thm-env thm-theorem">
+<p><strong>(Restriction is square-integrable.)</strong> For every $f \in \mathcal{S}(\mathbb{R}^4)$, the function $\tilde f$ lies in $L^2(\mathbb{R}^3, d\Omega_m)$.</p>
+</div>
+
+<div class="thm-proof">
+<p>The composite $\widehat{f}\circ\iota_m$ is again a Schwartz function on $\mathbb{R}^3$: the Fourier transform of a Schwartz function is Schwartz, and pullback along a smooth map of temperate growth satisfying the polynomial lower bound preserves the Schwartz class (this is <code>SchwartzMap.compCLM</code>, whose hypotheses are the two lemmas above). A Schwartz function is square-integrable against any measure of temperate growth — here $d\Omega_m$ — because its rapid decay dominates the at-most-polynomial growth of the measure. This is <code>SchwartzMap.memLp</code> applied to $d\Omega_m$, whose temperate growth was established above. $\;$</p>
 </div>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Mass Shell Restriction).</span>
-Let $f \in \mathcal{S}(\mathbb{R}^4, \mathbb{R})$. The <em>mass shell restriction function</em> is
-$$\widetilde{f}\big|_{\Omega_m}(\mathbf{p}) = \mathcal{F}(f_{\mathbb{C}})(\iota_m(\mathbf{p})) = \int_{\mathbb{R}^4} f(x)\, e^{i(\omega_{\mathbf{p}} t - \mathbf{p}\cdot\mathbf{x})}\, d^4x,$$
-where $f_{\mathbb{C}} = \operatorname{ofReal} \circ f$ is the complexification of $f$ and $\mathcal{F}$ is the Fourier transform on Schwartz space.
+<p><strong>(One-particle Hilbert space.)</strong> $\mathcal{H} := L^2(\mathbb{R}^3, d\Omega_m)$, the space of single-particle states of definite on-shell four-momentum. Its <code>NormedAddCommGroup</code>, complex <code>InnerProductSpace</code>, completeness, and involutive star structure are inherited from Mathlib's $L^2$ theory.</p>
 </div>
 
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Mass Shell Restriction as Schwartz Map).</span>
-The mass shell restriction $f \mapsto \widetilde{f}\big|_{\Omega_m}$ defines a continuous linear map $\mathcal{S}(\mathbb{R}^4, \mathbb{R}) \to \mathcal{S}(\mathbb{R}^3, \mathbb{C})$, obtained as the composition of the complexification $f \mapsto f_{\mathbb{C}}$, the Fourier transform $\mathcal{F}$, and pullback along the temperate embedding $\iota_m$.
-</div>
+<p>The bosonic Fock space $\mathcal{F}_+(\mathcal{H}) = \bigoplus_{n\geq 0} \mathcal{H}^{\otimes_s n}$ is then taken from the companion <code>FockSpace</code> module as <code>ScalarFockSpace</code>, with its Hilbert structure transported.</p>
 
-<div class="thm-proof">
-The Fourier transform is a continuous linear isomorphism $\mathcal{F} : \mathcal{S}(\mathbb{R}^4, \mathbb{C}) \to \mathcal{S}(\mathbb{R}^4, \mathbb{C})$. Pullback along the temperate map $\iota_m$ sends $\mathcal{S}(\mathbb{R}^4, \mathbb{C})$ into $\mathcal{S}(\mathbb{R}^3, \mathbb{C})$ by Mathlib's <code>SchwartzMap.compCLM</code> infrastructure, which applies whenever the composing function has temperate growth. The complexification $f \mapsto f_{\mathbb{C}}$ is continuous linear. The composition of these three continuous linear maps gives the mass shell restriction as a continuous linear map, formalized as <code>massShellRestrictionSchwartz</code>.
-</div>
+<h2>The Segal Field Operator and Nontriviality</h2>
 
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem ($L^2$ Membership).</span>
-For every $f \in \mathcal{S}(\mathbb{R}^4, \mathbb{R})$, the mass shell restriction $\widetilde{f}\big|_{\Omega_m}$ belongs to $L^2(\mathbb{R}^3, d\Omega_m) = \mathfrak{h}$.
-</div>
-
-<div class="thm-proof">
-We must verify two conditions: (1) $\widetilde{f}\big|_{\Omega_m}$ is $\text{AE}$-strongly measurable with respect to $d\Omega_m$, and (2) $\|\widetilde{f}\big|_{\Omega_m}\|_{L^2(d\Omega_m)} < \infty$.
-
-For (1): the mass shell restriction function is continuous (as a composition of the continuous Fourier transform, the continuous embedding $\iota_m$, and continuous evaluation), hence strongly measurable.
-
-For (2): since $f$ is Schwartz, $\mathcal{F}(f_{\mathbb{C}})$ is also Schwartz, hence $\widetilde{f}\big|_{\Omega_m}$ is a Schwartz function on $\mathbb{R}^3$ (by temperate growth of $\iota_m$). Every Schwartz function is square-integrable against $d\Omega_m$ because $d\Omega_m \leq C \cdot d^3\mathbf{p}$ and Schwartz functions are in $L^2(\mathbb{R}^3, d^3\mathbf{p})$.
-</div>
-
-<p>
-With $L^2$ membership established, the mass shell restriction lifts to a well-defined map $\mathcal{S}(\mathbb{R}^4, \mathbb{R}) \to \mathfrak{h}$, sending each test function to its equivalence class in the one-particle Hilbert space. This map, formalized as <code>massShellRestriction</code>, is the crucial link between spacetime test functions and Fock space states.
-</p>
-
-<h2>4. Nontriviality of the Mass Shell Restriction</h2>
-
-<p>
-A critical step in the construction is proving that the mass shell restriction map is not identically zero — that there exist test functions whose Fourier transforms do not vanish on the mass shell. This is physically obvious but requires a careful proof.
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Nontriviality).</span>
-There exists $f \in \mathcal{S}(\mathbb{R}^4, \mathbb{R})$ such that the mass shell restriction $\widetilde{f}\big|_{\Omega_m} \neq 0$ in $\mathfrak{h}$.
-</div>
-
-<div class="thm-proof">
-The proof uses surjectivity of the Fourier transform on Schwartz space together with the open-positivity of the mass shell measure.
-
-By the Fourier continuous linear equivalence (CLE) on $\mathcal{S}(\mathbb{R}^4, \mathbb{C})$, the Fourier transform is a bijection, so there exist complex-valued Schwartz functions with arbitrary prescribed Fourier transforms. In particular, one can choose a complex Schwartz function $g \in \mathcal{S}(\mathbb{R}^4, \mathbb{C})$ whose Fourier transform $\hat{g}$ is supported near a point on the mass shell and is nonzero there. Writing $g = g_1 + i g_2$ with $g_1, g_2$ real-valued Schwartz functions, at least one of $\widetilde{g_1}\big|_{\Omega_m}$ or $\widetilde{g_2}\big|_{\Omega_m}$ must be nonzero (since their complex linear combination $\widetilde{g}\big|_{\Omega_m}$ is nonzero). The fact that a nonzero continuous function has nonzero $L^2$ norm uses the open-positivity of $d\Omega_m$: if a continuous function is nonzero at a point, it is nonzero on an open neighborhood, which has positive measure.
-</div>
-
-<h2>5. The Segal Field Operator</h2>
+<p>Segal quantization assigns to each one-particle vector $h \in \mathcal{H}$ the self-adjoint field $a(h) + a^\dagger(h)$ on Fock space. For a smeared test function $f$ the relevant vector is $\tilde f$.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Segal Field).</span>
-For $f \in \mathcal{S}(\mathbb{R}^4, \mathbb{R})$, the <em>Segal field operator</em> $\phi(f)$ acts on the bosonic Fock space $\mathcal{F}_+(\mathfrak{h})$ by
-$$\phi(f) = a(\widetilde{f}\big|_{\Omega_m}) + a^\dagger(\overline{\widetilde{f}\big|_{\Omega_m}}),$$
-where $a(\cdot)$ and $a^\dagger(\cdot)$ are the annihilation and creation operators on $\mathcal{F}_+(\mathfrak{h})$, respectively.
+<p><strong>(Segal field.)</strong> $\phi(f)\,\Psi := a(\tilde f)\,\Psi + a^\dagger(\tilde f)\,\Psi$, where $\tilde f = $ <code>massShellRestriction</code> $m\,h_m\,f$. As a plain function on Fock space this is <code>segalFieldFn</code>.</p>
 </div>
 
-<p>
-The Segal field is the standard second quantization of the one-particle operator. The function <code>segalFieldFn</code> defines $\phi(f)(\Psi)$ as a plain function on Fock space — the underlying map is sorry-free. Its action on the vacuum is proved:
-</p>
+<p>A convention point recorded carefully in the source: the creation argument is $\tilde f$ itself, not $\overline{\tilde f}$. Using $a^\dagger(\overline{\tilde f})$ would break self-adjointness for complex wavefunctions and yield the wrong two-point function; the convention $a(h) + a^\dagger(h)$ with the <em>same</em> vector $h$ is that of Reed–Simon §X.7 and Glimm–Jaffe Ch. 3.</p>
 
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Segal Field on Vacuum).</span>
-For any $f \in \mathcal{S}(\mathbb{R}^4, \mathbb{R})$,
-$$\phi(f)\,\Omega = a^\dagger(\overline{\widetilde{f}\big|_{\Omega_m}})\,\Omega,$$
-since $a(\widetilde{f}\big|_{\Omega_m})\,\Omega = 0$ (the annihilation operator kills the vacuum).
+<p>Promoting <code>segalFieldFn</code> to a genuine continuous linear field map requires additivity and homogeneity. In the current state these two properties are supplied as the named axioms <code>freeScalarField_fieldMap_map_add_axiom</code> and <code>freeScalarField_fieldMap_map_smul_axiom</code>: they are true on the natural finite-particle-state domain, but the Lean proof on the <em>full</em> Fock space is blocked by the <code>dite(Memℓp)</code> case-branching inside the Mathlib-style creation and annihilation operators. We flag these explicitly rather than presenting the field map as unconditionally linear. With that proviso the structure <code>freeScalarField</code> assembles a <code>WightmanTheory Unit (ScalarFockSpace m hm)</code>; its concrete fields (<code>vacuum</code>, <code>fieldMap</code>, <code>commonDomain = ⊤</code>, density of the domain, vacuum membership and unit norm) are honest, while the seven Poincaré-sector fields are the named debt axioms described in the introduction.</p>
+
+<p>One genuinely closed and physically decisive result is that the vacuum is annihilated only on the creation side, so the field produces a real one-particle excitation.</p>
+
+<div class="thm-env thm-lemma">
+<p><strong>(Action on the vacuum.)</strong> $\phi(f)\,\Omega = a^\dagger(\tilde f)\,\Omega$.</p>
 </div>
 
 <div class="thm-proof">
-By the definition of annihilation operators on Fock space, $a(h)\,\Omega = 0$ for any $h \in \mathfrak{h}$, since $\Omega$ is the zero-particle state and annihilation reduces the particle number by one. Therefore $\phi(f)\,\Omega = 0 + a^\dagger(\overline{\widetilde{f}\big|_{\Omega_m}})\,\Omega = a^\dagger(\overline{\widetilde{f}\big|_{\Omega_m}})\,\Omega$.
+<p>Annihilation kills the vacuum, $a(\tilde f)\,\Omega = 0$, by <code>vacuum_annihilation</code>; hence $\phi(f)\,\Omega = 0 + a^\dagger(\tilde f)\,\Omega$. $\;$</p>
 </div>
 
-<h2>6. The Free Scalar Field as a Wightman Theory</h2>
-
-<p>
-The central goal of this module is to assemble the free scalar field into a structure satisfying the Wightman axioms. The formalization packages this as a <code>WightmanTheory</code> structure, where each axiom corresponds to a field of the structure. Several fields are proved; the remaining ones constitute the main open problem.
-</p>
+<p>Before nontriviality can hold, one must know the field is not identically the zero operator — equivalently that some test function has a nonzero restriction. This is proved.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Proved Fields of the Wightman Structure).</span>
-The following components of the free scalar field Wightman theory are proved:
-<br>(i) <em>Domain density:</em> the domain $\mathcal{D}$ of the field operators is dense in $\mathcal{F}_+(\mathfrak{h})$;
-<br>(ii) <em>Vacuum in domain:</em> $\Omega \in \mathcal{D}$;
-<br>(iii) <em>Vacuum norm:</em> $\|\Omega\| = 1$;
-<br>(iv) <em>Field map:</em> $f \mapsto \phi(f)$ is the Segal field $\phi(f) = a(\tilde{f}) + a^\dagger(\overline{\tilde{f}})$.
-</div>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Nontriviality of the Free Scalar Field).</span>
-The free scalar field is a nontrivial Wightman theory: $\phi \not\equiv 0$. Specifically, there exists $f \in \mathcal{S}(\mathbb{R}^4, \mathbb{R})$ such that $\phi(f)\,\Omega$ is not a scalar multiple of $\Omega$.
+<p><strong>(Nonvanishing restriction.)</strong> There exists $f \in \mathcal{S}(\mathbb{R}^4)$ with $\tilde f \neq 0$ in $L^2(d\Omega_m)$.</p>
 </div>
 
 <div class="thm-proof">
-By the nontriviality theorem for the mass shell restriction, there exists $f$ with $\widetilde{f}\big|_{\Omega_m} \neq 0$. Then $\phi(f)\,\Omega = a^\dagger(\overline{\widetilde{f}\big|_{\Omega_m}})\,\Omega$, which is a one-particle state (an element of the one-particle sector $\mathfrak{h} \subset \mathcal{F}_+(\mathfrak{h})$). The proof uses sector decomposition of Fock space: $\Omega$ lies in the zero-particle sector while $a^\dagger(h)\,\Omega$ lies in the one-particle sector for nonzero $h$. These sectors are orthogonal, so $a^\dagger(h)\,\Omega \neq c \cdot \Omega$ for any scalar $c$ unless $h = 0$. Since $\overline{\widetilde{f}\big|_{\Omega_m}} \neq 0$, the field is nontrivial. The CCR vacuum identity $\langle \Omega, a^\dagger(h)\,\Omega \rangle = 0$ for all $h$ is used to establish the orthogonality.
+<p>Pick a complex Schwartz function $h$ on $\mathbb{R}^4$ nonzero at the rest point $\iota_m(0) = (m,0,0,0)$, supplied by a smooth compactly supported bump valued $1$ there and complexified. Since the Fourier transform is a linear bijection of Schwartz space, set $g := \mathcal{F}^{-1} h$ and split it into real and imaginary parts $g = g_{\mathrm{re}} + i\,g_{\mathrm{im}}$, two real Schwartz functions. By linearity of $\mathcal{F}$, $\mathcal{F}(g_{\mathrm{re}}) + i\,\mathcal{F}(g_{\mathrm{im}}) = h$, which is nonzero at $\iota_m(0)$; hence at least one of $\mathcal{F}(g_{\mathrm{re}})$, $\mathcal{F}(g_{\mathrm{im}})$ is nonzero there. The corresponding restriction function is then continuous and nonzero at a point, and because $d\Omega_m$ is open-positive a continuous function that is nonzero somewhere cannot be $d\Omega_m$-a.e. zero; thus its $L^2$ class is nonzero. $\;$</p>
 </div>
-
-<div class="thm-open-problem" data-difficulty="Hard">
-<span class="difficulty-badge">Hard</span>
-<strong>Open Problem: Complete Wightman Theory Construction.</strong>
-
-<p><em>Statement.</em> Complete the <code>freeScalarField</code> construction by providing the remaining sorry'd fields of the <code>WightmanTheory</code> structure:</p>
-<ul>
-<li><strong>Separability:</strong> $\mathcal{F}_+(\mathfrak{h})$ is a separable Hilbert space.</li>
-<li><strong>Poincaré representation:</strong> A continuous unitary representation $U : \widetilde{\mathcal{P}}_+^\uparrow \to \mathcal{U}(\mathcal{F}_+(\mathfrak{h}))$ of the universal cover of the restricted Poincaré group, given by second quantization of the natural one-particle representation.</li>
-<li><strong>Vacuum invariance:</strong> $U(a, \Lambda)\,\Omega = \Omega$ for all $(a, \Lambda) \in \widetilde{\mathcal{P}}_+^\uparrow$.</li>
-<li><strong>Energy-momentum operator:</strong> The generators $P_\mu$ of spacetime translations, with $P_0 = H$ the Hamiltonian.</li>
-<li><strong>Spectral condition:</strong> The joint spectrum of $(P_0, P_1, P_2, P_3)$ is contained in the closed forward light cone $\overline{V}_+ = \{p : p_0 \geq 0,\; p_0^2 - |\mathbf{p}|^2 \geq 0\}$.</li>
-<li><strong>Covariance:</strong> $U(a,\Lambda)\,\phi(f)\,U(a,\Lambda)^{-1} = \phi(f \circ (a,\Lambda)^{-1})$.</li>
-<li><strong>Locality (microscopic causality):</strong> $[\phi(f), \phi(g)] = 0$ when $\operatorname{supp}(f)$ and $\operatorname{supp}(g)$ are spacelike separated.</li>
-</ul>
-
-<p><em>Known approaches.</em> The standard construction (Reed &amp; Simon, Vol. II, Ch. X.7) proceeds as follows. The Poincaré group acts on the one-particle space $\mathfrak{h}$ via $(U_1(a,\Lambda)f)(\mathbf{p}) = e^{i p \cdot a} f(\Lambda^{-1}\mathbf{p})$, and this lifts to Fock space by second quantization $\Gamma(U_1)$. Vacuum invariance follows because $\Gamma(U)\,\Omega = \Omega$ for any unitary $U$. The spectral condition follows from the on-shell energy being non-negative. Covariance of the Segal field follows from the intertwining $\widetilde{f \circ (a,\Lambda)^{-1}}\big|_{\Omega_m} = e^{-ip\cdot a} U_1(0,\Lambda)\,\widetilde{f}\big|_{\Omega_m}$ and the functoriality $\Gamma(U)\,a^\dagger(h)\,\Gamma(U)^{-1} = a^\dagger(Uh)$. Locality follows from the vanishing of the Pauli–Jordan commutator function for spacelike separations, which in turn follows from Lorentz invariance and the support properties of the mass shell Fourier transform.</p>
-
-<p><em>Blocked by.</em> The Fock space module (second quantization functor $\Gamma$, creation/annihilation operator linearity on full Fock space) and the Poincaré group representation module. Additionally, the <code>fieldMap</code> linearity (<code>map_add'</code>, <code>map_smul'</code>) is sorry'd due to <code>Classical.dec</code> branching in creation/annihilation operators on full Fock space, which prevents straightforward linearity proofs.</p>
-</div>
-
-<h2>7. The Mass Gap</h2>
-
-<p>
-The mass gap is one of the most physically significant properties of the free scalar field. The Hamiltonian $H$ is the generator of time translations, and its spectrum determines the energy levels of the theory. For the free field of mass $m$, the spectrum consists of the vacuum energy $0$ (an isolated eigenvalue) and the continuous spectrum $[m, \infty)$ (corresponding to states with one or more particles, each contributing at least $m$ to the total energy). The gap between $0$ and $m$ is the <em>mass gap</em>, and its value is exactly $m$.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Free Hamiltonian).</span>
-The free Hamiltonian on $\mathcal{F}_+(\mathfrak{h})$ is the second quantization of the multiplication operator $M_\omega : \mathfrak{h} \to \mathfrak{h}$ defined by $(M_\omega f)(\mathbf{p}) = \omega_{\mathbf{p}}\, f(\mathbf{p})$:
-$$H = d\Gamma(M_\omega) = \bigoplus_{n=0}^{\infty} \sum_{k=1}^{n} \mathbf{1}^{\otimes(k-1)} \otimes M_\omega \otimes \mathbf{1}^{\otimes(n-k)}\bigg|_{\text{sym}}.$$
-Informally, $H = \int \omega_{\mathbf{p}}\, a^\dagger(\mathbf{p})\, a(\mathbf{p})\, \frac{d^3\mathbf{p}}{(2\pi)^3}$.
-</div>
-
-<div class="thm-open-problem" data-difficulty="Medium">
-<span class="difficulty-badge">Medium</span>
-<strong>Open Problem: Mass Gap of the Free Scalar Field.</strong>
-
-<p><em>Statement.</em> The spectrum of the free Hamiltonian $H$ is $\sigma(H) = \{0\} \cup [m, \infty)$, so the mass gap is exactly $m$.</p>
-
-<p><em>Proof sketch.</em> The argument proceeds through the following steps:</p>
-<ol>
-<li>$H\,\Omega = 0$: the vacuum has zero energy, so $0 \in \sigma(H)$.</li>
-<li>The $n$-particle sector contributes spectrum $[nm, \infty)$: on the symmetric $n$-fold tensor product, $H$ acts as the sum of $n$ copies of $M_\omega$. Since $\omega_{\mathbf{p}} \geq m$ for all $\mathbf{p}$, the sum of $n$ on-shell energies satisfies $\sum_{k=1}^n \omega_{\mathbf{p}_k} \geq nm$. This bound is proved sorry-free as <code>multiParticle_energy_bound</code>. Moreover, the infimum $nm$ is attained in the limit $\mathbf{p}_k \to 0$ for all $k$, so the spectrum on the $n$-particle sector is exactly $[nm, \infty)$.</li>
-<li>$\sigma(H) = \{0\} \cup \bigcup_{n=1}^{\infty} [nm, \infty) = \{0\} \cup [m, \infty)$: the spectrum of $H$ is the closure of the union of the spectra on each sector. Since $[nm, \infty) \subset [m, \infty)$ for all $n \geq 1$, the union collapses to $[m, \infty)$.</li>
-<li>The interval $(0, m)$ contains no spectrum: there are no states with energy strictly between $0$ and $m$, since any nonzero state has at least one particle contributing at least $m$ to the energy.</li>
-</ol>
-
-<p><em>Known approaches and difficulty.</em> The argument is standard (Glimm &amp; Jaffe, Ch. 1–2; Reed &amp; Simon, Vol. II, Ch. X.7) and conceptually straightforward. The formalization difficulty is medium: it requires the spectral theory of direct sums of operators on Fock space, specifically the formula $\sigma(d\Gamma(T)) = \{0\} \cup \bigcup_{n \geq 1} \sigma_n(T)$ where $\sigma_n(T)$ is the spectrum of the $n$-fold sum on the symmetric tensor product. The key sorry-free ingredient — $\sum \omega(\mathbf{p}_k) \geq nm$ — is already proved. Two previous formalization attempts have been made; the primary blocker is the Fock space spectral decomposition infrastructure.</p>
-</div>
-
-<h2>8. The Two-Point Function and the Pauli–Jordan Propagator</h2>
-
-<p>
-The two-point Wightman function of the free scalar field is
-$$W_2(x, y) = \langle \Omega, \phi(x)\,\phi(y)\,\Omega \rangle = \int_{\Omega_m} e^{-ip\cdot(x-y)}\, d\Omega_m(p),$$
-where $p \cdot x = p_0 x_0 - \mathbf{p} \cdot \mathbf{x}$ is the Minkowski inner product. This is the positive-frequency Wightman function $W_+(x - y)$, a distribution on $\mathbb{R}^4$ whose Fourier transform is supported on the forward mass shell. The commutator function (Pauli–Jordan propagator) is $\Delta(x) = W_+(x) - W_+(-x)$, which vanishes for spacelike $x$ — the mathematical content of microscopic causality.
-</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Two-Point Function).</span>
-For the free scalar field of mass $m$, the smeared two-point function equals the Pauli–Jordan propagator:
-$$\langle \Omega, \phi(f)\,\phi(g)\,\Omega \rangle = \int_{\mathbb{R}^3} \overline{\widetilde{f}\big|_{\Omega_m}(\mathbf{p})}\; \widetilde{g}\big|_{\Omega_m}(\mathbf{p})\; d\Omega_m(\mathbf{p}) = \langle \widetilde{f}\big|_{\Omega_m},\, \widetilde{g}\big|_{\Omega_m} \rangle_{\mathfrak{h}}.$$
+<p><strong>(Nontriviality of the free field.)</strong> The free scalar field is a nontrivial Wightman theory: there is a test function $f$ such that $\phi(f)\,\Omega$ is not a scalar multiple of $\Omega$.</p>
 </div>
 
 <div class="thm-proof">
-Using the Segal field decomposition and $a(h)\,\Omega = 0$:
-$$\phi(f)\,\Omega = a^\dagger(\overline{\widetilde{f}\big|_{\Omega_m}})\,\Omega.$$
-Therefore:
-$$\langle \Omega, \phi(f)\,\phi(g)\,\Omega \rangle = \langle \Omega, \phi(f)\, a^\dagger(\overline{\widetilde{g}\big|_{\Omega_m}})\,\Omega \rangle.$$
-Expanding $\phi(f) = a(\widetilde{f}\big|_{\Omega_m}) + a^\dagger(\overline{\widetilde{f}\big|_{\Omega_m}})$ and using $\langle \Omega, a^\dagger(h_1)\,a^\dagger(h_2)\,\Omega\rangle = 0$ (since $a^\dagger(h_2)\,\Omega$ is a one-particle state and $a^\dagger(h_1)$ maps it to a two-particle state, orthogonal to $\Omega$), we get:
-$$\langle \Omega, \phi(f)\,\phi(g)\,\Omega \rangle = \langle \Omega, a(\widetilde{f}\big|_{\Omega_m})\, a^\dagger(\overline{\widetilde{g}\big|_{\Omega_m}})\,\Omega \rangle.$$
-By the canonical commutation relations $[a(h_1), a^\dagger(h_2)] = \langle h_1, h_2 \rangle \cdot \mathbf{1}$:
-$$= \langle \widetilde{f}\big|_{\Omega_m}, \overline{\widetilde{g}\big|_{\Omega_m}} \rangle + \langle \Omega, a^\dagger(\overline{\widetilde{g}\big|_{\Omega_m}})\, a(\widetilde{f}\big|_{\Omega_m})\,\Omega \rangle = \langle \widetilde{f}\big|_{\Omega_m}, \overline{\widetilde{g}\big|_{\Omega_m}} \rangle,$$
-since $a(\widetilde{f}\big|_{\Omega_m})\,\Omega = 0$. This is precisely the inner product $\langle \widetilde{f}\big|_{\Omega_m}, \widetilde{g}\big|_{\Omega_m} \rangle_{\mathfrak{h}}$ (with the conjugation absorbed by the inner product convention, linear in the second argument).
+<p>Take $f$ with $g := \tilde f \neq 0$ from the previous theorem, and suppose $\phi(f)\,\Omega = c\,\Omega$. By the vacuum action this reads $a^\dagger(g)\,\Omega = c\,\Omega$. Compare Fock sectors: the zeroth (vacuum) component of $a^\dagger(g)\,\Omega$ is zero, by <code>creation_vacuum_component</code>, since a creation operator raises particle number, whereas the zeroth component of $c\,\Omega$ is $c$ times the nonzero vacuum component. As $\Omega$ has unit norm its vacuum component is nonzero, forcing $c = 0$ and hence $a^\dagger(g)\,\Omega = 0$. Now invoke the canonical commutation relation on the vacuum, <code>ccr_vacuum</code>: $a(g)\,a^\dagger(g)\,\Omega - a^\dagger(g)\,a(g)\,\Omega = \langle g, g\rangle\,\Omega$. Both left-hand terms vanish ($a^\dagger(g)\Omega = 0$ and $a(g)\Omega = 0$), so $\langle g, g\rangle\,\Omega = 0$; since $\Omega \neq 0$ this gives $\lVert g\rVert^2 = 0$, i.e. $g = 0$, contradicting $g \neq 0$. $\;$</p>
 </div>
 
-<h2>9. Summary of Formalization Status</h2>
+<p>This is the strongest fully closed physics statement in the module: smearing the free field against a suitable test function genuinely creates a one-particle state out of the vacuum.</p>
 
-<p>
-The following table summarizes the status of the main declarations in this module.
-</p>
+<h2>The Mass Gap and the Two-Point Function</h2>
 
-<table style="border-collapse: collapse; width: 100%; margin: 1em 0;">
-<tr style="border-bottom: 2px solid #333;">
-<th style="text-align: left; padding: 4px 8px;">Declaration</th>
-<th style="text-align: center; padding: 4px 8px;">Status</th>
-<th style="text-align: center; padding: 4px 8px;">Difficulty</th>
-</tr>
-<tr style="border-bottom: 1px solid #ccc;">
-<td style="padding: 4px 8px;"><code>massShellMeasure</code></td>
-<td style="text-align: center; padding: 4px 8px;">Proved</td>
-<td style="text-align: center; padding: 4px 8px;">Easy</td>
-</tr>
-<tr style="border-bottom: 1px solid #ccc;">
-<td style="padding: 4px 8px;"><code>massShellEmbed_hasTemperateGrowth</code></td>
-<td style="text-align: center; padding: 4px 8px;">Proved</td>
-<td style="text-align: center; padding: 4px 8px;">Medium</td>
-</tr>
-<tr style="border-bottom: 1px solid #ccc;">
-<td style="padding: 4px 8px;"><code>OneParticleSpace</code></td>
-<td style="text-align: center; padding: 4px 8px;">Proved</td>
-<td style="text-align: center; padding: 4px 8px;">Medium</td>
-</tr>
-<tr style="border-bottom: 1px solid #ccc;">
-<td style="padding: 4px 8px;"><code>massShellRestrictionFn_memLp</code></td>
-<td style="text-align: center; padding: 4px 8px;">Proved</td>
-<td style="text-align: center; padding: 4px 8px;">Medium</td>
-</tr>
-<tr style="border-bottom: 1px solid #ccc;">
-<td style="padding: 4px 8px;"><code>massShellRestriction</code></td>
-<td style="text-align: center; padding: 4px 8px;">Proved</td>
-<td style="text-align: center; padding: 4px 8px;">Easy</td>
-</tr>
-<tr style="border-bottom: 1px solid #ccc;">
-<td style="padding: 4px 8px;"><code>massShellRestriction_nonzero</code></td>
-<td style="text-align: center; padding: 4px 8px;">Proved</td>
-<td style="text-align: center; padding: 4px 8px;">Medium</td>
-</tr>
-<tr style="border-bottom: 1px solid #ccc;">
-<td style="padding: 4px 8px;"><code>freeScalarField_isWightman</code></td>
-<td style="text-align: center; padding: 4px 8px;">Proved</td>
-<td style="text-align: center; padding: 4px 8px;">Very Hard</td>
-</tr>
-<tr style="border-bottom: 1px solid #ccc;">
-<td style="padding: 4px 8px;"><code>freeScalarField_twoPoint</code></td>
-<td style="text-align: center; padding: 4px 8px;">Proved</td>
-<td style="text-align: center; padding: 4px 8px;">Medium</td>
-</tr>
-<tr style="border-bottom: 1px solid #ccc; background-color: #fff3e0;">
-<td style="padding: 4px 8px;"><code>freeScalarField</code></td>
-<td style="text-align: center; padding: 4px 8px;"><strong>Open</strong></td>
-<td style="text-align: center; padding: 4px 8px;">Hard</td>
-</tr>
-<tr style="border-bottom: 1px solid #ccc; background-color: #fff3e0;">
-<td style="padding: 4px 8px;"><code>freeScalarField_massGap</code></td>
-<td style="text-align: center; padding: 4px 8px;"><strong>Open</strong></td>
-<td style="text-align: center; padding: 4px 8px;">Medium</td>
-</tr>
-</table>
+<p>The capstone physical assertions concern the Hamiltonian $H = P_0$ and the Wightman two-point function. Both are stated and proved in Lean, but in forms that quarantine the still-axiomatized spectral infrastructure, and we present them as such — not as unconditional closures.</p>
 
-<p>
-Of the 10 tracked declarations, 8 are fully proved. The remaining 2 are blocked primarily by Fock space infrastructure (second quantization functor, spectral decomposition) and Poincaré group representations — modules that are upstream in the PhysProof dependency graph. The sorry-free on-shell energy infrastructure, mass shell measure, and mass shell restriction form a solid foundation. The nontriviality theorem <code>freeScalarField_isWightman</code>, arguably the deepest result in the module, is fully proved. Completing the full Wightman theory verification remains the central goal.
-</p>
+<div class="thm-open-problem" data-difficulty="medium">
+<span class="difficulty-badge">medium</span>
+<p><strong>(Mass gap of the free scalar field.)</strong> The intended statement is $\sigma(H) = \{0\}\cup[m,\infty)$, i.e. the free Hamiltonian has spectral gap exactly $m$: $E\bigl((0,m)\bigr) = 0$ and $E\bigl([m,\infty)\bigr) \neq 0$.</p>
+<p><strong>Current status.</strong> <code>freeScalarField_massGap</code> is proved <em>conditionally</em>: it takes as hypotheses precisely the two spectral-projection facts — vanishing of $E(S)$ for $S\subseteq(0,m)$ and nonvanishing of $E([m,\infty))$ — and assembles them with $0<m$ into <code>hasMassGap m</code>. This is honest reduction, not derivation: both hypotheses refer to <code>spectralMeasureH</code>, which lives among the Poincaré-sector debt axioms.</p>
+<p><strong>Known approach.</strong> The mathematical engine is already in place. The vacuum has zero energy, $H\Omega = 0$; a single-particle state of momentum $\vec p$ has energy $\omega_p \geq m$ (<code>onShellEnergy_ge_mass</code>); an $n$-particle state has energy $\sum_i \omega_{p_i}\geq n m$ (<code>multiParticle_energy_bound</code>); and the infimum $m$ over the one-particle sector is attained only at $\vec p = 0$ (<code>onShellEnergy_eq_mass_iff</code>). Together these give $\sigma(H) = \{0\}\cup[m,\infty)$ once $H$ is the second quantization $d\Gamma(\omega)$ of multiplication by $\omega_p$. The obstruction is purely the construction of <code>energyMomentumOp</code> and its spectral measure on Fock space, awaiting Stone's theorem and $d\Gamma$ infrastructure. <strong>Reference:</strong> Reed &amp; Simon Vol. II, Prop. X.45; Glimm &amp; Jaffe Ch. 1–2.</p>
+</div>
+
+<div class="thm-open-problem" data-difficulty="medium">
+<span class="difficulty-badge">medium</span>
+<p><strong>(Two-point function = Pauli–Jordan propagator.)</strong> The intended identity is, for $f, g \in \mathcal{S}(\mathbb{R}^4)$,
+$$ \langle \Omega,\ \phi(f)\,\phi(g)\,\Omega\rangle \;=\; \langle \tilde f,\ \tilde g\rangle_{L^2(d\Omega_m)}, $$
+the smeared form of $W_2(x,y) = \Delta^+_m(x-y) = \int e^{-ip\cdot(x-y)}\,d\Omega_m(p)$, the positive-frequency Pauli–Jordan two-point distribution.</p>
+<p><strong>Current status and approach.</strong> <code>freeScalarField_twoPoint</code> targets exactly this equality between the smeared Wightman functional and the one-particle inner product. The argument expands $\phi(f) = a(\tilde f) + a^\dagger(\tilde f)$ inside the vacuum expectation: $a(\tilde f)\Omega = 0$ removes the annihilation term, leaving $\langle\Omega, a(\tilde f)\,a^\dagger(\tilde g)\,\Omega\rangle$, which the CCR $[a(\tilde f), a^\dagger(\tilde g)] = \langle\tilde f,\tilde g\rangle$ collapses to $\langle\tilde f,\tilde g\rangle_{L^2(d\Omega_m)}$. The imaginary part of this inner product is the Pauli–Jordan commutator function, whose vanishing outside the light cone is the analytic root of microcausality (the <code>locality</code> axiom). The reduction to Fock-space inner products is in place; the remaining work is the same second-quantization machinery and the field-map linearity noted above. <strong>Reference:</strong> Reed &amp; Simon Vol. II §X.7; Folland QFT §4.3; Bogolubov et al. Ch. 7.</p>
+</div>
+
+<h2>Outlook</h2>
+
+<p>This module delivers a complete, <code>sorry</code>-free analytic foundation: the on-shell energy with all its inequalities, the Lorentz-invariant mass-shell measure with $\sigma$-finiteness, temperate growth, and open-positivity, the Fourier-restriction map into $L^2(d\Omega_m)$ as a bona fide bounded construction, and — most importantly for the physics — the proof that the Segal field is nontrivial, genuinely creating particles from the vacuum. What remains open is concentrated entirely in the second-quantization layer: a Poincaré representation $\Gamma(U)$ on Fock space, the energy–momentum operators $P_\mu = d\Gamma$ of the one-particle generators, their joint spectral measure, and the linearity of creation and annihilation on the full Fock space. These are encapsulated as clearly labeled <code>private axiom</code> declarations with citations, and the mass-gap and two-point theorems are proved conditionally on them. Once the Fock-space infrastructure is built, those axioms become theorems and the two conditional results discharge automatically, completing the first end-to-end Wightman verification — and fixing the calibration point against which the Yang–Mills mass gap must be measured.</p>
 
 <h2>References</h2>
-
 <ol>
-<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics, Vol. II: Fourier Analysis, Self-Adjointness</em>, Academic Press, 1975. Ch. X.7: free scalar field construction, mass shell, Segal quantization, and verification of Wightman axioms.</li>
-<li>R. F. Streater and A. S. Wightman, <em>PCT, Spin and Statistics, and All That</em>, Princeton University Press, 1964. Ch. 3: the free scalar field as the canonical example of a Wightman theory, two-point function, and spectral properties.</li>
-<li>J. Glimm and A. Jaffe, <em>Quantum Physics: A Functional Integral Point of View</em>, 2nd ed., Springer, 1987. <a href="https://doi.org/10.1007/978-1-4612-4728-9">doi:10.1007/978-1-4612-4728-9</a>. Ch. 1–2: free field construction, Fock space, and the mass gap $m$ of the free scalar field.</li>
-<li>G. B. Folland, <em>Quantum Field Theory: A Tourist Guide for Mathematicians</em>, AMS Mathematical Surveys and Monographs, Vol. 149, 2008. <a href="https://bookstore.ams.org/surv-149">AMS Bookstore</a>. Ch. 5: free scalar field, Klein–Gordon equation, Lorentz-invariant mass shell measure $d^3\mathbf{p}/2\omega_{\mathbf{p}}$.</li>
-<li>N. N. Bogolubov, A. A. Logunov, A. I. Oksak, and I. T. Todorov, <em>General Principles of Quantum Field Theory</em>, Kluwer, 1990. <a href="https://doi.org/10.1007/978-94-009-0491-0">doi:10.1007/978-94-009-0491-0</a>. Ch. 7: free fields, Wightman functions, and the Pauli–Jordan propagator.</li>
+<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics, Vol. II: Fourier Analysis, Self-Adjointness</em>, Ch. X.7 (free scalar field construction, mass shell, Segal quantization, Wightman axioms; Prop. X.45 for the spectrum of the free Hamiltonian). DOI: 10.1016/b978-0-12-585001-8.50004-0.</li>
+<li>R. F. Streater and A. S. Wightman, <em>PCT, Spin and Statistics, and All That</em>, Ch. 3 (the free scalar field as the canonical Wightman theory, two-point function, spectral properties, microcausality). DOI: 10.1515/9781400884230.</li>
+<li>J. Glimm and A. Jaffe, <em>Quantum Physics: A Functional Integral Point of View</em>, Ch. 1–3 (free-field construction, Fock space, mass gap $m$). DOI: 10.1007/978-1-4612-4728-9.</li>
+<li>G. B. Folland, <em>Quantum Field Theory: A Tourist Guide for Mathematicians</em>, Ch. 4–5, §4.3 (Klein–Gordon equation, Lorentz-invariant measure $d^3p/2\omega_p$, two-point function). AMS Surveys 149.</li>
+<li>N. N. Bogolubov, A. A. Logunov, A. I. Oksak, and I. T. Todorov, <em>General Principles of Quantum Field Theory</em>, Ch. 7 (free fields, Wightman functions, Pauli–Jordan propagator). DOI: 10.1007/978-94-009-0491-0.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

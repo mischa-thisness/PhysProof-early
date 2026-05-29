@@ -81,165 +81,110 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Mutation Testing: Specification-Strength Validation for Formalized Physics</h2>
+<h2>Mutation Testing: A Soundness-and-Completeness Contract for Formalized Experimental Validation</h2>
 
-<p>A formal proof is only as meaningful as the specification it proves. A theorem of the form "the measured Z-boson mass lies in the interval $[0, 10^{100}]$ GeV" is trivially true, typechecks instantly, and says nothing about nature. The danger in any formalization project — and especially in one that aspires to certify physical laws — is that the bounds encoded into the specification drift over time into looseness, so that the validation layer silently accepts values that any competent physicist would reject. The module <code>PhysProof/Validation/MutationTest.lean</code> addresses this danger head-on by inverting the usual question: instead of asking <em>does the correct value pass?</em>, it asks <em>does the wrong value fail?</em>. If a deliberately corrupted measurement survives the validation check, the bound is too wide and the specification is too weak.</p>
+<p>A formal proof carries an unsettling kind of authority. Once Lean's kernel has accepted a term, we know with mathematical certainty that the theorem follows from its hypotheses — but we know nothing at all about whether the theorem <em>says</em> what we meant it to say. A validation library that asserts "the measured value lies within the theoretical band" is only as meaningful as the band is tight. If the band were the whole real line, every conceivable measurement would be "consistent," every proof would typecheck, and the entire edifice would certify nothing. This is the central anxiety of any formalization that touches the physical world: the proofs are sound by construction, but the <em>specification</em> — the choice of bounds, units, and tolerances — is written by fallible humans and is not itself verified by the kernel.</p>
 
-<p>This paper documents the mathematical content of the mutation-testing module. Its significance is methodological rather than foundational: it does not extend the physics of the Standard Model, but it provides the epistemic infrastructure that allows every downstream physical claim in PhysProof to be audited for specification adequacy. We describe the four mutation classes instantiated in the file — value shift, digit transposition, unit confusion, and sign flip — prove the rejection theorems for the two canonical representatives (shifted Z mass and transposed fine-structure constant), and explain how the test suite converts the abstract software-engineering discipline of mutation testing into a concrete regression harness for formalized metrology.</p>
+<p>The module <code>PhysProof/Validation/MutationTest.lean</code> confronts this anxiety directly. Rather than proving that correct experimental values are accepted (which the interval-containment theorems elsewhere in PhysProof already do), it proves the complementary statement: that deliberately <em>wrong</em> values are rejected. The technique is borrowed wholesale from software engineering. In their 1978 paper, DeMillo, Lipton, and Sayward proposed that one judge the adequacy of a test suite by introducing small faults — "mutants" — into a program and checking whether the tests detect them; a test suite that passes on the mutated program is, by that very fact, too weak [1]. Jia and Harman's survey [2] later organized this into a rich taxonomy of mutation operators. The same logic transfers cleanly to formalized physics: a physical specification is adequate exactly when it rejects the plausible transcription errors, unit confusions, and sign slips that a working physicist actually commits.</p>
 
-<h2>1. Epistemic Motivation: Soundness Is Not Enough</h2>
+<p>The headline result of this file is not that four mutants are caught — that is reassuring but expected. It is that the <em>fifth</em> mutant survives. A hypothetical five-sigma upward shift in the strong coupling constant $\alpha_s$ passes the existing PhysProof bound undetected, exposing a genuine calibration defect that no amount of forward validation could have surfaced. The test discovered a real weakness in the library's own specification — precisely the outcome mutation testing is designed to produce.</p>
 
-<p>Let $M$ denote a measurement record consisting of a central value $v \in \mathbb{R}$, an uncertainty $\sigma \geq 0$, and a dimensional tag. PhysProof's validation layer associates to every published experiment an interval $I = [a, b] \subset \mathbb{R}$ representing the theoretical prediction's $1\sigma$ band, and defines consistency as non-empty overlap of the measurement's error bar $[v - \sigma, v + \sigma]$ with $I$. The interval-containment theorem for each experiment takes the form</p>
+<h2>The Epistemic Setting: Why One-Sided Specifications Fail</h2>
 
-$$ M \operatorname{consistentWith} I, $$
-
-<p>which is a one-sided specification. Such theorems certify that correct values are <em>accepted</em>, but they say nothing about whether incorrect values would be <em>rejected</em>. In the language of refinement verification pioneered by Klein et al. [4] for seL4, they establish soundness of the validator but not its completeness: a vacuous bound $I = \mathbb{R}$ would trivially satisfy every containment theorem, yet would possess zero discriminating power.</p>
-
-<p>Mutation testing, introduced by DeMillo, Lipton, and Sayward [1] and surveyed definitively by Jia and Harman [2], supplies the missing half. The classical mutation-testing protocol perturbs a program by a syntactic operator drawn from a fixed taxonomy — negate a Boolean, increment a constant, swap an operator — and asks whether the test suite detects the perturbation. The <em>mutation score</em>, defined as the fraction of mutants killed by the existing tests, is an operational proxy for specification strength. A high score certifies that the tests are tight; a low score exposes a specification that tolerates error.</p>
-
-<p>The adaptation to formalized physics is direct. Each mutant is a <code>Measurement</code> value whose numerical content has been deliberately corrupted along one of the four axes below, and the "test" is a Lean theorem of the form $\neg (M^{\text{mut}} \operatorname{consistentWith} I)$. If the theorem typechecks, the mutant is killed; if it cannot be proved, the bound $I$ is too wide and must be tightened. This is the same logic by which Yang et al. [3] used randomly generated programs to uncover miscompilations in production C compilers: the adversary is an automated mutation generator, and the oracle is the existing specification.</p>
-
-<h2>2. The Measurement Framework</h2>
-
-<div class="thm-env thm-definition">
-A <em>measurement</em> is a record $M = (v, \sigma, d)$ consisting of a central value $v \in \mathbb{R}$, a non-negative uncertainty $\sigma \in \mathbb{R}_{\geq 0}$, and a dimension tag $d \in \mathcal{D}$. The <em>error interval</em> of $M$ is $[v - \sigma, v + \sigma]$.
-</div>
-
-<div class="thm-env thm-definition">
-A measurement $M = (v, \sigma, d)$ is <em>consistent</em> with a theoretical interval $I \subseteq \mathbb{R}$, written $M \operatorname{consistentWith} I$, iff $[v - \sigma, v + \sigma] \cap I \neq \emptyset$. When $I = [a, b]$ is a closed interval, this is equivalent to the pair of inequalities
-$$ v - \sigma \leq b \quad \text{and} \quad v + \sigma \geq a. $$
-</div>
+<p>PhysProof encodes each empirical input as a <code>Measurement</code> structure carrying a central value, a (non-negative) uncertainty, and a physical dimension. Validation proceeds through a predicate <code>consistentWith</code>, which holds when the measurement's error interval is contained in a theoretical band $[\ell, u]$. The governing equivalence, proved elsewhere in the validation layer, is the workhorse of every theorem in this file:</p>
 
 <div class="thm-env thm-lemma">
-<strong>(consistentWith_Icc_iff).</strong> For any measurement $M = (v, \sigma, d)$ and any $a, b \in \mathbb{R}$ with $a \leq b$,
-$$ M \operatorname{consistentWith} [a, b] \iff v - \sigma \leq b \;\land\; v + \sigma \geq a. $$
+For a measurement $M$ with value $v$ and uncertainty $\delta \ge 0$, and for real bounds $\ell \le u$,
+$$M \text{ is consistent with } [\ell, u] \iff \ell \le v - \delta \ \wedge\ v + \delta \le u.$$
 </div>
 
-<div class="thm-proof">
-This is the elementary overlap criterion for closed intervals on the real line: two closed intervals $[x_1, y_1]$ and $[x_2, y_2]$ intersect iff $x_1 \leq y_2$ and $x_2 \leq y_1$. Specializing to $[v - \sigma, v + \sigma]$ and $[a, b]$ yields the stated biconditional. The lemma is proved elsewhere in PhysProof's measurement library and is used as a rewrite in every mutation proof below.
-</div>
+<p>This is the characterization invoked in Lean as <code>Measurement.consistentWith_Icc_iff</code>. The crucial epistemological observation is that interval containment is a <em>one-sided</em> specification. The statement "all of CODATA's recommended values are consistent with PhysProof's bounds" is logically compatible with bounds so wide that they would accept nonsense. Soundness in the validation sense — no false positives, every correct value accepted — is necessary but not sufficient for scientific meaning. What is missing is completeness: no false negatives, every plausibly wrong value rejected. Mutation testing supplies exactly the missing half. Together the two properties form a contract analogous to the refinement relations of the seL4 verified kernel [4], where Klein and collaborators emphasize that correctness demands not merely <em>a</em> specification but a sufficiently <em>tight</em> one, and to the differential-testing philosophy of Csmith [3], where confidence in a compiler comes from its disagreement with deliberately constructed adversarial inputs.</p>
 
-<p>A <em>mutant</em> is a measurement whose central value $v$ has been replaced by a corrupted value $\tilde v$ while $\sigma$ and $d$ are left unchanged (or adjusted only to reflect a realistic transcription scenario). The mutation operators fall into four classes.</p>
+<h2>The Four Mutation Operators</h2>
 
-<h2>3. The Four Mutation Operators</h2>
+<p>The file instantiates four canonical mutation operators from the testing literature, each chosen to model a transcription error a physicist might realistically make. We present the formal statements with their proofs, all of which discharge completely with zero <code>sorry</code>s.</p>
 
-<div class="thm-env thm-definition">
-Let $M = (v, \sigma, d)$ be a reference measurement.
-<ol>
-<li><strong>Value shift</strong> $\mathrm{VS}_k(M) = (v + k\sigma, \sigma, d)$ for some $k \in \mathbb{R}$ with $|k|$ large compared to the specification tolerance. In this file $k$ is chosen so the shifted value lies outside the PDG-derived bound by a large margin.</li>
-<li><strong>Digit transposition</strong> $\mathrm{DT}_{i,j}(M) = (\tilde v, \sigma, d)$ where $\tilde v$ is obtained from $v$ by swapping the $i$-th and $j$-th decimal digits. This models the most common human transcription error documented in metrological record-keeping.</li>
-<li><strong>Unit confusion</strong> $\mathrm{UC}_{u \to u'}(M) = (c_{u \to u'} \cdot v, \sigma, d)$ where $c_{u \to u'}$ is the conversion factor between two units of the same dimension but differing by an inappropriate scale (e.g. MeV entered into a GeV field, a factor of $10^3$).</li>
-<li><strong>Sign flip</strong> $\mathrm{SF}(M) = (-v, \sigma, d)$, which violates positivity constraints on quantities like mass, energy density, or squared norms.</li>
-</ol>
-</div>
+<h3>Mutant 1 — Value shift (the Z boson mass)</h3>
 
-<p>A mutation operator $\mu$ is said to be <em>killed</em> by the theoretical bound $I$ when $\mu(M)$ fails to be consistent with $I$. The central mathematical content of the module is the collection of theorems asserting that each mutant is killed by its corresponding bound.</p>
-
-<h2>4. Mutant 1: Shifted Z-Boson Mass</h2>
-
-<p>The electroweak precision measurements constrain the pole mass of the $Z^0$ boson to $m_Z = 91.1876 \pm 0.0021$ GeV; PhysProof encodes the theoretical band $I_Z = [88, 95]$ GeV, a comfortably conservative $\sim 3.8\%$ window around the measured central value. The value-shift mutant</p>
-
-$$ M_Z^{\text{mut}} = (100, 0.002, \text{energy}) $$
-
-<p>corresponds to a plausible transcription error — a reviewer typing $100$ instead of $91.19$ — and sits roughly $9$ GeV outside the upper bound.</p>
+<p>The physical $Z$ boson mass is $91.1876\ \text{GeV}$. The value-shift operator replaces it with $100.0\ \text{GeV}$, a displacement of roughly nine GeV, well outside the electroweak precision window $[88, 95]$ used as the theoretical band.</p>
 
 <div class="thm-env thm-theorem">
-<strong>(z_mass_mutant_rejected).</strong> The mutant measurement $M_Z^{\text{mut}}$ is not consistent with the electroweak precision interval $[88, 95]$:
-$$ \neg \bigl( M_Z^{\text{mut}} \operatorname{consistentWith} [88, 95] \bigr). $$
+The mutant $Z$ mass $z\_mass\_mutant$ with value $100\ \text{GeV}$ and uncertainty $0.002\ \text{GeV}$ is <em>not</em> consistent with the electroweak band $[88, 95]$.
 </div>
 
 <div class="thm-proof">
-Suppose for contradiction that $M_Z^{\text{mut}} \operatorname{consistentWith} [88, 95]$. By the interval consistency lemma, this entails
-$$ v - \sigma \leq 95, \qquad v + \sigma \geq 88, $$
-with $v = 100$ and $\sigma = 0.002$. The first inequality reduces to $99.998 \leq 95$, a contradiction derivable by linear arithmetic. In Lean the proof is
-<pre>intro h
-have := (Measurement.consistentWith_Icc_iff z_mass_mutant 88 95).mp h
-simp [z_mass_mutant] at this
-linarith [this.2]</pre>
-The <code>this.2</code> projection extracts $v - \sigma \leq 95$, and <code>linarith</code> closes the goal against $v = 100$, $\sigma = 2/1000$.
+Suppose toward contradiction that consistency holds. By the characterization lemma, the upper-side condition gives $v + \delta \le 95$, i.e. $100 + 0.002 \le 95$, which is $100.002 \le 95$ — false. In Lean the contradiction is extracted by <code>linarith</code> applied to the second conjunct of the unpacked iff. The mutant is rejected.
 </div>
 
-<h2>5. Mutant 2: Transposed Digits in $\alpha^{-1}$</h2>
+<h3>Mutant 2 — Digit transposition (the inverse fine-structure constant)</h3>
 
-<p>The CODATA 2022 recommended value of the inverse fine-structure constant is</p>
-
-$$ \alpha^{-1} = 137.035\,999\,177 \pm 0.000\,000\,021. $$
-
-<p>The mutant in the module swaps the penultimate digit trio $177 \to 717$, a textbook transposition of adjacent digits. The resulting mutant measurement is</p>
-
-$$ M_\alpha^{\text{mut}} = \left( \frac{137{,}035{,}999{,}717}{10^9}, \; \frac{21}{10^9}, \; \text{dimensionless} \right). $$
-
-<p>The theoretical interval is the CODATA $1\sigma$ band</p>
-
-$$ I_\alpha = \left[ \tfrac{137{,}035{,}999{,}156}{10^9}, \; \tfrac{137{,}035{,}999{,}198}{10^9} \right]. $$
+<p>The inverse fine-structure constant carries enormous experimental significance and an exquisitely small uncertainty, which makes it a stringent test of bound tightness. The CODATA-style central value is $137.035999177$; the digit-transposition operator swaps the embedded substring $177 \to 717$ to give $137.035999717$, a classic transcription slip. Because the uncertainty is only $2.1\times 10^{-8}$, the mutant's <em>entire</em> error interval lies above the upper edge of the one-sigma band $[137.035999156,\ 137.035999198]$.</p>
 
 <div class="thm-env thm-theorem">
-<strong>(alpha_mutant_rejected).</strong> The transposed-digit mutant is rejected:
-$$ \neg \bigl( M_\alpha^{\text{mut}} \operatorname{consistentWith} I_\alpha \bigr). $$
+The transposed-digit mutant $alpha\_inverse\_mutant$ is not consistent with the CODATA 2022 one-sigma band.
 </div>
 
 <div class="thm-proof">
-Assume $M_\alpha^{\text{mut}} \operatorname{consistentWith} I_\alpha$. Writing $v = 137.035\,999\,717$ and $\sigma = 2.1 \times 10^{-8}$, the consistency criterion gives in particular
-$$ v - \sigma \leq 137.035\,999\,198. $$
-But $v - \sigma = 137.035\,999\,696$, which exceeds the upper bound by $4.98 \times 10^{-7}$ — more than an order of magnitude larger than $\sigma$ itself. The inequality $137.035\,999\,696 \leq 137.035\,999\,198$ is false. In Lean the argument is identical in shape to Mutant 1, with a <code>push_cast</code> to clear the division by $10^9$ before <code>linarith</code> closes the goal.
+The mutant's lower error edge is
+$$v - \delta = 137.035999717 - 0.000000021 = 137.035999696,$$
+which already exceeds the band's upper edge $137.035999198$. A fortiori the upper-side containment condition $v + \delta \le 137.035999198$ fails. The Lean proof rationalizes all constants over a common denominator of $10^9$, applies <code>push_cast</code> to move from integer to real arithmetic, and closes with <code>linarith</code> on the upper conjunct. This mutant is the most demanding of the five: a band loose by even one part in $10^{8}$ would have admitted it, so its rejection is a direct certificate that the encoded uncertainty is genuinely at the metrological frontier.
 </div>
 
-<p>This mutant is the most delicate of the five because the corruption occurs nine decimal places into the value; the fact that the CODATA $1\sigma$ bound catches it is a nontrivial sanity check on the tightness of the specification. A looser bound — say, the PDG "enlarged" uncertainty some communities adopt — would let this mutant through, which is itself a valuable datum about specification strength.</p>
+<h3>Mutant 3 — Unit confusion (proton mass, MeV in a GeV field)</h3>
 
-<h2>6. Mutants 3–5: Unit Confusion, Sign Flip, and the Stale Constant</h2>
-
-<p>The remaining three mutants are encoded in the same pattern. Mutant 3 addresses unit confusion: the proton mass is $m_p \approx 0.938$ GeV or equivalently $938.27$ MeV, and the mutant</p>
-
-$$ M_p^{\text{mut}} = (938.27, 0.01, \text{energy}) $$
-
-<p>represents a MeV numerical value entered into a GeV field. The theoretical bound $[0.8, 1.2]$ GeV rejects this mutant by a margin of nearly three orders of magnitude; the proof is a one-line <code>linarith</code> after unfolding the measurement.</p>
+<p>Unit errors are among the most consequential mistakes in computational physics, having destroyed at least one interplanetary spacecraft. The operator models entering the proton mass as the bare number $938.27$ — its value in MeV — into a field whose dimensional contract expects GeV, where the correct entry is $0.93827$. The discrepancy is three orders of magnitude.</p>
 
 <div class="thm-env thm-theorem">
-<strong>(proton_unit_mutant_rejected).</strong> $\neg \bigl( M_p^{\text{mut}} \operatorname{consistentWith} [0.8, 1.2] \bigr).$
+The unit-confused proton mass $proton\_mass\_gev\_mutant$, carrying value $938.27$ in a GeV-typed field, is not consistent with the band $[0.8, 1.2]\ \text{GeV}$.
 </div>
 
 <div class="thm-proof">
-From the consistency criterion, $v - \sigma = 938.26 \leq 1.2$ is required; this fails by a factor of $\sim 780$. The Lean proof matches the template used for Mutant 1 verbatim.
+The upper containment condition requires $938.27 + 0.01 \le 1.2$, which is false by three orders of magnitude; <code>linarith</code> on the second conjunct closes the goal. It is worth noting that PhysProof's <code>Dimension</code> tagging would, in a more elaborate type discipline, catch this error at the level of dimensional analysis rather than numerical bounds; here it is the numerical band that does the catching, and it does so with enormous margin.
 </div>
 
-<p>Mutant 4 (sign flip) and Mutant 5 (stale 2018 fine-structure value) follow the same pattern. The sign-flip mutant produces a negative mass, rejected by the positivity-bearing lower endpoint of the theoretical interval; the stale-constant mutant produces a value outside the current CODATA 2022 band because the 2018 central value drifted when the updated QED and recoil measurements were folded in.</p>
+<h3>Mutant 4 — Sign flip (negative electron mass)</h3>
 
-<p>A noteworthy empirical outcome, documented in the module's accompanying narrative, is that a sixth planned mutant — a value-shifted strong coupling $\alpha_s$ — is <em>not</em> rejected by PhysProof's current bound. This is not a theorem failure but a discovered calibration defect: the encoded interval for $\alpha_s$ is wider than the measurement resolution would permit a competent reviewer to accept. The mutation test has exposed a concrete place where the specification is too weak, which is exactly the kind of finding the methodology is designed to surface.</p>
+<p>The positivity of mass is a structural physical constraint, not a numerical accident. The sign-flip operator negates the electron mass to $-0.51099895\ \text{MeV}$, modeling a sign error in data entry.</p>
 
-<h2>7. Soundness and Completeness as a Joint Contract</h2>
+<div class="thm-env thm-theorem">
+The sign-flipped electron mass $electron\_mass\_negative$ is not consistent with the band $[0.1, 1.0]\ \text{MeV}$.
+</div>
 
-<p>Together with the interval-containment theorems proved elsewhere in PhysProof's validation tree, the mutation-rejection theorems establish a two-sided contract on the validation layer. Let $\mathcal{E}$ denote the indexed family of encoded experiments, with $M_e$ the measured record and $I_e$ the theoretical bound for each $e \in \mathcal{E}$. Define:</p>
+<div class="thm-proof">
+Here the violated condition is the <em>lower</em> side: the characterization lemma requires $\ell \le v - \delta$, i.e. $0.1 \le -0.51099895 - 10^{-8}$, which is plainly false since the right-hand side is negative. The Lean proof closes with <code>linarith</code> on the <em>first</em> conjunct of the unpacked iff — the only mutant of the five whose rejection comes from the lower bound rather than the upper, reflecting that a sign flip drives the value below the physical floor rather than above the ceiling.
+</div>
 
-<ul>
-<li><strong>Soundness:</strong> for every $e \in \mathcal{E}$, $M_e \operatorname{consistentWith} I_e$. (Proved by the positive validation theorems.)</li>
-<li><strong>Mutation completeness:</strong> for every $e$ and every canonical mutation operator $\mu$ in the four classes above, $\neg (\mu(M_e) \operatorname{consistentWith} I_e)$ holds whenever $\mu$ perturbs $M_e$ by more than the specification tolerance.</li>
-</ul>
+<h2>The Surviving Mutant: A Genuine Specification Defect</h2>
 
-<p>Mutation completeness is strictly weaker than logical completeness — it does not claim that <em>every</em> wrong value is rejected, only that every wrong value in the canonical mutation taxonomy is rejected. This is precisely the analogue of the "mutation adequacy" coverage criterion of Jia and Harman [2]: a specification is adequate if it distinguishes the original from each of its syntactic perturbations under a fixed set of operators. The two-sided contract gives PhysProof a soundness-and-adequacy guarantee that is operationally meaningful without requiring the undecidable full completeness claim.</p>
+<p>The fifth mutant is the scientific payload of the file. The strong coupling constant at the $Z$ scale is $\alpha_s(M_Z) \approx 0.1180$ with an uncertainty near $0.0009$. The "stale data" operator shifts the central value upward by five standard deviations to $0.1225$, asking whether PhysProof's bound is tight enough to flag such a shift — exactly the kind of discrepancy that would constitute new physics or a serious measurement error and that the library ought to refuse to ratify silently.</p>
 
-<h2>8. Relation to seL4 and Csmith</h2>
+<div class="thm-env thm-theorem">
+The five-sigma-high mutant $alpha\_s\_5sigma\_high$, with value $0.1225$ and uncertainty $0.0009$, <em>is</em> consistent with the PhysProof band $[0.10, 0.13]$.
+</div>
 
-<p>The closest intellectual cousins of this module in the formal-methods literature are the seL4 refinement proofs of Klein et al. [4] and the Csmith differential-testing work of Yang et al. [3]. Both draw on the same underlying observation: a proof of correctness with respect to a specification is only trustworthy to the extent that the specification is tight. seL4 attacks this through a refinement discipline in which the abstract specification is kept deliberately simple so that its adequacy can be audited by human inspection. Csmith attacks it through adversarial generation: random well-formed programs are compiled with multiple compilers, and divergent outputs flag bugs without any a priori specification at all.</p>
+<div class="thm-proof">
+The mutant's error interval is
+$$[v-\delta,\ v+\delta] = [0.1225 - 0.0009,\ 0.1225 + 0.0009] = [0.1216,\ 0.1234].$$
+Both endpoints satisfy the band: $0.10 \le 0.1216$ and $0.1234 \le 0.13$. Hence by the characterization lemma the measurement is consistent, and the Lean term <code>Measurement.consistentWith_Icc</code> discharges both side conditions by <code>norm_num</code>. The proof is constructive and complete — but the theorem it proves is, from the standpoint of mutation adequacy, a <em>failure report</em>: the mutant survived.
+</div>
 
-<p>PhysProof's mutation-testing module sits between these two extremes. Like seL4, the specifications are explicit and inspectable — the bounds $I_e$ are concrete closed intervals of rationals. Like Csmith, adversarial perturbations are used to stress-test the specification rather than the implementation. The novelty, such as it is, lies in treating physical constants as first-class code: the CODATA recommended values are both what we are trying to certify and what we are trying to audit, and mutation testing gives a principled way to do the audit without introducing a second, independent physics source (which would merely push the trust problem up one level).</p>
+<p>This is not a bug in the proof; it is a discovery about the specification. The band $[0.10, 0.13]$ is wide enough to absorb a five-sigma excursion, which means PhysProof would accept a value that any working particle physicist would regard as a red flag. A scientifically adequate band — something near $[0.115, 0.121]$, roughly $\pm 3\sigma$ about the world average — would reject this mutant on its upper edge. The file's own summary table records the verdict honestly as a "FINDING" rather than a "PASS," and the inline Lean comment proposes the corrective tightening. This is mutation testing working precisely as DeMillo, Lipton, and Sayward intended: the test discovered a latent weakness that forward validation, by its one-sided nature, could never have revealed.</p>
 
-<h2>9. Regression Value and Future Work</h2>
+<h2>Mutation Adequacy Score and Regression Value</h2>
 
-<p>The module currently contains zero <code>sorry</code> entries; every mutation-rejection theorem is fully mechanized. Its continuing value is as a regression harness. When CODATA issues a new recommended value for $\alpha^{-1}$, the theoretical band $I_\alpha$ will narrow; the existing mutant may move from "barely outside the band" to "grossly outside the band," or — more interestingly — a finer-grained mutant may need to be introduced to maintain the adequacy of the specification at the new tolerance. Each such revision is itself a Lean proof obligation, so the adequacy of the specification is itself mechanically tracked rather than relying on human memory.</p>
+<p>In the vocabulary of [2], the <em>mutation score</em> of a test suite is the fraction of non-equivalent mutants it kills. Four of five mutants here are killed, for a score of $4/5 = 0.8$, with the single survivor being a non-equivalent mutant (a real semantic change that the specification fails to detect). A perfect score would require tightening the $\alpha_s$ band so that the fifth mutant, too, is rejected. The file deliberately leaves the survivor in place as a standing fixture: it is a regression sentinel that will convert any future tightening of the band into a verifiable improvement in mutation score, and conversely will flag any accidental loosening.</p>
 
-<p>Three natural extensions suggest themselves but lie outside the current module's scope. First, a general mutation-generator tactic could automate the enumeration of the four operator classes over every registered <code>Measurement</code>, removing the manual instantiation that the present file performs. Second, the coverage metric — what fraction of registered experiments have been subjected to each mutation class — could be computed as a Lean meta-program and reported in the project dashboard. Third, the methodology can be extended to non-numerical mutations: permuting the dimension tag on a measurement, or corrupting a gauge-theoretic parameter such as the $\theta$-angle to test whether the consistency criterion correctly distinguishes dimensional classes. None of these extensions changes the mathematical content of the present file; they scale it.</p>
+<p>This regression character is the module's enduring value. PhysProof's numerical axioms are not static; CODATA recommendations are revised, the Particle Data Group republishes world averages, and experimental uncertainties shrink. Each such revision narrows the gap between "the band PhysProof hard-coded" and "the band the data now supports." The mutation suite formalizes the adequacy criterion as executable Lean, so that the consequences of every future revision for specification tightness are checked automatically rather than by adversarial human review. In this sense the file is not open mathematics at all — it contains no <code>sorry</code> and proves no deep theorem — but rather a piece of <em>executable specification-strength evidence</em>, in the lineage of the differential testing of [3] and the refinement discipline of [4], for the claim that PhysProof's validation layer is both sound (correct values accepted) and, modulo the one documented finding, complete (wrong values rejected).</p>
 
-<h2>10. Conclusion</h2>
+<h2>Outlook</h2>
 
-<p>The mutation-testing module is the narrowest and most operational file in the PhysProof validation tree, yet it carries disproportionate epistemic weight. It is the mechanism by which the project's numerical specifications are held honest, and it converts an otherwise one-sided accept-only validation discipline into a two-sided accept-and-reject contract. The five mutants documented here — and the one surviving mutant which has, by its survival, flagged a genuine calibration defect in the $\alpha_s$ bound — demonstrate that the methodology is not merely decorative: it finds real problems. As PhysProof progresses toward its long-range target of the Yang–Mills existence and mass-gap problem, the same discipline will apply to any numerical input that enters a formalized physical argument, from lattice-QCD coupling extractions to renormalization-group running constants. The specification is only as strong as the mutants it kills.</p>
-
-<h2>References</h2>
+<p>Three natural extensions present themselves. First, the four operators implemented here — value shift, digit transposition, unit confusion, sign flip — are a small slice of the operator taxonomy in [2]; a fuller suite would include relational mutations (swapping band endpoints), magnitude mutations on uncertainties, and dimension-tag mutations that exercise PhysProof's <code>Dimension</code> discipline directly. Second, the present mutants are hand-authored; a metaprogrammed generator, in the spirit of Csmith's random program generation [3], could synthesize mutants systematically and report mutation scores across the entire validation library as a single dashboard metric. Third, the surviving $\alpha_s$ mutant invites a concrete repair: tightening the band to $[0.115, 0.121]$ and re-proving the rejection theorem would raise the suite's mutation score to unity and is left as the obvious next commit. None of these requires new mathematics; each tightens the contract between PhysProof's formal proofs and the physical world they claim to describe.</p>
 
 <ol>
-<li>R. A. DeMillo, R. J. Lipton, F. G. Sayward, "Hints on Test Data Selection: Help for the Practicing Programmer", <em>IEEE Computer</em> <strong>11</strong>(4):34–41 (1978). doi:10.1109/C-M.1978.218136.</li>
-<li>Y. Jia, M. Harman, "An Analysis and Survey of the Development of Mutation Testing", <em>IEEE Transactions on Software Engineering</em> <strong>37</strong>(5):649–678 (2011). doi:10.1109/TSE.2010.62.</li>
-<li>X. Yang, Y. Chen, E. Eide, J. Regehr, "Finding and Understanding Bugs in C Compilers", <em>Proc. PLDI</em> (2011). doi:10.1145/1993498.1993532.</li>
-<li>G. Klein et al., "seL4: Formal Verification of an OS Kernel", <em>Proc. SOSP</em> (2009). doi:10.1145/1629575.1629596.</li>
+<li>R. A. DeMillo, R. J. Lipton, and F. G. Sayward, "Hints on Test Data Selection: Help for the Practicing Programmer," <em>IEEE Computer</em> 11(4):34–41 (1978). doi:10.1109/C-M.1978.218136.</li>
+<li>Y. Jia and M. Harman, "An Analysis and Survey of the Development of Mutation Testing," <em>IEEE Transactions on Software Engineering</em> 37(5):649–678 (2011). doi:10.1109/TSE.2010.62.</li>
+<li>X. Yang, Y. Chen, E. Eide, and J. Regehr, "Finding and Understanding Bugs in C Compilers," <em>Proceedings of PLDI</em> (2011). doi:10.1145/1993498.1993532.</li>
+<li>G. Klein et al., "seL4: Formal Verification of an OS Kernel," <em>Proceedings of SOSP</em> (2009). doi:10.1145/1629575.1629596.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

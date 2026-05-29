@@ -279,21 +279,20 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-28T14:05:05-06:00 -->
+<!-- Last updated: 2026-05-29T15:18:16-06:00 -->
 
 ## Current Project State
 
 ### Build
 Build completed successfully.
 
-### Sorry Stats (session 574)
-- Open: 8 (all honest `_unconditional` witness-depth companions: 5 SheafOfSorries Čech/Alexandrov, horizontalLift, haagKastler LCQFT, latticeGapSurvivesContinuumLimit)
-- Done: 811 headline = 723 genuine + 20 specified + 67 axiom-discharged + 1 vacuous
-- Stuck: 3 (permanent paper-§8 HonestGaps — do NOT discharge)
-- Total tracked declarations: 822
-- Axioms: 161 declared across 59 files (122 classified across trust levels 2–4)
-- Experiments: 199 across 61 Validation/ files (197 pass / 2 fail, 7 domains)
-- Dashboard nodes: 245 (phases 0–11)
+### Sorry Stats
+- Open: 11
+- Done: 811 (genuine proofs)
+- Vacuous: 1 (trivial/True — not real proofs)
+- Ready: 8
+- Blocked: 0
+- Stuck: 3
 
 ### Recently Proven
 - `AnalyticOrbit.norm_expOrbit_taylor_bound_at_t` — session 450
@@ -310,42 +309,17 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       574 sessions
-
-### Autonomous operation (OTS) — fixed session 574
-The Operation Tranquil Stallman autopilot (`scripts/ots-autopilot.sh`) now
-**spawns a fresh headless Claude each iteration by default** (`make ots-start`
-sets `SPAWN_FRESH_CLAUDE=1`) so a real Claude does proof work between cycles —
-previously the default path ran file-mechanics only and never invoked Claude,
-which spun phantom cycles around an empty chair (forensic:
-`META/ots-forensic-audit-2026-05-27.md`). Each spawn runs a *fresh* session
-(no `--continue`; the self-contained `.next-session-prompt.md` drives it) so it
-can't inherit a "stop and wait" instruction from a prior interactive context.
-`make ots-start MANUAL=1` is the legacy file-mechanics opt-out;
-`make ots-resume` now fully clears the pause/stop flags + phantom-streak.
-The work-signal gate (phantom-streak=3) pauses the loop when cycles stop
-producing source-file changes. The autopilot is *not* auto-started — run
-`make ots-start` to launch it.
+       575 sessions
 
 ### Next Priority
-- Highest-leverage: scope the smooth-manifold-derivative layer
-  (`mfderivWithin` for `Set.Icc 0 1 → P` under `SmoothManifoldWithCorners`)
-  — this is the build-queue item that converts the horizontalLift blocker
-  into a provable ODE-existence problem.
-- `latticeGapSurvivesContinuumLimit_unconditional` remains a latent
-  `∃x,True`-class trap, but s573 verified that **existential strengthening is
-  a dead end**: tying `latticeGap` to the `LatticeMassGap` formula is still
-  vacuously closable (explicit witness `gapBound:=1, ev₀:=exp(-a),
-  ev₁:=exp(-2a)` ⇒ gap ≡ 1; see the in-source NOTE in `LatticeLimit.lean`).
-  The only non-vacuous fix makes the eigenvalue functions a *defined
-  construction* exported from `TransferMatrix.lean` (not existential
-  witnesses) — a multi-session build-queue item, not a signature tweak.
-- DONE (s573): the A1-gap detector ships as the `assert_not_vacuous` command
-  (`PhysProof/Util/AssertNotVacuous.lean`) + the `assert_not_axiom` /
-  `assert_pure_kernel` mechanical-honesty siblings; four audit certificates
-  apply them (see [[project_assert_not_axiom]] / the `*Audit.lean` files).
-  Note `assert_not_vacuous` catches *literal* `True`/`∃_,True`, not the
-  "morally vacuous" latticeGap form above (whose constraints are real but
-  constant-satisfiable).
-- The open sorry pool is dry of tractable targets; default to
-  `make build-queue` construction over pool fishing.
+============================================================
+  Top 5 proof targets
+  Total: 8 open | 811 done | 3 stuck
+============================================================
+
+ → 1. theorem horizontalLift_exists_unconditional
+      PhysProof/Geometry/FiberBundle/Connection.lean:1471
+      Difficulty: unknown  |  Unblocks: 3  |  Attempts: 1
+      Last attempt: [fail] ultracode recon (definitions + Mathlib Picard-Lindelof + adversarial statement-veri...
+
+   2. theorem haagKastler_is_lcqft_on

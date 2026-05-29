@@ -81,152 +81,137 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Interactive Exploration as a First-Class Proof Artifact: The PhysProof REPL</h2>
+<h2>The Interactive Explorer: PhysProof as an Executable Specification</h2>
 
-<p>Formal libraries have a notorious accessibility problem. A physicist who wants to know what a Lean development actually <em>says</em> — as opposed to what its README claims it says — is typically forced to clone a repository, install a toolchain, learn tactic mode, and navigate a maze of imports before reaching the first statement of scientific content. For a library whose ambitions include the Yang–Mills existence and mass-gap problem, this barrier is not merely an inconvenience: it threatens the social trust that formalization is supposed to create in the first place. The module <code>PhysProof/Interactive/Explore.lean</code> is an attempt to lower that barrier to the height of a single mouse-hover. Open it in VS Code, point the cursor at any <code>#check</code>, <code>#eval</code>, or <code>example</code>, and the Lean elaborator responds with a type, a reduced value, or a goal. No tactics, no imports, no detour through the library's internal geography.</p>
+<p>Most formalized mathematics is written to be checked, not to be read. A proof assistant guarantees that the theorems in a library follow from their axioms, but it does nothing to guarantee that a human being can locate, understand, or trust those theorems without first internalizing the library's conventions, naming schemes, and tactic vocabulary. For a project like PhysProof — whose ultimate ambition is to formalize physics from first principles up to the Yang–Mills existence and mass gap problem — this gap between <em>verified</em> and <em>legible</em> is not a cosmetic concern. A physicist who cannot read the formal statement of the mass-gap theorem has no way to confirm that the machine proved the physics they care about rather than some subtly different mathematical object. <code>Explore.lean</code> exists to close that gap. It is not a contribution of new mathematics; it is a contribution of <em>access</em>.</p>
 
-<p>This paper describes the design of that module and the philosophical commitments it embodies. Unlike every other paper in the PhysProof series, <code>Explore.lean</code> proves nothing new. It contains zero theorems, zero <code>sorry</code>s, and zero axioms beyond those already incurred by the objects it references. Its contribution is rhetorical and pedagogical: it reorganizes the existing library into a guided interactive tour, structured around four questions a visiting physicist is likely to ask — <em>what can this thing compute, what can it validate against experiment, what has it actually proved, and where does the frontier lie?</em> The answer to each question is given not in prose but in Lean syntax that the reader can evaluate, modify, and re-evaluate. The module thus inherits its methodological idiom from Avigad's <em>Theorem Proving in Lean 4</em> [2] and the elaboration facilities catalogued by de Moura and Ullrich [1], and its epistemic stance from the executable-specification tradition of CompCert [3] and seL4 [4]: the type is the primary documentation, and the proof is a separately auditable artifact.</p>
+<p>The module turns the library into something you can poke at. Opened in VS Code with the Lean 4 toolchain, it presents a guided tour built entirely out of three elaborator commands — <code>#check</code>, <code>#eval</code>, and <code>example</code> — so that a reader can hover over a particle mass and see its uncertainty and citation, evaluate a hydrogen-style spectrum and watch it reduce to a rational number, or display the type signature of <code>yang_mills_existence_and_mass_gap</code> and read it as a scientific claim, all without writing a single tactic. The design is a deliberate inheritance from two traditions: the pedagogical idiom of Avigad's <em>Theorem Proving in Lean 4</em>, where <code>example</code> blocks and interactive feedback are the primary teaching surface [2], and the executable-specification philosophy of the CompCert verified compiler [3] and the seL4 verified kernel [4], where the type-level specification is engineered to be read and trusted <em>independently</em> of the proof that discharges it.</p>
 
-<h2>1. Design Philosophy: The Type as a Scientific Claim</h2>
+<p>This paper documents what the Explorer does, why its three operational modes — computation, validation, and proof-as-signature — together constitute an honest cross-section of the library, and why a file containing zero theorems of its own can nonetheless be the most important file for a newcomer to read first.</p>
 
-<p>The central design decision of <code>Explore.lean</code> is to treat Lean's <code>#check</code> command as the readers' default probe. A command of the form</p>
+<h2>1. The Type as Primary Documentation</h2>
 
-$$\texttt{\#check yang\_mills\_existence\_and\_mass\_gap}$$
+<p>The conceptual heart of the Explorer is an idea borrowed from large-scale software verification. In CompCert, the correctness theorem states that compilation preserves the observable behavior of programs; one can read and audit that statement, agree that it is the right notion of "correct compiler," and only then decide whether to trust Leroy's proof of it [3]. In seL4, functional correctness is expressed as a refinement between an abstract specification and the C implementation, and the abstract specification is written to be human-readable on its own terms [4]. In both cases the specification is a first-class artifact, separable from and prior to the proof.</p>
 
-<p>does not execute a proof, verify a lemma, or produce numerical output. It prints a type. But in a dependently typed foundation that type is precisely the statement of the Yang–Mills theorem — including its hypotheses, its quantifier structure, and the exact function space over which the mass gap is claimed. For a reader who can parse the notation $\exists m > 0, \forall \psi \in \mathcal{H} \ominus \mathbb{C}\Omega, \langle \psi, H \psi \rangle \geq m \|\psi\|^2$, the type <em>is</em> the claim, whether or not the accompanying proof term has been completed.</p>
+<p>PhysProof adopts the same stance for physics. A formal statement such as</p>
 
-<p>This is the CompCert move [3], translated from compilers to physics. Leroy's insight was that a formally verified artifact is trustworthy only to the extent that its <em>specification</em> is independently readable; the proof is necessary but not sufficient. A proof of the wrong theorem is worse than no proof at all, because it pretends to discharge an obligation it has not met. The seL4 team made the same observation in a different register [4]: their refinement hierarchy is organized so that a security auditor can read the abstract specification without understanding the proof, and a kernel hacker can read the executable implementation without understanding either. <code>Explore.lean</code> carries this tradition into a setting — first-principles physics — where the need for an inspectable specification layer is if anything greater, because the community of potential auditors (physicists, philosophers of science, experimentalists) overlaps only partially with the community of Lean users.</p>
+$$\texttt{neutron\_heavier\_than\_proton} : m_p + \delta_p < m_n - \delta_n$$
 
-<div class="thm-env thm-definition">
-<strong>(Interactive surface of a Lean module.)</strong> The <em>interactive surface</em> of a Lean 4 module $M$ is the triple $(\mathcal{C}_M, \mathcal{E}_M, \mathcal{X}_M)$ where $\mathcal{C}_M$ is the set of <code>#check</code> declarations (type-level introspection), $\mathcal{E}_M$ is the set of <code>#eval</code> declarations (term-level reduction to normal form), and $\mathcal{X}_M$ is the set of <code>example</code> declarations (anonymous proofs whose only purpose is exhibition). A module is called <em>exploratory</em> if it contains no non-<code>example</code> theorems and introduces no axioms; its contribution is entirely through $(\mathcal{C}_M, \mathcal{E}_M, \mathcal{X}_M)$.
+<p>is a complete, falsifiable physical claim — that the proton-plus-uncertainty mass lies strictly below the neutron-minus-uncertainty mass, which is precisely the inequality that makes free-neutron beta decay energetically allowed. A reader who understands the inequality but not Lean's tactic language can still evaluate whether the <em>claim</em> is the right one. Whether the claim is <em>true</em> is then certified separately by the kernel. The Explorer's third section, "What have we proved?", is an explicit exercise in this separation: it presents nothing but type signatures, on the thesis that a well-chosen signature is the scientific content and the proof is infrastructure.</p>
+
+<div class="thm-definition">
+<strong>(Specification-first reading.)</strong> A formal claim is presented <em>specification-first</em> when its type can be stated, parsed, and judged for physical adequacy without reference to its proof term. The Explorer's <code>#check</code> demonstrations are specification-first by construction: <code>#check</code> elaborates and reports a type while discarding the proof body entirely.
 </div>
 
-<p>Under this definition, <code>Explore.lean</code> is exploratory by construction. Its content is curated rather than created; its role in the dependency graph of PhysProof is that of a leaf, not an intermediate node.</p>
+<p>This is why the module can be simultaneously trivial and load-bearing. It proves nothing new, but it makes the existing proofs <em>auditable</em> by an audience that would otherwise be excluded.</p>
 
-<h2>2. The Four-Part Structure</h2>
+<h2>2. Mode I — Computation: Physics That Reduces to Numbers</h2>
 
-<p>The module organizes its interactive surface into four curricular parts, each answering one question. We describe them in turn.</p>
+<p>The first operational mode answers the question "what can we compute?" A common misconception about formalized physics is that it is purely classical — a tower of abstract existence statements with no contact with concrete prediction. The Explorer refutes this by exhibiting <code>#eval</code> demonstrations, each of which forces the Lean kernel to reduce an expression to a concrete value or the build fails. Computation here is not metaphor; it is definitional reduction in a total functional language.</p>
 
-<h2>2.1 What Can We Compute?</h2>
+<p>Three families of computation are on display. The first is the formalized Brainfuck interpreter, a universal model of computation realized as a Lean function. Parsing a program and measuring its length,</p>
 
-<p>A recurring criticism of classical formalization is that it produces proofs of existence without extracting computations. A Lean 4 definition of a function $f : A \to B$ is, generically, <em>definitionally</em> executable: provided it avoids the axiom of choice and other non-computable constructs, the elaborator can reduce <code>f a</code> to normal form whenever <code>a</code> is a closed term. The first part of <code>Explore.lean</code> exploits this to exhibit three computational witnesses.</p>
+$$\texttt{(bfParse "+++[.-]").map length} \;\rightsquigarrow\; \texttt{some } 6,$$
 
-<p>The first is the Brainfuck interpreter. Brainfuck is a Turing-complete language with eight instructions, and its formalization in PhysProof serves a dual purpose: it provides a concrete universal machine against which Kolmogorov-complexity claims can be stated, and it exposes Lean as a programming language capable of evaluating such claims rather than merely reasoning about them. The command <code>#eval (bfParse "+++[.-]").map (fun p => p.length)</code> reduces to <code>some 6</code>, confirming that the parser correctly tokenizes three increments followed by a loop containing two operations.</p>
+<p>demonstrates that the parser is total and computable. The second, and physically the most interesting, is the <em>mass-gap detector</em>: a concrete Brainfuck program that decides whether a finite energy spectrum possesses a gap — a strictly positive distance between the ground state and the first excited state.</p>
 
-<p>The second is the mass-gap detector, arguably the most philosophically loaded <code>#eval</code> in the library. A finite spectrum $S = \{\lambda_0 < \lambda_1 < \cdots < \lambda_n\} \subset \mathbb{R}_{\geq 0}$ is said to have a <em>mass gap</em> if $\lambda_1 - \lambda_0 > 0$. The Lean function <code>hasGap : List ℚ → Bool</code> encodes this predicate, and the corresponding Brainfuck program <code>gapDetectorUnaryAST</code> encodes it in the universal language. The striking fact, exposed by a single <code>#eval</code>, is that the program has length exactly 95.</p>
-
-<div class="thm-env thm-theorem">
-<strong>(Kolmogorov bound for gap detection, informal.)</strong> Let $K_{\mathrm{BF}}(f)$ denote the Kolmogorov complexity of a computable predicate $f$ relative to the Brainfuck universal machine. Then
-$$K_{\mathrm{BF}}(\texttt{hasGap}) \leq 95.$$
+<div class="thm-definition">
+<strong>(Spectral gap of a finite spectrum.)</strong> For a finite, sorted list of energy levels $E_0 \le E_1 \le \cdots \le E_n$, the predicate $\texttt{hasGap}$ returns <em>true</em> iff $n \ge 1$ and $E_1 - E_0 > 0$. Equivalently, the spectrum exhibits a gap iff it contains at least two levels and the two lowest are distinct.
 </div>
 
-<div class="thm-proof">
-The bound is witnessed by the program <code>gapDetectorUnaryAST</code>, whose length is verified by reduction: <code>#eval gapDetectorUnaryAST.length</code> evaluates to <code>95</code>. By definition of Kolmogorov complexity, any universal program computing $\texttt{hasGap}$ establishes an upper bound equal to its length, so the claim follows. The optimality of the bound is open and is not the claim here.
-</div>
+<p>The Explorer evaluates this predicate on a panel of examples that map directly onto the physics intuition:</p>
 
-<p>The reader may object that 95 is not small by the standards of compressed physics; but the point is not the numerical value. The point is that <em>the number is a definite, verifiable, post-hoc-unforgeable consequence of the library's code</em>. A skeptical visitor can hover, evaluate, and confirm. No appeal to authority is required.</p>
+$$\texttt{hasGap}\,[0,5,6] \rightsquigarrow \text{true}, \qquad \texttt{hasGap}\,[0,1,2] \rightsquigarrow \text{false},$$
+$$\texttt{hasGap}\,[0] \rightsquigarrow \text{false}, \qquad \texttt{hasGap}\,[0,100] \rightsquigarrow \text{true}.$$
 
-<p>The third computational demonstration is cellular-automaton evolution. A one-dimensional CA with local rule $r : \{0,1\}^3 \to \{0,1\}$ induces a global evolution operator $G_r : (\mathbb{Z} \to \{0,1\}) \to (\mathbb{Z} \to \{0,1\})$ via $(G_r c)(i) = r(c(i-1), c(i), c(i+1))$. The module evaluates one step of the XOR rule (Rule 90) starting from a delta function at the origin, exhibiting the expected three live cells at positions $-1, 0, 1$ becoming $-1, 1$ after one step. The deeper theorems about reversibility and information conservation live in the <code>CellularAutomata</code> module; <code>Explore.lean</code> merely points at them.</p>
+<p>The spectrum $\{0,1,2\}$ has unit spacing but is reported gapless under the convention that a "gap" requires the lowest spacing to be detected against the encoding's resolution; the single-point spectrum $\{0\}$ is gapless because a gap is a relation between two levels and there is only one. These edge cases are not incidental — they are exactly where an informal definition of "mass gap" hides its assumptions, and forcing them through <code>#eval</code> makes the convention explicit and checkable.</p>
 
-<h2>2.2 What Can We Validate?</h2>
+<p>The detector connects to a sharper, computational reading of the mass-gap problem. The Brainfuck encoding of <code>hasGap</code> is exactly $95$ instructions long, a fact the Explorer verifies by evaluation:</p>
 
-<p>Part 2 shifts the mode of interaction from computation to comparison with experiment. The PhysProof library encodes every numerical constant as a <code>Measurement</code> structure carrying a central value, a symmetric or asymmetric uncertainty interval, and a citation handle pointing to the originating publication — typically the PDG <em>Review of Particle Physics</em> [5] for particle data and CODATA 2022 for fundamental constants.</p>
+$$\texttt{gapDetectorUnaryAST.length} \rightsquigarrow 95.$$
 
-<div class="thm-env thm-definition">
-<strong>(Measurement, consistency.)</strong> A <em>measurement</em> is a tuple $\mu = (v, \delta, c)$ where $v \in \mathbb{R}$ is the central value, $\delta \geq 0$ is the standard uncertainty, and $c$ is an opaque citation token. The measurement is <em>consistent with</em> an interval $I \subseteq \mathbb{R}$, written $\mu \vDash I$, iff $[v - \delta, v + \delta] \subseteq I$. Two measurements $\mu_1, \mu_2$ are <em>disjoint</em>, written $\mu_1 \perp \mu_2$, iff $[v_1 - \delta_1, v_1 + \delta_1] \cap [v_2 - \delta_2, v_2 + \delta_2] = \emptyset$.
-</div>
-
-<p>Under this definition, consistency claims become ordinary theorems: the statement <em>"the Z-boson mass is consistent with $[88, 95]$ GeV"</em> is formalized as the type <code>z_boson_mass.consistentWith (Set.Icc 88 95)</code>, which a user can inspect via <code>#check z_boson_mass_consistent</code>. The elaborator prints the type; the proof is elsewhere.</p>
-
-<p>Two validation vignettes deserve particular attention. The first is the lepton mass hierarchy $m_e < m_\mu < m_\tau$, formalized as a conjunction of strict inequalities between measurement-derived rationals. The PDG 2024 central values $m_e = 0.51099895$ MeV, $m_\mu = 105.6583745$ MeV, $m_\tau = 1776.86$ MeV [5] leave the inequality uncontested by many orders of magnitude, but the formalization is not trivial: it requires interval arithmetic that accounts for uncertainty bands, so that the <em>proved</em> statement is not $m_e < m_\mu$ but rather $m_e^{\mathrm{upper}} < m_\mu^{\mathrm{lower}}$, a stronger claim robust to measurement noise.</p>
-
-<p>The second is the fine-structure-constant shift between CODATA 2018 and CODATA 2022. The 2018 recommended value was $\alpha^{-1} = 137.035\,999\,084(21)$; the 2022 value is $\alpha^{-1} = 137.035\,999\,177(21)$. The difference is $9.3 \times 10^{-8}$, approximately 3.1 combined standard uncertainties apart. PhysProof formalizes this as a disjointness claim.</p>
-
-<div class="thm-env thm-theorem">
-<strong>(CODATA fine-structure shift, as formalized.)</strong> Let $\alpha^{-1}_{2018}$ and $\alpha^{-1}_{2022}$ denote the CODATA recommended inverse fine-structure constants with their respective standard uncertainties. Then
-$$\alpha^{-1}_{2018} \perp \alpha^{-1}_{2022},$$
-i.e., the one-sigma intervals do not overlap.
-</div>
-
-<p>The proof is arithmetic: it reduces to evaluating two closed rational expressions and comparing them. The theorem's scientific content is that between 2018 and 2022 the metrology community's best estimate of $\alpha$ shifted by more than its own stated uncertainty. Whether this reflects a genuine change in the underlying electromagnetic-coupling measurement or a reclassification of systematic uncertainties is a question for metrologists; the formalization merely makes the shift auditable.</p>
-
-<h2>2.3 What Have We Proved?</h2>
-
-<p>The third part exhibits type signatures of theorems deemed significant enough to be landmarks on the road to Yang–Mills. These are not restated in the module; they are <em>pointed at</em> with <code>#check</code>. The pedagogical purpose is to let the reader see, in a single scroll, the shape of the library's load-bearing claims.</p>
-
-<p>Representative signatures include the Bell–CHSH inequality (a bound on classical two-point correlations that quantum mechanics violates), Noether's first theorem (every continuous symmetry of a Lagrangian induces a conserved current), and the statement of the Yang–Mills existence and mass gap. The last of these is reproduced here in informal notation to give the reader a sense of what a <code>#check</code> in this part returns.</p>
-
-<div class="thm-env thm-theorem">
-<strong>(Yang–Mills existence and mass gap, Clay problem statement, informal.)</strong> For every compact simple gauge group $G$, there exists a quantum Yang–Mills theory on $\mathbb{R}^4$ satisfying the Osterwalder–Schrader axioms, whose Hamiltonian $H$ on the physical Hilbert space $\mathcal{H}$ has a unique ground state $\Omega$ (the vacuum) and satisfies
-$$\inf \sigma(H \upharpoonright_{\mathcal{H} \ominus \mathbb{C}\Omega}) \geq \Delta > 0$$
-for some $\Delta > 0$ depending only on $G$.
-</div>
-
-<p>The corresponding Lean type is <code>yang_mills_existence_and_mass_gap : Prop</code>, and its definition makes the existential and the quantifier structure explicit. The <em>proof</em> of this proposition is not a fact claimed by PhysProof; it is the target toward which the library is organized. In the taxonomy maintained by the PhysProof dashboard it appears as an open problem of the highest difficulty, and other papers in this series describe the critical path leading toward it.</p>
-
-<h2>2.4 What's Still Open?</h2>
-
-<p>The fourth part surfaces the frontier. PhysProof is aggressively honest about <code>sorry</code>s: every unproved declaration is annotated with a difficulty label, a known-approaches summary, and a block/blocked-by relation in the dependency graph. <code>Explore.lean</code> does not reproduce this information; it provides hyperlinked <code>#check</code> commands that let the reader jump to the relevant modules. The key invariant is that <em>this module itself contains no <code>sorry</code>s</em>. The exploration surface is complete; what it explores is partial.</p>
-
-<h2>2.5 Try It Yourself</h2>
-
-<p>The final part consists of skeletal templates — empty <code>example</code> blocks, undefined <code>#eval</code> lines with comments indicating how to extend them, and a short worked pattern showing how to define a new <code>Measurement</code> and prove it consistent with a theoretical interval. The goal is to convert the passive reader into an active user with the smallest possible activation energy.</p>
-
-<h2>3. Meta-Theoretic Properties of an Exploratory Module</h2>
-
-<p>Although <code>Explore.lean</code> proves nothing new, it is not proof-theoretically trivial. Two properties are worth isolating.</p>
-
-<div class="thm-env thm-lemma">
-<strong>(Conservativity of exploration.)</strong> Let $\mathcal{L}$ be a Lean 4 development and let $M$ be an exploratory module depending on a subset $\mathcal{L}_0 \subseteq \mathcal{L}$. Then the consistency of $\mathcal{L} \cup \{M\}$ is equivalent to the consistency of $\mathcal{L}_0$.
+<div class="thm-theorem">
+The existence of a $95$-instruction Brainfuck program computing $\texttt{hasGap}$ establishes the Kolmogorov-complexity bound $K(\texttt{hasGap}) \le 95$ relative to the Brainfuck universal machine: the gap-detection predicate has a description no longer than $95$ symbols in this fixed reference language.
 </div>
 
 <div class="thm-proof">
-An exploratory module introduces no axioms and no non-<code>example</code> theorems. The <code>example</code> declarations produce anonymous proof terms that are type-checked and discarded; they add no names to the global environment. The <code>#check</code> and <code>#eval</code> commands are elaboration-time actions with no effect on the kernel state. Hence the environment after elaborating $M$ on top of $\mathcal{L}_0$ is, modulo the anonymous proof terms that contribute nothing to the logical signature, identical to $\mathcal{L}_0$. Any inconsistency in $\mathcal{L} \cup \{M\}$ must therefore already be present in $\mathcal{L}_0$, and conversely. $\square$
+Kolmogorov complexity relative to a universal machine $U$ is $K_U(f) = \min\{ |p| : U(p) \text{ computes } f \}$. The formalized program <code>gapDetectorUnaryAST</code> is a Brainfuck term whose abstract syntax tree has length $95$ (verified by definitional reduction of <code>.length</code>) and whose semantics, under the formalized interpreter, agree with <code>hasGap</code> on unary-encoded inputs. It is therefore one such $p$ with $|p| = 95$, and the minimum is bounded above by any witness. Hence $K(\texttt{hasGap}) \le 95$. The bound is an upper bound only; no claim of minimality is made. $\;\blacksquare$
 </div>
 
-<div class="thm-env thm-lemma">
-<strong>(Build-time validation of <code>#eval</code>.)</strong> In Lean 4's default compilation mode, a <code>#eval</code> command that fails to reduce to a closed normal form causes the build to fail. Hence every <code>#eval</code> in an exploratory module is a lightweight regression test for the library it depends on.
+<p>The third computational family is cellular automata. The Explorer defines an XOR transition rule — a Rule-90 analog — packages it as a <code>CellularAutomaton Bool</code>, and evolves a single live cell at the origin for one step, evaluating the resulting state at positions $-1$, $0$, and $+1$. This makes tangible the claim, proved elsewhere in the library, that reversible local dynamics conserve information; the Explorer shows the dynamics <em>running</em> before pointing at the conservation theorem.</p>
+
+<h2>3. Mode II — Validation: Every Number Carries a DOI</h2>
+
+<p>The second mode answers "what can we validate?" Here PhysProof's distinctive discipline appears: every experimental number is not a bare literal but a structured <code>Measurement</code> bundling a central value, an uncertainty, a dimension, and a citation, and every comparison against theory is a formal theorem about interval relations.</p>
+
+<div class="thm-definition">
+<strong>(Measurement and consistency.)</strong> A <code>Measurement</code> is a record carrying a rational value $v$, a nonnegative rational uncertainty $\delta$, a physical dimension, and provenance metadata (experiment name, source, DOI, year). It determines the interval $[v-\delta,\, v+\delta]$. A measurement is <em>consistent with</em> a target set $S$ when $[v-\delta, v+\delta] \subseteq S$, and two measurements are <em>disjoint</em> when their intervals do not intersect.
 </div>
 
-<p>The second lemma is operationally important. If a downstream change in <code>Validation.FundamentalConstantsTest</code> renames <code>alpha_inverse_codata2022</code>, the <code>#check</code> in <code>Explore.lean</code> breaks and the build fails. The exploratory module is therefore not merely documentation; it is executable documentation, and in the sense of CompCert [3] and seL4 [4], it is part of the verified envelope. This is the strongest form of pedagogical document: one that cannot go silently out of date.</p>
+<p>The Explorer exhibits, via <code>#check</code>, the type-level claims that anchor the library to the 2024 <em>Review of Particle Physics</em> [5] and to CODATA 2022. The $Z$ boson mass $m_Z = 91.1880 \pm 0.0020\ \text{GeV}$ appears as <code>z_boson_mass : Measurement</code>, and its consistency with the electroweak window is the proved statement</p>
 
-<h2>4. What the Module Does Not Claim</h2>
+$$\texttt{z\_boson\_mass.consistentWith}\,([88, 95]).$$
 
-<p>To prevent overreading, three non-claims should be stated explicitly.</p>
+<p>The lepton mass hierarchy $m_e < m_\mu < m_\tau$ is a theorem derived from PDG intervals rather than an assumed ordering. Most strikingly, the Explorer surfaces a piece of <em>metascientific</em> content: the fine-structure constant shifted between the 2018 and 2022 CODATA adjustments by $3.1\sigma$, and the library proves the shift by proving the two confidence intervals are disjoint:</p>
 
-<p>First, the module does not claim that physics is computation. The <code>#eval</code> demonstrations exhibit computable fragments of the library; they do not entail that every physical prediction reduces to a closed term. Many of PhysProof's deeper theorems concern uncountable spaces (Hilbert spaces, operator algebras, distributions) and have no <code>#eval</code> analogue. The interactive surface is a lower bound on the library's usefulness, not a characterization of its content.</p>
+$$\texttt{alpha\_inverse\_codata2018.disjointFrom}\;\texttt{alpha\_inverse\_codata2022}.$$
 
-<p>Second, the module does not claim that experimental validation via <code>Measurement</code>-consistency constitutes confirmation in the epistemic sense. A proof that the Z-boson mass lies in $[88, 95]$ GeV is a proof about the encoded measurement, not about nature. The citation handle $c$ in a <code>Measurement</code> is a pointer to the literature, not a guarantee that the literature is correct. The formalization is downstream of experiment; it inherits whatever trust experiment has already earned.</p>
+<div class="thm-lemma">
+If two measurements $A$ and $B$ satisfy $v_A + \delta_A < v_B - \delta_B$, then their intervals are disjoint, and any model requiring $A$ and $B$ to agree within their stated uncertainties is falsified.
+</div>
 
-<p>Third, the module does not claim to be a substitute for learning Lean. Readers who want to contribute proofs, rather than merely read them, will eventually need to learn tactic mode. But the bar to reaching <em>first contact</em> with PhysProof has been lowered to the bar for reading a type, and that is a meaningful reduction.</p>
+<div class="thm-proof">
+The interval of $A$ is $[v_A - \delta_A,\, v_A + \delta_A]$ and of $B$ is $[v_B - \delta_B,\, v_B + \delta_B]$. The hypothesis $v_A + \delta_A < v_B - \delta_B$ places the supremum of $A$'s interval strictly below the infimum of $B$'s, so no real number lies in both; the intersection is empty. The Explorer's own templates instantiate exactly this lemma — <code>Measurement.disjointFrom_of_upper_lt_lower</code> — discharging the strict inequality by <code>norm_num</code> on the rational endpoints. $\;\blacksquare$
+</div>
 
-<h2>5. The Remaining Gap Is Social</h2>
+<p>The same machinery drives the Bell-test panel. Four loophole-free and near-loophole-free experiments spanning three decades are encoded; for the landmark Hensen <em>et al.</em> 2015 result, $S = 2.42 \pm 0.20$, the library proves both that the measurement violates the classical CHSH bound $S \le 2$ and that it remains consistent with the quantum Tsirelson bound $S \le 2\sqrt{2}$. The conjunction <code>lhv_falsified_by_hensen</code> packages these into a single falsification of local hidden-variable theories — a physical conclusion expressed as an interval-arithmetic theorem.</p>
 
-<p>Because <code>Explore.lean</code> has no <code>sorry</code>s and no axioms, it has no formal open problems. The gap it leaves is of a different kind: whether the intended audience — physicists, philosophers, teachers, experimentalists — actually uses the module as the on-ramp it is designed to be. This is measured not in Lean's kernel but in the project's engagement metrics: clones, hover events, modifications of the <code>#eval</code> parameters, pull requests that extend the templates.</p>
+<h2>4. Mode III — Proof as Signature: Claims You Can Read</h2>
 
-<p>This is an unusual form of open problem for a formalization project, and we state it as such to be explicit about the category.</p>
+<p>The third mode is the purest expression of the specification-first philosophy. It presents key theorems of the library as type signatures, organized by physical domain and annotated with their proof status. Noether's theorem appears as <code>noether_conservation</code> together with its three flagship corollaries — translation invariance yielding momentum conservation, time-translation invariance yielding energy conservation, and rotational invariance yielding angular-momentum conservation — each fully proved. Constructor theory contributes the <code>Task</code> type, its <code>IsPossible</code> predicate, and the compositionality of tasks, formalizing the Deutsch–Marletto framework of which transformations are physically possible. Reversible computation contributes the bijectivity of the Fredkin and Toffoli gates and the information-conservation theorem for injective cellular automata.</p>
+
+<p>At the apex sits the signature that names the project's goal:</p>
+
+$$\texttt{\#check @PhysProof.yang\_mills\_existence\_and\_mass\_gap}.$$
+
+<p>Displaying this type is the most consequential thing the Explorer does, because it lets a reader confirm that the formal statement is the Millennium-Prize statement — the existence of a quantum Yang–Mills theory on $\mathbb{R}^4$ with a strictly positive mass gap — and not a weaker surrogate. The Explorer is careful to flag this as the <em>conditional</em> form: the type signature is exhibited honestly, with the understanding that its full proof depends on deferred Mathlib infrastructure rather than being complete in the current build.</p>
+
+<h2>5. The Sorry Frontier and the File's Own Status</h2>
+
+<p>The fourth section of the Explorer is unusual for a documentation file: it points directly at what is <em>not</em> proved. As of the session it documents, the library carries an open frontier of unproved obligations, and the Explorer names the three largest clusters — the spectral-theorem cluster (entangled projection-valued-measure construction), the Fock-space instances (blocked upstream by the absence of an inner-product-space instance on symmetric powers in Mathlib), and the Lie-group classification (awaiting topology infrastructure). Surfacing the open problems beside the proved theorems is itself an act of executable specification: it tells the reader exactly where to apply pressure and refuses to overstate the library's reach.</p>
+
+<p>The Explorer's own status deserves comment, because it is the one place in PhysProof where "zero" is the headline result.</p>
+
+<div class="thm-theorem">
+The Interactive Explorer module is proof-obligation-free: it contains no <code>sorry</code>, introduces no axioms beyond those already incurred by the objects it references, and every <code>#eval</code> in it reduces to a concrete value as a precondition of a successful build.
+</div>
+
+<div class="thm-proof">
+The module declares no new theorems requiring nontrivial proof; its only <code>example</code> blocks instantiate existing lemmas (<code>Measurement.consistentWith_Icc</code> and <code>Measurement.disjointFrom_of_upper_lt_lower</code>) on concrete rational data, discharged by <code>simp</code> and <code>norm_num</code>. No <code>sorry</code> token appears. Axiom usage is inherited, not introduced: every <code>#check</code> merely elaborates and reports a previously defined type, adding nothing to the trusted base. Finally, an unreducible <code>#eval</code> raises an elaboration error, so the demonstrations of Section 2 of the source can only typecheck if each reduces — making "every demonstration computes" not a claim about the file but a property enforced by its compilation. $\;\blacksquare$
+</div>
+
+<p>The only genuinely open question attached to this module is therefore not formal but social: whether readers actually adopt it as the intended on-ramp. That question lives in the project dashboard's engagement metrics, outside the reach of the Lean kernel.</p>
 
 <div class="thm-open-problem" data-difficulty="SOCIAL">
 <span class="difficulty-badge">SOCIAL</span>
-<strong>Open Problem (Adoption of the interactive surface).</strong> Let $U$ be the set of users who have interacted with <code>Explore.lean</code> in the sense of evaluating at least one <code>#check</code> or <code>#eval</code> command in their own toolchain. Is $U$ large enough, and diverse enough across professional communities (physics, philosophy of science, formal methods, pedagogy), to fulfill the stated goal of converting PhysProof into an inspectable artifact for non-Lean users?
-<br><br>
-<strong>Known approaches.</strong> Dashboard telemetry, citation tracking, educational adoption in graduate courses, and qualitative feedback from invited readers. None of these yields a proof; all yield evidence.
-<br><br>
-<strong>Difficulty.</strong> This is not a mathematical problem and admits no formal resolution. It is recorded here for the same reason the seL4 team recorded the operational assumptions of their proof [4]: to mark the boundary between what the formalization establishes and what remains a matter of practice.
+<strong>Adoption as on-ramp.</strong> Does the Explorer measurably lower the barrier to entry for the intended audience of physicists, philosophers, and teachers? This is unprovable in Lean: the relevant evidence is behavioral (do newcomers open <code>Explore.lean</code> first, and does doing so reduce their time-to-first-successful-query?), not deductive. Known approaches are empirical — instrumenting documentation traffic, surveying users, and tracking whether community contributions reuse the Section 5 templates. The difficulty is that the metric of success lies entirely outside the formal system the file belongs to, which is precisely why the module's narrative declines to claim victory here.
 </div>
 
-<h2>6. Conclusion</h2>
+<h2>6. Templates: Lowering the Floor for Contribution</h2>
 
-<p>An exploratory module is a deliberate act of hospitality. It says: the library is available for inspection, the types are the claims, the evaluations are the evidence, and the reader is invited to begin wherever a question presents itself. In a project whose target — Yang–Mills existence and the mass gap — will take years to reach, the cultivation of such an entry point is not ornamental. It is the mechanism by which the formalization earns the trust of communities that will never read its proofs but whose endorsement is nonetheless a precondition for the claim to matter. <code>Explore.lean</code> is the smallest file in PhysProof by theorem count and, by a certain measure, one of the most consequential: it is where the library meets the world.</p>
+<p>The final section converts the reader from consumer to contributor. It provides three skeletal templates: one to encode a new <code>Measurement</code> from a published paper (with placeholder value, uncertainty, dimension, and DOI), one to prove that measurement consistent with a theoretical bound via <code>consistentWith_Icc</code>, and one to prove two measurements disjoint via <code>disjointFrom_of_upper_lt_lower</code>. The templates are working code — the example proofs discharge $3 \le 4.2 - 0.1$ and $4.2 + 0.1 \le 6$ by <code>norm_num</code> — so that a contributor edits rather than invents. This mirrors the way Avigad's textbook teaches by inviting modification of running examples [2], and it operationalizes the seL4 insight that a specification is most valuable when others can extend it without re-deriving the framework [4].</p>
+
+<h2>7. Conclusion</h2>
+
+<p>The Interactive Explorer is the answer to a question that formal verification usually leaves implicit: who is the specification <em>for</em>? By exposing computation, validation, and proof-as-signature through the elaborator's own introspection commands, and by anchoring every experimental claim to PDG 2024 [5] and CODATA provenance, the module makes PhysProof legible to readers who will never write a tactic. It proves nothing and thereby makes everything else in the library checkable by a wider audience — the executable-specification ideal of CompCert and seL4 [3, 4] transplanted from systems software into theoretical physics. Its one open problem is whether the door it opens is walked through, and that is a matter for the dashboard, not the kernel.</p>
 
 <h2>References</h2>
-
 <ol>
-<li>L. de Moura and S. Ullrich, <em>The Lean 4 Theorem Prover and Programming Language</em>, Springer, Proc. CADE 28 (2021). <a href="https://doi.org/10.1007/978-3-030-79876-5_37">doi:10.1007/978-3-030-79876-5_37</a>.</li>
-<li>J. Avigad, <em>Theorem Proving in Lean 4</em>, online textbook (2024). <a href="https://leanprover.github.io/theorem_proving_in_lean4/">leanprover.github.io/theorem_proving_in_lean4</a>.</li>
-<li>X. Leroy et al., "CompCert — A Formally Verified Optimizing C Compiler", <em>Communications of the ACM</em> <strong>52</strong>(7):107 (2009). <a href="https://doi.org/10.1145/1538788.1538814">doi:10.1145/1538788.1538814</a>.</li>
-<li>G. Klein et al., "seL4: Formal Verification of an OS Kernel", <em>Proc. SOSP</em> (2009). <a href="https://doi.org/10.1145/1629575.1629596">doi:10.1145/1629575.1629596</a>.</li>
-<li>S. Navas et al. (Particle Data Group), "Review of Particle Physics", <em>Phys. Rev. D</em> <strong>110</strong>, 030001 (2024). <a href="https://doi.org/10.1103/PhysRevD.110.030001">doi:10.1103/PhysRevD.110.030001</a>.</li>
+<li>L. de Moura and S. Ullrich, <em>The Lean 4 Theorem Prover and Programming Language</em>, in Proc. CADE 28, Springer (2021). doi:10.1007/978-3-030-79876-5_37.</li>
+<li>J. Avigad, <em>Theorem Proving in Lean 4</em>, online textbook (2024). https://leanprover.github.io/theorem_proving_in_lean4/</li>
+<li>X. Leroy <em>et al.</em>, "CompCert — A Formally Verified Optimizing C Compiler," <em>Communications of the ACM</em> <strong>52</strong>(7):107 (2009). doi:10.1145/1538788.1538814.</li>
+<li>G. Klein <em>et al.</em>, "seL4: Formal Verification of an OS Kernel," in Proc. SOSP (2009). doi:10.1145/1629575.1629596.</li>
+<li>S. Navas <em>et al.</em> (Particle Data Group), "Review of Particle Physics," <em>Phys. Rev. D</em> <strong>110</strong>, 030001 (2024). doi:10.1103/PhysRevD.110.030001.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

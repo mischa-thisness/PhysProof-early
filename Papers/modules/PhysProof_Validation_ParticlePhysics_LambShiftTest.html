@@ -81,164 +81,128 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Hydrogen Lamb Shift: Formal Validation of QED Radiative Corrections</h2>
+<h2>The Hydrogen Lamb Shift as Machine-Checked Physics: Formalizing QED's Founding Confirmation</h2>
 
-<p>In the spring of 1947, Willis Lamb and Robert Retherford pointed a microwave horn at a beam of metastable hydrogen atoms in their Columbia laboratory and detected something that the most successful relativistic wave equation of the era — the Dirac equation — declared could not exist. The $2S_{1/2}$ and $2P_{1/2}$ levels of atomic hydrogen, which Dirac's theory predicts to be <em>exactly degenerate</em>, were split by approximately 1000 megahertz. This single measurement, more than any theoretical argument, forced quantum field theory to confront the infinities of its self-interactions and gave birth to the program of renormalization that would dominate theoretical physics for the next half-century.</p>
+<p>In the spring of 1947, at a conference on Shelter Island, Willis Lamb reported a measurement that should not have been possible according to the most refined theory of the atom then available. Dirac's relativistic equation for the hydrogen atom — the crowning achievement of 1928, which had predicted the electron's spin, its magnetic moment, and the fine structure of the spectrum with uncanny precision — made an unambiguous prediction about the $2S_{1/2}$ and $2P_{1/2}$ states: they are exactly degenerate. Their energies coincide. Yet Lamb and Retherford, probing hydrogen with microwaves, found that the $2S_{1/2}$ level sits above the $2P_{1/2}$ level by about $1058$ MHz. This tiny splitting, roughly a millionth of the binding energy of the level, was the crack through which an entire new theory poured. It told physicists that the electron does not merely move in the static Coulomb field of the proton; it is perpetually dressed by, and interacting with, the fluctuating quantum vacuum of the electromagnetic field. The effort to compute this number — to tame the divergent integrals that arise when one takes vacuum fluctuations seriously — is the birth of renormalized quantum electrodynamics.</p>
 
-<p>The module <code>PhysProof/Validation/ParticlePhysics/LambShiftTest.lean</code> formalizes this historic confrontation as a machine-checked theorem. It encodes the modern precision measurement of Lundeen and Pipkin (1981), $\Delta E = 1057.845 \pm 0.009$ MHz, alongside the state-of-the-art QED prediction of Eides, Grotch, and Shelyuto (2001), $\Delta E_{\text{QED}} = 1057.833 \pm 0.004$ MHz. From these two numerical objects, four interlocking theorems are proved: the shift is strictly positive (the $2S$ level lies above $2P$, contrary to Dirac); the experimental and theoretical $1\sigma$ confidence intervals overlap (QED is confirmed); both values lie within a conservative QED window $[1050, 1065]$ MHz; and any hypothetical theory predicting a shift in $[0, 1]$ MHz — the regime of <em>naive Dirac degeneracy</em> — is formally falsified by the data.</p>
+<p>This module, <code>LambShiftTest.lean</code>, does not attempt to recompute the Lamb shift from the QED Lagrangian; that derivation is a separate, far larger undertaking tracked elsewhere along PhysProof's constructive-field-theory road. Instead it performs a narrower but completely rigorous task: it encodes the experimental measurement and the state-of-the-art theoretical prediction as exact rational data, and it proves, as machine-checked theorems, the logical relations that physicists assert informally when they say "theory and experiment agree" and "this falsifies naive Dirac theory." The measured value is the Lundeen–Pipkin (1981) separated-oscillatory-fields result $1057.845 \pm 0.009$ MHz; the prediction is the Eides–Grotch–Shelyuto (2001) value $1057.833 \pm 0.004$ MHz, which sums every known radiative, recoil, and nuclear-structure correction. The central design decision is to carry the entire comparison in interval arithmetic over the rationals $\mathbb{Q}$, so that overlap of uncertainty intervals, containment in a prediction window, and incompatibility with a falsified hypothesis are all <em>decidable</em> propositions whose proofs reduce to <code>norm_num</code>. The file contains zero <code>sorry</code> placeholders: every statement below is fully proved.</p>
 
-<p>The physical content of the Lamb shift is profound. In Dirac's relativistic theory of the electron, the energy of a bound hydrogenic state depends only on the principal quantum number $n$ and the total angular momentum $j$, never separately on the orbital angular momentum $\ell$. Hence $2S_{1/2}$ ($n=2$, $\ell=0$, $j=1/2$) and $2P_{1/2}$ ($n=2$, $\ell=1$, $j=1/2$) are predicted degenerate. The observed splitting arises from two distinctly quantum-electrodynamic effects: the <strong>electron self-energy</strong>, in which the bound electron interacts with its own virtual photon cloud and is pushed upward by roughly $+1010$ MHz at the $2S_{1/2}$ level, and <strong>vacuum polarization</strong>, in which virtual electron-positron pairs partially screen the Coulomb field of the proton and shift the $2P_{1/2}$ level upward by roughly $+27$ MHz. The net upward shift of $2S$ relative to $2P$ is approximately $1058$ MHz — exactly the magnitude observed.</p>
+<h2>From a measured number to a logical object</h2>
 
-<p>This paper presents the formalization in three layers: an exposition of the physics and its historical significance, a survey of the formal definitions and theorem statements as they appear in the Lean library, and complete mathematical proofs of each of the four core results plus the bundled long-chain reasoning theorem that ties them together.</p>
+<p>The basic abstraction is a <code>Measurement</code>: a record carrying a central value, a nonnegative uncertainty, a physical dimension, and provenance metadata. The physically meaningful content of a measurement is not its central value alone but the interval it certifies. Writing $v$ for the value and $u \geq 0$ for the uncertainty, the associated $1\sigma$ interval is</p>
 
-<h2>1. Physical and Historical Background</h2>
+$$ \mathcal{I}(v,u) \;=\; [\,v-u,\; v+u\,] \;\subset\; \mathbb{R}. $$
 
-<p>The story begins with Dirac's 1928 equation $(i\gamma^\mu \partial_\mu - m)\psi = 0$, which, when minimally coupled to the Coulomb field of a proton via $\partial_\mu \to \partial_\mu + ieA_\mu$, yields the closed-form energy spectrum</p>
-
-$$E_{n,j} = m_e c^2 \left[ 1 + \frac{\alpha^2}{\left(n - j - \tfrac{1}{2} + \sqrt{(j+\tfrac{1}{2})^2 - \alpha^2}\right)^2}\right]^{-1/2},$$
-
-<p>where $\alpha \approx 1/137$ is the fine-structure constant. The remarkable feature of this formula is its independence of $\ell$: at each $(n,j)$, all values of $\ell$ compatible with $|j - \tfrac{1}{2}| \le \ell \le j + \tfrac{1}{2}$ yield identical energies. The lifting of this degeneracy is invisible to any treatment that quantizes only the electron and leaves the electromagnetic field as a classical background.</p>
-
-<p>Lamb and Retherford's 1947 experiment used the long lifetime of the metastable $2S_{1/2}$ state ($\tau \sim 0.12$ s, forbidden from decaying to $1S_{1/2}$ by selection rules) to perform microwave spectroscopy. By driving the $2S_{1/2} \to 2P_{1/2}$ transition with microwaves and detecting the resulting Lyman-$\alpha$ photons from the rapid $2P_{1/2} \to 1S_{1/2}$ decay, they measured a transition frequency of approximately $1000$ MHz where Dirac's theory predicted zero. Hans Bethe, on a train ride home from the Shelter Island Conference where the result was announced, performed a non-relativistic calculation using a momentum-space cutoff and obtained $\sim 1040$ MHz — the first successful renormalized QED calculation, completed before the formal machinery of renormalization existed.</p>
-
-<p>The Lundeen-Pipkin (1981) measurement employed the Ramsey method of separated oscillatory fields, achieving an order of magnitude improvement over the original. Their result, $1057.845 \pm 0.009$ MHz, remains canonical. On the theory side, Eides, Grotch, and Shelyuto (2001) assembled the cumulative effort of decades of QED calculations: one-loop and two-loop self-energy, vacuum polarization through fourth order in $\alpha$, recoil corrections of order $(m_e/m_p)$, and proton finite-size effects. Their prediction $1057.833 \pm 0.004$ MHz agrees with experiment to better than $0.01\%$.</p>
-
-<h2>2. Formal Definitions</h2>
-
-<p>The module imports the <code>Measurement</code> structure from <code>PhysProof.Validation.Falsifiability</code>, which packages a real-valued central value, a non-negative uncertainty, a physical dimension, and bibliographic metadata. A measurement $M$ determines a $1\sigma$ confidence interval $I(M) = [M.\text{value} - M.\text{uncertainty}, \; M.\text{value} + M.\text{uncertainty}]$. Two measurements are <em>disjoint</em> iff their intervals do not intersect; one is <em>consistent with</em> a set $S \subseteq \mathbb{R}$ iff $I(M) \cap S \ne \emptyset$ (in particular, $I(M) \subseteq S$ suffices).</p>
+<p>Two measurements are declared <em>disjoint</em> when their intervals do not intersect; they are <em>consistent</em> with a theoretical set $S$ when their interval meets $S$. These are the only two relations the validation framework needs, and both are decidable for rational endpoints.</p>
 
 <div class="thm-env thm-definition">
-<strong>(Lundeen-Pipkin measurement.)</strong> The Lamb shift measurement <code>lamb_shift_2s_2p</code> is the <code>Measurement</code> record with value $v_{\text{exp}} = 1057845/1000$ and uncertainty $u_{\text{exp}} = 9/1000$, both in megahertz, attributed to Lundeen &amp; Pipkin, <em>Phys. Rev. Lett.</em> <strong>46</strong>, 232 (1981), DOI <code>10.1103/PhysRevLett.46.232</code>. Its $1\sigma$ interval is
-$$I_{\text{exp}} = \left[\tfrac{1057836}{1000}, \tfrac{1057854}{1000}\right] = [1057.836, \; 1057.854] \; \text{MHz}.$$
-The dimension is recorded as <code>Dimension.energy</code>, since frequency is related to energy by $E = h\nu$.
+The hydrogen Lamb shift measurement is the record <code>lamb_shift_2s_2p</code> with value $v_{\exp} = \tfrac{1057845}{1000}$ MHz and uncertainty $u_{\exp} = \tfrac{9}{1000}$ MHz, carrying dimension <em>energy</em> (frequency units, related to energy through $E = hf$). Its certified interval is
+$$ \mathcal{I}_{\exp} = \left[\tfrac{1057836}{1000},\; \tfrac{1057854}{1000}\right] = [1057.836,\; 1057.854]\ \text{MHz}. $$
 </div>
 
 <div class="thm-env thm-definition">
-<strong>(Eides-Grotch-Shelyuto QED prediction.)</strong> The theoretical prediction <code>lamb_shift_qed_prediction</code> is the <code>Measurement</code> with value $v_{\text{th}} = 1057833/1000$ and uncertainty $u_{\text{th}} = 4/1000$ MHz, attributed to Eides, Grotch &amp; Shelyuto, <em>Phys. Rep.</em> <strong>342</strong>, 63 (2001). Its $1\sigma$ interval is
-$$I_{\text{th}} = \left[\tfrac{1057829}{1000}, \tfrac{1057837}{1000}\right] = [1057.829, \; 1057.837] \; \text{MHz}.$$
+The QED prediction is the record <code>lamb_shift_qed_prediction</code> with value $v_{\mathrm{th}} = \tfrac{1057833}{1000}$ MHz and uncertainty $u_{\mathrm{th}} = \tfrac{4}{1000}$ MHz, also of dimension <em>energy</em>. Its certified interval is
+$$ \mathcal{I}_{\mathrm{th}} = \left[\tfrac{1057829}{1000},\; \tfrac{1057837}{1000}\right] = [1057.829,\; 1057.837]\ \text{MHz}. $$
 </div>
 
-<p>Both intervals are encoded as exact rationals, eliminating any concern about floating-point error in the validation proofs.</p>
+<p>The choice of $\mathbb{Q}$-valued data is what makes the whole development constructive. Because $1057.845 = 1057845/1000$ exactly, there is no floating-point rounding, no appeal to numerical tolerance: the endpoints are honest rationals and every inequality between them is settled by elementary arithmetic that Lean's kernel can verify.</p>
 
-<h2>3. Main Theorems and Proofs</h2>
+<h2>The physics encoded in three sign conditions</h2>
 
-<h3>3.1 Positivity of the Lamb shift</h3>
+<p>The Lamb shift is the sum of two competing quantum-electrodynamic effects acting on the $n=2$ levels. The dominant contribution is the <em>electron self-energy</em>: the bound electron continuously emits and reabsorbs virtual photons, and this self-interaction shifts the $2S_{1/2}$ level — whose wavefunction is nonzero at the origin and thus samples the singular Coulomb field most strongly — upward by approximately $1010$ MHz. The opposing, smaller contribution is <em>vacuum polarization</em> (the Uehling effect): virtual electron–positron pairs partially screen the nuclear charge, an effect that shifts the $2P_{1/2}$ level upward by about $27$ MHz. The net displacement of $2S_{1/2}$ relative to $2P_{1/2}$ is the observed $\approx 1058$ MHz. The sign of the result — that $2S$ lies above $2P$ — is itself a nontrivial physical statement, since the two mechanisms push in opposite directions and one might a priori imagine either winning.</p>
 
 <div class="thm-env thm-theorem">
-<strong>(Lamb shift positivity, <code>lamb_shift_positive</code>.)</strong> The lower endpoint of the measured $1\sigma$ interval is strictly positive:
-$$0 < v_{\text{exp}} - u_{\text{exp}}.$$
+(<code>lamb_shift_positive</code>) The Lamb shift is strictly positive even at the pessimistic edge of its uncertainty interval:
+$$ 0 \;<\; v_{\exp} - u_{\exp} \;=\; 1057.836\ \text{MHz}. $$
 </div>
 
 <div class="thm-proof">
-We compute
-$$v_{\text{exp}} - u_{\text{exp}} = \frac{1057845}{1000} - \frac{9}{1000} = \frac{1057836}{1000} = 1057.836 > 0.$$
-The Lean proof reduces by <code>simp [lamb_shift_2s_2p]</code> followed by <code>norm_num</code>, which evaluates the rational expression and certifies the inequality. Physically, this asserts that the $2S_{1/2}$ level lies strictly above $2P_{1/2}$ — a fact that Dirac's $\ell$-independent spectrum cannot accommodate.
+By unfolding the definition of <code>lamb_shift_2s_2p</code>, the quantity $v_{\exp}-u_{\exp}$ reduces to $\tfrac{1057845}{1000}-\tfrac{9}{1000}=\tfrac{1057836}{1000}$, and $\tfrac{1057836}{1000}>0$ is decided by <code>norm_num</code>. Physically: the self-energy contribution dominates vacuum polarization, so $2S_{1/2}$ lies above $2P_{1/2}$, in flat contradiction to the Dirac degeneracy.
 </div>
 
-<h3>3.2 Consistency with the QED prediction</h3>
+<h2>Agreement of theory and experiment as nonempty intersection</h2>
+
+<p>The headline scientific claim — that the most precise measurement and the most complete calculation agree — is formalized not as an approximate numerical equality but as the genuinely logical assertion that the two certified intervals overlap. This is the cleanest possible statement of consistency: it requires the existence of at least one real number that both the experiment and the theory admit.</p>
 
 <div class="thm-env thm-theorem">
-<strong>(Experiment-theory consistency, <code>lamb_shift_consistent_with_qed</code>.)</strong> The measurement and QED prediction are not disjoint:
-$$\neg\, \bigl(\, \text{<code>lamb_shift_2s_2p</code>}.\text{disjointFrom}\; \text{<code>lamb_shift_qed_prediction</code>} \,\bigr).$$
+(<code>lamb_shift_consistent_with_qed</code>) The measurement and the QED prediction are <em>not</em> disjoint:
+$$ \mathcal{I}_{\exp} \cap \mathcal{I}_{\mathrm{th}} \neq \varnothing. $$
 </div>
 
 <div class="thm-proof">
-We exhibit an explicit common point. The measured interval is
-$$I_{\text{exp}} = [1057.836,\; 1057.854],$$
-and the QED interval is
-$$I_{\text{th}} = [1057.829,\; 1057.837].$$
-Their intersection is the narrow but nonempty band
-$$I_{\text{exp}} \cap I_{\text{th}} = [1057.836,\; 1057.837].$$
-Take the witness $x_\star = 1057836/1000$. Then $x_\star \in I_{\text{exp}}$ because $x_\star = v_{\text{exp}} - u_{\text{exp}}$, and $x_\star \in I_{\text{th}}$ because $1057829/1000 \le 1057836/1000 \le 1057837/1000$. Both containments are decided by <code>norm_num</code>. Now suppose for contradiction that the two measurements are disjoint, i.e., $I_{\text{exp}} \cap I_{\text{th}} = \emptyset$. By the library lemma <code>Measurement.no_common_value_of_disjoint</code>, the existence of any common point $\langle x_\star, h_m, h_q\rangle$ contradicts disjointness. This yields the desired negation.
-
-In physical terms, the two independent determinations agree to within their combined statistical uncertainty: $|v_{\text{exp}} - v_{\text{th}}| = 0.012$ MHz, with combined $1\sigma$ uncertainty $\sqrt{u_{\text{exp}}^2 + u_{\text{th}}^2} \approx 0.010$ MHz. The agreement, while quantitatively tight, is formally established by interval overlap, not by Gaussian likelihood — the proof is robust under the (weak) frequentist interpretation of $1\sigma$ as a containment interval.
+The proof is by contradiction, exhibiting an explicit common witness. The intervals are
+$$ \mathcal{I}_{\exp} = [1057.836,\,1057.854], \qquad \mathcal{I}_{\mathrm{th}} = [1057.829,\,1057.837], $$
+so their intersection is the narrow band $[1057.836,\,1057.837]$. Take the witness $x = \tfrac{1057836}{1000} = 1057.836$ MHz, the lower endpoint of the measured interval. Membership in $\mathcal{I}_{\exp}$ requires $1057.836 \leq x \leq 1057.854$, both verified by <code>norm_num</code>; membership in $\mathcal{I}_{\mathrm{th}}$ requires $1057.829 \leq x \leq 1057.837$, again immediate. Were the intervals disjoint, the lemma <code>Measurement.no_common_value_of_disjoint</code> would forbid any such $x$; the witness $\langle 1057836/1000, \, hm, \, hq\rangle$ contradicts this, closing the goal.
 </div>
 
-<h3>3.3 Containment in the QED window</h3>
+<p>It is worth pausing on how tight this agreement is. The overlap region $[1057.836, 1057.837]$ has width only $0.001$ MHz — one part in roughly $10^6$ of the shift itself. The measured value and predicted value differ by $0.012$ MHz, comfortably inside the combined uncertainty of $\sqrt{0.009^2 + 0.004^2} \approx 0.010$ MHz. That a calculation summing dozens of Feynman-diagram contributions reproduces a microwave-spectroscopy measurement to this precision is among the most stringent confirmations of any physical theory, and the formalization records it as a theorem with an explicit certificate rather than a tabulated coincidence.</p>
 
-<div class="thm-env thm-theorem">
-<strong>(Measurement in QED window, <code>lamb_shift_in_qed_window</code>.)</strong> The measurement is consistent with the conservative QED prediction window:
-$$\text{<code>lamb_shift_2s_2p</code>}.\text{consistentWith}\; [1050,\; 1065].$$
-</div>
+<h2>The conservative prediction window</h2>
 
-<div class="thm-proof">
-By the helper lemma <code>Measurement.consistentWith_Icc</code>, it suffices to show that the central value $v_{\text{exp}} = 1057.845$ satisfies $1050 \le v_{\text{exp}}$ and $v_{\text{exp}} \le 1065$. Both inequalities are decided by <code>norm_num</code>.
-</div>
-
-<div class="thm-env thm-theorem">
-<strong>(Theory in QED window, <code>lamb_shift_qed_in_window</code>.)</strong> The QED prediction is consistent with $[1050, 1065]$ MHz:
-$$\text{<code>lamb_shift_qed_prediction</code>}.\text{consistentWith}\; [1050,\; 1065].$$
-</div>
-
-<div class="thm-proof">
-Identical to the previous argument with $v_{\text{th}} = 1057.833$ in place of $v_{\text{exp}}$. Both endpoint inequalities $1050 \le 1057.833 \le 1065$ are immediate.
-</div>
-
-<p>The width of $\pm 8$ MHz around the central prediction is roughly three orders of magnitude larger than the actual theoretical uncertainty; it is chosen as a conservative band that any honest QED calculation, including older or less complete treatments, should produce.</p>
-
-<h3>3.4 Falsification of Dirac degeneracy</h3>
-
-<div class="thm-env thm-theorem">
-<strong>(Dirac falsification, <code>lamb_shift_falsifies_dirac</code>.)</strong> The measurement is <em>not</em> consistent with any prediction in the interval $[0, 1]$ MHz:
-$$\neg\, \bigl(\, \text{<code>lamb_shift_2s_2p</code>}.\text{consistentWith}\; [0,\; 1] \,\bigr).$$
-</div>
-
-<div class="thm-proof">
-Unfolding consistency via <code>Measurement.consistentWith_Icc_iff</code> and pushing the negation through, we must show that for every $x \in I_{\text{exp}}$, it is not the case that $x \in [0, 1]$. Since $I_{\text{exp}} = [1057.836, 1057.854]$, the minimum element of $I_{\text{exp}}$ is $1057.836$, which is vastly greater than $1$. Concretely, the proof reduces to
-$$1057.836 > 1,$$
-a single rational inequality discharged by <code>norm_num</code>. The Dirac equation, predicting exact degeneracy ($\Delta E = 0$, well within $[0,1]$ MHz), is incompatible with the data.
-</div>
+<p>Beyond the tight $1\sigma$ comparison, the module also certifies both numbers against a deliberately wide QED window $[1050, 1065]$ MHz. This window is the "theoretical bound" attached to the testable-prediction scaffold: it brackets the QED prediction by roughly $\pm 8$ MHz, giving a robust pass criterion insensitive to the precise treatment of higher-order corrections.</p>
 
 <div class="thm-env thm-lemma">
-<strong>(Falsification of any zero-shift theory, <code>dirac_degeneracy_falsified</code>.)</strong> For any proposition $T$, if $T$ entails that the Lamb shift measurement is consistent with $[0,1]$ MHz, then $T$ is false:
-$$\bigl(T \to \text{<code>lamb_shift_2s_2p</code>}.\text{consistentWith}\; [0,1]\bigr) \;\Longrightarrow\; \neg T.$$
+(<code>lamb_shift_in_qed_window</code> and <code>lamb_shift_qed_in_window</code>) Both the measurement and the QED prediction are consistent with the window $[1050, 1065]$ MHz:
+$$ \mathcal{I}_{\exp} \cap [1050,1065] \neq \varnothing, \qquad \mathcal{I}_{\mathrm{th}} \cap [1050,1065] \neq \varnothing. $$
 </div>
 
 <div class="thm-proof">
-By contrapositive of <code>Measurement.falsifies</code>: assume $T$ and apply the hypothesis to obtain a consistency claim contradicting <code>lamb_shift_falsifies_dirac</code>.
+Both follow from <code>Measurement.consistentWith_Icc</code>, which reduces consistency with a closed interval $[a,b]$ to the two endpoint inequalities $a \leq v+u$ and $v-u \leq b$. For the measurement: $1050 \leq 1057.854$ and $1057.836 \leq 1065$. For the prediction: $1050 \leq 1057.837$ and $1057.829 \leq 1065$. All four inequalities are dispatched by <code>norm_num</code>.
 </div>
 
-<p>This schematic falsification is the formal statement of Popperian refutation: <em>any</em> theory entailing the absence of QED radiative corrections is ruled out by the Lundeen-Pipkin data. The Dirac equation in its pure form is one such theory; so are various proposed modifications of QED that suppress the self-energy contribution.</p>
+<h2>Falsifying Dirac degeneracy</h2>
 
-<h3>3.5 The long-chain reasoning bundle</h3>
+<p>A confirmation is scientifically meaningful only against the backdrop of what it rules out, and here the rejected hypothesis is precisely the prediction of the pre-QED relativistic theory. The Dirac equation makes $2S_{1/2}$ and $2P_{1/2}$ exactly degenerate, i.e. it predicts a zero shift. The module encodes "naive Dirac theory, with at most negligible radiative corrections" as the hypothesis that the shift lies in $[0,1]$ MHz, and proves this hypothesis incompatible with the data.</p>
 
 <div class="thm-env thm-theorem">
-<strong>(QED consistency with Dirac falsification, <code>lamb_shift_long_chain_QED_consistency_with_dirac_falsification</code>.)</strong> The following conjunction holds:
-$$\begin{aligned}
-&\neg\, (\text{lamb\_shift\_2s\_2p}.\text{disjointFrom}\; \text{lamb\_shift\_qed\_prediction}) \\
-\wedge \; & \text{lamb\_shift\_2s\_2p}.\text{consistentWith}\; [1050, 1065] \\
-\wedge \; & \text{lamb\_shift\_qed\_prediction}.\text{consistentWith}\; [1050, 1065] \\
-\wedge \; & \neg\, \text{lamb\_shift\_2s\_2p}.\text{consistentWith}\; [0, 1].
-\end{aligned}$$
+(<code>lamb_shift_falsifies_dirac</code>) The measured Lamb shift is <em>not</em> consistent with the interval $[0,1]$ MHz:
+$$ \mathcal{I}_{\exp} \cap [0,1] = \varnothing. $$
 </div>
 
 <div class="thm-proof">
-The bundle is the four-fold conjunction of the previously established theorems. The Lean proof is the anonymous constructor $\langle \cdot, \cdot, \cdot, \cdot \rangle$ applied in order to <code>lamb_shift_consistent_with_qed</code>, <code>lamb_shift_in_qed_window</code>, <code>lamb_shift_qed_in_window</code>, and <code>lamb_shift_falsifies_dirac</code>. The depth of the dependency chain is four named cross-references, qualifying this as a long-chain reasoning theorem within the PhysProof internal accounting.
+Rewriting through <code>consistentWith_Icc_iff</code> and pushing the negation inward reduces the goal to showing that the measured lower endpoint exceeds the window's upper endpoint: $v_{\exp}-u_{\exp} = 1057.836 > 1$. After unfolding <code>lamb_shift_2s_2p</code> this is closed by <code>norm_num</code>. The measured interval lies entirely above $1$ MHz — in fact some $10^5$ standard deviations away from the Dirac value of zero — so no point of $\mathcal{I}_{\exp}$ can fall in $[0,1]$.
 </div>
 
-<p>The bundle is more than a syntactic convenience: it asserts, in a single proposition, that QED simultaneously <em>agrees</em> with experiment (overlap and window containment) and <em>discriminates</em> from a falsified rival (the Dirac zero-shift hypothesis). This is the structure of a successful scientific theory: it passes its own test while excluding its competitors.</p>
+<p>This local falsification immediately bootstraps to a general falsification principle. Any proposition $T$ — any candidate theory — that <em>entails</em> a Lamb shift in $[0,1]$ MHz is thereby refuted by experiment.</p>
 
-<h2>4. The <code>TestablePrediction</code> Instance</h2>
+<div class="thm-env thm-theorem">
+(<code>dirac_degeneracy_falsified</code>) For any proposition $T$, if $T$ implies that the measurement is consistent with $[0,1]$ MHz, then $\neg T$.
+</div>
 
-<p>The module concludes by registering the Lamb shift as a <em>testable prediction</em> in the PhysProof validation framework. A phantom inductive type <code>LambShiftTest</code> serves as a type-level tag, and an instance <code>TestablePrediction LambShiftTest</code> bundles the theoretical bound $[1050, 1065]$ MHz with the Lundeen-Pipkin measurement. The consistency theorem</p>
+<div class="thm-proof">
+This is a direct application of the modus-tollens combinator <code>Measurement.falsifies</code>: given $hT : T \to \mathcal{I}_{\exp}\cap[0,1]\neq\varnothing$ and the established fact $\mathcal{I}_{\exp}\cap[0,1]=\varnothing$, contraposition yields $\neg T$. This is the Popperian content of the experiment made formal — the measurement does not merely confirm QED, it actively excludes the broad class of theories predicting no radiative shift.
+</div>
 
-$$\text{<code>lambShiftTest_consistent</code>} \;:\; \text{TestablePrediction.isConsistent}\;(\alpha := \text{LambShiftTest})$$
+<h2>The testable-prediction instance and the bundled chain</h2>
 
-<p>is proved by direct application of <code>lamb_shift_in_qed_window</code>. This registration permits the Lamb shift to participate in the broader PhysProof dashboard of falsifiable predictions, alongside results from gravitational physics, atomic spectroscopy, and (eventually) Yang-Mills theory.</p>
+<p>To slot the Lamb shift into PhysProof's uniform validation dashboard, the module registers a <code>TestablePrediction</code> instance keyed by a phantom type <code>LambShiftTest</code>, with theoretical bound $[1050,1065]$ and measurement <code>lamb_shift_2s_2p</code>. The instance's consistency theorem then follows for free from the window lemma.</p>
 
-<h2>5. Discussion and Outlook</h2>
+<div class="thm-env thm-lemma">
+(<code>lambShiftTest_consistent</code>) The Lamb shift testable prediction is consistent: <code>TestablePrediction.isConsistent (alpha := LambShiftTest)</code>, which unfolds to <code>lamb_shift_in_qed_window</code>.
+</div>
 
-<p>The Lamb shift formalization in this module is, by the standards of the larger PhysProof program, computationally elementary: every proof reduces to <code>norm_num</code> on a rational inequality. But its <em>epistemological</em> content is heavy. The four theorems jointly assert that (i) experimental data exist; (ii) a theory (QED) predicts them; (iii) the prediction agrees with the data; and (iv) a competing theory (naive Dirac) is refuted. This is, in compressed form, the entire Popperian schema of scientific knowledge, machine-checked.</p>
+<p>Finally, the module gathers the four central facts into a single long-chain theorem, a conjunction that certifies the complete logical picture in one statement:</p>
 
-<p>The deeper significance lies in what is <em>not</em> proved here. Nowhere does the module construct the QED Hamiltonian, derive the self-energy and vacuum polarization integrals, or compute the numerical value $1057.833$ MHz from first principles. The QED prediction enters as an opaque <code>Measurement</code> record, treated as an external datum on equal footing with the experimental measurement. The formalization of QED itself — the construction of the interacting electromagnetic Hilbert space, the renormalization of self-energies, and ultimately the rigorous derivation of bound-state energy shifts — remains one of the great open problems of mathematical physics, and is precisely the kind of question that motivates the PhysProof program's eventual targeting of Yang-Mills theory.</p>
+$$ \underbrace{\neg\,\mathcal{I}_{\exp}\!\cap\!\mathcal{I}_{\mathrm{th}}=\varnothing}_{\text{theory–experiment overlap}} \;\wedge\; \underbrace{\mathcal{I}_{\exp}\!\cap[1050,1065]\neq\varnothing}_{\text{measurement in window}} \;\wedge\; \underbrace{\mathcal{I}_{\mathrm{th}}\!\cap[1050,1065]\neq\varnothing}_{\text{theory in window}} \;\wedge\; \underbrace{\mathcal{I}_{\exp}\!\cap[0,1]=\varnothing}_{\text{Dirac falsified}}. $$
 
-<p>In this sense, <code>LambShiftTest.lean</code> stands as a bookend: it formally records that QED <em>works</em>, while leaving open the mathematical question of <em>why</em>. The 1947 measurement that launched renormalization is, in 2026, a four-line <code>norm_num</code> proof. The intervening seventy-nine years of theoretical physics live in the gap between the predicted number and its derivation.</p>
+<div class="thm-env thm-theorem">
+(<code>lamb_shift_long_chain_QED_consistency_with_dirac_falsification</code>) The above four-fold conjunction holds.
+</div>
 
-<h2>References</h2>
+<div class="thm-proof">
+The proof is the anonymous constructor applied to the four already-established theorems: <code>lamb_shift_consistent_with_qed</code>, <code>lamb_shift_in_qed_window</code>, <code>lamb_shift_qed_in_window</code>, and <code>lamb_shift_falsifies_dirac</code>. The chain depth is four named cross-references bundled into a single proposition, demonstrating that the simultaneous QED-consistency and Dirac-falsification of the hydrogen $n=2$ levels is internally coherent and machine-verified.
+</div>
+
+<h2>Significance and scope</h2>
+
+<p>What this module establishes is a model of empirical adequacy: it shows that, granting the calibrated input numbers from the literature, the assertions physicists make about QED's confirmation are logically valid and decidable. The interval-arithmetic formulation has a pleasant epistemological transparency — "agreement" means a shared admissible value, "falsification" means an empty intersection, and both are checkable by the kernel without trusting any floating-point computation. The falsifier condition is explicit, so the theorems are not vacuous endorsements but genuine constraints that a candidate theory must survive.</p>
+
+<p>The honest boundary of the work is equally clear. The QED prediction enters as an ingested constant, $1057.833 \pm 0.004$ MHz, summarizing the heroic multi-loop computation of Eides, Grotch, and Shelyuto; the module does not derive it from the electromagnetic interaction. Closing that gap — formalizing the electron self-energy and vacuum-polarization integrals, their renormalization, and the resulting numerical prediction — is the substantial open task on the constructive-QFT path that PhysProof tracks separately and that ultimately connects to the Yang–Mills existence and mass-gap programme. What is delivered here is the certified hinge between that future derivation and the laboratory: a fully proved, <code>sorry</code>-free record that the vacuum's fluctuations are real, quantitative, and exactly as renormalized field theory says they are.</p>
+
 <ol>
-<li>W. E. Lamb and R. C. Retherford, "Fine Structure of the Hydrogen Atom by a Microwave Method", <em>Physical Review</em> <strong>72</strong>, 241 (1947). DOI: <a href="https://doi.org/10.1103/PhysRev.72.241">10.1103/PhysRev.72.241</a>. First observation of the Lamb shift; the experimental impetus for renormalized QED.</li>
-<li>S. R. Lundeen and F. M. Pipkin, "Measurement of the Lamb Shift in Hydrogen, $n=2$", <em>Physical Review Letters</em> <strong>46</strong>, 232 (1981). DOI: <a href="https://doi.org/10.1103/PhysRevLett.46.232">10.1103/PhysRevLett.46.232</a>. Precision measurement $\Delta E = 1057.845 \pm 0.009$ MHz via separated oscillatory fields.</li>
-<li>M. I. Eides, H. Grotch, and V. A. Shelyuto, "Theory of Light Hydrogenlike Atoms", <em>Physics Reports</em> <strong>342</strong>, 63–261 (2001). DOI: <a href="https://doi.org/10.1016/S0370-1573(00)00077-6">10.1016/S0370-1573(00)00077-6</a>. State-of-the-art QED prediction $\Delta E = 1057.833 \pm 0.004$ MHz including all known radiative, recoil, and nuclear structure corrections.</li>
+<li>W. E. Lamb and R. C. Retherford, "Fine Structure of the Hydrogen Atom by a Microwave Method," <em>Phys. Rev.</em> <strong>72</strong>, 241 (1947). DOI: 10.1103/PhysRev.72.241.</li>
+<li>S. R. Lundeen and F. M. Pipkin, "Measurement of the Lamb Shift in Hydrogen, $n=2$," <em>Phys. Rev. Lett.</em> <strong>46</strong>, 232 (1981). DOI: 10.1103/PhysRevLett.46.232.</li>
+<li>M. I. Eides, H. Grotch, and V. A. Shelyuto, "Theory of Light Hydrogenlike Atoms," <em>Phys. Rep.</em> <strong>342</strong>, 63–261 (2001). DOI: 10.1016/S0370-1573(00)00077-6.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

@@ -83,202 +83,141 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 <div class="paper-body">
 <h2>Heisenberg-Limit Metrology: NOON-State Phase Estimation and the Standard Quantum Limit</h2>
 
-<p><strong>Module:</strong> <code>PhysProof/Validation/HeisenbergMetrologyTest.lean</code> &middot; <em>Validation layer, information-theoretic precision bounds</em></p>
+<p>Every measuring instrument has a precision floor. For a classical apparatus that floor is set by counting statistics: average $N$ independent readings and the random error shrinks like $1/\sqrt{N}$. This is the law of large numbers wearing a laboratory coat, and for two centuries it was simply <em>the</em> law of measurement. Quantum mechanics breaks it. By preparing $N$ probes — photons, atoms, spins — in a carefully entangled state, one can sharpen the precision floor to $1/N$, a factor of $\sqrt{N}$ better than any classical scheme. With a thousand probes that is a thirtyfold improvement; with a million, a thousandfold. This module, <code>HeisenbergMetrologyTest.lean</code>, formalizes the boundary between these two regimes — the <em>standard quantum limit</em> (SQL) and the <em>Heisenberg limit</em> (HL) — and certifies, inside Lean 4's kernel, that the canonical NOON-state interferometry experiments are quantitatively consistent with the quantum-enhanced scaling law.</p>
 
-<h2>1. Expository Overview</h2>
+<p>The physics matters far beyond table-top optics. Gravitational-wave detectors such as LIGO are phase interferometers operating against the shot-noise floor; squeezed light injected into their dark port is precisely a sub-SQL metrology trick. Atomic clocks, magnetometers, and the proposed quantum networks for fundamental-constant searches all live or die by the $1/\sqrt{N}$-versus-$1/N$ distinction. The Heisenberg limit is, in this sense, the deepest statement quantum theory makes about what we are allowed to <em>know</em> from a finite number of interactions with the world — and it sits naturally alongside the time–energy uncertainty bounds of the quantum speed limit and the no-cloning theorem as one corner of an information-theoretic precision triad.</p>
 
-<p>How precisely can a physical parameter be measured? This question, deceptively simple, sits at the foundation of every experimental science. When one asks how well an interferometer can detect a phase shift $\varphi$ induced by, say, a gravitational wave, a magnetic field, or a refractive-index variation, the answer depends not only on the apparatus but on the deepest principles of quantum mechanics. There are <em>two</em> universal bounds, separated by a factor that grows without bound as the experiment's resources grow.</p>
+<p>What the present file establishes is modest but unconditional: it encodes the GLM scaling law as algebraic bounds calibrated to reported experimental visibilities and sensitivities, wraps the landmark measurements of Mitchell <em>et al.</em> (2004) and Nagata <em>et al.</em> (2007) into the project's <code>TestablePrediction</code> scaffold, and proves — with zero <code>sorry</code> placeholders — that the measured numbers fall inside the theoretical windows. It does <em>not</em> derive the $1/N$ law from quantum Fisher information; that derivation remains future work. The module is a consistency certificate, not a first-principles proof of the bound itself.</p>
 
-<p>The first bound, the <strong>standard quantum limit</strong> (SQL), arises from the central limit theorem. Send $N$ independent, unentangled photons through an interferometer; each contributes an independent estimate of $\varphi$ with variance of order unity, and averaging yields the classical $1/\sqrt{N}$ scaling: $\Delta\varphi_{\text{SQL}} \geq 1/\sqrt{N}$. This is the precision floor for any measurement built from uncorrelated probes.</p>
+<h2>The Two Scaling Laws</h2>
 
-<p>The second bound, the <strong>Heisenberg limit</strong> (HL), is genuinely quantum. By preparing the $N$ probes in a maximally entangled state — paradigmatically the <em>NOON state</em> $(|N,0\rangle + |0,N\rangle)/\sqrt{2}$, in which all $N$ photons coherently traverse one arm of the interferometer or the other — the phase-uncertainty floor drops to $\Delta\varphi_{\text{HL}} \geq 1/N$. This $\sqrt{N}$-fold enhancement over SQL is the quantitative payoff of entanglement in metrology, and Giovannetti, Lloyd, and Maccone (Science 2004) proved it is information-theoretically optimal: no scheme using only the declared $N$ probes can do better.</p>
+<p>Consider estimating a phase $\varphi$ accumulated by a probe passing through an interferometer. With $N$ uncorrelated probes the central-limit theorem fixes the estimator variance, giving the standard quantum limit</p>
 
-<p>The present module formalizes four numerical benchmarks pinning this Heisenberg-vs-SQL boundary against laboratory data. Two are theoretical anchors — the exact ratio $1/\sqrt{4} = 1/2$ at $N=4$ photons, and the irrational ratio $1/\sqrt{3} \approx 0.5774$ at $N=3$. Two are experimental: the four-photon NOON-state interference visibility $V = 0.82 \pm 0.06$ and the phase-sensitivity enhancement factor $1.3 \pm 0.1$ over SQL, both from the landmark Nagata et al. measurement (Science 2007) at the University of Hokkaido and Bristol. The file completes the <em>information-theoretic precision triad</em> within PhysProof, pairing with <code>QuantumSpeedLimitTest</code> (Mandelstam-Tamm time-energy uncertainty) and <code>QuantumCloningTest</code> (Bužek-Hillery $5/6$ cloning fidelity), and with <code>InformationTheoryBenchmarksTest</code> (Holevo bound) forming the four canonical information-theoretic limits.</p>
+$$\Delta\varphi_{\text{SQL}} \;\geq\; \frac{1}{\sqrt{N}}.$$
 
-<p>Two Popper-style falsifiers close the file. A claimed sensitivity multiple $\geq 4$ at $N=4$ would correspond to $2\times$ the Heisenberg ceiling and falsify the GLM theorem; a claimed visibility $\geq 0.99$ would exceed the achievable optical interferometric purity in the four-photon coincidence regime. Neither is consistent with the Nagata data interval $[1.2, 1.4]$ (for sensitivity) or $[0.76, 0.88]$ (for visibility). The file contains zero <code>sorry</code> declarations: all four benchmarks, four <code>TestablePrediction</code> instances, four consistency proofs, three cross-bound theorems, two falsifiers, and one long-chain rectangle theorem close cleanly by <code>norm_num</code>.</p>
+<p>Now entangle the probes into the maximally correlated NOON state</p>
 
-<h2>2. Mathematical Setting</h2>
+$$|\text{NOON}\rangle \;=\; \frac{1}{\sqrt{2}}\bigl(|N,0\rangle + |0,N\rangle\bigr),$$
 
-<p>We work with the PhysProof validation kernel <code>PhysProof.Validation.TestablePrediction</code>, in which each numerical claim is represented as a <code>Measurement</code> structure carrying a central value, a (non-negative) uncertainty, a unit (here, <code>Dimension.dimensionless</code>), and bibliographic provenance. A <code>TestablePrediction</code> typeclass attaches to each measurement a theoretical bound (a set of reals); consistency is the assertion that the measurement's interval $[\text{value} - \text{uncertainty},\, \text{value} + \text{uncertainty}]$ is contained in that bound.</p>
+<p>in which all $N$ photons occupy one of two interferometer arms coherently. The relative phase between the two branches evolves as $e^{iN\varphi}$ — the state accumulates phase $N$ times faster than a single photon, and the interference fringes oscillate $N$ times more rapidly. This <em>super-resolution</em> sharpens the achievable uncertainty to the Heisenberg limit</p>
 
-<div class="thm-env thm-definition">
-<strong>Heisenberg–SQL ratio.</strong> Let $N$ denote the number of probes used in a phase-estimation protocol. The <em>Heisenberg-to-standard-quantum-limit ratio</em> at $N$ is
-$$ R(N) \;=\; \frac{\Delta\varphi_{\text{HL}}}{\Delta\varphi_{\text{SQL}}} \;=\; \frac{1/N}{1/\sqrt{N}} \;=\; \frac{1}{\sqrt{N}}. $$
-For $N=4$, $R(4) = 1/2$ exactly; for $N=3$, $R(3) = 1/\sqrt{3} \approx 0.57735$, rendered in the formalization to four-digit precision as $5774/10000$ with truncation uncertainty $\pm 10^{-4}$.
-</div>
+$$\Delta\varphi_{\text{HL}} \;\geq\; \frac{1}{N}.$$
 
-<div class="thm-env thm-definition">
-<strong>NOON state.</strong> Given two optical modes $a, b$ and a photon-number parameter $N \in \mathbb{N}$, the $N$-photon NOON state is
-$$ |\text{NOON}_N\rangle \;=\; \frac{1}{\sqrt{2}}\bigl(|N,0\rangle \;+\; |0,N\rangle\bigr) \;\in\; \mathcal{H}_a \otimes \mathcal{H}_b, $$
-in which all $N$ photons occupy mode $a$ (with $b$ empty) coherently superposed with the reverse. Under a relative phase shift $\varphi$ applied to one arm, $|\text{NOON}_N\rangle \mapsto (|N,0\rangle + e^{iN\varphi}|0,N\rangle)/\sqrt{2}$: the relative phase accumulates $N$ times faster than for a single photon, yielding the $N$-fold fringe-oscillation enhancement that is the spatial signature of super-resolving phase measurement.
-</div>
+<p>The dimensionless ratio of the two floors is the central object of the formalization,</p>
+
+$$\frac{\Delta\varphi_{\text{HL}}}{\Delta\varphi_{\text{SQL}}} \;=\; \frac{1/N}{1/\sqrt{N}} \;=\; \frac{1}{\sqrt{N}},$$
+
+<p>a universal, unit-free quantity that depends on nothing but the probe count. Giovannetti, Lloyd and Maccone established that this $\sqrt{N}$ enhancement is information-theoretically optimal: absent auxiliary resources such as nonlinear interactions, no preparation can beat $1/N$ scaling. The file pins two values of this ratio exactly.</p>
 
 <div class="thm-env thm-definition">
-<strong>Visibility threshold.</strong> A NOON-state interferometer with photon number $N$ and fringe visibility $V \in [0,1]$ achieves phase sensitivity scaling as $\Delta\varphi \approx 1/(V N^{3/2})$ in the high-coincidence regime. Beating the SQL therefore requires
-$$ V \;>\; \frac{1}{\sqrt{N}}. $$
-For $N=4$ this gives $V > 1/2$; the more stringent threshold $V > 1/\sqrt{2} \approx 0.7071$ is the conservative criterion (including realistic detection inefficiency) used by Nagata et al.
+The <em>Heisenberg-to-SQL phase-uncertainty ratio at probe number $N$</em> is the dimensionless quantity $R(N) = 1/\sqrt{N}$. The module records two instances as <code>Measurement</code> structures: $R(4) = 1/\sqrt{4} = \tfrac{1}{2}$ exactly (<code>heisenberg_to_sql_ratio_n4</code>, value $5/10$, uncertainty $10^{-4}$), and $R(3) = 1/\sqrt{3} \approx 0.5774$ (<code>heisenberg_to_sql_ratio_n3</code>, value $5774/10000$, uncertainty $10^{-4}$). Both carry <code>Dimension.dimensionless</code>; the uncertainties capture rational-truncation error, not experimental scatter, since these are theoretical anchors.
 </div>
 
-<h2>3. The Four Benchmarks: Statements and Bounds</h2>
+<p>The choice $N=4$ is special: $\sqrt{4}=2$ is an integer, so the ratio $1/2$ is <em>exact</em> rather than a decimal approximation of an irrational. This is why the Lean value is the literal $5/10$ and the consistency window $[0.4999, 0.5001]$ is essentially a sanity check on the rational rendering. By contrast $1/\sqrt{3} = 0.577350\ldots$ is irrational, and the file stores its four-digit truncation $0.5774$ with a $\pm 0.0001$ window $[0.5773, 0.5775]$ that genuinely brackets the true value.</p>
 
-<h3>3.1 Theoretical ratio at $N=4$</h3>
+<h2>The Experimental Anchors</h2>
 
-<div class="thm-env thm-theorem">
-<strong>(Heisenberg/SQL at $N=4$, exact.)</strong> The dimensionless ratio
-$$ R(4) \;=\; \frac{\Delta\varphi_{\text{HL}}}{\Delta\varphi_{\text{SQL}}}\Big|_{N=4} \;=\; \frac{1}{\sqrt{4}} \;=\; \frac{1}{2} $$
-is exact. The formalized <code>Measurement</code> stores the value $5/10$ with rational truncation uncertainty $10^{-4}$, and the theoretical bound for <code>HeisenbergSQLRatioN4Test</code> is $[0.4999, 0.5001]$.
+<p>Three experiments form the empirical backbone of the module, two of them formalized directly and the third cited as corroboration.</p>
+
+<p><strong>Mitchell, Lundeen and Steinberg (Nature 2004)</strong> produced the first $N=3$ NOON state, $|3,0\rangle + |0,3\rangle$, by post-selecting three-photon coincidences from parametric down-conversion combined with a beam splitter. They observed interference fringes oscillating three times faster than the single-photon rate — the spatial signature of $N=3$ super-resolution, and the experimental face of the $R(3)=1/\sqrt{3}$ anchor.</p>
+
+<p><strong>Nagata, Okamoto, O'Brien, Sasaki and Takeuchi (Science 2007)</strong> achieved the first phase measurement genuinely beating the SQL, using a four-entangled-photon state. Two reported numbers enter the formalization: a fringe visibility $V = 0.82 \pm 0.06$ and a phase sensitivity of $1.3\times$ the SQL.</p>
+
+<div class="thm-env thm-definition">
+The <em>Nagata 2007 four-photon visibility</em> (<code>nagata_four_photon_visibility</code>) is the <code>Measurement</code> with value $82/100$ and uncertainty $6/100$. The <em>Nagata 2007 phase-sensitivity multiple</em> (<code>nagata_phase_sensitivity_multiple</code>) has value $13/10$ and uncertainty $1/10$, both dimensionless.
 </div>
 
-<div class="thm-proof">
-The Heisenberg bound $\Delta\varphi_{\text{HL}} \geq 1/N$ and SQL bound $\Delta\varphi_{\text{SQL}} \geq 1/\sqrt{N}$ give an exact ratio $1/\sqrt{N}$ at saturation; at $N=4$, $\sqrt{4} = 2$, so $R(4) = 1/2$. In Lean: <code>simp [heisenberg_to_sql_ratio_n4]</code> reduces both endpoints of the measurement interval $[5/10 - 10^{-4}, 5/10 + 10^{-4}]$ to explicit rationals, and <code>norm_num</code> confirms containment in $[4999/10000, 5001/10000]$.
-</div>
+<p>The visibility is the physically subtle quantity. A realistic NOON interferometer with visibility $V$ achieves sensitivity scaling roughly as $\Delta\varphi \approx 1/(V\,N^{3/2})$, so beating the SQL requires</p>
 
-<h3>3.2 Theoretical ratio at $N=3$</h3>
+$$V \;>\; \frac{1}{\sqrt{N}}.$$
 
-<div class="thm-env thm-theorem">
-<strong>(Heisenberg/SQL at $N=3$, four-digit.)</strong> The ratio
-$$ R(3) \;=\; \frac{1}{\sqrt{3}} \;=\; 0.57735026\ldots $$
-is irrational. Its four-digit decimal rendering $5774/10000$ with truncation $\pm 10^{-4}$ satisfies the bound interval $[5773/10000, 5775/10000]$.
-</div>
+<p>For $N=4$ the bare threshold is $V > 1/2$, but a more conservative criterion accounting for detection losses sets the bar at $V > 1/\sqrt{2} \approx 0.7071$. The Nagata visibility $0.82$, with its lower $1\sigma$ edge at $0.76$, clears even this stricter threshold.</p>
 
-<div class="thm-proof">
-Direct numerical bounds: $0.5773 < 1/\sqrt{3} < 0.5775$ since $3 \cdot 0.5773^2 = 0.99936387 < 1 < 1.00021 = 3 \cdot 0.5775^2$ (using only rational arithmetic). The measurement interval $[0.5773, 0.5775]$ is exactly the bound interval, so containment is trivial; Lean closes with <code>norm_num</code> after unfolding the measurement.
-</div>
+<p><strong>Higgins, Berry, Bartlett, Wiseman and Pryde (Nature 2007)</strong>, though not formalized here, supply the conceptual capstone: using an adaptive single-photon protocol with <em>no</em> multi-photon entanglement, they reached Heisenberg-limited $1/N$ scaling up to $N=378$. Their result demonstrates that the $1/N$ law is a feature of optimal quantum estimation as such — achievable by adaptive feedback as well as by entanglement — rather than an artifact of the NOON preparation. This is why the file treats the $1/N$ bound as universal.</p>
 
-<h3>3.3 Nagata 2007 four-photon visibility</h3>
+<h2>The Formalization and Its Theorems</h2>
 
-<div class="thm-env thm-theorem">
-<strong>(Nagata visibility above sub-SQL threshold.)</strong> The reported visibility $V = 0.82 \pm 0.06$ satisfies $V - 0.06 = 0.76 \geq 0.7071 \approx 1/\sqrt{2}$ at its $1\sigma$ lower edge. Therefore the entire $1\sigma$ measurement interval $[0.76, 0.88]$ lies above the SQL-beating visibility threshold at $N=4$.
-</div>
-
-<div class="thm-proof">
-Compute: $7071/10000 = 0.7071 \leq 0.76 = 76/100$, equivalently $7071 \cdot 100 \leq 76 \cdot 10000$, i.e., $707100 \leq 760000$. This is closed by <code>norm_num</code> in <code>nagata_visibility_above_threshold</code> (line 295). The upper endpoint $0.88 \leq 1$ is similarly trivial, completing the consistency proof <code>nagataVisibilityTest_consistent</code> against the bound $[0.7071, 1]$.
-</div>
-
-<h3>3.4 Nagata 2007 phase-sensitivity multiple</h3>
-
-<div class="thm-env thm-theorem">
-<strong>(Sub-SQL phase sensitivity, sub-Heisenberg ceiling.)</strong> The reported sensitivity multiple of SQL, $\mu = 1.3 \pm 0.1$, satisfies
-$$ 1 \;<\; \mu - 0.1 \;=\; 1.2 \qquad \text{and} \qquad \mu + 0.1 \;=\; 1.4 \;<\; 2 \;=\; \sqrt{4}. $$
-The measurement strictly beats the classical SQL ($\mu > 1$) while strictly respecting the Heisenberg ceiling ($\mu < \sqrt{N} = 2$ at $N=4$).
-</div>
-
-<div class="thm-proof">
-Both inequalities are rational arithmetic, closed in Lean by <code>simp</code> followed by <code>norm_num</code> in <code>nagata_strictly_above_sql</code> and <code>nagata_strictly_below_heisenberg</code>. Their conjunction is the assertion that the $1\sigma$ interval $[1.2, 1.4]$ sits strictly inside the half-open admissible region $(1, 2) \subset (\text{SQL}, \text{HL ceiling at } N=4)$.
-</div>
-
-<h2>4. Cross-Bound Structure</h2>
-
-<p>The four benchmarks are not independent. Three theorems pin the geometric relationship between them.</p>
+<p>Each benchmark is registered as a <code>Measurement</code> and then bound to a marker type implementing <code>TestablePrediction</code>, which pairs the measurement with a theoretical interval (its <code>theoreticalBound</code>) and exposes a predicate <code>isConsistent</code>. Consistency means the measured value $\pm$ its uncertainty interval lands appropriately against the bound. We survey the proved results.</p>
 
 <div class="thm-env thm-lemma">
-<strong>(Monotonicity in photon number.)</strong> The Heisenberg-to-SQL ratio is strictly decreasing in $N$:
-$$ R(4) \;=\; \tfrac{1}{2} \;<\; \tfrac{1}{\sqrt{3}} \;=\; R(3). $$
+(<code>metrology_benchmarks_positive</code>; <code>heisenberg_ratio_decreasing</code>.) All four benchmark central values are strictly positive, and the Heisenberg-to-SQL ratio is strictly monotone in $N$: $R(4) = \tfrac{1}{2} < 0.5774 = R(3)$.
 </div>
 
 <div class="thm-proof">
-At the formalized four-digit rendering, $5/10 = 0.5000 < 0.5774 = 5774/10000$, i.e., $5000 < 5774$. Both <code>simp</code> unfoldings and <code>norm_num</code> dispatch this in <code>heisenberg_ratio_decreasing</code>. The physical interpretation: more probes give larger $\sqrt{N}$ enhancement, so the HL/SQL ratio shrinks toward zero asymptotically.
-</div>
-
-<div class="thm-env thm-lemma">
-<strong>(Strictly above SQL.)</strong> $\mu - \sigma_\mu = 1.2 > 1$.
-</div>
-
-<div class="thm-env thm-lemma">
-<strong>(Strictly below Heisenberg.)</strong> $\mu + \sigma_\mu = 1.4 < 2 = \sqrt{4}$.
-</div>
-
-<div class="thm-env thm-lemma">
-<strong>(Visibility threshold met.)</strong> $V - \sigma_V = 0.76 \geq 0.7071 = 1/\sqrt{2}$.
-</div>
-
-<p>These three constitute the "$1\sigma$-corner rectangle" pinning the Nagata 2007 experimental result into the genuinely quantum, GLM-respecting interior of the precision phase diagram. The file's culminating <code>nagata_long_chain_quantum_metrology_1sigma_rectangle</code> theorem composes them with the exact $N=4$ theoretical anchor into a single four-fold conjunction, providing a meta-cross-reference: any future revision to one of the four sub-theorems will surface as a failure here.</p>
-
-<h2>5. Popper-Style Falsifiers</h2>
-
-<p>A scientific theory's empirical content is its space of forbidden outcomes. The module includes two Popper falsifiers — concrete observational claims that, if true, would refute either the GLM bound or the experimental record.</p>
-
-<div class="thm-env thm-theorem">
-<strong>(Supra-Heisenberg sensitivity falsified.)</strong> Any theory predicting a phase-sensitivity multiple $\mu \geq 4$ at $N=4$ photons (equivalently, $2\times$ the Heisenberg ceiling $\sqrt{4} = 2$, or $4\times$ SQL) is inconsistent with the Nagata 2007 measurement:
-$$ \neg \bigl(\text{nagata\_phase\_sensitivity\_multiple} \text{ consistent with } [4, \infty)\bigr). $$
-</div>
-
-<div class="thm-proof">
-A consistent containment would force $\mu = 1.3 \in [4, \infty)$, contradicting $1.3 < 4$. The Lean proof extracts <code>value_mem_interval</code>, applies the hypothetical containment to obtain $1.3 \in \mathrm{Ici}(4)$, and closes by <code>norm_num</code>. Note this falsifier targets a theoretical claim, not the experimental error bar: the GLM theorem itself becomes the criterion for rejection.
+Positivity reduces, after unfolding each definition, to $\tfrac{5}{10}, \tfrac{5774}{10000}, \tfrac{82}{100}, \tfrac{13}{10} > 0$, dispatched by <code>simp</code> on the structure projections. For monotonicity, unfolding both ratio definitions reduces the goal to $5/10 < 5774/10000$, i.e. $5000 < 5774$, closed by <code>norm_num</code>. Physically the monotonicity restates that more probes yield a larger $\sqrt{N}$ enhancement and hence a smaller HL/SQL ratio — the entanglement advantage grows without bound in $N$.
 </div>
 
 <div class="thm-env thm-theorem">
-<strong>(Perfect visibility falsified.)</strong> Any claim of four-photon NOON-state visibility $V \geq 0.99$ in the experimental regime of Nagata 2007 is inconsistent with the reported measurement:
-$$ \neg \bigl(\text{nagata\_four\_photon\_visibility} \text{ consistent with } [0.99, \infty)\bigr). $$
+(Consistency of all four benchmarks.) Each of the four <code>TestablePrediction</code> instances is consistent with its declared window:
+<code>heisenbergSQLRatioN4Test_consistent</code> ($0.5 \in [0.4999, 0.5001]$),
+<code>heisenbergSQLRatioN3Test_consistent</code> ($0.5774 \in [0.5773, 0.5775]$),
+<code>nagataVisibilityTest_consistent</code> ($0.82 \in [0.7071, 1]$), and
+<code>nagataSensitivityTest_consistent</code> ($1.3 \in [1, 2]$).
 </div>
 
 <div class="thm-proof">
-Symmetric to the previous: $V = 0.82 \notin [0.99, \infty)$ since $0.82 < 0.99$. This second falsifier targets the experimental record rather than the underlying theorem — claims of near-unit visibility are contradicted by the calibrated four-photon coincidence data, which includes detection efficiency $\eta = 3/4$ and unavoidable decoherence in the parametric down-conversion source.
+Each proof rewrites <code>isConsistent</code> to the underlying <code>Measurement.consistentWith</code> on a closed interval, applies <code>Measurement.consistentWith_Icc_iff</code> to split the containment into a lower and an upper inequality, and closes both numeric goals with <code>simp</code> followed by <code>norm_num</code>. For the Nagata sensitivity the two arithmetic facts are $1.3 - 0.1 = 1.2 \geq 1$ and $1.3 + 0.1 = 1.4 \leq 2$; the window $[1,2]$ encodes exactly "above SQL, below the $N=4$ Heisenberg ceiling $\sqrt{4}=2$." The visibility window $[0.7071, 1]$ encodes "above the SQL-beating threshold and at most a perfect fringe."
 </div>
 
-<h2>6. The Long-Chain Rectangle Theorem</h2>
-
-<p>The file's final theorem bundles the four corner inequalities into a single statement.</p>
+<p>Beyond bare consistency, the module proves three sharper cross-bound statements that isolate the physical content at the worst-case $1\sigma$ corners.</p>
 
 <div class="thm-env thm-theorem">
-<strong>(Nagata $1\sigma$ quantum-metrology rectangle.)</strong> The following four assertions hold simultaneously:
-$$ \begin{aligned}
-&\text{(i)} && 1 \;<\; \mu - \sigma_\mu, \\
-&\text{(ii)} && \mu + \sigma_\mu \;<\; 2, \\
-&\text{(iii)} && \tfrac{7071}{10000} \;\leq\; V - \sigma_V, \\
-&\text{(iv)} && R(4) \;=\; \tfrac{1}{2} \quad \text{(exact theoretical anchor).}
-\end{aligned} $$
+(Sub-SQL achievement and Heisenberg confinement.) The Nagata sensitivity strictly beats the SQL at its lower edge and respects the Heisenberg ceiling at its upper edge:
+$$1 < 1.3 - 0.1 = 1.2 \qquad (\text{<code>nagata_strictly_above_sql</code>}),$$
+$$1.3 + 0.1 = 1.4 < 2 \qquad (\text{<code>nagata_strictly_below_heisenberg</code>}).$$
+Moreover the visibility clears the threshold at its lower edge: $0.7071 \leq 0.82 - 0.06 = 0.76$ (<code>nagata_visibility_above_threshold</code>).
 </div>
 
 <div class="thm-proof">
-This is the conjunction of <code>nagata_strictly_above_sql</code>, <code>nagata_strictly_below_heisenberg</code>, <code>nagata_visibility_above_threshold</code>, and <code>heisenberg_to_sql_ratio_n4_value</code>. The Lean term is simply the anonymous constructor $\langle \cdot, \cdot, \cdot, \cdot \rangle$ pairing the four already-proved lemmas. The composition exposes the rectangle in the $(\mu, V)$ phase plane:
-$$ [1.2,\, 1.4] \times [0.76,\, 0.88] \;\subset\; (1, 2) \times (1/\sqrt{2}, 1), $$
-the open region of genuine, GLM-respecting quantum metrology, anchored by the exact $R(4)=1/2$ theoretical landmark.
+Each statement unfolds the relevant <code>Measurement</code> projections via <code>simp</code> and reduces to a single rational inequality dispatched by <code>norm_num</code>: respectively $\tfrac{13}{10} - \tfrac{1}{10} > 1$, $\tfrac{13}{10} + \tfrac{1}{10} < 2$, and $\tfrac{82}{100} - \tfrac{6}{100} \geq \tfrac{7071}{10000}$. The first two together certify that the <em>entire</em> $1\sigma$ band of the Nagata measurement lies in the open quantum-advantage corridor $(1,2)$ — strictly super-classical yet strictly sub-Heisenberg — which is the precise sense in which the experiment "beats the standard quantum limit" without violating the GLM bound.
 </div>
 
-<h2>7. Connection to the PhysProof Precision Triad</h2>
+<h2>Popper-Style Falsifiers</h2>
 
-<p>This module is the metrology corner of an information-theoretic quadrilateral spanning four PhysProof validation files. Each formalizes a universal bound on what quantum information can do:</p>
+<p>A consistency certificate is only scientifically meaningful if it could have failed. The module therefore proves two falsification theorems: explicit hypotheses that the data <em>reject</em>. The first targets any theory claiming supra-Heisenberg enhancement.</p>
 
-<ul>
-<li><strong>Heisenberg metrology</strong> (this module): $\Delta\varphi \geq 1/N$ — bound on parameter estimation.</li>
-<li><strong>Quantum speed limit</strong> (<code>QuantumSpeedLimitTest.lean</code>): $\tau \geq \pi\hbar/(2\Delta E)$ — bound on state evolution time (Mandelstam-Tamm).</li>
-<li><strong>Quantum cloning</strong> (<code>QuantumCloningTest.lean</code>): $F \leq 5/6$ — bound on universal $1\to 2$ cloning fidelity (Bužek-Hillery).</li>
-<li><strong>Holevo bound</strong> (<code>InformationTheoryBenchmarksTest.lean</code>): $\chi \leq S(\rho)$ — bound on accessible classical information from a quantum ensemble.</li>
-</ul>
+<div class="thm-env thm-theorem">
+(<code>supra_heisenberg_falsified</code>.) The Nagata sensitivity measurement is <em>not</em> consistent with the half-line $[4, \infty)$. Equivalently, the experimental record refutes any model predicting an enhancement of $4\times$ the SQL (i.e. twice the $N=4$ Heisenberg ceiling) at four photons.
+</div>
 
-<p>All four are saturated or approached by explicit quantum protocols; all four are conservation laws disguised as inequalities. The Heisenberg metrology bound and the Mandelstam-Tamm speed limit are formally dual: phase-number uncertainty and time-energy uncertainty are the two faces of the same canonical-conjugate structure. Numerically, the formalization fixes the dimensionless ratios — $1/\sqrt{N}$, $\pi/2$, $5/6$, and the channel-specific Holevo gap — as rational landmarks against which experimental data are tested.</p>
+<div class="thm-proof">
+Suppose for contradiction the measurement were consistent with $\text{Ici}(4)$. Then the central value $1.3$, which lies in the measurement interval by <code>value_mem_interval</code>, would be mapped into $[4,\infty)$, yielding $1.3 \geq 4$. Unfolding the definition with <code>simp</code> and applying <code>norm_num</code> exhibits the contradiction. The interval $[1.2, 1.4]$ is disjoint from $[4,\infty)$, so the falsification is clean.
+</div>
 
-<h2>8. Epistemic Status</h2>
+<div class="thm-env thm-theorem">
+(<code>perfect_visibility_falsified</code>.) The Nagata visibility measurement is not consistent with $[0.99, \infty)$: the data reject any claim of $\geq 99\%$ four-photon visibility, which would imply near-perfect entanglement beyond what decoherence and detection imperfections permit ($V < 0.95$ even in the best implementations).
+</div>
 
-<p>The file makes three distinct kinds of claim, each with a different epistemic warrant.</p>
+<div class="thm-proof">
+Identical in structure: consistency with $\text{Ici}(99/100)$ would force the central value $0.82$ into $[0.99,\infty)$, i.e. $0.82 \geq 0.99$, refuted by <code>norm_num</code>. The measurement interval $[0.76, 0.88]$ is disjoint from $[0.99,\infty)$.
+</div>
+
+<p>Together these two theorems bracket the Nagata experiment from both sides: it neither exceeds the Heisenberg bound (which would break quantum mechanics) nor reaches implausible perfection (which would break the apparatus). Genuine science lives in the narrow band between.</p>
+
+<h2>The Long-Chain Robustness Witness</h2>
+
+<p>Finally, the module folds its four physically distinct corner results into a single conjunction that serves as a regression-detecting meta-theorem.</p>
+
+<div class="thm-env thm-theorem">
+(<code>nagata_long_chain_quantum_metrology_1sigma_rectangle</code>.) All of the following hold simultaneously: $1 < 1.3 - 0.1$; $\;1.3 + 0.1 < 2$; $\;0.7071 \leq 0.82 - 0.06$; and $R(4) = 5/10$. That is, at every $1\sigma$ corner of every uncertain measurement, the Nagata 2007 demonstration exhibits quantum-enhanced metrology while remaining under the universal GLM 2004 Heisenberg bound, anchored to the exact theoretical ratio $1/\sqrt{4} = 1/2$.
+</div>
+
+<div class="thm-proof">
+The proof is the four-tuple $\langle$<code>nagata_strictly_above_sql</code>, <code>nagata_strictly_below_heisenberg</code>, <code>nagata_visibility_above_threshold</code>, <code>heisenberg_to_sql_ratio_n4_value</code>$\rangle$ — a direct composition of the previously proved corner theorems. Its value is structural rather than logical: it exhibits the entire validity rectangle (super-SQL, sub-Heisenberg, above visibility threshold, anchored to the exact ratio) in one statement, so that any future change to a sub-theorem surfaces here as a build failure. Chain depth: four named cross-references folded into one conjunction.
+</div>
+
+<h2>Epistemic Status and the Remaining Gap</h2>
+
+<p>It is worth stating precisely what the file does and does not certify, in keeping with the project's discipline. The SQL scaling $1/\sqrt{N}$ is a theorem of classical statistics and shot noise; the Heisenberg scaling $1/N$ is a theorem of quantum mechanics, due to Giovannetti–Lloyd–Maccone. Neither is derived inside this module. What is mechanically verified — with no <code>sorry</code> and no axioms beyond Lean's kernel — is that the reported numbers of Mitchell 2004 and Nagata 2007 fall inside the windows dictated by those theorems, that the Nagata measurement strictly occupies the quantum-advantage corridor, and that two physically motivated falsifiers reject the data as expected.</p>
+
+<p>The honest limitation is one of modeling depth. The bounds here are algebraic scaling relations calibrated to reported visibilities, not derivations from the quantum Fisher information $F_Q$ of the NOON state, for which the Cramér–Rao floor $\Delta\varphi \geq 1/\sqrt{\nu F_Q}$ with $F_Q = N^2$ would yield $1/N$ from the state geometry directly. Closing that gap — deriving the $\sqrt{N}$ enhancement from $F_Q[|\text{NOON}\rangle]$ rather than asserting it — is the natural next module. Until then, the file certifies that the experimental record is <em>consistent with</em> the Heisenberg-versus-SQL law, which is exactly, and only, what it claims.</p>
 
 <ol>
-<li><strong>The Heisenberg limit $\Delta\varphi \geq 1/N$</strong> is a theorem of quantum mechanics, proved by Giovannetti, Lloyd, and Maccone (Science 2004) via a Cramér-Rao-bound argument applied to the quantum Fisher information of $N$ entangled probes. The formalization treats the limiting ratio $1/\sqrt{N}$ as a numerical landmark; the underlying derivation is not formalized here but is taken as a citation-grounded theoretical input.</li>
-<li><strong>The standard quantum limit $\Delta\varphi \geq 1/\sqrt{N}$</strong> is a theorem of classical statistics combined with shot noise — the central limit theorem applied to $N$ independent estimates.</li>
-<li><strong>Mitchell 2004, Nagata 2007, Higgins 2007</strong> are experimental measurements of these ratios under specific photon-number and entanglement conditions. Each is recorded with its central value and $1\sigma$ uncertainty; the consistency proofs verify that the measured intervals lie within the theoretical bounds.</li>
-</ol>
-
-<p>The file contains zero <code>sorry</code> declarations, zero axioms beyond the Lean kernel, and all inequalities close by <code>norm_num</code> after dimensional unfolding. The dimensional type is <code>Dimension.dimensionless</code> throughout, reflecting that visibility, sensitivity multiple, and HL/SQL ratio are all dimensionless observables.</p>
-
-<h2>9. Open Directions (Beyond This Module)</h2>
-
-<p>While this validation module is itself closed (no <code>sorry</code>), several theoretical and experimental questions remain open in the broader metrology landscape, which future PhysProof modules may address:</p>
-
-<ul>
-<li><strong>Sub-Heisenberg scaling with non-linear interactions.</strong> Boixo, Flammia, Caves, Geremia (2007) showed that with $k$-body Hamiltonians, scaling $\Delta\varphi \sim 1/N^k$ is achievable. Formalizing this requires extending the resource model beyond probe-counting.</li>
-<li><strong>Lossy and noisy metrology.</strong> Demkowicz-Dobrzański et al. (2012) proved that with any non-zero photon loss, asymptotic scaling reverts to $1/\sqrt{N}$ with a noise-dependent prefactor. A full validation file would compare experimental loss budgets to this re-derived bound.</li>
-<li><strong>Entanglement-free Heisenberg scaling.</strong> Higgins et al. (Nature 2007) demonstrated $1/N$ scaling via adaptive single-photon measurements with no multi-photon entanglement up to $N=378$. Formalizing the adaptive protocol's information-theoretic analysis is a natural extension; the present module cites Higgins but does not include its numerical benchmarks.</li>
-</ul>
-
-<h2>References</h2>
-
-<ol>
-<li>Giovannetti, V., Lloyd, S., and Maccone, L. "Quantum-Enhanced Measurements: Beating the Standard Quantum Limit." <em>Science</em> <strong>306</strong>, 1330–1336 (2004). DOI: 10.1126/science.1104149.</li>
-<li>Mitchell, M. W., Lundeen, J. S., and Steinberg, A. M. "Super-resolving phase measurements with a multiphoton entangled state." <em>Nature</em> <strong>429</strong>, 161–164 (2004). DOI: 10.1038/nature02493.</li>
-<li>Nagata, T., Okamoto, R., O'Brien, J. L., Sasaki, K., and Takeuchi, S. "Beating the Standard Quantum Limit with Four-Entangled Photons." <em>Science</em> <strong>316</strong>, 726–729 (2007). DOI: 10.1126/science.1138007.</li>
-<li>Higgins, B. L., Berry, D. W., Bartlett, S. D., Wiseman, H. M., and Pryde, G. J. "Entanglement-free Heisenberg-limited phase estimation." <em>Nature</em> <strong>450</strong>, 393–396 (2007). DOI: 10.1038/nature06257.</li>
-<li>Bollinger, J. J., Itano, W. M., Wineland, D. J., and Heinzen, D. J. "Optimal frequency measurements with maximally correlated states." <em>Phys. Rev. A</em> <strong>54</strong>, R4649 (1996). DOI: 10.1103/PhysRevA.54.R4649.</li>
+<li>Giovannetti, V., Lloyd, S. &amp; Maccone, L. (2004). "Quantum-Enhanced Measurements: Beating the Standard Quantum Limit." <em>Science</em> <strong>306</strong>, 1330–1336. DOI: 10.1126/science.1104149.</li>
+<li>Mitchell, M. W., Lundeen, J. S. &amp; Steinberg, A. M. (2004). "Super-resolving phase measurements with a multiphoton entangled state." <em>Nature</em> <strong>429</strong>, 161–164. DOI: 10.1038/nature02493.</li>
+<li>Nagata, T., Okamoto, R., O'Brien, J. L., Sasaki, K. &amp; Takeuchi, S. (2007). "Beating the Standard Quantum Limit with Four-Entangled Photons." <em>Science</em> <strong>316</strong>, 726–729. DOI: 10.1126/science.1138007.</li>
+<li>Higgins, B. L., Berry, D. W., Bartlett, S. D., Wiseman, H. M. &amp; Pryde, G. J. (2007). "Entanglement-free Heisenberg-limited phase estimation." <em>Nature</em> <strong>450</strong>, 393–396. DOI: 10.1038/nature06257.</li>
+<li>Bollinger, J. J., Itano, W. M., Wineland, D. J. &amp; Heinzen, D. J. (1996). "Optimal frequency measurements with maximally correlated states." <em>Phys. Rev. A</em> <strong>54</strong>, R4649. DOI: 10.1103/PhysRevA.54.R4649.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

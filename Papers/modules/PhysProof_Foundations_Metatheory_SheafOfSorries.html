@@ -81,148 +81,131 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>The Sheaf of Sorries: A Cohomological Skeleton for Proof-Kind Obstructions</h2>
+<h2>The Sheaf of Sorries: Čech Cohomology of a Formalization's Proof-Kind Classifier</h2>
 
-<p><em>Module:</em> <code>PhysProof.Foundations.Metatheory.SheafOfSorries</code>. <em>Status:</em> Research direction (§5–§6 of <em>The In-Verse Elephant, Compiled</em>). <em>Axiom level:</em> Physics-Extended (Tier 4), with five axioms admitted and explicit retirement paths recorded.</p>
+<p>Every large formal-mathematics library carries, alongside its theorems, a quieter record of what it has <em>not</em> yet proved. In a Lean 4 development the placeholder <code>sorry</code> stands at each such gap: a syntactically valid stub that the kernel accepts under protest, registering an unmet obligation. PhysProof — a library formalizing physics from first principles toward the Yang–Mills existence and mass-gap problem — contains many such obligations, and they are not scattered at random. They cluster, they propagate along import edges, and they obstruct each other in patterned ways. This module asks a structural question about that pattern: <em>do the unproved obligations of a formalization assemble into a cohomology theory?</em></p>
 
-<h2>1. Expository Overview</h2>
+<p>The intuition is borrowed from the sheaf-theoretic account of contextuality due to Abramsky and Brandenburger. In quantum foundations one has, for each measurement context, a perfectly consistent set of local outcome-assignments; contextuality is the impossibility of stitching these locally-consistent data into a single global assignment. That impossibility is a cohomological obstruction — a non-trivial class in a Čech group built from the cover by contexts. The proposal here is that a formal library exhibits the same phenomenon at the level of <em>proof-kinds</em>. Locally — restricted to any sub-collection of modules — one can classify each declaration as proved, specified-modulo-a-companion, axiom-discharged, blocked, and so on. The question is whether these local classifications glue. When they fail to glue, the failure is exactly a <code>sorry</code> that cannot be locally repaired, and the framework conjectures that the graded structure of these failures is computed by the cohomology of a presheaf on the library's own dependency graph.</p>
 
-<p>Every formal verification project carries, alongside its mathematical content, a second mathematical object: the dependency graph of its own modules. In Lean 4, this graph is a finite directed acyclic graph (DAG) whose vertices are module names and whose edges are <code>import</code> declarations. The Lean build system enforces acyclicity globally, so this DAG is canonically a finite poset: $m_1 \leq m_2$ exactly when $m_2$ transitively imports $m_1$. Posets carry a canonical topology — the Alexandrov topology, in which arbitrary intersections of opens are open — and any function from modules to a target set (for example, the proof-kind classifier that labels each theorem as <em>proved</em>, <em>specified</em>, <em>blocked</em>, or <em>axiom-discharged</em>) becomes a candidate presheaf on this site.</p>
+<p>This document formalizes the <em>framing</em>, not the theorems. The closing paragraph of <em>The In-Verse Elephant, Compiled</em> (§6) is explicit that the cohomological content is conjectural — a research direction. Accordingly the module states the three cohomological propositions and the two scientific falsifiers as <strong>axioms</strong>: in Lean, an axiom is the honest idiom for "a proposition whose truth-status we declare without discharging." Each axiom is accompanied by an <em>unconditional companion</em> — a theorem asserting that the declared proposition is actually inhabited by a kernel-checkable proof. Those companions are precisely the open problems of this paper: each currently carries a <code>sorry</code>, and none should be read as proved.</p>
 
-<p>The conjecture, stated in §5–§6 of <em>The In-Verse Elephant, Compiled</em> and made precise in this module, is that the <em>cohomology</em> of this presheaf is not idle structure. Its zeroth cohomology should classify those proof-kind assignments that are genuinely globally coherent. Its first Čech cohomology should detect the <em>blocked</em> theorems — statements that are formally provable on each local patch yet whose patches do not glue. Its second Čech cohomology should detect the <em>Cornucopia</em> phenomenon: triples of patches, pairwise compatible, whose mutual gluing is obstructed. The canonical concrete instance of the latter is the choice of GUT embedding for the Standard Model, where $\mathrm{SU}(5)$, $\mathrm{Spin}(10)$, and Pati–Salam each compile but do not co-compile.</p>
+<h2>The dependency graph as an Alexandrov site</h2>
 
-<p>This module does <em>not</em> prove these propositions. It would be misleading to pretend otherwise: the propositions are honest research conjectures whose discharge requires (a) the Alexandrov-sheaf API stabilising in Mathlib, (b) a set-level Čech cohomology functor reaching parity with the abelian one (since <code>ProofKind</code> is not a group), and (c) the module-import JSON to be threaded through the kernel-checkable layer. What the module <em>does</em> land is the framing: a Lean-level statement of the DAG, the classifier-restriction, and the three cohomological propositions as <strong>axioms</strong> rather than as theorems with <code>sorry</code> in the body. The distinction matters. An axiom is a declared commitment; a <code>sorry</code> inside a theorem is a lie about the kernel's certificate. The paper's §6 closing paragraph commits to the former and refuses the latter, and this module honours that commitment.</p>
-
-<p>For a physicist reader: think of the module DAG as a stratified spacetime, with each module a coordinate patch and each import an inclusion of an open subset. The proof-kind classifier is a field on this spacetime — a discrete-valued field, with values in the finite set $\{\text{proved}, \text{specified}, \text{blocked}, \text{axiom-discharged}\}$. The cohomology then plays the role of the de Rham cohomology of a gauge theory: $H^0$ records the global configurations, $H^1$ records the obstructions to extending local sections globally (the analogue of magnetic monopole charges), and $H^2$ records higher obstructions (the analogue of gerbe-like incompatibilities among triple overlaps). The Yang–Mills mass-gap programme of PhysProof needs this metatheoretic layer precisely because the eventual capstone will be a <em>global</em> section of proof-kind, and the module is the Lean-level scaffolding for asking when such a global section can exist.</p>
-
-<h2>2. The Module DAG as Alexandrov Site</h2>
+<p>We begin with the carrier of the geometry: the module-level import graph.</p>
 
 <div class="thm-env thm-definition">
-<strong>Module DAG.</strong> A <em>module DAG</em> is a triple $G = (M, {\to}, \alpha)$ where $M$ is a finite list of module names (strings, in the Lean implementation), ${\to} : M \times M \to \mathrm{Prop}$ is the direct-import relation, and $\alpha : \forall m,\, \neg(m \to m)$ witnesses direct acyclicity. Transitive acyclicity is enforced externally by the Lean build system and is therefore not a field of the structure.
+A <strong>module DAG</strong> is a triple $G = (\mathrm{modules}, \mathrm{imports}, \mathrm{acyclic})$ where $\mathrm{modules}$ is a list of vertices (Lean modules, identified by fully-qualified string names), $\mathrm{imports} : \mathrm{Module} \to \mathrm{Module} \to \mathrm{Prop}$ is the direct-import edge relation, and $\mathrm{acyclic}$ witnesses that no module imports itself, $\forall m,\ \neg\,\mathrm{imports}\,m\,m$.
 </div>
 
-<p>The Lean code at <code>SheafOfSorries.lean:88</code> records this as:</p>
-
-<pre><code>structure ModuleDAG where
-  modules : List Module
-  imports : Module → Module → Prop
-  acyclic : ∀ m : Module, ¬ imports m m
-</code></pre>
+<p>Direct acyclicity is all that is asserted internally; transitive acyclicity is guaranteed externally by Lean's build system, since a cyclic import chain fails to compile at all. This is what licenses the next definition, which would otherwise risk being merely a preorder with non-trivial loops.</p>
 
 <div class="thm-env thm-definition">
-<strong>Import preorder.</strong> Given a module DAG $G$, define $\leq_G$ on $M$ by $m_1 \leq_G m_2$ iff $\mathrm{ReflTransGen}(\to)\,m_2\,m_1$, i.e.\ $m_2$ reflexively-transitively imports $m_1$. The pair $(M, \leq_G)$ is a preorder; by external acyclicity it is in fact a partial order on the underlying set of modules.
+The <strong>import preorder</strong> $\mathrm{ImportLE}(G)$ on modules is reverse import-reachability:
+$$ m_1 \le_G m_2 \;:\Longleftrightarrow\; \mathrm{ReflTransGen}\,(\mathrm{imports})\;m_2\,m_1, $$
+i.e. $m_1 \le_G m_2$ holds iff $m_2$ transitively imports $m_1$. Under $\le_G$, dependencies are "smaller" than the modules that consume them.
+</div>
+
+<p>Reflexive–transitive closure makes $\le_G$ a preorder; build-level acyclicity makes it a partial order (antisymmetric up to module identity). On any preorder one has the <strong>Alexandrov topology</strong>, in which the open sets are exactly the up-closed sets and arbitrary intersections of opens remain open. The defining feature for our purposes is that every point $m$ has a <em>least</em> open neighborhood, the principal up-set
+$$ U_m \;=\; \{\, m' : m \le_G m' \,\}, $$
+the set of all modules that (transitively) import $m$. These principal opens form a basis closed under finite intersection, which is what makes the site computationally tractable: a presheaf on the Alexandrov site is determined by its values on the $U_m$, and sheaf cohomology reduces to the combinatorics of the order complex.</p>
+
+<div class="thm-env thm-definition">
+A <strong>classifier-restriction</strong> is a function $\mathrm{classify} : \mathrm{Module} \to \mathrm{List}\,(\mathrm{String} \times \mathrm{ProofKind})$ assigning to each module the list of its $(\text{declaration name}, \text{proof-kind})$ pairs. In the live project this datum is extracted by <code>scripts/classify-proof-kind.py</code> from the <code>.sorry-db</code> and the proof-kind summary, and exported as the module-import graph served at <code>/api/intelligence</code>.
+</div>
+
+<p>The <strong>proof-kind presheaf</strong> $\mathcal{P}$ is then the assignment sending an open up-set $U$ to the classifier-restrictions on $U$ that are mutually consistent, with restriction maps forgetting the data of modules outside a sub-DAG. The values $\mathcal{P}(U_m)$ on principal opens are the stalk data; the cohomology of the conjectured theory measures the failure of these stalks to assemble.</p>
+
+<h2>The three propositions and two falsifiers</h2>
+
+<p>The paper's §6 commits to a graded correspondence between the cohomology of $\mathcal{P}$ on the Alexandrov site of $G$ and three named phenomena in the proof-kind taxonomy. We state them as the module does — as <code>Prop</code>-valued axioms parameterized by $(G, \mathrm{classify})$ — and record the substantive commitment as the inhabitation of each.</p>
+
+<div class="thm-env thm-definition">
+<strong>(§6 Proposition 6.1 — $H^0$ as global sections.)</strong> The zeroth cohomology $H^0(G, \mathcal{P})$ is the module of <em>global sections</em>: classifier-restrictions that agree on all overlaps $U_m \cap U_{m'}$. Equivalently, $H^0$ collects the bucket-decisions that are independent of which sub-DAG one restricts to — a genuinely well-defined global proof-kind labelling.
+</div>
+
+<p>The empirical anchor the paper cites for $H^0$ is a debugging episode: a scanner fix that removed 51 phantom import edges was, in retrospect, the discovery that a prior candidate "$H^0$" was <em>not</em> a global section — on some overlaps the assignment disagreed with itself. A genuine global section is exactly one that survives this consistency test on every overlap.</p>
+
+<div class="thm-env thm-definition">
+<strong>(§6 Proposition 6.2 — $\check{H}^1$ as Blocked obstructions.)</strong> The first Čech cohomology $\check{H}^1(G, \mathcal{P})$ is the space of obstructions-to-global-proofhood. Non-trivial classes correspond precisely to the <code>.specified</code>-form theorems whose <code>*_unconditional</code> companions carry <code>sorry</code> — local proof-data that are pairwise compatible but admit no global gluing. This is the "Blocked" phenomenon.
+</div>
+
+<div class="thm-env thm-definition">
+<strong>(§6 Proposition 6.3 — $\check{H}^2$ as Cornucopia.)</strong> The second Čech cohomology $\check{H}^2(G, \mathcal{P})$ carries the <em>Cornucopia</em> obstructions: triples of pairwise-compatible axiom-discharged capstones whose total gluing is incompatible. The canonical concrete instance is the grand-unification embedding choice — $\mathrm{SU}(5)$, $\mathrm{Spin}(10)$, Pati–Salam — three individually-consistent unifications with no coherent simultaneous realization.
+</div>
+
+<p>This $\check{H}^2$ picture is the closest structural echo of Abramsky–Brandenburger: a degree-2 class is exactly a "no global section, yet locally everywhere consistent" datum, here promoted from outcome-assignments to whole proof-strategies. The two scientific falsifiers pin the correspondence's failure conditions into the source, so that the framework can detect its own refutation.</p>
+
+<div class="thm-env thm-lemma">
+<strong>(§6 Falsifier 1.)</strong> If the <code>.specified</code> bucket is non-empty — there exist specified theorems in the repository — yet $\check{H}^1(G,\mathcal{P})$ is trivial, the correspondence <em>fails</em>. The axiom states the direction the paper commits to (non-empty specified $\Rightarrow$ non-trivial $\check{H}^1$); proving the contrary would falsify §6.
 </div>
 
 <div class="thm-env thm-lemma">
-<strong>Alexandrov topology on $(M, \leq_G)$.</strong> The preorder $(M, \leq_G)$ carries the Alexandrov topology in which the open sets are the upward-closed subsets. Arbitrary intersections of opens are open, every point $m$ has a smallest open neighbourhood $U_m := \{m' : m \leq_G m'\}$, and the resulting site is subcanonical for the presheaf of locally constant functions to any discrete target.
+<strong>(§6 Falsifier 2.)</strong> Symmetrically, if the <code>.axiomDischarged</code> bucket is non-empty yet $\check{H}^2(G,\mathcal{P})$ is trivial while GUT-style Cornucopia persists, the correspondence fails.
 </div>
 
-<div class="thm-proof">
-The Alexandrov property is a standard fact about preorder topologies: a set is open iff it is closed under taking $\leq$-larger elements, and the intersection of any collection of such sets is again closed under taking $\leq$-larger elements. The minimal open neighbourhood of $m$ is by construction the principal up-set at $m$. Subcanonicity follows because every covering family of $U_m$ must contain a set containing $m$, hence must contain all of $U_m$. $\square$
+<h2>The witness-depth idiom</h2>
+
+<p>A subtlety governs how this module is honest. Each proposition above is introduced as an axiom of the form <code>axiom H : (G : ModuleDAG) → (classify : ClassifierRestriction) → Prop</code>. Such an axiom <em>names</em> a proposition for each instance but commits to nothing about whether that proposition holds. A reader auditing only the axiom list could mistake the mere existence of the named <code>Prop</code> for a claim of its truth. The module forecloses this with a companion theorem for each axiom:</p>
+
+<div class="thm-env thm-theorem">
+For every module DAG $G$ and classifier-restriction $\mathrm{classify}$, the proposition declared by each §6 axiom is inhabited:
+$$ \mathrm{Nonempty}\big(H^0_{\mathrm{ax}}(G,\mathrm{classify})\big),\quad \mathrm{Nonempty}\big(\check{H}^1_{\mathrm{ax}}(G,\mathrm{classify})\big),\quad \mathrm{Nonempty}\big(\check{H}^2_{\mathrm{ax}}(G,\mathrm{classify})\big), $$
+and correspondingly for the two falsifier axioms under their non-emptiness hypotheses.
 </div>
 
-<h2>3. The Proof-Kind Presheaf</h2>
+<p>This is the "witness-depth lift" recorded in <code>docs/WITNESS-DEPTH.md</code>: an <code>Nonempty</code> companion forces the cohomological content to be backed by an actual term, not by the vacuous fact that a <code>Prop</code> exists. It is precisely these five companions that remain open. The metadata labels three of them "trivial" and two "unknown," but the rating refers to the bookkeeping shape of the companion, not to the mathematics: <em>inhabiting an opaque axiomatic <code>Prop</code> is not possible in Lean without first constructing the cohomology that gives it content.</em> Each companion is therefore a genuine open problem whose true difficulty is that of the underlying Tier-4 build.</p>
 
-<p>The classifier-restriction is the data of, for each module $m$, the list of declarations in $m$ paired with their <code>ProofKind</code>:</p>
+<h2>Open problems</h2>
 
-<pre><code>abbrev ClassifierRestriction := Module → List (String × ProofKind)
-</code></pre>
-
-<div class="thm-env thm-definition">
-<strong>Proof-kind presheaf.</strong> Let $G$ be a module DAG and $\kappa : M \to \mathrm{List}(\mathrm{String} \times \mathrm{ProofKind})$ a classifier-restriction. The associated <em>proof-kind presheaf</em> $\mathcal{F}_{G,\kappa}$ on the Alexandrov site assigns to each open $U \subseteq M$ the set
-$$\mathcal{F}_{G,\kappa}(U) := \prod_{m \in U} \mathrm{List}(\mathrm{String} \times \mathrm{ProofKind}),$$
-with restriction maps given by projection. The intended sections of $\mathcal{F}_{G,\kappa}$ are the tuples $(\sigma_m)_{m \in U}$ such that $\sigma_m = \kappa(m)$ on the relevant patch.
+<div class="thm-open-problem" data-difficulty="trivial">
+<span class="difficulty-badge">trivial</span>
+<p><strong>$H^0$ global sections (companion to Proposition 6.1).</strong> Prove
+$\mathrm{Nonempty}\big(H^0_{\mathrm{ax}}(G,\mathrm{classify})\big)$ for all $G,\mathrm{classify}$.</p>
+<p><em>Known approach.</em> Promote the axiom to a theorem identifying $H^0$ with the equalizer of the restriction maps over the principal cover $\{U_m\}$. The named in-house target is <code>PhysProof/CategoryTheory/AlexandrovSheaf.lean</code> (~800 LOC): build the Alexandrov-topology instance on the import preorder, instantiate the proof-kind presheaf, and apply the sheafification criterion via the principal-opens Kan extension (Mathlib's <code>principalsKanExtension</code>). The global-sections identification then exhibits the inhabitant.</p>
+<p><em>Difficulty.</em> The companion's shape is mechanical once the sheaf infrastructure exists; the rating reflects that the obstruction is the upstream <code>AlexandrovSheaf.lean</code> build and Mathlib v4.30 stability for the new Alexandrov-sheaf module, not the gluing argument itself.</p>
 </div>
 
-<p>The presheaf $\mathcal{F}_{G,\kappa}$ is well-defined for any $G$ and $\kappa$, but it is <em>not</em> automatically a sheaf — gluing of proof-kind data across overlapping patches requires that two patches assigning incompatible buckets to the same declaration cannot both be present. This is precisely the kind of failure the §6 cohomology is designed to detect.</p>
-
-<h2>4. The Three §6 Propositions</h2>
-
-<p>The module commits the following three propositions to the Lean kernel <em>as axioms</em>, with their content fixed and their truth-status declared open. Each axiom has the signature</p>
-
-<p>$$\mathtt{H}^k\_\mathrm{axiom} : (G : \mathrm{ModuleDAG}) \to (\kappa : \mathrm{ClassifierRestriction}) \to \mathrm{Prop},$$</p>
-
-<p>i.e.\ each is a family of propositions indexed by the DAG and the classifier. The axiom does not assert that the proposition holds; it admits the <em>name</em> of a proposition whose informal content is fixed by the docstring.</p>
-
-<div class="thm-open-problem" data-difficulty="millennium"><span class="difficulty-badge">millennium</span>
-<strong>Proposition 6.1 (H⁰ = global sections, research direction).</strong> The global sections $H^0(G, \mathcal{F}_{G,\kappa})$ of the proof-kind presheaf coincide with the classifier-restrictions that agree on every overlap of the principal cover $\{U_m\}_{m \in M}$. Equivalently, $H^0$ is the set of bucket-decisions that are independent of the chosen sub-DAG.
-<p><strong>Known approaches.</strong> Mathlib's <code>Topology.Sheaves.Alexandrov.principalsKanExtension</code> identifies sheaves on a poset with the Alexandrov topology with functors out of the poset itself; under this equivalence $H^0$ is the equaliser over the principal cover. The retirement path stated in the Lean docstring is to invoke this equivalence and then the sheafification criterion. The session-270 phantom-edge incident (cf.\ paper §6) is cited as empirical evidence that <em>not</em> every classifier-restriction is a global section: the scanner had been treating a non-section as a section because 51 spurious edges hid the disagreement.</p>
-<p><strong>Difficulty.</strong> Conceptually unproblematic but blocked on Mathlib v4.30 stability for the new Alexandrov-sheaf module.</p>
+<div class="thm-open-problem" data-difficulty="trivial">
+<span class="difficulty-badge">trivial</span>
+<p><strong>$\check{H}^1$ Blocked obstructions (companion to Proposition 6.2).</strong> Prove
+$\mathrm{Nonempty}\big(\check{H}^1_{\mathrm{ax}}(G,\mathrm{classify})\big)$, i.e. that there is a genuine bijection between $\check{H}^1$ and the <code>.specified</code> bucket.</p>
+<p><em>Known approach.</em> Requires set-level Čech cohomology at parity with Mathlib's abelian version, since $\mathrm{ProofKind}$ is not a group. The named target is <code>PhysProof/CategoryTheory/CechSetCohomology.lean</code> (~1200 LOC): a Čech cochain functor at the $\mathbf{Set}$-level over the principal cover, with $\check{H}^1$ identified with the <code>.specified</code> bucket through the <code>*_unconditional</code> correspondence. The module-import JSON export needed to supply the concrete cover already landed (<code>.module-import-graph.json</code>).</p>
+<p><em>Difficulty.</em> Conditional on the set-level Čech build; the bijection itself is expected to be direct.</p>
 </div>
 
-<div class="thm-open-problem" data-difficulty="millennium"><span class="difficulty-badge">millennium</span>
-<strong>Proposition 6.2 (Ĥ¹ = Blocked, research direction).</strong> The first set-level Čech cohomology $\check{H}^1(G, \mathcal{F}_{G,\kappa})$ of the proof-kind presheaf coincides with the space of <em>Blocked obstructions</em>: its non-trivial elements are precisely the <code>specified</code>-form theorems whose <code>*_unconditional</code> companions carry <code>sorry</code>. In Jaimungal's taxonomy this is phenomenon $B$.
-<p><strong>Known approaches.</strong> The Čech cochain complex $C^\bullet(\{U_m\}, \mathcal{F}_{G,\kappa})$ is constructed exactly as in the abelian case, but its differentials are <em>set-valued</em> rather than group-valued because <code>ProofKind</code> is a four-element type with no group structure. Mathlib has an abelian Čech functor in <code>CategoryTheory.Sites.SheafCohomology</code> but the set-level analogue is not yet at parity. The module-import JSON needed to realise $G$ concretely landed in session 308 (<code>scripts/export-module-import-graph.py</code>) and is served at <code>intelligence.module_graph</code>.</p>
-<p><strong>Difficulty.</strong> Blocked on (i) set-level Čech parity in Mathlib, (ii) a categorical bridge from <code>ProofKind</code> to a setoid or groupoid in which non-triviality of $\check{H}^1$ is meaningful, (iii) the empirical correspondence with the Blocked bucket holding on the live repository.</p>
+<div class="thm-open-problem" data-difficulty="unknown">
+<span class="difficulty-badge">unknown</span>
+<p><strong>$\check{H}^2$ Cornucopia (companion to Proposition 6.3).</strong> Prove
+$\mathrm{Nonempty}\big(\check{H}^2_{\mathrm{ax}}(G,\mathrm{classify})\big)$ — a bijection between $\check{H}^2$ classes and incompatible-gluing triples of axiom-discharged capstones.</p>
+<p><em>Known approach.</em> Shares the <code>CechSetCohomology.lean</code> target with the $\check{H}^1$ companion, plus a GUT-embedding-incompatibility witness construction (~300 LOC) realizing the $\mathrm{SU}(5)$/$\mathrm{Spin}(10)$/Pati–Salam triple as a non-trivial 2-cocycle. The degree-2 case is where the Abramsky–Brandenburger analogy is most speculative: it is not known whether the proof-kind presheaf supports a non-trivial second cohomology at all, nor whether the GUT triple is the unique source.</p>
+<p><em>Difficulty.</em> Genuinely open — the existence of any non-trivial degree-2 class is itself conjectural.</p>
 </div>
 
-<div class="thm-open-problem" data-difficulty="millennium"><span class="difficulty-badge">millennium</span>
-<strong>Proposition 6.3 (Ĥ² = Cornucopia, research direction).</strong> The second set-level Čech cohomology $\check{H}^2(G, \mathcal{F}_{G,\kappa})$ coincides with the <em>Cornucopia obstructions</em>: its non-trivial elements are triples of pairwise-compatible axiom-discharged capstones whose triple-gluing is incompatible. The canonical concrete instance is the GUT embedding choice — $\mathrm{SU}(5)$, $\mathrm{Spin}(10)$, and Pati–Salam each give an axiom-discharged capstone, and each pair is compatible (they admit common sub-theories), but the triple gluing fails.
-<p><strong>Known approaches.</strong> Same as Proposition 6.2, lifted by one degree. The triple-overlap interpretation matches the standard intuition that $H^2$ classifies gerbes (in the smooth / topological case) and bundle-gerbe-like obstructions in the discrete case.</p>
-<p><strong>Difficulty.</strong> Same blockers as 6.2, plus a separate combinatorial question — whether the triple GUT example is actually a Čech 2-cocycle or whether it is already a 2-coboundary under some refinement of the cover. The latter would falsify the proposition in its present form and demand a finer presheaf.</p>
+<div class="thm-open-problem" data-difficulty="trivial">
+<span class="difficulty-badge">trivial</span>
+<p><strong>Falsifier 1 (specified $\Rightarrow \check{H}^1$).</strong> Under the hypothesis that the <code>.specified</code> bucket is non-empty, prove there is a kernel-checkable witness of the corresponding non-triviality of $\check{H}^1$.</p>
+<p><em>Known approach.</em> Shares the <code>CechSetCohomology.lean</code> build with the $\check{H}^1$ companion, plus an explicit <code>.specified</code>$\to\check{H}^1$ map (~200 LOC) sending each specified theorem to the cocycle obstructing the gluing of its local proof-data. Proving this is what would let the framework affirm — rather than merely assert — the §6 falsifier direction.</p>
+<p><em>Difficulty.</em> Conditional on the upstream Čech build.</p>
 </div>
 
-<h2>5. The Two §6 Falsifiers</h2>
-
-<p>The paper's §6 closing paragraph enumerates two scientific falsifiers for the whole correspondence — explicit conditions under which the H⁰/Ĥ¹/Ĥ² ↔ proved/Blocked/Cornucopia identification would be refuted. Both are landed in the Lean source as axioms whose <em>statements</em> commit the project to the predicted direction. They are deliberately not proved; proving them would falsify the paper's honest disclaimer that the correspondence is conjectural.</p>
-
-<div class="thm-env thm-definition">
-<strong>Falsifier 1 (specified ⇒ Ĥ¹ non-trivial).</strong> If there exists a module $m \in M$ and a declaration $(d, k) \in \kappa(m)$ with $k = \texttt{ProofKind.specified}$, then the correspondence predicts $\check{H}^1(G, \mathcal{F}_{G,\kappa}) \neq 0$. The falsification: a repository state in which the <code>specified</code> bucket is non-empty but $\check{H}^1$ vanishes refutes the correspondence.
+<div class="thm-open-problem" data-difficulty="unknown">
+<span class="difficulty-badge">unknown</span>
+<p><strong>Falsifier 2 (axiom-discharged $\Rightarrow \check{H}^2$).</strong> Under the hypothesis that the <code>.axiomDischarged</code> bucket is non-empty, prove a witness of the corresponding non-triviality of $\check{H}^2$.</p>
+<p><em>Known approach.</em> Shares the <code>CechSetCohomology.lean</code> build, the GUT-embedding-incompatibility witness (~300 LOC), and an explicit <code>.axiomDischarged</code>$\to\check{H}^2$ map (~200 LOC). As with Proposition 6.3, the degree-2 obstruction theory is not yet known to be non-degenerate, so this companion inherits the same unknown status.</p>
+<p><em>Difficulty.</em> Genuinely open; tied to whether degree-2 Cornucopia classes exist.</p>
 </div>
 
-<div class="thm-env thm-definition">
-<strong>Falsifier 2 (axiom-discharged ⇒ Ĥ² non-trivial).</strong> Symmetrically, if there exists $m \in M$ and $(d, k) \in \kappa(m)$ with $k = \texttt{ProofKind.axiomDischarged}$, then the correspondence predicts $\check{H}^2(G, \mathcal{F}_{G,\kappa}) \neq 0$. The falsification: a repository state in which the <code>axiomDischarged</code> bucket is non-empty (GUT-style Cornucopia persists) but $\check{H}^2$ vanishes refutes the correspondence.
-</div>
+<h2>The agenda record</h2>
 
-<p>The Lean signatures (<code>SheafOfSorries.lean:163</code>, <code>SheafOfSorries.lean:177</code>) take the nonemptiness hypothesis as an explicit argument:</p>
+<p>The module closes by packaging the five claims into a typed record, <code>SheafOfSorriesAgenda</code>, carrying a fixed $(G, \mathrm{classify})$ together with the three proposition-fields $H^0_{\text{claim}}, \check{H}^1_{\text{claim}}, \check{H}^2_{\text{claim}}$. An inhabitant of this structure would constitute a simultaneous statement, for a specific dependency graph and classifier, of what each cohomology degree <em>is</em> and of when the correspondence <em>fails</em>. At present the type has no inhabitants; it is the clean seam at which a future session may promote the five axioms to theorems. Two regression footers assert that the list of five registered claim-shapes and the list of five registered unconditional companions have equal length — a kernel-checked invariant ensuring that every declared axiom retains its honest companion. These footers are the only fully-proved content in the module, and their entire purpose is to keep the open problems above visible to import-time auditing rather than to pretend any of them is closed.</p>
 
-<pre><code>axiom correspondence_falsifier_specified_to_H1
-    (G : ModuleDAG) (classify : ClassifierRestriction)
-    (h_specified_nonempty :
-      ∃ m : Module, ∃ thm : String × ProofKind,
-        thm ∈ classify m ∧ thm.2 = ProofKind.specified) : Prop
-</code></pre>
-
-<p>The axiom delivers a proposition; whether <em>that</em> proposition holds is the empirical content. The role of the axiom in the source tree is to ensure that any future session promoting Propositions 6.1–6.3 to theorems cannot quietly avoid the falsifier — the falsifier names are first-class citizens of the regression footer.</p>
-
-<h2>6. The Agenda Record</h2>
-
-<p>The module closes with a record gathering the five claim-shapes into a single object:</p>
-
-<div class="thm-env thm-definition">
-<strong>Sheaf-of-sorries agenda.</strong> A <code>SheafOfSorriesAgenda</code> consists of a <code>ModuleDAG</code> $G$, a classifier-restriction $\kappa$, and three propositions $H^0_\mathrm{claim}$, $H^1_\mathrm{claim}$, $H^2_\mathrm{claim}$ defaulting to the three §6 axioms applied to $(G, \kappa)$. An inhabitant of this structure is a typed record of the paper's §6 claims for a specific DAG and classifier; the structure has no inhabitants at present, and instantiating it is the future-Tier-4 entry point.
-</div>
-
-<p>The default-field mechanism (<code>H0_claim : Prop := H0_global_sections_axiom graph classify</code>) means that an inhabitant who supplies only $G$ and $\kappa$ automatically picks up the axiomatic statements; a future inhabitant who instead supplies their own proof can override the defaults with the proved variants. This is the cleanest seam the module can offer for a later promotion of the axioms to theorems without breaking downstream consumers.</p>
-
-<h2>7. On the Choice of Axioms versus Sorry</h2>
-
-<p>A subtle methodological point deserves explicit airing. The module could in principle state Propositions 6.1–6.3 as theorems with <code>sorry</code> in the body:</p>
-
-<pre><code>theorem H0_global_sections (G : ModuleDAG) (κ : ClassifierRestriction) :
-    H^0(G, F_{G,κ}) = ... := sorry
-</code></pre>
-
-<p>This would be <em>dishonest</em>. A theorem-with-sorry tells the Lean kernel "I claim this is provable; trust me, the certificate will arrive." But the project does not claim Propositions 6.1–6.3 are provable in present Mathlib. The correct Lean idiom for "this is a proposition we are declaring without attempting to discharge" is <code>axiom</code>, and that is what the module uses. The five axioms flow through <code>scripts/axiom-stratification.py</code> and land at level 4 (Physics-Extended), with retirement paths named in the docstrings.</p>
-
-<p>The asymmetry with PhysProof's main mathematical content is intentional. In the analytic core — the Yang–Mills construction, the spectral theorem, the BRST cohomology — every <code>sorry</code> is a genuine debt the project intends to retire. In the metatheory layer, the §6 propositions are research conjectures about the project itself, and the appropriate honesty is to mark them as axioms admitted at the boundary of present Mathlib capability.</p>
-
-<h2>8. Connection to the Yang–Mills Programme</h2>
-
-<p>The eventual Yang–Mills existence-and-mass-gap capstone of PhysProof will, by construction, be a theorem in a module deep in the DAG, whose hypotheses are formal artefacts of modules above it. The proof-kind classifier of that capstone module will read <code>proved</code> only if every theorem it depends on is itself <code>proved</code> — that is, only if the global section over the principal cover of the capstone module exists. The §6 framework predicts that this global section exists iff $H^0$ is non-trivial in the appropriate sense, and that the obstructions to it are stratified by $\check{H}^1$ (Blocked subgoals) and $\check{H}^2$ (Cornucopia — incompatible gauge or GUT embeddings).</p>
-
-<p>The mass-gap problem itself is conjectured to live in the $\check{H}^1$ stratum: there exist patches of the construction where the gap is provable (lattice, perturbative, abelian sectors) but the global gluing into a non-perturbative gap statement for the full $\mathrm{SU}(N)$ Yang–Mills theory is obstructed. Whether this is a literal theorem or only a useful heuristic is precisely the §6 research direction this module names.</p>
-
-<h2>9. Summary</h2>
-
-<p>The module lands the §5–§6 framing of <em>The In-Verse Elephant, Compiled</em> as a kernel-checkable Lean 4 development. It defines the module DAG and its Alexandrov preorder, names the proof-kind presheaf, axiomatises the three cohomological propositions (H⁰ = global sections; Ĥ¹ = Blocked; Ĥ² = Cornucopia), axiomatises the two scientific falsifiers, and gathers everything in an agenda record. No proposition is claimed to be proved; the honesty of the framing is the deliverable. The retirement path — promoting the five axioms to theorems on top of a stabilised Mathlib Alexandrov-sheaf / set-level Čech infrastructure — is named in each docstring and left for a future Tier-4 session.</p>
+<p>The Sheaf of Sorries is, then, a real object in a deliberately restricted sense: the proof-kind classifier exists, the presheaf structure on the Alexandrov site of the import preorder is well-defined, and the dependency graph is available as live data. What remains conjectural — and is presented here exactly as conjecture — is that the cohomology of this presheaf computes the graded taxonomy of a formalization's own unfinished business.</p>
 
 <h2>References</h2>
-
 <ol>
-<li>Mischa &amp; Claude Opus 4.7, <em>The In-Verse Elephant, Compiled</em>, §5–§6 and Appendix B, Papers/in-verse-elephant/ (2026-04-23).</li>
+<li>Mischa and Claude Opus 4.7, <em>The In-Verse Elephant, Compiled</em>, PhysProof Papers (23 April 2026), §5–§6 and Appendix B (<em>The sheaf of sorries, in summary</em>). <code>https://physproof.thisness.us</code>, <code>Papers/in-verse-elephant/</code>.</li>
 <li>S. Abramsky and A. Brandenburger, <em>The Sheaf-Theoretic Structure of Non-Locality and Contextuality</em>, arXiv:1101.2026 (2011).</li>
-<li>Mathlib4 contributors, <code>Topology.Order.UpperLowerSetTopology</code> (Alexandrov topology on preorders).</li>
+<li>The Mathlib Community, <em>Alexandrov topology / upper- and lower-set topologies</em>, Mathlib module <code>Topology.Order.UpperLowerSetTopology</code>.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

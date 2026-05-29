@@ -81,145 +81,147 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Fractional Quantum Hall Quasiparticles: Laughlin's Prediction and Its Experimental Verification</h2>
+<h2>Fractional Quantum Hall Quasiparticles: Formalizing Laughlin's Fractional Charge and Its Shot-Noise Confirmation</h2>
 
-<p>The fractional quantum Hall effect (FQHE) is one of the most striking phenomena in condensed-matter physics. A two-dimensional electron gas, cooled to millikelvin temperatures and immersed in a strong perpendicular magnetic field, organizes itself into an incompressible quantum fluid whose elementary excitations carry electric charge that is a <em>fraction</em> of the elementary charge $e$. This contradicts every textbook intuition built from the integer-valued spectrum of the charge operator in ordinary quantum electrodynamics, and yet it has been observed repeatedly, with ever-increasing precision, since the discovery of the $\nu = 1/3$ plateau by Tsui, Störmer, and Gossard in 1982 [6]. The present module formalizes three rational benchmarks linking Laughlin's 1983 theoretical prediction [1] to its two most-cited experimental confirmations: de Picciotto et al. (1997) at $\nu = 1/3$ [2] and Dolev et al. (2008) at $\nu = 5/2$ [4]. A Popper-style falsifier rounds out the file, certifying that PhysProof would reject Laughlin's claim if the measured charge ratio at $\nu = 1/3$ were to land outside an experimentally accessible band.</p>
+<p>One of the most counterintuitive results in twentieth-century condensed matter physics is the appearance of fractional charge in a system built entirely from electrons. The electron carries charge $-e$, and that quantum was long held to be indivisible: every measurable charge in an ordinary conductor is an integer multiple of it. Yet when a two-dimensional electron gas — such as the inversion layer of a GaAs/AlGaAs heterojunction — is cooled to tens of millikelvin and immersed in a magnetic field of several tesla, the elementary charge-carrying excitations of the resulting quantum fluid behave as though they carry a fraction of $e$: one third, or even one quarter. The constituent electrons have not been split. Rather, the strongly correlated many-body ground state organizes itself so that its lowest-energy excitations are <em>emergent</em> quasiparticles whose quantum numbers are fractions of those of the underlying particles. This is the phenomenon of charge fractionalization, and it is the empirical heart of the fractional quantum Hall effect (FQHE).</p>
 
-<p>The conceptual punch of FQHE is best appreciated against the integer quantum Hall effect (IQHE), where the Hall conductance plateaus at $\sigma_{xy} = \nu e^2/h$ with $\nu \in \mathbb{N}$ are explained by single-particle Landau-level filling, augmented by topology (the TKNN integers). The fractional case requires <em>interactions</em>: the Coulomb repulsion among electrons in a partially-filled lowest Landau level lifts the macroscopic degeneracy of the kinetic-energy ground state and selects a highly-correlated liquid. Laughlin's variational ansatz</p>
+<p>This module sits in the validation layer of PhysProof. It does not derive fractional charge from microscopic dynamics — that derivation belongs to the analytic theory of the Laughlin wavefunction and lies far beyond what is currently formalized. Instead, it discharges a more modest but essential obligation: it encodes Laughlin's 1983 theoretical prediction $e^* = e/q$ as a rational literal with a tolerance band, records the two most-cited experimental measurements of the quasiparticle charge as <code>Measurement</code> structures, and proves — unconditionally, with zero <code>sorry</code> and no axioms beyond the Lean kernel — that the predicted value and the measured values are mutually consistent within stated uncertainties. In the PhysProof scaffold this is the empirical-coupling role: the bridge between a formalized theoretical claim and the laboratory record that either supports or refutes it. The file carries a Popper-style falsifier alongside the consistency theorems, making explicit which experimental outcomes the theory forbids.</p>
 
-$$\Psi_{\text{Laughlin}}(z_1, \ldots, z_N) = \prod_{i < j} (z_i - z_j)^q \cdot \exp\!\left(-\frac{1}{4 \ell_B^2} \sum_{i} |z_i|^2\right), \qquad q \text{ odd},$$
+<h2>Physical Background: From the Hall Plateau to Fractional Charge</h2>
 
-<p>captures this liquid at filling $\nu = 1/q$ and predicts that pinching off a single zero of the wavefunction creates a localized quasihole carrying charge $e^* = e/q$. The fractionalization is topological: $e^*$ is not the charge of any bare particle in the underlying microscopic Hamiltonian (which has only electrons of charge $-e$), but emerges as a collective property of the many-body ground state. In modern language, the Laughlin state is the simplest example of <em>intrinsic topological order</em>, and its quasiparticles are abelian anyons with fractional braiding statistics $\theta = \pi/q$.</p>
+<p>The integer quantum Hall effect, discovered by von Klitzing in 1980, is essentially a single-particle phenomenon: noninteracting electrons fill Landau levels, and the Hall conductance is quantized at $\sigma_{xy} = \nu e^2/h$ with $\nu$ an integer counting filled levels. In 1982 Tsui, Störmer, and Gossard, pushing to higher fields and cleaner samples, observed a Hall plateau at the fractional filling $\nu = 1/3$ — a value at which the lowest Landau level is only partially occupied, so that the single-particle picture predicts nothing special. The plateau could only arise from electron–electron interactions opening a gap in a partially filled level. The discovery (Nobel Prize, 1998) signaled an entirely new state of matter.</p>
 
-<p>At the even-denominator filling $\nu = 5/2$ — discovered by Willett et al. (1987) — the physics is even more remarkable. The leading candidate ground state, proposed by Moore and Read [5], is a Pfaffian wavefunction supporting <em>non-abelian</em> anyons of charge $e/4$. Non-abelian braiding implements unitary gates on a topologically protected Hilbert space and is the theoretical foundation of topological quantum computation. The Dolev 2008 measurement [4] is therefore not merely a number-checking exercise: it constitutes the leading experimental evidence for a phase of matter whose mathematical structure underwrites a proposed route to fault-tolerant quantum computation.</p>
+<p>Within a year, Laughlin proposed an explicit variational many-body wavefunction for the $\nu = 1/q$ ground state. Writing electron positions as complex coordinates $z_j = x_j + i y_j$ in the lowest Landau level, the Laughlin state is</p>
 
-<h2>What this module formalizes</h2>
+$$\Psi_{\text{Laughlin}}(z_1, \dots, z_N) = \prod_{i<j} (z_i - z_j)^{q} \, \exp\!\left(-\frac{1}{4 \ell_B^2}\sum_{k} |z_k|^2\right),$$
 
-<p>The Lean file <code>FQHEFractionalChargeTest.lean</code> declares three <code>Measurement</code> structures — rational central values and uncertainties carrying the <code>Dimension.dimensionless</code> tag, since charge ratios $e^*/e$ are dimensionless — and bundles each into a <code>TestablePrediction</code> instance against an explicit theoretical band. All theorems close by <code>norm_num</code>; there are zero <code>sorry</code> declarations and no axioms beyond the Lean kernel. The mathematical content is therefore not the rationals themselves (which would be trivial) but the <em>structural commitment</em>: PhysProof publishes the experimental and theoretical numerics as first-class library objects, available for downstream cross-references, falsifier composition, and dimensional checks.</p>
+<p>where $\ell_B = \sqrt{\hbar c / eB}$ is the magnetic length and $q$ is an odd integer (so that the wavefunction is antisymmetric under exchange, as Fermi statistics demand). The high power $q$ of the Jastrow factor $(z_i - z_j)^q$ keeps electrons far apart and is what makes the fluid incompressible. Laughlin then argued, via an adiabatic flux-insertion thought experiment, that the elementary excitations created by piercing the fluid with a quantum of magnetic flux carry a sharply quantized fractional charge</p>
+
+$$e^* = \frac{e}{q} \qquad \text{at} \qquad \nu = \frac{1}{q}.$$
+
+<p>For the $\nu = 1/3$ state this is $e^* = e/3$. This was the first prediction of fractional charge in a nonrelativistic many-body system and a founding example of what is now called topological order.</p>
+
+<p>The decisive experimental test came in 1997. Charge transported through a quantum point contact is granular, and the discreteness of the charge carriers shows up as <em>shot noise</em> — current fluctuations whose spectral density is proportional to the charge of the carriers. In the weak-backscattering regime the current-noise spectral density takes the Schottky form</p>
+
+$$S_I = 2\, e^*\, I_B \,(1 - t),$$
+
+<p>where $I_B$ is the backscattered current and $t$ the transmission probability. The Fano factor $F = S_I / 2 I_B$ thus reads off the carrier charge directly. De Picciotto et al. (Nature) and Saminadayar et al. (PRL), working independently with different device geometries, both measured a Fano factor consistent with $e^*/e \approx 0.33$ at $\nu = 1/3$ — a direct, model-independent confirmation that the current is carried by charge-$e/3$ objects.</p>
+
+<p>The story extends to the even-denominator plateau $\nu = 5/2$, discovered by Willett et al. in 1987. Even denominators cannot arise from a simple Laughlin state. The leading candidate is the Moore–Read Pfaffian wavefunction (1991), which describes a paired state of composite fermions supporting <em>non-Abelian</em> anyonic excitations with charge $e^* = e/4$. Such non-Abelian anyons are the proposed substrate for fault-tolerant topological quantum computation, where quantum information is stored nonlocally and protected by braiding statistics. Dolev et al. (2008) measured $e^*/e \approx 1/4$ at $\nu = 5/2$ via shot noise, providing the charge evidence consistent with the Moore–Read identification (though the charge alone does not distinguish Moore–Read from the anti-Pfaffian or the Abelian $331$ state — that requires interferometric braiding experiments).</p>
+
+<h2>Formal Structure of the Module</h2>
+
+<p>The file is built on the <code>Measurement</code> and <code>TestablePrediction</code> infrastructure of <code>PhysProof.Validation.TestablePrediction</code>. A <code>Measurement</code> bundles a central value, a nonnegative uncertainty, a physical <code>Dimension</code>, and provenance metadata (source, DOI, year). A <code>TestablePrediction</code> over an indexing type pairs a measurement with a theoretical bound — a set of admissible real values — and the proposition <code>isConsistent</code> asserts that the measurement's $1\sigma$ interval is contained in that bound. Because every charge ratio $e^*/e$ is dimensionless, all three measurements carry <code>Dimension.dimensionless</code>.</p>
 
 <div class="thm-env thm-definition">
-<p>(Quasiparticle charge measurement.) Let $\mathcal{M}$ denote the PhysProof <code>Measurement</code> structure, a tuple $(v, u, d, \text{meta})$ where $v, u \in \mathbb{Q}$ are the central value and one-sigma uncertainty, $u \geq 0$, $d$ is a <code>Dimension</code> tag, and $\text{meta}$ holds bibliographic data (experiment name, source, DOI, year). The <em>1σ interval</em> of $\mathcal{M}$ is $[\![\mathcal{M}]\!] := [v - u,\, v + u] \subset \mathbb{R}$. A measurement $\mathcal{M}$ is said to be <em>consistent with</em> a set $B \subseteq \mathbb{R}$ iff $[\![\mathcal{M}]\!] \subseteq B$.</p>
-</div>
-
-<div class="thm-env thm-definition">
-<p>(The three FQHE benchmarks.) The module defines:</p>
+<p><strong>(The three benchmark measurements.)</strong> The module publishes three dimensionless charge-ratio measurements as rational literals:</p>
 <ul>
-<li>$\mathcal{M}_{\text{dP}} := $ <code>depicciotto_1997_fqhe_quasiparticle_charge_third</code>, with $v = 33/100$, $u = 2/100$;</li>
-<li>$\mathcal{M}_{\text{Do}} := $ <code>dolev_2008_fqhe_quasiparticle_charge_quarter</code>, with $v = 25/100$, $u = 2/100$;</li>
-<li>$\mathcal{M}_{\text{La}} := $ <code>laughlin_1983_fqhe_fractional_charge_third</code>, with $v = 333/1000$, $u = 1/1000$.</li>
+<li>$\texttt{depicciotto\_1997\_fqhe\_quasiparticle\_charge\_third}$: value $33/100$, uncertainty $2/100$ — the de Picciotto et al. shot-noise result at $\nu = 1/3$, $e^*/e = 0.33 \pm 0.02$.</li>
+<li>$\texttt{dolev\_2008\_fqhe\_quasiparticle\_charge\_quarter}$: value $25/100$, uncertainty $2/100$ — the Dolev et al. result at $\nu = 5/2$, $e^*/e = 0.25 \pm 0.02$.</li>
+<li>$\texttt{laughlin\_1983\_fqhe\_fractional\_charge\_third}$: value $333/1000$, uncertainty $1/1000$ — Laughlin's theoretical $e^*/e = 1/3$, rendered as the three-digit truncation $0.333$ with truncation uncertainty $\pm 0.001$.</li>
 </ul>
-<p>All three carry the dimensionless tag. The associated <code>TestablePrediction</code> bounds are, respectively, $[0.25, 0.40]$, $[0.15, 0.35]$, and $[0.332, 0.334]$.</p>
 </div>
 
-<h2>Shot-noise spectroscopy and the Fano factor</h2>
+<p>The use of $333/1000$ rather than the exact rational $1/3$ is a deliberate modeling choice: the theoretical band is given a finite numeric width so that it can be compared against, and contained within, the experimental band by purely rational arithmetic that <code>norm_num</code> can discharge. The exact value $1/3 = 0.3\overline{3}$ lies inside the band $[0.332, 0.334]$, so nothing is lost physically.</p>
 
-<p>The mechanism by which $e^*$ enters a measurable observable is shot noise. At a weakly transmitting point contact between two FQHE edges, quasiparticles tunnel one at a time. The Poisson statistics of independent tunneling events yields, in the low-transmission limit, a current-fluctuation spectral density</p>
+<h2>Key Value Theorems and the Charge Hierarchy</h2>
 
-$$S_I = 2 e^* I \,(1 - t),$$
-
-<p>where $I$ is the backscattered current and $t$ the tunneling probability. Crucially the prefactor is $e^*$, not $e$: a tunneling event transfers one quasiparticle, not one electron. Measuring $S_I/I$ in the regime $t \ll 1$ thus reads off the fractional charge directly, modulo a small finite-temperature correction $\coth(e^* V / 2 k_B T)$. The 1997 experiments of de Picciotto et al. [2] and Saminadayar et al. [3] independently extracted $e^*/e \approx 0.33$ at $\nu = 1/3$ by this route, with the published de Picciotto value of $0.33 \pm 0.02$ forming the basis of the PhysProof entry $\mathcal{M}_{\text{dP}}$.</p>
-
-<div class="thm-env thm-theorem">
-<p>(Central-value identities.) The three benchmarks satisfy, as real numbers,</p>
-$$\mathcal{M}_{\text{dP}}.\text{value} = \tfrac{33}{100}, \qquad \mathcal{M}_{\text{Do}}.\text{value} = \tfrac{25}{100}, \qquad \mathcal{M}_{\text{La}}.\text{value} = \tfrac{333}{1000}.$$
-</div>
-
-<div class="thm-proof">
-<p>Each equality unfolds the <code>Measurement</code> projection by <code>simp</code> on the corresponding definition. Formally proved in Lean as <code>depicciotto_1997_fqhe_quasiparticle_charge_third_value</code>, <code>dolev_2008_fqhe_quasiparticle_charge_quarter_value</code>, and <code>laughlin_1983_fqhe_fractional_charge_third_value</code>.</p>
-</div>
-
-<h2>The fractional-charge hierarchy</h2>
-
-<p>An immediate structural observation, well-known to FQHE practitioners but worth recording formally, is that the $\nu = 5/2$ quasiparticle carries <em>less</em> charge than the $\nu = 1/3$ quasiparticle. Heuristically, the $\nu = 5/2$ liquid is more strongly correlated (a paired state of composite fermions in the Moore-Read picture), and the topological defects supported by such a state come in smaller charge units. The library proves this elementary inequality and the auxiliary fact that all three benchmarks lie strictly below unity — i.e., all three confirm <em>fractionalization</em> in the strict sense that $e^* < e$.</p>
+<p>Three elementary theorems extract the central values as real numbers; they serve as named lemmas reused downstream in the long-chain reasoning theorem. Their proofs are one-line <code>simp</code> unfoldings of the definitions.</p>
 
 <div class="thm-env thm-lemma">
-<p>(Hierarchy and sub-electron containment.)</p>
-<ol>
-<li>$\mathcal{M}_{\text{Do}}.\text{value} < \mathcal{M}_{\text{dP}}.\text{value}$, i.e., $0.25 < 0.33$.</li>
-<li>Each of $\mathcal{M}_{\text{dP}}.\text{value}$, $\mathcal{M}_{\text{Do}}.\text{value}$, $\mathcal{M}_{\text{La}}.\text{value}$ is strictly less than $1$.</li>
-</ol>
+<p>The central values satisfy, as real numbers, $\texttt{depicciotto.value} = 33/100$, $\texttt{dolev.value} = 25/100$, and $\texttt{laughlin.value} = 333/1000$.</p>
 </div>
 
-<div class="thm-proof">
-<p>Unfolding the central values via the previous theorem reduces (1) to $25/100 < 33/100$ and (2) to three instances of $r < 1$ for the rationals $33/100$, $25/100$, $333/1000$. Both are decided by <code>norm_num</code>. Formalized as <code>dolev_smaller_than_depicciotto_charge</code> and <code>all_fqhe_charges_sub_electron</code>.</p>
-</div>
-
-<h2>Consistency with the theoretical bands</h2>
-
-<p>The three <code>TestablePrediction</code> instances assert containment $[\![\mathcal{M}]\!] \subseteq B$ for the respective bands. Each consistency theorem reduces via the helper lemma <code>Measurement.consistentWith_Icc_iff</code> to a pair of inequalities on rational endpoints.</p>
+<p>Beyond bare values, the module records the physical ordering of the fractional charges and the universal fact of fractionalization.</p>
 
 <div class="thm-env thm-theorem">
-<p>(Theory-experiment consistency.) The three predictions are consistent in PhysProof's <code>TestablePrediction</code> sense:</p>
-<ol>
-<li>$[0.33 - 0.02,\, 0.33 + 0.02] = [0.31, 0.35] \subseteq [0.25, 0.40]$ — Laughlin band at $\nu = 1/3$.</li>
-<li>$[0.25 - 0.02,\, 0.25 + 0.02] = [0.23, 0.27] \subseteq [0.15, 0.35]$ — Moore-Read band at $\nu = 5/2$.</li>
-<li>$[0.333 - 0.001,\, 0.333 + 0.001] = [0.332, 0.334] \subseteq [0.332, 0.334]$ — Laughlin theoretical truncation.</li>
-</ol>
+<p><strong>(Charge hierarchy.)</strong> The $\nu = 5/2$ quasiparticle charge is strictly smaller than the $\nu = 1/3$ quasiparticle charge:
+$$\texttt{dolev.value} = \tfrac14 < \tfrac13 \approx \texttt{depicciotto.value}.$$</p>
 </div>
 
 <div class="thm-proof">
-<p>For each test type $T \in \{$<code>DePicciotto1997FQHETest</code>, <code>Dolev2008FQHETest</code>, <code>Laughlin1983FQHETest</code>$\}$, the goal $\text{isConsistent}(T)$ reduces by <code>change</code> to $\mathcal{M}.\text{consistentWith}(B)$ and then by <code>Measurement.consistentWith_Icc_iff</code> to the two boundary inequalities $\inf B \leq v - u$ and $v + u \leq \sup B$. In each case these are rational literal comparisons closed by <code>norm_num</code>. See <code>dePicciotto1997FQHETest_consistent</code>, <code>dolev2008FQHETest_consistent</code>, <code>laughlin1983FQHETest_consistent</code>.</p>
+After unfolding both definitions the claim reduces to the rational inequality $25/100 < 33/100$, closed by <code>norm_num</code>. Physically, the $e/4$ quasiparticle of the more strongly correlated $\nu = 5/2$ paired state carries a smaller fractional charge than the $e/3$ Laughlin quasiparticle.
 </div>
-
-<h2>The Popper falsifier</h2>
-
-<p>A scientific theory acquires content from what it forbids. Laughlin's prediction $e^*/e = 1/3$ at $\nu = 1/3$ forbids, in particular, a half-charge measurement: were the de Picciotto experiment to have reported $e^*/e \geq 1/2$, the prediction would have failed. PhysProof formalizes this in the form of a non-consistency theorem.</p>
 
 <div class="thm-env thm-theorem">
-<p>(Half-charge falsifier.) The de Picciotto 1997 measurement is <em>not</em> consistent with the half-charge regime $[1/2, \infty)$:</p>
-$$\neg \bigl(\mathcal{M}_{\text{dP}}.\text{consistentWith}\, [\tfrac{1}{2}, \infty)\bigr).$$
+<p><strong>(Sub-electron charge.)</strong> All three charge ratios are strictly less than $1$:
+$$\texttt{depicciotto.value} < 1, \quad \texttt{dolev.value} < 1, \quad \texttt{laughlin.value} < 1.$$
+Laughlin's prediction and both experimental confirmations agree that the quasiparticle is genuinely sub-electronic.</p>
 </div>
 
 <div class="thm-proof">
-<p>Assume, for contradiction, that $[\![\mathcal{M}_{\text{dP}}]\!] \subseteq [1/2, \infty)$. By the structural lemma <code>Measurement.value_mem_interval</code>, the central value $v = 33/100$ lies in $[\![\mathcal{M}_{\text{dP}}]\!]$, hence in $[1/2, \infty)$, hence $33/100 \geq 1/2$. But $33/100 < 50/100 = 1/2$, a contradiction closed by <code>norm_num</code>. See <code>fqhe_half_charge_falsified</code>.</p>
+The conjunction is split into three goals by <code>refine ⟨?_, ?_, ?_⟩</code>; each unfolds to a rational inequality ($33/100 < 1$, $25/100 < 1$, $333/1000 < 1$) discharged by <code>norm_num</code>.
 </div>
 
-<p>This falsifier is deliberately narrow. The Andreev-reflection regime at a superconductor-metal interface does produce a Fano factor of $1/2$ via electron-hole conversion at the gap; that physics is structurally distinct from FQHE shot noise, which involves edge-channel tunneling in a normal-state correlated liquid. The Lean theorem therefore commits PhysProof to a specific empirical claim: the de Picciotto $\nu = 1/3$ point cannot also be a half-charge measurement.</p>
+<h2>Testable Predictions and Consistency Proofs</h2>
 
-<h2>Theory-experiment band containment</h2>
+<p>Each measurement is wrapped in a <code>TestablePrediction</code> instance over an empty inductive index type, with a theoretical bound chosen to reflect the physics:</p>
 
-<p>A subtle and stronger statement than central-value agreement is that the <em>entire</em> Laughlin theoretical 1σ band sits inside the de Picciotto experimental 1σ band. This is a structural inequality on intervals, not just on midpoints, and it is the formal expression of the colloquial phrase "the theory is well within experimental error."</p>
+<ul>
+<li><strong>de Picciotto / $\nu = 1/3$:</strong> bound $\mathrm{Icc}(0.25, 0.40)$ — the Laughlin-compatible band for $e/3$.</li>
+<li><strong>Dolev / $\nu = 5/2$:</strong> bound $\mathrm{Icc}(0.15, 0.35)$ — the Moore–Read-compatible band for $e/4$.</li>
+<li><strong>Laughlin (theory):</strong> bound $\mathrm{Icc}(0.332, 0.334)$ — a tight rational window around exactly $1/3$.</li>
+</ul>
 
 <div class="thm-env thm-theorem">
-<p>(Long-chain band containment.) As subsets of $\mathbb{R}$,</p>
-$$[\mathcal{M}_{\text{La}}.\text{value} - \mathcal{M}_{\text{La}}.\text{uncertainty},\, \mathcal{M}_{\text{La}}.\text{value} + \mathcal{M}_{\text{La}}.\text{uncertainty}] \subseteq [\mathcal{M}_{\text{dP}}.\text{value} - \mathcal{M}_{\text{dP}}.\text{uncertainty},\, \mathcal{M}_{\text{dP}}.\text{value} + \mathcal{M}_{\text{dP}}.\text{uncertainty}],$$
-<p>equivalently $[0.332, 0.334] \subseteq [0.31, 0.35]$.</p>
+<p><strong>(Consistency.)</strong> Each of the three predictions is consistent: the measurement's $1\sigma$ interval lies inside its theoretical bound. Formally, $\texttt{isConsistent}$ holds for <code>DePicciotto1997FQHETest</code>, <code>Dolev2008FQHETest</code>, and <code>Laughlin1983FQHETest</code>.</p>
 </div>
 
 <div class="thm-proof">
-<p>The Lean theorem <code>depicciotto_long_chain_contains_laughlin_band</code> exhibits the proof as an explicit five-step chain:</p>
-<ol>
-<li>Rewrite $\mathcal{M}_{\text{La}}.\text{value}$ as $333/1000$ via <code>laughlin_1983_fqhe_fractional_charge_third_value</code>.</li>
-<li>Rewrite $\mathcal{M}_{\text{dP}}.\text{value}$ as $33/100$ via <code>depicciotto_1997_fqhe_quasiparticle_charge_third_value</code>.</li>
-<li>Reduce $\mathcal{M}_{\text{dP}}.\text{uncertainty}$ to $2/100$ by <code>simp</code> on the definition.</li>
-<li>Reduce $\mathcal{M}_{\text{La}}.\text{uncertainty}$ to $1/1000$ by <code>simp</code> on the definition.</li>
-<li>The pair of inequalities $33/100 - 2/100 \leq 333/1000 - 1/1000$ and $333/1000 + 1/1000 \leq 33/100 + 2/100$ — i.e. $0.31 \leq 0.332$ and $0.334 \leq 0.35$ — is closed by <code>norm_num</code>.</li>
-</ol>
-<p>The composition yields the band containment.</p>
+Consistency unfolds, via <code>Measurement.consistentWith_Icc_iff</code>, to the pair of inequalities $\text{value} - \text{uncertainty} \ge \text{lower}$ and $\text{value} + \text{uncertainty} \le \text{upper}$. For de Picciotto: $0.33 - 0.02 = 0.31 \ge 0.25$ and $0.33 + 0.02 = 0.35 \le 0.40$. For Dolev: $0.25 - 0.02 = 0.23 \ge 0.15$ and $0.25 + 0.02 = 0.27 \le 0.35$. For Laughlin: $0.333 - 0.001 = 0.332 \ge 0.332$ and $0.333 + 0.001 = 0.334 \le 0.334$ (both edges tight). Each conjunct is closed by <code>simp</code> followed by <code>norm_num</code>.
 </div>
 
-<p>This is a strictly stronger statement than the companion theorem <code>depicciotto_agrees_with_laughlin_at_one_third</code>, which only asserts that both central values lie in a common rational band $[0.31, 0.35]$. Band containment witnesses the full topological agreement: every numerical prediction Laughlin's rounded theoretical value licenses is one the de Picciotto experiment would also license. In Bayesian terms, the experimental posterior dominates the theoretical posterior pointwise.</p>
+<h2>The Popper Falsifier</h2>
 
-<h2>Physical interpretation and the road to non-Abelian anyons</h2>
+<p>A consistency theorem alone is weak epistemically: a theory that forbids nothing predicts nothing. PhysProof therefore pairs each prediction with an explicit statement of what would refute it. Here the falsifier asserts that the de Picciotto measurement is <em>incompatible</em> with a half-charge outcome.</p>
 
-<p>It is worth dwelling on why these rational benchmarks deserve formalization. The integer-valued spectrum of charge is a near-universal fact of physics outside FQHE: in QED, in QCD (where confinement obstructs the natural fractional charges of quarks from appearing as asymptotic states), and in essentially every other condensed-matter context. The Laughlin construction shows that a finite-density quantum many-body system can produce a low-energy effective theory whose charge spectrum is genuinely fractional, and the shot-noise measurements demonstrate that the fractional value is not a theoretical artifact but a measured property of the actual quasiparticle current.</p>
+<div class="thm-env thm-theorem">
+<p><strong>(Half-charge falsifier.)</strong> The de Picciotto $\nu = 1/3$ measurement is not consistent with the half-line $[1/2, \infty)$:
+$$\neg\,\big(\texttt{depicciotto}.\texttt{consistentWith}\;\mathrm{Ici}(\tfrac12)\big).$$
+Were the quasiparticle charge measured at $e^*/e \ge 1/2$, it would invalidate either the experimental report or Laughlin's $e/3$ prediction.</p>
+</div>
 
-<p>The $\nu = 5/2$ benchmark $\mathcal{M}_{\text{Do}}$ extends the story to non-abelian statistics. The Moore-Read Pfaffian state [5] has a degenerate ground-space on a torus whose dimension grows exponentially with the number of quasiparticles, and braiding quasiparticles implements unitary transformations within this space. The $e/4$ charge measured by Dolev et al. is a necessary (though not sufficient) signature of this structure; competing candidates such as the anti-Pfaffian or the abelian $K=8$ state also predict $e^*/e = 1/4$, and discriminating among them requires interferometric or thermal-Hall measurements outside the scope of the present module. The PhysProof entry $\mathcal{M}_{\text{Do}}$ thus locks in the charge data while remaining agnostic on the deeper question of statistics.</p>
+<div class="thm-proof">
+Suppose for contradiction that consistency held. The measurement's value lies in its own interval by <code>value_mem_interval</code>; consistency would then place that value inside $\mathrm{Ici}(1/2)$, forcing $33/100 \ge 1/2$. Unfolding via <code>simp</code> and applying <code>norm_num</code> derives the contradiction $0.33 \ge 0.5$, which is false. $\;$
+</div>
 
-<h2>Place in the PhysProof library</h2>
+<p>The choice of the half-charge threshold is physically pointed. A charge ratio of $1/2$ is exactly what one observes in Andreev reflection at a superconductor–metal interface, a completely distinct mechanism. The falsifier thus encodes the demand that the FQHE shot-noise signal be sharply $e/3$ and not be confused with that competing half-charge regime.</p>
 
-<p>This module sits in the condensed-matter validation cluster, alongside <code>CasimirQHETest.lean</code> and <code>GrapheneQHETest.lean</code> (integer QHE), <code>CondensedMatterBenchmarksTest.lean</code> (von Klitzing $R_K$ and Josephson $K_J$), and the broader topological-phase machinery. The IQHE entries test single-particle quantization of $\sigma_{xy} = \nu e^2/h$ at integer $\nu$; the present FQHE entries test the interaction-induced fractional regime. Both feed into Phase 10 of the PhysProof roadmap (<code>testable_prediction</code>), in which physical predictions are encoded as rational containment problems amenable to <code>norm_num</code>.</p>
+<h2>Theory–Experiment Agreement and Long-Chain Reasoning</h2>
 
-<p>The module is purely definitional in the sense that no <code>sorry</code> placeholders remain, and there are no axioms beyond the Lean kernel. The "long chain" theorem demonstrates how PhysProof composes named lemmas into multi-step structural statements rather than relying on a single tactic invocation — a stylistic preference favoring auditability over brevity.</p>
+<p>The remaining theorems certify the agreement between Laughlin's prediction and the de Picciotto measurement at two levels of strength. The first is a common-band witness.</p>
+
+<div class="thm-env thm-theorem">
+<p><strong>(Common-band agreement.)</strong> Both the de Picciotto central value $0.33$ and the Laughlin theoretical value $0.333$ lie in the rational band $[0.31, 0.35]$, the intersection band obtained by widening Laughlin's tight window by the experimental $\pm 0.02$.</p>
+</div>
+
+<p>The second theorem is structurally stronger: it proves that the entire Laughlin $1\sigma$ band is <em>contained</em> within the de Picciotto $1\sigma$ band, threading a five-step deduction through the named value and uncertainty lemmas.</p>
+
+<div class="thm-env thm-theorem">
+<p><strong>(Band containment, long chain.)</strong> The Laughlin theoretical interval $[0.332, 0.334]$ is contained in the de Picciotto experimental interval $[0.31, 0.35]$:
+$$0.31 = \texttt{dep.value} - \texttt{dep.unc} \;\le\; \texttt{laugh.value} - \texttt{laugh.unc} = 0.332,$$
+$$0.334 = \texttt{laugh.value} + \texttt{laugh.unc} \;\le\; \texttt{dep.value} + \texttt{dep.unc} = 0.35.$$</p>
+</div>
+
+<div class="thm-proof">
+The proof assembles five named facts: the Laughlin central value ($0.333$), the de Picciotto central value ($0.33$), the de Picciotto uncertainty ($0.02$), and the Laughlin uncertainty ($0.001$), each obtained from the corresponding value lemma or a <code>simp</code> unfolding. Rewriting the goal with these four substitutions reduces the two band-edge inequalities to $0.33 - 0.02 \le 0.333 - 0.001$ and $0.333 + 0.001 \le 0.33 + 0.02$, i.e. $0.31 \le 0.332$ and $0.334 \le 0.35$, both closed by <code>norm_num</code>. The conclusion — full interval containment — is logically stronger than mere coincidence of central values: it states that every value the theory permits at $1\sigma$ is also a value the experiment permits at $1\sigma$.
+</div>
+
+<p>This containment is the rational analogue of the qualitative statement physicists make when they say the 1997 experiments "confirmed Laughlin's prediction": not merely that the numbers happen to be close, but that the theoretical prediction lies safely within the experimental error bars, with room to spare.</p>
+
+<h2>Formalization Status and Scope</h2>
+
+<p>The module is complete: it contains zero <code>sorry</code> placeholders and introduces no axioms beyond the Lean kernel. Every numeric claim is a rational literal and every consistency, hierarchy, falsification, and containment proof closes by <code>simp</code> and <code>norm_num</code>. What is certified is precisely the empirical-coupling claim: that Laughlin's predicted $e^*/e = 1/3$ and the measured Fano-factor charges of de Picciotto (at $\nu = 1/3$) and Dolev (at $\nu = 5/2$) agree within the stated tolerances. What is <em>not</em> claimed — and must not be read into the file — is any derivation of fractional charge from the microscopic many-body Hamiltonian, any proof of the incompressibility of the Laughlin state, or any demonstration that the $\nu = 5/2$ state is Moore–Read rather than a competing candidate. Those remain open analytic problems well beyond the validation layer; the module's contribution is to anchor PhysProof's condensed-matter domain to one of the most striking confirmed predictions in quantum many-body physics.</p>
 
 <h2>References</h2>
+
 <ol>
-<li>R. B. Laughlin, "Anomalous quantum Hall effect: an incompressible quantum fluid with fractionally charged excitations," <em>Phys. Rev. Lett.</em> <b>50</b>, 1395–1398 (1983). doi:10.1103/PhysRevLett.50.1395.</li>
-<li>R. de Picciotto, M. Reznikov, M. Heiblum, V. Umansky, G. Bunin, and D. Mahalu, "Direct observation of a fractional charge," <em>Nature</em> <b>389</b>, 162–164 (1997). doi:10.1038/38241.</li>
-<li>L. Saminadayar, D. C. Glattli, Y. Jin, and B. Etienne, "Observation of the $e/3$ fractionally charged Laughlin quasiparticle," <em>Phys. Rev. Lett.</em> <b>79</b>, 2526–2529 (1997). doi:10.1103/PhysRevLett.79.2526.</li>
-<li>M. Dolev, M. Heiblum, V. Umansky, A. Stern, and D. Mahalu, "Observation of a quarter of an electron charge at the $\nu = 5/2$ quantum Hall state," <em>Nature</em> <b>452</b>, 829–834 (2008). doi:10.1038/nature06855.</li>
-<li>G. Moore and N. Read, "Nonabelions in the fractional quantum Hall effect," <em>Nucl. Phys. B</em> <b>360</b>, 362–396 (1991). doi:10.1016/0550-3213(91)90407-O.</li>
-<li>D. C. Tsui, H. L. Störmer, and A. C. Gossard, "Two-dimensional magnetotransport in the extreme quantum limit," <em>Phys. Rev. Lett.</em> <b>48</b>, 1559–1562 (1982). doi:10.1103/PhysRevLett.48.1559.</li>
+<li>D. C. Tsui, H. L. Störmer, and A. C. Gossard, "Two-dimensional magnetotransport in the extreme quantum limit," <em>Phys. Rev. Lett.</em> <strong>48</strong>, 1559 (1982). DOI: 10.1103/PhysRevLett.48.1559.</li>
+<li>R. B. Laughlin, "Anomalous quantum Hall effect: an incompressible quantum fluid with fractionally charged excitations," <em>Phys. Rev. Lett.</em> <strong>50</strong>, 1395 (1983). DOI: 10.1103/PhysRevLett.50.1395.</li>
+<li>G. Moore and N. Read, "Nonabelions in the fractional quantum Hall effect," <em>Nucl. Phys. B</em> <strong>360</strong>, 362 (1991). DOI: 10.1016/0550-3213(91)90407-O.</li>
+<li>R. de Picciotto, M. Reznikov, M. Heiblum, V. Umansky, G. Bunin, and D. Mahalu, "Direct observation of a fractional charge," <em>Nature</em> <strong>389</strong>, 162 (1997). DOI: 10.1038/38241.</li>
+<li>L. Saminadayar, D. C. Glattli, Y. Jin, and B. Etienne, "Observation of the $e/3$ fractionally charged Laughlin quasiparticle," <em>Phys. Rev. Lett.</em> <strong>79</strong>, 2526 (1997). DOI: 10.1103/PhysRevLett.79.2526.</li>
+<li>M. Dolev, M. Heiblum, V. Umansky, A. Stern, and D. Mahalu, "Observation of a quarter of an electron charge at the $\nu = 5/2$ quantum Hall state," <em>Nature</em> <strong>452</strong>, 829 (2008). DOI: 10.1038/nature06855.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

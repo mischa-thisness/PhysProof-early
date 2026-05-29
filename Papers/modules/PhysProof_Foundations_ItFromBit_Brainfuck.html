@@ -81,315 +81,138 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Brainfuck Syntax and Semantics: A Formal Foundation for Computational Substrates in Physics</h2>
+<h2>Brainfuck as Computational Substrate: Syntax, Operational Semantics, and a Verified Parser</h2>
 
-<p>
-What is the simplest possible machine that can, in principle, compute anything? And what does it mean for a physical quantity — a spectral gap, a mass, a coupling constant — to be <em>computable</em>? These questions sit at the intersection of mathematical logic, theoretical computer science, and the foundations of physics. John Archibald Wheeler's celebrated "It from Bit" doctrine proposes that every physical quantity ultimately derives its meaning from binary yes/no observations: "every <em>it</em> — every particle, every field of force, even the spacetime continuum itself — derives its function, its meaning, its very existence entirely … from the apparatus-elicited answers to yes-or-no questions, binary choices, <em>bits</em>" [2]. To make this idea mathematically precise within a formal proof assistant, one needs a concrete, minimal model of computation operating on binary data — a model simple enough to formalize completely, yet powerful enough to be Turing-complete.
-</p>
+<p>This paper documents the formalization in Lean 4 of the esoteric programming language <em>Brainfuck</em>, which serves as the computational bedrock of the PhysProof library's pursuit of the Yang–Mills existence and mass gap problem. At first encounter the pairing seems incongruous: what could an eight-instruction toy language, designed in 1993 as a programming joke, have to do with a Clay Millennium Problem in quantum field theory? The answer lies in John Archibald Wheeler's <em>It from Bit</em> doctrine. Wheeler (1990) argued that "every physical quantity, every <em>it</em>, derives its ultimate significance from bits, binary yes-or-no indications." If one takes this thesis seriously as a foundational stance, then a physical proposition — such as "the Yang–Mills Hamiltonian possesses a spectral gap" — must in principle be decidable by a sequence of binary observations, that is, by a computation. To make that claim mathematically honest rather than rhetorical, one needs a concrete, fully specified model of computation living inside the same formal system in which the physics is stated. Brainfuck, being Turing-complete yet small enough to define in its entirety in a few dozen lines, is the minimal such substrate.</p>
 
-<p>
-Brainfuck, designed by Urban Müller in 1993 [1], is precisely such a model. The language consists of exactly eight instructions operating on an infinite tape of byte cells: two pointer movements, two arithmetic operations, two I/O commands, and a loop construct. Despite — or rather, because of — its extreme minimality, Brainfuck is Turing-complete: any computable function can be expressed as a Brainfuck program. This makes it an ideal formal substrate for grounding Wheeler's thesis. If a physical quantity such as the Yang-Mills mass gap is detectable by <em>any</em> computation, then it is detectable by a Brainfuck program. The chain of reasoning in the PhysProof library runs from the syntax and semantics formalized in this file, through an explicit interpreter and gap-detection program, to a formal bridge connecting computational detection to the analytic predicate $\operatorname{HasMassGap}$.
-</p>
+<p>The strategic role of this module is therefore infrastructural. It establishes a machine — tape, head, and transition rules — whose behavior is pinned down with complete mathematical rigor, so that downstream modules can build an interpreter, exhibit a program that detects a spectral gap, prove that program correct, and finally bridge the gap predicate to the analytic object <code>HasMassGap</code>. The chain reads: <em>BF syntax → interpreter → gap detector → correctness → It from Bit → bridge to the mass gap</em>. The present file supplies the first link, and it does so with no unproved obligations — every theorem is closed, and Lean's <code>assert_no_sorry</code> mechanism certifies this for the central roundtrip result.</p>
 
-<p>
-This paper presents the complete formalization of Brainfuck in Lean 4: the instruction set as a nested inductive type, the machine state, small-step operational semantics following the standard approach of Winskel [3], a proof that the step relation is deterministic, a total recursive-descent parser with well-founded recursion, and a roundtrip correctness theorem. Every theorem in this module is fully proved — verified by Lean's kernel with no axioms beyond the Calculus of Inductive Constructions — and the file carries an <code>assert_no_sorry</code> regression guard.
-</p>
+<h2>1. The Instruction Set as a Nested Inductive Type</h2>
 
-<h2>1. The Instruction Set</h2>
-
-<p>
-The first design decision in formalizing Brainfuck is the representation of the loop construct $[\cdots]$. A flat token-based representation (where $[$ and $]$ are separate instructions) requires runtime bracket-matching and complicates the semantics with well-formedness side conditions. Instead, we follow the standard approach of parsing loops at definition time, representing a program as a tree rather than a flat string.
-</p>
+<p>Brainfuck (Mueller 1993) operates on a one-dimensional tape of byte-valued cells with a movable head. Its entire vocabulary consists of eight characters: <code>&gt;</code> and <code>&lt;</code> move the head right and left; <code>+</code> and <code>-</code> increment and decrement the cell under the head modulo $256$; <code>.</code> and <code>,</code> perform output and input of a single byte; and the bracket pair <code>[ ]</code> delimits a loop that repeats its body while the current cell is nonzero. The formalization captures the first six commands as nullary constructors and the loop as a constructor that <em>carries its own body</em>.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (BF Instruction Set)</span>
-The type $\mathsf{BFInstruction}$ is defined as a nested inductive type:
-$$
-\mathsf{BFInstruction} ::= \mathsf{moveRight} \mid \mathsf{moveLeft} \mid \mathsf{increment} \mid \mathsf{decrement} \mid \mathsf{output} \mid \mathsf{input} \mid \mathsf{loop}(\ell)
-$$
-where $\ell : \mathsf{List}(\mathsf{BFInstruction})$ is the loop body. A <em>program</em> is a value of type $\mathsf{List}(\mathsf{BFInstruction})$.
+The type of Brainfuck instructions is the inductive type with seven constructors
+$$\texttt{moveRight},\ \texttt{moveLeft},\ \texttt{increment},\ \texttt{decrement},\ \texttt{output},\ \texttt{input},\ \texttt{loop}(b),$$
+where the loop constructor takes an argument $b : \mathrm{List}\,\texttt{BFInstruction}$ — a list of instructions forming the loop body. A <em>program</em> is an element of $\mathrm{List}\,\texttt{BFInstruction}$.
 </div>
 
-<p>
-The correspondence with Müller's original character-based syntax [1] is:
-</p>
+<p>The loop constructor makes <code>BFInstruction</code> a <em>nested</em> inductive type: it recurses through the type former <code>List</code> rather than directly through itself. This design choice — storing a parsed body rather than leaving brackets as separate tokens — is decisive for everything that follows. It means a well-formed program is intrinsically balanced; mismatched brackets cannot even be represented. The syntactic invariant "every <code>[</code> has a matching <code>]</code>" is enforced at the level of types rather than checked at runtime.</p>
 
-<p style="text-align:center;">
-$\mathsf{moveRight} \leftrightarrow \mathtt{>}$, &ensp;
-$\mathsf{moveLeft} \leftrightarrow \mathtt{<}$, &ensp;
-$\mathsf{increment} \leftrightarrow \mathtt{+}$, &ensp;
-$\mathsf{decrement} \leftrightarrow \mathtt{-}$, &ensp;
-$\mathsf{output} \leftrightarrow \mathtt{.}$, &ensp;
-$\mathsf{input} \leftrightarrow \mathtt{,}$, &ensp;
-$\mathsf{loop}(\ell) \leftrightarrow \mathtt{[}\;\ell\;\mathtt{]}$
-</p>
-
-<p>
-Because $\mathsf{loop}$ carries a $\mathsf{List}(\mathsf{BFInstruction})$ — a nested occurrence of the type being defined — Lean's built-in <code>deriving DecidableEq</code> handler cannot synthesize the instance automatically. The formalization constructs the $\mathsf{DecidableEq}$ instance by hand via a pair of mutually recursive functions: one deciding equality of instructions (dispatching to the list decider on the $\mathsf{loop}$ case), and one deciding equality of instruction lists (dispatching element-wise to the instruction decider). This is a standard technique for nested inductive types in Lean 4 and follows the recursion pattern of the type itself.
-</p>
-
-<div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (Decidable Equality)</span>
-The type $\mathsf{BFInstruction}$ has decidable equality: for all $a, b : \mathsf{BFInstruction}$, the proposition $a = b$ is decidable.
-</div>
-
-<div class="thm-proof">
-By mutual recursion on $\mathsf{BFInstruction}$ and $\mathsf{List}(\mathsf{BFInstruction})$. For same-constructor pairs of atomic instructions ($\mathsf{moveRight}$, $\mathsf{moveLeft}$, etc.), equality holds by reflexivity. For $\mathsf{loop}(as)$ vs. $\mathsf{loop}(bs)$, recurse into the list decider; if $as = bs$ then $\mathsf{loop}(as) = \mathsf{loop}(bs)$ by congruence, and if $as \neq bs$ the injectivity of $\mathsf{loop}$ yields a contradiction. For cross-constructor pairs (42 cases), the discrimination principle for inductive types (<code>nofun</code> in Lean) immediately refutes equality. The list decider handles $[] = []$ by reflexivity, $[] \neq (b :: bs)$ and $(a :: as) \neq []$ by discrimination, and $(a :: as)$ vs. $(b :: bs)$ by combining the instruction decider on heads with the list decider on tails, using injectivity of $\mathsf{List.cons}$.
-</div>
+<p>The price of nesting is that Lean's automatic <code>deriving</code> handler for decidable equality does not support recursion through <code>List</code>. The formalization therefore builds <code>DecidableEq BFInstruction</code> by hand through a mutual recursion: <code>BFInstruction.decEq</code> decides equality of two instructions, calling out to <code>bfInstrListDecEq</code> to compare loop bodies, which in turn calls back into <code>decEq</code> element by element. The cross-constructor cases are dispatched uniformly by <code>nofun</code>, Lean's eliminator for vacuous pattern matches. This decidable equality is not a mere convenience; it is what allows later modules to write programs that branch on instruction identity, and it is implicitly invoked in the determinism and roundtrip arguments below.</p>
 
 <h2>2. Machine State</h2>
 
+<p>The configuration of a running Brainfuck machine is captured by a four-field structure.</p>
+
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (BF Machine State)</span>
-A <em>BF machine state</em> is a tuple
-$$
-s = (P,\; \mathit{pc},\; T,\; p,\; I,\; O)
-$$
-where:
-<ul style="margin-top:0.3em;">
-<li>$P : \mathsf{List}(\mathsf{BFInstruction})$ is the program (instruction sequence remaining to execute),</li>
-<li>$\mathit{pc}$ is implicit in the list structure (the head of $P$ is the current instruction),</li>
-<li>$T : \mathbb{Z} \to \mathsf{UInt8}$ is the tape — a total function from integers to bytes, modeling the infinite tape with values in $\{0, \ldots, 255\}$,</li>
-<li>$p : \mathbb{Z}$ is the data pointer (current cell index),</li>
-<li>$I : \mathsf{List}(\mathsf{UInt8})$ is the input buffer,</li>
-<li>$O : \mathsf{List}(\mathsf{UInt8})$ is the output buffer (accumulated in reverse).</li>
-</ul>
+A <em>machine state</em> $s : \texttt{BFState}$ consists of:
+<ol>
+<li>$\texttt{tape} : \mathbb{Z} \to \texttt{UInt8}$, an infinite tape of bytes indexed by the integers;</li>
+<li>$\texttt{pointer} : \mathbb{Z}$, the current head position;</li>
+<li>$\texttt{inputBuf} : \mathrm{List}\,\texttt{UInt8}$, the bytes remaining to be read;</li>
+<li>$\texttt{outputBuf} : \mathrm{List}\,\texttt{UInt8}$, the bytes emitted so far, in order.</li>
+</ol>
+The current cell is $\texttt{current}(s) := \texttt{tape}(s)\,(\texttt{pointer}(s))$, and writing a value $v$ produces the state with tape updated to $i \mapsto \texttt{if } i = \texttt{pointer}(s)\texttt{ then } v \texttt{ else } \texttt{tape}(s)(i)$.
 </div>
 
-<p>
-Two choices deserve comment. First, the tape is indexed by $\mathbb{Z}$ rather than $\mathbb{N}$, allowing the pointer to move left without boundary checks. This matches the idealized Brainfuck model where the tape is unbounded in both directions. Second, the tape stores $\mathsf{UInt8}$ values (unsigned 8-bit integers), so arithmetic wraps modulo 256 — faithful to Müller's original specification [1] and to the byte-level granularity that connects to Wheeler's binary "bits."
-</p>
+<p>Two modeling decisions deserve comment. First, the tape is represented as a <em>total function</em> $\mathbb{Z} \to \texttt{UInt8}$ rather than as a finite list or a pair of stacks. This is mathematically the cleanest encoding of "doubly infinite tape, all cells initially zero": the initial state is simply the constant-zero function, and a write is a pointwise update. There is no bookkeeping of tape boundaries and no possibility of an out-of-bounds head position — the head may roam over all of $\mathbb{Z}$. Second, cell values inhabit <code>UInt8</code>, so increment and decrement are arithmetic modulo $256$; the wraparound $255 + 1 = 0$ is inherited for free from Lean's <code>UInt8</code> instance. This faithfully reflects the most common Brainfuck dialect and, crucially, keeps each cell a genuine <em>bit-pattern</em> — a byte — honoring the "bit" in "It from Bit."</p>
 
 <h2>3. Small-Step Operational Semantics</h2>
 
-<p>
-The operational semantics of Brainfuck is formalized as a small-step transition relation, following the inductive-relation approach of Winskel [3, Chapters 2–3]. Each rule specifies how a single instruction at the head of the program transforms the machine state.
-</p>
+<p>Following the standard inductive-relation methodology of Winskel (1993), execution is modeled not by an interpreter function but by a binary transition relation between configurations. A <em>configuration</em> is a pair $(\texttt{program}, \texttt{state})$ of type $\texttt{BFConfig} = \mathrm{List}\,\texttt{BFInstruction} \times \texttt{BFState}$: the first component is the list of instructions still to execute, the second the current machine state. The relation $\texttt{BFStep}$ relates a configuration to its immediate successor.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Small-Step Relation $\mathsf{BFStep}$)</span>
-The relation $s \to_{\mathsf{BF}} s'$ between machine states is the smallest relation closed under the following rules:
-
+The small-step relation $\texttt{BFStep} : \texttt{BFConfig} \to \texttt{BFConfig} \to \mathrm{Prop}$ is generated by nine rules. Writing $i :: r$ for a program with head instruction $i$ and tail $r$, and $s$ for the state:
 $$
-\frac{}{\bigl(\mathsf{moveRight} :: P,\; T,\; p,\; I,\; O\bigr) \;\to_{\mathsf{BF}}\; \bigl(P,\; T,\; p+1,\; I,\; O\bigr)} \;\textsc{[MoveRight]}
+\begin{array}{ll}
+(\texttt{moveRight} :: r,\ s) \to (r,\ s[\texttt{ptr}{+}{=}1]) & (\texttt{moveLeft} :: r,\ s) \to (r,\ s[\texttt{ptr}{-}{=}1]) \\
+(\texttt{increment} :: r,\ s) \to (r,\ s.\texttt{write}(\texttt{current}(s){+}1)) & (\texttt{decrement} :: r,\ s) \to (r,\ s.\texttt{write}(\texttt{current}(s){-}1)) \\
+\end{array}
 $$
-
-$$
-\frac{}{\bigl(\mathsf{moveLeft} :: P,\; T,\; p,\; I,\; O\bigr) \;\to_{\mathsf{BF}}\; \bigl(P,\; T,\; p-1,\; I,\; O\bigr)} \;\textsc{[MoveLeft]}
-$$
-
-$$
-\frac{}{\bigl(\mathsf{increment} :: P,\; T,\; p,\; I,\; O\bigr) \;\to_{\mathsf{BF}}\; \bigl(P,\; T[p \mapsto T(p)+1],\; p,\; I,\; O\bigr)} \;\textsc{[Incr]}
-$$
-
-$$
-\frac{}{\bigl(\mathsf{decrement} :: P,\; T,\; p,\; I,\; O\bigr) \;\to_{\mathsf{BF}}\; \bigl(P,\; T[p \mapsto T(p)-1],\; p,\; I,\; O\bigr)} \;\textsc{[Decr]}
-$$
-
-$$
-\frac{}{\bigl(\mathsf{output} :: P,\; T,\; p,\; I,\; O\bigr) \;\to_{\mathsf{BF}}\; \bigl(P,\; T,\; p,\; I,\; T(p) :: O\bigr)} \;\textsc{[Output]}
-$$
-
-$$
-\frac{}{\bigl(\mathsf{input} :: P,\; T,\; p,\; c :: I,\; O\bigr) \;\to_{\mathsf{BF}}\; \bigl(P,\; T[p \mapsto c],\; p,\; I,\; O\bigr)} \;\textsc{[Input]}
-$$
-
-$$
-\frac{T(p) = 0}{\bigl(\mathsf{loop}(\ell) :: P,\; T,\; p,\; I,\; O\bigr) \;\to_{\mathsf{BF}}\; \bigl(P,\; T,\; p,\; I,\; O\bigr)} \;\textsc{[LoopZero]}
-$$
-
-$$
-\frac{T(p) \neq 0}{\bigl(\mathsf{loop}(\ell) :: P,\; T,\; p,\; I,\; O\bigr) \;\to_{\mathsf{BF}}\; \bigl(\ell \mathbin{+\!\!+} [\mathsf{loop}(\ell)] \mathbin{+\!\!+} P,\; T,\; p,\; I,\; O\bigr)} \;\textsc{[LoopNonZero]}
-$$
-
-Here $T[p \mapsto v]$ denotes the function update $\lambda q.\; \text{if } q = p \text{ then } v \text{ else } T(q)$, and $\mathbin{+\!\!+}$ denotes list concatenation.
+$$(\texttt{output} :: r,\ s) \to (r,\ s[\texttt{out}{+}{+}[\texttt{current}(s)]])$$
+Input dispatches on the buffer: if $\texttt{inputBuf}(s) = b :: bs$ then $(\texttt{input} :: r, s) \to (r,\ s.\texttt{write}(b)[\texttt{in}{:=}bs])$; if $\texttt{inputBuf}(s) = []$ then $(\texttt{input} :: r, s) \to (r,\ s.\texttt{write}(0))$. The loop dispatches on the current cell: if $\texttt{current}(s) = 0$ then $(\texttt{loop}(b) :: r, s) \to (r, s)$ (skip); if $\texttt{current}(s) \neq 0$ then $(\texttt{loop}(b) :: r, s) \to (b \mathbin{+\!\!+} [\texttt{loop}(b)] \mathbin{+\!\!+} r,\ s)$ (unroll).
 </div>
 
-<p>
-The loop semantics deserves particular attention. When the current cell is zero, $\textsc{[LoopZero]}$ skips the entire loop body — this is the "jump past matching $]$" behavior. When the cell is nonzero, $\textsc{[LoopNonZero]}$ prepends the loop body $\ell$ to the remaining program, followed by a fresh copy of $\mathsf{loop}(\ell)$ itself, implementing the "re-check after body execution" semantics. Because the loop instruction carries its own body, no bracket-matching search is needed at runtime.
-</p>
+<p>The two input rules and the two loop rules are where the semantics earns its subtlety. Input is made <em>total</em>: rather than blocking or failing on an empty buffer, the empty case writes a zero byte (the conventional EOF behavior). This guarantees that the <code>input</code> instruction always has a successor, eliminating a source of stuck states. The loop rule for a nonzero cell uses the celebrated <em>unrolling</em> trick: instead of introducing a separate notion of loop continuation or a program counter, it prepends the body <em>and a fresh copy of the loop instruction itself</em> to the remaining program. When the body finishes executing, the duplicated <code>loop</code> instruction is reached again and the cell is re-tested. This reduces the entire control structure of Brainfuck to list manipulation, keeping configurations first-order and the relation purely structural.</p>
+
+<p>The reflexive-transitive closure is then defined as a step-counted relation.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Multi-Step Relation)</span>
-The <em>multi-step relation</em> $s \to_{\mathsf{BF}}^{*} s'$ is the reflexive-transitive closure of $\to_{\mathsf{BF}}$:
-
-$$
-\frac{}{s \to_{\mathsf{BF}}^{*} s} \;\textsc{[Refl]} \qquad\qquad \frac{s_1 \to_{\mathsf{BF}} s_2 \qquad s_2 \to_{\mathsf{BF}}^{*} s_3}{s_1 \to_{\mathsf{BF}}^{*} s_3} \;\textsc{[Trans]}
-$$
+$\texttt{BFMultiStep} : \mathbb{N} \to \texttt{BFConfig} \to \texttt{BFConfig} \to \mathrm{Prop}$ holds of $(n, c, c')$ when $c$ reaches $c'$ in exactly $n$ steps: the base rule gives $\texttt{BFMultiStep}\,0\,c\,c$, and the inductive rule composes a single $\texttt{BFStep}\ c_1\,c_2$ with $\texttt{BFMultiStep}\,n\,c_2\,c_3$ to yield $\texttt{BFMultiStep}\,(n{+}1)\,c_1\,c_3$.
 </div>
 
-<h2>4. Determinism of the Step Relation</h2>
+<p>Indexing the closure by the step count, rather than taking an unindexed transitive closure, is deliberate: it allows downstream correctness arguments to quantify over a concrete number of execution steps, which is essential when one wants to assert that a gap-detector program <em>halts within a bounded budget</em>.</p>
 
-<p>
-A fundamental property of any deterministic programming language is that its operational semantics admits at most one successor state. For Brainfuck, this amounts to showing that if $s \to_{\mathsf{BF}} s_1$ and $s \to_{\mathsf{BF}} s_2$, then $s_1 = s_2$. The proof is a large case analysis, but conceptually straightforward: most instruction pairs are trivially compatible because they match the same constructor and produce the same result. The interesting cases involve the loop instruction and the input instruction.
-</p>
+<h2>4. Determinism</h2>
+
+<p>The first theorem establishes that Brainfuck execution is deterministic: a configuration has at most one successor. This is the property that makes "the result of running a program" well-defined, and it is the foundation on which the equivalence between the relational semantics and any functional interpreter rests.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Determinism of $\mathsf{BFStep}$)</span>
-The small-step relation is deterministic: for all states $s, s_1, s_2$, if $s \to_{\mathsf{BF}} s_1$ and $s \to_{\mathsf{BF}} s_2$, then $s_1 = s_2$.
+The step relation is deterministic. For all configurations $c, c_1, c_2$, if $\texttt{BFStep}\ c\ c_1$ and $\texttt{BFStep}\ c\ c_2$, then $c_1 = c_2$.
 </div>
 
 <div class="thm-proof">
-By case analysis on the derivation of $s \to_{\mathsf{BF}} s_1$ and $s \to_{\mathsf{BF}} s_2$. Consider the instruction at the head of the program in state $s$. There are $8 \times 8 = 64$ pairs of rules to consider, but most are eliminated immediately because they require different head instructions.
-
-<p>
-<strong>Atomic instructions</strong> ($\mathsf{moveRight}$, $\mathsf{moveLeft}$, $\mathsf{increment}$, $\mathsf{decrement}$, $\mathsf{output}$): Each has exactly one applicable rule, and the conclusion is determined uniquely by the premise.
-</p>
-
-<p>
-<strong>Input</strong>: The rule $\textsc{[Input]}$ requires the input buffer to be of the form $c :: I$. If $s \to_{\mathsf{BF}} s_1$ and $s \to_{\mathsf{BF}} s_2$ both fire $\textsc{[Input]}$, then both consume the same head byte $c$ from the same buffer, producing the same tape update and the same remaining buffer. Hence $s_1 = s_2$.
-</p>
-
-<p>
-<strong>Loop</strong>: Two rules apply to $\mathsf{loop}(\ell)$: $\textsc{[LoopZero]}$ (when $T(p) = 0$) and $\textsc{[LoopNonZero]}$ (when $T(p) \neq 0$). These have contradictory premises, so both derivations must use the same rule. If both use $\textsc{[LoopZero]}$, both skip to $P$ with the state unchanged. If both use $\textsc{[LoopNonZero]}$, both prepend $\ell \mathbin{+\!\!+} [\mathsf{loop}(\ell)]$ to $P$. In either case $s_1 = s_2$.
-</p>
-
-Since all cases yield $s_1 = s_2$, the relation is deterministic.
+The proof proceeds by case analysis on the first derivation $h_1 : \texttt{BFStep}\ c\ c_1$. For the six deterministic single-instruction rules — pointer moves, arithmetic, and output — the head instruction of $c$ determines which rule of $h_2$ applies, so inverting $h_2$ leaves a single case, dispatched by reflexivity. The interesting cases are those where two rules share a head instruction. For <code>input</code>, both $h_1$ and $h_2$ have head <code>input</code> but each may fire either the nonempty or the empty rule. When both fire the nonempty rule, the hypotheses $\texttt{inputBuf}(s) = b :: bs$ and $\texttt{inputBuf}(s) = b' :: bs'$ force $b = b'$ and $bs = bs'$ by injectivity of cons, after which the successors coincide. When one rule is nonempty and the other empty, the hypotheses $\texttt{inputBuf}(s) = b :: bs$ and $\texttt{inputBuf}(s) = []$ are contradictory, closing the case vacuously. The <code>loop</code> case is symmetric: the guards $\texttt{current}(s) = 0$ and $\texttt{current}(s) \neq 0$ partition the cases, so a mismatched pair yields a contradiction via <code>absurd</code>, while matched pairs reduce to reflexivity. As every constructor pair has been exhausted, the successor is unique.
 </div>
 
-<h2>5. Parser and Pretty-Printer</h2>
+<p>That the proof is "a mechanical case split" is exactly the point: because the nine rules have mutually exclusive premises (each instruction selects its rules, and the two-way branches are guarded by complementary conditions on the input buffer and the current cell), determinism falls out of inversion with no creative content. This is the structural payoff of the design choices in §3.</p>
 
-<p>
-The connection between the character-based syntax of Brainfuck and the inductive tree representation requires a parser. A key requirement in a proof assistant is <em>totality</em>: the parser must be a total function, defined on all inputs, with Lean's termination checker accepting the definition. We achieve this via well-founded recursion on the length of the remaining character list.
-</p>
+<h2>5. Pretty-Printer and Parser</h2>
+
+<p>To connect the abstract syntax tree of §1 to concrete source text, the file provides a pretty-printer and a parser and proves they are mutually inverse on the printing side. The pretty-printer is a mutual recursion over the nested type: <code>BFInstruction.toStr</code> maps each leaf instruction to its single character and a loop to <code>"[" ++ body ++ "]"</code>, while <code>bfInstrListToString</code> concatenates instruction strings across a list.</p>
+
+<p>The parser is more delicate, because it must terminate. A naive recursive-descent parser for a bracket language is partial — it might loop on malformed input — and a common formalization pitfall is to disguise such partiality with a "fuel" parameter that bounds recursion artificially. The PhysProof parser instead achieves genuine totality through <em>well-founded recursion on the length of the remaining character list</em>.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Pretty-Printer)</span>
-The function $\mathsf{instrListToString} : \mathsf{List}(\mathsf{BFInstruction}) \to \mathsf{String}$ is defined by structural recursion:
-$$
-\mathsf{instrListToString}(\mathsf{moveRight} :: P) = \mathtt{">"} \mathbin{+\!\!+} \mathsf{instrListToString}(P)
-$$
-and similarly for the other atomic instructions, with
-$$
-\mathsf{instrListToString}(\mathsf{loop}(\ell) :: P) = \mathtt{"["} \mathbin{+\!\!+} \mathsf{instrListToString}(\ell) \mathbin{+\!\!+} \mathtt{"]"} \mathbin{+\!\!+} \mathsf{instrListToString}(P)
-$$
-and $\mathsf{instrListToString}([]) = \mathtt{""}$.
+The core parser
+$$\texttt{parseLoop} : (cs : \mathrm{List}\,\texttt{Char}) \to \mathrm{Option}\big(\mathrm{List}\,\texttt{BFInstruction} \times \{\, \texttt{rest} : \mathrm{List}\,\texttt{Char} \mathbin{//} |\texttt{rest}| \le |cs| \,\}\big)$$
+consumes characters until it meets <code>]</code> or end-of-input, returning the parsed instruction list paired with the unconsumed remainder. Crucially, the remainder is returned as a <em>subtype</em> carrying the proof $|\texttt{rest}| \le |cs|$ that it is no longer than the input. The top-level $\texttt{bfParse}(s)$ runs $\texttt{parseLoop}$ on $s$'s character list and succeeds only if the entire input was consumed (the remainder is empty), thereby rejecting unmatched closing brackets.
 </div>
 
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Recursive-Descent Parser)</span>
-The parser $\mathsf{bfParse} : \mathsf{String} \to \mathsf{Option}(\mathsf{List}(\mathsf{BFInstruction}))$ is implemented as a total recursive-descent parser. Internally, it operates on a character list via two mutually recursive helpers:
-
-<p>
-$\mathsf{parseMain} : (cs : \mathsf{List}(\mathsf{Char})) \to \mathsf{Option}(\mathsf{List}(\mathsf{BFInstruction}))$
-</p>
-<p>
-$\mathsf{parseLoop} : (cs : \mathsf{List}(\mathsf{Char})) \to \mathsf{Option}(\mathsf{List}(\mathsf{BFInstruction}) \times \mathsf{List}(\mathsf{Char}))$
-</p>
-
-<p>
-The function $\mathsf{parseLoop}$ returns a pair: the parsed instruction list and the unconsumed remainder of the input. It uses a <em>subtype-returning design</em>: internally, the remainder is wrapped in a dependent pair $\{r : \mathsf{List}(\mathsf{Char}) \mathbin{//} r.\mathsf{length} < cs.\mathsf{length}\}$ ensuring that every recursive call is on a strictly shorter list. This gives Lean's termination checker a well-founded measure (list length over $\mathbb{N}$ with $<$), and the parser is accepted as total without any fuel parameter.
-</p>
-
-<p>
-On encountering $\mathtt{[}$, the parser enters $\mathsf{parseLoop}$ mode, recursively parsing the loop body until a matching $\mathtt{]}$ is found. An unmatched $\mathtt{]}$ at the top level, or an unmatched $\mathtt{[}$ (end of input inside a loop), returns $\mathsf{none}$.
-</p>
-</div>
-
-<p>
-The subtype-returning design is the central technical device of the parser. Each recursive call within $\mathsf{parseLoop}$ consumes at least one character (the instruction character itself), so the remainder is strictly shorter. For the $\mathtt{[}$ case inside a loop, the inner $\mathsf{parseLoop}$ call returns a remainder shorter than its input, and the outer call's remainder is shorter still. The composition of these strict decreases is what makes the well-founded recursion go through.
-</p>
+<p>The subtype-returning technique is the engine of termination. Each character consumed is one fewer in the remainder, so when the <code>[</code> case recursively parses a loop body and then continues parsing after it, Lean can verify — using the length proofs $hle_1$ and $hle_2$ threaded through the subtype — that both recursive calls operate on strictly shorter inputs. The <code>decreasing_by</code> tactic discharges these obligations by transitivity of $\le$ and <code>omega</code>. Unrecognized characters are silently skipped, implementing Brainfuck's convention that any non-command character is a comment. The result is a parser that is total by construction, with no fuel and no escape hatch.</p>
 
 <h2>6. The Roundtrip Theorem</h2>
 
-<p>
-The correctness of the parser–printer pair is expressed as a roundtrip property: parsing the pretty-printed form of any program recovers the original program. This is the key <em>faithful representation</em> theorem — it guarantees that no information is lost in the string encoding.
-</p>
+<p>The capstone result certifies that printing and parsing are coherent: every abstract program, rendered to source and parsed back, is recovered exactly.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Parse–Print Roundtrip)</span>
-For all programs $P : \mathsf{List}(\mathsf{BFInstruction})$,
-$$
-\mathsf{bfParse}(\mathsf{instrListToString}(P)) = \mathsf{some}(P).
-$$
+For every program $\texttt{prog} : \mathrm{List}\,\texttt{BFInstruction}$,
+$$\texttt{bfParse}\big(\texttt{instrListToString}(\texttt{prog})\big) = \texttt{some}\ \texttt{prog}.$$
+</div>
+
+<p>This is a standard compiler-correctness obligation — the printer is a right inverse of the parser on its image — and proving it requires generalizing over the parsing context, because <code>parseLoop</code> on a printed program does not see that program in isolation but as a prefix of a longer character stream (the loop body sits inside surrounding brackets and instructions). The generalization is the following key lemma.</p>
+
+<div class="thm-env thm-lemma">
+Let $\texttt{plv}(cs)$ denote $\texttt{parseLoop}(cs)$ with the subtype proof erased, leaving the data $(\texttt{instructions}, \texttt{remainder})$. Then for every program $\texttt{prog}$ and every character suffix $\texttt{suffix}$,
+$$\texttt{plv}\big((\texttt{bfInstrListToString}\,\texttt{prog}).\texttt{toList} \mathbin{+\!\!+} \texttt{suffix}\big) = \texttt{plv}(\texttt{suffix}).\texttt{map}\,\big(\langle is, r\rangle \mapsto (\texttt{prog} \mathbin{+\!\!+} is,\ r)\big).$$
 </div>
 
 <div class="thm-proof">
-The proof proceeds by establishing a stronger structural induction lemma and then specializing it to the top-level case.
-
-<p>
-<strong>Key lemma ($\mathsf{plv\_prepend}$).</strong> For all programs $P : \mathsf{List}(\mathsf{BFInstruction})$ and all suffixes $\mathit{rest} : \mathsf{List}(\mathsf{Char})$, the internal parse function applied to $\mathsf{instrListToString}(P).\mathsf{toList} \mathbin{+\!\!+} \mathit{rest}$ returns $\mathsf{some}(P, \mathit{rest})$ together with the proof that the remainder has the correct length. This lemma must be proved by mutual structural induction on $\mathsf{BFInstruction}$ and $\mathsf{List}(\mathsf{BFInstruction})$, because the $\mathsf{loop}$ constructor carries a list.
-</p>
-
-<p>
-<strong>Base cases.</strong> For each atomic instruction $c \in \{\mathsf{moveRight}, \ldots, \mathsf{input}\}$, the pretty-printer produces a single character, so $\mathsf{instrListToString}([c]).\mathsf{toList} = [c']$ for the corresponding character $c'$. The parser consumes $c'$, produces $c$, and returns $\mathit{rest}$ as the remainder. The character-level equalities (e.g., that parsing $\mathtt{">"}$ yields $\mathsf{moveRight}$) are discharged by $\mathsf{native\_decide}$ on concrete string comparisons.
-</p>
-
-<p>
-<strong>Loop case.</strong> For $\mathsf{loop}(\ell)$, the pretty-printer produces $\mathtt{[} \mathbin{+\!\!+} \mathsf{instrListToString}(\ell) \mathbin{+\!\!+} \mathtt{]}$. By the induction hypothesis on $\ell$ (which is structurally smaller), parsing $\mathsf{instrListToString}(\ell).\mathsf{toList} \mathbin{+\!\!+} (\mathtt{]} :: \mathit{rest})$ returns $(\ell, \mathtt{]} :: \mathit{rest})$. The parser then consumes $\mathtt{]}$ and wraps $\ell$ in $\mathsf{loop}(\ell)$, returning $\mathit{rest}$.
-</p>
-
-<p>
-<strong>Cons case.</strong> For a list $i :: P$, the pretty-printer produces $\mathsf{instrListToString}([i]) \mathbin{+\!\!+} \mathsf{instrListToString}(P)$. By the induction hypothesis on $i$ (applied with suffix $\mathsf{instrListToString}(P).\mathsf{toList} \mathbin{+\!\!+} \mathit{rest}$), the parser consumes the encoding of $i$ and returns the correct remainder. Then by the induction hypothesis on $P$, the parser consumes the rest and returns $(P, \mathit{rest})$. Combining, we get $(i :: P, \mathit{rest})$.
-</p>
-
-<p>
-<strong>Nil case.</strong> For the empty list, the pretty-printer produces the empty string, and the parser returns $(\,[], \mathit{rest}\,)$ immediately.
-</p>
-
-<p>
-<strong>Top-level.</strong> Specializing the key lemma with $\mathit{rest} = []$, we obtain $\mathsf{bfParse}(\mathsf{instrListToString}(P)) = \mathsf{some}(P)$.
-</p>
+The proof is by structural recursion on the nested type $\texttt{prog}$, mediated by three one-step unfolding lemmas. The lemma $\texttt{plv\_char}$ states that for a simple command character $c$ with instruction $\texttt{mk}$, parsing $c :: \texttt{rest}$ binds the parse of $\texttt{rest}$ and conses $\texttt{mk}$ onto the result; $\texttt{plv\_close}$ states that parsing $\texttt{']'} :: \texttt{suffix}$ returns $([], \texttt{suffix})$; and $\texttt{plv\_open}$ states that parsing $\texttt{'['} :: \texttt{suffix}$ parses a body, then continues, then wraps the body in a $\texttt{loop}$ constructor. An algebraic helper, $\texttt{bind\_map\_cons}$, commutes the cons operation past the option bind/map.
+<br/><br/>
+The base case $\texttt{prog} = []$ prints to the empty string, so the left side is $\texttt{plv}(\texttt{suffix})$ and the right side maps by $is \mapsto [] \mathbin{+\!\!+} is = is$; both sides agree. For each of the six leaf instructions, the printed string is a single character; applying $\texttt{plv\_char}$ to expose the head, then the induction hypothesis on the tail $is$, then $\texttt{bind\_map\_cons}$ to push the cons through, reassembles the claim. The loop case is the heart of the argument: the printed string is $\texttt{'['} \mathbin{+\!\!+} (\text{printed body}) \mathbin{+\!\!+} \texttt{']'} \mathbin{+\!\!+} (\text{printed } is) \mathbin{+\!\!+} \texttt{suffix}$. Applying $\texttt{plv\_open}$ peels the bracket; the induction hypothesis on $\texttt{body}$ — applied with the suffix $\texttt{']'} \mathbin{+\!\!+} \cdots$ — shows the body parses back to itself, halting precisely at the matching $\texttt{']'}$ recognized by $\texttt{plv\_close}$; and a final appeal to the induction hypothesis on $is$ handles the trailing instructions. The two recursive appeals are well-founded because $\texttt{body}$ and $is$ are structural subterms of $\texttt{loop}\,\texttt{body} :: is$.
 </div>
 
-<h2>7. Connection to "It from Bit" and Yang-Mills</h2>
+<div class="thm-proof">
+The roundtrip theorem now follows by instantiating the key lemma at $\texttt{suffix} = []$. Since $\texttt{plv}([]) = \texttt{some}([], [])$, the lemma gives $\texttt{plv}\big((\texttt{instrListToString}\,\texttt{prog}).\texttt{toList}\big) = \texttt{some}(\texttt{prog}, [])$ — the entire program is parsed with an empty remainder. The top-level $\texttt{bfParse}$ then checks that the remainder is empty, which it is, and returns $\texttt{some}\ \texttt{prog}$.
+</div>
 
-<p>
-Wheeler's "It from Bit" thesis [2] asserts that the physical world is fundamentally informational: every measurement outcome is a binary choice, and physical law emerges from the statistics of such choices. To formalize this within the PhysProof library, we need a precise notion of what it means for a physical property to be <em>computationally detectable</em>. The formalization in this file provides the computational substrate for that notion.
-</p>
+<p>The status of this theorem is <strong>proved</strong>, not open; the file is closed by <code>assert_no_sorry parse_instrListToString</code>, which would fail to compile if any part of the argument relied on an unfilled placeholder. There are no open problems in this module.</p>
 
-<p>
-The connection to the Yang-Mills mass gap problem proceeds through a chain of formal constructions in downstream PhysProof modules:
-</p>
+<h2>7. Significance for the PhysProof Pipeline</h2>
 
-<p>
-<strong>Step 1 (This file):</strong> Define the syntax and semantics of Brainfuck as a deterministic, Turing-complete computational model. Establish that programs have unambiguous meaning (determinism) and faithful string representations (roundtrip theorem).
-</p>
+<p>With determinism and the roundtrip theorem in hand, this module delivers a computational substrate that is rigorous in both directions. Determinism guarantees that "running a program" is a function, so that any later interpreter can be proved to compute exactly the relation defined here. The parser's totality guarantees that source text is mapped to abstract syntax without hidden failure modes, and the roundtrip theorem guarantees that the abstract and concrete representations carry the same information — a printed program is a faithful serialization. These are the hypotheses on which a verified gap-detector rests: to claim that some specific Brainfuck program <em>decides</em> the existence of a Yang–Mills spectral gap, one must first know that the program means what its source text says, that it runs deterministically, and that its execution can be reasoned about step by step.</p>
 
-<p>
-<strong>Step 2 (Interpreter):</strong> Construct a computable step function implementing the $\to_{\mathsf{BF}}$ relation, enabling concrete execution of BF programs within Lean.
-</p>
-
-<p>
-<strong>Step 3 (Gap detector):</strong> Write an explicit BF program $\mathcal{P}_{\text{gap}}$ that, given an encoding of spectral data as its input tape, halts with output $1$ if and only if a mass gap of a specified size is present.
-</p>
-
-<p>
-<strong>Step 4 (Correctness):</strong> Prove that $\mathcal{P}_{\text{gap}}$ correctly detects mass gaps: if the Yang-Mills Hamiltonian $H$ on $\mathbb{R}^4$ with gauge group $G$ satisfies $\operatorname{HasMassGap}(H, \Delta)$ for some $\Delta > 0$, then a suitable encoding of the spectral data causes $\mathcal{P}_{\text{gap}}$ to halt affirmatively.
-</p>
-
-<p>
-<strong>Step 5 (It from Bit bridge):</strong> Formalize the statement that the mass gap is a "bit" — a binary observable computable by a program on the minimal substrate.
-</p>
-
-<p>
-The present file is the foundation of this entire chain. The determinism theorem guarantees that the semantics is well-defined (a program cannot produce two different outputs). The roundtrip theorem ensures that the string representation faithfully encodes any program, so that programs can be stored, transmitted, and reconstructed without loss — a basic requirement for any computational substrate that claims to ground physical observables.
-</p>
-
-<h2>8. Technical Remarks</h2>
-
-<p>
-<strong>Nested inductive types.</strong> The $\mathsf{loop}$ constructor of $\mathsf{BFInstruction}$ takes a $\mathsf{List}(\mathsf{BFInstruction})$ argument, making this a <em>nested</em> inductive type. In Lean 4, nested inductives are compiled to mutual inductives internally, but the user-facing API preserves the nested form. The consequence is that certain derived instances (notably $\mathsf{DecidableEq}$ and $\mathsf{BEq}$) must be constructed manually via mutual recursion, as demonstrated in the formalization's explicit 64-case decision procedure.
-</p>
-
-<p>
-<strong>Well-founded recursion for the parser.</strong> The parser's termination argument is the lexicographic decrease of the character list length. Lean 4's <code>WellFoundedRelation</code> infrastructure accepts this because the subtype $\{r // r.\mathsf{length} < cs.\mathsf{length}\}$ carries an explicit proof of strict decrease. The alternative approach — using a fuel parameter $n : \mathbb{N}$ and returning $\mathsf{none}$ on fuel exhaustion — would complicate the roundtrip theorem, since one would need to show that sufficient fuel always exists. The well-founded approach avoids this entirely.
-</p>
-
-<p>
-<strong>Use of $\mathsf{native\_decide}$.</strong> The roundtrip proof discharges concrete character-equality goals (e.g., $\mathsf{bfParse}(\mathtt{">"}) = \mathsf{some}([\mathsf{moveRight}])$) using $\mathsf{native\_decide}$, which delegates to Lean's compiled-code evaluator. This is sound — the kernel trusts only the $\mathsf{Decidable}$ instance, not the native computation — and dramatically shortens the proof compared to manual unfolding of definitions.
-</p>
-
-<p>
-<strong>Sorry-free status.</strong> The entire file carries an $\mathsf{assert\_no\_sorry}$ check, which Lean evaluates at elaboration time. If any definition or theorem in the file (or its transitive dependencies within the file) contained a $\mathsf{sorry}$, the check would fail and the file would not compile. This provides a machine-verified guarantee that every claim in this module is backed by a complete proof.
-</p>
+<p>In this way the unassuming eight-instruction language becomes the place where Wheeler's slogan is made operational. If physics is, at bottom, the accumulation of binary answers, then the machine that consumes and produces bytes — and whose every transition is here fixed by a machine-checked relation — is the natural arena in which to phrase the question "does the gap exist?" as a computation. The remaining links of the chain, built atop this foundation in subsequent modules, carry that computation forward to the analytic predicate <code>HasMassGap</code>.</p>
 
 <h2>References</h2>
 
 <ol>
-<li>U. Müller, "Brainfuck language specification," 1993. Available at <a href="https://esolangs.org/wiki/Brainfuck">https://esolangs.org/wiki/Brainfuck</a>.</li>
-<li>J. A. Wheeler, "Information, Physics, Quantum: The Search for Links," in <em>Proceedings of the 3rd International Symposium on Foundations of Quantum Mechanics</em>, Tokyo, 1990. Available at <a href="https://philpapers.org/rec/WHEIFB">https://philpapers.org/rec/WHEIFB</a>.</li>
-<li>G. Winskel, <em>The Formal Semantics of Programming Languages: An Introduction</em>, MIT Press, 1993. Chapters 2–3: Operational semantics. <a href="https://doi.org/10.7551/mitpress/3054.001.0001">doi:10.7551/mitpress/3054.001.0001</a>.</li>
+<li>U. Müller, <em>Brainfuck Language Specification</em> (1993). The eight-instruction Turing-complete language operating on a byte tape. <a href="https://esolangs.org/wiki/Brainfuck">esolangs.org/wiki/Brainfuck</a>.</li>
+<li>J. A. Wheeler, <em>Information, Physics, Quantum: The Search for Links</em>, in Proceedings of the 3rd International Symposium on Foundations of Quantum Mechanics (1990). Proposes the "It from Bit" thesis: every physical quantity derives from binary yes/no observations. <a href="https://philpapers.org/rec/WHEIFB">philpapers.org/rec/WHEIFB</a>.</li>
+<li>G. Winskel, <em>The Formal Semantics of Programming Languages</em>, MIT Press (1993), Chapters 2–3. The small-step inductive-relation approach to operational semantics followed by <code>BFStep</code>. <a href="https://doi.org/10.7551/mitpress/3054.001.0001">doi:10.7551/mitpress/3054.001.0001</a>.</li>
+<li>Standard compiler-correctness technique for printer/parser roundtrip results. <a href="https://scholar.google.com/scholar?q=Standard%20compiler%20correctness%20technique%3B%20see">Reference search</a>.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

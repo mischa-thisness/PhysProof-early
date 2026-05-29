@@ -81,266 +81,152 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Hamiltonian Mechanics: Legendre Duality and the Equivalence of Lagrangian and Hamiltonian Formulations</h2>
+<h2>The Legendre Transform and Hamilton's Equations: A Formal Bridge from Lagrangian to Hamiltonian Mechanics</h2>
 
-<p>
-Every physicist learns early that there are two pictures of classical mechanics: Lagrange's, written in terms of positions and velocities on the tangent bundle $TQ$, and Hamilton's, written in terms of positions and momenta on the cotangent bundle $T^*Q$. The passage between them is the <em>Legendre transform</em>, a piece of convex duality that replaces velocity $\dot{q}$ with its conjugate momentum $p = \partial L / \partial \dot{q}$ and trades the Lagrangian $L(q, \dot{q})$ for the Hamiltonian $H(q, p)$. This module formalizes that passage in Lean 4 and proves, from first principles, that Hamilton's equations and the Euler–Lagrange equations are equivalent formulations of the same dynamics.
-</p>
+<p>Of all the reformulations that classical mechanics has admitted since Newton, none has proved more consequential for the subsequent development of physics than Hamilton's. Where Lagrangian mechanics works on the tangent bundle $TQ$ — the space of positions and velocities — and produces second-order equations of motion through a variational principle, Hamiltonian mechanics works on the cotangent bundle $T^*Q$ — the space of positions and <em>momenta</em> — and produces a system of first-order equations possessing a remarkable geometric symmetry. This shift of viewpoint is not cosmetic. The symplectic structure that the Hamiltonian framework exposes is the seed of Poisson brackets, of canonical transformations, of the Hamilton–Jacobi theory, and, when one passes from classical to quantum physics, of the canonical commutation relations themselves. When physicists speak of <em>quantizing</em> a field theory such as Yang–Mills, the first step is always the same: pass from the Lagrangian density to the Hamiltonian via a Legendre transform, identify the conjugate momenta, and promote the classical Poisson algebra to an algebra of operators on a Hilbert space.</p>
 
-<p>
-Why does this matter for the Yang–Mills mass gap? Canonical quantization of any field theory begins by passing from the Lagrangian density to a Hamiltonian via the Legendre transform, then promoting the classical Poisson bracket $\{q, p\} = 1$ to the quantum commutator $[\hat{q}, \hat{p}] = i\hbar$. For Yang–Mills theory on a spatial slice $\Sigma$, the resulting Hamiltonian operator $H_{\text{YM}}$ generates time evolution of the gauge field. Its spectrum $\sigma(H_{\text{YM}}) = \{0\} \cup [\Delta, \infty)$ directly encodes the mass gap $\Delta$—the central quantity of the Clay Millennium Problem. Every theorem proved in this file is a link in the chain from classical field Lagrangians to the spectral theory of quantum Hamiltonians.
-</p>
+<p>This module formalizes, in Lean 4, the analytic and geometric core of that passage. The keystone is the <strong>Legendre transform</strong>, realized here as the convex conjugate on a finite-dimensional real inner product space. We prove that this transform is involutive on convex, lower-semicontinuous, supercoercive functions — the content of the Fenchel–Moreau theorem — and that, under this duality, the Euler–Lagrange equations of a Lagrangian and Hamilton's equations of its conjugate Hamiltonian are <em>logically equivalent</em>. We then establish the two algebraic facts that make $(T^*Q, \omega)$ a symplectic manifold: non-degeneracy of the canonical two-form $\omega = \sum_i dq_i \wedge dp_i$, and conservation of energy along the resulting flows. Every theorem in the module carries a complete, machine-checked proof; there are no <code>sorry</code> placeholders. The development follows Arnold's <em>Mathematical Methods of Classical Mechanics</em> and Abraham &amp; Marsden's <em>Foundations of Mechanics</em> for the geometry, and Rockafellar's <em>Convex Analysis</em> for the duality theory.</p>
 
-<p>
-The file is <strong>completely sorry-free</strong>: all seven declarations are fully proved in Lean 4, building on Mathlib's libraries for inner product spaces, convex functions, Fréchet differentiation, and the spectral theory of bilinear forms. The proofs deploy a blend of convex analysis (supporting hyperplanes, supercoercivity, the Fenchel–Moreau theorem) and differential calculus (envelope theorems, the chain rule for Fréchet derivatives, the Riesz isometry) that is characteristic of the modern geometric approach to mechanics found in Arnold [1] and Abraham–Marsden [2].
-</p>
+<h2>The Legendre Transform as Convex Conjugation</h2>
 
-<h2>1. The Legendre Transform and Convex Duality</h2>
+<p>The physical Legendre transform asks: given a Lagrangian $L(q,v)$, replace the velocity $v$ by the conjugate momentum $p = \partial L/\partial v$ and produce the Hamiltonian $H(q,p) = \langle p, v\rangle - L(q,v)$. The mathematically robust way to state this — valid even where $L$ is not smooth — is as the supremum that defines the convex conjugate.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Legendre Transform).</span>
-Let $V$ be a finite-dimensional real inner product space and $f : V \to \mathbb{R}$. The <em>Legendre transform</em> (convex conjugate) of $f$ is the function $f^* : V \to \mathbb{R}$ defined by
-$$
-f^*(y) \;=\; \sup_{x \in V} \bigl(\langle y, x \rangle - f(x)\bigr).
-$$
-When $f = L(q, \cdot)$ is the Lagrangian regarded as a function of velocity, $f^*$ is the Hamiltonian in the momentum variable.
+On a finite-dimensional real inner product space $V$, the <strong>Legendre transform</strong> (convex conjugate) of $f : V \to \mathbb{R}$ is
+$$ f^*(y) \;=\; \sup_{x \in V}\bigl(\langle y, x\rangle - f(x)\bigr). $$
+When $f = L(q, \cdot)$ is the Lagrangian as a function of velocity, $f^*$ is the Hamiltonian $H(q, \cdot)$ as a function of momentum.
 </div>
 
-<p>
-The formalization works on an abstract <code>NormedAddCommGroup V</code> carrying an <code>InnerProductSpace ℝ V</code> structure, with <code>FiniteDimensional ℝ V</code> assumed where compactness arguments are required. This generality covers the physically relevant cases: $V = \mathbb{R}^n$ for $n$-particle systems, as well as finite-dimensional approximations to infinite-dimensional field configuration spaces.
-</p>
+<p>For this $\mathbb{R}$-valued definition to be meaningful, the supremum must be finite. The condition that secures this is <strong>supercoercivity</strong>: $f$ should eventually dominate every linear function, $f(x)/\|x\| \to \infty$ as $\|x\| \to \infty$. Physically this is automatic for the kinetic-energy Lagrangians $L(q,v) = \tfrac{1}{2}m\|v\|^2 - V(q)$, whose quadratic growth in $v$ outpaces the linear pairing $\langle p, v\rangle$.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Supercoercivity).</span>
-A function $f : V \to \mathbb{R}$ is <em>supercoercive</em> if for every constant $C \in \mathbb{R}$, there exists $R > 0$ such that $f(x) \geq C\|x\|$ for all $x$ with $\|x\| \geq R$. Equivalently, $f(x)/\|x\| \to +\infty$ as $\|x\| \to \infty$.
+A function $f : V \to \mathbb{R}$ is <strong>supercoercive</strong> if for every $C \in \mathbb{R}$ there exists $R \in \mathbb{R}$ such that $\|x\| \ge R$ implies $C\|x\| \le f(x)$.
 </div>
 
-<p>
-Supercoercivity is the growth condition ensuring that the supremum in the definition of $f^*$ is finite. For the standard kinetic Lagrangian $L(q, v) = \tfrac{1}{2}m\|v\|^2 - V(q)$, supercoercivity in $v$ holds because the quadratic kinetic energy dominates any linear term.
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Boundedness of the Convex Conjugate).</span>
-Let $f : V \to \mathbb{R}$ be convex, lower-semicontinuous, and supercoercive on a finite-dimensional inner product space $V$. Then for every $z \in V$, the set $\{\langle z, x\rangle - f(x) : x \in V\}$ is bounded above, so $f^*(z) < \infty$.
+<div class="thm-env thm-lemma">
+Let $V$ be a finite-dimensional inner product space and $f : V \to \mathbb{R}$ convex, lower-semicontinuous, and supercoercive. Then for every $z \in V$ the set $\{\langle z, x\rangle - f(x) : x \in V\}$ is bounded above, so $f^*(z)$ is finite.
 </div>
 
 <div class="thm-proof">
-<span class="proof-header">Proof.</span>
-Fix $z \in V$. By supercoercivity with $C = \|z\| + 1$, there exists $R_0$ such that $f(x) \geq (\|z\| + 1)\|x\|$ for $\|x\| \geq R_0$. Set $R = \max(R_0, 1)$.
-
-For $\|x\| \geq R$: by the Cauchy–Schwarz inequality, $\langle z, x\rangle \leq \|z\|\,\|x\|$, while $f(x) \geq (\|z\| + 1)\|x\|$. Therefore
-$$
-\langle z, x\rangle - f(x) \;\leq\; \|z\|\,\|x\| - (\|z\| + 1)\|x\| \;=\; -\|x\| \;\leq\; 0.
-$$
-
-For $\|x\| \leq R$: the function $g(x) = \langle z, x\rangle - f(x)$ is continuous (since convexity on all of a finite-dimensional space implies continuity). The closed ball $\overline{B}(0, R)$ is compact in finite dimensions, so $g$ attains its maximum $M$ on this ball.
-
-Combining: $g(x) \leq \max(M, 0)$ for all $x \in V$.
+Apply supercoercivity with the constant $C = \|z\| + 1$ to obtain a radius $R_0$, and set $R = \max(R_0, 1)$. Outside the closed ball of radius $R$ the Cauchy–Schwarz bound $\langle z, x\rangle \le \|z\|\,\|x\|$ together with $(\|z\|+1)\|x\| \le f(x)$ forces $\langle z, x\rangle - f(x) \le -\|x\| \le 0$. Inside the ball, convexity in finite dimensions makes $f$ locally Lipschitz, hence continuous; the continuous map $x \mapsto \langle z, x\rangle - f(x)$ attains a maximum $M$ on the compact ball. The bound $\max(M, 0)$ therefore dominates the whole range. In the formalization this dichotomy is executed by <code>by_cases</code> on $\|x\| \le R$, with the exterior case dispatched by <code>nlinarith</code> from the two inequalities above.
 </div>
 
-<h2>2. The Supporting Hyperplane Theorem and Subgradients</h2>
+<p>The deeper structural fact is that taking the conjugate twice returns the original function. This is the Fenchel–Moreau theorem, and it is the formal expression of the physical truism that the Legendre transform is its own inverse: passing from $L$ to $H$ and back recovers $L$.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Existence of Subgradients).</span>
-Let $f : V \to \mathbb{R}$ be convex and lower-semicontinuous on a finite-dimensional inner product space $V$. Then for every $y \in V$, there exists $p \in V$ such that
-$$
-f(x) \;\geq\; f(y) + \langle p,\, x - y \rangle \qquad \text{for all } x \in V.
-$$
+(Fenchel–Moreau.) Let $V$ be a finite-dimensional inner product space and $f : V \to \mathbb{R}$ convex, lower-semicontinuous, and supercoercive. Then $f^{**} = f$.
+</div>
+
+<p>The proof rests on a supporting-hyperplane lemma, which is the analytic heart of the entire convex-duality machinery and deserves a statement of its own.</p>
+
+<div class="thm-env thm-lemma">
+(Existence of subgradients.) For convex $f : V \to \mathbb{R}$ on a finite-dimensional inner product space and any $y \in V$, there exists $p \in V$ — a <em>subgradient</em> — with
+$$ f(x) \;\ge\; f(y) + \langle p,\, x - y\rangle \qquad \text{for all } x \in V. $$
 </div>
 
 <div class="thm-proof">
-<span class="proof-header">Proof.</span>
-Consider the strict epigraph $E = \{(x, t) \in V \times \mathbb{R} : f(x) < t\}$. Convexity of $f$ makes $E$ convex, and lower-semicontinuity makes $E$ open (in the product topology). The point $(y, f(y))$ does not belong to $E$.
+Consider the strict epigraph $S = \{(x,t) \in V \times \mathbb{R} : f(x) < t\}$, which is open (as $\{f \circ \pi_1 < \pi_2\}$ for continuous $f$) and convex (the strict epigraph of a convex function). The point $(y, f(y))$ lies outside $S$, so the geometric Hahn–Banach theorem for an open convex set and an external point yields a continuous linear functional $\varphi$ on $V \times \mathbb{R}$ strictly separating them. Decompose $\varphi(v,t) = \alpha(v) + \beta t$ via $\alpha = \varphi \circ \mathrm{inl}$ and $\beta = \varphi(0,1)$.
 
-By the geometric Hahn–Banach separation theorem (available in Mathlib for locally convex spaces, and automatically for finite-dimensional spaces), there exists a continuous linear functional $\varphi : V \times \mathbb{R} \to \mathbb{R}$ and a constant $c$ such that $\varphi(y, f(y)) \leq c \leq \varphi(x, t)$ for all $(x, t) \in E$.
-
-Decompose $\varphi(x, t) = \ell(x) + \alpha t$ where $\ell : V \to \mathbb{R}$ is linear and $\alpha \in \mathbb{R}$. Since $(x, t) \in E$ for $t$ arbitrarily large (with $x$ fixed), we need $\alpha \geq 0$. In fact $\alpha > 0$: if $\alpha = 0$, the separation would require $\ell(y) \leq \ell(x)$ for all $x$ near $y$ (taking $t$ close to $f(x)$), which contradicts linearity unless $\ell = 0$, making separation impossible.
-
-Normalizing by $\alpha > 0$ and applying the Fréchet–Riesz representation theorem to $-\ell/\alpha$ yields a vector $p \in V$ satisfying the subgradient inequality.
-</div>
-
-<h2>3. The Fenchel–Moreau Involution Theorem</h2>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Fenchel–Moreau / Legendre Transform Involutivity).</span>
-Let $f : V \to \mathbb{R}$ be convex and lower-semicontinuous on a finite-dimensional inner product space. Then $f^{**} = f$, i.e., the double Legendre transform recovers $f$.
+Three sign analyses pin down $\beta$. Testing the separation against $(y, f(y)+1) \in S$ shows $\beta \le 0$; were $\beta = 0$ the functional would be constant in $t$ and could not separate $(y,f(y))$ from points directly above it, so $\beta \ne 0$; hence $\beta < 0$. For arbitrary $w$ and $\varepsilon > 0$ the point $(w, f(w)+\varepsilon) \in S$ gives $\alpha(w) + \beta(f(w)+\varepsilon) \le \alpha(y) + \beta f(y)$; letting $\varepsilon \downarrow 0$ yields $\alpha(w) + \beta f(w) \le \alpha(y) + \beta f(y)$. Dividing by $-\beta > 0$ rearranges to
+$$ f(w) \ge f(y) + (-\beta)^{-1}\bigl(\alpha(w) - \alpha(y)\bigr). $$
+Finally the Fréchet–Riesz representation identifies the functional $(-\beta)^{-1}\alpha$ with inner product against a vector $p = (\mathrm{toDual})^{-1}\bigl((-\beta)^{-1}\alpha\bigr)$, giving the stated subgradient inequality. In Lean the closing-of-$\varepsilon$ step is handled by an explicit choice $\varepsilon = \text{gap}/(2(-\beta))$ that drives the strict inequality to a contradiction with the assumed failure.
 </div>
 
 <div class="thm-proof">
-<span class="proof-header">Proof.</span>
-The inequality $f^{**} \leq f$ is elementary: for any $x, y \in V$,
-$$
-\langle x, y\rangle - f^*(y) \;=\; \langle x, y\rangle - \sup_{z}\bigl(\langle y, z\rangle - f(z)\bigr) \;\leq\; f(x),
-$$
-since the supremum is at least the value at $z = x$. Taking the supremum over $y$ gives $f^{**}(x) \leq f(x)$.
-
-For the reverse inequality $f \leq f^{**}$, fix $x_0 \in V$. By the subgradient theorem, there exists $p \in V$ with $f(x) \geq f(x_0) + \langle p, x - x_0\rangle$ for all $x$. This rearranges to $\langle p, x_0\rangle - f(x_0) \geq \langle p, x\rangle - f(x)$ for all $x$, so
-$$
-f^*(p) \;=\; \sup_x \bigl(\langle p, x\rangle - f(x)\bigr) \;=\; \langle p, x_0\rangle - f(x_0).
-$$
-Therefore
-$$
-f^{**}(x_0) \;\geq\; \langle x_0, p\rangle - f^*(p) \;=\; \langle x_0, p\rangle - \langle p, x_0\rangle + f(x_0) \;=\; f(x_0),
-$$
-using symmetry of the real inner product.
+<em>(Fenchel–Moreau, completing the theorem.)</em> Fix $y$ and prove $f^{**}(y) = f(y)$ by antisymmetry. For the inequality $f^{**}(y) \le f(y)$: for every $z$, the definition of $f^*$ gives $f^*(z) \ge \langle z, y\rangle - f(y)$, hence $\langle y, z\rangle - f^*(z) \le f(y)$ by symmetry of the real inner product; taking the supremum over $z$ yields the bound (here <code>ciSup_le</code> and the finiteness lemma supply the needed boundedness). For the reverse inequality $f(y) \le f^{**}(y)$: apply the subgradient lemma at $y$ to obtain $p$ with $f(x) \ge f(y) + \langle p, x-y\rangle$. This bounds $\langle p,x\rangle - f(x) \le \langle p,y\rangle - f(y)$, so the supremum defining $f^*(p)$ equals exactly $\langle p,y\rangle - f(y)$, attained at $x=y$. Substituting into the outer supremum at the index $z = p$ gives $f^{**}(y) \ge \langle y,p\rangle - f^*(p) = f(y)$.
 </div>
 
-<p>
-This result is the mathematical backbone of Lagrangian–Hamiltonian duality: the Lagrangian $L$ and the Hamiltonian $H = L^*$ determine each other completely, and $L = H^*$.
-</p>
+<h2>The Hamiltonian and Hamilton's Equations</h2>
 
-<h2>4. The Hamiltonian and Symplectic Structure</h2>
+<p>With the transform in hand, the Hamiltonian is defined fibrewise. On a configuration space $Q$ — a finite-dimensional inner product space, with $T^*Q$ modelled as $Q \times Q$ through the Riesz identification of $Q^*$ with $Q$ — the Hamiltonian associated to an autonomous Lagrangian $L$ is</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Hamiltonian).</span>
-Given a Lagrangian $L : V \times V \times \mathbb{R} \to \mathbb{R}$ (with arguments position, velocity, and time), the Hamiltonian is $H : V \times V \times \mathbb{R} \to \mathbb{R}$ defined by
-$$
-H(q, p, t) \;=\; \sup_{v \in V}\bigl(\langle p, v\rangle - L(q, v, t)\bigr) \;=\; (L(q, \cdot, t))^*(p).
-$$
+$$ H(q,p) \;=\; \bigl(L(q,\cdot)\bigr)^*(p) \;=\; \sup_{v}\bigl(\langle p, v\rangle - L(q,v)\bigr). $$
+When the supremum is attained at $v = \dot q(q,p)$, this is the familiar $H(q,p) = \langle p, \dot q\rangle - L(q, \dot q)$.
 </div>
+
+<p>The equations of motion are then encoded as a predicate on a pair of trajectories $q, p : \mathbb{R} \to Q$. Because the formalization works with Fréchet derivatives valued in continuous linear maps and pairs them against test vectors through the inner product, the two equations $\dot q = \partial H/\partial p$ and $\dot p = -\partial H/\partial q$ read as follows.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Canonical Symplectic Form).</span>
-On $V \times V$ (representing positions and momenta), the canonical symplectic form is the skew-symmetric bilinear form
-$$
-\omega\bigl((dq, dp),\, (dq', dp')\bigr) \;=\; \langle dp, dq'\rangle - \langle dp', dq\rangle.
-$$
+A pair $(q,p)$ is a <strong>Hamiltonian flow</strong> for $H$ if for every $t$ and every test vector $v \in Q$,
+$$ \langle \dot q(t), v\rangle = D_p H(q(t), p(t))\,v, \qquad \langle \dot p(t), v\rangle = -\,D_q H(q(t), p(t))\,v, $$
+where $D_p H$ and $D_q H$ denote the partial Fréchet derivatives in the momentum and position slots.
 </div>
+
+<h2>Equivalence with the Euler–Lagrange Equations</h2>
+
+<p>The central theorem of the module is that, under the Legendre correspondence $p = \partial L/\partial v$, Hamilton's equations and the Euler–Lagrange equation $\tfrac{d}{dt}(\partial L/\partial v) = \partial L/\partial q$ describe the same trajectories. This is the precise sense in which the two pictures of mechanics are interchangeable.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Nondegeneracy of the Canonical Symplectic Form).</span>
-The canonical symplectic form $\omega$ on $V \times V$ is nondegenerate: if $\omega(u, v) = 0$ for all $v$, then $u = 0$.
+Let $L$ be an autonomous Lagrangian, strictly convex in velocity, with the regularity hypotheses spelled out below. Suppose $q, p : \mathbb{R} \to Q$ satisfy the conjugacy relation $\langle p(t), w\rangle = D_v L(q(t))(\dot q(t))\,w$ for all $t, w$. Then $q$ satisfies the Euler–Lagrange equation if and only if $(q,p)$ is a Hamiltonian flow for $H = (L(q,\cdot))^*$.
 </div>
+
+<p>The hypotheses are explicit rather than swept into a smoothness blanket: boundedness above of the dual objective (so $H$ is finite), attainment of the supremum at $v_0 = \dot q(t)$ (which strict convexity plus the first-order condition $p = \partial L/\partial v$ guarantees), and differentiability of $L$ and $H$ in their respective position and momentum slots. The proof is an instance of the <strong>envelope theorem</strong> in the form due to Danskin: differentiating a parametrized supremum reduces, at the maximizer, to differentiating the integrand with the maximizer held fixed.</p>
 
 <div class="thm-proof">
-<span class="proof-header">Proof.</span>
-Let $u = (\delta q, \delta p)$ and suppose $\omega(u, v) = 0$ for all $v = (dq', dp') \in V \times V$. Then
-$$
-\langle \delta p, dq'\rangle - \langle dp', \delta q\rangle = 0 \qquad \text{for all } dq', dp' \in V.
-$$
-Setting $dp' = 0$ gives $\langle \delta p, dq'\rangle = 0$ for all $dq'$, hence $\delta p = 0$ by nondegeneracy of the inner product. Setting $dq' = 0$ gives $\langle dp', \delta q\rangle = 0$ for all $dp'$, hence $\delta q = 0$. Thus $u = 0$.
+The argument is organized around two envelope identities, each proved by the same "gap function" device.
+
+<strong>Momentum envelope ($\partial H/\partial p = v_0$).</strong> Fix $t$ and set $v_0 = \dot q(t)$, $q_t = q(t)$, $p_t = p(t)$. Define
+$$ D(p') = H(q_t, p') - \langle p', v_0\rangle + L(q_t, v_0). $$
+Since $H(q_t,p') = \sup_v(\langle p',v\rangle - L(q_t,v)) \ge \langle p', v_0\rangle - L(q_t,v_0)$, we have $D \ge 0$ everywhere (formally <code>le_ciSup</code> against the boundedness hypothesis). At $p' = p_t$ the supremum is attained at $v_0$ — sandwiching <code>ciSup_le (hsup_attain t)</code> against <code>le_ciSup</code> forces equality — so $D(p_t) = 0$. Thus $p_t$ is a global, hence local, minimum of the differentiable function $D$, and Fermat's theorem (<code>IsLocalMin.fderiv_eq_zero</code>) gives $D'(p_t) = 0$. Decomposing $D$ by linearity, with the derivative of $p' \mapsto \langle p', v_0\rangle$ being the constant map $\mathrm{innerSL}\,v_0$ (a continuous linear map, so equal to its own Fréchet derivative), yields $D_p H(q_t,p_t) = \mathrm{innerSL}\,v_0$, i.e. $D_p H(q_t,p_t)\,w = \langle v_0, w\rangle$ for all $w$. This is exactly Hamilton's first equation.
+
+<strong>Position envelope ($\partial H/\partial q = -\partial L/\partial q$).</strong> Symmetrically, set
+$$ D(q') = H(q', p_t) + L(q', v_0) - \langle p_t, v_0\rangle. $$
+The same supremum bound gives $D \ge 0$ with $D(q_t) = 0$, Fermat gives $D'(q_t) = 0$, and the linear decomposition yields $D_q H(q_t, p_t) + D_q L(q_t)(v_0) = 0$, that is $D_q H = -D_q L$.
+
+<strong>Riesz bridge.</strong> One technical lemma reconciles the two ways momentum appears: as a vector $p(t)$ (whose time-derivative is paired through the inner product) and as the continuous-linear-map $s \mapsto D_v L(q(s))(\dot q(s))$. Because the conjugacy relation says these agree as functionals, $D_v L(q(s))(\dot q(s)) = \mathrm{innerSL}\,(p(s))$ for every $s$, and $\mathrm{innerSL}$ is precisely the Riesz isometry $\mathrm{toDual}$. Differentiation commutes with this isometry: where $p$ is differentiable the chain rule for the composition of the bounded linear map $\mathrm{innerSL}$ with $p$ applies; where $p$ is not differentiable, factoring $p = \mathrm{toDual}^{-1} \circ (\mathrm{innerSL} \circ p)$ shows the composite is non-differentiable too, so both sides vanish. Hence $\langle \dot p(t), w\rangle = \tfrac{d}{dt}\bigl[D_v L(q(s))(\dot q(s))\bigr]_{s=t}\,w$.
+
+<strong>Closing both directions.</strong> The forward implication takes Euler–Lagrange as hypothesis; the first Hamilton equation is the momentum envelope verbatim, and the second chains the bridge, the Euler–Lagrange identity, and the position envelope: $\langle \dot p, w\rangle = \tfrac{d}{dt}(\partial L/\partial v)\,w = \partial_q L\,w = -\partial_q H\,w$. The backward implication reverses the chain: given a Hamiltonian flow, the second equation supplies $\langle \dot p, w\rangle = -\partial_q H\,w$, the position envelope rewrites the right side as $\partial_q L\,w$, and the bridge identifies the left side with $\tfrac{d}{dt}(\partial L/\partial v)\,w$, recovering Euler–Lagrange after extensionality in $w$. The arithmetic at each junction is closed by <code>linarith</code>.
 </div>
 
-<h2>5. Hamilton's Equations and the Hamiltonian Vector Field</h2>
+<p>This matches Theorem 3.5.2 of Abraham &amp; Marsden, where the equivalence is obtained globally on the cotangent bundle through the fibre derivative; here the equivalence is rendered trajectory-by-trajectory and reduced to the envelope calculus, which is what the Lean type theory most readily supports.</p>
+
+<h2>The Canonical Symplectic Structure and Energy Conservation</h2>
+
+<p>What distinguishes the Hamiltonian picture geometrically is the canonical two-form on phase space. On $T^*Q \cong Q \times Q$ it is</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Hamiltonian Flow).</span>
-A smooth path $(q(t), p(t))$ in phase space satisfies <em>Hamilton's equations</em> if
-$$
-\dot{q}_i = \frac{\partial H}{\partial p_i}, \qquad \dot{p}_i = -\frac{\partial H}{\partial q_i},
-$$
-or equivalently, $\dot{x} = X_H(x)$ where $X_H$ is the Hamiltonian vector field defined by $\omega(X_H, \cdot) = dH$.
+$$ \omega\bigl((dq_1, dp_1),\, (dq_2, dp_2)\bigr) \;=\; \langle dp_1, dq_2\rangle - \langle dp_2, dq_1\rangle, $$
+the formal realization of $\omega = \sum_i dq_i \wedge dp_i$.
 </div>
 
+<p>A symplectic form must be closed and non-degenerate. Closedness, $d\omega = 0$, is automatic for a constant-coefficient form on a vector space and cannot be stated literally without a differential-forms layer; the formalization records this and proves instead the algebraically checkable property.</p>
+
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Energy Conservation).</span>
-Let $(q(t), p(t))$ be a solution of Hamilton's equations for a time-independent Hamiltonian $H(q, p)$. Then $H$ is conserved along the flow: $\frac{d}{dt}H(q(t), p(t)) = 0$.
+The canonical form is non-degenerate: if $\omega(u, v) = 0$ for all $v$, then $u = 0$.
 </div>
 
 <div class="thm-proof">
-<span class="proof-header">Proof.</span>
-By the chain rule for Fréchet derivatives,
-$$
-\frac{d}{dt}H(q, p) \;=\; \left\langle \frac{\partial H}{\partial q},\, \dot{q}\right\rangle + \left\langle \frac{\partial H}{\partial p},\, \dot{p}\right\rangle.
-$$
-Substituting Hamilton's equations $\dot{q} = \partial H/\partial p$ and $\dot{p} = -\partial H/\partial q$:
-$$
-\frac{d}{dt}H \;=\; \left\langle \frac{\partial H}{\partial q},\, \frac{\partial H}{\partial p}\right\rangle + \left\langle \frac{\partial H}{\partial p},\, -\frac{\partial H}{\partial q}\right\rangle \;=\; \left\langle \frac{\partial H}{\partial q},\, \frac{\partial H}{\partial p}\right\rangle - \left\langle \frac{\partial H}{\partial p},\, \frac{\partial H}{\partial q}\right\rangle \;=\; 0,
-$$
-where the final equality uses symmetry of the real inner product $\langle a, b\rangle = \langle b, a\rangle$.
+Write $u = (dq, dp)$. Testing against $v = (0, dq)$ gives $-\langle dq, dq\rangle = 0$, and positive-definiteness of the inner product (<code>inner_self_eq_zero</code>) forces $dq = 0$. Testing against $v = (dp, 0)$ gives $\langle dp, dp\rangle = 0$, whence $dp = 0$. Therefore $u = 0$.
 </div>
 
-<p>
-The Lean proof of energy conservation is notably clean: it reduces to the symmetry of the inner product after the chain rule is applied, with no additional analytic hypotheses beyond differentiability of $H$.
-</p>
-
-<h2>6. Equivalence of the Euler–Lagrange and Hamilton Equations</h2>
-
-<p>
-The central theorem of the file establishes that the two formulations of classical mechanics are logically equivalent under the Legendre transform.
-</p>
+<p>Finally, the dynamical hallmark of an autonomous Hamiltonian system: the Hamiltonian, interpreted as energy, is a constant of the motion.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Hamilton–Euler–Lagrange Equivalence).</span>
-Let $L : V \times V \times \mathbb{R} \to \mathbb{R}$ be a Lagrangian that is strongly convex in the velocity variable, and let $H = L^*$ be the corresponding Hamiltonian via the Legendre transform. A trajectory $q(t)$ with conjugate momentum $p(t) = \partial L/\partial \dot{q}$ satisfies the Euler–Lagrange equations
-$$
-\frac{d}{dt}\frac{\partial L}{\partial \dot{q}} = \frac{\partial L}{\partial q}
-$$
-if and only if $(q(t), p(t))$ satisfies Hamilton's equations
-$$
-\dot{q} = \frac{\partial H}{\partial p}, \qquad \dot{p} = -\frac{\partial H}{\partial q}.
-$$
+Let $H \in C^1(Q \times Q)$ and let $(q,p)$ be a differentiable Hamiltonian flow for $H$. Then $\tfrac{d}{dt}\,H(q(t), p(t)) = 0$ for every $t$.
 </div>
 
 <div class="thm-proof">
-<span class="proof-header">Proof.</span>
-The proof proceeds via the envelope theorem (Danskin's theorem), applied to the supremum defining the Legendre transform. Define the <em>gap function</em>
-$$
-D(v) \;=\; \bigl(\langle p, v\rangle - L(q, v, t)\bigr) - H(q, p, t) \;\leq\; 0,
-$$
-which satisfies $D(v) \leq 0$ for all $v$ (since $H$ is the supremum) and $D(v_0) = 0$ at any maximizer $v_0$. Thus $v_0$ is a global maximizer of $v \mapsto \langle p, v\rangle - L(q, v, t)$, and in particular a local minimizer of $-D$.
-
-<strong>Envelope identity for $\partial H/\partial p$.</strong> Since $D(v_0) = 0$ is a local minimum of the negated gap, Fermat's theorem (<code>IsLocalMin.fderiv_eq_zero</code> in Mathlib) gives
-$$
-0 = \nabla_v D\big|_{v_0} = p - \frac{\partial L}{\partial v}\bigg|_{v_0}.
-$$
-This is the <em>p-derivative bridge</em>: it identifies the conjugate momentum $p$ with the fiber derivative $\partial L/\partial \dot{q}$, and simultaneously gives $\dot{q} = v_0 = \partial H/\partial p$ (differentiating $H$ with respect to $p$ at the attained supremum).
-
-The Lean proof of this bridge lemma (<code>p_deriv_bridge</code>) requires careful interplay between the Riesz isometry (identifying $V^*$ with $V$) and the chain rule for Fréchet derivatives, since the momentum $p$ plays the dual role of a vector in $V$ and a continuous linear functional in $V^*$.
-
-<strong>Envelope identity for $\partial H/\partial q$.</strong> Differentiating $H(q, p, t) = \langle p, v_0\rangle - L(q, v_0, t)$ with respect to $q$ at the contact point (where $v_0 = v_0(q, p)$ depends on $q$, but the envelope theorem eliminates this dependence because $\partial D/\partial v = 0$ at the optimum):
-$$
-\frac{\partial H}{\partial q} = -\frac{\partial L}{\partial q}.
-$$
-
-<strong>Forward direction (Euler–Lagrange $\Rightarrow$ Hamilton).</strong> The Euler–Lagrange equation $\dot{p} = \frac{d}{dt}\frac{\partial L}{\partial \dot{q}} = \frac{\partial L}{\partial q}$ combined with the envelope identity $\partial H/\partial q = -\partial L/\partial q$ immediately gives $\dot{p} = -\partial H/\partial q$. The first Hamilton equation $\dot{q} = \partial H/\partial p$ is the content of the $p$-derivative bridge.
-
-<strong>Reverse direction (Hamilton $\Rightarrow$ Euler–Lagrange).</strong> Hamilton's first equation $\dot{q} = \partial H/\partial p$ identifies the velocity with the contact point $v_0$, so $p = \partial L/\partial \dot{q}$ by the $p$-derivative bridge. Hamilton's second equation $\dot{p} = -\partial H/\partial q = \partial L/\partial q$ then gives $\frac{d}{dt}\frac{\partial L}{\partial \dot{q}} = \frac{\partial L}{\partial q}$.
-
-All regularity hypotheses—boundedness above of the conjugate (<code>legendreTransform_bddAbove</code>), differentiability of $L$ and $H$ at the relevant points, and attainment of the supremum by strong convexity—are made explicit in the Lean statement and discharged in the proof.
+By the chain rule, $\tfrac{d}{dt} H(q(t),p(t)) = D H(q(t),p(t))(\dot q(t), \dot p(t))$, where the phase-space trajectory's derivative is $(\dot q, \dot p)$ (a product of derivatives). Linearity of the Fréchet derivative splits this into the position and momentum partials, which are computed by composing $H$ with the inclusions $q' \mapsto (q', p_t)$ and $p' \mapsto (q_t, p')$ and applying <code>fderiv_comp</code>. Hamilton's equations now substitute: $D_p H(\,\cdot\,)(\dot p) = \langle \dot q, \dot p\rangle$ and $D_q H(\,\cdot\,)(\dot q) = -\langle \dot p, \dot q\rangle$. Their sum is
+$$ -\langle \dot p, \dot q\rangle + \langle \dot q, \dot p\rangle = 0 $$
+by symmetry of the real inner product (<code>real_inner_comm</code>). The cancellation is the abstract reason energy is conserved: the antisymmetry of $\omega$ pairs the two forces against each other.
 </div>
 
-<h2>7. Technical Architecture of the Formalization</h2>
+<h2>Outlook: Toward Yang–Mills</h2>
 
-<p>
-The proof of the equivalence theorem rests on a carefully layered sequence of supporting results. The dependency structure is:
-</p>
-
-<p>
-<strong>Layer 1 (Convex Analysis):</strong> <code>legendreTransform_bddAbove</code> establishes finiteness of the conjugate via supercoercivity and compactness in finite dimensions. <code>exists_subgradient</code> provides the supporting hyperplane theorem via geometric Hahn–Banach on the strict epigraph.
-</p>
-
-<p>
-<strong>Layer 2 (Duality):</strong> <code>legendreTransform_involutive</code> (Fenchel–Moreau) combines both directions: the easy inequality $f^{**} \leq f$ from the definition, and the hard inequality $f^{**} \geq f$ from the subgradient theorem.
-</p>
-
-<p>
-<strong>Layer 3 (Differential Structure):</strong> <code>p_deriv_bridge</code> commutes differentiation with the Riesz isometry $V \cong V^*$, translating between the vector-space momentum $p \in V$ and the functional-analytic momentum $p \in V^*$. This is a technically subtle point that is invisible in coordinate-based physics but must be handled explicitly in a coordinate-free formalization.
-</p>
-
-<p>
-<strong>Layer 4 (Symplectic Geometry):</strong> <code>canonicalSymplecticForm_nondegenerate</code> verifies that phase space carries genuine symplectic structure. <code>hamiltonian_energy_conservation</code> exploits this structure (via inner product symmetry under Hamilton's equations) to obtain conservation of $H$.
-</p>
-
-<p>
-<strong>Layer 5 (Equivalence):</strong> <code>hamilton_eulerLagrange_equiv</code> assembles all preceding layers via the envelope theorem, establishing the biconditional.
-</p>
-
-<h2>8. Connections and Outlook</h2>
-
-<p>
-The Legendre transform formalized here is the finite-dimensional prototype for the field-theoretic construction in which the Yang–Mills Lagrangian density $\mathcal{L}_{\text{YM}} = -\tfrac{1}{4}\operatorname{Tr}(F_{\mu\nu}F^{\mu\nu})$ is transformed into the Yang–Mills Hamiltonian $H_{\text{YM}}$ on a spatial slice. In the field-theoretic setting, the configuration space $Q$ becomes the space of gauge connections on a principal $G$-bundle, and the cotangent bundle $T^*Q$ carries the conjugate electric field. The formal passage is identical to what is proved here; the analytical difficulties lie in the infinite-dimensional functional analysis and gauge invariance, not in the algebraic structure of the Legendre transform itself.
-</p>
-
-<p>
-A natural extension—flagged but deferred since the file is sorry-free—is the formalization of Poisson brackets $\{f, g\} = \sum_i \bigl(\frac{\partial f}{\partial q_i}\frac{\partial g}{\partial p_i} - \frac{\partial f}{\partial p_i}\frac{\partial g}{\partial q_i}\bigr)$ and their relation to the quantum commutator $[\hat{q}, \hat{p}] = i\hbar$ via Dirac's canonical quantization prescription. This would close the loop from the classical mechanics formalized in this file to the quantum operator algebras that ultimately define the Yang–Mills mass gap.
-</p>
+<p>The constructions assembled here are the entry point to canonical quantization. For Yang–Mills theory one performs the Legendre transform on the gauge-field Lagrangian over a spatial slice, identifying the chromo-electric field as the momentum conjugate to the gauge potential, and arrives at the Yang–Mills Hamiltonian $H_{\mathrm{YM}}$. The classical Poisson algebra built from the symplectic form $\omega$ is then promoted to an operator algebra obeying $[\hat q, \hat p] = i\hbar\{q,p\}$, and the spectrum $\sigma(H_{\mathrm{YM}}) = \{0\} \cup [\Delta, \infty)$ defines the mass gap $\Delta$ — the central object of the Clay Millennium Problem. The natural next step in the formalization, deferred here because this module is complete and sorry-free, is to introduce Poisson brackets $\{f,g\} = \sum_i (\partial_{q_i} f\,\partial_{p_i} g - \partial_{p_i} f\,\partial_{q_i} g)$ and to prove their correspondence with operator commutators. The present module supplies the duality and symplectic foundation on which that algebra rests.</p>
 
 <h2>References</h2>
 
 <ol>
-<li>V. I. Arnold, <em>Mathematical Methods of Classical Mechanics</em>, 2nd ed., Graduate Texts in Mathematics 60, Springer-Verlag, 1989. Chapters 8–9: Hamiltonian formalism, Legendre transform, symplectic geometry.</li>
-<li>R. Abraham and J. E. Marsden, <em>Foundations of Mechanics</em>, 2nd ed., Benjamin/Cummings, 1978. Rigorous mathematical treatment of Hamiltonian mechanics on manifolds, symplectic geometry, and the Legendre transformation in infinite dimensions.</li>
+<li>V. I. Arnold, <em>Mathematical Methods of Classical Mechanics</em>. Springer. Hamiltonian formalism, Legendre transform, symplectic geometry. doi:10.1007/978-1-4757-2063-1.</li>
+<li>R. Abraham and J. E. Marsden, <em>Foundations of Mechanics</em>. A rigorous treatment of Hamiltonian mechanics on manifolds. doi:10.1137/1023027.</li>
+<li>R. T. Rockafellar, <em>Convex Analysis</em>, Section 7 (conjugates of convex functions). Princeton University Press. doi:10.1515/9781400873173.</li>
+<li>R. T. Rockafellar, <em>Convex Analysis</em>, Theorem 12.2 (Fenchel–Moreau / biconjugate theorem). Princeton University Press.</li>
+<li>R. T. Rockafellar, <em>Convex Analysis</em>, Theorem 23.4 (subgradients and supporting hyperplanes). doi:10.1515/9781400873173.</li>
+<li>R. Abraham and J. E. Marsden, <em>Foundations of Mechanics</em>, Theorem 3.5.2 (equivalence of Lagrangian and Hamiltonian dynamics via the fibre derivative).</li>
+<li>R. Abraham and J. E. Marsden, <em>Foundations of Mechanics</em>, Corollary 3.2.10 (canonical symplectic structure on the cotangent bundle). doi:10.1090/chel/364.</li>
+<li>V. I. Arnold, <em>Mathematical Methods of Classical Mechanics</em>, Appendix 3 (Legendre transformations and convexity). doi:10.1007/978-1-4757-1693-1.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

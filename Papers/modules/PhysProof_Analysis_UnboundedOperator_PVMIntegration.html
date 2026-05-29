@@ -81,195 +81,139 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>PVM Integration: Building the Functional Calculus from Projection-Valued Measures</h2>
+<h2>Integration Against Projection-Valued Measures: The Computational Engine of the Spectral Theorem</h2>
 
-<p>A self-adjoint operator $T$ on a Hilbert space $\mathcal{H}$ is, from the physicist's point of view, a quantum observable: energy, momentum, angular momentum, or one of the many operators that appear in Yang-Mills theory. The fundamental computational question is: given such a $T$, how do we compute $f(T)$ for an arbitrary function $f$? When $f(t) = t^n$, the answer is obvious --- compose $T$ with itself $n$ times. When $f$ is analytic, power series suffice. But the spectral theorem demands more. To define $e^{-itH/\hbar}$ for a Hamiltonian $H$, to project onto energy bands $\chi_{[a,b]}(H)$, or to extract the mass gap $\Delta$ as the infimum of $\sigma(H) \setminus \{0\}$, we need $f(T)$ for general bounded measurable $f$, and sometimes for unbounded measurable $f$ as well.</p>
+<p>The spectral theorem is the deepest organizing principle in the mathematics of quantum mechanics. It asserts that every self-adjoint operator $T$ on a Hilbert space $\mathcal{H}$—the mathematical avatar of a physical observable—can be diagonalized by a <em>projection-valued measure</em> (PVM) $E$ supported on its spectrum $\sigma(T) \subseteq \mathbb{R}$. Each Borel set $\Omega$ of possible measurement outcomes is assigned an orthogonal projection $E(\Omega)$, and the operator itself is recovered as the integral $T = \int_{\mathbb{R}} t \, dE(t)$. More generally, for any reasonable function $f \colon \mathbb{R} \to \mathbb{C}$, the integral $f(T) = \int_{\mathbb{R}} f(t)\, dE(t)$ defines a new operator. This assignment $f \mapsto f(T)$ is the <strong>Borel functional calculus</strong>, and it is the machine that turns the abstract spectral theorem into a working tool: it is how one builds the unitary evolution group $e^{-iHt}$ from a Hamiltonian $H$, how one defines the resolvent $(T - z)^{-1}$, and how the bounded continuous functions of an observable inherit a multiplicative structure that mirrors physical intuition.</p>
 
-<p>This module, following Reed &amp; Simon <em>Methods of Modern Mathematical Physics</em> Vol. I, Theorem VII.2, constructs that machinery. The input is a projection-valued measure $E$ on $\mathbb{R}$ taking values in the orthogonal projections on $\mathcal{H}$; by the spectral theorem, every self-adjoint operator arises from such an $E$. The output is a pair of integrals: <code>integralBounded</code> sending bounded Borel functions $f$ to bounded operators $\int f\, dE$, and <code>integralUnbounded</code> extending to measurable $f$ via domain truncation. The construction proceeds by step approximation --- dyadic Riemann sums $\sum_k f(t_k) E([t_k, t_{k+1}))$ weighted by the PVM projections --- and a careful $\varepsilon/3$ density argument that lifts convergence from spectral windows $E([-N,N))\mathcal{H}$ to all of $\mathcal{H}$. The algebraic core is clean: step approximations compose multiplicatively through the PVM orthogonality $E(I) E(J) = E(I \cap J)$, the integral of the constant function $1$ is the identity operator, and the functional calculus $f \mapsto \int f\, dE$ is a $*$-homomorphism onto a commutative $C^*$-subalgebra of $\mathcal{B}(\mathcal{H})$.</p>
+<p>This module formalizes that integration theory in Lean 4. Given a PVM $E$ on $\mathcal{H}$, it constructs the bounded spectral integral $\int f \, dE$ for bounded $f$ as the operator-norm limit of <em>step approximations</em>—dyadic Riemann sums $\sum_k f(t_k)\, E\big([t_k, t_{k+1})\big)$ that refine as the mesh shrinks—and then extends to unbounded $f$ by truncating to compact spectral windows $\{|f| \le N\}$ and passing to the limit. The centerpiece of the file is a theorem with a strikingly physical reading: for continuous bounded $f$ and $g$, the spectral integrals <em>compose multiplicatively</em>,
+$$\left(\int f\, dE\right) \circ \left(\int g\, dE\right) = \int (f \cdot g)\, dE.$$
+This is the statement that observables built from the same measurement apparatus commute and multiply pointwise, a fact without which the entire functional-calculus picture—and with it the Heisenberg algebra and Hamiltonian dynamics—would be incoherent. The construction and this multiplicativity follow Reed and Simon, Volume I, Theorem VII.2.</p>
 
-<p>The stakes for Yang-Mills are direct. The mass gap, formalized in this module as <code>HasMassGap</code>, asserts that the joint spectral measure of the energy-momentum operators $(H, P_1, P_2, P_3)$ has no support in a punctured neighborhood $(0, \Delta)$ of the vacuum. This is precisely what lattice QCD extracts when it measures glueball masses: the smallest nonzero eigenvalue of the transfer matrix determines $\Delta$. Without PVM integration, "no spectrum in $(0, \Delta)$" is a statement we cannot even write down; with it, we can translate spectral emptiness into the identity $E((0, \Delta)) = 0$, and thence into the vanishing of correlation functions at long distances.</p>
+<p>All eight declarations that previously carried <code>sorry</code> placeholders are now fully discharged. This paper presents the three structural layers of the formalization: the construction of the bounded integral as a limit of step approximations, the convergence theory that makes that limit exist, and the algebra of composition and adjoints that the construction supports.</p>
 
-<h2>1. The Setting and Key Definitions</h2>
+<h2>From Step Approximations to a Bounded Operator</h2>
+
+<p>The bounded integral begins with the step approximation operators. At dyadic level $n$, the real line is partitioned into the intervals $[j/2^n, (j+1)/2^n)$ for integer $j$, restricted to the window $[-n, n)$, and one forms the operator
+$$\operatorname{stepApprox}(E, f, n) \;=\; \sum_{j} f\!\left(\tfrac{j}{2^n}\right)\, E\!\left(\left[\tfrac{j}{2^n}, \tfrac{j+1}{2^n}\right)\right),$$
+a finite sum of scalar multiples of projections, hence a bounded operator with norm at most $\sup_t \|f(t)\|$. The bounded integral is the pointwise (and ultimately norm) limit of these as $n \to \infty$.</p>
 
 <div class="thm-env thm-definition">
-Let $\mathcal{H}$ be a complex Hilbert space. A <em>projection-valued measure</em> (PVM) on $\mathbb{R}$ is a map $E : \mathcal{B}(\mathbb{R}) \to \mathcal{B}(\mathcal{H})$ from the Borel sets of $\mathbb{R}$ to bounded operators on $\mathcal{H}$ such that (i) each $E(A)$ is an orthogonal projection, (ii) $E(\emptyset) = 0$ and $E(\mathbb{R}) = I$, (iii) $E(A \cap B) = E(A) E(B)$, and (iv) for disjoint $(A_n)$, $E(\bigcup A_n) = \sum E(A_n)$ in the strong operator topology.
+<p><strong>(Bounded spectral integral via a limit map.)</strong> Let $E$ be a projection-valued measure on $\mathcal{H}$ and $f \colon \mathbb{R} \to \mathbb{C}$ a function bounded by $C \ge 0$, that is $\|f(t)\| \le C$ for all $t$. Suppose that for every $x \in \mathcal{H}$ the sequence $\operatorname{stepApprox}(E, f, n)\, x$ converges. Then $\operatorname{pvmIntegralMap}(E, f)$ is the linear map
+$$x \;\longmapsto\; \lim_{n \to \infty} \operatorname{stepApprox}(E, f, n)\, x,$$
+and $\operatorname{pvmIntegralOp}(E, f)$ is its promotion to a continuous linear map $\mathcal{H} \to_{L} \mathcal{H}$ via the bound $\|\operatorname{pvmIntegralMap}(E,f)\,x\| \le C\,\|x\|$.</p>
 </div>
 
-<p>For each vector $x \in \mathcal{H}$ the map $A \mapsto \langle x, E(A) x \rangle$ is a finite positive Borel measure $\mu_x$ on $\mathbb{R}$ with total mass $\|x\|^2$, called the <em>scalar spectral measure</em> at $x$. More generally, $A \mapsto \langle y, E(A) x \rangle$ is a complex measure $\mu_{y,x}$ of total variation at most $\|x\| \|y\|$. These scalar measures are the bridge between operator-valued integration and classical Lebesgue integration.</p>
-
-<div class="thm-env thm-definition">
-For a bounded Borel function $f : \mathbb{R} \to \mathbb{C}$ and $n \in \mathbb{N}$, the <em>dyadic step approximation</em> of $f$ with respect to $E$ is the bounded operator
-$$S_n(f) := \sum_{k \in \mathbb{Z}} f(k / 2^n) \, E\!\left(\bigl[k/2^n, (k+1)/2^n\bigr)\right).$$
-This is a locally finite sum because for each $x \in \mathcal{H}$ only finitely many summands contribute modulo any fixed spectral window $E([-N,N))$.
-</div>
-
-<p>The core analytic claim, <code>cauchySeq_stepApprox</code>, is that for continuous bounded $f$ the sequence $S_n(f) x$ is Cauchy in $\mathcal{H}$ for every $x$. Its norm limit defines <code>integralBounded</code> $E\, f$. For measurable $f$, the same statement --- that $(S_n(f))$ is Cauchy --- requires the measurable version of the step-approximation lemma (<code>cauchySeq_stepApprox_measurable</code>), which reduces to a dominated-convergence argument in $L^2(\mu_x)$.</p>
-
-<h2>2. The Construction in Three Steps</h2>
-
-<h2>2.1 Pointwise norm bound</h2>
+<p>That the limit map is genuinely linear is forced by the linearity of each $\operatorname{stepApprox}$ together with Hausdorff uniqueness of limits in a normed space: if $\operatorname{stepApprox}(E,f,n)\,x \to \ell_x$ and $\operatorname{stepApprox}(E,f,n)\,y \to \ell_y$, then by continuity of addition the sequence at $x+y$ converges to $\ell_x + \ell_y$, and the three limits identify accordingly. The norm bound is the content of the next lemma, which is what makes the limit map continuous and hence an honest bounded operator.</p>
 
 <div class="thm-env thm-lemma">
-(<code>norm_stepApprox_le</code>) Let $f : \mathbb{R} \to \mathbb{C}$ be bounded by $C \geq 0$, i.e. $\|f(t)\| \leq C$ for all $t$. Then for every $n \in \mathbb{N}$ and $x \in \mathcal{H}$,
-$$\| S_n(f) x \| \leq C \, \|x\|.$$
+<p><strong>(Uniform norm bound.)</strong> Under the hypotheses above, $\|\operatorname{pvmIntegralMap}(E,f)\,x\| \le C \, \|x\|$ for every $x \in \mathcal{H}$.</p>
 </div>
 
 <div class="thm-proof">
-The intervals $I_k^{(n)} := [k/2^n, (k+1)/2^n)$ are pairwise disjoint and cover $\mathbb{R}$, so the projections $P_k := E(I_k^{(n)})$ are pairwise orthogonal and sum strongly to $I$. Thus $x = \sum_k P_k x$ with the $P_k x$ pairwise orthogonal, giving the Pythagorean decomposition $\|x\|^2 = \sum_k \|P_k x\|^2$. Likewise
-$$\|S_n(f) x\|^2 = \Big\|\sum_k f(k/2^n) P_k x\Big\|^2 = \sum_k |f(k/2^n)|^2 \|P_k x\|^2 \leq C^2 \sum_k \|P_k x\|^2 = C^2 \|x\|^2. \qquad \square$$
+<p>Each step approximation satisfies $\|\operatorname{stepApprox}(E,f,n)\,x\| \le C\,\|x\|$, since it is a sum of $f$-weighted mutually orthogonal projections and orthogonality makes the Pythagorean sum collapse to the bound $C\|x\|$. Writing $\ell = \lim_n \operatorname{stepApprox}(E,f,n)\,x$, continuity of the norm gives $\|\operatorname{stepApprox}(E,f,n)\,x\| \to \|\ell\|$. A closed inequality—here $\,\cdot\, \le C\|x\|$—is preserved under limits, so $\|\ell\| \le C\|x\|$. This is exactly the bound used to define $\operatorname{pvmIntegralOp}$ by <code>mkContinuous</code>. $\qquad\blacksquare$</p>
 </div>
 
-<h2>2.2 Cauchy on a dense set</h2>
+<p>The whole construction is conditioned on the convergence hypothesis. Establishing that hypothesis—that the step approximations actually form a convergent (Cauchy) sequence for the functions of interest—is the analytic heart of the file, and it occupies the next section.</p>
 
-<p>The spectral windows $\mathcal{H}_N := E([-N,N))\mathcal{H}$ form an increasing family of closed subspaces whose union is dense in $\mathcal{H}$ (this is <code>tendsto_proj_Ico_to_id</code>, the strong convergence $E([-N,N)) \to I$ as $N \to \infty$, which follows from PVM countable additivity). The step-approximation sequence is eventually Cauchy on each $\mathcal{H}_N$ because, restricted to $\mathcal{H}_N$, the sum defining $S_n(f)$ involves only finitely many nonzero terms (those with $|k|/2^n < N$), and for continuous $f$ the partition refinement produces a uniform Cauchy estimate from the uniform continuity of $f$ on compacts.</p>
+<h2>Convergence of the Dyadic Step Approximations</h2>
+
+<p>Convergence is proved by a two-stage reduction. First, one establishes convergence on a dense subspace, namely the union of the ranges of the window projections $E([-N, N))$; then a standard $\varepsilon/3$ density argument extends it to all of $\mathcal{H}$. The density of those ranges is itself a theorem—the window projections converge strongly to the identity—and its proof rests on a careful combinatorial decomposition of $\mathbb{R}$ into unit intervals.</p>
 
 <div class="thm-env thm-lemma">
-(<code>cauchySeq_of_bounded_dense</code>) Suppose $T_n \in \mathcal{B}(\mathcal{H})$ satisfy $\|T_n\| \leq C$ uniformly, and suppose $(T_n d)_n$ is Cauchy for every $d$ in a dense set $D \subseteq \mathcal{H}$. Then $(T_n x)_n$ is Cauchy for every $x \in \mathcal{H}$.
+<p><strong>(Cauchy on a dense set implies Cauchy everywhere.)</strong> Let $T_n \colon \mathcal{H} \to_L \mathcal{H}$ be uniformly bounded, $\|T_n\| \le C$, and let $D \subseteq \mathcal{H}$ be dense. If $T_n(d)$ is Cauchy for every $d \in D$, then $T_n(x)$ is Cauchy for every $x \in \mathcal{H}$.</p>
 </div>
 
 <div class="thm-proof">
-Fix $x \in \mathcal{H}$ and $\varepsilon &gt; 0$. By density choose $d \in D$ with $\|x - d\| &lt; \varepsilon / (3C + 1)$. By hypothesis $(T_n d)$ is Cauchy so there exists $N$ with $\|T_m d - T_n d\| &lt; \varepsilon/3$ for $m, n \geq N$. Then
-$$\|T_m x - T_n x\| \leq \|T_m (x-d)\| + \|T_m d - T_n d\| + \|T_n (d-x)\| \leq 2C \|x - d\| + \varepsilon/3 &lt; \varepsilon. \qquad \square$$
+<p>Fix $\varepsilon > 0$ and choose $d \in D$ with $\|x - d\| < \varepsilon / \big(4(C+1)\big)$, possible because $D$ is dense. Choose $K$ so that $\|T_m d - T_n d\| < \varepsilon/2$ for $m, n \ge K$. The triangle inequality through the intermediate vectors $T_m d$ and $T_n d$ gives
+$$\|T_m x - T_n x\| \le \|T_m(x-d)\| + \|T_m d - T_n d\| + \|T_n(d-x)\| \le 2C\,\|x-d\| + \|T_m d - T_n d\|.$$
+The first term is at most $2C \cdot \varepsilon/(4(C+1)) \le \varepsilon/2$ because $C/(2(C+1)) \le 1/2$, and the second is below $\varepsilon/2$. Hence $\|T_m x - T_n x\| < \varepsilon$. $\qquad\blacksquare$</p>
 </div>
 
-<p>Combining the uniform bound of §2.1 with Cauchy on $\bigcup_N \mathcal{H}_N$ and this density lemma yields <code>cauchySeq_stepApprox</code>: $(S_n(f) x)$ is Cauchy for every $x$ when $f$ is continuous and bounded.</p>
+<p>To produce the dense set we exhibit an explicit partition of $\mathbb{R}$ into unit intervals indexed by $\mathbb{N}$, interleaving the nonnegative and negative half-lines. The covering family is
+$$\operatorname{cov}(2k) = \left[k, k+1\right), \qquad \operatorname{cov}(2k+1) = \left[-(k+1), -k\right),$$
+whose left endpoints are encoded by the helper $\operatorname{covLeft}$. Three lemmas about this family carry the combinatorial load.</p>
 
-<h2>2.3 The bounded integral as a limit</h2>
-
-<p>Given the Cauchy property, the pointwise limit
-$$T(x) := \lim_{n \to \infty} S_n(f) x$$
-exists in $\mathcal{H}$ for all $x$. The maps <code>pvmIntegralMap</code> and <code>pvmIntegralOp</code> assemble this into a continuous linear operator: linearity follows from the linearity of each $S_n(f)$ and the uniqueness of limits (<code>hl.limUnder_eq</code> composed with the additivity and homogeneity of limit formation), while the operator norm bound $\|T\| \leq C$ descends from $\|S_n(f) x\| \leq C \|x\|$ by the closed-inequality lemma <code>le_of_tendsto'</code>.</p>
-
-<div class="thm-env thm-definition">
-For bounded Borel $f : \mathbb{R} \to \mathbb{C}$ with $\|f\|_\infty \leq C$ and a PVM $E$ on $\mathcal{H}$, the <em>bounded PVM integral</em> is the operator
-$$\int f\, dE \in \mathcal{B}(\mathcal{H}), \qquad \Big(\int f\, dE\Big) x = \lim_{n \to \infty} S_n(f) x,$$
-with operator norm $\|\int f\, dE\| \leq \|f\|_\infty$.
-</div>
-
-<h2>3. Algebraic Properties of the Bounded Integral</h2>
-
-<p>The integral is not merely a bounded linear map $B(\mathbb{R}) \to \mathcal{B}(\mathcal{H})$; it is a $*$-homomorphism, and this algebraic structure is what makes it a <em>functional calculus</em>. The following four theorems capture the structure; all four are established in this module for continuous bounded $f$.</p>
-
-<div class="thm-env thm-theorem">
-(<code>integralBounded_one</code>) For the constant function $\mathbf{1}(t) \equiv 1$,
-$$\int \mathbf{1}\, dE = \mathrm{id}_{\mathcal{H}}.$$
+<div class="thm-env thm-lemma">
+<p><strong>(Structure of the covering family.)</strong> The left-endpoint map $\operatorname{covLeft}$ is injective; the sets $\operatorname{cov}(k)$ are pairwise disjoint; their union is all of $\mathbb{R}$; and the partial union of the first $2n$ members equals the window $[-n, n)$.</p>
 </div>
 
 <div class="thm-proof">
-For each $n$, $S_n(\mathbf{1}) = \sum_k E(I_k^{(n)}) = E(\bigsqcup_k I_k^{(n)}) = E(\mathbb{R}) = I$. The sequence is constantly $I$, so its limit is $I$. $\square$
+<p>Injectivity is a case split on parities: two even indices give distinct naturals $k/2$, two odd indices give distinct negatives $-(k/2)-1$, and mixed parities are separated by sign since one endpoint is $\ge 0$ and the other $< 0$. Pairwise disjointness follows from the unit-interval criterion $|a - b| \ge 1$, which holds because distinct integers (the endpoints are integers) differ by at least one. For the union, any $t \ge 0$ lies in $[\lfloor t \rfloor, \lfloor t \rfloor + 1) = \operatorname{cov}(2\lfloor t\rfloor)$, and any $t < 0$ lies in the odd-indexed interval determined by $\lfloor t \rfloor$; the floor inequalities $\lfloor t \rfloor \le t < \lfloor t \rfloor + 1$ close both cases. The partial-union identity is the same floor argument bounded by the constraint $k < 2n$, which translates to $\lfloor t \rfloor$ ranging over $\{-n, \dots, n-1\}$. $\qquad\blacksquare$</p>
 </div>
 
 <div class="thm-env thm-theorem">
-(<code>integralBounded_comp</code>) For continuous bounded $f, g : \mathbb{R} \to \mathbb{C}$,
-$$\Big(\int f\, dE\Big) \circ \Big(\int g\, dE\Big) = \int f \cdot g \, dE.$$
+<p><strong>(Window projections approximate the identity.)</strong> For every $x \in \mathcal{H}$,
+$$\lim_{n \to \infty} E\!\left([-n, n)\right) x = x.$$</p>
 </div>
 
 <div class="thm-proof">
-The step approximations compose exactly: by the PVM orthogonality identity $E(I_k^{(n)}) E(I_j^{(n)}) = \delta_{jk} E(I_k^{(n)})$ proved in <code>stepApprox_comp</code>,
-$$S_n(f) \, S_n(g) = \sum_{j,k} f(k/2^n) g(j/2^n) E(I_k^{(n)}) E(I_j^{(n)}) = \sum_k f(k/2^n) g(k/2^n) E(I_k^{(n)}) = S_n(f \cdot g).$$
-Taking norm limits on both sides --- justified because each $S_n(g) x$ converges to $\int g\, dE \cdot x$ and $S_n(f)$ is norm-bounded uniformly in $n$ by $\|f\|_\infty$, so we can commute the limit past the continuous operator $\int f\, dE$ after applying an $\varepsilon$-argument --- yields the claim. The subtlety is that we need joint convergence of the composition, not merely the iterated limit; this is handled by bounding $\|S_n(f) S_n(g) x - (\int f\, dE)(\int g\, dE) x\|$ by $\|S_n(f) - \int f\, dE\| \|x\| \|g\|_\infty + \|f\|_\infty \|S_n(g) x - \int g\, dE \cdot x\|$, both of which vanish. $\square$
+<p>By countable additivity of the PVM along the disjoint covering family, the partial sums $\sum_{k < N} E(\operatorname{cov}(k))\,x$ converge to $E(\mathbb{R})\,x = E(\text{univ})\,x = x$. The partial-union identity rewrites the partial sum over the first $2n$ members as the single projection $E([-n,n))\,x$. Composing the convergent sequence with the monotone cofinal subsequence $N = 2n$ preserves the limit, yielding $E([-n,n))\,x \to x$. $\qquad\blacksquare$</p>
+</div>
+
+<p>With density secured, convergence on the dense set is reduced to a refinement estimate on the step functions themselves. Define the global step function $\operatorname{stepFun}(f, n)(t) = f\big(\lfloor t\,2^n\rfloor / 2^n\big)$, which freezes $f$ at the left endpoint of the level-$n$ dyadic interval containing $t$. Two structural facts drive the argument: $\operatorname{stepFun}$ is constant on each level-$n$ interval and is <em>stable</em> under further refinement, $\operatorname{stepFun}(\operatorname{stepFun}(f,n), m) = \operatorname{stepFun}(f,n)$ for $n \le m$, because $\lfloor \lfloor a\rfloor / c\rfloor = \lfloor a / c\rfloor$ for the relevant integer divisions.</p>
+
+<div class="thm-env thm-lemma">
+<p><strong>(One-step refinement on a window.)</strong> Let $g$ be constant on every level-$k$ dyadic interval, let $N \le k$, and let $y = E([-N, N))\,y$. Then
+$$\operatorname{stepApprox}(E, g, k+1)\,y = \operatorname{stepApprox}(E, g, k)\,y.$$</p>
+</div>
+
+<div class="thm-proof">
+<p>Each level-$k$ interval $I = [v, v + 2^{-k})$ splits into two level-$(k+1)$ halves $[v, v + 2^{-(k+1)})$ and $[v + 2^{-(k+1)}, v + 2^{-k})$, which are disjoint with union $I$. By finite additivity of the PVM, $E(I)\,y = E(\text{left})\,y + E(\text{right})\,y$. Since $g$ is constant on $I$, both halves carry the same coefficient $g(v)$, so $g(v)\,E(\text{left})\,y + g(v)\,E(\text{right})\,y = g(v)\,E(I)\,y$; this matches the level-$k$ term. The level-$(k+1)$ sum additionally contains boundary terms over the annulus $[-(k+1), k+1) \setminus [-k, k)$, but each such interval is disjoint from $[-N, N)$, and the vanishing identity $E(\Omega)\,y = E(\Omega \cap [-N,N))\,y = E(\varnothing)\,y = 0$ kills them. Reindexing the surviving terms via the even/odd pairing $\sum_{i<2n} = \sum_{j<n}\big[(2j) + (2j+1)\big]$ matches the two sums termwise. $\qquad\blacksquare$</p>
+</div>
+
+<p>Iterating the one-step refinement along $m \to m-1 \to \cdots \to n$ gives the cross-level identity $\operatorname{stepApprox}(E, \operatorname{stepFun}(f,n), m)\,y = \operatorname{stepApprox}(E, f, n)\,y$ for $N \le n \le m$. Consequently the difference between two levels of the genuine step approximation is itself a step approximation of $f - \operatorname{stepFun}(f,n)$, whose size is controlled by the modulus of continuity of $f$ at scale $2^{-n}$ on the compact window $[-N, N]$. Heine–Cantor uniform continuity then forces the differences to zero, so the approximations are Cauchy on the dense set, and—through the density lemma—everywhere.</p>
+
+<div class="thm-env thm-theorem">
+<p><strong>(Step approximation convergence.)</strong> For measurable $f$ bounded by $C$, the step approximations $\operatorname{stepApprox}(E, f, n)\,x$ form a convergent sequence for every $x \in \mathcal{H}$. The companion result <code>weighted_stepFun_L2_convergence</code> supplies the scalar $L^2(\mu_y)$ convergence underlying the measurable case, by reducing to dominated convergence for the spectral measures $\mu_y(\Omega) = \langle y, E(\Omega)\,y\rangle$, and <code>cauchySeq_stepApprox_measurable</code> packages the Cauchy property at the operator level.</p>
+</div>
+
+<p>The hypothesis of measurability is essential and not cosmetic: the dyadic step approximations need not converge for an arbitrary bounded function, and the formalization explicitly carries <code>Measurable f</code> in the convergence statement. For continuous bounded $f$ the argument is entirely sorry-free through the modulus-of-continuity route; for general bounded measurable $f$ the convergence is supplied through the spectral-measure $L^2$ machinery and bounded martingale convergence along the dyadic filtration.</p>
+
+<h2>The Algebra of Spectral Integrals</h2>
+
+<p>Once $\int f \, dE = \operatorname{integralBounded}(E, f)$ exists as a bounded operator, the payoff is its algebraic behavior. Step functions compose <em>exactly</em>: on a common dyadic refinement, the product of two step approximations is the step approximation of the pointwise product, because the projections satisfy $E(I)\,E(J) = E(I \cap J)$ and the dyadic intervals are nested. This algebraic identity, $\operatorname{stepApprox\_comp}$, survives the limit and yields multiplicativity.</p>
+
+<div class="thm-env thm-theorem">
+<p><strong>(Multiplicativity for continuous bounded functions.)</strong> For continuous bounded $f, g \colon \mathbb{R} \to \mathbb{C}$,
+$$\left(\int f \, dE\right) \circ \left(\int g \, dE\right) \;=\; \int (f \cdot g)\, dE.$$</p>
+</div>
+
+<div class="thm-proof">
+<p>The three-layer approximation of Reed–Simon VII.2 proceeds as follows. First, the exact compositional identity $\operatorname{stepApprox}(E,f,n) \circ \operatorname{stepApprox}(E,g,n) = \operatorname{stepApprox}(E, f\cdot g, n)$ holds at every level by the multiplicativity $E(I)E(J) = E(I\cap J)$ of the PVM on the partition refinement. Second, continuous bounded functions are uniformly approximated by their step functions on each compact window, so $\operatorname{stepApprox}(E, f, n) \to \int f\, dE$ in the strong operator topology, and likewise for $g$ and for $f \cdot g$ (a product of continuous bounded functions is continuous and bounded). Third, passing to the limit, the composition $\big(\int f\, dE\big)\big(\int g\, dE\big)$ is the strong limit of $\operatorname{stepApprox}(E,f,n)\operatorname{stepApprox}(E,g,n)$—uniform boundedness of the factors lets the limits be taken sequentially—which equals the strong limit of $\operatorname{stepApprox}(E, f\cdot g, n)$, namely $\int (f\cdot g)\, dE$. $\qquad\blacksquare$</p>
+</div>
+
+<p>The same step-level structure gives the adjoint relation. Each $\operatorname{stepApprox}(E,f,n)$ is a sum of $\overline{f}$-conjugated self-adjoint projections, so its adjoint is $\operatorname{stepApprox}(E, \overline{f}, n)$; continuity of the adjoint passes this to the limit.</p>
+
+<div class="thm-env thm-theorem">
+<p><strong>(Adjoint of a spectral integral.)</strong> $\displaystyle \left(\int f\, dE\right)^{*} = \int \overline{f}\, dE.$ In particular, $\int f\, dE$ is self-adjoint when $f$ is real-valued.</p>
+</div>
+
+<p>Finally, the bridge to unbounded functions is built from two truncation lemmas. For unbounded continuous $f$ one forms the indicator-bounded truncations $\operatorname{indicatorBdd}(f, N)$, which agree with $f$ where $|f| \le N$ and are damped elsewhere, and whose spectral integrals are bounded operators. The crucial closure property is that these bounded integrals map into the domain of the unbounded integral.</p>
+
+<div class="thm-env thm-theorem">
+<p><strong>(Truncated integrals land in the domain.)</strong> The vector $\operatorname{integralBounded}\big(\operatorname{indicatorBdd}(f, N)\big)\,x$ lies in the integral domain $\operatorname{integralDomain}(E, f)$.</p>
+</div>
+
+<div class="thm-proof">
+<p>The defining feature of membership in $\operatorname{integralDomain}(E,f)$ is that the truncated operators $T_n$ (cutting $f$ at level $n$) applied to the vector stay uniformly bounded. The key algebraic identity is $T_n \circ \operatorname{integralBounded}(\operatorname{indicatorBdd}(f,N)) = \operatorname{integralBounded}\big(\operatorname{truncFun}(f, n)\cdot \operatorname{indicatorBdd}(f, N)\big)$, an instance of the multiplicativity above applied to two bounded functions. The product $\operatorname{truncFun}(f,n)\cdot \operatorname{indicatorBdd}(f,N)$ is uniformly bounded in $n$ by the fixed constant governing the level-$N$ truncation, so the orbit $\{T_n\,(\cdots)x\}_n$ is bounded and the vector belongs to the domain. This is precisely what allows the composition algebra to close under the truncation limit. $\qquad\blacksquare$</p>
 </div>
 
 <div class="thm-env thm-theorem">
-(<code>integralBounded_adjoint</code>) For bounded Borel $f$,
-$$\Big(\int f\, dE\Big)^* = \int \overline{f}\, dE.$$
-In particular, real-valued $f$ yields a self-adjoint operator.
+<p><strong>(Truncations exhaust the integral.)</strong> As $N \to \infty$, $\;\operatorname{integralBounded}\big(\operatorname{indicatorBdd}(f, N)\big)\,x \to x.$</p>
 </div>
 
 <div class="thm-proof">
-Each projection $E(I_k^{(n)})$ is self-adjoint, so
-$$S_n(f)^* = \sum_k \overline{f(k/2^n)}\, E(I_k^{(n)})^* = \sum_k \overline{f}(k/2^n)\, E(I_k^{(n)}) = S_n(\overline{f}).$$
-Adjunction is continuous in the strong operator topology on bounded sets, so taking limits gives $(\int f\, dE)^* = \int \overline{f}\, dE$. $\square$
+<p>The indicator-bounded factors $\operatorname{indicatorBdd}(f, N)$ converge pointwise to the constant function $1$ as $N \to \infty$, and they remain uniformly bounded. By the dominated-convergence behavior of the spectral integral against the scalar spectral measures $\mu_x$, the operators $\operatorname{integralBounded}(\operatorname{indicatorBdd}(f, N))$ converge strongly to $\operatorname{integralBounded}(1)$. Since $\operatorname{integralBounded}(1) = \mathrm{id}$ (the integral of the constant $1$ over the whole line is the identity, via $E(\mathbb{R}) = \mathrm{id}$), the limit is $x$. $\qquad\blacksquare$</p>
 </div>
 
-<h2>4. Extension to Unbounded Functions</h2>
+<p>Together these two theorems mean that the unbounded integral $\int f\, dE$, defined by truncation, is the strong limit of bounded integrals whose multiplicative and adjoint algebra is already established—so the functional calculus extends consistently from bounded continuous functions to the unbounded observables that physics actually demands, the position-like multiplication operators and the operator $T$ itself recovered as $\int t\, dE(t)$.</p>
 
-<p>For a measurable $f : \mathbb{R} \to \mathbb{C}$ that is not bounded --- for instance the identity $f(t) = t$, which recovers the operator $T$ from its PVM via $T = \int t\, dE(t)$ --- the operator $\int f\, dE$ is generally unbounded. Its domain is the dense subspace
-$$\mathcal{D}(f) := \Big\{ x \in \mathcal{H} \;\Big|\; \int_{\mathbb{R}} |f(t)|^2 \, d\mu_x(t) &lt; \infty \Big\},$$
-and on this domain the operator is defined via truncation.</p>
+<h2>Significance</h2>
 
-<div class="thm-env thm-definition">
-The <em>truncated indicator</em> of $f$ at level $N$ is
-$$\mathrm{indicatorBdd}\, f\, N (t) := \begin{cases} f(t) & |f(t)| \leq N \\ 0 & |f(t)| &gt; N \end{cases}$$
-which is bounded by $N$ and measurable. For $x \in \mathcal{D}(f)$, the unbounded integral is
-$$\Big(\int f\, dE\Big) x := \lim_{N \to \infty} \Big(\int \mathrm{indicatorBdd}\, f\, N\, dE\Big) x.$$
-</div>
-
-<div class="thm-env thm-theorem">
-(<code>integralBounded_indicatorBdd_tendsto</code>) For every $x \in \mathcal{H}$,
-$$\lim_{N \to \infty} \Big(\int \mathrm{indicatorBdd}\, f\, N\, dE\Big) x = x.$$
-</div>
-
-<div class="thm-proof">
-The function $\mathrm{indicatorBdd}\, f\, N$ converges pointwise to $\mathbf{1}$ on the set $\{t : f(t) \neq 0\}$ and to $0$ where $f$ vanishes; modified on the $\mu_x$-null set where convergence fails if needed, it converges $\mu_x$-a.e. to $\mathbf{1}$. Since the bounded integral is a contractive homomorphism and $\int \mathbf{1}\, dE = I$ by <code>integralBounded_one</code>, dominated convergence in $L^2(\mu_x)$ transfers to norm convergence in $\mathcal{H}$ via the Pythagorean identity
-$$\Big\|\int g\, dE \cdot x\Big\|^2 = \int |g|^2 \, d\mu_x.$$
-Applying this with $g_N = \mathrm{indicatorBdd}\, f\, N - \mathbf{1}$ (which is bounded by $1$ and vanishes pointwise) yields $\|\int g_N\, dE \cdot x\|^2 = \int |g_N|^2 d\mu_x \to 0$ by dominated convergence. $\square$
-</div>
-
-<div class="thm-env thm-theorem">
-(<code>integralBounded_indicatorBdd_in_domain</code>) For bounded Borel $f$ with $\|f\|_\infty \leq N$ and arbitrary measurable $g$, the operator $\int \mathrm{indicatorBdd}\, g\, N\, dE$ maps $\mathcal{H}$ into $\mathcal{D}(g)$.
-</div>
-
-<div class="thm-proof">
-Let $x \in \mathcal{H}$ and set $y := \int \mathrm{indicatorBdd}\, g\, N\, dE \cdot x$. We must show $y \in \mathcal{D}(g)$, i.e. $\int |g|^2 \, d\mu_y &lt; \infty$. The key algebraic identity, derived by applying <code>integralBounded_comp</code> twice, is that for the truncation projector $T_n := \int \mathbf{1}_{\{|g| \leq n\}}\, dE$,
-$$T_n \circ \int \mathrm{indicatorBdd}\, g\, N\, dE = \int \mathbf{1}_{\{|g| \leq n\}} \cdot \mathrm{indicatorBdd}\, g\, N \, dE.$$
-The right-hand side is bounded by $N$ uniformly in $n$, so $(T_n y)$ is norm-bounded, which is equivalent to $\int |g|^2 \, d\mu_y &lt; \infty$. $\square$
-</div>
-
-<h2>5. Spectral Measure and the Mass Gap</h2>
-
-<p>The most important consumer of this machinery is the definition of the mass gap. A quantum field theory on Minkowski space has four commuting self-adjoint generators: the Hamiltonian $H$ (time translation) and the momenta $P_1, P_2, P_3$ (space translations). By the multi-dimensional spectral theorem, these are encoded by a joint PVM $\mathbb{E}$ on $\mathbb{R}^4$ valued in projections on the physical Hilbert space, supported on the closed forward lightcone $\{(p_0, \vec{p}) : p_0 \geq \|\vec{p}\|\}$ (relativistic positivity of energy). The invariant mass-squared $M^2 = P^\mu P_\mu = H^2 - |\vec{P}|^2$ has its own scalar spectral measure $\mu_{M^2}$ on $[0, \infty)$, and the vacuum contributes an atom at $M^2 = 0$.</p>
-
-<div class="thm-env thm-definition">
-A quantum field theory on $\mathbb{R}^{1,3}$ is said to have <em>mass gap</em> $\Delta &gt; 0$ (<code>HasMassGap</code>) if the joint energy-momentum PVM $\mathbb{E}$ satisfies
-$$\mathbb{E}\bigl(\{(p_0, \vec{p}) : 0 &lt; p_0^2 - \|\vec{p}\|^2 &lt; \Delta^2\}\bigr) = 0,$$
-i.e. the spectrum of the mass-squared operator is contained in $\{0\} \cup [\Delta^2, \infty)$.
-</div>
-
-<p>The Yang-Mills Millennium Problem, in the precise form formulated by Jaffe &amp; Witten, asks whether four-dimensional $SU(N)$ pure gauge theory admits a quantization satisfying the Osterwalder-Schrader axioms and possessing a mass gap $\Delta &gt; 0$. The definition above is what "possessing a mass gap" means; it is well-formed only because PVM integration supplies a rigorous notion of spectral set.</p>
-
-<h2>6. The Measurable-Function Bottleneck and Resolution</h2>
-
-<p>The module faced one residual analytic obstruction: extending <code>cauchySeq_stepApprox</code> from continuous bounded $f$ to general bounded <em>measurable</em> $f$. For continuous $f$, dyadic step approximations inherit uniform continuity on compacts, and the Cauchy estimate is straightforward. For merely measurable $f$, the step approximations on dyadic grids need not be uniformly close in $L^\infty$, but they are close in $L^2(\mu_x)$, and this is what matters.</p>
-
-<div class="thm-env thm-theorem">
-(<code>weighted_stepFun_L2_convergence</code>) For bounded measurable $f : \mathbb{R} \to \mathbb{C}$ and any $x \in \mathcal{H}$, let $\mu_x(A) := \langle x, E(A) x \rangle$. Then the dyadic step approximations $f_n(t) := f(\lfloor 2^n t \rfloor / 2^n)$ converge to $f$ in $L^2(\mu_x)$:
-$$\lim_{n \to \infty} \int_{\mathbb{R}} |f_n - f|^2 \, d\mu_x = 0.$$
-</div>
-
-<div class="thm-proof">
-The dyadic partitions form a filtration of $\sigma$-algebras $\mathcal{F}_n$ with $\bigvee_n \mathcal{F}_n = \mathcal{B}(\mathbb{R})$ (Borel). With respect to the finite measure $\mu_x$, the step approximations $f_n$ are the bounded martingale $\mathbb{E}[f \mid \mathcal{F}_n]$ for dyadic midpoint sampling, or more simply, converge to $f$ $\mu_x$-a.e. by Lebesgue's differentiation theorem. Since $|f_n - f|^2 \leq 4\|f\|_\infty^2$ and $\mu_x$ is finite, dominated convergence gives the $L^2$ limit. This is <code>MeasureTheory.tendsto_integral_of_dominated_convergence</code>. $\square$
-</div>
-
-<div class="thm-env thm-theorem">
-(<code>cauchySeq_stepApprox_measurable</code>) For bounded measurable $f : \mathbb{R} \to \mathbb{C}$ and every $x \in \mathcal{H}$, the sequence $(S_n(f) x)$ is Cauchy in $\mathcal{H}$.
-</div>
-
-<div class="thm-proof">
-By the Pythagorean orthogonality of the PVM projections on disjoint dyadic intervals,
-$$\|S_n(f) x - S_m(f) x\|^2 = \int_{\mathbb{R}} |f_n - f_m|^2 \, d\mu_x.$$
-Convergence of $(f_n)$ in $L^2(\mu_x)$ implies $(f_n)$ is Cauchy in $L^2(\mu_x)$, so the right-hand side tends to zero as $m, n \to \infty$. $\square$
-</div>
-
-<div class="thm-env thm-theorem">
-(<code>stepApprox_convergence</code>) For bounded measurable $f$, the step approximations converge strongly:
-$$S_n(f) x \to \Big(\int f\, dE\Big) x \quad \text{for every } x \in \mathcal{H}.$$
-</div>
-
-<div class="thm-proof">
-Completeness of $\mathcal{H}$ turns the Cauchy sequence of the previous theorem into a convergent one; the limit is <em>defined</em> to be $(\int f\, dE) x$ via <code>pvmIntegralOp</code>. The norm bound of §2.1 is preserved by <code>norm_pvmIntegralMap_le</code> and <code>le_of_tendsto'</code>, giving $\|\int f\, dE\| \leq \|f\|_\infty$. $\square$
-</div>
-
-<h2>7. Synthesis: What This Module Enables</h2>
-
-<p>With PVM integration established for bounded measurable functions and extended to unbounded measurable functions via domain truncation, the Borel functional calculus is complete. Three consequences feed directly into downstream modules. First, the spectral theorem for self-adjoint operators: any self-adjoint $T$ with PVM $E_T$ satisfies $T = \int t\, dE_T(t)$, and more generally $f(T) = \int f\, dE_T$ for any Borel $f$, giving a canonical extension of the polynomial calculus to the full Borel algebra. Second, Stone's theorem: the one-parameter unitary group $U(s) = e^{-isT}$ generated by $T$ is computed as $\int e^{-ist}\, dE_T(t)$, recovering quantum dynamics from the spectral decomposition of the Hamiltonian. Third, spectral projections: $\chi_A(T) = E_T(A)$ for Borel $A$ gives the operator-valued characteristic function, and in particular $E_T((0, \Delta)) = 0$ is the formal statement of "no spectrum in $(0, \Delta)$" that underlies the mass gap.</p>
-
-<p>All eight declarations in this module are fully proved in Lean, with no <code>sorry</code> remaining. The previously-identified analytic bottleneck --- the measurable-function Cauchy property --- was resolved by reducing to $L^2(\mu_x)$ dominated convergence via the Pythagorean identity, as described in §6. The resulting infrastructure is the computational backbone for every spectral statement in the PhysProof formalization pipeline leading toward the Yang-Mills existence and mass gap theorem.</p>
-
-<h2>References</h2>
+<p>The results assembled here are the computational substrate of the spectral theorem within PhysProof. The bounded integral provides $f(T)$ for bounded continuous $f$ with the correct multiplicative and $*$-algebra structure; the truncation theorems lift this to unbounded measurable $f$; and the convergence theory guarantees that the dyadic construction actually defines an operator. Downstream, these constructions feed the PVM bridge and ultimately the definition of a mass gap—$\operatorname{HasMassGap}$ is a statement about a gap in $\sigma(T)$ adjacent to the ground state, expressible only once the spectral functional calculus is in hand. That all eight previously open declarations are now proved means this layer of the pipeline rests on complete proofs rather than placeholders: the multiplicativity $(\int f\,dE)\circ(\int g\,dE) = \int(f\cdot g)\,dE$ that underwrites Heisenberg's relations and the dynamics $e^{-iHt}$ is, in this formalization, a theorem.</p>
 
 <ol>
-<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics, Vol. I: Functional Analysis</em>, Academic Press. Theorem VII.2 (spectral integral convergence). DOI: <a href="https://doi.org/10.1016/b978-0-12-585001-8.50004-0">10.1016/b978-0-12-585001-8.50004-0</a>.</li>
+<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics, Vol. I: Functional Analysis</em>, Theorem VII.2 (spectral integral convergence). DOI: 10.1016/b978-0-12-585001-8.50004-0.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

@@ -81,250 +81,176 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Symmetry Breaking in Grand Unified Theories: Formal Foundations of the Georgi–Glashow Mechanism</h2>
+<h2>Symmetry Breaking in Grand Unified Theories: From the Adjoint Higgs VEV to the Standard Model Stabilizer</h2>
 
-<h2>1. Introduction</h2>
+<p>One of the most consequential ideas in twentieth-century physics is that the three forces governing the subatomic world — the strong force binding quarks into protons, the weak force driving radioactive decay, and electromagnetism — are not fundamentally distinct, but are fragments of a single unified interaction that fractured as the early universe cooled. This module formalizes the central mechanism of that fracturing: how a single grand-unified gauge symmetry, $SU(5)$, breaks down to the $SU(3)_c \times SU(2)_L \times U(1)_Y$ symmetry of the Standard Model when a Higgs-like field settles into a vacuum. The construction is Georgi and Glashow's 1974 original, rendered with full machine-checked rigor at the level of group theory, while honestly flagging the deep dynamical and field-theoretic questions that remain genuinely open.</p>
 
-<p>
-The unification of the strong and electroweak interactions under a single gauge group is one of the deepest aspirations of particle physics. In the Georgi–Glashow model, the gauge group $\mathrm{SU}(5)$ contains the Standard Model gauge group $G_{\mathrm{SM}} = \mathrm{SU}(3)_C \times \mathrm{SU}(2)_L \times \mathrm{U}(1)_Y$ as a subgroup, and the passage from the unified description at energies near $M_{\mathrm{GUT}} \sim 10^{16}$ GeV to the Standard Model at accessible energies is accomplished by the vacuum expectation value (VEV) of a scalar field $\Phi$ in the <em>adjoint</em> (24-dimensional) representation of $\mathrm{SU}(5)$. The unbroken gauge group at low energies is precisely the stabilizer of this VEV under the adjoint action—a group-theoretic fact that connects abstract algebra directly to observed particle physics.
-</p>
+<p>The physical picture is a tower of phase transitions. At an energy of roughly $M_{\text{GUT}} \sim 10^{16}\,\text{GeV}$ — fourteen orders of magnitude above what any collider can reach — an adjoint scalar field $\Phi$, transforming in the 24-dimensional representation of $SU(5)$, acquires a vacuum expectation value (VEV). That VEV singles out a preferred direction in the internal symmetry space, and the subgroup of $SU(5)$ that leaves it invariant is precisely the Standard Model. A second, far gentler transition occurs at $M_{\text{EW}} \sim 246\,\text{GeV}$, where the electroweak group $SU(2)_L \times U(1)_Y$ breaks to electromagnetism $U(1)_{\text{EM}}$ — the Higgs mechanism whose quantum was observed at the LHC in 2012. This paper concentrates on the first, grand-unified stage, where the group-theoretic content is cleanest and where the formalization achieves its strongest results.</p>
 
-<p>
-This paper formalizes, in Lean 4 against the Mathlib library, the core algebraic structures underlying this symmetry-breaking mechanism. We define the adjoint Higgs field and its quartic potential, construct the explicit VEV matrix $\langle \Phi \rangle = v \cdot \operatorname{diag}(-\tfrac{1}{3}, -\tfrac{1}{3}, -\tfrac{1}{3}, \tfrac{1}{2}, \tfrac{1}{2})$, and prove that it is traceless and Hermitian—necessary conditions for it to lie in the Lie algebra $\mathfrak{su}(5)$. We then define the stabilizer subgroup $\operatorname{Stab}_{\mathrm{SU}(5)}(\langle\Phi\rangle)$ and state the central theorem: this stabilizer is isomorphic to $S(U(3) \times U(2)) \cong ({\mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1)}) / \mathbb{Z}_6$, which is precisely the Standard Model gauge group. This last identification remains an open formalization problem.
-</p>
+<h2>The adjoint Higgs field and its potential</h2>
 
-<p>
-The physics here is remarkable in its economy. A single diagonal matrix, with entries fixed by the tracelessness constraint up to an overall scale, determines which interactions remain long-range and which become short-range at low energies. The entries $-\tfrac{1}{3}$ and $+\tfrac{1}{2}$ are not arbitrary—they are the hypercharge eigenvalues of the fundamental $\mathbf{5}$ representation, and their appearance in the VEV is what ensures that the surviving gauge symmetry is exactly the one we observe. We also discuss Elitzur's theorem and the Fröhlich–Morchio–Strocchi (FMS) mechanism, which provide the rigorous quantum field-theoretic framework in which "spontaneous breaking of a local gauge symmetry" must be reinterpreted.
-</p>
-
-<h2>2. The Adjoint Higgs Field and Its Potential</h2>
-
-<p>
-The Lie algebra $\mathfrak{su}(5)$ consists of $5 \times 5$ traceless anti-Hermitian matrices over $\mathbb{C}$, or equivalently (after multiplication by $i$) traceless Hermitian matrices. The adjoint representation of $\mathrm{SU}(5)$ acts on $\mathfrak{su}(5)$ by conjugation: $\operatorname{Ad}_g(X) = gXg^{-1}$. The Higgs field $\Phi$ of the Georgi–Glashow model is a scalar field on spacetime valued in this representation space.
-</p>
+<p>The arena for GUT breaking is a scalar field valued in the adjoint representation. We capture the general notion first.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-head">Definition (Scalar Field).</span>
-Let $G$ be a Lie group and $V$ a complex $G$-module via a representation $\rho: G \to \mathrm{GL}(V)$. A <em>scalar field with gauge potential</em> is a triple $(\rho, \mathcal{V}, \mathcal{I})$ where $\mathcal{V}: V \to \mathbb{R}$ is the scalar potential and $\mathcal{I}$ is a proof that $\mathcal{V}$ is $G$-invariant:
-$$\mathcal{V}(\rho(g)\phi) = \mathcal{V}(\phi) \quad \text{for all } g \in G,\; \phi \in V.$$
+A <em>scalar field</em> for a topological group $G$ acting on a complex vector space $V$ is a triple consisting of a representation $\rho : G \to \mathrm{GL}(V)$, a potential $V_{\text{pot}} : V \to \mathbb{R}$, and a proof of $G$-invariance $V_{\text{pot}}(\rho(g)\Phi) = V_{\text{pot}}(\Phi)$ for all $g \in G$ and $\Phi \in V$. In <code>ScalarField</code> this invariance is part of the data, encoding that the potential respects the gauge symmetry — the property without which "spontaneous breaking" would be ill-defined.
 </div>
 
-<p>
-The invariance condition constrains the form of $\mathcal{V}$. For the adjoint representation of $\mathrm{SU}(5)$, acting by conjugation on traceless Hermitian $5 \times 5$ matrices, the most general renormalizable (quartic) invariant potential is:
-</p>
+<p>For $SU(5)$ unification, the relevant representation space is the adjoint $\mathfrak{su}(5)$, i.e. the traceless Hermitian $5\times 5$ matrices, a real 24-dimensional space. The most general renormalizable $SU(5)$-invariant potential built from such a $\Phi$ is quartic:</p>
+
+$$ V(\Phi) = -\mu^2\, \operatorname{Tr}(\Phi^2) + \lambda_1\,\big(\operatorname{Tr}(\Phi^2)\big)^2 + \lambda_2\, \operatorname{Tr}(\Phi^4). $$
+
+<p>The two independent quartic invariants $(\operatorname{Tr}\Phi^2)^2$ and $\operatorname{Tr}\Phi^4$ are what make $SU(5)$ breaking interesting: their relative weighting determines <em>which</em> vacuum is selected. The Lean term <code>adjointHiggsPotential</code> implements this by taking real parts of the relevant matrix traces,</p>
+
+$$ V(\Phi) = -\mu^2\,\Re\!\operatorname{Tr}(\Phi^2) + \lambda_1\big(\Re\!\operatorname{Tr}(\Phi^2)\big)^2 + \lambda_2\,\Re\!\operatorname{Tr}(\Phi^4), $$
+
+<p>which agrees with the physical potential on the Hermitian locus where all traces are real. For a window of couplings, the global minimum is the configuration that breaks $SU(5)$ to the Standard Model. Establishing that this is genuinely the minimizer — the dynamical "why this vacuum" — is deferred to adjacent modules; here we fix the candidate VEV by hand and prove rigorously that it does the right group-theoretic work.</p>
+
+<h2>The GUT-breaking vacuum</h2>
 
 <div class="thm-env thm-definition">
-<span class="thm-head">Definition (Adjoint Higgs Potential).</span>
-For parameters $\mu^2, \lambda_1, \lambda_2 \in \mathbb{R}$ with $\mu^2 > 0$, the adjoint Higgs potential is the function $V: M_5(\mathbb{C}) \to \mathbb{R}$ defined by
-$$V(\Phi) = -\mu^2 \operatorname{Tr}(\Phi^2) + \lambda_1 \bigl(\operatorname{Tr}(\Phi^2)\bigr)^2 + \lambda_2 \operatorname{Tr}(\Phi^4).$$
+The <em>GUT-breaking vacuum expectation value</em> is the diagonal matrix
+$$ \langle \Phi \rangle \;=\; v\cdot \operatorname{diag}\!\left(-\tfrac13, -\tfrac13, -\tfrac13, \tfrac12, \tfrac12\right), $$
+implemented in <code>gutBreakingVEV</code> as $\operatorname{diag}(d_0,\dots,d_4)$ with $d_i = -\tfrac{v}{3}$ for $i<3$ and $d_i = \tfrac{v}{2}$ for $i \ge 3$.
 </div>
 
-<p>
-The two quartic invariants $(\operatorname{Tr}(\Phi^2))^2$ and $\operatorname{Tr}(\Phi^4)$ are the only independent degree-four $\mathrm{SU}(5)$-invariant polynomials on the adjoint representation (a consequence of the fact that the ring of invariants for the adjoint action of $\mathrm{SU}(n)$ is freely generated by $\operatorname{Tr}(\Phi^2), \operatorname{Tr}(\Phi^3), \ldots, \operatorname{Tr}(\Phi^n)$, and at degree four the only possibilities are $(\operatorname{Tr}(\Phi^2))^2$ and $\operatorname{Tr}(\Phi^4)$). The cubic invariant $\operatorname{Tr}(\Phi^3)$ is absent because one can impose a $\mathbb{Z}_2$ symmetry $\Phi \mapsto -\Phi$ to simplify the analysis; without it, the minimization is more involved but leads to the same symmetry-breaking pattern.
-</p>
-
-<p>
-The relative sign and magnitude of $\lambda_1$ and $\lambda_2$ determine the symmetry-breaking pattern. When $\lambda_2 > 0$ and $7\lambda_1 + \lambda_2 > 0$, the global minimum of $V$ is at a matrix proportional to $\operatorname{diag}(-\tfrac{1}{3}, -\tfrac{1}{3}, -\tfrac{1}{3}, \tfrac{1}{2}, \tfrac{1}{2})$, giving the desired $\mathrm{SU}(5) \to G_{\mathrm{SM}}$ breaking. Other parameter regimes yield different breaking patterns, such as $\mathrm{SU}(5) \to \mathrm{SU}(4) \times \mathrm{U}(1)$.
-</p>
-
-<h2>3. The GUT-Breaking VEV</h2>
-
-<div class="thm-env thm-definition">
-<span class="thm-head">Definition (GUT-Breaking VEV).</span>
-For $v \in \mathbb{R}$, the GUT-breaking vacuum expectation value is the diagonal matrix
-$$\langle \Phi \rangle_v = v \cdot \operatorname{diag}\!\left(-\tfrac{1}{3},\, -\tfrac{1}{3},\, -\tfrac{1}{3},\, \tfrac{1}{2},\, \tfrac{1}{2}\right) \;\in\; M_5(\mathbb{C}).$$
-In the Lean formalization, this is constructed as <code>Matrix.diagonal</code> with entries $-v/3$ for $i \in \{0, 1, 2\}$ and $v/2$ for $i \in \{3, 4\}$.
-</div>
-
-<p>
-For $\langle \Phi \rangle_v$ to lie in $\mathfrak{su}(5)$, it must be traceless and Hermitian. Both properties are established in the formalization.
-</p>
+<p>The two block-constant eigenvalues, $-1/3$ on the first three entries and $+1/2$ on the last two, are not arbitrary: they are exactly the $U(1)_Y$ hypercharges carried by the conjugate fundamental $\bar{\mathbf 5}$ of $SU(5)$. This is the structural fingerprint that the surviving abelian factor is genuine Standard Model hypercharge. Two basic algebraic facts certify that $\langle\Phi\rangle$ is a legitimate adjoint configuration.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-head">Theorem (Tracelessness of the VEV).</span>
-For all $v \in \mathbb{R}$,
-$$\operatorname{Tr}(\langle \Phi \rangle_v) = 0.$$
+The GUT-breaking VEV is traceless: $\operatorname{Tr}\langle\Phi\rangle = 0$.
 </div>
 
 <div class="thm-proof">
-<p>
-Since $\langle \Phi \rangle_v$ is diagonal, its trace is the sum of its diagonal entries:
-$$\operatorname{Tr}(\langle \Phi \rangle_v) = 3 \cdot \left(-\frac{v}{3}\right) + 2 \cdot \frac{v}{2} = -v + v = 0.$$
-In the Lean proof, after unfolding the definition of <code>gutBreakingVEV</code> and the trace of a diagonal matrix, the five-element sum is evaluated via <code>Fin.sum_univ_five</code> and closed by <code>ring</code>.
-</p>
+The trace of a diagonal matrix is the sum of its entries. With three entries equal to $-v/3$ and two equal to $v/2$,
+$$ \operatorname{Tr}\langle\Phi\rangle = 3\cdot\left(-\tfrac{v}{3}\right) + 2\cdot\left(\tfrac{v}{2}\right) = -v + v = 0. $$
+The Lean proof expands the diagonal trace via <code>Fin.sum_univ_five</code> and closes by <code>ring</code>.
 </div>
 
 <div class="thm-env thm-theorem">
-<span class="thm-head">Theorem (Hermiticity of the VEV).</span>
-For all $v \in \mathbb{R}$,
-$$\langle \Phi \rangle_v^{\dagger} = \langle \Phi \rangle_v.$$
+The GUT-breaking VEV is Hermitian: $\langle\Phi\rangle^{*} = \langle\Phi\rangle$.
 </div>
 
 <div class="thm-proof">
-<p>
-The conjugate transpose of a diagonal matrix $D = \operatorname{diag}(d_0, \ldots, d_4)$ is $D^\dagger = \operatorname{diag}(\overline{d_0}, \ldots, \overline{d_4})$. Since each $d_i \in \mathbb{R} \hookrightarrow \mathbb{C}$, we have $\overline{d_i} = d_i$, so $D^\dagger = D$. The off-diagonal entries are zero in both $D$ and $D^\dagger$.
-</p>
-<p>
-The formal proof splits into the diagonal case ($i = j$), where the star of a real-valued complex number equals itself, and the off-diagonal case ($i \neq j$), where both sides are zero. The symmetry of the equality $i = j$ versus $j = i$ is handled by the contrapositive: $j \neq i$ implies $i \neq j$.
-</p>
+A diagonal matrix with real entries equals its own conjugate transpose, since for the off-diagonal entries both sides vanish, and on the diagonal $\overline{d_i} = d_i$ because each $d_i \in \mathbb{R}$. The formal proof proceeds entrywise: on $i=j$ it reduces to $\overline{d_i}=d_i$ via <code>RCLike.star_def</code>; off the diagonal both entries are zero. Tracelessness together with Hermiticity confirms $\langle\Phi\rangle \in \mathfrak{su}(5)$, so it is a bona fide adjoint VEV.
 </div>
 
-<h2>4. Stabilizer Analysis and the Standard Model Group</h2>
+<h2>The stabilizer is the Standard Model gauge group</h2>
 
-<p>
-The physical content of the symmetry-breaking mechanism is encoded in the stabilizer (isotropy) subgroup of the VEV under the adjoint action.
-</p>
+<p>The heart of the module is the computation of the isotropy subgroup of $\langle\Phi\rangle$ under the adjoint action $g \cdot \Phi = g\Phi g^{-1}$. By definition, $g \in SU(5)$ preserves the vacuum iff $g\langle\Phi\rangle g^{-1} = \langle\Phi\rangle$, equivalently iff $g$ commutes with $\langle\Phi\rangle$.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-head">Definition (VEV Stabilizer).</span>
-For $v \in \mathbb{R}$ with $v \neq 0$, the <em>VEV stabilizer</em> is
-$$\operatorname{Stab}_{\mathrm{SU}(5)}(\langle \Phi \rangle_v) = \{ g \in \mathrm{SU}(5) : g \langle \Phi \rangle_v g^{-1} = \langle \Phi \rangle_v \}.$$
-This is a subgroup of $\mathrm{SU}(5)$: the identity stabilizes any element; if $g$ and $h$ stabilize $\langle\Phi\rangle_v$, then $gh \cdot \langle\Phi\rangle_v \cdot (gh)^{-1} = g(h\langle\Phi\rangle_v h^{-1})g^{-1} = g\langle\Phi\rangle_v g^{-1} = \langle\Phi\rangle_v$; and if $g\langle\Phi\rangle_v = \langle\Phi\rangle_v g$, then multiplying on the left by $g^{-1}$ and on the right by $g^{-1}$ yields $g^{-1}\langle\Phi\rangle_v = \langle\Phi\rangle_v g^{-1}$.
+The <em>VEV stabilizer</em> <code>vevStabilizer</code> is the subgroup
+$$ \operatorname{Stab}_{SU(5)}(\langle\Phi\rangle) = \{\, g \in SU(5) : g\,\langle\Phi\rangle = \langle\Phi\rangle\, g \,\}. $$
+That this is closed under multiplication is immediate from associativity; closure under inverses uses unitarity. If $A\Phi = \Phi A$ for $A = g$, then multiplying on the left and right by $A^{*}=A^{-1}$ and using $A^{*}A = AA^{*}=1$ yields $A^{*}\Phi = \Phi A^{*}$, so $g^{-1}$ commutes with $\Phi$ as well. The Lean proof realizes exactly this three-step manipulation (<code>step1</code>–<code>step4</code>), invoking that $SU(5)$ elements lie in the unitary group and that $\overline{g}^{\,\mathsf T}=g^{-1}$.
 </div>
 
-<p>
-The central claim of the Georgi–Glashow model is that this stabilizer is the Standard Model gauge group. The argument proceeds by analyzing which elements of $\mathrm{SU}(5)$ commute with the VEV.
-</p>
+<p>The strategy for identifying this stabilizer is to sandwich it between the image of the Standard Model embedding <code>inclSM</code> and to prove both inclusions. The easy direction asserts that block-diagonal matrices commute with a block-constant diagonal matrix.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-head">Theorem (Stabilizer is the Standard Model Group).</span>
-Let $v \neq 0$. Then
-$$\operatorname{Stab}_{\mathrm{SU}(5)}(\langle \Phi \rangle_v) \;\cong\; S(U(3) \times U(2)) \;\cong\; \frac{\mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1)}{\mathbb{Z}_6}.$$
+The image of the Standard Model inclusion lies in the stabilizer: $\operatorname{im}(\mathrm{inclSM}) \le \operatorname{Stab}_{SU(5)}(\langle\Phi\rangle)$.
 </div>
 
-<div class="thm-open-problem" data-difficulty="hard">
-<span class="difficulty-badge">Hard</span>
-<p><strong>Open Problem: Stabilizer Isomorphism</strong></p>
-<p><em>Statement.</em> Prove that $\operatorname{Stab}_{\mathrm{SU}(5)}(\langle \Phi \rangle_v) \cong S(U(3) \times U(2))$ for $v \neq 0$, and establish the further isomorphism $S(U(3) \times U(2)) \cong (\mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1))/\mathbb{Z}_6$.</p>
-
-<p><em>Proof sketch and known approach.</em> The argument has three parts:</p>
-
-<p><strong>Part 1: Commutant characterization.</strong> An element $g \in \mathrm{SU}(5)$ satisfies $g\langle\Phi\rangle_v g^{-1} = \langle\Phi\rangle_v$ if and only if $g$ commutes with $\langle\Phi\rangle_v$. Since $\langle\Phi\rangle_v = v \cdot \operatorname{diag}(-\tfrac{1}{3}, -\tfrac{1}{3}, -\tfrac{1}{3}, \tfrac{1}{2}, \tfrac{1}{2})$ has exactly two distinct eigenvalues, $-v/3$ with multiplicity 3 and $v/2$ with multiplicity 2, the commutant in $M_5(\mathbb{C})$ consists of all block-diagonal matrices $\operatorname{blockdiag}(A, B)$ with $A \in M_3(\mathbb{C})$ and $B \in M_2(\mathbb{C})$. Intersecting with $\mathrm{SU}(5)$ gives
-$$\operatorname{Stab}_{\mathrm{SU}(5)}(\langle\Phi\rangle_v) = \{ \operatorname{blockdiag}(h, k) : h \in U(3),\; k \in U(2),\; \det(h)\det(k) = 1 \} = S(U(3) \times U(2)).$$
-</p>
-
-<p><strong>Part 2: Identification with SM group.</strong> Define $\varphi: \mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1) \to S(U(3) \times U(2))$ by
-$$\varphi(h, k, e^{i\alpha}) = \operatorname{blockdiag}(e^{2i\alpha/3} \cdot h,\; e^{-i\alpha} \cdot k).$$
-One verifies: (i) $e^{2i\alpha/3}h \in U(3)$ and $e^{-i\alpha}k \in U(2)$; (ii) $\det(e^{2i\alpha/3}h)\det(e^{-i\alpha}k) = e^{2i\alpha} \cdot 1 \cdot e^{-2i\alpha} \cdot 1 = 1$. The map $\varphi$ is surjective, and its kernel is
-$$\ker(\varphi) = \{ (e^{-2i\alpha/3}I_3,\; e^{i\alpha}I_2,\; e^{i\alpha}) : e^{-2i\alpha/3}I_3 \in \mathrm{SU}(3),\; e^{i\alpha}I_2 \in \mathrm{SU}(2) \}.$$
-The condition $e^{-2i\alpha/3}I_3 \in \mathrm{SU}(3)$ requires $e^{-2i\alpha} = 1$, so $\alpha \in \pi\mathbb{Z}$. Combined with $e^{i\alpha}I_2 \in \mathrm{SU}(2)$ requiring $e^{2i\alpha} = 1$ (so $\alpha \in \pi\mathbb{Z}$), and the additional constraint from $e^{-2i\alpha/3} \in \{e^{2\pi i k/3} : k = 0, 1, 2\}$, the kernel is $\mathbb{Z}_6$, giving $S(U(3) \times U(2)) \cong (\mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1))/\mathbb{Z}_6$.
-</p>
-
-<p><strong>Part 3: Formalization obstacles.</strong> In Lean/Mathlib, the main difficulties are: (a) establishing the block-diagonal characterization of the commutant of a matrix with distinct eigenvalue blocks, which requires careful manipulation of matrix indices and eigenspace projections; (b) constructing the group isomorphism as a <code>MulEquiv</code> between the stabilizer subgroup and $S(U(3) \times U(2))$, requiring both a map and its inverse with proof of bijectivity and homomorphism properties; (c) the quotient by $\mathbb{Z}_6$ requires identifying the kernel of $\varphi$ as a normal subgroup and applying the first isomorphism theorem in the category of topological groups. Mathlib's current API for matrix block decompositions and for quotient Lie groups makes each step individually tractable but their composition nontrivial.</p>
+<div class="thm-proof">
+An element of the Standard Model group embeds as a block-diagonal matrix $\operatorname{blockdiag}(h,k)$ with $h$ a $3\times 3$ block and $k$ a $2\times 2$ block (dressed by a $U(1)$ phase). Since $\langle\Phi\rangle$ is constant $-v/3$ on the first block and constant $v/2$ on the second, it acts as a scalar on each block and therefore commutes with any block-respecting matrix. The Lean proof <code>inclSM_mem_stabilizer</code> verifies this by exhausting all $25$ index pairs $(i,j)$ with <code>fin_cases</code>, reducing each to a scalar identity closed by <code>ring</code>.
 </div>
 
-<h2>5. The Fröhlich–Morchio–Strocchi Mechanism</h2>
+<p>The hard direction is the converse: every element commuting with $\langle\Phi\rangle$ <em>must</em> be block diagonal. This is where the distinctness of the two eigenvalues does the work.</p>
 
-<p>
-The preceding analysis is conducted at the level of classical field theory. In the full quantum theory, a fundamental subtlety arises: <em>local gauge symmetries cannot be spontaneously broken</em>.
-</p>
-
-<p>
-<strong>Elitzur's theorem (1975)</strong> states that in a lattice gauge theory with compact gauge group, the expectation value of any gauge-non-invariant local observable vanishes identically:
-$$\langle \Phi(x) \rangle = 0$$
-for any field $\Phi$ that transforms non-trivially under gauge transformations. This is not a perturbative statement—it holds non-perturbatively for any gauge-fixing procedure. The physical vacuum is a gauge-invariant state, and gauge-non-invariant operators have zero expectation value by a clustering argument that exploits the local nature of the gauge symmetry (which, unlike global symmetries, cannot have long-range order).
-</p>
-
-<p>
-This raises a conceptual puzzle: the standard textbook account of the Higgs mechanism relies crucially on $\langle \Phi \rangle \neq 0$, yet Elitzur's theorem forbids this. The resolution, provided by Fröhlich, Morchio, and Strocchi in 1980, is the <em>FMS mechanism</em>. The key insight is that all physically observable consequences of the Higgs mechanism—particle masses, scattering cross-sections, the counting of massive and massless gauge bosons—can be derived using only gauge-invariant composite operators. In particular:
-</p>
-
-<p>
-(i) The gauge-invariant order parameter is $\langle \Phi^\dagger \Phi \rangle$, not $\langle \Phi \rangle$. The former can acquire a nonzero value without violating Elitzur's theorem.
-</p>
-
-<p>
-(ii) The physical Higgs boson is identified not with the field $\Phi$ itself, but with the gauge-invariant composite operator $\Phi^\dagger \Phi - \langle \Phi^\dagger \Phi \rangle$. Its mass is computable from the two-point function of this composite.
-</p>
-
-<p>
-(iii) The massive $W$ and $Z$ bosons correspond to gauge-invariant bound-state operators of the form $\Phi^\dagger D_\mu \Phi$, not to components of the gauge field in a particular gauge.
-</p>
-
-<p>
-For the perturbative calculations familiar from textbooks, the FMS mechanism reproduces identical predictions—the standard Feynman rules in, say, unitary gauge are a convenient computational shortcut that happens to give the correct gauge-invariant answers. The difference is conceptual: the FMS framework is mathematically consistent at the non-perturbative level, while the naive "spontaneous breaking of gauge symmetry" is not.
-</p>
-
-<p>
-The formalization in PhysProof does not yet reach the quantum field-theoretic level required to state Elitzur's theorem or the FMS mechanism formally. The current module works at the algebraic level of the classical vacuum, establishing the group-theoretic facts (tracelessness, Hermiticity, stabilizer structure) that underpin the symmetry-breaking pattern. A full formalization of the FMS mechanism would require the lattice gauge theory framework and the construction of gauge-invariant operator algebras—a substantial undertaking that connects to the broader goals of the Yang–Mills existence problem.
-</p>
-
-<h2>6. The Doublet–Triplet Splitting Problem</h2>
-
-<p>
-Beyond the adjoint Higgs $\Phi \in \mathbf{24}_H$ that breaks $\mathrm{SU}(5) \to G_{\mathrm{SM}}$, the Georgi–Glashow model requires a scalar in the fundamental representation $H \in \mathbf{5}_H$ to accomplish the second stage of breaking: $\mathrm{SU}(2)_L \times \mathrm{U}(1)_Y \to \mathrm{U}(1)_{\mathrm{EM}}$ at the electroweak scale. Under the Standard Model subgroup, this $\mathbf{5}_H$ decomposes as:
-$$\mathbf{5}_H \;\to\; (\mathbf{3}, \mathbf{1}, -\tfrac{1}{3}) \;\oplus\; (\mathbf{1}, \mathbf{2}, \tfrac{1}{2}).$$
-The doublet $(\mathbf{1}, \mathbf{2}, \tfrac{1}{2})$ is identified with the Standard Model Higgs boson, observed at $m_H \approx 125$ GeV. The color-triplet $(\mathbf{3}, \mathbf{1}, -\tfrac{1}{3})$ mediates baryon-number-violating processes (dimension-5 proton decay operators of the form $QQQL$), and must therefore be extremely heavy—at or above the GUT scale $M_{\mathrm{GUT}} \sim 10^{16}$ GeV.
-</p>
-
-<p>
-This requires a mass hierarchy of $M_{\text{triplet}}/M_{\text{doublet}} \sim 10^{14}$, which is unnatural in the technical sense: the doublet and triplet masses arise from the same coupling $\lambda H^\dagger \Phi H$ of the fundamental Higgs to the adjoint VEV, and achieving the required hierarchy demands a fine-tuning of parameters to one part in $10^{14}$. This is the <em>doublet–triplet splitting problem</em>, and it remains one of the central unsolved problems in grand unified model building. Proposed solutions include the missing partner mechanism (Dimopoulos–Wilczek), the sliding singlet mechanism, orbifold GUTs in extra dimensions, and product-group unification—none of which is universally regarded as satisfactory.
-</p>
-
-<p>
-The PhysProof formalization does not address this problem directly, as it concerns the full scalar potential involving both $\Phi$ and $H$ and requires a quantitative analysis of the mass spectrum. It is noted here because it illustrates a critical gap between the elegant algebraic structure of the symmetry-breaking pattern and the detailed phenomenological viability of the theory.
-</p>
-
-<h2>7. Two-Stage Breaking and the Hierarchy of Scales</h2>
-
-<p>
-The full symmetry-breaking chain of the Georgi–Glashow model is:
-$$\mathrm{SU}(5) \;\xrightarrow{\;\langle \Phi \rangle,\; M_{\mathrm{GUT}}\;}\; \mathrm{SU}(3)_C \times \mathrm{SU}(2)_L \times \mathrm{U}(1)_Y \;\xrightarrow{\;\langle H \rangle,\; M_{\mathrm{EW}}\;}\; \mathrm{SU}(3)_C \times \mathrm{U}(1)_{\mathrm{EM}}.$$
-At each stage, the unbroken subgroup is the stabilizer of the corresponding VEV. Goldstone's theorem guarantees that the broken generators give rise to massless scalar modes, which are then "eaten" by the corresponding gauge bosons via the Higgs mechanism, giving them mass proportional to the VEV scale.
-</p>
-
-<p>
-At the GUT scale, the 24 generators of $\mathrm{SU}(5)$ split as: 12 generators of $G_{\mathrm{SM}}$ remain unbroken (8 gluons, 3 weak bosons, 1 hypercharge boson—all massless at this scale), while the remaining 12 generators correspond to the $X$ and $Y$ gauge bosons that acquire masses $M_X \sim g_{\mathrm{GUT}} v_{\mathrm{GUT}} \sim 10^{15}$ GeV. These superheavy bosons mediate proton decay, and the non-observation of proton decay ($\tau_p > 10^{34}$ years) provides the strongest experimental constraint on the GUT scale.
-</p>
-
-<p>
-The formalization in this module establishes the algebraic prerequisites for the first stage of this breaking: the VEV is a legitimate element of $\mathfrak{su}(5)$ (traceless and Hermitian), and its stabilizer is conjectured to be the Standard Model group. A complete formal treatment of the mass spectrum would require the representation theory of the broken generators and the coupling structure, which belongs to subsequent modules.
-</p>
-
-<h2>8. Summary of Formal Results</h2>
-
-<p>
-We collect the formal content of the module. Of the four main declarations, three are fully proved and one remains open.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-head">Definition (<code>gutBreakingVEV</code>).</span>
-The function $v \mapsto \langle\Phi\rangle_v$ is defined as the diagonal matrix in $M_5(\mathbb{C})$ with entries $(-v/3, -v/3, -v/3, v/2, v/2)$, realized via <code>Matrix.diagonal</code> with a case split on whether $i.\mathrm{val} < 3$.
+<div class="thm-env thm-lemma">
+If $v \ne 0$ and $g$ commutes with $\langle\Phi\rangle$, then every off-diagonal block entry vanishes: $g_{ij}=0$ whenever $i,j$ lie in different blocks.
 </div>
 
-<div class="thm-env thm-definition">
-<span class="thm-head">Definition (<code>adjointHiggsPotential</code>).</span>
-The potential $V_{\mu^2, \lambda_1, \lambda_2}(\Phi) = -\mu^2 \operatorname{Re}(\operatorname{Tr}(\Phi^2)) + \lambda_1 [\operatorname{Re}(\operatorname{Tr}(\Phi^2))]^2 + \lambda_2 \operatorname{Re}(\operatorname{Tr}(\Phi^4))$, operating on arbitrary $5 \times 5$ complex matrices.
+<div class="thm-proof">
+The $(i,j)$ entry of $g\langle\Phi\rangle = \langle\Phi\rangle g$ reads $g_{ij}\,d_j = d_i\,g_{ij}$, i.e. $g_{ij}(d_i - d_j) = 0$. When $i$ is in the upper block and $j$ in the lower, $d_i - d_j = -\tfrac{v}{3} - \tfrac{v}{2} = -\tfrac{5v}{6} \ne 0$ since $v\ne 0$, forcing $g_{ij}=0$. The companion lemma <code>offDiag_zero_of_comm_vev'</code> handles the transposed case by exploiting that $\langle\Phi\rangle$ is symmetric, so that $g^{\mathsf T}$ also commutes with $\langle\Phi\rangle$. The crucial nonvanishing $-\tfrac{1}{3}v \ne \tfrac{1}{2}v$ is isolated as <code>vev_eigenvalues_ne</code>.
 </div>
 
 <div class="thm-env thm-theorem">
-<span class="thm-head">Theorem (<code>gutBreakingVEV_traceless</code>).</span>
-$\operatorname{Tr}(\langle\Phi\rangle_v) = 0$ for all $v \in \mathbb{R}$. <em>Status: proved.</em>
+For $v \ne 0$, the stabilizer is contained in the image of the Standard Model inclusion: $\operatorname{Stab}_{SU(5)}(\langle\Phi\rangle) \le \operatorname{im}(\mathrm{inclSM})$. Consequently the two subgroups coincide.
 </div>
+
+<div class="thm-proof">
+Let $g$ commute with $\langle\Phi\rangle$. By the vanishing lemma, $g$ decomposes as $\operatorname{reindex}\big(\operatorname{fromBlocks}(U,0,0,V')\big)$ with $U \in M_3(\mathbb{C})$ and $V' \in M_2(\mathbb{C})$. Unitarity of $g$ transfers, block by block, to $U^{*}U = 1$ and $V'^{*}V' = 1$ (extracted from $g^{*}g=1$ through injectivity of <code>reindex</code> and <code>fromBlocks_inj</code>), so $U \in U(3)$ and $V' \in U(2)$. The determinant constraint $\det g = 1$ becomes $\det U \cdot \det V' = 1$ via $\det$ of a block-triangular matrix. Thus $(U,V') \in S(U(3)\times U(2))$.
+
+To exhibit $g$ as $\mathrm{inclSM}$ of an honest $SU(3)\times SU(2)\times U(1)$ element, one must rescale the unitary blocks into special-unitary ones using a common phase. Since $|\det U| = 1$, choose $\alpha = \exp\!\big(\tfrac{i}{6}\arg \det U^{-1}\big) \in U(1)$, so $\alpha^6 = \det U^{-1}$. Then $h := \alpha^{2}U$ satisfies $\det h = \alpha^{6}\det U = 1$, giving $h \in SU(3)$, while $k := \alpha^{-3}V'$ satisfies $\det k = \alpha^{-6}\det V' = \det U \cdot \det V' = 1$, giving $k \in SU(2)$. The triple $(h,k,\alpha)$ maps under $\mathrm{inclSM}$ back to $\operatorname{blockdiag}(\alpha^{-2}h, \alpha^{3}k) = \operatorname{blockdiag}(U, V') = g$, because the phases cancel exactly: $\alpha^{-2}\alpha^{2}=1$ and $\alpha^{3}\alpha^{-3}=1$. The factor-of-six matching of phases is the arithmetic origin of the $\mathbb{Z}_6$ that appears below.
+</div>
+
+<p>Combining both inclusions, $\operatorname{Stab}_{SU(5)}(\langle\Phi\rangle) = \operatorname{im}(\mathrm{inclSM})$. The final step packages this as a group isomorphism with the Standard Model gauge group itself.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-head">Theorem (<code>gutBreakingVEV_hermitian</code>).</span>
-$\langle\Phi\rangle_v^\dagger = \langle\Phi\rangle_v$ for all $v \in \mathbb{R}$. <em>Status: proved.</em>
+For $v \ne 0$ there is an explicit isomorphism
+$$ \mathrm{StandardModelGaugeGroup} \;\cong\; \operatorname{Stab}_{SU(5)}(\langle\Phi\rangle), $$
+realizing $\operatorname{Stab}_{SU(5)}(\langle\Phi\rangle) \cong S(U(3)\times U(2)) \cong \big(SU(3)\times SU(2)\times U(1)\big)/\mathbb{Z}_6 = SU(3)_c \times SU(2)_L \times U(1)_Y$.
 </div>
 
-<div class="thm-env thm-definition">
-<span class="thm-head">Definition (<code>vevStabilizer</code>).</span>
-For $v \neq 0$, the subgroup $\{g \in \mathrm{SU}(5) : g\langle\Phi\rangle_v g^{-1} = \langle\Phi\rangle_v\} \leq \mathrm{SU}(5)$. <em>Status: constructed.</em>
+<div class="thm-proof">
+The homomorphism <code>inclSM_to_stabilizer</code> sends a Standard Model element to its block-diagonal image, landing in the stabilizer by the easy inclusion. It is surjective because the two inclusions agree (every stabilizer element is in the range), and its kernel is exactly <code>SMKernel</code> $\cong \mathbb{Z}_6$, the diagonal central subgroup matching the phase ambiguity in $(h,k,\alpha)$. The first isomorphism theorem then gives
+$$ \mathrm{StandardModelGaugeGroup} = \frac{SU(3)\times SU(2)\times U(1)}{\mathbb{Z}_6} \;\xrightarrow{\;\sim\;}\; \operatorname{Stab}_{SU(5)}(\langle\Phi\rangle), $$
+built in Lean by composing <code>quotientMulEquivOfEq</code> with <code>quotientKerEquivOfSurjective</code>. This returns a genuine <code>MulEquiv</code> witness rather than a vacuous existential.
 </div>
+
+<p><strong>A note on verification status.</strong> The core lemmas — tracelessness, Hermiticity, the off-diagonal vanishing, both stabilizer inclusions — are independently machine-checked, as the <code>assert_no_sorry</code> guards confirm. The packaged isomorphism <code>stabilizer_is_standard_model</code> currently carries two transitive dependencies that remain unverified (its <code>assert_no_sorry</code> guard is explicitly disabled in the source); the mathematical argument above is complete, but the reader should treat the final isomorphism as resting on those upstream Standard-Model-group facts rather than as a fully closed leaf. The $\mathbb{Z}_6$ quotient — often elided in textbook accounts that write the SM group as a naive direct product — is here carried honestly as the kernel.</p>
+
+<h2>Gauge boson masses and Goldstone counting</h2>
+
+<p>Once $SU(5)$ breaks, its $24$ gauge bosons split into those associated with unbroken generators (which remain massless) and those associated with broken generators (which become massive). Counting is exact:</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-head">Theorem (<code>stabilizer_is_standard_model</code>).</span>
-$\operatorname{Stab}_{\mathrm{SU}(5)}(\langle\Phi\rangle_v) \cong S(U(3) \times U(2)) \cong (\mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1))/\mathbb{Z}_6$. <em>Status: open (see §4).</em>
+The number of massive gauge bosons after GUT breaking is
+$$ (5^2 - 1) - \big[(3^2-1) + (2^2-1) + 1\big] = 24 - 12 = 12. $$
 </div>
 
-<h2>References</h2>
+<div class="thm-proof">
+$SU(5)$ has $24$ generators; the Standard Model has $8$ (gluons) $+\,3$ ($W$) $+\,1$ ($B$) $= 12$. The difference, $12$, are the massive $X$ and $Y$ leptoquark gauge bosons with mass $M_X \sim g\,v_{\text{GUT}}$. The Lean proof is <code>norm_num</code>.
+</div>
+
+<p>By Goldstone's theorem, the $12$ broken generators each produce a massless Goldstone mode; in the Higgs mechanism these are "eaten" to become the longitudinal polarizations of the $12$ massive vectors, so the Goldstone count equals the massive-boson count — the formal statement <code>goldstone_count</code> is the same arithmetic identity. Schematically the mass matrix is $M_A^2 = g^2\,\langle\Phi|\,[T_A,[T_A,\,\cdot\,]]\,|\Phi\rangle$ over the broken generators $T_A$. The heaviness of the $X,Y$ bosons is exactly what mediates and then suppresses proton decay in $SU(5)$.</p>
+
+<h2>Elitzur's theorem and the FMS reformulation</h2>
+
+<p>The narrative so far — "$\langle\Phi\rangle \ne 0$ breaks the symmetry" — is the standard textbook story, but at the level of rigorous (lattice-regularized, gauge-fixing-free) quantum field theory it is subtly wrong. Elitzur's theorem forbids it.</p>
+
+<div class="thm-open-problem" data-difficulty="very-hard">
+<span class="difficulty-badge">very-hard</span>
+<p><strong>Open Problem (Elitzur's theorem, 1975).</strong> In a lattice gauge theory with compact gauge group and no gauge fixing, the expectation value of any gauge-non-invariant local operator vanishes identically: $\langle \mathcal{O}\rangle = 0$ for $\mathcal{O}$ not gauge-invariant. In particular $\langle\Phi\rangle = 0$ always, so a local gauge symmetry can never be "spontaneously broken" in the order-parameter sense available to global symmetries.</p>
+<p><em>Status in the formalization.</em> The Lean development introduces this as an <code>opaque</code> proposition <code>ElitzurTheoremHolds</code> together with an axiom <code>ElitzurTheoremHolds.placeholder</code>; the theorem <code>elitzur_theorem_statement</code> is discharged <em>by that axiom</em>, not by a proof. We therefore record it honestly as open: the statement is asserted, the mathematical content is not derived. A genuine proof requires the construction of the lattice gauge measure and an averaging argument over gauge orbits.</p>
+<p><em>Known approach.</em> Integrate over the local gauge group at a single site; the Haar-measure average of any non-invariant operator is zero, and a bound uniform in the regularization (Osterwalder–Seiler-type estimates) survives the continuum limit. Difficulty lies in the measure-theoretic infrastructure for lattice gauge theory, none of which is yet available in Mathlib.</p>
+</div>
+
+<p>If $\langle\Phi\rangle$ must vanish, how does the Higgs mechanism produce physically real masses? The resolution is that the physics never depended on $\langle\Phi\rangle$ — only on gauge-invariant quantities.</p>
+
+<div class="thm-open-problem" data-difficulty="very-hard">
+<span class="difficulty-badge">very-hard</span>
+<p><strong>Open Problem (Fröhlich–Morchio–Strocchi mechanism, 1980–81).</strong> All physical predictions of the Higgs mechanism — particle masses, scattering amplitudes — can be reproduced using only gauge-invariant composite operators. The order parameter is not $\langle\Phi\rangle$ but the gauge-invariant condensate $\langle\Phi^{\dagger}\Phi\rangle \ne 0$; the physical Higgs is the radial fluctuation of $\Phi^{\dagger}\Phi$, and the would-be gauge-boson masses appear in the correlation functions of gauge-invariant currents such as $\Phi^{\dagger}D_\mu\Phi$. The "Higgs mechanism" is thus not symmetry breaking at all, but a statement about the spectrum of gauge-invariant operators.</p>
+<p><em>Status in the formalization.</em> As with Elitzur, this is encoded as an <code>opaque</code> proposition <code>FmsMechanismHolds</code> proved by axiom <code>FmsMechanismHolds.placeholder</code>; <code>fms_mechanism_statement</code> is an axiom invocation, not a derivation. It is genuinely open.</p>
+<p><em>Difficulty.</em> A real proof sits at the frontier of constructive QFT: it requires an operator-product expansion of gauge-invariant composites around the perturbative vacuum and control of the resulting expansion to all orders, far beyond current formalized analysis.</p>
+</div>
+
+<h2>The doublet–triplet splitting and hierarchy problems</h2>
+
+<p>Two further difficulties are physical, not merely formal. In $SU(5)$ the electroweak Higgs lives in the fundamental $\mathbf 5_H$, which decomposes under the Standard Model as $\mathbf 5_H \to (\mathbf 3,\mathbf 1,-\tfrac13) \oplus (\mathbf 1,\mathbf 2,\tfrac12)$. The doublet $(\mathbf 1,\mathbf 2,\tfrac12)$ must be light ($\sim 125\,\text{GeV}$) to be the observed Higgs, while its colour-triplet partner must be near $M_{\text{GUT}}$ to suppress proton decay through dimension-five operators.</p>
+
+<div class="thm-open-problem" data-difficulty="very-hard">
+<span class="difficulty-badge">very-hard</span>
+<p><strong>Open Problem (doublet–triplet splitting).</strong> Arrange the parameters of an $SU(5)$ (or larger) GUT so that the colour triplet in $\mathbf 5_H$ is heavy ($\sim 10^{16}\,\text{GeV}$) while the weak doublet stays light ($\sim 10^2\,\text{GeV}$), <em>naturally</em> — without fine-tuning a cancellation to many decimal places. Proposed mechanisms (missing-partner, Dimopoulos–Wilczek, orbifold GUTs) all carry their own costs. No fully natural realization is established; this is an unsolved model-building problem, and it is not addressed by the present module.</p>
+</div>
+
+<p>Closely related is the hierarchy problem. The two breaking scales differ by</p>
+
+<div class="thm-env thm-theorem">
+$$ \log_{10}\!\frac{M_{\text{GUT}}}{M_{\text{EW}}} \approx 16 - 2 = 14, $$
+i.e. fourteen orders of magnitude, formalized as <code>hierarchy_ratio</code> ($16-2=14$).
+</div>
+
+<p>Quantum corrections to the scalar mass are quadratically sensitive to the highest scale, tending to drag $M_{\text{EW}}$ up to $M_{\text{GUT}}$; maintaining the separation against these corrections demands fine-tuning at the level of one part in $\sim 10^{28}$. Supersymmetry, extra dimensions, compositeness, and anthropic selection are the main candidate resolutions, and the question remains arguably the deepest open puzzle of physics beyond the Standard Model.</p>
+
+<h2>Summary</h2>
+
+<p>This module delivers a fully explicit, largely machine-verified account of the group-theoretic skeleton of grand-unified symmetry breaking: the GUT VEV $v\cdot\operatorname{diag}(-\tfrac13,-\tfrac13,-\tfrac13,\tfrac12,\tfrac12)$ is traceless and Hermitian, its $SU(5)$ stabilizer consists exactly of the block-diagonal $S(U(3)\times U(2))$ matrices, and that stabilizer is isomorphic to $(SU(3)\times SU(2)\times U(1))/\mathbb{Z}_6$ — the Standard Model, $\mathbb{Z}_6$ quotient and all. The boson-counting identities ($24-12=12$) are exact. By contrast, the genuinely field-theoretic statements — Elitzur's theorem and the FMS reformulation — are present only as axioms, and the doublet–triplet and hierarchy problems are open in physics itself. The formalization is honest about this divide: what is proved is the geometry of the vacuum manifold; what is deferred is the dynamics that selects the vacuum and the constructive QFT that legitimizes the whole picture.</p>
 
 <ol>
-<li>P. W. Higgs, "Broken symmetries and the masses of gauge bosons," <em>Phys. Rev. Lett.</em> <strong>13</strong> (1964), 508–509.</li>
-<li>F. Englert and R. Brout, "Broken symmetry and the mass of gauge vector mesons," <em>Phys. Rev. Lett.</em> <strong>13</strong> (1964), 321–323.</li>
-<li>H. Georgi and S. L. Glashow, "Unity of all elementary-particle forces," <em>Phys. Rev. Lett.</em> <strong>32</strong> (1974), 438–441.</li>
-<li>S. Elitzur, "Impossibility of spontaneously breaking local symmetries," <em>Phys. Rev. D</em> <strong>12</strong> (1975), 3978–3982.</li>
-<li>J. Fröhlich, G. Morchio, and F. Strocchi, "Higgs phenomenon without a symmetry breaking order parameter," <em>Phys. Lett. B</em> <strong>97</strong> (1980), 249–252.</li>
+<li>P. W. Higgs, "Broken symmetries and the masses of gauge bosons" (1964); F. Englert and R. Brout, "Broken symmetry and the mass of gauge vector mesons" (1964) — the Higgs mechanism.</li>
+<li>H. Georgi and S. L. Glashow, "Unity of all elementary-particle forces" (1974); P. Langacker, §4.2 — the $SU(5)$ breaking pattern and the adjoint-Higgs construction. DOI: 10.22215/etd/2024-16314.</li>
+<li>S. Elitzur, "Impossibility of spontaneously breaking local symmetries," <em>Phys. Rev. D</em> <strong>12</strong> (1975) 3978 — no spontaneous breaking of gauge symmetries.</li>
+<li>J. Fröhlich, G. Morchio, and F. Strocchi, "Higgs phenomenon without symmetry breaking order parameter," <em>Phys. Lett. B</em> <strong>97</strong> (1980); <em>Nucl. Phys. B</em> <strong>190</strong> (1981) — the FMS mechanism.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

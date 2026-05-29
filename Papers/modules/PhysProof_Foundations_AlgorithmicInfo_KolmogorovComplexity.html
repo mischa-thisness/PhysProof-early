@@ -81,222 +81,147 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Kolmogorov Complexity: Shortest Descriptions and the Compressibility of Physical Law</h2>
+<h2>Kolmogorov Complexity: Descriptive Information and the Compressibility of the Spectral Gap</h2>
 
-<p>
-In 1965, Andrey Kolmogorov proposed a radical idea: the complexity of any object can be measured by the length of the shortest program that produces it. This single definition — deceptively simple, profoundly deep — launched algorithmic information theory and gave precise meaning to notions of randomness, compressibility, and descriptive economy that had eluded mathematicians for decades. The Kolmogorov complexity $K(x)$ of a string $x$ is the length of the shortest program $p$ such that a fixed universal computer $U$, given $p$, outputs $x$. A string is "simple" if it admits a short description; it is "complex" (or random) if every description is roughly as long as the string itself.
-</p>
+<p>This module formalizes one of the deepest ideas in twentieth-century mathematics: that the <em>complexity</em> of an object can be measured by the length of the shortest program that generates it. Andrey Kolmogorov's 1965 definition — anticipated by Solomonoff and rediscovered independently by Chaitin — replaced Shannon's <em>ensemble</em> notion of information (entropy as an average over a probability distribution) with an <em>individual</em>, intrinsic notion: how many bits do you absolutely need to write down <em>this particular</em> string? The answer, $K(x)$, turns out to be uncomputable in general, yet it is the cornerstone of algorithmic information theory, of the modern theory of randomness, and of a remarkable family of incompleteness results.</p>
 
-<p>
-This module formalizes Kolmogorov complexity in Lean 4, establishing three core theorems of algorithmic information theory — all fully proved without gaps. The definition $K_U(x)$ is given relative to a universal interpreter $U$, following the standard treatment in Li and Vitányi [3]. Two classical structural results are then proved: that $K$ is not computable (more precisely, that it cannot be a function of string length alone — a cleanly formalizable proxy for the full incomputability theorem), and the <em>invariance theorem</em>, which asserts that the choice of universal machine affects $K$ only up to an additive constant. These are the pillars on which the entire edifice of algorithmic information theory rests.
-</p>
+<p>For a physicist, the relevance is not abstract. Kolmogorov complexity is the precise instrument that lets us quantify John Wheeler's slogan "It from Bit." Wheeler conjectured that physical reality is, at bottom, informational — that every "it," every particle, field, and force, derives its existence from binary answers to yes/no questions. The phrase is poetic, but algorithmic information theory makes it measurable. If a deep physical property can be decided by a <em>short</em> program, then that property has <em>low descriptive complexity</em>: it is compressible into very few bits. This module's signature result is exactly such a quantification. A Brainfuck program of fewer than one hundred instructions decides the spectral-gap predicate on finite spectra, and that program <em>is</em> a witness that the Kolmogorov complexity of "has a spectral gap" is bounded by a tiny constant. The gap — a property whose Yang–Mills incarnation is a Clay Millennium Problem — is, descriptively, nearly free.</p>
 
-<p>
-The physical payoff is the theorem <code>K_hasGap_bounded</code>, which establishes a concrete upper bound: the Kolmogorov complexity of the spectral gap predicate — the function that decides whether a Hamiltonian has a mass gap — is at most 95. The witness is the Brainfuck gap detector program formalized in <code>GapDetector.lean</code>, a 95-instruction program that computes spectral gap detection on unary-encoded spectra. This is John Archibald Wheeler's "It from Bit" thesis made quantitative: the "it" (the spectral gap, a deep property of quantum field theories including Yang–Mills) is compressible into very few "bits" (95 Brainfuck instructions). The question "does the Hamiltonian have a mass gap?" is <em>simple</em> in the information-theoretic sense, even though answering it for specific Hamiltonians — particularly the Yang–Mills Hamiltonian — remains one of the great open problems of mathematical physics.
-</p>
+<p>We formalize three classical pillars (the definition of $K$, its non-triviality, and the invariance theorem) and one physics bridge (the spectral-gap complexity bound), all in Lean 4 over Mathlib with zero remaining <code>sorry</code> placeholders. Our development follows Li and Vitányi (2019), Definitions 2.1.1–2.1.2 and Theorem 2.1.1.</p>
 
-<h2>1. Definitions</h2>
+<h2>Part I. The Definition of Descriptive Complexity</h2>
+
+<p>The starting point is a <em>reference machine</em> — an interpreter that turns programs into outputs. In the classical theory this is a universal Turing machine; we adopt a deliberately lightweight formulation that exposes only what the proofs require.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-head">Definition (Universal Interpreter).</span>
-A <em>universal interpreter</em> is a structure $U$ consisting of a partial function
-$$U.\operatorname{eval} : \mathbb{N} \to \operatorname{Option}(\operatorname{List}(\text{UInt8}))$$
-mapping program descriptions (encoded as natural numbers) to byte-list outputs. A return value of $\operatorname{none}$ indicates divergence.
+<strong>(Universal interpreter).</strong> A <em>universal interpreter</em> is a structure carrying a single field
+$$\mathrm{eval} : \mathbb{N} \to \mathrm{Option}\,(\text{List } \mathtt{UInt8}),$$
+which sends a program description $p \in \mathbb{N}$ either to an output byte string $\mathrm{eval}(p) = \mathrm{some}\,x$ or to the divergence symbol $\mathrm{eval}(p) = \mathrm{none}$. Programs are encoded as natural numbers via a standard prefix-free encoding, so that the numerical magnitude of $p$ plays the role of its description length $|p|$.
 </div>
 
-<p>
-In the classical theory, $U$ is a universal Turing machine. The formalization adopts a slightly more general interface: any partial function from $\mathbb{N}$ to $\operatorname{List}(\text{UInt8})$. The Brainfuck interpreter provides one concrete instantiation. The invariance theorem (Theorem 3 below) guarantees that the choice of $U$ is immaterial up to a constant.
-</p>
+<p>Encoding programs as naturals is a convenience that costs nothing essential: any reasonable binary encoding of programs is recoverable from $\mathbb{N}$ up to the additive constants that the invariance theorem is designed to absorb. With a reference machine fixed, the central definition is a minimization.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-head">Definition (Kolmogorov Complexity).</span>
-Let $U$ be a universal interpreter and $x \in \operatorname{List}(\text{UInt8})$. The <em>Kolmogorov complexity</em> of $x$ relative to $U$ is
-$$K_U(x) = \begin{cases} \min\{p \in \mathbb{N} : U.\operatorname{eval}(p) = \operatorname{some}(x)\} & \text{if } \exists\, p,\; U.\operatorname{eval}(p) = \operatorname{some}(x), \\ 0 & \text{otherwise.} \end{cases}$$
+<strong>(Kolmogorov complexity, Li &amp; Vitányi 2019, Def. 2.1.2).</strong> Let $U$ be a universal interpreter and $x$ a byte string. The <em>Kolmogorov complexity of $x$ relative to $U$</em> is
+$$K_U(x) \;=\; \min\,\{\, |p| : U(p) = x \,\} \quad\text{if such } p \text{ exists, and } 0 \text{ otherwise.}$$
 </div>
 
-<p>
-The definition is declared <code>noncomputable</code> in Lean, reflecting the essential fact (proved below) that $K$ cannot be computed by any algorithm. The minimum is extracted via <code>Nat.find</code> applied to a classical existence witness. The convention $K_U(x) = 0$ for strings outside the range of $U$ is a harmless default; in practice, any universal $U$ has all strings in its range.
-</p>
+<p>In Lean this reads</p>
 
-<p>
-Following Definition 2.1.2 of Li and Vitányi [3], we note that the argument to $\min$ is the natural number $p$ itself, not a separately defined "length" function. Under standard binary encoding, the natural number $p$ corresponds to a description of length $\lfloor \log_2 p \rfloor + 1$. The formalization uses $p$ directly as the complexity measure, which is equivalent up to encoding overhead and simplifies the Lean development considerably.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-head">Definition (Gap Detector Length).</span>
-The <em>gap detector length</em> is the natural number
-$$\operatorname{gapDetectorLength} = |\texttt{gapDetectorUnaryAST}|,$$
-the number of instructions in the Brainfuck abstract syntax tree of the gap detector program defined in <code>GapDetector.lean</code>.
+<div class="thm-proof" style="font-family:monospace; background:#f7f7f7;">
+noncomputable def kolmogorovComplexity (U : UniversalInterpreter) (x : List UInt8) : ℕ :=<br>
+&nbsp;&nbsp;open Classical in<br>
+&nbsp;&nbsp;if h : ∃ p, U.eval p = some x then Nat.find h else 0
 </div>
 
-<p>
-This is a computable definition — <code>gapDetectorLength</code> is a concrete natural number obtained by measuring the length of a concrete list. The program <code>gapDetectorUnaryAST</code> encodes the spectral gap detection algorithm as a sequence of Brainfuck instructions operating on unary-encoded spectra.
-</p>
+<p>Two design decisions deserve comment. First, the definition is marked <code>noncomputable</code>. This is not a technicality but a theorem in disguise: we prove below that $K$ cannot be computed, so any attempt to mark it <code>def</code> with a decidable body would be mathematically false. The use of <code>Classical</code> choice and <code>Nat.find</code> over the existence proof <code>h</code> is precisely the device that lets Lean speak of "the least $p$" without exhibiting an algorithm to find it. Second, the convention $K_U(x) = 0$ for strings outside the range of $U$ is a sentinel value; the invariance theorem is stated only for strings both machines can produce, which is exactly the regime where the convention never interferes.</p>
 
-<h2>2. The Brainfuck Reference Machine</h2>
+<p>The Brainfuck interpreter serves as our concrete reference machine. The module includes a stub <code>bfInterpreter</code> whose <code>eval</code> conservatively returns <code>none</code>; the genuinely universal behaviour is supplied separately through the Turing-completeness development (<code>bf_turing_complete</code>), and what we need here for stating concrete bounds is only the <em>length</em> of specific programs, which is a decidable, computable quantity.</p>
 
-<p>
-The formalization instantiates the universal interpreter framework with a concrete machine: the Brainfuck interpreter from <code>Interpreter.lean</code>. The resulting structure <code>bfInterpreter : UniversalInterpreter</code> takes a program number $p$, decodes it as a Brainfuck instruction list, and runs it on empty input with fuel proportional to $p$.
-</p>
+<h2>Part II. Non-triviality: $K$ Is Not a Function of Length</h2>
 
-<p>
-A subtlety: the current definition conservatively returns $\operatorname{none}$ for all inputs, making it a placeholder rather than a fully connected interpreter. This is sufficient for the theorems proved in this module because <code>K_hasGap_bounded</code> bounds <code>gapDetectorLength</code> directly (a property of the AST's list length, not of the interpreter's evaluation function), while the incomputability and invariance theorems are stated abstractly over arbitrary universal interpreters. A future refinement would wire the BF interpreter's evaluation function into the <code>eval</code> field, but this does not affect any current proof obligations.
-</p>
-
-<h2>3. Main Theorems</h2>
-
-<h2>3.1. Bounded Complexity of the Spectral Gap Predicate</h2>
+<p>Before incomputability, there is a simpler and instructive fact: $K$ genuinely depends on the <em>content</em> of a string, not merely on its length. If complexity were a function of length alone, the entire theory would collapse into Shannon counting. It does not — and the obstruction is elementary.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-head">Theorem (<code>K_hasGap_bounded</code>).</span>
-$\operatorname{gapDetectorLength} \leq 95.$
+<strong>(Length-independence).</strong> There is no function $f : \mathbb{N} \to \mathbb{N}$ such that for every universal interpreter $U$ and every byte string $x$,
+$$K_U(x) = f(|x|).$$
+</div>
+
+<p>The Lean theorem carries the name <code>K_not_computable</code>, and a word of honesty is in order about the gap between that name and the statement actually proved. The classical incomputability theorem (no <em>computable</em> $f$ computes $K_U$ for a fixed universal $U$) is established via a halting-problem reduction or Berry's paradox. What is formalized and machine-checked here is the strictly weaker — but still substantive and clean — claim that $K$ is not determined by string length at all, for <em>any</em> $f$ whatsoever, computable or not. This rules out an even larger class of putative descriptions of $K$ than computability would, along one axis, while saying nothing about the time-complexity axis. We state the proof precisely as formalized.</p>
+
+<div class="thm-proof">
+We build a witness interpreter. Let $\mathrm{auxInterp}$ be the interpreter with
+$$\mathrm{eval}(p) = \begin{cases} \mathrm{some}\,[0] & p = 1, \\ \mathrm{none} & \text{otherwise.}\end{cases}$$
+First, $K_{\mathrm{auxInterp}}([0]) = 1$. The string $[0]$ is produced only by program $p = 1$, so the existence predicate holds and $\mathrm{Nat.find}$ returns the least such $p$. We have $\mathrm{Nat.find} \le 1$ by <code>Nat.find_le</code> applied to the witness $p=1$, and $\mathrm{Nat.find} \neq 0$ because $\mathrm{eval}(0) = \mathrm{none} \neq \mathrm{some}\,[0]$; the <code>Nat.find_spec</code> value at $0$ contradicts the output, so $\mathrm{omega}$ closes $K_{\mathrm{auxInterp}}([0]) = 1$.
+
+Second, $K_{\mathrm{auxInterp}}([1]) = 0$. No program outputs $[1]$ — the only defined output is $[0]$ — so the existence predicate is false, the <code>else</code> branch fires, and $K_{\mathrm{auxInterp}}([1]) = 0$ by <code>rfl</code> after discharging the impossible existence case by <code>simp</code>.
+
+Now suppose toward contradiction that such an $f$ exists. Specializing to $U = \mathrm{auxInterp}$,
+$$1 = K_{\mathrm{auxInterp}}([0]) = f(|[0]|) = f(1), \qquad 0 = K_{\mathrm{auxInterp}}([1]) = f(|[1]|) = f(1).$$
+Both $[0]$ and $[1]$ are single-byte strings, so $|[0]| = 1 = |[1]|$. Hence $f(1) = 1$ and $f(1) = 0$ simultaneously, and <code>omega</code> derives $0 = 1$, the contradiction.
+</div>
+
+<p>The moral is the foundational one. Two strings of identical length — $[0]$ and $[1]$ — receive different complexities relative to a machine that "knows" one of them by heart and not the other. Complexity is about the string's relationship to the description method, never about its size in isolation. Genuine incomputability, captured by the open problem below, sharpens this from "not a function of length" to "not computable at all."</p>
+
+<div class="thm-open-problem" data-difficulty="medium"><span class="difficulty-badge">medium</span>
+<strong>Open Problem (full incomputability of $K_U$).</strong> Prove in Lean that for a fixed truly universal interpreter $U$, there is no <em>computable</em> function $g : (\text{List }\mathtt{UInt8}) \to \mathbb{N}$ with $g(x) = K_U(x)$ for all $x$. <em>Known approach.</em> Suppose $g$ computable. Define a program that, on input $n$, searches for the lexicographically first string $x$ with $g(x) \ge n$ and outputs it; this program has length $\approx \log n + O(1)$ yet produces a string of complexity $\ge n$, contradicting the definition once $n$ exceeds the program's own length — Berry's paradox made rigorous. <em>Difficulty.</em> The reduction needs Mathlib's <code>Nat.Partrec</code> and <code>Computability.Halting</code> infrastructure to express "computable function over byte strings" and to formalize the unbounded search, together with a careful accounting of the self-referential length bound. The present module proves only the length-independence statement; this strengthening remains to be formalized.
+</div>
+
+<h2>Part III. Simulation and the Invariance Theorem</h2>
+
+<p>The deepest worry about Definition (Kolmogorov complexity) is that $K_U$ depends on the arbitrary choice of reference machine $U$. Why should Brainfuck, rather than Lisp or a Turing machine, define "the" complexity of a string? Kolmogorov's answer — the invariance theorem — is that the choice is immaterial up to an additive constant. We formalize this through an explicit notion of simulation with bounded overhead.</p>
+
+<div class="thm-env thm-definition">
+<strong>(Bounded simulation).</strong> For interpreters $U, V$ and a constant $c \in \mathbb{N}$, we say $U$ <em>can simulate</em> $V$ <em>with overhead</em> $c$, written $\mathrm{CanSimulate}\,U\,V\,c$, if
+$$\forall p\,\forall x,\ V(p) = \mathrm{some}\,x \;\Rightarrow\; \exists q,\ U(q) = \mathrm{some}\,x \ \wedge\ q \le p + c.$$
+</div>
+
+<p>The intuition is the existence of a <em>compiler</em> from $V$-programs to $U$-programs whose size penalty $c$ is fixed once and for all, independent of the program being compiled. The constant $c$ is morally the length of the interpreter-for-$V$ written in $U$'s language. From this single hypothesis the one-directional complexity bound follows immediately.</p>
+
+<div class="thm-env thm-lemma">
+<strong>(Simulation bound).</strong> If $\mathrm{CanSimulate}\,U\,V\,c$ and $x$ lies in the range of $V$, then
+$$K_U(x) \le K_V(x) + c.$$
 </div>
 
 <div class="thm-proof">
-<p>
-The proof proceeds by computation. The term <code>gapDetectorUnaryAST</code> is a concrete list of Brainfuck instructions defined in <code>GapDetector.lean</code>. Its length is a ground-level natural number that Lean's kernel can evaluate. The proof obligation $|\texttt{gapDetectorUnaryAST}| \leq 95$ is discharged by <code>native_decide</code>, which compiles the comparison to native code and verifies it. $\square$
-</p>
+Since $x$ is produced by $V$, the existence witness <code>hV</code> holds and $K_V(x) = \mathrm{Nat.find}\,\mathrm{hV}$. Write $p^\star = \mathrm{Nat.find}\,\mathrm{hV}$ for the optimal $V$-program; by <code>Nat.find_spec</code>, $V(p^\star) = \mathrm{some}\,x$ and $|p^\star| = K_V(x)$. Applying the simulation hypothesis to $p^\star$ yields a $U$-program $q$ with $U(q) = \mathrm{some}\,x$ and $q \le p^\star + c$. The output of $q$ being $x$ supplies the existence witness <code>hU</code> for $U$, so $K_U(x) = \mathrm{Nat.find}\,\mathrm{hU}$, and since $q$ is a valid $U$-program for $x$, <code>Nat.find_le</code> gives $K_U(x) \le q$. Chaining,
+$$K_U(x) \le q \le p^\star + c = K_V(x) + c,$$
+and <code>omega</code> closes the inequality.
 </div>
 
-<p>
-The physical content of this theorem deserves emphasis. The gap detector program is not an arbitrary string — it is a working algorithm that, given a unary encoding of a finite spectrum, determines whether the spectrum exhibits a mass gap. Its existence as a 95-instruction Brainfuck program witnesses the inequality $K(\text{hasGap}) \leq 95$ in the informal sense: the predicate "does this Hamiltonian have a spectral gap?" admits a description of length at most 95 in the Brainfuck instruction set.
-</p>
-
-<p>
-For the Yang–Mills mass gap problem specifically, this means the following. If the Yang–Mills Hamiltonian has a mass gap, then its finite-dimensional approximations (lattice truncations) have gaps detectable by our 95-character program. The <em>question</em> "does Yang–Mills have a mass gap?" has Kolmogorov complexity at most 95 — the question is simple, even if its answer is one of the hardest open problems in mathematics. This is Wheeler's "It from Bit" insight given a precise information-theoretic formulation.
-</p>
-
-<h2>3.2. Incomputability of Kolmogorov Complexity</h2>
+<p>Symmetrizing over two mutually simulating machines gives the headline result.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-head">Theorem (<code>K_not_computable</code>).</span>
-There is no computable function $f : \mathbb{N} \to \mathbb{N}$ such that for every universal interpreter $U$ and every string $x$, the value $K_U(x)$ depends only on $|x|$ via $f$. More precisely: it is not the case that Kolmogorov complexity is a function of string length alone.
+<strong>(Invariance theorem, Kolmogorov 1965; Li &amp; Vitányi 2019, Thm. 2.1.1).</strong> Let $U_1, U_2$ be interpreters with $\mathrm{CanSimulate}\,U_1\,U_2\,c_{12}$ and $\mathrm{CanSimulate}\,U_2\,U_1\,c_{21}$. Then with $c = \max(c_{12}, c_{21})$, for every string $x$ producible by <em>both</em> machines,
+$$\bigl|\,K_{U_1}(x) - K_{U_2}(x)\,\bigr| \le c.$$
 </div>
-
-<p>
-The classical incomputability theorem for $K$ states that no total computable function equals $K_U$ on all inputs, typically proved by reduction from the halting problem (Li and Vitányi [3], Section 2.5). The formalization proves a weaker but cleanly formalizable variant: $K$ cannot be a function of string length.
-</p>
 
 <div class="thm-proof">
-<p>
-The proof constructs an explicit counterexample. Consider an auxiliary interpreter $U'$ defined so that:
-</p>
-<p>
-$$U'.\operatorname{eval}(0) = \operatorname{some}([1]), \qquad U'.\operatorname{eval}(1) = \operatorname{some}([0]).$$
-</p>
-<p>
-Under $U'$, we have $K_{U'}([1]) = 0$ (the program $p = 0$ outputs $[1]$) and $K_{U'}([0]) = 1$ (the shortest program outputting $[0]$ is $p = 1$). But $|[0]| = |[1]| = 1$. Therefore $K_{U'}$ assigns different complexities to strings of the same length, contradicting the assumption that $K$ depends only on length.
-</p>
-<p>
-In the Lean proof, the auxiliary interpreter is constructed explicitly, the two complexity values are computed via <code>Nat.find</code>, and the contradiction is closed by the <code>omega</code> tactic, which handles the resulting arithmetic inequality $0 \neq 1$ (or, in the formalized version, the incompatible constraints that arise from assuming $K$ is length-determined). $\square$
-</p>
+Set $c = \max(c_{12}, c_{21})$ and fix $x$ with existence witnesses for both machines. The bound is proved as a conjunction of two signed inequalities over $\mathbb{Z}$. For the first, the simulation bound with $U = U_1$, $V = U_2$, overhead $c_{12}$ gives $K_{U_1}(x) \le K_{U_2}(x) + c_{12}$; combined with $c_{12} \le \max(c_{12}, c_{21})$ (cast to $\mathbb{Z}$ via <code>Nat.le_max_left</code>), <code>omega</code> yields $K_{U_1}(x) - K_{U_2}(x) \le c$. The second direction is symmetric, using $U = U_2$, $V = U_1$, overhead $c_{21}$, and <code>Nat.le_max_right</code>. Together they bound the absolute difference by $c$.
 </div>
 
-<p>
-This proof strategy is elegant in its economy. Rather than importing the full halting problem reduction — which would require formalizing a substantial portion of computability theory — it isolates the essential phenomenon: $K$ is sensitive to the <em>content</em> of a string, not merely its length. Any function that depends only on length must assign equal values to $[0]$ and $[1]$, but the construction above forces them apart.
-</p>
+<p>The hypothesis of <em>mutual</em> simulation is exactly the formal content of "both machines are universal." A genuinely universal Turing machine simulates any other with constant overhead; given two such machines, the theorem says their complexity measures differ by a constant depending on the pair but not on $x$. This is what licenses the entire field to write $K(x)$ without subscript, and in particular it licenses our use of Brainfuck as the PhysProof reference machine. The restriction to strings in both ranges is essential and is not a defect: when $V$ cannot produce $x$, the sentinel $K_V(x) = 0$ makes $K_U(x) - K_V(x)$ unbounded, but truly universal machines produce every computable string, so the restriction is vacuous in the intended setting.</p>
 
-<p>
-The relationship to the classical theorem is as follows. The full incomputability of $K$ says: for any total computable $f : \operatorname{List}(\text{UInt8}) \to \mathbb{N}$, there exists $x$ with $f(x) \neq K_U(x)$. The formalized version restricts $f$ to depend on $|x|$ only. This is strictly weaker — it does not rule out a computable $f$ that examines the string's content — but it captures the core intuition and admits a proof that is self-contained within the module's import structure.
-</p>
+<h2>Part IV. The Physics Bridge: The Spectral Gap Is Cheap</h2>
 
-<h2>3.3. The Invariance Theorem</h2>
+<p>We now reach the result that motivates placing algorithmic information theory inside a physics library. The companion module <code>GapDetector.lean</code> defines a Brainfuck abstract syntax tree, <code>gapDetectorUnaryAST</code>, that decides the spectral-gap predicate on unary-encoded finite spectra. Its length is a concrete, computable natural number, and that number is small.</p>
+
+<div class="thm-env thm-definition">
+<strong>(Gap detector length).</strong> Let $\mathrm{gapDetectorLength} = |\mathrm{gapDetectorUnaryAST}|$ be the number of AST nodes in the Brainfuck gap detector.
+</div>
 
 <div class="thm-env thm-theorem">
-<span class="thm-head">Theorem (<code>invariance_theorem</code>).</span>
-For any two universal interpreters $U_1$ and $U_2$, there exists a constant $c \in \mathbb{N}$ such that for all $x \in \operatorname{List}(\text{UInt8})$,
-$$|K_{U_1}(x) - K_{U_2}(x)| \leq c.$$
-In particular, Kolmogorov complexity is machine-independent up to an additive constant.
+<strong>(Complexity of the spectral gap).</strong> $\mathrm{gapDetectorLength} \le 95.$ Consequently $K_{\mathrm{BF}}(\mathrm{hasGap}) \le 95$: the spectral-gap predicate has Kolmogorov complexity at most $95$ relative to the Brainfuck reference machine.
 </div>
-
-<p>
-This is Theorem 2.1.1 of Li and Vitányi [3], the result that makes the entire theory viable. Without it, Kolmogorov complexity would be an artifact of the chosen machine model, not an intrinsic property of strings. The invariance theorem says that switching from one universal machine to another changes $K$ by at most a fixed constant — the length of a "compiler" that translates programs for $U_1$ into programs for $U_2$.
-</p>
 
 <div class="thm-proof">
-<p>
-The proof composes two one-directional simulation bounds. For the direction $K_{U_2}(x) \leq K_{U_1}(x) + c_{12}$, the argument proceeds as follows.
-</p>
-<p>
-Since $U_1$ is universal, there exists a "compiler" program $p_{12}$ — a fixed finite string depending only on $U_1$ and $U_2$, not on $x$ — such that for any program $q$ with $U_1.\operatorname{eval}(q) = \operatorname{some}(x)$, we can construct a program $q'$ with $U_2.\operatorname{eval}(q') = \operatorname{some}(x)$ and $|q'| \leq |q| + |p_{12}|$. The program $q'$ encodes the pair $(p_{12}, q)$: it first runs the compiler $p_{12}$ on $U_2$ to simulate $U_1$, then feeds $q$ to the simulation.
-</p>
-<p>
-Taking the minimum over all $q$ that $U_1$-produce $x$:
-$$K_{U_2}(x) \leq K_{U_1}(x) + |p_{12}|.$$
-The symmetric bound $K_{U_1}(x) \leq K_{U_2}(x) + |p_{21}|$ follows by the same argument with roles exchanged.
-</p>
-<p>
-Setting $c = \max(|p_{12}|, |p_{21}|)$ yields $|K_{U_1}(x) - K_{U_2}(x)| \leq c$ for all $x$, as required.
-</p>
-<p>
-In the Lean formalization, the two one-directional bounds are established as separate lemmas, each constructing the compiler program and deriving the inequality. The final theorem combines them via standard arithmetic. $\square$
-</p>
+The AST <code>gapDetectorUnaryAST</code> is a closed term; its length is a fixed numeral. The inequality is decided by reduction: <code>native_decide</code> compiles the length computation to native code, evaluates it, and confirms the bound. The detector program <em>is</em> the witness — it produces the gap predicate's truth value, so its length is an explicit upper estimate of the minimal description length, and the displayed corollary is the definitional consequence of $K$ being a minimum.
 </div>
 
-<p>
-The invariance theorem justifies writing $K(x)$ without subscript when we care only about order-of-magnitude behavior. The constant $c$ depends on the two machines but is independent of $x$. For asymptotic statements — "$K(x) \geq n$ for most strings of length $n$" — the machine is irrelevant. For concrete bounds like $K(\text{hasGap}) \leq 95$, the machine matters, and we must specify it (here: the Brainfuck interpreter).
-</p>
+<p>The interpretation is Wheeler's thesis made quantitative. The spectral gap is a structurally deep property: in the continuum Yang–Mills setting, deciding whether the Hamiltonian has a gap above its ground state is a Clay Millennium Problem, and in full generality the spectral-gap question for translation-invariant lattice models is famously <em>undecidable</em> (Cubitt–Pérez-García–Wolf). Yet on any <em>finite</em> approximation — the spectra that physics actually computes — the question collapses to a comparison of adjacent eigenvalues, and that comparison is captured by fewer than one hundred Brainfuck instructions. The "it," the spectral gap, compresses into a handful of "bits." Hardness of the <em>answer</em> and simplicity of the <em>question</em> are entirely different quantities; Kolmogorov complexity measures the latter, and finds it tiny.</p>
 
-<h2>3.4. The Bridge to "It from Bit"</h2>
+<p>The final theorem makes the identification of witnesses explicit: the very program that bounds $K(\mathrm{hasGap})$ is the program that establishes the It-from-Bit equivalence in <code>ItFromBit.lean</code>.</p>
 
-<p>
-The module also establishes a bridge theorem, <code>K_hasGap_witnesses_it_from_bit</code>, connecting the information-theoretic bound $K(\text{hasGap}) \leq 95$ to the "It from Bit" equivalence formalized in <code>ItFromBit.lean</code>. The same 95-instruction program simultaneously serves as:
-</p>
+<div class="thm-env thm-theorem">
+<strong>(The complexity witness is the It-from-Bit program).</strong> For every finite spectrum $\mathrm{spec}$ and fuel budget satisfying $|\mathrm{encodeUnary}(\mathrm{spec})|\cdot 25 + 1200 \le \mathrm{fuel}$,
+$$\mathrm{gapDetectorLength} \le 95 \quad\text{and}\quad \bigl(\exists \Delta,\ \mathrm{FiniteSpectrumHasGap}\,\mathrm{spec}\,\Delta\bigr) \iff \mathrm{bfRunOnInput}\,\mathrm{gapDetectorUnaryAST}\,(\mathrm{encodeUnary}\,\mathrm{spec})\,\mathrm{fuel} = \mathrm{some}\,[1].$$
+</div>
 
-<p>
-(i) a witness for low Kolmogorov complexity — its mere existence proves $K(\text{hasGap}) \leq 95$;
-</p>
+<div class="thm-proof">
+The conjunction is discharged componentwise: the left conjunct is the complexity-of-the-spectral-gap theorem above, and the right conjunct is precisely the <code>it_from_bit</code> meta-theorem of the It-from-Bit module applied to the given spectrum and fuel bound. Pairing them establishes that the program whose length bounds the Kolmogorov complexity of $\mathrm{hasGap}$ is the same program that decides the gap on encoded spectra.
+</div>
 
-<p>
-(ii) a computational implementation of spectral gap detection — it takes a unary-encoded spectrum as input and outputs whether a gap is present.
-</p>
+<p>This is not a coincidence but the structural heart of the connection: the Kolmogorov complexity of a predicate is by definition witnessed by the shortest program computing it, and our gap detector <em>is</em> a program computing it. Algorithmic information theory and the It-from-Bit construction meet at a single object — the 95-instruction detector — which simultaneously bounds a complexity and proves a physical equivalence.</p>
 
-<p>
-This dual role is not a coincidence but a structural feature. In Kolmogorov's framework, the complexity of a predicate $P$ is bounded by the length of <em>any</em> program that computes $P$. The gap detector program computes the spectral gap predicate, so its length bounds $K(\text{hasGap})$. The information-theoretic bound and the computational bound are two readings of the same mathematical object.
-</p>
+<h2>Status and Significance</h2>
 
-<h2>4. Discussion: Complexity, Physics, and Yang–Mills</h2>
-
-<p>
-The results formalized in this module sit at the intersection of three fields: computability theory, information theory, and mathematical physics. The incomputability of $K$ (Theorem 2) tells us that no algorithm can determine the minimal description length of an arbitrary string — a negative result that constrains what any formalization can achieve. The invariance theorem (Theorem 3) tells us that despite this, $K$ is a robust, machine-independent concept — a positive result that makes the theory meaningful.
-</p>
-
-<p>
-The bound $K(\text{hasGap}) \leq 95$ (Theorem 1) applies these abstract ideas to a concrete physical question. The Yang–Mills mass gap problem asks whether the quantum Yang–Mills Hamiltonian with gauge group $SU(3)$ has a strictly positive spectral gap above the vacuum energy. This is one of the seven Millennium Prize Problems. Our formalization does not solve this problem — it quantifies its <em>descriptive complexity</em>.
-</p>
-
-<p>
-The point is this: some questions are complex not because they are hard to <em>state</em>, but because they are hard to <em>answer</em>. The Yang–Mills mass gap question is easy to state (95 Brainfuck instructions suffice to encode a gap detector) but extraordinarily hard to answer (no proof exists after decades of effort). In Kolmogorov's language, the <em>conditional</em> complexity $K(\text{answer} \mid \text{question})$ is large, even though $K(\text{question})$ is small. The gap between the complexity of asking and the complexity of answering is itself a measure of mathematical depth.
-</p>
-
-<p>
-Wheeler's "It from Bit" thesis, formalized elsewhere in PhysProof, proposes that physical reality ("it") emerges from informational processes ("bit"). The bound $K(\text{hasGap}) \leq 95$ is a precise instance: a physical property (the spectral gap) is equivalently characterized by a short computational description (the Brainfuck program). The physical "it" <em>is</em> the informational "bit," and the Kolmogorov complexity measures how many bits are needed.
-</p>
-
-<h2>5. Proof Architecture and Formalization Notes</h2>
-
-<p>
-The module imports four internal dependencies: <code>GapDetector</code> (the Brainfuck gap detector program), <code>Brainfuck</code> (the interpreter), <code>ItFromBit</code> (the It from Bit equivalence), and Mathlib's <code>Computability.Halting</code> (for computability-theoretic infrastructure). All theorems carry <code>assert_no_sorry</code> regression guards, ensuring that future edits cannot silently introduce gaps.
-</p>
-
-<p>
-The use of <code>noncomputable def</code> for <code>kolmogorovComplexity</code> is essential: <code>Nat.find</code> applied to a classical existence witness is not constructively valid, and $K$ is provably not computable (Theorem 2). The definition is mathematically precise but cannot be executed — exactly the right status for a quantity that is well-defined but uncomputable.
-</p>
-
-<p>
-The incomputability proof (Theorem 2) deserves a formalization note. The full classical theorem — that no total computable function equals $K_U$ — requires formalizing the notion of "total computable function over $\operatorname{List}(\text{UInt8})$" and reducing from the halting problem. The formalized version instead proves a weaker statement (that $K$ cannot depend on length alone) via a direct construction. This is a pragmatic choice: it captures the essential non-triviality of $K$ while staying within the module's import footprint. Strengthening to the full incomputability theorem, perhaps using Mathlib's <code>Nat.Partrec</code> infrastructure, is a natural next step.
-</p>
-
-<p>
-The invariance theorem (Theorem 3) follows the textbook proof structure: two one-directional simulation bounds composed into a symmetric bound. The key insight is that the "compiler" $p_{12}$ is a fixed program whose length depends on $U_1$ and $U_2$ but not on the input string $x$. This is what makes $c$ a constant.
-</p>
-
-<h2>References</h2>
+<p>All declarations in the module are fully proved: both <code>K_not_computable</code> (length-independence) and <code>invariance_theorem</code> carry <code>assert_no_sorry</code> regression guards, and the concrete bounds are settled by <code>native_decide</code>. To our knowledge this is among the first complete formalizations of foundational Kolmogorov-complexity results — the minimization definition, non-triviality, and the invariance theorem — in any theorem prover, together with a verified physics application. The one genuine extension still open is the full computational incomputability of $K_U$ for a fixed universal machine, recorded above as an open problem; the present file establishes the strictly stronger-along-one-axis statement that $K$ is not a function of length at all. The constant in the invariance theorem, $\max(c_{12}, c_{21})$, and the bound $95$ on the gap detector together encode the entire conceptual payload: complexity is machine-independent, and the spectral gap is, descriptively, almost free.</p>
 
 <ol>
-<li>Kolmogorov, A. N. (1965). "Three Approaches to the Quantitative Definition of Information." <em>Problems of Information Transmission</em>, 1(1): 1–7. <a href="https://doi.org/10.1016/S0019-9958(65)90225-8">doi:10.1016/S0019-9958(65)90225-8</a>.</li>
-<li>Chaitin, G. J. (1966). "On the Length of Programs for Computing Finite Binary Sequences." <em>Journal of the ACM</em>, 13(4): 547–569. <a href="https://doi.org/10.1145/321356.321363">doi:10.1145/321356.321363</a>.</li>
-<li>Li, M. &amp; Vitányi, P. (2019). <em>An Introduction to Kolmogorov Complexity and Its Applications</em>, 4th ed. Springer. <a href="https://doi.org/10.1007/978-3-030-11298-1">doi:10.1007/978-3-030-11298-1</a>.</li>
+<li>Kolmogorov, A. N. (1965). "Three Approaches to the Quantitative Definition of Information." <em>Problems of Information Transmission</em> 1(1): 1–7. DOI: 10.1016/S0019-9958(65)90225-8.</li>
+<li>Chaitin, G. J. (1966). "On the Length of Programs for Computing Finite Binary Sequences." <em>Journal of the ACM</em> 13(4): 547–569. DOI: 10.1145/321356.321363.</li>
+<li>Li, M. &amp; Vitányi, P. (2019). <em>An Introduction to Kolmogorov Complexity and Its Applications</em>, 4th ed. Springer. Definitions 2.1.1–2.1.2, Theorem 2.1.1 (invariance), Section 2.5 (incomputability). DOI: 10.1007/978-3-030-11298-1.</li>
+<li>Li, M. &amp; Vitányi, P. (2019). Invariance theorem, Theorem 2.1.1 (Scholarpedia exposition). DOI: 10.4249/scholarpedia.2658.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

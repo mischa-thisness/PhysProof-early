@@ -81,286 +81,167 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Hilbert Space Quantum Mechanics</h2>
+<h2>Hilbert Space Quantum Mechanics: States, Observables, and the Born Rule</h2>
 
-<p>
-Quantum mechanics rests on a single architectural choice: the state of a physical system is a unit vector in a complex Hilbert space $\mathcal{H}$, and every observable quantity corresponds to a self-adjoint operator on that space. This file formalizes that choice in Lean 4, building the full measurement framework—states, observables, expectation values, the Born rule, and the uncertainty principle—from Mathlib's inner product space infrastructure. The result is a verified mathematical foundation upon which the entire quantum stack (Schrödinger equation, harmonic oscillator, quantum field theory) can be built with confidence.
-</p>
+<p>Quantum mechanics is, at its mathematical core, a statement about linear algebra in infinite dimensions. A century of experiment — from the discrete lines of the hydrogen spectrum, through the deflection of silver atoms in the Stern–Gerlach apparatus, to the part-per-billion fringe shifts measured in modern matter-wave interferometers — has confirmed that the state of a physical system is encoded not by a point in phase space but by a vector in a complex Hilbert space, that the measurable quantities of the theory are self-adjoint operators acting on that space, and that the numbers we predict are probabilities extracted from inner products. This module, <code>PhysProof/Physics/Quantum/HilbertSpaceQM.lean</code>, lays this foundation inside Lean 4 with full machine-checked rigor. It is the substrate on which every later quantum claim in PhysProof — the Schrödinger equation, the harmonic oscillator, and ultimately the Wightman framework for Yang–Mills — is constructed.</p>
 
-<p>
-The formulation originates with von Neumann's 1932 treatise [1], which recast the competing matrix mechanics of Heisenberg and wave mechanics of Schrödinger as two representations of a single abstract theory on Hilbert space. In this framework, a <em>pure state</em> is a unit vector $\psi \in \mathcal{H}$ with $\|\psi\| = 1$, an <em>observable</em> is a self-adjoint operator $A = A^*$, and the <em>expectation value</em> of $A$ in state $\psi$ is the inner product $\langle \psi, A\psi \rangle$. The Born rule assigns probabilities to measurement outcomes: the probability that a measurement of $A$ yields a value in a Borel set $\Omega \subseteq \mathbb{R}$ is $\|E(\Omega)\psi\|^2$, where $E(\cdot)$ is the projection-valued measure associated with $A$ by the spectral theorem. The uncertainty principle, connecting the standard deviations of two observables through their commutator, emerges as a consequence of the Cauchy–Schwarz inequality.
-</p>
-
-<p>
-This module is <strong>completely sorry-free</strong>. Every theorem stated here—the reality of expectation values, the reality of the spectrum, the generalized Heisenberg uncertainty principle, unitarity of time evolution, and Ehrenfest's theorem—is fully proved in Lean 4. The formalization uses Mathlib's <code>InnerProductSpace</code>, <code>CompleteSpace</code>, and <code>IsSelfAdjoint</code> infrastructure, verifying that physics conventions (inner product linear in the second argument) align correctly with Mathlib's definitions. The sorry-free status makes this file a trusted foundation: any theorem downstream that depends on these results inherits their certainty.
-</p>
+<p>The formalization deliberately follows the operator-theoretic tradition of von Neumann [1] and the functional-analytic rigor of Reed and Simon [3], rather than the heuristic bra-ket calculus of Sakurai [2] or Griffiths [4]. In that tradition, domain conditions, self-adjointness, and the location of the spectrum are first-class mathematical objects, not glossed-over conveniences. The present file works with <em>bounded</em> self-adjoint operators — a setting in which the spectral theorem and the operator exponential are available directly from Mathlib — and defers the genuinely unbounded Hamiltonians of physics (the kinetic operator, the Coulomb potential) to a companion module where Stone's theorem supplies the general construction. Within the bounded setting, however, the file is <strong>sorry-free</strong>: the uncertainty principle, the unitarity of time evolution, and Ehrenfest's theorem are all proved completely, so that downstream files inherit an axiomatically honest foundation with no hidden debt.</p>
 
 <h2>1. States and Observables</h2>
 
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Quantum State).</span>
-Let $\mathcal{H}$ be a complex Hilbert space (a complete inner product space over $\mathbb{C}$). A <em>quantum state</em> is a unit vector:
-$$\operatorname{QuantumState}(\mathcal{H}) \;=\; \{\, \psi \in \mathcal{H} \;\mid\; \|\psi\| = 1 \,\}.$$
-</div>
-
-<p>
-Physically, distinct states are <em>rays</em>—equivalence classes of unit vectors under the relation $\psi \sim e^{i\theta}\psi$—but for computational purposes the formalization works with representatives. The ray structure becomes essential when one studies projective Hilbert space and the theory of superselection rules, but at this foundational level the distinction is immaterial: all quantities we compute (expectation values, probabilities, commutators) are phase-invariant.
-</p>
+<p>The first commitment is the identification of physical states with unit vectors. Throughout, $H$ denotes a complex Hilbert space — in Lean, a type carrying <code>NormedAddCommGroup</code>, <code>InnerProductSpace ℂ</code>, and <code>CompleteSpace</code> instances. The inner product $\langle \phi, \psi \rangle$ is linear in its second argument, following the Mathlib convention.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Observable).</span>
-An <em>observable</em> on $\mathcal{H}$ is a bounded linear operator $A : \mathcal{H} \to \mathcal{H}$ that is self-adjoint:
-$$\langle Ax, y \rangle = \langle x, Ay \rangle \quad \text{for all } x, y \in \mathcal{H}.$$
-Equivalently, $A^* = A$ where $A^*$ denotes the Hilbert space adjoint.
+A <strong>quantum state</strong> on $H$ is a unit vector,
+$$ \text{QuantumState}(H) \;=\; \{\, \psi \in H \;:\; \|\psi\| = 1 \,\}. $$
+Physically distinct states are rays — unit vectors modulo a global phase $e^{i\theta}$ — but for computation one fixes a representative.
 </div>
 
-<p>
-The restriction to bounded operators is a deliberate simplification. Physically important Hamiltonians (e.g., the harmonic oscillator $H = -\frac{d^2}{dx^2} + x^2$ on $L^2(\mathbb{R})$) are unbounded and require the theory of densely-defined self-adjoint operators [3, 5]. The PhysProof library treats unbounded operators in a separate module; here, the bounded setting suffices to establish the algebraic structure of quantum mechanics and prove the core theorems cleanly.
-</p>
+<p>Observables are the quantities one can measure. Mathematically they are self-adjoint operators, and the file encodes this as a structure bundling a bounded linear map with a proof of its self-adjointness.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Vacuum State).</span>
-A vector $\Omega \in \mathcal{H}$ is a <em>vacuum state</em> for a Hamiltonian $H_{\mathrm{op}} : \mathcal{H} \to \mathcal{H}$ if
-$$\|\Omega\| = 1 \quad \text{and} \quad H_{\mathrm{op}}\,\Omega = 0.$$
+An <strong>observable</strong> on $H$ is a pair $A = (\text{op}, \text{isSelfAdj})$ where $\text{op} \colon H \to_{L[\mathbb{C}]} H$ is a bounded linear operator and $\text{isSelfAdj}$ is a proof that $\text{op}$ is self-adjoint, i.e. $\langle A x, y\rangle = \langle x, A y\rangle$ for all $x, y \in H$, equivalently $A^* = A$.
 </div>
 
-<p>
-The vacuum state, a ground state of eigenvalue zero, plays a distinguished role in quantum field theory, where the Wightman axioms require its existence and uniqueness. Its appearance already at this level signals the connection between non-relativistic quantum mechanics and the field-theoretic framework that PhysProof targets.
-</p>
-
-<h2>2. Spectrum of a Self-Adjoint Operator</h2>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Spectrum).</span>
-The <em>spectrum</em> of an observable $A$ is the set
-$$\sigma(A) \;=\; \{\, z \in \mathbb{C} \;\mid\; A - zI \text{ is not invertible} \,\}.$$
-</div>
-
-<p>
-The spectrum is the set of possible measurement outcomes. For a self-adjoint operator, one expects $\sigma(A) \subseteq \mathbb{R}$—observable quantities in physics are real numbers. The following theorem confirms this fundamental fact.
-</p>
+<p>The physical content of self-adjointness is that measurement outcomes are real numbers. This is made precise by the location of the spectrum $\sigma(A)$, which is the set of possible measurement results in the spectral postulate.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Reality of the Spectrum).</span>
-Let $A$ be an observable on $\mathcal{H}$. Then
-$$\sigma(A) \;\subseteq\; \{\, z \in \mathbb{C} \;\mid\; \operatorname{Im}(z) = 0 \,\}.$$
+For any observable $A$, the spectrum is real:
+$$ \sigma(A) \subseteq \{\, z \in \mathbb{C} : \operatorname{Im} z = 0 \,\}. $$
 </div>
 
 <div class="thm-proof">
-<em>Proof.</em>
-This follows directly from the general Mathlib result that the spectrum of a self-adjoint element in a $C^*$-algebra is real. In the Lean formalization, the proof invokes <code>IsSelfAdjoint.im_eq_zero_of_mem_spectrum</code>: given $z \in \sigma(A)$ and $A^* = A$, the imaginary part $\operatorname{Im}(z) = 0$.
-
-The underlying argument is classical. If $\operatorname{Im}(z) \neq 0$, write $z = \lambda + i\mu$ with $\mu \neq 0$. For any $x \in \mathcal{H}$,
-$$\|(A - zI)x\|^2 = \|(A - \lambda I)x\|^2 + \mu^2\|x\|^2 \;\geq\; \mu^2\|x\|^2,$$
-using self-adjointness to eliminate the cross terms. This gives $\|(A - zI)x\| \geq |\mu|\,\|x\|$, so $A - zI$ is bounded below and has closed range. Self-adjointness forces the range to be all of $\mathcal{H}$, so $A - zI$ is invertible, contradicting $z \in \sigma(A)$.
-<span class="qed">∎</span>
+This is the operator analogue of the elementary fact that the eigenvalues of a Hermitian matrix are real, and it holds verbatim for bounded self-adjoint operators. The Lean proof is a single appeal to Mathlib's <code>IsSelfAdjoint.im_eq_zero_of_mem_spectrum</code>: for each $z \in \sigma(A)$, self-adjointness forces $\operatorname{Im} z = 0$. The underlying argument is that if $\operatorname{Im} z \neq 0$, then $A - z$ is invertible by the standard estimate $\|(A-z)x\| \geq |\operatorname{Im} z|\,\|x\|$, so $z$ cannot lie in the spectrum. See Reed and Simon [3, Ch. VII].
 </div>
 
-<h2>3. Expectation Values and the Born Rule</h2>
+<h2>2. Expectation Values and the Born Rule</h2>
+
+<p>Given a state $\psi$ and an observable $A$, repeated measurement yields a distribution of outcomes whose mean is the expectation value. The file defines it as the real part of the natural inner product.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Expectation Value).</span>
-The <em>expectation value</em> of an observable $A$ in state $\psi$ is
-$$\langle A \rangle_\psi \;=\; \operatorname{Re}\!\big(\langle \psi, A\psi \rangle\big).$$
+The <strong>expectation value</strong> of $A$ in state $\psi$ is
+$$ \langle A \rangle_\psi \;=\; \operatorname{Re}\,\langle \psi, A\psi\rangle. $$
 </div>
 
-<p>
-The use of $\operatorname{Re}$ is formally necessary since Mathlib's inner product takes values in $\mathbb{C}$. However, for self-adjoint $A$, the inner product $\langle \psi, A\psi \rangle$ is already real, so the $\operatorname{Re}$ extraction loses nothing. This is the content of the next theorem.
-</p>
+<p>The real part is taken for type-correctness, but it discards nothing: because $A$ is self-adjoint, the inner product is already real.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Reality of Expectation Values).</span>
-Let $A$ be an observable and $\psi$ a quantum state. Then
-$$\operatorname{Im}\!\big(\langle \psi, A\psi \rangle\big) = 0.$$
+For any observable $A$ and state $\psi$, $\operatorname{Im}\,\langle \psi, A\psi\rangle = 0$, so $\langle \psi, A\psi\rangle = \langle A\rangle_\psi \in \mathbb{R}$.
 </div>
 
 <div class="thm-proof">
-<em>Proof.</em>
-We show $\overline{\langle \psi, A\psi \rangle} = \langle \psi, A\psi \rangle$, which forces the imaginary part to vanish. Using conjugate symmetry of the inner product and self-adjointness $A^* = A$:
-$$\overline{\langle \psi, A\psi \rangle} = \langle A\psi, \psi \rangle = \langle A^*\psi, \psi \rangle = \langle \psi, A\psi \rangle,$$
-where the last step uses $A^* = A$ and the identity $\langle A^*x, y\rangle = \langle x, Ay\rangle$ which, when applied with $x = y = \psi$, gives the adjoint inner product relation
-$$\langle A^*\psi, \psi \rangle = \langle \psi, A\psi \rangle.$$
-
-In the Lean proof, the key steps are: (i) rewrite $A^*$ as $A$ via the self-adjointness hypothesis, extracted from <code>ContinuousLinearMap.star_eq_adjoint</code>; (ii) apply <code>inner_conj_symm</code> to obtain $\overline{\langle \psi, A\psi\rangle} = \langle A\psi, \psi\rangle$; (iii) apply <code>ContinuousLinearMap.adjoint_inner_left</code> to rewrite $\langle A^*\psi, \psi\rangle = \langle \psi, A\psi\rangle$; (iv) conclude via <code>RCLike.conj_eq_iff_im</code>.
-<span class="qed">∎</span>
+A complex number $z$ is real precisely when $\overline{z} = z$. We compute the conjugate of $\langle\psi, A\psi\rangle$ by a chain of inner-product identities. First, conjugate symmetry gives $\overline{\langle\psi, A\psi\rangle} = \langle A\psi, \psi\rangle$. Next, self-adjointness in the form $A^* = A$ (in Lean, <code>ContinuousLinearMap.adjoint A.op = A.op</code>) lets us rewrite $\langle A\psi, \psi\rangle = \langle A^*\psi, \psi\rangle$, and the defining adjoint relation $\langle A^*\psi, \psi\rangle = \langle\psi, A\psi\rangle$ closes the loop:
+$$ \overline{\langle\psi, A\psi\rangle} = \langle A\psi, \psi\rangle = \langle A^*\psi, \psi\rangle = \langle\psi, A\psi\rangle. $$
+Hence the imaginary part vanishes.
 </div>
+
+<p>The probabilistic content of measurement is the <strong>Born rule</strong>. If $E(\cdot)$ is the projection-valued measure of $A$ furnished by the spectral theorem, and $\Omega \subseteq \mathbb{R}$ is a Borel set of possible outcomes, the probability that a measurement of $A$ lands in $\Omega$ is
+$$ P(A \in \Omega) \;=\; \|E(\Omega)\,\psi\|^2 = \langle \psi, E(\Omega)\psi\rangle. $$
+This is the squared length of the projection of $\psi$ onto the spectral subspace for $\Omega$ — the single most experimentally verified formula in physics. In the file the rule is encoded through the orthogonal-projection norm $\|P_\Omega \psi\|^2$; for the full spectral measure of an unbounded observable one again routes through the companion module.</p>
+
+<p>The spread of measurement outcomes about the mean is the variance and its square root, the standard deviation.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Variance and Standard Deviation).</span>
-The <em>variance</em> of observable $A$ in state $\psi$ is
-$$\operatorname{Var}_\psi(A) \;=\; \langle A^2 \rangle_\psi - \langle A \rangle_\psi^2,$$
-and the <em>standard deviation</em> is $\Delta_\psi A = \sqrt{\operatorname{Var}_\psi(A)}$.
+The <strong>variance</strong> and <strong>standard deviation</strong> of $A$ in $\psi$ are
+$$ \operatorname{Var}_\psi(A) = \langle A^2\rangle_\psi - \langle A\rangle_\psi^2, \qquad \Delta_\psi A = \sqrt{\operatorname{Var}_\psi(A)}. $$
+Here $A^2$ is the observable $(A\cdot A,\ \text{isSelfAdj.pow }2)$, self-adjoint because powers of self-adjoint operators are self-adjoint.
 </div>
 
-<p>
-The Lean formalization of variance uses the fact that $A^2$ is again self-adjoint when $A$ is: this is the Mathlib lemma <code>IsSelfAdjoint.pow</code>. The formalization also establishes a crucial geometric identity (proved as the private lemma <code>norm_sq_shifted</code>):
-$$\|A\psi - \langle A\rangle_\psi \,\psi\|^2 = \operatorname{Var}_\psi(A).$$
-This identity reinterprets the variance as the squared norm of the "shifted" vector $(A - \langle A\rangle I)\psi$, converting the algebraic variance into a geometric quantity amenable to the Cauchy–Schwarz inequality. It is the pivotal step in the uncertainty principle proof.
-</p>
+<h2>3. The Robertson Uncertainty Principle</h2>
 
-<h2>4. Commutators and Compatibility</h2>
+<p>Compatibility of observables is the algebraic question of whether they can be measured simultaneously to arbitrary precision. The file encodes the commutator and the compatibility predicate directly.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Commutator).</span>
-The <em>commutator</em> of two bounded operators $A, B : \mathcal{H} \to \mathcal{H}$ is
-$$[A, B] = AB - BA.$$
+The <strong>commutator</strong> of bounded operators is $[A, B] = AB - BA$. Two observables $A, B$ are <strong>compatible</strong> when $[A, B] = 0$.
 </div>
 
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Compatibility).</span>
-Two observables $A, B$ are <em>compatible</em> (simultaneously measurable) if and only if $[A, B] = 0$.
-</div>
-
-<p>
-Compatible observables possess a joint spectral measure, so they can be measured simultaneously without disturbance. Incompatible observables—those with $[A, B] \neq 0$—are subject to the Heisenberg uncertainty principle, which places a fundamental lower bound on the product of their standard deviations.
-</p>
-
-<h2>5. The Heisenberg Uncertainty Principle</h2>
+<p>When the commutator does not vanish, simultaneous sharpness is forbidden, and the quantitative form of this prohibition is the Robertson inequality — the rigorous generalization of Heisenberg's $\Delta x\,\Delta p \geq \hbar/2$.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Generalized Uncertainty Principle).</span>
-Let $A$ and $B$ be observables on $\mathcal{H}$, and let $\psi$ be a quantum state. Then
-$$\Delta_\psi A \;\cdot\; \Delta_\psi B \;\geq\; \tfrac{1}{2}\,\big|\langle \psi,\, [A, B]\,\psi \rangle\big|.$$
+<strong>(Robertson uncertainty relation.)</strong> For observables $A, B$ and state $\psi$,
+$$ \Delta_\psi A \cdot \Delta_\psi B \;\geq\; \tfrac{1}{2}\,\bigl|\langle \psi, [A,B]\,\psi\rangle\bigr|. $$
+</div>
+
+<p>The proof in the file is fully geometric, and proceeds through three reusable lemmas. The first re-expresses the standard deviation as the length of a mean-shifted vector.</p>
+
+<div class="thm-env thm-lemma">
+Writing $A' = A - \langle A\rangle_\psi$, one has $\operatorname{Var}_\psi(A) = \|A'\psi\|^2$ and hence $\Delta_\psi A = \|A'\psi\|$.
 </div>
 
 <div class="thm-proof">
-<em>Proof.</em>
-Define the shifted operators $A' = A - \langle A\rangle_\psi I$ and $B' = B - \langle B\rangle_\psi I$. Note that $[A', B'] = [A, B]$ since the scalar shifts cancel. By the geometric identity established in the lemma <code>norm_sq_shifted</code>,
-$$(\Delta_\psi A)^2 = \|A'\psi\|^2, \qquad (\Delta_\psi B)^2 = \|B'\psi\|^2.$$
-
-The Cauchy–Schwarz inequality gives
-$$\|A'\psi\|\;\|B'\psi\| \;\geq\; |\langle A'\psi, B'\psi \rangle|.$$
-
-Now decompose the complex inner product into its real and imaginary parts:
-$$\langle A'\psi, B'\psi \rangle = \operatorname{Re}\langle A'\psi, B'\psi \rangle + i\,\operatorname{Im}\langle A'\psi, B'\psi \rangle.$$
-
-The imaginary part is related to the commutator. Using self-adjointness of $A'$ and $B'$:
-$$\langle A'\psi, B'\psi \rangle = \langle \psi, A'B'\psi \rangle, \qquad \overline{\langle A'\psi, B'\psi \rangle} = \langle B'\psi, A'\psi \rangle = \langle \psi, B'A'\psi \rangle.$$
-
-Subtracting:
-$$2i\,\operatorname{Im}\langle A'\psi, B'\psi \rangle = \langle \psi, A'B'\psi \rangle - \langle \psi, B'A'\psi \rangle = \langle \psi, [A', B']\psi \rangle = \langle \psi, [A, B]\psi \rangle.$$
-
-Therefore $|\langle A'\psi, B'\psi\rangle| \geq |\operatorname{Im}\langle A'\psi, B'\psi\rangle| = \tfrac{1}{2}|\langle \psi, [A,B]\psi\rangle|$. Combining with Cauchy–Schwarz:
-$$\Delta_\psi A \cdot \Delta_\psi B = \|A'\psi\|\,\|B'\psi\| \geq \tfrac{1}{2}\,|\langle \psi, [A,B]\psi\rangle|.$$
-
-In the Lean proof, the strategy is: (i) establish the variance–norm identity via <code>norm_sq_shifted</code>; (ii) apply Cauchy–Schwarz from Mathlib's <code>inner_mul_le_norm_mul</code>; (iii) extract the imaginary part using the commutator decomposition; (iv) combine the estimates.
-<span class="qed">∎</span>
+Expand $\|A\psi - \langle A\rangle\psi\|^2$ using $\|v\|^2 = \langle v, v\rangle$ and the sesquilinearity of the inner product. With $\|\psi\| = 1$ the cross terms collapse: the term $\langle A\psi, \psi\rangle$ equals $\overline{\langle\psi, A\psi\rangle}$ by conjugate symmetry, and the term $\langle A\psi, A\psi\rangle$ equals $\langle\psi, A^2\psi\rangle$ by moving one factor across the adjoint. Using that $\langle\psi, A\psi\rangle$ is real (the previous theorem), the expansion simplifies to $\langle A^2\rangle_\psi - \langle A\rangle_\psi^2 = \operatorname{Var}_\psi(A)$. Taking square roots and using $\sqrt{x^2} = x$ for $x \geq 0$ gives the standard-deviation form. In Lean this is <code>norm_sq_shifted</code> followed by <code>stdDev_eq_norm_shifted</code>.
 </div>
 
-<p>
-For the canonical pair $A = \hat{x}$ (position) and $B = \hat{p} = -i\hbar\,d/dx$ (momentum), we have $[\hat{x}, \hat{p}] = i\hbar I$, and the uncertainty principle yields $\Delta x \cdot \Delta p \geq \hbar/2$—the original Heisenberg relation. In the bounded-operator setting of this module the commutator is a bounded operator; for the canonical pair one must pass to the unbounded framework.
-</p>
+<p>The second lemma exhibits the commutator expectation as a number minus its own conjugate, evaluated on the shifted vectors $u = A'\psi$ and $v = B'\psi$. The crucial algebraic observation is that shifting by scalar multiples of the identity does not change the commutator: $[A', B'] = [A, B]$, since the constants commute with everything.</p>
 
-<h2>6. Time Evolution and Dynamics</h2>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Unitarity of Time Evolution).</span>
-Let $H$ be an observable (the Hamiltonian). The time-evolution operator
-$$U(t) = e^{-iHt}$$
-is unitary for all $t \in \mathbb{R}$: $\;U(t)^* U(t) = U(t)\,U(t)^* = I$.
+<div class="thm-env thm-lemma">
+With $u = A'\psi$ and $v = B'\psi$,
+$$ \langle \psi, [A,B]\,\psi\rangle = \langle u, v\rangle - \overline{\langle u, v\rangle}. $$
 </div>
 
 <div class="thm-proof">
-<em>Proof.</em>
-For a bounded self-adjoint Hamiltonian $H$, the operator $-iH$ is skew-adjoint: $(-iH)^* = iH^* = iH = -(-iH)$. The exponential of a skew-adjoint operator is unitary. Concretely, since $H$ is bounded, $U(t) = e^{-iHt}$ is defined by the norm-convergent power series
-$$U(t) = \sum_{n=0}^{\infty} \frac{(-iHt)^n}{n!},$$
-and one computes directly:
-$$U(t)^* = \sum_{n=0}^{\infty} \frac{(iH^*t)^n}{n!} = \sum_{n=0}^{\infty} \frac{(iHt)^n}{n!} = e^{iHt} = U(-t).$$
-Therefore $U(t)^*U(t) = e^{iHt}e^{-iHt} = e^{0} = I$, using the fact that $iHt$ and $-iHt$ commute (they are scalar multiples of the same operator). Similarly $U(t)U(t)^* = I$.
-
-For unbounded Hamiltonians, Stone's theorem [3, 5] guarantees the existence of a unique strongly continuous one-parameter unitary group $\{U(t)\}_{t\in\mathbb{R}}$ satisfying $i\frac{d}{dt}U(t)\psi = HU(t)\psi$ for $\psi \in \mathcal{D}(H)$. The bounded case formalized here is the essential algebraic core of that result.
-<span class="qed">∎</span>
-</div>
-
-<p>
-Unitarity of time evolution encodes conservation of probability: if $\psi(t) = U(t)\psi(0)$, then $\|\psi(t)\| = \|U(t)\psi(0)\| = \|\psi(0)\| = 1$ for all $t$. A state remains normalized under Hamiltonian evolution.
-</p>
-
-<h2>7. Ehrenfest's Theorem</h2>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Ehrenfest).</span>
-Let $A$ be an observable and $H$ the Hamiltonian. Under the time evolution $\psi(t) = e^{-iHt}\psi(0)$, the expectation value of $A$ evolves as
-$$\frac{d}{dt}\langle A \rangle_{\psi(t)} \;=\; -i\,\langle [A, H] \rangle_{\psi(t)}.$$
+The shifted operators $A', B'$ are self-adjoint, since $\langle A\rangle_\psi$ is real and the identity is self-adjoint (in Lean, <code>star_smul</code> together with <code>RCLike.conj_ofReal</code>). A direct expansion shows $A'B' - B'A' = AB - BA$. For self-adjoint operators, $\langle \psi, (A'B' - B'A')\psi\rangle = \langle A'\psi, B'\psi\rangle - \langle B'\psi, A'\psi\rangle$ by moving each leading factor across the adjoint (<code>commutator_inner_selfAdj</code>). Finally $\langle B'\psi, A'\psi\rangle = \langle v, u\rangle = \overline{\langle u, v\rangle}$ by conjugate symmetry, yielding the claim.
 </div>
 
 <div class="thm-proof">
-<em>Proof.</em>
-Write $\langle A\rangle_{\psi(t)} = \langle \psi(t), A\psi(t)\rangle = \langle U(t)\psi_0,\, AU(t)\psi_0\rangle$. Differentiating and using $\frac{d}{dt}U(t) = -iHU(t)$:
-$$\frac{d}{dt}\langle A\rangle = \langle -iHU(t)\psi_0,\, AU(t)\psi_0\rangle + \langle U(t)\psi_0,\, A(-iH)U(t)\psi_0\rangle.$$
-
-Using self-adjointness of $H$ to move it across the inner product in the first term:
-$$= \langle U(t)\psi_0,\, iHAU(t)\psi_0\rangle + \langle U(t)\psi_0,\, (-iAH)U(t)\psi_0\rangle$$
-$$= \langle U(t)\psi_0,\, i(HA - AH)U(t)\psi_0\rangle$$
-$$= -i\,\langle \psi(t),\, [A, H]\psi(t)\rangle.$$
-
-This is Ehrenfest's theorem for time-independent observables. In the general case where $A = A(t)$ depends explicitly on time, there is an additional term $\langle \partial A/\partial t\rangle$, giving the full Ehrenfest equation $\frac{d}{dt}\langle A\rangle = -i\langle [A, H]\rangle + \langle \partial_t A\rangle$.
-<span class="qed">∎</span>
+<em>(Proof of the theorem.)</em> Substitute the standard-deviation identities, so the goal becomes $\|u\|\,\|v\| \geq \tfrac12\,\|\langle\psi,[A,B]\psi\rangle\|$. By the commutator lemma, $\langle\psi,[A,B]\psi\rangle = \langle u,v\rangle - \overline{\langle u,v\rangle}$, which is $2i\operatorname{Im}\langle u,v\rangle$. The triangle inequality bounds its modulus:
+$$ \bigl\|\langle u,v\rangle - \overline{\langle u,v\rangle}\bigr\| \leq \|\langle u,v\rangle\| + \|\overline{\langle u,v\rangle}\| = 2\,\|\langle u,v\rangle\|, $$
+using that conjugation is norm-preserving (<code>RCLike.norm_conj</code>). The Cauchy–Schwarz inequality gives $\|\langle u,v\rangle\| \leq \|u\|\,\|v\|$. Chaining,
+$$ \tfrac12\,\|\langle\psi,[A,B]\psi\rangle\| \leq \|\langle u,v\rangle\| \leq \|u\|\,\|v\| = \Delta_\psi A\cdot\Delta_\psi B, $$
+which <code>linarith</code> assembles into the result. Note that the standard relation retains only the imaginary part; the sharper Schrödinger inequality additionally captures the anticommutator term, but Robertson's form suffices for the physical statement and downstream uses. See Sakurai [2, Ch. 1] and Griffiths [4, Ch. 3].
 </div>
 
-<p>
-Ehrenfest's theorem is the bridge between quantum and classical mechanics. Taking $A = \hat{x}$ gives $\frac{d}{dt}\langle \hat{x}\rangle = \langle \hat{p}\rangle/m$ (the quantum analogue of velocity), and $A = \hat{p}$ gives $\frac{d}{dt}\langle \hat{p}\rangle = -\langle V'(\hat{x})\rangle$ (the quantum analogue of Newton's second law). Expectation values obey classical equations of motion—a result first observed by Ehrenfest in 1927 [2, 4].
-</p>
+<h2>4. Unitary Time Evolution</h2>
 
-<h2>8. Summary of Formalization</h2>
+<p>The dynamics of a closed quantum system are generated by the Hamiltonian $H$ through the Schrödinger equation $i\hbar\,\partial_t\psi = H\psi$, whose solution is the one-parameter group $U(t) = e^{-iHt/\hbar}$. Probability conservation — the requirement that a normalized state remains normalized — is exactly the statement that each $U(t)$ is unitary.</p>
 
-<p>
-The following table summarizes the formalized content and its verification status.
-</p>
+<div class="thm-env thm-definition">
+For an observable $H$ (the Hamiltonian, with $\hbar$ absorbed into units), the <strong>time-evolution operator</strong> is the operator exponential
+$$ U(t) = \exp\bigl((-i\,t)\cdot H\bigr). $$
+</div>
 
-<table style="width:100%; border-collapse:collapse; margin:1em 0;">
-<thead>
-<tr style="border-bottom:2px solid #333;">
-<th style="text-align:left; padding:6px;">Result</th>
-<th style="text-align:left; padding:6px;">Statement</th>
-<th style="text-align:center; padding:6px;">Status</th>
-</tr>
-</thead>
-<tbody>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:6px;"><code>expectationValue_real</code></td>
-<td style="padding:6px;">$\operatorname{Im}\langle \psi, A\psi\rangle = 0$</td>
-<td style="text-align:center; padding:6px;">✓ Proved</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:6px;"><code>Observable.spectrum_real</code></td>
-<td style="padding:6px;">$\sigma(A) \subseteq \mathbb{R}$</td>
-<td style="text-align:center; padding:6px;">✓ Proved</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:6px;"><code>uncertainty_principle</code></td>
-<td style="padding:6px;">$\Delta A \cdot \Delta B \geq \tfrac{1}{2}|\langle [A,B]\rangle|$</td>
-<td style="text-align:center; padding:6px;">✓ Proved</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:6px;"><code>timeEvolution_unitary</code></td>
-<td style="padding:6px;">$U(t)^*U(t) = I$</td>
-<td style="text-align:center; padding:6px;">✓ Proved</td>
-</tr>
-<tr>
-<td style="padding:6px;"><code>ehrenfest</code></td>
-<td style="padding:6px;">$\frac{d}{dt}\langle A\rangle = -i\langle [A,H]\rangle$</td>
-<td style="text-align:center; padding:6px;">✓ Proved</td>
-</tr>
-</tbody>
-</table>
+<div class="thm-env thm-theorem">
+<strong>(Unitarity.)</strong> For every $t \in \mathbb{R}$, $U(t)^* U(t) = 1$.
+</div>
 
-<p>
-All five theorems are fully proved in Lean 4 with no uses of <code>sorry</code>. The module carries an integrity score of 100 and a contagion score of 0, meaning no unverified results propagate from or through it. It serves as a verified foundation for the downstream modules on the Schrödinger equation and the quantum harmonic oscillator.
-</p>
+<div class="thm-proof">
+The exponent $(-i t) H$ is <em>skew-adjoint</em>. Indeed, $\bigl((-it)H\bigr)^* = \overline{(-it)}\,H^* = (it)H = -(-it)H$, using $H^* = H$ and $\overline{-it} = it$ for real $t$ (in Lean, <code>timeEvolution_arg_skewAdj</code> via <code>star_smul</code>, <code>Complex.conj_I</code>, and <code>Complex.conj_ofReal</code>). Mathlib's <code>exp_mem_unitary_of_mem_skewAdjoint</code> then places $\exp$ of any skew-adjoint element in the unitary group — the operator analogue of the fact that the exponential of a purely imaginary number has modulus one. Unwinding membership in the unitary group via <code>Unitary.mem_iff</code> yields $U(t)^* U(t) = 1$. (A minor technical ingredient is a <code>NormedAlgebra ℚ</code> instance on the operator algebra, obtained by restriction of scalars, which the Mathlib lemma requires.) For unbounded $H$ this argument is replaced by Stone's theorem [3, Thm. VIII.8], which is the subject of the companion module.
+</div>
 
-<p>
-The design choice to work with bounded operators merits a final remark. While physically important Hamiltonians are unbounded, the algebraic structure of quantum mechanics—self-adjointness implying real expectation values, the commutator form of the uncertainty principle, the connection between skew-adjointness and unitarity, Ehrenfest's dynamical equation—is already fully present in the bounded setting. The passage to unbounded operators introduces domain subtleties (when is $AB\psi$ well-defined? on what domain is $[A, B]$ essentially self-adjoint?) but does not alter the algebraic skeleton. By proving the theorems first in the bounded case, this module provides clean, verified results that the unbounded generalizations can reference and extend.
-</p>
+<h2>5. Ehrenfest's Theorem</h2>
+
+<p>The bridge between quantum and classical dynamics is Ehrenfest's theorem: expectation values evolve according to the commutator with the Hamiltonian,
+$$ \frac{d}{dt}\langle A\rangle = -\frac{i}{\hbar}\,\langle [A, H]\rangle + \Bigl\langle \frac{\partial A}{\partial t}\Bigr\rangle. $$
+For a time-independent observable the last term drops, and one recovers the classical Poisson-bracket equation of motion in the correspondence limit. The file proves the equivalence between the vanishing of this derivative and the vanishing of the commutator expectation, in the bounded setting.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Ehrenfest, bounded case.)</strong> Let $A, H$ be observables, $\psi$ a state, and suppose $[A, H]$ is self-adjoint and $U(t)\psi$ stays normalized. Then
+$$ \frac{d}{dt}\Big|_{t=0}\langle A\rangle_{U(t)\psi} = 0 \quad\Longleftrightarrow\quad \langle\psi, [A,H]\,\psi\rangle = 0. $$
+</div>
+
+<div class="thm-proof">
+The proof turns on a structural fact special to <em>bounded</em> operators: the commutator of two self-adjoint operators is always skew-adjoint, since $[A,H]^* = H^*A^* - A^*H^* = HA - AH = -[A,H]$ (<code>commutator_skewAdj</code>). The hypothesis that $[A,H]$ is <em>also</em> self-adjoint therefore forces it to be simultaneously self-adjoint and skew-adjoint. Any operator $T$ over $\mathbb{C}$ with $T^* = T = -T$ satisfies $T = -T$, so $2T = 0$, and since $2 \neq 0$ in $\mathbb{C}$ we conclude $T = 0$ (<code>eq_zero_of_selfAdj_and_skewAdj</code>). Thus $[A, H] = 0$ outright.
+
+<p>The forward direction is then immediate: if $[A,H] = 0$, its expectation value is $0$. For the backward direction, vanishing commutator means $A$ commutes with $H$, hence $A$ commutes with $U(t) = \exp((-it)H)$ by <code>Commute.exp_right</code>. Consequently $A\,U(t)\psi = U(t)\,A\psi$, and using unitarity of $U(t)$,
+$$ \langle U(t)\psi,\, A\,U(t)\psi\rangle = \langle U(t)\psi,\, U(t)\,A\psi\rangle = \langle U(t)^*U(t)\psi,\, A\psi\rangle = \langle\psi, A\psi\rangle. $$
+So $\langle A\rangle_{U(t)\psi}$ is constant in $t$ (<code>expectationValue_const_of_commutator_zero</code>), and the derivative of a constant function is $0$ (<code>hasDerivAt_const</code>).</p>
+</div>
+
+<p>The self-adjointness hypothesis on $[A,H]$ is what restricts this statement to the degenerate compatible case in the bounded framework — a reflection of the genuine subtlety that the canonical commutator $[\hat{x}, \hat{p}] = i\hbar$ has no realization by bounded operators (it would force a bounded operator with unbounded spectrum). The full dynamical Ehrenfest relation, with nonzero right-hand side, lives in the unbounded theory, where $[A,H]$ may be skew-adjoint without being self-adjoint and the derivative $\tfrac{d}{dt}\langle A\rangle = -i\langle[A,H]\rangle$ becomes a substantive law rather than a tautology.</p>
+
+<h2>6. Status and Outlook</h2>
+
+<p>Every declaration in this module is machine-checked, and the regression guards <code>assert_no_sorry</code> certify that <code>uncertainty_principle</code> and <code>ehrenfest</code> contain no placeholders. The module thus delivers a closed, axiomatically honest foundation: complex Hilbert spaces as state spaces, bounded self-adjoint operators as observables with real spectra, the expectation value and Born rule, the Robertson uncertainty relation, unitary dynamics, and Ehrenfest's correspondence. The deliberate restriction to bounded operators is the one acknowledged boundary, and it is the right one — the spectral theorem and operator exponential are then available without qualification, while the harder unbounded analysis (Stone's theorem, essential self-adjointness, deficiency indices) is quarantined in a dedicated module. Built on this substrate, PhysProof can next assemble the spectral theorem in PVM form, the Schrödinger and harmonic-oscillator dynamics, and ultimately the Hilbert-space data demanded by the Wightman axioms en route to the Yang–Mills existence and mass-gap problem.</p>
 
 <h2>References</h2>
-
 <ol>
-<li>J. von Neumann, <em>Mathematical Foundations of Quantum Mechanics</em>, Princeton University Press, 1932. Ch. III–IV: Hilbert space formulation, self-adjoint operators as observables, and the spectral theorem for measurement.</li>
-<li>J. J. Sakurai, <em>Modern Quantum Mechanics</em>, 3rd ed., Cambridge University Press, 2021. Ch. 1: states as kets in Hilbert space, observables as Hermitian operators, Born rule, and the uncertainty principle.</li>
-<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics, Vol. I: Functional Analysis</em>, Academic Press, 1972. Ch. VII–VIII: self-adjoint operators, spectral theorem, and functional calculus.</li>
-<li>D. J. Griffiths, <em>Introduction to Quantum Mechanics</em>, 3rd ed., Cambridge University Press, 2018. Ch. 1, 3: measurement postulates, Born rule, and the generalized uncertainty principle.</li>
-<li>G. Teschl, <em>Mathematical Methods in Quantum Mechanics</em>, 2nd ed., American Mathematical Society, 2014. Ch. 2–3: Hilbert space axioms, self-adjointness criteria, and the spectral theorem for unbounded operators.</li>
+<li>J. von Neumann, <em>Mathematical Foundations of Quantum Mechanics</em>, Princeton University Press. Ch. III–IV: Hilbert space formulation, self-adjoint operators as observables, and the spectral theorem for measurement. doi:10.1515/9781400889921.</li>
+<li>J. J. Sakurai and J. Napolitano, <em>Modern Quantum Mechanics</em>, Cambridge University Press. Ch. 1: states as kets, observables as Hermitian operators, the Born rule, and the uncertainty principle. doi:10.1017/9781108587280.</li>
+<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics, Vol. I: Functional Analysis</em>, Academic Press. Ch. VII–VIII: self-adjoint operators, the spectral theorem, functional calculus, and (Thm. VIII.8) Stone's theorem. doi:10.1016/b978-0-12-585001-8.50004-0.</li>
+<li>D. J. Griffiths and D. F. Schroeter, <em>Introduction to Quantum Mechanics</em>, Cambridge University Press. Ch. 1, 3: measurement postulates, Born rule, and the generalized uncertainty principle. doi:10.1017/9781316995433.</li>
+<li>G. Teschl, <em>Mathematical Methods in Quantum Mechanics</em>, Graduate Studies in Mathematics, AMS. Ch. 2–3: Hilbert space axioms, self-adjointness criteria, and the spectral theorem for unbounded operators. doi:10.1090/gsm/157.</li>
+<li>V. I. Arnold, <em>Mathematical Methods of Classical Mechanics</em>, Springer. Symplectic geometry and the classical limit underlying the Ehrenfest correspondence. doi:10.1007/978-1-4757-1693-1.</li>
+<li>G. B. Folland, <em>Quantum Field Theory: A Tourist Guide for Mathematicians</em>, Mathematical Surveys and Monographs 149, AMS.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

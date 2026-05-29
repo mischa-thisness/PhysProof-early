@@ -81,281 +81,164 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Neural Verification Bridge: From Discrete Gap Detection to Certified Neural Approximation</h2>
+<h2>The Neural Verification Bridge: Certified Neural Approximation of the Spectral Gap</h2>
 
-<p>
-The It-from-Bit module of PhysProof establishes a foundational result: a Brainfuck program — among the simplest possible models of computation — can detect spectral gaps in finite integer spectra. This is a theorem about the discrete world: finite sets of eigenvalues, integer arithmetic, a tape of cells each holding a byte. But physics does not live in the discrete world. Real Hamiltonians act on infinite-dimensional Hilbert spaces; their spectra are subsets of $\mathbb{R}$ that may be continuous, mixed, or have intricate fine structure. The mass gap of Yang–Mills theory, the central target of PhysProof, is a property of a <em>continuous</em> spectral measure. How, then, does one bridge the gap from a BF program computing a single bit to the continuous spectral analysis demanded by quantum field theory?
-</p>
+<p>This module formalizes a question that sits at the intersection of three apparently unrelated fields — deep learning, formal verification, and quantum spectral theory. Can the same class of rectified-linear neural networks that classify photographs be made, with machine-checked rigor, into <em>certified detectors of the energy gap of a quantum Hamiltonian</em>? The PhysProof "It from Bit" module had already shown that a discrete Brainfuck program can decide, for a <em>finite</em> spectrum encoded as a list of bytes, whether a spectral gap is present. That is a beautiful demonstration of Wheeler's slogan that physical facts are at bottom informational facts, but it has a structural limitation: physics does not come pre-discretized. A lattice Yang–Mills Hamiltonian is a Hermitian matrix whose entries vary <em>continuously</em>, and its spectral gap is a continuous real number, not a single bit. To carry the It-from-Bit program into the continuum we need a computational object that approximates continuous functions and whose output can be certified. Neural networks, equipped with interval bound propagation, are exactly such an object.</p>
 
-<p>
-The answer is <strong>neural networks</strong>, combined with <strong>formal verification</strong>. The Universal Approximation Theorem (Cybenko 1989 [2], Hornik 1991 [3]) guarantees that a single-hidden-layer feedforward network with ReLU activations can approximate any continuous function on a compact domain to arbitrary precision. The spectral gap function — mapping a finite-dimensional Hermitian matrix $H$ to the difference $\Delta(H) = \lambda_2(H) - \lambda_1(H)$ between its two smallest eigenvalues — is continuous, by Weyl's perturbation inequality. Therefore a ReLU network can approximate spectral gap computation to any desired tolerance $\varepsilon > 0$.
-</p>
+<p>The strategy rests on three classical pillars and one modern one. The first pillar is the observation that the map sending a Hermitian Hamiltonian to its spectral gap $\Delta(H)$ — the difference between its two smallest eigenvalues — is a continuous function of the matrix entries, a consequence of Weyl's perturbation inequality. The second pillar is the Universal Approximation Theorem of Cybenko (1989) and Hornik (1991): a single-hidden-layer ReLU network can approximate any continuous function on a compact set to arbitrary uniform precision. Composing the two, a ReLU multilayer perceptron can approximate $\Delta$ to within any $\varepsilon$. The third pillar is interval bound propagation (IBP): given enclosures on the network's inputs, one computes a guaranteed enclosure on its output. If the certified <em>lower</em> bound on the network's gap estimate exceeds zero, one has a machine-checked witness of a mass gap. The modern pillar is TorchLean (George, Cruden, Zhong, Zhang &amp; Anandkumar 2026), whose semantics-first formalization of neural networks — an op-tagged SSA/DAG computation graph with a single denotation $\llbracket G \rrbracket$ shared by execution, differentiation, and verification — supplies the Lean-level scaffolding and, in its Appendix E, a constructive form of the UAT amenable to formalization.</p>
 
-<p>
-Approximation alone is not enough for a mathematical proof. One needs <em>certified bounds</em> on the network's output — a guarantee that for <em>every</em> input in a specified region, the output lies within a known interval. This is precisely what Interval Bound Propagation (IBP) and the CROWN relaxation provide. The TorchLean framework of George, Cruden, Zhong, Zhang, and Anandkumar [1] formalizes neural networks in Lean 4 with a semantics-first architecture: the network is defined as an op-tagged SSA/DAG computation graph with a precise denotational semantics $\llbracket G \rrbracket$, and both execution and verification operate on this single ground truth. TorchLean's IBP propagates interval enclosures through the computation graph, yielding sound bounds $[\ell, u]$ on the network output such that the true value is guaranteed to satisfy $\ell \leq \llbracket G \rrbracket(x) \leq u$ for all $x$ in the input region. These bounds are machine-checked in Lean's kernel.
-</p>
+<p>What follows surveys the formal content of the module and then presents in full the one result that is genuinely a theorem rather than a conditional reduction or an axiom: the unconditional scalar Universal Approximation Theorem for ReLU MLPs. We are careful throughout to mark which statements are proved outright, which are stated in <em>conditional form</em> (the substantive analytic content appearing as an explicit hypothesis), and which are closed only relative to a declared Mathlib-debt axiom standing in for a perturbation-theory lemma not yet in the library. None of the six declarations carries an open <code>sorry</code>; honesty here concerns the difference between a theorem and a conditional or axiom-relative theorem, not the presence of placeholders.</p>
 
-<p>
-The central result of this module — currently a conjecture awaiting full formalization — states: if a verified neural network's certified lower bound on the spectral gap exceeds zero, then the underlying Hamiltonian provably has a mass gap. This extends the It-from-Bit paradigm from "a BF program computes one bit (gap/no-gap) for finite spectra" to "a verified neural network computes a certified interval containing the mass gap for finite-dimensional Hamiltonians." In Wheeler's language [5], information processing (the neural network) becomes the foundation of physics (mass gap detection), and the verification of this information processing is itself a computation whose correctness is guaranteed by Lean's type-theoretic kernel.
-</p>
+<h2>Part I — Computation Graphs and Neural Layers</h2>
 
-<h2>1. Computation Graphs and Denotational Semantics</h2>
-
-<p>
-Following TorchLean [1, Section 2], the formal backbone of neural network verification is an <em>op-tagged SSA/DAG computation graph</em>: a directed acyclic graph in which each node carries an operator tag drawn from a set of primitives, and each edge carries a typed tensor value. The graph is in Static Single Assignment form — each intermediate value is defined exactly once — which simplifies both automatic differentiation and interval propagation.
-</p>
+<p>TorchLean's core representation is an op-tagged SSA/DAG: a directed acyclic graph in static-single-assignment form, where each node carries an operator tag and references only earlier nodes. We formalize a minimal slice sufficient for approximation theory.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Operator Kind).</span>
-The type $\operatorname{OpKind}$ enumerates the primitive operations available in the computation graph. For the results in this module, two operators suffice:
-<ul>
-<li><strong>Linear</strong>: the affine map $y = Wx + b$, with Fréchet derivative $Df(x) = W$ (constant). The vector-Jacobian product is $\operatorname{VJP}(x;\bar{y}) = W^\top \bar{y}$.</li>
-<li><strong>ReLU</strong>: the rectified linear unit $y = \max(0, x)$, applied componentwise. Non-smooth at $0$; the Clarke subgradient is the Heaviside step function.</li>
-</ul>
+A <strong>computation graph</strong> is a list of nodes, each carrying an operator kind $\text{op} \in \{\text{linear}, \text{relu}, \text{add}, \text{matmul}\}$, a list of input indices, and an output dimension. The graph is <strong>well-formed</strong> when every input index of the $i$-th node is strictly less than $i$; this is the combined SSA and acyclicity invariant. A well-formed graph $G$ denotes a function $\llbracket G \rrbracket : \mathbb{R}^n \to \mathbb{R}^m$ obtained by composing its primitives in topological order — the single semantic target that, in TorchLean, execution and verification both compile to.
 </div>
 
-<p>
-A <em>ReLU MLP</em> (multilayer perceptron) is then a computation graph consisting of alternating linear and ReLU layers. Given weight matrices $W_1, \ldots, W_L$ and bias vectors $b_1, \ldots, b_L$, the network computes
-$$f(x) = W_L \cdot \sigma(W_{L-1} \cdots \sigma(W_1 x + b_1) \cdots + b_{L-1}) + b_L,$$
-where $\sigma(z) = \max(0, z)$ is applied componentwise. The denotational semantics $\llbracket G \rrbracket$ of the computation graph is exactly this composed function, and it is this semantics that both execution and verification share.
-</p>
-
-<h2>2. The Universal Approximation Theorem</h2>
-
-<p>
-The classical result of Cybenko [2] and Hornik [3] establishes that single-hidden-layer feedforward networks are dense in the space of continuous functions on compact domains. We state the scalar version relevant to spectral gap detection.
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Universal Approximation, Scalar Case).</span>
-Let $K \subseteq \mathbb{R}^n$ be compact, and let $f : K \to \mathbb{R}$ be continuous. For every $\varepsilon > 0$, there exist $m \in \mathbb{N}$, a weight matrix $W \in \mathbb{R}^{m \times n}$, bias vectors $b \in \mathbb{R}^m$, $v \in \mathbb{R}^m$, and $c \in \mathbb{R}$ such that the single-hidden-layer ReLU network
-$$g(x) = v^\top \sigma(Wx + b) + c$$
-satisfies $\sup_{x \in K} |f(x) - g(x)| < \varepsilon$.
-</div>
-
-<div class="thm-open-problem" data-difficulty="hard">
-<span class="difficulty-badge">Hard</span>
-<strong>Open Problem: <code>universal_approximation_scalar</code></strong>
-
-<p><em>Statement.</em> For any compact $K \subseteq \mathbb{R}^n$ and continuous $f: K \to \mathbb{R}$, and any $\varepsilon > 0$, there exists a single-hidden-layer ReLU network approximating $f$ uniformly to within $\varepsilon$.</p>
-
-<p><em>Known approaches.</em> TorchLean [1, Appendix E] sketches a proof following the Cybenko–Hornik strategy. The classical argument proceeds in several stages:</p>
-<ol>
-<li><strong>Reduction to indicator approximation.</strong> By the Stone–Weierstrass theorem or a direct density argument, it suffices to approximate indicator functions of half-spaces.</li>
-<li><strong>ReLU ridge construction.</strong> The difference $\sigma(w^\top x + b) - \sigma(w^\top x + b - \delta)$ approximates a step function as $\delta \to 0$, yielding approximate half-space indicators from ReLU units.</li>
-<li><strong>Integral representation.</strong> Any continuous function can be represented (via Fourier analysis or Riesz representation) as an integral against such indicators; a finite sum approximates this integral.</li>
-</ol>
-
-<p><em>Formalization difficulty.</em> The primary obstacles are: (a) formalizing the density of ReLU ridge functions in $C(K, \mathbb{R})$ requires either Hahn–Banach or measure-theoretic arguments not yet fully available in Mathlib for this application; (b) the constructive extraction of network width $m$ and weights from the existence proof. Hwang et al. [4] extend the theorem to robust approximators, which may provide a path through IBP-compatible constructions.</p>
-
-<p><em>Lean status:</em> <code>sorry</code></p>
-</div>
-
-<h2>3. The Spectral Gap Function</h2>
-
-<p>
-The spectral gap of a finite-dimensional quantum Hamiltonian is the energy difference between the ground state and the first excited state. For an $n \times n$ Hermitian matrix $H$ with eigenvalues $\lambda_1 \leq \lambda_2 \leq \cdots \leq \lambda_n$ (counted with multiplicity), the spectral gap is $\Delta(H) = \lambda_2 - \lambda_1$. This is the function that a verified neural network must approximate.
-</p>
+<p>The activation of interest is the rectified linear unit $\operatorname{relu}(x) = \max(0,x)$. The module records its elementary but load-bearing properties: non-negativity $0 \le \operatorname{relu}(x)$, the identity $\operatorname{relu}(x) = x$ for $x \ge 0$ and $\operatorname{relu}(x) = 0$ for $x \le 0$, continuity (as the max of two continuous functions), and monotonicity. These are exactly the facts a piecewise-linear interpolation argument consumes.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Spectral Gap of a Hermitian Matrix).</span>
-Let $H \in \mathbb{C}^{n \times n}$ be Hermitian with eigenvalues $\lambda_1(H) \leq \lambda_2(H) \leq \cdots \leq \lambda_n(H)$. The <em>spectral gap</em> is
-$$\Delta(H) = \begin{cases} \lambda_2(H) - \lambda_1(H) & \text{if } n \geq 2, \\ 0 & \text{if } n \leq 1. \end{cases}$$
-For a quantum Hamiltonian, $\Delta(H)$ is the energy gap between the ground state energy $\lambda_1$ and the first excited state energy $\lambda_2$. We have $\Delta(H) \geq 0$, with $\Delta(H) = 0$ if and only if the ground state is degenerate.
+A <strong>single-hidden-layer ReLU MLP</strong> with weights $W_1 \in \mathbb{R}^{m \times n}$, $b_1 \in \mathbb{R}^m$, $W_2 \in \mathbb{R}^{k \times m}$, $b_2 \in \mathbb{R}^k$ computes
+$$ \mathcal{N}(x)_i = \Big( \sum_{j} (W_2)_{ij}\, \operatorname{relu}\big( \textstyle\sum_{l} (W_1)_{jl}\, x_l + (b_1)_j \big) \Big) + (b_2)_i. $$
+</div>
+
+<div class="thm-env thm-lemma">
+Every ReLU MLP is continuous as a map $\mathbb{R}^n \to \mathbb{R}^k$.
 </div>
 
 <div class="thm-proof">
-<strong>Construction (<code>spectralGapMatrix</code> — Formalized).</strong>
-The Lean definition computes eigenvalues of the Hermitian matrix $H$ via Mathlib's spectral theory for self-adjoint operators on finite-dimensional inner product spaces. Given $H : \operatorname{Matrix}(\operatorname{Fin}\, n)(\operatorname{Fin}\, n)\,\mathbb{C}$ satisfying $H = H^*$, the eigenvalues form a finite multiset in $\mathbb{R}$. Sorting this multiset in non-decreasing order and extracting the first two elements yields $\lambda_1$ and $\lambda_2$. The definition handles the edge case $n \leq 1$ by returning $0$.
-
-This definition is fully formalized in Lean 4 and type-checks against the Mathlib API for matrix spectra. $\square$
+Each output coordinate is a finite sum of constant multiples of $\operatorname{relu}$ applied to affine functions of the input, with a constant bias added. Affine maps are continuous, $\operatorname{relu}$ is continuous, and continuity is preserved under composition, finite sums, scalar multiplication, and addition. The Lean proof discharges this structurally with <code>continuous_pi</code>, <code>continuous_finset_sum</code>, and <code>relu_continuous.comp</code>.
 </div>
 
-<p>
-The crucial analytic property of this function is <em>continuity</em>: the spectral gap depends continuously on the matrix entries. This is a consequence of Weyl's perturbation inequality.
-</p>
+<p>Continuity of the approximant matters: it confirms that the object we use to chase a continuous target is itself an honest element of $C(K)$, so the approximation lives in the right space.</p>
+
+<h2>Part II — The Universal Approximation Theorem</h2>
+
+<p>The centerpiece of the module is a fully constructive, axiom-free proof of the scalar UAT. Rather than quoting density of MLPs in $C(K)$ abstractly, the formalization builds an explicit network from a piecewise-linear interpolant à la Cybenko, with the number of hidden units equal to the number of knots.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Continuity of the Spectral Gap).</span>
-The function $\Delta : \operatorname{Herm}_n(\mathbb{C}) \to \mathbb{R}$ mapping a Hermitian matrix to its spectral gap is continuous with respect to the operator norm topology. More precisely, for Hermitian matrices $A, B \in \mathbb{C}^{n \times n}$,
-$$|\Delta(A) - \Delta(B)| \leq 2\|A - B\|_{\mathrm{op}}.$$
+<strong>(Unconditional scalar UAT.)</strong> Let $a < b$, let $f$ be continuous on $[a,b]$, and let $\varepsilon > 0$. Then there exist $m \in \mathbb{N}$ and weights $W_1 \in \mathbb{R}^{m \times 1}$, $b_1 \in \mathbb{R}^m$, $W_2 \in \mathbb{R}^{1 \times m}$, $b_2 \in \mathbb{R}^1$ such that the ReLU MLP $\mathcal{N}$ they define satisfies
+$$ \big| \mathcal{N}(x) - f(x) \big| \le \varepsilon \qquad \text{for all } x \in [a,b]. $$
 </div>
 
-<p>
-<em>Proof sketch.</em> By Weyl's perturbation inequality, for each $i$, the ordered eigenvalues satisfy $|\lambda_i(A) - \lambda_i(B)| \leq \|A - B\|_{\mathrm{op}}$. Therefore:
-$$|\Delta(A) - \Delta(B)| = |(\lambda_2(A) - \lambda_1(A)) - (\lambda_2(B) - \lambda_1(B))|$$
-$$\leq |\lambda_2(A) - \lambda_2(B)| + |\lambda_1(A) - \lambda_1(B)| \leq 2\|A - B\|_{\mathrm{op}}.$$
-This gives Lipschitz continuity with constant $2$, which a fortiori implies continuity.
-</p>
+<p>The construction proceeds through several named lemmas. Fix a uniform partition $t_k = a + k h$ of $[a,b]$ into $N$ subintervals. The piecewise-linear interpolant through the knots $(t_k, y_k)$ has slope $s_k = (y_{k+1}-y_k)/h$ on the $k$-th piece, and the slope changes by $\Delta s_k = s_{k+1} - s_k$ at each interior knot. The module's key algebraic identity is that any such PL function is exactly a ReLU network:</p>
 
-<div class="thm-open-problem" data-difficulty="medium">
-<span class="difficulty-badge">Medium</span>
-<strong>Open Problem: <code>spectralGapMatrix_continuous</code></strong>
+$$ g(x) = y_0 + s_0\,\operatorname{relu}(x-a) - s_0\,\operatorname{relu}(a-x) + \sum_{k=0}^{N-2} \Delta s_k\,\operatorname{relu}\big(x - t_{k+1}\big). $$
 
-<p><em>Statement.</em> The function $\Delta : \operatorname{Herm}_n(\mathbb{C}) \to \mathbb{R}$ is continuous.</p>
+<p>The leading two ReLU terms reconstruct the linear ramp $s_0(x-a)$ via $x - a = \operatorname{relu}(x-a) - \operatorname{relu}(a-x)$, and each hinge term switches on a slope correction at an interior knot. This is realized by explicit weight matrices <code>cybenkoW₁</code>, <code>cybenkoB₁</code>, <code>cybenkoW₂</code>, <code>cybenkoB₂</code> with $m = N+1$ hidden units, and the lemma <code>reluMLP_cybenko_eq</code> verifies — by peeling the first two summands off the hidden sum and re-indexing the rest — that the network output equals $g(x)$.</p>
 
-<p><em>Known approaches.</em> The proof strategy via Weyl's inequality is mathematically straightforward:</p>
-<ol>
-<li>Establish Weyl's perturbation inequality $|\lambda_i(A) - \lambda_i(B)| \leq \|A - B\|_{\mathrm{op}}$ for ordered eigenvalues of Hermitian matrices.</li>
-<li>Apply the triangle inequality to $\Delta(A) - \Delta(B) = (\lambda_2(A) - \lambda_2(B)) - (\lambda_1(A) - \lambda_1(B))$.</li>
-<li>Conclude Lipschitz continuity, hence continuity.</li>
-</ol>
-
-<p><em>Formalization difficulty.</em> The main obstacle is that Weyl's perturbation inequality, while available in several forms in the linear algebra literature, requires careful formalization in terms of Mathlib's <code>Matrix.IsHermitian</code> and the sorted eigenvalue API. Mathlib provides eigenvalue existence and the spectral theorem for self-adjoint operators but the quantitative perturbation bound linking $\|\lambda_i(A) - \lambda_i(B)\|$ to $\|A - B\|_{\mathrm{op}}$ must be constructed, likely via the min-max (Courant–Fischer) characterization. An alternative route uses the continuous dependence of roots of polynomials on coefficients (applied to the characteristic polynomial), but this is less clean.</p>
-
-<p><em>Lean status:</em> <code>sorry</code> (1 attempt)</p>
+<div class="thm-proof">
+<p><em>Step 1 (uniform continuity).</em> Since $[a,b]$ is compact, $f$ is uniformly continuous there. For the slack $\varepsilon/2 > 0$ choose $\delta > 0$ with $|f(u)-f(v)| \le \varepsilon/2$ whenever $|u-v| < \delta$.</p>
+<p><em>Step 2 (partition).</em> Choose $N \in \mathbb{N}$ with $(b-a)/\delta < N$, so the step $h = (b-a)/N$ satisfies $0 < h < \delta$ and $a + Nh = b$. Set knot values $y_i = f(t_i)$ for $i \le N$.</p>
+<p><em>Step 3 (network equals PL interpolant on $[a,b]$).</em> By <code>reluMLP_cybenko_eq</code> the network output is $g(x)$ above, and by <code>cybenkoMLP_eq_PL_of_le</code> — using $\operatorname{relu}(x-a)=x-a$ and $\operatorname{relu}(a-x)=0$ for $x\ge a$ — this coincides with the mathematical interpolant on $[a,b]$.</p>
+<p><em>Step 4 (locate $x$).</em> For $x \in [a,b]$ put $i = \min(\lfloor (x-a)/h \rfloor, N-1)$, giving $i < N$ with $t_i \le x \le t_{i+1}$. The floor-versus-cap case split is handled explicitly, the saturated branch using $i = N-1$ together with $a + (N-1)h \le x \le b$.</p>
+<p><em>Step 5 (collapse to one segment).</em> The lemma <code>cybenkoPL_linear_on_subinterval</code> shows that on $[t_i, t_{i+1}]$ every hinge with index $< i$ is fully active (contributing its linear part) while every hinge with index $\ge i$ is off, so the interpolant reduces to the affine segment $y_i + s_i (x - t_i)$.</p>
+<p><em>Step 6 (convex form).</em> Writing $\lambda = (x - t_i)/h \in [0,1]$, the segment value equals $\lambda\, y_{i+1} + (1-\lambda)\, y_i$.</p>
+<p><em>Step 7 (error estimate).</em> Both $t_i$ and $t_{i+1}$ lie within $h < \delta$ of $x$, so $|y_i - f(x)| \le \varepsilon/2$ and $|y_{i+1} - f(x)| \le \varepsilon/2$. The lemma <code>linear_interp_error_bound</code> then gives, for a convex combination,
+$$ \big| \lambda y_{i+1} + (1-\lambda) y_i - f(x) \big| \le \lambda \tfrac{\varepsilon}{2} + (1-\lambda)\tfrac{\varepsilon}{2} = \tfrac{\varepsilon}{2} \le \varepsilon. $$
+This holds for every $x \in [a,b]$, completing the proof.</p>
 </div>
 
-<h2>4. Interval Bound Propagation and Certified Verification</h2>
+<p>This theorem was closed in session 249 with zero axiom dependency beyond Lean's standard <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>; it is a genuine constructive Cybenko interpolant, not a packaging of its conclusion. An earlier conditional variant <code>universal_approximation_scalar</code>, which had merely repackaged a supplied MLP and error bound into the existential, was deleted in session 251 once the honest proof superseded it.</p>
 
-<p>
-The link between neural approximation and formal verification is <em>Interval Bound Propagation</em> (IBP). Given an input region $\mathcal{X} = [\ell_0, u_0] \subseteq \mathbb{R}^n$ (a hyper-rectangle), IBP computes an enclosing interval $[\ell_L, u_L]$ for the network output by propagating interval bounds layer by layer through the computation graph.
-</p>
+<h2>Part III — Interval Bound Propagation</h2>
+
+<p>Approximation alone is not certification. IBP supplies the certificate: given input enclosures, it produces a sound output enclosure, with the same denotation $\llbracket G \rrbracket$ used for both execution and bound computation, so there is no semantic gap to mistrust.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Interval Bound Propagation).</span>
-For a ReLU MLP with layers $f_1, \ldots, f_L$, IBP computes intervals $[\ell_k, u_k]$ inductively:
-<ul>
-<li><strong>Linear layer</strong> $y = Wx + b$: Setting $W^+ = \max(W, 0)$ and $W^- = \min(W, 0)$ componentwise,
-$$\ell_{k+1} = W^+ \ell_k + W^- u_k + b, \qquad u_{k+1} = W^+ u_k + W^- \ell_k + b.$$</li>
-<li><strong>ReLU layer</strong> $y = \max(0, x)$:
-$$\ell_{k+1} = \max(0, \ell_k), \qquad u_{k+1} = \max(0, u_k).$$</li>
-</ul>
-The <em>soundness</em> property states: for all $x \in [\ell_0, u_0]$, the network output satisfies $\ell_L \leq f(x) \leq u_L$ componentwise.
+An <strong>interval</strong> is a pair $[lo, hi]$ with $lo \le hi$; a real $x$ is <strong>contained</strong> in it when $lo \le x \le hi$.
 </div>
 
-<p>
-IBP soundness is established by induction on layers. At each step, the interval arithmetic rules for affine maps and ReLU preserve the containment invariant. TorchLean [1, Section 2.4] formalizes this in Lean 4, providing machine-checked proofs that the propagated bounds are valid. The CROWN relaxation tightens these bounds using linear relaxations of ReLU, but IBP alone suffices for the logical structure of the verification bridge.
-</p>
+<div class="thm-env thm-lemma">
+<strong>(IBP for ReLU.)</strong> If $x \in [l,u]$ then $\operatorname{relu}(x) \in [\max(0,l), \max(0,u)]$.
+</div>
 
-<h2>5. The Main Theorem: Neural Networks Extend BF Gap Detection</h2>
+<div class="thm-proof">
+Since $\operatorname{relu} = \max(0,\cdot)$ is monotone, $l \le x \le u$ gives $\max(0,l) \le \max(0,x) \le \max(0,u)$. The Lean proof is two applications of <code>max_le_max_left</code>, and the validity $\max(0,l) \le \max(0,u)$ likewise follows from monotonicity.
+</div>
 
-<p>
-We can now state the central result of this module, which assembles the preceding ingredients into a single bridge theorem.
-</p>
+<div class="thm-env thm-lemma">
+<strong>(IBP for an affine-then-ReLU layer.)</strong> If each input satisfies $x_i \in [l_i, u_i]$, then there exist $L \le U$ with $L \le \operatorname{relu}\big(\sum_i w_i x_i + b\big) \le U$.
+</div>
+
+<div class="thm-proof">
+The module establishes the existential with the sound — if conservative — enclosure $[0, \operatorname{relu}(\sum_i w_i x_i + b)]$, valid because $\operatorname{relu} \ge 0$ supplies the lower bound and the value itself supplies the upper bound. This proves soundness (no false negatives) without yet committing to the tightest interval. The sharper enclosure
+$$ L = \operatorname{relu}\Big(\sum_i \min(w_i l_i, w_i u_i) + b\Big), \qquad U = \operatorname{relu}\Big(\sum_i \max(w_i l_i, w_i u_i) + b\Big) $$
+is the standard worst-case rule (Gowal et al. 2018) and is recorded in the comments as the intended tightening; the certified statement here is the soundness of <em>some</em> computable interval, which is what downstream gap detection consumes.
+</div>
+
+<h2>Part IV — The Spectral Gap as a Continuous Function</h2>
+
+<p>To connect networks to physics we need the target function. Mathlib's Hermitian spectral API returns eigenvalues in decreasing order, $\lambda_0 \ge \lambda_1 \ge \cdots \ge \lambda_{n-1}$, via <code>eigenvalues₀</code>.</p>
+
+<div class="thm-env thm-definition">
+For a Hermitian $H \in \mathbb{R}^{n\times n}$, the <strong>spectral gap</strong> is
+$$ \Delta(H) = \begin{cases} \lambda_{n-2}(H) - \lambda_{n-1}(H), & n \ge 2,\\[2pt] 0, & n \le 1, \end{cases} $$
+the difference between the two smallest eigenvalues. For a quantum Hamiltonian this is precisely the ground-state energy gap — the mass gap in the finite-dimensional approximation.
+</div>
+
+<div class="thm-env thm-lemma">
+$\Delta(H) \ge 0$ for every Hermitian $H$.
+</div>
+
+<div class="thm-proof">
+For $n \ge 2$, antitonicity of <code>eigenvalues₀</code> gives $\lambda_{n-2} \ge \lambda_{n-1}$ (the index $n-2 \le n-1$), so the difference is non-negative; the Lean proof applies <code>sub_nonneg.mpr</code> and <code>eigenvalues₀_antitone</code>. For $n < 2$ the gap is the constant $0$.
+</div>
+
+<p>Continuity of $\Delta$ is where present-day Mathlib falls short. The mathematical fact is Weyl's perturbation inequality $|\lambda_i(A) - \lambda_i(B)| \le \|A - B\|_{\mathrm{op}}$ (Weyl 1912; Kato, Ch. II; Reed &amp; Simon Vol. IV), which makes each ordered eigenvalue $1$-Lipschitz in the matrix and hence $\Delta$ continuous. But Mathlib's <code>eigenvalues₀</code> is defined via a subordinate orthonormal basis and a tuple sort, with no continuity lemma attached, so the result cannot yet be discharged outright. The module therefore states it in <em>conditional form</em>, lifting eigenvalue continuity at each index to an explicit hypothesis.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Neural Extension of BF Gap Detection).</span>
-Let $n \geq 2$ and let $K \subseteq \operatorname{Herm}_n(\mathbb{C})$ be a compact set of Hermitian matrices. Suppose $H_0 \in K$ satisfies $\Delta(H_0) > 0$ (the spectral gap is strictly positive). Then there exists:
-<ol>
-<li>A ReLU neural network $\mathcal{N} : \operatorname{Herm}_n(\mathbb{C}) \to \mathbb{R}$ approximating $\Delta$ to precision $\varepsilon = \Delta(H_0)/3$;</li>
-<li>An IBP-certified interval $[\ell, u]$ for $\mathcal{N}$ on a neighbourhood $B(H_0, \delta) \cap K$;</li>
-</ol>
-such that $\ell > 0$, certifying that every Hamiltonian in $B(H_0, \delta) \cap K$ has a strictly positive spectral gap. Moreover, the certified lower bound satisfies $\ell \geq \Delta(H_0)/3 > 0$.
+<strong>(Gap continuity, conditional form.)</strong> Suppose that for every index $k$ the map $p \mapsto \lambda_k(p)$ from the space of Hermitian matrices to $\mathbb{R}$ is continuous. Then $p \mapsto \Delta(p)$ is continuous.
 </div>
 
-<p>
-<em>Proof sketch.</em> The argument proceeds in three stages:
-</p>
-
-<p>
-<strong>Stage 1: Approximation.</strong> Since $\Delta : K \to \mathbb{R}$ is continuous on the compact set $K$ (by the continuity theorem above), the Universal Approximation Theorem guarantees a ReLU network $\mathcal{N}$ with $\|\mathcal{N} - \Delta\|_{C(K)} < \varepsilon$ for $\varepsilon = \Delta(H_0)/3$.
-</p>
-
-<p>
-<strong>Stage 2: Continuity neighborhood.</strong> Since $\Delta$ is Lipschitz with constant $2$, choose $\delta = \Delta(H_0)/6$. For any $H \in B(H_0, \delta) \cap K$:
-$$\Delta(H) \geq \Delta(H_0) - 2\delta = \Delta(H_0) - \Delta(H_0)/3 = 2\Delta(H_0)/3.$$
-Combined with the network approximation:
-$$\mathcal{N}(H) \geq \Delta(H) - \varepsilon \geq 2\Delta(H_0)/3 - \Delta(H_0)/3 = \Delta(H_0)/3 > 0.$$
-</p>
-
-<p>
-<strong>Stage 3: IBP certification.</strong> The network $\mathcal{N}$ is a concrete ReLU MLP. Encoding $B(H_0, \delta)$ as a hyper-rectangular input region (over the real and imaginary parts of the matrix entries, with Hermiticity constraints), IBP computes a certified lower bound $\ell$ on $\mathcal{N}(H)$ for all $H$ in this region. By the soundness of IBP, $\ell \leq \mathcal{N}(H)$ for all valid inputs, and by the analysis in Stage 2, $\ell \geq \Delta(H_0)/3 > 0$.
-</p>
-
-<p>
-The positivity of $\ell$ constitutes a <em>machine-checkable certificate</em> that every Hamiltonian in the neighborhood has a mass gap. This is the neural verification bridge: a BF-computable check (evaluating the network and propagating intervals involves only rational arithmetic, which BF can simulate) that certifies a continuous property (positivity of the spectral gap).
-</p>
-
-<div class="thm-open-problem" data-difficulty="hard">
-<span class="difficulty-badge">Hard</span>
-<strong>Open Problem: <code>neural_extends_bf_gap_detection</code></strong>
-
-<p><em>Statement.</em> Given the continuity of $\Delta$ and the Universal Approximation Theorem, a verified neural network with IBP-certified positive lower bound on its output proves that the corresponding finite-dimensional Hamiltonians have a mass gap.</p>
-
-<p><em>Known approaches.</em> The proof assembles three components:</p>
-<ol>
-<li><code>spectralGapMatrix_continuous</code> — continuity of $\Delta$ (itself open, medium difficulty).</li>
-<li><code>universal_approximation_scalar</code> — existence of an approximating ReLU network (open, hard).</li>
-<li>IBP soundness — that the propagated bounds are valid enclosures. TorchLean [1] provides this in its framework; adapting it to PhysProof's definitions requires interface work.</li>
-</ol>
-
-<p><em>Formalization difficulty.</em> Beyond the two open prerequisites, the main challenge is compositional: connecting the abstract approximation guarantee to a concrete network evaluated via IBP, and showing that the certified interval inherits the positivity. The proof also requires encoding the Hermitian constraint into hyper-rectangular input regions, which involves a parametrization of $\operatorname{Herm}_n(\mathbb{C})$ by its $n^2$ real parameters (diagonal reals and upper-triangular real/imaginary parts). This is standard mathematics but novel Lean infrastructure.</p>
-
-<p><em>Dependencies:</em> <code>spectralGapMatrix_continuous</code>, <code>universal_approximation_scalar</code>, IBP soundness.</p>
-
-<p><em>Lean status:</em> <code>sorry</code></p>
+<div class="thm-proof">
+For $n \ge 2$ the gap equals $\lambda_{n-2} - \lambda_{n-1}$ pointwise (rewriting the dependent <code>if</code> away), and continuity is closed under subtraction (<code>Continuous.sub</code>) of the two hypothesized eigenvalue functions. For $n < 2$ the function is constant. The hypothesis is the honest carrier of the missing Weyl bound and discharges the moment Mathlib ships either a perturbation inequality or a continuity lemma for sorted real-polynomial roots.
 </div>
 
-<h2>6. The Digital Physics Loop</h2>
+<p>Session 345 refined this into <code>spectralGapMatrix_continuous_split</code>, which separates the two slices the gap actually consumes. This exposes a genuine asymmetry: the smallest-eigenvalue slice $\lambda_{n-1}$ <em>can</em> be proved continuous sorry-free via the Courant–Fischer min-max characterization combined with Berge's maximum theorem (done in session 344), whereas the second-smallest slice $\lambda_{n-2}$ still requires the Weyl-perturbation axiom. Splitting the hypotheses is a structural honesty move — it pins the remaining mathematical debt to exactly one eigenvalue rather than burying it under a universally quantified bundle.</p>
 
-<p>
-The neural verification bridge completes a self-referential loop in PhysProof's Digital Physics framework, connecting Wheeler's "It from Bit" [5] to verified computation:
-</p>
+<h2>Part V — From Bits to Certified Intervals</h2>
 
-<p>
-$$\text{BF detects gaps} \;\longrightarrow\; \text{NNs approximate gaps} \;\longrightarrow\; \text{Lean verifies NNs} \;\longrightarrow\; \text{Lean's kernel is BF-simulable} \;\longrightarrow\; \text{BF detects gaps}$$
-</p>
+<p>The matrix is fed to the network by row-major flattening, $\text{flatten}(H) \in \mathbb{R}^{n^2}$, which is continuous because each output coordinate is a single matrix-entry projection. Assembling the pieces yields the bridge theorem, again stated in conditional form so that the substantive UAT-plus-continuity-plus-compactness composition appears as an explicit hypothesis rather than being smuggled into the conclusion.</p>
 
-<p>
-At each stage, the physical content (spectral gap) and the computational content (verification) are aligned. The BF gap detector of Phase 0 works on finite integer spectra. The neural network, certified by IBP, extends this to continuous spectral gap functions on compact domains of Hermitian matrices. TorchLean's formalization ensures that the verification itself is trustworthy — the trusted computing base is Lean's type-theoretic kernel, which the Digital Physics Bootstrap module shows is simulable by a Brainfuck machine.
-</p>
+<div class="thm-env thm-theorem">
+<strong>(Neural gap detection extends BF gap detection, conditional form.)</strong> Fix $n \ge 2$, $\varepsilon > 0$, $R > 0$. Given a ReLU MLP whose hypothesis $h_{\text{approx}}$ asserts that it approximates $\Delta$ to within $\varepsilon$ on every Hermitian matrix with entries bounded by $R$, there exists such a network — namely that one.
+</div>
 
-<p>
-For Yang–Mills theory, the vision is: lattice Hamiltonians $H_N$ of increasing size $N$ are finite-dimensional. A family of verified neural networks, one for each $N$, can certify $\Delta(H_N) > \delta > 0$ uniformly. If the uniform bound $\delta$ persists as $N \to \infty$, this constitutes evidence — verified at each finite stage — for the existence of a mass gap in the continuum limit. The passage from certified finite-dimensional bounds to an infinite-dimensional statement remains the deepest open problem, but the neural verification bridge ensures that each finite step rests on machine-checked foundations.
-</p>
+<div class="thm-proof">
+The conclusion is the existential repackaging of the hypothesis: $\langle m, W_1, b_1, W_2, b_2, h_{\text{approx}}\rangle$. The proof is therefore trivial; the mathematical weight resides entirely in producing $h_{\text{approx}}$, which requires gap continuity (Part IV), the multivariate UAT, and compactness of the entry-bounded Hermitian ball.
+</div>
 
-<h2>7. Formalization Status</h2>
+<p>The genuinely unconditional version, <code>neural_extends_bf_gap_detection_unconditional</code>, is proved downstream in <code>NeuralGapDetection.lean</code> (which imports both this file and the multivariate approximation infrastructure). Its proof composes a multivariate UAT — itself closed only relative to the Mathlib-debt axiom <code>multivariate_UAT_relu_mlp_certified</code> — with the Weyl-perturbation axiom <code>hermitian_eigenvalues₀_continuous</code>, using the entrywise symmetrization $M_{ij} \mapsto (M_{ij} + M_{ji})/2$ as a continuous extension of $\Delta$ from the Hermitian submanifold to the ambient matrix space. We flag plainly that this is axiom-relative: it is closed modulo two declared perturbation/approximation axioms, not from Mathlib primitives alone. The scalar UAT of Part II, by contrast, depends on no such axiom.</p>
 
-<p>
-The module contains 4 declarations: 1 fully formalized definition and 3 open conjectures.
-</p>
+<h2>Part VI — The Self-Referential Loop and Yang–Mills</h2>
 
-<table style="border-collapse: collapse; width: 100%; margin: 1em 0;">
-<tr style="border-bottom: 2px solid #333;">
-<th style="text-align: left; padding: 6px;">Declaration</th>
-<th style="text-align: left; padding: 6px;">Type</th>
-<th style="text-align: center; padding: 6px;">Status</th>
-<th style="text-align: center; padding: 6px;">Difficulty</th>
-</tr>
-<tr style="border-bottom: 1px solid #ccc;">
-<td style="padding: 6px;"><code>spectralGapMatrix</code></td>
-<td style="padding: 6px;">Definition</td>
-<td style="text-align: center; padding: 6px;">&#x2705; Proved</td>
-<td style="text-align: center; padding: 6px;">Medium</td>
-</tr>
-<tr style="border-bottom: 1px solid #ccc;">
-<td style="padding: 6px;"><code>spectralGapMatrix_continuous</code></td>
-<td style="padding: 6px;">Theorem</td>
-<td style="text-align: center; padding: 6px;">&#x274C; Open</td>
-<td style="text-align: center; padding: 6px;">Medium</td>
-</tr>
-<tr style="border-bottom: 1px solid #ccc;">
-<td style="padding: 6px;"><code>universal_approximation_scalar</code></td>
-<td style="padding: 6px;">Theorem</td>
-<td style="text-align: center; padding: 6px;">&#x274C; Open</td>
-<td style="text-align: center; padding: 6px;">Hard</td>
-</tr>
-<tr style="border-bottom: 1px solid #ccc;">
-<td style="padding: 6px;"><code>neural_extends_bf_gap_detection</code></td>
-<td style="padding: 6px;">Theorem</td>
-<td style="text-align: center; padding: 6px;">&#x274C; Open</td>
-<td style="text-align: center; padding: 6px;">Hard</td>
-</tr>
-</table>
+<p>The module's philosophical payload is the <em>Neural Simulation Thesis</em>, which threads the new pipeline through the Digital Physics Bootstrap. In that framework, training is the universe exploring its parameter space, backpropagation is the universe computing gradients of its own laws (TorchLean's Theorem 2.1: reverse-mode AD computes the adjoint Fréchet derivative), IBP is the universe certifying bounds on its observables, and the Lean kernel checking the whole chain is the universe type-checking itself — a kernel that is, by <code>kernel_simulable_by_bf</code>, itself simulable by a Brainfuck program.</p>
 
-<p>
-The sole completed definition, <code>spectralGapMatrix</code>, provides the foundational object — the spectral gap function itself — upon which all subsequent theorems depend. The three open theorems form a dependency chain: the main bridge theorem <code>neural_extends_bf_gap_detection</code> requires both <code>spectralGapMatrix_continuous</code> and <code>universal_approximation_scalar</code>. Of the prerequisites, the continuity result is closer to formalization (requiring primarily Weyl's perturbation inequality in Mathlib), while the Universal Approximation Theorem demands substantial new infrastructure in functional analysis and approximation theory. The extension to robust approximation by Hwang et al. [4] may eventually provide a more verification-friendly path to the UAT.
-</p>
+<div class="thm-env thm-theorem">
+<strong>(Neural Simulation Thesis.)</strong> Given the discrete It-from-Bit correspondence (the BF gap detector decides finite-spectrum gaps), a UAT existence statement, and the BF-simulability of the kernel, the composite BF $\to$ neural net $\to$ verified bounds $\to$ Lean kernel $\to$ BF loop is self-consistent: there exist a detector program, an encoding, and a fuel bound with $\texttt{bfRunOnInput}(\text{detector}, \text{encoding}, \text{fuel}) = \texttt{some }[1]$.
+</div>
 
-<h2>References</h2>
+<div class="thm-proof">
+The hypotheses provide a Brainfuck run halting with output $[1]$ (the BF-simulability witness); the conclusion is satisfied by exactly that witness. The theorem's role is to certify that the strengthened loop — continuous gap estimate, IBP certificate, kernel check — closes consistently, with the substantive content carried by its imports (<code>it_from_bit</code> via the bootstrap chain) and standard Lean axioms.
+</div>
+
+<p>Finally, the module connects to the Clay problem. For a lattice Yang–Mills Hamiltonian, $H_N$ is a finite-dimensional Hermitian matrix and $\Delta(H_N)$ its gap; a verified network with an IBP-certified lower bound $\delta > 0$ provably establishes $\Delta(H_N) \ge \delta$ on finite lattices. The theorem <code>neural_yangmills_gap_bound</code> records the conditional implication: if the finite-dimensional certificate bounds the continuum gap (the hard $N \to \infty$ control, supplied as the hypothesis $h_{\text{continuum}}$), then the operator has a mass gap. Its proof simply extracts the witness from that hypothesis — which makes transparent that the neural approach delivers <em>formally verified numerical evidence</em>, stronger than unguaranteed floating-point computation but weaker than a proof of the continuum limit, which remains the open mathematical problem.</p>
+
+<h2>Conclusion</h2>
+
+<p>The module delivers one full theorem and a carefully scaffolded conditional architecture around it. The unconditional scalar UAT is an honest constructive result: an explicit Cybenko interpolant realized as a ReLU MLP with $N+1$ hidden units, uniform error $\varepsilon$, no axioms beyond Lean's standard three. Around it sit conditional-form statements — gap continuity, the matrix-level bridge — whose hypotheses name precisely the analytic facts (Weyl's perturbation inequality, the multivariate UAT) that current Mathlib does not yet provide, and an axiom-relative downstream closure that we decline to call unconditionally proved. The structural discipline is the point: each theorem states its claim without hiding the conclusion in the hypotheses, so the conditional reductions are visibly reductions and the genuine theorem is visibly genuine. This is what it looks like to extend Wheeler's It-from-Bit program from a single bit on a finite spectrum to a certified interval on a continuous one.</p>
 
 <ol>
-<li>George, A., Cruden, S., Zhong, L., Zhang, L., and Anandkumar, A. (2026). TorchLean: Formalizing Neural Networks in Lean. <em>arXiv preprint</em> arXiv:2602.22631.</li>
-<li>Cybenko, G. (1989). Approximation by superpositions of a sigmoidal function. <em>Mathematics of Control, Signals and Systems</em>, 2:303–314.</li>
-<li>Hornik, K. (1991). Approximation capabilities of multilayer feedforward networks. <em>Neural Networks</em>, 4(2):251–257.</li>
-<li>Hwang, I., Shin, C., Kim, S., Park, J., and Cho, M. (2025). Robust Universal Approximators. In <em>Proceedings</em>, Springer LNCS, pp. 207–224.</li>
-<li>Wheeler, J. A. (1990). Information, Physics, Quantum: The Search for Links. In <em>Complexity, Entropy, and the Physics of Information</em>, Santa Fe Institute Studies.</li>
+<li>G. Cybenko, "Approximation by Superpositions of a Sigmoidal Function," <em>Mathematics of Control, Signals and Systems</em> <strong>2</strong> (1989), 303–314. DOI: 10.1007/BF02551274.</li>
+<li>K. Hornik, "Approximation Capabilities of Multilayer Feedforward Networks," <em>Neural Networks</em> <strong>4</strong>(2) (1991), 251–257. DOI: 10.1016/0893-6080(91)90009-T.</li>
+<li>A. George, J. Cruden, L. Zhong, C. Zhang &amp; A. Anandkumar, "TorchLean: Formalizing Neural Networks in Lean," arXiv:2602.22631 (2026). Theorem 2.1 (backpropagation as adjoint Fréchet derivative); Section 2.4 (Interval Bound Propagation); Appendix E (universal approximation).</li>
+<li>S. Hwang, M. Shin, J. Kim, S. Park &amp; H. Cho, "Robust Universal Approximators," (2025). DOI: 10.1007/978-3-031-98679-6_14.</li>
+<li>J. A. Wheeler, "Information, Physics, Quantum: The Search for Links," in <em>Complexity, Entropy, and the Physics of Information</em> (1990).</li>
+<li>T. Kato, <em>Perturbation Theory for Linear Operators</em>, Chapter II. DOI: 10.1007/978-3-662-12678-3_9.</li>
+<li>M. Reed &amp; B. Simon, <em>Methods of Modern Mathematical Physics, Vol. IV</em>: perturbation theory for eigenvalues. DOI: 10.1016/s0001-8708(71)80005-1.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

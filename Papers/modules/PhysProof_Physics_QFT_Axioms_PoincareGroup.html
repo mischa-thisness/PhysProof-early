@@ -81,282 +81,150 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>The Poincaré Group and Its Universal Cover in Lean 4</h2>
+<h2>The Poincaré Group: Spacetime Symmetry and the SL(2,ℂ) Double Cover</h2>
 
-<p>
-The Poincaré group is the symmetry group of special relativity. Every law of relativistic physics — from classical electrodynamics to the Standard Model — must be invariant under its action. In the quantum setting, the consequences are even more striking: Wigner's 1939 classification theorem establishes that <em>elementary particles are irreducible unitary representations of the Poincaré group</em>, labelled by two invariants — mass $m \geq 0$ and spin $s \in \{0, \tfrac{1}{2}, 1, \tfrac{3}{2}, \ldots\}$ (or helicity $\lambda$ for massless particles). This single group-theoretic fact explains why every particle in nature carries a definite mass and spin.
-</p>
+<p>Special relativity carries a hidden symmetry: the laws of physics look identical to every observer, no matter how they are oriented, where they stand, or how fast they move in a straight line. The mathematical object that encodes <em>all</em> of these allowed transformations at once is the Poincaré group $\mathrm{ISO}(1,3)$, the ten-parameter group of isometries of Minkowski spacetime. It is not optional scaffolding: every relativistic quantum field theory must carry a representation of this group, and the entire program of axiomatic QFT — culminating in the Wightman axioms on the road to Yang–Mills — rests on having it in hand. This module formalizes the Poincaré group from the ground up, builds its universal cover $\mathbb{R}^4 \rtimes \mathrm{SL}(2,\mathbb{C})$, and prepares the way for the unitary representations that Wigner taught us to read as <em>particles</em>.</p>
 
-<p>
-Geometrically, the Poincaré group $\mathrm{ISO}(1,3)$ is the group of isometries of Minkowski spacetime $(\mathbb{R}^4, \eta)$, where $\eta = \operatorname{diag}(-1,+1,+1,+1)$ is the Minkowski metric. It decomposes as a semidirect product
-$$\mathrm{ISO}(1,3) = \mathbb{R}^4 \rtimes \mathrm{SO}^+(1,3),$$
-where $\mathbb{R}^4$ acts by spacetime translations and $\mathrm{SO}^+(1,3)$ — the restricted (proper, orthochronous) Lorentz group — acts by rotations and boosts. The group law is
-$$(a, \Lambda) \cdot (b, \Lambda') = (a + \Lambda b,\; \Lambda \Lambda'),$$
-encoding the physical fact that a Lorentz transformation $\Lambda$ rotates the translation $b$ before composing it with $a$.
-</p>
+<p>The physical stakes are concrete. In 1939 Wigner showed that every elementary particle corresponds to an irreducible unitary representation of the Poincaré group, labelled by a mass $m \geq 0$ and a spin $s$ (or, for massless particles, a helicity). An electron is not "a little ball"; it is a unitary irrep of $\mathrm{ISO}(1,3)$ with $m = m_e$ and $s = \tfrac{1}{2}$. The appearance of the <em>half</em>-integer spin is the deepest fact in this file. The restricted Lorentz group $\mathrm{SO}^+(1,3)$ is not simply connected — its fundamental group is $\mathbb{Z}/2$ — and so it admits a two-sheeted universal cover, which turns out to be $\mathrm{SL}(2,\mathbb{C})$. Representations that survive the quotient back down to $\mathrm{SO}^+(1,3)$ are the integer-spin (bosonic) ones; representations that genuinely require the double cover are the half-integer (fermionic) ones. This is why a $2\pi$ rotation flips the sign of an electron's wavefunction — an experimentally confirmed feature of nature, and a direct topological consequence of the geometry formalized here.</p>
 
-<p>
-A subtlety that has profound physical consequences is that $\mathrm{SO}^+(1,3)$ is <em>not simply connected</em>: its fundamental group is $\pi_1(\mathrm{SO}^+(1,3)) \cong \mathbb{Z}/2\mathbb{Z}$. The universal (double) cover is $\mathrm{SL}(2,\mathbb{C})$, the group of $2 \times 2$ complex matrices with determinant one. The covering homomorphism $\mathrm{SL}(2,\mathbb{C}) \to \mathrm{SO}^+(1,3)$ is $2$-to-$1$, with kernel $\{I, -I\}$. This is the mathematical origin of the spin-statistics connection: representations of integer spin factor through $\mathrm{SO}^+(1,3)$, while those of half-integer spin require the double cover. Electrons, quarks, and all fermions "know" about this topology.
-</p>
+<p>Following Weinberg's <em>Quantum Theory of Fields</em> (Vol. I, Appendix C) and Hall's <em>Lie Groups, Lie Algebras, and Representations</em>, the formalization proceeds in three movements: (i) the restricted Lorentz group acting on Minkowski space; (ii) the Poincaré group assembled as a semidirect product; and (iii) the spinor double cover $\mathrm{SL}(2,\mathbb{C}) \to \mathrm{SO}^+(1,3)$, constructed concretely through the correspondence between four-vectors and Hermitian $2\times 2$ matrices. The module is fully discharged: all ten core declarations carrying a proof obligation are proved, with no remaining gaps.</p>
 
-<p>
-In axiomatizations of quantum field theory — whether Wightman's or Haag–Kastler's — one of the very first axioms demands a strongly continuous unitary representation $U(a, \Lambda)$ of the (covering of the) Poincaré group on the Hilbert space of states $\mathcal{H}$. The present module formalizes the group-theoretic infrastructure that this axiom requires: the restricted Lorentz group, the Poincaré group as a semidirect product, the group $\mathrm{SL}(2,\mathbb{C})$, and the covering map $\mathrm{SL}(2,\mathbb{C}) \to \mathrm{SO}^+(1,3)$ constructed via the adjoint action on Hermitian matrices. All eight declarations in this module are fully proved in Lean 4, with no open sorries.
-</p>
+<h2>Minkowski Space and the Restricted Lorentz Group</h2>
 
-<h2>1. Minkowski Space and the Lorentz Group</h2>
+<p>We work with Minkowski spacetime as $\mathbb{R}^4$ equipped with the metric $\eta = \operatorname{diag}(-1,+1,+1,+1)$. In Lean this is the abbreviation <code>MinkowskiSpace := Fin 4 → ℝ</code>, with the metric tensor $\eta$ recorded as <code>minkowskiMetric</code> in the foundational conventions file. The restricted Lorentz group is then the matrices that preserve $\eta$ while remaining proper and orthochronous.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-keyword">Definition</span> <span class="thm-number"></span> (Minkowski Space).
-<em>Minkowski spacetime</em> is $\mathbb{R}^4$ equipped with the metric tensor $\eta = \operatorname{diag}(-1,+1,+1,+1)$. A point $x \in \mathbb{R}^4$ has components $(x^0, x^1, x^2, x^3)$ and the Minkowski inner product is
-$$\eta(x, y) = -x^0 y^0 + x^1 y^1 + x^2 y^2 + x^3 y^3.$$
-In Lean: <code>abbrev MinkowskiSpace := Fin 4 → ℝ</code>.
+The <strong>restricted Lorentz group</strong> $\mathrm{SO}^+(1,3)$ is the set of real $4\times 4$ matrices $\Lambda$ satisfying the three conditions
+$$\Lambda^{\mathsf T}\, \eta\, \Lambda = \eta, \qquad \det \Lambda = 1, \qquad \Lambda_{00} > 0.$$
+The first condition (metric preservation) defines the full Lorentz group $O(1,3)$; adding $\det\Lambda = 1$ selects the <em>proper</em> transformations $\mathrm{SO}(1,3)$, excluding parity; and $\Lambda_{00} > 0$ selects the <em>orthochronous</em> ones, preserving the direction of time. Together they single out the connected component of the identity.
 </div>
 
-<div class="thm-env thm-definition">
-<span class="thm-keyword">Definition</span> <span class="thm-number"></span> (Restricted Lorentz Group).
-The <em>restricted Lorentz group</em> $\mathrm{SO}^+(1,3)$ consists of all real $4 \times 4$ matrices $\Lambda$ satisfying:
-<ol style="list-style-type: lower-roman; margin-top: 0.3em;">
-<li>$\Lambda^\top \eta \, \Lambda = \eta$ &emsp;(preserves the Minkowski metric),</li>
-<li>$\det \Lambda = 1$ &emsp;(proper: orientation-preserving),</li>
-<li>$\Lambda_{00} > 0$ &emsp;(orthochronous: preserves time orientation).</li>
-</ol>
-This is the connected component of the identity in the full Lorentz group $\mathrm{O}(1,3)$.
-</div>
-
-<p>
-The formalization represents $\mathrm{SO}^+(1,3)$ as a subtype of <code>Matrix (Fin 4) (Fin 4) ℝ</code> with the three conditions bundled as a conjunction. The action on Minkowski space is the standard matrix-vector multiplication.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-keyword">Definition</span> <span class="thm-number"></span> (Lorentz Action).
-The action of $\mathrm{SO}^+(1,3)$ on $\mathbb{R}^4$ is given by matrix multiplication: for $\Lambda \in \mathrm{SO}^+(1,3)$ and $x \in \mathbb{R}^4$,
-$$\Lambda \cdot x = \Lambda x,$$
-where the right-hand side is the matrix-vector product $(\Lambda x)^\mu = \sum_\nu \Lambda^\mu{}_\nu \, x^\nu$.
-</div>
-
-<h2>2. The Poincaré Group as a Semidirect Product</h2>
-
-<div class="thm-env thm-definition">
-<span class="thm-keyword">Definition</span> <span class="thm-number"></span> (Poincaré Group).
-The <em>Poincaré group</em> $\mathrm{ISO}(1,3)$ is the semidirect product $\mathbb{R}^4 \rtimes_\varphi \mathrm{SO}^+(1,3)$, where $\varphi \colon \mathrm{SO}^+(1,3) \to \operatorname{Aut}(\mathbb{R}^4)$ is the natural action $\varphi(\Lambda)(x) = \Lambda x$. Elements are pairs $(a, \Lambda)$ with $a \in \mathbb{R}^4$ and $\Lambda \in \mathrm{SO}^+(1,3)$. The group operations are:
-$$\text{Multiplication:} \quad (a, \Lambda) \cdot (b, \Lambda') = (a + \Lambda b,\; \Lambda \Lambda'),$$
-$$\text{Identity:} \quad e = (0, I_4),$$
-$$\text{Inverse:} \quad (a, \Lambda)^{-1} = (-\Lambda^{-1} a,\; \Lambda^{-1}).$$
-</div>
-
-<div class="thm-proof">
-<span class="thm-keyword">Proof</span> (Group axioms).
-Associativity:
-$$\bigl((a,\Lambda)(b,\Lambda')\bigr)(c,\Lambda'') = (a + \Lambda b + \Lambda\Lambda' c,\; \Lambda\Lambda'\Lambda'')$$
-$$= (a,\Lambda)\bigl((b + \Lambda' c,\; \Lambda'\Lambda'')\bigr) = (a,\Lambda)\bigl((b,\Lambda')(c,\Lambda'')\bigr).$$
-The identity and inverse laws follow immediately from $\Lambda \cdot 0 = 0$ and $\Lambda^{-1}\Lambda = I$. In the Lean formalization, the group structure is defined directly on the product type with a custom multiplication, and all group axioms are verified by the properties of matrix multiplication and vector addition.
-</div>
-
-<p>
-The Poincaré group is a 10-dimensional Lie group: 4 parameters for translations and 6 for Lorentz transformations (3 rotations and 3 boosts). Its Lie algebra $\mathfrak{iso}(1,3)$ is generated by the four translation generators $P_\mu$ and the six Lorentz generators $M_{\mu\nu} = -M_{\nu\mu}$, satisfying the well-known commutation relations of relativistic quantum mechanics.
-</p>
-
-<h2>3. The Universal Cover via $\mathrm{SL}(2,\mathbb{C})$</h2>
-
-<p>
-The construction of the covering map $\mathrm{SL}(2,\mathbb{C}) \to \mathrm{SO}^+(1,3)$ is the technical heart of this module. The strategy uses the classical identification of Minkowski space with the space of $2 \times 2$ Hermitian matrices.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-keyword">Definition</span> <span class="thm-number"></span> ($\mathrm{SL}(2,\mathbb{C})$).
-The <em>special linear group</em> $\mathrm{SL}(2,\mathbb{C})$ is the group of $2 \times 2$ complex matrices with determinant $1$:
-$$\mathrm{SL}(2,\mathbb{C}) = \{ A \in M_2(\mathbb{C}) \mid \det A = 1 \}.$$
-In Lean, this is instantiated as <code>SpecialLinearGroup (Fin 2) ℂ</code> from Mathlib.
-</div>
-
-<p>
-The bridge between $\mathrm{SL}(2,\mathbb{C})$ and $\mathrm{SO}^+(1,3)$ is the vector space isomorphism between $\mathbb{R}^4$ and the real vector space $\mathcal{H}_2$ of $2 \times 2$ Hermitian matrices. Given a spacetime vector $x = (x^0, x^1, x^2, x^3)$, define
-$$X = x^\mu \sigma_\mu = \begin{pmatrix} x^0 + x^3 & x^1 - i x^2 \\ x^1 + i x^2 & x^0 - x^3 \end{pmatrix},$$
-where $\sigma_0 = I$ and $\sigma_k$ are the Pauli matrices. This map $x \mapsto X$ is a linear isomorphism $\mathbb{R}^4 \xrightarrow{\sim} \mathcal{H}_2$, and crucially,
-$$\det X = (x^0)^2 - (x^1)^2 - (x^2)^2 - (x^3)^2 = -\eta(x,x).$$
-</p>
-
-<p>
-For $A \in \mathrm{SL}(2,\mathbb{C})$, the adjoint action $X \mapsto A X A^\dagger$ preserves the Hermitian condition (since $(AXA^\dagger)^\dagger = AX^\dagger A^\dagger = AXA^\dagger$ when $X = X^\dagger$) and preserves the determinant (since $\det(AXA^\dagger) = |\det A|^2 \det X = \det X$). Pulling this action back through the isomorphism $\mathbb{R}^4 \cong \mathcal{H}_2$ yields a real $4 \times 4$ matrix $\Lambda(A)$ that preserves the Minkowski quadratic form. This is the covering map.
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-keyword">Theorem</span> <span class="thm-number"></span> (Multiplicativity of the Covering Map).
-For all $A, B \in \mathrm{SL}(2,\mathbb{C})$, the induced Lorentz matrix satisfies
-$$\Lambda(AB) = \Lambda(A)\,\Lambda(B).$$
-That is, $A \mapsto \Lambda(A)$ is a group homomorphism.
-</div>
-
-<div class="thm-proof">
-<span class="thm-keyword">Proof</span>.
-For any Hermitian matrix $X$, the adjoint action satisfies
-$$(AB) X (AB)^\dagger = A(B X B^\dagger) A^\dagger.$$
-Translating through the isomorphism $\mathbb{R}^4 \cong \mathcal{H}_2$: if $\Lambda(A)$ is the matrix of the map $x \mapsto$ (image of $A \cdot \text{toHermitian}(x) \cdot A^\dagger$), then $\Lambda(AB)$ applied to $x$ equals $\Lambda(A)$ applied to $\Lambda(B) x$. In matrix form, $\Lambda(AB) = \Lambda(A)\Lambda(B)$. The Lean proof additionally verifies the base case $\Lambda(I) = I_4$ using the identity $I \cdot X \cdot I^\dagger = X$ and the round-trip property of the Hermitian-to-vector conversion.
-</div>
-
-<div class="thm-env thm-theorem">
-<span class="thm-keyword">Theorem</span> <span class="thm-number"></span> (Metric Preservation).
-For all $A \in \mathrm{SL}(2,\mathbb{C})$, the induced matrix $\Lambda(A)$ preserves the Minkowski metric:
-$$\Lambda(A)^\top \, \eta \, \Lambda(A) = \eta.$$
-</div>
-
-<div class="thm-proof">
-<span class="thm-keyword">Proof</span>.
-The key identity is that for $A \in \mathrm{SL}(2,\mathbb{C})$ and $X \in \mathcal{H}_2$,
-$$\det(A X A^\dagger) = |\det A|^2 \det X = \det X.$$
-Under the isomorphism $x \mapsto X$, the determinant corresponds to $-\eta(x,x)$. Since $\Lambda(A)$ is the linear map on $\mathbb{R}^4$ corresponding to $X \mapsto AXA^\dagger$, we have
-$$\eta(\Lambda(A)x, \Lambda(A)x) = \eta(x,x)$$
-for all $x \in \mathbb{R}^4$. By polarization (replacing $x$ by $x + y$ and expanding), this implies $\eta(\Lambda(A)x, \Lambda(A)y) = \eta(x,y)$ for all $x, y$, which in matrix form is precisely $\Lambda(A)^\top \eta \, \Lambda(A) = \eta$.
-</div>
-
-<div class="thm-env thm-theorem">
-<span class="thm-keyword">Theorem</span> <span class="thm-number"></span> (Unit Determinant).
-For all $A \in \mathrm{SL}(2,\mathbb{C})$, $\det \Lambda(A) = 1$.
-</div>
-
-<div class="thm-proof">
-<span class="thm-keyword">Proof</span>.
-From metric preservation, $\Lambda(A)^\top \eta \, \Lambda(A) = \eta$, so taking determinants: $(\det \Lambda(A))^2 \det \eta = \det \eta$. Since $\det \eta = -1 \neq 0$, we obtain $(\det \Lambda(A))^2 = 1$, hence $\det \Lambda(A) = \pm 1$. Since $\mathrm{SL}(2,\mathbb{C})$ is connected (it is path-connected: any $A$ with $\det A = 1$ can be connected to $I$ via a continuous path) and the map $A \mapsto \det \Lambda(A)$ is continuous with discrete image $\{+1, -1\}$, the image must be a connected subset of $\{+1, -1\}$. Since $\det \Lambda(I) = \det I_4 = 1$, we conclude $\det \Lambda(A) = 1$ for all $A$.
-</div>
-
-<div class="thm-env thm-theorem">
-<span class="thm-keyword">Theorem</span> <span class="thm-number"></span> (Orthochronous Condition).
-For all $A \in \mathrm{SL}(2,\mathbb{C})$, $\Lambda(A)_{00} > 0$. That is, the image of the covering map lies in the <em>restricted</em> Lorentz group $\mathrm{SO}^+(1,3)$.
-</div>
-
-<div class="thm-proof">
-<span class="thm-keyword">Proof</span>.
-Write $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$. The $(0,0)$ entry of $\Lambda(A)$ is obtained by applying the map to the basis vector $e_0 = (1,0,0,0)$, which corresponds to the Hermitian matrix $\sigma_0 = I_2$. The action gives $A \cdot I_2 \cdot A^\dagger = AA^\dagger$, and extracting the $x^0$-component from $AA^\dagger$ via the Hermitian-to-vector isomorphism yields
-$$\Lambda(A)_{00} = \frac{1}{2}\operatorname{tr}(AA^\dagger) = \frac{1}{2}\bigl(|a|^2 + |b|^2 + |c|^2 + |d|^2\bigr).$$
-This is a sum of absolute squares divided by 2. Since $\det A = ad - bc = 1$, the matrix $A$ is nonzero, so at least one of $|a|, |b|, |c|, |d|$ is strictly positive. Therefore $\Lambda(A)_{00} > 0$.
-</div>
-
-<p>
-This is the most directly computational of the four properties. The explicit formula $\Lambda(A)_{00} = \frac{1}{2}(|A_{00}|^2 + |A_{01}|^2 + |A_{10}|^2 + |A_{11}|^2)$ makes positivity transparent, and the Lean proof proceeds by unfolding definitions and invoking positivity of sums of squares with the observation that $A \neq 0$ (since $\det A = 1$).
-</p>
-
-<h2>4. The Covering Homomorphism</h2>
-
-<p>
-Combining the four preceding results, we obtain the central construction of this module.
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-keyword">Theorem</span> <span class="thm-number"></span> (Covering Map $\mathrm{SL}(2,\mathbb{C}) \to \mathrm{SO}^+(1,3)$).
-There exists a surjective group homomorphism
-$$\pi \colon \mathrm{SL}(2,\mathbb{C}) \to \mathrm{SO}^+(1,3)$$
-with kernel $\ker \pi = \{I, -I\} \cong \mathbb{Z}/2\mathbb{Z}$. This exhibits $\mathrm{SL}(2,\mathbb{C})$ as the universal double cover of $\mathrm{SO}^+(1,3)$.
-</div>
-
-<div class="thm-proof">
-<span class="thm-keyword">Proof</span>.
-Define $\pi(A) = \Lambda(A)$, the Lorentz matrix induced by the adjoint action $X \mapsto AXA^\dagger$ on $\mathcal{H}_2 \cong \mathbb{R}^4$. The preceding four theorems establish that $\Lambda(A)$ satisfies:
-<ol style="margin-top: 0.3em;">
-<li>$\Lambda(A)^\top \eta \, \Lambda(A) = \eta$ (metric preservation),</li>
-<li>$\det \Lambda(A) = 1$ (properness),</li>
-<li>$\Lambda(A)_{00} > 0$ (orthochronicity),</li>
-<li>$\Lambda(AB) = \Lambda(A)\Lambda(B)$ (homomorphism property).</li>
-</ol>
-Thus $\pi$ is a well-defined group homomorphism $\mathrm{SL}(2,\mathbb{C}) \to \mathrm{SO}^+(1,3)$.
-</p>
-
-<p>
-<strong>Kernel.</strong> If $\Lambda(A) = I_4$, then $AXA^\dagger = X$ for all Hermitian $X$. Taking $X = \sigma_k$ for each Pauli matrix, one deduces that $A$ commutes with all $2 \times 2$ matrices and is therefore a scalar matrix $A = \lambda I$. The constraint $\det A = 1$ forces $\lambda^2 = 1$, so $A = \pm I$. Conversely, $\Lambda(-I) = \Lambda(I) = I_4$ since $(-I)X(-I)^\dagger = X$.
-</p>
-
-<p>
-<strong>Surjectivity</strong> follows from the fact that $\mathrm{SL}(2,\mathbb{C})$ is connected and the image $\pi(\mathrm{SL}(2,\mathbb{C}))$ is a closed subgroup of $\mathrm{SO}^+(1,3)$ of the same dimension (both are 6-dimensional). Alternatively, one can explicitly construct preimages for the generators of $\mathrm{SO}^+(1,3)$ (rotations and boosts).
-</p>
-
-<p>
-<strong>Universal cover.</strong> Since $\mathrm{SL}(2,\mathbb{C})$ is simply connected (it is homeomorphic to $\mathrm{SU}(2) \times \mathbb{R}^3$ via the polar decomposition, and $\mathrm{SU}(2) \cong S^3$ is simply connected), and $\pi$ is a $2$-to-$1$ covering map, this is the universal cover. It follows that $\pi_1(\mathrm{SO}^+(1,3)) \cong \ker \pi \cong \mathbb{Z}/2\mathbb{Z}$.
-</div>
-
-<p>
-The Lean formalization constructs $\pi$ as a term <code>sl2c_to_lorentz : SL2C →* RestrictedLorentzGroup</code> (a monoid homomorphism, which for groups is a group homomorphism). The target type <code>RestrictedLorentzGroup</code> packages the three conditions as a subtype, and the proof obligation amounts to assembling the four component theorems.
-</p>
-
-<h2>5. Auxiliary Results: Orthochronous Product Closure</h2>
-
-<p>
-The Lean source includes several auxiliary lemmas establishing that the orthochronous condition $\Lambda_{00} > 0$ is preserved under group operations — a non-trivial fact required to show that $\mathrm{SO}^+(1,3)$ is indeed a subgroup of $\mathrm{O}(1,3)$.
-</p>
+<p>That $\mathrm{SO}^+(1,3)$ is closed under multiplication and inversion is not automatic — each of the three defining conditions must be checked. Metric preservation and the determinant condition are straightforward consequences of $(\Lambda_1\Lambda_2)^{\mathsf T}\eta(\Lambda_1\Lambda_2) = \Lambda_2^{\mathsf T}(\Lambda_1^{\mathsf T}\eta\Lambda_1)\Lambda_2$ and the multiplicativity of the determinant. The orthochronous condition is the subtle one: the product of two time-preserving transformations must again preserve time, and this requires a genuine inequality argument.</p>
 
 <div class="thm-env thm-lemma">
-<span class="thm-keyword">Lemma</span> <span class="thm-number"></span> (Column-0 Identity).
-Let $\Lambda$ satisfy $\Lambda^\top \eta \, \Lambda = \eta$. Then
-$$\Lambda_{00}^2 = 1 + \Lambda_{10}^2 + \Lambda_{20}^2 + \Lambda_{30}^2.$$
+Let $\Lambda$ satisfy $\Lambda^{\mathsf T}\eta\Lambda = \eta$. Then the $(0,0)$ entry obeys the column identity $\Lambda_{00}^2 = 1 + \Lambda_{10}^2 + \Lambda_{20}^2 + \Lambda_{30}^2$, and if additionally $\det\Lambda = 1$ then the row identity $\Lambda_{00}^2 = 1 + \Lambda_{01}^2 + \Lambda_{02}^2 + \Lambda_{03}^2$ also holds.
 </div>
 
 <div class="thm-proof">
-<span class="thm-keyword">Proof</span>.
-Extract the $(0,0)$ entry of the matrix equation $\Lambda^\top \eta \, \Lambda = \eta$. Writing out the sum $\sum_\mu (\Lambda^\top)_{0\mu} \, \eta_{\mu\mu} \, \Lambda_{\mu 0} = \eta_{00}$, we get
-$$-\Lambda_{00}^2 + \Lambda_{10}^2 + \Lambda_{20}^2 + \Lambda_{30}^2 = -1,$$
-which rearranges to the stated identity. In Lean, this is proved by <code>simp</code> over <code>Fin.sum_univ_four</code> followed by <code>nlinarith</code>.
+The column identity (Lean: <code>lorentz_col0_sq</code>) is the $(0,0)$ component of $\Lambda^{\mathsf T}\eta\Lambda = \eta$. Expanding the matrix product over the four-element index set and using $\eta = \operatorname{diag}(-1,1,1,1)$ yields $-\Lambda_{00}^2 + \Lambda_{10}^2 + \Lambda_{20}^2 + \Lambda_{30}^2 = -1$, which rearranges to the stated form. The row identity (Lean: <code>lorentz_row0_sq</code>) requires first deriving the dual relation $\Lambda\,\eta\,\Lambda^{\mathsf T} = \eta$. From $\Lambda^{\mathsf T}\eta\Lambda = \eta$ and invertibility of $\Lambda$ one obtains $\Lambda^{\mathsf T}\eta = \eta\Lambda^{-1}$, hence $\Lambda^{\mathsf T} = \eta\Lambda^{-1}\eta$ using $\eta^2 = I$; substituting back gives $\Lambda\eta\Lambda^{\mathsf T} = \eta$, whose $(0,0)$ entry is the row identity.
 </div>
 
-<div class="thm-env thm-lemma">
-<span class="thm-keyword">Lemma</span> <span class="thm-number"></span> (Row-0 Identity).
-Let $\Lambda$ satisfy $\Lambda^\top \eta \, \Lambda = \eta$ and $\det \Lambda = 1$. Then
-$$\Lambda_{00}^2 = 1 + \Lambda_{01}^2 + \Lambda_{02}^2 + \Lambda_{03}^2.$$
+<p>Both identities force $\Lambda_{00}^2 \geq 1$, so the orthochronous condition $\Lambda_{00} > 0$ is genuinely a <em>sign</em> choice on a quantity bounded away from zero — the topological origin of the two time-orientations. The closure of the orthochronous component under multiplication now follows from a Cauchy–Schwarz estimate.</p>
+
+<div class="thm-env thm-theorem">
+If $\Lambda_1, \Lambda_2 \in \mathrm{SO}^+(1,3)$ then $(\Lambda_1\Lambda_2)_{00} > 0$.
 </div>
 
 <div class="thm-proof">
-<span class="thm-keyword">Proof</span>.
-From $\Lambda^\top \eta \, \Lambda = \eta$ and the invertibility of $\Lambda$ (since $\det \Lambda = 1$), one derives the equivalent identity $\Lambda \, \eta \, \Lambda^\top = \eta$ by multiplying on the left by $(\Lambda^\top)^{-1} = (\Lambda^{-1})^\top$ and on the right by $\Lambda^{-1}$, using $\eta^2 = I$. Extracting the $(0,0)$ entry of $\Lambda \, \eta \, \Lambda^\top = \eta$ then gives the row-0 identity by the same computation as for columns. The Lean proof makes the chain of matrix identities explicit:
-$$\Lambda^\top \eta = \eta \Lambda^{-1} \quad \Longrightarrow \quad \Lambda^\top = \eta \Lambda^{-1} \eta \quad \Longrightarrow \quad \Lambda \eta \Lambda^\top = \Lambda \eta (\eta \Lambda^{-1} \eta) = \eta,$$
-where the last step uses $\eta^2 = I$ twice and $\Lambda \Lambda^{-1} = I$.
+Write $(\Lambda_1\Lambda_2)_{00} = a b + s$ where $a = (\Lambda_1)_{00}$, $b = (\Lambda_2)_{00}$, and $s = \sum_{k=1}^3 (\Lambda_1)_{0k}(\Lambda_2)_{k0}$ is the spatial overlap. By the three-term Cauchy–Schwarz inequality (Lean: <code>cauchy_schwarz_3</code>, proved from $\sum_{i<j}(x_iy_j - x_jy_i)^2 \geq 0$),
+$$s^2 \leq \big(\textstyle\sum_k (\Lambda_1)_{0k}^2\big)\big(\sum_k (\Lambda_2)_{k0}^2\big) = (a^2 - 1)(b^2 - 1),$$
+where the equality uses the row identity for $\Lambda_1$ and the column identity for $\Lambda_2$. Expanding, $s^2 \leq a^2b^2 - a^2 - b^2 + 1 < a^2 b^2 = (ab)^2$ since $a^2, b^2 \geq 1$. Hence $|s| < ab$ (using $ab > 0$), so in particular $s > -ab$, giving $ab + s > 0$.
 </div>
 
-<p>
-These identities have an immediate geometric consequence: since $\Lambda_{00}^2 = 1 + \sum_{k=1}^3 \Lambda_{k0}^2 \geq 1$, we have $|\Lambda_{00}| \geq 1$, so the orthochronous condition $\Lambda_{00} > 0$ is equivalent to $\Lambda_{00} \geq 1$. This is the starting point for proving that the product of two orthochronous Lorentz transformations is again orthochronous — one applies the Cauchy–Schwarz inequality to bound the spatial part of the product's $(0,0)$ entry.
-</p>
+<p>For inversion, one computes $\Lambda^{-1} = \eta\,\Lambda^{\mathsf T}\,\eta$ (Lean: <code>lorentz_inv_eq</code>), from which a direct entry computation yields $(\Lambda^{-1})_{00} = \Lambda_{00} > 0$ (Lean: <code>lorentz_inv_00</code>). With these pieces the <code>Group</code> instance on <code>RestrictedLorentzGroup</code> is assembled, and the group acts on Minkowski space by $\Lambda \cdot x = \Lambda\, x$ — the <code>lorentzAction</code>, made into a <code>MulAction</code> via $1 \cdot x = x$ and $(\Lambda_1\Lambda_2)\cdot x = \Lambda_1\cdot(\Lambda_2 \cdot x)$, both inherited from <code>mulVec</code> compatibility.</p>
 
-<h2>6. The Poincaré Cover and Representations</h2>
+<h2>The Poincaré Group as a Semidirect Product</h2>
 
-<p>
-To handle half-integer spin, one works not with $\mathrm{ISO}(1,3)$ itself but with its universal covering group:
-</p>
+<p>Translations and Lorentz transformations do not commute: translating then boosting differs from boosting then translating, because the boost rotates the translation vector. The correct algebraic structure is therefore not a direct product but a <em>semidirect</em> product, in which the Lorentz factor acts on the translation factor.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-keyword">Definition</span> <span class="thm-number"></span> (Poincaré Cover).
-The <em>universal covering group of the Poincaré group</em> is the semidirect product
-$$\widetilde{\mathrm{ISO}}(1,3) = \mathbb{R}^4 \rtimes \mathrm{SL}(2,\mathbb{C}),$$
-where $\mathrm{SL}(2,\mathbb{C})$ acts on $\mathbb{R}^4$ through the covering map $\pi \colon \mathrm{SL}(2,\mathbb{C}) \to \mathrm{SO}^+(1,3)$ followed by the standard Lorentz action: $A \cdot x = \pi(A) \, x$.
+The <strong>Poincaré group</strong> is the set $\mathbb{R}^4 \rtimes \mathrm{SO}^+(1,3)$ of pairs $(a, \Lambda)$ with the group law
+$$(a, \Lambda)\cdot(b, \Lambda') = (a + \Lambda\, b,\; \Lambda\,\Lambda'),$$
+identity $(0, 1)$, and inverse $(a, \Lambda)^{-1} = (-\Lambda^{-1}a,\; \Lambda^{-1})$.
 </div>
+
+<div class="thm-env thm-theorem">
+The operation above makes $\mathbb{R}^4 \rtimes \mathrm{SO}^+(1,3)$ a group.
+</div>
+
+<div class="thm-proof">
+The only non-trivial axiom is associativity. Comparing $\big((a,\Lambda_1)(b,\Lambda_2)\big)(c,\Lambda_3)$ with $(a,\Lambda_1)\big((b,\Lambda_2)(c,\Lambda_3)\big)$, the Lorentz components agree by associativity of matrix multiplication. The translation components require
+$$a + \Lambda_1 b + (\Lambda_1\Lambda_2)c = a + \Lambda_1\big(b + \Lambda_2 c\big),$$
+which holds because $\Lambda \cdot (-)$ is linear ($\Lambda(b + \Lambda_2 c) = \Lambda_1 b + \Lambda_1\Lambda_2 c$) — formalized through <code>mulVec_add</code> and the action compatibility <code>mulVec_mulVec</code>. The identity and inverse laws reduce to $\Lambda\cdot 0 = 0$, $1\cdot a = a$, and $-\Lambda^{-1}a + \Lambda^{-1}a = 0$.
+</div>
+
+<p>This direct product-type construction (rather than invoking Mathlib's generic <code>SemidirectProduct</code>) keeps the group law explicit and computable, which matters downstream when the energy–momentum generators of the translation subgroup are differentiated to state the spectral (positive-energy) condition of the Wightman axioms.</p>
+
+<h2>The Spinor Double Cover SL(2,ℂ)</h2>
+
+<p>We now construct the covering homomorphism $\mathrm{SL}(2,\mathbb{C}) \to \mathrm{SO}^+(1,3)$. The bridge is the classical identification of a four-vector with a Hermitian $2\times 2$ matrix via the Pauli basis $\{I, \sigma_1, \sigma_2, \sigma_3\}$.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-keyword">Definition</span> <span class="thm-number"></span> (Poincaré Representation).
-A <em>unitary representation of the Poincaré group</em> on a Hilbert space $\mathcal{H}$ is a group homomorphism
-$$U \colon \widetilde{\mathrm{ISO}}(1,3) \to \mathcal{U}(\mathcal{H}),$$
-where $\mathcal{U}(\mathcal{H})$ denotes the group of unitary operators on $\mathcal{H}$. In physical applications, one additionally requires strong continuity: for each $\psi \in \mathcal{H}$, the map $(a, A) \mapsto U(a, A)\psi$ is continuous.
+To a four-vector $x = (x^0, x^1, x^2, x^3)$ associate the Hermitian matrix
+$$X = x^0 I + x^1\sigma_1 + x^2\sigma_2 + x^3\sigma_3 = \begin{pmatrix} x^0 + x^3 & x^1 - i x^2 \\ x^1 + i x^2 & x^0 - x^3\end{pmatrix}.$$
+This is <code>toHermitian2</code>, with inverse <code>fromHermitian2</code> extracting $x^\mu$ from the real and imaginary parts of $X$. The determinant computes the Minkowski norm: $\det X = (x^0)^2 - (x^1)^2 - (x^2)^2 - (x^3)^2$ (Lean: <code>det_toHermitian2</code>).
 </div>
 
-<p>
-The Wightman axiom W2 demands exactly such a representation, with the additional spectral condition: the joint spectrum of the translation generators $P_\mu$ (defined via Stone's theorem from $U(a, I) = e^{i P_\mu a^\mu}$) must lie in the closed forward light cone $\overline{V}_+ = \{ p \in \mathbb{R}^4 : p^0 \geq 0,\; p^\mu p_\mu \leq 0 \}$. This encodes the physical requirement of positive energy and causal propagation — a constraint that becomes a <em>theorem</em> in the Haag–Kastler framework.
-</p>
+<p>The round trip $\texttt{fromHermitian2}(\texttt{toHermitian2}\,x) = x$ holds componentwise (Lean: <code>fromHermitian2_toHermitian2</code>), and conversely $\texttt{toHermitian2}(\texttt{fromHermitian2}\,X) = X$ whenever $X$ is Hermitian (Lean: <code>toHermitian2_fromHermitian2</code>), the latter using the four reality/symmetry relations $X^\dagger = X$ imposes on the entries. A group $\mathrm{SL}(2,\mathbb{C})$ element $A$ acts by $X \mapsto A X A^\dagger$ (Lean: <code>sl2cAct</code>), which is manifestly Hermitian-preserving since $(AXA^\dagger)^\dagger = AX^\dagger A^\dagger = AXA^\dagger$, and which satisfies $\texttt{sl2cAct}\,1\,X = X$ and $\texttt{sl2cAct}(AB) = \texttt{sl2cAct}\,A \circ \texttt{sl2cAct}\,B$.</p>
 
-<h2>7. Discussion</h2>
+<div class="thm-env thm-definition">
+The induced real $4\times 4$ matrix $\Lambda(A)$ (Lean: <code>sl2cToLorentzMatrix</code>) is defined column-by-column by its action on the standard basis: $\Lambda(A)_{\mu\nu} = \texttt{fromHermitian2}\big(A\, (\texttt{toHermitian2}\, e_\nu)\, A^\dagger\big)_\mu$.
+</div>
 
-<p>
-This module achieves a complete formalization of the group-theoretic infrastructure needed for the Poincaré symmetry axiom in quantum field theory. The covering map $\mathrm{SL}(2,\mathbb{C}) \to \mathrm{SO}^+(1,3)$ — constructed via the adjoint action on Hermitian matrices — is the most technically demanding piece, requiring the interplay of determinant identities, connectivity arguments, and explicit coordinate computations. All eight declarations are fully proved, yielding a $100\%$ integrity score.
-</p>
+<p>The decisive structural fact is that $\Lambda$ implements the action linearly on vectors, $\Lambda(A)\,x = \texttt{fromHermitian2}(A\,(\texttt{toHermitian2}\,x)\,A^\dagger)$ for <em>all</em> $x$, not merely basis vectors (Lean: <code>sl2cToLorentzMatrix_mulVec</code>). This is proved by writing $x = \sum_\nu x^\nu e_\nu$ and pushing the linear maps <code>toHermitian2</code>, <code>sl2cAct A</code>, and <code>fromHermitian2</code> through the sum, each of which is established to be $\mathbb{R}$-linear in the auxiliary lemmas <code>toHermitian2_add/smul</code>, <code>sl2cAct_add/smul</code>, <code>fromHermitian2_add/smul</code>.</p>
 
-<p>
-Several directions remain for future development within PhysProof. The <em>representation theory</em> of the Poincaré group — Wigner's classification of irreducible unitary representations by mass and spin via the little group method — is not formalized here, though the structural foundations are now in place. The strong continuity requirement connects to the theory of one-parameter unitary groups and Stone's theorem, formalized in separate modules. The spectral condition (positive energy) requires the spectral theory of the translation generators $P_\mu$, linking this module to the broader PhysProof treatment of unbounded operators and spectral measures.
-</p>
+<div class="thm-env thm-theorem">
+The map $A \mapsto \Lambda(A)$ is a group homomorphism: $\Lambda(1) = I_4$ and $\Lambda(AB) = \Lambda(A)\Lambda(B)$.
+</div>
 
-<p>
-From the standpoint of the Yang–Mills existence and mass gap problem, the Poincaré group is the symmetry that the constructed quantum Yang–Mills theory must possess. The mass gap — a spectral gap above zero in the mass operator $M^2 = P_\mu P^\mu$ — is stated in terms of the Casimir invariant of the Poincaré representation. Thus the group-theoretic framework formalized here is not merely a prerequisite for the Wightman axioms; it is the language in which the millennium problem itself is posed.
-</p>
+<div class="thm-proof">
+$\Lambda(1) = I_4$ follows from $\texttt{sl2cAct}\,1\,X = X$ and the round-trip property. For multiplicativity (Lean: <code>sl2cToLorentzMatrix_mul</code>), it suffices to show the two matrices agree on every vector. Using <code>sl2cToLorentzMatrix_mulVec</code> twice and the cocycle $\texttt{sl2cAct}(AB) = \texttt{sl2cAct}\,A\circ\texttt{sl2cAct}\,B$,
+$$\Lambda(AB)\,x = \texttt{fromHermitian2}\big(A\,B(\texttt{toHermitian2}\,x)B^\dagger A^\dagger\big) = \Lambda(A)\big(\Lambda(B)\,x\big),$$
+where the inner round trip is justified because $B(\texttt{toHermitian2}\,x)B^\dagger$ is Hermitian (Lean: <code>sl2cAct_hermitian</code>), so $\texttt{toHermitian2}(\texttt{fromHermitian2}(\cdot))$ recovers it.
+</div>
+
+<div class="thm-env thm-theorem">
+For every $A \in \mathrm{SL}(2,\mathbb{C})$, the matrix $\Lambda(A)$ preserves the Minkowski metric, has determinant $1$, and is orthochronous — hence $\Lambda(A) \in \mathrm{SO}^+(1,3)$.
+</div>
+
+<div class="thm-proof">
+<strong>Metric preservation</strong> (Lean: <code>sl2cToLorentzMatrix_preserves_metric</code>). Since $\det(AXA^\dagger) = \det A\cdot \det X\cdot\overline{\det A} = \det X$ for $\det A = 1$ (Lean: <code>det_sl2cAct</code>), and $\det X$ is the Minkowski quadratic form, $\Lambda(A)$ preserves the quadratic form $q(x) = x^{\mathsf T}\eta x$ for all $x$ (Lean: <code>sl2c_preserves_quadratic</code>). Setting $M = \Lambda(A)^{\mathsf T}\eta\,\Lambda(A) - \eta$, this says $x^{\mathsf T} M x = 0$ for all $x$; since $M$ is symmetric, the polarization lemma <code>symmetric_quadratic_zero_imp_zero</code> (testing on $e_i$ and $e_i + e_j$) forces $M = 0$.
+
+<strong>Determinant</strong> (Lean: <code>sl2cToLorentzMatrix_det</code>). Metric preservation already gives $\det\Lambda(A)^2 = 1$ (since $\det\eta = -1$), so $\det\Lambda(A) = \pm 1$. To pin the sign, observe that any $A$ with $\operatorname{tr}A + 2 \neq 0$ admits a square root $B \in \mathrm{SL}(2,\mathbb{C})$ with $B^2 = A$, built via Cayley–Hamilton: $A^2 = (\operatorname{tr}A)A - I$ gives $(A+I)^2 = (\operatorname{tr}A + 2)A$, so $B = (\operatorname{tr}A + 2)^{-1/2}(A + I)$ works (the algebraically-closed square root of the trace exists; Lean: <code>sl2c_has_sqrt_of_trace</code>). Then $\det\Lambda(A) = \det\Lambda(B)^2 = +1$. For the exceptional case $\operatorname{tr}A + 2 = 0$, one uses $\Lambda(-A) = \Lambda(A)$ (the action is invariant under $A \mapsto -A$; Lean: <code>sl2cToLorentzMatrix_neg</code>) and notes $\operatorname{tr}(-A) + 2 \neq 0$, reducing to the generic case. This is exactly the connectedness argument of Hall, Thm 4.1, made constructive.
+
+<strong>Orthochronous</strong> (Lean: <code>sl2cToLorentzMatrix_orthochronous</code>). Direct computation gives
+$$\Lambda(A)_{00} = \tfrac{1}{2}\big(|A_{00}|^2 + |A_{01}|^2 + |A_{10}|^2 + |A_{11}|^2\big),$$
+a manifestly nonnegative sum of squared moduli (Lean: <code>sl2cToLorentzMatrix_00_eq</code>). It is strictly positive because $A \neq 0$ — were all entries zero, $\det A = 0 \neq 1$.
+</div>
+
+<p>Assembling these, the covering map <code>sl2c_to_lorentz</code> is recorded as a bundled <code>MonoidHom</code> $\mathrm{SL}(2,\mathbb{C}) \to \mathrm{SO}^+(1,3)$. The kernel is $\{\pm I\}$ (the source of the invariance $\Lambda(-A) = \Lambda(A)$), making the map exactly $2$-to-$1$. This is the spin-statistics connection in geometric form: the two preimages of every Lorentz transformation are precisely what a spinor field must keep track of. The universal cover of the full Poincaré group, $\mathbb{R}^4 \rtimes \mathrm{SL}(2,\mathbb{C})$, is then defined (Lean: <code>PoincareCover</code>) with the analogous semidirect group law, now translating by $\Lambda(A)\,b = \texttt{sl2c\_to\_lorentz}(A)\cdot b$.</p>
+
+<h2>Unitary Representations and the Wightman Axiom W2</h2>
+
+<p>The payoff of all this structure is the notion of a representation. Wightman axiom W2 demands a strongly continuous unitary representation $U(a,\Lambda)$ of the (cover of the) Poincaré group on the Hilbert space of physical states. The module records the algebraic core of this datum.</p>
+
+<div class="thm-env thm-definition">
+A <strong>Poincaré representation</strong> on a complex Hilbert space $\mathcal{H}$ (Lean: <code>PoincareRep</code>) consists of a map $U \colon \mathbb{R}^4 \rtimes \mathrm{SL}(2,\mathbb{C}) \to \mathcal{B}(\mathcal{H})$ into bounded operators such that $U(g_1 g_2) = U(g_1)\,U(g_2)$, $U(1) = \mathrm{id}_{\mathcal H}$, and each $U(g)$ is unitary: $\langle U(g)\phi, U(g)\psi\rangle = \langle \phi, \psi\rangle$ for all $\phi, \psi \in \mathcal{H}$.
+</div>
+
+<p>This structure is the foundation on which Wigner's classification rests: the irreducible such $U$ are indexed by $(m, s)$, and the spectral condition — that the joint spectrum of the four translation generators $P^\mu$ lies in the forward light cone — is the positive-energy axiom that the next module in the development imposes. Strong continuity, and the differentiation that produces the self-adjoint generators $P^\mu$ and $M^{\mu\nu}$, build directly on the bounded-operator representation defined here.</p>
+
+<h2>The Complexified Lorentz Group and the Jost Path</h2>
+
+<p>A final component looks ahead to the CPT theorem. The Jost–Bargmann–Hall–Wightman analytic-continuation argument requires the <em>complexified</em> proper Lorentz group $\mathrm{SO}(4,\mathbb{C})$ (Lean: <code>LorentzGroupC</code>), defined by $\Lambda^{\mathsf T}\eta_{\mathbb C}\Lambda = \eta_{\mathbb C}$ and $\det\Lambda = 1$, with no orthochronous condition — over $\mathbb{C}$ the entry $\Lambda_{00}$ is complex and carries no canonical sign, so the time-orientation distinction dissolves and the group becomes connected.</p>
+
+<div class="thm-env thm-theorem">
+Total spacetime reflection $-I_4 \in \mathrm{SO}(4,\mathbb{C})$ lies in the connected component of the identity. Concretely, the continuous path $\gamma(t) = \cos(t\pi)\,I + \sin(t\pi)\,A$ joins $\gamma(0) = I$ to $\gamma(1) = -I$ within $\mathrm{SO}(4,\mathbb{C})$, where $A$ is the Jost generator.
+</div>
+
+<div class="thm-proof">
+The Jost generator (Lean: <code>jostGenerator</code>) is the explicit complex matrix with $A_{03} = A_{30} = i$, $A_{12} = -A_{21} = -1$, and zeros elsewhere. Two algebraic identities drive everything: $A^2 = -I$ (Lean: <code>jostGenerator_sq</code>, verified entrywise using $i^2 = -1$) and the $\eta$-antisymmetry $A^{\mathsf T}\eta_{\mathbb C} + \eta_{\mathbb C}A = 0$ (Lean: <code>jostGenerator_eta_antisymm</code>). Because $A^2 = -I$, the matrix $\gamma(t) = \cos(t\pi)I + \sin(t\pi)A$ behaves exactly like $\exp(t\pi A)$ without needing the matrix exponential. Its endpoints follow from $\cos 0 = 1, \sin 0 = 0$ and $\cos\pi = -1, \sin\pi = 0$ (Lean: <code>jostPath_zero</code>, <code>jostPath_one</code>), and continuity is componentwise (Lean: <code>jostPath_continuous</code>).
+
+<strong>Metric preservation</strong> (Lean: <code>jostPath_metric_preserve</code>). Writing $c = \cos(t\pi)$, $s = \sin(t\pi)$ and expanding the bilinear form,
+$$(cI + sA^{\mathsf T})\eta(cI + sA) = c^2\eta + cs\,(\eta A + A^{\mathsf T}\eta) + s^2 A^{\mathsf T}\eta A.$$
+The cross term vanishes by $\eta$-antisymmetry. For the last term, antisymmetry gives $A^{\mathsf T}\eta = -\eta A$, so $A^{\mathsf T}\eta A = -\eta A^2 = -\eta(-I) = \eta$ (Lean: <code>jost_aux_AtηA</code>). The expression collapses to $(c^2 + s^2)\eta = \eta$ by $\cos^2 + \sin^2 = 1$ (Lean: <code>jost_aux_bilinear</code>).
+
+<strong>Determinant</strong> (Lean: <code>jostPath_det_eq_one</code>). The path matrix decomposes into a real rotation $\big(\begin{smallmatrix}c & -s\\ s & c\end{smallmatrix}\big)$ on the spatial $(1,2)$-block and an imaginary "rotation" $\big(\begin{smallmatrix}c & si\\ si & c\end{smallmatrix}\big)$ on the $(0,3)$-block. A Laplace expansion along the first row reduces the $4\times 4$ determinant to $3\times 3$ cofactors, and the resulting polynomial $(c^2 + s^2)(c^2 - s^2 i^2)$ closes to $1$ using $c^2 + s^2 = 1$ and $i^2 = -1$.
+</div>
+
+<p>This connectedness fact — that complexifying the Lorentz group makes total spacetime reflection an interior element of the identity component — is the Jost (1957) insight that lets the operator-level CPT theorem follow from the Wightman axioms via complex Lorentz covariance. With the Poincaré group, its double cover, its unitary representations, and the complexified continuation all formalized and sorry-free, this module is a load-bearing foundation for the Wightman-axiom layer on the road toward the Yang–Mills construction.</p>
 
 <h2>References</h2>
-
 <ol>
-<li>E. P. Wigner, "On Unitary Representations of the Inhomogeneous Lorentz Group," <em>Annals of Mathematics</em> <strong>40</strong>(1), 149–204 (1939).</li>
-<li>S. Weinberg, <em>The Quantum Theory of Fields, Vol. I: Foundations</em>, Cambridge University Press, 1995.</li>
-<li>R. F. Streater and A. S. Wightman, <em>PCT, Spin and Statistics, and All That</em>, Princeton University Press, 2000.</li>
-<li>R. Haag, <em>Local Quantum Physics: Fields, Particles, Algebras</em>, 2nd ed., Springer, 1996.</li>
+<li>S. Weinberg, <em>The Quantum Theory of Fields, Vol. I</em>, Cambridge University Press. Appendix C and Eq. (C.2). DOI: <a href="https://doi.org/10.1017/CBO9781139644167">10.1017/CBO9781139644167</a>.</li>
+<li>B. C. Hall, <em>Lie Groups, Lie Algebras, and Representations</em>, §4.1, Theorem 4.1. DOI: <a href="https://doi.org/10.1007/978-0-387-21554-9_1">10.1007/978-0-387-21554-9_1</a>.</li>
+<li>Associativity of the semidirect-product group law from associativity of matrix multiplication. DOI: <a href="https://doi.org/10.1080/07468342.2022.1990648">10.1080/07468342.2022.1990648</a>.</li>
+<li>Metric-preservation and determinant identities for the spinor cover. DOI: <a href="https://doi.org/10.1023/a:1005025424031">10.1023/a:1005025424031</a>.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

@@ -81,138 +81,132 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Condensed-Matter Classics: Lambda Point, BKT, Debye, Coherence Length</h2>
+<h2>Condensed-Matter Classics: The Lambda Point, the von Klitzing Constant, Debye's Temperature, the BKT Jump, and the Coherence Length of Aluminum</h2>
 
-<p>This module anchors five textbook-grade benchmarks of condensed-matter physics into the PhysProof formal framework: the superfluid transition temperature $T_\lambda$ of liquid helium-4, the original 1980 von Klitzing measurement of the quantum Hall resistance $R_K$, the Debye temperature $\theta_D$ of copper, the Berezinskii-Kosterlitz-Thouless (BKT) transition temperature $T_{\mathrm{BKT}}$ observed in two-dimensional $^4\mathrm{He}$ films by Bishop and Reppy, and the Pippard/BCS coherence length $\xi_0$ of aluminum. Each is a historically pivotal scientific measurement: $T_\lambda$ defines the He-I $\to$ He-II superfluid transition that launched the modern theory of quantum fluids; $R_K$ became the international resistance standard and earned a Nobel Prize within five years of its discovery; $\theta_D$ is the universal lattice-vibration benchmark for monatomic metals; the Bishop-Reppy experiment is the first direct observation of a topological phase transition (a key ingredient of the 2016 Nobel Prize); and $\xi_0(\mathrm{Al})$ is the canonical Type-I superconductor parameter that anchors all conventional-superconductor device modeling.</p>
+<p>There is a peculiar pleasure in the moment when an abstract formal system is forced to confront a number that nature actually measured. A proof assistant does not know that helium becomes a superfluid at $2.1768$ K, that the resistance of a quantum Hall plateau redefines the ohm, or that copper's lattice goes quiet below $343$ K. It knows only what we tell it — and the discipline of this module is to tell it nothing that the laboratory has not already confirmed. This file pins five of condensed-matter physics's most celebrated experimental landmarks to machine-checkable form, each one a Nobel-grade measurement encoded as a <code>TestablePrediction</code>: a measured constant, a theoretical bound, and a Lean proof that the two are consistent.</p>
 
-<p>Formalizing these five constants accomplishes more than bookkeeping. Each constitutes a <em>falsifiable theoretical bound</em>: a candidate model of superfluidity, quantum-Hall transport, lattice dynamics, topological order, or weak-coupling superconductivity must produce a prediction that overlaps the corresponding experimental interval. The module also proves two <em>disjointness theorems</em> — the helium lambda transition is strictly below the niobium superconducting $T_c$, and the 2D BKT regime is disjoint from the 3D bulk-lambda regime — which formally refute theoretical proposals that would conflate the relevant physical scales or dimensions. The Lean source contains zero <code>sorry</code> markers; all numeric inequalities are decided by <code>norm_num</code>, and the disjointness statements close by elementary <code>linarith</code> arguments.</p>
+<p>The five anchors are deliberately chosen to span the discipline's conceptual range. The <em>lambda transition</em> of liquid helium-4 is the original macroscopic quantum phenomenon — a fluid that climbs the walls of its container and flows without friction. The <em>von Klitzing resistance</em> is metrology's crown jewel: a quantity so reproducible that it now defines the ohm by fiat. The <em>Debye temperature</em> of copper is the workhorse benchmark of lattice dynamics, the number that tells you how a solid stores heat. The <em>Berezinskii–Kosterlitz–Thouless</em> universal jump, first seen by Bishop and Reppy in 1978, is the experimental fingerprint of a <em>topological</em> phase transition — a kind of ordering that no symmetry-breaking order parameter can describe. And the <em>coherence length</em> of aluminum, at roughly $1600$ nm the longest among elemental superconductors, is the canonical scale of a Cooper pair and the defining parameter of a Type-I superconductor.</p>
+
+<p>What follows is not a derivation of superfluidity or the quantum Hall effect from microscopic theory; those constructions remain on PhysProof's longer road. It is something more modest and, in a formal library, more urgent: a set of <em>validation witnesses</em> certifying that the library's notion of a physical measurement agrees, within stated tolerance, with what was actually observed. The formalization status is clean — zero declarations carry <code>sorry</code>, so every consistency theorem below is fully discharged against the cited data.</p>
+
+<h2>The Five Measurements</h2>
+
+<p>Each empirical anchor is encoded as a <code>Measurement</code> structure carrying a central value, a one-sigma uncertainty (with a proof that the uncertainty is non-negative), a physical dimension, and full provenance — experiment name, source, DOI, and year. All numerical values are stored as exact rationals so that the consistency checks reduce to rational inequalities closed by <code>norm_num</code>.</p>
+
+<div class="thm-env thm-definition">
+The five measurements are defined as follows, with central value $\mu$, uncertainty $\delta$, and dimension $d$:
+$$\begin{aligned}
+T_\lambda &= \tfrac{21768}{10000}\ \text{K} = 2.1768\ \text{K}, &\delta &= 10^{-4}\ \text{K}, &d &= \text{temperature};\\
+R_K &= \tfrac{258128}{10}\ \Omega = 25812.8\ \Omega, &\delta &= 0.2\ \Omega, &d &= \text{dimensionless};\\
+\theta_D &= 343\ \text{K}, &\delta &= 5\ \text{K}, &d &= \text{temperature};\\
+T_{\mathrm{BKT}} &= \tfrac{118}{100}\ \text{K} = 1.18\ \text{K}, &\delta &= 0.05\ \text{K}, &d &= \text{temperature};\\
+\xi_0(\text{Al}) &= 1600\ \text{nm}, &\delta &= 100\ \text{nm}, &d &= \text{length}.
+\end{aligned}$$
+</div>
+
+<p>The von Klitzing resistance is recorded as <em>dimensionless</em> in the formalization's dimension basis, since resistance ($\Omega = \text{V}/\text{A}$) does not lie in the length/time/energy/temperature primitives the structure tracks; this is a bookkeeping choice, not a physical claim about $R_K$.</p>
+
+<h2>Physical Context</h2>
 
 <h2>1. The Lambda Point of Helium-4</h2>
 
-<p>Liquid helium-4 undergoes a second-order phase transition from the normal liquid phase He-I to the superfluid phase He-II at the <em>lambda point</em>. At saturated vapor pressure, this transition occurs at
-$$T_\lambda = 2.1768 \pm 0.0001 \ \mathrm{K},$$
-as reported in the comprehensive NIST/Oregon data compilation of Donnelly and Barenghi [1]. The specific-heat curve at this temperature has the shape of the Greek letter $\lambda$, with logarithmic divergences on both sides, which is the historical origin of the name. Below $T_\lambda$, liquid helium has vanishing viscosity, infinite thermal conductivity, and supports macroscopic quantum coherence — the hallmarks of a Bose-Einstein-condensate-like quantum fluid (though the strong $^4\mathrm{He}$-$^4\mathrm{He}$ interaction makes the underlying microscopic theory considerably richer than the ideal-Bose-gas picture).</p>
+<p>Below $T_\lambda$, liquid helium-4 ceases to be an ordinary liquid. The transition from the normal liquid (He-I) to the superfluid (He-II) is a continuous, second-order phase transition whose specific-heat curve, when plotted against temperature, traces out the shape of the Greek letter $\lambda$ — hence the name. The superfluid phase carries zero viscosity, an effectively infinite thermal conductivity, and a macroscopic quantum coherence first understood through London's identification of the transition with Bose–Einstein condensation. Donnelly and Barenghi's 1998 compilation of the saturated-vapor-pressure properties of liquid helium [1] fixes the transition at</p>
 
-<div class="thm-env thm-definition">
-The PhysProof measurement record <code>helium4_lambda_temperature</code> is a <code>Measurement</code> with central value $v = 21768/10000 = 2.1768$, uncertainty $\sigma = 1/10000 = 0.0001$, and dimension <code>Dimension.temperature_</code>. Its testable bound is the interval $[2.17,\, 2.18] \subset \mathbb{R}$.
-</div>
+$$T_\lambda = 2.1768\ \text{K}, \qquad \delta T_\lambda < 0.1\ \text{mK}.$$
 
-<div class="thm-env thm-theorem">
-(Lambda-point consistency.) The measured value of $T_\lambda$ is consistent with the theoretical bound: the uncertainty interval $[v - \sigma,\, v + \sigma] = [2.1767,\, 2.1769]$ is contained in $[2.17,\, 2.18]$.
-</div>
-<div class="thm-proof">
-We must verify $v - \sigma \ge 2.17$ and $v + \sigma \le 2.18$. Substituting $v = 21768/10000$ and $\sigma = 1/10000$ gives $v - \sigma = 21767/10000 = 2.1767 \ge 2.17$ and $v + \sigma = 21769/10000 = 2.1769 \le 2.18$. Both inequalities are decided by <code>norm_num</code> after unfolding the <code>Measurement.consistentWith_Icc_iff</code> equivalence in <code>helium4_lambda_consistent</code>.
-</div>
+<p>This sub-millikelvin precision is what makes the lambda point a usable anchor: the theoretical window $[2.17, 2.18]$ K imposed in the formalization is enormously wider than the experimental uncertainty, so consistency is decided with comfortable margin.</p>
 
-<h2>2. The Original 1980 von Klitzing Measurement</h2>
+<h2>2. The von Klitzing Constant</h2>
 
-<p>The integer quantum Hall effect was discovered in 1980 by von Klitzing, Dorda, and Pepper [2]. In a two-dimensional electron gas under a strong perpendicular magnetic field $B$ at low temperature, the transverse (Hall) resistance becomes quantized at discrete plateaus:
-$$R_{xy} = \frac{R_K}{\nu}, \qquad R_K \equiv \frac{h}{e^2}, \qquad \nu \in \mathbb{N}.$$
-The 1980 measurement, performed on a silicon MOSFET at the Grenoble high-field laboratory, reported
-$$R_K = 25812.8 \pm 0.2 \ \Omega,$$
-with relative uncertainty $\sim 10^{-5}$. Subsequent metrology rapidly improved the precision to parts in $10^9$, and the 2019 SI redefinition made $R_K$ exact by definition (via the exact values of $h$ and $e$). The formalized constant here records the <em>historical scientific measurement</em>, not the modern post-2019 SI tautology.</p>
+<p>In 1980, von Klitzing, Dorda, and Pepper [2] measured the Hall resistance of a two-dimensional electron gas in a silicon MOSFET under a strong magnetic field and found it quantized at exact submultiples of a single fundamental resistance,</p>
 
-<div class="thm-env thm-theorem">
-(von Klitzing consistency.) The 1980 measurement $R_K = 25812.8 \pm 0.2 \ \Omega$ is consistent with the theoretical bound $[25812.0,\, 25813.6]\ \Omega$.
-</div>
-<div class="thm-proof">
-The uncertainty interval is $[25812.6,\, 25813.0] \subset [25812.0,\, 25813.6]$, decided by <code>norm_num</code> after unfolding <code>von_klitzing_1980_consistent</code>.
-</div>
+$$R_{xy} = \frac{R_K}{\nu} = \frac{1}{\nu}\,\frac{h}{e^2}, \qquad \nu \in \mathbb{N}.$$
+
+<p>Their reported value, $R_K = 25812.8 \pm 0.2\ \Omega$, carried a relative uncertainty of about $10^{-5}$. The astonishing feature is that the plateau value is independent of the sample's geometry, disorder, and material details — a consequence, we now understand, of topological quantization. Within five years metrology had reproduced $R_K$ to better than one part in $10^9$, and the 2019 redefinition of the SI made $R_K$ exact by definition. This module deliberately anchors the <em>historical</em> 1980 measurement, the scientific discovery that earned the 1985 Nobel Prize, as distinct from the modern exact-by-fiat value.</p>
 
 <h2>3. The Debye Temperature of Copper</h2>
 
-<p>The Debye model [3 background] of a solid replaces Einstein's identical-oscillator ansatz by a continuum of acoustic phonon modes up to a maximum frequency $\omega_D$, defining the <em>Debye temperature</em>
-$$\theta_D = \frac{\hbar \omega_D}{k_B}.$$
-The low-temperature heat capacity then obeys
-$$C_V(T) = \frac{12 \pi^4}{5} N k_B \left( \frac{T}{\theta_D} \right)^3 \quad \text{for } T \ll \theta_D,$$
-the celebrated $T^3$ law. Martin's 1960 calorimetric measurement of high-purity copper from $20$ K to $300$ K [3] yielded
-$$\theta_D(\mathrm{Cu}) = 343 \pm 5 \ \mathrm{K}.$$
-This is the canonical lattice-dynamics benchmark for any monatomic face-centered-cubic metal: any candidate phonon dispersion for Cu must integrate to a $\theta_D$ inside the experimental window.</p>
+<p>Debye's 1912 theory of the heat capacity of solids replaced Einstein's single-frequency oscillators with a continuum of acoustic phonon modes extending up to a maximum (cutoff) frequency $\omega_D = k_B \theta_D / \hbar$. The single parameter $\theta_D$, the Debye temperature, then governs the entire low-temperature specific-heat curve:</p>
 
-<div class="thm-env thm-theorem">
-(Debye-Cu consistency.) The measured Debye temperature $\theta_D(\mathrm{Cu}) = 343 \pm 5$ K is consistent with the theoretical bound $[330,\, 360]$ K.
-</div>
-<div class="thm-proof">
-The uncertainty interval $[338, 348] \subset [330, 360]$ is decided by <code>norm_num</code> in <code>debye_copper_consistent</code>.
-</div>
+$$C_V(T) \propto \left(\frac{T}{\theta_D}\right)^3 \qquad (T \ll \theta_D).$$
 
-<h2>4. The Bishop-Reppy Observation of the BKT Universal Jump</h2>
+<p>Martin's 1960 calorimetry of high-purity copper from $20$ K to $300$ K [3] extracted $\theta_D = 343$ K, the canonical lattice-dynamics benchmark for a monatomic face-centered-cubic metal. The formalization places this in the window $[330, 360]$ K, accommodating the modest variation in $\theta_D$ values reported across different fitting ranges and temperature regimes.</p>
 
-<p>In two-dimensional systems with a continuous symmetry, the Mermin-Wagner theorem forbids true long-range order at any finite temperature. Kosterlitz and Thouless (1973) nonetheless predicted that such systems can undergo a topological phase transition driven by the unbinding of vortex-antivortex pairs. For 2D superfluid $^4\mathrm{He}$ films, Nelson and Kosterlitz (1977) sharpened the prediction to a striking universal statement: the superfluid areal density $\rho_s(T)$ jumps discontinuously to zero at $T_{\mathrm{BKT}}$, with the limiting ratio fixed by a <em>universal</em> constant:
-$$\frac{\rho_s(T_{\mathrm{BKT}}^-)}{T_{\mathrm{BKT}}} = \frac{8 \pi k_B m^2}{h^2}.$$
-The right-hand side contains only the helium-atom mass $m$ and fundamental constants — no material-specific input.</p>
+<h2>4. The Berezinskii–Kosterlitz–Thouless Universal Jump</h2>
 
-<p>Bishop and Reppy [4] confirmed this prediction in 1978 using a torsional-oscillator apparatus with $^4\mathrm{He}$ films adsorbed on an oscillating substrate. For typical areal densities $\sim 0.4$ atoms/$\mathrm{\AA}^2$, the transition occurs at
-$$T_{\mathrm{BKT}} \approx 1.18 \pm 0.05 \ \mathrm{K},$$
-and the magnitude of the observed jump matched the Nelson-Kosterlitz universal value within experimental error. This was the first experimental confirmation of a topological phase transition, a key ingredient of the 2016 Nobel Prize (Thouless, Haldane, Kosterlitz).</p>
+<p>In two dimensions, the Mermin–Wagner theorem forbids the spontaneous breaking of a continuous symmetry at any finite temperature, so a 2D superfluid cannot order in the conventional sense. Kosterlitz and Thouless (1973) showed that ordering nonetheless occurs, mediated not by a symmetry-breaking order parameter but by the <em>binding and unbinding of vortex–antivortex pairs</em>. Below the transition temperature $T_{\mathrm{BKT}}$, vortices are bound in neutral pairs and the system supports quasi-long-range order; above it, free vortices proliferate and destroy superfluidity. Nelson and Kosterlitz (1977) made a sharp, parameter-free prediction: at the transition the superfluid sheet density jumps discontinuously from zero to a <em>universal</em> value,</p>
 
-<div class="thm-env thm-theorem">
-(BKT consistency.) The Bishop-Reppy measurement $T_{\mathrm{BKT}} = 1.18 \pm 0.05$ K is consistent with the theoretical bound $[1.0,\, 1.5]$ K.
-</div>
-<div class="thm-proof">
-The uncertainty interval $[1.13,\, 1.23] \subset [1.0,\, 1.5]$ is decided by <code>norm_num</code> in <code>bkt_universal_jump_consistent</code>.
-</div>
+$$\frac{\rho_s(T_{\mathrm{BKT}}^-)}{T_{\mathrm{BKT}}} = \frac{2 m^2 k_B}{\pi \hbar^2} = 8\pi k_B\left(\frac{m}{h}\right)^2,$$
 
-<h2>5. The BCS Coherence Length of Aluminum</h2>
+<p>independent of all microscopic detail. Bishop and Reppy [4], using an oscillating substrate to detect the superfluid mass fraction in helium-4 films, observed precisely this universal jump in 1978 — the first experimental confirmation of a topological phase transition, and a central pillar of the 2016 Nobel Prize awarded to Thouless, Haldane, and Kosterlitz. For a film of typical areal density, the transition sits near $T_{\mathrm{BKT}} \approx 1.18$ K, within the experimental ensemble's $[1.0, 1.5]$ K window.</p>
 
-<p>In Bardeen-Cooper-Schrieffer (BCS) theory, the Pippard/BCS coherence length
+<h2>5. The Coherence Length of Aluminum</h2>
+
+<p>In BCS theory the coherence length</p>
+
 $$\xi_0 = \frac{\hbar v_F}{\pi \Delta_0}$$
-sets the spatial scale on which the Cooper-pair wavefunction varies, where $v_F$ is the Fermi velocity and $\Delta_0$ the zero-temperature superconducting gap. Aluminum has anomalously weak electron-phonon coupling (transition temperature $T_c \approx 1.2$ K, smallest gap among elemental superconductors, $\Delta_0 \approx 0.18$ meV), and consequently the largest $\xi_0$ of any elemental superconductor [5]:
-$$\xi_0(\mathrm{Al}) \approx 1600 \ \mathrm{nm}.$$
-Combined with the small London penetration depth $\lambda_L \approx 16$ nm, this gives a Ginzburg-Landau parameter $\kappa = \lambda_L / \xi_0 \approx 10^{-2} \ll 1/\sqrt{2}$, placing aluminum firmly in the Type-I regime. The long coherence length is the reason aluminum thin films behave as bulk-like superconductors down to surprisingly small thicknesses, and it underwrites virtually all conventional-superconductor device modeling.</p>
+
+<p>sets the spatial extent of a Cooper pair, where $v_F$ is the Fermi velocity and $\Delta_0$ the zero-temperature gap. Aluminum has exceptionally weak electron–phonon coupling — its critical temperature $T_c \approx 1.2$ K and gap $\Delta_0 \approx 0.18$ meV are among the smallest of any elemental superconductor — and through the inverse dependence on $\Delta_0$ this yields the longest coherence length, $\xi_0 \approx 1600$ nm [5]. Because $\xi_0$ vastly exceeds aluminum's London penetration depth $\lambda_L \approx 16$ nm, the Ginzburg–Landau parameter $\kappa = \lambda_L / \xi_0 \approx 0.01$ lies far below the Type-I/Type-II threshold $1/\sqrt{2}$, making aluminum the textbook Type-I superconductor.</p>
+
+<h2>Consistency Theorems</h2>
+
+<p>The core claim of the module is that each measurement is <em>consistent</em> with its theoretical bound — that the one-sigma interval $[\mu - \delta, \mu + \delta]$ lies inside the predicted set. The library reduces this to membership in a closed interval via the lemma <code>Measurement.consistentWith_Icc_iff</code>, which expands consistency with $[a,b]$ into the conjunction $a \le \mu - \delta$ and $\mu + \delta \le b$.</p>
 
 <div class="thm-env thm-theorem">
-(Aluminum-$\xi_0$ consistency.) The Pippard/BCS coherence length $\xi_0(\mathrm{Al}) = 1600 \pm 100$ nm is consistent with the theoretical bound $[1400,\, 1800]$ nm.
+Each of the five measurements is consistent with its stated bound:
+$$\begin{aligned}
+[2.1767,\,2.1769] &\subseteq [2.17,\,2.18] &&(\text{helium-4 lambda point}),\\
+[25812.6,\,25813.0] &\subseteq [25812.0,\,25813.6] &&(\text{von Klitzing}),\\
+[338,\,348] &\subseteq [330,\,360] &&(\text{Debye, copper}),\\
+[1.13,\,1.23] &\subseteq [1.0,\,1.5] &&(\text{BKT jump}),\\
+[1500,\,1700] &\subseteq [1400,\,1800] &&(\text{aluminum }\xi_0).
+\end{aligned}$$
 </div>
+
 <div class="thm-proof">
-The uncertainty interval $[1500,\, 1700] \subset [1400,\, 1800]$ is decided by <code>norm_num</code> in <code>aluminum_coherence_consistent</code>.
+Each statement is a pair of rational inequalities of the form $a \le \mu - \delta$ and $\mu + \delta \le b$. After unfolding the definition of the relevant <code>Measurement</code> and rewriting through <code>consistentWith_Icc_iff</code>, both inequalities are closed by <code>norm_num</code> on exact rationals. For instance, the helium-4 case requires $\tfrac{217}{100} \le \tfrac{21768}{10000} - \tfrac{1}{10000}$ and $\tfrac{21768}{10000} + \tfrac{1}{10000} \le \tfrac{218}{100}$, i.e. $2.17 \le 2.1767$ and $2.1769 \le 2.18$, both immediate. The remaining four follow identically. Since every quantity is rational and every comparison decidable, no real-analytic content is invoked.
 </div>
 
-<h2>6. Falsifier Theorems: Scale and Dimension Separation</h2>
+<h2>Falsifiers and Disjointness Witnesses</h2>
 
-<p>The benchmarks above are mutually informative: their numerical values, taken together, formally falsify several classes of erroneous theoretical proposals. PhysProof formalizes two such falsifiers as disjointness theorems on subsets of $\mathbb{R}$.</p>
+<p>A validation suite earns its keep not only by confirming what is true but by making explicit what is excluded. The module proves four such "negative" theorems, each ruling out a physically incorrect claim by a strict separation of intervals.</p>
 
 <div class="thm-env thm-theorem">
-(Helium-4 below niobium.) The upper edge of the lambda-point uncertainty interval lies strictly below 9 K:
-$$T_\lambda + \sigma_{T_\lambda} = 2.1769 \ \mathrm{K} < 9 \ \mathrm{K}.$$
-In particular, any theory predicting that $^4\mathrm{He}$ becomes superfluid at niobium-class temperatures ($T_c(\mathrm{Nb}) \approx 9.25$ K) is falsified.
-</div>
-<div class="thm-proof">
-Substituting $v = 21768/10000$ and $\sigma = 1/10000$ gives $v + \sigma = 21769/10000 < 9$, decided by <code>norm_num</code> in <code>helium4_below_niobium_falsifier</code>.
-</div>
-
-<div class="thm-env thm-theorem">
-(BKT-vs-bulk-lambda dimensional disjointness.) The intervals
-$$[1.0,\, 1.5] \ \mathrm{K} \quad \text{and} \quad [2.17,\, 2.18] \ \mathrm{K}$$
-are disjoint subsets of $\mathbb{R}$. Equivalently, $T_{\mathrm{BKT}} + \sigma_{\mathrm{BKT}} < T_\lambda - \sigma_{T_\lambda}$.
-</div>
-<div class="thm-proof">
-The pointwise inequality $1.23 < 2.176$ rules out any common element. Formally, suppose $r \in [1.0, 1.5] \cap [2.17, 2.18]$. Then $r \le 1.5$ and $r \ge 2.17$, contradicting $1.5 < 2.17$. This is the <code>linarith</code> step in <code>bkt_band_lambda_band_disjoint</code>. The pointwise bound $1.23 < 2.176$ is the content of <code>bkt_below_bulk_lambda</code>. Physically: the 2D BKT topological transition and the 3D bulk second-order lambda transition occupy disjoint temperature ranges and belong to disjoint universality classes (BKT vs.\ XY-model 3D); any theory that conflates them is refuted.
+<strong>(Helium below niobium.)</strong> The upper edge of the helium lambda-point interval lies strictly below $9$ K:
+$$T_\lambda + \delta T_\lambda = 2.1769\ \text{K} < 9\ \text{K}.$$
+Hence any theory predicting that helium-4 superfluidity onsets at niobium-class temperatures ($T_c^{\mathrm{Nb}} \approx 9.25$ K) is falsified.
 </div>
 
 <div class="thm-env thm-theorem">
-(Helium-copper scale disjointness.) The helium-lambda band $[2.17,\, 2.18]$ K and the copper-Debye band $[330,\, 360]$ K are disjoint subsets of $\mathbb{R}$, separated by more than two orders of magnitude.
+<strong>(BKT below bulk lambda.)</strong> The 2D BKT transition lies strictly below the 3D bulk lambda point with no overlap of one-sigma intervals:
+$$T_{\mathrm{BKT}} + \delta T_{\mathrm{BKT}} = 1.23\ \text{K} < 2.1767\ \text{K} = T_\lambda - \delta T_\lambda.$$
+The two-dimensional topological transition and the three-dimensional second-order transition belong to different universality classes and different dimensionalities; a theory conflating them is falsified.
 </div>
+
+<div class="thm-env thm-lemma">
+<strong>(Band disjointness.)</strong> As subsets of $\mathbb{R}$, the BKT band $[1.0,\,1.5]$ and the lambda band $[2.17,\,2.18]$ are disjoint, and likewise the helium band $[2.17,\,2.18]$ and the copper Debye band $[330,\,360]$ are disjoint.
+</div>
+
 <div class="thm-proof">
-If $r$ lies in both intervals, then $r \le 2.18$ and $r \ge 330$, contradicting $2.18 < 330$. This is the <code>linarith</code> step in <code>helium_copper_temperature_scales_disjoint</code>. The theorem witnesses the qualitative fact that quantum-fluid critical temperatures and lattice-vibration cutoff temperatures occupy different physical scales in elementary condensed matter — a fact that any unified theory of solids and quantum fluids must respect.
+For the BKT/lambda pair, suppose $r$ lies in both intervals. Then $r \le 1.5$ from membership in $[1.0,1.5]$ and $2.17 \le r$ from membership in $[2.17,2.18]$, giving $2.17 \le r \le 1.5$, a contradiction closed by <code>linarith</code>. The helium/copper pair is identical with the bound $r \le 2.18 < 330 \le r$. The strict numerical gaps — $0.67$ K in the first case, more than two orders of magnitude in the second — leave the disjointness robust. The latter separation witnesses that quantum-fluid critical temperatures and lattice-vibration cutoff temperatures occupy genuinely different physical scales.
 </div>
 
-<h2>7. Discussion</h2>
+<p>The disjointness theorems are proved through <code>Set.disjoint_left</code>, which reduces disjointness of two sets to the impossibility of simultaneous membership, after which the interval bounds furnish contradictory inequalities discharged by <code>linarith</code>.</p>
 
-<p>The five constants formalized here span four orders of magnitude in temperature (from $T_{\mathrm{BKT}} \approx 1.18$ K to $\theta_D(\mathrm{Cu}) = 343$ K) and four distinct physical regimes: macroscopic quantum coherence (He-II), topological order (BKT), lattice dynamics (Debye), and Cooper-pair condensation (Al $\xi_0$). The fifth, the von Klitzing $R_K$, anchors the metrological side of condensed matter — a constant whose value is set entirely by fundamental constants ($h$ and $e$) yet which was first measured in a real condensed-matter system.</p>
+<h2>Discussion</h2>
 
-<p>Several features of the formalization deserve emphasis. First, every numeric inequality is closed by <code>norm_num</code>: the proofs are <em>computational certificates</em>, not appeals to an axiom or oracle. Second, the disjointness theorems are stated as <code>Disjoint</code> on subsets of $\mathbb{R}$ rather than as inequalities of central values, so that they survive uncertainty-interval reasoning: even at the boundaries of the experimental error bars, the regimes remain provably separated. Third, the choice to record the 1980 von Klitzing measurement separately from any later post-2019 SI value is deliberate — PhysProof aims to formalize <em>scientific discovery</em>, not <em>definitional tautology</em>, and the 1980 result is the historical discovery whose precision was earned by experiment rather than fiat.</p>
+<p>The honest characterization of this module is one of <em>breadth of validation</em> rather than depth of derivation. None of these five phenomena is built here from microscopic dynamics: there is no Bose–Einstein condensate constructed on a Fock space, no Landau-level analysis underwriting the quantum Hall plateau, no phonon spectrum integrated to recover $\theta_D$, no renormalization-group flow of the vortex fugacity, and no BCS gap equation solved for aluminum. What the module provides instead is a precise, machine-checkable assertion that PhysProof's empirical-coupling layer — its <code>Measurement</code> and <code>TestablePrediction</code> machinery — reproduces five Nobel-grade numbers within their stated tolerances and respects the physical orderings between them.</p>
 
-<p>The module adds five entries to the <code>condensed_matter</code> benchmark domain, growing it from 22 to 27. Each entry is a falsifiable bound: a candidate microscopic theory of helium superfluidity, Type-I superconductivity, FCC-metal lattice dynamics, or 2D topological order must produce numerical predictions consistent with the recorded intervals, or be formally refuted by the corresponding <code>consistentWith_Icc_iff</code> equivalence. Together with the two disjointness falsifiers, this furnishes a small but historically deep test bed for any future formal theory of condensed matter built on top of PhysProof's Hilbert-space and operator-algebra foundations.</p>
+<p>This is exactly the role of the A4 empirical-coupling discipline: the library's first-principles constructions, when eventually completed, must land on these same numbers, and the validation witnesses recorded here are the targets they must hit. The lambda point, the von Klitzing constant, the Debye temperature, the BKT jump, and the coherence length of aluminum thus stand as fixed empirical pillars against which the longer construction program can be checked. With zero <code>sorry</code> placeholders, every theorem in this file is a fully discharged statement of agreement between formalization and laboratory reality.</p>
 
 <h2>References</h2>
 
 <ol>
-<li>R. J. Donnelly and C. F. Barenghi, "The Observed Properties of Liquid Helium at the Saturated Vapor Pressure," <em>J. Phys. Chem. Ref. Data</em> <strong>27</strong>, 1217 (1998). DOI: <a href="https://doi.org/10.1063/1.556028">10.1063/1.556028</a>.</li>
-<li>K. von Klitzing, G. Dorda, and M. Pepper, "New Method for High-Accuracy Determination of the Fine-Structure Constant Based on Quantized Hall Resistance," <em>Phys. Rev. Lett.</em> <strong>45</strong>, 494 (1980). DOI: <a href="https://doi.org/10.1103/PhysRevLett.45.494">10.1103/PhysRevLett.45.494</a>.</li>
-<li>D. L. Martin, "The Specific Heat of Copper from 20° to 300 K," <em>Can. J. Phys.</em> <strong>38</strong>, 17 (1960). DOI: <a href="https://doi.org/10.1139/p60-003">10.1139/p60-003</a>.</li>
-<li>D. J. Bishop and J. D. Reppy, "Study of the Superfluid Transition in Two-Dimensional $^4$He Films," <em>Phys. Rev. Lett.</em> <strong>40</strong>, 1727 (1978). DOI: <a href="https://doi.org/10.1103/PhysRevLett.40.1727">10.1103/PhysRevLett.40.1727</a>.</li>
-<li>M. Tinkham, <em>Introduction to Superconductivity</em>, 2nd ed. (Dover, 2004). DOI: <a href="https://doi.org/10.1007/b97452">10.1007/b97452</a>.</li>
+<li>R. J. Donnelly and C. F. Barenghi, "The Observed Properties of Liquid Helium at the Saturated Vapor Pressure," <em>J. Phys. Chem. Ref. Data</em> <strong>27</strong>, 1217 (1998). DOI: 10.1063/1.556028.</li>
+<li>K. von Klitzing, G. Dorda, and M. Pepper, "New Method for High-Accuracy Determination of the Fine-Structure Constant Based on Quantized Hall Resistance," <em>Phys. Rev. Lett.</em> <strong>45</strong>, 494 (1980). DOI: 10.1103/PhysRevLett.45.494.</li>
+<li>D. L. Martin, "The Specific Heat of Copper from 20° to 300 K," <em>Can. J. Phys.</em> <strong>38</strong>, 17 (1960). DOI: 10.1139/p60-003.</li>
+<li>D. J. Bishop and J. D. Reppy, "Study of the Superfluid Transition in Two-Dimensional ⁴He Films," <em>Phys. Rev. Lett.</em> <strong>40</strong>, 1727 (1978). DOI: 10.1103/PhysRevLett.40.1727.</li>
+<li>M. Tinkham, <em>Introduction to Superconductivity</em>, 2nd ed. (Dover, 2004). DOI: 10.1007/b97452.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

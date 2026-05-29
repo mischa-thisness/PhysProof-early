@@ -1,8 +1,8 @@
 {
-  "generated": "2026-05-27T10:07:26.598842",
+  "generated": "2026-05-29T15:18:15.698872",
   "stats": {
-    "total": 9,
-    "likely_bug": 1,
+    "total": 8,
+    "likely_bug": 0,
     "suspicious": 0,
     "valid": 8,
     "duplicate_sets": 0
@@ -56,22 +56,6 @@
       "verdict": "VALID",
       "findings": [],
       "extracted_signature": "theorem correspondence_falsifier_axiom_discharged_to_H2_unconditional (G : ModuleDAG) (classify : ClassifierRestriction) (h_axdis_nonempty : \u2203 m : Module, \u2203 thm : String \u00d7 ProofKind, thm \u2208 classify m \u2227 thm.2 = ProofKind.axiomDischarged) : Nonempty (correspondence_falsifier_axiom_discharged_to_H2 G classify h_axdis_nonempty) := by",
-      "goal_state": null
-    },
-    {
-      "name": "triangleFamily_isomorphic_via_role_unconditional",
-      "file": "PhysProof/Foundations/TrianglePattern.lean",
-      "line": 360,
-      "status": "open",
-      "verdict": "LIKELY_BUG",
-      "findings": [
-        {
-          "check": "true_conclusion",
-          "verdict": "LIKELY_BUG",
-          "reason": "Existential with True body \u2014 witness is trivial"
-        }
-      ],
-      "extracted_signature": "theorem triangleFamily_isomorphic_via_role_unconditional (R : Type u\u2084) (target : R) (T\u2081 T\u2082 : TriangleFamily.{u\u2081, u\u2082, u\u2083, u\u2084}) (_hR\u2081 : T\u2081.Role = R) (_hR\u2082 : T\u2082.Role = R) (_ht\u2081 : HEq T\u2081.commonRole target) (_ht\u2082 : HEq T\u2082.commonRole target) : -- Existence of a vertex-permutation iso preserving the projections. \u2203 _\u03c3 : Equiv (Fin 3) (Fin 3), True := by",
       "goal_state": null
     },
     {

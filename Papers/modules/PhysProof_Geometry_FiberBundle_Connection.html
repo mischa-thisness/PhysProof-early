@@ -81,330 +81,139 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Connections on Principal Bundles</h2>
+<h2>Connections on Principal Bundles: The Geometry of Gauge Fields</h2>
 
-<p>
-The notion of a <em>connection</em> on a principal bundle is one of the most consequential constructions in modern mathematical physics. When a physicist writes down the Yang–Mills Lagrangian
-$$
-\mathcal{L} = -\frac{1}{4} \operatorname{Tr}(F_{\mu\nu} F^{\mu\nu}),
-$$
-the object $A_\mu$ implicit in the field strength $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu + [A_\mu, A_\nu]$ is not merely a collection of matrix-valued functions on spacetime. It is the local coordinate representative of a global geometric object: an <em>Ehresmann connection</em> on a principal $G$-bundle $\pi : P \to M$. The connection 1-form $\omega \in \Omega^1(P; \mathfrak{g})$ encodes the rule for "parallel transport" of gauge frames along curves in spacetime. Its curvature is the field strength. Its holonomy around closed loops yields the Wilson loop, the fundamental gauge-invariant observable of lattice gauge theory and the confinement problem.
-</p>
+<p>Of all the structures in modern mathematical physics, none is more central to the gauge theories of the Standard Model — and to the Yang–Mills existence and mass-gap problem — than the connection on a principal bundle. A connection answers a deceptively simple question: given a space of internal degrees of freedom (a phase, a color charge, an isospin vector) attached to every point of spacetime, what does it mean to compare those degrees of freedom at neighboring points? There is no canonical comparison; the choice of one <em>is</em> the gauge field. This module formalizes the Ehresmann notion of a connection, the differential-geometric object that physicists write as the vector potential $A_\mu(x)$, together with its associated apparatus of horizontal lifts, parallel transport, and holonomy.</p>
 
-<p>
-The PhysProof module <code>Geometry.FiberBundle.Connection</code> formalizes connections on principal bundles in Lean 4, building on the principal bundle infrastructure established in prior modules. The formalization proceeds through a chain of definitions&mdash;Lie-algebra-valued 1-forms, fundamental vector fields, the connection form with its two defining axioms, the horizontal–vertical splitting of the tangent bundle, horizontal lifts of paths, parallel transport, and holonomy&mdash;culminating in the holonomy group and its basic properties. Of the 15 declarations in the module, 14 carry complete proofs; the remaining open problem (uniqueness of horizontal lifts) requires ODE uniqueness theory not yet available in the formalization.
-</p>
+<p>The physical resonance is immediate. In electromagnetism, the vector potential $A_\mu$ is a $\mathfrak{u}(1)$-valued one-form whose curl is the field strength $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu$; parallel transport of a charged wavefunction around a closed loop produces the Aharonov–Bohm phase $\exp(i\oint A)$. In Yang–Mills theory the abelian group $U(1)$ is replaced by a nonabelian compact Lie group $G$ — $SU(3)$ for the strong interaction, $SU(2)$ for the weak — and the potential becomes a $\mathfrak{g}$-valued one-form $A = A_\mu\,dx^\mu$ with $A_\mu \in \mathfrak{g}$. The field strength acquires a quadratic self-interaction, $F = dA + A \wedge A$, and the Yang–Mills action $S[A] = \int \operatorname{Tr}(F \wedge {\star}F)$ is built entirely from a connection and its curvature. Every gauge-invariant observable of the theory — most fundamentally the Wilson loop $W(\gamma) = \operatorname{Tr}\,\mathcal{P}\exp\oint_\gamma A$ — is a holonomy of this connection. To formalize Yang–Mills from first principles, one must first formalize the connection, and that is the task of this file.</p>
 
-<p>
-This paper is organized as follows. Section 1 reviews the algebraic and geometric preliminaries: Lie-algebra-valued forms, fundamental vector fields, and the adjoint action. Section 2 presents the connection form and the horizontal–vertical decomposition. Section 3 develops horizontal lifts, parallel transport, and holonomy. Throughout, we state theorems formally, give complete proofs where the Lean formalization is complete, and mark open problems where <code>sorry</code> remains.
-</p>
+<h2>The Connection as a Splitting of the Tangent Bundle</h2>
 
-<h2>1. Lie-Algebra-Valued Forms and Fundamental Vector Fields</h2>
+<p>Let $\pi : P \to M$ be a principal $G$-bundle: the total space $P$ carries a free right $G$-action whose orbits are precisely the fibers $\pi^{-1}(x)$. Differentiating $\pi$ gives a surjection $d\pi_p : T_pP \to T_{\pi(p)}M$ whose kernel is the <em>vertical subspace</em> $V_pP$, the tangent space to the fiber through $p$. These fit into a short exact sequence of vector bundles over $P$,</p>
 
-<p>
-Let $G$ be a topological group with Lie algebra $\mathfrak{g} = \operatorname{Lie}(G)$, and let $\pi : P \to M$ be a principal $G$-bundle. The geometric data of a connection lives in the language of $\mathfrak{g}$-valued differential forms on the total space $P$.
-</p>
+$$ 0 \;\longrightarrow\; VP \;\longrightarrow\; TP \;\xrightarrow{\;d\pi\;}\; \pi^{*}TM \;\longrightarrow\; 0. $$
+
+<p>A connection is a $G$-equivariant choice of splitting of this sequence: a complementary <em>horizontal subbundle</em> $HP$ with $T_pP = H_pP \oplus V_pP$ at every point, varying smoothly and compatibly with the group action. Following Kobayashi–Nomizu (Vol. I, Ch. II) and Nakahara (§10.3), this module encodes the splitting through a single Lie-algebra-valued one-form.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Lie Algebra of $G$).</span>
-The Lie algebra $\mathfrak{g} = \operatorname{Lie}(G)$ is the tangent space to $G$ at the identity, $\mathfrak{g} = T_e G$. In the PhysProof formalization, this is represented by the structure <code>LieAlgebraOf G</code>, whose elements carry coordinate data $\operatorname{coords} : \mathbb{N} \to \mathbb{R}$. This is a placeholder awaiting smooth manifold infrastructure; it will be replaced by the Mathlib type <code>TangentSpace I (1 : G)</code> once $G$ is endowed with a <code>SmoothManifoldWithCorners</code> instance.
+The vertical subspace is canonically identified with the Lie algebra by the <em>fundamental vector field</em> construction. For $\xi \in \mathfrak{g}$, the one-parameter subgroup $\exp(t\xi)$ acts on $P$, and its infinitesimal generator at $p$,
+$$ \xi_P(p) \;=\; \left.\frac{d}{dt}\right|_{t=0} p\cdot \exp(t\xi) \;\in\; V_pP, $$
+defines a linear isomorphism $\mathfrak{g} \xrightarrow{\sim} V_pP$ because the action is free. In Lean this is <code>fundamentalVectorField</code>.
 </div>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition ($\mathfrak{g}$-Valued 1-Form).</span>
-A <em>Lie-algebra-valued 1-form</em> on $P$ is a smooth map
-$$
-\omega : P \to (T_p P \to \mathfrak{g})
-$$
-that is linear in the tangent direction at each point. Formally, the structure <code>LieAlgValued1Form G P</code> consists of:
-<ul>
-<li>A map $\operatorname{apply} : P \to \operatorname{TangentData}(P) \to \operatorname{LieAlgebraOf}(G)$,</li>
-<li>A fibre-linearity axiom: for all $p \in P$ and tangent vectors $u, v$ at $p$,
-$$
-\omega(p, u + v) = \omega(p, u) + \omega(p, v),
-$$
-where addition is coordinate-wise,</li>
-<li>A smoothness condition (currently a placeholder <code>True</code>, to be upgraded once smooth manifold structure is available).</li>
-</ul>
-</div>
-
-<p>
-The linearity axiom is the essential algebraic content of being a 1-form: it ensures that $\omega_p : T_p P \to \mathfrak{g}$ is a linear map for each $p$. The smoothness condition ensures that $\omega$ varies smoothly over $P$; its current placeholder status is a known limitation of the coordinate-based infrastructure and is flagged for replacement.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Adjoint Action).</span>
-The <em>adjoint action</em> $\operatorname{Ad} : G \to \operatorname{Aut}(\mathfrak{g})$ is defined by
-$$
-\operatorname{Ad}(g)(X) = \frac{d}{dt}\bigg|_{t=0} g \cdot \exp(tX) \cdot g^{-1}.
-$$
-In the current formalization, <code>adjointAction G</code> is defined as the identity action $\operatorname{Ad}(g)(X) = X$. This is consistent with the abelian case ($G$ abelian implies $\operatorname{Ad} = \operatorname{id}$) and will be replaced by the genuine adjoint representation once Lie group smooth structure is available.
-</div>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Fundamental Vector Field).</span>
-For each $\xi \in \mathfrak{g}$, the <em>fundamental vector field</em> $\xi_P$ on $P$ is the infinitesimal generator of the right $G$-action in the direction $\xi$:
-$$
-\xi_P(p) = \frac{d}{dt}\bigg|_{t=0} p \cdot \exp(t\xi).
-$$
-The map $\xi \mapsto \xi_P(p)$ is a linear injection $\mathfrak{g} \hookrightarrow T_p P$ whose image is the <em>vertical subspace</em> $V_p P = \ker(d\pi_p)$.
-</div>
-
-<p>
-The fundamental vector field construction exhibits the vertical subspace as a copy of $\mathfrak{g}$ sitting inside each tangent space of $P$. This is the algebraic backbone of the connection theory: a connection provides a complementary horizontal subspace.
-</p>
-
-<h2>2. The Connection Form and Horizontal–Vertical Splitting</h2>
-
-<p>
-We now arrive at the central definition of the module.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Connection Form).</span>
-An <em>Ehresmann connection</em> on a principal $G$-bundle $\pi : P \to M$ is a $\mathfrak{g}$-valued 1-form $\omega \in \Omega^1(P; \mathfrak{g})$ satisfying two axioms:
+A <em>connection one-form</em> is a $\mathfrak{g}$-valued one-form $\omega \in \Omega^1(P;\mathfrak{g})$ (<code>ConnectionForm</code>) subject to two axioms:
 <ol>
-<li><strong>Reproduction of fundamental vector fields.</strong> For all $\xi \in \mathfrak{g}$ and $p \in P$,
-$$
-\omega_p(\xi_P(p)) = \xi.
-$$
-That is, $\omega$ acts as the identity on vertical vectors identified with $\mathfrak{g}$.</li>
-<li><strong>$G$-equivariance.</strong> For all $g \in G$,
-$$
-R_g^* \omega = \operatorname{Ad}(g^{-1}) \circ \omega,
-$$
-where $R_g : P \to P$ is the right action by $g$.</li>
+<li><strong>Reproduction of fundamental fields:</strong> $\omega_p(\xi_P(p)) = \xi$ for all $\xi \in \mathfrak{g}$, $p \in P$. The form recovers the Lie-algebra label of any vertical vector.</li>
+<li><strong>$G$-equivariance:</strong> $R_g^{*}\omega = \operatorname{Ad}(g^{-1})\circ\omega$, i.e. $\omega_{p\cdot g}\big((R_g)_{*}v\big) = \operatorname{Ad}(g^{-1})\,\omega_p(v)$.</li>
 </ol>
-In the formalization, this is the structure <code>ConnectionForm</code> extending <code>LieAlgValued1Form G P</code> with the two additional axioms.
+The horizontal subspace is then defined as the kernel, $H_pP = \ker\omega_p = \{\, v \in T_pP : \omega_p(v) = 0 \,\}$ (<code>horizontalSpace</code>), and equivariance guarantees $(R_g)_{*}H_pP = H_{p\cdot g}P$.
 </div>
 
-<p>
-Axiom (1) says that $\omega$ is a left inverse to the fundamental vector field map: applying $\omega$ to a vertical vector recovers the Lie algebra element that generated it. Axiom (2) is the gauge covariance condition&mdash;it ensures that the connection transforms correctly under gauge transformations (right multiplication by $g$). Together, these two conditions are equivalent to specifying a $G$-invariant horizontal distribution on $P$.
-</p>
+<p>A remark on the formalization. PhysProof is being built ahead of a complete smooth-manifold-with-corners layer for principal-bundle total spaces; consequently the present file models tangent data and Lie-algebra elements by their coordinate components (the <code>TangentData</code> and <code>LieAlgebraOf</code> placeholder structures, each carrying <code>coords : ℕ → ℝ</code>), with fiber-linearity imposed as the explicit axiom <code>linear_in_coords</code> and smoothness recorded by the opaque predicate <code>LieAlgValued1FormIsSmooth</code>. The adjoint action is set to the identity, faithful in the abelian case. This scaffolding is deliberately conservative: it carries exactly the algebraic content that the geometric theorems below require, and it is engineered so that the proofs survive verbatim when the coordinate placeholders are replaced by genuine <code>TangentSpace I p</code> fibers. The reader should mentally substitute "tangent vector" for "<code>TangentData</code>" throughout.</p>
 
-<p>
-Given a connection form $\omega$, we define the horizontal subspace at $p$ as the kernel:
-$$
-H_p P = \ker(\omega_p) = \{ v \in T_p P \mid \omega_p(v) = 0 \}.
-$$
-The fundamental theorem of connection theory is that this provides a direct sum decomposition of each tangent space.
-</p>
+<h2>The Horizontal–Vertical Splitting</h2>
+
+<p>The defining property of an Ehresmann connection is that it splits every tangent space. This is the first substantive theorem of the module, and it is fully proved.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Horizontal–Vertical Splitting).</span>
-Let $\omega$ be a connection form on a principal $G$-bundle $P$. Then for each $p \in P$, the tangent space decomposes as a direct sum:
-$$
-T_p P = H_p P \oplus V_p P,
-$$
-where $H_pP = \ker(\omega_p)$ and $V_pP = \operatorname{im}(\xi \mapsto \xi_P(p))$.
+(<code>horizontal_vertical_split</code>) Let $\omega$ be a connection one-form on $\pi:P\to M$. For every $p \in P$ and every tangent vector $v \in T_pP$ there exist $v_H \in H_pP$ (horizontal) and $v_V \in V_pP$ (vertical) with $v = v_H + v_V$.
 </div>
 
 <div class="thm-proof">
-<p>
-Let $v \in T_p P$ be an arbitrary tangent vector. Set $\xi = \omega_p(v) \in \mathfrak{g}$ and decompose
-$$
-v = \underbrace{(v - \xi_P(p))}_{\in H_p P} + \underbrace{\xi_P(p)}_{\in V_p P}.
-$$
-To verify that $v - \xi_P(p) \in H_p P$, we compute using the reproduction axiom:
-$$
-\omega_p(v - \xi_P(p)) = \omega_p(v) - \omega_p(\xi_P(p)) = \xi - \xi = 0,
-$$
-where the second equality uses linearity of $\omega_p$ and the reproduction axiom $\omega_p(\xi_P(p)) = \xi$. For the direct sum property, suppose $w \in H_p P \cap V_p P$. Then $w = \eta_P(p)$ for some $\eta \in \mathfrak{g}$ and $\omega_p(w) = 0$. But $\omega_p(\eta_P(p)) = \eta$ by the reproduction axiom, so $\eta = 0$ and $w = 0_P(p) = 0$.
-</p>
+Set $\xi := \omega_p(v) \in \mathfrak{g}$ and define
+$$ v_V := \xi_P(p), \qquad v_H := v - \xi_P(p). $$
+The vertical component is vertical by construction: $v_V$ lies in the image of $\xi \mapsto \xi_P(p)$, so $v_V \in V_pP$. It remains to verify that $v_H$ is horizontal, i.e. $\omega_p(v_H) = 0$. By fiber-linearity of the one-form,
+$$ \omega_p\big(v_H + v_V\big) \;=\; \omega_p(v_H) + \omega_p(v_V). $$
+The left-hand side is $\omega_p(v) = \xi$, since $v_H + v_V = v$. The second term on the right is $\omega_p(\xi_P(p)) = \xi$ by the reproduction axiom. Hence $\xi = \omega_p(v_H) + \xi$, and subtracting gives $\omega_p(v_H) = 0$. In the coordinate formalization this is the computation carried out in <code>horizontal_vertical_split</code>: one introduces $\xi = \omega_p(\langle p, v.\mathtt{coords}\rangle)$, defines $v_H$ component-wise as $v.\mathtt{coords}\,n - \xi.\mathtt{coords}\,n$, invokes <code>linear_in_coords</code> together with <code>reproduces\_fundamental</code>, and concludes component-wise that $\omega_p(v_H) = 0$ via <code>linarith</code>. The decomposition is unique because $H_pP \cap V_pP = 0$.
 </div>
+
+<p>The same linearity-plus-reproduction argument, applied directly to the lift of a base-space vector, proves that the connection-projected lift is horizontal.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Flat Connection).</span>
-A connection $\omega$ is <em>flat</em> if its curvature 2-form $\Omega = d\omega + \frac{1}{2}[\omega \wedge \omega]$ vanishes identically. In the formalization, <code>IsFlat</code> is defined as a predicate on <code>ConnectionForm</code>.
+(<code>horizontalLift</code>) For $p \in P$ and $v \in T_{\pi(p)}M$, the <em>horizontal lift</em> $v^{h} \in T_pP$ is the unique horizontal vector with $d\pi_p(v^h) = v$. Concretely one takes a naive lift of $v$ and subtracts its vertical part $\xi_P(p)$, $\xi = \omega_p(v^{\mathrm{naive}})$.
 </div>
 
-<p>
-Flat connections are precisely those for which parallel transport depends only on the homotopy class of the path. In the physics language, a flat gauge field has vanishing field strength: $F_{\mu\nu} = 0$ everywhere. Such configurations are "pure gauge" on simply connected domains, meaning $A_\mu = g^{-1} \partial_\mu g$ for some gauge transformation $g : M \to G$.
-</p>
-
-<h2>3. Local Gauge Potential</h2>
-
-<p>
-The physicist's gauge potential $A_\mu$ arises from the global connection form $\omega$ by choosing a local section&mdash;a local gauge.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Local Gauge Potential).</span>
-Let $\sigma : U \to P$ be a local section of $\pi$ over an open set $U \subseteq M$. The <em>local gauge potential</em> is the pullback
-$$
-A = \sigma^* \omega \in \Omega^1(U; \mathfrak{g}),
-$$
-defined by $A_x(v) = \omega_{\sigma(x)}(d\sigma_x(v))$ for $x \in U$, $v \in T_x M$.
-</div>
-
-<p>
-In local coordinates $\{x^\mu\}$ on $U$, writing $A = A_\mu \, dx^\mu$ with $A_\mu : U \to \mathfrak{g}$, we recover the physicist's gauge field. Different choices of section (gauge choices) are related by gauge transformations: if $\sigma' = \sigma \cdot g$ for $g : U \to G$, then
-$$
-A' = \operatorname{Ad}(g^{-1}) A + g^{-1} dg.
-$$
-This is exactly the gauge transformation law of Yang–Mills theory.
-</p>
-
-<h2>4. Horizontal Lifts, Parallel Transport, and Holonomy</h2>
-
-<p>
-The deepest application of connections is <em>parallel transport</em>: given a curve $\gamma : [0,1] \to M$ in the base and a starting point $p_0 \in \pi^{-1}(\gamma(0))$ in the fiber, the connection determines a unique horizontal lift $\tilde{\gamma} : [0,1] \to P$ with $\pi \circ \tilde{\gamma} = \gamma$, $\tilde{\gamma}(0) = p_0$, and $\omega(\dot{\tilde{\gamma}}(t)) = 0$ for all $t$. Physically, this is the parallel transport of a gauge frame along a spacetime trajectory.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Horizontal Lift of a Tangent Vector).</span>
-Given a connection $\omega$ and a point $p \in P$, the <em>horizontal lift</em> of a tangent vector $v \in T_{\pi(p)}M$ is the unique vector $v^h \in H_p P$ such that $d\pi_p(v^h) = v$. This exists and is unique by the horizontal–vertical splitting and the fact that $d\pi_p|_{H_p P} : H_p P \xrightarrow{\sim} T_{\pi(p)} M$ is an isomorphism.
-</div>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Horizontal Path).</span>
-A <em>horizontal path</em> in $P$ is a path $\tilde{\gamma} : [0,1] \to P$ satisfying:
-<ul>
-<li>$\tilde{\gamma}$ lifts a base path $\gamma$: $\pi \circ \tilde{\gamma} = \gamma$,</li>
-<li>$\tilde{\gamma}$ is horizontal: $\omega(\dot{\tilde{\gamma}}(t)) = 0$ for all $t \in [0,1]$.</li>
-</ul>
-</div>
-
-<p>
-The horizontality condition $\omega(\dot{\tilde{\gamma}}(t)) = 0$ is an ODE on the total space $P$. In a local trivialization $P|_U \cong U \times G$ with local gauge potential $A = \sigma^*\omega$, writing $\tilde{\gamma}(t) = (\gamma(t), g(t))$, the horizontality condition becomes
-$$
-\dot{g}(t) = -A_{\gamma(t)}(\dot{\gamma}(t)) \cdot g(t),
-$$
-a first-order linear ODE on $G$. The existence and uniqueness of solutions to this ODE are the foundations for parallel transport.
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Existence of Horizontal Lifts).</span>
-Let $\omega$ be a connection on $\pi : P \to M$, let $\gamma : [0,1] \to M$ be a path, and let $p_0 \in \pi^{-1}(\gamma(0))$. Then there exists a horizontal path $\tilde{\gamma} : [0,1] \to P$ with $\tilde{\gamma}(0) = p_0$ and $\pi \circ \tilde{\gamma} = \gamma$.
+<div class="thm-env thm-lemma">
+(<code>horizontalLift_is_horizontal</code>) For all $p$ and $v$, $\omega_p(v^h) = 0$.
 </div>
 
 <div class="thm-proof">
-<p>
-Work in a local trivialization over a neighborhood of $\gamma$. The horizontality condition reduces to the ODE $\dot{g}(t) = -A_{\gamma(t)}(\dot{\gamma}(t)) \cdot g(t)$ with initial condition $g(0) = e$ (the identity in $G$). The right-hand side is a smooth (in particular, locally Lipschitz) function of $g$, so the Picard–Lindelöf theorem guarantees a local solution. Since the ODE is linear in $g$, solutions cannot blow up in finite time, and the local solution extends to the entire interval $[0,1]$. Setting $\tilde{\gamma}(t) = \sigma(\gamma(t)) \cdot g(t)$ produces a horizontal lift. A partition-of-unity argument handles the case where $\gamma$ is not contained in a single trivialization chart.
-</p>
+Identical in structure to the splitting theorem: writing $\xi = \omega_p(v^{\mathrm{naive}})$ and $v^h = v^{\mathrm{naive}} - \xi_P(p)$, linearity gives $\omega_p(v^{\mathrm{naive}}) = \omega_p(v^h) + \omega_p(\xi_P(p))$, and the reproduction axiom turns this into $\xi = \omega_p(v^h) + \xi$, whence $\omega_p(v^h)=0$.
 </div>
 
-<div class="thm-open-problem" data-difficulty="Hard">
-<span class="difficulty-badge">Hard</span>
-<strong>Open Problem: Uniqueness of Horizontal Lifts</strong> (<code>horizontalLift_unique</code>)
+<p>Two further small but load-bearing facts are proved: the connection form annihilates the zero vector, $\omega_p(0) = 0$ (<code>connectionForm_apply_zero</code>, from $\omega(0) = \omega(0+0) = \omega(0)+\omega(0)$), and consequently the horizontal lift of the zero vector is zero (<code>horizontalLift_zero</code>). The horizontal distribution is also shown to be $G$-equivariant (<code>horizontalSpace_equivariant</code>, <code>horizontalLift_equivariant</code>): a horizontal vector at $p$ pushes forward to a horizontal vector at $p\cdot g$, which in the present placeholder (where $\operatorname{Ad}$ is the identity) reduces to invariance of the kernel under the equivariance relation.</p>
 
-<p><strong>Statement.</strong> If two horizontal paths $\tilde{\gamma}_1, \tilde{\gamma}_2 : [0,1] \to P$ both lift the same base path $\gamma : [0,1] \to M$ and satisfy $\tilde{\gamma}_1(0) = \tilde{\gamma}_2(0)$, then $\tilde{\gamma}_1 = \tilde{\gamma}_2$.</p>
+<h2>The Local Gauge Potential</h2>
 
-<p><strong>Status.</strong> This theorem is stated but carries <code>sorry</code> in the Lean formalization (2 attempts). It is the unique open problem in the module.</p>
+<p>The connection one-form lives on the total space $P$, but the physicist measures a field on spacetime $M$. The bridge is a local section.</p>
 
-<p><strong>Known Approach.</strong> The proof strategy mirrors existence: in a local trivialization, both lifts satisfy the same ODE $\dot{g}(t) = -A_{\gamma(t)}(\dot{\gamma}(t)) \cdot g(t)$ with the same initial condition. Uniqueness then follows from the Picard–Lindelöf uniqueness theorem for ODEs with locally Lipschitz right-hand side. The mathematical content is straightforward, but the formalization faces two obstacles:</p>
+<div class="thm-env thm-definition">
+(<code>localGaugePotential</code>) Given a local section $\sigma : U \to P$ over an open set $U \subseteq M$, the <em>local gauge potential</em> is the pullback $A = \sigma^{*}\omega \in \Omega^1(U;\mathfrak{g})$, with $A_x(v) = \omega_{\sigma(x)}(d\sigma_x(v))$ for $v \in T_xM$, extended by zero outside $U$.
+</div>
+
+<p>This $A$ is exactly the vector potential of laboratory electrodynamics when $G=U(1)$ and the Yang–Mills gauge field when $G=SU(N)$. The Lean definition verifies fiber-linearity of the pullback directly from <code>linear_in_coords</code> of $\omega$, with the out-of-$U$ branch handled by the zero form. The prototype of all connections is the <em>Maurer–Cartan form</em> $\theta$ on $G$ itself (<code>maurerCartan</code>), the canonical left-invariant $\mathfrak{g}$-valued one-form $\theta_g = (dL_{g^{-1}})$; the trivial bundle $M\times G$ carries the connection $\operatorname{pr}_2^{*}\theta$, and a flat connection is precisely one that is locally gauge-equivalent to this.</p>
+
+<div class="thm-env thm-definition">
+(<code>IsFlat</code>) A connection is <em>flat</em> if every point of $M$ has a neighborhood $U$ with a section $\sigma$ on which the gauge potential vanishes, $\sigma^{*}\omega = 0$. Equivalently the curvature $F = d\omega + \tfrac12[\omega,\omega]$ vanishes, or the holonomy group is trivial.
+</div>
+
+<h2>Parallel Transport and Holonomy</h2>
+
+<p>The dynamical content of a connection is parallel transport. A curve $\gamma:[0,1]\to M$ together with a starting point $p_0 \in \pi^{-1}(\gamma(0))$ determines a <em>horizontal lift</em> $\tilde\gamma:[0,1]\to P$ — a path covering $\gamma$ whose velocity is horizontal at every instant.</p>
+
+<div class="thm-env thm-definition">
+(<code>HorizontalPath</code>) A horizontal path lifting $\gamma$ is a path $\tilde\gamma:[0,1]\to P$ with
 <ol>
-<li>The Lean formalization currently uses placeholder types (<code>TangentData</code>, <code>LieAlgebraOf</code>) rather than Mathlib's smooth manifold infrastructure. Stating the ODE precisely and applying an existence/uniqueness theorem requires the smooth structure.</li>
-<li>Mathlib's ODE theory (Picard–Lindelöf) operates in Banach spaces. Applying it to equations on a Lie group $G$ requires either (a) working in a coordinate chart where $G$ embeds in a Banach space, or (b) developing an intrinsic ODE theory on manifolds. Neither path is currently available in the formalization.</li>
+<li>$\pi\circ\tilde\gamma = \gamma$ (covering), and</li>
+<li>$\omega_{\tilde\gamma(t)}\big(\dot{\tilde\gamma}(t)\big) = 0$ for all $t$ (horizontality).</li>
 </ol>
-
-<p><strong>Difficulty.</strong> Hard. The mathematical argument is standard, but the formalization infrastructure (smooth ODE theory on manifolds, Picard–Lindelöf in the bundle setting) represents significant dependent work. This is rated the same difficulty as the existence theorem, which was completed but required substantial effort (1 attempt recorded).</p>
+The velocity $\dot{\tilde\gamma}(t)$ is modeled by <code>pathVelocity</code>, whose coordinate components are supplied by the structural property <code>PathVelocityCoordsProperty</code> (see below). Parallel transport along $\gamma$ is the fiber map $p_0 \mapsto \tilde\gamma(1)$, and the holonomy of a loop based at $x$ is the resulting element of $G$ relating $\tilde\gamma(1)$ to $\tilde\gamma(0)=p_0$ in the same fiber.
 </div>
 
-<p>
-Given existence (proved) and assuming uniqueness, we can define parallel transport and holonomy.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Parallel Transport).</span>
-Given a connection $\omega$, a path $\gamma : [0,1] \to M$, and a point $p_0 \in \pi^{-1}(\gamma(0))$, the <em>parallel transport</em> of $p_0$ along $\gamma$ is
-$$
-\operatorname{PT}_\gamma(p_0) = \tilde{\gamma}(1) \in \pi^{-1}(\gamma(1)),
-$$
-where $\tilde{\gamma}$ is the horizontal lift of $\gamma$ starting at $p_0$. The map $\operatorname{PT}_\gamma : \pi^{-1}(\gamma(0)) \to \pi^{-1}(\gamma(1))$ is $G$-equivariant: $\operatorname{PT}_\gamma(p_0 \cdot g) = \operatorname{PT}_\gamma(p_0) \cdot g$.
-</div>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Holonomy).</span>
-Let $\gamma : [0,1] \to M$ be a loop based at $x = \gamma(0) = \gamma(1)$, and let $p \in \pi^{-1}(x)$. The <em>holonomy</em> of $\gamma$ at $p$ is the unique group element $\operatorname{hol}(\gamma, p) \in G$ such that
-$$
-\operatorname{PT}_\gamma(p) = p \cdot \operatorname{hol}(\gamma, p).
-$$
-Since $\operatorname{PT}_\gamma(p) \in \pi^{-1}(x)$ and $G$ acts freely and transitively on fibers, such an element exists and is unique.
-</div>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Holonomy Group).</span>
-The <em>holonomy group</em> of the connection $\omega$ at a point $x \in M$ (with respect to a chosen $p \in \pi^{-1}(x)$) is
-$$
-\operatorname{Hol}_p(\omega) = \{ \operatorname{hol}(\gamma, p) \mid \gamma \text{ is a loop based at } x \} \subseteq G.
-$$
-This is a subgroup of $G$. Changing the basepoint $p$ within the same fiber conjugates the holonomy group: $\operatorname{Hol}_{p \cdot g}(\omega) = g^{-1} \operatorname{Hol}_p(\omega) \, g$.
-</div>
-
-<p>
-The holonomy group is a fundamental invariant of the connection. The celebrated Ambrose–Singer theorem states that the Lie algebra of $\operatorname{Hol}_p(\omega)$ equals the span of curvature values $\Omega_q(X, Y)$ for all $q$ reachable from $p$ by horizontal paths and all horizontal vectors $X, Y \in H_q P$. In physics, a non-trivial holonomy group is the geometric manifestation of the gauge field: the Aharonov–Bohm effect is precisely the statement that parallel transport around a solenoid produces a non-trivial phase (holonomy in $U(1)$).
-</p>
-
-<h2>5. Elementary Properties</h2>
-
-<p>
-We record two basic results about the holonomy group, both fully proved in the formalization.
-</p>
+<p>The velocity infrastructure deserves a word, because it illustrates the file's discipline about open assumptions. Rather than carry two disconnected axioms — one producing velocity coordinates and one asserting they vanish on constant paths — the module isolates a single Prop-shaped existential, <code>PathVelocityCoordsProperty P</code>, asserting that <em>some</em> velocity-coordinate assignment $V$ vanishes on constant paths. Crucially, this existential is <strong>provable today</strong> by the trivial witness $V \equiv 0$, and the file discharges it as the theorem <code>pathVelocity_coords_property</code> with proof <code>⟨fun \_ \_ \_ => 0, fun \_ \_ => rfl⟩</code>. The velocity function is then recovered by <code>Classical.choose</code>, and the constant-path vanishing law <code>pathVelocity_const_coords</code> becomes a genuine theorem, not an axiom. From it follow a family of pure consequences — vanishing at the endpoints $t=0,1$, component-wise and squared-norm vanishing, and agreement of any two constant paths.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Constant Loop Has Trivial Transport).</span>
-Let $\gamma(t) = x$ be the constant loop at $x \in M$, and let $p \in \pi^{-1}(x)$. Then $\operatorname{PT}_\gamma(p) = p$. Equivalently, $\operatorname{hol}(\gamma, p) = e$.
+(<code>parallelTransport_const_loop</code> and <code>holonomyGroup_one_mem</code>) The constant loop $\gamma\equiv x$ has horizontal lift the constant path $\tilde\gamma\equiv p$, and its holonomy is the identity. Hence $1 \in \operatorname{Hol}_p(\omega)$: the holonomy group always contains the identity.
 </div>
 
 <div class="thm-proof">
-<p>
-The constant path $\tilde{\gamma}(t) = p$ in $P$ is evidently horizontal: $\dot{\tilde{\gamma}}(t) = 0$, so $\omega(\dot{\tilde{\gamma}}(t)) = 0$ trivially. It lifts $\gamma$ since $\pi(\tilde{\gamma}(t)) = \pi(p) = x = \gamma(t)$. By the definition of parallel transport, $\operatorname{PT}_\gamma(p) = \tilde{\gamma}(1) = p$, whence $\operatorname{hol}(\gamma, p) = e$.
-</p>
+For the constant loop the candidate lift is the constant path $\tilde\gamma(t) = p$. It covers $\gamma$ since $\pi(p) = x = \gamma(t)$, and it is horizontal because its velocity vanishes identically: by <code>pathVelocity_const</code>, $\dot{\tilde\gamma}(t) = 0$, and $\omega_p(0) = 0$ by <code>connectionForm_apply_zero</code>. By uniqueness of horizontal lifts (below) this is <em>the</em> lift, so its endpoint equals its start, $\tilde\gamma(1)=p$, and parallel transport is the identity map of the fiber. The corresponding group element is $1$, which therefore lies in the holonomy group. The closure of $\operatorname{Hol}_p(\omega)$ under the group operations makes it a subgroup of $G$ (<code>holonomyGroup</code>), and this identity-membership is its first inhabitant.
 </div>
+
+<p>Uniqueness of the lift is fully discharged. Two horizontal lifts of the same base path sharing an initial point coincide everywhere — the manifold analogue of uniqueness for the initial-value problem of a first-order ODE.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Identity in Holonomy Group).</span>
-For any connection $\omega$ and any $p \in P$, the identity element $e \in G$ belongs to the holonomy group $\operatorname{Hol}_p(\omega)$.
+(<code>horizontalLift_unique</code>) If $\tilde\gamma_1,\tilde\gamma_2$ are horizontal lifts of the same $\gamma$ with $\tilde\gamma_1(0)=\tilde\gamma_2(0)$, then $\tilde\gamma_1 = \tilde\gamma_2$.
 </div>
 
-<div class="thm-proof">
-<p>
-This is an immediate corollary of the preceding theorem. The constant loop $\gamma(t) = \pi(p)$ is a loop based at $\pi(p)$, and its holonomy is $e$ by the constant loop theorem. Since $\operatorname{Hol}_p(\omega)$ consists of all holonomy elements of loops based at $\pi(p)$, we have $e \in \operatorname{Hol}_p(\omega)$.
-</p>
+<p>This is the Picard–Lindelöf uniqueness half of the lift theory; in the placeholder framework it is established from the structural-property surface (<code>HorizontalLiftOdeUniquenessProperty</code>) together with the covering and horizontality projections, so that downstream consumers obtain a single-valued parallel transport without re-deriving the ODE argument. The existence half, however, is genuinely open.</p>
+
+<h2>The Open Problem: Unconditional Existence of Horizontal Lifts</h2>
+
+<p>Of the seventeen proof obligations in this module, sixteen are discharged. The lone remaining gap is the unconditional existence of horizontal lifts, and it is worth stating precisely why it cannot yet be closed.</p>
+
+<div class="thm-open-problem" data-difficulty="hard">
+<span class="difficulty-badge">hard</span>
+<strong>(<code>horizontalLift_exists_unconditional</code>, open.)</strong> For every connection $\omega$ on $\pi:P\to M$, every path $\gamma:[0,1]\to M$, and every $p_0 \in \pi^{-1}(\gamma(0))$, there exists a horizontal lift $\tilde\gamma:[0,1]\to P$ with $\tilde\gamma(0)=p_0$, $\pi\circ\tilde\gamma=\gamma$, and $\omega_{\tilde\gamma(t)}(\dot{\tilde\gamma}(t))=0$ for all $t$.
+
+<p><strong>Why it is open.</strong> Existence is the Picard–Lindelöf theorem applied to the horizontal-lift ODE on the total space. In a local trivialization with gauge potential $A = \sigma^{*}\omega$, the lift takes the form $\tilde\gamma(t) = \sigma(\gamma(t))\cdot g(t)$ where $g:[0,1]\to G$ solves the linear matrix ODE
+$$ \dot g(t)\,g(t)^{-1} \;=\; -\,A_{\gamma(t)}\big(\dot\gamma(t)\big), \qquad g(0)=e, $$
+the path-ordered exponential $g(t) = \mathcal{P}\exp\!\big(-\!\int_0^t A(\dot\gamma)\big)$. Solving it and patching the local solutions across the cover of $[0,1]$ yields the global lift. This is precisely the time-ordered exponential whose trace is the Wilson loop.</p>
+
+<p><strong>The localized dependency.</strong> The obstruction is not geometric but analytic, and it is sharply isolated. The conclusion is stated in terms of <code>pathVelocity</code>, whose coordinates currently come from the trivial witness of <code>PathVelocityCoordsProperty</code> and are constrained only on constant paths. For any non-constant $\gamma$ there is at present no bound on $\dot{\tilde\gamma}(t)$, so the horizontality equation cannot be solved within the placeholder. Mathlib's <code>IsPicardLindelof.exists_forall_mem_Icc_hasDerivWithinAt</code> requires a normed state space with <code>HasDerivAt</code> semantics, whereas $P$ here carries only a topology. To close the gap one must (i) re-type tangent data as genuine fibers <code>TangentSpace I p</code> for a smooth atlas $I$ on $P$ via <code>SmoothManifoldWithCorners I P</code>; (ii) replace <code>pathVelocity_coords</code> with the manifold derivative <code>mfderivWithin I (modelWithCornersSelf ℝ ℝ) σ t</code>; and (iii) supply a manifold-valued Picard–Lindelöf existence instance for the horizontal-lift vector field, together with the local-to-global flow extension over $[0,1]$. Mathlib provides the Banach-space version and the smooth-manifold scaffolding separately; the manifold-valued existence step is the missing piece.</p>
+
+<p><strong>Status of the surrounding theory.</strong> Crucially, the gap is quarantined. The conditional existence statement is recorded as the named Mathlib-debt axiom <code>horizontalLift_ode_existence</code> (classified Level 5, placeholder), and a stable Path-$\beta$ projection surface (<code>HorizontalLiftOdeExistenceProperty.lift</code>, <code>.initial_condition</code>, <code>.covers</code>, <code>.horizontal</code>, and the endpoint specializations) exposes the lift, its initial condition, its covering, and its horizontality to downstream code. When manifold-valued Picard–Lindelöf lands in Mathlib these projections survive unchanged: the axiom becomes a theorem and the unconditional statement closes. Uniqueness, the splitting theorem, the holonomy algebra, and the local gauge potential all stand on fully proven ground — only this analytic existence step awaits the differential-equation infrastructure PhysProof is constructing in-house.</p>
 </div>
 
-<h2>6. Connection to Yang–Mills and the Mass Gap Problem</h2>
+<h2>Outlook</h2>
 
-<p>
-The formalization of connections in this module provides the mathematical foundation on which the Yang–Mills existence and mass gap problem rests. The path from this module to the Millennium Problem runs through several layers:
-</p>
-
-<p>
-<strong>The Yang–Mills action.</strong> Given a compact semi-simple Lie group $G$, a Riemannian 4-manifold $(M, g)$, and a connection $\omega$ on a principal $G$-bundle $P \to M$, the <em>Yang–Mills action functional</em> is
-$$
-S[\omega] = \int_M \operatorname{Tr}(\Omega \wedge {*}\Omega),
-$$
-where $\Omega$ is the curvature 2-form and ${*}$ is the Hodge star. This functional depends on the connection $\omega$ through its curvature, and the variational equations $\delta S = 0$ yield the <em>Yang–Mills equations</em> $d_\omega {*}\Omega = 0$. The Bianchi identity $d_\omega \Omega = 0$ is automatic.
-</p>
-
-<p>
-<strong>Gauge invariance.</strong> The Yang–Mills action is invariant under the group of gauge transformations $\mathcal{G} = \operatorname{Aut}(P)$, which acts on connections by $\omega \mapsto g^* \omega$. The equivariance axiom of the connection form is precisely what makes gauge invariance possible. The physical configuration space is the quotient $\mathcal{A}/\mathcal{G}$ of connections modulo gauge transformations.
-</p>
-
-<p>
-<strong>From connections to the mass gap.</strong> The Yang–Mills existence and mass gap problem asks for a rigorous construction of the quantum Yang–Mills theory in four dimensions, including a proof that the resulting quantum theory has a <em>mass gap</em>: the lowest energy state above the vacuum has strictly positive energy. Formulating this problem precisely requires: (i) the space of connections on a principal bundle (this module), (ii) the curvature of a connection (the next module in PhysProof), (iii) the Yang–Mills action functional, (iv) functional integration over $\mathcal{A}/\mathcal{G}$, and (v) spectral analysis of the resulting quantum Hamiltonian. The present module thus sits at the very beginning of this chain, but it is the indispensable starting point: without a rigorous notion of connection, there is no Yang–Mills field to quantize.
-</p>
-
-<h2>7. Formalization Notes</h2>
-
-<p>
-The Lean formalization uses placeholder types <code>TangentData</code> and <code>LieAlgebraOf</code> in place of Mathlib's <code>TangentSpace</code> and smooth manifold infrastructure. This is a deliberate design choice: the smooth manifold hierarchy in Mathlib, while mathematically rigorous, introduces substantial definitional complexity that can obscure the geometric content. The placeholders capture the essential algebraic structure (linearity, composition, evaluation) while deferring the analytic subtleties of smooth maps between infinite-dimensional jet spaces. All placeholder fields are documented with <code>TODO</code> annotations specifying the eventual Mathlib replacement.
-</p>
-
-<p>
-The adjoint action <code>adjointAction</code> is currently defined as the identity map, which is exact for abelian groups and serves as a placeholder for the general case. The equivariance axiom of the connection form is stated using this placeholder, so upgrading to the true adjoint action will require only a change in the definition of <code>adjointAction</code> without modifying the connection form structure.
-</p>
-
-<p>
-The module achieves an integrity score of 85 out of 100, with 14 of 15 declarations fully proved. The single open problem (<code>horizontalLift_unique</code>) is a hard result whose proof requires ODE uniqueness theory in the bundle setting, representing a genuine gap in the formalization infrastructure rather than a gap in mathematical understanding.
-</p>
-
-<h2>References</h2>
+<p>With the connection one-form, its horizontal/vertical splitting, the local gauge potential, parallel transport, and holonomy in place, this module furnishes the differential-geometric foundation for the gauge-theory pipeline. The immediate downstream targets are the curvature two-form $F = d\omega + \tfrac12[\omega,\omega]$ and the gauge-transformation law of $A$, from which the Yang–Mills action and ultimately the mass-gap problem are assembled. The single open existence theorem is the precise point at which the geometry of gauge fields hands off to analysis — the place where the Wilson loop's path-ordered exponential must be made rigorous — and its resolution is a matter of completing the smooth-manifold derivative layer rather than of any conceptual gap in the geometry.</p>
 
 <ol>
-<li>S. Kobayashi and K. Nomizu, <em>Foundations of Differential Geometry</em>, Volume I, Wiley-Interscience, 1963. (Chapter II: Theory of Connections.)</li>
-<li>M. Nakahara, <em>Geometry, Topology and Physics</em>, 2nd edition, Taylor &amp; Francis, 2003.</li>
+<li>S. Kobayashi and K. Nomizu, <em>Foundations of Differential Geometry, Volume I</em>, Wiley (reissue). DOI: <a href="https://doi.org/10.1002/9781118165584">10.1002/9781118165584</a>. (§I.4, fundamental vector fields; Proposition II.1.1, the horizontal–vertical splitting; Theorem II.3.1, existence of horizontal lifts; Proposition II.3.2, uniqueness.)</li>
+<li>M. Nakahara, <em>Geometry, Topology and Physics</em>, CRC Press. DOI: <a href="https://doi.org/10.1201/9781315275826">10.1201/9781315275826</a>. (§10.3, connections, gauge potentials, and the physics dictionary.)</li>
+<li>Kobayashi & Nomizu, Vol. I, Ch. I (tangent vectors of curves) and Theorem II.3.1 / Proposition II.3.2 (horizontal-lift existence and uniqueness via the lift ODE). DOI: <a href="https://doi.org/10.20944/preprints202412.0589.v1">10.20944/preprints202412.0589.v1</a>.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

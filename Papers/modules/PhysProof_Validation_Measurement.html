@@ -81,236 +81,145 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Experimental Measurement with Uncertainty: A Formal Framework for Physics Data</h2>
+<h2>Measurement: Encoding Experimental Physics Data as a Certified Lean Type</h2>
 
-<p>
-Every number in experimental physics comes with an uncertainty. When a detector at CERN reports a Higgs boson mass of $125.25 \pm 0.17\;\text{GeV}$, or when a gravitational wave observatory measures a chirp mass of $28.3 \pm 0.1\;M_\odot$, the "$\pm$" is not optional decoration — it is an essential part of the datum. A measurement without uncertainty is physically meaningless. The central value records what the instrument reads; the uncertainty quantifies the range within which the true value plausibly lies. Together, they define a <em>confidence interval</em>: the assertion that the true physical quantity resides in a closed interval $[v - u,\; v + u]$ with high probability.
-</p>
+<p>Every empirical claim in physics is, at bottom, a triple: a number, an uncertainty, and a citation. When a lattice gauge theory group reports a glueball mass, or a Bell-test collaboration reports a violation of the CHSH inequality, the scientific content is not the bare central value but the value <em>together with</em> its error bar and its provenance. The PhysProof module <code>PhysProof/Validation/Measurement.lean</code> elevates this triple to a first-class type in Lean 4. Its purpose is to make every empirical anchor in the library traceable to a published source and mechanically checkable against a theoretical bound. This paper documents the <code>Measurement</code> structure, its interval semantics over the reals, and the three certified uncertainty-propagation rules that accompany it.</p>
 
-<p>
-This paper presents the formalization of experimental measurement in the PhysProof library, a Lean 4 project that builds toward a formal treatment of the Yang-Mills existence and mass gap problem. The module <code>PhysProof.Validation.Measurement</code> defines a <code>Measurement</code> structure that pairs a rational-valued central value $v \in \mathbb{Q}$ with a rational uncertainty $u \in \mathbb{Q}_{\geq 0}$, full citation metadata (experiment name, source, DOI, year), and dimensional information linking to the library's unit system. The restriction to rational arithmetic is a deliberate design choice: every finite-precision instrument produces a finite decimal output, and $\mathbb{Q}$ supports exact computation via Lean's <code>norm_num</code> tactic, avoiding the pitfalls of floating-point approximation in a formal proof environment.
-</p>
+<p>The motivation is sharp and specific. The terminal goal of PhysProof is to formalize the Yang–Mills existence and mass-gap problem from first principles. A formal proof of a mass-gap lower bound, however rigorous, is scientifically inert unless one can confront it with experiment — specifically with the glueball masses extracted from lattice QCD simulations. The confrontation must itself be a theorem: a proof that the measured glueball mass interval lies above the proved spectral gap. The <code>Measurement</code> structure is the object on which that final theorem will be stated. It is, deliberately, the bridge between the deductive interior of the library and the empirical world outside it.</p>
 
-<p>
-The resulting uncertainty interval maps to a <code>Set.Icc</code> over the reals $\mathbb{R}$, providing the foundation for all formal consistency checks and falsification proofs in PhysProof's validation suite. If a theoretical prediction yields a proven bound — say, a lower bound $m_{\text{gap}} > 0$ for the Yang-Mills mass gap — then validation reduces to proving that a lattice QCD measurement interval is consistent with (or contained in, or disjoint from) the theoretical interval. This is interval arithmetic elevated to a proof obligation.
-</p>
+<h2>1. Expository Overview</h2>
 
-<p>
-A distinctive feature of the design is that the Lean file <em>is</em> the database. Every measurement carries its own citation: the experiment name, the full bibliographic reference, a DOI, and the publication year are structure fields, not external annotations. When a formal proof references a glueball mass from a lattice simulation, the provenance of that number is machine-checkable and inseparable from the proof that uses it. There is no separate data store to fall out of sync.
-</p>
+<p>Consider an instrument that displays "$2.42 \pm 0.20$" in some unit. The physicist reads this as the assertion that the true value of the measured quantity lies, with high confidence, in the closed interval $[2.22,\, 2.62]$. The central value $2.42$ is what the dial reads; the uncertainty $0.20$ quantifies the spread of values consistent with the measurement. Two features of this everyday object drive the design of the Lean encoding.</p>
 
-<p>
-The module is sorry-free: every theorem is fully proved.
-</p>
+<p>First, <strong>both numbers are rational</strong>. No physical instrument has infinite resolution; every reading is a finite decimal, hence a rational number. PhysProof commits to this fact rather than working around it. By storing the value and uncertainty as elements of $\mathbb{Q}$ rather than $\mathbb{R}$ or a floating-point type, every downstream consistency check becomes a decidable question of rational arithmetic, dischargeable by Lean's <code>norm_num</code> tactic. There is never any appeal to numerical approximation, no accumulation of round-off, no epsilon-management. Confirming that one rational interval lies inside another is exact.</p>
 
-<h2>1. The Measurement Structure</h2>
+<p>Second, <strong>a measurement without a citation is not data</strong>. The structure therefore carries its own bibliographic metadata — the experiment name, the full source citation, the DOI, and the publication year — as ordinary fields. This embodies a design philosophy the project states bluntly: <em>the Lean file IS the database</em>. There is no separate spreadsheet or external store whose synchronization with the proofs could silently drift. The formal proof object carries its own evidence, and the typechecker guarantees that every number used in a validation theorem is accompanied by the reference it came from.</p>
+
+<p>The mathematical heart of the module is the map from this rational data to a closed interval of real numbers, together with the demonstration that the standard rules of error propagation — those codified in Taylor's <em>Introduction to Error Analysis</em> and the BIPM <em>Guide to the Expression of Uncertainty in Measurement</em> (GUM) — are <em>sound</em> with respect to that interval semantics. Soundness here means: the interval predicted by the propagation rule genuinely contains every outcome of the corresponding pointwise operation on the input intervals. We make this precise below.</p>
+
+<h2>2. The Measurement Structure</h2>
+
+<p>The core definition bundles four pieces of citation metadata, the two rational quantities, a proof obligation, and a physical dimension tag that links back to the library's <code>Units</code> module.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Measurement).</span>
-A <em>measurement</em> is a record
-$$M = (v,\, u,\, d,\, \mathcal{C})$$
-where:
-<ul>
-<li>$v \in \mathbb{Q}$ is the <em>central value</em> (what the instrument reads),</li>
-<li>$u \in \mathbb{Q}$ with $u \geq 0$ is the <em>uncertainty</em>,</li>
-<li>$d$ is a <em>dimension</em> (an element of the type <code>Dimension</code> from the units system), and</li>
-<li>$\mathcal{C} = (\texttt{experimentName},\, \texttt{source},\, \texttt{doi},\, \texttt{year})$ is the <em>citation metadata</em>.</li>
-</ul>
+A <strong>measurement</strong> is a record consisting of: strings <code>experimentName</code>, <code>source</code>, <code>doi</code>; a natural number <code>year</code>; a central value $v \in \mathbb{Q}$; an uncertainty $u \in \mathbb{Q}$; a proof that $0 \le u$; and a tag $d : \mathrm{Dimension}$. We write such a record informally as $v \pm u$.
 </div>
 
-<p>
-In the Lean formalization, this is rendered as a structure with seven data fields and one proof obligation:
-</p>
+<p>The non-negativity field <code>uncertainty_nonneg : 0 ≤ uncertainty</code> deserves comment. It is not metadata but a genuine proof obligation carried by every inhabitant of the type. One cannot construct a <code>Measurement</code> with a negative error bar; the typechecker forbids it. This single bundled hypothesis is what makes the interval well-formed and is reused in every subsequent proof. It is the structural analogue of a positivity constraint in a functional-analytic setting: a side condition promoted into the data so that all consumers may rely on it without re-deriving it.</p>
 
-$$\texttt{structure Measurement where}$$
-$$\quad \texttt{value} : \mathbb{Q}, \quad \texttt{uncertainty} : \mathbb{Q}, \quad \texttt{uncertainty\_nonneg} : 0 \leq \texttt{uncertainty}$$
+<p>The dimension field is a plain field rather than a type parameter (design decision D-03). This keeps <code>Measurement</code> a single uniform type — measurements of energy and of length inhabit the same type — at the cost of requiring callers of the binary operations to ensure dimensional consistency themselves. The trade-off favors simplicity of the formal development: had the dimension been a type-level index, every interval lemma would carry dimensional bookkeeping irrelevant to its arithmetic content.</p>
 
-<p>
-The non-negativity condition $u \geq 0$ is not a runtime check but a <em>proof field</em>: any construction of a <code>Measurement</code> must supply a witness that the uncertainty is non-negative. This is the first of several well-formedness invariants maintained by construction.
-</p>
+<h2>3. Interval Semantics over the Reals</h2>
 
-<p>
-The choice of $\mathbb{Q}$ over $\mathbb{R}$ for both $v$ and $u$ deserves emphasis. Real numbers in Lean (via Mathlib's <code>Real</code>) are Cauchy completion objects — they cannot be computed with directly, and arithmetic over them is noncomputable. Rational numbers, by contrast, support decidable equality, <code>norm_num</code> automation, and exact arithmetic. Since every laboratory instrument has finite precision, no physical measurement genuinely requires irrational representation. By working in $\mathbb{Q}$, PhysProof gains both computational tractability and alignment with physical reality.
-</p>
-
-<h2>2. The Measurement Interval</h2>
-
-<p>
-The fundamental mathematical object associated with a measurement $M = (v, u)$ is its <em>confidence interval</em>:
-</p>
-
-$$I(M) = [v - u,\; v + u] \subseteq \mathbb{R}$$
-
-<p>
-In Lean, this is realized via Mathlib's <code>Set.Icc</code> constructor, with the rational values cast to $\mathbb{R}$ through the canonical coercion $\mathbb{Q} \hookrightarrow \mathbb{R}$:
-</p>
+<p>Although the data are rational, the <em>meaning</em> of a measurement is a region of the real line — the set of real values consistent with it. The interval is therefore defined over $\mathbb{R}$ via the canonical coercion $\mathbb{Q} \hookrightarrow \mathbb{R}$.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Measurement Interval).</span>
-For a measurement $M$ with central value $v$ and uncertainty $u$,
-$$M.\texttt{interval} := \operatorname{Set.Icc}\!\big(\,(v : \mathbb{R}) - (u : \mathbb{R}),\;\; (v : \mathbb{R}) + (u : \mathbb{R})\,\big).$$
-This definition is <code>noncomputable</code> because <code>Set.Icc</code> over $\mathbb{R}$ involves classical logic.
+The <strong>interval</strong> of a measurement $m = v \pm u$ is the closed real interval
+$$\operatorname{interval}(m) \;=\; \bigl[\, (v : \mathbb{R}) - (u : \mathbb{R}),\ (v : \mathbb{R}) + (u : \mathbb{R}) \,\bigr] \;\subseteq\; \mathbb{R},$$
+realized in Lean as <code>Set.Icc</code> applied to the two coerced endpoints.
 </div>
 
-<p>
-Two immediate well-formedness properties are established.
-</p>
+<p>The definition is marked <code>noncomputable</code> because <code>Set.Icc</code> over $\mathbb{R}$ rests on the classical order structure of the reals. This is harmless: the interval is an object of proof, not of computation, and the decidable computational content lives entirely on the rational side. Two foundational well-formedness facts follow immediately.</p>
 
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Interval Non-Emptiness).</span>
-For any measurement $M$,
-$$(v : \mathbb{R}) - (u : \mathbb{R}) \;\leq\; (v : \mathbb{R}) + (u : \mathbb{R}).$$
-In particular, $I(M) \neq \emptyset$.
+<div class="thm-env thm-lemma">
+For every measurement $m = v \pm u$, the lower endpoint does not exceed the upper endpoint:
+$$(v : \mathbb{R}) - (u : \mathbb{R}) \;\le\; (v : \mathbb{R}) + (u : \mathbb{R}).$$
+Consequently $\operatorname{interval}(m)$ is non-empty.
 </div>
 
 <div class="thm-proof">
-Since $u \geq 0$ (by the structure invariant <code>uncertainty_nonneg</code>), the cast $(u : \mathbb{R}) \geq 0$, and thus $(v : \mathbb{R}) - (u : \mathbb{R}) \leq (v : \mathbb{R}) \leq (v : \mathbb{R}) + (u : \mathbb{R})$. In Lean, this is discharged by casting the non-negativity hypothesis and applying <code>linarith</code>. ∎
+Coercing the carried hypothesis $0 \le u$ across the order-preserving embedding $\mathbb{Q} \hookrightarrow \mathbb{R}$ yields $0 \le (u : \mathbb{R})$; in Lean this is the single step <code>exact_mod_cast m.uncertainty_nonneg</code>. From $0 \le (u:\mathbb{R})$ we have $-(u:\mathbb{R}) \le (u:\mathbb{R})$, and adding $(v:\mathbb{R})$ to both sides gives the claim. The arithmetic is closed by <code>linarith</code>. Non-emptiness of <code>Set.Icc a b</code> is exactly the condition $a \le b$, so the inequality is precisely the hypothesis required by <code>Set.Icc_subset_Icc_iff</code> and related lemmas downstream.
 </div>
 
-<p>
-This seemingly trivial fact is required as a hypothesis for Mathlib's <code>Set.Icc_subset_Icc_iff</code>, which is the workhorse lemma for interval containment proofs throughout the validation suite. Without it, one cannot even state that one measurement interval is contained in another.
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Central Value Membership).</span>
-For any measurement $M$ with central value $v$,
-$$(v : \mathbb{R}) \in I(M).$$
+<div class="thm-env thm-lemma">
+The (coerced) central value lies in its own interval: $(v : \mathbb{R}) \in \operatorname{interval}(m)$.
 </div>
 
 <div class="thm-proof">
-We must show $(v : \mathbb{R}) - (u : \mathbb{R}) \leq (v : \mathbb{R})$ and $(v : \mathbb{R}) \leq (v : \mathbb{R}) + (u : \mathbb{R})$. Both follow from $(u : \mathbb{R}) \geq 0$, the cast of the structure invariant. Each conjunct is closed by <code>linarith</code>. ∎
+Membership in <code>Set.Icc</code> unfolds to a conjunction of two inequalities, $(v:\mathbb{R}) - (u:\mathbb{R}) \le (v:\mathbb{R})$ and $(v:\mathbb{R}) \le (v:\mathbb{R}) + (u:\mathbb{R})$. Each follows from $0 \le (u:\mathbb{R})$ — obtained as before by casting <code>uncertainty_nonneg</code> — by <code>linarith</code>. This lemma records the obvious but indispensable fact that the reported value is itself a consistent value.
 </div>
 
-<p>
-This theorem confirms the physical intuition that the "best estimate" always lies within the uncertainty band. It is used in downstream validation proofs where one needs to exhibit a concrete real number inside a measurement interval.
-</p>
+<h2>4. Uncertainty Propagation and Its Soundness</h2>
 
-<h2>3. Uncertainty Propagation</h2>
+<p>The GUM and Taylor's textbook specify how uncertainties combine under arithmetic operations on independent measurements. PhysProof formalizes the <em>linear</em> propagation regime: uncertainties add under addition and subtraction, and scale by the absolute value of the factor under scalar multiplication. Each rule is packaged twice — once as a constructor producing a new <code>Measurement</code>, and once as a correctness theorem proving that the constructor's interval is sound. We treat the three rules in turn.</p>
 
-<p>
-When measurements are combined — added, subtracted, or scaled — their uncertainties propagate according to well-known rules from experimental physics. For independent measurements with uncertainties representing symmetric confidence intervals, the rules are:
-</p>
-
-$$\text{Addition:} \quad (v_1 \pm u_1) + (v_2 \pm u_2) = (v_1 + v_2) \pm (u_1 + u_2)$$
-$$\text{Subtraction:} \quad (v_1 \pm u_1) - (v_2 \pm u_2) = (v_1 - v_2) \pm (u_1 + u_2)$$
-$$\text{Scalar multiplication:} \quad q \cdot (v \pm u) = (qv) \pm (|q| \cdot u)$$
-
-<p>
-These are the <em>worst-case</em> (or <em>linear</em>) propagation rules: they bound the maximum possible deviation, not the standard deviation. For interval arithmetic, they are exact — the sum (or difference, or scalar multiple) of the intervals equals the interval of the propagated result. The module formalizes all three operations and proves the correctness theorem for addition.
-</p>
-
-<h3>3.1. Additive Propagation</h3>
+<h3>4.1 Addition</h3>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (addValues).</span>
-Given measurements $M_1 = (v_1, u_1)$ and $M_2 = (v_2, u_2)$, their sum is:
-$$M_1.\texttt{addValues}\;M_2 := \big(v_1 + v_2,\; u_1 + u_2,\; d_1,\; \mathcal{C}_{\text{derived}}\big)$$
-where the non-negativity of the combined uncertainty $u_1 + u_2 \geq 0$ follows from <code>add_nonneg</code> applied to the individual invariants.
+Given measurements $m_1 = v_1 \pm u_1$ and $m_2 = v_2 \pm u_2$, their <strong>sum</strong> is the measurement
+$$m_1 \boxplus m_2 \;=\; (v_1 + v_2) \,\pm\, (u_1 + u_2),$$
+with source tagged <code>"derived"</code>, year $\max(\mathrm{year}_1, \mathrm{year}_2)$, and dimension inherited from $m_1$. The non-negativity obligation is discharged by <code>add_nonneg</code> applied to the two component proofs.
 </div>
 
-<p>
-The metadata fields are handled pragmatically: the experiment name is concatenated, the source is set to <code>"derived"</code>, and the year is the maximum of the two input years. The dimension is inherited from the first measurement; dimensional consistency is the caller's responsibility (enforced at a higher level in the validation suite).
-</p>
+<p>Note that uncertainties add — not in quadrature. The GUM distinguishes the <em>linear</em> combination $u_1 + u_2$ (a guaranteed worst-case bound, appropriate for fully correlated or worst-case-bounded errors) from the <em>quadrature</em> combination $\sqrt{u_1^2 + u_2^2}$ (appropriate for independent Gaussian errors). PhysProof formalizes the linear rule precisely because it yields a <em>conservative, provable containment</em>: the interval $[(v_1+v_2)-(u_1+u_2),\,(v_1+v_2)+(u_1+u_2)]$ is the exact arithmetic of intervals (Minkowski sum), and containment of the pointwise sum is a theorem of ordered-field arithmetic with no probabilistic content. This is what a soundness guarantee for a formal mass-gap comparison requires.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Correctness of Additive Propagation).</span>
-Let $M_1, M_2$ be measurements. For any $x \in I(M_1)$ and $y \in I(M_2)$,
-$$x + y \;\in\; I(M_1.\texttt{addValues}\;M_2).$$
+For all reals $x, y$ with $x \in \operatorname{interval}(m_1)$ and $y \in \operatorname{interval}(m_2)$,
+$$x + y \;\in\; \operatorname{interval}(m_1 \boxplus m_2).$$
+That is, the propagated interval contains the Minkowski sum of the input intervals.
 </div>
 
 <div class="thm-proof">
-Unfolding the definitions, we have $x \in I(M_1)$ means:
-$$(v_1 : \mathbb{R}) - (u_1 : \mathbb{R}) \leq x \leq (v_1 : \mathbb{R}) + (u_1 : \mathbb{R})$$
-and similarly for $y \in I(M_2)$. We must show:
-$$\big((v_1 + v_2) : \mathbb{R}\big) - \big((u_1 + u_2) : \mathbb{R}\big) \;\leq\; x + y \;\leq\; \big((v_1 + v_2) : \mathbb{R}\big) + \big((u_1 + u_2) : \mathbb{R}\big).$$
-After pushing the rational cast through addition (which is a ring homomorphism), both inequalities reduce to sums of the hypothesized inequalities, and <code>linarith</code> closes each goal. ∎
+Unfolding the interval and the additive constructor turns both hypotheses and the goal into membership in <code>Set.Icc</code>, i.e. into conjunctions of inequalities over $\mathbb{R}$. After <code>push_cast</code> normalizes the coercion of the rational sum $v_1 + v_2$ into $(v_1:\mathbb{R}) + (v_2:\mathbb{R})$ (and likewise for the uncertainties), the hypotheses read
+$$(v_1{-}u_1) \le x \le (v_1{+}u_1), \qquad (v_2{-}u_2) \le y \le (v_2{+}u_2)$$
+(in coerced form), and the goal splits into
+$$(v_1{+}v_2)-(u_1{+}u_2) \le x+y \quad\text{and}\quad x+y \le (v_1{+}v_2)+(u_1{+}u_2).$$
+Both are immediate linear consequences of the four hypothesis inequalities, closed by <code>constructor <;> linarith</code>. The proof is genuinely two lines after unfolding, reflecting that interval addition is the easy case.
 </div>
 
-<p>
-This is the key soundness property: the propagated interval is <em>conservative</em> — it contains every possible sum of values drawn from the original intervals. No true value is lost in the propagation.
-</p>
-
-<h3>3.2. Subtractive Propagation</h3>
+<h3>4.2 Scalar Multiplication</h3>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (subValues).</span>
-Given measurements $M_1 = (v_1, u_1)$ and $M_2 = (v_2, u_2)$, their difference is:
-$$M_1.\texttt{subValues}\;M_2 := \big(v_1 - v_2,\; u_1 + u_2,\; d_1,\; \mathcal{C}_{\text{derived}}\big).$$
+Given a rational scalar $q$ and a measurement $m = v \pm u$, the <strong>scaling</strong> is
+$$q \cdot m \;=\; (q\,v) \,\pm\, (|q|\,u).$$
+The absolute value on the uncertainty is essential: a negative scalar reflects the interval about the origin, but the <em>width</em> of the interval scales by $|q|$, never by a negative quantity. The non-negativity obligation is met by <code>mul_nonneg (abs_nonneg q) m.uncertainty_nonneg</code>.
 </div>
 
-<p>
-Crucially, the uncertainty for subtraction is $u_1 + u_2$, <em>not</em> $u_1 - u_2$. This reflects the worst-case scenario: if $x$ is near the top of $I(M_1)$ and $y$ is near the bottom of $I(M_2)$, their difference $x - y$ is maximally far from $v_1 - v_2$, and the deviation is $u_1 + u_2$. Subtraction does not reduce uncertainty — it widens it, exactly as in experimental practice.
-</p>
+<div class="thm-env thm-theorem">
+For all reals $x$ with $x \in \operatorname{interval}(m)$,
+$$(q : \mathbb{R}) \cdot x \;\in\; \operatorname{interval}(q \cdot m).$$
+</div>
 
-<h3>3.3. Scalar Propagation</h3>
+<div class="thm-proof">
+This is the only one of the three soundness theorems that is not purely linear, because the absolute value $|q|$ couples the two endpoints. The key estimate is
+$$\bigl|\,(q:\mathbb{R})\,(x - v)\,\bigr| \;=\; |q|\,|x - v| \;\le\; |q|\,u,$$
+where the equality is <code>abs_mul</code> and the inequality follows from $|x - v| \le u$ — itself a restatement of $x \in [v-u,\,v+u]$ via <code>abs_le</code> — scaled by the non-negative factor $|q|$ using <code>mul_le_mul_of_nonneg_left</code> with <code>abs_nonneg</code>.
+
+The upper bound of the goal, $(q:\mathbb{R})x \le qv + |q|u$, follows by rewriting $(q:\mathbb{R})x - qv = q(x-v)$ and applying <code>le_of_abs_le</code> to the displayed estimate. The lower bound, $qv - |q|u \le (q:\mathbb{R})x$, uses the companion inequality $-(|q|u) \le q(x-v)$ obtained by combining the estimate with <code>neg_abs_le</code>. Each branch is then closed by <code>linarith</code>. The proof handles both signs of $q$ uniformly precisely because the absolute value was built into the constructor; no case split on $\operatorname{sign}(q)$ is needed.
+</div>
+
+<h3>4.3 Subtraction</h3>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (scaleValue).</span>
-Given a rational scalar $q \in \mathbb{Q}$ and a measurement $M = (v, u)$, the scaled measurement is:
-$$\texttt{scaleValue}\;q\;M := \big(q \cdot v,\; |q| \cdot u,\; d,\; \mathcal{C}_{\text{derived}}\big).$$
-The non-negativity of the scaled uncertainty $|q| \cdot u \geq 0$ follows from <code>mul_nonneg</code> applied to $|q| \geq 0$ and $u \geq 0$.
+Given $m_1 = v_1 \pm u_1$ and $m_2 = v_2 \pm u_2$, their <strong>difference</strong> is
+$$m_1 \boxminus m_2 \;=\; (v_1 - v_2) \,\pm\, (u_1 + u_2).$$
+Crucially, the uncertainties <em>add</em>, exactly as in the sum.
 </div>
 
-<p>
-The use of $|q|$ rather than $q$ handles the case of negative scaling factors. If $q < 0$, the interval $[qv - qu,\; qv + qu]$ would have its endpoints reversed (lower bound exceeding upper bound). Using $|q|$ ensures the uncertainty remains non-negative and the interval is well-formed regardless of the sign of $q$. Physically, this corresponds to the fact that reflecting a measurement (multiplying by $-1$) does not change its precision.
-</p>
+<p>This is the most counterintuitive of the three rules, and the source code flags it as such. A naive expectation — that subtracting nearby measurements should yield a small, tightly-known difference — is wrong: the uncertainty of $m_1 - m_2$ is $u_1 + u_2$, not $u_1 - u_2$. Both operands contribute their full error to the difference. The geometric reason is transparent from the interval picture: the difference of $[v_1-u_1, v_1+u_1]$ and $[v_2-u_2, v_2+u_2]$ (the Minkowski difference, i.e. the set of all $x - y$) is $[(v_1-v_2)-(u_1+u_2),\,(v_1-v_2)+(u_1+u_2)]$, whose half-width is the <em>sum</em> of the half-widths. The phenomenon of catastrophic loss of relative precision when subtracting nearly-equal uncertain quantities is a direct corollary, and one that bites in practice whenever a physical effect is isolated as the small difference of two large measured numbers.</p>
 
-<h2>4. Architectural Significance</h2>
+<div class="thm-env thm-theorem">
+For all reals $x, y$ with $x \in \operatorname{interval}(m_1)$ and $y \in \operatorname{interval}(m_2)$,
+$$x - y \;\in\; \operatorname{interval}(m_1 \boxminus m_2).$$
+</div>
 
-<p>
-The <code>Measurement</code> structure occupies a foundational position in PhysProof's architecture. It is the entry point for all experimental data: every physical constant, every lattice computation result, every detector output that enters the formal proof system does so as a <code>Measurement</code>. The structure serves three architectural roles simultaneously.
-</p>
+<div class="thm-proof">
+Structurally identical to the addition theorem. Unfolding and <code>push_cast</code> reduce the goal to the two inequalities
+$$(v_1{-}v_2)-(u_1{+}u_2) \le x - y \quad\text{and}\quad x - y \le (v_1{-}v_2)+(u_1{+}u_2),$$
+each a linear consequence of the four bounds $v_1-u_1 \le x \le v_1+u_1$ and $v_2-u_2 \le y \le v_2+u_2$. The closing tactic is again <code>constructor <;> linarith</code>. Observe that the proof would <em>fail</em> with subtracted uncertainties $u_1 - u_2$ in the constructor: <code>linarith</code> could not bound $x - y$ from below by $(v_1-v_2)-(u_1-u_2)$, since the adversarial choice $x = v_1 - u_1$, $y = v_2 + u_2$ realizes $x - y = (v_1-v_2)-(u_1+u_2)$. The correctness theorem thus operationally certifies the "uncertainties add" rule.
+</div>
 
-<p>
-<strong>Role 1: Data carrier.</strong> The structure holds the numerical content — value and uncertainty — in exact rational arithmetic. This data flows into interval containment proofs of the form $I(M_{\text{theory}}) \supseteq I(M_{\text{experiment}})$ or falsification proofs of the form $I(M_{\text{theory}}) \cap I(M_{\text{experiment}}) = \emptyset$.
-</p>
+<h2>5. Formalization Status and Significance</h2>
 
-<p>
-<strong>Role 2: Provenance ledger.</strong> The citation metadata ensures that every number in every proof can be traced to a specific published paper. If a referee questions where a glueball mass value came from, the DOI field provides a machine-readable answer. This is unusual in formal verification — most proof assistants treat numerical constants as opaque — but it is essential for a project that aims to connect formal mathematics to experimental physics.
-</p>
+<p>The module is complete with <strong>zero <code>sorry</code> placeholders</strong> across all ten declarations: the structure, the interval definition, the two well-formedness lemmas, the three propagation constructors, and the three soundness theorems. There are no open problems and no hidden gaps. Every downstream validation file — the glueball, Bell-test, CODATA, and PDG datasets populating Phase 10 of the project — inherits a fully certified foundation. The module additionally ships concrete instantiation examples (a $2.42 \pm 0.20$ dimensionless measurement and an exact $42 \pm 0$ energy measurement) whose well-formedness proofs are discharged by <code>norm_num</code> and <code>le_refl</code>, demonstrating the intended usage pattern.</p>
 
-<p>
-<strong>Role 3: Dimensional guard.</strong> The <code>dimension</code> field connects each measurement to PhysProof's unit system (defined in <code>PhysProof.Foundations.Units</code>). While dimensional consistency is not enforced at the type level (the dimension is a plain field, not a type parameter — design decision D-03), it provides the information needed for higher-level validation functions to check that, for example, a mass measurement is not being compared to a length measurement.
-</p>
-
-<h2>5. Connection to the Yang-Mills Program</h2>
-
-<p>
-The Yang-Mills existence and mass gap problem asks whether pure $SU(3)$ Yang-Mills theory in four dimensions has a rigorous quantum-mechanical formulation with a strictly positive mass gap $\Delta > 0$. Lattice gauge theory provides numerical evidence: Monte Carlo simulations of $SU(3)$ on discrete spacetime lattices yield glueball masses that, after continuum extrapolation, suggest $\Delta \approx 1.5\text{--}1.7\;\text{GeV}$.
-</p>
-
-<p>
-Each such lattice result is a measurement in the sense formalized here: a central value with an uncertainty, published in a specific paper with a DOI. The PhysProof validation pipeline will encode these lattice results as <code>Measurement</code> values and check them against the theoretical mass gap bound. The correctness of uncertainty propagation (Theorem 3) ensures that when lattice measurements are combined — for example, averaging results from different lattice spacings in a continuum extrapolation — the resulting interval soundly contains all values consistent with the input data.
-</p>
-
-<p>
-The path from measurement to mass gap validation is:
-</p>
-
-$$\text{Lattice paper} \xrightarrow{\;\texttt{Measurement}\;} \text{Rational interval} \xrightarrow{\;\texttt{interval}\;} \text{Set.Icc over } \mathbb{R} \xrightarrow{\;\text{Icc\_subset\_Icc\_iff}\;} \text{Formal containment proof}$$
-
-<p>
-This module provides the first two arrows. The subsequent modules in the validation suite (Bell test, Bekenstein bound, spectral analysis, Higgs mass, and ultimately glueball mass) provide the experimental data and the containment proofs that constitute the third arrow.
-</p>
-
-<h2>6. Formalization Notes</h2>
-
-<p>
-The module imports from Mathlib the rational-to-real cast (<code>Data.Rat.Cast.Defs</code>, <code>Data.Rat.Cast.Order</code>), the closed interval constructor (<code>Order.Interval.Set.Basic</code>), and the <code>linarith</code>, <code>norm_num</code>, and <code>positivity</code> tactics. The <code>Data.Real.Sqrt</code> import supports downstream modules that may need square roots for quadrature uncertainty propagation (though this module uses only linear propagation).
-</p>
-
-<p>
-All proofs in the module follow a uniform pattern: unfold the interval definition to expose <code>Set.mem_Icc</code> hypotheses, push the rational cast through arithmetic operations, and close the resulting linear arithmetic goals with <code>linarith</code>. The rational-to-real cast is a ring homomorphism, so <code>push_cast</code> distributes it over addition, subtraction, and multiplication automatically. The proofs are short — typically two to four lines — reflecting the elementary nature of the underlying mathematics. The difficulty in formalization lies not in the proofs themselves but in the careful design of the structure to serve as a robust foundation for the entire validation suite.
-</p>
-
-<p>
-The module is entirely sorry-free. All six declarations (the structure, the interval definition, and four theorems) are fully formalized and machine-checked. This module carries an integrity score of 100% — it is one of the cleanest foundations in the PhysProof library.
-</p>
+<p>The design pays off precisely at the project's terminus. A formally proved Yang–Mills mass-gap lower bound $\Delta$ will be a real number arising from the spectral theory developed elsewhere in PhysProof. A lattice-QCD glueball mass will enter as a <code>Measurement</code> $m$ carrying its DOI and year. The validation theorem — that the measured mass is consistent with a non-zero gap — will assert that the proved bound lies below the measurement interval, $\Delta \le \inf \operatorname{interval}(m)$, or that the interval lies entirely above zero. Because both sides reduce to rational arithmetic on the measurement's endpoints, the comparison is decidable and <code>norm_num</code>-checkable: the confrontation of theory with experiment becomes, in this library, a single discharged proof goal rather than a numerical estimate subject to floating-point doubt. That is the architectural contribution of the <code>Measurement</code> type — it makes empirical falsification a theorem.</p>
 
 <h2>References</h2>
 
 <ol>
-<li>J. R. Taylor, <em>An Introduction to Error Analysis: The Study of Uncertainties in Physical Measurements</em>, 2nd ed. University Science Books, 1997.</li>
+<li>J. R. Taylor, <em>An Introduction to Error Analysis: The Study of Uncertainties in Physical Measurements</em>, 2nd ed., University Science Books (1997). DOI: 10.1063/1.882103.</li>
+<li>BIPM Joint Committee for Guides in Metrology, <em>Evaluation of measurement data — Guide to the expression of uncertainty in measurement (GUM)</em>, JCGM 100:2008 (2008). DOI: 10.59161/JCGM100-2008.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

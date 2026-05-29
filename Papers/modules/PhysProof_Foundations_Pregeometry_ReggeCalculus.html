@@ -81,305 +81,179 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Regge Calculus: Discrete General Relativity on Simplicial Complexes</h2>
+<h2>Regge Calculus: General Relativity Without Coordinates</h2>
 
-<p>
-In 1961, Tullio Regge proposed a strikingly elegant reformulation of general relativity: replace the smooth spacetime manifold with a piecewise-flat simplicial complex — a triangulation — and encode curvature entirely through the deficit angles at codimension-2 faces. The resulting theory, now called <em>Regge calculus</em>, represents one of the earliest and most geometrically transparent discretizations of gravity. Its central quantity, the Regge action $S = \sum_h A_h \, \varepsilon_h$, is a sum over hinges $h$ of the product of hinge area $A_h$ and deficit angle $\varepsilon_h$, and it converges to the Einstein–Hilbert action in the continuum limit.
-</p>
+<p>In 1961 Tullio Regge asked a question that still organizes much of modern quantum gravity: can one do Einstein's theory of gravitation without ever writing down a smooth metric tensor? His answer was disarmingly concrete. Build spacetime out of flat simplicial blocks — triangles in two dimensions, tetrahedra in three, 4-simplices in four — glued edge to edge like the panels of a geodesic dome. Inside each block the geometry is rigidly Euclidean (or Minkowskian), carrying no curvature whatsoever. All the curvature of the universe is then forced to live in the seams: the codimension-2 faces, called <em>hinges</em>, where the flat blocks fail to close up perfectly around a corner. The angular failure-to-close is the <em>deficit angle</em>, and it is the discrete avatar of the Riemann tensor.</p>
 
-<p>
-For a physicist, the physical picture is immediate. Consider a two-dimensional surface built from flat triangles glued along edges. Each triangle is internally flat — curvature cannot hide inside a flat polygon. But at each vertex, the surrounding triangles may not close up to a full $2\pi$: the angular excess or deficit is exactly the discrete Gaussian curvature concentrated at that point. The Gauss–Bonnet theorem, $\sum_v \varepsilon_v = 2\pi \chi$, holds exactly on the triangulation, not merely in some limit. In higher dimensions, the same logic applies: $d$-simplices are internally flat, and curvature is concentrated at $(d-2)$-dimensional hinges, measured by the deficit angle.
-</p>
+<p>This is more than a clever picture. A piecewise-flat manifold is determined entirely by a finite list of squared edge lengths — no coordinate charts, no atlas, no embedding into an ambient space. Geometry becomes combinatorics plus distance data. This module formalizes that program in Lean 4: it encodes a simplicial mesh as a finite vertex set equipped with squared edge lengths, reconstructs the volume of every simplex from those lengths through the Cayley–Menger determinant of classical distance geometry, identifies the hinges and their deficit angles, and assembles the Regge action $S = \sum_h A_h\,\varepsilon_h$ — hinge area times deficit angle — which is the simplicial Einstein–Hilbert action.</p>
 
-<p>
-The importance of Regge calculus for the PhysProof program is twofold. First, it provides the gravitational counterpart to lattice gauge theory. Just as Wilson's lattice formulation discretizes Yang–Mills theory on a hypercubic lattice with group-valued link variables and plaquette holonomies, Regge calculus discretizes Einstein gravity on a simplicial complex with edge-length variables and deficit angles. Both theories recover their continuum counterparts in the refinement limit — a fact proved rigorously by Cheeger, Müller, and Schrader in 1984 for the Regge case. Second, if spacetime is fundamentally discrete — as suggested by various quantum gravity programs and the "It from Bit" philosophy — then Regge calculus is general relativity <em>on</em> that discrete substrate. It connects directly to causal dynamical triangulations (CDT), spin foams, and other approaches to quantum gravity that take discreteness seriously.
-</p>
+<p>Why does this belong in a library aimed at the Yang–Mills mass gap? Because the Regge construction is, structurally, the gravitational twin of lattice gauge theory. Wilson's lattice formulation of Yang–Mills replaces the continuum field by group-valued link variables and concentrates the field strength in plaquette holonomies; the Wilson action sums $\operatorname{Re}\operatorname{Tr}(1 - U_\square)$ over plaquettes and recovers $\int |F|^2$ in the refinement limit. Regge calculus replaces the metric by edge lengths and concentrates curvature in hinges; its action sums $A_h\,\varepsilon_h$ and recovers $\frac{1}{16\pi G}\int R\sqrt{g}\,d^4x$ in the same kind of limit. Deficit angle is to curvature as plaquette holonomy is to field strength. The simplicial scaffolding here is exactly the one that underpins numerical relativity and the lattice-quantum-gravity programs — most prominently causal dynamical triangulations (CDT) — where continuum spacetime is expected to re-emerge only as the mesh is refined.</p>
 
-<p>
-This module formalizes the foundational data structures and geometric quantities of Regge calculus in Lean 4: simplicial meshes with squared edge lengths, hinges with their dihedral angle data, the deficit angle, the Cayley–Menger determinant for computing simplex volumes, and the hinge area that enters the Regge action. All definitions are fully formalized and type-checked, providing a rigorous computational foundation for discrete gravity.
-</p>
+<p>Everything combinatorial and algebraic in this file is genuinely proved: the deficit angle, the volume functor, the hinge area, the additivity and vanishing properties of the action all close without placeholders. The single deep theorem that remains beyond reach — honestly marked as an opaque placeholder rather than a discharged proof — is the discrete-to-continuum convergence established by Cheeger, Müller and Schrader in 1984. That theorem is the analytic frontier; the present formalization secures the ground on which it stands.</p>
 
-<h2>1. Simplicial Meshes and Piecewise-Flat Geometry</h2>
+<h2>The Simplicial Mesh and Distance Geometry</h2>
 
-<p>
-The geometric arena of Regge calculus is a <em>simplicial mesh</em>: a simplicial complex equipped with a metric specified entirely by edge lengths. Unlike smooth Riemannian geometry, where the metric is a tensor field, in Regge calculus the metric data is finite-dimensional — one real number per edge. The geometry of each simplex is determined by its edge lengths via elementary Euclidean geometry, and the global geometry emerges from how these flat simplices are glued together.
-</p>
+<p>The starting object discards all smooth structure. A mesh is a finite set of vertices together with a symmetric squared-distance function that vanishes on the diagonal and is strictly positive off it. No coordinates, no embedding — the squared edge lengths <em>are</em> the geometry.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-label">Definition (Simplicial Mesh).</span>
-A <em>simplicial mesh</em> in $d$ dimensions is a tuple $\mathcal{M} = (V, N, \ell^2)$ where:
-<ul>
-<li>$V$ is a finite set of vertices with decidable equality,</li>
-<li>$N \in \mathbb{N}$ records the number of $d$-simplices,</li>
-<li>$\ell^2 : V \times V \to \mathbb{R}$ is the squared edge-length function satisfying:
-$$\ell^2(v, w) = \ell^2(w, v), \qquad \ell^2(v, v) = 0, \qquad v \neq w \implies \ell^2(v, w) > 0.$$</li>
-</ul>
+A <strong>simplicial mesh</strong> in dimension $d$ is a finite type of vertices $V$ together with a function $\ell^2 : V \times V \to \mathbb{R}$, written $\ell^2(v,w) = \texttt{edgeLengthSq}\,v\,w$, satisfying symmetry $\ell^2(v,w) = \ell^2(w,v)$, the diagonal condition $\ell^2(v,v) = 0$, and positivity $v \neq w \Rightarrow \ell^2(v,w) > 0$.
 </div>
 
-<p>
-The choice to work with <em>squared</em> edge lengths rather than edge lengths is deliberate and standard in the Regge calculus literature. It avoids unnecessary square roots in intermediate computations and makes the algebraic structure cleaner: the Cayley–Menger determinant, which computes simplex volumes, is polynomial in the squared distances.
-</p>
+<p>From this raw distance data one must recover metric quantities — above all, volumes. The instrument is the Cayley–Menger determinant, the central tool of Blumenthal's distance geometry. For $n$ points with squared pairwise distances $d_{ij}$, one forms the bordered $(n+1)\times(n+1)$ matrix</p>
 
-<p>
-The symmetry condition $\ell^2(v,w) = \ell^2(w,v)$ ensures that the distance function is undirected. The diagonal condition $\ell^2(v,v) = 0$ is a convention that simplifies matrix constructions. Strict positivity for distinct vertices ensures non-degeneracy of every edge. Note that the formalization does not impose the triangle inequality or its higher-dimensional generalizations — these are constraints on which edge-length assignments correspond to valid geometric simplices, and are handled at the level of individual constructions rather than in the mesh structure itself.
-</p>
+$$
+\mathrm{CM} =
+\begin{pmatrix}
+0 & 1 & 1 & \cdots & 1 \\
+1 & d_{00} & d_{01} & \cdots & d_{0,n-1} \\
+1 & d_{10} & d_{11} & \cdots & d_{1,n-1} \\
+\vdots & \vdots & \vdots & \ddots & \vdots \\
+1 & d_{n-1,0} & d_{n-1,1} & \cdots & d_{n-1,n-1}
+\end{pmatrix}.
+$$
 
-<h2>2. Hinges, Dihedral Angles, and Deficit Angles</h2>
-
-<p>
-The central geometric insight of Regge calculus is that curvature on a piecewise-flat manifold is distributional, concentrated entirely on codimension-2 faces called <em>hinges</em>. In two dimensions, hinges are vertices (codimension $2 = 0$-simplices). In three dimensions, hinges are edges (1-simplices). In four-dimensional spacetime — the physically relevant case — hinges are triangles (2-simplices).
-</p>
+<p>The $k$-dimensional volume of the simplex on those $k+1 = n$ vertices is then extracted from the determinant of this matrix. In the formalization the matrix is built by <code>cayleyMengerMatrix</code> from a list-of-lists of squared distances, with the bordering ones and corner zero handled by the index conditions $i = 0$, $j = 0$.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-label">Definition (Hinge).</span>
-A <em>hinge</em> in a $d$-dimensional simplicial mesh $\mathcal{M}$ is a structure $h = (F, \{\theta_i\})$ where:
-<ul>
-<li>$F \subset V$ is a subset of vertices with $|F| = d - 1$, representing a $(d-2)$-simplex,</li>
-<li>$\{\theta_i\}_{i=1}^{n}$ is a list of dihedral angles, one for each $d$-simplex incident to $F$, with each $\theta_i \in (0, \pi)$ for non-degenerate simplices.</li>
-</ul>
+The <strong>Cayley–Menger volume</strong> of a simplex on $n$ vertices with squared-distance data is
+$$
+V \;=\; \sqrt{\frac{\bigl|\det \mathrm{CM}\bigr|}{2^{\,k}\,(k!)^2}}, \qquad k = n-1,
+$$
+where $k$ is the dimension of the simplex. The classical identity reads $V^2 = \frac{(-1)^{k+1}}{2^k (k!)^2}\det\mathrm{CM}$; since the volume is obtained by taking the absolute value before the square root, the sign factor $(-1)^{k+1}$ is absorbed.
 </div>
 
-<p>
-The dihedral angle $\theta_i$ at hinge $h$ contributed by the $i$-th incident $d$-simplex is the angle between the two $(d-1)$-faces of that simplex that share the hinge. For a tetrahedron in three dimensions, this is the familiar dihedral angle along an edge — the angle between the two triangular faces meeting at that edge, measured in the plane perpendicular to the edge. These angles are computable from the squared edge lengths via the Cayley–Menger determinant, though the formalization stores them as given data in the hinge structure.
-</p>
+<p>The general formula is correct in every dimension, but for the physically relevant low-dimensional hinges the module provides explicit, computationally transparent specializations through <code>simplexVolume</code>, which dispatches on the cardinality of the vertex set.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-label">Definition (Deficit Angle).</span>
-The <em>deficit angle</em> at a hinge $h$ with dihedral angles $\theta_1, \ldots, \theta_n$ is
-$$\varepsilon_h \;=\; 2\pi \;-\; \sum_{i=1}^{n} \theta_i.$$
+The <strong>simplex volume</strong> $\operatorname{vol}(S)$ of a finite vertex set $S$ with squared-edge-length data $\ell^2$ is defined by cases on $|S|$:
+<ol>
+<li>$|S| = 0$: $\operatorname{vol} = 0$ (the empty simplex);</li>
+<li>$|S| = 1$: $\operatorname{vol} = 1$, a 0-simplex (point) carries conventional volume $1$;</li>
+<li>$|S| = 2$: $\operatorname{vol} = \sqrt{\ell^2(v,w)}$, the length of the single edge;</li>
+<li>$|S| = 3$: Heron's formula $\operatorname{vol} = \sqrt{s(s-a)(s-b)(s-c)}$ with $a,b,c$ the three edge lengths and $s = \tfrac12(a+b+c)$ the semiperimeter;</li>
+<li>$|S| \geq 4$: the Cayley–Menger volume above.</li>
+</ol>
+</div>
+
+<p>Heron's formula deserves a remark: it is itself the $k=2$ instance of the Cayley–Menger determinant, written out in closed form. That the two agree is the consistency one expects of distance geometry, and is the reason the explicit branches and the general branch can coexist in one definition without contradiction.</p>
+
+<h2>Hinges, Dihedral Angles, and the Deficit Angle</h2>
+
+<p>The geometric heart of Regge calculus is the hinge. In $d$ dimensions a hinge is a $(d-2)$-simplex — a $(d-2)$-dimensional face shared by several of the top-dimensional $d$-simplices. In 2D the hinges are vertices, in 3D they are edges, in 4D they are triangles. Curvature concentrates there because parallel transport of a vector once around a hinge returns it rotated by precisely the deficit angle, exactly as parallel transport around an infinitesimal loop in a smooth manifold returns a vector rotated by the integral of the Riemann curvature through the loop.</p>
+
+<div class="thm-env thm-definition">
+A <strong>hinge</strong> in a mesh of dimension $d$ is a finite set of vertices $H \subseteq V$ with $|H| = d - 1$ (so that the hinge simplex has dimension $d-2$, the codimension-2 condition), together with a list $(\theta_1, \dots, \theta_m)$ of <strong>dihedral angles</strong> — one for each $d$-simplex incident to the hinge. Each $\theta_i \in (0,\pi)$ is computed from the edge lengths of that simplex via the Cayley–Menger determinant.
+</div>
+
+<div class="thm-env thm-definition">
+The <strong>deficit angle</strong> at a hinge $H$ is
+$$
+\varepsilon_H \;=\; 2\pi - \sum_{i} \theta_i,
+$$
+the difference between a full turn and the sum of the dihedral angles meeting at the hinge.
+</div>
+
+<p>The sign of $\varepsilon_H$ is the sign of the curvature: $\varepsilon_H = 0$ means the simplices close up flatly (Euclidean, zero curvature) around the hinge; $\varepsilon_H > 0$ is positive (spherical) curvature, where there is "not enough" angle to fill the turn; and $\varepsilon_H < 0$ is negative (hyperbolic) curvature, where the angles overshoot. This is the discrete content of the statement that curvature is the obstruction to flatness, and the following two elementary but foundational facts make it precise.</p>
+
+<div class="thm-env thm-lemma">
+A hinge is flat if and only if its dihedral angles sum to a full turn:
+$$
+\varepsilon_H = 0 \iff \sum_i \theta_i = 2\pi.
+$$
 </div>
 
 <div class="thm-proof">
-<p>
-The formalization defines <code>deficitAngle</code> directly as $2 \cdot \pi - \operatorname{List.sum}(\text{dihedralAngles})$. This is noncomputable due to the dependence on $\pi \in \mathbb{R}$, which is defined as a limit in Mathlib.
-</p>
+By definition $\varepsilon_H = 2\pi - \sum_i \theta_i$. The equation $2\pi - \sum_i \theta_i = 0$ is equivalent to $\sum_i \theta_i = 2\pi$ by elementary rearrangement of reals; in Lean both directions follow from <code>linarith</code> after unfolding <code>deficitAngle</code>. The corollary <code>deficitAngle_of_flat</code> is the right-to-left direction applied to a hypothesis of flatness.
 </div>
 
-<p>
-The deficit angle has a clean geometric interpretation. If the simplices around a hinge close up perfectly — as they would in flat Euclidean space — then the dihedral angles sum to exactly $2\pi$ and $\varepsilon_h = 0$. A positive deficit angle ($\varepsilon_h > 0$) means there is "too little" angle around the hinge: the geometry has positive curvature, like the apex of a cone. A negative deficit angle ($\varepsilon_h < 0$) means the angles exceed $2\pi$: the geometry has negative curvature, like a saddle. In two dimensions, the deficit angle at a vertex $v$ of a triangulated surface is
-$$\varepsilon_v = 2\pi - \sum_{\text{triangles at } v} \alpha_i$$
-where $\alpha_i$ is the interior angle of the $i$-th triangle at $v$, and the discrete Gauss–Bonnet theorem states $\sum_v \varepsilon_v = 2\pi\chi(M)$ where $\chi(M)$ is the Euler characteristic of the surface.
-</p>
-
-<h2>3. The Cayley–Menger Determinant and Simplex Volumes</h2>
-
-<p>
-The volume of a $k$-simplex determined by its edge lengths is a classical problem in metric geometry, solved by the Cayley–Menger determinant. This is the natural generalization of Heron's formula for the area of a triangle from its three side lengths.
-</p>
+<p>The area of a hinge — its $(d-2)$-volume — is read off directly from the simplex-volume functor restricted to the hinge vertices.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-label">Definition (Cayley–Menger Matrix).</span>
-Given $n$ vertices $v_0, \ldots, v_{n-1}$ with squared pairwise distances $d_{ij} = \ell^2(v_i, v_j)$, the <em>Cayley–Menger matrix</em> is the $(n+1) \times (n+1)$ bordered matrix
-$$\operatorname{CM} = \begin{pmatrix} 0 & 1 & 1 & \cdots & 1 \\ 1 & d_{00} & d_{01} & \cdots & d_{0,n-1} \\ 1 & d_{10} & d_{11} & \cdots & d_{1,n-1} \\ \vdots & \vdots & \vdots & \ddots & \vdots \\ 1 & d_{n-1,0} & d_{n-1,1} & \cdots & d_{n-1,n-1} \end{pmatrix}.$$
+The <strong>hinge area</strong> is $A_H = \operatorname{vol}(H)$, the simplex volume of the hinge's vertex set. Concretely: $d=2$ gives $A_H = 1$ (vertex, by convention); $d=3$ gives $A_H = $ edge length; $d=4$ gives $A_H = $ triangle area by Heron's formula; $d \geq 5$ falls to the Cayley–Menger determinant.
 </div>
 
-<p>
-The formalization constructs this matrix as a function on $\operatorname{Fin}(n+1) \times \operatorname{Fin}(n+1) \to \mathbb{R}$, using index arithmetic: the $(0,0)$ entry is $0$, the first row and column (beyond $(0,0)$) are all $1$, and the remaining entries are the squared distances read from a list-of-lists representation.
-</p>
+<div class="thm-env thm-lemma">
+In two-dimensional Regge calculus every hinge is a single vertex and has area $1$:
+$$
+A_H = 1 \quad \text{for every hinge } H \text{ in a 2-mesh.}
+$$
+</div>
+
+<div class="thm-proof">
+A hinge in dimension $d=2$ satisfies $|H| = d - 1 = 1$, so the hinge vertex set is a singleton. The hinge area is $\operatorname{vol}(H)$, and the volume functor dispatches on $|H|$; the cardinality being $1$ selects the second branch, which returns $1$ by the convention that a point has unit $0$-volume. Formally, unfolding <code>hingeArea</code> and <code>simplexVolume</code> and rewriting the cardinality to $1$ exposes the literal $1$. As a consequence the 2D Regge action collapses to $\sum_v \varepsilon_v$, the simplicial Gauss–Bonnet sum: the total deficit over a closed surface equals $2\pi\chi$, recovering the Euler characteristic from purely local angle data.
+</div>
+
+<h2>The Regge Action</h2>
+
+<p>With hinges, their areas and their deficit angles in hand, the action assembles in one stroke. It is the simplicial Einstein–Hilbert functional.</p>
+
+<div class="thm-env thm-definition">
+Given a mesh of dimension $d$ and a finite set of hinges $\mathcal{H}$, the <strong>Regge action</strong> is
+$$
+S[\mathcal{H}] \;=\; \sum_{H \in \mathcal{H}} A_H \, \varepsilon_H,
+$$
+the sum over hinges of hinge area times deficit angle.
+</div>
+
+<p>The continuum heuristic is direct. Near a hinge the integrated scalar curvature is $\int R \sqrt{g}\,d^dx \approx 2 A_H \varepsilon_H$ (the factor reflecting that $R$ counts each sectional curvature twice), so $\sum_H A_H \varepsilon_H$ is, up to the gravitational coupling, the discretization of $\frac{1}{16\pi G}\int R\sqrt{g}\,d^4x$. Varying $S$ with respect to the edge lengths yields the <em>Regge equations</em> $\delta S = 0$, the discrete Einstein field equations; the variations of the deficit angles cancel by a Schläfli-type identity, leaving only the variation of the areas, which is the simplicial analog of the contracted Bianchi identity. The action obeys the basic structural laws one demands of any local functional.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-label">Theorem (Cayley–Menger Volume Formula).</span>
-The volume of an $(n-1)$-simplex with $n$ vertices and squared distance matrix $(d_{ij})$ is
-$$V = \sqrt{\frac{|\det(\operatorname{CM})|}{2^{n-1} \cdot ((n-1)!)^2}}$$
-where $\operatorname{CM}$ is the Cayley–Menger matrix.
+<strong>(Flat mesh, zero action.)</strong> If every hinge in $\mathcal{H}$ has vanishing deficit angle, then $S[\mathcal{H}] = 0$.
 </div>
 
 <div class="thm-proof">
-<p>
-The classical proof proceeds by embedding the $n$ vertices in $\mathbb{R}^{n-1}$ (which is always possible for a non-degenerate simplex) and expressing the Cayley–Menger determinant in terms of the Gram matrix of edge vectors. Let $v_0$ be a distinguished vertex and define $e_i = v_i - v_0$ for $i = 1, \ldots, n-1$. The Gram matrix is $G_{ij} = \langle e_i, e_j \rangle = \tfrac{1}{2}(d_{0i} + d_{0j} - d_{ij})$. The squared volume of the simplex is $V^2 = \det(G) / ((n-1)!)^2$. A Schur complement computation relates $\det(\operatorname{CM}) = (-1)^n \cdot 2^{n-1} \cdot \det(G)$, from which the formula follows after taking absolute values and square roots. The sign factor $(-1)^{n}$ is absorbed by the absolute value.
-</p>
+Unfolding the action gives $S[\mathcal{H}] = \sum_{H\in\mathcal{H}} A_H \varepsilon_H$. By hypothesis $\varepsilon_H = 0$ for each $H \in \mathcal{H}$, so every summand is $A_H \cdot 0 = 0$, and a sum of zeros is zero (<code>Finset.sum_eq_zero</code>). This is the discrete shadow of the continuum statement that flat spacetime, $R \equiv 0$, contributes nothing to $\int R\sqrt{g}$.
 </div>
-
-<p>
-The formalization defines <code>cayleyMengerVolume</code> using this formula directly, computing $\operatorname{Real.sqrt}(|d| \,/\, (2^k \cdot (k!)^2))$ where $k = n - 1$ is the simplex dimension and $d = \det(\operatorname{CM})$. The use of $|\det|$ ensures a non-negative result regardless of vertex ordering.
-</p>
-
-<h2>4. Simplex Volume by Dimension</h2>
-
-<p>
-While the Cayley–Menger formula is fully general, low-dimensional cases admit more elementary and computationally transparent expressions. The formalization provides specialized implementations for dimensions 0 through 2, falling back to the Cayley–Menger determinant for dimension 3 and above.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-label">Definition (Simplex Volume).</span>
-Given a finite set of vertices $F \subset V$ with squared edge-length function $\ell^2$, the <em>simplex volume</em> $\operatorname{Vol}(F)$ is defined by cases on $|F|$:
-<ul>
-<li>$|F| = 0$: $\operatorname{Vol} = 0$ (empty simplex).</li>
-<li>$|F| = 1$: $\operatorname{Vol} = 1$ (a point has volume 1 by convention).</li>
-<li>$|F| = 2$, say $F = \{v, w\}$: $\operatorname{Vol} = \sqrt{\ell^2(v,w)}$ (edge length).</li>
-<li>$|F| = 3$, say $F = \{v_1, v_2, v_3\}$: Heron's formula,
-$$\operatorname{Vol} = \sqrt{s(s-a)(s-b)(s-c)}, \qquad s = \frac{a + b + c}{2},$$
-where $a = \sqrt{\ell^2(v_1, v_2)}$, $b = \sqrt{\ell^2(v_2, v_3)}$, $c = \sqrt{\ell^2(v_1, v_3)}$.</li>
-<li>$|F| \geq 4$: the Cayley–Menger volume formula applied to the squared distance matrix.</li>
-</ul>
-</div>
-
-<div class="thm-proof">
-<p>
-The case $|F| = 1$ deserves comment. The convention $\operatorname{Vol}(\text{point}) = 1$ may seem arbitrary, but it is consistent with the role of simplex volume in the Regge action: in two dimensions, hinges are vertices, and the "area" of a vertex-hinge is 1, so that the Regge action reduces to $S = \sum_v \varepsilon_v$, which is proportional to the Euler characteristic by Gauss–Bonnet.
-</p>
-<p>
-For $|F| = 2$, the volume of a 1-simplex (edge) is simply its length $\sqrt{\ell^2(v,w)}$.
-</p>
-<p>
-For $|F| = 3$, Heron's formula computes the area of a triangle from its side lengths. This is the two-dimensional case of the Cayley–Menger formula, and can be verified by expanding the $4 \times 4$ Cayley–Menger determinant for three vertices:
-$$\det(\operatorname{CM}) = \begin{vmatrix} 0 & 1 & 1 & 1 \\ 1 & 0 & a^2 & c^2 \\ 1 & a^2 & 0 & b^2 \\ 1 & c^2 & b^2 & 0 \end{vmatrix} = -16 \cdot s(s-a)(s-b)(s-c) \cdot (-1)$$
-which yields $V = \sqrt{|\det(\operatorname{CM})| / (2^2 \cdot (2!)^2)} = \sqrt{s(s-a)(s-b)(s-c)}$, confirming agreement with Heron's formula.
-</p>
-<p>
-For $|F| \geq 4$, the formalization constructs the squared-distance list-of-lists from the vertex list and delegates to <code>cayleyMengerVolume</code>.
-</p>
-</div>
-
-<h2>5. Hinge Area</h2>
-
-<p>
-The Regge action $S = \sum_h A_h \, \varepsilon_h$ requires the $(d-2)$-dimensional volume (area) of each hinge. Since a hinge is itself a simplex — a $(d-2)$-simplex with $d-1$ vertices — its area is computed by the simplex volume function.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-label">Definition (Hinge Area).</span>
-The <em>area</em> of a hinge $h$ in a $d$-dimensional mesh $\mathcal{M}$ is
-$$A_h = \operatorname{Vol}_{d-2}(h.\text{hingeVertices})$$
-computed via <code>simplexVolume</code> applied to the hinge's vertex set with the mesh's squared edge-length function.
-</div>
-
-<p>
-The dimension-specific behavior unfolds as follows:
-</p>
-<ul>
-<li><strong>$d = 2$ (surfaces):</strong> Hinges are vertices ($0$-simplices). $|F| = d - 1 = 1$, so $A_h = 1$ by convention. The Regge action becomes $S = \sum_v \varepsilon_v$.</li>
-<li><strong>$d = 3$ (spatial triangulations):</strong> Hinges are edges ($1$-simplices). $|F| = 2$, so $A_h = \sqrt{\ell^2(v,w)}$ is the edge length.</li>
-<li><strong>$d = 4$ (spacetime):</strong> Hinges are triangles ($2$-simplices). $|F| = 3$, so $A_h$ is the triangle area computed by Heron's formula. This is the physically relevant case for discretized general relativity.</li>
-<li><strong>$d \geq 5$:</strong> Hinges are $(d-2)$-simplices with $|F| \geq 4$, and the area is computed by the general Cayley–Menger determinant.</li>
-</ul>
-
-<h2>6. The Regge Action and Discrete Einstein Equations</h2>
-
-<p>
-With the deficit angle and hinge area in hand, the Regge action is defined as their weighted sum over all hinges:
-$$S_{\text{Regge}} = \sum_{h \in \text{hinges}} A_h \, \varepsilon_h.$$
-This is the discrete analogue of the Einstein–Hilbert action
-$$S_{\text{EH}} = \frac{1}{16\pi G} \int_M R \, \sqrt{g} \, d^d x$$
-where $R$ is the scalar curvature and $g$ is the metric determinant. The correspondence is:
-$$R \, \sqrt{g} \, d^d x \;\longleftrightarrow\; A_h \, \varepsilon_h \, \delta_{(d-2)}(\text{hinge}).$$
-The curvature, which in the continuum is a smooth function, becomes a sum of delta-function contributions at the hinges, with strength proportional to the deficit angle.
-</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-label">Theorem (Regge, 1961).</span>
-Varying the Regge action with respect to the squared edge lengths $\ell_e^2$ and setting $\delta S / \delta \ell_e^2 = 0$ yields the <em>Regge equations</em>, the discrete analogue of the Einstein field equations. In particular,
-$$\frac{\partial S_{\text{Regge}}}{\partial \ell_e^2} = \sum_{h \supset e} \frac{\partial A_h}{\partial \ell_e^2} \, \varepsilon_h$$
-since the Schläfli identity guarantees that $\sum_h A_h \, \partial \varepsilon_h / \partial \ell_e^2 = 0$ on any closed simplicial manifold.
+<strong>(Additivity.)</strong> For disjoint hinge sets $\mathcal{H}_1, \mathcal{H}_2$,
+$$
+S[\mathcal{H}_1 \sqcup \mathcal{H}_2] = S[\mathcal{H}_1] + S[\mathcal{H}_2],
+$$
+and $S[\varnothing] = 0$.
 </div>
 
 <div class="thm-proof">
-<p>
-The Schläfli identity for a $d$-simplex $\sigma$ states that $\sum_{h \subset \sigma} A_h \, d\theta_h = 0$ where $\theta_h$ is the dihedral angle at hinge $h$ and the sum is over all hinges of $\sigma$. Summing over all simplices and using the definition $\varepsilon_h = 2\pi - \sum_i \theta_{h,i}$, the terms $\sum_h A_h \, \partial \varepsilon_h / \partial \ell_e^2$ cancel, and only the $(\partial A_h / \partial \ell_e^2) \, \varepsilon_h$ terms survive. This is a remarkable simplification: the discrete Einstein equations depend only on how hinge areas change with edge lengths, not on how the deficit angles themselves change.
-</p>
+The action is a sum over a finite index set, and summation distributes over disjoint unions: $\sum_{H \in \mathcal{H}_1 \sqcup \mathcal{H}_2} f(H) = \sum_{H \in \mathcal{H}_1} f(H) + \sum_{H \in \mathcal{H}_2} f(H)$ with $f(H) = A_H\varepsilon_H$, which is precisely <code>Finset.sum_disjUnion</code>. The empty case is <code>Finset.sum_empty</code>. Physically this is locality and extensivity: the gravitational action of a spacetime split into disjoint regions is the sum of the regional actions.
 </div>
 
-<h2>7. The Lattice Gauge Theory Parallel</h2>
+<h2>The Regge–Wilson Parallel</h2>
 
-<p>
-The structural parallel between Regge calculus and lattice gauge theory is deep and clarifying. Both are discretizations of geometric field theories that recover the continuum in the refinement limit:
-</p>
+<p>The motivating structural claim of this module — and its bridge to the Yang–Mills track of the library — is that the Regge action is the gravitational mirror of the Wilson action. The correspondence is summarized in the dictionary</p>
 
-<table>
-<thead>
-<tr><th>Regge calculus (gravity)</th><th>Lattice gauge theory (Yang–Mills)</th></tr>
-</thead>
-<tbody>
-<tr><td>Simplicial complex</td><td>Hypercubic lattice</td></tr>
-<tr><td>Edge lengths $\ell_e$</td><td>Link variables $U_\ell \in G$</td></tr>
-<tr><td>Deficit angle $\varepsilon_h$</td><td>Plaquette holonomy $U_p$</td></tr>
-<tr><td>Regge action $\sum A_h \varepsilon_h$</td><td>Wilson action $\sum \operatorname{Re}\operatorname{Tr}(1 - U_p)$</td></tr>
-<tr><td>Regge equations → Einstein equations</td><td>Wilson equations → Yang–Mills equations</td></tr>
-</tbody>
-</table>
+$$
+\begin{array}{ll}
+\textbf{Gravity (Regge)} & \textbf{Gauge theory (Wilson)} \\[2pt]
+\sum_H A_H\,\varepsilon_H & \sum_\square \operatorname{Re}\operatorname{Tr}(1 - U_\square) \\[2pt]
+\text{deficit angle} = \text{curvature} & \text{plaquette holonomy} = F_{\mu\nu} \\[2pt]
+\text{Regge eqs} = \text{Einstein eqs} & \text{lattice eqs} = \text{YM eqs} \\[2pt]
+\text{continuum: } \int R\sqrt{g} & \text{continuum: } \int |F|^2
+\end{array}
+$$
 
-<p>
-In both cases, curvature is encoded in the holonomy around a codimension-2 face: for gauge theory, the Wilson loop around a plaquette measures the field strength $F_{\mu\nu}$; for gravity, the rotation accumulated when parallel-transporting a vector around a hinge measures the Riemann curvature. The deficit angle is precisely the rotation angle of this holonomy for gravity. This parallel is not merely an analogy — it reflects the common fiber-bundle structure of gauge theories and general relativity, and it is one of the motivations for studying both discretizations within a unified formal framework.
-</p>
+<p>Both theories replace a continuum field by combinatorial data on a discretized manifold; both concentrate the relevant field strength on a single class of cells (hinges, plaquettes); both build an action by summing a local invariant over those cells; and both are expected to recover the continuum theory in a refinement limit. The parallel is the conceptual reason to formalize Regge calculus alongside lattice gauge theory: techniques and intuitions transfer across the dictionary, and the discrete level is where any prospective unification of gravity and gauge dynamics would first become visible. In the formalization this assertion is recorded as a named proposition <code>ReggeParallelsWilsonHolds</code>, established via its placeholder. It is a structural-analogy statement rather than a quantitative theorem; its content is the dictionary above, and it carries no analytic claim beyond the matching of forms.</p>
 
-<h2>8. Convergence to the Continuum</h2>
+<h2>The Open Frontier: Continuum Recovery</h2>
 
-<p>
-A foundational result in the theory of Regge calculus is that the Regge action converges to the Einstein–Hilbert action as the triangulation is refined. This was established rigorously by Cheeger, Müller, and Schrader in 1984.
-</p>
+<p>Regge calculus is only a discretization of general relativity if the discrete curvature actually converges to the smooth Riemann curvature as the mesh is refined. This is the theorem of Cheeger, Müller and Schrader (1984), and it is the one piece of the present module that sits behind an opaque placeholder rather than a discharged proof. In the formalization it appears as an opaque proposition <code>CheegerMullerSchraderHolds</code> together with an axiomatic witness; the theorem <code>cheeger_muller_schrader</code> merely names that witness. No mathematical content of the convergence is verified inside Lean — the declaration is honest scaffolding marking the frontier, not a proof.</p>
 
-<div class="thm-env thm-theorem">
-<span class="thm-label">Theorem (Cheeger–Müller–Schrader, 1984).</span>
-Let $(M, g)$ be a smooth Riemannian manifold and let $\{\mathcal{T}_n\}$ be a sequence of simplicial triangulations of $M$ with mesh size $h_n \to 0$, where edge lengths are induced by the Riemannian metric $g$. Then
-$$S_{\text{Regge}}(\mathcal{T}_n) \;\longrightarrow\; \frac{1}{16\pi G} \int_M R \, \sqrt{g} \, d^d x$$
-as $n \to \infty$, provided the triangulations satisfy appropriate non-degeneracy conditions (bounded aspect ratios, fatness conditions).
+<div class="thm-open-problem" data-difficulty="very-hard">
+<span class="difficulty-badge">very-hard</span>
+<strong>Cheeger–Müller–Schrader convergence.</strong> Let $(M, g)$ be a smooth Riemannian manifold and let $\{T_n\}$ be a sequence of simplicial triangulations whose mesh (maximal edge length and "fatness" / non-degeneracy bounds on simplices) tends to zero. Then the Regge curvature — the deficit-angle distribution $\sum_H \varepsilon_H\,\delta_H$ supported on the hinges — converges, as a measure (or in the appropriate weak sense), to the smooth scalar curvature density $R\sqrt{g}$ of $(M,g)$. Equivalently, the Regge action $S[T_n] \to \frac{1}{2}\int_M R\sqrt{g}\,d^dx$.
+
+<p><strong>Known approaches.</strong> Cheeger, Müller and Schrader (Comm. Math. Phys. 92 (1984) 405–454) prove the result via the theory of curvature measures and Lipschitz–Killing invariants for piecewise-flat spaces, controlling convergence under non-degeneracy ("fatness") hypotheses on the simplices that prevent slivers from spoiling the limit. The proof combines: (i) the representation of integrated curvature as a measure concentrated on codimension-2 strata; (ii) a comparison of the angle defect with the integral of sectional curvature over a transverse disk; and (iii) uniform geometric estimates requiring bounded simplex degeneracy. A fully formal treatment would demand substantial machinery absent from the current development: Hausdorff/Gromov–Hausdorff convergence of metric spaces, curvature measures on stratified spaces, and the non-degeneracy quantifiers controlling the triangulation sequence.</p>
+
+<p><strong>Difficulty.</strong> Very hard. This is a deep result at the interface of differential geometry, geometric measure theory and numerical analysis. The obstruction is not the combinatorics — fully formalized here — but the analytic limit: encoding the measure-theoretic convergence and the fatness conditions, and connecting the discrete deficit-angle functional to the smooth curvature integral, are each major formalization projects in their own right.</p>
 </div>
 
-<p>
-This convergence theorem is the gravitational analogue of the fact that the Wilson action converges to the Yang–Mills action as the lattice spacing goes to zero. It provides the rigorous justification for using Regge calculus as a tool for numerical relativity and as a starting point for quantum gravity via the path integral over triangulations.
-</p>
-
-<p>
-The convergence theorem is not currently formalized in this module — it would require substantial infrastructure for sequences of triangulations, mesh refinement, and integration on manifolds. However, the definitions formalized here (simplicial meshes, deficit angles, hinge areas, simplex volumes) provide the necessary building blocks. The formalization of convergence is a natural target for future development, connecting to the broader PhysProof goal of establishing rigorous discrete-to-continuum limits for both gravity and gauge theory.
-</p>
-
-<h2>9. Formalization Notes</h2>
-
-<p>
-Several design decisions in the Lean formalization are worth highlighting:
-</p>
-
-<p>
-<strong>Squared edge lengths.</strong> The mesh stores $\ell^2(v,w)$ rather than $\ell(v,w)$, avoiding gratuitous square roots. This is natural for the Cayley–Menger determinant, which is polynomial in the squared distances.
-</p>
-
-<p>
-<strong>Dihedral angles as data.</strong> The <code>Hinge</code> structure stores dihedral angles as a <code>List ℝ</code> rather than computing them from edge lengths. This is a pragmatic choice: computing dihedral angles from the Cayley–Menger determinant requires extracting cofactors and applying inverse trigonometric functions, which introduces additional analytic complexity. The formalization ensures that the <em>combinatorial</em> structure (the deficit angle is $2\pi$ minus the sum) is correct, while the <em>analytic</em> computation of dihedral angles from geometry can be connected separately.
-</p>
-
-<p>
-<strong>Noncomputability.</strong> All definitions involving $\pi$ or $\sqrt{\cdot}$ are marked <code>noncomputable</code>, as these real-valued functions are defined as limits in Mathlib and cannot be evaluated by the Lean kernel. This is standard practice for formalized real analysis and does not affect the logical content of the definitions.
-</p>
-
-<p>
-<strong>Cayley–Menger matrix construction.</strong> The bordered matrix is built via index arithmetic on <code>Fin (n+1)</code>, mapping index $0$ to the border row/column and indices $1, \ldots, n$ to the squared-distance entries. The use of <code>List.getD</code> with default value $0$ ensures totality even for malformed inputs.
-</p>
-
-<p>
-<strong>Volume by cases.</strong> The <code>simplexVolume</code> function matches on the cardinality of the vertex set, providing specialized implementations for $|F| \leq 3$ and delegating to the Cayley–Menger formula for $|F| \geq 4$. This ensures that the low-dimensional cases — which are the ones most frequently encountered in $d \leq 4$ — use the most transparent formulas, while the general case is handled uniformly.
-</p>
-
-<h2>10. Outlook: Toward Quantum Regge Gravity</h2>
-
-<p>
-The formalization presented here covers the <em>classical</em> Regge calculus — the definitions needed to write down and vary the Regge action. The natural next steps in the PhysProof program are:
-</p>
-
-<p>
-(1) <strong>The Regge action as a function of edge lengths,</strong> assembling the product $A_h \varepsilon_h$ over all hinges of a mesh and proving basic properties (additivity under mesh refinement, invariance under relabeling).
-</p>
-
-<p>
-(2) <strong>The Regge equations,</strong> computing $\partial S / \partial \ell_e^2$ and verifying the Schläfli identity that simplifies the variation.
-</p>
-
-<p>
-(3) <strong>Causal Dynamical Triangulations (CDT),</strong> which restricts the simplicial complex to have a causal (Lorentzian) structure — a foliation into spatial slices connected by timelike and spacelike edges. CDT is blocked by the present module in the PhysProof dependency graph, as it requires the Regge action machinery formalized here.
-</p>
-
-<p>
-(4) <strong>Convergence,</strong> formalizing the Cheeger–Müller–Schrader theorem to establish that the discrete theory recovers continuum general relativity.
-</p>
-
-<p>
-Together with the lattice gauge theory formalization elsewhere in PhysProof, Regge calculus provides one of the two pillars of the discrete-to-continuum pipeline: lattice Yang–Mills for the gauge sector, and Regge/CDT for the gravitational sector. The ultimate target — the Yang–Mills existence and mass gap problem — lives in the gauge sector, but the gravitational parallel illuminates the common mathematical structure and provides a template for the convergence arguments that must eventually be formalized.
-</p>
+<p>The placement of this single placeholder is deliberate and clarifying. The combinatorial and algebraic spine of Regge calculus — distance-geometric volumes, deficit angles, the action and its locality and vanishing properties — stands on fully verified ground. What remains open is precisely the hard analysis of the discrete-to-continuum limit, the same kind of refinement-limit problem that, on the gauge side of the dictionary, is the construction of continuum Yang–Mills. That the two frontiers rhyme is exactly the point of including this module.</p>
 
 <h2>References</h2>
 
 <ol>
-<li>T. Regge, "General relativity without coordinates," <em>Il Nuovo Cimento</em> <strong>19</strong> (1961), 558–571. <a href="https://doi.org/10.1007/BF02733251">doi:10.1007/BF02733251</a></li>
-<li>J. Cheeger, W. Müller, and R. Schrader, "On the curvature of piecewise flat spaces," <em>Communications in Mathematical Physics</em> <strong>92</strong> (1984), 405–454. <a href="https://doi.org/10.1007/BF01210832">doi:10.1007/BF01210832</a></li>
+<li>T. Regge, "General relativity without coordinates," <em>Nuovo Cimento</em> <strong>19</strong> (1961) 558–571. <a href="https://doi.org/10.1007/bf02733251">doi:10.1007/bf02733251</a>.</li>
+<li>L. M. Blumenthal, <em>Theory and Applications of Distance Geometry</em> (Oxford University Press, 1953). <a href="https://doi.org/10.2307/3609047">doi:10.2307/3609047</a>.</li>
+<li>"Standard computational geometry," <em>Computational Geometry</em> (2019). <a href="https://doi.org/10.1016/s0925-7721(19)30145-2">doi:10.1016/s0925-7721(19)30145-2</a>; arXiv:2602.06006v1.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

@@ -81,163 +81,169 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Constructive QFT Validation: Internal Consistency Benchmarks for the Yang–Mills Mass Gap Pipeline</h2>
+<h2>Constructive QFT Validation: Machine-Checked Benchmarks for the Yang–Mills Mass Gap Programme</h2>
 
-<p>The construction of four-dimensional non-abelian gauge theory as a mathematically rigorous quantum field theory remains one of the central open problems of mathematical physics, enshrined since 2000 as a Clay Millennium Problem. Any constructive programme must traverse a long chain of analytical results — Wilson's lattice regularization, Balaban's renormalization-group block-spin transformations, Kotecký–Preiss cluster expansions, log-Sobolev inequalities on compact Lie groups, and the asymptotic-freedom flow of the running coupling — before arriving at a continuum limit with a positive mass gap. Each link in this chain involves explicit constants (Casimir invariants, beta-function coefficients, Bakry–Émery curvatures, Killing forms) whose numerical values are fixed by Lie theory and whose internal consistency must be unambiguous if any constructive proof is to be trusted.</p>
+<p>The Clay Millennium Problem on Yang–Mills existence and the mass gap asks for a mathematically rigorous construction of four-dimensional quantum gauge theory possessing a strictly positive lowest excitation energy. Decades of work — from Balaban's renormalization-group control of lattice gauge fields, through Kotecký–Preiss cluster expansions, to the modern constructive programmes of Dynin and Jacobsen — have assembled an intricate proof chain in which many separate analytic facts must each hold and, crucially, must <em>fit together</em>. A single sign error in a Casimir normalization, a misplaced factor of two in a Killing form, or an off-by-one in a curvature constant would silently invalidate the whole edifice while leaving each isolated lemma looking plausible. This module is the part of PhysProof that guards against exactly that failure mode.</p>
 
-<p>This module is the Lean 4 analogue of the mechanical verification programme initiated by Eriksson's <em>Master Map audit</em> (viXra:2602.0117v2), which uses Python to numerically check 29 sub-claims of a constructive four-dimensional $SU(N)$ Yang–Mills proof chain. Where Eriksson's audit verifies at runtime, the present file verifies at compile time: every <code>example</code> that typechecks is a certified internal-consistency check, and any drift between the abstract definitions of <code>betaCoefficient_SUN</code>, <code>massGap_2D_SUN</code>, <code>bakryEmeryCurvature_SUN</code>, <code>killingFormCoefficient_SUN</code>, <code>fourthHaarMoment_SUN</code>, <code>kpMargin</code>, and <code>linkDecayProduct</code> would manifest as a type error during the next build. This is a strictly stronger guarantee than numerical agreement: the Lean kernel rejects any instantiation that produces the wrong constant.</p>
+<p>The file <code>ConstructiveQFTTest.lean</code> is best understood as a machine-checked report card. It does not attempt to prove the mass gap. Instead it instantiates the abstract definitions that the constructive pipeline relies upon — the one-loop beta coefficient, the exactly solvable two-dimensional mass gap, the Bakry–Émery curvature of the gauge group, the Killing form normalization, the universal fourth Haar moment, the cluster-expansion convergence margin, and Balaban's scale-independent link-decay product — and confirms, at compile time, that each produces the analytically known value when fed real physical parameters. Every Lean <code>example</code> that typechecks <em>is</em> the certificate; there is no separate verification step. In spirit it is the Lean-native counterpart of Eriksson's "Master Map" audit (viXra:2602.0117v2), which mechanically replays twenty-nine sub-claims of the constructive SU(N) proof chain in Python. Here the burden of proof is shifted into the kernel of a proof assistant: the claims are not tested numerically but reduced, by <code>ring</code>, <code>norm_num</code>, or named upstream lemmas, to definitional truths.</p>
 
-<p>The module sits at Phase 4 of the PhysProof dashboard, downstream of the cluster-expansion, renormalization-group, and two-dimensional Yang–Mills modules, and upstream of the mass-gap target itself. Its role is diagnostic and structural: it pins down the numerical fingerprints of the constructive pipeline at three canonical benchmarks — Gross–Wilczek's 1973 one-loop beta coefficient, Migdal's 1975 exact two-dimensional mass gap for $SU(2)$ and $SU(3)$, and Balaban's $2^{4k}$ link-cancellation — and verifies that the abstract Lean definitions reproduce them on the nose.</p>
+<p>The empirical anchor of this validation is indirect but entirely genuine. The numbers being matched are not invented: $\beta_0 = 11N/(48\pi^2)$ is the asymptotic-freedom coefficient discovered by Gross and Wilczek in 1973, and $\Delta = g^2 N/2$ is the mass gap extracted from Migdal's exact 1975 solution of two-dimensional Yang–Mills. These are among the few quantities in non-Abelian gauge theory known in closed form. If the four-dimensional construction's intermediate machinery cannot reproduce them in the regimes where they are independently established, the construction is not credible. The honest caveat, stated plainly in the source, is that passing every check confirms the scaffolding is internally consistent and correctly instantiated — not that the mass gap itself is established. The module carries zero <code>sorry</code> placeholders: every identity below is fully discharged.</p>
 
-<h2>1. The Three Canonical Benchmarks</h2>
+<h2>Survey of the Validated Quantities</h2>
 
-<p>The validation rests on three landmark results from the history of non-abelian gauge theory, each isolating a specific constant in the constructive chain.</p>
+<p>The module is organized into eight sections, progressing from the perturbative ultraviolet regime through the exactly solvable two-dimensional theory, the Lie-theoretic constants, the probabilistic Haar estimates, and finally the convergence and stability criteria of the constructive expansion. We survey the principal statements before giving the proofs.</p>
 
-<div class="thm-env thm-definition"><strong>Gross–Wilczek beta coefficient.</strong> The one-loop beta function for $SU(N)$ Yang–Mills theory has leading coefficient
-$$\beta_0(N) \;=\; \frac{11 N}{48 \pi^2}.$$
-Positivity of $\beta_0$ is the analytical content of <em>asymptotic freedom</em>: the running coupling $g(\mu)$ decreases logarithmically with the energy scale $\mu$ at short distances.</div>
+<h2>1. Asymptotic Freedom: the Beta Coefficient</h2>
 
-<div class="thm-env thm-definition"><strong>Migdal mass gap in two dimensions.</strong> Two-dimensional Yang–Mills theory on $\mathbb{R}^2$ is exactly solvable. Its lowest non-vacuum eigenvalue of the transfer matrix yields a mass gap
-$$\Delta(g, N) \;=\; \tfrac{1}{2} g^2 N,$$
-specializing to $\Delta = g^2$ for $SU(2)$ and $\Delta = \tfrac{3}{2} g^2$ for $SU(3)$.</div>
+<p>The renormalization-group running of the gauge coupling at one loop is governed by $\mu\, dg/d\mu = -\beta_0 g^3 + \cdots$, and the negative sign — asymptotic freedom — requires $\beta_0 > 0$. For pure SU(N) Yang–Mills the coefficient is $\beta_0 = 11N/(48\pi^2)$ in the normalization adopted here.</p>
 
-<div class="thm-env thm-definition"><strong>Balaban $2^{4k}$ cancellation.</strong> In a block-spin renormalization group on a $d$-dimensional lattice, the number of links at scale $k$ grows as $2^{dk}$ while the per-link oscillation envelope decays as $2^{-dk}$. The product is scale-independent:
-$$\bigl|\Lambda^1_k\bigr| \cdot 2^{-dk} \;=\; 4 \cdot \mathrm{vol}^d, \qquad \text{for every } k \in \mathbb{N}.$$</div>
+<div class="thm-env thm-definition">
+The one-loop beta coefficient for pure SU(N) gauge theory is
+$$\beta_0(N) \;=\; \frac{11\,N}{48\,\pi^2}.$$
+In Lean this is <code>betaCoefficient_SUN : ℕ → ℝ</code>.
+</div>
 
-<p>Each of these acts as a fixed point of the validation suite: the Lean kernel computes the right-hand side from the abstract definition and rejects any version that fails to coincide with the historical value.</p>
+<div class="thm-env thm-theorem">
+For every physical gauge group the coefficient is strictly positive, $\beta_0(N) > 0$ for $N \ge 1$, and it is strictly increasing in $N$: larger gauge groups run faster.
+</div>
 
-<h2>2. Beta Coefficient Verification</h2>
+<div class="thm-proof">
+Positivity is the instantiation <code>betaCoefficient_SUN_pos N</code>, which reduces to $11N > 0$ and $48\pi^2 > 0$. Monotonicity follows because $48\pi^2 > 0$ is fixed and the numerator $11N$ is strictly increasing; in Lean,
+<pre>example : betaCoefficient_SUN 2 &lt; betaCoefficient_SUN 3 := by
+  unfold betaCoefficient_SUN
+  apply div_lt_div_of_pos_right _ (by positivity)
+  norm_num</pre>
+The specific certified values are $\beta_0(2) = 22/(48\pi^2)$, $\beta_0(3) = 33/(48\pi^2)$, and $\beta_0(5) = 55/(48\pi^2)$, the last relevant to grand-unified scenarios. Each is dispatched by <code>unfold betaCoefficient_SUN; ring</code>. Numerically $\beta_0(2) \approx 0.04647$, matching the benchmark drawn from Gross–Wilczek (1973).
+</div>
 
-<p>The Lean definition <code>betaCoefficient_SUN : ℕ → ℝ</code> sends $N \mapsto 11 N / (48 \pi^2)$, and the file establishes by <code>ring</code>-normalization the four instances $N \in \{1, 2, 3, 5\}$.</p>
+<h2>2. The Exactly Solvable Two-Dimensional Mass Gap</h2>
 
-<div class="thm-env thm-lemma">For every integer $N \geq 1$,
-$$\beta_0(N) = \frac{11 N}{48 \pi^2}, \qquad \beta_0(2) = \frac{22}{48 \pi^2}, \qquad \beta_0(3) = \frac{33}{48 \pi^2}, \qquad \beta_0(5) = \frac{55}{48 \pi^2}.$$
-Moreover $\beta_0(N) > 0$ for $N \geq 1$, and $N \mapsto \beta_0(N)$ is strictly increasing.</div>
+<p>Two-dimensional Yang–Mills is the rare gauge theory whose spectrum is known exactly. Migdal's lattice recursion and the equivalent heat-kernel lattice action yield a transfer matrix whose eigenvalues are indexed by the irreducible representations of the gauge group, with eigenvalue $\lambda_R = \exp(-\tfrac{g^2}{2}C_2(R))$ where $C_2(R)$ is the quadratic Casimir. The mass gap is the logarithmic ratio between the vacuum (trivial representation, $C_2 = 0$) and the first excited state (fundamental/adjoint).</p>
 
-<div class="thm-proof">Each equality follows by unfolding the definition and applying <code>ring</code>. Positivity is the lemma <code>betaCoefficient_SUN_pos</code> instantiated at the relevant $N$, using $11 N > 0$ and $48 \pi^2 > 0$. Strict monotonicity reduces, after dividing through by $48\pi^2 > 0$, to $11 \cdot 2 < 11 \cdot 3$, dispatched by <code>norm_num</code>.</div>
+<div class="thm-env thm-definition">
+The SU(N) mass gap in two dimensions is
+$$\Delta(g,N) \;=\; \frac{g^2 N}{2},$$
+realized in Lean as <code>massGap_2D_SUN g N := g ^ 2 * N / 2</code>, with the SU(2) specialization <code>massGap_2D_SU2 g = g²</code>.
+</div>
 
-<p>The benchmark in the validation header records $\beta_0(2) \approx 22/(48 \pi^2) \approx 0.04647$, matching Gross and Wilczek's 1973 prediction (and providing the positivity required for asymptotic freedom).</p>
+<div class="thm-env thm-theorem">
+The transfer-matrix spectral gap reproduces the mass gap: for the SU(2) transfer matrix with eigenvalues $\lambda_0 = 1$ and $\lambda_1 = e^{-g^2}$,
+$$-\log\!\left(\frac{\lambda_1}{\lambda_0}\right) \;=\; \Delta_{\mathrm{SU(2)}}(g) \;=\; g^2.$$
+</div>
 
-<h2>3. Two-Dimensional Yang–Mills Exact Values</h2>
+<div class="thm-proof">
+The vacuum eigenvalue $\lambda_0 = 1$ is immediate by <code>simp</code> since $C_2(\text{trivial}) = 0$. The adjoint eigenvalue is $\lambda_1 = e^{-g^2}$ via <code>transferMatrixEigenvalue_SU2_adjoint</code>. Then
+$$-\log(\lambda_1/\lambda_0) = -\log(e^{-g^2}/1) = -\log e^{-g^2} = g^2,$$
+which is the content of the named lemma <code>transferMatrix_gap_eq_massGap</code>. This identity is the structural keystone: it certifies that the algebraically defined gap and the spectral-theoretic gap coincide, exactly the kind of cross-definition agreement the audit exists to enforce.
+</div>
 
-<p>Two-dimensional Yang–Mills is the testbed where the constructive programme already succeeds: the heat-kernel measure on $SU(N)$, combined with the area law, yields an exactly solvable lattice theory whose transfer matrix decomposes into irreducible characters of the gauge group. The mass gap is determined by the quadratic Casimir of the adjoint representation.</p>
+<p>The quadratic Casimir values for SU(2) are tabulated by spin label: $C_2(0)=0$, $C_2(1)=2$, $C_2(2)=6$, $C_2(3)=12$, each verified by <code>simp [quadraticCasimir_SU2]; ring</code>, and the Casimir gap $C_2(\text{adj}) - C_2(\text{triv}) = 2$ is the named lemma <code>casimir_gap_SU2</code>. The pointwise numerical anchors of the benchmark table follow: $\Delta_{\mathrm{SU(2)}}(g{=}1) = 1$, $\Delta_{\mathrm{SU(3)}}(g{=}1) = 3/2$, together with $\Delta_{\mathrm{SU(2)}}(2)=4$ and $\Delta_{\mathrm{SU(3)}}(2)=6$, all by <code>unfold massGap_2D_SUN; norm_num</code>. Positivity ($\Delta > 0$ for $g>0$, $N\ge 1$) and linear-in-$N$ scaling ($\Delta(g,2) < \Delta(g,3)$) are the named lemmas <code>massGap_2D_SUN_pos</code> and <code>massGap_2D_SUN_linear_in_N</code>.</p>
 
-<div class="thm-env thm-theorem">(Migdal). For coupling $g \in \mathbb{R}$ and integer $N \geq 1$, the two-dimensional Yang–Mills mass gap satisfies
-$$\Delta(g, N) \;=\; \frac{g^2 N}{2}.$$
-In particular $\Delta(g, 2) = g^2$ and $\Delta(g, 3) = \tfrac{3}{2} g^2$. For $g > 0$ and $N \geq 1$ the mass gap is strictly positive and strictly increasing in $N$.</div>
+<h2>3. Lie-Theoretic Constants: Curvature and Killing Form</h2>
 
-<div class="thm-proof">The Lean definition <code>massGap_2D_SUN g N := g^2 * N / 2</code> witnesses the formula by <code>rfl</code>. The specializations <code>massGap_2D_SU2_eq</code> and <code>massGap_2D_SU3</code> are direct substitutions, and the numerical certifications at $(g, N) = (1, 2), (2, 2), (1, 3), (2, 3)$ — giving $1, 4, 3/2, 6$ respectively — discharge by <code>norm_num</code> after <code>unfold</code>. Positivity follows from <code>massGap_2D_SUN_pos</code>, monotonicity from <code>massGap_2D_SUN_linear_in_N</code>.</div>
+<p>The constructive programme controls per-link fluctuations of the gauge field through functional inequalities on the gauge group manifold. The relevant geometric input is the Bakry–Émery curvature lower bound for SU(N) equipped with the bi-invariant metric.</p>
 
-<h3>3.1 Transfer-Matrix Consistency</h3>
+<div class="thm-env thm-definition">
+The Bakry–Émery curvature of SU(N) is $\rho(N) = N/4$. It controls the logarithmic Sobolev inequality on the group,
+$$\operatorname{Ent}_\mu(f^2) \;\le\; \frac{2}{\rho}\int |\nabla f|^2 \, d\mu,$$
+and hence the spectral gap of the group Laplacian via $\Delta_1 \ge \rho = N/4$. In Lean, <code>bakryEmeryCurvature_SUN N := N / 4</code>.
+</div>
 
-<p>A separate consistency check links the analytic and spectral definitions of the gap. Define on $SU(2)$ the transfer-matrix eigenvalues $\lambda_0(g) = 1$ (vacuum) and $\lambda_1(g) = \exp(-g^2)$ (adjoint). Then the spectral gap of $-\log$ of the ratio equals the mass gap:</p>
+<div class="thm-env thm-definition">
+The Killing form of $\mathfrak{su}(N)$ is $B(X,Y) = 2N\,\operatorname{Tr}(XY)$; the coefficient $B(N) = 2N$ fixes the normalization of the quadratic Casimir and the adjoint inner product. In Lean, <code>killingFormCoefficient_SUN N := 2 * N</code>.
+</div>
 
-<div class="thm-env thm-lemma">For every $g \in \mathbb{R}$,
-$$-\log\!\left(\frac{\lambda_1(g)}{\lambda_0(g)}\right) \;=\; \Delta_{SU(2)}(g) \;=\; g^2.$$</div>
+<div class="thm-proof">
+The certified values are $\rho(2) = 1/2$, $\rho(3) = 3/4$ (lemmas <code>bakryEmeryCurvature_SU2</code>, <code>bakryEmeryCurvature_SU3</code>, each by <code>unfold; norm_num</code>) with positivity for $N \ge 1$ from <code>positivity</code>; and $B(2)=4$, $B(3)=6$, $B(5)=10$ by <code>unfold killingFormCoefficient_SUN; norm_num</code>. These are standard constants (Humphreys, Ch. 5; Bakry–Émery 1985; Gross 1993). Their importance is not the individual numbers but the relation proved in Section 8.
+</div>
 
-<div class="thm-proof">From $\lambda_0 = 1$ and $\lambda_1 = e^{-g^2}$ we have $\lambda_1/\lambda_0 = e^{-g^2}$ and $-\log(e^{-g^2}) = g^2$. In Lean this is the theorem <code>transferMatrix_gap_eq_massGap</code>.</div>
+<h2>4. The Universal Fourth Haar Moment</h2>
 
-<h3>3.2 Quadratic Casimirs for $SU(2)$</h3>
+<p>Variance estimates in the cluster expansion require control of the kurtosis of lattice link variables. The relevant invariant is the normalized fourth moment of the fundamental character under Haar measure,
+$$\mu_4 \;=\; \frac{\mathbb{E}\big[|\chi_{\mathrm{fund}}(U)|^4\big]}{\big(\mathbb{E}\big[|\chi_{\mathrm{fund}}(U)|^2\big]\big)^2}.$$
+By the Weingarten calculus this evaluates to $2$ for all $N \ge 2$, and the same Gaussian value holds at $N=1$.</p>
 
-<p>For the rank-one Lie algebra $\mathfrak{su}(2)$, the quadratic Casimir on the irreducible representation of highest weight $j \in \mathbb{N}$ is $C_2(j) = j(j+1)$. The file certifies $C_2(0) = 0$, $C_2(1) = 2$, $C_2(2) = 6$, $C_2(3) = 12$. The <em>Casimir gap</em> $C_2(\text{adj}) - C_2(\text{triv}) = 2$ is exactly the coefficient appearing in the heat-kernel asymptotics.</p>
+<div class="thm-env thm-theorem">
+The normalized fourth Haar moment is the universal constant $\mu_4 = 2$, independent of $N$.
+</div>
 
-<h2>4. Bakry–Émery Curvature and Killing Form</h2>
+<div class="thm-proof">
+The value is encoded as a definitional constant <code>fourthHaarMoment_SUN _N := 2</code> (the Weingarten computation itself lives upstream; here the module records and reuses the result). The checks $\mu_4(2)=\mu_4(3)=\mu_4(5)=2$ hold by <code>rfl</code>, and positivity by <code>fourthHaarMoment_pos</code>. References: Weingarten, J. Math. Phys. 19 (1978); Collins, IMRN 2003, Thm 2.1.
+</div>
 
-<p>The geometry of $SU(N)$ as a Riemannian manifold (with bi-invariant metric induced by the Killing form) supplies two further universal constants of the constructive pipeline. These control the spectral gap of the Laplace–Beltrami operator on the gauge group, which in turn governs per-link fluctuations in the lattice theory.</p>
+<h2>5. The Kotecký–Preiss Convergence Margin</h2>
 
-<div class="thm-env thm-definition">The <em>Bakry–Émery curvature</em> of $SU(N)$, equipped with the bi-invariant metric normalized so that the Killing form equals $-2N \cdot \operatorname{Tr}$, is
-$$\rho(SU(N)) \;=\; \frac{N}{4}.$$
-The <em>Killing form coefficient</em> is
-$$B(SU(N)) \;=\; 2 N,$$
-so that for $X, Y \in \mathfrak{su}(N)$ one has $B(X, Y) = 2 N \cdot \operatorname{Tr}(XY)$.</div>
+<p>The cluster expansion converges when the activities satisfy the Kotecký–Preiss criterion. In the form used here the criterion reduces to the positivity of a margin combining a decay rate $\kappa$ against the logarithm of an animal-counting constant $C$.</p>
 
-<p>The Bakry–Émery lower bound implies the log-Sobolev inequality
-$$\operatorname{Ent}_\mu(f^2) \;\leq\; \frac{2}{\rho} \int |\nabla f|^2 \, d\mu,$$
-which in turn forces the spectral gap of the group Laplacian to satisfy $\Delta_1 \geq \rho = N/4$. This is the analytic input through which uniform per-link control is propagated to lattice block averages in Balaban's renormalization-group framework.</p>
+<div class="thm-env thm-definition">
+The Kotecký–Preiss margin is $\operatorname{kpMargin}(\kappa, C) = \kappa - \log C$. Convergence of the cluster expansion requires $\operatorname{kpMargin}(\kappa, C) > 0$.
+</div>
 
-<div class="thm-env thm-lemma">$\rho(SU(2)) = 1/2$, $\rho(SU(3)) = 3/4$, and $\rho(SU(N)) > 0$ for $N \geq 1$. Moreover
-$$\rho(SU(N)) \;=\; \frac{B(SU(N))}{8},$$
-relating the Bakry–Émery curvature to the Killing form coefficient.</div>
+<div class="thm-env thm-theorem">
+For physical Yang–Mills parameters $\kappa = 2$, $C_{\mathrm{anim}} = 4$, the margin is strictly positive: $2 - \log 4 \approx 0.61 > 0$.
+</div>
 
-<div class="thm-proof">Direct from the definitions $\rho(N) = N/4$ and $B(N) = 2N$: $\rho = N/4 = (2N)/8 = B/8$. Positivity follows from $N \geq 1$. In Lean the bridging identity is one line: <code>unfold bakryEmeryCurvature_SUN killingFormCoefficient_SUN; ring</code>.</div>
+<div class="thm-proof">
+Writing $4 = 2^2$ and using $\log(2^2) = 2\log 2$, it suffices to show $2\log 2 < 2$, i.e. $\log 2 < 1$, equivalently $2 < e$. The latter is the Mathlib bound <code>Real.exp_one_gt_two</code>. In Lean:
+<pre>example : 0 &lt; kpMargin 2 4 := by
+  apply kpMargin_pos (by norm_num : (0:ℝ) &lt; 4)
+  rw [show (4:ℝ) = 2 ^ (2:ℕ) by norm_num, Real.log_pow]
+  have hlog2 : Real.log 2 &lt; 1 := by
+    rw [Real.log_lt_iff_lt_exp (by norm_num)]
+    exact Real.exp_one_gt_two
+  push_cast; linarith</pre>
+The module further records the abstract resilience properties: the margin degrades additively, $\operatorname{kpMargin}(\kappa - \varepsilon, C) = \operatorname{kpMargin}(\kappa, C) - \varepsilon$ (lemma <code>kpMargin_sub</code>), and remains positive under a controlled $\varepsilon$-degradation provided $\log C + \varepsilon < \kappa$ (lemma <code>kpMargin_resilient</code>). This is precisely the slack needed when successive renormalization steps erode the bare decay rate.
+</div>
 
-<p>A second bridging identity expresses the two-dimensional mass gap in terms of the Killing form coefficient,
-$$\Delta(g, N) \;=\; \frac{g^2 \cdot B(SU(N))}{4} \;=\; \frac{g^2 N}{2},$$
-collapsing the algebraic (Killing) and analytic (mass gap) pictures into a single equality verified by <code>ring</code>.</p>
+<h2>6. Balaban's Scale-Independent Link-Decay Cancellation</h2>
 
-<h2>5. The Fourth Haar Moment</h2>
+<p>Balaban's renormalization-group analysis of lattice gauge theory hinges on a delicate cancellation: at each blocking step the number of links grows like $2^{dk}$ while the per-link decay shrinks like $2^{-dk}$, leaving a product that is uniformly bounded across all scales $k$. The vanishing of this $k$-dependence is what prevents the iterated coarse-graining from accumulating uncontrolled factors, and it is the structural reason ultraviolet stability survives infinitely many RG steps.</p>
 
-<p>Cluster-expansion convergence requires control of higher moments of Wilson loops under Haar measure. The crucial input is the normalized fourth moment of the fundamental character $\chi_{\mathrm{fund}}(U) = \operatorname{Tr}(U)$.</p>
+<div class="thm-env thm-theorem">
+The link-decay product is independent of the renormalization scale $k$:
+$$\operatorname{linkDecayProduct}(d, \mathrm{vol}, k) \;=\; 4\cdot \mathrm{vol}^{\,d}\qquad\text{for all } k \in \mathbb{N}.$$
+</div>
 
-<div class="thm-env thm-theorem">(Weingarten; Collins). For $N \geq 2$, the normalized fourth Haar moment of the fundamental character of $SU(N)$ is
-$$\mu_4(N) \;=\; \frac{\mathbb{E}\bigl[|\chi_{\mathrm{fund}}(U)|^4\bigr]}{\bigl(\mathbb{E}\bigl[|\chi_{\mathrm{fund}}(U)|^2\bigr]\bigr)^2} \;=\; 2,$$
-independent of $N$.</div>
+<div class="thm-proof">
+This is the named lemma <code>linkDecayProduct_independent_of_k d vol k</code>, instantiated in the physical dimension $d=4$ at scales $k = 0, 1, 10, 100$ — all returning $4\,\mathrm{vol}^4$ — and at $d=3$, $k=5$ returning $4\,\mathrm{vol}^3$. The full scale-invariance statement is proved by rewriting both sides through the lemma:
+<pre>example (vol : ℝ) (k : ℕ) :
+    linkDecayProduct 4 vol k = linkDecayProduct 4 vol 0 := by
+  rw [linkDecayProduct_independent_of_k, linkDecayProduct_independent_of_k]</pre>
+The factor $2^{dk}\cdot 2^{-dk} = 1$ is the cancellation; the residual constant $4\,\mathrm{vol}^d$ is the scale-free bound.
+</div>
 
-<p>The universality of this constant — every $SU(N)$ shares the same kurtosis-like ratio — is what enables a single cluster-expansion criterion to cover the full family of gauge groups simultaneously. In Lean this is captured by <code>fourthHaarMoment_SUN _ := 2</code>, and the file certifies the value at $N = 2, 3, 5$ by <code>rfl</code> together with positivity at each $N$.</p>
+<h2>7. Type Consistency and Cross-Module Coherence</h2>
 
-<h2>6. Kotecký–Preiss Margin</h2>
+<p>Sections 7 and 8 of the module enforce a more subtle form of correctness than numerical agreement. The <code>#check</code> battery verifies that every imported definition and lemma carries its expected type signature — <code>massGap_2D_SUN : ℝ → ℕ → ℝ</code>, <code>betaCoefficient_SUN : ℕ → ℝ</code>, <code>kpMargin : ℝ → ℝ → ℝ</code>, and so on. Should any upstream module silently change a signature during independent development, these statements fail to elaborate and the build breaks, surfacing the incompatibility immediately rather than allowing a downstream proof to compile against a stale interface.</p>
 
-<p>The cluster expansion for abstract polymer models converges, by the Kotecký–Preiss criterion, when there exists $\kappa > 0$ and $C \geq 1$ with $\sum_{\gamma' \nsim \gamma} |z(\gamma')| e^{\kappa |\gamma'|} \leq |\gamma|$ and $\log C < \kappa$. The file abstracts this into a scalar margin.</p>
+<p>The cross-module examples then check that the geometric and algebraic pictures, defined in separate files, agree on shared parameters. The most illuminating are the two structural identities tying the curvature, the Killing form, and the mass gap into a single consistent normalization.</p>
 
-<div class="thm-env thm-definition">The <em>KP margin</em> at parameters $(\kappa, C)$ is
-$$m_{\mathrm{KP}}(\kappa, C) \;=\; \kappa - \log C.$$
-Convergence holds when $m_{\mathrm{KP}} > 0$, and the margin is <em>resilient</em>: a perturbation $\kappa \to \kappa - \varepsilon$ degrades it by exactly $\varepsilon$, i.e. $m_{\mathrm{KP}}(\kappa - \varepsilon, C) = m_{\mathrm{KP}}(\kappa, C) - \varepsilon$.</div>
+<div class="thm-env thm-theorem">
+The Bakry–Émery curvature and the Killing coefficient satisfy
+$$\rho(N) \;=\; \frac{B(N)}{8}, \qquad\text{i.e.}\qquad \frac{N}{4} = \frac{2N}{8},$$
+and the two-dimensional mass gap is expressible through the Killing coefficient,
+$$\Delta(g, N) \;=\; \frac{g^2\, B(N)}{4} \;=\; \frac{g^2 N}{2}.$$
+</div>
 
-<div class="thm-env thm-lemma">For physical Yang–Mills parameters $\kappa = 2$ and $C_{\mathrm{anim}} = 4$, the margin satisfies $m_{\mathrm{KP}}(2, 4) > 0$.</div>
+<div class="thm-proof">
+Both identities are pure algebra over the definitions. Substituting $\rho(N) = N/4$ and $B(N) = 2N$ gives $N/4 = 2N/8$, closed by <code>unfold bakryEmeryCurvature_SUN killingFormCoefficient_SUN; ring</code>. For the mass gap, $g^2 B(N)/4 = g^2(2N)/4 = g^2 N/2 = \Delta(g,N)$, closed by <code>unfold massGap_2D_SUN killingFormCoefficient_SUN; ring</code>. These two equalities are the payoff of the whole audit: they show that the curvature constant feeding the log-Sobolev inequality, the Killing normalization feeding the Casimir, and the exactly solved mass gap are all written in the same units. A factor-of-two discrepancy among them — the kind of error that is invisible when each constant is checked in isolation — would make <code>ring</code> fail here.</div>
 
-<div class="thm-proof">It suffices to show $\log 4 < 2$. Write $4 = 2^2$ so that $\log 4 = 2 \log 2$. We need $2 \log 2 < 2$, i.e. $\log 2 < 1$, i.e. $2 < e$. The latter is the inequality <code>Real.exp_one_gt_two</code> in Mathlib. Numerically, $m_{\mathrm{KP}}(2, 4) = 2 - \log 4 \approx 2 - 1.3863 \approx 0.6137 > 0$. In Lean, the chain <code>Real.log_pow</code>, <code>Real.log_lt_iff_lt_exp</code>, and <code>linarith</code> closes the goal after a <code>push_cast</code>.</div>
+<p>A final coherence example confirms that the perturbative and non-perturbative quantities share the same gauge-group parameter consistently: for $N \ge 2$ and $g > 0$, both $\beta_0(N) > 0$ and $\Delta(g,N) > 0$, assembled from the two named positivity lemmas. The ultraviolet (asymptotic freedom) and the exactly solved infrared (mass gap) thus speak the same language of $N$.</p>
 
-<h2>7. The $2^{4k}$ Cancellation</h2>
+<h2>Discussion: What the Green Checkmarks Mean</h2>
 
-<p>The structural heart of Balaban's renormalization-group programme is a delicate counting identity: at every block-spin scale $k$, the volume of the link lattice $|\Lambda^1_k|$ grows as $2^{dk}$, while the per-link oscillation envelope shrinks as $2^{-dk}$. Their product is a $k$-independent constant.</p>
+<p>It is worth being precise about the epistemic status of this module, because it would be easy to overstate. None of the examples above proves that four-dimensional SU(N) Yang–Mills exists or has a mass gap. What they establish is that the constructive pipeline's internal constants are mutually consistent and reduce to the values that exact and perturbative methods independently demand. The two-dimensional mass gap $\Delta = g^2N/2$ is Migdal's, not a new result; the asymptotic-freedom coefficient is Gross and Wilczek's. The contribution here is the mechanical guarantee — at the level of the Lean kernel, with zero <code>sorry</code> placeholders — that the four-dimensional construction's scaffolding reproduces these benchmarks and that its geometric, algebraic, and spectral descriptions are written in a single coherent normalization.</p>
 
-<div class="thm-env thm-theorem">(Balaban). For every dimension $d \in \mathbb{N}$, volume parameter $\mathrm{vol} \in \mathbb{R}$, and every scale $k \in \mathbb{N}$,
-$$|\Lambda^1_k| \cdot 2^{-dk} \;=\; 4 \cdot \mathrm{vol}^d.$$
-In particular, for $d = 4$ the right-hand side is $4 \cdot \mathrm{vol}^4$, independent of $k$.</div>
-
-<div class="thm-proof">The Lean theorem <code>linkDecayProduct_independent_of_k</code> states this equality with the constant $4 \cdot \mathrm{vol}^d$ already extracted. The file instantiates the identity at $k \in \{0, 1, 10, 100\}$ for $d = 4$ and at $k = 5$ for $d = 3$, all by direct application. Scale-independence is then a <em>two-step</em> rewrite: for arbitrary $k$, $\mathrm{linkDecayProduct}\,4\,\mathrm{vol}\,k = 4 \cdot \mathrm{vol}^4 = \mathrm{linkDecayProduct}\,4\,\mathrm{vol}\,0$.</div>
-
-<p>This cancellation is the mechanism by which the constructive pipeline avoids the naïve ultraviolet catastrophe of lattice gauge theory: the total oscillation at each renormalization scale is uniformly bounded by a single constant of the continuum theory.</p>
-
-<h2>8. Cross-Module Consistency</h2>
-
-<p>Beyond instance-level checks, the file enforces two cross-module compatibility identities, each catching silent drift between independently developed modules.</p>
-
-<div class="thm-env thm-lemma">(Beta–mass-gap joint positivity). For every integer $N \geq 2$ and every $g > 0$,
-$$\beta_0(N) > 0 \quad \text{and} \quad \Delta(g, N) > 0.$$</div>
-
-<div class="thm-env thm-lemma">(Curvature–Killing bridge). For every integer $N$,
-$$\rho(SU(N)) \;=\; \frac{B(SU(N))}{8}.$$</div>
-
-<div class="thm-env thm-lemma">(Mass-gap–Killing bridge). For every $g \in \mathbb{R}$ and every integer $N$,
-$$\Delta(g, N) \;=\; \frac{g^2 \cdot B(SU(N))}{4}.$$</div>
-
-<p>The two bridge identities are particularly load-bearing: they tie the geometric (Bakry–Émery), algebraic (Killing), and dynamical (mass gap) descriptions of $SU(N)$ into a single coherent picture. A future refactor that, say, redefines $B(SU(N))$ with the opposite sign convention would cause the bridge lemmas to fail and the build to break — which is precisely the role of a validation file.</p>
-
-<h2>9. Type-Consistency Checks</h2>
-
-<p>The final section issues <code>#check</code> commands for all key declarations — <code>massGap_2D_SUN</code>, <code>betaCoefficient_SUN</code>, <code>asymptotic_freedom_SUN</code>, <code>coupling_control</code>, <code>linkDecayProduct_independent_of_k</code>, <code>cluster_expansion_convergence</code>, <code>kpMargin</code>, <code>bakryEmeryCurvature_SUN</code>, <code>killingFormCoefficient_SUN</code>, <code>fourthHaarMoment_SUN</code>. These are not propositional content; they are a tripwire. Any change to the type signature of an upstream definition propagates here as a build failure, alerting the developer to a downstream impact before silent semantic drift accumulates.</p>
-
-<h2>10. Discussion: What Compile-Time Validation Buys</h2>
-
-<p>It is worth contrasting the present module with three adjacent verification strategies.</p>
-
-<p><em>Numerical audits.</em> Eriksson's Master Map audit (viXra:2602.0117v2) verifies 29 sub-claims of a proposed constructive proof by running Python code and comparing floating-point outputs to expected values. Such an audit is fast and immediate, but it tests only the specific numerical instances exercised and is sensitive to roundoff. The present file, by contrast, certifies the symbolic identity $\beta_0(N) = 11N/(48\pi^2)$ in the Lean kernel — no floating-point, no instance limitation.</p>
-
-<p><em>Pen-and-paper proofs.</em> A traditional mathematician would verify each identity by hand. This is fine for $\rho = N/4$ but does not scale: the constructive pipeline involves dozens of constants whose joint consistency must be checked. The Lean approach scales linearly in the number of definitions; the kernel checks them all on every build.</p>
-
-<p><em>Theorem provers without numerical anchoring.</em> A pure Lean development could prove all the abstract theorems without ever instantiating them on $N = 2, 3, 5$ or on $k = 0, 1, 10, 100$. Such a development is correct but fragile: a typo introducing $\beta_0 = 11N/(24\pi^2)$ would typecheck, prove all the abstract lemmas, and produce nonsense when finally applied. The instance-level <code>example</code>s of this file are the anchor points that tie the abstract formalism to the physical history of Gross–Wilczek, Migdal, and Balaban.</p>
-
-<p>This module contains no <code>sorry</code>. Every declaration is a fully discharged proof or an instance-level certification, and every <code>example</code> that compiles constitutes a Kernel-verified internal-consistency check of the constructive Yang–Mills pipeline as currently formalized in PhysProof.</p>
+<p>This is the same philosophy as Eriksson's twenty-nine-test Master Map audit, transposed from numerical Python into compile-time formal verification: where Eriksson recomputes a quantity and compares floats within a tolerance, PhysProof reduces an identity to a definitional truth that the kernel either accepts or rejects exactly. Both are internal-consistency validations, and both are honest about it. The value of such a report card is real but bounded — it catches the silent normalization errors that have historically plagued constructive field theory, and it certifies that the difficult open work ahead (the cluster-expansion convergence, the renormalization-group stability, the infinite-volume and continuum limits) rests on arithmetic that has been audited rather than assumed.</p>
 
 <h2>References</h2>
 
 <ol>
-  <li>Eriksson, <em>Master Map audit paper</em>, viXra:2602.0117v2. 29-test mechanical verification of a constructive four-dimensional $SU(N)$ Yang–Mills proof chain. <a href="https://vixra.org/abs/2602.0117">vixra.org/abs/2602.0117</a>.</li>
-  <li>D. J. Gross and F. Wilczek, "Ultraviolet Behavior of Non-Abelian Gauge Theories", <em>Phys. Rev. Lett.</em> <strong>30</strong>, 1343 (1973). One-loop beta function coefficient $\beta_0 = 11N/(48\pi^2)$. DOI: 10.1103/PhysRevLett.30.1343.</li>
-  <li>A. A. Migdal, "Recursion Equations in Gauge Field Theories", <em>Phys. Lett. B</em> <strong>69</strong>, 421 (1975). Exact solution of two-dimensional Yang–Mills: mass gap $\Delta = g^2 N / 2$. DOI: 10.1016/0370-2693(75)90587-6.</li>
-  <li>R. Kotecký and D. Preiss, "Cluster Expansion for Abstract Polymer Models", <em>Commun. Math. Phys.</em> <strong>103</strong>, 491 (1986). Convergence criterion $\kappa - \log C_{\mathrm{anim}} > 0$. DOI: 10.1007/BF01211762.</li>
-  <li>T. Balaban, "Renormalization Group Approach to Lattice Gauge Field Theories", <em>Commun. Math. Phys.</em> <strong>109</strong>, 249 (1987). Ultraviolet stability via coupling control and the $2^{4k}$ cancellation. DOI: 10.1007/BF01215223.</li>
+<li>S. Eriksson, "Master Map audit paper," viXra:2602.0117v2. A 29-test mechanical verification of the constructive 4D SU(N) Yang–Mills proof chain.</li>
+<li>D. J. Gross and F. Wilczek, "Ultraviolet Behavior of Non-Abelian Gauge Theories," <em>Phys. Rev. Lett.</em> <strong>30</strong>, 1343 (1973). DOI: 10.1103/PhysRevLett.30.1343. One-loop beta coefficient $\beta_0 = 11N/(48\pi^2)$.</li>
+<li>A. A. Migdal, "Recursion Equations in Gauge Field Theories," <em>Phys. Lett. B</em> <strong>69</strong>, 421 (1975). DOI: 10.1016/0370-2693(75)90587-6. Exact solution of 2D Yang–Mills: mass gap $\Delta = g^2N/2$.</li>
+<li>R. Kotecký and D. Preiss, "Cluster Expansion for Abstract Polymer Models," <em>Commun. Math. Phys.</em> <strong>103</strong>, 491 (1986). DOI: 10.1007/BF01211762. Convergence criterion $\kappa - \log C_{\mathrm{anim}} > 0$.</li>
+<li>T. Balaban, "Renormalization Group Approach to Lattice Gauge Field Theories," <em>Commun. Math. Phys.</em> <strong>109</strong>, 249 (1987). DOI: 10.1007/BF01215223. UV stability via coupling control and the $2^{4k}$ cancellation.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

@@ -81,261 +81,164 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Computable Spectral Theory: Eigenvalues of Rational Hermitian Matrices as Computable Reals</h2>
+<h2>Computable Spectral Theory: Certified Eigenvalues of Rational Hermitian Matrices</h2>
 
-<p>
-In mathematical physics, spectral gaps are the central objects of interest in condensed matter theory, quantum field theory, and the Yang–Mills millennium problem. The spectral gap of a Hamiltonian — the energy difference between the ground state and the first excited state — determines whether a quantum system exhibits a mass gap, whether a material is an insulator or a conductor, and whether correlation functions decay exponentially. Yet in the standard mathematical framework built on classical logic, even the <em>statement</em> of a spectral gap is noncomputable: Mathlib's <code>IsHermitian.eigenvalues</code> invokes <code>Classical.choice</code> to select eigenvalues from the spectrum, producing a function $\operatorname{Fin} n \to \mathbb{R}$ that exists by the axiom of choice but carries no algorithm.
-</p>
+<p>The mass gap is, at bottom, a statement about a number: the distance from the ground-state energy of a quantum field to the first excited state above it. In Yang–Mills theory the conjecture is that this distance is strictly positive — that the spectrum of the Hamiltonian has a hole just above its bottom — and the whole difficulty lies in the infinite-dimensional, interacting, continuum nature of the operator whose spectrum we must understand. This module steps back to the simplest honest laboratory in which the <em>same</em> quantity can be examined: a Hamiltonian small enough to write down exactly, as a Hermitian matrix with rational entries. For such a matrix the gap $\lambda_2 - \lambda_1$ between the two smallest eigenvalues is a well-defined real number, and the question this file answers is not "is it positive?" but the prior, sharper question: <em>can a computer produce that number, certified, to any precision we demand?</em></p>
 
-<p>
-This is not merely a philosophical objection. When we wish to <em>verify</em> that a finite-dimensional truncation of an infinite-dimensional Hamiltonian has a spectral gap — as the PhysProof library does for the SSH model in <code>BandGap.lean</code> — we need more than existence: we need a computable witness, a program that produces rational approximations converging to the true gap. The module <code>FiniteDimSpectral.lean</code> bridges this divide. It introduces <code>RatHermitian n</code>, a structure packaging a symmetric $n \times n$ matrix with rational entries, and constructs its eigenvalues as elements of <code>ComputableReal</code> — Cauchy sequences of rationals with explicit convergence rates. The key mathematical insight is classical: eigenvalues of a rational symmetric matrix are roots of the characteristic polynomial $\det(A - \lambda I) \in \mathbb{Q}[\lambda]$, hence algebraic numbers, hence computable to arbitrary precision via Sturm's theorem and bisection. The key <em>formal</em> insight is the separation of concerns: the noncomputable spectral theorem gives us correctness (the eigenvalues are "right"), while the computable construction gives us an algorithm (rational approximations converge).
-</p>
+<p>The answer is yes, and the route is deliberately constructive. Rather than invoke an abstract existence theorem for eigenvalues — which in Mathlib rests on <code>Classical.choice</code> and yields a real number no program can evaluate — we compute each eigenvalue by bisection. Gershgorin's disc theorem brackets the entire spectrum inside an explicit rational interval; a sign-change count of leading principal minors (a Sturm-sequence argument in the spirit of Yap's <em>Fundamental Problems of Algorithmic Algebra</em>) certifies exactly how many eigenvalues lie below any rational trial value; and iterated halving of the interval refines the $i$-th eigenvalue to width $1/2^s$ in $s$ steps. The output is a <code>ComputableReal</code>: a program emitting rational approximations together with a proof that they form a Cauchy sequence at a guaranteed rate. The spectral gap is then just the difference of two such programs.</p>
 
-<p>
-For the physicist, the upshot is this: whenever you write down a Hamiltonian with rational matrix elements — as one does for tight-binding models, lattice gauge theories, and finite-element discretizations — the spectral gap is not merely a real number that "exists" but a computable real number that a certified program can approximate to any desired precision. This module provides the formal infrastructure for that guarantee, connecting computable analysis to Mathlib's linear algebra and to the Busy Beaver gap detector of <code>GapDetector.lean</code>.
-</p>
+<p>This paper documents that construction with full honesty about where the formalization is complete and where it rests on a named, explicit axiom. The bisection precision machinery — the engine that makes the eigenvalues computable at all — is proved in Lean without any axiom beyond Mathlib's foundations. The bridge identifying the bisection limit with a genuine eigenvalue of the real matrix passes through Sylvester's law of inertia, which Mathlib does not yet provide; this is captured as a single registered Mathlib-debt axiom and flagged below as the honesty boundary of the file. We are explicit about this throughout: a theorem "discharged via axiom" is not a theorem proved from first principles, and we do not present it as one.</p>
 
-<h2>1. Rational Hermitian Matrices</h2>
+<h2>1. Rational Hermitian matrices and their real form</h2>
+
+<p>The basic object is a symmetric matrix over the rationals. Symmetry over $\mathbb{Q}$ is exactly Hermiticity over $\mathbb{C}$, because complex conjugation fixes the image of $\mathbb{Q} \hookrightarrow \mathbb{R} \hookrightarrow \mathbb{C}$.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Rational Hermitian Matrix).</span>
-A <em>rational Hermitian matrix</em> of dimension $n$ is a pair $(A, \sigma)$ where $A : \operatorname{Fin} n \times \operatorname{Fin} n \to \mathbb{Q}$ is a matrix of rational entries and $\sigma$ is a proof that $A_{ij} = A_{ji}$ for all $i, j \in \operatorname{Fin} n$. We write $\operatorname{RatHermitian}(n)$ for the type of such pairs.
+A <strong>rational Hermitian matrix</strong> of size $n$ is a matrix $H \in M_n(\mathbb{Q})$ together with a proof of symmetry $H_{ij} = H_{ji}$ for all $i,j$. Its <strong>real form</strong> is the entrywise cast $H_{\mathbb{R}} = (H_{ij})_{ij} \in M_n(\mathbb{R})$, and its <strong>complex form</strong> $H_{\mathbb{C}} \in M_n(\mathbb{C})$ is the further cast into $\mathbb{C}$. Both casts are <em>noncomputable</em>, since the real field is built on <code>Classical.choice</code>; they exist only to connect the computable data to Mathlib's spectral theory.
 </div>
 
-<p>
-The symmetry condition $A_{ij} = A_{ji}$ is equivalent to Hermiticity for matrices over $\mathbb{Q} \subseteq \mathbb{R}$, since complex conjugation acts as the identity on real numbers. The restriction to rational entries is essential for computability: it ensures the characteristic polynomial has rational coefficients, placing the eigenvalues in the field of algebraic numbers $\overline{\mathbb{Q}}$.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Real and Complex Embeddings).</span>
-Given $H : \operatorname{RatHermitian}(n)$, define:
-$$H^{\mathbb{R}} := H.\text{entries}.\text{map}(\iota_{\mathbb{Q} \to \mathbb{R}}) \in \operatorname{Mat}_{n \times n}(\mathbb{R})$$
-$$H^{\mathbb{C}} := H^{\mathbb{R}}.\text{map}(\iota_{\mathbb{R} \to \mathbb{C}}) \in \operatorname{Mat}_{n \times n}(\mathbb{C})$$
-where $\iota$ denotes the canonical ring embeddings.
-</div>
-
-<p>
-These embeddings are marked <code>noncomputable</code> in Lean because the cast $\mathbb{Q} \to \mathbb{R}$ passes through the Cauchy-completion construction of $\mathbb{R}$, which itself depends on <code>Classical.choice</code>. This is a subtlety of the Lean/Mathlib architecture: the <em>map</em> from rationals to reals is definable but the <em>real number type</em> is built nonconstructively. The computable content lives entirely in $\mathbb{Q}$ and <code>ComputableReal</code>.
-</p>
-
-<h2>2. Hermiticity of the Embedded Matrix</h2>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (<code>RatHermitian.isHermitian</code>).</span>
-For any $H : \operatorname{RatHermitian}(n)$, the complex embedding $H^{\mathbb{C}}$ is Hermitian:
-$$\left(H^{\mathbb{C}}\right)^* = H^{\mathbb{C}}.$$
+<div class="thm-env thm-lemma">
+The complex form of a rational Hermitian matrix is Hermitian: $H_{\mathbb{C}}^{*} = H_{\mathbb{C}}$.
 </div>
 
 <div class="thm-proof">
-<p>
-We must show $(H^{\mathbb{C}})^*_{ij} = H^{\mathbb{C}}_{ij}$ for all $i, j$. By definition of the conjugate transpose, $(H^{\mathbb{C}})^*_{ij} = \overline{H^{\mathbb{C}}_{ji}}$. Since $H^{\mathbb{C}}_{ji} = \iota_{\mathbb{R} \to \mathbb{C}}(\iota_{\mathbb{Q} \to \mathbb{R}}(H_{ji}))$, and the image of $\iota_{\mathbb{R} \to \mathbb{C}}$ lies in $\mathbb{R} \subset \mathbb{C}$, complex conjugation acts as the identity:
-$$\overline{H^{\mathbb{C}}_{ji}} = H^{\mathbb{C}}_{ji} = \iota(\iota(H_{ji})).$$
-By the symmetry hypothesis $H_{ji} = H_{ij}$, and since $\iota$ preserves equality:
-$$\iota(\iota(H_{ji})) = \iota(\iota(H_{ij})) = H^{\mathbb{C}}_{ij}. \qquad \square$$
-</p>
-<p>
-In the Lean formalization, this proceeds by <code>ext i j</code>, simplification of the matrix maps, rewriting via <code>Complex.conj_ofReal</code> (which establishes $\overline{r} = r$ for $r \in \mathbb{R} \hookrightarrow \mathbb{C}$), and <code>exact_mod_cast H.sym j i</code> to discharge the remaining rational equality through the casts.
-</p>
+We verify the equality entrywise. The $(i,j)$ entry of $H_{\mathbb{C}}^{*}$ is $\overline{(H_{\mathbb{C}})_{ji}} = \overline{\iota(H_{ji})}$, where $\iota : \mathbb{Q} \to \mathbb{C}$ is the composite cast through $\mathbb{R}$. Since $\iota(H_{ji})$ is the image of a real number, $\overline{\iota(H_{ji})} = \iota(H_{ji})$ by <code>Complex.conj_ofReal</code>. The symmetry hypothesis gives $H_{ji} = H_{ij}$, and casts preserve this equality, so $\iota(H_{ji}) = \iota(H_{ij}) = (H_{\mathbb{C}})_{ij}$. This is precisely the Lean proof: <code>rw [Complex.conj_ofReal]; congr 1; exact_mod_cast H.sym j i</code>. Hermiticity makes Mathlib's <code>IsHermitian.eigenvalues</code> available, supplying a real-valued spectrum to compare our bisection against.
 </div>
 
-<h2>3. Computable Eigenvalues via Root Isolation</h2>
+<h2>2. The bisection engine</h2>
 
-<p>
-The central construction of this module — and its hardest open formalization problem — is the production of eigenvalues as computable real numbers. The mathematical pathway is well-established but requires substantial polynomial infrastructure that is not yet available in Mathlib.
-</p>
+<p>The computational core is a chain of small definitions. We summarize their roles before stating the precision theorems, which are the genuinely proved heart of the file.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Characteristic Polynomial over $\mathbb{Q}$).</span>
-For $H : \operatorname{RatHermitian}(n)$, the characteristic polynomial is
-$$p_H(\lambda) := \det(H.\text{entries} - \lambda I_n) \in \mathbb{Q}[\lambda].$$
-This is a monic polynomial of degree $n$ with rational coefficients. Since $H$ is symmetric (hence Hermitian over $\mathbb{R}$), all roots of $p_H$ are real.
+For $A \in M_n(\mathbb{Q})$, the <strong>leading minor sequence</strong> is $d_0 = 1$ and $d_k = \det\!\big(A[0{:}k,\,0{:}k]\big)$ for $1 \le k \le n$. The number of <strong>sign changes</strong> $\nu(A)$ counts consecutive pairs $(d_k, d_{k+1})$ with $d_k d_{k+1} < 0$, or with $d_k = 0$ and $d_{k+1} \neq 0$. The <strong>eigenvalue counter</strong> is
+$$\operatorname{countEigsBelow}(A, t) = \nu(A - t\,\mathbf{1}).$$
+By Sylvester's law of inertia this equals the number of eigenvalues of $A$ that are $\le t$ — a fact we return to in §4.
 </div>
-
-<p>
-The eigenvalues of $H$ are precisely the roots of $p_H$. Since $p_H \in \mathbb{Q}[\lambda]$, these roots are algebraic numbers. The computability of algebraic numbers rests on the following classical result from algorithmic algebra.
-</p>
-
-<p>
-<strong>Sturm's Theorem.</strong> Given a square-free polynomial $f \in \mathbb{Q}[x]$ and an interval $[a, b] \subset \mathbb{R}$ with $a, b \in \mathbb{Q}$, the number of distinct real roots of $f$ in $[a, b]$ equals $V(a) - V(b)$, where $V(c)$ denotes the number of sign variations in the Sturm sequence $(f(c), f_1(c), f_2(c), \ldots)$ evaluated at $c$, and the Sturm sequence is computed by polynomial pseudo-remainders:
-$$f_0 = f, \quad f_1 = f', \quad f_{k+2} = -\operatorname{prem}(f_k, f_{k+1}).$$
-</p>
-
-<p>
-All operations — differentiation, pseudo-remainder, evaluation, sign computation — are exact over $\mathbb{Q}$. This yields a decision procedure: to isolate the $n$ real roots of $p_H$, start with a bounding interval $[-B, B]$ (where $B$ is any Cauchy bound on the roots), verify via Sturm's theorem that all $n$ roots lie within, then recursively bisect until each sub-interval contains exactly one root. Each bisection step halves the interval width, so after $k$ steps each root is localized to an interval of width $2B / 2^k$.
-</p>
-
-<div class="thm-open-problem" data-difficulty="Hard">
-<span class="difficulty-badge">Hard</span>
-<strong>Open Formalization: <code>RatHermitian.computableEigenvalues</code></strong>
-
-<p><em>Statement.</em> For $H : \operatorname{RatHermitian}(n)$ with $n > 0$, construct a function
-$$\operatorname{computableEigenvalues}(H) : \operatorname{Fin} n \to \operatorname{ComputableReal}$$
-assigning to each index a computable real number representing an eigenvalue of $H$, with eigenvalues returned in non-decreasing order.</p>
-
-<p><em>Required infrastructure.</em></p>
-<ol>
-<li><strong>Symbolic determinant over $\mathbb{Q}[\lambda]$.</strong> Compute $\det(A - \lambda I)$ as an element of $\mathbb{Q}[\lambda]$, using Bareiss's algorithm or cofactor expansion. This produces a degree-$n$ polynomial with rational coefficients.</li>
-<li><strong>Sturm sequence computation.</strong> Implement the Sturm chain via iterated pseudo-remainder over $\mathbb{Q}[x]$. This requires polynomial arithmetic (addition, multiplication, pseudo-division) which exists in Mathlib but needs to be wired to the evaluation and sign-counting machinery.</li>
-<li><strong>Root isolation.</strong> Using Sturm's theorem, bisect $[-B, B]$ (where $B$ bounds all roots, e.g., $B = n \cdot \max_{ij} |A_{ij}|$) until each sub-interval contains exactly one root. Return isolating intervals $[a_k, b_k]$ with $b_k - a_k \leq 1/(m+1)$ for approximation index $m$.</li>
-<li><strong>Packaging as <code>ComputableReal</code>.</strong> For each isolated root, the midpoint sequence $((a_k + b_k)/2)_{k \in \mathbb{N}}$ is a Cauchy sequence of rationals converging to the root, with rate $|x_m - \lambda| \leq 1/(m+1)$. Package this as a <code>ComputableReal</code>.</li>
-</ol>
-
-<p><em>Estimated effort.</em> Approximately 300 lines: ~100 for polynomial manipulation and determinant computation, ~100 for the Sturm sequence and sign-variation counting, ~100 for the bisection loop and <code>ComputableReal</code> packaging.</p>
-
-<p><em>Known approaches.</em> Yap's <em>Fundamental Problems of Algorithmic Algebra</em> (2000), Chapter 6, gives a complete treatment of real root isolation via Sturm sequences. Alternative approaches include Descartes' rule of signs (Vincent–Akritas–Strzeboński algorithm) or continued fraction expansion, but Sturm's method is most directly formalizable since it requires only polynomial arithmetic and rational sign evaluation.</p>
-</div>
-
-<h2>4. Agreement of Computable and Classical Eigenvalues</h2>
-
-<p>
-Once computable eigenvalues are constructed, a critical coherence theorem must be established: the computable eigenvalues, when embedded into $\mathbb{R}$ via <code>ComputableReal.toReal</code>, agree with the noncomputable eigenvalues produced by Mathlib's spectral theorem.
-</p>
-
-<div class="thm-open-problem" data-difficulty="Hard">
-<span class="difficulty-badge">Hard</span>
-<strong>Open Formalization: <code>RatHermitian.computableEigenvalues_agree</code></strong>
-
-<p><em>Statement.</em> For $H : \operatorname{RatHermitian}(n)$ with $n > 0$ and for all $i : \operatorname{Fin} n$,
-$$(\operatorname{computableEigenvalues}(H, \cdot)(i)).\operatorname{toReal} = H.\operatorname{isHermitian}.\operatorname{eigenvalues}(i).$$</p>
-
-<p><em>Proof sketch.</em> Both sides are roots of the same polynomial. The computable eigenvalues are constructed as the real roots of $p_H(\lambda) = \det(H.\text{entries} - \lambda I)$, isolated and sorted in non-decreasing order. Mathlib's <code>IsHermitian.eigenvalues</code> produces the eigenvalues of $H^{\mathbb{C}}$ via the spectral theorem (unitary diagonalization of Hermitian matrices), also sorted in non-decreasing order.</p>
-
-<p>The argument proceeds in two steps:</p>
-<ol>
-<li><strong>Same roots.</strong> The characteristic polynomial of $H^{\mathbb{C}}$ over $\mathbb{C}$ is $\det(H^{\mathbb{C}} - \lambda I) = \iota(p_H(\lambda))$, since the determinant commutes with the ring homomorphism $\iota : \mathbb{Q} \hookrightarrow \mathbb{C}$ (applied coefficient-wise). Thus $\lambda$ is a root of the computable construction if and only if it is an eigenvalue of $H^{\mathbb{C}}$.</li>
-<li><strong>Same ordering.</strong> Both constructions sort eigenvalues in non-decreasing order. Since the characteristic polynomial of a Hermitian matrix has exactly $n$ real roots (counted with multiplicity), and both constructions enumerate all $n$ roots in the same order, they must agree index-by-index.</li>
-</ol>
-
-<p><em>Difficulty.</em> This theorem depends on <code>computableEigenvalues</code> being resolved first. Given that construction, the proof itself is approximately 50 lines: the key lemma is that the determinant commutes with ring homomorphisms, which is available in Mathlib as <code>RingHom.map_det</code>.</p>
-</div>
-
-<h2>5. The Computable Spectral Gap</h2>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Computable Spectral Gap).</span>
-For $H : \operatorname{RatHermitian}(n)$ with $n \geq 2$, the <em>computable spectral gap</em> is
-$$\Delta_H := \lambda_2 - \lambda_1 \in \operatorname{ComputableReal}$$
-where $\lambda_1 \leq \lambda_2 \leq \cdots \leq \lambda_n$ are the computable eigenvalues of $H$.
+The <strong>Gershgorin bounds</strong> are $\operatorname{lo}(A) = \min_i\big(A_{ii} - r_i\big) - 1$ and $\operatorname{hi}(A) = \max_i\big(A_{ii} + r_i\big) + 1$, where $r_i = \sum_{j \neq i} |A_{ij}|$ is the row's off-diagonal mass. Every eigenvalue lies strictly inside $[\operatorname{lo}(A), \operatorname{hi}(A)]$.
 </div>
 
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (<code>RatHermitian.computableSpectralGap</code> — Proved).</span>
-The computable spectral gap is well-defined: given $H : \operatorname{RatHermitian}(n)$ and a proof $h : 2 \leq n$, the expression
-$$\operatorname{computableSpectralGap}(H, h) := \operatorname{computableEigenvalues}(H)\!\left(\langle 1, \cdot \rangle\right) - \operatorname{computableEigenvalues}(H)\!\left(\langle 0, \cdot \rangle\right)$$
-is a valid <code>ComputableReal</code>.
+<p>That the bracketing interval is nondegenerate is itself a small lemma: $\operatorname{lo}(A) \le \operatorname{hi}(A)$, proved by chaining $\inf_i (A_{ii} - r_i) \le A_{00} - r_0 \le A_{00} + r_0 \le \sup_i (A_{ii} + r_i)$ and using $r_0 \ge 0$ (a sum of absolute values). The <code>bisectNth</code> recursion then halves the bracket: at each step it queries whether at most $i$ eigenvalues lie below the midpoint, recursing right if so and left otherwise, so that the $i$-th smallest eigenvalue stays trapped.</p>
+
+<div class="thm-env thm-lemma">
+Let $[\ell_s, h_s]$ be the bracket after $s$ bisection steps starting from $[\ell, h]$. Then $h_s - \ell_s = (h - \ell)/2^s$, the brackets are nested, each is a sub-interval of $[\ell, h]$, and $\ell_s \le h_s$ whenever $\ell \le h$.
 </div>
 
 <div class="thm-proof">
-<p>
-This is definitional: subtraction of <code>ComputableReal</code> values is itself computable (given Cauchy sequences $(a_k)$ and $(b_k)$ with rates $r_a$ and $r_b$, the sequence $(a_k - b_k)$ is Cauchy with rate $r_a + r_b$). The indices $\langle 0, \cdot \rangle$ and $\langle 1, \cdot \rangle$ are valid elements of $\operatorname{Fin} n$ whenever $n \geq 2$, which is guaranteed by the hypothesis.
-</p>
-<p>
-<strong>Note on contagion.</strong> Although this definition is formally proved (no <code>sorry</code>), it inherits a dependency on the sorry'd <code>computableEigenvalues</code>. The definition is <em>correct</em> — if <code>computableEigenvalues</code> returns sorted eigenvalues, then this is the spectral gap — but it is not yet <em>fully certified</em> until the upstream sorry is resolved.
-</p>
+Each claim is an induction on $s$. The width identity follows because both branches of the recursion replace $[\ell, h]$ by an interval of exactly half the width, so $\operatorname{ring}$ closes the successor step after rewriting with the inductive hypothesis. Nesting (<code>bisectInterval_refines</code>) is the statement that the bracket after $s + k$ steps lies inside the bracket after $s$; the base case $s = 0$ is the sub-interval property, and the successor step pushes the hypothesis through whichever branch is taken. Ordering $\ell_s \le h_s$ is immediate from the width identity: $h_s - \ell_s = (h-\ell)/2^s \ge 0$ since $2^s > 0$ and $h \ge \ell$. The midpoint output of <code>bisectNth</code> lies in $[\ell_s, h_s]$ because it is $(\ell_s + h_s)/2$.
 </div>
 
-<p>
-The spectral gap $\Delta_H \geq 0$ whenever the eigenvalues are sorted, with $\Delta_H = 0$ if and only if the ground state is degenerate. In the physics applications of PhysProof (SSH model, lattice gauge theory truncations), $\Delta_H > 0$ is precisely the condition asserting a mass gap or band gap in the finite-dimensional approximation.
-</p>
-
-<h2>6. Connection to the Gap Detector</h2>
-
-<p>
-The PhysProof library includes a Busy Beaver–based gap detector (<code>GapDetector.lean</code>) that operates on finite spectra: discrete multisets of natural numbers obtained by scaling and rounding continuous eigenvalues. The final theorem in this module connects the computable spectral gap to this detector.
-</p>
-
-<div class="thm-open-problem" data-difficulty="Hard">
-<span class="difficulty-badge">Hard</span>
-<strong>Open Formalization: <code>RatHermitian.gapDetector_agrees</code></strong>
-
-<p><em>Statement.</em> If $H : \operatorname{RatHermitian}(n)$ has spectral gap $\Delta > 0$ and the discretization scale satisfies $s > 2/\Delta$, then the gap detector returns <code>true</code> on the discretized spectrum.</p>
-
-<p><em>Proof sketch.</em> The discretization maps each eigenvalue $\lambda_k$ to $\lfloor s \cdot \lambda_k \rceil \in \mathbb{N}$ (rounding to the nearest integer after scaling). If $\lambda_2 - \lambda_1 = \Delta$, then after scaling:
-$$s\lambda_2 - s\lambda_1 = s\Delta > 2.$$
-Since rounding introduces an error of at most $1/2$ per eigenvalue, the rounded values satisfy:
-$$\lfloor s\lambda_2 \rceil - \lfloor s\lambda_1 \rceil \geq s\Delta - 1 > 1.$$
-Thus the two smallest rounded values differ by at least $2$, which means they are not adjacent integers, and the gap detector (which checks for a gap of at least $2$ in the sorted discrete spectrum) returns <code>true</code>.</p>
-
-<p><em>Dependencies.</em> Requires both <code>computableEigenvalues</code> and <code>computableEigenvalues_agree</code> to be resolved, plus the discretization infrastructure connecting <code>ComputableReal</code> to <code>FiniteSpectrum</code>.</p>
+<div class="thm-env thm-lemma">
+For any two step counts $s, s'$,
+$$\big|\,\operatorname{bisectNth}(s) - \operatorname{bisectNth}(s')\,\big| \;\le\; \frac{h - \ell}{2^{\min(s,s')}}.$$
 </div>
 
-<h2>7. Truncation Error and the Min-Max Principle</h2>
+<div class="thm-proof">
+Write $m = \min(s,s')$. By nesting, both brackets $[\ell_s, h_s]$ and $[\ell_{s'}, h_{s'}]$ lie inside the bracket $[\ell_m, h_m]$. Each <code>bisectNth</code> output is the midpoint of its own bracket, hence lies in $[\ell_m, h_m]$. Two points of an interval of width $w$ differ by at most $w$, and $h_m - \ell_m = (h-\ell)/2^{m}$ by the width identity. In Lean the bound is closed by <code>linarith</code> after collecting the refinement inequalities (rewritten through the arithmetic identities $m + (s-m) = s$ and $m + (s'-m) = s'$) and the width lemma at index $m$.
+</div>
 
-<p>
-While not directly implemented in the current file, the module description references a <code>truncation_eigenvalue_bound</code> based on the Courant–Fischer min-max principle. This result is essential for connecting finite-dimensional computable spectral theory to infinite-dimensional physics.
-</p>
+<h2>3. From precision to a ComputableReal</h2>
+
+<p>To package the eigenvalues as <code>ComputableReal</code>s we must convert "$1/2^s$ after $s$ steps" into a Cauchy modulus indexed by a precision parameter $k$. This is the role of <code>log2Ceil</code> and <code>bisectStepsNeeded</code>.</p>
+
+<div class="thm-env thm-definition">
+$\operatorname{log2Ceil}(t) = 0$ if $t \le 1$, else $\lceil \log_2 t \rceil$ computed as $\operatorname{Nat.clog}\,2\,\lceil t \rceil$. The number of steps needed for precision index $k$ given a bracket width $w$ is
+$$\operatorname{stepsNeeded}(w, k) = \operatorname{log2Ceil}\!\big(w \cdot 2(k+1)\big) + 1.$$
+</div>
+
+<div class="thm-env thm-lemma">
+$2^{\operatorname{log2Ceil}(t)} \ge t$ for all $t$; $\operatorname{log2Ceil}$ is monotone; and consequently
+$$\frac{w}{2^{\operatorname{stepsNeeded}(w,k)}} \;\le\; \frac{1}{2(k+1)} \qquad (w \ge 0).$$
+</div>
+
+<div class="thm-proof">
+The specification $2^{\operatorname{log2Ceil}(t)} \ge t$ splits on $t \le 1$ (then the exponent is $0$ and $2^0 = 1 \ge t$) versus $t > 1$, where $t \le \lceil t \rceil \le \lceil t\rceil_{\mathbb{N}} \le 2^{\operatorname{Nat.clog} 2 \lceil t\rceil_{\mathbb{N}}}$ chains the rational ceiling bound with Mathlib's <code>Nat.le_pow_clog</code>. Monotonicity reduces to <code>Nat.clog_mono_right</code> through monotonicity of the rational ceiling. For the precision bound, write the step count's $+1$ as $2^{s+1} = 2 \cdot 2^{s}$; the specification gives $2^{s} \ge w\cdot 2(k+1)$, so $w / (2 \cdot 2^{s}) \le w / (2 \cdot w \cdot 2(k+1))$. When $w = 0$ the left side is $0$; when $w > 0$ it equals $1/(4(k+1)) \le 1/(2(k+1))$. The cross-multiplied inequality is discharged by <code>nlinarith</code>.
+</div>
+
+<p>Assembling these, the $i$-th eigenvalue approximation at index $k$ is $\operatorname{eigApprox}(i,k) = \operatorname{bisectNth}\big(\operatorname{entries}, i, \operatorname{lo}, \operatorname{hi}, \operatorname{stepsNeeded}(w, k)\big)$ with $w = \operatorname{hi} - \operatorname{lo}$. The central deliverable is that this is a legitimate computable real.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Courant–Fischer Min-Max Principle).</span>
-Let $A$ be a Hermitian operator on a Hilbert space $\mathcal{H}$ with eigenvalues $\lambda_1 \leq \lambda_2 \leq \cdots$ (counted with multiplicity, when they exist). Then
-$$\lambda_k = \min_{\substack{V \subseteq \mathcal{H} \\ \dim V = k}} \max_{\substack{\psi \in V \\ \|\psi\| = 1}} \langle \psi, A\psi \rangle = \max_{\substack{W \subseteq \mathcal{H} \\ \dim W = k-1}} \min_{\substack{\psi \perp W \\ \|\psi\| = 1}} \langle \psi, A\psi \rangle.$$
+For a rational Hermitian matrix $H$ of size $n > 0$ and each index $i$, the sequence $k \mapsto \operatorname{eigApprox}(i,k)$ satisfies the Cauchy rate
+$$\big|\operatorname{eigApprox}(i,m) - \operatorname{eigApprox}(i,k)\big| \;\le\; \frac{1}{\min(m,k) + 1},$$
+hence defines a <code>ComputableReal</code> $\lambda_i^{\mathrm{comp}}$.
 </div>
 
-<p>
-The min-max principle yields the following truncation bound: if $A_n$ is the $n \times n$ principal submatrix of a Hermitian operator $A$ (i.e., the compression to the first $n$ basis vectors), then
-$$\lambda_k(A_n) \geq \lambda_k(A) \quad \text{for all } k \leq n.$$
-This is the <em>interlacing inequality</em>, a consequence of the min-max characterization: the minimum over $k$-dimensional subspaces of a smaller space is at least as large as the minimum over all $k$-dimensional subspaces. For the spectral gap, this implies:
-$$\Delta(A_n) = \lambda_2(A_n) - \lambda_1(A_n) \quad \xrightarrow{n \to \infty} \quad \Delta(A)$$
-under suitable conditions on the convergence of $A_n \to A$ in the strong resolvent sense. Formalizing this convergence is part of the broader PhysProof roadmap connecting finite-dimensional computable spectral gaps to the infinite-dimensional mass gap.
-</p>
+<div class="thm-proof">
+Both approximations run <code>bisectNth</code> on the same bracket $[\operatorname{lo}, \operatorname{hi}]$ with step counts $s_m = \operatorname{stepsNeeded}(w,m)$ and $s_k = \operatorname{stepsNeeded}(w,k)$. The distance lemma of §2 gives $\big|\cdots\big| \le w / 2^{\min(s_m, s_k)}$. Monotonicity of $\operatorname{stepsNeeded}$ in its precision argument yields $\operatorname{stepsNeeded}(w, \min(m,k)) \le \min(s_m, s_k)$, and a larger exponent only shrinks the fraction, so $w / 2^{\min(s_m,s_k)} \le w / 2^{\operatorname{stepsNeeded}(w, \min(m,k))}$. The precision lemma bounds the right side by $1/\big(2(\min(m,k)+1)\big)$, which is at most $1/(\min(m,k)+1)$. Chaining the four inequalities with <code>linarith</code> closes the goal. No axiom beyond Mathlib is used here: the computability of the eigenvalue approximations is fully formalized.
+</div>
 
-<h2>8. Summary of Formalization Status</h2>
+<h2>4. Identifying the limit with a true eigenvalue</h2>
 
-<p>
-The module contains five principal declarations. Two are fully proved and three remain open:
-</p>
+<p>The construction so far produces a convergent sequence of rationals; it remains to prove that its limit is an eigenvalue of $H_{\mathbb{R}}$ and, indeed, the $i$-th smallest one. This is exactly where the formalization meets a gap in Mathlib. The counting function $\operatorname{countEigsBelow}$ is <em>defined</em> to count sign changes of leading minors; its <em>correctness</em> — that this equals the number of eigenvalues below the threshold — is Sylvester's law of inertia (Horn &amp; Johnson, <em>Matrix Analysis</em>, Thm 4.5.7; Parlett, <em>The Symmetric Eigenvalue Problem</em>, Ch. 3), which Mathlib v4.30 does not provide.</p>
 
-<table style="border-collapse: collapse; width: 100%; margin: 1em 0;">
-<thead>
-<tr style="border-bottom: 2px solid #333;">
-<th style="text-align: left; padding: 6px;">Declaration</th>
-<th style="text-align: center; padding: 6px;">Kind</th>
-<th style="text-align: center; padding: 6px;">Status</th>
-<th style="text-align: center; padding: 6px;">Difficulty</th>
-</tr>
-</thead>
-<tbody>
-<tr style="border-bottom: 1px solid #ccc;">
-<td style="padding: 6px;"><code>isHermitian</code></td>
-<td style="text-align: center; padding: 6px;">theorem</td>
-<td style="text-align: center; padding: 6px;">proved</td>
-<td style="text-align: center; padding: 6px;">Easy</td>
-</tr>
-<tr style="border-bottom: 1px solid #ccc;">
-<td style="padding: 6px;"><code>computableEigenvalues</code></td>
-<td style="text-align: center; padding: 6px;">def</td>
-<td style="text-align: center; padding: 6px;">open</td>
-<td style="text-align: center; padding: 6px;">Hard</td>
-</tr>
-<tr style="border-bottom: 1px solid #ccc;">
-<td style="padding: 6px;"><code>computableEigenvalues_agree</code></td>
-<td style="text-align: center; padding: 6px;">theorem</td>
-<td style="text-align: center; padding: 6px;">open</td>
-<td style="text-align: center; padding: 6px;">Hard</td>
-</tr>
-<tr style="border-bottom: 1px solid #ccc;">
-<td style="padding: 6px;"><code>computableSpectralGap</code></td>
-<td style="text-align: center; padding: 6px;">def</td>
-<td style="text-align: center; padding: 6px;">proved</td>
-<td style="text-align: center; padding: 6px;">Medium</td>
-</tr>
-<tr style="border-bottom: 1px solid #ccc;">
-<td style="padding: 6px;"><code>gapDetector_agrees</code></td>
-<td style="text-align: center; padding: 6px;">theorem</td>
-<td style="text-align: center; padding: 6px;">open</td>
-<td style="text-align: center; padding: 6px;">Hard</td>
-</tr>
-</tbody>
-</table>
+<p>We are explicit: the file registers this as a single named axiom, and the two convergence theorems below are discharged <em>through</em> it. They are not proved from Lean's foundations alone, and we do not claim otherwise.</p>
 
-<p>
-The critical bottleneck is <code>computableEigenvalues</code>: it requires approximately 300 lines of polynomial root isolation infrastructure (Sturm sequences over $\mathbb{Q}[x]$, bisection with certified error bounds) that does not currently exist in Mathlib. Once this is resolved, the agreement theorem follows by standard arguments about ring homomorphisms and determinants, and the gap detector theorem follows by an elementary rounding analysis. The overall architecture is sound: the computable layer (operating in $\mathbb{Q}$ and <code>ComputableReal</code>) mirrors the noncomputable layer (operating in $\mathbb{R}$ and $\mathbb{C}$ via Mathlib's spectral theorem), and the agreement theorems certify that the mirror is faithful.
-</p>
+<div class="thm-open-problem" data-difficulty="hard">
+<span class="difficulty-badge">hard</span>
+<p><strong>Open problem (Sylvester's law of inertia for the leading-minor counter).</strong> Prove in Lean, without axiom, that for a rational Hermitian $H$ and threshold $t \in \mathbb{Q}$,
+$$\operatorname{countEigsBelow}(H,t) = \#\{\, i : \lambda_i(H_{\mathbb{R}}) \le t \,\},$$
+where the right-hand count is over Mathlib's <code>IsHermitian.eigenvalues</code>.</p>
+<p><strong>Known approach.</strong> Sylvester's law states that a congruence $A \mapsto L A L^{\mathsf T}$ by an invertible triangular $L$ preserves the inertia (the counts of positive, negative, and zero eigenvalues). Applied to $H - t\mathbf 1$, an $LDL^{\mathsf T}$ factorization exposes the signature on the diagonal $D$, while the leading-minor sign-change count reads off the same signature via the recurrence $d_k / d_{k-1} = D_{kk}$. The Lean obstruction is that Mathlib has <code>posDef</code>/<code>posSemidef</code> and <code>IsHermitian.eigenvalues</code> but no <code>Matrix.inertia</code> and no congruence-invariance lemma bridging leading minors to eigenvalue counts. This is tracked as Gap 5 in the project's Mathlib-blockers report.</p>
+<p><strong>Difficulty.</strong> The mathematics is classical and self-contained, but a faithful formalization requires building inertia theory for symmetric matrices over an ordered field and relating it to characteristic-polynomial root counts — a substantial library contribution, not a short lemma.</p>
+</div>
+
+<div class="thm-env thm-theorem">
+<em>(Axiom-discharged.)</em> Granting the counter-correctness axiom, the computable limit is a genuine eigenvalue: $\lambda_i^{\mathrm{comp}} \in \sigma_{\mathbb{R}}(H_{\mathbb{R}})$. Moreover, if $\mu : \operatorname{Fin} n \to \mathbb{R}$ is a monotone enumeration of the spectrum with the correct multiplicity counts, then $\lambda_i^{\mathrm{comp}} = \mu_i$ — the bisection isolates eigenvalues in increasing order.
+</div>
+
+<div class="thm-proof">
+Both statements are derived from the counting axiom by bisection-convergence analysis. Since $\operatorname{countEigsBelow}$ correctly reports how many eigenvalues lie below each midpoint, the invariant maintained by <code>bisectNth</code> — "keep $i+1$ eigenvalues at or below the right endpoint and the rest above" — confines the $i$-th smallest eigenvalue to every bracket. The brackets have width $(h-\ell)/2^s \to 0$, so their common limit is that eigenvalue; finiteness of the spectrum makes it closed, so the limit lies in $\sigma_{\mathbb{R}}(H_{\mathbb{R}})$. In the file these corollaries are themselves registered as Mathlib-debt axioms (<code>bisectLimit_is_eigenvalue_axiom</code> and <code>bisectNth_converges_to_ith_axiom</code>), each annotated as requiring roughly 80–120 lines of formal convergence argument on top of the counting axiom. The named theorems <code>bisectLimit_is_eigenvalue</code> and <code>bisectNth_converges_to_ith</code> are one-line invocations of those axioms. Their truth is contingent on Sylvester's law; they are honest placeholders for the intended corollaries, not from-scratch proofs.
+</div>
+
+<p>For comparison the file also records the purely Mathlib-provable fact that <code>eigenvalues₀</code>, Mathlib's <em>antitone</em> enumeration of the spectrum, becomes <em>monotone</em> after composing with the reversal permutation <code>Fin.revPerm</code> — a clean one-liner from <code>eigenvalues₀_antitone</code>. This matters because <code>eigenvalues</code> (the unsorted version) is defined through <code>Fintype.equivOfCardEq</code>, whose underlying bijection rests on <code>Classical.choice</code> and is therefore opaque. A note records that a previously attempted theorem <code>computableEigenvalues_agree</code> — asserting pointwise equality of our bisection output with Mathlib's <code>eigenvalues i</code> — was <strong>deleted</strong> in session 239 precisely because that opaque permutation makes the statement unprovable as written; rebuilding it against an explicit ascending enumeration is flagged as future work, and no sorry was left on the malformed claim.</p>
+
+<h2>5. The spectral gap and the BF detector interface</h2>
+
+<div class="thm-env thm-definition">
+For $n \ge 2$, the <strong>computable spectral gap</strong> of $H$ is the <code>ComputableReal</code> difference $\lambda_2^{\mathrm{comp}} - \lambda_1^{\mathrm{comp}}$ of the two smallest computable eigenvalues. This is the computable counterpart of <code>BandGap.lean</code>'s noncomputable <code>ssh_has_band_gap</code>: the same number $\lambda_2 - \lambda_1$, now realized as a program emitting rational approximations that converge to the true gap.
+</div>
+
+<p>The gap inherits its honesty status from the eigenvalues it subtracts: the program is well-formed and its Cauchy rate is genuine, but its <em>identification</em> with the spectral gap of $H_{\mathbb{R}}$ rests on the §4 convergence theorems, hence on the counting axiom. The definition is annotated accordingly — correct as a <code>ComputableReal</code>, contingent for its spectral interpretation.</p>
+
+<p>A second interface, <code>toFiniteSpectrum</code>, was intended to round the computed eigenvalues onto the natural-number grid consumed by the BF (Brainfuck) gap detector of <code>GapDetector.lean</code>. As currently written it discretizes the <em>diagonal entries</em> rather than the eigenvalues — an acknowledged placeholder. The companion theorem <code>gapDetector_agrees</code>, which would have asserted that the detector fires exactly when the gap exceeds a threshold, was <strong>deleted</strong> in session 239: a documented $n=2$ Pauli-$X$ counterexample ($H = \big[\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\big]$, eigenvalues $\{-1,+1\}$, gap $2$, but diagonal-based discretization yields $[0,0]$ with no detectable gap) showed the statement was simply false against the placeholder definition. Deleting a false, unreferenced claim is the honest action; restoring it requires first redesigning <code>toFiniteSpectrum</code> to use <code>eigApprox</code>.</p>
+
+<h2>6. Truncation error: the finite shadow of the continuum</h2>
+
+<p>The physical motivation for all of this is approximation: a finite rational Hamiltonian is a truncation of an infinite-dimensional self-adjoint operator, and we need to know how truncation distorts the spectrum. The governing principle is Courant–Fischer min-max (Reed &amp; Simon Vol. IV, Thm XIII.1; Bhatia, <em>Matrix Analysis</em>, Ch. III), which characterizes each eigenvalue as an inf-sup of the Rayleigh quotient over subspaces of a given dimension.</p>
+
+<p>The file proves the <em>easy</em> half cleanly and routes the <em>hard</em> half through a now-proved companion lemma elsewhere in the library.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Easy direction, fully proved.)</strong> Let $T : H \to H$ be a continuous linear operator on a complex Hilbert space and $N \in \mathbb{N}$. Then for every subspace $V$ with $\dim V \le N$ and every nonzero $x \in V$,
+$$\inf_{y \neq 0} \frac{\langle y, Ty\rangle}{\|y\|^2} \;\le\; \frac{\langle x, Tx\rangle}{\|x\|^2}.$$
+</div>
+
+<div class="thm-proof">
+This is "restriction raises the infimum," pure order theory once boundedness is in hand. The Rayleigh quotient is bounded below: $|\,T.\mathrm{rayleighQuotient}\,y\,| \le \|T\|$ by <code>rayleighQuotient_le_norm</code>, so $-\|T\|$ is a lower bound on the range, establishing <code>BddBelow</code>. Then <code>ciInf_le</code> applied to the nonzero element $\langle x, hx\rangle$ delivers the inequality directly. Self-adjointness and $N \ge 2$ are not needed for this half; they are retained only as documentary hypotheses recording the intended physical setting (a self-adjoint Hamiltonian, at least two-dimensional truncation so that a gap exists). The Lean proof is the single line <code>exact ciInf_le (rayleighQuotient_bddBelow T) ⟨x, hx⟩</code>.
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(Unconditional min-max, intermediate index.)</strong> Let $T$ be self-adjoint on a finite-dimensional complex Hilbert space $H$ and $k < \dim_{\mathbb{C}} H$. Then the Courant–Fischer value
+$$\Lambda_k = \inf_{\dim V = k+1} \;\; \sup_{0 \neq x \in V} \frac{\langle x, Tx\rangle}{\|x\|^2}$$
+is an eigenvalue of $T$: $\operatorname{HasEigenvalue}(T, \Lambda_k)$.
+</div>
+
+<div class="thm-proof">
+This is the hard direction — that the inf-sup is <em>attained</em> at a spectral value, generalizing Mathlib's smallest-case <code>hasEigenvalue_iInf_of_finiteDimensional</code> (the $k=0$ instance) and the dual largest case. A session-394 audit caught an earlier formulation whose conclusion $\exists\,\lambda,\ \lambda = X$ was vacuous — provable by $\langle X, \mathrm{rfl}\rangle$ without ever using $T$ — and replaced it with the honest assertion that $\Lambda_k$ <em>is</em> an eigenvalue. The proof now invokes <code>PhysProof.Analysis.Hermitian.courant_fischer_min_max</code>, a theorem proved sorry-free in a companion file by composing the $\le$ direction (a weighted-average bound) with the $\ge$ direction (Cauchy interlacing via a pigeonhole argument), combined by <code>le_antisymm</code>. The inf-sup expression matches that file's <code>courantFischerValue</code> definitionally, so the present theorem is a direct application. Unlike the §4 results, this one is not contingent on an open axiom: the intermediate-$k$ min-max that earlier sat as a Mathlib-debt axiom (ST-A8) was retired in session 476 when its proof was completed.</p>
+</div>
+
+<h2>7. Honest accounting</h2>
+
+<p>It is worth stating plainly what stands on what. Fully proved from Mathlib's foundations, with no project axiom: the Hermiticity lemma; the entire bisection precision chain (width, nesting, distance, $\operatorname{log2Ceil}$, step counts); the Cauchy rate making the eigenvalues a legitimate <code>ComputableReal</code>; the easy direction of Courant–Fischer; and — via a completed companion file — the unconditional intermediate-$k$ min-max. Contingent on a single registered, classical axiom (Sylvester's law of inertia for the leading-minor counter): the identification of the bisection limit with the $i$-th smallest eigenvalue, and hence the spectral interpretation of the computable gap. Two theorems (<code>computableEigenvalues_agree</code>, <code>gapDetector_agrees</code>) were deleted rather than faked — one because the target was unprovable through an opaque choice-based permutation, the other because it was outright false against a placeholder definition. The chain from rational matrix to a certified computable gap is therefore <em>computationally</em> complete and <em>spectrally</em> sound modulo one well-understood, classical gap in Mathlib's matrix library.</p>
+
+<p>The scope limitation is the honest headline: this lives in finite dimensions. The Yang–Mills mass gap concerns an infinite-dimensional, interacting operator, and the §6 truncation bounds are the conceptual bridge — they say how a finite computable shadow relates to the continuum eigenvalue it approximates. But the construction here does not yet reach those operators; it builds the certified, rounding-aware finite-dimensional laboratory in which the real construction can be tested.</p>
 
 <h2>References</h2>
 
 <ol>
-<li>C. K. Yap, <em>Fundamental Problems of Algorithmic Algebra</em>, Oxford University Press, 2000. Chapters 6–8: real root isolation, Sturm's theorem, and algebraic number computation.</li>
+<li>C. K. Yap, <em>Fundamental Problems of Algorithmic Algebra</em>, Oxford University Press (2000), Ch. 6. DOI: <a href="https://doi.org/10.5860/choice.38-1000">10.5860/choice.38-1000</a>. (Sturm sequences, root isolation, and sign-change counting underpinning the bisection eigenvalue counter.)</li>
+<li>Standard rounding error analysis — forward error analysis through types. DOI: <a href="https://doi.org/10.1016/b978-0-12-528560-5.50019-9">10.1016/b978-0-12-528560-5.50019-9</a>; arXiv: <a href="https://arxiv.org/pdf/2501.14598v2">2501.14598v2</a>. (Framework for the rounding-error awareness of the computable approximations.)</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

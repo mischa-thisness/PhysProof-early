@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node .claude/hooks/gsd-check-update.js"
+            "command": "\"/usr/bin/node\" .claude/hooks/gsd-check-update.js"
           },
           {
             "type": "command",
@@ -18,6 +18,14 @@
             "command": "node .claude/hooks/enforce-briefing-ingestion.js",
             "timeout": 5,
             "statusMessage": "Checking briefing status..."
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/gsd-session-state.sh"
           }
         ]
       }
@@ -56,8 +64,28 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node .claude/hooks/gsd-context-monitor.js",
+            "command": "\"/usr/bin/node\" .claude/hooks/gsd-context-monitor.js",
             "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"/usr/bin/node\" \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/gsd-read-injection-scanner.js",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/gsd-phase-boundary.sh",
+            "timeout": 5
           }
         ]
       }
@@ -79,7 +107,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node .claude/hooks/gsd-prompt-guard.js",
+            "command": "\"/usr/bin/node\" .claude/hooks/gsd-prompt-guard.js",
             "timeout": 5
           }
         ]
@@ -89,7 +117,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node .claude/hooks/gsd-read-guard.js",
+            "command": "\"/usr/bin/node\" .claude/hooks/gsd-read-guard.js",
             "timeout": 5
           }
         ]
@@ -100,6 +128,26 @@
           {
             "type": "command",
             "command": "node /home/mischa/projects/PhysProof/.hyperresearch/hook.js"
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"/usr/bin/node\" \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/gsd-workflow-guard.js",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/gsd-validate-commit.sh",
+            "timeout": 5
           }
         ]
       }

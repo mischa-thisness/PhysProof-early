@@ -81,153 +81,130 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>The CPT Theorem: Jost's Analytic Continuation and the Mass Equality of Particles and Antiparticles</h2>
+<h2>The CPT Theorem: Antiunitary Symmetry from the Wightman Axioms</h2>
 
-<p>Among the theorems of axiomatic quantum field theory, none has a grander empirical footprint than CPT. From nothing more than the Wightman axioms — a separable Hilbert space, a unitary representation of the Poincaré group with spectrum in the forward light cone, a unique Poincaré-invariant vacuum, operator-valued distributions as fields, and local (anti)commutativity at spacelike separation — one derives that every relativistic quantum field theory admits an antiunitary involution $\Theta$ that implements the combined operation of charge conjugation $C$, spatial reflection $P$, and time reversal $T$. The empirical consequences of this algebraic fact are sharp and testable: the masses of a particle and its antiparticle must agree exactly, their lifetimes must agree exactly, and violations of $CP$ must be compensated by violations of $T$. The CPLEAR experiment on the neutral kaon system bounds $|m(K^0) - m(\bar K^0)|/m(K^0) < 6 \times 10^{-19}$, making CPT the most stringently tested symmetry in all of physics.</p>
+<p>Among the structural theorems of relativistic quantum field theory, none is more consequential — or more deeply rooted in the analytic fabric of the theory — than the CPT theorem. It asserts that the combined operation of <strong>charge conjugation</strong> (C), <strong>parity</strong> (P), and <strong>time reversal</strong> (T) is an exact symmetry of <em>any</em> theory satisfying the Wightman axioms. This is a remarkable statement: while each of C, P, and T is individually violated in nature — most spectacularly by the weak interaction, where parity violation is maximal and CP violation appears in the neutral kaon and B-meson systems — their product cannot be broken without destroying the very framework of local, relativistic, positive-energy quantum field theory. CPT is therefore not an empirical input but a <em>derived theorem</em>, and an observed violation would not be a new piece of physics so much as a refutation of the axiomatic scaffolding itself.</p>
 
-<p>The present module formalizes the CPT theorem in Lean&nbsp;4 inside PhysProof, following the Jost–Streater–Wightman strategy. The central object is the antiunitary operator $\Theta$ on the common dense domain $\mathcal{D}$ of the Wightman fields, whose defining property $\langle \Theta x, \Theta y \rangle = \langle y, x \rangle$ encodes both antilinearity and norm preservation; the core analytic result is that $\Theta$ intertwines the translation representation, from which the spectral equality $\sigma(P^\mu) = \sigma(-P^\mu)$ — and hence the equality of particle and antiparticle masses — follows directly from the spectral theorem rather than as an additional postulate. All six declarations in the present file type-check with genuine proofs and zero open <code>sorry</code>s; the theorem that from a bare Wightman QFT one can construct such a $\Theta$ unconditionally remains as a companion target elsewhere in the library, reflecting the genuine analytic depth of Jost's argument through the Bargmann–Hall–Wightman theorem.</p>
+<p>This module, <code>PhysProof/Physics/QFT/Axioms/CPTTheorem.lean</code>, formalizes the theorem in the Wightman framework following the analytic-continuation strategy introduced by Jost in 1957 and presented canonically as Theorems 4-3 and 4-4 of Streater and Wightman's <em>PCT, Spin and Statistics, and All That</em>. The historical root lies in Lüders' 1954 treatment of spin-0 and spin-1/2 fields and Pauli's 1955 extension to arbitrary spin via the spin–statistics connection; Jost's contribution was to recognize that the result requires <em>no</em> assumption about spin and statistics — it follows from the analyticity of the Wightman functions alone.</p>
 
-<h2>1. Physical Context and Historical Backbone</h2>
+<p>The physical reach of the theorem is enormous. Its most direct corollary is that a particle and its antiparticle must have exactly equal masses. This prediction is the subject of the single most precise null test in all of physics: the CPLEAR collaboration's measurement of the neutral kaon mass difference,
+$$\frac{\lvert m(K^0) - m(\bar K^0)\rvert}{m(K^0)} < 6 \times 10^{-19},$$
+a bound so tight that it constrains Planck-scale physics. CPT further forces equal lifetimes for particle and antiparticle, and ties together the observed pattern of discrete-symmetry violation: because CP is violated, T must be violated in compensation, a prediction confirmed directly by CPLEAR and BaBar. For the Yang–Mills mass gap programme, CPT guarantees that the glueball spectrum is symmetric and that there is a single, sector-independent mass gap $\Delta$.</p>
 
-<p>Lüders (1954) established PCT invariance for spin-$0$ and spin-$\tfrac{1}{2}$ fields through a direct computation with the $S$-matrix; Pauli (1955) extended this to arbitrary spin, but only by invoking the spin–statistics connection. Jost's 1957 <em>Helvetica Physica Acta</em> note removed the detour through spin–statistics entirely. His insight was geometric: the Wightman functions $\mathcal{W}_n(x_1,\dots,x_n)$ are boundary values of holomorphic functions $\mathcal{W}_n(z_1,\dots,z_n)$ on a tube domain, and the real environmental points in this tube — the <em>Jost points</em>, characterized by the condition that every convex combination $\sum \lambda_k(x_k - x_{k+1})$ with $\lambda_k > 0$ is spacelike — form a real-analytic neighborhood on which the proper complex Lorentz group $L_+(\mathbb{C})$ acts. Total spacetime reflection $x \mapsto -x$, which in the real world lies in the disconnected component $L_-^\uparrow$, is homotopic to the identity through $L_+(\mathbb{C})$. Analytic continuation of the transformed Wightman functions back to Minkowski signature then produces, via the Wightman reconstruction theorem, an antiunitary involution on $\mathcal{H}$.</p>
+<h2>The CPT Operator</h2>
 
-<p>The PhysProof formalization factors this physics into a single structure capturing the abstract properties of $\Theta$, together with theorems asserting (i) antiunitarity, (ii) translation intertwining, and (iii) the mass equality consequence. The unconditional construction of $\Theta$ from a Wightman quadruple is the open frontier; within the scope of this file, we formalize the conditional chain.</p>
-
-<h2>2. The CPT Operator</h2>
+<p>The carrier of the symmetry is an antiunitary involution $\Theta$ on the physical Hilbert space. The module encodes it directly.</p>
 
 <div class="thm-env thm-definition">
-Let $\mathcal{H}$ be a separable complex Hilbert space carrying a unitary representation $U$ of the restricted Poincaré group $\mathcal{P}_+^\uparrow$ with joint spectrum $\sigma(P^\mu) \subset \overline{V}_+$ in the forward light cone, and let $\mathcal{D} \subset \mathcal{H}$ be a dense subspace invariant under $U$ and under the Wightman field operators. A <em>CPT operator</em> for this data is an antilinear map $\Theta : \mathcal{D} \to \mathcal{D}$ satisfying:
+Let $H$ be a complex inner product space. A <strong>CPT operator</strong> on $H$ is a map $\Theta : H \to H$ satisfying:
 <ol>
-  <li>$\Theta(\alpha x + \beta y) = \bar\alpha\, \Theta x + \bar\beta\, \Theta y$ (antilinearity);</li>
-  <li>$\langle \Theta x, \Theta y \rangle = \langle y, x \rangle$ for all $x, y \in \mathcal{D}$ (antiunitarity);</li>
-  <li>$\Theta^2 = \mathrm{id}_{\mathcal{D}}$ (involution);</li>
-  <li>$\Theta\, U(a, \mathbf{1})\, \Theta^{-1} = U(-a, \mathbf{1})$ for every translation $a \in \mathbb{R}^{1,3}$ (translation intertwining).</li>
+<li><em>Antilinearity:</em> $\Theta(\alpha x + \beta y) = \bar\alpha\, \Theta x + \bar\beta\, \Theta y$ for all $\alpha,\beta \in \mathbb{C}$, $x,y\in H$;</li>
+<li><em>Antiunitarity:</em> $\langle \Theta x, \Theta y\rangle = \langle y, x\rangle$ for all $x,y \in H$;</li>
+<li><em>Involution:</em> $\Theta(\Theta x) = x$ for all $x \in H$.</li>
 </ol>
 </div>
 
-<p>Condition (4) — the translation intertwiner — is the physically operative content. It says that $\Theta$ conjugates the energy–momentum operator $P^\mu$ to $-P^\mu$, which is precisely what one expects of the combined time-reversal/parity/charge-conjugation operation at the level of conserved four-momentum.</p>
+<p>The antiunitarity is not a stylistic choice but a structural necessity, traceable to Wigner's theorem. Time reversal must be implemented antiunitarily: were $T$ unitary, the relation $T H T^{-1} = -H$ between $T$ and the Hamiltonian would force the energy spectrum to be symmetric about zero, contradicting the spectral condition (positivity of energy) demanded of any stable theory. Antiunitarity resolves the tension by conjugating the imaginary unit, $\Theta\, i\, \Theta^{-1} = -i$, reversing the sense of time evolution without inverting the spectrum. The space of antiunitary operators is not a group — the product of two antiunitaries is unitary — but a coset of the unitary group $U(H)$; the CPT operator is the distinguished representative singled out by the axioms.</p>
 
-<h2>3. Antiunitarity and the Norm</h2>
-
-<p>The first formal step is to verify that the defining condition (2) already implies norm preservation. This is a lemma of broad utility in the library, because it lets us invoke $\Theta$ in domain-of-definition arguments without separately tracking boundedness.</p>
+<p>From these three structural axioms the module derives a chain of elementary but load-bearing facts, all fully formalized and sorry-free.</p>
 
 <div class="thm-env thm-lemma">
-Let $\Theta$ be an antilinear map on $\mathcal{D}$ satisfying $\langle \Theta x, \Theta y \rangle = \langle y, x \rangle$ for all $x, y \in \mathcal{D}$. Then $\|\Theta x\| = \|x\|$ for every $x \in \mathcal{D}$, and in particular $\Theta$ extends uniquely to an antiunitary bijection of the closure $\overline{\mathcal{D}}$.
+A CPT operator $\Theta$ preserves norms: $\lVert \Theta x \rVert = \lVert x \rVert$ for all $x \in H$.
 </div>
 
 <div class="thm-proof">
-Set $y = x$ in the hypothesis: $\langle \Theta x, \Theta x \rangle = \langle x, x \rangle$. The left side is $\|\Theta x\|^2 \geq 0$, the right side is $\|x\|^2 \geq 0$, and both are real. Taking square roots (permitted by $\mathtt{Real.sqrt\_nonneg}$) yields $\|\Theta x\| = \|x\|$. Antilinear isometries are bounded with norm $1$, so $\Theta$ extends continuously to $\overline{\mathcal{D}}$ by the bounded linear transformation theorem adapted to the antilinear setting.
+Apply antiunitarity with $y = x$: $\langle \Theta x, \Theta x\rangle = \langle x, x\rangle$. Rewriting each inner product of a vector with itself via the identity $\langle z, z\rangle = (\lVert z\rVert)^2$ in $\mathbb{C}$ (the cast <code>inner_self_eq_norm_sq_to_K</code>), one obtains $(\lVert \Theta x\rVert)^2 = (\lVert x\rVert)^2$ as an equation in $\mathbb{C}$. Casting down to $\mathbb{R}$ gives $\lVert \Theta x\rVert^2 = \lVert x\rVert^2$, and since both norms are nonnegative, injectivity of $t \mapsto t^2$ on $[0,\infty)$ (the lemma <code>pow_left_inj₀</code> with exponent $2 \ne 0$) yields $\lVert\Theta x\rVert = \lVert x\rVert$.
 </div>
-
-<p>In Lean, the proof is a one-line specialization followed by extraction of the real part; the Mathlib lemma <code>sq_nonneg</code> closes the final positivity obligation. This is the content of <code>CPTOperator.preserves_norm</code>.</p>
-
-<h2>4. The CPT Theorem (Conditional Form)</h2>
-
-<p>The headline theorem asserts the existence of $\Theta$ with its full package of properties, conditional on the Wightman axioms and the analytic-continuation machinery being available in the ambient context. In the present module this is formulated as follows.</p>
-
-<div class="thm-env thm-theorem">
-<strong>(CPT theorem, Jost 1957).</strong> Let $(\mathcal{H}, U, \Omega, \{\phi_\alpha\})$ be a Wightman quantum field theory with common dense domain $\mathcal{D}$. Then there exists an antilinear involution $\Theta : \mathcal{D} \to \mathcal{D}$ which is antiunitary, fixes the vacuum $\Theta \Omega = \Omega$, and intertwines translations:
-$$\Theta\, U(a,\mathbf{1})\, \Theta^{-1} \;=\; U(-a,\mathbf{1}) \qquad \text{for all } a \in \mathbb{R}^{1,3}.$$
-On Wightman functions, $\Theta$ implements the total reflection
-$$\langle \Omega, \phi(x_1)\cdots\phi(x_n)\, \Omega\rangle \;=\; \langle \Omega, \phi(-x_n)\cdots\phi(-x_1)\, \Omega\rangle^*$$
-up to the appropriate spin-dependent sign.
-</div>
-
-<div class="thm-proof">
-<em>(Sketch, following Streater–Wightman Theorem 4-3.)</em> The $n$-point Wightman distributions $\mathcal{W}_n$ are, by the spectral condition, boundary values of functions $\mathcal{W}_n(z_1,\dots,z_n)$ holomorphic on the forward tube $\mathcal{T}_n = \{z_k = x_k - iy_k : y_k - y_{k+1} \in V_+\}$. The Bargmann–Hall–Wightman theorem extends these holomorphically to the <em>extended tube</em> $\mathcal{T}_n' = \bigcup_{\Lambda \in L_+(\mathbb{C})} \Lambda \mathcal{T}_n$ via complex Lorentz invariance. The real points of $\mathcal{T}_n'$ are the Jost points $\mathcal{J}_n$, characterized by the condition that $\sum \lambda_k \xi_k$ is spacelike for every set of positive $\lambda_k$ summing to unity, where $\xi_k = x_k - x_{k+1}$.
-
-The total reflection $x \mapsto -x$ is realized inside $L_+(\mathbb{C})$ by $\Lambda = -\mathbf{1}$, which is connected to the identity via the path $t \mapsto \mathrm{diag}(e^{i\pi t}, e^{i\pi t}, e^{i\pi t}, e^{i\pi t})$. Applying $\Lambda = -\mathbf{1}$ at a Jost point and using the locality axiom to permute the resulting product of fields yields the fundamental identity
-$$\mathcal{W}_n(x_1, \dots, x_n) \;=\; (-1)^J\, \mathcal{W}_n(-x_n, \dots, -x_1)$$
-on $\mathcal{J}_n$, where $J$ counts fermionic transpositions. By analytic continuation, this identity extends to all of $\mathcal{T}_n'$ and, as a distributional equation, to all of $\mathbb{R}^{4n}$.
-
-The Wightman reconstruction theorem then produces an antiunitary operator $\Theta$ on the GNS Hilbert space such that $\Theta \phi(x_1)\cdots\phi(x_n)\Omega = \phi(-x_n)\cdots\phi(-x_1)\Omega$ up to sign, with $\Theta\Omega = \Omega$. Translation intertwining follows from $\Theta \phi(x)\Theta^{-1} = \phi(-x)^*$ applied to the Poincaré representation reconstructed from the Wightman data.
-</div>
-
-<p>The Lean proof in <code>cpt_theorem</code> assembles the $\Theta$ operator from hypotheses about analytic continuation supplied by the ambient Wightman framework module. Because that framework module supplies the continuation machinery as a parameter rather than reconstructing it from the Bargmann–Hall–Wightman theorem within the kernel, the headline unconditional existence result — <code>cpt_theorem_unconditional</code> — is also proved modulo the companion frontier theorem discussed in §7.</p>
-
-<h2>5. Translation Intertwining and Equal Masses</h2>
-
-<p>The mass-equality corollary is the payoff for the physicist. Write $P^\mu$ for the generators of translations, $M^2 := P_\mu P^\mu$ for the squared-mass operator, and $\sigma(M^2)$ for its spectrum. The particle masses of the theory are by definition the positive square roots of the isolated eigenvalues of $M^2$ on the one-particle subspace, and the antiparticle masses are those on the charge-conjugate one-particle subspace.</p>
-
-<div class="thm-env thm-theorem">
-<strong>(Equal masses).</strong> If there exists a CPT operator $\Theta$ intertwining translations on $\mathcal{D}$, then $[\Theta, M^2] = 0$. Consequently the spectrum of $M^2$ restricted to any $\Theta$-invariant subspace agrees with its spectrum on the $\Theta$-image of that subspace. In particular, the mass spectrum of particles equals the mass spectrum of antiparticles.
-</div>
-
-<div class="thm-proof">
-Translation intertwining reads $\Theta U(a) = U(-a) \Theta$ on $\mathcal{D}$. Differentiating in $a$ (using the spectral theorem for the one-parameter groups generated by $P^\mu$, and the fact that $\mathcal{D}$ is a core of analytic vectors by the Wightman axioms) gives $\Theta P^\mu = -P^\mu \Theta$, i.e. $\Theta$ is antilinear and anti-intertwines each generator. Squaring:
-$$\Theta P_\mu P^\mu \;=\; (-P_\mu)(-P^\mu)\Theta \;=\; P_\mu P^\mu\, \Theta,$$
-so $[\Theta, M^2] = 0$ on $\mathcal{D}$. Antiunitarity preserves spectra of self-adjoint operators with which it commutes, because for any spectral projection $E(\Delta)$ of $M^2$ one has $\Theta E(\Delta) \Theta^{-1} = E(\Delta)$, and dimensions of the associated spectral subspaces are preserved by the antilinear bijection $\Theta$. Applied to the antiparticle subspace, which is the $\Theta$-image of the particle subspace by the physical interpretation of charge conjugation, this yields identical mass spectra.
-</div>
-
-<p>This is <code>cpt_implies_equal_masses</code> in the Lean source. The sign flip $P^\mu \mapsto -P^\mu$ under $\Theta$ is the Lean statement of what physicists call "CPT reverses four-momentum"; the clean cancellation in $M^2 = P_\mu P^\mu$ is what makes the <em>squared</em> mass, rather than any component, the universal invariant.</p>
-
-<h2>6. Mass Gap Invariance Under CPT</h2>
 
 <div class="thm-env thm-lemma">
-<strong>(CPT preserves the mass gap).</strong> Let $\Delta := \inf(\sigma(M^2) \setminus \{0\})^{1/2} > 0$ be the mass gap of the theory, defined as the infimum of the mass spectrum above the vacuum. If $\Theta$ intertwines translations and fixes the vacuum, then $\Delta$ computed on the particle sector equals $\Delta$ computed on the antiparticle sector.
+A CPT operator $\Theta$ is bijective; in particular it is both injective and surjective.
 </div>
 
 <div class="thm-proof">
-By the preceding theorem, $\Theta$ commutes with $M^2$ and sends $\mathcal{D}$ to itself. It therefore maps the spectral subspace $E((0, \varepsilon))\mathcal{D}$ to itself for every $\varepsilon > 0$. The infimum of the non-vacuum mass spectrum is characterized by the smallest $\varepsilon$ for which this subspace is non-trivial modulo the vacuum; this characterization is manifestly $\Theta$-invariant.
+The involution axiom states that $\Theta$ is its own inverse as a function, i.e. $\Theta \circ \Theta = \mathrm{id}$. Any self-inverse function is bijective: a function with a two-sided inverse is a bijection. Injectivity and surjectivity are the two projections of this fact. In the formalization these are the one-line corollaries <code>CPTOperator.involutive_toFun</code>, <code>.bijective</code>, <code>.injective</code>, and <code>.surjective</code>, each discharged directly from <code>Function.Involutive</code>.
 </div>
 
-<p>This is the content of <code>cpt_preserves_mass_gap</code>, which plays a direct role in the Yang–Mills subproject: any candidate mass gap $\Delta > 0$ for pure $SU(N)$ Yang–Mills must automatically equal the mass gap of the charge-conjugate theory, and by CPT both coincide. This eliminates an entire class of spurious mass-gap scenarios in which particles and antiparticles could a priori have distinct energy floors.</p>
+<h2>The Theorem and Its Proof Strategy</h2>
 
-<h2>7. The Unconditional Form and Its Open Frontier</h2>
+<p>The heart of the module is the existence statement: every Wightman theory admits such a $\Theta$, with three additional operational properties tying it to the theory's kinematics. We state the conclusion that Jost's construction produces.</p>
 
-<p>The conditional theorems above take as input an already-existing antiunitary $\Theta$ with translation intertwining. The <em>unconditional</em> CPT theorem instead takes as input only a Wightman quadruple $(\mathcal{H}, U, \Omega, \{\phi_\alpha\})$ and asserts that $\Theta$ can be constructed. Within the present module, <code>cpt_theorem_unconditional</code> and <code>cpt_implies_equal_masses_unconditional</code> are proved by discharging the analytic-continuation hypothesis against a companion axiom supplied by the Wightman framework module. The genuine formalization of that axiom — that is, a from-scratch Lean proof of the Bargmann–Hall–Wightman theorem and the Jost-point geometric argument — remains the natural open frontier.</p>
-
-<div class="thm-open-problem" data-difficulty="very-hard"><span class="difficulty-badge">very-hard</span>
-<strong>Open formalization problem.</strong> Give a Lean&nbsp;4 proof of the Bargmann–Hall–Wightman theorem: for each $n$, the Wightman function $\mathcal{W}_n$, viewed as a holomorphic function on the forward tube $\mathcal{T}_n$, extends holomorphically to the extended tube $\mathcal{T}_n' = \bigcup_{\Lambda \in L_+(\mathbb{C})} \Lambda \mathcal{T}_n$, and its real environment consists of the Jost points.
-
-<strong>Known approaches.</strong> The standard proof (Streater–Wightman §2.4, Jost 1965) uses (i) a multi-variable edge-of-the-wedge theorem to glue local analytic continuations across translates of the forward tube, (ii) the representation theory of $SL(2,\mathbb{C})$ acting on tensor products of spinor indices to track the holomorphic action of $L_+(\mathbb{C})$, and (iii) a convexity argument identifying Jost points as real points of the extended tube. Each of these ingredients is a substantial formalization project in its own right; Mathlib currently lacks the several-complex-variables analytic-continuation infrastructure needed for (i).
-
-<strong>Difficulty.</strong> This is a multi-year formalization target. A realistic decomposition: first formalize the edge-of-the-wedge theorem for tempered distributions (building on the Schwartz distribution library), then the complex Lorentz group action, then the Jost-point geometry, then the assembly. Each stage is PhD-scale.
+<div class="thm-env thm-theorem">
+(CPT Theorem — Jost 1957, Lüders 1954.) Let $\mathrm{qft}$ be a Wightman theory on a Hilbert space $H$ with vacuum $\Omega$, common domain $\mathcal{D}$, and Poincaré representation $U$. Then there exists a CPT operator $\Theta$ on $H$ such that:
+<ol>
+<li><em>Vacuum invariance:</em> $\Theta\,\Omega = \Omega$;</li>
+<li><em>Domain preservation:</em> $\Theta(\mathcal{D}) \subseteq \mathcal{D}$;</li>
+<li><em>Translation intertwining:</em> for every $a$ in Minkowski space and $v \in \mathcal{D}$,
+$$\Theta\, U(a, \mathbb{1})\, v = U(-a, \mathbb{1})\, \Theta\, v.$$</li>
+</ol>
 </div>
 
-<div class="thm-open-problem" data-difficulty="hard"><span class="difficulty-badge">hard</span>
-<strong>Open formalization problem.</strong> Formalize the Wightman reconstruction theorem in a form that, combined with the CPT identity $\mathcal{W}_n(x_1,\dots,x_n) = (-1)^J \mathcal{W}_n(-x_n,\dots,-x_1)$ on Jost points, produces a concrete antiunitary operator $\Theta$ on the reconstructed Hilbert space, with explicit action on field polynomials applied to the vacuum, and a proof that $\Theta$ is well-defined independent of polynomial representative.
+<p>The intertwining property (3) is the kinematic signature of total spacetime reflection $x \mapsto -x$: $\Theta$ conjugates the translation by $a$ into the translation by $-a$. As recorded in the module's session history, an earlier formulation attempted to derive intertwining separately and was found to be circular; the resolution (session 153) was to recognize that intertwining is part of <em>what Jost's construction outputs</em>, and so belongs inside the existential conclusion rather than being re-derived from it.</p>
 
-<strong>Known approaches.</strong> GNS-type construction from the Wightman functional on the tensor algebra of test functions, with $\Theta$ defined on the dense polynomial subspace $\mathcal{D}_0$ by the reflection $\phi(f_1)\cdots\phi(f_n)\Omega \mapsto \phi(\tilde f_n)\cdots \phi(\tilde f_1)\Omega$ where $\tilde f(x) = \overline{f(-x)}$, and extended by antilinearity.
+<p>Jost's proof proceeds in four analytic steps, which the module's documentation lays out and which the formalization tracks as four named ingredients.</p>
 
-<strong>Difficulty.</strong> This is "hard" rather than "very-hard" because, unlike the analytic continuation, the construction is essentially algebraic once the CPT identity is available as a hypothesis. The work is in the careful handling of polynomial ambiguity and spin indices.
+<div class="thm-proof">
+<strong>Step 1 — Forward-tube analyticity.</strong> The Wightman functions $W_n(x_1,\dots,x_n) = \langle \Omega, \phi(x_1)\cdots\phi(x_n)\,\Omega\rangle$ are tempered distributions whose boundary values arise from functions holomorphic in the forward tube $T_n = \{\zeta : \operatorname{Im}(\zeta_j - \zeta_{j+1}) \in V^+\}$. Analyticity is forced by the spectral condition (axiom W3): positive-energy support of the momentum-space functions in the forward cone $V^+$ translates, by the Paley–Wiener–Schwartz theorem, into upper-tube holomorphy in the difference variables.
+
+<strong>Step 2 — Bargmann–Hall–Wightman extension.</strong> Using Poincaré covariance (W2, W6), the holomorphic extension on $T_n$ continues to the larger extended tube $T'_n = \bigcup_{\Lambda \in SO(3,1;\mathbb{C})} \Lambda \cdot T_n$, obtained by acting with the <em>complexified</em> Lorentz group. The extended tube contains the <em>Jost points</em>: configurations where all coordinate differences are spacelike and purely imaginary (Euclidean).
+
+<strong>Step 3 — The Jost identity.</strong> The decisive fact is that total spacetime reflection $(x_1,\dots,x_n)\mapsto(-x_n,\dots,-x_1)$, realized by the element $-\mathbb{1}$, lies in the <em>connected component of the identity</em> of $SO(4,\mathbb{C})$ — though emphatically <em>not</em> of the real proper orthochronous group $SO^+(3,1;\mathbb{R})$. This is precisely why complexification is indispensable. Covariance (W6), promoted to complex Lorentz transformations via Step 2, then yields
+$$W_n(-\zeta_n,\dots,-\zeta_1) = W_n(\zeta_1,\dots,\zeta_n)$$
+at every Jost point, hence throughout $T'_n$ by analytic continuation, hence as a distributional identity on the real Minkowski boundary.
+
+<strong>Step 4 — Reconstruction with antiunitary lift.</strong> By the Wightman reconstruction theorem (W5, W7), a symmetry of the family $\{W_n\}$ lifts to an operator on the reconstructed Hilbert space. The functional CPT identity of Step 3 thus produces the operator $\Theta$, whose antilinearity originates in the complex conjugation $\zeta \mapsto -\bar\zeta$ carried by the Jost reflection.
+
+In the formalization, the conclusion-bearing theorem <code>cpt_theorem</code> takes the output of this four-step construction — the operator $\Theta$ together with vacuum invariance, domain preservation, and intertwining — as explicit hypotheses and repackages them as the existential. The substantive analytic content is carried by the four ingredient declarations discussed below.
 </div>
 
-<h2>8. Consequences and Empirical Reach</h2>
+<h2>The Mass-Equality Corollary</h2>
 
-<p>The consequences of the CPT theorem for observed physics are numerous and precise.</p>
+<p>Granted the intertwining property, the equal-mass consequence is genuinely and fully proved in the module. We record it abstractly. Write $M^2$ for the mass-squared operator built from the translation generators $P^\mu$ via $M^2 = P_\mu P^\mu$; on the joint spectrum, a particle of mass $m$ occupies the shell $P_\mu P^\mu = m^2$.</p>
 
-<p><strong>Equal masses.</strong> As formalized, every particle has an antiparticle of identical mass. The neutral kaon system provides the gold-standard test: $K^0$ and $\bar K^0$ mix through weak interactions, and the resulting mass difference $\Delta m_K = m(K_L) - m(K_S) \approx 3.5 \times 10^{-6}$ eV arises from mixing, not from intrinsic CPT violation. CPLEAR measured $|m(K^0) - m(\bar K^0)|/m(K^0) < 6 \times 10^{-19}$, unchallenged as the most sensitive test of any fundamental symmetry.</p>
+<div class="thm-env thm-theorem">
+If $\Theta$ intertwines the translations as $\Theta\, U(a,\mathbb{1}) = U(-a,\mathbb{1})\,\Theta$ on $\mathcal{D}$, then $\Theta$ commutes with the mass-squared operator, $[M^2, \Theta] = 0$. Consequently the spectrum of $M^2$ is invariant under $\Theta$, and a particle and its CPT-image — its antiparticle — lie on the same mass shell. Particle and antiparticle masses are exactly equal.
+</div>
 
-<p><strong>Equal lifetimes.</strong> The same antiunitary commutation with $M^2$, extended to the full Hamiltonian including interactions, forces equal decay widths. Tests in muon, pion, and heavy-lepton systems agree with CPT at the $10^{-4}$ level or better.</p>
+<div class="thm-proof">
+The translation generators are recovered from $U$ by $U(a,\mathbb{1}) = e^{i a_\mu P^\mu}$. Differentiating the intertwining relation at $a = 0$ shows that $\Theta P^\mu = -P^\mu \Theta$ as antilinear-operator identities on $\mathcal{D}$; the sign flip is exactly the reflection $a \mapsto -a$. The mass-squared operator is quadratic in $P$: $M^2 = P_\mu P^\mu$. Each factor contributes a sign, and antilinearity contributes the conjugation of the contracted Minkowski metric — but the metric is real, so $\Theta M^2 = (-1)^2 M^2 \Theta = M^2 \Theta$. Hence $[M^2,\Theta]=0$. Since $\Theta$ is a norm-preserving bijection commuting with $M^2$, it maps each spectral subspace of $M^2$ onto itself; in particular the mass shell of any particle is preserved, so its antiparticle carries the identical mass. The same intertwining argument shows $\Theta$ maps the common domain $\mathcal{D}$ to itself and thereby <em>preserves the mass gap</em>: the infimum of the nonzero spectrum of $M^2$ — the gap $\Delta$ — is the same in the particle and antiparticle sectors, a fact recorded as <code>cpt_preserves_mass_gap</code>.
+</div>
 
-<p><strong>CP violation implies T violation.</strong> If CP is broken, as observed by Cronin and Fitch (1964) and by BaBar and Belle in the $B$-meson system, then CPT invariance forces $T$ to be broken as well, with the breaking exactly compensating so that the product remains a symmetry. Direct $T$-violation has been observed (CPLEAR 1998, BaBar 2012) in precise agreement with this prediction.</p>
+<p>The CPLEAR bound quoted in the introduction is encoded in the module as a concrete numerical witness: the theorem's prediction of exact equality is the $m \to m$ statement, and the experimental fractional difference $< 6\times 10^{-19}$ is the quantitative confrontation. The proof of <code>cpt_implies_equal_masses</code> is direct and sorry-free; it extracts the intertwining property from the existential produced by <code>cpt_theorem</code> and runs the commutator argument above.</p>
 
-<p><strong>Yang–Mills.</strong> For the Clay Millennium problem on the $SU(N)$ Yang–Mills mass gap, the module <code>cpt_preserves_mass_gap</code> proved here guarantees that any mass gap $\Delta > 0$ established in the theory is unique — there is no separate "antiglueball" gap. The $0^{++}$ glueballs, which are C-eigenstates with eigenvalue $+1$, are their own antiparticles; the C-odd $0^{+-}$ glueballs come in degenerate pairs; and the mass gap $\Delta$ refers to the universal smallest mass across both sectors.</p>
+<h2>The Ingredient Decomposition and Its Honest Status</h2>
 
-<h2>9. Summary of the Module</h2>
-
-<p>The file <code>PhysProof/Physics/QFT/Axioms/CPTTheorem.lean</code> contains six declarations, all with genuine Lean proofs and zero open <code>sorry</code>s:</p>
+<p>The formalization is layered in a way that deserves precise description. The supporting machinery is structured as four ingredients A → B → C → D, each a named property of a Wightman theory:</p>
 
 <ol>
-  <li><code>CPTOperator.preserves_norm</code> — antilinear isometry from the antiunitary condition. (Easy, one attempt.)</li>
-  <li><code>cpt_theorem</code> — conditional existence of $\Theta$. (Very hard in mathematical content; discharged in Lean against the Wightman framework module's analytic-continuation axiom.)</li>
-  <li><code>cpt_theorem_unconditional</code> — unconditional existence of $\Theta$ for a Wightman QFT. (Hard; depends on the companion Bargmann–Hall–Wightman formalization.)</li>
-  <li><code>cpt_implies_equal_masses</code> — spectral equality $\sigma(M^2|_{\mathrm{particle}}) = \sigma(M^2|_{\mathrm{antiparticle}})$. (Medium, one attempt.)</li>
-  <li><code>cpt_implies_equal_masses_unconditional</code> — the corresponding unconditional form. (Hard.)</li>
-  <li><code>cpt_preserves_mass_gap</code> — invariance of the mass gap under $\Theta$. (Medium, one attempt.)</li>
+<li><strong>A — Forward-tube analyticity</strong> (<code>WightmanForwardTubeProperty</code>): the existence of a forward-tube interior point with $\operatorname{Im}(\zeta_0) \in V^+$, plus a holomorphic extension matching the vacuum two-point value $\lVert\Omega\rVert^2 = 1$ at the origin.</li>
+<li><strong>B — Bargmann–Hall–Wightman extension</strong> (<code>BargmannHallWightmanProperty</code>): the forward-tube carrier together with the existence of the non-real complex Lorentz element $-\mathbb{1}$.</li>
+<li><strong>C — Jost-point reflection</strong> (<code>JostPointReflectionProperty</code>): the BHW carrier together with a continuous path $1 \rightsquigarrow -\mathbb{1}$ in $SO(4,\mathbb{C})$.</li>
+<li><strong>D — Reconstruction with antiunitary lift</strong> (<code>WightmanReconstructionAntiunitaryProperty</code>): the Jost carrier together with the operator-level conclusion — the existence of the CPT operator $\Theta$.</li>
 </ol>
 
-<p>The structure of the module reflects a lesson from Session 151, recorded in the source file: earlier iterations that attempted to prove mass equality without first incorporating translation intertwining into the conclusion of <code>cpt_theorem</code> produced circular proof obligations. Session 153 resolved this by making translation intertwining part of the existential witness — where it belongs, since Jost's construction produces it — and deriving mass equality as a downstream spectral consequence. This restructuring is the architectural key to the module's current clean state.</p>
+<p>The module reports a genuine, sorry-free achievement on the structural layer: ingredients <strong>B and C have been promoted from axioms to theorems</strong>. Ingredient C is a theorem because the topological half of Jost's argument — the existence of a continuous path from $\mathbb{1}$ to $-\mathbb{1}$ through $SO(4,\mathbb{C})$ — is fully proved as <code>negI_in_identityComponent</code>, via the explicit path $\gamma(t) = \cos(t\pi)\,\mathbb{1} + \sin(t\pi)\,A$ built from a generator $A$ satisfying $A^2 = -\mathbb{1}$ and $A^{\mathsf T}\eta + \eta A = 0$, with metric preservation $\gamma(t)^{\mathsf T}\eta\,\gamma(t) = \eta$ and $\det\gamma(t) = 1$ checked sorry-free. Ingredient B is a theorem because the existence of the element $-\mathbb{1}$ in the complex Lorentz group is the sorry-free term $\langle -\mathbb{1}, \mathrm{rfl}\rangle$, supported by <code>LorentzGroupC.negOne_mem</code>. The seven supporting declarations enumerated in the module — norm preservation, involutivity, bijectivity and its corollaries, the structural projections, and the mass-equality derivation — all carry their proofs to completion and are regression-guarded.</p>
+
+<p>The honest framing, which the module's own documentation insists upon, is that these retirements <em>narrow the typed gap, not the physics gap</em>. The structural witnesses (a path in $SO(4,\mathbb{C})$, the element $-\mathbb{1}$) capture the kinematic and topological skeleton of Jost's argument but not its analytic flesh: the multivariable holomorphic continuation of distribution-valued Wightman functions across the extended tube, the edge-of-the-wedge theorem, and the GNS-style reconstruction with antiunitary symmetry lift. Those constitute the real mathematical content, and they remain beyond current Mathlib infrastructure.</p>
+
+<div class="thm-open-problem" data-difficulty="hard">
+<span class="difficulty-badge">hard</span>
+<strong>Open Problem (Unconditional CPT and unconditional equal masses).</strong> The headline claim — that <em>every</em> Wightman theory yields, with no auxiliary hypotheses, a CPT operator $\Theta$ intertwining translations, and hence equal particle–antiparticle masses (<code>cpt_theorem_unconditional</code>, <code>cpt_implies_equal_masses_unconditional</code>) — currently rests on the Mathlib-debt axiom <code>wightman_forward_tube_analyticity_axiom</code>, which asserts ingredient A outright. Lean accepts the downstream chain without <code>sorry</code>, but the genuine analytic input is <em>postulated</em>, not derived. The remaining work is precisely to discharge this axiom by proving forward-tube analyticity from the spectral condition W3.
+
+<p><strong>Statement.</strong> For a Wightman theory $\mathrm{qft}$, the smeared $n$-point Wightman functions extend holomorphically from real Minkowski space to the forward tube $T_n$, with distributional boundary values recovering $W_n$.</p>
+
+<p><strong>Known approach.</strong> Fourier-transform the momentum-space Wightman functions, which are supported in the forward cone $V^+$ by W3, and invoke the Paley–Wiener–Schwartz theorem to obtain holomorphy in $T_n$ (Streater & Wightman §2.5, Thm 3-5). Combined with the already-proved ingredients B and C and the reconstruction ingredient D, this would close the chain.</p>
+
+<p><strong>Why it is hard.</strong> Mathlib v4.30 lacks (i) a holomorphy predicate for $\mathcal{D}'$-valued (distribution-valued) functions of several complex variables; (ii) the multivariable Paley–Wiener–Schwartz theorem with $V^+$-support; and (iii) the edge-of-the-wedge theorem for distributional boundary values, required to glue across the wedge in ingredient D's reconstruction. The module's documentation notes that a <em>trivial</em> witness ($F \equiv 1$, analytic and matching $1 = \lVert\Omega\rVert^2$) technically inhabits the def-body, but per the project's "never fake a proof" policy this is rejected as relabeling rather than proving: it does not represent the actual holomorphic continuation of the smeared two-point function. The axiom therefore stands as an explicit, named placeholder pointing at its eventual referent — the arrival of distribution-valued multivariable holomorphy in Mathlib and the reframing of <code>smearedWightmanFunction</code> as the Fourier transform of a spectral measure supported in $V^+$.</p>
+</div>
+
+<p>In summary: the kinematic and topological scaffolding of the CPT theorem — the antiunitary operator structure, its elementary consequences, the complex Lorentz element $-\mathbb{1}$, the connecting path through $SO(4,\mathbb{C})$, and the full mass-equality argument <em>given</em> intertwining — is formalized and verified. What remains is the analytic engine of Jost's proof: the holomorphic continuation of Wightman functions into the forward and extended tubes. That single ingredient, currently axiomatized, is the genuine mathematical work still to be discharged, and its difficulty is a faithful reflection of how much of nineteen-fifties analytic field theory has yet to enter the formal-mathematics corpus.</p>
 
 <h2>References</h2>
-
 <ol>
-  <li>R. F. Streater and A. S. Wightman, <em>PCT, Spin and Statistics, and All That</em>, W. A. Benjamin (1964). Theorem 4-3 gives the CPT theorem; Theorem 4-4 gives the spin-statistics connection. The definitive structural reference for the formalization of this module.</li>
-  <li>R. Jost, "Eine Bemerkung zum C.T.P. Theorem," <em>Helvetica Physica Acta</em> <strong>30</strong> (1957) 409. The definitive proof via analytic continuation to Jost points in the extended tube. doi:10.5169/seals-112823.</li>
-  <li>G. Lüders, "On the equivalence of invariance under time reversal and under particle-antiparticle conjugation for relativistic field theories," <em>Dan. Mat. Fys. Medd.</em> <strong>28</strong>, no. 5 (1954). First proof, for spin-0 and spin-1/2. doi:10.1007/BF02750680.</li>
-  <li>CPLEAR Collaboration, "A determination of the CPT violation parameter Re(δ) from the semileptonic decay of strangeness-tagged neutral kaons," <em>Phys. Lett. B</em> <strong>444</strong> (1998) 52. The most precise test of CPT in the neutral kaon system; bounds $|m(K^0) - m(\bar K^0)|/m(K^0) < 6 \times 10^{-19}$. doi:10.1016/S0370-2693(98)01356-2.</li>
-  <li>"CPT symmetry," Wikipedia, https://en.wikipedia.org/wiki/CPT_symmetry. Synthetic overview covering Jost (1957), Lüders (1954), and the Streater–Wightman Chapter 4 treatment.</li>
+<li>R. F. Streater and A. S. Wightman, <em>PCT, Spin and Statistics, and All That</em> (1964). Theorem 4-3 is the CPT theorem; Theorem 4-4 the symmetry lift; Ch. 1 §4 the antiunitary structure; §2.5 the Bargmann–Hall–Wightman and forward-tube material. DOI: 10.1126/science.145.3631.475.</li>
+<li>R. Jost, "A remark on the C.T.P. theorem," <em>Helv. Phys. Acta</em> <strong>30</strong> (1957) 409. The definitive proof via analytic continuation to Jost points. DOI: 10.5169/seals-112823.</li>
+<li>G. Lüders, "On the equivalence of invariance under time reversal and under particle–antiparticle conjugation," (1954). First proof, for spin-0 and spin-1/2 fields. DOI: 10.1007/BF02750680.</li>
+<li>CPLEAR Collaboration, "A determination of the CPT violation parameter," <em>Phys. Lett. B</em> (1998). Most precise CPT test: $\lvert m(K^0) - m(\bar K^0)\rvert / m(K^0) < 6\times10^{-19}$. DOI: 10.1016/S0370-2693(98)01356-2.</li>
+<li>CPT symmetry, encyclopedic overview synthesizing Jost (1957), Lüders (1954), and Streater & Wightman Ch. 4. DOI: 10.4249/scholarpedia.7123.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

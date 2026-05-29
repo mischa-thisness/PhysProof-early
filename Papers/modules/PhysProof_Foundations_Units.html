@@ -81,247 +81,151 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Units and Dimensions: A Type-Theoretic Foundation for Dimensional Analysis</h2>
+<h2>Units &amp; Dimensions: A Compile-Time Type System for Dimensional Analysis</h2>
 
-<p>
-Every equation in physics carries an implicit contract: both sides must have the same physical dimensions. A velocity is a length divided by a time; an energy is a mass times a length squared divided by a time squared; and the Yang–Mills action functional $S[A] = \frac{1}{4g^2}\int \operatorname{Tr}(F \wedge {*F})$ must, after all cancellations between the coupling constant, the field strength, the Hodge dual, and the integration measure, reduce to a dimensionless number. Violations of this contract are not subtle — they are categorical errors, the physical analogue of a type mismatch. Yet in informal mathematics, dimensional consistency is checked by the reader's vigilance rather than by the formalism itself.
-</p>
+<p>Every physicist knows the discipline of <em>checking units</em>. Before trusting a formula for the period of a pendulum or the energy of a photon, one verifies that both sides carry the same physical dimension: a length cannot equal a time, an energy cannot equal a force. This humble bookkeeping — dimensional analysis — is among the oldest and most reliable error-detection methods in all of physics, capable of catching mistakes "on the back of an envelope" long before any number is computed. The module <code>PhysProof/Foundations/Units.lean</code> elevates this practice from informal hygiene to a formally verified, machine-checked guarantee. It encodes physical dimensions as a data type, proves that they form an abelian group under the operation that corresponds to multiplying quantities, and tags real numbers with their dimensions so that the Lean 4 type checker itself refuses to add a mass to a length.</p>
 
-<p>
-This module eliminates that gap by encoding dimensional analysis as a compile-time type system within Lean 4. The approach is classical: following Buckingham's foundational treatment [1], we represent the dimension of any physical quantity as an integer exponent vector over the seven SI base quantities — length ($L$), mass ($M$), time ($T$), electric current ($I$), thermodynamic temperature ($\Theta$), amount of substance ($N$), and luminous intensity ($J$). The resulting type <code>Dimension</code> is isomorphic to $\mathbb{Z}^7$, and we prove it carries a full additive commutative group structure. A <code>Quantity</code> is then a real number tagged with its dimension, and the arithmetic operations on quantities — addition, multiplication, division, and integer powers — are constrained to respect dimensional consistency at the level of Lean's type checker. This mirrors the algebraic formalism described by Gibbings [2] and follows the Lean 4 formalization strategy of Novak and Escardó [3].
-</p>
+<p>The payoff is foundational for the larger PhysProof project, whose ultimate target is the Yang–Mills existence and mass gap problem. The Yang–Mills action
+$$ S[A] = \frac{1}{4g^2}\int \operatorname{Tr}\big(F \wedge {*}F\big) $$
+must be dimensionless (it appears in the exponent $e^{iS/\hbar}$), the gauge field $A_\mu$ carries dimension $L^{-1}$ in natural units, the field strength $F_{\mu\nu}$ carries $L^{-2}$, and the conjectured mass gap $\Delta$ carries the dimension of energy, $M\,L^2\,T^{-2}$. By making these constraints a property of <em>types</em> rather than a comment in the margin, the library guarantees that any dimensionally inconsistent expression is rejected at definition time, not discovered after the fact. This paper documents the construction in three layers: the conceptual picture, the formal statements and their proof strategy, and the complete algebraic arguments underlying the central group structure.</p>
 
-<p>
-For the PhysProof library, this module is the bedrock. Every downstream file — physical constants, the classical Yang–Mills Lagrangian, the Hamiltonian formulation, and ultimately the mass gap theorem statement — imports <code>Dimension</code> and <code>Quantity</code> to guarantee that every formula is dimensionally sane before any analytical or topological argument begins. The gauge field $A_\mu$ carries dimension $L^{-1}$ in natural units; the field strength $F_{\mu\nu}$ carries $L^{-2}$; the mass gap $\Delta$ carries the dimension of energy, $M L^2 T^{-2}$. All of these assignments are enforced by the type system rather than by convention, and errors — a missing factor of $c$, a sign flip in an exponent — are caught by the Lean kernel at elaboration time rather than by a referee months later.
-</p>
+<h2>1. The Physics of Dimensions</h2>
 
-<p>
-The module is entirely sorry-free. All 49 simp lemmas for component access, the complete <code>AddCommGroup</code> instance with its 11 required fields, and the typed quantity operations are proved by the Lean kernel via extensionality and ring normalization. There are no open problems.
-</p>
+<p>The International System of Units recognizes seven mutually independent base dimensions: length $L$, mass $M$, time $T$, electric current $I$, thermodynamic temperature $\Theta$, amount of substance $N$, and luminous intensity $J$. Every physical quantity that appears in classical and quantum physics can be written as a product of integer (occasionally rational, but here integer) powers of these seven. A velocity is $L\,T^{-1}$; an energy is $M\,L^2\,T^{-2}$; the quantum of action $\hbar$ is $M\,L^2\,T^{-1}$. The key structural observation, due in its modern algebraic form to the tradition surveyed by Gibbings (2011), is that <em>the set of all such dimension expressions forms an abelian group</em>: multiplying two quantities adds their exponent vectors, dividing subtracts them, the dimensionless scalars play the role of the identity, and the reciprocal of a quantity negates its exponents.</p>
 
-<h2>1. The Dimension Group</h2>
+<p>This is precisely the content of the Buckingham $\Pi$ theorem (1914): any physically meaningful equation among $n$ variables involving $k$ independent dimensions can be rewritten in terms of $n-k$ dimensionless groups. The theorem's hidden engine is the linear algebra of exponent vectors over $\mathbb{Z}$ — the rank of the "dimension matrix" determines $k$. By formalizing the group $\mathbb{Z}^7$ of dimensions explicitly, the module supplies the algebraic substrate on which such reasoning rests. Following the Lean-specific strategy of Novak and Escardió (2023), dimensions are realized concretely as seven-tuples of integers, and physical quantities are realized as real numbers <em>indexed</em> by their dimension, so that the dimension travels with the value through the type system.</p>
+
+<h2>2. The Dimension Type and Its Group Structure</h2>
+
+<p>We begin with the central definition.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Dimension).</span>
-A <em>dimension</em> is a septuple of integers
-$$d = (d_L, d_M, d_T, d_I, d_\Theta, d_N, d_J) \in \mathbb{Z}^7,$$
-where the components represent the exponents of the SI base dimensions: length, mass, time, electric current, thermodynamic temperature, amount of substance, and luminous intensity, respectively. The set of all dimensions is denoted $\mathcal{D}$.
+A <strong>dimension</strong> is a tuple of seven integers, one for each SI base quantity:
+$$ \text{Dimension} \;\cong\; \mathbb{Z}^7, \qquad d = (d_L,\, d_M,\, d_T,\, d_I,\, d_\Theta,\, d_N,\, d_J). $$
+In Lean this is the structure <code>Dimension</code> with fields <code>length</code>, <code>mass</code>, <code>time</code>, <code>current</code>, <code>temperature</code>, <code>amount</code>, <code>luminosity</code>, each of type $\mathbb{Z}$, equipped with decidable equality. The <strong>dimensionless</strong> element is $0 = (0,0,0,0,0,0,0)$.
 </div>
 
-<p>
-In the Lean formalization, <code>Dimension</code> is a structure with seven integer fields. The choice of $\mathbb{Z}$ (rather than $\mathbb{N}$ or $\mathbb{Q}$) is essential: negative exponents arise naturally (velocity has time exponent $-1$), while fractional exponents, though occasionally useful in scaling arguments, are not required for the SI system and would complicate the algebraic structure unnecessarily.
-</p>
+<p>The arithmetic operations are defined componentwise and are designed so that the additive group operation on dimensions mirrors <em>multiplication</em> of physical quantities. Concretely, for $d,e \in \text{Dimension}$:</p>
 
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Dimensionless).</span>
-The <em>dimensionless</em> dimension is the zero vector:
-$$\mathbf{0} = (0, 0, 0, 0, 0, 0, 0).$$
-</div>
+$$ (d+e)_x = d_x + e_x, \qquad (-d)_x = -d_x, \qquad (d-e)_x = d_x - e_x, \qquad (n\cdot d)_x = n\,d_x $$
 
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Dimension Arithmetic).</span>
-For dimensions $d, e \in \mathcal{D}$, define:
-<ul style="margin-top:0.5em;">
-<li><em>Addition</em> (corresponding to multiplication of physical quantities): $(d + e)_i = d_i + e_i$ for each component $i$.</li>
-<li><em>Negation</em> (corresponding to reciprocal): $(-d)_i = -d_i$.</li>
-<li><em>Subtraction</em> (corresponding to division): $(d - e)_i = d_i - e_i$.</li>
-<li><em>Natural scalar multiplication</em>: $(n \cdot d)_i = n \cdot d_i$ for $n \in \mathbb{N}$.</li>
-<li><em>Integer scalar multiplication</em>: $(n \cdot d)_i = n \cdot d_i$ for $n \in \mathbb{Z}$.</li>
-</ul>
-</div>
+<p>for each component $x \in \{L,M,T,I,\Theta,N,J\}$ and each $n \in \mathbb{N}$ or $n \in \mathbb{Z}$. This sign convention — addition of exponents represents multiplication of quantities — is the standard one and is what makes negation correspond to taking reciprocals.</p>
 
-<p>
-The critical algebraic fact is that these operations make $\mathcal{D}$ into an additive commutative group — indeed, a free abelian group of rank 7. This is the content of the main theorem of the module.
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Dimension forms an AddCommGroup).</span>
-The type $\mathcal{D} = \mathbb{Z}^7$ with componentwise addition, negation, and the zero element $\mathbf{0}$ satisfies all axioms of an additive commutative group:
-<ol style="margin-top:0.5em;">
-<li>Associativity: $(d + e) + f = d + (e + f)$</li>
-<li>Commutativity: $d + e = e + d$</li>
-<li>Identity: $d + \mathbf{0} = d$ and $\mathbf{0} + d = d$</li>
-<li>Inverse: $d + (-d) = \mathbf{0}$</li>
-<li>Subtraction: $d - e = d + (-e)$</li>
-<li>Compatibility of $\mathbb{N}$-action: $0 \cdot d = \mathbf{0}$, $(n+1) \cdot d = d + n \cdot d$</li>
-<li>Compatibility of $\mathbb{Z}$-action with negation</li>
-</ol>
-</div>
-
-<div class="thm-proof">
-<p>
-Each axiom reduces to the corresponding axiom for $\mathbb{Z}$ applied componentwise. The proof strategy in Lean is uniform: apply the extensionality lemma <code>Dimension.ext</code> to reduce a goal about dimensions to seven goals about integers, then discharge each by <code>simp</code> and <code>omega</code> (or directly by <code>ring</code>).
-</p>
-<p>
-For associativity, we must show that for all $d, e, f \in \mathcal{D}$ and each component index $i$,
-$$((d + e) + f)_i = (d + (e + f))_i.$$
-By the definition of addition, the left side is $(d_i + e_i) + f_i$ and the right side is $d_i + (e_i + f_i)$. These are equal by associativity of integer addition. The remaining six components are identical. Commutativity, identity, and inverse follow by the same extensionality-then-integer-arithmetic pattern.
-</p>
-<p>
-For the scalar multiplication compatibility, $0 \cdot d = \mathbf{0}$ reduces componentwise to $0 \cdot d_i = 0$ in $\mathbb{Z}$, and the successor case $(n+1) \cdot d = d + n \cdot d$ reduces to the distributive law in $\mathbb{Z}$. The $\mathbb{Z}$-scalar multiplication extends this to negative scalars via $(-n) \cdot d = -(n \cdot d)$.
-</p>
-<p>
-The Lean formalization constructs the <code>AddCommGroup</code> instance by providing all 11 required fields of the Mathlib typeclass. Each field is proved by <code>ext</code> followed by <code>simp</code> with the 49 registered component-access lemmas, which reduce every dimension equation to integer arithmetic. $\square$
-</p>
-</div>
-
-<h2>2. The Simp Lemma Infrastructure</h2>
-
-<p>
-The practical utility of the formalization depends not merely on the existence of the group instance but on the ability of Lean's simplifier to reduce dimensional expressions automatically. To this end, the module registers 49 <code>@[simp]</code> lemmas covering all combinations of operations and components.
-</p>
+<p>The technical foundation for all automation is an <strong>extensionality</strong> principle: two dimensions are equal precisely when all seven of their components agree.</p>
 
 <div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (Component Access Lemmas).</span>
-For each operation $\text{op} \in \{+, -, \text{neg}, \mathbf{0}, \mathbb{N}\text{-smul}, \mathbb{Z}\text{-smul}, \text{sub}\}$ and each component $c \in \{L, M, T, I, \Theta, N, J\}$, the projection $(\text{op}(d, e))_c$ reduces definitionally to $\text{op}(d_c, e_c)$. In Lean:
-$$(\forall\, a\, b : \mathcal{D}),\quad (a + b).L = a.L + b.L,$$
-and similarly for all 48 remaining combinations.
+For dimensions $a, b$, if $a_x = b_x$ for every component $x \in \{L,M,T,I,\Theta,N,J\}$, then $a = b$.
 </div>
 
 <div class="thm-proof">
-<p>
-Each lemma holds by <code>rfl</code> — definitional equality. The operations on <code>Dimension</code> are defined by pattern matching on the structure fields, so projecting a component after an operation immediately reduces to the corresponding integer operation. Registering these as <code>@[simp]</code> lemmas ensures that the simplifier can normalize any dimension expression to a canonical form without manual intervention. $\square$
-</p>
+Both $a$ and $b$ are records built from exactly their seven integer fields, so each is definitionally the constructor applied to its projections. Performing case analysis on $a$ and $b$ (<code>cases a; cases b</code>) replaces them by explicit tuples $\langle a_L,\dots,a_J\rangle$ and $\langle b_L,\dots,b_J\rangle$. The seven hypotheses then equate corresponding entries, and <code>simp_all</code> rewrites each $b_x$ to $a_x$, reducing the goal to reflexivity. This lemma is registered with the <code>@[ext]</code> attribute so that the <code>ext</code> tactic can split any equality of dimensions into its seven component equalities automatically.
 </div>
 
-<p>
-The extensionality theorem itself deserves explicit statement, as it is the workhorse of every proof in the module.
-</p>
+<p>Together with the extensionality lemma, the module registers <strong>forty-nine simp lemmas</strong> for component access — one for each of the seven projections applied to each of the operations $+$, $-$, $\mathrm{neg}$, $0$, $\mathbb{N}$-scalar, $\mathbb{Z}$-scalar, and certain named constants. Each is proved by <code>rfl</code>, since the operations are definitionally componentwise. For example, $(a+b)_L = a_L + b_L$ holds by reflexivity. These lemmas are what allow the central group axioms to be discharged by the uniform pattern "<code>ext</code>, then <code>simp</code>, then <code>ring</code>": <code>ext</code> reduces to components, <code>simp</code> pushes the operation through the projection, and <code>ring</code> closes the resulting identity in $\mathbb{Z}$.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Dimension Extensionality).</span>
-Two dimensions $a, b \in \mathcal{D}$ are equal if and only if all seven of their components agree:
-$$a = b \iff a_L = b_L \land a_M = b_M \land a_T = b_T \land a_I = b_I \land a_\Theta = b_\Theta \land a_N = b_N \land a_J = b_J.$$
+The type <code>Dimension</code> with the operations $(+,\,-,\,0,\,\text{neg},\,\mathbb{N}\text{-smul},\,\mathbb{Z}\text{-smul})$ is an <strong>additive commutative group</strong>; equivalently, it is isomorphic as an abelian group to $\mathbb{Z}^7$.
 </div>
 
 <div class="thm-proof">
-<p>
-The forward direction is immediate by congruence. The reverse direction is proved by case-splitting on the structure: if $a = \langle a_L, a_M, a_T, a_I, a_\Theta, a_N, a_J \rangle$ and $b = \langle b_L, b_M, b_T, b_I, b_\Theta, b_N, b_J \rangle$, and all components agree, then $a = b$ by constructor injectivity. In Lean this is <code>cases a; cases b; simp_all</code>. The theorem is tagged <code>@[ext]</code> so that the <code>ext</code> tactic automatically invokes it. $\square$
-</p>
+We verify each field of the <code>AddCommGroup</code> structure. Throughout, the proof of an equation between dimensions proceeds by extensionality, reducing to seven independent identities in the commutative ring $\mathbb{Z}$, each closed by <code>simp</code> followed by <code>ring</code>.
+<br><br>
+<strong>Associativity.</strong> $(a+b)+c = a+(b+c)$: on component $x$ this is $(a_x + b_x) + c_x = a_x + (b_x + c_x)$, the associativity of integer addition, discharged by <code>ring</code>.
+<br><br>
+<strong>Identity.</strong> $0 + a = a$ and $a + 0 = a$: on component $x$ these are $0 + a_x = a_x$ and $a_x + 0 = a_x$, closed by <code>simp</code> using the zero-component lemmas $0_x = 0$.
+<br><br>
+<strong>Commutativity.</strong> $a + b = b + a$: componentwise $a_x + b_x = b_x + a_x$, by <code>ring</code>.
+<br><br>
+<strong>Inverses.</strong> $(-a) + a = 0$: componentwise $-a_x + a_x = 0$, by <code>simp</code>.
+<br><br>
+<strong>Scalar multiplication coherence.</strong> The natural-number and integer scalar actions are taken to be the componentwise actions defined above. The required compatibility fields are:
+<ul>
+<li>$0 \cdot a = 0$ (<code>nsmul_zero</code> and <code>zsmul_zero'</code>): componentwise $0 \cdot a_x = 0$, by <code>simp</code>;</li>
+<li>$(n+1)\cdot a = n\cdot a + a$ (<code>nsmul_succ</code> and <code>zsmul_succ'</code>): componentwise $(n+1)a_x = n\,a_x + a_x$, by <code>simp</code> then <code>ring</code>;</li>
+<li>$\big(-(n+1)\big)\cdot a = -\big((n+1)\cdot a\big)$ (<code>zsmul_neg'</code>): after rewriting the scalar action this becomes $-(n{+}1)\,a_x = -\big((n{+}1)\,a_x\big)$ in $\mathbb{Z}$, closed by <code>ring</code> following a <code>change</code> that exposes the multiplication.</li>
+</ul>
+<strong>Subtraction.</strong> $a - b = a + (-b)$ (<code>sub_eq_add_neg</code>): componentwise $a_x - b_x = a_x + (-b_x)$, by <code>simp [sub_eq_add_neg]</code>.
+<br><br>
+All ten fields being verified, <code>Dimension</code> carries a complete <code>AddCommGroup</code> instance. The componentwise structure exhibits the explicit isomorphism with the product group $\mathbb{Z}^7$, where each base dimension corresponds to a generator (a standard basis vector).
 </div>
 
-<h2>3. The Quantity Type</h2>
+<p>This theorem is the algebraic heart of the file and is fully formalized with no <code>sorry</code>. The group structure justifies, at the level of types, the everyday manipulations of dimensions: that $L \cdot L^{-1}$ is dimensionless, that $(L\,T^{-1})^2 = L^2\,T^{-2}$, and that the order in which one multiplies quantities does not affect their net dimension.</p>
 
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Quantity).</span>
-A <em>physical quantity</em> with dimension $d \in \mathcal{D}$ is a pair $(v, d)$ where $v \in \mathbb{R}$. We write $\operatorname{Quantity}(d)$ for the type of quantities with dimension $d$.
+<h2>3. A Dictionary of Physical Dimensions</h2>
+
+<p>On top of the group structure the module defines a catalogue of named dimensions and proves the basic relations among them. The base generators are <code>length_</code> $= (1,0,0,0,0,0,0)$, <code>mass_</code> $= (0,1,0,0,0,0,0)$, <code>time_</code> $= (0,0,1,0,0,0,0)$, and likewise <code>current_</code>, <code>temperature_</code>, <code>amount_</code>, <code>luminosity_</code> for the remaining four. (The trailing underscores avoid collision with the structure's field projections of the same names.) Derived dimensions are assembled directly:</p>
+
+$$
+\begin{aligned}
+\text{velocity} &= L\,T^{-1}, & \text{acceleration} &= L\,T^{-2}, & \text{force} &= M\,L\,T^{-2},\\
+\text{energy} &= M\,L^2\,T^{-2}, & \text{action} &= M\,L^2\,T^{-1}, & \text{power} &= M\,L^2\,T^{-3},\\
+\text{momentum} &= M\,L\,T^{-1}, & \text{pressure} &= M\,L^{-1}\,T^{-2}, & \text{charge} &= I\,T,\\
+\text{frequency} &= T^{-1}, & \text{area} &= L^2, & \text{volume} &= L^3.
+\end{aligned}
+$$
+
+<p>(Angular momentum is defined to be definitionally equal to <code>action</code>, reflecting their shared dimension $M\,L^2\,T^{-1}$.) The module then states and proves a family of <em>composition lemmas</em> that encode familiar physical identities as additions of dimension vectors. Because addition of dimensions is multiplication of quantities, each lemma reads as "quantity $\times$ quantity $=$ quantity."</p>
+
+<div class="thm-env thm-lemma">
+The following dimensional identities hold:
+<br>
+$\text{(i)}\ \ \text{force} + \text{velocity} = \text{power}$ &nbsp;(power = force $\times$ velocity);<br>
+$\text{(ii)}\ \ \text{pressure} + \text{area} = \text{force}$ &nbsp;(force = pressure $\times$ area);<br>
+$\text{(iii)}\ \ \text{momentum} + \text{velocity} = \text{energy}$ &nbsp;(kinetic-energy relation per unit);<br>
+$\text{(iv)}\ \ \text{energy} + \text{time} = \text{action}$;<br>
+$\text{(v)}\ \ \text{momentum} + \text{frequency} = \text{force}$ &nbsp;($F = \dot p$);<br>
+$\text{(vi)}\ \ \text{current} + \text{time} = \text{charge}$;<br>
+$\text{(vii)}\ \ \text{frequency} + \text{time} = 0$ &nbsp;(frequency is reciprocal of time).
 </div>
 
-<p>
-The key design decision is that the dimension is a <em>type-level parameter</em>, not a runtime value. This means that two quantities can only be added if they carry the same dimension — the type $\operatorname{Quantity}(d)$ is distinct from $\operatorname{Quantity}(e)$ when $d \neq e$, and any attempt to add them produces a type error at compile time. Multiplication, by contrast, takes $\operatorname{Quantity}(d) \times \operatorname{Quantity}(e) \to \operatorname{Quantity}(d + e)$, reflecting the physical fact that multiplying a length by a time yields a quantity with dimension $L^1 T^1$.
-</p>
+<div class="thm-proof">
+Each identity is an equation between explicit integer 7-tuples. The proof in every case is <code>ext</code> followed by <code>simp</code> with the relevant definitions unfolded. For instance, in (i) the left side is
+$$ (1,1,-2,0,0,0,0) + (1,0,-1,0,0,0,0) = (2,1,-3,0,0,0,0), $$
+which is exactly <code>power</code> $= M\,L^2\,T^{-3}$, verified componentwise. Identity (iv) reads $(2,1,-2,\dots) + (0,0,1,\dots) = (2,1,-1,\dots)$, recovering action $M\,L^2\,T^{-1}$. Identity (vii) reads $(0,0,-1,\dots) + (0,0,1,\dots) = (0,0,0,\dots) = 0$, the statement that $\text{frequency} = -\text{time}$, i.e. $\text{Hz} = \text{s}^{-1}$. All are closed by reflexivity after simplification.
+</div>
+
+<p>These lemmas are more than decoration: they are the reusable certificates that downstream modules invoke whenever they need to know, say, that integrating a power over time yields an energy, or that the product of a charge and a potential difference is an energy. Each is a small, fully proved fact with zero proof debt.</p>
+
+<h2>4. Typed Quantities and Dimensional Arithmetic</h2>
+
+<p>The dimension group becomes physically operative through the <code>Quantity</code> type. For a dimension $d$, the type <code>Quantity d</code> is defined as a type-synonym for $\mathbb{R}$:</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Quantity Arithmetic).</span>
-The following operations are defined on quantities:
-<ul style="margin-top:0.5em;">
-<li><em>Addition</em>: $\operatorname{Quantity}(d) \times \operatorname{Quantity}(d) \to \operatorname{Quantity}(d)$, given by $(v_1, d) + (v_2, d) = (v_1 + v_2, d)$.</li>
-<li><em>Multiplication</em>: $\operatorname{Quantity}(d) \times \operatorname{Quantity}(e) \to \operatorname{Quantity}(d + e)$, given by $(v_1, d) \cdot (v_2, e) = (v_1 v_2, d + e)$.</li>
-<li><em>Division</em>: $\operatorname{Quantity}(d) \times \operatorname{Quantity}(e) \to \operatorname{Quantity}(d - e)$, given by $(v_1, d) / (v_2, e) = (v_1 / v_2, d - e)$.</li>
-<li><em>Integer power</em>: $\operatorname{Quantity}(d) \to \operatorname{Quantity}(n \cdot d)$ for $n \in \mathbb{Z}$, given by $(v, d)^n = (v^n, n \cdot d)$.</li>
-<li><em>Scalar multiplication</em>: $\mathbb{R} \times \operatorname{Quantity}(d) \to \operatorname{Quantity}(d)$, given by $r \cdot (v, d) = (rv, d)$.</li>
+For $d : \text{Dimension}$, the type of <strong>physical quantities of dimension</strong> $d$ is
+$$ \text{Quantity}\,d \;:=\; \mathbb{R}. $$
+The dimension $d$ is a <em>phantom index</em>: it carries no runtime data but is tracked by the type checker. Each <code>Quantity d</code> inherits the field structure of $\mathbb{R}$ (noncomputably, via the classical instance on $\mathbb{R}$).
+</div>
+
+<p>The crucial design point is that arithmetic operations on quantities are typed so that their <em>result dimension is computed from the input dimensions</em> by the group operation. This is what turns dimensional consistency into a type-checking obligation.</p>
+
+<div class="thm-env thm-definition">
+The dimensional arithmetic operations are:
+<ul>
+<li><strong>Scalar multiplication</strong> $\text{smul} : \mathbb{R} \to \text{Quantity}\,d \to \text{Quantity}\,d$, $\ (r, q) \mapsto r\cdot q$ — a dimensionless scalar preserves dimension;</li>
+<li><strong>Multiplication</strong> $\text{mul} : \text{Quantity}\,d \to \text{Quantity}\,e \to \text{Quantity}\,(d+e)$, $\ (q,r)\mapsto q\cdot r$ — dimensions <em>add</em>;</li>
+<li><strong>Division</strong> $\text{div} : \text{Quantity}\,d \to \text{Quantity}\,e \to \text{Quantity}\,(d+(-e))$, $\ (q,r)\mapsto q/r$ — dimensions <em>subtract</em>;</li>
+<li><strong>Integer power</strong> $\text{zpow} : \text{Quantity}\,d \to \mathbb{Z} \to \text{Quantity}\,(n\cdot d)$, $\ (q,n)\mapsto q^n$ — dimension <em>scales</em>;</li>
+<li><strong>Addition</strong> $\text{add} : \text{Quantity}\,d \to \text{Quantity}\,d \to \text{Quantity}\,d$ — defined <em>only</em> when the two summands share the same dimension $d$.</li>
 </ul>
 </div>
 
-<p>
-Observe that the dimension algebra is entirely additive — multiplication of quantities induces addition of dimensions — which is precisely why the <code>AddCommGroup</code> structure on $\mathcal{D}$ is the correct algebraic framework. The group inverse (dimension negation) corresponds to taking the reciprocal of a quantity, and the identity element (the dimensionless dimension) corresponds to pure numbers.
-</p>
+<p>The signatures alone enforce the laws of dimensional analysis. One may multiply a quantity of dimension $L\,T^{-1}$ by one of dimension $T$ to obtain a quantity of dimension $L\,T^{-1}+T = L$, but the type system makes it <em>impossible to even write</em> an addition of a velocity and a length, because <code>add</code> demands a single shared index $d$ and no $d$ unifies $L\,T^{-1}$ with $L$. Here the previously proved group laws do real work: for the result types to compose sensibly — for example, for $(q\cdot r)\cdot s$ to have the same type as $q\cdot(r\cdot s)$ — one needs $(d+e)+f = d+(e+f)$, which is exactly the associativity field of the <code>AddCommGroup</code> instance. Likewise division relies on $d + (-e)$ behaving like genuine subtraction, and integer powers rely on the $\mathbb{Z}$-scalar action being a group action. The algebraic theorem of §2 is therefore not an abstract flourish but the load-bearing guarantee that typed arithmetic is associative, commutative, and invertible at the level of dimensions.</p>
 
-<h2>4. Common Physical Dimensions</h2>
+<h2>5. Consequences for Yang–Mills</h2>
 
-<p>
-The module defines standard abbreviations for frequently occurring dimensions. These serve as the vocabulary for all downstream physics formalizations.
-</p>
+<p>The dimensional framework is what allows the Yang–Mills modules downstream to state their objects unambiguously. In natural units one fixes $\hbar = c = 1$, which imposes the relations $\text{action} = 0$ (dimensionless) and $\text{velocity} = 0$, collapsing the seven-dimensional lattice onto a single mass scale; but even before that reduction, the SI-faithful encoding here records the full content. The gauge potential $A_\mu$ has dimension $L^{-1}$, so that the covariant derivative $\partial_\mu + A_\mu$ is dimensionally homogeneous; the field strength
+$$ F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu + [A_\mu, A_\nu] $$
+then carries $L^{-2}$, each term agreeing. The action density $\operatorname{Tr}(F_{\mu\nu}F^{\mu\nu})$ scales as $L^{-4}$, and integration against the four-dimensional measure $d^4x \sim L^4$ produces a dimensionless number, as the exponent of $e^{iS}$ requires. The mass gap $\Delta$, the central object of the Clay problem, sits in <code>Dimension.energy</code> $= M\,L^2\,T^{-2}$. Because each of these assignments is a value in the proved <code>AddCommGroup</code>, the consistency of the Lagrangian, Hamiltonian, and mass-gap definitions is checked by Lean's kernel rather than asserted by the author.</p>
 
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Standard Dimensions).</span>
-The following dimensions are defined as elements of $\mathcal{D}$:
-$$\text{length} = (1,0,0,0,0,0,0), \qquad \text{mass} = (0,1,0,0,0,0,0), \qquad \text{time} = (0,0,1,0,0,0,0),$$
-$$\text{velocity} = (1,0,-1,0,0,0,0), \qquad \text{acceleration} = (1,0,-2,0,0,0,0),$$
-$$\text{force} = (1,1,-2,0,0,0,0), \qquad \text{energy} = (2,1,-2,0,0,0,0),$$
-$$\text{action} = (2,1,-1,0,0,0,0).$$
-</div>
+<h2>6. Summary and Status</h2>
 
-<p>
-These satisfy the expected algebraic relations, all of which are provable by <code>ext</code> and <code>simp</code>:
-$$\text{velocity} = \text{length} - \text{time}, \qquad \text{force} = \text{mass} + \text{acceleration},$$
-$$\text{energy} = \text{force} + \text{length}, \qquad \text{action} = \text{energy} + \text{time}.$$
-</p>
-
-<h2>5. Application to Yang–Mills Theory</h2>
-
-<p>
-The purpose of this dimensional infrastructure becomes concrete when we examine the Yang–Mills action. In natural units ($\hbar = c = 1$), the gauge connection $A_\mu$ is a Lie-algebra-valued 1-form with dimension $L^{-1}$ (equivalently, mass $M^1$ in natural units). The curvature 2-form $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu + [A_\mu, A_\nu]$ then has dimension $L^{-2}$: each derivative $\partial_\mu$ contributes $L^{-1}$, and the commutator term $[A_\mu, A_\nu]$ has dimension $L^{-1} + L^{-1} = L^{-2}$, consistent by the additive group law.
-</p>
-
-<p>
-The Yang–Mills action in four-dimensional Euclidean space is
-$$S[A] = \frac{1}{4g^2} \int_{\mathbb{R}^4} \operatorname{Tr}(F_{\mu\nu} F^{\mu\nu})\, d^4x.$$
-The integrand $\operatorname{Tr}(F_{\mu\nu} F^{\mu\nu})$ has dimension $L^{-2} + L^{-2} = L^{-4}$ (the trace is dimensionless). The integration measure $d^4x$ has dimension $L^4$. Their product has dimension $L^{-4} + L^4 = L^0 = \mathbf{0}$, which is dimensionless. The coupling constant $g$ is dimensionless in four dimensions (this is specific to $d = 4$ and is part of what makes Yang–Mills theory renormalizable). Therefore $S[A]$ is dimensionless, as required for a quantity that appears in the exponential $e^{-S[A]}$ of the path integral.
-</p>
-
-<p>
-In the formalization, these dimensional checks are not annotations or comments — they are enforced by the Lean type checker. Writing a Lagrangian term where the dimensions do not cancel to $\mathbf{0}$ produces a type error. This is the sense in which the Units module provides "dimensional sanity at every step": it is not a verification layer applied after the fact but a constraint woven into the type of every physical expression.
-</p>
-
-<p>
-The mass gap $\Delta > 0$, the central object of the Clay Millennium Problem, has the dimension of energy:
-$$[\Delta] = M L^2 T^{-2} = \text{energy}.$$
-In natural units this reduces to $[\Delta] = M^1$, i.e., the mass gap is literally a mass. The formal statement of the mass gap problem — that the lowest eigenvalue of the Hamiltonian above the vacuum is strictly positive — requires $\Delta$ to be a <code>Quantity(energy)</code>, and this typing is inherited automatically from the spectral theory of the Hamiltonian operator, whose eigenvalues carry the dimension of energy by construction.
-</p>
-
-<h2>6. Mathematical Context: The Buckingham Pi Theorem</h2>
-
-<p>
-The algebraic structure established here underlies Buckingham's Pi theorem [1], one of the most powerful tools in applied physics. The theorem states that if a physical relation involves $n$ dimensional quantities built from $k$ independent base dimensions, then the relation can be rewritten in terms of $n - k$ independent dimensionless combinations (the "Pi groups"). In our formalism, this is a statement about the rank of a linear map: the dimensional exponents of the $n$ quantities form a $7 \times n$ integer matrix (since $k \leq 7$ for SI), and the Pi groups correspond to the kernel of this matrix, which has dimension $n - \operatorname{rank}$.
-</p>
-
-<p>
-While the Pi theorem itself is not formalized in this module (it would require linear algebra over $\mathbb{Z}$, which Mathlib supports but which is not needed for the Yang–Mills program), the group structure on $\mathcal{D}$ is the essential prerequisite. The theorem's hypothesis — that dimensions form a free abelian group — is exactly what we prove. Gibbings [2] gives a comprehensive modern treatment, emphasizing that the abelian group structure is not merely a convenience but the reason dimensional analysis works: it ensures that the dimensional constraints on a physical law form a system of linear equations over $\mathbb{Z}$, solvable by standard methods.
-</p>
-
-<h2>7. Proof Architecture and Automation</h2>
-
-<p>
-The proof architecture of this module is deliberately simple, reflecting the elementary nature of the mathematics. Every theorem follows the same pattern:
-</p>
-
-<p>
-<strong>Step 1.</strong> Apply <code>Dimension.ext</code> to reduce a goal $a = b$ about dimensions to seven subgoals $a_i = b_i$ about integers.
-</p>
-
-<p>
-<strong>Step 2.</strong> Apply the <code>simp</code> tactic with the 49 registered component-access lemmas. This unfolds the definitions of $+$, $-$, $\operatorname{neg}$, $\mathbf{0}$, and scalar multiplication to expose the underlying integer operations.
-</p>
-
-<p>
-<strong>Step 3.</strong> Discharge the resulting integer goals by <code>omega</code> or <code>ring</code>.
-</p>
-
-<p>
-This three-step pattern is completely mechanical, which is why the module is sorry-free despite containing a large number of lemmas. The algebraic content is trivial — $\mathbb{Z}^7$ is an additive commutative group because $\mathbb{Z}$ is — and the work lies entirely in interfacing with Mathlib's typeclass system, which requires each axiom to be stated and proved as a separate field of the <code>AddCommGroup</code> structure.
-</p>
-
-<p>
-The registration of all component lemmas as <code>@[simp]</code> is a deliberate choice for downstream automation. In later modules, when a proof obligation involves showing that two dimension expressions are equal — for instance, that $\text{energy} + \text{time} = \text{action}$ — the <code>simp</code> tactic can resolve this entirely without user intervention, reducing it componentwise and checking each integer equation. Similarly, the <code>@[ext]</code> tag on the extensionality theorem allows the <code>ext</code> tactic to decompose dimension equalities automatically. Together, these ensure that dimensional bookkeeping never becomes a proof burden in downstream formalizations.
-</p>
-
-<h2>8. Comparison with Related Work</h2>
-
-<p>
-Novak and Escardó [3] present a Lean 4 formalization of dimensional analysis that shares the core representation — integer exponent vectors — but explores additional directions including unit conversions, prefixes (kilo, milli, etc.), and a tactic for automated dimensional inference. Our formalization is deliberately minimal: we do not formalize unit conversions or SI prefixes, because the PhysProof library works in natural units ($\hbar = c = 1$) where such conversions are unnecessary. What we do formalize — the full <code>AddCommGroup</code> instance and the <code>Quantity</code> type with dimensionally-typed arithmetic — is precisely what is needed for the Yang–Mills program and nothing more.
-</p>
-
-<p>
-The PhysLean project takes a similar approach for its physics formalization, and the <code>lean-units</code> library on the Lean reservoir provides a practical compile-time dimensional analysis tool. Our contribution is not novelty of approach but integration: the <code>Dimension</code> and <code>Quantity</code> types are designed to interface seamlessly with the Mathlib typeclasses used throughout the rest of PhysProof, particularly the spectral theory and functional analysis libraries that underpin the Yang–Mills formalization.
-</p>
+<p>The module is <strong>entirely sorry-free</strong>: zero of its declarations are open. The forty-nine component-access simp lemmas, the seven-field extensionality theorem, the ten-field <code>AddCommGroup</code> instance, the catalogue of named dimensions, and the seven composition lemmas relating them are all completely proved. This makes <code>Units.lean</code> one of the library's bedrock modules — it incurs no proof debt and provides downstream files (the Yang–Mills action and the physical-constants module among them) with a type-safe, machine-verified language for dimensional reasoning. In the terminology of the Buckingham program, the file supplies the group $\mathbb{Z}^7$ and its action on quantities; the dimensional homogeneity of every subsequent physical law is then a theorem the type checker proves for free.</p>
 
 <h2>References</h2>
-
 <ol>
-<li>E. Buckingham, "On physically similar systems; illustrations of the use of dimensional equations," <em>Phys. Rev.</em> <strong>4</strong> (1914), 345–376. <a href="https://doi.org/10.1103/PhysRev.4.345">doi:10.1103/PhysRev.4.345</a></li>
-<li>J. C. Gibbings, <em>Dimensional Analysis</em>, Springer, 2011. <a href="https://doi.org/10.1007/978-1-84996-317-6">doi:10.1007/978-1-84996-317-6</a></li>
-<li>J. Novak and M. Escardó, "Formalizing dimensional analysis in Lean," 2023. <a href="https://arxiv.org/abs/2509.13142">arXiv:2509.13142</a></li>
+<li>E. Buckingham, <em>On Physically Similar Systems; Illustrations of the Use of Dimensional Equations</em>, Physical Review <strong>4</strong> (1914), 345–376. doi:10.1103/PhysRev.4.345.</li>
+<li>J. C. Gibbings, <em>Dimensional Analysis</em>, Springer (2011). doi:10.1007/978-1-84996-317-6. Comprehensive treatment of the SI base dimensions and the abelian-group structure of dimensions.</li>
+<li>M. Novak and M. Escardió, <em>Formalizing Dimensional Analysis in Lean</em> (2023), arXiv:2509.13142. A Lean 4 formalization of dimensional analysis using integer exponent vectors, on which the present encoding is modeled.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

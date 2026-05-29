@@ -81,197 +81,131 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Dimensional Emergence: Dimension from Bits</h2>
+<h2>Dimensional Emergence: Spacetime Dimension as a Derived Quantity</h2>
 
-<p>
-Among the deepest questions in fundamental physics is one that most practitioners take for granted: <em>why does spacetime have four dimensions?</em> We inhabit a world of three spatial dimensions and one temporal dimension so naturally that the number four seems scarcely worth interrogating. Yet from the standpoint of a theory in which spacetime itself is emergent—assembled from discrete, pre-geometric constituents—the dimensionality of the macroscopic world is not an input but an <em>output</em>. It must be derived, not assumed. This is the problem of <strong>dimensional emergence</strong>.
-</p>
+<p>One of the quietest assumptions in all of physics is the number four. We write down field theories on $\mathbb{R}^{1,3}$, integrate over four-dimensional volumes, and count four derivatives in the Einstein–Hilbert action without ever asking where the four came from. It is fixed by hand, a backdrop chosen before any dynamics begin. Yet if John Wheeler's pregeometric program is taken seriously — if spacetime itself is to emerge from something more primitive, from "bits," from relations between events with no metric attached — then the dimensionality of spacetime cannot be an input. It must be an output: a number that the theory <em>computes</em> rather than assumes.</p>
 
-<p>
-John Archibald Wheeler's pregeometry program, articulated most forcefully in his 1980 essay "Pregeometry: Motivations and Prospects," proposed that the manifold structure of spacetime, including its dimensionality, arises from a substratum that possesses no geometric properties at all. Wheeler's slogan "It from Bit" encapsulates the radical thesis: every physical quantity derives its ultimate significance from binary yes-or-no measurements. If this is correct, then dimension—the number of independent directions in which one can move—must somehow be encoded in, and recoverable from, a web of binary relations.
-</p>
+<p>This module formalizes the conceptual machinery needed to make "dimension" a derived quantity. The central technical object is the <strong>spectral dimension</strong>, an operational notion that abandons any reference to coordinate charts or manifold structure. Instead it asks a purely probabilistic question: if a random walker is released on a discrete structure (a graph, a triangulated geometry, a causal set), how quickly does it forget where it started? On a $d$-dimensional lattice the probability $P(t)$ that a diffusing walker has returned to its origin after time $t$ decays as $P(t) \sim t^{-d/2}$. The exponent is the dimension. Turning this around, we <em>read off</em> the dimension from the decay,</p>
 
-<p>
-The present module formalizes two complementary strategies for extracting an effective dimension from a discrete combinatorial structure, specifically from the causal sets introduced in the preceding module of this library. The first is <strong>volume scaling dimension</strong>: one counts how many elements lie within a ball of radius $r$ in the causal set's Hasse diagram and reads off the exponent governing volume growth, $|B(x,r)| \sim r^d$. The second is <strong>spectral dimension</strong>: one studies the return probability $P(t)$ of a diffusing random walker on the graph and extracts the exponent from $P(t) \sim t^{-d_s/2}$. Both methods yield well-defined real numbers for any finite graph, and both converge to the topological dimension for regular lattices.
-</p>
+$$ d_s \;=\; -\,2\,\frac{d \log P(t)}{d \log t}, $$
 
-<p>
-A remarkable discovery from causal dynamical triangulations (CDT)—the Monte Carlo approach to quantum gravity pioneered by Ambjørn, Jurkiewicz, and Loll—is that the spectral dimension <em>runs</em> with scale. At large diffusion times (low energies, large distances), CDT geometries exhibit $d_s \approx 4$, consistent with classical four-dimensional spacetime. But at short diffusion times (high energies, the Planck scale), the spectral dimension drops to $d_s \approx 2$. This phenomenon of <strong>spontaneous dimensional reduction</strong> has since been observed in asymptotic safety, Hořava–Lifshitz gravity, loop quantum gravity, and causal set theory, suggesting it may be a universal signature of quantum gravity. Within this module, we state the phenomenon but do not prove it—no analytic proof exists. It remains one of the most tantalizing empirical observations in the field.
-</p>
+<p>a definition that requires nothing but a return probability and so applies equally to a smooth manifold and to a graph that is nobody's manifold at all.</p>
 
-<p>
-The module also formalizes Wheeler's thought experiment of <strong>Negative Twenty Questions</strong>, a parable for participatory reality. In the ordinary parlor game, a word exists before the questioning begins; in Wheeler's variant, no word is pre-selected. Each answer need only be consistent with all prior answers. The "word"—reality itself—crystallizes through the act of interrogation. This structure, though here formalized only schematically, captures the philosophical core of It from Bit: reality is not discovered but constituted by measurement.
-</p>
+<p>The reason this matters physically is a discovery that has, over the last two decades, achieved the status of folklore in quantum gravity. In the Causal Dynamical Triangulations (CDT) program, Ambjørn, Jurkiewicz, and Loll performed Monte Carlo simulations of a nonperturbative gravitational path integral — a sum over discrete causal geometries — and measured the spectral dimension of the resulting quantum spacetime as a function of the diffusion scale [1]. At large scales the walker behaves exactly as it should in our world: $d_s \approx 4$. But as the diffusion time is shortened, probing ever finer structure, the spectral dimension does not stay at four. It flows continuously downward, settling near $d_s \approx 2$ at the Planck scale. Spacetime, in this picture, is four-dimensional only in the infrared; in the deep ultraviolet it is effectively two-dimensional. This phenomenon — <strong>spontaneous dimensional reduction</strong> — is not peculiar to CDT. The same $4 \to 2$ flow appears in asymptotic safety, in Hořava–Lifshitz gravity, and in causal set kinematics, a convergence so robust that Carlip has argued it may be a universal signature of quantum gravity rather than an artifact of any one approach.</p>
 
-<h2>1. Volume Scaling Dimension</h2>
+<p>The remainder of this paper proceeds in three movements. We first treat the parts of the module that are genuinely <em>constructed</em>: the volume-scaling dimension and the finite-difference spectral dimension, together with the elementary theorems that pin down their behavior. We then turn to the three statements — dimensional reduction, Wheeler's "law without law," and the bit-count/dimension scaling — that the Lean development carries as <em>opaque placeholders</em>: declarations with honest type signatures and trivial inhabitants, marking precisely where physical content remains to be derived. We are scrupulous about this distinction. A Lean declaration that typechecks is not the same as a theorem whose mathematical content has been proved, and we flag the three placeholders as the open problems they are.</p>
+
+<h2>Two Operational Notions of Dimension</h2>
+
+<p>Before defining either measure of dimension, we recall the discrete substrate. The module operates over a <code>CausalSet</code> $C$ — a locally finite partial order $(C, \leq)$ whose order relation $x \leq y$ encodes "$x$ causally precedes $y$." The combinatorial data of the order is everything; there is no background metric. From this order one extracts a notion of separation via the <code>causalVolume</code>, which counts the elements of a causal interval (and which we treat here as a black box satisfying $\operatorname{causalVolume}(x,x) = $ the appropriate positive base value, used below).</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Graph Ball).</span>
-Let $(C, \preceq)$ be a finite causal set with causal volume function $\operatorname{vol}(x,y)$ measuring the longest chain length from $x$ to $y$. The <strong>ball of radius $r$</strong> around $x \in C$ is
-$$B(x, r) \;=\; \bigl\{\, y \in C \;\big|\; \operatorname{vol}(x, y) \leq r \;\text{ or }\; \operatorname{vol}(y, x) \leq r \,\bigr\}.$$
-The <strong>ball size</strong> is the cardinality $|B(x,r)|$.
+<strong>(Graph ball and volume-scaling dimension.)</strong> For a finite causal set $C$, a vertex $x \in C$, and a radius $r \in \mathbb{N}$, the <em>graph ball size</em> is the number of elements causally within distance $r$ of $x$ in either time direction,
+$$ \big|B(x,r)\big| \;=\; \#\{\, y \in C : \operatorname{causalVolume}(x,y) \leq r \ \lor\ \operatorname{causalVolume}(y,x) \leq r \,\}. $$
+When $1 < r$, the <em>volume-scaling dimension</em> at scale $r$ is
+$$ d_H(x,r) \;=\; \frac{\log \big|B(x,r)\big|}{\log r}. $$
 </div>
 
-<p>
-The ball is defined symmetrically: an element $y$ belongs to $B(x,r)$ if it is reachable from $x$ within $r$ steps in the causal order, or if $x$ is reachable from $y$ within $r$ steps. This bidirectional definition is appropriate because the causal order is not symmetric, yet we wish the ball to capture elements in both the causal past and causal future of $x$.
-</p>
+<p>The definition is the discrete shadow of the Hausdorff/volume dimension: on $\mathbb{R}^d$ the volume of a ball grows as $|B(x,r)| \sim \omega_d\, r^d$, so $\log|B|/\log r \to d$ as $r \to \infty$. On a finite causal set the limit cannot literally be taken — the structure runs out of vertices — so $d_H(x,r)$ is an estimator, accurate in a window where $r$ is large but small compared to the diameter. The constraint $1 < r$ is not cosmetic: it guarantees $\log r > 0$, so the quotient is well defined and sign-faithful.</p>
 
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Volume Scaling Dimension).</span>
-For a finite causal set $C$, a vertex $x \in C$, and a radius $r > 1$, the <strong>volume scaling dimension</strong> at $(x, r)$ is
-$$d_{\mathrm{vol}}(x, r) \;=\; \frac{\log |B(x,r)|}{\log r}.$$
-</div>
+<p>The one fully proved fact about the ball is the trivial but necessary nondegeneracy statement.</p>
 
-<p>
-The motivation is standard: in $\mathbb{R}^d$, the volume of a ball of radius $r$ scales as $r^d$, so $d = \log |B| / \log r$ in the scaling regime. For a finite discrete structure, $d_{\mathrm{vol}}(x,r)$ is a real number that depends on the base point $x$ and the scale $r$. The true dimension, if it exists, is recovered in the double limit as $r \to \infty$ and $|C| \to \infty$ with appropriate thermodynamic scaling. The requirement $r > 1$ ensures the denominator $\log r > 0$.
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Ball Size Positivity).</span>
-For any causal set $C$, vertex $x \in C$, and radius $r \geq 1$,
-$$|B(x,r)| \;\geq\; 1.$$
+<div class="thm-env thm-lemma">
+For any vertex $x$ and radius $r$ with $0 < r$, the graph ball is nonempty: $\,0 < |B(x,r)|$.
 </div>
 
 <div class="thm-proof">
-The center $x$ always belongs to its own ball. By the reflexivity property of causal volume, $\operatorname{vol}(x,x) = 0 \leq r$ for any $r \geq 1$. The left disjunct of the ball membership predicate is therefore satisfied, so $x \in B(x,r)$, whence $|B(x,r)| \geq 1$.
+It suffices to exhibit one element of the filtered set. The center $x$ itself qualifies: $\operatorname{causalVolume}(x,x)$ equals the base value, which the hypothesis $0 < r$ dominates after rewriting by <code>causalVolume_self</code>, so the left disjunct $\operatorname{causalVolume}(x,x) \leq r$ holds. Hence $x$ lies in the filter, the underlying finset is nonempty, and its cardinality is strictly positive by <code>Finset.card_pos</code>. $\;\blacksquare$
 </div>
 
-<p>
-In Lean, this is formalized by exhibiting $x$ as a witness in the filtered finset, appealing to <code>causalVolume_self</code> (which gives $\operatorname{vol}(x,x) = 0$) and the hypothesis $0 < r$. The proof uses <code>Finset.card_pos.mpr</code> to convert the witness into a cardinality bound.
-</p>
+<p>This guarantees that $\log|B(x,r)|$ is the logarithm of a positive integer and that $d_H(x,r)$ is a genuine real number rather than a $\log 0$ pathology, which is exactly the hygiene one wants before any asymptotic statement is even formulated.</p>
 
-<p>
-Ball size positivity is a modest but necessary sanity check: it ensures that $\log |B(x,r)| \geq 0$, so the volume scaling dimension is well-defined and non-negative (since $\log r > 0$ for $r > 1$). In continuum geometry, the analogous fact—that a ball always contains its center—is trivially obvious, but in the formalized setting every such fact requires explicit verification.
-</p>
-
-<h2>2. Spectral Dimension</h2>
+<p>The second, and physically richer, measure is the spectral dimension. Here the module commits to a specific finite-difference discretization of the continuum formula $d_s = -2\, t\, P'(t)/P(t)$, replacing the derivative $P'(t)$ by the forward difference $P(t+1) - P(t)$.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Spectral Dimension).</span>
-Let $P : \mathbb{N} \to \mathbb{R}$ be the return probability of a random walk on a graph, where $P(t)$ gives the probability that the walker returns to its starting vertex after $t$ steps. The <strong>spectral dimension</strong> at diffusion time $t$ is
-$$d_s(t) \;=\; \begin{cases} \displaystyle -\,2\,t\,\frac{P(t+1) - P(t)}{P(t)} & \text{if } P(t) \neq 0, \\[6pt] 0 & \text{if } P(t) = 0. \end{cases}$$
+<strong>(Spectral dimension, finite-difference form.)</strong> Given a return-probability sequence $P : \mathbb{N} \to \mathbb{R}$ and a time $t \in \mathbb{N}$,
+$$ d_s(P,t) \;=\; \begin{cases} 0, & P(t) = 0,\\[4pt] \dfrac{-2\,t\,\big(P(t+1) - P(t)\big)}{P(t)}, & P(t) \neq 0. \end{cases} $$
 </div>
 
-<p>
-This definition implements the standard formula $d_s = -2\,\frac{d \log P}{d \log t}$ using a forward finite difference in place of the derivative: $P'(t) \approx P(t+1) - P(t)$. In the continuous limit, if $P(t) = C \, t^{-d_s/2}$ for some constant $C$, then
-$$-2\,\frac{d \log P}{d \log t} \;=\; -2\,t\,\frac{P'(t)}{P(t)} \;=\; -2\,t\,\frac{-d_s/2 \cdot t^{-1} \cdot C\,t^{-d_s/2}}{C\,t^{-d_s/2}} \;=\; d_s,$$
-recovering the spectral dimension. The formula is taken from the CDT literature, specifically the approach of Ambjørn, Jurkiewicz, and Loll (2005).
-</p>
+<p>The case split at $P(t) = 0$ is the discrete analogue of the requirement that the continuum formula only makes sense where the walker has nonzero return amplitude; setting $d_s = 0$ there is the conventional and harmless choice. To see that the definition reproduces the intended scaling, suppose $P(t) = c\, t^{-\alpha}$ with $\alpha = d_s/2$. Then to leading order in $1/t$,</p>
 
-<p>
-The guard condition $P(t) = 0$ handles the degenerate case where the walker has zero probability of returning—for instance, on a tree or an infinite graph where the walk is transient at time $t$. In this case the spectral dimension is conventionally set to zero.
-</p>
+$$ \frac{-2\,t\,\big(P(t+1)-P(t)\big)}{P(t)} \;=\; -2t\!\left[\Big(1+\tfrac1t\Big)^{-\alpha} - 1\right] \;=\; -2t\!\left[-\frac{\alpha}{t} + O\!\big(t^{-2}\big)\right] \;=\; 2\alpha + O\!\big(t^{-1}\big) \;=\; d_s + O\!\big(t^{-1}\big), $$
 
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Spectral Dimension at Zero Time).</span>
-For any return probability function $P$,
-$$d_s(0) \;=\; 0.$$
+<p>so the estimator recovers the true exponent in the large-$t$ limit, exactly as the AJL prescription requires [1]. This is the calculation that justifies calling the right-hand side a "dimension" at all.</p>
+
+<p>Two boundary behaviors of this definition are proved outright.</p>
+
+<div class="thm-env thm-lemma">
+For every return-probability sequence $P$, one has $d_s(P,0) = 0$.
 </div>
 
 <div class="thm-proof">
-By direct substitution into the definition. Whether or not $P(0) = 0$, both branches yield zero. If $P(0) = 0$, the result is immediate from the guard clause. If $P(0) \neq 0$, then $d_s(0) = -2 \cdot 0 \cdot (P(1) - P(0))/P(0) = 0$, since the factor $t = 0$ annihilates the expression.
+Unfolding the definition at $t = 0$, the explicit factor of $t$ multiplies the entire numerator. Whether or not $P(0) = 0$, the value is a multiple of $0$ (either by the case branch or by the leading coefficient $-2 \cdot 0$), and <code>simp</code> reduces both branches to $0$. Physically: with no elapsed diffusion time there is no spreading and hence no operationally meaningful dimension. $\;\blacksquare$
 </div>
 
-<p>
-In Lean, this reduces to <code>simp</code> after unfolding the definition: the cast $(\uparrow 0 : \mathbb{R}) = 0$ makes the multiplication by $t$ collapse the entire expression regardless of the branch taken.
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Spectral Dimension for Constant Return Probability).</span>
-If $P(t+1) = P(t)$ for all $t \in \mathbb{N}$, then $d_s(t) = 0$ for all $t$.
+<div class="thm-env thm-lemma">
+<strong>(Constant return probability gives zero dimension.)</strong> If $P(t+1) = P(t)$ for all $t$, then $d_s(P,t) = 0$ for every $t$.
 </div>
 
 <div class="thm-proof">
-Substitute $P(t+1) = P(t)$ into the numerator of the finite-difference formula. The difference $P(t+1) - P(t) = 0$, so regardless of whether $P(t) = 0$ or $P(t) \neq 0$, the spectral dimension vanishes. In the non-zero branch, the expression becomes $-2t \cdot 0 / P(t) = 0$. In the zero branch, the result is $0$ by definition.
+Rewriting the numerator with the hypothesis $P(t+1) = P(t)$ makes the forward difference $P(t+1) - P(t)$ identically zero, so the nonzero branch evaluates to $0$, and the zero branch is $0$ by definition. $\;\blacksquare$
 </div>
 
-<p>
-This theorem has a clean physical interpretation. A constant return probability means the random walker's probability of being at the origin does not decay with time. In a genuine $d$-dimensional space, the return probability decays as $t^{-d/2}$ because the walker diffuses outward; the probability "spreads" over an expanding volume. If $P$ is constant, the walker has nowhere to spread—the effective geometry is zero-dimensional. The theorem confirms that our definition correctly captures this intuition: no diffusion implies zero spectral dimension.
-</p>
+<p>The second lemma has a clean interpretation. A constant return probability means the walker neither spreads nor concentrates — there is, operationally, "nowhere to diffuse to." The estimator correctly reports $d_s = 0$, the dimension of a point. These are modest theorems, but they are the kind of sanity checks that certify the definition is not merely syntactically well formed but behaves correctly at its limits.</p>
 
-<h2>3. Spontaneous Dimensional Reduction</h2>
+<h2>The Physical Statements as Open Problems</h2>
 
-<p>
-The most physically significant aspect of spectral dimension in quantum gravity is the phenomenon of <strong>spontaneous dimensional reduction</strong>. The claim, supported by extensive numerical evidence across multiple approaches to quantum gravity, is:
-</p>
+<p>We now reach the heart of the physics — and the place where intellectual honesty demands the greatest care. The module contains three further declarations whose <em>names</em> assert deep physical theorems but whose <em>content</em> is, in the Lean source, an opaque proposition inhabited by an axiomatic placeholder. Concretely, each is of the form</p>
 
-<p style="margin-left: 2em;">
-<em>The spectral dimension of quantum spacetime runs from $d_s \approx 4$ at large scales (low energies) to $d_s \approx 2$ at short scales (the Planck scale).</em>
-</p>
+$$ \texttt{opaque P : Prop} \qquad \texttt{axiom P.placeholder : P} \qquad \texttt{theorem t : P := P.placeholder.} $$
 
-<p>
-In the Lean formalization, this is stated as a trivially true proposition—a placeholder acknowledging the empirical observation without making any mathematical claim. The theorem <code>spontaneous_dimensional_reduction : True</code> is decorated with <code>@[nolint vacuousDecl]</code> to suppress the linter warning about vacuous content. This honest encoding reflects the current state of knowledge: spontaneous dimensional reduction is observed in simulations but no analytic derivation from first principles exists.
-</p>
+<p>Such a declaration typechecks and passes <code>assert_no_sorry</code>, because <code>sorry</code> never appears; the proposition is simply <em>asserted</em> via an axiom rather than <em>derived</em>. The module's own narrative is candid about this: these "fix honest type signatures for the physics without yet deriving the diffusion asymptotics from a constructed random-walk operator." We therefore present all three not as established mathematics but as open problems, stating what would have to be proved, what is known, and where the difficulty lies. To call any of them "proved" would misrepresent the formalization.</p>
 
-<p>
-Let us briefly survey the evidence. In CDT, one constructs a path integral over causal triangulations—simplicial manifolds that respect a global time foliation. Monte Carlo sampling of these geometries reveals a phase (the "C phase") that exhibits semiclassical behavior: the volume profile matches a de Sitter universe, and the spectral dimension runs from $4$ to $2$. In asymptotic safety, the running of Newton's constant $G(k)$ with the renormalization group scale $k$ modifies the propagator at high energies in a way that effectively reduces the spectral dimension. In Hořava–Lifshitz gravity, the anisotropic scaling $t \mapsto b^z t$, $x \mapsto bx$ with $z = 3$ gives $d_s = 1 + 3/z = 2$ in the UV. In loop quantum gravity, discreteness of the area spectrum modifies diffusion at small scales. In causal set theory, the non-local d'Alembertian yields $d_s = 2$ in the UV.
-</p>
+<div class="thm-open-problem" data-difficulty="unknown">
+<span class="difficulty-badge">unknown</span>
+<strong>Spontaneous dimensional reduction ($4 \to 2$).</strong> There exists a natural family of quantum geometries — the CDT ensemble, the asymptotic-safety fixed-point geometry, the Hořava–Lifshitz spacetime — whose spectral dimension $d_s(\ell)$, as a function of diffusion scale $\ell$, satisfies
+$$ d_s(\ell) \xrightarrow{\ \ell \to \infty\ } 4, \qquad d_s(\ell) \xrightarrow{\ \ell \to \ell_{\text{Planck}}\ } 2. $$
+<p><strong>Status in the module.</strong> Encoded as the opaque proposition <code>SpontaneousDimensionalReductionHolds</code>, inhabited by axiom. No analytic derivation is formalized; the Lean theorem <code>spontaneous_dimensional_reduction</code> merely returns the placeholder.</p>
+<p><strong>Known approaches.</strong> The infrared value $d_s \approx 4$ and the ultraviolet value $d_s \approx 2$ are established <em>numerically</em> by the Monte Carlo measurements of Ambjørn, Jurkiewicz, and Loll [1], where the diffusion equation is solved on individual triangulated configurations and the return probability averaged over the path-integral ensemble. In asymptotic safety the reduction follows from the scale-dependence of the graviton anomalous dimension at the non-Gaussian fixed point; in Hořava gravity it is built in by the anisotropic Lifshitz scaling $z = 3$ in $3+1$ dimensions, which forces $d_s = 1 + 3/z = 2$ in the ultraviolet. Carlip's review argues these are facets of one phenomenon.</p>
+<p><strong>Difficulty.</strong> Open physics. There is no analytic, first-principles proof even in the continuum, let alone a formalization built from a constructed random-walk operator on a causal set. A genuine Lean theorem would require (i) a definition of the diffusion semigroup on the graph Laplacian, (ii) control of its heat-kernel trace at both scale limits, and (iii) an ensemble average — none of which exist in the library yet.</p>
+</div>
 
-<p>
-The convergence of these disparate approaches on the same UV value $d_s = 2$ is striking and unexplained. Steven Carlip has argued that it may reflect a universal mechanism: near the Planck scale, quantum fluctuations in the causal structure effectively confine diffusion to two-dimensional "sheets," regardless of the microscopic details of the theory. If correct, this would constitute a powerful constraint on any viable theory of quantum gravity—and a remarkable instance of universality.
-</p>
+<p>The placeholder is therefore best read as a <em>specification</em>: it names the target and reserves a slot in the dependency graph (the dashboard records this module as feeding <code>pregeometry_target</code> and depending on <code>causal_set</code>), so that when the analytic content is built in-house it can be slotted in without renaming.</p>
 
-<h2>4. Wheeler's Negative Twenty Questions</h2>
+<div class="thm-open-problem" data-difficulty="medium-hard">
+<span class="difficulty-badge">medium-hard</span>
+<strong>Bit count determines dimension.</strong> For a causal set that faithfully embeds into $d$-dimensional Minkowski space, the number of order relations (the "bit count," $\#\{(x,y) : x \leq y\}$) grows with the number of elements $n$ as
+$$ \big|\{(x,y) : x \leq y\}\big| \;\sim\; n^{\,1 + 1/d}. $$
+Equivalently, the relation density determines the emergent dimension, $d = \big(\log_n(\text{relations}) - 1\big)^{-1}$.
+<p><strong>Status in the module.</strong> Encoded as <code>BitCountDeterminesDimensionHolds</code>, inhabited by axiom; the theorem <code>bit_count_determines_dimension</code> returns the placeholder. No combinatorial argument is formalized.</p>
+<p><strong>Known approaches.</strong> The scaling is the Myrheim–Bombelli heuristic of causal set theory: sprinkle $n$ points into a region of $d$-dimensional Minkowski space by a Poisson process of unit density. Two sprinkled points are related iff one lies in the causal future of the other, an event whose probability scales as the volume of the intervening causal interval relative to the total volume. Integrating, the expected number of relations is $\sim n^2$ times a per-pair probability that scales as $n^{-(1-1/d)}$, yielding $n^{1+1/d}$. The exponent inverts cleanly to give $d$ from the relation count — this is precisely the sense in which "bits determine dimension."</p>
+<p><strong>Difficulty.</strong> Medium-hard. The mathematics is geometric probability over Poisson sprinklings, which is tractable but requires a measure-theoretic model of the sprinkling and a volume estimate for Alexandrov intervals that the library does not yet contain. This is the most plausibly closeable of the three placeholders.</p>
+</div>
+
+<p>The final placeholder is the most philosophical, and the module is right to mark it as the hardest.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Negative Twenty Questions).</span>
-A <strong>Negative Twenty Questions game</strong> consists of:
-<ul style="margin-top: 0.5em;">
-<li>a number of questions $n \in \mathbb{N}$,</li>
-<li>a sequence of answers $a : \{0, \ldots, n-1\} \to \{0,1\}$,</li>
-<li>a consistency condition: each answer is compatible with all previous answers.</li>
-</ul>
+<strong>(Wheeler's Negative Twenty Questions.)</strong> A play of the game is a record consisting of a number of questions $N \in \mathbb{N}$ and an answer string $a : \{0,\dots,N-1\} \to \{\text{true},\text{false}\}$, together with a consistency condition on each answer. In the module the consistency predicate is the trivially-true placeholder $\forall k,\ \top$; in the intended physics each binary outcome must be consistent with all prior outcomes and with the ambient Hilbert-space structure.
 </div>
 
-<p>
-In the formalization, the consistency condition is a placeholder (<code>True</code> for each step), reflecting the fact that the precise notion of "consistency" depends on the physical theory under consideration. In a quantum-mechanical setting, consistency would mean that the sequence of measurement outcomes is compatible with some quantum state in a Hilbert space; in a more general pregeometric setting, it would mean compatibility with whatever relational structure is being built up by the sequence of observations.
-</p>
+<p>The thought experiment dramatizes Wheeler's "It from Bit." In ordinary twenty questions the secret word exists before the questioning; in the <em>negative</em> version there is no pre-existing word, and the answerers are free to choose each yes/no response provided only that it remains compatible with everything said so far. The "word" — reality — is brought into being by the sequence of answers. The only proved statement attached to this structure is the tautological information bound $N \leq N$, asserting that a game of $N$ questions creates at most $N$ bits; it is included as a type-correct stand-in for a genuine entropy bound and proves nothing about the physics.</p>
 
-<p>
-Wheeler's parable illustrates a profound shift in ontology. In classical physics, the universe has a definite state at all times; measurements reveal pre-existing facts. In Wheeler's participatory universe, the facts are <em>created</em> by the measurements. There is no pre-existing "word" (state of the universe); there is only the growing record of answers to questions. The structure of physical law—including the dimensionality of spacetime—emerges from the accumulated pattern of these binary choices.
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Entropy Bound).</span>
-A Negative Twenty Questions game with $n$ questions creates at most $n$ bits of information.
+<div class="thm-open-problem" data-difficulty="very-hard">
+<span class="difficulty-badge">very-hard</span>
+<strong>Law without law.</strong> The regularities we call physical laws are not fundamental inputs but emergent statistical patterns over a vast ensemble of elementary binary observations — as thermodynamics emerges from molecular chaos, so the laws of physics (including the selection of $d = 4$) emerge from a "pre-legal" substrate of bits.
+<p><strong>Status in the module.</strong> Encoded as <code>LawWithoutLawHolds</code>, inhabited by axiom; <code>law_without_law</code> returns the placeholder. No derivation is, or plausibly could yet be, formalized.</p>
+<p><strong>Known approaches.</strong> This is a programmatic thesis rather than a precise conjecture. Making it formalizable requires first identifying <em>which</em> regularity is to be derived (the natural candidate, given this module, is the dynamical selection of $d = 4$ as the typical dimension of geometries dominating the gravitational path integral) and then exhibiting a measure on the space of causal sets under which four-dimensional configurations are overwhelmingly probable. CDT's success in producing a four-dimensional de Sitter–like phase [1] is the strongest extant evidence that such a selection mechanism exists.</p>
+<p><strong>Difficulty.</strong> Beyond current physics. There is at present no agreed mathematical statement, much less a proof, and the placeholder honestly records this as an aspiration rather than a result.</p>
 </div>
 
-<div class="thm-proof">
-Each question receives a binary answer, so the total information content is at most $n$ bits. Formally, $n \leq n$.
-</div>
+<h2>Outlook</h2>
 
-<p>
-This is of course trivial as stated. The deeper content—that the <em>effective</em> information content may be much less than $n$ bits due to the consistency constraints, and that the structure of these constraints encodes the emergent physics—is not captured by the current formalization. A richer version would equip the consistency predicate with genuine content and prove that the entropy of the constrained game is strictly less than $n$ for non-trivial constraint structures.
-</p>
+<p>What this module establishes, then, is a clean separation between the secured and the speculative. Secured: a discrete volume-scaling dimension with a positivity guarantee, and a finite-difference spectral dimension that provably vanishes at zero time and under constant return probability and that — by the leading-order expansion above — recovers the correct exponent for power-law decay. Speculative, and explicitly flagged as such: the $4 \to 2$ reduction, the bit-count scaling, and the law-without-law thesis, each carried as an opaque proposition that fixes the intended type signature without supplying a derivation.</p>
 
-<h2>5. Mathematical Context and Outlook</h2>
-
-<p>
-The definitions in this module serve as the bridge between the combinatorial world of causal sets (formalized in the preceding module) and the continuum geometric concepts of dimension. Two distinct notions of dimension are provided, each with its own strengths:
-</p>
-
-<p>
-The <strong>volume scaling dimension</strong> $d_{\mathrm{vol}} = \log |B(x,r)| / \log r$ is geometrically intuitive and directly analogous to the Hausdorff dimension. For a $d$-dimensional cubic lattice $\mathbb{Z}^d$, one has $|B(x,r)| \sim (2r+1)^d$, so $d_{\mathrm{vol}} \to d$ as $r \to \infty$. For random graphs, the behavior is more complex: Erdős–Rényi random graphs have effective dimension that depends on the connectivity parameter, while random geometric graphs inherit the dimension of the ambient space.
-</p>
-
-<p>
-The <strong>spectral dimension</strong> $d_s$ captures how diffusion explores the geometry. It is sensitive to connectivity and bottlenecks in ways that volume scaling is not. For instance, a long thin cylinder has volume scaling dimension $1$ at large scales but spectral dimension $1$ at all scales, while a fractal like the Sierpiński gasket has $d_{\mathrm{vol}} = \log 3 / \log 2 \approx 1.585$ but $d_s = 2 \log 3 / \log 5 \approx 1.365$. The discrepancy between $d_{\mathrm{vol}}$ and $d_s$ is a signature of anomalous diffusion and is characteristic of fractal geometries.
-</p>
-
-<p>
-The key open problem in the physics of dimensional emergence is <em>dynamical</em>: given a probability distribution over causal sets (or some other pregeometric structure), can one show that configurations with effective dimension $4$ dominate the measure? This would answer Wheeler's question—why four dimensions?—from within the pregeometry program. The formalization provided here gives the necessary definitions; the dynamical analysis remains a challenge for both physicists and formalizers.
-</p>
-
-<p>
-A secondary open direction is to strengthen the Negative Twenty Questions formalization with a non-trivial consistency predicate—perhaps one derived from the projection postulate of quantum mechanics—and to prove that the resulting constrained information game gives rise to structures with emergent geometric properties. This would be a formal instantiation of Wheeler's vision: deriving geometry from information-theoretic axioms.
-</p>
-
-<h2>References</h2>
+<p>The path forward is concrete. The single most enabling next step is to construct the random-walk (heat-kernel) operator on the causal-set graph Laplacian, from which $P(t)$ becomes a computed object rather than an abstract input; the spectral-dimension definition is already written to consume exactly such a $P$. With that operator in place, the bit-count placeholder becomes a problem in geometric probability over sprinklings — the most tractable of the three — and the dimensional-reduction placeholder becomes a question about the short- and long-time asymptotics of a concrete heat trace. Only "law without law" lies genuinely beyond the horizon, where formalization must wait for physics to supply a statement worth proving. That the module distinguishes these regimes by typechecking rather than by overclaiming is exactly the discipline the Yang–Mills target demands: every dimension counted, none assumed, and every gap honestly named.</p>
 
 <ol>
-<li>J. A. Wheeler, "Pregeometry: Motivations and Prospects," in <em>Quantum Theory and Gravitation</em>, ed. A. R. Marlow, Academic Press, 1980.</li>
-<li>S. Carlip, "Dimension and Dimensional Reduction in Quantum Gravity," <em>Class. Quantum Grav.</em> <strong>34</strong> (2017) 193001; arXiv:1705.05417.</li>
-<li>J. Ambjørn, J. Jurkiewicz, R. Loll, "Spectral Dimension of the Universe," <em>Phys. Rev. Lett.</em> <strong>95</strong> (2005) 171301.</li>
+<li>J. Ambjørn, J. Jurkiewicz, and R. Loll, "Spectral Dimension of the Universe," <em>Phys. Rev. Lett.</em> <strong>95</strong> (2005) 171301. DOI: 10.1103/PhysRevLett.95.171301.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

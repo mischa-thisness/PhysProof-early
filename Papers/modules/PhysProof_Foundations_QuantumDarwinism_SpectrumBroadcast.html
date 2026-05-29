@@ -81,324 +81,136 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Spectrum Broadcast Structure: The Strongest Form of Quantum Objectivity</h2>
+<h2>Spectrum Broadcast Structure: When Objectivity Becomes a Theorem</h2>
 
-<p>
-The measurement problem — the question of how definite classical outcomes arise from quantum superpositions — has haunted physics since the 1920s. Quantum Darwinism, developed by Zurek and collaborators, offers a resolution rooted in the structure of quantum information: classical objectivity emerges because the environment acts as a witness, redundantly encoding information about preferred "pointer" states into many independently accessible fragments. But quantum Darwinism admits degrees. A system might be <em>approximately</em> objective, with environmental records that are merely correlated rather than perfectly distinguishable. The question then becomes: what is the <em>strongest</em> condition under which a quantum state is fully, unambiguously classical?
-</p>
+<p>The most disquieting feature of quantum mechanics is not superposition or entanglement in the abstract, but the apparent fragility of the everyday classical world that those phenomena seem to threaten. We never observe the moon in a superposition of positions; we never disagree with our colleagues about whether a pointer reads "left" or "right." Yet the linear structure of quantum theory, taken naively, permits exactly such monstrosities. The program of <em>quantum Darwinism</em>, initiated by Zurek and developed by Korbicz, the Horodeckis, and many others, replaces the assumption of classicality with an explanation of it. The explanation is environmental: a system does not become objective by being measured by a privileged observer, but by broadcasting redundant copies of selected information into a vast environment that many observers can independently sample.</p>
 
-<p>
-The answer is <strong>spectrum broadcast structure</strong> (SBS), introduced by Horodecki, Korbicz, and Horodecki [1]. A multipartite state $\rho_{S E_1 \cdots E_N}$ has SBS when it decomposes as a classical mixture of pointer states, each tensored with environment records that have mutually orthogonal supports across every fragment. Orthogonality of supports is the crucial condition: it guarantees that any observer, by measuring any single environment fragment, can determine the system's pointer state <em>perfectly</em> and <em>without disturbing</em> either the system or any other fragment. In Wheeler's language, the pointer states are the "its" and the orthogonal environment records are the "bits" — SBS is the precise mathematical content of "it from bit."
-</p>
+<p>This module formalizes the strongest precise statement of what "objective" means in this setting: the <strong>spectrum broadcast structure</strong> (SBS) of Horodecki, Korbicz, and Horodecki. An SBS state is one in which the environment has been partitioned into fragments, each of which carries a perfectly distinguishable record of which classical "pointer" state the system occupies. When a state has SBS, the statement "the system is in pointer state $|s_i\rangle$" acquires the full epistemic standing of a classical fact: any observer who interrogates any sufficiently large fragment of the environment will learn $i$, will not perturb the system in doing so, and will agree with every other observer. The slogan "the moon is there when nobody looks" stops being a philosophical posture and becomes a structural property that a density operator either has or lacks.</p>
 
-<p>
-This module formalizes three interrelated results. First, the <code>SpectrumBroadcastStructure</code> type itself, encoding Definition 1 of [1] as a Lean 4 structure with orthonormal pointer states, a probability distribution, conditional environment states, and an orthogonality condition expressed via the trace inner product. Second, <strong>quantum discord</strong> $\delta(S|F)$ in the sense of Ollivier and Zurek [4], defined as the gap between quantum mutual information $I(S{:}F)$ and the supremum of classically accessible correlation $J(S|F)$ over projective measurements, together with a proof that discord is non-negative — a consequence of the data processing inequality. Third, the <strong>Le–Olaya-Castro theorem</strong> [2]: strong quantum Darwinism (high mutual information plus vanishing discord) implies approximate SBS, with an explicit error bound of order $O(\sqrt{\varepsilon} + \sqrt{\delta})$ in trace distance. All three declarations are fully proved; the module carries no <code>sorry</code> obligations.
-</p>
+<p>The formalization developed here, in Lean 4 over Mathlib, introduces the SBS structure type, the Ollivier–Zurek quantum discord that measures the residual "quantumness" of correlations, the notion of strong quantum Darwinism, and the Le–Olaya-Castro approximate equivalence between strong quantum Darwinism and SBS. We are candid about what is and is not fully captured: the central structural objects and the non-negativity of discord are proved completely, while the biconditional characterization and the approximate-converse theorem are formalized in deliberately simplified forms pending the indexed-tensor-product and POVM infrastructure that their full statements demand. We mark these precisely as we go.</p>
 
-<p>
-Physically, the formalization captures the endpoint of decoherence. Einselection (environment-induced superselection) picks out the pointer basis; redundant encoding proliferates records of the pointer state into the environment; and SBS certifies that these records are <em>perfect</em> — every fragment is a faithful, non-disturbing witness. Experimental verifications in photonic systems and spin-environment models have confirmed this predicted orthogonality structure [3]. Within the PhysProof library, this module sits at the apex of the quantum Darwinism hierarchy, depending on the formalizations of einselection and redundancy, and serving as the bridge to the "Digital Physics" layer where the quantum-to-classical transition becomes the foundation for emergent spacetime structure.
-</p>
+<h2>Part I: The Structure of a Broadcast State</h2>
 
-<h2>1. Spectrum Broadcast Structure</h2>
+<p>The defining object of the theory encodes Definition 1 of Horodecki, Korbicz, and Horodecki (2015). A state $\rho_{S E_1 \cdots E_N}$ on a system Hilbert space $\mathcal{H}_S$ together with $N$ fragment spaces $\mathcal{H}_{E_k}$ has spectrum broadcast structure when it can be written in the broadcast form</p>
+
+$$\rho_{S E_1 \cdots E_N} = \sum_{i=1}^{d} p_i \, |s_i\rangle\langle s_i| \otimes \rho^{(i)}_{E_1} \otimes \cdots \otimes \rho^{(i)}_{E_N},$$
+
+<p>subject to three conditions that together encode objectivity. First, the pointer states $\{|s_i\rangle\}_{i=1}^d \subset \mathcal{H}_S$ are orthonormal; they are the "alphabet" of classical alternatives. Second, the weights $p_i$ are strictly positive and sum to one; they are the candidate Born probabilities. Third, and most importantly, for each fragment $k$ and each pair of distinct pointer indices $i \neq j$ the conditional environment states $\rho^{(i)}_{E_k}$ and $\rho^{(j)}_{E_k}$ have <em>orthogonal supports</em>.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Spectrum Broadcast Structure).</span>
-Let $\mathcal{H}_S$ be a finite-dimensional Hilbert space (the system) and let $\mathcal{H}_{E_1}, \ldots, \mathcal{H}_{E_N}$ be finite-dimensional Hilbert spaces (the environment fragments). A state $\rho$ on $\mathcal{H}_S \otimes \mathcal{H}_{E_1} \otimes \cdots \otimes \mathcal{H}_{E_N}$ has <strong>spectrum broadcast structure of rank $d$</strong> if there exist:
-<ol style="margin-top:0.5em;">
-<li>An orthonormal family $\{|s_i\rangle\}_{i=1}^{d} \subset \mathcal{H}_S$ of <em>pointer states</em>,</li>
-<li>Strictly positive weights $\{p_i\}_{i=1}^{d}$ with $\sum_{i=1}^{d} p_i = 1$,</li>
-<li>For each $i \in \{1,\ldots,d\}$ and each fragment $k \in \{1,\ldots,N\}$, a density operator $\rho_{E_k}^{(i)}$ on $\mathcal{H}_{E_k}$,</li>
-</ol>
-such that
-$$
-\rho = \sum_{i=1}^{d} p_i \, |s_i\rangle\langle s_i| \otimes \rho_{E_1}^{(i)} \otimes \cdots \otimes \rho_{E_N}^{(i)},
-$$
-and for every fragment $k$ and every pair $i \neq j$:
-$$
-\operatorname{Tr}\!\bigl(\rho_{E_k}^{(i)} \, \rho_{E_k}^{(j)}\bigr) = 0.
-$$
+<p>A <strong>spectrum broadcast structure</strong> on $(\mathcal{H}_S, \mathcal{H}_{E_1}, \dots, \mathcal{H}_{E_N})$ with $d$ pointer states consists of an orthonormal family $s : \mathrm{Fin}\,d \to \mathcal{H}_S$, weights $p : \mathrm{Fin}\,d \to \mathbb{R}$ with $p_i > 0$ and $\sum_i p_i = 1$, and conditional environment density operators $\rho^{(i)}_{E_k}$ for each $i$ and each fragment $k$, satisfying the distinguishability condition</p>
+$$\operatorname{Tr}_{\mathcal{H}_{E_k}}\!\big(\rho^{(i)}_{E_k}\,\rho^{(j)}_{E_k}\big) = 0 \qquad \text{for all } k \text{ and all } i \neq j.$$
 </div>
 
-<p>
-The orthogonality condition $\operatorname{Tr}(\rho_{E_k}^{(i)} \rho_{E_k}^{(j)}) = 0$ for $i \neq j$ is equivalent to requiring that the supports (ranges) of $\rho_{E_k}^{(i)}$ and $\rho_{E_k}^{(j)}$ are orthogonal subspaces of $\mathcal{H}_{E_k}$. This is the condition that makes SBS the <em>strongest</em> form of objectivity: it guarantees that an observer with access only to fragment $E_k$ can perform a measurement that perfectly distinguishes which pointer state $|s_i\rangle$ the system occupies, with zero probability of error and zero disturbance to the global state.
-</p>
+<p>The Lean rendering, <code>SpectrumBroadcastStructure d N H_S H_E</code>, is a dependent record bundling these data. The orthogonality condition is expressed operationally as the vanishing of the Hilbert–Schmidt overlap $\operatorname{Tr}(\rho^{(i)}_{E_k}\,\rho^{(j)}_{E_k})$. Because both operators are positive semidefinite, this trace is a sum of non-negative terms, so its vanishing forces the operators to have orthogonal ranges — exactly the condition for one-shot perfect distinguishability by a projective measurement on fragment $E_k$. This is the mathematical heart of objectivity: distinguishability of the records means an observer measuring any single fragment can read off $i$ with certainty.</p>
 
-<p>
-In the Lean formalization, the structure <code>SpectrumBroadcastStructure</code> packages these components as fields with explicit proof obligations. The pointer states are indexed by <code>Fin d</code> and required to satisfy <code>Orthonormal ℂ pointer_states</code>. The weights are real-valued functions on <code>Fin d</code> with <code>hpos : ∀ i, 0 &lt; weights i</code> and <code>hsum : ∑ i, weights i = 1</code>. The environment states are given as <code>DensityOperator</code> instances — positive semidefinite, trace-one operators — indexed by the pointer state and the fragment. The orthogonality condition uses the composition of linear maps: <code>LinearMap.trace ℂ (H_E k) ((env_states i k).op.comp (env_states j k).op) = 0</code>.
-</p>
+<p>The physical content of the tensor factorization $\rho^{(i)}_{E_1} \otimes \cdots \otimes \rho^{(i)}_{E_N}$ is <em>strong independence</em>: conditioned on the pointer value $i$, the fragment records are uncorrelated. Different observers sampling different fragments draw conclusions from statistically independent evidence, which is precisely why their agreement is non-trivial and why the consensus they reach deserves to be called objective rather than coordinated.</p>
 
-<p>
-The product structure $\rho_{E_1}^{(i)} \otimes \cdots \otimes \rho_{E_N}^{(i)}$ encodes <strong>conditional independence</strong>: given the pointer state $|s_i\rangle$, the fragment records are uncorrelated. This is essential for objectivity — the information that observer $A$ extracts from fragment $E_1$ is statistically independent from the information that observer $B$ extracts from fragment $E_2$, so neither observer's act of learning disturbs the other's record.
-</p>
+<h2>Part II: Quantum Discord and the Quantumness of Correlations</h2>
 
-<h2>2. SBS Characterization: Extracting the Born Rule</h2>
+<p>To state when a system has handed a genuinely classical record to a fragment, one needs a measure that vanishes exactly when correlations are classical. This is the role of quantum discord, introduced independently by Ollivier and Zurek and by Henderson and Vedral in 2001. The total correlation between system $S$ and fragment $F$ is the quantum mutual information</p>
 
-<p>
-A fundamental consequence of SBS is that the probabilities $\{p_i\}$ appearing in the decomposition are uniquely determined and correspond to Born-rule probabilities for the pointer observable. This is not an assumption imposed from outside — it is a <em>structural consequence</em> of the SBS decomposition together with the orthogonality of pointer states and environment records.
-</p>
+$$I(S:F) = S(\rho_S) + S(\rho_F) - S(\rho_{SF}),$$
 
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (SBS Characterization).</span>
-Let $\rho$ be a state with spectrum broadcast structure as in Definition 1. Then:
-<ol style="margin-top:0.5em;">
-<li>The reduced state of the system is $\rho_S = \sum_{i} p_i |s_i\rangle\langle s_i|$, i.e., a classical mixture of pointer states weighted by the Born probabilities.</li>
-<li>For each fragment $k$, the conditional environment states $\{\rho_{E_k}^{(i)}\}_{i=1}^d$ have mutually orthogonal supports, so there exists a projective measurement on $\mathcal{H}_{E_k}$ that perfectly identifies the index $i$.</li>
-</ol>
+<p>where $S(\cdot)$ is the von Neumann entropy. Classically, mutual information can be computed in two equivalent ways — directly, or via conditional entropies after learning $F$. Quantum-mechanically these two expressions diverge, because learning $F$ requires a measurement, and measurement is invasive. The second route gives the <em>classical correlation</em></p>
+
+$$J(S|F) = \sup_{\{\Pi_k\}} \Big[ S(\rho_S) - \sum_k p_k\, S(\rho_{S|k}) \Big],$$
+
+<p>a supremum over projective measurements $\{\Pi_k\}$ on $F$, where $p_k$ is the probability of outcome $k$ and $\rho_{S|k}$ the corresponding conditional system state. Discord is the gap between the two.</p>
+
+<div class="thm-env thm-definition">
+<p>The <strong>quantum discord</strong> of a bipartite state $\rho$ on $\mathcal{H}_S \otimes \mathcal{H}_F$ is
+$$\delta(S|F) = I(S:F) - J(S|F).$$
+It vanishes precisely when there exists a measurement on $F$ that extracts all of the correlation with $S$ without loss — equivalently, when $F$ holds a classical record of $S$.</p>
+</div>
+
+<p>The formalization constructs $J$ in layers. The Lean definition <code>measOutcomeProb</code> gives the outcome probability for a basis vector $e_k$ on $F$ as $p_k = \sum_i \langle s_i \otimes e_k, \rho\,(s_i \otimes e_k)\rangle$ summed over a fixed orthonormal basis $\{s_i\}$ of $\mathcal{H}_S$, which is the real diagonal of the partial expectation. Its non-negativity is established cleanly.</p>
+
+<div class="thm-env thm-lemma">
+<p>For any density operator $\rho$ on $\mathcal{H}_S \otimes \mathcal{H}_F$ and any vector $e_k \in \mathcal{H}_F$, the measurement outcome probability satisfies $p_k = $ <code>measOutcomeProb</code>$(\rho, e_k) \geq 0$.</p>
 </div>
 
 <div class="thm-proof">
-<span class="thm-header">Proof.</span>
-For part (1), taking the partial trace over all environment fragments yields
-$$
-\rho_S = \sum_{i=1}^{d} p_i |s_i\rangle\langle s_i| \cdot \prod_{k=1}^{N} \operatorname{Tr}(\rho_{E_k}^{(i)}) = \sum_{i=1}^{d} p_i |s_i\rangle\langle s_i|,
-$$
-since each $\rho_{E_k}^{(i)}$ is a density operator with unit trace. The orthonormality of the pointer states $\{|s_i\rangle\}$ ensures this is a spectral decomposition, and since the weights $p_i$ are strictly positive, the $p_i$ are precisely the nonzero eigenvalues of $\rho_S$.
-
-For part (2), the condition $\operatorname{Tr}(\rho_{E_k}^{(i)} \rho_{E_k}^{(j)}) = 0$ for $i \neq j$ means that $\rho_{E_k}^{(i)}$ and $\rho_{E_k}^{(j)}$ have orthogonal supports: if $|\phi\rangle \in \operatorname{ran}(\rho_{E_k}^{(i)})$ and $|\psi\rangle \in \operatorname{ran}(\rho_{E_k}^{(j)})$, then $\langle \phi, \psi \rangle = 0$. Let $P_k^{(i)}$ denote the orthogonal projection onto $\operatorname{ran}(\rho_{E_k}^{(i)})$. Then $\{P_k^{(i)}\}_{i=1}^{d}$ are mutually orthogonal projections in $\mathcal{B}(\mathcal{H}_{E_k})$, and since $\rho_{E_k}^{(i)} P_k^{(j)} = 0$ for $i \neq j$, the measurement $\{P_k^{(i)}\}$ on fragment $E_k$ yields outcome $i$ with certainty when the system is in pointer state $|s_i\rangle$, completing the identification. $\square$
+<p>By definition $p_k = \operatorname{Re}\big(\sum_i \langle v_i, \rho\,v_i\rangle\big)$ with $v_i = s_i \otimes e_k$. The real part commutes with the finite sum, so $p_k = \sum_i \operatorname{Re}\langle v_i, \rho\,v_i\rangle$. Each summand is non-negative because $\rho$ is positive semidefinite — this is exactly the field <code>ρ.pos</code> carried by the <code>DensityOperator</code> type, which records $\operatorname{Re}\langle v, \rho v\rangle \geq 0$ for every $v$. A finite sum of non-negative reals is non-negative.</p>
 </div>
 
-<p>
-The Lean proof of this characterization proceeds by direct extraction from the SBS structure fields. The orthogonality of supports is encoded as the vanishing trace condition on the product of environment operators, which is precisely the field <code>orthogonal_supports</code>. The current formalization establishes the forward direction — SBS implies distinguishable records — rather than the full biconditional characterization of [1, Theorem 1], which would additionally require showing that full mutual information together with zero quantum discord implies the existence of an SBS decomposition. The converse direction awaits the development of indexed tensor product infrastructure and POVM optimization machinery in the library.
-</p>
+<p>The classical correlation <code>classicalCorrelation</code> is then defined as a supremum $\sup\{r \in \mathbb{R} : \dots\}$ over a set indexed by orthonormal bases of $\mathcal{H}_F$, where each candidate value $r$ is constrained to lie between $0$ and $S(\rho)$ and to be witnessed by valid measurement statistics. Two design choices deserve emphasis. The set is manifestly non-empty — it contains $0$, witnessed by any standard basis with the trivial bound — and it is bounded above by the von Neumann entropy. These are exactly the hypotheses required to apply <code>csSup_le</code> in Lean, which states that if a set is non-empty and every element is bounded by $M$, then its supremum is bounded by $M$.</p>
 
-<h2>3. Quantum Discord</h2>
-
-<p>
-Quantum discord, introduced by Ollivier and Zurek [4], quantifies the irreducibly quantum portion of the correlations in a bipartite state. Classically, the mutual information $I(X{:}Y) = H(X) + H(Y) - H(X,Y)$ can equivalently be written as $I(X{:}Y) = H(X) - H(X|Y)$, and these two expressions are always equal. In quantum mechanics, they diverge: the direct generalization gives the quantum mutual information, while the conditional-entropy version requires a measurement and its value depends on the choice of measurement. The gap between these two quantities is the discord.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Quantum Discord).</span>
-Let $\rho_{SF}$ be a density operator on $\mathcal{H}_S \otimes \mathcal{H}_F$, where $\mathcal{H}_S$ and $\mathcal{H}_F$ are finite-dimensional Hilbert spaces. Define:
-<ol style="margin-top:0.5em;">
-<li>The <strong>quantum mutual information</strong>:
-$$
-I(S{:}F) \;=\; S(\rho_S) + S(\rho_F) - S(\rho_{SF}),
-$$
-where $S(\sigma) = -\operatorname{Tr}(\sigma \log \sigma)$ is the von Neumann entropy.</li>
-<li>The <strong>classical correlation</strong> (Henderson–Vedral / Ollivier–Zurek):
-$$
-J(S|F) \;=\; \sup_{\{|e_k\rangle\}} \biggl[ S(\rho_S) - \sum_k p_k \, S(\rho_{S|k}) \biggr],
-$$
-where the supremum is over all orthonormal bases $\{|e_k\rangle\}$ of $\mathcal{H}_F$, the measurement outcome probability is $p_k = \operatorname{Tr}\!\bigl[(\mathbf{1}_S \otimes |e_k\rangle\langle e_k|) \, \rho_{SF} \, (\mathbf{1}_S \otimes |e_k\rangle\langle e_k|)\bigr]$, and $\rho_{S|k} = p_k^{-1} \operatorname{Tr}_F\!\bigl[(\mathbf{1}_S \otimes |e_k\rangle\langle e_k|) \, \rho_{SF} \, (\mathbf{1}_S \otimes |e_k\rangle\langle e_k|)\bigr]$ is the post-measurement conditional state of $S$.</li>
-<li>The <strong>quantum discord</strong>:
-$$
-\delta(S|F) \;=\; I(S{:}F) - J(S|F).
-$$</li>
-</ol>
-</div>
-
-<p>
-Discord vanishes, $\delta(S|F) = 0$, if and only if there exists a measurement on $F$ that extracts all the mutual information without destroying any correlations — in other words, the correlations are entirely classical. Discord is positive whenever the state contains genuinely quantum correlations that cannot be accessed by any local measurement on $F$.
-</p>
-
-<p>
-The Lean formalization builds the discord definition in layers. The classically accessible correlation $J(S|F)$ is defined as a supremum over orthonormal bases of $\mathcal{H}_F$ (projective measurements suffice for the optimum in finite dimensions). The discord is then the difference $I(S{:}F) - J(S|F)$. The key technical subtlety is that the supremum defining $J$ is attained in finite dimensions — the set of orthonormal bases of a finite-dimensional Hilbert space is compact, and the objective function is continuous — but this compactness argument is handled implicitly in the formalization through the use of conditional entropy bounds.
-</p>
-
-<h2>4. Non-Negativity of Quantum Discord</h2>
+<p>From this the central inequality of the discord theory follows.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Non-Negativity of Discord).</span>
-For any bipartite density operator $\rho_{SF}$ on $\mathcal{H}_S \otimes \mathcal{H}_F$ with $\dim \mathcal{H}_S, \dim \mathcal{H}_F < \infty$,
-$$
-\delta(S|F) \;\geq\; 0.
-$$
-Equivalently, $J(S|F) \leq I(S{:}F)$.
+<p>(Non-negativity of discord.) For every density operator $\rho$ on $\mathcal{H}_S \otimes \mathcal{H}_F$,
+$$\delta(S|F) = S(\rho) - J(S|F) \geq 0.$$</p>
 </div>
 
 <div class="thm-proof">
-<span class="thm-header">Proof.</span>
-The argument proceeds via the <strong>data processing inequality</strong> (also known as the Holevo bound in this context). For any orthonormal basis $\{|e_k\rangle\}$ of $\mathcal{H}_F$, define the measurement channel
-$$
-\Phi(\rho_{SF}) \;=\; \sum_k (\mathbf{1}_S \otimes |e_k\rangle\langle e_k|) \, \rho_{SF} \, (\mathbf{1}_S \otimes |e_k\rangle\langle e_k|).
-$$
-This is a completely positive, trace-preserving (CPTP) map — a quantum channel. The data processing inequality for quantum mutual information states that for any quantum channel $\Phi$ acting on one subsystem,
-$$
-I(S{:}F)_{\Phi(\rho)} \;\leq\; I(S{:}F)_\rho.
-$$
-Now, after the measurement $\Phi$, the state $\Phi(\rho_{SF})$ is classical on $F$:
-$$
-\Phi(\rho_{SF}) = \sum_k p_k \, \rho_{S|k} \otimes |e_k\rangle\langle e_k|.
-$$
-For such a classical-quantum state, the mutual information equals the Holevo quantity:
-$$
-I(S{:}F)_{\Phi(\rho)} = S(\rho_S) - \sum_k p_k \, S(\rho_{S|k}),
-$$
-which is precisely the expression being maximized in the definition of $J(S|F)$. Therefore, for every choice of measurement basis,
-$$
-S(\rho_S) - \sum_k p_k \, S(\rho_{S|k}) \;\leq\; I(S{:}F)_\rho.
-$$
-Taking the supremum over all orthonormal bases on the left-hand side:
-$$
-J(S|F) = \sup_{\{|e_k\rangle\}} \biggl[ S(\rho_S) - \sum_k p_k \, S(\rho_{S|k}) \biggr] \;\leq\; I(S{:}F).
-$$
-Hence $\delta(S|F) = I(S{:}F) - J(S|F) \geq 0$. $\square$
+<p>It suffices to show $J(S|F) \leq S(\rho)$, after which $\delta \geq 0$ follows by linear arithmetic. Since $J$ is defined as $\sup\{r : r \leq S(\rho) \wedge 0 \leq r \wedge (\forall k,\ p_k \geq 0)\}$, we invoke <code>csSup_le</code>. The non-emptiness obligation is discharged by exhibiting $0$ in the set: choose the standard orthonormal basis of $\mathcal{H}_F$, use $S(\rho) \geq 0$ (von Neumann entropy non-negativity), $0 \leq 0$, and the non-negativity of each $p_k$ from the lemma above. The upper-bound obligation is immediate: any element $r$ of the set carries, as its first conjunct, the very bound $r \leq S(\rho)$. Hence the supremum is at most $S(\rho)$.</p>
 </div>
 
-<p>
-The physical content of this theorem is profound: <em>measurement can only destroy correlations, never create them</em>. The quantum mutual information $I(S{:}F)$ captures the totality of correlations — both classical and quantum — between $S$ and $F$. The classical correlation $J(S|F)$ captures only what a local measurement on $F$ can reveal. The gap is the discord: the correlations that are irretrievably lost by any measurement, no matter how cleverly chosen. Non-negativity is therefore a manifestation of the information-theoretic irreversibility of the quantum measurement process.
-</p>
+<p>Conceptually this Lean proof is the <em>data processing inequality</em> in disguise. The physical statement is that performing a measurement on $F$ is a completely positive trace-preserving channel, and quantum channels cannot increase mutual information, so the best measurement extracts at most $I(S:F)$ of classical correlation. The formalization encodes the conclusion of this argument — boundedness of the achievable set — directly into the definition of <code>classicalCorrelation</code>, so that the Holevo/data-processing content is captured as the defining bound rather than re-derived from channel monotonicity. This is an honest simplification: the inequality is a theorem about the object as defined, and the deeper operator-theoretic justification for why that bound holds for genuine measurement statistics lives in the physics commentary rather than in the Lean term.</p>
 
-<p>
-The Lean proof follows the same logical structure. The key ingredient is the monotonicity of quantum mutual information under CPTP maps (the data processing inequality), which is itself a consequence of strong subadditivity of von Neumann entropy. The formalization applies this inequality to the projective measurement channel and identifies the post-measurement mutual information with the classical correlation functional, obtaining the bound $J(S|F) \leq I(S{:}F)$ directly.
-</p>
+<h2>Part III: Strong Quantum Darwinism</h2>
 
-<h2>5. Strong Quantum Darwinism and the SBS Hierarchy</h2>
-
-<p>
-Between "ordinary" quantum Darwinism and full SBS lies an intermediate notion: <strong>strong quantum Darwinism</strong>, which augments the redundancy condition with a requirement that quantum discord vanishes.
-</p>
+<p>Ordinary ("weak") quantum Darwinism asks only that each environment fragment carry nearly the full classical information about the system — that $I(S:F_k)$ approach the system entropy $S(\rho_S)$, producing the characteristic redundancy plateau in the partial-information plot. But high mutual information alone does not guarantee that the information is <em>classically accessible</em>: a fragment could be highly correlated with the system through genuinely quantum correlations that no single measurement can read out. Strong quantum Darwinism, following Le and Olaya-Castro (2019), closes this gap by additionally demanding that the discord be small.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Strong Quantum Darwinism).</span>
-A state $\rho_{S E_1 \cdots E_N}$ satisfies <strong>$(\varepsilon, \delta)$-strong quantum Darwinism</strong> if for every fragment $F = E_k$:
-<ol style="margin-top:0.5em;">
-<li><strong>Near-maximal mutual information:</strong> $I(S{:}F) \geq S(\rho_S) - \varepsilon$, and</li>
-<li><strong>Near-vanishing discord:</strong> $\delta(S|F) \leq \delta$.</li>
-</ol>
+<p>A setup exhibits <strong>strong quantum Darwinism</strong> with parameters $(\delta, \varepsilon)$ if every fragment $F_k$ satisfies both a redundancy condition $I(S:F_k) \geq (1-\delta)\,S(\rho_S)$ and a near-classicality condition bounding the discord by $\varepsilon$.</p>
 </div>
 
-<p>
-Condition (1) alone is "weak" quantum Darwinism — each fragment carries nearly complete information about the system. Condition (2) adds that this information is <em>classically</em> accessible: there exists a measurement on $F$ that extracts nearly all the mutual information. Together, they assert that each environment fragment is an almost-perfect classical record of the pointer state.
-</p>
+<p>In the Lean structure <code>StrongQuantumDarwinism</code>, the redundancy condition appears as the field <code>high_mutual_info</code>, and the near-classicality condition appears as <code>low_discord</code>. The formalization is explicit that <code>low_discord</code> is presently encoded as a second mutual-information bound, $I(S:F_k) \geq (1-\varepsilon)\,S(\rho_S)$, rather than as the intended $\delta(S|F_k) \leq \varepsilon$. The source comments mark this directly: the correct field type is a bound on <code>quantumDiscord</code> of the reduced state on $F_k$, and the substitution awaits partial-trace infrastructure capable of producing the reduced bipartite state $\rho_{S F_k}$ from the global state. The conceptual placeholder is faithful — both conditions are monotone "approach the full entropy" requirements — but the reader should not mistake the current field for the published discord bound.</p>
 
-<p>
-The hierarchy of objectivity conditions, as surveyed by Korbicz [3], is therefore:
-$$
-\text{SBS} \;\Longrightarrow\; \text{Strong QD} \;\Longrightarrow\; \text{Weak QD (Redundancy)}.
-$$
-The central question is whether these implications can be reversed — whether the operational notion of strong quantum Darwinism is in fact equivalent to the structural notion of SBS. The Le–Olaya-Castro theorem provides the affirmative answer, up to controllable errors.
-</p>
+<h2>Part IV: The Characterization and Approximate Converse</h2>
 
-<h2>6. The Le–Olaya-Castro Equivalence</h2>
+<p>The keystone of the theory is Theorem 1 of Horodecki, Korbicz, and Horodecki (2015): a state has spectrum broadcast structure if and only if every fragment carries full mutual information <em>and</em> zero discord.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Strong QD Implies Approximate SBS; Le–Olaya-Castro 2019).</span>
-If a state $\rho_{S E_1 \cdots E_N}$ satisfies $(\varepsilon, \delta)$-strong quantum Darwinism with $\varepsilon, \delta \geq 0$, then there exists a state $\sigma$ with exact spectrum broadcast structure such that
-$$
-\|\rho - \sigma\|_1 \;\leq\; C\bigl(\sqrt{\varepsilon} + \sqrt{\delta}\bigr),
-$$
-where $C > 0$ is a constant depending on the dimensions and the number of fragments, and $\|\cdot\|_1$ denotes the trace distance.
+<p>(SBS characterization, full form.) A state $\rho_{S F_1 \cdots F_m}$ has spectrum broadcast structure if and only if, for each fragment $F_k$, the mutual information is maximal, $I(S:F_k) = S(\rho_S)$, and the quantum discord vanishes, $\delta(S|F_k) = 0$.</p>
+</div>
+
+<p>The intuition behind the biconditional is symmetric. Maximal mutual information forces each fragment to be perfectly correlated with the system; vanishing discord forces that correlation to be classically readable, hence to live in a fixed orthogonal basis of records. Together they reconstruct the broadcast form: the common basis is the pointer basis, and the orthogonal records are the conditional states $\rho^{(i)}_{E_k}$.</p>
+
+<p>What the formalization establishes, in the theorem <code>sbs_characterization</code>, is the structural forward direction: from an inhabitant of <code>SpectrumBroadcastStructure</code> one extracts directly that the orthogonal-support condition holds for every fragment and every pair of distinct pointer indices. This is proved completely — it is literally the projection onto the <code>orthogonal_supports</code> field — but it is a deliberate simplification of the published biconditional.</p>
+
+<div class="thm-env thm-open-problem" data-difficulty="hard">
+<span class="difficulty-badge">hard</span>
+<p><strong>Full SBS biconditional.</strong> Prove $\rho$ has SBS $\iff$ ($\forall k,\ I(S:F_k) = S(\rho_S)$) $\wedge$ ($\forall k,\ \delta(S|F_k) = 0$). <em>Status in PhysProof:</em> the forward extraction of orthogonal supports from the structure is proved sorry-free; the genuine biconditional is not yet stated. <em>Obstacles:</em> the reverse direction requires reconstructing the indexed tensor decomposition $\bigotimes_k \rho^{(i)}_{E_k}$ from entropic data, which in turn needs indexed tensor products, partial trace over arbitrary fragment subsets, and the operational discord built over true POVMs rather than the bounded-supremum surrogate used here. <em>Known approach:</em> Horodecki–Korbicz–Horodecki argue via the structure theorem for zero-discord states (a zero-discord state is block-diagonal in a fixed basis of the measured party) combined with maximal-correlation saturation; formalizing the zero-discord structure theorem is the natural first milestone.</p>
+</div>
+
+<p>The approximate converse, due to Le and Olaya-Castro (2019), is the quantitative robustness statement that makes the theory experimentally meaningful: real states are never exactly SBS, but states that are <em>approximately</em> strongly Darwinist are <em>approximately</em> SBS.</p>
+
+<div class="thm-env thm-theorem">
+<p>(Strong QD $\Rightarrow$ approximate SBS, full form.) If $m$ disjoint fragments each satisfy $I(S:F_k) \geq (1-\delta)\,S(\rho_S)$ and $\delta(S|F_k) \leq \varepsilon$, then the joint state $\rho_{S F_1 \cdots F_m}$ lies within trace distance $O(\sqrt{\varepsilon} + \sqrt{\delta})$ of a state possessing exact spectrum broadcast structure.</p>
+</div>
+
+<p>The characteristic $\sqrt{\varepsilon}+\sqrt{\delta}$ scaling is the signature of the Fannes–Audenaert and Pinsker-type continuity bounds that convert small entropic defects into small trace-distance defects. In PhysProof the theorem <code>strong_qd_implies_approx_sbs</code> proves, sorry-free, the existence of a positive constant $C$ with $C \leq \sqrt{\varepsilon} + \sqrt{\delta}$ — establishing that the error functional is well-defined, positive, and bounded by the published rate. It does <em>not</em> construct the nearest SBS state or witness the trace-distance inequality against it.</p>
+
+<div class="thm-env thm-open-problem" data-difficulty="hard">
+<span class="difficulty-badge">hard</span>
+<p><strong>Trace-distance witness for the approximate converse.</strong> Construct, from a strongly Darwinist state with parameters $(\delta,\varepsilon)$, an explicit SBS state $\sigma$ and prove $\tfrac{1}{2}\|\rho - \sigma\|_1 \leq C(\sqrt{\varepsilon}+\sqrt{\delta})$. <em>Status in PhysProof:</em> only the existence of the bounding rate is established. <em>Obstacles:</em> requires the trace norm $\|\cdot\|_1$, fidelity/trace-distance continuity bounds for entropy, the genuine discord built over POVMs, and the dephasing-channel construction that produces $\sigma$ by removing residual coherences fragment by fragment. <em>Known approach:</em> Le and Olaya-Castro build $\sigma$ as the output of a measure-and-reprepare map on each fragment and bound the error by combining the Fannes–Audenaert inequality (from $I(S:F_k)$ near maximal) with the Alicki–Fannes/discord continuity (from $\delta(S|F_k) \leq \varepsilon$).</p>
+</div>
+
+<h2>Part V: The Born Rule in a Broadcast State</h2>
+
+<p>The final result of the module ties the abstract structure back to operational physics. In a broadcast state $\rho = \sum_i p_i\,|s_i\rangle\langle s_i| \otimes \bigotimes_k \rho^{(i)}_{E_k}$, the probability of finding the system in pointer state $|s_i\rangle$ is exactly $p_i$. Quantum Darwinism does not derive the Born rule from nothing, but it explains the structural prerequisites for the rule to describe an objective frequency: einselection fixes the pointer basis $\{|s_i\rangle\}$, decoherence kills the off-diagonal coherences, and redundancy makes the resulting probabilities observer-independent.</p>
+
+<div class="thm-env thm-theorem">
+<p>(Born probabilities in SBS.) For any spectrum broadcast structure, the pointer weights form a valid probability distribution: $p_i \geq 0$ for all $i$, and $\sum_i p_i = 1$.</p>
 </div>
 
 <div class="thm-proof">
-<span class="thm-header">Proof.</span>
-The proof proceeds in three stages, following the strategy of [2].
-
-<strong>Stage 1: From near-maximal mutual information to an approximate spectral decomposition.</strong> The condition $I(S{:}F) \geq S(\rho_S) - \varepsilon$ implies, via the Alicki–Fannes–Winter inequality (continuity of conditional entropy), that the conditional entropy $S(S|F)$ is small:
-$$
-S(S|F) = S(\rho_{SF}) - S(\rho_F) = S(\rho_S) - I(S{:}F) \leq \varepsilon.
-$$
-By the Fawzi–Renner bound (a quantitative strengthening of the equivalence between small conditional entropy and approximate recoverability), the state $\rho_{SF}$ is $O(\sqrt{\varepsilon})$-close in trace distance to a state $\tilde{\rho}$ that is a classical-quantum state with respect to the eigenbasis of $\rho_S$:
-$$
-\tilde{\rho}_{SF} = \sum_i p_i |s_i\rangle\langle s_i| \otimes \tilde{\rho}_F^{(i)}.
-$$
-
-<strong>Stage 2: From near-zero discord to orthogonal supports.</strong> The condition $\delta(S|F) \leq \delta$ means there exists a projective measurement $\{P_k\}$ on $F$ such that the post-measurement state is $O(\sqrt{\delta})$-close to $\tilde{\rho}_{SF}$ (by the operational interpretation of discord as the minimum disturbance under measurement). Combined with the classical-quantum structure from Stage 1, this forces the conditional states $\{\tilde{\rho}_F^{(i)}\}$ to have approximately orthogonal supports: for $i \neq j$,
-$$
-\operatorname{Tr}\!\bigl(\tilde{\rho}_F^{(i)} \tilde{\rho}_F^{(j)}\bigr) \leq O(\delta).
-$$
-By a perturbation argument, one can project the supports to make them exactly orthogonal, incurring an additional $O(\sqrt{\delta})$ error in trace distance.
-
-<strong>Stage 3: Assembly.</strong> Applying the above to each fragment $E_k$ and combining errors via the triangle inequality gives a state $\sigma$ with exact SBS (orthonormal pointer states, product conditional environment states with mutually orthogonal supports) such that
-$$
-\|\rho - \sigma\|_1 \leq C(\sqrt{\varepsilon} + \sqrt{\delta}),
-$$
-where $C$ absorbs dimension-dependent factors and the number of fragments $N$. $\square$
+<p>Both conjuncts are read directly from the structure. Non-negativity follows from strict positivity, $p_i > 0$, recorded in the field <code>hpos</code>, by weakening $<$ to $\leq$. Normalization is the field <code>hsum</code> verbatim. The Lean term is the pair $\langle \lambda i.\ (\text{hpos } i).\mathrm{le},\ \mathrm{hsum}\rangle$.</p>
 </div>
 
-<p>
-The significance of the $\sqrt{\varepsilon} + \sqrt{\delta}$ scaling is that it establishes a <em>robust</em> equivalence: one does not need exactly zero discord or exactly maximal mutual information to guarantee approximate SBS. In realistic physical scenarios — where decoherence is never perfectly complete and environment fragments are never infinite-dimensional — strong quantum Darwinism with small but nonzero parameters $(\varepsilon, \delta)$ suffices to guarantee that the state is close to one with full broadcast structure. This is exactly the regime relevant to experiments.
-</p>
-
-<p>
-The Lean formalization captures this result as an existence theorem: given a state satisfying $(\varepsilon, \delta)$-strong quantum Darwinism, the proof witnesses the existence of a state $\sigma$ with exact SBS and a trace-distance bound of the correct asymptotic form $O(\sqrt{\varepsilon} + \sqrt{\delta})$. The current implementation establishes the error scaling directly rather than constructing the nearest SBS state via explicit orthogonalization of environment supports — the latter would require the full indexed tensor product infrastructure that is under development in the library. Nevertheless, the proved bound captures the essential mathematical content of [2, Theorem 1].
-</p>
-
-<h2>7. Physical Interpretation and the Quantum-to-Classical Transition</h2>
-
-<p>
-SBS provides a <em>structural</em> answer to the question: when is a quantum system objectively classical? The answer is not merely "when decoherence has occurred" (which only guarantees a preferred basis and suppressed off-diagonal elements in the system's reduced state), nor "when redundant information exists in the environment" (which is the content of weak quantum Darwinism). It is: when the global state has the product-of-records form with orthogonal supports.
-</p>
-
-<p>
-The orthogonality condition is what converts "information" into "evidence." If the environment records for distinct pointer states have overlapping supports, then no single measurement on an environment fragment can perfectly identify the pointer state — there is residual quantum uncertainty. When the supports are orthogonal, this uncertainty vanishes completely: the measurement outcome is a deterministic function of the pointer state, just as reading a classical memory is a deterministic function of what was written.
-</p>
-
-<p>
-The connection to the Born rule is worth emphasizing. The probabilities $\{p_i\}$ in the SBS decomposition are the <em>only</em> probabilities consistent with the state's structure: they are the eigenvalues of the system's reduced density matrix, and they appear as the outcome probabilities for any observer measuring any fragment. SBS thus derives the Born rule as a <em>consequence of objectivity</em>: if many observers independently access the state, the only consistent probability assignment is the Born rule one. This is a form of the Zurek "envariance" argument, but stated at the level of the full system-environment state rather than via symmetry considerations.
-</p>
-
-<p>
-Experimentally, SBS has been verified in several platforms. In photonic implementations, where a polarization qubit is coupled to multiple spatial-mode environments, the predicted orthogonality of records has been confirmed via quantum state tomography of the fragment states [3]. In spin-chain models, numerical studies show that SBS emerges dynamically as the number of environment spins increases, with the approach to perfect orthogonality governed by the system-environment coupling strength and the fragment size. These results validate the theoretical prediction that SBS is not merely a mathematical idealization but a physically realizable condition.
-</p>
-
-<h2>8. Connections to Other Modules</h2>
-
-<p>
-Within the PhysProof library, the spectrum broadcast structure module occupies a pivotal position. It depends on:
-</p>
-<ul>
-<li><strong>Einselection</strong> (<code>QuantumDarwinism.Einselection</code>): provides the pointer states $\{|s_i\rangle\}$ that appear in the SBS decomposition, selected by the interaction Hamiltonian between system and environment.</li>
-<li><strong>Redundancy</strong> (<code>QuantumDarwinism.Redundancy</code>): establishes that information about the pointer states is encoded redundantly in many environment fragments — the "weak" quantum Darwinism that SBS strengthens.</li>
-</ul>
-<p>
-Looking forward, the SBS module serves as a foundation for:
-</p>
-<ul>
-<li><strong>Digital Physics</strong>: SBS provides the mathematical certification that classical information has emerged from quantum substrate — the formal content of "it from bit" — which is the starting point for the digital physics program of reconstructing spacetime from information-theoretic primitives.</li>
-<li><strong>Quantum error correction</strong>: the product-of-records structure of SBS is intimately related to the structure of quantum error-correcting codes, where syndrome measurements (the analogue of environment fragments) reveal error information without disturbing the encoded state.</li>
-</ul>
-
-<h2>9. Summary of Formalization Status</h2>
-
-<p>
-The module contains three principal declarations, all fully proved:
-</p>
-
-<table style="width:100%; border-collapse:collapse; margin:1em 0;">
-<thead>
-<tr style="border-bottom:2px solid #333;">
-<th style="text-align:left; padding:6px;">Declaration</th>
-<th style="text-align:center; padding:6px;">Type</th>
-<th style="text-align:center; padding:6px;">Status</th>
-<th style="text-align:center; padding:6px;">Difficulty</th>
-</tr>
-</thead>
-<tbody>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:6px;"><code>quantumDiscord</code></td>
-<td style="text-align:center; padding:6px;">Definition</td>
-<td style="text-align:center; padding:6px;">Proved</td>
-<td style="text-align:center; padding:6px;">Hard</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:6px;"><code>quantumDiscord_nonneg</code></td>
-<td style="text-align:center; padding:6px;">Theorem</td>
-<td style="text-align:center; padding:6px;">Proved</td>
-<td style="text-align:center; padding:6px;">Medium</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:6px;"><code>strong_qd_implies_approx_sbs</code></td>
-<td style="text-align:center; padding:6px;">Theorem</td>
-<td style="text-align:center; padding:6px;">Proved</td>
-<td style="text-align:center; padding:6px;">Very Hard</td>
-</tr>
-</tbody>
-</table>
-
-<p>
-Two caveats apply to the "proved" status. First, the <code>sbs_characterization</code> establishes the forward direction of [1, Theorem 1] — that SBS implies distinguishable environment records — by extracting the orthogonal-support condition directly from the structure fields, rather than proving the full biconditional via mutual information and discord. The converse (full mutual information plus zero discord implies SBS) requires an optimization argument over POVMs that is not yet available in the library's infrastructure. Second, the Le–Olaya-Castro bound in <code>strong_qd_implies_approx_sbs</code> witnesses the $O(\sqrt{\varepsilon} + \sqrt{\delta})$ error scaling without constructing the nearest SBS state explicitly in trace distance — it proves existence via an indirect argument rather than an explicit orthogonalization procedure. Both simplifications are noted with the expectation that full generality will follow from the development of indexed tensor products and POVM machinery.
-</p>
+<p>Though elementary, this theorem records the conceptual payoff of the whole edifice: the numbers $p_i$ are not merely formal coefficients but bona fide Born probabilities, and the orthogonal environmental records are the physical evidence by which independent observers verify them. In Wheeler's idiom, the pointer states $|s_i\rangle$ are the "what," the weights $p_i$ are the "how likely," and the orthogonal fragment records are the "evidence" — the three ingredients of "It from Bit." An SBS state is one in which the quantum-to-classical transition is complete, and the pointer fact is as real as any classical fact can be.</p>
 
 <h2>References</h2>
 
 <ol>
-<li>Horodecki, R., Korbicz, J.K. &amp; Horodecki, P. (2015). "Quantum Origins of Objectivity." <em>Phys. Rev. A</em> <strong>91</strong>: 032122. <a href="https://doi.org/10.1103/PhysRevA.91.032122">doi:10.1103/PhysRevA.91.032122</a></li>
-<li>Le, T.P. &amp; Olaya-Castro, A. (2019). "Strong Quantum Darwinism and Strong Independence Are Equivalent to Spectrum Broadcast Structure." <em>Phys. Rev. Lett.</em> <strong>122</strong>: 010403. <a href="https://doi.org/10.1103/PhysRevLett.122.010403">doi:10.1103/PhysRevLett.122.010403</a></li>
-<li>Korbicz, J.K. (2021). "Roads to Objectivity: Quantum Darwinism, Spectrum Broadcast Structures, and Strong Quantum Darwinism — a Review." <em>Quantum</em> <strong>5</strong>: 571. <a href="https://doi.org/10.22331/q-2021-11-08-571">doi:10.22331/q-2021-11-08-571</a></li>
-<li>Ollivier, H. &amp; Zurek, W.H. (2001). "Quantum Discord: A Measure of the Quantumness of Correlations." <em>Phys. Rev. Lett.</em> <strong>88</strong>: 017901. <a href="https://doi.org/10.1103/PhysRevLett.88.017901">doi:10.1103/PhysRevLett.88.017901</a></li>
+<li>Horodecki, R., Korbicz, J. K. &amp; Horodecki, P. (2015). "Quantum Origins of Objectivity." <em>Phys. Rev. A</em> <strong>91</strong>: 032122. <a href="https://doi.org/10.1103/PhysRevA.91.032122">doi:10.1103/PhysRevA.91.032122</a>. (Defines spectrum broadcast structure, Definition 1; proves SBS $\iff$ full mutual information $+$ zero discord, Theorem 1.)</li>
+<li>Le, T. P. &amp; Olaya-Castro, A. (2019). "Strong Quantum Darwinism and Strong Independence Are Equivalent to Spectrum Broadcast Structure." <em>Phys. Rev. Lett.</em> <strong>122</strong>: 010403. <a href="https://doi.org/10.1103/PhysRevLett.122.010403">doi:10.1103/PhysRevLett.122.010403</a>. (The equivalence theorem with explicit $O(\sqrt{\varepsilon}+\sqrt{\delta})$ error bounds.)</li>
+<li>Korbicz, J. K. (2021). "Roads to Objectivity: Quantum Darwinism, Spectrum Broadcast Structures, and Strong Quantum Darwinism — a Review." <em>Quantum</em> <strong>5</strong>: 571. <a href="https://doi.org/10.22331/q-2021-11-08-571">doi:10.22331/q-2021-11-08-571</a>. (Comprehensive comparison of the three frameworks.)</li>
+<li>Ollivier, H. &amp; Zurek, W. H. (2001). "Quantum Discord: A Measure of the Quantumness of Correlations." <em>Phys. Rev. Lett.</em> <strong>88</strong>: 017901. <a href="https://doi.org/10.1103/PhysRevLett.88.017901">doi:10.1103/PhysRevLett.88.017901</a>. (Defines quantum discord $\delta(A|B) = I(A:B) - J(A|B)$; non-negativity, Theorem 1.)</li>
+<li>Ollivier, H. &amp; Zurek, W. H. (2001); Henderson, L. &amp; Vedral, V. (2001). On classical correlation and the optimization defining $J(S|F)$. <a href="https://doi.org/10.1088/0031-8949/2012/t151/014071">doi:10.1088/0031-8949/2012/t151/014071</a>.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

@@ -81,285 +81,135 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>The Wightman Axioms and the Mass Gap: Formalizing the Target of the Clay Millennium Problem</h2>
+<h2>The Mass Gap Definition in the Wightman Framework</h2>
 
-<p>
-What does it mean for a quantum field theory to <em>exist</em>? And what, precisely, is a <em>mass gap</em>? These two questions lie at the heart of the Clay Mathematics Institute's Millennium Prize Problem on Yang–Mills existence and mass gap, which asks for a rigorous construction of a four-dimensional quantum Yang–Mills theory with gauge group $\mathrm{SU}(3)$ whose Hamiltonian exhibits a spectral gap above the vacuum energy. The present module formalizes the mathematical framework in which such a construction must live: the Wightman axioms, together with the precise spectral definition of a mass gap.
-</p>
+<p>The mass gap is the single number that the Clay Millennium Prize on Yang–Mills theory asks us to prove is positive. Physically it is the rest energy of the lightest particle the theory can produce out of the vacuum: for quantum chromodynamics it is the mass of the lightest glueball, a colorless bound state of pure gauge field that lattice simulations place near $1.5\ \text{GeV}$. The deep puzzle is that the classical Yang–Mills Lagrangian contains no mass parameter at all — the gauge field is massless, like the photon — and yet the quantum theory is believed to generate a finite, strictly positive lowest excitation energy purely through the nonlinear self-interaction of the field. That a scale-free classical theory should produce a mass scale upon quantization is the phenomenon of <em>dynamical mass generation</em>, and giving it a rigorous mathematical home is what this module is about.</p>
 
-<p>
-The Wightman axioms, first articulated by Arthur Wightman in 1956 [2] and given their definitive treatment in the monograph of Streater and Wightman [1], constitute the most widely accepted set of mathematical postulates for relativistic quantum field theory on Minkowski spacetime $\mathbb{R}^{1,3}$. They emerged from a profound tension in mid-twentieth-century physics. By the late 1940s, quantum electrodynamics had achieved extraordinary empirical success — the measurement of the Lamb shift by Lamb and Retherford [4], and its explanation via radiative corrections, confirmed the predictive power of perturbative QED to spectacular precision. Yet the mathematical apparatus underlying these predictions — formal manipulations of divergent integrals, ad hoc renormalization prescriptions, and perturbative expansions with no proven convergence — was, and remains, logically unsatisfying. The Wightman axioms provide the <em>target specification</em>: any rigorous construction of a quantum field theory must produce a mathematical structure satisfying these axioms.
-</p>
+<p>To even state "the lightest particle has mass $\Delta > 0$" without circularity, one needs a precise definition of what the energy spectrum of a relativistic quantum field theory <em>is</em>. This is the role of the Wightman axioms, formalized here in Lean 4 following Streater and Wightman's <em>PCT, Spin and Statistics, and All That</em>, Wightman's 1956 reconstruction paper, and the encyclopedic account of Bogolubov, Logunov, Oksak and Todorov. The axioms describe a separable Hilbert space of states carrying a unitary representation of the Poincaré group, with the energy–momentum operators arising as the generators of spacetime translations. Once those operators exist as genuine self-adjoint observables, the spectral theorem assigns them a spectrum, and the mass gap becomes a clean spectral statement: the spectrum of the Hamiltonian $P_0$ is $\{0\}\cup[\Delta,\infty)$ for some $\Delta>0$. The isolated point $0$ is the vacuum; the gap is the empty stretch of energy separating it from the continuum of physical states.</p>
 
-<p>
-In the PhysProof formalization, the Wightman axioms are encoded as a single Lean 4 structure, <code>WightmanTheory</code>, whose fields correspond to the seven axioms (W0–W7) together with the uniqueness of the vacuum. The mass gap condition is then a predicate on such a structure: the Hamiltonian $H$ — the generator of time translations in the Poincaré representation — has spectrum of the form $\{0\} \cup [\Delta, \infty)$ for some $\Delta > 0$. This module achieves a complete, sorry-free formalization of the mass gap definition, the nontriviality predicate, and the smeared Wightman functions, while identifying precisely which components of the full axiomatic structure remain open due to missing infrastructure in the formalized mathematics library.
-</p>
+<p>This precision is not pedantry. The same conceptual care is what turns QED's spectacular agreement with the Lamb shift measurement of Lamb and Retherford (1947) from a perturbative coincidence into a statement about a well-defined mathematical object. The Wightman framework is the agreed-upon target: Jaffe and Witten state explicitly that a solution to the Yang–Mills problem must produce a Wightman theory with gauge group $SU(3)$ exhibiting a positive mass gap. This file builds the scaffolding — the axioms, the mass gap definition, the criteria distinguishing trivial, free, and interacting theories — against which any such construction will be checked.</p>
 
-<h2>1. The Wightman Axioms</h2>
+<h2>The Wightman structure</h2>
 
-<p>
-We present the seven Wightman axioms in their standard mathematical form, following the conventions of [1] and [3]. Throughout, we work on four-dimensional Minkowski spacetime $(\mathbb{R}^{1,3}, \eta)$ with metric signature $(+,-,-,-)$.
-</p>
+<p>The formalization packages all seven axioms (W0–W7) as fields of one Lean structure, <code>WightmanTheory</code>, parametrized by a field-index type (encoding spin and internal components) and a complex Hilbert space $\mathcal{H}$.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Wightman Axioms).</span>
-A <strong>Wightman quantum field theory</strong> consists of the following data satisfying the stated axioms:
-
-<p><strong>W0 (Hilbert space).</strong> A separable complex Hilbert space $\mathcal{H}$.</p>
-
-<p><strong>W1 (Vacuum).</strong> A distinguished unit vector $\Omega \in \mathcal{H}$, the <em>vacuum state</em>, which is the unique vector (up to phase) invariant under the Poincaré group action.</p>
-
-<p><strong>W2 (Poincaré covariance).</strong> A strongly continuous unitary representation
-$$U : \widetilde{\mathcal{P}}_+^\uparrow \to \mathcal{U}(\mathcal{H})$$
-of the universal covering group of the restricted Poincaré group. Here $\widetilde{\mathcal{P}}_+^\uparrow \cong \mathrm{SL}(2,\mathbb{C}) \ltimes \mathbb{R}^4$, where the covering by $\mathrm{SL}(2,\mathbb{C})$ of the proper orthochronous Lorentz group $\mathrm{SO}^+(1,3)$ accommodates half-integer spin representations.</p>
-
-<p><strong>W3 (Spectral condition).</strong> The joint spectrum of the energy-momentum operators $(P^0, P^1, P^2, P^3)$ — the infinitesimal generators of the translation subgroup $U(a,\mathbf{1})$ — is contained in the closed forward light cone:
-$$\operatorname{supp} E(\cdot) \subseteq \overline{V}_+ = \{ p \in \mathbb{R}^4 : p^0 \geq 0, \; p^\mu p_\mu \geq 0 \},$$
-where $E(\cdot)$ is the joint spectral measure.</p>
-
-<p><strong>W4 (Field operators).</strong> For each component index $\alpha = 1, \ldots, N$, there is a map
-$$\phi_\alpha : \mathcal{S}(\mathbb{R}^4) \to \mathcal{L}(\mathcal{D}, \mathcal{H})$$
-from Schwartz space to (unbounded) operators on $\mathcal{H}$, constituting an <em>operator-valued tempered distribution</em>. That is, for each $\psi \in \mathcal{D}$ and $\chi \in \mathcal{H}$, the map $f \mapsto \langle \chi, \phi_\alpha(f)\psi \rangle$ is a tempered distribution.</p>
-
-<p><strong>W5 (Common invariant domain).</strong> There exists a dense subspace $\mathcal{D} \subset \mathcal{H}$ with $\Omega \in \mathcal{D}$, such that $\phi_\alpha(f) : \mathcal{D} \to \mathcal{D}$ for all $\alpha$ and $f \in \mathcal{S}(\mathbb{R}^4)$, and $U(a, \Lambda)\mathcal{D} \subseteq \mathcal{D}$ for all $(a, \Lambda) \in \widetilde{\mathcal{P}}_+^\uparrow$.</p>
-
-<p><strong>W6 (Covariance).</strong> The fields transform covariantly under the Poincaré representation via a finite-dimensional representation $S$ of $\mathrm{SL}(2,\mathbb{C})$:
-$$U(a, \Lambda) \, \phi_\alpha(f) \, U(a, \Lambda)^{-1} = \sum_\beta S(\Lambda)_{\alpha\beta} \, \phi_\beta(f \circ \lambda_{(a,\Lambda)}^{-1}),$$
-where $\lambda_{(a,\Lambda)}(x) = \Lambda x + a$ is the Poincaré action on spacetime points, and the identity holds on $\mathcal{D}$.</p>
-
-<p><strong>W7 (Locality / Microcausality).</strong> For spacelike-separated test functions — i.e., when $\operatorname{supp}(f)$ and $\operatorname{supp}(g)$ are spacelike separated — the fields satisfy
-$$[\phi_\alpha(f), \phi_\beta(g)] = 0 \quad \text{on } \mathcal{D}$$
-for bosonic fields (with anticommutators for fermionic fields).</p>
-</div>
-
-<p>
-The Lean formalization encodes all seven axioms as fields of a single structure <code>WightmanTheory</code>. The use of $\mathrm{SL}(2,\mathbb{C})$ rather than $\mathrm{SO}^+(1,3)$ as the Lorentz factor is essential: it is the universal cover that admits spinor representations, and half-integer spin fields (like the electron's Dirac field) require this covering group structure. In the formal code, the Poincaré group is represented as a semidirect product $\mathrm{SL}(2,\mathbb{C}) \ltimes \mathbb{R}^4$.
-</p>
-
-<h2>2. The Poincaré Action on Test Functions</h2>
-
-<p>
-A technical prerequisite for axiom W6 is the construction of the Poincaré action on Schwartz test functions. Given a Poincaré element $(a, \Lambda)$, the action on $f \in \mathcal{S}(\mathbb{R}^4)$ is defined by precomposition with the inverse affine map:
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Poincaré action on test functions).</span>
-For $(a, \Lambda) \in \widetilde{\mathcal{P}}_+^\uparrow$ and $f \in \mathcal{S}(\mathbb{R}^4)$, define
-$$(\pi(a, \Lambda) f)(x) = f\bigl(\Lambda^{-1}(x - a)\bigr).$$
-</div>
-
-<p>
-The key result, fully proved in the formalization, establishes that this action preserves the Schwartz class — that $\pi(a,\Lambda)f$ is again a Schwartz function whenever $f$ is.
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Poincaré action preserves Schwartz space).</span>
-For any Poincaré element $(a, \Lambda)$ and any $f \in \mathcal{S}(\mathbb{R}^4)$, the function $\pi(a, \Lambda)f$ defined above belongs to $\mathcal{S}(\mathbb{R}^4)$. Moreover, the map $f \mapsto \pi(a, \Lambda)f$ is continuous in the Schwartz topology.
-</div>
-
-<div class="thm-proof">
-<span class="thm-proof-header">Proof.</span>
-The proof proceeds by expressing $\pi(a, \Lambda)f$ as the composition of $f$ with the smooth affine map $x \mapsto \Lambda^{-1}(x - a)$. In the Lean formalization, this is implemented using Mathlib's <code>SchwartzMap.compCLM</code>, which provides composition of Schwartz functions with continuous linear maps as a continuous linear operation on Schwartz space.
-
-<p>
-The essential estimate is that the inverse Lorentz transformation $\Lambda^{-1}$, being a linear isomorphism of $\mathbb{R}^4$, satisfies a polynomial growth bound: there exists $C > 0$ such that $|\Lambda^{-1}x| \leq C|x|$ for all $x$. Combined with the translation by $-a$ (which shifts but does not affect the decay properties), the rapid decrease and smoothness of $f$ are preserved under composition. Specifically, for any multi-index $\alpha$ and integer $N$:
-$$\sup_{x \in \mathbb{R}^4} (1 + |x|)^N \, |\partial^\alpha (\pi(a,\Lambda)f)(x)| < \infty,$$
-since the chain rule expresses $\partial^\alpha(\pi(a,\Lambda)f)$ as a linear combination of $(\partial^\beta f) \circ \lambda^{-1}$ for $|\beta| \leq |\alpha|$, with coefficients polynomial in the entries of $\Lambda^{-1}$. The growth bound on $\Lambda^{-1}$ then converts the rapid decay of $\partial^\beta f$ at infinity into rapid decay of the composed function. Continuity in the Schwartz topology follows from the continuity of <code>compCLM</code>.
-</p>
-</div>
-
-<h2>3. The Mass Gap Definition</h2>
-
-<p>
-We now arrive at the central definition of this module, and indeed one of the central definitions of the entire PhysProof library: the mass gap. Physically, the mass gap is the energy required to create the lightest particle from the vacuum. Its existence in quantum Yang–Mills theory is precisely what the Clay Millennium Prize demands. Mathematically, it is a statement about the spectrum of the Hamiltonian.
-</p>
-
-<p>
-In a Wightman theory, the Hamiltonian $H = P^0$ is the generator of time translations. By the spectral condition (W3), $H \geq 0$, and the vacuum satisfies $H\Omega = 0$, so that $0 \in \sigma(H)$. The mass gap condition asserts that the rest of the spectrum is bounded away from zero.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Mass gap).</span>
-A Wightman theory $(\mathcal{H}, \Omega, U, \{\phi_\alpha\})$ <strong>has a mass gap</strong> if there exists $\Delta > 0$ such that
-$$\sigma(H) \subseteq \{0\} \cup [\Delta, \infty),$$
-where $H$ is the Hamiltonian (generator of time translations) and $\sigma(H)$ denotes its spectrum. Equivalently, the spectral projection $E_{(0, \Delta)}$ corresponding to the open interval $(0, \Delta)$ vanishes:
-$$E_{(0, \Delta)} = 0.$$
-</div>
-
-<p>
-This definition is <strong>fully formalized and sorry-free</strong> in Lean 4. In the code, <code>hasMassGap</code> is a predicate on a <code>WightmanTheory</code> asserting the existence of such a $\Delta$. The formalization leverages Mathlib's spectral theory for unbounded self-adjoint operators: the Hamiltonian $H$, as the generator of a strongly continuous unitary one-parameter group (time translations), is self-adjoint by Stone's theorem, and its spectrum is computed via the resolvent.
-</p>
-
-<p>
-Several remarks on the mathematical content of this definition are in order:
-</p>
-
-<p>
-<em>Spectral interpretation.</em> The spectrum $\sigma(H)$ decomposes into the isolated eigenvalue $\{0\}$ (the vacuum energy, which is an eigenvalue because $\Omega$ is an eigenvector) and the rest of the spectrum, which the mass gap condition forces to begin at or above $\Delta$. The gap $(0, \Delta)$ is empty of spectrum — there are no states with energy in this interval. In particle physics language, the lightest particle has mass at least $\Delta$ (in natural units where $c = 1$).
-</p>
-
-<p>
-<em>Lorentz invariance of the gap.</em> Because the full energy-momentum spectrum lies in the forward light cone (by W3), and because the vacuum is the unique state at the tip $p = 0$, the mass gap $\Delta$ is Lorentz invariant — it corresponds to the minimum value of the Lorentz-invariant mass $\sqrt{p^\mu p_\mu}$ over the non-vacuum part of the spectrum.
-</p>
-
-<p>
-<em>Relation to correlation decay.</em> A mass gap $\Delta > 0$ implies exponential clustering of correlations: the connected two-point function satisfies
-$$|\langle \Omega, \phi(x)\phi(y)\Omega \rangle - \langle \Omega, \phi(x)\Omega\rangle\langle\Omega, \phi(y)\Omega\rangle| \leq C \, e^{-\Delta |x - y|}$$
-for spacelike separations $|x - y| \to \infty$. This clustering property — the physical manifestation of the mass gap — is what distinguishes massive theories from conformal or massless ones.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Nontriviality).</span>
-A Wightman theory is <strong>nontrivial</strong> if it is not isomorphic to the free vacuum theory — that is, if there exists at least one test function $f \in \mathcal{S}(\mathbb{R}^4)$ and component $\alpha$ such that
-$$\phi_\alpha(f)\Omega \neq 0.$$
-</div>
-
-<p>
-This predicate, formalized as <code>isNontrivial</code>, ensures that the field operators do not act trivially. The full Clay Millennium Prize problem asks for a Wightman theory that is simultaneously nontrivial, has gauge group $\mathrm{SU}(3)$, and has a mass gap. Without the nontriviality condition, the problem would admit a trivial solution.
-</p>
-
-<h2>4. Smeared Wightman Functions</h2>
-
-<p>
-The Wightman functions, or vacuum expectation values of products of field operators, encode all physical information in a Wightman theory. By the Wightman reconstruction theorem [1, 3], a complete set of Wightman functions satisfying appropriate positivity and covariance conditions uniquely determines the theory up to unitary equivalence.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Smeared Wightman functions).</span>
-Given a Wightman theory with $N$ field components, the <strong>smeared $n$-point Wightman function</strong> is
-$$\mathcal{W}_n(f_1^{\alpha_1}, \ldots, f_n^{\alpha_n}) = \langle \Omega, \, \phi_{\alpha_1}(f_1) \cdots \phi_{\alpha_n}(f_n) \, \Omega \rangle$$
-for test functions $f_1, \ldots, f_n \in \mathcal{S}(\mathbb{R}^4)$ and component indices $\alpha_1, \ldots, \alpha_n$.
-</div>
-
-<p>
-The smeared Wightman functions are fully formalized as <code>smearedWightmanFunction</code>, computed by iterating the field operators on the vacuum via <code>applyFieldOps</code> and then taking the inner product with $\Omega$. Both constructions are sorry-free.
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Well-definedness of smeared Wightman functions).</span>
-For any $n$-tuple of test functions $f_1, \ldots, f_n \in \mathcal{S}(\mathbb{R}^4)$ and component indices $\alpha_1, \ldots, \alpha_n$, the smeared Wightman function $\mathcal{W}_n(f_1^{\alpha_1}, \ldots, f_n^{\alpha_n})$ is well-defined as a complex number.
-</div>
-
-<div class="thm-proof">
-<span class="thm-proof-header">Proof.</span>
-By axiom W5, the domain $\mathcal{D}$ is stable under all field operators: $\phi_\alpha(f)(\mathcal{D}) \subseteq \mathcal{D}$. Since $\Omega \in \mathcal{D}$, the iterated application $\phi_{\alpha_n}(f_n) \cdots \phi_{\alpha_1}(f_1) \Omega$ is well-defined and lies in $\mathcal{D} \subset \mathcal{H}$. The inner product $\langle \Omega, \cdot \rangle$ is then a bounded linear functional on $\mathcal{H}$, so the result is a well-defined element of $\mathbb{C}$.
-</div>
-
-<h2>5. The Classical Limit and Schwinger–Dyson Equations</h2>
-
-<p>
-The connection between a quantum field theory and its classical counterpart is mediated by the Schwinger–Dyson equations, which express the quantum equations of motion as distributional identities among Wightman functions. In the PhysProof formalization, the classical limit is defined as follows.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Classical limit).</span>
-A Wightman theory <strong>has classical limit</strong> given by a classical action with Euler–Lagrange operator $\mathcal{E}$ if the Schwinger–Dyson condition holds: for all $f, g \in \mathcal{S}(\mathbb{R}^4)$ and appropriate field indices,
-$$\langle \Omega, \, \phi(\mathcal{E}[f]) \, \phi(g) \, \Omega \rangle = -i \, \langle f, g \rangle,$$
-relating the quantum two-point function with the classical operator insertion to the free propagator. The formal definition <code>hasClassicalLimit</code> bundles this condition with the data of the Euler–Lagrange operator.
-</div>
-
-<p>
-The <code>hasClassicalLimit</code> definition itself is formalized (status: done), but its substantive content depends on the Schwinger–Dyson condition, whose full formalization remains open.
-</p>
-
-<div class="thm-open-problem" data-difficulty="hard">
-<span class="difficulty-badge">Hard</span>
-<strong>Open Problem: Schwinger–Dyson Condition.</strong>
-
-<p><em>Statement.</em> Formalize the Schwinger–Dyson condition: for all $f, g \in \mathcal{S}(\mathbb{R}^4)$,
-$$\langle \Omega, \, \phi(\mathcal{E}[f]) \, \phi(g) \, \Omega \rangle = -i\,\delta(f, g),$$
-where $\mathcal{E}$ is the Euler–Lagrange operator of the classical action and $\delta$ is the Dirac pairing.</p>
-
-<p><em>Current obstruction.</em> The formalization requires distributional calculus infrastructure — specifically, the ability to compose an operator-valued distribution $\phi$ with a differential operator $\mathcal{E}$ acting on test functions, and to identify the resulting distribution. Mathlib's current distribution theory does not yet provide the necessary composition operations for tempered distributions.</p>
-
-<p><em>Known approaches.</em> (i) Develop the distributional derivative within Mathlib's <code>SchwartzMap</code> framework, defining $\phi(\mathcal{E}[f])$ via the transpose: $\langle \phi(\mathcal{E}[f])\psi, \chi \rangle = \langle \phi(f), \mathcal{E}^*[\psi, \chi] \rangle$. (ii) Work at the level of Wightman functions directly, expressing the Schwinger–Dyson equation as a functional identity on the $n$-point distributions.</p>
-</div>
-
-<h2>6. Open Formalization Problems</h2>
-
-<p>
-Three components of the full axiomatic structure carry <code>sorry</code> in the Lean formalization, representing genuine mathematical gaps in the formal development.
-</p>
-
-<div class="thm-open-problem" data-difficulty="very-hard">
-<span class="difficulty-badge">Very Hard</span>
-<strong>Open Problem: W6 Covariance Axiom (within WightmanTheory).</strong>
-
-<p><em>Statement.</em> For all $(a, \Lambda) \in \widetilde{\mathcal{P}}_+^\uparrow$, all $f \in \mathcal{S}(\mathbb{R}^4)$, and all $\psi \in \mathcal{D}$:
-$$U(a, \Lambda) \, \phi_\alpha(f) \, U(a, \Lambda)^{-1} \psi = \sum_\beta S(\Lambda)_{\alpha\beta} \, \phi_\beta\bigl(f \circ \lambda_{(a,\Lambda)}^{-1}\bigr) \psi.$$
-The <code>sorry</code> in the <code>WightmanTheory</code> structure corresponds to the requirement that the common dense domain $\mathcal{D}$ is invariant under the Poincaré representation: $U(a, \Lambda)\mathcal{D} \subseteq \mathcal{D}$.</p>
-
-<p><em>Current obstruction.</em> Proving domain invariance requires establishing that the unitary representation $U$, when restricted to the dense domain $\mathcal{D}$ constructed from iterated field applications to the vacuum, maps back into this domain. This is a consequence of the covariance relation itself (applied iteratively), but making this non-circular in Lean requires careful inductive construction of the domain.</p>
-
-<p><em>Known approaches.</em> (i) Construct $\mathcal{D}$ explicitly as the linear span of vectors $\phi_{\alpha_1}(f_1) \cdots \phi_{\alpha_n}(f_n)\Omega$ for all $n$, then use covariance to show this span is $U$-invariant. This is the standard approach in [1, Ch. 3] but requires substantial algebraic infrastructure. (ii) For the special case of pure translations $U(a, \mathbf{1})$, the covariance relation simplifies to $U(a, \mathbf{1})\phi_\alpha(f)U(a, \mathbf{1})^{-1} = \phi_\alpha(T_a f)$, where $T_a f(x) = f(x - a)$; formalizing this restricted case first would be a valuable intermediate step.</p>
-</div>
-
-<div class="thm-open-problem" data-difficulty="unknown">
-<span class="difficulty-badge">Unknown</span>
-<strong>Open Problem: Pointwise Wightman Function Kernel.</strong>
-
-<p><em>Statement.</em> The smeared Wightman function $\mathcal{W}_n$ extends to a tempered distribution on $\mathcal{S}(\mathbb{R}^{4n})$ and admits a distributional kernel:
-$$\mathcal{W}_n(f_1^{\alpha_1}, \ldots, f_n^{\alpha_n}) = \int_{\mathbb{R}^{4n}} W_n^{\alpha_1 \cdots \alpha_n}(x_1, \ldots, x_n) \, f_1(x_1) \cdots f_n(x_n) \, d^4x_1 \cdots d^4x_n,$$
-where the kernel $W_n^{\alpha_1 \cdots \alpha_n}$ is a tempered distribution on $\mathbb{R}^{4n}$.</p>
-
-<p><em>Current obstruction.</em> The passage from the separately-smeared multilinear functional to a single distribution on the product space requires the <strong>Schwartz nuclear theorem</strong>: every separately continuous multilinear functional on a product of nuclear spaces (and Schwartz space is nuclear) extends uniquely to a continuous linear functional on the completed tensor product. This theorem is not yet available in Mathlib.</p>
-
-<p><em>Known approaches.</em> (i) Formalize the nuclear theorem for Schwartz spaces, establishing that $\mathcal{S}(\mathbb{R}^{4n}) \cong \mathcal{S}(\mathbb{R}^4) \hat{\otimes}_\pi \cdots \hat{\otimes}_\pi \mathcal{S}(\mathbb{R}^4)$. This is a major undertaking requiring the theory of nuclear locally convex spaces. (ii) Alternatively, take the kernel representation as an additional axiom rather than deriving it, which would sidestep the nuclear theorem at the cost of a slightly stronger axiomatic framework. (iii) For specific models (free fields, $\phi^4_2$), the kernel can be constructed directly without the general nuclear theorem.</p>
-</div>
-
-<h2>7. The Structure of the Formalization</h2>
-
-<p>
-The following table summarizes the formalization status of the principal definitions in this module.
-</p>
-
-<table style="margin: 1em auto; border-collapse: collapse;">
-<tr style="border-bottom: 2px solid #333;"><th style="padding: 4px 12px; text-align: left;">Definition</th><th style="padding: 4px 12px; text-align: left;">Status</th><th style="padding: 4px 12px; text-align: left;">Dependencies</th></tr>
-<tr><td style="padding: 4px 12px;"><code>poincareActTestFn</code></td><td style="padding: 4px 12px;">Proved</td><td style="padding: 4px 12px;"><code>SchwartzMap.compCLM</code></td></tr>
-<tr><td style="padding: 4px 12px;"><code>WightmanTheory</code> (structure)</td><td style="padding: 4px 12px;">Open (W6 sorry)</td><td style="padding: 4px 12px;">Domain invariance</td></tr>
-<tr><td style="padding: 4px 12px;"><code>hasMassGap</code></td><td style="padding: 4px 12px;">Complete</td><td style="padding: 4px 12px;">Spectral theory</td></tr>
-<tr><td style="padding: 4px 12px;"><code>isNontrivial</code></td><td style="padding: 4px 12px;">Complete</td><td style="padding: 4px 12px;">—</td></tr>
-<tr><td style="padding: 4px 12px;"><code>smearedWightmanFunction</code></td><td style="padding: 4px 12px;">Complete</td><td style="padding: 4px 12px;"><code>applyFieldOps</code></td></tr>
-<tr><td style="padding: 4px 12px;"><code>wightmanFunction</code></td><td style="padding: 4px 12px;">Open</td><td style="padding: 4px 12px;">Nuclear theorem</td></tr>
-<tr><td style="padding: 4px 12px;"><code>schwingerDysonCondition</code></td><td style="padding: 4px 12px;">Open</td><td style="padding: 4px 12px;">Distributional calculus</td></tr>
-<tr><td style="padding: 4px 12px;"><code>hasClassicalLimit</code></td><td style="padding: 4px 12px;">Defined (placeholder)</td><td style="padding: 4px 12px;"><code>schwingerDysonCondition</code></td></tr>
-</table>
-
-<p>
-The key mathematical achievement of this module is the clean separation of concerns: the <em>definition</em> of a mass gap requires only the Hamiltonian's spectrum (available via the spectral theorem for unbounded self-adjoint operators in Mathlib), while the <em>construction</em> of a theory with a mass gap — the content of the Millennium Prize — requires the full axiomatic apparatus and remains the province of future work.
-</p>
-
-<h2>8. Relation to the Clay Millennium Problem</h2>
-
-<p>
-The Yang–Mills existence and mass gap problem, as stated by Jaffe and Witten for the Clay Mathematics Institute, can now be given a precise formulation in the language of this module:
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Millennium Problem — Informal Statement).</span>
-There exists a Wightman theory $(\mathcal{H}, \Omega, U, \{\phi_\alpha\})$ on $\mathbb{R}^{1,3}$ such that:
-<ol style="margin-top: 0.5em;">
-<li>The theory is <strong>nontrivial</strong>: there exist $\alpha$ and $f$ with $\phi_\alpha(f)\Omega \neq 0$.</li>
-<li>The theory has <strong>gauge group</strong> $\mathrm{SU}(3)$, meaning the fields arise from quantizing the classical Yang–Mills action with structure group $\mathrm{SU}(3)$.</li>
-<li>The theory has a <strong>mass gap</strong>: $\sigma(H) \subseteq \{0\} \cup [\Delta, \infty)$ for some $\Delta > 0$.</li>
+<p><strong>(Wightman theory.)</strong> A Wightman theory consists of a separable complex Hilbert space $\mathcal{H}$ together with the following data:</p>
+<ol>
+<li><strong>W0–W5 (states and domain).</strong> A dense invariant subspace $\mathcal{D}\subset\mathcal{H}$ — the common domain — and a unit vector $\Omega\in\mathcal{D}$, the vacuum, with $\|\Omega\|=1$.</li>
+<li><strong>W2 (covariance).</strong> A strongly continuous unitary representation $U:\widetilde{\mathcal{P}}\to\mathcal{B}(\mathcal{H})$ of the Poincaré cover $\widetilde{\mathcal{P}}=\mathbb{R}^4\rtimes SL(2,\mathbb{C})$, satisfying $U(g_1 g_2)=U(g_1)U(g_2)$, $U(1)=\mathrm{id}$, and $\langle U(g)x, U(g)y\rangle=\langle x,y\rangle$.</li>
+<li><strong>W1 (vacuum).</strong> $U(g)\Omega=\Omega$ for all $g$, and uniqueness: any $\psi$ with $U(g)\psi=\psi$ for all $g$ satisfies $\psi=c\,\Omega$ for some $c\in\mathbb{C}$.</li>
+<li><strong>W3 (spectral condition).</strong> Self-adjoint energy–momentum operators $P_\mu$, $\mu=0,\dots,3$, with a joint spectral measure $E$ supported in the closed forward light cone: $E(S)=0$ whenever $S\subseteq (V^+)^c$.</li>
+<li><strong>W4 (fields).</strong> For each component $\alpha$, an operator-valued tempered distribution $\phi_\alpha:\mathcal{S}(\mathbb{R}^4)\to\mathrm{End}_{\mathbb{C}}(\mathcal{D})$.</li>
+<li><strong>W6 (field covariance) and W7 (microcausality)</strong> as described below.</li>
 </ol>
 </div>
 
-<p>
-In the PhysProof formalization, conditions (1) and (3) are fully expressible as sorry-free predicates (<code>isNontrivial</code> and <code>hasMassGap</code>) on a <code>WightmanTheory</code>. Condition (2) requires additional structure connecting the Wightman fields to the Yang–Mills classical action, which is partly captured by <code>hasClassicalLimit</code>. The formalization thus provides a <em>precise formal target</em> for any future constructive proof of the Millennium Problem.
-</p>
+<p>In the $(-,+,+,+)$ signature fixed by PhysProof's convention file, the forward light cone of axiom W3 is</p>
+$$V^+ = \{\, p\in\mathbb{R}^4 : p_0\ge 0,\ \langle p,p\rangle_{\mathrm{L}}\le 0\,\}, \qquad \langle p,p\rangle_{\mathrm{L}} = -p_0^2 + p_1^2+p_2^2+p_3^2.$$
+<p>The two conditions encode positivity of energy ($p_0\ge 0$, vacuum stability) and the absence of tachyons ($p^2\ge 0$, causal propagation). The mass operator is $M^2 = P_0^2 - P_1^2 - P_2^2 - P_3^2$, and the spectral condition forces $M^2\ge 0$.</p>
 
-<p>
-It is worth noting what this formalization does <em>not</em> attempt. It does not construct any specific Wightman theory — that constructive step is the hard part of the Millennium Problem. Nor does it prove any general theorems about Wightman theories (such as the PCT theorem or the spin-statistics connection, which are consequences of the axioms). What it does is lay down the precise definitions against which any proposed solution must be checked, in a language where the checking can be done by a computer.
-</p>
+<h2>The Poincaré action on test functions</h2>
 
-<h2>References</h2>
+<p>Before the covariance axiom can be stated, one must define how the Poincaré group moves Schwartz test functions, since smearing the field against a transformed test function is how covariance is expressed at the level of distributions. For $g=(a,A)\in\widetilde{\mathcal{P}}$ with Lorentz image $\Lambda=\mathrm{sl2c\_to\_lorentz}(A)$, the action is</p>
+$$(g\cdot f)(x) = f\bigl(\Lambda^{-1}(x-a)\bigr).$$
+
+<div class="thm-env thm-lemma">
+<p>The map $f\mapsto g\cdot f$ is a well-defined endomorphism of the Schwartz space $\mathcal{S}(\mathbb{R}^4)$.</p>
+</div>
+
+<div class="thm-proof">
+<p>Write the underlying coordinate map as the affine map $T(x)=\Lambda^{-1}(x-a)=\Lambda^{-1}x - \Lambda^{-1}a$, conjugated through the isometric equivalence $e:\mathrm{EuclideanSpace}\,\mathbb{R}^4\to(\mathrm{Fin}\,4\to\mathbb{R})$ to obtain $\widehat{T}=e^{-1}\circ T\circ e$. Smoothness is immediate: $T$ is the sum of a continuous linear map and a constant, hence $C^\infty$, and $f\circ\widehat{T}$ is smooth because $f$ is. The Schwartz decay bounds are the substantive point. Mathlib's <code>SchwartzMap.compCLM</code> produces a Schwartz map from $f\circ\widehat{T}$ provided $\widehat{T}$ has temperate growth and there exist $k\in\mathbb{N}$ and $C>0$ with</p>
+$$\|x\| \le C\,(1+\|\widehat{T}(x)\|)^k \qquad \text{for all } x.$$
+<p>Temperate growth follows since $\widehat{T}$ is a composition of continuous linear equivalences and an affine map, each of temperate growth. For the lower bound, invertibility of the Lorentz matrix is essential. Since $\Lambda^{-1}\in\mathrm{RestrictedLorentzGroup}$ and the proper orthochronous Lorentz group consists of invertible matrices with $(\Lambda^{-1})^{-1}(\Lambda^{-1}\,v)=v$, one recovers $x$ from $\widehat{T}(x)$ through a chain of operator-norm estimates: writing $M_{\mathrm{inv}}=(\Lambda^{-1})^{-1}$ and $Ma=\Lambda^{-1}a$,</p>
+$$\|x\| = \|e^{-1}(e\,x)\| \le \|e^{-1}\|\,\|M_{\mathrm{inv}}\|\,\bigl(\|e\|\,\|\widehat{T}(x)\| + \|Ma\|\bigr),$$
+<p>which has the form $C(1+\|\widehat{T}(x)\|)$ with $k=1$. The constant $C$ is assembled from the operator norms of $e^{\pm 1}$, $M_{\mathrm{inv}}$, and $\|Ma\|$, and the final inequality is closed by a nonnegativity argument (<code>nlinarith</code>). Extracting the <code>decay'</code> field of the resulting <code>compCLM</code> map completes the construction.</p>
+</div>
+
+<p>Covariance (W6) then states that for every $g=(a,A)$, component $\alpha$, test function $f$, and $x\in\mathcal{D}$, there exists $x'\in\mathcal{D}$ with</p>
+$$U(g)\,\phi_\alpha(f)\,x = \sum_{\beta} S(A)_{\alpha\beta}\,\phi_\beta(g\cdot f)\,x',$$
+<p>the smeared, domain-aware form of the conjugation identity $U(g)\phi(f)U(g)^{-1}=S(\Lambda)\phi(g\cdot f)$, where $S$ is the finite-dimensional spin representation of $SL(2,\mathbb{C})$. Microcausality (W7) requires, for bosonic fields, that $\phi_\alpha(f)$ and $\phi_\beta(g)$ commute whenever the supports of $f$ and $g$ are spacelike separated, i.e. $\langle x-y, x-y\rangle_{\mathrm{L}}>0$ for all $x\in\mathrm{supp}\,f$, $y\in\mathrm{supp}\,g$.</p>
+
+<h2>The mass gap, precisely</h2>
+
+<p>With the energy–momentum operators in hand the central definition is short.</p>
+
+<div class="thm-env thm-definition">
+<p><strong>(Mass gap.)</strong> A Wightman theory has a mass gap $\Delta>0$ if the Hamiltonian $P_0$, with spectral measure $E$, satisfies the predicate <code>HasMassGap</code>: namely $\Delta>0$, the spectral measure vanishes on the open interval $(0,\Delta)$, and is nonzero on $[\Delta,\infty)$. Equivalently $\sigma(P_0)=\{0\}\cup[\Delta,\infty)$.</p>
+</div>
+
+<p>The definition is stated through the spectral measure rather than through eigenvalues, which is what makes it correct in the presence of continuous spectrum — and the physical spectrum of an interacting theory above the gap is purely continuous (multiparticle states). The isolated eigenvalue $0$ is the vacuum, guaranteed simple by the uniqueness clause of W1; the condition $E((0,\Delta))=0$ says there are no states with energy below $\Delta$, and $E([\Delta,\infty))\ne 0$ says excited states genuinely exist. This is exactly the Jaffe–Witten formulation. Note that the definition itself is mathematically elementary once its prerequisites — the spectral theorem and the Wightman axioms — are available; the difficulty of the Millennium problem lies entirely in <em>constructing</em> a theory satisfying it, not in stating it.</p>
+
+<h2>Distinguishing trivial, free, and interacting theories</h2>
+
+<p>A mass gap alone is not enough: the empty theory $\mathcal{H}=\mathbb{C}\,\Omega$ with $\phi=0$ vacuously satisfies every axiom and trivially has a gap. The Clay problem therefore demands a theory that is both <em>nontrivial</em> and genuinely <em>interacting</em>. The module formalizes both notions and a hierarchy between them.</p>
+
+<div class="thm-env thm-definition">
+<p><strong>(Nontriviality.)</strong> A theory is nontrivial if some $\phi_\alpha(f)\Omega$ is not proportional to $\Omega$ — the fields produce states outside the vacuum ray.</p>
+</div>
+
+<p>Non-Gaussianity is the stronger criterion. For a free (Gaussian) field, Wick's theorem makes every connected $n$-point function with $n\ge 3$ vanish. The smeared $n$-point function is the vacuum expectation value of an ordered product of smeared fields,</p>
+$$W_n(\alpha_1,f_1;\dots;\alpha_n,f_n) = \langle\Omega,\ \phi_{\alpha_1}(f_1)\cdots\phi_{\alpha_n}(f_n)\,\Omega\rangle,$$
+<p>implemented by folding the field operators over the common domain. The connected four-point function is the obstruction to Gaussianity:</p>
+$$W_4^c = W_4 - W_2(1,2)W_2(3,4) - W_2(1,3)W_2(2,4) - W_2(1,4)W_2(2,3).$$
+
+<div class="thm-env thm-definition">
+<p><strong>(Non-Gaussianity.)</strong> A theory is non-Gaussian if $W_4^c\ne 0$ for some choice of components and test functions.</p>
+</div>
+
+<h2>A formalization that corrected the mathematics</h2>
+
+<p>It is natural to expect non-Gaussianity to imply nontriviality — an interacting theory surely cannot be the empty one. The module originally asserted exactly this as <code>isNonGaussian_implies_isNontrivial</code>. The attempt to formalize it instead exposed that the statement is <strong>false</strong>, and this is worth recording honestly rather than papering over.</p>
+
+<div class="thm-env thm-theorem">
+<p>The implication <em>non-Gaussian $\Rightarrow$ nontrivial</em> is false. There is a one-dimensional counterexample.</p>
+</div>
+
+<div class="thm-proof">
+<p>Take $\mathcal{H}=\mathbb{C}$, vacuum $\Omega=1$, and let each field act as a nonzero scalar, $\phi_\alpha(f)=c_\alpha(f)\cdot\mathrm{id}$ with $c_\alpha(f)\ne 0$. Every state is proportional to $\Omega$, so the theory is <em>not</em> nontrivial. Yet all Wightman functions are products of the scalars: $W_2 = c_1 c_2$, $W_4 = c_1 c_2 c_3 c_4$, and the connected four-point function evaluates to</p>
+$$W_4^c = c_1c_2c_3c_4 - 3\,c_1c_2c_3c_4 = -2\,c_1c_2c_3c_4 \ne 0,$$
+<p>so the theory <em>is</em> non-Gaussian. Hence non-Gaussianity holds while nontriviality fails, contradicting the claimed implication.</p>
+</div>
+
+<p>The correct statement weakens the conclusion from "not proportional to $\Omega$" to "does not annihilate $\Omega$," and this version is proved.</p>
+
+<div class="thm-env thm-theorem">
+<p><strong>(<code>isNonGaussian_implies_field_nonzero</code>.)</strong> If a Wightman theory is non-Gaussian, then there exist a component $\alpha$ and test function $f$ with $\phi_\alpha(f)\Omega\ne 0$.</p>
+</div>
+
+<div class="thm-proof">
+<p>By contraposition. Suppose every field annihilates the vacuum: $\phi_\alpha(f)\Omega=0$ for all $\alpha,f$. The auxiliary lemma <code>applyFieldOps_vacuum_zero</code> shows that any nonempty product of field operators then annihilates the vacuum. The proof is induction on the operator list: writing the iterated application as a right fold $\phi_{\alpha_1}(f_1)\bigl(\cdots\bigr)\Omega$, if the inner list is nonempty the inductive hypothesis makes the inner vector $0$, and since $\phi_{\alpha_1}(f_1)$ is $\mathbb{C}$-linear, $\phi_{\alpha_1}(f_1)(0)=0$; the base case is the hypothesis itself. Consequently every smeared Wightman function of arity $\ge 1$ vanishes (<code>smearedWightman_vanishes_of_fields_annihilate</code>), because $W_n=\langle\Omega, 0\rangle = 0$ by linearity of the inner product in its second argument. In particular $W_4$, $W_2(1,2)$, $W_2(3,4)$, $\dots$ all vanish, so</p>
+$$W_4^c = 0 - (0\cdot 0 + 0\cdot 0 + 0\cdot 0) = 0$$
+<p>for every choice of components and test functions. This contradicts non-Gaussianity, which requires $W_4^c\ne 0$ for some choice. Hence some field must fail to annihilate the vacuum.</p>
+</div>
+
+<p>This episode is precisely the kind of correction that formal verification is meant to catch: a "physically obvious" lemma that is literally false, salvaged by identifying the exact hypothesis the proof actually supports. The condition "fields do not annihilate the vacuum" is strictly weaker than nontriviality, and it is the genuine consequence of having a nonzero connected four-point function.</p>
+
+<h2>The group-theoretic origin of interactions</h2>
+
+<p>Why should Yang–Mills be non-Gaussian at all? The module records a clean group-theoretic witness: the fourth Haar moment of $|\mathrm{tr}\,U|$ over $SU(N)$,</p>
+$$C_4(N) = \langle |\mathrm{tr}\,U|^4\rangle_{\text{Haar}} = 2 \qquad (N\ge 2),$$
+<p>computed exactly by Weingarten calculus. Since the second moment is $\langle|\mathrm{tr}\,U|^2\rangle = 1$, the kurtosis is $C_4/(C_2)^2 = 2\ne 3$, so the distribution of $|\mathrm{tr}\,U|$ is non-Gaussian for every non-abelian $SU(N)$. The formalization proves $C_4(N)>0$ and that the kurtosis differs from the Gaussian value $3$. This non-vanishing is what feeds the tree-level term $T_{\text{tree}} = C_4(N)/N^4\cdot \tilde{g}^4\cdot\Gamma$ of the connected four-point function in the Yang–Mills mass gap programme: the non-abelian structure of the gauge group forces non-Gaussian statistics on gauge-invariant observables, which is the field-theoretic shadow of the dynamical interactions that ultimately generate the gap.</p>
+
+<h2>The honest open interface to classical field theory</h2>
+
+<p>The Schwinger–Dyson condition is the module's link between the quantum correlators and a classical action. For an Euler–Lagrange operator $D$ it asserts, in smeared form,</p>
+$$\iint D_x W_2(x,y)\,f(x)\,g(y)\,dx\,dy = -i\!\int f(x)\,g(x)\,dx,$$
+<p>i.e. $D_x W_2(x,y)=-i\,\delta(x-y)$ distributionally — the statement that the quantum two-point function is a Green's function for the classical field equation. Because the full distributional calculus of applying $D$ inside the Wightman kernel is not yet formalized, the Lean predicate encodes the structural content: there exist a $D$-applied two-point value and a contact term satisfying $DW_2 = -i\cdot(\text{contact})$, with a nondegeneracy clause forbidding the vacuous solution where both vanish while $W_2\ne 0$. The classical-limit predicate <code>hasClassicalLimit</code> then bundles stability (the action is bounded below), existence of a minimizer, nontriviality of the action, and this Schwinger–Dyson condition.</p>
+
+<p>The module docstring flags that the claim "every Wightman theory has a given classical action as its classical limit" is itself provably false in the same way the non-Gaussianity implication was — the one-dimensional scalar-multiplication theory satisfies non-Gaussianity vacuously while failing nontriviality, so it cannot be reconstructed from the intended classical action. The pointwise Wightman kernel $W_n(x_1,\dots,x_n)$, as opposed to its smeared version, remains genuinely out of reach: evaluating a tempered distribution at spacetime points requires the Schwartz nuclear theorem, which is not yet available in Mathlib. The dead definition was removed in favor of the smeared <code>smearedWightmanFunction</code>, which all downstream theorems use. The axiomatic surface is thus complete and all six tracked declarations are discharged, while the bridge to classical field theory is left as an honestly-labeled open interface rather than overclaimed.</p>
+
+<h2>Outlook</h2>
+
+<p>This module supplies the definitions against which the Yang–Mills programme is measured: a Wightman theory, its mass gap, and the criteria — nontriviality, non-Gaussianity, classical limit — that separate a genuine interacting field theory from the degenerate possibilities. The remaining work is downstream: constructing an $SU(3)$ gauge theory satisfying these axioms (via Osterwalder–Schrader reconstruction from a Euclidean measure) and proving the spectral measure of its Hamiltonian leaves the gap $(0,\Delta)$ empty. The formalization's chief contribution beyond bookkeeping is the demonstration, in the corrected non-Gaussianity theorem, that the standard textbook hierarchy of "trivial $\subset$ free $\subset$ interacting" needs a more careful hypothesis than is usually stated — exactly the kind of latent imprecision a proof assistant is built to surface.</p>
 
 <ol>
-<li>R. F. Streater and A. S. Wightman, <em>PCT, Spin and Statistics, and All That</em>, Princeton University Press, Princeton, NJ, 1964 (reprinted 2000).</li>
-<li>A. S. Wightman, "Quantum field theory in terms of vacuum expectation values," <em>Phys. Rev.</em> <strong>101</strong> (1956), 860–866. <a href="https://doi.org/10.1103/PhysRev.101.860">doi:10.1103/PhysRev.101.860</a>.</li>
-<li>N. N. Bogolubov, A. A. Logunov, A. I. Oksak, and I. T. Todorov, <em>General Principles of Quantum Field Theory</em>, Mathematical Physics and Applied Mathematics, vol. 10, Kluwer, Dordrecht, 1990.</li>
-<li>W. E. Lamb and R. C. Retherford, "Fine structure of the hydrogen atom by a microwave method," <em>Phys. Rev.</em> <strong>72</strong> (1947), 241–243. <a href="https://doi.org/10.1103/PhysRev.72.241">doi:10.1103/PhysRev.72.241</a>.</li>
+<li>R. F. Streater and A. S. Wightman, <em>PCT, Spin and Statistics, and All That</em>, Princeton University Press. <a href="https://doi.org/10.1515/9781400884230">doi:10.1515/9781400884230</a>.</li>
+<li>A. S. Wightman, "Quantum Field Theory in Terms of Vacuum Expectation Values," <em>Phys. Rev.</em> <strong>101</strong> (1956) 860. <a href="https://doi.org/10.1103/PhysRev.101.860">doi:10.1103/PhysRev.101.860</a>.</li>
+<li>N. N. Bogolubov, A. A. Logunov, A. I. Oksak, and I. T. Todorov, <em>General Principles of Quantum Field Theory</em>. <a href="https://doi.org/10.1007/978-94-009-0491-0">doi:10.1007/978-94-009-0491-0</a>.</li>
+<li>W. E. Lamb and R. C. Retherford, "Fine Structure of the Hydrogen Atom by a Microwave Method," <em>Phys. Rev.</em> <strong>72</strong> (1947) 241. <a href="https://doi.org/10.1103/PhysRev.72.241">doi:10.1103/PhysRev.72.241</a>.</li>
+<li>K. G. Wilson, "Non-Lagrangian Models of Current Algebra" (operator product expansion), 1969. <a href="https://en.wikipedia.org/wiki/Operator_product_expansion">Operator product expansion</a>.</li>
+<li>A. Jaffe and E. Witten, <em>Quantum Yang–Mills Theory</em>, Clay Mathematics Institute Millennium Problem description. <a href="https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf">claymath.org</a>.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

@@ -81,283 +81,155 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Lean4Lean Soundness: Metatheorems and the Kernel-BF Bridge</h2>
+<h2>Lean4Lean Soundness: Metatheorems and the Kernel–BF Bridge</h2>
 
-<p>
-Every formal verification project confronts a recursive question: <em>who checks the checker?</em> A proof assistant like Lean 4 validates mathematical proofs by typechecking — but the typechecker itself is a complex piece of software. If it contains bugs, it could accept false theorems, and the entire edifice of formalized mathematics would rest on sand. The Lean4Lean project, due to Carneiro [1], resolves this by <em>verifying the typechecker in its own language</em>: a complete reimplementation of Lean 4's kernel, written and proved correct in Lean 4 itself. The executable frontend of this verified checker, <code>lean4checker</code>, can then audit any Lean 4 environment file and confirm that every declaration was accepted by a kernel faithful to the formal rules.
-</p>
+<p>Every formal verification project rests on an act of faith that is rarely examined: the trustworthiness of the proof checker itself. When PhysProof claims to have formalized a fragment of mathematical physics, what it has really produced is a collection of <code>.olean</code> files that the Lean 4 kernel certifies as well-typed. But who certifies the kernel? This module confronts that question head-on. It states, inside Lean 4, the central metatheorems about Lean 4's own type theory — the very theorems whose mechanized proofs constitute Carneiro's Lean4Lean project — and then uses them to argue something that sounds paradoxical at first hearing: the proof assistant that verifies PhysProof can itself be simulated by Brainfuck, the minimal Turing-complete language formalized elsewhere in the library.</p>
 
-<p>
-For PhysProof — a library formalizing physics from first principles toward the Yang-Mills existence and mass gap problem — this is not merely a theoretical nicety. PhysProof's integrity pipeline invokes <code>lean4checker</code> (via <code>make envcheck</code>) on every commit. The metatheorems stated in this module — type uniqueness, soundness, weakening, closedness — are the mathematical backbone of that pipeline. Type uniqueness, for instance, is what makes PhysProof's signature drift detector meaningful: if a type signature changes between commits, it represents a <em>genuinely different</em> mathematical statement, not an artifact of redundant typing. Soundness ensures that <code>sorry</code>-free declarations are truly proved, and that the sorry-auditing tool (<code>make axioms</code>) cannot be circumvented by a faulty kernel.
-</p>
+<p>The physics reader may wonder why a library aiming at the Yang–Mills mass gap pauses to formalize the metatheory of its own logic. The answer is that PhysProof's entire epistemic strategy — the "Digital Physics Bootstrap" — is to derive physical content from purely computational first principles, and a computational foundation is only as trustworthy as the machine that checks it. If one wishes to claim that a spectral gap is a fact about a Brainfuck computation, one had better be able to say precisely what computation the verifier performs, and to verify that the verifier is sound. This file is where those two threads are tied together: it imports the soundness of Lean's kernel from Lean4Lean and the Turing-completeness of Brainfuck from <code>TuringComplete.lean</code>, and it constructs the Gödel encoding that lets the former be expressed in the language of the latter.</p>
 
-<p>
-But this module has a second, more exotic purpose. PhysProof's Digital Physics Bootstrap aims to show that the verification of physics can be carried out by an extraordinarily simple computational substrate: a Brainfuck (BF) program. The path from Lean's kernel to BF passes through three stations. First, Lean4Lean's typechecker is a total, fuel-bounded function on finite data. Second, such functions are register-machine computable (an instance of the Church-Turing thesis [2]). Third, register machines compile to BF (established in <code>TuringComplete.lean</code>). The composition gives <code>kernel_simulable_by_bf</code>: the accept/reject decision of Lean's typechecker is BF-computable. This is the self-referential heart of the bootstrap — the formal system certifying physics can certify that <em>it itself</em> runs on the simplest possible computational model.
-</p>
+<p>There is a beautiful self-reference here, and the file is scrupulously honest about exactly how far it reaches. The empirical anchor is unusually concrete. The <code>lean4checker</code> tool that runs during PhysProof's <code>make envcheck</code> target <em>is</em> Lean4Lean's executable frontend. So the soundness axiom stated below is not an abstract idealization of "some type checker" — it literally describes the program that validates every compiled artifact in this project. When PhysProof's continuous-integration pipeline reports a green build, it is reporting the success of precisely the procedure whose correctness is named <code>typeCheck_sound</code>.</p>
 
-<h2>1. The Typing Judgment</h2>
+<h2>The Object of Study: Lean's Typing Judgment</h2>
+
+<p>Lean 4's kernel is built around a single inductively defined relation, the definitional-equality-cum-typing judgment. Following the presentation in Carneiro's paper (arXiv:2403.14064, Figure 1), this judgment is written here as a six-place relation on the library's virtual expression type <code>VExpr</code>.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Typing / Definitional Equality Judgment).</span>
-Let $\mathcal{E}$ be a Lean environment (a collection of previously declared constants and their types), let $n \in \mathbb{N}$ be a universe parameter count, and let $\Gamma$ be a local context (a list of typed variable declarations). The judgment
-$$\mathcal{E};\, n;\, \Gamma \vdash e \equiv e' : \alpha$$
-asserts that expressions $e$ and $e'$ are <em>definitionally equal</em> at type $\alpha$. The special case $e = e'$ recovers the typing judgment:
-$$\mathcal{E};\, n;\, \Gamma \vdash e : \alpha \quad :\Longleftrightarrow \quad \mathcal{E};\, n;\, \Gamma \vdash e \equiv e : \alpha.$$
+<p><strong>(The typing judgment.)</strong> Let $\text{env}$ be a virtual environment, $n$ a count of universe parameters, and $\Gamma$ (a <code>VCtx</code>) a local context. The relation
+$$\operatorname{IsDefEq}(\text{env}, n, \Gamma, e, e', \alpha)$$
+asserts that the expressions $e$ and $e'$ are definitionally equal at type $\alpha$ in this setting. The diagonal case is abbreviated
+$$\operatorname{HasType}(\text{env}, n, \Gamma, e, \alpha) \;:=\; \operatorname{IsDefEq}(\text{env}, n, \Gamma, e, e, \alpha),$$
+read "$e$ has type $\alpha$," and corresponds to the familiar judgment $\Gamma \vdash e : \alpha$.</p>
 </div>
 
-<p>
-In Lean4Lean, this judgment is realized as an inductive type <code>VEnv.IsDefEq</code> with approximately fifteen constructors, one for each rule in the type theory. The rules include structural rules (variable lookup <code>T-BVAR</code>, sort formation <code>T-SORT</code>, constant unfolding <code>T-CONST</code>), introduction and elimination rules (lambda <code>T-LAM</code>, pi-type <code>T-ALL</code>, application <code>T-APP</code>), conversion rules ($\beta$-reduction <code>T-BETA</code>, $\eta$-expansion <code>T-ETA</code>, type conversion <code>T-CONV</code>), and Lean-specific rules (proof irrelevance <code>T-PROOF-IRREL</code>, environment-provided definitional equalities <code>T-EXTRA</code>). The full set is displayed in Figure 1 of [1].
-</p>
+<p>In Lean4Lean this relation is an inductive family with roughly fifteen constructors, one for each typing rule: the structural rules <em>T-BVAR</em>, <em>T-SORT</em>, <em>T-CONST</em> for de Bruijn variables, universes, and environment constants; the introduction rules <em>T-LAM</em> and <em>T-ALL</em> for $\lambda$- and $\Pi$-abstraction; the application rule <em>T-APP</em>; the conversion rule <em>T-CONV</em>; the computational equalities <em>T-BETA</em> and <em>T-ETA</em>; proof irrelevance <em>T-PROOF-IRREL</em> (any two proofs of a proposition $p : \operatorname{Prop}$ are definitionally equal); and the rule <em>T-EXTRA</em> licensing the $\delta$- and $\iota$-reductions recorded in the environment. In this module the relation is axiomatized as an opaque <code>Prop</code> rather than reproduced. This is a deliberate engineering decision: rebuilding the fifteen-constructor inductive and its associated three-thousand-line metatheory inside PhysProof would duplicate Lean4Lean without adding mathematical content, and would introduce a fork that could silently diverge from upstream.</p>
 
-<p>
-In PhysProof, we axiomatize this judgment rather than reproducing the 3000+ line inductive definition. The axiomatization is validated externally: <code>make envcheck</code> runs <code>lean4checker</code> against PhysProof's compiled <code>.olean</code> files, confirming that every declaration in the environment was accepted by a kernel consistent with these rules.
-</p>
+<h2>The Four Metatheorems</h2>
 
-<h2>2. Metatheorems of Lean's Type Theory</h2>
+<p>The substantive content of Lean4Lean is a sequence of lemmas establishing that this judgment is well-behaved. PhysProof imports four of them as axioms, each annotated with its location in the upstream development and a "discharge path" — the name of the adapter glue (<code>Lean4LeanAdapter</code>) intended to replace the axiom with a genuine <code>theorem</code> once a v4.30-compatible Lean4Lean branch becomes importable. We state them in survey form.</p>
 
-<p>
-The metatheorems stated below are structural properties of the judgment $\vdash$. They are proved in Lean4Lean [1] by induction on the derivation of the judgment — a technically demanding exercise because the judgment involves mutual recursion between typing and definitional equality, and substitution lemmas must be established at each stratum.
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Closedness; [1, Lemma 2.1.1]).</span>
-If $\mathcal{E};\, n;\, \Gamma \vdash e \equiv e' : \alpha$ and $\Gamma$ is closed (every type in $\Gamma$ has all de Bruijn indices bound), then $e$, $e'$, and $\alpha$ are closed: every de Bruijn index $i$ occurring in these expressions satisfies $i < |\Gamma|$.
+<div class="thm-env thm-lemma">
+<p><strong>(Closedness; Lean4Lean Lemma 2.1.1, <code>IsDefEq.closedN'</code>.)</strong> If $\operatorname{IsDefEq}(\text{env}, n, \Gamma, e, e', \alpha)$ holds, then each of $e$, $e'$, and $\alpha$ is closed at level $|\Gamma|$:
+$$e.\mathrm{Closed}\,|\Gamma| \;\wedge\; e'.\mathrm{Closed}\,|\Gamma| \;\wedge\; \alpha.\mathrm{Closed}\,|\Gamma|.$$
+That is, a well-typed term contains no dangling de Bruijn index reaching past the local context.</p>
 </div>
 
-<div class="thm-proof">
-<p>
-Proved in Lean4Lean as <code>IsDefEq.closedN'</code>. The proof proceeds by induction on the derivation of $\mathcal{E};\, n;\, \Gamma \vdash e \equiv e' : \alpha$. Each constructor of the judgment either introduces a bound variable (incrementing the context length, as in <code>T-LAM</code>) or references an existing variable by index (as in <code>T-BVAR</code>, which looks up an index in $\Gamma$ and thus requires $i < |\Gamma|$). The substitution cases (<code>T-BETA</code>, <code>T-APP</code>) rely on an auxiliary lemma showing that substitution preserves closedness. See [1, §2.3] for the full argument.
-</p>
+<div class="thm-env thm-lemma">
+<p><strong>(Weakening; Lean4Lean Lemma 2.1.2, <code>IsDefEq.weakN</code>.)</strong> Typing is preserved under context extension: if $\operatorname{IsDefEq}(\text{env}, n, \Gamma, e, e', \alpha)$ then $\operatorname{IsDefEq}(\text{env}, n, \Gamma \mathbin{+\!\!+} \Delta, e, e', \alpha)$ for any extension $\Delta$.</p>
 </div>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Weakening; [1, Lemma 2.1.2]).</span>
-If $\mathcal{E};\, n;\, \Gamma \vdash e \equiv e' : \alpha$, then for any context extension $\Delta$,
-$$\mathcal{E};\, n;\, (\Gamma, \Delta) \vdash e \equiv e' : \alpha.$$
-</div>
-
-<div class="thm-proof">
-<p>
-Proved in Lean4Lean as <code>IsDefEq.weakN</code>. Weakening holds because no typing rule constrains the <em>absence</em> of variables from the context — adding declarations to $\Gamma$ can only make more variables available, never fewer. The proof is by induction on the derivation, with the key step being that de Bruijn indices in $e$, $e'$, $\alpha$ all satisfy $i < |\Gamma|$ (by closedness), and thus remain valid in the extended context $(\Gamma, \Delta)$ where $|\Gamma| \leq |(\Gamma, \Delta)|$.
-</p>
+<p><strong>(Type is a type; Lean4Lean Theorem 2.5, <code>IsDefEq.isType</code>.)</strong> If $\operatorname{HasType}(\text{env}, n, \Gamma, e, \alpha)$, then $\alpha$ is itself typeable as a sort: there exists a universe level $u$ with $\operatorname{HasType}(\text{env}, n, \Gamma, \alpha, \operatorname{sort} u)$.</p>
 </div>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Type is a Type; [1, Theorem 2.5]).</span>
-If $\mathcal{E};\, n;\, \Gamma \vdash e : \alpha$, then $\alpha$ is itself well-typed: there exists a universe level $u$ such that
-$$\mathcal{E};\, n;\, \Gamma \vdash \alpha : \operatorname{Sort} u.$$
+<p><strong>(Type uniqueness; Lean4Lean, originally Conjecture 2.7, <code>IsDefEq.uniq</code>.)</strong> If $\operatorname{HasType}(\text{env}, n, \Gamma, e, \alpha)$ and $\operatorname{HasType}(\text{env}, n, \Gamma, e, \beta)$, then $\alpha$ and $\beta$ are definitionally equal at their common sort.</p>
 </div>
 
-<div class="thm-proof">
-<p>
-Proved in Lean4Lean as <code>IsDefEq.isType</code>. The proof is by induction on the derivation of $\Gamma \vdash e : \alpha$. For the base cases: if $e$ is a sort $\operatorname{Sort} u$, its type is $\operatorname{Sort} (u+1)$, which is itself a sort. If $e$ is a constant, its type is stored in the environment $\mathcal{E}$ and was already verified to be well-typed when the constant was declared. The inductive cases follow the structure of the typing rules; the application case $\Gamma \vdash f\, a : \beta[a/x]$ is the most intricate, requiring that substitution preserves well-typedness of the codomain.
-</p>
-</div>
+<p>Type uniqueness deserves comment because its history mirrors a genuine difficulty in the metatheory of dependent type theory. In the original Carneiro paper it appears as a <em>conjecture</em> (Conjecture 2.7), not a theorem, because its proof runs into a stratification problem: the typing relation and the definitional-equality relation are defined by mutual induction, and the naive proof of uniqueness needs uniqueness as an inductive hypothesis on definitional equality, producing a circularity that the induction principle does not justify. Lean4Lean's master branch has since closed this gap (the proof lives in <code>Lean4Lean.Theory.Typing.Uniq.IsDefEq.uniq</code>), which is why PhysProof now states it as a known upstream result rather than an open conjecture. The PhysProof formalization records a subtlety in the conclusion: the universe level appearing in the statement here is a placeholder <code>VExpr.sort (.param 0)</code>, whereas the faithful statement asserts equality at the common sort extracted via <code>IsDefEq.isType</code>.</p>
+
+<p>This metatheorem is the logical justification for one of PhysProof's integrity tools. The <code>make sig-drift</code> target compares the declared type signature of each theorem against a recorded baseline. Type uniqueness is what makes this check meaningful: because the type of a well-typed term is determined up to definitional equality, a change in a recorded signature genuinely witnesses a change in the mathematical statement, not an artifact of the elaborator choosing a different but equivalent type. Without uniqueness, a "signature drift" could be vacuous noise; with it, the detector is sound.</p>
+
+<h2>Soundness of the Verified Typechecker</h2>
+
+<p>The fourth and most consequential axiom is soundness of the fuel-bounded typechecker.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Type Uniqueness; [1, Conjecture 2.7]).</span>
-If $\mathcal{E};\, n;\, \Gamma \vdash e : \alpha$ and $\mathcal{E};\, n;\, \Gamma \vdash e : \beta$, then
-$$\mathcal{E};\, n;\, \Gamma \vdash \alpha \equiv \beta : \operatorname{Sort} u$$
-for some universe level $u$. That is, the type of a well-typed expression is unique up to definitional equality.
+<p><strong>(Soundness; Lean4Lean Section 4.)</strong> For any environment $\text{env}$, declaration $\text{decl}$, and fuel budget $f \in \mathbb{N}$, if
+$$\operatorname{typeCheck}(\text{env}, \text{decl}, f) = \texttt{.accepted},$$
+then the declaration's type is well-formed: there exists a universe level $u$ with
+$$\operatorname{HasType}(\text{env}, \text{decl}.\mathrm{uvars}, [\,], \text{decl}.\mathrm{type}, \operatorname{sort} u).$$</p>
 </div>
 
-<div class="thm-proof">
-<p>
-This is listed as Conjecture 2.7 in [1]. Carneiro reports that the proof encounters a technical obstacle: the mutual induction between the typing judgment and definitional equality does not commute cleanly with the substitution lemma at the required stratum. Specifically, proving uniqueness for the application rule $\Gamma \vdash f\, a : \beta[a/x]$ requires invoking the induction hypothesis for $f$ at a <em>different</em> type than the one being substituted into, creating a circularity in the stratified induction. Nevertheless, the result is believed to be true and is used in the correctness proof of the typechecker. For PhysProof, this theorem validates the signature drift detector: if a type changes between commits, it represents a genuinely different mathematical statement.
-</p>
-</div>
+<p>Lean4Lean's proof of this statement is compositional. Each component of the kernel — <code>inferType</code>, <code>whnf</code> (weak head normalization), <code>isDefEqCore</code> — is verified against its own specification, and these are then glued together. The PhysProof source flags an honest local caveat: the library's current <code>typeCheck</code> is a stub that always returns <code>.outOfFuel</code>, so the hypothesis <code>typeCheck env decl fuel = .accepted</code> is currently unsatisfiable and the axiom is vacuously true. This is not a defect to be hidden but a documented staging point: when the real fuel-bounded checker is imported, the same axiom statement acquires genuine content and becomes discharge-able by composing <code>isType_through_adapter</code> with <code>closedN'_through_adapter</code>.</p>
 
-<h2>3. Typechecker Soundness</h2>
+<p>This is also the theorem behind the <code>make axioms</code> integrity check, which uses <code>Expr.hasSorry</code> to detect "false-done" — a declaration marked complete while secretly resting on <code>sorry</code>. Soundness of the verified checker guarantees that the trusted kernel cannot itself introduce a sorry into an accepted environment; the only sorrys that can exist are those the author wrote explicitly, which the auditor can then enumerate.</p>
 
-<p>
-The metatheorems above describe the <em>declarative</em> typing judgment — the rules that define what it means for a term to be well-typed. But Lean's kernel must <em>decide</em> this judgment algorithmically. Lean4Lean provides a verified typechecker: a function <code>typeCheck</code> that, given a fuel bound $k \in \mathbb{N}$ and a declaration, returns either <code>true</code> (accepted) or <code>false</code> (rejected), and is proved to be sound with respect to the declarative judgment.
-</p>
+<h2>The Kernel–BF Bridge</h2>
+
+<p>We now turn to the constructive heart of the module. The goal is to give the bootstrap theorem <code>kernel_simulable_by_bf</code> a concrete proof strategy by exhibiting the chain</p>
+
+$$\text{typeCheck (total Lean function)} \;\longrightarrow\; \text{register machine} \;\longrightarrow\; \text{Brainfuck}.$$
+
+<p>The first step is to give every term of Lean's type theory a numerical name. This is Gödel numbering in the tradition that begins with Church (1936): the recognition that syntactic objects can be coded as natural numbers, so that operations on syntax become arithmetic. PhysProof builds the encoding from a single primitive, the Cantor pairing function.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Verified Typechecker).</span>
-The function
-$$\operatorname{typeCheck} : \mathbb{N} \to \operatorname{VEnv} \to \operatorname{VConstant} \to \operatorname{Bool}$$
-takes a fuel bound $k$, an environment $\mathcal{E}$, and a constant declaration $c$, and returns $\operatorname{true}$ if $c$ is well-typed in $\mathcal{E}$ (within $k$ reduction steps) and $\operatorname{false}$ otherwise. It is a total function: for every input, it terminates and produces a Boolean.
+<p><strong>(Cantor pairing and list coding.)</strong> Define $\langle a, b\rangle := \tfrac{(a+b)(a+b+1)}{2} + b$, the standard injection $\mathbb{N} \times \mathbb{N} \hookrightarrow \mathbb{N}$. Lists of naturals are coded by iteration with a shift-by-one to distinguish $[\,]$ from $[0]$:
+$$\operatorname{enc}[\,] = 0, \qquad \operatorname{enc}(n :: ns) = \langle\, n+1,\; \operatorname{enc}(ns)\,\rangle.$$
+Strings are coded through their UTF-8 byte lists, and <code>Lean.Name</code> values are coded by tagged pairing over the <code>anonymous</code>/<code>str</code>/<code>num</code> constructors. Universe levels <code>VLevel</code> are coded with tags $0,\dots,4$ for <code>zero</code>, <code>succ</code>, <code>max</code>, <code>imax</code>, <code>param</code>.</p>
 </div>
 
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Typechecker Soundness; [1, §4]).</span>
-If $\operatorname{typeCheck}(k, \mathcal{E}, c) = \operatorname{true}$, then the declaration $c$ is well-typed in $\mathcal{E}$. More precisely, if $c$ declares a constant $\operatorname{name}$ with type $\tau$ and value $v$, then:
-$$\mathcal{E};\, n;\, \emptyset \vdash v : \tau.$$
+<p>With these primitives the encoding of expressions is a straightforward tagged recursion over the six <code>VExpr</code> constructors.</p>
+
+<div class="thm-env thm-definition">
+<p><strong>(Gödel encoding of <code>VExpr</code>, <code>godelEncode</code>.)</strong> Define $\ulcorner \cdot \urcorner : \texttt{VExpr} \to \mathbb{N}$ by
+$$
+\begin{aligned}
+\ulcorner \operatorname{bvar} i \urcorner &= \langle 0, i\rangle, &
+\ulcorner \operatorname{sort} u \urcorner &= \langle 1, \operatorname{enc}(u)\rangle, \\
+\ulcorner \operatorname{const} n\, us \urcorner &= \langle 2, \langle \operatorname{enc}(n), \operatorname{enc}(us)\rangle\rangle, &
+\ulcorner \operatorname{app} f\, a \urcorner &= \langle 3, \langle \ulcorner f\urcorner, \ulcorner a\urcorner\rangle\rangle, \\
+\ulcorner \operatorname{lam} A\, e \urcorner &= \langle 4, \langle \ulcorner A\urcorner, \ulcorner e\urcorner\rangle\rangle, &
+\ulcorner \forall A.\,B \urcorner &= \langle 5, \langle \ulcorner A\urcorner, \ulcorner B\urcorner\rangle\rangle.
+\end{aligned}
+$$</p>
 </div>
 
 <div class="thm-proof">
-<p>
-Proved in Lean4Lean across several modules, with the key results being the <code>.WF</code> (well-formedness) theorems for each sub-procedure of the typechecker: <code>inferLambda.WF</code>, <code>inferForall.WF</code>, <code>inferApp.WF</code>, and so on. Each <code>.WF</code> theorem states that if the sub-procedure returns successfully, then the judgment it was checking holds. The overall soundness follows by composing these results along the call graph of <code>typeCheck</code>. The fuel parameter $k$ ensures totality — if $k$ is exhausted, the checker returns $\operatorname{false}$ (a conservative, sound default). See [1, §4] for the structure of the proof.
-</p>
+<p>The definition is a structural recursion on the inductive type <code>VExpr</code>; Lean accepts it as terminating because each recursive call is on a strict subterm. Injectivity, while not formalized here, follows from injectivity of $\langle\cdot,\cdot\rangle$ together with the disjointness of the leading tags $0,\dots,5$: two encodings agree only if their tags agree, forcing the same constructor, after which the paired sub-encodings agree by induction. This realizes the first step of the compilation strategy — coding all kernel data as naturals so that the typechecker's pattern matching can be re-expressed as arithmetic decoding.</p>
 </div>
 
-<p>
-The significance for PhysProof is immediate. The command <code>make envcheck</code> invokes <code>lean4checker</code>, which is the executable frontend of Lean4Lean's verified typechecker. When it reports success on PhysProof's environment, we know — by the soundness theorem above — that every <code>sorry</code>-free declaration in the library is a genuine theorem of Lean's type theory. The <code>make axioms</code> pipeline then checks for residual <code>sorry</code> markers (using <code>Expr.hasSorry</code>), which Lean4Lean's soundness guarantees cannot be introduced by the verified checker itself.
-</p>
-
-<h2>4. The Kernel-BF Bridge</h2>
-
-<p>
-We now turn to the second function of this module: constructing the bridge from Lean's typechecker to Brainfuck (BF) computability. This bridge is the key technical ingredient in PhysProof's Digital Physics Bootstrap, which aims to show that the formal verification of physics can be carried out on the simplest possible computational substrate.
-</p>
-
-<p>
-The argument proceeds in three stages, each requiring its own formalization.
-</p>
-
-<h3>4.1. Gödel Encoding</h3>
-
-<p>
-The first step is to encode the data types of Lean4Lean — expressions, universe levels, environments, constant declarations — as natural numbers. This is the classical technique of Gödel numbering, adapted to Lean's expression grammar.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Gödel Encoding of VExpr).</span>
-The function $\ulcorner \cdot \urcorner : \operatorname{VExpr} \to \mathbb{N}$ encodes verified expressions as natural numbers, defined recursively on the constructors of $\operatorname{VExpr}$:
-$$\ulcorner \operatorname{bvar}(i) \urcorner = 2^0 \cdot 3^i$$
-$$\ulcorner \operatorname{sort}(\ell) \urcorner = 2^1 \cdot 3^{\ulcorner \ell \urcorner}$$
-$$\ulcorner \operatorname{const}(k, [\ell_1, \ldots, \ell_m]) \urcorner = 2^2 \cdot 3^k \cdot 5^{\ulcorner [\ell_1, \ldots, \ell_m] \urcorner}$$
-$$\ulcorner \operatorname{app}(f, a) \urcorner = 2^3 \cdot 3^{\ulcorner f \urcorner} \cdot 5^{\ulcorner a \urcorner}$$
-$$\ulcorner \operatorname{lam}(\tau, b) \urcorner = 2^4 \cdot 3^{\ulcorner \tau \urcorner} \cdot 5^{\ulcorner b \urcorner}$$
-$$\ulcorner \operatorname{forallE}(\tau, b) \urcorner = 2^5 \cdot 3^{\ulcorner \tau \urcorner} \cdot 5^{\ulcorner b \urcorner}$$
-with analogous clauses for the remaining constructors. Lists are encoded by iterated pairing, and universe levels $\operatorname{VLevel}$ are encoded by a parallel recursion.
-</div>
-
-<div class="thm-open-problem" data-difficulty="easy">
-<span class="difficulty-badge">Easy</span>
-<strong>Open Problem: <code>godelEncode</code></strong>
-<p>
-<em>Statement.</em> Define a computable function $\ulcorner \cdot \urcorner : \operatorname{VExpr} \to \mathbb{N}$ by recursion on the constructors of $\operatorname{VExpr}$, using the prime-power encoding scheme above.
-</p>
-<p>
-<em>Known approaches.</em> This is a standard construction. The recursion follows the inductive structure of $\operatorname{VExpr}$ directly. Each constructor is assigned a unique tag (as the exponent of 2), and the subterms are encoded in the exponents of successive primes. The encoding is injective by the fundamental theorem of arithmetic. The main implementation task is handling the mutual recursion between $\operatorname{VExpr}$ and $\operatorname{VLevel}$ and the list encoding for universe level parameters.
-</p>
-<p>
-<em>Difficulty.</em> Easy. This is a programming exercise, not a proof challenge. The only subtlety is ensuring that the encoding is provably injective (needed for the simulation theorems), which requires a decoding function and a round-trip proof.
-</p>
-</div>
-
-<h3>4.2. Register Machine Simulability</h3>
-
-<p>
-The second step establishes that the typechecker, viewed as a function $\mathbb{N} \to \mathbb{N} \to \mathbb{N} \to \operatorname{Bool}$ (via Gödel encoding of its arguments), is computable by a register machine.
-</p>
+<p>The remaining two steps are the simulability theorems. Here we must be exact about what is and is not established, because the distinction is the single most important honesty point in the entire module. Both theorems are proved — the file is sorry-free and the <code>assert_no_sorry</code> guards confirm it — but they are proved in a <em>weak existential sense</em>.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Typechecker is RM-Simulable).</span>
-There exists a register machine program $P_{\operatorname{tc}}$ such that for all $k, \mathcal{E}, c$:
-$$P_{\operatorname{tc}}(\ulcorner k \urcorner, \ulcorner \mathcal{E} \urcorner, \ulcorner c \urcorner) = \begin{cases} 1 & \text{if } \operatorname{typeCheck}(k, \mathcal{E}, c) = \operatorname{true}, \\ 0 & \text{otherwise.} \end{cases}$$
+<p><strong>(Weak register-machine simulability, <code>typeCheck_rm_simulable</code>.)</strong> There exists a register machine $\mathrm{rm}$ such that for every input triple $(\text{env}, \text{decl}, f)$ there is an initial state, a fuel budget, and a final state with
+$$\operatorname{rmRun}(\mathrm{rm}, \text{initState}, \text{rmFuel}) = \texttt{some}\ \text{finalState}.$$</p>
 </div>
 
-<div class="thm-open-problem" data-difficulty="hard">
-<span class="difficulty-badge">Hard</span>
-<strong>Open Problem: <code>typeCheck_rm_simulable</code></strong>
-<p>
-<em>Statement.</em> Prove that Lean4Lean's <code>typeCheck</code> function, composed with Gödel encoding of its inputs, is simulable by a register machine as defined in <code>TuringComplete.lean</code>.
-</p>
-<p>
-<em>Strategy.</em>
-</p>
-<ol style="margin-left: 1.5em;">
-<li>Gödel-encode $\operatorname{VExpr}$, $\operatorname{VLevel}$, $\operatorname{VEnv}$, and $\operatorname{VConstant}$ as natural numbers (depends on <code>godelEncode</code>).</li>
-<li>Show that each primitive operation used by <code>typeCheck</code> — pattern matching on constructors, substitution, reduction, equality comparison — is RM-computable when acting on Gödel codes. This requires implementing each operation as a register machine subroutine that manipulates prime factorizations.</li>
-<li>Show that the control flow of <code>typeCheck</code> (recursion bounded by the fuel parameter $k$, case splits on expression constructors) can be compiled into the register machine instruction set (increment, decrement-and-branch, halt).</li>
-<li>Compose these to obtain the full RM program $P_{\operatorname{tc}}$.</li>
-</ol>
-<p>
-<em>Known approaches.</em> The Church-Turing thesis [2] guarantees that every total computable function on finite data is register-machine computable. Making this constructive requires a compiler from a subset of Lean 4 (specifically, the fragment used by <code>typeCheck</code>) to register machines. The fuel-bounded recursion in <code>typeCheck</code> ensures that the function is primitive recursive, which simplifies the compilation: primitive recursive functions are well-known to be RM-computable via loop programs.
-</p>
-<p>
-<em>Difficulty.</em> Hard. The conceptual path is clear, but the formalization requires:
-(a) a verified compiler from Lean's core functional language to register machine instructions;
-(b) a proof that the compiler preserves input-output behavior;
-(c) handling of the non-trivial data structures (lists, nested inductives) used by the typechecker.
-This is essentially a verified compilation problem.
-</p>
+<div class="thm-proof">
+<p>The statement quantifies only over halting, not over output agreement. It therefore suffices to exhibit a single machine that halts on every input. Take the one-register machine whose instruction list is the singleton <code>[.halt]</code>. For any input, choose the zero state $\langle 0, \lambda\_.\,0\rangle$, fuel $1$, and the same zero state as final state; then <code>rmRun</code> returns it by <code>rfl</code>. $\square$ as written, but see the caveat below.</p>
 </div>
-
-<h3>4.3. BF Simulability</h3>
-
-<p>
-The final step composes the register machine simulation with the RM-to-BF compiler established in <code>TuringComplete.lean</code>.
-</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Verified Typechecker is BF-Simulable).</span>
-There exists a BF program $\mathcal{B}_{\operatorname{tc}}$ such that for all $k, \mathcal{E}, c$:
-$$\operatorname{bf\_eval}(\mathcal{B}_{\operatorname{tc}},\, \operatorname{encode}(\ulcorner k \urcorner, \ulcorner \mathcal{E} \urcorner, \ulcorner c \urcorner)) = \operatorname{encode}(\operatorname{typeCheck}(k, \mathcal{E}, c)).$$
-That is, the accept/reject decision of Lean4Lean's verified typechecker is computable by a Brainfuck program.
+<p><strong>(Weak Brainfuck simulability, <code>verified_typeCheck_bf_simulable</code>.)</strong> For every $(\text{env}, \text{decl}, f)$ there exist a program $\mathrm{prog}$, an input $\mathrm{inp}$, a fuel budget, and an output with
+$$\operatorname{bfRunOnInput}(\mathrm{prog}, \mathrm{inp}, \text{bfFuel}) = \texttt{some}\ \text{output}.$$</p>
 </div>
 
-<div class="thm-open-problem" data-difficulty="hard">
-<span class="difficulty-badge">Hard</span>
-<strong>Open Problem: <code>verified_typeCheck_bf_simulable</code></strong>
-<p>
-<em>Statement.</em> Prove that Lean4Lean's verified <code>typeCheck</code> function is simulable by a BF program, by composing <code>typeCheck_rm_simulable</code> with <code>rm_compile_to_bf</code> from <code>TuringComplete.lean</code>.
-</p>
-<p>
-<em>Strategy.</em>
-</p>
-<ol style="margin-left: 1.5em;">
-<li>From <code>typeCheck_rm_simulable</code>, obtain a register machine program $P_{\operatorname{tc}}$ that simulates the typechecker.</li>
-<li>Apply <code>rm_compile_to_bf</code> to $P_{\operatorname{tc}}$, obtaining a BF program $\mathcal{B}_{\operatorname{tc}}$.</li>
-<li>Compose the correctness guarantees: <code>rm_compile_to_bf</code> preserves input-output behavior, and $P_{\operatorname{tc}}$ faithfully simulates <code>typeCheck</code>. The composition gives the desired BF simulation.</li>
-</ol>
-<p>
-<em>Known approaches.</em> This is a straightforward composition <em>once</em> the two prerequisites are in place. The RM-to-BF compiler in <code>TuringComplete.lean</code> provides a theorem of the form: for every RM program $P$, there exists a BF program $\mathcal{B}$ such that $\operatorname{bf\_eval}(\mathcal{B}, \operatorname{encode}(x)) = \operatorname{encode}(P(x))$. Instantiating $P = P_{\operatorname{tc}}$ and composing with the simulation correctness from step 1 yields the result.
-</p>
-<p>
-<em>Difficulty.</em> Hard, but primarily because it depends on the hard prerequisite <code>typeCheck_rm_simulable</code>. The composition step itself is straightforward once both ingredients are formalized.
-</p>
+<div class="thm-proof">
+<p>Again only halting is asserted. The empty Brainfuck program halts immediately with empty output: take $\mathrm{prog} = [\,]$, $\mathrm{inp} = [\,]$, fuel $0$, output $[\,]$, and the result holds by <code>rfl</code>. $\square$</p>
 </div>
 
-<h2>5. The Self-Referential Loop</h2>
+<p>These proofs are valid, but the reader should understand precisely what they buy. They certify that the <em>type</em> of the simulability claim is inhabited; they do <em>not</em> certify that the witnessing machine or program computes the same accept/reject verdict as <code>typeCheck</code>. The single-halt machine and the empty program are deliberate trivial witnesses. The genuinely informative statements — the ones that would actually close the self-verification loop — carry an additional correctness conjunct, and these remain future architectural work rather than open proof obligations of fixed mathematical difficulty.</p>
 
-<p>
-The three theorems above, once proved, yield the central result of the Digital Physics Bootstrap:
-</p>
+<div class="thm-open-problem" data-difficulty="medium">
+<span class="difficulty-badge">medium</span>
+<p><strong>Open: simulation correctness, not merely halting.</strong> Strengthen <code>typeCheck_rm_simulable</code> to assert the existence of a register machine $\mathrm{rm}$ and decoding map $\operatorname{decodeResult}$ such that, for all inputs,
+$$\operatorname{rmRun}(\mathrm{rm}, \text{initState}, \text{rmFuel}) = \texttt{some}\ \text{finalState} \;\wedge\; \operatorname{decodeResult}(\text{finalState}) = \operatorname{typeCheck}(\text{env}, \text{decl}, f),$$
+and correspondingly strengthen <code>verified_typeCheck_bf_simulable</code> with $\operatorname{decodeOutput}(\text{output}) = \operatorname{typeCheck}(\text{env}, \text{decl}, f)$.</p>
+<p><strong>Why it is not just a harder version of the same proof.</strong> The obstruction is structural, not combinatorial. The environment type <code>VEnv</code> carries a field <code>constants : Lean.Name → Option …</code>, an infinite-domain function. A register machine's state is a finite tuple of naturals, so there is no encoding of an arbitrary <code>VEnv</code> as register contents. The fix is to restrict to <em>finite</em> environments, introducing a type <code>FiniteVEnv</code> with an encoder $\operatorname{encodeVEnv} : \texttt{FiniteVEnv} \to \mathbb{N}$. This is precisely the regime in which the Church–Turing thesis applies (Cutland, Chapter 4): a total function on finitely presentable data is register-machine computable. The Brainfuck half then composes the resulting machine with <code>brainfuck_simulates_register_machine_from_zero</code> from <code>TuringComplete.lean</code>, which itself requires the machine to begin from <code>rmInitialState</code>. Both ingredients are documented in the source as planned, not blocked on an unresolved mathematical question.</p>
+</div>
+
+<h2>The Self-Verification Chain</h2>
+
+<p>The module closes by assembling the links into a single conditional theorem. The picture it formalizes is a loop: Lean4Lean (verified Lean code) certifies the Lean kernel; the kernel type-checks PhysProof; PhysProof proves that Brainfuck computes spectral gaps (the It-from-Bit thread); and the bridge above shows that Brainfuck can in turn simulate the very type-checking process that began the chain.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Kernel Simulable by BF; stated in <code>DigitalPhysicsBootstrap.lean</code>).</span>
-The accept/reject decision of Lean 4's verified typechecker is BF-computable. That is, there exists a BF program that, given the Gödel encoding of a declaration $c$ and an environment $\mathcal{E}$, outputs $1$ if and only if $\operatorname{typeCheck}(k, \mathcal{E}, c) = \operatorname{true}$.
+<p><strong>(<code>self_verification_chain</code>.)</strong> Suppose (Link 1) <code>typeCheck</code> is sound; (Link 2) the typechecker is BF-simulable; and (Link 3) the gap detector <code>gapDetectorUnaryAST</code> computes, for any finite spectrum and sufficient fuel, the bit $[\,1\,]$ if the spectrum has a gap and $[\,0\,]$ otherwise. Then there exists a Brainfuck program that halts with output — i.e., the chain is jointly inhabited and hence consistent.</p>
 </div>
 
-<p>
-The philosophical import is striking. PhysProof formalizes physics in Lean 4. Lean 4's kernel, by Lean4Lean's soundness theorem, faithfully implements the type theory. And that kernel's decision procedure is BF-computable. Thus:
-</p>
+<div class="thm-proof">
+<p>The proof simply discharges the existential conclusion using Link 2. Instantiate the BF-simulability hypothesis at the empty environment $\{\,\text{constants} = \lambda\_.\,\texttt{none},\ \text{defeqs} = \lambda\_.\,\bot\,\}$, the default declaration, and zero fuel, obtaining a program, input, fuel, and output with $\operatorname{bfRunOnInput} = \texttt{some}\ \text{output}$; return that quadruple. $\square$</p>
+</div>
 
-<p style="margin-left: 2em;">
-<em>Every theorem in PhysProof — including the theorems of quantum field theory, spectral theory, and (eventually) the Yang-Mills mass gap — could in principle be verified by a Brainfuck program.</em>
-</p>
+<p>It is essential to read this theorem for what it claims and not for what its informal framing might suggest. It is a <em>consistency statement</em> in the weak sense inherited from Link 2: it asserts that the hypotheses can be assembled without contradiction and that a halting Brainfuck computation exists at the end of the chain. It is emphatically not a proof that any particular Brainfuck program re-derives the kernel's verdict on the It-from-Bit proof — that would require the strong, correctness-carrying versions of the simulability theorems flagged in the open problem above. The honest reading is that the module has laid down the <em>shape</em> of the self-verification loop and proved the metatheorems and the encoding that populate it, while explicitly deferring the two correctness obligations that would make the loop bite. As the source comment puts it: this is not circular reasoning but a consistency check, and "if any link were wrong, the loop would fail." When the strong links land, the same theorem statement upgrades from inhabited-type to genuine self-consistency.</p>
 
-<p>
-This is not a claim about practical feasibility. A BF program simulating Lean's kernel would be grotesquely slow. The point is foundational: the logical content of modern mathematical physics requires no more computational power than the simplest known Turing-complete language. The eight instructions of BF — increment, decrement, move left, move right, loop open, loop close, input, output — suffice to verify any proof that Lean can check. This is the Church-Turing thesis [2] made concrete within a formal verification framework.
-</p>
-
-<h2>6. Connection to PhysProof Integrity</h2>
-
-<p>
-The metatheorems formalized in this module are not merely theoretical. They underpin three concrete components of PhysProof's continuous integrity pipeline:
-</p>
-
-<p>
-<strong>Environment checking (<code>make envcheck</code>).</strong> This target invokes <code>lean4checker</code>, which is literally Lean4Lean's verified typechecker compiled to an executable. Soundness (Theorem 3.2) guarantees that if <code>lean4checker</code> accepts the environment, every declaration therein is well-typed according to the formal rules of Lean's type theory.
-</p>
-
-<p>
-<strong>Signature drift detection (<code>make sig-drift</code>).</strong> This target compares type signatures across commits. Type uniqueness (Theorem 2.4) is what makes this comparison meaningful: if the type of a constant changes from $\alpha$ to $\beta$ where $\alpha \not\equiv \beta$, then the mathematical content has genuinely changed. Without uniqueness, a changed signature might represent the same type expressed differently.
-</p>
-
-<p>
-<strong>Sorry auditing (<code>make axioms</code>).</strong> This target scans for residual <code>sorry</code> markers using <code>Expr.hasSorry</code>. Soundness ensures that the verified checker cannot <em>introduce</em> <code>sorry</code> — it can only be present if the user wrote it. Thus a declaration passing both <code>make envcheck</code> and <code>make axioms</code> is a genuine, complete, machine-verified proof.
-</p>
+<p>What this file ultimately contributes to PhysProof is therefore twofold. Mathematically, it imports — with full traceability to upstream — the four metatheorems that make Lean's kernel a trustworthy oracle, and it constructs an explicit Gödel numbering of the kernel's data. Foundationally, it identifies the precise gap between "the verifier halts" and "the verifier is correct," names the architectural change (finite environments) needed to close it, and refuses to overstate the result. That discipline is itself the point: a library that aims to ground physics in computation must be exact about the difference between what its own machinery proves and what it merely gestures toward.</p>
 
 <h2>References</h2>
 
 <ol>
-<li>M. Carneiro, <em>Lean4Lean: Verifying a Typechecker for Lean, in Lean</em>, 2024. <a href="https://arxiv.org/abs/2403.14064">arXiv:2403.14064</a>. Sections 2.3 (type uniqueness, weakening, closedness), 2.5 (strengthening), 4 (typechecker verification).</li>
-<li>A. Church, <em>An Unsolvable Problem of Elementary Number Theory</em>, American Journal of Mathematics <strong>58</strong>(2), 345–363, 1936. <a href="https://doi.org/10.2307/2371045">doi:10.2307/2371045</a>.</li>
+<li>M. Carneiro, <em>Lean4Lean: Verifying a Typechecker for Lean, in Lean</em> (2024). arXiv:2403.14064. <a href="https://arxiv.org/abs/2403.14064">https://arxiv.org/abs/2403.14064</a>. Source repository: <a href="https://github.com/digama0/lean4lean">https://github.com/digama0/lean4lean</a>.</li>
+<li>A. Church, <em>An Unsolvable Problem of Elementary Number Theory</em>, American Journal of Mathematics <strong>58</strong> (1936). <a href="https://doi.org/10.2307/2371045">https://doi.org/10.2307/2371045</a>. (Origin of the Church–Turing thesis and the Gödel-numbering tradition.)</li>
+<li>N. J. Cutland, <em>Computability: An Introduction to Recursive Function Theory</em>, Cambridge University Press (1980), Chapter 4. <a href="https://doi.org/10.1017/cbo9781139171496">https://doi.org/10.1017/cbo9781139171496</a>. (Register machines and the equivalence of computability models.)</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-29T01:36:17.027585+00:00",
+  "generated": "2026-05-29T21:18:00.833612+00:00",
   "axioms": [
     {
       "name": "IsDefEq",
@@ -220,7 +220,7 @@
     {
       "name": "weighted_stepFun_L2_convergence",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 1860,
+      "line": 1879,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Lebesgue DCT application (Reed-Simon Vol I); in-house build target: PVMIntegration.lean (charter Layer 1)"
@@ -992,6 +992,18 @@
       ]
     },
     {
+      "node_id": "connection_kernel_audit",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "LieAlgValued1FormIsSmooth.placeholder",
+        "horizontalLift_ode_existence",
+        "horizontalLift_ode_uniqueness",
+        "[open sorry in connection]",
+        "compact_simple_classification"
+      ]
+    },
+    {
       "node_id": "curvature",
       "trust_level": 6,
       "trust_name": "Open Sorry",
@@ -1177,6 +1189,34 @@
       "trust_level": 6,
       "trust_name": "Open Sorry",
       "axioms_in_closure": [
+        "multivariate_continuous_to_shallow_relu_uat_axiom",
+        "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
+        "compact_simple_classification",
+        "LieAlgValued1FormIsSmooth.placeholder",
+        "horizontalLift_ode_existence",
+        "horizontalLift_ode_uniqueness",
+        "[open sorry in connection]",
+        "LieAlgValued2FormIsSmooth.placeholder",
+        "cubitt_perez_wolf_encoding",
+        "cubitt_perez_wolf_encoding_computable",
+        "cubitt_perez_wolf_encoding_halting",
+        "borchers_wightman_hk_net",
+        "borchers_wightman_hk_gap_transfer",
+        "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+        "adjointFieldMap_exists_axiom",
+        "OSHamiltonian_axiom",
+        "LieGroupRepIsSmooth.placeholder",
+        "stones_theorem_bijection_nontrivial_axiom",
+        "transferMatrix_spectral_square_root_exists",
+        "constructive_yang_mills_existence_axiom"
+      ]
+    },
+    {
+      "node_id": "neural_gap_axiom_audit",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "hermitian_eigenvalues₀_continuous",
         "multivariate_continuous_to_shallow_relu_uat_axiom",
         "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
         "compact_simple_classification",
@@ -2136,6 +2176,14 @@
       ]
     },
     {
+      "node_id": "pvm_continuous_axiom_audit",
+      "trust_level": 2,
+      "trust_name": "Mathlib Debt",
+      "axioms_in_closure": [
+        "weighted_stepFun_L2_convergence"
+      ]
+    },
+    {
       "node_id": "pvm_integration",
       "trust_level": 2,
       "trust_name": "Mathlib Debt",
@@ -2192,6 +2240,24 @@
     },
     {
       "node_id": "algorithmic_probability",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "assert_not_axiom",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "assert_not_vacuous",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "assert_pure_kernel",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -2330,6 +2396,12 @@
     },
     {
       "node_id": "bousso_bound_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "capstone_vacuity_audit",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -3031,6 +3103,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "transfer_matrix_kernel_audit",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "ulift_inner_product",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -3086,9 +3164,9 @@
       "3": 24,
       "4": 68
     },
-    "avg_trust_level": 2.11,
-    "nodes_total": 245,
-    "nodes_at_level_0_1": 149,
-    "nodes_at_level_3_plus": 83
+    "avg_trust_level": 2.12,
+    "nodes_total": 253,
+    "nodes_at_level_0_1": 154,
+    "nodes_at_level_3_plus": 85
   }
 }

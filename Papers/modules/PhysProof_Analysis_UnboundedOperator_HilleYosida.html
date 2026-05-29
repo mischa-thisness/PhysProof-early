@@ -81,148 +81,152 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>The Hille-Yosida and Lumer-Phillips Theorems: Generators of Contraction Semigroups</h2>
+<h2>The Hille–Yosida and Lumer–Phillips Generation Theorems</h2>
 
-<p>The evolution of a quantum system in imaginary time is governed by the semigroup $e^{-tH}$, where $H$ is the Hamiltonian. Unlike the unitary group $e^{-itH}$ of real-time dynamics — whose existence is guaranteed by Stone's theorem whenever $H$ is self-adjoint — the imaginary-time semigroup requires a different foundation. The Hamiltonian need not be bounded, the semigroup is generally not a group (one cannot run time backwards in the Euclidean formulation), and the natural operator-norm topology is replaced by strong continuity. What then determines whether a given unbounded operator $A$ is the infinitesimal generator of a well-behaved one-parameter family $\{T(t)\}_{t \geq 0}$ of bounded operators?</p>
+<p>Every time-dependent law in physics is, at bottom, a statement about a flow: a rule that propagates the state of a system forward by one parameter, usually time. Heat spreads, wave fronts advance, quantum amplitudes rotate, and gauge fields evolve. In each case the instantaneous rule is encoded by a single operator $A$ — the Hamiltonian, the Laplacian, the d'Alembertian — and the finite-time evolution is its exponential $T(t) = e^{tA}$. On a finite-dimensional space this exponential always exists and the story ends quickly. On the infinite-dimensional Hilbert spaces of quantum mechanics and field theory it does not: $A$ is typically unbounded, defined only on a dense subspace, and the naive power series for $e^{tA}$ diverges. One needs a theorem that says precisely when the abstract generator $A$ gives rise to a genuine, globally defined, stable flow.</p>
 
-<p>This question is answered by two companion results: the <em>Hille-Yosida theorem</em> (1948), which characterizes generators abstractly through the behavior of the resolvent on the positive real axis, and the <em>Lumer-Phillips theorem</em> (1961), which refines this characterization in Hilbert space through the geometric notion of dissipativity. Together they form the analytical backbone of constructive quantum field theory: whenever one writes $e^{-tH}$ for the Euclidean heat kernel of a Hamiltonian, or constructs a Markov semigroup from a Dirichlet form, or verifies that a stochastic quantization PDE admits a contraction flow, one is invoking these theorems either explicitly or implicitly.</p>
+<p>That theorem is Hille–Yosida. It is the non-unitary counterpart of Stone's theorem: where Stone characterizes the skew-adjoint generators of unitary groups (the conservative quantum dynamics), Hille–Yosida characterizes the generators of strongly continuous contraction semigroups (the dissipative or one-sided dynamics — heat flow, diffusion, and the imaginary-time evolution $e^{-tH}$ that underlies constructive quantum field theory). The criterion is purely spectral: the resolvent $(\lambda I - A)^{-1}$ must exist and be norm-controlled for all large $\lambda$. The companion Lumer–Phillips theorem repackages this resolvent condition into the far more checkable language of <em>dissipativity</em> — a sign condition $\operatorname{Re}\langle Ax, x\rangle \le 0$ on the energy inner product, plus a single range surjectivity. This module formalizes both, following the modern treatment of Engel and Nagel and the canonical exposition of Pazy, and constructs the semigroup through Yosida's approximation, in which the unbounded $A$ is replaced by a sequence of bounded operators whose exponentials converge.</p>
 
-<p>This module formalizes both theorems in Lean 4 for contraction semigroups on a complex Hilbert space $\mathcal{H}$, together with the central technical tool — the Yosida approximation — used in their proof. The formalization is complete (zero <code>sorry</code>s) and builds on the module <code>PhysProof.Analysis.UnboundedOperator.Semigroup</code>, which establishes the theory of $C_0$-semigroups, their generators, and the associated resolvent calculus. In what follows we state the theorems, trace their proofs, and place them in the context of the PhysProof program toward Yang-Mills.</p>
+<p>For PhysProof the stakes are concrete. The mass-gap critical path requires a Schrödinger evolution and a transfer-matrix construction, both of which are semigroups whose existence cannot be assumed — it must be derived from spectral data about the underlying operator. Hille–Yosida is the lemma that licenses the passage from "$A$ has good resolvent estimates" to "$e^{tA}$ exists and is a contraction," and Lumer–Phillips is the practical tool by which one verifies those estimates from a positivity property of the physical energy form.</p>
 
-<h2>1. Background: $C_0$-Semigroups and Their Generators</h2>
+<h2>The Generation Problem</h2>
 
-<p>We recall the setting. Let $\mathcal{H}$ be a complex Hilbert space with inner product $\langle \cdot, \cdot \rangle$ linear in the second argument (the Mathlib convention). A <em>$C_0$-semigroup</em> on $\mathcal{H}$ is a family $\{T(t)\}_{t \geq 0}$ of bounded linear operators satisfying</p>
-
-$$T(0) = I, \qquad T(s+t) = T(s)T(t) \text{ for } s,t \geq 0, \qquad \lim_{t \to 0^+} T(t)\psi = \psi \text{ for all } \psi \in \mathcal{H}.$$
-
-<p>The semigroup is called a <em>contraction semigroup</em> if $\|T(t)\| \leq 1$ for all $t \geq 0$. Its <em>infinitesimal generator</em> is the unbounded operator $A$ defined by</p>
-
-$$\mathcal{D}(A) = \left\{ \psi \in \mathcal{H} : \lim_{t \to 0^+} \tfrac{1}{t}\bigl(T(t)\psi - \psi\bigr) \text{ exists}\right\}, \qquad A\psi = \lim_{t \to 0^+} \tfrac{1}{t}\bigl(T(t)\psi - \psi\bigr).$$
-
-<p>Standard semigroup theory — formalized in the prerequisite module — shows that $A$ is closed, densely defined, and uniquely determines the semigroup. The core questions addressed here are the converse: <em>given</em> a closed densely defined $A$, when does it generate such a semigroup, and how can we recognize this condition in practice?</p>
-
-<h2>2. The Hille-Yosida Theorem</h2>
-
-<p>The resolvent set of an unbounded operator $A$ is</p>
-
-$$\rho(A) = \bigl\{ \lambda \in \mathbb{C} : \lambda I - A \text{ is bijective from } \mathcal{D}(A) \text{ to } \mathcal{H} \text{ with bounded inverse} \bigr\},$$
-
-<p>and for $\lambda \in \rho(A)$ we write $R(\lambda, A) = (\lambda I - A)^{-1}$ for the resolvent.</p>
-
-<div class="thm-env thm-theorem">
-<strong>(Hille-Yosida).</strong> Let $A$ be a densely defined linear operator on a complex Hilbert space $\mathcal{H}$. Then $A$ generates a $C_0$-contraction semigroup if and only if $A$ is closed, $(0, \infty) \subseteq \rho(A)$, and
-$$\|R(r, A)\| \leq \frac{1}{r} \qquad \text{for all } r > 0.$$
-</div>
-
-<p>This is rendered in Lean as <code>PhysProof.hille_yosida</code>. The "only if" direction is captured separately as <code>PhysProof.hille_yosida_forward</code>, which asserts that if $A$ has the same graph as the generator of a contraction semigroup, then $A$ is closed and $(0,\infty) \subseteq \rho(A)$. The full biconditional packages the resolvent bound as well.</p>
-
-<h2>3. The Forward Direction: From Semigroup to Resolvent</h2>
-
-<p>The forward direction is analytically the easier half. Given a contraction semigroup $T(t)$ with generator $A$, one establishes the resolvent via the Laplace transform.</p>
-
-<div class="thm-env thm-lemma">
-<strong>(Laplace representation of the resolvent).</strong> Let $T(t)$ be a $C_0$-contraction semigroup with generator $A$. Then for every $r > 0$ and every $\psi \in \mathcal{H}$, the Bochner integral
-$$R(r)\psi := \int_0^\infty e^{-rt} T(t)\psi \, dt$$
-converges absolutely, defines a bounded operator with $\|R(r)\| \leq 1/r$, and equals $(rI - A)^{-1}$.
-</div>
-
-<div class="thm-proof">
-Absolute convergence follows from $\|e^{-rt}T(t)\psi\| \leq e^{-rt}\|\psi\|$, which is integrable on $[0,\infty)$ with integral $\|\psi\|/r$. Hence $\|R(r)\psi\| \leq \|\psi\|/r$. To identify $R(r)$ with the resolvent, one differentiates: for $\psi \in \mathcal{D}(A)$,
-$$(rI - A) R(r)\psi = r\int_0^\infty e^{-rt}T(t)\psi\, dt - \int_0^\infty e^{-rt} A T(t)\psi \, dt.$$
-The second integral equals $-\int_0^\infty e^{-rt} \frac{d}{dt}T(t)\psi \, dt = \psi - r\int_0^\infty e^{-rt}T(t)\psi\, dt$ by integration by parts and strong continuity. Thus $(rI-A)R(r)\psi = \psi$. The reverse identity $R(r)(rI-A)\psi = \psi$ follows by the same computation with $A$ and $T(t)$ commuting on $\mathcal{D}(A)$.
-</div>
-
-<p>In the Lean formalization, the proof proceeds slightly differently: rather than construct the Laplace integral first, it establishes <em>dissipativity</em> of $A$ as a lemma (using the contraction property to show $\mathrm{Re}\langle A\psi, \psi\rangle \leq 0$ for $\psi \in \mathcal{D}(A)$), then invokes a surjectivity lemma <code>dissipative_surjective_resolvent</code> at a single $r_0 > 0$, and extends to all $r > 0$ via a "doubling" argument <code>dissipative_resolvent_doubling</code>. The dissipativity step is the heart of the argument and we sketch it below.</p>
-
-<div class="thm-env thm-lemma">
-<strong>(Generator dissipativity).</strong> If $A$ generates a $C_0$-contraction semigroup, then $\mathrm{Re}\langle A\psi, \psi\rangle \leq 0$ for all $\psi \in \mathcal{D}(A)$.
-</div>
-
-<div class="thm-proof">
-Fix $\psi \in \mathcal{D}(A)$. By definition $A\psi = \lim_{t\to 0^+} t^{-1}(T(t)\psi - \psi)$, and continuity of $y \mapsto \mathrm{Re}\langle y, \psi\rangle$ gives
-$$\mathrm{Re}\langle A\psi, \psi\rangle = \lim_{t \to 0^+} \frac{1}{t}\bigl( \mathrm{Re}\langle T(t)\psi, \psi\rangle - \|\psi\|^2\bigr).$$
-By Cauchy-Schwarz and the contraction bound, $\mathrm{Re}\langle T(t)\psi, \psi\rangle \leq \|T(t)\psi\|\cdot\|\psi\| \leq \|\psi\|^2$, so every term in the net is $\leq 0$ and the limit inherits this. $\square$
-</div>
-
-<p>The Lean proof transfers the argument from $A$ to the generator of $S$ via the graph equality hypothesis <code>hgraph</code>, extracting the generator's witness for $\psi \in \mathcal{D}(A)$ through <code>x'.property.choose_spec</code>, then applies continuity of $\mathrm{Re}\langle \cdot, \psi\rangle$ to the difference quotient. The technical complication — visible in the source — is that the Lean semigroup value $T(t)\psi$ is only defined for $t \geq 0$, so the difference quotient is piecewise-defined and the limit is taken along <code>nhdsWithin 0 (Ioi 0)</code>.</p>
-
-<h2>4. The Yosida Approximation and the Converse Direction</h2>
-
-<p>The converse direction — constructing a semigroup from resolvent data — is the deep content of Hille-Yosida. The key idea, due to Yosida, is to approximate an unbounded $A$ by a sequence of bounded operators whose exponentials can be defined directly, then extract a limiting semigroup.</p>
+<p>Throughout, $H$ is a complex Hilbert space, with inner product $\langle \cdot, \cdot\rangle$ linear in the second argument (the Mathlib convention). An operator $A$ is <em>unbounded</em> in the sense that it carries a domain $\mathcal{D}(A) \subseteq H$, assumed dense, on which it acts linearly.</p>
 
 <div class="thm-env thm-definition">
-<strong>(Yosida approximation).</strong> Let $A$ be closed and densely defined with $(0,\infty) \subseteq \rho(A)$. For each $r > 0$, the <em>Yosida approximation</em> is the bounded operator
-$$A_r := -r^2 R(r, A) - r I = r A R(r, A).$$
-Equivalently $A_r = rA(rI-A)^{-1}$ when acting on $\mathcal{D}(A)$.
+A family $T : [0,\infty) \to \mathcal{B}(H)$ of bounded operators is a <strong>$C_0$-semigroup</strong> if $T(0) = I$, $T(s+t) = T(s)T(t)$ for all $s,t \ge 0$, and $t \mapsto T(t)x$ is continuous for each $x \in H$. It is a <strong>contraction semigroup</strong> if in addition $\|T(t)\| \le 1$ for all $t \ge 0$. Its <strong>generator</strong> is the operator
+$$ A x = \lim_{t \to 0^+} \frac{T(t)x - x}{t}, $$
+defined on the domain $\mathcal{D}(A)$ of those $x$ for which the limit exists.
 </div>
-
-<p>This is the Lean definition <code>PhysProof.yosidaApprox</code>. The equivalence $-r^2 R(r,A) - rI = rAR(r,A)$ follows from the resolvent identity $rR(r,A) - I = AR(r,A)$.</p>
-
-<p>The three essential properties of the Yosida approximation are:</p>
-
-<ol>
-<li><strong>Boundedness.</strong> $A_r$ is bounded, so $e^{tA_r}$ is defined by the norm-convergent exponential series in the Banach algebra $\mathcal{B}(\mathcal{H})$.</li>
-<li><strong>Contraction of the exponential.</strong> Under the Hille-Yosida resolvent bound $\|R(r,A)\| \leq 1/r$, one has $\|e^{tA_r}\| \leq 1$ for all $t \geq 0$. Indeed $e^{tA_r} = e^{-tr}e^{tr^2R(r,A)}$, and $\|e^{tr^2R(r,A)}\| \leq e^{tr^2 \cdot 1/r} = e^{tr}$, which exactly cancels the $e^{-tr}$ factor.</li>
-<li><strong>Convergence on $\mathcal{D}(A)$.</strong> For $\psi \in \mathcal{D}(A)$, $A_r \psi \to A\psi$ as $r \to \infty$. This uses $rR(r,A)\psi \to \psi$ together with $A_r\psi = rR(r,A)A\psi$.</li>
-</ol>
-
-<div class="thm-env thm-theorem">
-<strong>(Hille-Yosida, converse direction).</strong> Suppose $A$ is closed, densely defined, $(0,\infty) \subseteq \rho(A)$, and $\|R(r,A)\| \leq 1/r$ for all $r > 0$. Then $T(t)\psi := \lim_{r \to \infty} e^{tA_r}\psi$ exists for every $\psi \in \mathcal{H}$ and $t \geq 0$, and defines a $C_0$-contraction semigroup with generator $A$.
-</div>
-
-<div class="thm-proof">
-The family $\{e^{tA_r}\}_{r > 0}$ is uniformly bounded by $1$. A Cauchy argument in $r$ — exploiting that $A_r$ and $A_s$ commute (both are functions of the resolvents, which commute by the resolvent identity) — gives
-$$\|e^{tA_r}\psi - e^{tA_s}\psi\| \leq t\|A_r\psi - A_s\psi\|$$
-for $\psi \in \mathcal{D}(A)$. By property (3) this is Cauchy in $r,s \to \infty$, giving strong convergence on $\mathcal{D}(A)$. Density of $\mathcal{D}(A)$ together with uniform boundedness extends convergence to all of $\mathcal{H}$. The semigroup property, strong continuity, contraction bound, and identification of the generator all pass to the limit. Full details are in Pazy, Theorem 1.3.1. $\square$
-</div>
-
-<h2>5. The Lumer-Phillips Theorem</h2>
-
-<p>The resolvent condition in Hille-Yosida is conceptually clean but operationally awkward: it requires a priori knowledge of $\rho(A)$ for all $r > 0$ and a uniform norm bound. In Hilbert space there is a beautifully geometric alternative.</p>
 
 <div class="thm-env thm-definition">
-<strong>(Dissipative operator).</strong> A linear operator $A$ with domain $\mathcal{D}(A) \subseteq \mathcal{H}$ is <em>dissipative</em> if
-$$\mathrm{Re}\langle A\psi, \psi\rangle \leq 0 \qquad \text{for all } \psi \in \mathcal{D}(A).$$
+For an operator $A$, the <strong>resolvent set</strong> $\rho(A)$ is the set of $z \in \mathbb{C}$ for which $A - zI : \mathcal{D}(A) \to H$ is a bijection with bounded inverse. For $z \in \rho(A)$ the <strong>resolvent</strong> is $R(z,A) = (A - zI)^{-1} \in \mathcal{B}(H)$.
 </div>
+
+<p>A word on sign conventions, since they propagate through every formula below. PhysProof fixes $R(z,A) = (A - zI)^{-1}$, whereas Pazy uses $R_{\mathrm{Pazy}}(z) = (zI - A)^{-1} = -R(z,A)$. The two differ by a sign, which is why the Yosida approximation acquires the form $A_r = -r^2 R(r,A) - rI$ rather than Pazy's $r^2 R_{\mathrm{Pazy}}(r) - rI$. We have been careful to carry the sign consistently; the reader comparing with Pazy should mentally negate every resolvent.</p>
+
+<div class="thm-env thm-definition">
+An operator $A$ is <strong>dissipative</strong> if $\operatorname{Re}\langle Ax, x\rangle \le 0$ for all $x \in \mathcal{D}(A)$.
+</div>
+
+<p>Dissipativity is the abstract shadow of energy decay: if $u(t) = T(t)u_0$ solves $\dot u = Au$, then $\tfrac{d}{dt}\|u(t)\|^2 = 2\operatorname{Re}\langle Au, u\rangle \le 0$, so the norm — the "energy" — never increases. This is exactly the contraction property in differential form.</p>
+
+<h2>The Forward Direction</h2>
+
+<p>The forward implication says that if a contraction semigroup exists, its generator is constrained: it is closed and the entire positive real axis lies in its resolvent set. This direction is proved sorry-free in the module as <code>hille_yosida_forward</code>, and we reproduce its argument in full because it already contains, in miniature, the two analytic mechanisms (dissipative norm bounds and the approximate-identity limit) that recur throughout.</p>
 
 <div class="thm-env thm-theorem">
-<strong>(Lumer-Phillips).</strong> A densely defined operator $A$ generates a $C_0$-contraction semigroup on $\mathcal{H}$ if and only if $A$ is closed, dissipative, and $\mathrm{Ran}(A - r I) = \mathcal{H}$ for some (equivalently, every) $r > 0$.
+Let $A$ generate a $C_0$-contraction semigroup $T$. Then $A$ is closed, and for every real $r > 0$ one has $r \in \rho(A)$.
 </div>
-
-<p>This is <code>PhysProof.lumer_phillips</code> in the formalization. The payoff is practical: to verify that an operator generates a contraction semigroup, one only needs to check an inner-product inequality and surjectivity of a single shifted operator.</p>
 
 <div class="thm-proof">
-<em>($\Leftarrow$)</em>. Dissipativity implies that for any $r > 0$ and $\psi \in \mathcal{D}(A)$,
-$$\|(rI - A)\psi\| \cdot \|\psi\| \geq \mathrm{Re}\langle (rI-A)\psi, \psi\rangle = r\|\psi\|^2 - \mathrm{Re}\langle A\psi, \psi\rangle \geq r\|\psi\|^2,$$
-so $\|(rI-A)\psi\| \geq r\|\psi\|$. Hence $rI - A$ is injective with closed range (using that $A$ is closed), and the inverse satisfies $\|(rI-A)^{-1}\| \leq 1/r$ on its range. Combined with the surjectivity hypothesis for some $r_0 > 0$, we get $r_0 \in \rho(A)$ with $\|R(r_0, A)\| \leq 1/r_0$. A connectedness argument — the set of $r > 0$ with $r \in \rho(A)$ is both open (since $\rho(A)$ is open) and closed in $(0,\infty)$ (by the a priori estimate) — extends this to all $r > 0$. Hille-Yosida then applies.
-<br><br>
-<em>($\Rightarrow$)</em>. If $A$ generates a contraction semigroup, the Hille-Yosida theorem gives $(0,\infty) \subseteq \rho(A)$, hence $\mathrm{Ran}(A - rI) = \mathcal{H}$ for all $r > 0$. Dissipativity was established in the lemma above. $\square$
+<p><strong>Closedness.</strong> The generator of any $C_0$-semigroup is closed; in the formalization this is <code>generator_isClosed</code>, and since the hypothesis identifies the graph of $A$ with that of the generator, $A$ inherits closedness verbatim.</p>
+
+<p><strong>Dissipativity.</strong> Fix $x \in \mathcal{D}(A)$. Writing $A x = \lim_{t\to 0^+} t^{-1}(T(t)x - x)$ and using continuity of $y \mapsto \operatorname{Re}\langle y, x\rangle$,
+$$ \operatorname{Re}\langle Ax, x\rangle = \lim_{t\to 0^+} \frac{1}{t}\bigl(\operatorname{Re}\langle T(t)x, x\rangle - \|x\|^2\bigr). $$
+By Cauchy–Schwarz and the contraction bound $\|T(t)x\| \le \|x\|$,
+$$ \operatorname{Re}\langle T(t)x, x\rangle \le \|T(t)x\|\,\|x\| \le \|x\|^2, $$
+so each difference quotient is $\le 0$ and the limit obeys $\operatorname{Re}\langle Ax, x\rangle \le 0$.</p>
+
+<p><strong>The dissipative norm bound.</strong> For $r > 0$ and $x \in \mathcal{D}(A)$, expand
+$$ \operatorname{Re}\langle (A - rI)x, x\rangle = \operatorname{Re}\langle Ax, x\rangle - r\|x\|^2 \le -\,r\|x\|^2. $$
+Combining with $\operatorname{Re}\langle (A-rI)x, x\rangle \ge -\|(A-rI)x\|\,\|x\|$ yields the fundamental estimate
+$$ r\,\|x\| \le \|(A - rI)x\| \qquad (x \in \mathcal{D}(A)). $$
+This single inequality immediately gives <em>injectivity</em> of $A - rI$ and, as we now show, closedness of its range.</p>
+
+<p><strong>Closed range.</strong> Suppose $(A-rI)x_n \to y$. The bound makes $\{x_n\}$ Cauchy, since $r\|x_n - x_m\| \le \|(A-rI)(x_n - x_m)\|$; by completeness $x_n \to w$. Then $A x_n = (A-rI)x_n + r x_n \to y + rw$, so the pairs $(x_n, Ax_n)$ converge in $H \times H$ to $(w, y+rw)$. Because $A$ is closed its graph is closed, whence $w \in \mathcal{D}(A)$ and $(A - rI)w = y$. The range is closed.</p>
+
+<p><strong>Dense range.</strong> Let $z \perp \operatorname{Ran}(A - rI)$. Then $\langle (A-rI)x, z\rangle = 0$ for all $x \in \mathcal{D}(A)$, i.e. $\langle Ax, z\rangle = r\langle x, z\rangle$. Apply this to the approximate identity $z_t := t^{-1}\int_0^t T(s)z\,ds$, which lies in $\mathcal{D}(A)$ with $A z_t = t^{-1}(T(t)z - z)$ (this membership is supplied by the helper <code>approx_ident_in_generator_domain</code>). The orthogonality relation gives
+$$ r\,\operatorname{Re}\langle z_t, z\rangle = \frac{1}{t}\bigl(\operatorname{Re}\langle T(t)z, z\rangle - \|z\|^2\bigr) \le 0, $$
+the inequality again from the contraction bound. As $t \to 0^+$, the fundamental theorem of calculus gives $z_t \to z$, hence $r\|z\|^2 \le 0$. Since $r > 0$ this forces $z = 0$, so the range is dense.</p>
+
+<p>A closed, dense subspace of a Hilbert space is the whole space, so $A - rI$ is surjective; with injectivity already in hand it is bijective. Closedness plus bijectivity invoke the closed-graph theorem (<code>closed_bijective_boundedInverse</code>) to produce a bounded inverse, placing $r \in \rho(A)$.</p>
 </div>
 
-<h2>6. Physics Context: Euclidean QFT and the Path to Yang-Mills</h2>
+<p>The resolvent bound that completes the spectral statement follows by representing the resolvent as a Laplace transform of the semigroup, $R(r,A)x = -\int_0^\infty e^{-rt}T(t)x\,dt$ (in the PhysProof sign), and estimating directly: $\|R(r,A)\| \le \int_0^\infty e^{-rt}\,dt = 1/r$.</p>
 
-<p>The role of Hille-Yosida and Lumer-Phillips in mathematical physics cannot be overstated. We sketch three settings in which they are decisive for the PhysProof program.</p>
+<h2>The Yosida Approximation</h2>
 
-<p><strong>Euclidean quantum mechanics.</strong> The imaginary-time propagator $e^{-tH}$ for a Schrödinger Hamiltonian $H = -\Delta + V$ is a contraction semigroup precisely when $H$ is bounded below (after shifting, one may take $H \geq 0$). Verifying this via Lumer-Phillips reduces to showing $\mathrm{Re}\langle H\psi, \psi\rangle \geq 0$, which is immediate, plus range surjectivity for $H + rI$, which is a standard elliptic estimate. The Feynman-Kac formula and reflection positivity then follow.</p>
+<p>The reverse direction is the harder and more constructive half: given only the spectral hypotheses, manufacture the semigroup. Yosida's idea is to replace the unbounded $A$ by bounded surrogates and exponentiate those.</p>
 
-<p><strong>Markov semigroups and Dirichlet forms.</strong> A symmetric Dirichlet form $\mathcal{E}$ on $L^2(X, \mu)$ produces a self-adjoint non-positive operator $A$ whose associated contraction semigroup is Markovian. Lumer-Phillips is the abstract statement that makes this correspondence rigorous; in the formalization it is the bridge between the spectral-theoretic and stochastic-analytic sides of constructive QFT.</p>
+<div class="thm-env thm-definition">
+For $r > 0$ with $r \in \rho(A)$, the <strong>Yosida approximation</strong> is the bounded operator
+$$ A_r := -\,r^2\,R(r,A) - r\,I \;\in\; \mathcal{B}(H). $$
+</div>
 
-<p><strong>Yang-Mills and stochastic quantization.</strong> The stochastic quantization program of Parisi-Wu realizes Euclidean Yang-Mills measures as invariant measures of a parabolic SPDE on the space of connections. The linearized drift — a covariant Laplacian on one-forms — must generate a contraction semigroup for the flow to be well-defined. Verifying this is a nontrivial application of Lumer-Phillips in an infinite-dimensional gauge-theoretic setting, and it is one of the analytical milestones on the PhysProof roadmap toward the mass-gap problem.</p>
+<p>The defining algebraic identity, formalized as <code>yosidaApprox_on_domain</code>, is that on the domain $A_r$ is a damped image of $A$ itself:
+$$ A_r x = -\,r\,R(r,A)(Ax) \qquad (x \in \mathcal{D}(A)). $$
+This is pure resolvent algebra. From $R(r,A)(A - rI)x = x$ one gets $R(r,A)(Ax) = x + r\,R(r,A)x$, and substituting into $A_r x = -r^2 R(r,A)x - rx$ collapses the right-hand side to $-r R(r,A)(Ax)$.</p>
 
-<h2>7. Relation to Stone's Theorem</h2>
+<p>Two convergence facts make the approximation useful. The first is that the operators $J_r := -r\,R(r,A)$ form an approximate identity.</p>
 
-<p>The Hille-Yosida theorem is often described as the "non-unitary analog" of Stone's theorem, and the comparison is illuminating. Stone's theorem (formalized elsewhere in PhysProof) states that self-adjoint operators $A$ are in bijection with strongly continuous unitary groups $U(t) = e^{itA}$ on $\mathcal{H}$. Self-adjointness is equivalent to both $\pm iA$ generating contraction semigroups — the <em>unitary</em> case of Lumer-Phillips, where the dissipativity inequality becomes the equality $\mathrm{Re}\langle iA\psi,\psi\rangle = 0$. Thus Stone's theorem is the special case of Lumer-Phillips in which both $A$ and $-A$ are dissipative, corresponding to <em>skew-adjoint</em> generators. From this vantage, Hille-Yosida encompasses Stone's theorem and extends it to the substantially larger class of dissipative (but not necessarily skew-adjoint) operators relevant to Euclidean field theory.</p>
+<div class="thm-env thm-lemma">
+Suppose $(0,\infty) \subseteq \rho(A)$ with $\|R(r,A)\| \le 1/r$. Then for every $y \in H$,
+$$ J_r y = -\,r\,R(r,A)y \;\longrightarrow\; y \qquad (r \to \infty). $$
+</div>
 
-<h2>8. Status and Dependencies</h2>
+<div class="thm-proof">
+<p>This is the formalized <code>yosida_approx_identity</code>, run along $r = n+1 \to \infty$. The proof is an $\varepsilon/3$ density argument. For $x \in \mathcal{D}(A)$ the identity $R(r,A)(Ax) = x + r R(r,A)x$ rearranges to $J_r x - x = -R(r,A)(Ax)$, so
+$$ \|J_r x - x\| = \|R(r,A)(Ax)\| \le \frac{1}{r}\,\|Ax\| \to 0. $$
+For general $y$, choose $x \in \mathcal{D}(A)$ with $\|y - x\| < \varepsilon/3$ using density of the domain. The bound $\|J_r\| = \|r\,R(r,A)\| \le 1$ controls the error of replacing $y$ by $x$:
+$$ \|J_r y - y\| \le \underbrace{\|J_r(y - x)\|}_{\le \|y-x\|} + \underbrace{\|J_r x - x\|}_{\le \|Ax\|/r} + \underbrace{\|x - y\|}_{} < \tfrac{\varepsilon}{3} + \tfrac{\varepsilon}{3} + \tfrac{\varepsilon}{3} = \varepsilon $$
+for $r$ large. The middle term is the only one needing the domain estimate; the outer two are absorbed by the uniform bound $\|J_r\| \le 1$.</p>
+</div>
 
-<p>All three main theorems — <code>hille_yosida_forward</code>, <code>hille_yosida</code>, and <code>lumer_phillips</code> — are formalized without use of <code>sorry</code>. The proofs rely on the semigroup prerequisites module (definition of $C_0$-semigroups, their generators, and closedness of the generator), on Mathlib's theory of exponentials in Banach algebras for the Yosida approximation step, on the resolvent formalism developed earlier in the <code>UnboundedOperator</code> hierarchy, and on interval-integral calculus for the Laplace transform arguments. The module is tagged difficulty-hard in the PhysProof dashboard, reflecting the combination of abstract semigroup theory, resolvent estimates, and Banach-algebraic functional calculus involved in the Yosida approximation proof.</p>
+<p>Combining the algebraic identity with the approximate-identity limit yields $A_r x = J_r(Ax) \to Ax$ for every $x \in \mathcal{D}(A)$ (this is <code>yosida_approx_converges_on_domain</code>): the bounded surrogates converge strongly to $A$ on the domain.</p>
+
+<p>The second fact is that the exponentials of the surrogates are uniformly contractive — the crucial estimate that survives the limit.</p>
+
+<div class="thm-env thm-lemma">
+With the hypotheses above, $\|\exp(t A_r)\| \le 1$ for all $t \ge 0$.
+</div>
+
+<div class="thm-proof">
+<p>This is <code>yosida_exp_contraction</code>. Decompose $tA_r = B_1 + B_2$ with $B_1 = -(t r^2)R(r,A)$ and $B_2 = -(tr)I$. Since $B_2$ is a scalar multiple of the identity, $B_1$ and $B_2$ commute, so $\exp(tA_r) = \exp(B_1)\exp(B_2)$. The scalar factor is exact: $\exp(B_2) = e^{-tr}I$, so $\|\exp(B_2)\| = e^{-tr}$. For the other factor the Banach-algebra bound $\|\exp(B)\| \le e^{\|B\|}$ (formalized as <code>norm_exp_le_exp_norm_clm</code> from the power series) gives
+$$ \|\exp(B_1)\| \le \exp\!\bigl(t r^2 \|R(r,A)\|\bigr) \le \exp\!\bigl(t r^2 \cdot r^{-1}\bigr) = e^{tr}. $$
+Multiplying, $\|\exp(tA_r)\| \le e^{tr}\cdot e^{-tr} = 1$.</p>
+</div>
+
+<p>The final ingredient compares two such exponentials. If $B, C$ are commuting bounded operators each generating a contraction (in the sense $\|\exp(sB)\|, \|\exp(sC)\| \le 1$ for $s \ge 0$), then
+$$ \|\exp(tB)x - \exp(tC)x\| \le t\,\|(B - C)x\|. $$
+This is <code>exp_diff_bound_of_contraction_commute</code>, proved by the fundamental theorem of calculus applied to $g(s) = \exp((t-s)B)\exp(sC)x$, whose derivative is $\exp((t-s)B)\exp(sC)\,(C - B)x$ — the commutativity being exactly what lets $C - B$ slide through $\exp(sC)$. Integrating and bounding the integrand by the contraction estimates gives the linear-in-$t$ control.</p>
+
+<h2>The Generation Theorem and Lumer–Phillips</h2>
+
+<p>The four lemmas above assemble into the converse. Because the resolvents $R(r,A)$ commute among themselves (<code>resolvent_commute</code>, from the resolvent identity $R(z) - R(w) = (z-w)R(z)R(w)$), the Yosida approximations $A_r$ pairwise commute, and the comparison estimate shows
+$$ \|\exp(t A_r)x - \exp(t A_s)x\| \le t\,\|(A_r - A_s)x\| \;\longrightarrow\; 0 \qquad (r,s \to \infty) $$
+for $x \in \mathcal{D}(A)$, since both $A_r x$ and $A_s x$ converge to $Ax$. Thus $\exp(tA_r)x$ is Cauchy and converges; the uniform contraction bound $\|\exp(tA_r)\| \le 1$ extends the limit from the dense domain to all of $H$ by an $\varepsilon/3$ argument, defining
+$$ T(t)x := \lim_{r \to \infty} \exp(t A_r)\,x. $$
+One verifies $T$ is a $C_0$-contraction semigroup whose generator is $A$. The two directions combine into the named result of the module.</p>
+
+<div class="thm-env thm-theorem">
+A densely defined operator $A$ generates a $C_0$-contraction semigroup if and only if $A$ is closed, $(0,\infty) \subseteq \rho(A)$, and $\|R(r,A)\| \le 1/r$ for all $r > 0$.
+</div>
+
+<p>The resolvent estimate, while sharp, is awkward to verify directly because computing a resolvent norm presupposes one has already inverted $A - rI$. Lumer–Phillips removes this circularity by trading the quantitative norm bound for the qualitative dissipativity condition, which is a one-line computation against the physical energy form.</p>
+
+<div class="thm-env thm-theorem">
+A densely defined operator $A$ generates a $C_0$-contraction semigroup if and only if $A$ is closed, dissipative ($\operatorname{Re}\langle Ax, x\rangle \le 0$ on $\mathcal{D}(A)$), and $\operatorname{Ran}(A - rI) = H$ for some $r > 0$.
+</div>
+
+<div class="thm-proof">
+<p>($\Rightarrow$) If $A$ generates a contraction semigroup, dissipativity and the surjectivity of $A - rI$ are precisely the two intermediate facts established inside the forward direction above.</p>
+
+<p>($\Leftarrow$) Dissipativity yields the bound $r\|x\| \le \|(A-rI)x\|$, hence injectivity and closed range, exactly as in the forward proof; the single assumed surjectivity, propagated to all $r > 0$ via the resolvent identity (the doubling argument <code>dissipative_resolvent_doubling</code> shows the resolvent set is open and closed in $(0,\infty)$), gives $(0,\infty) \subseteq \rho(A)$ with $\|R(r,A)\| \le 1/r$. The resolvent hypothesis of the Hille–Yosida theorem is then met, and that theorem produces the semigroup.</p>
+</div>
+
+<p>The economy of Lumer–Phillips is that a physicist need only check a sign and a single solvability statement. For a Schrödinger Hamiltonian $H \ge 0$ the imaginary-time generator $A = -H$ satisfies $\operatorname{Re}\langle -Hx, x\rangle = -\langle Hx,x\rangle \le 0$ automatically, and surjectivity of $-H - rI = -(H + rI)$ holds because $H + rI$ is bounded below by $r > 0$ and hence invertible. Dissipativity is the operator-theoretic encoding of "energy is bounded below," which is the very property at issue in the mass-gap problem.</p>
+
+<h2>Physics Context</h2>
+
+<p>The semigroups certified here are the workhorses of equilibrium and near-equilibrium physics. The heat semigroup $e^{t\Delta}$ generated by the Laplacian models diffusion and, in the Euclidean formulation of quantum field theory, the smoothing that defines correlation functions. The imaginary-time evolution $e^{-tH}$ generated by a Hamiltonian $H$ is the object whose large-$t$ asymptotics encode the spectral gap: $\|e^{-tH}\,(1 - P_0)\| \sim e^{-t\,\mathrm{gap}}$, where $P_0$ projects onto the ground state. A mass gap is exactly a strictly positive exponential decay rate of this contraction semigroup, and one cannot even pose the question rigorously without first knowing the semigroup exists — which is what Hille–Yosida and Lumer–Phillips guarantee. Empirically these hypotheses are precisely the conditions under which atomic and condensed-matter systems exhibit the contractive relaxation and discrete spectral gaps measured in experiment, and they are the structural prerequisites the downstream Schrödinger and transfer-matrix modules of PhysProof will draw upon.</p>
 
 <h2>References</h2>
 
 <ol>
-<li>K.-J. Engel and R. Nagel, <em>One-Parameter Semigroups for Linear Evolution Equations</em>, Graduate Texts in Mathematics 194, Springer, 2000, Chapter II. DOI: <a href="https://doi.org/10.1007/b97696">10.1007/b97696</a>.</li>
-<li>A. Pazy, <em>Semigroups of Linear Operators and Applications to Partial Differential Equations</em>, Applied Mathematical Sciences 44, Springer, 1983, Chapter 1. DOI: <a href="https://doi.org/10.1007/978-1-4612-5561-1">10.1007/978-1-4612-5561-1</a>.</li>
-<li>K. Yosida, <em>Functional Analysis</em>, Grundlehren der mathematischen Wissenschaften 123, Springer, 6th ed. 1980, Chapter IX. DOI: <a href="https://doi.org/10.1007/978-3-642-61859-8">10.1007/978-3-642-61859-8</a>.</li>
+<li>K.-J. Engel and R. Nagel, <em>One-Parameter Semigroups for Linear Evolution Equations</em>, Graduate Texts in Mathematics, Ch. II. Springer. DOI: 10.1007/b97696. — Definitive modern treatment of $C_0$-semigroup generation theorems.</li>
+<li>A. Pazy, <em>Semigroups of Linear Operators and Applications to Partial Differential Equations</em>, Ch. 1. Springer. DOI: 10.1007/978-1-4612-5561-1. — Classical reference for the Hille–Yosida and Lumer–Phillips theorems; Theorem 1.3.1 and Lemma 1.3.2 are followed here.</li>
+<li>K. Yosida, <em>Functional Analysis</em>, Ch. IX. Springer. DOI: 10.1007/978-3-642-61859-8. — Original development of the Yosida approximation technique for semigroup generation.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

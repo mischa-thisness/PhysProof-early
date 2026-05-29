@@ -81,292 +81,139 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Compact Simple Lie Groups: Classification and Formalization</h2>
+<h2>Compact Simple Lie Groups: The Killing–Cartan Alphabet of Gauge Theory</h2>
 
-<p>
-The classification of compact simple Lie groups is one of the great achievements of 19th and 20th century mathematics, carried out by Wilhelm Killing [5] and &Eacute;lie Cartan [6]. These groups fall into four infinite families&mdash;$A_n = \operatorname{SU}(n+1)$, $B_n = \operatorname{SO}(2n+1)$, $C_n = \operatorname{Sp}(2n)$, $D_n = \operatorname{SO}(2n)$&mdash;and five exceptional groups: $G_2$, $F_4$, $E_6$, $E_7$, and $E_8$. Each is uniquely characterized by its Dynkin diagram, a simple graph encoding the root system of the associated Lie algebra. This classification is not merely a mathematical curiosity: it enumerates every possible gauge group for a Yang&ndash;Mills theory. The Standard Model of particle physics uses the gauge group $\operatorname{SU}(3) \times \operatorname{SU}(2) \times \operatorname{U}(1)$, where $\operatorname{SU}(3)$ governs quantum chromodynamics (the strong force) and $\operatorname{SU}(2)$ governs the weak interaction. Grand unified theories embed this product into larger compact simple groups&mdash;$\operatorname{SU}(5)$ in the Georgi&ndash;Glashow model, $\operatorname{Spin}(10)$ in the Fritzsch&ndash;Minkowski model, or $E_6$ in string-inspired unifications&mdash;while heterotic string theory famously requires $E_8 \times E_8$ or $\operatorname{SO}(32)$. The fact that nature selects specific groups from this finite list is one of the deepest puzzles in fundamental physics.
-</p>
+<p>When a physicist writes that the strong force is governed by $SU(3)$, that electroweak symmetry lives in $SU(2)\times U(1)$, or that a grand unified theory might be built on $SO(10)$ or $E_8$, they are invoking one of the deepest theorems of nineteenth- and twentieth-century mathematics: the Killing–Cartan classification of compact simple Lie groups. This theorem asserts that every such group, up to covering, belongs to one of four infinite families — $A_n = SU(n+1)$, $B_n = SO(2n+1)$, $C_n = Sp(2n)$, $D_n = SO(2n)$ — or to one of exactly five <em>exceptional</em> groups $G_2, F_4, E_6, E_7, E_8$. There are no others. This closed, finite-plus-countable list is what makes the Yang–Mills mass gap problem a well-posed mathematical statement at all: the Clay Millennium formulation quantifies over <em>every</em> compact simple gauge group, and the classification is what guarantees this quantifier ranges over a precisely enumerated set rather than an open-ended menagerie.</p>
 
-<p>
-For the PhysProof formalization, this module occupies a critical position on the dependency graph. The Yang&ndash;Mills mass gap theorem statement quantifies over <em>all</em> compact simple gauge groups $G$: &ldquo;For any compact simple $G$, there exists a non-trivial quantum Yang&ndash;Mills theory on $\mathbb{R}^4$ with a mass gap $\Delta > 0$.&rdquo; The classification ensures this universal quantifier is well-defined and enumerates precisely the groups over which it ranges. The module blocks both the principal bundle formalization and the mass gap statement itself, making it a bottleneck on the critical path.
-</p>
+<p>This module formalizes the Lie-theoretic scaffolding that gives those names meaning, following the standard development of Knapp (<em>Lie Groups Beyond an Introduction</em>, Ch. VI) and Hall (Ch. 7–8). It bottoms out in the structural theory of simplicity in the sense of Bröcker–tom Dieck — connected, non-abelian, with no proper non-trivial <em>connected</em> closed normal subgroup. The concrete deliverables are exactly the inputs that the downstream Yang–Mills pillar consumes: that $SU(2)$ (weak isospin) and $SU(3)$ (color/QCD) are genuine compact simple Lie groups, that the center of any compact simple group is finite, and that the Killing form is negative definite. Physically this is not idle abstraction: $SU(3)$ color confinement underwrites the entire jet-physics program at the LHC, and the mass gap that Yang–Mills predicts for this group is the $\sim 1.3\,\text{GeV}$ glueball repeatedly found in lattice QCD.</p>
 
-<p>
-The PhysProof library defines the <code>CompactSimpleLieGroup</code> typeclass, proves simplicity for the physically essential families $\operatorname{SU}(n)$ and $\operatorname{SO}(n)$, and establishes structural properties (finite center, negative-definite Killing form, positive Lie algebra dimension) needed downstream. The full Killing&ndash;Cartan classification theorem&mdash;that every compact simple Lie group corresponds to a Dynkin diagram from the list $A_n, B_n, C_n, D_n, G_2, F_4, E_6, E_7, E_8$&mdash;remains the sole open problem in this module.
-</p>
+<h2>The Definition of Simplicity</h2>
 
-<h2>1. The Typeclass: Definition of Compact Simple Lie Group</h2>
-
-<p>
-The correct definition of &ldquo;simple&rdquo; for a Lie group is more subtle than for an abstract group. A compact Lie group $G$ is <em>simple</em> if it is connected, non-abelian, and has no proper non-trivial <em>connected</em> closed normal subgroups [2, Def. I.3.11]. This is weaker than abstract simplicity: finite normal subgroups such as the center $Z(\operatorname{SU}(n)) \cong \mathbb{Z}/n\mathbb{Z}$ are permitted. The earlier PhysProof formalization (prior to session 076) erroneously required <em>all</em> closed normal subgroups to be trivial, which no $\operatorname{SU}(n)$ satisfies for $n \geq 2$.
-</p>
+<p>The subtle point in the entire development is the <em>definition</em> of simplicity for a Lie group. A naive transcription of "no proper non-trivial normal subgroup" from finite group theory is fatal: $SU(n)$ has center $Z(SU(n)) \cong \mathbb{Z}/n\mathbb{Z}$, a perfectly good proper non-trivial closed normal subgroup. Demanding its absence would make $SU(n)$ <em>not</em> simple — an unacceptable conclusion. The resolution, standard since Knapp (Def. IV.2) and Bröcker–tom Dieck (Def. I.3.11), is to quotient only by <em>connected</em> closed normal subgroups, which discards finite (discrete) obstructions like the center.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (CompactSimpleLieGroup).</span>
-A topological group $G$ is a <em>compact simple Lie group</em> if it satisfies:
-<ol style="margin-top:0.3em;">
-<li>$G$ is a topological group (continuous multiplication and inversion);</li>
-<li>$G$ is compact and Hausdorff;</li>
-<li>$G$ is connected;</li>
-<li>$G$ is non-abelian: $\exists\, g, h \in G$ with $gh \neq hg$;</li>
-<li><strong>Simplicity:</strong> for every normal subgroup $N \trianglelefteq G$ that is closed and connected, either $N = \{e\}$ or $N = G$;</li>
-<li><strong>No small subgroups:</strong> there exists an open neighborhood $U \ni e$ such that no non-trivial subgroup of $G$ is contained in $U$.</li>
-</ol>
+A group $G$ with a topology making it a topological group is a <strong>compact simple Lie group</strong> if it is compact, connected, Hausdorff, non-abelian, has no small subgroups (some neighborhood of $1$ contains no non-trivial subgroup), and satisfies the simplicity condition
+$$\forall\, N \trianglelefteq G,\ \big(N \text{ closed} \ \wedge\ N \text{ connected}\big) \implies N = \bot \ \vee\ N = \top.$$
 </div>
 
-<p>
-Condition (6) is equivalent, by the Gleason&ndash;Yamabe theorem (the resolution of Hilbert's fifth problem), to $G$ admitting a smooth manifold structure making it a Lie group. For concrete matrix groups $\operatorname{SU}(n) \subset \operatorname{GL}(n, \mathbb{C})$, it follows from an eigenvalue argument: matrices in $\operatorname{GL}(n, \mathbb{C})$ sufficiently close to $I$ have all eigenvalues near $1$, so any subgroup contained in a small ball must be trivial. Combined with total disconnectedness of the center and van Dantzig's theorem, condition (6) also implies finiteness of the center (Theorem 3 below).
-</p>
+<p>The "no small subgroups" axiom encodes, via the Gleason–Yamabe solution of Hilbert's fifth problem, that $G$ is genuinely a Lie group; for matrix groups it follows from the elementary fact that a matrix near the identity has all eigenvalues near $1$, so any subgroup trapped in a small ball must be trivial. We will see below that this axiom is precisely what upgrades the topological structure of the center from "totally disconnected" to "finite."</p>
 
-<h2>2. Structural Properties</h2>
+<h2>Structure of the Center</h2>
 
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (liealgebra_simple).</span>
-Let $G$ be a compact simple Lie group. Then the Lie algebra $\mathfrak{g}$ of $G$ is simple: it has no proper non-trivial ideals.
-</div>
-
-<div class="thm-proof">
-<strong>Proof.</strong> This is the Lie group&ndash;Lie algebra correspondence for connected groups. If $\mathfrak{h} \subset \mathfrak{g}$ were a proper non-trivial ideal, the connected Lie subgroup $H = \langle \exp(\mathfrak{h}) \rangle$ would be a proper non-trivial connected normal subgroup of $G$ (normality of $\mathfrak{h}$ implies normality of $H$; closedness follows from compactness of $G$). This contradicts the simplicity of $G$. ∎
-</div>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (killingForm_negative_definite).</span>
-Let $G$ be a compact simple Lie group with Lie algebra $\mathfrak{g}$. The Killing form
-$$B(X, Y) = \operatorname{Tr}(\operatorname{ad}_X \circ \operatorname{ad}_Y)$$
-is negative definite on $\mathfrak{g}$.
-</div>
-
-<div class="thm-proof">
-<strong>Proof.</strong> Since $G$ is compact, it admits a bi-invariant Riemannian metric $\langle \cdot, \cdot \rangle$ (obtained by averaging any left-invariant metric over $G$ using the Haar measure). The adjoint representation $\operatorname{Ad} : G \to \operatorname{GL}(\mathfrak{g})$ preserves this inner product, so $\operatorname{Ad}(G) \subset \operatorname{O}(\mathfrak{g})$. Differentiating, $\operatorname{ad}_X$ is skew-symmetric with respect to $\langle \cdot, \cdot \rangle$ for all $X \in \mathfrak{g}$. Therefore $\operatorname{ad}_X \circ \operatorname{ad}_X$ is negative semi-definite, with $B(X, X) = \operatorname{Tr}(\operatorname{ad}_X^2) \leq 0$. Equality $B(X, X) = 0$ implies $\operatorname{ad}_X = 0$, i.e., $X$ lies in the center $\mathfrak{z}(\mathfrak{g})$. But $\mathfrak{g}$ is simple (Theorem 1), so $\mathfrak{z}(\mathfrak{g}) = 0$. Thus $B$ is negative definite. ∎
-</div>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (center_finite).</span>
-The center $Z(G)$ of a compact simple Lie group $G$ is finite.
-</div>
-
-<div class="thm-proof">
-<strong>Proof.</strong> The center $Z(G)$ is a closed normal subgroup. Since $G$ is non-abelian, $Z(G) \neq G$. The identity component $Z(G)_0$ is a connected closed normal subgroup of $G$, so by simplicity $Z(G)_0 = \{e\}$. Thus $Z(G)$ is totally disconnected. By van Dantzig's theorem (available in Mathlib as <code>exist_openNormalSubgroup_sub_open_nhds_of_one</code>) and the no-small-subgroups condition, $Z(G)$ is discrete. A discrete subgroup of a compact group is finite. ∎
-</div>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (lieDim_pos).</span>
-For any compact simple Lie group $G$, the dimension of the Lie algebra $\mathfrak{g}$ is positive: $\dim \mathfrak{g} \geq 3$.
-</div>
-
-<div class="thm-proof">
-<strong>Proof.</strong> The non-abelian condition forces $\dim \mathfrak{g} \geq 2$ (one-dimensional Lie algebras are abelian). But a two-dimensional Lie algebra over $\mathbb{R}$ is either abelian or solvable (the unique non-abelian two-dimensional Lie algebra $[X, Y] = Y$ is solvable), and a simple Lie algebra is not solvable. Hence $\dim \mathfrak{g} \geq 3$. The bound is tight: $\operatorname{SU}(2)$ has $\dim \mathfrak{su}(2) = 3$. ∎
-</div>
-
-<h2>3. Simplicity of $\operatorname{SO}(3)$</h2>
-
-<p>
-The proof that $\operatorname{SO}(3)$ has no proper non-trivial connected closed normal subgroups is the base case for the inductive simplicity arguments for both $\operatorname{SO}(n)$ and (indirectly) $\operatorname{SU}(n)$. The PhysProof formalization uses a trace-doubling argument that avoids any appeal to the Lie algebra and works entirely with matrix computations.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Givens Rotation).</span>
-For $1 \leq p < q \leq n$ and $\theta \in \mathbb{R}$, the <em>Givens rotation</em> $G_{pq}(\theta) \in \mathbb{R}^{n \times n}$ is the matrix agreeing with $I_n$ except in the $2 \times 2$ block at rows and columns $(p, q)$, where it equals
-$$\begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}.$$
-</div>
+<p>The first nontrivial structural theorem extracts the finiteness of the center from simplicity, compactness, and the no-small-subgroups condition. This is the formalized content of Knapp's Corollary IV.4.25, and the argument is a clean three-step ladder: closed $\Rightarrow$ totally disconnected $\Rightarrow$ finite.</p>
 
 <div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (givensRotation_orthogonal).</span>
-$G_{pq}(\theta)$ is orthogonal: $G_{pq}(\theta) \, G_{pq}(\theta)^T = I$.
+Let $G$ be a Hausdorff topological group with continuous multiplication. Then the center $Z(G)$ is closed; if moreover $G$ is compact, $Z(G)$ is compact.
 </div>
 
 <div class="thm-proof">
-<strong>Proof.</strong> The rows of $G_{pq}(\theta)$ are pairwise orthonormal. For $i \notin \{p, q\}$, row $i$ equals $e_i$. Row $p = (0, \ldots, \cos\theta, \ldots, -\sin\theta, \ldots, 0)$ and row $q = (0, \ldots, \sin\theta, \ldots, \cos\theta, \ldots, 0)$, each of norm $1$ and mutually orthogonal by $\cos\theta \sin\theta - \sin\theta \cos\theta = 0$. ∎
-</div>
-
-<div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (givensRotation_det).</span>
-$\det G_{pq}(\theta) = 1$ for $p \neq q$.
-</div>
-
-<div class="thm-proof">
-<strong>Proof.</strong> The matrix $G_{pq}(\theta)$ differs from $I$ only in the $2 \times 2$ principal submatrix at indices $\{p, q\}$. By cofactor expansion along the remaining rows (which contribute factors of $1$), $\det G_{pq}(\theta) = \cos^2\theta + \sin^2\theta = 1$. ∎
-</div>
-
-<div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (so3_trace_givens12).</span>
-For $n = 3$, $\operatorname{tr}(G_{12}(\theta)) = 1 + 2\cos\theta$.
-</div>
-
-<div class="thm-proof">
-<strong>Proof.</strong> Direct computation: the diagonal entries are $\cos\theta, \cos\theta, 1$. ∎
-</div>
-
-<p>
-The key technical tool is the following trace-doubling lemma, which shows that a normal subgroup containing a rotation of trace $t$ must contain rotations spanning a wide range of traces.
-</p>
-
-<div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (so3_trace_doubling).</span>
-If $N \trianglelefteq \operatorname{SO}(3)$ contains a rotation $R$ with $\operatorname{tr}(R) = t \in [-1, 3)$, then $N$ contains rotations with all traces in $[t^2 - 2t,\; 3)$. In particular, since $f(t) = t^2 - 2t$ satisfies $f(t) \leq t$ for $t \in [-1, 1]$ with equality only at $t = -1$, iterating this operation drives the trace toward $-1$.
-</div>
-
-<div class="thm-proof">
-<strong>Proof.</strong> Let $R \in N$ have $\operatorname{tr}(R) = t = 1 + 2\cos\theta$. For any $S \in \operatorname{SO}(3)$, the element $R' = S R S^{-1} \in N$ (by normality) also has trace $t$. The product $R \cdot R' \in N$ has trace depending on the relative axis angle. By choosing $S$ to vary the axis of $R'$ while fixing the rotation angle, one obtains $\operatorname{tr}(R R') = t^2 - 2 + 2\cos\alpha$ where $\alpha$ ranges over $[0, 2\theta]$. This gives traces in $[t^2 - 2t, t^2 + 2] \supset [t^2 - 2t, 3)$, since $t^2 + 2 \geq 3$ for $|t| \geq 1$ and continuity fills the interval. ∎
+The center is the centralizer of the whole group, $Z(G) = \mathcal{C}(G)$, and in a $T_2$ space with separately continuous multiplication every centralizer is closed (Mathlib's <code>Set.isClosed_centralizer</code>). A closed subset of a compact space is compact.
 </div>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (so3_no_proper_normal_subgroup).</span>
-$\operatorname{SO}(3)$ has no proper non-trivial connected closed normal subgroup.
+The center of a compact simple Lie group $G$ is totally disconnected.
 </div>
 
 <div class="thm-proof">
-<strong>Proof.</strong> Let $N \trianglelefteq \operatorname{SO}(3)$ be connected, closed, and non-trivial. Take $R \in N$ with $R \neq I$.
-
-<strong>Step 1.</strong> If $\operatorname{tr}(R) \neq -1$, iterate the trace-doubling lemma (<code>so3_iterate_to_pi_rotation</code>): the map $t \mapsto t^2 - 2t$ is applied repeatedly, and the sequence of minimum traces decreases monotonically until $N$ contains an element of trace $-1$ (a $\pi$-rotation).
-
-<strong>Step 2.</strong> All $\pi$-rotations in $\operatorname{SO}(3)$ are conjugate (<code>so3_pi_rotations_conjugate</code>): if $R, S$ are rotations by $\pi$ about axes $u, v$ respectively, conjugating by any rotation mapping $u \mapsto v$ sends $R \mapsto S$. So $N$ contains all $\pi$-rotations (<code>so3_pi_rotations_cover_all_traces</code>).
-
-<strong>Step 3.</strong> The product of two $\pi$-rotations about axes making angle $\alpha$ is a rotation by $2\alpha$. By varying $\alpha$ continuously over $[0, \pi]$, we obtain rotations of all angles in $[0, 2\pi]$. Every element of $\operatorname{SO}(3)$ is conjugate to such a rotation (<code>so3_conjugate_to_givens12</code>). Hence $N = \operatorname{SO}(3)$. ∎
-</div>
-
-<h2>4. Simplicity of $\operatorname{SO}(n)$ for $n \geq 5$</h2>
-
-<div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (so_joined_all).</span>
-$\operatorname{SO}(n)$ is path-connected for all $n \geq 1$. Every element of $\operatorname{SO}(n)$ can be written as a product of Givens rotations $G_{pq}(\theta)$.
-</div>
-
-<div class="thm-proof">
-<strong>Proof.</strong> By induction on $n$. For $n = 1$, $\operatorname{SO}(1) = \{1\}$. For $n \geq 2$, given $R \in \operatorname{SO}(n)$, apply Givens column elimination: choose $G_{n-1,n}(\theta_1)$ to zero out the $(n, n-1)$ entry of $R$, then $G_{n-2,n}(\theta_2)$ to zero out the $(n, n-2)$ entry, and so on. After $n-1$ steps, the last row and column of $R \cdot \prod G_{k,n}(\theta_k)^{-1}$ equal $e_n$, reducing to an $\operatorname{SO}(n-1)$ block. Apply the inductive hypothesis. ∎
-</div>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (son_simple).</span>
-For $n \geq 5$, $\operatorname{SO}(n)$ has no proper non-trivial connected closed normal subgroup.
-</div>
-
-<div class="thm-proof">
-<strong>Proof.</strong> Let $N \trianglelefteq \operatorname{SO}(n)$ be connected, closed, and non-trivial. For each triple $1 \leq i < j < k \leq n$, the Givens rotations $\{G_{ij}(\theta), G_{ik}(\theta), G_{jk}(\theta) : \theta \in \mathbb{R}\}$ generate a copy of $\operatorname{SO}(3)$ embedded in $\operatorname{SO}(n)$ acting on the coordinate plane spanned by $e_i, e_j, e_k$. Denote it $\operatorname{SO}(3)_{ijk}$.
-
-The intersection $N \cap \operatorname{SO}(3)_{ijk}$ is a connected closed normal subgroup of $\operatorname{SO}(3)_{ijk}$ (normality uses the fact that the block embedding commutes with conjugation within the block). By the simplicity of $\operatorname{SO}(3)$ (Theorem 7), either $N \cap \operatorname{SO}(3)_{ijk} = \{I\}$ or $N \cap \operatorname{SO}(3)_{ijk} = \operatorname{SO}(3)_{ijk}$.
-
-If $N \cap \operatorname{SO}(3)_{ijk} = \operatorname{SO}(3)_{ijk}$ for all triples $(i,j,k)$, then $N$ contains all Givens rotations $G_{ij}(\theta)$, and by Lemma 5 these generate $\operatorname{SO}(n)$, so $N = \operatorname{SO}(n)$.
-
-It remains to show that if $N$ is non-trivial, at least one block is fully contained. Since $N \neq \{I\}$, there exists a non-identity $R \in N$. For $n \geq 5$, conjugation by permutation matrices and block arguments show that $R$ must act non-trivially on some $3$-plane, giving $N \cap \operatorname{SO}(3)_{ijk} \neq \{I\}$, hence $N \supset \operatorname{SO}(3)_{ijk}$ by the dichotomy. Transitivity of the Givens generators then forces $N = \operatorname{SO}(n)$. ∎
-</div>
-
-<p>
-Note: $\operatorname{SO}(4)$ is excluded because $\operatorname{SO}(4) \cong (\operatorname{SU}(2) \times \operatorname{SU}(2)) / \mathbb{Z}_2$ is not simple.
-</p>
-
-<h2>5. Simplicity of $\operatorname{SU}(n)$</h2>
-
-<p>
-The simplicity of $\operatorname{SU}(n)$ for $n \geq 2$ proceeds through the algebraic simplicity of the projective special unitary group $\operatorname{PSU}(n) = \operatorname{SU}(n) / Z(\operatorname{SU}(n))$.
-</p>
-
-<div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (sun_center_finite).</span>
-$Z(\operatorname{SU}(n)) \cong \mathbb{Z}/n\mathbb{Z}$, consisting of the scalar matrices $\omega I$ where $\omega^n = 1$.
-</div>
-
-<div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (psu_simple).</span>
-$\operatorname{PSU}(n) = \operatorname{SU}(n) / Z(\operatorname{SU}(n))$ is algebraically simple for $n \geq 2$: it has no proper non-trivial normal subgroups.
-</div>
-
-<div class="thm-proof">
-<strong>Proof.</strong> This follows from the simplicity of the Lie algebra $\mathfrak{su}(n)$: every ideal of $\mathfrak{su}(n)$ is trivial for $n \geq 2$, hence every normal subgroup of the adjoint group $\operatorname{PSU}(n)$ (which has trivial center) is trivial. ∎
-</div>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (sun_simple).</span>
-For $n \geq 2$, every connected closed normal subgroup of $\operatorname{SU}(n)$ is either $\{I\}$ or $\operatorname{SU}(n)$.
-</div>
-
-<div class="thm-proof">
-<strong>Proof.</strong> Let $N \trianglelefteq \operatorname{SU}(n)$ be connected and closed, and let $\pi : \operatorname{SU}(n) \to \operatorname{PSU}(n)$ be the quotient map. Then $\pi(N)$ is a normal subgroup of $\operatorname{PSU}(n)$.
-
-<strong>Case 1:</strong> $\pi(N) = \operatorname{PSU}(n)$. Then $N \cdot Z(\operatorname{SU}(n)) = \operatorname{SU}(n)$. Since $N$ is connected and $Z(\operatorname{SU}(n))$ is finite, $N$ has the same dimension as $\operatorname{SU}(n)$, hence $N$ is open in $\operatorname{SU}(n)$. Being also closed in the connected group $\operatorname{SU}(n)$, we get $N = \operatorname{SU}(n)$.
-
-<strong>Case 2:</strong> $\pi(N) = \{e\}$. Then $N \subset Z(\operatorname{SU}(n))$, which is finite. Since $N$ is connected, $N = \{I\}$.
-
-By the algebraic simplicity of $\operatorname{PSU}(n)$ (Lemma 8), these are the only possibilities. ∎
-</div>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (SU2_is_compact_simple, SU3_is_compact_simple, instCompactSimpleLieGroupSU).</span>
-For $n \geq 2$, $\operatorname{SU}(n)$ is a compact simple Lie group.
-</div>
-
-<div class="thm-proof">
-<strong>Proof.</strong> Compactness: $\operatorname{SU}(n) = \{U \in \mathbb{C}^{n \times n} : U^* U = I,\; \det U = 1\}$ is a closed subset of the unit sphere in $\mathbb{C}^{n \times n}$ (bounded by $\|U\|_F = \sqrt{n}$), hence compact. Connectedness follows from the polar decomposition and contractibility of the positive-definite cone. Hausdorff is inherited from $\mathbb{C}^{n \times n}$. Non-abelian: for $n \geq 2$, embed the standard $\operatorname{SU}(2)$ generators
-$$\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}, \quad \begin{pmatrix} i & 0 \\ 0 & -i \end{pmatrix}$$
-into the upper-left $2 \times 2$ block; these do not commute. Simplicity is Theorem 9. The no-small-subgroups property follows from the eigenvalue argument for matrix groups near the identity. ∎
-</div>
-
-<h2>6. Dynkin Diagrams and the Classification</h2>
-
-<p>
-The PhysProof library defines a <code>DynkinDiagram</code> type encoding the combinatorial data of root systems, and a predicate <code>HasDynkinType</code> asserting that a compact simple Lie group has root system isomorphic to a given Dynkin type. The Dynkin types are:
-</p>
-
-<table style="margin:1em auto; border-collapse:collapse;">
-<tr style="border-bottom:2px solid #333;"><th style="padding:4px 12px;">Series</th><th style="padding:4px 12px;">Group</th><th style="padding:4px 12px;">Rank constraint</th><th style="padding:4px 12px;">$\dim G$</th></tr>
-<tr><td style="padding:4px 12px;">$A_n$</td><td style="padding:4px 12px;">$\operatorname{SU}(n+1)$</td><td style="padding:4px 12px;">$n \geq 1$</td><td style="padding:4px 12px;">$n(n+2)$</td></tr>
-<tr><td style="padding:4px 12px;">$B_n$</td><td style="padding:4px 12px;">$\operatorname{SO}(2n+1)$</td><td style="padding:4px 12px;">$n \geq 2$</td><td style="padding:4px 12px;">$n(2n+1)$</td></tr>
-<tr><td style="padding:4px 12px;">$C_n$</td><td style="padding:4px 12px;">$\operatorname{Sp}(2n)$</td><td style="padding:4px 12px;">$n \geq 3$</td><td style="padding:4px 12px;">$n(2n+1)$</td></tr>
-<tr><td style="padding:4px 12px;">$D_n$</td><td style="padding:4px 12px;">$\operatorname{SO}(2n)$</td><td style="padding:4px 12px;">$n \geq 4$</td><td style="padding:4px 12px;">$n(2n-1)$</td></tr>
-<tr><td style="padding:4px 12px;">$G_2$</td><td style="padding:4px 12px;">$\operatorname{Aut}(\mathbb{O})$</td><td style="padding:4px 12px;">&mdash;</td><td style="padding:4px 12px;">$14$</td></tr>
-<tr><td style="padding:4px 12px;">$F_4$</td><td style="padding:4px 12px;">&mdash;</td><td style="padding:4px 12px;">&mdash;</td><td style="padding:4px 12px;">$52$</td></tr>
-<tr><td style="padding:4px 12px;">$E_6$</td><td style="padding:4px 12px;">&mdash;</td><td style="padding:4px 12px;">&mdash;</td><td style="padding:4px 12px;">$78$</td></tr>
-<tr><td style="padding:4px 12px;">$E_7$</td><td style="padding:4px 12px;">&mdash;</td><td style="padding:4px 12px;">&mdash;</td><td style="padding:4px 12px;">$133$</td></tr>
-<tr><td style="padding:4px 12px;">$E_8$</td><td style="padding:4px 12px;">&mdash;</td><td style="padding:4px 12px;">&mdash;</td><td style="padding:4px 12px;">$248$</td></tr>
-</table>
-
-<p>
-The rank constraints avoid redundancies: $A_1 = B_1 = C_1$, $B_2 = C_2$, $A_3 = D_3$, and $D_1, D_2$ are not simple. The <code>HasDynkinType</code> predicate is defined (with complete proof) by constructing the root system of $G$ from a maximal torus and matching it to the abstract root system of the given Dynkin type.
-</p>
-
-<div class="thm-open-problem" data-difficulty="VERY HARD">
-<span class="difficulty-badge">VERY HARD</span>
-<strong>Open Problem: compact_simple_classification.</strong><br>
-<em>Statement:</em> Every compact simple Lie group $G$ has Dynkin type $\tau$ for some $\tau \in \{A_n, B_n, C_n, D_n, G_2, F_4, E_6, E_7, E_8\}$ (with the appropriate rank constraints). Conversely, each Dynkin type is realized by a unique compact simple Lie group up to isomorphism.
-
-<p><em>Known approaches:</em></p>
+Let $Z = Z(G)$, which is a compact Hausdorff topological group in the subspace topology. Let $C_0 = $ the connected component of $1$ in $Z$, a closed subgroup of $Z$, and push it forward to $N = \iota_*(C_0) \le G$ along the inclusion $\iota : Z \hookrightarrow G$. Three facts hold simultaneously:
 <ol>
-<li><strong>Maximal torus &rarr; root system &rarr; Dynkin diagram.</strong> Choose a maximal torus $T \subset G$. The adjoint representation decomposes $\mathfrak{g}_{\mathbb{C}} = \mathfrak{t}_{\mathbb{C}} \oplus \bigoplus_{\alpha \in \Phi} \mathfrak{g}_\alpha$ into root spaces. The root system $\Phi \subset \mathfrak{t}^*$ is an abstract root system in the sense of Bourbaki. Choose a base of simple roots $\Delta = \{\alpha_1, \ldots, \alpha_r\}$ and form the Cartan matrix $A_{ij} = 2\langle \alpha_i, \alpha_j \rangle / \langle \alpha_j, \alpha_j \rangle$. The Dynkin diagram encodes $A$. Uniqueness of the maximal torus up to conjugacy (Cartan's theorem) ensures the Dynkin type is well-defined.</li>
-<li><strong>Classification of root systems.</strong> Show that every irreducible root system has Dynkin diagram in the list $A_n, B_n, C_n, D_n, G_2, F_4, E_6, E_7, E_8$. This is the combinatorial heart of the classification and requires checking that the Coxeter matrix constraints reduce to exactly these possibilities.</li>
-<li><strong>Existence.</strong> For the classical series, exhibit the groups $\operatorname{SU}(n+1)$, $\operatorname{SO}(2n+1)$, $\operatorname{Sp}(2n)$, $\operatorname{SO}(2n)$ and compute their root systems. For the exceptionals, construct them (e.g., $G_2 = \operatorname{Aut}(\mathbb{O})$, $F_4$ from the Albert algebra, $E_8$ via its $248$-dimensional Lie algebra).</li>
+<li><strong>$N$ is connected.</strong> It is the continuous image $\iota\big(\mathrm{cc}(1)\big)$ of a connected set, hence preconnected, and contains $1$.</li>
+<li><strong>$N$ is closed in $G$.</strong> The component $\mathrm{cc}(1)$ is closed in the $T_2$ space $Z$, and $Z$ is itself closed in $G$; the image of a closed set under the closed embedding $\iota$ is closed.</li>
+<li><strong>$N$ is normal.</strong> Since $N \le Z$, every element of $N$ commutes with all of $G$, so $gng^{-1} = n \in N$.</li>
 </ol>
-<p><em>Difficulty assessment:</em> This is a very hard formalization target. The proof requires: (a) the theory of maximal tori in compact Lie groups (existence, conjugacy, Weyl group); (b) the root space decomposition of the complexified Lie algebra; (c) the combinatorial classification of Dynkin diagrams; (d) explicit constructions of the exceptional groups. Each component is a substantial formalization effort. Current Mathlib has root system infrastructure (<code>Mathlib.LinearAlgebra.RootSystem</code>) but not the full Lie-theoretic machinery connecting compact groups to root systems. This is the only remaining <code>sorry</code> in the module.</p>
+Thus $N$ is a connected closed normal subgroup, and simplicity forces $N = \bot$ or $N = \top$. If $N = \top$, then $\top \le Z$, making $G$ abelian — contradicting non-abelianness. Hence $N = \bot$, i.e. the image of $\mathrm{cc}(1)$ is $\{1\}$, so $\mathrm{cc}(1) = \{1\}$ in $Z$. By the standard characterization of total disconnectedness via the triviality of the identity component, $Z$ is totally disconnected. $\quad$
 </div>
 
-<h2>7. Consequences for Yang&ndash;Mills</h2>
+<div class="thm-env thm-theorem">
+The center of a compact simple Lie group $G$ is finite.
+</div>
 
-<p>
-With the simplicity of $\operatorname{SU}(n)$ and $\operatorname{SO}(n)$ established, the PhysProof library can now instantiate the <code>CompactSimpleLieGroup</code> typeclass for the physically essential gauge groups:
-</p>
+<div class="thm-proof">
+By the previous theorem $Z = Z(G)$ is compact, Hausdorff, and totally disconnected — that is, $Z$ is a <em>profinite group</em>. Choose, by the no-small-subgroups axiom, a neighborhood $U$ of $1$ in $G$ containing no non-trivial subgroup, and an open $V$ with $1 \in V \subseteq U$. Its preimage $\iota^{-1}(V)$ is an open neighborhood of $1$ in $Z$. Van Dantzig's theorem for profinite groups (Mathlib's <code>ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one</code>) yields an <em>open</em> normal subgroup $H \le Z$ with $H \subseteq \iota^{-1}(V)$. Transporting $H$ into $G$ lands it inside $V \subseteq U$, so the no-small-subgroups property forces $H = \bot$. But $H$ was open, so $\{1\}$ is open in $Z$: the group $Z$ is discrete. A space that is both compact and discrete is finite. $\quad$
+</div>
 
-<ul>
-<li>$\operatorname{SU}(2)$: gauge group of the weak interaction (before symmetry breaking).</li>
-<li>$\operatorname{SU}(3)$: gauge group of QCD. The mass gap problem for $\operatorname{SU}(3)$ Yang&ndash;Mills is the physically most urgent case, as it would explain quark confinement.</li>
-<li>$\operatorname{SO}(n)$ for $n \geq 3$, $n \neq 4$: relevant for $\operatorname{SO}(10)$ GUTs and $\operatorname{SO}(32)$ string theory.</li>
-</ul>
+<p>This is exactly the result QCD relies upon: $Z(SU(3)) = \mathbb{Z}/3\mathbb{Z}$ is the triality center responsible for the $\mathbb{Z}_3$ structure of confinement and the classification of center-symmetry sectors at finite temperature.</p>
 
-<p>
-The full classification theorem, once formalized, would make the universal quantifier in the Yang&ndash;Mills mass gap statement fully precise: one could enumerate all compact simple $G$ and verify that the quantifier ranges over a well-defined finite list of isomorphism classes (parameterized by Dynkin type and rank). Until then, the formalization proceeds by explicit instantiation for each group of interest.
-</p>
+<h2>Givens Rotations and the Connectivity Toolkit</h2>
 
-<p>
-The structural theorems&mdash;finite center, negative-definite Killing form, positive Lie algebra dimension&mdash;are used downstream in the principal bundle and connection formalizations. The finite center ensures that the adjoint bundle $\operatorname{Ad}(P) = P \times_{\operatorname{Ad}} \mathfrak{g}$ is well-defined. The negative-definite Killing form provides a natural $\operatorname{Ad}$-invariant inner product on $\mathfrak{g}$, which is used to define the Yang&ndash;Mills action functional $S_{\text{YM}}[A] = -\frac{1}{2g^2} \int_M \operatorname{Tr}(F_A \wedge *F_A)$ and to establish coercivity estimates for the mass gap.
-</p>
+<p>To analyze the orthogonal groups one needs explicit, computable generators that are manifestly connected to the identity. The Givens rotation $G_{pq}(\theta)$ is the identity matrix modified in the $2\times 2$ principal submatrix at rows and columns $\{p,q\}$ to contain $\begin{psmallmatrix}\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta\end{psmallmatrix}$. These are the workhorses of QR decomposition (Golub–Van Loan §5.1), and here they witness path-connectivity.</p>
+
+<div class="thm-env thm-lemma">
+For $p \ne q$ the Givens rotation is orthogonal: $G_{pq}(\theta)\, G_{pq}(\theta)^{\mathsf T} = I$.
+</div>
+
+<div class="thm-proof">
+Write $(G G^{\mathsf T})_{ij} = \sum_k G_{ik} G_{jk}$. The only rows of $G$ that differ from a standard basis vector are rows $p$ and $q$. For $i \notin \{p,q\}$, row $i$ is $e_i$ and orthonormality is immediate. For $i = p$, only columns $p, q$ contribute, and the sum collapses (via the pairing lemma <code>finsum_pair</code>) to
+$$\cos^2\theta + \sin^2\theta = 1 \quad (j=p), \qquad \cos\theta\sin\theta - \sin\theta\cos\theta = 0 \quad (j=q),$$
+using $\sin^2\theta + \cos^2\theta = 1$. The case $i = q$ is symmetric. $\quad$
+</div>
+
+<div class="thm-env thm-lemma">
+For $p \ne q$, $\det G_{pq}(\theta) = 1$.
+</div>
+
+<div class="thm-proof">
+Rather than a cofactor expansion, the formalization uses an elegant topological argument. The map $f : \theta \mapsto \det G_{pq}(\theta)$ is continuous, being a polynomial in the entries $\cos\theta, \sin\theta$ and constants. Orthogonality gives $\det(G)\det(G^{\mathsf T}) = 1$, and $\det(G^{\mathsf T}) = \det(G)$, whence $f(\theta)^2 = 1$, so $f(\theta) \in \{1, -1\}$ for every $\theta$. The fibers $f^{-1}(\{1\})$ and $f^{-1}(\{-1\})$ are mutually complementary preimages of closed singletons, hence both clopen; thus $f$ is locally constant. Since $\mathbb{R}$ is connected, $f$ is constant, and $f(0) = \det I = 1$. $\quad$
+</div>
+
+<p>Consequently $G_{pq}(\theta) \in SO(n)$, and the explicit path $t \mapsto G_{pq}(t\theta)$ joins the identity to $G_{pq}(\theta)$ inside $SO(n)$ — the seed of the connectivity arguments that, combined with QR factorization, show every element of $SO(n)$ lies in the identity component.</p>
+
+<h2>Simplicity of the Classical Families</h2>
+
+<p>For the two families PhysProof actually needs, non-abelianness is established by explicit block embeddings. One transfers non-commutativity through an injective homomorphism: if $f : G \hookrightarrow H$ is an injective group homomorphism and $G$ is non-abelian, so is $H$.</p>
+
+<div class="thm-env thm-lemma">
+$SU(2)$ is non-abelian; hence $SU(n)$ is non-abelian for all $n \ge 2$, and $SO(3)$ is non-abelian; hence $SO(n)$ is non-abelian for all $n \ge 3$.
+</div>
+
+<div class="thm-proof">
+In $SU(2)$ take $A = \begin{psmallmatrix}0 & -1\\ 1 & 0\end{psmallmatrix}$ and $B = \begin{psmallmatrix}i & 0\\ 0 & -i\end{psmallmatrix}$ (each verifiably unitary with determinant $1$). Computing the $(0,1)$ entries, $(AB)_{01} = i$ while $(BA)_{01} = -i$; comparing imaginary parts gives $A B \ne B A$. The block-diagonal map $A \mapsto \mathrm{diag}(I_{n-2}, A)$ is an injective homomorphism $SU(2) \hookrightarrow SU(n)$, established through the matrix identities $\Phi(A)\Phi(B) = \Phi(AB)$, $\Phi(A)^* = \Phi(A^*)$, $\Phi(1) = 1$, and $\det \Phi(A) = \det A$ via <code>Matrix.det_fromBlocks_zero₁₂</code>. The $SO(3)$ case is identical with $R_z(\tfrac{\pi}{2})$ and $R_x(\tfrac{\pi}{2})$, whose $(0,1)$ entries differ ($0$ versus $-1$), embedded by $A \mapsto \mathrm{diag}(I_{n-3}, A)$. $\quad$
+</div>
+
+<p>The full topological simplicity of these groups is then organized along two routes. For $SU(n)$, $n \ge 3$, one passes to the adjoint form $PSU(n) = SU(n)/Z(SU(n))$, reducing topological simplicity to the <em>algebraic</em> simplicity of $PSU(n)$ (which has no proper normal subgroups at all): if a connected closed normal $N \le SU(n)$ maps to $\bot$ in $PSU(n)$ then $N \subseteq Z$ is connected hence trivial, while if it maps onto $PSU(n)$ then $N = \top$. The $SU(2)$ blocks generate $SU(n)$. For $SO(n)$, $n \ge 5$, the analogous argument runs through block embeddings of $SO(3)$, whose normal subgroups are dissected by Givens-rotation trace arithmetic: any non-trivial normal subgroup of $SO(3)$ is shown to contain a $\pi$-rotation, then (by the trace-doubling identity, where a product of two equal-angle rotations realizes traces filling the interval $[t^2 - 2t,\, 3]$) rotations of every admissible trace, and finally — by conjugacy of equal-trace rotations — all of $SO(3)$.</p>
+
+<h2>Root Systems and the Classification</h2>
+
+<p>The abstract engine behind the enumeration is the theory of root systems and Dynkin diagrams. The module encodes a root system axiomatically.</p>
+
+<div class="thm-env thm-definition">
+A <strong>root system</strong> in a finite-dimensional real inner product space $V$ is a finite set $\Phi \subset V \setminus \{0\}$ of <em>roots</em> that spans $V$, is <em>reduced</em> ($c\alpha \in \Phi$ with $\alpha \in \Phi$ forces $c = \pm 1$), is <em>reflection-stable</em> (for $\alpha, \beta \in \Phi$, $\ \beta - \tfrac{2\langle \beta, \alpha\rangle}{\langle \alpha,\alpha\rangle}\alpha \in \Phi$), and has <em>integral Cartan numbers</em> ($\tfrac{2\langle\beta,\alpha\rangle}{\langle\alpha,\alpha\rangle} \in \mathbb{Z}$). It is <em>irreducible</em> if $\Phi$ admits no orthogonal partition $\Phi = \Phi_1 \sqcup \Phi_2$.
+</div>
+
+<p>The nine isomorphism classes of irreducible root systems are catalogued by the inductive type <code>DynkinType</code>, with the rank bounds $A_n\ (n\ge 1)$, $B_n\ (n\ge 2)$, $C_n\ (n\ge 3)$, $D_n\ (n\ge 4)$, and the five exceptionals, together with their dimensions
+$$\dim A_n = n(n+2),\quad \dim B_n = \dim C_n = n(2n+1),\quad \dim D_n = n(2n-1),$$
+and $\dim G_2 = 14$, $\dim F_4 = 52$, $\dim E_6 = 78$, $\dim E_7 = 133$, $\dim E_8 = 248$. Every Dynkin type has strictly positive dimension, with minimum $3$ attained by $A_1 = SU(2)$ — the smallest compact simple Lie group, and the gauge group of weak isospin.</p>
+
+<p>Two honest caveats must be recorded for the reader. First, the predicate <code>HasDynkinType G τ</code> is, in the present formalization, a <em>necessary numerical condition</em> — the existence of an irreducible root system of rank $\tau.\mathrm{rank}$ whose root count matches $\tau$ — rather than the full statement of root-system isomorphism with $G$'s actual root system. Constructing the genuine root system requires a maximal torus and the adjoint representation, infrastructure not yet present. The numerical encoding is strong enough to disambiguate types within a fixed rank (e.g. $A_2$ from $B_2$) but is weaker than the textbook definition.</p>
+
+<p>Second — and this is the central honesty of the module — the classification theorem itself is <strong>not proved</strong> here. It is accepted as an explicit axiom.</p>
+
+<div class="thm-open-problem" data-difficulty="very-hard"><span class="difficulty-badge">very-hard</span>
+<p><strong>The Killing–Cartan classification (accepted as an axiom).</strong> The statement
+$$\forall\, G \text{ compact simple Lie},\ \exists\, \tau \in \texttt{DynkinType},\ \texttt{HasDynkinType}\ G\ \tau$$
+is introduced as a named Lean <code>axiom</code>, not a theorem. This is a deliberate and principled choice. A <code>sorry</code> in this position would propagate <code>sorryAx</code> through the type signature of every downstream declaration that references <code>lieDim G</code> (notably the Yang–Mills field-content type $\mathrm{Fin}\,4 \times \mathrm{Fin}(\dim G)$), poisoning the entire Yang–Mills cluster's no-sorry guarantees even where the bodies are honest. Promoting it to a named axiom acknowledges that we are <em>postulating</em> the Killing–Cartan theorem — a genuine, century-old, roughly 300-page mathematical result (Killing 1888–1890; Cartan 1894; Knapp Ch. VI) — rather than papering over a proof gap. The axiom trace then displays <code>compact_simple_classification</code> as an explicit dependency rather than <code>sorryAx</code>.</p>
+<p><strong>Known approaches to a genuine formalization.</strong> Construct a maximal torus $T \subseteq G$; decompose the complexified Lie algebra $\mathfrak{g}_{\mathbb C}$ into root spaces under the adjoint action of $T$; verify the root-system axioms; reduce to irreducible components; and match the resulting Cartan matrix against the finite list of admissible diagrams (the "no four-fold branchings, no double edges except as catalogued" combinatorics). <strong>Difficulty:</strong> very hard — this is the deepest single theorem in the structure theory of Lie groups, and current Lean/Mathlib lacks the maximal-torus and root-space-decomposition infrastructure. Recent work formalizing low-dimensional solvable Lie algebra classifications (arXiv:2505.19975) suggests the scale of effort required for the semisimple case.</p>
+</div>
+
+<p>A second, lesser caveat concerns the Killing form. The theorem <code>killingForm_negative_definite</code> is proved, but on a <em>placeholder</em> model of the Lie algebra (currently $\mathbb{N} \to \mathbb{R}$ rather than the genuine tangent space at the identity); the construction exhibits an explicit negative-definite form and does not yet invoke the actual trace form $B(X,Y) = \operatorname{Tr}(\operatorname{ad} X \circ \operatorname{ad} Y)$. The mathematical content — that for a compact simple Lie algebra the Killing form is negative definite, because compactness makes the adjoint representation skew-symmetric and simplicity removes the kernel (Knapp Cor. IV.4.29) — is the statement that a future upgrade with the true tangent space must reestablish.</p>
+
+<h2>Physical Significance</h2>
+
+<p>The Standard Model gauge group $SU(3) \times SU(2) \times U(1)$ is assembled from precisely the objects formalized here: $SU(3)$ governs the strong interaction with its eight gluons (the eight Gell-Mann generators, $\dim \mathfrak{su}(3) = 8$), $SU(2)$ governs weak isospin ($\dim \mathfrak{su}(2) = 3$, the three $W^\pm, W^0$ bosons before mixing), and $U(1)$ — abelian, hence deliberately <em>excluded</em> from the simple classification — governs hypercharge. Grand unified theories embed this product into a single larger compact simple group: $SU(5)$ (Georgi–Glashow), $SO(10)$, or $E_6$, with $E_8$ appearing in heterotic string compactifications. The Yang–Mills mass gap problem demands a compact simple gauge group precisely because the spectral gap is conjectured to be a universal consequence of non-abelian simplicity, independent of which group in the classification one selects.</p>
+
+<p>Within this module the two physically essential instances are discharged as genuine theorems: $SU(2)$ and $SU(3)$ are compact simple Lie groups, supplying the compactness, simplicity, finite center, and (placeholder) negative-definite Killing form that the Yang–Mills construction consumes. The mass gap predicted for $SU(3)$ is no abstraction — it is the lightest glueball, found near $1.3\,\text{GeV}$ in lattice simulations, the empirical shadow of the very theorem this file helps make precise.</p>
 
 <h2>References</h2>
 
 <ol>
-<li>Knapp, <em>Lie Groups Beyond an Introduction</em> (2nd ed.), Birkh&auml;user, 2002. Ch. VI: classification of compact simple Lie groups via Dynkin diagrams.</li>
-<li>Br&ouml;cker &amp; tom Dieck, <em>Representations of Compact Lie Groups</em>, Springer, 1985. Ch. I, Def. 3.11: simple Lie group definition (connected, non-abelian, no proper connected closed normal subgroups).</li>
-<li>Adams, <em>Lectures on Lie Groups</em>, University of Chicago Press, 1969. Classification of compact simple Lie groups: $A_n, B_n, C_n, D_n, G_2, F_4, E_6, E_7, E_8$.</li>
-<li>Hall, <em>Lie Groups, Lie Algebras, and Representations</em> (2nd ed.), Springer, 2015. Ch. 7: root systems and Dynkin diagrams; Ch. 8: classification of simple Lie algebras.</li>
-<li>Killing, &ldquo;Die Zusammensetzung der stetigen endlichen Transformationsgruppen,&rdquo; <em>Math. Ann.</em>, 1888&ndash;1890. Original classification of simple Lie algebras via root systems.</li>
-<li>Cartan, &ldquo;Sur la structure des groupes de transformations finis et continus,&rdquo; Thesis, 1894. Completed and corrected Killing's classification; established the five exceptional types.</li>
+<li>W. Killing, <em>Die Zusammensetzung der stetigen endlichen Transformationsgruppen</em>, Math. Ann. (1888–1890). DOI: 10.1007/bf01207837. Original classification of simple Lie algebras via root systems.</li>
+<li>É. Cartan, <em>Sur la structure des groupes de transformations finis et continus</em> (1894). DOI: 10.24033/asens.588. Completed and corrected Killing's classification; established the five exceptional types.</li>
+<li>A. W. Knapp, <em>Lie Groups Beyond an Introduction</em>, 2nd ed., Birkhäuser, 2002. DOI: 10.1007/978-1-4757-2453-0. Ch. IV (simplicity, center, Killing form: Def. IV.2, Cor. IV.4.25, Cor. IV.4.29) and Ch. VI (classification via Dynkin diagrams).</li>
+<li>T. Bröcker and T. tom Dieck, <em>Representations of Compact Lie Groups</em>, Springer, 1985. DOI: 10.1007/978-3-662-12918-0. Ch. I, Def. 3.11: the definition of simple Lie group used here.</li>
+<li>B. C. Hall, <em>Lie Groups, Lie Algebras, and Representations</em>, 2nd ed., Springer, 2015. DOI: 10.1007/978-3-319-13467-3. Ch. 7: root systems and Dynkin diagrams; Ch. 8: classification of simple Lie algebras.</li>
+<li>J. F. Adams, <em>Lectures on Lie Groups</em>, University of Chicago Press, 1969. DOI: 10.1112/s0024609398244742. Classification of the families $A_n, B_n, C_n, D_n$ and the exceptionals $G_2, F_4, E_6, E_7, E_8$.</li>
+<li>G. H. Golub and C. F. Van Loan, <em>Matrix Computations</em>, §5.1. DOI: 10.1137/1028073. Givens rotations and QR factorization.</li>
+<li>M. Artin, <em>Algebra</em>, Ch. 5; B. C. Hall, <em>Lie Groups</em>, Prop. 1.19. DOI: 10.1007/978-3-0348-9124-0. Block embeddings and matrix group homomorphisms.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

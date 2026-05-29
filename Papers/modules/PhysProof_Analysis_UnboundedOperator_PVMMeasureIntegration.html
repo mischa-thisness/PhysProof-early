@@ -81,150 +81,108 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>The PVM–Lebesgue Bridge: Base Cases for Spectral Measure Uniqueness</h2>
+<h2>The PVM Measure Integration Bridge: From Pythagorean Sums to Lebesgue Integrals</h2>
 
-<p>One of the most consequential achievements of twentieth-century mathematical physics is the realization that every self-adjoint operator $T$ on a Hilbert space $\mathcal{H}$ — bounded or unbounded — is, in a precise sense, <em>diagonal</em>. The spectral theorem asserts the existence of a projection-valued measure (PVM) $E$ on the Borel sets of $\mathbb{R}$ such that</p>
+<p>Quantum mechanics makes an audacious claim: the act of measuring a physical observable yields a random number, and the statistics of that number are governed by a probability measure on the real line. For an observable represented by a self-adjoint operator $A$ and a system prepared in a normalized state $x$, the probability that a measurement of $A$ lands in a Borel set $S \subseteq \mathbb{R}$ is $\langle x, E(S) x \rangle = \|E(S)x\|^2$, where $E$ is the projection-valued measure (PVM) furnished by the spectral theorem. This is the Born rule, written in its most general operator-theoretic form. The function $S \mapsto \|E(S)x\|^2$ is an honest finite Borel measure — we call it the <em>scalar spectral measure</em> $\mu_x$ — and it is the formal object that physicists implicitly manipulate every time they speak of "the distribution of measurement outcomes."</p>
 
-$$T = \int_{\mathbb{R}} \lambda \, dE(\lambda),$$
+<p>This paper documents a small but load-bearing piece of plumbing in the PhysProof formalization. The library has, over several modules, developed its own integration calculus for projection-valued measures: a constructive machinery built around <code>integralBounded</code> and <code>stepApprox</code> that approximates spectral integrals by step functions and produces, at each stage, Pythagorean sums of projection norms. Mathlib, the mathematical library on which PhysProof is built, has a completely separate and fully general theory of Lebesgue integration, $\int^- f\, d\mu$, against an arbitrary measure $\mu$. To prove that the spectral measure is <em>unique</em> — and hence that the operator-theoretic and measure-theoretic descriptions of an observable are genuinely interchangeable — we must speak both languages and translate between them. The translation is exactly what this file provides.</p>
 
-<p>and moreover this resolution is <em>unique</em>. Physically, $E(S)$ is the orthogonal projection onto the subspace of states for which a measurement of the observable $T$ yields an outcome in the Borel set $S \subseteq \mathbb{R}$. Given any state $x \in \mathcal{H}$ with $\|x\| = 1$, the map $S \mapsto \|E(S)x\|^2 = \langle x, E(S)x \rangle$ is a Borel probability measure on $\mathbb{R}$ — the <em>scalar spectral measure</em> $\mu_x$ — and it encodes the statistical distribution of measurement outcomes predicted by quantum mechanics.</p>
+<p>The strategy is the time-honored one of measure theory: prove the identity on a generating class of simple objects and let abstract machinery do the rest. We establish two base cases against the scalar PVM measure $\mu_x = \langle x, E(\cdot)x\rangle$ — the integral of an indicator of a half-open interval, and the integral of a finite linear combination of such indicators — and then leverage them through a dyadic construction. These are precisely the inputs demanded by Mathlib's <code>ext_of_forall_integral_eq_of_IsFiniteMeasure</code>, the theorem that closes the uniqueness argument in <code>SpectralTheorem.lean</code>. Every result in this module is fully proved; there are no open problems. The contribution is deliberately compositional, deferring Mathlib's integration theory rather than re-deriving it, so that the downstream uniqueness theorem becomes a one-step invocation.</p>
 
-<p>This module, <code>PVMMeasureIntegration.lean</code>, occupies a small but architecturally critical position in the PhysProof formalization. It does not prove the spectral theorem, nor does it construct the projection-valued measure. Rather, it supplies two base-case lemmas that reconcile two independently developed integration languages in the library: the <em>PhysProof-side</em> machinery of <code>integralBounded</code> and <code>stepApprox</code>, which expresses spectral integrals as Pythagorean sums of projection norms, and the <em>Mathlib-side</em> Lebesgue integral $\int^{-} f \, d\mu$ applied to the scalar PVM measure. Without such a bridge, the two worlds cannot communicate, and downstream results — in particular the uniqueness clause of the spectral theorem and the $L^2$-convergence of weighted step-function sums — cannot be closed.</p>
+<h2>Mathematical Setting</h2>
 
-<h2>1. Physical Motivation</h2>
-
-<p>In elementary quantum mechanics, observables with discrete spectra (such as the Hamiltonian of a harmonic oscillator or the angular momentum $L_z$) admit eigenvalue decompositions $T = \sum_n \lambda_n P_n$, where $P_n$ projects onto the eigenspace of eigenvalue $\lambda_n$. The probability that a measurement of $T$ in state $x$ yields the eigenvalue $\lambda_n$ is $\|P_n x\|^2$, and the expectation value is $\langle x, Tx \rangle = \sum_n \lambda_n \|P_n x\|^2$.</p>
-
-<p>For observables with continuous spectrum — position, momentum, the Hamiltonian of a free particle, the field operators of quantum field theory — discrete sums must be replaced by integrals against projection-valued measures. The analog of $\|P_n x\|^2$ is $\mu_x(S) = \|E(S)x\|^2$, the probability that the measured value lies in $S$. The analog of the Pythagorean identity $\|x\|^2 = \sum_n \|P_n x\|^2$ is the normalization $\mu_x(\mathbb{R}) = \|x\|^2$.</p>
-
-<p>The key technical fact that makes the spectral theorem <em>useful</em> — and not merely a structural existence result — is that spectral integrals reduce to ordinary Lebesgue integrals against the scalar measures $\mu_x$. Specifically,</p>
-
-$$\langle x, f(T)\, x \rangle = \int_{\mathbb{R}} f(\lambda) \, d\mu_x(\lambda),$$
-
-<p>for any bounded Borel function $f$. This identity is the bridge between the operator-theoretic universe (left side) and the probability-theoretic universe (right side). Turning this bridge into Lean code requires decomposing the correspondence into its measure-theoretic atoms: indicators and simple functions.</p>
-
-<h2>2. The Scalar PVM Measure</h2>
+<p>Throughout, $H$ is a complex Hilbert space (in Lean: a <code>NormedAddCommGroup</code> with an <code>InnerProductSpace ℂ H</code> structure and <code>CompleteSpace H</code>). A projection-valued measure $E$ on $H$ assigns to each Borel set $S \subseteq \mathbb{R}$ an orthogonal projection $E(S)$, in a way that is countably additive in the strong operator topology, with $E(\varnothing) = 0$, $E(\mathbb{R}) = \mathrm{id}$, and $E(S \cap T) = E(S)E(T)$. The construction of the associated scalar measure is recorded in <code>SpectralMeasure.lean</code> and imported here.</p>
 
 <div class="thm-env thm-definition">
-Let $E : \mathcal{B}(\mathbb{R}) \to \mathcal{B}(\mathcal{H})$ be a projection-valued measure on the Borel sets of $\mathbb{R}$, and let $x \in \mathcal{H}$. The <em>scalar PVM measure</em> associated with $(E, x)$ is the Borel measure
-$$\mu_x(S) \;:=\; \langle x, E(S)\, x \rangle \;=\; \|E(S)\, x\|^2,$$
-where the second equality follows from $E(S) = E(S)^2 = E(S)^*$. This is a finite Borel measure with $\mu_x(\mathbb{R}) = \|x\|^2$.
+<strong>Scalar PVM measure.</strong> For a projection-valued measure $E$ on $H$ and a vector $x \in H$, the <em>scalar spectral measure</em> is the map
+$$\mu_x := \mathrm{scalarPVMMeasure}\,E\,x, \qquad \mu_x(S) = \langle x, E(S)x \rangle = \|E(S)x\|^2.$$
+It is a finite Borel measure on $\mathbb{R}$ with total mass $\mu_x(\mathbb{R}) = \|x\|^2$, valued in the extended nonnegative reals $\mathbb{R}_{\geq 0}^\infty$ (Lean's <code>ℝ≥0∞</code>).
 </div>
 
-<p>In the Lean formalization this measure is denoted <code>scalarPVMMeasure E x</code> and is constructed as a <code>MeasureTheory.Measure ℝ</code>. Its Lebesgue integral $\int^{-} f \, d\mu_x$, for a non-negative measurable function $f : \mathbb{R} \to [0,\infty]$, is written <code>lintegral (scalarPVMMeasure E x) f</code> or, in Mathlib notation, $\int^{-} t, f(t) \, \partial(\mu_x)$.</p>
+<p>That $\mu_x$ is genuinely a measure — not merely a finitely additive set function — follows from the orthogonality relations among the projections $E(S)$: for disjoint $S$ and $T$, the vectors $E(S)x$ and $E(T)x$ are orthogonal, so by the Pythagorean theorem $\|E(S \cup T)x\|^2 = \|E(S)x\|^2 + \|E(T)x\|^2$. Countable additivity is the strong-continuity upgrade of this finite version. The appearance of the Pythagorean theorem here is not incidental; it is the same identity that drives the PhysProof step-function machinery, and reconciling the two appearances of it is the heart of the bridge. The treatment follows Reed and Simon, Volume I, §VII.2, and Conway, Chapter IX, §2.</p>
 
-<h2>3. The Bridge Problem</h2>
+<h2>The Indicator Base Case</h2>
 
-<p>Two independently developed integration formalisms meet in this file. The first, native to PhysProof, approximates a bounded Borel function $f$ by step functions on an increasing partition $a_0 < a_1 < \cdots < a_n$ of $\mathbb{R}$ (or of a spectral window large enough to carry $E$):</p>
+<p>The smallest nontrivial integrand is the indicator $\mathbf{1}_{[a,b)}$ of a half-open interval. Half-open intervals $[a,b)$ are the natural building blocks here for two reasons: they generate the Borel $\sigma$-algebra of $\mathbb{R}$, and they tile the line without overlap, $[a,b) \sqcup [b,c) = [a,c)$, which makes them the right shape for the disjoint dyadic partitions that the step-function machinery produces. The first lemma says that integrating this indicator against $\mu_x$ simply recovers the measure of the interval.</p>
 
-$$s_n(\lambda) \;=\; \sum_{k=0}^{n-1} c_k \cdot \mathbf{1}_{[a_k, a_{k+1})}(\lambda),$$
-
-<p>and defines the operator integral via its action on a state vector $x$:</p>
-
-$$\left(\int s_n \, dE\right) x \;=\; \sum_{k=0}^{n-1} c_k \, E([a_k, a_{k+1}))\, x.$$
-
-<p>The key Pythagorean identity, which makes this construction an isometry when $|c_k|$ are interpreted via the squared norm, reads</p>
-
-$$\left\| \sum_{k=0}^{n-1} c_k\, E([a_k, a_{k+1}))\, x \right\|^2 \;=\; \sum_{k=0}^{n-1} |c_k|^2 \cdot \|E([a_k, a_{k+1}))\, x\|^2,$$
-
-<p>since $E([a_k, a_{k+1}))$ and $E([a_j, a_{j+1}))$ are <em>orthogonal</em> projections when $j \neq k$, by the multiplicativity axiom of a PVM on disjoint sets.</p>
-
-<p>The second formalism, inherited from Mathlib, is Lebesgue integration against an arbitrary $\sigma$-finite measure. For a non-negative simple function $\sum_k c_k \mathbf{1}_{S_k}$, the Lebesgue integral against $\mu$ is defined to be $\sum_k c_k \, \mu(S_k)$, and the integral of a general non-negative measurable function is then obtained as a supremum.</p>
-
-<p>The bridge identity we need is the obvious one:</p>
-
-$$\int^{-}_{\mathbb{R}} \sum_{k=0}^{n-1} c_k\, \mathbf{1}_{[a_k, a_{k+1})}(t) \, d\mu_x(t) \;=\; \sum_{k=0}^{n-1} c_k \cdot \mu_x([a_k, a_{k+1})) \;=\; \sum_{k=0}^{n-1} c_k \cdot \|E([a_k, a_{k+1}))\, x\|^2.$$
-
-<p>The middle and right expressions connect directly to the PhysProof Pythagorean sum (with $c_k$ replaced by $|c_k|^2$ if one is computing operator-norm squared). The leftmost expression is exactly the form in which Mathlib's uniqueness-of-measure theorem demands its hypotheses.</p>
-
-<h2>4. Why the Bridge Is Non-Trivial</h2>
-
-<p>Mathematically, the identity of Section 3 is a one-line consequence of the definition of the Lebesgue integral. What makes it worth isolating as a separate file is <em>syntactic</em>, not <em>mathematical</em>: in Lean 4 / Mathlib, the PhysProof expression</p>
-
-<pre><code>Set.indicator (Set.Ico a b) (fun _ =&gt; (1 : ℝ≥0∞)) t</code></pre>
-
-<p>and Mathlib's canonical</p>
-
-<pre><code>Set.indicator (Set.Ico a b) (1 : ℝ → ℝ≥0∞) t</code></pre>
-
-<p>differ only by the reduction <code>(fun _ => 1) = (1 : ℝ → ℝ≥0∞)</code>, which is definitional but not always unfolded automatically by simp. Without an explicit bridge lemma, every downstream proof would have to rediscover this normalization. The file also collects the measurability side-conditions (<code>measurableSet_Ico</code>, measurability of constant multiples of indicators) in one place, so consumers can invoke the result without carrying hypotheses.</p>
-
-<p>The architectural payoff is that Mathlib's <code>MeasureTheory.ext_of_forall_integral_eq_of_IsFiniteMeasure</code> — the standard uniqueness-by-integrals extensionality — can be invoked in <code>SpectralTheorem.lean</code> with the PhysProof-side Pythagorean sums rewritten directly into its hypothesis shape.</p>
-
-<h2>5. Base Case 1: Indicator Integration</h2>
-
-<div class="thm-env thm-theorem">
-<strong>(lintegral_indicator_scalarPVMMeasure).</strong> Let $E$ be a projection-valued measure on $\mathbb{R}$ with values in $\mathcal{B}(\mathcal{H})$, let $x \in \mathcal{H}$, and let $a, b \in \mathbb{R}$. Then
-$$\int^{-}_{\mathbb{R}} \mathbf{1}_{[a, b)}(t) \, d\mu_x(t) \;=\; \mu_x([a, b)) \;=\; \|E([a, b))\, x\|^2,$$
-where $\mu_x = \langle x, E(\cdot)\, x \rangle$ is the scalar PVM measure.
+<div class="thm-env thm-lemma">
+<strong>(Indicator integration.)</strong> Let $E$ be a projection-valued measure on $H$, let $x \in H$, and let $a, b \in \mathbb{R}$. Then
+$$\int_{\mathbb{R}} \mathbf{1}_{[a,b)}(t)\, d\mu_x(t) = \mu_x\big([a,b)\big) = \|E([a,b))x\|^2.$$
 </div>
 
 <div class="thm-proof">
-The set $[a, b) \subseteq \mathbb{R}$ is Borel measurable (Mathlib: <code>measurableSet_Ico</code>). The Lebesgue integral of the indicator function of a measurable set, weighted by the constant $1 \in [0, \infty]$, against any measure $\mu$ is, by definition,
-$$\int^{-}_{X} \mathbf{1}_{S}(t) \cdot 1 \, d\mu(t) \;=\; \mu(S).$$
-In Mathlib this is packaged as <code>lintegral_indicator_one</code>. The only subtlety is that the PhysProof source uses the pointwise expression <code>(fun _ => (1 : ℝ≥0∞))</code> whereas Mathlib's lemma expects the lattice-one <code>(1 : ℝ → ℝ≥0∞)</code>; these are propositionally — indeed definitionally — equal via <code>funext _ ; rfl</code>. After this rewrite, the claim is immediate:
-$$\int^{-} t, \; \mathbf{1}_{[a,b)}(t)\, d\mu_x(t) \;=\; \mu_x([a, b)).$$
-The second equality in the theorem statement, $\mu_x([a,b)) = \|E([a,b))x\|^2$, is the definition of the scalar PVM measure (Conway, Ch. IX §2). $\square$
+The integrand is the $\mathbb{R}_{\geq 0}^\infty$-valued indicator $t \mapsto \mathbf{1}_{[a,b)}(t)$, taking the value $1$ on $[a,b)$ and $0$ elsewhere. The half-open interval $[a,b)$ is measurable (<code>measurableSet_Ico</code>). Mathlib's <code>lintegral_indicator_one</code> states that for a measurable set $S$,
+$$\int_{\mathbb{R}} \mathbf{1}_S(t)\, d\mu(t) = \mu(S),$$
+where the constant $1$ appearing in the indicator is the unit of the function space, written $(1 : \mathbb{R} \to \mathbb{R}_{\geq 0}^\infty)$. The only friction is a representational one: PhysProof writes the constant function as the explicit lambda $\lambda\,\_.\,(1 : \mathbb{R}_{\geq 0}^\infty)$, whereas Mathlib expects the bundled $1$ of the function monoid. These are definitionally equal — the equality $\lambda\,\_.\,1 = 1$ holds by <code>rfl</code> — so a single rewrite reconciles the two presentations, after which <code>lintegral_indicator_one</code> applied to the measurability witness for $[a,b)$ closes the goal. $\square$
 </div>
 
-<p>The proof in Lean mirrors this argument exactly. A brief <code>change</code> tactic normalizes the integrand into Mathlib's shape, <code>rw [hone]</code> rewrites the anonymous-lambda one into the function-one, and <code>exact lintegral_indicator_one hIco</code> closes the goal. No induction, no approximation, no Dominated Convergence — the result is structural.</p>
+<p>The physical reading is immediate. The integral on the left is the expectation of the random variable $\mathbf{1}_{[a,b)}$ under the outcome distribution of the observable — that is, the probability that a measurement lands in $[a,b)$ — and the equation asserts that this probability is $\|E([a,b))x\|^2$. The lemma is therefore the Born rule for interval-valued measurements, stated as an integral identity rather than as a definition. This is the form in which it can be fed to the general integration theory.</p>
 
-<h2>6. Base Case 2: Linearity over Simple Functions</h2>
+<h2>Linearity over Simple Functions</h2>
 
-<div class="thm-env thm-theorem">
-<strong>(lintegral_simpleFun_scalarPVMMeasure).</strong> Let $E$, $x$, and $\mu_x$ be as above. Let $n \in \mathbb{N}$, let $a : \mathbb{N} \to \mathbb{R}$ be a sequence of real numbers (the partition points, intended to be monotone but this is not used in the proof), and let $c : \mathbb{N} \to [0, \infty]$ be the coefficient sequence. Then
-$$\int^{-}_{\mathbb{R}} \sum_{k=0}^{n-1} c_k\, \mathbf{1}_{[a_k, a_{k+1})}(t) \, d\mu_x(t) \;=\; \sum_{k=0}^{n-1} c_k \cdot \mu_x([a_k, a_{k+1})).$$
+<p>The second base case extends the indicator identity by linearity to a finite combination of indicators — a simple function in the sense of Folland, Chapters 2–3. Because the Lebesgue integral is, by its construction, the unique linear extension of "measure of a set" from indicators to simple functions and thence to all measurable functions via monotone limits, proving the identity at the level of simple functions is exactly the inductive engine that powers every later step.</p>
+
+<div class="thm-env thm-lemma">
+<strong>(Simple-function integration.)</strong> Let $E$ be a projection-valued measure on $H$, $x \in H$, $n \in \mathbb{N}$, and let $a : \mathbb{N} \to \mathbb{R}$ and $c : \mathbb{N} \to \mathbb{R}_{\geq 0}^\infty$ be sequences. Then
+$$\int_{\mathbb{R}} \sum_{k < n} c_k\, \mathbf{1}_{[a_k,\, a_{k+1})}(t)\, d\mu_x(t) = \sum_{k < n} c_k \cdot \mu_x\big([a_k,\, a_{k+1})\big).$$
 </div>
 
 <div class="thm-proof">
-The proof is a three-step unfolding of the standard properties of the Lebesgue integral.
-
-<em>Step 1 (Linearity over finite sums).</em> Each summand $t \mapsto c_k \cdot \mathbf{1}_{[a_k, a_{k+1})}(t)$ is a Borel-measurable function $\mathbb{R} \to [0, \infty]$: it is a constant-multiple of the indicator of a measurable set. Mathlib's <code>lintegral_finset_sum</code> therefore applies and yields
-$$\int^{-} \sum_{k=0}^{n-1} c_k\, \mathbf{1}_{[a_k, a_{k+1})}(t) \, d\mu_x(t) \;=\; \sum_{k=0}^{n-1} \int^{-} c_k\, \mathbf{1}_{[a_k, a_{k+1})}(t)\, d\mu_x(t).$$
-
-<em>Step 2 (Scalar extraction).</em> For each $k$, the constant $c_k$ pulls out of the Lebesgue integral by <code>lintegral_const_mul</code> (or its left-variant <code>lintegral_const_mul'</code>, which tolerates $c_k = \infty$):
-$$\int^{-} c_k\, \mathbf{1}_{[a_k, a_{k+1})}(t)\, d\mu_x(t) \;=\; c_k \int^{-} \mathbf{1}_{[a_k, a_{k+1})}(t)\, d\mu_x(t).$$
-
-<em>Step 3 (Indicator base case).</em> Apply Theorem 1 (<code>lintegral_indicator_scalarPVMMeasure</code>) termwise:
-$$\int^{-} \mathbf{1}_{[a_k, a_{k+1})}(t)\, d\mu_x(t) \;=\; \mu_x([a_k, a_{k+1})).$$
-
-Substituting and summing,
-$$\int^{-} \sum_{k=0}^{n-1} c_k\, \mathbf{1}_{[a_k, a_{k+1})}(t) \, d\mu_x(t) \;=\; \sum_{k=0}^{n-1} c_k \cdot \mu_x([a_k, a_{k+1})),$$
-which is the claimed identity. $\square$
+The proof is three rewrites, each a clean application of a Mathlib lemma. First, each summand $t \mapsto c_k\, \mathbf{1}_{[a_k, a_{k+1})}(t)$ is measurable: the indicator of a measurable set with constant value $1$ is measurable (<code>measurable_indicator_const_iff</code> applied to $[a_k, a_{k+1})$), and scaling by the constant $c_k$ preserves measurability (<code>Measurable.const_mul</code>). With measurability of every term in hand, <code>lintegral_finset_sum</code> interchanges the integral and the finite sum,
+$$\int \sum_{k<n} g_k \, d\mu = \sum_{k<n} \int g_k\, d\mu,$$
+a step that is valid for nonnegative measurable integrands without any integrability side condition — one of the conveniences of working in $\mathbb{R}_{\geq 0}^\infty$, where every $\int^-$ converges. Next, for each fixed $k$, the constant $c_k$ is pulled outside its integral by <code>lintegral_const_mul</code>, again using measurability of the indicator. What remains in each term is exactly the indicator base case, $\int \mathbf{1}_{[a_k, a_{k+1})}\, d\mu_x = \mu_x([a_k, a_{k+1}))$, which the previous lemma supplies. Summing the term-by-term equalities via <code>Finset.sum_congr</code> yields the claim. $\square$
 </div>
 
-<p>A remark on the monotonicity hypothesis: the parameter <code>h_mono : Monotone a</code> in the Lean signature is marked as unused (the underscore prefix <code>_h_mono</code>). The identity holds for arbitrary $a : \mathbb{N} \to \mathbb{R}$. The hypothesis is preserved in the signature purely as documentation: downstream callers (in <code>PVMIntegration.lean</code>) instantiate the partition as a monotone subdivision of a spectral interval, and keeping the hypothesis visible at the type level warns the reader that the intended semantics is a genuine partition, not an arbitrary sequence of intervals that might overlap.</p>
+<p>A remark on the signature is in order. The Lean statement carries an unused hypothesis $h_{\text{mono}} : \mathrm{Monotone}\ a$, prefixed with an underscore to mark it as not consumed by the proof. The identity above holds for <em>any</em> sequence of endpoints, monotone or not; the intervals $[a_k, a_{k+1})$ need not be disjoint and the sum is computed formally term by term regardless. Monotonicity is retained only to document the intended use, where $a$ is a genuine increasing partition of a segment of $\mathbb{R}$ into adjacent half-open cells. This is a deliberate piece of self-documentation: the hypothesis signals to a downstream reader what kind of object the lemma is "really" about, even though the proof is more general than the application. A clean sanity check confirms the boundary behavior — on the empty range $n = 0$, both sides collapse to $0$, verified in the source by reducing through this very lemma and simplifying.</p>
 
-<h2>7. Role in the Spectral Theorem Uniqueness Argument</h2>
+<h2>The Dyadic Step Function and Its Integral</h2>
 
-<p>The uniqueness clause of the spectral theorem states: if $E_1, E_2$ are two PVMs representing the same self-adjoint operator $T$, then $E_1 = E_2$ as set functions. The standard strategy is to pass to scalar measures: show that for every $x \in \mathcal{H}$ the scalar measures $\mu_x^{E_1}$ and $\mu_x^{E_2}$ coincide, and then polarize.</p>
+<p>Having proved linearity over arbitrary finite indicator sums, the file specializes to the concrete partition that the PhysProof spectral-integration machinery actually uses: the dyadic grid. At level $n$, the interval $[-n, n)$ is subdivided into $2n \cdot 2^n$ cells of equal width $2^{-n}$, and the integrand $f$ is replaced by the piecewise-constant function that takes, on each cell, the value of $f$ at the cell's left endpoint. As $n \to \infty$, the grid both refines (width $2^{-n} \to 0$) and exhausts (the window $[-n, n) \to \mathbb{R}$), so these truncated step functions converge to $f$ in the appropriate sense — this is the dyadic Riemann-sum scheme of <code>PVMIntegration.lean</code>.</p>
 
-<p>To show two finite Borel measures on $\mathbb{R}$ are equal, Mathlib offers <code>MeasureTheory.ext_of_forall_integral_eq_of_IsFiniteMeasure</code>: it suffices to prove $\int f \, d\mu_1 = \int f \, d\mu_2$ for all $f$ in a suitable test class (bounded continuous functions, or integrable simple functions). The PhysProof-side hypothesis available at this stage is that the operator-integrals $\langle x, \int f \, dE_1\, x\rangle$ and $\langle x, \int f \, dE_2\, x\rangle$ agree for all step functions $f$, which, via Pythagoras, reduces to the coefficient-weighted sum of squared projection norms being equal on both sides.</p>
+<div class="thm-env thm-definition">
+<strong>Dyadic left endpoint.</strong> For $n, k \in \mathbb{N}$, define
+$$\ell_{n,k} := \mathrm{dyadicLeft}\,n\,k = \frac{-n \cdot 2^n + k}{2^n} \in \mathbb{R}.$$
+This is the left endpoint of the $k$-th level-$n$ dyadic subinterval of $[-n, n)$; in particular $\ell_{n,0} = -n$ and $\ell_{n,\,2n\cdot 2^n} = n$.
+</div>
 
-<p>Theorem 2 of this file is precisely the rewrite that turns those Pythagorean sums into $\int^{-} f \, d\mu_x$ on both sides, thereby matching the hypothesis shape demanded by <code>ext_of_forall_integral_eq</code>. The base case (Theorem 1) is the atom; the simple-function case (Theorem 2) is the linear combination. Standard measure-theoretic density (Folland, Ch. 2–3) extends from simple functions to arbitrary bounded Borel functions, but this extension is already provided by Mathlib and need not be redone in PhysProof.</p>
+<p>Two elementary facts about this grid are established and used. The successor relation $\ell_{n,k+1} = \ell_{n,k} + 2^{-n}$ (lemma <code>dyadicLeft_succ</code>) is proved by clearing denominators with <code>push_cast</code> and the ring normalizer. Monotonicity in $k$ (lemma <code>dyadicLeft_mono</code>) follows because dividing by the positive quantity $2^n > 0$ preserves order, and the numerators are ordered by the integer inequality, dispatched by <code>omega</code>. Monotonicity is what licenses feeding $\ell_n$ into the simple-function lemma as a legitimate partition.</p>
 
-<h2>8. Role in $L^2$-Convergence of Step-Function Approximations</h2>
+<div class="thm-env thm-definition">
+<strong>Truncated dyadic step function.</strong> For $f : \mathbb{R} \to \mathbb{R}$, level $n$, and $t \in \mathbb{R}$,
+$$\mathrm{stepFunTrunc}(f,n)(t) := \sum_{k < 2n \cdot 2^n} \mathrm{ofReal}\big(f(\ell_{n,k})\big)\, \mathbf{1}_{[\ell_{n,k},\, \ell_{n,k+1})}(t) \;\in\; \mathbb{R}_{\geq 0}^\infty.$$
+By disjointness of the level-$n$ cells, at most one summand is nonzero at any point $t$, so the sum evaluates pointwise to the step approximation of $f$ on $[-n,n)$ and to $0$ outside it. Here $\mathrm{ofReal}$ is the map $\mathbb{R} \to \mathbb{R}_{\geq 0}^\infty$ that clamps negatives to $0$.
+</div>
 
-<p>The second downstream consumer, <code>weighted_stepFun_L2_convergence</code> in <code>PVMIntegration.lean</code>, shows that for a bounded Borel $f$ and an increasing sequence of partitions whose mesh tends to zero, the operator step-function approximations $(\int s_n \, dE)\,x$ converge in $\mathcal{H}$ to $(\int f\, dE)\,x$. The convergence rate is controlled by the $L^2(\mu_x)$-norm of $f - s_n$, and the identification of the PhysProof-side Pythagorean expression for $\|(\int s_n \, dE)\,x - (\int s_m \, dE)\,x\|^2$ with $\int^{-} |s_n - s_m|^2\, d\mu_x$ uses exactly the simple-function bridge of Theorem 2.</p>
+<p>The payoff is that the Lebesgue integral of this step function against the scalar PVM measure collapses to an explicit weighted sum of interval measures — a discrete object that the PhysProof side can compare directly against its Pythagorean sums.</p>
 
-<p>In both cases the pattern is the same: PhysProof produces operator-norm expressions, and Mathlib expects measure-integral expressions. This file is the translator.</p>
+<div class="thm-env thm-theorem">
+<strong>(Lintegral of the truncated dyadic step function.)</strong> Let $E$ be a projection-valued measure on $H$, $y \in H$, $f : \mathbb{R} \to \mathbb{R}$, and $n \in \mathbb{N}$. Then
+$$\int_{\mathbb{R}} \mathrm{stepFunTrunc}(f,n)(t)\, d\mu_y(t) = \sum_{k < 2n \cdot 2^n} f(\ell_{n,k})\cdot \mu_y\big([\ell_{n,k},\, \ell_{n,k+1})\big),$$
+where $\mu_y = \mathrm{scalarPVMMeasure}\,E\,y$ and the real coefficients $f(\ell_{n,k})$ are understood through $\mathrm{ofReal}$.
+</div>
 
-<h2>9. Module Status</h2>
+<div class="thm-proof">
+The definition of $\mathrm{stepFunTrunc}(f,n)$ is, verbatim, a finite sum of scaled interval indicators of exactly the form covered by the simple-function lemma. Unfolding the definition, the goal matches that lemma's left-hand side under the substitution
+$$a := \ell_n = \mathrm{dyadicLeft}\,n, \qquad c_k := \mathrm{ofReal}\big(f(\ell_{n,k})\big), \qquad n := 2n \cdot 2^n.$$
+The monotonicity hypothesis required by the lemma's signature is discharged by <code>dyadicLeft_mono</code>. The simple-function lemma then delivers the weighted sum on the right, with each term $c_k \cdot \mu_y([\ell_{n,k}, \ell_{n,k+1}))$ as claimed. No further reasoning is needed: this theorem is the simple-function lemma viewed through the lens of the dyadic partition. $\square$
+</div>
 
-<p>Both theorems in this module are fully proved in Lean 4 (see the <code>#check</code> assertions and the file's inclusion under <code>Mathlib.Util.AssertNoSorry</code>). There are no open problems, no sorry placeholders, and no remaining technical debt in this file. Its correctness reduces entirely to Mathlib's <code>lintegral_indicator_one</code>, <code>lintegral_finset_sum</code>, and <code>lintegral_const_mul</code>, all of which are established in Mathlib's measure theory library.</p>
+<p>This is the concrete handle on which the downstream convergence and uniqueness arguments hang. Each $\mu_y([\ell_{n,k}, \ell_{n,k+1})) = \|E([\ell_{n,k}, \ell_{n,k+1}))y\|^2$ is one of the projection norms that the PhysProof step machinery already computes, so the right-hand side <em>is</em> a Pythagorean sum; the left-hand side is a Mathlib lintegral. The theorem is the equals sign between the two languages.</p>
 
-<p>The module's <em>contribution</em> is compositional rather than foundational: it does not introduce new mathematical content, but it collects in one place the minimal set of base-case bridge lemmas that allow two large independently developed integration frameworks — PhysProof's operator-theoretic machinery and Mathlib's measure-theoretic machinery — to interoperate. Without this bridge, the uniqueness half of the spectral theorem in <code>SpectralTheorem.lean</code> would be unreachable; with it, the proof closes in a few lines.</p>
+<h2>How the Bridge Closes the Uniqueness Argument</h2>
 
-<h2>10. Outlook</h2>
+<p>The reason these lemmas are worth isolating is the architecture of the spectral-theorem uniqueness proof. Mathlib provides <code>MeasureTheory.ext_of_forall_integral_eq_of_IsFiniteMeasure</code>: two finite measures that assign the same integral to every bounded integrand are equal. To apply it to the scalar spectral measure, one must exhibit a sufficiently rich supply of integrands on which the PVM-side computation and the candidate measure agree — and indicators of intervals, together with their finite linear combinations, generate enough of the Borel structure to force equality. The indicator and simple-function lemmas are exactly that supply, and the dyadic step-function theorem packages them in the form that the convergence lemma <code>weighted_stepFun_L2_convergence</code> consumes. The uniqueness step in <code>SpectralTheorem.lean</code>, <code>scalarMeasure_eq_of_bounded_integrals_agree</code>, then becomes a composition rather than a fresh integration-theoretic development.</p>
 
-<p>Downstream of this file, the roadmap toward Yang–Mills in PhysProof proceeds as follows. The spectral theorem with full uniqueness is the last structural ingredient for the functional calculus of unbounded self-adjoint operators, which in turn underlies Stone's theorem on one-parameter unitary groups, the construction of $e^{-tH}$ for the Yang–Mills Hamiltonian, and the Osterwalder–Schrader reconstruction of a Hilbert-space quantum theory from Euclidean correlation functions. Each of these steps relies on the same bridge pattern — translating between operator norms and scalar spectral measures — extended to broader classes of functions (bounded Borel, $L^2$, semibounded). The two base cases proved here are the seed from which that entire translation machinery grows.</p>
+<p>Physically, this uniqueness is the licence for a habit that physicists exercise without a second thought. The operator-theoretic description of an observable — an unbounded self-adjoint operator with its PVM resolution of the identity — and the measure-theoretic description of an experiment — a probability distribution over measurement outcomes — are two windows onto the same object, and uniqueness of the scalar measure is the formal statement that they cannot disagree. When an experimentalist computes an expectation value $\langle x, A x\rangle$ as an integral $\int t\, d\mu_x(t)$ against the measured spectrum, and a theorist computes the same quantity from the spectral resolution of $A$, the spectral theorem guarantees the two computations coincide because the measure they integrate against is uniquely pinned down by its values on intervals. The present module supplies the base cases that make this guarantee a theorem in Lean rather than a folklore identity. The connection to the broader PhysProof program — the long road toward the Yang–Mills existence and mass gap problem — is that all of constructive quantum field theory rests on exactly this kind of rigorous interchange between operators and measures, and the bridge built here is one of the foundational stones near the start of that road.</p>
 
-<h2>References</h2>
+<h2>Status</h2>
+
+<p>All five declarations in this module — the two base-case lemmas, the dyadic endpoint construction with its two supporting lemmas, the step-function definition, and the dyadic integral theorem — are fully proved with no <code>sorry</code>. The file carries Mathlib's <code>AssertNoSorry</code> certificate. There are no open problems. The deliberate design is to invoke Mathlib's integration theory at every turn rather than reconstruct it, so the entire contribution is compositional: it is the adapter that lets two pre-existing, independently verified bodies of theory be spoken in a single breath.</p>
 
 <ol>
-<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics I: Functional Analysis</em>, Academic Press (1980). See §VII.2 for the characterization of the scalar spectral measure as the unique finite Borel measure whose indicator integral equals $\|E(S)x\|^2$. DOI: 10.1016/C2013-0-10345-9.</li>
-<li>G. B. Folland, <em>Real Analysis: Modern Techniques and Their Applications</em>, 2nd ed., Wiley (1999). Chapters 2–3 develop the Lebesgue integral as the monotone-limit extension of its values on simple functions, which is the measure-theoretic backbone underlying Theorem 2.</li>
-<li>J. B. Conway, <em>A Course in Functional Analysis</em>, 2nd ed., Springer (1990). Chapter IX §2 gives the construction of projection-valued measures and the corresponding spectral-integration calculus, including the identity $\mu_x(S) = \|E(S)x\|^2$ used in Theorem 1. DOI: 10.1007/978-1-4757-4383-8.</li>
+<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics I: Functional Analysis</em>, Academic Press (1980). §VII.2: the scalar spectral measure is the unique finite Borel measure whose indicator integral equals $\|E(S)x\|^2$. DOI: 10.1016/C2013-0-10345-9.</li>
+<li>G. B. Folland, <em>Real Analysis: Modern Techniques and Their Applications</em>, 2nd ed., Wiley (1999). Chapters 2–3: the Lebesgue integral and its extension via simple functions.</li>
+<li>J. B. Conway, <em>A Course in Functional Analysis</em>, 2nd ed., Springer (1990). Chapter IX, §2: projection-valued measures and spectral integration. DOI: 10.1007/978-1-4757-4383-8.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

@@ -81,224 +81,71 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Physical Constants as Dimensionally Typed Quantities</h2>
+<h2>Physical Constants: Dimensional Typing of $\hbar$, $c$, $G$ and the Natural Units Convention</h2>
 
-<p>
-Every calculation in theoretical physics begins with a handful of universal numbers: the reduced Planck constant $\hbar$, the speed of light $c$, the gravitational constant $G$, the elementary charge $e$, and the Boltzmann constant $k_B$. These constants set the scales of quantum mechanics, relativity, gravitation, electromagnetism, and thermodynamics respectively. A remarkable amount of physics can go wrong — and historically has gone wrong — when these constants are handled carelessly: a missing factor of $c^2$ famously delayed early relativistic calculations, and the Mars Climate Orbiter was lost in 1999 due to an undetected unit mismatch between pound-force seconds and newton-seconds. The purpose of this module is to make such errors impossible at the level of the type checker.
-</p>
+<p>Every equation in physics is a statement about quantities that carry units. The energy of a photon, $E = \hbar\omega$, balances joules against joule-seconds times inverse seconds; Newton's law $F = G m_1 m_2 / r^2$ only closes dimensionally because the gravitational constant $G$ supplies exactly the units $\text{L}^3\,\text{M}^{-1}\,\text{T}^{-2}$ needed to convert a product of masses over a squared length into a force. A formula that mixes incompatible dimensions is not merely numerically wrong—it is meaningless, a category error masquerading as arithmetic. The most expensive failures in the history of computational physics, from the loss of the Mars Climate Orbiter to silent sign and scale errors buried inside simulation codes, are dimensional errors that survived because nothing in the type of a floating-point number records what it measures.</p>
 
-<p>
-In the PhysProof library, each physical constant is not merely a real number but a <em>typed quantity</em>: a value tagged with its physical dimension. The reduced Planck constant $\hbar$ carries the dimension of action, $\text{M}\,\text{L}^2\,\text{T}^{-1}$; the speed of light $c$ carries the dimension of velocity, $\text{L}\,\text{T}^{-1}$; the gravitational constant $G$ carries the dimension $\text{L}^3\,\text{M}^{-1}\,\text{T}^{-2}$. When these constants appear in downstream formulas — the Yang–Mills Lagrangian, the spectral gap definition, energy inequalities — Lean's type system enforces dimensional consistency automatically. An expression like $\hbar + c$ would fail to type-check, because one cannot add an action to a velocity. This is the formalization strategy advocated by the dimensional analysis literature and adopted in modern computer algebra systems, here realized in a proof assistant where the dimensional constraints become logical propositions that participate in proofs.
-</p>
+<p>This module addresses that vulnerability at its root. It encodes the five constants on which all of physics is calibrated—the reduced Planck constant $\hbar$, the speed of light $c$, Newton's gravitational constant $G$, the elementary charge $e$, and the Boltzmann constant $k_B$—as <em>dimensionally typed</em> values in Lean 4. Each constant is a term of a type that remembers its SI dimension, so that any downstream formula combining them must respect dimensional algebra to even typecheck. A would-be physics error becomes a compile-time error: the proof assistant refuses to build the library until the dimensions balance. In the architecture of PhysProof, this file is where the abstract dimensional bookkeeping of <code>Units.lean</code> is grounded in the actual constants of nature, providing the trusted calibration layer on which the Yang–Mills action, its coupling constant, and the mass gap are later defined.</p>
 
-<p>
-Following standard practice in quantum field theory (Weinberg, 1995, §1.1; Peskin and Schroeder, 1995), we work in <em>natural units</em> where $\hbar = c = 1$. This is captured by a Lean typeclass <code>NaturalUnits</code> that carries proofs of these equalities, allowing theorems to be stated generically over any unit system and specialized to natural units when needed. An extension, <code>PlanckUnits</code>, additionally sets $G = 1$, which is the regime relevant for quantum gravity. All five constants are defined with numerical value $1$ in the formalization; their SI values (drawn from the CODATA 2018 recommended values) are recorded in docstrings for reference but play no role in proofs. What <em>does</em> matter mathematically — and what is proved — is that each constant is strictly positive, a fact that feeds into spectral bounds, energy positivity, and norm estimates throughout the library. This module is one of the few completely sorry-free files in PhysProof: every definition and theorem is fully proved, with no open gaps.
-</p>
+<h2>The Natural Units Convention</h2>
 
-<h2>1. Dimensional Framework</h2>
+<p>A reader expecting the CODATA digits $\hbar \approx 1.0546\times 10^{-34}\,\text{J·s}$ to appear as the numerical content of these definitions will be surprised to find that every constant is set equal to $1$. This is deliberate and reflects the convention universal in quantum field theory. Following Weinberg (Vol. I, §1.1) and the front matter of Peskin and Schroeder, one works in <em>natural units</em>, where $\hbar = c = 1$. Setting $c = 1$ identifies length with time; setting $\hbar = 1$ identifies energy with inverse time, hence with inverse length and—through $E = mc^2$, now simply $E = m$—with mass. In this regime every dimensionful quantity can be expressed as a power of a single mass (or energy) scale, and the elaborate apparatus of unit conversion collapses to dimensional analysis in a single variable.</p>
 
-<p>
-We briefly recall the dimensional infrastructure from the companion <code>Units</code> module on which the present file depends. A <em>dimension</em> is a 7-tuple of integers recording the exponents of the SI base dimensions:
-</p>
+<p>The decision to assign the value $1$ rather than the CODATA digits is justified by a precise observation about what the rest of the library actually consumes. Downstream proofs never multiply by $1.0546\times 10^{-34}$; what they require is that these constants are <em>strictly positive</em>. Positivity is what guarantees the Yang–Mills action $S[A] = \tfrac{1}{4g^2}\int \operatorname{Tr}(F \wedge {\star} F)$ is a well-defined nonnegative functional, that the kinetic normalization does not flip sign, and that the mass gap $\Delta > 0$ is a meaningful inequality. The numerical magnitude is physically arbitrary—it is an artifact of the human choice of the kilogram and the second—whereas the sign is physical law. We therefore record the exact SI values in the docstrings for traceability against CODATA (NIST SP 961) and prove only what is load-bearing: positivity.</p>
+
+<h2>Survey of Definitions</h2>
+
+<p>The dimensional tags are drawn from the seven-dimensional space of SI base dimensions $(\text{L}, \text{M}, \text{T}, \text{I}, \Theta, N, J)$ defined in <code>Units.lean</code>, represented as integer exponent tuples. A <code>Quantity d</code> is a real number tagged with a dimension <code>d : Dimension</code>; arithmetic on quantities adds exponents on multiplication, so dimensional consistency is enforced by the type checker.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Dimension).</span>
-A physical dimension is an element $d \in \mathbb{Z}^7$, written
-$$d = (\ell, m, t, i, \theta, n, j),$$
-representing the dimensional formula $\text{L}^\ell \, \text{M}^m \, \text{T}^t \, \text{I}^i \, \Theta^\theta \, \text{N}^n \, \text{J}^j$, where $\text{L}$ is length, $\text{M}$ is mass, $\text{T}$ is time, $\text{I}$ is electric current, $\Theta$ is thermodynamic temperature, $\text{N}$ is amount of substance, and $\text{J}$ is luminous intensity.
-</div>
-
-<p>
-A <em>quantity</em> of dimension $d$ is simply a real number tagged with $d$:
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Quantity).</span>
-For a dimension $d$, the type $\operatorname{Quantity}(d)$ is defined as $\mathbb{R}$, equipped with the constraint that arithmetic operations respect dimensional rules. In Lean, $\operatorname{Quantity}(d)$ is a type alias for $\mathbb{R}$ parameterized by $d$, so that $\operatorname{Quantity}(d_1)$ and $\operatorname{Quantity}(d_2)$ are distinct types when $d_1 \neq d_2$.
-</div>
-
-<p>
-The key named dimensions used in this module are:
-</p>
-
-$$\operatorname{action} = (2,\, 1,\, -1,\, 0,\, 0,\, 0,\, 0) \quad \longleftrightarrow \quad \text{M}\,\text{L}^2\,\text{T}^{-1}$$
-
-$$\operatorname{velocity} = (1,\, 0,\, -1,\, 0,\, 0,\, 0,\, 0) \quad \longleftrightarrow \quad \text{L}\,\text{T}^{-1}$$
-
-$$\operatorname{charge} = (0,\, 0,\, 1,\, 1,\, 0,\, 0,\, 0) \quad \longleftrightarrow \quad \text{I}\,\text{T}$$
-
-<p>
-Two additional dimensions are defined locally in the module for the gravitational constant and the Boltzmann constant:
-</p>
-
-$$G_{\dim} = (3,\, -1,\, -2,\, 0,\, 0,\, 0,\, 0) \quad \longleftrightarrow \quad \text{L}^3\,\text{M}^{-1}\,\text{T}^{-2}$$
-
-$$k_{B,\dim} = (2,\, 1,\, -2,\, 0,\, -1,\, 0,\, 0) \quad \longleftrightarrow \quad \text{M}\,\text{L}^2\,\text{T}^{-2}\,\Theta^{-1}$$
-
-<h2>2. Constant Definitions</h2>
-
-<p>
-Each constant is defined as a typed quantity with value $1$. This reflects the natural/Planck unit convention: the <em>numerical</em> content is trivial, but the <em>dimensional</em> content is enforced by the type.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Reduced Planck Constant).</span>
-The reduced Planck constant is defined as
-$$\hbar := 1 \in \operatorname{Quantity}(\operatorname{action}).$$
-In SI units, $\hbar \approx 1.054\,571\,817 \times 10^{-34}\;\text{J}\!\cdot\!\text{s}$ (CODATA 2018).
+The <strong>reduced Planck constant</strong> is defined as $\hbar : \text{Quantity}(\text{action}) := 1$, where $\text{action} = \text{M}\,\text{L}^2\,\text{T}^{-1}$. Its SI value is $\hbar \approx 1.054571817\times 10^{-34}\,\text{J·s}$ (CODATA 2018, exact since the 2019 redefinition fixed $h$). The <strong>speed of light</strong> is $c : \text{Quantity}(\text{velocity}) := 1$ with $\text{velocity} = \text{L}\,\text{T}^{-1}$ and exact SI value $c = 299\,792\,458\ \text{m/s}$.
 </div>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Speed of Light).</span>
-The speed of light in vacuum is defined as
-$$c := 1 \in \operatorname{Quantity}(\operatorname{velocity}).$$
-In SI units, $c = 299\,792\,458\;\text{m/s}$ (exact by definition since 2019).
+The <strong>gravitational constant</strong> carries dimension $G_{\dim} = \langle 3, -1, -2, 0, 0, 0, 0\rangle$, i.e. $\text{L}^3\,\text{M}^{-1}\,\text{T}^{-2}$, and is defined $G : \text{Quantity}(G_{\dim}) := 1$, with SI value $G \approx 6.67430\times 10^{-11}\ \text{m}^3\,\text{kg}^{-1}\,\text{s}^{-2}$. The <strong>elementary charge</strong> $e : \text{Quantity}(\text{charge}) := 1$ has dimension $\text{I}\,\text{T}$ and value $e \approx 1.602\times 10^{-19}\,\text{C}$. The <strong>Boltzmann constant</strong> carries $k_{B,\dim} = \langle 2, 1, -2, 0, -1, 0, 0\rangle$, that is $\text{M}\,\text{L}^2\,\text{T}^{-2}\,\Theta^{-1}$ (energy per temperature), with $k_B : \text{Quantity}(k_{B,\dim}) := 1$ and value $k_B \approx 1.381\times 10^{-23}\,\text{J/K}$.
 </div>
 
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Gravitational Constant).</span>
-Newton's gravitational constant is defined as
-$$G := 1 \in \operatorname{Quantity}(G_{\dim}).$$
-In SI units, $G \approx 6.674\,30 \times 10^{-11}\;\text{m}^3\,\text{kg}^{-1}\,\text{s}^{-2}$ (CODATA 2018).
-</div>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Elementary Charge).</span>
-The elementary charge is defined as
-$$e := 1 \in \operatorname{Quantity}(\operatorname{charge}).$$
-In SI units, $e \approx 1.602\,176\,634 \times 10^{-19}\;\text{C}$ (exact since 2019 SI redefinition).
-</div>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Boltzmann Constant).</span>
-The Boltzmann constant is defined as
-$$k_B := 1 \in \operatorname{Quantity}(k_{B,\dim}).$$
-In SI units, $k_B \approx 1.380\,649 \times 10^{-23}\;\text{J/K}$ (exact since 2019 SI redefinition).
-</div>
-
-<h2>3. Positivity Theorems</h2>
-
-<p>
-The central mathematical content of this module consists of three positivity results. While their proofs are trivial — each constant equals $1$, and $0 < 1$ — their downstream significance is substantial. Positivity of $\hbar$ guarantees that quantum energy levels are bounded below; positivity of $c$ ensures that Lorentz boosts are well-defined; positivity of $G$ is needed for the attractive character of gravity and for bounds on the Planck mass. In the PhysProof library, these positivity facts propagate forward to spectral bounds, Hamiltonian lower bounds, and norm estimates throughout the Yang–Mills formalization.
-</p>
+<p>Three positivity theorems express the load-bearing content. Each is proved by unfolding the definition to the literal $1$ and discharging the resulting numeric goal automatically.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Positivity of $\hbar$).</span>
-$0 < \hbar$.
+The constants $\hbar$, $c$, and $G$ are strictly positive: $0 < \hbar$, $0 < c$, and $0 < G$ as real numbers.
 </div>
 
 <div class="thm-proof">
-<p>By definition, $\hbar = 1$ as an element of $\mathbb{R}$. The result follows from $0 < 1$, which is discharged by Lean's <code>norm_num</code> tactic. $\square$</p>
+By definition $\hbar = c = G = 1$ as the underlying real value of the respective <code>Quantity</code>. Each goal reduces to $0 < (1:\mathbb{R})$, which holds. In Lean this is exactly <code>norm_num [hbar]</code>, <code>norm_num [c]</code>, and <code>norm_num [G]</code>: the simp set unfolds the definition to the literal $1$, and <code>norm_num</code> certifies the strict inequality $0 < 1$. The proofs are complete and contain no <code>sorry</code>.
 </div>
 
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Positivity of $c$).</span>
-$0 < c$.
-</div>
+<h2>The Unit-System Typeclasses</h2>
 
-<div class="thm-proof">
-<p>Identical to the preceding proof: $c = 1$ and $0 < 1$. $\square$</p>
-</div>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Positivity of $G$).</span>
-$0 < G$.
-</div>
-
-<div class="thm-proof">
-<p>Again, $G = 1$ and $0 < 1$. $\square$</p>
-</div>
-
-<p>
-One may wonder why these proofs deserve to be stated as theorems at all, given that they follow immediately from the definitions. The answer is twofold. First, they provide a stable API: downstream modules invoke <code>hbar_pos</code> without needing to unfold the definition of $\hbar$, so that if the representation of constants were changed (e.g., to carry SI numerical values), the downstream code would not break. Second, they serve as dimensional witnesses — the statement $0 < \hbar$ is well-typed only because $\hbar$ has type $\operatorname{Quantity}(\operatorname{action})$, which coerces to $\mathbb{R}$ in a controlled way, and the proof certifies that this coercion yields a positive real number.
-</p>
-
-<h2>4. Unit System Typeclasses</h2>
-
-<p>
-The module introduces two typeclasses that encode choices of unit system. This is a design pattern borrowed from abstract algebra in Mathlib, where typeclasses like <code>Field</code> or <code>NormedSpace</code> capture structural assumptions that theorems can be parameterized over. Here, the "structure" is a choice of units.
-</p>
+<p>Beyond the constants themselves, the module provides two typeclasses that let downstream code be written polymorphically over the choice of unit system, while carrying the algebraic simplifications of that choice as hypotheses.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Natural Units).</span>
-The typeclass $\operatorname{NaturalUnits}$ consists of two fields:
-<ul>
-<li>$\operatorname{hbar\_eq\_one}$: a proof that $\hbar = 1$ (as a real number),</li>
-<li>$\operatorname{c\_eq\_one}$: a proof that $c = 1$ (as a real number).</li>
-</ul>
-A term of type $\operatorname{NaturalUnits}$ witnesses that we are working in a unit system where $\hbar = c = 1$.
+<code>NaturalUnits</code> is the typeclass with two fields, $\hbar_{\text{eq\_one}} : (\hbar : \mathbb{R}) = 1$ and $c_{\text{eq\_one}} : (c : \mathbb{R}) = 1$. An instance is a witness that one is working in a unit system where $\hbar = c = 1$. The class <code>PlanckUnits</code> <strong>extends</strong> <code>NaturalUnits</code> with an additional field $G_{\text{eq\_one}} : (G : \mathbb{R}) = 1$.
 </div>
 
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Planck Units).</span>
-The typeclass $\operatorname{PlanckUnits}$ extends $\operatorname{NaturalUnits}$ with one additional field:
-<ul>
-<li>$\operatorname{G\_eq\_one}$: a proof that $G = 1$ (as a real number).</li>
-</ul>
-</div>
+<p>The extension relationship is meaningful: Planck units are natural units in which the gravitational constant is <em>also</em> set to one, fixing the last free scale and producing the Planck mass $m_P = \sqrt{\hbar c / G}$, the Planck length, and the Planck time as the natural quanta of the theory. Physically, $G = 1$ is the regime where quantum-gravitational effects become order unity—the deep ultraviolet of any theory containing gravity. By making <code>PlanckUnits</code> a subclass of <code>NaturalUnits</code>, any lemma proved under the weaker hypothesis $\hbar = c = 1$ is automatically available to code working in the stronger Planck regime, with no restatement.</p>
 
-<p>
-Since all constants are defined with value $1$, instantiating these typeclasses is immediate — the proofs are simply <code>rfl</code>. The purpose is not to make instantiation difficult but to make the <em>assumption</em> explicit: a theorem stated with the hypothesis <code>[NaturalUnits]</code> signals to the reader that it relies on the natural unit convention, and Lean's typeclass inference mechanism automatically supplies the necessary proofs when they are needed.
-</p>
+<p>Because in this formalization the constants are already definitionally $1$, the typeclass fields are inhabited by reflexivity, and instances are trivial to construct. The value of the typeclasses is not in proving $1 = 1$ but in the <em>interface</em>: a theorem that takes <code>[NaturalUnits]</code> as a hypothesis advertises, in its very signature, that it relies on the convention; and were the library later refactored to carry genuine SI magnitudes in a separate unit system, the same downstream theorems would continue to typecheck under whichever instance is supplied, with the typeclass fields rewriting $\hbar$ and $c$ to $1$ exactly where the convention is invoked.</p>
 
-<h2>5. Dimensional Analysis and the Yang–Mills Connection</h2>
+<h2>Connection to Yang–Mills and the Mass Gap</h2>
 
-<p>
-The deeper motivation for this infrastructure becomes apparent when we consider the Yang–Mills theory. The Yang–Mills Lagrangian density in four spacetime dimensions takes the form
-</p>
+<p>The reason a paper on fundamental constants belongs in a program aimed at the Yang–Mills existence and mass gap problem is that the entire problem statement is dimensional. Consider the Yang–Mills coupling $g$. In $D$ spacetime dimensions the action $\int d^D x\, \tfrac{1}{4g^2}\operatorname{Tr}(F_{\mu\nu}F^{\mu\nu})$ must be dimensionless in natural units (it appears in $e^{iS/\hbar}$, and $\hbar = 1$). The field strength $F_{\mu\nu}$ carries dimension $[\text{mass}]^2$, so $F^2$ has $[\text{mass}]^4$, the volume element $d^D x$ has $[\text{mass}]^{-D}$, and $1/g^2$ must supply $[\text{mass}]^{D-4}$. Hence</p>
 
-$$\mathcal{L} = -\frac{1}{4g^2}\operatorname{tr}(F_{\mu\nu}F^{\mu\nu}),$$
+$$ [g^2] = [\text{mass}]^{4 - D}, \qquad\text{so in } D = 4,\quad [g] = [\text{mass}]^0 = 1. $$
 
-<p>
-where $F_{\mu\nu}$ is the curvature (field strength) of a connection on a principal $G$-bundle and $g$ is the coupling constant. In $d$ spacetime dimensions, dimensional analysis gives
-</p>
+<p>The coupling is <em>dimensionless</em> precisely in four dimensions—the marginal case—which is exactly why $g$ does not have a fixed scale but instead <em>runs</em> with energy under the renormalization group, and why four-dimensional Yang–Mills is asymptotically free and analytically subtle. The mass gap $\Delta$, by contrast, carries dimension of energy, equivalently mass in natural units, equivalently $\text{M}\,\text{L}^2\,\text{T}^{-2}$ in full SI. The assertion that $\Delta > 0$—the heart of the Clay problem—is a statement about a positive quantity of dimension mass, generated dynamically out of a classically scale-free theory by the phenomenon of dimensional transmutation.</p>
 
-$$[g] = \text{M}^{(4-d)/2}\,\text{L}^{(4-d)/2}$$
+<p>The typed constants of this module are what allow PhysProof to state these facts <em>as theorems whose types are checked</em>, rather than as prose. When the action is later defined, its dimensionlessness in $D=4$ will be a consequence of the dimension algebra in <code>Units.lean</code> calibrated against the $\hbar = 1$ convention recorded here; when the mass gap is defined, its energy dimension will be enforced by the same machinery, and the load-bearing positivity $\Delta > 0$ will rest on the same notion of strict positivity that <code>hbar_pos</code>, <code>c_pos</code>, and <code>G_pos</code> exemplify at the foundational layer.</p>
 
-<p>
-in natural units (where $[\mathcal{L}] = \text{M}^d\,\text{L}^{-d}$ and $[A_\mu] = \text{M}\,\text{L}^{-1}$ from the covariant derivative). In $d = 4$, the coupling $g$ is <em>dimensionless</em>, which is precisely the condition for the theory to be (perturbatively) renormalizable. This is the case formalized in PhysProof, and the typed quantity infrastructure ensures it: if one attempted to assign $g$ a dimensionful type in 4D, the Yang–Mills Lagrangian would fail to type-check.
-</p>
+<h2>Status and Trustworthiness</h2>
 
-<p>
-Similarly, the mass gap $\Delta > 0$ in the Yang–Mills existence and mass gap problem has the dimension of energy. In natural units, energy has the same dimension as mass ($E = mc^2$ with $c = 1$), so $\Delta$ is a positive real number with dimension $\text{M}$. The positivity of $\hbar$ and $c$ enters when converting between the mass gap and physical observables — for instance, the exponential decay of correlations at rate $\Delta / (\hbar c)$ in Euclidean field theory requires $\hbar c > 0$ to be well-defined, a fact supplied by the theorems <code>hbar_pos</code> and <code>c_pos</code> in combination.
-</p>
-
-<h2>6. Design Considerations</h2>
-
-<p>
-Several design choices in this module merit discussion.
-</p>
-
-<p>
-<strong>Why value 1?</strong> One could define $\hbar$ as its SI numerical value $1.054571817 \times 10^{-34}$ and $c$ as $299792458$. This would be more faithful to the physical constants as measured quantities, but it would complicate every downstream proof: any time a formula involves $\hbar$, the proof would need to manipulate a 34-digit decimal, and <code>norm_num</code> would need to verify arithmetic on these large numbers. Since the only property of $\hbar$ used in proofs is its positivity (and occasionally its value in natural units), setting $\hbar = 1$ costs nothing mathematically and gains substantial simplicity. The SI values are recorded in docstrings and could be recovered by defining a unit conversion map, but this is not needed for the Yang–Mills formalization.
-</p>
-
-<p>
-<strong>Typeclasses vs. hypotheses.</strong> The unit system is encoded as a typeclass rather than an explicit hypothesis for ergonomic reasons. A theorem like "the Yang–Mills Hamiltonian is bounded below" can be stated as
-</p>
-
-$$\forall\, [\operatorname{NaturalUnits}],\quad H \geq 0,$$
-
-<p>
-and Lean will automatically synthesize the instance when the theorem is applied in a context where natural units are in scope. This mirrors the way physicists silently assume $\hbar = c = 1$ without restating it in every equation.
-</p>
-
-<p>
-<strong>Extending to new constants.</strong> The pattern is uniform: define a dimension, define the constant as $1 : \operatorname{Quantity}(d)$, prove positivity by <code>norm_num</code>. Adding the fine structure constant $\alpha \approx 1/137$, the Fermi constant $G_F$, or other constants would follow the same template. The only subtlety is that $\alpha$ is dimensionless, so it would have type $\operatorname{Quantity}(\operatorname{dimensionless})$ and its value would be $1/137.036\ldots$ rather than $1$ — here the numerical value <em>would</em> be load-bearing.
-</p>
-
-<h2>7. Module Status</h2>
-
-<p>
-This module is <strong>fully proved</strong> with no <code>sorry</code> declarations. All five constant definitions, three positivity theorems, and both unit-system typeclasses are complete. The module serves as foundational infrastructure for the remainder of the PhysProof library: it is imported by every file that references a physical constant, and the dimensional type safety it provides propagates forward through all downstream definitions and theorems. In the dependency graph of PhysProof, this module sits at the base, depending only on the <code>Units</code> module (which defines <code>Dimension</code> and <code>Quantity</code>) and on Mathlib.
-</p>
+<p>This module is entirely free of <code>sorry</code>. All five constants are defined, all three positivity theorems (<code>hbar_pos</code>, <code>c_pos</code>, <code>G_pos</code>) are fully proved, and both unit-system typeclasses (<code>NaturalUnits</code>, <code>PlanckUnits</code>) are complete. There are no open problems in this file: it is a finished, trusted calibration layer. Its mathematical content is elementary—the positivity of $1$—but its <em>architectural</em> content is substantial, because it is the point at which the symbolic dimensional algebra of the library makes contact with the named constants of physics, and the point that justifies the natural-units convention used everywhere downstream. The choice to expose positivity rather than CODATA magnitudes is a design decision matched to what the Yang–Mills development consumes, and the docstring record of exact SI values preserves the link to empirical reality for any future module that needs to convert back to laboratory units.</p>
 
 <h2>References</h2>
-
 <ol>
-<li>CODATA 2018 Recommended Values of the Fundamental Physical Constants, NIST. Available at <a href="https://physics.nist.gov/cuu/Constants/">https://physics.nist.gov/cuu/Constants/</a>.</li>
-<li>S. Weinberg, <em>The Quantum Theory of Fields</em>, Vol. I, Cambridge University Press, 1995. <a href="https://doi.org/10.1017/CBO9781139644167">doi:10.1017/CBO9781139644167</a>.</li>
-<li>M. E. Peskin and D. V. Schroeder, <em>An Introduction to Quantum Field Theory</em>, Westview Press, 1995. <a href="https://doi.org/10.1201/9780429503559">doi:10.1201/9780429503559</a>.</li>
+<li>CODATA 2018, <em>Recommended Values of the Fundamental Physical Constants</em>, NIST SP 961. doi:10.6028/nist.sp.961r2015. $\hbar = 1.054571817\times10^{-34}\,\text{J·s}$, $c = 299\,792\,458\,\text{m/s}$ (exact), $G = 6.67430\times10^{-11}\,\text{m}^3\,\text{kg}^{-1}\,\text{s}^{-2}$. <a href="https://physics.nist.gov/cuu/Constants/">physics.nist.gov/cuu/Constants</a></li>
+<li>S. Weinberg, <em>The Quantum Theory of Fields, Volume I: Foundations</em>, Cambridge University Press (1995), §1.1 on natural units $\hbar = c = 1$. doi:10.1017/CBO9781139644167</li>
+<li>M. E. Peskin and D. V. Schroeder, <em>An Introduction to Quantum Field Theory</em>, Westview/CRC Press (1995), inside front cover on unit conversions and the dimensionlessness of the 4D Yang–Mills coupling. doi:10.1201/9780429503559</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

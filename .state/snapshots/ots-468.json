@@ -12,7 +12,7 @@
   "autopilot_state": "idle",
   "budget_state": "ok",
   "cost_aware_mode": false,
-  "last_updated": "2026-05-27T16:17:22Z",
+  "last_updated": "2026-05-29T21:17:48Z",
   "last_updated_session": 468,
   "horizons": {
     "H1": {
@@ -54,7 +54,7 @@
   "next_three_actionable": [
     "OTS-AUTO-8",
     "ST-A3",
-    "ST-A6"
+    "ST-A7"
   ],
   "deliverables": [
     {
@@ -304,7 +304,8 @@
       ],
       "blocker": null,
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "partial": "session 498 added offdiagonal_pair_symmetric lemma — the pair-swap symmetry foundation for the binomial-collapse step. Full Stone reconstruction of the self-adjoint generator is a multi-session arc per hb 240-245."
+      "partial": "s498: offdiagonal_pair_symmetric. s575 (LANDMARK): proved the full exponential-orbit ISOMETRY ‖U(s)x‖=‖x‖ (norm_expOrbit_unitary) + ⟪U(s)x,U(s)x⟫=⟪x,x⟫ (inner_self_expOrbit_unitary), sorry-free, for symmetric T, |s|<radius, U(s)x=expOrbit o(i·s)=e^{isT}x. PLUS 2 of 3 Stone hypotheses: strong continuity (continuousAt_unitary_orbit) + non-degeneracy (expOrbit_unitary_ne_zero). PLUS finite-regime validation (trivialZeroOperator/trivialZeroOrbit + example, = ST-A4 step 5). ~25 sorry-free lemmas total this session: off-diagonal halving (5), binomial collapse real+ℂ+Kronecker+pair (6, incl alternating_inv_factorial_sum_eq_zero = the (1-1)ᵏ heart), convergence inputs (4: norm_expCoeff, summable_unitary_smul, summable_norm_unitary_smul, summable_inner_orbit_prod), inner/tsum continuity (3: inner_x_tsum, inner_tsum_x, inner_tsum_tsum), termwise bridge (inner_smul_seq_smul_seq), anti-diagonal regrouping (tsum_tsum_eq_tsum_sum_antidiagonal_complex), isometry capstones (2), Stone corollaries (2). REMAINING for full Nelson axiom retirement (nelson_analytic_vector_ess_self_adjoint_axiom): 3rd Stone hypothesis = GROUP LAW U(s+t)=U(s)U(t) (needs orbit-composition infrastructure: applying U(s) to U(t)x requires U(t)x to carry its own AnalyticOrbit — a new structural arc), then bounded extension to dense core (step 3) + Stone-theorem application identifying generator = closure of iT (step 4). NOTE AnalyticVector orphaned from default build (hb 259); all verified via explicit module target — strong candidate to wire into PhysProof.lean now (Mischa decision, shifts headline counts).",
+      "group_law_roadmap": "s575 PROGRESS: STEP-1, STEP-2, STEP-2.5 ALL DONE (sorry-free, T.IsClosed). STEP-1 closedOp_mem_graph_of_seq_tendsto. STEP-2 expOrbit_mem_graph_shift (T(U(t)x)=(o.shift).expOrbit t). STEP-2.5 hasDerivAt_expOrbit_eq_T (HasDerivAt expOrbit (T of U(t)x) t -- the evolution ODE dU/dt=T*U, abstract Schrodinger eqn). ONLY STEP-3 REMAINS (group law U(s+t)=U(s)U(t)) to retire nelson_analytic_vector_ess_self_adjoint_axiom. STEP-3 options: (A) ORBIT COMPOSITION: U(t)x carries orbit seq_n := T^n(U(t)x); by STEP-2 iterated T^n(U(t)x)=U(t)(o.seq n), so U(s)(U(t)x)=sum (s^n/n!)U(t)(seq n) vs U(s+t)x=sum ((s+t)^n/n!)seq n -- equal by a binomial/Cauchy-product regroup (sum over j+k=n of s^j t^k/(j!k!) = (s+t)^n/n!), the SAME technique as this session isometry collapse (reuse tsum_tsum_eq_tsum_sum_antidiagonal_complex + Finset.antidiagonal + binomial theorem). (B) ODE UNIQUENESS: Gronwall/Picard in Banach H for dU/dt=i*A*U. Route A is more in-house. Requires T.IsClosed."
     },
     {
       "id": "ST-A4",
@@ -348,9 +349,9 @@
       "horizon": "H1",
       "stream": "A",
       "title": "weighted_stepFun_L2_convergence retirement (continuous-f route)",
-      "status": "in_progress",
+      "status": "complete",
       "session_started": 498,
-      "session_completed": null,
+      "session_completed": 573,
       "est_effort_hours": 8,
       "priority": 2,
       "depends_on": [],
@@ -364,8 +365,8 @@
       "horizon": "H1",
       "stream": "A",
       "title": "weighted_stepFun_L2_convergence retirement (measurable-f route)",
-      "status": "pending",
-      "session_started": null,
+      "status": "in_progress",
+      "session_started": 573,
       "session_completed": null,
       "est_effort_hours": 8,
       "priority": 3,
@@ -373,7 +374,8 @@
         "ST-A6"
       ],
       "blocker": null,
-      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean"
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "partial": "s573: continuous-f route certified axiom-free (ST-A6). #print-axioms blast-radius confirms weighted_stepFun_L2_convergence is load-bearing for cauchySeq_stepApprox_measurable / norm_integralBounded_le / borelFunctionalCalculus / spectral_theorem — NOT closable one-shot. Two multi-session paths documented on the axiom docstring: (a) averaged dyadic form via Mathlib martingale L2 convergence; (b) resolvent-first reformulation (resolventFun is Continuous → eligible for the axiom-free integralBoundedContinuous route)."
     },
     {
       "id": "ST-A8",

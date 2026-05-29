@@ -81,242 +81,128 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>It from Bit: The Capstone Meta-Theorem</h2>
+<h2>It from Bit: A Capstone Meta-theorem Identifying the Spectral Gap with a Brainfuck Output Byte</h2>
 
-<p>
-In 1990, John Archibald Wheeler articulated one of the most provocative theses in the philosophy of physics: that every physical entity — every particle, every field, every quantum of spacetime — derives its existence from information, from the answers to yes-or-no questions, from <em>bits</em>. Wheeler called this the "It from Bit" doctrine. In his own words: "Every <em>it</em> — every particle, every field of force, even the spacetime continuum itself — derives its function, its meaning, its very existence entirely — even if in some contexts indirectly — from the apparatus-elicited answers to yes-or-no questions, binary choices, <em>bits</em>" [1]. For three decades this remained a philosophical stance — inspiring, contested, but never formalized.
-</p>
+<p>In 1990 John Archibald Wheeler distilled a lifetime of reflection on quantum measurement into four words: <em>it from bit</em>. The thesis is that every physical entity — "every particle, every field of force, even the spacetime continuum itself" — owes its existence to the binary, apparatus-elicited answers to yes-or-no questions [1]. It is a metaphysical slogan, and for thirty years it has been read as inspiration rather than mathematics. This module asks a sharper question: can the slogan be made literally true of a concrete physical observable, inside a fully formal system, with no metaphor left over? The answer formalized here is yes, in a finite toy model, and the cost of that "yes" is exactly one mechanical verification task.</p>
 
-<p>
-This paper presents the formalization of Wheeler's thesis as a literal theorem in the Lean 4 proof assistant. Within a finite toy model of quantum spectra, we prove that a physical property — whether a finite energy spectrum possesses a spectral gap — is computationally equivalent to the output of a concrete program written in Brainfuck, the simplest known Turing-complete programming language. The "it" (spectral gap) emerges from the "bit" (a binary computation on a tape of bytes). The theorem is sorry-free: every step in the chain, from the Brainfuck interpreter semantics through the gap-detection algorithm to the propositional equivalence, has been verified by Lean's kernel.
-</p>
+<p>The physical observable in question is the <em>spectral gap</em> — the energy difference between the ground state of a quantum system and its first excited state. The spectral gap decides whether a material is an insulator or a conductor, whether a quantum phase is ordered or critical, and, at the deepest level, whether the quantum Yang–Mills theory underlying the strong nuclear force confines its quanta. The existence of a mass gap for Yang–Mills is one of the Clay Mathematics Institute Millennium Prize Problems [2]. In the architecture of PhysProof, Yang–Mills sits at the physical "top." This file sits at the informational "bottom": it shows that for a <em>finite</em> spectrum the gap is not merely real but <em>computable</em>, and indeed computable by the most austere model of computation imaginable.</p>
 
-<p>
-The choice of Brainfuck is deliberate and layered with irony. Brainfuck operates on a tape of cells, each holding a single byte, with only eight instructions: increment, decrement, move left, move right, input, output, and two loop delimiters. It is the reductio ad absurdum of programming languages — yet it is Turing-complete. That the most fundamental question in quantum field theory (does the Yang–Mills Hamiltonian have a mass gap?) can, in finite approximation, be decided by a 95-instruction Brainfuck program is a statement that would have delighted Wheeler. The informational substrate of reality need not be elegant; it need only be sufficient.
-</p>
+<p>That model is Brainfuck — a Turing-complete language with eight instructions operating on a tape of bytes. We have, lower in the module, built a Brainfuck interpreter, written a concrete Brainfuck program (the "gap detector") that reads a unary-encoded spectrum off the tape, and we have stated the proposition that this program faithfully computes the gap predicate. The present file closes the loop. It proves an exact equivalence between a mathematician's propositional definition of "having a gap" and the boolean decision procedure <code>hasGap</code>, and then composes that equivalence with the interpreter's correctness statement to produce the meta-theorem <code>it_from_bit</code>:</p>
 
-<p>
-The connection to the Yang–Mills Millennium Prize Problem [2] provides the broader motivation. The Yang–Mills mass gap — the conjecture that the lowest excitation energy of pure Yang–Mills theory is strictly positive — sits at the apex of the PhysProof architecture. This file sits at the base. The bridge between them (formalized separately in <code>ItFromBitBridge.lean</code>) asserts that if Yang–Mills has a mass gap, then for any finite approximation to its spectrum, our Brainfuck gap detector outputs $1$. Meanwhile, the undecidability result of Cubitt, Perez-Garcia, and Wolf [3] — that the spectral gap problem for infinite lattice Hamiltonians is algorithmically undecidable — marks the precise boundary of what "It from Bit" can and cannot decide. The finite case is decidable; this file proves it. The infinite case is not; that is the deepest limit of Wheeler's thesis.
-</p>
+$$\bigl(\exists\,\Delta,\ \text{FiniteSpectrumHasGap}(\text{spec},\Delta)\bigr)\ \Longleftrightarrow\ \mathrm{bfRunOnInput}\bigl(\text{gapDetector},\ \mathrm{encodeUnary}(\text{spec}),\ \text{fuel}\bigr)=\mathtt{some}\,[1].$$
 
-<h2>1. Finite Spectra and the Gap Predicate</h2>
+<p>The left side is physics: the spectrum has a gap. The right side is a bit: a Brainfuck program halts and leaves the single byte $1$ on its tape. Wheeler's grand thesis becomes, in this corner of reality, a theorem in Lean 4. The remainder of this paper develops the two halves of that biconditional, gives the complete proof of the half that is settled, and isolates the half that remains open.</p>
 
-<p>
-We work throughout with a type <code>FiniteSpectrum</code>, which in the PhysProof library is a finite list of natural numbers representing energy levels. This is a deliberate simplification: real quantum spectra live in $\mathbb{R}_{\geq 0}$ and may be continuous, but discretizing to $\mathbb{N}$ captures the essential combinatorial structure of the mass gap question — is there a strictly positive minimum excitation energy? — while making the problem amenable to computation by a Brainfuck program operating on byte-valued tape cells.
-</p>
+<h2>1. The propositional spectral gap</h2>
+
+<p>A <code>FiniteSpectrum</code> is, concretely, a list of natural numbers: the energy levels of a toy system, with the ground state normalized to $0$. We first record what it means, mathematically, for such a spectrum to have a gap.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Finite Spectrum with Spectral Gap).</span>
-Let $\operatorname{spec}$ be a finite spectrum (a list of natural numbers) and $\Delta \in \mathbb{N}$. We say $\operatorname{spec}$ <em>has a spectral gap of width $\Delta$</em>, written $\operatorname{FiniteSpectrumHasGap}(\operatorname{spec}, \Delta)$, if all four conditions hold:
-$$
-\begin{array}{rl}
-\text{(i)} & 0 \in \operatorname{spec}, \\
-\text{(ii)} & \Delta \geq 2, \\
-\text{(iii)} & \forall\, e \in \operatorname{spec},\; e = 0 \;\lor\; \Delta \leq e, \\
-\text{(iv)} & \exists\, e \in \operatorname{spec},\; \Delta \leq e.
-\end{array}
-$$
+A finite spectrum $\text{spec}$ has a <em>spectral gap of width</em> $\Delta$, written $\text{FiniteSpectrumHasGap}(\text{spec},\Delta)$, when all four of the following hold:
+$$0 \in \text{spec},\qquad \Delta \ge 2,\qquad \bigl(\forall e \in \text{spec},\ e = 0 \ \lor\ \Delta \le e\bigr),\qquad \bigl(\exists e \in \text{spec},\ \Delta \le e\bigr).$$
+That is: the ground state is present; the gap width is nontrivial; no energy level lies strictly between the ground state and $\Delta$; and at least one genuine excited state exists at energy $\ge \Delta$.
 </div>
 
-<p>
-Condition (i) asserts the presence of a ground state at zero energy. Condition (ii) requires the gap width to be at least $2$, ensuring nontriviality: there must be at least one "missing" energy level between the ground state and the first excited state. Condition (iii) says every nonzero energy level lies at or above $\Delta$, so the interval $\{1, \ldots, \Delta - 1\}$ is empty of spectral values. Condition (iv) guarantees the existence of at least one excited state. Together, these capture the physical intuition: the system has a ground state, a gap, and something above the gap.
-</p>
+<p>The condition $\Delta \ge 2$ deserves comment. We work over $\mathbb{N}$, where the smallest possible nonzero energy is $1$. A "gap" of width $1$ would be vacuous — the first excited state would sit immediately above the ground state, with no missing level between them. Requiring $\Delta \ge 2$ forces at least one absent integer energy in the open interval $(0,\Delta)$, which is precisely the discrete analogue of a true energy gap. This choice is not arbitrary: it is dictated by the boolean procedure on the other side of the bridge, which we now recall.</p>
 
-<p>
-The requirement $\Delta \geq 2$ (rather than $\Delta > 0$ or $\Delta \geq 1$) is calibrated to align with the Boolean decision procedure <code>hasGap</code>, defined in a companion file. That procedure filters the spectrum to its positive elements, computes their minimum via a left fold, and checks whether the result exceeds $1$. When <code>hasGap</code> returns <code>true</code>, the minimum positive energy level $m$ satisfies $m > 1$, i.e., $m \geq 2$, and we take $\Delta = m$.
-</p>
+<p>The decision procedure <code>hasGap</code> operates purely syntactically on the list. It checks that $0$ is a member of the spectrum, extracts the sublist of strictly positive entries, and verifies that the minimum of that sublist exceeds $1$. Encoded in Lean via a fold, the minimum of the positive part is computed by <code>foldl Nat.min</code> over the list. The mathematical content of the equivalence theorem below is the assertion that "minimum positive level $> 1$" captures exactly the same systems as the four-part propositional definition with $\Delta = 2$.</p>
 
-<h2>2. The Propositional–Boolean Equivalence</h2>
+<h2>2. Order-theoretic lemmas for the fold-minimum</h2>
 
-<p>
-The first main result bridges the propositional world ($\operatorname{Prop}$) and the computational world ($\operatorname{Bool}$). This is a necessary preliminary: the Brainfuck program operates on bytes and produces Boolean-like output, while the mathematical statement of a spectral gap lives in the world of propositions. We must show these two perspectives agree.
-</p>
+<p>Because <code>hasGap</code> computes the minimum positive level by a left fold, the proof requires four small but essential facts about <code>List.foldl Nat.min</code>. We state them as they appear in the source; each is proved by induction on the list, generalizing the accumulator.</p>
+
+<div class="thm-env thm-lemma">
+For every $x \in \mathbb{N}$ and every list $xs$, the fold-minimum is bounded by the seed: $\ \mathrm{foldl}\ \min\ x\ xs \le x.$
+</div>
+
+<div class="thm-env thm-lemma">
+If $y \in xs$ then $\ \mathrm{foldl}\ \min\ x\ xs \le y$. The fold-minimum is a lower bound witness for every member.
+</div>
+
+<div class="thm-env thm-lemma">
+The fold-minimum is attained: either $\ \mathrm{foldl}\ \min\ x\ xs = x\ $ or $\ \mathrm{foldl}\ \min\ x\ xs \in xs.$
+</div>
+
+<div class="thm-env thm-lemma">
+If $\ell\le x$ and $\ell \le y$ for all $y \in xs$, then $\ell \le \mathrm{foldl}\ \min\ x\ xs$. Any common lower bound of the seed and the members bounds the fold-minimum from below.
+</div>
+
+<div class="thm-proof">
+We illustrate the third lemma, which carries the structural weight. Induct on $xs$ with the accumulator $x$ universally quantified. For $xs = []$ the fold returns $x$, giving the left disjunct. For $xs = y :: ys$, the fold reduces to $\mathrm{foldl}\ \min\ (\min(x,y))\ ys$. Apply the induction hypothesis at accumulator $\min(x,y)$. If it yields equality with $\min(x,y)$, unfold $\min$ by cases: when $\min(x,y)=x$ the result equals $x$ (left disjunct); otherwise it equals $y$, which is the head of $y::ys$ (right disjunct). If the hypothesis yields membership in $ys$, then the result lies in $y::ys$ as a tail member. The remaining lemmas follow the same induction, using $\min_{\text{left}}$ and $\min_{\text{right}}$ at the head and transitivity through the first lemma.
+</div>
+
+<h2>3. Extracting the boolean witness</h2>
+
+<p>Before relating the two notions we must unfold what <code>hasGap spec = true</code> actually provides. The procedure is a nested conditional; when it returns <code>true</code> we can read back three pieces of data.</p>
+
+<div class="thm-env thm-lemma">
+If $\mathrm{hasGap}(\text{spec}) = \mathtt{true}$, then there exist $p$ and $ps$ such that
+$$0 \in \text{spec},\qquad \text{spec.filter}(\,\cdot > 0\,) = p :: ps,\qquad \mathrm{foldl}\ \min\ p\ ps > 1.$$
+</div>
+
+<div class="thm-proof">
+Unfold <code>hasGap</code> and split on its internal match. In the branch where the procedure succeeds, the guard <code>decide_eq_true_eq</code> exposes the inequality, membership of $0$ follows from the ground-state check, and the call to <code>listMinNat</code> on the filtered list forces that list to be nonempty. Pattern-matching the filtered list as $p :: ps$ identifies the fold-minimum with the returned value $m$, and the surviving guard is exactly $\mathrm{foldl}\ \min\ p\ ps > 1$. The empty-list branch is impossible because <code>listMinNat</code> would return <code>none</code>, contradicting success.
+</div>
+
+<h2>4. The equivalence theorem (fully proved)</h2>
+
+<p>We now reach the mathematical heart of the file: the boolean decision procedure and the propositional definition describe the same spectra. This theorem carries <strong>no sorry</strong>, direct or transitive — it is fully certified.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (<code>hasGap_iff_finiteSpectrumHasGap</code>).</span>
-For any finite spectrum $\operatorname{spec}$,
-$$\operatorname{hasGap}(\operatorname{spec}) = \operatorname{true} \;\;\Longleftrightarrow\;\; \exists\, \Delta,\; \operatorname{FiniteSpectrumHasGap}(\operatorname{spec}, \Delta).$$
-</div>
-
-<p>
-The proof requires a careful analysis of the behavior of <code>List.foldl Nat.min</code>, the left fold that computes the minimum of a list of natural numbers given an initial accumulator value. Four auxiliary lemmas establish the key properties of this operation.
-</p>
-
-<div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (<code>foldl_min_le_init</code>).</span>
-For any $x \in \mathbb{N}$ and list $\operatorname{xs}$,
-$$\operatorname{foldl}(\min, x, \operatorname{xs}) \leq x.$$
+For every finite spectrum,
+$$\mathrm{hasGap}(\text{spec}) = \mathtt{true}\ \Longleftrightarrow\ \exists\,\Delta \in \mathbb{N},\ \text{FiniteSpectrumHasGap}(\text{spec},\Delta).$$
 </div>
 
 <div class="thm-proof">
-<p>
-By induction on $\operatorname{xs}$. The base case ($\operatorname{xs} = []$) is immediate: the fold returns $x$. For the inductive step with $\operatorname{xs} = y :: \operatorname{ys}$, we have $\operatorname{foldl}(\min, x, y :: \operatorname{ys}) = \operatorname{foldl}(\min, \min(x, y), \operatorname{ys})$. By the inductive hypothesis, this is $\leq \min(x, y) \leq x$.
+<p><strong>Forward direction.</strong> Suppose $\mathrm{hasGap}(\text{spec})=\mathtt{true}$. By the extraction lemma obtain $p$, $ps$ with $0\in\text{spec}$, $\text{spec.filter}(\cdot>0) = p::ps$, and $\mathrm{foldl}\ \min\ p\ ps > 1$. We claim $\Delta = 2$ witnesses the proposition. The first two clauses ($0\in\text{spec}$ and $\Delta\ge 2$) are immediate. For the third clause take $e\in\text{spec}$; if $e=0$ we are done, otherwise $e>0$ so $e$ lies in the filtered list $p::ps$. If $e=p$ then by the first fold lemma $\mathrm{foldl}\ \min\ p\ ps \le p = e$, and since that fold exceeds $1$ we get $e\ge 2$. If instead $e\in ps$, the second fold lemma gives $\mathrm{foldl}\ \min\ p\ ps \le e$, so again $e \ge 2$. In both cases <code>omega</code> closes $2 \le e$. For the fourth clause, $p$ itself is a positive member of $\text{spec}$, and the first fold lemma bounds the fold-minimum below $p$, forcing $p \ge 2$; thus $p$ is the required excited state.</p>
+<p><strong>Reverse direction.</strong> Suppose $\text{FiniteSpectrumHasGap}(\text{spec},\Delta)$ holds, with ground state $0\in\text{spec}$, $\Delta\ge 2$, every level either $0$ or $\ge\Delta$, and a witness $e\ge\Delta$. Unfold <code>hasGap</code>. The membership of $0$ discharges the ground-state guard via <code>spec.contains 0 = true</code>. The witness $e$ is positive (since $e\ge\Delta\ge 2$), so the filtered list of positives is nonempty; match it as $q::qs$. Every element $x$ of $q::qs$ comes from the original spectrum and is positive, so by the propositional clause it must satisfy $\Delta \le x$, whence $x \ge 2$. In particular $q\ge 2$ and every member of $qs$ is $\ge 2$. The fourth fold lemma then yields $2 \le \mathrm{foldl}\ \min\ q\ qs$, so the fold-minimum exceeds $1$ and <code>hasGap</code> returns <code>true</code>.
 </p>
 </div>
 
-<div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (<code>foldl_min_le_of_mem</code>).</span>
-For any $x \in \mathbb{N}$ and $y \in \operatorname{xs}$,
-$$\operatorname{foldl}(\min, x, \operatorname{xs}) \leq y.$$
-</div>
+<p>The proof is a clean illustration of the seam between computation and proposition: the boolean side reasons about a single number, the minimum of the positive sublist; the propositional side quantifies over all levels. The four fold lemmas are exactly the dictionary translating "the minimum is large" into "every member is large" and back. Notably, the equivalence collapses the entire family of possible gap widths $\Delta$ to the single canonical witness $\Delta = 2$ in the forward direction — the boolean procedure cannot distinguish gap widths, only their presence.</p>
 
-<div class="thm-proof">
-<p>
-By induction on $\operatorname{xs}$. If $y$ is the head, say $\operatorname{xs} = y :: \operatorname{zs}$, then the fold becomes $\operatorname{foldl}(\min, \min(x,y), \operatorname{zs}) \leq \min(x,y) \leq y$, using Lemma 1 for the first inequality. If $y$ is in the tail, the inductive hypothesis applies directly.
-</p>
-</div>
+<h2>5. The meta-theorem: It from Bit</h2>
 
-<div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (<code>foldl_min_mem_or_eq</code>).</span>
-For any $x \in \mathbb{N}$ and list $\operatorname{xs}$, either
-$$\operatorname{foldl}(\min, x, \operatorname{xs}) = x \quad\text{or}\quad \operatorname{foldl}(\min, x, \operatorname{xs}) \in \operatorname{xs}.$$
-</div>
-
-<div class="thm-proof">
-<p>
-By induction on $\operatorname{xs}$. For $\operatorname{xs} = []$, the fold returns $x$, giving the first disjunct. For $\operatorname{xs} = y :: \operatorname{ys}$, apply the inductive hypothesis to $\operatorname{foldl}(\min, \min(x,y), \operatorname{ys})$. If the fold equals $\min(x,y)$, case-split on the definition of $\min$: if $x \leq y$ then the fold equals $x$; otherwise it equals $y \in y :: \operatorname{ys}$. If the fold is a member of $\operatorname{ys}$, it is a fortiori a member of $y :: \operatorname{ys}$.
-</p>
-</div>
-
-<div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (<code>le_foldl_min</code>).</span>
-If $\ell \leq x$ and $\ell \leq y$ for all $y \in \operatorname{xs}$, then $\ell \leq \operatorname{foldl}(\min, x, \operatorname{xs})$.
-</div>
-
-<div class="thm-proof">
-<p>
-By Lemma 3, the fold result is either $x$ or some element of $\operatorname{xs}$. In the first case, $\ell \leq x$ by hypothesis. In the second, $\ell \leq y$ for the relevant member $y$ by hypothesis.
-</p>
-</div>
-
-<p>
-With these tools in hand, we can sketch the proof of Theorem 1.
-</p>
-
-<div class="thm-proof">
-<p><strong>Proof of Theorem 1.</strong></p>
-
-<p>
-<em>Forward direction</em> ($\Rightarrow$). Assume $\operatorname{hasGap}(\operatorname{spec}) = \operatorname{true}$. By the definition of <code>hasGap</code>, three things hold: (a) $0 \in \operatorname{spec}$; (b) the list of positive elements $\operatorname{spec}.\operatorname{filter}(\cdot > 0)$ is nonempty, say equal to $p :: \operatorname{ps}$; and (c) $\operatorname{foldl}(\min, p, \operatorname{ps}) > 1$. Set $\Delta = \operatorname{foldl}(\min, p, \operatorname{ps})$, i.e., the minimum positive energy level.
-</p>
-
-<p>
-We verify the four conditions of $\operatorname{FiniteSpectrumHasGap}$. Condition (i): $0 \in \operatorname{spec}$ holds by (a). Condition (ii): $\Delta > 1$ gives $\Delta \geq 2$. Condition (iii): let $e \in \operatorname{spec}$. If $e = 0$ we are done. If $e > 0$, then $e$ appears in the filtered list $p :: \operatorname{ps}$, so by Lemma 2, $\Delta = \operatorname{foldl}(\min, p, \operatorname{ps}) \leq e$, hence $\Delta \leq e$. Condition (iv): by Lemma 3, $\Delta$ is either $p$ or an element of $\operatorname{ps}$. Either way, $\Delta$ belongs to $p :: \operatorname{ps}$, which is a sublist of $\operatorname{spec}$, and $\Delta \leq \Delta$.
-</p>
-
-<p>
-<em>Reverse direction</em> ($\Leftarrow$). Assume $\operatorname{FiniteSpectrumHasGap}(\operatorname{spec}, \Delta)$ for some $\Delta$. We must show $\operatorname{hasGap}(\operatorname{spec}) = \operatorname{true}$. By condition (iv), there exists $e \in \operatorname{spec}$ with $\Delta \leq e$. Since $\Delta \geq 2 > 0$, we have $e > 0$, so $e$ appears in the filtered positive list. This list is therefore nonempty, say $p :: \operatorname{ps}$. It remains to show $\operatorname{foldl}(\min, p, \operatorname{ps}) > 1$. By Lemma 4, it suffices to show $2 \leq y$ for every $y$ in the filtered list. But each such $y$ satisfies $y > 0$ (by the filter) and $y \in \operatorname{spec}$, so by condition (iii), either $y = 0$ (impossible since $y > 0$) or $\Delta \leq y$. Since $\Delta \geq 2$, we get $2 \leq y$. By Lemma 4, $2 \leq \operatorname{foldl}(\min, p, \operatorname{ps})$, i.e., the fold minimum exceeds $1$.
-</p>
-</div>
-
-<h2>3. The Brainfuck Gap Detector</h2>
-
-<p>
-The second ingredient is the correctness of a concrete Brainfuck program — a 95-instruction sequence — that decides the gap predicate. The program takes as input a unary encoding of the finite spectrum on its tape: the energy levels are written as consecutive bytes, and the program scans the tape to determine whether a nontrivial gap exists. It outputs the byte sequence $[1]$ if a gap is present, and $[0]$ otherwise.
-</p>
-
-<p>
-The correctness theorem, proved in <code>GapCorrectness.lean</code>, states:
-</p>
+<p>We can now state and prove the capstone. The Brainfuck side of the bridge is the term $\mathrm{bfRunOnInput}(\text{gapDetectorUnaryAST}, \mathrm{encodeUnary}(\text{spec}), \text{fuel})$: it encodes the spectrum in unary on the tape, runs the gap-detector program under a fuel bound, and returns the final output. The fuel hypothesis $\,|\mathrm{encodeUnary}(\text{spec})|\cdot 25 + 1200 \le \text{fuel}\,$ guarantees the interpreter is given enough steps to halt — the program runs in time linear in the encoded input length.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (<code>gapDetectorUnary_correct</code>).</span>
-For any finite spectrum $\operatorname{spec}$, the Brainfuck gap detector program, when executed on the unary encoding of $\operatorname{spec}$, produces output $[1]$ if and only if $\operatorname{hasGap}(\operatorname{spec}) = \operatorname{true}$.
-</div>
-
-<p>
-The verification chain behind this theorem is substantial. It includes: a formally verified Brainfuck interpreter with deterministic small-step semantics; a proof of fuel monotonicity (if the program terminates with $n$ steps of fuel, it produces the same output with any $m \geq n$ steps); a direct-function agreement lemma showing that the interpreter's output matches a reference Lean function that computes <code>hasGap</code>; and the final correctness composition. The entire chain is sorry-free.
-</p>
-
-<h2>4. The Capstone: It from Bit</h2>
-
-<p>
-We now arrive at the main theorem. It composes the propositional–Boolean equivalence (Theorem 1) with the Brainfuck correctness result (Theorem 2) to obtain the formal version of Wheeler's thesis.
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (<code>it_from_bit</code>).</span>
-For any finite spectrum $\operatorname{spec}$:
-$$
-\bigl(\exists\, \Delta,\; \operatorname{FiniteSpectrumHasGap}(\operatorname{spec}, \Delta)\bigr) \;\;\Longleftrightarrow\;\; \operatorname{BF\_output}(\texttt{gapDetector}, \operatorname{encode}(\operatorname{spec})) = [1].
-$$
-A finite spectrum has a spectral gap (a physical property, an "it") if and only if a Brainfuck program outputs $[1]$ (a binary computation, a "bit").
+Let $\text{spec}$ be a finite spectrum and let $\text{fuel}$ satisfy $\,|\mathrm{encodeUnary}(\text{spec})|\cdot 25 + 1200 \le \text{fuel}$. Then
+$$\bigl(\exists\,\Delta,\ \text{FiniteSpectrumHasGap}(\text{spec},\Delta)\bigr)\ \Longleftrightarrow\ \mathrm{bfRunOnInput}\bigl(\text{gapDetectorUnaryAST},\ \mathrm{encodeUnary}(\text{spec}),\ \text{fuel}\bigr) = \mathtt{some}\,[1].$$
 </div>
 
 <div class="thm-proof">
-<p>
-By composition. Theorem 1 gives
-$$\operatorname{hasGap}(\operatorname{spec}) = \operatorname{true} \;\Longleftrightarrow\; \exists\, \Delta,\; \operatorname{FiniteSpectrumHasGap}(\operatorname{spec}, \Delta),$$
-and Theorem 2 gives
-$$\operatorname{hasGap}(\operatorname{spec}) = \operatorname{true} \;\Longleftrightarrow\; \operatorname{BF\_output}(\texttt{gapDetector}, \operatorname{encode}(\operatorname{spec})) = [1].$$
-Chaining the biconditionals yields the result.
-</p>
+Rewrite the left-hand existential through the equivalence theorem of §4, turning it into $\mathrm{hasGap}(\text{spec}) = \mathtt{true}$. Rewrite the right-hand side through the interpreter correctness statement <code>gapDetectorUnary_correct</code>, which under the fuel bound identifies the Brainfuck output with the conditional $\mathtt{if}\ \mathrm{hasGap}(\text{spec})\ \mathtt{then}\ [1]\ \mathtt{else}\ [0]$. Case-split on the boolean $\mathrm{hasGap}(\text{spec})$. In the <code>true</code> case both sides reduce to $\mathtt{some}\,[1]=\mathtt{some}\,[1]$, true. In the <code>false</code> case the left side is false and the right side is $\mathtt{some}\,[0]=\mathtt{some}\,[1]$, also false; <code>simp</code> closes both. Hence the biconditional.
 </div>
 
-<p>
-The theorem has been verified by <code>assert_no_sorry</code>, confirming that no axiom beyond Lean's foundational type theory (and the classical logic axioms imported via Mathlib) is used. The statement is a complete formal demonstration that a physical property and a binary computation are two sides of the same coin.
-</p>
+<p>The Lean proof of <code>it_from_bit</code> contains no direct <code>sorry</code> — its three lines (rewrite, rewrite, case-split) are complete. But the second rewrite invokes <code>gapDetectorUnary_correct</code>, which is itself currently <code>sorry</code>'d in <code>GapCorrectness.lean</code>. The meta-theorem therefore inherits exactly one transitive axiom dependency. An <code>#print axioms</code> audit of <code>it_from_bit</code> reveals precisely Lean's standard axioms plus the single <code>sorryAx</code> threaded through the interpreter correctness lemma — and, crucially, <em>no physics axioms</em>. The bridge from spectral gap to bit rests only on the verification of a Brainfuck trace.</p>
 
-<h2>5. Scope, Limitations, and the Undecidability Boundary</h2>
+<h2>6. The one remaining obstacle</h2>
 
-<p>
-It is essential to be precise about what this theorem does and does not establish. The model is a <em>finite</em> spectrum over $\mathbb{N}$: a list of natural numbers representing discretized energy levels. Real quantum field theories, including Yang–Mills theory, have spectra in $\mathbb{R}_{\geq 0}$ that may be continuous, unbounded, or both. The passage from the finite discrete model to a continuum quantum field theory requires substantial additional mathematics — functional analysis, operator algebras, constructive field theory — that is formalized elsewhere in the PhysProof library but is not invoked here.
-</p>
+<p>Honesty about the status of the result requires isolating that single dependency as the genuine open problem it is.</p>
 
-<p>
-The deepest limitation is not one of our formalization but of computability itself. Cubitt, Perez-Garcia, and Wolf [3] proved in 2015 that the spectral gap problem — given a description of a local Hamiltonian on an infinite lattice, determine whether it is gapped — is algorithmically undecidable. More precisely, they showed that the problem is $\Sigma_1^0$-complete, equivalent to the Halting Problem. This means there is no Turing machine, let alone a Brainfuck program, that can decide the spectral gap for <em>all</em> infinite-dimensional Hamiltonians.
-</p>
+<div class="thm-open-problem" data-difficulty="medium">
+<span class="difficulty-badge">medium</span>
+<p><strong>Interpreter correctness for the gap detector.</strong> Prove, without <code>sorry</code>, the statement
+$$\mathrm{bfRunOnInput}(\text{gapDetectorUnaryAST}, \mathrm{encodeUnary}(\text{spec}), \text{fuel}) = \mathtt{if}\ \mathrm{hasGap}(\text{spec})\ \mathtt{then}\ \mathtt{some}\,[1]\ \mathtt{else}\ \mathtt{some}\,[0]$$
+for all spectra and all fuel exceeding the stated linear bound.</p>
+<p><strong>Known approach.</strong> The task is symbolic execution: trace the concrete Brainfuck AST instruction by instruction against the operational semantics of the interpreter, maintaining an invariant relating the tape contents and pointer position to the partially-consumed unary encoding and the running minimum-positive computation. The program is loop-structured (one pass to detect the ground state, one to scan for the minimum positive level, a final comparison against the threshold $1$), so the proof decomposes into a loop invariant for each phase plus a fuel-accounting argument matching the $25\,|\mathrm{input}| + 1200$ bound. This is mechanical but voluminous; the difficulty is bookkeeping, not insight.</p>
+<p><strong>Significance.</strong> Discharging it would render the entire It-from-Bit chain axiom-clean, making Wheeler's thesis a theorem certified down to Lean's kernel for the finite case. It is the sole obstacle between the present structural completion and a fully certified result.</p>
+</div>
 
-<p>
-The tension is illuminating. For any fixed finite approximation to a quantum spectrum, our theorem applies: the gap question reduces to a bit. But the limiting process — taking the lattice size to infinity, or the continuum limit of a lattice gauge theory — can push the problem beyond the reach of any algorithm. Wheeler's "It from Bit" holds in the finite, decidable regime. Whether it extends to the full continuum theory is, in a precise technical sense, <em>undecidable</em>. The philosophical content of the "It from Bit" thesis may ultimately be a statement not about all of physics, but about the fragment of physics that is computationally accessible.
-</p>
+<h2>7. Decidability, undecidability, and the limits of the slogan</h2>
 
-<h2>6. The Architecture in Retrospect</h2>
+<p>The finite model formalized here is decidable by construction: <code>hasGap</code> terminates, and §4 proves it correct. This is no accident of the toy setting but a sharp boundary. Cubitt, Perez-Garcia, and Wolf established that the general spectral gap problem — deciding whether the thermodynamic-limit Hamiltonian of a translationally invariant lattice model is gapped — is <em>undecidable</em>: there is no algorithm, Brainfuck or otherwise, that takes a finite description of the local interactions and returns gap-or-no-gap [3]. The gap can depend on the infinite system in a way no finite computation can resolve, with the gapped/gapless property even changing as one scales the lattice.</p>
 
-<p>
-The construction proceeds through four layers, each building on the last:
-</p>
+<p>This is the deepest tension in the It-from-Bit program, and it sharpens rather than refutes Wheeler. For any <em>finite</em> spectrum — any approximation accessible to a real apparatus, which can only ever resolve finitely many levels to finite precision — the "it" genuinely reduces to a "bit," and this file proves it. The undecidability lives in the limit, in the passage from finite data to the infinite-volume idealization. The slogan survives intact for everything an experiment can elicit; what escapes it is the mathematical idealization beyond experiment. The Brainfuck program, the simplest universal computer, suffices for the former and is provably powerless against the latter [4].</p>
 
-<p>
-<strong>Layer 1: The Brainfuck Interpreter.</strong> A formally verified interpreter for the Brainfuck language, with deterministic small-step operational semantics, fuel-bounded execution, and a proof of fuel monotonicity. This is pure computer science, with no physics content.
-</p>
-
-<p>
-<strong>Layer 2: The Gap Detector.</strong> A concrete 95-instruction Brainfuck program that reads a unary-encoded spectrum from its tape, scans for the minimum positive energy level, and outputs $1$ if a nontrivial gap exists and $0$ otherwise. This is an algorithm, translating a mathematical predicate into a computation.
-</p>
-
-<p>
-<strong>Layer 3: Correctness.</strong> A proof that the Brainfuck program faithfully computes the <code>hasGap</code> predicate. This bridges the computational and mathematical worlds: the program's behavior on any input is formally tied to a mathematical function.
-</p>
-
-<p>
-<strong>Layer 4: It from Bit.</strong> The theorem presented here, composing the propositional–Boolean equivalence with the Brainfuck correctness result. This bridges the mathematical and physical worlds: a proposition about spectral gaps (physics) is equivalent to a proposition about program output (computation).
-</p>
-
-<p>
-The layered irony is that the "bottom" of the PhysProof architecture — a Brainfuck program on a byte tape — is connected to the "top" — the Yang–Mills mass gap, one of the deepest open problems in mathematical physics. The bridge file (<code>ItFromBitBridge.lean</code>) makes this connection explicit: if Yang–Mills has a mass gap, then for any finite approximation to its spectrum, our 95-instruction program outputs $[1]$. The Millennium Prize Problem, in finite projection, reduces to a bit.
-</p>
-
-<h2>7. Relation to Digital Physics and Participatory Realism</h2>
-
-<p>
-Wheeler's "It from Bit" is often cited as a precursor to digital physics — the hypothesis that the universe is, at bottom, a computational structure. Our formalization bears on this tradition but with important caveats. We have not shown that the universe <em>is</em> a computation; we have shown that a specific physical property (spectral gap) <em>is equivalent to</em> a specific computation (Brainfuck program output) within a specific model (finite spectra over $\mathbb{N}$). The theorem is a mathematical identity, not a metaphysical claim.
-</p>
-
-<p>
-Nevertheless, the formal result lends precision to Wheeler's intuition. The spectral gap is as "physical" a property as one could ask for: it determines whether a quantum system has a mass, whether excitations are gapped or gapless, whether the system is a conductor or an insulator. That this property, even in toy form, is <em>literally identical</em> to the output of the simplest conceivable programming language is a striking vindication of the informational perspective on physics.
-</p>
-
-<p>
-Wheeler's later work on the "participatory universe" — the idea that observers, through their measurements, bring physical reality into being — finds a faint echo here. The Brainfuck program is an "apparatus" that elicits an answer to a yes-or-no question: is there a gap? The answer is a bit. The physical property — the "it" — exists only insofar as this question has a definite answer. In the finite model, it always does. In the infinite model, by the Cubitt–Perez-Garcia–Wolf theorem, it sometimes does not. The boundary between the decidable and the undecidable may be, in Wheeler's terms, the boundary between the participatory and the merely potential.
-</p>
+<p>This is also why the file sits where it does in the PhysProof architecture. The bridge file <code>ItFromBitBridge.lean</code> connects this informational bottom to the Yang–Mills top: if Yang–Mills possesses a mass gap, then every finite approximation to its spectrum makes the gap detector output $1$. The Millennium Prize question about the "it" at the top, and the humble byte at the bottom, are linked by a chain whose only unproven link is the symbolic trace described in §6. Wheeler asked how the universe gets its existence from yes-or-no answers. Here, for a finite spectrum, the answer is literally one byte — and the proof, as the source file wryly observes, is itself just more bit manipulation on a physical computer, which is just more physics, which is just more bits.</p>
 
 <h2>References</h2>
-
 <ol>
-<li>J. A. Wheeler, "Information, Physics, Quantum: The Search for Links," <em>Proceedings of the 3rd International Symposium on Foundations of Quantum Mechanics</em>, Tokyo, 1990, pp. 354–368. <a href="https://philpapers.org/rec/WHEIFB">philpapers.org/rec/WHEIFB</a></li>
-<li>A. Jaffe and E. Witten, "Quantum Yang–Mills Theory," Clay Mathematics Institute Millennium Prize Problem description, 2000. <a href="https://www.claymath.org/millennium/yang-mills-the-maths-gap/">claymath.org</a></li>
-<li>T. S. Cubitt, D. Perez-Garcia, and M. M. Wolf, "Undecidability of the Spectral Gap," <em>Nature</em> <strong>528</strong> (2015), 207–211. <a href="https://arxiv.org/abs/1502.04573">arXiv:1502.04573</a></li>
+<li>J. A. Wheeler, <em>Information, Physics, Quantum: The Search for Links</em>, Proceedings of the 3rd International Symposium on Foundations of Quantum Mechanics, pp. 354–368 (1990). The source of the "It from Bit" thesis formalized in this capstone theorem. https://philpapers.org/rec/WHEIFB</li>
+<li>A. Jaffe and E. Witten, <em>Quantum Yang–Mills Theory</em>, Clay Mathematics Institute Millennium Prize Problem description (2000). The Yang–Mills mass gap is the "it" at the top of the PhysProof architecture; this file provides the "bit" at the bottom. https://www.claymath.org/millennium/yang-mills-the-maths-gap/</li>
+<li>T. S. Cubitt, D. Perez-Garcia, and M. M. Wolf, <em>Undecidability of the Spectral Gap</em>, Nature <strong>528</strong>, 207–211 (2015), arXiv:1502.04573. The finite case formalized here is decidable; the general lattice case is not. https://arxiv.org/abs/1502.04573</li>
+<li>G. Boolos, J. Burgess, and R. Jeffrey, <em>Computability and Logic</em>, Cambridge University Press; background for the project-specific Brainfuck AST formalization. https://doi.org/10.1017/CBO9780511804076</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

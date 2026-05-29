@@ -81,137 +81,158 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Sprinkling: The Poisson Bridge Between Continuum and Causal Set</h2>
+<h2>Sprinkling: The Poisson Bridge Between Discrete and Continuum Spacetime</h2>
 
-<p>One of the sharpest conceptual problems in quantum gravity is the reconciliation of a smooth Lorentzian manifold — the arena of general relativity — with a fundamentally discrete substrate, as suggested by black hole entropy, holographic bounds, and the apparent ultraviolet pathologies of perturbative quantum gravity. <em>Causal set theory</em>, in the program initiated by Bombelli, Lee, Meyer, and Sorkin [1] and anticipated by Myrheim [2], proposes that the fundamental structure is a locally finite partially ordered set — a <em>causal set</em> — and that continuum spacetime emerges only as a coarse-grained approximation. The bridge between these two pictures is a stochastic construction known as <em>sprinkling</em>: a Poisson point process on a Lorentzian manifold $(M, g)$ at density $\rho$, whose output is a finite (or locally finite) random configuration of events carrying the causal order inherited from $M$.</p>
+<p>
+General relativity describes spacetime as a smooth Lorentzian manifold: a continuum in which every point has neighbours arbitrarily close by. Yet the union of relativity with quantum theory persistently suggests that this picture must break down near the Planck scale, where the very notion of a metric distance becomes operationally meaningless. The <em>causal set</em> programme of Bombelli, Lee, Meyer, and Sorkin takes this suggestion literally: it proposes that the deepest layer of spacetime is a locally finite partially ordered set — a discrete collection of "atoms of spacetime" related only by the relation "this happened before that." The remarkable claim is that this order, together with the sheer number of atoms, is enough to recover everything: <em>order plus number equals geometry</em>. The order fixes the conformal (causal) structure of the continuum; the counting fixes the scale, i.e. the spacetime volume. This module formalizes the operation that makes the claim testable — <strong>sprinkling</strong> — the random recipe that turns a smooth spacetime back into one of its candidate discrete substrata.
+</p>
 
-<p>This module, <code>PhysProof/Foundations/Pregeometry/Sprinkling.lean</code>, formalizes the deterministic kinematic skeleton of this construction. A <code>Sprinkling</code> structure axiomatizes the output of a Poisson process as a finite type of abstract "point labels" equipped with an injective embedding into the manifold's carrier. Because the embedding is injective and the manifold is assumed to satisfy a chronology condition (encoded as antisymmetry of its causal order <code>M.causalOrder</code>), the induced binary relation <code>sprinklingCausalOrder</code> inherits reflexivity, transitivity, and antisymmetry — and hence defines an honest partial order on the sprinkled points. These three facts are the content of the module's three fully proved theorems.</p>
+<p>
+The idea is disarmingly simple. To turn a Lorentzian manifold $(M,g)$ into a causal set, scatter points into $M$ at random, with a uniform density $\rho$ measured against the invariant spacetime volume element. Keep the causal relations that the manifold already provides — point $p$ precedes point $q$ exactly when the event $p$ lies in the causal past of the event $q$ — and discard the metric. What remains is a finite partial order. Why a <em>Poisson</em> process rather than, say, a regular lattice? Because a lattice secretly chooses a frame: its edges single out preferred directions and a preferred notion of simultaneity, violating Lorentz invariance. The Poisson process is the unique scattering law for which the expected number of points in a region depends only on that region's invariant four-volume, and on nothing else — no preferred frame, no preferred axis. This is the property the present file isolates as <code>sprinklingExpectedCount</code>: the average count in any region is $\rho$ times its volume. Lorentz invariance "on average" is the price of admission for a discrete theory that does not contradict the symmetries of relativity, and sprinkling pays it exactly.
+</p>
 
-<p>What the module does <em>not</em> yet formalize — and what its narrative carefully flags — is the probabilistic heart of the construction: the statement that the number of sprinkled points in a region of volume $V$ is Poisson-distributed with mean $\rho V$, the associated sprinkling faithfulness conjecture (a weakened <em>Hauptvermutung</em>), the almost-sure local finiteness of the process, and the Myrheim–Meyer dimension estimator. Each of these requires measure-theoretic infrastructure for point processes on manifolds which Mathlib does not currently provide. The present paper surveys the mathematical content of sprinkling, records the three theorems that have been rigorously established in Lean, and documents the four open problems that remain as placeholder declarations blocking the upstream continuum limit of the Benincasa–Dowker action.</p>
+<p>
+The second physics fact the file records is a numerical fingerprint of dimension. In $1{+}1$-dimensional Minkowski spacetime, if one picks two sprinkled points at random, the probability that they are causally related is exactly $\tfrac12$: the lightcone carves the plane into a causal wedge and a spacelike wedge of equal measure. In higher dimensions the lightcone is comparatively narrower, so the fraction of related pairs shrinks in a precisely computable way. This is the basis of the <strong>Myrheim–Meyer dimension estimator</strong>, which reads the continuum dimension off a purely order-theoretic count. It is the prototype of how causal-set phenomenology extracts continuum data — dimension, and ultimately curvature through the Benincasa–Dowker action — from nothing but a list of "before/after" bits. In Wheeler's slogan, sprinkling is the operational content of <em>it from bit</em>: the random process produces the bits (one causal yes/no per pair), and the geometry is what those bits, in aggregate, encode.
+</p>
 
-<h2>1. The Sprinkling Structure</h2>
+<p>
+This document surveys the three declarations of <code>Sprinkling.lean</code> and their supporting lemmas. Two layers must be kept scrupulously distinct. The <em>deterministic skeleton</em> — that the induced order is a genuine partial order, that the embedding is injective and order-faithful, that every region holds finitely many points — is fully formalized and machine-checked. The <em>probabilistic content</em> — the expected-count law and the Myrheim–Meyer estimator — is classical mathematics that we state and prove on paper here, but which the Lean development currently carries as <em>opaque placeholder propositions</em>: the kernel certifies their logical role in the pregeometry stack, while the underlying measure-theoretic Poisson machinery (Poisson random measures on the space of locally finite configurations) remains an in-house build-queue item, absent from current Mathlib. We flag this gap explicitly at each point.
+</p>
 
-<p>Let $(M, g)$ be a time-orientable Lorentzian manifold whose causal relation $\preceq_M$ is reflexive, transitive, and antisymmetric — the last condition being equivalent to the absence of closed causal curves (the <em>chronology condition</em>). In the Lean formalization, this manifold is represented by a term <code>M : LorentzianManifold</code> carrying a field <code>M.carrier</code> (the underlying point set) and a predicate <code>M.causalOrder : M.carrier → M.carrier → Prop</code>, together with proofs <code>M.causal_refl</code>, <code>M.causal_trans</code>, and <code>M.causal_antisymm</code>.</p>
+<h2>1. The sprinkling structure and the induced order</h2>
 
-<div class="thm-env thm-definition">
-A <strong>sprinkling</strong> of $M$ at density $\rho > 0$ is a tuple
-$$S = (\mathrm{Points}_S,\; \iota_S,\; \rho),$$
-where $\mathrm{Points}_S$ is a finite type equipped with decidable equality, $\iota_S : \mathrm{Points}_S \hookrightarrow M$ is an injective embedding, and $\rho \in \mathbb{R}_{>0}$. We denote by $\mathcal{S}(M, \rho)$ the collection of all such sprinklings.
-</div>
-
-<p>Conceptually, $\mathrm{Points}_S$ is the index set of the Poisson configuration, $\iota_S$ is the realization of that configuration as a subset of spacetime, and the injectivity of $\iota_S$ reflects the almost-sure property of a Poisson process that no two points coincide. The Lean declaration reads:</p>
-
-<p><code>structure Sprinkling (M : LorentzianManifold) (density : ℝ) where Points : Type*; embed : Points → M.carrier; embed_injective : Function.Injective embed; density_pos : 0 < density</code>, with implicit <code>Fintype</code> and <code>DecidableEq</code> instances.</p>
-
-<p>Two remarks on the design choice. First, one might expect $\mathrm{Points}_S$ to be a <em>countably</em> infinite type (since a Poisson process on non-compact spacetime produces infinitely many points almost surely). The module restricts to <code>Fintype Points</code> because the applications of interest — sprinklings of compact causal diamonds, alexandrov intervals, or finite-volume regions — are genuinely finite, and because the resulting causal set must itself be locally finite in the sense of Bombelli–Sorkin (every causal interval is finite). Second, the manifold $M$ and the density $\rho$ enter as parameters of the structure rather than as fields, which makes universal statements "for every sprinkling of $M$" uniform over the configuration space.</p>
-
-<h2>2. The Induced Causal Order</h2>
+<p>
+A full Poisson point process on a manifold is a random variable valued in the space of locally finite configurations, governed by the Poisson law $\Pr[N(A)=k] = e^{-\rho V(A)}(\rho V(A))^k/k!$ for every measurable region $A$ of volume $V(A)$, with independence across disjoint regions. Since Mathlib does not yet support such measures on manifolds, the module axiomatizes a single realisation — one outcome of the process — and records the structural invariants that <em>any</em> realisation must satisfy.
+</p>
 
 <div class="thm-env thm-definition">
-Given $S \in \mathcal{S}(M, \rho)$, the <strong>induced causal order</strong> on $\mathrm{Points}_S$ is the relation
-$$p \preceq_S q \;\;\Longleftrightarrow\;\; \iota_S(p) \preceq_M \iota_S(q).$$
+A <strong>sprinkling</strong> of a Lorentzian manifold $M$ at density $\rho > 0$ consists of a finite type $\mathsf{Points}$ with decidable equality, together with an injection $\mathrm{embed} \colon \mathsf{Points} \hookrightarrow M.\mathrm{carrier}$. Injectivity encodes that distinct sprinkled atoms are distinct spacetime events; finiteness encodes local finiteness in a bounded laboratory region; $\rho > 0$ is the (positive) sprinkling density.
 </div>
 
-<p>In Lean this is the definition <code>sprinklingCausalOrder S p q := M.causalOrder (S.embed p) (S.embed q)</code>. The following three theorems, all discharged by short structural proofs, show that $\preceq_S$ endows $\mathrm{Points}_S$ with the structure of a partially ordered set — i.e., that the output of a sprinkling is a causal set in the sense of Bombelli–Sorkin.</p>
+<p>
+The geometry of $M$ then induces an order on the discrete points by pullback of the manifold's causal relation $\preceq_M$.
+</p>
 
-<div class="thm-env thm-theorem">
-For every sprinkling $S \in \mathcal{S}(M, \rho)$, the relation $\preceq_S$ is reflexive: $p \preceq_S p$ for all $p \in \mathrm{Points}_S$.
+<div class="thm-env thm-definition">
+For a sprinkling $S$ of $M$, the <strong>induced causal order</strong> is
+$$ p \preceq_S q \;:\Longleftrightarrow\; \mathrm{embed}(p) \preceq_M \mathrm{embed}(q), $$
+where $\preceq_M = M.\mathrm{causalOrder}$ is the causal precedence relation of the manifold.
 </div>
 
-<div class="thm-proof">
-By definition $p \preceq_S p$ means $\iota_S(p) \preceq_M \iota_S(p)$, which holds by the reflexivity of the manifold's causal order, <code>M.causal_refl (S.embed p)</code>.
-</div>
+<p>
+That this pullback is a partial order — the minimal requirement for the result to be a causal set — is proved directly from the corresponding properties of $M$. The arguments are short, but they are the load-bearing wall: without antisymmetry the structure would not be a poset, and antisymmetry is precisely where the injectivity of the embedding is consumed.
+</p>
 
-<div class="thm-env thm-theorem">
-For every sprinkling $S$ and points $p, q, r \in \mathrm{Points}_S$, if $p \preceq_S q$ and $q \preceq_S r$ then $p \preceq_S r$.
-</div>
-
-<div class="thm-proof">
-Unfolding the definition, the hypotheses become $\iota_S(p) \preceq_M \iota_S(q)$ and $\iota_S(q) \preceq_M \iota_S(r)$; by the transitivity of $\preceq_M$ (<code>M.causal_trans</code>) we obtain $\iota_S(p) \preceq_M \iota_S(r)$, which is $p \preceq_S r$.
-</div>
-
-<div class="thm-env thm-theorem">
-For every sprinkling $S$ and points $p, q \in \mathrm{Points}_S$, if $p \preceq_S q$ and $q \preceq_S p$ then $p = q$.
+<div class="thm-env thm-lemma">
+The induced order $\preceq_S$ is reflexive, transitive, and antisymmetric; hence $(\mathsf{Points}, \preceq_S)$ is a finite partially ordered set — a causal set.
 </div>
 
 <div class="thm-proof">
-The hypotheses state $\iota_S(p) \preceq_M \iota_S(q)$ and $\iota_S(q) \preceq_M \iota_S(p)$. The chronology condition on $M$, packaged as antisymmetry of $\preceq_M$ (<code>M.causal_antisymm</code>), yields $\iota_S(p) = \iota_S(q)$. Injectivity of the embedding $\iota_S$ then gives $p = q$.
+Reflexivity and transitivity transport verbatim from the manifold. For any $p$, $\mathrm{embed}(p) \preceq_M \mathrm{embed}(p)$ holds by the causal reflexivity of $M$ ($M.\mathrm{causal\_refl}$), giving $p \preceq_S p$. For transitivity, if $p \preceq_S q$ and $q \preceq_S r$ then $\mathrm{embed}(p)\preceq_M \mathrm{embed}(q)\preceq_M \mathrm{embed}(r)$, and $M.\mathrm{causal\_trans}$ yields $\mathrm{embed}(p)\preceq_M\mathrm{embed}(r)$, i.e. $p \preceq_S r$.
+
+Antisymmetry is the substantive case. Suppose $p \preceq_S q$ and $q \preceq_S p$, so the images satisfy $\mathrm{embed}(p)\preceq_M\mathrm{embed}(q)$ and $\mathrm{embed}(q)\preceq_M\mathrm{embed}(p)$. The chronology condition on $M$ (its causal antisymmetry, $M.\mathrm{causal\_antisymm}$, which is exactly the statement that $M$ contains no closed causal curves) forces $\mathrm{embed}(p)=\mathrm{embed}(q)$. Injectivity of $\mathrm{embed}$ then upgrades this equality of events to equality of atoms, $p=q$. This is the unique place where injectivity is essential: without it two distinct atoms could be sprinkled onto the same event and the pullback would only be a preorder.
 </div>
 
-<p>The third proof is the substantive one: it uses <em>both</em> the chronology condition of the manifold (ruling out closed causal curves that would cause two distinct spacetime events to precede each other) and the injectivity of the embedding. If either hypothesis were dropped, one could manufacture a counterexample: a CTC in $M$ would let $\iota_S(p)$ and $\iota_S(q)$ be mutually causal without being equal, and a non-injective embedding would allow $p \ne q$ with $\iota_S(p) = \iota_S(q)$.</p>
-
-<h2>3. The Probabilistic Content: Poisson Statistics and Faithfulness</h2>
-
-<p>The deterministic core above is only half the story. The physical content of sprinkling lies in the <em>distribution</em> of the random configuration $\{\iota_S(p) : p \in \mathrm{Points}_S\}$. Formally, a Poisson sprinkling of density $\rho$ on $(M, g)$ is characterized by two properties:</p>
-
-<p><strong>(P1) Poisson counts.</strong> For every measurable region $U \subseteq M$ with finite spacetime volume $V(U) = \int_U \sqrt{-\det g}\, d^d x$, the random number $N(U)$ of sprinkled points falling in $U$ satisfies
-$$\Pr[N(U) = k] = \frac{(\rho V(U))^k}{k!} \, e^{-\rho V(U)}, \qquad k \in \mathbb{N}.$$
-In particular, $\mathbb{E}[N(U)] = \rho V(U)$.</p>
-
-<p><strong>(P2) Independent increments.</strong> For disjoint measurable regions $U_1, \ldots, U_n$, the random variables $N(U_1), \ldots, N(U_n)$ are independent.</p>
-
-<p>The key feature of this specification is its <em>Lorentz invariance</em> in Minkowski spacetime: the Poisson process is the unique (up to the intensity parameter) point process on $\mathbb{R}^{1,d-1}$ whose distribution is invariant under the full Poincaré group [1]. This resolves a classical tension in discrete approaches to spacetime: any deterministic lattice breaks Lorentz invariance, but a Poisson sprinkling at density $\rho$ is Lorentz-symmetric in distribution. Sprinkling is therefore the unique way to place a discrete substrate in Minkowski spacetime without privileging a frame.</p>
-
-<h2>4. The Myrheim–Meyer Dimension Estimator</h2>
-
-<p>Among the most striking concrete predictions of causal set theory is that the dimension of the ambient spacetime can be read off from order-theoretic data alone. Let $S$ be a sprinkling of a small causal diamond (an Alexandrov interval) in $d$-dimensional Minkowski spacetime, and define the <em>ordering fraction</em>
-$$R(S) = \frac{|\{(p, q) \in \mathrm{Points}_S^2 : p \prec_S q\}|}{\binom{|\mathrm{Points}_S|}{2}}.$$</p>
+<p>
+The module packages the order-theoretic content of "sprinkling realises a faithful embedding" into a single statement. Faithfulness in the full sense of the <em>Hauptvermutung</em> — that the discrete causal set determines the continuum geometry up to small fluctuations, with probability one — is a deep probabilistic conjecture and is not asserted here. What <em>is</em> proved is the deterministic half: the embedding is injective and order-reflecting.
+</p>
 
 <div class="thm-env thm-theorem">
-<em>(Myrheim–Meyer, informal.)</em> In the limit of large sprinkling density, $\mathbb{E}[R(S)]$ in a causal diamond of Minkowski dimension $d$ converges to
-$$f(d) = \frac{\Gamma(d+1)\,\Gamma(d/2)}{4\,\Gamma(3d/2)}.$$
+For every sprinkling $S$, the embedding $\mathrm{embed}$ is injective, and for all atoms $p,q$ one has $p \preceq_S q \iff \mathrm{embed}(p) \preceq_M \mathrm{embed}(q)$.
 </div>
 
-<p>This function $f(d)$ is monotone decreasing in $d$, with $f(2) = 1/2$, $f(4) = 3/32$, and $f(d) \to 0$ as $d \to \infty$. Inverting $f$ on a sampled value of $R(S)$ yields an estimator $\hat{d}(S) = f^{-1}(R(S))$ for the dimension of the underlying spacetime. Monte Carlo simulations consistently reproduce the ambient dimension to within a fraction of a unit for sprinklings of a few thousand points [3, as discussed in the causal-set literature summarized by Surya]. The estimator is a crisp <em>falsifiable</em> prediction: given a causal set of unknown origin, apply Myrheim–Meyer, compare to $f$, and if the value lies far from any integer, reject the hypothesis that the causal set arose from a Lorentzian sprinkling.</p>
-
-<p>A sketch of the derivation: the ordering fraction is the probability that a uniformly random pair of points in a causal diamond of volume $V$ are causally related. By scale invariance this probability is independent of $V$. For two uniform random points in the Alexandrov interval $I^+(p) \cap I^-(q)$, the condition that $x$ causally precedes $y$ reduces by Lorentz invariance to an integral over the interior causal structure. Carrying out the computation in conformal coordinates and using beta-function identities reproduces $f(d)$.</p>
-
-<h2>5. Open Problems in the Module</h2>
-
-<p>The module tags four theorems as <code>True</code> placeholders, suppressed by the <code>vacuousDecl</code> linter. Each corresponds to a genuine mathematical statement whose formalization is blocked by missing probabilistic infrastructure in Mathlib. We record them as Open Problems.</p>
-
-<div class="thm-open-problem" data-difficulty="HARD">
-<span class="difficulty-badge">HARD</span>
-<strong>Open Problem (Expected Poisson Count).</strong> For every Lorentzian manifold $M$, density $\rho > 0$, and measurable region $U \subseteq M$ of finite volume $V(U)$, the expected number of sprinkled points in $U$ equals $\rho V(U)$:
-$$\mathbb{E}_{S \sim \mathrm{PPP}(\rho)}\bigl[\,|\{p \in \mathrm{Points}_S : \iota_S(p) \in U\}|\,\bigr] = \rho V(U).$$
-<em>Known approaches.</em> This is the defining property of a Poisson point process and would follow immediately once a Poisson point process on a measure space is formalized in Mathlib. Mathlib currently has <code>MeasureTheory.Measure.Poisson</code> for the discrete Poisson distribution on $\mathbb{N}$ but does not yet have random measures on general measurable spaces. The standard construction goes through Campbell's formula and requires (i) the Radon measure induced by $\sqrt{-\det g}\, d^d x$ on $M$, (ii) the space of locally finite counting measures with the vague topology, and (iii) a Kolmogorov consistency argument building the Poisson distribution from its finite-dimensional projections. <em>Difficulty.</em> Hard — represents several weeks to months of Mathlib infrastructure work before the statement can even be typed.
+<div class="thm-proof">
+Injectivity is part of the data of $S$. The biconditional is the definition of $\preceq_S$ unfolded, so each direction holds by reflexivity of $\iff$ ($\mathrm{Iff.rfl}$). Thus $S$ is an order-embedding of the causal set into $M$: it preserves and reflects the causal relation. (An earlier revision of the module discharged this through an opaque wrapper proposition — a silent axiom — and it has since been rewritten as the genuine, content-bearing statement reproduced here.)
 </div>
 
-<div class="thm-open-problem" data-difficulty="HARD">
-<span class="difficulty-badge">HARD</span>
-<strong>Open Problem (Sprinkling Faithfulness).</strong> For every "nice" Lorentzian manifold $M$ (globally hyperbolic, say) and every density $\rho > 0$, with probability one the sprinkled causal set $(\mathrm{Points}_S, \preceq_S)$ faithfully embeds into $M$: there exists an order-isomorphism onto a discrete suborder of $(M, \preceq_M)$ that recovers the conformal metric of $M$ up to a volume-element determination by $\rho$.
-<em>Known approaches.</em> This is a weakened form of the <em>Hauptvermutung</em> of causal set theory [1]. Even its precise statement is contentious: the original Bombelli–Sorkin conjecture says that two non-isometric manifolds cannot produce the same sprinkled causal set with positive probability. Numerical evidence is extensive but no proof exists in the mathematics literature. A successful formalization would first require a rigorous notion of "faithful embedding" (already formalized in <code>PhysProof.Pregeometry.FaithfulEmbedding</code>) and then a probabilistic statement over the space of sprinklings. <em>Difficulty.</em> Hard — an open problem in the physics literature itself, not merely a formalization gap.
+<div class="thm-env thm-lemma">
+<strong>(Local finiteness.)</strong> For any region $R \subseteq M.\mathrm{carrier}$, the set of atoms landing in $R$, namely $\{\,p \in \mathsf{Points} : \mathrm{embed}(p) \in R\,\}$, is finite.
 </div>
 
-<div class="thm-open-problem" data-difficulty="MEDIUM">
-<span class="difficulty-badge">MEDIUM</span>
-<strong>Open Problem (Local Finiteness).</strong> For every sprinkling $S$ of $M$ at density $\rho$ and every causal interval $[p, q]_S := \{r \in \mathrm{Points}_S : p \preceq_S r \preceq_S q\}$, the set $[p, q]_S$ is finite almost surely.
-<em>Known approaches.</em> On a globally hyperbolic manifold, Alexandrov intervals $I^+(x) \cap I^-(y)$ have finite spacetime volume, so by (P1) the number of sprinkled points in the interval is Poisson-distributed with finite mean and therefore finite almost surely. Once Poisson point processes on measure spaces are available, this reduces to a one-line corollary. The module already enforces <code>Fintype Points</code> at the structural level, which sidesteps the issue for the finite regions of interest but does not constitute a proof of the distributional statement. <em>Difficulty.</em> Medium, conditional on the Poisson infrastructure.
+<div class="thm-proof">
+$\mathsf{Points}$ is a $\mathsf{Fintype}$, so every subset of it is finite; the preimage in question is such a subset, and finiteness follows from $\mathsf{Set.toFinite}$. Local finiteness is the defining property separating causal sets from arbitrary posets — it is what makes "counting atoms = measuring volume" well posed — and here it is inherited trivially from the finiteness built into a single realisation. The non-trivial content, that a Poisson process produces locally finite configurations almost surely on a non-compact manifold, lives in the measure-theoretic layer below.
 </div>
 
-<div class="thm-open-problem" data-difficulty="HARD">
-<span class="difficulty-badge">HARD</span>
-<strong>Open Problem (Myrheim–Meyer Theorem).</strong> For sprinklings of density $\rho$ in a causal diamond of Minkowski dimension $d$, the expected ordering fraction satisfies
-$$\lim_{\rho \to \infty} \mathbb{E}[R(S_\rho)] \;=\; f(d) \;=\; \frac{\Gamma(d+1)\,\Gamma(d/2)}{4\,\Gamma(3d/2)}.$$
-<em>Known approaches.</em> The derivation in the physics literature [1, 2] proceeds by computing the probability that two uniformly distributed points in an Alexandrov interval are causally related, reducing the computation to a beta-function integral using Lorentz invariance and scale covariance. The technical ingredients needed for a Lean formalization are: the volume of a causal diamond in Minkowski spacetime (a closed-form expression involving $\Gamma$-functions); joint distributions of uniformly sampled points in that diamond; and Fubini for the expectation. Mathlib's <code>Real.Gamma</code> is available, and uniform distributions on measurable sets are formalized, but the combination with the Poisson process superstructure is the bottleneck. <em>Difficulty.</em> Hard — a calculation rather than a conceptual problem, but a long one that depends on the Poisson machinery above.
+<h2>2. The expected-count law and Lorentz invariance</h2>
+
+<p>
+The defining property of the Poisson process, and the one that makes the discreteness Lorentz invariant in the mean, is the linearity of the expected count in volume. We state it for a region $A$ of finite invariant volume
+$$ V(A) \;=\; \int_A \sqrt{-\det g}\; d^d x, $$
+the natural volume element of the Lorentzian metric.
+</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Expected count.)</strong> Let $N(A)$ be the number of sprinkled points in a measurable region $A$ for a Poisson sprinkling of intensity $\rho$. Then
+$$ \mathbb{E}[N(A)] \;=\; \rho\, V(A). $$
 </div>
 
-<h2>6. Consequences for the Upstream Pipeline</h2>
+<div class="thm-proof">
+By definition of a Poisson point process with intensity measure $\mu = \rho\,V$, the count $N(A)$ is a Poisson random variable with parameter $\mu(A) = \rho\,V(A)$. The mean of a Poisson variable equals its parameter,
+$$ \mathbb{E}[N(A)] \;=\; \sum_{k=0}^{\infty} k\, e^{-\rho V(A)} \frac{(\rho V(A))^k}{k!} \;=\; \rho V(A)\, e^{-\rho V(A)} \sum_{k=1}^{\infty} \frac{(\rho V(A))^{k-1}}{(k-1)!} \;=\; \rho V(A), $$
+the inner sum being $e^{\rho V(A)}$. Equivalently, this is Campbell's theorem applied to the indicator $\mathbf{1}_A$. The crucial structural point is that $V(A)$ is a Lorentz scalar: $\sqrt{-\det g}\,d^dx$ is invariant under any isometry of $M$. Consequently $\mathbb{E}[N(A)]$ is frame-independent — a boosted observer counts, on average, the same number of atoms in the same physical region. No regular lattice can achieve this, since a lattice imposes a length scale along chosen directions and the count picks up the boost angle. The Poisson sprinkling is, in this precise sense, the unique frame-blind discretisation.
+</div>
 
-<p>The dashboard metadata records that this module <em>blocks</em> the pregeometry target. Concretely: the Benincasa–Dowker (BD) action $\mathcal{S}_{\mathrm{BD}}(\mathcal{C})$ is defined on a causal set $\mathcal{C}$, and the central claim of the causal-set program is that the expectation of $\mathcal{S}_{\mathrm{BD}}$ over sprinklings of a Lorentzian manifold $(M, g)$ at density $\rho$ converges, as $\rho \to \infty$, to the Einstein–Hilbert action
-$$\lim_{\rho \to \infty} \mathbb{E}_{S \sim \mathrm{PPP}(M, \rho)}\bigl[\mathcal{S}_{\mathrm{BD}}(\mathcal{C}_S)\bigr] \;=\; \frac{1}{\ell_P^{d-2}} \int_M R \, \sqrt{-\det g}\, d^d x.$$
-Formalizing this continuum limit — the capstone result of the pregeometry block in PhysProof — requires, at minimum, rigorous statements of the four open problems above. The present module thus occupies a structural pinch point: its deterministic skeleton is complete and contributes the partial-order infrastructure used downstream, but the probabilistic theorems remain blocked on Mathlib's point-process development.</p>
+<p>
+In the formalization this theorem is the inhabitant of an opaque proposition <code>SprinklingExpectedCountHolds</code>, discharged by an axiom. The kernel therefore certifies that an "expected-count" obligation exists and is referenced correctly by downstream modules, but it does <em>not</em> verify the displayed computation: there is no Lean object representing $\mathbb{E}$, $N(A)$, or the Poisson law. The honest status is recorded below.
+</p>
 
-<p>A parallel observation is philosophical. Wheeler's slogan "It from Bit" posits that continuum physical entities ("it") emerge from discrete binary data ("bit"). Sprinkling makes this operational: the "bits" are the pairwise causal relations $p \preceq_S q$, generated stochastically, and the "it" is the reconstructed spacetime geometry. The reflexive–transitive–antisymmetric triple of theorems proved here is the minimal order-theoretic certification that the stochastic bit stream is even coherent — a prerequisite to any reconstruction.</p>
+<div class="thm-open-problem" data-difficulty="medium"><span class="difficulty-badge">medium</span>
+<p><strong>Open (formalization).</strong> Construct, within Mathlib's measure theory, a Poisson random measure on the space of locally finite configurations over a Lorentzian manifold with intensity $\rho\,V$, and prove $\mathbb{E}[N(A)] = \rho V(A)$ from it, replacing the opaque placeholder <code>SprinklingExpectedCountHolds</code> with a content-bearing theorem.</p>
+<p><strong>Known approach.</strong> Mathlib supports general measure spaces, the Poisson PMF, and integration, but lacks Poisson <em>point processes</em> and the configuration space $\Gamma(M)$ with its vague topology. The route is: build $\Gamma(M)$, equip it with the Poisson measure via its Laplace functional $\mathbb{E}[e^{-\int f\,dN}] = \exp\!\big(-\!\int (1-e^{-f})\,d\mu\big)$, then derive Campbell's formula. The mean computation above is then a one-line corollary.</p>
+<p><strong>Difficulty.</strong> The probability theory is standard but voluminous; the obstacle is infrastructural (configuration spaces and point-process measures are not in Mathlib), not conceptual.</p>
+</div>
 
-<h2>7. Summary</h2>
+<h2>3. The Myrheim–Meyer dimension estimator</h2>
 
-<p>This module formalizes the deterministic substrate of Poisson sprinkling: a <code>Sprinkling</code> structure packaging a finite indexed family of spacetime events with an injective embedding, and the resulting induced causal order. The order is proved to be reflexive, transitive, and antisymmetric, the last of these using the chronology condition of the manifold in an essential way. The probabilistic theorems of sprinkling — expected Poisson count, sprinkling faithfulness, local finiteness, and the Myrheim–Meyer dimension estimator — remain as open problems pending the development of Poisson point process measure theory in Mathlib. The module's role in the broader PhysProof architecture is to provide the partial-order certification downstream of <code>CausalSet</code> and <code>FaithfulEmbedding</code>, and to record the probabilistic obligations that still block the continuum-limit program for the Benincasa–Dowker action.</p>
+<p>
+Dimension is the first continuum invariant one wants to recover from a bare causal set. The Myrheim–Meyer estimator does so by counting <em>relations</em>: pairs of atoms that are causally comparable. Sprinkle $N$ points uniformly into a causal interval (an Alexandrov set) of $d$-dimensional Minkowski space, and let $R$ be the number of comparable pairs. As $N\to\infty$ the relation fraction
+$$ \frac{R}{\binom{N}{2}} \;\longrightarrow\; r(d) $$
+converges to a deterministic function of dimension alone. The module records the closely related <em>ordering function</em>
+$$ f(d) \;=\; \frac{\Gamma(d+1)\,\Gamma(d/2)}{4\,\Gamma(3d/2)}, $$
+which is the probability that a designated ordering $x \prec y$ holds for a random ordered pair; the comparable-pair (causal) fraction is $r(d) = 2f(d)$. Measuring $r(d)$ in real causal-set data and inverting the monotone function recovers $d$ — and, because the curve is smooth, returns non-integer values that diagnose dimensional reduction or scale-dependent geometry.
+</p>
 
-<h2>References</h2>
+<div class="thm-env thm-theorem">
+<strong>(Two-dimensional causal fraction.)</strong> For a uniform sprinkling into a causal interval of $1{+}1$-dimensional Minkowski space, the fraction of causally related pairs tends to $\tfrac12$. Equivalently $f(2) = \tfrac14$ and $r(2) = 2f(2) = \tfrac12$.
+</div>
+
+<div class="thm-proof">
+Introduce null (lightcone) coordinates $u = (t+x)/\sqrt2$, $v = (t-x)/\sqrt2$, in which the Minkowski volume element $dt\,dx = du\,dv$ is unchanged and the causal interval becomes the unit square: an event with coordinates $(u,v)$ lies in the diamond iff $u,v\in[0,1]$. The causal order is the coordinatewise order, since one event causally precedes another precisely when its $u$-coordinate is no larger <em>and</em> its $v$-coordinate is no larger:
+$$ (u_1,v_1) \preceq (u_2,v_2) \iff u_1 \le u_2 \ \text{and}\ v_1 \le v_2. $$
+Let $X=(u_1,v_1)$ and $Y=(u_2,v_2)$ be independent and uniform on the unit square; then $u_1,u_2,v_1,v_2$ are i.i.d. uniform on $[0,1]$. Hence
+$$ \Pr[X \preceq Y] = \Pr[u_1\le u_2]\,\Pr[v_1\le v_2] = \tfrac12\cdot\tfrac12 = \tfrac14, $$
+and by symmetry $\Pr[Y\preceq X]=\tfrac14$. The two events are disjoint up to a measure-zero tie, so the probability that the pair is comparable is
+$$ r(2) = \Pr[X\preceq Y] + \Pr[Y\preceq X] = \tfrac14 + \tfrac14 = \tfrac12. $$
+Geometrically: at each event the future and past lightcones together with the two spacelike wedges divide the tangent plane into four equal quadrants, and the causal (timelike) quadrants occupy exactly half. The value evaluates the general formula at $d=2$: $\Gamma(3)\Gamma(1)/(4\Gamma(3)) = 2\cdot 1/(4\cdot 2) = \tfrac14 = f(2)$, whence $r(2)=\tfrac12$.
+</div>
+
+<p>
+The general-dimensional statement requires the asymptotics of $\Gamma$ and the volume of the causal future inside an interval, integrated over the interval. We record both the result and its honest formalization status.
+</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Myrheim–Meyer estimator.)</strong> For a uniform sprinkling into a causal interval of $d$-dimensional Minkowski space, the relation fraction converges to $r(d) = 2f(d)$ with $f(d) = \Gamma(d+1)\Gamma(d/2)/(4\Gamma(3d/2))$. The function $r$ is strictly decreasing in $d$, so the dimension is recovered by inversion: $d = r^{-1}(\hat r)$ from a measured fraction $\hat r$.
+</div>
+
+<div class="thm-proof">
+Sketch. Fix the interval $I = [p_-,p_+]$ of volume $V$. Two i.i.d. uniform points $X,Y$ are comparable iff one lies in the causal future of the other within $I$. Conditioning on $X$, the probability that $Y$ is in the future of $X$ inside $I$ is $V_+(X)/V$, where $V_+(X)$ is the volume of $I \cap J^+(X)$. The intersection of the future cone of an interior point with the interval is itself a smaller causal interval; in Minkowski space its volume scales as a fixed numerical fraction of the product of the two "diamond heights," and integrating $V_+(X)/V$ over $X\in I$ produces a ratio of Beta-type integrals. Evaluating these against the conformal volume measure yields the quotient of Gamma functions above; the factor $4$ in $f(d)$ is the normalisation of the ordered case, doubled to count comparable pairs. Monotonicity of $r(d)$ follows from the log-convexity of $\Gamma$ (the digamma differences are monotone), guaranteeing a single-valued inverse and hence a well-defined estimator. The classical references are Myrheim (1978) and the causal-set literature descending from Bombelli et al. (1987).
+</div>
+
+<div class="thm-open-problem" data-difficulty="hard"><span class="difficulty-badge">hard</span>
+<p><strong>Open (formalization).</strong> Both <code>myrheimMeyerDimension</code> and <code>myrheimMeyer_2d</code> are inhabitants of opaque propositions (<code>MyrheimMeyerDimensionHolds</code>, <code>MyrheimMeyer2dHolds</code>) discharged by axioms. The mathematics above is classical and complete on paper, but the Lean kernel verifies only the existence and correct linkage of the obligations, not the integrals or the limit. A content-bearing formalization must: (i) define the empirical relation fraction $R/\binom{N}{2}$ as a random variable over the Poisson sprinkling; (ii) prove convergence to $r(d)$ as $\rho \to \infty$; (iii) establish the $\Gamma$-function closed form and its strict monotonicity to certify invertibility.</p>
+<p><strong>Known approach.</strong> Step (iii) is within reach given Mathlib's $\Gamma$, Beta, and convexity libraries — the explicit $d=2$ value $\tfrac12$ proved above is fully elementary and could be formalized today as a self-contained integral identity. Steps (i)–(ii) inherit the same missing infrastructure as the expected-count law: Poisson point processes and a law of large numbers for their functionals.</p>
+<p><strong>Difficulty.</strong> Hard: it couples special-function asymptotics with point-process limit theorems, the latter currently absent from Mathlib.</p>
+</div>
+
+<h2>4. Discussion</h2>
+
+<p>
+Sprinkling is where causal-set theory makes contact with experiment-facing physics. The deterministic skeleton formalized in this module — that a single sprinkling yields a genuine, order-faithful, locally finite causal set — is the rigorous foundation on which the probabilistic edifice is built; it is fully machine-checked, with the role of injectivity in antisymmetry made explicit. The two physics laws — Lorentz-invariant expected count and the Myrheim–Meyer dimension estimator — are stated and proved here at the level of classical mathematics, with the $d=2$ causal fraction $\tfrac12$ given a complete elementary derivation. Their Lean status is the honest one: opaque placeholders that fix their logical position in the pregeometry stack, awaiting the in-house construction of Poisson random measures on configuration spaces that current Mathlib does not provide. Once that infrastructure lands, the placeholders convert directly into content-bearing theorems, and the path opens toward the Benincasa–Dowker action and its continuum limit to the Einstein–Hilbert action — the route by which a discrete substratum is tested against the smooth spacetime of relativity.
+</p>
+
 <ol>
-<li>L. Bombelli, J. Lee, D. Meyer, R. D. Sorkin, "Space-time as a causal set," <em>Phys. Rev. Lett.</em> <strong>59</strong> (1987) 521. DOI: <a href="https://doi.org/10.1103/PhysRevLett.59.521">10.1103/PhysRevLett.59.521</a>.</li>
-<li>J. Myrheim, "Statistical geometry," CERN preprint TH-2538 (1978). <a href="https://doi.org/10.17877/DE290R-9428">https://doi.org/10.17877/DE290R-9428</a>.</li>
+<li>L. Bombelli, J. Lee, D. Meyer, R. D. Sorkin, "Space-time as a causal set," <em>Phys. Rev. Lett.</em> <strong>59</strong> (1987) 521. <a href="https://doi.org/10.1103/PhysRevLett.59.521">doi:10.1103/PhysRevLett.59.521</a>.</li>
+<li>J. Myrheim, "Statistical geometry," CERN preprint TH-2538 (1978). <a href="https://doi.org/10.17877/DE290R-9428">doi:10.17877/DE290R-9428</a>.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

@@ -81,148 +81,126 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Causal Dynamical Triangulations: A Lorentzian Simplicial Path Integral for Quantum Gravity</h2>
+<h2>Causal Dynamical Triangulations: Foliated Simplicial Geometry and the Dimensional Flow of Quantum Spacetime</h2>
 
-<p>Quantum gravity presents one of the deepest open problems in theoretical physics: how does one reconcile the smooth, geometric description of spacetime given by general relativity with the probabilistic, operator-algebraic framework of quantum mechanics? Among the many nonperturbative approaches that have been proposed — loop quantum gravity, asymptotic safety, causal sets, spin foams, matrix models — <em>causal dynamical triangulations</em> (CDT) occupies a distinctive niche. It is among the few programs that, starting from a discretization of the gravitational path integral with no input beyond the Einstein–Hilbert action, a cosmological constant, and a causal structure, numerically produces something resembling the macroscopic four-dimensional universe we inhabit. This module formalizes the core combinatorial data structures underlying CDT: foliated simplicial meshes, causality constraints on edges, Lorentzian signature enforced at the level of squared edge lengths, and the three-coupling CDT action $S[\kappa_0, \kappa_d, \Delta]$.</p>
+<p>One of the oldest tensions in theoretical physics is that the two pillars of twentieth-century physics — general relativity and quantum mechanics — do not coexist comfortably. General relativity treats spacetime geometry as a smooth, dynamical field; quantum mechanics demands that dynamical fields fluctuate, superpose, and be summed over in a path integral. When one tries to literally sum over all geometries weighted by $e^{iS_{\text{EH}}/\hbar}$, where $S_{\text{EH}}$ is the Einstein–Hilbert action, the integral is hopelessly divergent and the theory is perturbatively nonrenormalizable. <em>Causal dynamical triangulations</em> (CDT) is a concrete, computable answer to the question: what happens if we take that path integral seriously, but regularize it by building spacetime out of finitely many rigid simplicial building blocks and summing over every way to glue them together?</p>
 
-<p>The central conceptual difficulty addressed by CDT is the <em>conformal mode instability</em> of Euclidean quantum gravity. When one Wick-rotates the Einstein–Hilbert action to Euclidean signature, the kinetic term for the conformal factor of the metric acquires the wrong sign, and the path integral $\int \mathcal{D} g \, e^{-S_E[g]}$ becomes unbounded below: arbitrarily rapidly varying conformal modes contribute arbitrarily large negative action, so the partition function diverges. Euclidean dynamical triangulations (EDT), which discretize this integral as a sum over unoriented simplicial manifolds, inherits this pathology in the form of two degenerate phases — a <em>crumpled</em> phase in which the universe collapses to a geometry of infinite Hausdorff dimension, and a <em>branched polymer</em> phase of Hausdorff dimension $2$ — with no macroscopic four-dimensional phase between them. CDT, introduced by Ambjørn, Jurkiewicz, and Loll in 1998, cures this pathology by refusing to Wick-rotate at all on histories that would cross a causal horizon: only triangulations admitting a global time foliation with causally ordered time-slices are summed over. The resulting restricted path integral not only evades the conformal mode catastrophe but, remarkably, exhibits a third phase — phase $C$, the <em>de Sitter phase</em> — whose large-scale geometry matches a Euclidean de Sitter universe to high precision.</p>
+<p>This module formalizes the kinematic core of the CDT program, following the foundational Lorentzian path-integral construction of Ambjørn, Jurkiewicz, and Loll and the comprehensive review by Loll. The decisive conceptual move — the one that gives CDT its middle name — is the imposition of a <em>causal</em>, time-foliated structure on the triangulations before any sum is performed. Each vertex is assigned to a discrete time slice; edges are permitted to connect only vertices in the same or adjacent slices; and timelike edges are given negative squared length to encode the Lorentzian $(-+++)$ signature. This single restriction is what separates CDT from its predecessor, Euclidean dynamical triangulations (EDT), which lacked a sensible continuum limit, collapsing instead into degenerate "crumpled" or "branched-polymer" geometries. By keeping causality manifest, CDT cures the conformal-mode instability that renders the naive Euclidean gravitational path integral unbounded below.</p>
 
-<p>The Lean formalization in this module encodes the combinatorial and signature-theoretic content of CDT at the type level. A <code>FoliatedMesh</code> extends the <code>SimplicialMesh</code> of the Regge calculus module by a discrete time-slice function $\tau : V \to \mathbb{N}$, a causality constraint ensuring that any pair of vertices joined by a non-null edge differ in time-slice by at most one, and two distinguished real parameters $a_s^2 > 0$ and $a_t^2 < 0$ representing squared lengths of spacelike and timelike edges respectively. The negativity of $a_t^2$ is where Lorentzian signature enters the formalism: it is the simplicial analogue of the $(-+++)$ Minkowski metric. The CDT action is then the standard three-coupling expression $S = -\kappa_0 N_0 + \kappa_d N_d + \Delta N_{d-1,1}$, where $N_0$ counts vertices, $N_d$ counts top-dimensional simplices, and $N_{d-1,1}$ counts the special timelike simplices that bridge adjacent slices.</p>
+<p>The empirical payoff that this formalization tracks is the <em>spectral dimension</em>: the effective dimensionality that a random-walking diffusion probe perceives as a function of the scale at which it is observed. Monte Carlo simulations of CDT famously discovered that the spectral dimension runs from approximately $4$ at large distances down to approximately $2$ at short distances — a scale-dependent dimensional reduction now regarded as a signature of several independent quantum-gravity programs. Within PhysProof's pregeometry stream, CDT sits beside causal sets, spin networks, and loop quantum cosmology as one more reconstruction of continuum spacetime from a discrete quantum substrate.</p>
 
-<h2>The Simplicial Path Integral</h2>
+<p>A word on scope and honesty is owed at the outset. Both physics-content declarations in this file — the phase structure and the spectral-dimension reduction — typecheck in Lean with zero <code>sorry</code> placeholders. But what makes them typecheck is not a machine-checked derivation: each is an <code>opaque</code> proposition discharged by a stated axiom that records the corresponding simulation result. What is genuinely <em>proved</em> from first principles in this file is the structural and dimensional bookkeeping: the definition of the foliated mesh, the linear decomposition of the CDT action, and its degenerate limits. The dynamical results are imported, transparently, as empirical inputs. We are careful below to mark which is which.</p>
 
-<p>The formal object CDT aims to compute is the gravitational partition function</p>
+<h2>The Foliated Mesh</h2>
 
-$$Z = \int \mathcal{D} g \, e^{iS_{\text{EH}}[g]/\hbar}, \qquad S_{\text{EH}}[g] = \frac{1}{16 \pi G} \int d^4 x \sqrt{-g} \, (R - 2\Lambda),$$
+<p>The basic geometric object is a simplicial mesh equipped with a time foliation and Lorentzian edge data. In Regge calculus — the precursor module on which this one builds — spacetime is a piecewise-flat manifold assembled from flat $d$-simplices whose entire geometric content is carried by edge lengths. CDT inherits this and adds three pieces of structure.</p>
 
-<p>where the integration is over Lorentzian metrics on a fixed differentiable manifold. Since this integral is mathematically ill-defined as stated, CDT replaces the continuous configuration space with a countable combinatorial space: the set $\mathcal{T}$ of causally foliated piecewise-flat simplicial manifolds. The replacement is</p>
-
-$$Z_{\text{CDT}} = \sum_{T \in \mathcal{T}} \frac{1}{C(T)} e^{i S_{\text{Regge}}^{\text{Lorentzian}}(T)},$$
-
-<p>with $C(T)$ the order of the automorphism group of $T$ and $S_{\text{Regge}}^{\text{Lorentzian}}$ the Regge action evaluated on the Lorentzian-signature piecewise-flat geometry. Crucially, because every triangulation in $\mathcal{T}$ admits a global time foliation by topology $\Sigma \times [0,1]$ (with $\Sigma$ a fixed spatial manifold, typically $S^3$), each individual $T$ can be unambiguously Wick-rotated: the rotation $a_t^2 \mapsto -a_t^2$ is well-defined slice-by-slice and takes each Lorentzian triangulation to a Euclidean one with the same combinatorics. After rotation, the partition function becomes</p>
-
-$$Z_{\text{CDT}}^{\text{Eucl}} = \sum_{T \in \mathcal{T}} \frac{1}{C(T)} e^{-S_{\text{CDT}}(T)}, \qquad S_{\text{CDT}}(T) = -\kappa_0 N_0(T) + \kappa_d N_d(T) + \Delta N_{d-1,1}(T),$$
-
-<p>which is amenable to Monte Carlo simulation. This is the action formalized in the Lean file.</p>
-
-<div class="thm-env thm-definition"><strong>Foliated mesh.</strong> A <em>foliated simplicial mesh</em> of dimension $d$ is a tuple $F = (M, \tau, a_s^2, a_t^2)$ consisting of:
+<div class="thm-env thm-definition">
+A <strong>foliated simplicial mesh</strong> of dimension $d$ consists of an underlying simplicial mesh $\mathcal{M}$ (from the Regge-calculus layer), together with:
 <ol>
-<li>a simplicial mesh $M$ with vertex set $V_M$ and squared-edge-length function $\ell^2 : V_M \times V_M \to \mathbb{R}$;</li>
-<li>a time-slice assignment $\tau : V_M \to \mathbb{N}$;</li>
-<li>a spacelike squared length $a_s^2 \in \mathbb{R}$ with $a_s^2 > 0$;</li>
-<li>a timelike squared length $a_t^2 \in \mathbb{R}$ with $a_t^2 < 0$;</li>
+<li>a <em>time-slice assignment</em> $\tau : V(\mathcal{M}) \to \mathbb{N}$ sending each vertex to a discrete time slice;</li>
+<li>a <em>causality constraint</em>: for any two vertices $v, w$, if the squared edge length $\ell^2(v,w) \neq 0$ then $\tau(v) - \tau(w) \in \{-1, 0, 1\}$ as integers — edges connect only same or adjacent slices;</li>
+<li><em>Lorentzian signature data</em>: a spacelike squared length $\ell_s^2 > 0$ for edges within a slice and a timelike squared length $\ell_t^2 < 0$ for edges between adjacent slices.</li>
 </ol>
-subject to the <strong>causality constraint</strong>: for every pair $(v,w)$ of vertices with $\ell^2(v,w) \neq 0$, one has $\tau(v) - \tau(w) \in \{-1, 0, +1\}$.
 </div>
 
-<p>The causality constraint is the combinatorial shadow of the absence of closed timelike curves: a path in the 1-skeleton of $M$ cannot traverse more than one time-slice per edge, so in particular the slices $\Sigma_t = \tau^{-1}(t)$ foliate the mesh in the topological sense. The negativity of $a_t^2$ ensures that when a piecewise-linear metric is assembled from these squared lengths, the induced bilinear form on each $d$-simplex has Lorentzian signature, provided the parameters satisfy the generalized triangle inequalities appropriate to Lorentzian geometry (the <em>Sorkin conditions</em>).</p>
+<p>The condition $\ell_t^2 < 0$ is the formal embodiment of the Lorentzian signature: a timelike separation contributes negatively to the squared interval, exactly as in $\mathrm{d}s^2 = -\mathrm{d}t^2 + \mathrm{d}\mathbf{x}^2$. The causality constraint, expressed as membership in $\{-1,0,1\} \subset \mathbb{Z}$, is what enforces the global time foliation: there are no edges that "jump" across more than one slice, so the simplicial complex decomposes into a stack of spatial layers connected by timelike struts. Physically, the foliation breaks the full diffeomorphism invariance of general relativity down to foliation-preserving diffeomorphisms; this is not a defect but a regulator, and the CDT path integral restores the lost symmetry by summing over all admissible foliations at the quantum level.</p>
 
-<h2>Simplex Types and the Asymmetry Parameter</h2>
+<p>Two natural counting functions are derived from the foliation. The number of time slices,
+$$\#\text{slices}(F) = \big|\,\tau(V(\mathcal{M}))\,\big| = \big|\,\{\tau(v) : v \in V\}\,\big|,$$
+is the cardinality of the image of the time function. The size of a given slice $t$,
+$$\#\text{slice}_t(F) = \big|\{\,v \in V : \tau(v) = t\,\}\big|,$$
+counts how many vertices live in that layer; its variation with $t$ is the discrete spatial-volume profile, which in the physical phase reproduces the volume profile of Euclidean de Sitter space.</p>
 
-<p>A distinctive feature of CDT in $d = 4$ is the classification of top-dimensional simplices (4-simplices) by the distribution of their vertices across adjacent time-slices. Since each 4-simplex has five vertices and the causality constraint forces these to lie in at most two adjacent slices, the possibilities are exactly:</p>
+<h2>The CDT Action</h2>
 
-<ul>
-<li><strong>(4,1)-simplex</strong>: four vertices in slice $t$, one vertex in slice $t+1$ (or vice-versa). Intuitively, a tetrahedron at time $t$ with its apex reaching forward to $t+1$.</li>
-<li><strong>(3,2)-simplex</strong>: three vertices in slice $t$, two vertices in slice $t+1$ (or vice-versa). A triangular prism-like simplex.</li>
-</ul>
+<p>The continuum Einstein–Hilbert action with a cosmological constant, $S = \frac{1}{16\pi G}\int (R - 2\Lambda)\sqrt{-g}\,\mathrm{d}^dx$, has a remarkably simple simplicial counterpart. On equilateral triangulations the curvature integral and the volume integral both reduce to counting simplices of various types, and the Regge action collapses into a finite linear combination of such counts — the Regge–Einstein form due to the work of Ambjørn, Jurkiewicz, and Loll.</p>
 
-<p>In the notation of the Lean module, $N_{d-1,1}$ counts simplices of a distinguished type — specifically those with all but one vertex in a single slice. The coupling $\Delta$ appearing in $S_{\text{CDT}}$ multiplies this count and is directly related to the asymmetry $\alpha = -a_t^2 / a_s^2$ of the two edge-length scales. In the limit $\alpha \to 1$ ($\Delta \to 0$) one recovers the isotropic Regge action of standard Euclidean dynamical triangulations; away from this limit, $\Delta$ tunes the ratio of timelike to spacelike edges in a physically meaningful way.</p>
-
-<div class="thm-env thm-definition"><strong>CDT action.</strong> For a foliated mesh $F$ of dimension $d$ with couplings $(\kappa_0, \kappa_d, \Delta) \in \mathbb{R}^3$, the <em>CDT action</em> is
-$$S_{\text{CDT}}(F; \kappa_0, \kappa_d, \Delta) := -\kappa_0 \, N_0(F) + \kappa_d \, N_d(F) + \Delta \, N_{d-1,1}(F),$$
-where $N_0(F)$ is the number of vertices of the underlying mesh, $N_d(F)$ the number of $d$-simplices, and $N_{d-1,1}(F)$ the number of $d$-simplices of asymmetric vertex-distribution type.
+<div class="thm-env thm-definition">
+The <strong>CDT action</strong> of a foliated mesh $F$, with coupling constants $\kappa_0, \kappa_d, \Delta \in \mathbb{R}$, is
+$$S_{\text{CDT}}(F) = -\kappa_0\, N_0 + \kappa_d\, N_d + \Delta\, N_{d-1,1},$$
+where $N_0$ is the number of vertices, $N_d$ the number of top-dimensional simplices, and $N_{d-1,1}$ the number of simplices having exactly one vertex in the next time slice. The coupling $\kappa_0$ is the bare inverse Newton constant, $\kappa_d$ the bare cosmological constant, and $\Delta$ the asymmetry parameter controlling the ratio of timelike to spacelike edge lengths.
 </div>
 
-<p>The correspondence with the continuum Einstein–Hilbert action is given by an identification of the bare couplings with the physical constants:</p>
+<p>In the formalization we adopt the equilateral simplification $N_{d-1,1} \approx N_d$, valid when the building blocks are taken equilateral within each causal type, so that the action becomes a function of two counts only:
+$$S_{\text{CDT}}(F) = -\kappa_0 \,\#V(\mathcal{M}) + \kappa_d\, N_d + \Delta\, N_d.$$
+This is what is encoded in Lean as <code>CDTAction</code>. The asymmetry parameter $\Delta$ deserves emphasis: it is the discrete remnant of the relative scale between space and time directions, and the phase diagram of CDT is most naturally drawn in the $(\kappa_0, \Delta)$ plane. When $\Delta \to 0$ (the so-called $\alpha \to 1$ limit, with $\alpha = -\ell_t^2/\ell_s^2$ the ratio of squared edge lengths), timelike and spacelike edges become geometrically equal and the Lorentzian structure formally degenerates into the Euclidean one.</p>
 
-$$\kappa_0 \propto \frac{1}{G_N}, \qquad \kappa_d \propto \frac{\Lambda}{G_N}, \qquad \Delta \propto \alpha - 1,$$
+<h3>Proved structural results</h3>
 
-<p>up to dimension-dependent geometric factors that arise when one sums the Regge deficit angles over all simplices of a given type. In $d=4$, these factors were computed in the original Ambjørn–Jurkiewicz–Loll papers and subsequently refined in Loll's 2019 review.</p>
+<p>The first genuine theorem records that the CDT action has exactly the linear structure of a Regge action plus a volume (cosmological-constant) term — the discrete shadow of the $\alpha \to 1$ correspondence with ordinary Regge calculus.</p>
 
-<h2>The Three Phases and the Phase Diagram</h2>
-
-<p>The central empirical discovery of the CDT program, obtained through extensive Monte Carlo simulations in the coupling space $(\kappa_0, \Delta)$ at fixed $\kappa_d$ tuned to its critical value, is the existence of three distinct phases separated by sharp transitions. We state these as phenomenological facts — they are not mathematical theorems in the usual sense, and no analytic derivation exists.</p>
-
-<div class="thm-open-problem" data-difficulty="VERY HARD"><span class="difficulty-badge">VERY HARD</span>
-<strong>Open Problem (CDT Phase Structure).</strong> For $d = 4$ and generic lattice sizes $N_4 \gg 1$, the CDT partition function $Z_{\text{CDT}}(\kappa_0, \kappa_d, \Delta)$ exhibits three thermodynamic phases in the reduced coupling plane:
-<ul>
-<li><strong>Phase A (crumpled-like):</strong> large $\kappa_0$. Typical triangulations have degenerate, highly-connected geometry with no macroscopic dimension. Hausdorff dimension diverges as $N_4 \to \infty$.</li>
-<li><strong>Phase B (branched polymer):</strong> small $\kappa_0$, small $\Delta$. Typical triangulations are tree-like (fractal) with Hausdorff dimension $d_H = 2$ and effectively one-dimensional time extent.</li>
-<li><strong>Phase C (de Sitter):</strong> moderate $\kappa_0$, $\Delta > 0$ sufficiently large. Typical triangulations exhibit a macroscopic four-dimensional structure whose spatial volume profile $V_3(t)$ matches the Euclidean de Sitter profile $V_3(t) = V_0 \cos^3(t/B)$.</li>
-</ul>
-<strong>Known approaches.</strong> (i) Monte Carlo simulations with up to $N_4 \sim 10^5$ simplices demonstrate the phase structure numerically and locate the transition lines to high precision. (ii) Effective minisuperspace models reduce the full ensemble to a one-dimensional quantum cosmology whose semiclassical saddle reproduces the observed $\cos^3$ profile. (iii) The A/C transition is numerically consistent with a first-order transition, while the B/C transition shows hallmarks of a second-order point at which a continuum limit might be taken.
-<strong>Difficulty.</strong> A first-principles proof of phase existence would require analytic control over a specific lattice model of random geometries — a program of comparable difficulty to rigorous results in four-dimensional lattice gauge theory. No such proof is known. The Lean module therefore states the phase-structure result as a typed placeholder (<code>True</code>) rather than a proved theorem, in keeping with our policy of never claiming a sorry'd result is proved.
-</div>
-
-<h2>Spectral Dimension and Dynamical Dimensional Reduction</h2>
-
-<p>Perhaps the most striking prediction of CDT, and the feature most often cited as evidence of deep universality in quantum gravity, is the running of the <em>spectral dimension</em> with scale. The spectral dimension $d_s(\sigma)$ of a metric space is defined via the return probability of a random walk: if $P(\sigma)$ denotes the probability that a diffusion on the space returns to its starting point after time $\sigma$, then</p>
-
-$$d_s(\sigma) := -2 \, \frac{d \log P(\sigma)}{d \log \sigma}.$$
-
-<p>For a smooth $d$-dimensional Riemannian manifold, $d_s(\sigma) \equiv d$ for all $\sigma$. The 2005 simulations of Ambjørn, Jurkiewicz, and Loll demonstrated that in the de Sitter phase of CDT, the spectral dimension instead <em>runs</em> continuously:</p>
-
-$$d_s(\sigma) \;\longrightarrow\; \begin{cases} 4 & \text{for large } \sigma \text{ (infrared)}, \\ 2 & \text{for small } \sigma \text{ (ultraviolet)}. \end{cases}$$
-
-<p>This ultraviolet dimensional reduction from $4$ to $2$ is independently predicted by at least three other approaches to quantum gravity: the asymptotic safety scenario (via the running of the graviton anomalous dimension near the non-Gaussian UV fixed point), Hořava–Lifshitz gravity (by construction, with anisotropic scaling $z = 3$), and causal set theory (via the discreteness scale and Myrheim–Meyer dimension estimators). The convergence of four apparently unrelated programs on the same short-distance answer is widely regarded as a hint of some universal feature of quantum geometry — possibly a fractal or self-similar structure at the Planck scale.</p>
-
-<div class="thm-open-problem" data-difficulty="VERY HARD"><span class="difficulty-badge">VERY HARD</span>
-<strong>Open Problem (Spectral Dimension Running).</strong> In phase $C$ of the four-dimensional CDT ensemble, the spectral dimension $d_s(\sigma)$ of the ensemble-averaged return probability satisfies
-$$\lim_{\sigma \to \infty} d_s(\sigma) = 4, \qquad \lim_{\sigma \to 0^+} d_s(\sigma) = 2,$$
-with a smooth monotone interpolation between the two asymptotic values.
-<strong>Known approaches.</strong> (i) Direct Monte Carlo measurement of $P(\sigma)$ on simulated triangulations (Ambjørn–Jurkiewicz–Loll 2005). (ii) Heuristic effective-action arguments suggesting that at short distances the dominant fluctuations are anisotropic, yielding $z = 2$ scaling and hence $d_s^{UV} = 2$. (iii) Analogies with asymptotic safety, where the running Newton constant at the UV fixed point implies a similar reduction.
-<strong>Difficulty.</strong> A rigorous proof would require: (a) establishing the continuum limit of CDT as a well-defined random-geometry measure, (b) computing the heat-kernel trace on that measure, and (c) extracting its short-time asymptotics. Step (a) alone is open. The Lean module therefore states this as a placeholder.
-</div>
-
-<h2>Relation to Regge Calculus</h2>
-
-<p>The conceptual relationship between CDT and Regge calculus — formalized in the sibling module <code>PhysProof.Foundations.Pregeometry.ReggeCalculus</code> — is one of refinement. Every <code>FoliatedMesh</code> has an underlying <code>SimplicialMesh</code>, and the CDT action reduces, in the limit $\Delta \to 0$ and after analytic continuation $a_t^2 \to |a_t^2|$, to a particular discretization of the Euclidean Einstein–Hilbert action in Regge form.</p>
-
-<div class="thm-env thm-theorem"><strong>(Regge Limit Correspondence, schematic).</strong> Let $F = (M, \tau, a_s^2, a_t^2)$ be a foliated mesh and consider the family $F_\alpha$ obtained by continuously varying $a_t^2 = -\alpha \, a_s^2$. Then, up to overall normalization and boundary terms,
-$$\lim_{\alpha \to 1^-} S_{\text{CDT}}(F_\alpha; \kappa_0, \kappa_d, 0) \;=\; S_{\text{Regge}}^{\text{Eucl}}(M; G_N, \Lambda),$$
-where the right-hand side is the Euclidean Regge action computed on the mesh $M$ with isotropic edge lengths.
+<div class="thm-env thm-theorem">
+For every foliated mesh $F$ of dimension $d$ and all couplings $\kappa_0, \kappa_d, \Delta \in \mathbb{R}$,
+$$S_{\text{CDT}}(F) = -\kappa_0\, \#V(\mathcal{M}) + (\kappa_d + \Delta)\, N_d.$$
 </div>
 
 <div class="thm-proof">
-The CDT action at $\Delta = 0$ reduces to $-\kappa_0 N_0 + \kappa_d N_d$, which is precisely the Regge form of the Einstein–Hilbert action on a simplicial manifold with constant curvature defect concentrated on codimension-2 hinges. The asymmetry parameter $\Delta$ measures the deviation from the fully isotropic case $a_t^2 = -a_s^2$; as $\alpha \to 1^-$, timelike and spacelike edges become indistinguishable in magnitude, the $(d-1,1)$-simplex count enters only through an overall geometric factor absorbed into $\kappa_d$, and the foliation structure decouples from the action. The remaining combinatorial content is exactly the Regge calculus partition function weight.
+Unfolding the definition of $S_{\text{CDT}}$ gives
+$$-\kappa_0\,\#V(\mathcal{M}) + \kappa_d N_d + \Delta N_d.$$
+Both the cosmological and asymmetry contributions are multiples of the single count $N_d$, so by distributivity of multiplication over addition in $\mathbb{R}$ the last two terms combine as $(\kappa_d + \Delta)N_d$. The Lean proof closes this by <code>ring</code> after <code>unfold CDTAction</code>. The first term is proportional to the inverse Newton coupling $1/G_N$ and represents the Einstein–Hilbert curvature contribution; the combined second term is volume-proportional in the equilateral limit and carries both the cosmological-constant and asymmetry weight.
 </div>
 
-<p>In the Lean formalization, this correspondence is stated at the level of types: the <code>mesh</code> field of <code>FoliatedMesh</code> is literally a <code>SimplicialMesh</code>, so there is a forgetful functor $\text{Foliated} \to \text{Simplicial}$, and one can prove definitional identities relating the CDT action at $\Delta = 0$ to the Regge action on the underlying mesh. The module reports this as a typed placeholder rather than a full theorem because the precise proportionality constants depend on dimension-specific geometric calculations (dihedral angles of regular simplices) that have not yet been ported into Mathlib in full generality.</p>
+<p>This decomposition is the honest content of the "CDT reduces to Regge calculus" statement: it exhibits the Regge-plus-cosmological-constant skeleton of the action algebraically. The full dynamical correspondence — relating the simplex counts $N_d$ and the vertex count $N_0$ to the deficit angles $\varepsilon_h$ and hinge areas $A_h$ that appear in the Regge action $S = \sum_h A_h \varepsilon_h$ — requires curvature-counting infrastructure that has not yet been built, and is not claimed here.</p>
 
-<h2>The One Proved Theorem: Vanishing at Zero Coupling</h2>
+<p>A trivial but useful consistency check follows immediately.</p>
 
-<p>The module's single machine-checked theorem is a sanity check: the CDT action vanishes identically when all three couplings vanish.</p>
-
-<div class="thm-env thm-theorem"><strong>(<code>CDTAction_zero</code>).</strong> For every dimension $d$ and every foliated mesh $F : \text{FoliatedMesh}(d)$,
-$$S_{\text{CDT}}(F; 0, 0, 0) = 0.$$
+<div class="thm-env thm-lemma">
+The CDT action at vanishing couplings is zero: $S_{\text{CDT}}(F)\big|_{\kappa_0 = \kappa_d = \Delta = 0} = 0$ for every foliated mesh $F$.
 </div>
 
 <div class="thm-proof">
-Substituting $\kappa_0 = \kappa_d = \Delta = 0$ into the definition,
-$$S_{\text{CDT}}(F; 0, 0, 0) = -0 \cdot N_0(F) + 0 \cdot N_d(F) + 0 \cdot N_{d-1,1}(F) = 0,$$
-which reduces by algebraic simplification to $0 = 0$ independently of the particular mesh $F$. In Lean, this follows by <code>simp</code> on the definition of <code>CDTAction</code>.
+With all three couplings set to $0$, every term in $-\kappa_0\,\#V + \kappa_d N_d + \Delta N_d$ vanishes, regardless of the (finite, nonnegative) counts. The Lean proof is again <code>unfold CDTAction; ring</code>. This confirms that the action is genuinely linear and homogeneous in the couplings, with no hidden additive constant.
 </div>
 
-<p>While trivial as a mathematical statement, this theorem plays a role analogous to checking that a Lagrangian vanishes on the trivial configuration: it guarantees that the definition has been encoded without hidden constants or dimensional offsets that would contaminate the free theory. Combined with the type-level causality and signature constraints embedded in <code>FoliatedMesh</code>, it establishes that the formalization correctly captures the classical limit.</p>
+<h2>Phase Structure and Spectral Dimension: Empirical Inputs</h2>
+
+<p>We now turn to the two dynamical results. We stress that, unlike the algebraic facts above, these are <em>not</em> derived inside the formalization. In the Lean source each is an <code>opaque</code> proposition asserted by a named axiom (<code>CdtPhaseStructureHolds.placeholder</code> and <code>CdtSpectralDimensionReductionHolds.placeholder</code>); the corresponding <code>theorem</code> simply applies that axiom. They are therefore better understood as <em>recorded empirical facts of the simulation literature, encoded with the correct type</em>, than as proofs. We present them faithfully in that spirit.</p>
+
+<h3>The three phases</h3>
+
+<p>Large-scale Monte Carlo studies of the four-dimensional CDT ensemble reveal a phase diagram in the $(\kappa_0, \Delta)$ plane with three regions, distinguished by order parameters such as the spatial-volume profile and the conjugate of the asymmetry parameter.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Phase structure, recorded from simulation.)</strong> The CDT ensemble exhibits three distinct phases as a function of $(\kappa_0, \Delta)$:
+<ul>
+<li><strong>Phase A (crumpled):</strong> small $\kappa_0$, small $\Delta$. Successive time slices decouple and the geometry degenerates into a structure of unbounded local connectivity, with no semiclassical interpretation.</li>
+<li><strong>Phase B (branched polymer):</strong> small $\kappa_0$, large $\Delta$. Essentially all spatial volume concentrates in a single slice; the geometry is fractal with Hausdorff dimension near $2$.</li>
+<li><strong>Phase C (de Sitter):</strong> large $\kappa_0$, moderate $\Delta$. The geometry forms an extended, $4$-dimensional, de Sitter-like universe — the physical phase, whose volume profile fits the Euclidean de Sitter solution.</li>
+</ul>
+</div>
+
+<p>The transition between phases B and C is of particular interest: evidence that it is a second-order (continuous) transition is what raises the hope of a genuine continuum limit, in which a divergent correlation length lets the lattice spacing be taken to zero while physical scales are held fixed. This is the lattice-field-theory route to a nonperturbative definition of quantum gravity, and is the structural reason CDT is regarded as a candidate realization of Weinberg's asymptotic-safety scenario.</p>
+
+<h3>Dimensional flow</h3>
+
+<p>Within Phase C one measures the spectral dimension by simulating a diffusion process on the triangulation. If $P(\sigma)$ is the return probability of a random walk after $\sigma$ diffusion steps, the spectral dimension is
+$$D_s(\sigma) = -2\,\frac{\mathrm{d}\,\log P(\sigma)}{\mathrm{d}\,\log \sigma}.$$
+For a smooth $D$-dimensional manifold $D_s = D$ at all scales. The striking CDT finding is that $D_s$ runs with the diffusion time.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Spectral-dimension reduction, recorded from simulation.)</strong> In Phase C, the spectral dimension of CDT spacetimes interpolates between
+$$D_s \approx 4 \quad \text{at large diffusion times (long distances)}$$
+and
+$$D_s \approx 2 \quad \text{at small diffusion times (short distances)},$$
+exhibiting a continuous dynamical reduction of effective dimensionality toward the ultraviolet.
+</div>
+
+<p>The recovery of $D_s \approx 4$ at large scales is a nontrivial success: it means the discrete ensemble reproduces the classical dimensionality of spacetime without it having been put in by hand. The drop to $D_s \approx 2$ in the deep ultraviolet is more provocative. The same short-distance value of $2$ emerges independently in the asymptotic-safety program, in Hořava–Lifshitz gravity, and in causal-set studies, which has led to the conjecture of a universal two-dimensional short-distance structure of quantum spacetime. Inside PhysProof this connects to the <code>spontaneous_dimensional_reduction</code> result of the dimensional-emergence module, where the same phenomenon is examined from a complementary angle.</p>
+
+<div class="thm-open-problem" data-difficulty="Open research">
+<span class="difficulty-badge">Open research</span>
+<p><strong>Analytic derivation of the CDT phase diagram and dimensional flow.</strong> The phase structure and the $4 \to 2$ spectral-dimension running are, at present, results of numerical Monte Carlo simulation; no analytic, first-principles derivation exists. The challenge has several layers: (i) defining the nonperturbative path-integral measure over foliated triangulations rigorously, including the entropy of triangulations (the number of distinct gluings of $N_d$ simplices, which controls the bare cosmological constant); (ii) proving that the B–C transition is second order, so that a continuum limit can be taken; and (iii) deriving the diffusion kernel's anomalous scaling analytically in that limit. A machine-checked formalization would require, at minimum, the combinatorial measure of (i) and a transfer-matrix formulation of the foliated dynamics — neither of which is reconstructed in this file. The statements here are encoded as typed axioms recording the simulation findings; promoting them to theorems is genuinely open research at the frontier of the field.</p>
+</div>
 
 <h2>Outlook</h2>
 
-<p>Three mathematical targets stand out as directions in which the CDT module can be extended:</p>
+<p>What this module establishes with full rigor is the kinematic scaffolding of CDT: a clean Lean structure for the foliated, Lorentzian-signature simplicial mesh; the causality constraint that forbids edges from spanning more than one time slice; and the linear-in-couplings form of the CDT action, together with its degenerate limits. These are the pieces over which a future dynamical formalization would have to integrate. What it does not establish — and is careful not to claim — is the path-integral measure itself or any analytic account of the phase structure and dimensional flow; those remain faithfully recorded as empirical inputs from the simulation literature. The honest boundary between the proved scaffolding and the imported physics is, in a formalization aimed at the Yang–Mills problem, itself part of the contribution: it marks precisely where the discrete substrate is understood and where the hard nonperturbative dynamics still lie.</p>
 
 <ol>
-<li><strong>Regge limit as a genuine theorem.</strong> Replace the <code>True</code> placeholder asserting the CDT–Regge correspondence with an actual Lean theorem computing the proportionality constant in terms of the dihedral angle of a regular $d$-simplex. This requires Mathlib infrastructure for spherical geometry in arbitrary dimensions.</li>
-<li><strong>Foliation-preserving diffeomorphisms.</strong> The CDT path integral is symmetric under triangulation automorphisms that preserve the time-slice labelling. Formalizing this group action and the resulting quotient measure would bring the combinatorial setup closer to its continuum interpretation.</li>
-<li><strong>Connection to matrix models.</strong> In $d = 2$, CDT is exactly solvable and corresponds to a specific matrix model. Formalizing this correspondence in Lean would provide a fully proved toy version of the program, against which the $d=4$ constructions can be calibrated.</li>
-</ol>
-
-<p>Each of these remains open, and none of them is required for the CDT module to serve its current role in PhysProof: namely, to provide a type-correct Lorentzian foliated geometry on which later modules (pregeometry limits, Yang–Mills on random triangulations) can build.</p>
-
-<h2>References</h2>
-
-<ol>
-<li>J. Ambjørn, J. Jurkiewicz, R. Loll, <em>Non-perturbative Lorentzian path integral for gravity</em>, Phys. Rev. Lett. <strong>85</strong> (2000) 924. arXiv:hep-th/0002050.</li>
-<li>J. Ambjørn, J. Jurkiewicz, R. Loll, <em>Spectral dimension of the universe</em>, Phys. Rev. Lett. <strong>95</strong> (2005) 171301. arXiv:hep-th/0505113.</li>
-<li>R. Loll, <em>Quantum gravity from causal dynamical triangulations: a review</em>, Class. Quantum Grav. <strong>37</strong> (2019) 013002. arXiv:1905.08669.</li>
+<li>J. Ambjørn, J. Jurkiewicz, R. Loll, "Non-perturbative Lorentzian path integral for gravity," <em>Phys. Rev. Lett.</em> <strong>85</strong> (2000) 924, arXiv:hep-th/0002050, doi:10.1103/PhysRevLett.85.924.</li>
+<li>J. Ambjørn, J. Jurkiewicz, R. Loll, "Spectral dimension of the universe," <em>Phys. Rev. Lett.</em> <strong>95</strong> (2005) 171301, arXiv:hep-th/0505113, doi:10.1103/PhysRevLett.95.171301.</li>
+<li>R. Loll, "Quantum gravity from causal dynamical triangulations: a review," <em>Class. Quantum Grav.</em> <strong>37</strong> (2020) 013002, arXiv:1905.08669, doi:10.1088/1361-6382/ab57c7.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

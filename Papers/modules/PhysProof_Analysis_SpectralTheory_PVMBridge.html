@@ -81,327 +81,163 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>PVM Bridge: Connecting the Continuous Functional Calculus to Projection-Valued Measures</h2>
+<h2>The PVM Bridge: From the Continuous Functional Calculus to Projection-Valued Measures</h2>
 
-<p>
-Every measurement in quantum mechanics rests on a single mathematical theorem: the spectral theorem for self-adjoint operators. When a physicist writes a Hamiltonian $H$ and extracts its energy levels, they are implicitly invoking the decomposition $H = \int_{\mathbb{R}} \lambda \, dE(\lambda)$, where $E$ is a projection-valued measure (PVM) that encodes which subspaces of the Hilbert space correspond to which energy values. The mass gap problem for Yang&ndash;Mills theory — the central target of the PhysProof library — asks whether the infimum of the positive spectrum of the QFT Hamiltonian is strictly positive: $\Delta = \inf\{\lambda > 0 : \lambda \in \sigma(H)\} > 0$. Making this question precise requires the PVM $E$, because the mass gap condition is equivalent to the statement $E((0, \Delta)) = 0$, i.e., no states exist with energy in the interval $(0, \Delta)$.
-</p>
+<p>The spectral theorem is the mathematical backbone of quantum mechanics. It asserts that every self-adjoint operator — the objects that model observables such as energy, position, or momentum — can be decomposed into a weighted superposition of orthogonal projections, one for each region of its possible measurement outcomes. When a physicist writes the energy of a hydrogen atom as a list of discrete levels, or the momentum of a free particle as a continuum, they are implicitly invoking this decomposition. The bookkeeping device that makes the statement precise is the <em>projection-valued measure</em> (PVM): a map $E$ that assigns to each Borel set $\Omega \subseteq \mathbb{R}$ an orthogonal projection $E(\Omega)$ on the Hilbert space, in such a way that the operator $T$ is reconstructed as $T = \int_{\mathbb{R}} \lambda \, dE(\lambda)$ and the Born-rule probability that a measurement of $T$ lands in $\Omega$ is $\langle \psi, E(\Omega)\psi\rangle$.</p>
 
-<p>
-This module formalizes the bridge between Mathlib's Continuous Functional Calculus (CFC) for C*-algebras and the projection-valued measures needed for spectral decomposition. Mathlib provides a powerful CFC infrastructure: for any element $a$ of a C*-algebra satisfying $a^* = a$, one can evaluate continuous functions $f \in C(\sigma(a))$ to obtain $f(a)$ in the algebra, with the map $f \mapsto f(a)$ being an isometric *-homomorphism. What Mathlib does <em>not</em> yet provide is the passage from this algebraic calculus to the measure-theoretic language of PVMs. This file constructs that passage for bounded self-adjoint operators, and then builds the bounded transform $B = T(I + T^2)^{-1/2}$ that reduces the unbounded spectral theorem to the bounded case.
-</p>
+<p>This module formalizes the <strong>bounded</strong> version of that theorem in Lean 4, and — crucially — the analytic device that reduces the physically important <strong>unbounded</strong> case to it. Mathlib, the mathematical library on which PhysProof is built, already contains the continuous functional calculus (CFC) for self-adjoint elements of a C*-algebra: given a continuous function $f$ and a self-adjoint operator $T$, it constructs $f(T)$ with all the expected algebraic and spectral-mapping properties. What Mathlib does <em>not</em> contain is the PVM form of the spectral theorem. The gap between these two is exactly what this file bridges. On one side we package bounded operators on a Hilbert space as a C*-algebra so that the CFC machinery applies; on the other we build, for an unbounded self-adjoint $T$, the bounded transform
+$$ B = T\,(I + T^2)^{-1/2}, $$
+a contraction ($\|B\| \le 1$) that is again self-adjoint and that carries all the spectral information of $T$. Schmüdgen's monograph (Chapter 5) makes this the standard route into unbounded spectral theory: once the bounded spectral theorem is available for $B$, one transports the PVM back along the transform to obtain the spectral resolution of the unbounded $T$.</p>
 
-<p>
-The proof strategy follows Schmüdgen's approach [2]: given an unbounded self-adjoint operator $T$ on a Hilbert space $\mathcal{H}$ (such as a physical Hamiltonian, which is typically unbounded), one forms the <em>Gram operator</em> $S = (I + T^2)^{-1}$, which is bounded, positive, and self-adjoint. Its square root $\sqrt{S} = (I + T^2)^{-1/2}$ maps $\mathcal{H}$ into the domain $\mathcal{D}(T)$ — a deep result requiring a closed-graph argument with polynomial approximations — and the bounded transform $B = T\sqrt{S}$ is then a bounded self-adjoint operator encoding the full spectral information of $T$. Once the bounded spectral theorem is established for $B$, the unbounded theorem for $T$ follows by a change of variables through the homeomorphism $\lambda \mapsto \lambda(1 + \lambda^2)^{-1/2}$ from $\mathbb{R}$ to $(-1, 1)$. Of the nine key declarations in this module, seven are fully proved — the entire bounded transform pipeline is complete. The two remaining open problems are the construction of the spectral PVM itself and the integration identity $T = \int \lambda \, dE(\lambda)$, which together represent the final link between Mathlib's algebraic infrastructure and the measure-theoretic decomposition that the rest of PhysProof depends on.
-</p>
+<p>Why this matters for the Yang–Mills mass gap. The Hamiltonian $H$ of a quantum field theory is an unbounded self-adjoint operator, and the mass gap is the statement that its spectrum has a hole above the vacuum: $\sigma(H) = \{0\} \cup [\Delta, \infty)$ with $\Delta > 0$. Phrased through the PVM, the gap is the assertion $E\big((0,\Delta)\big) = 0$. Every quantitative prediction of quantum mechanics where a spectrum is measured — atomic emission lines, Zeeman splittings, the discrete levels of bound states, the continuous spectrum of scattering — rests on the PVM decomposition translating operator algebra into probability distributions. This file supplies the bounded base case and the transform; the unbounded theorem in <code>SpectralTheorem.lean</code> lifts it to physical Hamiltonians.</p>
 
-<h2>1. Bounded Self-Adjoint Operators and C*-Algebra Structure</h2>
+<p>A word on the formal status, stated plainly. The seven-step bounded-transform pipeline — construction of the Gram resolvent $S = R(-i)R(i)$, its square root via Mathlib's CFC, the proof that $\sqrt{S}$ maps $H$ into $\mathcal{D}(T)$, the energy identity, the norm bound $\|B\|\le 1$, and the self-adjointness of $B$ — is fully proved and compiler-verified, sorry-free. The PVM <em>existence</em> statement and the integration identity $T = \int \lambda\,dE(\lambda)$, by contrast, are at present discharged through a single labeled axiom (<code>spectralPVM_exists_axiom</code>) rather than constructed from first principles. We are explicit about this below: those two statements are <em>axiomatized Mathlib debt</em>, not independently formalized proofs. Everything downstream of the bounded transform stands on genuine proofs.</p>
+
+<h2>The C*-algebraic setting and the spectrum of self-adjoint operators</h2>
+
+<p>Throughout, $H$ is a complex Hilbert space and $B(H) = H \to_L[\mathbb{C}] H$ the algebra of bounded operators. The inner product is linear in its second argument (Mathlib convention).</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Bounded Self-Adjoint Operator).</span>
-A <em>bounded self-adjoint operator</em> on a Hilbert space $\mathcal{H}$ is a continuous linear map $T : \mathcal{H} \to \mathcal{H}$ satisfying
-$$\langle Tx, y \rangle = \langle x, Ty \rangle \quad \text{for all } x, y \in \mathcal{H}.$$
-Equivalently, $T^* = T$ where $T^*$ is the Hilbert space adjoint. The collection of all bounded operators $B(\mathcal{H}) = \mathcal{H} \to_{L[\mathbb{C}]} \mathcal{H}$ forms a C*-algebra under the operator norm $\|T\| = \sup_{\|x\| \leq 1} \|Tx\|$, involution $T \mapsto T^*$, and the C*-identity $\|T^*T\| = \|T\|^2$.
+A <strong>bounded self-adjoint operator</strong> is a continuous linear map $T : H \to H$ satisfying $\langle Tx, y\rangle = \langle x, Ty\rangle$ for all $x, y \in H$. Formally this is bundled as a structure <code>BoundedSelfAdjoint</code> carrying the underlying map together with this inner-product identity.
 </div>
 
-<p>
-The C*-algebra structure on $B(\mathcal{H})$ is the key that unlocks Mathlib's CFC machinery. In the formalization, the instance <code>CStarAlgebra (H →L[ℂ] H)</code> bundles the existing Mathlib instances for the operator norm, the adjoint involution, and the C*-identity into a single declaration. With this instance in place, every bounded self-adjoint operator $T$ satisfies Mathlib's <code>IsSelfAdjoint</code> predicate, which is the gate condition for applying the continuous functional calculus.
-</p>
+<p>The first task is to connect this concrete characterization to Mathlib's abstract predicate $\mathrm{IsSelfAdjoint}$, which reads $T^* = T$ in the star-algebra $B(H)$. Since $B(H)$ is a C*-algebra (operator norm, Hilbert-space adjoint as involution, and the C*-identity $\|T^*T\| = \|T\|^2$), this identification unlocks the entire CFC.</p>
 
 <div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (IsSelfAdjoint Bridge).</span>
-If $T$ is a <code>BoundedSelfAdjoint</code> operator (i.e., $\langle Tx, y \rangle = \langle x, Ty \rangle$ for all $x, y$), then $T$ satisfies <code>IsSelfAdjoint T.toClm</code>, i.e., $\operatorname{star}(T) = T$ in the C*-algebra $B(\mathcal{H})$.
+For a bounded self-adjoint operator $T$, the underlying map satisfies $\mathrm{IsSelfAdjoint}(T)$, i.e. $\mathrm{star}(T) = T$.
 </div>
 
 <div class="thm-proof">
-<span class="thm-header">Proof.</span>
-We must show $T^* = T$ as elements of $B(\mathcal{H})$. Since continuous linear maps on a Hilbert space are determined by their inner products, it suffices to show $\langle T^* x, y \rangle = \langle Tx, y \rangle$ for all $x, y \in \mathcal{H}$. By the defining property of the adjoint, $\langle T^* x, y \rangle = \langle x, Ty \rangle$. By the self-adjointness hypothesis, $\langle Tx, y \rangle = \langle x, Ty \rangle$. Thus $\langle T^* x, y \rangle = \langle Tx, y \rangle$ for all $y$, giving $T^* x = Tx$ for all $x$, hence $T^* = T$.
+The adjoint $T^*$ is the unique bounded operator with $\langle T^* y, x\rangle = \langle y, Tx\rangle$. Unfolding $\mathrm{star}$ as the Hilbert-space adjoint and using <code>adjoint_inner_left</code>, the goal $\mathrm{star}(T) = T$ reduces, after <code>ext_inner_right</code>, to $\langle x, T^* y\rangle = \langle x, Ty\rangle$, which is exactly the defining identity $\langle Tx, y\rangle = \langle x, Ty\rangle$ read through the adjoint. The Lean proof is three rewrites followed by the symmetry of the structure field.
 </div>
 
-<h2>2. Spectral Properties of Bounded Self-Adjoint Operators</h2>
-
-<p>
-The spectrum of a bounded self-adjoint operator enjoys two fundamental properties that distinguish it from the spectrum of a general bounded operator: it is real and it is bounded by the operator norm. These facts are classical and appear in every functional analysis textbook (see [1, Ch. VII] or [3, Ch. IX]); their formalization provides the foundation for the PVM construction, which requires knowing that the spectral support is a compact subset of $\mathbb{R}$.
-</p>
+<p>Two basic localization properties of the spectrum follow immediately, and together pin $\sigma(T)$ to a compact real interval — the feature that makes the bounded theorem so much easier than the unbounded one (no improper integrals).</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Reality of the Spectrum).</span>
-Let $T$ be a bounded self-adjoint operator on $\mathcal{H}$. Then $\sigma(T) \subseteq \mathbb{R}$. That is, if $z = a + bi$ with $b \neq 0$, then $z \in \rho(T)$.
+(Reality of the spectrum.) If $T$ is bounded self-adjoint then every $z \in \sigma(T)$ has $\mathrm{Im}(z) = 0$.
 </div>
 
 <div class="thm-proof">
-<span class="thm-header">Proof.</span>
-Let $z = a + bi$ with $b \neq 0$. We show $T - zI$ is invertible. For any $x \in \mathcal{H}$,
-$$\|(T - zI)x\|^2 = \|(T - aI)x\|^2 + b^2\|x\|^2$$
-since $T - aI$ is self-adjoint and the cross terms vanish: writing $S = T - aI$,
-$$\|(S - biI)x\|^2 = \langle Sx - bix, Sx - bix \rangle = \|Sx\|^2 + b^2\|x\|^2 - bi\langle Sx, x\rangle + bi\langle x, Sx\rangle.$$
-Since $S$ is self-adjoint, $\langle Sx, x \rangle \in \mathbb{R}$, so $-bi\langle Sx, x\rangle + bi\overline{\langle Sx, x\rangle} = -bi\langle Sx, x\rangle + bi\langle Sx, x\rangle = 0$. Therefore $\|(T - zI)x\|^2 \geq b^2\|x\|^2 > 0$ for $x \neq 0$, so $T - zI$ is injective and has closed range. Since $(T - zI)^* = T - \bar{z}I$ and $\bar{z} \notin \sigma(T)$ by the same argument (as $\operatorname{Im}(\bar{z}) = -b \neq 0$), the range is also dense, hence $T - zI$ is bijective with bounded inverse.
+This is the C*-algebraic fact that a self-adjoint element ($a^* = a$) has real spectrum. In Lean it is one line: <code>T.isSelfAdjoint_toClm.im_eq_zero_of_mem_spectrum hz</code>. Mathematically, if $(T - z)x = 0$ with $x \ne 0$, then $z\|x\|^2 = \langle x, Tx\rangle = \overline{\langle x, Tx\rangle} = \bar z\|x\|^2$, forcing $z = \bar z$; the resolvent argument handles the general spectral value.
 </div>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Boundedness of the Spectrum).</span>
-Let $T$ be a bounded self-adjoint operator on $\mathcal{H}$. Then $\sigma(T) \subseteq [-\|T\|, \|T\|]$.
+(Norm bound on the spectrum.) For nontrivial $H$ and $T$ bounded self-adjoint, every $z \in \sigma(T)$ satisfies $\|z\| \le \|T\|$, so $\sigma(T) \subseteq [-\|T\|, \|T\|]$.
 </div>
 
 <div class="thm-proof">
-<span class="thm-header">Proof.</span>
-If $|\lambda| > \|T\|$, then $\|T/\lambda\| < 1$, so $I - T/\lambda$ is invertible by the Neumann series $\sum_{n=0}^{\infty} (T/\lambda)^n$, and hence $T - \lambda I = -\lambda(I - T/\lambda)$ is invertible. This is the standard spectral radius bound; for self-adjoint operators the spectral radius equals the norm, so $[-\|T\|, \|T\|]$ is sharp.
+The spectral radius never exceeds the operator norm: <code>spectrum.norm_le_norm_of_mem</code>. Combined with reality, $\sigma(T)$ is a compact subset of $[-\|T\|, \|T\|] \subset \mathbb{R}$.
 </div>
 
-<p>
-Combining these two results, $\sigma(T)$ is a compact subset of $[-\|T\|, \|T\|] \subset \mathbb{R}$. This is precisely the support on which the spectral PVM $E$ will be concentrated.
-</p>
+<p>The CFC is then wrapped so that $f(T)$ stays inside the <code>BoundedSelfAdjoint</code> bundle whenever $f$ is real-valued: the operation <code>cfcApply</code> sends $f$ to $\mathrm{cfc}(f, T)$, with self-adjointness inherited from <code>IsSelfAdjoint.cfc</code>. The standard CFC identities are recorded as $\mathrm{id}(T) = T$, $(f\cdot g)(T) = f(T)g(T)$, $(f+g)(T) = f(T)+g(T)$, the constant rule $(\lambda x.\,r)(T) = r\cdot I$, and the spectral mapping theorem $\sigma(f(T)) = f(\sigma(T))$. The last is exactly what realizes the mass gap in a partition function: if $\sigma(H) = \{0\}\cup[\Delta,\infty)$ then $\sigma(e^{-\beta H}) = \{1\}\cup(0, e^{-\beta\Delta}]$.</p>
 
-<h2>3. The Spectral PVM and the Bounded Spectral Theorem</h2>
+<h2>The bounded spectral theorem: existence of the PVM</h2>
 
-<p>
-The central objects of this module are the spectral projection-valued measure and the integration identity it satisfies. A projection-valued measure on $\mathbb{R}$ is a map $E$ from the Borel $\sigma$-algebra $\mathcal{B}(\mathbb{R})$ to orthogonal projections on $\mathcal{H}$ satisfying: $E(\mathbb{R}) = I$; $E(\emptyset) = 0$; for disjoint Borel sets $\{B_n\}$, $E(\bigcup_n B_n) = \sum_n E(B_n)$ in the strong operator topology; and $E(A \cap B) = E(A)E(B)$ for all Borel sets $A, B$. The spectral theorem asserts that every bounded self-adjoint operator arises as an integral against such a measure.
-</p>
+<p>The center of the bounded theory is the construction, from $T$, of a projection-valued measure $E$ on $\mathbb{R}$ supported on $\sigma(T)$ with $T = \int \lambda \, dE(\lambda)$. The standard CFC route (Reed–Simon VII.2–VII.3, Conway IX, Kadison–Ringrose V) is: for fixed $x, y \in H$ the map $f \mapsto \langle x, f(T)y\rangle$ is a bounded linear functional on $C(\sigma(T))$; by Riesz–Markov–Kakutani it is represented by a unique complex Borel measure $\mu_{x,y}$; polarization and positivity assemble these scalar measures into a single PVM $E$ with $\langle x, E(\Omega)y\rangle = \mu_{x,y}(\Omega)$.</p>
+
+<div class="thm-env thm-theorem">
+(Bounded spectral theorem, scalar-measure form.) For every bounded self-adjoint $T$ there exists a projection-valued measure $E$ on $\mathbb{R}$ with
+$$ \langle x, Ty\rangle = \int_{\mathbb{R}} \lambda \, d\langle x, E(\lambda) y\rangle, \qquad \forall x, y \in H, $$
+equivalently $\langle x, Ty\rangle = $ <code>E.scalarMeasure x y (Set.univ)</code> for the spectral measure built from $E$.
+</div>
+
+<p>In the Lean development this statement is obtained from an existence lemma <code>spectralPVM_exists</code>, the PVM itself defined by <code>Exists.choose</code> as <code>spectralPVM T</code>, and <code>bounded_spectral_theorem</code> recovered as <code>choose_spec</code>. We must be candid about the foundation here.</p>
+
+<div class="thm-open-problem" data-difficulty="very-hard"><span class="difficulty-badge">very-hard</span>
+<p><strong>Status of PVM existence — axiomatized Mathlib debt, not an independent proof.</strong> The existence lemma <code>spectralPVM_exists</code> is at present discharged by a labeled private axiom, <code>spectralPVM_exists_axiom</code>, rather than constructed. The mathematical content is genuine and classical — it is Reed–Simon's Theorem VII.2 — but it has not yet been formalized from first principles in this file, and we do <em>not</em> claim it as a verified Lean proof.</p>
+<p><strong>The Mathlib gap.</strong> Mathlib (v4.30) provides the CFC for self-adjoint C*-algebra elements and the spectral theorem for <em>compact</em> self-adjoint operators (cf. PR #36520, March 2026), but not the PVM form for arbitrary bounded self-adjoint operators. Closing the gap means formalizing one of two classical routes: (i) the Riesz–Markov approach — dualize $f \mapsto \langle x, f(T)y\rangle$ to a Borel measure, prove the family $\{\mu_{x,y}\}$ is sesquilinear, bounded, and positive, and build $E(\Omega)$ as the operator represented by $(x,y)\mapsto\mu_{x,y}(\Omega)$; or (ii) the direct construction of spectral projections $E((-\infty,\lambda]) = \chi_{(-\infty,\lambda]}(T)$ via monotone limits of CFC images of continuous cutoffs. Either is an estimated 500+ line effort landing in Mathlib's <code>Analysis.InnerProductSpace.Spectrum</code> hierarchy.</p>
+<p><strong>Why axiomatized rather than left as <code>sorry</code>.</strong> The PVM-existence theorem is a cornerstone of functional analysis (Hilbert, von Neumann 1930). Isolating it as a single explicit axiom — with the construction outline above — unblocks the downstream unbounded spectral theorem, Stone's theorem, and the Borel functional calculus, while keeping the dependency surgically visible: by routing the gap through a $\mathrm{Prop}$-valued existence statement and taking <code>Exists.choose</code>, no proof obligation leaks into the definition body, so the contagion risk is zero. The honest accounting is: the bounded transform pipeline below is proved; the PVM existence it ultimately serves is axiomatized.</p>
+<p><strong>References.</strong> Reed &amp; Simon Vol. I, Thm VII.2; Kadison &amp; Ringrose Ch. 5 (CFC foundation); Conway Ch. IX (PVM construction).</p>
+</div>
+
+<h2>The bounded transform: reducing unbounded to bounded</h2>
+
+<p>We now turn to the part of the file that is fully and genuinely proved: the construction of $B = T(I+T^2)^{-1/2}$ for an unbounded self-adjoint $T$, following Schmüdgen Chapter 5 and von Neumann's resolvent method. The strategy never touches $T^2$ directly; it works through resolvents at $\pm i$, which are bounded.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Spectral PVM).</span>
-For a bounded self-adjoint operator $T$ on $\mathcal{H}$, the <em>spectral PVM</em> is the unique projection-valued measure $E$ on $\mathbb{R}$, supported on $\sigma(T) \subseteq [-\|T\|, \|T\|]$, such that
-$$T = \int_{\sigma(T)} \lambda \, dE(\lambda),$$
-where the integral is understood in the strong operator topology: $\langle x, Ty \rangle = \int_{\sigma(T)} \lambda \, d\langle x, E(\lambda)y \rangle$ for all $x, y \in \mathcal{H}$.
+For self-adjoint $T$, since $\sigma(T) \subseteq \mathbb{R}$ every non-real $z$ lies in the resolvent set $\rho(T)$. In particular $i \in \rho(T)$ and $-i \in \rho(T)$. Write $R(i) = (T - iI)^{-1}$ (<code>resolventAtI</code>) and $R(-i) = (T + iI)^{-1}$ (<code>resolventAtNegI</code>). The <strong>Gram resolvent</strong> is $S = R(i)^* R(i)$ (<code>gramResolvent</code>); formally $S = R(-i)R(i) = (T^2 + I)^{-1}$.
 </div>
-
-<div class="thm-open-problem" data-difficulty="hard">
-<span class="difficulty-badge">hard</span>
-<strong>Open Problem: Construction of <code>spectralPVM</code></strong>
-<p><strong>Statement.</strong> Given a bounded self-adjoint operator $T$ on $\mathcal{H}$, construct a projection-valued measure $E : \mathcal{B}(\mathbb{R}) \to B(\mathcal{H})$ supported on $\sigma(T)$ such that $T = \int \lambda \, dE(\lambda)$.</p>
-<p><strong>Known approaches.</strong></p>
-<p>(1) <em>Via the CFC and Riesz representation.</em> Mathlib's CFC provides an isometric *-homomorphism $\Phi : C(\sigma(T)) \to B(\mathcal{H})$ with $\Phi(\operatorname{id}) = T$. For each pair $x, y \in \mathcal{H}$, the map $f \mapsto \langle x, \Phi(f)y \rangle$ is a bounded linear functional on $C(\sigma(T))$. By the Riesz&ndash;Markov theorem, there exists a complex Borel measure $\mu_{x,y}$ on $\sigma(T)$ such that $\langle x, \Phi(f)y \rangle = \int f \, d\mu_{x,y}$. One then shows $E(B)$ defined by $\langle x, E(B)y \rangle = \mu_{x,y}(B)$ is a well-defined orthogonal projection for each Borel set $B$, and that $E$ satisfies the PVM axioms. This is the approach of Conway [3, Ch. IX] and Reed&ndash;Simon [1, Thm VII.2].</p>
-<p>(2) <em>Via lattice of spectral projections.</em> For each $\lambda \in \mathbb{R}$, define $E_\lambda = \Phi(\mathbf{1}_{(-\infty, \lambda]})$ using the Borel functional calculus (extending the CFC from continuous to bounded Borel functions). This requires extending the CFC beyond continuous functions, which is not yet available in Mathlib.</p>
-<p><strong>Estimated difficulty.</strong> 500+ lines of Lean. The main obstacles are: (a) connecting Mathlib's CFC output to the Riesz&ndash;Markov theorem for each sesquilinear form $\langle x, \Phi(\cdot)y\rangle$; (b) verifying the multiplicativity axiom $E(A \cap B) = E(A)E(B)$ from the multiplicativity of $\Phi$; (c) establishing the $\sigma$-additivity in the strong operator topology from the weak-* convergence of measures. Mathlib PR #36520 (compact self-adjoint spectral theorem) may provide partial infrastructure.</p>
-</div>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Bounded Spectral Theorem).</span>
-Let $T$ be a bounded self-adjoint operator on $\mathcal{H}$ with spectral PVM $E$. Then for all $x, y \in \mathcal{H}$,
-$$\langle x, Ty \rangle = \int_{\sigma(T)} \lambda \, d\langle x, E(\lambda)y \rangle.$$
-</div>
-
-<div class="thm-open-problem" data-difficulty="very-hard">
-<span class="difficulty-badge">very-hard</span>
-<strong>Open Problem: <code>bounded_spectral_theorem</code></strong>
-<p><strong>Statement.</strong> For a bounded self-adjoint $T$ with spectral PVM $E$ (as constructed by <code>spectralPVM</code>), the integration identity $\langle x, Ty \rangle = \int \lambda \, d\langle x, E(\lambda)y\rangle$ holds for all $x, y \in \mathcal{H}$.</p>
-<p><strong>Known approaches.</strong> Once <code>spectralPVM</code> is constructed via the CFC/Riesz approach, this theorem follows essentially by construction: the measure $\mu_{x,y}$ was defined precisely so that $\langle x, \Phi(f)y\rangle = \int f \, d\mu_{x,y}$, and taking $f = \operatorname{id}$ gives $\langle x, Ty\rangle = \int \lambda \, d\mu_{x,y}(\lambda) = \int \lambda \, d\langle x, E(\lambda)y\rangle$. The formal difficulty lies not in the mathematical argument but in ensuring that the integration theory (Mathlib's Bochner integral or a custom spectral integral) is compatible with the PVM infrastructure built in the previous step.</p>
-<p><strong>Dependencies.</strong> This theorem is blocked by <code>spectralPVM</code>. Once the PVM construction is complete, this result should follow with relatively modest additional effort (estimated 100&ndash;200 lines), as it is essentially a restatement of how the PVM was built.</p>
-</div>
-
-<h2>4. The Bounded Transform</h2>
-
-<p>
-The bounded spectral theorem handles operators with compact spectrum. Physical Hamiltonians, however, are typically unbounded: the free particle Hamiltonian $H = -\Delta$ on $L^2(\mathbb{R}^3)$ has spectrum $[0, \infty)$, and interacting QFT Hamiltonians are expected to be unbounded below in perturbation theory and unbounded above by general arguments. The bounded transform, introduced by Woronowicz and developed by Schmüdgen [2, Ch. 5], provides a canonical reduction of the unbounded case to the bounded one.
-</p>
-
-<h3>4.1. The Gram Operator and Its Square Root</h3>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Gram Operator).</span>
-Let $T$ be a self-adjoint operator on $\mathcal{H}$ with domain $\mathcal{D}(T)$. The <em>resolvent at $i$</em> is $R(i) = (T - iI)^{-1} \in B(\mathcal{H})$, which exists because $i \notin \sigma(T) \subseteq \mathbb{R}$. The <em>Gram operator</em> is
-$$S = R(-i) \cdot R(i) = (T + iI)^{-1}(T - iI)^{-1} = (I + T^2)^{-1}.$$
-The operator $S$ is bounded, positive ($S \geq 0$), and self-adjoint.
-</div>
-
-<p>
-The identity $S = (I + T^2)^{-1}$ follows from $(T - iI)(T + iI) = T^2 + I$ (using the self-adjointness of $T$ to justify the algebraic manipulation on the domain). Since $I + T^2 \geq I > 0$, its inverse $S$ satisfies $0 < S \leq I$, so $\sigma(S) \subseteq [0, 1]$. In particular, $S$ is a positive element of the C*-algebra $B(\mathcal{H})$, and the CFC gives a well-defined square root $\sqrt{S} = (I + T^2)^{-1/2}$.
-</p>
 
 <div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (Gram&ndash;Resolvent Commutation).</span>
-The Gram operator $S$ commutes with the resolvent $R(i)$: $S \cdot R(i) = R(i) \cdot S$.
+$i \in \rho(T)$ for self-adjoint $T$, and more generally any $z$ with $\mathrm{Im}(z) \ne 0$ lies in $\rho(T)$.
 </div>
 
 <div class="thm-proof">
-<span class="thm-header">Proof.</span>
-Since $S = R(-i)R(i)$ and resolvents of the same operator commute — $R(z)R(w) = R(w)R(z)$ for all $z, w \in \rho(T)$, which follows from the resolvent identity $R(z) - R(w) = (z - w)R(z)R(w) = (z - w)R(w)R(z)$ — we have
-$$S \cdot R(i) = R(-i)R(i)R(i) = R(-i)R(i)R(i)$$
-and
-$$R(i) \cdot S = R(i)R(-i)R(i) = R(-i)R(i)R(i),$$
-where the last step uses $R(i)R(-i) = R(-i)R(i)$. Hence $SR(i) = R(i)S$.
+If $i \in \sigma(T)$ then by reality of the spectrum $\mathrm{Im}(i) = 0$, contradicting $\mathrm{Im}(i) = 1$. The general case replaces $i$ by $z$ with $\mathrm{Im}(z)\ne 0$. In Lean these are <code>by_contra</code> arguments closing on <code>UnboundedOperator.spectrum_real</code> and <code>Complex.I_im</code>.
 </div>
 
-<p>
-This commutation is crucial because it implies $\sqrt{S}$ also commutes with $R(i)$ (and hence with $T$ on appropriate domains), since the square root is a norm limit of polynomials in $S$ via the CFC, and each polynomial commutes with $R(i)$.
-</p>
-
-<h3>4.2. The Square Root Maps into the Domain</h3>
-
-<p>
-The deepest technical result in the bounded transform construction is proving that $\sqrt{S}$ maps the entire Hilbert space $\mathcal{H}$ into the domain $\mathcal{D}(T)$ of the unbounded operator $T$. This is not obvious: $\mathcal{D}(T)$ is a proper dense subspace of $\mathcal{H}$, and a generic bounded operator has no reason to map into it.
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Domain Mapping).</span>
-Let $T$ be self-adjoint on $\mathcal{H}$ with Gram operator $S = (I + T^2)^{-1}$. Then $\sqrt{S}(\mathcal{H}) \subseteq \mathcal{D}(T)$, i.e., for every $y \in \mathcal{H}$, the vector $\sqrt{S}\, y$ lies in $\mathcal{D}(T)$.
-</div>
-
-<div class="thm-proof">
-<span class="thm-header">Proof.</span>
-The proof proceeds through polynomial approximation and a closed-graph argument.
-
-<em>Step 1: Polynomial approximation.</em> By the Stone&ndash;Weierstrass theorem, there exist polynomials $p_n$ such that $p_n(t) \to \sqrt{t}$ uniformly on $[0, \|S\|] \subseteq [0, 1]$. The CFC gives $p_n(S) \to \sqrt{S}$ in operator norm.
-
-<em>Step 2: Each $p_n(S)$ maps into $\mathcal{D}(T)$.</em> Since $S = R(-i)R(i)$ and each resolvent maps $\mathcal{H}$ into $\mathcal{D}(T)$, we have $S(\mathcal{H}) \subseteq \mathcal{D}(T)$. By induction, $S^k(\mathcal{H}) \subseteq \mathcal{D}(T)$ for all $k \geq 1$. Hence $p_n(S)y \in \mathcal{D}(T)$ for all $y$ (the constant term maps into $\mathcal{H}$ but can be handled by writing $p_n(t) = p_n(0) + t \cdot q_n(t)$ and noting $S \cdot q_n(S)$ maps into $\mathcal{D}(T)$; alternatively, approximate $\sqrt{t}$ by polynomials vanishing at zero, which is possible since $\sqrt{0} = 0$).
-
-<em>Step 3: The energy identity.</em> For $x \in \mathcal{D}(T)$, the fundamental identity $(I + T^2)$ being the inverse of $S$ yields
-$$\|Tx\|^2 + \|x\|^2 = \langle x, (I + T^2)x \rangle = \langle x, S^{-1}x \rangle.$$
-Applied to $x_n = p_n(S)y \in \mathcal{D}(T)$, and using the commutation $Tp_n(S) = p_n(S)T$ on $\mathcal{D}(T)$ (which follows from $S$ commuting with $R(i)$ and hence with $T$ on $\mathcal{D}(T)$), one obtains
-$$\|Tx_n\|^2 + \|x_n\|^2 = \|S^{-1/2}x_n\|^2 \leq C\|y\|^2$$
-for a constant $C$ depending only on the polynomial approximation. Thus $(Tx_n)$ is a bounded sequence.
-
-<em>Step 4: Closed-graph convergence.</em> Since $x_n = p_n(S)y \to \sqrt{S}\,y$ in norm and $(Tx_n)$ is bounded, we can extract a weakly convergent subsequence $Tx_{n_k} \rightharpoonup z$. Because $T$ is self-adjoint and hence closed, its graph is closed, and the strong&ndash;weak closure of the graph of a closed operator coincides with the graph itself. Therefore $\sqrt{S}\,y \in \mathcal{D}(T)$ and $T\sqrt{S}\,y = z$.
-</div>
-
-<h3>4.3. The Bounded Transform</h3>
+<p>The resolvent is a contraction: for symmetric $T$ and $x\in\mathcal{D}(T)$ one has $\|(T - iI)x\| \ge \|x\|$, so writing $R(i)y = x$ gives $\|R(i)y\| = \|x\| \le \|(T-iI)x\| = \|y\|$, hence $\|R(i)\| \le 1$. Consequently the Gram resolvent satisfies $\|S\| = \|R(i)^*R(i)\| = \|R(i)\|^2 \le 1$ (the C*-identity, <code>CStarRing.norm_star_mul_self</code>), it is self-adjoint as a $A^*A$ form, and it is positive: $\langle x, Sx\rangle = \langle R(i)x, R(i)x\rangle = \|R(i)x\|^2 \ge 0$. Positivity in the spectral order (<code>star_mul_self_nonneg</code>) is what licenses the CFC square root.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Bounded Transform).</span>
-For a self-adjoint operator $T$ on $\mathcal{H}$, the <em>bounded transform</em> is
-$$B = T\sqrt{S} = T(I + T^2)^{-1/2},$$
-defined as the continuous linear map $y \mapsto T(\sqrt{S}\,y)$. By the domain mapping theorem, this is well-defined on all of $\mathcal{H}$.
+The <strong>Gram square root</strong> is $\sqrt{S} = \mathrm{CFC.sqrt}(S)$ (<code>gramSqrt</code>). Since $0 \le S \le I$, it satisfies $0 \le \sqrt{S} \le I$, $\sqrt{S}$ self-adjoint, and $(\sqrt{S})^2 = S$.
 </div>
 
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Boundedness of $B$).</span>
-The bounded transform $B$ is a bounded linear map with $\|B\| \leq 1$.
-</div>
+<p>A pivotal structural fact is that $R(i)$ and $R(-i)$ are adjoints of one another, $R(i)^* = R(-i)$, proved by the symmetric computation
+$$\langle R(-i)x, y\rangle = \langle x, R(i)y\rangle,$$
+which expands, using the resolvent identities $T(R(\pm i)w) = w \mp (\mp i)R(\pm i)w$ and the symmetry $\langle Tu, v\rangle = \langle u, Tv\rangle$ on the domain, into a cancellation of the two cross terms $\overline{i}\langle u,v\rangle + i\langle u,v\rangle = 0$ (since $\overline{i} = -i$). From this, $S y = R(-i)(R(i)y)$ and both factors map $H$ into $\mathcal{D}(T)$, so $S$ maps $H \to \mathcal{D}(T)$.</p>
 
-<div class="thm-proof">
-<span class="thm-header">Proof.</span>
-The energy identity gives, for all $y \in \mathcal{H}$,
-$$\|By\|^2 + \|\sqrt{S}\,y\|^2 = \|T\sqrt{S}\,y\|^2 + \|\sqrt{S}\,y\|^2 = \langle \sqrt{S}\,y, (I + T^2)\sqrt{S}\,y \rangle = \langle \sqrt{S}\,y, S^{-1}\sqrt{S}\,y \rangle.$$
-Now $S^{-1}\sqrt{S} = S^{-1/2}$ (since $\sqrt{S}$ is the CFC image of $t \mapsto \sqrt{t}$ and $S^{-1}$ corresponds to $t \mapsto t^{-1}$, valid on the range of $S$), and $\langle \sqrt{S}\,y, S^{-1/2}y \rangle = \langle S^{1/2}y, S^{-1/2}y\rangle = \|y\|^2$ by the CFC functional calculus identities. Therefore
-$$\|By\|^2 + \|\sqrt{S}\,y\|^2 = \|y\|^2,$$
-which immediately gives $\|By\|^2 \leq \|y\|^2$, i.e., $\|B\| \leq 1$. The identity $\|By\|^2 = \|y\|^2 - \|\sqrt{S}\,y\|^2$ also shows $B$ is bounded and explicitly relates its action to the "energy partition" between $T$ and the identity.
-</div>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Self-Adjointness of $B$).</span>
-The bounded transform $B = T(I + T^2)^{-1/2}$ is self-adjoint: $B^* = B$.
+<div class="thm-env thm-lemma">
+(Commutation.) $S$ commutes with $R(i)$, and consequently $\sqrt{S}$ commutes with $R(i)$ and with $S$.
 </div>
 
 <div class="thm-proof">
-<span class="thm-header">Proof.</span>
-We must show $\langle Bx, y \rangle = \langle x, By \rangle$ for all $x, y \in \mathcal{H}$. Writing $B = T\sqrt{S}$,
-$$\langle Bx, y \rangle = \langle T\sqrt{S}\,x, y \rangle.$$
-Since $\sqrt{S}\,x \in \mathcal{D}(T)$ and $\sqrt{S}\,y \in \mathcal{D}(T)$ by the domain mapping theorem, and $T$ is self-adjoint, we need to relate $\langle T\sqrt{S}\,x, y \rangle$ to $\langle x, T\sqrt{S}\,y \rangle$. The key is that $\sqrt{S}$ is self-adjoint (it is the CFC image of a real-valued function, so $(\sqrt{S})^* = \sqrt{S}$) and commutes with $T$ on $\mathcal{D}(T)$ (since $\sqrt{S}$ is a norm limit of polynomials in $S$, and $S$ commutes with $T$ on $\mathcal{D}(T)$). Therefore:
-$$\langle T\sqrt{S}\,x, y \rangle = \langle T\sqrt{S}\,x, \sqrt{S}\,(\sqrt{S})^{-1}y \rangle$$
-is not quite right — we use a different route. Since $\sqrt{S}$ is bounded and self-adjoint,
-$$\langle T\sqrt{S}\,x, y \rangle = \langle \sqrt{S}\,x, Ty\rangle$$
-holds when $y \in \mathcal{D}(T)$, but $y$ is arbitrary. Instead, consider: for $x, y \in \mathcal{H}$, set $u = \sqrt{S}\,x$, $v = \sqrt{S}\,y$, both in $\mathcal{D}(T)$. Then
-$$\langle Bx, y \rangle = \langle Tu, y \rangle \quad \text{and} \quad \langle x, By \rangle = \langle x, Tv \rangle.$$
-Using $(\sqrt{S})^* = \sqrt{S}$: $\langle Tu, y \rangle = \langle Tu, \sqrt{S}\,(\sqrt{S})^{-1}y \rangle$. More directly, since $\sqrt{S}$ is injective with dense range and self-adjoint, we argue via approximation and the self-adjointness of $T$:
-$$\langle Bx, y \rangle = \langle T\sqrt{S}\,x, y \rangle = \langle \sqrt{S}\,T\sqrt{S}\,x, (\sqrt{S})^{-1}y \rangle$$
-but this requires $y$ in the range of $\sqrt{S}$, which is dense. By density and continuity of $B$, the identity $\langle Bx, y \rangle = \langle x, By \rangle$ extends to all $y$. Formally: for $y = \sqrt{S}\,w$ (dense in $\mathcal{H}$),
-$$\langle T\sqrt{S}\,x, \sqrt{S}\,w \rangle = \langle \sqrt{S}\,T\sqrt{S}\,x, w \rangle = \langle T\sqrt{S}\,\sqrt{S}\,x, w \rangle = \langle TS\,x, w \rangle$$
-using $\sqrt{S}\,T = T\sqrt{S}$ on $\mathcal{D}(T)$ and $\sqrt{S}\,x \in \mathcal{D}(T)$. By symmetry, $\langle x, T\sqrt{S}\,\sqrt{S}\,w \rangle = \langle x, TS\,w \rangle$. Now $TS$ maps $\mathcal{H} \to \mathcal{H}$ since $S(\mathcal{H}) \subseteq \mathcal{D}(T)$, and $TS$ is self-adjoint: $\langle TSx, w \rangle = \langle Sx, Tw \rangle = \langle x, STw \rangle = \langle x, TSw \rangle$ using self-adjointness of both $S$ and $T$ and their commutation on appropriate domains. Hence $\langle Bx, y \rangle = \langle x, By \rangle$ on a dense set, and by continuity, everywhere.
+Resolvents at different points commute: the first resolvent identity
+$$R(z) - R(w) = (z - w)\, R(z)R(w)$$
+applied with $(z,w) = (-i, i)$ and with $(z,w) = (i,-i)$ gives two expressions for $R(-i) - R(i)$ that, after dividing by the nonzero scalar $z - w = 2i$ and using $-(a-b) = b-a$, force $R(-i)R(i) = R(i)R(-i)$. Then $S R(i) = R(-i)R(i)\,R(i) = R(i)\,R(-i)R(i) = R(i)S$ by associativity and this commutation. Since $\sqrt{S} = \mathrm{cfc}_{\mathbb{N}\mathbb{R}}(\sqrt{\cdot}, S)$ is a continuous-functional-calculus image of $S$, the CFC commutation lemma <code>Commute.cfcₙ_nnreal</code> propagates any commutation with $S$ to a commutation with $\sqrt{S}$; taking the function to be $\mathrm{NNReal.sqrt}$ yields both claims.
 </div>
 
-<h2>5. The Role in the Spectral Theorem Pipeline</h2>
+<p>The analytic heart is the proof that $\sqrt{S}$ maps all of $H$ — not merely $\mathcal{D}(T)$ — into $\mathcal{D}(T)$, so that $B := T\sqrt{S}$ is defined on $H$. The key quantitative input is the energy identity.</p>
 
-<p>
-The results of this module assemble into a precise pipeline for the unbounded spectral theorem, which is completed in the companion file <code>SpectralTheorem.lean</code>:
-</p>
+<div class="thm-env thm-lemma">
+(Energy identity.) For self-adjoint $T$ and $x \in \mathcal{D}(T)$,
+$$ \|Tx\|^2 + \|x\|^2 = \|(T - iI)x\|^2. $$
+</div>
 
-<p>
-<strong>Step 1.</strong> Given an unbounded self-adjoint operator $T$ on $\mathcal{H}$, form the Gram operator $S = (I + T^2)^{-1}$ (bounded, positive, self-adjoint).
-</p>
-<p>
-<strong>Step 2.</strong> Take $\sqrt{S}$ via the CFC. Prove $\sqrt{S}(\mathcal{H}) \subseteq \mathcal{D}(T)$ (Theorem 4, the domain mapping theorem — proved).
-</p>
-<p>
-<strong>Step 3.</strong> Form $B = T\sqrt{S}$, which is bounded with $\|B\| \leq 1$ and self-adjoint (Theorems 5 and 6 — proved).
-</p>
-<p>
-<strong>Step 4.</strong> Apply the bounded spectral theorem to $B$: obtain a PVM $E_B$ with $B = \int_{[-1,1]} \mu \, dE_B(\mu)$ (<strong>open</strong> — depends on <code>spectralPVM</code> and <code>bounded_spectral_theorem</code>).
-</p>
-<p>
-<strong>Step 5.</strong> Define the PVM for $T$ by $E_T = E_B \circ \varphi^{-1}$ where $\varphi(\lambda) = \lambda(1 + \lambda^2)^{-1/2}$ is a homeomorphism $\mathbb{R} \to (-1,1)$. Then $T = \int_{\mathbb{R}} \lambda \, dE_T(\lambda)$ (handled in <code>SpectralTheorem.lean</code>, contingent on Step 4).
-</p>
+<div class="thm-proof">
+Expand $\|Tx - ix\|^2 = \|Tx\|^2 + \|ix\|^2 - 2\,\mathrm{Re}\langle Tx, ix\rangle$. Now $\|ix\| = \|x\|$, and the cross term vanishes: $\langle Tx, ix\rangle = i\langle Tx, x\rangle$, while $\langle Tx, x\rangle$ is real because $\langle Tx, x\rangle = \langle x, Tx\rangle = \overline{\langle Tx, x\rangle}$ by symmetry. Hence $\mathrm{Re}(i \cdot \text{real}) = 0$ and the identity follows. In Lean the realness is extracted via $\mathrm{conj}$-symmetry of the inner product (<code>inner_conj_symm</code>) giving $\mathrm{Im}\langle x, Tx\rangle = 0$, and $\mathrm{Re}(i z) = -\mathrm{Im}(z)$ via <code>RCLike.I_mul_re</code>.
+</div>
 
-<p>
-The energy identity $\|By\|^2 + \|\sqrt{S}\,y\|^2 = \|y\|^2$ plays a dual role: it proves boundedness of $B$ in Step 3, and in Step 5 it encodes the change-of-variables formula. If $\lambda \in \sigma(T)$ and $\mu = \varphi(\lambda) = \lambda(1 + \lambda^2)^{-1/2} \in \sigma(B)$, then $\mu^2 + (1 + \lambda^2)^{-1} = 1$, which is exactly the energy identity at the spectral level.
-</p>
+<p>Restricting to $v \in \mathcal{D}(T)$ and applying the identity to $\sqrt{S}v$, the commutation lemmas let one rewrite $(T-iI)\sqrt{S}v = \sqrt{S}(T-iI)v$, and the inner-product computations
+$$\langle \sqrt{S}w, \sqrt{S}w\rangle = \langle w, Sw\rangle, \qquad \langle (T-iI)v, R(-i)v\rangle = \|v\|^2$$
+collapse the energy identity into the clean bound on the domain:</p>
 
-<h2>6. Connection to the Yang&ndash;Mills Mass Gap</h2>
+<div class="thm-env thm-lemma">
+(Energy norm on the domain.) For $v \in \mathcal{D}(T)$,
+$$ \|T(\sqrt{S}\,v)\|^2 + \|\sqrt{S}\,v\|^2 = \|v\|^2, $$
+and in particular $\|T(\sqrt{S}\,v)\| \le \|v\|$.
+</div>
 
-<p>
-The Yang&ndash;Mills mass gap problem asks: does the quantum Yang&ndash;Mills theory on $\mathbb{R}^4$ with compact simple gauge group $G$ have a mass gap $\Delta > 0$? Formally, this requires constructing a Hilbert space $\mathcal{H}$, a unitary representation of the Poincaré group, and a self-adjoint Hamiltonian $H$ with $H \geq 0$ and $\ker H = \mathbb{C}\Omega$ (the vacuum), such that $\sigma(H) \cap (0, \Delta) = \emptyset$.
-</p>
+<div class="thm-proof">
+Apply the energy identity to $\sqrt{S}v \in \mathcal{D}(T)$ (well-defined by <code>gramSqrt_maps_domain_to_domain</code>, itself proved by writing $x = R(i)w$ and commuting $\sqrt{S}$ past $R(i)$). Substitute $(T - iI)\sqrt{S}v = \sqrt{S}(T - iI)v$, replace $\|\sqrt{S}w\|^2$ by $\mathrm{Re}\langle w, Sw\rangle$ using $(\sqrt{S})^* \sqrt{S} = (\sqrt{S})^2 = S$, then use $S(T-iI)v = R(-i)v$ and $\langle(T-iI)v, R(-i)v\rangle = \|v\|^2$. The norm bound is then $\|T(\sqrt{S}v)\|^2 \le \|v\|^2$ since $\|\sqrt{S}v\|^2 \ge 0$, closed by <code>nonneg_le_nonneg_of_sq_le_sq</code>.
+</div>
 
-<p>
-The spectral theorem — whose bounded base case is the subject of this module — makes this condition precise: through the PVM decomposition $H = \int_0^\infty \lambda \, dE(\lambda)$, the mass gap $\Delta > 0$ is equivalent to $E((0, \Delta)) = 0$, meaning no quantum states exist with energy in the interval $(0, \Delta)$. The projection $E(\{0\})$ onto the vacuum is nonzero (it projects onto $\mathbb{C}\Omega$), and $E([\Delta, \infty))$ projects onto the subspace of massive excitations, but the interval $(0, \Delta)$ carries no spectral weight. Without the machinery of this file — without the PVM, without the bounded transform reducing $H$ (unbounded) to a bounded operator for which the spectral theorem applies — the statement "$\sigma(H) \cap (0, \Delta) = \emptyset$" would lack rigorous meaning.
-</p>
+<p>This uniform bound on the dense domain $\mathcal{D}(T)$ is precisely what a closed-graph / density argument needs: $T\sqrt{S}$, a priori defined on $\mathcal{D}(T)$, extends to a bounded operator on all of $H$ with norm $\le 1$. That extension is the bounded transform.</p>
 
-<h2>7. Formalization Status</h2>
+<div class="thm-env thm-definition">
+The <strong>bounded transform</strong> $B = T(I + T^2)^{-1/2}$ is realized as the continuous linear map <code>boundedTransformClm</code> sending $y \mapsto T(\sqrt{S}\,y)$, with well-definedness from $\sqrt{S}\colon H \to \mathcal{D}(T)$ and boundedness ($\|B\| \le 1$) from the energy identity. The bundled self-adjoint operator is <code>boundedTransform</code>.
+</div>
 
-<p>
-The formalization is summarized in the following table. Of the nine declarations, seven are fully verified in Lean 4 with 55 regression guards protecting against backsliding. The two open problems — <code>spectralPVM</code> and <code>bounded_spectral_theorem</code> — are the module's primary targets and together constitute the final link between Mathlib's algebraic CFC infrastructure and the measure-theoretic spectral decomposition.
-</p>
+<div class="thm-env thm-theorem">
+(Self-adjointness of the transform.) $B^* = B$, i.e. $\mathrm{star}(B) = B$.
+</div>
 
-<table style="width:100%; border-collapse: collapse; margin: 1em 0;">
-<tr style="border-bottom: 2px solid #333;">
-<th style="text-align:left; padding: 4px 8px;">Declaration</th>
-<th style="text-align:center; padding: 4px 8px;">Status</th>
-<th style="text-align:center; padding: 4px 8px;">Difficulty</th>
-</tr>
-<tr style="border-bottom: 1px solid #ccc;">
-<td style="padding: 4px 8px;"><code>spectrum_real</code></td>
-<td style="text-align:center; padding: 4px 8px;">proved</td>
-<td style="text-align:center; padding: 4px 8px;">medium</td>
-</tr>
-<tr style="border-bottom: 1px solid #ccc;">
-<td style="padding: 4px 8px;"><code>spectrum_bounded</code></td>
-<td style="text-align:center; padding: 4px 8px;">proved</td>
-<td style="text-align:center; padding: 4px 8px;">easy</td>
-</tr>
-<tr style="border-bottom: 1px solid #ccc;">
-<td style="padding: 4px 8px;"><code>gramResolvent_comm_resolventAtI</code></td>
-<td style="text-align:center; padding: 4px 8px;">proved</td>
-<td style="text-align:center; padding: 4px 8px;">&mdash;</td>
-</tr>
-<tr style="border-bottom: 1px solid #ccc;">
-<td style="padding: 4px 8px;"><code>gramSqrt_maps_to_domain</code></td>
-<td style="text-align:center; padding: 4px 8px;">proved</td>
-<td style="text-align:center; padding: 4px 8px;">very hard</td>
-</tr>
-<tr style="border-bottom: 1px solid #ccc;">
-<td style="padding: 4px 8px;"><code>boundedTransformClm</code></td>
-<td style="text-align:center; padding: 4px 8px;">proved</td>
-<td style="text-align:center; padding: 4px 8px;">hard</td>
-</tr>
-<tr style="border-bottom: 1px solid #ccc;">
-<td style="padding: 4px 8px;"><code>boundedTransformClm_isSelfAdjoint</code></td>
-<td style="text-align:center; padding: 4px 8px;">proved</td>
-<td style="text-align:center; padding: 4px 8px;">hard</td>
-</tr>
-<tr style="border-bottom: 1px solid #ccc;">
-<td style="padding: 4px 8px;"><code>boundedTransform</code></td>
-<td style="text-align:center; padding: 4px 8px;">proved</td>
-<td style="text-align:center; padding: 4px 8px;">hard</td>
-</tr>
-<tr style="border-bottom: 1px solid #ccc;">
-<td style="padding: 4px 8px;"><code>spectralPVM</code></td>
-<td style="text-align:center; padding: 4px 8px;"><strong>open</strong></td>
-<td style="text-align:center; padding: 4px 8px;">hard</td>
-</tr>
-<tr style="border-bottom: 1px solid #ccc;">
-<td style="padding: 4px 8px;"><code>bounded_spectral_theorem</code></td>
-<td style="text-align:center; padding: 4px 8px;"><strong>open</strong></td>
-<td style="text-align:center; padding: 4px 8px;">very hard</td>
-</tr>
-</table>
+<div class="thm-proof">
+On the dense domain one verifies $\langle Bx, y\rangle = \langle x, By\rangle$ from $T$ self-adjoint, $\sqrt{S}$ self-adjoint, and $\sqrt{S}$ commuting with $T$ on $\mathcal{D}(T)$ (a consequence of $\sqrt{S}$ commuting with $R(i)$). Concretely $\langle T\sqrt{S}x, y\rangle = \langle \sqrt{S}x, \ldots\rangle$ threads the commutation $T\sqrt{S} = \sqrt{S}\,T$ on the domain through the symmetry of $T$ and self-adjointness of $\sqrt{S}$; density extends the identity from $\mathcal{D}(T)$ to all of $H$, and continuity of $B$ closes it. Hence $B$ is a bounded self-adjoint contraction, the input required by the bounded spectral theorem.
+</div>
+
+<p>With $B$ in hand the program closes as intended: $B$ is bounded self-adjoint with $\|B\| \le 1$, so $\sigma(B) \subseteq [-1,1]$; the bounded PVM $E_B$ of the previous section gives $B = \int \lambda\, dE_B(\lambda)$; and inverting the transform $T = B(I - B^2)^{-1/2}$ transports $E_B$ to the spectral resolution $E_T$ of the unbounded $T$ via the change of variables $\lambda \mapsto \lambda(1-\lambda^2)^{-1/2}$ (Schmüdgen Prop. 10.2–10.3). That final transport is carried out in <code>SpectralTheorem.lean</code>; the present file delivers, fully proved, every analytic ingredient of the transform and, as axiomatized classical debt, the bounded PVM existence it feeds into.</p>
+
+<h2>Summary of formal status</h2>
+
+<p>The bounded-transform pipeline — resolvent contractivity, the Gram resolvent and its positivity, the CFC square root, the adjoint relation $R(i)^* = R(-i)$, the resolvent and square-root commutations, the energy identity, the domain-mapping of $\sqrt{S}$, the norm bound, and the self-adjointness of $B$ — is sorry-free and compiler-verified. The PVM existence (<code>spectralPVM_exists</code>) and the integration identity (<code>bounded_spectral_theorem</code>) rest on the explicit, labeled axiom <code>spectralPVM_exists_axiom</code> and are therefore classical results assumed here rather than formalized; we have flagged them as such above and have not represented them as independent Lean proofs. This separation keeps the proof debt visible and confined: downstream consumers inherit a fully proved bounded transform and a single, named axiom for the bounded spectral theorem.</p>
 
 <h2>References</h2>
-
 <ol>
-<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics, Vol. I: Functional Analysis</em>, Academic Press, 1972. <a href="https://doi.org/10.1016/B978-0-12-585001-8.X5001-6">doi:10.1016/B978-0-12-585001-8.X5001-6</a></li>
-<li>K. Schmüdgen, <em>Unbounded Self-adjoint Operators on Hilbert Space</em>, Springer, 2012. <a href="https://doi.org/10.1007/978-94-007-4753-1">doi:10.1007/978-94-007-4753-1</a></li>
-<li>J. B. Conway, <em>A Course in Functional Analysis</em> (2nd ed.), Springer, 1990. <a href="https://doi.org/10.1007/978-1-4757-4383-8">doi:10.1007/978-1-4757-4383-8</a></li>
-<li>J. von Neumann, "Allgemeine Eigenwerttheorie Hermitescher Funktionaloperatoren," <em>Math. Ann.</em> 102 (1930), 49&ndash;131. <a href="https://doi.org/10.1007/BF01782338">doi:10.1007/BF01782338</a></li>
-<li>R. V. Kadison and J. R. Ringrose, <em>Fundamentals of the Theory of Operator Algebras, Vol. I</em>, Academic Press, 1983.</li>
+<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics, Vol. I: Functional Analysis</em>, Academic Press, 1972. Ch. VII: spectral theorem for bounded self-adjoint operators via PVMs; Thms VII.1–VII.3. <a href="https://doi.org/10.1016/B978-0-12-585001-8.X5001-6">doi:10.1016/B978-0-12-585001-8.X5001-6</a></li>
+<li>K. Schmüdgen, <em>Unbounded Self-adjoint Operators on Hilbert Space</em>, Graduate Texts in Mathematics 265, Springer, 2012. Ch. 5: the bounded transform $B = T(I+T^2)^{-1/2}$; Props. 10.2–10.3 for the transport of the PVM. <a href="https://doi.org/10.1007/978-94-007-4753-1">doi:10.1007/978-94-007-4753-1</a></li>
+<li>J. B. Conway, <em>A Course in Functional Analysis</em>, 2nd ed., Springer, 1990. Ch. IX: spectral theorem via the continuous functional calculus and PVM construction. <a href="https://doi.org/10.1007/978-1-4757-4383-8">doi:10.1007/978-1-4757-4383-8</a></li>
+<li>R. V. Kadison and J. R. Ringrose, <em>Fundamentals of the Theory of Operator Algebras, Vol. I</em>, Academic Press, 1983. Ch. 5: C*-algebras and the continuous functional calculus, the foundation for the CFC approach. <a href="https://doi.org/10.1007/978-1-4612-2968-1">doi:10.1007/978-1-4612-2968-1</a></li>
+<li>J. von Neumann, <em>Allgemeine Eigenwerttheorie Hermitescher Funktionaloperatoren</em>, Math. Ann. <strong>102</strong> (1930), 49–131. The original spectral theorem for unbounded self-adjoint operators via PVMs and the resolvent method. <a href="https://doi.org/10.1007/BF01782338">doi:10.1007/BF01782338</a></li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

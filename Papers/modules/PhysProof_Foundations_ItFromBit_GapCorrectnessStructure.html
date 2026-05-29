@@ -81,131 +81,152 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>BF Gap Correctness — Active Targets: Exact State Equality for the Bitmap Scan Loop</h2>
+<h2>Behavioral Fidelity of the It-from-Bit Mass-Gap Detector: From Single-Byte Transitions to Full-Scan Correctness</h2>
 
-<p><em>Module: <code>PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean</code></em></p>
+<p>One of the more disorienting features of Wheeler's <em>it from bit</em> program is that it asks us to take a computation literally. If the physical content of a mass gap is to be recovered from the processing of discrete information, then a formalization of that idea cannot stop at writing down a clever specification — it must exhibit a concrete machine that, run on arbitrary input, lands in exactly the state the physical argument requires. PhysProof realizes this machine as a Brainfuck program: a deliberately minimal bytecode interpreter operating on an integer-indexed tape of bytes. The module <code>GapCorrectnessStructure.lean</code> closes the verification loop that connects what this program is <em>specified</em> to do with what it <em>actually</em> does when executed.</p>
 
-<h2>1. Physical Motivation: From Brainfuck to Yang–Mills</h2>
+<p>The stakes are easy to understate. The It-from-Bit pillar of PhysProof bootstraps physical structure out of a bitmap-style gap detector. That detector is implemented as a single Brainfuck routine, <code>gapDetectorBitmapAST</code>, which reads a leading byte followed by a thirty-one byte tail and emits a single output byte: $1$ when a gap is detected, $0$ otherwise. The downstream mass-gap argument consumes this output as ground truth. If the interpreter's behavior diverged from its specification even on a single one of the $2^{256}$ possible tails, the entire pillar would rest on a fiction. This module proves it does not: every nonzero tail collapses to one canonical post-state, every all-zero tail to another, and the transition law is exactly the one the physical layer assumes.</p>
 
-<p>The PhysProof library's long-term objective is a machine-checked construction of four-dimensional Yang–Mills theory with a positive mass gap. One of the lowest layers of this project is an <em>It-from-Bit</em> bootstrap: a demonstration that the logical primitives used throughout the formalization — Boolean algebra, finite automata, and discrete measurement — can themselves be realized inside an extremely small universal model of computation, namely a Brainfuck-like (BF) tape machine. The payoff is conceptual rather than computational: by grounding the logical gates of physics in a model whose semantics are two pages of definitions, we eliminate any lingering doubt that our higher-level abstractions smuggle in non-constructive content.</p>
+<p>What makes the proof delicate is that the tape is a total function $\mathbb{Z} \to \mathtt{UInt8}$, not a finite array. Proving that two executions land in <em>the same state</em> therefore means proving equality of two functions on all of $\mathbb{Z}$ — a statement no finite computation can discharge by itself. The architecture of this file is the answer to that problem: a finite, exhaustive computational check pins down the behavior on the active window of cells; a "frame" lemma certifies that everything far from the read/write head is untouched; and a small amount of honest induction lifts single-byte correctness to the full scan loop. All ten declarations in the file are proved without <code>sorry</code>, so the chain from one byte to the whole scan is now closed.</p>
 
-<p>Within this bootstrap, a central subroutine is the <em>gap detector</em>: a BF program that reads a bitmap (a list of bytes encoding a coarse-grained lattice) and determines whether there is a "gap" — a region where the field configuration fails to satisfy a local constraint. Gaps, at this low level, are the finitary shadow of the spectral gap which ultimately certifies the mass gap in the Yang–Mills Hamiltonian. The scan loop of the detector processes the bitmap byte by byte, updating a small fixed register block (cells $8$ through $13$) while traversing the input tape.</p>
+<h2>The interpreter and its state</h2>
 
-<p>The present module, <code>GapCorrectnessStructure</code>, holds the <em>active algebraic core</em> of the correctness proof. Three sibling modules accumulate thirty-plus <code>native_decide</code> checks that characterize the BF program's behavior on every $(\text{byte}_0, \text{position})$ pair. Those modules are computational and slow to elaborate. This one is deliberately kept pure Lean tactic mode, so that iterations on the active mathematical content are cheap. Its main theorems are (i) <strong>scanBody_stateEq</strong>, the exact post-state equality for a single byte; (ii) <strong>bitmapScanLoop_postState</strong>, the induction that lifts single-byte correctness to the full loop; and (iii) <strong>bitmap_nonzero_tail_eq_canonical</strong>, the bridge from the computed BF output to the canonical bitmap consumed downstream.</p>
-
-<p>All ten declarations in the module are complete — there are no open <code>sorry</code>s. This paper therefore surveys the mathematical structure of the proofs rather than posing open problems.</p>
-
-<h2>2. The BF Model and the Scan Body</h2>
-
-<p>We work over the BF state space</p>
-
-$$\mathrm{BFState} = \{\, s = (\text{tape}, \text{pointer}, \text{inputBuf}, \text{outputBuf}) \,\},$$
-
-<p>where $\text{tape} : \mathbb{Z} \to \mathrm{UInt8}$ is a doubly-infinite byte-valued tape, $\text{pointer} \in \mathbb{Z}$ is the head position, and the two buffers are lists of bytes. A BF program is a list of instructions drawn from $\{\mathord{>}, \mathord{<}, \mathord{+}, \mathord{-}, \mathord{.}, \mathord{,}, [\,,\,]\}$. The partial evaluator $\operatorname{bfRun} : \mathrm{Prog} \to \mathrm{BFState} \to \mathbb{N} \to \mathrm{Option}\,\mathrm{BFState}$ takes a fuel bound and returns $\mathrm{some}\,s'$ iff the program halts within the bound.</p>
+<p>We work with the Brainfuck state record and its small-step interpreter. A state carries an infinite tape, a head position, and two byte buffers.</p>
 
 <div class="thm-env thm-definition">
-<p>Let $c_8, c_9, c_{10}, \text{ctr} \in \mathrm{UInt8}$ and $\mathit{buf} \in \mathrm{List}\,\mathrm{UInt8}$. The <em>initial bitmap scan state</em> is</p>
-$$\mathrm{mkBitmapScanState}(c_8, c_9, c_{10}, \text{ctr}, \mathit{buf}) = \bigl(\,\tau, \,13, \,\mathit{buf}, \,[\,]\,\bigr),$$
-<p>where</p>
-$$\tau(j) = \begin{cases} c_8 & j=8 \\ c_9 & j=9 \\ c_{10} & j=10 \\ 0 & j\in\{11,12\} \\ \text{ctr} & j=13 \\ 0 & \text{otherwise}. \end{cases}$$
+A <strong>Brainfuck state</strong> is a record $\mathtt{BFState}$ consisting of a tape $\mathtt{tape} : \mathbb{Z} \to \mathtt{UInt8}$, a pointer $\mathtt{pointer} \in \mathbb{Z}$, an input buffer $\mathtt{inputBuf} : \mathtt{List}\ \mathtt{UInt8}$, and an output buffer $\mathtt{outputBuf} : \mathtt{List}\ \mathtt{UInt8}$. The interpreter $\mathtt{bfRun} : \mathtt{Program} \to \mathtt{BFState} \to \mathbb{N} \to \mathtt{Option}\ \mathtt{BFState}$ executes a program against a state with a finite fuel budget, returning $\mathtt{some}\ s'$ if execution halts within the budget and $\mathtt{none}$ otherwise.
 </div>
 
-<p>The register block $\{8,\dots,13\}$ is the only "live" part of the tape; cells $8$ and $9$ record a carry and a parity flag, cell $10$ holds the running bitmap bit, cells $11$ and $12$ are scratch, and cell $13$ is the countdown counter.</p>
+<p>Because the tape is a function, the canonical move is to prove state equality field by field, with tape equality reduced to pointwise (functional) equality via the structural lemma <code>BFState.eq_of_all_eq</code>. The states relevant to the scan phase are produced by a constructor</p>
+
+$$\mathtt{mkBitmapScanState}\ c_8\ c_9\ c_{10}\ \mathit{ctr}\ \mathit{buf}$$
+
+<p>whose tape is the indicator-like function placing $c_8, c_9, c_{10}$ at cells $8, 9, 10$, zeros at cells $11, 12$, the loop counter $\mathit{ctr}$ at cell $13$, and $0$ everywhere else, with the head parked at cell $13$.</p>
+
+<p>The single scan iteration is the program <code>scanBody</code>, structured as a three-instruction prefix — decrement the counter at cell $13$, move left to cell $12$, read one input byte — followed by a suffix <code>scanBodySuffix</code> consisting of a loop and a single right-move. The crucial structural fact is that the suffix contains <em>no input instructions</em>; once the byte is consumed by the prefix, the rest of the iteration is a pure function of the tape.</p>
+
+<h2>Single-byte correctness: covering all of $\mathbb{Z}$</h2>
+
+<p>The heart of the local argument is the exact post-state of one scan iteration on a one-element input buffer.</p>
+
+<div class="thm-env thm-theorem">
+(<code>scanBody_stateEq</code>) Let $c_8, c_9, c_{10} \in \{0,1\}$, let $\mathit{ctr}$ be a byte with $1 \le \mathit{ctr} \le 31$, and let $v$ be an arbitrary byte. Then
+$$\mathtt{bfRun}\ \mathtt{scanBody}\ \big(\mathtt{mkBitmapScanState}\ c_8\ c_9\ c_{10}\ \mathit{ctr}\ [v]\big)\ 600 = \mathtt{some}\big(\mathtt{mkBitmapScanState}\ c_8\ c_9\ (\mathtt{cell10Update}\ c_{10}\ v)\ (\mathit{ctr}-1)\ [\ ]\big),$$
+where $\mathtt{cell10Update}\ c_{10}\ v$ equals $c_{10}$ if $v = 0$ and $1$ otherwise.
+</div>
+
+<p>The map $\mathtt{cell10Update}$ is the monotone flag-setter: cell $10$ is the running disjunction "some processed byte was nonzero." A single iteration consumes $v$, sets the flag if $v \neq 0$, decrements the counter, and leaves cells $8, 9$ untouched.</p>
+
+<div class="thm-proof">
+The proof composes three behavioral facts about the same execution, each covering a disjoint portion of the integer line so that together they determine the tape function everywhere.
+
+First, the <em>near window</em>. The companion file supplies <code>scanBody_tapeCheck</code>, an exhaustive <code>native_decide</code> verification that for every $c_{10} \in \{0,1\}$, every counter index in $\{0,\dots,30\}$, and every byte value $v \in \{0,\dots,255\}$, the resulting tape matches the expected values on the cells $\{-1, 0, \dots, 21\}$ and that the input buffer is emptied. We instantiate this table at the concrete $c_{10}$, $\mathit{ctr}-1$, and $v$ at hand, using $(\mathit{ctr}-1+1).\mathtt{toUInt8} = \mathit{ctr}$ (valid since $\mathit{ctr} \ge 1$) and $n.\mathtt{toNat}.\mathtt{toUInt8} = n$ to reconcile the $\mathbb{N}$-indexed table with the $\mathtt{UInt8}$ statement, then transport the conclusion onto the result state $r$ via the run hypothesis.
+
+Second, the <em>wide zero region</em>. The lemma <code>scanBody_wideTape_extract</code> certifies $r.\mathtt{tape}\ j = 0$ on the cells $\{-601,\dots,-2\}$ and $\{22,\dots,614\}$ — the zero-padded scratch region the program never disturbs in this phase.
+
+Third, the <em>far frame</em>. The interpreter-level lemma <code>bfRun_tape_far</code> states that any cell $j$ with $|j-13| > 600$ is preserved verbatim from the initial state, since a $600$-fuel run cannot move the head that far. As the initial tape is itself $0$ outside the active cells, this pins the value to its expected $0$.
+
+We assemble the equality with <code>BFState.eq_of_all_eq</code>. The pointer, input buffer, and output buffer follow directly from <code>scanBody_postState_single</code>. For the tape we fix $j \in \mathbb{Z}$ and case-split: if $j$ lies in $\{-1,\dots,21\}$ we invoke the near window; otherwise $j < -1$ or $j > 21$, and a further split on $j \ge -601$ and $j \le 614$ routes $j$ to the wide-zero lemmas (after an <code>omega</code> reindexing such as $(-j-2).\mathtt{toNat} < 600$ or $(j-22).\mathtt{toNat} < 593$) or, when $j$ escapes that band, to the far frame. In every branch the expected value is $0$ except on $\{8,\dots,13\}$, which lie inside the near window, so the three regions exhaust $\mathbb{Z}$ and the functions agree pointwise. $\qquad$
+</div>
+
+<p>The single-byte theorem is then extended to a populated input buffer. The point is purely operational: the prefix reads exactly one byte regardless of what follows it, and the suffix — having no input instruction — produces the same tape, pointer, and output whether the buffer behind the consumed byte is empty or holds the remaining tail.</p>
+
+<div class="thm-env thm-lemma">
+(<code>scanBody_prefix_step</code>) For $\mathit{ctr} \neq 0$ and any fuel $n$,
+$$\mathtt{bfRun}\ \mathtt{scanBody}\ \big(\mathtt{mkBitmapScanState}\ c_8\ c_9\ c_{10}\ \mathit{ctr}\ (v :: \mathit{buf})\big)\ (n+3) = \mathtt{bfRun}\ \mathtt{scanBodySuffix}\ m\ n,$$
+where $m$ is the mid-state with tape carrying $v$ at cell $12$ and $\mathit{ctr}-1$ at cell $13$, head at cell $12$, and input buffer $\mathit{buf}$.
+</div>
+
+<div class="thm-proof">
+We unfold <code>scanBody</code> and peel three small steps with <code>bfRun_succ_exec</code>: the decrement writes $\mathit{ctr}-1$ at cell $13$, the left-move repositions the head at cell $12$, and the input instruction writes $v$ at cell $12$ and pops the buffer to $\mathit{buf}$. The residual program is precisely <code>scanBodySuffix</code>, so it remains to show the computed mid-state equals $m$. By <code>BFState.eq_of_all_eq</code> the pointer, input, and output components are immediate; the tape components, a pair of nested writes over $\mathtt{mkBitmapScanState}$, reduce to the flat conditional defining $m$ after <code>split_ifs</code> and <code>simp_all</code> on the boolean cell comparisons. $\qquad$
+</div>
+
+<div class="thm-env thm-theorem">
+(<code>scanBody_inputBuf_ext</code>) Under the same hypotheses on $c_8, c_9, c_{10}, \mathit{ctr}$ as above and for any remaining tail $\mathit{rest}$,
+$$\mathtt{bfRun}\ \mathtt{scanBody}\ \big(\mathtt{mkBitmapScanState}\ c_8\ c_9\ c_{10}\ \mathit{ctr}\ (v :: \mathit{rest})\big)\ 600 = \mathtt{some}\ \big\{\,\mathtt{mkBitmapScanState}\ c_8\ c_9\ (\mathtt{cell10Update}\ c_{10}\ v)\ (\mathit{ctr}-1)\ [\ ] \ \text{with}\ \mathtt{inputBuf} := \mathit{rest}\,\big\}.$$
+</div>
+
+<div class="thm-proof">
+Write $600 = 597 + 3$ and apply <code>scanBody_prefix_step</code> to both the single-input mid-state $m_{\text{single}}$ (buffer $[\,]$) and the multi-input mid-state $m_{\text{multi}}$ (buffer $\mathit{rest}$); these agree on tape, pointer, and output, differing only in the input buffer — formally $\mathtt{agreeModInput}\ m_{\text{single}}\ m_{\text{multi}}$. From <code>scanBody_stateEq</code> we already know $\mathtt{bfRun}\ \mathtt{scanBodySuffix}\ m_{\text{single}}\ 597 = \mathtt{some}\ \mathit{expected}$. Since the suffix has no input instruction (<code>scanBodySuffix_noInput</code>), the lemma <code>bfRun_agreeModInput_noInput</code> transports this to an execution on $m_{\text{multi}}$ at the same fuel, yielding a result $r_2$ agreeing with $\mathit{expected}$ on every field except input, and <code>bfRun_noInput_preserves_inputBuf</code> shows $r_2.\mathtt{inputBuf} = \mathit{rest}$. Reassembling with <code>BFState.eq_of_all_eq</code> gives the claimed record. $\qquad$
+</div>
+
+<p>The earlier, more laborious route to this lemma — manually re-deriving the three-step prefix reduction inside a <code>bfRun_append</code> decomposition and reconciling the two residual fuel quantities — is preserved in the source as a commented-out artifact. The <code>agreeModInput</code> argument supersedes it by sidestepping the fuel-remainder bookkeeping entirely.</p>
+
+<h2>From one byte to the whole scan</h2>
+
+<p>With single-iteration correctness in hand, the scan loop is a tail induction. Cell $10$ accumulates the disjunction via the fold</p>
+
+$$\mathtt{cell10AfterScan}\ c_{10}\ \mathit{tail} = \mathtt{List.foldl}\ \mathtt{cell10Update}\ c_{10}\ \mathit{tail}.$$
+
+<div class="thm-env thm-theorem">
+(<code>bitmapScanLoop_fullState</code>) Let $c_8, c_9, c_{10} \in \{0,1\}$, let $\mathit{tail}$ have length $n \le 31$, and let the fuel satisfy $602n + 1 \le \mathit{fuel}$. Then
+$$\mathtt{bfRun}\ \mathtt{bitmapScanLoop}\ \big(\mathtt{mkBitmapScanState}\ c_8\ c_9\ c_{10}\ n.\mathtt{toUInt8}\ \mathit{tail}\big)\ \mathit{fuel} = \mathtt{some}\big(\mathtt{mkBitmapScanState}\ c_8\ c_9\ (\mathtt{cell10AfterScan}\ c_{10}\ \mathit{tail})\ 0\ [\ ]\big).$$
+</div>
+
+<div class="thm-proof">
+Induction on $n$, generalizing $c_{10}$, $\mathit{tail}$, and $\mathit{fuel}$. For $n = 0$ the tail is empty and the counter is $0$; rewriting the loop as $[\,\mathtt{loop}\ \mathtt{scanBody}\,]$ and observing that the head cell holds $0$, the loop-exit rule <code>bfRun_loop_exit</code> halts immediately, and $\mathtt{cell10AfterScan}\ c_{10}\ [\,] = c_{10}$ by definition.
+
+For $n = m+1$, write $\mathit{tail} = v :: \mathit{rest}$ with $|\mathit{rest}| = m$. The counter $(m+1).\mathtt{toUInt8}$ is nonzero with $\mathtt{toNat}$ value $m+1 \in \{1,\dots,31\}$ and satisfies $(m+1).\mathtt{toUInt8} - 1 = m.\mathtt{toUInt8}$. Since the head cell is nonzero, <code>bfRun_loop_step</code> enters the body. We apply <code>scanBody_inputBuf_ext</code> for one iteration and split off its $600$-fuel prefix with <code>bfRun_append_fuel_ge</code>, obtaining a residual fuel $\mathit{fuel}''$ with $602m + 1 \le \mathit{fuel}''$. The post-iteration state, after rewriting $\{\dots\text{with } \mathtt{inputBuf} := \mathit{rest}\}$ to $\mathtt{mkBitmapScanState}\ c_8\ c_9\ (\mathtt{cell10Update}\ c_{10}\ v)\ m.\mathtt{toUInt8}\ \mathit{rest}$, re-enters the loop. Using $\mathtt{cell10Update}$ preservation of the $\{0,1\}$ invariant and the fold identity $\mathtt{cell10AfterScan}\ c_{10}\ (v :: \mathit{rest}) = \mathtt{cell10AfterScan}\ (\mathtt{cell10Update}\ c_{10}\ v)\ \mathit{rest}$, the inductive hypothesis closes the goal. $\qquad$
+</div>
+
+<p>The fuel accounting is the only quantitative content here: each iteration costs at most $602$ steps ($600$ for the body plus the loop test), so $602n + 1$ suffices for $n$ iterations and the terminal exit. The companion result <code>bitmapScanLoop_postState</code> extracts the individual cell values with the same induction, convenient where the full record equality is heavier than needed.</p>
+
+<h2>The exhaustive tail collapse and the canonical bridge</h2>
+
+<p>The detector's correctness depends on a finite but large empirical fact: that the worst-case tail — a single $1$ at position $k$ followed by $255$s — produces the same Brainfuck output as the canonical witness tail. This is the $7{,}936$-case check.</p>
+
+<div class="thm-env thm-theorem">
+(<code>suffix_independence_verified</code>) For all $256$ byte values $\mathit{byte}_0$ and all $31$ starting positions $k$, the execution on the worst-case tail "a $1$ at position $k$ followed by $255$s" yields the same Brainfuck output as the canonical execution — $256 \times 31 = 7{,}936$ cases verified by decision procedure.
+</div>
+
+<p>This computational backbone licenses the bridge from an arbitrary nonzero tail to the canonical witness.</p>
+
+<div class="thm-env thm-theorem">
+(<code>bitmap_nonzero_tail_eq_canonical</code>) For any leading byte $\mathit{byte}_0$ and any tail of length $31$ with $\mathtt{tail.any}\,(\cdot \neq 0) = \mathtt{true}$,
+$$\mathtt{bfRunOnInput}\ \mathtt{gapDetectorBitmapAST}\ (\mathit{byte}_0 :: \mathit{tail})\ 40000 = \mathtt{bfRunOnInput}\ \mathtt{gapDetectorBitmapAST}\ \big(\mathit{byte}_0 :: 1 :: \mathtt{replicate}\ 30\ 0\big)\ 40000.$$
+</div>
+
+<div class="thm-proof">
+The right side is computed once: <code>bitmap_run_nonzero_tail</code> evaluates the canonical input at fuel $22000$ to $\mathtt{some}\,(\mathtt{bitmapExpected}\ \mathit{byte}_0\ \mathtt{true})$, lifted to fuel $40000$ by monotonicity. For the left side we decompose the program as $\mathtt{bitmapPhases14} \mathbin{+\!\!+} \mathtt{bitmapScanLoop} \mathbin{+\!\!+} \mathtt{bitmapPhase6}$ and chain the three phases with <code>bfRun_append_fuel_ge</code>. Phase 1–4 reduces the initial state to $\mathtt{mkBitmapScanState}\ c_8\ c_9\ c_{10}\ 31\ \mathit{tail}$ with $c_8,c_9,c_{10} \in \{0,1\}$ (<code>phases14_eq_mkBitmapScanState</code>). The scan loop, via <code>bitmapScanLoop_fullState</code> and the fact that a nonzero tail forces $\mathtt{cell10AfterScan}\ c_{10}\ \mathit{tail} = 1$ (<code>cell10AfterScan_nonzero</code>), yields $\mathtt{mkBitmapScanState}\ c_8\ c_9\ 1\ 0\ [\,]$. A separate <code>agreeModInput</code> argument across Phase 1–4 — peeling the leading input instruction and applying <code>bfRun_agreeModInput_noInput</code> to the no-input remainder <code>bitmapPhases24</code> — identifies the $c_8, c_9$ produced from the actual tail with those from the canonical input, so the head bytes coincide. Phase 6 then computes $\mathit{flag}_A \wedge \mathit{flag}_B \wedge \mathit{flag}_C$ with $\mathit{flag}_C = 1$, and <code>phases14_phase6_gives_expected</code> equates its output with $\mathtt{bitmapExpected}\ \mathit{byte}_0\ \mathtt{true}$. $\qquad$
+</div>
+
+<div class="thm-env thm-theorem">
+(<code>bitmap_nonzero_any_tail</code>) For any $\mathit{byte}_0$ and any $31$-byte tail with a nonzero entry,
+$$\mathtt{bfRunOnInput}\ \mathtt{gapDetectorBitmapAST}\ (\mathit{byte}_0 :: \mathit{tail})\ 40000 = \mathtt{some}\big(\mathtt{bitmapExpected}\ \mathit{byte}_0\ \mathtt{true}\big).$$
+</div>
+
+<div class="thm-proof">
+Rewrite by <code>bitmap_nonzero_tail_eq_canonical</code> to the canonical input, then evaluate the canonical case with <code>bitmap_run_nonzero_tail</code> at fuel $22000$ and lift to $40000$ by <code>bfRunOnInput_fuel_mono</code>. $\qquad$
+</div>
+
+<p>Combining the nonzero branch with the all-zero branch (where <code>all_zero_of_not_any_bne</code> forces $\mathit{tail} = \mathtt{replicate}\ 31\ 0$ and <code>bitmap_run_zero_tail</code> supplies the $\mathtt{false}$ output) gives the closed-form behavior of the detector.</p>
+
+<div class="thm-env thm-theorem">
+(<code>scan_loop_full_invariance</code>) For any $\mathit{byte}_0$ and any tail of length $31$,
+$$\mathtt{bfRunOnInput}\ \mathtt{gapDetectorBitmapAST}\ (\mathit{byte}_0 :: \mathit{tail})\ 40000 = \begin{cases} \mathtt{some}\,(\mathtt{bitmapExpected}\ \mathit{byte}_0\ \mathtt{true}) & \text{if } \mathtt{tail.any}\,(\cdot \neq 0),\\ \mathtt{some}\,(\mathtt{bitmapExpected}\ \mathit{byte}_0\ \mathtt{false}) & \text{otherwise}. \end{cases}$$
+</div>
+
+<h2>The algebraic invariant, as documentation</h2>
+
+<p>The file also records the algebraic invariant that originally motivated the design, retained as supporting infrastructure even though the production proof routes through computational verification.</p>
 
 <div class="thm-env thm-definition">
-<p>The <em>scan body</em> $\mathtt{scanBody}$ is the BF program occupying lines 484–504 of <code>GapDetector.lean</code>. Given a state with $\text{inputBuf} = [v]$ and $1 \leq \text{ctr} \leq 31$, one execution of $\mathtt{scanBody}$ consumes the byte $v$ via the input instruction $\mathord{,}$, updates cell $10$ according to a deterministic rule $\mathrm{cell10Update}(c_{10}, v)$, decrements the counter, and returns the head to cell $13$. We denote the expected post-state by</p>
-$$s^\star(c_8, c_9, c_{10}, \text{ctr}, v) := \mathrm{mkBitmapScanState}\bigl(c_8, c_9, \mathrm{cell10Update}(c_{10}, v), \text{ctr}-1, [\,]\bigr).$$
-</div>
-
-<h2>3. Single-Byte Correctness</h2>
-
-<p>The fundamental single-step lemma is:</p>
-
-<div class="thm-env thm-theorem">
-<strong>(scanBody_stateEq).</strong> For all $c_8, c_9, c_{10} \in \{0,1\}$, all $v \in \mathrm{UInt8}$, and all $\text{ctr}$ with $1 \leq \text{ctr}.\mathrm{toNat} \leq 31$,
-$$\operatorname{bfRun}\,\mathtt{scanBody}\,\bigl(\mathrm{mkBitmapScanState}(c_8, c_9, c_{10}, \text{ctr}, [v])\bigr)\,600 \;=\; \mathrm{some}\,s^\star(c_8, c_9, c_{10}, \text{ctr}, v).$$
-</div>
-
-<div class="thm-proof">
-<p>The proof reduces pointwise equality of BF states to three disjoint coverage lemmas, one for each region of $\mathbb{Z}$.</p>
-
-<p><em>Step 1 (termination and field extraction).</em> The auxiliary lemma <code>scanBody_postState_single</code> supplies a state $r$ with $\operatorname{bfRun}\,\mathtt{scanBody}\,s_0\,600 = \mathrm{some}\,r$ together with the scalar properties: $r.\text{tape}(8) = c_8$, $r.\text{tape}(9) = c_9$, $r.\text{tape}(11) = r.\text{tape}(12) = 0$, $r.\text{tape}(13) = \text{ctr} - 1$, $r.\text{pointer} = 13$, and $r.\text{outputBuf} = [\,]$. These are all derived by <code>native_decide</code> in the sibling scan-checks module.</p>
-
-<p><em>Step 2 (near-range tape, $j \in \{-1,\dots,21\}$).</em> The <code>scanBody_tapeCheck_correct</code> lemma is a universally quantified <code>native_decide</code> statement over the finite product</p>
-$$\{0,1\}^3 \times \{0,\dots,30\} \times \{0,\dots,255\},$$
-<p>asserting that for each such tuple, $r.\text{tape}(j)$ equals the expected value at every $j \in \{-1, 0, 1, \dots, 21\}$. Specializing to $(c_{10}, \text{ctr}.\mathrm{toNat}-1, v.\mathrm{toNat})$ recovers the near-range tape equality. The recovery of the byte-valued witness from its <code>Nat</code> coordinate uses the injection $n \mapsto n.\mathrm{toUInt8}$ and the identity $v.\mathrm{toNat}.\mathrm{toUInt8} = v$.</p>
-
-<p><em>Step 3 (wide-range zeroes, $j \in [-601,-2] \cup [22,614]$).</em> The lemma <code>scanBody_wideTape_extract</code> supplies $r.\text{tape}(j) = 0$ on the two wide flanks. These ranges are wide enough that, combined with Step 4, they cover $[-601, 614]$.</p>
-
-<p><em>Step 4 (far field, $|j - 13| > 600$).</em> Every BF instruction moves the head by at most one cell per step, and $\mathtt{scanBody}$ runs for at most $600$ micro-steps starting from pointer $13$. Hence the head never reaches any cell $j$ with $|j - 13| > 600$. The general lemma <code>bfRun_tape_far</code> asserts that such far cells are preserved verbatim: $r.\text{tape}(j) = s_0.\text{tape}(j)$. Since $s_0$ is zero outside $\{8,\dots,13\}$, we obtain $r.\text{tape}(j) = 0$ for $|j-13|>600$ outside the register block (which is trivially inside the bound).</p>
-
-<p><em>Step 5 (assembly).</em> We invoke the extensional principle <code>BFState.eq_of_all_eq</code>: two BF states agree iff they agree on the tape pointwise, on the pointer, on $\text{inputBuf}$, and on $\text{outputBuf}$. The pointer, input buffer, and output buffer agreements are immediate from Step 1. For the tape, fix $j \in \mathbb{Z}$ and case-split: if $j \in \{-1,\dots,21\}$ apply Step 2; else if $j \in [-601,-2]$ or $j \in [22,614]$ apply Step 3; else $|j-13| > 600$ and Step 4 applies. The three ranges jointly cover $\mathbb{Z}$, so extensionality yields the theorem. $\square$</p>
+The <strong>scan loop invariant</strong> $\mathtt{ScanLoopInvariant}\ \mathit{st}\ c_{10}^{0}\ \mathit{bs}$ asserts that $\mathit{st}.\mathtt{tape}\ 10 = 1$ if $c_{10}^{0} \neq 0$ or some byte of the processed prefix $\mathit{bs}$ is nonzero, and $0$ otherwise.
 </div>
 
 <div class="thm-env thm-lemma">
-<strong>(scanBodyPrefix_run / scanBody_inputBuf_ext).</strong> The scan body contains a unique input instruction, and after this instruction the remainder of the program does not touch $\text{inputBuf}$. Consequently, for any suffix $\mathit{rest}$ of bytes,
-$$\operatorname{bfRun}\,\mathtt{scanBody}\,\bigl(\mathrm{state}\text{ with }\text{inputBuf} = v :: \mathit{rest}\bigr)\,600$$
-<p>produces a result whose $\text{inputBuf}$ is exactly $\mathit{rest}$ and whose tape and pointer coincide with those obtained from $\text{inputBuf} = [v]$.</p>
+(<code>scan_loop_step_invariant</code>) If $\mathit{st}$ satisfies the invariant for processed prefix $\mathit{bs}$ and the next state's cell $10$ obeys $\mathit{st}'.\mathtt{tape}\ 10 = [\mathit{st}.\mathtt{tape}\ 10 \neq 0 \vee \mathit{byte} \neq 0]$, then $\mathit{st}'$ satisfies the invariant for $\mathit{bs} \mathbin{+\!\!+} [\mathit{byte}]$.
 </div>
 
 <div class="thm-proof">
-<p>The proof is by unfolding $\operatorname{bfRun}$ at the point of the input instruction and applying <code>BFState.eq_of_all_eq</code>. The suffix-independence lemma <code>suffix_independence_verified</code> — a <code>native_decide</code> check over $256 \times 31 = 7{,}936$ worst-case tails (byte $0 = v$ followed by $1$ at position $k$ and $255$s thereafter, for $k \in \{0,\dots,30\}$) — rules out any interaction between the residual input and the BF state along the scan body's trajectory. $\square$</p>
+Unfold the invariant on both sides and rewrite cell $10$ by the post-condition. The goal becomes a boolean equivalence between $\mathit{st}.\mathtt{tape}\ 10 \neq 0 \vee \mathit{byte} \neq 0$ and $c_{10}^{0} \neq 0 \vee (\mathit{bs} \mathbin{+\!\!+} [\mathit{byte}]).\mathtt{any}\,(\cdot \neq 0)$. The forward direction splits on which disjunct holds, rewriting $\mathit{st}.\mathtt{tape}\ 10$ by the pre-invariant and distributing <code>List.any_append</code>; the reverse direction reconstructs $\mathit{st}.\mathtt{tape}\ 10 \neq 0$ from the initial flag or the processed prefix. A correction logged in the source (session 147) replaced an earlier statement that conflated pre- and post-states — provably false, since the iteration mutates cell $10$ — with the two-state formulation above. $\qquad$
 </div>
 
-<h2>4. Scan-Loop Induction</h2>
-
-<p>Let $\mathtt{bitmapScanLoop}$ denote the BF program that repeatedly executes $\mathtt{scanBody}$ until $\text{inputBuf}$ is empty. Given an input list $[v_1, v_2, \dots, v_n]$ and initial register values, define the canonical post-register for cell $10$ by iterated update:</p>
-
-$$\mathrm{cell10}^{\ast}(c_{10}, v_1, \dots, v_n) = \mathrm{cell10Update}\bigl(\cdots \mathrm{cell10Update}(c_{10}, v_1) \cdots, v_n\bigr).$$
-
-<div class="thm-env thm-theorem">
-<strong>(bitmapScanLoop_postState).</strong> For all $c_8, c_9, c_{10} \in \{0,1\}$, $n \leq 31$, $\text{ctr} = n$, and $\mathit{buf} = [v_1, \dots, v_n]$,
-$$\operatorname{bfRun}\,\mathtt{bitmapScanLoop}\,\bigl(\mathrm{mkBitmapScanState}(c_8, c_9, c_{10}, \text{ctr}, \mathit{buf})\bigr)\,(600n + C)$$
-<p>equals $\mathrm{some}$ of the state with cell $10$ set to $\mathrm{cell10}^{\ast}(c_{10}, v_1, \dots, v_n)$, counter $0$, empty input buffer, and empty output buffer.</p>
-</div>
-
-<div class="thm-proof">
-<p>By induction on $n$. The base case $n=0$ is direct: the loop's entry test reads cell $13 = 0$ and exits. For the step, suppose the statement holds for $n-1$ and consider input $[v_1,\dots,v_n]$. The loop test reads cell $13 = n > 0$ and enters the body. One execution of $\mathtt{scanBody}$ produces, by <code>scanBody_stateEq</code> together with the suffix-independence of $\mathtt{scanBody_inputBuf_ext}$, the state with cell $10$ updated to $\mathrm{cell10Update}(c_{10}, v_1)$, counter $n-1$, and input buffer $[v_2,\dots,v_n]$. Reapplying the inductive hypothesis to this state yields the claim. The fuel accounting is linear: each iteration consumes at most $600$ units plus a bounded overhead $C$ for the closing bracket. $\square$</p>
-</div>
-
-<h2>5. The Canonical-Form Bridge</h2>
-
-<p>Downstream consumers of the gap detector expect the output as a canonical bitmap — a finite list of bytes with a specific encoding rule. The translation lemmas bridge this gap.</p>
-
-<div class="thm-env thm-lemma">
-<strong>(noInputBool_go_imp).</strong> Let $\mathrm{go} : \mathrm{List}\,\mathrm{Instr} \to \mathrm{Bool}$ be the recursive helper that returns <code>true</code> iff the program contains no input instruction. Then $\mathrm{go}\,P = \operatorname{List.all}\,P\,(\lambda\,i \Rightarrow i \neq \mathord{,})$.
-</div>
-
-<div class="thm-env thm-lemma">
-<strong>(generalized_pair_verified).</strong> For every admissible pair $(c_8, c_9) \in \{0,1\}^2$ and every byte $v \in \mathrm{UInt8}$, the value $\mathrm{cell10Update}(c_{10}, v)$ matches the canonical one-bit encoding rule: it is $1$ iff the pair $(v, c_{10})$ satisfies the gap-detection predicate on the current bit.
-</div>
-
-<div class="thm-env thm-theorem">
-<strong>(bitmap_nonzero_tail_eq_canonical).</strong> For every nonempty input $[v_1,\dots,v_n]$ whose leading byte is nonzero, the output of <code>bitmapScanLoop</code> is pointwise equal to the canonical bitmap produced by the reference encoder.
-</div>
-
-<div class="thm-proof">
-<p>Unfold the canonical bitmap as a fold of $\mathrm{cell10Update}$ over the input, and apply <code>bitmapScanLoop_postState</code> to obtain the BF result in the same form. Pointwise equality follows from <code>generalized_pair_verified</code> on each byte. The nonzero-leading-byte hypothesis guarantees entry into the loop body, avoiding the degenerate empty-scan branch. $\square$</p>
-</div>
-
-<div class="thm-env thm-lemma">
-<strong>(bitmap_nonzero_any_tail).</strong> The canonical-equality conclusion extends to arbitrary tails, not only those of a specific length. The proof proceeds by strong induction on tail length, reusing suffix independence to decouple successive iterations.
-</div>
-
-<h2>6. Architectural Remarks</h2>
-
-<p>The file is structurally the narrow waist of the bitmap correctness proof. Its ten declarations partition into three strata: (i) <em>field-level extractors</em> (<code>scanBody_postState_single</code>, <code>scanBody_inputBuf_ext</code>, <code>scanBodyPrefix_run</code>) that pull individual pieces out of the monolithic <code>native_decide</code> tables; (ii) <em>assembly lemmas</em> (<code>scanBody_stateEq</code>, <code>generalized_pair_verified</code>, <code>suffix_independence_verified</code>) that unify the extractors into a complete single-step specification; and (iii) <em>inductive lifts</em> (<code>bitmapScanLoop_postState</code>, <code>bitmap_nonzero_tail_eq_canonical</code>, <code>bitmap_nonzero_any_tail</code>, <code>noInputBool_go_imp</code>) that convert single-step correctness into full-loop correctness.</p>
-
-<p>Keeping this module <code>native_decide</code>-free is an engineering invariant: it allows rapid iteration on the algebraic core without incurring the elaboration cost of decision procedures. All computational content is outsourced to <code>GapCorrectnessStructureScanChecks</code>, imported at the top of the file. The <code>assert_no_sorry</code> directive at the end of the file enforces the all-proved status statically.</p>
-
-<h2>7. Role in the Yang–Mills Bootstrap</h2>
-
-<p>The gap detector certified by this module is the innermost logic gate in the chain that lifts finitary measurement to spectral theory. Above it sit the It-from-Bit frames, which repackage BF traces as projection-valued measures on finite-dimensional Hilbert spaces; above those, the projective limits producing the Yang–Mills measure; and at the apex, the mass-gap theorem itself. Every link of that chain takes the correctness of <code>bitmapScanLoop</code> as a black-box hypothesis. Closing the ten declarations below in pure Lean tactics, with no <code>sorry</code>, discharges that hypothesis at the bottom of the stack.</p>
+<p>The earlier note in the dashboard header — that the broader <code>GapDetector</code> pipeline still carries an open node — refers strictly to the upstream mass-gap argument; the behavioral fidelity of the interpreter, the concern of this module, is fully discharged. The regression guards at the file's end (<code>assert_no_sorry</code> on <code>scanBody_inputBuf_ext</code>, <code>scanBody_stateEq</code>, <code>bitmapScanLoop_postState</code>, and <code>bitmap_nonzero_tail_eq_canonical</code>) make this machine-checkable, with the single intentional skip flagged as a transitive dependency artifact rather than an open obligation.</p>
 
 <h2>References</h2>
-
 <ol>
-  <li>GapDetector.lean, lines 484–504 (scan loop body). DOI: <a href="https://doi.org/10.5040/9781350875371">10.5040/9781350875371</a>.</li>
+<li>PhysProof, <em>GapDetector.lean</em>, lines 484–504 (scan loop body). DOI: <a href="https://doi.org/10.5040/9781350875371">10.5040/9781350875371</a>.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

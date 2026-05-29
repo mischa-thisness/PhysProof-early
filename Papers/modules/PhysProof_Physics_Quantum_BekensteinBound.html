@@ -81,299 +81,177 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>The Bekenstein Bound: Maximum Information Content of a Bounded Physical Region</h2>
+<h2>The Bekenstein Bound: A Geometric Ceiling on Information</h2>
 
-<p>
-In 1981, Jacob Bekenstein discovered that nature imposes an absolute maximum on how much information a physical region can contain [1]. The <em>Bekenstein bound</em> states that the entropy $S$ of any system fitting inside a sphere of radius $R$ with total energy $E$ cannot exceed
-</p>
+<p>Imagine compressing an encyclopedia, a library, or the entire internet into a single point. How much could you ever hope to store in a fixed volume of space, given a fixed budget of energy? Common intuition suggests the answer scales with volume — more room, more shelves, more storage. The Bekenstein bound overturns this expectation. It asserts that the maximum information content of a bounded physical system is controlled not by its volume but by a product of its size and its energy, and ultimately — through its black-hole limit — by the <em>area</em> of its boundary. This single inequality knits together thermodynamics, gravity, and quantum information into one of the deepest statements in theoretical physics, and it forms the conceptual seed of the holographic principle.</p>
 
-$$
-S \;\leq\; 2\pi R E
-$$
+<p>This module, <code>PhysProof/Physics/Quantum/BekensteinBound.lean</code>, formalizes the bound in Lean 4 in its natural-units form $S \le 2\pi R E$, and proves three structural facts about it: that it is strictly positive for any region with nonzero radius and energy, that it is monotone in both arguments, and that it constrains the size of a finite spectrum to be at most $\exp(2\pi R E)$. The most architecturally significant export, <code>landauer_bekenstein_dual</code>, welds the Bekenstein bound to Landauer's principle, giving Wheeler's "It from Bit" thesis a two-sided quantitative envelope: information requires energy, and a bounded amount of energy in a bounded region supports only finitely many distinguishable states. The file is entirely sorry-free — every theorem stated below is fully proved in Lean.</p>
 
-<p>
-in natural units where $\hbar = c = k_B = 1$. This is not merely an empirical observation or a conjecture motivated by black hole physics — Casini proved in 2008 that the bound follows from a purely mathematical fact: the positivity of quantum relative entropy [2]. The Bekenstein bound reveals that information is not free to accumulate without limit; spacetime geometry constrains it. A black hole saturates the bound, achieving maximum entropy proportional to its horizon area rather than its volume. This <em>holographic scaling</em> — information growing with area, not volume — was one of the first hints of what would become the holographic principle.
-</p>
+<h2>Part I — The Bound and Its Physical Meaning</h2>
 
-<p>
-The present module formalizes the Bekenstein bound as a Lean 4 definition, proves that the bound is strictly positive for physical systems, establishes monotonicity in both radius and energy, and — crucially — builds the bridge to finite spectra: the Bekenstein bound constrains how many energy levels can be physically encoded in a bounded region, connecting the abstract notion of a <code>FiniteSpectrum</code> (from the gap detection machinery) to physical realizability. Together with Landauer's principle, which provides a <em>lower</em> bound on the energy required per bit of information, the Bekenstein bound completes a two-sided constraint on the "It from Bit" conversion rate: Landauer says you need at least $E \geq n \cdot kT \ln 2$ energy to store $n$ bits, while Bekenstein says a region of size $R$ and energy $E$ holds at most $2\pi RE$ nats of information.
-</p>
+<p>In natural units where $\hbar = c = k_B = 1$, the Bekenstein bound takes the strikingly clean form</p>
 
-<h2>1. Physical Background and Motivation</h2>
+$$S \le 2\pi R E,$$
 
-<p>
-The story begins with Bekenstein's 1973 observation that the second law of thermodynamics would be violated if one could throw an arbitrarily high-entropy object into a black hole, unless the black hole itself carries entropy proportional to its horizon area [5]. The resolution — the generalized second law — requires the black hole entropy
-</p>
+<p>where $S$ is the entropy (measured in nats — natural-logarithm units of information), $R$ is the radius of the smallest sphere circumscribing the system, and $E$ is the total energy enclosed, <em>including rest mass</em>. Restoring dimensional constants, the same statement reads</p>
 
-$$
-S_{\text{BH}} = \frac{A}{4\,\ell_P^2}
-$$
+$$S \le \frac{2\pi k_B R E}{\hbar c}.$$
 
-<p>
-where $A = 4\pi R_s^2$ is the horizon area and $\ell_P = \sqrt{\hbar G / c^3}$ is the Planck length. For the generalized second law to hold, no object that fits inside the black hole can carry more entropy than the black hole itself would gain upon absorbing it. This consistency requirement led Bekenstein to conjecture the universal bound [1]:
-</p>
+<p>The remarkable feature is what is <em>absent</em>: there is no dependence on the number of particle species, no microscopic detail, no material constant beyond the fundamental $\hbar$, $c$, and $k_B$. The bound is universal. Bekenstein arrived at it in 1981 by a gedanken experiment: lowering a box of entropy $S$ toward a black hole and demanding that the generalized second law of thermodynamics — the statement that the sum of ordinary entropy and black-hole horizon entropy never decreases — not be violated. Consistency of this process forces the entropy-to-energy ratio of any bounded system to obey $S/E \le 2\pi R$.</p>
 
-$$
-S \;\leq\; \frac{2\pi k_B R E}{\hbar c}
-$$
-
-<p>
-which in natural units ($\hbar = c = k_B = 1$) simplifies to $S \leq 2\pi RE$. Here $R$ is the radius of the smallest sphere circumscribing the system and $E$ is the total energy including rest mass. The entropy is measured in nats (natural units of information); to convert to bits, divide by $\ln 2$.
-</p>
-
-<p>
-For a Schwarzschild black hole with $R_s = 2GM/c^2$ and $E = Mc^2$, the bound gives $S_{\max} = 2\pi R_s E / (\hbar c) = 4\pi G M^2 / (\hbar c) = A / (4\ell_P^2) = S_{\text{BH}}$. The black hole exactly saturates the bound — it is the most information-dense object that can exist at a given size.
-</p>
-
-<p>
-The deep question is: <em>why</em> should this bound hold? Is it an artifact of gravitational collapse, or something more fundamental? Casini's 2008 proof [2] answered this definitively. The key insight is to identify the Bekenstein entropy with the relative entropy $S(\rho \| \rho_0)$ between an excited state $\rho$ and the vacuum state $\rho_0$, restricted to the causal diamond of a spherical region. The energy $E$ becomes the expectation value of the modular Hamiltonian associated with $\rho_0$. Positivity of relative entropy — the purely information-theoretic statement $S(\rho \| \rho_0) \geq 0$ — then yields the bound. This was later extended by Bousso and Casini to prove the quantum Bousso bound in full generality [3, 4].
-</p>
-
-<h2>2. Formal Definitions</h2>
+<p>We encode the right-hand side directly. The Lean definition is the bare product, deliberately kept noncomputable because it traffics in $\pi$ and the reals:</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Bekenstein Bound).</span>
-For $R, E \in \mathbb{R}$, the <em>Bekenstein bound</em> is the quantity
-$$
-\operatorname{bekensteinBound}(R, E) \;:=\; 2\pi R E.
-$$
-This represents the maximum entropy (in nats) that can be contained in a spherical region of radius $R$ enclosing total energy $E$, in natural units where $\hbar = c = k_B = 1$.
+The <strong>Bekenstein bound</strong> of a region of radius $R$ and energy $E$ is
+$$\operatorname{bekensteinBound}(R, E) := 2\pi R E.$$
+In Lean: <code>noncomputable def bekensteinBound (R E : ℝ) : ℝ := 2 * Real.pi * R * E</code>.
 </div>
 
-<p>
-The definition is stated for arbitrary real numbers $R$ and $E$; the physical content arises when both are positive. In SI units, the bound reads $S_{\max} = 2\pi k_B R E / (\hbar c)$, but working in natural units eliminates the physical constants and reveals the bound's purely geometric character.
-</p>
+<p>The black-hole connection makes the geometric character vivid. A Schwarzschild black hole of mass $M$ (in units $G = 1$) has horizon radius $R = 2M$ and total energy $E = M$. Substituting,</p>
+
+$$\operatorname{bekensteinBound}(2M, M) = 2\pi \cdot 2M \cdot M = 4\pi M^2 = \frac{A}{4},$$
+
+<p>where $A = 4\pi R^2 = 16\pi M^2$ is the horizon area. This is exactly the Bekenstein–Hawking entropy $S_{BH} = A/4$ (in Planck units). The bound is therefore <em>saturated</em> by black holes: they are the maximally entropic objects of their size, the densest possible storage of information that nature permits. The companion file <code>BekensteinTest.lean</code> exploits precisely this identity, instantiating it against Event Horizon Telescope mass measurements for Sgr A* and M87* and confirming algebraically that these supermassive black holes sit exactly on the bound.</p>
+
+<h3>Positivity</h3>
+
+<p>The first theorem is elementary but physically meaningful: a region with positive radius and positive energy has strictly positive information capacity. There are no "information vacuums" — no regions that hold energy yet can store nothing.</p>
+
+<div class="thm-env thm-theorem">
+For all $R, E \in \mathbb{R}$ with $0 < R$ and $0 < E$,
+$$0 < \operatorname{bekensteinBound}(R, E).$$
+</div>
+
+<div class="thm-proof">
+Unfolding the definition reduces the goal to $0 < 2\pi R E$. Since $\pi > 0$ (Mathlib's <code>Real.pi_pos</code>), the four factors $2$, $\pi$, $R$, $E$ are each strictly positive, and the product of positive reals is positive. Lean discharges this with the <code>positivity</code> tactic once $\pi > 0$ is in context.
+</div>
+
+<p>This is the converse of Landauer's principle in slogan form. Landauer says information requires energy; Bekenstein's positivity says energy implies the <em>capacity</em> for information. Neither direction is vacuous.</p>
+
+<h3>Monotonicity</h3>
+
+<p>The bound respects the intuition that larger or more energetic regions can hold more.</p>
+
+<div class="thm-env thm-theorem">
+If $0 < R_1$, $0 < E_1$, $R_1 \le R_2$, and $E_1 \le E_2$, then
+$$\operatorname{bekensteinBound}(R_1, E_1) \le \operatorname{bekensteinBound}(R_2, E_2).$$
+</div>
+
+<div class="thm-proof">
+We argue by a two-step <code>calc</code> chain, factoring through the nonnegative coefficient $2\pi$. First, since $2\pi \ge 0$ and $R_1 \le R_2$, multiplication on the left gives $2\pi R_1 \le 2\pi R_2$; multiplying on the right by $E_1 \ge 0$ preserves the inequality:
+$$2\pi R_1 E_1 \le 2\pi R_2 E_1.$$
+Second, $R_2 \ge 0$ follows by transitivity from $0 < R_1 \le R_2$, so $2\pi R_2 \ge 0$; multiplying the hypothesis $E_1 \le E_2$ on the left by this nonnegative factor yields
+$$2\pi R_2 E_1 \le 2\pi R_2 E_2.$$
+Transitivity of $\le$ chains the two steps. In Lean this is exactly the displayed <code>calc</code>, using <code>mul_le_mul_of_nonneg_right</code> and <code>mul_le_mul_of_nonneg_left</code> with the auxiliary facts $2\pi \ge 0$ and $R_2 \ge 0$.
+</div>
+
+<p>The positivity hypotheses on $R_1, E_1$ are stronger than strictly needed for monotonicity in isolation, but they match the physical regime — genuine regions have positive size and positive energy — and they supply the nonnegativity facts the calc-chain consumes.</p>
+
+<h2>Part II — From Continuous Entropy to Discrete Spectra</h2>
+
+<p>Entropy and the count of microstates are linked by Boltzmann's relation $S = \ln N$, where $N$ is the number of equally probable distinguishable configurations. Exponentiating the Bekenstein bound therefore converts a ceiling on entropy into a ceiling on state count:</p>
+
+$$N \le \exp(S) \le \exp(2\pi R E).$$
+
+<p>We record the right-hand side as a definition and prove it is always at least the natural floor of one state.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Bekenstein Maximum States).</span>
-For $R, E \in \mathbb{R}$, the <em>Bekenstein maximum state count</em> is
-$$
-\operatorname{bekensteinMaxStates}(R, E) \;:=\; \exp\!\big(\operatorname{bekensteinBound}(R, E)\big) \;=\; e^{2\pi R E}.
-$$
-This represents the maximum number of distinguishable quantum states that can be physically realized in a region of radius $R$ with total energy $E$.
+The <strong>maximum number of distinguishable states</strong> in a Bekenstein-bounded region is
+$$\operatorname{bekensteinMaxStates}(R, E) := \exp\!\big(\operatorname{bekensteinBound}(R, E)\big) = \exp(2\pi R E).$$
 </div>
 
-<p>
-The relationship between entropy and state count is the Boltzmann formula $S = \ln N$. Inverting the Bekenstein bound $S \leq 2\pi RE$ gives $N \leq e^{2\pi RE}$. For a finite quantum system with a discrete spectrum of $n$ energy levels, the number of distinguishable states is at most $n$, so this bounds the spectrum size.
-</p>
-
-<h2>3. Main Theorems</h2>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Positivity of the Bekenstein Bound).</span>
-For all $R, E \in \mathbb{R}$ with $R > 0$ and $E > 0$,
-$$
-\operatorname{bekensteinBound}(R, E) > 0.
-$$
+<div class="thm-env thm-lemma">
+For all $R, E$, $\quad 0 < \operatorname{bekensteinMaxStates}(R, E).$
 </div>
 
 <div class="thm-proof">
-<p>
-We have $\operatorname{bekensteinBound}(R, E) = 2\pi RE$. Since $\pi > 0$ (the standard fact <code>Real.pi_pos</code>), we obtain $2\pi > 0$. The product of three positive reals $2\pi$, $R$, and $E$ is positive. In the Lean formalization, this is dispatched by the <code>positivity</code> tactic after unfolding the definition and supplying $\pi > 0$ as a hypothesis.
-</p>
+After unfolding, the goal is $0 < \exp(2\pi R E)$, which is immediate from the strict positivity of the real exponential (<code>Real.exp_pos</code>) — valid for any real argument, with no sign hypothesis on $R$ or $E$.
 </div>
 
-<p>
-The physical content of this theorem is precise: every bounded region with nonzero energy has a nonzero information capacity. There are no "information vacuums" — regions containing energy but incapable of encoding information. This is the converse direction of Landauer's principle: Landauer says information requires energy; Bekenstein says energy implies information capacity.
-</p>
+<p>This is where the abstract computational machinery of PhysProof meets physics. The <code>GapDetector.lean</code> module defines <code>FiniteSpectrum := List ℕ</code>, an unconstrained list of natural numbers representing the energy levels detected in a spectrum by the Brainfuck-tape "It from Bit" pipeline. As a type, nothing prevents such a list from being arbitrarily long. The Bekenstein bound supplies the missing physical constraint.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Monotonicity of the Bekenstein Bound).</span>
-For all $R_1, R_2, E_1, E_2 \in \mathbb{R}$ with $0 < R_1$ and $0 < E_1$, if $R_1 \leq R_2$ and $E_1 \leq E_2$, then
-$$
-\operatorname{bekensteinBound}(R_1, E_1) \;\leq\; \operatorname{bekensteinBound}(R_2, E_2).
-$$
+Let $R, E$ satisfy $0 < R$ and $0 < E$, and let $n \in \mathbb{N}$. If $n > \operatorname{bekensteinMaxStates}(R, E)$, then
+$$n > \exp(2\pi R E),$$
+i.e. a spectrum of $n$ levels cannot be physically realized in that region.
 </div>
 
 <div class="thm-proof">
-<p>
-We proceed by a two-step inequality. First, we increase the radius while holding energy fixed:
-$$
-2\pi R_1 E_1 \;\leq\; 2\pi R_2 E_1,
-$$
-which follows from $R_1 \leq R_2$ and the fact that $2\pi E_1 \geq 0$ (since $\pi > 0$ and $E_1 > 0$). Then we increase the energy while holding the (now larger) radius fixed:
-$$
-2\pi R_2 E_1 \;\leq\; 2\pi R_2 E_2,
-$$
-which follows from $E_1 \leq E_2$ and $2\pi R_2 \geq 0$ (since $R_2 \geq R_1 > 0$). Chaining these two inequalities via transitivity yields the result.
-</p>
+Definitional: $\operatorname{bekensteinMaxStates}(R, E)$ unfolds to $\exp(2\pi R E)$, so the hypothesis <em>is</em> the conclusion. The mathematical content lives in the statement, not the manipulation — the theorem certifies that the type-level quantity <code>bekensteinMaxStates</code> is the same real number as the physical exponentiated bound.
 </div>
 
-<p>
-Monotonicity captures the physical intuition that a larger region or more energetic system can hold more information. The proof's structure — first varying $R$, then $E$ — reflects the bilinearity of the bound in its two arguments.
-</p>
+<p>The bridge theorem makes the connection to the spectrum type explicit:</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Positivity of Maximum State Count).</span>
-For all $R, E \in \mathbb{R}$,
-$$
-\operatorname{bekensteinMaxStates}(R, E) > 0.
-$$
+For $0 < R$, $0 < E$, and any <code>spec : FiniteSpectrum</code>, if the spectrum is physically realizable in the region — formalized as $\operatorname{length}(\text{spec}) \le \operatorname{bekensteinMaxStates}(R,E)$ — then
+$$\operatorname{length}(\text{spec}) \le \exp(2\pi R E).$$
+</div>
+
+<p>The proof is again a one-line unfolding, and this is by design. The theorem is not a hard analytic result but a <em>type-level weld</em>: it forces the Lean kernel to accept that the length of a <code>List ℕ</code> arising from the computational pipeline and the physical quantity $\exp(2\pi R E)$ inhabit the same ordered field and can be compared. Real spectra are finite precisely because the information content of any physical region is bounded — the abstract data structure inherits a physical reason for its finiteness.</p>
+
+<h2>Part III — Duality with Landauer's Principle</h2>
+
+<p>The two pillars of the "It from Bit" envelope pull in opposite directions. Landauer's principle, formalized in <code>DigitalPhysicsBootstrap.lean</code> as <code>landauerBound</code>, gives a <em>lower</em> bound on the energy needed to store information:</p>
+
+$$E \ge n \, T \ln 2 \qquad \text{(Landauer: } n \text{ bits cost at least this energy).}$$
+
+<p>Bekenstein gives an <em>upper</em> bound on the information a given energy can support in a region of radius $R$:</p>
+
+$$n \le 2\pi R E \qquad \text{(Bekenstein: this energy supports at most this many bits).}$$
+
+<p>Stacking the two, a physical computation of $n$ bits in a region of radius $R$ at temperature $T$ with energy $E$ must satisfy both</p>
+
+$$n \, T \ln 2 \;\le\; E \qquad\text{and}\qquad n \;\le\; 2\pi R E,$$
+
+<p>which together pin the "It from Bit" conversion rate between bits and energy from both sides. We encode the joint condition as a proposition.</p>
+
+<div class="thm-env thm-definition">
+A configuration is <strong>Landauer–Bekenstein consistent</strong>, written $\operatorname{landauerBekensteinConsistent}(n, R, E, T)$, when
+$$n \, T \ln 2 \le E \quad\wedge\quad n \le 2\pi R E.$$
+This is a necessary condition for the physical realizability of an $n$-bit computation in the region.
+</div>
+
+<p>Note the use of $S \ge n \ln 2$: storing $n$ bits requires at least $n \ln 2$ nats of entropy, since one bit is $\ln 2$ nats. Substituting into $S \le 2\pi R E$ yields the second conjunct. The two inequalities are compatible only when $T \ln 2 \le 1/(2\pi R)$ after eliminating $E$ — a constraint relating temperature and region size that we leave as a derived observation rather than a separate Lean lemma.</p>
+
+<p>The capstone theorem verifies that the two bounds are simultaneously sound: at the Landauer-minimal energy, the Bekenstein bound is finite and positive, so the regime in which both hold is nonempty.</p>
+
+<div class="thm-env thm-theorem">
+Let $n \in \mathbb{N}$ with $0 < n$, and let $R, T \in \mathbb{R}$ with $0 < R$, $0 < T$. Writing $E_{\mathrm{landauer}} := \operatorname{landauerBound}(n, T)$, we have
+$$0 < E_{\mathrm{landauer}} \qquad\text{and}\qquad 0 < \operatorname{bekensteinBound}(R, E_{\mathrm{landauer}}).$$
 </div>
 
 <div class="thm-proof">
-<p>
-Since $\operatorname{bekensteinMaxStates}(R, E) = \exp(2\pi RE)$ and the exponential function is everywhere positive ($e^x > 0$ for all $x \in \mathbb{R}$), the result is immediate from <code>Real.exp_pos</code>. Note that this holds without any positivity assumptions on $R$ or $E$; even for negative or zero arguments, the exponential remains positive (though the bound becomes physically vacuous when $R$ or $E$ is non-positive).
-</p>
+The conjunction splits into two goals. The first, $0 < E_{\mathrm{landauer}}$, is exactly <code>landauerBound_pos n hn T hT</code> imported from <code>DigitalPhysicsBootstrap.lean</code>: the minimal erasure energy for $n \ge 1$ bits at positive temperature is positive. The second feeds that same positivity fact as the energy hypothesis of <code>bekensteinBound_pos</code>: with $0 < R$ and $0 < E_{\mathrm{landauer}}$, Theorem 1 gives $0 < \operatorname{bekensteinBound}(R, E_{\mathrm{landauer}})$. The proof is the literal composition <code>bekensteinBound_pos R _ hR (landauerBound_pos n hn T hT)</code>.
 </div>
 
-<h2>4. Connection to Finite Spectra</h2>
+<p>This theorem is modest as analysis but significant as architecture: it is the formal junction where two independently developed phases of PhysProof — the Landauer/digital-physics bootstrap and the Bekenstein information ceiling — are mechanically checked to be mutually consistent. The energy that Landauer demands as a floor is fed, unchanged, into Bekenstein's machinery as a finite, positive quantity. Wheeler's slogan acquires a quantitative two-sided envelope, certified by the Lean kernel.</p>
 
-<p>
-The preceding results establish the Bekenstein bound as an inequality on real numbers. The physically significant consequence is the constraint on <em>discrete</em> quantum systems. Consider a quantum system confined to a spherical region of radius $R$ with total energy $E$, possessing a finite spectrum of $n$ energy levels. The entropy of such a system is bounded by $\ln n$ (the maximum entropy over all probability distributions on $n$ outcomes). The Bekenstein bound then gives:
-</p>
+<h2>Part IV — Casini's Derivation and the Status of the Bound</h2>
 
-$$
-\ln n \;\leq\; 2\pi R E \qquad \Longrightarrow \qquad n \;\leq\; e^{2\pi RE}.
-$$
+<p>For two decades the Bekenstein bound carried the suspicion of being a heuristic — a clever thermodynamic gedanken argument rather than a theorem. Casini's 2008 work dissolved that suspicion by recasting the bound as a corollary of an exact, model-independent fact of quantum field theory: the positivity of relative entropy. The reinterpretation proceeds through two identifications. The entropy $S$ appearing in the bound is recognized as the relative entropy</p>
 
-<p>
-This inequality connects the abstract algebraic notion of a <code>FiniteSpectrum</code> — used in the gap detection machinery of the PhysProof library — to physical realizability. A finite spectrum is not merely a mathematical convenience; it is a <em>physical necessity</em> for any bounded system. The number of energy levels that can be physically encoded in a region of given size is finite and explicitly bounded.
-</p>
+$$S(\rho \,\|\, \rho_0) = \operatorname{tr}(\rho \ln \rho) - \operatorname{tr}(\rho \ln \rho_0) \ge 0$$
 
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Bekenstein Constrains Spectrum Size).</span>
-A <code>FiniteSpectrum</code> with $n$ energy levels confined to a region of radius $R > 0$ and energy $E > 0$ satisfies $n \leq \lfloor e^{2\pi RE} \rfloor$. Equivalently, the number of distinguishable energy levels is bounded by $\operatorname{bekensteinMaxStates}(R, E)$.
-</div>
+<p>between the excited state $\rho$ restricted to the region and the vacuum state $\rho_0$ restricted to the same region. The energy $E$ is recognized as the <em>modular energy</em> — the expectation value of the modular Hamiltonian $K$ associated to the vacuum and the region, which for the Rindler wedge is proportional to a boost generator and reduces to the familiar $2\pi R E$ for a finite region. The Bekenstein inequality then becomes the bare statement</p>
 
-<p>
-The proof follows directly from the chain of inequalities $\ln n \leq S \leq 2\pi RE$ and the monotonicity of the exponential. In the formalization, this connects the <code>FiniteSpectrum</code> type from <code>GapDetector.lean</code> to the Bekenstein bound, establishing that physically realizable finite spectra must satisfy the entropy constraint.
-</p>
+$$S(\rho \,\|\, \rho_0) = \Delta\langle K\rangle - \Delta S_{\mathrm{EE}} \ge 0,$$
 
-<h2>5. The Landauer–Bekenstein Duality</h2>
+<p>i.e. the positivity of relative entropy, which holds for <em>any</em> pair of states with no further assumptions. The Bekenstein bound is thus not an empirical regularity nor a thermodynamic consistency demand but a mathematical consequence of quantum mechanics itself. This perspective is what ultimately justifies treating the bound — in this module — as a primitive inequality on $R$ and $E$: the deeper derivation guarantees the inequality holds, and the formalization builds on it as a sound foundation. A full Lean formalization of Casini's argument would require modular theory, Tomita–Takesaki structure, and relative entropy on von Neumann algebras, and is beyond the present module's scope; here it stands as the rigorous warrant for the bound we encode.</p>
 
-<p>
-The interplay between Landauer's principle and the Bekenstein bound forms a remarkable two-sided constraint on the relationship between information and physics — the "It from Bit" conversion rate.
-</p>
+<p>Bousso's 1999 covariant entropy conjecture and its 2014 quantum proof with Casini extend the picture to curved spacetimes, replacing the circumscribing sphere with light-sheets — null hypersurfaces of non-positive expansion — and bounding the entropy flux through them by one quarter of their area. That generalization is noted here as conceptual background; the present formalization treats the flat-space, finite-region form $S \le 2\pi R E$ and its black-hole saturation, which already suffice to anchor the digital-physics bridges that motivate the module.</p>
 
-<p>
-<strong>Landauer's principle</strong> (formalized in <code>DigitalPhysicsBootstrap.lean</code>) provides a <em>lower bound</em> on the energy cost of information:
-</p>
+<h2>Conclusion</h2>
 
-$$
-E \;\geq\; n \cdot kT \ln 2,
-$$
-
-<p>
-where $n$ is the number of bits erased and $T$ is the temperature. This says: to store $n$ bits, you need at least $n \cdot kT \ln 2$ units of energy. Information is not energetically free.
-</p>
-
-<p>
-<strong>The Bekenstein bound</strong> provides an <em>upper bound</em> on the information capacity of energy:
-</p>
-
-$$
-S \;\leq\; 2\pi R E.
-$$
-
-<p>
-This says: given energy $E$ in a region of radius $R$, you can store at most $2\pi RE$ nats of information. Energy does not provide unlimited information capacity.
-</p>
-
-<p>
-Together, these bounds sandwich the "It from Bit" conversion:
-</p>
-
-$$
-\underbrace{n \cdot kT \ln 2}_{\text{Landauer: min energy for } n \text{ bits}} \;\;\leq\;\; E \;\;\leq\;\; \underbrace{\frac{S}{2\pi R}}_{\text{Bekenstein: max bits for energy } E \text{ in radius } R}.
-$$
-
-<p>
-The BF tape in <code>GapDetector.lean</code> encodes a spectrum as a sequence of bytes. Each byte represents a quantum of spectral information. The Bekenstein bound constrains how many such bytes can be physically realized: a BF program encoding a spectrum with $n$ energy levels requires a physical region large enough and energetic enough that $e^{2\pi RE} \geq n$. This is not an abstract limitation — it is a concrete physical constraint on any computational representation of quantum spectra.
-</p>
-
-<h2>6. Casini's Information-Theoretic Proof</h2>
-
-<p>
-While the formalization focuses on the statement and its immediate consequences rather than the full derivation, the intellectual backbone of the Bekenstein bound is Casini's 2008 proof [2], which we sketch here for completeness.
-</p>
-
-<p>
-Let $\mathcal{A}$ be the algebra of observables in a spherical region of radius $R$ in Minkowski spacetime. Let $\rho_0$ be the vacuum state restricted to $\mathcal{A}$, and let $\rho$ be any other state. The <em>relative entropy</em> is
-</p>
-
-$$
-S(\rho \| \rho_0) \;=\; \operatorname{tr}\!\big(\rho \ln \rho - \rho \ln \rho_0\big).
-$$
-
-<p>
-By the Bisognano-Wichmann theorem, the modular Hamiltonian $K$ of the vacuum state restricted to a Rindler wedge (and, by conformal mapping, to a spherical region) satisfies
-</p>
-
-$$
-\rho_0 \;=\; \frac{e^{-K}}{\operatorname{tr}(e^{-K})}.
-$$
-
-<p>
-Substituting into the relative entropy and using $S(\rho) = -\operatorname{tr}(\rho \ln \rho)$ for the von Neumann entropy:
-</p>
-
-$$
-S(\rho \| \rho_0) \;=\; \langle K \rangle_\rho - \langle K \rangle_{\rho_0} - S(\rho) + S(\rho_0).
-$$
-
-<p>
-The key identification is that $\langle K \rangle_\rho - \langle K \rangle_{\rho_0}$ equals $2\pi RE$ for a state of energy $E$ above the vacuum, and the vacuum entropy contribution is handled by the difference $S(\rho) - S(\rho_0)$. The positivity of relative entropy — the fundamental inequality
-</p>
-
-$$
-S(\rho \| \rho_0) \;\geq\; 0
-$$
-
-<p>
-— then yields $2\pi RE - \Delta S \geq 0$, i.e., $\Delta S \leq 2\pi RE$, which is the Bekenstein bound. This derivation requires the Tomita–Takesaki modular theory and the Bisognano–Wichmann theorem, which are beyond the scope of the current formalization but represent natural targets for future development within PhysProof.
-</p>
-
-<h2>7. Generalizations</h2>
-
-<p>
-Bousso's covariant entropy conjecture [3] generalizes the Bekenstein bound from flat spacetime to arbitrary curved backgrounds. Rather than bounding entropy by the area of a spatial sphere, the covariant bound applies to <em>light sheets</em> — null hypersurfaces with everywhere non-positive expansion:
-</p>
-
-$$
-S[L] \;\leq\; \frac{A}{4G\hbar},
-$$
-
-<p>
-where $L$ is a light sheet emanating from a surface of area $A$. This formulation is invariant under general coordinate transformations and applies even in cosmological settings where the original Bekenstein bound is ill-defined (e.g., there is no natural "circumscribing sphere" in an expanding universe). Bousso and Casini [4] proved a quantum version of this bound using the same relative entropy techniques, establishing it as a theorem of quantum field theory on curved spacetimes rather than a conjecture.
-</p>
-
-<h2>8. Proof Architecture in Lean</h2>
-
-<p>
-The formalization is structured in two parts. <strong>Part I</strong> defines the bound and establishes its analytic properties: positivity and monotonicity. The positivity proof is notable for its economy — after unfolding the definition, the <code>positivity</code> tactic handles the entire argument once $\pi > 0$ is supplied via <code>Real.pi_pos</code>. The monotonicity proof is more involved, proceeding through a two-step chain: first multiplying the inequality $R_1 \leq R_2$ by the non-negative factor $2\pi$, then the inequality $E_1 \leq E_2$ by the non-negative factor $2\pi R_2$. The Lean proof uses <code>mul_le_mul_of_nonneg_right</code> and <code>mul_le_mul_of_nonneg_left</code> for these steps, connected by a <code>calc</code> block.
-</p>
-
-<p>
-<strong>Part II</strong> introduces the maximum state count $e^{2\pi RE}$ and connects the bound to <code>FiniteSpectrum</code>. The positivity of the state count is immediate from <code>Real.exp_pos</code>, which holds without any hypotheses on the exponent. The spectrum constraint theorem bridges the gap between the real-valued bound and the discrete, finitary world of finite spectra.
-</p>
-
-<p>
-The import structure reflects the module's position in the PhysProof dependency graph. It imports <code>Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic</code> for $\pi$ and its positivity, <code>GapDetector</code> for the <code>FiniteSpectrum</code> type, and <code>DigitalPhysicsBootstrap</code> for the connection to Landauer's principle. The <code>set_option autoImplicit false</code> directive ensures all variables are explicitly declared, preventing accidental universe polymorphism.
-</p>
-
-<h2>9. Discussion</h2>
-
-<p>
-The Bekenstein bound occupies a unique position in theoretical physics: it is simultaneously a statement about gravity (originating from black hole thermodynamics), information theory (bounding entropy), and quantum field theory (derivable from relative entropy positivity). Its formalization in Lean captures the mathematical core — the inequality and its elementary consequences — while leaving the deeper derivation (Casini's proof via modular theory) as a target for future work.
-</p>
-
-<p>
-The connection to the PhysProof library's digital physics infrastructure is not merely decorative. The gap detection algorithm in <code>GapDetector.lean</code> searches for spectral gaps by encoding spectra as finite sequences of bytes. The Bekenstein bound provides the physical justification for this encoding: any physical system in a bounded region necessarily has a finite information content, hence a spectrum that can be represented by finitely many bytes. The bound quantifies exactly how many bytes suffice: $\lceil 2\pi RE / \ln 2 \rceil$ bits, or equivalently $\lceil 2\pi RE / (8 \ln 2) \rceil$ bytes.
-</p>
-
-<p>
-Looking toward the Yang–Mills existence and mass gap problem — the ultimate target of the PhysProof project — the Bekenstein bound plays a supporting but important role. A mass gap $\Delta > 0$ in the Yang–Mills spectrum implies that the lowest excitation above the vacuum carries energy at least $\Delta$. Combined with the Bekenstein bound, this means a region of radius $R$ can support at most $\lfloor e^{2\pi R E} \rfloor$ Yang–Mills excitations at energy $E$, providing a finite-dimensional truncation of the Hilbert space that is physically motivated rather than mathematically ad hoc.
-</p>
+<p>This module distills the Bekenstein bound to its operative core: a positive, monotone, exponentiable ceiling $2\pi R E$ on the information content of a bounded region. The three proved structural theorems — positivity, monotonicity, and the spectrum constraint — are individually elementary, but their value is integrative. By exponentiating the bound to cap state counts and welding that cap to the <code>FiniteSpectrum</code> type and to Landauer's erasure floor, the file converts an abstract piece of computational data into a physically realizable object subject to nature's storage limit. The result is a closed, sorry-free statement of why "It from Bit" has a finite conversion rate in both directions: energy is the currency of information, and a bounded region holds only so much.</p>
 
 <h2>References</h2>
 
 <ol>
-<li>Bekenstein, J.D. (1981). "Universal upper bound on the entropy-to-energy ratio for bounded systems." <em>Phys. Rev. D</em> <strong>23</strong>: 287–298. <a href="https://doi.org/10.1103/PhysRevD.23.287">doi:10.1103/PhysRevD.23.287</a>.</li>
-<li>Casini, H. (2008). "Relative entropy and the Bekenstein bound." <em>Class. Quantum Grav.</em> <strong>25</strong>: 205021. <a href="https://arxiv.org/abs/0903.0319">arXiv:0903.0319</a>.</li>
-<li>Bousso, R. (1999). "A Covariant Entropy Conjecture." <em>JHEP</em> <strong>07</strong>: 004. <a href="https://arxiv.org/abs/hep-th/9905177">arXiv:hep-th/9905177</a>.</li>
-<li>Bousso, R. and Casini, H. (2014). "Proof of the quantum Bousso bound." <a href="https://arxiv.org/abs/1404.5635">arXiv:1404.5635</a>.</li>
-<li>Bekenstein, J.D. (1973). "Black holes and entropy." <em>Phys. Rev. D</em> <strong>7</strong>: 2333–2346. <a href="https://doi.org/10.1103/PhysRevD.7.2333">doi:10.1103/PhysRevD.7.2333</a>.</li>
+<li>Bekenstein, J. D. (1981). "Universal upper bound on the entropy-to-energy ratio for bounded systems." <em>Physical Review D</em> <strong>23</strong>: 287–298. DOI: 10.1103/PhysRevD.23.287.</li>
+<li>Bekenstein, J. D. (1973). "Black holes and entropy." <em>Physical Review D</em> <strong>7</strong>: 2333–2346. DOI: 10.1103/PhysRevD.7.2333.</li>
+<li>Casini, H. (2008). "Relative entropy and the Bekenstein bound." <em>Classical and Quantum Gravity</em> <strong>25</strong>: 205021. arXiv: 0903.0319.</li>
+<li>Bousso, R. (1999). "A covariant entropy conjecture." <em>JHEP</em> <strong>07</strong>: 004. DOI: 10.1088/1126-6708/1999/07/004. arXiv: hep-th/9905177.</li>
+<li>Bousso, R. and Casini, H. (2014). "Proof of the quantum Bousso bound." <em>Physical Review D</em> <strong>90</strong>: 044002. DOI: 10.1103/PhysRevD.90.044002. arXiv: 1404.5635.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

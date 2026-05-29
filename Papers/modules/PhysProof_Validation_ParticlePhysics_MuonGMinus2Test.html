@@ -81,126 +81,116 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>The Muon Anomalous Magnetic Moment: A Five-Sigma Tension Between Measurement and Standard Model</h2>
+<h2>The Muon Anomalous Magnetic Moment: A Machine-Checked Transcription of the g−2 Anomaly</h2>
 
-<p>The magnetic moment of a charged spin-$\tfrac{1}{2}$ particle is, at the level of the Dirac equation, completely determined by its charge and mass: the Landé $g$-factor equals exactly $2$. Quantum field theory predicts deviations from this classical value through virtual loop contributions, and these deviations — encoded in the anomalous magnetic moment $a_\ell = (g_\ell - 2)/2$ — provide one of the most stringent tests of the Standard Model (SM). For the muon, the leading correction is the celebrated Schwinger term $a_\mu^{(1)} = \alpha/(2\pi) \approx 0.00116$, computed by Julian Schwinger in 1948. Higher-order contributions involve every particle in the Standard Model — and, potentially, particles beyond it — entering through closed loops in the photon-muon-muon vertex.</p>
+<p>The muon anomalous magnetic moment, $a_\mu = (g_\mu - 2)/2$, is the single sharpest quantitative confrontation between theory and experiment in all of physics. A muon placed in a uniform magnetic field precesses; the rate of that precession, relative to its cyclotron motion, is governed by how strongly the particle's spin couples to the field. The classical Dirac equation fixes the gyromagnetic ratio at exactly $g_\mu = 2$, so that $a_\mu = 0$. Quantum field theory then nudges this value: the muon is perpetually surrounded by a cloud of virtual photons, electrons, quarks, $W$ and $Z$ bosons, and — potentially — particles not yet catalogued in the Standard Model. Each virtual loop contributes a small correction, and the sum of all of them is what the muon actually feels. The leading correction, Schwinger's celebrated 1948 result $a_\mu \approx \alpha/2\pi \approx 0.00116$, was the first triumph of quantum electrodynamics. Eight decades later, both the measurement and the prediction of $a_\mu$ are known to a few parts per billion.</p>
 
-<p>This module formalizes the current experimental and theoretical status of $a_\mu$. The Fermilab Muon $g-2$ Collaboration's 2023 measurement gives $a_\mu^{\text{FNAL}} = 116\,592\,059(22) \times 10^{-11}$, while the 2020 Theory White Paper (Aoyama et al.) gives the SM prediction $a_\mu^{\text{SM}} = 116\,591\,810(43) \times 10^{-11}$. The corresponding $1\sigma$ intervals are <em>disjoint</em>: the SM upper edge sits at $116\,591\,853 \times 10^{-11}$, strictly below the FNAL lower edge at $116\,592\,037 \times 10^{-11}$. This is the muon $g-2$ anomaly, currently quoted at approximately $5\sigma$ significance, and one of the leading hints in particle physics that the Standard Model may be incomplete.</p>
+<p>This module formalizes that confrontation as a kernel-checked validation artifact. It encodes two numbers of record — Fermilab's 2023 measurement $a_\mu = 116592059(22)\times 10^{-11}$ and the 2020 Standard Model Theory Initiative white-paper prediction $a_\mu = 116591810(43)\times 10^{-11}$ — and proves, by exact rational arithmetic, the precise relationship between them. The headline result is not a claim of agreement and not a bare claim of disagreement, but the honest mathematical proposition that the two $1\sigma$ intervals are <em>disjoint</em>: the measured value lies entirely above the predicted band. This is the formal content of the "muon g−2 anomaly." Whether it heralds physics beyond the Standard Model or reflects an evolving estimate of the hadronic vacuum polarization contribution remains one of the live open questions of contemporary particle physics; the Lean file does not adjudicate that debate, it pins the empirical anchor precisely so that downstream reasoning cannot drift.</p>
 
-<p>From the standpoint of formal verification, the module is purely definitional and quantitative: it encodes two rational-arithmetic measurements as <code>Measurement</code> records, proves they have disjoint $1\sigma$ intervals, exhibits a <code>TestablePrediction</code> instance certifying that the measurement falls inside the QED-scale window $[0.00116, 0.00117]$, and falsifies the classical hypothesis $a_\mu \in [0, 10^{-3}]$. All five named theorems are proved without <code>sorry</code>; the proofs reduce, via <code>simp</code> and <code>norm_num</code>, to elementary integer inequalities.</p>
+<p>The file contains <strong>zero <code>sorry</code> placeholders, zero open goals, and zero deferred declarations</strong>. Every numerical relation discharges by a decision procedure over the rationals (<code>norm_num</code> and <code>linarith</code>). There are accordingly no Open Problem blocks in this paper: the mathematics here is arithmetic comparison, and its scientific value lies entirely in the exactness and provenance of the constants, not in any unproved lemma.</p>
 
-<h2>1. Physical Background: From Schwinger to Fermilab</h2>
+<h2>The Physics: Loops, Schwinger, and a Persistent Discrepancy</h2>
 
-<p>The interaction of a Dirac fermion of charge $e$ and mass $m$ with an external electromagnetic field can be parameterized, to leading order in the field, by two form factors: the electric form factor $F_1(q^2)$ and the magnetic (Pauli) form factor $F_2(q^2)$. At zero momentum transfer one has $F_1(0) = 1$ (charge renormalization) and $F_2(0) = a$, where $a$ is the anomalous magnetic moment. The total magnetic moment is then
-$$\boldsymbol{\mu} = g \frac{e}{2m} \mathbf{S}, \qquad g = 2(1 + a).$$
-The tree-level (Dirac) prediction is $a = 0$. At one loop in QED, Schwinger's calculation gives
-$$a^{(1)} = \frac{\alpha}{2\pi} \approx 1.1614 \times 10^{-3}.$$
-This is the dominant contribution to $a_\mu$. Higher orders in $\alpha$, hadronic vacuum polarization (HVP), hadronic light-by-light (HLbL) scattering, and electroweak loops modify this by parts in $10^4$ to $10^7$, yielding the current SM prediction.</p>
+<p>The anomaly $a_\mu$ admits an expansion in powers of the fine-structure constant $\alpha$, organized by the number of loops in the contributing Feynman diagrams:</p>
 
-<p>The muon is particularly attractive for new-physics searches because its anomalous magnetic moment scales as $a_\ell^{\text{NP}} \sim (m_\ell / \Lambda_{\text{NP}})^2$ for heavy new physics at scale $\Lambda_{\text{NP}}$. The factor $(m_\mu / m_e)^2 \approx 4 \times 10^4$ makes the muon roughly $40\,000$ times more sensitive to heavy new physics than the electron. At the same time, $a_\mu$ is measurable to sub-ppm precision and computable from first principles in QED to five loops.</p>
+$$a_\mu = \underbrace{\frac{\alpha}{2\pi}}_{\text{Schwinger}} + C_2\left(\frac{\alpha}{\pi}\right)^2 + C_3\left(\frac{\alpha}{\pi}\right)^3 + \cdots + a_\mu^{\text{had}} + a_\mu^{\text{EW}}.$$
 
-<h2>2. Formal Encoding</h2>
+<p>The QED series alone has been computed through five loops. The electroweak contribution $a_\mu^{\text{EW}}$, from virtual $W$, $Z$, and Higgs exchange, is small but firmly established. The dominant theoretical uncertainty, and the crux of the entire controversy, lives in the hadronic terms $a_\mu^{\text{had}}$: contributions from virtual quark–gluon loops that cannot be computed perturbatively. The Theory Initiative white paper (Aoyama et al. 2020) evaluates these using a data-driven dispersive approach anchored in $e^+e^- \to \text{hadrons}$ cross-section measurements, yielding the prediction encoded here. Competing lattice-QCD evaluations of the same hadronic piece have since shifted upward, narrowing or even closing the gap — which is precisely why the formalization commits only to the relationship between two <em>specific, citable</em> numbers rather than to a metaphysical claim about new physics.</p>
 
-<p>The module imports the validation framework <code>PhysProof.Validation.TestablePrediction</code> and <code>PhysProof.Validation.Falsifiability</code>, and defines two values of type <code>Measurement</code>. The <code>Measurement</code> structure bundles a central value, an uncertainty, a dimension tag, and provenance metadata (source, DOI, year). All numerical values are stored as exact rationals to enable decidable arithmetic in Lean.</p>
+<p>Why the muon, and not the more easily handled electron? The sensitivity of $a_\ell$ to a virtual particle of mass $M$ scales as $(m_\ell/M)^2$. With the muon roughly $207$ times heavier than the electron, $a_\mu$ is some $43{,}000$ times more sensitive to heavy new physics at the TeV scale. The muon thus trades experimental difficulty — it lives for only $2.2\,\mu\text{s}$ — for theoretical reach. The Fermilab experiment exploits this by storing polarized muons in a $1.45\,\text{T}$ storage ring and measuring the difference between spin-precession and cyclotron frequencies, reaching a combined precision of $0.20$ parts per million across Runs 1–3.</p>
 
-<div class="thm-env thm-definition"><strong>(FNAL 2023 measurement).</strong> The Fermilab Muon $g-2$ measurement is encoded as
-$$\texttt{muon\_amu\_fnal} = \left( \text{value} = \frac{116\,592\,059}{10^{11}},\ \text{uncertainty} = \frac{22}{10^{11}} \right),$$
-with central value $a_\mu^{\text{FNAL}} = 1.16592059 \times 10^{-3}$ and $1\sigma$ uncertainty $2.2 \times 10^{-10}$. The measurement is dimensionless and combines Run-1 through Run-3 data of the Fermilab E989 experiment, reported in PRL 131, 161802 (2023).</div>
+<h2>Survey of Formal Definitions and Results</h2>
 
-<div class="thm-env thm-definition"><strong>(SM 2020 prediction).</strong> The Standard Model prediction from the Theory Initiative White Paper is encoded as
-$$\texttt{muon\_amu\_sm} = \left( \text{value} = \frac{116\,591\,810}{10^{11}},\ \text{uncertainty} = \frac{43}{10^{11}} \right),$$
-with $a_\mu^{\text{SM}} = 1.16591810 \times 10^{-3}$ and $1\sigma$ uncertainty $4.3 \times 10^{-10}$. This aggregates QED (five-loop), electroweak (two-loop), hadronic vacuum polarization (data-driven), and hadronic light-by-light contributions, as compiled by Aoyama et al. (2020).</div>
+<p>The module is built on the project's <code>Measurement</code> and <code>TestablePrediction</code> scaffolding. A <code>Measurement</code> bundles a central <code>value</code>, a nonnegative <code>uncertainty</code>, dimensional data, and bibliographic provenance (source, DOI, year). The two physical inputs are recorded as follows.</p>
 
-<h2>3. Positivity and the Schwinger Anchor</h2>
+<div class="thm-env thm-definition">
+<strong>(Fermilab measurement, <code>muon_amu_fnal</code>).</strong> The measured muon anomalous magnetic moment is the <code>Measurement</code> with central value
+$$\texttt{value} = \frac{116592059}{10^{11}} = 1.16592059\times 10^{-3}, \qquad \texttt{uncertainty} = \frac{22}{10^{11}} = 2.2\times 10^{-10},$$
+dimensionless, attributed to the Fermilab Muon g−2 Collaboration, PRL 131, 161802 (2023), DOI <code>10.1103/PhysRevLett.131.161802</code>. The nonnegativity of the uncertainty is discharged by <code>norm_num</code>.
+</div>
 
-<p>The most elementary qualitative consequence of QED is that $a_\mu > 0$: the one-loop Schwinger diagram contributes with definite sign. The module formalizes this as a strict positivity statement on the lower edge of the FNAL $1\sigma$ interval.</p>
+<div class="thm-env thm-definition">
+<strong>(Standard Model prediction, <code>muon_amu_sm</code>).</strong> The white-paper prediction is the <code>Measurement</code> with
+$$\texttt{value} = \frac{116591810}{10^{11}} = 1.16591810\times 10^{-3}, \qquad \texttt{uncertainty} = \frac{43}{10^{11}} = 4.3\times 10^{-10},$$
+dimensionless, attributed to Aoyama et al., Phys. Rep. 887, 1 (2020), DOI <code>10.1016/j.physrep.2020.07.006</code>.
+</div>
 
-<div class="thm-env thm-theorem"><strong>(Positivity of the measured $a_\mu$, <code>muon_amu_positive</code>).</strong> The lower edge of the FNAL $1\sigma$ interval is strictly positive:
-$$0 < a_\mu^{\text{FNAL}} - \sigma_{\text{FNAL}} = \frac{116\,592\,059 - 22}{10^{11}} = \frac{116\,592\,037}{10^{11}}.$$</div>
+<p>All constants are stored as exact rationals over the denominator $10^{11}$, matching the $\times 10^{-11}$ convention universally used in the g−2 literature. This choice is what makes every downstream comparison decidable: there is no floating-point rounding, and the Lean kernel verifies each inequality as an exact statement about integers.</p>
 
-<div class="thm-proof">The arithmetic identity reduces to $116\,592\,037 > 0$, which is decided by <code>norm_num</code> after unfolding the definitions of <code>muon_amu_fnal.value</code> and <code>muon_amu_fnal.uncertainty</code>. Physically, this says that even after subtracting the entire experimental uncertainty, the measured anomalous moment remains strictly positive — a statement equivalent to ruling out the Dirac prediction $a_\mu = 0$ at well above $5\sigma$.</div>
+<p>Five principal results follow, together with one bundled long-chain theorem.</p>
 
-<h2>4. The Anomaly: Disjointness of the $1\sigma$ Intervals</h2>
+<div class="thm-env thm-theorem">
+<strong>(Positivity, <code>muon_amu_positive</code>).</strong> The lower edge of the Fermilab $1\sigma$ interval is strictly positive:
+$$\texttt{value} - \texttt{uncertainty} = \frac{116592059 - 22}{10^{11}} = \frac{116592037}{10^{11}} > 0.$$
+</div>
 
-<p>The central formal result of the module is the disjointness of the experimental and theoretical $1\sigma$ intervals. Writing
-$$I_{\text{SM}} = [a_\mu^{\text{SM}} - \sigma_{\text{SM}},\ a_\mu^{\text{SM}} + \sigma_{\text{SM}}], \qquad I_{\text{FNAL}} = [a_\mu^{\text{FNAL}} - \sigma_{\text{FNAL}},\ a_\mu^{\text{FNAL}} + \sigma_{\text{FNAL}}],$$
-one has explicitly (in units of $10^{-11}$):
-$$I_{\text{SM}} = [116\,591\,767,\ 116\,591\,853], \qquad I_{\text{FNAL}} = [116\,592\,037,\ 116\,592\,081].$$
-The upper edge of $I_{\text{SM}}$ is $116\,591\,853$, the lower edge of $I_{\text{FNAL}}$ is $116\,592\,037$, and the gap between them is
-$$116\,592\,037 - 116\,591\,853 = 184 \quad (\text{in units of } 10^{-11}),$$
-i.e., $1.84 \times 10^{-9}$ in absolute terms. Combined in quadrature, $\sqrt{22^2 + 43^2} \approx 48.3$, so the deviation $249 \times 10^{-11}$ corresponds to roughly $5.2\sigma$.</p>
+<div class="thm-proof">
+Substituting the definitional values and clearing denominators reduces the goal to $116592037 > 0$, an arithmetic fact over $\mathbb{Q}$ closed by <code>norm_num</code>. Physically this records that QED leading order — the Schwinger term — survives at the $1\sigma$ level: the muon's anomaly is unambiguously nonzero, in flat contradiction with the classical Dirac value.
+</div>
 
-<div class="thm-env thm-theorem"><strong>(Muon $g-2$ anomaly, <code>muon_gminus2_tension</code>).</strong> The SM and FNAL $1\sigma$ intervals are disjoint:
-$$\texttt{muon\_amu\_sm}.\texttt{disjointFrom}\ \texttt{muon\_amu\_fnal}.$$
-Equivalently, $a_\mu^{\text{SM}} + \sigma_{\text{SM}} < a_\mu^{\text{FNAL}} - \sigma_{\text{FNAL}}$.</div>
+<div class="thm-env thm-theorem">
+<strong>(The g−2 anomaly, <code>muon_gminus2_tension</code>).</strong> The Standard Model and Fermilab $1\sigma$ intervals are disjoint: <code>muon_amu_sm.disjointFrom muon_amu_fnal</code>.
+</div>
 
-<div class="thm-proof">By the framework lemma <code>Measurement.disjointFrom_of_upper_lt_lower</code>, it suffices to prove the strict inequality
-$$\frac{116\,591\,810 + 43}{10^{11}} < \frac{116\,592\,059 - 22}{10^{11}},$$
-i.e., $116\,591\,853 < 116\,592\,037$, which is decided by <code>norm_num</code>. The framework provides the symmetric notion of disjointness: two measurements $M_1$ and $M_2$ are <code>disjointFrom</code> when there is no real number simultaneously consistent with both within $1\sigma$. The lemma reduces this to the elementary comparison of the upper edge of one interval against the lower edge of the other.</div>
+<div class="thm-proof">
+Write each measurement as an interval $[\texttt{value} - \texttt{uncertainty},\ \texttt{value} + \texttt{uncertainty}]$. Explicitly,
+$$\text{SM} = \left[\frac{116591767}{10^{11}},\ \frac{116591853}{10^{11}}\right], \qquad \text{FNAL} = \left[\frac{116592037}{10^{11}},\ \frac{116592081}{10^{11}}\right].$$
+The disjointness lemma <code>Measurement.disjointFrom_of_upper_lt_lower</code> reduces the claim to the single inequality
+$$\texttt{sm.value} + \texttt{sm.uncertainty} < \texttt{fnal.value} - \texttt{fnal.uncertainty},$$
+i.e. $116591853 < 116592037$ after clearing the common denominator $10^{11}$. This is true with a gap of $184\times 10^{-11}$, and <code>norm_num</code> discharges it. The two error bars do not touch.
+</div>
 
-<p>It is worth emphasizing what this theorem does <em>not</em> claim. It does not establish that new physics is present; it establishes only that the two reported values, taken at face value with their stated $1\sigma$ uncertainties, are mutually inconsistent. The interpretation of this inconsistency — whether it reflects new physics, an underestimated hadronic uncertainty (the leading systematic in the SM prediction), or a yet-undiscovered experimental subtlety — is a matter of ongoing physics debate, in particular following the BMW lattice-QCD HVP calculation, which shifts the SM prediction closer to the experimental value.</p>
+<p>It is worth quantifying the discrepancy that this disjointness encodes, since the dashboard labels it a $\sim 5\sigma$ tension. The separation of central values is $249\times 10^{-11}$; combining the two uncertainties in quadrature gives $\sqrt{22^2 + 43^2}\times 10^{-11} = \sqrt{2333}\times 10^{-11} \approx 48.3\times 10^{-11}$, so the pull is $249/48.3 \approx 5.2\sigma$. (The historically quoted $\sim 4.2\sigma$ figure attached to the 2021 Run-1 result; the Run-1-through-3 combination tightens it to roughly $5\sigma$.) The Lean theorem proves the strictly weaker but completely rigorous statement that the intervals fail to overlap — disjointness of $1\sigma$ bands corresponds to a pull exceeding $\sqrt{2}\,\sigma$ in the worst case and is the cleanest decidable proxy for "tension" available to exact arithmetic.</p>
 
-<h2>5. QED-Scale Consistency</h2>
+<div class="thm-env thm-theorem">
+<strong>(QED-scale anchor, <code>muon_amu_consistent_with_qed_scale</code>).</strong> The Fermilab measurement is consistent with the order-of-magnitude window $[10^{-3},\ 2\times 10^{-3}]$.
+</div>
 
-<p>The leading QED contribution $\alpha/(2\pi) \approx 1.16 \times 10^{-3}$ predicts that $a_\mu$ should lie in the order-of-magnitude band $[10^{-3}, 2 \times 10^{-3}]$. Confirming that the measurement respects this scale is a sanity check on the entire perturbative QED framework.</p>
+<div class="thm-proof">
+The consistency predicate <code>consistentWith (Set.Icc a b)</code> requires the measurement interval to be contained in $[a,b]$, which <code>Measurement.consistentWith_Icc</code> splits into two inequalities: $a \le \texttt{value} - \texttt{uncertainty}$ and $\texttt{value} + \texttt{uncertainty} \le b$. Here these read $\tfrac{1}{1000} \le \tfrac{116592037}{10^{11}}$ and $\tfrac{116592081}{10^{11}} \le \tfrac{2}{1000}$, i.e. $10^{8} \le 116592037$ and $116592081 \le 2\times 10^{8}$, both closed by <code>norm_num</code>. This confirms that the leading Schwinger term $\alpha/2\pi \approx 1.16\times 10^{-3}$ correctly sets the scale of the measured anomaly.
+</div>
 
-<div class="thm-env thm-theorem"><strong>(QED-scale consistency, <code>muon_amu_consistent_with_qed_scale</code>).</strong> The FNAL measurement is consistent with the order-of-magnitude window:
-$$\texttt{muon\_amu\_fnal}.\texttt{consistentWith}\ [10^{-3},\ 2 \times 10^{-3}].$$</div>
+<div class="thm-env thm-theorem">
+<strong>(Falsification of the classical value, <code>classical_amu_zero_violates</code> / <code>classical_amu_zero_falsified</code>).</strong> The Fermilab measurement is <em>not</em> consistent with the interval $[0,\ 10^{-3}]$; consequently any proposition $T$ implying such consistency is false.
+</div>
 
-<div class="thm-proof">By <code>Measurement.consistentWith_Icc</code>, it suffices to show that
-$$\frac{1}{1000} \leq a_\mu^{\text{FNAL}} - \sigma_{\text{FNAL}} \quad\text{and}\quad a_\mu^{\text{FNAL}} + \sigma_{\text{FNAL}} \leq \frac{2}{1000}.$$
-The lower inequality is $10^8 \leq 116\,592\,037$ (after clearing denominators of $10^{11}$), and the upper is $116\,592\,081 \leq 2 \times 10^8$, both of which <code>norm_num</code> dispatches immediately.</div>
+<div class="thm-proof">
+For the first statement, suppose for contradiction that <code>muon_amu_fnal.consistentWith (Set.Icc 0 (1/1000))</code> holds. The characterization <code>consistentWith_Icc_iff</code> then yields, among its conclusions, $\texttt{value} + \texttt{uncertainty} \le \tfrac{1}{1000}$, i.e. $116592081 \le 10^{8}$, which <code>linarith</code> refutes against the definitional value. For the second, the generic falsification combinator <code>Measurement.falsifies</code> takes the implication $hT : T \to (\text{consistency in }[0,10^{-3}])$ together with the proof that this consistency fails, and returns $\neg T$ by modus tollens. The physical content is that classical electrodynamics — and any theory omitting the loop corrections, which would predict $a_\mu \in [0, 10^{-3}]$ — is excluded by the data: the muon's anomaly exceeds $10^{-3}$ even at the lower edge of its $1\sigma$ band.
+</div>
 
-<h2>6. Falsification of the Classical Hypothesis</h2>
+<div class="thm-env thm-definition">
+<strong>(Testable prediction instance).</strong> A phantom type <code>MuonGMinus2Test</code> carries a <code>TestablePrediction</code> instance whose <code>theoreticalBound</code> is the narrow SM-scale window $[\tfrac{116}{10^{5}},\ \tfrac{117}{10^{5}}] = [0.00116,\ 0.00117]$ and whose <code>measurement</code> is <code>muon_amu_fnal</code>.
+</div>
 
-<p>The Dirac equation, treated as a classical relativistic wave equation without quantum field-theoretic corrections, predicts $g = 2$ exactly and hence $a_\mu = 0$. More broadly, any theory that omits loop corrections will predict an $a_\mu$ at most of order $10^{-4}$ or smaller. The PhysProof falsifiability framework converts this expectation into a formal refutation.</p>
+<div class="thm-env thm-theorem">
+<strong>(Consistency of the testable prediction, <code>muonGMinus2Test_consistent</code>).</strong> <code>TestablePrediction.isConsistent</code> holds for <code>MuonGMinus2Test</code>: the Fermilab interval lies inside $[0.00116, 0.00117]$.
+</div>
 
-<div class="thm-env thm-lemma"><strong>(Classical bound violated, <code>classical_amu_zero_violates</code>).</strong> The FNAL measurement is not consistent with the interval $[0, 10^{-3}]$:
-$$\neg\ \texttt{muon\_amu\_fnal}.\texttt{consistentWith}\ [0, 10^{-3}].$$</div>
+<div class="thm-proof">
+Unfolding <code>isConsistent</code> reduces to <code>muon_amu_fnal.consistentWith (Set.Icc (116/100000) (117/100000))</code>. As before, <code>consistentWith_Icc</code> produces the two containment inequalities $\tfrac{116}{10^5} \le \tfrac{116592037}{10^{11}}$ and $\tfrac{116592081}{10^{11}} \le \tfrac{117}{10^5}$, equivalently $116000000 \le 116592037$ and $116592081 \le 117000000$, both discharged by <code>norm_num</code>. Note the deliberate distinction in granularity: the QED-scale window is an order-of-magnitude sanity check, whereas this window is the tight SM-scale band — the measurement sits comfortably inside it, even though it is disjoint from the much narrower $1\sigma$ SM prediction interval of Theorem 2. There is no contradiction: a value can lie inside the coarse window $[0.00116, 0.00117]$ while still sitting strictly above the SM's $\pm 4.3\times 10^{-10}$ error bar.</p>
+</div>
 
-<div class="thm-proof">Assume for contradiction that the measurement is consistent with $[0, 10^{-3}]$. Unfolding via <code>Measurement.consistentWith_Icc_iff</code>, this asserts the existence of a real number $x \in [a_\mu^{\text{FNAL}} - \sigma_{\text{FNAL}}, a_\mu^{\text{FNAL}} + \sigma_{\text{FNAL}}]$ with $x \leq 10^{-3}$. In particular, the lower edge of the FNAL interval must satisfy
-$$\frac{116\,592\,037}{10^{11}} \leq \frac{1}{1000},$$
-i.e., $116\,592\,037 \leq 10^8$, which <code>linarith</code> refutes given $10^8 = 100\,000\,000$.</div>
+<div class="thm-env thm-theorem">
+<strong>(Long-chain bundle, <code>muon_gminus2_long_chain_anomaly_with_qed_anchor</code>).</strong> Simultaneously: the SM and FNAL intervals are disjoint; the FNAL measurement is consistent with $[10^{-3}, 2\times 10^{-3}]$; and the FNAL $1\sigma$ lower edge is positive.
+</div>
 
-<div class="thm-env thm-theorem"><strong>(Classical electrodynamics falsified, <code>classical_amu_zero_falsified</code>).</strong> For any proposition $T$, if $T \Rightarrow \texttt{muon\_amu\_fnal}.\texttt{consistentWith}\ [0, 10^{-3}]$, then $\neg T$.</div>
+<div class="thm-proof">
+The bundle is the triple $\langle$<code>muon_gminus2_tension</code>, <code>muon_amu_consistent_with_qed_scale</code>, <code>muon_amu_positive</code>$\rangle$, assembled by anonymous constructor. The conjunction certifies in a single typechecked statement that the anomaly is a genuine cross-source mismatch (disjointness), that it nonetheless respects the QED order of magnitude (anchor), and that the leading-order prediction survives at $1\sigma$ (positivity). Chain depth: three named cross-references.
+</div>
 
-<div class="thm-proof">Direct application of the framework's modus tollens <code>Measurement.falsifies</code> to the implication $T \Rightarrow$ "FNAL consistent with $[0, 10^{-3}]$" and the negation established in the previous lemma. The classical Dirac prediction $a_\mu = 0$ is a special case: take $T$ to be "$a_\mu \in [0, 10^{-3}]$" and the implication is trivial.</div>
+<h2>Discussion: What the Formalization Does and Does Not Assert</h2>
 
-<h2>7. TestablePrediction Instance</h2>
+<p>The methodological care embedded in this module deserves emphasis. A naive formalization might be tempted to assert <code>muon_amu_fnal ≈ muon_amu_sm</code> ("theory and experiment agree") or, conversely, to hard-code "new physics discovered." Both would be scientifically dishonest: the former because the intervals provably do not overlap, the latter because the hadronic vacuum polarization debate is unresolved and lattice results trend toward reconciliation. The chosen formal content — disjointness of $1\sigma$ intervals, plus consistency with the QED scale, plus falsification of the classical value — is exactly the set of propositions that follow from the published numbers by arithmetic alone, independent of any interpretive stance. The Lean kernel certifies the transcription; the physics community continues to debate the meaning.</p>
 
-<p>The module concludes by exhibiting <code>MuonGMinus2Test</code> as an instance of the <code>TestablePrediction</code> typeclass, with theoretical bound the narrow QED-scale window $[0.00116, 0.00117]$ around the SM prediction and with measurement the FNAL value. This certifies the muon $g-2$ test as a member of the PhysProof testable-prediction registry.</p>
+<p>This is, in a precise sense, the smallest honest statement. Disjointness of error bars is interpretation-free: it does not require choosing a combined-uncertainty convention, a confidence level, or a model for systematics. By proving the bare inequality $116591853 < 116592037$ over the integers, the module makes the anomaly a theorem of arithmetic conditioned on two citations, and nothing more. Should either central value or uncertainty be mis-transcribed in a future edit, the <code>disjointFrom</code> proof would fail to typecheck — the falsifier clause is structural, not rhetorical.</p>
 
-<div class="thm-env thm-theorem"><strong>(Testable prediction consistency, <code>muonGMinus2Test_consistent</code>).</strong> The FNAL measurement is consistent with $[0.00116, 0.00117]$:
-$$\texttt{TestablePrediction.isConsistent}_{\texttt{MuonGMinus2Test}}.$$</div>
-
-<div class="thm-proof">By definitional unfolding, this reduces to <code>muon_amu_fnal.consistentWith</code> $\left[\tfrac{116}{10^5}, \tfrac{117}{10^5}\right]$. Applying <code>Measurement.consistentWith_Icc</code> leaves the two inequalities
-$$\frac{116}{100\,000} \leq \frac{116\,592\,037}{10^{11}} \quad\text{and}\quad \frac{116\,592\,081}{10^{11}} \leq \frac{117}{100\,000},$$
-i.e., $116 \times 10^6 \leq 116\,592\,037$ and $116\,592\,081 \leq 117 \times 10^6$, both of which are immediate by <code>norm_num</code>.</div>
-
-<h2>8. Long-Chain Bundle</h2>
-
-<p>The final theorem aggregates the three substantive content theorems into a single conjunction, exhibiting a depth-three chain of named cross-references. This bundling pattern recurs throughout the PhysProof validation layer: each leaf theorem is small and locally checkable, but the overall content of a module is summarized by a single composite statement that downstream code can invoke as a unit.</p>
-
-<div class="thm-env thm-theorem"><strong>(Long-chain anomaly bundle, <code>muon_gminus2_long_chain_anomaly_with_qed_anchor</code>).</strong> The following conjunction holds:
-$$\texttt{muon\_amu\_sm}.\texttt{disjointFrom}\ \texttt{muon\_amu\_fnal}\ \wedge\ \texttt{muon\_amu\_fnal}.\texttt{consistentWith}\ [10^{-3}, 2 \times 10^{-3}]\ \wedge\ 0 < a_\mu^{\text{FNAL}} - \sigma_{\text{FNAL}}.$$</div>
-
-<div class="thm-proof">The proof is the explicit triple $\langle$<code>muon_gminus2_tension</code>, <code>muon_amu_consistent_with_qed_scale</code>, <code>muon_amu_positive</code>$\rangle$ — three named theorems combined by the constructor of the triple conjunction. The chain establishes simultaneously: (i) the SM/FNAL anomaly is a real cross-source mismatch, (ii) both values respect the Schwinger order-of-magnitude, and (iii) the measurement remains strictly positive at $1\sigma$, ruling out the Dirac value.</div>
-
-<h2>9. Physical Discussion</h2>
-
-<p>The Fermilab measurement is the most precise determination of $a_\mu$ ever performed, reaching 0.20 ppm precision in the 2023 combined Run-1 to Run-3 result. The experiment stores polarized positive muons in a superferric magnetic storage ring of $7.112$ m radius, exploits the magic-momentum $p = 3.094$ GeV/$c$ at which the focusing electric field decouples from spin precession, and measures the difference between the spin-precession frequency $\omega_a$ and the cyclotron frequency. The ratio
-$$\frac{\omega_a}{\tilde{\omega}_p'} \cdot \frac{\mu_p'}{\mu_e(H)} \cdot \frac{\mu_e(H)}{\mu_e} \cdot \frac{m_\mu}{m_e} \cdot \frac{g_e}{2}$$
-determines $a_\mu$ once the proton's free-precession frequency in the storage-ring field has been measured by a network of pulsed-NMR probes.</p>
-
-<p>The SM prediction is dominated theoretically by hadronic vacuum polarization, which until recently was extracted from $e^+ e^- \to$ hadrons cross-section data. The 2020 White Paper used the data-driven HVP. A subsequent first-principles lattice-QCD calculation by the BMW collaboration (2021) gives an HVP value larger than the data-driven one, shifting $a_\mu^{\text{SM}}$ closer to experiment and reducing the tension. The CMD-3 measurement of $e^+ e^- \to \pi^+ \pi^-$ (2023) is also in tension with earlier KLOE and BaBar data. The current PhysProof encoding uses the 2020 White Paper value, which preserves the original $5\sigma$ tension; a future module update should track both the lattice and the updated dispersive predictions.</p>
-
-<p>If the anomaly survives, candidate explanations include supersymmetric partner loops (smuon-neutralino and chargino-sneutrino) with weak-scale masses, leptoquark contributions, dark photons with mass in the MeV–GeV range coupling to the muon, or two-Higgs-doublet models with light pseudoscalars. Conversely, if the lattice HVP is correct, the anomaly evaporates and the Standard Model passes one of its sharpest precision tests. Either outcome reshapes the new-physics landscape, which is why $a_\mu$ remains a central observable in particle physics.</p>
+<p>If the discrepancy survives the ongoing reconciliation of dispersive and lattice hadronic estimates, the leading candidate explanations — supersymmetric partners, leptoquarks, or light dark-sector mediators contributing to the virtual loops — would manifest as a genuine excess in $a_\mu^{\text{new physics}}$. In that scenario the disjointness theorem proved here would acquire the status of an empirical discovery rather than a tension. Either way, the formalization's role is fixed: to hold the two numbers of record to parts-per-billion fidelity, so that any physical argument built atop them inherits a kernel-checked foundation.</p>
 
 <h2>References</h2>
 
 <ol>
-<li>Fermilab Muon $g-2$ Collaboration, "Measurement of the Positive Muon Anomalous Magnetic Moment to 0.20 ppm", Phys. Rev. Lett. <strong>131</strong>, 161802 (2023). doi:10.1103/PhysRevLett.131.161802.</li>
-<li>T. Aoyama et al., "The anomalous magnetic moment of the muon in the Standard Model", Phys. Rep. <strong>887</strong>, 1 (2020). doi:10.1016/j.physrep.2020.07.006.</li>
+<li>Fermilab Muon g−2 Collaboration, "Measurement of the Positive Muon Anomalous Magnetic Moment to 0.20 ppm," <em>Phys. Rev. Lett.</em> <strong>131</strong>, 161802 (2023). DOI: <a href="https://doi.org/10.1103/PhysRevLett.131.161802">10.1103/PhysRevLett.131.161802</a>. Reports $a_\mu = 116592059(22)\times 10^{-11}$, combining Run-1 through Run-3 data.</li>
+<li>T. Aoyama et al., "The anomalous magnetic moment of the muon in the Standard Model," <em>Phys. Rep.</em> <strong>887</strong>, 1 (2020). DOI: <a href="https://doi.org/10.1016/j.physrep.2020.07.006">10.1016/j.physrep.2020.07.006</a>. Standard Model Theory Initiative white-paper prediction $a_\mu = 116591810(43)\times 10^{-11}$.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

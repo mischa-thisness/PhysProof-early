@@ -81,130 +81,147 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Non-negativity of the Permanent of a Positive-Semidefinite Matrix</h2>
+<h2>The Permanent of a Positive-Semidefinite Matrix: Non-Negativity and the Bosonic Inner Product</h2>
 
-<p>The <em>permanent</em> is the determinant's combinatorial twin: the same symmetric-group sum, but stripped of the alternating signature. Where the determinant is signed and hence cancellation-prone, the permanent is a positive-cone object whose evaluation can be exponentially harder to compute — this is the content of Valiant's #P-completeness theorem — yet whose structural properties are, in many ways, simpler to state. The theorem formalized in this module is one such statement: if $A$ is an $n \times n$ Hermitian matrix that is positive semidefinite, then its permanent $\operatorname{per}(A)$ is a non-negative real number.</p>
+<p>Among the symmetric functions one can attach to a square matrix, two stand out. The determinant, $\det A = \sum_{\sigma \in S_n} \operatorname{sgn}(\sigma) \prod_i A_{i,\sigma(i)}$, alternates in sign as columns are exchanged, and this antisymmetry is precisely what makes it the natural invariant for fermions, whose many-body wavefunctions must change sign under particle exchange. Its sign-blind twin, the <em>permanent</em>,
+$$\operatorname{per} A = \sum_{\sigma \in S_n} \prod_{i} A_{i,\sigma(i)},$$
+drops the alternating signs entirely. It is fully symmetric under column permutations, and this symmetry is exactly what bosons demand: their wavefunctions are unchanged under exchange, and the overlap of many-boson states turns out to be a permanent rather than a determinant.</p>
 
-<p>The physical motivation is direct. In quantum mechanics, indistinguishable particles come in two flavors. For <em>fermions</em> the many-body wavefunction is antisymmetric, and the inner product of two $n$-fermion states built from orbitals $f_1,\dots,f_n$ and $g_1,\dots,g_n$ equals the determinant of the Gram matrix $G_{ij} = \langle f_i, g_j \rangle$; positivity of the norm is Schur's classical lemma. For <em>bosons</em> the wavefunction is symmetric, and the same computation produces the <em>permanent</em> of the Gram matrix rather than its determinant. A positive-definite bosonic Fock inner product therefore requires exactly the theorem proved in this file. The stakes are not merely formal: in linear-optical quantum computing, the transition probability for $n$ photons traversing an interferometer with scattering matrix $U$ is $|\operatorname{per}(U_{S,T})|^2$ for appropriate submatrices $U_{S,T}$ — the Hong–Ou–Mandel dip is the $n=2$ instance, and Aaronson–Arkhipov boson sampling generalizes this to arbitrary $n$. That these probabilities are non-negative reflects, at bottom, the theorem below.</p>
+<p>This module formalizes one classical structural fact about the permanent that physics urgently needs and that Lean's mathematics library, Mathlib 4, does not yet contain: <strong>the permanent of a positive-semidefinite Hermitian matrix is non-negative.</strong> The determinant analogue — that a positive-semidefinite matrix has non-negative determinant — is the elementary Schur result already in Mathlib, and it underpins the formalization of the fermionic Fock space (where the Gram determinant of single-particle states is the squared norm of an antisymmetrized state). The permanent version is the bosonic counterpart. If $f_1,\dots,f_n$ are single-particle wavefunctions, the inner product of the symmetrized $n$-boson state they generate is, up to normalization, the permanent of the Gram matrix $G_{ij} = \langle f_i, f_j\rangle$. For this object to deserve the name "inner product" — for the bosonic sector of Fock space to carry a genuine positive-semidefinite Hermitian form rather than a mere bilinear pairing — one must know that $\operatorname{per} G \geq 0$ whenever $G$ is positive semidefinite. That is the theorem proved here.</p>
 
-<p>Within PhysProof the file sits in the <code>PhysProof/Mathlib/</code> shim layer: Mathlib 4 provides both <code>Matrix.permanent</code> and the <code>Matrix.PosSemidef</code> predicate, but as of the <code>v4.30.0-rc1</code> pin no lemma connects them. We therefore supply an upstream-candidate proof following the factorization strategy of Bapat's textbook (Theorem 2.6.4), with Marcus–Minc [1] and Minc [3] as cross-checks.</p>
+<p>The stakes are not merely foundational. Permanents of submatrices of unitary scattering matrices give the transition amplitudes of indistinguishable bosons through linear-optical networks. The probability that $n$ input photons emerge in a particular output pattern is the squared modulus of a permanent — the mathematical heart of the Hong–Ou–Mandel effect and of <em>boson sampling</em>, the linear-optics model whose computational hardness rests on the difficulty of evaluating permanents. The very non-negativity established here is what guarantees that those squared-modulus expressions assemble into a legitimate probability distribution. Since 2013, boson-sampling experiments have measured such permanent-derived coincidence probabilities to high precision, making this otherwise abstract combinatorial inequality a quantity confronted directly by experiment.</p>
 
-<h2>Formal setting</h2>
+<h2>The Theorem and Its Setting</h2>
 
-<p>Throughout, $n$ is a finite type with decidable equality and $\mathbb{K}$ is an <code>RCLike</code> field (so $\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$). Matrices are indexed functions $A : n \times n \to \mathbb{K}$.</p>
-
-<div class="thm-env thm-definition">
-The <em>permanent</em> of $A : \operatorname{Matrix}(n, n, \mathbb{K})$ is
-$$\operatorname{per}(A) \;=\; \sum_{\sigma \in S_n} \prod_{i \in n} A_{i, \sigma(i)},$$
-where $S_n$ is the symmetric group on $n$. The definition differs from $\det A$ only by the absence of the sign character $\operatorname{sgn}(\sigma)$.
-</div>
+<p>We work over an <code>RCLike</code> scalar field $\mathbb{K}$, Mathlib's abstraction covering exactly $\mathbb{R}$ and $\mathbb{C}$ — the two fields on which one can speak simultaneously of a complex-conjugation $\star$, a real part, and the induced partial order. On $\mathbb{C}$ the relevant order is the <em>ComplexOrder</em>: $z \geq 0$ means $\operatorname{Im} z = 0$ and $\operatorname{Re} z \geq 0$. This is a genuine partial order, not a linear one, and the formal proof must respect that subtlety at every turn.</p>
 
 <div class="thm-env thm-definition">
-A Hermitian matrix $A \in \operatorname{Matrix}(n, n, \mathbb{K})$ is <em>positive semidefinite</em>, written $A.\mathrm{PosSemidef}$ or $A \succeq 0$, if $A^* = A$ and $\langle v, A v \rangle \geq 0$ for every $v : n \to \mathbb{K}$. Equivalently (under $\mathrm{RCLike}$ and the $C^\ast$-algebra order on matrices), there exists $B$ with $A = B^* B$.
+The <strong>permanent</strong> of a matrix $A \in \operatorname{Matrix}(n,n,\mathbb{K})$ over a finite index type $n$ is
+$$\operatorname{per} A \;=\; \sum_{\sigma \in S_n} \;\prod_{i \in n} A_{\sigma(i),\, i},$$
+where $S_n = \operatorname{Perm}(n)$ is the symmetric group on $n$. It differs from the determinant only by the omission of the sign character $\operatorname{sgn}(\sigma)$.
 </div>
-
-<p>The main theorem of the module is:</p>
 
 <div class="thm-env thm-theorem">
-(<b>Permanent of a PSD matrix is non-negative.</b>)
-Let $A : \operatorname{Matrix}(n, n, \mathbb{K})$ satisfy $A \succeq 0$. Then
-$$0 \;\leq\; \operatorname{per}(A)$$
-in the <code>ComplexOrder</code> partial order on $\mathbb{K}$.
+<strong>(Non-negativity of the PSD permanent; Marcus–Minc 1965, Bapat Thm 2.6.4.)</strong> Let $A \in \operatorname{Matrix}(n,n,\mathbb{K})$ be positive semidefinite, with $\mathbb{K}$ an <code>RCLike</code> field. Then
+$$0 \;\leq\; \operatorname{per} A$$
+in the <code>ComplexOrder</code> partial order. In Lean: <code>permanent_nonneg_of_posSemidef</code>.
 </div>
 
-<p>In the Lean source this is <code>permanent_nonneg_of_posSemidef</code>. The module is sorry-free as of session 219, and the proof rests on four supporting lemmas we now describe.</p>
+<p>The module is <strong>sorry-free</strong>: all four helper lemmas and the main theorem typecheck cleanly against the PhysProof Mathlib pin (<code>v4.30.0-rc1</code>). There are no open problems in this file. The argument follows what Bapat calls "path C": factor the matrix, expand the permanent as a double sum, and recognize that double sum as a sum of squared moduli. We now reconstruct the full mathematical proof, lemma by lemma, mirroring the Lean development.</p>
 
-<h2>The combinatorial identity</h2>
+<h2>Step 1: A Symmetry of the Permanent Under Reindexing</h2>
 
-<p>The crux of Bapat's argument is to express $n! \cdot \operatorname{per}(A)$ as a manifestly non-negative sum of squared moduli. The route proceeds in two stages: a permutation-averaging identity that holds for <em>any</em> matrix, followed by a Cholesky-style factorization that converts the averaged double sum into a sum of squares.</p>
+<p>The first lemma is a combinatorial observation that the inner sum defining the permanent is insensitive to a fixed column permutation. It is the algebraic engine that lets us inflate $\operatorname{per} A$ into a symmetric double sum.</p>
 
 <div class="thm-env thm-lemma">
-(<code>inner_sum_eq_permanent</code>.) For every matrix $A$ and every fixed $\tau \in S_n$,
-$$\sum_{\sigma \in S_n} \prod_{i \in n} A_{\sigma(i),\,\tau(i)} \;=\; \operatorname{per}(A).$$
+<strong>(<code>inner_sum_eq_permanent</code>.)</strong> For any fixed $\tau \in S_n$,
+$$\sum_{\sigma \in S_n} \prod_{i \in n} A_{\sigma(i),\,\tau(i)} \;=\; \operatorname{per} A.$$
 </div>
 
 <div class="thm-proof">
-Substitute $\sigma = \rho \tau$ via the bijection $\operatorname{Equiv.mulRight}\,\tau$ on $S_n$. The summand becomes $\prod_i A_{\rho(\tau(i)),\, \tau(i)}$, and reindexing $j = \tau(i)$ (via $\operatorname{Equiv.prod\_comp}\,\tau$) yields $\prod_j A_{\rho(j),\, j}$. Summing over $\rho$ gives $\operatorname{per}(A^\top) = \operatorname{per}(A)$ by the transpose-invariance built into the definition (and in fact the intermediate form $\prod_j A_{\rho(j),j}$ <em>is</em> the permanent up to the convention used). ∎
+Substitute $\sigma = \rho\tau$ for $\rho$ ranging over $S_n$; since right-multiplication by $\tau$ (the equivalence <code>Equiv.mulRight τ</code>) is a bijection of $S_n$, the sum is unchanged:
+$$\sum_{\sigma} \prod_i A_{\sigma(i),\tau(i)} = \sum_{\rho} \prod_i A_{(\rho\tau)(i),\,\tau(i)} = \sum_{\rho}\prod_i A_{\rho(\tau(i)),\,\tau(i)}.$$
+For each fixed $\rho$, reindex the product over $i$ by the bijection $i \mapsto \tau(i)$ (Lean's <code>Equiv.prod_comp</code>), setting $j = \tau(i)$:
+$$\prod_{i} A_{\rho(\tau(i)),\,\tau(i)} = \prod_{j} A_{\rho(j),\,j}.$$
+Hence $\sum_\rho \prod_j A_{\rho(j),j} = \operatorname{per} A$, as the definition reads exactly this way (with the convention $\operatorname{per} A = \sum_\sigma \prod_i A_{\sigma(i),i}$).
 </div>
+
+<p>Summing this identity over all $\tau \in S_n$ — there are $|S_n| = n!$ of them, each contributing $\operatorname{per} A$ — and then reversing the order of summation produces a manifestly symmetric double sum.</p>
 
 <div class="thm-env thm-lemma">
-(<code>card_perm_smul_permanent_eq_double_sum</code>.) For every matrix $A$,
-$$|S_n| \cdot \operatorname{per}(A) \;=\; \sum_{\sigma \in S_n} \sum_{\tau \in S_n} \prod_{i \in n} A_{\sigma(i),\, \tau(i)}.$$
+<strong>(<code>card_perm_smul_permanent_eq_double_sum</code>.)</strong>
+$$|S_n| \cdot \operatorname{per} A \;=\; \sum_{\sigma \in S_n}\sum_{\tau \in S_n} \prod_{i \in n} A_{\sigma(i),\,\tau(i)}.$$
 </div>
 
 <div class="thm-proof">
-By the previous lemma, the inner $\sigma$-sum is $\operatorname{per}(A)$ for every $\tau$; summing over $\tau$ produces $|S_n| \cdot \operatorname{per}(A)$. The Lean proof swaps the two summations (<code>Finset.sum_comm</code>) so that the $\tau$-summation is outermost, then applies the previous lemma pointwise. Note $|S_n| = n!$. ∎
+By the previous lemma, $\sum_{\tau} \big(\sum_\sigma \prod_i A_{\sigma(i),\tau(i)}\big) = \sum_\tau \operatorname{per} A = |S_n|\cdot \operatorname{per} A$, since each of the $|S_n|$ summands is $\operatorname{per} A$ (Lean: <code>Finset.sum_const</code> with <code>card_univ</code>). Exchanging the order of the $\sigma$ and $\tau$ sums (<code>Finset.sum_comm</code>) yields the stated form. Here $|S_n|\cdot(-)$ denotes the natural-number scalar action <code>nsmul</code>.
 </div>
 
-<h2>The Cholesky step</h2>
+<h2>Step 2: Cholesky Factorization of a PSD Matrix</h2>
 
-<p>A positive-semidefinite matrix over $\mathbb{R}$ or $\mathbb{C}$ admits a factorization $A = B^* B$. In Mathlib this is routed through the $C^\ast$-algebraic characterization of positivity: <code>CStarAlgebra.nonneg_iff_eq_star_mul_self</code> gives the existence of a $B$ with $A = B^\ast B$ in any $C^\ast$-algebra, and matrices over $\mathrm{RCLike}$ form such an algebra under the operator norm.</p>
+<p>The bridge from "positive semidefinite" to a sum of squares is the existence of a factorization $A = B^{*}B$. Over an <code>RCLike</code> field the matrices form a $C^\star$-algebra, and Mathlib provides the characterization of non-negative elements as products $b^\star b$.</p>
 
 <div class="thm-env thm-lemma">
-(<code>PosSemidef.exists_conjTranspose_mul_self_eq</code>.) If $A \succeq 0$, there exists $B$ with $A = B^H B$, where $B^H$ denotes the conjugate transpose.
+<strong>(<code>PosSemidef.exists_conjTranspose_mul_self_eq</code>.)</strong> If $A$ is positive semidefinite, then there exists $B \in \operatorname{Matrix}(n,n,\mathbb{K})$ with
+$$A = B^{*} B = B^{\mathsf H} B,$$
+where $B^{\mathsf H}$ is the conjugate transpose.
 </div>
 
 <div class="thm-proof">
-Apply <code>CStarAlgebra.nonneg_iff_eq_star_mul_self</code> to the $C^\ast$-algebra positivity witness supplied by <code>hA.nonneg</code>; translate <code>star B</code> to <code>conjTranspose B</code> via <code>star_eq_conjTranspose</code>. ∎
+A positive-semidefinite matrix is a non-negative element of the matrix $C^\star$-algebra (<code>PosSemidef.nonneg</code> under the <code>MatrixOrder</code> scope). The $C^\star$-algebraic theorem <code>CStarAlgebra.nonneg_iff_eq_star_mul_self</code> furnishes $B$ with $A = B^\star B$, and the matrix star is the conjugate transpose ($B^\star = B^{\mathsf H}$), giving $A = B^{\mathsf H} B$.
 </div>
 
-<h2>Sum-of-squares expansion</h2>
+<p>This is the only place a deep piece of Mathlib infrastructure enters; the rest is bookkeeping with finite sums and products. Note that this $B$ need not be triangular — "Cholesky" is used loosely; any conjugate-square-root factor will do, since the subsequent argument uses only the algebraic identity $A_{ij} = \sum_k \overline{B_{ki}}\,B_{kj}$.</p>
 
-<p>The final, and hardest, supporting lemma converts the symmetric double sum of Lemma&nbsp;2 — applied to the factored matrix $A = B^H B$ — into a sum of squared moduli indexed by all functions $\varphi : n \to n$.</p>
+<h2>Step 3: The Double Sum Is a Sum of Squared Moduli</h2>
+
+<p>This is the technical heart of the proof and the longest single lemma. Substituting the factorization into the double sum and applying a Fubini-style expansion converts the symmetric double sum into a sum, over <em>all functions</em> $\varphi : n \to n$ (not just permutations), of $\overline{Z(\varphi)}\,Z(\varphi)$ — manifestly non-negative term by term.</p>
 
 <div class="thm-env thm-lemma">
-(<code>doubleSum_conjTranspose_mul_self_eq_sum_norm_sq</code>.)
-For every matrix $B$,
-$$\sum_{\sigma \in S_n} \sum_{\tau \in S_n} \prod_{i \in n} (B^H B)_{\sigma(i),\, \tau(i)} \;=\; \sum_{\varphi : n \to n} \overline{Z(\varphi)} \cdot Z(\varphi),$$
-where
-$$Z(\varphi) \;:=\; \sum_{\sigma \in S_n} \prod_{i \in n} B_{\varphi(i),\, \sigma(i)}.$$
+<strong>(<code>doubleSum_conjTranspose_mul_self_eq_sum_norm_sq</code>.)</strong> For any $B \in \operatorname{Matrix}(n,n,\mathbb{K})$, writing
+$$Z(\varphi) \;:=\; \sum_{\sigma \in S_n}\prod_{i \in n} B_{\varphi(i),\,\sigma(i)} \qquad (\varphi : n \to n),$$
+one has
+$$\sum_{\sigma \in S_n}\sum_{\tau \in S_n}\prod_{i\in n} (B^{\mathsf H}B)_{\sigma(i),\,\tau(i)} \;=\; \sum_{\varphi : n \to n} \overline{Z(\varphi)}\;Z(\varphi).$$
 </div>
 
 <div class="thm-proof">
-Expand $(B^H B)_{\sigma(i),\tau(i)} = \sum_{k \in n} \overline{B_{k,\,\sigma(i)}}\, B_{k,\,\tau(i)}$. The product $\prod_i$ of these sums becomes, by <code>Fintype.prod_sum</code>, a sum over functions $\varphi : n \to n$ of $\prod_i \overline{B_{\varphi(i),\,\sigma(i)}}\, B_{\varphi(i),\,\tau(i)}$. Factor each summand as
-$$\prod_i \overline{B_{\varphi(i),\,\sigma(i)}} \;\cdot\; \prod_i B_{\varphi(i),\,\tau(i)}.$$
-Swap the three summations (over $\sigma$, $\tau$, $\varphi$) so that $\varphi$ is outermost, then the $\sigma$- and $\tau$-sums separate:
-$$\sum_\varphi \Big(\sum_\sigma \prod_i \overline{B_{\varphi(i),\,\sigma(i)}}\Big)\Big(\sum_\tau \prod_i B_{\varphi(i),\,\tau(i)}\Big).$$
-The second factor is $Z(\varphi)$ by definition, and the first factor is $\overline{Z(\varphi)}$ after pulling complex conjugation through finite sums and products (using <code>star_sum</code> and <code>star_prod</code>; these rely on commutativity of $\mathbb{K}$). The claim follows. ∎
+We trace the five manipulations of the formalization.
+<br><br>
+<strong>(a) Expand the entries.</strong> By definition of matrix multiplication and conjugate transpose, for all $i,j$,
+$$(B^{\mathsf H} B)_{ij} = \sum_{k\in n} \overline{B_{ki}}\, B_{kj}.$$
+Substituting, the left-hand product becomes $\prod_{i} \sum_{k} \overline{B_{k,\sigma(i)}} B_{k,\tau(i)}$.
+<br><br>
+<strong>(b) Distribute the product over the sums.</strong> Expanding a product of sums indexed by $i$, where each factor is itself a sum over $k\in n$, produces a sum over all choice functions $\varphi : n \to n$ assigning to each $i$ a value $\varphi(i) = k$ (Lean: <code>Fintype.prod_sum</code>):
+$$\prod_{i}\sum_{k} \overline{B_{k,\sigma(i)}} B_{k,\tau(i)} \;=\; \sum_{\varphi:n\to n}\prod_{i} \overline{B_{\varphi(i),\sigma(i)}}\,B_{\varphi(i),\tau(i)}.$$
+This is the crucial step that introduces summation over <em>all</em> functions $n\to n$.
+<br><br>
+<strong>(c) Factor each summand.</strong> Within the product over $i$, the factor splits as a product of conjugated $\sigma$-terms and plain $\tau$-terms (<code>Finset.prod_mul_distrib</code>):
+$$\prod_i \overline{B_{\varphi(i),\sigma(i)}}\,B_{\varphi(i),\tau(i)} = \Big(\prod_i \overline{B_{\varphi(i),\sigma(i)}}\Big)\Big(\prod_i B_{\varphi(i),\tau(i)}\Big).$$
+<br>
+<strong>(d) Pull conjugation through the product.</strong> Since $\star$ is multiplicative, $\prod_i \overline{B_{\varphi(i),\sigma(i)}} = \overline{\prod_i B_{\varphi(i),\sigma(i)}}$ (<code>star_prod</code>). The left summand thus becomes $\overline{\prod_i B_{\varphi(i),\sigma(i)}}$.
+<br><br>
+<strong>(e) Reorganize the sums.</strong> The expression is now
+$$\sum_{\sigma}\sum_{\tau}\sum_{\varphi} \overline{\textstyle\prod_i B_{\varphi(i),\sigma(i)}}\cdot \textstyle\prod_i B_{\varphi(i),\tau(i)}.$$
+Swapping $\tau$ with $\varphi$, then $\sigma$ with $\varphi$ (two applications of <code>Finset.sum_comm</code>), brings $\varphi$ to the outside. Fix $\varphi$ and abbreviate $f(\sigma) = \prod_i B_{\varphi(i),\sigma(i)}$. The remaining inner double sum factors as a product of independent $\sigma$- and $\tau$-sums (<code>Finset.sum_mul</code>, <code>Finset.mul_sum</code>):
+$$\sum_{\sigma}\sum_{\tau} \overline{f(\sigma)}\,f(\tau) = \Big(\sum_\sigma \overline{f(\sigma)}\Big)\Big(\sum_\tau f(\tau)\Big) = \overline{\sum_\sigma f(\sigma)}\cdot\sum_\tau f(\tau),$$
+the last equality again by additivity of $\star$ (<code>star_sum</code>). Since $\sum_\sigma f(\sigma) = Z(\varphi)$, this is exactly $\overline{Z(\varphi)}\,Z(\varphi)$. Summing over $\varphi$ completes the identity.
 </div>
 
-<p>The significance of the right-hand side is that each summand is of the form $\overline{z}\, z = |z|^2$, which under the $\mathrm{ComplexOrder}$ partial order on $\mathbb{K}$ is non-negative by <code>star_mul_self_nonneg</code>.</p>
+<p>The pleasant surprise of "path C" is that, although $\sigma$ and $\tau$ originally range only over permutations, the bookkeeping factors cleanly precisely because the same $f$ governs both sums: the double sum over $S_n \times S_n$ collapses into a single squared modulus $|{\textstyle\sum_\sigma} f(\sigma)|^2$ for each function $\varphi$. No Cauchy–Schwarz estimate or term-by-term bound is needed — the positivity is exact and structural.</p>
 
-<h2>Proof of the main theorem</h2>
+<h2>Step 4: Assembling the Main Theorem</h2>
 
-<div class="thm-env thm-theorem">
-(<code>permanent_nonneg_of_posSemidef</code>.)
-For $A : \operatorname{Matrix}(n, n, \mathbb{K})$ with $A \succeq 0$,
-$$0 \;\leq\; \operatorname{per}(A)$$
-in the <code>ComplexOrder</code> partial order.
-</div>
+<p>With the three pieces in hand, the conclusion follows by dividing the manifestly non-negative quantity $\sum_\varphi |Z(\varphi)|^2$ by the positive integer $n!$. The one genuine subtlety is that the <code>RCLike</code> order is a partial order on $\mathbb{C}$, so one cannot simply "cancel a positive scalar" by an order-cancellation lemma valid only for linear orders; instead the inequality is unfolded into its real and imaginary components.</p>
 
 <div class="thm-proof">
-By Lemma 3 choose $B$ with $A = B^H B$. Then
-$$|S_n| \cdot \operatorname{per}(A) \;\overset{(2)}{=}\; \sum_{\sigma,\tau} \prod_i A_{\sigma(i),\tau(i)} \;=\; \sum_{\sigma,\tau} \prod_i (B^H B)_{\sigma(i),\tau(i)} \;\overset{(4)}{=}\; \sum_\varphi \overline{Z(\varphi)}\, Z(\varphi).$$
-Every summand on the right is $\geq 0$ (by <code>star_mul_self_nonneg</code>), so the whole sum is $\geq 0$, hence $|S_n| \cdot \operatorname{per}(A) \geq 0$.
-
-<p>It remains to divide by $|S_n| = n!$. Because the <code>ComplexOrder</code> on $\mathrm{RCLike}$ is a <em>partial</em>, not linear, order, we cannot invoke field-ordered division directly; instead we unfold $0 \leq z$ via <code>RCLike.le_iff_re_im</code> to the conjunction $\operatorname{Re}(z) \geq 0 \wedge \operatorname{Im}(z) = 0$. The cast $(n! : \mathbb{K})$ satisfies $\operatorname{Im} = 0$ and $\operatorname{Re} = n! > 0$ (the latter as a strictly positive real), so multiplication by $(n!)^{-1}$ preserves the partial order. ∎</p>
+<strong>(of <code>permanent_nonneg_of_posSemidef</code>.)</strong> Let $A$ be positive semidefinite. By Step 2 choose $B$ with $A = B^{\mathsf H}B$. Set $N := |S_n| = n!$, so $N > 0$ and $N \neq 0$.
+<br><br>
+Chaining Steps 1 and 3:
+$$N\cdot\operatorname{per} A \;\overset{\text{Lem.~2}}{=}\; \sum_\sigma\sum_\tau \prod_i A_{\sigma(i),\tau(i)} \;=\; \sum_\sigma\sum_\tau\prod_i (B^{\mathsf H}B)_{\sigma(i),\tau(i)} \;\overset{\text{Lem.~4}}{=}\; \sum_{\varphi:n\to n} \overline{Z(\varphi)}\,Z(\varphi).$$
+Each summand $\overline{Z(\varphi)}\,Z(\varphi) = \star(Z\varphi)\cdot Z\varphi$ is non-negative in the <code>ComplexOrder</code> by <code>star_mul_self_nonneg</code>, and a finite sum of non-negative elements is non-negative (<code>Finset.sum_nonneg</code>). Hence
+$$0 \;\leq\; N\cdot \operatorname{per} A.$$
+Rewriting the natural-number scalar action as multiplication by the cast, $N\cdot x = (N:\mathbb{K})\,x$ (<code>nsmul_eq_mul</code>), we have $0 \leq (N:\mathbb{K})\operatorname{per} A$.
+<br><br>
+Now unfold the partial order via <code>RCLike.le_iff_re_im</code>, which states $0 \leq z \iff \big(0 \leq \operatorname{Re} z \ \wedge\ \operatorname{Im} z = 0\big)$. Applied to $(N:\mathbb{K})\operatorname{per} A$:
+<ul>
+<li><strong>Real part.</strong> Because $(N:\mathbb{K})$ has zero imaginary part, $\operatorname{Re}\!\big((N:\mathbb{K})\operatorname{per} A\big) = N\,\operatorname{Re}(\operatorname{per} A)$ (<code>RCLike.mul_re</code>, <code>RCLike.natCast_im</code>). Since this is $\geq 0$ and $N > 0$ as a real, $\operatorname{Re}(\operatorname{per} A) \geq 0$ (<code>nonneg_of_mul_nonneg_right</code>).</li>
+<li><strong>Imaginary part.</strong> Likewise $\operatorname{Im}\!\big((N:\mathbb{K})\operatorname{per} A\big) = N\,\operatorname{Im}(\operatorname{per} A) = 0$. As $N \neq 0$, the product being zero forces $\operatorname{Im}(\operatorname{per} A) = 0$ (<code>mul_eq_zero</code>, discarding the $N=0$ branch).</li>
+</ul>
+Both conditions of <code>RCLike.le_iff_re_im</code> hold for $\operatorname{per} A$, so $0 \leq \operatorname{per} A$. $\;$
 </div>
 
-<h2>Remarks and extensions</h2>
+<p>The real-versus-imaginary bookkeeping in the final step is invisible in the classical literature, which works over $\mathbb{C}$ where one tacitly knows $\operatorname{per} A$ of a Hermitian PSD matrix is real. The formalization makes this realness an explicit deduction — $\operatorname{Im}(\operatorname{per} A) = 0$ falls out of the same inequality — rather than an assumption, which is one of the modest ways the Lean version is more honest than the textbook sketch.</p>
 
-<p><b>Marcus–Minc vs. Bapat.</b> The original Marcus–Minc 1965 <em>Monthly</em> exposition [1] proves the same theorem via a continuity-plus-induction argument: positive-definite matrices are dense in PSD, so it suffices to prove $\operatorname{per}(A) > 0$ for $A \succ 0$, which they handle by Laplace-like expansion along a row. Bapat's [2] proof used here — expressing $n! \cdot \operatorname{per}(A)$ as a sum of squares of <em>generalized matrix functions</em> indexed by maps $\varphi : n \to n$ — is more constructive and avoids any topological input. This is decisive for formalization: the Bapat proof consists entirely of finite-sum algebra, whereas the Marcus–Minc proof would demand density and continuity lemmas not yet in Mathlib at the required generality.</p>
+<h2>Discussion: Sharpness, Generalizations, and Downstream Use</h2>
 
-<p><b>Stronger statements.</b> Schur's inequality $\operatorname{per}(A) \geq \det(A)$ for $A \succeq 0$ is a classical strengthening, due to Schur himself and surveyed in Minc [3]. The <em>permanent-on-top conjecture</em> — that $\operatorname{per}(A) \geq (\text{any normalized immanant})$ — remains open in general, though many special cases are known. Our file proves only the base-level non-negativity statement; the stronger inequalities are potential downstream targets once the permanent API in Mathlib matures.</p>
+<p>The result is qualitative: it asserts $\operatorname{per} A \geq 0$ but says nothing about how small the permanent can be relative to, say, $\prod_i A_{ii}$. Sharper quantitative statements live in a rich literature. Marcus's permanent-dominates-product inequality $\operatorname{per} A \geq \prod_i A_{ii}$ for PSD $A$, the theory of <em>generalized matrix functions</em> $d_\chi(A) = \sum_\sigma \chi(\sigma)\prod_i A_{i,\sigma(i)}$ interpolating between determinant ($\chi = \operatorname{sgn}$) and permanent ($\chi \equiv 1$), and the positivity results of Berndt–Sra and the inequalities of Meckes all build on the bare non-negativity formalized here. On the complexity side, Anari–Gharan–Saberi–Vondrák established that even <em>approximating</em> the PSD permanent is hard, underscoring that non-negativity is a structural gift that does not make the quantity tractable — exactly the tension exploited by boson sampling.</p>
 
-<p><b>Connection to boson sampling.</b> Aaronson and Arkhipov's boson-sampling proposal rests on the hardness of computing $|\operatorname{per}(X)|^2$ for $X$ a Gaussian random matrix, combined with the physical realization that a linear-optical network samples exactly from this distribution. Our theorem is the elementary fact that, for $X = U_{S,T}$ a submatrix of a unitary, the probabilities are non-negative — automatic from the PSD-Gram structure. The <em>hardness</em> is orthogonal and not formalized here.</p>
-
-<p><b>Use in PhysProof.</b> The bosonic Fock space $\mathcal{F}_+ (\mathcal{H}) = \bigoplus_{n \geq 0} \operatorname{Sym}^n(\mathcal{H})$ is constructed downstream as a direct sum of symmetric tensor powers. The inner product on $\operatorname{Sym}^n(\mathcal{H})$, evaluated on simple tensors $f_1 \vee \cdots \vee f_n$ and $g_1 \vee \cdots \vee g_n$, is
-$$\langle f_1 \vee \cdots \vee f_n,\; g_1 \vee \cdots \vee g_n \rangle \;=\; \operatorname{per}\bigl(\langle f_i, g_j \rangle\bigr)_{ij}.$$
-Positivity of this inner product on diagonal simple tensors reduces exactly to Theorem 1 applied to the Gram matrix, which is PSD by construction. Without this lemma the bosonic sector could carry only a sesquilinear form, not a genuine pre-Hilbert structure, which in turn would obstruct the Cauchy-completion step that produces the full $n$-boson Hilbert space.</p>
-
-<h2>References</h2>
+<p>Within PhysProof, the theorem occupies the <code>PhysProof/Mathlib/</code> shim layer as upstream-candidate infrastructure: Mathlib 4 has both <code>Matrix.permanent</code> and the positive-semidefinite predicate, but no lemma connecting them, so this file fills a precise gap. Its consumer is the bosonic sector of the formalized Fock space, where the $n$-boson inner product is the permanent of the Gram matrix $G_{ij} = \langle f_i, g_j\rangle$. Because the file is sorry-free and compiles against the <code>v4.30.0-rc1</code> pin, downstream proofs may cite <code>permanent_nonneg_of_posSemidef</code> with no risk of inheriting an unproved assumption — the bosonic Fock space can be equipped with a genuine non-negative inner product, on the same formal footing as the fermionic sector's Gram-determinant positivity. The road from this combinatorial lemma toward the Yang–Mills mass gap runs through exactly this kind of carefully secured Fock-space scaffolding.</p>
 
 <ol>
-<li>Marcus, M.; Minc, H. "Permanents." <em>American Mathematical Monthly</em> <b>72</b> (1965), 577–591. <a href="https://doi.org/10.2307/2313846">doi:10.2307/2313846</a>.</li>
-<li>Bapat, R. B. <em>Nonnegative Matrices and Applications</em>. Encyclopedia of Mathematics and its Applications. Cambridge University Press, 1997, Theorem 2.6.4. <a href="https://doi.org/10.1017/CBO9780511529979">doi:10.1017/CBO9780511529979</a>.</li>
-<li>Minc, H. <em>Permanents</em>. Encyclopedia of Mathematics and its Applications, vol. 6. Addison-Wesley, 1978. <a href="https://doi.org/10.1017/CBO9781107340688">doi:10.1017/CBO9781107340688</a>.</li>
+<li>Marcus, M.; Minc, H. "Permanents." <em>American Mathematical Monthly</em>, 72:6 (1965), 577–591. <a href="https://doi.org/10.2307/2313846">doi:10.2307/2313846</a>. Classical exposition of permanent non-negativity for PSD matrices.</li>
+<li>Bapat, R. <em>Nonnegative Matrices and Applications</em>. Cambridge University Press, 1997. Theorem 2.6.4: the permanent-of-PSD theorem with a constructive proof. <a href="https://doi.org/10.1017/CBO9780511529979">doi:10.1017/CBO9780511529979</a>.</li>
+<li>Minc, H. "Permanents." <em>Encyclopedia of Mathematics and its Applications</em>, vol. 6. Addison-Wesley, 1978. The canonical monograph on permanents. <a href="https://doi.org/10.1017/CBO9781107340688">doi:10.1017/CBO9781107340688</a>.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

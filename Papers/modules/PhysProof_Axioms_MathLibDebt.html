@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mathlib Debt Tracker — PhysProof Paper</title>
+<title>In-House Build Queue (a.k.a. Mathlib-Debt Registry) — PhysProof Paper</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
 <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
 <style>
@@ -81,137 +81,118 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Mathlib Debt as a First-Class Object: Tracking Upstream Dependencies for PhysProof</h2>
+<h2>The Mathlib-Debt Registry: Making Epistemic Boundaries a First-Class Object</h2>
 
-<p>Formal verification of physics confronts a pragmatic reality rarely discussed in expository accounts: even the most mature mathematical libraries are incomplete. When one sets out to formalize quantum field theory in Lean 4, one quickly discovers that pieces of apparatus every physicist takes for granted — the inner product on the symmetric tensor power of a Hilbert space, the Gram determinant identity on exterior powers — have not yet been contributed to Mathlib. These are not mathematical open problems. They are <em>infrastructure gaps</em>: textbook facts from Reed–Simon, Bourbaki, or Glimm–Jaffe whose Lean formalization is simply pending. This module, <code>PhysProof/Axioms/MathLibDebt.lean</code>, exists to make those gaps auditable, named, and first-class within the project.</p>
+<p>Every large formalization project accumulates a frontier — a moving boundary between what has been mechanically verified down to the kernel and what is still trusted on the word of a textbook. In an informal mathematical manuscript this boundary is rhetorical: a phrase like "it is well known that" or "by a standard argument" silently widens the trusted base. In a proof assistant the boundary is brutally explicit, because the kernel will not accept a gap. The conventional way to register such a gap in Lean 4 is the <code>sorry</code> placeholder, which type-checks but poisons every theorem above it with a warning. The file <code>PhysProof/Axioms/MathLibDebt.lean</code> takes the opposite design decision: it refuses to scatter <code>sorry</code>s through the codebase and instead collects every upstream gap into a single audited ledger of <em>named axioms</em>. This paper documents the mathematical content of that ledger, the two elementary multilinear-algebra facts that anchor it, and the way the registry encodes the project's path toward the Yang–Mills existence and mass-gap problem.</p>
 
-<p>The physical motivation is concrete. To build the bosonic Fock space
-$$\mathcal{F}_+(\mathcal{H}) \;=\; \bigoplus_{n=0}^{\infty} \operatorname{Sym}^n \mathcal{H}$$
-and its fermionic sibling
-$$\mathcal{F}_-(\mathcal{H}) \;=\; \bigoplus_{n=0}^{\infty} \bigwedge\nolimits^{\!n} \mathcal{H},$$
-one needs an inner product on each summand. Reed–Simon devote §X.7 of Volume II to exactly this construction: the $n$-particle inner product on $\operatorname{Sym}^n \mathcal{H}$ is the symmetrized tensor product inner product, and on $\bigwedge^n \mathcal{H}$ it is the Gram determinant $\det(\langle \phi_i, \psi_j\rangle)$. Lean's Mathlib has the <em>types</em> <code>SymmetricPower</code> and <code>ExteriorPower</code>, but not the <code>InnerProductSpace</code> instance on either. Until these instances land upstream, PhysProof's <code>FockSpace</code> module must either axiomatize them or accept local <code>sorry</code>s.</p>
+<p>The physical stake is concrete. PhysProof builds quantum field theory from first principles, and the bosonic and fermionic <em>Fock spaces</em> — the state spaces of free quantum fields — are assembled as direct sums of symmetric and antisymmetric tensor powers of a one-particle Hilbert space. To speak of probability amplitudes, of normalizable states, of the vacuum and its excitations, one needs an <em>inner product</em> on each $n$-particle sector. The two lowest-level entries in the registry are exactly the assertions that these inner products exist and are positive-definite. Above them sits a catalogue of much heavier debts — Stone's theorem, the Jost CPT construction, Osterwalder–Schrader reconstruction, the Cubitt–Perez-Garcia–Wolf undecidability encoding, and the Clay-class Yang–Mills conjunct itself — each one keyed to a specific capstone theorem and to the canonical reference that certifies it as a genuine theorem of the literature rather than a hopeful guess.</p>
 
-<p>This file takes the principled option: it declares the missing instances as <em>named axioms</em>. Named axioms behave differently from <code>sorry</code>. A <code>sorry</code> is anonymous, local, and invisible to <code>#print axioms</code>; a named axiom appears in every dependent theorem's trust base and can be audited, retired, or replaced atomically when Mathlib catches up. The epistemic distinction between "proved", "discharged by named axiom encoding a published theorem", and "local placeholder" becomes machine-checkable. This paper explains the design, enumerates the current debt, and clarifies one subtle but important point that arose during Session 251: the completeness of $n$-particle algebraic tensor powers is <em>not</em> a Mathlib debt at all, but a PhysProof-side architectural choice.</p>
+<h2>The Principled-Axiom Pattern</h2>
 
-<h2>1. Why Name Axioms Instead of Using <code>sorry</code>?</h2>
-
-<p>The choice is methodological. In Lean 4, every theorem has a set of axioms on which its proof depends, accessible via <code>#print axioms</code>. Mathlib itself rests on a small base: propositional extensionality, quotient soundness, and classical choice. When PhysProof introduces a <code>sorry</code>, the downstream theorems silently acquire <code>sorryAx</code> as an axiom, which is opaque and undifferentiated: every <code>sorry</code> looks the same, regardless of whether it hides a deep open problem, a trivial bookkeeping step, or a standard textbook fact awaiting upstream formalization.</p>
-
-<p>A named axiom forces the author to articulate precisely what is being assumed. Consider the debt</p>
+<p>The organizing idea is what the project calls the <em>principled axiom</em>. A <code>sorry</code> is anonymous and local: it asserts whatever proposition the surrounding goal happens to be, and it cannot be inspected by tooling. A principled axiom is a named top-level declaration whose statement is a proposition <em>identified in the mathematical literature</em> and annotated with its canonical citation. The crucial operational property is that Lean's <code>#print axioms</code> command, applied to any downstream theorem, transitively lists every axiom the proof depends on. The trusted base of any result is therefore machine-readable, not a matter of folklore.</p>
 
 <div class="thm-env thm-definition">
-Let $\mathcal{H}$ be a complex Hilbert space and $n \in \mathbb{N}$. The <em>symmetric $n$-th power inner product axiom</em> asserts the existence of an <code>InnerProductSpace</code> instance
-$$\langle \cdot, \cdot \rangle_{\operatorname{Sym}^n}\;:\;\operatorname{Sym}^n \mathcal{H}\times \operatorname{Sym}^n \mathcal{H}\to \mathbb{C}$$
-satisfying, on pure symmetric tensors,
-$$\langle \phi_1 \vee \cdots \vee \phi_n,\; \psi_1 \vee \cdots \vee \psi_n \rangle_{\operatorname{Sym}^n} \;=\; \frac{1}{n!}\sum_{\sigma \in S_n}\prod_{i=1}^{n}\langle \phi_i, \psi_{\sigma(i)}\rangle,$$
-where $\vee$ denotes the symmetrized tensor product and $S_n$ is the symmetric group on $n$ letters.
+A <em>principled axiom</em> in PhysProof is an <code>axiom</code> declaration $A : P$ such that (i) $P$ is the formal transcription of a proposition with a fixed reference in the published literature, (ii) $A$ appears in the registry list <code>mathlibDebtItems</code> or <code>frontierResearchItems</code>, and (iii) $A$ carries a retirement plan naming the PhysProof file, the approximate line count, and the charter layer at which a proof of $P$ will eventually be supplied. Correctness of the module reduces to the metamathematical claim that each $P$ is in fact a theorem of ordinary mathematics.
 </div>
 
-<p>This is a theorem in Reed–Simon [1], not an axiom of mathematics. But in the Lean formalization pipeline, it is a fact that has not yet been certified. Naming it makes its role explicit and creates a stable retirement target: when Mathlib merges a PR establishing the instance, every occurrence of this axiom in PhysProof can be replaced in a single refactor.</p>
+<p>This is a genuine reduction. The file contains zero <code>sorry</code>s by construction — it holds only definitions and axiom declarations — so there is nothing to "prove" in the usual sense. What remains to be checked is whether each asserted proposition is true. The registry makes that check auditable by pinning each axiom to Bourbaki Chapter III, Reed–Simon Volume II §X.7, Streater–Wightman, or Glimm–Jaffe, as appropriate. The session-397 charter reframing adds a second dimension: each axiom is no longer merely "a thing we are waiting for Mathlib to supply" but "the next thing we will build in-house," tagged with one of the fifteen construction layers leading to Yang–Mills.</p>
 
-<h2>2. The Two Standing Mathlib Debts</h2>
+<p>It is worth distinguishing two registries that the module keeps deliberately separate. The list <code>mathlibDebtItems</code> holds axioms that <em>retire when a proof lands</em> — they are blocked on infrastructure, not on physics. The list <code>frontierResearchItems</code> holds axioms whose gap is upstream of any proof assistant: claims like the well-definedness of the EPRL spinfoam vertex amplitude or the Benincasa–Dowker action continuum limit, which await a unique formal-mathematical encoding in the physics literature before they can even be stated canonically. Conflating the two would be dishonest in opposite directions — it would either promise a near-term discharge that cannot be delivered, or bury a tractable engineering task among research-frontier conjectures.</p>
 
-<p>As of Mathlib <code>v4.30.0-rc1</code> (April 2026), two infrastructure gaps are tracked. Both block the <code>FockSpace</code> module at the level of $n$-particle sector inner products.</p>
+<h2>The Two Anchoring Multilinear Facts</h2>
 
-<h3>2.1 Symmetric Power Inner Product Space</h3>
-
-<div class="thm-env thm-theorem">
-(Reed–Simon [1], §X.7) Let $\mathcal{H}$ be a complex Hilbert space. For each $n \geq 0$, the symmetric tensor power $\operatorname{Sym}^n \mathcal{H}$ carries a unique inner product making it a pre-Hilbert space, characterized by
-$$\langle \phi_1 \vee \cdots \vee \phi_n,\; \psi_1 \vee \cdots \vee \psi_n \rangle \;=\; \operatorname{perm}(\langle \phi_i, \psi_j\rangle)_{i,j=1}^{n},$$
-where $\operatorname{perm}$ denotes the matrix permanent. The Hilbert completion is the bosonic $n$-particle sector of Fock space.
-</div>
-
-<div class="thm-proof">
-The existence of the inner product is immediate from the universal property of $\operatorname{Sym}^n \mathcal{H}$ as a quotient of $\mathcal{H}^{\otimes n}$ by the action of $S_n$: define the form on the tensor algebra by $\langle \phi_1 \otimes \cdots, \psi_1 \otimes \cdots\rangle = \prod_i \langle \phi_i, \psi_i\rangle$, symmetrize, and descend to the quotient. Positive definiteness follows because the permanent of a positive-semidefinite Gram matrix is nonnegative and strictly positive when the vectors are linearly independent (Marcus–Minc). $\square$
-</div>
-
-<p>In Lean, <code>SymmetricPower</code> is defined in <code>Mathlib.LinearAlgebra.TensorPower.Symmetric</code> [3] as a type, with its algebraic structure (module, algebra over the base ring). What is missing is the analytic upgrade: given <code>InnerProductSpace ℂ H</code>, derive <code>InnerProductSpace ℂ (Sym[ℂ]^n H)</code>. The work required is threefold: construct the permanent-valued sesquilinear form on the tensor power; prove it descends through the symmetrization quotient; establish positive definiteness. Each step is routine but verbose — estimated at several hundred lines of upstream contribution.</p>
-
-<h3>2.2 Exterior Power Inner Product Space</h3>
-
-<div class="thm-env thm-theorem">
-(Reed–Simon [1], §X.7) Let $\mathcal{H}$ be a complex Hilbert space. For each $n \geq 0$, the exterior power $\bigwedge^n \mathcal{H}$ carries a unique inner product satisfying
-$$\langle \phi_1 \wedge \cdots \wedge \phi_n,\; \psi_1 \wedge \cdots \wedge \psi_n \rangle \;=\; \det(\langle \phi_i, \psi_j\rangle)_{i,j=1}^{n}.$$
-The Hilbert completion is the fermionic $n$-particle sector of Fock space.
-</div>
-
-<div class="thm-proof">
-Same schema as the symmetric case, with the Gram determinant replacing the permanent. Positive definiteness is the Gram determinant inequality: $\det(\langle \phi_i, \phi_j\rangle) \geq 0$ with equality iff the $\phi_i$ are linearly dependent. The antisymmetrization descends the form to $\bigwedge^n \mathcal{H}$ cleanly because the determinant already encodes the sign-twisted $S_n$-action. $\square$
-</div>
-
-<p>Mathlib's <code>LinearAlgebra.ExteriorPower.Basic</code> [4] provides the type and its algebraic structure, but no <code>InnerProductSpace</code> instance.</p>
-
-<h2>3. The Anatomy of a Debt Entry</h2>
-
-<p>Each debt item is a string tag in the list <code>mathlibDebtItems : List String</code>. The tag is the name of the axiom declaration (elsewhere in the PhysProof <code>Axioms/</code> namespace) whose retirement would close the debt. The module contains no <code>sorry</code>s by design — it is purely a registry, auditable via <code>#print axioms</code> on any downstream theorem and via <code>make axiom-debt</code> at the build level.</p>
+<p>The two lowest-level entries — <code>SymmetricPower_normedAddCommGroup_innerProductSpace</code> and <code>ExteriorPower_normedAddCommGroup_innerProductSpace</code> — assert that the symmetric power $\operatorname{Sym}^n_{\mathbb{C}} h$ and the exterior power $\textstyle\bigwedge^n_{\mathbb{C}} h$ of a complex inner-product space $h$ themselves carry an <code>InnerProductSpace</code> structure. Mathlib defines both quotients as types but provides no inner product. The mathematical content is standard and is the substance of Reed–Simon Volume II, Chapter X.7.</p>
 
 <div class="thm-env thm-definition">
-A <em>Mathlib debt entry</em> is a triple $(n, T, R)$ where $n$ is the axiom's declaration name, $T$ is the type signature (a Lean proposition), and $R$ is a reference to a published proof of $T$. A debt is <em>retired</em> when $n$'s declaration body is replaced by <code>:= (proof-term)</code>, either by importing a new Mathlib lemma or by formalizing $T$ within PhysProof.
+Let $h$ be a complex inner-product space with inner product $\langle\cdot,\cdot\rangle$. On the algebraic tensor power $h^{\otimes n}$ the inner product is fixed on pure tensors by
+$$\big\langle\, v_1\otimes\cdots\otimes v_n,\ w_1\otimes\cdots\otimes w_n\,\big\rangle \;=\; \prod_{i=1}^{n} \langle v_i, w_i\rangle,$$
+extended sesquilinearly. The symmetric power $\operatorname{Sym}^n h$ inherits the inner product via the symmetrization projection, and the exterior power $\bigwedge^n h$ via antisymmetrization; on decomposable elements these reduce to a permanent and to the <em>Gram determinant</em> respectively:
+$$\big\langle\, v_1\wedge\cdots\wedge v_n,\ w_1\wedge\cdots\wedge w_n\,\big\rangle \;=\; \det\!\big(\langle v_i, w_j\rangle\big)_{i,j=1}^{n}.$$
 </div>
 
-<p>This discipline supplies three guarantees. First, every theorem's trust base is explicit: <code>#print axioms myTheorem</code> lists exactly which debts it depends on. Second, retirement is atomic: replacing one axiom does not disturb others. Third, the registry is self-documenting: the module's docstring and the companion <code>REFERENCES</code> comment block tie each tag to a citation a reviewer can verify.</p>
-
-<h2>4. Session 250's Expansion: Ten New Axioms</h2>
-
-<p>The Session 250 campaign (April 2026) added ten principled axioms backing specific branches of the fifteen <code>_unconditional</code> capstone closures. These are not purely Mathlib debts — several encode theorems from mathematical physics whose Lean formalization would be substantial independent projects. They are enumerated here for completeness; each is documented in detail in its own module.</p>
-
-<ol>
-  <li><code>multivariate_UAT_relu_mlp_certified</code> — Cybenko (1989), Leshno–Lin–Pinkus (1993): universal approximation for ReLU MLPs on compact $K \subset \mathbb{R}^n$, $n \geq 2$.</li>
-  <li><code>hermitian_eigenvalues₀_continuous</code> — Weyl (1912), Bhatia VI.2.1: continuity of Hermitian eigenvalues in matrix entries.</li>
-  <li><code>stones_theorem_bijection_nontrivial_axiom</code> — Stone (1932), Reed–Simon VIII.8: forward direction of the Stone bijection via Borel functional calculus for unbounded self-adjoint operators.</li>
-  <li><code>jost_cpt_theorem</code> — Jost (1957), Streater–Wightman Thm 4-3/4-4: existence of the CPT operator with vacuum invariance and translation intertwining.</li>
-  <li><code>borchers_wightman_hk_net</code>, <code>borchers_wightman_hk_gap_transfer</code> — Borchers (1962): construction of a Haag–Kastler net from a Wightman theory and mass-gap transfer.</li>
-  <li><code>os_reconstruction_with_mass_gap_and_nontriviality_axiom</code> — Osterwalder–Schrader (1973/1975), Glimm–Jaffe Ch. 6–7: full OS reconstruction.</li>
-  <li><code>symMap_descent_injective</code>, <code>exterior_gramDet_quadForm_definite</code> — structural lemmas on the symmetric and exterior Gram forms.</li>
-</ol>
-
-<p>Each of these is a named axiom, not a <code>sorry</code>. Each corresponds to a published, peer-reviewed theorem whose Lean formalization is an open engineering task rather than an open mathematical problem.</p>
-
-<h2>5. What Is <em>Not</em> a Mathlib Debt: The CompleteSpace Subtlety</h2>
-
-<p>A closely related issue is worth separating clearly, because it has tripped up more than one pass over the codebase. The <code>FockSpace</code> module carries two <code>sorry</code>s at <code>FockSpace.lean:1418</code> and <code>FockSpace.lean:2108</code>, for <code>BosonNParticleSpace.instCompleteSpace</code> and <code>FermionNParticleSpace.instCompleteSpace</code> respectively. One might naïvely file these under the same heading as the IPS gaps. Session 251 (agent 4) verified that this is a <em>category error</em>.</p>
+<p>The two facts that must hold for these to define genuine inner products are (a) that the symmetrization descent is injective, so the form does not degenerate on the quotient, and (b) that the fermionic Gram-determinant form is positive-definite. Both are elementary in characteristic zero, and one of them — the injectivity statement — has in fact been discharged in PhysProof and now lives as a <em>theorem</em>, not an axiom. We record it here precisely because the registry must report its current status truthfully.</p>
 
 <div class="thm-env thm-lemma">
-Let $\mathcal{H}$ be an infinite-dimensional separable complex Hilbert space. The algebraic symmetric power $\operatorname{Sym}^n_{\operatorname{alg}} \mathcal{H}$ and algebraic exterior power $\bigwedge^n_{\operatorname{alg}} \mathcal{H}$, equipped with the inner products of Theorems above, are <em>not</em> complete metric spaces.
+Let $h$ be a complex inner-product space and $n\in\mathbb{N}$. The symmetrization map $\operatorname{symMap}_{\mathbb{C},h,n}\colon \bigotimes_{\mathbb{C}}^{i\in\operatorname{Fin} n} h \to \operatorname{IterTensor}_{\mathbb{C}}\, h\, n$ descends injectively to the symmetric-power quotient: if $\operatorname{symMap}(a)=0$ then $\operatorname{mk}'(a)=0$ in $\operatorname{Sym}^n_{\mathbb{C}} h$, where $\operatorname{mk}'$ is the quotient map by $\operatorname{addConGen}(\operatorname{SymmetricPower.Rel})$.
 </div>
 
 <div class="thm-proof">
-The algebraic symmetric power consists of finite $\mathbb{C}$-linear combinations of symmetrized pure tensors $\phi_1 \vee \cdots \vee \phi_n$. Let $(e_k)_{k\in\mathbb{N}}$ be an orthonormal basis of $\mathcal{H}$. The sequence
-$$\xi_N \;:=\; \sum_{k=1}^{N} \frac{1}{k} \, e_k^{\vee n} \;\in\; \operatorname{Sym}^n_{\operatorname{alg}} \mathcal{H}$$
-is Cauchy in the symmetric-power norm — the tail norms are bounded by $\sum_{k>N} k^{-2}$ times a combinatorial factor — but its limit has infinite support, hence lies not in the algebraic symmetric power but only in its Hilbert completion $\operatorname{Sym}^n \mathcal{H}$. $\square$
+This is the content of <code>symMap_descent_injective</code>, retired from axiom to theorem in session 333 and delegated to <code>PhysProof.symMap_descent_injective_addCon</code> in <code>SymMapDescent.lean</code>. The argument is structural. One first constructs an explicit linear left-inverse $\operatorname{piTensorOfIter}$ to the canonical map $\operatorname{elemMap}\colon \bigotimes_{\mathbb{C}}^{\operatorname{Fin} n} h \to \operatorname{IterTensor}_{\mathbb{C}}\,h\,n$, which on a pure tensor $\bigotimes f$ returns $f_0\otimes(f_1\otimes\cdots\otimes 1)$. The existence of a left-inverse gives injectivity of $\operatorname{elemMap}$ directly. One then invokes the averaging identity
+$$\operatorname{mk}'\big(\operatorname{avgPiTensor}(a)\big) \;=\; n!\cdot \operatorname{mk}'(a),$$
+which expresses the symmetric-power class of the symmetrization of $a$ as $n!$ times the class of $a$. Since $\mathbb{C}$ has characteristic zero, $n!\neq 0$ is invertible, so $\operatorname{mk}'(a)=0$ follows from the vanishing of the symmetrized image. The name <code>symMap_descent_injective</code> is preserved as a <code>theorem</code> so that downstream callers such as <code>bosonSym_definite</code> require no signature change. The companion injectivity statement <code>elemMap_injective</code> — formerly axiomatized — is likewise proved in <code>SymMapDescent.lean</code> via the same left-inverse, factored through Mathlib's <code>exteriorPower.toTensorPower</code>. The natural map is in fact a linear equivalence $\bigotimes_{\mathbb{C}}^{\operatorname{Fin} n} h \cong \operatorname{IterTensor}_{\mathbb{C}}\,h\,n$, built recursively in $n$ by splitting off one factor at each step; injectivity is the half of that equivalence the Fock construction consumes.
 </div>
 
-<p>The consequence is pivotal: <em>even if</em> Mathlib merges the <code>InnerProductSpace</code> instances tomorrow, the <code>instCompleteSpace</code> <code>sorry</code>s will remain. They are not discharged by the IPS infrastructure. The correct fix is a PhysProof-side refactor to define the $n$-particle spaces via <code>UniformSpace.Completion</code>, in the spirit of Reed–Simon's dictum: "Fock space is the Hilbert completion of the algebraic symmetric tensor algebra" [1, §X.7]. Estimated scope: five hundred or so lines of PhysProof code, tracked under a separate architectural issue.</p>
+<p>The fermionic counterpart — definiteness of the Gram-determinant quadratic form on $\bigwedge^n_{\mathbb{C}} h$ — is the statement that for linearly independent $v_1,\dots,v_n$ the matrix $\big(\langle v_i,v_j\rangle\big)$ is positive-definite, hence has positive determinant, so $\langle v_1\wedge\cdots\wedge v_n,\, v_1\wedge\cdots\wedge v_n\rangle>0$. This is Bourbaki Algebra Chapter III §6–7 together with the elementary spectral theory of Gram matrices; it underwrites the positivity of the fermionic $n$-particle norm.</p>
 
-<p>This distinction matters because it affects scheduling. An engineer surveying the debt list might assume "when Mathlib ships the IPS instances, all our Fock-sector <code>sorry</code>s close." They will not. The axioms listed here close the inner-product reasoning; the completeness work is independent and will remain. Making this clear in the tracker — by <em>not</em> listing the completeness issues in <code>mathlibDebtItems</code> — is a small act of intellectual honesty with substantial downstream payoff.</p>
+<h2>A Distinction That Filling the Debt Does Not Resolve</h2>
 
-<h2>6. The Retirement Protocol</h2>
+<p>A recurring temptation is to believe that supplying the two inner-product instances would complete the Fock-space construction. The module flags, in a session-251 note, that this is false, and the point is mathematically important enough to state precisely.</p>
 
-<p>When a debt retires, the workflow is:</p>
+<div class="thm-env thm-theorem">
+Let $h$ be an infinite-dimensional complex inner-product space, e.g. $h=L^2(\mathbb{R}^3, d\Omega_m)$. Then the algebraic symmetric power $\operatorname{Sym}^n_{\mathbb{C}} h$ and exterior power $\bigwedge^n_{\mathbb{C}} h$, equipped with the inner product above, are <em>not complete</em> as metric spaces. Consequently no <code>InnerProductSpace</code> instance on the algebraic powers can supply the <code>CompleteSpace</code> instances required by <code>BosonNParticleSpace</code> and <code>FermionNParticleSpace</code>.
+</div>
 
-<ol>
-  <li><strong>Confirm Mathlib landing.</strong> Pull the specific PR merge commit; verify <code>lake update</code> exposes the new instance.</li>
-  <li><strong>Replace the axiom.</strong> In <code>PhysProof/Axioms/</code>, convert <code>axiom foo : T</code> to <code>theorem foo : T := ...</code> with the Mathlib-provided term.</li>
-  <li><strong>Strike from the registry.</strong> Remove the tag from <code>mathlibDebtItems</code>.</li>
-  <li><strong>Audit downstream.</strong> Run <code>#print axioms</code> on the affected capstone theorems; confirm the tag disappears from the trust base.</li>
-  <li><strong>Release note.</strong> Record the retirement in the PhysProof changelog with the upstream PR link.</li>
-</ol>
+<div class="thm-proof">
+Algebraic tensor and symmetric/exterior powers consist of <em>finite</em> sums of decomposable tensors. When $h$ is infinite-dimensional one can write down Cauchy sequences in the induced norm whose limit requires an infinite expansion — for instance a sequence of finite-rank symmetric tensors approximating a Hilbert–Schmidt-type kernel that is not finite-rank. The norm limit lives in the Hilbert completion but not in the algebraic power. Adding a positive-definite inner product changes none of this: completeness is a property of the metric space, and the algebraic power is genuinely a proper dense subspace of its completion. Hence the two open <code>instCompleteSpace</code> goals at <code>FockSpace.lean:1418</code> and <code>FockSpace.lean:2108</code> are architecturally distinct from the inner-product debts and are tracked separately.
+</div>
 
-<p>This procedure has been exercised successfully in prior sessions and is the default route by which PhysProof's axiom count monotonically decreases.</p>
+<p>The correct remedy is the one Reed–Simon take as the <em>definition</em> of Fock space: build the $n$-particle sector as a Hilbert completion of the algebraic symmetric tensor algebra rather than the algebraic object itself. PhysProof's session-268 module <code>HilbertTensorProduct.lean</code> provides exactly the architectural entry point, defining</p>
 
-<h2>7. Connection to Yang–Mills</h2>
+$$\operatorname{HilbertSymmetricPower}(S) := \widehat{S}, \qquad \operatorname{HilbertExteriorPower}(E) := \widehat{E},$$
 
-<p>The endpoint of PhysProof is a formalization of the Yang–Mills existence and mass gap problem. The boson Fock sector $\mathcal{F}_+(\mathcal{H})$ is the carrier of the free gauge-field Hilbert space at the kinematic level; the fermion sector $\mathcal{F}_-(\mathcal{H})$ carries quarks and ghosts. Osterwalder–Schrader reconstruction, the Wightman axioms, and Borchers's transition to Haag–Kastler nets all live downstream of Fock space. Every one of those structures depends, transitively, on the two inner-product instances tracked here.</p>
+<p>as <code>UniformSpace.Completion</code>s, each carrying genuine <code>CompleteSpace</code>, <code>NormedAddCommGroup</code>, and <code>InnerProductSpace</code> $\mathbb{C}$ instances with zero <code>sorry</code>s and zero axioms, inherited from Mathlib's completion machinery. The two <code>FockSpace</code> completeness goals remain open only because the current $n$-particle definitions still consume the <em>algebraic</em> powers; closing them is a downstream refactor of roughly five hundred lines, not a Mathlib-upstream blocker.</p>
 
-<p>In that sense, this module is the smallest unit of unglamorous labor standing between Lean and a certified statement of the mass gap conjecture. It is not research mathematics. It is the bookkeeping that makes research mathematics auditable at scale.</p>
+<h2>The Heavier Debts as Open Problems</h2>
+
+<p>The bulk of <code>mathlibDebtItems</code> consists of axioms standing behind the fifteen <code>_unconditional</code> capstone theorems. These are genuine open problems from the standpoint of mechanical verification: each is a known theorem of the literature whose Lean proof has not yet been written, and each is honestly declared as an axiom rather than disguised. We render the most consequential as structured open-problem blocks, in increasing order of difficulty.</p>
+
+<div class="thm-open-problem" data-difficulty="hard">
+<span class="difficulty-badge">hard</span>
+<p><strong>Weyl eigenvalue continuity.</strong> The axiom <code>hermitian_eigenvalues₀_continuous</code> asserts that the eigenvalues of a Hermitian matrix depend continuously on its entries (Weyl 1912; Bhatia VI.2.1). The smallest and largest eigenvalue cases are already proved via the Rayleigh-quotient infimum and supremum; the intermediate-$k$ case was closed in session 476 through the full Courant–Fischer min–max theorem $\lambda_k(A)=\min_{\dim V=k+1}\max_{\|x\|=1,\,x\in V}\langle x,Ax\rangle$. The residual continuity statement follows from continuity of a finite-dimensional min–max of a continuous family of bounded operators. <em>Retirement plan:</em> <code>Analysis/Hermitian/CourantFischerMinMax.lean</code>, charter Layer 1.</p>
+</div>
+
+<div class="thm-open-problem" data-difficulty="hard">
+<span class="difficulty-badge">hard</span>
+<p><strong>Stone's theorem, non-trivial direction.</strong> The axiom <code>stones_theorem_bijection_nontrivial_axiom</code> encodes the generator $\to$ unitary-group direction of Stone's theorem (Stone 1932; Reed–Simon VIII.8): for a self-adjoint $T$ with projection-valued spectral measure $E_T$, the family $U(t)=\exp(itT)=\int \exp(it\lambda)\,dE_T(\lambda)$ is a strongly continuous one-parameter unitary group. The trivial $\operatorname{Subsingleton} H$ branch is already in place. <em>Retirement plan:</em> extend <code>Analysis/UnboundedOperator/StonesTheorem.lean</code> by roughly 250 lines, composing the spectral integral with the unitary-group construction; charter Layer 1. This axiom is load-bearing for both the Margolus–Levitin bound and the Berry–Keating operator.</p>
+</div>
+
+<div class="thm-open-problem" data-difficulty="hard">
+<span class="difficulty-badge">hard</span>
+<p><strong>Nelson's analytic-vector theorem.</strong> The axiom <code>nelson_analytic_vector_ess_self_adjoint_axiom</code> states that a symmetric operator with a dense set of analytic vectors is essentially self-adjoint (Nelson 1959; Reed–Simon X.39). Mathlib has no notion of analytic vector for an unbounded operator, so PhysProof carries the orbit data abstractly in an <code>AnalyticOrbit</code> structure. The four-step retirement follows Reed–Simon X.39: power-series convergence on the orbit, smoothness of $t\mapsto U(t)x$ with derivative $iTU(t)x$, bounded extension to $H$, and Stone-theorem identification of the generator with the closure of $T$. <em>Retirement plan:</em> <code>Analysis/UnboundedOperator/AnalyticVector.lean</code>, charter Layer 1.</p>
+</div>
+
+<div class="thm-open-problem" data-difficulty="research">
+<span class="difficulty-badge">research</span>
+<p><strong>Jost CPT and Wightman reconstruction.</strong> The composite CPT theorem decomposes into four ingredients, two of which remain axioms: <code>wightman_forward_tube_analyticity_axiom</code> (the W3 spectral condition forces analytic continuation of the Wightman functions to the forward tube $T_n\subset\mathbb{C}^n$, via the Paley–Wiener theorem for tempered distributions; Streater–Wightman §3-3) and <code>wightman_reconstruction_antiunitary_axiom</code> (GNS-style reconstruction lifts the Wightman-function CPT identity to an antiunitary $\Theta$ on the physical Hilbert space). The other two ingredients — Bargmann–Hall–Wightman extension and Jost-point total reflection — were retired to theorems in session 346 using an explicit complex Lorentz element. <em>Retirement plans:</em> <code>Analysis/Distribution/HolomorphyOnTube.lean</code> (Layer 2, ~600 LOC) and <code>Foundations/QFT/Wightman/Reconstruction.lean</code> (Layer 9, ~800 LOC).</p>
+</div>
+
+<div class="thm-open-problem" data-difficulty="research">
+<span class="difficulty-badge">research</span>
+<p><strong>Borchers and Osterwalder–Schrader reconstruction.</strong> The axioms <code>borchers_wightman_hk_net</code> / <code>borchers_wightman_hk_gap_transfer</code> (Borchers 1962) build a Haag–Kastler local algebra net from a Wightman theory and transfer the mass gap, while <code>os_reconstruction_with_mass_gap_and_nontriviality_axiom</code> (Osterwalder–Schrader 1973/75; Glimm–Jaffe Ch. 6–7) supplies the full Euclidean-to-relativistic reconstruction: Wick rotation of Schwinger functions, reflection-positivity construction of the physical Hilbert space, spectral-condition and mass-gap transfer through the transfer-matrix spectral square root, and nontriviality by clustering. This last is the headline Layer 11 build. <em>Retirement plans:</em> <code>Foundations/QFT/HaagKastler/BorchersConstruction.lean</code> (~700 LOC) and an ~900-line extension of <code>Foundations/QFT/OS/Reconstruction.lean</code>.</p>
+</div>
+
+<div class="thm-open-problem" data-difficulty="research">
+<span class="difficulty-badge">research</span>
+<p><strong>Undecidability of the spectral gap.</strong> The triple <code>cubitt_perez_wolf_encoding</code> / <code>_computable</code> / <code>_halting</code> encodes Cubitt–Perez-Garcia–Wolf 2015 (arXiv:1502.04573, 146 pages): a computable map from partial-recursive codes to translationally-invariant lattice Hamiltonians with halting $\Leftrightarrow$ gaplessness. The construction chains Robinson aperiodic tilings, quantum Turing machines, weighted-tilings encoding, and padding tricks. It is the deepest single piece of the registry, with a realistic horizon of 6–12 months of dedicated work. <em>Retirement plan:</em> <code>Foundations/ItFromBit/CubittPerezWolf.lean</code>, charter Layer 12 with a Layer 8 bridge, 3,000–5,000 LOC.</p>
+</div>
+
+<div class="thm-open-problem" data-difficulty="research">
+<span class="difficulty-badge">research</span>
+<p><strong>Constructive Yang–Mills existence.</strong> The axiom <code>constructive_yang_mills_existence_axiom</code> is the Clay Millennium conjunct: the <code>classicalAction</code> / <code>eulerLagrangeOp</code> consistency statement that closes <code>yang_mills_existence_and_mass_gap_unconditional</code>. Its retirement <em>is</em> the prize. The road through the charter composes Layer 14 (Balaban block-spin UV stability, ~30k LOC) and the Layer 11 OS reconstruction into a Wightman QFT for $SU(N)$ Yang–Mills in four dimensions, with the action-consistency conjunct as the bridge from the continuum-limit measure to the distributional equations of motion. The aggregate stack to discharge this single axiom is roughly 100k lines across Layers 1–15. PhysProof commits to building it in-house regardless of Mathlib status.</p>
+</div>
+
+<p>Two further axioms — <code>multivariate_continuous_to_shallow_relu_uat_axiom</code> (the Cybenko/Hornik/Leshno universal approximation theorem, retirable via a signed Riesz–Markov–Kakutani extension and the ReLU discriminatory property) and <code>berry_keating_operator_existence_axiom</code> (the Hilbert–Pólya operator existence half, depending on the Stone discharge) — round out the analytic and number-theoretic frontier. Several historical entries, including the intermediate-$k$ Courant–Fischer axiom and the false pointwise step-function convergence statement, have already been retired; the registry preserves their names for <code>#print axioms</code> continuity while recording the counterexample or the discharging commit, so that the ledger is a faithful history as well as a live to-do list.</p>
+
+<h2>Why the Ledger Is the Right Abstraction</h2>
+
+<p>The empirical grounding of this bookkeeping is indirect but real. The two anchoring multilinear facts define the Fock-space inner product that gives meaning to boson and fermion $n$-particle sectors; those sectors carry the free scalar field, which is validated against Particle Data Group masses in PhysProof's benchmark suite. Every interacting-theory result rests on Layer 8 (Fock space), which rests in turn on charter Layers 1, 4, 10, and 11. By forcing each gap to surface as a named axiom with a citation and a retirement plan, the registry converts the otherwise invisible question "what does this theorem actually depend on?" into a command any reviewer can run. The distinction between <em>proved</em>, <em>axiom-discharged</em>, and <em>upstream-pending</em> becomes a first-class, machine-checkable object — which is precisely the kind of honesty a hundred-thousand-line march toward a Millennium Problem requires.</p>
 
 <h2>References</h2>
-
 <ol>
-  <li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics II: Fourier Analysis, Self-Adjointness</em>, Academic Press (1975). Ch. X.7: Fock space as Hilbert completion of the algebraic symmetric tensor algebra; inner product on symmetric and exterior powers. <a href="https://www.sciencedirect.com/book/9780125850025/fourier-analysis-selfadjointness">https://www.sciencedirect.com/book/9780125850025/fourier-analysis-selfadjointness</a></li>
-  <li>N. Bourbaki, <em>Algebra I, Ch. III (Tensor Algebras, Exterior Algebras, Symmetric Algebras)</em>, Springer (1989). §III.6–7: universal property and structure of symmetric and exterior powers. DOI: <a href="https://doi.org/10.1007/978-3-662-07539-1">10.1007/978-3-662-07539-1</a></li>
-  <li>Lean Mathlib, <code>LinearAlgebra.TensorPower.Symmetric</code>. Type-level definition of <code>SymmetricPower</code>; <code>InnerProductSpace</code> instance still open. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/TensorPower/Symmetric.html">https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/TensorPower/Symmetric.html</a></li>
-  <li>Lean Mathlib, <code>LinearAlgebra.ExteriorPower.Basic</code>. Type-level definition of <code>ExteriorPower</code>; <code>InnerProductSpace</code> instance still open. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/ExteriorPower/Basic.html">https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/ExteriorPower/Basic.html</a></li>
+<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics II: Fourier Analysis, Self-Adjointness</em>, Academic Press (1975). Ch. X.7: Fock space as the Hilbert completion of the algebraic symmetric tensor algebra; inner product on symmetric and exterior powers.</li>
+<li>N. Bourbaki, <em>Algebra I, Chapter III (Tensor Algebras, Exterior Algebras, Symmetric Algebras)</em>, Springer (1989), doi:10.1007/978-3-662-07539-1. §III.6–7: universal property and structure of symmetric and exterior powers.</li>
+<li>The mathlib Community, <em>Lean Mathlib: <code>LinearAlgebra.TensorPower.Symmetric</code></em>. Type-level definition of <code>SymmetricPower</code>; <code>InnerProductSpace</code> instance still open.</li>
+<li>The mathlib Community, <em>Lean Mathlib: <code>LinearAlgebra.ExteriorPower.Basic</code></em>. Type-level definition of <code>ExteriorPower</code>; <code>InnerProductSpace</code> instance still open.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

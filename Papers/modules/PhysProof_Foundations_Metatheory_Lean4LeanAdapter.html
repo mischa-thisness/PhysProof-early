@@ -81,166 +81,126 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>The Lean4Lean Adapter: A Local Stub for Mechanical Discharge of PhysProof's <code>IsDefEq</code> Axioms</h2>
+<h2>The Lean4Lean Adapter: Staging the Mechanical Discharge of PhysProof's Definitional-Equality Axioms</h2>
 
-<p>This module occupies an unusual position in the PhysProof library. It contains no new physics, no operator theory, no spectral analysis — indeed no mathematical content in the conventional sense. What it formalizes is, instead, a piece of <em>infrastructure</em>: a translation layer between two formal developments of Lean's own type theory. PhysProof's foundations layer treats the judgmental equality $\vdash e \equiv e' : \alpha$ axiomatically, isolating a small family of statements (uniqueness of types, weakening, closedness preservation) on which subsequent metatheoretic arguments depend. Mario Carneiro's Lean4Lean project (arXiv:2403.14064) verifies these same statements inside Lean itself, producing a Lean-checked typechecker for Lean. The adapter described here is the bridge: it specifies precisely how PhysProof's axioms are to be discharged against Lean4Lean's theorems once a toolchain-compatible release becomes available.</p>
+<p>Every formalized physics result in PhysProof — from the spectral theory of self-adjoint Hamiltonians to the area-increase inequality verified against the GW150914 black-hole merger ($62.2^2 > 36^2 + 29^2$) — rests on a single quiet assumption: that the Lean 4 kernel correctly decides whether two expressions are <em>definitionally equal</em>. When PhysProof says "this typechecks," it is delegating to the kernel's reduction engine, and that engine is part of the library's trusted computing base (TCB). The present module, <code>Lean4LeanAdapter.lean</code>, is the place where PhysProof stops treating that delegation as an article of faith and begins treating it as something to be discharged against a <em>verified</em> typechecker. It is the interface seam between PhysProof's own axiomatic model of Lean's type theory and Mario Carneiro's <em>Lean4Lean</em> project (2024), which formalizes and machine-checks Lean 4's kernel algorithms inside Lean 4 itself.</p>
 
-<p>The motivation is methodological. PhysProof's long-term goal — the formalization of the Yang-Mills existence and mass gap problem from first principles — sits on top of constructive quantum field theory, which in turn sits on top of operator theory, which in turn sits on top of Lean's type theory. Every <code>axiom</code> in the foundations layer is a debt: a statement Lean's kernel will accept on faith. The cleanest way to retire such debts is to import a verified development that proves them. Lean4Lean is that development. But Lean4Lean's API was designed for a slightly different presentation of the local context, and its master branch is pinned to Lean toolchain v4.29.0 while PhysProof runs on v4.30.0-rc1. The adapter below catalogues every divergence between the two APIs, fixes a translation between them, and states — as axioms, pending the upstream merge — the exact propositions that a future "discharge session" will need.</p>
+<p>The physical stakes are indirect but genuine. The kernel that adjudicates a tensor-calculus identity in a general-relativity module is, byte for byte, the same kernel whose definitional-equality judgment Lean4Lean certifies. If one trusts PhysProof's empirical validations, one is ultimately trusting the soundness of that judgment. Lean4Lean shrinks the TCB by replacing "trust the C++ kernel" with "trust a proof, in Lean, that an independent typechecker accepts exactly the well-typed terms." PhysProof's <em>metatheory layer</em> mirrors a fragment of Lean's type theory abstractly — the judgment <code>IsDefEq</code>, the expression grammar <code>VExpr</code>, the local context <code>VCtx</code> — and proves the soundness caveats it needs as axioms. This adapter is the wiring that will let those axioms become one-line theorems delegating to Lean4Lean the moment a toolchain-compatible release exists.</p>
 
-<p>For the physicist reader: think of this file as the mathematical analogue of a circuit-board socket. The board (PhysProof) cannot yet accept the chip (Lean4Lean) because the pinout standards differ slightly. Rather than rewriting the board, we solder in an adapter socket that converts between the two pinouts. The adapter itself does no computation; it only routes signals. When the chip becomes available in the right form factor, it plugs in directly.</p>
+<p>It is important to be precise about what this file does <em>not</em> do. It does not import Lean4Lean, does not re-run a verified checker against PhysProof's compiled output, and proves none of the metatheorems of definitional equality. As of the last audit (Session 253, 2026-04-21), Lean4Lean's <code>master</code> branch is pinned to <code>leanprover/lean4:v4.29.0</code> (commit <code>9e068dc</code>), PhysProof runs on v4.30.0-rc1, and a direct dependency still collides at <code>Batteries/Data/List/Basic.lean:114</code> over the <code>List.splitOnP</code> declaration. The honest reading is that this module <em>stages the bootstrapping argument</em>: it names where the trusted base lives and specifies the exact shape of its eventual discharge, without yet closing the self-verification loop.</p>
 
 <h2>The Four API Divergences</h2>
 
-<p>An audit performed in Session 252 and re-verified on 2026-04-21 identified four structural differences between PhysProof's local axiomatization and Lean4Lean's verified development. We enumerate them because each one motivates a specific component of the adapter.</p>
+<p>Session 252 catalogued four structural mismatches between PhysProof's axiomatization and Lean4Lean's development. Any adapter must absorb all four. We record them because each motivates a concrete construction below.</p>
 
-<p><strong>Divergence 1: Axiom vs. inductive.</strong> PhysProof declares the judgmental-equality relation as a free-standing axiom of fixed arity,
-$$\operatorname{IsDefEq} : \texttt{VEnv} \to \mathbb{N} \to \texttt{VCtx} \to \texttt{VExpr} \to \texttt{VExpr} \to \texttt{VExpr} \to \mathrm{Prop}.$$
-Lean4Lean, by contrast, defines $\texttt{VEnv.IsDefEq}$ as an inductive method internal to the $\texttt{VEnv}$ namespace, with the same pointwise shape but generated by explicit introduction rules — beta, delta, eta, projection, congruence, reflexivity, symmetry, transitivity, etc. From the user's viewpoint the two presentations describe the same relation; the difference matters only when one wishes to <em>prove</em> properties of $\operatorname{IsDefEq}$ rather than merely assume them.</p>
+<ol>
+<li><strong>Judgment shape.</strong> PhysProof declares <code>IsDefEq (env : VEnv) (n : Nat) (ctx : VCtx) (e e' α : VExpr) : Prop</code> as a free-standing axiom. Lean4Lean defines <code>VEnv.IsDefEq</code> as an <em>inductive</em> relation <code>List VExpr → VExpr → VExpr → VExpr → Prop</code>, generated by constructors corresponding to the kernel's reduction rules.</li>
+<li><strong>Context representation.</strong> PhysProof's context is a list of <em>local declarations</em>, $\texttt{VCtx} = \texttt{List VLocalDecl}$, each entry either a $\lambda$-binder <code>vlam t</code> or a <code>let</code>-binder <code>vlet t v</code>. Lean4Lean uses a flat list of binder <em>types</em>, $\Gamma : \texttt{List VExpr}$.</li>
+<li><strong>Side conditions.</strong> PhysProof's axiom carries no explicit hypotheses; Lean4Lean's judgment is only meaningful under environment well-formedness (<code>VEnv.WF</code>), context closedness (<code>CtxClosed</code>), and per-binder typing (<code>OnCtx</code>).</li>
+<li><strong>Weakening.</strong> PhysProof weakens by list concatenation, $\texttt{ctx} \mathbin{+\!\!+} \texttt{ctx}'$; Lean4Lean uses a general lift relation <code>Ctx.LiftN n k Γ Γ'</code>.</li>
+</ol>
 
-<p><strong>Divergence 2: Local-context representation.</strong> PhysProof represents a local context as $\texttt{VCtx} = \texttt{List VLocalDecl}$, where each entry is either a $\lambda$-bound declaration $\texttt{vlam } t$ (carrying a type) or a $\texttt{let}$-bound declaration $\texttt{vlet } t \ v$ (carrying both a type and a defining term). Lean4Lean uses a flat list $\Gamma : \texttt{List VExpr}$, retaining only binder types and offloading $\texttt{let}$-value propagation into the definitional-equality relation itself. The two representations carry the same essential information, but their elements live in different types.</p>
+<h2>Part I — Context Conversion and Its Algebra</h2>
 
-<p><strong>Divergence 3: Side conditions.</strong> PhysProof's $\operatorname{IsDefEq}$ axiom is stated without any well-formedness preconditions on either the environment or the context. Lean4Lean's inductive judgment is provably well-defined only under three structural side conditions: that the environment is well-formed ($\texttt{VEnv.WF}$), that every binder type in the context is itself well-typed in its prefix ($\texttt{OnCtx}$), and that the context is closed in the de Bruijn sense ($\texttt{CtxClosed}$). PhysProof's "free pass" on these conditions is harmless within its own theory — the axiom is consistent because it is consistent with the upstream theorem — but the bridge must explicitly carry them as hypotheses.</p>
-
-<p><strong>Divergence 4: Weakening style.</strong> PhysProof's weakening axiom $\operatorname{IsDefEq.weakN}$ extends a derivation from context $\texttt{ctx}$ to context $\texttt{ctx} \mathbin{+\!\!+} \texttt{ctx}'$ — pure list concatenation, inserting only at the tail. Lean4Lean uses a much richer lift relation $\texttt{Ctx.LiftN } n\ k\ \Gamma\ \Gamma'$ that allows insertion at arbitrary depth, with the corresponding de Bruijn shift on bound variables. Concatenation is a special case ($k = 0$ in the lift), so the discharge is a corollary rather than a verbatim hit.</p>
-
-<h2>Part I — Context Conversion</h2>
-
-<p>The first task of the adapter is to define a total function $\tau : \texttt{VLocalDecl} \to \texttt{VExpr}$ projecting out the type component, together with its pointwise lift $\hat{\tau} : \texttt{VCtx} \to \texttt{List VExpr}$.</p>
+<p>The first and most concrete piece of the adapter is the map that erases the local-declaration structure down to the bare binder types Lean4Lean expects.</p>
 
 <div class="thm-env thm-definition">
-On a single local declaration, the type-projection is defined by
-$$\tau(\texttt{vlam } t) := t, \qquad \tau(\texttt{vlet } t \ v) := t.$$
-On a context, $\hat{\tau}(\texttt{ctx}) := \texttt{ctx.map } \tau$.
+The type-projection $\operatorname{toVExpr} : \texttt{VLocalDecl} \to \texttt{VExpr}$ is defined by
+$$\operatorname{toVExpr}(\texttt{vlam}\ t) = t, \qquad \operatorname{toVExpr}(\texttt{vlet}\ t\ v) = t.$$
+The context conversion $\operatorname{toVExprCtx} : \texttt{VCtx} \to \texttt{List VExpr}$ is the pointwise map $\operatorname{toVExprCtx}(\Delta) = \operatorname{map}\ \operatorname{toVExpr}\ \Delta$.
 </div>
 
-<p>The map drops the body of every $\texttt{let}$-binding. This is faithful to Lean4Lean's representation: in the upstream theory, $\texttt{let}$-value propagation is handled by the $\delta$-reduction rules built into $\texttt{IsDefEq}$, not by the context. Carrying the value in $\texttt{VCtx}$ is a PhysProof convenience that the adapter discards.</p>
+<p>Dropping the value $v$ from a <code>vlet</code> entry is faithful, not lossy, with respect to Lean4Lean's representation: the definitional content of a let-binding is carried by the environment's reduction rules, not by the context, which records only what is needed to type binder bodies. The conversion is thus a structure-preserving forgetful map, and we verify it behaves as a list homomorphism — the property the weakening discharge will need.</p>
 
 <div class="thm-env thm-lemma">
-The conversion $\hat{\tau}$ is a list homomorphism:
-$$\hat{\tau}(\texttt{ctx} \mathbin{+\!\!+} \texttt{ctx}') = \hat{\tau}(\texttt{ctx}) \mathbin{+\!\!+} \hat{\tau}(\texttt{ctx}'), \qquad |\hat{\tau}(\texttt{ctx})| = |\texttt{ctx}|.$$
+The conversion preserves length: for every $\Delta : \texttt{VCtx}$,
+$$(\operatorname{toVExprCtx}\ \Delta).\texttt{length} = \Delta.\texttt{length},$$
+and it commutes with concatenation:
+$$\operatorname{toVExprCtx}(\Delta \mathbin{+\!\!+} \Delta') = \operatorname{toVExprCtx}(\Delta) \mathbin{+\!\!+} \operatorname{toVExprCtx}(\Delta').$$
 </div>
 
 <div class="thm-proof">
-Both statements are immediate by induction on $\texttt{ctx}$. The nil case is reflexivity. The cons case unfolds the definition of $\texttt{List.map}$ on a cons, applies the inductive hypothesis, and concludes by reflexivity. Lean's <code>simp [toVExprCtx]</code> tactic discharges each case in one step. The length equality is the standard <code>List.length_map</code> reasoning specialized to our $\tau$.
+Both statements are instances of the general fact that <code>List.map f</code> is length-preserving and distributes over append; we give the explicit inductions since they are the load-bearing rewrites for the discharge targets. For length, induct on $\Delta$. The base case $\operatorname{toVExprCtx}\ [] = []$ holds by <code>rfl</code>, and both sides have length $0$. For the step $\Delta = d :: \Delta_0$, the defining equation $\operatorname{toVExprCtx}(d :: \Delta_0) = \operatorname{toVExpr}(d) :: \operatorname{toVExprCtx}(\Delta_0)$ (itself <code>rfl</code>) reduces the goal to $1 + (\operatorname{toVExprCtx}\ \Delta_0).\texttt{length} = 1 + \Delta_0.\texttt{length}$, closed by the inductive hypothesis. For append, induct on $\Delta$ again: the nil case is definitional, and the cons case rewrites the head off both sides via the same cons-equation, leaving exactly the inductive hypothesis. Both proofs are discharged by <code>simp [toVExprCtx]</code> after the induction. $\square$
 </div>
 
-<p>The length equality is more important than it looks. The closedness predicate $\texttt{VExpr.Closed}$ is parametrized by the number of available de Bruijn indices, which in turn equals the length of the ambient context. Because PhysProof speaks of $\texttt{ctx.length}$ while Lean4Lean speaks of $\hat{\tau}(\texttt{ctx}).\texttt{length}$, the two predicates would otherwise be incommensurable. The lemma identifies them.</p>
+<p>These lemmas are tagged <code>@[simp]</code> so that, at discharge time, the bound $\texttt{ctx.length}$ appearing in PhysProof's closedness statements rewrites automatically to $(\operatorname{toVExprCtx}\ \texttt{ctx}).\texttt{length}$ — the form Lean4Lean's lemmas produce. This is the single line of arithmetic alignment standing between the two libraries' indexing conventions.</p>
 
-<h2>Part II — Side Conditions</h2>
+<h2>Part II — Reifying the Side Conditions</h2>
 
-<p>Lean4Lean's $\operatorname{IsDefEq}$ is well-defined only when three side conditions hold. The adapter introduces each as a Lean predicate so that the glue axioms can name them explicitly.</p>
+<p>Lean4Lean's <code>IsDefEq</code> is sound only relative to well-formedness hypotheses that PhysProof's axiom suppressed. The adapter surfaces them as named predicates so the discharge lemmas can carry them as hypotheses rather than smuggling them in.</p>
 
 <div class="thm-env thm-definition">
-The predicate $\operatorname{CtxClosed} : \texttt{List VExpr} \to \mathrm{Prop}$ is defined inductively by two clauses:
-<ol>
-<li>$\operatorname{CtxClosed}([])$;</li>
-<li>If $A.\operatorname{Closed}(|\Gamma|)$ and $\operatorname{CtxClosed}(\Gamma)$, then $\operatorname{CtxClosed}(A :: \Gamma)$.</li>
-</ol>
+Context closedness $\operatorname{CtxClosed} : \texttt{List VExpr} \to \texttt{Prop}$ is the inductive predicate with constructors
+$$\frac{}{\operatorname{CtxClosed}\ []}\qquad
+\frac{A.\operatorname{Closed}(\Gamma.\texttt{length}) \quad \operatorname{CtxClosed}\ \Gamma}{\operatorname{CtxClosed}(A :: \Gamma)}.$$
+That is, the $i$-th binder type may reference only de Bruijn indices strictly below $i$.
 </div>
 
-<p>The inductive style (rather than a recursive boolean cast to <code>Prop</code>) avoids a subtle Lean-elaboration pitfall: a recursively defined <code>True</code>-on-nil would trip the <code>truePropDecl</code> linter, which flags vacuous propositional definitions. The constructor-based formulation produces a real introduction rule and a real recursor, both of which are needed by the eventual discharge.</p>
+<p>A design choice worth flagging: <code>CtxClosed</code> is declared as a genuine inductive rather than as a recursive function landing in <code>True</code>. The latter would make the nil case a vacuous <code>True.intro</code> that the project's <code>truePropDecl</code> linter rejects as carrying no content. Phrasing the base case as a real constructor keeps the predicate honest and gives the <code>simp</code> normal form <code>CtxClosed (A :: Γ) ↔ A.Closed Γ.length ∧ CtxClosed Γ</code> a clean witness in both directions.</p>
 
-<p>The remaining two side conditions live too far upstream to be defined locally; their full definitions reference $\operatorname{VEnv.IsDefEq}$ itself, which is not yet imported. We carry them as opaque propositions.</p>
+<p>The remaining two conditions live upstream and reference <code>VEnv.IsDefEq</code> itself, so they cannot be inlined without the dependency. They are therefore declared <code>opaque</code> — typed placeholders with no definitional unfolding:</p>
 
 <div class="thm-env thm-definition">
-The propositions $\operatorname{OnCtx} : \texttt{VEnv} \to \mathbb{N} \to \texttt{List VExpr} \to \mathrm{Prop}$ and $\operatorname{WFEnv} : \texttt{VEnv} \to \mathrm{Prop}$ are declared <code>opaque</code>. Once Lean4Lean is imported, the placeholders are to be replaced by
-$$\operatorname{OnCtx}(\texttt{env}, n, \Gamma) := \texttt{Lean4Lean.OnCtx}\ \texttt{env.toTyping}\ n\ \Gamma$$
-and the analogous identification for $\operatorname{WFEnv}$.
+$\operatorname{OnCtx}(\texttt{env}, n, \Gamma)$ asserts that in environment $\texttt{env}$ with $n$ universe parameters, every binder type in $\Gamma$ is itself well-typed at some sort; $\operatorname{WFEnv}(\texttt{env})$ asserts that $\texttt{env}$ is well-formed (every declared constant well-typed, every <code>defeq</code> entry typing-respecting). Both are declared as opaque propositions, to be replaced at discharge time by <code>Lean4Lean.OnCtx env.toTyping n Γ</code> and <code>Lean4Lean.VEnv.WF env</code> respectively.
 </div>
 
-<p>The choice of <code>opaque</code> over <code>axiom</code> is deliberate. An <code>axiom</code> would assert that <em>some</em> proof exists; <code>opaque</code> introduces only a sealed term, which is unfolded automatically when the upstream definition becomes visible. The discharge is therefore lossless: no axiom is added that needs later removal.</p>
+<p>The opacity is the correct epistemic stance: PhysProof does not know the bodies of these predicates and must not pretend to. It knows only their <em>arities and roles</em>, which is exactly enough to thread them through the discharge interfaces.</p>
 
 <h2>Part III — The Bridging Relation</h2>
 
-<p>The single piece of genuinely new mathematical content in this module is the proposition $\operatorname{AgreesWithLean4Lean}$, which asserts that PhysProof's axiomatic relation and Lean4Lean's inductive one identify the same set of triples, modulo the context conversion $\hat{\tau}$.</p>
+<p>The conceptual heart of the file is a single proposition relating the two judgments across the context conversion.</p>
 
 <div class="thm-env thm-definition">
-The opaque proposition
-$$\operatorname{AgreesWithLean4Lean} : \texttt{VEnv} \to \mathbb{N} \to \texttt{VCtx} \to \texttt{VExpr} \to \texttt{VExpr} \to \texttt{VExpr} \to \mathrm{Prop}$$
-is intended to capture the equivalence
-$$\operatorname{IsDefEq}(\texttt{env}, n, \texttt{ctx}, e, e', \alpha) \iff \texttt{env.IsDefEq}\ n\ \hat{\tau}(\texttt{ctx})\ e\ e'\ \alpha$$
-holding under the side conditions $\operatorname{WFEnv}(\texttt{env})$, $\operatorname{OnCtx}(\texttt{env}, n, \hat{\tau}(\texttt{ctx}))$, and $\operatorname{CtxClosed}(\hat{\tau}(\texttt{ctx}))$.
+$\operatorname{AgreesWithLean4Lean}(\texttt{env}, n, \texttt{ctx}, e, e', \alpha)$ is an opaque proposition encoding the assertion:
+<blockquote>Whenever the environment and context are well-formed, PhysProof's $\operatorname{IsDefEq}(\texttt{env}, n, \texttt{ctx}, e, e', \alpha)$ holds if and only if Lean4Lean's $\texttt{env}.\operatorname{IsDefEq}\ n\ (\operatorname{toVExprCtx}\ \texttt{ctx})\ e\ e'\ \alpha$ holds.</blockquote>
 </div>
 
-<p>We axiomatize only the direction PhysProof requires (left-to-right: passage from a PhysProof judgment to its Lean4Lean counterpart). The reverse direction follows automatically from the upstream inductive's confluence-with-well-formedness reasoning and is therefore not a primitive obligation. Sealing this as a proposition rather than a definition keeps the axiom count visible to <code>#print axioms</code>, which is the post-discharge audit tool.</p>
+<p>Only one direction — PhysProof's judgment implying the upstream one — is consumed by the metatheorems (<code>uniq</code>, <code>weakN</code>, <code>closedN'</code>, <code>isType</code>). The reverse direction will follow automatically from the well-formedness-preserving structure of the upstream inductive once it is in scope. This single relation is the lone genuinely new mathematical object the adapter introduces; everything else is plumbing around it.</p>
 
-<h2>Part IV — The Four Glue Axioms</h2>
+<h2>Part IV — Discharge Targets</h2>
 
-<p>The metatheorems used downstream in <code>Soundness.lean</code> fall into four families: uniqueness of types, preservation of closedness, weakening, and the fact that the type of a well-typed expression is itself well-typed at some universe. The adapter states a glue axiom for each. Each axiom names a target theorem in the upstream Lean4Lean development. None is proved here; each becomes a one-line <code>theorem</code> the moment the upstream import succeeds.</p>
+<p>The four metatheorems PhysProof needs from definitional equality are stated here <em>as axioms</em>, one per upstream result. These are not sorrys and they are not claims of proof: they are typed contracts whose bodies will, at discharge time, be replaced by one-line delegations to the corresponding Lean4Lean theorem. We render them as open problems because, at the PhysProof level, they are presently unproved obligations awaiting the upstream import. Crucially, the difficulty here is <em>infrastructural, not mathematical</em> — the underlying results are already proved in Lean4Lean's <code>master</code>.</p>
 
-<div class="thm-env thm-theorem">
-<strong>(Type uniqueness — upstream Lean4Lean.Theory.Typing.Uniq.IsDefEq.uniq, proved upstream.)</strong> Under the side conditions, if a term $e$ admits two type derivations
-$$\operatorname{AgreesWithLean4Lean}(\texttt{env}, n, \texttt{ctx}, e, e, \alpha) \quad\text{and}\quad \operatorname{AgreesWithLean4Lean}(\texttt{env}, n, \texttt{ctx}, e, e, \beta),$$
-then the two type expressions are definitionally equal at the universe-zero sort:
-$$\operatorname{AgreesWithLean4Lean}(\texttt{env}, n, \texttt{ctx}, \alpha, \beta, \operatorname{sort}(\texttt{param } 0)).$$
+<div class="thm-open-problem" data-difficulty="medium">
+<span class="difficulty-badge">medium</span>
+<p><strong>Type uniqueness through the adapter.</strong> Under $\operatorname{WFEnv}(\texttt{env})$, $\operatorname{OnCtx}(\texttt{env}, n, \operatorname{toVExprCtx}\ \texttt{ctx})$, $\operatorname{CtxClosed}(\operatorname{toVExprCtx}\ \texttt{ctx})$, and two agreement witnesses $\operatorname{AgreesWithLean4Lean}(\texttt{env}, n, \texttt{ctx}, e, e, \alpha)$ and $\operatorname{AgreesWithLean4Lean}(\texttt{env}, n, \texttt{ctx}, e, e, \beta)$, the two type levels are defeq at a common sort:</p>
+$$\operatorname{AgreesWithLean4Lean}(\texttt{env}, n, \texttt{ctx}, \alpha, \beta, \operatorname{sort}(\operatorname{param} 0)).$$
+<p><em>Known approach.</em> Delegate to <code>Lean4Lean.VEnv.IsDefEq.uniq</code> (Carneiro 2024, stated as Conjecture 2.7 in the paper, now <em>proved</em> in Lean4Lean master as of commit <code>9e068dc</code>). The adapter hypotheses are precisely the upstream side conditions transported across $\operatorname{toVExprCtx}$. <em>Difficulty:</em> blocked solely on the v4.30 toolchain bump and the <code>List.splitOnP</code> Batteries clash; mathematically discharged upstream.</p>
 </div>
 
-<div class="thm-proof">
-Stated as <code>uniq_through_adapter</code> and carried as an axiom in the adapter. The proof is not local: it is the upstream Lean4Lean theorem $\operatorname{IsDefEq.uniq}$, which was conjectured in arXiv:2403.14064 (Conjecture 2.7) and has since been proved in Lean4Lean master as of 2026-04-13. The discharge consists of inserting <code>theorem uniq_through_adapter := Lean4Lean.VEnv.IsDefEq.uniq</code> with the appropriate argument shuffling through $\hat{\tau}$. The side hypotheses $\operatorname{WFEnv}$, $\operatorname{OnCtx}$, and $\operatorname{CtxClosed}$ map directly onto the upstream hypotheses; the context conversion is handled by $\hat{\tau}$-naturality already established in Part I.
+<div class="thm-open-problem" data-difficulty="easy">
+<span class="difficulty-badge">easy</span>
+<p><strong>Closedness through the adapter.</strong> Under the same well-formedness hypotheses and a single agreement witness $\operatorname{AgreesWithLean4Lean}(\texttt{env}, n, \texttt{ctx}, e, e', \alpha)$, all three expressions are closed at the context length:</p>
+$$e.\operatorname{Closed}(\texttt{ctx.length}) \;\wedge\; e'.\operatorname{Closed}(\texttt{ctx.length}) \;\wedge\; \alpha.\operatorname{Closed}(\texttt{ctx.length}).$$
+<p><em>Known approach.</em> The length identity $\texttt{ctx.length} = (\operatorname{toVExprCtx}\ \texttt{ctx}).\texttt{length}$ (Lemma above) reduces this to <code>Lean4Lean.VEnv.IsDefEq.closedN</code> (Carneiro 2024, Lemma 2.1.1) verbatim. <em>Difficulty:</em> a single rewrite plus delegation.</p>
 </div>
 
-<div class="thm-env thm-theorem">
-<strong>(Closedness preservation — upstream Lemma 2.1.1.)</strong> If $\operatorname{AgreesWithLean4Lean}(\texttt{env}, n, \texttt{ctx}, e, e', \alpha)$ holds under the standard side conditions, then $e$, $e'$, and $\alpha$ are all closed at level $|\texttt{ctx}|$:
-$$e.\operatorname{Closed}(|\texttt{ctx}|) \wedge e'.\operatorname{Closed}(|\texttt{ctx}|) \wedge \alpha.\operatorname{Closed}(|\texttt{ctx}|).$$
+<div class="thm-open-problem" data-difficulty="medium">
+<span class="difficulty-badge">medium</span>
+<p><strong>Weakening through the adapter.</strong> Given $\operatorname{AgreesWithLean4Lean}(\texttt{env}, n, \texttt{ctx}, e, e', \alpha)$ together with $\operatorname{OnCtx}$ on both $\operatorname{toVExprCtx}\ \texttt{ctx}$ and $\operatorname{toVExprCtx}(\texttt{ctx} \mathbin{+\!\!+} \texttt{ctx}')$, the judgment lifts to the extended context:</p>
+$$\operatorname{AgreesWithLean4Lean}(\texttt{env}, n, \texttt{ctx} \mathbin{+\!\!+} \texttt{ctx}', e, e', \alpha).$$
+<p><em>Known approach.</em> PhysProof weakens by concatenation, whereas Lean4Lean's <code>IsDefEq.weakN</code> (Carneiro 2024, Lemma 2.1.2) is phrased via the general lift relation <code>Ctx.LiftN n k Γ Γ'</code>. The append case is the degenerate insertion-at-the-end instance of <code>LiftN</code>; the homomorphism lemma $\operatorname{toVExprCtx}(\texttt{ctx} \mathbin{+\!\!+} \texttt{ctx}') = \operatorname{toVExprCtx}(\texttt{ctx}) \mathbin{+\!\!+} \operatorname{toVExprCtx}(\texttt{ctx}')$ makes the conversion commute with the extension. <em>Difficulty:</em> instantiating <code>LiftN</code> at the end-insertion case.</p>
 </div>
 
-<div class="thm-proof">
-Stated as <code>closedN'_through_adapter</code>. The level $|\texttt{ctx}|$ equals $|\hat{\tau}(\texttt{ctx})|$ by the length lemma of Part I, so the PhysProof-level closedness claim is identified with the upstream claim. Discharge: delegate to $\operatorname{Lean4Lean.VEnv.IsDefEq.closedN}$ and rewrite by <code>toVExprCtx_length</code>.
+<div class="thm-open-problem" data-difficulty="medium">
+<span class="difficulty-badge">medium</span>
+<p><strong>Type-of-type through the adapter.</strong> Under the standard hypotheses and $\operatorname{AgreesWithLean4Lean}(\texttt{env}, n, \texttt{ctx}, e, e, \alpha)$, the type $\alpha$ is itself well-typed at some universe level:</p>
+$$\exists\, u : \texttt{VLevel}, \;\operatorname{AgreesWithLean4Lean}(\texttt{env}, n, \texttt{ctx}, \alpha, \operatorname{sort}(u), \operatorname{sort}(u)).$$
+<p><em>Known approach.</em> Delegate to <code>Lean4Lean.VEnv.IsDefEq.isType</code> (Carneiro 2024, Theorem 2.5), pushing $\operatorname{toVExprCtx}$ through to the sort conclusion. <em>Difficulty:</em> witness extraction is mechanical once the import resolves.</p>
 </div>
 
-<div class="thm-env thm-theorem">
-<strong>(Weakening — upstream Lemma 2.1.2, special case.)</strong> Under the standard side conditions on both $\texttt{ctx}$ and $\texttt{ctx} \mathbin{+\!\!+} \texttt{ctx}'$, a derivation in the shorter context extends to the longer:
-$$\operatorname{AgreesWithLean4Lean}(\texttt{env}, n, \texttt{ctx}, e, e', \alpha) \implies \operatorname{AgreesWithLean4Lean}(\texttt{env}, n, \texttt{ctx} \mathbin{+\!\!+} \texttt{ctx}', e, e', \alpha).$$
-</div>
+<h2>Verification of Shape</h2>
 
-<div class="thm-proof">
-Stated as <code>weakN_through_adapter</code>. The PhysProof phrasing uses list concatenation; the upstream phrasing uses a $\operatorname{Ctx.LiftN}$ lift relation that allows insertion at arbitrary depth $k$. Concatenation corresponds to $k = 0$ in the lift, with the de Bruijn shift on bound variables vacuous. Discharge: delegate to $\operatorname{Lean4Lean.VEnv.IsDefEq.weakN}$, supplying the $k = 0$ lift witness produced by the $\hat{\tau}$-homomorphism of Part I.
-</div>
+<p>Because the discharge edit is meant to be atomic, the file ends with a battery of <code>#check</code> probes and <code>example … := rfl</code> witnesses that fix the signatures of <code>toVExpr</code>, <code>toVExprCtx</code>, and all four adapter axioms, and confirm the conversion's behavior on the three minimal contexts: $\operatorname{toVExprCtx}\ [] = []$, $\operatorname{toVExprCtx}\ [\texttt{vlam}\ t] = [t]$, and $\operatorname{toVExprCtx}\ [\texttt{vlet}\ t\ v] = [t]$, each by <code>rfl</code>. These guard against silent type drift: if a future Lean version or a refactor of <code>VExpr</code> changes an arity, the build breaks <em>here</em>, at the seam, rather than corrupting a downstream proof.</p>
 
-<div class="thm-env thm-theorem">
-<strong>(Type-of-a-type — upstream Theorem 2.5.)</strong> Under the standard side conditions, if $e$ has type $\alpha$ in the sense of $\operatorname{AgreesWithLean4Lean}$, then $\alpha$ is itself a type at some universe level $u$:
-$$\exists\, u : \texttt{VLevel}, \ \operatorname{AgreesWithLean4Lean}(\texttt{env}, n, \texttt{ctx}, \alpha, \operatorname{sort}(u), \operatorname{sort}(u)).$$
-</div>
+<h2>The Discharge Path and Its Honest Status</h2>
 
-<div class="thm-proof">
-Stated as <code>isType_through_adapter</code>. Discharge: delegate to $\operatorname{Lean4Lean.VEnv.IsDefEq.isType}$. The conversion $\hat{\tau}$ is pushed through to the sort conclusion exactly as in the uniqueness case.
-</div>
+<p>The intended bootstrapping sequence is fully specified: (1) add a <code>[[require]]</code> on a v4.30-compatible Lean4Lean branch; (2) convert each <code>axiom</code> in this file to a <code>theorem</code> delegating to the corresponding <code>Lean4Lean.VEnv.IsDefEq.*</code>; (3) in <code>Soundness.lean</code>, convert each <code>axiom IsDefEq.*</code> to a one-line <code>theorem</code> citing the adapter glue; (4) run <code>#print axioms</code> on each, expecting the residual axiom set to reference only Lean4Lean and the Lean kernel axioms. At that point PhysProof's definitional-equality reasoning would rest on a checker that is itself verified, completing the reduction of physics-validation trust to kernel-soundness trust.</p>
 
-<h2>Part V — Status of the Toolchain Gap</h2>
-
-<p>The blocker is not mathematical but mechanical. As of the 2026-04-21 verification, Lean4Lean's master branch remains pinned to <code>leanprover/lean4:v4.29.0</code> at commit <code>9e068dc21e6bebb8642e00c91305d03794355c46</code> (dated 2026-04-13). The published branches are <code>{bitvec_example, cpp2025, cpp2026, itp2024, logrel, master, types2025, v4.27.0-rc1}</code>; no <code>v4.30</code> branch or tag exists. A direct <code>[[require]]</code> from PhysProof (which runs on v4.30.0-rc1) fails to elaborate at <code>Batteries/Data/List/Basic.lean:114:4</code>, where a transitively required Batteries version clashes with the v4.30 standard library on the declaration <code>List.splitOnP</code>.</p>
-
-<p>The discharge procedure, when the upstream catches up, is mechanical and surgical:</p>
+<p>What blocks step (1) is purely a toolchain skew, not a mathematical gap: Lean4Lean master remains on v4.29.0 with no v4.30 branch or tag, and a naive dependency collides over <code>List.splitOnP</code> in Batteries. The metatheorems themselves — uniqueness, closedness, weakening, type-of-type — are <em>already proved</em> upstream. This module's contribution is to ensure that the day the toolchains align, the discharge is a sequence of textual substitutions rather than a research effort. It marks the boundary of the trusted base explicitly and renders it mechanically addressable; the closed-loop self-verification it stages remains, candidly, future work.</p>
 
 <ol>
-<li>Add <code>[[require]] name = "Lean4Lean"</code> pointing at the v4.30 branch.</li>
-<li>Replace each <code>axiom</code> in this adapter file with a <code>theorem</code> whose body delegates to the corresponding $\operatorname{Lean4Lean.VEnv.IsDefEq.*}$ lemma.</li>
-<li>In <code>Soundness.lean</code>, replace each <code>axiom IsDefEq.*</code> with a <code>theorem IsDefEq.*</code> whose body is one line: <code>adapter_name args</code>.</li>
-<li>Run <code>#print axioms</code> on every discharged theorem. The post-discharge axiom set should reference only Lean4Lean's axioms together with Lean's three kernel axioms ($\operatorname{propext}$, $\operatorname{Classical.choice}$, $\operatorname{Quot.sound}$).</li>
-</ol>
-
-<p>Each of the four upstream lemmas needed by PhysProof — $\operatorname{uniq}$, $\operatorname{closedN}$, $\operatorname{weakN}$, $\operatorname{isType}$ — is already proved in Lean4Lean master. The discharge is therefore not blocked on any open mathematical problem, only on the routine compatibility upgrade.</p>
-
-<h2>Why This Module Has No Open Problems</h2>
-
-<p>A reader scanning for the "Open Problems" section that closes most PhysProof papers will find none here. This is deliberate. The module contains <em>zero</em> declarations with <code>sorry</code>: every <code>def</code> is fully implemented, every <code>theorem</code> stated in Part I (the length lemma, the homomorphism lemma, the nil and cons simp lemmas) is fully proved, and every remaining declaration is an axiom <em>by design</em> — a named placeholder pointing at an upstream theorem. The discharge of these axioms is a toolchain operation, not a mathematical one.</p>
-
-<p>The honest characterization is this: the adapter shifts PhysProof's axiomatic debt from anonymous, free-standing axioms to <em>named, citation-bearing</em> axioms. Each axiom now carries a docstring identifying its upstream target and the section of arXiv:2403.14064 where that target is proved. The total quantity of trust required to use PhysProof's <code>IsDefEq</code> machinery has not changed; what has changed is its <em>auditability</em>. A reader can now check, by reading the four glue axiom statements, that PhysProof's metatheoretic claims correspond pointwise to theorems that <em>already exist</em> in a separately maintained, separately verified development.</p>
-
-<h2>Architectural Significance</h2>
-
-<p>The adapter pattern used here generalizes beyond Lean4Lean. PhysProof is a layered formalization; each layer (metatheory, operator theory, spectral theory, quantization, gauge theory) sits on top of foundational claims that may eventually be discharged against external libraries (Mathlib, Lean4Lean, future formalizations of constructive QFT). The architectural lesson is to <em>localize</em> the integration surface. A single adapter file per external dependency, containing only conversion functions and named glue axioms, keeps downstream code stable across upstream changes and makes the discharge atomic.</p>
-
-<p>The alternative — sprinkling references to external libraries throughout the foundations layer — would couple PhysProof's development cadence to that of each dependency. By contrast, the present design lets PhysProof advance to higher layers (Yang-Mills, mass gap) while the toolchain bump proceeds independently. When the bump completes, the adapter's axioms become theorems, and downstream code is unaffected.</p>
-
-<h2>Conclusion</h2>
-
-<p>The Lean4Lean Adapter is a small file with an unglamorous job: catalogue four API divergences, define a list-homomorphism conversion, declare three side-condition propositions, and state four glue axioms. It produces no new mathematics. What it produces is <em>readiness</em>. The day a v4.30-compatible Lean4Lean appears, the discharge of PhysProof's $\operatorname{IsDefEq}$ axiom family becomes a sequence of mechanical edits whose correctness is locally checkable. Until then, the adapter stands as the architectural commitment that PhysProof's metatheoretic axioms are not dead ends but pending obligations with specified resolution paths.</p>
-
-<h2>References</h2>
-
-<ol>
-<li>M. Carneiro, <em>Lean4Lean: Verifying a Typechecker for Lean, in Lean</em>, arXiv:2403.14064 (2024). Section 2.4 covers $\operatorname{VEnv.IsDefEq}$ and its context representation; Lemma 2.1.1 is the closedness statement; Lemma 2.1.2 is the weakening statement; Theorem 2.5 is the type-of-a-type statement; Conjecture 2.7 (since proved in Lean4Lean master) is the uniqueness statement.</li>
+<li>M. Carneiro, <em>Lean4Lean: Verifying a Typechecker for Lean, in Lean</em>, arXiv:2403.14064 (2024). [Section 2.4: <code>VEnv.IsDefEq</code> and its context representation; Lemma 2.1.1 (closedness), Lemma 2.1.2 (weakening), Theorem 2.5 (type-of-type), Conjecture 2.7 / type uniqueness, since proved in the project's <code>master</code> branch.] <a href="https://arxiv.org/abs/2403.14064">https://arxiv.org/abs/2403.14064</a></li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

@@ -81,154 +81,165 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Neural Gap Detection Bridge: From Universal Approximation to Spectral Gaps of Hermitian Matrices</h2>
+<h2>The Neural Gap Detection Bridge: Universal Approximation of Spectral Gaps by ReLU Networks</h2>
 
-<p>This module sits at a load-bearing junction of the PhysProof library. Its purpose is to establish, unconditionally, that the spectral gap of a Hermitian matrix &mdash; a quantity of central physical significance in quantum mechanics, statistical field theory, and ultimately in the Yang&ndash;Mills mass gap problem &mdash; can be approximated to arbitrary precision by a feed-forward neural network with ReLU activations. The theorem we close, <code>neural_extends_bf_gap_detection_unconditional</code>, asserts: for every dimension $n \geq 2$, every tolerance $\varepsilon > 0$, and every radius $R > 0$, there exists a ReLU multilayer perceptron (MLP) whose output is within $\varepsilon$ of the spectral gap on the compact set of Hermitian matrices whose entries are bounded in absolute value by $R$.</p>
+<p>This module formalizes a bridge between two domains that rarely meet in a single theorem: the approximation theory of feedforward neural networks and the perturbation theory of Hermitian eigenvalues. Its headline result, <code>neural_extends_bf_gap_detection_unconditional</code>, states that for every matrix size $n \ge 2$, every tolerance $\varepsilon > 0$, and every radius $R > 0$, there exists a multilayer perceptron with ReLU activations that approximates the spectral gap of an $n \times n$ Hermitian matrix to within $\varepsilon$, uniformly over all Hermitian matrices whose entries are bounded by $R$.</p>
 
-<p>Why does this matter for physics? The spectral gap of a self-adjoint operator encodes the energy difference between the ground state and the first excited state, and its positivity is the defining feature of a massive quantum theory. While the Yang&ndash;Mills existence problem concerns operators on infinite-dimensional Hilbert spaces, its lattice regularizations produce finite-dimensional Hermitian matrices whose gaps must be controlled uniformly in the lattice size. A computable, uniformly certified approximation scheme &mdash; one whose error is a <em>theorem</em> rather than an empirical observation &mdash; is a prerequisite for any rigorous analytical/numerical bridge. The present module provides exactly such a scheme at the matrix level.</p>
+<p>The spectral gap — the distance between the two lowest eigenvalues of a Hamiltonian — is the central quantity in the Yang–Mills existence and mass gap problem. The mass gap is precisely the statement that the spectrum of the Yang–Mills Hamiltonian has a positive lower bound above the vacuum: $\inf \sigma(H) \setminus \{0\} > 0$. Any computational attack on such problems eventually confronts the question of whether the gap, viewed as a function of the data defining the operator, is regular enough to be learned, estimated, or numerically tracked. This file answers the simplest and most fundamental version of that question for finite-dimensional Hermitian models: the gap is not merely continuous in the matrix entries, it is uniformly approximable by the same neural-network ansätze that practitioners already deploy in variational quantum Monte Carlo and lattice spectroscopy. Where physicists observe empirically that an MLP fits the low-lying spectrum of a discretized Hamiltonian, this theorem certifies that such a fit is always achievable in principle.</p>
 
-<p>Mathematically, the proof composes two independently deep facts. The first is the multivariate Universal Approximation Theorem (UAT), originally due to Cybenko (1989), which guarantees that ReLU networks are dense in $C(K, \mathbb{R}^m)$ for any compact $K \subset \mathbb{R}^d$. The second is Weyl&rsquo;s perturbation theorem (Weyl 1912; Bhatia 1997, Theorem VI.2.1), which states that individual eigenvalues of a Hermitian matrix are Lipschitz-continuous in the operator norm. Both are universally accepted, but neither is currently available in Mathlib in a directly usable form; in PhysProof both enter as principled Mathlib-debt axioms, with explicit retirement paths. The engineering contribution of this module is a clean composition of these two facts through a <em>symmetrization map</em> that extends the spectral-gap function from the Hermitian submanifold to the ambient cube $[-R, R]^{n \times n}$.</p>
+<p>The argument is a composition of two classical pillars. The first is Weyl's 1912 eigenvalue perturbation inequality, $|\lambda_i(A) - \lambda_i(B)| \le \|A - B\|$ for Hermitian $A, B$ in the ordered indexing (Bhatia, <em>Matrix Analysis</em>, Theorem VI.2.1), which forces each eigenvalue — and hence the gap — to depend continuously on the entries. The second is Cybenko's 1989 universal approximation theorem, which guarantees that a single-hidden-layer network with a non-polynomial activation can uniformly approximate any continuous function on a compact set. The technical device that joins them is entry-wise symmetrization, $M_{ij} \mapsto (M_{ij} + M_{ji})/2$, which extends the gap function continuously from the Hermitian submanifold to the full ambient space of real matrices while acting as the identity on Hermitian inputs. The approximation is built on the ambient cube $[-R,R]^{n^2}$ — where universal approximation applies verbatim — and the error bound is then pulled back to the physical Hermitian domain at no cost.</p>
 
-<h2>Setup and Notation</h2>
+<h2>Layer Two: Statements, Definitions, and the Axiom Ledger</h2>
 
-<p>Throughout, we fix $n \in \mathbb{N}$ and work in the real vector space $M_n(\mathbb{R}) = \mathbb{R}^{n \times n}$ of real square matrices, which we identify with $\mathbb{R}^{n^2}$ via a fixed flattening bijection <code>flattenMatrix</code> with inverse <code>unflattenMatrix</code>. A real matrix $H \in M_n(\mathbb{R})$ is <em>Hermitian</em> (equivalently, <em>symmetric</em> over $\mathbb{R}$) iff $H^\top = H$, i.e. $H_{ji} = H_{ij}$ for all $i,j$. For such $H$, Mathlib provides an eigenvalue function</p>
-$$\operatorname{eigenvalues}_0 \colon \{H \in M_n(\mathbb{R}) : H \text{ Hermitian}\} \to (\operatorname{Fin}\ n \to \mathbb{R}),$$
-<p>returning the eigenvalues in ordered form. The <em>spectral gap</em> of a Hermitian $H$ with $n \geq 2$ is the difference</p>
-$$\operatorname{gap}(H) := \lambda_1(H) - \lambda_0(H),$$
-<p>where $\lambda_0(H) \leq \lambda_1(H) \leq \cdots \leq \lambda_{n-1}(H)$ are the ordered eigenvalues. In the Lean source this is <code>spectralGapMatrix</code>.</p>
-
-<p>The compact domain we work on is the closed cube</p>
-$$K_R := [-R, R]^{n^2} = \prod_{k \in \operatorname{Fin}(n^2)} [-R, R] \subset \mathbb{R}^{n^2},$$
-<p>compact by Tychonoff&rsquo;s theorem (for finite products, a triviality). We denote by $B_R \subset M_n(\mathbb{R})$ the set of real matrices with entries bounded by $R$; under flattening, $B_R$ corresponds bijectively to $K_R$.</p>
-
-<h2>The Symmetrization Bridge</h2>
-
-<p>The heart of the construction is a continuous extension of the gap function from the Hermitian submanifold $\operatorname{Herm}_n \subset M_n(\mathbb{R})$ to all of $M_n(\mathbb{R})$.</p>
+<p>We begin with the symmetrization map and the continuous extension it induces.</p>
 
 <div class="thm-env thm-definition">
-Let $n \in \mathbb{N}$. The <em>entrywise symmetrization</em> is the map
-$$\operatorname{sym} \colon M_n(\mathbb{R}) \to M_n(\mathbb{R}), \qquad (\operatorname{sym} M)_{ij} := \tfrac{1}{2}(M_{ij} + M_{ji}).$$
-In the Lean source this is <code>symmetrizeMatrix</code>.
+<strong>(Entry-wise symmetrization).</strong> For $M : \mathrm{Fin}\,n \to \mathrm{Fin}\,n \to \mathbb{R}$, define $\mathrm{symmetrizeEntries}(M) \in \mathrm{Matrix}(\mathrm{Fin}\,n)(\mathrm{Fin}\,n)\,\mathbb{R}$ by $(\mathrm{symmetrizeEntries}\,M)_{ij} = \tfrac{1}{2}(M_{ij} + M_{ji})$. The output is symmetric, hence Hermitian over $\mathbb{R}$, and the map is continuous in the entries. On a symmetric input $H$ it acts as the identity, since $H_{ji} = H_{ij}$.
 </div>
-
-<p>The following three lemmas &mdash; all fully formalized in this module &mdash; capture the algebraic and topological properties of $\operatorname{sym}$ that we need.</p>
-
-<div class="thm-env thm-lemma">
-For every $M \in M_n(\mathbb{R})$, the matrix $\operatorname{sym}(M)$ is Hermitian.
-</div>
-
-<div class="thm-proof">
-Over $\mathbb{R}$, the conjugate-linear involution reduces to the identity on scalars, so $H^* = H$ unfolds to $H_{ji} = H_{ij}$. Compute
-$$(\operatorname{sym} M)_{ji} = \tfrac{1}{2}(M_{ji} + M_{ij}) = \tfrac{1}{2}(M_{ij} + M_{ji}) = (\operatorname{sym} M)_{ij}.$$
-This is <code>symmetrizeMatrix_isHermitian</code>.
-</div>
-
-<div class="thm-env thm-lemma">
-If $H \in M_n(\mathbb{R})$ is Hermitian, then $\operatorname{sym}(H) = H$.
-</div>
-
-<div class="thm-proof">
-If $H$ is Hermitian then $H_{ji} = H_{ij}$, whence
-$$(\operatorname{sym} H)_{ij} = \tfrac{1}{2}(H_{ij} + H_{ji}) = \tfrac{1}{2}(H_{ij} + H_{ij}) = H_{ij}.$$
-This is <code>symmetrizeMatrix_of_isHermitian</code>.
-</div>
-
-<div class="thm-env thm-lemma">
-The symmetrization map $\operatorname{sym} \colon M_n(\mathbb{R}) \to M_n(\mathbb{R})$ is continuous.
-</div>
-
-<div class="thm-proof">
-$M_n(\mathbb{R}) \cong \mathbb{R}^{n^2}$ carries the product topology, and continuity into a matrix space reduces to continuity of each entry. The $(i,j)$-th entry of $\operatorname{sym}(M)$ is a real-linear combination of the coordinate projections $M \mapsto M_{ij}$ and $M \mapsto M_{ji}$, hence continuous by additivity and scalar division. This is <code>continuous_symmetrizeMatrix</code>.
-</div>
-
-<p>Symmetrization is thus a continuous retraction of $M_n(\mathbb{R})$ onto $\operatorname{Herm}_n$, fixing the submanifold pointwise &mdash; exactly the structure needed to lift a function defined only on $\operatorname{Herm}_n$ to a continuous function on the ambient space.</p>
-
-<h2>Continuity of the Spectral Gap: A Mathlib-Debt Axiom</h2>
-
-<p>The second ingredient is the continuity of individual eigenvalues of a Hermitian matrix under perturbations of the entries. This is classical but absent from Mathlib v4.30, which provides <code>IsHermitian.eigenvalues&#8320;</code> as a function but no continuity lemma. We therefore introduce the following principled axiom.</p>
-
-<div class="thm-env thm-theorem">
-<strong>(Weyl&rsquo;s eigenvalue continuity, Mathlib-debt axiom).</strong> For all $n \in \mathbb{N}$ and $k \in \operatorname{Fin}\ n$, the map
-$$\{H \in M_n(\mathbb{R}) : H \text{ Hermitian}\} \to \mathbb{R}, \qquad H \mapsto \lambda_k(H)$$
-is continuous (in the subspace topology induced from $M_n(\mathbb{R}) \cong \mathbb{R}^{n^2}$).
-</div>
-
-<p>This is <code>hermitian_eigenvalues&#8320;_continuous</code> in the Lean source. The mathematical content is Weyl&rsquo;s perturbation inequality: for Hermitian $A, B \in M_n(\mathbb{R})$,</p>
-$$|\lambda_k(A) - \lambda_k(B)| \leq \|A - B\|_{\mathrm{op}}, \qquad k = 0, \ldots, n-1$$
-<p>(Bhatia 1997, Theorem VI.2.1). Each $\lambda_k$ is therefore $1$-Lipschitz with respect to the operator norm, and since all norms on the finite-dimensional space $M_n(\mathbb{R})$ are equivalent, $\lambda_k$ is Lipschitz &mdash; and hence continuous &mdash; in the entrywise topology.</p>
-
-<p>A full Lean proof would require (i) Mathlib&rsquo;s spectral theorem (available), (ii) the Courant&ndash;Fischer min-max characterization</p>
-$$\lambda_k(H) = \min_{\substack{V \leq \mathbb{R}^n \\ \dim V = n-k}} \max_{\substack{v \in V \\ \|v\| = 1}} \langle v, Hv \rangle,$$
-<p>and (iii) stability of the sorting permutation <code>Tuple.sort</code> under small perturbations. Steps (ii) and (iii) are substantial; we estimate 500&ndash;1000 lines of Mathlib-adjacent development. When that work lands, this axiom retires in favor of a direct proof.</p>
-
-<h2>The Target Function and its Continuity</h2>
-
-<p>Let $n \geq 2$ be fixed. We now define the function to which we will apply the multivariate UAT.</p>
 
 <div class="thm-env thm-definition">
-Define $f \colon \mathbb{R}^{n^2} \to \mathbb{R}^1$ by
-$$f(v)_0 := \operatorname{gap}\bigl(\operatorname{sym}(\operatorname{unflatten}(v))\bigr),$$
-where the gap is computed using the Hermitian structure guaranteed by Lemma 2.
+<strong>(Target function).</strong> Let $K = \mathrm{Set.pi}\,\mathrm{univ}\,(\lambda\_.\,[-R,R]) = [-R,R]^{n^2}$, the closed cube, compact by Tychonoff's theorem. Define $f : (\mathrm{Fin}(n^2) \to \mathbb{R}) \to \mathrm{Fin}\,1 \to \mathbb{R}$ by
+$$f(v)(0) = \mathrm{spectralGapMatrix}\big(\mathrm{symmetrizeEntries}(\mathrm{unflatten}\,v)\big),$$
+the spectral gap of the symmetrized matrix obtained by reshaping the flat vector $v$. Because symmetrization is continuous and the gap is continuous on the Hermitian subtype, $f$ is continuous on $K$.
 </div>
 
-<p>This is well-typed because $\operatorname{sym}$ always outputs a Hermitian matrix, regardless of the input. The function $f$ extends the gap function from the image of $\operatorname{Herm}_n$ under flattening to all of $\mathbb{R}^{n^2}$.</p>
+<p>The continuity of the gap on the Hermitian subtype is the analytic heart of the file. It is recorded as a Mathlib-debt axiom, the precise content of Weyl's theorem.</p>
 
 <div class="thm-env thm-theorem">
-The map $f \colon \mathbb{R}^{n^2} \to \mathbb{R}^1$ is continuous.
+<strong>(Weyl eigenvalue continuity, axiom <code>hermitian_eigenvalues₀_continuous</code>).</strong> For each $n$ and each index $k \in \mathrm{Fin}(\mathrm{card}(\mathrm{Fin}\,n))$, the map
+$$\{H : \mathrm{Matrix}(\mathrm{Fin}\,n)(\mathrm{Fin}\,n)\,\mathbb{R} \mid H \text{ is Hermitian}\} \to \mathbb{R}, \qquad p \mapsto p_{\!.2}.\mathrm{eigenvalues}_0\,k$$
+is continuous, where $\mathrm{eigenvalues}_0$ denotes the antitone-sorted eigenvalue tuple.
+</div>
+
+<p>This is an honest assumption, not a proved theorem, and the paper will not claim otherwise. Mathlib v4.30 supplies <code>IsHermitian.eigenvalues₀</code> but no continuity lemma; the full proof via Courant–Fischer min-max plus stability of <code>Tuple.sort</code> is an estimated 500–1000 lines and remains upstream work. The retirement path is named explicitly: either a direct lemma <code>Matrix.IsHermitian.eigenvalues₀_continuous</code>, or continuity of sorted real polynomial roots composed with the existing fact that eigenvalues are characteristic-polynomial roots (<code>Mathlib/Analysis/Matrix/Spectrum.lean:174</code>).</p>
+
+<p>The second axiom, inherited from the companion module <code>NeuralApproximation.lean</code>, is Cybenko's multivariate universal approximation theorem, packaged as <code>universal_approximation_certified_unconditional</code>; it produces a <code>CertifiedNeuralApprox</code> — a ReLU MLP together with a certificate of uniform $\varepsilon$-closeness on $K$.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Main bridge, <code>neural_extends_bf_gap_detection_unconditional</code>).</strong> For all $n \ge 2$, $\varepsilon > 0$, $R > 0$, there is a ReLU MLP $N$ such that for every Hermitian $H$ with $|H_{ij}| \le R$ for all $i,j$,
+$$\big| N(\mathrm{flattenMatrix}\,H)(0) - \mathrm{spectralGapMatrix}\,H \big| < \varepsilon.$$
 </div>
 
 <div class="thm-proof">
-We factor $f$ through the Hermitian subtype:
-$$v \xrightarrow{\operatorname{unflatten}} M \xrightarrow{\operatorname{sym}} \operatorname{sym}(M) \xrightarrow{\iota} \bigl(\operatorname{sym}(M), h\bigr) \xrightarrow{\lambda_1 - \lambda_0} \operatorname{gap}.$$
-The flattening inverse $\operatorname{unflatten}$ is linear, hence continuous. By Lemma 4, $\operatorname{sym}$ is continuous into $M_n(\mathbb{R})$. Lemma 2 shows the image lies in the Hermitian submanifold, and the canonical map into the subtype is continuous by definition of the subspace topology, since the inclusion $\operatorname{Herm}_n \hookrightarrow M_n(\mathbb{R})$ is an embedding. Finally, by Theorem 5 (the Mathlib-debt axiom), the maps $H \mapsto \lambda_0(H)$ and $H \mapsto \lambda_1(H)$ are each continuous on the Hermitian subtype, hence so is their difference. The composition is therefore continuous.
+Apply <code>universal_approximation_certified_unconditional</code> to $f$, $K$, $\varepsilon$ to obtain a certified MLP $N$ with $\sup_{v \in K} |N(v)(0) - f(v)(0)| < \varepsilon$. Fix a Hermitian $H$ with $|H_{ij}| \le R$. Then $\mathrm{flattenMatrix}\,H \in K$, so the bound applies at $v = \mathrm{flattenMatrix}\,H$. By symmetry of $H$, $\mathrm{symmetrizeEntries}(\mathrm{unflatten}(\mathrm{flatten}\,H)) = H$, whence $f(\mathrm{flattenMatrix}\,H)(0) = \mathrm{spectralGapMatrix}\,H$. Substituting yields the claim.
 </div>
 
-<h2>The Main Theorem</h2>
+<p>What distinguishes this file from a mere axiom invocation is that a substantial portion of the eigenvalue-continuity axiom has been <em>retired by genuine proof</em>. The remainder of this paper presents those proofs: unconditional continuity of the smallest and largest eigenvalues for all $n$, and of the middle eigenvalues in the small cases $n = 3$ and $n = 4$ that already cover the consumer's index demands.</p>
 
-<p>With $f$ continuous on the compact cube $K_R$, we are in position to invoke the session-250 multivariate UAT (the Mathlib-debt axiom <code>universal_approximation_certified_unconditional</code> in <code>NeuralApproximation.lean</code>, whose mathematical content is Cybenko&rsquo;s 1989 theorem adapted to ReLU activations). The UAT yields, for any $\varepsilon > 0$, a <code>CertifiedNeuralApprox</code>: a ReLU MLP $N \colon \mathbb{R}^{n^2} \to \mathbb{R}^1$ together with a certificate that</p>
-$$\sup_{v \in K_R} \|N(v) - f(v)\| < \varepsilon.$$
+<h2>Layer Three: The Rayleigh-Quotient Continuity Ladder</h2>
 
-<div class="thm-env thm-theorem">
-<strong>(Neural extension of BF gap detection, unconditional).</strong> Let $n \geq 2$, $\varepsilon > 0$, and $R > 0$. There exists a ReLU multilayer perceptron $N \colon \mathbb{R}^{n^2} \to \mathbb{R}$ such that for every Hermitian matrix $H \in M_n(\mathbb{R})$ with $|H_{ij}| \leq R$ for all $i,j$,
-$$\bigl|N(\operatorname{flatten}(H)) - \operatorname{gap}(H)\bigr| < \varepsilon.$$
+<p>The variational characterization of extreme eigenvalues is the route by which the smallest and largest eigenvalues are proved continuous without invoking the axiom. We work over $\mathrm{EuclideanSpace}\,\mathbb{R}\,(\mathrm{Fin}\,n)$ and write $T$ for the symmetric operator $\mathrm{toEuclideanLin}\,A$ associated with a Hermitian $A$, and $T_{\mathrm{cl}}$ for its promotion to a continuous linear map (finite dimension makes every linear map bounded).</p>
+
+<div class="thm-env thm-lemma">
+<strong>(Courant–Fischer, lowest index — <code>hermitian_eigenvalues₀_last_eq_iInf_rayleigh</code>).</strong> For $n \ge 1$ and Hermitian $A$,
+$$\mathrm{eigenvalues}_0\,\langle n-1\rangle = \inf_{x \ne 0} \frac{\mathrm{Re}\,\langle T x, x\rangle}{\|x\|^2}.$$
+The smallest eigenvalue (largest index, by the antitone convention) equals the infimum of the Rayleigh quotient over nonzero vectors.
 </div>
 
 <div class="thm-proof">
-Let $K_R = [-R, R]^{n^2} \subset \mathbb{R}^{n^2}$, compact by Tychonoff&rsquo;s theorem (here a finite product of closed bounded intervals in $\mathbb{R}$). By Theorem 6, the function $f$ defined above is continuous on $\mathbb{R}^{n^2}$ and in particular on $K_R$. Apply the multivariate UAT to $(f, K_R, \varepsilon)$ to obtain a ReLU MLP $N$ satisfying
-$$\sup_{v \in K_R} |N(v)_0 - f(v)_0| < \varepsilon. \qquad (*)$$
-
-Now let $H$ be a Hermitian matrix with $|H_{ij}| \leq R$ for all $i,j$. Set $v := \operatorname{flatten}(H) \in \mathbb{R}^{n^2}$. Since each coordinate of $v$ equals some entry $H_{ij}$, we have $|v_k| \leq R$ for all $k$, so $v \in K_R$.
-
-We compute $f(v)_0$. By definition,
-$$f(v)_0 = \operatorname{gap}\bigl(\operatorname{sym}(\operatorname{unflatten}(v))\bigr) = \operatorname{gap}\bigl(\operatorname{sym}(\operatorname{unflatten}(\operatorname{flatten}(H)))\bigr).$$
-The pair $(\operatorname{flatten}, \operatorname{unflatten})$ are mutual inverses (Lemma <code>unflattenMatrix_flattenMatrix</code>), so $\operatorname{unflatten}(\operatorname{flatten}(H)) = H$. By Lemma 3, because $H$ is Hermitian, $\operatorname{sym}(H) = H$. Hence
-$$f(\operatorname{flatten}(H))_0 = \operatorname{gap}(H).$$
-
-Substituting into $(*)$ with the abbreviated scalar output $N(v) := N(v)_0$ gives
-$$\bigl|N(\operatorname{flatten}(H)) - \operatorname{gap}(H)\bigr| < \varepsilon,$$
-as desired.
+Let $\mu$ denote the infimum. Mathlib's <code>hasEigenvalue_iInf_of_finiteDimensional</code> shows $\mu$ is an eigenvalue of $T$, so by <code>exists_eigenvalues_eq</code> there is an index $j$ with $\mathrm{eigenvalues}\,j = \mu$; the $\mathbb{R}$-to-$\mathbb{R}$ coercion is the identity, giving the equality at the real level. For $\le$: since $\mathrm{eigenvalues}_0$ is antitone and $j \le n-1$, we have $\mathrm{eigenvalues}_0\,\langle n-1\rangle \le \mathrm{eigenvalues}_0\,j = \mu$. For $\ge$: take the eigenvector $e$ at index $\langle n-1\rangle$; it is a unit vector, hence nonzero, and a direct computation using $T e = \lambda e$, $\langle e, e\rangle = \|e\|^2 = 1$ gives $T_{\mathrm{cl}}.\mathrm{rayleighQuotient}\,e = \mathrm{eigenvalues}\,\langle n-1\rangle$. Bounded-belowness of the Rayleigh quotient by $-\|T_{\mathrm{cl}}\|$ licenses <code>ciInf_le</code>, so $\mu \le T_{\mathrm{cl}}.\mathrm{rayleighQuotient}\,e = \mathrm{eigenvalues}_0\,\langle n-1\rangle$. Antisymmetry closes the proof.
 </div>
 
-<p>Three features of this argument deserve emphasis.</p>
+<p>To turn this static identity into a continuity statement we need two further ingredients: a passage between the unit-sphere and nonzero-vector parameterizations, and a Berge-style theorem promoting joint continuity of a family into continuity of its parametric infimum.</p>
 
-<p><strong>Uniformity.</strong> The error bound $\varepsilon$ holds uniformly over the entire Hermitian $R$-ball, not pointwise. This is a genuine feature of the UAT applied on a compact set: the supremum in $(*)$ is over $K_R$, not a dense subsequence.</p>
+<div class="thm-env thm-lemma">
+<strong>(Sphere–nonzero bridge — <code>iInf_sphere_eq_iInf_nonzero_rayleigh</code>).</strong> For a continuous self-adjoint $T$,
+$$\inf_{\|x\|=1} T.\mathrm{rayleighQuotient}\,x = \inf_{x \ne 0} T.\mathrm{rayleighQuotient}\,x.$$
+This is Mathlib's <code>iInf_rayleigh_eq_iInf_rayleigh_sphere</code> at radius $1$, flipped by <code>Eq.symm</code>; it rests on the scale-invariance of the Rayleigh quotient.
+</div>
 
-<p><strong>Structure preservation by symmetrization.</strong> The argument would fail if symmetrization did not fix Hermitian matrices. The fact that $\operatorname{sym}$ is a <em>retraction</em> onto $\operatorname{Herm}_n$ &mdash; continuous, surjective, and equal to the identity on $\operatorname{Herm}_n$ &mdash; is what lets the approximation on the ambient cube transfer without loss to the submanifold. Any other continuous extension of the gap function would work equally well; symmetrization is chosen because its Hermitian-preservation is elementary (Lemma 3, one line of real algebra) rather than requiring the full machinery of tubular neighborhoods.</p>
+<div class="thm-env thm-lemma">
+<strong>(Berge parametric infimum — <code>continuous_iInf_sphere_of_jointly_continuous</code>).</strong> If $f : \alpha \times \mathrm{EuclideanSpace}\,\mathbb{R}\,(\mathrm{Fin}\,n) \to \mathbb{R}$ is jointly continuous, then $a \mapsto \inf_{\|x\|=1} f(a,x)$ is continuous.
+</div>
 
-<p><strong>Computable certification.</strong> The output of UAT is a <code>CertifiedNeuralApprox</code>, i.e. the weights and biases of the MLP together with a verified error bound. This is not a pure existence statement: once Weyl&rsquo;s axiom is discharged, the composition yields a computable procedure that, given $(n, R, \varepsilon)$, produces a concrete network.</p>
+<div class="thm-proof">
+The unit sphere is compact (finite-dimensional Euclidean space is proper, <code>isCompact_sphere</code>). Rewriting $\inf_{x \in S} f(a,x) = \mathrm{sInf}\,(f(a) \mathbin{''} S)$ via <code>Set.image_eq_range</code> reduces the claim to Mathlib's parametric extreme-value theorem <code>IsCompact.continuous_sInf</code>, applied with the joint continuity hypothesis. The degenerate $n = 0$ case is absorbed because $\mathrm{sInf}\,\varnothing$ is a constant.
+</div>
 
-<h2>Relation to the Yang&ndash;Mills Programme</h2>
+<p>The denominator $\|x\|^2$ in the Rayleigh quotient obstructs joint continuity at the origin, but on the unit sphere it equals $1$. We therefore work with the <em>unnormalized</em> form $\mathrm{Re}\,\langle T_p x, x\rangle$, which is jointly continuous everywhere and agrees with the Rayleigh quotient on the sphere.</p>
 
-<p>In the PhysProof dependency graph, this module is a prerequisite for the lattice gap detection layer, which is itself the finite-dimensional staging ground for the infinite-dimensional mass gap. The lattice transfer matrix in a Wilson formulation is a Hermitian matrix on a finite-dimensional Hilbert space; its spectral gap, once controlled uniformly in lattice size, yields the mass gap in the continuum limit via standard reflection-positivity arguments. The present theorem guarantees that the gap is neurally computable to any desired precision on any bounded region of the configuration space &mdash; a computational, but theorem-grade, handle on the quantity Yang&ndash;Mills asks us to bound below.</p>
+<div class="thm-env thm-lemma">
+<strong>(Joint continuity of the unnormalized form — <code>continuous_uncurry_unnormalized_rayleigh</code>).</strong> The map $(p, x) \mapsto \mathrm{Re}\,\langle \mathrm{toEuclideanLin}(p_{.1})\,x,\, x\rangle$ on the Hermitian subtype paired with $\mathrm{EuclideanSpace}\,\mathbb{R}\,(\mathrm{Fin}\,n)$ is continuous.
+</div>
 
-<p>The module contains no <code>sorry</code> declarations: all five lemmas and the main theorem have complete Lean proofs, modulo the two Mathlib-debt axioms (UAT and Weyl continuity) that are inherited from upstream modules. The debt is explicit, bounded, and tied to a published retirement path.</p>
+<div class="thm-proof">
+Chain continuous building blocks: the subtype projection $(p,x)\mapsto p_{.1}$ and the second projection $(p,x)\mapsto x$; the coordinate map $x \mapsto \mathrm{ofLp}\,x$ (<code>PiLp.continuous_ofLp</code>); matrix–vector multiplication $(p,x) \mapsto p_{.1} \cdot_v \mathrm{ofLp}\,x$ (<code>Continuous.matrix_mulVec</code>); the back-coercion $\mathrm{toLp}$ (<code>PiLp.continuous_toLp</code>), which realizes $\mathrm{toEuclideanLin}$; the inner product $(u,v)\mapsto \langle u,v\rangle$ (<code>continuous_inner</code>); and finally $\mathrm{Re}$, the identity on $\mathbb{R}$. The composite is continuous.
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(Smallest eigenvalue continuity — <code>hermitian_smallest_eigenvalue_continuous</code>).</strong> For $n \ge 1$, the map $p \mapsto p_{.2}.\mathrm{eigenvalues}_0\,\langle n-1\rangle$ is continuous on the Hermitian subtype. This proves the slice $k = \langle n-1\rangle$ of the axiom, unconditionally.
+</div>
+
+<div class="thm-proof">
+Let $f(p,x) = \mathrm{Re}\,\langle T_p x, x\rangle$. By the previous lemma $f$ is jointly continuous, so by the Berge lemma $p \mapsto \inf_{\|x\|=1} f(p,x)$ is continuous. On the sphere, $f(p,x) = T_{p,\mathrm{cl}}.\mathrm{rayleighQuotient}\,x$ because $\|x\|^2 = 1$; congruence of infima transports this. The sphere–nonzero bridge rewrites the sphere infimum as the nonzero-vector infimum, and the Courant–Fischer lemma identifies that infimum with $\mathrm{eigenvalues}_0\,\langle n-1\rangle$. Hence the continuous function $p \mapsto \inf_{\|x\|=1} f(p,x)$ equals the target pointwise, and <code>Continuous.congr</code> concludes.
+</div>
+
+<p>An exact mirror — replacing $\inf$ by $\sup$, <code>iInf</code>-lemmas by their <code>iSup</code> counterparts (<code>iSup_rayleigh_eq_iSup_rayleigh_sphere</code>, <code>IsCompact.continuous_sSup</code>, <code>hasEigenvalue_iSup_of_finiteDimensional</code>), and reusing the same unnormalized-form auxiliary — yields the largest eigenvalue.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Largest eigenvalue continuity — <code>hermitian_largest_eigenvalue_continuous</code>).</strong> For $n \ge 1$, $p \mapsto p_{.2}.\mathrm{eigenvalues}_0\,\langle 0\rangle$ is continuous. The largest eigenvalue sits at index $0$ because $\mathrm{eigenvalues}_0$ is antitone. This proves the slice $k = \langle 0\rangle$ of the axiom, unconditionally.
+</div>
+
+<h2>Layer Three (continued): Middle Eigenvalues by Symmetric-Function Algebra</h2>
+
+<p>The min-max characterization stalls at the extreme indices: the second-smallest eigenvalue requires Courant–Fischer with a subspace constraint, which Mathlib v4.30 cannot supply. For the small cases that the spectral-gap consumer actually demands, however, two purely algebraic routes circumvent min-max entirely.</p>
+
+<div class="thm-env thm-lemma">
+<strong>(Trace = sum of eigenvalues — <code>trace_eq_sum_eigenvalues₀</code>).</strong> For Hermitian $A$, $\mathrm{tr}\,A = \sum_{i} \mathrm{eigenvalues}_0\,i$.
+</div>
+
+<div class="thm-proof">
+Mathlib's <code>trace_eq_sum_eigenvalues</code> gives $\mathrm{tr}\,A = \sum_{i:\mathrm{Fin}\,n} \mathrm{eigenvalues}\,i$, with the $\mathbb{R}$-coercion vanishing. Bridge the index types $\mathrm{Fin}\,n \cong \mathrm{Fin}(\mathrm{card}(\mathrm{Fin}\,n))$ by <code>Fintype.equivOfCardEq (card_fin n)</code> and reindex with <code>Fintype.sum_equiv</code>; the summands agree definitionally since $\mathrm{eigenvalues}_0$ is $\mathrm{eigenvalues}$ composed with that equivalence.
+</div>
+
+<p>For $n = 3$ this isolates the middle eigenvalue directly: $\lambda_1 = \mathrm{tr}\,A - \lambda_0 - \lambda_2$, a difference of three continuous functions (trace via <code>Continuous.matrix_trace</code>, $\lambda_0$ and $\lambda_2$ via the slices above).</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Mid-index continuity, $n=3$, $k=1$ — <code>hermitian_eigenvalues₀_continuous_n3_middle</code>).</strong> The map $p \mapsto p_{.2}.\mathrm{eigenvalues}_0\,\langle 1\rangle$ is continuous on Hermitian $3 \times 3$ matrices. Combined with the extreme slices, this proves <em>full</em> eigenvalue continuity for $n = 3$, hence full spectral-gap continuity for $n = 3$.
+</div>
+
+<div class="thm-proof">
+The combination $p \mapsto \mathrm{tr}\,p_{.1} - \lambda_0 - \lambda_2$ is continuous. Expanding $\sum_{i:\mathrm{Fin}\,3}\mathrm{eigenvalues}_0\,i$ by <code>Fin.sum_univ_three</code> (whose literal indices $0,1,2$ match the canonical $\langle 0\rangle,\langle 1\rangle,\langle 2\rangle$ up to <code>Fin.ext rfl</code>) gives $\mathrm{tr}\,A = \lambda_0 + \lambda_1 + \lambda_2$, so $\mathrm{tr}\,A - \lambda_0 - \lambda_2 = \lambda_1$ pointwise; <code>linarith</code> closes it and <code>Continuous.congr</code> transfers continuity.
+</div>
+
+<p>For general $n \ge 2$ the trace yields only the continuity of the <em>middle band sum</em> $\lambda_1 + \cdots + \lambda_{n-2} = \mathrm{tr}\,A - \lambda_0 - \lambda_{n-1}$ (<code>hermitian_middle_eigenvalues_sum_continuous</code>); individual mid-indices are not separable by trace alone. To separate the two middle eigenvalues at $n = 4$ we adjoin a second symmetric invariant, the power sum $p_2 = \sum_i \lambda_i^2$, computable as $\mathrm{tr}(A^2)$.</p>
+
+<div class="thm-env thm-lemma">
+<strong>(Sum of squared eigenvalues — <code>trace_sq_eq_sum_sq_eigenvalues₀</code>).</strong> For Hermitian $A$, $\mathrm{tr}(A \cdot A) = \sum_i (\mathrm{eigenvalues}_0\,i)^2$.
+</div>
+
+<div class="thm-proof">
+Substitute the spectral decomposition $A = U D V$ with $D = \mathrm{diag}(\lambda)$, $U$ the eigenvector unitary, $V = U^\star$. Reassociate $(UDV)(UDV) = UD(VU)DV$ and use $VU = U^\star U = 1$, then cyclicity of trace (<code>trace_mul_comm</code>) to reduce $\mathrm{tr}(UDDV) = \mathrm{tr}(DD)$. By <code>diagonal_mul_diagonal</code> and <code>trace_diagonal</code> this is $\sum_i \lambda_i^2$; the $\mathbb{R}$-coercion is the identity. Reindex to $\mathrm{eigenvalues}_0$ exactly as in the trace lemma.
+</div>
+
+<p>Newton–Girard then delivers the second elementary symmetric polynomial $e_2 = \sum_{i<j}\lambda_i\lambda_j$ via $2e_2 = (\sum_i \lambda_i)^2 - \sum_i \lambda_i^2 = (\mathrm{tr}\,A)^2 - \mathrm{tr}(A^2)$, a continuous quantity (<code>continuous_twice_e2_hermitian_subtype</code>; the factor of $2$ is retained to avoid division). For $n = 4$, writing $s = \lambda_1 + \lambda_2$ and grouping Vieta's relation gives</p>
+
+$$2\lambda_1\lambda_2 = \big[(\mathrm{tr}\,A)^2 - \mathrm{tr}(A^2)\big] - 2(\lambda_0 + \lambda_3)(\lambda_1+\lambda_2) - 2\lambda_0\lambda_3,$$
+
+<p>so both the sum $s$ and product $p = \lambda_1\lambda_2$ of the two middle eigenvalues are continuous in the entries (<code>hermitian_n4_middle_pair_sum_continuous</code>, <code>hermitian_n4_middle_pair_product_continuous</code>; the latter proven by expanding $\sum_{i:\mathrm{Fin}\,4}$ via <code>Fin.sum_univ_four</code> and discharging the resulting polynomial identity with <code>ring</code>).</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Mid-index continuity, $n=4$, $k=1$ — <code>hermitian_eigenvalues₀_continuous_n4_k1</code>).</strong> The map $p \mapsto p_{.2}.\mathrm{eigenvalues}_0\,\langle 1\rangle$ is continuous on Hermitian $4 \times 4$ matrices.
+</div>
+
+<div class="thm-proof">
+$\lambda_1 \ge \lambda_2$ are the two real roots of $x^2 - sx + p = 0$, so $\lambda_1 = \tfrac{1}{2}\big(s + \sqrt{s^2 - 4p}\big)$. The discriminant $s^2 - 4p = (\lambda_1 - \lambda_2)^2 \ge 0$ is continuous and nonnegative because the eigenvalues are real, so $\sqrt{\,\cdot\,}$ is continuous on its range (<code>Real.continuous_sqrt</code>). The quadratic formula thus presents $\lambda_1$ as a continuous combination of the continuous quantities $s$ and $p$.
+</div>
+
+<p>These genuinely-proved slices — extreme indices for all $n$, and the consumer-relevant middle indices for $n = 3, 4$ — chip away at <code>hermitian_eigenvalues₀_continuous</code> from below. They demonstrate that the axiom is not load-bearing in the small cases of immediate physical interest, and that the obstruction for general $n \ge 4$ is precisely the missing Courant–Fischer min-max with subspace constraints in Mathlib, together with the unformalized continuity of sorted polynomial roots.</p>
+
+<div class="thm-open-problem" data-difficulty="hard">
+<span class="difficulty-badge">hard</span>
+<strong>Open problem (general mid-index continuity, $n \ge 5$).</strong> Prove that $p \mapsto p_{.2}.\mathrm{eigenvalues}_0\,k$ is continuous for every $1 \le k \le n-2$ and every $n \ge 5$, thereby retiring <code>hermitian_eigenvalues₀_continuous</code> entirely. <strong>Known approaches:</strong> (i) the Courant–Fischer min-max $\lambda_k(A) = \max_{\dim V = k}\min_{x \in V, \|x\|=1}\langle x, Ax\rangle$, which needs a Mathlib API for infima over Grassmannians; (ii) continuity of the $k$-th sorted real root of a polynomial with continuously varying coefficients (Horn–Johnson App. D), composed with the existing fact that eigenvalues are charpoly roots; (iii) the symmetric-function/Newton–Girard route, which for $n \ge 5$ separates only bands, not individual mid-eigenvalues, since the elementary symmetric polynomials of more than two variables do not factor through a quadratic. <strong>Difficulty:</strong> the min-max route is estimated at 500–1000 Lean lines and is the canonical statement of Weyl's perturbation theorem; the polynomial-root route shifts the burden to a real-analysis fact also absent from Mathlib v4.30.
+</div>
+
+<p>The module is sorry-free and builds cleanly. It rests on two principled Mathlib-debt axioms — Cybenko's multivariate universal approximation theorem and Weyl's eigenvalue continuity — both universally accepted textbook facts whose Lean formalization awaits upstream work. The contribution of this file is twofold: it composes those two axioms into the unconditional gap-detection bridge, and it independently retires the extreme-eigenvalue and small-$n$ middle-eigenvalue slices of the Weyl axiom by genuine variational and symmetric-function arguments.</p>
 
 <h2>References</h2>
-
 <ol>
-<li>H. Weyl, <em>Das asymptotische Verteilungsgesetz der Eigenwerte linearer partieller Differentialgleichungen</em>, Mathematische Annalen <strong>71</strong> (1912), 441&ndash;479. DOI: <a href="https://doi.org/10.1007/BF01456804">10.1007/BF01456804</a>. Original proof of Weyl&rsquo;s inequality for Hermitian matrix eigenvalues.</li>
-<li>R. Bhatia, <em>Matrix Analysis</em>, Graduate Texts in Mathematics <strong>169</strong>, Springer, 1997. DOI: <a href="https://doi.org/10.1007/978-1-4612-0653-8">10.1007/978-1-4612-0653-8</a>. Theorem VI.2.1: $|\lambda_i(A) - \lambda_i(B)| \leq \|A - B\|$ for Hermitian $A, B$.</li>
-<li>G. Cybenko, <em>Approximation by superpositions of a sigmoidal function</em>, Mathematics of Control, Signals and Systems <strong>2</strong> (1989), 303&ndash;314. DOI: <a href="https://doi.org/10.1007/BF02551274">10.1007/BF02551274</a>.</li>
+<li>H. Weyl, <em>Das asymptotische Verteilungsgesetz der Eigenwerte linearer partieller Differentialgleichungen</em>, Mathematische Annalen <strong>71</strong> (1912). DOI: 10.1007/BF01456804. Original proof of Weyl's inequality for Hermitian matrix eigenvalues.</li>
+<li>R. Bhatia, <em>Matrix Analysis</em>, Springer Graduate Texts in Mathematics 169 (1997). DOI: 10.1007/978-1-4612-0653-8. Theorem VI.2.1: $|\lambda_i(A) - \lambda_i(B)| \le \|A - B\|$ for Hermitian $A, B$; Theorem III.1.2 (Courant–Fischer min-max).</li>
+<li>G. Cybenko, <em>Approximation by Superpositions of a Sigmoidal Function</em>, Mathematics of Control, Signals and Systems <strong>2</strong> (1989), 303–314. DOI: 10.1007/BF02551274. The universal approximation theorem invoked on the compact cube $[-R,R]^{n^2}$.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

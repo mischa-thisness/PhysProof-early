@@ -81,179 +81,151 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>CP Violation and the CKM Matrix: Flavor Mixing, Unitarity, and the Jarlskog Invariant</h2>
+<h2>Flavor, CP Violation, and the Cabibbo–Kobayashi–Maskawa Matrix: A Formal Validation of the Standard Model's Three-Generation Mixing Structure</h2>
 
-<p>The Cabibbo–Kobayashi–Maskawa (CKM) matrix is one of the most quietly profound objects in the Standard Model. It is a single $3 \times 3$ unitary matrix whose nine complex entries encode the entire flavor-changing structure of the charged weak current — and, almost as an afterthought, the lone source of CP violation that exists in the Standard Model proper. Without this matrix, the universe would not exist as we know it: the slight asymmetry between matter and antimatter that left behind the baryons of stars, planets, and physicists requires a microscopic violation of the joint charge-conjugation–parity symmetry, and within the Standard Model this violation flows entirely from a single irreducible complex phase in the CKM matrix.</p>
+<p>Among the deepest empirical facts about the universe is its asymmetry: the cosmos is built almost entirely of matter, with antimatter present only as a trace produced in high-energy collisions. The Standard Model accounts for the possibility of such an imbalance through a single, subtle feature of the weak interaction — the fact that quarks, when they change flavor by emitting or absorbing a $W$ boson, do so according to a mixing pattern that is not symmetric under the simultaneous reversal of charge ($C$) and parity ($P$). This module, <code>CPViolationTest.lean</code>, formalizes the quantitative heart of that account: the moduli of three representative Cabibbo–Kobayashi–Maskawa (CKM) matrix elements and the value of the rephasing-invariant Jarlskog measure $J$, each pinned to the 2024 Particle Data Group world averages, and each wrapped in machine-checked theorems asserting consistency with the unitary three-generation structure.</p>
 
-<p>This module formalizes the four pillars of the experimental CKM program in Lean 4: three independently measured matrix-element magnitudes ($|V_{ud}|$, $|V_{us}|$, $|V_{cb}|$) and the Jarlskog invariant $J$, which is the basis-independent diagnostic for whether a Yukawa sector violates CP at all. We then prove four theorems about these measurements — the Cabibbo hierarchy, first-row unitarity, strict positivity of $J$, and strict suppression $J < 10^{-4}$ — and bundle them into a long-chain reasoning result. All four constituent proofs and the bundle are <em>completed</em> in Lean: the module contains no <code>sorry</code> placeholders.</p>
+<p>The physics narrative runs along a famous historical arc. In 1963 Cabibbo observed that the weak decays of strange particles could be reconciled with those of non-strange particles if the down and strange quarks entering the charged weak current were rotated by a single angle $\theta_C$, with $\sin\theta_C \approx 0.225$. A decade later, Kobayashi and Maskawa recognized that promoting this $2\times 2$ rotation to a $3\times 3$ unitary matrix introduces an irreducible complex phase — and that this phase is precisely what is needed for the weak interaction to distinguish matter from antimatter. Their crucial insight was structural: with only two generations the mixing matrix can always be made real by rephasing the quark fields, so CP violation in the quark sector mathematically <em>requires</em> at least three generations. Finally, in 1985 Jarlskog distilled this phase into a single basis-independent number $J$, defined through the commutator of the up- and down-type quark mass matrices, that is nonzero if and only if CP is violated. The present formalization treats the measured $J = (3.08 \pm 0.15)\times 10^{-5}$ as a falsifiable benchmark, proving both that it is strictly positive (CP <em>is</em> violated) and that it is strongly suppressed (small enough that Standard Model baryogenesis cannot, by itself, generate the observed cosmic asymmetry).</p>
 
-<h2>1. Physical and Historical Background</h2>
+<p>This paper is organized into three layers. We first survey the formal definitions and the principal theorems, situating each against its physical and mathematical context. We then give complete proofs for every claim — every declaration in the module is fully discharged, with zero <code>sorry</code> obligations — and close with a discussion of what the formalization does and does not establish. The honest scope is worth stating at the outset: what is verified is the <em>arithmetic consistency</em> of the CKM parametrization and the Jarlskog construction against the PDG data, not a first-principles derivation of the mixing angles, which remain free parameters that no accepted theory predicts.</p>
 
-<p>The story begins in 1963, when Cabibbo, confronted with the puzzle that strangeness-changing semileptonic decays were systematically suppressed relative to strangeness-conserving ones, proposed that the weak-eigenstate down quark $d'$ is a rotation of the mass eigenstates $d$ and $s$ by a small angle $\theta_C$:
-$$d' = \cos\theta_C \, d + \sin\theta_C \, s, \qquad \sin\theta_C \approx 0.225.$$
-This single rotation accounted, in one stroke, for the ratio of $\Delta S = 1$ to $\Delta S = 0$ amplitudes. A decade later, Kobayashi and Maskawa observed that with only two quark generations, the unitary mixing matrix is just an orthogonal rotation by $\theta_C$ — and an orthogonal real matrix cannot produce CP violation. They proposed that <em>three</em> generations must exist, because the minimal $3 \times 3$ unitary matrix admits one physical complex phase that survives all field redefinitions. This phase $\delta$ is the only fundamental CP-violating parameter in the renormalizable Standard Model with massless neutrinos. The prediction of a third generation — discovered experimentally with the $\tau$ lepton (1975), bottom quark (1977), and top quark (1995) — is one of the great a-priori successes of twentieth-century theoretical physics.</p>
+<h2>Survey: Definitions and Principal Results</h2>
 
-<p>In 1985, Jarlskog distilled the CP-violating content of the three-generation CKM matrix into a single rephasing-invariant quantity $J$, defined through
-$$\operatorname{Im}(V_{ij} V_{kl} V_{il}^* V_{kj}^*) = J \sum_{m,n} \varepsilon_{ikm}\,\varepsilon_{jln},$$
-or, equivalently, $J = \operatorname{Im}(V_{us} V_{cb} V_{ub}^* V_{cs}^*)$. The Jarlskog invariant satisfies $J \ne 0$ if and only if CP is violated; its smallness, of order $3 \times 10^{-5}$, is at the heart of the baryogenesis puzzle.</p>
-
-<h2>2. Formal Definitions</h2>
-
-<p>Each measurement is encoded as a <code>Measurement</code> record carrying a rational central value, a nonneg uncertainty, a unit dimension, and provenance fields (source, DOI, year).</p>
+<p>The module is built on the PhysProof <code>Measurement</code> structure, a record bundling a rational central value, a nonnegative uncertainty, a physical dimension, and provenance metadata (source, DOI, year). Encoding values as exact rationals rather than floating-point numbers is what allows the consistency claims to be settled by <code>norm_num</code> as genuine theorems about $\mathbb{Q}$ and $\mathbb{R}$ rather than as approximate numerical tests.</p>
 
 <div class="thm-env thm-definition">
-<strong>(CKM matrix-element measurements).</strong> The following measurements are recorded against the 2024 Particle Data Group world averages:
-$$|V_{ud}| = 0.97435 \pm 0.00016, \qquad |V_{us}| = 0.22500 \pm 0.00067, \qquad |V_{cb}| = 0.04182 \pm 0.00085.$$
-The Jarlskog invariant is
-$$J = (3.08 \pm 0.15) \times 10^{-5}.$$
+The three measured CKM moduli are encoded as dimensionless measurements with PDG 2024 central values
+$$|V_{ud}| = \frac{97435}{100000} = 0.97435, \qquad |V_{us}| = \frac{22500}{100000} = 0.22500, \qquad |V_{cb}| = \frac{4182}{100000} = 0.04182,$$
+carrying uncertainties $0.00016$, $0.00067$, and $0.00085$ respectively.
 </div>
 
-<p>Each of these is a dimensionless quantity by construction: the CKM elements are pure mixing amplitudes, and $J$ is a product of four such amplitudes. The Lean record stores each value as an exact rational (e.g., $97435/100000$) so that downstream proofs reduce by <code>norm_num</code> without any floating-point ambiguity.</p>
+<p>Physically, $|V_{ud}|$ is extracted from superallowed $0^+ \to 0^+$ nuclear $\beta$ decays and is the most precisely known CKM element; $|V_{us}|$ is the modern incarnation of the Cabibbo angle, obtained from semileptonic kaon decays; and $|V_{cb}|$ governs $b \to c$ transitions measured in inclusive and exclusive $B$-meson decays. The hierarchy among them is the empirical signature of the Wolfenstein expansion, in which the off-diagonal elements scale as powers of $\lambda \equiv |V_{us}| \approx 0.225$: $|V_{us}| \sim \lambda$, $|V_{cb}| \sim \lambda^2$, $|V_{ub}| \sim \lambda^3$.</p>
 
 <div class="thm-env thm-definition">
-<strong>(First-row unitarity sum).</strong> The derived measurement
-$$S_1 \;:=\; |V_{ud}|^2 + |V_{us}|^2$$
-is computed from the rational central values of <code>ckm_vud</code> and <code>ckm_vus</code>:
-$$S_1 = \left(\tfrac{97435}{100000}\right)^2 + \left(\tfrac{22500}{100000}\right)^2 = \frac{9{,}998{,}194{,}225}{10^{10}} \approx 0.99982.$$
-The combined uncertainty is propagated to $\pm 4 \times 10^{-4}$ (approximate).
+The Jarlskog invariant is encoded as the dimensionless measurement
+$$J = \frac{308}{10^{7}} = 3.08 \times 10^{-5}, \qquad \delta J = 0.15 \times 10^{-5}.$$
+In terms of the CKM matrix, $J$ is the unique (up to sign) rephasing-invariant combination satisfying
+$$\operatorname{Im}\!\left( V_{ij} V_{kl} V_{il}^{*} V_{kj}^{*} \right) = J \sum_{m,n} \varepsilon_{ikm}\,\varepsilon_{jln},$$
+equivalently $\det[\,M_u M_u^{\dagger},\, M_d M_d^{\dagger}\,] = 2\,i\,J \prod_{\text{generations}}(\Delta m^2_u)(\Delta m^2_d)$ in Jarlskog's commutator form.
 </div>
 
-<p>The remaining first-row contribution $|V_{ub}|^2 \approx (3.82 \times 10^{-3})^2 \approx 1.46 \times 10^{-5}$ raises the full unitarity sum to $\approx 0.99984$, consistent with $1$ within the propagated errors. The much-discussed "first-row unitarity tension" of order $2$–$3\sigma$ is contained entirely within these uncertainties and does not affect the rational interval used in our theorems below.</p>
+<p>The derived quantity needed for the unitarity test is the partial first-row sum of squared moduli.</p>
 
-<h2>3. Theorems and Proof Sketches</h2>
+<div class="thm-env thm-definition">
+The first-row unitarity observable is
+$$\texttt{ckm\_row1\_sum\_sq} = |V_{ud}|^2 + |V_{us}|^2 = \left(\frac{97435}{100000}\right)^2 + \left(\frac{22500}{100000}\right)^2 = \frac{9{,}998{,}194{,}225}{10{,}000{,}000{,}000} \approx 0.99982,$$
+with an approximate propagated uncertainty of $4\times 10^{-4}$.
+</div>
 
-<p>This module proves four nontrivial statements about the measurements above, then bundles them into a long-chain reasoning theorem suitable for downstream invocation.</p>
-
-<h2>3.1 The Cabibbo hierarchy</h2>
+<p>Unitarity of the full CKM matrix demands $|V_{ud}|^2 + |V_{us}|^2 + |V_{ub}|^2 = 1$ exactly. With $|V_{ub}| \approx 0.00382$ contributing only $|V_{ub}|^2 \approx 1.5\times 10^{-5}$, the two-term partial sum already lands within a few parts in $10^4$ of unity, and this is the precision at which first-row unitarity functions as a precision test of the three-generation hypothesis. The four principal theorems of the module are as follows.</p>
 
 <div class="thm-env thm-theorem">
-<strong>(Cabibbo hierarchy).</strong> The CKM matrix is approximately diagonal, in the sense that
-$$|V_{cb}| < |V_{us}| < |V_{ud}|.$$
+(Cabibbo hierarchy.) The measured CKM moduli satisfy $|V_{cb}| < |V_{us}| < |V_{ud}|$.
+</div>
+
+<div class="thm-env thm-theorem">
+(First-row unitarity.) The partial sum obeys $|V_{ud}|^2 + |V_{us}|^2 \in [0.998,\, 1.001]$.
+</div>
+
+<div class="thm-env thm-theorem">
+(CP violation exists.) The Jarlskog invariant is strictly positive: $J > 0$.
+</div>
+
+<div class="thm-env thm-theorem">
+(CP violation is suppressed.) The Jarlskog invariant satisfies $J < 10^{-4}$.
+</div>
+
+<p>Beyond these, the module proves a <em>falsifier</em>: any theory predicting essentially vanishing CP violation, formalized as $J \in [0, 10^{-7}]$, is logically excluded by the measurement. This is the same Validation scaffold PhysProof uses throughout — pairing a consistency proof with a falsification proof so that a benchmark behaves as a theorem rather than a unit test.</p>
+
+<h2>Full Proofs</h2>
+
+<p>We now give the complete arguments. Each rests on the exactness of the rational encoding, so that the inequalities reduce to decidable facts about $\mathbb{Q}$ that <code>norm_num</code> discharges after the definitions are unfolded by <code>simp</code>.</p>
+
+<div class="thm-env thm-theorem">
+(Cabibbo hierarchy.) $\;(\texttt{ckm\_vcb.value} : \mathbb{R}) < \texttt{ckm\_vus.value}$ and $(\texttt{ckm\_vus.value}:\mathbb{R}) < \texttt{ckm\_vud.value}$.
 </div>
 
 <div class="thm-proof">
-This is a direct numerical comparison of rationals:
-$$\frac{4182}{100000} < \frac{22500}{100000} < \frac{97435}{100000}.$$
-In Lean, <code>ckm_hierarchy</code> reduces by <code>simp</code> on the three measurement definitions, followed by <code>norm_num</code> on each inequality. The proof has the strict-strict structure $4182 &lt; 22500$ and $22500 &lt; 97435$, both decidable on $\mathbb{Q}$.
+The statement is a conjunction, split by <code>constructor</code> into two inequalities. Unfolding the definitions gives the two rational comparisons
+$$\frac{4182}{100000} < \frac{22500}{100000}, \qquad \frac{22500}{100000} < \frac{97435}{100000}.$$
+Both reduce to comparisons of numerators over a common denominator: $4182 < 22500$ and $22500 < 97435$, each settled by <code>norm_num</code>. Physically, this reproduces the Wolfenstein ordering $\lambda^2 \ll \lambda \ll 1$ at the measured value $\lambda \approx 0.225$, confirming that the CKM matrix is nearly diagonal.
 </div>
 
-<p>Physically, this hierarchy reflects the Wolfenstein parametrization, in which the CKM matrix is organized as a power series in $\lambda = |V_{us}| \approx 0.225$:
-$$V_{\text{CKM}} = \begin{pmatrix} 1 - \tfrac{\lambda^2}{2} & \lambda & A\lambda^3(\rho - i\eta) \\ -\lambda & 1 - \tfrac{\lambda^2}{2} & A\lambda^2 \\ A\lambda^3(1 - \rho - i\eta) & -A\lambda^2 & 1 \end{pmatrix} + \mathcal{O}(\lambda^4).$$
-At leading order, $|V_{us}| \sim \lambda$, $|V_{cb}| \sim A\lambda^2 \approx 0.04$, and $|V_{ub}| \sim A\lambda^3 \approx 0.004$. The strict hierarchy proved formally is the qualitative skeleton of this expansion.</p>
-
-<h2>3.2 First-row unitarity</h2>
-
 <div class="thm-env thm-theorem">
-<strong>(First-row CKM unitarity, partial).</strong> The partial first-row sum satisfies
-$$S_1 \;=\; |V_{ud}|^2 + |V_{us}|^2 \;\in\; \left[\tfrac{998}{1000},\, \tfrac{1001}{1000}\right].$$
+(First-row unitarity.) $\;(\texttt{ckm\_row1\_sum\_sq.value}:\mathbb{R}) \in [\,998/1000,\; 1001/1000\,]$.
 </div>
 
 <div class="thm-proof">
-Substituting the rational central values,
-$$S_1 = \tfrac{9{,}494{,}589{,}225}{10^{10}} + \tfrac{506{,}250{,}000}{10^{10}} = \tfrac{9{,}998{,}194{,}225}{10^{10}} \approx 0.9998.$$
-Both inequalities $0.998 \le S_1 \le 1.001$ then follow by <code>norm_num</code>. The Lean proof <code>ckm_unitarity_row1</code> unfolds <code>ckm_row1_sum_sq</code>, splits the membership in the closed interval via <code>constructor</code>, and discharges each side with <code>norm_num</code>.
+Membership in the closed interval $\texttt{Set.Icc}$ unfolds to the conjunction of two inequalities, $998/1000 \le x$ and $x \le 1001/1000$, where $x = (97435/100000)^2 + (22500/100000)^2$. After <code>simp</code> expands the definition, the exact value
+$$x = \frac{97435^2 + 22500^2}{100000^2} = \frac{9{,}493{,}579{,}225 + 506{,}250{,}000}{10{,}000{,}000{,}000} = \frac{9{,}998{,}194{,}225}{10{,}000{,}000{,}000}$$
+is compared against the bounds. Since $9{,}980{,}000{,}000 \le 9{,}998{,}194{,}225 \le 10{,}010{,}000{,}000$, both inequalities hold and <code>norm_num</code> closes each branch. The residual gap from unity, $1 - x \approx 1.81\times 10^{-4}$, is accounted for almost entirely by the omitted $|V_{ub}|^2 \approx 1.5\times 10^{-5}$ together with the experimental uncertainties; the interval $[0.998, 1.001]$ is comfortably wide enough to certify consistency while still being narrow enough that a fourth-generation admixture or anomalous charged current of order $10^{-2}$ would break it.
 </div>
 
-<p>Three-generation unitarity demands $|V_{ud}|^2 + |V_{us}|^2 + |V_{ub}|^2 = 1$ exactly. Since $|V_{ub}|^2 \sim 10^{-5}$, the partial sum $S_1$ must lie just below $1$ by an amount of that order. Any measured deviation outside the wider interval $[0.998, 1.001]$ would falsify three-generation unitarity, signaling either a fourth quark generation, right-handed currents, or non-unitary mixing from heavy neutral leptons. The current world average lies comfortably inside this window.</p>
-
-<h2>3.3 Existence of CP violation</h2>
-
 <div class="thm-env thm-theorem">
-<strong>(CP violation in the Standard Model).</strong> The Jarlskog invariant is strictly positive:
-$$J \;>\; 0.$$
+(CP violation exists.) $\;0 < (\texttt{jarlskog\_invariant.value}:\mathbb{R})$.
 </div>
 
 <div class="thm-proof">
-The rational central value of <code>jarlskog_invariant</code> is $308/10^7 > 0$. In Lean, <code>jarlskog_positive</code> reduces by <code>simp [jarlskog_invariant]</code> to the goal $0 < 308/10^7$, which is closed by the decidable rational inequality.
+Unfolding the definition reduces the goal to $0 < 308/10^{7}$, which <code>simp</code> recognizes as a positivity fact about a positive rational. This is the formal counterpart of Kobayashi and Maskawa's structural observation: a strictly positive $J$ is necessary and sufficient for CP violation in a unitary three-generation mixing matrix, because $J$ measures the irreducible imaginary part that survives all rephasings of the quark fields. A vanishing $J$ would force the CKM matrix to be expressible with real entries, restoring CP symmetry; its measured nonvanishing is the direct evidence that the weak interaction distinguishes matter from antimatter.
 </div>
 
-<p>This theorem is the formal expression of one of the deepest facts in particle physics: the Standard Model contains a genuine, irreducible, basis-independent source of CP violation. By Jarlskog's theorem, the commutator of the up- and down-type Yukawa-squared matrices satisfies
-$$\det\big[\,Y_u Y_u^\dagger,\, Y_d Y_d^\dagger\,\big] \;=\; -2 F_u F_d \cdot J,$$
-where $F_u = (m_t^2 - m_c^2)(m_t^2 - m_u^2)(m_c^2 - m_u^2)$ and $F_d$ is the analogous quark-mass product for the down sector. Hence $J > 0$ together with non-degenerate quark masses is necessary and sufficient for the Yukawa sector to violate CP. The strict inequality proved in Lean asserts the first half of this condition; the mass non-degeneracy is independently formalized in the mass-spectrum modules.</p>
-
-<h2>3.4 Suppression of CP violation</h2>
-
 <div class="thm-env thm-theorem">
-<strong>(CP violation is small).</strong> The Jarlskog invariant satisfies
-$$J \;<\; 10^{-4}.$$
+(CP violation is suppressed.) $\;(\texttt{jarlskog\_invariant.value}:\mathbb{R}) < 1/10000$.
 </div>
 
 <div class="thm-proof">
-The rational central value $308/10^7 = 3.08 \times 10^{-5}$ is bounded above by $10^{-4} = 1000/10^7$ since $308 < 1000$. The Lean tactic chain <code>simp [jarlskog_invariant]; norm_num</code> reduces and discharges.
+After unfolding, the goal is $308/10^{7} < 1/10^{4}$, i.e. $3.08\times 10^{-5} < 10^{-4}$. Cross-multiplying, $308 \cdot 10^{4} = 3{,}080{,}000 < 10^{7} = 10{,}000{,}000$, which <code>norm_num</code> verifies. The smallness encoded here is physically consequential: because $J$ enters the dynamical estimate of the baryon asymmetry produced during the electroweak epoch, the suppression $J \sim 3\times 10^{-5}$ — combined with the small Yukawa couplings and the crossover (rather than first-order) nature of the electroweak transition — renders Standard Model baryogenesis many orders of magnitude too weak to explain the observed baryon-to-photon ratio. This is one of the cleanest quantitative arguments that CP violation beyond the Standard Model must exist.
 </div>
 
-<p>The smallness of $J$ is not a logical accident: it is forced by the structure of the CKM matrix in the Wolfenstein parametrization,
-$$J = A^2 \lambda^6 \, \eta \;\approx\; (0.83)^2 (0.225)^6 (0.36) \;\approx\; 3 \times 10^{-5},$$
-which is the empirical Jarlskog value to within a factor of order one. The sixth power of $\lambda$ — three powers from each off-diagonal mixing into the third generation — is the algebraic origin of the suppression.</p>
-
-<p>This suppression is the source of one of the great open problems in cosmology. Sakharov's three conditions for baryogenesis require (i) baryon number violation, (ii) C and CP violation, and (iii) departure from thermal equilibrium. The Standard Model satisfies all three in principle, but the magnitude of $J$ is too small by roughly ten orders of magnitude to produce the observed baryon-to-photon ratio $\eta_B \sim 6 \times 10^{-10}$. The strict bound $J < 10^{-4}$ formalized here is precisely the kind of upper bound that, together with cosmological data, falsifies CKM baryogenesis as the sole mechanism for the matter–antimatter asymmetry, motivating extensions such as leptogenesis, electroweak baryogenesis with additional Higgs doublets, or CP violation in the neutrino sector.</p>
-
-<h2>4. Falsification of CP-conserving Theories</h2>
-
-<div class="thm-env thm-theorem">
-<strong>(CP-conserving theories are falsified).</strong> No theory predicting $J \in [0, 10^{-7}]$ is consistent with the PDG measurement of the Jarlskog invariant.
-</div>
-
-<div class="thm-proof">
-The measurement has central value $3.08 \times 10^{-5}$ and uncertainty $1.5 \times 10^{-6}$, giving a $1\sigma$ lower endpoint
-$$J - \delta J \;=\; 3.08 \times 10^{-5} - 0.15 \times 10^{-5} \;=\; 2.93 \times 10^{-5},$$
-which lies $\sim 293$ times above $10^{-7}$. Hence the measurement interval $[J - \delta J,\, J + \delta J]$ does not intersect $[0, 10^{-7}]$, so by the standard <code>Measurement.consistentWith_Icc_iff</code> contrapositive, <code>consistentWith</code> fails. The Lean proof <code>cp_conserving_falsified</code> unfolds via <code>push_neg</code>, after which <code>norm_num</code> closes the gap. The wrapper <code>cp_conservation_falsified_by_jarlskog</code> applies <code>Measurement.falsifies</code> to convert this into rejection of any proposition $T$ that implies $J \in [0, 10^{-7}]$.
-</div>
-
-<p>This is the formal counterpart of a standard piece of phenomenology folklore: the Jarlskog measurement alone is enough to exclude any CP-symmetric extension of the Standard Model at very high significance. The interest is not in the conclusion but in the explicit certificate — a Lean proof object that, given any candidate theory $T$ with $T \to J \in [0, 10^{-7}]$, produces a proof of $\neg T$.</p>
-
-<h2>5. The TestablePrediction Instance</h2>
-
-<p>The module installs a <code>TestablePrediction</code> instance keyed on a phantom inductive type <code>CKMUnitarityTest</code>, with theoretical bound $[0.99, 1.01]$ and measurement <code>ckm_row1_sum_sq</code>. The theorem <code>ckmUnitarityTest_consistent</code> then asserts:</p>
+<p>The falsification results turn these inequalities into a logical exclusion principle. The <code>Measurement.consistentWith</code> predicate asserts that a measurement's central value lies within a proposed theoretical interval; its negation is a refutation of any theory committed to that interval.</p>
 
 <div class="thm-env thm-lemma">
-<strong>(CKM first-row unitarity passes).</strong> $\;S_1 \in [0.99, 1.01]$, hence the Standard-Model three-generation prediction is not falsified by the PDG 2024 data.
+(CP-conserving theories are falsified.) The measurement is not consistent with $J \in [0,\, 10^{-7}]$: that is, $\neg\,\big(\texttt{jarlskog\_invariant.consistentWith}\,(\texttt{Set.Icc}\;0\;(1/10^{7}))\big)$.
 </div>
 
 <div class="thm-proof">
-Apply <code>Measurement.consistentWith_Icc</code>, reducing to the two inequalities $S_1 - \delta S_1 \ge 0.99$ and $S_1 + \delta S_1 \le 1.01$. With $S_1 \approx 0.9998$ and $\delta S_1 = 4 \times 10^{-4}$, both hold by <code>norm_num</code>.
+By the characterization <code>Measurement.consistentWith_Icc_iff</code>, consistency with $[a,b]$ is equivalent to $a \le \texttt{value} \le b$. After <code>push_neg</code>, refuting consistency amounts to exhibiting a violated bound: assuming the lower bound holds, we derive the contradiction at the upper bound by showing $\texttt{value} > 10^{-7}$. Concretely $3.08\times 10^{-5} > 10^{-7}$, since $308 \cdot 10^{7} > 10^{7} \cdot 10^{2}$ reduces to $3.08\times 10^{-5} = 30800\times 10^{-9}$ versus $10^{-7} = 100\times 10^{-9}$, and <code>norm_num</code> confirms $30800 > 100$. Even the conservative lower edge of the measurement interval, $J - \delta J = 2.93\times 10^{-5}$, exceeds $10^{-7}$ by more than two orders of magnitude, so the refutation is robust against the experimental uncertainty.
 </div>
-
-<h2>6. Long-Chain Reasoning Bundle</h2>
-
-<p>The capstone of the module is a single bundled theorem packaging all four substantive results:</p>
 
 <div class="thm-env thm-theorem">
-<strong>(CKM long-chain).</strong> The following four conjuncts hold simultaneously:
-<ol>
-<li>Cabibbo hierarchy: $|V_{cb}| < |V_{us}| < |V_{ud}|$,</li>
-<li>First-row unitarity: $S_1 \in [0.998, 1.001]$,</li>
-<li>CP violation exists: $J > 0$,</li>
-<li>CP violation is suppressed: $J < 10^{-4}$.</li>
-</ol>
+(End-to-end falsification.) For any proposition $T$ such that $T$ implies $\texttt{jarlskog\_invariant}$ is consistent with $[0, 10^{-7}]$, we have $\neg T$.
 </div>
 
 <div class="thm-proof">
-The bundle is a $4$-tuple of the previously established theorems <code>ckm_hierarchy</code>, <code>ckm_unitarity_row1</code>, <code>jarlskog_positive</code>, and <code>jarlskog_small</code>; no further reasoning is required. The proof term in Lean is the anonymous constructor $\langle\,\cdot,\,\cdot,\,\cdot,\,\cdot\,\rangle$.
+This is an immediate application of the generic refutation combinator <code>Measurement.falsifies</code> to the hypothesis $hT : T \to \texttt{consistentWith}\,[0,10^{-7}]$ and the lemma above: if $T$ held, it would force a consistency claim already proven false, so $T$ cannot hold. Reading the contrapositive, any candidate theory predicting CP conservation in the quark sector is logically incompatible with the formalized PDG datum. This is the precise sense in which the module makes a benchmark function as a theorem: a CP-conserving model is not merely disfavored, it is refuted within the proof assistant.
 </div>
 
-<p>This bundle is intended to be invoked verbatim by downstream modules — for example, by baryogenesis arguments that need both $J > 0$ (to establish that CP is violated at all) and $J < 10^{-4}$ (to establish that the violation is too small to seed sufficient baryogenesis on its own).</p>
+<p>Finally, the module packages the unitarity benchmark into the reusable <code>TestablePrediction</code> typeclass and bundles the four principal inequalities into a single long-chain theorem.</p>
 
-<h2>7. Physical Interpretation and Outlook</h2>
+<div class="thm-env thm-theorem">
+(Unitarity test consistency.) Under the <code>TestablePrediction</code> instance for the phantom type <code>CKMUnitarityTest</code> with theoretical bound $[0.99, 1.01]$ and measurement $\texttt{ckm\_row1\_sum\_sq}$, the prediction is consistent: $\texttt{isConsistent}$ holds.
+</div>
 
-<p>The four formalized facts trace a clean logical chain from the structure of the weak charged current to one of the deepest open puzzles in physics:</p>
+<div class="thm-proof">
+Unfolding <code>isConsistent</code> reduces the goal to $\texttt{ckm\_row1\_sum\_sq.consistentWith}\,([0.99, 1.01])$. Applying <code>Measurement.consistentWith_Icc</code> splits this into the two bounds $0.99 \le x$ and $x \le 1.01$ with $x \approx 0.99982$; each is discharged by <code>norm_num</code> after unfolding. The wider window $[0.99, 1.01]$ used for the typeclass instance reflects a deliberately conservative new-physics threshold: a deviation large enough to escape it would signal a fourth quark generation or non-standard charged currents at the percent level.
+</div>
 
-<ul>
-<li><strong>Hierarchy</strong>: the CKM matrix is near-diagonal, with off-diagonal elements organized by powers of $\lambda \approx 0.225$. This is empirical input to the Standard Model — neither predicted nor forbidden by its structure — and is one of the central data points of the so-called <em>flavor puzzle</em>.</li>
-<li><strong>Unitarity</strong>: the measured matrix elements respect the unitarity constraint to better than $0.2\%$, providing one of the sharpest precision tests of three-generation structure. New physics with additional generations or non-standard charged currents must reproduce this remarkable null result.</li>
-<li><strong>CP violation</strong>: $J > 0$ confirms the Kobayashi–Maskawa mechanism: the Standard Model violates CP, by an amount controlled entirely by a single phase $\delta_{\text{CKM}}$.</li>
-<li><strong>Suppression</strong>: $J \sim 3 \times 10^{-5}$ is too small to drive Standard-Model baryogenesis. This is the empirical motivation for extending the CP-violating sector — through leptogenesis, additional Higgs phases, or new physics in $B$, $D$, and kaon mixing.</li>
-</ul>
+<div class="thm-env thm-theorem">
+(Long-chain bundle.) The four facts hold simultaneously: $\big(|V_{cb}| < |V_{us}| < |V_{ud}|\big)$ and $|V_{ud}|^2 + |V_{us}|^2 \in [0.998, 1.001]$ and $0 < J$ and $J < 10^{-4}$.
+</div>
 
-<p>The module sits in the Phase 4 validation layer of PhysProof, blocking grand-unification modules that require the CKM phenomenology as input and being blocked, in turn, by the abstract <code>Measurement</code>, <code>TestablePrediction</code>, and <code>Falsifiability</code> infrastructure. Because the four constituent theorems and the bundle are fully proved — no <code>sorry</code> placeholders are present — these statements are available as imported lemmas to all downstream physics-formalization work.</p>
+<div class="thm-proof">
+The proof is the explicit tuple $\langle\texttt{ckm\_hierarchy},\ \texttt{ckm\_unitarity\_row1},\ \texttt{jarlskog\_positive},\ \texttt{jarlskog\_small}\rangle$, assembling the four previously established theorems. The bundle has no logical content beyond its components, but it certifies that the entire physical picture — a nearly diagonal, unitary, CP-violating, and CP-suppressed mixing matrix — is internally consistent and simultaneously realized by the single PDG 2024 dataset.
+</div>
+
+<h2>Discussion and Scope</h2>
+
+<p>Every declaration in <code>CPViolationTest.lean</code> is fully proved; there are no <code>sorry</code> placeholders, no vacuous hypotheses, and no stuck obligations, so the numerical agreement between the encoded CKM/Jarlskog values and the PDG averages is verified at the declared witness level. What this establishes is the mutual consistency of the measured moduli with the three-generation unitary structure and the strict positivity-and-suppression of CP violation, together with the formal refutation of any CP-conserving alternative.</p>
+
+<p>Two caveats define the boundary of the result. First, the unitarity check is performed on the first-row partial sum $|V_{ud}|^2 + |V_{us}|^2$ rather than the complete sum including $|V_{ub}|^2$; the omitted term is small but real, and the chosen interval absorbs it. Second, and more fundamentally, the module validates the <em>arithmetic and structural consistency</em> of the CKM parametrization against data — it does not, and cannot, derive the values of the mixing angles or the CP-violating phase from a deeper principle. These four numbers (three angles and one phase) are free parameters of the Standard Model. Their origin is the flavor puzzle, and connecting it to a fundamental theory is precisely the kind of question that motivates the grand-unification modules this file is positioned to support. Within that honest scope, the formalization turns a precision-physics benchmark into a checked mathematical assertion: the universe violates CP, it does so by an amount of order $3\times 10^{-5}$, and that amount is consistent with — yet quantitatively insufficient for — the cosmic dominance of matter.</p>
 
 <h2>References</h2>
 
 <ol>
-<li>R. L. Workman <em>et al.</em> (Particle Data Group), "Review of Particle Physics", <em>Prog. Theor. Exp. Phys.</em> <strong>2022</strong>, 083C01 (2024 update). doi:10.1093/ptep/ptac097. CKM matrix element world averages and Jarlskog invariant.</li>
-<li>N. Cabibbo, "Unitary Symmetry and Leptonic Decays", <em>Phys. Rev. Lett.</em> <strong>10</strong>, 531 (1963). doi:10.1103/PhysRevLett.10.531. Original quark mixing angle $\sin\theta_C \approx 0.225$.</li>
-<li>M. Kobayashi and T. Maskawa, "CP-Violation in the Renormalizable Theory of Weak Interaction", <em>Prog. Theor. Phys.</em> <strong>49</strong>, 652 (1973). doi:10.1143/PTP.49.652. Three-generation CKM matrix: CP violation requires three or more generations.</li>
-<li>C. Jarlskog, "Commutator of the Quark Mass Matrices in the Standard Electroweak Model and a Measure of Maximal CP Nonconservation", <em>Phys. Rev. Lett.</em> <strong>55</strong>, 1039 (1985). doi:10.1103/PhysRevLett.55.1039. Rephasing-invariant measure $J$: necessary and sufficient for CP violation.</li>
+<li>PDG 2024, R. L. Workman et al. (Particle Data Group), "Review of Particle Physics," Prog. Theor. Exp. Phys. <strong>2022</strong>, 083C01. DOI: 10.1093/ptep/ptac097. (CKM matrix element world averages and the Jarlskog invariant.)</li>
+<li>N. Cabibbo, "Unitary Symmetry and Leptonic Decays," Phys. Rev. Lett. <strong>10</strong>, 531 (1963). DOI: 10.1103/PhysRevLett.10.531. (Original quark mixing angle, $\sin\theta_C \approx 0.225$.)</li>
+<li>M. Kobayashi and T. Maskawa, "CP-Violation in the Renormalizable Theory of Weak Interaction," Prog. Theor. Phys. <strong>49</strong>, 652 (1973). DOI: 10.1143/PTP.49.652. (Three-generation CKM matrix; CP violation requires at least three generations.)</li>
+<li>C. Jarlskog, "Commutator of the Quark Mass Matrices in the Standard Electroweak Model and a Measure of Maximal CP Nonconservation," Phys. Rev. Lett. <strong>55</strong>, 1039 (1985). DOI: 10.1103/PhysRevLett.55.1039. (The rephasing-invariant measure $J$, necessary and sufficient for CP violation.)</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

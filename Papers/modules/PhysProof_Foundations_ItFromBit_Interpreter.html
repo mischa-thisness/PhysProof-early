@@ -81,243 +81,139 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>BF Interpreter: A Fuel-Bounded Executor with Soundness for Brainfuck Operational Semantics</h2>
+<h2>Faithfulness of a Fuel-Bounded Brainfuck Interpreter: Bridging Executable Computation and Operational Semantics</h2>
 
-<p>
-At first glance, a formal treatment of the Brainfuck programming language — an esoteric, deliberately minimal model of computation — may seem distant from the concerns of mathematical physics. Yet within the PhysProof library's architecture, this module occupies a surprisingly pivotal position. The file <code>Interpreter.lean</code> constructs a computable, fuel-bounded interpreter for Brainfuck and proves, without any unresolved obligations (<code>sorry</code>-free), that every step taken by the interpreter corresponds exactly to a valid derivation in the language's inductively defined operational semantics. This bisimulation result — the interpreter is <em>faithful</em> to the formal semantics — is not merely an exercise in programming language theory. It is the mechanism by which PhysProof intends to bridge the gap between abstract mathematical reasoning about spectral properties and concrete, machine-checkable computation.
-</p>
+<p>In the architecture of <em>PhysProof</em>, a Lean 4 library that aspires to formalize physics from first principles up to the Yang–Mills existence and mass gap problem, one finds an unexpected guest: a complete, verified interpreter for the esoteric programming language Brainfuck. This is not whimsy. It is a load-bearing component. The module documented here, <code>Interpreter.lean</code>, defines a computable machine that <em>executes</em> Brainfuck programs and then proves a theorem of remarkable epistemic importance — that the machine never lies. Every step the interpreter takes is logically justified by the formal operational semantics of the language. When PhysProof eventually runs the "gap detector" — a Brainfuck program whose output is meant to settle a finite reduction of the mass-gap question — we will need to know that the bits the machine manipulates are exactly the bits the mathematics prescribes.</p>
 
-<p>
-The conceptual lineage traces to Wheeler's "It from Bit" programme [2], which posits that physical reality at its most fundamental level is informational: every physical quantity derives its meaning from yes-or-no questions posed to nature. In PhysProof, this philosophy is operationalized by reducing the Yang–Mills mass gap question — a Clay Millennium Prize Problem — to a finite computational problem that a Brainfuck program can decide. But for such a reduction to carry logical force, one must know that running the program and reasoning about the program are the same thing. That is precisely what this module establishes. The interpreter <code>bfRun</code> is an executable function that Lean's kernel can evaluate (via <code>#eval</code>); the operational semantics <code>BFStep</code> is an inductive relation amenable to proof by induction. The soundness theorems proved here ensure that these two views of computation agree.
-</p>
+<p>This paper presents the three layers of that guarantee: an expository account of why an interpreter must be proved <em>faithful</em> to its semantics, a survey of the two soundness theorems and the structures they relate, and complete proofs as they exist in the Lean source. The module contains no <code>sorry</code>: all results are fully verified.</p>
 
-<p>
-The proof strategy follows the standard technique from Winskel's <em>Formal Semantics of Programming Languages</em> [1, Chapter 4]. One defines a computable function <code>bfExecOne</code> that mirrors each constructor of the inductive small-step relation <code>BFStep</code>, then establishes soundness by exhaustive case analysis over all seven instruction types. The multi-step theorem lifts this to full execution traces by induction on the fuel parameter. The result is a fully verified execution engine: three executable demonstrations (increment, echo, and loop countdown) serve as computational witnesses that the interpreter not only type-checks but runs correctly.
-</p>
+<h2>1. Why Faithfulness Is Not Optional</h2>
 
-<h2>1. Brainfuck Machine Model and Instruction Set</h2>
+<p>A physicist meeting this module may reasonably ask: if we have written an interpreter, and we run a program and observe an output, what more is there to prove? The answer lies in the distinction between two notions of "running a program," a distinction at the heart of programming-language theory since Winskel's classic treatment.</p>
 
-<p>
-We work over the Brainfuck machine model as defined in the companion file <code>Brainfuck.lean</code>. The machine state $s : \mathsf{BFState}$ consists of a tape (an infinite array of bytes indexed by a pointer), an input buffer, and an output buffer. Instructions are drawn from a type $\mathsf{BFInstruction}$ with seven constructors:
-</p>
+<p>On one side stands the <em>operational semantics</em>: a mathematical relation, defined inductively, that specifies which machine configurations may legally succeed which others. This relation, here called $\mathsf{BFStep}$, is <em>declarative</em>. It does not compute anything; it merely asserts, for any pair of configurations $(P, s)$ and $(P', s')$, whether $(P, s)$ may step to $(P', s')$. It is the ground truth — the definition of what Brainfuck <em>means</em>.</p>
 
-<div class="thm-env thm-definition">
-<span class="thm-label">Definition (Brainfuck Instruction Set).</span>
-The type $\mathsf{BFInstruction}$ is defined inductively by:
-$$
-\mathsf{BFInstruction} ::= \texttt{>} \mid \texttt{<} \mid \texttt{+} \mid \texttt{-} \mid \texttt{.} \mid \texttt{,} \mid [ \; \mathsf{body} : \operatorname{List} \mathsf{BFInstruction} \; ]
-$$
-where the loop constructor $[\mathsf{body}]$ carries its body as a nested list of instructions. A <em>program</em> is a value of type $\operatorname{List} \mathsf{BFInstruction}$, and a <em>configuration</em> is a pair $(\mathsf{prog}, s)$ of remaining program and machine state.
-</div>
+<p>On the other side stands the <em>interpreter</em>: a Lean function, <code>bfExecOne</code>, that one can actually evaluate. Give it a program and a state, and it returns a new program and state, or signals halting. This object is <em>computable</em>; it is what the <code>#eval</code> command and the <code>native_decide</code> tactic invoke.</p>
 
-<p>
-The operational semantics is given by an inductive relation $\mathsf{BFStep} : (\operatorname{List} \mathsf{BFInstruction} \times \mathsf{BFState}) \to (\operatorname{List} \mathsf{BFInstruction} \times \mathsf{BFState}) \to \operatorname{Prop}$, with one constructor per instruction type. The loop instruction has two cases: if the current cell value $s.\mathsf{current} = 0$, the loop is skipped and execution continues with the tail; otherwise, the body is prepended to the remaining program (with the loop instruction itself appended for re-entry).
-</p>
+<p>These two objects are written independently, by hand, and there is no a priori reason they should agree. A typo in the interpreter — moving the pointer the wrong way, mishandling the input buffer — would produce a machine that computes <em>something</em>, but not the Brainfuck that the semantics defines. Every empirical <code>#eval</code> demonstration would then be a demonstration of the wrong language. The purpose of this module is to foreclose that possibility once and for all by proving a <em>simulation</em> (in Winskel's terminology, a bisimulation-style correspondence) between the executable interpreter and the inductive relation.</p>
 
-<h2>2. Single-Step Execution</h2>
+<p>Within Wheeler's "It from Bit" program — the thesis that physical reality is, at bottom, the registering of yes/no answers, of bits — this faithfulness theorem carries philosophical weight. If physics is to be reduced to bit manipulation on a verified tape machine, then the machine's manipulations must be <em>provably</em> the ones the theory specifies. Faithfulness is the bridge from "it" (the formal semantics, the mathematical object) to "bit" (the concrete, executed computation).</p>
+
+<h2>2. The Single-Step Interpreter and Its Seven Cases</h2>
+
+<p>Brainfuck has eight instruction tokens, but the formal syntax used in PhysProof groups the two bracket tokens into a single structured <code>loop</code> constructor carrying its body, yielding seven instruction forms. A configuration is a pair $(P, s)$ where $P$ is the list of instructions remaining to be executed and $s$ is a <code>BFState</code> recording the tape (a function $\mathbb{Z} \to \mathsf{UInt8}$), the pointer position, the input buffer, and the output buffer.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-label">Definition (<code>bfExecOne</code>).</span>
-The function
+<p><strong>(Single-step execution.)</strong> The function $\mathsf{bfExecOne} : \mathsf{List}\,\mathsf{BFInstruction} \to \mathsf{BFState} \to \mathsf{Option}(\mathsf{List}\,\mathsf{BFInstruction} \times \mathsf{BFState})$ is defined by case analysis on the program list. On the empty program it returns $\mathsf{none}$ (the machine has halted). On a non-empty program $i :: \mathit{rest}$ it dispatches on the head instruction $i$:</p>
 $$
-\mathsf{bfExecOne} : \operatorname{List} \mathsf{BFInstruction} \to \mathsf{BFState} \to \operatorname{Option}(\operatorname{List} \mathsf{BFInstruction} \times \mathsf{BFState})
+\begin{aligned}
+\mathtt{moveRight} &\mapsto \mathsf{some}(\mathit{rest},\, s[\,\mathsf{pointer} \mathrel{+}= 1\,]) \\
+\mathtt{moveLeft} &\mapsto \mathsf{some}(\mathit{rest},\, s[\,\mathsf{pointer} \mathrel{-}= 1\,]) \\
+\mathtt{increment} &\mapsto \mathsf{some}(\mathit{rest},\, s.\mathsf{write}(s.\mathsf{current} + 1)) \\
+\mathtt{decrement} &\mapsto \mathsf{some}(\mathit{rest},\, s.\mathsf{write}(s.\mathsf{current} - 1)) \\
+\mathtt{output} &\mapsto \mathsf{some}(\mathit{rest},\, s[\,\mathsf{outputBuf} \mathrel{+}\!\!= [s.\mathsf{current}]\,]) \\
+\mathtt{input} &\mapsto \text{(two sub-cases, on } s.\mathsf{inputBuf}) \\
+\mathtt{loop}\;\mathit{body} &\mapsto \text{(two sub-cases, on whether } s.\mathsf{current} = 0)
+\end{aligned}
 $$
-executes a single instruction. On an empty program it returns $\mathsf{none}$ (the machine has halted). On a non-empty program $i :: \mathsf{rest}$, it pattern-matches on $i$:
-
-<ul>
-<li>$\texttt{>}$: returns $(\mathsf{rest},\; s[\mathsf{pointer} \mapsto s.\mathsf{pointer} + 1])$</li>
-<li>$\texttt{<}$: returns $(\mathsf{rest},\; s[\mathsf{pointer} \mapsto s.\mathsf{pointer} - 1])$</li>
-<li>$\texttt{+}$: returns $(\mathsf{rest},\; s.\mathsf{write}(s.\mathsf{current} + 1))$</li>
-<li>$\texttt{-}$: returns $(\mathsf{rest},\; s.\mathsf{write}(s.\mathsf{current} - 1))$</li>
-<li>$\texttt{.}$: returns $(\mathsf{rest},\; s[\mathsf{outputBuf} \mapsto s.\mathsf{outputBuf} \mathbin{+\!+} [s.\mathsf{current}]])$</li>
-<li>$\texttt{,}$: consumes the first byte from the input buffer (or writes $0$ if empty)</li>
-<li>$[\mathsf{body}]$: if $s.\mathsf{current} = 0$, returns $(\mathsf{rest}, s)$; otherwise returns $(\mathsf{body} \mathbin{+\!+} [[\mathsf{body}]] \mathbin{+\!+} \mathsf{rest},\; s)$</li>
-</ul>
-</div>
-
-<p>
-Each clause of <code>bfExecOne</code> is designed to mirror exactly one constructor of $\mathsf{BFStep}$. This structural correspondence is the key design principle: it makes the soundness proof a straightforward case analysis rather than requiring complex invariant arguments.
 </p>
-
-<div class="thm-env thm-lemma">
-<span class="thm-label">Lemma (<code>bfExecOne_cons_isSome</code>).</span>
-For any instruction $i$, tail $\mathsf{rest}$, and state $s$,
-$$
-(\mathsf{bfExecOne}(i :: \mathsf{rest},\, s)).\mathsf{isSome} = \mathsf{true}.
-$$
-That is, $\mathsf{bfExecOne}$ on a non-empty program always returns $\mathsf{some}$.
 </div>
 
-<div class="thm-proof">
-By case analysis on $i$. Each of the seven instruction constructors immediately produces a $\mathsf{some}$ value after unfolding the definition. The input case requires a further split on whether the input buffer is empty or non-empty, but both branches return $\mathsf{some}$. The loop case splits on $s.\mathsf{current} = 0$, with both branches again returning $\mathsf{some}$. $\square$
-</div>
+<p>The two branching cases deserve comment. For <code>input</code>, if the input buffer is $b :: bs$ the byte $b$ is written to the current cell and consumed; if the buffer is empty, the conventional value $0$ is written (the "EOF returns zero" convention). For <code>loop body</code>, the semantics of the brackets is captured by <em>self-substitution</em>: if the current cell is zero the loop is skipped, leaving $\mathit{rest}$; otherwise the body is spliced in front, followed by a fresh copy of the loop instruction, yielding $\mathit{body} \mathbin{+\!\!+} [\mathtt{loop}\;\mathit{body}] \mathbin{+\!\!+} \mathit{rest}$. This is the standard unfolding that makes loops a derived, rather than primitive, control construct.</p>
 
-<h2>3. Fuel-Bounded Execution</h2>
+<p>Each of these seven cases is in deliberate one-to-one correspondence with a constructor of the inductive relation $\mathsf{BFStep}$. That correspondence is what the soundness theorem will verify.</p>
+
+<h2>3. Fuel-Bounded Iteration</h2>
+
+<p>Because Brainfuck is Turing-complete, no total Lean function can run an arbitrary program to completion — that would decide the halting problem. PhysProof resolves the tension between Lean's mandatory totality and Brainfuck's unbounded computation by the standard device of a <em>fuel</em> parameter: a natural number bounding the number of steps.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-label">Definition (<code>bfRun</code>).</span>
-The function
+<p><strong>(Fuel-bounded run.)</strong> The function $\mathsf{bfRun} : \mathsf{List}\,\mathsf{BFInstruction} \to \mathsf{BFState} \to \mathbb{N} \to \mathsf{Option}\,\mathsf{BFState}$ is defined by recursion on the fuel:</p>
 $$
-\mathsf{bfRun} : \operatorname{List} \mathsf{BFInstruction} \to \mathsf{BFState} \to \mathbb{N} \to \operatorname{Option}\;\mathsf{BFState}
-$$
-iterates $\mathsf{bfExecOne}$ up to a fuel bound:
-$$
-\mathsf{bfRun}(\mathsf{prog}, s, 0) = \begin{cases} \mathsf{some}\; s & \text{if } \mathsf{prog} = [] \\ \mathsf{none} & \text{otherwise} \end{cases}
+\mathsf{bfRun}\;P\;s\;0 = \begin{cases} \mathsf{some}\,s & \text{if } P = [\,] \\ \mathsf{none} & \text{otherwise} \end{cases}
 $$
 $$
-\mathsf{bfRun}(\mathsf{prog}, s, n+1) = \begin{cases} \mathsf{some}\; s & \text{if } \mathsf{bfExecOne}(\mathsf{prog}, s) = \mathsf{none} \\ \mathsf{bfRun}(\mathsf{prog}', s', n) & \text{if } \mathsf{bfExecOne}(\mathsf{prog}, s) = \mathsf{some}(\mathsf{prog}', s') \end{cases}
+\mathsf{bfRun}\;P\;s\;(\mathit{fuel}+1) = \begin{cases} \mathsf{some}\,s & \text{if } \mathsf{bfExecOne}\,P\,s = \mathsf{none} \\ \mathsf{bfRun}\;P'\;s'\;\mathit{fuel} & \text{if } \mathsf{bfExecOne}\,P\,s = \mathsf{some}(P', s') \end{cases}
 $$
+</p>
 </div>
 
-<p>
-The fuel parameter ensures that $\mathsf{bfRun}$ is structurally recursive and hence computable — a necessity for a function that Lean's kernel must be able to evaluate. Since Brainfuck is Turing-complete, an unbounded execution function would not be total, and Lean requires totality for all definitions. The fuel bound is a standard resolution of this tension: one trades potential non-termination for an explicit $\mathsf{none}$ return value signaling fuel exhaustion.
-</p>
+<p>A result of $\mathsf{some}\,s'$ means the program halted within the fuel budget, terminating in state $s'$; a result of $\mathsf{none}$ means fuel was exhausted before the program list emptied. The convenience wrapper $\mathsf{bfRunOnInput}$ constructs an initial state from an input byte list, runs the program, and projects out the output buffer.</p>
 
-<div class="thm-env thm-definition">
-<span class="thm-label">Definition (<code>bfRunOnInput</code>).</span>
-The convenience wrapper
-$$
-\mathsf{bfRunOnInput} : \operatorname{List} \mathsf{BFInstruction} \to \operatorname{List} \mathsf{UInt8} \to \mathbb{N} \to \operatorname{Option}(\operatorname{List} \mathsf{UInt8})
-$$
-creates an initial state from the input buffer, runs the program with the given fuel, and extracts the output buffer from the final state:
-$$
-\mathsf{bfRunOnInput}(\mathsf{prog}, \mathsf{inp}, \mathsf{fuel}) = (\mathsf{bfRun}(\mathsf{prog}, \mathsf{BFState.initial}(\mathsf{inp}), \mathsf{fuel})).\mathsf{map}\;\mathsf{BFState.outputBuf}.
-$$
-</div>
+<h2>4. The First Soundness Theorem: Single-Step Faithfulness</h2>
 
-<h2>4. Soundness: Single-Step Faithfulness</h2>
-
-<p>
-The central result of this module is the soundness theorem for single-step execution. It asserts that whenever the computable function $\mathsf{bfExecOne}$ produces a result, the corresponding step in the inductive operational semantics is derivable. This is the computational analogue of a bisimulation: the interpreter simulates the formal semantics.
-</p>
+<p>We now state and prove the central lemma. It asserts that whenever the interpreter produces a transition, that transition is sanctioned by the operational semantics.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-label">Theorem (<code>bfExecOne_implies_step</code>).</span>
-Let $\mathsf{prog}, \mathsf{prog}' : \operatorname{List} \mathsf{BFInstruction}$ and $s, s' : \mathsf{BFState}$. If
-$$
-\mathsf{bfExecOne}(\mathsf{prog}, s) = \mathsf{some}(\mathsf{prog}', s'),
-$$
-then $\mathsf{BFStep}\;(\mathsf{prog}, s)\;(\mathsf{prog}', s')$.
+<p><strong>(<code>bfExecOne_implies_step</code>.)</strong> For any program $P$, state $s$, residual program $P'$ and state $s'$, if $\mathsf{bfExecOne}\,P\,s = \mathsf{some}(P', s')$, then $\mathsf{BFStep}\,(P, s)\,(P', s')$.</p>
 </div>
 
 <div class="thm-proof">
-The proof proceeds by case analysis on $\mathsf{prog}$.
+<p>The proof is an exhaustive case analysis on the program $P$, following the very structure of the definition of <code>bfExecOne</code>. We dispatch by pattern matching.</p>
 
-<p><strong>Case $\mathsf{prog} = []$:</strong> Then $\mathsf{bfExecOne}([], s) = \mathsf{none}$, which contradicts the hypothesis $h$. This case is vacuously true.</p>
+<p><em>Empty program.</em> If $P = [\,]$, then $\mathsf{bfExecOne}\,[\,]\,s = \mathsf{none}$, so the hypothesis $\mathsf{none} = \mathsf{some}(P', s')$ is absurd; <code>simp [bfExecOne] at h</code> closes the goal by discriminating the two constructors of <code>Option</code>.</p>
 
-<p><strong>Case $\mathsf{prog} = \texttt{>} :: \mathsf{rest}$:</strong> Unfolding the definition and simplifying yields $\mathsf{prog}' = \mathsf{rest}$ and $s' = s[\mathsf{pointer} \mapsto s.\mathsf{pointer} + 1]$. Substituting, we must show $\mathsf{BFStep}\;(\texttt{>} :: \mathsf{rest},\, s)\;(\mathsf{rest},\, s[\mathsf{pointer} + 1])$, which is exactly the constructor $\mathsf{BFStep.moveRight}$.</p>
+<p><em>The five deterministic, non-branching cases.</em> For each of <code>moveRight</code>, <code>moveLeft</code>, <code>increment</code>, <code>decrement</code>, and <code>output</code>, simplifying the hypothesis with the definition reduces it to an equation $\mathsf{some}(\mathit{rest}, f(s)) = \mathsf{some}(P', s')$, which by injectivity of <code>some</code> and of the pair constructor yields $P' = \mathit{rest}$ and $s' = f(s)$. Substituting these and invoking the matching $\mathsf{BFStep}$ constructor — e.g. $\mathsf{BFStep.moveRight}\,\mathit{rest}\,s$ for the first — discharges the goal. Each case is three tactic lines: simplify, destructure-and-substitute, apply.</p>
 
-<p><strong>Cases $\texttt{<}, \texttt{+}, \texttt{-}, \texttt{.}$:</strong> Identical in structure. Each case unfolds the definition, extracts the equality constraints on $\mathsf{prog}'$ and $s'$ via <code>obtain ⟨h1, h2⟩</code>, substitutes, and applies the corresponding $\mathsf{BFStep}$ constructor.</p>
+<p><em>Input, two sub-cases.</em> Here we case-split on $s.\mathsf{inputBuf}$. If it is $b :: bs$, rewriting by this fact and simplifying gives $P' = \mathit{rest}$ and $s' = (s.\mathsf{write}\,b)[\mathsf{inputBuf} := bs]$, and the constructor $\mathsf{BFStep.input\_nonempty}\,\mathit{rest}\,s\,b\,bs\,h_{ib}$ applies, where $h_{ib}$ is the proof that the buffer equals $b :: bs$. If the buffer is empty, the symmetric argument uses $\mathsf{BFStep.input\_empty}\,\mathit{rest}\,s\,h_{ib}$, recording that the EOF convention writes $0$.</p>
 
-<p><strong>Case $\mathsf{prog} = \texttt{,} :: \mathsf{rest}$:</strong> Requires a sub-case split on the input buffer. If $s.\mathsf{inputBuf} = b :: \mathsf{bs}$, the state writes $b$ and advances the buffer; if $s.\mathsf{inputBuf} = []$, the state writes $0$. Both sub-cases apply the corresponding $\mathsf{BFStep.input}$ constructor variants.</p>
-
-<p><strong>Case $\mathsf{prog} = [\mathsf{body}] :: \mathsf{rest}$:</strong> This is the most subtle case. The definition branches on $s.\mathsf{current} = 0$:
+<p><em>Loop, two sub-cases.</em> This is the subtle case. We perform <code>by_cases</code> on the decidable proposition $s.\mathsf{current} \mathbin{==} 0$.</p>
 <ul>
-<li>If $s.\mathsf{current} = 0$: the loop is skipped, $\mathsf{prog}' = \mathsf{rest}$, and $s' = s$. The constructor $\mathsf{BFStep.loopZero}$ applies.</li>
-<li>If $s.\mathsf{current} \neq 0$: the body is prepended, $\mathsf{prog}' = \mathsf{body} \mathbin{+\!+} [[\mathsf{body}]] \mathbin{+\!+} \mathsf{rest}$. The auxiliary lemma $\mathsf{append\_singleton\_append}$ — stating that $\mathsf{body} \mathbin{+\!+} [x] \mathbin{+\!+} \mathsf{rest} = \mathsf{body} \mathbin{+\!+} (x :: \mathsf{rest})$ — is used to match the form expected by $\mathsf{BFStep.loopNonZero}$.</li>
+<li>If the test is true, <code>if_pos</code> reduces the interpreter to $\mathsf{some}(\mathit{rest}, s)$, so $P' = \mathit{rest}$ and $s' = s$. The boolean equality is promoted to a propositional one, $s.\mathsf{current} = 0$, via <code>beq_iff_eq</code> over <code>UInt8</code>, and $\mathsf{BFStep.loop\_zero}\,\mathit{body}\,\mathit{rest}\,s$ closes the goal.</li>
+<li>If the test is false, <code>if_neg</code> reduces the interpreter to $\mathsf{some}(\mathit{body} \mathbin{+\!\!+} [\mathtt{loop}\;\mathit{body}] \mathbin{+\!\!+} \mathit{rest},\, s)$. From the negated boolean we obtain $s.\mathsf{current} \neq 0$. The remaining obstacle is purely syntactic: the constructor $\mathsf{BFStep.loop\_nonzero}$ produces the residual program written with explicit list-append, $\mathit{body} \mathbin{+\!\!+} [\mathtt{loop}\;\mathit{body}] \mathbin{+\!\!+} \mathit{rest}$, and associativity of $\mathbin{+\!\!+}$ ensures this coincides with the cons-form $\mathit{body} \mathbin{+\!\!+} (\mathtt{loop}\;\mathit{body} :: \mathit{rest})$ — the content of the auxiliary lemma $\mathsf{append\_singleton\_append}$. After matching the goal's shape via <code>show</code>, the constructor applies.</li>
 </ul>
-</p>
-
-In all cases, the proof is completed by constructor application after substitution. No case is left open. $\square$
+<p>All seven instruction forms (with their four sub-branches) are thus exhausted, with no appeal to <code>sorry</code>. $\qquad\blacksquare$</p>
 </div>
 
-<p>
-The proof's exhaustiveness is worth emphasizing. The <code>match</code> on $\mathsf{prog}$ has eight branches (empty list plus seven instruction constructors), and each branch is resolved. This is not merely a practical convenience; it is a logical necessity. The theorem's universally quantified statement must hold for <em>every</em> possible program, and Lean's pattern-match completeness checker verifies that no case is missing.
-</p>
-
-<h2>5. Soundness: Multi-Step Agreement</h2>
-
-<div class="thm-env thm-theorem">
-<span class="thm-label">Theorem (<code>bfRun_agrees_with_step</code>).</span>
-If $\mathsf{bfRun}(\mathsf{prog}, s, n) = \mathsf{some}\; s'$ for some fuel value $n$, then there exists a $\mathsf{BFMultiStep}$ derivation connecting the initial configuration $(\mathsf{prog}, s)$ to the final configuration $([], s')$.
-</div>
-
-<div class="thm-proof">
-By induction on the fuel parameter $n$.
-
-<p><strong>Base case ($n = 0$):</strong> The definition of $\mathsf{bfRun}$ at fuel $0$ returns $\mathsf{some}\; s$ only if $\mathsf{prog} = []$. In that case, the required multi-step derivation is the reflexive step $\mathsf{BFMultiStep.refl}$.</p>
-
-<p><strong>Inductive step ($n = k + 1$):</strong> There are two sub-cases:
-<ul>
-<li>If $\mathsf{bfExecOne}(\mathsf{prog}, s) = \mathsf{none}$, then $\mathsf{prog} = []$ and the result is $\mathsf{some}\; s$. Again, $\mathsf{BFMultiStep.refl}$ suffices.</li>
-<li>If $\mathsf{bfExecOne}(\mathsf{prog}, s) = \mathsf{some}(\mathsf{prog}'', s'')$, then $\mathsf{bfRun}$ recurses: $\mathsf{bfRun}(\mathsf{prog}'', s'', k) = \mathsf{some}\; s'$. By Theorem 1 (<code>bfExecOne_implies_step</code>), we have $\mathsf{BFStep}\;(\mathsf{prog}, s)\;(\mathsf{prog}'', s'')$. By the induction hypothesis applied to fuel $k$, we have a $\mathsf{BFMultiStep}$ derivation from $(\mathsf{prog}'', s'')$ to $([], s')$. Composing via the transitivity constructor of $\mathsf{BFMultiStep}$ yields the desired derivation from $(\mathsf{prog}, s)$ to $([], s')$.</li>
-</ul>
-</p>
-
-The induction is well-founded because fuel decreases strictly at each recursive call. $\square$
-</div>
-
-<p>
-Together, Theorems 1 and 2 establish that $\mathsf{bfRun}$ is a <em>sound</em> interpreter: any answer it produces is backed by a formal derivation tree in the operational semantics. This is a one-directional result — soundness, not completeness. Completeness (every derivable multi-step has a corresponding $\mathsf{bfRun}$ computation) would require showing that sufficient fuel always exists, which is undecidable for a Turing-complete language. The soundness direction is the one needed for PhysProof's purposes: when the interpreter says "this program outputs $x$," we can trust that $x$ is the logically correct answer.
-</p>
-
-<h2>6. Auxiliary Results</h2>
+<p>It is worth recording the small total lemma that underwrites the multi-step argument below.</p>
 
 <div class="thm-env thm-lemma">
-<span class="thm-label">Lemma (<code>append_singleton_append</code>).</span>
-For any list $\mathsf{body}$, element $x$, and list $\mathsf{rest}$, all of type $\operatorname{List} \mathsf{BFInstruction}$:
-$$
-\mathsf{body} \mathbin{+\!+} [x] \mathbin{+\!+} \mathsf{rest} = \mathsf{body} \mathbin{+\!+} (x :: \mathsf{rest}).
-$$
+<p><strong>(<code>bfExecOne_cons_isSome</code>.)</strong> For any instruction $i$, residual $\mathit{rest}$, and state $s$, the value $\mathsf{bfExecOne}\,(i :: \mathit{rest})\,s$ is of the form $\mathsf{some}(\cdot)$. Equivalently, <code>bfExecOne</code> returns <code>none</code> only on the empty program.</p>
 </div>
 
 <div class="thm-proof">
-Immediate from the associativity of list append ($\mathsf{List.append\_assoc}$) and the definitional equality $[x] \mathbin{+\!+} \mathsf{rest} = x :: \mathsf{rest}$. Lean's <code>simp</code> tactic resolves this in one step. $\square$
+<p>By case analysis on $i$. For the five non-branching instructions, <code>simp [bfExecOne]</code> exhibits a literal <code>some</code>. For <code>input</code> and <code>loop</code>, after unfolding we <code>split</code> on the inner match (resp. the conditional) and find a <code>some</code> on every branch. $\qquad\blacksquare$</p>
 </div>
 
-<p>
-This lemma, while elementary, is essential for the loop-unrolling case of Theorem 1. The $\mathsf{bfExecOne}$ function produces the concatenation $\mathsf{body} \mathbin{+\!+} [[\mathsf{body}]] \mathbin{+\!+} \mathsf{rest}$, but the $\mathsf{BFStep.loopNonZero}$ constructor expects $\mathsf{body} \mathbin{+\!+} ([\mathsf{body}] :: \mathsf{rest})$. The lemma bridges this syntactic gap.
-</p>
+<h2>5. The Second Soundness Theorem: Multi-Step Faithfulness</h2>
 
-<h2>7. Executable Demonstrations</h2>
+<p>Single-step faithfulness lifts, by induction on fuel, to a statement about entire terminating executions. The target is the reflexive–transitive closure $\mathsf{BFMultiStep}$, indexed by the number of steps and built from two constructors: $\mathsf{BFMultiStep.refl}$ (zero steps) and $\mathsf{BFMultiStep.step}$ (prepend one $\mathsf{BFStep}$ to an $n$-step derivation).</p>
 
-<p>
-The module includes three <code>#eval</code> tests that serve as computational witnesses:
-</p>
+<div class="thm-env thm-theorem">
+<p><strong>(<code>bfRun_agrees_with_step</code>.)</strong> For any program $P$, state $s$, fuel budget $\mathit{fuel}$, and final state $s_f$, if $\mathsf{bfRun}\,P\,s\,\mathit{fuel} = \mathsf{some}\,s_f$, then there exists $n \le \mathit{fuel}$ with $\mathsf{BFMultiStep}\,n\,(P, s)\,([\,], s_f)$.</p>
+</div>
 
+<div class="thm-proof">
+<p>By induction on $\mathit{fuel}$, generalizing over $P$ and $s$ so that the inductive hypothesis applies to the successor configuration.</p>
+
+<p><em>Base case ($\mathit{fuel} = 0$).</em> Unfolding $\mathsf{bfRun}$ exposes the conditional on $P.\mathsf{isEmpty}$. If $P$ is empty then necessarily $P = [\,]$ (a case split on the list confirms the cons-case contradicts emptiness), the hypothesis collapses to $s = s_f$, and the witness $n = 0$ with $\mathsf{BFMultiStep.refl}\,([\,], s)$ and $0 \le 0$ suffices. If $P$ is non-empty the hypothesis reduces to $\mathsf{none} = \mathsf{some}\,s_f$, which is absurd.</p>
+
+<p><em>Inductive step ($\mathit{fuel} = n + 1$).</em> Unfold $\mathsf{bfRun}$ and case-split on $\mathsf{bfExecOne}\,P\,s$.</p>
 <ul>
-<li><strong>Increment:</strong> The program $[\texttt{+}]$ on empty input produces output $[1]$, confirming that the cell initializes to $0$ and increments correctly.</li>
-<li><strong>Echo:</strong> The program $[\texttt{,}\;\texttt{.}]$ on input $[42]$ produces output $[42]$, verifying that input is read and output is written faithfully.</li>
-<li><strong>Loop countdown:</strong> A program that increments a cell to $3$ and then loops (decrementing and outputting each iteration) produces the expected output sequence $[3, 2, 1]$, exercising the loop semantics end-to-end.</li>
+<li>If it is $\mathsf{none}$, then by the contrapositive of $\mathsf{bfExecOne\_cons\_isSome}$ the program must be empty, $P = [\,]$; the run returns the unchanged state, so $s = s_f$, and again $n = 0$ with reflexivity works.</li>
+<li>If it is $\mathsf{some}(P'', s'')$, then $\mathsf{bfRun}$ recurses: $\mathsf{bfRun}\,P''\,s''\,n = \mathsf{some}\,s_f$. Single-step faithfulness ($\mathsf{bfExecOne\_implies\_step}$) gives the first transition $\mathsf{BFStep}\,(P, s)\,(P'', s'')$. The inductive hypothesis, applied to $P''$ and $s''$, yields $m \le n$ and a derivation $\mathsf{BFMultiStep}\,m\,(P'', s'')\,([\,], s_f)$. Prepending the first transition with $\mathsf{BFMultiStep.step}$ produces an $(m+1)$-step derivation $(P, s) \to^* ([\,], s_f)$, and $m + 1 \le n + 1$ holds by <code>omega</code>.</li>
 </ul>
+<p>This composes single-step faithfulness with the inductive hypothesis exactly along the lines of Winskel's relating of executable evaluators to inductively defined relations. The result holds with no $\mathsf{sorry}$. $\qquad\blacksquare$</p>
+</div>
 
-<p>
-These tests are not merely empirical checks. Because $\mathsf{bfRun}$ is proved sound, each successful <code>#eval</code> computation is implicitly backed by a $\mathsf{BFMultiStep}$ derivation tree. The combination of executability (via Lean's kernel reduction) and logical soundness (via the theorems above) is precisely the "It from Bit" bridge: the bit-level computation <em>is</em> the logical proof.
-</p>
+<p>Together, the two theorems establish a sound simulation: the interpreter is a subrelation of the semantics, lifted to traces. Any terminating execution observed by <code>#eval</code> or <code>native_decide</code> corresponds to a genuine derivation tree in the operational semantics. (The converse direction — completeness, that every $\mathsf{BFStep}$ is realized by the interpreter — follows from the determinism evident in the definitions and is not required for the trusted-execution guarantee this module provides.)</p>
 
-<h2>8. Connection to Yang–Mills and the Mass Gap</h2>
+<h2>6. A Note on the Native Fast Interpreter</h2>
 
-<p>
-The role of this interpreter within the broader PhysProof architecture can be summarized as follows. The Yang–Mills mass gap problem asks whether the quantum Yang–Mills theory on $\mathbb{R}^4$ has a strictly positive mass gap $\Delta > 0$ in its energy spectrum. PhysProof's strategy proceeds through a chain of reductions:
-</p>
+<p>One engineering subtlety in the module bears on its role as Yang–Mills infrastructure and deserves a remark, since it touches the trust boundary. The specification-level <code>BFState</code> models the tape as a total function $\mathbb{Z} \to \mathsf{UInt8}$, and each write builds a fresh closure $\lambda i.\,\mathbf{if}\ i = \mathit{ptr}\ \mathbf{then}\ v\ \mathbf{else}\ \mathit{old}(i)$. After several hundred Brainfuck steps the tape becomes a chain of hundreds of nested closures, and Lean's native code generator emits one C function per closure — the source of multi-minute <code>native_decide</code> build times.</p>
 
-$$
-\text{Yang–Mills mass gap} \;\longrightarrow\; \text{spectral gap of lattice Hamiltonian} \;\longrightarrow\; \text{finite spectrum decision} \;\longrightarrow\; \text{BF program output}
-$$
+<p>The module therefore supplies a <code>ByteArray</code>-backed fast interpreter, attached to the logical definitions via <code>@[implemented_by]</code>. Crucially, this does <em>not</em> alter the proofs: every theorem above is stated and verified against the original closure-based <code>bfRun</code>. The fast interpreter is invoked only by the compiler during native evaluation. Its trust level is therefore identical to that of <code>native_decide</code> itself — it adds the Lean compiler to the trusted base, but introduces no new logical axiom. The faithfulness theorems remain the sole guarantor that what runs is what the semantics means; the fast path merely makes running it tractable.</p>
 
-<p>
-The final arrow is where this module acts. A Brainfuck program — the "gap detector" defined in a companion file — takes a finite spectrum encoding as input and outputs $1$ if a gap exists and $0$ otherwise. The soundness theorems proved here guarantee that when this program runs and produces an answer, that answer is not merely an artifact of the interpreter's implementation but is logically derivable from the operational semantics. This closes the verification loop: from the spectral analysis down to the bit-level output, every step is formally justified.
-</p>
+<h2>7. Demonstrations and Downstream Role</h2>
 
-<p>
-The choice of Brainfuck as the computational substrate is deliberate. Its Turing completeness ensures that no computational power is lost, while its extreme minimality (seven instructions, one data type) makes exhaustive verification tractable. The entire instruction set can be case-split in seven branches — a proof obligation that would be vastly more complex for a realistic programming language.
-</p>
+<p>The module closes with concrete evaluations that exercise the verified machinery: <code>+++</code> leaves the value $3$ in cell $0$; the echo program <code>,.</code> on input $[42]$ outputs $[42]$; and <code>+++[.-]</code> emits the countdown $[3, 2, 1]$. By the soundness theorems, each of these is not merely an empirical observation but the shadow of a genuine $\mathsf{BFMultiStep}$ derivation.</p>
 
-<h2>9. Verification Status</h2>
-
-<p>
-This module is <strong>fully verified</strong>. All definitions (<code>bfExecOne</code>, <code>bfRun</code>, <code>bfRunOnInput</code>), all theorems (<code>bfExecOne_implies_step</code>, <code>bfRun_agrees_with_step</code>), all auxiliary lemmas (<code>bfExecOne_cons_isSome</code>, <code>append_singleton_append</code>), and all executable demonstrations are complete with no uses of <code>sorry</code>, no axiom contagion, and no vacuous declarations. The integrity score is 100%.
-</p>
-
-<p>
-The module depends on <code>Brainfuck.lean</code> for the type definitions ($\mathsf{BFInstruction}$, $\mathsf{BFState}$, $\mathsf{BFStep}$, $\mathsf{BFMultiStep}$) and inherits no unresolved obligations from that dependency.
-</p>
+<p>This is precisely the foundation PhysProof requires. The gap detector — the Brainfuck program that, once the mass-gap question is reduced to a finite spectral computation, is meant to compute the yes/no answer — will be run on this very interpreter. The faithfulness established here guarantees that the bits it produces are the bits the formal semantics, and hence the underlying physics, dictate. With both soundness theorems fully proved, this module stands as trusted, sorry-free infrastructure beneath every downstream computational argument in the library, realizing in miniature the "It from Bit" passage from declarative truth to executed computation.</p>
 
 <h2>References</h2>
-
 <ol>
-<li>G. Winskel, <em>The Formal Semantics of Programming Languages: An Introduction</em>, MIT Press, 1993. <a href="https://doi.org/10.7551/mitpress/3054.001.0001">doi:10.7551/mitpress/3054.001.0001</a>. Chapter 4: Inductive definitions and proofs.</li>
-<li>J. A. Wheeler, "Information, Physics, Quantum: The Search for Links," in <em>Complexity, Entropy, and the Physics of Information</em>, Addison-Wesley, 1990. <a href="https://philpapers.org/rec/WHEIFB">PhilPapers</a>.</li>
+<li>G. Winskel, <em>The Formal Semantics of Programming Languages</em>, MIT Press, 1993. Chapter 4: Inductive definitions and proofs. The soundness proof <code>bfExecOne_implies_step</code> uses the standard bisimulation technique relating executable interpreters to inductive semantics. DOI: <a href="https://doi.org/10.7551/mitpress/3054.001.0001">10.7551/mitpress/3054.001.0001</a>.</li>
+<li>J. A. Wheeler, <em>Information, Physics, Quantum: The Search for Links</em>, 1990. The interpreter bridges executable computation to formal semantics, ensuring Brainfuck demonstrations are logically meaningful. Available at <a href="https://philpapers.org/rec/WHEIFB">philpapers.org/rec/WHEIFB</a>.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

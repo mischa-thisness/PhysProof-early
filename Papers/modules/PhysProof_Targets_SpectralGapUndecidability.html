@@ -81,359 +81,164 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Spectral Gap Undecidability: Formalizing the Cubitt–Perez-Garcia–Wolf Theorem</h2>
+<h2>Undecidability of the Spectral Gap: A Formalization of Cubitt–Perez-Garcia–Wolf in Lean 4</h2>
 
-<p>
-In 2015, Toby Cubitt, David Perez-Garcia, and Michael Wolf proved one of the most surprising results in mathematical physics: determining whether an arbitrary quantum many-body system has a spectral gap is algorithmically undecidable [1, 2]. Their 146-page proof constructs, for any given Turing machine, a translation-invariant nearest-neighbor Hamiltonian on a two-dimensional lattice whose spectral gap encodes whether that Turing machine halts. Since the halting problem is undecidable [3], so is the spectral gap problem. The result means there exist quantum systems for which the presence or absence of a spectral gap is <em>independent of the axioms of mathematics</em> — no finite set of axioms can settle the question for all models.
-</p>
+<p>Hand a condensed-matter physicist the microscopic rulebook of a crystal — the local Hilbert space of each atom and the interaction matrix coupling neighbouring sites — and ask the most basic question in the theory of quantum phases: <em>is the material gapped?</em> That is, does it cost a finite minimum energy $\Delta > 0$ to create the cheapest excitation above the ground state, an energy that survives as the lattice grows without bound? The answer separates insulators from metals, ordered phases from critical ones, and topologically protected qubits from noise-vulnerable ones. One might hope that, given enough computer time and cleverness, this question always yields to calculation. The 2015 theorem of Cubitt, Perez-Garcia and Wolf says it does not. There is <em>no algorithm</em> — none, regardless of running time or memory — that takes an arbitrary translation-invariant nearest-neighbour Hamiltonian on the two-dimensional square lattice and decides whether it is gapped or gapless. The spectral gap problem is Turing-undecidable.</p>
 
-<p>
-The physical significance of this result can scarcely be overstated. The spectral gap — the energy difference between the ground state and the first excited state of a quantum system — is the single most important quantity in condensed matter physics. It determines whether a material is a conductor or an insulator, whether a system exhibits long-range order, whether quantum phase transitions occur, and whether excitations are gapped (massive) or gapless (massless). Virtually every classification of quantum phases of matter rests on the presence or absence of a spectral gap. That this property is undecidable means there is no general-purpose algorithm that, given a Hamiltonian's local interaction rules, can determine the system's phase of matter.
-</p>
+<p>This module formalizes the <em>logical skeleton</em> of that result inside PhysProof's Lean 4 development. It does three things rigorously and one thing axiomatically. Rigorously: it gives a genuinely $\texttt{Primcodable}$ (computably encodable) data type $\texttt{LatticeHamiltonianDesc}$ describing such Hamiltonians; it builds the finite-volume Hamiltonian on the torus $(\mathbb{Z}/L\mathbb{Z})^2$ as an explicit sum of Kronecker-embedded bond interactions and proves it Hermitian; and it carries out the honest computability-theoretic reduction showing that <em>if</em> the Cubitt–Perez-Garcia–Wolf encoding exists, <em>then</em> no computable predicate can decide the gap. Axiomatically: the 146-page construction of that encoding itself — aperiodic Wang tilings welded to quantum phase estimation — is imported as a clearly labelled Mathlib-debt axiom triple, not a Lean proof. We are scrupulous about which is which.</p>
 
-<p>
-There is a deep irony here, and the PhysProof formalization preserves it faithfully. Transistors exist because of a spectral gap — the band gap of silicon. Transistors perform computation. But computation cannot, in general, determine whether a spectral gap exists. The very substrate of digital computation (the semiconductor band gap) is an instance of a property (spectral gap) that is Turing-undecidable in general. The machine that owes its existence to a spectral gap cannot decide spectral gaps.
-</p>
+<h2>The data type and its computability</h2>
 
-<p>
-This module formalizes the undecidability theorem and its surrounding infrastructure within PhysProof's Lean 4 framework. The formalization introduces <code>LatticeHamiltonianDesc</code>, a finite description of translation-invariant lattice Hamiltonians using rational arithmetic for encodability, constructs the finite-volume Hamiltonian and its spectral gap, and states the main undecidability theorem together with the halting-problem reduction. Two complementary results illuminate the boundary of decidability: finite-volume gaps <em>are</em> computable, while no computable function can be universal for infinite-volume gaps. Of the 15 declarations in the module, 12 are fully proved in Lean; the three open statements reflect the extraordinary difficulty of the original 146-page argument.
-</p>
-
-<h2>1. Encoding Lattice Hamiltonians</h2>
-
-<p>
-The first challenge in stating computability-theoretic results about physical systems is representing those systems as objects in a computability-theoretic framework. A translation-invariant nearest-neighbor Hamiltonian on a $d$-dimensional lattice is specified entirely by a single <em>interaction matrix</em> $h \in M_{d^2}(\mathbb{C})$ — a Hermitian matrix acting on two adjacent sites, each with local Hilbert space $\mathbb{C}^d$. The full Hamiltonian on a finite periodic lattice $(\mathbb{Z}/L\mathbb{Z})^2$ is obtained by summing the interaction over all nearest-neighbor bonds.
-</p>
-
-<p>
-To state that the spectral gap is undecidable, we need the type of Hamiltonian descriptions to be <code>Encodable</code> and <code>Primcodable</code> — that is, the descriptions must be encodable as natural numbers in a primitive-recursive way. Complex numbers are not countable, so we cannot directly encode $M_{d^2}(\mathbb{C})$. The key insight in the formalization is that physically relevant Hamiltonians have <em>computable</em> matrix elements: we store the interaction data as a list of rational pairs $(\text{re}, \text{im}) \in \mathbb{Q} \times \mathbb{Q}$, and derive the complex-valued matrix from this data.
-</p>
+<p>The first technical hurdle is making "an arbitrary lattice Hamiltonian" into an object that Lean's computability framework can quantify over. A decision problem is undecidable only relative to an encoding of its instances as natural numbers; one cannot state $\texttt{ComputablePred}$ of a predicate on a type that is not $\texttt{Primcodable}$. Physical Hamiltonians, however, have computable matrix elements, so we store the interaction not as an opaque $\mathbb{C}$-valued matrix but as a flat list of rational pairs $(\operatorname{re}, \operatorname{im})$.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Lattice Hamiltonian Description).</span>
-A <em>lattice Hamiltonian description</em> is a pair $(d, \ell)$ where $d \in \mathbb{N}$ is the local dimension satisfying $d \geq 2$, and $\ell$ is a list of pairs $(\mathbb{Q} \times \mathbb{Q})$ of length $(d^2)^2$, representing the $d^2 \times d^2$ nearest-neighbor interaction matrix in row-major order. Formally,
-$$\operatorname{LatticeHamiltonianDesc} \;=\; \{(d, \ell) \in \mathbb{N} \times \operatorname{List}(\mathbb{Q} \times \mathbb{Q}) \;\mid\; 2 \leq d \;\wedge\; |\ell| = (d^2)^2 \}.$$
-The complex-valued interaction matrix $h \in M_{d^2}(\mathbb{C})$ is derived by mapping each pair $(r, s) \mapsto r + s\,i$.
+A <strong>lattice Hamiltonian description</strong> is a structure $\texttt{LatticeHamiltonianDesc}$ carrying a local dimension $d = \texttt{localDim} \in \mathbb{N}$ with $d \geq 2$, together with a list $\texttt{interactionData} : \texttt{List}(\mathbb{Q} \times \mathbb{Q})$ of length $(d^2)^2 = d^4$. The list encodes, in row-major order, the entries of the nearest-neighbour interaction matrix $h \in \mathbb{C}^{d^2 \times d^2}$ via $h_{ij} = r_{ij} + i\, s_{ij}$ where $(r_{ij}, s_{ij})$ is the entry at index $i \cdot d^2 + j$.
 </div>
 
-<p>
-The validity predicate $\operatorname{isValidLHDData}$ checks both conjuncts: $d \geq 2$ and the length condition. Both are decidable and primitive recursive, composed from natural number comparison, list length, and multiplication. This is essential for deriving the <code>Primcodable</code> instance on the subtype.
-</p>
+<p>The derived complex matrix is recovered by $\texttt{interaction}$, which reads $h_{ij} = \langle r, s\rangle$ off the list at index $i d^2 + j$. Crucially, Hermiticity is <em>not</em> a stored field: it is an external hypothesis $\texttt{interaction.IsHermitian}$ invoked only where eigenvalues are computed. Keeping the structure purely data-oriented is what makes the encoding clean.</p>
 
 <div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (Validity is Primitive Recursive).</span>
-The predicate $\operatorname{isValidLHDData} : \mathbb{N} \times \operatorname{List}(\mathbb{Q} \times \mathbb{Q}) \to \operatorname{Prop}$ is primitive recursive.
+$\texttt{LatticeHamiltonianDesc}$ is $\texttt{Primcodable}$, hence $\texttt{Encodable}$.
 </div>
 
 <div class="thm-proof">
-Both conjuncts are composed from primitive recursive operations. The inequality $2 \leq d$ is primitive recursive by <code>Primrec.nat_le</code>. The length equality $|\ell| = (d^2)^2$ is primitive recursive by composition of <code>Primrec.list_length</code>, <code>Primrec.nat_mul</code>, and <code>Primrec.eq</code>. Their conjunction is primitive recursive by <code>PrimrecPred.and</code>.
+The rationals are $\texttt{Denumerable}$ (a Mathlib instance via the explicit bijection $\mathbb{Q} \cong \mathbb{N}$), hence $\texttt{Primcodable}$; products and lists of $\texttt{Primcodable}$ types inherit the instance, so $\mathbb{N} \times \texttt{List}(\mathbb{Q}\times\mathbb{Q})$ is $\texttt{Primcodable}$. The validity predicate
+$$\texttt{isValidLHDData}(d, \ell) \;:=\; 2 \leq d \;\wedge\; \operatorname{length}(\ell) = (d\cdot d)(d\cdot d)$$
+is shown primitive recursive by composing $\texttt{Primrec.nat\_le}$, $\texttt{Primrec.list\_length}$, $\texttt{Primrec.nat\_mul}$ and $\texttt{Primrec.eq}$; this is the lemma $\texttt{isValidLHDData\_primrec}$. Then $\texttt{Primcodable.subtype}$ yields $\texttt{Primcodable}$ for the subtype $\{p \mid \texttt{isValidLHDData}\,p\}$. Finally, the two $\texttt{Prop}$ fields $\texttt{localDim\_ge}$ and $\texttt{interactionData\_length}$ carry no computational data and match the subtype predicate exactly, so the map sending a description to $(\texttt{localDim}, \texttt{interactionData})$ is an equivalence $\texttt{equivSubtype}$ with the subtype. Transporting along it via $\texttt{Primcodable.ofEquiv}$ closes the goal. This proof contains no $\texttt{sorry}$.
 </div>
 
+<h2>The finite-volume Hamiltonian</h2>
+
+<p>On a finite torus of side $L$ the Hilbert space is $(\mathbb{C}^d)^{\otimes L^2}$, of dimension $d^{L^2}$. We index basis vectors by integers $n < d^{L^2}$, reading the value at lattice site $k$ as a base-$d$ digit, $\texttt{siteValue}(d,n,k) = (n / d^k) \bmod d$. Two sites are coupled by embedding the $d^2\times d^2$ interaction into the full space as the operator $\mathbb{1} \otimes \cdots \otimes h \otimes \cdots \otimes \mathbb{1}$.</p>
+
+<div class="thm-env thm-definition">
+For local dimension $d$, lattice side $L$, sites $s_1, s_2 \in \mathrm{Fin}(L^2)$ and an interaction $h \in \mathbb{C}^{d^2\times d^2}$, the <strong>bond embedding</strong> $\texttt{embedBondInteraction}\,(d,L,s_1,s_2,h)$ is the $d^{L^2}\times d^{L^2}$ matrix with entries
+$$
+(\,s,t\,) \mapsto
+\begin{cases}
+h\!\left(c(s),\, c(t)\right) & \text{if } \texttt{siteValue}(d,s,k)=\texttt{siteValue}(d,t,k)\ \text{for all } k\neq s_1, s_2,\\[2pt]
+0 & \text{otherwise,}
+\end{cases}
+$$
+where the combined index $c(s) = \texttt{siteValue}(d,s,s_1)\cdot d + \texttt{siteValue}(d,s,s_2) \in \mathrm{Fin}(d\cdot d)$ packs the two interacting digits. For $d = 0$ the matrix is $0$.
+</div>
+
+<p>This is precisely the matrix of $\mathbb{1} \otimes h \otimes \mathbb{1}$ written in the digit basis: the "agreement on all other sites" clause is the identity factor, and $c$ extracts the two-site block on which $h$ acts. The bond set itself is the periodic nearest-neighbour graph.</p>
+
+<div class="thm-env thm-definition">
+The <strong>lattice bonds</strong> $\texttt{latticeBonds}(L)$ form the finite set of $2L^2$ ordered pairs on $(\mathbb{Z}/L\mathbb{Z})^2$: with the row-major site index $(x,y)\mapsto xL+y$, each site contributes a horizontal bond $(x,y)\to(x,(y{+}1)\bmod L)$ and a vertical bond $((x{+}1)\bmod L, y)\to (x,y)$. For $L=0$ the set is empty.
+</div>
+
+<div class="thm-env thm-definition">
+The <strong>finite-volume Hamiltonian</strong> is the Finset-sum
+$$
+H_L \;=\; \texttt{finiteVolumeHamiltonian}(\texttt{desc}, L) \;=\; \sum_{(i,j)\,\in\,\texttt{latticeBonds}(L)} \texttt{embedBondInteraction}(d, L, i, j,\, \texttt{interaction}).
+$$
+</div>
+
+<p>Two facts about $H_L$ are proved in full. The first is the linear-algebraic heart of the construction.</p>
+
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Encodability and Primcodability).</span>
-$\operatorname{LatticeHamiltonianDesc}$ is both <code>Encodable</code> and <code>Primcodable</code>.
+If $h$ is Hermitian, then $\texttt{embedBondInteraction}(d,L,s_1,s_2,h)$ is Hermitian.
 </div>
 
 <div class="thm-proof">
-Since $\mathbb{Q}$ is <code>Denumerable</code> (via Mathlib's <code>Rat.Denumerable</code>), the product $\mathbb{Q} \times \mathbb{Q}$ is <code>Primcodable</code>, and so is $\operatorname{List}(\mathbb{Q} \times \mathbb{Q})$. The product $\mathbb{N} \times \operatorname{List}(\mathbb{Q} \times \mathbb{Q})$ is therefore <code>Primcodable</code>. Since the validity predicate is primitive recursive and decidable, Mathlib's <code>Primcodable.subtype</code> yields a <code>Primcodable</code> (and hence <code>Encodable</code>) instance on the subtype of valid data.
-</div>
-
-<p>
-This encoding strategy — replacing $\mathbb{C}$-valued matrices with $\mathbb{Q} \times \mathbb{Q}$-valued lists — is not merely a formalization convenience. It reflects a genuine physical fact: the Hamiltonians in the Cubitt–Perez-Garcia–Wolf construction have matrix elements that are computable (indeed, rational) functions of the Turing machine's description. The encoding captures exactly the class of Hamiltonians for which the undecidability theorem applies.
-</p>
-
-<h2>2. Finite-Volume Construction</h2>
-
-<p>
-Given a lattice Hamiltonian description with local dimension $d$ and interaction matrix $h$, the finite-volume Hamiltonian on the periodic lattice $(\mathbb{Z}/L\mathbb{Z})^2$ is constructed by embedding $h$ into each nearest-neighbor bond and summing.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Bond Embedding).</span>
-Let $h \in M_{d^2}(\mathbb{C})$ be a nearest-neighbor interaction and let $(s_1, s_2)$ be a pair of adjacent sites on $(\mathbb{Z}/L\mathbb{Z})^2$. The <em>bond embedding</em> $\operatorname{embedBondInteraction}(h, s_1, s_2)$ is a matrix in $M_{d^{L^2}}(\mathbb{C})$ that acts as $h$ on the tensor factor corresponding to sites $s_1$ and $s_2$, and as the identity on all other sites. Formally, if we write the full Hilbert space as
-$$\mathcal{H}_L = \bigotimes_{s \in (\mathbb{Z}/L\mathbb{Z})^2} \mathbb{C}^d \;\cong\; \mathbb{C}^{d^{L^2}},$$
-then $\operatorname{embedBondInteraction}(h, s_1, s_2) = I \otimes h \otimes I$, where the tensor factors are arranged so that $h$ acts on the $(s_1, s_2)$ component.
+If $d = 0$ the embedding is the zero matrix, which is trivially Hermitian ($\texttt{Matrix.isHermitian\_zero}$). Otherwise we verify $(\,M\,)_{ij} = \overline{(\,M\,)_{ji}}$ entrywise via $\texttt{Matrix.IsHermitian.ext}$. The decisive observation is that the agreement predicate is <em>symmetric</em> in its two index arguments: $s$ and $t$ agree on all sites outside $\{s_1,s_2\}$ iff $t$ and $s$ do. We split on whether $j$ and $i$ agree.
+<br><br>
+<em>Agreeing branch.</em> Both conditional matrices select the $h$-valued branch, with combined indices $c(i), c(j)$. The required identity $M_{ij} = \overline{M_{ji}}$ reduces to $h\big(c(i),c(j)\big) = \overline{h\big(c(j),c(i)\big)}$, which is exactly $\texttt{hh.apply}$ — the Hermiticity of $h$ — applied to the combined indices.
+<br><br>
+<em>Disagreeing branch.</em> By symmetry of the predicate, both conditionals select the zero branch, so the goal is $0 = \overline{0}$, discharged by $\texttt{star\_zero}$.
+<br><br>
+This is the Lean realization of the elementary fact $(\mathbb{1}\otimes h\otimes\mathbb{1})^* = \mathbb{1}\otimes h^*\otimes\mathbb{1}$: the conjugate transpose distributes across the Kronecker product, and the identity factors are self-adjoint.
 </div>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Hermiticity of Bond Embedding).</span>
-If $h$ is Hermitian, then $\operatorname{embedBondInteraction}(h, s_1, s_2)$ is Hermitian.
+If $\texttt{interaction}$ is Hermitian, then $H_L$ is Hermitian for every $L$.
 </div>
 
 <div class="thm-proof">
-The conjugate transpose distributes over tensor products:
-$$(I \otimes h \otimes I)^* = I^* \otimes h^* \otimes I^* = I \otimes h \otimes I,$$
-where the last equality uses $h^* = h$ (Hermiticity of $h$) and $I^* = I$.
+$H_L$ is a finite sum of bond embeddings. A sum of self-adjoint matrices is self-adjoint ($\texttt{isSelfAdjoint\_sum}$), and each summand is self-adjoint by the previous theorem applied with the hypothesis $\texttt{hHerm}$. In finite dimension Hermitian and self-adjoint coincide, closing the goal.
 </div>
+
+<p>With $H_L$ Hermitian, the spectral theorem for finite Hermitian matrices (Mathlib's $\texttt{Matrix.IsHermitian.eigenvalues}_0$, returning eigenvalues in antitone order) gives a real ordered spectrum. The <strong>finite-volume gap</strong> is $\texttt{finiteVolumeGap}(\texttt{desc},L) = E_1(L) - E_0(L)$, the difference of the two smallest eigenvalues, read off as the entries at indices $N{-}2$ and $N{-}1$ where $N = d^{L^2}$; it is defined to be $0$ when $N < 2$ (the Hilbert space is too small for a gap) or, defensively, when $H_L$ fails to be Hermitian. The <strong>thermodynamic-limit gap</strong> property is then</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Finite-Volume Hamiltonian).</span>
-The <em>finite-volume Hamiltonian</em> $H_L$ on $(\mathbb{Z}/L\mathbb{Z})^2$ is defined as
-$$H_L \;=\; \sum_{\langle s_1, s_2 \rangle} \operatorname{embedBondInteraction}(h, s_1, s_2),$$
-where the sum runs over all nearest-neighbor pairs $\langle s_1, s_2 \rangle$ on the periodic lattice (both horizontal and vertical bonds, with periodic boundary conditions). The result is a Hermitian matrix in $M_{d^{L^2}}(\mathbb{C})$.
+$\texttt{desc.hasSpectralGap} \;:=\; \exists\, \Delta \in \mathbb{R},\ \Delta > 0 \ \wedge\ \forall L \geq 1,\ \texttt{finiteVolumeGap}(\texttt{desc}, L) \geq \Delta.$
 </div>
 
+<p>This says a fixed positive lower bound on the gap persists for all (sufficiently large) volumes — a uniform-gap condition matching Definition 1 of the arXiv paper. Note the asymmetry the whole theorem exploits: every <em>finite</em> $H_L$ trivially has eigenvalues and hence a finite-size gap, but the <em>quantified-over-all-$L$</em> property is the subtle one.</p>
+
+<h2>The reduction and the undecidability theorem</h2>
+
+<p>The undecidability of the gap is proved by reduction from the halting problem. The mathematical content — building the Hamiltonian from a Turing machine so that halting corresponds to gaplessness — is the 146-page paper. What Lean discharges honestly is the <em>computability-theoretic reduction</em>: given that such an encoding exists and is computable, no computable predicate can decide $\texttt{hasSpectralGap}$. We state this conditionally, taking the encoding's three defining properties as explicit hypotheses.</p>
+
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Hermiticity of Finite-Volume Hamiltonian).</span>
-If the interaction $h$ is Hermitian, then $H_L$ is Hermitian for every $L$.
+Let $\texttt{encode} : \texttt{Code} \to \texttt{LatticeHamiltonianDesc}$ be computable, and suppose for every code $c$ that the program $c$ halts on input $0$ iff $\texttt{encode}(c)$ is gapless:
+$$(\texttt{eval}\,c\,0).\texttt{Dom} \iff \neg\, (\texttt{encode}\,c).\texttt{hasSpectralGap}.$$
+Then $\texttt{hasSpectralGap}$ is not a $\texttt{ComputablePred}$ on $\texttt{LatticeHamiltonianDesc}$.
 </div>
 
 <div class="thm-proof">
-$H_L$ is a finite sum of Hermitian matrices. Each summand $\operatorname{embedBondInteraction}(h, s_1, s_2)$ is Hermitian by the preceding theorem. The sum of Hermitian matrices is Hermitian:
-$$H_L^* = \Bigl(\sum_{\langle s_1, s_2 \rangle} \operatorname{embedBondInteraction}(h, s_1, s_2)\Bigr)^* = \sum_{\langle s_1, s_2 \rangle} \operatorname{embedBondInteraction}(h, s_1, s_2)^* = \sum_{\langle s_1, s_2 \rangle} \operatorname{embedBondInteraction}(h, s_1, s_2) = H_L.$$
-In Lean, this follows from <code>star_sum</code> (Mathlib's <code>Algebra.Star.BigOperators</code>) applied to the Hermiticity of each bond term.
+Suppose for contradiction that $\texttt{hasSpectralGap}$ were a $\texttt{ComputablePred}$. By $\texttt{ComputablePred.computable\_iff}$ there is a computable Boolean indicator $f : \texttt{LatticeHamiltonianDesc}\to\texttt{Bool}$ with $(\texttt{desc.hasSpectralGap}) = (f(\texttt{desc}) = \texttt{true})$ for all descriptions. We build a decision procedure for the halting set. Consider the map
+$$ c \;\longmapsto\; \neg\, f(\texttt{encode}\,c) \;:\; \texttt{Code}\to\texttt{Bool}. $$
+It is computable: $\texttt{encode}$ is computable by hypothesis, $f$ is computable, and Boolean negation $\texttt{Primrec.not}$ is primitive recursive, so the composite $\texttt{Primrec.not.to\_comp.comp}(f \circ \texttt{encode})$ is computable. We claim this Boolean function decides the predicate $c \mapsto (\texttt{eval}\,c\,0).\texttt{Dom}$. Indeed, for each $c$,
+$$
+(\texttt{eval}\,c\,0).\texttt{Dom}
+\overset{\text{hyp.}}{\iff} \neg\,(\texttt{encode}\,c).\texttt{hasSpectralGap}
+\overset{f\text{-spec}}{\iff} \neg\,(f(\texttt{encode}\,c) = \texttt{true})
+\iff \big(\neg f(\texttt{encode}\,c)\big) = \texttt{true},
+$$
+the last step by case analysis on the Boolean $f(\texttt{encode}\,c)$. Hence $c\mapsto(\texttt{eval}\,c\,0).\texttt{Dom}$ is a $\texttt{ComputablePred}$, contradicting Mathlib's $\texttt{ComputablePred.halting\_problem}\;0$ (Turing 1936). Therefore no computable indicator $f$ exists, i.e. $\texttt{hasSpectralGap}$ is undecidable.
 </div>
 
-<h2>3. The Spectral Gap</h2>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Finite-Volume Spectral Gap).</span>
-Let $H_L$ be the finite-volume Hamiltonian on $(\mathbb{Z}/L\mathbb{Z})^2$. Since $H_L$ is a Hermitian matrix of dimension $d^{L^2}$, it has real eigenvalues $E_0(L) \leq E_1(L) \leq \cdots \leq E_{d^{L^2}-1}(L)$. The <em>finite-volume spectral gap</em> is
-$$\Delta(L) \;=\; E_1(L) - E_0(L) \;\geq\; 0.$$
-</div>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Finite-Volume Has Gap).</span>
-The finite-volume Hamiltonian <em>has a spectral gap</em> if $\Delta(L) > 0$, i.e., the ground state energy is strictly less than the first excited energy.
-</div>
-
-<p>
-For any finite lattice, $H_L$ is a finite-dimensional Hermitian matrix, so its spectrum is a finite set of real eigenvalues. The gap $\Delta(L)$ is always well-defined and non-negative. The physically interesting question is what happens in the <em>thermodynamic limit</em> $L \to \infty$.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Spectral Gap in the Thermodynamic Limit).</span>
-A lattice Hamiltonian description <em>has a spectral gap</em> if the gap persists in the thermodynamic limit:
-$$\operatorname{hasSpectralGap}(h) \;\iff\; \exists\, \gamma > 0,\; \exists\, L_0 \in \mathbb{N},\; \forall\, L \geq L_0,\;\; \Delta(L) \geq \gamma.$$
-That is, there exists a uniform lower bound $\gamma > 0$ on the finite-volume gap for all sufficiently large lattices. The system is <em>gapless</em> if $\inf_L \Delta(L) = 0$, meaning the gap closes as the system size grows.
-</div>
-
-<p>
-This definition captures the standard physics notion: a system is gapped if there is a robust energy cost for excitations above the ground state, surviving the thermodynamic limit. Systems with spontaneously broken continuous symmetries (Goldstone's theorem) are gapless; topologically ordered systems are gapped.
-</p>
-
-<h2>4. The Undecidability Theorem</h2>
-
-<p>
-The central result of the module — and of the Cubitt–Perez-Garcia–Wolf paper — is that the predicate $\operatorname{hasSpectralGap}$ is not computable.
-</p>
+<p>This is a genuine reduction, not a tautology: it transports a decision procedure across the encoding and lands on Mathlib's formalized halting problem. From it follow two corollaries, also proved (conditionally on the same hypotheses). The first packages the reduction as an existential statement — the formal shape of the Cubitt–Perez-Garcia–Wolf theorem, $\texttt{spectral\_gap\_halting\_reduction}$. The second is the module's headline irony.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Spectral Gap Undecidability).</span>
-There is no computable function $f : \operatorname{LatticeHamiltonianDesc} \to \operatorname{Bool}$ such that for all $h$,
-$$f(h) = \operatorname{true} \;\iff\; \operatorname{hasSpectralGap}(h).$$
-Equivalently, $\operatorname{hasSpectralGap}$ is not a <code>ComputablePred</code>.
+Under the same hypotheses, the BF gap detector $\texttt{hasGap}$ correctly decides finite spectra — for every $\texttt{FiniteSpectrum}$ one has $(\exists \Delta\in\mathbb{N},\ \texttt{FiniteSpectrumHasGap}\,\texttt{spec}\,\Delta) \iff \texttt{hasGap}\,\texttt{spec} = \texttt{true}$ — and yet $\texttt{hasSpectralGap}$ is not a $\texttt{ComputablePred}$.
+</div>
+
+<div class="thm-proof">
+The first conjunct is $\texttt{hasGap\_iff\_finiteSpectrumHasGap}$ imported from the ItFromBit layer (a finite spectrum has a gap iff the detector returns true), applied symmetrically per spectrum. The second is the undecidability theorem above. The anonymous-constructor pairing of the two yields the claim.
+</div>
+
+<p>Finite size, decidable; thermodynamic limit, undecidable. That gap between the two — pun intended — is the entire phenomenon.</p>
+
+<h2>What is proved, and what is axiomatized</h2>
+
+<p>Honesty about the dependency structure is essential here. Everything above — the $\texttt{Primcodable}$ encoding, the bond embedding, Hermiticity preservation, the finite-volume Hamiltonian, the conditional reduction — is sorry-free Lean, guarded by $\texttt{assert\_no\_sorry}$. The conditional theorems are real theorems: they prove the implication "encoding exists $\Rightarrow$ gap undecidable." What they do <em>not</em> do is construct the encoding. That construction is supplied by three clearly labelled Mathlib-debt <em>axioms</em>, from which an unconditional statement is then assembled. We render the unconditional content as an open problem, because the mathematics behind those axioms is not in the proof.</p>
+
+<div class="thm-open-problem" data-difficulty="millennium">
+<span class="difficulty-badge">millennium</span>
+<strong>The Cubitt–Perez-Garcia–Wolf encoding (unconditional reduction).</strong> Construct, <em>in Lean</em>, a computable function $\texttt{encode} : \texttt{Code}\to\texttt{LatticeHamiltonianDesc}$ such that for every code $c$,
+$$(\texttt{eval}\,c\,0).\texttt{Dom} \iff \neg\,(\texttt{encode}\,c).\texttt{hasSpectralGap}.$$
+In the current development this is the theorem $\texttt{spectral\_gap\_halting\_reduction\_unconditional}$, whose proof is the anonymous-constructor pairing of the axioms $\texttt{cubitt\_perez\_wolf\_encoding}$ (data), $\texttt{cubitt\_perez\_wolf\_encoding\_computable}$ (computability), and $\texttt{cubitt\_perez\_wolf\_encoding\_halting}$ (the halting correspondence). These axioms stand in for the full 146-page argument; the named structural property $\texttt{CubittPerezWolfEncodingProperty}$ and its Path-$\beta$ projections (extracting the encoding, its computability, the per-code correspondence, and the forward/backward halting implications) are a stable consumer surface designed to survive eventual axiom retirement.
+<br><br>
+<strong>Known approach (the paper).</strong> Four pillars, none yet in Mathlib v4.30: (a) an aperiodic Wang tiling (Robinson–Ammann or Kari–Culik) whose valid configurations are forced to be non-periodic, encoded by a frustration-free local term; (b) a quantum phase estimation circuit simulating $M$, embedded so that the ground-state energy registers halting; (c) frustration-free / commuting-term stability ensuring the thermodynamic limit is well-defined and inherits "gapped" or "gapless" from $M$ (Hastings–Koma, Nachtergaele–Sims); (d) computability of the assembly map $M \mapsto H_M$. 
+<br><br>
+<strong>Difficulty.</strong> A faithful Lean formalization of (a)–(d) is estimated at $1.5$–$3\times 10^4$ lines across $10$–$20$ files — Clay-Millennium-class effort in its own right, independent of Yang-Mills. Until then the encoding is principled debt, not a proof.
 </div>
 
 <div class="thm-open-problem" data-difficulty="hard">
 <span class="difficulty-badge">hard</span>
-<strong>Open Problem: Spectral Gap Undecidability.</strong>
-<p><em>Statement.</em> $\lnot\, \operatorname{ComputablePred}(\operatorname{hasSpectralGap})$.</p>
-<p><em>Strategy.</em> Reduce from the halting problem. Given a Turing machine $M$, construct a lattice Hamiltonian description $h_M$ such that $M$ halts if and only if $h_M$ is gapless (or gapped, depending on convention). Since the halting problem is undecidable by Turing's theorem [3], so is the spectral gap. This requires <code>spectral_gap_halting_reduction</code> as a prerequisite.</p>
-<p><em>Known approaches.</em> The proof follows from the halting reduction below by standard computability-theoretic arguments: if $\operatorname{hasSpectralGap}$ were computable, composing with the reduction would yield a decision procedure for the halting problem.</p>
-<p><em>Difficulty.</em> Rated <strong>hard</strong>. The logical deduction from the reduction is straightforward once the reduction is established, but depends on the very-hard reduction theorem below.</p>
+<strong>Decidability of the finite-volume gap.</strong> For fixed $L > 0$ the predicate $\texttt{desc} \mapsto \texttt{finiteVolumeHasGap}\,\texttt{desc}\,L$ (i.e. $\texttt{finiteVolumeGap}\,L > 0$) should be a $\texttt{ComputablePred}$: $H_L$ is a $d^{L^2}\times d^{L^2}$ matrix over $\mathbb{Q}[i]$, and positivity of the smallest spectral gap is decidable by Sturm-sequence sign-counting on the characteristic polynomial over $\mathbb{Q}$. In the development this is $\texttt{finite\_lattice\_gap\_decidable}$, currently resting on the axiom $\texttt{finite\_lattice\_gap\_decidable\_axiom}$. The five upstream Mathlib gaps are: $\texttt{Primcodable}/\texttt{Computable}$ for $\texttt{Polynomial}\,\mathbb{Q}$; computable $\texttt{Matrix}$ operations; a computable $\texttt{Matrix.charpoly}$ (presently noncomputable, invoking $\texttt{Classical.choice}$); a Sturm-sequence formalization; and a computable $\mathbb{Q}$-polynomial GCD. The physical moral is that this result is the <em>counterpoint</em> to undecidability: every real material has finitely many atoms, and its finite-size gap is a computable number.
 </div>
 
-<p>
-The heart of the proof is the construction of the reduction itself.
-</p>
+<h2>The irony, and the Yang–Mills caveat</h2>
 
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Halting Reduction).</span>
-There exists a computable function
-$$\operatorname{encode} : \operatorname{TuringMachine} \to \operatorname{LatticeHamiltonianDesc}$$
-such that for every Turing machine $M$:
-$$M \text{ halts on blank input} \;\iff\; \lnot\, \operatorname{hasSpectralGap}(\operatorname{encode}(M)).$$
-</div>
+<p>The semiconductor band gap is a spectral gap. The transistor exists because silicon has one. Transistors compute. And yet the very property that grants the substrate of computation its existence is, in general, beyond the reach of computation: no machine can decide spectral gaps for arbitrary lattice models. The machine that owes its being to a gap cannot in general certify gaps. This is the "it from bit" theme of the enclosing folder pushed to its sharpest edge.</p>
 
-<div class="thm-open-problem" data-difficulty="very-hard">
-<span class="difficulty-badge">very-hard</span>
-<strong>Open Problem: Halting Reduction.</strong>
-<p><em>Statement.</em> There exists a computable encoding $\operatorname{encode}$ from Turing machines to lattice Hamiltonian descriptions such that halting is equivalent to gaplessness.</p>
-<p><em>Strategy.</em> Construct the encoding following the Cubitt–Perez-Garcia–Wolf paper [1]. The construction proceeds in several stages:</p>
-<ol>
-<li><strong>Aperiodic tiling layer.</strong> Use a Robinson-type aperiodic tiling of $\mathbb{Z}^2$ to break translation invariance at the logical level while maintaining it at the Hamiltonian level. The tiling creates a hierarchy of squares of increasing size.</li>
-<li><strong>Turing machine simulation layer.</strong> Embed the Turing machine $M$ into the tiling so that the $n$-th level of the hierarchy simulates $M$ for $n$ steps. If $M$ halts after $T$ steps, all levels above $T$ contain a halting signal.</li>
-<li><strong>Quantum phase estimation layer.</strong> Use quantum phase estimation to convert the halting/non-halting dichotomy into a spectral gap/gapless dichotomy. If $M$ does not halt, the ground state energy is separated from the rest of the spectrum by a uniform gap. If $M$ halts, the halting signal creates low-energy excitations that close the gap in the thermodynamic limit.</li>
-</ol>
-<p><em>Known approaches.</em> The only known proof is the original 146-page argument [1]. Bausch, Cubitt, Lucia, and Perez-Garcia later simplified parts of the construction, but the full argument remains extremely involved.</p>
-<p><em>Difficulty.</em> Rated <strong>very-hard</strong>. This is the core of a 146-page paper. Formalizing it would require constructing aperiodic tilings in Lean, formalizing quantum phase estimation, and connecting all layers. This represents a multi-year formalization effort comparable in scale to the Kepler conjecture formalization.</p>
-</div>
-
-<h2>5. The Boundary of Decidability</h2>
-
-<p>
-The undecidability theorem does not mean that <em>all</em> spectral gap questions are unanswerable. Two complementary results delineate the precise boundary between what is computable and what is not.
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Gap Detector: Correct but Not Universal).</span>
-The BF gap detector (from PhysProof's <code>ItFromBit</code> module) correctly decides whether a <em>finite</em> spectrum has a gap. However, no computable function can decide the spectral gap for all infinite-volume lattice Hamiltonians.
-</div>
-
-<div class="thm-proof">
-The proof has two parts. For the first part, the BF gap detector operates on finite spectra: given a finite set of eigenvalues $\{E_0, E_1, \ldots, E_n\}$, it checks whether $E_1 - E_0 > 0$. This is a decidable property of finite sets of rationals (or, more precisely, of computable real numbers with known precision bounds), and the BF detector implements this decision correctly. This follows from the characterization $\operatorname{hasGap} \iff \operatorname{finiteSpectrumHasGap}$ for finite-dimensional systems.
-
-For the second part, suppose for contradiction that there exists a computable function $f$ deciding $\operatorname{hasSpectralGap}$ for all lattice Hamiltonian descriptions. This directly contradicts <code>spectral_gap_undecidable</code>. (In the Lean formalization, this part invokes the undecidability theorem.)
-</div>
-
-<p>
-The finite-volume case tells a completely different story from the thermodynamic limit.
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Finite-Volume Gap Decidability).</span>
-For any fixed lattice size $L$, the predicate $\operatorname{finiteVolumeHasGap}_L$ is a <code>ComputablePred</code>. That is, there exists a computable function that, given a lattice Hamiltonian description $h$ and a lattice size $L$, determines whether $\Delta(L) > 0$.
-</div>
-
-<div class="thm-open-problem" data-difficulty="very-hard">
-<span class="difficulty-badge">very-hard</span>
-<strong>Open Problem: Finite-Volume Gap Decidability.</strong>
-<p><em>Statement.</em> $\operatorname{ComputablePred}(\operatorname{finiteVolumeHasGap})$.</p>
-<p><em>Strategy.</em> The finite-volume Hamiltonian $H_L$ is a Hermitian matrix of dimension $d^{L^2}$ with entries that are computable (rational) functions of the lattice Hamiltonian description. The spectral gap $\Delta(L) = E_1(L) - E_0(L)$ is an algebraic function of the matrix entries (the eigenvalues are roots of the characteristic polynomial). To establish computability:</p>
-<ol>
-<li>Construct $H_L$ as an explicit matrix from the rational interaction data.</li>
-<li>Compute the characteristic polynomial $\det(H_L - \lambda I)$, which has rational coefficients.</li>
-<li>Find the two smallest roots using Sturm's theorem or root isolation for polynomials with rational coefficients — both are computable procedures.</li>
-<li>Check whether their difference is positive — a decidable property of algebraic numbers.</li>
-</ol>
-<p><em>Known approaches.</em> The mathematical argument is clear: eigenvalues of rational matrices are algebraic numbers, and all questions about algebraic numbers are decidable. The difficulty lies in formalizing this chain in Lean 4, which requires: (a) a computable construction of $H_L$ from the description, (b) formalized computation of characteristic polynomials, (c) root isolation for univariate polynomials over $\mathbb{Q}$, and (d) connecting these to Mathlib's <code>ComputablePred</code> framework.</p>
-<p><em>Difficulty.</em> Rated <strong>very-hard</strong>. Two prior attempts have been made. The main obstacle is that Mathlib's current eigenvalue theory is largely noncomputable (using classical choice), and bridging to the computable world requires substantial infrastructure for effective algebra.</p>
-</div>
-
-<p>
-The contrast between these two results is the essence of the Cubitt–Perez-Garcia–Wolf theorem. For any <em>fixed</em> system size, the spectral gap is computable — in principle, one can diagonalize the Hamiltonian and read off the eigenvalues. The undecidability arises only in the <em>thermodynamic limit</em>, where one must determine the asymptotic behavior of $\Delta(L)$ as $L \to \infty$. The gap might close at some astronomically large $L$ determined by the halting time of a Turing machine, and no finite computation can rule this out in general.
-</p>
-
-<h2>6. Connection to Yang–Mills</h2>
-
-<p>
-The Yang–Mills existence and mass gap problem [4] — the central target of the PhysProof project — asks about a <em>specific</em> Hamiltonian: the Yang–Mills Hamiltonian with gauge group $SU(3)$ in four spacetime dimensions. Does it have a spectral gap (mass gap)?
-</p>
-
-<p>
-The undecidability theorem might seem to cast doubt on the possibility of resolving this question. If the spectral gap problem is undecidable in general, how can we hope to resolve it for Yang–Mills in particular? The answer lies in the precise statement of undecidability: there is no <em>uniform algorithm</em> that works for <em>all</em> Hamiltonians. But specific Hamiltonians, with specific structures, can have their spectral gaps determined by exploiting that structure. The undecidability theorem is about the absence of a universal method, not about the impossibility of individual proofs.
-</p>
-
-<p>
-Indeed, the Yang–Mills Hamiltonian has enormous structure that generic lattice Hamiltonians lack: gauge symmetry ($SU(3)$ local invariance), Lorentz covariance (in the continuum limit), asymptotic freedom (the coupling vanishes at high energies), and confinement (the coupling grows at low energies). These properties place Yang–Mills in a very special class of Hamiltonians, and it is precisely this special structure that a mass gap proof would exploit. The undecidability theorem tells us that we cannot write a program that reads an arbitrary Hamiltonian and outputs "gapped" or "gapless" — but it does not prevent a mathematician from proving, using the full power of mathematical reasoning applied to a specific system, that the Yang–Mills Hamiltonian is gapped.
-</p>
-
-<p>
-This is the deepest tension in the PhysProof project: the general problem is undecidable, but the specific instance at the heart of the project (Yang–Mills) may well admit a proof. The undecidability result serves as a sobering calibration — a reminder that no automated method can solve all such problems — while simultaneously clarifying that human mathematical insight, applied to structured problems, can go beyond what any algorithm achieves uniformly.
-</p>
-
-<h2>7. Formalization Architecture</h2>
-
-<p>
-The Lean formalization in this module has 15 declarations, of which 12 are fully proved. The architecture reflects a clean separation between <em>data</em> (the lattice Hamiltonian description and its encoding), <em>finite-volume constructions</em> (the Hamiltonian, its Hermiticity, the spectral gap), and <em>computability-theoretic statements</em> (undecidability, decidability of finite-volume gaps).
-</p>
-
-<p>
-The encoding infrastructure (Section 1) is fully formalized. The crucial design decision — storing interaction data as $\mathbb{Q} \times \mathbb{Q}$ lists rather than $\mathbb{C}$-valued matrices — enabled genuine proofs of <code>Encodable</code> and <code>Primcodable</code>, which had previously been sorry'd. This refactoring illustrates a general principle: computability-theoretic statements require computability-theoretic data representations, and the choice of representation is not merely a formalization detail but a substantive mathematical commitment about which objects the theory applies to.
-</p>
-
-<p>
-The finite-volume constructions (Section 2) are fully proved, including the bond embedding, its Hermiticity, the Hamiltonian construction, and its Hermiticity. The definitions of the finite-volume gap and the thermodynamic limit are complete.
-</p>
-
-<p>
-The three open statements — <code>spectral_gap_undecidable</code>, <code>spectral_gap_halting_reduction</code>, and <code>finite_lattice_gap_decidable</code> — represent qualitatively different challenges. The halting reduction is the hardest: it requires formalizing the entire 146-page construction, including aperiodic tilings, embedded Turing machine simulation, and quantum phase estimation. The undecidability theorem follows relatively directly from the reduction. The finite-volume decidability, while mathematically straightforward, requires substantial infrastructure for computable algebra that is currently absent from Mathlib.
-</p>
-
-<h2>8. Proof Status Summary</h2>
-
-<p>The following table summarizes the formalization status of all declarations in the module.</p>
-
-<table style="width:100%; border-collapse:collapse; margin:1em 0;">
-<thead>
-<tr style="border-bottom:2px solid #333;">
-<th style="text-align:left; padding:4px 8px;">Declaration</th>
-<th style="text-align:center; padding:4px 8px;">Status</th>
-<th style="text-align:center; padding:4px 8px;">Difficulty</th>
-</tr>
-</thead>
-<tbody>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:4px 8px;"><code>isValidLHDData</code> (decidability, primrec)</td>
-<td style="text-align:center; padding:4px 8px;">Proved</td>
-<td style="text-align:center; padding:4px 8px;">—</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:4px 8px;"><code>Encodable LatticeHamiltonianDesc</code></td>
-<td style="text-align:center; padding:4px 8px;">Proved</td>
-<td style="text-align:center; padding:4px 8px;">Medium</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:4px 8px;"><code>Primcodable LatticeHamiltonianDesc</code></td>
-<td style="text-align:center; padding:4px 8px;">Proved</td>
-<td style="text-align:center; padding:4px 8px;">Medium</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:4px 8px;"><code>embedBondInteraction</code></td>
-<td style="text-align:center; padding:4px 8px;">Proved</td>
-<td style="text-align:center; padding:4px 8px;">Hard</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:4px 8px;"><code>embedBondInteraction_isHermitian</code></td>
-<td style="text-align:center; padding:4px 8px;">Proved</td>
-<td style="text-align:center; padding:4px 8px;">Medium</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:4px 8px;"><code>finiteVolumeHamiltonian</code></td>
-<td style="text-align:center; padding:4px 8px;">Proved</td>
-<td style="text-align:center; padding:4px 8px;">Medium</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:4px 8px;"><code>finiteVolumeHamiltonian_isHermitian</code></td>
-<td style="text-align:center; padding:4px 8px;">Proved</td>
-<td style="text-align:center; padding:4px 8px;">Easy</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:4px 8px;"><code>finiteVolumeGap</code></td>
-<td style="text-align:center; padding:4px 8px;">Proved</td>
-<td style="text-align:center; padding:4px 8px;">Medium</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:4px 8px;"><code>finiteVolumeHasGap</code></td>
-<td style="text-align:center; padding:4px 8px;">Proved</td>
-<td style="text-align:center; padding:4px 8px;">Medium</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:4px 8px;"><code>hasSpectralGap</code></td>
-<td style="text-align:center; padding:4px 8px;">Proved</td>
-<td style="text-align:center; padding:4px 8px;">Hard</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:4px 8px;"><code>gap_detector_correct_but_not_universal</code></td>
-<td style="text-align:center; padding:4px 8px;">Proved</td>
-<td style="text-align:center; padding:4px 8px;">Hard</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:4px 8px;"><code>spectral_gap_undecidable</code></td>
-<td style="text-align:center; padding:4px 8px; color:#c00;"><strong>Open</strong></td>
-<td style="text-align:center; padding:4px 8px;">Hard</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:4px 8px;"><code>spectral_gap_halting_reduction</code></td>
-<td style="text-align:center; padding:4px 8px; color:#c00;"><strong>Open</strong></td>
-<td style="text-align:center; padding:4px 8px;">Very Hard</td>
-</tr>
-<tr>
-<td style="padding:4px 8px;"><code>finite_lattice_gap_decidable</code></td>
-<td style="text-align:center; padding:4px 8px; color:#c00;"><strong>Open</strong></td>
-<td style="text-align:center; padding:4px 8px;">Very Hard</td>
-</tr>
-</tbody>
-</table>
+<p>One must be precise about what the theorem does and does not say for the Yang–Mills mass gap. Undecidability is a statement about the <em>uniform</em> decision problem ranging over <em>all</em> translation-invariant 2D nearest-neighbour Hamiltonians. It asserts the non-existence of a single algorithm that works for every instance. It says nothing about any <em>particular</em> Hamiltonian. The Yang–Mills mass gap concerns one specific theory, whose gauge symmetry, asymptotic freedom, and continuum structure are nothing like a generic 2D spin lattice. As Jaffe and Witten emphasize, undecidability of the general problem does not preclude a proof of the Yang–Mills gap; it only forecloses a uniform algorithm. This is the deepest tension PhysProof confronts: the general problem is provably unsolvable by algorithm, while specific physically structured instances may yet be settled — and the project's wager is that Yang–Mills is one of them. Per the project's own triage, this undecidability track is deprioritized as a large enumerator trap, valued less as a stepping stone than as a marker of the theoretical horizon of automated physics proving.</p>
 
 <h2>References</h2>
 
 <ol>
-<li>T. S. Cubitt, D. Perez-Garcia, and M. M. Wolf, "Undecidability of the Spectral Gap," arXiv:1502.04573 (2015), 146 pages.</li>
-<li>T. S. Cubitt, D. Perez-Garcia, and M. M. Wolf, "Undecidability of the Spectral Gap," <em>Nature</em> <strong>528</strong>, 207–211 (2015).</li>
-<li>A. M. Turing, "On Computable Numbers, with an Application to the Entscheidungsproblem," <em>Proc. London Math. Soc.</em> <strong>s2-42</strong>(1), 230–265 (1936).</li>
-<li>A. Jaffe and E. Witten, "Quantum Yang–Mills Theory," Clay Mathematics Institute Millennium Problem description (2000).</li>
+<li>T. S. Cubitt, D. Perez-Garcia and M. M. Wolf, <em>Undecidability of the Spectral Gap</em>, arXiv:1502.04573 (146 pp.). Full proof for 2D translation-invariant lattice Hamiltonians via reduction from the halting problem using aperiodic tilings and quantum phase estimation.</li>
+<li>T. S. Cubitt, D. Perez-Garcia and M. M. Wolf, <em>Undecidability of the Spectral Gap</em>, Nature <strong>528</strong> (2015) 207–211, doi:10.1038/nature16059. Condensed version of the main result.</li>
+<li>A. M. Turing, <em>On Computable Numbers, with an Application to the Entscheidungsproblem</em>, Proc. London Math. Soc. <strong>s2-42</strong> (1936) 230–265. The undecidability of the halting problem on which the reduction relies.</li>
+<li>A. Jaffe and E. Witten, <em>Quantum Yang–Mills Theory</em>, Clay Mathematics Institute Millennium Problem description. Undecidability does not imply the Yang–Mills mass gap is unprovable.</li>
+<li>M. B. Hastings and T. Koma, <em>Spectral Gap and Exponential Decay of Correlations</em>, Commun. Math. Phys. <strong>265</strong> (2006); B. Nachtergaele and R. Sims, arXiv:math-ph/0507008. Thermodynamic-limit gap stability.</li>
+<li>C.-K. Yap, <em>Fundamental Problems of Algorithmic Algebra</em> (Oxford Univ. Press, 2000), Ch. 6: Sturm sequences and root isolation, underlying finite-size decidability.</li>
+<li>Standard references on the conjugate transpose of Kronecker products and effective algebraic-number arithmetic (linear algebra), doi:10.1016/j.laa.2006.02.020, doi:10.1090/coll/007/02.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

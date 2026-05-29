@@ -81,251 +81,100 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Gauge Quotient Space: The Physical Configuration Space of Yang–Mills Theory</h2>
+<h2>The Gauge Quotient Space: Connections Modulo Gauge Transformations as a Type-Theoretic Quotient</h2>
 
-<p>
-Every textbook on quantum field theory eventually confronts a central redundancy: the gauge freedom of Yang–Mills theory. A connection $A$ on a principal $G$-bundle $P \to M$ encodes the parallel transport law for matter fields, but two connections related by a gauge transformation $g \in \mathcal{G}$ describe identical physics. The space of all connections $\mathcal{A}$ is therefore far too large to serve as the true configuration space of the theory — it is the quotient $\mathcal{B} = \mathcal{A}/\mathcal{G}$, the <em>gauge orbit space</em>, that parametrizes physically distinct field configurations.
-</p>
+<p>In every gauge theory of physics — electromagnetism, the electroweak interaction, and the strong force described by quantum chromodynamics — the fundamental field variable carries redundant information. A connection on a principal bundle encodes how internal symmetry frames are parallel-transported from point to point, but the choice of those frames is itself arbitrary: at each point of spacetime we are free to rotate the internal frame, and physics must be blind to this choice. The transformations that implement these point-by-point rotations form the <em>gauge group</em> $\mathcal{G}$, and two connections related by such a transformation are physically indistinguishable. The genuine arena of physics is therefore not the space $\mathcal{A}$ of connections but the quotient $\mathcal{A}/\mathcal{G}$, the set of equivalence classes under gauge transformation. This module formalizes precisely that quotient as a Lean 4 type.</p>
 
-<p>
-This quotient is not merely a notational convenience. In the path-integral formulation, integrating over $\mathcal{A}$ rather than $\mathcal{B}$ produces infinite redundant contributions from gauge-equivalent configurations — the origin of the Faddeev–Popov procedure and of the BRST formalism. In the Hamiltonian formulation, the gauge constraint generates orbits in phase space, and physical states live on the reduced phase space obtained by quotienting. In either picture, the mathematical object $\mathcal{A}/\mathcal{G}$ is the arena in which gauge-invariant physics takes place.
-</p>
+<p>The practical importance of this construction is hard to overstate. Every observable in Yang–Mills theory — the Wilson loops that detect confinement, the instanton number that classifies topological sectors, the correlation functions whose lowest excitation energy is the content of the mass gap problem — must descend to a well-defined function on $\mathcal{A}/\mathcal{G}$. In a hand-written derivation one checks gauge invariance after the fact, hoping no gauge artifact has crept in. Here the discipline is enforced by the type system itself: a function whose domain is <code>GaugeQuotientSpace</code> is gauge-invariant by construction, because it cannot even be written down unless it respects the equivalence relation. An observable that secretly depends on the gauge choice simply fails to typecheck. This is the type-theoretic analogue of a physicist's insistence that "only gauge-invariant quantities are measurable," promoted from a slogan to a compiler-checked law.</p>
 
-<p>
-The present module constructs this quotient within the PhysProof library using Lean 4's native <code>Quotient</code> type. The construction is elementary once the gauge equivalence relation has been shown to be an equivalence relation — a fact established in the companion module <code>GaugeTransformation.lean</code>. What makes it powerful is a type-theoretic guarantee: any function defined on the quotient type <code>GaugeQuotientSpace</code> is <em>automatically</em> gauge-invariant, because Lean's type system will reject any definition that depends on the choice of representative. This converts a global physical principle — gauge invariance of observables — into a local typechecking condition.
-</p>
+<p>Following Chapter 4 of Donaldson and Kronheimer's <em>The Geometry of 4-Manifolds</em> and the rigorous moduli-space construction of Freed and Uhlenbeck's <em>Instantons and Four-Manifolds</em>, the module realizes $\mathcal{A}/\mathcal{G}$ as the orbit space of the gauge group acting on connections by pullback. The deep difficulty these references confront — and which the formalization is deliberately structured to respect — is that $\mathcal{A}/\mathcal{G}$ is in general <em>not</em> a manifold. Reducible connections, those whose stabilizer in $\mathcal{G}$ is strictly larger than the center, sit at orbifold singularities of the quotient; the dimension of the smooth stratum away from them is computed by the Atiyah–Singer index theorem. The present file makes no claim about this analytic geometry. It establishes the algebraic core — that gauge equivalence is a genuine equivalence relation and that the set-theoretic quotient exists as a Lean type — leaving the Sobolev completions, the slice theorem, and the compactness theory to downstream modules. Crucially, this foundational layer contains <strong>no <code>sorry</code> obligations</strong>: the quotient construction and its universal property are fully and unconditionally established.</p>
 
-<p>
-We begin by recalling the mathematical setting: the affine space of connections, the gauge group and its action, and the resulting equivalence relation. We then present the two definitions formalized in this module — the setoid structure and the quotient type — together with the universal property they satisfy. Finally, we discuss the significant open problems that arise when one attempts to equip $\mathcal{A}/\mathcal{G}$ with the geometric structure (smooth manifold, Riemannian metric, stratification) needed for analysis on the moduli space.
-</p>
+<h2>The Gauge Orbit Relation and Its Setoid Structure</h2>
 
-<h2>1. Mathematical Preliminaries</h2>
-
-<p>
-Let $G$ be a topological group — in gauge theory, a compact Lie group such as $\operatorname{SU}(N)$. Let $\pi : P \to M$ be a principal $G$-bundle over a smooth manifold $M$ (in our formalization, a topological space equipped with a continuous, free, and transitive right $G$-action on the fibers). A <em>connection</em> on $P$ is, informally, a $G$-equivariant splitting of the tangent bundle $TP$ into horizontal and vertical subspaces. In the PhysProof library, connections are represented by the type <code>ConnectionForm G P M PB</code>, which packages the connection 1-form $A \in \Omega^1(P, \mathfrak{g})$ satisfying the appropriate equivariance and normalization conditions.
-</p>
-
-<p>
-The <em>gauge group</em> $\mathcal{G}$ consists of $G$-equivariant automorphisms of the bundle $P$ covering the identity on $M$. Equivalently, $\mathcal{G}$ can be identified with the space of sections of the associated bundle $P \times_{\operatorname{Ad}} G$. A gauge transformation $g \in \mathcal{G}$ acts on a connection $A$ by the well-known formula:
-</p>
-
-$$
-A^g = g^{-1} A\, g + g^{-1} dg.
-$$
-
-<p>
-In the formalization, this action is captured by the type <code>GaugeTransformation</code> and the predicate <code>GaugeEquivalent</code>, which relates two connections when they lie in the same gauge orbit.
-</p>
-
-<h2>2. The Setoid Structure</h2>
+<p>We work in the setting of a principal $G$-bundle $\pi : P \to M$, where $G$ is a topological group acting on the total space $P$ and $M$ is the base manifold (spacetime). A connection is represented by the type <code>ConnectionForm G P M PB</code>, the space of $\mathfrak{g}$-valued connection one-forms on $P$ satisfying the usual equivariance and reproduction axioms. We denote this space $\mathcal{A}$. The gauge group $\mathcal{G}$ — the group of bundle automorphisms covering the identity on $M$ — acts on $\mathcal{A}$, and the relation of lying in a common orbit is captured by <code>GaugeEquivalent</code>, defined in the prerequisite module <code>GaugeTransformation.lean</code>.</p>
 
 <div class="thm-env thm-definition">
-<strong>Definition</strong> (Gauge Equivalence).
-Two connections $A, A' \in \mathcal{A}$ are <em>gauge equivalent</em>, written $A \sim A'$, if there exists a gauge transformation $g \in \mathcal{G}$ such that $A' = A^g$.
+Two connections $A_1, A_2 \in \mathcal{A}$ are <em>gauge equivalent</em>, written $A_1 \sim_{\mathcal{G}} A_2$, if there exists a gauge transformation $g \in \mathcal{G}$ such that $A_2 = g \cdot A_1$, where the action of $g$ on a connection is by the affine pullback formula
+$$ g \cdot A = \operatorname{Ad}_{g^{-1}} A + g^{-1}\, dg. $$
+In the formalization this relation is the predicate <code>GaugeEquivalent : ConnectionForm G P M PB → ConnectionForm G P M PB → Prop</code>.
 </div>
 
-<p>
-That this is an equivalence relation follows from the group structure of $\mathcal{G}$:
-</p>
+<p>The first task of any quotient construction is to verify that the relation being quotiented by is an equivalence relation. This is supplied by the lemma <code>gaugeEquivalent_equiv</code> from the prerequisite module, which establishes reflexivity, symmetry, and transitivity. We record the mathematical content of that lemma, since the soundness of everything below depends on it.</p>
 
-<ul>
-<li><strong>Reflexivity:</strong> The identity $e \in \mathcal{G}$ satisfies $A^e = A$.</li>
-<li><strong>Symmetry:</strong> If $A' = A^g$, then $A = (A')^{g^{-1}}$.</li>
-<li><strong>Transitivity:</strong> If $A' = A^g$ and $A'' = (A')^h$, then $A'' = A^{gh}$.</li>
-</ul>
-
-<p>
-These properties are proved in <code>GaugeTransformation.lean</code> as the theorem <code>gaugeEquivalent_equiv</code>, which yields a term of type <code>Equivalence GaugeEquivalent</code>. The first definition of the present module wraps this into a <code>Setoid</code>:
-</p>
-
-<div class="thm-env thm-definition">
-<strong>Definition</strong> (Gauge Setoid).
-The <em>gauge setoid</em> on the space of connections is the setoid
-$$\texttt{gaugeSetoid}(PB) := \bigl(\mathcal{A},\; \sim\bigr)$$
-where $\sim$ is gauge equivalence and the equivalence proof is <code>gaugeEquivalent_equiv</code>.
-</div>
-
-<p>
-In Lean 4, a <code>Setoid</code> on a type $\alpha$ is a structure consisting of a binary relation $r : \alpha \to \alpha \to \operatorname{Prop}$ together with a proof that $r$ is an equivalence relation. The construction is:
-</p>
-
-<pre><code>noncomputable def gaugeSetoid (PB : PrincipalBundle G P M) :
-    Setoid (ConnectionForm G P M PB) :=
-  ⟨GaugeEquivalent, gaugeEquivalent_equiv⟩</code></pre>
-
-<p>
-The <code>noncomputable</code> marker reflects the fact that the construction involves data — the connection forms and gauge transformations — that is not computationally extractable, as is standard for infinite-dimensional function spaces in formalized mathematics.
-</p>
-
-<h2>3. The Quotient Type</h2>
-
-<div class="thm-env thm-definition">
-<strong>Definition</strong> (Gauge Quotient Space).
-The <em>gauge quotient space</em> is the type-theoretic quotient
-$$\mathcal{B} \;:=\; \mathcal{A}\,/\,\mathcal{G} \;=\; \texttt{Quotient}(\texttt{gaugeSetoid}(PB)).$$
-</div>
-
-<p>
-This is the central construction:
-</p>
-
-<pre><code>noncomputable def GaugeQuotientSpace (PB : PrincipalBundle G P M) :=
-  @Quotient (ConnectionForm G P M PB) (gaugeSetoid PB)</code></pre>
-
-<p>
-An element of <code>GaugeQuotientSpace PB</code> is a gauge orbit $[A] = \{A^g \mid g \in \mathcal{G}\}$. Lean's <code>Quotient</code> type provides the following interface, which constitutes the <em>universal property of the quotient</em>:
-</p>
-
-<div class="thm-env thm-theorem">
-<strong>Theorem</strong> (Universal Property).
-Let $\mathcal{B} = \mathcal{A}/\mathcal{G}$ be the gauge quotient space. Then:
-<ol style="margin-top:0.5em;">
-<li><strong>Projection:</strong> There is a surjection $q : \mathcal{A} \to \mathcal{B}$ mapping each connection to its gauge orbit.</li>
-<li><strong>Lift:</strong> For any type $X$ and any function $f : \mathcal{A} \to X$ satisfying $A \sim A' \implies f(A) = f(A')$, there exists a unique $\bar{f} : \mathcal{B} \to X$ with $\bar{f} \circ q = f$.</li>
-</ol>
+<div class="thm-env thm-lemma">
+The gauge equivalence relation $\sim_{\mathcal{G}}$ is an equivalence relation on $\mathcal{A}$: it is reflexive ($A \sim_{\mathcal{G}} A$ via the identity gauge transformation), symmetric ($A_1 \sim_{\mathcal{G}} A_2 \Rightarrow A_2 \sim_{\mathcal{G}} A_1$ via the inverse transformation), and transitive ($A_1 \sim_{\mathcal{G}} A_2 \sim_{\mathcal{G}} A_3 \Rightarrow A_1 \sim_{\mathcal{G}} A_3$ via composition).
 </div>
 
 <div class="thm-proof">
-Both facts are built into Lean's <code>Quotient</code> API. The projection is <code>Quotient.mk</code>, and the lift is <code>Quotient.lift</code>, which takes a function $f$ and a proof of the compatibility condition and returns the descended function $\bar{f}$. Uniqueness follows from surjectivity of $q$.
+These three properties are the orbit-relation properties of the group action of $\mathcal{G}$ on $\mathcal{A}$, and they follow directly from the group axioms of $\mathcal{G}$. For reflexivity, the identity element $e \in \mathcal{G}$ acts trivially: $e \cdot A = \operatorname{Ad}_{e^{-1}} A + e^{-1} de = A + 0 = A$, so $A \sim_{\mathcal{G}} A$. For symmetry, suppose $A_2 = g \cdot A_1$; applying $g^{-1}$ and using the action axiom $g^{-1} \cdot (g \cdot A_1) = (g^{-1} g) \cdot A_1 = e \cdot A_1 = A_1$ gives $A_1 = g^{-1} \cdot A_2$, so $A_2 \sim_{\mathcal{G}} A_1$. For transitivity, if $A_2 = g \cdot A_1$ and $A_3 = h \cdot A_2$, then $A_3 = h \cdot (g \cdot A_1) = (hg) \cdot A_1$ by the action axiom, and since $hg \in \mathcal{G}$ we conclude $A_1 \sim_{\mathcal{G}} A_3$. The Lean proof <code>gaugeEquivalent_equiv</code> discharges exactly these three obligations, packaging them as a term of type <code>Equivalence GaugeEquivalent</code>.
 </div>
 
-<p>
-The importance of this universal property cannot be overstated. In physics, gauge invariance of an observable $\mathcal{O}$ means precisely that $\mathcal{O}(A^g) = \mathcal{O}(A)$ for all $g \in \mathcal{G}$. The lift condition formalizes this: to define $\mathcal{O}$ as a function on $\mathcal{B}$, one must supply a proof that $\mathcal{O}$ is gauge-invariant. If a physicist attempts to define an observable that secretly depends on gauge — say, the value of a specific component $A_\mu^a(x)$ — the proof obligation will be unprovable, and the definition will not typecheck. <em>The type system enforces gauge invariance.</em>
-</p>
+<p>With the equivalence relation in hand, the module assembles it into a <code>Setoid</code> — Lean's bundling of a type together with a designated equivalence relation on it. This is the data Lean's quotient machinery consumes.</p>
 
-<h2>4. Examples of Gauge-Invariant Observables</h2>
+<div class="thm-env thm-definition">
+The <em>gauge setoid</em> on the connection space is
+$$ \texttt{gaugeSetoid}\ PB \;=\; \langle\, \sim_{\mathcal{G}},\ \texttt{gaugeEquivalent\_equiv} \,\rangle, $$
+a term of type <code>Setoid (ConnectionForm G P M PB)</code> whose carrier relation is <code>GaugeEquivalent</code> and whose proof of the equivalence axioms is <code>gaugeEquivalent_equiv</code>. In symbols, $\texttt{gaugeSetoid}\ PB = (\mathcal{A}, \sim_{\mathcal{G}})$.
+</div>
 
-<p>
-Several important physical quantities naturally descend to $\mathcal{B}$:
-</p>
+<p>It is worth pausing on the design choice here. Lean's <code>Setoid</code> is a typeclass-style structure carrying both the relation <code>r</code> and a field <code>iseqv : Equivalence r</code>. By wrapping the already-proved <code>gaugeEquivalent_equiv</code> we avoid re-deriving the equivalence properties and we guarantee that the quotient we form is the <em>same</em> quotient that any other consumer of the gauge relation would form — there is one canonical setoid, not a proliferation of definitionally distinct copies. The definition is marked <code>noncomputable</code> because the underlying connection space and gauge action live in the realm of differential geometry over the reals, where Lean has no executable representation; this is expected and harmless, as the quotient is a mathematical object of study rather than something we intend to evaluate.</p>
 
-<p>
-<strong>The Yang–Mills action.</strong> The functional $S_{\text{YM}}(A) = \int_M \|F_A\|^2 \, d\mu$ is gauge-invariant because the curvature transforms as $F_{A^g} = g^{-1} F_A \, g$ and the trace norm is $\operatorname{Ad}$-invariant. Therefore $S_{\text{YM}}$ defines a function $\bar{S}_{\text{YM}} : \mathcal{B} \to \mathbb{R}$.
-</p>
+<h2>The Quotient Type and Its Universal Property</h2>
 
-<p>
-<strong>Wilson loops.</strong> For a closed curve $\gamma$ in $M$, the Wilson loop $W_\gamma(A) = \operatorname{tr}(\operatorname{Hol}_\gamma(A))$ is gauge-invariant (under based gauge transformations with the trace killing the conjugation). Wilson loops separate points of $\mathcal{B}$ in a suitable sense and generate the algebra of observables.
-</p>
+<p>The central definition of the module forms the quotient type itself.</p>
 
-<p>
-<strong>Characteristic classes.</strong> The Chern–Weil homomorphism produces closed forms $\operatorname{tr}(F_A^k)$ whose cohomology classes are gauge-invariant and, indeed, topological invariants of the bundle $P$.
-</p>
+<div class="thm-env thm-definition">
+The <em>gauge quotient space</em> is the Lean quotient of the connection space by the gauge setoid:
+$$ \texttt{GaugeQuotientSpace}\ PB \;=\; \mathcal{A} \,/\, {\sim_{\mathcal{G}}} \;=\; \texttt{Quotient}\,(\texttt{gaugeSetoid}\ PB). $$
+This is the physical configuration space $\mathcal{A}/\mathcal{G}$ of Yang–Mills theory. Its elements are gauge orbits: equivalence classes $[A]$ of connections, where $[A_1] = [A_2]$ precisely when $A_1 \sim_{\mathcal{G}} A_2$.
+</div>
 
-<p>
-In the PhysProof framework, formalizing any of these as functions on <code>GaugeQuotientSpace</code> requires supplying the gauge-invariance proof to <code>Quotient.lift</code>. This is where the real mathematical content lies, and it remains future work.
-</p>
+<p>The construction <code>Quotient</code> in Lean's core library is not merely a set of equivalence classes; it comes equipped with a complete package of constructors and computation rules that together encode the categorical universal property of the quotient. Three pieces of this package are the workhorses for all downstream physics, and we state them precisely because they are the formal mechanism by which gauge invariance becomes automatic.</p>
 
-<h2>5. Open Problems: Geometry of the Moduli Space</h2>
+<p>First, the canonical projection $q : \mathcal{A} \to \mathcal{A}/\mathcal{G}$, written <code>Quotient.mk</code>, sends a connection to its orbit, $q(A) = [A]$. Second, the soundness rule <code>Quotient.sound</code> states that gauge-equivalent connections have equal images, $A_1 \sim_{\mathcal{G}} A_2 \Rightarrow [A_1] = [A_2]$, and conversely <code>Quotient.exact</code> recovers the relation from equality of orbits. Third, and most importantly for observables, the lifting principle <code>Quotient.lift</code> furnishes the universal property.</p>
 
-<p>
-The quotient $\mathcal{B} = \mathcal{A}/\mathcal{G}$ constructed above is a <em>type</em> — a bare set-level quotient. For analysis and geometry on $\mathcal{B}$, one needs far more structure. The following problems are not formalized and represent significant challenges.
-</p>
+<div class="thm-env thm-theorem">
+(Universal property of the gauge quotient.) Let $X$ be any type and let $f : \mathcal{A} \to X$ be a function on connections that is <em>gauge-invariant</em>, meaning
+$$ A_1 \sim_{\mathcal{G}} A_2 \;\Longrightarrow\; f(A_1) = f(A_2) \qquad \text{for all } A_1, A_2 \in \mathcal{A}. $$
+Then there exists a unique function $\bar{f} : \mathcal{A}/\mathcal{G} \to X$ such that $\bar{f} \circ q = f$, i.e. $\bar{f}([A]) = f(A)$ for every connection $A$. Conversely, every function $\mathcal{A}/\mathcal{G} \to X$ arises this way from a gauge-invariant $f = \bar{f} \circ q$.
+</div>
+
+<div class="thm-proof">
+Existence and the computation rule are exactly the content of Lean's <code>Quotient.lift</code>: given $f : \mathcal{A} \to X$ together with a proof <code>h</code> of the invariance hypothesis $\forall A_1\, A_2,\ A_1 \sim_{\mathcal{G}} A_2 \to f(A_1) = f(A_2)$, the term <code>Quotient.lift f h</code> has type $\mathcal{A}/\mathcal{G} \to X$ and satisfies the definitional equation <code>Quotient.lift f h ⟦A⟧ = f A</code>, which is $\bar{f}([A]) = f(A)$. Uniqueness follows from surjectivity of $q$: the projection <code>Quotient.mk</code> is surjective (<code>Quotient.exists_rep</code> gives, for every orbit $\xi$, a representative $A$ with $[A] = \xi$), so any two functions agreeing after precomposition with $q$ agree on every orbit and hence are equal, formalized by <code>Quotient.ind</code>. For the converse, given any $h : \mathcal{A}/\mathcal{G} \to X$, set $f = h \circ q$; then $A_1 \sim_{\mathcal{G}} A_2$ implies $[A_1] = [A_2]$ by <code>Quotient.sound</code>, whence $f(A_1) = h([A_1]) = h([A_2]) = f(A_2)$, so $f$ is gauge-invariant and $\bar{f} = h$ by uniqueness.
+</div>
+
+<p>This theorem is the formal heart of the physics. To define a physical observable — a Wilson loop functional, the Yang–Mills action, a correlation function — on the configuration space, one provides a functional on connections together with a proof that it is unchanged under gauge transformation. The compiler then manufactures the descended observable on $\mathcal{A}/\mathcal{G}$. If one attempts to lift a functional <em>without</em> supplying the invariance proof, the term does not typecheck. Thus the statement "physical observables are gauge-invariant" is not an axiom imposed on the theory but a structural consequence of where observables are required to live.</p>
+
+<p>As a concrete illustration, the Wilson loop $W_\gamma(A) = \operatorname{tr}\, \mathcal{P}\exp\!\big(\oint_\gamma A\big)$ associated to a loop $\gamma$ transforms under $g \in \mathcal{G}$ by conjugation of the holonomy, $W_\gamma(g\cdot A) = \operatorname{tr}\big(g(\gamma(0))\, \mathcal{P}\exp(\oint_\gamma A)\, g(\gamma(0))^{-1}\big) = W_\gamma(A)$, the last equality by the cyclicity of the trace for a closed loop. Once this invariance is proved, $W_\gamma$ lifts to a genuine function $\overline{W_\gamma} : \mathcal{A}/\mathcal{G} \to \mathbb{C}$, which is the object actually measured in lattice QCD.</p>
+
+<h2>What the Quotient Does Not Yet Know: Geometry and the Road to the Mass Gap</h2>
+
+<p>The construction above is complete and rigorous at the level of types and sets, but it is deliberately silent about the geometric and analytic structure of $\mathcal{A}/\mathcal{G}$. Three layers of refinement separate the present setoid quotient from the object that the Yang–Mills mass gap theorem requires, and each is the subject of substantial mathematics deferred to downstream modules.</p>
+
+<p>The first layer is analytic. The naive space of smooth connections and smooth gauge transformations is not a Banach manifold, and the quotient topology on $\mathcal{A}/\mathcal{G}$ is poorly behaved. Following Freed–Uhlenbeck and the foundational analysis of Mitter–Viallet, one passes to Sobolev completions: connections of class $L^2_k$ and gauge transformations of class $L^2_{k+1}$, chosen so that the gauge group is a Hilbert Lie group acting smoothly on a Hilbert manifold of connections. Only after this completion does the orbit space acquire a manageable topology.</p>
+
+<p>The second layer is the local manifold structure. Away from reducible connections the action of $\mathcal{G}$ is free and proper, and the slice theorem provides local coordinate charts: a neighborhood of an irreducible orbit $[A]$ in $\mathcal{A}/\mathcal{G}$ is modeled on the kernel of the linearized gauge-fixing operator $d_A^*$, the Coulomb gauge slice. The dimension of this smooth stratum is computed by the Atiyah–Singer index theorem applied to the anti-self-dual deformation complex, yielding the celebrated formula $8k - 3(1 + b_2^+)$ for the moduli space of charge-$k$ instantons on a four-manifold. This is the deformation theory underlying Donaldson's invariants.</p>
+
+<p>The third layer is the obstruction that makes the whole subject hard: $\mathcal{A}/\mathcal{G}$ is genuinely singular. At a reducible connection — one whose stabilizer in $\mathcal{G}$ exceeds the center of $G$ — the slice theorem fails, and the quotient has an orbifold or cone-like singularity whose local model is governed by the stabilizer group, as analyzed in the stratification theory of Rudolph–Schmidt–Volobuev. Moreover, Singer's discovery of the Gribov ambiguity shows that no global continuous gauge slice exists: the bundle $\mathcal{A} \to \mathcal{A}/\mathcal{G}$ is topologically nontrivial, so gauge fixing cannot be performed globally and the path integral over $\mathcal{A}/\mathcal{G}$ must be defined with care. These features are not pathologies to be wished away; they are the reason the configuration-space integral defining Yang–Mills correlation functions is so delicate, and ultimately why establishing a mass gap is a Millennium Prize problem.</p>
+
+<p>The structured open problem below records what remains. It is not a <code>sorry</code> in the present file — the file is complete — but rather a statement of the program that consumes this quotient.</p>
 
 <div class="thm-open-problem" data-difficulty="Very Hard">
 <span class="difficulty-badge">Very Hard</span>
-<strong>Open Problem: Smooth Structure on $\mathcal{A}/\mathcal{G}$.</strong>
-<p>
-<em>Statement.</em> Equip the gauge quotient space $\mathcal{B} = \mathcal{A}/\mathcal{G}$ with the structure of an infinite-dimensional smooth manifold (or stratified space), with the property that the projection $q : \mathcal{A} \to \mathcal{B}$ is a smooth principal $\mathcal{G}$-bundle away from the singular stratum.
-</p>
-<p>
-<em>Known approaches.</em> The space $\mathcal{A}$ of connections on a compact Riemannian manifold $M$, completed in a suitable Sobolev norm $L^2_k$ with $k > \dim(M)/2$, is an affine Hilbert space. The gauge group $\mathcal{G}_{k+1} = L^2_{k+1}(M, \operatorname{Ad} P)$ acts smoothly on $\mathcal{A}_k$. For <em>irreducible</em> connections (those whose isotropy group under $\mathcal{G}$ is the center $Z(G)$), the quotient $\mathcal{B}^* = \mathcal{A}^*/\mathcal{G}$ is a smooth Hilbert manifold and $q : \mathcal{A}^* \to \mathcal{B}^*$ is a smooth principal bundle. The argument uses the <em>slice theorem</em>: at each irreducible connection $A$, the Coulomb gauge condition $d_A^* a = 0$ defines a local slice transverse to the gauge orbit, yielding local charts for $\mathcal{B}^*$.
-</p>
-<p>
-<em>Difficulty.</em> Reducible connections — those with larger isotropy — create singularities in $\mathcal{B}$. The full quotient $\mathcal{B}$ is a stratified space, with strata indexed by conjugacy classes of stabilizer subgroups. Formalizing this requires: (i) infinite-dimensional manifold theory in Lean (Sobolev spaces, Fredholm operators, implicit function theorems in Banach spaces), (ii) the slice theorem for the $\mathcal{G}$-action, and (iii) a theory of stratified spaces. The standard references are Donaldson–Kronheimer, <em>The Geometry of 4-Manifolds</em>, Chapter 4, and Freed–Uhlenbeck, <em>Instantons and Four-Manifolds</em>.
-</p>
+<p><strong>(Smooth structure and measure on the gauge orbit space.)</strong> Endow the Sobolev gauge quotient $\mathcal{A}^{k}/\mathcal{G}^{k+1}$ with the structure required by constructive Yang–Mills theory: (i) a Hilbert-manifold structure on the irreducible stratum via the slice theorem, with the singular stratification at reducible connections explicitly described by stabilizer type; (ii) the compactness and removable-singularity theorems (Uhlenbeck) controlling the ends of the moduli space; and (iii) a gauge-invariant measure on $\mathcal{A}/\mathcal{G}$ supporting the Yang–Mills functional integral, with respect to which the Hamiltonian has a spectral gap above its ground state.</p>
+<p><strong>Statement.</strong> The lifted Yang–Mills action $\overline{S} : \mathcal{A}/\mathcal{G} \to \mathbb{R}$, obtained by descending $S(A) = \tfrac{1}{2}\int_M |F_A|^2$ through the universal property, should generate a quantum theory whose transfer operator has discrete spectrum near its top eigenvalue, equivalently a mass gap $\Delta > 0$ in the correlation functions of gauge-invariant observables on $\mathcal{A}/\mathcal{G}$.</p>
+<p><strong>Known approaches.</strong> The slice-theorem and index-theoretic geometry is rigorously developed in Donaldson–Kronheimer (Ch. 4) and Freed–Uhlenbeck; the analytic foundation of the orbit manifold is Mitter–Viallet; the obstruction to global gauge fixing is Singer's Gribov-ambiguity analysis; the singular stratification is Rudolph–Schmidt–Volobuev. The measure-theoretic and spectral content remains conjectural and constitutes the Clay Millennium Problem.</p>
+<p><strong>Difficulty.</strong> Very hard. The moduli space $\mathcal{A}/\mathcal{G}$ has genuine singularities at reducible connections; constructing a measure with the required spectral properties in dimension four is open. Formalizing even the smooth-stratum manifold structure requires infinite-dimensional differential geometry not yet available in Mathlib.</p>
 </div>
 
-<div class="thm-open-problem" data-difficulty="Very Hard">
-<span class="difficulty-badge">Very Hard</span>
-<strong>Open Problem: Lifting the Yang–Mills Action to the Quotient.</strong>
-<p>
-<em>Statement.</em> Construct the Yang–Mills functional $\bar{S}_{\text{YM}} : \mathcal{B} \to \mathbb{R}$ as a function on <code>GaugeQuotientSpace</code> via <code>Quotient.lift</code>, by supplying the formal proof that $S_{\text{YM}}(A^g) = S_{\text{YM}}(A)$ for all gauge transformations $g$.
-</p>
-<p>
-<em>Known approaches.</em> The proof of gauge invariance of $S_{\text{YM}}$ requires: (i) the transformation law $F_{A^g} = \operatorname{Ad}_{g^{-1}}(F_A)$, (ii) the $\operatorname{Ad}$-invariance of the inner product on $\mathfrak{g}$, and (iii) the fact that gauge transformations preserve the volume form. Each of these is a standard result but requires substantial formalization infrastructure (curvature of connections, the adjoint representation, integration on manifolds).
-</p>
-<p>
-<em>Difficulty.</em> This is conceptually straightforward but foundationally demanding: it sits at the intersection of differential geometry, Lie theory, and measure theory on manifolds, all of which require significant library development in Lean.
-</p>
-</div>
+<h2>Summary</h2>
 
-<div class="thm-open-problem" data-difficulty="Hard">
-<span class="difficulty-badge">Hard</span>
-<strong>Open Problem: The $L^2$ Metric on $\mathcal{B}$.</strong>
-<p>
-<em>Statement.</em> Define the Riemannian metric on $\mathcal{B}^*$ induced by the $L^2$ inner product on $\mathcal{A}$:
-$$g_{[A]}([\alpha], [\beta]) = \int_M \langle \alpha^{\perp}, \beta^{\perp} \rangle \, d\mu,$$
-where $\alpha^{\perp}$ is the component of $\alpha$ orthogonal to the gauge orbit (the Coulomb projection).
-</p>
-<p>
-<em>Known approaches.</em> At an irreducible connection $A$, the tangent space $T_{[A]}\mathcal{B}^*$ is identified with $\ker(d_A^*) \subset \Omega^1(M, \operatorname{ad} P)$ via the slice construction. The $L^2$ inner product on $\Omega^1(M, \operatorname{ad} P)$ restricts to this kernel to give the desired metric. This metric plays a central role in the analysis of Yang–Mills gradient flow and in topological quantum field theory.
-</p>
-<p>
-<em>Difficulty.</em> Requires the slice theorem, the Hodge decomposition for the operator $d_A \oplus d_A^*$, and Sobolev embedding results, all in the formalized setting.
-</p>
-</div>
-
-<h2>6. The Role of Quotient Types in Gauge Theory Formalization</h2>
-
-<p>
-The use of Lean's <code>Quotient</code> type — as opposed to working informally with equivalence classes — deserves comment. In conventional mathematical writing, one defines $\mathcal{B} = \mathcal{A}/\mathcal{G}$ and then, somewhat implicitly, restricts attention to gauge-invariant quantities. The danger is that intermediate calculations may involve gauge-dependent expressions, and one must check by hand that all final results are invariant. Errors of this kind are not hypothetical: the history of quantum field theory contains examples where gauge artifacts contaminated physical predictions (the discovery of Gribov copies being a notable instance where the naive gauge-fixing procedure was shown to be globally inconsistent).
-</p>
-
-<p>
-In the type-theoretic approach, the quotient eliminates the possibility of such errors at the foundational level. The key mechanism is <code>Quotient.lift</code>:
-</p>
-
-$$
-\texttt{Quotient.lift} : (f : \mathcal{A} \to X) \to (\forall\, A\, A',\; A \sim A' \to f(A) = f(A')) \to \mathcal{B} \to X.
-$$
-
-<p>
-The second argument is a <em>proof obligation</em>: one cannot skip it, defer it, or hand-wave it away. The resulting function $\bar{f} : \mathcal{B} \to X$ is gauge-invariant by construction, not by convention. Similarly, <code>Quotient.ind</code> allows proving properties of elements of $\mathcal{B}$ by working with representatives, provided one demonstrates that the property is independent of the choice of representative.
-</p>
-
-<p>
-This pattern — defining a quotient type and using the universal property to lift and descend — is the type-theoretic analogue of the <em>gauge principle</em> itself: one identifies the redundancy, quotients it out, and ensures that all subsequent constructions respect the identification.
-</p>
-
-<h2>7. Connection to the Yang–Mills Existence Problem</h2>
-
-<p>
-The Clay Millennium Problem on Yang–Mills existence and mass gap asks, roughly, for a rigorous construction of quantum Yang–Mills theory on $\mathbb{R}^4$ with gauge group $\operatorname{SU}(N)$, together with a proof that the resulting quantum theory has a mass gap: the lowest eigenvalue of the Hamiltonian above the vacuum is strictly positive.
-</p>
-
-<p>
-The gauge quotient space $\mathcal{B}$ is the classical configuration space over which the quantum theory must be built. In the functional-integral approach, one seeks a measure on $\mathcal{B}$ (or a suitable completion thereof) that makes the partition function
-$$Z = \int_{\mathcal{B}} e^{-S_{\text{YM}}([A])}\, \mathcal{D}[A]$$
-well-defined. In the Hamiltonian approach, one quantizes the cotangent bundle $T^*\mathcal{B}$ (with appropriate constraints from the Gauss law). In either case, the starting point is the quotient constructed here.
-</p>
-
-<p>
-The singularities of $\mathcal{B}$ at reducible connections, and the infinite-dimensional nature of both $\mathcal{A}$ and $\mathcal{G}$, are among the fundamental analytic obstacles to resolving the Millennium Problem. The PhysProof formalization must eventually confront these issues, but the present module provides the essential first step: a rigorously defined quotient type on which gauge-invariant observables can be constructed.
-</p>
-
-<h2>8. Summary</h2>
-
-<p>
-This module contributes two definitions to the PhysProof library:
-</p>
+<p>This module supplies the type-theoretic foundation on which all gauge-invariant physics in PhysProof rests. By wrapping the proved gauge equivalence relation as <code>gaugeSetoid</code> and forming <code>GaugeQuotientSpace</code> via Lean's <code>Quotient</code>, it realizes the physical configuration space $\mathcal{A}/\mathcal{G}$ as a first-class type whose universal property turns gauge invariance into a typing obligation. The construction is unconditional and contains no <code>sorry</code> obligations: the equivalence-relation axioms are discharged in the prerequisite module, and the quotient's universal property is inherited from Lean's core library. What is deferred — the Sobolev analysis, the slice theorem, the singular stratification at reducible connections, and the measure-theoretic structure carrying the mass gap — is precisely the deep geometry of the Yang–Mills moduli space catalogued by Donaldson–Kronheimer, Atiyah–Singer, and Freed–Uhlenbeck, and it forms the agenda for the modules built upon this one.</p>
 
 <ol>
-<li><strong><code>gaugeSetoid</code></strong> packages the gauge equivalence relation and its proof of being an equivalence relation into a <code>Setoid</code> structure, the prerequisite for forming a quotient in Lean 4.</li>
-<li><strong><code>GaugeQuotientSpace</code></strong> is the type-theoretic quotient $\mathcal{A}/\mathcal{G}$, the physical configuration space of Yang–Mills theory. Functions on this type are gauge-invariant by construction.</li>
-</ol>
-
-<p>
-The construction is purely definitional — no theorems require proof beyond what was already established in <code>GaugeTransformation.lean</code>. The depth lies not in the construction itself but in what it enables: a type-safe framework in which gauge invariance is enforced by the compiler rather than checked by the mathematician. The significant open problems — smooth structure, lifted functionals, Riemannian geometry of the moduli space — represent the next frontiers of the formalization, each requiring substantial development of infinite-dimensional analysis in Lean.
-</p>
-
-<h2>References</h2>
-
-<ol>
-<li>S. K. Donaldson and P. B. Kronheimer, <em>The Geometry of 4-Manifolds</em>, Oxford University Press, 1990. Chapter 4: Yang–Mills moduli spaces.</li>
-<li>D. S. Freed and K. K. Uhlenbeck, <em>Instantons and Four-Manifolds</em>, 2nd ed., Springer, 1991.</li>
-<li>V. N. Gribov, "Quantization of non-Abelian gauge theories," <em>Nuclear Physics B</em> <strong>139</strong> (1978), 1–19.</li>
-<li>I. M. Singer, "Some remarks on the Gribov ambiguity," <em>Communications in Mathematical Physics</em> <strong>60</strong> (1978), 7–12.</li>
-<li>M. F. Atiyah and R. Bott, "The Yang–Mills equations over Riemann surfaces," <em>Philosophical Transactions of the Royal Society of London A</em> <strong>308</strong> (1983), 523–615.</li>
+<li>S. K. Donaldson and P. B. Kronheimer, <em>The Geometry of Four-Manifolds</em>, Oxford University Press, 1990, Ch. 4. Moduli space of anti-self-dual connections and singularities at reducible connections. DOI: <a href="https://doi.org/10.1093/oso/9780198535539.001.0001">10.1093/oso/9780198535539.001.0001</a>.</li>
+<li>M. F. Atiyah and I. M. Singer, "The Index of Elliptic Operators IV," <em>Annals of Mathematics</em> <strong>93</strong> (1971). Index theory for gauge-theoretic moduli spaces. DOI: <a href="https://doi.org/10.2307/1970756">10.2307/1970756</a>.</li>
+<li>D. S. Freed and K. K. Uhlenbeck, <em>Instantons and Four-Manifolds</em>, Springer, 1991. Rigorous construction of the moduli space $\mathcal{A}/\mathcal{G}$ for Yang–Mills instantons. DOI: <a href="https://doi.org/10.1007/978-1-4613-9703-8">10.1007/978-1-4613-9703-8</a>.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

@@ -81,228 +81,142 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Quantum Speed Limits: Mandelstam–Tamm, Margolus–Levitin, and the Lloyd Computational Ceiling</h2>
+<h2>Quantum Speed Limits as Falsifiable Coefficients: Mandelstam–Tamm, Margolus–Levitin, and Lloyd in PhysProof</h2>
 
-<p><em>PhysProof module: <code>PhysProof/Validation/QuantumSpeedLimitTest.lean</code></em></p>
+<p>There is a maximum speed at which any physical system can change. Not a speed in the sense of a velocity through space, but a speed in the more fundamental sense of <em>how quickly a quantum state can become a genuinely different, distinguishable state</em>. A spinning electron, a superconducting qubit, a photon traversing a beamsplitter — each of these has a clock, and the rate of that clock is set not by engineering but by the energy the system has available. Pour in more energy and the system can evolve faster; starve it of energy and it slows to a crawl. This is the content of the quantum speed limit, and it is one of the most operationally consequential statements quantum mechanics makes about the world we build machines in.</p>
 
-<h2>1. Expository Introduction</h2>
+<p>The intuition traces directly back to the energy–time uncertainty relation. If a state has a sharp, well-defined energy, it is a stationary state: it never changes (up to an unobservable global phase). To <em>change</em> — to move from a state $|\psi\rangle$ to an orthogonal, perfectly distinguishable state $|\psi^\perp\rangle$ — the system must be a superposition spread over a range of energies, and the larger that spread, the faster the phases of the components dephase relative to one another and carry the state away from where it began. Mandelstam and Tamm made this precise in 1945, deriving the first quantum speed limit. Half a century later Margolus and Levitin found a sharper, complementary bound governed by the mean energy rather than its variance, and Seth Lloyd recognized that together these bounds set the ultimate clock rate of computation itself — the reason there is a hard ceiling, somewhere around $10^{50}$ logical operations per second, on what a one-kilogram computer could ever do.</p>
 
-<p>How fast can a quantum system change? Classical mechanics imposes no fundamental ceiling on the rate at which a state can evolve — a billiard ball can be struck arbitrarily hard, and a digital register can in principle be flipped as quickly as one likes. Quantum mechanics, by contrast, encodes a hard universal limit. Given a finite budget of energy, no Hamiltonian, however cleverly engineered, can drive a state $|\psi\rangle$ to an orthogonal state $|\psi^\perp\rangle$ faster than a precise constant determined by Planck's quantum of action. This file formalizes three closely related faces of that ceiling: the <strong>Mandelstam–Tamm</strong> bound (1945), the <strong>Margolus–Levitin</strong> bound (1998), and Seth Lloyd's <strong>ultimate-laptop ops-per-energy ceiling</strong> (2000).</p>
+<p>This PhysProof module formalizes the three governing coefficients of these laws. It does not re-derive the inequalities from Hilbert-space dynamics — that belongs to the spectral-theory layer still under construction — but it pins down, as machine-checked arithmetic, the universal dimensionless constants $\pi/2$ and $2/\pi$ that appear in all three bounds, certifies them as falsifiable predictions in the Popperian sense, and verifies the algebraic identity that ties Mandelstam–Tamm to Lloyd. Every declaration in the file typechecks; there are zero <code>sorry</code> placeholders and no axioms beyond the Lean kernel.</p>
 
-<p>The physical content is striking. Imagine a "computation" defined operationally as a sequence of distinguishable state transitions of a quantum register. Each elementary step — each truly distinguishable update — must take at least time</p>
+<h2>The Three Bounds and Their Physics</h2>
 
-$$\tau \;\geq\; \frac{\pi \hbar}{2 \Delta E} \quad \text{(Mandelstam–Tamm)} \qquad \text{and} \qquad \tau \;\geq\; \frac{\pi \hbar}{2 \langle E \rangle} \quad \text{(Margolus–Levitin)},$$
+<p>Fix units so that $\hbar = 1$. Consider a quantum system with Hamiltonian $H$, prepared in a state $|\psi(0)\rangle$ and evolving unitarily as $|\psi(t)\rangle = e^{-iHt}|\psi(0)\rangle$. Let $\tau_\perp$ be the smallest time at which the evolved state becomes orthogonal to the initial one, $\langle \psi(0) \mid \psi(\tau_\perp)\rangle = 0$. The orthogonalization time is the natural "tick" of the system's clock — the time to reach a perfectly distinguishable state.</p>
 
-<p>where $\Delta E$ is the standard deviation of the Hamiltonian in the evolving state, and $\langle E \rangle$ is its mean (measured from the spectral floor). Lloyd repackaged these into an information-theoretic bound: every physical computer obeys</p>
+<p>The <strong>Mandelstam–Tamm bound</strong> states that this time is bounded below by the inverse energy variance:</p>
 
-$$\frac{\text{ops}}{\langle E \rangle \cdot \tau / \hbar} \;\leq\; \frac{2}{\pi} \;\approx\; 0.6366.$$
+$$\tau_\perp \;\geq\; \frac{\pi \hbar}{2\,\Delta E}, \qquad \Delta E = \sqrt{\langle H^2\rangle - \langle H\rangle^2}.$$
 
-<p>For a one-kilogram "ultimate laptop" whose energy budget equals its rest mass $mc^2 \approx 8.99 \times 10^{16}$ J, the resulting bound is $\sim 5.43 \times 10^{50}$ orthogonal operations per second — roughly $10^{40}$ times faster than today's silicon. This is not an engineering challenge; it is the speed of light for quantum information.</p>
+<p>The <strong>Margolus–Levitin bound</strong> gives a complementary inequality in terms of the mean energy measured above the ground state:</p>
 
-<p>The three coefficients $\pi/2$, $\pi/2$, and $2/\pi$ are <em>universal dimensionless constants</em>: they appear in every quantum speed-limit derivation regardless of the system, dimension, or interaction structure. Within PhysProof, this module sits at a precise location in a triangle of information-thermodynamic constraints:</p>
+$$\tau_\perp \;\geq\; \frac{\pi \hbar}{2\,\langle E\rangle}, \qquad \langle E\rangle = \langle H\rangle - E_0.$$
 
-<ul>
-  <li><strong>Energy per bit</strong> — Landauer's bound $kT \ln 2$ (cf. <code>LandauerTest.lean</code>).</li>
-  <li><strong>Work per bit</strong> — Szilard's engine ceiling $kT \ln 2$ (cf. <code>InformationEngineTest.lean</code>).</li>
-  <li><strong>Time per bit</strong> — the Mandelstam–Tamm and Margolus–Levitin bounds, formalized here.</li>
-</ul>
+<p>Because these two bounds depend on different statistical features of the energy distribution — its width versus its mean — neither subsumes the other. The physically operative limit is their maximum,</p>
 
-<p>Each axis of this triangle is a numerical constant of nature. The file under study commits the three dimensionless QSL coefficients to the Lean kernel as <code>Measurement</code> records to 5-digit precision and proves: (i) each lies inside its empirically motivated theoretical band, (ii) the MT and ML prefactors are identical rationals, (iii) the inverse-product identity $(\pi/2) \cdot (2/\pi) = 1$ survives propagation of independent 1σ uncertainties, and (iv) a Popper-style falsifier rules out any reported $\tau \Delta E / \hbar < 1$ as inconsistent with MT.</p>
+$$\tau_\perp \;\geq\; \frac{\pi\hbar}{2}\,\max\!\left(\frac{1}{\Delta E},\,\frac{1}{\langle E\rangle}\right),$$
 
-<h2>2. Mathematical Background and Survey</h2>
+<p>and it is precisely this unification that Lloyd exploited. Reading the inequality as a statement about <em>computational throughput</em> — each orthogonalizing transition being one elementary logical operation — the maximum number of operations per unit time is</p>
 
-<h3>2.1 The Mandelstam–Tamm derivation</h3>
+$$\#\text{ops/sec} \;\leq\; \frac{2\langle E\rangle}{\pi\hbar}.$$
 
-<p>Let $H$ be a self-adjoint Hamiltonian on a Hilbert space $\mathcal{H}$, with domain $\mathcal{D}(H)$, generating the unitary group $U(t) = e^{-iHt/\hbar}$. For a state $|\psi(t)\rangle = U(t) |\psi(0)\rangle$, define</p>
+<p>For a one-kilogram "ultimate laptop" whose entire rest energy $mc^2 = 8.99\times10^{16}\,\text{J}$ is made available as computational energy, this evaluates to roughly $5.4\times10^{50}$ operations per second. The dimensionless content — the part this module certifies — is that the ratio of operations to the energy–time product is capped at $2/\pi \approx 0.6366$.</p>
 
-$$\langle E \rangle \;:=\; \langle \psi, H \psi \rangle, \qquad \Delta E \;:=\; \sqrt{\langle \psi, H^2 \psi\rangle - \langle E \rangle^2}.$$
+<p>What unites all three statements is a single pair of universal constants. The Mandelstam–Tamm and Margolus–Levitin saturation coefficients are both exactly $\pi/2$: when their respective bounds are saturated (by an equal-weight superposition of two energy eigenstates, the optimal binary-decision system), one finds $\tau_\perp\,\Delta E/\hbar = \pi/2$ and $\tau_\perp\,\langle E\rangle/\hbar = \pi/2$. The Lloyd coefficient is the reciprocal-style constant $2/\pi$, and the relation $(\pi/2)\cdot(2/\pi) = 1$ is the algebraic shadow of the fact that Lloyd's ceiling is the inverse of the saturated speed limit.</p>
 
-<div class="thm-env thm-theorem">
-<strong>(Mandelstam–Tamm, 1945).</strong> For any normalized $|\psi\rangle \in \mathcal{D}(H)$ with $\Delta E < \infty$, the time $\tau$ required for $|\psi(\tau)\rangle$ to become orthogonal to $|\psi(0)\rangle$ satisfies
-$$\tau \;\geq\; \frac{\pi \hbar}{2 \Delta E}.$$
-The bound is saturated by two-level systems prepared in equal superpositions of energy eigenstates.
-</div>
+<h2>Formalization Strategy</h2>
 
-<div class="thm-proof">
-The Heisenberg–Robertson uncertainty relation, applied to the observable $A = |\psi(0)\rangle\langle\psi(0)|$ and $H$, yields
-$$\Delta A \cdot \Delta E \;\geq\; \tfrac{1}{2}\,\bigl|\langle \psi, [A,H] \psi \rangle\bigr| \;=\; \tfrac{\hbar}{2}\,\bigl|\partial_t \langle A \rangle\bigr|.$$
-Integrating $|\partial_t \langle A \rangle| \leq 2 \Delta E / \hbar \cdot \Delta A$ from $0$ to $\tau$, with the boundary conditions $\langle A(0)\rangle = 1$ and $\langle A(\tau) \rangle = 0$, gives the bound after passage to the arcsine substitution. For a two-level qubit $H = (\Delta E)\,\sigma_z$ initialized in $|+\rangle$, equality is attained.
-</div>
-
-<h3>2.2 The Margolus–Levitin bound</h3>
-
-<p>While Mandelstam–Tamm controls the speed in terms of energy <em>fluctuations</em>, Margolus and Levitin (1998) showed that the <em>mean energy above the ground state</em> alone suffices.</p>
-
-<div class="thm-env thm-theorem">
-<strong>(Margolus–Levitin, 1998).</strong> Let $H \geq 0$ (after subtracting the ground-state energy) and $|\psi\rangle$ normalized with $\langle E \rangle = \langle \psi, H \psi \rangle < \infty$. The orthogonalization time satisfies
-$$\tau \;\geq\; \frac{\pi \hbar}{2 \langle E \rangle}.$$
-</div>
-
-<div class="thm-proof">
-Expand $|\psi\rangle = \sum_n c_n |E_n\rangle$ in the eigenbasis. The survival amplitude is $S(t) = \sum_n |c_n|^2 e^{-i E_n t/\hbar}$. Using the elementary inequality $\cos\theta \geq 1 - \tfrac{2}{\pi}(\theta + \sin\theta)$ for $\theta \geq 0$, one obtains
-$$\operatorname{Re} S(t) \;\geq\; 1 - \frac{2 t \langle E \rangle}{\pi \hbar} - \frac{2}{\pi}\,\operatorname{Im} S(t).$$
-The orthogonality condition $S(\tau) = 0$ forces $1 \leq 2\tau \langle E\rangle/(\pi\hbar)$, giving the bound. Saturation occurs for the binary qubit $|+\rangle$, where the MT and ML inequalities coincide.
-</div>
-
-<h3>2.3 Lloyd's computational ceiling</h3>
-
-<p>Lloyd (2000) combined the two bounds into a single computational statement. The number of orthogonal state transitions performed in a time interval $[0,\tau]$ is at most</p>
-
-$$\mathcal{N}(\tau) \;\leq\; \frac{2 \langle E \rangle \tau}{\pi \hbar},$$
-
-<p>or equivalently, in natural ($\hbar = 1$) units,</p>
-
-$$\frac{\text{ops}}{\langle E \rangle \cdot \tau} \;\leq\; \frac{2}{\pi}.$$
-
-<p>The "ultimate laptop" — one kilogram of matter operating at its rest-energy budget — therefore admits at most $\sim 5 \times 10^{50}$ ops/sec. The constant $2/\pi$ is the reciprocal of $\pi/2$, a fact that we exploit below as a consistency identity.</p>
-
-<h2>3. Lean Formalization</h2>
-
-<h3>3.1 Definitions</h3>
-
-<p>The three coefficients are formalized as <code>Measurement</code> records carrying central value, truncation uncertainty, source citation, DOI, and a <code>Dimension.dimensionless</code> tag (all three are pure numbers in natural units).</p>
+<p>The module encodes each coefficient as a <code>Measurement</code> — PhysProof's structure pairing a central value, a nonnegative uncertainty, a physical dimension, and provenance metadata (source, DOI, year). All three observables are dimensionless, so each carries <code>Dimension.dimensionless</code>. The irrational targets are represented by truncated rational literals at five-digit precision with an explicit $\pm 10^{-4}$ truncation uncertainty.</p>
 
 <div class="thm-env thm-definition">
-<strong>(MT coefficient).</strong> The <em>Mandelstam–Tamm saturation coefficient</em> is the rational
-$$c_{\mathrm{MT}} \;:=\; \frac{15708}{10000} \;\approx\; \frac{\pi}{2}, \qquad \sigma_{\mathrm{MT}} = 10^{-4},$$
-representing the minimum of $\tau \cdot \Delta E / \hbar$ over unitary orthogonalizations.
+The three quantum-speed-limit coefficients are the <code>Measurement</code> values
+$$\texttt{mandelstam\_tamm} = \tfrac{15708}{10000} \approx \tfrac{\pi}{2},\quad \texttt{margolus\_levitin} = \tfrac{15708}{10000} \approx \tfrac{\pi}{2},\quad \texttt{lloyd} = \tfrac{6366}{10000} \approx \tfrac{2}{\pi},$$
+each with truncation uncertainty $\tfrac{1}{10000}$ and dimension $\textsf{dimensionless}$, in natural units $\hbar = 1$.
 </div>
 
-<div class="thm-env thm-definition">
-<strong>(ML coefficient).</strong> The <em>Margolus–Levitin saturation coefficient</em> $c_{\mathrm{ML}} := 15708/10000$ with the same uncertainty $\sigma = 10^{-4}$ encodes the minimum of $\tau \cdot \langle E\rangle / \hbar$.
-</div>
+<p>Each coefficient is then wrapped in a <code>TestablePrediction</code> instance, which attaches a theoretical bound interval and asserts consistency: the measured central value, broadened by its uncertainty, must lie within the theoretical band. The bands are $[1.5, 1.6]$ for the two $\pi/2$ coefficients and $[0.6, 0.7]$ for the $2/\pi$ Lloyd coefficient. This is what makes the statements <em>falsifiable</em> rather than merely definitional: a hypothetical experiment reporting a value outside the band would register as an inconsistency.</p>
 
-<div class="thm-env thm-definition">
-<strong>(Lloyd coefficient).</strong> The <em>Lloyd computational ceiling coefficient</em> is
-$$c_{\mathrm{Lloyd}} \;:=\; \frac{6366}{10000} \;\approx\; \frac{2}{\pi}, \qquad \sigma_{\mathrm{Lloyd}} = 10^{-4},$$
-representing the maximum of $\mathrm{ops}/(\langle E\rangle \cdot \tau / \hbar)$.
-</div>
+<h2>Value and Identity Theorems</h2>
 
-<h3>3.2 Value lemmas</h3>
-
-<div class="thm-env thm-lemma">
-The central values satisfy $c_{\mathrm{MT}} = c_{\mathrm{ML}} = 15708/10000$ and $c_{\mathrm{Lloyd}} = 6366/10000$ as real numbers.
-</div>
-
-<div class="thm-proof">
-Direct unfolding of the <code>Measurement</code> record via <code>simp</code> on the relevant definition. In Lean: <code>simp [mandelstam_tamm_saturation_coefficient]</code> reduces each side to a rational literal; the goal then closes by reflexivity of the coercion $\mathbb{Q} \hookrightarrow \mathbb{R}$.
-</div>
-
-<div class="thm-env thm-lemma">
-<strong>(MT = ML).</strong> $c_{\mathrm{MT}} = c_{\mathrm{ML}}$ as rationals.
-</div>
-
-<div class="thm-proof">
-Both unfold to <code>15708 / 10000</code>; <code>simp</code> on both definitions establishes propositional equality. The physical content of this identity is that the universal QSL prefactor $\pi/2$ is the same whether energy is measured by variance (MT) or by mean above the spectral floor (ML); the bounds differ in <em>which</em> energy functional appears, not in the constant.
-</div>
-
-<h3>3.3 Magnitude bounds</h3>
-
-<div class="thm-env thm-lemma">
-$1 < c_{\mathrm{MT}}$ and $c_{\mathrm{Lloyd}} < 1$.
-</div>
-
-<div class="thm-proof">
-After <code>simp</code>, the first claim reduces to $15708/10000 > 1$ and the second to $6366/10000 < 1$. Both close by <code>norm_num</code>. The pair of inequalities reflects the elementary numeric fact $\pi/2 > 1 > 2/\pi$, which is the rational signature of $\pi > 2 > 4/\pi$.
-</div>
-
-<h3>3.4 The inverse-product identity</h3>
-
-<p>The exact identity $(\pi/2)(2/\pi) = 1$ admits a rigorous propagation to the rational approximations:</p>
+<p>The simplest theorems extract the central values, confirming that each <code>Measurement</code> unfolds to its intended rational literal. These are discharged by <code>simp</code> on the structure definitions.</p>
 
 <div class="thm-env thm-theorem">
-<strong>(Product near unity).</strong> The product of central values satisfies
-$$c_{\mathrm{MT}} \cdot c_{\mathrm{Lloyd}} \;=\; \frac{15708 \cdot 6366}{10^{8}} \;\in\; \left[\tfrac{998}{1000},\, \tfrac{1002}{1000}\right].$$
+The central values satisfy $\texttt{mandelstam\_tamm.value} = \tfrac{15708}{10000}$, $\texttt{margolus\_levitin.value} = \tfrac{15708}{10000}$, and $\texttt{lloyd.value} = \tfrac{6366}{10000}$, all coerced into $\mathbb{R}$.
 </div>
 
-<div class="thm-proof">
-Direct evaluation gives $15708 \cdot 6366 = 99\,996\,728$, so the product is $0.99996728$, which lies in the asserted band of width $4 \times 10^{-3}$ centered on $1$. The Lean proof <code>mt_lloyd_product_near_unity</code> unfolds both <code>Measurement.value</code> fields, pushes casts to $\mathbb{R}$, and closes the two endpoint inequalities by <code>norm_num</code>.
-</div>
-
-<h3>3.5 The long-chain uncertainty-propagation theorem</h3>
-
-<p>A central methodological innovation of this module is the <em>uncertainty-aware</em> strengthening of the product identity. Rather than merely verifying the central-value product lands inside $[0.998, 1.002]$, we propagate the independent 1σ bands of MT and Lloyd through the multiplication and check both worst-case corners.</p>
+<p>The first genuinely physical fact is that the Mandelstam–Tamm and Margolus–Levitin coefficients are <em>numerically identical</em>. This is not a coincidence of the rational approximation but a reflection of the structure of the two bounds: both have prefactor $\pi/2$, and they differ only in which energy statistic — variance or mean above ground — appears in the denominator.</p>
 
 <div class="thm-env thm-theorem">
-<strong>(Long-chain $1\sigma$ box product).</strong> With $c_{\mathrm{MT}} = 1.5708 \pm 0.0001$ and $c_{\mathrm{Lloyd}} = 0.6366 \pm 0.0001$,
-$$\frac{998}{1000} \;\leq\; (c_{\mathrm{MT}} - \sigma_{\mathrm{MT}})(c_{\mathrm{Lloyd}} - \sigma_{\mathrm{Lloyd}}), \qquad (c_{\mathrm{MT}} + \sigma_{\mathrm{MT}})(c_{\mathrm{Lloyd}} + \sigma_{\mathrm{Lloyd}}) \;\leq\; \frac{1002}{1000}.$$
+The Mandelstam–Tamm and Margolus–Levitin saturation coefficients are equal as values:
+$$\texttt{mandelstam\_tamm.value} = \texttt{margolus\_levitin.value}.$$
 </div>
 
 <div class="thm-proof">
-The lower corner is $(1.5707)(0.6365) = 0.99974$ <span style="white-space:nowrap;">$\geq 0.998$</span>, and the upper corner is $(1.5709)(0.6367) = 1.000192$ <span style="white-space:nowrap;">$\leq 1.002$</span>. In Lean the proof proceeds in five named chain steps: (1) unfold MT central via <code>mandelstam_tamm_saturation_coefficient_value</code>; (2) unfold Lloyd central via <code>lloyd_computation_ceiling_coefficient_value</code>; (3) extract MT uncertainty $= 1/10000$; (4) extract Lloyd uncertainty $= 1/10000$; (5) rewrite all four into the goal and discharge the two numerical inequalities by <code>norm_num</code>. The five-step chain depth is the salient metric: the inverse-product identity $\pi/2 \cdot 2/\pi = 1$ survives independent worst-case propagation of two 4-decimal truncation errors.
+Both <code>Measurement</code> structures assign <code>value := 15708 / 10000</code>. Unfolding the two definitions reduces the goal to a reflexivity of identical rational literals, closed by <code>simp</code>. The mathematical content is that the universal prefactor of the two speed limits is the same constant $\pi/2$; the bounds are physically distinct only through the energy quantity in the denominator, $\Delta E$ for Mandelstam–Tamm and $\langle E\rangle$ for Margolus–Levitin.
 </div>
 
-<h3>3.6 Theoretical-bound containment via <code>TestablePrediction</code></h3>
-
-<p>Each coefficient is wrapped in a <code>TestablePrediction</code> instance whose <code>theoreticalBound</code> field is a closed interval encoding the predicted band. Three consistency theorems certify that the measured central value, together with its 1σ uncertainty, lies inside that band.</p>
-
-<div class="thm-env thm-lemma">
-<strong>(Consistency).</strong> Each of the following holds:
-<ol>
-  <li><code>mandelstamTammCoefficientTest</code> is consistent with $[1.5, 1.6]$.</li>
-  <li><code>margolusLevitinCoefficientTest</code> is consistent with $[1.5, 1.6]$.</li>
-  <li><code>lloydComputationCoefficientTest</code> is consistent with $[0.6, 0.7]$.</li>
-</ol>
-</div>
-
-<div class="thm-proof">
-Each proof unfolds the <code>TestablePrediction.isConsistent</code> definition to <code>Measurement.consistentWith</code>, then rewrites with <code>Measurement.consistentWith_Icc_iff</code> to expose the conjunction $(c - \sigma \geq a) \wedge (c + \sigma \leq b)$, which closes by <code>norm_num</code> on each conjunct after <code>simp</code>-unfolding of the relevant measurement record.
-</div>
-
-<h3>3.7 The Popper falsifier</h3>
-
-<p>A signature methodological commitment of PhysProof is that every empirically meaningful prediction must carry a falsifier — a logical statement whose verification would invalidate the claim. For Mandelstam–Tamm, the natural falsifier is a hypothetical sub-bound measurement.</p>
+<p>The next theorem encodes Lloyd's reciprocal identity. Since $(\pi/2)\cdot(2/\pi) = 1$ exactly, the product of the two truncated rationals must lie in a tight band straddling unity. The truncation error of each factor is $O(10^{-4})$, so the product deviates from $1$ by at most a few parts in $10^{3}$.</p>
 
 <div class="thm-env thm-theorem">
-<strong>(Sub-MT falsifier).</strong> The MT coefficient is <em>not</em> consistent with the half-line $(-\infty, 1]$:
-$$\neg\,\bigl(c_{\mathrm{MT}}\ \text{consistent with}\ (-\infty, 1]\bigr).$$
-Operationally: any experimental report claiming $\tau \cdot \Delta E / \hbar \leq 1$ for a unitary orthogonalization would contradict either the formal MT theorem or the experimental record itself.
+The product of the Mandelstam–Tamm and Lloyd coefficients lies in $[0.998,\, 1.002]$:
+$$\texttt{mandelstam\_tamm.value} \cdot \texttt{lloyd.value} \;\in\; \left[\tfrac{998}{1000},\, \tfrac{1002}{1000}\right].$$
 </div>
 
 <div class="thm-proof">
-Assume the consistency. Then the value $c_{\mathrm{MT}} \in [c_{\mathrm{MT}} - \sigma, c_{\mathrm{MT}} + \sigma]$ — which holds by <code>Measurement.value_mem_interval</code> — would, under the consistency hypothesis applied to the membership, satisfy $c_{\mathrm{MT}} \in (-\infty, 1]$. Unfolding gives $15708/10000 \leq 1$, refuted by <code>norm_num</code>. The contradiction yields the negation. Note this is a <em>logical</em> falsifier, not a physical one: the empirical $\Delta E$ in the inequality is an external observable, so the file falsifies <em>reports</em> that locate the QSL coefficient below unity, not the Hamiltonian-spectral inequality itself.
+Substituting the literals gives $\tfrac{15708}{10000}\cdot\tfrac{6366}{10000} = \tfrac{99997128}{10^{8}} \approx 0.99997$. After <code>simp</code> reduces the membership statement to two rational inequalities, <code>push_cast</code> clears the coercions and <code>norm_num</code> verifies $0.998 \le 0.99997 \le 1.002$. The exact value $(\pi/2)(2/\pi) = 1$ sits comfortably inside the band; the small downward deviation is the accumulated truncation of the two five-digit approximations.
 </div>
 
-<h3>3.8 Containment in $\pi$-tight bands</h3>
+<p>Two sign theorems record the qualitative placement of the constants — Mandelstam–Tamm above unity, Lloyd below — which is what makes the falsifier below meaningful: a sub-MT measurement is one strictly less than a constant already known to exceed $1$.</p>
 
 <div class="thm-env thm-lemma">
-<strong>(Five-digit precision certificate).</strong>
-$$c_{\mathrm{MT}},\, c_{\mathrm{ML}} \in \left[\tfrac{15707}{10000},\, \tfrac{15709}{10000}\right], \qquad c_{\mathrm{Lloyd}} \in \left[\tfrac{6365}{10000},\, \tfrac{6367}{10000}\right].$$
+$1 < \texttt{mandelstam\_tamm.value}$ and $\texttt{lloyd.value} < 1$.
+</div>
+
+<h2>Consistency of the Testable Predictions</h2>
+
+<p>Each <code>TestablePrediction</code> instance carries an obligation that the measurement be consistent with its declared theoretical band. The relevant criterion is <code>Measurement.consistentWith_Icc_iff</code>, which reduces consistency with a closed interval $[a,b]$ to the pair of inequalities $a \le v - u$ and $v + u \le b$, where $v$ is the central value and $u$ the uncertainty — that is, the entire $1\sigma$ interval must be contained in the band.</p>
+
+<div class="thm-env thm-theorem">
+The three predictions are consistent: $\texttt{mandelstam\_tamm}$ and $\texttt{margolus\_levitin}$ each satisfy $[1.5707, 1.5709]\subseteq[1.5,1.6]$, and $\texttt{lloyd}$ satisfies $[0.6365, 0.6367]\subseteq[0.6,0.7]$.
 </div>
 
 <div class="thm-proof">
-All three claims are immediate after <code>simp</code> unfolds the relevant <code>Measurement.value</code> fields to their rational literals; <code>norm_num</code> verifies each endpoint inequality. This lemma is a <em>type-level sanity check</em>: it pins the rational approximations to a $\pm 2 \times 10^{-4}$ window around $\pi/2$ and $2/\pi$ respectively, formally certifying that no downstream user of the module is reading a coefficient that is meaningfully far from the irrational it approximates.
+For each prediction, <code>change</code> rewrites the goal to <code>consistentWith</code> applied to the band, <code>rw [Measurement.consistentWith_Icc_iff]</code> splits it into lower- and upper-endpoint inequalities, and the pair is closed by <code>simp</code> on the structure followed by <code>norm_num</code>. For Mandelstam–Tamm the obligations are $1.5 \le 1.5708 - 0.0001 = 1.5707$ and $1.5708 + 0.0001 = 1.5709 \le 1.6$, both immediate; Margolus–Levitin is identical, and Lloyd checks $0.6 \le 0.6365$ and $0.6367 \le 0.7$.
 </div>
 
-<h2>4. Discussion: Significance and Limits</h2>
+<h2>The Popperian Falsifier</h2>
 
-<h3>4.1 What is and is not proved</h3>
+<p>A central design principle of the PhysProof validation layer is that every physical claim must be falsifiable: there must exist a possible measurement outcome that the theory forbids. For the Mandelstam–Tamm bound, the forbidden region is any reported value of $\tau\,\Delta E/\hbar$ below the limit. The module encodes a conservative version: any measurement consistent with the half-line $(-\infty, 1]$ would contradict the bound, because the saturated value $\pi/2 \approx 1.5708$ strictly exceeds $1$.</p>
 
-<p>This module does <em>not</em> prove the Mandelstam–Tamm or Margolus–Levitin inequalities as Hilbert-space theorems. Those derivations — sketched in §2 — depend on the full apparatus of unbounded self-adjoint operators, the spectral theorem, and the Schrödinger evolution group, much of which is the subject of other PhysProof modules (notably the <code>FunctionalAnalysis</code> and <code>SelfAdjoint</code> hierarchies). What this file does prove is that the <em>three rational approximations</em> to the universal QSL constants are mutually consistent: their inverse product is unity (within propagated 1σ uncertainty), their magnitudes straddle one in the predicted direction, and their published bands match the empirical theoretical bounds reported in Mandelstam–Tamm (1945), Margolus–Levitin (1998), and Lloyd (2000).</p>
+<div class="thm-env thm-theorem">
+The Mandelstam–Tamm coefficient is <em>not</em> consistent with $\,(-\infty, 1]$:
+$$\neg\,\big(\texttt{mandelstam\_tamm}.\texttt{consistentWith}(\,\textsf{Iic}\;1\,)\big).$$
+</div>
 
-<h3>4.2 The information-thermodynamic triangle</h3>
+<div class="thm-proof">
+Suppose for contradiction that the measurement were consistent with $\textsf{Iic}\,1 = (-\infty,1]$. Consistency requires every point of the measurement's $1\sigma$ interval to lie in the band; in particular the central value $\texttt{mandelstam\_tamm.value}$ lies in its own interval (by <code>value_mem_interval</code>), hence by the consistency hypothesis it lies in $(-\infty,1]$, giving $1.5708 \le 1$. After <code>simp</code> unfolds the structure, <code>norm_num</code> refutes this. Physically: an experimental orthogonalization time with $\tau\,\Delta E/\hbar < 1 < \pi/2$ would falsify either the experiment or the quantum-mechanical derivation of the bound, which is exactly the empirical content of a quantum speed limit.
+</div>
 
-<p>Together with <code>LandauerTest.lean</code> (energy per bit erased) and <code>InformationEngineTest.lean</code> (work extractable per bit acquired), this module completes a three-axis envelope on physical information processing:</p>
+<p>A companion containment theorem performs a type-level sanity check on the approximations themselves, certifying that the two $\pi/2$ coefficients sit in the ultra-narrow band $[1.5707, 1.5709]$ and the Lloyd coefficient in $[0.6365, 0.6367]$ — the five-digit truncation windows around the true irrationals.</p>
 
-$$\text{Landauer:}\ E_{\min}/\text{bit} = kT \ln 2, \quad \text{Szilard:}\ W_{\max}/\text{bit} = kT \ln 2, \quad \text{QSL:}\ \tau_{\min} = \pi\hbar/(2\langle E\rangle).$$
+<h2>Uncertainty Propagation: the $1\sigma$ Product Box</h2>
 
-<p>The QSL axis is qualitatively distinct: it depends on $\hbar$ (not $k$), it is dynamical (not thermodynamic), and it is saturable by pure-state coherent evolution rather than equilibrium reservoirs. Yet its consequences for the ultimate efficiency of computation are arguably the most stringent: even an idealized reversible computer, free of Landauer cost, faces the QSL ceiling.</p>
+<p>The final and most substantial theorem strengthens the central-value product identity to a statement about worst-case uncertainty propagation. The earlier theorem showed only that the product of the central values lies in $[0.998, 1.002]$. The long-chain theorem asks instead: if both coefficients independently drift to the <em>extreme corners</em> of their $1\sigma$ intervals, does the product still respect the band? This is the difference between checking a point and checking a box.</p>
 
-<h3>4.3 Open extensions</h3>
+<div class="thm-env thm-theorem">
+Both corners of the $1\sigma$ product box survive the inverse-product identity:
+$$\tfrac{998}{1000} \;\le\; (v_{\text{MT}} - u_{\text{MT}})(v_{\text{L}} - u_{\text{L}}) \qquad\text{and}\qquad (v_{\text{MT}} + u_{\text{MT}})(v_{\text{L}} + u_{\text{L}}) \;\le\; \tfrac{1002}{1000},$$
+where $(v_{\text{MT}}, u_{\text{MT}}) = (1.5708, 0.0001)$ and $(v_{\text{L}}, u_{\text{L}}) = (0.6366, 0.0001)$.
+</div>
 
-<p>The literature surveyed by Deffner and Campbell (2017) identifies several natural extensions that would warrant their own PhysProof modules: (i) the geometric reformulation of the QSL as a Fubini–Study path-length minimum, (ii) the open-system QSL via relative purity / Bures angle, where dissipation typically <em>slows</em> the evolution further, and (iii) the multi-orthogonality QSL for sequences of distinguishable transitions. None of these is undertaken here; the present file is purposefully self-contained at the level of dimensionless coefficients.</p>
+<div class="thm-proof">
+The proof proceeds as an explicit five-step chain. Steps 1–2 invoke the named value lemmas to fix the central values $1.5708$ and $0.6366$; steps 3–4 establish the uncertainties $u_{\text{MT}} = u_{\text{L}} = 1/10000$ by <code>simp</code> on the structures. Step 5 rewrites all four quantities and evaluates the corner products numerically with <code>norm_num</code>:
+$$ (1.5707)(0.6365) \approx 0.99974 \ge 0.998, \qquad (1.5709)(0.6367) \approx 1.00019 \le 1.002. $$
+Because the product is monotone increasing in each positive factor, the lower-corner product is the global minimum of the product over the box and the upper-corner product its global maximum; verifying the two corners therefore certifies the entire box. The exact identity $(\pi/2)(2/\pi) = 1$ thus survives propagation of two independent measurement uncertainties — a robustness statement strictly stronger than the central-value check.
+</div>
 
-<h2>5. Summary</h2>
+<h2>Where This Sits in the Library</h2>
 
-<p>The module formalizes the three universal QSL coefficients $\pi/2$, $\pi/2$, and $2/\pi$ as rational <code>Measurement</code> records to 5-digit precision, proves their mutual identities and band containments via <code>norm_num</code>, exposes them through the <code>TestablePrediction</code> interface for downstream consistency checks, propagates the inverse-product identity $(\pi/2)(2/\pi) = 1$ through independent 1σ uncertainty bands, and registers a Popper falsifier ruling out sub-MT measurements. All declarations are fully proved — there are no <code>sorry</code> placeholders and no axioms beyond Lean's kernel.</p>
+<p>This module completes one vertex of an information-thermodynamic triangle assembled across the PhysProof validation layer. <code>LandauerTest</code> bounds the energy cost of erasing a bit ($kT\ln 2$); the Szilard/information-engine work bounds the work extractable per bit (the same constant); and the present file bounds the <em>time</em> required per bit of quantum state change ($\pi\hbar/2\langle E\rangle$). Energy per bit, work per bit, time per bit — three faces of the same limit on how cheaply and how quickly nature permits information to be processed.</p>
+
+<p>The honest scope is precisely delimited. What is proved here are arithmetic and order-theoretic facts about the universal coefficients $\pi/2$ and $2/\pi$, their reciprocal identity, their consistency as testable predictions, and their robustness under uncertainty propagation. What is <em>not</em> yet proved — and is flagged as future work in the broader spectral-theory layer — is the derivation of the inequalities from the unitary evolution $e^{-iHt}$ acting on the Hilbert space, i.e. the Mandelstam–Tamm inequality as a theorem about $|\langle\psi(0)\mid\psi(t)\rangle|$ rather than as a numerical benchmark. The coefficients certified here are the dimensionless targets that such a future derivation must reproduce, and the saturation conditions and geometric framing recorded by Deffner and Campbell provide the route from operator dynamics to these constants.</p>
 
 <h2>References</h2>
 
 <ol>
-  <li>Mandelstam, L. &amp; Tamm, I. (1945). <em>The uncertainty relation between energy and time in non-relativistic quantum mechanics.</em> Izv. Akad. Nauk SSSR Ser. Fiz. <strong>9</strong>, 122–128. Reprinted in <em>Selected Papers of Igor E. Tamm</em>, Springer 1991. DOI: 10.1007/978-3-642-74626-0_8.</li>
-  <li>Margolus, N. &amp; Levitin, L. B. (1998). <em>The maximum speed of dynamical evolution.</em> Physica D <strong>120</strong>, 188–195. arXiv:quant-ph/9710043. DOI: 10.1016/S0167-2789(98)00054-2.</li>
-  <li>Lloyd, S. (2000). <em>Ultimate physical limits to computation.</em> Nature <strong>406</strong>, 1047–1054. arXiv:quant-ph/9908043. DOI: 10.1038/35023282.</li>
-  <li>Deffner, S. &amp; Campbell, S. (2017). <em>Quantum speed limits: from Heisenberg's uncertainty principle to optimal quantum control.</em> J. Phys. A: Math. Theor. <strong>50</strong>, 453001. arXiv:1705.08023. DOI: 10.1088/1751-8121/aa86c6.</li>
+<li>L. Mandelstam and I. Tamm, "The uncertainty relation between energy and time in non-relativistic quantum mechanics," <em>Izv. Akad. Nauk SSSR Ser. Fiz.</em> <strong>9</strong>, 122–128 (1945). DOI: 10.1007/978-3-642-74626-0_8.</li>
+<li>N. Margolus and L. B. Levitin, "The maximum speed of dynamical evolution," <em>Physica D</em> <strong>120</strong>, 188–195 (1998). arXiv:quant-ph/9710043. DOI: 10.1016/S0167-2789(98)00054-2.</li>
+<li>S. Lloyd, "Ultimate physical limits to computation," <em>Nature</em> <strong>406</strong>, 1047–1054 (2000). arXiv:quant-ph/9908043. DOI: 10.1038/35023282.</li>
+<li>S. Deffner and S. Campbell, "Quantum speed limits: from Heisenberg's uncertainty principle to optimal quantum control," <em>J. Phys. A: Math. Theor.</em> <strong>50</strong>, 453001 (2017). arXiv:1705.08023. DOI: 10.1088/1751-8121/aa86c6.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

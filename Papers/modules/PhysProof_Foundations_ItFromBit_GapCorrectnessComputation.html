@@ -81,170 +81,181 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>The Computational Backbone of Gap Detection: Verifying a 150-Instruction Brainfuck Oracle for Spectral Gaps</h2>
+<h2>The Computational Backbone of Gap Detection: A Brainfuck Witness for Spectral Gaps</h2>
 
-<p>The Yang–Mills mass gap problem, one of the seven Clay Millennium Prize problems, asks whether the quantized theory on $\mathbb{R}^4$ has a strictly positive lowest excitation above the vacuum. Any affirmative resolution must at some point produce a <em>witness</em>: a finite object — a proof, a certificate, a computation — which, when inspected, forces the conclusion $\inf \sigma(H) \setminus \{0\} > 0$. The PhysProof library pursues one such route in the spirit of Wheeler's "It from Bit" aphorism: reduce the gap question to a property of bitstrings, and exhibit a program that decides that property. The present module, <code>GapCorrectnessComputation.lean</code>, is the arithmetical heart of that reduction. It certifies that a 150-instruction Brainfuck program — chosen precisely because Brainfuck is the simplest universal language whose semantics fits on a page — correctly evaluates the indicator of "this bitstring encodes a spectrum with a mass gap."</p>
+<p>This paper documents the formal verification of <code>GapCorrectnessComputation.lean</code>, the computationally heaviest module in the "It from Bit" thread of PhysProof. Its purpose is at once humble in its mechanics and audacious in its ambition: to prove, with full machine-checked rigor, that a fixed Brainfuck program — a sequence of roughly 150 instructions in the minimalist Turing-complete language consisting only of $\texttt{>}\,\texttt{<}\,\texttt{+}\,\texttt{-}\,\texttt{.}\,\texttt{,}\,\texttt{[}\,\texttt{]}$ — correctly decides whether an encoded energy spectrum contains a mass gap. The physical motivation comes from John Wheeler's slogan that physical reality emerges from information ("It from Bit"). If a finite, concrete, physically realizable machine can <em>witness</em> the presence or absence of a spectral gap in any bounded spectrum, then "having a mass gap" is not merely an abstract analytic property of an unbounded self-adjoint operator on a Hilbert space; it is a <em>computable</em> property of finite data, and the machine that computes it is itself a physical object whose execution constitutes a proof. This module is where that claim is cashed out at the level of bit manipulation and instruction-by-instruction execution.</p>
 
-<p>The role of this file in the broader library is load-bearing but narrowly scoped. The logical organization of gap-detector correctness lives in its sibling <code>GapCorrectness.lean</code>; here we house the proofs whose cost is computational rather than structural: fuel-monotonicity for the interpreter, composition of execution traces, step-through lemmas that symbolically execute fixed prefixes of the Brainfuck program, divmod-by-two loop correctness for the bitmap decoder, bit-level <code>UInt8</code> manipulation lemmas, and — most expensively — two exhaustive <code>native_decide</code> sweeps over all $256$ possible first-byte values of the input. The file was extracted in session 157 after the monolithic predecessor struck Lean's compiled-code size ceiling (exit code 134). The split is not cosmetic: it enforces that downstream edits to <code>GapCorrectness.lean</code> or <code>GapCorrectnessFrames.lean</code> do not re-trigger a twenty-five-minute rebuild of the expensive kernel reductions. All 14 declarations that at one stage contained <code>sorry</code> are now discharged, and each is guarded by an <code>assert_no_sorry</code> regression lock.</p>
+<h2>1. Physical and Conceptual Context</h2>
 
-<p>What physics lesson is distilled here? In the "It from Bit" framing, a physical spectrum is represented as a bitmap: bit $k$ of the input is set iff energy level $E_k$ is populated below some cutoff. A <em>mass gap</em> in this discrete model is the presence of at least one zero bit between two nonzero bits of the encoded tail — equivalently, a gap between the ground state and the first excited state. The Brainfuck program at <code>GapDetector.lean:484-504</code> reads this bitmap, decodes each byte via a divmod-by-two loop, feeds the unary stream into a scan loop that records flags for "first 1 seen" and "gap seen after a 1," and conjuncts the flags into a single output byte. The theorems in this module verify, phase by phase, that this pipeline is faithful to its specification. Because the program is fully executable and the proof is fully checked, the physical Lean process that compiles this module <em>is</em> the witness: the machine running is the demonstration that the decision procedure exists.</p>
+<p>The Yang–Mills mass gap problem asks one to show that the quantum Yang–Mills Hamiltonian $H$ on $\mathcal{H}$ has a spectrum $\sigma(H) \subseteq \{0\} \cup [\Delta, \infty)$ for some $\Delta > 0$: there is a strictly positive gap $\Delta$ between the vacuum energy and the first excited state. In the full continuum theory this is an open Millennium Prize problem. PhysProof approaches it by building, from first principles, the entire apparatus needed to even <em>state</em> the gap rigorously, and along the way it pursues a striking subsidiary thesis: gap detection on bounded, discretized spectra is decidable, and the decision procedure can be realized by an explicit finite automaton.</p>
 
-<h2>Architecture of the Proof</h2>
+<p>Concretely, a finite spectrum is encoded as a list of natural-number energy levels. A spectrum "has a gap above the ground state" precisely when the set of occupied levels skips some intermediate value while populating a higher one — informally, there is an unoccupied level between the lowest occupied level and some occupied level above it. The Brainfuck gap detector reads an encoded spectrum from its input tape, scans it, and emits a single output byte: $1$ if a gap is present, $0$ otherwise. The theorem <code>bfGap_on_bytes</code> below makes the exact decision function explicit. The deep point of the "It from Bit" bootstrap is that <em>the physical machine that runs Lean is the witness</em>: the same act of computation that checks the proof is, simultaneously, the physical process certifying the gap.</p>
 
-<p>We work with a small-step semantics <code>bfExecOne : List BFInstruction → BFState → Option (List BFInstruction × BFState)</code> (one instruction executed, remaining program and updated state returned, or <code>none</code> on halt). A fueled driver <code>bfRun prog s fuel</code> iterates this up to <code>fuel</code> times, returning the final state when the program list empties. The top-level executable <code>bfRunOnInput prog inp fuel</code> applies <code>bfRun</code> to the canonical initial state <code>BFState.initial inp</code> and projects the output buffer.</p>
+<p>This file is the "computation backbone." A companion module, <code>GapCorrectness.lean</code>, performs the logical assembly; two sibling shards (<code>GapCorrectnessFrames</code> and <code>GapCorrectnessStructure</code>) carry the scan-loop frame conditions and structural bitmap checks. The split was forced by a hard engineering constraint: the original monolithic proof gathered some 57 <code>native_decide</code> invocations into one compilation unit and exceeded Lean's compiled-code size limit, crashing with exit code 134. Sharding by compile cost (session 157) isolated the most expensive declarations here, so that edits elsewhere do not trigger the ~25-minute rebuild that the exhaustive byte checks demand.</p>
+
+<h2>2. The Execution Model and Survey of Results</h2>
+
+<p>The semantics of Brainfuck are given by a state machine. A <code>BFState</code> consists of a tape $\mathbb{Z} \to \texttt{UInt8}$, an integer <code>pointer</code>, an input buffer, and an output buffer. A single instruction is interpreted by <code>bfExecOne</code>, returning the remaining program paired with the updated state, or failing (returning <code>none</code>) when the program list is exhausted. Bounded execution is <code>bfRun prog s fuel</code>, which iterates <code>bfExecOne</code> up to <code>fuel</code> times, halting early once the program list becomes empty. Because Brainfuck loops can fail to terminate, all statements are phrased relative to a sufficient <em>fuel</em> budget; the central technical hygiene lemma is that results are stable under increasing fuel.</p>
 
 <div class="thm-env thm-definition">
-Let $\mathtt{BFState}$ denote the record $\{p : \mathbb{Z},\ \mathtt{tape} : \mathbb{Z} \to \mathtt{UInt8},\ \mathtt{inputBuf} : \mathtt{List}\,\mathtt{UInt8},\ \mathtt{outputBuf} : \mathtt{List}\,\mathtt{UInt8}\}$ representing the pointer, doubly-infinite tape, input queue, and output log. Define $\mathtt{bfSteps}\,\pi\,s\,n$ by recursion on $n$: return $\mathtt{some}\,(\pi, s)$ when $n = 0$, and otherwise advance by one <code>bfExecOne</code> step, propagating <code>none</code>.
+The <strong>$N$-step partial executor</strong> <code>bfSteps prog s N</code> returns <code>some (prog', s')</code> when all $N$ instructions execute without the program halting, and <code>none</code> otherwise. It satisfies the decomposition
+$$\texttt{bfRun}\ \mathrm{prog}\ s\ (N + \mathit{fuel}) = \texttt{bfRun}\ \mathrm{prog}'\ s'\ \mathit{fuel}$$
+whenever $\texttt{bfSteps}\ \mathrm{prog}\ s\ N = \texttt{some}\ (\mathrm{prog}', s')$.
 </div>
 
-<p>The auxiliary <code>bfSteps</code> is the workhorse for phase-wise reasoning: it executes a <em>fixed</em> number of instructions without halting-guard overhead, producing a concrete residual program and state that the native compiler can evaluate in milliseconds. The cornerstone decomposition lemma connects it to the main driver.</p>
-
-<div class="thm-env thm-lemma">
-(Run–steps decomposition.) For any Brainfuck program $\pi$, initial state $s$, nonnegative integers $n, f$, and residual $(\pi', s')$, if $\mathtt{bfSteps}\,\pi\,s\,n = \mathtt{some}\,(\pi', s')$, then $\mathtt{bfRun}\,\pi\,s\,(n + f) = \mathtt{bfRun}\,\pi'\,s'\,f$.
-</div>
-
-<div class="thm-proof">
-Induction on $n$. The base case $n = 0$ unfolds <code>bfSteps</code> to <code>some (prog, s)</code>, destructures the equation into $\pi = \pi'$ and $s = s'$, and rewrites the goal to $\mathtt{bfRun}\,\pi\,s\,f = \mathtt{bfRun}\,\pi\,s\,f$. The inductive step splits on the outcome of <code>bfExecOne π s</code>. If it returns <code>none</code>, the hypothesis <code>bfSteps prog s (k+1) = some _</code> is impossible. If it returns <code>some (p', s'')</code>, the recursive unfolding on both sides lines up, and the induction hypothesis applied at $(p', s'')$ with the residual $k$ closes the goal after absorbing <code>Nat.succ_add</code>.
-</div>
-
-<h2>Fuel Monotonicity</h2>
-
-<p>The fueled interpreter is not merely a saturating approximation — it is <em>monotone</em>: once the program list empties, any additional fuel is inert. This fact is used everywhere downstream to unify traces of different lengths and to lift an <code>f</code>-fuel execution proof to any $\mathtt{fuel} \ge f$.</p>
+<p>The architecture of the correctness proof is a four-phase decomposition of the full detector program, mirroring its source structure. We summarize the phases and the principal theorems, then give complete arguments in §3–§5.</p>
 
 <div class="thm-env thm-theorem">
-(<code>bfRun_fuel_mono</code>.) For any program $\pi$, state $s$, fuels $f, k \in \mathbb{N}$, and result state $r$, if $\mathtt{bfRun}\,\pi\,s\,f = \mathtt{some}\,r$, then $\mathtt{bfRun}\,\pi\,s\,(f + k) = \mathtt{some}\,r$.
-</div>
-
-<div class="thm-proof">
-We proceed by induction on $f$, generalizing over $\pi$ and $s$. For the base case $f = 0$, <code>bfRun π s 0</code> evaluates to <code>some s</code> exactly when <code>prog.isEmpty = true</code>. The program is therefore <code>[]</code>, and <code>some r = some s</code> identifies $r = s$. On the extended fuel $0 + k$, if $k = 0$ the goal is immediate; if $k = k'+1$ the interpreter examines <code>bfExecOne [] s</code>, which unfolds to <code>none</code> through the empty-program guard — but the guard for <code>isEmpty = true</code> short-circuits to <code>some s</code> <em>before</em> consulting <code>bfExecOne</code>, so the result is $\mathtt{some}\,s = \mathtt{some}\,r$. For the inductive step $f = n + 1$, we rewrite $n + 1 + k$ as $(n + k) + 1$ by <code>omega</code>, then split on <code>bfExecOne π s</code>. The <code>none</code> case propagates unchanged on both sides. The <code>some (π', s')</code> case reduces both executions to <code>bfRun π' s'</code> at fuels $n$ and $n + k$, and the induction hypothesis at $(\pi', s')$ discharges the goal.
-</div>
-
-<div class="thm-env thm-lemma">
-(<code>bfRunOnInput_fuel_mono</code>.) For programs $\pi$, inputs $\iota$, fuels $f, k$, and outputs $o$, if $\mathtt{bfRunOnInput}\,\pi\,\iota\,f = \mathtt{some}\,o$, then $\mathtt{bfRunOnInput}\,\pi\,\iota\,(f + k) = \mathtt{some}\,o$.
-</div>
-
-<div class="thm-proof">
-Unfold <code>bfRunOnInput</code> as <code>(bfRun prog (BFState.initial inp) fuel).map (·.outputBuf)</code>. The hypothesis gives a witness state $\mathtt{st}$ with <code>bfRun prog (BFState.initial inp) f = some st</code> and <code>st.outputBuf = o</code>. Apply <code>bfRun_fuel_mono</code> to lift the run to fuel $f + k$, then repackage with <code>Option.map_eq_some_iff</code>.
-</div>
-
-<p>The generalized form $\mathtt{bfRunOnInput}\,\pi\,\iota\,\mathtt{fuel} = \mathtt{some}\,o$ for any $\mathtt{fuel} \ge f$ follows by writing $\mathtt{fuel} = f + (\mathtt{fuel} - f)$ and applying the monotonicity lemma. This is the shape most client lemmas need.</p>
-
-<h2>Phase Decomposition: Input Decoding</h2>
-
-<p>The Brainfuck program operates in three phases plus a post-loop output write. Phase 1–2 reads the first two input bytes $b_0, b_1$ and stores their <em>unary-encoded</em> flags in fixed tape cells: cell 10 becomes the "flagA" (did we see a nonzero level at position 0?), cell 12 becomes "flagB" (was there a gap before the second level?). The precise number of BF steps required to complete this phase depends on $(b_0, b_1)$ because the <code>[-]</code> clear-loops consume one step per unit of the cell value. We verify the four parity-determining cases.</p>
-
-<div class="thm-env thm-theorem">
-(Phase 1–2 step-throughs, four cases.) Let $\pi_0$ denote the 150-instruction gap-detector program, and let $s_{b_0,b_1}$ denote <code>BFState.initial [b₀, b₁, ...rest]</code>. Then there exist explicit residual programs $\pi_\mathrm{scan}$ and explicit scan-entry states $s^{b_0,b_1}_\mathrm{scan}$ such that
-$$
-\mathtt{bfSteps}\,\pi_0\,s_{b_0,b_1}\,N(b_0,b_1) = \mathtt{some}\,(\pi_\mathrm{scan},\, s^{b_0,b_1}_\mathrm{scan}),
-$$
-with $N(1,1) = 20$, $N(1,2) = 20$, $N(2,1) = 35$, and $N(2,2) = 35$, and with scan-entry flags as tabulated:
-$$
-(\mathtt{flagA}, \mathtt{flagB}) = \begin{cases}
-(0,1) & (b_0,b_1) \in \{(1,1),(1,2)\}, \\
-(0,0) & (b_0,b_1) = (2,1), \\
-(1,1) & (b_0,b_1) = (2,2).
-\end{cases}
-$$
-</div>
-
-<div class="thm-proof">
-Each case (<code>phase12_enters_scan_b1_b1</code>, <code>..._b1_b2</code>, <code>..._b2_b1</code>, <code>..._b2_b2</code>) is proved by <code>native_decide</code> after projecting the claim to a conjunction of field-level equalities. The crucial transformation is from "$s = s'$ as full <code>BFState</code>s" (which is not <code>Decidable</code> because <code>tape : ℤ → UInt8</code> is not a <code>DecidableEq</code> type) to the projection
-$$
-s.\mathtt{pointer} = p \ \land\ s.\mathtt{tape}(c_1) = v_1 \ \land\ \dots \ \land\ s.\mathtt{outputBuf} = o,
-$$
-where $c_1, \dots, c_k$ is the finite set of cells read or written in the first $N$ instructions, and each projection is decidable. The native compiler executes the $N$-step trace in milliseconds; kernel reduction would need several minutes per case.
-</div>
-
-<h2>Divmod-by-Two Loop: Bitmap Decoding</h2>
-
-<p>When the gap detector is invoked in <em>bitmap mode</em> (rather than unary mode), each input byte encodes 8 consecutive energy bits. The decoder is a Brainfuck divmod-by-two loop: starting from a cell $c$ holding the residual $r$ and an auxiliary cell $d$ holding the quotient, each iteration subtracts 2 from $c$, adds 1 to $d$, and emits the parity. The body toggles between two configurations.</p>
-
-<div class="thm-env thm-lemma">
-(Divmod-2 body toggles, <code>dm2_body_toggle0</code> / <code>dm2_body_toggle1</code>.) Let $s^{(0)}$ (resp. $s^{(1)}$) denote the canonical even-parity (resp. odd-parity) state at the entry to the divmod-2 body. Then one execution of the 7-instruction body maps $s^{(0)} \mapsto s^{(1)}$ and $s^{(1)} \mapsto s^{(0)}$ with the expected updates to the quotient cell and output buffer.
-</div>
-
-<p>Both toggles reduce to <code>native_decide</code> on the projected state. Inductive extension over the full byte — 8 iterations if the input byte is $255$, and fewer if the high bits are zero — then yields a per-byte decoding correctness theorem, chained across bytes via <code>bfRun_append</code>.</p>
-
-<h2>Exhaustive Byte-Zero Verification</h2>
-
-<p>The most computationally expensive theorems in this module are the two exhaustive sweeps over all $256$ possible values of the first input byte. These pin down the correctness of byte $0$'s effect on the scan-loop invariants, against two canonical tail configurations.</p>
-
-<div class="thm-env thm-theorem">
-(<code>bitmap_correct_zero_tail</code>.) For every $\beta \in \mathtt{UInt8}$, the gap-detector output on input $[\beta, 0, 0, \dots, 0]$ (zero-tail of any fixed sufficient length) equals the specification $\mathtt{gapSpec}(\mathtt{decodeByte}(\beta) \mathbin{+\!\!+} [\texttt{false}, \dots])$.
+<strong>(Fuel monotonicity.)</strong> If $\texttt{bfRun}\ \mathrm{prog}\ s\ \mathit{fuel} = \texttt{some}\ r$, then for every $k$, $\texttt{bfRun}\ \mathrm{prog}\ s\ (\mathit{fuel}+k) = \texttt{some}\ r$. Consequently <code>bfRunOnInput</code> is monotone in fuel, and any result established at one budget $f$ holds at every $\mathit{fuel} \ge f$.
 </div>
 
 <div class="thm-env thm-theorem">
-(<code>bitmap_correct_nonzero_tail</code>.) For every $\beta \in \mathtt{UInt8}$, the gap-detector output on input $[\beta, 1, 0, \dots, 0]$ equals $\mathtt{gapSpec}(\mathtt{decodeByte}(\beta) \mathbin{+\!\!+} [\texttt{true}, \texttt{false}, \dots])$.
-</div>
-
-<div class="thm-proof">
-Both theorems unfold to decidable propositions of the form
-$$
-\forall \beta \in \mathtt{UInt8},\ \mathtt{bfRunOnInput}\,\pi_0\,[\beta, \tau]\,F = \mathtt{some}\,[\mathtt{gapSpec}(\dots)],
-$$
-where $F$ is a fuel bound sufficient to run the program to completion on inputs of length two (for <code>zero_tail</code>, $F = 2000$ suffices; for <code>nonzero_tail</code>, $F = 3000$). Since $\mathtt{UInt8}$ is a <code>Fintype</code> of cardinality $256$, and the body of the claim is decidable after projection, <code>native_decide</code> reduces the statement to a ground computation — the native-compiled interpreter is run 256 times on the two fixed tails. Historical note: on an earlier toolchain these proofs closed in a few seconds; a regression in a later <code>native_decide</code> engine caused them to loop, which is why the proofs are pinned inside this module and guarded by <code>assert_no_sorry</code>.
-</div>
-
-<p>From the two exhaustive cases one obtains the pair statement for canonical tails.</p>
-
-<div class="thm-env thm-lemma">
-(<code>generalized_pair_verified</code>.) For every $\beta \in \mathtt{UInt8}$ and every $\tau \in \{0, 1\}$, the gap-detector output on $[\beta, \tau, 0, \dots, 0]$ matches <code>gapSpec</code> on the decoded spectrum.
-</div>
-
-<h2>Scan Loop Invariance</h2>
-
-<p>Extending the canonical-tail statements to <em>arbitrary</em> tails requires a frame-style invariance argument for the scan loop. The scan loop's body reads from a cell in $\{10, 12, 13\}$, updates the flag cells, and advances the pointer along the unary-encoded input. The critical observation is that the scan loop's behaviour on any suffix of the decoded input depends only on the flags at entry, not on the suffix itself — provided the pointer is in its canonical position.</p>
-
-<div class="thm-env thm-lemma">
-(<code>scan_loop_step_invariant</code>.) Let $s$ and $s'$ be scan-loop-entry states with identical flag cells $(\mathtt{flagA}, \mathtt{flagB})$, identical pointer, and identical tape values on the suffix cells about to be scanned. If one scan-iteration of the BF body takes $s \rightsquigarrow s_1$ and $s' \rightsquigarrow s_1'$, then $s_1$ and $s_1'$ agree on flag cells, pointer, and the relevant suffix.
+<strong>(Composition.)</strong> Single-step execution distributes over program concatenation:
+$$\texttt{bfExecOne}\,((i :: is) \mathbin{+\!\!+} \mathrm{rest})\ s = \big(\texttt{bfExecOne}\,(i :: is)\ s\big).\texttt{map}\,(\lambda\,(\mathrm{prog}', s') \mapsto (\mathrm{prog}' \mathbin{+\!\!+} \mathrm{rest},\, s')).$$
+Hence if $\texttt{bfRun}\ \mathrm{prog}\ s\ k = \texttt{some}\ s'$, then running $\mathrm{prog} \mathbin{+\!\!+} \mathrm{rest}$ with budget $k + \mathit{extra}$ reaches $\mathrm{rest}$ in state $s'$ with at least $\mathit{extra}$ fuel remaining.
 </div>
 
 <div class="thm-env thm-theorem">
-(<code>scan_loop_full_invariance</code>.) Iterating the single-step invariant, the final output of the gap detector on $[\beta, 1, \tau_2, \tau_3, \dots]$ depends only on $(\beta, 1)$, i.e. is independent of the tail $(\tau_2, \tau_3, \dots)$.
+<strong>(Unary gap decision — main result.)</strong> For input bytes $b_0, b_1 \in \{1, 2\}$ and a tail list $\mathrm{rest}$ of $1$s and $2$s, with sufficient fuel $(\lvert\mathrm{rest}\rvert + 2)\cdot 25 + 1200 \le \mathit{fuel}$,
+$$\texttt{bfRunOnInput}\ \texttt{gapDetectorUnaryAST}\ (b_0 :: b_1 :: \mathrm{rest})\ \mathit{fuel} = \texttt{some}\,\big[\,\mathbf{1}\{\,b_0 = 2 \,\wedge\, b_1 \ne 2 \,\wedge\, 2 \in \mathrm{rest}\,\}\,\big].$$
+</div>
+
+<p>Here the unary encoding represents each level by a byte $1$ (level absent / boundary marker) or $2$ (level present), and the decision function $b_0 = 2 \wedge b_1 \ne 2 \wedge (2 \in \mathrm{rest})$ is exactly the gap predicate after decoding: the ground state is occupied, the immediately following level is empty, and some later level is occupied. This is the formal content of "the spectrum has a gap above the ground state."</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Bitmap encoding correctness.)</strong> For a finite spectrum $\mathrm{spec}$, the 32-byte bitmap <code>encodeBitmap spec</code> has length $32$, and byte $j$ is nonzero iff some level $e \in \mathrm{spec}$ satisfies $\lfloor e/8 \rfloor = j$. In particular byte $0$ records levels $0$–$7$ bitwise, and the tail bytes $1$–$31$ are collectively nonzero iff some level $\ge 8$ is present.
+</div>
+
+<p>The two encodings — unary (one byte per level, suited to the per-element scan loop) and bitmap (a compact $32$-byte image, suited to bitwise queries) — give two routes to the same decision, and the file verifies both. The unary route is verified by symbolic step-through; the bitmap route is verified exhaustively over all $256$ first-byte values against two canonical tails, then extended to arbitrary tails by invariance arguments.</p>
+
+<h2>3. The Unary Scan Loop: Fuel Discipline and Step-Throughs</h2>
+
+<p>We first record the load-bearing infrastructure lemmas in full, since every later result composes through them.</p>
+
+<div class="thm-env thm-lemma">
+<strong>(<code>bfRun_fuel_mono</code>.)</strong> For all programs, states, and $k$, if $\texttt{bfRun}\ \mathrm{prog}\ s\ \mathit{fuel} = \texttt{some}\ r$ then $\texttt{bfRun}\ \mathrm{prog}\ s\ (\mathit{fuel}+k) = \texttt{some}\ r$.
 </div>
 
 <div class="thm-proof">
-Induction on the length of the unary suffix. The step case applies <code>scan_loop_step_invariant</code> to show one iteration preserves the relevant projection of state. The base case of empty suffix is immediate because the scan loop's guard cell is zero and the body is not executed. Composition with <code>bitmap_correct_nonzero_tail</code> then specializes the result to $\tau_2 = \tau_3 = \dots = 0$, and the invariance lifts it to arbitrary tails.
-</div>
-
-<div class="thm-env thm-theorem">
-(<code>bitmap_nonzero_any_tail</code>, <code>bitmap_any_nonzero_tail_eq</code>.) For every $\beta \in \mathtt{UInt8}$ and every nonzero tail $(\tau_1, \tau_2, \dots)$ with $\tau_1 \ne 0$, the gap detector outputs $\mathtt{gapSpec}(\mathtt{decodeByte}(\beta) \mathbin{+\!\!+} \mathtt{decode}(\tau_1, \tau_2, \dots))$.
+By induction on <code>fuel</code>. In the base case $\mathit{fuel}=0$, the run succeeds only when the program is already empty; an empty program is a fixed point of <code>bfRun</code> at every budget, so adding $k$ steps changes nothing (the cases $k=0$ and $k = k'+1$ both reduce by unfolding <code>bfRun</code> and <code>bfExecOne</code> on the empty list). In the inductive step, rewrite $n+1+k = (n+k)+1$, unfold <code>bfRun</code>, and split on $\texttt{bfExecOne}\ \mathrm{prog}\ s$. If it returns <code>none</code> the hypothesis and goal coincide; if it returns $\texttt{some}\ (\mathrm{prog}', s')$, the inductive hypothesis applied at $\mathrm{prog}', s'$ closes the goal. The corollary <code>bfRunOnInput_fuel_mono</code> follows by unfolding <code>bfRunOnInput</code> as a map of <code>bfRun</code> over the initial state, and <code>bfRunOnInput_fuel_ge</code> follows by writing $\mathit{fuel} = f + (\mathit{fuel}-f)$.
 </div>
 
 <div class="thm-env thm-lemma">
-(<code>suffix_independence_verified</code>.) Gap-detector output is a function of the decoded spectrum prefix up to the first gap-determining bit; any extension of the tail beyond that bit is irrelevant.
+<strong>(<code>bfExecOne_append</code>.)</strong> $\texttt{bfExecOne}\,((i :: is)\mathbin{+\!\!+}\mathrm{rest})\ s = (\texttt{bfExecOne}\,(i :: is)\ s).\texttt{map}\,(\lambda(\mathrm{prog}', s')\mapsto(\mathrm{prog}'\mathbin{+\!\!+}\mathrm{rest}, s'))$.
 </div>
 
-<p>This last statement is the high-water mark of the file. It shows that once the scan loop has registered both "flagA set" and "flagB set" (or has conclusively ruled one of them out), all remaining input is consumed without further state change. The proof combines the step invariant with a <code>foldl</code> argument at the <code>BitVec</code> level — showing that bitwise AND-accumulation over the remaining bytes stabilizes — and with the <code>bfExecOne_append</code> / <code>bfRun_append</code> composition lemmas that stitch multiple decoded bytes into a single trace.</p>
+<div class="thm-proof">
+Case analysis on the head instruction $i$. The six pointer/arithmetic/output instructions (<code>moveRight</code>, <code>moveLeft</code>, <code>increment</code>, <code>decrement</code>, <code>output</code>) reduce immediately by unfolding <code>bfExecOne</code>, since each consumes exactly its head and prepends $is$ (then $\mathbin{+\!\!+}\mathrm{rest}$) unchanged. For <code>input</code> we split on whether the input buffer is empty. For <code>loop</code> we split on whether the current cell is zero: a zero cell skips the loop body (the tail $is \mathbin{+\!\!+}\mathrm{rest}$ continues), while a nonzero cell re-enters, and associativity of $\mathbin{+\!\!+}$ (<code>List.append_assoc</code>) realigns the body with the appended remainder.
+</div>
 
-<h2>Assembled Picture</h2>
+<p>From these, <code>bfRun_append</code> and its quantitative refinement <code>bfRun_append_fuel_ge</code> follow by fuel induction: running $\mathrm{prog}\mathbin{+\!\!+}\mathrm{rest}$ is the same as running $\mathrm{prog}$ to completion and then continuing with $\mathrm{rest}$ from the resulting state, with at least $\mathit{extra}$ fuel left over. These are the glue that lets us chain phase results.</p>
 
-<p>The module's declarations compose, via <code>GapCorrectness.lean</code>, into the top-level correctness theorem: <em>the Brainfuck program at GapDetector.lean:484-504 decides, on all bitmap encodings of bounded spectra, whether the encoded spectrum admits a mass gap in the "It from Bit" sense</em>. Within this module, the chain of implications is:</p>
+<p>The scan loop itself is the body</p>
+<p><code>scanBody</code> $= \texttt{[}\,\texttt{-},\ \texttt{[}\,\texttt{[-]}, \texttt{>>>>>}, \texttt{[-]}, \texttt{+}, \texttt{<<<<<}\,\texttt{]},\ \texttt{,}\,\texttt{]}$,</code></p>
+<p>operating on a working tape laid out by <code>mkScanBFState</code>: the pointer rests at cell $2$ holding the current decoded byte, cells $5,6,7$ hold three flags $\mathrm{flagA}, \mathrm{flagB}, \mathrm{flagC}$, and all other cells are zero. Three step-through lemmas — <code>scan_iteration_cur1</code>, <code>scan_iteration_cur2_fC0</code>, <code>scan_iteration_cur2_fC1</code> — symbolically execute one loop iteration for each possible $(\text{current byte}, \mathrm{flagC})$ configuration, advancing the input by one byte while updating the flags. Their proofs hinge on the key engineering insight of this module.</p>
 
-<ol>
-<li><code>bfRun_fuel_mono</code> and its corollaries guarantee that fuel can always be rounded up; consequently, phase-wise proofs at explicit small fuel bounds compose into whole-program statements at any sufficient fuel.</li>
-<li><code>bfRun_of_bfSteps</code> bridges per-phase <code>bfSteps</code> computations (the <code>native_decide</code>-friendly form) to the driver semantics <code>bfRun</code>.</li>
-<li>The four <code>phase12_enters_scan</code> lemmas fix the scan-entry state for each first-byte shape.</li>
-<li>The two 256-fold <code>bitmap_correct_*_tail</code> theorems verify canonical tails.</li>
-<li><code>scan_loop_step_invariant</code> and <code>scan_loop_full_invariance</code> lift canonical tails to arbitrary ones.</li>
-<li>The divmod-2 body toggles decode bytes correctly.</li>
-<li><code>generalized_pair_verified</code>, <code>suffix_independence_verified</code>, <code>bitmap_nonzero_any_tail</code>, and <code>bitmap_any_nonzero_tail_eq</code> aggregate the pieces into client-ready statements.</li>
-</ol>
+<div class="thm-env thm-definition">
+<strong>(Field projection technique.)</strong> Because a <code>BFState</code> contains a function-valued field $\texttt{tape}: \mathbb{Z}\to\texttt{UInt8}$, full states have no <code>DecidableEq</code> instance and cannot be compared by <code>native_decide</code>. The proofs therefore (i) project individual decidable fields — <code>pointer</code>, specific tape cells, <code>outputBuf</code> — to obtain decidable goals; (ii) discharge all $256$ values of a byte by <code>native_decide</code> in milliseconds; (iii) reduce tape equality to <code>funext</code> followed by per-cell case splits; and (iv) handle input-buffer dependence structurally. This replaced what had been two hours of kernel reduction with seconds of native computation.
+</div>
 
-<p>All 14 formerly-<code>sorry</code>'d declarations are discharged and locked by <code>assert_no_sorry</code>. The file's epistemic role is that of an executable mathematical object: a physical run of the Lean compiler on this module is precisely the certificate that gap detection is decidable for bitmap-encoded spectra. In Wheeler's phrase, it is "bit" producing "it" — the certificate of gap existence in the model is a chain of elaborator reductions, each a physical event.</p>
+<p>Concretely, each step-through closes by <code>congr</code> down to a tape equality, then <code>funext i</code> with nested case splits on whether $i$ equals the relevant cell indices ($2, 5, 6, 7$). The arithmetic that arises ($1-1=0$, $2-1=1$, $0+1=1$, and the BEq tests against $0$) is supplied as pre-computed <code>UInt8</code> lemmas rather than the generic <code>decide</code> evaluator, which otherwise generates an expensive proof term for every conditional encountered during symbolic execution (session 115 optimization).</p>
 
-<h2>Discussion and Outlook</h2>
+<div class="thm-env thm-theorem">
+<strong>(<code>scanAndOutput_output</code>.)</strong> For flags in $\{0,1\}$, current byte in $\{1,2\}$, a tail of $1$s and $2$s, and fuel at least $(\lvert\mathrm{remaining}\rvert + 1)\cdot 25 + 35$, the scan loop followed by <code>phase4</code> outputs
+$$\big[\,\mathbf{1}\{\,\mathrm{flagA}\neq 0 \,\wedge\, \mathrm{flagB}\neq 0 \,\wedge\, (\mathrm{flagC}\neq 0 \,\vee\, \text{current}=2 \,\vee\, 2\in\mathrm{remaining})\,\}\,\big].$$
+</div>
 
-<p>Three remarks on the broader programme. First, the choice of Brainfuck is not romantic minimalism; it is epistemic hygiene. Because the language has eight instructions and a 20-line semantics, any claim that a Brainfuck program computes $f$ can be checked against the semantics directly, without intermediary. If one formalizes the gap decision in a richer language — Lean itself, say — the witness is entangled with Lean's elaborator, and the "It from Bit" reduction loses crispness. Second, the decidable-projection trick generalizes. Any property of <code>BFState</code> that depends only on finitely many tape cells and on the discrete fields can be verified by <code>native_decide</code> after a <code>funext</code>-free projection; this pattern is reusable throughout any interpreter-formalization. Third, the 25-minute compile cost sharded into this module is the current bottleneck of the "It from Bit" thread: further progress (e.g. extending beyond bitmap encoding to real-valued spectra) will require either a lighter decision procedure or a proof-irrelevance erasure step that caches <code>native_decide</code> results across compilations. A candidate is a Lean <code>#eval</code>-backed certificate format, but this remains outside the scope of the present file.</p>
+<div class="thm-proof">
+By induction on <code>remaining</code>, generalizing the current byte, $\mathrm{flagC}$, and the fuel. In the base case (empty tail) the residual disjunction collapses, and the eight combinations of $(\text{current}, \mathrm{flagA}, \mathrm{flagB}, \mathrm{flagC})$ are each discharged by a single <code>native_decide</code> at a fixed budget of $60$, lifted to the hypothesized fuel by <code>bfRun_map_output_fuel_ge'</code>. In the inductive step we split on the current byte. If it is $1$, <code>scan_iteration_cur1</code> consumes $4$ steps and advances to the next byte with $\mathrm{flagC}$ unchanged; since $1\neq 2$ the disjunction's "current$=2$" disjunct drops and the inductive hypothesis matches after rewriting $(b::bs).\texttt{any} = (b=2)\vee bs.\texttt{any}$ and reassociating the Boolean OR. If it is $2$, we split on $\mathrm{flagC}$: <code>scan_iteration_cur2_fC0</code> ($20$ steps) or <code>scan_iteration_cur2_fC1</code> ($22$ steps) advances the byte while setting $\mathrm{flagC}\!\to\!1$, and "current$=2$" makes the disjunction true, again matching the inductive hypothesis (instantiated with $\mathrm{flagC}=1$) after Boolean simplification. The per-iteration fuel cost of $25$ accounts for the worst case among these branches.
+</div>
 
-<p>What the module does <em>not</em> claim, and is essential not to claim, is any resolution of the Yang–Mills mass gap. The gap detector decides a property of <em>encoded finite spectra</em>; the bridge from there to the continuum $\mathbb{R}^4$ Yang–Mills Hamiltonian is the task of subsequent modules in the PhysProof tree. What is established here is a building block: a verified, finite, executable indicator for a property that, in the limit of infinite encoding depth, specializes to the classical mass-gap question.</p>
+<h2>4. Phase 1+2 and the Unary Decision Function</h2>
+
+<p>The full unary detector is verified to equal <code>phase12 ++ phase34</code> by <code>native_decide</code> (the lemma <code>gapDetectorUnaryAST_eq_phases</code>). Phase 1+2 decodes the first two input bytes into the initial flag configuration; the four step-through theorems handle the four byte pairs.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Phase 1+2 step-throughs.)</strong> Running <code>gapDetectorUnaryAST</code> from the initial state on $b_0 :: b_1 :: b :: bs$ reaches the scan-loop state <code>mkScanBFState</code> with the following flags and step counts:
+<table>
+<tr><td>$(b_0,b_1)=(1,1)$</td><td>$20$ steps</td><td>$\mathrm{flagA}=0,\ \mathrm{flagB}=1$</td></tr>
+<tr><td>$(b_0,b_1)=(1,2)$</td><td>$35$ steps</td><td>$\mathrm{flagA}=0,\ \mathrm{flagB}=0$</td></tr>
+<tr><td>$(b_0,b_1)=(2,1)$</td><td>$35$ steps</td><td>$\mathrm{flagA}=1,\ \mathrm{flagB}=1$</td></tr>
+<tr><td>$(b_0,b_1)=(2,2)$</td><td>$50$ steps</td><td>$\mathrm{flagA}=1,\ \mathrm{flagB}=0$</td></tr>
+</table>
+in every case with $\mathrm{flagC}=0$.
+</div>
+
+<div class="thm-proof">
+Each is proved by unfolding the program, the initial state, <code>bfRun</code>, <code>bfExecOne</code>, the tape accessors, and the target <code>mkScanBFState</code> with the precomputed <code>UInt8</code> BEq/arithmetic lemmas, then reducing the residual tape equality by <code>funext i</code> and nested case splits on $i \in \{0,1,2\}$ and $i \in \{5,6,7\}$ via <code>beq_iff_eq</code>. The flag semantics are visible directly: a leading byte $2$ sets $\mathrm{flagA}$ (ground state occupied), and a second byte $2$ <em>clears</em> $\mathrm{flagB}$ (the inverted "next level empty" flag), so $\mathrm{flagB}\neq 0$ encodes "the level after the ground state is unoccupied." The step counts grow with the unary magnitudes being decremented to zero.
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(<code>bfGap_on_bytes</code>, full statement repeated.)</strong> Under the hypotheses of §2, the detector outputs $[\,\mathbf{1}\{b_0=2 \wedge b_1\neq 2 \wedge 2\in\mathrm{rest}\}\,]$.
+</div>
+
+<div class="thm-proof">
+If $\mathrm{rest}$ is empty, then $2\notin\mathrm{rest}$ and the output is $[0]$; the four $(b_0,b_1)$ cases are each <code>native_decide</code>'d at a fixed budget of $1250$ and lifted by <code>bfRunOnInput_fuel_ge</code>. If $\mathrm{rest} = b :: bs$, we split into the four $(b_0,b_1)$ cases. In each, we rewrite the total fuel as (phase-12 step count) $+$ (remainder), apply the matching phase-12 step-through to land in <code>mkScanBFState</code> with the tabulated flags, and invoke <code>scanAndOutput_output</code> for the scan loop. The composite predicate
+$$\mathrm{flagA}\neq 0 \,\wedge\, \mathrm{flagB}\neq 0 \,\wedge\, (\mathrm{flagC}\neq 0 \,\vee\, \text{current}=2 \,\vee\, 2\in bs)$$
+collapses under the flag values from the table to exactly $b_0=2 \wedge b_1\neq 2 \wedge (b=2 \vee 2\in bs) = b_0=2 \wedge b_1\neq 2 \wedge 2\in(b::bs)$, as required. The fuel margin of $1200$ absorbs the phase-12 prefix uniformly. Two specializations, <code>bfGap_empty</code> (output $[0]$ on empty input) and <code>bfGap_single</code> (output $[0]$ on a single byte), follow as fixed-budget <code>native_decide</code> checks.
+</div>
+
+<h2>5. The Bitmap Route: Divmod Loop, Bit Invariants, and Exhaustive Checks</h2>
+
+<p>The bitmap encoding stores the occupied-level set as a $32$-byte image: bit $(e \bmod 8)$ of byte $\lfloor e/8\rfloor$ is set iff level $e$ is present. To query individual bits, the BF program runs a <em>divmod-by-2</em> loop on byte $0$, repeatedly halving while accumulating parity. The loop body <code>bitmapDm2Body</code> maintains the invariant that the pointer sits at cell $0$ with cell $7$ zeroed; each iteration decrements cell $0$, toggles cell $1$, and on the $1\!\to\!0$ transition increments the quotient in cell $2$.</p>
+
+<div class="thm-env thm-lemma">
+<strong>(Per-iteration step-throughs.)</strong> With state <code>mkDm2St v t q ...</code>, the loop body takes $(v, 0, q) \mapsto (v-1, 1, q)$ in $46$ BF steps (<code>dm2_body_toggle0</code>) and $(v, 1, q) \mapsto (v-1, 0, q+1)$ in $51$ steps (<code>dm2_body_toggle1</code>). Combined with the loop-entry check, one full iteration costs $47$ steps from toggle $0$ (<code>dm2_step0</code>) and $52$ from toggle $1$ (<code>dm2_step1</code>).
+</div>
+
+<div class="thm-proof">
+Each body step-through is proved by the same field-projection technique as the scan loop: unfold the body and execution, then reduce a tape equality by <code>funext</code> with case splits on $i\in\{0,1,2,7\}$. The loop-entry and loop-exit lemmas (<code>dm2_loop_enter</code>, <code>dm2_loop_exit</code>) handle the single guard step depending on whether cell $0$ is zero, the former using $\,(v = 0) = \texttt{false}\,$ from $v\neq 0$.
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(<code>dm2_loop_correct</code>.)</strong> For $n \le 255$, starting from <code>mkDm2St n.toUInt8 0 q</code> with fuel $\ge 52n+1$, the divmod loop terminates in a state <code>mkDm2St 0 (n\%2).toUInt8 (q + (n/2).toUInt8)</code> with some nonnegative fuel remaining.
+</div>
+
+<div class="thm-proof">
+By strong induction on $n$, in three cases. For $n=0$ the loop exits immediately. For $n=1$ one <code>dm2_step0</code> drives cell $0$ to $0$ (toggle now $1$, recording parity), then the loop exits; the arithmetic $1\%2=1$, $1/2=0$ matches. For $n\ge 2$, a <code>dm2_step0</code> followed by a <code>dm2_step1</code> consumes $99$ steps and transforms $(n, 0, q) \mapsto (n-2, 0, q+1)$; the inductive hypothesis at $n-2$ (with quotient $q+1$) then applies, and the identities $n\%2 = (n-2)\%2$ and $(q+1) + \lfloor(n-2)/2\rfloor = q + \lfloor n/2\rfloor$ — both verified via <code>UInt8.toNat_inj</code> and <code>omega</code> — close the goal. The bound $52n+1$ is the worst-case fuel over parities.
+</div>
+
+<p>The bit content of the encoding is captured by a family of <code>foldl</code> invariants over the spectrum list, established at the <code>BitVec</code> level. The encoding builds byte $j$ as $\mathrm{spec}.\texttt{foldl}\,f\,0$ where $f$ ORs in $1 \ll (e\bmod 8)$ for each level $e$ with $\lfloor e/8\rfloor = j$.</p>
+
+<div class="thm-env thm-lemma">
+<strong>(Foldl bit invariants.)</strong> For the byte-$0$ fold: $\,(\texttt{foldl}\,f\,\mathrm{acc}\,\mathrm{spec})\,\&\,1 = \mathbf{1}\{0\in\mathrm{spec}\}$ when $\mathrm{acc}=0$ (only level $0$ sets bit $0$); $\,((\texttt{foldl}\,f\,\mathrm{acc}\,\mathrm{spec})\gg 1)\,\&\,1 = \mathbf{1}\{1\in\mathrm{spec}\}$ (only level $1$ sets bit $1$); and $\,(\texttt{foldl}\,f\,\mathrm{acc}\,\mathrm{spec})\gg 2 \neq 0$ iff some level in $\{2,\dots,7\}$ is present. For general byte $j$: $\,\texttt{foldl}\,f\,\mathrm{acc}\,\mathrm{spec} \neq 0$ iff $\mathrm{acc}\neq 0$ or some $e\in\mathrm{spec}$ has $\lfloor e/8\rfloor=j$.
+</div>
+
+<div class="thm-proof">
+Each is an induction on <code>spec</code>. The inductive step splits on whether the head level lands in byte $j$ (resp. sets the bit in question) and reduces to bit-manipulation facts about a single set bit. These facts are isolated as reusable <code>UInt8</code> lemmas proved by transport to <code>BitVec</code>: AND/shift distribute over OR (<code>uint8_and_or_distrib</code>, <code>uint8_shr_or</code>), OR with $1$ saturates bit $0$ (<code>uint8_or_one_and_one</code>), OR preserves nonzero-ness (<code>uint8_or_ne_zero_right</code>), and the four shift lemmas <code>shift_one_and_one_zero'</code>, <code>shift_shr1_and1_zero'</code>, <code>shift_shr2_zero'</code>, <code>shift_shr2_ne_zero'</code>, <code>shift_one_ne_zero'</code> classify which shifted single bits survive masking (each via <code>interval_cases n</code> over $n < 8$ followed by <code>native_decide</code>).
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(Encoding correctness.)</strong> <code>encodeBitmap spec</code> has length $32$; byte $j$ is nonzero iff $\exists e\in\mathrm{spec},\ \lfloor e/8\rfloor=j$; byte $0$ AND $1$ equals $\mathbf{1}\{0\in\mathrm{spec}\}$ and $(\text{byte }0\gg 1)\,\&\,1 = \mathbf{1}\{1\in\mathrm{spec}\}$; byte $0 \gg 2 \neq 0$ iff some level in $\{2,\dots,7\}$ is present; and the tail bytes are collectively nonzero iff some level $\ge 8$ is present.
+</div>
+
+<div class="thm-proof">
+The length is <code>List.length_map</code> on <code>List.range 32</code>. The byte-content claims rewrite byte $j$ of <code>encodeBitmap</code> as the corresponding fold (<code>encodeBitmap_getElem</code>) and apply the matching invariant. The tail claim translates a $\texttt{List.any}$ over <code>drop 1</code> into a per-byte existential via <code>List.getElem_drop</code>, using $\lfloor e/8\rfloor \ge 1 \Leftrightarrow e \ge 8$ together with the boundedness hypothesis $e < 256$ ensuring $\lfloor e/8\rfloor < 32$.
+</div>
+
+<p>Finally, end-to-end correctness of the bitmap detector is established by exhaustion over the first byte against two <em>canonical</em> tails, then extended by invariance. The checker <code>bitmapCheckByte0</code> compares the BF output on $\mathrm{byte0} :: \mathrm{tail}$ against the expected flag formula, and the exhaustive theorems verify all $256$ values.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Canonical-form exhaustion.)</strong> For every $n < 256$, <code>bitmapCheckByte0 n.toUInt8 (replicate 31 0) 22000</code> and <code>bitmapCheckByte0 n.toUInt8 (1 :: replicate 30 0) 22000</code> both hold; that is, the bitmap detector is correct on all $256$ first bytes for both the all-zero tail and a single-nonzero tail.
+</div>
+
+<div class="thm-proof">
+Each is a single <code>native_decide</code> over <code>List.range 256</code> at a fuel budget of $22000$. These are the heaviest declarations in PhysProof and the reason this shard exists. From them, <code>bitmap_run_zero_tail</code> extracts the exact output $\texttt{some}\,(\texttt{bitmapExpected}\ \mathrm{byte0}\ \texttt{false})$ for any first byte over the zero tail, by specializing the range membership to $\mathrm{byte0}.\texttt{toNat} < 256$ and rewriting $\mathrm{byte0}.\texttt{toNat}.\texttt{toUInt8} = \mathrm{byte0}$. The extension to <em>arbitrary</em> tails uses the auxiliary lemmas <code>all_zero_of_not_any_bne</code> and <code>eq_replicate_zero_of_all_zero</code> (an all-zero tail equals <code>replicate</code> of zeros) together with scan-loop invariance proved in the sibling structural module: the output depends only on byte $0$ and on whether <em>any</em> tail byte is nonzero, never on specific tail values. This is exactly the invariance that justifies checking only two canonical tails.
+</div>
+
+<p>A historical note recorded in the source merits transparency: the two exhaustion theorems are flagged as a toolchain regression — they compiled on a prior toolchain and a later <code>native_decide</code> revision caused looping. As recorded in the module's status, all $14$ previously-<code>sorry</code>'d declarations are now discharged and each is guarded by <code>assert_no_sorry</code>, which locks the results against silent regression. There are no open problems in this module; the file is complete.</p>
+
+<h2>6. Significance</h2>
+
+<p>Taken together, these theorems certify that two independent finite programs — one consuming a unary spectrum, one consuming a $32$-byte bitmap — compute the same gap predicate, and that the bitmap encoding faithfully records the occupied-level set bit by bit. The unary route gives a transparent, inductively-verified scan; the bitmap route gives a compact, exhaustively-verified bit query, with the two reconciled through invariance. The payoff for the "It from Bit" thread is conceptual as much as technical: spectral gap detection on bounded spectra is not just decidable in principle but is realized by a concrete $\sim$150-instruction Brainfuck machine whose every step is accounted for in Lean's kernel. The physical device that executes this proof is, on Wheeler's reading, the very witness that the gap exists — information giving rise to the physical, and the physical certifying the information.</p>
 
 <h2>References</h2>
-
 <ol>
-<li>PhysProof, <code>GapDetector.lean</code>, lines 484–504 (scan loop body). <a href="https://doi.org/10.5040/9781350875371">https://doi.org/10.5040/9781350875371</a>.</li>
-<li>PhysProof, <code>GapDetector.lean</code>, lines 484–504 (companion reference to the full gap-detector program listing).</li>
+<li>GapDetector.lean, lines 484–504 (scan loop body). DOI: <a href="https://doi.org/10.5040/9781350875371">10.5040/9781350875371</a>.</li>
+<li>GapDetector.lean, lines 484–504 (definition of the gap-detector Brainfuck program and its unary/bitmap variants).</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

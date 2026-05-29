@@ -83,176 +83,106 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 <div class="paper-body">
 <h2>Black Hole Shadows — EHT M87* &amp; Sgr A* vs Kerr Geometry</h2>
 
-<p>In April 2019, the Event Horizon Telescope (EHT) Collaboration released the first resolved image of the immediate environment of a supermassive black hole: a bright asymmetric ring surrounding a central brightness depression at the core of the galaxy Messier 87. Three years later, in May 2022, the same global millimeter-VLBI network resolved Sagittarius A*, the four-million-solar-mass black hole at the dynamical center of our own Milky Way. Both observations recovered what general relativity had predicted, in essentially complete form, since the foundational photon-orbit calculations of Synge (1966) and Bardeen (1973): a dark "shadow" whose angular diameter, expressed in units of the gravitational radius $GM/c^2$ divided by the observer distance $D$, equals approximately $2\sqrt{27} \approx 10.39$, with only weak ($\lesssim 5\%$) dependence on the black hole's spin and observer inclination.</p>
+<p>In April 2019 a global network of radio dishes did something that, for most of the twentieth century, was assumed to lie permanently beyond the reach of observation: it produced an image of a black hole. The bright ring and central darkness of M87*, the supermassive black hole at the heart of the elliptical galaxy Messier 87, were not an artist's rendering but a reconstructed map of the sky at $1.3\,\text{mm}$ wavelength, assembled from interferometric fringes spanning the diameter of the Earth. Three years later the same collaboration delivered a companion image of Sagittarius A*, the four-million-solar-mass black hole at the center of our own Galaxy. Both images show the same qualitative feature — a dark disk encircled by a luminous photon ring — and, crucially, both rings have an angular size that general relativity predicted in advance, to within the observational error bars.</p>
 
-<p>This module formalizes the three numerical anchors that make this confrontation between theory and observation a falsifiable test: the EHT 2019 M87* ring angular diameter ($42 \pm 3\ \mu\text{as}$), the EHT 2022 Sgr A* ring angular diameter ($51.8 \pm 2.3\ \mu\text{as}$), and the Bardeen–Synge Kerr shadow coefficient ($\sqrt{27} \approx 5.196$ for the shadow radius, equivalently $2\sqrt{27} \approx 10.39$ for the diameter, in units of $GM/(c^2 D)$). Each enters the PhysProof Lean library as a <code>Measurement</code> structure carrying a central value, an uncertainty, a source, a DOI, and a dimensional tag. Each is then promoted to a <code>TestablePrediction</code> instance and shown to be consistent with the corresponding theoretical band by <code>norm_num</code>. A Popper-style falsifier records the (false) statement that the M87* shadow lies in $[100, \infty)\ \mu\text{as}$ and shows it is incompatible with the recorded measurement interval. A long-chain reasoning theorem composes the M87* upper edge with the lower edge of the Kerr coefficient. All proofs are kernel-checked; the module contains zero sorries and introduces no axioms beyond the Lean 4 kernel.</p>
+<p>This module does not attempt to re-derive the geometry of light bending around a rotating black hole inside Lean. Instead it performs the epistemically humble but logically essential task of a <em>validation</em> file: it records the two Event Horizon Telescope (EHT) ring-diameter measurements and the Bardeen–Synge theoretical shadow coefficient as machine-checked rational literals, and it proves — by exact arithmetic, with zero <code>sorry</code> placeholders and no axioms beyond Lean's kernel — that each measured value lies inside the band that the Kerr prediction allows. It also encodes a Popperian falsifier: an explicit statement of what observation <em>would</em> have refuted the Kerr-plus-mass-plus-distance hypothesis. The result is a small, fully certified ledger entry asserting that strong-field general relativity, at the photon sphere of two very different black holes, is consistent with what we see.</p>
 
-<h2>Physical Background: The Shadow of a Kerr Black Hole</h2>
+<h2>The physics of the shadow</h2>
 
-<p>A Schwarzschild black hole of mass $M$ has a photon sphere at Schwarzschild radial coordinate $r_{\text{ph}} = 3GM/c^2$, where null geodesics admit unstable circular orbits. Photons launched radially inward from a distant source on impact parameters $b$ less than a critical value $b_c$ are captured; those with $b > b_c$ escape after a deflection that diverges logarithmically as $b \to b_c^+$. The critical impact parameter is</p>
+<p>The "shadow" of a black hole is a purely gravitational-optics phenomenon. Around a Schwarzschild black hole of mass $M$ there is an unstable photon sphere at Schwarzschild radial coordinate $r = 3GM/c^2$, where light can in principle orbit on circular null geodesics. A distant observer looking toward the black hole sees a dark region bounded by the locus of impact parameters that separate photons captured by the hole from those that escape to infinity. Synge (1966) first computed this escape cone for the Schwarzschild metric, and Bardeen (1973) extended the analysis to the Kerr geometry, working out the apparent shape of the shadow on the observer's sky as a function of the spin parameter and inclination.</p>
 
-$$b_c = 3\sqrt{3}\,\frac{GM}{c^2} = \sqrt{27}\,\frac{GM}{c^2}.$$
+<p>The central quantitative output is the angular diameter of the shadow seen from distance $D$. For Schwarzschild,</p>
 
-<p>To a distant Euclidean observer at distance $D \gg GM/c^2$, the locus $|b| = b_c$ traces out a circular silhouette whose angular radius is $\theta_{\text{sh}} = b_c/D$. The apparent angular diameter of the shadow is therefore</p>
+$$\theta_{\text{shadow}} = 2\sqrt{27}\,\frac{GM}{c^2 D} \approx 10.39\,\frac{GM}{c^2 D},$$
 
-$$\theta_{\text{shadow}} \;=\; 2\sqrt{27}\,\frac{GM}{c^2 D} \;\approx\; 10.39\,\frac{GM}{c^2 D}.$$
+<p>so that the shadow <em>radius</em>, measured in the natural gravitational length unit $GM/c^2$, is the dimensionless number $\sqrt{27} \approx 5.196$. The factor $\sqrt{27}$ arises directly from the critical impact parameter $b_{\text{crit}} = 3\sqrt{3}\,GM/c^2$ at which photons asymptote to the photon sphere; squaring gives $b_{\text{crit}}^2 = 27\,(GM/c^2)^2$. For a Kerr black hole the shadow is no longer a perfect circle — it is displaced and slightly flattened on the side where the hole spins toward the observer — but its <em>characteristic</em> angular size remains within roughly $5\%$ of the Schwarzschild value across the entire allowed range of spin $0 \le a \le M$ and inclination (Takahashi 2004; Chandrasekhar 1983). This near-spin-independence is what makes the shadow such a clean test: the prediction depends almost entirely on the single combination $GM/(c^2 D)$, which can be fixed independently from stellar or gas dynamics.</p>
 
-<p>For a Kerr black hole of dimensionless spin $a_\star = Jc/(GM^2) \in [0,1]$, the shadow is no longer perfectly circular: prograde and retrograde photon orbits are inequivalent, and the silhouette acquires a small dent on the side rotating away from the observer. Remarkably, however, the average angular diameter — and indeed any reasonable single-number "size" of the shadow — varies by at most a few percent across the full spin range and over all observer inclinations. The coefficient $2\sqrt{27} \approx 10.39$ is therefore a near-universal prediction of the Kerr geometry, requiring only that the spacetime exterior to the black hole admit a closed photon sphere at $r \sim 3GM/c^2$.</p>
+<p>The EHT exploits very-long-baseline interferometry (VLBI), synthesizing an aperture equal to the Earth's diameter and achieving angular resolution near $20\,\mu\text{as}$. Its 2019 M87* result (ApJL 875, L1) reported a ring diameter of $42 \pm 3\,\mu\text{as}$, consistent with a Kerr black hole of mass $6.5\times10^9\,M_\odot$ at $16.8\,\text{Mpc}$. Its 2022 Sgr A* result (ApJL 930, L12) reported $51.8 \pm 2.3\,\mu\text{as}$, consistent with $4.1\times10^6\,M_\odot$ at $8\,\text{kpc}$. Psaltis et al. (2020) used the M87* measurement to bound fractional deviations from the Kerr metric, beyond first post-Newtonian order, to roughly $10\%$ — a genuine strong-field test.</p>
 
-<p>The Event Horizon Telescope exploits the fact that, at wavelength $\lambda = 1.3\ \text{mm}$, accretion flows around supermassive black holes become optically thin and the photon-sphere lensing structure can be observed directly. Synthesizing very-long-baseline interferometric data from telescopes spanning the diameter of the Earth gives an effective angular resolution of $\sim 20\ \mu\text{as}$ — enough to resolve the shadows of M87* ($\theta_{\text{sh}} \sim 40\ \mu\text{as}$) and Sgr A* ($\theta_{\text{sh}} \sim 50\ \mu\text{as}$), the two largest black-hole silhouettes on the sky.</p>
+<h2>Formal encoding</h2>
 
-<h2>Formal Definitions</h2>
-
-<div class="thm-env thm-definition">
-The <em>EHT 2019 M87* ring diameter measurement</em> is the <code>Measurement</code> record with central value $42$, uncertainty $3$, dimension <code>dimensionless</code> (an angular ratio in microarcseconds), source the EHT Collaboration paper <em>ApJL</em> <b>875</b>, L1 (2019), and DOI <code>10.3847/2041-8213/ab0ec7</code>.
-</div>
+<p>The module builds on the shared <code>Measurement</code> and <code>TestablePrediction</code> infrastructure of the PhysProof validation layer. A <code>Measurement</code> bundles a central <code>value</code>, an <code>uncertainty</code> (with a proof of non-negativity), provenance fields (source, DOI, year), and a physical <code>Dimension</code>. All three quantities here carry <code>Dimension.dimensionless</code>: an angular diameter is a ratio of lengths, and the Kerr coefficient is the dimensionless ratio $\theta\,/\,(GM c^{-2} D^{-1})$.</p>
 
 <div class="thm-env thm-definition">
-The <em>EHT 2022 Sgr A* ring diameter measurement</em> is the <code>Measurement</code> record with central value $518/10 = 51.8$, uncertainty $23/10 = 2.3$, dimension <code>dimensionless</code>, source the EHT Collaboration paper <em>ApJL</em> <b>930</b>, L12 (2022), and DOI <code>10.3847/2041-8213/ac6674</code>.
+The three benchmark measurements are recorded as rational literals:
+$$\texttt{eht\_m87\_2019\_ring\_diameter\_uas} = 42 \pm 3,\qquad \texttt{eht\_sgr\_a\_2022\_ring\_diameter\_uas} = \tfrac{518}{10} \pm \tfrac{23}{10},$$
+$$\texttt{kerr\_shadow\_diameter\_coefficient} = \tfrac{5196}{1000} \pm \tfrac{5}{1000},$$
+each as a <code>Measurement</code> with <code>dimension = Dimension.dimensionless</code> and a <code>norm_num</code>-discharged proof that the uncertainty is non-negative.
 </div>
 
-<div class="thm-env thm-definition">
-The <em>Kerr shadow diameter coefficient</em> is the <code>Measurement</code> record with central value $5196/1000 = 5.196$, uncertainty $5/1000 = 0.005$, dimension <code>dimensionless</code>, source Bardeen (1973) and Synge (1966), and DOI <code>10.1093/mnras/131.3.463</code>. The value is a rational truncation of $\sqrt{27} = 3\sqrt{3} \approx 5.196152\ldots$, the dimensionless shadow <em>radius</em> in units of $GM/c^2$; the corresponding diameter is $2\sqrt{27} \approx 10.39$.
-</div>
+<p>The choice of exact rational representations — $518/10$ for $51.8\,\mu\text{as}$, $5196/1000$ for $\sqrt{27}$ truncated to four decimals — is deliberate. It allows every downstream containment and ordering claim to close by <code>norm_num</code>, the decision procedure for numeric (in)equalities over ordered fields, with no floating-point ambiguity and no appeal to an oracle. The literal $5196/1000$ approximates the irrational $\sqrt{27}$: since $\sqrt{27} = 5.19615\ldots$, the stated central value is correct to its quoted four-decimal precision, and the $\pm 0.005$ band comfortably brackets the true value.</p>
 
-<p>Each definition supplies a proof <code>uncertainty_nonneg</code> closed automatically by <code>norm_num</code>. The choice of <code>Dimension.dimensionless</code> in all three cases reflects the fact that angular diameters in $\mu\text{as}$ are ratios (a length on the sky divided by the unit conversion to microarcseconds), and the Kerr coefficient is by construction a dimensionless ratio $\theta D c^2 / (2GM)$.</p>
+<h2>Survey of the proved statements</h2>
 
-<h2>Key Value Theorems</h2>
+<p>The file contains three families of certified results: value-extraction lemmas, ordering and band-membership theorems, and the <code>TestablePrediction</code> consistency proofs together with a falsifier. We state the substantive ones below; all are fully proved (the module reports 0 open declarations).</p>
 
 <div class="thm-env thm-theorem">
-The recorded central values unfold definitionally: $\text{eht\_m87}.\text{value} = 42$, $\text{eht\_sgrA}.\text{value} = 518/10$, $\text{kerr}.\text{value} = 5196/1000$.
+(<strong>Consistency with the Kerr band.</strong>) Each EHT measurement lies within its allotted Kerr-geometry band, and the Kerr coefficient lies within its literature band:
+$$42 \in [30,55],\qquad 51.8 \in [40,60],\qquad 5.196 \in [5.18,\,5.21].$$
+Formally, <code>ehtM872019Test_consistent</code>, <code>ehtSgrA2022Test_consistent</code>, and <code>kerrShadowCoefficientTest_consistent</code> each assert <code>TestablePrediction.isConsistent</code> for the corresponding test type.
 </div>
 
 <div class="thm-proof">
-Each equality is closed by <code>simp</code> on the corresponding definition. The proof is purely computational: the <code>Measurement</code> constructor exposes its <code>value</code> field, and the rational literals are reduced by the simplifier to themselves.
+Each consistency theorem unfolds <code>isConsistent</code> to the proposition that the measurement is <code>consistentWith</code> the closed interval $[a,b]$, then rewrites with <code>Measurement.consistentWith_Icc_iff</code>. This lemma reduces consistency of a measurement $(v,\sigma)$ with $[a,b]$ to the conjunction $a \le v - \sigma \,\wedge\, v + \sigma \le b$ — i.e. the full $\pm\sigma$ uncertainty interval is contained in the band. For M87* this is $30 \le 42 - 3 = 39$ and $42 + 3 = 45 \le 55$; for Sgr A* it is $40 \le 51.8 - 2.3 = 49.5$ and $51.8 + 2.3 = 54.1 \le 60$; for the Kerr coefficient it is $5.18 \le 5.191$ and $5.201 \le 5.21$. Each conjunct closes by <code>simp</code> on the definition followed by <code>norm_num</code>. $\;$
 </div>
 
+<p>Two secondary identity theorems sharpen the physical narrative. The first records that the bands are not vacuous and that the apparent sizes invert the mass hierarchy:</p>
+
 <div class="thm-env thm-theorem">
-(Sanity positivity.) Both EHT measurements have strictly positive central value: $0 < 42$ and $0 < 51.8$.
+(<strong>Angular-size inversion.</strong>) Despite M87* being roughly $1600\times$ more massive than Sgr A*, its ring is the smaller on the sky: $42 < 51.8$. Quantitatively, the ratio of apparent diameters satisfies
+$$\frac{\theta_{\text{Sgr A}^*}}{\theta_{\text{M87}^*}} = \frac{51.8}{42} \in \left[\tfrac{11}{10},\,\tfrac{13}{10}\right].$$
 </div>
 
 <div class="thm-proof">
-Unfolds the two <code>Measurement</code> records and closes by <code>norm_num</code>. Angular diameters cannot be negative; this lemma certifies that the numerical literals respect that physical constraint and is available downstream as a hypothesis for analyses that divide by these values.
+The strict inequality <code>m87_smaller_than_sgr_a_in_uas</code> follows from <code>simp</code> unfolding both definitions to $42$ and $518/10$, then <code>norm_num</code>. For the ratio theorem <code>sgr_a_over_m87_ratio_in_coincidence_band</code>, the computation is performed over $\mathbb{Q}$: $(518/10)/42 = 518/420 = 37/30 \approx 1.233$, and $11/10 \le 37/30 \le 13/10$ is verified by cross-multiplication in <code>norm_num</code>. Physically, the near-cancellation of the mass ratio ($6.5\times10^9 / 4.1\times10^6 \approx 1600$) against the distance ratio ($16.8\,\text{Mpc} / 8\,\text{kpc} \approx 2100$) is what places both objects within reach of a single instrument and lets them serve as cross-checks of the same dimensionless shadow law $\theta \propto GM/(c^2 D)$. $\;$
 </div>
 
+<div class="thm-env thm-lemma">
+(<strong>Physical-band membership of the coefficient.</strong>) The Kerr coefficient lies in the canonical interval $[5,6]$, accommodating both the Schwarzschild value $\sqrt{27}\approx 5.196$ and the modest reduction toward $\sim 5.0$–$5.2$ for extremal Kerr.
+</div>
+
+<h2>The Popper falsifier</h2>
+
+<p>A validation claim is scientifically meaningful only if it could in principle have failed. The module makes this explicit through a falsifier theorem stated as a <em>negation</em> of consistency with a "catastrophic" region.</p>
+
 <div class="thm-env thm-theorem">
-(M87* vs Sgr A* angular ordering.) The M87* ring is smaller on the sky than the Sgr A* ring: $42 < 51.8$.
+(<strong>Falsifier.</strong>) The M87* measurement is <em>not</em> consistent with the half-line $[100,\infty)$ of ring diameters:
+$$\neg\,\big(\texttt{eht\_m87\_2019\_ring\_diameter\_uas}.\texttt{consistentWith}\;[100,\infty)\big).$$
 </div>
 
 <div class="thm-proof">
-Direct numerical inequality after unfolding both definitions. The mathematical content is shallow but the physical significance is striking: M87* has mass $M_{\text{M87}} \approx 6.5 \times 10^9 M_\odot$ at distance $D_{\text{M87}} \approx 16.8\ \text{Mpc}$, while Sgr A* has $M_{\text{SgrA}} \approx 4.1 \times 10^6 M_\odot$ at $D_{\text{SgrA}} \approx 8\ \text{kpc}$. The mass ratio $M_{\text{M87}}/M_{\text{SgrA}} \approx 1600$ is almost exactly compensated by the distance ratio $D_{\text{M87}}/D_{\text{SgrA}} \approx 2100$, so
-$$\frac{\theta_{\text{M87}}}{\theta_{\text{SgrA}}} \;=\; \frac{M_{\text{M87}}}{M_{\text{SgrA}}} \cdot \frac{D_{\text{SgrA}}}{D_{\text{M87}}} \;\approx\; \frac{1600}{2100} \;\approx\; 0.76,$$
-and the two angular diameters land within a factor of $\sim 1.2$. The Lean proof certifies the inequality $42 < 51.8$ in this consistent direction.
+Suppose, for contradiction, the measurement were consistent with $[100,\infty)$. By <code>Measurement.value_mem_interval</code>, the central value $42$ lies in the measurement's own uncertainty interval; applying the hypothesized consistency (which asserts that this interval is contained in $[100,\infty)$) forces $42 \in [100,\infty)$, i.e. $100 \le 42$. Unfolding the definition by <code>simp</code> and running <code>norm_num</code> derives the contradiction. $\;$
 </div>
 
+<p>The physical content is that a measured ring diameter above $100\,\mu\text{as}$ would be incompatible with the Kerr metric for the independently determined mass $6.5\times10^9\,M_\odot$ at $16.8\,\text{Mpc}$: such a value would demand roughly $2.5\times$ the mass, $2.5\times$ closer distance, or a departure from Kerr geometry. The actual measurement of $42 \pm 3\,\mu\text{as}$ sits safely below this threshold, so the falsifier was a real risk that the data passed.</p>
+
+<h2>A long-chain reasoning theorem</h2>
+
+<p>The final result threads the EHT measurement through the theoretical coefficient, exhibiting how the formal layer composes empirical and theoretical literals rather than treating the theory as a docstring aside.</p>
+
 <div class="thm-env thm-theorem">
-(Kerr coefficient in the canonical band.) The Kerr shadow diameter coefficient lies in the closed interval $[5, 6]$.
+(<strong>Implied-geometry chain.</strong>) The $1\sigma$ upper edge of the M87* ring diameter is bounded by nine units of the $1\sigma$ lower edge of the Kerr coefficient:
+$$\theta_{\text{M87}^*}^{\text{val}} + \sigma_{\text{M87}^*} \;\le\; 9\big(c_{\text{Kerr}}^{\text{val}} - \sigma_{\text{Kerr}}\big).$$
 </div>
 
 <div class="thm-proof">
-Unfolds <code>kerr_shadow_diameter_coefficient</code> and discharges the conjunction $5 \le 5196/1000 \le 6$ by two invocations of <code>norm_num</code>. The interval $[5, 6]$ is wide enough to accommodate the full range of allowed Kerr spin coefficients (Schwarzschild $\sqrt{27} \approx 5.196$, extremal Kerr $\sim 5.0$ depending on inclination), giving a single rational containment statement that does not need to be revised if the literature value is refined within the bracket.
+The proof of <code>m87_kerr_implied_ratio_long_chain</code> proceeds through four named intermediate facts: the M87* central value ($42$, from <code>eht_m87_2019_ring_diameter_uas_value</code>), the Kerr central value ($5196/1000$, from <code>kerr_shadow_diameter_coefficient_value</code> — the explicit entry point of Bardeen 1973 / Synge 1966 into the inequality), the M87* uncertainty ($3$), and the Kerr literature uncertainty ($5/1000$). Substituting these by <code>rw</code> reduces the goal to $42 + 3 = 45 \le 9\cdot(5.196 - 0.005) = 9 \cdot 5.191 = 46.719$, closed by <code>norm_num</code>. The interpretive content is that the measured shadow, divided by the theoretical shadow coefficient, yields an implied gravitational angular scale $GM/(c^2 D)$ of at most $9\,\mu\text{as}$ — a measurement-derived predictor that is itself bounded by the theory. $\;$
 </div>
 
-<h2>Testable Predictions and Consistency</h2>
+<h2>Scope and place in the validation suite</h2>
 
-<p>The PhysProof framework binds each measurement to a discrete type tag and to a <code>TestablePrediction</code> instance carrying a theoretical bound:</p>
+<p>It bears emphasizing what this module does and does not certify. It does <em>not</em> contain a Lean-internal solution of the null geodesic equations in the Kerr metric; the $\sqrt{27}$ coefficient enters as a published, externally derived literal. What is machine-checked is the logical step that matters for a falsifiable claim: <em>given</em> the Bardeen–Synge prediction and the independently determined mass and distance, the EHT data fall inside the predicted band, and a specified alternative observation would have falsified the hypothesis. This is precisely the intended scope of a validation entry, and its provenance fields tie each literal to a DOI.</p>
 
-<div class="thm-env thm-definition">
-The instances <code>TestablePrediction EHTM872019Test</code>, <code>TestablePrediction EHTSgrA2022Test</code>, and <code>TestablePrediction KerrShadowCoefficientTest</code> assign respectively the theoretical bounds $[30, 55]$, $[40, 60]$, and $[518/100,\,521/100]$, paired with the three <code>Measurement</code> definitions above.
-</div>
-
-<p>The bound widths are chosen on physical grounds. For M87*, the Kerr prediction for $6.5 \times 10^9\ M_\odot$ at $16.8\ \text{Mpc}$ falls in the range $37\text{–}44\ \mu\text{as}$ depending on spin and inclination; the wider band $[30, 55]$ adds slack for accretion-disk modelling and mass-distance prior uncertainty. For Sgr A*, the geometrical prediction $48\text{–}52\ \mu\text{as}$ is widened to $[40, 60]$ to absorb the larger fractional uncertainty in the Galactic center distance prior. For the Kerr coefficient, the band $[5.18, 5.21]$ tightly brackets $\sqrt{27} = 5.19615\ldots$ at the level of the stored uncertainty $\pm 0.005$.</p>
-
-<div class="thm-env thm-theorem">
-(Three-way consistency.) Each of the EHT and Kerr measurements is consistent with its assigned theoretical bound in the sense of <code>Measurement.consistentWith</code>: every point of the measurement uncertainty interval $[v - u,\,v + u]$ lies inside the theoretical bound.
-</div>
-
-<div class="thm-proof">
-Each consistency statement reduces, via <code>Measurement.consistentWith_Icc_iff</code>, to a pair of rational inequalities on the endpoints. For M87*: $30 \le 42 - 3$ and $42 + 3 \le 55$. For Sgr A*: $40 \le 51.8 - 2.3$ and $51.8 + 2.3 \le 60$. For the Kerr coefficient: $5.18 \le 5.196 - 0.005$ and $5.196 + 0.005 \le 5.21$. All six inequalities are closed by <code>norm_num</code>.
-</div>
-
-<h2>The Popper Falsifier</h2>
-
-<p>A meaningful empirical test must specify, in advance, an outcome that would refute the theory. The Kerr prediction for M87* assumes a specific mass-distance pair $(M, D)$ inferred from gas-dynamical modelling of stellar and ionized-gas kinematics within the galactic nucleus. If the EHT had reported a ring diameter exceeding $\sim 100\ \mu\text{as}$, the only ways to reconcile this with general relativity would be (i) the assumed mass is too small by a factor of $\sim 2.5$, (ii) the assumed distance is too large by the same factor, or (iii) the spacetime is not Kerr. PhysProof records this contrapositive structurally:</p>
-
-<div class="thm-env thm-theorem">
-The M87* EHT 2019 measurement is <em>not</em> consistent with the upper-tail set $[100, \infty)$: $\neg\;(\text{eht\_m87\_2019\_ring\_diameter\_uas}.\text{consistentWith}\,([100, \infty))).$
-</div>
-
-<div class="thm-proof">
-Assume for contradiction that the measurement is consistent with $[100, \infty)$. Then in particular the central value $42$ — which always lies in the measurement's own uncertainty interval, by the framework lemma <code>Measurement.value_mem_interval</code> — must satisfy $42 \in [100, \infty)$, i.e. $42 \ge 100$. The simplifier reduces this to a false numerical inequality, and <code>norm_num</code> closes the goal.
-</div>
-
-<p>The logical content is that the actually-recorded measurement falsifies any theoretical prediction whose lower endpoint exceeds $45\ \mu\text{as}$. The PhysProof framework thereby records, not merely the empirical agreement of EHT with Kerr, but the formal sense in which alternative theories predicting much larger shadows are <em>excluded</em> by the same data.</p>
-
-<h2>The Mass-Distance Coincidence</h2>
-
-<div class="thm-env thm-theorem">
-(Sgr A* over M87* coincidence band.) The ratio of central ring diameters lies in the rational interval $[11/10,\,13/10]$:
-$$\frac{\theta_{\text{SgrA}}}{\theta_{\text{M87}}} = \frac{518/10}{42} = \frac{518}{420} = \frac{259}{210} \in \left[\frac{11}{10},\,\frac{13}{10}\right].$$
-</div>
-
-<div class="thm-proof">
-Unfolds both <code>Measurement</code> definitions and reduces to the rational arithmetic statement $11/10 \le 259/210 \le 13/10$. Both bounds are closed by <code>norm_num</code>. Numerically, $259/210 \approx 1.233$, comfortably inside the band.
-</div>
-
-<p>This is the rational-arithmetic certification of the fact that M87*'s ~1600× greater mass is almost exactly compensated by its ~2100× greater distance, leaving the two angular diameters within a factor 1.3 of each other. The coincidence is sometimes mistaken for a deep statement; in fact it is purely accidental, reflecting a contingent ratio in the local large-scale structure (M87 sits in the Virgo cluster at $\sim 17\ \text{Mpc}$; Sgr A* sits in the Galactic center at $\sim 8\ \text{kpc}$). The PhysProof statement preserves the coincidence as a falsifiable numerical fact, immune to future revisions of the mass and distance priors as long as both EHT ring diameters remain in their published intervals.</p>
-
-<h2>Long-Chain Reasoning: The M87*–Kerr Composition</h2>
-
-<p>The deepest theorem in the module composes the EHT M87* measurement with the Bardeen–Synge Kerr coefficient in a single inequality, chaining four named lemmas:</p>
-
-<div class="thm-env thm-theorem">
-(M87* × Kerr implied ratio.) The upper $1\sigma$ edge of the M87* angular diameter is bounded above by $9$ μas per dimensionless Kerr-coefficient unit at the lower $1\sigma$ edge of the literature value:
-$$\bigl(\theta_{\text{M87}} + \sigma_{\text{M87}}\bigr) \;\le\; 9 \,\cdot\, \bigl(C_{\text{Kerr}} - \sigma_{\text{Kerr}}\bigr).$$
-</div>
-
-<div class="thm-proof">
-The chain proceeds in four named steps.
-
-<p><b>Step 1.</b> By <code>eht_m87_2019_ring_diameter_uas_value</code>, the M87* central value equals $42$.</p>
-
-<p><b>Step 2.</b> By <code>kerr_shadow_diameter_coefficient_value</code>, the Kerr theoretical coefficient equals $5196/1000 = 5.196$. This is the Bardeen 1973 / Synge 1966 prediction entering the inequality as an explicit hypothesis, not as a docstring annotation.</p>
-
-<p><b>Step 3.</b> Unfolding the M87* measurement record gives uncertainty $\sigma_{\text{M87}} = 3$.</p>
-
-<p><b>Step 4.</b> Unfolding the Kerr coefficient record gives uncertainty $\sigma_{\text{Kerr}} = 5/1000 = 0.005$.</p>
-
-<p>Substituting the four equalities reduces the goal to the numerical inequality
-$$42 + 3 \;\le\; 9 \cdot (5.196 - 0.005) \;=\; 9 \cdot 5.191 \;=\; 46.719,$$
-i.e. $45 \le 46.719$, which is closed by <code>norm_num</code>. $\square$</p>
-</div>
-
-<p>The physical reading is as follows. The ratio $\theta / C_{\text{Kerr}}$ is, by the Bardeen–Synge formula $\theta = 2 C_{\text{Kerr}} \cdot GM/(c^2 D)$, equal to twice the angular gravitational radius $GM/(c^2 D)$ in microarcseconds. The theorem certifies that the M87* observation constrains this implied angular gravitational radius to at most $4.5\ \mu\text{as}$ at the conservative $1\sigma$ edge of both inputs. Multiplying back by $D = 16.8\ \text{Mpc}$ and solving for $M$ yields an upper bound on the M87* mass that is fully consistent with the independent gas-dynamical determination $M_{\text{M87}} \approx 6.5 \times 10^9 M_\odot$. The Lean proof composes the observational EHT side with the theoretical Bardeen–Synge side in a single chain — making this a genuine measurement-theory composition rather than two separate facts.</p>
-
-<h2>Scope and Relation to Other PhysProof Validation Files</h2>
-
-<p>The PhysProof validation layer organizes general-relativity tests by regime:</p>
-
-<ul>
-<li><code>PrecisionGRTest.lean</code> handles the <em>weak-field</em> tests — parametrized post-Newtonian (PPN) parameters, Shapiro delay, light deflection, binary pulsar orbital decay, and the GW170817 propagation-speed bound. Curvature scales here are well below the strong-field regime.</li>
-<li><code>GravitationalWaveTest.lean</code> handles the <em>dynamical strong-field</em> regime — binary black hole and neutron star inspiral waveforms, ringdown frequencies, and the merger phase where the full nonlinear Einstein equations govern the evolution.</li>
-<li>This file, <code>BlackHoleShadowTest.lean</code>, handles the <em>static strong-field</em> regime — the geometry of the photon sphere of supermassive black holes, imaged directly via mm-VLBI. The curvature probed here ($r \sim 3GM/c^2$) is comparable to that probed in compact-binary mergers, but the configuration is approximately stationary and the test is geometric rather than dynamical.</li>
-</ul>
-
-<p>The three files together cover the principal observable manifestations of general relativity at all regimes accessible to current astronomical instrumentation. Psaltis et al. (2020) further used the EHT 2019 M87* shadow to constrain post-Newtonian deviations from Kerr at $\sim 10\%$, providing a quantitative bridge between the strong-field shadow geometry recorded in this module and the weak-field PPN bounds recorded in <code>PrecisionGRTest.lean</code>.</p>
-
-<h2>Discussion</h2>
-
-<p>The formalization deliberately stops at the level of <em>numerical anchors</em> rather than re-deriving the Bardeen–Synge coefficient from first principles inside Lean. The honest reason is scope: deriving $\sqrt{27}$ requires the full Kerr metric, the radial null geodesic equation, the unstable circular photon orbit analysis, and the asymptotic relation between impact parameter and observer angle. Each of these is a substantial development in its own right. The strategic choice in PhysProof is to take the Bardeen–Synge coefficient as a <em>cited theoretical input</em> (with its DOI), exactly as one would in a published paper that compares an experimental number against a textbook prediction, and to certify the resulting comparison structurally.</p>
-
-<p>What the module <em>does</em> formally certify is precisely the comparison: the published EHT central values and uncertainties, with their DOIs, sit inside Lean-checked rational intervals that encode the Kerr prediction; the Popper falsifier records the (refuted) hypothesis that the M87* shadow lies above $100\ \mu\text{as}$; the long-chain theorem composes the observation with the cited theoretical coefficient. No part of this story relies on a sorry, an axiom beyond Lean's kernel, or a floating-point computation. The rational-arithmetic statements remain valid until the published values themselves are revised — at which point the corresponding numeric literals (and only those) must be updated.</p>
-
-<p>Looking forward, anticipated EHT extensions — the inclusion of new telescopes, the move to higher frequencies, and time-resolved imaging via the next-generation EHT (ngEHT) — will tighten both shadow diameters and begin to resolve the asymmetry attributable to Kerr spin. As those measurements appear, the structure of this module is meant to scale: each new shadow becomes a new <code>Measurement</code>, each new theoretical band a new <code>TestablePrediction</code>, and each new falsifier a new structural theorem of the form recorded here for the M87* upper tail.</p>
+<p>Within PhysProof's gravity sector, this file complements two siblings that probe different regimes of general relativity. <code>GravitationalWaveTest.lean</code> tests the dynamical strong field through binary-merger waveforms; <code>PrecisionGRTest.lean</code> tests the weak field through PPN parameters, binary pulsars, and the GW170817 speed bound; and the present module tests the static strong field at the photon sphere of supermassive black holes — the most direct optical imaging of curved spacetime available today. Together the three span GR's dynamical, weak-field, and strong-field static regimes, each anchored to certified data.</p>
 
 <h2>References</h2>
 
 <ol>
-<li>Event Horizon Telescope Collaboration, "First M87 Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole," <em>Astrophys. J. Lett.</em> <b>875</b>, L1 (2019). DOI: 10.3847/2041-8213/ab0ec7.</li>
-<li>Event Horizon Telescope Collaboration, "First Sagittarius A* Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole in the Center of the Milky Way," <em>Astrophys. J. Lett.</em> <b>930</b>, L12 (2022). DOI: 10.3847/2041-8213/ac6674.</li>
-<li>J. M. Bardeen, "Timelike and null geodesics in the Kerr metric," in <em>Black Holes</em> (Les Houches, 1972), Gordon and Breach, New York (1973), pp. 215–239. DOI: 10.4324/9780203818031.</li>
-<li>J. L. Synge, "The escape of photons from gravitationally intense stars," <em>Mon. Not. R. Astron. Soc.</em> <b>131</b>, 463 (1966). DOI: 10.1093/mnras/131.3.463.</li>
-<li>D. Psaltis et al., "Gravitational test beyond the first post-Newtonian order with the shadow of the M87 black hole," <em>Phys. Rev. Lett.</em> <b>125</b>, 141104 (2020). DOI: 10.1103/PhysRevLett.125.141104.</li>
+<li>Event Horizon Telescope Collaboration, "First M87 Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole," <em>Astrophys. J. Lett.</em> <strong>875</strong>, L1 (2019). DOI: 10.3847/2041-8213/ab0ec7.</li>
+<li>Event Horizon Telescope Collaboration, "First Sagittarius A* Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole in the Center of the Milky Way," <em>Astrophys. J. Lett.</em> <strong>930</strong>, L12 (2022). DOI: 10.3847/2041-8213/ac6674.</li>
+<li>J. M. Bardeen, "Timelike and null geodesics in the Kerr metric," in <em>Black Holes</em> (Les Houches, 1972), pp. 215–239 (1973). DOI: 10.4324/9780203818031.</li>
+<li>J. L. Synge, "The escape of photons from gravitationally intense stars," <em>Mon. Not. R. Astron. Soc.</em> <strong>131</strong>, 463–466 (1966). DOI: 10.1093/mnras/131.3.463.</li>
+<li>D. Psaltis et al., "Gravitational test beyond the first post-Newtonian order with the shadow of the M87 black hole," <em>Phys. Rev. Lett.</em> <strong>125</strong>, 141104 (2020). DOI: 10.1103/PhysRevLett.125.141104.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

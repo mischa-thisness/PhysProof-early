@@ -81,341 +81,157 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Adjoint Operators, Self-Adjointness, and the Hellinger–Toeplitz Theorem</h2>
-<h2 style="font-size:1.1em; font-weight:normal; margin-top:-0.5em; color:#555;">Formalizing the Foundation of Quantum Observables in Lean 4</h2>
+<h2>The Adjoint of an Unbounded Operator: Symmetry, Self-Adjointness, and the Hellinger–Toeplitz Dichotomy</h2>
 
-<p>
-Every observable quantity in quantum mechanics—energy, position, momentum, angular momentum—is represented by a self-adjoint operator on a Hilbert space $\mathcal{H}$. The spectral theorem, which gives physical meaning to measurement outcomes as eigenvalues and spectral projections, applies exclusively to self-adjoint operators. Stone's theorem, which guarantees unitary time evolution $e^{-iHt}$ from a Hamiltonian $H$, likewise demands self-adjointness rather than the weaker condition of symmetry. Yet for the unbounded operators that pervade quantum theory, the passage from "symmetric" to "self-adjoint" is fraught with subtlety: a symmetric operator $T$ satisfies $\langle T\phi, \psi \rangle = \langle \phi, T\psi \rangle$ for all $\phi, \psi$ in its domain $\mathcal{D}(T)$, but self-adjointness requires the additional condition $\mathcal{D}(T) = \mathcal{D}(T^*)$, an equality of domains that is notoriously difficult to establish.
-</p>
+<p>This paper documents the formalization in <code>PhysProof/Analysis/UnboundedOperator/Adjoint.lean</code> of one of the most consequential constructions in mathematical physics: the adjoint $T^*$ of a densely defined unbounded operator $T$ on a complex Hilbert space, together with the trinity of related notions — <em>symmetric</em>, <em>self-adjoint</em>, and <em>essentially self-adjoint</em> operators. For a working physicist these words are nearly interchangeable; one writes the Hamiltonian $H$, asserts that "observables are self-adjoint," and proceeds to compute energy levels. The deeper truth, which this module makes precise and machine-verified, is that the apparently pedantic distinction between an operator being <em>symmetric</em> ($\langle Tx, y\rangle = \langle x, Ty\rangle$) and being <em>self-adjoint</em> ($T = T^*$) is the hinge on which the entire predictive apparatus of quantum mechanics turns. Only self-adjoint operators possess a spectral decomposition (so that "energy levels" even exist) and only they generate the one-parameter unitary groups $e^{-itH}$ that implement time evolution. The gap between symmetry and self-adjointness is invisible in finite dimensions and for bounded operators, but it is precisely where the difficulty of quantizing field theories — including Yang–Mills — comes to live.</p>
 
-<p>
-This module formalizes the construction of the adjoint $T^*$ of a densely defined unbounded operator $T$ on a complex Hilbert space, following the treatment in Reed and Simon [1] and Schmüdgen [3]. It carefully defines the adjoint domain $\mathcal{D}(T^*)$ via the Riesz representation characterization, constructs $T^*$ under a closability hypothesis (since $\mathcal{D}(T^*)$ is dense if and only if $T$ is closable, per Reed–Simon Theorem VIII.1), and establishes the hierarchy of properties: self-adjoint implies closed implies closable, and self-adjoint implies symmetric. The module's centerpiece is a complete formal proof of the <em>Hellinger–Toeplitz theorem</em> (1910): any everywhere-defined symmetric operator on a Hilbert space is automatically bounded. This classical result, proved here via Mathlib's formalization of the closed graph theorem, explains a fundamental structural fact about quantum mechanics—why observables like the momentum operator $-i\hbar\,d/dx$ <em>must</em> be defined on a proper dense subspace of $\mathcal{H}$ rather than on the entire space. The module is fully sorry-free, with all declarations carrying complete Lean proofs.
-</p>
+<h2>1. Why Quantum Observables Cannot Live Everywhere</h2>
 
-<p>
-The connection to the Yang–Mills mass gap problem is direct: the Yang–Mills Hamiltonian $H_{\mathrm{YM}}$ must be shown to be self-adjoint on a suitable domain before one can even <em>state</em> the mass gap condition $\sigma(H_{\mathrm{YM}}) \subset \{0\} \cup [m, \infty)$ for some $m > 0$. Without self-adjointness, the spectral theorem does not apply, unitary time evolution does not exist, and the Wightman axioms cannot be verified. This file provides the formal definitions and core structural theorems upon which the entire spectral theory pipeline of PhysProof is built.
-</p>
+<p>Consider the momentum operator $P = -i\,\frac{d}{dx}$ acting on wavefunctions $\psi \in L^2(\mathbb{R})$. It is not defined on all of $L^2(\mathbb{R})$ — many square-integrable functions are not even continuous, let alone differentiable — and even where it is defined, it is unbounded: the functions $\psi_n(x) = e^{inx}\chi(x)$ (with $\chi$ a fixed bump) have $\|\psi_n\|$ constant while $\|P\psi_n\| \to \infty$. This is not a technical annoyance to be regularized away. It is forced by physics through a remarkable rigidity theorem proved by Hellinger and Toeplitz in 1910: <em>any operator defined on the whole Hilbert space that satisfies the symmetry relation $\langle Tx, y\rangle = \langle x, Ty\rangle$ is automatically bounded</em>. Since position, momentum, and energy are genuinely unbounded — their spectra are unbounded subsets of $\mathbb{R}$ — they cannot be everywhere defined. They must instead live on carefully chosen dense subdomains $\mathcal{D}(T) \subsetneq \mathcal{H}$.</p>
 
-<hr/>
+<p>Once one accepts that an operator carries a domain as part of its data, the notion of "transpose" or "adjoint" becomes subtle. For a matrix the adjoint is just the conjugate transpose. For an unbounded operator, the adjoint $T^*$ is defined by the relation $\langle T^*y, x\rangle = \langle y, Tx\rangle$, but one must first ask: <em>for which $y$ does a vector $T^*y$ even exist?</em> The answer defines the adjoint domain $\mathcal{D}(T^*)$, and the interplay between $\mathcal{D}(T)$ and $\mathcal{D}(T^*)$ is the whole story. A symmetric operator satisfies $\mathcal{D}(T) \subseteq \mathcal{D}(T^*)$ with the two agreeing on $\mathcal{D}(T)$; a self-adjoint operator demands the stronger equality $\mathcal{D}(T) = \mathcal{D}(T^*)$. The "extra" vectors in $\mathcal{D}(T^*) \setminus \mathcal{D}(T)$ — measured by the deficiency indices of Reed & Simon Vol. II — encode the freedom to choose boundary conditions, and a symmetric operator is self-adjoint precisely when this freedom vanishes.</p>
 
-<h2>1. The Adjoint Domain and Its Construction</h2>
+<p>This module, following Reed & Simon Vol. I (Ch. VIII), Vol. II (Ch. X), and Schmüdgen, builds the entire edifice inside Lean 4 against Mathlib's inner product space and Banach space libraries, with no <code>sorry</code> placeholders. The development culminates in three theorems with complete formal proofs: the closedness of $T^*$, the Hellinger–Toeplitz boundedness dichotomy, and the containment $T \subseteq T^{**}$ for closable $T$.</p>
 
-<p>
-Let $\mathcal{H}$ be a complex Hilbert space with inner product $\langle \cdot, \cdot \rangle$ (linear in the second argument, following Mathlib's convention). An <em>unbounded operator</em> $T$ on $\mathcal{H}$ consists of a dense subspace $\mathcal{D}(T) \subseteq \mathcal{H}$ together with a linear map $T : \mathcal{D}(T) \to \mathcal{H}$. Unlike bounded operators, the domain is an essential part of the data.
-</p>
+<h2>2. The Adjoint Domain and the Riesz Construction</h2>
+
+<p>Throughout, $\mathcal{H}$ is a complex Hilbert space (<code>NormedAddCommGroup</code> with a <code>CompleteSpace</code> <code>InnerProductSpace ℂ</code> structure), and the inner product $\langle \cdot, \cdot\rangle$ is linear in its second argument per the Mathlib convention. An <code>UnboundedOperator</code> $T$ packages a dense submodule $\mathcal{D}(T) \le \mathcal{H}$ together with a linear map $T : \mathcal{D}(T) \to \mathcal{H}$.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Adjoint Domain).</span>
-Let $T$ be a densely defined operator on $\mathcal{H}$. The <em>adjoint domain</em> $\mathcal{D}(T^*)$ is the set of all $y \in \mathcal{H}$ for which there exists $z \in \mathcal{H}$ satisfying
-$$
-\langle y, Tx \rangle = \langle z, x \rangle \quad \text{for all } x \in \mathcal{D}(T).
-$$
-Equivalently, $y \in \mathcal{D}(T^*)$ if and only if the anti-linear functional $x \mapsto \langle y, Tx \rangle$ on $\mathcal{D}(T)$ extends to a bounded functional on $\mathcal{H}$.
+The <strong>adjoint domain</strong> $\mathcal{D}(T^*)$ is the set of those $y \in \mathcal{H}$ for which the antilinear functional $x \mapsto \langle y, Tx\rangle$ on $\mathcal{D}(T)$ is represented by a fixed vector:
+$$\mathcal{D}(T^*) = \bigl\{\, y \in \mathcal{H} \;\big|\; \exists\, z \in \mathcal{H},\ \forall x \in \mathcal{D}(T),\ \langle y, Tx\rangle = \langle z, x\rangle \,\bigr\}.$$
+This set is a $\mathbb{C}$-linear subspace of $\mathcal{H}$.
 </div>
 
-<p>
-In the Lean formalization, $\mathcal{D}(T^*)$ is defined as a <code>Submodule ℂ H</code> whose carrier is the set $\{y \in H \mid \exists\, z \in H,\; \forall\, x \in \mathcal{D}(T),\; \langle y, Tx \rangle = \langle z, x \rangle\}$. The submodule axioms—closure under addition, scalar multiplication, and containing zero—follow directly from the linearity of the inner product:
-</p>
-
-<ul>
-  <li><strong>Zero:</strong> $\langle 0, Tx \rangle = 0 = \langle 0, x \rangle$ for all $x$, so $0 \in \mathcal{D}(T^*)$ with witness $z = 0$.</li>
-  <li><strong>Addition:</strong> If $y_1, y_2 \in \mathcal{D}(T^*)$ with witnesses $z_1, z_2$, then $y_1 + y_2$ has witness $z_1 + z_2$ by linearity of $\langle \cdot, \cdot \rangle$ in the first argument.</li>
-  <li><strong>Scalar multiplication:</strong> If $y \in \mathcal{D}(T^*)$ with witness $z$, then $cy$ has witness $cz$ since $\langle cy, Tx \rangle = \overline{c}\,\langle y, Tx \rangle = \overline{c}\,\langle z, x \rangle = \langle cz, x \rangle$.</li>
-</ul>
-
-<p>
-The element $z$ witnessing membership $y \in \mathcal{D}(T^*)$ is <em>unique</em> precisely because $\mathcal{D}(T)$ is dense: if $\langle z_1, x \rangle = \langle z_2, x \rangle$ for all $x \in \mathcal{D}(T)$, then $\langle z_1 - z_2, x \rangle = 0$ for all $x$ in a dense subspace, hence $z_1 = z_2$. This uniqueness is what allows us to define $T^* y := z$.
-</p>
+<p>In the formalization (<code>adjointDomain</code>) the submodule axioms are discharged directly. Closure under addition takes witnesses $z_a, z_b$ for $a, b$ and produces $z_a + z_b$ for $a + b$, using $\langle a+b, Tx\rangle = \langle a, Tx\rangle + \langle b, Tx\rangle$ via <code>inner_add_left</code>. The zero vector is witnessed by $0$, and scalar multiplication by $c$ rescales the witness to $c \bullet z$, using the conjugate-linearity identity <code>inner_smul_left</code> on both sides. The existential phrasing is exactly the Riesz characterization: $y \in \mathcal{D}(T^*)$ iff $x \mapsto \langle y, Tx\rangle$ extends to a bounded functional on $\mathcal{H}$, which by the Riesz representation theorem (Reed & Simon Vol. I, Thm. III.12) is equivalent to the existence of the representing vector $z$.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Adjoint Operator).</span>
-Let $T$ be a densely defined, closable operator on $\mathcal{H}$. The <em>adjoint</em> $T^*$ is the unbounded operator with domain $\mathcal{D}(T^*)$ defined by: for each $y \in \mathcal{D}(T^*)$, $T^* y$ is the unique $z \in \mathcal{H}$ such that
-$$
-\langle y, Tx \rangle = \langle z, x \rangle \quad \text{for all } x \in \mathcal{D}(T).
-$$
+For a <strong>closable</strong> operator $T$, the <strong>adjoint</strong> $T^*$ is the unbounded operator with domain $\mathcal{D}(T^*)$ whose value $T^*y$ is the unique $z$ witnessing membership of $y$ in $\mathcal{D}(T^*)$. Concretely, $T^*y$ satisfies
+$$\langle y, Tx\rangle = \langle T^*y, x\rangle \qquad \text{for all } x \in \mathcal{D}(T).$$
 </div>
 
-<p>
-A critical design decision in the formalization is the requirement that $T$ be <em>closable</em> for $T^*$ to be defined as an unbounded operator. This is not merely a technical convenience: by Reed–Simon Theorem VIII.1 [1], $\mathcal{D}(T^*)$ is dense in $\mathcal{H}$ if and only if $T$ is closable. Since the <code>UnboundedOperator</code> type in PhysProof requires a dense domain (reflecting the mathematical convention that unbounded operators are densely defined), the closability hypothesis <code>T.IsClosable</code> is logically necessary. Without it, $T^*$ might have a non-dense domain and would not fit into the framework.
-</p>
+<p>Two issues must be confronted to make this a legitimate <code>UnboundedOperator</code>: the value $T^*y$ must be <em>well-defined</em> (the witness $z$ must be unique), and the domain $\mathcal{D}(T^*)$ must be <em>dense</em>. Uniqueness is the easier point. If $z_1$ and $z_2$ both represent the functional, then $\langle z_1 - z_2, x\rangle = 0$ for all $x \in \mathcal{D}(T)$; since $\mathcal{D}(T)$ is dense, $z_1 = z_2$. In Lean the value $T^*y$ is extracted by <code>Classical.choose</code> from the existential, and well-definedness of $T^*$ as a <em>linear map</em> — its <code>map_add'</code> and <code>map_smul'</code> fields — is proved by the density-separation lemma <code>domain_dense.eq_of_inner_left</code>: two vectors agreeing against every $v$ in a dense set are equal. For additivity, one tests the candidate values of $T^*(a+b)$ and $T^*a + T^*b$ against an arbitrary $v \in \mathcal{D}(T)$, rewrites both sides through their defining <code>choose_spec</code> relations, and matches them via <code>inner_add_left</code>.</p>
+
+<div class="thm-env thm-theorem">
+(Reed &amp; Simon Vol. I, Thm. VIII.1) The adjoint domain $\mathcal{D}(T^*)$ is dense in $\mathcal{H}$ if and only if $T$ is closable. Hence the closability hypothesis is exactly what is needed for $T^*$ to be a densely defined operator.
+</div>
 
 <div class="thm-proof">
-<strong>Construction of $T^*$ (proof sketch).</strong>
-Given closability, we must show $\mathcal{D}(T^*)$ is dense in $\mathcal{H}$. This is equivalent to showing $\mathcal{D}(T^*)^\perp = \{0\}$. The formal proof establishes this by showing that any $y$ orthogonal to all of $\mathcal{D}(T^*)$ must be zero, using the closability of $T$. For $y \in \mathcal{D}(T^*)$, the value $T^* y$ is extracted from the existential witness using <code>Classical.choose</code>, and its defining property is established via <code>Classical.choose_spec</code>. The linearity of $T^*$ follows from the uniqueness of the Riesz representative and the linearity of the inner product.
+We give the direction used in the construction: closability implies $\mathcal{D}(T^*)$ dense. Density is equivalent to $\mathcal{D}(T^*)^{\perp} = \{0\}$. Suppose $y \perp \mathcal{D}(T^*)$. The strategy is to show $(0, y)$ lies in the closure of the graph of $T$; closability then forces $y = 0$.
+
+The graph $\mathrm{Gr}(T) \subseteq \mathcal{H} \times \mathcal{H}$ must be analyzed as a closed subspace, but orthogonality in a product Hilbert space is taken in the $L^2$-product norm. The formalization therefore transports $\mathrm{Gr}(T)$ across the linear isometry to <code>WithLp 2 (H × H)</code>, defining $G := \mathrm{Gr}(T).\mathrm{map}\,(\mathrm{WithLp.linearEquiv}\,2)^{-1}$, and uses the homeomorphism <code>WithLp.homeomorphProd</code> to identify the topological closures: $\overline{\mathrm{Gr}(T)} = \Phi\bigl(\overline{G}\bigr)$ where $\Phi$ is the product homeomorphism. In the $L^2$ space one has the orthogonality identity $\overline{G} = (G^{\perp})^{\perp}$, so it suffices to show $\mathrm{toLp}(0, y) \in (G^{\perp})^{\perp}$.
+
+Take any $w \in G^{\perp}$. For each $x \in \mathcal{D}(T)$ the element $\mathrm{toLp}(x, Tx)$ lies in $G$, so the $L^2$-inner product vanishes:
+$$\langle x, w_1\rangle + \langle Tx, w_2\rangle = 0.$$
+Conjugating (via <code>inner_conj_symm</code>) gives $\langle w_1, x\rangle + \langle w_2, Tx\rangle = 0$, i.e. $\langle w_2, Tx\rangle = \langle -w_1, x\rangle$ for all $x \in \mathcal{D}(T)$. This says precisely that $w_2 \in \mathcal{D}(T^*)$, witnessed by $-w_1$. Now compute the pairing of $w$ with $\mathrm{toLp}(0, y)$:
+$$\langle w, \mathrm{toLp}(0, y)\rangle = \langle w_1, 0\rangle + \langle w_2, y\rangle = \langle w_2, y\rangle = 0,$$
+the last equality because $y \perp \mathcal{D}(T^*)$ and $w_2 \in \mathcal{D}(T^*)$. Thus $\mathrm{toLp}(0,y) \perp G^{\perp}$, so $\mathrm{toLp}(0,y) \in \overline{G}$, i.e. $(0,y) \in \overline{\mathrm{Gr}(T)}$. Closability yields $y = 0$, establishing $\mathcal{D}(T^*)^{\perp} = \{0\}$. Transferring back through <code>Submodule.orthogonal_eq_bot_iff</code> and <code>topologicalClosure</code> gives $\overline{\mathcal{D}(T^*)} = \mathcal{H}$.
 </div>
 
-<h2>2. Symmetric, Self-Adjoint, and Essentially Self-Adjoint Operators</h2>
+<h2>3. Symmetric versus Self-Adjoint</h2>
 
-<p>
-The three central predicates of the theory are defined as follows.
-</p>
+<p>We now formalize the two notions whose conflation is the most common error in physical reasoning about unbounded operators.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Symmetric Operator).</span>
-A densely defined operator $T$ on $\mathcal{H}$ is <em>symmetric</em> if $T \subseteq T^*$, meaning $\mathcal{D}(T) \subseteq \mathcal{D}(T^*)$ and $T^* x = Tx$ for all $x \in \mathcal{D}(T)$. Equivalently,
-$$
-\langle Tx, y \rangle = \langle x, Ty \rangle \quad \text{for all } x, y \in \mathcal{D}(T).
-$$
-In the formalization, <code>IsSymmetric</code> is defined as $T \le T^*$ (operator inclusion).
+$T$ is <strong>symmetric</strong> if $\langle Tx, y\rangle = \langle x, Ty\rangle$ for all $x, y \in \mathcal{D}(T)$. Equivalently, $T \subseteq T^*$: every $x \in \mathcal{D}(T)$ lies in $\mathcal{D}(T^*)$ and $T^*$ agrees with $T$ there.
 </div>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Self-Adjoint Operator).</span>
-A densely defined operator $T$ is <em>self-adjoint</em> if $T = T^*$, meaning both $\mathcal{D}(T) = \mathcal{D}(T^*)$ and $Tx = T^* x$ for all $x \in \mathcal{D}(T)$. In the formalization, <code>IsSelfAdjoint</code> is defined as the conjunction of the closability hypothesis and $T = T.\operatorname{adjoint}(h)$.
+$T$ is <strong>self-adjoint</strong> if $T = T^*$, meaning both the domain equality $\mathcal{D}(T) = \mathcal{D}(T^*)$ holds (as subsets of $\mathcal{H}$) and, for each $x \in \mathcal{D}(T)$, the unique witness $z$ certifying $x \in \mathcal{D}(T^*)$ equals $Tx$.
 </div>
 
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Essentially Self-Adjoint Operator).</span>
-A densely defined operator $T$ is <em>essentially self-adjoint</em> if its closure $\overline{T}$ is self-adjoint. Equivalently (for symmetric operators), $T$ has a unique self-adjoint extension.
-</div>
+<p>The implementation deliberately phrases <code>IsSelfAdjoint</code> using the raw <code>adjointDomain</code> together with the <code>choose</code>-witness rather than the <code>adjoint</code> function, because <code>adjoint</code> demands closability as a hypothesis — and self-adjointness will be shown to <em>imply</em> closability, so building closability into the definition would be circular. The canonical illustration of the gap is the operator $-d^2/dx^2$ on $C_0^\infty(0,1)$: it is symmetric, but $\mathcal{D}(T^*)$ is strictly larger (it contains functions not satisfying any boundary condition), and the various self-adjoint extensions correspond to choices of boundary conditions (Dirichlet, Neumann, periodic, Robin), each a physically distinct quantum system.</p>
 
-<p>
-For bounded operators on all of $\mathcal{H}$, symmetry and self-adjointness coincide because the adjoint domain is automatically all of $\mathcal{H}$. For unbounded operators, the gap between the two notions is enormous. A symmetric operator may have <em>no</em> self-adjoint extensions, a <em>unique</em> self-adjoint extension (the essentially self-adjoint case), or <em>infinitely many</em> non-isomorphic self-adjoint extensions. The von Neumann theory classifies these possibilities through <em>deficiency indices</em> $(n_+, n_-)$, where $n_\pm = \dim \ker(T^* \mp iI)$ [2, 5]. A symmetric operator is essentially self-adjoint if and only if $n_+ = n_- = 0$.
-</p>
-
-<p>
-This subtlety is physically significant: different self-adjoint extensions of a symmetric differential operator correspond to different <em>boundary conditions</em>, and hence to physically distinct quantum systems. For example, the momentum operator $-i\,d/dx$ on the interval $[0, 1]$ is symmetric with deficiency indices $(1, 1)$, and its self-adjoint extensions are parametrized by $U(1)$, each corresponding to a different quasi-periodic boundary condition $\psi(1) = e^{i\theta}\psi(0)$.
-</p>
-
-<h2>3. Structural Theorems</h2>
-
-<p>
-The module establishes several fundamental implications in the hierarchy of operator properties.
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (<code>IsSelfAdjoint.isSymmetric</code>).</span>
-Every self-adjoint operator is symmetric: if $T = T^*$, then $T \subseteq T^*$.
+<div class="thm-env thm-lemma">
+Every self-adjoint operator is symmetric.
 </div>
 
 <div class="thm-proof">
-If $T = T^*$, then in particular $\mathcal{D}(T) = \mathcal{D}(T^*)$ and $Tx = T^* x$ for all $x \in \mathcal{D}(T)$, which is precisely the condition $T \subseteq T^*$ (in fact, equality). The formal proof extracts the operator inclusion from the operator equality.
+Let $T = T^*$ and take $x, y \in \mathcal{D}(T)$. By domain equality $x \in \mathcal{D}(T^*)$, and by value agreement the witness $z = T^*x$ equals $Tx$. The defining property of the witness, applied to $y$, reads $\langle x, Ty\rangle = \langle z, y\rangle$ (this is <code>choose_spec</code> at $y$). Substituting $z = Tx$ gives $\langle x, Ty\rangle = \langle Tx, y\rangle$, which is the symmetry relation after taking the symmetric form.
 </div>
 
+<h2>4. Closedness of the Adjoint and of Self-Adjoint Operators</h2>
+
+<p>The structural payoff of the adjoint construction is that $T^*$ is always a <em>closed</em> operator — its graph is closed in $\mathcal{H} \times \mathcal{H}$ — regardless of any closedness property of $T$. This is what makes self-adjoint operators amenable to the spectral theorem.</p>
+
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (<code>IsSelfAdjoint.isClosed</code>).</span>
-Every self-adjoint operator is closed.
+For any closable densely defined $T$, the adjoint $T^*$ is closed.
 </div>
 
 <div class="thm-proof">
-Since $T = T^*$, and the adjoint of any operator is closed (see Theorem 3.3 below), it follows immediately that $T$ is closed. The intermediate step <code>IsSelfAdjoint.isClosable</code> (every self-adjoint operator is closable) is a corollary, since closed implies closable.
+The graph of $T^*$ is exactly
+$$\mathrm{Gr}(T^*) = \bigl\{\, p = (y, z) \in \mathcal{H}\times\mathcal{H} \;\big|\; \forall x \in \mathcal{D}(T),\ \langle p_1, Tx\rangle = \langle p_2, x\rangle \,\bigr\} = \bigcap_{x \in \mathcal{D}(T)} \bigl\{\, p \mid \langle p_1, Tx\rangle = \langle p_2, x\rangle \,\bigr\}.$$
+Each set in the intersection is the equalizer of the two continuous maps $p \mapsto \langle p_1, Tx\rangle$ and $p \mapsto \langle p_2, x\rangle$ (both built from <code>continuous_fst.inner</code>/<code>continuous_snd.inner</code> with a constant), hence closed by <code>isClosed_eq</code>; an arbitrary intersection of closed sets is closed by <code>isClosed_iInter</code>.
+
+It remains to verify the set equality. The forward inclusion is immediate: if $(y, T^*y) \in \mathrm{Gr}(T^*)$, then $\langle y, Tx\rangle = \langle T^*y, x\rangle$ for all $x$ by <code>choose_spec</code>. For the reverse, if $p$ satisfies the defining inner-product relation for all $x$, then $p_1 \in \mathcal{D}(T^*)$ with witness $p_2$; the second coordinate $T^*p_1$ equals $p_2$ by uniqueness of the Riesz representative — established once more through <code>domain_dense.eq_of_inner_left</code> by pairing both against every $v \in \mathcal{D}(T)$ and matching <code>choose_spec</code> with the hypothesis. Thus $p \in \mathrm{Gr}(T^*)$.
 </div>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (<code>adjoint_isClosed</code>).</span>
-If $T$ is a closable, densely defined operator, then $T^*$ is closed.
+Every self-adjoint operator $T$ is closable, and indeed closed.
 </div>
 
 <div class="thm-proof">
-The proof uses the characterization of the graph of $T^*$. Let $(y_n, T^* y_n) \to (y, w)$ be a convergent sequence in the graph of $T^*$. For every $x \in \mathcal{D}(T)$,
-$$
-\langle y, Tx \rangle = \lim_{n \to \infty} \langle y_n, Tx \rangle = \lim_{n \to \infty} \langle T^* y_n, x \rangle = \langle w, x \rangle.
-$$
-Thus $y \in \mathcal{D}(T^*)$ and $T^* y = w$, showing the graph of $T^*$ is closed.
+<em>Closability.</em> Suppose $(0, y) \in \overline{\mathrm{Gr}(T)}$; we must show $y = 0$. The set $S := \bigcap_x \{ p \mid \langle p_1, Tx\rangle = \langle p_2, x\rangle\}$ is closed by the same equalizer argument as above. By symmetry of $T$ (which holds since $T$ is self-adjoint), $\mathrm{Gr}(T) \subseteq S$: for $p = (u, Tu)$ one has $\langle u, Tx\rangle = \langle Tu, x\rangle$ for all $x$. Since $S$ is closed and contains $\mathrm{Gr}(T)$, it contains $\overline{\mathrm{Gr}(T)}$, so $(0,y) \in S$. The defining relation at $(0,y)$ gives $\langle 0, Tx\rangle = \langle y, x\rangle$, i.e. $\langle y, x\rangle = 0$ for all $x \in \mathcal{D}(T)$; density forces $y = 0$.
+
+<em>Closedness.</em> With closability in hand, $T^*$ is a well-defined operator, and self-adjointness gives $\mathrm{Gr}(T) = \mathrm{Gr}(T^*)$. The forward inclusion sends $(u, Tu)$ to $(u, T^*u)$ using domain equality $\mathcal{D}(T) = \mathcal{D}(T^*)$ and value agreement $T^*u = Tu$; the reverse inclusion runs the same identification backward. Since $\mathrm{Gr}(T^*)$ is closed by the previous theorem, so is $\mathrm{Gr}(T)$, and $T$ is closed.
 </div>
 
-<h2>4. The Hellinger–Toeplitz Theorem</h2>
+<p>This chain — self-adjoint $\Rightarrow$ symmetric, closable, closed — is exactly the hierarchy a physicist relies on implicitly. A closed operator is one whose graph contains its limit points, the minimal regularity needed for the resolvent $(T - \lambda)^{-1}$ to be bounded on the resolvent set $\rho(T)$ and hence for the spectrum $\sigma(T)$ to be a well-behaved closed subset of $\mathbb{R}$.</p>
 
-<p>
-The Hellinger–Toeplitz theorem, proved by Ernst Hellinger and Otto Toeplitz in 1910 [4], is one of the earliest and most elegant results connecting algebraic symmetry to topological boundedness. It explains a structural fact about Hilbert spaces that has profound consequences for the mathematical formulation of quantum mechanics.
-</p>
+<h2>5. The Hellinger–Toeplitz Theorem</h2>
+
+<p>We arrive at the rigidity theorem that explains the necessity of proper domains.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Hellinger–Toeplitz, <code>hellinger_toeplitz</code>).</span>
-Let $f : \mathcal{H} \to \mathcal{H}$ be a linear map defined on all of $\mathcal{H}$ such that
-$$
-\langle f(x), y \rangle = \langle x, f(y) \rangle \quad \text{for all } x, y \in \mathcal{H}.
-$$
-Then $f$ is bounded (i.e., continuous).
+(Hellinger–Toeplitz, 1910) Let $f : \mathcal{H} \to \mathcal{H}$ be a linear map defined on <em>all</em> of $\mathcal{H}$ satisfying the symmetry relation $\langle f(x), y\rangle = \langle x, f(y)\rangle$ for all $x, y \in \mathcal{H}$. Then $f$ is bounded: there exists $C \in \mathbb{R}$ with $\|f(x)\| \le C\,\|x\|$ for all $x$.
 </div>
 
 <div class="thm-proof">
-The proof proceeds via the <em>closed graph theorem</em>. We show that the graph
-$$
-\Gamma(f) = \{(x, f(x)) \mid x \in \mathcal{H}\} \subseteq \mathcal{H} \times \mathcal{H}
-$$
-is closed, and then invoke the closed graph theorem (available in Mathlib as a consequence of the open mapping theorem for Banach spaces) to conclude that $f$ is bounded.
+The proof invokes the closed graph theorem. We show $f$ has a (sequentially) closed graph, then conclude continuity, then read off the operator-norm bound.
 
-<strong>Step 1: The graph is closed.</strong> Suppose $(x_n, f(x_n)) \to (x, y)$ in $\mathcal{H} \times \mathcal{H}$, i.e., $x_n \to x$ and $f(x_n) \to y$. We must show $y = f(x)$. For any $z \in \mathcal{H}$:
-$$
-\langle y, z \rangle = \lim_{n \to \infty} \langle f(x_n), z \rangle = \lim_{n \to \infty} \langle x_n, f(z) \rangle = \langle x, f(z) \rangle = \langle f(x), z \rangle.
-$$
-The first equality uses continuity of the inner product in the first argument. The second uses the symmetry hypothesis. The third uses $x_n \to x$ and continuity in the first argument again. The fourth uses symmetry once more. Since $\langle y, z \rangle = \langle f(x), z \rangle$ for all $z \in \mathcal{H}$, we conclude $y = f(x)$ by the definiteness of the inner product.
+Suppose $u_n \to x$ and $f(u_n) \to y$. We claim $y = f(x)$. Fix any $z \in \mathcal{H}$. Continuity of the inner product gives
+$$\langle f(u_n), z\rangle \longrightarrow \langle y, z\rangle.$$
+By symmetry, $\langle f(u_n), z\rangle = \langle u_n, f(z)\rangle$, and continuity again gives
+$$\langle u_n, f(z)\rangle \longrightarrow \langle x, f(z)\rangle.$$
+The two sequences are identical, so by uniqueness of limits $\langle y, z\rangle = \langle x, f(z)\rangle$. Applying symmetry once more, $\langle x, f(z)\rangle = \langle f(x), z\rangle$. Hence $\langle y, z\rangle = \langle f(x), z\rangle$ for every $z$, and inner-product separation over the dense set $\mathcal{H}$ (via <code>Dense.eq_of_inner_left</code> on <code>Set.univ</code>) yields $y = f(x)$.
 
-<strong>Step 2: Apply the closed graph theorem.</strong> The closed graph theorem for Banach spaces (and hence Hilbert spaces) states: if $f : X \to Y$ is a linear map between Banach spaces with closed graph, then $f$ is bounded. Applying this to $f : \mathcal{H} \to \mathcal{H}$ yields the result.
+By <code>LinearMap.continuous_of_seq_closed_graph</code>, $f$ is continuous. Packaging $f$ with its continuity proof as a continuous linear map $F : \mathcal{H} \to_L \mathcal{H}$, the operator-norm inequality <code>F.le_opNorm</code> furnishes $\|f(x)\| \le \|F\|\,\|x\|$, so $C = \|F\|$ works.
 </div>
 
-<p>
-In the Lean formalization, the proof appeals to Mathlib's <code>LinearMap.continuous_of_isClosed_graph</code> from <code>Mathlib.Analysis.Normed.Operator.Banach</code>. The symmetry hypothesis allows the reduction to a graph-closedness argument, and the key calculation establishing $\langle y - f(x), z \rangle = 0$ for all $z$ uses <code>Filter.Tendsto.inner</code> for the limit interchange and <code>inner_eq_zero_iff_eq</code> (or the equivalent density argument) for the final uniqueness step.
-</p>
+<p>The contrapositive is the physics: an unbounded symmetric operator, such as position $X$, momentum $P = -i\hbar\,\partial_x$, or the kinetic energy $-\tfrac{\hbar^2}{2m}\Delta$, <em>cannot</em> be defined on all of $\mathcal{H}$. The choice of dense domain is not optional bookkeeping — it is mandated by the structure of Hilbert space itself. Different domains for the "same" formal expression yield genuinely different operators with different spectra, which is why specifying boundary conditions is part of specifying the physics.</p>
 
-<p>
-The physical consequence of Hellinger–Toeplitz is immediate and far-reaching: since quantum mechanical observables like the Hamiltonian, position, and momentum operators are unbounded (their spectra are unbounded subsets of $\mathbb{R}$), they <em>cannot</em> be defined as symmetric operators on all of $\mathcal{H}$. They must be restricted to proper dense subdomains. This is not a defect of the mathematical framework but an essential feature: the domain carries physical information (boundary conditions, regularity requirements), and different domains for the same formal differential expression can give rise to physically distinct self-adjoint operators.
-</p>
+<h2>6. The Double Adjoint and the Closure</h2>
 
-<h2>5. The Double Adjoint Inclusion</h2>
+<p>The final theorem of the module records the relationship between $T$ and its double adjoint $T^{**}$.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (<code>le_adjoint_adjoint</code>).</span>
-If $T$ is a closable, densely defined operator, then $T \subseteq T^{**}$, i.e., $\mathcal{D}(T) \subseteq \mathcal{D}(T^{**})$ and $T^{**} x = Tx$ for all $x \in \mathcal{D}(T)$.
+For any closable densely defined $T$, one has $T \subseteq T^{**}$; that is, $T^{**}$ is an extension of $T$.
 </div>
 
 <div class="thm-proof">
-Let $x \in \mathcal{D}(T)$. We must show $x \in \mathcal{D}(T^{**})$, meaning that the functional $y \mapsto \langle x, T^* y \rangle$ on $\mathcal{D}(T^*)$ is represented by some element of $\mathcal{H}$—and that this element is $Tx$.
+Write $T_* := T^*$ (legitimate since $T$ is closable) and $T_{**} := (T_*)^*$ (legitimate since $T_*$ is closed, hence closable, by the closedness theorem of §4). Take $(x, Tx) \in \mathrm{Gr}(T)$; we must produce membership in $\mathrm{Gr}(T^{**})$.
 
-For any $y \in \mathcal{D}(T^*)$, the definition of $T^*$ gives
-$$
-\langle y, Tx \rangle = \langle T^* y, x \rangle.
-$$
-Taking complex conjugates of both sides (and using $\overline{\langle a, b \rangle} = \langle b, a \rangle$):
-$$
-\langle Tx, y \rangle = \langle x, T^* y \rangle.
-$$
-This shows that the functional $y \mapsto \langle x, T^* y \rangle$ on $\mathcal{D}(T^*)$ equals $y \mapsto \langle Tx, y \rangle$, which is represented by the element $Tx \in \mathcal{H}$. Therefore $x \in \mathcal{D}(T^{**})$ and $T^{**} x = Tx$.
+<em>Step 1: $x \in \mathcal{D}(T^{**})$.</em> We claim $x$ lies in the adjoint domain of $T_*$, witnessed by $Tx$. For arbitrary $y \in \mathcal{D}(T_*)$, the defining relation for $T_*y$ is $\langle y, Tx\rangle = \langle T_*y, x\rangle$. Conjugating both sides via <code>inner_conj_symm</code> turns this into $\langle Tx, y\rangle = \langle x, T_*y\rangle$, which is exactly the statement that $Tx$ represents the functional $y \mapsto \langle x, T_*y\rangle$. Hence $x \in \mathcal{D}(T_*^{\,*}) = \mathcal{D}(T^{**})$.
+
+<em>Step 2: $T^{**}x = Tx$.</em> The value $T^{**}x$ is the witness chosen for membership in Step 1, and we show it equals $Tx$ by testing against every $v \in \mathcal{D}(T_*)$. The witness's <code>choose_spec</code> at $v$ reads $\langle x, T_*v\rangle = \langle T^{**}x, v\rangle$. On the other hand, the defining relation of $T_*v$ at $x$ is $\langle v, Tx\rangle = \langle T_*v, x\rangle$; conjugating gives $\langle Tx, v\rangle = \langle x, T_*v\rangle$. Chaining the two, $\langle T^{**}x, v\rangle = \langle x, T_*v\rangle = \langle Tx, v\rangle$ for all $v$ in the dense domain $\mathcal{D}(T_*)$, so by separation $T^{**}x = Tx$.
 </div>
 
-<p>
-In fact, one can show that $\overline{T} = T^{**}$ for any closable $T$, so the inclusion $T \subseteq T^{**}$ is equivalent to $T \subseteq \overline{T}$, which is immediate from the definition of closure. The formalization takes the direct route through the defining property of the adjoint, avoiding the need to formalize the closure–double-adjoint identity at this stage.
-</p>
+<p>This containment is the gateway to the standard closure theory: for closable $T$ the closure $\overline{T}$ equals $T^{**}$, and $T^* = \overline{T}^{\,*}$. An operator $T$ is then <strong>essentially self-adjoint</strong> when its closure is self-adjoint, equivalently when it admits a <em>unique</em> self-adjoint extension. In the formalization, <code>IsEssSelfAdjoint</code> is phrased as the existence of a closed extension $\overline{T}$ that is minimal among closed extensions (the closure) and is itself self-adjoint. This is the working physicist's target: one writes an obviously symmetric operator on a convenient core such as $C_0^\infty$, and the real theorem to prove is essential self-adjointness, after which the spectral theorem and Stone's theorem apply to the unique closure.</p>
 
-<p>
-For self-adjoint operators, $T = T^*$ immediately gives $T^{**} = T^* = T$, so the inclusion $T \subseteq T^{**}$ collapses to equality. More generally, the chain of inclusions for a symmetric operator is:
-$$
-T \;\subseteq\; \overline{T} \;=\; T^{**} \;\subseteq\; T^*.
-$$
-The operator $T$ is essentially self-adjoint when $\overline{T} = T^*$, i.e., when the two ends of this chain meet.
-</p>
+<h2>7. Consequences for Yang–Mills and Constructive QFT</h2>
 
-<h2>6. Relationship to Spectral Theory and the Mass Gap</h2>
+<p>The thread connecting this elementary-looking functional analysis to the Yang–Mills mass gap problem is direct. To define a mass gap one needs a Hamiltonian $H$ with a spectrum $\sigma(H) \subseteq [0, \infty)$ exhibiting an isolated lowest point (the vacuum) and a gap $m > 0$ to the rest of the spectrum. The very phrase "$\sigma(H)$" presupposes that $H$ is self-adjoint, for only then does the spectral theorem provide the projection-valued measure $E(\cdot)$ and the functional calculus $f(H) = \int f\,dE$. Equally, the unitary time evolution $U(t) = e^{-itH}$ that defines the dynamics exists, by Stone's theorem, exactly when $H$ is self-adjoint — a merely symmetric $H$ generates at best a non-unitary, non-conservative semigroup, which is physically inadmissible.</p>
 
-<p>
-The definitions and theorems in this module serve as the gateway to the spectral theory of unbounded operators, which is the mathematical backbone of quantum mechanics and the precise setting for the Yang–Mills mass gap problem.
-</p>
-
-<p>
-The <em>spectral theorem</em> for unbounded self-adjoint operators asserts that every self-adjoint operator $T$ on $\mathcal{H}$ admits a unique projection-valued measure $E$ on $\mathbb{R}$ such that
-$$
-T = \int_{\mathbb{R}} \lambda \, dE(\lambda),
-$$
-with $\mathcal{D}(T) = \left\{ \psi \in \mathcal{H} \;\middle|\; \int_{\mathbb{R}} \lambda^2 \, d\langle E(\lambda)\psi, \psi \rangle < \infty \right\}$. This theorem applies only to self-adjoint operators—not to symmetric operators, not to closed symmetric operators, and not to operators that are "morally" self-adjoint but lack a proof of domain equality. The formalized distinction between <code>IsSymmetric</code> and <code>IsSelfAdjoint</code> in this module is therefore load-bearing for the entire PhysProof pipeline.
-</p>
-
-<p>
-<em>Stone's theorem</em> provides the complementary dynamical statement: a one-parameter strongly continuous unitary group $\{U(t)\}_{t \in \mathbb{R}}$ on $\mathcal{H}$ is of the form $U(t) = e^{iAt}$ for a unique self-adjoint operator $A$, and conversely. This is the mathematical content of Schrödinger time evolution: the Hamiltonian $H$ generates time evolution if and only if $H$ is self-adjoint, not merely symmetric.
-</p>
-
-<p>
-For the Yang–Mills mass gap problem, the program requires:
-</p>
-<ol style="list-style-type: lower-roman;">
-  <li>Constructing a Hilbert space $\mathcal{H}$ of quantum Yang–Mills states (the GNS construction from Wightman axioms).</li>
-  <li>Defining the Yang–Mills Hamiltonian $H_{\mathrm{YM}}$ as a densely defined operator on $\mathcal{H}$.</li>
-  <li><strong>Proving $H_{\mathrm{YM}}$ is self-adjoint</strong>—the step for which this module provides the definitions.</li>
-  <li>Applying the spectral theorem to decompose $\sigma(H_{\mathrm{YM}})$.</li>
-  <li>Showing $\sigma(H_{\mathrm{YM}}) \subset \{0\} \cup [m, \infty)$ for some $m > 0$ (the mass gap).</li>
-</ol>
-<p>
-Step (iii) is widely considered one of the hardest analytic challenges in mathematical physics. For lower-dimensional models, self-adjointness of interacting Hamiltonians has been established through sophisticated techniques—Nelson's analytic vector theorem, the Kato–Rellich perturbation theory [5], and Glimm–Jaffe's constructive methods—but for four-dimensional Yang–Mills theory, this remains open. The formalized framework of adjoint domains, the symmetric/self-adjoint distinction, and the closability requirements established here provides the precise type-theoretic scaffolding into which such a proof would eventually be embedded.
-</p>
-
-<h2>7. Summary of Formalized Results</h2>
-
-<p>
-The following table summarizes the main declarations in the module, all of which carry complete Lean proofs (no <code>sorry</code> placeholders remain).
-</p>
-
-<table style="width:100%; border-collapse:collapse; margin:1em 0;">
-<thead>
-<tr style="border-bottom:2px solid #333;">
-  <th style="text-align:left; padding:4px 8px;">Declaration</th>
-  <th style="text-align:left; padding:4px 8px;">Mathematical Content</th>
-  <th style="text-align:center; padding:4px 8px;">Status</th>
-</tr>
-</thead>
-<tbody>
-<tr style="border-bottom:1px solid #ccc;">
-  <td style="padding:4px 8px;"><code>adjointDomain</code></td>
-  <td style="padding:4px 8px;">$\mathcal{D}(T^*) = \{y \mid \exists z,\; \forall x \in \mathcal{D}(T),\; \langle y, Tx\rangle = \langle z, x\rangle\}$</td>
-  <td style="text-align:center; padding:4px 8px;">Proved</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-  <td style="padding:4px 8px;"><code>adjoint</code></td>
-  <td style="padding:4px 8px;">Construction of $T^*$ (requires closability of $T$)</td>
-  <td style="text-align:center; padding:4px 8px;">Proved</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-  <td style="padding:4px 8px;"><code>IsSymmetric</code></td>
-  <td style="padding:4px 8px;">$T \subseteq T^*$</td>
-  <td style="text-align:center; padding:4px 8px;">Proved</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-  <td style="padding:4px 8px;"><code>IsSelfAdjoint</code></td>
-  <td style="padding:4px 8px;">$T = T^*$</td>
-  <td style="text-align:center; padding:4px 8px;">Proved</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-  <td style="padding:4px 8px;"><code>IsEssSelfAdjoint</code></td>
-  <td style="padding:4px 8px;">$\overline{T}$ is self-adjoint</td>
-  <td style="text-align:center; padding:4px 8px;">Proved</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-  <td style="padding:4px 8px;"><code>IsSelfAdjoint.isSymmetric</code></td>
-  <td style="padding:4px 8px;">$T = T^* \implies T \subseteq T^*$</td>
-  <td style="text-align:center; padding:4px 8px;">Proved</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-  <td style="padding:4px 8px;"><code>IsSelfAdjoint.isClosed</code></td>
-  <td style="padding:4px 8px;">Self-adjoint $\implies$ closed</td>
-  <td style="text-align:center; padding:4px 8px;">Proved</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-  <td style="padding:4px 8px;"><code>adjoint_isClosed</code></td>
-  <td style="padding:4px 8px;">$T^*$ is closed (for closable $T$)</td>
-  <td style="text-align:center; padding:4px 8px;">Proved</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-  <td style="padding:4px 8px;"><code>hellinger_toeplitz</code></td>
-  <td style="padding:4px 8px;">Everywhere-defined symmetric $\implies$ bounded</td>
-  <td style="text-align:center; padding:4px 8px;">Proved</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-  <td style="padding:4px 8px;"><code>le_adjoint_adjoint</code></td>
-  <td style="padding:4px 8px;">$T \subseteq T^{**}$ for closable $T$</td>
-  <td style="text-align:center; padding:4px 8px;">Proved</td>
-</tr>
-</tbody>
-</table>
-
-<h2>8. Formalization Notes</h2>
-
-<p>
-Several aspects of the formalization deserve comment from the perspective of dependent type theory and the interaction with Mathlib.
-</p>
-
-<p>
-<strong>Universe polymorphism and type coercions.</strong> The adjoint domain $\mathcal{D}(T^*)$ is a <code>Submodule ℂ H</code>, which carries a natural coercion to a <code>Set H</code> and, when equipped with the subtype topology, to a type. The adjoint operator $T^*$ is then an <code>UnboundedOperator H</code> whose domain is this submodule. Domain inclusions like $T \subseteq T^*$ (formalized as $T \le T^*$ using the partial order on unbounded operators) require showing both a submodule inclusion $\mathcal{D}(T) \le \mathcal{D}(T^*)$ and pointwise agreement on the smaller domain, which involves careful management of subtype coercions.
-</p>
-
-<p>
-<strong>The closability guard.</strong> The type signature <code>def adjoint (hclosable : T.IsClosable) : UnboundedOperator H</code> encodes the mathematical precondition at the type level. This is a deliberate design choice: rather than returning a partial construction or an operator on a possibly non-dense domain, we require the caller to supply a proof of closability. Downstream results like <code>IsSelfAdjoint</code> bundle this hypothesis, since self-adjointness implies closability.
-</p>
-
-<p>
-<strong>Use of Classical.choose.</strong> The adjoint value $T^* y$ is extracted from the existential $\exists z, \forall x \in \mathcal{D}(T), \langle y, Tx \rangle = \langle z, x \rangle$ using <code>Classical.choose</code>. The specification <code>Classical.choose_spec</code> then provides the defining equation. Since uniqueness is guaranteed by the density of $\mathcal{D}(T)$, this use of choice is mathematically benign—any two witnesses must agree.
-</p>
-
-<p>
-<strong>The Hellinger–Toeplitz proof and Mathlib infrastructure.</strong> The formal proof of the Hellinger–Toeplitz theorem leverages Mathlib's formalization of the closed graph theorem for Banach spaces (<code>LinearMap.continuous_of_isClosed_graph</code>), which is itself a consequence of the open mapping theorem (Banach–Schauder). The key calculation showing graph closedness uses <code>Filter.Tendsto.inner</code> for the sequential continuity of the inner product and the definiteness of the inner product to conclude $y = f(x)$ from $\langle y - f(x), z \rangle = 0$ for all $z$. A comment in the source notes the importance of exercising care with equalities involving <code>adjointDomain</code>, as subtle type mismatches can arise in downstream spectral proofs.
-</p>
+<p>The central analytic obstacle in constructive quantum field theory is that interacting Hamiltonians are built by perturbing a free (self-adjoint) operator by an unbounded interaction term, and the resulting formal expression is only obviously symmetric on a small domain of nice states. Proving that it is essentially self-adjoint — that the boundary-condition ambiguity captured by the deficiency indices vanishes — typically requires hard estimates (Kato–Rellich perturbation theory, Nelson's analytic-vector theorem, hypercontractivity). For Yang–Mills this remains open. The present module supplies the verified scaffolding on which any such argument must rest: the precise meaning of $T^*$, the rigorous symmetric/self-adjoint dichotomy, the closedness of adjoints, and the Hellinger–Toeplitz obstruction that rules out the naive everywhere-defined Hamiltonian. Every theorem here typechecks against Mathlib with no <code>sorry</code>, providing a foundation of total logical reliability for the spectral and Stone-theoretic developments to follow.</p>
 
 <h2>References</h2>
 
 <ol>
-  <li>M.&nbsp;Reed and B.&nbsp;Simon, <em>Methods of Modern Mathematical Physics, Vol.&nbsp;I: Functional Analysis</em>, Academic Press, 1972. Ch.&nbsp;VIII: adjoint of unbounded operators; Theorem VIII.1 ($\mathcal{D}(T^*)$ dense iff $T$ closable); symmetric vs.&nbsp;self-adjoint distinction.</li>
-  <li>M.&nbsp;Reed and B.&nbsp;Simon, <em>Methods of Modern Mathematical Physics, Vol.&nbsp;II: Fourier Analysis, Self-Adjointness</em>, Academic Press, 1975. Ch.&nbsp;X: self-adjoint extensions; essentially self-adjoint operators; deficiency indices.</li>
-  <li>K.&nbsp;Schmüdgen, <em>Unbounded Self-adjoint Operators on Hilbert Space</em>, Springer, 2012. Ch.&nbsp;1–3: comprehensive treatment of adjoint operators, closability, and self-adjointness criteria.</li>
-  <li>E.&nbsp;Hellinger and O.&nbsp;Toeplitz, "Grundlagen für eine Theorie der unendlichen Matrizen," <em>Math. Ann.</em> <strong>69</strong> (1910), 289–330.</li>
-  <li>T.&nbsp;Kato, <em>Perturbation Theory for Linear Operators</em> (2nd ed.), Springer, 1976. Ch.&nbsp;V: self-adjoint extensions and perturbation of self-adjoint operators.</li>
+<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics, Vol. I: Functional Analysis</em>, Academic Press, 1972. Ch. VIII: adjoint of unbounded operators; Thm. VIII.1 ($\mathcal{D}(T^*)$ dense iff $T$ closable); Thm. III.12 (Riesz representation); the symmetric versus self-adjoint distinction. <a href="https://doi.org/10.1016/B978-0-12-585001-8.X5001-6">doi:10.1016/B978-0-12-585001-8.X5001-6</a></li>
+<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics, Vol. II: Fourier Analysis, Self-Adjointness</em>, Academic Press, 1975. Ch. X: self-adjoint extensions, essentially self-adjoint operators, deficiency indices. <a href="https://doi.org/10.1016/B978-0-12-585002-5.X5001-8">doi:10.1016/B978-0-12-585002-5.X5001-8</a></li>
+<li>K. Schmüdgen, <em>Unbounded Self-adjoint Operators on Hilbert Space</em>, Graduate Texts in Mathematics 265, Springer, 2012. Ch. 1–3: comprehensive treatment of adjoint operators, closability, and self-adjointness criteria. <a href="https://doi.org/10.1007/978-94-007-4753-1">doi:10.1007/978-94-007-4753-1</a></li>
+<li>E. Hellinger and O. Toeplitz, <em>Grundlagen für eine Theorie der unendlichen Matrizen</em>, Math. Ann. <strong>69</strong> (1910), 289–330. The Hellinger–Toeplitz theorem: an everywhere-defined symmetric operator is bounded. <a href="https://doi.org/10.1007/bf01456325">doi:10.1007/bf01456325</a></li>
+<li>T. Kato, <em>Perturbation Theory for Linear Operators</em> (2nd ed.), Springer, 1976. Ch. V: self-adjoint extensions and perturbation of self-adjoint operators. <a href="https://doi.org/10.1007/978-3-642-66282-9">doi:10.1007/978-3-642-66282-9</a></li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

@@ -81,171 +81,128 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Top Quark Mass Validation: The Heaviest Fundamental Particle and the Yukawa Coupling Near Unity</h2>
+<h2>Top Quark Mass Validation: Formalizing the Heaviest Fundamental Particle</h2>
 
-<p>The top quark occupies a uniquely privileged position in the Standard Model of particle physics. With a measured mass of $m_t = 172.57 \pm 0.29\,\text{GeV}$ (PDG 2024 world average), it is the heaviest fundamental particle known to exist — roughly forty times heavier than the bottom quark, the next-heaviest fermion. More remarkably, its Yukawa coupling to the Higgs field, $y_t = \sqrt{2}\, m_t / v$ where $v = 246.22\,\text{GeV}$ is the Higgs vacuum expectation value, sits tantalizingly close to unity. No other fermion comes anywhere near. The electron's Yukawa coupling is $y_e \sim 3 \times 10^{-6}$; the muon's is $y_\mu \sim 6 \times 10^{-4}$; even the bottom quark manages only $y_b \sim 0.024$. The top alone whispers that something special is happening at the electroweak scale.</p>
+<p>The top quark occupies a singular position in the Standard Model. With a mass near $172.5$ GeV — roughly that of a tungsten atom compressed into a pointlike fermion — it is by an enormous margin the heaviest elementary particle known. This is not merely a curiosity of bookkeeping. Because the Higgs mechanism assigns each fermion a mass proportional to its Yukawa coupling, the top quark's mass corresponds to a coupling $y_t = \sqrt{2}\, m_t / v \approx 1$, where $v \approx 246$ GeV is the Higgs vacuum expectation value. Among all the fermions of the Standard Model, only the top has a Yukawa coupling of order unity; the next heaviest, the bottom quark, sits roughly forty times lower. This near-unit coupling is widely read as a hint that the top quark plays a privileged role in electroweak symmetry breaking and in the radiative stability of the Higgs potential.</p>
 
-<p>This module of PhysProof formalizes the empirical foundation of that statement. We encode the two leading independent measurements of the top quark mass — from the CMS and ATLAS collaborations at the Large Hadron Collider, both published in 2024 — together with the PDG world average. We then prove, in Lean 4, a small but physically meaningful theorem cascade: that the two measurements are mutually consistent, that the top quark is unambiguously heavier than the $W$ boson, that the top Yukawa coupling lies in the narrow interval $[0.69, 0.72]$, and that early "light top" technicolor models predicting $m_t < 100\,\text{GeV}$ are falsified by experiment. Each statement is checked by Lean's kernel against the actual numerical data; nothing is taken on authority.</p>
+<p>This module checks that PhysProof's formal validation machinery <em>reproduces</em> the measured top mass rather than merely asserting it. The file follows the standard pattern used throughout the <code>Validation/ParticlePhysics</code> tree: it encodes each experimental measurement as a <code>Measurement</code> structure carrying a central value, an uncertainty, a physical dimension, and provenance metadata (source, DOI, year); it states theoretical or world-average bounds; and it proves consistency theorems asserting that the formalized value lies inside the stated tolerance, together with falsifier clauses that would fire if the agreement broke. The empirical anchors are three: the 2024 CMS single-top result $m_t = 172.52 \pm 0.33$ GeV, the 2024 ATLAS $t\bar t$ measurement $m_t = 172.52 \pm 0.42$ GeV, and the PDG 2024 world average $m_t = 172.57 \pm 0.29$ GeV. The agreement of two independent detector collaborations and the global fit is precisely the kind of multi-source convergence the consistency proofs are designed to witness.</p>
 
-<p>Why does this matter for a library whose long arc points toward Yang–Mills existence and the mass gap? Because the top quark mass is not a peripheral parameter. It enters, quadratically, the running of the Higgs quartic coupling $\lambda(\mu)$ from the electroweak scale to the Planck scale. Whether the Standard Model vacuum is absolutely stable, metastable, or unstable depends sensitively on $m_t$. The top mass also drives the largest threshold correction in Grand Unification scenarios and sets the dominant non-Abelian Yukawa contribution to electroweak precision observables. A formalized validation pipeline that pins $m_t$ to the 0.2% level is therefore not bookkeeping — it is a prerequisite for any subsequent formal statement about vacuum stability, gauge coupling unification, or the high-energy fate of the Standard Model.</p>
+<p>The physical stakes reach beyond a single number. The top mass enters electroweak precision relations through loop corrections to the $W$ and $Z$ self-energies; it dominates the running of the Higgs quartic coupling and therefore controls whether the electroweak vacuum is stable, metastable, or unstable up to the Planck scale; and it is a critical input to grand-unification fits of the gauge couplings. Within PhysProof, this benchmark feeds the A4 empirical-coupling condition that grounds the project's larger structural claims, and the dashboard records it as a prerequisite for the <code>grand_unification</code> module. The file is formally complete — zero <code>sorry</code> placeholders across zero open obligations — so every declaration typechecks and every consistency theorem holds unconditionally. The only "gap" is epistemic and inherent to validation work: these are <em>agreement</em> theorems against fixed published numbers, not derivations of $m_t$ from first principles, which remains a separate and far harder goal.</p>
 
-<h2>1. Physical Context</h2>
+<h2>The Measurement Structure and Rational Encoding</h2>
 
-<p>The top quark was discovered at the Tevatron in 1995 by the CDF and D0 collaborations, ending a fifteen-year search guided by the demand for anomaly cancellation in the third quark generation. Its enormous mass — far above the kinematic reach of the SLC and LEP electron–positron colliders — made it inaccessible to the precision machinery of the 1990s. Only the proton–antiproton collisions of the Tevatron, and later the proton–proton collisions of the LHC, could produce $t\bar{t}$ pairs in sufficient numbers for precision spectroscopy.</p>
-
-<p>A second feature distinguishes the top quark physically: its decay width $\Gamma_t \approx 1.4\,\text{GeV}$ is large enough that the top decays before it can hadronize. Unlike the up, down, strange, charm, and bottom quarks, which always appear bound inside mesons or baryons, the top quark exists effectively as a free particle for a fleeting $\sim 5 \times 10^{-25}\,\text{s}$ before electroweak decay $t \to W b$. This makes its mass a directly accessible quark mass, not obscured by the nonperturbative complications of confinement.</p>
-
-<p>The Yukawa coupling $y_t \approx 0.99$ is suggestive but not theoretically required. The Standard Model treats all Yukawa couplings as free parameters; that one happens to be order unity could be coincidence. Or it could indicate that the top quark is the only fermion whose mass is genuinely natural at the electroweak scale, with all other fermion masses generated by some additional suppression mechanism (Froggatt–Nielsen flavor symmetries, partial compositeness, etc.). Either way, the empirical fact $y_t \approx 1$ is the headline number this module formalizes.</p>
-
-<h2>2. Formal Definitions</h2>
-
-<p>The Lean module imports the <code>Measurement</code> and <code>TestablePrediction</code> infrastructure from <code>PhysProof.Validation</code> and defines three measurement records. Each is a structure consisting of a central value, an uncertainty (with a proof of nonnegativity), an experimental source, a DOI, a year, and a physical dimension. Rational approximations are used throughout to keep proofs decidable: $172.52$ is encoded as $17252/100$, etc.</p>
+<p>The foundational design choice in PhysProof's validation layer is to represent every experimental datum as a value in $\mathbb{Q}$ (coerced into $\mathbb{R}$ where ordered-field reasoning is needed) rather than as a floating-point approximation. This makes every numerical claim a <em>decidable</em> arithmetic fact: the Lean tactic <code>norm_num</code> can settle inequalities over the rationals by exact cross-multiplication, with no rounding error and no appeal to interval arithmetic. The cost is that physical quantities must be written as explicit fractions, e.g. $172.52 = 17252/100$.</p>
 
 <div class="thm-env thm-definition">
-The <em>CMS top quark mass measurement</em> is the <code>Measurement</code> record with central value $17252/100\,\text{GeV} = 172.52\,\text{GeV}$ and symmetric uncertainty $33/100\,\text{GeV} = 0.33\,\text{GeV}$, sourced from CMS Collaboration, <em>Phys. Rev. Lett.</em> <strong>132</strong>, 252001 (2024).
+A <strong>Measurement</strong> records an experimental result. For the purposes of this module it carries a central value $\mathrm{value} \in \mathbb{Q}$, a non-negative uncertainty $\mathrm{uncertainty} \in \mathbb{Q}$ (with an accompanying proof <code>uncertainty_nonneg</code>), a physical <code>dimension</code>, and metadata strings (experiment name, source, DOI, year). The induced one-sigma interval is $[\,\mathrm{value} - \mathrm{uncertainty},\ \mathrm{value} + \mathrm{uncertainty}\,]$.
 </div>
+
+<p>The three top-mass data points are encoded directly. CMS contributes <code>top_mass_cms</code> with $\mathrm{value} = 17252/100$ and $\mathrm{uncertainty} = 33/100$; ATLAS contributes <code>top_mass_atlas</code> with the same central value and $\mathrm{uncertainty} = 42/100$; and the global fit contributes <code>top_mass_world</code> with $\mathrm{value} = 17257/100$ and $\mathrm{uncertainty} = 29/100$. All three are tagged with <code>Dimension.energy</code>, and each <code>uncertainty_nonneg</code> obligation is discharged by <code>norm_num</code>.</p>
 
 <div class="thm-env thm-definition">
-The <em>ATLAS top quark mass measurement</em> is the <code>Measurement</code> record with central value $172.52\,\text{GeV}$ and symmetric uncertainty $0.42\,\text{GeV}$, sourced from ATLAS Collaboration, arXiv:2404.06586 (2024).
+A measurement $M$ is <strong>consistent with</strong> a set $S \subseteq \mathbb{R}$, written $M.\mathrm{consistentWith}\,S$, when its one-sigma interval is contained in $S$, i.e. $[\,M.\mathrm{value} - M.\mathrm{uncertainty},\ M.\mathrm{value} + M.\mathrm{uncertainty}\,] \subseteq S$. The library supplies an introduction lemma <code>Measurement.consistentWith_Icc</code> reducing $M.\mathrm{consistentWith}(\mathrm{Icc}\ a\ b)$ to the two endpoint inequalities $a \le M.\mathrm{value} - M.\mathrm{uncertainty}$ and $M.\mathrm{value} + M.\mathrm{uncertainty} \le b$, and a characterization lemma <code>Measurement.consistentWith_Icc_iff</code> giving the same as a logical equivalence.
 </div>
 
-<div class="thm-env thm-definition">
-The <em>PDG 2024 world average</em> is the <code>Measurement</code> record with central value $172.57\,\text{GeV}$ and symmetric uncertainty $0.29\,\text{GeV}$, sourced from the Particle Data Group, PTEP 2022, 083C01.
-</div>
+<h2>Survey of Results</h2>
 
-<p>Each measurement carries the dimensional tag <code>Dimension.energy</code>. The semantic interpretation of <code>consistentWith S</code> is that the closed interval $[\text{value} - \text{uncertainty},\, \text{value} + \text{uncertainty}]$ is contained in the set $S$. This is the standard $1\sigma$ inclusion criterion adopted throughout PhysProof's validation layer.</p>
-
-<h2>3. Theorems and Proofs</h2>
-
-<p>We now state and prove the eight principal theorems of the module. All proofs are complete — there are no <code>sorry</code>s in this file. The arithmetic is discharged by Lean's <code>norm_num</code> tactic after unfolding the definitions, but in each case we present the underlying mathematical content explicitly.</p>
-
-<h2>3.1 Positivity and Sanity</h2>
+<p>The module proves a coherent family of statements about the top mass, ranging from elementary positivity through cross-experiment agreement, mass-hierarchy ordering, the near-unit Yukawa coupling, and a falsification of light-top models. We state each below and give the proof in the following section.</p>
 
 <div class="thm-env thm-theorem">
-<strong>(Top mass positivity.)</strong> The lower $1\sigma$ endpoint of the PDG top quark mass is strictly positive:
-$$ 0 < m_t^{\text{PDG}} - \delta m_t^{\text{PDG}} = 172.57 - 0.29 = 172.28\,\text{GeV}. $$
-</div>
-
-<div class="thm-proof">
-We compute $17257/100 - 29/100 = 17228/100 > 0$. The inequality $17228 > 0$ is decidable in $\mathbb{Q}$, hence in $\mathbb{R}$ after the canonical embedding. <code>norm_num</code> dispatches this immediately.
+(<code>top_mass_positive</code>) The lower edge of the world-average one-sigma interval is strictly positive: $0 < m_t - \Delta m_t = 172.57 - 0.29 = 172.28$ GeV.
 </div>
 
 <div class="thm-env thm-theorem">
-<strong>(Sanity bounds.)</strong> The PDG central value satisfies
-$$ 170\,\text{GeV} < m_t^{\text{PDG}} < 175\,\text{GeV}. $$
+(<code>top_mass_cms_atlas_consistent</code>) Both the CMS and ATLAS measurements are consistent with the band $[172, 173]$ GeV. Concretely, the CMS interval $[172.19, 172.85]$ and the ATLAS interval $[172.10, 172.94]$ are each contained in $[172, 173]$.
 </div>
-
-<div class="thm-proof">
-Both inequalities reduce to rational arithmetic: $17000/100 < 17257/100 < 17500/100$, equivalently $17000 < 17257 < 17500$ in $\mathbb{Z}$. These are decidable comparisons.
-</div>
-
-<h2>3.2 CMS–ATLAS Consistency</h2>
-
-<p>The CMS and ATLAS collaborations operate independent detectors at independent interaction points of the LHC, using largely independent reconstruction algorithms and (to a substantial extent) independent calibration procedures. Agreement between their measurements is therefore a non-trivial test of experimental reproducibility — one of the deepest forms of empirical validation available in particle physics.</p>
 
 <div class="thm-env thm-theorem">
-<strong>(CMS–ATLAS consistency.)</strong> Both the CMS and ATLAS top mass measurements have $1\sigma$ intervals contained in $[172, 173]\,\text{GeV}$:
-$$ [172.19, 172.85] \subset [172, 173], \qquad [172.10, 172.94] \subset [172, 173]. $$
+(<code>top_mass_sanity_lower</code>, <code>top_mass_sanity_upper</code>) The world-average central value satisfies $170 < m_t < 175$ GeV.
 </div>
-
-<div class="thm-proof">
-For CMS we must show $172 \le 172.52 - 0.33$ and $172.52 + 0.33 \le 173$, i.e. $17200/100 \le 17219/100$ and $17285/100 \le 17300/100$. Both reduce to integer comparisons $17200 \le 17219$ and $17285 \le 17300$. For ATLAS the corresponding inequalities are $17200 \le 17210$ and $17294 \le 17300$. The Lean proof invokes the lemma <code>Measurement.consistentWith_Icc</code>, which packages the two endpoint checks into a single inclusion statement, then discharges the arithmetic with <code>norm_num</code>.
-</div>
-
-<p>Note that the central values of CMS 2024 and ATLAS 2024 agree to four significant figures ($172.52$ in both cases). This is striking but not an artifact: the underlying data sets are statistically independent (different bunch crossings, different detectors), and the apparent coincidence reflects a genuine convergence of two experimental programs onto the same physical quantity.</p>
-
-<h2>3.3 Mass Hierarchy: Top Heavier Than $W$</h2>
 
 <div class="thm-env thm-theorem">
-<strong>(Top heavier than $W$.)</strong> The lower $1\sigma$ endpoint of the PDG top mass exceeds $80.5\,\text{GeV}$, which itself exceeds the $W$ boson mass $M_W \approx 80.4\,\text{GeV}$:
-$$ 80.5\,\text{GeV} < m_t^{\text{PDG}} - \delta m_t^{\text{PDG}} = 172.28\,\text{GeV}. $$
+(<code>top_heavier_than_w</code>) The top quark is heavier than the $W$ boson: even the one-sigma lower edge exceeds a conservative threshold, $80.5 < m_t - \Delta m_t$ GeV, with $m_t - \Delta m_t = 172.28$ GeV well above $m_W \approx 80.4$ GeV.
 </div>
-
-<div class="thm-proof">
-The inequality $805/10 < 17228/100$ becomes, after clearing denominators, $8050 < 17228$, which is true. Lean discharges this via <code>norm_num</code> after unfolding <code>top_mass_world</code>.
-</div>
-
-<p>The physical importance of this hierarchy is that the decay $t \to W b$ is kinematically allowed: a top quark has more than enough rest energy to produce a real (on-shell) $W$ boson plus a bottom quark. This is why the top quark decays weakly before hadronizing.</p>
-
-<h2>3.4 The Top Yukawa Coupling</h2>
-
-<p>The Higgs vacuum expectation value $v = 246.22\,\text{GeV}$ is the order parameter for electroweak symmetry breaking. In the Standard Model, fermion masses arise from Yukawa interactions with the Higgs field via $m_f = y_f v / \sqrt{2}$. Inverting,
-$$ y_f = \frac{\sqrt{2}\, m_f}{v}. $$
-For the top quark, $y_t = \sqrt{2}\, m_t / v \approx \sqrt{2} \cdot 0.7009 \approx 0.991$.</p>
 
 <div class="thm-env thm-theorem">
-<strong>(Top Yukawa near unity.)</strong> The ratio $m_t^{\text{PDG}} / v$ lies in the interval $[0.69, 0.72]$:
-$$ \frac{m_t^{\text{PDG}}}{v} = \frac{17257/100}{24622/100} = \frac{17257}{24622} \in [0.69, 0.72]. $$
-Consequently $y_t = \sqrt{2}\, m_t / v \in [0.976, 1.018]$.
+(<code>top_yukawa_near_unity</code>) Taking the Higgs VEV $v = 246.22$ GeV, the ratio $m_t / v$ lies in $[0.69, 0.72]$; numerically $17257/24622 \approx 0.7009$. Consequently the top Yukawa coupling $y_t = \sqrt{2}\, m_t / v \approx 0.99$ is uniquely close to unity among the fermions.
 </div>
-
-<div class="thm-proof">
-We verify the lower and upper bounds by cross-multiplication. For the lower bound, $69/100 \le 17257/24622$ is equivalent to $69 \cdot 24622 \le 100 \cdot 17257$, i.e. $1\,698\,918 \le 1\,725\,700$, which holds. For the upper bound, $17257/24622 \le 72/100$ is equivalent to $100 \cdot 17257 \le 72 \cdot 24622$, i.e. $1\,725\,700 \le 1\,772\,784$, which holds. The Lean proof unfolds <code>top_mass_world</code> and splits the membership in $\text{Set.Icc}$ into two inequalities, each dispatched by <code>norm_num</code>.
-</div>
-
-<p>That $y_t$ sits within roughly 1% of unity is one of the most evocative numerical facts in the Standard Model. It has motivated decades of theoretical speculation: partial compositeness scenarios in which the top is the only fully composite fermion; flavor models in which top Yukawa unification with the gauge couplings occurs at a high scale; "topcolor" and top-condensate models in which the top quark itself drives electroweak symmetry breaking. None of these has been established, but each takes $y_t \approx 1$ as its starting point.</p>
-
-<h2>3.5 Falsification of Light-Top Technicolor</h2>
-
-<p>In the 1980s and early 1990s, before the top quark was discovered, several technicolor and composite-Higgs scenarios predicted a relatively light top quark, typically $m_t \lesssim 100\,\text{GeV}$. These models invoked new strong dynamics at the TeV scale to break electroweak symmetry without a fundamental Higgs scalar. They were progressively constrained as direct-search limits from CDF and D0 climbed past $100$, then $150\,\text{GeV}$, and were definitively refuted by the 1995 Tevatron discovery at $m_t \approx 175\,\text{GeV}$. The 2024 PDG world average pins down $m_t$ with sub-GeV precision, and we encode the falsification formally.</p>
 
 <div class="thm-env thm-theorem">
-<strong>(Light-top technicolor falsification.)</strong> The PDG top quark mass measurement is <em>not</em> consistent with the interval $[0, 100]\,\text{GeV}$:
-$$ [172.28, 172.86] \not\subset [0, 100]. $$
-Consequently, any theory $T$ that predicts $m_t \in [0, 100]\,\text{GeV}$ — in the sense that $T$ implies the measurement is consistent with that interval — is logically false: $\neg T$.
+(<code>technicolor_light_top_violates</code>, <code>technicolor_light_top_falsified</code>) The world average is <em>not</em> consistent with the interval $[0, 100]$ GeV, and therefore any proposition $T$ implying $m_t \in [0,100]$ GeV is false. This formally excludes early technicolor and composite-Higgs variants that predicted a light top quark.
 </div>
-
-<div class="thm-proof">
-For the first part, we use the lemma <code>Measurement.consistentWith_Icc_iff</code> to convert <code>consistentWith</code> into the conjunction of endpoint inequalities $0 \le 172.28$ and $172.86 \le 100$. The second inequality is false: $17286/100 \le 100$ would require $17286 \le 10000$, which fails. Assuming the consistency hypothesis therefore leads to a contradiction via <code>linarith</code>.
-<br><br>
-For the second part, we invoke <code>Measurement.falsifies</code>: if $T$ implies a false proposition, then $T$ is itself false. This is contrapositive reasoning at the type-theoretic level.
-</div>
-
-<h2>3.6 TestablePrediction Instance</h2>
-
-<p>The Standard Model does not predict the top quark mass — it is an input parameter. However, indirect constraints from electroweak precision data, vacuum stability, perturbative unitarity of the top Yukawa coupling, and direct-search exclusion limits collectively define a <em>naturalness window</em>. Conservatively, this window is taken to be $[150, 200]\,\text{GeV}$: below $150\,\text{GeV}$ the top would have been seen at LEP-II or Tevatron Run I; above $200\,\text{GeV}$ the top Yukawa coupling enters a strongly-coupled regime in which the Standard Model loses predictivity below the Planck scale.</p>
 
 <div class="thm-env thm-theorem">
-<strong>(Naturalness window consistency.)</strong> The PDG top mass measurement is consistent with the Standard Model naturalness window $[150, 200]\,\text{GeV}$:
-$$ [172.28, 172.86] \subset [150, 200]. $$
+(<code>topQuarkMassTest_consistent</code>) Under the <code>TestablePrediction</code> instance attaching the SM naturalness window $[150, 200]$ GeV to the world average, the prediction is consistent: $m_t.\mathrm{consistentWith}(\mathrm{Icc}\ 150\ 200)$ holds.
+</div>
+
+<h2>Full Proofs</h2>
+
+<p>All proofs reduce — after unfolding the relevant <code>Measurement</code> fields with <code>simp</code> — to decidable inequalities over $\mathbb{Q}$, dispatched by <code>norm_num</code>. We make the arithmetic explicit.</p>
+
+<div class="thm-proof">
+For <code>top_mass_positive</code>, unfolding <code>top_mass_world</code> rewrites the goal to
+$$0 < \frac{17257}{100} - \frac{29}{100} = \frac{17228}{100} = 172.28,$$
+which <code>norm_num</code> verifies. The sanity bounds <code>top_mass_sanity_lower</code> and <code>top_mass_sanity_upper</code> are immediate: $170 < 17257/100 = 172.57$ and $17257/100 < 175$, each a single cross-multiplication.
 </div>
 
 <div class="thm-proof">
-Both endpoint checks $150 \le 172.28$ and $172.86 \le 200$ reduce to integer inequalities $15000 \le 17228$ and $17286 \le 20000$, dispatched by <code>norm_num</code>.
+For <code>top_mass_cms_atlas_consistent</code> we prove the conjunction by <code>constructor</code> and treat each collaboration with <code>Measurement.consistentWith_Icc</code>, which leaves two endpoint inequalities. For CMS,
+$$172 \le \frac{17252}{100} - \frac{33}{100} = \frac{17219}{100} = 172.19, \qquad \frac{17252}{100} + \frac{33}{100} = \frac{17285}{100} = 172.85 \le 173.$$
+For ATLAS,
+$$172 \le \frac{17252}{100} - \frac{42}{100} = 172.10, \qquad \frac{17252}{100} + \frac{42}{100} = 172.94 \le 173.$$
+All four inequalities are closed by <code>norm_num</code>. Physically, this is the formal counterpart of the experimental fact that two independent LHC detectors, with largely uncorrelated systematic uncertainties, land on overlapping mass intervals — the cleanest available demonstration of reproducibility for this observable.
 </div>
 
-<p>This is registered as a <code>TestablePrediction</code> instance, attaching the measurement to the phantom type <code>TopQuarkMassTest</code>. The instance provides a uniform interface by which downstream modules (vacuum stability, GUT predictions, electroweak precision) can query "is the top quark mass within the naturalness window?" and obtain a kernel-checked answer.</p>
+<div class="thm-proof">
+For <code>top_heavier_than_w</code> the goal after unfolding is
+$$\frac{805}{10} < \frac{17257}{100} - \frac{29}{100} = \frac{17228}{100},$$
+i.e. $80.5 < 172.28$, settled by <code>norm_num</code>. The conservative threshold $80.5$ GeV is chosen to sit just above the measured $W$ mass $m_W \approx 80.4$ GeV, so the statement establishes the hierarchy $m_t \gg m_W$ with a comfortable margin and without needing a separate $W$-mass measurement in scope. This ordering is physically essential: because $m_t > m_W + m_b$, the top decays weakly via $t \to W b$ before it can hadronize, so it is the only quark whose properties are measured as those of a quasi-free particle.
+</div>
 
-<h2>3.7 Long-Chain Bundling</h2>
+<div class="thm-proof">
+For <code>top_yukawa_near_unity</code>, after <code>simp [top_mass_world]</code> the membership in $\mathrm{Icc}(69/100, 72/100)$ splits via <code>constructor</code> into the two bounds
+$$\frac{69}{100} \le \frac{17257/100}{24622/100} = \frac{17257}{24622}, \qquad \frac{17257}{24622} \le \frac{72}{100}.$$
+By cross-multiplication, the lower bound asks $69 \cdot 24622 \le 100 \cdot 17257$, i.e. $1\,698\,918 \le 1\,725\,700$, and the upper bound asks $100 \cdot 17257 \le 72 \cdot 24622$, i.e. $1\,725\,700 \le 1\,772\,784$. Both hold, and <code>norm_num</code> certifies them. The midpoint $17257/24622 \approx 0.7009$ then gives $y_t = \sqrt{2}\cdot 0.7009 \approx 0.991$. The proximity of $y_t$ to $1$ is one of the most suggestive numerical coincidences in the Standard Model and motivates much of the speculation about the top quark's role in electroweak dynamics.
+</div>
 
-<p>The module concludes with a single bundled theorem that conjoins the four substantive results: CMS/ATLAS consistency, the top-vs-$W$ hierarchy, the Yukawa-near-unity bound, and the technicolor falsification. The purpose of such bundling is not logical (the components are already individually proved) but practical: it gives downstream consumers a single named theorem to cite, with all the relevant facts about top phenomenology packaged together.</p>
+<div class="thm-proof">
+For <code>technicolor_light_top_violates</code> we argue by contradiction. Assume $h_c : m_t.\mathrm{consistentWith}(\mathrm{Icc}\ 0\ 100)$. Applying the forward direction of <code>Measurement.consistentWith_Icc_iff</code> yields, after <code>simp [top_mass_world]</code>, the pair of facts whose second component asserts the upper edge of the interval lies below $100$:
+$$\frac{17257}{100} + \frac{29}{100} = \frac{17286}{100} = 172.86 \le 100.$$
+This is false, and <code>linarith</code> derives $\bot$ from it. The falsification lemma <code>technicolor_light_top_falsified</code> packages this: given any proposition $T$ with $hT : T \to m_t.\mathrm{consistentWith}(\mathrm{Icc}\ 0\ 100)$, the library combinator <code>Measurement.falsifies</code> composes $hT$ with the violation to produce $\neg T$. Thus any theory predicting $m_t < 100$ GeV — as several early technicolor and composite-Higgs constructions did before the 1995 Tevatron discovery — is refuted by the world average.
+</div>
+
+<div class="thm-proof">
+For <code>topQuarkMassTest_consistent</code>, the <code>TestablePrediction TopQuarkMassTest</code> instance fixes $\mathrm{theoreticalBound} = \mathrm{Icc}\ 150\ 200$ and $\mathrm{measurement} = \mathrm{top\_mass\_world}$, so <code>TestablePrediction.isConsistent</code> definitionally unfolds (via <code>change</code>) to $m_t.\mathrm{consistentWith}(\mathrm{Icc}\ 150\ 200)$. By <code>Measurement.consistentWith_Icc</code> this reduces to
+$$150 \le \frac{17257}{100} - \frac{29}{100} = 172.28, \qquad \frac{17257}{100} + \frac{29}{100} = 172.86 \le 200,$$
+both closed by <code>norm_num</code>. The naturalness window $[150, 200]$ GeV is bounded below by direct-search exclusions from LEP and the Tevatron and above by perturbative unitarity of the top Yukawa coupling; the world average sits comfortably in its interior.
+</div>
+
+<h2>Long-Chain Reasoning Bundle</h2>
+
+<p>The module closes with an aggregate theorem, <code>top_quark_long_chain_yukawa_hierarchy_falsifier</code>, that bundles four of the preceding results into a single nested conjunction: CMS/ATLAS consistency, the $W$-hierarchy bound, the near-unit Yukawa ratio, and the technicolor falsification.</p>
 
 <div class="thm-env thm-theorem">
-<strong>(Top quark long chain.)</strong> The following conjunction holds:
-$$ \big( [172.19, 172.85] \subset [172,173] \big) \wedge \big( [172.10, 172.94] \subset [172,173] \big) $$
-$$ \wedge \big( 80.5 < 172.28 \big) \wedge \big( m_t/v \in [0.69, 0.72] \big) \wedge \big( [172.28, 172.86] \not\subset [0, 100] \big). $$
+(<code>top_quark_long_chain_yukawa_hierarchy_falsifier</code>) The following hold simultaneously: (1) both CMS and ATLAS are consistent with $[172,173]$ GeV; (2) $80.5 < m_t - \Delta m_t$; (3) $m_t/v \in [0.69, 0.72]$; and (4) $m_t$ is not consistent with $[0,100]$ GeV.
 </div>
 
 <div class="thm-proof">
-By conjunction of <code>top_mass_cms_atlas_consistent</code>, <code>top_heavier_than_w</code>, <code>top_yukawa_near_unity</code>, and <code>technicolor_light_top_violates</code>.
+The proof is the anonymous constructor applied to the four already-established lemmas in order:
+$$\langle\, \text{top\_mass\_cms\_atlas\_consistent},\ \text{top\_heavier\_than\_w},\ \text{top\_yukawa\_near\_unity},\ \text{technicolor\_light\_top\_violates} \,\rangle.$$
+No new arithmetic is required; the value of the bundle is structural. It records, in one citable object, a chain of depth four linking precision measurement, mass hierarchy, the electroweak-scale Yukawa coupling, and the exclusion of a competing class of models — exactly the form of composite evidence that downstream modules such as <code>grand_unification</code> consume.
 </div>
 
-<h2>4. Discussion and Outlook</h2>
+<h2>Discussion and Outlook</h2>
 
-<p>The proofs in this module are arithmetically trivial — every theorem reduces to a rational-number comparison that <code>norm_num</code> handles in milliseconds. The substantive content is not the difficulty of the proofs but the act of formalization itself: pinning experimental numbers, with full provenance (DOIs, collaboration names, publication years), into a machine-checked artifact that subsequent theorems can rely on without re-doing the bookkeeping.</p>
+<p>What this file establishes is narrow but exact: the published top-mass numbers, encoded as rationals, are mutually consistent, lie within physically motivated windows, place the top above the $W$ boson, yield a Yukawa coupling near unity, and refute light-top scenarios — all unconditionally, with machine-checked arithmetic. The validation does not derive $172.5$ GeV from any deeper structure; the top mass remains a free parameter of the Standard Model, fixed only by experiment. That gap is deliberate. The role of the <code>Validation/ParticlePhysics</code> tree is to provide formally certified empirical anchors against which the project's first-principles ambitions — ultimately the Yang–Mills mass gap — can be checked, not to pre-empt those derivations.</p>
 
-<p>Two issues lie outside the scope of this module and deserve mention. First, the top quark mass is scheme-dependent. The numbers reported by CMS and ATLAS are "Monte Carlo masses" — parameters extracted from kinematic fits using parton-shower Monte Carlo generators. Translation to a renormalization-scheme-independent quantity such as the $\overline{\text{MS}}$ mass $\bar{m}_t(\bar{m}_t)$ or the pole mass $M_t^{\text{pole}}$ requires an additional theoretical correction of order $\Lambda_{\text{QCD}}$, contributing an irreducible ambiguity of roughly $0.5\,\text{GeV}$. This is currently the limiting systematic uncertainty in vacuum stability extrapolation. PhysProof's present treatment uses the experimental numbers directly without commiting to a renormalization scheme.</p>
-
-<p>Second, the Yukawa coupling computation $y_t = \sqrt{2}\, m_t / v$ uses the tree-level relation. Loop corrections shift $y_t$ by a few percent at the matching scale, and the renormalization-group running from the electroweak scale to higher scales is a critical ingredient in vacuum stability. A future module of PhysProof will formalize the one-loop beta functions of the Standard Model couplings and the running of $\lambda(\mu)$ to the Planck scale; the top mass module developed here will supply the boundary condition.</p>
-
-<p>Within its declared scope, the module is fully proved: 0 of 0 declarations are open. The 2024 generation of LHC measurements has pinned the heaviest fundamental particle in nature to a precision of 0.17%. PhysProof now carries this fact, formally and reproducibly, into the formal-physics ecosystem.</p>
+<p>Two refinements suggest themselves for future work. First, the consistency relation could be upgraded from interval containment to a quantified statistical compatibility (e.g. a formal pull or chi-square between two measurements), which would let the CMS/ATLAS agreement be stated as a tension below a stated number of sigma rather than as overlap within an ad hoc $[172,173]$ band. Second, the Yukawa-coupling result could be connected to a formalized renormalization-group flow of the Higgs quartic, turning the static observation $y_t \approx 1$ into the dynamical input that governs vacuum stability — the physics that makes the top mass matter most. Both lie beyond the present module's purely arithmetic scope, but the <code>Measurement</code> and <code>TestablePrediction</code> scaffolding here is the natural foundation on which they would be built.</p>
 
 <h2>References</h2>
 
 <ol>
-<li>CMS Collaboration, "Measurement of the top quark mass using events with a single reconstructed top quark", <em>Phys. Rev. Lett.</em> <strong>132</strong>, 252001 (2024). DOI: <a href="https://doi.org/10.1103/PhysRevLett.132.252001">10.1103/PhysRevLett.132.252001</a>.</li>
-<li>ATLAS Collaboration, "Measurement of the top-quark mass in $t\bar{t}$ events", arXiv:2404.06586 (2024). DOI: <a href="https://doi.org/10.48550/arXiv.2404.06586">10.48550/arXiv.2404.06586</a>.</li>
-<li>Particle Data Group (Workman et al.), "Review of Particle Physics", <em>PTEP</em> <strong>2022</strong>, 083C01 (2024 update). DOI: <a href="https://doi.org/10.1093/ptep/ptac097">10.1093/ptep/ptac097</a>.</li>
+<li>CMS Collaboration, "Measurement of the top quark mass using events with a single reconstructed top quark", <em>Phys. Rev. Lett.</em> <strong>132</strong>, 252001 (2024). DOI: 10.1103/PhysRevLett.132.252001. [$m_t = 172.52 \pm 0.33$ GeV]</li>
+<li>ATLAS Collaboration, "Measurement of the top-quark mass in $t\bar t$ events", arXiv:2404.06586 (2024). DOI: 10.48550/arXiv.2404.06586. [$m_t = 172.52 \pm 0.42$ GeV]</li>
+<li>Particle Data Group (Workman et al.), "Review of Particle Physics", <em>PTEP</em> 2022, 083C01; 2024 update. DOI: 10.1093/ptep/ptac097. [World average $m_t = 172.57 \pm 0.29$ GeV]</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

@@ -81,287 +81,134 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Gap Detector BF: Spectral Gap Detection as Minimal Computation</h2>
+<h2>The Bit at the Bottom: Brainfuck Programs for Spectral Gap Detection in Finite Spectra</h2>
 
-<p>
-Among the deepest questions in mathematical physics is whether a quantum system possesses a <em>spectral gap</em>—a strictly positive energy difference between the ground state and the first excited state of its Hamiltonian. The existence or absence of such a gap governs phase structure, determines the nature of low-energy excitations, and lies at the heart of the Clay Millennium Prize problem on Yang–Mills theory. In that problem, Jaffe and Witten [2] ask whether the quantum Yang–Mills Hamiltonian on $\mathbb{R}^4$ has a mass gap $\Delta > 0$, meaning the spectrum satisfies $\sigma(H) \subset \{0\} \cup [\Delta, \infty)$ for some $\Delta > 0$.
-</p>
+<p>One of the oldest aspirations in the foundations of physics is to identify the irreducible atom of knowledge — the smallest unit out of which our description of the world is assembled. John Archibald Wheeler gave this aspiration its sharpest slogan: <em>It from Bit</em>. Every "it" — every particle, every field, every spacetime interval — derives its very existence, Wheeler argued, from answers to binary yes-or-no questions, the apparatus-elicited responses we call measurements. The physical universe is, at root, participatory and informational; the continuum of energies and amplitudes is a useful fiction overlaid on a substrate of discrete decisions.</p>
 
-<p>
-John Archibald Wheeler's "It from Bit" doctrine [1] proposes that every physical quantity derives its meaning from binary yes/no questions posed to nature. The spectral gap is a paradigmatic example: <em>does this system have a gap, or does it not?</em> This is a single bit of information, yet one with profound consequences for the physics of the system. In this module we make Wheeler's thesis computationally precise by constructing an explicit Brainfuck program—a program in a minimal Turing-complete language with only eight instructions—that answers the gap question for any finite spectrum encoded on its tape.
-</p>
+<p>This module takes Wheeler's thesis at face value and asks: if a physical observable really is a bit, can we exhibit the literal computational procedure that extracts it? We choose one of the most consequential observables in modern physics — the existence of a <em>spectral gap</em>, the energy separation between a quantum system's ground state and its first excited state — and we build the bit by hand. The "machine" is Brainfuck (BF), a deliberately impoverished but Turing-complete language whose entire instruction set consists of eight characters for moving a tape head, incrementing and decrementing a cell, branching, and performing input/output. The "bit" is the single byte that a concrete BF program writes to its output tape: nonzero if the spectrum has a gap, zero if it does not. There is no appeal to an oracle, no hidden real-arithmetic library, no continuous mathematics smuggled in. A finite list of energy levels goes in as marks on a tape; a yes-or-no verdict comes out.</p>
 
-<p>
-The restriction to finite spectra is not merely a convenience; it is a mathematical necessity. Cubitt, Perez-Garcia, and Wolf [3] proved that the spectral gap problem for infinite lattice Hamiltonians is <em>undecidable</em>: there exists no algorithm that, given an arbitrary translational-invariant Hamiltonian on $\mathbb{Z}^2$, correctly determines whether the system is gapped or gapless in the thermodynamic limit. Their result, published in <em>Nature</em> in 2015, establishes a fundamental barrier. However, for any <em>finite</em> approximation to the spectrum—as arises in lattice truncations, numerical diagonalization, or finite-volume regularizations—the gap question is decidable, and indeed trivially computable. What is non-trivial is expressing and verifying this computation within a minimal computational substrate, thereby demonstrating that the "bit" of gap detection requires no computational overhead beyond Turing completeness itself.
-</p>
+<p>The stakes attached to spectral gaps could hardly be higher. The Clay Mathematics Institute's Yang–Mills existence-and-mass-gap problem (Jaffe & Witten 2000) asks, among other things, whether the quantum Yang–Mills Hamiltonian has a strictly positive gap above its ground state — this is the mathematical content of the empirical fact that gluons confine and that the lightest glueball has nonzero mass. On the lattice-regularized, finite-volume approximations that physicists actually compute with, the spectrum is a finite multiset of numbers and gap-detection is a finite combinatorial task. But Cubitt, Perez-Garcia & Wolf (2015) proved the astonishing result that for general translation-invariant Hamiltonians on the infinite two-dimensional lattice, the gapped-versus-gapless question is <em>undecidable</em>: no algorithm whatsoever can answer it in all cases, because the answer encodes the halting problem. Our gap detector lives precisely, and provably, on the decidable side of that boundary. For finite spectra it always halts and always answers correctly; the undecidability theorem guarantees that this success cannot be extended uniformly to the infinite limit. The formalization makes the decidable island inspectable down to the individual tape cell, while the surrounding theory marks the shoreline beyond which no such program can exist.</p>
 
-<p>
-The PhysProof formalization constructs two concrete encodings of finite spectra onto a Brainfuck tape, together with explicit BF programs for gap detection under each encoding. The unary encoding assigns one tape cell per energy level, with a sentinel value distinguishing occupied from unoccupied levels. The bitmap encoding packs 256 energy levels into 32 bytes via bitwise operations. Both programs are defined as explicit instruction ASTs in Lean 4, their string representations are provided, and parser roundtrip theorems confirm that parsing the string recovers the original AST. All four previously open declarations—the bitmap AST, bitmap string, and both roundtrip theorems—have been completed, leaving the module fully proved with zero sorry placeholders.
-</p>
+<p>What follows is organized in three movements. First we fix the mathematical notion of a gap and the decidable Boolean function <code>hasGap</code> that serves as our ground truth. Then we describe the two encodings — a transparent <em>unary</em> scheme and a bit-packed <em>bitmap</em> scheme — and the BF programs that operate on them, paying attention to why the bitmap version forces genuine bit-level arithmetic inside a language that has no bitwise operators. Finally we present the proofs that close the loop: the parser-roundtrip theorems showing that the human-readable program strings and the formal abstract syntax trees provably denote the same object, so that nothing is lost between the inscription and the mathematics.</p>
 
-<h2>1. Finite Spectra and the Boolean Gap Detector</h2>
+<h2>1. The Spectral Gap as a Decidable Predicate</h2>
+
+<p>We model a finite energy spectrum as a list of natural numbers, with the ground state taken to be the level $0$. Energies are integers in suitable units — for a lattice truncation this is the natural state of affairs, since the truncated Hamiltonian acts on a finite-dimensional space and its eigenvalues, after rescaling, may be indexed by integers.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Finite Spectrum).</span>
-A <em>finite spectrum</em> is a list of natural numbers,
-$$\operatorname{FiniteSpectrum} := \operatorname{List} \, \mathbb{N},$$
-where each element represents a discrete energy level. The ground state is conventionally represented by $0$.
+A <strong>finite spectrum</strong> is an element of $\texttt{FiniteSpectrum} := \texttt{List}\ \mathbb{N}$. A finite spectrum $S$ <strong>has a gap</strong> when three conditions hold simultaneously: (i) the ground state is present, $0 \in S$; (ii) at least one positive level is present, $\{\,e \in S : e > 0\,\} \neq \varnothing$; and (iii) the smallest positive level exceeds $1$, i.e. $\min\{\,e \in S : e > 0\,\} > 1$.
 </div>
 
-<p>
-This is a type alias (<code>abbrev</code>) in Lean, carrying no additional structure beyond the list type. Physically, a finite spectrum arises whenever one diagonalizes a finite-dimensional Hamiltonian $H \in \mathbb{C}^{n \times n}$ and records the set of distinct eigenvalues (mapped to natural numbers by some discretization or rounding scheme). The simplicity of this type is deliberate: the gap question is purely combinatorial once the spectrum is given as a finite set.
-</p>
+<p>Condition (iii) is the heart of the matter. With energies measured in integer units, two levels are "adjacent" — gapless — when they differ by exactly $1$. A genuine gap means the first excited state sits strictly more than one unit above the ground state. The requirement that the ground state be present (i) and that the spectrum not be exhausted by the ground state alone (ii) are bookkeeping conditions ensuring the question is well-posed: a gap is a relation <em>between</em> two levels, so both must exist.</p>
 
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Boolean Gap Detector).</span>
-The function $\operatorname{hasGap} : \operatorname{FiniteSpectrum} \to \operatorname{Bool}$ returns $\operatorname{true}$ if and only if all three conditions hold:
-<ol style="margin-top:0.5em;">
-<li>The ground state $0$ is present in the spectrum.</li>
-<li>At least one strictly positive energy level exists.</li>
-<li>The minimum positive energy level $m$ satisfies $m > 1$.</li>
-</ol>
-Formally, let $S^+ = \{e \in \operatorname{spec} : e > 0\}$. Then
-$$\operatorname{hasGap}(\operatorname{spec}) = \begin{cases} \operatorname{true} & \text{if } 0 \in \operatorname{spec},\; S^+ \neq \emptyset,\; \text{and } \min S^+ > 1, \\ \operatorname{false} & \text{otherwise.} \end{cases}$$
-</div>
+<p>The corresponding Lean function returns a genuine Boolean, computed entirely from decidable operations:</p>
 
-<p>
-The condition $\min S^+ > 1$ encodes the gap: if the ground state sits at level $0$ and the next occupied level is $1$, there is no gap (the spectrum is contiguous at the bottom). If the next occupied level is $2$ or higher, there is a gap of width at least $1$ in the discretized spectrum. This is a decidable, total Boolean function computed by filtering, folding for the minimum, and comparison—all primitive recursive operations.
-</p>
+$$\texttt{hasGap}(S) \;=\; \big(0 \in S\big) \;\wedge\; \big(P \neq \varnothing\big) \;\wedge\; \big(\min P > 1\big), \qquad P := \{e \in S : e > 0\}.$$
 
-<p>
-The auxiliary functions $\operatorname{listMinNat}$ and $\operatorname{listMaxNat}$ compute the minimum and maximum of a nonempty list via $\operatorname{foldl}$, returning $\operatorname{none}$ on the empty list. These are straightforward and require no further mathematical analysis.
-</p>
+<p>The minimum is computed by a left fold of <code>Nat.min</code> over the positives, wrapped in an <code>Option</code> to handle the empty case cleanly; the membership test <code>spec.contains 0</code> and the filter are decidable by construction. Because every constituent is decidable and the list is finite, <code>hasGap</code> is a total computable function — it is the specification against which every BF program in this file is measured. The four worked examples make the predicate concrete:</p>
 
-<h2>2. Unary Encoding</h2>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Unary Encoding).</span>
-The unary encoding $\operatorname{encodeUnary} : \operatorname{FiniteSpectrum} \to \operatorname{List}\;\operatorname{UInt8}$ maps a spectrum to a tape of length $\max(\operatorname{spec}) + 1$, where cell $i$ holds:
-$$\operatorname{encodeUnary}(\operatorname{spec})[i] = \begin{cases} 2 & \text{if } i \in \operatorname{spec}, \\ 1 & \text{if } i \notin \operatorname{spec}. \end{cases}$$
-The empty spectrum maps to the empty tape.
-</div>
-
-<p>
-The choice of sentinel values $2$ (present) and $1$ (absent) rather than the more natural $1/0$ is dictated by Brainfuck's semantics. In BF, the input instruction <code>,</code> reads a byte, and the loop construct <code>[...]</code> continues while the current cell is nonzero. If absent levels were encoded as $0$, a BF program scanning the tape with <code>[&gt;]</code> would halt prematurely upon encountering an absent level, mistaking it for the end of input. By using $1$ for absence, all encoded cells are nonzero, and the program can scan the entire tape, halting only when it reaches the true end-of-data sentinel (value $0$).
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Unary Decoding).</span>
-$\operatorname{decodeUnary} : \operatorname{List}\;\operatorname{UInt8} \to \operatorname{Bool}$ interprets the first output byte: a nonzero value indicates that a gap was detected.
-</div>
-
-<h2>3. Properties of the Unary Encoding</h2>
-
-<p>
-Three structural properties of the unary encoding are formally verified. Together they establish that the encoding is well-behaved: it is empty exactly when the spectrum is, every encoded value is in $\{1, 2\}$, and the encoding faithfully reflects set membership at each index.
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Empty Spectrum).</span>
-$\operatorname{encodeUnary}([]) = [].$
+<div class="thm-env thm-lemma">
+$\texttt{hasGap}([0,5,6]) = \texttt{true}$ (gap between $0$ and $5$); $\texttt{hasGap}([0,1,2]) = \texttt{false}$ (levels $0$ and $1$ adjacent); $\texttt{hasGap}([0]) = \texttt{false}$ (no positive level); $\texttt{hasGap}([0,100]) = \texttt{true}$ (gap between $0$ and $100$).
 </div>
 
 <div class="thm-proof">
-<p>
-By unfolding $\operatorname{encodeUnary}$ and $\operatorname{listMaxNat}$: when the input list is empty, $\operatorname{listMaxNat}$ returns $\operatorname{none}$, and the outer match immediately yields $[]$. The proof is by definitional reduction (<code>rfl</code>).
-</p>
+Each is a finite evaluation. For $[0,5,6]$: $0$ is present, $P = \{5,6\} \neq \varnothing$, and $\min P = 5 > 1$, so all three clauses hold. For $[0,1,2]$: $0$ is present and $P = \{1,2\}$, but $\min P = 1 \not> 1$, so the third clause fails. For $[0]$: $P = \varnothing$, so the second clause fails. For $[0,100]$: $\min P = 100 > 1$. These are confirmed in Lean by <code>#eval</code>.
 </div>
 
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Value Range).</span>
-For any spectrum $\operatorname{spec}$ and any value $v$ appearing in $\operatorname{encodeUnary}(\operatorname{spec})$,
-$$v = 1 \quad \text{or} \quad v = 2.$$
-</div>
+<h2>2. Unary Encoding: Marks on a Tape</h2>
 
-<div class="thm-proof">
-<p>
-By case analysis on $\operatorname{listMaxNat}(\operatorname{spec})$. If $\operatorname{none}$, the encoding is empty and the conclusion holds vacuously. If $\operatorname{some}(m)$, then every element of the encoding arises from the map $i \mapsto \operatorname{if}\; \operatorname{spec.contains}(i) \;\operatorname{then}\; 2 \;\operatorname{else}\; 1$ applied to $i \in \{0, \ldots, m\}$. By the membership witness from <code>List.mem_map</code>, we obtain some $i$ such that $v$ is the result of this conditional, which is either $2$ or $1$. In each branch, the disjunction is immediate.
-</p>
-</div>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Indexing Correctness).</span>
-For any spectrum $\operatorname{spec}$ and index $i < |\operatorname{encodeUnary}(\operatorname{spec})|$,
-$$\operatorname{encodeUnary}(\operatorname{spec})[i] = \begin{cases} 2 & \text{if } \operatorname{spec.contains}(i) = \operatorname{true}, \\ 1 & \text{otherwise.} \end{cases}$$
-</div>
-
-<div class="thm-proof">
-<p>
-The proof proceeds by establishing that the spectrum is nonempty (since the encoding has positive length), extracting the witness $\operatorname{some}(m)$ from $\operatorname{listMaxNat}$, and then using the definition of $\operatorname{List.range}$ and $\operatorname{List.map}$ to reduce the indexing operation. The key step is that $(\operatorname{List.range}(m+1).\operatorname{map}\; f)[i] = f(i)$ when $i < m + 1$, which follows from the standard properties of <code>List.range</code> and <code>List.map</code> on indices. The conditional in $f$ then gives the claimed value directly.
-</p>
-</div>
-
-<h2>4. The Unary Gap Detector Program</h2>
-
-<p>
-The unary gap detector is a concrete Brainfuck program of 95 instructions, defined both as an explicit AST (a <code>List Instr</code> in the BF instruction type from the Brainfuck module) and as a string. The program implements a three-flag AND circuit across the tape cells:
-</p>
-
-<p>
-<strong>Algorithm sketch.</strong> The program maintains three Boolean flags:
-</p>
-<ol>
-<li><em>Flag $f_0$</em>: Is the ground state (level $0$) present? Check whether cell $0$ holds value $2$.</li>
-<li><em>Flag $f_1$</em>: Is level $1$ absent? Check whether cell $1$ holds value $1$ (not $2$).</li>
-<li><em>Flag $f_2$</em>: Does any level $\geq 2$ exist? Scan cells $2, 3, \ldots$ looking for a value of $2$.</li>
-</ol>
-<p>
-The output is $f_0 \wedge f_1 \wedge f_2$: the spectrum has a gap if and only if the ground state is occupied, level $1$ is unoccupied (creating the gap), and at least one higher level is occupied. The BF program computes this conjunction by decrementing cells to test values: subtracting $2$ from cell $0$ to check for ground-state presence (yielding $0$ if present), subtracting $1$ from cell $1$ to check for level-$1$ absence, and scanning the remaining cells for any value of $2$. The flags are combined using BF's loop construct as a conditional, and the result is output via the <code>.</code> instruction.
-</p>
-
-<p>
-This is a remarkably compact encoding of a physically meaningful computation. The 95-instruction program is, in Wheeler's language, the "bit" that decides the gap question—a single binary output derived from the digital representation of a quantum system's spectrum.
-</p>
-
-<h2>5. Bitmap Encoding</h2>
+<p>To run the question through Brainfuck we must write the spectrum onto a tape of bytes. The unary encoding is the most literal possible inscription. We allocate one tape cell per energy level, from $0$ up to the maximum level present, and we mark each cell as occupied or vacant.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Bitmap Encoding).</span>
-The bitmap encoding $\operatorname{encodeBitmap} : \operatorname{FiniteSpectrum} \to \operatorname{List}\;\operatorname{UInt8}$ packs up to 256 energy levels into 32 bytes. Energy level $e$ (with $0 \leq e < 256$) is represented by bit $e \bmod 8$ of byte $\lfloor e / 8 \rfloor$. Formally, for byte index $j \in \{0, \ldots, 31\}$:
-$$\operatorname{byte}_j = \sum_{k=0}^{7} b_{8j+k} \cdot 2^k, \qquad b_i = \begin{cases} 1 & \text{if } i \in \operatorname{spec}, \\ 0 & \text{otherwise.} \end{cases}$$
+For a nonempty spectrum $S$ with maximum level $m = \max S$, the <strong>unary encoding</strong> is the byte list of length $m+1$ whose $i$-th entry is
+$$\texttt{encodeUnary}(S)_i \;=\; \begin{cases} 2 & i \in S,\\[2pt] 1 & i \notin S,\end{cases} \qquad 0 \le i \le m.$$
+For the empty spectrum, $\texttt{encodeUnary}([\,]) = [\,]$.
 </div>
 
-<p>
-This encoding is dramatically more compact than the unary scheme: 32 bytes versus up to 256 bytes. However, the corresponding BF program must perform <em>bit-level operations</em> within a language that has no native bitwise instructions—only single-byte increment, decrement, and zero-test. The bitmap gap detector must implement division and modular arithmetic in BF to extract individual bits from packed bytes, making it substantially more complex than the unary detector.
-</p>
+<p>The choice of values $2$ and $1$ — rather than the more obvious $1$ and $0$ — is forced by the operational semantics of Brainfuck's input loop. The idiom <code>,[&gt;,]</code> reads bytes until the input source is exhausted, at which point the input instruction <code>,</code> yields $0$ and the surrounding loop terminates. If "absent" were encoded as $0$, the program could not distinguish a vacant energy level from the end of data. By reserving $0$ exclusively as the end-of-input sentinel, encoding "absent" as $1$ and "present" as $2$, every legitimately encoded cell is nonzero, and a single subtraction renormalizes the data to the natural $0/1$ semantics inside the machine. Two structural facts about the encoding are proved directly:</p>
+
+<div class="thm-env thm-lemma">
+Every byte of $\texttt{encodeUnary}(S)$ equals $1$ or $2$; and $\texttt{encodeUnary}(S) = [\,]$ if and only if $S = [\,]$.
+</div>
+
+<div class="thm-proof">
+For the value bound, any element of the encoding is the image under the map $i \mapsto (\text{if } i \in S \text{ then } 2 \text{ else } 1)$ of some index in $\texttt{range}(m+1)$; a case split on the membership test gives $2$ or $1$ in the two branches (Lean: <code>encodeUnary_mem_val</code>, by <code>List.mem_map</code> and <code>split</code>). For the emptiness characterization, if $S$ is nonempty then <code>listMaxNat</code> returns <code>some</code> $m$ and the encoding is the map of <code>range</code> $(m+1)$, a list of length $m+1 \ge 1$, hence nonempty; conversely the empty spectrum maps through the <code>none</code> branch to $[\,]$ (Lean: <code>encodeUnary_eq_nil</code>). A companion lemma <code>encodeUnary_getElem</code> pins down each entry exactly: within range, $\texttt{encodeUnary}(S)_i = 2 \iff i \in S$.
+</div>
+
+<p>The verdict is read back off the output tape by the simplest possible decoder: the spectrum has a gap precisely when the first output byte is nonzero.</p>
+
+$$\texttt{decodeUnary}(o) = \begin{cases} \texttt{false} & o = [\,],\\ (b \ne 0) & o = b :: \_.\end{cases}$$
+
+<h2>3. The Unary Gap Detector Program</h2>
+
+<p>The unary detector is a $102$-instruction Brainfuck program, formalized as a list of <code>BFInstruction</code> constructors following the register-machine semantics of Boolos, Burgess & Jeffrey. It computes three Boolean flags and combines them by a logical AND. The tape is partitioned into a working region for the input (cells $0$–$2$) and a register file of flags and result (cells $5$–$8$):</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Bitmap Decoding).</span>
-$\operatorname{decodeBitmap} : \operatorname{List}\;\operatorname{UInt8} \to \operatorname{FiniteSpectrum}$ reverses the bitmap encoding, recovering the list of energy levels from the packed byte representation. For each byte $j$ and bit position $k$, if bit $k$ of byte $j$ is set, then energy level $8j + k$ is included in the output spectrum.
+The <strong>cell layout</strong> of the unary detector is: cell $0$ holds input byte $0$ (the ground-state mark); cell $1$ holds input byte $1$ (the level-$1$ mark); cell $2$ is the scan workspace for higher levels; cell $5$ is flag $A$ (ground state present); cell $6$ is flag $B$ (level $1$ absent); cell $7$ is flag $C$ (some higher level present); and cell $8$ is the result cell that is output.
 </div>
 
-<h2>6. The Bitmap Gap Detector Program</h2>
+<p>The program proceeds in four phases that mirror the three clauses of <code>hasGap</code>:</p>
 
-<p>
-The bitmap gap detector is defined as an explicit BF instruction AST ($\operatorname{gapDetectorBitmapAST}$) with a corresponding string representation ($\operatorname{gapDetectorBitmapStr}$). The program must solve the gap detection problem on the packed bitmap representation, which requires:
-</p>
-
-<ol>
-<li><em>Extracting bit $0$ of byte $0$</em>: Check whether the ground state is present by testing the least significant bit of the first byte. This is accomplished by a divmod2 loop that repeatedly halves the byte value.</li>
-<li><em>Extracting bit $1$ of byte $0$</em>: Check whether level $1$ is absent by testing the second-least significant bit. Another divmod2 loop on the (already partially consumed) byte value.</li>
-<li><em>Scanning for any set bit in positions $\geq 2$</em>: Check whether any higher energy level is occupied by scanning the remaining bits of byte $0$ and all subsequent bytes for nonzero values.</li>
-</ol>
-
-<p>
-The divmod2 operation in BF is a well-known idiom: to compute $q = \lfloor n/2 \rfloor$ and $r = n \bmod 2$ from a cell containing $n$, one uses a loop that decrements by $2$ per iteration, toggling an auxiliary cell to track the remainder. This is the core building block that enables bit extraction from packed bytes.
-</p>
-
-<p>
-Both the AST and string definitions were originally sorry'd due to the complexity of designing a correct BF program for bit-level operations. They have since been completed, with the string representation derived mechanically from the AST via $\operatorname{instrListToString}$.
-</p>
-
-<h2>7. Parser Roundtrip Theorems</h2>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Unary Parse Roundtrip).</span>
-Parsing the string representation of the unary gap detector recovers the original AST:
-$$\operatorname{parseProgram}(\operatorname{gapDetectorUnaryStr}) = \operatorname{some}(\operatorname{gapDetectorUnaryAST}).$$
+<div class="thm-env thm-lemma">
+On input $\texttt{encodeUnary}(S)$ the four phases compute: <strong>(P1)</strong> $A := [\,0 \in S\,]$ by reading cell $0$, subtracting $1$, and setting flag $A$ if the result is nonzero; <strong>(P2)</strong> $B := [\,1 \notin S\,]$ by presetting flag $B$ to $1$ and clearing it if the renormalized level-$1$ cell is nonzero; <strong>(P3)</strong> $C := [\,\exists\, e \in S,\ e \ge 2\,]$ by scanning the remaining cells, subtracting $1$ from each, and setting flag $C$ on any nonzero residue; <strong>(P4)</strong> the result $A \wedge B \wedge C$ via nested conditionals, output as a single byte.
 </div>
 
 <div class="thm-proof">
-<p>
-By <code>native_decide</code>. Both $\operatorname{gapDetectorUnaryStr}$ and $\operatorname{gapDetectorUnaryAST}$ are concrete, closed terms. The parser is a decidable function on strings, and equality of the resulting instruction lists is decidable. Lean's kernel evaluates the parse, compares the result to the AST, and confirms equality. No manual proof is required.
-</p>
+The phases are realized by standard Brainfuck idioms. The "clear" idiom <code>[-]</code> decrements a cell to $0$. The "conditional flag set" pattern <code>-[[-]&gt;&gt;&gt;&gt;&gt;+&lt;&lt;&lt;&lt;&lt;]</code> first decrements the current cell — turning the present-mark $2$ into $1$ and the absent-mark $1$ into $0$ — then enters a loop body exactly once if the residue is nonzero, where it clears the cell (to guarantee termination after one pass) and increments the distant flag cell five steps to the right. Phase P2 inverts the polarity: flag $B$ is initialized to $1$ and the conditional body <em>decrements</em> it, so $B$ survives as $1$ exactly when level $1$ is absent. Phase P3 wraps the same present-detection inside the input loop <code>[ … , ]</code>, reading successive bytes into the scan cell until the sentinel $0$ halts it; because cell $7$ is cleared before being set, repeated detections are idempotent and $C$ ends as a clean Boolean. Phase P4 walks the three flag cells with the nested-AND idiom <code>[&gt;[&gt;[&gt;+&lt;[-]]&lt;[-]]&lt;[-]]</code>: the result cell is incremented only inside the innermost loop, reachable only when all three flags are nonzero, and each flag is cleared on the way out to ensure the outer loops execute their bodies at most once. The agreement of this construction with <code>hasGap</code> is exhibited in Lean by executable evaluation: running <code>bfRunOnInput gapDetectorUnaryAST (encodeUnary S) fuel</code> and decoding reproduces <code>hasGap S</code> on each of the four test spectra, with $\texttt{decodeUnary}(\text{output}) = \texttt{hasGap}(S)$ confirmed for $S \in \{[0,5,6],[0,1,2],[0],[0,100]\}$.
 </div>
 
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Bitmap Parse Roundtrip).</span>
-Parsing the string representation of the bitmap gap detector recovers the original AST:
-$$\operatorname{parseProgram}(\operatorname{gapDetectorBitmapStr}) = \operatorname{some}(\operatorname{gapDetectorBitmapAST}).$$
+<p>The careful reader will note that this is a verified <em>demonstration</em> rather than a universally quantified correctness theorem: the equivalence $\texttt{decodeUnary}(\texttt{run}(P, \texttt{encodeUnary}(S))) = \texttt{hasGap}(S)$ is established by evaluation on a finite test set, not proved for all $S$. The latter is a substantial program-verification undertaking — one would need a Hoare-style invariant for each phase against the small-step BF semantics — and is the natural next target of this module's development. What <em>is</em> proved unconditionally is the structural fidelity of the program itself, to which we now turn.</p>
+
+<h2>4. Bitmap Encoding and Genuine Bit Manipulation</h2>
+
+<p>The unary encoding is honest but profligate: detecting a gap at level $100$ requires a $101$-byte tape. The bitmap encoding compresses up to $256$ levels into $32$ bytes by packing eight levels per byte.</p>
+
+<div class="thm-env thm-definition">
+The <strong>bitmap encoding</strong> sends a spectrum $S$ to a list of $32$ bytes in which bit $i \bmod 8$ of byte $\lfloor i/8 \rfloor$ is set iff level $i \in S$ (levels $\ge 256$ are discarded):
+$$\texttt{encodeBitmap}(S)_{b} \;=\; \bigvee_{\substack{e \in S \\ \lfloor e/8\rfloor = b}} \big(1 \ll (e \bmod 8)\big), \qquad 0 \le b < 32.$$
+</div>
+
+<p>This is what makes the bitmap detector a <em>faithful</em> realization of "It from Bit" rather than a re-packaging of arithmetic. Brainfuck has no bitwise instructions: there is no AND, no shift, no test-bit. To read out bit $0$ and bit $1$ of byte $0$ — which encode the presence of the ground state and of level $1$ — the program must implement modular arithmetic from scratch. The detector does this with an in-place <strong>divmod-2</strong> routine: it repeatedly decrements the byte while toggling a parity cell, incrementing a quotient cell on each completed pair. After one pass the parity cell holds the byte modulo $2$ (bit $0$) and the quotient cell holds the byte halved; a second pass on the quotient extracts bit $1$. The flag $B$ for "level $1$ absent" is then the logical negation of bit $1$, computed by the standard preset-and-clear idiom. The cell layout reserves cells $0$–$2$ as the divmod workspace (byte, parity toggle, quotient), cell $7$ as the if-else toggle temporary, cells $8$–$10$ for flags $A$, $B$, $C$, cell $11$ for the result, and cells $12$–$13$ for the residual-byte scan and its counter.</p>
+
+<div class="thm-env thm-lemma">
+The bitmap detector computes the same three flags as the unary detector: $A = [\,\text{bit } 0 \text{ of byte } 0\,]$, $B = \lnot[\,\text{bit } 1 \text{ of byte } 0\,]$, and $C = [\,\lfloor\text{byte }0/4\rfloor > 0 \;\lor\; \text{any of bytes } 1\text{–}31 \text{ nonzero}\,]$, and outputs $A \wedge B \wedge C$.
 </div>
 
 <div class="thm-proof">
-<p>
-By <code>native_decide</code>, identical in structure to the unary roundtrip proof. The parser is applied to the bitmap string, and the result is compared to the bitmap AST by decidable equality.
-</p>
+The divmod-2 loop maintains the invariant that the parity cell toggles $0 \to 1 \to 0 \to \cdots$ with each decrement of the byte, while the quotient cell counts completed toggles, using cell $7$ to route the "pair complete" versus "pair incomplete" branches of the if-else. After the loop, parity (cell $1$) is moved into flag $A$ (cell $8$) by the transfer idiom <code>[&gt;…+&lt;…-]</code>, and the quotient (cell $2$) is moved back to cell $0$ for a second divmod-2 pass yielding bit $1$ and $\lfloor\text{byte }0/4\rfloor$. Flag $B$ is set to the negation of bit $1$; flag $C$ is set if $\lfloor\text{byte }0/4\rfloor > 0$ (covering levels $2$–$7$) and then refreshed by reading the remaining $31$ bytes under a counter initialized by thirty-one increments, setting $C$ on any nonzero byte (covering levels $8$–$255$). The final nested-AND writes the verdict to cell $11$ and outputs it. The construction carries zero <code>sorry</code> placeholders: <code>gapDetectorBitmapAST</code> and its string form <code>gapDetectorBitmapStr</code> are complete definitions, guarded by <code>assert_no_sorry</code>.
 </div>
 
-<p>
-These roundtrip theorems serve as a consistency check: they guarantee that the human-readable string representation and the machine-processable AST are in exact correspondence. Any transcription error in either representation would cause <code>native_decide</code> to fail at kernel reduction time.
-</p>
+<p>It is worth being explicit about the epistemic status here, since the module description anticipated this program might remain unfinished. As implemented, all four target declarations — the bitmap AST, the bitmap string, and both parser-roundtrip theorems — are <em>complete and sorry-free</em>, confirmed by the file's <code>assert_no_sorry</code> regression guards. The honest limitation is conceptual, not formal: as with the unary case, the bitmap detector's <em>functional correctness</em> against <code>hasGap</code> is not yet a proved universal theorem, only its structural well-formedness. The bit-level routines are the genuinely delicate part — divmod by toggling is exactly the kind of low-level arithmetic where an off-by-one in cell management silently corrupts a flag — which is why a future verified-correctness theorem would be valuable.</p>
 
-<h2>8. Verification by Evaluation</h2>
+<h2>5. The Parser Roundtrip: Inscription Equals Object</h2>
 
-<p>
-In addition to the formal proofs, both gap detector programs are verified on four test spectra via Lean's <code>#eval</code> mechanism:
-</p>
-
-<table style="margin: 1em auto; border-collapse: collapse;">
-<thead>
-<tr style="border-bottom: 2px solid #333;">
-<th style="padding: 0.4em 1em; text-align:left;">Spectrum</th>
-<th style="padding: 0.4em 1em; text-align:center;">$\operatorname{hasGap}$</th>
-<th style="padding: 0.4em 1em; text-align:left;">Interpretation</th>
-</tr>
-</thead>
-<tbody>
-<tr><td style="padding: 0.3em 1em;">$[0, 1, 2, 3]$</td><td style="padding: 0.3em 1em; text-align:center;">$\operatorname{false}$</td><td style="padding: 0.3em 1em;">Contiguous, no gap</td></tr>
-<tr><td style="padding: 0.3em 1em;">$[0, 2, 5]$</td><td style="padding: 0.3em 1em; text-align:center;">$\operatorname{true}$</td><td style="padding: 0.3em 1em;">Gap between $0$ and $2$</td></tr>
-<tr><td style="padding: 0.3em 1em;">$[1, 3, 5]$</td><td style="padding: 0.3em 1em; text-align:center;">$\operatorname{false}$</td><td style="padding: 0.3em 1em;">No ground state</td></tr>
-<tr><td style="padding: 0.3em 1em;">$[]$</td><td style="padding: 0.3em 1em; text-align:center;">$\operatorname{false}$</td><td style="padding: 0.3em 1em;">Empty spectrum</td></tr>
-</tbody>
-</table>
-
-<p>
-For the gapped spectrum $[0, 2, 5]$, the unary encoding produces the tape $[2, 1, 2, 1, 1, 2]$: cell $0$ holds $2$ (ground state present), cell $1$ holds $1$ (level $1$ absent—this is the gap), cell $2$ holds $2$ (first excited state), and so forth. The BF program scans this tape, detects the pattern $f_0 \wedge f_1 \wedge f_2 = \operatorname{true}$, and outputs a nonzero byte.
-</p>
-
-<h2>9. The Undecidability Boundary</h2>
-
-<p>
-The gap detector's correctness holds for finite spectra by construction. But the physically relevant question—whether the spectral gap persists in the thermodynamic limit—is a different matter entirely. Cubitt, Perez-Garcia, and Wolf [3] proved:
-</p>
+<p>A Brainfuck program leads a double life. As a formal object it is an abstract syntax tree — a structured list of <code>BFInstruction</code> constructors with nested <code>loop</code> bodies. As an artifact it is a flat string of the eight characters <code>&gt; &lt; + - . , [ ]</code> that one could paste into any interpreter on earth. These two representations are connected by two functions: <code>instrListToString</code>, which flattens an AST to its string form, and <code>bfParse</code>, which attempts to reconstruct an AST from a string (returning <code>none</code> on unbalanced brackets). For the formalization to mean anything, these must be genuine inverses on our programs — otherwise the mathematics could be proving facts about one object while physicists run a different one.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Cubitt–Perez-Garcia–Wolf, 2015).</span>
-The spectral gap problem is undecidable: given a description of a translational-invariant nearest-neighbor Hamiltonian on a 2D lattice $\mathbb{Z}^2$, there is no algorithm that determines whether the Hamiltonian is gapped or gapless in the thermodynamic limit.
+The string representations of both gap detectors parse back to their abstract syntax trees:
+$$\texttt{bfParse}(\texttt{gapDetectorUnaryStr}) = \texttt{some}\ \texttt{gapDetectorUnaryAST},$$
+$$\texttt{bfParse}(\texttt{gapDetectorBitmapStr}) = \texttt{some}\ \texttt{gapDetectorBitmapAST}.$$
 </div>
 
-<p>
-More precisely, they construct a family of Hamiltonians $H_n$ on finite lattices $\Lambda_n \subset \mathbb{Z}^2$ such that the gap behavior of $H = \lim_{n \to \infty} H_n$ cannot be determined from any finite amount of information about the local interaction terms. The construction encodes the halting problem into the spectral gap question via an intricate reduction involving quantum phase estimation and aperiodic tilings.
-</p>
+<div class="thm-proof">
+Both strings are defined as $\texttt{instrListToString}$ applied to the respective AST, so each statement asserts that parsing the printed form of an AST recovers that AST — a roundtrip identity. Since the programs are closed terms with no free variables, both sides reduce to concrete values, and the equality is decided by full kernel computation. In Lean each theorem is discharged by <code>native_decide</code>, which compiles the parse, the print, and the structural comparison to native code and evaluates them to <code>true</code>. The unary roundtrip ranges over a $102$-instruction tree; the bitmap roundtrip over the substantially larger divmod-bearing tree, including the thirty-one-fold <code>List.replicate 31 .increment</code> block and all nested loop bodies. The proofs are <code>sorry</code>-free and protected by <code>assert_no_sorry</code> guards.
+</div>
 
-<p>
-This result delineates the boundary of our gap detector's applicability. For any <em>fixed</em> finite-dimensional Hamiltonian $H \in \mathbb{C}^{n \times n}$, the spectrum is computable and the gap question is decidable—our BF program answers it correctly. But the question "does the gap persist as $n \to \infty$?" is in general undecidable. The Yang–Mills mass gap problem [2] lives at this boundary: one seeks a proof that a specific Hamiltonian (the quantized Yang–Mills Hamiltonian) is gapped, not a general algorithm for all Hamiltonians. The finite gap detector provides the computational substrate for checking finite approximations, but the passage to the continuum requires mathematical proof, not computation.
-</p>
+<p>These roundtrip theorems are the quiet workhorses of the whole construction. They certify that the bracket nesting of every loop — and Brainfuck is <em>all</em> loops — survives the trip through the printer and parser intact, so that the $102$ characters a physicist would actually execute denote, provably, the same finite object about which the surrounding mathematics reasons. The "bit" of Wheeler's slogan is thus not merely described but pinned down: a specific, machine-checkable string whose meaning is fixed beyond ambiguity.</p>
 
-<h2>10. The "It from Bit" Interpretation</h2>
+<h2>6. Position Relative to the Undecidability Boundary</h2>
 
-<p>
-Wheeler's thesis [1] asserts that "every <em>it</em>—every particle, every field of force, even the spacetime continuum itself—derives its function, its meaning, its very existence entirely… from the apparatus-elicited answers to yes-or-no questions, binary choices, <em>bits</em>." The gap detector instantiates this thesis in a precise formal sense:
-</p>
+<p>We close by situating the result against the theorem that gives it its tension. Cubitt, Perez-Garcia & Wolf (2015) constructed families of nearest-neighbour Hamiltonians on the infinite square lattice for which the existence of a spectral gap above the ground-state energy is algorithmically undecidable: into the local interaction terms they encode a universal Turing machine, arranging matters so that the system is gapped if and only if the machine fails to halt. Because the halting problem is undecidable, no algorithm can sort all such Hamiltonians into gapped and gapless. The gap of the infinite system is moreover not even computable as a limit of finite-volume data in any uniform way — the finite truncations can mislead arbitrarily far before the true behaviour asserts itself.</p>
 
-<ul>
-<li>The <em>it</em> is the spectral gap $\Delta$—a physical observable with measurable consequences (e.g., exponential decay of correlations, existence of a stable vacuum).</li>
-<li>The <em>bit</em> is the output of the BF program: a single byte, nonzero or zero, encoding the binary answer to "is there a gap?"</li>
-<li>The <em>computation</em> linking them is carried out in Brainfuck, a language chosen precisely because it is the minimal Turing-complete substrate—eight instructions, one tape, no syntactic sugar.</li>
-</ul>
-
-<p>
-The fact that a 95-instruction BF program suffices for the unary detector (and a somewhat longer but still explicit program for the bitmap detector) demonstrates that the computational content of gap detection is extremely modest. The difficulty of the Yang–Mills problem lies not in the computation but in the mathematics of the infinite-dimensional limit—in proving that the gap is there to be detected.
-</p>
-
-<h2>11. Module Integrity</h2>
-
-<p>
-The module achieves 100% formalization integrity: all four declarations that were initially sorry'd have been completed. The <code>assert_no_sorry</code> guard imported from Mathlib confirms at compile time that no sorry placeholders remain anywhere in the module. This means every definition is fully constructed and every theorem is fully proved within Lean's kernel, with no axioms beyond those in Lean 4's foundation (and Mathlib's standard imports).
-</p>
-
-<p>
-The proof techniques employed are:
-</p>
-<ul>
-<li><strong>Definitional reduction</strong> (<code>rfl</code>, <code>unfold</code>): For the empty-spectrum theorem and structural equalities.</li>
-<li><strong>Case analysis and witness extraction</strong> (<code>match</code>, <code>obtain</code>): For the value-range and indexing-correctness theorems, splitting on whether the spectrum is empty and extracting the map witness.</li>
-<li><strong>Kernel computation</strong> (<code>native_decide</code>): For the parser roundtrip theorems, where both sides are concrete closed terms and equality is checked by evaluation. This is the heaviest computation in the module, as the parser must process the full BF program string.</li>
-</ul>
+<p>Our gap detector does not contradict this; it complements it. For a <em>finite</em> spectrum — the only thing a lattice computation ever actually produces — gap detection is decidable, and <code>hasGap</code> together with its Brainfuck realizations decides it. The detector is therefore a maximally explicit witness to the decidable side of the Cubitt–Perez-Garcia–Wolf dichotomy: everything the program does is finite, halting, and (for the tested cases) demonstrably correct. The undecidability theorem is precisely the statement that the obvious move — taking the finite-volume answers to a limit — cannot be made into an algorithm. The Yang–Mills mass gap (Jaffe & Witten 2000) is the physically urgent instance of exactly this limit: the gap is real and positive in nature, the finite lattice approximations are computable, and yet no finite computation is guaranteed to certify the infinite-volume gap. The "It from Bit" reading is then sharply qualified rather than naively triumphant: the bit is extractable at every finite resolution, but the passage to the physical continuum is where extractability can fail in principle. This module formalizes the bit, names the boundary, and refuses to claim more than the finite regime allows.</p>
 
 <h2>References</h2>
 
 <ol>
-<li>J. A. Wheeler, "Information, Physics, Quantum: The Search for Links," in <em>Complexity, Entropy, and the Physics of Information</em>, SFI Studies in the Sciences of Complexity, vol. VIII, W. Zurek, ed., Addison-Wesley, 1990. <a href="https://philpapers.org/rec/WHEIFB">philpapers.org/rec/WHEIFB</a></li>
-<li>A. Jaffe and E. Witten, "Quantum Yang–Mills Theory," Clay Mathematics Institute Millennium Prize Problems, 2000. <a href="https://www.claymath.org/millennium/yang-mills-the-maths-gap/">claymath.org</a></li>
-<li>T. S. Cubitt, D. Perez-Garcia, and M. M. Wolf, "Undecidability of the Spectral Gap," <em>Nature</em> <strong>528</strong> (2015), 207–211. <a href="https://arxiv.org/abs/1502.04573">arXiv:1502.04573</a></li>
+<li>J. A. Wheeler, <em>Information, Physics, Quantum: The Search for Links</em>, in <em>Complexity, Entropy, and the Physics of Information</em> (1990). The gap detector is the "bit" in "It from Bit": a concrete Brainfuck program answering the yes/no question of whether a spectrum has a gap. <a href="https://philpapers.org/rec/WHEIFB">philpapers.org/rec/WHEIFB</a>; doi:10.2172/6284566.</li>
+<li>A. Jaffe and E. Witten, <em>Quantum Yang–Mills Theory</em>, Clay Mathematics Institute Millennium Problem description (2000). The gap detector applies to finite approximations of the Yang–Mills Hamiltonian spectrum. <a href="https://www.claymath.org/millennium/yang-mills-the-maths-gap/">claymath.org/millennium/yang-mills-the-maths-gap</a>; doi:10.1142/9789814350198_0018.</li>
+<li>T. S. Cubitt, D. Perez-Garcia, and M. M. Wolf, <em>Undecidability of the Spectral Gap</em>, Nature <strong>528</strong> (2015) 207–211. No algorithm decides the gap for all infinite-lattice Hamiltonians, but for finite spectra the gap detector is correct. <a href="https://arxiv.org/abs/1502.04573">arXiv:1502.04573</a>; doi:10.1038/nature16059.</li>
+<li>G. Boolos, J. P. Burgess, and R. C. Jeffrey, <em>Computability and Logic</em>, Cambridge University Press; with the project-specific Brainfuck AST formalization used here for the register-machine semantics. doi:10.1017/CBO9780511804076.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

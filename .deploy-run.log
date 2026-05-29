@@ -20,9 +20,9 @@ env.PHYSPROOF (3997ceb3dec04d4b87bfbaaa20262a23)      KV Namespace      local
 
 ⎔ Starting local server...
 [wrangler:info] Ready on http://localhost:8788
-[wrangler:info] GET / 200 OK (7ms)
-[wrangler:info] GET / 200 OK (3ms)
-  ✅ Pre-deploy checks passed (JS valid, Worker started, 1509920B HTML)
+[wrangler:info] GET / 200 OK (9ms)
+[wrangler:info] GET / 200 OK (4ms)
+  ✅ Pre-deploy checks passed (JS valid, Worker started, 1517494B HTML)
   credentials resolved via: keyring
 -> Deploying physproof-dash to account 0e9177e2217d7e43ef702b28ef906314...
 -> Deployed successfully to https://physproof.thisness.us/
@@ -38,7 +38,7 @@ env.PHYSPROOF (3997ceb3dec04d4b87bfbaaa20262a23)      KV Namespace      local
   \u26A0 WARN: Production missing 'id="header"' — edge may still be propagating
   \u26A0 WARN: Production missing 'id="content"' — edge may still be propagating
   \u26A0 Layer 1 warnings — likely edge propagation delay (retry: curl -sf https://physproof.thisness.us/)
-  ✅ Layer 2 (JS syntax): 1346579 bytes, no errors
+  ✅ Layer 2 (JS syntax): 1351738 bytes, no errors
   Running Puppeteer smoke test against production...
   ✅ Layer 3 (Puppeteer): 10 passed, 0 failed (core checks OK)
 -> ✅ Dashboard verified and live at https://physproof.thisness.us/
@@ -47,6 +47,5 @@ env.PHYSPROOF (3997ceb3dec04d4b87bfbaaa20262a23)      KV Namespace      local
   ✅ Dashboard synced (https://physproof.thisness.us)
   All sessions already in JOURNAL/
 -> Pushing session journals...
-  ✅ Pushed 574 session journals (39 chunks, 8-way parallel)
-  ⚠ Verification failed for session 574 (HTTP 404) — retrying...
-  ❌ Session 574 NOT on dashboard after retry (HTTP 404)
+  ✅ Pushed 500 session journals (34 chunks, 8-way parallel)
+  ✅ Verified: session 574 present on dashboard

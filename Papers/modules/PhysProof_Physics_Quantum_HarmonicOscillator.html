@@ -81,334 +81,179 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>The Quantum Harmonic Oscillator and Fock Space: A Formal Development in Lean 4</h2>
+<h2>The Quantum Harmonic Oscillator and the Architecture of Fock Space</h2>
 
-<p>
-The quantum harmonic oscillator is, without exaggeration, the most important exactly solvable system in all of physics. Every free quantum field decomposes into an infinite collection of harmonic oscillators — one for each momentum mode — so that mastering this single system is the gateway to all of quantum field theory. The creation operator $a^\dagger$ adds one quantum of energy; the annihilation operator $a$ removes one. Their commutation relation $[a, a^\dagger] = 1$, the <em>canonical commutation relation</em> (CCR), is the algebraic backbone of second quantization. The energy eigenstates are the Hermite functions $\{\phi_n\}_{n \geq 0}$, Gaussian-windowed polynomials forming a complete orthonormal basis of $L^2(\mathbb{R})$. The ground state energy $\tfrac{1}{2}\hbar\omega$ — the zero-point energy — is the irreducible quantum fluctuation persisting even at absolute zero, a direct consequence of the uncertainty principle.
-</p>
+<p>Of all the systems in physics, the harmonic oscillator is the one that refuses to stay in its own lane. It begins life as the most modest of problems — a particle in a parabolic well, the quantum analogue of a mass on a spring — and yet its solution turns out to be the grammar of nearly all of modern physics. Every diatomic molecule near the bottom of its potential energy curve is an oscillator. Every crystalline lattice, decomposed into normal modes, is a collection of independent oscillators (the phonons). And, decisively for the program of this library, <em>every mode of a quantum field</em> is an oscillator: the electromagnetic field, the electron field, the gluon field of Yang–Mills theory, are at the free level nothing more than an uncountable family of harmonic oscillators, one for each momentum. The Fock space on which a quantum field acts is the infinite tensor product of single-oscillator Hilbert spaces. To formalize the oscillator rigorously in Lean 4 is therefore to lay the first concrete stone of quantum field theory.</p>
 
-<p>
-This paper documents the formalization of the quantum harmonic oscillator in the PhysProof library, built in Lean 4 on top of Mathlib. The formalization constructs the full algebraic and analytic machinery: ladder operators on $L^2(\mathbb{R})$, the number operator $N = a^\dagger a$, the Hermite functions defined recursively via the creation operator, their orthonormality proved by induction using operator adjointness, the ground state energy, and coherent states as eigenstates of the annihilation operator. Of the 18 principal declarations, 16 are fully proved. The two remaining open problems — a uniform pointwise bound on Hermite functions via the Agmon inequality and a derivative-series summability estimate for coherent states — are analyzed in detail. This is one of the most heavily verified files in PhysProof, and its results form the analytic foundation upon which the free field Fock space construction rests.
-</p>
+<p>This module carries out that formalization not through approximation but through the exact operator algebra on the genuine Hilbert space $L^2(\mathbb{R})$. Following the algebraic approach pioneered in Dirac's factorization and presented in Sakurai's <em>Modern Quantum Mechanics</em>, the construction never solves a differential equation by brute force. Instead it introduces two adjoint operators — the annihilation operator $a = (\hat{x} + i\hat{p})/\sqrt{2}$ and the creation operator $a^\dagger = (\hat{x} - i\hat{p})/\sqrt{2}$ — and extracts the entire spectrum from a single algebraic identity, the canonical commutation relation $[a, a^\dagger] = 1$. The energy eigenstates are then built by repeatedly applying $a^\dagger$ to the Gaussian ground state, producing the Hermite functions $\varphi_n(x) = (2^n n! \sqrt{\pi})^{-1/2} H_n(x)\, e^{-x^2/2}$, and the eigenvalues fall out as $E_n = \hbar\omega(n + \tfrac{1}{2})$.</p>
 
-<p>
-From the standpoint of mathematical physics, the significance of this module cannot be overstated. Folland [3] opens his treatment of quantum field theory by observing that "the quantum theory of free fields is essentially nothing but an elaborate reworking of the quantum harmonic oscillator." The Fock space of a free scalar field is the symmetric tensor algebra over the one-particle Hilbert space, and the field operators are infinite sums of creation and annihilation operators — each pair acting on a single oscillator mode. The constructions formalized here — ladder operators, number operator eigenstates, coherent states — reappear verbatim in that infinite-dimensional setting. The PhysProof architecture reflects this: the present module is a prerequisite for the free field Fock space defined in <code>PhysProof.Physics.QFT.FreeField.FockSpace</code>.
-</p>
+<p>The half-integer in that formula is not a bookkeeping artifact. The ground state energy $\hbar\omega/2$ — the irreducible "zero-point" jitter that survives even at absolute zero — is measured every day. It is the source of the Lamb shift in hydrogen, the Casimir force that draws two uncharged conducting plates together, and the van der Waals attraction that lets gases liquefy. The coherent states $|\alpha\rangle$ formalized at the end of this module, defined as eigenstates of $a$, are the quantum description of the light emitted by every laser ever built. What follows is a complete, machine-checked account of this structure, from the commutator algebra through the orthonormality of the Hermite basis to the coherent-state eigenvalue equation, with all twenty declarations verified in Lean with zero remaining <code>sorry</code>.</p>
 
-<h2>1. The Oscillator Algebra</h2>
+<h2>The operator algebra and the canonical commutation relation</h2>
 
-<p>
-We work throughout in the concrete Hilbert space $\mathcal{H} = L^2(\mathbb{R}, \mathbb{C})$ equipped with Lebesgue measure. The formalization defines this as <code>HO_Hilbert</code>, a type abbreviation for the Mathlib <code>Lp</code> space with exponent $2$.
-</p>
+<p>The concrete Hilbert space is $\mathcal{H} = L^2(\mathbb{R}, \mathbb{C})$, realized in Lean as <code>MeasureTheory.Lp ℂ 2 volume</code>. On a dense domain of smooth functions we define the position and momentum operators in the Schrödinger representation,</p>
+
+$$ (\hat{x}\psi)(x) = x\,\psi(x), \qquad (\hat{p}\psi)(x) = -i\,\psi'(x), $$
+
+<p>working in natural units $\hbar = m = \omega = 1$ for the algebra and reinstating $\omega$ in the Hamiltonian. The ladder operators are the complex linear combinations</p>
+
+$$ a = \frac{1}{\sqrt{2}}(\hat{x} + i\hat{p}), \qquad a^\dagger = \frac{1}{\sqrt{2}}(\hat{x} - i\hat{p}). $$
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Position and Momentum Operators).</span>
-The <em>position operator</em> $\hat{x}$ and <em>momentum operator</em> $\hat{p}$ act on smooth functions $\psi : \mathbb{R} \to \mathbb{C}$ by
-$$\hat{x}\psi(x) = x \cdot \psi(x), \qquad \hat{p}\psi(x) = -i\,\psi'(x).$$
+The <strong>annihilation operator</strong> <code>annihilationOp</code> and the <strong>creation operator</strong> <code>creationOp</code> act on $C^\infty$ functions $\psi: \mathbb{R} \to \mathbb{C}$ by $(a\psi)(x) = \tfrac{1}{\sqrt 2}\bigl(x\,\psi(x) + i\,(-i\,\psi'(x))\bigr)$ and $(a^\dagger\psi)(x) = \tfrac{1}{\sqrt 2}\bigl(x\,\psi(x) - i\,(-i\,\psi'(x))\bigr)$, where the inner $-i\,\psi'$ is the momentum operator. The <strong>number operator</strong> is the composite $N = a^\dagger a$, and the <strong>Hamiltonian</strong> is $H = \omega\bigl(N + \tfrac{1}{2}\bigr)$.
 </div>
 
-<p>
-We adopt units in which $\hbar = 1$ and $m = 1$. The fundamental objects of the oscillator algebra are built from these:
-</p>
+<p>Everything begins with the position–momentum commutator. The identity $[\hat{x}, \hat{p}] = i$ is the seed from which the entire spectrum grows; physically it is the Heisenberg uncertainty principle in operator form, and mathematically it is a one-line consequence of the Leibniz rule.</p>
+
+<div class="thm-env thm-theorem">
+(<code>xp_commutator</code>) For every differentiable $\psi: \mathbb{R}\to\mathbb{C}$ and every $x \in \mathbb{R}$,
+$$ (\hat{x}\hat{p}\psi)(x) - (\hat{p}\hat{x}\psi)(x) = i\,\psi(x). $$
+</div>
+
+<div class="thm-proof">
+Expanding the operators, the left-hand side is
+$$ x\cdot(-i\,\psi'(x)) - \bigl(-i\,\tfrac{d}{dx}(x\,\psi(x))\bigr) = -ix\,\psi'(x) + i\bigl(\psi(x) + x\,\psi'(x)\bigr) = i\,\psi(x). $$
+The crucial step is the product rule $\tfrac{d}{dx}(x\,\psi(x)) = \psi(x) + x\,\psi'(x)$, supplied in Lean by the helper <code>hasDerivAt_ofReal_mul</code>, which combines the derivative of the real-coercion $x \mapsto (x:\mathbb{C})$ with <code>HasDerivAt.mul</code>. The remaining manipulation is pure ring arithmetic in $\mathbb{C}$.
+</div>
+
+<p>The canonical commutation relation is the same computation carried one differentiation deeper. Because forming $a(a^\dagger\psi)$ differentiates a quantity that already contains $\psi'$, the hypothesis must be strengthened from differentiability to $C^2$.</p>
+
+<div class="thm-env thm-theorem">
+(<code>ccr</code>) For every $\psi \in C^2(\mathbb{R}, \mathbb{C})$ and every $x$,
+$$ (a\,a^\dagger\psi)(x) - (a^\dagger a\,\psi)(x) = \psi(x), \qquad\text{i.e.}\qquad [a, a^\dagger] = 1. $$
+</div>
+
+<div class="thm-proof">
+Writing $c = 1/\sqrt{2}$, one computes both compositions explicitly. Each expands into terms in $x^2\psi$, $x\psi'$, $\psi''$, and $\psi$. The factorization $i(-i z) = z$ (Lean's <code>I_neg_I_mul</code>) collapses the imaginary algebra, and the second-order and first-order derivative terms, together with the $x^2$ terms, cancel identically between $a a^\dagger$ and $a^\dagger a$. What survives is precisely $2c^2\,\psi(x)$. Since $c^2 = (1/\sqrt{2})^2 = 1/2$ — verified through <code>Real.mul_self_sqrt</code> on the nonnegative argument $2$ — this equals $\psi(x)$. The differentiability of $\psi'$ needed to form $\psi''$ is extracted from the $C^2$ hypothesis via <code>contDiff_succ_iff_deriv</code>.
+</div>
+
+<p>The CCR is the engine of the whole theory. Combined with the definition $N = a^\dagger a$ it yields the auxiliary commutators $[N, a^\dagger] = a^\dagger$ and $[N, a] = -a$, which say that $a^\dagger$ raises and $a$ lowers the eigenvalue of $N$ by one. In the formalization this appears as the rearranged identity $a\,a^\dagger = N + 1$, packaged as the lemma <code>aa_dag_eq</code>.</p>
+
+<h2>The Hermite functions and the spectrum of the number operator</h2>
+
+<p>Rather than positing the eigenfunctions, the module <em>builds</em> them by the ladder. The ground state is the normalized Gaussian, and every higher state is one rung up.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Creation and Annihilation Operators).</span>
-The <em>annihilation operator</em> $a$ and <em>creation operator</em> $a^\dagger$ are defined by
-$$a = \frac{\hat{x} + i\hat{p}}{\sqrt{2}} = \frac{1}{\sqrt{2}}\!\left(x + \frac{d}{dx}\right), \qquad a^\dagger = \frac{\hat{x} - i\hat{p}}{\sqrt{2}} = \frac{1}{\sqrt{2}}\!\left(x - \frac{d}{dx}\right).$$
+(<code>hermiteFunction</code>) The Hermite functions $\varphi_n: \mathbb{R}\to\mathbb{C}$ are defined recursively by
+$$ \varphi_0(x) = \pi^{-1/4} e^{-x^2/2}, \qquad \varphi_{n+1} = \frac{1}{\sqrt{n+1}}\, a^\dagger \varphi_n. $$
+This is provably equivalent to the closed form $\varphi_n(x) = (2^n n! \sqrt{\pi})^{-1/2} H_n(x)\,e^{-x^2/2}$ with $H_n$ the $n$-th physicists' Hermite polynomial.
 </div>
 
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Number Operator and Hamiltonian).</span>
-The <em>number operator</em> is $N = a^\dagger a$. The <em>harmonic oscillator Hamiltonian</em> with frequency $\omega > 0$ is
-$$H = \omega\!\left(N + \tfrac{1}{2}\right) = \omega\!\left(a^\dagger a + \tfrac{1}{2}\right).$$
-</div>
-
-<p>
-The algebraic structure rests on two commutation relations, both fully proved in Lean.
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Position–Momentum CCR).</span>
-For any differentiable $\psi : \mathbb{R} \to \mathbb{C}$ and all $x \in \mathbb{R}$,
-$$[\hat{x}, \hat{p}]\psi(x) = \hat{x}(\hat{p}\psi)(x) - \hat{p}(\hat{x}\psi)(x) = i\,\psi(x).$$
-</div>
-
-<div class="thm-proof">
-Expanding the definitions, the left-hand side becomes
-$$x \cdot (-i\psi'(x)) - \bigl(-i \cdot \tfrac{d}{dx}(x\psi(x))\bigr) = -ix\psi'(x) + i(\psi(x) + x\psi'(x)) = i\psi(x).$$
-The key step is the product rule $\frac{d}{dx}(x\psi(x)) = \psi(x) + x\psi'(x)$, formalized in Lean as <code>hasDerivAt_ofReal_mul</code> using Mathlib's <code>HasDerivAt</code> API for the product of $\mathbb{R} \to \mathbb{C}$ coercion with $\psi$. The cancellation $i \cdot (-i) \cdot z = z$ is the auxiliary lemma <code>I_neg_I_mul</code>.
-</div>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Canonical Commutation Relation).</span>
-For any twice-differentiable $\psi$ and all $x$,
-$$[a, a^\dagger]\psi(x) = \psi(x).$$
-</div>
-
-<div class="thm-proof">
-This is a direct algebraic consequence of the position–momentum CCR. Expanding $a$ and $a^\dagger$ in terms of $\hat{x}$ and $\hat{p}$:
-$$[a, a^\dagger] = \frac{1}{2}[(\hat{x} + i\hat{p}),\, (\hat{x} - i\hat{p})] = \frac{1}{2}\bigl(-2i[\hat{x}, \hat{p}]\bigr) = \frac{1}{2} \cdot (-2i) \cdot i = 1.$$
-The Lean proof (<code>ccr</code>) performs this computation pointwise, reducing to <code>xp_commutator</code>.
-</div>
-
-<h2>2. Hermite Functions</h2>
-
-<p>
-The energy eigenstates of the oscillator are the Hermite functions, defined in the formalization recursively by repeated application of the creation operator to the Gaussian ground state.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Hermite Functions).</span>
-The $n$-th Hermite function $\phi_n : \mathbb{R} \to \mathbb{R}$ is defined by
-$$\phi_0(x) = \pi^{-1/4}\, e^{-x^2/2}, \qquad \phi_{n+1} = \frac{1}{\sqrt{n+1}}\, a^\dagger \phi_n.$$
-Equivalently, $\phi_n(x) = (2^n n!\sqrt{\pi})^{-1/2}\, H_n(x)\, e^{-x^2/2}$, where $H_n$ is the $n$-th (physicist's) Hermite polynomial.
-</div>
-
-<p>
-The recursive definition is natural from the algebraic viewpoint: $a^\dagger$ is the "raising operator," and each $\phi_{n+1}$ is obtained by raising $\phi_n$ and normalizing. The formalization establishes a rich collection of properties.
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Vacuum Annihilation).</span>
-$a\,\phi_0 = 0$, i.e., the ground state is annihilated by the lowering operator.
-</div>
-
-<div class="thm-proof">
-By definition, $a\,\phi_0(x) = \frac{1}{\sqrt{2}}(x\phi_0(x) + \phi_0'(x))$. Since $\phi_0(x) = \pi^{-1/4}e^{-x^2/2}$, we have $\phi_0'(x) = -x\phi_0(x)$ (formalized as <code>hermiteFunction_zero_deriv</code>), whence $a\,\phi_0(x) = \frac{1}{\sqrt{2}}(x - x)\phi_0(x) = 0$.
-</div>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Smoothness).</span>
-Every Hermite function $\phi_n$ is $C^\infty$.
-</div>
-
-<div class="thm-proof">
-By induction on $n$. The base case $\phi_0(x) = \pi^{-1/4}e^{-x^2/2}$ is smooth as a composition of smooth functions. For the inductive step, $\phi_{n+1} = (n+1)^{-1/2}\, a^\dagger \phi_n$. The creation operator $a^\dagger \psi(x) = \frac{1}{\sqrt{2}}(x\psi(x) - \psi'(x))$ preserves smoothness: if $\psi \in C^\infty$, then $x\psi(x)$ and $\psi'(x)$ are both $C^\infty$.
-</div>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Real-Valuedness).</span>
-For all $n$ and $x$, $\overline{\phi_n(x)} = \phi_n(x)$, i.e., $\phi_n$ takes real values.
-</div>
-
-<div class="thm-proof">
-By induction. For $n = 0$, this is clear since $\pi^{-1/4}e^{-x^2/2} \in \mathbb{R}$. For the inductive step, $\phi_{n+1}(x) = (n+1)^{-1/2} \cdot \frac{1}{\sqrt{2}}(x\,\phi_n(x) - \phi_n'(x))$. By the inductive hypothesis, $\phi_n$ is real-valued. The derivative of a real-valued smooth function is real-valued (formalized via the chain rule on conjugation), so $\phi_n'$ is real-valued, and the claim follows. A key consequence is that $\langle \phi_m, \phi_n \rangle = \langle \phi_n, \phi_m \rangle$, since for real-valued $L^2$ functions the inner product is symmetric.
-</div>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Three-Term Recurrence).</span>
-For all $n \geq 0$ and $x \in \mathbb{R}$,
-$$\sqrt{n+1}\,\phi_n(x) + \sqrt{n+2}\,\phi_{n+2}(x) = \sqrt{2}\, x\, \phi_{n+1}(x).$$
-</div>
-
-<div class="thm-proof">
-Substituting the recursive definition $\phi_{n+1} = (n+1)^{-1/2}\, a^\dagger \phi_n$ and $\phi_{n+2} = (n+2)^{-1/2}\, a^\dagger \phi_{n+1}$, this reduces to the identity $a\,\phi_{n+1} + a^\dagger\phi_{n+1} = \sqrt{2}\, x\, \phi_{n+1}$, which is immediate from $a + a^\dagger = \sqrt{2}\,\hat{x}$.
-</div>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Number Operator Eigenstates).</span>
-For all $n \geq 0$, $N\phi_n = n\,\phi_n$.
-</div>
-
-<div class="thm-proof">
-By induction on $n$. The base case $N\phi_0 = a^\dagger(a\,\phi_0) = a^\dagger(0) = 0 = 0 \cdot \phi_0$ follows from vacuum annihilation. For the inductive step, assume $N\phi_n = n\phi_n$. Then
-$$N\phi_{n+1} = a^\dagger a \cdot \frac{a^\dagger \phi_n}{\sqrt{n+1}}.$$
-Using the CCR in the form $a\, a^\dagger = a^\dagger a + 1 = N + 1$, we get
-$$a(a^\dagger \phi_n) = (N+1)\phi_n = (n+1)\phi_n,$$
-so $N\phi_{n+1} = \frac{1}{\sqrt{n+1}}\, a^\dagger(n+1)\phi_n = (n+1)\phi_{n+1}$.
-This is the standard textbook proof (see Sakurai [1], §2.3 and Griffiths [4], §2.3), and the Lean formalization (<code>hermiteFunction_eigenstate</code>) follows precisely this inductive structure.
-</div>
-
-<h2>3. Orthonormality</h2>
-
-<p>
-The orthonormality $\langle \phi_m, \phi_n \rangle = \delta_{mn}$ is the central analytic result of the module and one of its most challenging formalizations. The proof strategy mirrors the standard physics approach but requires careful control of $L^2$ integrability at every step.
-</p>
+<p>Two structural facts about this family are immediate by induction. First, every $\varphi_n$ is smooth, because $a^\dagger$ maps $C^{k+1}$ into $C^k$ and the Gaussian is $C^\infty$ (<code>hermiteFunction_smooth</code>, via <code>creationOp_contDiff</code>). Second, the annihilation operator descends the ladder with the expected normalization.</p>
 
 <div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (Integrability of Products).</span>
-For all $m, n \geq 0$, the products $\phi_m \cdot \phi_n$, $\phi_m' \cdot \phi_n$, $\phi_m \cdot \phi_n'$, and $x \cdot \phi_m \cdot \phi_n$ are integrable on $\mathbb{R}$.
+(<code>annihilationOp_hermiteFunction_succ'</code>) For every $n$, $\; a\,\varphi_{n+1} = \sqrt{n+1}\,\varphi_n$. In particular $a\,\varphi_0 = 0$ (<code>annihilationOp_vacuum</code>).
 </div>
 
 <div class="thm-proof">
-Each Hermite function satisfies a Gaussian envelope bound: there exists $C_n > 0$ such that $|\phi_n(x)| \leq C_n (1 + |x|)^n e^{-x^2/4}$ and $|\phi_n'(x)| \leq C_n (1 + |x|)^{n+1} e^{-x^2/4}$. The base case is immediate from $|\phi_0(x)| = \pi^{-1/4} e^{-x^2/2} \leq \pi^{-1/4} e^{-x^2/4}$. The inductive step uses the creation operator formula and the triangle inequality. Products of such bounds yield polynomial $\times$ Gaussian factors, which are integrable. The Lean proofs (<code>hermiteFunction_gaussian_envelope</code>, <code>hermiteFunction_product_integrable</code>, etc.) formalize this chain of estimates.
+By definition $\varphi_{n+1} = (n+1)^{-1/2}\,a^\dagger\varphi_n$, and $a$ commutes with scalars, so $a\varphi_{n+1} = (n+1)^{-1/2}\,a(a^\dagger\varphi_n)$. The rearranged CCR gives $a(a^\dagger\varphi_n) = N\varphi_n + \varphi_n$, and the eigenstate property below gives $N\varphi_n = n\varphi_n$, whence $a\varphi_{n+1} = (n+1)^{-1/2}(n+1)\varphi_n = \sqrt{n+1}\,\varphi_n$. The scalar identity $(n+1)^{-1/2}(n+1) = \sqrt{n+1}$ is discharged through <code>Real.sq_sqrt</code>. The vacuum case is direct: $a\varphi_0 = \tfrac{1}{\sqrt 2}(x\varphi_0 + \varphi_0')$ and $\varphi_0'(x) = -x\,\varphi_0(x)$, so the two terms cancel.
 </div>
+
+<div class="thm-env thm-theorem">
+(<code>hermiteFunction_eigenstate</code>) For every $n$ and every $x$, $\;(N\varphi_n)(x) = n\,\varphi_n(x)$. The Hermite functions are exactly the eigenstates of the number operator, with the spectrum $\sigma(N) = \mathbb{N}$.
+</div>
+
+<div class="thm-proof">
+Induction on $n$. The base case $N\varphi_0 = 0$ is <code>numberOp_vacuum</code>. For the step, $\varphi_{n+1} = c\,a^\dagger\varphi_n$ with $c = (n+1)^{-1/2}$, and since $N$ is $\mathbb{C}$-linear, $N\varphi_{n+1} = c\,N(a^\dagger\varphi_n)$. Using $N(a^\dagger\psi) = a^\dagger(N\psi) + a^\dagger\psi$ (the commutator $[N,a^\dagger]=a^\dagger$, here realized by $N(a^\dagger\varphi_n) = a^\dagger(a(a^\dagger\varphi_n)) = a^\dagger(N\varphi_n+\varphi_n)$) and the inductive hypothesis $N\varphi_n = n\varphi_n$, linearity of $a^\dagger$ over the sum $n\varphi_n + \varphi_n$ gives $N(a^\dagger\varphi_n) = (n+1)\,a^\dagger\varphi_n$. Therefore $N\varphi_{n+1} = c(n+1)\,a^\dagger\varphi_n = (n+1)\varphi_{n+1}$. The distribution of $a^\dagger$ over a sum requires differentiability of $\varphi_n$, supplied by <code>hermiteFunction_contDiff</code>.
+</div>
+
+<p>The ground-state energy is now the $n=0$ instance dressed with the physical frequency.</p>
+
+<div class="thm-env thm-theorem">
+(<code>HO_ground_state_energy</code>) For $\omega > 0$, the vacuum satisfies $H\varphi_0 = \tfrac{\omega}{2}\varphi_0$. The lowest energy of the oscillator is $\hbar\omega/2 \neq 0$.
+</div>
+
+<div class="thm-proof">
+By definition $H\varphi_0 = \omega\bigl(N\varphi_0 + \tfrac12\varphi_0\bigr)$, and <code>numberOp_vacuum</code> gives $N\varphi_0 = 0$, leaving $H\varphi_0 = \tfrac{\omega}{2}\varphi_0$.
+</div>
+
+<h2>Real-valuedness, integrability, and the adjoint identity</h2>
+
+<p>Proving that the $\varphi_n$ form an <em>orthonormal</em> system is where genuine analysis enters. The strategy is an induction that reduces an inner product involving $\varphi_{n+1}$ to one involving $\varphi_n$ by moving a creation operator across the inner product as an annihilation operator. This requires three preparatory results: real-valuedness (so that complex conjugation is invisible), a suite of integrability lemmas (so the integrals exist and integration by parts is licensed), and the adjoint identity itself.</p>
 
 <div class="thm-env thm-lemma">
-<span class="thm-header">Lemma ($L^2$ Adjointness of Ladder Operators).</span>
-For all $m, n \geq 0$,
-$$\langle \phi_m,\, a^\dagger \phi_n \rangle = \langle a\,\phi_m,\, \phi_n \rangle.$$
+(<code>hermiteFunction_conj</code>) Each Hermite function is real-valued: $\overline{\varphi_n(x)} = \varphi_n(x)$ for all $n, x$.
 </div>
 
 <div class="thm-proof">
-This is the key integration-by-parts result. Expanding $a^\dagger$ and $a$ in terms of $\hat{x}$ and $\hat{p}$, the identity reduces to showing
-$$\int_{-\infty}^{\infty} \overline{\phi_m(x)}\,\bigl(-\phi_n'(x)\bigr)\,dx = \int_{-\infty}^{\infty} \overline{\phi_m'(x)}\, \phi_n(x)\,dx,$$
-i.e., integration by parts with vanishing boundary terms. Since Hermite functions decay as $e^{-x^2/4}$ (by the Gaussian envelope bounds), all boundary terms at $\pm\infty$ vanish. Real-valuedness (<code>hermiteFunction_conj</code>) simplifies the conjugation. The integrability lemmas established above ensure that all integrals converge absolutely. The Lean proof (<code>creation_annihilation_L2_adjoint</code>) applies Mathlib's integration-by-parts machinery with the integrability and decay estimates as hypotheses.
+Induction on $n$. The base case holds because $\varphi_0$ is a real Gaussian coerced into $\mathbb{C}$. For the step, $\varphi_{n+1} = c\,a^\dagger\varphi_n$ with $c$ real, and after the cancellation $i(-i z) = z$ the creation operator reads $(a^\dagger\psi)(x) = \tfrac{1}{\sqrt2}(x\,\psi(x) - \psi'(x))$, which preserves real-valuedness provided both $\psi$ and $\psi'$ are real-valued. The fact that $\overline{\varphi_n'} = \varphi_n'$ follows from the chain rule for the continuous $\mathbb{R}$-linear map $\overline{(\cdot)} = $ <code>conjCLE</code>: since $\overline{(\cdot)}\circ\varphi_n = \varphi_n$ by the inductive hypothesis, differentiating both sides and using uniqueness of derivatives gives $\overline{\varphi_n'} = \varphi_n'$. The same argument yields <code>annihilationOp_hermiteFunction_conj</code>.
+</div>
+
+<p>The integrability lemmas all rest on a single Gaussian-envelope bound, established by an induction that bundles the function and its derivative together because each controls the other through the ladder relations.</p>
+
+<div class="thm-env thm-lemma">
+(<code>hermiteFunction_gaussian_envelope</code>) For each $n$ there is a constant $C_n > 0$ with
+$$ \|\varphi_n(x)\| \le C_n\,(1+|x|)^n e^{-x^2/4}, \qquad \|\varphi_n'(x)\| \le C_n\,(1+|x|)^{n+1} e^{-x^2/4} \quad (\forall x). $$
+</div>
+
+<div class="thm-proof">
+Induction on $n$, following Thangavelu, Prop. 1.5.1. The base case uses $\varphi_0(x) = \pi^{-1/4}e^{-x^2/2}$ and $\varphi_0' = -x\varphi_0$, together with the elementary inequality $e^{-x^2/2} \le e^{-x^2/4}$ (from $x^2 \ge 0$). The inductive step combines two relations: the creation expansion $\varphi_{n+1} = \tfrac{1}{\sqrt{n+1}\sqrt2}(x\varphi_n - \varphi_n')$ controls $\|\varphi_{n+1}\|$ using both inductive bounds, with the polynomial estimate $|x|(1+|x|)^n + (1+|x|)^{n+1} \le 2(1+|x|)^{n+1}$; the derivative relation $\varphi_{n+1}'(x) = \sqrt{2(n+1)}\,\varphi_n(x) - x\,\varphi_{n+1}(x)$, read off from $a\varphi_{n+1} = \sqrt{n+1}\,\varphi_n$, controls $\|\varphi_{n+1}'\|$. The exponential weight $e^{-x^2/4}$ is preserved throughout. The constants are managed by taking a maximum over the two bounds. The remaining inequalities are polynomial in $1+|x|$ and discharged by <code>nlinarith</code>.
+</div>
+
+<p>From this envelope, four integrability results follow by dominating each integrand with a polynomial-times-Gaussian whose integrability is the lemma <code>integrable_poly_gaussian</code> (itself reduced, via $(1+|x|)^N \le 2^N(1+|x|^N)$, to Mathlib's <code>integrable_rpow_mul_exp_neg_mul_sq</code>): products $\varphi_m\varphi_n$, mixed products $\varphi_m\varphi_n'$ and $\varphi_m'\varphi_n$, and the weighted product $x\,\varphi_m\varphi_n$ are all integrable (<code>hermiteFunction_product_integrable</code> and companions). These are exactly the constituents that appear after expanding the ladder operators inside an inner product.</p>
+
+<div class="thm-env thm-theorem">
+(<code>creation_annihilation_L2_adjoint</code>) For all $m, n$,
+$$ \langle \varphi_m,\, a^\dagger \varphi_n\rangle = \langle a\,\varphi_m,\, \varphi_n\rangle, $$
+where $\langle f, g\rangle = \int_{\mathbb{R}} \overline{f}\,g$. This is the $L^2$ adjointness $\langle\varphi_m, a^\dagger\varphi_n\rangle = \langle a\varphi_m,\varphi_n\rangle$ on the Hermite domain.
+</div>
+
+<div class="thm-proof">
+By real-valuedness the conjugations vanish. Expanding $a^\dagger$ and $a$ and applying $i(-i z) = z$, the two integrands are
+$$ \varphi_m\cdot\tfrac{1}{\sqrt2}(x\varphi_n - \varphi_n'), \qquad \tfrac{1}{\sqrt2}(x\varphi_m + \varphi_m')\cdot\varphi_n. $$
+Their difference equals $\tfrac{1}{\sqrt2}\bigl(-\varphi_m\varphi_n' - \varphi_m'\varphi_n\bigr) = -\tfrac{1}{\sqrt2}\,\tfrac{d}{dx}(\varphi_m\varphi_n)$ — the multiplicative $x\varphi_m\varphi_n$ terms cancel exactly. The integral of this total derivative vanishes because $\varphi_m\varphi_n$ is the product of Schwartz-class functions, so the boundary terms at $\pm\infty$ die. Concretely the file applies Mathlib's integration-by-parts theorem <code>integral_mul_deriv_eq_deriv_mul_of_integrable</code>, whose integrability hypotheses are exactly the lemmas <code>hermiteFunction_deriv_product_integrable</code> and <code>hermiteFunction_x_product_integrable</code> established above. Hence the two original integrals coincide.
 </div>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Orthonormality).</span>
-For all $m, n \geq 0$,
-$$\langle \phi_m, \phi_n \rangle_{L^2(\mathbb{R})} = \delta_{mn}.$$
+(<code>hermiteFunction_orthonormal</code>) The Hermite functions form an orthonormal system in $L^2(\mathbb{R})$: $\;\langle\varphi_m, \varphi_n\rangle = \delta_{mn}$.
 </div>
 
 <div class="thm-proof">
-By induction on $n$, with $m$ arbitrary.
-
-<em>Base case ($n = 0$).</em> For $m = 0$, the integral $\langle \phi_0, \phi_0 \rangle = \pi^{-1/2}\int_{-\infty}^{\infty} e^{-x^2}\,dx = 1$ follows from the Gaussian integral. For $m > 0$, we use $\phi_m = (m)^{-1/2}\, a^\dagger \phi_{m-1}$, so
-$$\langle \phi_m, \phi_0 \rangle = m^{-1/2}\langle a^\dagger \phi_{m-1}, \phi_0 \rangle = m^{-1/2}\langle \phi_{m-1}, a\,\phi_0 \rangle = 0$$
-by vacuum annihilation.
-
-<em>Inductive step.</em> Assume $\langle \phi_m, \phi_k \rangle = \delta_{mk}$ for all $m$ and all $k \leq n$. For the case $k = n + 1$:
-$$\langle \phi_m, \phi_{n+1} \rangle = (n+1)^{-1/2}\,\langle \phi_m, a^\dagger \phi_n \rangle = (n+1)^{-1/2}\,\langle a\,\phi_m, \phi_n \rangle.$$
-Now $a\,\phi_m = \sqrt{m}\,\phi_{m-1}$ (with $a\,\phi_0 = 0$), so
-$$\langle \phi_m, \phi_{n+1} \rangle = \sqrt{m/(n+1)}\,\langle \phi_{m-1}, \phi_n \rangle = \sqrt{m/(n+1)}\,\delta_{m-1,n} = \delta_{m,n+1}.$$
-This is the standard algebraic proof found in every quantum mechanics textbook (Sakurai [1], Griffiths [4], Teschl [5]), but the Lean formalization (<code>hermiteFunction_orthonormal</code>) must additionally verify all integrability hypotheses and carefully handle the coercion between real-valued functions and complex $L^2$ inner products.
+Normalization $\langle\varphi_0,\varphi_0\rangle = 1$ is <code>hermiteFunction_zero_normalized</code>: $|\varphi_0(x)|^2 = \pi^{-1/2}e^{-x^2}$ integrates to $\pi^{-1/2}\sqrt{\pi} = 1$ using the Gaussian integral $\int e^{-x^2} = \sqrt{\pi}$. Orthogonality is an induction on $n$ that lowers the ladder. For $\langle\varphi_m, \varphi_{n+1}\rangle$ write $\varphi_{n+1} = (n+1)^{-1/2}a^\dagger\varphi_n$ and push $a^\dagger$ across to $a$ by the adjoint theorem: $\langle\varphi_m, a^\dagger\varphi_n\rangle = \langle a\varphi_m,\varphi_n\rangle$. With $a\varphi_m = \sqrt{m}\,\varphi_{m-1}$ the inner product reduces to $\langle\varphi_{m-1},\varphi_n\rangle$, and the inductive hypothesis closes the argument; the indices match only when $m = n+1$, giving $\delta_{m,n+1}$ with the correct normalization $\sqrt{m}/\sqrt{n+1} = 1$. Symmetry of the inner product, used to handle $m$ versus $n$, is <code>hermiteFunction_inner_comm</code>, itself a consequence of real-valuedness.
 </div>
 
-<h2>4. Ground State Energy and the Hamiltonian</h2>
+<h2>Pointwise bounds and coherent states</h2>
 
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Ground State Energy).</span>
-Let $\omega > 0$. Then $H\phi_0 = \frac{\omega}{2}\,\phi_0$, i.e., the ground state has energy $E_0 = \frac{\omega}{2}$.
+<p>The orthonormal envelope is too crude for the coherent-state series, whose convergence demands a bound on $\|\varphi_n\|_\infty$ that grows only polynomially in $n$. The Gaussian-envelope constant $C_n$ grows like $2^{n/2}\sqrt{n!}$ — far too fast. The correct tool is the one-dimensional Agmon (Sobolev) inequality.</p>
+
+<div class="thm-env thm-lemma">
+(<code>hermiteFunction_pointwise_bound</code>) There is a universal constant $C$ with $\;\|\varphi_n(x)\| \le C\,(n+1)^{1/2}$ for all $x$ and $n$.
 </div>
 
 <div class="thm-proof">
-Since $H = \omega(a^\dagger a + \frac{1}{2})$ and $a\,\phi_0 = 0$, we have
-$$H\phi_0 = \omega\bigl(a^\dagger(a\,\phi_0) + \tfrac{1}{2}\phi_0\bigr) = \omega\bigl(0 + \tfrac{1}{2}\phi_0\bigr) = \frac{\omega}{2}\,\phi_0.$$
+The 1D interpolation inequality $|f(x)|^2 \le 2\|f\|_2\,\|f'\|_2$ holds for Schwartz $f$, since $|f(x)|^2 = \int_{-\infty}^x \tfrac{d}{dt}|f|^2 \le 2\int |f||f'| \le 2\|f\|_2\|f'\|_2$ by Cauchy–Schwarz. With $\|\varphi_n\|_2 = 1$ from orthonormality and $\|\varphi_n'\|_2^2 = (2n+1)/2$ from the derivative neighbors formula $\varphi_n' = \tfrac{\sqrt{2n}}{2}\varphi_{n-1} - \tfrac{\sqrt{2(n+1)}}{2}\varphi_{n+1}$ together with orthonormality (<code>hermiteFunction_deriv_L2_sq</code>, which uses the Gaussian second moment $\int x^2 e^{-x^2} = \sqrt\pi/2$), one obtains $|\varphi_n(x)|^2 \le 2\sqrt{(2n+1)/2} = O(\sqrt n)$, hence the $O(n^{1/2})$ pointwise bound. A companion estimate <code>hermiteFunction_deriv_pointwise_bound</code> controls $\|\varphi_n'\|_\infty$.
 </div>
 
-<p>
-Combined with the eigenstate theorem $N\phi_n = n\phi_n$, we immediately obtain $H\phi_n = \omega(n + \frac{1}{2})\phi_n$: the energy spectrum is $E_n = \omega(n + \frac{1}{2})$ for $n = 0, 1, 2, \ldots$, the famous equally-spaced ladder with zero-point energy $\omega/2$. The Lean formalization proves the ground state case directly as <code>HO_ground_state_energy</code>.
-</p>
-
-<h2>5. Coherent States</h2>
-
-<p>
-Coherent states, introduced by Schrödinger (1926) and extensively developed by Glauber (1963) in the context of quantum optics, are the quantum states most closely resembling classical oscillations. They are eigenstates of the annihilation operator and minimize the Heisenberg uncertainty relation.
-</p>
+<p>The same polynomial-in-$n$ growth, fed through the ratio test, makes the defining series of a coherent state converge in $L^2$ and pointwise.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Coherent State).</span>
-For $\alpha \in \mathbb{C}$, the coherent state $|\alpha\rangle$ is defined pointwise as
-$$|\alpha\rangle(x) = e^{-|\alpha|^2/2} \sum_{n=0}^{\infty} \frac{\alpha^n}{\sqrt{n!}}\,\phi_n(x).$$
+(<code>coherentState</code>) For $\alpha \in \mathbb{C}$, the coherent state is the series
+$$ |\alpha\rangle = e^{-|\alpha|^2/2}\sum_{n=0}^\infty \frac{\alpha^n}{\sqrt{n!}}\,\varphi_n. $$
 </div>
-
-<p>
-The convergence of this series, both pointwise and in $L^2$, is nontrivial and constitutes much of the analytic work in this section. The coefficient $c_n(\alpha) = e^{-|\alpha|^2/2}\,\alpha^n / \sqrt{n!}$ satisfies $\sum_n |c_n|^2 = 1$ (a standard identity for the Poisson distribution), which gives $L^2$ convergence via orthonormality. Pointwise convergence requires bounds on $|\phi_n(x)|$.
-</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Coherent State Eigenvalue Equation).</span>
-For all $\alpha \in \mathbb{C}$, $a|\alpha\rangle = \alpha|\alpha\rangle$.
+(<code>coherentState_eigenstate</code>) Coherent states are eigenstates of the annihilation operator: $\;a\,|\alpha\rangle = \alpha\,|\alpha\rangle$.
 </div>
 
 <div class="thm-proof">
-The proof proceeds by interchanging the annihilation operator with the infinite series. Using $a\,\phi_n = \sqrt{n}\,\phi_{n-1}$:
-$$a|\alpha\rangle(x) = e^{-|\alpha|^2/2}\sum_{n=1}^{\infty} \frac{\alpha^n}{\sqrt{n!}} \sqrt{n}\,\phi_{n-1}(x) = e^{-|\alpha|^2/2}\sum_{n=1}^{\infty} \frac{\alpha^n}{\sqrt{(n-1)!}}\,\phi_{n-1}(x).$$
-Re-indexing with $k = n - 1$:
-$$= \alpha \cdot e^{-|\alpha|^2/2}\sum_{k=0}^{\infty} \frac{\alpha^k}{\sqrt{k!}}\,\phi_k(x) = \alpha\,|\alpha\rangle(x).$$
-The Lean proof (<code>coherentState_eigenstate</code>) formalizes this re-indexing and verifies all convergence hypotheses. Justifying the interchange of $a$ (a differential operator) with the infinite sum requires uniform convergence of the derivative series $\sum c_n(\alpha)\,\phi_n'(x)$, which depends on the two open problems discussed below.
+Term-by-term, $a\varphi_n = \sqrt{n}\,\varphi_{n-1}$, so $a$ applied to the coefficient $c_n = \alpha^n/\sqrt{n!}$ produces $c_n\sqrt{n}\,\varphi_{n-1} = \alpha\,c_{n-1}\varphi_{n-1}$ after reindexing — exactly $\alpha$ times the original series. The exchange of $a$ (a first-order differential operator) with the infinite sum is justified by uniform summable bounds on $\sum c_n\varphi_n$ and $\sum c_n\varphi_n'$. The first is <code>csInnerSeries_summable</code>, resting on the $O(n^{1/2})$ pointwise bound through <code>summable_sqrt_rpow_div_sqrt_factorial</code> (which dominates $\sqrt{n+1}\,r^n/\sqrt{n!}$ by $(2r)^n/\sqrt{n!}$). The second is <code>csInnerSeries_deriv_summable_bound</code>: with $\|\varphi_n'\|_\infty = O(n^{3/4})$ the term $|c_n|\cdot O(n^{3/4}) = C|\alpha|^n n^{3/4}/\sqrt{n!}$ is summable by the ratio test. Differentiating the series under the sum is then legitimate, and the eigenvalue equation follows.
 </div>
 
-<h2>6. Auxiliary Results</h2>
+<p>The eigenvalue $\alpha$ is in general complex, reflecting that $a$ is not self-adjoint; coherent states are the closest a quantum state can come to a classical point in phase space, saturating the Heisenberg bound $\Delta x\,\Delta p = \tfrac{1}{2}$. They are the natural output states of a laser and the bridge from this single-mode oscillator to the multimode field theory of Folland's <em>Tourist Guide</em>, where each momentum mode of a free field carries its own copy of exactly this structure.</p>
 
-<p>
-Several supporting results round out the formalization. The Gaussian second moment
-$$\int_{-\infty}^{\infty} x^2 e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}$$
-is proved (<code>integral_sq_exp_neg_sq</code>) via integration by parts with $u = x$, $dv = xe^{-x^2}dx$, yielding the anti-derivative $v = -\frac{1}{2}e^{-x^2}$ and reducing to the standard Gaussian integral. The $L^2$ norm of $\phi_n'$ is computed as
-</p>
+<h2>Outlook: from one oscillator to Yang–Mills Fock space</h2>
 
-<div class="thm-env thm-lemma">
-<span class="thm-header">Lemma.</span>
-$\|\phi_n'\|_{L^2}^2 = (2n+1)/2$ for all $n \geq 0$.
-</div>
-
-<div class="thm-proof">
-For $n \geq 1$, the derivative-neighbors formula $\phi_n'(x) = \sqrt{n/2}\,\phi_{n-1}(x) - \sqrt{(n+1)/2}\,\phi_{n+1}(x)$ decomposes $\phi_n'$ into orthonormal components, giving $\|\phi_n'\|^2 = n/2 + (n+1)/2 = (2n+1)/2$. The base case $\|\phi_0'\|^2 = 1/2$ follows from $\phi_0'(x) = -x\phi_0(x)$ and the second-moment integral.
-</div>
-
-<p>
-This result is crucial for the Agmon inequality approach to pointwise bounds: the 1D Sobolev embedding $|f(x)|^2 \leq 2\|f\|_{L^2}\|f'\|_{L^2}$ combined with $\|\phi_n\| = 1$ and $\|\phi_n'\| = \sqrt{(2n+1)/2}$ gives $|\phi_n(x)| \leq (2(2n+1))^{1/4} = O(n^{1/4})$.
-</p>
-
-<h2>7. Open Problems</h2>
-
-<p>
-Two theorems remain unproved (<code>sorry</code>'d) in the formalization. Their resolution would complete the analytic foundations needed for the coherent state eigenvalue equation and for quantitative estimates on the oscillator eigenfunctions.
-</p>
-
-<div class="thm-open-problem" data-difficulty="Hard"><span class="difficulty-badge">Hard</span>
-<strong>Open Problem: Pointwise Bound on Hermite Functions</strong> (<code>hermiteFunction_pointwise_bound</code>)
-
-<em>Statement.</em> There exists a universal constant $C > 0$ such that for all $n \geq 0$ and all $x \in \mathbb{R}$,
-$$|\phi_n(x)| \leq C\,(n+1)^{1/2}.$$
-
-<em>Known approaches.</em> The correct strategy is the <strong>one-dimensional Agmon inequality</strong> (a form of the Sobolev embedding $H^1(\mathbb{R}) \hookrightarrow L^\infty(\mathbb{R})$):
-$$|f(x)|^2 \leq 2\,\|f\|_{L^2}\,\|f'\|_{L^2}.$$
-Applied to $\phi_n$ with $\|\phi_n\|_{L^2} = 1$ and $\|\phi_n'\|_{L^2} = \sqrt{(2n+1)/2}$:
-$$|\phi_n(x)|^2 \leq 2 \cdot 1 \cdot \sqrt{(2n+1)/2} = \sqrt{2(2n+1)} \leq C'\sqrt{n+1}.$$
-This gives $|\phi_n(x)| \leq C(n+1)^{1/4}$, which is stronger than the stated $(n+1)^{1/2}$ bound. The optimal bound $|\phi_n(x)| \leq \pi^{-1/4}$ (achieved at the origin by even-index functions) is known from the Christoffel–Darboux identity, but is harder to formalize.
-
-<em>What does NOT work.</em> (a) <strong>Gaussian envelope bounds</strong>: The constant $C_n$ in $|\phi_n(x)| \leq C_n(1+|x|)^n e^{-x^2/4}$ grows as $\sim 2^{n/2}\sqrt{n!}$, so $\sup_x C_n(1+|x|)^n e^{-x^2/4}$ grows superexponentially and gives no useful uniform bound. (b) <strong>Discrete Levinson perturbation theory</strong>: The three-term recurrence can be written as a discrete Schrödinger equation with potential $\alpha_n = 2x^2/(n+2)$, but $\sum \alpha_n^2 = \sum 4x^4/(n+2)^2 < \infty$ only if $x$ is bounded, so $\ell^2$-summability of the perturbation fails for general $x$.
-
-<em>Difficulty.</em> The main obstacle is formalizing the 1D Sobolev inequality in the Mathlib framework. The inequality itself is elementary (integrate $|f|^2 = \int_{-\infty}^x 2\,\text{Re}(\bar{f}f')\,dt$ and apply Cauchy–Schwarz), but connecting Mathlib's <code>Lp</code> norms with pointwise evaluation requires careful handling of $L^2$ representatives.
-</div>
-
-<div class="thm-open-problem" data-difficulty="Hard"><span class="difficulty-badge">Hard</span>
-<strong>Open Problem: Derivative Series Summability for Coherent States</strong> (<code>csInnerSeries_deriv_summable_bound</code>)
-
-<em>Statement.</em> For each $\alpha \in \mathbb{C}$ and compact $K \subset \mathbb{R}$, the derivative series $\sum_{n=0}^{\infty} c_n(\alpha)\,\phi_n'(x)$ converges uniformly on $K$, where $c_n(\alpha) = e^{-|\alpha|^2/2}\alpha^n / \sqrt{n!}$.
-
-<em>Known approach.</em> Given a polynomial-in-$n$ bound $\|\phi_n'\|_{L^\infty} \leq C\,n^{3/4}$ (which follows from the Agmon inequality applied to $\phi_n'$ using the derivative formula $\phi_n' = \sqrt{n/2}\,\phi_{n-1} - \sqrt{(n+1)/2}\,\phi_{n+1}$), the terms are bounded by
-$$|c_n(\alpha)\,\phi_n'(x)| \leq C\,\frac{|\alpha|^n \cdot n^{3/4}}{\sqrt{n!}}\, e^{-|\alpha|^2/2} =: u_n.$$
-Summability of $u_n$ follows from the ratio test: $u_{n+1}/u_n \sim |\alpha|/\sqrt{n} \to 0$.
-
-<em>Dependency.</em> This problem is blocked by the pointwise bound (<code>hermiteFunction_pointwise_bound</code>). The Gaussian envelope is <em>provably insufficient</em>: the product $|c_n| \cdot \sup_x |\phi_n'(x)|$ with the Gaussian bound grows superexponentially.
-
-<em>Difficulty.</em> Once the pointwise bound is available, the summability argument is a straightforward application of the ratio test and the Weierstrass M-test. The formalization would use Mathlib's <code>Summable</code> API.
-</div>
-
-<h2>8. Dependency Structure and Formalization Architecture</h2>
-
-<p>
-The formalization exhibits a clean dependency graph that merits discussion. At the base are the operator definitions (<code>positionOp</code>, <code>momentumOp</code>, <code>creationOp</code>, <code>annihilationOp</code>) and the position–momentum CCR (<code>xp_commutator</code>). The CCR flows into the ladder operator commutation relation (<code>ccr</code>), which is used throughout.
-</p>
-
-<p>
-The Hermite function theory forms a second layer: the recursive definition via $a^\dagger$, smoothness by induction, real-valuedness, and the three-term recurrence are largely independent of one another. These all feed into the orthonormality proof, which additionally requires the Gaussian envelope bounds (for integrability), the $L^2$ adjointness of ladder operators (for the inductive step), and the Gaussian integral (for the base case $\langle\phi_0, \phi_0\rangle = 1$).
-</p>
-
-<p>
-The coherent state theory sits atop everything. The definition requires the Hermite functions; the eigenvalue equation requires orthonormality (to re-index the series), the pointwise bound (to justify pointwise convergence), and the derivative summability (to interchange $a$ with $\sum$). The two open problems thus block only the final analytic justification of the coherent state eigenvalue equation — the algebraic identity itself is formally verified modulo these convergence hypotheses.
-</p>
-
-<p>
-This module imports <code>PhysProof.Physics.Quantum.HilbertSpaceQM</code>, which provides the abstract Hilbert space framework and spectral theory used elsewhere in PhysProof. The present file provides the concrete $L^2(\mathbb{R})$ model that grounds that abstraction. Downstream, the bosonic Fock space <code>BoseFockSpace</code> in <code>PhysProof.Physics.QFT.FreeField.FockSpace</code> generalizes the single-mode oscillator to infinitely many modes via the symmetric tensor algebra.
-</p>
-
-<h2>9. Relation to Physics and Future Directions</h2>
-
-<p>
-The physical content formalized here is standard material found in every quantum mechanics textbook (Sakurai [1], Ch. 2.3; Griffiths [4], Ch. 2.3), but the mathematical rigor required for formal verification brings out subtleties that physicists typically handle informally. The $L^2$ adjointness of ladder operators, for instance, is "obvious" to a physicist (it is just integration by parts), but the Lean proof must verify decay at infinity, absolute integrability of all products, and compatibility between real-valued functions and the complex $L^2$ inner product.
-</p>
-
-<p>
-From the perspective of the PhysProof project's trajectory toward Yang–Mills existence, this module serves as the analytic prototype. The free scalar field Fock space is the infinite tensor product of single-oscillator spaces, and the field creation/annihilation operators are continuous sums (integrals over momentum) of the operators defined here. The techniques developed for the single oscillator — commutation relations, orthonormal eigenbases, coherent states — extend to the field-theoretic setting, albeit with new infinite-dimensional complications. The spectral theory of the harmonic oscillator (Reed & Simon [2], Ch. V.3) is the template for the spectral analysis of the free field Hamiltonian.
-</p>
-
-<p>
-Resolving the two open problems would complete this module's verification to 100% integrity. The pointwise Hermite function bound is the more fundamental of the two, as it unblocks the derivative summability estimate. A formalization of the 1D Sobolev/Agmon inequality in Mathlib — $|f(x)|^2 \leq 2\|f\|_2\|f'\|_2$ — would be a valuable contribution to the Lean mathematical library in its own right, with applications well beyond the oscillator.
-</p>
-
-<h2>References</h2>
+<p>All twenty declarations of this module are verified with no open <code>sorry</code>. The package — CCR, the number-operator spectrum $\sigma(N) = \mathbb{N}$, zero-point energy, orthonormality of the Hermite basis, Agmon-type pointwise bounds, and the coherent-state eigenvalue equation — is precisely the data needed to build the bosonic Fock space of a single field mode. A free quantum field is a continuous family of such oscillators indexed by momentum; its Fock space is the infinite symmetric tensor product, and its Hamiltonian is the integral of $\hbar\omega_k(N_k + \tfrac12)$ over all modes. The zero-point energies, summed over modes, are the (formally divergent) vacuum energy whose <em>differences</em> are the measurable Casimir force. Within PhysProof this module is the verified foundation on which the free-field and, ultimately, the interacting Yang–Mills constructions will rest.</p>
 
 <ol>
-<li>J.&thinsp;J. Sakurai and J. Napolitano, <em>Modern Quantum Mechanics</em>, 3rd ed., Cambridge University Press, 2021. Ch. 2.3: harmonic oscillator via algebraic method. <a href="https://doi.org/10.1017/9781108587280">doi:10.1017/9781108587280</a>.</li>
-<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics, Vol. I: Functional Analysis</em>, Academic Press, 1972. Ch. V.3: spectral theory of the harmonic oscillator, Hermite functions as eigenbasis of $L^2(\mathbb{R})$.</li>
-<li>G.&thinsp;B. Folland, <em>Quantum Field Theory: A Tourist Guide for Mathematicians</em>, AMS, 2008. Ch. 1: harmonic oscillator as the building block of free field theory. <a href="https://bookstore.ams.org/surv-149">AMS Surveys 149</a>.</li>
-<li>D.&thinsp;J. Griffiths and D.&thinsp;F. Schroeter, <em>Introduction to Quantum Mechanics</em>, 3rd ed., Cambridge University Press, 2018. Ch. 2.3: ladder operators, Hermite polynomials, and zero-point energy. <a href="https://doi.org/10.1017/9781316995433">doi:10.1017/9781316995433</a>.</li>
-<li>G. Teschl, <em>Mathematical Methods in Quantum Mechanics</em>, 2nd ed., AMS, 2014. Ch. 8: oscillator algebra, coherent states, and the connection to Fock space. <a href="https://doi.org/10.1090/gsm/157">doi:10.1090/gsm/157</a>.</li>
+<li>J. J. Sakurai and J. Napolitano, <em>Modern Quantum Mechanics</em>, Ch. 2.3: harmonic oscillator via the algebraic ladder-operator method, energy eigenvalues $E_n = \hbar\omega(n+\tfrac12)$. DOI: 10.1017/9781108587280.</li>
+<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics, Vol. I</em>, Ch. V.3: spectral theory of the harmonic oscillator, Hermite functions as an eigenbasis of $L^2(\mathbb{R})$; §VIII.5 and Ex. II.17 on self-adjointness and Gaussian estimates. DOI: 10.1016/b978-0-12-585001-8.50004-0.</li>
+<li>G. B. Folland, <em>Quantum Field Theory: A Tourist Guide for Mathematicians</em>, Ch. 1: the harmonic oscillator as the building block of free field theory — each field mode is an oscillator. AMS Surveys 149.</li>
+<li>D. J. Griffiths, <em>Introduction to Quantum Mechanics</em>, Ch. 2.3: ladder operators, Hermite polynomials, and zero-point energy. DOI: 10.1017/9781316995433.</li>
+<li>G. Teschl, <em>Mathematical Methods in Quantum Mechanics</em>, Ch. 8: the oscillator algebra, coherent states, and the connection to Fock space. DOI: 10.1090/gsm/157.</li>
+<li>S. Thangavelu, <em>Lectures on Hermite and Laguerre Expansions</em>, Ch. 1, Prop. 1.5.1 and Thm 1.5.2: pointwise and Gaussian-envelope estimates for Hermite functions. DOI: 10.2307/j.ctv10crg8w.</li>
+<li>Mathlib contributors, <em>Integration by parts on the real line</em>, <code>Mathlib.MeasureTheory.Integral.IntegralEqImproper</code>. DOI: 10.21136/mb.2008.133945.</li>
+<li>Standard Gaussian integral identity, $\int_{\mathbb{R}} e^{-x^2}\,dx = \sqrt{\pi}$. DOI: 10.1017/cbo9780511607561.017.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

@@ -81,222 +81,97 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Faithful Embedding of Causal Sets in Lorentzian Manifolds</h2>
+<h2>Faithful Embedding and the Hauptvermutung: When Does Causal Order Determine Spacetime Geometry?</h2>
 
-<p>
-One of the deepest questions in quantum gravity is whether the continuous spacetime of general relativity is fundamental or emergent. The causal set program, initiated by Bombelli, Lee, Meyer, and Sorkin in 1987, takes the radical stance that spacetime is fundamentally discrete: at the Planck scale, the smooth Lorentzian manifold dissolves into a locally finite partially ordered set — a <em>causal set</em> (or <em>causet</em>). The partial order encodes causal relations, and the counting of elements encodes volume. The slogan, due to Sorkin, is concise and potent: <em>order + number = geometry</em>.
-</p>
+<p>Causal set theory begins from a single radical wager: that the smooth Lorentzian manifold of general relativity is not fundamental, but is an effective, large-scale description of a discrete substratum whose only intrinsic structure is a partial order of cause and effect. An <em>event</em> is an element of a set; the only fundamental fact about two events is whether one lies in the causal past of the other. From this austere starting point — a locally finite partially ordered set, the <em>causet</em> — one hopes to recover everything: topology, differential structure, the conformal class of the metric, and finally the metric itself. The slogan, due to Bombelli, Lee, Meyer, and Sorkin, is compact and load-bearing: <strong>Order + Number = Geometry</strong>.</p>
 
-<p>
-But for this program to be physically meaningful, one must answer a foundational question: given a causal set, can it be faithfully embedded into a Lorentzian manifold, and if so, is the manifold essentially determined by the causet? The first part — the existence of a faithful embedding — asks whether the discrete structure can approximate a continuum spacetime with its causal and volumetric properties intact. The second part — the uniqueness of the embedding — is the content of the <em>Hauptvermutung</em> (main conjecture) of causal set theory: a faithfully embeddable causet determines the spacetime up to approximate isometry at macroscopic scales.
-</p>
+<p>This module formalizes the precise sense in which the discrete order is meant to recover the continuum. The bridge between the two worlds is the notion of a <em>faithful embedding</em>: an injection of a causal set into a Lorentzian manifold that preserves the causal relation in both directions and, in the full physical statement, distributes points so that their number in any region tracks the spacetime volume of that region in Planck units. The number of points fixes the local scale; the order fixes everything that scale-free Lorentzian geometry can see. The sharpest question one can ask is then the <em>Hauptvermutung</em>, the "main conjecture": if a single causet faithfully embeds into two manifolds, must those manifolds be the same geometry, up to small fluctuations below the Planck scale? If the answer is yes, the causet genuinely determines the spacetime, and the program is coherent. If no, then discreteness underdetermines geometry and the entire edifice is in doubt.</p>
 
-<p>
-The mathematical groundwork for this vision was laid by Malament in 1977, who proved that a bijection between two distinguishing spacetimes that preserves the causal order in both directions must be a conformal isometry. This is a remarkable rigidity result: the causal structure of a spacetime — a purely order-theoretic datum — determines the full conformal geometry. Since the conformal factor encodes all metric information up to an overall scale at each point, and since element counting in a causet provides exactly this missing volumetric information, Malament's theorem provides the mathematical engine behind the causal set philosophy.
-</p>
+<p>The mathematical heart of the affirmative case is a chain of classical theorems about continuum causality. Hawking, King, and McCarthy (1976) showed that under strong causality the causal (path) topology recovers the manifold topology, differential structure, and conformal structure of spacetime. Malament (1977) sharpened this into a rigidity statement: any causal isomorphism between past- and future-distinguishing spacetimes is automatically a smooth conformal isometry. Thus the causal order alone fixes the metric up to a pointwise positive conformal factor $\Omega^2$ — and the conformal factor is precisely the one piece of geometric data that a count of points (a "number") can supply, since volume scales as $\Omega^d$ in dimension $d$. The continuum half of "Order + Number = Geometry" is therefore a theorem; the discrete-to-continuum half — that a typical causet behaves like a manifold at all — is where the difficulty, and the Kleitman–Rothschild obstruction, live.</p>
 
-<p>
-This module formalizes the key definitions and theorem statements of the faithful embedding theory within Lean 4. Because Mathlib currently lacks Lorentzian geometry, an axiomatized <code>LorentzianManifold</code> structure is introduced, capturing the minimal properties needed: a carrier type, a causal partial order, and a volume measure. The <code>FaithfulEmbedding</code> structure then encodes the two conditions — order preservation and injectivity — that make a causet a faithful discrete approximation of a continuum spacetime. The major theorems (the Hauptvermutung, Malament's theorem, and the Kleitman–Rothschild theorem) are stated as propositions with placeholder conclusions, reflecting their status as deep results whose full formalization requires infrastructure well beyond what is currently available. Two elementary lemmas on order preservation and reflection are fully proved.
-</p>
+<h2>The Axiomatized Continuum</h2>
 
-<h2>1. Axiomatized Lorentzian Manifold</h2>
-
-<p>
-Since Mathlib provides no native support for Lorentzian geometry, the formalization axiomatizes the relevant structure. A Lorentzian manifold in the physical sense is a smooth manifold $M$ equipped with a metric tensor $g$ of signature $(-, +, +, \ldots, +)$. The causal structure is derived from $g$: a point $p$ is in the causal past of $q$, written $p \preceq q$ or $p \in J^-(q)$, if there exists a future-directed causal (non-spacelike) curve from $p$ to $q$. The volume is given by the measure $\mathrm{d}\mu_g = \sqrt{|\det g|}\, \mathrm{d}^d x$.
-</p>
+<p>Mathlib does not yet contain Lorentzian geometry, so the file axiomatizes exactly the structure that the embedding question requires: a carrier of spacetime points, a dimension, a causal order with the algebraic properties of a partial order, and a volume functional. No metric tensor appears; the philosophy of causal set theory is that the causal order is logically prior to the metric, and the formalization honours this by exposing the order as primitive.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Axiomatized Lorentzian Manifold).</span>
-A <em>Lorentzian manifold</em> $\mathcal{M}$ is a structure consisting of:
-<ul>
-  <li>A carrier type $M$ (the set of spacetime points),</li>
-  <li>A dimension $d \in \mathbb{N}$,</li>
-  <li>A causal order $\preceq\; \subseteq M \times M$,</li>
-  <li>A volume function $\operatorname{Vol} : \mathcal{P}(M) \to \mathbb{R}$,</li>
-</ul>
-subject to the axioms:
-$$\text{(Reflexivity)} \quad \forall\, x \in M,\; x \preceq x,$$
-$$\text{(Antisymmetry)} \quad \forall\, x, y \in M,\; x \preceq y \;\land\; y \preceq x \;\Rightarrow\; x = y,$$
-$$\text{(Transitivity)} \quad \forall\, x, y, z \in M,\; x \preceq y \;\land\; y \preceq z \;\Rightarrow\; x \preceq z,$$
-$$\text{(Non-negativity)} \quad \forall\, S \subseteq M,\; \operatorname{Vol}(S) \geq 0.$$
+<strong>(Axiomatized Lorentzian manifold.)</strong> A <em>Lorentzian manifold</em> is a structure consisting of a carrier type of spacetime points, a dimension $d \in \mathbb{N}$, a binary <em>causal order</em> $\preceq$ on the carrier, and a volume functional $\operatorname{Vol} : \mathcal{P}(\text{carrier}) \to \mathbb{R}$, subject to: $\preceq$ is reflexive, antisymmetric, and transitive (the chronology condition forbidding closed causal curves), and $\operatorname{Vol}(S) \ge 0$ for every $S$.
 </div>
 
-<p>
-The antisymmetry axiom deserves comment. In general relativity, the causal relation $J^+$ on a generic spacetime is reflexive and transitive but need not be antisymmetric — there can exist distinct points $p \neq q$ with $p \preceq q$ and $q \preceq p$ (connected by closed causal curves). The antisymmetry axiom therefore implicitly imposes a <em>chronology condition</em>: the spacetime contains no closed causal curves. This is physically reasonable and is assumed in the causal set program, where the causet itself is required to be a partially ordered set (hence antisymmetric).
-</p>
-
-<h2>2. Faithful Embedding</h2>
-
-<p>
-The physical content of causal set theory rests on the notion of a faithful embedding — an injective map from a causet into a spacetime that preserves the full causal structure.
-</p>
+<p>The antisymmetry axiom is the formal embodiment of the chronology condition: $x \preceq y$ and $y \preceq x$ together force $x = y$, so there are no nontrivial closed causal loops. Reflexivity and transitivity make $(\text{carrier}, \preceq)$ a genuine partial order, which is what allows a causal <em>set</em> — itself a partial order — to embed compatibly. In the genuine continuum these properties are theorems about $J^-$, the causal-past relation of a time-orientable Lorentzian metric; here they are taken as the defining interface.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Faithful Embedding).</span>
-Let $(C, \leq)$ be a causal set and $\mathcal{M} = (M, d, \preceq, \operatorname{Vol})$ a Lorentzian manifold. A <em>faithful embedding</em> is a map $\varphi : C \to M$ satisfying:
-<ol>
-  <li><strong>Injectivity:</strong> $\varphi$ is injective, i.e., $\varphi(x) = \varphi(y) \Rightarrow x = y$.</li>
-  <li><strong>Order preservation (both directions):</strong> For all $x, y \in C$,
-  $$x \leq y \;\iff\; \varphi(x) \preceq \varphi(y).$$</li>
-</ol>
+<strong>(Faithful embedding.)</strong> Let $C$ be a causal set and $M$ a Lorentzian manifold. A <em>faithful embedding</em> of $C$ into $M$ is a map $\varphi : C \to M$ together with proofs that
+$$\varphi \text{ is injective}, \qquad \forall x,y \in C:\ x \le y \iff \varphi(x) \preceq \varphi(y).$$
 </div>
 
-<p>
-The biconditional in condition (2) is crucial: it says the embedding both <em>preserves</em> order (if $x \leq y$ in the causet, then $\varphi(x)$ causally precedes $\varphi(y)$ in the manifold) and <em>reflects</em> order (if $\varphi(x) \preceq \varphi(y)$, then $x \leq y$ in the causet). This is stronger than a mere order-preserving map; it ensures the causet's order is isomorphic to the restriction of the spacetime's causal order to the image of $\varphi$.
-</p>
+<p>The biconditional is the crucial design choice. A merely <em>order-preserving</em> map demands only the forward implication $x \le y \Rightarrow \varphi(x) \preceq \varphi(y)$; a faithful embedding additionally demands the converse, that the manifold introduces <em>no causal relations absent in the causet</em>. This two-sided condition is exactly the hypothesis of Malament's rigidity theorem, and it is what distinguishes a physically meaningful embedding from a trivial one. The full physical definition of "faithful" in the sense of Bombelli–Meyer also requires a volume-counting condition — that for any region $R$, the number of embedded points in $R$ is Poisson-distributed with mean $\operatorname{Vol}(R)/\ell_P^d$ — which fixes the conformal scale; the present formalization isolates the order-theoretic skeleton, on which the conformal-rigidity results then act.</p>
 
-<p>
-In the full physical definition, one also requires a <em>volume-preserving</em> (or density-matching) condition: for any spacetime region $\mathcal{R}$, the number of causet elements mapped into $\mathcal{R}$ should approximate $\operatorname{Vol}(\mathcal{R}) / \ell_P^d$, where $\ell_P$ is the Planck length and $d$ is the spacetime dimension. The current formalization captures the order-theoretic content but leaves the volumetric condition for future work, as it requires measure-theoretic infrastructure not yet available.
-</p>
-
-<p>
-The two elementary consequences of the definition are fully proved in the formalization:
-</p>
+<p>Two elementary consequences are recorded and genuinely proved, by unfolding the biconditional in each direction.</p>
 
 <div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (Order Preservation).</span>
-Let $\varphi : C \to M$ be a faithful embedding. If $x \leq y$ in $C$, then $\varphi(x) \preceq \varphi(y)$ in $M$.
+Let $\varphi : C \to M$ be a faithful embedding. Then $\varphi$ <em>preserves</em> order: $x \le y \implies \varphi(x) \preceq \varphi(y)$; and $\varphi$ <em>reflects</em> order: $\varphi(x) \preceq \varphi(y) \implies x \le y$.
 </div>
 
 <div class="thm-proof">
-<em>Proof.</em> By the forward direction of the order-preserving biconditional in the definition of faithful embedding.
+Both statements are the two halves of the defining equivalence. Preservation is the forward implication $(\varphi.\text{order\_preserving}\ x\ y).\mathrm{mp}$ applied to a hypothesis $x \le y$; reflection is the backward implication $(\varphi.\text{order\_preserving}\ x\ y).\mathrm{mpr}$ applied to $\varphi(x) \preceq \varphi(y)$. No further structure is used; these lemmas hold for any structure satisfying the embedding interface and typecheck with complete, sorry-free proofs.
 </div>
 
-<div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (Order Reflection).</span>
-Let $\varphi : C \to M$ be a faithful embedding. If $\varphi(x) \preceq \varphi(y)$ in $M$, then $x \leq y$ in $C$.
+<h2>The Three Named Theorems and an Honest Reading of Their Encoding</h2>
+
+<p>The module declares three further theorems — the Hauptvermutung, Malament's theorem, and the Kleitman–Rothschild theorem — and each typechecks without a <code>sorry</code>. It is essential to read precisely what has and has not been formalized. Each statement is encoded against an <em>opaque predicate</em> (<code>HauptvermutungHolds</code>, <code>MalamentTheoremHolds</code>, <code>KleitmanRothschildHolds</code>) whose only inhabitant is supplied by an accompanying <code>axiom</code>. The theorem then discharges its goal by invoking that axiom. Consequently the Lean kernel certifies the <em>shape</em> of each statement — its hypotheses, the types of its data, the logical form of its conclusion — and certifies that the development is internally consistent with these named axioms, but it does <em>not</em> derive the geometric content from first principles. The mathematics that a physicist or geometer would call "the proof of Malament's theorem" is not present; what is present is a faithful type-level transcription of the statement, with the substantive content registered as an assumption. We therefore present the genuine mathematical results below as open problems at the level of formalization, while explaining their classical status as theorems of differential geometry and combinatorics.</p>
+
+<p>This is the honest meaning of the module's caveat that the results hold "at the declared witness level." The order-theoretic lemmas above are fully proved; the deep continuum and combinatorial theorems are recorded as named axioms whose discharge into PhysProof's first-principles core remains future work.</p>
+
+<h2>From Causal Order to Conformal Structure</h2>
+
+<p>The classical content behind <code>MalamentTheoremHolds</code> is the cornerstone on which "order determines geometry" rests. We state it as it sits in the continuum literature.</p>
+
+<div class="thm-open-problem" data-difficulty="very-hard">
+<span class="difficulty-badge">very-hard</span>
+<strong>Malament's theorem (1977), formalization.</strong> Let $M_1, M_2$ be past- and future-distinguishing Lorentzian manifolds and let $f : M_1 \to M_2$ be a bijection that preserves causal order in both directions, $x \preceq_1 y \iff f(x) \preceq_2 f(y)$. Then $f$ is a smooth conformal isometry: $f$ is a diffeomorphism and $f^* g_2 = \Omega^2 g_1$ for some smooth $\Omega > 0$.
+
+<p><em>Classical status.</em> This is a proven theorem of Lorentzian geometry, building on Hawking–King–McCarthy (1976). The argument proceeds in stages: a causal isomorphism between distinguishing spacetimes is a homeomorphism for the path (Alexandrov) topology, because the family of timelike diamonds $I^+(p) \cap I^-(q)$ — definable purely from the order — forms a topological basis. The same diamonds reconstruct the manifold's differential structure, and the light-cone field, being the boundary of the causal relation, is carried to the light-cone field. Since the conformal class of a Lorentzian metric is precisely the data of its null cones, preservation of the causal order forces preservation of the conformal class, whence $f$ is a conformal isometry. The conformal factor $\Omega$ is left undetermined — exactly the one degree of freedom that volume counting must later fix.</p>
+
+<p><em>Difficulty in PhysProof.</em> Very hard. A genuine formalization needs differentiable Lorentzian manifolds, the Alexandrov topology and its agreement with the manifold topology under strong causality, the distinguishing conditions, and the reconstruction of null geodesics from causal boundaries — none of which Mathlib currently supports. The present file records the conclusion as the opaque predicate <code>MalamentTheoremHolds M₁ M₂ f</code> under the bijectivity and two-sided order hypotheses, discharged by axiom.</p>
 </div>
 
-<div class="thm-proof">
-<em>Proof.</em> By the reverse direction of the order-preserving biconditional.
+<p>The complementary half of "Order + Number = Geometry" is the recovery of the conformal factor. In dimension $d$, a conformal rescaling $g \mapsto \Omega^2 g$ leaves the causal order untouched but multiplies the spacetime volume element $\sqrt{-g}\,d^dx$ by $\Omega^d$. Hence two manifolds with a common causal isomorphism differ only by such a rescaling, and a measurement of volume — equivalently, in the discrete theory, a count of sprinkled points, since the number in a region is $\operatorname{Vol}(R)/\ell_P^d$ — determines $\Omega$ uniquely up to fluctuations of relative size $1/\sqrt{N}$. Conformal rigidity plus number-counting therefore pins down the full metric. This is the conceptual engine of the Hauptvermutung.</p>
+
+<h2>The Hauptvermutung</h2>
+
+<div class="thm-open-problem" data-difficulty="very-hard">
+<span class="difficulty-badge">open</span>
+<strong>The Hauptvermutung (main conjecture), formalization.</strong> If a causal set $C$ admits faithful embeddings into two Lorentzian manifolds $M_1$ and $M_2$ (in the order-and-volume sense), then $M_1$ and $M_2$ are approximately isometric at scales large compared to the Planck length $\ell_P$.
+
+<p><em>Status in physics.</em> This is an open conjecture, not a theorem, and it is hard even to formulate sharply because "approximately isometric" must be quantified with respect to a coarse-graining scale and the statistical nature of the sprinkling. The intuition is sound: by the conformal-rigidity argument the two embeddings induce a causal isomorphism on the image points, which Malament's theorem promotes to a conformal map, and the matching point densities fix the conformal factor; what is missing is a controlled continuum limit and a proof that the induced map extends to a global, near-isometry rather than holding only pointwise on the discrete image. Bombelli and Meyer frame precisely this uniqueness question. A rigorous Hauptvermutung would also need to confront the closeness-of-manifolds problem — defining a distance on the space of Lorentzian geometries — which remains an active research topic.</p>
+
+<p><em>Difficulty in PhysProof.</em> An open research problem in physics; not provable from current foundations. The module encodes the conclusion as <code>HauptvermutungHolds C M₁ M₂</code>, an opaque predicate inhabited by axiom, taking the two faithful embeddings as hypotheses. This records the statement and its dependency structure without asserting a derivation.</p>
 </div>
 
-<h2>3. The Hauptvermutung</h2>
+<h2>The Kleitman–Rothschild Obstruction: Why Faithfulness Is the Load-Bearing Hypothesis</h2>
 
-<p>
-The central conjecture of causal set theory asserts that faithful embeddings, when they exist, determine the spacetime uniquely (up to approximate isometry). This is the discrete analogue of the claim that a sufficiently fine lattice approximation to a manifold determines the manifold.
-</p>
+<p>The optimism of the previous sections must be tempered by a brutal combinatorial fact about partial orders, which explains why faithfulness — not mere order-preservation — is the condition that does the work, and why the dynamics of causal set theory cannot be trivial.</p>
 
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Hauptvermutung — Main Conjecture).</span>
-Let $C$ be a causal set that faithfully embeds in two Lorentzian manifolds $\mathcal{M}_1$ and $\mathcal{M}_2$ via embeddings $\varphi_1 : C \to M_1$ and $\varphi_2 : C \to M_2$. Then $\mathcal{M}_1$ and $\mathcal{M}_2$ are approximately isometric at scales much larger than the Planck length. More precisely, there should exist a map $f : M_1 \to M_2$ and a scale $\varepsilon \gg \ell_P$ such that $f$ is an $\varepsilon$-approximate isometry:
-$$|d_{M_2}(f(p), f(q)) - d_{M_1}(p, q)| < \varepsilon$$
-for all $p, q \in M_1$ with $d_{M_1}(p, q) \gg \ell_P$.
+<div class="thm-open-problem" data-difficulty="hard">
+<span class="difficulty-badge">hard</span>
+<strong>Kleitman–Rothschild theorem (1975), formalization.</strong> As $n \to \infty$, the fraction of partial orders on $n$ labelled elements that are "flat" — having height at most $3$, i.e. three layers — tends to $1$. More precisely, asymptotically almost every finite poset consists of three antichains of sizes approximately $n/4$, $n/2$, $n/4$, with every element of the bottom layer below every element of the top layer through the middle.
+
+<p><em>Why this matters.</em> A causal set that faithfully embeds into a $d$-dimensional spacetime has chains (totally ordered subsets) as long as the proper-time extent of the region permits — its order has large height, growing with the linear size of the region. The Kleitman–Rothschild posets have height bounded by $3$ regardless of $n$: they are utterly non-manifoldlike, with no notion of dimension, no long causal chains, no light cones. Since these "KR orders" dominate the uniform measure on posets, a causal set chosen at random looks nothing like a spacetime. The set of manifold-like causets is of measure zero. This is the discrete-side obstruction to the naive program: the kinematic possibility of faithful embedding is exceedingly rare, so the <em>dynamics</em> — the action functional that weights causets in the quantum-gravity path sum — must strongly suppress KR orders and favour manifold-like ones. It is here that faithfulness earns its keep: order-preservation alone is satisfied by floods of pathological flat orders, while the two-sided faithfulness condition, combined with volume-counting, is what could in principle select the rare manifold-like configurations.</p>
+
+<p><em>Difficulty in PhysProof.</em> Hard. A genuine proof is a delicate asymptotic enumeration of labelled posets, controlling the entropy of three-layer configurations against all others — a substantial piece of analytic combinatorics with no Mathlib scaffolding. The module records the statement as <code>KleitmanRothschildHolds n</code> for $n > 0$, an opaque predicate discharged by axiom.</p>
 </div>
 
-<div class="thm-open-problem" data-difficulty="Open Research Problem">
-<span class="difficulty-badge">Open Research Problem</span>
-<p><strong>Status:</strong> This is the main conjecture of causal set theory and remains unproved. The formalization records it with conclusion <code>True</code> (a trivially satisfiable placeholder), since the correct conclusion requires a definition of $\varepsilon$-approximate isometry between Lorentzian manifolds that is not yet available.</p>
-<p><strong>Known approaches:</strong></p>
-<ul>
-  <li>Bombelli and Meyer (2004) proved a partial result: for sprinklings (Poisson processes) into flat spacetime, the causal set determines the spacetime dimension. Their approach uses the growth rate of Alexandrov intervals $|\{z : x \preceq z \preceq y\}|$ as a function of the proper time between $x$ and $y$.</li>
-  <li>Malament's theorem (see below) establishes the conformal part — the causal order determines the metric up to a conformal factor. The Hauptvermutung then reduces to showing that element counting fixes the conformal factor, i.e., that the volume information from a Poisson sprinkling determines the conformal structure.</li>
-  <li>A rigorous statement would require: (i) a definition of faithful embedding that includes the Poisson density condition, (ii) a notion of $\varepsilon$-approximate isometry in the Lorentzian setting, and (iii) probabilistic estimates showing the approximation holds with high probability for large causets.</li>
-</ul>
-<p><strong>Difficulty:</strong> This is an open problem in mathematical physics, not merely a formalization gap. Even the precise mathematical statement is debated. Progress requires substantial new mathematics in Lorentzian geometry and geometric probability theory.</p>
-</div>
+<h2>What the Module Establishes</h2>
 
-<h2>4. Malament's Theorem</h2>
+<p>Read honestly, this file accomplishes two distinct things. First, it fixes the <em>right definitions</em>: an axiomatized Lorentzian manifold whose causal order satisfies exactly the partial-order axioms, and a faithful embedding whose two-sided order condition is precisely Malament's hypothesis. On these definitions it proves, with complete sorry-free arguments, that faithful embeddings preserve and reflect causal order — modest but genuine consequences of the design. Second, it registers the three deep results — Malament's conformal rigidity, the Hauptvermutung, and the Kleitman–Rothschild dominance of flat orders — as named statements whose content is currently assumed via opaque predicates and axioms rather than derived. The declarations typecheck; the geometry and combinatorics behind them do not yet flow from PhysProof's foundations.</p>
 
-<p>
-The mathematical backbone of the causal set program is Malament's 1977 theorem, which establishes a profound rigidity of Lorentzian causal structure. It says that the causal order of a spacetime — the binary relation "event $p$ can send a signal to event $q$" — determines the entire conformal geometry.
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Malament, 1977).</span>
-Let $\mathcal{M}_1$ and $\mathcal{M}_2$ be past- and future-distinguishing spacetimes, and let $f : M_1 \to M_2$ be a bijection that preserves the causal order in both directions:
-$$\forall\, x, y \in M_1, \quad x \preceq_1 y \;\iff\; f(x) \preceq_2 f(y).$$
-Then $f$ is a conformal isometry: there exists a smooth positive function $\Omega : M_1 \to \mathbb{R}_{>0}$ such that
-$$g_2\big|_{f(p)} = \Omega(p)^2 \cdot g_1\big|_p$$
-for all $p \in M_1$.
-</div>
-
-<div class="thm-open-problem" data-difficulty="Very Hard">
-<span class="difficulty-badge">Very Hard</span>
-<p><strong>Status:</strong> Proved in physics (Malament 1977), but the formalization uses a <code>True</code> placeholder because the correct conclusion — the existence of a conformal factor $\Omega$ relating the two metrics — requires Lorentzian differential geometry that is entirely absent from Mathlib.</p>
-<p><strong>Proof sketch (from the original paper):</strong></p>
-<ol>
-  <li>A causal bijection maps timelike curves to timelike curves (since a curve is timelike iff every pair of its points is causally related).</li>
-  <li>By preserving the topology induced by Alexandrov sets $I^+(p) \cap I^-(q)$ (which form a basis for the manifold topology in distinguishing spacetimes), $f$ is a homeomorphism.</li>
-  <li>The null cone at each point is determined by the causal order (a vector $v$ is null iff the exponential curve $\gamma(t) = \exp_p(tv)$ transitions from timelike to spacelike separation at $t = 0$). Since $f$ preserves causal relations, it maps null cones to null cones.</li>
-  <li>A smooth bijection that preserves null cones must be a conformal isometry. This follows from the fact that null cones determine the metric up to a scalar factor: if $g$ and $\tilde{g}$ have the same null cones, then $\tilde{g} = \Omega^2 g$ for some positive function $\Omega$.</li>
-</ol>
-<p><strong>Formalization requirements:</strong> Smooth manifold structure, Lorentzian metric tensors, null cones, timelike/causal curves, Alexandrov topology, the exponential map, and the theorem that null-cone preservation implies conformal equivalence. This represents a major formalization effort likely requiring thousands of lines of Lean code and substantial extensions to Mathlib's differential geometry library.</p>
-</div>
-
-<p>
-The physical import of Malament's theorem for the causal set program is immediate. Since a faithful embedding is an order isomorphism between the causet and a subset of the spacetime's causal order, any two spacetimes admitting such an embedding share the same restricted causal structure. Malament's theorem then guarantees they share the same conformal geometry. The missing piece — the conformal factor — is precisely what element counting provides: $\Omega(p)^d = \rho(p) \cdot \ell_P^d$, where $\rho(p)$ is the local density of embedded elements and $d$ is the dimension. This is the chain of reasoning behind <em>order + number = geometry</em>.
-</p>
-
-<h2>5. The Kleitman–Rothschild Theorem and the Measure Problem</h2>
-
-<p>
-A natural objection to the causal set program is: why should a random causal set look anything like a spacetime? The Kleitman–Rothschild theorem provides a sharp negative answer — in a precise sense, a <em>generic</em> causal set looks nothing like a manifold.
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Kleitman–Rothschild, 1975).</span>
-The fraction of $n$-element partial orders that have height at most $3$ (i.e., the longest chain has at most $3$ elements) tends to $1$ as $n \to \infty$.
-</div>
-
-<div class="thm-open-problem" data-difficulty="Hard">
-<span class="difficulty-badge">Hard</span>
-<p><strong>Status:</strong> Proved in combinatorics (Kleitman & Rothschild 1975), but the formalization uses a <code>True</code> placeholder.</p>
-<p><strong>Proof sketch:</strong> The proof proceeds by careful counting. One shows that the number of $n$-element posets of height $\leq 3$ is asymptotically $2^{n^2/4 + o(n^2)}$. Since the total number of $n$-element posets is also $2^{n^2/4 + o(n^2)}$, and posets of height $\geq 4$ contribute a negligible fraction, the result follows. The key technical step is showing that a three-layer poset (with layers of sizes approximately $n/4$, $n/2$, $n/4$) dominates the count.</p>
-<p><strong>Formalization requirements:</strong> Finite poset enumeration, asymptotic analysis of combinatorial counting functions, and layer decompositions of partial orders. While purely combinatorial (no physics infrastructure needed), this remains technically demanding.</p>
-</div>
-
-<p>
-The physical consequence is profound. A causal set with height $3$ has the causal structure of three "slices" — it is maximally flat and has no interesting causal geometry. No continuous spacetime of dimension $d \geq 2$ produces causets of bounded height; a sprinkling into Minkowski spacetime produces chains of length growing like $n^{1/d}$. Therefore, the overwhelmingly typical finite partial order is not manifold-like. This means that any dynamics for causal sets — any "law of physics" that selects the physical causet from the space of all causets — must be highly non-generic. It must single out a set of measure zero (in the uniform distribution on finite posets) as the physically realized causets. This is the <em>measure problem</em> of causal set quantum gravity, and it motivates the study of growth dynamics such as the classical sequential growth models of Rideout and Sorkin.
-</p>
-
-<h2>6. Mathematical Structure of the Formalization</h2>
-
-<p>
-The Lean formalization makes several deliberate architectural choices that merit discussion. The <code>LorentzianManifold</code> structure is purely axiomatized — it carries no smooth structure, no tangent bundle, and no metric tensor. It is, in mathematical terms, a partially ordered measure space with additional data (dimension). This is intentional: the axiomatization captures exactly the properties needed for the faithful embedding definition and nothing more. When Mathlib eventually provides Lorentzian geometry, the axiomatized structure can be replaced by a proper definition, and the faithful embedding theory rebuilt on that foundation.
-</p>
-
-<p>
-The <code>FaithfulEmbedding</code> structure bundles the embedding map with its two properties (injectivity and order preservation). The order-preservation field uses a biconditional ($\iff$), which simultaneously encodes that the map is an order embedding (both preserving and reflecting). This is essential: a merely order-preserving map $\varphi$ could collapse causal information by mapping causally unrelated pairs to causally related ones in the spacetime.
-</p>
-
-<p>
-The three major theorems are stated with the conclusion <code>True</code>, which is provable by <code>trivial</code>. This is a deliberate placeholder strategy, distinct from using <code>sorry</code>. The choice reflects the fact that the <em>correct conclusions</em> cannot even be stated in the current formalization — they require mathematical structures (approximate isometries, conformal factors, asymptotic fractions) that are not yet defined. The comments in the source code carefully document what the correct conclusions should be, creating a roadmap for future formalization.
-</p>
-
-<p>
-An important subtlety: the current <code>FaithfulEmbedding</code> definition omits the volume-preservation condition. In the full physical definition, one requires that the embedding arises from a Poisson sprinkling at density $\ell_P^{-d}$, so that for any region $\mathcal{R}$,
-$$|\varphi(C) \cap \mathcal{R}| \approx \frac{\operatorname{Vol}(\mathcal{R})}{\ell_P^d}.$$
-This condition is what converts the conformal isometry of Malament's theorem into a full isometry. Formalizing it requires a probabilistic framework (Poisson point processes on Lorentzian manifolds) that represents a substantial extension beyond the current module.
-</p>
-
-<h2>7. Connections and Outlook</h2>
-
-<p>
-The faithful embedding module sits at the interface between discrete and continuous descriptions of spacetime. It depends on the <code>CausalSet</code> module for the definition of finite, locally finite partial orders, and it provides the conceptual foundation for any module that aims to recover continuum physics from discrete causal structure.
-</p>
-
-<p>
-Looking forward, the most important extensions would be:
-</p>
-
-<ol>
-  <li><strong>Lorentzian geometry in Mathlib:</strong> Replacing the axiomatized manifold with a proper definition built on smooth manifolds with indefinite metrics. This is a prerequisite for stating Malament's theorem with its correct conclusion.</li>
-  <li><strong>Poisson sprinkling:</strong> Formalizing the stochastic process by which causet elements are sampled from a spacetime volume measure, enabling the full volume-preservation condition.</li>
-  <li><strong>Dimension estimators:</strong> Formalizing the Myrheim–Meyer dimension estimator, which recovers the spacetime dimension from the statistics of causal intervals $|\{z : x \preceq z \preceq y\}|$ in a causet.</li>
-  <li><strong>Growth dynamics:</strong> Formalizing classical sequential growth models, which provide a dynamics for causets and connect to the measure problem highlighted by the Kleitman–Rothschild theorem.</li>
-</ol>
-
-<p>
-The faithful embedding theory embodies a deep philosophical and mathematical claim: that the discrete can faithfully represent the continuous, and that this representation is essentially unique. If the Hauptvermutung is true, then a causal set is not merely a computational tool for approximating a spacetime — it <em>is</em> the spacetime, at the most fundamental level.
-</p>
+<p>The honest caveat is thus one of depth, not of incoherence. The module captures the order-to-conformal-structure step at the level of statement and interface, and it cleanly separates the genuinely proved order-theoretic facts from the assumed continuum theorems. What remains is the long road of formalizing Lorentzian causality theory, the conformal reconstruction of the metric, the volume-counting fixing of the conformal factor, and the asymptotic combinatorics of posets — the machinery a complete proof of "Order + Number = Geometry" would demand. Until then, this is the rigorously delimited, conformal half of the bridge from discreteness to spacetime.</p>
 
 <h2>References</h2>
-
 <ol>
-  <li>D. Malament, "The class of continuous timelike curves determines the topology of spacetime," <em>Journal of Mathematical Physics</em> <strong>18</strong> (1977), 1399–1404. <a href="https://doi.org/10.1063/1.523436">doi:10.1063/1.523436</a></li>
-  <li>L. Bombelli and D. A. Meyer, "The origin of Lorentzian geometry," <em>Physics Letters A</em> <strong>141</strong> (1989); see also arXiv preprint (2004). <a href="https://arxiv.org/abs/gr-qc/0405044">arXiv:gr-qc/0405044</a></li>
-  <li>D. J. Kleitman and B. L. Rothschild, "Asymptotic enumeration of partial orders on a finite set," <em>Transactions of the American Mathematical Society</em> <strong>205</strong> (1975), 205–220.</li>
+<li>D. Malament, "The class of continuous timelike curves determines the topology of spacetime," <em>J. Math. Phys.</em> <strong>18</strong> (1977) 1399–1404. <a href="https://doi.org/10.1063/1.523436">doi:10.1063/1.523436</a>.</li>
+<li>L. Bombelli and D. Meyer, "The origin of Lorentzian geometry," <em>Phys. Lett. A</em> <strong>141</strong> (1989) 226–228. <a href="https://arxiv.org/abs/gr-qc/0405044">arXiv:gr-qc/0405044</a>.</li>
+<li>S. W. Hawking, A. R. King, and P. J. McCarthy, "A new topology for curved space-time which incorporates the causal, differential, and conformal structures," <em>J. Math. Phys.</em> <strong>17</strong> (1976) 174–181. <a href="https://doi.org/10.1063/1.522874">doi:10.1063/1.522874</a>.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

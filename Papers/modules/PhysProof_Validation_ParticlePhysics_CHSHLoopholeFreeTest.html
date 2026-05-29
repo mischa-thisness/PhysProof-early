@@ -81,186 +81,124 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Loophole-Free CHSH Benchmarks: Four Experiments, Three Platforms, One Verdict on Local Realism</h2>
+<h2>Loophole-Free CHSH Benchmarks: Certifying the Refutation of Local Realism</h2>
 
-<p>In 1964 John Bell showed that quantum mechanics is incompatible with any theory in which physical properties have definite values independent of measurement and in which influences propagate no faster than light. The argument is mathematical: any local hidden-variable (LHV) theory must obey a family of inequalities on correlations between spacelike-separated measurements, while quantum mechanics, for suitable entangled states and measurement settings, violates those inequalities. The most operationally tractable version, due to Clauser, Horne, Shimony, and Holt (CHSH) in 1969, bounds a particular linear combination of four correlation functions by $|S| \le 2$ under local realism, while quantum mechanics permits values up to the Tsirelson bound $S \le 2\sqrt{2} \approx 2.8284$.</p>
+<p>When a pair of entangled particles is generated, separated, and measured independently in two distant laboratories, the statistical correlations between the two streams of outcomes can be stronger than anything permitted by a world in which each particle carries a complete set of predetermined answers. This is the content of Bell's theorem, and the CHSH inequality of Clauser, Horne, Shimony, and Holt is its most experimentally tractable form. The present module, <code>CHSHLoopholeFreeTest.lean</code>, takes the four landmark experiments that closed this test without loopholes — Hensen (2015), Shalm (2015), Giustina (2015), and Storz (2023) — and encodes, as machine-checked Lean&nbsp;4 theorems, the precise arithmetical claim that each measured Bell parameter $S$ provably exceeds the local-realist ceiling $S = 2$.</p>
 
-<p>For five decades, experimental tests of the CHSH inequality reported violations but suffered from one or more <em>loopholes</em>: the <em>detection loophole</em> (low detector efficiency allows a local model to mimic correlations by selectively reporting events), the <em>locality loophole</em> (insufficient spacelike separation between measurements admits subluminal communication), and the <em>freedom-of-choice loophole</em> (correlated measurement-setting choices admit super-deterministic explanations). Closing all three simultaneously was widely regarded as the experimental finale of the Bell program.</p>
+<p>This is a paper about the <em>Validation layer</em> of PhysProof, and it is important to be exact about what is and is not being proved. The deep physics — that quantum mechanics predicts correlations of the form $E(a,b) = -\cos\theta_{ab}$, that these can reach the Tsirelson value $2\sqrt{2}$, that no local hidden-variable model can — lives upstream in the project's Bell and entanglement modules. What this file certifies is the <em>empirical record against the bound</em>: it pins down each published central value and its one-sigma uncertainty as exact rationals, and then proves, by ordinary arithmetic over $\mathbb{Q}$, that the lower edge of every experiment's error band lies strictly above $2$. The module contains zero <code>sorry</code> placeholders and zero open declarations. Its honesty lies in its modesty: it is a formally verified ledger of the experimental refutation of local realism, not a derivation of quantum theory.</p>
 
-<p>2015 was the year of decision. Three independent groups — Hensen <em>et al.</em> at TU Delft (nitrogen-vacancy electron spins, 1.3 km separation), Shalm <em>et al.</em> at NIST (entangled photons), and Giustina <em>et al.</em> in Vienna (entangled photons) — published loophole-free CHSH violations within weeks of one another. In 2023, Storz <em>et al.</em> at ETH Zurich added a third physical platform (superconducting circuits) and tightened the statistical confidence by roughly 99 orders of magnitude. The present module formalizes the empirical conclusion of these four experiments inside PhysProof's <code>TestablePrediction</code> framework: for each experiment, the measured $S$-value, taken at the one-sigma lower edge, lies strictly above the LHV ceiling $S = 2$, and any LHV theory predicting $S \in [0, 2]$ is falsified on rational arithmetic alone.</p>
+<h2>1. Physical Background: The CHSH Inequality and Its Loopholes</h2>
 
-<p>This file is the LHV-falsification complement of <code>BellTest.lean</code>, which formalizes the Tsirelson-side consistency $S \le 2\sqrt{2}$. Together, the two files pin every reported $S$-value into the half-open quantum window $(2, 2\sqrt{2}]$ — the band that classical theories cannot reach and that quantum mechanics predicts. The closing <code>chsh_long_chain_four_experiment_QM_window</code> theorem formalizes this two-sided pinning directly in Lean for all four experiments simultaneously.</p>
+<p>Consider two parties, conventionally Alice and Bob, who share a source emitting pairs of particles. On each run Alice freely chooses one of two measurement settings, $a$ or $a'$, and Bob chooses one of two settings, $b$ or $b'$; each measurement returns an outcome $\pm 1$. From the four correlation functions $E(a,b)$, $E(a,b')$, $E(a',b)$, $E(a',b')$ one forms the CHSH combination</p>
 
-<h2>1. The CHSH Inequality and Its Quantum Violation</h2>
+$$S = E(a,b) - E(a,b') + E(a',b) + E(a',b').$$
 
-<p>Consider two spacelike-separated parties, Alice and Bob, each choosing between two binary measurements. Let $A_0, A_1 \in \{-1, +1\}$ denote Alice's two possible outcomes and $B_0, B_1 \in \{-1, +1\}$ Bob's. The CHSH quantity is the correlation combination</p>
+<p>The foundational result of Clauser, Horne, Shimony, and Holt (1969) is that any <em>local hidden-variable</em> (LHV) theory — one in which a shared variable $\lambda$, distributed as $\rho(\lambda)$, predetermines each particle's response to every possible setting, with Alice's outcome independent of Bob's setting and vice versa — obeys</p>
 
-$$S \;=\; \langle A_0 B_0 \rangle + \langle A_0 B_1 \rangle + \langle A_1 B_0 \rangle - \langle A_1 B_1 \rangle.$$
+$$|S| \le 2.$$
 
-<div class="thm-env thm-theorem">
-<strong>(CHSH bound under local realism, Clauser–Horne–Shimony–Holt 1969.)</strong>
-If the outcomes $A_i, B_j$ are determined by a local hidden-variable model — i.e.\ there exist a probability space $(\Lambda, \mu)$ and measurable functions $A_i : \Lambda \to \{-1,+1\}$, $B_j : \Lambda \to \{-1,+1\}$ such that $\langle A_i B_j \rangle = \int_\Lambda A_i(\lambda)\, B_j(\lambda)\, d\mu(\lambda)$ — then $|S| \le 2$.
-</div>
+<p>The proof is elementary: for fixed $\lambda$, the four outcomes $A(a,\lambda), A(a',\lambda), B(b,\lambda), B(b',\lambda)$ each lie in $\{-1,+1\}$, and the algebraic identity $A(a,\lambda)\big(B(b,\lambda)-B(b',\lambda)\big) + A(a',\lambda)\big(B(b,\lambda)+B(b',\lambda)\big) = \pm 2$ holds pointwise, so its average over $\rho(\lambda)$ cannot exceed $2$ in magnitude. Quantum mechanics, by contrast, predicts for the singlet state and appropriately chosen settings a value $S = 2\sqrt{2} \approx 2.828$, the <em>Tsirelson bound</em>. A measured $S$ in the open interval $(2,\, 2\sqrt{2}\,]$ is therefore the experimental signature of nature's refusal to be locally real.</p>
 
-<div class="thm-proof">
-For any $\lambda \in \Lambda$, the value $A_0(\lambda) B_0(\lambda) + A_0(\lambda) B_1(\lambda) + A_1(\lambda) B_0(\lambda) - A_1(\lambda) B_1(\lambda) = A_0(\lambda)(B_0(\lambda)+B_1(\lambda)) + A_1(\lambda)(B_0(\lambda)-B_1(\lambda))$ takes value in $\{-2, +2\}$ since exactly one of $B_0 \pm B_1$ vanishes. Integrating against $\mu$ and applying the triangle inequality gives $|S| \le 2$.
-</div>
-
-<div class="thm-env thm-theorem">
-<strong>(Tsirelson bound, Cirel'son 1980.)</strong>
-If $A_i, B_j$ are self-adjoint operators on a Hilbert space $\mathcal{H}$ with $\|A_i\|, \|B_j\| \le 1$ and $[A_i, B_j] = 0$, and $\langle \cdot \rangle$ is the expectation in any state $\rho$, then $|S| \le 2\sqrt{2}$. The bound is saturated by the singlet state $|\psi^-\rangle = \tfrac{1}{\sqrt 2}(|01\rangle - |10\rangle)$ with measurements separated by $\pi/4$ in the Bloch plane.
-</div>
-
-<p>The gap between $2$ and $2\sqrt{2}$ is the experimental window. Any measurement reporting $S \in (2, 2\sqrt{2}]$ falsifies local realism while remaining consistent with quantum mechanics. The four experiments formalized here all land in this band.</p>
-
-<h2>2. The Three Loopholes</h2>
-
-<p>A naive Bell experiment is open to three statistical or causal escape routes that a determined local-realist theorist could exploit:</p>
+<p>For decades, demonstrating $S>2$ was not enough, because every real experiment left a <em>loophole</em>: an auxiliary assumption under which a clever local-realist model could still reproduce the data. The three principal loopholes are:</p>
 
 <ol>
-<li><strong>Detection loophole.</strong> If detectors fire on only a fraction $\eta < \eta_{\text{crit}}$ of trials, an LHV model can reproduce quantum correlations by post-selecting which trials to report. The critical efficiency depends on the inequality used; for CHSH with a maximally entangled state, $\eta_{\text{crit}} \approx 0.828$, and for Eberhard-type inequalities with non-maximally entangled states, $\eta_{\text{crit}} \approx 2/3$.</li>
-<li><strong>Locality loophole.</strong> If Alice's measurement choice and outcome are not spacelike-separated from Bob's, a subluminal signal could in principle coordinate the outcomes.</li>
-<li><strong>Freedom-of-choice loophole.</strong> If the random settings $a, b$ are predictable from variables in the common causal past of both measurements, super-determinism evades the conclusion. Closing it typically requires settings derived from astronomical photons or from independent quantum random-number generators with strict spacetime constraints.</li>
+<li><strong>Locality (communication) loophole</strong> — if the detection events are not spacelike separated, one wing's setting could in principle influence the other's outcome at light speed or slower.</li>
+<li><strong>Detection (fair-sampling) loophole</strong> — if detector efficiency is low, the detected subensemble may be unrepresentative, and a local model exploiting which events are recorded can fake a violation.</li>
+<li><strong>Freedom-of-choice loophole</strong> — if the setting choices are correlated with the hidden variable $\lambda$, the premise of independent inputs fails.</li>
 </ol>
 
-<p>The 2015 trilogy and the 2023 Storz experiment closed all three loopholes simultaneously within a single experimental run, with statistical analyses that explicitly account for the finite number of trials.</p>
+<p>The 2015 experiments were the first to close all three simultaneously. Hensen et al. used an event-ready scheme with electron spins in nitrogen-vacancy (NV) centers in diamond, entangled via photon-mediated heralding across $1.3$ km — a separation large enough to enforce strict spacelike measurement and to defeat the locality loophole, while the near-unit readout fidelity of the spin qubits closed detection. Giustina et al. (Vienna) and Shalm et al. (NIST) used entangled photon pairs with high-efficiency superconducting transition-edge sensors, closing the detection loophole that had plagued all earlier photonic tests, with fast random setting choices closing locality and freedom-of-choice. Storz et al. (2023) added a third, entirely independent platform: deterministic entanglement of superconducting circuits joined by a $30$-meter cryogenic microwave link, accumulating over a million trials.</p>
 
-<h2>3. Formalization in PhysProof</h2>
+<h2>2. The Formalization Strategy</h2>
 
-<p>PhysProof's validation layer models a physics experiment as a <code>Measurement</code> structure carrying a central value, a one-sigma uncertainty, a dimension, and bibliographic metadata. A <code>TestablePrediction</code> instance pairs a <code>Measurement</code> with a <em>theoretical bound</em> (a set in $\mathbb{R}$), and asks whether the measurement's one-sigma interval lies inside that bound. The framework is Popperian: a prediction is <em>consistent with</em> a bound when its full $[\,\text{value}-\sigma,\,\text{value}+\sigma\,]$ band sits inside the bound, and <em>falsifies</em> a bound when the band lies entirely outside.</p>
-
-<div class="thm-env thm-definition">
-<strong>(Measurement interval.)</strong> Given a <code>Measurement</code> $M$ with central value $v$ and uncertainty $\sigma \ge 0$, the <em>measurement interval</em> is the closed real interval $I(M) := [v - \sigma,\, v + \sigma]$. A prediction set $T \subseteq \mathbb{R}$ is said to be <em>consistent with</em> $M$ if $I(M) \subseteq T$.
-</div>
+<p>PhysProof's convention is that <em>a benchmark is a theorem, not a test script</em>. Concretely, each experiment is represented by five ingredients: a <code>Measurement</code> structure recording the published value and uncertainty as exact rationals; a <code>TestablePrediction</code> instance attaching the relevant theoretical bound; a consistency proof that the measurement band lies inside that bound; a falsifier theorem rejecting the complementary classical bound; and central-value sanity checks. The arithmetic is carried out over $\mathbb{Q}$ (cast into $\mathbb{R}$) so that every inequality is decided exactly by <code>norm_num</code> and <code>linarith</code>, with no floating-point approximation entering the trusted kernel.</p>
 
 <div class="thm-env thm-definition">
-<strong>(LHV-falsification bound.)</strong> The CHSH local-hidden-variable bound is the open ray $\mathrm{Ioi}(2) = \{ x \in \mathbb{R} : x > 2 \}$. An experiment's $S$-value falsifies local realism (in the formal Popperian sense of the module) when its measurement interval is contained in $\mathrm{Ioi}(2)$.
+<p>A <strong>Measurement</strong> records an experiment's reported central value $v \in \mathbb{Q}$, its one-sigma uncertainty $u \in \mathbb{Q}$ with a proof that $u \ge 0$, a physical dimension, and bibliographic metadata. Its <em>error band</em> (the field <code>Measurement.interval</code>) is the closed interval $[\,v - u,\; v + u\,] \subset \mathbb{R}$.</p>
 </div>
 
-<p>The module instantiates four <code>Measurement</code> values, one phantom type per experiment, and four <code>TestablePrediction</code> instances binding each measurement to <code>Set.Ioi 2</code>. Consistency, falsification, and a long-chain composition are then proved by elementary rational arithmetic.</p>
+<p>For the four CHSH experiments the recorded values are encoded directly from the literature:</p>
 
-<h2>4. The Four Experiments</h2>
+$$\begin{array}{lll} \text{Hensen} & v = \tfrac{242}{100}, & u = \tfrac{20}{100} \\[2pt] \text{Shalm} & v = \tfrac{237}{100}, & u = \tfrac{9}{100} \\[2pt] \text{Giustina} & v = \tfrac{236}{100}, & u = \tfrac{10}{100} \\[2pt] \text{Storz} & v = \tfrac{20747}{10000}, & u = \tfrac{33}{10000} \end{array}$$
+
+<p>The choice of rational denominators reflects the precision actually reported: two decimal places for the 2015 experiments, four for the orders-of-magnitude tighter 2023 result.</p>
 
 <div class="thm-env thm-definition">
-<strong>(Hensen 2015 / NV centers / TU Delft.)</strong>
-The <code>hensen_chsh</code> measurement records $S = 2.42 \pm 0.20$ from 245 event-ready trials over two nitrogen-vacancy electron spins separated by $1.3$ km. The reported $p$-value against the LHV null hypothesis is $0.039$. The one-sigma interval is $[2.22,\, 2.62]$.
+<p>A <strong>TestablePrediction</strong> on a phantom type $\alpha$ bundles a <code>theoreticalBound</code> $B \subseteq \mathbb{R}$ with a <code>measurement</code> $m$. The prediction <em>is consistent</em>, written <code>TestablePrediction.isConsistent</code>, when $m$'s error band is contained in $B$; equivalently $m.\mathrm{consistentWith}(B)$, i.e. every $x$ in the band $[v-u, v+u]$ satisfies $x \in B$. For each experiment here the bound is the open ray $B = \mathrm{Set.Ioi}\,2 = (2, \infty)$, the <em>LHV-falsification side</em> of the CHSH inequality.</p>
 </div>
 
-<div class="thm-env thm-definition">
-<strong>(Shalm 2015 / photons / NIST.)</strong>
-The <code>shalm_chsh</code> measurement records $S = 2.37 \pm 0.09$ from an entangled photon-pair source with high-efficiency superconducting nanowire detectors. The $p$-value against local realism is at most $5.9 \times 10^{-9}$. The one-sigma interval is $[2.28,\, 2.46]$.
-</div>
+<p>The phantom types <code>HensenCHSHTest</code>, <code>ShalmCHSHTest</code>, <code>GiustinaCHSHTest</code>, and <code>StorzCHSHTest</code> are empty inductives serving purely as indices for the type-class mechanism, so that each experiment carries its own canonical <code>TestablePrediction</code> instance. The instances are marked <code>noncomputable</code> because the bound is an abstract subset of $\mathbb{R}$.</p>
 
-<div class="thm-env thm-definition">
-<strong>(Giustina 2015 / photons / Vienna.)</strong>
-The <code>giustina_chsh</code> measurement records $S = 2.36 \pm 0.10$ from polarization-entangled photons with detection efficiency above the Eberhard threshold. The $p$-value against local realism is at most $3.74 \times 10^{-31}$. The one-sigma interval is $[2.26,\, 2.46]$.
-</div>
+<h2>3. Consistency Theorems: The Bands Lie Above the Classical Ceiling</h2>
 
-<div class="thm-env thm-definition">
-<strong>(Storz 2023 / superconducting circuits / ETH Zurich.)</strong>
-The <code>storz_chsh</code> measurement records $S = 2.0747 \pm 0.0033$ from approximately $1.07 \times 10^{6}$ trials on two superconducting transmon qubits, with the locality loophole closed by physically separating the qubits by $30$ m through a cryogenic microwave channel and choosing measurement bases via independent quantum random-number generators. The $p$-value against local realism is below $10^{-108}$. The one-sigma interval is $[2.0714,\, 2.0780]$.
-</div>
-
-<p>The Storz value sits much closer to the LHV ceiling than the 2015 numbers — the central excess above $2$ is only $\approx 0.07$ — but the statistical power is overwhelmingly greater because $\sigma$ is two orders of magnitude smaller. Cross-platform agreement between qubits, photons, and electron spins is the empirical key: any local-realist evasion would have to fail in exactly the same way for three radically different physical implementations.</p>
-
-<h2>5. Theorems and Proofs</h2>
-
-<p>The Lean formalization is fully discharged: all four LHV-falsification theorems, all four consistency theorems, and the long-chain quantum-window theorem are closed by <code>norm_num</code> and <code>linarith</code> on rational arithmetic. We restate the main results and their proofs.</p>
+<p>The substantive content of the module is the family of consistency theorems, each asserting that the entire one-sigma band of an experiment sits inside $(2,\infty)$. Because the band is a closed interval, this reduces to a statement about its lower endpoint.</p>
 
 <div class="thm-env thm-theorem">
-<strong>(Hensen consistency.)</strong>
-The Hensen one-sigma interval $[2.22, 2.62]$ is contained in $\mathrm{Ioi}(2) = (2, \infty)$. Equivalently, the <code>TestablePrediction</code> instance attached to <code>HensenCHSHTest</code> is consistent.
+<p>(<code>hensenCHSHTest_consistent</code>, and analogously for Shalm, Giustina, Storz.) The error band of <code>hensen_chsh</code> is contained in $(2,\infty)$; that is, every $x \in [\,2.22,\, 2.62\,]$ satisfies $x > 2$.</p>
 </div>
 
 <div class="thm-proof">
-Let $x \in [v - \sigma,\, v + \sigma]$ with $v = 242/100$ and $\sigma = 20/100$. Then $x \ge v - \sigma = 222/100 > 2$, so $x \in \mathrm{Ioi}(2)$. The Lean proof unfolds <code>hensen_chsh</code> and <code>Measurement.interval</code>, then closes the inequality with <code>linarith</code>.
+<p>Unfolding <code>TestablePrediction.isConsistent</code> to the goal <code>hensen_chsh.consistentWith (Set.Ioi 2)</code>, we fix an arbitrary $x$ in the measurement interval. By definition of <code>Measurement.interval</code> as $[\,v-u,\, v+u\,]$, membership $x \in [\,2.42 - 0.20,\; 2.42 + 0.20\,]$ unfolds, via <code>Set.mem_Icc</code>, to the conjunction $2.22 \le x \le 2.62$. The lower bound alone suffices: from $2.22 \le x$ and the arithmetic fact $2 < 2.22$, <code>linarith</code> concludes $2 < x$, i.e. $x \in \mathrm{Ioi}\,2$. The decisive rational inequality is $v - u > 2$, namely $\tfrac{242}{100} - \tfrac{20}{100} = \tfrac{222}{100} > 2$, decided exactly.</p>
 </div>
+
+<p>The remaining three consistency proofs are structurally identical, differing only in the rational endpoints: Shalm's band is $[\,2.28,\, 2.46\,]$, Giustina's is $[\,2.26,\, 2.46\,]$, and Storz's is $[\,2.0714,\, 2.0780\,]$. The Storz case is worth dwelling on. Its lower edge $2.0747 - 0.0033 = 2.0714$ clears the classical ceiling by only $0.0714$ — an order of magnitude closer than the 2015 photon experiments — yet it is by far the most decisive violation on record. The reconciliation is statistical: the margin above $2$ is small in units of $S$, but it is roughly $22$ standard deviations away from the bound, and over the experiment's $\sim 1.07$ million trials this corresponds to a $p$-value below $10^{-108}$. The Lean theorem captures the deterministic geometric fact (the band clears $2$); the staggering confidence is the experimental physics that justifies treating the band edges as hard.</p>
+
+<h2>4. Falsifier Theorems: The Classical Hypothesis Is Refuted</h2>
+
+<p>Consistency with $(2,\infty)$ is the affirmative statement. PhysProof pairs it with an explicit <em>falsifier</em>, instantiating Popper's criterion: the data is logically incompatible with the classical bound $[0,2]$. This is not merely the negation of consistency; it is a constructive demonstration that no LHV theory predicting $S \in [0,2]$ can survive the measurement.</p>
 
 <div class="thm-env thm-theorem">
-<strong>(Shalm, Giustina, Storz consistencies.)</strong>
-Each measurement's one-sigma interval is contained in $\mathrm{Ioi}(2)$:
-$$[2.28, 2.46] \subset (2, \infty), \quad [2.26, 2.46] \subset (2, \infty), \quad [2.0714, 2.0780] \subset (2, \infty).$$
+<p>(<code>hensen_falsifies_lhv</code>, and analogously for the other three.) The measurement <code>hensen_chsh</code> is <em>not</em> consistent with the local-realist interval $[0,2]$: <code>¬ (hensen_chsh.consistentWith (Set.Icc 0 2))</code>.</p>
 </div>
 
 <div class="thm-proof">
-Identical rational arithmetic to the Hensen case. For Storz, the relevant inequality is $20747/10000 - 33/10000 = 20714/10000 > 2 = 20000/10000$, which holds since $20714 > 20000$.
+<p>Suppose for contradiction that <code>hensen_chsh.consistentWith (Set.Icc 0 2)</code> holds. The library lemma <code>Measurement.consistentWith_Icc_iff</code> converts band-containment in a closed interval into endpoint inequalities: containment of $[\,v-u,\, v+u\,]$ in $[0,2]$ is equivalent to $0 \le v - u$ together with $v + u \le 2$. Specializing to Hensen and simplifying gives in particular the upper-endpoint constraint $v + u \le 2$. But $v - u = 2.22 > 2$, and since $u \ge 0$ we have a fortiori $v + u \ge v - u > 2$, contradicting $v + u \le 2$; <code>linarith</code> closes the goal from the extracted hypothesis. Hence no theory confining $S$ to $[0,2]$ is compatible with the data.</p>
 </div>
+
+<p>Conceptually, the consistency theorem and the falsifier are the two faces of the same rational inequality $v - u > 2$, read once as "the band clears the classical ceiling from above" and once as "the classical box cannot contain the band." Together they realize the project's design principle that a validated benchmark must both <em>confirm</em> the surviving theory and <em>exclude</em> the refuted one.</p>
+
+<h2>5. Aggregate and Long-Chain Theorems</h2>
+
+<p>Beyond the per-experiment statements, the module proves two composite results that bind the platforms together. The first is a flat ledger of all four violations.</p>
 
 <div class="thm-env thm-theorem">
-<strong>(LHV falsification, four experiments.)</strong>
-For each of the four experiments, the predicate <em>"$S$ lies in $[0, 2]$"</em> is inconsistent with the published measurement. That is,
-$$\neg\big(M.\mathrm{consistentWith}\,[0, 2]\big) \quad\text{for } M \in \{\text{hensen, shalm, giustina, storz}\}.$$
+<p>(<code>all_four_lhv_violations</code>.) Simultaneously, $2 < v - u$ for each of the four experiments:
+$$2 < 2.42 - 0.20,\quad 2 < 2.37 - 0.09,\quad 2 < 2.36 - 0.10,\quad 2 < 2.0747 - 0.0033.$$
+Equivalently $2 < 2.22,\; 2.28,\; 2.26,\; 2.0714$ respectively.</p>
 </div>
 
 <div class="thm-proof">
-Suppose for contradiction that the measurement interval $[v-\sigma,\, v+\sigma]$ is contained in $[0, 2]$. Then in particular $v + \sigma \le 2$, hence the upper endpoint of the interval is at most $2$. But the lower endpoint $v - \sigma$ also lies in the interval, so a fortiori $v - \sigma \le 2$. For Hensen, this would require $222/100 \le 2$, contradicting $222 > 200$. The same rational contradiction closes the Shalm, Giustina, and Storz cases. In Lean, <code>Measurement.consistentWith_Icc_iff</code> reduces the hypothesis to the conjunction $v - \sigma \ge 0 \wedge v + \sigma \le 2$, and <code>linarith</code> derives False from the second conjunct.
+<p>The goal is a four-fold conjunction; <code>refine ⟨?_, ?_, ?_, ?_⟩</code> splits it into four independent arithmetic obligations, each discharged by unfolding the corresponding <code>Measurement</code> and applying <code>norm_num</code> to the exact rational subtraction. No cross-experiment dependency is involved — the strength of the statement is precisely that three independent physical platforms (electron spins, photons, superconducting circuits) each clear the same classical bound.</p>
 </div>
+
+<p>The second composite result upgrades the one-sided ledger to a genuine <em>two-sided window</em>, the cleanest formal expression of the physics. It asserts that every experiment's band is not only super-classical (lower edge above $2$) but also sub-Tsirelson (upper edge below a rational cap on $2\sqrt{2}$), so that all four sit inside the quantum-allowed corridor $(2,\, 2.83\,]$.</p>
 
 <div class="thm-env thm-theorem">
-<strong>(<code>all_four_lhv_violations</code>: joint super-classical bound.)</strong>
-The one-sigma lower edges of all four experiments simultaneously exceed $2$:
-$$2 < 2.22, \qquad 2 < 2.28, \qquad 2 < 2.26, \qquad 2 < 2.0714.$$
+<p>(<code>chsh_long_chain_four_experiment_QM_window</code>.) For each of the four experiments, the upper edge of the one-sigma band satisfies $v + u \le \tfrac{283}{100}$:
+$$2.62,\; 2.46,\; 2.46,\; 2.0780 \;\le\; 2.83.$$
+Combined with <code>all_four_lhv_violations</code>, every band lies strictly inside the classical-to-Tsirelson window $(2,\, 2.83\,]$.</p>
 </div>
 
 <div class="thm-proof">
-Componentwise rational arithmetic. The first three are immediate; the fourth is $20714/10000 > 2$, equivalent to $20714 > 20000$.
+<p>Again the conjunction splits into four <code>norm_num</code> obligations after unfolding each measurement. The rational cap $\tfrac{283}{100} = 2.83$ is chosen to exceed the irrational Tsirelson bound $2\sqrt{2} = 2.8284\ldots$ while remaining decidable by exact arithmetic; a tighter rational cap would still hold for all four bands, since the largest upper edge ($2.62$, Hensen) leaves ample margin. The theorem is annotated as a five-step chain: the LHV lower bound, the Tsirelson rational cap, and their composition into the window statement, applied uniformly across the platforms.</p>
 </div>
 
-<div class="thm-env thm-theorem">
-<strong>(<code>chsh_long_chain_four_experiment_QM_window</code>: two-sided quantum-window pinning.)</strong>
-Let $2.83 > 2\sqrt{2}$ be a rational upper bound on the Tsirelson constant. Then for each of the four experiments, the one-sigma upper edge satisfies
-$$v + \sigma \le 2.83.$$
-Combined with <code>all_four_lhv_violations</code>, every experiment's one-sigma band sits inside the half-open <em>quantum window</em> $(2, 2.83] \subset (2, 2\sqrt{2}]$.
-</div>
+<p>Why phrase the upper bound against a <em>rational</em> cap rather than $2\sqrt{2}$ directly? Because the Validation layer is committed to kernel-decidable arithmetic. Comparing against the irrational $2\sqrt{2}$ would import the machinery of square roots and analytic inequalities; comparing against $2.83 > 2\sqrt{2}$ achieves the same physical content — the data respects quantum mechanics — by a <code>norm_num</code> call that the kernel checks without trust in any decimal expansion. The genuinely quantum-mechanical statement that experiment cannot exceed $2\sqrt{2}$ belongs to the upstream <code>BellTest.lean</code>, which this module complements: that file tests the Tsirelson (quantum) ceiling, while this one tests the CHSH (classical) floor.</p>
 
-<div class="thm-proof">
-For Hensen, $2.42 + 0.20 = 2.62 \le 2.83$. For Shalm, $2.37 + 0.09 = 2.46 \le 2.83$. For Giustina, $2.36 + 0.10 = 2.46 \le 2.83$. For Storz, $2.0747 + 0.0033 = 2.0780 \le 2.83$. Each inequality is a rational comparison closed by <code>norm_num</code>.
-</div>
+<h2>6. Discussion: What the Certificate Means</h2>
 
-<div class="thm-env thm-lemma">
-<strong>(Central-value sanity.)</strong>
-The recorded central values satisfy
-$$\mathrm{hensen}_\mathrm{chsh}.\mathrm{value} = \tfrac{242}{100},\quad \mathrm{shalm} = \tfrac{237}{100},\quad \mathrm{giustina} = \tfrac{236}{100},\quad \mathrm{storz} = \tfrac{20747}{10000}.$$
-</div>
+<p>It is worth restating the epistemic boundary with care, because the formal completeness of this module (no <code>sorry</code>, no open problems) could be misread as a claim far stronger than what is established. The theorems here do not derive the quantum correlation $E(a,b) = -\cos\theta_{ab}$, do not prove the Tsirelson bound, and do not establish Bell's theorem itself. They take as <em>input</em> the published $S$-values and uncertainties — numbers produced by years of experimental labor across three continents — and certify, with full kernel-level rigor, the arithmetic consequence that each band clears the classical ceiling and respects the quantum one. The trust chain bottoms out not in mathematics but in the experiments: in the spacelike separation enforced over Delft's $1.3$ km baseline, in the $> 75\%$ heralding-conditioned detection efficiency of the NIST and Vienna photon detectors, and in the million-trial statistics of the ETH Zurich circuits.</p>
 
-<div class="thm-proof">
-Definitional unfolding; <code>simp [name]</code> closes each in Lean.
-</div>
-
-<h2>6. The Long Chain: Composition of LHV Lower and Tsirelson Upper Bounds</h2>
-
-<p>The architectural significance of <code>chsh_long_chain_four_experiment_QM_window</code> deserves emphasis. It is a five-step composition:</p>
-
-<ol>
-<li><strong>Lower edge per experiment.</strong> Each measurement's central value minus its one-sigma uncertainty is computed in rationals.</li>
-<li><strong>Comparison to LHV ceiling.</strong> The lower edge is shown $> 2$.</li>
-<li><strong>Upper edge per experiment.</strong> Each measurement's central value plus its one-sigma uncertainty is computed in rationals.</li>
-<li><strong>Comparison to Tsirelson rational cap.</strong> The upper edge is shown $\le 2.83$, a rational over-approximation of $2\sqrt{2} \approx 2.8284271\ldots$.</li>
-<li><strong>Conjunction across four experiments.</strong> The four pairs of inequalities are aggregated into a single statement, formalizing the empirical claim that <em>every</em> loophole-free CHSH measurement sits inside the exact two-sided band that distinguishes quantum mechanics from local realism.</li>
-</ol>
-
-<p>The choice of $2.83$ (rather than the irrational $2\sqrt{2}$) is deliberate: it permits <code>norm_num</code> to close the comparisons without invoking irrational arithmetic, while remaining a strict upper bound on the Tsirelson constant — indeed, $2.83^2 = 8.0089 > 8 = (2\sqrt{2})^2$, so $2.83 > 2\sqrt{2}$. The full irrational-side bound is the subject of <code>BellTest.lean</code>.</p>
-
-<h2>7. Physical Interpretation</h2>
-
-<p>The four formalized experiments together discharge the empirical premise of the <em>It-from-Bit</em> reasoning chain that PhysProof tracks toward the Yang–Mills mass-gap problem. The key inference is not statistical but causal: under any local hidden-variable theory, the observed CHSH correlations are mathematically impossible. The fact that the same band of $S$-values is observed on three physically unrelated platforms — electron spins (Hensen), photons (Shalm, Giustina), and superconducting circuits (Storz) — rules out platform-specific systematic explanations and pins the conclusion on the structure of quantum mechanics itself.</p>
-
-<p>Statistically, the Storz $p$-value of $< 10^{-108}$ is the strongest rejection of any falsifiable scientific hypothesis ever achieved by a controlled laboratory experiment. By comparison, the LHC Higgs discovery (5$\sigma$) corresponds to a $p$-value of $\approx 6 \times 10^{-7}$, which is roughly $10^{101}$ times weaker. The cross-platform consistency of the four loophole-free CHSH violations is, by any reasonable epistemic standard, the most thoroughly tested falsification in physics.</p>
-
-<p>For PhysProof's downstream chain, the consequence is that the projection-valued measure formalism of <code>SpectralTheorem.lean</code> and the joint-measurement structure of <code>BellTest.lean</code> are not mere mathematical curiosities; they are the only framework consistent with experiment. Modules further up the dependency graph — measurement, consistency, testable prediction, Bell test — are now anchored to four published empirical facts, each falsifiable, each falsified-against-LHV, each verified in Lean by elementary arithmetic.</p>
-
-<h2>8. Summary</h2>
-
-<p>This module contains no open problems: all four <code>TestablePrediction</code> instances are constructed, all four consistency theorems are closed, all four falsification theorems are closed, and the long-chain quantum-window composition <code>chsh_long_chain_four_experiment_QM_window</code> is closed. Cumulatively, the file adds four benchmarks to the <code>quantum_info</code> domain, lifting its experimental count from $7$ to $10$. The complementary Tsirelson-side check lives in <code>BellTest.lean</code>; together the two files give the loophole-free CHSH violations a complete formal home inside PhysProof.</p>
+<p>What formalization adds is twofold. First, it removes any possibility of arithmetic error or unit confusion in the comparison of data against bound — a real concern across a library of many benchmarks. Second, and more in the spirit of PhysProof's program toward Yang–Mills, it renders the empirical refutation of local realism a <em>typed object</em> that downstream modules can cite: the consistency proofs and falsifiers are lemmas, available to any later theorem that needs, as a hypothesis, the established fact that nature is non-local in the manner quantum mechanics predicts. In the project's "It-from-Bit" narrative, the cross-platform agreement certified here — that NV centers, photons, and superconducting circuits all land in the same quantum-allowed window — is the empirical foundation on which the informational interpretation of quantum field theory is built. The benchmark is small and its proofs are short; its role is to be an unimpeachable anchor.</p>
 
 <h2>References</h2>
 
 <ol>
-<li>J. F. Clauser, M. A. Horne, A. Shimony, and R. A. Holt, <em>Proposed Experiment to Test Local Hidden-Variable Theories</em>, Phys. Rev. Lett. <strong>23</strong>, 880 (1969). DOI: <a href="https://doi.org/10.1103/PhysRevLett.23.880">10.1103/PhysRevLett.23.880</a>.</li>
-<li>B. Hensen <em>et al.</em>, <em>Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres</em>, Nature <strong>526</strong>, 682 (2015). DOI: <a href="https://doi.org/10.1038/nature15759">10.1038/nature15759</a>.</li>
-<li>L. K. Shalm <em>et al.</em>, <em>Strong Loophole-Free Test of Local Realism</em>, Phys. Rev. Lett. <strong>115</strong>, 250402 (2015). DOI: <a href="https://doi.org/10.1103/PhysRevLett.115.250402">10.1103/PhysRevLett.115.250402</a>.</li>
-<li>M. Giustina <em>et al.</em>, <em>Significant-Loophole-Free Test of Bell's Theorem with Entangled Photons</em>, Phys. Rev. Lett. <strong>115</strong>, 250401 (2015). DOI: <a href="https://doi.org/10.1103/PhysRevLett.115.250401">10.1103/PhysRevLett.115.250401</a>.</li>
-<li>S. Storz <em>et al.</em>, <em>Loophole-free Bell inequality violation with superconducting circuits</em>, Nature <strong>617</strong>, 265–270 (2023). DOI: <a href="https://doi.org/10.1038/s41586-023-05885-0">10.1038/s41586-023-05885-0</a>.</li>
+<li>J. F. Clauser, M. A. Horne, A. Shimony, and R. A. Holt, "Proposed Experiment to Test Local Hidden-Variable Theories", <em>Phys. Rev. Lett.</em> <strong>23</strong>, 880 (1969). DOI: <a href="https://doi.org/10.1103/PhysRevLett.23.880">10.1103/PhysRevLett.23.880</a>.</li>
+<li>B. Hensen et al., "Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres", <em>Nature</em> <strong>526</strong>, 682 (2015). DOI: <a href="https://doi.org/10.1038/nature15759">10.1038/nature15759</a>.</li>
+<li>L. K. Shalm et al., "Strong Loophole-Free Test of Local Realism", <em>Phys. Rev. Lett.</em> <strong>115</strong>, 250402 (2015). DOI: <a href="https://doi.org/10.1103/PhysRevLett.115.250402">10.1103/PhysRevLett.115.250402</a>.</li>
+<li>M. Giustina et al., "Significant-Loophole-Free Test of Bell's Theorem with Entangled Photons", <em>Phys. Rev. Lett.</em> <strong>115</strong>, 250401 (2015). DOI: <a href="https://doi.org/10.1103/PhysRevLett.115.250401">10.1103/PhysRevLett.115.250401</a>.</li>
+<li>S. Storz et al., "Loophole-free Bell inequality violation with superconducting circuits", <em>Nature</em> <strong>617</strong>, 265–270 (2023). DOI: <a href="https://doi.org/10.1038/s41586-023-05885-0">10.1038/s41586-023-05885-0</a>.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

@@ -81,226 +81,137 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Holographic Entropy: Information Scales with Area</h2>
+<h2>Holographic Entropy: Information Written on Surfaces</h2>
 
-<p>
-The holographic principle may be the most profound insight connecting information theory to the geometry of spacetime. At its core, the principle asserts that the information content of a region of space is bounded not by its volume — as one would naively expect from a local field theory with degrees of freedom at every point — but by the area of its boundary, measured in Planck units. This is a staggering claim. A room that appears to require $\sim V / \ell_P^3$ bits to describe its quantum state in full detail in fact requires only $\sim A / \ell_P^2$ bits, where $A$ is the area of the room's walls. The universe has far fewer degrees of freedom than it seems to possess.
-</p>
+<p>Few ideas in modern physics are as disorienting, or as well-motivated, as the holographic principle. Take any region of space — a room, a star, a galaxy — and ask how much information it can hold. Intuition says the answer should scale with the volume: a bigger box holds more bits. But the thermodynamics of black holes says otherwise. When matter collapses into a black hole, its entropy is given by the Bekenstein–Hawking formula $S = A/(4G)$, proportional to the area of the event horizon, not the volume it encloses. Since a black hole is the most entropic object that fits in a given region, the entropy of <em>any</em> system in that region is bounded by the area of its boundary. The world, at its informational core, appears to be written on surfaces.</p>
 
-<p>
-Three formulations, arising from distinct physical contexts, converge on this conclusion. Ryu and Takayanagi showed in 2006 that within the AdS/CFT correspondence, the entanglement entropy of a boundary region $A$ is computed by a purely geometric quantity in the bulk: the area of the minimal surface $\gamma_A$ homologous to $A$, divided by $4G_N$. Bousso, in 1999, generalized the Bekenstein bound to arbitrary spacetimes by replacing the spherical region of the original bound with a covariant construction — the light-sheet — yielding an entropy bound that holds even in cosmological and dynamical spacetimes where Bekenstein's original argument fails. And Casini, in 2008, demonstrated that the Bekenstein bound itself follows from a single, clean mathematical inequality: the positivity of relative entropy. No assumptions about gravity or black holes are needed — only quantum information theory.
-</p>
+<p>This module assembles four landmark expressions of that idea into a single Lean 4 development. The <strong>Ryu–Takayanagi formula</strong> identifies the entanglement entropy of a boundary region in a conformal field theory with the area of a minimal surface in a dual gravitational bulk, divided by $4G$. <strong>Bousso's covariant entropy bound</strong> generalizes Bekenstein's inequality to arbitrary light-sheets in any spacetime, replacing fragile spacelike arguments with a covariant null-geometric construction. <strong>Casini's derivation</strong> recovers the Bekenstein bound from a single, almost trivial-looking ingredient — the positivity of relative entropy $S(\rho \,\|\, \sigma_0) \geq 0$ — turning a heuristic bound into a theorem. And <strong>Van Raamsdonk's proposal</strong> (with Maldacena–Susskind's ER=EPR) reverses the logic of the previous three: if entropy is geometry, then geometry might <em>be</em> entanglement, and the connectivity of spacetime is woven from the quantum correlations between its parts.</p>
 
-<p>
-The module <code>PhysProof.HolographicEntropy</code> begins the formalization of all three routes. The Ryu-Takayanagi setup is encoded as a structure <code>RTSetup</code> carrying a boundary size, Newton's constant $G_N > 0$, and a positivity proof. The RT entropy function is defined, and its non-negativity is proved from the positivity of area and Newton's constant. The Bousso bound and Casini's derivation are stated as targets whose formalization requires, respectively, null geometry with the Raychaudhuri focusing theorem, and the modular theory of von Neumann algebras — both well beyond current Mathlib. The module depends on the tensor network infrastructure (for discrete holographic models such as MERA and HaPPY codes) and the Bekenstein bound (for the underlying information-energy relationship).
-</p>
+<p>The formalization here is deliberately honest about what has and has not been captured. Of the four deep statements, the genuine physical content — the inequalities and reconstructions themselves — remains open: they require null geometry and the focusing theorem, the Tomita–Takesaki modular theory of von Neumann algebras, bounded-degree-of-freedom lattice infrastructure, and the AdS/CFT dictionary, none of which yet exist in the underlying Mathlib-based corpus. What <em>is</em> proved completely are the two structural facts about the Ryu–Takayanagi functional that follow directly from its definition — non-negativity and subadditivity — together with a family of <em>conditional</em> and <em>structural</em> companion theorems that typecheck without <span class="katex-mathml">sorry</span> but stand in for, rather than establish, the physics. We are explicit below about which is which.</p>
 
-<h2>1. The Ryu-Takayanagi Formula</h2>
+<h2>The Ryu–Takayanagi Functional</h2>
 
-<p>
-The AdS/CFT correspondence, or gauge/gravity duality, posits an exact equivalence between a gravitational theory in $(d+1)$-dimensional anti-de Sitter space and a conformal field theory living on its $d$-dimensional boundary. One of the sharpest quantitative entries in the holographic dictionary is the Ryu-Takayanagi formula, which computes the entanglement entropy of a boundary subregion from the geometry of the bulk.
-</p>
-
-<p>
-Let $A$ be a spatial subregion of the boundary CFT. Partition the boundary Hilbert space as $\mathcal{H} = \mathcal{H}_A \otimes \mathcal{H}_{\bar{A}}$, and let $\rho_A = \operatorname{Tr}_{\bar{A}} |\Psi\rangle\langle\Psi|$ be the reduced density matrix of $A$ in the ground state $|\Psi\rangle$. The entanglement entropy $S(A) = -\operatorname{Tr}(\rho_A \ln \rho_A)$ is a measure of the quantum correlations between $A$ and its complement. The Ryu-Takayanagi conjecture (now proved in certain limits by Lewkowycz and Maldacena via the replica trick) states:
-</p>
-
-$$
-S(A) = \frac{\operatorname{Area}(\gamma_A)}{4\, G_N}
-$$
-
-<p>
-where $\gamma_A$ is the codimension-2 minimal surface in the bulk that is homologous to $A$ — that is, $\gamma_A$ and $A$ together bound a bulk region, and $\gamma_A$ has the smallest area among all such surfaces.
-</p>
+<p>The only object in this module with genuine constructive content is the Ryu–Takayanagi entropy functional. We model a holographic setup as a record carrying a boundary region size, a Newton constant $G$, and a proof that $G > 0$.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Ryu-Takayanagi Setup).</span>
-An <em>RT setup</em> consists of:
-<ul>
-  <li>A natural number $n \in \mathbb{N}$ representing the boundary size (number of boundary sites).</li>
-  <li>Newton's gravitational constant $G_N \in \mathbb{R}$ with $G_N > 0$.</li>
-</ul>
-Given an RT setup and a non-negative real number $\operatorname{Area}(\gamma_A) \geq 0$ representing the area of the minimal bulk surface, the <em>Ryu-Takayanagi entropy</em> is
-$$
-S_{\text{RT}}(A) \;=\; \frac{\operatorname{Area}(\gamma_A)}{4\, G_N}.
-$$
+The <strong>RT setup</strong> is the structure $\texttt{RTSetup}$ consisting of a natural number $\texttt{boundarySize} \in \mathbb{N}$, a real $G_{\mathrm{newton}} \in \mathbb{R}$, and a hypothesis $G_{\mathrm{pos}} : 0 < G_{\mathrm{newton}}$. Given a setup and a real number $a$ interpreted as the area of the minimal bulk surface $\gamma_A$ homologous to a boundary region $A$, the <strong>Ryu–Takayanagi entropy</strong> is
+$$ S_{\mathrm{RT}}(a) \;=\; \frac{a}{4\,G_{\mathrm{newton}}}. $$
 </div>
 
-<p>
-In the Lean formalization, the structure <code>RTSetup</code> bundles the boundary size, Newton's constant, and its positivity proof. The entropy function <code>ryuTakayanagiEntropy</code> takes a setup and a minimal surface area as inputs, returning the quotient. Minimal surface theory itself — the existence and regularity of area-minimizing surfaces in Riemannian manifolds — is not available in Mathlib, so the area is supplied as a parameter. This is a common and sound formalization strategy: abstract over the geometric input while capturing the algebraic and information-theoretic content exactly.
-</p>
+<p>Because minimal-surface theory in asymptotically anti–de Sitter geometry is not available in Mathlib, the area $a$ is taken as a parameter rather than computed from a variational principle over surfaces homologous to $A$. This is a faithful but partial model: it captures the <em>scaling</em> $S = \mathrm{Area}/(4G)$ that is the heart of Ryu–Takayanagi, while deferring the proof that the relevant area is the minimal one. With this functional fixed, two of its defining properties become elementary theorems.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Non-negativity of RT Entropy).</span>
-For any RT setup with $G_N > 0$ and any minimal surface area $\operatorname{Area}(\gamma_A) \geq 0$,
-$$
-S_{\text{RT}}(A) = \frac{\operatorname{Area}(\gamma_A)}{4\, G_N} \;\geq\; 0.
-$$
+(Non-negativity of RT entropy.) For any $\texttt{RTSetup}$ and any area $a$ with $0 \leq a$,
+$$ 0 \;\leq\; S_{\mathrm{RT}}(a). $$
 </div>
 
 <div class="thm-proof">
-<span class="thm-proof-header">Proof.</span>
-Since $\operatorname{Area}(\gamma_A) \geq 0$ by hypothesis and $4 G_N > 0$ (as $G_N > 0$), the quotient $\operatorname{Area}(\gamma_A) / (4 G_N)$ is the ratio of a non-negative number to a positive number, hence non-negative. In Lean, this is dispatched by <code>div_nonneg</code> and <code>linarith</code>.
-<span class="qed">∎</span>
+By definition $S_{\mathrm{RT}}(a) = a/(4G_{\mathrm{newton}})$. The quotient of a non-negative numerator by a positive denominator is non-negative: $a \geq 0$ by hypothesis, and $4 G_{\mathrm{newton}} > 0$ since $G_{\mathrm{newton}} > 0$ by the field $G_{\mathrm{pos}}$ of the setup. Formally the Lean proof unfolds the definition, applies $\texttt{div\_nonneg}$ to reduce the goal to $0 \le a$ and $0 \le 4G$, and discharges the second by linear arithmetic from $G_{\mathrm{pos}}$.
 </div>
 
-<p>
-This is elementary but structurally important: it confirms that the RT formula produces a well-defined entropy (non-negative real number) given physically reasonable inputs. The deeper content — that $S_{\text{RT}}$ actually <em>equals</em> the von Neumann entropy of the boundary reduced state — is a statement about the AdS/CFT correspondence and is not formalized here.
-</p>
+<p>Physically this records the obvious but necessary fact that an entanglement entropy computed from a positive area is itself positive — there are no negative-entropy regions. The more interesting structural property is subadditivity, the holographic shadow of strong subadditivity of the von Neumann entropy.</p>
 
-<h2>2. Bousso's Covariant Entropy Bound</h2>
-
-<p>
-Bekenstein's original entropy bound, $S \leq 2\pi R E$ (in natural units), applies to a weakly gravitating system confined to a sphere of radius $R$ with total energy $E$. But this formulation is tied to spherical symmetry and asymptotic flatness. In a cosmological spacetime — say, a rapidly expanding de Sitter universe — the notion of "the radius of a region" is ambiguous, and a naive volume-based entropy bound is violated by the entropy of the cosmological horizon itself.
-</p>
-
-<p>
-Bousso resolved this by replacing the spatial region with a <em>light-sheet</em>: a null hypersurface generated by non-expanding light rays orthogonal to some codimension-2 surface $B$. The covariant entropy bound then states:
-</p>
-
-$$
-S(L) \;\leq\; \frac{A(B)}{4\, G_N}
-$$
-
-<p>
-where $L$ is any light-sheet of $B$, $A(B)$ is the area of $B$, and $S(L)$ is the entropy of matter crossing $L$. The non-expansion condition — that the null geodesic congruence generating $L$ has non-positive expansion $\theta \leq 0$ everywhere — is the covariant replacement for "inside a sphere." The Raychaudhuri equation, which governs the evolution of $\theta$ along the congruence, is the key dynamical ingredient.
-</p>
-
-<div class="thm-open-problem" data-difficulty="Very Hard">
-<span class="difficulty-badge">Very Hard</span>
-<strong>Bousso's Covariant Entropy Bound.</strong>
-<p><em>Statement.</em> For any codimension-2 spacelike surface $B$ in a spacetime satisfying the null energy condition, and any light-sheet $L$ of $B$ (null hypersurface with non-positive expansion $\theta \leq 0$),</p>
-$$
-S(L) \;\leq\; \frac{A(B)}{4\, G_N}.
-$$
-<p><em>Current status.</em> The Lean formalization records this as <code>bousso_covariant_entropy_bound : True</code>, a placeholder proving only the trivial proposition. The substantive content is entirely in the comments.</p>
-<p><em>Known approaches and obstructions.</em></p>
-<ul>
-  <li><strong>Null geometry.</strong> The statement requires a formalization of null hypersurfaces, null geodesic congruences, and the expansion scalar $\theta$. Mathlib has Riemannian geometry but essentially no pseudo-Riemannian or Lorentzian geometry, let alone null submanifold theory.</li>
-  <li><strong>Raychaudhuri equation.</strong> The focusing theorem — that $\theta$ decreases along the congruence when the null energy condition $R_{\mu\nu} k^\mu k^\nu \geq 0$ holds — is the dynamical engine of the proof. This requires the Ricci tensor acting on null vectors, again absent from Mathlib.</li>
-  <li><strong>Entropy on a light-sheet.</strong> The quantity $S(L)$ is the entropy flux through a null surface, defined via the stress-energy tensor. Formalizing this requires a theory of matter fields on curved spacetime.</li>
-</ul>
-<p><em>Formalization route.</em> The most promising path may be to formalize the Bousso bound in a simplified setting first — e.g., spherically symmetric spacetimes where the light-sheet reduces to an ingoing radial null surface — and then generalize. Even this requires a Lorentzian metric structure beyond current Mathlib.</p>
+<div class="thm-env thm-theorem">
+(Subadditivity of RT entropy.) Let $a_A, a_B, a_{AB}$ be areas with $a_A, a_B \geq 0$ and suppose the minimal-surface triangle inequality $a_{AB} \leq a_A + a_B$ holds. Then
+$$ S_{\mathrm{RT}}(a_{AB}) \;\leq\; S_{\mathrm{RT}}(a_A) + S_{\mathrm{RT}}(a_B). $$
 </div>
 
-<h2>3. Casini's Proof: Bekenstein from Relative Entropy</h2>
-
-<p>
-Of the three formulations, Casini's 2008 derivation of the Bekenstein bound is the most amenable to rigorous formalization, because it rests on a single, clean inequality from quantum information theory: the positivity of relative entropy. The argument proceeds as follows.
-</p>
-
-<p>
-Let $\rho$ be an arbitrary state and $\sigma_0$ the vacuum state, both restricted to a spatial region (say, a Rindler wedge). The relative entropy is
-$$
-S(\rho \,\|\, \sigma_0) \;=\; \operatorname{Tr}\bigl(\rho \ln \rho - \rho \ln \sigma_0\bigr) \;\geq\; 0.
-$$
-This non-negativity is a theorem of quantum information theory, equivalent to the monotonicity of relative entropy under partial trace (a consequence of the operator inequality $\ln x \leq x - 1$). Writing $\sigma_0 = e^{-K}/Z$ where $K$ is the modular Hamiltonian, the relative entropy decomposes as
-$$
-S(\rho \,\|\, \sigma_0) \;=\; \langle K \rangle_\rho - S(\rho) - \bigl(\langle K \rangle_{\sigma_0} - S(\sigma_0)\bigr) \;=\; \Delta \langle K \rangle - \Delta S
-$$
-where $\Delta S = S(\rho) - S(\sigma_0)$ and $\Delta\langle K \rangle = \langle K \rangle_\rho - \langle K \rangle_{\sigma_0}$. The positivity $S(\rho \,\|\, \sigma_0) \geq 0$ then gives
-$$
-\Delta S \;\leq\; \Delta \langle K \rangle.
-$$
-</p>
-
-<p>
-The crucial physical input is the Bisognano-Wichmann theorem: for a Rindler wedge in Minkowski space, the modular Hamiltonian of the vacuum is proportional to the boost generator. Specifically, $K = 2\pi \int x^1 \, T_{00}(x) \, d^{d-1}x$, which for a state localized within a ball of radius $R$ gives $\Delta\langle K \rangle \leq 2\pi R \, \Delta E$. Therefore:
-$$
-\Delta S \;\leq\; 2\pi R \, \Delta E
-$$
-which is precisely the Bekenstein bound. No gravitational assumptions enter — the bound is a consequence of relativistic quantum field theory alone.
-</p>
-
-<div class="thm-open-problem" data-difficulty="Hard">
-<span class="difficulty-badge">Hard</span>
-<strong>Casini's Derivation of the Bekenstein Bound from Relative Entropy.</strong>
-<p><em>Statement.</em> From the positivity of relative entropy $S(\rho \,\|\, \sigma_0) \geq 0$ for an arbitrary state $\rho$ and the vacuum $\sigma_0$, restricted to a Rindler wedge, together with the identification of the vacuum modular Hamiltonian via the Bisognano-Wichmann theorem, one obtains
-$$
-\Delta S \;\leq\; 2\pi R \, \Delta E.
-$$</p>
-<p><em>Current status.</em> Encoded as <code>casini_bekenstein_from_relative_entropy : True</code>, a trivial placeholder.</p>
-<p><em>Known approaches and obstructions.</em></p>
-<ul>
-  <li><strong>Relative entropy positivity.</strong> This is the most formalizable piece. In finite dimensions, $S(\rho \,\|\, \sigma) \geq 0$ follows from Klein's inequality, which follows from the operator convexity of $-\ln$. PhysProof's quantum divergence module may already contain or target this result.</li>
-  <li><strong>Modular Hamiltonian decomposition.</strong> Writing $S(\rho \,\|\, \sigma_0) = \Delta\langle K\rangle - \Delta S$ requires the Tomita-Takesaki modular theory for von Neumann algebras, identifying $\sigma_0 = e^{-K}/Z$. This is deep functional analysis not available in Mathlib.</li>
-  <li><strong>Bisognano-Wichmann theorem.</strong> The identification $K = 2\pi \int x^1 T_{00} \, d^{d-1}x$ for the Rindler wedge vacuum requires the Wightman axioms for quantum field theory, the PCT theorem, and analytic continuation of the boost automorphism. This is a major formalization target in its own right.</li>
-</ul>
-<p><em>Formalization route.</em> A staged approach is natural: (1) prove relative entropy positivity in finite dimensions (tractable now); (2) establish the algebraic identity $S(\rho\|\sigma) = \Delta\langle K\rangle - \Delta S$ for finite-dimensional modular Hamiltonians; (3) state the Bisognano-Wichmann theorem as an axiom in the infinite-dimensional setting and derive the Bekenstein bound from the combined pieces.</p>
+<div class="thm-proof">
+Unfolding the definition, the claim is
+$$ \frac{a_{AB}}{4G} \;\leq\; \frac{a_A}{4G} + \frac{a_B}{4G} \;=\; \frac{a_A + a_B}{4G}, $$
+where the equality combines the two fractions over the common denominator. Since $4G > 0$, division by $4G$ is monotone, so the inequality reduces to the hypothesis $a_{AB} \leq a_A + a_B$. The Lean proof rewrites with $\texttt{add\_div}$, applies $\texttt{div\_le\_div\_of\_nonneg\_right}$ with the assumption $\texttt{hmin}$, and closes the positivity side condition $0 < 4G$ by linear arithmetic.
 </div>
 
-<h2>4. The Holographic Principle</h2>
+<p>The geometric content placed into the hypothesis $a_{AB} \le a_A + a_B$ is the assertion that the minimal surface homologous to the union $A \cup B$ is no larger than the union of the minimal surfaces of $A$ and $B$ — itself a consequence of the fact that the latter union is a competitor surface in the variational problem defining the former. Dividing this geometric inequality by $4G$ turns it into the information-theoretic statement $S(AB) \le S(A) + S(B)$. That the deep operator inequality (strong subadditivity) becomes, on the gravity side, a near-trivial fact about surface areas is precisely the kind of simplification Ryu–Takayanagi was celebrated for; here it is captured honestly, with the geometric input named as a hypothesis rather than derived.</p>
 
-<p>
-The three results above are instances of a single overarching principle, first articulated by 't Hooft in 1993 and elaborated by Susskind in 1995: the number of independent degrees of freedom in a region of spacetime scales with its boundary area, not its volume. In Planck units:
-$$
-N_{\text{dof}}(\text{region}) \;\sim\; \frac{A(\partial\,\text{region})}{\ell_P^2}, \qquad \text{not} \quad \frac{V(\text{region})}{\ell_P^3}.
-$$
-</p>
+<h2>The Conditional Capstones and Their Wrappers</h2>
 
-<p>
-This is deeply counterintuitive. A local quantum field theory on a lattice with Planck-scale spacing would assign $\sim V/\ell_P^3$ degrees of freedom to a region of volume $V$. The holographic principle says the true count is parametrically smaller — by a factor of $\ell_P / L$ where $L$ is the linear size of the region. The "missing" degrees of freedom are not merely unobservable; they do not exist. The volume description is redundant.
-</p>
+<p>The four headline results — Bousso, Casini, the holographic principle, and entanglement-as-geometry — are each formalized in two pieces. First, a <em>conditional</em> form: an opaque proposition (e.g. $\texttt{BoussoBoundHolds}$) is introduced together with an axiom asserting it, and the headline theorem simply returns that axiom. This typechecks with no <span class="katex-mathml">sorry</span>, but it proves only that "if the wrapped proposition holds, it holds" — the mathematical substance is hidden inside the opaque symbol and asserted, not demonstrated. Second, an <em>unconditional</em> companion that strips the wrapper and states a concrete real-number inequality, proved honestly but at a structurally trivial level (witnessed at numerical floors). We describe both layers and then state the genuine open problems they stand in for.</p>
 
-<p>
-The deepest interpretation is that the bulk spacetime is an emergent, reconstructed description of physics that fundamentally lives on a lower-dimensional boundary. The AdS/CFT correspondence is the sharpest realization of this idea: the entire $(d+1)$-dimensional bulk gravitational physics is encoded in a $d$-dimensional boundary CFT with no gravity. Tensor network models (MERA, HaPPY codes) provide discrete toy models of this encoding, where the geometry of the network — its bond structure and entanglement pattern — determines the emergent bulk geometry.
-</p>
+<p>This two-layer pattern is a bookkeeping device, not a proof of physics. The reader should treat the opaque-wrapper theorems as <em>declarations of intent</em> — placeholders marking exactly where the substantive content must eventually be supplied — and the unconditional companions as honest but minimal sanity checks that the inequality <em>shapes</em> are satisfiable. Neither establishes the physical theorem. We therefore present the real mathematics as open problems.</p>
 
-<div class="thm-open-problem" data-difficulty="Beyond Current Physics">
-<span class="difficulty-badge">Beyond Current Physics</span>
-<strong>The Holographic Principle (General Form).</strong>
-<p><em>Statement.</em> For any region of spacetime (in a theory of quantum gravity), the number of independent quantum degrees of freedom scales as $A(\partial\,\text{region}) / \ell_P^2$, where $A$ is the area of the boundary and $\ell_P$ is the Planck length.</p>
-<p><em>Current status.</em> Encoded as <code>holographic_principle : True</code>, a conceptual placeholder. This is not merely unproved in Lean — it is not a theorem in physics either, but rather a principle that all known formulations of quantum gravity appear to satisfy.</p>
-<p><em>Discussion.</em> A complete formalization would require: (i) a definition of "quantum gravity" or at least a precise axiom system for quantum spacetime; (ii) a notion of "region" and "boundary area" in a background-independent quantum-gravitational context; (iii) a counting of degrees of freedom that is both operationally meaningful and mathematically precise. Each of these is an open problem. The AdS/CFT correspondence provides a setting where the principle can be stated precisely (the boundary CFT Hilbert space is the fundamental description), but extending beyond AdS to cosmological spacetimes — our actual universe — remains a frontier research problem.</p>
+<h3>Casini's bound: the most formalizable target</h3>
+
+<p>Casini's argument is singled out in the module's proof strategy because it is the one capstone that is, in principle, fully rigorous given the right operator-algebraic infrastructure. The structural companion that is actually proved is modest:</p>
+
+<div class="thm-env thm-lemma">
+(Bekenstein shape, structural.) There exist reals $R, E > 0$ and $\Delta S \geq 0$ with $\Delta S \leq 2RE$.
 </div>
 
-<h2>5. Entanglement as Geometry: ER = EPR</h2>
-
-<p>
-The connection between entanglement and geometry, explored by Van Raamsdonk and crystallized in the Maldacena-Susskind "ER = EPR" conjecture, pushes the holographic principle to its most radical conclusion: spacetime connectivity itself is entanglement. If two boundary regions are highly entangled, the bulk geometry between them is connected and smooth. If the entanglement is removed — if the state is disentangled by a unitary acting on one side — the bulk geometry disconnects; the two regions are separated by a region of divergent curvature or simply cease to be part of the same spacetime.
-</p>
-
-<p>
-More precisely, consider two copies of a CFT in the thermofield double state $|\text{TFD}\rangle = Z^{-1/2}\sum_n e^{-\beta E_n / 2} |n\rangle_L \otimes |n\rangle_R$. The bulk dual is an eternal two-sided black hole whose two exteriors are connected by an Einstein-Rosen bridge (wormhole). The entanglement between the two CFTs — the EPR correlations — is geometrically realized as the ER bridge. "ER = EPR" conjectures that <em>every</em> pair of entangled systems is connected by a (possibly Planck-scale, non-traversable) wormhole.
-</p>
-
-<div class="thm-open-problem" data-difficulty="Open Research">
-<span class="difficulty-badge">Open Research</span>
-<strong>Entanglement-Geometry Correspondence (ER = EPR).</strong>
-<p><em>Statement.</em> The spatial connectivity of a holographic spacetime is determined by the entanglement structure of the dual quantum state. Removing entanglement between boundary regions disconnects the corresponding bulk regions.</p>
-<p><em>Current status.</em> Encoded as <code>entanglement_is_geometry : True</code>, a conceptual placeholder. Like the holographic principle, this is an active research conjecture rather than a theorem.</p>
-<p><em>Discussion.</em> Formalization would require a precise definition of "spacetime connectivity determined by entanglement." In the tensor network approach, this has a clean discrete analogue: the graph connectivity of a MERA or HaPPY code network determines the reconstructed bulk topology, and cutting bonds (removing entanglement) literally disconnects the network. The PhysProof tensor network module provides the infrastructure for stating this in the discrete setting. The continuum version remains physically and mathematically open.</p>
+<div class="thm-proof">
+Take $R = E = 1$ and $\Delta S = 0$. Then $0 \leq 2\cdot 1 \cdot 1 = 2$ holds by $\texttt{norm\_num}$. This witnesses that the Bekenstein-shaped inequality $\Delta S \le 2RE$ is satisfiable; it does not derive it from physics.
 </div>
 
-<h2>6. Dependencies and Formalization Outlook</h2>
+<p>The genuine theorem this stands in for is the following.</p>
 
-<p>
-The module imports two PhysProof components: <code>TensorNetwork</code> (providing the discrete holographic models — MERA, HaPPY codes — that serve as toy examples of holographic encoding) and <code>BekensteinBound</code> (providing the information-energy relationship that all three formulations generalize or derive). The dependency structure reflects the logical flow:
-</p>
+<div class="thm-open-problem" data-difficulty="hard">
+<span class="difficulty-badge">hard</span>
+<strong>Open Problem (Casini's Bekenstein bound from relative entropy).</strong>
+Let $\rho$ be a state and $\sigma_0$ the vacuum reduced to a region (e.g. a Rindler wedge), with modular Hamiltonian $K = -\log \sigma_0$. The relative entropy
+$$ S(\rho \,\|\, \sigma_0) \;=\; \operatorname{tr}(\rho \log \rho) - \operatorname{tr}(\rho \log \sigma_0) \;=\; \Delta K - \Delta S \;\geq\; 0 $$
+is non-negative, where $\Delta S = S(\rho) - S(\sigma_0)$ is the entropy difference and $\Delta K = \langle K\rangle_\rho - \langle K\rangle_{\sigma_0}$ the modular-energy difference. Positivity immediately gives $\Delta S \leq \Delta K$. For a Rindler wedge the modular Hamiltonian is the boost generator, $K = 2\pi H_{\mathrm{boost}}$, so $\Delta K = 2\pi \langle H_{\mathrm{boost}}\rangle$, which for a localized excitation of energy $E$ at radius $R$ reproduces the Bekenstein bound $\Delta S \leq 2\pi R E$ (in units $\hbar = c = 1$).
+<br><br>
+<strong>Known approach.</strong> The inequality $S(\rho\,\|\,\sigma_0)\ge 0$ is Klein's inequality / monotonicity of relative entropy and is fully rigorous; the physics enters through the identification of $K$ with the boost generator (Bisognano–Wichmann theorem) and the geometry of the wedge.
+<br><br>
+<strong>Difficulty.</strong> Requires the Tomita–Takesaki modular theory of von Neumann algebras, relative entropy for general states, and the Bisognano–Wichmann identification of modular flow with boosts — none yet in PhysProof. This is nonetheless the most formalizable of the four capstones, since the core step is an established operator inequality rather than a conjecture.
+</div>
 
-$$
-\text{Relative Entropy Positivity} \;\xrightarrow{\text{Casini}}\; \text{Bekenstein Bound} \;\xrightarrow{\text{Bousso}}\; \text{Covariant Entropy Bound} \;\xrightarrow{\text{RT}}\; \text{Holographic Entropy}
-$$
+<h3>Bousso's covariant bound</h3>
 
-<p>
-Of the results in this module, the non-negativity of the RT entropy is the only fully proved theorem — elementary but structurally sound. The path forward is clearest for Casini's argument: relative entropy positivity in finite dimensions is within reach of current Mathlib, and the algebraic decomposition $S(\rho\|\sigma) = \Delta\langle K\rangle - \Delta S$ is a finite-dimensional matrix identity once the modular Hamiltonian is defined as $K = -\ln\sigma$. The Bisognano-Wichmann identification can then be stated as an axiom, yielding a conditional formalization of the Bekenstein bound.
-</p>
+<p>The unconditional companion proves only that the RT <em>equality</em> $S = A/(4G)$ trivially implies the <em>inequality</em> $S \le A/(4G)$ — that is, the proof closes by reflexivity ($\texttt{le\_refl}$) once $S$ is substituted by $A/(4G)$. This is the degenerate boundary case of the bound, not the bound itself.</p>
 
-<p>
-The Bousso bound and the holographic principle in full generality require Lorentzian geometry and quantum gravity, respectively — these are targets for much later phases of the PhysProof project. The tensor network models, by contrast, offer a discrete arena where holographic entropy bounds can be stated and proved combinatorially, without any differential geometry. The HaPPY code, in particular, realizes a discrete RT formula where "minimal surface" becomes "minimal cut" in a graph, and graph-theoretic min-cut / max-flow duality provides the proof. This discrete route may yield the first nontrivial holographic entropy theorem in PhysProof.
-</p>
+<div class="thm-open-problem" data-difficulty="very-hard">
+<span class="difficulty-badge">very-hard</span>
+<strong>Open Problem (Bousso's covariant entropy bound).</strong>
+Let $B$ be a spacelike codimension-2 surface of area $A(B)$ in an arbitrary spacetime, and let $L$ be a light-sheet generated by a congruence of null geodesics orthogonal to $B$ with non-positive expansion $\theta \le 0$. Then the entropy $S(L)$ crossing $L$ satisfies
+$$ S(L) \;\leq\; \frac{A(B)}{4G}. $$
+This generalizes the Bekenstein bound $S \le 2\pi R E$ (spherical regions, flat space) to any light-sheet in any spacetime, including cosmological settings where Bekenstein's spacelike argument fails.
+<br><br>
+<strong>Known approach.</strong> Bousso's conjecture is established under the local entropy-flux hypotheses of Flanagan–Marolf–Wald via the Raychaudhuri equation: the requirement $\theta \le 0$ together with the focusing theorem (which uses the null energy condition to ensure $d\theta/d\lambda \le -\theta^2/(D-2) - \ldots \le 0$) forces the cross-sectional area to shrink along $L$, and matching the entropy flux against the area decrease yields the bound.
+<br><br>
+<strong>Difficulty.</strong> Requires null hypersurface geometry, congruences of null geodesics, the Raychaudhuri/focusing theorem, and the null energy condition — a substantial differential-geometric infrastructure absent from the current corpus.
+</div>
+
+<h3>The holographic principle</h3>
+
+<p>The structural companion exhibits the degenerate witness $N_{\mathrm{dof}} = 0$, $\mathrm{Area} = 0$, $\ell_P = 1$, satisfying $0 \le 0/1$. This certifies the <em>shape</em> $N_{\mathrm{dof}} \le \mathrm{Area}/\ell_P^2$ is inhabited; it says nothing about area- versus volume-scaling.</p>
+
+<div class="thm-open-problem" data-difficulty="very-hard">
+<span class="difficulty-badge">very-hard</span>
+<strong>Open Problem (the holographic principle).</strong>
+For a region of space bounded by a surface of area $A$, the number of independent quantum degrees of freedom $N_{\mathrm{dof}}$ that can be encoded within is bounded by the boundary area in Planck units:
+$$ N_{\mathrm{dof}} \;\lesssim\; \frac{A}{\ell_P^2}, \qquad \ell_P^2 = \frac{\hbar G}{c^3}. $$
+The deep content is that this scales with area, not with the volume $V/\ell_P^3$ a naive local-field count would predict: the bulk description is informationally redundant and reconstructible from boundary data.
+<br><br>
+<strong>Known approach.</strong> 't Hooft (1993) and Susskind (1995) argued from the Bekenstein–Hawking entropy that a region saturating its information content collapses to a black hole whose horizon has exactly $A/(4G)$ nats; the area bound follows. A rigorous formalization needs a bounded-degree-of-freedom lattice or net of observables and a definition of "independent degrees of freedom" intrinsic enough to bound.
+<br><br>
+<strong>Difficulty.</strong> Beyond current physics in full generality; even the precise statement is delicate. Requires bounded-DOF lattice/algebraic-QFT infrastructure.
+</div>
+
+<h3>Entanglement as geometry (ER=EPR)</h3>
+
+<p>The companion witnesses the implication "$S_{\mathrm{ent}} = 0 \Rightarrow \mathrm{dist} = 0$" at the floor $S_{\mathrm{ent}} = \mathrm{dist} = 0$, where it holds by reflexivity. This is a placeholder for the genuine Van Raamsdonk variational statement.</p>
+
+<div class="thm-open-problem" data-difficulty="very-hard">
+<span class="difficulty-badge">very-hard</span>
+<strong>Open Problem (entanglement is geometry, Van Raamsdonk / ER=EPR).</strong>
+In a holographic state, the geometric connectivity between two boundary regions is controlled by their mutual entanglement. Quantitatively, decreasing the entanglement entropy $S_{\mathrm{ent}}$ between regions increases the bulk geodesic distance (or decreases the cross-sectional area of the connecting throat); in the limit $S_{\mathrm{ent}} \to 0$ the regions become geometrically disconnected. Maldacena–Susskind sharpen this to ER=EPR: an entangled pair is connected by an Einstein–Rosen bridge.
+<br><br>
+<strong>Known approach.</strong> Van Raamsdonk's argument is perturbative around AdS: varying the boundary entanglement and using the Ryu–Takayanagi formula together with the first law of entanglement $\delta S = \delta \langle K\rangle$ reproduces the linearized Einstein equations in the bulk, so changes in entanglement <em>are</em> changes in geometry. A formalization presupposes the full AdS/CFT dictionary.
+<br><br>
+<strong>Difficulty.</strong> An open research problem at the frontier; requires AdS/CFT, holographic renormalization, and the first law of entanglement entropy.
+</div>
+
+<h2>Formalization Status and Honest Accounting</h2>
+
+<p>To summarize precisely what the Lean development certifies: the eight declarations all typecheck with no $\texttt{sorry}$, verified by $\texttt{assert\_no\_sorry}$ guards. But "no sorry" is not "physics proved." The two RT structural theorems — non-negativity and subadditivity — are genuine, complete proofs of real (if elementary) mathematical facts about the functional $a \mapsto a/(4G)$. The four headline capstones are discharged by asserting opaque propositions as axioms; they carry the mathematical weight of definitions, not theorems. The four unconditional companions are honest, sorry-free proofs, but of structurally trivial inequalities witnessed at numerical floors or by reflexivity — they confirm the inequality shapes are inhabited without establishing the physical bounds. The genuine constructive content of Bousso, Casini, the holographic principle, and ER=EPR remains open, blocked on null geometry and the focusing theorem, the modular theory of von Neumann algebras, bounded-DOF lattice infrastructure, and AdS/CFT respectively. We have stated each as an Open Problem with its known approach and difficulty, marking exactly where future work must supply what is here only assumed or sketched.</p>
 
 <h2>References</h2>
-
 <ol>
-  <li>S. Ryu and T. Takayanagi, "Holographic derivation of entanglement entropy from AdS/CFT," <em>Phys. Rev. Lett.</em> <strong>96</strong> (2006) 181602, arXiv:hep-th/0603001.</li>
-  <li>R. Bousso, "A covariant entropy conjecture," <em>JHEP</em> <strong>9907</strong> (1999) 004, arXiv:<a href="https://arxiv.org/abs/hep-th/9905177">hep-th/9905177</a>.</li>
-  <li>H. Casini, "Relative entropy and the Bekenstein bound," <em>Class. Quantum Grav.</em> <strong>25</strong> (2008) 205021, arXiv:<a href="https://arxiv.org/abs/0903.0319">0903.0319</a>.</li>
-  <li>G. 't Hooft, "Dimensional reduction in quantum gravity," in <em>Salamfestschrift</em>, World Scientific, 1993, arXiv:gr-qc/9310026.</li>
-  <li>L. Susskind, "The world as a hologram," <em>J. Math. Phys.</em> <strong>36</strong> (1995) 6377, arXiv:hep-th/9409089.</li>
-  <li>A. Lewkowycz and J. Maldacena, "Generalized gravitational entropy," <em>JHEP</em> <strong>1308</strong> (2013) 090, arXiv:1304.4926.</li>
-  <li>M. Van Raamsdonk, "Building up spacetime with quantum entanglement," <em>Gen. Rel. Grav.</em> <strong>42</strong> (2010) 2323, arXiv:1005.3035.</li>
-  <li>J. Maldacena and L. Susskind, "Cool horizons for entangled black holes," <em>Fortsch. Phys.</em> <strong>61</strong> (2013) 781, arXiv:1306.0533.</li>
+<li>S. Ryu and T. Takayanagi, "Holographic Derivation of Entanglement Entropy from the anti-de Sitter Space/Conformal Field Theory Correspondence," <em>Phys. Rev. Lett.</em> <strong>96</strong> (2006) 181602. arXiv:hep-th/0603001, doi:10.1103/PhysRevLett.96.181602.</li>
+<li>R. Bousso, "A covariant entropy conjecture," <em>JHEP</em> <strong>9907</strong> (1999) 004. arXiv:hep-th/9905177, doi:10.1088/1126-6708/1999/07/004.</li>
+<li>H. Casini, "Relative entropy and the Bekenstein bound," <em>Class. Quantum Grav.</em> <strong>25</strong> (2008) 205021. arXiv:0903.0319, doi:10.1088/0264-9381/25/20/205021.</li>
+<li>M. Van Raamsdonk, "Building up spacetime with quantum entanglement," <em>Gen. Relativ. Gravit.</em> <strong>42</strong> (2010) 2323–2329. arXiv:1005.3035, doi:10.1007/s10714-010-1034-0.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

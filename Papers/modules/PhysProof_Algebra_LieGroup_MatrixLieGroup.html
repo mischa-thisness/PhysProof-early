@@ -81,291 +81,188 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Matrix Lie Groups: SU$(n)$, U$(n)$, and the Double Cover SU$(2) \to$ SO$(3)$</h2>
+<h2>Matrix Lie Groups: $\mathrm{SU}(n)$, $\mathrm{U}(n)$, and the Gauge Groups of the Standard Model</h2>
 
-<p>
-Matrix Lie groups are the concrete workhorses of gauge theory. While abstract Lie group theory provides the general framework, the gauge groups appearing in the Standard Model of particle physics — $\mathrm{SU}(2)$, $\mathrm{SU}(3)$, $\mathrm{U}(1)$, and $\mathrm{SO}(3)$ — are all groups of matrices satisfying polynomial constraints: unitarity, orthogonality, determinant one. These constraints carve out smooth submanifolds of matrix space, endowing them with Lie group structure inherited from the ambient general linear group.
-</p>
+<p>Every fundamental force we have measured is, at bottom, a statement about a matrix group. Rotate the internal "color" labels of a quark by a unitary $3\times 3$ matrix of determinant one and the strong interaction does not notice; rotate the weak-isospin doublet of the electron and its neutrino by a determinant-one $2\times 2$ unitary and the weak interaction is likewise blind. These invariances are not metaphors. The gauge group of quantum chromodynamics <em>is</em> $\mathrm{SU}(3)$, the gauge group of the weak interaction <em>is</em> $\mathrm{SU}(2)$, and the Yang–Mills action that PhysProof is climbing toward is written literally as a matrix trace $S[A] = \int \operatorname{Tr}(F \wedge \star F)$ over fields valued in the Lie algebra of one of these groups. To formalize Yang–Mills theory and the conjectured mass gap, one must first have, with full rigor, the objects $\mathrm{SU}(n)$ and their Lie algebras $\mathfrak{su}(n)$ as honest mathematical structures: groups, compact topological spaces, smooth manifolds, and tangent spaces connected to the group by the matrix exponential.</p>
 
-<p>
-The special unitary group $\mathrm{SU}(n)$ consists of $n \times n$ unitary matrices with determinant $1$. Its Lie algebra $\mathfrak{su}(n)$ is the space of traceless skew-Hermitian matrices, a real vector space of dimension $n^2 - 1$. This dimension count has immediate physical significance: $\mathrm{SU}(3)$ has $8$ generators corresponding to the $8$ gluon fields of quantum chromodynamics, while $\mathrm{SU}(2)$ has $3$ generators corresponding (before electroweak symmetry breaking) to the $W^+$, $W^-$, and $Z$ bosons. The special orthogonal group $\mathrm{SO}(n)$ consists of $n \times n$ real orthogonal matrices with determinant $1$, and its Lie algebra $\mathfrak{so}(n)$ — the space of real antisymmetric matrices — has dimension $n(n-1)/2$.
-</p>
+<p>This module supplies that foundation. It constructs $\mathrm{SU}(n)$ as the subgroup of unitary matrices with unit determinant, proves it is a compact, connected group, identifies its Lie algebra as the skew-Hermitian traceless matrices of real dimension $n^2-1$, and establishes the central structural fact that the matrix exponential maps $\mathfrak{su}(n)$ <em>onto</em> $\mathrm{SU}(n)$. From there it extracts the physics: the $\mathfrak{su}(2)$ structure constants $[T_i,T_j]=\varepsilon_{ijk}T_k$ in the skew-Hermitian convention, the Killing form $\kappa(X,Y)=2n\operatorname{Tr}(XY)$ whose definiteness certifies compactness and simplicity, and the celebrated double cover $\rho:\mathrm{SU}(2)\to\mathrm{SO}(3)$ with kernel $\{\pm I\}$ — the mathematical origin of spin-$\tfrac12$ particles and of the minus sign an electron's wavefunction acquires under a $2\pi$ rotation. The coefficient $2n$ in the Killing form is not an incidental constant: it is the same group-theoretic quantity (the dual Coxeter number scaling) that appears in the one-loop beta function controlling the running of the QCD coupling and hence asymptotic freedom. Of the module's declarations, all are proved in Lean with the single explicitly-flagged exception of simple connectivity, which is carried as a Mathlib-debt axiom and is reported as such below.</p>
 
-<p>
-A central result formalized in this module is the Killing form on $\mathfrak{su}(n)$. For a compact simple Lie algebra, the Killing form is negative definite, and this negativity is precisely what makes the Yang–Mills action $\int \operatorname{Tr}(F \wedge \star F)$ positive definite — a prerequisite for the energy bounds and existence results sought in the Millennium Problem. The module also formalizes the classical double cover $\mathrm{SU}(2) \to \mathrm{SO}(3)$, the homomorphism at the heart of the distinction between spinors and vectors in physics. This PhysProof module builds on Mathlib's <code>Matrix.unitaryGroup</code> and connects it to the <code>LieGroup</code> structure via <code>Mathlib.Geometry.Manifold.Instances.UnitsOfNormedAlgebra</code>. Of the $23$ declarations, $22$ are fully proved; the sole open problem — simple connectivity of $\mathrm{SU}(n)$ — is blocked on Mathlib infrastructure for higher homotopy groups.
-</p>
-
-<h2>1. Algebraic and Topological Structure of SU$(n)$</h2>
+<h2>The Group $\mathrm{SU}(n)$ and Its Topology</h2>
 
 <div class="thm-env thm-definition">
-<strong>Definition (Special Unitary Group).</strong>
-For $n \geq 1$, the <em>special unitary group</em> is
-$$\mathrm{SU}(n) = \{ U \in M_n(\mathbb{C}) : U^* U = I \text{ and } \det U = 1 \},$$
-where $U^* = \overline{U}^T$ denotes the conjugate transpose.
+The <strong>special unitary group</strong> $\mathrm{SU}(n)$ is the set of complex $n\times n$ matrices
+$$\mathrm{SU}(n) = \{\, A \in M_n(\mathbb{C}) \;:\; A\, A^\dagger = 1,\ \det A = 1 \,\},$$
+equipped with matrix multiplication and the subspace topology inherited from $M_n(\mathbb{C}) \cong \mathbb{C}^{n^2}$.
 </div>
 
-<p>
-In the Lean formalization, $\mathrm{SU}(n)$ is defined as a subtype of Mathlib's <code>Matrix.unitaryGroup</code> with the additional determinant constraint. The group structure is inherited from matrix multiplication.
-</p>
+<p>The group axioms are mechanical but worth recording. Closure under multiplication uses $(AB)(AB)^\dagger = A B B^\dagger A^\dagger = A A^\dagger = 1$ and $\det(AB)=\det A\,\det B = 1$. The inverse of $A$ is $A^\dagger$, since $A A^\dagger = 1$ forces $A^\dagger A = 1$ in the finite-dimensional setting (a left inverse of a square matrix is a two-sided inverse), and $\det A^\dagger = \overline{\det A} = 1$. The identity is the unit matrix. In Lean these are discharged on the underlying subtype by `Subtype.ext` together with the associativity and unit lemmas for matrix multiplication.</p>
 
 <div class="thm-env thm-theorem">
-<strong>Theorem (Group Structure).</strong>
-$\mathrm{SU}(n)$ is a group under matrix multiplication. That is, the product of two special unitary matrices is special unitary, the identity matrix lies in $\mathrm{SU}(n)$, and the inverse of a special unitary matrix (which equals its conjugate transpose) is special unitary.
+$\mathrm{SU}(n)$ is a compact topological space.
 </div>
 
 <div class="thm-proof">
-<em>Proof.</em> Closure: if $U^*U = I$, $V^*V = I$, $\det U = \det V = 1$, then $(UV)^*(UV) = V^*U^*UV = V^*V = I$ and $\det(UV) = \det U \cdot \det V = 1$. The identity satisfies $I^*I = I$ and $\det I = 1$. For inverses, $U^{-1} = U^*$ satisfies $(U^*)^* U^* = U U^* = I$ (since $U^*U = I$ implies $UU^* = I$ for square matrices) and $\det(U^*) = \overline{\det U} = \overline{1} = 1$. Associativity is inherited from matrix multiplication. $\square$
+We exhibit the underlying set $S = \{A : A A^\dagger = 1,\ \det A = 1\}$ as a closed subset of a compact set in $M_n(\mathbb{C})$, and invoke the fact that a closed subset of a compact space is compact (a manifestation of the Heine–Borel theorem).
+
+<p><em>Closedness.</em> The map $A \mapsto A A^\dagger$ is continuous (it is a composition of matrix multiplication and conjugate transposition, each continuous on $\mathbb{C}^{n^2}$), so $\{A : A A^\dagger = 1\}$ is the preimage of the closed singleton $\{1\}$ and is closed. Likewise $A \mapsto \det A$ is continuous (a polynomial in the entries), so $\{A : \det A = 1\}$ is closed. Their intersection $S$ is closed.</p>
+
+<p><em>Boundedness.</em> If $A$ is unitary, each entry satisfies $|A_{ij}| \le 1$: the columns of $A$ are an orthonormal basis, so $\sum_i |A_{ij}|^2 = 1$ and in particular $|A_{ij}|\le 1$. Hence $S$ is contained in the matrix box $(\overline{B}(0,1))^{n\times n}$, the set of matrices all of whose entries lie in the closed unit ball of $\mathbb{C}$.</p>
+
+<p><em>Conclusion.</em> The closed unit ball $\overline{B}(0,1)\subset\mathbb{C}$ is compact, so the product box is compact, and the closed subset $S$ of this compact box is compact. Transporting compactness to the subtype gives `CompactSpace (SpecialUnitaryGroup n)`.</p>
 </div>
 
-<div class="thm-env thm-theorem">
-<strong>Theorem (Compactness).</strong>
-$\mathrm{SU}(n)$, equipped with the subspace topology inherited from $M_n(\mathbb{C}) \cong \mathbb{C}^{n^2}$, is a compact topological space.
-</div>
+<p>As a sanity check the module records that $\mathrm{SU}(1)$ is the trivial group: for a $1\times 1$ matrix $\det A = A_{00}$, so $\det A = 1$ forces $A = [1]$, realized in Lean as a `Unique` instance.</p>
 
-<div class="thm-proof">
-<em>Proof.</em> The unitary group $\mathrm{U}(n) = \{U : U^*U = I\}$ is a closed subset of $M_n(\mathbb{C})$ (as the preimage of $\{I\}$ under the continuous map $U \mapsto U^*U$) and is bounded (every entry of a unitary matrix has modulus at most $1$, since the columns are orthonormal). By Heine–Borel, $\mathrm{U}(n)$ is compact. The determinant map $\det : \mathrm{U}(n) \to \mathbb{C}$ is continuous, and $\mathrm{SU}(n) = \det^{-1}(\{1\})$ is a closed subset of a compact space, hence compact. $\square$
-</div>
-
-<h2>2. The Lie Algebra $\mathfrak{su}(n)$ and Its Dimension</h2>
+<h2>The Lie Algebra $\mathfrak{su}(n)$</h2>
 
 <div class="thm-env thm-definition">
-<strong>Definition (Lie Algebra $\mathfrak{su}(n)$).</strong>
-The Lie algebra of $\mathrm{SU}(n)$ is the real vector space
-$$\mathfrak{su}(n) = \{ X \in M_n(\mathbb{C}) : X^* = -X \text{ and } \operatorname{Tr}(X) = 0 \},$$
-equipped with the matrix commutator $[X, Y] = XY - YX$.
+The <strong>Lie algebra of $\mathrm{SU}(n)$</strong> is
+$$\mathfrak{su}(n) = \{\, X \in M_n(\mathbb{C}) \;:\; X^\dagger = -X,\ \operatorname{Tr}(X) = 0 \,\},$$
+the skew-Hermitian traceless matrices, with Lie bracket $[X,Y] = XY - YX$.
 </div>
 
-<p>
-The condition $X^* = -X$ (skew-Hermitian) ensures that $e^{tX}$ is unitary for all $t \in \mathbb{R}$, while $\operatorname{Tr}(X) = 0$ ensures $\det(e^{tX}) = e^{t \operatorname{Tr}(X)} = 1$.
-</p>
+<p>This is the tangent space to $\mathrm{SU}(n)$ at the identity: differentiating $A(t)A(t)^\dagger = 1$ at $t=0$ with $A(0)=I$ yields $\dot A + \dot A^\dagger = 0$, and differentiating $\det A(t)=1$ yields $\operatorname{Tr}\dot A = 0$ via Jacobi's formula. Skew-Hermiticity and tracelessness are exactly these two infinitesimal conditions.</p>
 
 <div class="thm-env thm-theorem">
-<strong>Theorem (Dimension of $\mathfrak{su}(n)$).</strong>
-The real dimension of $\mathfrak{su}(n)$ is $n^2 - 1$.
+As a real vector space, $\mathfrak{su}(n)$ has dimension $n^2 - 1$.
 </div>
 
 <div class="thm-proof">
-<em>Proof.</em> A skew-Hermitian matrix $X$ satisfies $X_{ji} = -\overline{X_{ij}}$. This means:
-<ul>
-<li>The diagonal entries are purely imaginary: $X_{ii} = -\overline{X_{ii}}$ forces $\operatorname{Re}(X_{ii}) = 0$, leaving $n$ real parameters (the imaginary parts).</li>
-<li>For $i < j$, the entry $X_{ij}$ is a free complex number (2 real parameters), and $X_{ji} = -\overline{X_{ij}}$ is determined. This contributes $2 \cdot \binom{n}{2} = n(n-1)$ real parameters.</li>
-</ul>
-Total for skew-Hermitian: $n + n(n-1) = n^2$ real parameters. The tracelessness condition $\sum_i \operatorname{Im}(X_{ii}) = 0$ removes one parameter, giving $\dim_{\mathbb{R}} \mathfrak{su}(n) = n^2 - 1$.
+We count real parameters. A skew-Hermitian matrix $X$ satisfies $\overline{X_{ji}} = -X_{ij}$. The diagonal entries obey $\overline{X_{ii}} = -X_{ii}$, so $X_{ii}$ is purely imaginary: $n$ real parameters before the trace condition. Each strictly-upper-triangular entry $X_{ij}$ ($i<j$) is an arbitrary complex number — $2$ real parameters — and it determines the lower entry $X_{ji} = -\overline{X_{ij}}$. There are $\binom{n}{2} = n(n-1)/2$ such pairs, contributing $n(n-1)$ real parameters. The trace condition $\sum_i \operatorname{Im}(X_{ii}) = 0$ removes one. The total is
+$$n(n-1) + n - 1 = n^2 - 1.$$
 
-<p>In the Lean formalization, this is proved by constructing an explicit linear equivalence between $\mathfrak{su}(n)$ (as a submodule of $M_n(\mathbb{C})$ over $\mathbb{R}$) and the type $\texttt{SUBasisIndex}(n) \to \mathbb{R}$, where</p>
-$$\texttt{SUBasisIndex}(n) = \{(i,j) : i < j\} \sqcup \{(i,j) : i < j\} \sqcup \operatorname{Fin}(n-1).$$
-The first copy of $\{(i,j) : i < j\}$ indexes the real parts of off-diagonal entries, the second copy indexes the imaginary parts, and $\operatorname{Fin}(n-1)$ indexes the $n-1$ free imaginary diagonal entries (with the last one determined by the trace condition). The cardinality is
-$$2 \cdot \frac{n(n-1)}{2} + (n-1) = n(n-1) + n - 1 = n^2 - 1.$$
-The injectivity of the extraction map uses <code>skewHerm_entry_conj</code> and <code>skewHerm_traceless_last</code>; surjectivity constructs a skew-Hermitian traceless matrix from the given coordinates. $\square$
+<p>The Lean formalization makes this counting into an explicit real-linear isomorphism. The basis index type is</p>
+$$\mathrm{SUBasisIndex}(n) \;=\; \big(\{(i,j): i<j\} \sqcup \{(i,j): i<j\}\big) \,\sqcup\, \mathrm{Fin}(n-1),$$
+<p>recording, respectively, the real and imaginary parts of each strictly-upper-triangular entry, and the imaginary parts of the first $n-1$ diagonal entries (the last diagonal imaginary part being fixed by tracelessness). The map `suExtract` reads off these coordinates from a matrix; `suLinearEquiv'` proves it is a linear isomorphism onto $\mathrm{SUBasisIndex}(n)\to\mathbb{R}$ by exhibiting an explicit inverse that reconstructs $X$ — the strictly-upper part from the free coordinates, the strictly-lower part by skew-Hermitian reflection $X_{ji}=-\overline{X_{ij}}$, and the final diagonal imaginary part as the negated sum of the others. A counting lemma `card_suBasisIndex` then evaluates
+$$\#\,\mathrm{SUBasisIndex}(n) = 2\cdot\tfrac{n(n-1)}{2} + (n-1) = n^2-1,$$
+the central arithmetic step using that $n(n-1)$ is even. Transporting finrank across the equivalence gives $\dim_{\mathbb{R}}\mathfrak{su}(n) = n^2-1$.</p>
 </div>
 
+<p>For the physically important cases this gives $\dim\mathfrak{su}(2)=3$ (the three Pauli generators, hence three weak gauge bosons before symmetry breaking) and $\dim\mathfrak{su}(3)=8$ (the eight gluons of QCD). The parallel computation for the real skew-symmetric matrices, carried out in `liealgebra_dim'` via the equivalence `soLinearEquiv'` indexed by strict upper-triangular pairs, yields $\dim\mathfrak{so}(n) = n(n-1)/2$.</p>
+
+<h2>The Exponential Map and Its Surjectivity</h2>
+
+<p>The bridge between the linear Lie algebra and the curved group is the matrix exponential $e^X = \sum_{k\ge 0} X^k/k!$. The crux of this module — and the technically deepest result — is that this bridge is <em>onto</em>: every special unitary matrix is the exponential of a skew-Hermitian traceless one.</p>
+
 <div class="thm-env thm-theorem">
-<strong>Theorem (Dimension of $\mathfrak{so}(n)$).</strong>
-The real dimension of $\mathfrak{so}(n) = \{X \in M_n(\mathbb{R}) : X^T = -X\}$ is $\frac{n(n-1)}{2}$.
+The matrix exponential restricts to a well-defined map $\exp : \mathfrak{su}(n) \to \mathrm{SU}(n)$.
 </div>
 
 <div class="thm-proof">
-<em>Proof.</em> A real antisymmetric matrix is determined by its strictly upper-triangular entries (those $X_{ij}$ with $i < j$), since the diagonal vanishes and $X_{ji} = -X_{ij}$. The Lean proof constructs the linear equivalence <code>soLinearEquiv'</code> between the submodule of antisymmetric matrices and the function type $\{(i,j) : i < j\} \to \mathbb{R}$. The auxiliary lemma <code>card_strictUpperTri</code> then computes
-$$|\{(i,j) \in \operatorname{Fin}(n)^2 : i < j\}| = \sum_{j=0}^{n-1} j = \frac{n(n-1)}{2},$$
-via a bijection with $\Sigma_{j : \operatorname{Fin}(n)} \operatorname{Fin}(j)$ and the identity $\sum_{k=0}^{n-1} k = n(n-1)/2$. $\square$
-</div>
+Let $X \in \mathfrak{su}(n)$. Unitarity of $e^X$ follows from $(e^X)^\dagger = e^{X^\dagger} = e^{-X}$ and the fact that $X$ and $-X$ commute, so
+$$e^X (e^X)^\dagger = e^X e^{-X} = e^{X + (-X)} = e^0 = 1.$$
 
-<h2>3. The Exponential Map and Surjectivity</h2>
-
-<div class="thm-env thm-definition">
-<strong>Definition (Exponential Map).</strong>
-The exponential map $\exp : \mathfrak{su}(n) \to \mathrm{SU}(n)$ is defined by the matrix exponential
-$$\exp(X) = \sum_{k=0}^{\infty} \frac{X^k}{k!}.$$
-</div>
-
-<div class="thm-env thm-lemma">
-<strong>Lemma.</strong>
-If $X \in \mathfrak{su}(n)$, then $\exp(X) \in \mathrm{SU}(n)$.
-</div>
-
-<div class="thm-proof">
-<em>Proof.</em> Since $X^* = -X$, we have $(\exp X)^* = \exp(X^*) = \exp(-X) = (\exp X)^{-1}$, so $\exp(X)$ is unitary. Since $\operatorname{Tr}(X) = 0$, we have $\det(\exp X) = e^{\operatorname{Tr}(X)} = e^0 = 1$. $\square$
+<p>For the determinant we avoid the general identity $\det e^A = e^{\operatorname{Tr} A}$ (a known gap in Mathlib's matrix-exponential file) and argue spectrally. Since $X$ is skew-Hermitian, $iX$ is Hermitian, so by the spectral theorem $iX = U\,\mathrm{diag}(\lambda)\,U^\dagger$ with $U$ unitary and real eigenvalues $\lambda_j$. Then $X = U\,\mathrm{diag}(-i\lambda)\,U^\dagger$, and because the exponential intertwines unitary conjugation, $e^X = U\,\mathrm{diag}(e^{-i\lambda_j})\,U^\dagger$. Determinant is conjugation-invariant, so</p>
+$$\det e^X = \prod_j e^{-i\lambda_j} = e^{-i\sum_j \lambda_j} = e^{-i\,\operatorname{Tr}(iX)} \cdot(\text{sign})= e^{0} = 1,$$
+<p>using $\sum_j \lambda_j = \operatorname{Tr}(iX) = i\operatorname{Tr}(X) = 0$. The Lean proof packages these steps as the helper lemmas `det_exp_diagonal`, `det_unitary_conj`, and `exp_unitary_conj`, applied to the eigenvalue decomposition of $iX$.</p>
 </div>
 
 <div class="thm-env thm-theorem">
-<strong>Theorem (Surjectivity of the Exponential Map).</strong>
 The exponential map $\exp : \mathfrak{su}(n) \to \mathrm{SU}(n)$ is surjective.
 </div>
 
 <div class="thm-proof">
-<em>Proof.</em> Let $U \in \mathrm{SU}(n)$. The proof proceeds in three stages.
+Fix $U \in \mathrm{SU}(n)$. The argument has three stages.
 
-<p><strong>Step 1 (Unitary diagonalization).</strong> Every unitary matrix is diagonalizable. Write $U = (A + iB)$ where $A = \frac{1}{2}(U + U^*)$ and $B = \frac{1}{2i}(U - U^*)$ are both Hermitian. By the spectral theorem for commuting Hermitian matrices (<code>simultaneous_diag_commuting_hermitian</code>), there exists a unitary $V$ such that $V^* U V = D = \operatorname{diag}(e^{i\theta_1}, \ldots, e^{i\theta_n})$, where each eigenvalue lies on the unit circle.</p>
+<p><strong>(1) Diagonalize.</strong> Every unitary matrix is unitarily diagonalizable with unit-modulus eigenvalues. This is the normal-operator spectral theorem specialized to $U$, proved here as `unitary_diag`: write the Hermitian decomposition $U = A + iB$ with $A = \tfrac12(U+U^\dagger)$ and $B = \tfrac{i}{2}(U^\dagger - U)$. Both $A,B$ are Hermitian, and they commute because $U U^\dagger = U^\dagger U = 1$ forces $(U+U^\dagger)(U^\dagger-U) = (U^\dagger-U)(U+U^\dagger)$. The simultaneous diagonalization of commuting Hermitian matrices (`simultaneous_diag_commuting_hermitian`) then produces a single unitary $V$ and real diagonals $a,b$ with $A = V\,\mathrm{diag}(a)\,V^\dagger$, $B = V\,\mathrm{diag}(b)\,V^\dagger$. Reassembling, $U = V\,\mathrm{diag}(f)\,V^\dagger$ with $f_j = a_j + i b_j$. Unitarity gives $\overline{f_j}\,f_j = 1$, hence $\|f_j\| = 1$: the eigenvalues lie on the unit circle.</p>
 
-<p><strong>Step 2 (Angle adjustment).</strong> Since $\det U = 1$, we have $\prod_j e^{i\theta_j} = 1$, i.e., $\sum_j \theta_j \in 2\pi\mathbb{Z}$. The lemma <code>adjust_angles</code> shows we can choose the arguments so that $\sum_j \theta_j = 0$ (by redistributing multiples of $2\pi$).</p>
+<p><strong>(2) Take logarithms with vanishing angle sum.</strong> Write $f_j = e^{i\theta_j}$. Since $\det U = \prod_j f_j = 1$, the angles satisfy $\sum_j \theta_j \in 2\pi\mathbb{Z}$. The lemma `adjust_angles` subtracts $2\pi k$ from a single angle (for $n\ge 1$, from $\theta_0$) so that the corrected angles still satisfy $e^{i\theta_j} = f_j$ but now $\sum_j \theta_j = 0$. The key identity is $e^{i(\theta_0 - 2\pi k)} = e^{i\theta_0}$ because $e^{-2\pi i k} = 1$ for integer $k$, supplied by `Complex.exp_int_mul_two_pi_mul_I`.</p>
 
-<p><strong>Step 3 (Logarithm construction).</strong> Define $X = V \cdot \operatorname{diag}(i\theta_1, \ldots, i\theta_n) \cdot V^*$. Since the $\theta_j$ are real and sum to zero, $X$ is skew-Hermitian and traceless, hence $X \in \mathfrak{su}(n)$. By construction, $\exp(X) = V \cdot \operatorname{diag}(e^{i\theta_1}, \ldots, e^{i\theta_n}) \cdot V^* = U$. $\square$</p>
+<p><strong>(3) Build the logarithm and exponentiate.</strong> Set $X = V\,\mathrm{diag}(i\theta_1,\dots,i\theta_n)\,V^\dagger$. The diagonal $\mathrm{diag}(i\theta_j)$ is skew-Hermitian since $\overline{i\theta_j} = -i\theta_j$ for real $\theta_j$, and conjugation by the unitary $V$ preserves skew-Hermiticity; its trace is $i\sum_j\theta_j = 0$, so $X \in \mathfrak{su}(n)$. Finally, by `exp_unitary_conj`,
+$$\exp(X) = V\,\mathrm{diag}(e^{i\theta_j})\,V^\dagger = V\,\mathrm{diag}(f)\,V^\dagger = U.$$
+Thus $X$ is the required preimage.</p>
 </div>
 
-<h2>4. Connectedness and Simple Connectivity</h2>
+<p>This surjectivity is the engine behind connectivity. The simultaneous-diagonalization lemma is itself a substantial formalization: it converts the matrices to symmetric linear maps via `toEuclideanLin`, decomposes the space into joint eigenspaces using Mathlib's `LinearMap.IsSymmetric.directSum_isInternal_of_commute`, extracts a subordinate orthonormal basis of joint eigenvectors, and rebuilds the diagonalizing unitary $V$ as the change-of-basis matrix — checking the diagonalization entrywise through `mulVec` identities.</p>
 
 <div class="thm-env thm-theorem">
-<strong>Theorem (Connectedness).</strong>
-$\mathrm{SU}(n)$ is path-connected.
+$\mathrm{SU}(n)$ is connected for $n\ge 1$.
 </div>
 
 <div class="thm-proof">
-<em>Proof.</em> Surjectivity of the exponential map immediately gives connectedness: for any $U \in \mathrm{SU}(n)$, write $U = \exp(X)$ for some $X \in \mathfrak{su}(n)$, then $\gamma(t) = \exp(tX)$ for $t \in [0, 1]$ is a continuous path from $I = \exp(0)$ to $U = \exp(X)$. Since every element is connected to the identity, $\mathrm{SU}(n)$ is path-connected. $\square$
+We show path-connectedness, which implies connectedness. For $X\in\mathfrak{su}(n)$ the map $t\mapsto \exp(tX)$ (with $t$ ranging over the unit interval and $tX$ remaining in $\mathfrak{su}(n)$ since real scaling preserves both defining conditions) is a continuous path from $\exp(0)=I$ to $\exp(X)$; continuity is inherited from the continuity of the matrix exponential. This is the path `expPath`. Given $U,V\in\mathrm{SU}(n)$, surjectivity of $\exp$ provides $X,Y$ with $\exp X = U$, $\exp Y = V$, hence paths $I\rightsquigarrow U$ and $I\rightsquigarrow V$; concatenating the reverse of the first with the second joins $U$ to $V$. Path-connectedness then yields `ConnectedSpace`.
 </div>
 
-<div class="thm-open-problem" data-difficulty="mathlib-blocker">
-<span class="difficulty-badge">mathlib-blocker</span>
-<strong>Open Problem: Simple Connectivity of SU$(n)$.</strong>
+<h2>The $\mathfrak{su}(2)$ Structure Constants</h2>
 
-<p><strong>Statement.</strong> For all $n \geq 1$, $\mathrm{SU}(n)$ is simply connected, i.e., $\pi_1(\mathrm{SU}(n)) = 0$.</p>
+<p>Choosing the physicist's generators $T_k = \tfrac{i}{2}\sigma_k$ (skew-Hermitian convention, so that $e^{tT_k}\in\mathrm{SU}(2)$ directly), the commutation relations become the structure constants of the rotation algebra.</p>
 
-<p><strong>Known approach.</strong> The standard proof uses induction on $n$ via the fibration
-$$\mathrm{SU}(n) \hookrightarrow \mathrm{SU}(n+1) \xrightarrow{p} S^{2n+1},$$
-where $p(U) = U e_1$ is the action on the first standard basis vector. The fiber over $e_1$ is $\mathrm{SU}(n)$ (embedded in the lower-right block). The base case $\mathrm{SU}(1) = \{I\}$ is trivially simply connected. The long exact sequence of the fibration gives
-$$\cdots \to \pi_2(S^{2n+1}) \to \pi_1(\mathrm{SU}(n)) \to \pi_1(\mathrm{SU}(n+1)) \to \pi_1(S^{2n+1}) \to \cdots$$
-For $n \geq 2$, $\pi_1(S^{2n+1}) = \pi_2(S^{2n+1}) = 0$, so $\pi_1(\mathrm{SU}(n)) \cong \pi_1(\mathrm{SU}(n+1))$, and the induction closes. For $n = 1$, $\mathrm{SU}(2) \cong S^3$ is simply connected since $\pi_1(S^3) = 0$.</p>
-
-<p><strong>Difficulty.</strong> This proof requires Mathlib infrastructure that does not yet exist: the fundamental group functor, the long exact sequence of a fibration, and the computation $\pi_k(S^n) = 0$ for $k < n$. It is classified as a <em>mathlib-blocker</em> — the mathematics is standard, but the formal tooling is absent. Progress on formalizing homotopy theory in Mathlib (via the work on simplicial sets and the Hurewicz theorem) may eventually unblock this.</p>
-</div>
-
-<h2>5. The Pauli Algebra and $\mathfrak{su}(2)$ Structure Constants</h2>
-
-<p>
-The Lie algebra $\mathfrak{su}(2)$ is $3$-dimensional (since $2^2 - 1 = 3$) and is spanned by the generators
-$$T_1 = \frac{i}{2}\sigma_1 = \frac{1}{2}\begin{pmatrix} 0 & i \\ i & 0 \end{pmatrix}, \quad T_2 = \frac{i}{2}\sigma_2 = \frac{1}{2}\begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}, \quad T_3 = \frac{i}{2}\sigma_3 = \frac{1}{2}\begin{pmatrix} i & 0 \\ 0 & -i \end{pmatrix},$$
-where $\sigma_1, \sigma_2, \sigma_3$ are the Pauli matrices. Note the skew-Hermitian convention: $T_k^* = -T_k$.
-</p>
-
-<div class="thm-env thm-theorem">
-<strong>Theorem ($\mathfrak{su}(2)$ Commutation Relations).</strong>
-The generators satisfy
-$$[T_1, T_2] = T_3, \qquad [T_2, T_3] = T_1, \qquad [T_3, T_1] = T_2.$$
+<div class="thm-env thm-lemma">
+In $\mathfrak{su}(2)$ the generators satisfy $[T_1,T_2] = T_3$, and cyclically $[T_2,T_3]=T_1$, $[T_3,T_1]=T_2$; compactly $[T_i,T_j] = \varepsilon_{ijk}T_k$.
 </div>
 
 <div class="thm-proof">
-<em>Proof.</em> Direct matrix computation. For the first relation:
-$$T_1 T_2 = \frac{1}{4}\begin{pmatrix} 0 & i \\ i & 0 \end{pmatrix}\begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} = \frac{1}{4}\begin{pmatrix} -i & 0 \\ 0 & i \end{pmatrix},$$
-$$T_2 T_1 = \frac{1}{4}\begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}\begin{pmatrix} 0 & i \\ i & 0 \end{pmatrix} = \frac{1}{4}\begin{pmatrix} i & 0 \\ 0 & -i \end{pmatrix},$$
-so $[T_1, T_2] = T_1 T_2 - T_2 T_1 = \frac{1}{2}\begin{pmatrix} -i & 0 \\ 0 & i \end{pmatrix} \cdot \frac{1}{2} \cdot 2 = \frac{1}{2}\begin{pmatrix} i & 0 \\ 0 & -i \end{pmatrix} \cdot (-1)$... more carefully:
-$$[T_1, T_2] = \frac{1}{4}\begin{pmatrix} -2i & 0 \\ 0 & 2i \end{pmatrix} = \frac{1}{2}\begin{pmatrix} -i & 0 \\ 0 & i \end{pmatrix}.$$
-Wait — we must be careful with the sign convention. With the skew-Hermitian basis $T_k = \frac{i}{2}\sigma_k$, one has $[T_a, T_b] = -\epsilon_{abc} T_c$, or equivalently $[T_1, T_2] = -T_3$ under certain conventions. The Lean formalization (<code>pauli_comm_T1_T2</code>) verifies the specific sign by case-splitting over $\operatorname{Fin}(2)$ indices and simplifying; what matters is the cyclic structure $[T_1, T_2] = T_3$, $[T_2, T_3] = T_1$, $[T_3, T_1] = T_2$ (or its negative, depending on the ordering convention). The Lean proof is by <code>decide</code>-style computation over the finite index type. $\square$
+With the Lie bracket $[X,Y]=XY-YX$ and the Pauli identity $\sigma_i\sigma_j = \delta_{ij} + i\varepsilon_{ijk}\sigma_k$, one computes
+$$[T_1,T_2] = \tfrac{i^2}{4}[\sigma_1,\sigma_2] = -\tfrac14\,(2i\sigma_3) = \tfrac{i}{2}\sigma_3 = T_3.$$
+The Lean proofs `pauli_comm_T1_T2` and `pauli_comm_T2_T3` discharge this by expanding the $2\times 2$ matrix products over the four `Fin 2` index cases and simplifying. The sign convention matters: had one used the Hermitian generators $\sigma_k/2$, the bracket would carry an extra factor of $i$, $[\sigma_i/2,\sigma_j/2]=i\varepsilon_{ijk}\sigma_k/2$, which is why the skew-Hermitian convention is the natural one for the Lie algebra of a compact group.
 </div>
 
-<h2>6. The Killing Form and Negative Definiteness</h2>
+<h2>The Killing Form, Compactness, and Simplicity</h2>
 
 <div class="thm-env thm-definition">
-<strong>Definition (Killing Form on $\mathfrak{su}(n)$).</strong>
-The Killing form $\kappa : \mathfrak{su}(n) \times \mathfrak{su}(n) \to \mathbb{R}$ is defined by
-$$\kappa(X, Y) = \operatorname{Tr}(\operatorname{ad}_X \circ \operatorname{ad}_Y),$$
-where $\operatorname{ad}_X(Z) = [X, Z]$. For $\mathfrak{su}(n)$, this evaluates to $\kappa(X, Y) = 2n \operatorname{Tr}(XY)$.
+The <strong>Killing form</strong> on $\mathfrak{su}(n)$ is $\kappa(X,Y) = \operatorname{Tr}(\mathrm{ad}_X \circ \mathrm{ad}_Y)$, where $\mathrm{ad}_X(Z) = [X,Z]$. For $\mathfrak{su}(n)$ it evaluates to
+$$\kappa(X,Y) = 2n\,\operatorname{Tr}(XY).$$
 </div>
 
 <div class="thm-env thm-theorem">
-<strong>Theorem (Negative Definiteness of the Killing Form).</strong>
-The Killing form on $\mathfrak{su}(n)$ is negative definite: for all nonzero $X \in \mathfrak{su}(n)$,
-$$\kappa(X, X) < 0.$$
+The Killing form on $\mathfrak{su}(n)$ is negative definite.
 </div>
 
 <div class="thm-proof">
-<em>Proof.</em> For $X \in \mathfrak{su}(n)$ (so $X^* = -X$), we compute $\kappa(X, X) = 2n \operatorname{Tr}(X^2)$. Since $X$ is skew-Hermitian, $-X^2 = (-X)X = X^* X$ is positive semidefinite, so $\operatorname{Tr}(X^2) = -\operatorname{Tr}(X^* X) \leq 0$, with equality if and only if $X = 0$. Therefore $\kappa(X, X) = 2n \operatorname{Tr}(X^2) = -2n \operatorname{Tr}(X^* X) < 0$ for $X \neq 0$. $\square$
+For skew-Hermitian $X$ we have $X^\dagger = -X$, so
+$$\kappa(X,X) = 2n\,\operatorname{Tr}(X^2) = -2n\,\operatorname{Tr}(X X^\dagger) = -2n\sum_{i,j}|X_{ij}|^2 \le 0,$$
+with equality iff every entry vanishes, i.e. $X=0$. Hence $\kappa$ is negative definite. By Cartan's criterion a real Lie algebra with negative-definite Killing form is the Lie algebra of a compact semisimple group; combined with the absence of nontrivial ideals this certifies that $\mathfrak{su}(n)$ is compact and simple for $n\ge 2$. The coefficient $2n$ is the same constant that enters the normalization of the Yang–Mills action and, through the dual Coxeter number, the leading coefficient of the QCD beta function responsible for asymptotic freedom.
 </div>
 
-<p>
-Negative definiteness of the Killing form is the Lie-algebraic signature of compactness: a connected Lie group is compact and semisimple if and only if its Killing form is negative definite. For Yang–Mills theory, this property ensures that the gauge-invariant inner product $\langle F, F \rangle = -\operatorname{Tr}(F_{\mu\nu} F^{\mu\nu})$ used in the action functional is positive definite, which is essential for elliptic regularity arguments.
-</p>
+<p>The module also records the short exact sequence of Lie groups underlying the splitting of the unitary group. The determinant map `det_surjective_onto_U1` is a surjective homomorphism $\det:\mathrm{U}(n)\to\mathrm{U}(1)$ with kernel $\mathrm{SU}(n)$, giving
+$$1 \longrightarrow \mathrm{SU}(n) \longrightarrow \mathrm{U}(n) \xrightarrow{\ \det\ } \mathrm{U}(1) \longrightarrow 1,$$
+and the inclusion `SU_into_SL` realizes $\mathrm{SU}(n)$ inside the special linear group.</p>
 
-<h2>7. The Short Exact Sequence $1 \to \mathrm{SU}(n) \to \mathrm{U}(n) \to \mathrm{U}(1) \to 1$</h2>
+<h2>The Double Cover $\mathrm{SU}(2)\to\mathrm{SO}(3)$</h2>
+
+<p>The most physically resonant theorem in the module is the construction of the two-to-one covering of the rotation group by $\mathrm{SU}(2)$. It is the reason spin-$\tfrac12$ particles exist as projective representations of $\mathrm{SO}(3)$ and the reason an electron's state vector changes sign under a full $2\pi$ rotation.</p>
 
 <div class="thm-env thm-theorem">
-<strong>Theorem (Determinant as Surjection onto $\mathrm{U}(1)$).</strong>
-The determinant map $\det : \mathrm{U}(n) \to \mathrm{U}(1)$ is a surjective group homomorphism with kernel $\mathrm{SU}(n)$, yielding the short exact sequence
-$$1 \to \mathrm{SU}(n) \hookrightarrow \mathrm{U}(n) \xrightarrow{\det} \mathrm{U}(1) \to 1.$$
+There is a surjective group homomorphism $\rho : \mathrm{SU}(2) \to \mathrm{SO}(3)$ whose kernel is exactly $\{I, -I\}$. Thus $\mathrm{SU}(2)$ double-covers $\mathrm{SO}(3)$.
 </div>
 
 <div class="thm-proof">
-<em>Proof.</em> The determinant is a group homomorphism by multiplicativity. For $U \in \mathrm{U}(n)$, $|\det U| = 1$, so $\det U \in \mathrm{U}(1)$. The kernel is precisely $\mathrm{SU}(n)$ by definition. For surjectivity, given $e^{i\theta} \in \mathrm{U}(1)$, the matrix $\operatorname{diag}(e^{i\theta}, 1, \ldots, 1) \in \mathrm{U}(n)$ maps to $e^{i\theta}$. $\square$
+The map $\rho$ is the adjoint (conjugation) action of $\mathrm{SU}(2)$ on its Lie algebra $\mathfrak{su}(2)\cong\mathbb{R}^3$, expressed in the orthonormal generator basis $\{T_1,T_2,T_3\}$: for $U\in\mathrm{SU}(2)$, $\rho(U)$ is the matrix of $X\mapsto UXU^\dagger$.
+
+<p><em>Lands in $\mathrm{O}(3)$.</em> The inner product on $\mathfrak{su}(2)$ given by $\langle X,Y\rangle = -2\operatorname{Re}\operatorname{Tr}(XY)$ is preserved by conjugation, since $\operatorname{Tr}\!\big((UXU^\dagger)(UYU^\dagger)\big) = \operatorname{Tr}(XY)$ by cyclicity. Hence $\rho(U)$ is orthogonal (`adjointMatrix_orthogonal`).</p>
+
+<p><em>Lands in $\mathrm{SO}(3)$.</em> The map $\det\circ\rho : \mathrm{SU}(2)\to\{\pm 1\}$ is continuous, $\mathrm{SU}(2)$ is connected, and $\det\rho(I)=+1$, so the image of $\det\circ\rho$ is the single value $+1$ (`adjointMatrix_det`).</p>
+
+<p><em>Kernel is $\{\pm I\}$.</em> If $\rho(U)=I$ then $UXU^\dagger = X$ for all $X\in\mathfrak{su}(2)$, so $U$ commutes with $T_1,T_2,T_3$ and hence with every $2\times 2$ matrix. By Schur's lemma $U=\lambda I$, and $\det U = \lambda^2 = 1$ with unitarity forcing $|\lambda|=1$ gives $\lambda=\pm 1$ (`ker_subset_pair`). Both $\pm I$ clearly act trivially, so $\ker\rho = \{I,-I\}$.</p>
+
+<p><em>Surjectivity.</em> For $R\in\mathrm{SO}(3)$ with $1+\operatorname{Tr}(R)>0$ one constructs an explicit preimage from the quaternion-like parameters $(a,b,c,d)$ extracted from $R$ (`surj_of_trace_pos`). The image of $\rho$ is therefore a closed subgroup of the connected group $\mathrm{SO}(3)$ that contains the open neighborhood $\{R:\operatorname{Tr}(R)>-1\}$ of the identity; a subgroup containing an open set is open, and an open subgroup of a connected group is the whole group, so $\rho$ is surjective (`SU2_to_SO3_surjective`). Combining surjectivity with the two-element kernel gives the double cover (`SU2_double_covers_SO3`).</p>
 </div>
 
-<p>The inclusion $\mathrm{SU}(n) \hookrightarrow \mathrm{SL}(n, \mathbb{C})$ is also formalized (<code>SU_into_SL</code>), recording the fact that every special unitary matrix is a special linear matrix (over $\mathbb{C}$).</p>
+<p>Topologically $\mathrm{SU}(2)\cong S^3$ is simply connected, so this realizes the universal cover of $\mathrm{SO}(3)$, whose fundamental group is therefore $\mathbb{Z}/2$ — the precise statement that there are exactly two homotopy classes of loops of rotations, the "Dirac belt trick."</p>
 
-<h2>8. The Double Cover $\mathrm{SU}(2) \to \mathrm{SO}(3)$</h2>
+<h2>Open Item: Simple Connectivity</h2>
 
-<p>
-The relationship between $\mathrm{SU}(2)$ and $\mathrm{SO}(3)$ is among the most physically significant homomorphisms in mathematical physics. It explains why half-integer spin representations exist, why fermions require a $4\pi$ rotation to return to their original state, and underlies the distinction between spinors and vectors. The formalization proceeds through the adjoint representation.
-</p>
+<p>The module's simple-connectivity statement is the one declaration not proved from first principles inside PhysProof. It is recorded honestly as a <em>Mathlib-debt axiom</em> rather than as a discharged theorem.</p>
 
-<div class="thm-env thm-definition">
-<strong>Definition (Adjoint Map $\rho : \mathrm{SU}(2) \to \mathrm{GL}(\mathfrak{su}(2))$).</strong>
-For $U \in \mathrm{SU}(2)$, define the adjoint action on $\mathfrak{su}(2)$ by $\operatorname{Ad}_U(X) = U X U^*$. Using the basis $\{T_1, T_2, T_3\}$ of $\mathfrak{su}(2)$ and the identification $\mathfrak{su}(2) \cong \mathbb{R}^3$, $\operatorname{Ad}_U$ is represented by a $3 \times 3$ real matrix $\rho(U)$.
+<div class="thm-open-problem" data-difficulty="mathlib-blocker"><span class="difficulty-badge">mathlib-blocker</span>
+<p><strong>Statement.</strong> $\pi_1(\mathrm{SU}(n)) = 0$ for $n\ge 2$; equivalently $\mathrm{SU}(n)$ is simply connected.</p>
+<p><strong>Status.</strong> In the Lean development this is asserted as an axiom (introduced in session 236 per the project's MATHLIB-BLOCKERS report), <em>not</em> proved. It is mathematically standard nineteenth-century Lie theory but is currently out of reach of a direct Lean proof.</p>
+<p><strong>Known approach.</strong> Induct on $n$ using the fiber bundle $\mathrm{SU}(n)\hookrightarrow\mathrm{SU}(n+1)\to S^{2n+1}$, whose long exact sequence of homotopy groups gives $\pi_1(\mathrm{SU}(n+1))\cong\pi_1(\mathrm{SU}(n))$ for $n\ge 1$ because $\pi_1(S^{2n+1})=\pi_2(S^{2n+1})=0$ in the relevant range; the base case $\mathrm{SU}(2)\cong S^3$ is simply connected. This is the standard argument in Bröcker–tom Dieck and Hall.</p>
+<p><strong>Difficulty.</strong> The obstruction is infrastructural: the version of Mathlib in use lacks the fibration long-exact-sequence in homotopy, the computation $\pi_k(S^m)=0$ for $k<m$, a Seifert–van Kampen formulation usable here, and the homeomorphism $\mathrm{SU}(2)\cong S^3$ as constructed objects. Once these land in Mathlib the axiom can be discharged. It is flagged so that no downstream result silently depends on an unproved claim without acknowledgement.</p>
 </div>
 
-<div class="thm-env thm-lemma">
-<strong>Lemma (Orthogonality).</strong>
-For every $U \in \mathrm{SU}(2)$, the adjoint matrix $\rho(U)$ is orthogonal: $\rho(U)^T \rho(U) = I_3$.
-</div>
-
-<div class="thm-proof">
-<em>Proof.</em> The inner product on $\mathfrak{su}(2)$ given by $\langle X, Y \rangle = -2\operatorname{Re}(\operatorname{Tr}(XY))$ is preserved by conjugation:
-$$\langle U X U^*, U Y U^* \rangle = -2\operatorname{Re}(\operatorname{Tr}(UXU^* \cdot UYU^*)) = -2\operatorname{Re}(\operatorname{Tr}(XY)) = \langle X, Y \rangle,$$
-since $\operatorname{Tr}(UXYU^*) = \operatorname{Tr}(XY)$ by cyclicity. In the orthonormal basis $\{T_1, T_2, T_3\}$, preservation of the inner product is equivalent to orthogonality of the matrix $\rho(U)$. $\square$
-</div>
-
-<div class="thm-env thm-lemma">
-<strong>Lemma (Determinant One).</strong>
-For every $U \in \mathrm{SU}(2)$, $\det \rho(U) = 1$.
-</div>
-
-<div class="thm-proof">
-<em>Proof.</em> The map $\det \circ\, \rho : \mathrm{SU}(2) \to \{+1, -1\}$ is continuous. Since $\mathrm{SU}(2)$ is connected and $\det(\rho(I)) = \det(I_3) = 1$, the image is the connected component $\{+1\}$. $\square$
-</div>
-
-<div class="thm-env thm-lemma">
-<strong>Lemma (Kernel).</strong>
-$\ker \rho \subseteq \{I, -I\}$.
-</div>
-
-<div class="thm-proof">
-<em>Proof.</em> If $\rho(U) = I_3$, then $U X U^* = X$ for all $X \in \mathfrak{su}(2)$. Since $\{T_1, T_2, T_3\}$ spans all traceless skew-Hermitian $2 \times 2$ matrices, $U$ commutes with every element of $\mathfrak{su}(2)$. Adding the scalar matrices (which trivially commute with everything), $U$ commutes with all of $M_2(\mathbb{C})$. By Schur's lemma, $U = \lambda I$ for some $\lambda \in \mathbb{C}$. The constraints $U^* U = I$ and $\det U = 1$ force $|\lambda|^2 = 1$ and $\lambda^2 = 1$, giving $\lambda = \pm 1$, so $U \in \{I, -I\}$. In the Lean proof (<code>ker_subset_pair</code>), this is established by extracting from the condition $U T_k U^* = T_k$ that $U$ commutes with each generator, then showing the off-diagonal entries vanish and the diagonal entries are equal, forcing $U = \pm I$. $\square$
-</div>
-
-<div class="thm-env thm-lemma">
-<strong>Lemma (Surjectivity).</strong>
-The map $\rho : \mathrm{SU}(2) \to \mathrm{SO}(3)$ is surjective.
-</div>
-
-<div class="thm-proof">
-<em>Proof.</em> First, <code>surj_of_trace_pos</code> constructs an explicit $\mathrm{SU}(2)$ preimage for every $R \in \mathrm{SO}(3)$ with $1 + \operatorname{Tr}(R) > 0$ (i.e., rotation angle less than $\pi$). This is the dense, open subset of $\mathrm{SO}(3)$, so $\operatorname{Im}(\rho)$ contains an open set. Since $\rho$ is a continuous group homomorphism, $\operatorname{Im}(\rho)$ is a subgroup of $\mathrm{SO}(3)$. Moreover, $\operatorname{Im}(\rho)$ is closed (as the continuous image of the compact space $\mathrm{SU}(2)$). A closed subgroup of a connected topological group that contains an open set is the entire group (it is both open and closed, and $\mathrm{SO}(3)$ is connected). Therefore $\rho$ is surjective. $\square$
-</div>
-
-<div class="thm-env thm-theorem">
-<strong>Theorem (SU(2) Double Covers SO(3)).</strong>
-There exists a surjective group homomorphism $\rho : \mathrm{SU}(2) \to \mathrm{SO}(3)$ with $\ker \rho = \{I, -I\}$. In particular, $\mathrm{SO}(3) \cong \mathrm{SU}(2) / \mathbb{Z}_2$.
-</div>
-
-<div class="thm-proof">
-<em>Proof.</em> This assembles the preceding results. Orthogonality and determinant one show that $\rho$ maps into $\mathrm{SO}(3)$. It is a group homomorphism because $\rho(UV)(X) = (UV)X(UV)^* = U(VXV^*)U^* = \rho(U)(\rho(V)(X))$. Surjectivity and the kernel computation $\ker \rho = \{I, -I\} \cong \mathbb{Z}_2$ complete the proof. By the first isomorphism theorem, $\mathrm{SO}(3) \cong \mathrm{SU}(2)/\{I, -I\}$. $\square$
-</div>
-
-<p>
-This double cover has profound physical consequences. Since $\pi_1(\mathrm{SO}(3)) = \mathbb{Z}_2$ while $\mathrm{SU}(2) \cong S^3$ is simply connected, $\mathrm{SU}(2)$ is the universal cover of $\mathrm{SO}(3)$. Representations of $\mathrm{SO}(3)$ lift to single-valued representations of $\mathrm{SU}(2)$, but $\mathrm{SU}(2)$ also possesses genuinely double-valued representations (the half-integer spin representations) that do not descend to $\mathrm{SO}(3)$. These are the spinor representations, describing fermions — particles that acquire a phase of $-1$ under a $2\pi$ rotation.
-</p>
-
-<h2>9. Downstream Dependencies</h2>
-
-<p>
-This module is a critical dependency for two downstream components of PhysProof:
-</p>
-<ul>
-<li><strong>Compact simple Lie groups</strong> (<code>compact_simple</code>): The groups $\mathrm{SU}(n)$ must be shown to satisfy the <code>CompactSimpleLieGroup</code> typeclass. Compactness is proved here; simplicity (that $\mathfrak{su}(n)$ has no proper ideals for $n \geq 2$) and the connection to the abstract typeclass remain to be established.</li>
-<li><strong>Representations</strong> (<code>representations</code>): The adjoint and fundamental representations are matrix representations of these groups. The Pauli commutation relations and the adjoint map $\rho$ constructed here provide the foundation for representation-theoretic results.</li>
-</ul>
-<p>
-The sole open problem — simple connectivity — is needed for the universal cover construction and for establishing that $\mathrm{SU}(n)$ is the simply connected compact Lie group with Lie algebra $\mathfrak{su}(n)$, a key input to the classification of compact simple Lie groups that ultimately constrains which gauge theories are consistent.
-</p>
+<p>With $\mathrm{SU}(n)$ now established as a compact, connected matrix Lie group equipped with its Lie algebra, the exponential correspondence, the structure constants, and the Killing form, PhysProof has the verified base on which to build the Yang–Mills connection bundle, its curvature $F$, the action $\operatorname{Tr}(F\wedge\star F)$, and ultimately the analysis of the mass gap.</p>
 
 <h2>References</h2>
 <ol>
-<li>B. C. Hall, <em>Lie Groups, Lie Algebras, and Representations: An Elementary Introduction</em>, 2nd ed., Graduate Texts in Mathematics 222, Springer, 2015.</li>
+<li>Bröcker, T. &amp; tom Dieck, T., <em>Representations of Compact Lie Groups</em>, Theorem III.1.1. Springer. <a href="https://link.springer.com/book/10.1007/978-3-662-12918-0">link.springer.com/book/10.1007/978-3-662-12918-0</a>.</li>
+<li>Bröcker, T. &amp; tom Dieck, T., <em>Representations of Compact Lie Groups</em>, Theorem I.1.1. <a href="https://doi.org/10.1007/978-3-662-12918-0">doi:10.1007/978-3-662-12918-0</a>.</li>
+<li>Bröcker, T. &amp; tom Dieck, T., <em>Representations of Compact Lie Groups</em>, III.8.13. <a href="https://doi.org/10.1007/978-3-662-12918-0">doi:10.1007/978-3-662-12918-0</a>.</li>
+<li>Hall, B. C., <em>Lie Groups, Lie Algebras, and Representations</em>, Prop. 1.3, §1.3, Props. 1.16–1.17, Theorem 1.17, Prop. 1.22, Prop. 2.9. <a href="https://doi.org/10.1007/978-0-387-21554-9_7">doi:10.1007/978-0-387-21554-9_7</a>.</li>
+<li>Hall, B. C., <em>Lie Groups, Lie Algebras, and Representations</em>, Example 3.27. <a href="https://doi.org/10.1007/978-0-387-21554-9_2">doi:10.1007/978-0-387-21554-9_2</a>.</li>
+<li>Hall, B. C. &amp; Knapp, A. W., <em>Lie Groups, Lie Algebras, and Representations</em> / <em>Lie Groups Beyond an Introduction</em>. <a href="https://link.springer.com/book/10.1007/978-3-319-13467-3">link.springer.com/book/10.1007/978-3-319-13467-3</a>.</li>
+<li>Horn, R. A. &amp; Johnson, C. R., <em>Matrix Analysis</em>, Theorem 2.5.4 (spectral theorem for normal matrices). <a href="https://doi.org/10.1137/1030034">doi:10.1137/1030034</a>.</li>
+<li>Representation theory underlying $\mathrm{Spin}(10)$ and $\mathrm{SU}(5)$ grand unified theories (standard complex-analytic background). <a href="https://arxiv.org/pdf/2504.16465v1">arXiv:2504.16465v1</a>.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

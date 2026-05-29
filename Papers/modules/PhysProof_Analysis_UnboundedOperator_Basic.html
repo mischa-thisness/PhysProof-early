@@ -81,244 +81,108 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Unbounded Linear Operators on Hilbert Spaces</h2>
+<h2>Densely Defined Unbounded Operators and the Graph Calculus on Hilbert Space</h2>
 
-<p>
-Every physically meaningful quantum observable — position, momentum, energy, angular momentum — is represented by an operator that cannot be bounded. This is not a matter of mathematical convenience but of physical necessity: the Heisenberg uncertainty relation $[p, q] = -i\hbar$ forces the position and momentum operators to be unbounded, a consequence made rigorous by the Hellinger–Toeplitz theorem, which states that any symmetric operator defined on the entire Hilbert space must be bounded. Since quantum mechanics since 1925 has demanded operators that are manifestly not bounded, the mathematical framework must accommodate operators defined only on dense subspaces of a Hilbert space.
-</p>
+<p>Quantum mechanics is, at its mathematical core, a theory of unbounded operators. The canonical commutation relation $[\hat{x}, \hat{p}] = i\hbar$ already forbids both observables from being bounded: a celebrated argument of Wielandt and Wintner shows that no pair of <em>bounded</em> operators on any Banach space can satisfy this relation, since the spectrum of a commutator $[A,B] = AB - BA$ with $A,B$ bounded can never contain a nonzero multiple of the identity. The position operator $\hat{x}$, the momentum operator $\hat{p} = -i\hbar\,\partial_x$, and every nontrivial Hamiltonian $H = -\Delta + V$ are therefore intrinsically unbounded. Worse, by the Hellinger–Toeplitz theorem, a symmetric operator defined on the <em>entire</em> Hilbert space is automatically bounded. Thus any genuinely quantum-mechanical observable must sacrifice something — and what it sacrifices is its domain. It is defined only on a dense subspace $\mathcal{D}(T) \subsetneq \mathcal{H}$, never on all of $\mathcal{H}$.</p>
 
-<p>
-This paper presents the formalization, in the Lean 4 proof assistant, of unbounded linear operators on Hilbert spaces as developed in the PhysProof library. The formalization follows the classical treatments of Reed and Simon [1], Schmüdgen [2], and Kato [3], building from the foundational definition — a dense-domain submodule paired with a linear map — through the graph of an operator, closed and closable operator predicates, the notion of a core, operator extension, and restriction. The entire module is fully verified with zero open <code>sorry</code> declarations; every theorem stated has a complete machine-checked proof.
-</p>
+<p>This module formalizes the foundational layer of that theory inside Lean 4: a densely defined linear operator on a complex Hilbert space, together with the apparatus needed to reason about it — its graph, its closedness, its closability, its cores, its extensions and restrictions. The treatment follows the classical references of Reed and Simon (Vol. I, Ch. VIII), Schmüdgen (Ch. 1), Kato (Ch. III), and Weidmann (Ch. 4–5), with the conceptual origins tracing back to von Neumann's 1930 <em>Allgemeine Eigenwerttheorie</em>, the paper that first recognized the graph as the right object on which to do operator theory. For the PhysProof project specifically, this file is the load-bearing base of the entire Yang–Mills mass-gap program: the Yang–Mills Hamiltonian is an unbounded self-adjoint operator, and the mass gap is the infimum of its strictly positive spectrum. None of the adjoint theory, spectral measures, or one-parameter semigroups built in later phases can even be <em>stated</em> without the definitions assembled here.</p>
 
-<p>
-The motivation for this formalization is direct: the Yang–Mills Hamiltonian $H_{\text{YM}}$ is an unbounded self-adjoint operator on a Hilbert space of gauge field configurations, and the Millennium Prize problem asks for a proof that $\inf \sigma(H_{\text{YM}}) \setminus \{0\} > 0$ — the mass gap. Without a rigorous library of unbounded operators, including closedness, cores, and the graph topology, neither the spectral theory needed to state this condition nor the functional-analytic machinery needed to prove it can even be formulated. This module is the foundation stone upon which all subsequent phases of the PhysProof project — adjoint operators, spectral measures, Stone's theorem, semigroup theory — are built.
-</p>
+<h2>The expository picture: why domains are the whole game</h2>
 
-<h2>1. The Definition of an Unbounded Operator</h2>
+<p>To a working physicist, an "operator" is something one applies to a wavefunction. The subtlety that the rigorous theory insists upon is that <em>where</em> you are allowed to apply it is as much a part of the operator as the rule for applying it. The differential operator $-i\,\partial_x$ on $L^2[0,1]$ is not one operator but an entire family, distinguished only by boundary conditions: $\psi(0)=\psi(1)$ gives a self-adjoint operator with a discrete real spectrum, $\psi(0)=e^{i\theta}\psi(1)$ gives a different self-adjoint operator for each $\theta$, and dropping the boundary condition entirely gives an operator that is symmetric but not self-adjoint. The <em>formula</em> is identical in every case. Only the domain changes — and the physics changes with it.</p>
 
-<p>
-The central design decision in formalizing unbounded operators is the representation of the domain. In Mathlib, partial linear maps are available via <code>LinearPMap</code>, but this abstraction does not give sufficiently fine-grained control over domain management. When composing unbounded operators, domains can shrink (one must work on the intersection $\mathcal{D}(S) \cap S^{-1}(\mathcal{D}(T))$ for the composition $T \circ S$), and naive formalizations that do not track domains explicitly are the single most common source of errors in formal quantum mechanics. The PhysProof library therefore represents an unbounded operator as an explicit structure carrying its domain as a submodule.
-</p>
+<p>Capturing this faithfully requires a data structure in which the domain is a first-class field, not an afterthought. In this formalization an unbounded operator is precisely a triple: a submodule $\mathcal{D}(T) \subseteq \mathcal{H}$, a proof that this submodule is dense, and a linear map out of it. Density is mandatory because without it the adjoint $T^*$ — defined later in the project — would not even be well defined: the defining identity $\langle T^*\phi, \psi\rangle = \langle \phi, T\psi\rangle$ pins down $T^*\phi$ uniquely only when the $\psi$ range over a dense set.</p>
+
+<p>The second conceptual pillar is the <strong>graph</strong>. Rather than study $T$ through its (partial, discontinuous) action, one studies the set $\Gamma(T) = \{(x, Tx) : x \in \mathcal{D}(T)\} \subseteq \mathcal{H} \oplus \mathcal{H}$. This is von Neumann's decisive move. The graph is a genuine subspace of a genuine Hilbert space, and topological questions about $T$ — most importantly, is $T$ closed? — become clean questions about whether $\Gamma(T)$ is a closed subset. The discontinuity of $T$ is thereby converted into the geometry of a subspace, where the full force of Hilbert-space methods applies.</p>
+
+<h2>Survey of the formal definitions</h2>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Unbounded Operator).</span>
-An <em>unbounded linear operator</em> on a Hilbert space $\mathcal{H}$ over $\mathbb{C}$ is a triple $(T, \mathcal{D}(T), \iota)$ consisting of:
-<ol>
-<li>A $\mathbb{C}$-submodule $\mathcal{D}(T) \subseteq \mathcal{H}$, called the <em>domain</em> of $T$;</li>
-<li>A density condition: $\overline{\mathcal{D}(T)} = \mathcal{H}$;</li>
-<li>A $\mathbb{C}$-linear map $T \colon \mathcal{D}(T) \to \mathcal{H}$.</li>
-</ol>
+An <strong>unbounded operator</strong> $T$ on a complex Hilbert space $\mathcal{H}$ is a triple consisting of a submodule $\mathcal{D}(T) \subseteq \mathcal{H}$ (the <em>domain</em>), a proof that $\mathcal{D}(T)$ is dense in $\mathcal{H}$, and a $\mathbb{C}$-linear map $T : \mathcal{D}(T) \to \mathcal{H}$.
 </div>
 
-<p>
-In the Lean formalization, this is the structure <code>PhysProof.UnboundedOperator</code>, which bundles a <code>Submodule ℂ H</code> (the domain), a proof <code>Dense (domain : Set H)</code>, and a linear map <code>domain →ₗ[ℂ] H</code>. The coercion to a function from $\mathcal{D}(T)$ to $\mathcal{H}$ is provided by a <code>CoeFun</code> instance, allowing one to write $T(x)$ for $x \in \mathcal{D}(T)$.
-</p>
-
-<p>
-The density requirement on the domain is essential for two reasons. First, it ensures that the adjoint operator $T^*$ (to be defined in a subsequent module) is uniquely determined: if $\langle \phi, T\psi \rangle = \langle \eta, \psi \rangle$ for all $\psi \in \mathcal{D}(T)$ and $\mathcal{D}(T)$ is dense, then $\eta$ is uniquely determined by $\phi$, giving a well-defined map $T^* \phi = \eta$. Second, density is the minimal assumption under which the closure of an operator (when it exists) recovers a meaningful extension.
-</p>
-
-<p>
-Physically, the density requirement is always satisfied for operators of interest. The domain of the momentum operator $\hat{p} = -i\hbar \frac{d}{dx}$ on $L^2(\mathbb{R})$ contains the Schwartz space $\mathcal{S}(\mathbb{R})$, which is dense. The domain of a Schrödinger operator $H = -\Delta + V$ on $L^2(\mathbb{R}^n)$ contains $C_c^\infty(\mathbb{R}^n)$, also dense. The Yang–Mills Hamiltonian, defined initially on smooth gauge field configurations with compact support, likewise has a dense domain in the physical Hilbert space.
-</p>
-
-<h2>2. The Graph and Graph Topology</h2>
-
-<p>
-The fundamental tool for studying unbounded operators is the graph, an idea that goes back to von Neumann's foundational 1930 paper [4]. Rather than trying to impose a topology on the operator itself (which, being unbounded, has no finite operator norm), one embeds the problem into the product space $\mathcal{H} \times \mathcal{H}$, where the standard product topology is available.
-</p>
+<p>In Lean the domain is a <code>Submodule ℂ H</code>, density is the hypothesis <code>Dense (domain : Set H)</code>, and the action is a bundled linear map <code>domain →ₗ[ℂ] H</code>. The choice to bundle the linear map <em>on the subtype</em> $\mathcal{D}(T)$, rather than as a partial function on all of $\mathcal{H}$, is what makes the algebra of operators well-typed: addition, scalar multiplication, and the graph construction all manipulate honest total linear maps on honest modules. The cost — flagged in the source by an automated suggestion to introduce "domain-safe" composition helpers — is that operations combining two operators must intersect domains explicitly. The design here keeps domain bookkeeping case-by-case rather than abstracting it prematurely.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Graph).</span>
-The <em>graph</em> of an unbounded operator $T$ is the submodule of $\mathcal{H} \times \mathcal{H}$ defined by
-$$\Gamma(T) = \{(x, Tx) \mid x \in \mathcal{D}(T)\} \subseteq \mathcal{H} \times \mathcal{H}.$$
+The <strong>graph</strong> of $T$ is the submodule
+$$\Gamma(T) = \{\, p \in \mathcal{H}\times\mathcal{H} \;:\; \exists\, x \in \mathcal{D}(T),\ (x,\, Tx) = p \,\} \subseteq \mathcal{H} \oplus \mathcal{H}.$$
 </div>
 
-<p>
-In the Lean formalization, <code>UnboundedOperator.graph</code> is constructed as a <code>Submodule ℂ (H × H)</code> by exhibiting the carrier set $\{p \mid \exists\, x \in \mathcal{D}(T),\; (\iota(x), Tx) = p\}$ and proving closure under addition, scalar multiplication, and containment of zero. The proofs of the submodule axioms proceed by extracting witnesses and using linearity of $T$: for addition, given $(x_a, Tx_a)$ and $(x_b, Tx_b)$ in $\Gamma(T)$, one shows $(x_a + x_b, T(x_a + x_b)) = (x_a + x_b, Tx_a + Tx_b)$ by <code>map_add</code>; for scalar multiplication, one uses <code>map_smul</code>.
-</p>
-
-<p>
-The graph carries the <em>graph norm</em> $\|x\|_T = (\|x\|^2 + \|Tx\|^2)^{1/2}$, which makes $\mathcal{D}(T)$ a normed space in its own right. Many questions about unbounded operators — closedness, closability, relative boundedness — are most naturally formulated in terms of the graph topology.
-</p>
-
-<h2>3. Closed Operators</h2>
+<p>That $\Gamma(T)$ is closed under addition and scalar multiplication is exactly the statement that $T$ is linear: if $(x_a, Tx_a)$ and $(x_b, Tx_b)$ lie in $\Gamma(T)$, then so does their sum $(x_a + x_b,\, T(x_a+x_b))$, because $T(x_a+x_b) = Tx_a + Tx_b$. The formalization discharges this by exhibiting the witness $x_a + x_b \in \mathcal{D}(T)$ and rewriting with <code>map_add</code>; the scalar case uses <code>map_smul</code>; the zero element is witnessed by $0 \in \mathcal{D}(T)$.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Closed Operator).</span>
-An unbounded operator $T$ is <em>closed</em> if its graph $\Gamma(T)$ is a closed subset of $\mathcal{H} \times \mathcal{H}$ in the product topology.
+$T$ is <strong>closed</strong> if $\Gamma(T)$ is a closed subset of $\mathcal{H}\oplus\mathcal{H}$. Equivalently: whenever $x_n \to x$ in $\mathcal{H}$ with $x_n \in \mathcal{D}(T)$ and $Tx_n \to y$, one has $x \in \mathcal{D}(T)$ and $Tx = y$.
 </div>
 
-<p>
-Equivalently, $T$ is closed if and only if whenever $(x_n)_{n \in \mathbb{N}}$ is a sequence in $\mathcal{D}(T)$ with $x_n \to x$ in $\mathcal{H}$ and $Tx_n \to y$ in $\mathcal{H}$, then $x \in \mathcal{D}(T)$ and $Tx = y$. This sequential characterization is the practical criterion used in applications: to verify that a differential operator is closed, one shows that convergence in both the function and its image implies membership in the domain.
-</p>
-
-<p>
-The Lean predicate <code>UnboundedOperator.IsClosed</code> is defined as <code>_root_.IsClosed (T.graph : Set (H × H))</code>, using Mathlib's topological notion of closedness. This definition is equivalent to the sequential characterization in the metrizable setting of Hilbert spaces, and it interfaces cleanly with Mathlib's extensive library of closed sets and closure operations.
-</p>
-
-<p>
-Closedness is not merely a technical convenience — it is a structural requirement for the most important theorems of operator theory. The spectral theorem requires self-adjointness, which implies closedness. The closed graph theorem states that a closed everywhere-defined operator between Banach spaces is bounded, providing a converse explanation of why unbounded operators must have proper domains. The resolvent of an operator exists precisely when the operator is closed and certain spectral conditions hold.
-</p>
-
-<h2>4. Closability and the Closure</h2>
-
-<p>
-Not every unbounded operator is closed, but many operators of physical interest admit a unique minimal closed extension — their <em>closure</em>. The question of when this is possible leads to the concept of closability.
-</p>
+<p>Closedness is the substitute for continuity that unbounded operators can actually possess. A closed operator need not be continuous, but it is "continuous enough" for the resolvent $(T - \lambda)^{-1}$ to be a bounded operator whenever $\lambda$ lies in the resolvent set — the property on which all of spectral theory rests. The graph norm $\|x\|_{\Gamma}^2 = \|x\|^2 + \|Tx\|^2$ turns $\mathcal{D}(T)$ into a Banach space exactly when $T$ is closed.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Closable Operator).</span>
-An unbounded operator $T$ is <em>closable</em> if, whenever $(0, y)$ lies in the closure of $\Gamma(T)$ in $\mathcal{H} \times \mathcal{H}$, then $y = 0$.
+$T$ is <strong>closable</strong> if for every $y \in \mathcal{H}$,
+$$(0, y) \in \overline{\Gamma(T)} \implies y = 0.$$
 </div>
 
-<p>
-The condition is intuitive: if a sequence $(x_n, Tx_n) \in \Gamma(T)$ converges to $(0, y)$, then closability demands $y = 0$. Without this condition, the closure of the graph would contain two pairs $(0, 0)$ and $(0, y)$ with $y \neq 0$, making it impossible to define the value of the "closure operator" at $0$ — the closure of the graph would not be a graph of any single-valued operator.
-</p>
+<p>This is the single-valuedness criterion. The closure $\overline{\Gamma(T)}$ of a graph is always a subspace, but it need not itself be a graph: it could contain two pairs $(x, y_1)$ and $(x, y_2)$ with $y_1 \neq y_2$, which no function can produce. By linearity, this multivaluedness is detected entirely at the origin — it happens if and only if some $(0,y)$ with $y \neq 0$ slips into the closure. When no such pair exists, $\overline{\Gamma(T)}$ is the graph of a well-defined closed operator $\overline{T}$, the <em>closure</em> of $T$, and $T$ is then called closable.</p>
 
-<p>
-The Lean predicate <code>UnboundedOperator.IsClosable</code> captures exactly this condition: <code>∀ (y : H), ((0 : H), y) ∈ closure (T.graph : Set (H × H)) → y = 0</code>.
-</p>
+<div class="thm-env thm-definition">
+A submodule $S \le \mathcal{D}(T)$ is a <strong>core</strong> for $T$ if
+$$\overline{\{(x, Tx) : x \in S\}} = \Gamma(T).$$
+</div>
+
+<p>Cores formalize the standard physicist's workflow: define an operator on a comfortable dense subspace — smooth compactly supported functions $C_c^\infty$, or finite linear combinations of energy eigenstates — verify its properties there, and then take the closure to obtain the operator one actually wanted. If $S$ is a core, then knowing $T$ on $S$ determines $T$ completely. For the Yang–Mills Hamiltonian, identifying an explicit core is precisely how essential self-adjointness will be established downstream.</p>
+
+<div class="thm-env thm-definition">
+$T$ <strong>extends</strong> $S$, written $S \subseteq T$, if $\Gamma(S) \subseteq \Gamma(T)$ as subsets of $\mathcal{H}\oplus\mathcal{H}$; equivalently $\mathcal{D}(S) \subseteq \mathcal{D}(T)$ and $Tx = Sx$ for all $x \in \mathcal{D}(S)$.
+</div>
+
+<p>The module also provides two constructors. The <strong>restriction</strong> of $T$ to a dense submodule $S \le \mathcal{D}(T)$ is the operator with domain $S$ and action $T \circ \iota_{S\hookrightarrow \mathcal{D}(T)}$, where $\iota$ is the canonical inclusion of submodules. And <strong>ofContinuousLinearMap</strong> embeds a bounded operator $f \in \mathcal{B}(\mathcal{H})$ as an unbounded operator with $\mathcal{D} = \top$ (all of $\mathcal{H}$); density of the top submodule is immediate since its underlying set is the universal set. This embedding exhibits the bounded theory as the special case $\mathcal{D}(T) = \mathcal{H}$ of the unbounded theory, consistent with Hellinger–Toeplitz.</p>
+
+<h2>The extensionality theorem and its full proof</h2>
+
+<p>The keystone result of the file is that an unbounded operator is determined by its graph. This is what justifies treating the graph as the operator for all theoretical purposes, and it is the lemma every later equality-of-operators argument will invoke.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem.</span>
-Every closed operator is closable.
+Let $S, T$ be unbounded operators on $\mathcal{H}$. If $\Gamma(S) = \Gamma(T)$ as subsets of $\mathcal{H}\oplus\mathcal{H}$, then $S = T$.
 </div>
 
 <div class="thm-proof">
-<span class="proof-header">Proof.</span>
-If $T$ is closed, then $\Gamma(T)$ is closed in $\mathcal{H} \times \mathcal{H}$, so $\overline{\Gamma(T)} = \Gamma(T)$. If $(0, y) \in \overline{\Gamma(T)} = \Gamma(T)$, then there exists $x \in \mathcal{D}(T)$ with $\iota(x) = 0$ and $Tx = y$. Since $\iota$ is the submodule inclusion and $\iota(x) = 0$ implies $x = 0$, we get $y = T(0) = 0$ by linearity. ∎
+The argument proceeds in three stages: first recover equality of the domains as sets, then promote this to equality of domains as submodules, and finally match the two linear maps pointwise.
+
+<strong>Stage 1 (domains agree as sets).</strong> We show $\mathcal{D}(S) = \mathcal{D}(T)$ as subsets of $\mathcal{H}$ by mutual inclusion. Take $x \in \mathcal{D}(S)$. Then the pair $(x, Sx)$ lies in $\Gamma(S)$, witnessed by $x$ itself. By the hypothesis $\Gamma(S) = \Gamma(T)$, this pair also lies in $\Gamma(T)$, so there exists $y \in \mathcal{D}(T)$ with $(y, Ty) = (x, Sx)$. Comparing first coordinates gives $y = x$ (an application of $\operatorname{congr\,arg}$ to $\mathrm{fst}$), and since $y \in \mathcal{D}(T)$ we conclude $x \in \mathcal{D}(T)$. The reverse inclusion is symmetric, exchanging the roles of $S$ and $T$. Hence $(\mathcal{D}(S) : \mathrm{Set}\,\mathcal{H}) = (\mathcal{D}(T) : \mathrm{Set}\,\mathcal{H})$.
+
+<strong>Stage 2 (domains agree as submodules).</strong> Two submodules with the same underlying set are equal; in Lean this is <code>SetLike.ext'</code> applied to the set equality from Stage 1, yielding $\mathcal{D}(S) = \mathcal{D}(T)$ as terms of type <code>Submodule ℂ H</code>. We then destructure $S$ and $T$ into their three fields and substitute this domain equality, so that both operators are now recorded as having the <em>same</em> domain submodule $\mathcal{D}$. After the substitution the density proofs are propositionally irrelevant, and the structure equality reduces — via <code>mk.injEq</code> — to equality of the two linear maps $S_f, T_f : \mathcal{D} \to \mathcal{H}$.
+
+<strong>Stage 3 (the linear maps agree).</strong> By linear-map extensionality it suffices to check $S_f\langle x, h_x\rangle = T_f\langle x, h_x\rangle$ for each $x \in \mathcal{D}$. The pair $(x, S_f\langle x, h_x\rangle)$ belongs to $\Gamma(S)$, hence to $\Gamma(T)$, so there is some $\langle y, h_y\rangle \in \mathcal{D}$ with $(y, T_f\langle y,h_y\rangle) = (x, S_f\langle x,h_x\rangle)$. Comparing first coordinates gives $y = x$; comparing second coordinates gives $T_f\langle y, h_y\rangle = S_f\langle x, h_x\rangle$. Substituting $y = x$ and taking the symmetric form yields exactly $S_f\langle x,h_x\rangle = T_f\langle x,h_x\rangle$, completing the proof.
 </div>
 
-<p>
-This theorem is fully formalized in the PhysProof library. Its importance lies in the logical hierarchy: once one establishes that a given operator is closed (e.g., by showing its graph is complete in the graph norm), closability follows for free, and the operator equals its own closure.
-</p>
+<p>The delicate point in Stage 2 — and the reason the theorem is rated medium difficulty rather than routine — is the dependent typing. Before the domains are known equal, $S_f$ and $T_f$ inhabit <em>different</em> function types ($\mathcal{D}(S) \to \mathcal{H}$ versus $\mathcal{D}(T) \to \mathcal{H}$), so they cannot even be compared. Only after <code>subst</code> rewrites one domain into the other do the types align, allowing the final pointwise comparison. This is the characteristic dependent-type friction of formalized operator theory, where the domain is woven into the type of the action. This theorem is verified with no <code>sorry</code>, and the file is locked by an <code>assert_no_sorry UnboundedOperator.ext</code> regression guard.</p>
 
-<p>
-For operators that are closable but not yet closed — such as a differential operator initially defined on $C_c^\infty$ — the closure $\overline{T}$ is defined as the operator whose graph is $\overline{\Gamma(T)}$. The closability condition guarantees that this closure is single-valued and hence a legitimate operator.
-</p>
+<h2>Closed implies closable</h2>
 
-<h2>5. Cores</h2>
+<p>A short but conceptually clarifying companion result shows that the closability criterion is automatically met by any closed operator.</p>
 
-<p>
-In practice, it is often inconvenient or impossible to describe the full domain $\mathcal{D}(T)$ of a closed operator explicitly. For instance, the domain of the Laplacian $-\Delta$ as a self-adjoint operator on $L^2(\mathbb{R}^n)$ is the Sobolev space $H^2(\mathbb{R}^n)$, but one typically works with the much smaller and more explicit space $C_c^\infty(\mathbb{R}^n)$. The notion of a core captures when such a convenient subspace suffices.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Core).</span>
-A subspace $\mathcal{S} \subseteq \mathcal{D}(T)$ is a <em>core</em> for a closable operator $T$ if the closure of the restriction $T|_{\mathcal{S}}$ equals $\overline{T}$. Equivalently, $\mathcal{S}$ is a core if $\overline{\{(x, Tx) \mid x \in \mathcal{S}\}} = \overline{\Gamma(T)}$.
-</div>
-
-<p>
-The Lean predicate <code>UnboundedOperator.IsCore</code> formalizes this as the condition that restricting $T$ to the subspace and then taking the closure recovers the full operator. The core concept is critical for the Yang–Mills formalization: the Yang–Mills Hamiltonian will initially be defined on a domain of smooth, compactly supported gauge field configurations, and one must show that this is a core for the self-adjoint extension. Without cores, there would be no tractable way to connect the physically natural domain to the operator-theoretic domain required by the spectral theorem.
-</p>
-
-<h2>6. Extensions and Restrictions</h2>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Extension).</span>
-An operator $T$ <em>extends</em> $S$, written $S \subseteq T$, if $\Gamma(S) \subseteq \Gamma(T)$. Equivalently, $\mathcal{D}(S) \subseteq \mathcal{D}(T)$ and $Tx = Sx$ for all $x \in \mathcal{D}(S)$.
-</div>
-
-<p>
-The Lean predicate <code>UnboundedOperator.IsExtensionOf</code> formalizes this as containment of graphs. Extensions are fundamental because the passage from a symmetric operator to a self-adjoint operator (via von Neumann's theory of deficiency indices [4]) is precisely the problem of finding the right extension. A symmetric operator $S$ satisfies $S \subseteq S^*$; it is self-adjoint if $S = S^*$, i.e., no proper extension is needed.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Restriction).</span>
-Given an operator $T$ and a dense submodule $\mathcal{S} \subseteq \mathcal{D}(T)$, the <em>restriction</em> $T|_{\mathcal{S}}$ is the operator with domain $\mathcal{S}$ and action $T|_{\mathcal{S}}(x) = T(\iota(x))$, where $\iota \colon \mathcal{S} \hookrightarrow \mathcal{D}(T)$ is the inclusion.
-</div>
-
-<p>
-The Lean construction <code>UnboundedOperator.restrict</code> takes an unbounded operator $T$ and a dense submodule of its domain and produces a new unbounded operator. The density of the restricted domain in $\mathcal{H}$ (not merely in $\mathcal{D}(T)$) must be established; the formalization requires this as a hypothesis.
-</p>
-
-<h2>7. Embedding Bounded Operators</h2>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Bounded-to-Unbounded Embedding).</span>
-A bounded (continuous) linear operator $A \colon \mathcal{H} \to \mathcal{H}$ is embedded as an unbounded operator with $\mathcal{D}(A) = \mathcal{H}$ (the full space, represented as the $\top$ submodule).
-</div>
-
-<p>
-The Lean construction <code>UnboundedOperator.ofContinuousLinearMap</code> achieves this embedding. It takes a <code>ContinuousLinearMap ℂ H H</code> and produces an <code>UnboundedOperator H</code> with <code>domain = ⊤</code>. The density of $\top$ is immediate (every element of $\mathcal{H}$ is in the domain). This embedding is crucial for the interface between Mathlib's extensive bounded operator library and the unbounded operator theory developed here: perturbation theory, for instance, frequently involves sums $T + V$ where $T$ is unbounded and $V$ is bounded, and the bounded operator must be lifted to the unbounded framework.
-</p>
-
-<h2>8. Graph Extensionality</h2>
-
-<p>
-The fundamental theorem of this module — and the result whose proof is the most delicate from the formalization standpoint — is the extensionality principle: two unbounded operators with equal graphs are equal.
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Graph Extensionality).</span>
-Let $S$ and $T$ be unbounded operators on $\mathcal{H}$. If $\Gamma(S) = \Gamma(T)$, then $S = T$.
+<div class="thm-env thm-lemma">
+If $T$ is closed, then $T$ is closable.
 </div>
 
 <div class="thm-proof">
-<span class="proof-header">Proof.</span>
-The equality $\Gamma(S) = \Gamma(T)$ as submodules of $\mathcal{H} \times \mathcal{H}$ means that for every $x \in \mathcal{D}(S)$, the pair $(x, Sx)$ lies in $\Gamma(T)$, and conversely. We must show that $\mathcal{D}(S) = \mathcal{D}(T)$ and that the linear maps agree on the common domain.
-
-<p>
-<em>Domain equality.</em> Suppose $x \in \mathcal{D}(S)$. Then $(x, Sx) \in \Gamma(S) = \Gamma(T)$, so there exists $x' \in \mathcal{D}(T)$ with $\iota(x') = x$. Hence $x \in \mathcal{D}(T)$. The reverse inclusion is symmetric, giving $\mathcal{D}(S) = \mathcal{D}(T)$.
-</p>
-
-<p>
-<em>Function equality.</em> For $x \in \mathcal{D}(S) = \mathcal{D}(T)$, we have $(x, Sx) \in \Gamma(T)$, so $Sx = Tx$ (since $\Gamma(T)$ consists of pairs $(\iota(x'), Tx')$ and the first component determines $x'$ hence the second component). By extensionality of linear maps, $S = T$.
-</p>
-
-<p>
-The Lean proof proceeds by applying <code>Submodule.ext</code> to deduce domain equality from graph equality, then extracting the function equality via the uniqueness of witnesses in the graph membership predicate. The dependent type structure of the formalization — where elements of $\mathcal{D}(T)$ are terms of type <code>T.domain</code> — requires careful handling of coercions between the domain submodules. ∎
-</p>
+Suppose $(0, y) \in \overline{\Gamma(T)}$; we must show $y = 0$. Since $T$ is closed, $\Gamma(T)$ is a closed set, so $\overline{\Gamma(T)} = \Gamma(T)$ and therefore $(0,y) \in \Gamma(T)$. By definition of the graph there is some $x \in \mathcal{D}(T)$ with $(x, Tx) = (0, y)$. Comparing coordinates: $x = 0$ as an element of $\mathcal{H}$ (so $x = 0$ in the submodule, by extensionality of the subtype), and $Tx = y$. Then
+$$y = Tx = T(0) = 0,$$
+where $T(0) = 0$ is the linearity fact <code>map_zero</code>. Hence $y = 0$, which is closability.
 </div>
 
-<p>
-This theorem, recorded as <code>ext</code> in the formalization, is the workhorse for all subsequent operator equalities in the PhysProof library. When one must show that a closure equals a given closed operator, or that an adjoint double-dual recovers the original, the argument reduces to showing graph equality — a condition on submodules of the product space, which is handled by Mathlib's well-developed submodule API.
-</p>
+<p>The logic is a microcosm of the whole subject: closability is a statement about pathology at the origin, and for closed operators that pathology cannot arise because the closure adds nothing new and linearity forces $T(0)=0$. The converse fails — there are closable operators that are not closed (their closure is a proper extension) — which is exactly why both notions are needed as distinct definitions.</p>
 
-<h2>9. Connection to the Yang–Mills Mass Gap</h2>
+<h2>Significance for the Yang–Mills program</h2>
 
-<p>
-The constructions in this module assemble into a precise pipeline toward the Millennium Prize problem. The Yang–Mills Hamiltonian $H_{\text{YM}}$ is an unbounded operator on a Hilbert space $\mathcal{H}_{\text{phys}}$ of gauge-equivalence classes of field configurations. The mass gap is the assertion
-$$m = \inf\{\lambda \in \sigma(H_{\text{YM}}) \mid \lambda > 0\} > 0,$$
-which requires:
-</p>
+<p>Everything assembled here is preparatory, yet indispensable. The next phases of PhysProof define the adjoint $T^*$ (requiring the dense-domain hypothesis built into the structure), symmetric and self-adjoint operators (equalities of operators, requiring the extensionality theorem), the spectrum and resolvent (requiring closedness), and one-parameter unitary groups via Stone's theorem (requiring cores and the graph topology). The Yang–Mills Hamiltonian sits at the top of this tower as an unbounded self-adjoint operator on a physical Hilbert space, and the mass gap $\Delta = \inf\big(\sigma(H) \setminus \{0\}\big) > 0$ is a statement about its spectrum that presupposes every layer below. By fixing the foundational definitions with machine-checked extensionality and the closed-implies-closable bridge, this module guarantees that the spectral edifice erected above it rests on objects that genuinely behave like the unbounded operators of von Neumann, Reed–Simon, and Kato — not on a convenient but unfaithful approximation.</p>
 
 <ol>
-<li><strong>Unbounded operators</strong> (this module): to even state that $H_{\text{YM}}$ is an operator with a dense domain.</li>
-<li><strong>Closedness and cores</strong> (this module): to define $H_{\text{YM}}$ on smooth fields and extend it to a closed operator via core arguments.</li>
-<li><strong>Adjoint operators</strong> (next module): to formulate self-adjointness $H_{\text{YM}} = H_{\text{YM}}^*$, required by the spectral theorem.</li>
-<li><strong>Spectral theory</strong> (Phases 1C–1E): to define $\sigma(H_{\text{YM}})$ and its infimum.</li>
-<li><strong>Constructive spectral analysis</strong> (Phase 2+): to prove $m > 0$.</li>
-</ol>
-
-<p>
-Without the present module, none of steps 2–5 can even be typed in Lean.
-</p>
-
-<h2>10. Formalization Notes</h2>
-
-<p>
-The module is fully verified: all 1 declaration is proved, with 0 open <code>sorry</code> statements. The Lean kernel has checked every proof term, and the file is guarded by <code>assert_no_sorry</code>.
-</p>
-
-<p>
-A significant design choice is the explicit representation of domains as <code>Submodule ℂ H</code> rather than using Mathlib's <code>LinearPMap</code>. While <code>LinearPMap</code> exists in Mathlib and provides partial linear maps, it does not expose the domain with the granularity needed for tracking domain intersections under composition, a requirement that pervades quantum mechanical applications. The explicit-domain approach pays an up-front cost in coercion management — one must frequently transport elements between domain types — but provides the necessary control for the intricate domain arithmetic of self-adjoint extensions, perturbation theory, and semigroup generators that subsequent modules demand.
-</p>
-
-<p>
-The graph extensionality theorem <code>ext</code> illustrates a recurring pattern in the formalization: reducing questions about operators (which live in dependent types indexed by their domains) to questions about submodules of a fixed type ($\mathcal{H} \times \mathcal{H}$), where Lean's rewriting and extensionality tactics are most effective.
-</p>
-
-<h2>References</h2>
-
-<ol>
-<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics, Vol. I: Functional Analysis</em>, Academic Press, 1972. Ch. VIII: unbounded operators on Hilbert spaces; dense domains; closed operators; graph topology; cores.</li>
-<li>K. Schmüdgen, <em>Unbounded Self-adjoint Operators on Hilbert Space</em>, Springer, 2012. Ch. 1: basic definitions and properties of unbounded operators; closability; extensions.</li>
-<li>T. Kato, <em>Perturbation Theory for Linear Operators</em> (2nd ed.), Springer, 1976. Ch. III–IV: closedness, closability, graph norm; perturbation of closed operators.</li>
-<li>J. von Neumann, "Allgemeine Eigenwerttheorie Hermitescher Funktionaloperatoren," <em>Math. Ann.</em> <strong>102</strong> (1930), 49–131. Foundation of unbounded operator theory in Hilbert spaces; closed graph theorem applications.</li>
-<li>J. Weidmann, <em>Linear Operators in Hilbert Spaces</em>, Springer, 1980. Ch. 4–5: unbounded operators, closed operators, and the graph topology.</li>
+<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics, Vol. I: Functional Analysis</em>, Academic Press, 1972. Ch. VIII: unbounded operators, dense domains, closed operators, graph topology, cores. <a href="https://doi.org/10.1016/B978-0-12-585001-8.X5001-6">doi:10.1016/B978-0-12-585001-8.X5001-6</a></li>
+<li>K. Schmüdgen, <em>Unbounded Self-adjoint Operators on Hilbert Space</em>, Springer, 2012. Ch. 1: basic definitions, closability, extensions. <a href="https://doi.org/10.1007/978-94-007-4753-1">doi:10.1007/978-94-007-4753-1</a></li>
+<li>T. Kato, <em>Perturbation Theory for Linear Operators</em> (2nd ed.), Springer, 1976. Ch. III–IV: closedness, closability, graph norm, perturbation of closed operators. <a href="https://doi.org/10.1007/978-3-642-66282-9">doi:10.1007/978-3-642-66282-9</a></li>
+<li>J. von Neumann, <em>Allgemeine Eigenwerttheorie Hermitescher Funktionaloperatoren</em>, Math. Ann. <strong>102</strong> (1930), 49–131. Foundation of unbounded operator theory in Hilbert spaces. <a href="https://doi.org/10.1007/BF01782338">doi:10.1007/BF01782338</a></li>
+<li>J. Weidmann, <em>Linear Operators in Hilbert Spaces</em>, Springer, 1980. Ch. 4–5: unbounded operators, closed operators, graph topology. <a href="https://doi.org/10.1007/978-1-4612-6027-1">doi:10.1007/978-1-4612-6027-1</a></li>
+<li>G. B. Folland, <em>Quantum Field Theory: A Tourist Guide for Mathematicians</em>, AMS, 2008. <a href="https://bookstore.ams.org/surv-149">bookstore.ams.org/surv-149</a></li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

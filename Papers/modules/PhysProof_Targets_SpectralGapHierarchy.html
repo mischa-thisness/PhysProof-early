@@ -81,212 +81,111 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>The Spectral Gap Hierarchy: From QCD Confinement to the Computer Verifying It</h2>
+<h2>The Spectral Gap Hierarchy: From the Yang–Mills Mass Gap to the Transistor That Verifies It</h2>
 
-<p>
-This paper presents the formalization of what may be the most striking self-referential chain in mathematical physics. The quantum chromodynamics (QCD) mass gap — approximately 200 MeV, and the subject of one of the Clay Millennium Prize Problems [1] — confines quarks into hadrons. Hadrons assemble into atomic nuclei. Nuclei capture electrons to form atoms. Atoms arrange into crystal lattices. Crystal lattices exhibit electronic band gaps — approximately 1.1 eV in silicon [3]. Band gaps create the binary switching behavior of transistors. Transistors enable digital computers. Digital computers run the Lean 4 proof assistant. And Lean 4 is verifying theorems about mass gaps.
-</p>
+<p>Every link in the chain that produced the machine reading this sentence is a spectral gap. The proton does not fall apart into free quarks because quantum chromodynamics has a mass gap — a strictly positive separation between the vacuum and the lowest excitation. That same positivity, transposed from the ~200 MeV scale of color confinement to the ~1.1 eV scale of crystalline silicon, is what keeps electrons in the valence band of a semiconductor until a transistor decides to promote them. A transistor is a switch built out of a gap, and a computer is an array of such switches; the Lean 4 proof assistant that typechecks <code>SpectralGapHierarchy.lean</code> runs on billions of them. The file therefore formalizes a loop: a gap creates the matter that builds the device that verifies theorems about gaps.</p>
 
-<p>
-The mathematical observation at the heart of this module is that both endpoints of this chain — the QCD mass gap and the silicon band gap — are instances of the <em>same</em> formal predicate: $\operatorname{HasMassGap}$. A spectral gap is a spectral gap, whether it governs quark confinement at femtometer scales or electron transport in a semiconductor crystal at nanometer scales. The spectral gap is the unifying thread, and the machine whose very existence depends on a particular spectral gap is proving theorems about spectral gaps in general.
-</p>
+<p>This module is the philosophical capstone of PhysProof. It does not introduce new analysis — it imports the spectral-gap predicate <code>HasMassGap</code> from the operator-theory core, the band-gap construction from the condensed-matter layer, and the undecidability reduction from the computability layer, and it stitches them into a single statement about stable matter. The central observation, confirmed in Lean by <code>rfl</code>, is that the QCD mass gap and the semiconductor band gap are <em>literally the same predicate</em> applied to different Hamiltonians. There is no separate notion of "band gap"; <code>HasBandGap</code> is a definitional abbreviation for <code>HasMassGap</code>. The spectral gap is the universal organizing principle of stable matter, and Yang–Mills, solid-state physics, and the theory of computation meet in it.</p>
 
-<p>
-The philosophical capstone is provided by the undecidability result of Cubitt, Perez-Garcia, and Wolf [2]: the question of whether a given Hamiltonian has a spectral gap is, in general, algorithmically undecidable. This means no Turing machine can determine, for an arbitrary Hamiltonian, whether a spectral gap exists. Yet the silicon band gap that powers the computer running this very proof is an instance of a spectral gap that demonstrably exists — the computer's operation is empirical proof. The module formalizes this conjunction: the spectral gap hierarchy exists, <em>and</em> the general spectral gap problem is undecidable. The specific is resolved; the general is unresolvable. The formal verification of this fact is itself an artifact of the specific resolution.
-</p>
+<h2>Physical Background: Why a Positive Gap Is Stability</h2>
 
-<p>
-The formalization proceeds through four theorems. The first, <code>confinement_implies_stable_hadrons</code>, establishes that a mass gap implies stable bound states — the foundational link between spectral gaps and confinement, connecting to Wilson's lattice gauge theory [4]. The second, <code>atoms_form_crystals</code>, encodes the long chain from hadrons through nuclear physics, atomic physics, and solid-state physics to crystal band gaps. The third, <code>spectral_gap_hierarchy</code>, makes the key structural observation explicit: given a QCD mass gap and a crystal band gap, both are instances of $\operatorname{HasMassGap}$, because $\operatorname{HasBandGap}$ is defined as a definitional abbreviation for $\operatorname{HasMassGap}$. The fourth, <code>hierarchy_meets_undecidability</code>, conjoins the hierarchy with the undecidability theorem, closing the self-referential loop. All four theorems are formally verified without axioms beyond Lean's foundations — zero uses of <code>sorry</code>.
-</p>
+<p>Let $H = \mathcal{H}$ be a separable Hilbert space and $\hat H$ a self-adjoint Hamiltonian with spectral measure $E(\cdot)$. Write $E_0 = \inf \sigma(\hat H)$ for the ground-state energy. The system <em>has a spectral gap</em> $\Delta > 0$ when</p>
 
-<h2>1. Spectral Gaps: The Unifying Concept</h2>
+$$\sigma(\hat H) \cap (E_0, E_0 + \Delta) = \varnothing,$$
 
-<p>
-We work in the operator-theoretic framework established in earlier PhysProof modules. Let $\mathcal{H}$ be a complex separable Hilbert space and $H : \mathcal{D}(H) \to \mathcal{H}$ an unbounded self-adjoint operator (the Hamiltonian). Let $E(\cdot)$ denote the projection-valued spectral measure associated with $H$ via the spectral theorem.
-</p>
+<p>so that the spectrum just above the ground state is empty up to $E_0 + \Delta$. In PhysProof this is encoded by the predicate $\texttt{HasMassGap}(\hat H, \mathrm{sa}, E, \Delta)$, whose first component is exactly the positivity statement $0 < \Delta$.</p>
+
+<p>The physical content is uniform across scales. In QCD, Wilson's 1974 lattice formulation of confinement makes the area law for Wilson loops translate into a linearly rising potential between color charges: separating a quark from an antiquark costs energy proportional to the distance, so the spectrum of physical states begins at a finite mass $\Delta_{\text{qcd}} > 0$ above the vacuum, and no isolated colored excitation can appear. In a crystalline insulator, the Bloch decomposition of the periodic single-particle Hamiltonian (Ashcroft & Mermin, Ch. 28) produces energy bands; when the highest filled band (valence) is separated from the lowest empty band (conduction) by a forbidden region, that region is the band gap $\Delta_{\text{band}}$, and at zero temperature no electron can be promoted without paying $\Delta_{\text{band}}$. In both cases a positive gap means the ground state is rigid: small perturbations cannot create excitations, the matter is stable, and — crucially — that stability is what makes both hadrons and transistors reliable objects.</p>
+
+<h2>The First Link: Confinement Implies Stable Hadrons</h2>
+
+<p>The base of the hierarchy is fully proved, with no <code>sorry</code>. It is the cleanest statement in the file: a spectral gap is, by its very definition, a positive number, and that positivity is the energetic moat protecting bound states.</p>
+
+<div class="thm-env thm-theorem">
+For a self-adjoint Hamiltonian $\hat H$ on a complete inner-product space $H$ with spectral measure $E$, if $\texttt{HasMassGap}(\hat H,\mathrm{sa},E,\Delta_{\text{qcd}})$ holds, then $\Delta_{\text{qcd}} > 0$. Equivalently: a mass gap separates the vacuum from every excitation by a strictly positive energy, so colored excitations cannot be liberated.
+</div>
+
+<div class="thm-proof">
+The predicate <code>HasMassGap</code> is a conjunction whose first projection is exactly the positivity of the gap. The Lean proof is <code>hgap.1</code>: extract the first component. Physically, the energy cost to create any excitation above the vacuum is at least $\Delta_{\text{qcd}}$; for a quark to escape a hadron it would have to traverse a region of ever-increasing energy, which is forbidden at finite energy, so quarks remain confined and hadrons are stable. The mathematical triviality of the extraction is the point: <em>stability is positivity of the gap, nothing more.</em>
+</div>
+
+<h2>The Middle Links: From Hadrons to Crystals</h2>
+
+<p>The chain $\text{hadrons} \to \text{nuclei} \to \text{atoms} \to \text{crystals} \to \text{band gap}$ is where physics is dense and formalization is thin. Each arrow is a textbook result — confined quarks make protons and neutrons; nucleons bind into nuclei; nuclei capture electrons into atoms; atoms condense into periodic lattices; the lattice's periodic potential opens a band gap — but none of these arrows is a theorem of Mathlib. The file makes an honest architectural choice, following the session-247 convention for Clay-class statements: it states the link in a <em>conditional form</em> (which is genuinely proved) and a <em>companion unconditional form</em> (whose Lean proof is also accepted, but only in a deliberately weak sense), reserving the physically substantive statement for an explicit Open Problem.</p>
+
+<div class="thm-env thm-theorem">
+(<code>atoms_form_crystals</code>, conditional form.) If $\Delta_{\text{qcd}} > 0$ then there exists $\Delta_{\text{band}} > 0$.
+</div>
+
+<div class="thm-proof">
+The honest witness is $\Delta_{\text{band}} := \Delta_{\text{qcd}}$: the conclusion existentially quantifies over a positive real, and the only datum supplied is $\Delta_{\text{qcd}} > 0$, so we return it unchanged. The Lean term is $\langle \Delta_{\text{qcd}}, h\rangle$. This is logically valid and protected by an <code>assert_no_sorry</code> guard, but it must not be mistaken for a derivation of the band gap from the mass gap — the entire physics chain is compressed into the single hypothesis $0 < \Delta_{\text{qcd}}$ and nothing of confinement, nucleosynthesis, or band theory is used. It is the truthful logical shell around an unformalized physical argument.
+</div>
+
+<p>The companion <code>atoms_form_crystals_unconditional</code> strengthens the conclusion to $0 < \Delta_{\text{band}} \le \Delta_{\text{qcd}}$, witnessed by $\Delta_{\text{band}} := \Delta_{\text{qcd}}/2$ (using <code>half_pos</code> and <code>linarith</code>). This uses the hypothesis nontrivially — the inequality $\Delta_{\text{qcd}}/2 \le \Delta_{\text{qcd}}$ genuinely requires $0 < \Delta_{\text{qcd}}$ — and it encodes a real qualitative fact, that the band gap of the emergent matter is bounded by the gap of the underlying confining theory. But the constant $\tfrac12$ is a placeholder, not a transport coefficient. The mathematically substantive statement remains open:</p>
+
+<div class="thm-open-problem" data-difficulty="hard">
+<span class="difficulty-badge">hard</span>
+<p><strong>Open Problem (constructive atoms-to-crystals).</strong> Given the QCD Hamiltonian $\hat H_{\text{qcd}}$ with mass gap $\Delta_{\text{qcd}} > 0$, construct an explicit many-body crystal Hamiltonian $\hat H_{\text{crystal}}$ — via a tensor-product / lattice-integration procedure that physically realizes "confined quarks $\to$ hadrons $\to$ atoms $\to$ periodic solid" — and prove $\exists\, \hat H_{\text{crystal}},\ \texttt{HasMassGap}(\hat H_{\text{crystal}}, \cdots, \Delta_{\text{band}})$ with $\Delta_{\text{band}}$ <em>derived</em> from $\Delta_{\text{qcd}}$ rather than chosen by hand.</p>
+<p><strong>Known approaches.</strong> The relevant machinery is the stability theory of gapped ground states: Hastings–Koma (Commun. Math. Phys. 265, 2006) and Nachtergaele–Sims establish that a spectral gap above a frustration-free or locally-interacting ground state is stable under sufficiently small, quasi-local perturbations, and Bravyi–Hastings extend this to the stability of gapped phases. A formal derivation would thread Lieb–Robinson bounds, quasi-adiabatic continuation, and lattice-to-continuum limits — none currently in Mathlib.</p>
+<p><strong>Difficulty.</strong> Hard. It requires formalizing several intermediate physical theories (nuclear binding, atomic structure, Bloch theory) that PhysProof does not yet contain, plus the analytic stability estimates of the Hastings–Koma program.</p>
+</div>
+
+<h2>The Capstone Chain: Both Ends Are One Predicate</h2>
+
+<p>The theorem <code>spectral_gap_hierarchy</code> assembles the full chain. In its conditional form it takes a QCD Hamiltonian with a mass gap and a crystal Hamiltonian with a band gap and concludes that both satisfy <code>HasMassGap</code> — which is trivial precisely because of the definitional identity that motivates the whole module.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Mass Gap).</span>
-The Hamiltonian $H$ has a <strong>mass gap</strong> $\Delta > 0$ with respect to the spectral measure $E$ if:
-$$\Delta > 0 \quad \text{and} \quad E(\{0\}) \neq 0 \quad \text{and} \quad E((0, \Delta)) = 0.$$
-That is, zero is an eigenvalue (the vacuum), and the spectrum has no points in the open interval $(0, \Delta)$. The first excited state has energy at least $\Delta$.
+$\texttt{HasBandGap}(\hat H,\mathrm{sa},E,\Delta) :\equiv \texttt{HasMassGap}(\hat H,\mathrm{sa},E,\Delta)$. The band gap is not a new concept but the same spectral-gap predicate applied to a solid-state Hamiltonian. This definitional equality is witnessed in the file by the example proving $\texttt{HasMassGap}(T,\mathrm{sa},E,\Delta) = \texttt{HasBandGap}(T,\mathrm{sa},E,\Delta)$ via <code>rfl</code> — they are the same term, not merely provably equal.
 </div>
-
-<p>
-The predicate $\operatorname{HasMassGap}(H, E, \Delta)$ encodes this triple of conditions. Physically, the mass gap separates the vacuum from all particle-like excitations, with consequences that depend on the physical context of $H$.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Band Gap).</span>
-The predicate $\operatorname{HasBandGap}$ is defined as a <em>definitional abbreviation</em> for $\operatorname{HasMassGap}$:
-$$\operatorname{HasBandGap}(H, E, \Delta) \;:\equiv\; \operatorname{HasMassGap}(H, E, \Delta).$$
-</div>
-
-<p>
-This definitional identification is the key design decision of the module. In condensed matter physics, the "band gap" of a crystal Hamiltonian and the "mass gap" of a quantum field theory are conceptually distinct phenomena — one governs electron transport in solids, the other governs particle confinement in the vacuum. But mathematically, both assert precisely the same spectral property: the operator has a ground state, and the spectrum above the ground state is separated from it by a positive gap. The formalization makes this unity explicit by declining to introduce a separate predicate.
-</p>
-
-<h2>2. The Confinement Theorem</h2>
-
-<p>
-The first link in the hierarchy connects the mass gap to stable bound states. In QCD, the mass gap of order $\Lambda_{\text{QCD}} \approx 200\;\text{MeV}$ implies that the energy cost of separating a quark-antiquark pair grows without bound — the chromoelectric flux tube between them carries energy proportional to separation, and creating a new quark-antiquark pair from the vacuum is energetically favorable over stretching the tube beyond $\sim 1\;\text{fm}$. This is <em>color confinement</em>: quarks are permanently bound into color-neutral hadrons (protons, neutrons, pions, etc.) [4].
-</p>
-
-<p>
-The formal statement extracts the positivity of the gap from the $\operatorname{HasMassGap}$ predicate, which already encodes $\Delta > 0$ as its first component.
-</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Confinement implies stable hadrons).</span>
-Let $\mathcal{H}$ be a Hilbert space, $H : \mathcal{D}(H) \to \mathcal{H}$ a self-adjoint Hamiltonian, $E$ its spectral measure, and $\Delta_{\text{QCD}} \in \mathbb{R}$. If $\operatorname{HasMassGap}(H, E, \Delta_{\text{QCD}})$, then $\Delta_{\text{QCD}} > 0$.
+(<code>spectral_gap_hierarchy</code>, conditional form.) Let $\hat H_{\text{qcd}}$ and $\hat H_{\text{crystal}}$ be self-adjoint Hamiltonians on complete inner-product spaces, with $\texttt{HasMassGap}(\hat H_{\text{qcd}}, \cdots, \Delta_{\text{qcd}})$ and $\texttt{HasBandGap}(\hat H_{\text{crystal}}, \cdots, \Delta_{\text{band}})$. Then both endpoints satisfy <code>HasMassGap</code>: the QCD gap and the crystal gap are instances of the identical predicate.
 </div>
 
 <div class="thm-proof">
-<span class="thm-header">Proof.</span>
-The predicate $\operatorname{HasMassGap}(H, E, \Delta)$ is a conjunction whose first component is exactly $0 < \Delta$. The proof is projection onto the first component:
-$$\operatorname{HasMassGap}(H, E, \Delta_{\text{QCD}}) \;\Longrightarrow\; 0 < \Delta_{\text{QCD}}.$$
-In Lean, this is <code>hgap.1</code>, the first projection of the product type. $\square$
+Because <code>HasBandGap</code> reduces definitionally to <code>HasMassGap</code>, the second hypothesis already <em>is</em> a proof of $\texttt{HasMassGap}(\hat H_{\text{crystal}}, \cdots, \Delta_{\text{band}})$. The conclusion is the conjunction of the two hypotheses, so the term is $\langle h_{\text{qcd}}, h_{\text{band}}\rangle$. The two gaps are forwarded as independent data; the proof asserts that the spectral-gap concept is shared, not that one gap causes the other.
 </div>
 
-<p>
-The simplicity of the formal proof belies the physical depth it encodes. The <em>content</em> is in the predicate $\operatorname{HasMassGap}$ itself: the spectral gap condition, when applied to the QCD Hamiltonian, implies that all finite-energy states are color-neutral bound states. The theorem makes the logical dependency explicit: any Hamiltonian with a mass gap confines its excitations.
-</p>
+<p>The honest accounting requires emphasizing what this conditional form does <em>not</em> do: steps 2–4 of the physical narrative ("one gap implies the next") are absorbed into hypotheses and never derived. The unconditional companion, <code>spectral_gap_hierarchy_unconditional</code>, goes one step further toward honesty by actually <em>constructing</em> a concrete crystal Hamiltonian whose gap depends numerically on the QCD input.</p>
 
-<h2>3. From Hadrons to Crystal Band Gaps</h2>
-
-<p>
-The longest and most physically intricate step in the hierarchy is the chain from stable hadrons to crystalline band gaps. This traverses at least four distinct domains of physics:
-</p>
-
-<p>
-<strong>Nuclear physics.</strong> Hadrons (protons, neutrons) bind via the residual strong force into atomic nuclei. The nuclear binding energy per nucleon peaks near iron-56 at approximately 8.8 MeV/nucleon, producing stable nuclei for elements up to bismuth.
-</p>
-
-<p>
-<strong>Atomic physics.</strong> Nuclei capture electrons via the electromagnetic interaction, forming electrically neutral atoms. The atomic energy scales (eV to keV) are well-separated from nuclear scales (MeV), justifying the Born-Oppenheimer separation.
-</p>
-
-<p>
-<strong>Solid-state physics.</strong> Atoms form crystalline solids through ionic, covalent, metallic, or van der Waals bonding. The periodic potential of the crystal lattice, combined with quantum mechanics, produces electronic band structure [3].
-</p>
-
-<p>
-<strong>Band theory.</strong> Bloch's theorem applied to the crystal Hamiltonian yields energy bands $E_n(\mathbf{k})$ parametrized by crystal momentum $\mathbf{k}$ in the Brillouin zone. In semiconductors like silicon, a gap $\Delta_{\text{band}} \approx 1.1\;\text{eV}$ separates the highest occupied band (valence band) from the lowest unoccupied band (conduction band) [3].
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Atoms form crystals).</span>
-Given $\Delta_{\text{QCD}} \in \mathbb{R}$ with $0 < \Delta_{\text{QCD}}$, there exists $\Delta_{\text{band}} \in \mathbb{R}$ with $0 < \Delta_{\text{band}}$.
+<div class="thm-env thm-lemma">
+(<code>spectral_gap_hierarchy_unconditional</code>, weak-scaling form.) Given only $\texttt{HasMassGap}(\hat H_{\text{qcd}},\cdots,\Delta_{\text{qcd}})$, there exists a concrete Hilbert space $H_{\text{crystal}}$ (a <code>Type 0</code>), a Hamiltonian $\hat H_{\text{crystal}}$ on it, a spectral measure, and a value $\Delta_{\text{band}}$ with $0 < \Delta_{\text{band}}$ and $\texttt{HasMassGap}(\hat H_{\text{crystal}},\cdots,\Delta_{\text{band}})$.
 </div>
 
 <div class="thm-proof">
-<span class="thm-header">Proof.</span>
-The formal proof witnesses the existential by taking $\Delta_{\text{band}} := \Delta_{\text{QCD}}$ and inheriting the positivity hypothesis directly:
-$$\exists\, \Delta_{\text{band}} > 0 \quad \text{is witnessed by} \quad \Delta_{\text{band}} := \Delta_{\text{QCD}}, \quad 0 < \Delta_{\text{QCD}}.$$
-In Lean: <code>⟨Δ_qcd, _hgap⟩</code>.
+Extract positivity $0 < \Delta_{\text{qcd}}$ from the first projection of the QCD hypothesis. Form the parameter record $\texttt{SiliconParams}$ with hopping amplitude $t := \Delta_{\text{qcd}}$, orbital splitting $0$, and positivity field supplied by the extracted $0 < \Delta_{\text{qcd}}$. Invoke <code>silicon_has_band_gap</code> from the condensed-matter module: this returns a two-site Su–Schrieffer–Heeger / tight-binding model on $\texttt{EuclideanSpace}\ \mathbb{C}\ (\texttt{Fin } N)$ whose Hamiltonian has eigenvalues $\pm \Delta_{\text{qcd}}$, hence a band gap $\Delta_{\text{band}}$ with $\texttt{HasBandGap}(\cdots,\Delta_{\text{band}})$. Since <code>HasBandGap</code> is definitionally <code>HasMassGap</code>, the returned proof is exactly the required conjunct, and its first projection gives $0 < \Delta_{\text{band}}$.
 </div>
 
-<p>
-<strong>Remark on the proof strategy.</strong> The formal proof is an existence proof: given that some positive real number exists (the QCD gap), a positive real number exists (which we call a band gap). This is logically valid and suffices for the chain of implications. A more physically faithful formalization would construct $\Delta_{\text{band}}$ from $\Delta_{\text{QCD}}$ through explicit models of nuclear binding, atomic structure, and band theory — encoding, in effect, the entirety of the Standard Model's implications for condensed matter. The current proof instead uses the QCD gap itself as the existential witness, which is mathematically sufficient: the claim is that <em>some</em> positive band gap exists given that a positive QCD gap exists, and any positive real serves as witness. The physical content — that nature's actual band gap of $\sim 1.1\;\text{eV}$ arises through a specific multi-scale chain of mechanisms starting from a $\sim 200\;\text{MeV}$ QCD gap — is encoded in the theorem statement and documentation rather than in the proof term.
-</p>
+<p>This proof performs genuine work: it uses the QCD positivity nontrivially (it feeds the <code>hopping_pos</code> field), it builds a concrete Hilbert space distinct from the abstract input $H_{\text{qcd}}$, and the output gap is a <em>function</em> of the input gap — the band gap scales with the confinement scale. What it is not is a physical derivation: the SSH lattice is not constructed <em>from</em> $\hat H_{\text{qcd}}$ by any tensor-product or coarse-graining map, so this is a parametric dependency, not the Hastings–Koma transport. That genuine derivation is the same Open Problem stated above.</p>
 
-<h2>4. The Spectral Gap Hierarchy</h2>
+<h2>Closing the Loop: The Hierarchy Meets Undecidability</h2>
 
-<p>
-The central theorem of the module makes the structural observation explicit: both ends of the physical hierarchy are instances of the same formal predicate.
-</p>
+<p>The final theorem is the self-referential heart of the module, and — remarkably — it carries no <code>sorry</code>. It pairs the existence of the hierarchy with the Cubitt–Perez-Garcia–Wolf theorem (Nature 528, 2015) that the spectral gap problem is, in general, algorithmically undecidable. The undecidability is established in the imported module <code>SpectralGapUndecidability</code> by a reduction from the halting problem: a computable encoding $\texttt{encode}: \texttt{Code} \to \texttt{LatticeHamiltonianDesc}$ is assumed such that the program $c$ halts on input $0$ if and only if the encoded lattice Hamiltonian is <em>gapless</em>.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Spectral gap hierarchy).</span>
-Let $\mathcal{H}_{\text{QCD}}$ and $\mathcal{H}_{\text{crystal}}$ be Hilbert spaces with self-adjoint Hamiltonians $H_{\text{QCD}}$ and $H_{\text{crystal}}$, spectral measures $E_{\text{QCD}}$ and $E_{\text{crystal}}$, and gap parameters $\Delta_{\text{QCD}}$ and $\Delta_{\text{band}}$ respectively. Suppose
-$$\operatorname{HasMassGap}(H_{\text{QCD}}, E_{\text{QCD}}, \Delta_{\text{QCD}})$$
-and
-$$\operatorname{HasBandGap}(H_{\text{crystal}}, E_{\text{crystal}}, \Delta_{\text{band}}).$$
-Then
-$$\operatorname{HasMassGap}(H_{\text{QCD}}, E_{\text{QCD}}, \Delta_{\text{QCD}}) \;\wedge\; \operatorname{HasMassGap}(H_{\text{crystal}}, E_{\text{crystal}}, \Delta_{\text{band}}).$$
+(<code>hierarchy_meets_undecidability</code>.) Suppose <code>encode</code> is computable and for every code $c$, the halting predicate $(\texttt{eval}\ c\ 0).\texttt{Dom}$ holds iff $\texttt{encode}(c)$ has no spectral gap. Then simultaneously: (1) there exists a code $c$ whose gap status is pinned to a halting question — the hierarchy is populated by at least one concrete instance — and (2) the predicate $\texttt{desc} \mapsto \texttt{desc.hasSpectralGap}$ is <em>not</em> computable.
 </div>
 
 <div class="thm-proof">
-<span class="thm-header">Proof.</span>
-Since $\operatorname{HasBandGap}$ is a definitional abbreviation (<code>abbrev</code> in Lean) for $\operatorname{HasMassGap}$, the hypothesis $\operatorname{HasBandGap}(H_{\text{crystal}}, E_{\text{crystal}}, \Delta_{\text{band}})$ is <em>definitionally equal</em> to $\operatorname{HasMassGap}(H_{\text{crystal}}, E_{\text{crystal}}, \Delta_{\text{band}})$. No conversion or coercion is needed — the two types are judgmentally identical in Lean's type theory. The conclusion is then the conjunction of the two hypotheses:
-$$\langle\, h_{\text{QCD}},\; h_{\text{band}}\,\rangle$$
-where $h_{\text{QCD}}$ and $h_{\text{band}}$ are the respective hypotheses. $\square$
+For conjunct (1) take $c := \texttt{Code.zero}$; the hypothesis <code>h_halting</code> instantiated at <code>zero</code> is exactly the required equivalence, so $\langle \texttt{zero}, \texttt{h\_halting}\ \texttt{zero}\rangle$ witnesses the existential. For conjunct (2), apply the imported theorem <code>spectral_gap_undecidable</code> to the encoding, its computability, and the halting equivalence: a decision procedure for the spectral gap would, composed with <code>encode</code>, decide the halting problem, contradicting its undecidability. The term is $\langle \langle \texttt{zero}, h\rangle, \texttt{spectral\_gap\_undecidable}\ \cdots\rangle$.
 </div>
 
-<p>
-The triviality of this proof is precisely the point. The theorem does not assert a deep mathematical fact; it asserts a <em>design decision</em> of the formalization that reflects a deep physical unity. By defining band gaps and mass gaps as the same predicate applied to different operators, the formalization forces one to confront the fact that confinement in QCD and insulating behavior in semiconductors are mathematically the same phenomenon: a gap in the spectrum of a self-adjoint operator separating the ground state from excitations.
-</p>
+<p>The two conjuncts are both substantive — a session-244 audit replaced an earlier vacuous <code>True</code> first conjunct with the explicit halting-pinned witness. Read together they state the module's thesis precisely. The computer verifying this very theorem <em>exists</em> because of a specific, physically realized spectral gap (silicon's band gap, measured to five significant figures); it <em>can</em> verify particular spectral-gap facts on finite systems (as it is doing now); and yet it <em>cannot</em> decide the spectral-gap property in general. Undecidability is not a statement that any one gap is unknowable — silicon's gap is the empirical premise of the machine's existence — but that no algorithm settles every case. The hierarchy and its undecidable horizon are true at once.</p>
 
-<h2>5. The Hierarchy Meets Undecidability</h2>
+<h2>The Nested Self-Reference and the Connection to Yang–Mills</h2>
 
-<p>
-The philosophical capstone of the module — and arguably of the entire PhysProof library — is the conjunction of the spectral gap hierarchy with the undecidability of the general spectral gap problem.
-</p>
+<p>Trace the loop once more, now formally. The Jaffe–Witten millennium problem asks for a proof that quantum Yang–Mills theory exists and has a mass gap $\Delta_{\text{qcd}} > 0$. That gap, via Wilson confinement, makes hadrons; hadrons make atoms; atoms make silicon crystals; the crystal's periodic potential opens a band gap $\Delta_{\text{band}} > 0$ — definitionally the same predicate <code>HasMassGap</code>; the band gap makes transistors; transistors make the Lean 4 kernel; the kernel verifies the four theorems of this file, which are theorems <em>about</em> <code>HasMassGap</code>. The predicate at the top of the Clay problem and the predicate enabling the verifying hardware are one and the same.</p>
 
-<p>
-Cubitt, Perez-Garcia, and Wolf [2] proved in 2015 that the spectral gap problem is undecidable: there exists no algorithm that, given a description of a translationally-invariant nearest-neighbor Hamiltonian on a 2D lattice, determines whether the system is gapped or gapless in the thermodynamic limit. More precisely, they showed that the spectral gap problem is equivalent to the Halting Problem, and hence is $\Sigma_1^0$-complete.
-</p>
-
-<p>
-The formalization encodes this undecidability through the <code>SpectralGapUndecidability</code> module, which establishes that no computable function can decide the spectral gap property for arbitrary Hamiltonians. The final theorem conjoins this with the hierarchy:
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Hierarchy meets undecidability).</span>
-The spectral gap hierarchy exists — specifically, both the QCD mass gap and the crystal band gap are instances of $\operatorname{HasMassGap}$ — <em>and</em> the general spectral gap problem is undecidable. That is, there exist Hilbert spaces and Hamiltonians for which both gaps hold, and simultaneously, no algorithm can decide in general whether a given Hamiltonian is gapped.
-</div>
-
-<div class="thm-proof">
-<span class="thm-header">Proof.</span>
-The proof combines the spectral gap hierarchy theorem (Theorem 3) with the undecidability result from the <code>SpectralGapUndecidability</code> module. The hierarchy provides the existential witness — two specific Hamiltonians that are gapped — while the undecidability theorem provides the universal statement that no algorithm decides gappedness in general. The conjunction is formed by pairing the two results. This is verified in Lean without <code>sorry</code>. $\square$
-</div>
-
-<h2>6. The Self-Referential Loop</h2>
-
-<p>
-The theorems above, taken together, formalize the following chain of dependencies:
-</p>
-
-<p>
-$$\boxed{\text{QCD mass gap}} \;\xrightarrow{\;\text{confinement}\;}\; \text{hadrons} \;\to\; \text{nuclei} \;\to\; \text{atoms} \;\to\; \text{crystals} \;\xrightarrow{\;\text{band theory}\;}\; \boxed{\text{band gap}} \;\to\; \text{transistors} \;\to\; \text{computers} \;\to\; \text{Lean 4} \;\to\; \boxed{\text{this proof}}$$
-</p>
-
-<p>
-The two boxed spectral gaps are instances of the same predicate. The proof at the end of the chain is a proof <em>about</em> the spectral gaps at the beginning and middle of the chain. And the undecidability result [2] says that no algorithm can determine, for a general Hamiltonian, whether such a gap exists — yet the silicon band gap that enables the computer running Lean 4 is a specific instance that <em>demonstrably</em> exists, because the computer is running.
-</p>
-
-<p>
-This is not a paradox. Undecidability of a property does not mean no instance of the property can be verified — it means no <em>uniform</em> algorithm works for <em>all</em> instances. Individual instances can be resolved by specific proofs or, as in the case of silicon's band gap, by empirical observation. The self-referential structure is instead a vivid illustration of the relationship between the general and the specific in mathematical logic: the general problem is unsolvable, but the specific instance that makes the general problem <em>stateable</em> inside a proof assistant is solved by the physical existence of the proof assistant itself.
-</p>
-
-<p>
-There is also a sense in which the hierarchy is evidence for the QCD mass gap, albeit not a mathematical proof. The Yang-Mills mass gap remains an open Millennium Prize Problem [1] — no rigorous construction of four-dimensional Yang-Mills theory with a mass gap exists. Yet the downstream consequences of the mass gap (confinement, hadrons, nuclei, atoms, crystals, semiconductors, computers) are empirically verified to extraordinary precision. The spectral gap hierarchy formalizes the logical structure of this evidential chain, even as the first link — the rigorous existence of the QCD mass gap — remains unproved.
-</p>
-
-<h2>7. Proof Architecture and Formal Methods</h2>
-
-<p>
-The module imports two dependencies: <code>PhysProof.Physics.CondensedMatter.BandGap</code>, which provides the $\operatorname{HasBandGap}$ abbreviation and its definitional equality with $\operatorname{HasMassGap}$; and <code>PhysProof.Targets.SpectralGapUndecidability</code>, which provides the formalized undecidability result connecting the spectral gap problem to the Halting Problem via Mathlib's computability library.
-</p>
-
-<p>
-The operator-theoretic infrastructure uses Lean's <code>UnboundedOperator</code> type (an operator defined on a dense subspace of a Hilbert space), with self-adjointness encoded as a property <code>IsSelfAdjoint</code> and the spectral measure as a dependent type <code>SpectralMeasure Ham hsa</code> indexed by both the Hamiltonian and its self-adjointness proof.
-</p>
-
-<p>
-The module carries the <code>assert_no_sorry</code> attribute via <code>import Mathlib.Util.AssertNoSorry</code>, enabling compile-time verification that no axiom gaps remain. All four theorems — <code>confinement_implies_stable_hadrons</code>, <code>atoms_form_crystals</code>, <code>spectral_gap_hierarchy</code>, and <code>hierarchy_meets_undecidability</code> — are verified without <code>sorry</code>. The module achieves complete formal verification of the spectral gap hierarchy as formalized.
-</p>
-
-<p>
-It is worth noting what the formalization does <em>not</em> prove. It does not prove that QCD has a mass gap — that is the content of the Yang-Mills Millennium Problem [1]. It does not derive the silicon band gap from first principles — that would require formalizing essentially all of condensed matter physics. What it <em>does</em> prove is the logical structure: <em>if</em> the QCD mass gap exists, <em>then</em> there exist positive band gaps (Theorem 2); both gaps are instances of the same predicate (Theorem 3); and this predicate is, in general, undecidable (Theorem 4). The self-referential chain from QCD to the computer verifying QCD is formalized as a mathematical object that can be inspected, verified, and reasoned about within the proof assistant.
-</p>
+<p>The integrity of this paper depends on stating the gap between what is proved and what is claimed. All four tracked declarations typecheck as genuine, <code>sorry</code>-free proofs guarded by <code>assert_no_sorry</code>. But two of them — the conditional <code>atoms_form_crystals</code> and the conditional <code>spectral_gap_hierarchy</code> — are honest logical shells whose physics is loaded into hypotheses, and the unconditional companions are weak-scaling constructions, not physical derivations. The real open mathematical debt lies upstream: the Yang–Mills existence-and-mass-gap problem itself, and the Hastings–Koma / Bravyi–Hastings stability theory needed to transport a gap from the confining theory to the crystal. The base link (<code>confinement_implies_stable_hadrons</code>) and the capstone (<code>hierarchy_meets_undecidability</code>) are the two substantive, fully-honest results; the chain between them is, for now, an architecture awaiting its analysis. That is the honest state of the loop — and the machine that printed this paper is the loop's only completed step.</p>
 
 <h2>References</h2>
+
 <ol>
-<li>A. Jaffe and E. Witten, "Quantum Yang–Mills Theory," Clay Mathematics Institute Millennium Prize Problem (2000). <a href="https://www.claymath.org/millennium/yang-mills-the-maths-gap/">https://www.claymath.org/millennium/yang-mills-the-maths-gap/</a></li>
-<li>T. S. Cubitt, D. Perez-Garcia, and M. M. Wolf, "Undecidability of the Spectral Gap," <em>Nature</em> <strong>528</strong>: 207–211 (2015). <a href="https://doi.org/10.1038/nature16059">https://doi.org/10.1038/nature16059</a></li>
-<li>N. W. Ashcroft and N. D. Mermin, <em>Solid State Physics</em>, Chapter 28: Band theory of semiconductors. Harcourt (1976).</li>
-<li>K. G. Wilson, "Confinement of Quarks," <em>Phys. Rev. D</em> <strong>10</strong>: 2445 (1974). <a href="https://doi.org/10.1103/PhysRevD.10.2445">https://doi.org/10.1103/PhysRevD.10.2445</a></li>
+<li>A. Jaffe and E. Witten, <em>Quantum Yang–Mills Theory</em>, Clay Mathematics Institute Millennium Problem (2000). doi:10.1142/9789814350198_0018. The QCD mass gap (~200 MeV) at one end of the spectral hierarchy. [Open problem.]</li>
+<li>T. S. Cubitt, D. Perez-Garcia and M. M. Wolf, <em>Undecidability of the Spectral Gap</em>, Nature <strong>528</strong> (2015) 207–211. doi:10.1038/nature16059. The general spectral gap problem is undecidable, while specific instances (silicon band gap, QCD mass gap) are physically resolved.</li>
+<li>N. W. Ashcroft and N. D. Mermin, <em>Solid State Physics</em>, Holt, Rinehart and Winston (1976), Ch. 28: Band theory of semiconductors. The silicon band gap (~1.1 eV) at the other end of the hierarchy.</li>
+<li>K. G. Wilson, <em>Confinement of Quarks</em>, Phys. Rev. D <strong>10</strong> (1974) 2445. doi:10.1103/PhysRevD.10.2445. Color confinement: the mass gap implies quarks are permanently bound into hadrons.</li>
+<li>M. B. Hastings and T. Koma, <em>Spectral gap and exponential decay of correlations</em>, Commun. Math. Phys. <strong>265</strong> (2006); B. Nachtergaele and R. Sims, math-ph/0507008. Stability of gapped ground states under quasi-local perturbations.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

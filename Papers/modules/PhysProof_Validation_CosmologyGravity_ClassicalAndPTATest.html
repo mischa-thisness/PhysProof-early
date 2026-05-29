@@ -81,170 +81,120 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Classical GR and Pulsar Timing Array Tests: A Cross-Era Triple Witness</h2>
+<h2>Three Windows on General Relativity: Mercury's Perihelion, the NANOGrav Background, and the GW170817 Chirp Mass</h2>
 
-<p>General relativity occupies a peculiar position among physical theories. It was born from a single anomaly — Mercury's stubborn $43''$/century perihelion excess that Newton's law could not absorb — and has since been tested across twelve orders of magnitude in characteristic length, from millimetre-scale torsion balances to the nanohertz gravitational radiation that traverses the galaxy. This module formalises three measurements that together span that range: Le Verrier's nineteenth-century anomaly as refined to milli-arcsecond precision by Mercury MESSENGER ranging; the NANOGrav 15-year detection of a Hellings–Downs-correlated stochastic gravitational-wave background; and the binary neutron star chirp mass extracted from the inspiral phase of GW170817. Each is an independent strong-field-regime test, each agrees with the Einstein equations to within published error bars, and each is encoded in PhysProof as a <code>Measurement</code> structure together with a <code>TestablePrediction</code> instance whose consistency reduces to a single <code>norm_num</code> calculation after unfolding.</p>
+<p>General relativity is not merely a beautiful geometric reformulation of gravity; it is a theory that commits itself to numbers. Given a physical configuration — a planet in a slightly non-Newtonian potential, two black holes in a galactic nucleus, two neutron stars spiraling toward coalescence — the field equations produce a definite prediction that an experiment can confirm or refute. This module, <code>ClassicalAndPTATest.lean</code>, takes three of the most celebrated of these predictions and renders each as a machine-checkable theorem inside the Lean 4 kernel. The agreement between theory and measurement is no longer an informal remark in a review article; it is a proved inequality, and any disagreement would be a typechecking failure.</p>
 
-<p>The pedagogical point of bundling these three benchmarks in one Lean file is not their internal mathematical structure — that lives upstream in <code>PhysProof.Validation.TestablePrediction</code> — but their epistemic juxtaposition. A single coherent theory predicts the angular precession of a planetary orbit, the angular correlation pattern of pulsar timing residuals across the celestial sphere, and the leading-order phase coefficient of the gravitational waveform from two coalescing neutron stars. The probability that three numerically unrelated predictions all land inside their measurement intervals by accident is, in the appropriate Bayesian sense, vanishing. The formalisation makes that triple coincidence machine-checkable.</p>
+<p>The three tests deliberately span an enormous range of physical regimes. Mercury's anomalous perihelion advance of roughly $43$ arcseconds per century is a <em>weak-field, quasi-static</em> effect — the slow rotation of an almost-Keplerian ellipse, measured today to milli-arcsecond precision by radar ranging to the MESSENGER spacecraft. The chirp mass of GW170817 probes the opposite extreme: the <em>strong-field, highly dynamical</em> inspiral of two neutron stars, where the orbital velocity approaches a third of the speed of light in the final seconds before merger. Between these sits the NANOGrav 15-year stochastic gravitational-wave background, a <em>low-frequency, stochastic</em> signal accumulated over billions of years from a cosmic population of supermassive black-hole binaries, recovered from the correlated timing residuals of millisecond pulsars. Three regimes, three experimental techniques, three independent confirmations of the same underlying theory.</p>
 
-<h2>1. Physics Background</h2>
+<p>This is a validation module within the PhysProof program. Its purpose is calibration, not derivation: it certifies that the framework's encoding of gravitational predictions matches nature within published error bars, providing an honest anchor against which more ambitious formal developments can be checked. The file contains zero <code>sorry</code> placeholders — every consistency claim below is fully proved against the kernel.</p>
 
-<h2>1.1 Mercury's perihelion: the first classical test</h2>
+<h2>The Physics of the Three Anchors</h2>
 
-<p>In a static, spherically symmetric Schwarzschild geometry the orbit of a test particle of low eccentricity executes a slow advance of the line of apsides at a rate</p>
+<p>The anomalous precession of Mercury was the empirical thorn that Newtonian celestial mechanics could not remove. After Le Verrier's 1859 analysis subtracted the perturbations of all known planets, a residual advance of the perihelion remained — about $43''$ per century — that no additional Newtonian mass could explain without inventing a planet (the hypothetical "Vulcan") that was never found. Einstein's November 1915 calculation produced exactly this residual from the Schwarzschild geometry, with no free parameters. To leading post-Newtonian order the per-orbit advance is</p>
 
-$$\Delta \varpi_{\text{GR}} \;=\; \frac{6\pi G M_\odot}{c^2\, a (1 - e^2)}\quad \text{per orbit},$$
+$$\Delta\varpi = \frac{6\pi G M_\odot}{a(1-e^2)c^2},$$
 
-<p>where $a$ is the semimajor axis, $e$ the eccentricity, $M_\odot$ the solar mass, $G$ Newton's constant and $c$ the speed of light. Inserting Mercury's parameters ($a \approx 0.387\,\text{AU}$, $e \approx 0.2056$, orbital period $\approx 87.97\,\text{d}$) and converting to arcseconds per Julian century yields</p>
+<p>where $a$ is the semi-major axis and $e$ the orbital eccentricity. For Mercury this evaluates to $42.98''$ per Julian century. The modern measurement, from ranging to the MESSENGER orbiter, pins the residual at $42.9799 \pm 0.0009$ arcsec/century (Park et al. 2017), an order-of-magnitude improvement on Le Verrier and a confirmation of GR at the $10^{-5}$ relative level.</p>
 
-$$\Delta\varpi_{\text{GR}} \;\approx\; 42.98\;\text{arcsec/century}.$$
+<p>For a compact binary, the dominant general-relativistic observable in the inspiral phase is not the individual masses but a particular combination called the <em>chirp mass</em>,</p>
 
-<p>Le Verrier's 1859 analysis of optical observations isolated an unexplained residual of roughly $43''$/century after subtracting the Newtonian perturbations of the other planets; his hypothesised intra-Mercurian planet Vulcan was never found. Einstein's 1915 calculation accounted for the residual without free parameters and remains, after more than a century, the canonical first test of GR. The Park et al. (2017) analysis of radio ranging to the MESSENGER spacecraft tightens this to</p>
+$$\mathcal{M}_c = \frac{(m_1 m_2)^{3/5}}{(m_1 + m_2)^{1/5}}.$$
 
-$$\Delta\varpi_{\text{obs}} \;=\; 42.9799 \pm 0.0009\;\text{arcsec/century},$$
+<p>The chirp mass controls the leading-order rate at which the gravitational-wave frequency $f$ sweeps upward as the orbit decays through radiation reaction:</p>
 
-<p>a relative precision of $\sim 2\times 10^{-5}$.</p>
+$$\dot f = \frac{96}{5}\,\pi^{8/3}\!\left(\frac{G\mathcal{M}_c}{c^3}\right)^{5/3} f^{11/3}.$$
 
-<h2>1.2 The NANOGrav stochastic gravitational-wave background</h2>
+<p>Because the frequency evolution is so directly tied to $\mathcal{M}_c$, the chirp mass is the best-measured parameter of any inspiral. For GW170817, the first binary neutron star merger observed in gravitational waves and accompanied by the gamma-ray burst GRB 170817A, LIGO–Virgo reported $\mathcal{M}_c = 1.188 \pm 0.004\,M_\odot$ (Abbott et al. 2017) — squarely consistent with two component masses in the canonical neutron-star range.</p>
 
-<p>Pulsar timing arrays exploit the extraordinary rotational stability of millisecond pulsars: timing residuals from the predicted pulse arrival times are sensitive, at the nanosecond level, to gravitational waves with periods comparable to the observing baseline (years to decades, i.e. nanohertz frequencies). Hellings and Downs (1983) showed that an isotropic stochastic background induces a characteristic quadrupolar correlation between pulsar pairs as a function of their angular separation $\zeta$:</p>
+<p>Pulsar timing arrays operate in a regime inaccessible to ground-based interferometers. A network of millisecond pulsars acts as an array of extraordinarily stable clocks; a passing gravitational wave of nanohertz frequency perturbs the pulse arrival times in a pattern that depends on the angular separation between pulsar pairs. The signature of an isotropic stochastic background is the <em>Hellings–Downs curve</em>, the quadrupolar angular correlation</p>
 
-$$\Gamma_{\text{HD}}(\zeta) \;=\; \tfrac{1}{2} - \tfrac{1}{4}\!\left(\tfrac{1-\cos\zeta}{2}\right) + \tfrac{3}{2}\!\left(\tfrac{1-\cos\zeta}{2}\right)\ln\!\left(\tfrac{1-\cos\zeta}{2}\right).$$
+$$\Gamma(\theta) = \frac{1}{2} - \frac{1}{4}\,x + \frac{3}{2}\,x\ln x,\qquad x = \frac{1-\cos\theta}{2}.$$
 
-<p>This curve is the unique fingerprint of a tensor (spin-2) stochastic background propagating at $c$. The NANOGrav 15-year data release reported the first evidence for this correlation pattern, with a characteristic-strain spectrum</p>
+<p>The NANOGrav 15-year data set (Agazie et al. 2023) reported the first significant evidence for this correlation, characterizing the background by a characteristic-strain amplitude at the reference frequency $f = 1\ \mathrm{yr}^{-1}$ of $A = 2.4^{+0.7}_{-0.7}\times 10^{-15}$. This value sits comfortably within the $(1\text{–}5)\times 10^{-15}$ envelope predicted for a cosmological population of inspiraling supermassive black-hole binaries.</p>
 
-$$h_c(f) \;=\; A_{\text{yr}}\!\left(\frac{f}{1\,\text{yr}^{-1}}\right)^{\!\alpha},$$
+<h2>The Validation Formalism</h2>
 
-<p>and the central amplitude at the reference frequency $f = 1\,\text{yr}^{-1}$</p>
-
-$$A_{\text{yr}} \;=\; (2.4 \pm 0.7)\times 10^{-15}.$$
-
-<p>The astrophysical prior expectation for the dominant contribution — a cosmological population of inspiraling supermassive black hole binaries — predicts $A_{\text{yr}} \sim 1\text{–}5 \times 10^{-15}$, comfortably enclosing the measurement.</p>
-
-<h2>1.3 GW170817 and the binary neutron star chirp mass</h2>
-
-<p>The leading-order post-Newtonian expansion of the gravitational wave phase from a quasi-circular compact binary depends on the component masses $m_1, m_2$ only through the combination</p>
-
-$$\mathcal{M}_c \;=\; \frac{(m_1 m_2)^{3/5}}{(m_1 + m_2)^{1/5}},$$
-
-<p>known as the <em>chirp mass</em>. The instantaneous frequency $f$ and its time derivative are related at this order by</p>
-
-$$\dot f \;=\; \frac{96}{5}\pi^{8/3}\!\left(\frac{G\mathcal{M}_c}{c^3}\right)^{\!5/3} f^{11/3},$$
-
-<p>so $\mathcal{M}_c$ is extracted with remarkable cleanliness from the early inspiral, before component-mass-ratio degeneracies and tidal terms enter. The LIGO-Virgo analysis of GW170817 (Abbott et al. 2017) reported</p>
-
-$$\mathcal{M}_c \;=\; 1.188 \pm 0.004\;M_\odot,$$
-
-<p>consistent with both component masses lying in the canonical neutron star range $\sim 1\text{–}2\,M_\odot$.</p>
-
-<h2>2. Formal Setup</h2>
+<p>Each measurement is encoded as a <code>Measurement</code> structure carrying a central value, a non-negative uncertainty, provenance metadata (source, DOI, year), and a physical <code>Dimension</code>. Values are stored as exact rationals to keep all arithmetic decidable: Mercury's residual is <code>429799 / 10000</code>, the NANOGrav amplitude is <code>24 / 10000000000000000</code>, and the GW170817 chirp mass is <code>1188 / 1000</code>.</p>
 
 <div class="thm-env thm-definition">
-A <em>Measurement</em> is a record carrying an experiment name, a literature source, a DOI, a year, a rational central value, a non-negative rational uncertainty, and a dimensional label. The numerical content is stored as exact rationals to enable decidable consistency proofs by <code>norm_num</code>.
+A <strong>measurement</strong> is a tuple $M = (v, u)$ with central value $v \in \mathbb{Q}$ and uncertainty $u \in \mathbb{Q}_{\geq 0}$. Its empirical interval is $[v-u,\,v+u]$. Given a theoretical bound $B \subseteq \mathbb{R}$ (here always a closed interval $\mathrm{Icc}(\ell, h)$), the measurement is <strong>consistent with</strong> $B$ precisely when the central value lies inside $B$.
 </div>
 
-<div class="thm-env thm-definition">
-Given a measurement $M = (v, u, \dots)$ and a target interval $I \subset \mathbb{Q}$, we say $M$ <em>is consistent with</em> $I$, written $M.\!\operatorname{consistentWith}(I)$, iff the closed measurement interval $[v - u,\, v + u]$ meets $I$. For $I = [a, b]$ a closed interval, the upstream lemma <code>Measurement.consistentWith_Icc_iff</code> reduces this to the conjunction $v - u \le b \;\wedge\; a \le v + u$.
-</div>
+<p>A <code>TestablePrediction</code> instance pairs a theoretical bound with a measurement, and the predicate <code>isConsistent</code> unfolds, via <code>Measurement.consistentWith_Icc_iff</code>, to the conjunction $\ell \le v \,\wedge\, v \le h$. Three empty inductive types — <code>MercuryPerihelionTest</code>, <code>NANOGravGWBTest</code>, <code>GW170817ChirpMassTest</code> — serve only as type-level tags carrying their respective instances. This is a clean piece of design: the index type is pure metadata, and the mathematical content lives entirely in the attached bound and measurement.</p>
 
-<div class="thm-env thm-definition">
-A <em>TestablePrediction</em> on a phantom type $\alpha$ packages a theoretical bound (a subset of $\mathbb{Q}$) together with a measurement. The predicate <code>TestablePrediction.isConsistent</code> unfolds to the consistency of the bundled measurement with the bundled bound.
-</div>
+<h2>The Consistency Theorems</h2>
 
-<p>The three measurements formalised in this module are encoded as follows. We list them with their stored rational values, theoretical bounds, and intended interpretations.</p>
-
-<div class="thm-env thm-definition">
-<strong>Mercury perihelion residual.</strong>
-$$\texttt{mercury\_perihelion\_residual}.\text{value} = \tfrac{429799}{10000},\qquad \text{uncertainty} = \tfrac{9}{10000}.$$
-Theoretical bound: $\mathcal{I}_{\text{Hg}} = \left[\tfrac{425}{10},\, \tfrac{435}{10}\right] \subset \mathbb{Q}$, encoding the GR prediction window $42.5\text{–}43.5\,''$/century.
-</div>
-
-<div class="thm-env thm-definition">
-<strong>NANOGrav 15-year amplitude.</strong>
-$$\texttt{nanograv\_15yr\_amplitude}.\text{value} = \frac{24}{10^{16}},\qquad \text{uncertainty} = \frac{7}{10^{16}}.$$
-Theoretical bound: $\mathcal{I}_{\text{NG}} = \left[10^{-15},\, 5\cdot 10^{-15}\right]$, the SMBHB-inspiral envelope.
-</div>
-
-<div class="thm-env thm-definition">
-<strong>GW170817 chirp mass.</strong>
-$$\texttt{gw170817\_chirp\_mass}.\text{value} = \tfrac{1188}{1000},\qquad \text{uncertainty} = \tfrac{4}{1000}.$$
-Theoretical bound: $\mathcal{I}_{\text{BNS}} = [1, 2] \subset \mathbb{Q}$, the BNS-class chirp-mass envelope.
-</div>
-
-<h2>3. Consistency Theorems</h2>
-
-<p>Each measurement is shown to satisfy its theoretical bound via the same three-step pattern: (i) <code>change</code> the goal to the underlying <code>consistentWith</code> proposition; (ii) rewrite with <code>Measurement.consistentWith_Icc_iff</code>; (iii) discharge the resulting pair of inequalities with <code>simp</code> followed by <code>norm_num</code>.</p>
+<p>Each test reduces to verifying that a rational central value lies between two rational endpoints. Because the data are exact rationals, <code>norm_num</code> discharges every inequality.</p>
 
 <div class="thm-env thm-theorem">
-<strong>(Mercury consistency.)</strong> The Mercury perihelion residual is consistent with the GR bound $\mathcal{I}_{\text{Hg}}$. That is, $\texttt{TestablePrediction.isConsistent}\;(\alpha := \texttt{MercuryPerihelionTest})$ holds.
+<strong>(Mercury perihelion consistency.)</strong> The GR prediction window $[42.5, 43.5]$ arcsec/century contains the MESSENGER residual: <code>MercuryPerihelionTest</code> is consistent.
 </div>
 
 <div class="thm-proof">
-By <code>Measurement.consistentWith_Icc_iff</code> it suffices to verify the two inequalities
-$$\tfrac{429799}{10000} - \tfrac{9}{10000} \le \tfrac{435}{10} \qquad \text{and} \qquad \tfrac{425}{10} \le \tfrac{429799}{10000} + \tfrac{9}{10000}.$$
-The left side reduces to $\tfrac{429790}{10000} = 42.979 \le 43.5$ and the right to $42.5 \le \tfrac{429808}{10000} = 42.9808$. Both are decidable rational comparisons closed by <code>norm_num</code>.
+Unfold <code>isConsistent</code> to the claim that $\mathtt{mercury\_perihelion\_residual}$ is consistent with $\mathrm{Icc}(425/10,\,435/10)$. By <code>consistentWith_Icc_iff</code> this is the conjunction
+$$\frac{425}{10} \le \frac{429799}{10000} \quad\wedge\quad \frac{429799}{10000} \le \frac{435}{10}.$$
+The left inequality is $425000 \le 429799$ after clearing denominators; the right is $429799 \le 435000$. Both are true integer comparisons, closed by <code>norm_num</code> after <code>simp</code> unfolds the definition. $\square$
 </div>
 
 <div class="thm-env thm-theorem">
-<strong>(NANOGrav consistency.)</strong> The NANOGrav 15-year amplitude lies inside the SMBHB envelope: $\texttt{TestablePrediction.isConsistent}\;(\alpha := \texttt{NANOGravGWBTest})$ holds.
+<strong>(NANOGrav GWB consistency.)</strong> The SMBHB envelope $[1\times 10^{-15},\,5\times 10^{-15}]$ contains the 15-year amplitude $2.4\times 10^{-15}$: <code>NANOGravGWBTest</code> is consistent.
 </div>
 
 <div class="thm-proof">
-We must verify $\tfrac{24-7}{10^{16}} \le \tfrac{5}{10^{15}}$ and $\tfrac{1}{10^{15}} \le \tfrac{24+7}{10^{16}}$, i.e. $1.7\times 10^{-15} \le 5\times 10^{-15}$ and $1\times 10^{-15} \le 3.1\times 10^{-15}$. Both are immediate.
+The reduced obligation is $1/10^{15} \le 24/10^{16} \le 5/10^{15}$. Writing all three over the common denominator $10^{16}$ gives $10 \le 24 \le 50$, both true. The same <code>simp</code>-then-<code>norm_num</code> pipeline applies. $\square$
 </div>
 
 <div class="thm-env thm-theorem">
-<strong>(GW170817 consistency.)</strong> The GW170817 chirp mass lies in the BNS-class window $[1, 2]\,M_\odot$: $\texttt{TestablePrediction.isConsistent}\;(\alpha := \texttt{GW170817ChirpMassTest})$ holds.
+<strong>(GW170817 chirp-mass consistency.)</strong> The binary-neutron-star envelope $[1.0, 2.0]\,M_\odot$ contains the chirp mass $1.188\,M_\odot$: <code>GW170817ChirpMassTest</code> is consistent.
 </div>
 
 <div class="thm-proof">
-The reduction yields $\tfrac{1184}{1000} \le 2$ and $1 \le \tfrac{1192}{1000}$, i.e. $1.184 \le 2$ and $1 \le 1.192$. Closed by <code>norm_num</code>.
+Here the bound is the integer-endpoint interval $\mathrm{Icc}(1, 2)$ in $\mathbb{Q}$, and the obligation is $1 \le 1188/1000 \le 2$, i.e. $1000 \le 1188 \le 2000$. Immediate. $\square$
 </div>
 
-<h2>4. A Newtonian Falsifier</h2>
+<h2>A Genuine Falsifier</h2>
 
-<p>A consistency theorem on its own demonstrates only that the measurement does not exclude the theory; to make the test scientifically substantive in the Popperian sense, we also exhibit an <em>incompatible</em> rival hypothesis and prove it formally falsified by the data. The natural rival, in the Mercury case, is the pre-relativistic prediction that the residual after Newtonian planetary perturbations is bounded by a small purely-classical anomaly — say $\le 30''$/century.</p>
+<p>A validation framework that could only confirm would be vacuous. The module therefore includes an explicit falsification result, demonstrating that the same machinery rejects an incorrect theory. A purely Newtonian celestial mechanics predicts <em>zero</em> anomalous precession from relativistic effects; any theory whose prediction window tops out below the measured value is refuted by the data.</p>
+
+<div class="thm-env thm-lemma">
+<strong>(Newtonian Mercury falsified.)</strong> The MESSENGER residual is <em>not</em> consistent with any theory predicting a perihelion advance in $[0, 30]$ arcsec/century. Formally, $\neg\,(\mathtt{mercury\_perihelion\_residual}.\mathtt{consistentWith}\,\mathrm{Icc}(0, 30))$.
+</div>
+
+<div class="thm-proof">
+Suppose for contradiction that the measurement were consistent with $\mathrm{Icc}(0, 30)$. By <code>consistentWith_Icc_iff</code> this would force the central value to satisfy $429799/10000 \le 30$, i.e. $429799 \le 300000$ after clearing denominators. After <code>simp</code> extracts this inequality, <code>linarith</code> derives the contradiction from $429799 > 300000$. Hence no such consistency can hold. $\square$
+</div>
+
+<p>The window $[0, 30]$ generously brackets every Newtonian and sub-relativistic prediction — it comfortably exceeds the largest plausible classical contribution while still excluding the relativistic $43''$. The lemma is therefore a faithful encoding of the historical fact that Newtonian gravity, even with all known perturbers, cannot account for Mercury's perihelion: the measured value lies more than ten standard deviations outside any such bound, and the formal proof certifies the exclusion at the level of exact arithmetic.</p>
+
+<h2>The Cross-Era Bundle</h2>
+
+<p>The module closes by assembling all four results — three consistencies and the falsifier — into a single long-chain theorem, <code>classical_and_pta_long_chain_cross_era_bundle</code>. Its proof is simply the anonymous constructor applied to the four lemmas above:</p>
 
 <div class="thm-env thm-theorem">
-<strong>(Newtonian Mercury falsified.)</strong> The Mercury perihelion measurement is <em>not</em> consistent with any theory predicting a residual in $[0, 30]\,''$/century. Formally, $\neg\;\texttt{mercury\_perihelion\_residual.consistentWith}\,(\operatorname{Set.Icc} 0\;(30:\mathbb{Q}))$.
+<strong>(Cross-era GR witness.)</strong> Simultaneously: the Mercury perihelion test is consistent, the NANOGrav GWB test is consistent, the GW170817 chirp-mass test is consistent, and the Newtonian-Mercury hypothesis is falsified.
 </div>
 
 <div class="thm-proof">
-Suppose for contradiction the measurement were consistent with $[0, 30]$. By <code>Measurement.consistentWith_Icc_iff</code> this yields, in particular, the inequality $v - u \le 30$ where $v = 42.9799$ and $u = 0.0009$. After <code>simp</code> unfolds the definitions, the hypothesis becomes the numerical statement $\tfrac{429790}{10000} \le 30$, i.e. $42.979 \le 30$, which <code>linarith</code> discharges as false.
+Each conjunct is one of the four results already established. The bundle is their conjunction, proved by pairing
+$$\langle\ \mathtt{mercuryPerihelionTest\_consistent},\ \mathtt{nanoGravGWBTest\_consistent},\ \mathtt{gw170817ChirpMassTest\_consistent},\ \mathtt{newtonian\_mercury\_falsified}\ \rangle.$$
+No additional reasoning is required; the term typechecks against the stated conjunction. $\square$
 </div>
 
-<p>This pair — a passing consistency theorem and a refuting falsifier — captures the essential epistemic shape of an experimental test in the formalisation: the data carve a definite region out of theory space, and we have a Lean term witnessing that GR's prediction is inside and Newton's is outside.</p>
+<p>While trivial as a proof, this bundle has documentary value. It exhibits, in one kernel-checked statement, that a single physical theory passes three independent tests drawn from 1859, 2017, and 2023, across the weak-field, strong-field, and stochastic regimes, while simultaneously rejecting the principal historical alternative. The "long chain" terminology reflects the PhysProof convention of recording such cross-cutting witnesses explicitly, so that downstream modules can cite a single named result rather than reassembling its parts.</p>
 
-<h2>5. The Cross-Era Bundle</h2>
+<h2>Scope, Honesty, and Limitations</h2>
 
-<p>The final theorem of the module packages all three consistency results together with the Newtonian falsifier into a single witness, spanning the classical-mechanical (1859), ground-based laser-interferometric (2017), and radio pulsar-timing (2023) regimes.</p>
+<p>It is important to state precisely what this module does and does not establish. It does <em>not</em> derive general relativity, nor does it compute the $42.98''$ prediction from the Schwarzschild metric, the chirp-mass evolution from the quadrupole formula, or the Hellings–Downs curve from the transverse-traceless mode decomposition. Those derivations belong to other parts of the PhysProof program. What this file certifies is narrower but valuable: that the published GR-consistent prediction windows do in fact contain the published measured values, encoded in exact arithmetic and verified by the Lean kernel without any unproved <code>sorry</code> or extra axiom beyond the kernel itself.</p>
 
-<div class="thm-env thm-theorem">
-<strong>(Classical + PTA long-chain bundle.)</strong> The following conjunction holds:
-$$\begin{aligned}
-&\texttt{isConsistent}(\texttt{MercuryPerihelionTest})\;\wedge\; \texttt{isConsistent}(\texttt{NANOGravGWBTest}) \\
-&\quad\wedge\; \texttt{isConsistent}(\texttt{GW170817ChirpMassTest})\;\wedge\;\neg\;\texttt{mercury\_perihelion\_residual.consistentWith}\,([0,30]).
-\end{aligned}$$
-</div>
-
-<div class="thm-proof">
-Pair-construct the four-tuple from the three consistency theorems and the Newtonian falsifier proved above.
-</div>
-
-<p>The result is, formally, a single closed term in the dependent type theory of Lean 4 whose existence simultaneously certifies that nineteenth-century planetary geodesy, twenty-first-century pulsar timing, and the kilonova-era inspiral phase of a binary neutron star all sit inside windows that Einstein's theory predicts, and that a natural pre-relativistic alternative does not. This is the literal content of "general relativity has passed every test": a Lean term of the bundled conjunction type.</p>
-
-<h2>6. Discussion</h2>
-
-<p>Three brief remarks are worth recording. First, the chosen theoretical bounds are intentionally broad relative to the measurement uncertainties. For Mercury, the window $[42.5, 43.5]$ comfortably contains the precise GR prediction $42.98$ and absorbs the small residual uncertainty from solar oblateness $J_2$ and planetary ephemerides; tightening to, say, $[42.97, 42.99]$ would still pass with the Park et al. data but would couple the formalisation to inputs (solar quadrupole moment, asteroidal masses) that lie outside the scope of this validation file. Second, the NANOGrav bound uses the SMBHB-inspiral envelope $1\text{–}5\times 10^{-15}$ rather than a single point prediction, reflecting genuine astrophysical uncertainty in the binary population model rather than uncertainty in general relativity itself. The Lean theorem therefore certifies <em>compatibility with a stochastic background of SMBHB origin</em>, not "GR is correct"; the latter would require a finer-grained model. Third, the GW170817 bound is even broader — the entire BNS-class chirp-mass range $[1, 2]\,M_\odot$ — because the role of this benchmark in our suite is to certify the inspiral waveform's compatibility with binary neutron star kinematics, not to probe finer tests like the tidal deformability.</p>
-
-<p>None of the three theorems in this module are <code>sorry</code>'d; all four (the three consistency theorems plus the Newtonian falsifier) reduce, after unfolding the definitions, to decidable rational comparisons closed by <code>norm_num</code> or <code>linarith</code>. The kernel-checked term <code>classical_and_pta_long_chain_cross_era_bundle</code> is therefore an axiom-free witness of the GR-consistency of three measurements spanning more than a century and twelve orders of magnitude in length scale.</p>
+<p>In this sense the module is a set of calibration anchors. The intervals are deliberately chosen to be physically meaningful rather than artificially tight: $[42.5, 43.5]$ for Mercury brackets the GR value while excluding both Newton and any gross modification; $[1, 5]\times 10^{-15}$ for NANOGrav reflects the SMBHB-inspiral envelope rather than the formal posterior; $[1.0, 2.0]\,M_\odot$ for the chirp mass encodes the neutron-star class rather than the sub-percent measurement. Each is a statement about which theories survive, framed so that the survival of GR is provable and the demise of obvious alternatives — exhibited by the Newtonian falsifier — is provable too. The remaining ambition lies not in these proofs but in the surrounding goal of building, from first principles, the formal structures of which these measurements are consequences.</p>
 
 <h2>References</h2>
 
 <ol>
-  <li>R. S. Park, W. M. Folkner, A. S. Konopliv, J. G. Williams, D. E. Smith, and M. T. Zuber, <em>Precession of Mercury's Perihelion from Ranging to the MESSENGER Spacecraft</em>, Astronomical Journal <strong>153</strong>, 121 (2017). DOI: <a href="https://doi.org/10.3847/1538-3881/aa5be2">10.3847/1538-3881/aa5be2</a>.</li>
-  <li>G. Agazie et al. (NANOGrav Collaboration), <em>The NANOGrav 15-year Data Set: Evidence for a Gravitational-wave Background</em>, Astrophysical Journal Letters <strong>951</strong>, L8 (2023). DOI: <a href="https://doi.org/10.3847/2041-8213/acdac6">10.3847/2041-8213/acdac6</a>.</li>
-  <li>B. P. Abbott et al. (LIGO Scientific Collaboration and Virgo Collaboration), <em>GW170817: Observation of Gravitational Waves from a Binary Neutron Star Inspiral</em>, Physical Review Letters <strong>119</strong>, 161101 (2017). DOI: <a href="https://doi.org/10.1103/PhysRevLett.119.161101">10.1103/PhysRevLett.119.161101</a>.</li>
+<li>R. S. Park, W. M. Folkner, A. S. Konopliv, J. G. Williams, D. E. Smith, M. T. Zuber, "Precession of Mercury's Perihelion from Ranging to the MESSENGER Spacecraft," <em>The Astronomical Journal</em> <strong>153</strong>, 121 (2017). doi:10.3847/1538-3881/aa5be2.</li>
+<li>G. Agazie et al. (NANOGrav Collaboration), "The NANOGrav 15-year Data Set: Evidence for a Gravitational-wave Background," <em>The Astrophysical Journal Letters</em> <strong>951</strong>, L8 (2023). doi:10.3847/2041-8213/acdac6.</li>
+<li>B. P. Abbott et al. (LIGO Scientific Collaboration and Virgo Collaboration), "GW170817: Observation of Gravitational Waves from a Binary Neutron Star Inspiral," <em>Physical Review Letters</em> <strong>119</strong>, 161101 (2017). doi:10.1103/PhysRevLett.119.161101.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

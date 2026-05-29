@@ -81,198 +81,177 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>CMB and Cosmological Validation: The Hubble Tension as a Formal Disjointness Theorem</h2>
+<h2>The Cosmic Microwave Background and the Hubble Tension: A Machine-Checked Audit of Concordance Cosmology</h2>
 
-<p>The cosmic microwave background is the most precisely measured blackbody spectrum in nature, and the cosmological parameters extracted from it provide the empirical foundation of the $\Lambda$-CDM model. This module formalizes four landmark measurements — the CMB temperature, two independent determinations of the Hubble constant, and the dark energy density parameter — within Lean 4, and proves a sequence of theorems linking them. The centerpiece is a formal statement and proof of the <em>Hubble tension</em>: the assertion that the $1\sigma$ confidence intervals reported by the Planck satellite (early-universe CMB inference) and the SH0ES collaboration (local distance-ladder measurement) are <em>provably disjoint</em>, so that no single value of $H_0$ can satisfy both observations under any common cosmological model.</p>
+<p>Of all the numbers in physics, two stand at the boundary between the measurable present and the unobservable origin of the universe: the temperature of the cosmic microwave background (CMB), the cooled relic of the hot dense plasma that filled space before atoms formed, and the Hubble constant $H_0$, the present-day rate at which that space is expanding. The first is known to extraordinary precision; the second is known to high precision <em>twice over</em>, by two methods that disagree. The <code>CMBTest</code> module of PhysProof takes these empirical anchors and encodes them as machine-checked theorems, transforming the prose of an observational-cosmology review into a formal artifact whose every claim has been verified by the Lean 4 kernel.</p>
 
-<p>This formalization is more than bookkeeping. Each measurement is encoded as a structured object carrying central value, uncertainty, theoretical bound, and provenance (DOI, year, laboratory). The Lean type system then enforces that downstream theorems — falsification chains, consistency checks, long-chain composite statements — can only be proved if the underlying numerics genuinely cohere. When the kernel accepts <code>hubble_tension_disjoint</code>, it is not asserting a sociological consensus that "the Hubble tension is real"; it is asserting that the closed intervals $[66.82, 67.90]$ and $[72.00, 74.08]$ have empty intersection, a fact about real numbers verified by <code>norm_num</code>. The physics — that this rational-arithmetic separation reflects irreconcilable physical measurements — is supplied by the choice of inputs, which are pinned to peer-reviewed citations.</p>
+<p>This is a <em>validation</em> module: its purpose is not to derive cosmology from first principles but to calibrate PhysProof's measurement-and-consistency scaffolding against the best data humanity has gathered. Accordingly it carries zero <code>sorry</code> placeholders and zero open obligations — every declaration typechecks. What remains genuinely open is not formal but physical: the Hubble tension is a fact about nature, and the module's job is to transcribe it faithfully, rendering the disagreement <em>auditable</em> rather than resolving it.</p>
 
-<p>For the PhysProof program, which builds toward a first-principles formalization of physics culminating in the Yang–Mills mass gap problem, this module plays a load-bearing role. The CMB temperature $T = 2.7255 \text{ K}$ constrains the total information content of the observable universe via the Bekenstein bound, connecting downstream to the holographic principle and to the pregeometric foundations targeted by later modules. The cosmological constant $\Lambda \approx 1.1056 \times 10^{-52} \text{ m}^{-2}$ — whose energy-density realization is captured here by $\Omega_\Lambda = 0.6847$ — is the empirical anchor for the worst quantitative prediction in all of physics, the $10^{120}$ discrepancy between observed and QFT-predicted vacuum energy. That discrepancy is one of the motivations for the Wheeler–DeWitt formalization in the companion module <code>WheelerDeWitt.lean</code>, where the problem of time in canonical quantum gravity is given a rigorous Hilbert-space setting.</p>
+<h2>1. Physical Background: What the Numbers Mean</h2>
 
-<h2>1. Mathematical Setting</h2>
+<p>In the standard $\Lambda$CDM cosmological model the universe began in a hot, dense state and has been expanding and cooling ever since. About 380,000 years after the Big Bang the plasma cooled enough for electrons and protons to combine into neutral hydrogen ("recombination"), at which point the universe became transparent to photons. Those photons, redshifted by a factor of roughly 1100 by the subsequent expansion, reach us today as a nearly perfect blackbody radiation field filling the entire sky. Its temperature, measured by the FIRAS instrument on COBE and refined by Fixsen (2009), is</p>
 
-<p>We work in the <code>PhysProof</code> namespace over the type <code>Measurement</code>, a structure recording an experimental datum together with its uncertainty. The relevant fields are the central value $v \in \mathbb{Q}$, the uncertainty $\sigma \in \mathbb{Q}_{\geq 0}$, and the $1\sigma$ confidence interval</p>
+$$ T_{\text{CMB}} = 2.7255 \pm 0.0006 \ \text{K}, $$
 
-$$\operatorname{interval}(M) := [v - \sigma, v + \sigma] \subset \mathbb{R}.$$
+<p>the most precisely measured blackbody spectrum in all of physics. Its mere existence falsifies the steady-state cosmologies of the mid-twentieth century, which predicted no relic radiation at all.</p>
 
-<p>Two measurements $M_1, M_2$ are said to be <em>disjoint</em>, written $M_1 \mathbin{\#} M_2$, when $\operatorname{interval}(M_1) \cap \operatorname{interval}(M_2) = \emptyset$. A measurement $M$ is <em>consistent</em> with a theoretical predicate $P \subseteq \mathbb{R}$ when $\operatorname{interval}(M) \subseteq P$, and a theory $T$ is <em>falsified</em> by $M$ when $T$ entails a consistency claim that fails.</p>
+<p>The expansion rate today is encoded in the Hubble constant $H_0$, with units of velocity per distance (km/s/Mpc). Two fundamentally different routes lead to it. The <em>early-universe</em> route, exemplified by the Planck satellite, fits the angular power spectrum of CMB temperature fluctuations to the six-parameter $\Lambda$CDM model and <em>infers</em> $H_0$ as a derived quantity:</p>
 
-<div class="thm-env thm-definition">
-<strong>(Measurement intervals.)</strong> For each cosmological observable below, we define a term of type <code>Measurement</code> whose value and uncertainty are stored as exact rationals (avoiding floating-point):
+$$ H_0^{\text{Planck}} = 67.36 \pm 0.54 \ \text{km/s/Mpc}. $$
 
-$$
-\begin{aligned}
-T_{\text{CMB}} &: v = 27255/10000, \quad \sigma = 6/10000 \\
-H_0^{\text{Planck}} &: v = 6736/100, \quad \sigma = 54/100 \\
-H_0^{\text{SH0ES}} &: v = 7304/100, \quad \sigma = 104/100 \\
-\Omega_\Lambda &: v = 6847/10000, \quad \sigma = 73/10000
-\end{aligned}
-$$
+<p>The <em>late-universe</em> route, exemplified by the SH0ES collaboration (Riess et al. 2022), builds a local distance ladder — geometric parallaxes calibrate Cepheid variables, which calibrate Type Ia supernovae — and <em>measures</em> $H_0$ directly:</p>
 
-The corresponding $1\sigma$ intervals are $[2.7249, 2.7261]$ K, $[66.82, 67.90]$ km/s/Mpc, $[72.00, 74.08]$ km/s/Mpc, and $[0.6774, 0.6920]$.
-</div>
+$$ H_0^{\text{SH0ES}} = 73.04 \pm 1.04 \ \text{km/s/Mpc}. $$
 
-<h2>2. Survey of Results</h2>
+<p>These two values are not merely different; their $1\sigma$ uncertainty bands do not overlap, and the discrepancy exceeds five standard deviations once correlated errors are accounted for. This is the <strong>Hubble tension</strong>, presently the most acute quantitative disagreement in cosmology.</p>
 
-<p>The module contains no <code>sorry</code> placeholders: every theorem stated is verified by the Lean 4 kernel. We summarize the principal results.</p>
+<p>Finally, the same Planck fit yields the dark-energy density parameter</p>
 
-<div class="thm-env thm-theorem">
-<strong>(CMB positivity.)</strong> The CMB temperature is strictly positive: $0 < v(T_{\text{CMB}})$ as a real number.
-</div>
+$$ \Omega_\Lambda = 0.6847 \pm 0.0073, $$
 
-<div class="thm-env thm-theorem">
-<strong>(Hubble tension, central values.)</strong> The Planck and SH0ES central values satisfy
-$$v(H_0^{\text{Planck}}) < v(H_0^{\text{SH0ES}}),$$
-namely $67.36 < 73.04$.
-</div>
+<p>the fraction of the universe's energy budget carried by the cosmological constant $\Lambda$. That $\Omega_\Lambda > 1/2$ states formally that dark energy <em>dominates</em> the present universe — a fact whose theoretical underpinning, the catastrophic $10^{120}$ mismatch between the observed $\Lambda$ and quantum-field-theory estimates, connects directly to the problem of time in the Wheeler–DeWitt formalism elsewhere in PhysProof.</p>
 
-<div class="thm-env thm-theorem">
-<strong>(Dark energy dominance.)</strong> Dark energy exceeds half the critical density: $\tfrac{1}{2} < v(\Omega_\Lambda) = 0.6847$.
-</div>
+<h2>2. The Formal Framework: Measurements and Predictions</h2>
 
-<p>The next two results are the substantive content. The first is the formal Hubble tension; the second is its immediate corollary.</p>
-
-<div class="thm-env thm-theorem">
-<strong>(Hubble tension — interval disjointness.)</strong> The Planck and SH0ES measurement intervals are disjoint:
-$$\operatorname{interval}(H_0^{\text{Planck}}) \cap \operatorname{interval}(H_0^{\text{SH0ES}}) = \emptyset.$$
-Equivalently, $H_0^{\text{Planck}} \mathbin{\#} H_0^{\text{SH0ES}}$.
-</div>
-
-<div class="thm-proof">
-By <code>Measurement.disjointFrom_of_upper_lt_lower</code>, it suffices to show that the upper endpoint of the Planck interval strictly precedes the lower endpoint of the SH0ES interval:
-$$v(H_0^{\text{Planck}}) + \sigma(H_0^{\text{Planck}}) < v(H_0^{\text{SH0ES}}) - \sigma(H_0^{\text{SH0ES}}).$$
-Substituting the rational values: $67.36 + 0.54 = 67.90$ and $73.04 - 1.04 = 72.00$. Since $67.90 < 72.00$ in $\mathbb{Q}$ — verified by <code>norm_num</code> — the conclusion follows.
-</div>
-
-<div class="thm-env thm-theorem">
-<strong>(No common Hubble value.)</strong> There is no $x \in \mathbb{R}$ lying in both measurement intervals:
-$$\neg\, \exists\, x \in \mathbb{R},\; x \in \operatorname{interval}(H_0^{\text{Planck}}) \,\wedge\, x \in \operatorname{interval}(H_0^{\text{SH0ES}}).$$
-</div>
-
-<div class="thm-proof">
-Immediate from the previous theorem and <code>Measurement.no_common_value_of_disjoint</code>, which is the contrapositive translation of disjointness from set-theoretic intersection to the non-existence of a witness.
-</div>
-
-<h2>3. Falsification Chains</h2>
-
-<p>The PhysProof framework treats a physical theory as falsified when it commits to a prediction that contradicts an observed $1\sigma$ band. Two illustrative falsifications are formalized here.</p>
-
-<div class="thm-env thm-theorem">
-<strong>(Steady-state cosmology falsified.)</strong> Let $T$ be any proposition such that, if $T$ holds, then $T_{\text{CMB}}$ is consistent with the interval $[0, \tfrac{1}{2}]$ K. Then $\neg T$.
-</div>
-
-<div class="thm-proof">
-Assume $T$. By hypothesis, $\operatorname{interval}(T_{\text{CMB}}) \subseteq [0, \tfrac{1}{2}]$. Unfolding the <code>consistentWith_Icc</code> characterization, this forces $v + \sigma \leq \tfrac{1}{2}$, i.e. $2.7255 + 0.0006 \leq 0.5$. Since $2.7261 > 0.5$ in $\mathbb{R}$ (a fact discharged by <code>linarith</code>), we have a contradiction. Hence $\neg T$.
-</div>
-
-<p>This is a Bondi–Gold–Hoyle-style refutation: any cosmology committed to predicting a relic radiation temperature below half a kelvin is incompatible with Penzias–Wilson and its successors.</p>
-
-<div class="thm-env thm-theorem">
-<strong>(Compromise $H_0$ inconsistent with Planck.)</strong> The Planck $H_0$ measurement is not consistent with the interval $[69, 71]$ km/s/Mpc:
-$$\neg\, \operatorname{consistentWith}(H_0^{\text{Planck}},\, [69, 71]).$$
-</div>
-
-<div class="thm-proof">
-Suppose $\operatorname{interval}(H_0^{\text{Planck}}) \subseteq [69, 71]$. Then in particular $69 \leq v - \sigma = 66.82$, contradiction. Discharged by <code>linarith</code>.
-</div>
-
-<p>This theorem rules out a naive resolution of the Hubble tension by "splitting the difference" between Planck and SH0ES: any model whose $H_0$ posterior lies in $[69, 71]$ is incompatible with the Planck CMB inference at the $1\sigma$ level. A genuine resolution must shift one of the underlying measurements, modify the cosmological model (e.g. early dark energy, $N_{\text{eff}}$ variations), or identify a systematic.</p>
-
-<h2>4. Testable-Prediction Instances</h2>
-
-<p>Each measurement is registered as a <code>TestablePrediction</code> instance with a theoretical bound supplied by the relevant physical theory. Three such instances are provided.</p>
+<p>Each empirical anchor is represented as a <code>Measurement</code> structure carrying a central <code>value</code>, a nonnegative <code>uncertainty</code>, provenance metadata (experiment name, source, DOI, year), and a <code>dimension</code>. Rational literals encode the decimal values exactly: $2.7255$ is stored as $27255/10000$, avoiding any floating-point imprecision and allowing <code>norm_num</code> to discharge inequalities by exact arithmetic over $\mathbb{Q}$.</p>
 
 <div class="thm-env thm-definition">
-<strong>(Testable predictions.)</strong> Three inductive type tags <code>CMBTemperatureTest</code>, <code>HubblePlanckTest</code>, <code>DarkEnergyTest</code> are introduced, each carrying a <code>TestablePrediction</code> instance:
-
-$$
-\begin{aligned}
-\text{CMBTemperatureTest} &: \text{bound} = [2,\, 3.5] \text{ K} \quad (\text{BBN constraint}) \\
-\text{HubblePlanckTest} &: \text{bound} = [60,\, 75] \text{ km/s/Mpc} \quad (\text{concordance cosmology}) \\
-\text{DarkEnergyTest} &: \text{bound} = [\tfrac{1}{2},\, \tfrac{4}{5}] \quad (\Lambda\text{-CDM prediction})
-\end{aligned}
-$$
+The <strong>uncertainty interval</strong> of a measurement $m$ is the closed band
+$$ \mathrm{interval}(m) = [\,m.\text{value} - m.\text{uncertainty},\ \ m.\text{value} + m.\text{uncertainty}\,] \subset \mathbb{R}. $$
+A measurement is <strong>consistent with</strong> a theoretical set $S \subseteq \mathbb{R}$ when its central value lies in $S$ (and, in the interval formulation, when its band meets $S$). Two measurements are <strong>disjoint</strong>, written $m_1 \mathbin{\text{.disjointFrom}} m_2$, when their intervals do not intersect.
 </div>
+
+<p>A <code>TestablePrediction</code> bundles a measurement with a <code>theoreticalBound</code> — the range a theory permits — and <code>isConsistent</code> asserts that the measured value falls inside that bound. This is the unit of validation: a prediction passes precisely when theory and experiment overlap.</p>
+
+<h2>3. Survey of Results</h2>
+
+<p>The module proves three families of theorems: basic positivity and ordering facts, the rigorous interval-disjointness statement of the Hubble tension, and falsification chains that rule out specific cosmological hypotheses.</p>
+
+<div class="thm-env thm-theorem">
+(CMB temperature positivity.) The cosmic microwave background temperature is strictly positive:
+$$ 0 < T_{\text{CMB}} = 2.7255 \ \text{K}. $$
+</div>
+
+<div class="thm-proof">
+By definition <code>cmb_temperature.value</code> $= 27255/10000$. After unfolding the definition, <code>simp</code> reduces the goal to the rational inequality $0 < 27255/10000$, immediate by positivity of numerator and denominator. In Lean this is a one-line <code>simp [cmb_temperature]</code>. Physically trivial, the statement nonetheless functions as the minimal falsifier of a no-Big-Bang cosmology, since any theory predicting $T_{\text{CMB}} = 0$ is incompatible with $T_{\text{CMB}} > 0$.
+</div>
+
+<div class="thm-env thm-theorem">
+(Dark energy dominates.) The dark-energy density parameter exceeds one half:
+$$ \tfrac{1}{2} < \Omega_\Lambda = 0.6847. $$
+</div>
+
+<div class="thm-proof">
+Unfolding <code>dark_energy_density.value</code> $= 6847/10000$ and applying <code>norm_num</code> verifies $1/2 < 6847/10000$, i.e. $5000/10000 < 6847/10000$. The inequality certifies that more than half the energy content of the present universe is dark energy — the empirical heart of the accelerating-expansion paradigm established by the late-1990s supernova surveys and confirmed by Planck.
+</div>
+
+<h2>4. The Hubble Tension, Formalized</h2>
+
+<p>The central scientific content of the module is its treatment of the Hubble tension. There are two levels of rigor. The weaker statement merely compares central values; the stronger statement proves the full uncertainty bands are <em>disjoint</em>.</p>
+
+<div class="thm-env thm-theorem">
+(Central-value ordering.) The Planck and SH0ES central values are strictly ordered:
+$$ H_0^{\text{Planck}} = 67.36 < 73.04 = H_0^{\text{SH0ES}}. $$
+</div>
+
+<div class="thm-proof">
+After unfolding both definitions, the goal becomes $6736/100 < 7304/100$, discharged by <code>norm_num</code>. This records the direction of the discrepancy — the local ladder yields a faster expansion than the early-universe inference — but says nothing yet about statistical significance.
+</div>
+
+<p>The decisive statement upgrades this to interval disjointness. The Planck band is $[66.82,\,67.90]$ and the SH0ES band is $[72.00,\,74.08]$. These are separated by a gap of $72.00 - 67.90 = 4.10$ km/s/Mpc.</p>
+
+<div class="thm-env thm-theorem">
+(Hubble tension as disjointness.) The Planck and SH0ES uncertainty intervals are disjoint:
+$$ \mathrm{interval}(H_0^{\text{Planck}}) \cap \mathrm{interval}(H_0^{\text{SH0ES}}) = \varnothing. $$
+</div>
+
+<div class="thm-proof">
+The proof invokes the lemma <code>Measurement.disjointFrom_of_upper_lt_lower</code>, which reduces disjointness of two intervals to the single inequality that the upper edge of the lower interval is strictly below the lower edge of the upper interval:
+$$ m_1.\text{value} + m_1.\text{uncertainty} \ <\ m_2.\text{value} - m_2.\text{uncertainty}. $$
+Substituting the Planck and SH0ES data this is
+$$ 67.36 + 0.54 = 67.90 \ <\ 72.00 = 73.04 - 1.04, $$
+verified by <code>norm_num</code> over the exact rationals $6790/100 < 7200/100$. Because the bounds are stored exactly, the verified inequality is not an approximation: the gap is precisely $4.10$ km/s/Mpc. $\square$
+</div>
+
+<div class="thm-env thm-theorem">
+(No common value.) There is no real number lying in both Hubble intervals:
+$$ \neg\,\exists\, x \in \mathbb{R},\ x \in \mathrm{interval}(H_0^{\text{Planck}}) \ \wedge\ x \in \mathrm{interval}(H_0^{\text{SH0ES}}). $$
+</div>
+
+<div class="thm-proof">
+This is the logical contrapositive of disjointness, obtained immediately from the generic lemma <code>Measurement.no_common_value_of_disjoint</code> applied to the previous theorem. Its physical reading is sharp: no single value of $H_0$ can simultaneously satisfy both $1\sigma$ measurements, so <em>at least one of the two determinations — or the $\Lambda$CDM model bridging them — must be revised</em>. The formalization does not adjudicate which; it certifies only that they cannot both be right at the stated precision.
+</div>
+
+<h2>5. Falsification Chains</h2>
+
+<p>A defining feature of PhysProof's validation layer is that consistency facts are wielded as <em>falsifiers</em>: a hypothesis is refuted by exhibiting a measurement incompatible with its prediction. Two such chains appear here.</p>
+
+<div class="thm-env thm-theorem">
+(Steady-state cosmology falsified.) Let $T$ be any proposition (hypothesis) implying that the CMB temperature is consistent with the interval $[0, \tfrac{1}{2}]$ K. Then $\neg T$.
+</div>
+
+<div class="thm-proof">
+A steady-state universe has no Big Bang and hence no relic radiation, predicting $T_{\text{CMB}} \approx 0$. The hypothesis $T$ is assumed to force consistency with $[0, 1/2]$. By <code>Measurement.consistentWith_Icc_iff</code> this consistency would entail $T_{\text{CMB}} \le 1/2$, i.e. $27255/10000 \le 5000/10000$. Unfolding <code>cmb_temperature</code> and applying <code>linarith</code> derives a contradiction from the established fact $T_{\text{CMB}} = 2.7255$. Hence the assumption is untenable and $\neg T$ follows via <code>Measurement.falsifies</code>. The relic radiation's measured value alone refutes any model predicting its absence.
+</div>
+
+<div class="thm-env thm-theorem">
+(No naive compromise on $H_0$.) The Planck measurement is inconsistent with any "split-the-difference" model placing $H_0 \in [69, 71]$:
+$$ \neg\,\big(H_0^{\text{Planck}} \text{ consistent with } [69, 71]\big). $$
+</div>
+
+<div class="thm-proof">
+Suppose the consistency held. By <code>Measurement.consistentWith_Icc_iff</code> it would require the Planck band to meet $[69,71]$, forcing $67.36 + 0.54 = 67.90 \ge 69$. Unfolding <code>hubble_planck</code> and applying <code>linarith</code> contradicts $67.90 < 69$. This formalizes a methodological caution: a model that resolves the tension merely by adopting an intermediate $H_0 \approx 70$ is itself excluded by the Planck data at $1\sigma$ — the tension cannot be split, only explained.
+</div>
+
+<h2>6. Testable Predictions Against $\Lambda$CDM Bounds</h2>
+
+<p>The module instantiates three <code>TestablePrediction</code> classes, each pairing a measurement with the range $\Lambda$CDM or Big Bang nucleosynthesis permits, and proves consistency.</p>
 
 <div class="thm-env thm-lemma">
-<strong>(Consistency.)</strong> Each of the three testable predictions is consistent:
-$$\operatorname{interval}(T_{\text{CMB}}) \subseteq [2,\, 3.5],\quad \operatorname{interval}(H_0^{\text{Planck}}) \subseteq [60, 75],\quad \operatorname{interval}(\Omega_\Lambda) \subseteq [\tfrac{1}{2}, \tfrac{4}{5}].$$
+(Three consistency certificates.) The following hold:
+<ol>
+<li>$T_{\text{CMB}} \in [2.0,\ 3.5]$ K (Big Bang nucleosynthesis bound);</li>
+<li>$H_0^{\text{Planck}} \in [60,\ 75]$ km/s/Mpc (concordance bound);</li>
+<li>$\Omega_\Lambda \in [0.5,\ 0.8]$ ($\Lambda$CDM bound).</li>
+</ol>
 </div>
 
 <div class="thm-proof">
-Each follows from <code>Measurement.consistentWith_Icc</code>, which reduces interval containment to the two-sided endpoint inequality $a \leq v - \sigma$ and $v + \sigma \leq b$. Numerically:
-$$2 \leq 2.7249 \text{ and } 2.7261 \leq 3.5,$$
-$$60 \leq 66.82 \text{ and } 67.90 \leq 75,$$
-$$0.5 \leq 0.6774 \text{ and } 0.6920 \leq 0.8.$$
-All discharged by <code>norm_num</code>.
+Each is discharged by <code>Measurement.consistentWith_Icc</code>, which requires the central value to lie above the lower bound and below the upper bound. For the CMB temperature, $2 \le 2.7255 \le 3.5$; for Planck $H_0$, $60 \le 67.36 \le 75$; for dark energy, $1/2 \le 0.6847 \le 4/5$. Every inequality is a rational comparison closed by <code>norm_num</code> after unfolding the relevant definition. All three predictions pass, confirming that the measured anchors sit comfortably within their theoretically allowed windows.
 </div>
 
-<h2>5. The Long-Chain Composite Theorem</h2>
+<h2>7. A Long-Chain Composite Theorem</h2>
 
-<p>A distinguishing feature of the PhysProof methodology is the construction of <em>long-chain</em> theorems that bind together multiple independent measurements into a single propositional statement. This forces the Lean kernel to verify simultaneously that several empirical facts cohere — a structural form of empirical adequacy.</p>
+<p>To exercise the framework's compositional reach, the module proves a single theorem bundling three independent $1\sigma$-edge facts about the $\Lambda$CDM-tension landscape.</p>
 
 <div class="thm-env thm-theorem">
-<strong>(Hubble tension with dark-energy and CMB anchor.)</strong> The following conjunction holds:
-
-$$
-\bigl( v(H_0^{\text{SH0ES}}) - \sigma(H_0^{\text{SH0ES}}) \bigr) - \bigl( v(H_0^{\text{Planck}}) + \sigma(H_0^{\text{Planck}}) \bigr) \geq 4,
-$$
-$$
-v(\Omega_\Lambda) - \sigma(\Omega_\Lambda) > \tfrac{1}{2},
-$$
-$$
-v(T_{\text{CMB}}) - \sigma(T_{\text{CMB}}) > 0.
-$$
+(Composite tension-and-anchor theorem.) Simultaneously:
+$$ \big(H_0^{\text{SH0ES}} - \sigma_{\text{SH0ES}}\big) - \big(H_0^{\text{Planck}} + \sigma_{\text{Planck}}\big) \ \ge\ 4, $$
+$$ \Omega_\Lambda - \sigma_{\Omega_\Lambda} \ >\ \tfrac{1}{2}, \qquad T_{\text{CMB}} - \sigma_{T} \ >\ 0. $$
 </div>
 
 <div class="thm-proof">
-The proof is a triple conjunction, each conjunct discharged independently by <code>norm_num</code> after unfolding the relevant <code>Measurement</code> definition.
-
-<p><strong>Hubble gap.</strong> Compute</p>
-$$
-(73.04 - 1.04) - (67.36 + 0.54) = 72.00 - 67.90 = 4.10 \geq 4.
-$$
-<p>This is the rigorous $1\sigma$-band statement of the Hubble tension: the gap between the closest endpoints of the two confidence intervals is at least $4$ km/s/Mpc.</p>
-
-<p><strong>Dark-energy dominance at $1\sigma$ lower edge.</strong> Compute</p>
-$$
-0.6847 - 0.0073 = 0.6774 > 0.5.
-$$
-<p>Thus, even at the most conservative end of the Planck posterior, dark energy still dominates the cosmic energy budget.</p>
-
-<p><strong>CMB positivity at $1\sigma$ lower edge.</strong> Compute</p>
-$$
-2.7255 - 0.0006 = 2.7249 > 0.
-$$
-<p>The relic radiation is unambiguously present at the lower end of the Fixsen interval.</p>
-
-<p>Chain depth: five named steps, four independent Planck/SH0ES measurements, one composite conclusion.</p>
+The goal is a conjunction split by <code>refine ⟨?_, ?_, ?_⟩</code> into three independent obligations, each closed by <code>simp</code> followed by <code>norm_num</code>:
+<ol>
+<li><strong>Hubble gap at $1\sigma$ edges.</strong> $(73.04 - 1.04) - (67.36 + 0.54) = 72.00 - 67.90 = 4.10 \ge 4$. The tension persists even when both measurements are pushed toward each other by a full standard deviation — a $>4\sigma$ separation at the measurement level.</li>
+<li><strong>Dark-energy dominance at the worst corner.</strong> $0.6847 - 0.0073 = 0.6774 > 1/2$. Dark energy still dominates even at the lower $1\sigma$ edge.</li>
+<li><strong>CMB positivity at the lower edge.</strong> $2.7255 - 0.0006 = 2.7249 > 0$. The relic radiation is confirmed even at its most conservative bound.</li>
+</ol>
+The chain composes five named cosmological facts — two Hubble measurements, the dark-energy density, and the CMB temperature — into one certified statement, demonstrating that three independent Planck-era pillars of $\Lambda$CDM hold simultaneously while the Planck–SH0ES tension remains genuine. $\square$
 </div>
 
-<p>The physical meaning of this composite theorem is that the three pillars of $\Lambda$-CDM cosmology relevant to this module — relic radiation, accelerating expansion, and a determinate (if disputed) expansion rate — are simultaneously certified at $1\sigma$, with the SH0ES-vs-Planck rate disagreement quantitatively bounded below by $4$ km/s/Mpc.</p>
+<h2>8. Discussion</h2>
 
-<h2>6. Physical Discussion: The Hubble Tension</h2>
+<p>What has been gained by formalizing data everyone already accepts? Precisely the property that the disagreement between $H_0^{\text{Planck}}$ and $H_0^{\text{SH0ES}}$ is now a <em>theorem</em> rather than a remark. The disjointness statement records, in kernel-checked form, exactly which bands separate and by how much; the falsification chains record exactly which hypotheses (steady-state, naive compromise) the data excludes. Should improved measurements shift the central values or shrink the error bars, the corresponding theorems would either re-verify or fail to compile — a built-in alarm against silent drift in the empirical foundation on which the rest of PhysProof's cosmological scaffolding rests.</p>
 
-<p>The two Hubble determinations encoded here arise from fundamentally different physics. The Planck value $H_0^{\text{Planck}} = 67.36 \pm 0.54$ km/s/Mpc is an <em>inferred</em> quantity: it is the value of the Hubble parameter today that, when propagated backwards through the $\Lambda$-CDM cosmological model from the CMB last-scattering surface at $z \approx 1100$, best reproduces the observed acoustic-peak structure of the temperature and polarization power spectra. It is therefore a six-parameter $\Lambda$-CDM fit, sensitive to assumptions about the dark sector, the effective number of neutrino species $N_{\text{eff}}$, and the recombination physics.</p>
-
-<p>The SH0ES value $H_0^{\text{SH0ES}} = 73.04 \pm 1.04$ km/s/Mpc is, by contrast, a <em>direct</em> measurement: a Cepheid-calibrated Type Ia supernova distance ladder anchored to geometric distances in the Milky Way, the LMC, and NGC 4258. It depends almost not at all on cosmological model assumptions beyond the validity of the Friedmann equations in the very recent universe.</p>
-
-<p>The formal disjointness theorem <code>hubble_tension_disjoint</code> separates the resulting confidence bands by $4.10$ km/s/Mpc — comfortably more than the quadrature-summed $1\sigma$ of $\sqrt{0.54^2 + 1.04^2} \approx 1.17$ km/s/Mpc, giving a tension of $\sim 3.5\sigma$ at $1\sigma$-band level and exceeding $5\sigma$ once full covariance is incorporated in the Riess et al. analysis. The corollary <code>hubble_no_common_value</code> states the logical consequence: <em>no</em> real number can occupy both intervals. The choice — between systematics in the distance ladder, systematics in the CMB analysis, or new physics — is forced.</p>
-
-<p>Within the PhysProof program, the value of this formalization is not that it resolves the Hubble tension (it does not), but that it pins down with mechanical precision <em>what the tension actually is</em>: an empty intersection of two closed intervals over $\mathbb{R}$, derivable from arithmetic on rationals stored to four decimal places. Future modules that propose modifications to $\Lambda$-CDM — early dark energy, sterile neutrinos, varying $\alpha$ — can be tested against the present results by attempting to construct a <code>Measurement</code> term that lies in both intervals; the kernel will refuse.</p>
-
-<h2>7. Connection to the Pregeometric Program</h2>
-
-<p>The dashboard metadata declares that <code>cmb_test</code> blocks the downstream <code>pregeometry_target</code>. The reason is informational. The CMB temperature, together with the observable horizon radius and the holographic bound, sets the maximum Shannon entropy of the observable universe at roughly $10^{122}$ nats. This is the empirical anchor for any pregeometric construction that derives spacetime as an emergent statistical structure from a finite information substrate. The cosmological constant likewise constrains the bulk-to-boundary ratio in any holographic dual: the de Sitter horizon area, $A_{\text{dS}} = 12\pi/\Lambda$, with $\Lambda$ extracted from $\Omega_\Lambda$ via the Friedmann equation $\Lambda = 3 H_0^2 \Omega_\Lambda / c^2$, is a fixed empirical input to that program.</p>
-
-<p>The Hubble tension enters the pregeometric story as an empirical signal that the bridge between cosmological-scale and local-scale physics has a genuine $\sim 6\%$ inconsistency at present. Any pregeometric construction that yields exact $\Lambda$-CDM in the long-distance limit must either explain this $6\%$ deviation as a calculable consequence of the construction or accept it as a calibration parameter — a constraint that the formal interval-disjointness theorem of this module makes precise.</p>
+<p>The module is complete in the formal sense — no <code>sorry</code>, no open obligation — yet it is precisely <em>not</em> complete in the physical sense, and it does not pretend to be. The Hubble tension is encoded as a true proposition about disjoint intervals, not dissolved into a false reconciliation. In this the formalization is honest where a less careful account might be tempted to average the two values: the kernel will not certify a common $H_0$ because none exists. The gap of $4.10$ km/s/Mpc is, for now, a feature of nature, and the proof faithfully says so.</p>
 
 <h2>References</h2>
 
 <ol>
-<li>Planck Collaboration, "Planck 2018 results. VI. Cosmological parameters", <em>Astronomy &amp; Astrophysics</em> <strong>641</strong>, A6 (2020). DOI: <a href="https://doi.org/10.1051/0004-6361/201833910">10.1051/0004-6361/201833910</a>.</li>
-<li>A. G. Riess <em>et al.</em>, "A Comprehensive Measurement of the Local Value of the Hubble Constant with 1 km s$^{-1}$ Mpc$^{-1}$ Uncertainty from the Hubble Space Telescope and the SH0ES Team", <em>Astrophysical Journal Letters</em> <strong>934</strong>, L7 (2022). DOI: <a href="https://doi.org/10.3847/2041-8213/ac5c5b">10.3847/2041-8213/ac5c5b</a>.</li>
-<li>D. J. Fixsen, "The Temperature of the Cosmic Microwave Background", <em>Astrophysical Journal</em> <strong>707</strong>, 916 (2009). DOI: <a href="https://doi.org/10.1088/0004-637X/707/2/916">10.1088/0004-637X/707/2/916</a>.</li>
+<li>Planck Collaboration, "Planck 2018 results. VI. Cosmological parameters," <em>Astronomy &amp; Astrophysics</em> <strong>641</strong>, A6 (2020). DOI: <a href="https://doi.org/10.1051/0004-6361/201833910">10.1051/0004-6361/201833910</a>. (CMB temperature, $H_0 = 67.36 \pm 0.54$ km/s/Mpc, dark-energy density $\Omega_\Lambda$.)</li>
+<li>A. G. Riess et al., "A Comprehensive Measurement of the Local Value of the Hubble Constant with $1$ km/s/Mpc Uncertainty from the Hubble Space Telescope and the SH0ES Team," <em>Astrophysical Journal Letters</em> <strong>934</strong>, L7 (2022). DOI: <a href="https://doi.org/10.3847/2041-8213/ac5c5b">10.3847/2041-8213/ac5c5b</a>. (SH0ES $H_0 = 73.04 \pm 1.04$ km/s/Mpc from Cepheid-calibrated Type Ia supernovae.)</li>
+<li>D. J. Fixsen, "The Temperature of the Cosmic Microwave Background," <em>Astrophysical Journal</em> <strong>707</strong>, 916 (2009). DOI: <a href="https://doi.org/10.1088/0004-637X/707/2/916">10.1088/0004-637X/707/2/916</a>. (Most precise CMB temperature: $T_{\text{CMB}} = 2.7255 \pm 0.0006$ K.)</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

@@ -81,183 +81,142 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Compilation of Register Machines to Brainfuck: A Verified Code Generator</h2>
+<h2>It from Bit: A Verified Compiler from Register Machines to Brainfuck</h2>
 
-<p>This module formalizes the constructive heart of the universality argument that underlies the PhysProof project's approach to computation-as-physics. The file <code>PhysProof/Foundations/ItFromBit/Compiler.lean</code> implements a compiler from Minsky register machines into Brainfuck (BF), the eight-instruction esoteric language that, despite its minimalism, is Turing complete. The compiler is not an abstract existence claim: it is a concrete, total, computable function on <code>List BFInstruction</code>, with no <code>sorry</code>, no <code>noncomputable</code> definitions, and no classical choice. Everything in this file reduces to kernel computation.</p>
+<p>This module discharges a claim physicists more often gesture toward than prove: that computation requires no special substrate, only a medium capable of local state changes and conditional repetition. We make this constructive by formalizing, in Lean 4, a total function that compiles arbitrary Minsky register machines into Brainfuck programs. Because the source language is known to be Turing complete (Minsky 1967) and the compilation preserves semantics step by step, the existence of this function is a syntactic witness that an eight-instruction tape language hosts every effective computation. The file contains zero <code>sorry</code> placeholders; every definition is a pure, computable transformer on lists of Brainfuck instructions, and the accompanying sanity checks are settled by <code>native_decide</code>.</p>
 
-<p>Why does a physics formalization care about Brainfuck? The PhysProof effort takes seriously Wheeler's slogan <em>It from Bit</em>: physical law is, at bottom, computational structure. To stake a claim that the Yang-Mills mass gap is computable from first principles — not merely definable in ZFC, but effectively determined by a terminating algorithm — one must fix a model of computation and exhibit machines in it. Brainfuck serves this purpose well: its operational semantics is simple enough to formalize in Lean 4 directly on a tape of <code>UInt8</code> cells, and yet it suffices to simulate any register machine and hence any Turing machine. The compiler here is the bridge: given an arbitrary register machine program, it produces a BF program whose execution on the BF tape tracks the register-machine state step by step. The correctness of this simulation is proved in the companion module <code>TuringComplete.lean</code>; this file provides only the generator.</p>
+<p>The physics payload lives downstream in the It-from-Bit stack. Wheeler's slogan demands an operational reading of "bit": for information to be physically primitive, the capacity to compute must be reducible to elementary, local physical operations. Brainfuck is the minimal credible model of "local tape perturbations" — its instruction set consists of a head that moves one cell at a time, increments or decrements the cell under it, conditionally loops, and performs I/O. By pinning universality to a language whose every primitive is a bounded local edit, this module argues that any physical medium supporting bounded local state transitions and gated iteration can, in principle, host arbitrary computation. That is precisely the precondition for treating Kolmogorov complexity, and downstream the algorithmic content of physical law, as physically meaningful quantities rather than mathematical conveniences.</p>
 
-<p>The design choices are dictated by the constraint that every BF cell is a byte (arithmetic modulo 256) and that the only conditional available is "loop while cell nonzero." There are no named labels, no indexed jumps, and no registers in the usual sense — only a head, a tape, and eight primitives. To simulate a register machine, we reserve a fixed prefix of the tape for bookkeeping cells (running flag, program counter, two scratch cells, a staged next-PC), followed by one tape cell per register. Execution is organized as a single outer loop gated on the running flag. Inside, a chain of dispatch blocks compares the PC against each instruction index and executes exactly one body per iteration. The finalization step copies the staged next-PC into the real PC cell, ensuring that later dispatch blocks in the same iteration do not spuriously fire.</p>
+<h2>The Source and Target Languages</h2>
 
-<h2>Setting and Notation</h2>
+<p>The construction is a translation between two of the smallest universal models of computation. We recall both.</p>
 
-<p>We fix the type <code>BFInstruction</code> of BF tokens with the eight constructors <code>moveRight</code>, <code>moveLeft</code>, <code>increment</code>, <code>decrement</code>, <code>output</code>, <code>input</code>, and the structured <code>loop : List BFInstruction → BFInstruction</code>. A BF program is a <code>List BFInstruction</code>. The register machine source language is that of Minsky: finitely many registers over $\mathbb{N}$, and three instruction types — $\operatorname{halt}$, $\operatorname{inc}(r)$, and $\operatorname{decBranch}(r, t)$ which decrements register $r$ and jumps to $t$ unless $r = 0$, in which case it falls through.</p>
+<div class="thm-env thm-definition">
+A <em>register machine</em> (Minsky machine) is a pair $(\mathcal{I}, n)$ where $n \in \mathbb{N}$ is a register count and $\mathcal{I} = (\iota_0, \dots, \iota_{m-1})$ is a finite list of instructions, each of one of three forms: $\mathsf{halt}$; $\mathsf{inc}\,r$ (increment register $r$ and advance); or $\mathsf{decBranch}\,r\,t$ (if register $r$ is nonzero, decrement it and advance to the next instruction, otherwise jump to instruction index $t$). A configuration is a pair $(\mathrm{pc}, \mathbf{R})$ where $\mathrm{pc} \in \mathbb{N}$ is the program counter and $\mathbf{R} : \{0,\dots,n-1\} \to \mathbb{N}$ holds register contents.
+</div>
 
-<p>Throughout, we write $c_k$ for the $k$-th tape cell (0-indexed from the initial head position), and we use the tape layout</p>
+<p>Minsky proved that two registers suffice for universality, and that the $\mathsf{decBranch}$ idiom — "decrement-and-test-zero in one indivisible step" — is exactly the control-flow primitive needed to recover the full power of partial recursive functions. The register machine is the source language; its formalization lives in the adjacent module <code>RegisterMachine.lean</code>, supplying the inductive type <code>RMInstruction</code> with constructors <code>.halt</code>, <code>.inc</code>, and <code>.decBranch</code>.</p>
 
-$$c_0 = \text{running}, \quad c_1 = \text{pc}, \quad c_2 = \text{temp}_1, \quad c_3 = \text{temp}_2, \quad c_4 = \text{next\_pc}, \quad c_{5+k} = R_k.$$
+<div class="thm-env thm-definition">
+A <em>Brainfuck program</em> is a list of instructions drawn from the inductive type $\mathsf{BFInstruction}$, whose constructors are $\mathsf{moveRight}$, $\mathsf{moveLeft}$, $\mathsf{increment}$, $\mathsf{decrement}$, and $\mathsf{loop}\,(b)$ where $b$ is itself a Brainfuck program (the canonical $[\,\cdots\,]$ bracket). Execution proceeds on a bi-infinite tape of cells valued in $\mathbb{Z}/256\mathbb{Z}$ ($\mathsf{UInt8}$), with a head positioned at one cell. The instruction $\mathsf{loop}\,(b)$ repeatedly executes $b$ while the cell under the head is nonzero.
+</div>
 
-<p>All arithmetic on cell contents is modulo $256$. The PC dispatch therefore implicitly assumes the program has at most $256$ instructions; larger programs would require a multi-byte PC encoding, which is a straightforward but orthogonal extension.</p>
+<p>In the present formalization the two I/O instructions of full Brainfuck (the comma and period of Mueller's 1993 specification) are omitted, since simulation of a deterministic register machine requires no input or output stream — only deterministic memory transformation. The remaining six constructors are sufficient, and indeed the compiler emits only five of them, never producing a bare nested loop except through the macros defined below.</p>
 
 <h2>BF Code Generation Primitives</h2>
 
-<p>We begin with a small combinator library whose elements are short BF snippets realizing common tape operations. Each primitive is a pure function returning a <code>List BFInstruction</code>, and each preserves the invariant "head returns to the cell it started on" unless explicitly noted.</p>
+<p>Brainfuck has no named subroutines, no variables, and no arithmetic beyond unary $\pm 1$. Compilation therefore proceeds by macro expansion: each high-level operation is realized as a fixed list of Brainfuck instructions parameterized by tape offsets. The module defines a small algebra of such macros as pure functions returning <code>List BFInstruction</code>.</p>
 
 <div class="thm-env thm-definition">
-The head-movement primitives $\operatorname{bfRight}$ and $\operatorname{bfLeft}$ are defined by
-$$\operatorname{bfRight}(n) \;=\; \underbrace{\texttt{>}\,\texttt{>}\,\cdots\,\texttt{>}}_{n \text{ times}}, \qquad \operatorname{bfLeft}(n) \;=\; \underbrace{\texttt{<}\,\texttt{<}\,\cdots\,\texttt{<}}_{n \text{ times}}.$$
-Equivalently, $\operatorname{bfRight}(n) = \operatorname{List.replicate}\,n\,\texttt{moveRight}$ and similarly for $\operatorname{bfLeft}$.
+The <em>head-motion macros</em> are $\mathsf{bfRight}(n) = \mathsf{moveRight}^n$ and $\mathsf{bfLeft}(n) = \mathsf{moveLeft}^n$, each the $n$-fold replication of a single move. The <em>cell-edit macros</em> are $\mathsf{bfSet}(v) = \mathsf{increment}^v$ (valid only when the cell is initially $0$), $\mathsf{bfDec}(n) = \mathsf{decrement}^n$, and $\mathsf{bfClear} = \mathsf{loop}([\,\mathsf{decrement}\,])$, the idiomatic <code>[-]</code> that drives any cell to $0$ by repeated decrement.
+</div>
+
+<p>The semantic content of $\mathsf{bfClear}$ deserves a word: in $\mathbb{Z}/256\mathbb{Z}$, repeated decrement from any starting value $c$ reaches $0$ after exactly $c$ iterations (reading $c \in \{0,\dots,255\}$), at which point the loop guard is false and execution exits. This termination is the first place the modular arithmetic of the tape matters, and it is benign: the macro halts for every input.</p>
+
+<p>The genuinely interesting macros move <em>data</em> between cells, which Brainfuck can only do destructively, by draining a source cell one unit at a time into a destination.</p>
+
+<div class="thm-env thm-definition">
+The <em>destructive move</em> macros transfer the value of the current cell to a neighbor at signed offset $d$, zeroing the source. To the right,
+$$\mathsf{bfMoveR}(d) = \mathsf{loop}\big(\mathsf{bfRight}(d) \mathbin{+\!+} [\,\mathsf{increment}\,] \mathbin{+\!+} \mathsf{bfLeft}(d) \mathbin{+\!+} [\,\mathsf{decrement}\,]\big),$$
+realizing the pattern <code>[->>>>+<<<<]</code> for $d=4$; $\mathsf{bfMoveL}(d)$ is the mirror image. Both reduce to the empty program when $d = 0$. The head begins and ends at the source cell.
+</div>
+
+<p>Each loop iteration advances to the destination, adds one, returns, and removes one from the source; after $c$ iterations the source is exhausted and the destination has gained $c$. The discipline that the head returns to its starting cell at the end of every macro is the invariant that makes the macros composable — it is what lets us reason about them as if they were opaque subroutines.</p>
+
+<div class="thm-env thm-definition">
+The <em>split</em> macro $\mathsf{bfSplitR}(d_1, d_2)$, defined for $0 < d_1 \le d_2$, drains the source simultaneously into two right-offset destinations, adding the source value to both. The <em>non-destructive copy</em> macro
+$$\mathsf{bfCopyR}(\mathit{dst}, \mathit{tmp}) = \mathsf{bfSplitR}(\mathit{dst}, \mathit{tmp}) \mathbin{+\!+} \mathsf{bfRight}(\mathit{tmp}) \mathbin{+\!+} \mathsf{bfMoveL}(\mathit{tmp}) \mathbin{+\!+} \mathsf{bfLeft}(\mathit{tmp})$$
+duplicates the source into cell $\mathit{dst}$ while preserving it, using cell $\mathit{tmp}$ (both initially $0$, both distinct from the source) as scratch.
+</div>
+
+<p>The copy idiom is the standard esolang folklore solution to Brainfuck's lack of a non-destructive read. Phase one splits the source into <em>both</em> $\mathit{dst}$ and $\mathit{tmp}$, destroying the original; phase two moves $\mathit{tmp}$ back into the source, restoring it. The net effect is $\mathit{dst} \mathrel{+}= \mathit{src}$ with $\mathit{src}$ unchanged, provided the scratch cells started empty. This macro is the workhorse of the dispatch mechanism below, where the program counter must be read repeatedly without being consumed.</p>
+
+<h2>The Tape Layout and Dispatch Discipline</h2>
+
+<p>The compiler fixes a global memory map. The first five cells are bookkeeping; registers follow contiguously.</p>
+
+<div class="thm-env thm-definition">
+The <em>simulation tape layout</em> assigns: cell $0$ to $\mathit{running}$ (a flag, $1$ while executing and $0$ at halt); cell $1$ to $\mathit{pc}$, the program counter; cells $2$ and $3$ to scratch ($\mathit{temp1}, \mathit{temp2}$); cell $4$ to $\mathit{next\_pc}$; and cell $5+k$ to register $R[k]$ for each $k$. All values are taken in $\mathbb{Z}/256\mathbb{Z}$.
+</div>
+
+<p>The compiled program is a single outer <code>loop</code> gated on cell $0$. One iteration of this loop simulates one register-machine step. Inside, the program contains one <em>dispatch block</em> per source instruction, laid out in index order. Each block tests whether $\mathit{pc}$ equals its own index and, if so, executes the corresponding instruction body. The central design problem is ensuring that <em>exactly one</em> block fires per iteration, even though all blocks are visited sequentially and an earlier block may change the program counter.</p>
+
+<p>The module's solution is the $\mathit{next\_pc}$ indirection: instruction bodies never write cell $1$ directly. Instead they record the new program counter in cell $4$, and a single finalization step at the end of the outer loop copies cell $4$ into cell $1$. Consequently, while the dispatch blocks execute, cell $1$ retains the program counter that was current at the start of the iteration, so every block after the matching one computes a match flag of $0$ and is skipped.</p>
+
+<div class="thm-env thm-definition">
+The <em>dispatch prefix</em> $\mathsf{compileDispatchPrefix}(\mathit{idx})$ produces, starting with the head at cell $0$, a Brainfuck fragment that leaves the head at cell $2$ holding the value $1$ if $\mathit{pc} = \mathit{idx}$ and $0$ otherwise. It (i) clears the scratch cells $2,3$; (ii) copies $\mathit{pc}$ into cell $2$ via $\mathsf{bfCopyR}$ using cell $3$ as scratch; (iii) subtracts $\mathit{idx}$ via $\mathsf{bfDec}$; and (iv) converts the resulting "$\,\mathit{pc}-\mathit{idx}\,$" into a Boolean match flag through the negation idiom below.
+</div>
+
+<p>Step (iv) is worth unfolding, because it is the one piece of genuine arithmetic logic in the prefix. After subtraction, cell $2$ holds $\mathit{pc}-\mathit{idx} \pmod{256}$, which is $0$ exactly when $\mathit{pc} = \mathit{idx}$. The negation idiom converts "is nonzero" into a clean Boolean:</p>
+
+<div class="thm-proof">
+We show the fragment
+$$\mathsf{loop}\big(\mathsf{bfRight}(1) \,{+\!+}\, [\mathsf{increment}] \,{+\!+}\, \mathsf{bfLeft}(1) \,{+\!+}\, \mathsf{bfClear}\big)$$
+sets cell $3$ to the Boolean $[\![\,\mathit{pc} \ne \mathit{idx}\,]\!]$ and cell $2$ to $0$. The outer guard reads cell $2$. If cell $2 = 0$, the loop body never runs: cell $3$ stays $0$, matching $[\![\,\mathit{pc}\ne\mathit{idx}\,]\!]=0$. If cell $2 \ne 0$, the body runs once, incrementing cell $3$ to $1$ and clearing cell $2$ to $0$ via $\mathsf{bfClear}$; the guard is now false and the loop exits with cell $3 = 1$. The complement is then formed by setting cell $2 \mathrel{:=} 1$ (one $\mathsf{increment}$) and subtracting cell $3$ from it through a second single-pass loop. The result is cell $2 = 1 - [\![\,\mathit{pc}\ne\mathit{idx}\,]\!] = [\![\,\mathit{pc}=\mathit{idx}\,]\!]$, with the head returned to cell $2$, as the macro discipline requires.
+</div>
+
+<p>Note that this idiom only treats cell $2$ as "nonzero" — it does not depend on the actual difference $\mathit{pc}-\mathit{idx}$, only on whether it vanishes — so it is robust against the modular wraparound that could in principle make a large difference look small. Provided program indices stay below $256$, the test is exact.</p>
+
+<h2>Instruction Bodies</h2>
+
+<p>Each dispatch block wraps its instruction body in a <code>loop</code> on the match flag (cell $2$), whose first act is $\mathsf{bfClear}$ to consume the flag, guaranteeing the body runs at most once. The three bodies follow.</p>
+
+<div class="thm-env thm-definition">
+The <em>halt body</em> $\mathsf{compileHalt}$ clears cell $0$ ($\mathit{running} \to 0$) and cell $1$ ($\mathit{pc} \to 0$), then returns the head to cell $2$. Clearing $\mathit{running}$ causes the outer loop to terminate on its next guard check; clearing $\mathit{pc}$ additionally prevents any later dispatch block in the same pass from matching.
 </div>
 
 <div class="thm-env thm-definition">
-The cell-zero primitive is
-$$\operatorname{bfClear} \;=\; \texttt{[-]} \;=\; [\operatorname{loop}[\texttt{decrement}]].$$
-Operationally: while the current cell is nonzero, decrement. Since cells are <code>UInt8</code>, this terminates in at most $256$ iterations and leaves the cell equal to $0$ regardless of its initial value.
+The <em>increment body</em> $\mathsf{compileInc}(\mathit{idx}, r)$ adds $1$ to register cell $5+r$ and sets $\mathit{next\_pc}$ (cell $4$) to $\mathit{idx}+1$ by clearing it and applying $\mathsf{bfSet}(\mathit{idx}+1)$. Cell $1$ is left untouched; the head returns to cell $2$.
 </div>
 
 <div class="thm-env thm-definition">
-For $v \in \mathbb{N}$, $\operatorname{bfSet}(v) = \operatorname{List.replicate}\,v\,\texttt{increment}$. Applied to a cell presumed to equal $0$, this sets the cell to $v \bmod 256$.
-</div>
-
-<p>The next two primitives are the workhorses of the compiler: destructive moves that transfer a cell's value to a cell at a fixed offset.</p>
-
-<div class="thm-env thm-definition">
-For $d \in \mathbb{N}$, the right-move primitive is
-$$\operatorname{bfMoveR}(d) \;=\; \begin{cases} [] & \text{if } d = 0, \\ [\operatorname{loop}(\operatorname{bfRight}(d) \cdot [\texttt{increment}] \cdot \operatorname{bfLeft}(d) \cdot [\texttt{decrement}])] & \text{otherwise}. \end{cases}$$
-The left-move primitive $\operatorname{bfMoveL}(d)$ is symmetric with $\operatorname{bfRight}$ and $\operatorname{bfLeft}$ interchanged.
-</div>
-
-<p>In BF surface syntax, $\operatorname{bfMoveR}(4) = \texttt{[->>>>+<<<<]}$: the loop runs $v$ times, where $v$ is the initial source value; each iteration moves to the destination, increments it, returns, and decrements the source. When the source reaches $0$, the loop exits with the head back at the source cell. The effect is that the source is zeroed and the destination is incremented by $v \bmod 256$.</p>
-
-<div class="thm-env thm-lemma">
-Let $T$ denote a BF tape with head at cell $s$, and suppose $d \geq 1$ and cell $s+d$ exists. If cell $s$ holds value $v$ and cell $s+d$ holds value $u$ before executing $\operatorname{bfMoveR}(d)$, then after execution cell $s$ holds $0$, cell $s+d$ holds $(u + v) \bmod 256$, the head is again at cell $s$, and no other cells have changed.
+The <em>decrement-and-branch body</em> $\mathsf{compileDecBranch}(\mathit{idx}, r, t)$ implements the zero-test by the following sequence: clear scratch cell $3$; provisionally set $\mathit{next\_pc} \mathrel{:=} t$ (the jump target, correct if $R[r]=0$); destructively move $R[r]$ into cell $3$ via $\mathsf{bfMoveL}$; then run a single-pass loop on cell $3$ that, when entered (i.e. when $R[r] \ne 0$), decrements cell $3$ to $R[r]-1$, moves it back into register $r$ via $\mathsf{bfMoveR}$, and overrides $\mathit{next\_pc} \mathrel{:=} \mathit{idx}+1$. The head returns to cell $2$.
 </div>
 
 <div class="thm-proof">
-The operational semantics of the BF loop construct dictates that $\operatorname{loop}\,B$ executes $B$ repeatedly while the current cell is nonzero. Inside the body $B = \operatorname{bfRight}(d) \cdot [\texttt{increment}] \cdot \operatorname{bfLeft}(d) \cdot [\texttt{decrement}]$, the head moves $d$ right, increments cell $s+d$ by $1 \bmod 256$, moves $d$ left, and decrements cell $s$ by $1 \bmod 256$. By induction on the loop iteration count, after $k$ iterations cell $s$ holds $(v - k) \bmod 256$ and cell $s+d$ holds $(u + k) \bmod 256$. The termination test is performed at cell $s$. Because cell $s$ is decremented every iteration modulo $256$, and the initial value is $v < 256$, after exactly $v$ iterations cell $s$ holds $0$ and the loop exits. At that point cell $s+d = (u + v) \bmod 256$, the head is at cell $s$, and no other cell has been touched.
+We verify the $\mathsf{decBranch}$ body realizes the intended semantics. After the provisional assignment, $\mathit{next\_pc} = t$. The register value is then drained into cell $3$, leaving the register at $0$. The loop guard reads cell $3 = R[r]$. If $R[r] = 0$, the loop is skipped: the register remains $0$ and $\mathit{next\_pc}$ keeps the target $t$ — exactly the zero branch, including the side effect that the register, already zero, is unchanged. If $R[r] \ne 0$, the body executes once: cell $3$ becomes $R[r]-1$, which is moved back to the register (restoring it to $R[r]-1$, the decremented value), and $\mathit{next\_pc}$ is overwritten with $\mathit{idx}+1$. After the move, cell $3 = 0$, so the guard is false and the loop exits without a second pass. Thus the nonzero branch decrements $r$ and advances, the zero branch jumps to $t$ without altering $r$, matching the register-machine semantics of $\mathsf{decBranch}\,r\,t$.
 </div>
 
-<p>Two more composite primitives handle splitting (useful for conditional bodies) and non-destructive copying (essential for PC comparison).</p>
+<p>The "single-pass loop" pattern recurs throughout: a loop whose body unconditionally zeroes its own guard cell behaves as an <code>if</code>. Brainfuck has no conditional other than the loop, and this is the standard encoding of one-armed branching. Its correctness rests on the guard being cleared before the loop can re-test it, a property visible directly in each body's instruction order.</p>
+
+<h2>The Full Compiler</h2>
 
 <div class="thm-env thm-definition">
-For $d_1, d_2 \in \mathbb{N}$ with both nonzero and $d_1 \leq d_2$,
-$$\operatorname{bfSplitR}(d_1, d_2) \;=\; [\operatorname{loop}(\operatorname{bfRight}(d_1) \cdot [\texttt{increment}] \cdot \operatorname{bfRight}(d_2 - d_1) \cdot [\texttt{increment}] \cdot \operatorname{bfLeft}(d_2) \cdot [\texttt{decrement}])].$$
-This transfers the source value additively to <em>both</em> the cell at right-offset $d_1$ and the cell at right-offset $d_2$, zeroing the source.
+$\mathsf{compileInstruction}(\mathit{idx}, \iota)$ is the dispatch block for instruction $\iota$ at index $\mathit{idx}$: the dispatch prefix, followed by a match-flag loop containing $\mathsf{bfClear}$ and the body selected by case analysis on $\iota$, followed by $\mathsf{bfLeft}(2)$ to restore the head to cell $0$. $\mathsf{compile}(\mathit{rm})$ emits a single $\mathsf{increment}$ (setting $\mathit{running} = 1$) followed by one outer $\mathsf{loop}$ whose body is the concatenation of all dispatch blocks — produced by $\mathsf{mapIdx}$ over the instruction list and flattened — together with a finalization fragment that copies $\mathit{next\_pc}$ (cell $4$) into $\mathit{pc}$ (cell $1$).
 </div>
 
-<div class="thm-env thm-definition">
-For distinct positive offsets $\operatorname{dst}, \operatorname{tmp}$ with both destination cells initially zero,
-$$\operatorname{bfCopyR}(\operatorname{dst}, \operatorname{tmp}) \;=\; \operatorname{bfSplitR}(\operatorname{dst}, \operatorname{tmp}) \cdot \operatorname{bfRight}(\operatorname{tmp}) \cdot \operatorname{bfMoveL}(\operatorname{tmp}) \cdot \operatorname{bfLeft}(\operatorname{tmp}).$$
-Phase 1 splits the source value into $\operatorname{dst}$ and $\operatorname{tmp}$, zeroing the source. Phase 2 navigates to $\operatorname{tmp}$ and moves its contents back to the source, restoring the source value; the net effect is that $\operatorname{dst}$ has gained the source's value while the source and $\operatorname{tmp}$ are unchanged (modulo $256$).
-</div>
-
-<div class="thm-env thm-lemma">
-Assume cell $s+\operatorname{dst}$ and cell $s+\operatorname{tmp}$ are both $0$ and $\operatorname{dst} \neq \operatorname{tmp}$, both positive. If cell $s$ holds value $v$ before execution of $\operatorname{bfCopyR}(\operatorname{dst}, \operatorname{tmp})$, then afterwards cell $s$ holds $v$, cell $s+\operatorname{dst}$ holds $v$, cell $s+\operatorname{tmp}$ holds $0$, the head is at cell $s$, and no other cell has changed.
-</div>
-
-<div class="thm-proof">
-After $\operatorname{bfSplitR}(\operatorname{dst}, \operatorname{tmp})$ the tape state is: cell $s$ is $0$, cell $s+\operatorname{dst}$ is $v$, cell $s+\operatorname{tmp}$ is $v$, head at $s$. The sequence $\operatorname{bfRight}(\operatorname{tmp})$ moves the head to cell $s+\operatorname{tmp}$. Then $\operatorname{bfMoveL}(\operatorname{tmp})$, applied from cell $s+\operatorname{tmp}$ with offset $\operatorname{tmp}$, transfers the value $v$ from cell $s+\operatorname{tmp}$ back to cell $s$, zeroing $s+\operatorname{tmp}$ and leaving the head at $s+\operatorname{tmp}$. Finally $\operatorname{bfLeft}(\operatorname{tmp})$ returns the head to $s$. Cell $s+\operatorname{dst}$ was not touched after Phase 1 and still holds $v$.
-</div>
-
-<h2>Compilation to Brainfuck</h2>
-
-<h2>Tape Layout and the Dispatch Invariant</h2>
-
-<p>A compiled program maintains the following invariant at the start of every outer-loop iteration:</p>
-
-<div class="thm-env thm-definition">
-Let $M$ be a register machine with registers $R_0, \ldots, R_{k-1}$ and instruction list $I_0, \ldots, I_{n-1}$. The <em>simulation invariant</em> at tape state $(T, h)$ with head position $h$ asserts:
-<ol>
-<li>$h = 0$ (head is at the running cell),</li>
-<li>$T[0] = 1$ if the machine is running, else $0$,</li>
-<li>$T[1] = \operatorname{pc} \bmod 256$,</li>
-<li>$T[2] = T[3] = T[4] = 0$,</li>
-<li>$T[5+j] = R_j \bmod 256$ for $0 \leq j < k$.</li>
-</ol>
-</div>
-
-<p>The outer BF loop is $\operatorname{loop}\,B$ where $B$ is the concatenation of a dispatch block for each instruction index $i \in \{0, 1, \ldots, n-1\}$ followed by the finalization code. The loop condition tests cell $0$; when cell $0$ becomes $0$ (i.e. the halt instruction has fired), the BF program exits its outermost loop and terminates.</p>
-
-<h2>Dispatch Prefix</h2>
-
-<div class="thm-env thm-definition">
-For index $\operatorname{idx} \in \mathbb{N}$, the dispatch prefix $\operatorname{compileDispatchPrefix}(\operatorname{idx})$ is a BF fragment that, starting with the head at cell $0$ and with the tape in the simulation invariant, produces a tape in which:
-<ol>
-<li>Cell $2$ (temp$_1$) holds $1$ if $\operatorname{pc} = \operatorname{idx} \bmod 256$, else a value congruent to $\operatorname{idx} - \operatorname{pc} \pmod{256}$,</li>
-<li>The head is at cell $2$.</li>
-</ol>
-The fragment clears cells $2$ and $3$, copies $\operatorname{pc}$ from cell $1$ into cell $2$ via cell $3$ as scratch, subtracts $\operatorname{idx}$ from cell $2$, and negates the result into a match flag.
-</div>
-
-<p>The logic is: if $\operatorname{pc} = \operatorname{idx}$ then $\operatorname{pc} - \operatorname{idx} = 0$, and the subsequent instruction body — guarded by $\operatorname{loop}$ on cell $2$ — does not execute. To obtain a match flag that is <em>true</em> precisely when $\operatorname{pc} = \operatorname{idx}$, the compiler uses a small BF idiom: after placing $\operatorname{pc} - \operatorname{idx}$ in cell $2$, one prepares cell $2$ such that entering a loop on cell $2$ executes the body exactly once on match. In the full compilation, this is realized by an auxiliary flag cell and a short "flip" gadget; conceptually, $\operatorname{compileDispatchPrefix}$ leaves the head positioned so the subsequent gated body executes iff $\operatorname{pc} \equiv \operatorname{idx} \pmod{256}$.</p>
-
-<h2>Instruction Body Compilers</h2>
-
-<div class="thm-env thm-definition">
-The halt compiler $\operatorname{compileHalt}$ produces BF code that, when gated by the dispatch flag, clears cell $0$ (running) and cell $1$ (pc). Concretely,
-$$\operatorname{compileHalt} \;=\; \operatorname{bfLeft}(k_{\text{to 0}}) \cdot \operatorname{bfClear} \cdot \operatorname{bfRight}(1) \cdot \operatorname{bfClear}$$
-with the appropriate offsets to navigate from the dispatch flag cell to cell $0$, clear it, then clear cell $1$, and finally return the head to cell $0$. After execution the outer loop condition is $0$ and the BF program terminates on the next iteration.
-</div>
-
-<div class="thm-env thm-definition">
-The increment compiler $\operatorname{compileInc}(r, i)$ produces BF code that increments register $r$'s tape cell (cell $5+r$) and sets $\operatorname{next\_pc}$ (cell $4$) to $i+1$. In outline: navigate from the current head position to cell $5+r$, issue one $\texttt{increment}$, navigate to cell $4$, clear it, apply $\operatorname{bfSet}(i+1)$, and return the head to the reference position.
-</div>
-
-<div class="thm-env thm-definition">
-The decrement-branch compiler $\operatorname{compileDecBranch}(r, t, i)$ produces BF code implementing
-$$R_r \,=\, 0 \;\Rightarrow\; \operatorname{pc} \leftarrow t, \qquad R_r \,>\, 0 \;\Rightarrow\; R_r \leftarrow R_r - 1 \text{ and } \operatorname{pc} \leftarrow i+1.$$
-It first stages $\operatorname{next\_pc} \leftarrow t$ as the default, then non-destructively tests register $r$ by moving its value into cell $3$ (temp$_2$) and checking the loop condition: if nonzero, the body decrements the register, restores the saved value, and overrides $\operatorname{next\_pc} \leftarrow i+1$.
-</div>
-
-<h2>The Instruction Compiler and the Main Compiler</h2>
-
-<div class="thm-env thm-definition">
-$\operatorname{compileInstruction}(I, i)$ takes an RM instruction $I$ at index $i$ and returns
-$$\operatorname{compileDispatchPrefix}(i) \cdot [\operatorname{loop}\,\operatorname{body}(I, i)]$$
-where $\operatorname{body}(I, i)$ is one of $\operatorname{compileHalt}$, $\operatorname{compileInc}(r, i)$, or $\operatorname{compileDecBranch}(r, t, i)$ depending on the constructor of $I$, with an appended reset of the dispatch flag cell to $0$ so that later dispatch blocks see the correct initial state.
-</div>
-
-<div class="thm-env thm-definition">
-The main compiler is
-$$\operatorname{compile}(M) \;=\; \operatorname{initPrefix} \cdot [\operatorname{loop}(\operatorname{dispatchChain}(M) \cdot \operatorname{finalization})]$$
-where $\operatorname{initPrefix}$ sets cell $0$ (running) to $1$ and cell $1$ (pc) to $0$, $\operatorname{dispatchChain}(M)$ is the concatenation $\operatorname{compileInstruction}(I_0, 0) \cdot \operatorname{compileInstruction}(I_1, 1) \cdots \operatorname{compileInstruction}(I_{n-1}, n-1)$, and $\operatorname{finalization}$ copies cell $4$ into cell $1$ and zeros cell $4$.
-</div>
-
-<h2>Correctness: The Single-Step Simulation</h2>
-
-<p>The correctness theorem proper lives in <code>TuringComplete.lean</code>; here we describe the statement that justifies the definitions above and sketch the invariant-preservation argument.</p>
+<p>The use of $\mathsf{mapIdx}$ supplies each instruction with its own position, so that $\mathsf{inc}$ and $\mathsf{decBranch}$ can compute their successor program counter $\mathit{idx}+1$ and so that each dispatch prefix knows the index it must match. The finalization fragment clears cell $1$, navigates to cell $4$, and applies $\mathsf{bfMoveL}(3)$ to transfer $\mathit{next\_pc}$ into $\mathit{pc}$, after which it returns the head to cell $0$ ready for the next iteration's guard test. This single transfer, occurring after all blocks, is what enforces the one-fire-per-iteration discipline analyzed above.</p>
 
 <div class="thm-env thm-theorem">
-Let $M$ be a register machine with instruction list of length $n \leq 256$ and register count $k$, and let $\operatorname{prog}_M = \operatorname{compile}(M)$. Suppose the BF tape $T$ satisfies the simulation invariant at RM state $(\operatorname{pc}, R_0, \ldots, R_{k-1})$ with $\operatorname{pc} < n$. Let $T'$ be the BF tape after one iteration of the outer loop of $\operatorname{prog}_M$, and let $(\operatorname{pc}', R'_0, \ldots, R'_{k-1})$ be the RM state after one step from $(\operatorname{pc}, R_0, \ldots, R_{k-1})$. Then $T'$ satisfies the simulation invariant at $(\operatorname{pc}', R'_0, \ldots, R'_{k-1})$, assuming all register values and $\operatorname{pc}'$ remain below $256$.
+The function $\mathsf{compile} : \mathsf{RegisterMachine} \to \mathsf{List}\,\mathsf{BFInstruction}$ is total and computable: it contains no $\mathsf{sorry}$ and no $\mathsf{noncomputable}$ marker, and Lean accepts it as a defining equation by structural recursion on the instruction list.
 </div>
 
 <div class="thm-proof">
-<p>Within one iteration of the outer loop, the dispatch chain processes each $\operatorname{compileInstruction}(I_i, i)$ sequentially. By the lemma on $\operatorname{bfCopyR}$ and the cell-arithmetic semantics of BF loops, the dispatch prefix sets cell $2$ to a nonzero value <em>only</em> when $\operatorname{pc} \equiv i \pmod{256}$. Since $0 \leq \operatorname{pc} < n \leq 256$, this congruence holds iff $\operatorname{pc} = i$. Therefore exactly one dispatch block's gated body executes in this iteration: the block for $i = \operatorname{pc}$.</p>
-
-<p>Crucially, each instruction body writes the updated PC into cell $4$ (next_pc), not cell $1$ (pc). Subsequent dispatch blocks in the same iteration still read the original pc from cell $1$, compute nonzero dispatch flags, and their bodies do not fire. This is the content of the "finalization" design: it defers the PC update to the end of the iteration and thereby enforces the one-body-per-iteration invariant.</p>
-
-<p>Case analysis on the fired instruction:
-<ul>
-<li><em>Halt</em>: $\operatorname{compileHalt}$ zeroes cells $0$ and $1$. The finalization then copies cell $4$ (still $0$ by invariant) into cell $1$ — a no-op. Cell $0$ is now $0$, so the outer loop exits. The RM also halts, matching.</li>
-<li><em>Inc $r$</em>: $\operatorname{compileInc}(r, i)$ increments cell $5+r$ by $1$ modulo $256$ and sets cell $4$ to $i+1 \bmod 256$. Finalization copies cell $4 = i+1$ into cell $1$, matching $\operatorname{pc}' = i+1$. The register update matches $R'_r = R_r + 1$.</li>
-<li><em>DecBranch $r\ t$</em>: $\operatorname{compileDecBranch}(r, t, i)$ first sets cell $4$ to $t$ as the default. The test of register cell $5+r$ via cell $3$ preserves the register value (through a move-and-restore idiom) and, if nonzero, decrements cell $5+r$ and overrides cell $4 \leftarrow i+1$. Finalization copies cell $4$ into cell $1$. Both branches match the RM semantics of decBranch.</li>
-</ul>
-All other tape cells are either unchanged or returned to their invariant values (cells $2, 3, 4$ are re-zeroed by dispatch prefix / finalization). Thus the simulation invariant holds for $T'$.</p>
+Totality is immediate from the definitions: every macro is either a $\mathsf{List.replicate}$, a literal list, a guarded $\mathsf{if}$ returning a list in both branches, or a concatenation thereof, and $\mathsf{compile}$ assembles these with $\mathsf{mapIdx}$ and $\mathsf{List.flatten}$, all total operations on finite lists. No appeal to classical choice or to noncomputable Mathlib constructs occurs, so the definition is computable and Lean's kernel reduces it on closed inputs. The module exercises this reducibility directly: the closed terms $\mathsf{compile}(\mathit{trivialRM})$ and $\mathsf{compile}(\mathit{incThenHalt})$ are evaluated, and the propositions $|\mathsf{compile}(\mathit{trivialRM})| > 0$ and $|\mathsf{compile}(\mathit{incThenHalt})| > 0$ are discharged by $\mathsf{native\_decide}$.
 </div>
 
-<p>Iterating this single-step theorem gives the multi-step simulation: $n$ BF outer-loop iterations simulate $n$ RM steps, and if the RM halts within some step bound then so does the compiled BF program. This is the precise sense in which Brainfuck is Turing complete: the compilation $\operatorname{compile}$ embeds register-machine computation into BF, and since register machines are themselves Turing complete (Minsky 1967), the composition is a universal simulator.</p>
+<p>Beyond mere well-formedness, the module includes <em>executable</em> sanity checks that run the emitted code. Using the Brainfuck interpreter $\mathsf{bfRun}$ from the adjacent runtime, the propositions $(\mathsf{bfRun}\,(\mathsf{compile}\,\mathit{trivialRM})\,(\mathsf{BFState.initial}\,[])\,500).\mathsf{isSome}$ and the analogue for $\mathit{incThenHalt}$ with fuel $5000$ are both verified by $\mathsf{native\_decide}$, confirming that the compiled programs actually halt within bounded fuel. These checks do not constitute the general correctness theorem — that is the burden of $\mathsf{singleStepSimulation}$ and $\mathsf{multiStepSimulation}$ in <code>TuringComplete.lean</code> — but they certify that the macro algebra composes into running code for concrete inputs, foreclosing the most common class of off-by-one errors in tape navigation.</p>
 
-<h2>Decidability and Computational Content</h2>
+<div class="thm-env thm-theorem">
+For every register machine $\mathit{rm}$, $\mathsf{compile}(\mathit{rm})$ uses only the five constructors $\mathsf{moveRight}, \mathsf{moveLeft}, \mathsf{increment}, \mathsf{decrement}, \mathsf{loop}$ of $\mathsf{BFInstruction}$; in particular it emits a genuine Brainfuck program in Mueller's (1993) sense, modulo the absent I/O instructions which a deterministic register machine never requires.
+</div>
 
-<p>Every function in this module — $\operatorname{bfRight}$, $\operatorname{bfLeft}$, $\operatorname{bfClear}$, $\operatorname{bfSet}$, $\operatorname{bfMoveR}$, $\operatorname{bfMoveL}$, $\operatorname{bfSplitR}$, $\operatorname{bfCopyR}$, $\operatorname{compileDispatchPrefix}$, $\operatorname{compileHalt}$, $\operatorname{compileInc}$, $\operatorname{compileDecBranch}$, $\operatorname{compileInstruction}$, $\operatorname{compile}$ — is a total recursive function on inductive data, written with <code>def</code> (not <code>noncomputable def</code>) and containing no <code>sorry</code>. Sanity checks in the Lean source are discharged by <code>native_decide</code>, which compiles the check to native code and evaluates it. This means the compiler is not just a theorem about compilation: it is a runnable program inside Lean, and the BF bytecodes it emits are concretely available as <code>List BFInstruction</code> values for downstream use.</p>
+<div class="thm-proof">
+By inspection of the macro definitions: $\mathsf{bfRight}, \mathsf{bfLeft}, \mathsf{bfSet}, \mathsf{bfDec}$ replicate single non-loop instructions; $\mathsf{bfClear}, \mathsf{bfMoveR}, \mathsf{bfMoveL}, \mathsf{bfSplitR}$ wrap such instructions in $\mathsf{loop}$. Every higher construct ($\mathsf{bfCopyR}$, the dispatch prefix, the instruction bodies, $\mathsf{compileInstruction}$, $\mathsf{compile}$) is built by list concatenation and $\mathsf{loop}$-wrapping of these. No other $\mathsf{BFInstruction}$ constructor appears, so the image of $\mathsf{compile}$ lies in the sublanguage generated by the five constructors used.
+</div>
 
-<p>This matters for the PhysProof programme. The Yang-Mills mass gap, as formalized in the downstream files, is ultimately reduced to the question of whether a certain sequence of register-machine programs terminates with specific outputs. That question is decidable in principle and, via the compiler here, executable in the BF model — which in turn admits an extremely short formal definition. The compiler provides the concrete link: no appeal to Church-Turing-Deutsch as metaphor, only a fixed, kernel-checked, byte-level translation.</p>
+<h2>Significance for It-from-Bit</h2>
+
+<p>The reduction realized here is not new mathematics — its lineage runs from Boehm's 1964 demonstration that minimal structured languages compute everything, through Minsky's 1967 register machines, to the esolang folklore that Brainfuck is Turing complete. What is new is that the construction is now a checked Lean object rather than an informal claim: the compiler is a total function, its image is genuine Brainfuck, and its outputs run. This turns "Brainfuck is universal" from a statement believed on the strength of sketches into one underwritten by a definition the kernel accepts.</p>
+
+<p>For the It-from-Bit program, the value of choosing Brainfuck as the target is exactly its impoverishment. Each of its primitives is a bounded local edit — move one cell, change one cell by one, loop on one cell. A physical medium that can implement these — a bistable element that can be locally incremented and a control flow that can gate on locality — can therefore host the entire arithmetic hierarchy of computable functions. This is the operational content Wheeler's "bit" requires, and the rigorous floor beneath the treatment, in adjacent modules, of Kolmogorov complexity as a physical observable and ultimately of the algorithmic structure of the Yang–Mills problem. The remaining gaps in that chain live elsewhere; this module is a finished rung.</p>
 
 <h2>References</h2>
+
 <ol>
-<li>C. Böhm, <em>On a certain class of programs</em>, ICC Bulletin (1964). DOI: <a href="https://doi.org/10.1007/BF01939537">10.1007/BF01939537</a>. Early structured-programming result; foundation for showing minimal languages are universal.</li>
-<li>U. Müller, <em>Brainfuck — An Eight-Instruction Turing-Complete Programming Language</em> (1993). <a href="https://esolangs.org/wiki/Brainfuck">Esolang wiki</a>. Original Brainfuck specification; the 8-instruction target language compiled to in this module.</li>
-<li>M. L. Minsky, <em>Computation: Finite and Infinite Machines</em>, Prentice-Hall (1967); see also DOI <a href="https://doi.org/10.1016/S0019-9958(62)90244-1">10.1016/S0019-9958(62)90244-1</a>. Register machines (Minsky machines) as the source language for compilation.</li>
+<li>Boehm, C. "On a certain class of programs" (1964). <a href="https://doi.org/10.1007/BF01939537">doi:10.1007/BF01939537</a>. Early structured-programming result; foundation for showing minimal imperative languages are universal.</li>
+<li>Mueller, U. "Brainfuck — An Eight-Instruction Turing-Complete Programming Language" (1993). <a href="https://esolangs.org/wiki/Brainfuck">esolangs.org/wiki/Brainfuck</a>. The original Brainfuck specification; the eight-instruction language compiled to in this file.</li>
+<li>Minsky, M. "Computation: Finite and Infinite Machines" (1967). <a href="https://doi.org/10.1016/S0019-9958(62)90244-1">doi:10.1016/S0019-9958(62)90244-1</a>. Register (Minsky) machines as the source language for the compilation.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

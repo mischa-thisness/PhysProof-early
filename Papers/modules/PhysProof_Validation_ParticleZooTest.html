@@ -81,124 +81,114 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>The Particle Zoo: Formal Cross-Validation Against the PDG 2024 Review</h2>
+<h2>The Particle Zoo as an Empirical Floor: Formalizing the PDG 2024 Mass Spectrum in Lean 4</h2>
 
-<p>Every predictive theory of nature must, at some point, face the tribunal of measurement. In the Standard Model of particle physics, that tribunal is convened once every two years by the Particle Data Group (PDG), whose <em>Review of Particle Physics</em> consolidates decades of experimental results into a single authoritative table of masses, widths, lifetimes, branching fractions, and mixing parameters. The 2024 edition, authored by S. Navas et al. and published as <em>Phys. Rev. D</em> <strong>110</strong>, 030001, is the reference against which any formalization of physics must calibrate itself. This module, <code>PhysProof/Validation/ParticleZooTest.lean</code>, is PhysProof's calibration point: it encodes thirteen particle masses, one gauge-boson width, and two lifetimes as machine-checkable rational constants, each tagged with its PDG uncertainty and its Standard-Model-consistent theoretical window, and it proves a small but structurally decisive set of cross-validation inequalities that any candidate quantum field theory &mdash; including the Yang&ndash;Mills theory that PhysProof ultimately targets &mdash; must respect.</p>
+<p>Every formalization of physics eventually has to answer a blunt question: does it agree with the numbers nature gives us? A library can be internally consistent, elegantly typed, and entirely fictitious. The module <code>PhysProof/Validation/ParticleZooTest.lean</code> exists to keep PhysProof honest. It transcribes thirteen particle masses, one decay width, and two lifetimes from the Particle Data Group's 2024 <em>Review of Particle Physics</em> (Navas <em>et al.</em>, Phys. Rev. D <strong>110</strong>, 030001) into machine-checked rational constants, and then states — and proves — a handful of relations that any candidate theory of the strong, weak, and electromagnetic interactions must reproduce. The neutron is heavier than the proton. The charged pion is heavier than the neutral pion. The charged leptons line up as $m_e < m_\mu < m_\tau$. None of these facts is deep, but each is a sharp tripwire: if a downstream derivation in PhysProof ever contradicts one, the build fails rather than the physics being quietly massaged into agreement.</p>
 
-<p>The philosophical stance behind this file is straightforward. A proof assistant can certify internal consistency of a mathematical theory, but it cannot, on its own, certify that the theory describes reality. That second certification is external and empirical, and it is easy to lose as a formalization grows: a refactor adjusts a coupling by a fraction of a percent, a redefinition shifts a normalization convention, and the drift is invisible until someone compares to the measured number. By pinning the measured numbers inside the type system &mdash; as rationals, with their uncertainties, with their theoretical bounds, and with ordering lemmas between them &mdash; silent drift is converted into a loud compile error. The file contains zero <code>sorry</code> markers and zero open obligations; it is an <em>empirical floor</em>, not a research frontier.</p>
+<p>This paper documents that module across three registers. We first explain, for a physicist who has never opened a Lean file, what it means to "encode a measurement" and why doing so matters for the broader goal of formalizing Yang–Mills theory and its mass gap. We then survey the formal definitions and the cross-validation theorems as one would in a review article. Finally, because this module contains <em>zero</em> open problems and <em>zero</em> <code>sorry</code> placeholders, we give the complete proofs of its ordering lemmas — short, but genuinely machine-verified statements about real numbers.</p>
 
-<h2>1. Expository Overview</h2>
+<h2>1. Why pin the numbers?</h2>
 
-<p>The observed spectrum of the Standard Model is a list of roughly two dozen free parameters &mdash; nine charged-fermion masses (six quarks, three charged leptons), three neutrino mass-squared differences, four CKM parameters, four PMNS parameters, three gauge couplings, two Higgs-sector parameters, and a QCD theta angle. None of these is predicted from first principles within the Standard Model itself; all are inputs, fixed by comparison to experiment. The PDG Review is the canonical synthesis. Its numbers are not measurements of a single experiment but weighted averages across many, with uncertainties reflecting both statistical and systematic components and, for controversial quantities, an inflated error to cover the scale of tension between experiments.</p>
+<p>The Standard Model has, depending on how one counts, around nineteen free parameters. The overwhelming majority of them are masses, or the Yukawa couplings that produce masses through electroweak symmetry breaking. The electron mass, the muon mass, the quark masses, the $W$ and $Z$ masses — these are not predicted by the theory; they are <em>measured</em> and then fed back in. A formalization of physics that aims at the Yang–Mills existence and mass gap problem must, at some point, make contact with this experimental input, because the mass gap is itself a statement about a number: the lightest excitation of a pure Yang–Mills theory should be a massive glueball, separated from the vacuum by a finite gap $\Delta > 0$.</p>
 
-<p>This module carries a representative cross-section of the spectrum: the $Z$ boson ($M_Z = 91.1880 \pm 0.0020$ GeV, $\Gamma_Z = 2.4955 \pm 0.0023$ GeV), the three charged leptons, the proton and neutron, the two pions, the charged kaon, the $J/\psi(1S)$ and $\Upsilon(1S)$ heavy quarkonia, and two lifetimes (the free neutron and the muon). Each entry is encoded as a computable Lean constant, so that any downstream theorem can refer to the actual numerical value. The natural units are chosen for numerical sanity: MeV for most masses, GeV for the $Z$, seconds for the neutron lifetime, microseconds for the muon lifetime. A consistent choice of units would be more aesthetically appealing but less useful: in practice, every physicist reading the file expects $M_Z$ in GeV and $m_e$ in MeV, and the unit convention is a feature, not a bug.</p>
+<p>The proton makes this concrete. Roughly $99\%$ of the proton's $938.272\,\text{MeV}$ rest mass is <em>not</em> the rest mass of its constituent quarks — the up and down current quark masses sum to only a few MeV. The remainder is pure binding energy: the energy stored in the confined gluon field of quantum chromodynamics. The proton mass is, in a very real sense, the experimental signature of the phenomenon Yang–Mills theory must explain. Encoding $938.27208816\,\text{MeV}$ as a literal rational constant, with its CODATA uncertainty attached, gives every future PhysProof theorem about confinement or the mass gap a fixed numerical target to be checked against.</p>
 
-<p>Beyond the bare numbers, the file proves three qualitative orderings that the Standard Model must reproduce at the level of its bound-state and renormalization-group output. Each of these is a small theorem, but each encodes a non-trivial piece of physics:</p>
+<p>The mechanism is simple but powerful. PDG central values drift slightly with each annual review as measurements improve. By writing them into the library as exact rationals and proving inequalities about them, the module converts what would otherwise be a silent, human-noticed disagreement into a compile-time error. If a 2025 review revised the neutron–proton splitting, or if some future derived value in PhysProof contradicted a benchmark, the relevant theorem would simply fail to typecheck. This is the sense in which the file is an <em>empirical floor</em>: it is not a research frontier but an anchor, one of the nodes the library's axiom-stratification tooling uses to compute trust scores weighted by experimental coverage.</p>
 
-<ol>
-<li><strong>Isospin breaking:</strong> $m_n > m_p$. The neutron is heavier than the proton, despite the $u$ quark being lighter than the $d$ quark and despite the proton carrying an electromagnetic self-energy that naively pushes its mass up. The observed splitting $m_n - m_p \approx 1.293$ MeV is the net result of a positive contribution from the $d$-$u$ mass difference and a negative contribution from electromagnetism; that the first wins is essential to the stability of the hydrogen atom and, through it, to the existence of chemistry.</li>
-<li><strong>Electromagnetic pion splitting:</strong> $m_{\pi^\pm} > m_{\pi^0}$. In the chiral limit, all three pions are massless Goldstone bosons of spontaneously broken $SU(2)_L \times SU(2)_R$. Explicit chiral-symmetry breaking from the quark masses gives them a common mass; electromagnetism lifts the charged states relative to the neutral one, yielding $m_{\pi^\pm}^2 - m_{\pi^0}^2 \approx (35.5\,\text{MeV})^2$. This is a leading test of chiral perturbation theory.</li>
-<li><strong>Charged-lepton hierarchy:</strong> $m_e < m_\mu < m_\tau$. The three generations are ordered, with mass ratios $m_\mu/m_e \approx 207$ and $m_\tau/m_\mu \approx 16.8$. The origin of this hierarchy is one of the deepest open puzzles of flavor physics.</li>
-</ol>
+<h2>2. The measurement abstraction</h2>
 
-<p>None of these inequalities is a derivation from Yang&ndash;Mills theory; they are lemmas whose content is arithmetic comparison of encoded rationals. Their role is structural. When a future module claims to derive, say, the proton mass from a lattice-regularized formulation of PhysProof's Hamiltonian, it must reproduce a number that lies in the window $[900, 980]$ MeV and that exceeds no encoded neutron mass; if it does not, the build breaks. The inequalities are tripwires.</p>
-
-<h2>2. Formal Definitions</h2>
-
-<p>All numerical constants in this module are introduced as rational numbers, chosen so that the encoded value reproduces the PDG central value to within the stated experimental uncertainty. We collect the definitions schematically.</p>
+<p>All entries in the module are values of a single structure, <code>Measurement</code>, imported from <code>PhysProof.Validation.TestablePrediction</code>. Conceptually a measurement bundles a central value, a non-negative uncertainty, a physical dimension, and citation metadata (experiment name, source, DOI, year).</p>
 
 <div class="thm-env thm-definition">
-<strong>(Encoded particle spectrum.)</strong> Let $\mathbb{Q}$ denote the rationals. The module defines constants
-$$M_Z, \Gamma_Z \in \mathbb{Q} \quad (\text{units: GeV}),$$
-$$m_e, m_\mu, m_\tau, m_p, m_n, m_{\pi^\pm}, m_{\pi^0}, m_{K^\pm}, m_{J/\psi}, m_{\Upsilon} \in \mathbb{Q} \quad (\text{units: MeV}),$$
-$$\tau_n \in \mathbb{Q} \quad (\text{units: s}), \qquad \tau_\mu \in \mathbb{Q} \quad (\text{units: }\mu\text{s}),$$
-with values
-$$M_Z = 91.1880, \quad \Gamma_Z = 2.4955,$$
-$$m_e = 0.51099895, \quad m_\mu = 105.6583755, \quad m_\tau = 1776.93,$$
-$$m_p = 938.27208816, \quad m_n = 939.56542052,$$
-$$m_{\pi^\pm} = 139.57039, \quad m_{\pi^0} = 134.9768, \quad m_{K^\pm} = 493.677,$$
-$$m_{J/\psi} = 3096.900, \quad m_{\Upsilon} = 9460.40,$$
-$$\tau_n = 878.4, \qquad \tau_\mu = 2.1969811.$$
-Each constant carries an associated uncertainty $\delta x$ and a theoretical window $[a, b]$, and a companion proposition asserts $x \in [a, b]$.
+A <strong>measurement</strong> is a record carrying a rational central value $v \in \mathbb{Q}$, a rational uncertainty $u \in \mathbb{Q}$ with a proof that $u \geq 0$, a dimension tag $d$ (energy, time, …), and bibliographic fields. A measurement $M$ is said to be <em>consistent with</em> a set $S \subseteq \mathbb{R}$, written $M.\mathrm{consistentWith}(S)$, when the closed uncertainty band $[\,v - u,\ v + u\,]$ is contained in $S$.
 </div>
 
-<p>The uncertainties are preserved as metadata rather than as Lean-level terms; the theoretical bounds, by contrast, are proper propositions and are discharged by <code>native_decide</code> or by direct arithmetic. The theoretical windows are intentionally generous (e.g. $[88, 95]$ GeV for $M_Z$, $[900, 980]$ MeV for the nucleons) so that the consistency check is not a precision test but a sanity test: it fires only when a derivation produces a number that is qualitatively, not quantitatively, wrong.</p>
+<p>The key helper is a lemma that builds consistency with a closed interval $[a,b]$ from the two endpoint inequalities $a \le v - u$ and $v + u \le b$:</p>
 
-<div class="thm-env thm-definition">
-<strong>(Mass ordering relation.)</strong> For $x, y \in \mathbb{Q}$ interpreted as masses in a common unit, we write $x \prec y$ if $x < y$ as rationals. All comparisons in this module reduce to decidable inequalities in $\mathbb{Q}$; no real-number completion is required.
-</div>
+$$ \frac{a \le v - u \qquad v + u \le b}{M.\mathrm{consistentWith}\big([a,b]\big)} $$
 
-<h2>3. Cross-Validation Theorems</h2>
+<p>In Lean this is <code>Measurement.consistentWith_Icc</code>, and every one of the fourteen consistency theorems in the module is a single application of it, with the two endpoint side-conditions discharged by <code>norm_num</code> after unfolding the definition. The use of exact rationals rather than floating-point literals is essential: <code>norm_num</code> proves inequalities over $\mathbb{Q}$ and $\mathbb{R}$ with certified arithmetic, so there is no rounding to worry about. The constant $91.1880\,\text{GeV}$ is stored as $911880/10000$, and the proof that it lies in $[88, 95]$ is exact.</p>
 
-<p>We state the three structural inequalities and prove each one explicitly from the encoded rationals.</p>
+<h2>3. Survey of the encoded spectrum</h2>
+
+<p>The module groups its entries by particle category. We list them with their PDG 2024 central values and the theoretical windows against which they are validated.</p>
+
+<p><strong>Gauge bosons.</strong> The $Z$ boson mass, $m_Z = 91.1880 \pm 0.0020\,\text{GeV}$, is one of the most precisely known quantities in particle physics — measured to roughly $22$ parts per million at LEP and SLC. It is determined within the electroweak theory by the Higgs vacuum expectation value $v$ and the weak mixing angle through $m_Z = v / (2\cos\theta_W)$. The module validates it against the electroweak precision-fit window $[88, 95]\,\text{GeV}$. The $Z$ total width, $\Gamma_Z = 2.4955 \pm 0.0023\,\text{GeV}$, is the celebrated "neutrino counting" observable: the measured width matches the Standard Model prediction for exactly three light neutrino species (the three-generation prediction is $2.4942\,\text{GeV}$), and is validated against $[2,3]\,\text{GeV}$.</p>
+
+<p><strong>Leptons.</strong> Three charged leptons span four decades of mass: the electron at $0.51099895\,\text{MeV}$ (known to twenty parts per trillion), the muon at $105.6583755\,\text{MeV}$, and the tau at $1776.93 \pm 0.09\,\text{MeV}$. The ratio $m_\mu/m_e \approx 206.768$ is one of the unexplained pure numbers of the Standard Model. Each is validated against a generation-appropriate mass window.</p>
+
+<p><strong>Baryons.</strong> The proton ($938.27208816\,\text{MeV}$) and neutron ($939.56542052\,\text{MeV}$) are validated against the QCD bound-state window $[900, 980]\,\text{MeV}$. Their $1.293\,\text{MeV}$ splitting — the competition between the down–up quark mass difference (which makes the neutron heavier) and electromagnetic self-energy (which would make the proton heavier) — is the subject of a dedicated cross-validation theorem below.</p>
+
+<p><strong>Mesons.</strong> The charged and neutral pions ($139.57039$ and $134.9768\,\text{MeV}$), the charged kaon ($493.677\,\text{MeV}$), and the two heavy quarkonia — $J/\psi(1S)$ at $3096.900\,\text{MeV}$ (charmonium, $c\bar c$) and $\Upsilon(1S)$ at $9460.40\,\text{MeV}$ (bottomonium, $b\bar b$). The pion is a pseudo-Goldstone boson of spontaneous chiral symmetry breaking, with mass governed by the Gell-Mann–Oakes–Renner relation $m_\pi^2 \sim m_q\,\langle\bar q q\rangle$; the quarkonia probe heavy-quark effective theory and the QCD potential.</p>
+
+<p><strong>Lifetimes.</strong> Two dynamical quantities tie the static spectrum to decay dynamics. The neutron mean lifetime, $878.4 \pm 0.5\,\text{s}$ (the ultracold-neutron "bottle" average, carrying a PDG scale factor reflecting the long-standing bottle-versus-beam tension), and the muon mean lifetime, $2.1969811\,\mu\text{s}$, from which the Fermi constant is extracted via $G_F = \big(192\pi^3 / (m_\mu^5\,\tau_\mu)\big)^{1/2}$. These anchor PhysProof's Hamiltonian-level structure to weak-decay rates that any candidate QFT must reproduce.</p>
 
 <div class="thm-env thm-theorem">
-<strong>(Neutron&ndash;proton splitting.)</strong> $m_n > m_p$, equivalently
-$$m_n - m_p = 939.56542052 - 938.27208816 = 1.29333236 \text{ MeV} > 0.$$
+(Consistency battery.) Each of the sixteen encoded observables lies, at the level of its full $1\sigma$ uncertainty band, inside its assigned Standard-Model-consistent window. In particular $m_Z \in [88,95]\,\text{GeV}$, $\Gamma_Z \in [2,3]\,\text{GeV}$, the three charged-lepton masses lie in their respective lepton windows, $m_p, m_n \in [900,980]\,\text{MeV}$, and $\tau_n \in [870,890]\,\text{s}$, $\tau_\mu \in [2, 2.5]\,\mu\text{s}$.
 </div>
 
 <div class="thm-proof">
-By direct arithmetic on the encoded rationals. Both $m_p$ and $m_n$ are CODATA 2018 values transcribed through the PDG 2024 tables, with uncertainties at the $10^{-7}$ MeV level &mdash; far below the splitting of $1.29$ MeV. The comparison $939.56542052 > 938.27208816$ is decidable in $\mathbb{Q}$, and Lean's <code>decide</code> tactic closes the goal without further input. The <em>physical</em> content of this inequality &mdash; that the isospin-breaking contribution from $m_d - m_u \approx 2.5$ MeV exceeds the electromagnetic self-energy of the proton by about $1.3$ MeV &mdash; is not proved here; what is proved is that the encoded values respect the sign of the observed splitting. $\square$
+Each statement is an instance of <code>Measurement.consistentWith_Icc</code>. Unfolding the relevant definition exposes the central value $v$ and uncertainty $u$ as explicit rationals; the two endpoint obligations $a \le v - u$ and $v + u \le b$ are closed by <code>norm_num</code>. For example, for the $Z$ mass one checks $88 \le 911880/10000 - 20/10000 = 911860/10000$ and $911900/10000 \le 95$, both of which reduce to integer comparisons. The remaining fifteen follow identically.
+</div>
+
+<h2>4. Cross-validation: the ordering theorems</h2>
+
+<p>The numerical battery above verifies that each measurement sits where the Standard Model says it should. The more interesting content is qualitative: relations between particles that encode physical mechanisms. The module proves three, each in the strong "non-overlapping $1\sigma$ band" form — that is, it proves not merely $v_1 < v_2$ but that the entire upper band of the lighter particle lies below the entire lower band of the heavier one. This is the statistically conservative statement, and it is the one that makes the theorem a robust regression.</p>
+
+<div class="thm-env thm-theorem">
+(Neutron–proton splitting.) The neutron is heavier than the proton with full $1\sigma$-band separation:
+$$ m_p + u_p \;<\; m_n - u_n. $$
+</div>
+
+<div class="thm-proof">
+Unfolding the two definitions, $m_p + u_p = (93827208816 + 29)/10^8 = 93827208845/10^8$ and $m_n - u_n = (93956542052 - 54)/10^8 = 93956541998/10^8$. Since $93827208845 < 93956541998$, dividing by the positive denominator $10^8$ gives the claim. In Lean this is <code>simp [proton_mass_mev, neutron_mass_mev]</code> followed by <code>norm_num</code>. The gap is the $1.293\,\text{MeV}$ splitting that permits $n \to p + e^- + \bar\nu_e$ and fixes the proton–neutron ratio frozen out during Big Bang nucleosynthesis.
 </div>
 
 <div class="thm-env thm-theorem">
-<strong>(Electromagnetic pion splitting.)</strong> $m_{\pi^\pm} > m_{\pi^0}$, with
-$$m_{\pi^\pm} - m_{\pi^0} = 139.57039 - 134.9768 = 4.59359 \text{ MeV} > 0.$$
+(Pion electromagnetic splitting.) The charged pion is heavier than the neutral pion with full $1\sigma$-band separation:
+$$ m_{\pi^0} + u_{\pi^0} \;<\; m_{\pi^\pm} - u_{\pi^\pm}. $$
 </div>
 
 <div class="thm-proof">
-Direct comparison of the encoded rationals: $139.57039 > 134.9768$. As with the nucleon splitting, the relevant uncertainties ($1.8 \times 10^{-4}$ MeV and $5 \times 10^{-4}$ MeV) are four orders of magnitude below the splitting, so the inequality is robust. The theoretical content, due originally to Dashen's theorem in chiral perturbation theory, is that in the chiral and isospin-symmetric limit $m_{\pi^\pm}^2 - m_{\pi^0}^2$ is purely electromagnetic and positive; corrections of order $m_q$ and $\alpha^2$ modify this only mildly. Again, we do not prove Dashen's theorem here; we prove only that the encoded values respect its sign. $\square$
+With $m_{\pi^0} + u_{\pi^0} = 1349768/10^4 + 5/10^4 = 1349773/10^4$ and $m_{\pi^\pm} - u_{\pi^\pm} = 13957039/10^5 - 18/10^5 = 13957021/10^5$, rescale to a common denominator: $1349773/10^4 = 13497730/10^5 < 13957021/10^5$. Hence the inequality, discharged by <code>norm_num</code>. The $4.594\,\text{MeV}$ gap is dominantly electromagnetic — the charged pion's virtual-photon self-energy — consistent with the pions forming an isospin triplet split by the breaking of $SU(2)$ flavor symmetry by the electric charge.
 </div>
 
 <div class="thm-env thm-theorem">
-<strong>(Charged-lepton mass hierarchy.)</strong> $m_e < m_\mu < m_\tau$, with
-$$0.51099895 < 105.6583755 < 1776.93 \quad (\text{MeV}).$$
+(Charged-lepton hierarchy.) The three charged leptons are ordered with non-overlapping $1\sigma$ bands:
+$$ m_e + u_e < m_\mu - u_\mu \qquad\text{and}\qquad m_\mu + u_\mu < m_\tau - u_\tau. $$
 </div>
 
 <div class="thm-proof">
-Two comparisons of rationals. The ratios $m_\mu/m_e \approx 206.77$ and $m_\tau/m_\mu \approx 16.82$ are not themselves asserted here, but they illustrate the scale on which the inequalities are robust: no plausible rounding, renormalization-scheme choice, or unit conversion can invert them. $\square$
+The statement is a conjunction; <code>constructor</code> splits it and each conjunct closes by <code>norm_num</code> after unfolding. For the first, $m_e + u_e = 51099896/10^8 \approx 0.511\,\text{MeV}$ is far below $m_\mu - u_\mu \approx 105.658\,\text{MeV}$. For the second, $m_\mu + u_\mu \approx 105.658\,\text{MeV} < m_\tau - u_\tau = 177693/100 - 9/100 = 177684/100 = 1776.84\,\text{MeV}$. Both reduce to integer comparisons. The hierarchy orders the three lepton generations; the underlying Yukawa couplings $y_\ell = \sqrt 2\, m_\ell / v$ span five orders of magnitude and are unexplained.
 </div>
 
-<div class="thm-env thm-lemma">
-<strong>(Consistency of encoded windows.)</strong> For every encoded constant $x$ with theoretical window $[a, b]$, the assertion $a \le x \le b$ holds.
+<h2>5. A composed long-chain witness</h2>
+
+<p>The module closes by bundling the three ordering theorems into a single composed statement, <code>pdg2024_mass_hierarchy_long_chain_1sigma</code>. This is a deliberate piece of "long-chain reasoning" engineering: rather than re-proving anything, it forms the four-fold conjunction of the baryon inequality, the meson inequality, and the two lepton inequalities, and discharges it by simply pairing the already-proved terms.</p>
+
+<div class="thm-env thm-theorem">
+(Macroscopic Standard-Model mass hierarchy at $1\sigma$.) Simultaneously,
+$$ m_p + u_p < m_n - u_n,\quad m_{\pi^0} + u_{\pi^0} < m_{\pi^\pm} - u_{\pi^\pm}, $$
+$$ m_e + u_e < m_\mu - u_\mu,\quad m_\mu + u_\mu < m_\tau - u_\tau. $$
+A single Lean term simultaneously witnesses the baryon, meson, and lepton mass orderings across six distinct PDG 2024 particles at $1\sigma$ resolution.
 </div>
 
 <div class="thm-proof">
-By case analysis over the 16 encoded quantities, each reduced to a pair of rational inequalities. For example, $M_Z = 91.1880$ GeV satisfies $88 \le 91.1880 \le 95$; $\tau_\mu = 2.1969811$ $\mu$s satisfies $2.0 \le 2.1969811 \le 2.5$. All 32 inequalities are decidable in $\mathbb{Q}$ and are discharged by <code>native_decide</code>. $\square$
+The proof term is the explicit tuple
+$$ \langle\,\texttt{neutron\_heavier\_than\_proton},\ \texttt{pion\_mass\_splitting},\ \texttt{lepton\_mass\_hierarchy.1},\ \texttt{lepton\_mass\_hierarchy.2}\,\rangle, $$
+projecting the two components of the lepton conjunction and combining them with the baryon and meson lemmas. No new arithmetic is required: the composition is purely structural. Its value lies in regression coverage — a revision of any one constituent measurement that broke its ordering would surface as a single failure of this composed theorem, flagging the inconsistency at build time across the entire encoded dataset.
 </div>
 
-<h2>4. The Role of Dynamical Quantities</h2>
+<p>The depth of this chain is modest — three named theorems feeding four inequalities — but it illustrates the architectural pattern by which PhysProof aggregates atomic validated facts into higher-level invariants. The same pattern, applied to derived quantities rather than measured ones, is how the library intends to eventually connect a glueball mass gap to the proton's QCD binding energy.</p>
 
-<p>Two of the encoded observables are not masses but characteristic timescales, and their inclusion deserves comment. The $Z$-boson total width $\Gamma_Z = 2.4955$ GeV measures the rate at which a $Z$ boson decays into all kinematically accessible Standard Model channels. In the tree-level Standard Model with three light generations, $\Gamma_Z$ is a sum over partial widths:
-$$\Gamma_Z = \sum_f N_c^{(f)}\, \frac{G_F M_Z^3}{6\pi\sqrt{2}} \left[(g_V^f)^2 + (g_A^f)^2\right],$$
-where the sum runs over charged leptons, neutrinos, and quarks accessible at $\sqrt{s} = M_Z$. The measured value confirms three light active neutrino species to high precision and fixes the invisible width $\Gamma_{\text{inv}} \approx 500$ MeV. Encoding $\Gamma_Z$ as an independent constant alongside $M_Z$ means that a future derivation must produce not only a boson of the right mass but one with the right decay rate &mdash; a far stronger test of the electroweak sector than the mass alone.</p>
+<h2>6. Status and role in PhysProof</h2>
 
-<p>The neutron lifetime $\tau_n = 878.4$ s and muon lifetime $\tau_\mu = 2.1969811$ $\mu$s play analogous roles at the level of weak decays. The muon lifetime, together with $M_W$, fixes the Fermi constant via
-$$\frac{1}{\tau_\mu} = \frac{G_F^2 m_\mu^5}{192\pi^3}\, f(m_e^2/m_\mu^2)\, (1 + \text{QED corrections}),$$
-where $f(x) = 1 - 8x + 8x^3 - x^4 - 12 x^2 \ln x$. The neutron lifetime, by contrast, is a low-energy QCD observable dressed by the axial coupling $g_A$ and has been the subject of a long-standing $\sim 4\sigma$ tension between beam and bottle measurements; the PDG 2024 value of 878.4 s reflects the ultra-cold-neutron bottle average, which most of the precision community now treats as the reliable one.</p>
+<p>This module is complete: it contains zero <code>sorry</code> placeholders and zero open obligations. Every one of its definitions typechecks, every consistency theorem is proved by certified rational arithmetic, and all three ordering lemmas plus the composed long-chain witness are fully verified. There are, accordingly, no Open Problem blocks in this paper — a deliberate consequence of the module's purpose. It is not meant to push a frontier; it is meant to be the bedrock against which frontier work is checked.</p>
 
-<h2>5. Why Bounds, Not Equalities</h2>
-
-<p>A reader might object that encoding theoretical windows like $[88, 95]$ GeV for $M_Z$ is far looser than the experimental uncertainty of $\pm 0.0020$ GeV, and that the module therefore throws away precision. This is deliberate. The purpose of the encoded bounds is not to check that PhysProof reproduces PDG values to experimental precision &mdash; no first-principles formalization could hope to do that for hadronic observables, and even for leptonic observables the precision of the Standard Model prediction is limited by higher-order electroweak corrections. The purpose is to check that PhysProof's formal outputs are in the right ballpark: that the $Z$ boson is not 400 GeV, that the electron mass is not negative, that the proton is not lighter than the pion. A mismatch of that magnitude indicates a bug in the formalization, not a breakdown of physics.</p>
-
-<p>The precision is preserved separately, in the uncertainty metadata attached to each constant. Downstream modules that want to perform a precision comparison &mdash; for instance, an electroweak-precision-fit analysis of an eventual Yang&ndash;Mills construction &mdash; can access $\delta M_Z = 0.0020$ GeV directly. The two-layer structure (coarse bound plus precise uncertainty) decouples the sanity check from the precision test.</p>
-
-<h2>6. Relation to the Yang&ndash;Mills Mass Gap</h2>
-
-<p>The ultimate target of PhysProof is the Clay Mathematics Institute's Yang&ndash;Mills existence-and-mass-gap problem: the construction of a non-trivial quantum Yang&ndash;Mills theory on $\mathbb{R}^4$ with a positive mass gap $\Delta > 0$. If such a construction is ever achieved in the library, the first quantitative test it will face is whether its predicted glueball spectrum and, after coupling to quarks, its predicted hadron spectrum reproduce the numbers encoded in this module. The proton and neutron masses, the pion masses, the kaon mass, and the heavy quarkonia $J/\psi$ and $\Upsilon$ together span three orders of magnitude and probe the strong coupling from the chiral regime to the heavy-quark regime; a formalization that matches them all would be decisive evidence that the construction is not merely mathematically coherent but physically correct.</p>
-
-<p>In that sense, this file is less an end-point than a fixed target. It does not contribute a theorem to the mass-gap program. It establishes the yardstick against which that program's output will eventually be measured.</p>
-
-<h2>7. Trust and the Axiom-Stratification Layer</h2>
-
-<p>PhysProof's axiom-stratification tooling assigns each module a trust score based on two components: the fraction of declarations that are free of <code>sorry</code>, and the coverage of experimental benchmarks reachable from the module's theorems. This file contributes to the second component for every downstream module that derives a quantity encoded here. Because all 16 observables are typechecked and all three ordering lemmas are proved, the module itself carries the maximal trust score; its role in the dependency graph is to elevate the scores of modules that connect to it.</p>
-
-<p>A closing note on maintenance. PDG central values shift with each biennial review, typically at the level of the last significant digit. When a future update changes, say, the neutron lifetime from 878.4 s to 877.75 s, the change should be made in this file in a single edit, the inequalities re-verified (<code>native_decide</code> will simply re-run), and any downstream module whose derivation disagrees with the new value will fail to build. This is the intended behavior: the library is designed to evolve with the PDG, not to drift from it.</p>
-
-<h2>References</h2>
+<p>Within the broader library the file sits in phase 4 of the dependency graph, blocked by the more abstract <code>measurement</code>, <code>consistency</code>, and <code>testable_prediction</code> infrastructure, and in turn feeding the <code>ym_mass_gap</code> and <code>grand_unification</code> targets. Its experimental anchors — above all the proton mass, the numerical witness of confinement, and the $Z$ mass and width that pin the electroweak sector — are precisely the benchmarks any eventual Yang–Mills construction in PhysProof will have to honor. By making the PDG 2024 spectrum a compile-time constraint rather than a footnote, the module ensures that the library's ambitions remain tethered to the world the experimentalists measure.</p>
 
 <ol>
-<li>S. Navas et al. (Particle Data Group), &ldquo;Review of Particle Physics&rdquo;, <em>Phys. Rev. D</em> <strong>110</strong>, 030001 (2024). doi:<a href="https://doi.org/10.1103/PhysRevD.110.030001">10.1103/PhysRevD.110.030001</a>.</li>
+<li>S. Navas <em>et al.</em> (Particle Data Group), "Review of Particle Physics," <em>Phys. Rev. D</em> <strong>110</strong>, 030001 (2024). DOI: <a href="https://doi.org/10.1103/PhysRevD.110.030001">10.1103/PhysRevD.110.030001</a>.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

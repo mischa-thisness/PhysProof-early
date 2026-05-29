@@ -81,143 +81,143 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Iterated Tensor Powers with Inner Product Structure: A Bundled Recursion</h2>
+<h2>The Iterated Tensor Power and Its Inner Product: A Recursive Hilbert Construction for Fock Space</h2>
 
-<p>Tensor products of Hilbert spaces are the algebraic backbone of quantum mechanics. A single particle lives in a Hilbert space $\mathcal{H}$; a two-particle system lives in $\mathcal{H} \otimes \mathcal{H}$; an $n$-particle system in $\mathcal{H}^{\otimes n}$; and the full Fock space of a bosonic or fermionic field theory is the direct sum $\mathcal{F}(\mathcal{H}) = \bigoplus_{n=0}^{\infty} \mathcal{H}^{\otimes n}$, with bosonic and fermionic sectors carved out by symmetrization and antisymmetrization respectively. Every textbook treatment of quantum field theory — from Reed and Simon's Volume II to Folland's harmonic analysis text — takes for granted that $\mathcal{H}^{\otimes n}$ carries a canonical inner product, inherited pointwise from $\mathcal{H}$, satisfying $\langle \phi_1 \otimes \cdots \otimes \phi_n, \psi_1 \otimes \cdots \otimes \psi_n \rangle = \prod_{i=1}^n \langle \phi_i, \psi_i \rangle$ on elementary tensors and extending by sesquilinearity and continuity to the Hilbert completion.</p>
+<p>Every rigorous account of many-body quantum theory begins with the same act of construction: from a single-particle Hilbert space $h$ one builds the $n$-particle space as the $n$-fold tensor power $h^{\otimes n}$, and then the full Fock space $\mathcal{F}(h) = \bigoplus_{n=0}^{\infty} h^{\otimes n}$ by direct sum over particle number. The bosonic and fermionic sectors are the symmetric and antisymmetric subspaces of each $h^{\otimes n}$, carved out by the projections $P_{\text{sym}}$ and $P_{\text{anti}}$. The creation and annihilation operators that generate the entire algebra of observables — and, in the eventual Yang–Mills setting, the field operators themselves — are defined by their action across adjacent layers $h^{\otimes n} \leftrightarrow h^{\otimes(n+1)}$. None of this gets off the ground without one structure being firmly in place: a genuine <em>inner product</em> on $h^{\otimes n}$, induced from the inner product on $h$, making each layer a Hilbert space in its own right.</p>
 
-<p>In the Lean 4 proof assistant, this object is not freely available. Mathlib supplies two partial pieces. The module <code>Analysis.InnerProductSpace.TensorProduct</code> provides the <em>binary</em> case: given $\mathcal{H}_1$ and $\mathcal{H}_2$ as inner product spaces over a field $\mathbb{K}$, the algebraic tensor product $\mathcal{H}_1 \otimes_{\mathbb{K}} \mathcal{H}_2$ is equipped with an <code>InnerProductSpace</code> instance. Separately, <code>LinearAlgebra.PiTensorProduct</code> defines the symmetric-looking $n$-fold tensor product $\bigotimes_{i \in \iota} \mathcal{H}_i$ over an index type $\iota$, but with no inner product structure at all. There is no off-the-shelf instance <code>InnerProductSpace 𝕜 (⊗[𝕜]^n h)</code> for the iterated self-tensor $\mathcal{H}^{\otimes n}$. This file fills that gap.</p>
+<p>This is precisely the object that, surprisingly, Lean's Mathlib library cannot supply off the shelf. Mathlib has a binary tensor product $h_1 \otimes_{\mathbb{K}} h_2$ with an <code>InnerProductSpace</code> instance (the module <code>Analysis.InnerProductSpace.TensorProduct</code>), and it has an $n$-ary <code>PiTensorProduct</code> $\bigotimes_{i} h_i$ — but the latter carries no inner product structure at all. There is no instance for the $n$-fold power that a physicist would write as $h^{\otimes n}$ with its Hilbert norm. This paper documents the PhysProof module <code>IteratedTensor.lean</code>, which fills exactly that gap. It constructs the iterated power recursively, threads the full Hilbert structure through the recursion by a bundling device, and then proves the two identities that the Fock-space program actually needs: that the inner product of elementary tensors factors as a product of pointwise inner products, and that the inner products of <em>symmetrized</em> and <em>antisymmetrized</em> tensors reproduce, respectively, the permanent and determinant of the single-particle Gram matrix. These two identities are what make the boson- and fermion-sector positivity arguments go through. The module is fully formalized — zero <code>sorry</code> placeholders, zero open declarations — so downstream modules (<code>PermanentPosSemidef</code>, <code>FockSpace</code>, and the symmetric/exterior-power inner-product axioms tracked in <code>MathLibDebt</code>) can import a real theorem rather than an axiomatized stand-in.</p>
 
-<p>The construction is conceptually trivial: iterate the binary tensor product $n$ times. The implementation, however, hits a subtle obstruction in Lean's typeclass-inference system, and the resolution — bundling the carrier type together with its structural instances into a single inductive datum — is the mathematically interesting feature of this module. We describe the construction, prove the sanity checks that pin down its definitional behaviour, and sketch how it feeds the downstream Fock-space positivity arguments that any rigorous formalization of Yang-Mills theory must eventually supply.</p>
+<h2>1. The construction and why a naive recursion fails</h2>
 
-<h2>1. The Typeclass Obstruction</h2>
+<p>The mathematical definition is the standard left-associated chain found in Reed &amp; Simon, Chapter X.7, and Folland, §7.3:</p>
 
-<p>The naive definition of the iterated tensor power in Lean would be a recursion on $n \in \mathbb{N}$:</p>
+$$h^{\otimes 0} := \mathbb{K}, \qquad h^{\otimes (n+1)} := h \otimes_{\mathbb{K}} h^{\otimes n}.$$
 
-<p>$$\operatorname{IterTensor}(\mathcal{H}, 0) := \mathbb{K}, \qquad \operatorname{IterTensor}(\mathcal{H}, n+1) := \mathcal{H} \otimes_{\mathbb{K}} \operatorname{IterTensor}(\mathcal{H}, n).$$</p>
+<p>Over the scalar field $\mathbb{K}$ (concretely an <code>RCLike</code> field, i.e. $\mathbb{R}$ or $\mathbb{C}$), the base case $h^{\otimes 0}$ is $\mathbb{K}$ regarded as a one-dimensional Hilbert space over itself, and each inductive step applies Mathlib's binary tensor product. The induced inner product on a single tensor factor is the textbook one,</p>
 
-<p>Mathematically this is unambiguous. In Lean, it fails to type-check. The reason is that <code>TensorProduct 𝕜 M N</code> is only well-formed as a type when both <code>M</code> and <code>N</code> carry <code>Module 𝕜</code> instances, and constructing the <code>InnerProductSpace</code> instance on the tensor product further requires <code>NormedAddCommGroup</code> and <code>InnerProductSpace 𝕜</code> instances on both factors. When one defines <code>IterTensor 𝕜 h n</code> by recursion, the expression appearing on the right-hand side at step $n+1$ is the <em>type</em> <code>IterTensor 𝕜 h n</code>, but Lean's typeclass-inference engine has no way to synthesize the necessary instances on this type: the instances themselves would have to be defined by a parallel recursion that depends on <code>IterTensor</code> already existing.</p>
+$$\langle a \otimes b,\; c \otimes d \rangle_{h \otimes h'} = \langle a, c\rangle_{h}\,\langle b, d\rangle_{h'},$$
 
-<p>This is a classical instance of what functional programmers call the "mutual-recursion between data and proof of structure" problem. The resolution is standard: bundle the data and the structure together into a single inductively-defined object, so that the recursion produces all three layers (the type, the norm structure, the inner product structure) simultaneously in lock-step.</p>
+<p>extended sesquilinearly. Iterating, the inner product of two fully elementary tensors is the product of the factorwise inner products. This is all classical. The difficulty is entirely one of formalization, and it is worth stating precisely because it dictates the shape of the whole module.</p>
 
-<h2>2. The Bundled Carrier</h2>
+<p>A naive Lean definition <code>IterTensor 𝕜 h (n+1) := h ⊗[𝕜] IterTensor 𝕜 h n</code> by <code>Nat.rec</code> does not typecheck. The binary tensor product <code>h ⊗[𝕜] X</code> requires a <code>Module 𝕜 X</code> instance — and more, for the inner product to exist it requires <code>NormedAddCommGroup X</code> and <code>InnerProductSpace 𝕜 X</code> — on the recursive argument <code>X = IterTensor 𝕜 h n</code>. But typeclass synthesis cannot see, while elaborating the recursive equation, that the as-yet-undefined recursive call carries those instances. The instances and the type are mutually entangled: the type at level $n+1$ is built from the type <em>and its instances</em> at level $n$.</p>
 
-<div class="thm-env thm-definition">
-Let $\mathbb{K}$ be an <code>RCLike</code> field (either $\mathbb{R}$ or $\mathbb{C}$ in Mathlib's formulation). A <em>tensor bundle with inner product structure</em> is a triple
-$$\mathcal{T} = (C, \alpha, \iota)$$
-where $C$ is a type in universe $\max(u_{\mathbb{K}}, u_h)$, $\alpha$ is a <code>NormedAddCommGroup</code> instance on $C$, and $\iota$ is an <code>InnerProductSpace</code> $\mathbb{K}$ instance on $C$ (depending on $\alpha$). The collection of such bundles is denoted $\operatorname{TensorWithIPS}(\mathbb{K})$.
-</div>
-
-<p>In Lean, this is the private structure</p>
-
-<p>$$\texttt{structure TensorWithIPS 𝕜 where carrier; acg; ips}$$</p>
-
-<p>The key design choice is the <em>universe level</em> of the carrier. The zero-fold tensor must be (a lift of) $\mathbb{K}$ itself, living in universe $u_{\mathbb{K}}$; the $n$-fold tensor involves $\mathcal{H}$, living in universe $u_h$. To fit both into the same slot, we take the carrier to live in $\max(u_{\mathbb{K}}, u_h)$, and use <code>ULift.{u_h} 𝕜</code> to promote the scalar field $\mathbb{K}$ into the larger universe. This is a universe-polymorphism bureaucracy issue rather than a mathematical one, but it is essential for the recursion to be well-typed; the companion module <code>ULiftInnerProduct.lean</code> supplies the lifted inner product instance.</p>
+<p>The module resolves this by recursing not over a bare type but over a bundle that packages the type together with its two structural instances into a single object:</p>
 
 <div class="thm-env thm-definition">
-The <em>iterated tensor bundle</em> is the function $\mathcal{B} : \mathbb{N} \to \operatorname{TensorWithIPS}(\mathbb{K})$ defined by
-$$\mathcal{B}(0) := (\operatorname{ULift}_{u_h} \mathbb{K},\ \alpha_0,\ \iota_0),$$
-$$\mathcal{B}(n+1) := (\mathcal{H} \otimes_{\mathbb{K}} \mathcal{B}(n).\text{carrier},\ \alpha_{n+1},\ \iota_{n+1}),$$
-where $\alpha_{n+1}$ and $\iota_{n+1}$ are synthesized by Lean's typeclass machinery from the binary tensor-product IPS instance applied to $\mathcal{H}$ and to $\mathcal{B}(n).\text{carrier}$ with its instances $\mathcal{B}(n).\text{acg}$ and $\mathcal{B}(n).\text{ips}$. The <em>iterated tensor power</em> is
-$$\operatorname{IterTensor}(\mathbb{K}, \mathcal{H}, n) := \mathcal{B}(n).\text{carrier}.$$
+The carrier bundle <code>TensorWithIPS 𝕜</code> is the structure
+$$\bigl\{\ \texttt{carrier} : \mathrm{Type},\quad \texttt{acg} : \mathrm{NormedAddCommGroup}(\texttt{carrier}),\quad \texttt{ips} : \mathrm{InnerProductSpace}\ \mathbb{K}\ \texttt{carrier}\ \bigr\}.$$
+The recursive bundle <code>iterTensorBundle 𝕜 h : ℕ → TensorWithIPS 𝕜</code> is defined by
+$$\texttt{bundle}(0) = \langle \mathrm{ULift}\,\mathbb{K},\ \cdot,\ \cdot\rangle, \qquad \texttt{bundle}(n+1) = \bigl\langle\, h \otimes_{\mathbb{K}} \texttt{bundle}(n).\texttt{carrier},\ \cdot,\ \cdot \,\bigr\rangle,$$
+where in the inductive step the previous bundle's <code>acg</code> and <code>ips</code> fields are installed as local instances (via <code>letI</code>) precisely so that the binary tensor product and its inner product can be synthesized. Then $h^{\otimes n} := \texttt{bundle}(n).\texttt{carrier}$.
 </div>
 
-<p>The two instances</p>
+<p>Two technical points deserve comment. First, the base case is not $\mathbb{K}$ itself but $\mathrm{ULift}\,\mathbb{K}$, a universe lift of the scalar field. The carrier of the bundle must live in a single universe slot $\max(u_{\mathbb K}, u_h)$ so that both the base type and the inductive type $h \otimes_{\mathbb K} (\cdots)$ inhabit the same slot; the lift reconciles the universe of $\mathbb{K}$ with that of $h$. The companion module <code>ULiftInnerProduct</code> supplies the inner product on $\mathrm{ULift}\,\mathbb{K}$ together with the rewrite lemma <code>ULift.inner_up</code> identifying $\langle \mathrm{up}\,x, \mathrm{up}\,y\rangle = \langle x, y\rangle$. Second, because <code>Nat.rec</code> now propagates all three structural layers in lockstep, the public-facing instances</p>
 
-<p>$$\text{instNormedAddCommGroup}(n) := \mathcal{B}(n).\text{acg}, \qquad \text{instInnerProductSpace}(n) := \mathcal{B}(n).\text{ips}$$</p>
+<p style="margin-left:2em"><code>instNormedAddCommGroup</code> and <code>instInnerProductSpace</code> on <code>IterTensor 𝕜 h n</code></p>
 
-<p>then give <code>IterTensor 𝕜 h n</code> the full Hilbert-space structure, uniformly in $n$.</p>
+<p>are simply the projections <code>.acg</code> and <code>.ips</code> of the bundle at level $n$. The definitional equalities $h^{\otimes 0} = \mathrm{ULift}\,\mathbb{K}$, $h^{\otimes 1} = h \otimes \mathrm{ULift}\,\mathbb{K}$, $h^{\otimes 2} = h \otimes (h \otimes \mathrm{ULift}\,\mathbb{K})$ all hold by <code>rfl</code>, which the file records as sanity checks.</p>
 
-<h2>3. Definitional Behaviour</h2>
+<h2>2. Elementary tensors and the product-of-inner-products identity</h2>
 
-<p>Because <code>IterTensor</code> is defined by <code>Nat.rec</code> rather than as an opaque constant, its value at each small $n$ unfolds to a concrete type by <code>rfl</code>. This is essential for downstream use: proofs that inspect the structure of $\mathcal{H}^{\otimes n}$ at a specific $n$ (say in a degree-2 positivity argument) must be able to rewrite the tensor power to its explicit tensor expression without additional lemmas.</p>
+<p>With the carrier and its Hilbert structure in hand, the module defines the elementary-tensor map sending a tuple of vectors to its pure tensor.</p>
 
-<div class="thm-env thm-lemma">
-For any $\mathbb{K}$-Hilbert space $\mathcal{H}$:
-<ol type="a">
-<li>$\operatorname{IterTensor}(\mathbb{K}, \mathcal{H}, 0) = \operatorname{ULift}_{u_h} \mathbb{K}$ definitionally.</li>
-<li>$\operatorname{IterTensor}(\mathbb{K}, \mathcal{H}, 1) = \mathcal{H} \otimes_{\mathbb{K}} \operatorname{ULift}_{u_h} \mathbb{K}$ definitionally.</li>
-<li>$\operatorname{IterTensor}(\mathbb{K}, \mathcal{H}, 2) = \mathcal{H} \otimes_{\mathbb{K}} (\mathcal{H} \otimes_{\mathbb{K}} \operatorname{ULift}_{u_h} \mathbb{K})$ definitionally.</li>
-<li>More generally, $\operatorname{IterTensor}(\mathbb{K}, \mathcal{H}, n+1) = \mathcal{H} \otimes_{\mathbb{K}} \operatorname{IterTensor}(\mathbb{K}, \mathcal{H}, n)$ definitionally.</li>
-</ol>
+<div class="thm-env thm-definition">
+For a tuple $f : \mathrm{Fin}\,n \to h$, the <em>elementary tensor</em> $\mathrm{elemTensor}(f) \in h^{\otimes n}$ is defined recursively by
+$$\mathrm{elemTensor}_0(f) = \mathrm{up}(1), \qquad \mathrm{elemTensor}_{n+1}(f) = f(0) \otimes_{\mathbb K} \mathrm{elemTensor}_n(\mathrm{tail}\,f),$$
+so that informally $\mathrm{elemTensor}(f) = f(0) \otimes f(1) \otimes \cdots \otimes f(n-1) \otimes 1$.
 </div>
 
-<div class="thm-proof">
-All four statements reduce to <code>rfl</code> after <code>Nat.rec</code> unfolds and the <code>TensorWithIPS</code> projections are applied. The explicit <code>example</code> declarations in the file act as regression tests: any future change to the definition that breaks definitional equality at $n = 0, 1, 2$ would cause these checks to fail at elaboration time.
-</div>
-
-<p>A consequence worth emphasizing: the iterated power is <em>left-associated</em> (or, more precisely, right-associated depending on reading direction — the new tensor factor $\mathcal{H}$ is added on the <em>left</em> at each step). Thus</p>
-
-<p>$$\mathcal{H}^{\otimes n} \cong \mathcal{H} \otimes (\mathcal{H} \otimes (\mathcal{H} \otimes \cdots \otimes (\mathcal{H} \otimes \mathbb{K})))$$</p>
-
-<p>with parentheses nested to the right. The associator $(\mathcal{H} \otimes \mathcal{H}) \otimes \mathcal{H} \cong \mathcal{H} \otimes (\mathcal{H} \otimes \mathcal{H})$ is an isometric isomorphism at the level of Hilbert spaces (Folland §7.3), so this convention is harmless up to unitary equivalence. It is, however, asymmetric with respect to the natural $\mathfrak{S}_n$-action permuting tensor factors, and the symmetrization map required for bosonic Fock space must be built explicitly rather than inherited from a manifestly-symmetric definition.</p>
-
-<h2>4. The Inner Product on Elementary Tensors</h2>
-
-<p>Though the formula is inherited rather than proved from scratch in this module (it is supplied by the binary <code>TensorProduct.InnerProductSpace</code> instance applied recursively), it is worth recording what inner product the construction produces, since downstream positivity arguments depend on it.</p>
+<p>The foundational computational lemma is that the inner product of two elementary tensors is the product of the factorwise inner products. This is the formal incarnation of $\langle a\otimes b, c\otimes d\rangle = \langle a,c\rangle\langle b,d\rangle$ iterated $n$ times.</p>
 
 <div class="thm-env thm-theorem">
-Let $\phi_1, \ldots, \phi_n, \psi_1, \ldots, \psi_n \in \mathcal{H}$. Then the elementary tensor
-$$\phi_1 \otimes \phi_2 \otimes \cdots \otimes \phi_n \otimes 1 \in \operatorname{IterTensor}(\mathbb{K}, \mathcal{H}, n)$$
-(where the trailing $1 \in \operatorname{ULift}_{u_h} \mathbb{K}$ is the scalar unit) satisfies
-$$\langle \phi_1 \otimes \cdots \otimes \phi_n \otimes 1,\ \psi_1 \otimes \cdots \otimes \psi_n \otimes 1 \rangle = \prod_{i=1}^n \langle \phi_i, \psi_i \rangle.$$
+For all $n$ and all $f, g : \mathrm{Fin}\,n \to h$,
+$$\bigl\langle \mathrm{elemTensor}(f),\ \mathrm{elemTensor}(g)\bigr\rangle \;=\; \prod_{i=0}^{n-1} \langle f(i),\, g(i)\rangle.$$
 </div>
 
 <div class="thm-proof">
-Induction on $n$. The base case $n = 0$ reduces to the inner product on $\operatorname{ULift}_{u_h} \mathbb{K}$, which by construction satisfies $\langle \operatorname{up}(a), \operatorname{up}(b) \rangle = \overline{a} \cdot b$, agreeing with the empty product (equal to $1$) after the scalar normalization. For the inductive step, by the defining property of <code>TensorProduct.InnerProductSpace</code>, for any $\phi, \psi \in \mathcal{H}$ and $u, v \in \operatorname{IterTensor}(\mathbb{K}, \mathcal{H}, n)$,
-$$\langle \phi \otimes u, \psi \otimes v \rangle = \langle \phi, \psi \rangle \cdot \langle u, v \rangle.$$
-Applying this with $u = \phi_2 \otimes \cdots \otimes \phi_n \otimes 1$ and $v = \psi_2 \otimes \cdots \otimes \psi_n \otimes 1$ and invoking the inductive hypothesis on the tail yields the claim.
+By induction on $n$. For $n = 0$, both elementary tensors equal $\mathrm{up}(1)$, and the empty product is $1$; the rewrite <code>ULift.inner_up</code> reduces the goal to $\langle 1, 1\rangle_{\mathbb K} = 1$, which is immediate. For the inductive step, unfold both elementary tensors to $f(0) \otimes \mathrm{elemTensor}(\mathrm{tail}\,f)$ and $g(0) \otimes \mathrm{elemTensor}(\mathrm{tail}\,g)$. Applying the binary identity <code>TensorProduct.inner_tmul</code> gives
+$$\langle f(0), g(0)\rangle \cdot \bigl\langle \mathrm{elemTensor}(\mathrm{tail}\,f),\ \mathrm{elemTensor}(\mathrm{tail}\,g)\bigr\rangle.$$
+The induction hypothesis rewrites the second factor as $\prod_{i} \langle (\mathrm{tail}\,f)(i),(\mathrm{tail}\,g)(i)\rangle$, and <code>Fin.prod_univ_succ</code> splits the target product over $\mathrm{Fin}(n+1)$ as the $i=0$ term times the product over the tail. The two sides then agree by <code>rfl</code>.
 </div>
 
-<p>This formula is the content of Reed–Simon Proposition X.7.1 transcribed into Lean, modulo the universe-lift bureaucracy introduced to make the recursion well-typed.</p>
+<h2>3. Symmetrization, antisymmetrization, and Gram permanents/determinants</h2>
 
-<h2>5. Elementary Tensors and the Symmetrization Bridge</h2>
+<p>The physics enters through two averaging operators over the symmetric group $S_n = \mathrm{Equiv.Perm}(\mathrm{Fin}\,n)$. The symmetrized tensor realizes the (unnormalized) projection onto the bosonic sector, the antisymmetrized tensor the fermionic sector.</p>
 
-<p>The file concludes with the beginning of a definition</p>
+<div class="thm-env thm-definition">
+For $f : \mathrm{Fin}\,n \to h$,
+$$S(f) := \sum_{\sigma \in S_n} \mathrm{elemTensor}(f \circ \sigma), \qquad A(f) := \sum_{\sigma \in S_n} \operatorname{sgn}(\sigma)\, \mathrm{elemTensor}(f \circ \sigma),$$
+denoted <code>symTensor</code> and <code>antiTensor</code> respectively, where $\operatorname{sgn}(\sigma) \in \{\pm 1\} \subset \mathbb{Z}$ is cast into $\mathbb{K}$.
+</div>
 
-<p>$$\operatorname{elemTensor} : (\operatorname{Fin}\,n \to \mathcal{H}) \to \operatorname{IterTensor}(\mathbb{K}, \mathcal{H}, n),$$</p>
+<p>The central identities compute the inner products of these objects. They are the bridge from the abstract combinatorial Gram forms used in <code>FockSpace.lean</code> to genuine norm-squares in a Hilbert space.</p>
 
-<p>sending a tuple $(f_0, f_1, \ldots, f_{n-1})$ to the elementary tensor $f_0 \otimes f_1 \otimes \cdots \otimes f_{n-1} \otimes 1$. This map is the computational kernel of the symmetrization operator</p>
+<div class="thm-env thm-theorem">
+<strong>(Boson identity.)</strong> For all $f, g : \mathrm{Fin}\,n \to h$,
+$$\bigl\langle S(f),\, S(g)\bigr\rangle \;=\; n! \cdot \sum_{\rho \in S_n} \prod_{i=0}^{n-1} \langle f(i),\, g(\rho(i))\rangle.$$
+The sum on the right is the <em>permanent</em> of the single-particle Gram matrix $G_{ij} = \langle f(i), g(j)\rangle$.
+</div>
 
-<p>$$S_n : \mathcal{H}^{\otimes n} \to \mathcal{H}^{\otimes n}, \qquad S_n(\phi_1 \otimes \cdots \otimes \phi_n) := \frac{1}{n!} \sum_{\sigma \in \mathfrak{S}_n} \phi_{\sigma(1)} \otimes \cdots \otimes \phi_{\sigma(n)},$$</p>
+<div class="thm-proof">
+Expand both symmetrized tensors and distribute the inner product over the two sums using <code>sum_inner</code> and <code>inner_sum</code>, then apply the product-of-inner-products identity of §2 to each pair of elementary tensors. This yields
+$$\sum_{\sigma \in S_n}\ \sum_{\tau \in S_n}\ \prod_{i} \langle f(\sigma(i)),\, g(\tau(i))\rangle.$$
+The decisive step is a reindexing of the inner double sum. Fix $\sigma$ and substitute $\tau = \rho \cdot \sigma$ via the bijection <code>Equiv.mulRight σ</code> on $S_n$ (justified by <code>Equiv.sum_comp</code>). Under this substitution $\tau(i) = \rho(\sigma(i))$, so the product becomes $\prod_i \langle f(\sigma(i)), g(\rho(\sigma(i)))\rangle$; relabeling $j = \sigma(i)$ via <code>Equiv.prod_comp</code> turns this into $\prod_j \langle f(j), g(\rho(j))\rangle$, which is independent of $\sigma$. The inner sum is thereby shown equal to $\sum_{\rho} \prod_j \langle f(j), g(\rho(j))\rangle$ for every $\sigma$, and summing the constant over $\sigma \in S_n$ multiplies it by $|S_n| = n!$.
+</div>
 
-<p>whose image is the bosonic $n$-particle sector $\operatorname{Sym}^n \mathcal{H}$ of Fock space. The critical identity driving the positivity of the bosonic inner product is</p>
+<div class="thm-env thm-theorem">
+<strong>(Fermion identity.)</strong> For all $f, g : \mathrm{Fin}\,n \to h$,
+$$\bigl\langle A(f),\, A(g)\bigr\rangle \;=\; n! \cdot \sum_{\rho \in S_n} \operatorname{sgn}(\rho)\, \prod_{i=0}^{n-1} \langle f(i),\, g(\rho(i))\rangle \;=\; n! \cdot \det\bigl(\langle f(p), g(q)\rangle\bigr)_{p,q}.$$
+</div>
 
-<p>$$\langle S_n(\phi_1 \otimes \cdots \otimes \phi_n), S_n(\psi_1 \otimes \cdots \otimes \psi_n) \rangle = \frac{1}{n!} \operatorname{perm}\bigl(\langle \phi_i, \psi_j \rangle_{i,j}\bigr),$$</p>
+<div class="thm-proof">
+The expansion proceeds as in the boson case, but each elementary-tensor pair now carries a factor $\overline{\operatorname{sgn}(\sigma)}\,\operatorname{sgn}(\tau)$. Since $\operatorname{sgn}(\sigma) = \pm 1$ is the image of a unit of $\mathbb{Z}$, it is real and self-conjugate; the lemma <code>hstar</code> establishes $\overline{(\operatorname{sgn}\sigma : \mathbb K)} = (\operatorname{sgn}\sigma : \mathbb K)$ by writing the cast as $(\operatorname{sgn}\sigma : \mathbb R)\cdot 1$ and pushing the star through. After the same reindexing $\tau = \rho\cdot\sigma$, multiplicativity of the sign gives $\operatorname{sgn}(\sigma)\,\operatorname{sgn}(\rho\cdot\sigma) = \operatorname{sgn}(\sigma)^2\,\operatorname{sgn}(\rho) = \operatorname{sgn}(\rho)$, since $\operatorname{sgn}(\sigma)^2 = 1$ (verified by case analysis on the unit via <code>Int.units_eq_one_or</code>). The inner sum again becomes $\sigma$-independent, equal to $\sum_\rho \operatorname{sgn}(\rho)\prod_j \langle f(j), g(\rho(j))\rangle$, and summation over $\sigma$ contributes the factor $n!$. The recognition of this sum as a determinant is recorded separately: via <code>Matrix.det_transpose</code> and <code>Matrix.det_apply</code>, the Leibniz expansion $\det(M^{\mathsf T}) = \sum_\sigma \operatorname{sgn}(\sigma)\prod_p M_{p,\sigma(p)}$ matches the permutation sum entry-for-entry, so the two forms agree by <code>rfl</code>.
+</div>
 
-<p>where $\operatorname{perm}$ denotes the matrix permanent. Because permanents of Gram matrices are non-negative real when $\mathcal{H}$ is an inner product space — the content of the downstream <code>PermanentPosSemidef</code> module — this identity implies the positive semi-definiteness of the bosonic Fock inner product. The present file is the structural prerequisite: without a genuine $\operatorname{InnerProductSpace}$ instance on $\mathcal{H}^{\otimes n}$, neither side of the identity would type-check in Lean.</p>
+<h2>4. Positivity of the meta-Gram quadratic forms</h2>
 
-<h2>6. Relation to Mathlib's PiTensorProduct</h2>
+<p>The payoff of the two identities above is positive semidefiniteness of the higher-order Gram forms — the property that ultimately certifies the Fock-space inner products are inner products. The argument is the classical one: a permanent (resp. signed determinant) Gram form is, up to the positive factor $n!$, the norm-squared of an honest vector in the Hilbert space $h^{\otimes n}$.</p>
 
-<p>Mathlib's <code>PiTensorProduct</code> over an index type $\iota$ and a family $(M_i)_{i \in \iota}$ of $\mathbb{K}$-modules gives the universal multilinear object $\bigotimes_{i \in \iota} M_i$. Taking $\iota = \operatorname{Fin}\,n$ and $M_i = \mathcal{H}$ for all $i$ yields a <em>symmetric</em> (in the sense of treating all factors equally) candidate for $\mathcal{H}^{\otimes n}$. However, Mathlib v4.30 does not supply an <code>InnerProductSpace</code> instance on <code>PiTensorProduct</code>, and supplying one requires a nontrivial argument: the universal multilinear map out of $(\mathcal{H})^n$ must be shown to factor through a form that descends to a positive-definite Hermitian form on the tensor product.</p>
+<div class="thm-env thm-theorem">
+<strong>(Boson meta-Gram positivity.)</strong> For any finite family $f : \mathrm{Fin}\,d \to (\mathrm{Fin}\,n \to h)$ and coefficients $c : \mathrm{Fin}\,d \to \mathbb K$,
+$$0 \;\le\; \operatorname{Re}\!\left( n! \cdot \sum_{i,j} \overline{c_i}\,c_j \sum_{\rho \in S_n} \prod_{k} \bigl\langle f_i(k),\, f_j(\rho(k))\bigr\rangle\right).$$
+</div>
 
-<p>The present construction trades symmetry for tractability. It is definitionally a nested sequence of binary tensor products, so every structural property — normedness, completeness (at the algebraic level), the inner product formula — is inherited from Mathlib's binary <code>TensorProduct.InnerProductSpace</code> by a one-step typeclass resolution at each level of the recursion. An isometric isomorphism</p>
+<div class="thm-proof">
+Set $Y := \sum_{i} c_i\, S(f_i) \in h^{\otimes n}$. By the inner-product axioms, $0 \le \operatorname{Re}\langle Y, Y\rangle$ (the lemma <code>inner_self_nonneg</code>). Expanding $\langle Y, Y\rangle$ by sesquilinearity — <code>sum_inner</code>, <code>inner_sum</code>, <code>inner_smul_left</code>, <code>inner_smul_right</code> — and applying the boson identity to each pair $\langle S(f_i), S(f_j)\rangle$ gives
+$$\langle Y, Y\rangle = n! \cdot \sum_{i,j} \overline{c_i}\,c_j \sum_{\rho} \prod_k \langle f_i(k), f_j(\rho(k))\rangle,$$
+where $\overline{c_i}$ arises from <code>starRingEnd</code> applied to $c_i$ on the conjugate-linear left slot. The factor $n!$ is pulled out of the double sum by <code>Finset.mul_sum</code>. Substituting this equality into $0 \le \operatorname{Re}\langle Y, Y\rangle$ yields the claim.
+</div>
 
-<p>$$\operatorname{IterTensor}(\mathbb{K}, \mathcal{H}, n) \cong \bigotimes_{i \in \operatorname{Fin}\,n} \mathcal{H}$$</p>
+<p>Dividing out the strictly positive integer $n! = |S_n|$ — using that $\operatorname{Re}((n!)z) = n!\,\operatorname{Re}(z)$ for the real scalar $n!$, together with <code>Fintype.card_pos</code> — gives the factor-free form <code>gramPerm_quadForm_re_nonneg</code> that is directly applicable downstream, and specializing to a single tuple ($d=1$, $c \equiv 1$) yields $0 \le \operatorname{Re}\sum_\rho \prod_k \langle f(k), f(\rho(k))\rangle$, i.e. nonnegativity of the diagonal Gram permanent. The fermion sector is developed in perfect parallel — <code>fermionGramDet_quadForm_re_nonneg</code> and its factor-free and single-tuple corollaries — using $A$ in place of $S$ and the signed identity. Both families are also proved in a <code>Fintype</code>-indexed generalization, replacing the index $\mathrm{Fin}\,d$ by an arbitrary finite type $\alpha$; the proof is verbatim, and this version is what call sites with naturally-indexed families prefer.</p>
 
-<p>exists and could be proved as a separate lemma (it is a variant of Folland Theorem 7.16), but for the purposes of the PhysProof Fock-space machinery it is not needed: all downstream consumers can be written against the iterated construction directly.</p>
+<h2>5. The alternating property and the lifts to PiTensor and exterior powers</h2>
 
-<h2>7. Downstream Consumers</h2>
+<p>Beyond the positivity results, the module establishes the structural facts needed to factor these maps through Mathlib's universal tensor constructions. The key algebraic lemma is that antisymmetrization annihilates tuples with a repeated vector.</p>
 
-<p>The <code>IterTensor</code> module is a pure infrastructure piece — zero <code>sorry</code>s, zero open declarations — and its consumers are the Fock-space and symmetric-power modules tracked in <code>Axioms/MathLibDebt.lean</code>. Three specific uses are already planned or in flight:</p>
+<div class="thm-env thm-lemma">
+<strong>(Alternation.)</strong> If $f(i) = f(j)$ for distinct indices $i \ne j$, then $A(f) = 0$.
+</div>
 
-<p><strong>PermanentPosSemidef.</strong> The matrix permanent of a Gram matrix $M_{ij} = \langle f_i, f_j \rangle$ is non-negative real. The standard proof realizes $n! \cdot \operatorname{perm}(M)$ as the squared norm of a symmetrized vector in $\mathcal{H}^{\otimes n}$; this requires the inner product on $\mathcal{H}^{\otimes n}$ that <code>IterTensor</code> provides.</p>
+<div class="thm-proof">
+The sum defining $A(f)$ is shown to vanish by the involution method (<code>Finset.sum_involution</code>) pairing each permutation $\sigma$ with $\tau \cdot \sigma$, where $\tau = \mathrm{swap}(i,j)$. Because $f(i) = f(j)$, the swap acts trivially after composition: $f \circ (\tau\cdot\sigma) = f\circ\sigma$ pointwise, by <code>Equiv.apply_swap_eq_self</code>. Meanwhile $\operatorname{sgn}(\tau\cdot\sigma) = -\operatorname{sgn}(\sigma)$ since $\operatorname{sgn}(\mathrm{swap}(i,j)) = -1$ (using $i \ne j$). Thus the two paired summands are $\operatorname{sgn}(\sigma)\cdot v$ and $-\operatorname{sgn}(\sigma)\cdot v$ for the same elementary tensor $v$, and cancel. The pairing is fixed-point-free ($\mathrm{swap}(i,j)\cdot\sigma = \sigma$ would force $i = j$) and involutive, discharging the hypotheses of <code>Finset.sum_involution</code>.
+</div>
 
-<p><strong>FockSpace.bosonSym_re_inner_nonneg.</strong> The bosonic symmetric Fock sector, realized as the image of $S_n$, has a positive semi-definite inner product. The proof is a direct corollary of <code>PermanentPosSemidef</code> once the symmetrization map into <code>IterTensor</code> is constructed.</p>
+<p>This lemma upgrades the multilinear packaging <code>antiTensorMulti</code> to a genuine <code>AlternatingMap</code> $\mathrm{antiAlt} : h^{[\wedge^{\mathrm{Fin}\,n}]} \to_{\mathbb K} h^{\otimes n}$. Through the universal property of the exterior power (<code>exteriorPower.alternatingMapLinearEquiv</code>) it then factors as a linear map</p>
 
-<p><strong>SymmetricPower and ExteriorPower IPS axioms.</strong> Mathlib's <code>SymmetricPower</code> and <code>ExteriorPower</code> have no <code>InnerProductSpace</code> instance. The PhysProof plan is to define them as subspaces of <code>IterTensor</code> (the image of the symmetrization / antisymmetrization projector, respectively) and inherit the IPS instance by restriction, removing the corresponding axioms from the <code>MathLibDebt</code> tracker.</p>
+$$\mathrm{antiExtLift} : \textstyle\bigwedge_{\mathbb K}^{\,n} h \;\longrightarrow_{\mathbb K}\; h^{\otimes n}, \qquad \mathrm{antiExtLift}(\iota_{\wedge}(f)) = A(f).$$
 
-<p>In the larger trajectory toward Yang-Mills, the Fock space $\mathcal{F}(\mathcal{H}) = \bigoplus_n \mathcal{H}^{\otimes n}$ is the arena in which the free gauge-field Hilbert space is constructed before interactions are turned on. Any rigorous formalization must eventually produce creation and annihilation operators $a^*(\phi), a(\phi)$ on $\mathcal{F}(\mathcal{H})$ satisfying the canonical commutation (resp. anticommutation) relations, and the domain calculations that make these operators self-adjoint on suitable cores all take place in the algebraic direct sum of iterated tensor powers. The construction in this file is the lowest layer of that tower.</p>
+<p>In parallel, <code>elemTensor</code>, $S$, and $A$ are each packaged as multilinear maps and lifted, via <code>PiTensorProduct.lift</code>, to linear maps <code>elemMap</code>, <code>symMap</code>, <code>antiMap</code> out of the $n$-ary <code>PiTensorProduct</code> $\bigotimes_{\mathbb K}^{\,n} h$ into $h^{\otimes n}$; the lemma <code>elemTensorMulti_apply</code> (proved by induction, using <code>LinearMap.uncurryLeft</code> at the inductive step) certifies that the multilinear packaging agrees with the recursive definition, so the <code>_tprod</code> evaluation lemmas hold by reduction. The inner-product identities of §3 transport to these lifts (<code>inner_symMap_tprod</code>, <code>inner_antiMap_tprod</code>), and full sesquilinear expansion lemmas on the images are recorded. Finally, the section <code>tensorToExt</code> constructs the lift of $\iota_{\wedge}$ through $\bigotimes^n h$, the $n!$-section of Mathlib's <code>exteriorPower.toTensorPower</code> whose composition gives $n!\cdot\mathrm{id}$, the foundation for retiring the <code>antiExtLift_injective</code> entry of the Mathlib-debt ledger in characteristic zero.</p>
 
-<h2>8. Summary</h2>
+<h2>6. Significance for the Yang–Mills program</h2>
 
-<p>We have formalized the $n$-fold iterated tensor power of a Hilbert space with itself as an inner product space in Lean 4 / Mathlib, filling a gap between the binary <code>TensorProduct.InnerProductSpace</code> and the unindexed <code>PiTensorProduct</code>. The key technical device is a bundled <code>TensorWithIPS</code> carrier that propagates type, norm, and inner product through a <code>Nat.rec</code> recursion in lock-step, circumventing the circular typeclass-resolution problem that blocks the naive definition. The resulting iterated tensor unfolds definitionally at each finite level, carries a canonical inner product satisfying the product formula on elementary tensors, and serves as the structural foundation for the PhysProof bosonic/fermionic Fock-space and permanent-positivity modules.</p>
+<p>The module is deliberately less symmetric than a category-theoretic $n$-fold tensor power: it is left-associated, $h \otimes (h \otimes (h \otimes \cdots))$, rather than a coend over orderings. That asymmetry is a feature, not a bug — it is exactly what buys a concrete, recursively computable Hilbert structure with definitional unfolding at each layer, which is what the symmetrization and antisymmetrization arithmetic requires. The permanent and determinant identities it furnishes are the precise objects that drive the positivity of the bosonic and fermionic Fock-space inner products: the meta-Gram matrix $M_{ij} = \mathrm{bosonGramPerm}(f_i, f_j)$ is, up to the factor $1/n!$, a genuine Gram matrix in the Hilbert space $h^{\otimes n}$, hence positive semidefinite, which unblocks <code>bosonSym_re_inner_nonneg</code> and its fermionic analogue. Those, in turn, certify that the second-quantized field operators act on a true Hilbert space — the non-negotiable substrate on which any rigorous construction of the Yang–Mills Hilbert space, and ultimately the mass-gap argument, must rest. By extending Mathlib's binary base case upward along $\mathbb{N}$ without surrendering the Hilbert structure, <code>IteratedTensor.lean</code> converts what was an axiomatized placeholder into a fully verified theorem, with no remaining proof obligations.</p>
 
 <h2>References</h2>
-
 <ol>
-<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics II: Fourier Analysis, Self-Adjointness</em>, Academic Press (1975), Chapter X.7. Available at <a href="https://www.sciencedirect.com/book/9780125850025/fourier-analysis-selfadjointness">sciencedirect.com</a>.</li>
-<li>G. B. Folland, <em>A Course in Abstract Harmonic Analysis</em>, 2nd edition, CRC Press (2016), §7.3 on Hilbert tensor products and their induced inner products. DOI: <a href="https://doi.org/10.1201/b19172">10.1201/b19172</a>.</li>
-<li>The Mathlib4 Community, <em>Mathlib: <code>Analysis.InnerProductSpace.TensorProduct</code></em>. Provides the binary tensor-product inner-product-space instance used as the base case of this construction. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/TensorProduct.html">Documentation</a>.</li>
+<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics II: Fourier Analysis, Self-Adjointness</em>, Academic Press (1975). Chapter X.7: iterated tensor product inner product on Fock spaces. <a href="https://www.sciencedirect.com/book/9780125850025/fourier-analysis-selfadjointness">link</a></li>
+<li>G. B. Folland, <em>A Course in Abstract Harmonic Analysis</em>, 2nd ed., CRC Press (2016), §7.3: Hilbert tensor products and their induced inner products. doi:10.1201/b19172.</li>
+<li>The mathlib Community, <em>Mathlib, <code>Analysis.InnerProductSpace.TensorProduct</code></em> (module documentation) — the binary tensor-product inner product, the base case of this construction. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/TensorProduct.html">link</a></li>
+<li>S. Attal and A. Joye, <em>Weak coupling and continuous limits for repeated quantum interactions</em> / toy Fock space approximation (the vacuum-adapted viewpoint), arXiv:math/0703632 (2007).</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

@@ -81,221 +81,124 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Page-Wootters Time Emergence: The Moreva 2014 Photonic Realization</h2>
+<h2>Time from Entanglement: The Page–Wootters Mechanism and the Moreva 2014 Validation Benchmark</h2>
 
-<p>One of the most peculiar consequences of attempting to quantize general relativity is the so-called <em>problem of time</em>. In the canonical Wheeler-DeWitt formulation, the Hamiltonian constraint $\hat{H}\,|\Psi\rangle = 0$ annihilates the wavefunction of the universe, leaving no parameter against which states evolve. Taken at face value, the universe is frozen: nothing moves, nothing changes, no clocks tick. Yet our experience is manifestly temporal. How can a timeless equation describe a world in which time is the most obvious feature?</p>
+<p>One of the deepest fault lines in theoretical physics runs between quantum mechanics, in which time $t$ is an external parameter labelling the unitary flow $e^{-iHt/\hbar}$, and general relativity, in which time is a dynamical, coordinate-dependent feature of spacetime with no preferred role. When one attempts to quantize gravity canonically, the two views collide in the most dramatic possible way: the Hamiltonian, which in ordinary quantum mechanics <em>generates</em> time evolution, becomes a <em>constraint</em>. The wavefunction of the whole universe $|\Psi\rangle$ must satisfy the Wheeler–DeWitt equation</p>
 
-<p>Page and Wootters (1983) proposed a startlingly simple resolution. Partition the universe into a "clock" subsystem $C$ and a "rest" subsystem $R$, and entangle the two. For an observer who has access to the entire joint state, nothing evolves — the global wavefunction is genuinely stationary. But an observer who measures only the clock, post-selecting each clock outcome, finds that the conditional state of $R$ obeys the Schrödinger equation with respect to the clock's eigenvalue. Time, in this picture, is neither fundamental nor absolute. It is a <em>conditional</em> observable, manufactured by entanglement.</p>
+$$\hat{H}\,|\Psi\rangle = 0,$$
 
-<p>For thirty years the Page-Wootters mechanism remained a theoretical curiosity, debated for its formal consistency but never tested. In 2014, Moreva and collaborators at INRiM Torino performed a beautiful tabletop realization using two polarization-entangled photons. One photon's polarization angle $\theta_C$ played the clock; the other photon's polarization carried the "rest". Conditioning on $\theta_C$ revealed Malus-law fringes $\cos^2((\theta_R-\theta_C)/2)$ in the partner photon — apparent evolution. Tracing out the clock yielded a fully mixed state — apparent stationarity. The <em>same</em> quantum state exhibited evolution to the external observer and timelessness to the internal one, depending only on the observer's relation to the clock.</p>
+<p>which says that the global state is annihilated by the Hamiltonian — it does not evolve at all. The universe, taken as a whole, is frozen. This is the celebrated <em>problem of time</em>: if the total state never changes, where does the manifest dynamics of everyday physics come from?</p>
 
-<p>This module formalizes the three quantitative benchmarks of the Moreva experiment as PhysProof <code>Measurement</code> objects: the external-observer fringe visibility $V_{\text{ext}} = 0.85 \pm 0.10$, the internal-observer stationarity fidelity $F_{\text{int}} = 0.95 \pm 0.05$, and the theoretical QM ceiling $V_{\text{QM}} = 1$. Each is wrapped as a <code>TestablePrediction</code> instance with a Popper-style falsifier, and a "long-chain" consistency theorem certifies that both observer perspectives respect the QM ceiling at one-sigma. The file contains zero <code>sorry</code>s and no axioms beyond Lean's kernel.</p>
+<p>This module formalizes a strikingly economical answer, proposed by Don Page and William Wootters in 1983: time is not fundamental but <em>emergent</em>, an artifact of the correlations between a subsystem we choose to call a "clock" and the rest of the universe. A globally static state can look perfectly dynamical from the inside, provided one conditions on the clock. The remarkable conceptual move is that nothing actually evolves; rather, the timeless global state encodes, all at once, the entire history of a conditional state, and "now" is simply a particular value of the clock observable. The present file does not attempt to derive this mechanism from a fundamental theory of quantum gravity. Instead, in the spirit of PhysProof's <span style="font-variant: small-caps;">Validation</span> layer, it pins the construction against a real laboratory benchmark — the 2014 photonic experiment of Moreva and collaborators — and certifies, with zero <code>sorry</code>s, that the formalized Page–Wootters picture is quantitatively consistent with what was measured.</p>
 
-<h2>1. Physical Background: Time from Entanglement</h2>
+<h2>1. The Page–Wootters Construction</h2>
 
-<p>The Page-Wootters construction begins with the Hamiltonian constraint of canonical quantum gravity,</p>
+<p>The starting point is a factorization of the global Hilbert space into a clock and the rest,</p>
 
-$$\hat{H}_{\text{tot}}\,|\Psi\rangle = (\hat{H}_C + \hat{H}_R)\,|\Psi\rangle = 0,$$
+$$\mathcal{H} = \mathcal{H}_C \otimes \mathcal{H}_R,$$
 
-<p>where $\hat{H}_C$ acts on a clock Hilbert space $\mathcal{H}_C$ and $\hat{H}_R$ on a "rest" Hilbert space $\mathcal{H}_R$. Solutions to this constraint can be written formally as superpositions over a continuous clock parameter:</p>
+<p>together with a constraint Hamiltonian of the form $\hat{H} = \hat{H}_C \otimes \mathbb{1}_R + \mathbb{1}_C \otimes \hat{H}_R$. One seeks a physical state in the kernel of $\hat{H}$. Page and Wootters write it as a coherent superposition over clock eigenstates $|t\rangle_C$, each tagged with a correspondingly evolved state of the rest,</p>
 
-$$|\Psi\rangle = \int dt\;|t\rangle_C \otimes |\psi(t)\rangle_R, \qquad |\psi(t)\rangle_R = e^{-i\hat{H}_R t/\hbar}\,|\psi(0)\rangle_R,$$
+$$|\Psi\rangle = \int |t\rangle_C \otimes |\psi(t)\rangle_R \; dt, \qquad |\psi(t)\rangle_R = e^{-i \hat{H}_R t / \hbar}\,|\psi(0)\rangle_R.$$
 
-<p>where $|t\rangle_C$ are improper eigenstates of a clock observable $\hat{T}_C$ canonically conjugate to $\hat{H}_C$. The global state $|\Psi\rangle$ is annihilated by $\hat{H}_{\text{tot}}$ and is, in this precise sense, static.</p>
+<p>If the clock Hamiltonian $\hat{H}_C$ has $|t\rangle_C$ as (generalized) eigenstates conjugate to a "time operator," then $\hat{H}|\Psi\rangle = 0$: the global state is genuinely stationary. There is no external clock, no parameter ticking outside the universe. Yet the conditional state</p>
 
-<p>The Page-Wootters claim is operational: <em>conditional</em> probabilities recover ordinary quantum dynamics. For an observable $\hat{O}_R$ on $\mathcal{H}_R$ and a clock projector $\Pi_t = |t\rangle\langle t|_C \otimes \mathbb{1}_R$,</p>
+$$|\psi(t)\rangle_R = \frac{{}_C\langle t | \Psi\rangle}{\| {}_C\langle t | \Psi\rangle \|}$$
 
-$$\langle \hat{O}_R \rangle_t \;\equiv\; \frac{\langle \Psi |\, \Pi_t (\mathbb{1}_C \otimes \hat{O}_R) \Pi_t \,|\Psi\rangle}{\langle \Psi |\, \Pi_t \,|\Psi\rangle} \;=\; \langle \psi(t)|\, \hat{O}_R \,|\psi(t)\rangle.$$
+<p>obeys the Schrödinger equation $i\hbar\,\partial_t |\psi(t)\rangle_R = \hat{H}_R |\psi(t)\rangle_R$ exactly. Time evolution is recovered as a statement about <em>correlations</em>: how the state of $R$ is conditioned on the reading of $C$. This is the sense in which Page and Wootters titled their paper "Evolution without evolution."</p>
 
-<p>This is the Schrödinger picture in disguise. The external observer, by reading the clock, projects $|\Psi\rangle$ onto a definite value of $t$ and finds the rest in the corresponding evolved state $|\psi(t)\rangle_R$.</p>
+<p>The construction immediately splits the world into two observer perspectives, and it is precisely this duality that the present module encodes as a pair of complementary benchmarks.</p>
 
-<p>For the internal observer, on the other hand, the relevant state is the partial trace</p>
+<div class="thm-env thm-definition">
+<strong>(Internal versus external observer.)</strong> An <em>internal observer</em> is one whose own degrees of freedom are entangled with the clock, and who therefore has access only to the reduced state of the rest, $\rho_R = \operatorname{Tr}_C |\Psi\rangle\langle\Psi|$. Because $|\Psi\rangle$ is a fixed vector, $\rho_R$ is a fixed density operator: to the internal observer, the universe is <em>stationary</em>. An <em>external observer</em> is one who can read the clock — perform a measurement projecting onto $|t\rangle_C$ — and thereby post-select the conditional state $|\psi(t)\rangle_R$. To the external observer, the rest of the universe <em>evolves</em>.
+</div>
 
-$$\rho_R \;=\; \operatorname{Tr}_C |\Psi\rangle\langle\Psi| \;=\; \int dt\; |\psi(t)\rangle\langle\psi(t)|_R,$$
-
-<p>which is invariant under $\hat{H}_R$-generated evolution because the time integral averages over all phases. The reduced state is stationary: an observer with no access to the clock detects no dynamics.</p>
+<p>The same global state thus supports two mutually consistent but operationally distinct descriptions: frozen for the insider, dynamic for the outsider. The follow-up work of Giovannetti, Lloyd, and Maccone sharpened the operational content of the emergent time, tying the rate at which the conditional state $|\psi(t)\rangle_R$ becomes distinguishable from $|\psi(0)\rangle_R$ to the Mandelstam–Tamm energy–time bound $\Delta t \,\Delta E \gtrsim \pi\hbar/2$. In PhysProof this links the Page–Wootters file to the information-thermodynamic constructions: time is not merely <em>bounded</em> by an energy spread (Mandelstam–Tamm), it is <em>produced</em> by entanglement (Page–Wootters).</p>
 
 <h2>2. The Moreva 2014 Photonic Realization</h2>
 
-<p>Moreva et al. implemented this scheme with a polarization-entangled photon pair produced by spontaneous parametric down-conversion in a Bell state of the form</p>
+<p>The abstract construction acquired flesh in 2014, when Moreva, Brida, Gramegna, Giovannetti, Maccone, and Genovese realized it with two polarization-entangled photons at INRiM Torino. One photon plays the clock; the role of its "time" is taken by a polarization rotation angle $\theta_C$. The second photon plays the rest, its polarization encoding the evolving state. The entangled pair is prepared so that the joint polarization state is, with respect to the relevant rotation generator, an analogue of the static Wheeler–DeWitt state.</p>
 
-$$|\Psi\rangle_{\text{CR}} \;=\; \frac{1}{\sqrt{2}}\bigl(|H\rangle_C |H\rangle_R + |V\rangle_C |V\rangle_R\bigr),$$
+<p>The experiment then implements the two observer perspectives directly:</p>
 
-<p>with polarization angles $\theta_C, \theta_R$ measured by rotating-waveplate analyzers. The clock photon's measured polarization angle plays the role of the "time" variable; the rest photon's polarization plays the role of $|\psi(t)\rangle_R$.</p>
+<ul>
+<li><strong>External observer.</strong> Conditioning on the clock photon's polarization angle $\theta_C$ — i.e. post-selecting on a measured clock reading — reveals Malus-law oscillations $\cos^2\!\big((\theta_R - \theta_C)/2\big)$ in the rest photon. As $\theta_C$ is scanned, the rest photon's measured polarization traces out exactly the conditional "evolution" predicted by the Page–Wootters formula. The contrast of these fringes is the <em>external visibility</em> $V_{\mathrm{ext}}$, measured at $V_{\mathrm{ext}} \approx 0.85 \pm 0.10$.</li>
+<li><strong>Internal observer.</strong> Discarding the clock photon — tracing it out — leaves the reduced state of the rest photon. Measured at any clock angle, this state is found to be the same maximally-mixed, time-independent state: no oscillation, no evolution. The agreement with the stationary prediction is quantified by the <em>internal stationarity fidelity</em> $F \approx 0.95 \pm 0.05$.</li>
+</ul>
 
-<p>Conditioning on detection of the clock photon at angle $\theta_C$, the rest photon emerges in the rotated state $|\theta_C\rangle_R$, and a subsequent measurement at angle $\theta_R$ yields the Malus-law coincidence probability</p>
-
-$$P(\theta_R \mid \theta_C) \;=\; \cos^2\!\left(\frac{\theta_R - \theta_C}{2}\right).$$
-
-<p>This is the apparent dynamics seen by the external observer. The visibility of the resulting interference fringes,</p>
-
-$$V_{\text{ext}} \;\equiv\; \frac{P_{\max} - P_{\min}}{P_{\max} + P_{\min}},$$
-
-<p>is bounded by unity in the ideal quantum limit and was measured to be $0.85 \pm 0.10$ — comfortably above any classical visibility ceiling and within experimental tolerance of the QM prediction.</p>
-
-<p>Without conditioning, the reduced single-photon density matrix $\rho_R = \operatorname{Tr}_C |\Psi\rangle\langle\Psi|$ is maximally mixed:</p>
-
-$$\rho_R \;=\; \tfrac{1}{2}\bigl(|H\rangle\langle H| + |V\rangle\langle V|\bigr) \;=\; \tfrac{1}{2}\mathbb{1}.$$
-
-<p>This state is invariant under every unitary, hence under every Hamiltonian: it <em>is</em> stationary, in the strictest possible sense. The fidelity of the measured reduced state with this stationary prediction was $F_{\text{int}} = 0.95 \pm 0.05$.</p>
+<p>That a single prepared quantum state yields visible evolution under conditioning and perfect stasis without it is the operational heart of the Page–Wootters claim. Moreva's experiment is its first direct demonstration, and the visibility datum it produced also serves as the operational fourth vertex of the project's information-thermodynamic Tetrahedron.</p>
 
 <h2>3. Formalization in PhysProof</h2>
 
-<div class="thm-env thm-definition">
-<strong>Definition (External-observer visibility).</strong> The Moreva 2014 external visibility is the dimensionless <code>Measurement</code>
-$$V_{\text{ext}}^{\text{Moreva}} \;=\; \tfrac{85}{100} \;\pm\; \tfrac{10}{100},$$
-recorded as <code>moreva_2014_external_visibility</code> with DOI <code>10.1103/PhysRevA.89.052122</code>.
-</div>
+<p>Following the project's <code>TestablePrediction</code> idiom, the module publishes three measured (or theoretical) quantities as <code>Measurement</code> records carrying a central value, an uncertainty with an attached nonnegativity proof, and a physical <code>Dimension</code> — here uniformly <code>Dimension.dimensionless</code>, since visibilities and fidelities are pure numbers in $[0,1]$.</p>
 
 <div class="thm-env thm-definition">
-<strong>Definition (Internal-observer stationarity fidelity).</strong> The Moreva 2014 internal-observer stationarity fidelity is
-$$F_{\text{int}}^{\text{Moreva}} \;=\; \tfrac{95}{100} \;\pm\; \tfrac{5}{100},$$
-recorded as <code>moreva_2014_internal_stationarity_fidelity</code>.
+The three benchmark measurements are the rational literals
+$$V_{\mathrm{ext}} = \tfrac{85}{100} \pm \tfrac{10}{100}, \qquad F = \tfrac{95}{100} \pm \tfrac{5}{100}, \qquad V_{\mathrm{QM}} = 1 \pm 0,$$
+named respectively <code>moreva_2014_external_visibility</code>, <code>moreva_2014_internal_stationarity_fidelity</code>, and <code>page_wootters_qm_ceiling</code>. The first two are the external/internal data of Moreva et al.; the third is the exact theoretical ceiling of the Page–Wootters mechanism — perfect-coherence fringe visibility equal to unity.
 </div>
 
-<div class="thm-env thm-definition">
-<strong>Definition (Page-Wootters QM ceiling).</strong> The theoretical perfect-coherence visibility ceiling is
-$$V_{\text{QM}} \;=\; 1 \;\pm\; 0,$$
-recorded as <code>page_wootters_qm_ceiling</code>, citing Page &amp; Wootters (1983).
-</div>
+<p>Each benchmark is paired with a theoretical band via a <code>TestablePrediction</code> instance: the external visibility is asserted to lie in the high-coherence window $[0.5, 1]$, the internal fidelity in $[0.7, 1]$, and the QM ceiling in the degenerate interval $[1,1]$. The substantive content of the file is then a set of theorems certifying that each measurement is in fact consistent with its band, that the data respect the theoretical ceiling, and that a Popper-style falsification criterion is correctly triggered by hypothetical contradicting data. Because every numerical fact is a rational literal, all containment and inequality checks close by <code>norm_num</code>; the file carries zero <code>sorry</code>s and introduces no axioms beyond the Lean kernel.</p>
 
-<p>All three are tagged with <code>Dimension.dimensionless</code>, reflecting that fringe visibilities and fidelities are pure numbers in $[0,1]$.</p>
-
-<h2>4. Consistency Theorems</h2>
+<h3>3.1 Consistency theorems</h3>
 
 <div class="thm-env thm-theorem">
-<strong>Theorem (Central values).</strong> The central values satisfy
-$$V_{\text{ext}}^{\text{Moreva}} = \tfrac{85}{100}, \qquad F_{\text{int}}^{\text{Moreva}} = \tfrac{95}{100}, \qquad V_{\text{QM}} = 1.$$
+<strong>(Consistency of all three benchmarks.)</strong> Each Moreva benchmark is consistent with its Page–Wootters theoretical band: the external-visibility interval $[0.75, 0.95]$ lies in $[0.5,1]$, the internal-stationarity interval $[0.90, 1.00]$ lies in $[0.7,1]$, and the QM-ceiling point $\{1\}$ lies in $[1,1]$.
 </div>
 
 <div class="thm-proof">
-Immediate from the definitions by <code>simp</code>. These are the contents of <code>moreva_2014_external_visibility_value</code>, <code>moreva_2014_internal_stationarity_fidelity_value</code>, and <code>page_wootters_qm_ceiling_value</code>. <span class="qed"></span>
+For a <code>Measurement</code> with central value $\mu$ and uncertainty $\delta$, the predicate <code>consistentWith (Set.Icc a b)</code> unfolds, by <code>Measurement.consistentWith_Icc_iff</code>, to the conjunction $a \le \mu - \delta \;\wedge\; \mu + \delta \le b$. For the external visibility this is $0.5 \le 0.75$ and $0.95 \le 1$; for the internal fidelity, $0.7 \le 0.90$ and $1.00 \le 1$; for the ceiling, $1 \le 1$ and $1 \le 1$. Each is a true inequality between rationals, discharged by <code>norm_num</code> after unfolding the relevant definitions. These are the theorems <code>moreva2014ExternalVisibilityTest_consistent</code>, <code>moreva2014InternalStationarityTest_consistent</code>, and <code>pageWoottersQMCeilingTest_consistent</code>. $\qquad\blacksquare$
 </div>
 
+<p>Two secondary identity theorems record the elementary but physically meaningful facts that both Moreva central values sit strictly below the QM ceiling — $0.85 < 1$ and $0.95 < 1$, expressing that experimental imperfection cannot exceed the ideal coherence bound — and that both are strictly positive, witnessing genuine quantum behaviour where a fully classical (decohered) preparation would return a null.</p>
+
+<h3>3.2 The Popper falsifier</h3>
+
+<p>In keeping with the project's commitment to falsifiability, the module states the precise empirical condition under which the Page–Wootters framework would be rejected.</p>
+
 <div class="thm-env thm-theorem">
-<strong>Theorem (Measurements below the QM ceiling).</strong> Both Moreva central values lie strictly below the theoretical ceiling:
-$$V_{\text{ext}}^{\text{Moreva}} \;<\; V_{\text{QM}}, \qquad F_{\text{int}}^{\text{Moreva}} \;<\; V_{\text{QM}}.$$
+<strong>(Sub-coherence falsifier.)</strong> The external visibility measurement is <em>not</em> consistent with the half-line $(-\infty, 0.2]$. Equivalently: an external visibility at or below $0.2$ is incompatible with the Moreva datum and would falsify the high-coherence Page–Wootters prediction.
 </div>
 
 <div class="thm-proof">
-Unfolding the definitions reduces both inequalities to $\tfrac{85}{100} < 1$ and $\tfrac{95}{100} < 1$, which <code>norm_num</code> discharges. Physically, this is expected: any experimental realization is degraded by detector inefficiency, multi-photon noise, and waveplate misalignment, so the empirical visibility must lie below the ideal-coherence ceiling. <span class="qed"></span>
+Suppose, for contradiction, that <code>moreva_2014_external_visibility.consistentWith (Set.Iic (2/10))</code> held. The measurement's interval is $[0.75, 0.95]$, and its central value $0.85$ is a member of that interval (this is the general lemma <code>value_mem_interval</code>). Consistency with a set means the entire measurement interval is contained in that set, so in particular $0.85 \in (-\infty, 0.2]$, i.e. $0.85 \le 0.2$. This is false by <code>norm_num</code>, completing the contradiction. The theorem is <code>sub_coherence_visibility_falsified</code>. $\qquad\blacksquare$
 </div>
+
+<p>Physically, this encodes the statement that any quantum state with appreciable coherence must produce conditional fringes of visibility well above $0.2$; a measurement below that floor would indict either the experimental preparation (an effectively classical, decohered photon pair) or the Page–Wootters derivation itself. The Moreva central value of $0.85$ sits comfortably inside the allowed region, far from the falsification threshold.</p>
+
+<h3>3.3 The dual-observer witness and a four-step chain</h3>
+
+<p>The conceptual signature of Page–Wootters — one state, two observers — is captured by a witness theorem placing both Moreva central values in a common high-coherence band.</p>
 
 <div class="thm-env thm-theorem">
-<strong>Theorem (Strict positivity).</strong> Both Moreva measurements are strictly positive:
-$$0 \;<\; V_{\text{ext}}^{\text{Moreva}}, \qquad 0 \;<\; F_{\text{int}}^{\text{Moreva}}.$$
+<strong>(Dual-observer high-coherence witness.)</strong> Both the external visibility $0.85$ and the internal stationarity fidelity $0.95$ lie in the band $[0.5, 1]$. The same prepared quantum state therefore simultaneously plays the evolving role (external) and the static role (internal) within the single theory-expected window.
 </div>
 
-<div class="thm-proof">
-By <code>norm_num</code> after unfolding. The strict inequalities encode the non-trivial quantum content: a classical (decohered) photon pair would yield $V_{\text{ext}} \to 0$, and a non-entangled product state would yield $F_{\text{int}}$ far from the maximally-mixed prediction. The positivity witnesses are part of the certification that the experiment is operating in the genuinely quantum regime. <span class="qed"></span>
-</div>
-
-<h2>5. TestablePrediction Instances</h2>
-
-<p>Each measurement is wrapped as a <code>TestablePrediction</code> with an explicit theoretical bound encoded as a closed interval. The instances are anchored on uninhabited inductive marker types (<code>Moreva2014ExternalVisibilityTest</code> etc.) so that the typeclass mechanism can distinguish them without runtime data.</p>
+<p>A final composition theorem strengthens this from central values to $1\sigma$ upper edges, threading a four-step chain of named facts.</p>
 
 <div class="thm-env thm-lemma">
-<strong>Lemma (External-visibility consistency).</strong> The Moreva 2014 external-visibility interval $[0.75, 0.95]$ is contained in the Page-Wootters high-coherence band $[0.5, 1]$:
-$$\bigl[\,V_{\text{ext}}^{\text{Moreva}} - \delta_{\text{ext}},\; V_{\text{ext}}^{\text{Moreva}} + \delta_{\text{ext}}\,\bigr] \;\subseteq\; \bigl[\tfrac{1}{2},\, 1\bigr].$$
+<strong>(Dual-observer $1\sigma$-edge containment.)</strong> Both Moreva measurements, evaluated at their $1\sigma$ upper edges, respect the Page–Wootters QM ceiling:
+$$V_{\mathrm{ext}} + \delta_{\mathrm{ext}} = 0.85 + 0.10 = 0.95 \le 1, \qquad F + \delta_F = 0.95 + 0.05 = 1.00 \le 1.$$
 </div>
 
 <div class="thm-proof">
-Apply <code>Measurement.consistentWith_Icc_iff</code> to reduce containment of the central-value-plus-uncertainty interval inside $[\tfrac{1}{2}, 1]$ to the two endpoint inequalities $\tfrac{85}{100} - \tfrac{10}{100} \geq \tfrac{1}{2}$ and $\tfrac{85}{100} + \tfrac{10}{100} \leq 1$. Both close by <code>norm_num</code>. <span class="qed"></span>
+The chain assembles four established facts: (1) the ceiling value equals $1$ (<code>page_wootters_qm_ceiling_value</code>); (2) the external central value is $0.85$ (<code>moreva_2014_external_visibility_value</code>); (3) the internal central value is $0.95$ (<code>moreva_2014_internal_stationarity_fidelity_value</code>); and (4) the two uncertainties are $0.10$ and $0.05$ respectively, extracted by <code>simp</code>. Rewriting the goal with all five numerical identities reduces it to $0.95 \le 1$ and $1.00 \le 1$, both closed by <code>norm_num</code>. The internal case is the load-bearing instance: its upper edge <em>saturates</em> the ceiling exactly, $0.95 + 0.05 = 1$, so the bound is genuinely an inequality $\le$ rather than a strict one. This is <code>moreva_dual_observer_long_chain_via_qm_ceiling</code>. $\qquad\blacksquare$
 </div>
 
-<div class="thm-env thm-lemma">
-<strong>Lemma (Internal-stationarity consistency).</strong> The Moreva 2014 internal-stationarity interval $[0.90, 1.00]$ is contained in the Page-Wootters reduced-state-fidelity band $[0.7, 1]$.
-</div>
+<p>The saturation case is worth dwelling on physically: the internal observer's stationarity fidelity, pushed to the optimistic edge of its error bar, exactly reaches the perfect-coherence ceiling but never exceeds it. The formalization thus respects the theoretical bound at the tightest point where it could conceivably fail — a small but characteristic instance of the discipline the <span style="font-variant: small-caps;">Validation</span> layer imposes.</p>
 
-<div class="thm-proof">
-Same as the previous lemma, with $\tfrac{95}{100} - \tfrac{5}{100} = \tfrac{9}{10} \geq \tfrac{7}{10}$ and $\tfrac{95}{100} + \tfrac{5}{100} = 1 \leq 1$. The upper bound is saturated; this saturation will reappear in the long-chain theorem below. <span class="qed"></span>
-</div>
+<h2>4. Scope, Limitations, and Place in the Library</h2>
 
-<div class="thm-env thm-lemma">
-<strong>Lemma (QM-ceiling consistency).</strong> The QM ceiling measurement $1 \pm 0$ is consistent with the degenerate interval $\{1\} = [1, 1]$.
-</div>
+<p>It is essential to be precise about what this module does and does not establish. With zero <code>sorry</code>s, the formalized consistency between the Page–Wootters construction and the Moreva benchmark holds unconditionally <em>within the chosen model</em>: the rational-literal data lie in their declared bands, the data respect the QM ceiling, and the falsifier behaves as a falsifier should. What the file does <em>not</em> claim — and what would be a far harder undertaking — is a derivation of emergent time from a fully constraint-quantized theory of gravity, with a rigorous treatment of the (generically non-normalizable) clock eigenstates $|t\rangle_C$, the self-adjointness of a putative time operator, and the conditioning procedure as a genuine quantum measurement. Those questions, including the well-known subtleties raised by Kuchař and others about the consistency of the conditional probabilities, belong to the constructive layers above the validation tests.</p>
 
-<div class="thm-proof">
-Trivial: the central value is $1$, the uncertainty is $0$, and $[1, 1]$ contains exactly the point $1$. <span class="qed"></span>
-</div>
-
-<h2>6. The Popper Falsifier</h2>
-
-<p>A genuinely scientific prediction must be falsifiable: there must exist a measurable outcome that would, if observed, refute the framework. For the Page-Wootters mechanism, the natural falsifier is a near-zero external visibility. Any photon pair with appreciable quantum coherence should produce conditional Malus-law fringes with visibility well above any classical threshold; a measurement of, say, $V_{\text{ext}} \leq 0.2$ would indicate that either the photon pair has decohered into an effectively classical mixture (no entanglement-induced "time" to extract) or the Page-Wootters derivation itself is incorrect.</p>
-
-<div class="thm-env thm-theorem">
-<strong>Theorem (Sub-coherence visibility falsifier).</strong> The Moreva 2014 external-visibility measurement is <em>not</em> consistent with the half-line $(-\infty, \tfrac{1}{5}]$:
-$$\neg\,\bigl(V_{\text{ext}}^{\text{Moreva}} \in (-\infty,\, \tfrac{1}{5}]\bigr).$$
-</div>
-
-<div class="thm-proof">
-Suppose for contradiction that $V_{\text{ext}}^{\text{Moreva}}$ were consistent with $(-\infty, \tfrac{1}{5}]$. Then the central value $\tfrac{85}{100}$ would have to lie in this set, which contradicts $\tfrac{85}{100} > \tfrac{2}{10}$. The Lean proof applies <code>Measurement.value_mem_interval</code> to extract the central value from the consistency witness, then closes by <code>norm_num</code>. This theorem certifies that the Moreva measurement <em>could have</em> falsified Page-Wootters but did not. <span class="qed"></span>
-</div>
-
-<h2>7. The Dual-Observer Witness</h2>
-
-<p>The conceptual heart of the Page-Wootters mechanism is that <em>one</em> quantum state plays two complementary roles simultaneously: evolving for the external observer, static for the internal observer. The next theorem encodes this in PhysProof's rational-inequality calculus.</p>
-
-<div class="thm-env thm-theorem">
-<strong>Theorem (Dual-observer high coherence).</strong> Both Moreva central values lie in the common high-coherence band $[\tfrac{1}{2}, 1]$:
-$$V_{\text{ext}}^{\text{Moreva}} \in [\tfrac{1}{2}, 1] \quad\text{and}\quad F_{\text{int}}^{\text{Moreva}} \in [\tfrac{1}{2}, 1].$$
-</div>
-
-<div class="thm-proof">
-Direct evaluation: $\tfrac{85}{100} \in [\tfrac{1}{2}, 1]$ and $\tfrac{95}{100} \in [\tfrac{1}{2}, 1]$, both verified by <code>norm_num</code>. The conjunction certifies that the same experimental run, viewed through the two complementary post-selection strategies, produces values both safely in the regime where Page-Wootters predicts non-trivial dual-observer behavior. <span class="qed"></span>
-</div>
-
-<h2>8. Long-Chain Reasoning: Dual-Observer QM-Ceiling Containment</h2>
-
-<p>The capstone theorem of the module is a four-step composition linking the experimental measurements through the theoretical ceiling. It strengthens the strict inequality of Section 4 to a one-sigma upper-edge inequality covering both observer perspectives in a single statement.</p>
-
-<div class="thm-env thm-theorem">
-<strong>Theorem (Dual-observer long chain via QM ceiling).</strong> The one-sigma upper edges of both Moreva measurements respect the Page-Wootters QM ceiling:
-$$V_{\text{ext}}^{\text{Moreva}} + \delta_{\text{ext}} \;\leq\; V_{\text{QM}} \quad\text{and}\quad F_{\text{int}}^{\text{Moreva}} + \delta_{\text{int}} \;\leq\; V_{\text{QM}}.$$
-</div>
-
-<div class="thm-proof">
-The chain has four named steps.
-<br><br>
-<strong>Step 1.</strong> By <code>page_wootters_qm_ceiling_value</code>, $V_{\text{QM}} = 1$.
-<br>
-<strong>Step 2.</strong> By <code>moreva_2014_external_visibility_value</code>, the external central value is $\tfrac{85}{100}$, and the external uncertainty is $\tfrac{10}{100}$ by unfolding.
-<br>
-<strong>Step 3.</strong> By <code>moreva_2014_internal_stationarity_fidelity_value</code>, the internal central value is $\tfrac{95}{100}$, and the internal uncertainty is $\tfrac{5}{100}$ by unfolding.
-<br>
-<strong>Step 4.</strong> Substituting all five values, the two inequalities reduce to
-$$\tfrac{85}{100} + \tfrac{10}{100} \;=\; \tfrac{95}{100} \;\leq\; 1, \qquad \tfrac{95}{100} + \tfrac{5}{100} \;=\; 1 \;\leq\; 1,$$
-both discharged by <code>norm_num</code>. The internal inequality is a <em>saturation</em> case: the one-sigma upper edge of the stationarity fidelity exactly touches the QM ceiling. This is the load-bearing instance of the theorem — a strict inequality would be insufficient because the experimental upper edge genuinely reaches the theoretical maximum. <span class="qed"></span>
-</div>
-
-<p>The saturation case is physically significant. Fidelity is a true probability ($F \in [0,1]$), and the Page-Wootters reduced state is exactly stationary in the ideal limit, so $F_{\text{int}} \to 1$ as decoherence and detector imperfections vanish. The Moreva $1\sigma$ upper edge reaching unity reflects that experiment has approached the theoretical bound to within statistical resolution.</p>
-
-<h2>9. Context: Time as an Emergent Quantum Resource</h2>
-
-<p>The Page-Wootters mechanism reframes time not as a stage on which physics happens but as an <em>operational consequence</em> of entanglement. This sits in a triangle of related quantum-information results:</p>
-
-<ul>
-<li><strong>Mandelstam-Tamm energy-time inequality.</strong> The minimum time for a state $|\psi\rangle$ to evolve into an orthogonal state is $\tau \geq \pi\hbar/(2\Delta E)$. This bounds how fast time can pass given a fixed energy uncertainty.</li>
-<li><strong>Landauer's principle.</strong> Erasing one bit costs at least $k_B T \ln 2$ of dissipated energy. This bounds the thermodynamic cost of information.</li>
-<li><strong>Page-Wootters mechanism.</strong> Time itself emerges from entanglement between clock and rest. This <em>produces</em> time rather than bounding it.</li>
-</ul>
-
-<p>The Giovannetti-Lloyd-Maccone "Quantum time" framework (2015) tied these three threads together, showing that the operational meaning of "quantum time" in the Page-Wootters picture saturates the Mandelstam-Tamm bound for optimal clocks. The Moreva experiment is the empirical anchor of this entire conceptual chain.</p>
-
-<p>Within PhysProof, this module sits alongside the Bell, CHSH-loophole-free, and HBT-coherence validation files, all of which test non-classical correlations across <em>space</em>. The Page-Wootters file tests non-classical correlations across <em>time</em> — a distinct and complementary axis of quantum foundations. The dual-observer theorem above is the formal counterpart of the conceptual claim that a single quantum state can exhibit two mutually exclusive temporal characters depending on how it is interrogated.</p>
-
-<h2>10. Outlook</h2>
-
-<p>The Moreva 2014 demonstration was a proof-of-principle with polarization qubits and is therefore limited to a discrete, two-dimensional clock. Extending the scheme to continuous-variable clocks (genuine $\hat{T}_C$ with continuous spectrum), to clocks coupled to gravitational degrees of freedom, and to settings where the Wheeler-DeWitt constraint is dynamically generated rather than imposed by hand, are active research directions. From the PhysProof perspective, future modules will incrementally lift the rational-literal benchmark formalized here to operator-theoretic statements involving the actual conditional expectation $\langle \hat{O}_R \rangle_t$ and its derivation from the Hamiltonian constraint, eventually grounding the Page-Wootters mechanism in the Hilbert-space machinery developed elsewhere in the library.</p>
-
-<p>For now, the module's three benchmarks plus the long-chain dual-observer theorem provide a fully verified, axiom-free certification that the experimental status of the Page-Wootters mechanism — both the external "evolution" face and the internal "timelessness" face — is consistent with the theoretical predictions and falsifiable in the Popperian sense.</p>
+<p>Within PhysProof, this file occupies a distinctive niche. The Bell, CHSH, and Hanbury Brown–Twiss validation modules probe non-classical correlations across <em>space</em>; the Page–Wootters file probes non-classical correlations across <em>time</em>, a complementary axis of quantum foundations. It is also the operational counterpart to the information-thermodynamic triangle: where that construction bounds time by an energy spread through Mandelstam–Tamm, Moreva's experiment shows time being literally produced by entanglement. In bookkeeping terms, the module extends the <code>information_theory</code> domain from 17 to 20 entries, closing the final non-particle-physics domain gap and matching the size of the <code>quantum_gravity</code> domain exactly — a fitting symmetry, since the problem of time is where information theory and quantum gravity meet.</p>
 
 <h2>References</h2>
 
 <ol>
-<li>D. N. Page and W. K. Wootters, "Evolution without evolution: Dynamics described by stationary observables," <em>Phys. Rev. D</em> <strong>27</strong>, 2885 (1983). DOI: <a href="https://doi.org/10.1103/PhysRevD.27.2885">10.1103/PhysRevD.27.2885</a>.</li>
-<li>E. Moreva, G. Brida, M. Gramegna, V. Giovannetti, L. Maccone, and M. Genovese, "Time from quantum entanglement: an experimental illustration," <em>Phys. Rev. A</em> <strong>89</strong>, 052122 (2014). arXiv: <a href="https://arxiv.org/abs/1310.4691">1310.4691</a>. DOI: 10.1103/PhysRevA.89.052122.</li>
-<li>V. Giovannetti, S. Lloyd, and L. Maccone, "Quantum time," <em>Phys. Rev. D</em> <strong>92</strong>, 045033 (2015). arXiv: <a href="https://arxiv.org/abs/1504.04215">1504.04215</a>. DOI: 10.1103/PhysRevD.92.045033.</li>
+<li>D. N. Page and W. K. Wootters, "Evolution without evolution: Dynamics described by stationary observables," <em>Phys. Rev. D</em> <strong>27</strong>, 2885 (1983). DOI: 10.1103/PhysRevD.27.2885.</li>
+<li>E. Moreva, G. Brida, M. Gramegna, V. Giovannetti, L. Maccone, and M. Genovese, "Time from quantum entanglement: an experimental illustration," <em>Phys. Rev. A</em> <strong>89</strong>, 052122 (2014). arXiv:1310.4691; DOI: 10.1103/PhysRevA.89.052122.</li>
+<li>V. Giovannetti, S. Lloyd, and L. Maccone, "Quantum time," <em>Phys. Rev. D</em> <strong>92</strong>, 045033 (2015). arXiv:1504.04215; DOI: 10.1103/PhysRevD.92.045033.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

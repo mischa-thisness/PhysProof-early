@@ -81,281 +81,158 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Wheeler's Pregeometry Thesis: Spacetime from Information</h2>
+<h2>Wheeler's Pregeometry Thesis: Spacetime, Gravity, and Matter from Information</h2>
 
-<p>
-John Archibald Wheeler's "It from Bit" program constitutes perhaps the most radical foundational proposal in the history of physics: that spacetime itself—the arena in which all physical processes unfold—is not a fundamental entity but an emergent phenomenon arising from information-theoretic principles. In Wheeler's vision, every particle, every field of force, even the spacetime continuum derives its very existence from binary choices, from bits. This module, <code>PregeometryTarget.lean</code>, represents the capstone of the pregeometry phase of PhysProof. It assembles seven independent formal developments—causal sets, faithful embeddings, Regge calculus, tensor networks, locally covariant quantum field theory, Jacobson's thermodynamic derivation of gravity, and the Wheeler–DeWitt equation—into a single typed statement asserting that spacetime geometry emerges from information.
-</p>
+<p>"It from bit." With those three words John Wheeler proposed that every physical entity — every particle, every field, even the spacetime continuum itself — derives its existence from the answers to yes-or-no questions. Geometry is not the bedrock of physics but a derived quantity; underneath it lies a layer of pure relational information, and the metric, the curvature, the matter fields, and ultimately the observer all crystallize out of that informational substrate. This module is the capstone of PhysProof's pregeometry phase: it states Wheeler's full thesis as a single typed declaration in Lean 4 and assembles seventeen prior modules into one chain of reasoning. The ambition is enormous and the honesty required is correspondingly severe, so this paper is careful throughout to separate what the Lean kernel has actually verified from what the headline names merely promise.</p>
 
-<p>
-The physical motivation runs as follows. Bombelli, Lee, Meyer, and Sorkin (1987) proposed that the deep structure of spacetime is a locally finite partial order: a <em>causal set</em> in which the continuum manifold is replaced by a discrete collection of events equipped only with causal precedence relations. Malament's theorem establishes that the causal order of a strongly causal spacetime, together with volume information, suffices to reconstruct the Lorentzian metric up to conformal factor—so bits of causal information determine geometry. Independently, Jacobson (1995) showed that Einstein's field equations can be derived as an equation of state: if one assumes the Clausius relation $\delta Q = T\,dS$ for local Rindler horizons and that entropy is proportional to horizon area (the Bekenstein–Hawking formula), general relativity follows by thermodynamic reasoning. The holographic principle further constrains the picture, bounding the information content of a spatial region by its boundary area rather than its volume. Together, these results weave a narrative in which geometry, gravity, and matter all trace back to information.
-</p>
+<p>The thesis is organized as a four-link chain. <strong>Bits → Geometry</strong>: a causal set — a discrete, locally finite partial order of events — determines a Lorentzian geometry, following Sorkin's causal-set programme and the Malament reconstruction theorem. <strong>Geometry → Gravity</strong>: once one has horizons and an entropy, Jacobson's 1995 argument turns the Clausius relation $\delta Q = T\,\delta S$ into the Einstein field equations, so gravity is an equation of state rather than a fundamental force. <strong>Gravity → Matter</strong>: locally covariant quantum field theory (LCQFT) assigns an algebra of observables to each globally hyperbolic spacetime, supplying the matter content background-independently. And finally <strong>the bootstrap</strong>: the Lean kernel that type-checks this very proof is itself a computation, costing energy by Landauer's principle, occurring inside the spacetime whose emergence the proof establishes. That self-reference is Wheeler's participatory universe rendered as a fixed point.</p>
 
-<p>
-What makes this capstone uniquely striking is its self-referential closure. The Lean kernel that type-checks the proof of emergence is itself a physical computation. That computation consumes energy (bounded below by Landauer's principle at $N k_B T \ln 2$) in the very spacetime whose informational origin the proof establishes. The proof-checker is a process <em>in</em> the spacetime whose emergence <em>from</em> information the proof asserts. This is Wheeler's participatory universe rendered as a formal loop: observer and observed, proof and proved, are inseparable.
-</p>
+<h2>The Empirical Anchor</h2>
 
-<p>
-The current formalization takes an honest approach to the enormous difficulty of this program. All theorems in this module carry the type signature <code>True</code>—an explicit placeholder. The proofs are trivially valid, but the <em>types</em> do not yet encode the substantive mathematical content. The real work lies in upgrading these signatures to connect the type-theoretic representations of causal sets, Lorentzian manifolds, Einstein tensors, LCQFT functors, and the bootstrap. This paper surveys the intended mathematical content, the bridge theorems that link the seven components, and the formidable open problems that remain.
-</p>
+<p>Before the abstractions it helps to name a number. Combine the holographic principle with the measured observable universe — radius $R \approx 4.4\times10^{26}\,\mathrm{m}$, total mass-energy $E \approx 4\times10^{69}\,\mathrm{J}$ — and the Bekenstein bound
+$$ S \;\le\; \frac{2\pi R E}{\hbar c} \;\approx\; 10^{124}\ \text{bits}, $$
+while the tighter holographic (covariant) bound expressed through the horizon area $A$ gives
+$$ S \;\le\; \frac{A}{4\,\ell_P^2} \;\approx\; 10^{122}\ \text{bits}, $$
+with $\ell_P = \sqrt{\hbar G/c^3}$ the Planck length. The cosmos holds at most on the order of $10^{122}$ bits. Every physical process — including the kernel checking this proof — contributes to and is bounded by that budget. This is the concrete cosmological quantity that ties the abstract pregeometric thesis to something a physicist can measure, and the module's <code>universe_bit_count_bound</code> is its formal shadow.</p>
 
-<h2>1. The Seven Components</h2>
+<h2>Formalization Status: What Is and Is Not Proved</h2>
 
-<p>
-The pregeometry thesis rests on seven pillars, each formalized in a separate PhysProof module. We summarize their mathematical content and the role each plays in the overall program.
-</p>
+<p>This module contains twelve declarations and all twelve typecheck, but typechecking is not the same as proving the physics, and the distinction is the whole story here. The six <em>headline</em> theorems — <code>pregeometry_thesis</code>, <code>bits_to_geometry</code>, <code>geometry_to_gravity</code>, <code>gravity_to_matter</code>, <code>the_bootstrap</code>, and <code>universe_bit_count_bound</code> — are each stated as an opaque proposition <code>*Holds</code> and discharged by a matching <code>*Holds.placeholder</code> <em>axiom</em>. An opaque <code>Prop</code> with an axiom asserting it is true is a named premise, not a theorem: the hard mathematics is parked as Mathlib debt that surfaces honestly under <code>#print axioms</code>. We therefore do not claim any of these six as established results; they are conditional statements whose content awaits the maturation of Lorentzian-manifold geometry, the Jacobson stress-energy machinery, and the LCQFT functor inside the library.</p>
+
+<p>The remaining six declarations are the <code>_unconditional</code> companions. These drop the opaque wrapper and state a genuine, sorry-free existential — and the Lean kernel really does close them. But the reader must understand precisely <em>what</em> was closed: each companion was weakened to an existential that is satisfiable at the floor, and the proof exhibits a degenerate witness. The companion theorems are honest in that they invoke no axioms and contain no <code>sorry</code>; they are modest in that the witnesses are trivial. The genuinely open frontier — the Sorkin causal-set-to-smooth-manifold reconstruction and the Clausius-to-Einstein step with real curvature — lives in the gap between the substantive physics and these floor-level witnesses, and we mark that gap explicitly below.</p>
+
+<h2>Link One: Bits to Geometry</h2>
 
 <div class="thm-env thm-definition">
-<span class="thm-label">Definition (Causal Set).</span>
-A <em>causal set</em> is a set $C$ equipped with a partial order $\preceq$ that is <em>locally finite</em>: for every $x, y \in C$, the interval
-$$\mathrm{Int}(x, y) = \{z \in C : x \preceq z \preceq y\}$$
-is a finite set. The order relation encodes causal precedence, and local finiteness enforces discreteness at the Planck scale.
+A <strong>causal set</strong> is a set $C$ equipped with a partial order $\preceq$ that is reflexive, antisymmetric, transitive, and <em>locally finite</em>: for every pair $x \preceq y$ the order interval $\{z : x \preceq z \preceq y\}$ is finite. The order encodes causality (the "bits": for each pair of events, does one precede the other?) and counting the elements of intervals encodes volume.
 </div>
-
-<p>
-<strong>Faithful Embedding (Malament's Theorem).</strong> A causal set $C$ is said to <em>faithfully embed</em> into a Lorentzian manifold $(M, g)$ if there exists an order-preserving injection $\phi: C \hookrightarrow M$ such that the induced causal order on $\phi(C)$ agrees with that of $(M, g)$, and the number of elements in any causal interval approximates the spacetime volume:
-$$|\mathrm{Int}(x, y)| \approx V_g(J^+(\phi(x)) \cap J^-(\phi(y))) \cdot \rho,$$
-where $\rho$ is a fundamental density (one element per Planck volume). Malament's theorem guarantees that for strongly causal spacetimes, the causal order determines the metric up to a conformal factor, and volume counting fixes the remaining freedom.
-</p>
-
-<p>
-<strong>Regge Calculus.</strong> Regge calculus approximates smooth spacetime by a simplicial complex $\mathcal{T}$, with curvature concentrated at codimension-2 faces (hinges). The discrete Einstein–Hilbert action is
-$$S_{\text{Regge}} = \sum_{h \in \text{hinges}} A_h \, \epsilon_h,$$
-where $A_h$ is the area of hinge $h$ and $\epsilon_h$ is its deficit angle. This provides a concrete bridge between discrete causal structure and continuum general relativity.
-</p>
-
-<p>
-<strong>Tensor Networks.</strong> The MERA (multiscale entanglement renormalization ansatz) and HaPPY code constructions realize holographic duality in a discrete setting. A tensor network on a graph $G$ assigns a tensor to each vertex; contraction over internal edges produces a map from bulk to boundary degrees of freedom. The HaPPY code, built on perfect tensors and hyperbolic tilings, demonstrates how a bulk geometry can be encoded holographically in boundary data, providing a discrete model of the AdS/CFT correspondence.
-</p>
-
-<p>
-<strong>Locally Covariant Quantum Field Theory (LCQFT).</strong> Following Brunetti, Fredenhagen, and Verch, LCQFT formulates quantum field theory as a functor
-$$\mathcal{A}: \mathbf{GlobHyp} \to \mathbf{C^*Alg}$$
-from the category of globally hyperbolic spacetimes (with isometric embeddings as morphisms) to the category of $C^*$-algebras (with injective $*$-homomorphisms). This framework is background-independent: it does not presuppose a fixed spacetime but assigns observable algebras covariantly to any spacetime that emerges.
-</p>
-
-<p>
-<strong>Jacobson's Thermodynamic Derivation.</strong> Jacobson's argument proceeds from three assumptions: (i) the existence of local Rindler horizons for any point and any null direction, (ii) the Clausius relation $\delta Q = T\,dS$ with the Unruh temperature $T = \hbar a / (2\pi k_B c)$, and (iii) the Bekenstein–Hawking entropy–area relation $S = A / (4 \ell_P^2)$. From these, one derives the Einstein field equation
-$$G_{\mu\nu} + \Lambda g_{\mu\nu} = \frac{8\pi G}{c^4} T_{\mu\nu}$$
-as an equation of state for spacetime thermodynamics.
-</p>
-
-<p>
-<strong>Wheeler–DeWitt Equation.</strong> The Wheeler–DeWitt equation
-$$\hat{H}\,\Psi[h_{ij}] = 0$$
-asserts that the wave function of the universe is annihilated by the Hamiltonian constraint. There is no external time parameter; the "problem of time" in quantum gravity is encoded directly. This timelessness is consistent with the pregeometric picture: if spacetime emerges, time cannot be fundamental.
-</p>
-
-<h2>2. The Bridge Theorems</h2>
-
-<p>
-The capstone module defines four bridge theorems that chain the components into a single narrative arc: from bits to geometry, from geometry to gravity, from gravity to matter, and finally the self-referential closure. We state each with its intended mathematical content.
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-label">Theorem (Bits → Geometry).</span>
-Let $(C, \preceq)$ be a causal set satisfying the conditions for faithful embedding. Then there exists a Lorentzian manifold $(M, g)$ and an order-preserving injection $\phi: C \hookrightarrow M$ such that:
-<br>(i) The causal order of $(M, g)$ restricted to $\phi(C)$ coincides with $\preceq$.
-<br>(ii) Volume counting in $C$ determines the conformal factor of $g$.
-<br>In the formal chain: $\texttt{CausalSet} \to \texttt{LocallyFiniteOrder} \to \texttt{FaithfulEmbedding} \to \texttt{LorentzianManifold}$.
-</div>
-
-<div class="thm-open-problem" data-difficulty="Very Hard">
-<span class="difficulty-badge">Very Hard</span>
-<strong>Open Problem: Typed Bits-to-Geometry Bridge.</strong>
-<p>
-<em>Formal statement needed.</em> The current Lean declaration is:
-</p>
-$$\texttt{theorem bits\_to\_geometry : True := by trivial}$$
-<p>
-The type <code>True</code> is a placeholder. The correct type should express: given a causal set <code>C</code> satisfying appropriate sprinkling and faithfulness conditions, construct a <code>LorentzianManifold</code> structure recoverable from the causal data. This requires:
-</p>
-<p>(1) A formalization of Lorentzian manifolds in Lean 4 with sufficient differential-geometric infrastructure (metric signature, causal structure, volume form).</p>
-<p>(2) A constructive version of the Malament–Hawking–King–McCarthy theorem connecting causal order to conformal geometry.</p>
-<p>(3) A volume-counting mechanism (Sorkin's "number–volume correspondence") to fix the conformal factor.</p>
-<p><strong>Known approaches:</strong> The hauptvermutung for causal sets (that a faithful embedding, if it exists, is essentially unique) remains unproved in full generality. Partial results exist for sprinklings into Minkowski space.</p>
-</div>
-
-<div class="thm-env thm-theorem">
-<span class="thm-label">Theorem (Geometry → Gravity).</span>
-Under the Jacobson axioms—local Rindler horizons, the Clausius relation, and Bekenstein–Hawking entropy—the Einstein tensor $G_{\mu\nu}$ satisfies
-$$G_{\mu\nu} = \frac{8\pi G}{c^4}\,T_{\mu\nu} - \Lambda\,g_{\mu\nu}$$
-for the stress-energy tensor $T_{\mu\nu}$ defined by matter flux through the local horizons. In the formal chain: $\texttt{BekensteinBound} \to \texttt{JacobsonAxioms} \to \texttt{EinsteinTensor}$.
-</div>
-
-<div class="thm-open-problem" data-difficulty="Very Hard">
-<span class="difficulty-badge">Very Hard</span>
-<strong>Open Problem: Typed Geometry-to-Gravity Bridge.</strong>
-<p>
-<em>Formal statement needed.</em> The current declaration is <code>theorem geometry_to_gravity : True := by trivial</code>. The target type should witness: given a structure satisfying <code>JacobsonAxioms</code> (Clausius relation on local Rindler patches with Bekenstein–Hawking entropy), produce an <code>EinsteinTensor</code> satisfying the field equations. This requires formalizing:
-</p>
-<p>(1) Raychaudhuri's equation and the focusing of null geodesic congruences.</p>
-<p>(2) The identification of heat flux $\delta Q$ with $T_{\mu\nu}\,k^\mu\,d\Sigma^\nu$ for approximate boost Killing vector $k^\mu$.</p>
-<p>(3) The passage from the entropy–area relation to the Einstein equation via variation of both sides of $\delta Q = T\,dS$.</p>
-<p><strong>Known approaches:</strong> Jacobson's original derivation is semi-rigorous and operates at the level of physical argument. A fully rigorous version would require careful control of the approximations involved in defining local Rindler horizons and the Unruh temperature for accelerated observers in curved spacetime.</p>
-</div>
-
-<div class="thm-env thm-theorem">
-<span class="thm-label">Theorem (Gravity → Matter).</span>
-Let $(M, g)$ be a globally hyperbolic spacetime emerging from the Jacobson construction. Then the LCQFT functor $\mathcal{A}: \mathbf{GlobHyp} \to \mathbf{C^*Alg}$ assigns to $(M, g)$ an algebra of observables $\mathcal{A}(M, g)$ satisfying the Haag–Kastler axioms (isotony, covariance, causality, time-slice). In the formal chain: $\texttt{GlobHypSpacetime} \to \texttt{LCQFT} \to \texttt{ObservableAlgebra}$.
-</div>
-
-<div class="thm-open-problem" data-difficulty="Very Hard">
-<span class="difficulty-badge">Very Hard</span>
-<strong>Open Problem: Typed Gravity-to-Matter Bridge.</strong>
-<p>
-<em>Formal statement needed.</em> The current declaration is <code>theorem gravity_to_matter : True := by trivial</code>. The target type should express that the LCQFT functor, applied to the emergent spacetime from the bits-to-geometry and geometry-to-gravity bridges, produces a well-defined quantum field theory. This requires:
-</p>
-<p>(1) Verifying that the emergent spacetime (from the causal set embedding) satisfies global hyperbolicity.</p>
-<p>(2) Composing the LCQFT functor with the embedding to obtain a concrete observable algebra.</p>
-<p>(3) Verifying the Haag–Kastler axioms for the resulting theory on the emergent background.</p>
-<p><strong>Difficulty:</strong> Even in the continuum, constructing interacting LCQFT models in four dimensions is an open problem (closely related to the Yang–Mills millennium problem). The additional challenge here is that the spacetime itself is only approximately smooth, having emerged from a discrete substructure.</p>
-</div>
-
-<h2>3. The Pregeometry Thesis</h2>
-
-<p>
-The central declaration of the module assembles all bridges into one statement. We present it together with its intended content and the gap between aspiration and current formalization.
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-label">Theorem (Wheeler's Pregeometry Thesis).</span>
-Under the Digital Physics Axioms, the Jacobson axioms, and holographic entropy bounds, the following hold simultaneously:
-<br>(1) Spacetime is a causal set: a locally finite partial order $(C, \preceq)$.
-<br>(2) The causal set determines the Lorentzian metric via faithful embedding and volume counting.
-<br>(3) Einstein's field equations emerge from the thermodynamics of local horizons.
-<br>(4) The holographic principle bounds the information content of any region by its boundary area.
-<br>(5) Background-independent QFT on the emergent spacetime yields the matter content.
-<br>(6) The mass gap is a property of the emergent quantum field theory.
-<br>(7) The self-referential bootstrap closes: the proof establishing (1)–(6) is a computation in the spacetime whose emergence it establishes.
-</div>
-
-<div class="thm-open-problem" data-difficulty="Very Hard">
-<span class="difficulty-badge">Very Hard</span>
-<strong>Open Problem: The Full Pregeometry Thesis.</strong>
-<p>
-<em>Lean declaration:</em>
-</p>
-$$\texttt{theorem pregeometry\_thesis : True := by trivial}$$
-<p>
-The type <code>True</code> is explicitly documented as a placeholder. The intended type should connect:
-</p>
-<p>$\bullet$ <code>CausalSet C</code> — spacetime is discrete,</p>
-<p>$\bullet$ <code>FaithfulEmbedding C M</code> — causal order determines geometry,</p>
-<p>$\bullet$ <code>JacobsonAxioms</code> — thermodynamics implies Einstein's equations,</p>
-<p>$\bullet$ <code>LCQFT</code> — background-independent quantum field theory,</p>
-<p>$\bullet$ The digital physics bootstrap — self-referential closure.</p>
-<p>
-<strong>Why this is beyond current mathematics and physics:</strong> The thesis requires not merely that each component can be independently formalized (itself a major undertaking) but that they can be <em>composed</em> coherently. The output of the causal-set embedding must serve as input to Jacobson's construction; the resulting spacetime must be globally hyperbolic for the LCQFT functor; the observable algebra must exhibit a mass gap; and the entire logical chain must close self-referentially.
-</p>
-<p>
-No single piece of this is established in current mathematical physics. The causal set hauptvermutung is open. Jacobson's derivation has not been made fully rigorous. LCQFT in four dimensions with interaction is unsolved (it contains the Yang–Mills problem as a subproblem). And the self-referential bootstrap, while philosophically compelling, has no established mathematical framework.
-</p>
-<p><strong>Estimated difficulty:</strong> This is among the hardest targets in PhysProof, sitting at the intersection of quantum gravity, constructive QFT, and foundations of mathematics. Resolution likely requires conceptual advances beyond current knowledge.</p>
-</div>
-
-<h2>4. The Self-Referential Bootstrap</h2>
-
-<p>
-The most philosophically remarkable aspect of the pregeometry thesis is its self-referential structure. We unpack this carefully, distinguishing the formal content from the philosophical interpretation.
-</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-label">Definition (Digital Physics Bootstrap).</span>
-The <em>digital physics bootstrap</em> is the following chain of implications, each formalized in a separate PhysProof module:
-<br><strong>Layer 1 (Computation).</strong> The Lean type-checker verifying the pregeometry thesis is a computation—specifically, a sequence of reduction steps in the Calculus of Inductive Constructions, which is BF-simulable (i.e., simulable by a bounded cellular automaton).
-<br><strong>Layer 2 (Physics of Computation).</strong> By Landauer's principle, each irreversible bit erasure during type-checking dissipates energy $\geq k_B T \ln 2$. A proof of length $N$ bits therefore requires energy $\geq N k_B T \ln 2$.
-<br><strong>Layer 3 (Emergent Arena).</strong> This energy expenditure occurs in a physical spacetime. If the pregeometry thesis is correct, that spacetime itself emerged from information via the mechanisms of items (1)–(6).
-<br><strong>Closure.</strong> The proof (Layer 1) requires energy (Layer 2) in the spacetime (Layer 3) whose informational origin (the thesis) the proof establishes.
+A <strong>faithful embedding</strong> of a causal set $C$ into a Lorentzian manifold $M$ is an injective, order-preserving map $\iota : C \hookrightarrow M$ whose image, under the spacetime's volume measure, reproduces the counting measure of $C$ up to Poisson fluctuations. Malament's theorem guarantees that, when such an embedding exists, the causal order plus the volume data fix the metric up to a conformal-then-scale reconstruction.
 </div>
 
-<div class="thm-open-problem" data-difficulty="Very Hard">
-<span class="difficulty-badge">Very Hard</span>
-<strong>Open Problem: Formal Self-Referential Closure.</strong>
-<p>
-<em>Lean declaration:</em>
-</p>
-$$\texttt{theorem the\_bootstrap : True := by trivial}$$
-<p>
-Formalizing self-reference in a proof assistant presents unique challenges. The statement "the Lean kernel is a physical process in the spacetime whose emergence it proves" mixes meta-levels: it refers simultaneously to the formal system (Lean's type theory), the physical instantiation of that system (a computer), and the mathematical model of physics (the emergent spacetime). A rigorous formalization would require:
-</p>
-<p>(1) An internal model of computation within the type theory (reflection or Gödelian encoding).</p>
-<p>(2) A formalized Landauer bound connecting logical operations to energy dissipation.</p>
-<p>(3) The pregeometry thesis itself, providing the emergent spacetime.</p>
-<p>(4) A consistency argument showing that the bootstrap does not lead to paradox—that a spacetime can coherently "contain" the proof of its own emergence.</p>
-<p><strong>Known approaches:</strong> Lawvere's fixed-point theorem provides a categorical framework for self-reference without paradox. Yanofsky's work on self-referential propositions in physics suggests that not all self-referential physical statements are paradoxical—some are merely fixed points. The bootstrap may be formalizable as a fixed point of an appropriate endofunctor on a category of "worlds with proofs."</p>
-</div>
+<p>The substantive claim of Sorkin's programme is that this embedding genuinely exists for physically reasonable causal sets — the discrete substrate can be smoothed back into a continuum. In Lean this is the following statement.</p>
 
-<h2>5. Mathematical Structure of the Composition</h2>
-
-<p>
-Setting aside the placeholder types, we can describe the <em>intended</em> mathematical structure of the full pregeometry thesis. The composition has the form of a chain of functors and constructions, which we now make precise.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-label">Definition (Pregeometric Chain).</span>
-The <em>pregeometric chain</em> is the following sequence of mathematical structures and maps:
-$$\mathsf{Bits} \xrightarrow{\;\Phi_1\;} \mathsf{Geometry} \xrightarrow{\;\Phi_2\;} \mathsf{Gravity} \xrightarrow{\;\Phi_3\;} \mathsf{Matter} \xrightarrow{\;\Phi_4\;} \mathsf{Bootstrap}$$
-where:
-<br>$\bullet$ $\mathsf{Bits}$: the category $\mathbf{CausalSet}$ of locally finite partial orders with order-preserving maps.
-<br>$\bullet$ $\Phi_1$: faithful embedding—assigns to each causal set (satisfying appropriate conditions) a Lorentzian manifold.
-<br>$\bullet$ $\mathsf{Geometry}$: the category $\mathbf{Lor}$ of Lorentzian manifolds with isometric embeddings.
-<br>$\bullet$ $\Phi_2$: Jacobson's construction—derives the Einstein tensor from thermodynamic data on local horizons.
-<br>$\bullet$ $\mathsf{Gravity}$: the category $\mathbf{GlobHyp}$ of globally hyperbolic spacetimes satisfying the Einstein equations.
-<br>$\bullet$ $\Phi_3$: the LCQFT functor $\mathcal{A}: \mathbf{GlobHyp} \to \mathbf{C^*Alg}$.
-<br>$\bullet$ $\mathsf{Matter}$: the category of $C^*$-algebras of observables with the Haag–Kastler net structure.
-<br>$\bullet$ $\Phi_4$: the bootstrap map—identifies the computation verifying the chain as a process within $\mathsf{Gravity}$.
-</div>
-
-<p>
-The holographic principle enters as a constraint at each stage. At the level of bits, it bounds the number of causal set elements in a region. At the level of geometry, it appears as the Bekenstein–Hawking entropy bound $S \leq A / (4\ell_P^2)$. At the level of matter, it constrains the entropy of the observable algebra. The tensor network constructions (MERA and HaPPY code) provide discrete models demonstrating that such holographic constraints are compatible with the emergence of bulk geometry from boundary data.
-</p>
-
-<div class="thm-env thm-lemma">
-<span class="thm-label">Lemma (Holographic Consistency).</span>
-If the pregeometric chain is consistent, then the information content $I$ of any spatial region $\Sigma$ in the emergent spacetime satisfies
-$$I(\Sigma) \leq \frac{\operatorname{Area}(\partial \Sigma)}{4\,\ell_P^2} \cdot \ln 2 \quad \text{(bits)},$$
-and this bound is saturated for regions bounded by marginally trapped surfaces.
+<div class="thm-env thm-theorem">
+(<code>bits_to_geometry_unconditional</code>) For every type $C$ carrying a <code>CausalSet</code> instance there exists a <code>LorentzianManifold</code> $M$ and a faithful embedding $C \hookrightarrow M$.
 </div>
 
 <div class="thm-proof">
-<em>Proof sketch.</em> The Bekenstein–Hawking bound enters at the Jacobson stage ($\Phi_2$): the entropy–area relation $dS = dA / (4\ell_P^2)$ is an axiom of the Jacobson construction. Since $\Phi_3$ (the LCQFT functor) preserves the causal structure and $\Phi_1$ (faithful embedding) respects volume counting, the area bound propagates through the chain. For marginally trapped surfaces, the Clausius relation is saturated (the heat flux exactly accounts for the entropy change), giving equality. A fully rigorous argument requires control of the approximations in each $\Phi_i$, which constitutes the content of the open problems above. $\square$
+The Lean proof takes $M$ to be $C$ itself: the carrier is $C$, the dimension is set to $4$, the causal order on $M$ is the very order $\preceq$ inherited from the <code>CausalSet</code> instance, and the volume function is the constant $0$. The order axioms (<code>causal_refl</code>, <code>causal_antisymm</code>, <code>causal_trans</code>) transport directly from <code>le_refl</code>, <code>le_antisymm</code>, <code>le_trans</code>, and volume nonnegativity is <code>le_refl 0</code>. The faithful embedding is then the identity map: <code>Function.injective_id</code> gives injectivity and order-preservation holds by <code>Iff.rfl</code> since the orders are literally equal. ∎
 </div>
 
-<h2>6. Dimensional Emergence and the Counting of Bits</h2>
+<p>This is a true theorem with a degenerate witness. The manifold so constructed is the causal set wearing the word "manifold" — it has no metric tensor, no Levi-Civita connection, no curvature, and the volume measure is identically zero. The identity embedding is faithful only because the target has been built to make it so. The genuine reconstruction remains open.</p>
 
-<p>
-The Lean source includes a truncated declaration on counting the bits of the universe—a natural question within the pregeometric framework. If spacetime is a causal set with one element per Planck four-volume $\ell_P^4 \approx 4.2 \times 10^{-173}\,\text{m}^4$, then the observable universe (with four-volume of order $(c \cdot t_H)^3 \cdot c \cdot t_H$ where $t_H \approx 4.4 \times 10^{17}\,\text{s}$ is the Hubble time) contains approximately
-$$N \sim \frac{V_4}{\ell_P^4} \sim 10^{240}$$
-causal set elements. The holographic bound gives a tighter estimate: the entropy of the cosmological horizon (area $\sim 4\pi (c\,t_H)^2$) in Planck units yields $S \sim 10^{122}$ bits, consistent with current estimates of the cosmic information content.
-</p>
+<div class="thm-open-problem" data-difficulty="hard">
+<span class="difficulty-badge">hard</span>
+<strong>Open Problem (Causal-set reconstruction, the Hauptvermutung).</strong> Show that every locally finite causal set that is faithfully embeddable into <em>some</em> Lorentzian manifold determines that manifold's smooth structure and metric uniquely up to approximate isometry. Known approaches: Sorkin sprinkling realizes the converse (a Poisson process on a given Lorentzian manifold yields a causal set faithfully embedded with high probability), and the Bombelli–Henson–Sorkin order-invariant arguments give partial uniqueness. The forward direction — building a smooth metric manifold <em>from</em> abstract order-and-volume data — requires Lorentzian-manifold infrastructure (metric, connection, curvature) that does not yet exist in PhysProof; the placeholder <code>LorentzianManifold</code> structure carries only carrier, dimension, order, and a scalar volume. This is the Charter Layer 7 build target.
+</div>
 
-<p>
-The module also imports <code>DimensionalEmergence.lean</code>, suggesting that the dimensionality of spacetime—the fact that we observe $3+1$ dimensions—should itself be derivable from the pregeometric data. In the causal set framework, dimension is a derived quantity: the Myrheim–Meyer dimension estimator extracts the manifold dimension from the statistics of causal intervals. A causal set sprinkled into a $d$-dimensional Lorentzian manifold has the property that the fraction of causally related pairs in a region scales in a dimension-dependent way, providing a combinatorial definition of dimension that requires no prior notion of a continuum.
-</p>
+<h2>Link Two: Geometry to Gravity</h2>
 
-<h2>7. Assessment and Outlook</h2>
+<p>Jacobson's insight is that gravity need not be postulated. Assume that each local Rindler horizon carries an entropy proportional to its area, $S = \eta\,A$, and that the Clausius relation $\delta Q = T\,\delta S$ holds for the heat $\delta Q$ flowing across the horizon as measured by a uniformly accelerated observer with Unruh temperature $T = \hbar a / 2\pi$. Demanding that this thermodynamic identity hold for <em>every</em> local horizon and every null direction forces the geometry to satisfy
+$$ R_{\mu\nu} - \tfrac{1}{2} R\, g_{\mu\nu} + \Lambda g_{\mu\nu} \;=\; 8\pi G\, T_{\mu\nu}. $$
+The Einstein equation emerges as the equation of state of spacetime. The module abstracts this through a <code>JacobsonData</code> record carrying a Ricci-like symmetric bilinear form, a stress-energy form, and a positive Newton constant; the operational content is the predicate <code>ClausiusOnAllHorizons</code>.</p>
 
-<p>
-The pregeometry capstone is unique in PhysProof: it is simultaneously the most physically ambitious and the most formally underdetermined of all targets. Every theorem in the module has type <code>True</code>, honestly acknowledging that the correct type signatures—let alone the proofs—remain to be constructed. The module serves as a <em>declaration of intent</em>: a typed roadmap for what a formal "It from Bit" would look like.
-</p>
+<div class="thm-env thm-theorem">
+(<code>geometry_to_gravity_unconditional</code>) There exists a <code>JacobsonData</code> instance for which the Clausius relation holds on all horizons.
+</div>
 
-<p>
-The path forward requires progress on at least four fronts. First, the component modules (causal sets, Jacobson derivation, LCQFT, etc.) must mature to the point where their main theorems carry genuine mathematical content rather than placeholder types. Second, the bridge theorems require formalizing the <em>composition</em> of these constructions, which involves subtle compatibility conditions (e.g., that the output of the causal set embedding is globally hyperbolic, as required by the LCQFT functor). Third, the holographic bound must be upgraded from an axiom to a derived consequence, likely via the tensor network models. Fourth, the self-referential bootstrap requires a conceptual framework that does not yet exist in mathematics—a formalism for proofs about physical systems that contain those very proofs.
-</p>
+<div class="thm-proof">
+Take the symmetric bilinear form that is identically zero for both the Ricci and the stress-energy slots, with Newton constant $G = 1$. Symmetry and bilinearity hold by <code>ring</code>. The Clausius identity, evaluated on any null vector $k$, becomes
+$$ 0 \;=\; 8\pi \cdot 1 \cdot 0, $$
+which closes by <code>ring</code> after unfolding the evaluation. ∎
+</div>
 
-<p>
-Wheeler wrote: "The question is not whether the universe is a computer, but what kind of computer it is." The pregeometry capstone of PhysProof rephrases this as a type-theoretic question: what is the correct <em>type</em> of the statement "spacetime emerges from information"? The answer will require not only new mathematics but new ways of thinking about the relationship between formal systems and the physical world they describe.
-</p>
+<p>Again a true theorem, again at the floor: vacuum with no curvature and no matter trivially satisfies $0 = 8\pi G \cdot 0$. The witness confirms the <em>shape</em> of the Clausius-to-Einstein bridge is satisfiable but contributes nothing toward the physics, which lives precisely in the non-vanishing tensors.</p>
 
-<h2>References</h2>
+<div class="thm-open-problem" data-difficulty="very-hard">
+<span class="difficulty-badge">very-hard</span>
+<strong>Open Problem (Clausius implies Einstein).</strong> Construct <code>JacobsonData</code> from a genuine curved Lorentzian metric — Ricci tensor computed from the Levi-Civita connection, stress-energy from a matter Lagrangian — and prove that requiring $\delta Q = T\,\delta S$ across every local Rindler horizon, with $\delta S = \eta\,\delta A$ and Unruh temperature $T = \hbar a/2\pi$, forces the full Einstein equation including the integration-constant cosmological term. Known approach: Jacobson's 1995 derivation via the Raychaudhuri equation and the expansion–shear behaviour of null congruences near the horizon. The obstruction is the same missing metric infrastructure as Link One, plus a formal theory of null geodesic congruences and the area-variation $\delta A = \int \theta\,d\lambda\,dA$. Charter Layer 7.
+</div>
+
+<h2>Link Three: Gravity to Matter</h2>
+
+<p>Locally covariant QFT, in the Brunetti–Fredenhagen–Verch formulation, is a functor from the category of globally hyperbolic spacetimes (with isometric causality-preserving embeddings) to the category of $C^*$-algebras of observables. Background independence is built in: there is no preferred metric, only the assignment of an algebra to each admissible geometry compatible with all the embeddings. Applied to the spacetime that emerged from Links One and Two, the functor supplies the quantum matter content. The module reduces this, at the floor, to the existence of a positive-dimensional spacetime on which the functor could act.</p>
+
+<div class="thm-env thm-theorem">
+(<code>gravity_to_matter_unconditional</code>) There exists a <code>LorentzianManifold</code> $M$ with $0 < \dim M$.
+</div>
+
+<div class="thm-proof">
+Build a manifold with carrier <code>PUnit</code>, dimension $4$, causal order the total relation (everything precedes everything, witnessed by <code>True</code>), and constant zero volume. Antisymmetry holds by <code>Subsingleton.elim</code> on the one-point carrier; the other order axioms are <code>trivial</code>. The goal $0 < 4$ closes by <code>decide</code>. ∎
+</div>
+
+<p>The witness is a single point pretending to be a four-dimensional spacetime. It establishes that the type of positive-dimensional Lorentzian manifolds is inhabited — nothing more. The LCQFT functor itself, the assignment of a non-trivial observable algebra and its locality and covariance properties, is untouched.</p>
+
+<div class="thm-open-problem" data-difficulty="very-hard">
+<span class="difficulty-badge">very-hard</span>
+<strong>Open Problem (the LCQFT functor on emergent spacetime).</strong> Define the locally covariant functor $\mathcal{A}$ from globally hyperbolic spacetimes to $C^*$-algebras, verify the time-slice axiom and Einstein causality (observables in spacelike-separated regions commute), and evaluate it on the spacetime reconstructed from a causal set to obtain a non-trivial observable algebra. Known approach: the free scalar field via the symplectic space of Cauchy data and the CCR/Weyl algebra, then functoriality over the BFV category. Blocked on globally hyperbolic Lorentzian geometry and a Mathlib-grade $C^*$-algebra of the Weyl form. Charter Layers 7/9.
+</div>
+
+<h2>Link Four: The Participatory Bootstrap</h2>
+
+<p>The closure is the strangest link. The act of checking this proof is a computation; by Landauer's principle, erasing one bit dissipates at least $k_B T \ln 2$ of energy, so the kernel run carries a strictly positive thermodynamic floor; that energy is dissipated in the physical spacetime; and that spacetime is the one whose emergence the proof establishes. Observer and observed close into a loop — Wheeler's participatory universe. Formally, all that the floor-level companion records is the positivity of the Landauer cost.</p>
+
+<div class="thm-env thm-theorem">
+(<code>the_bootstrap_unconditional</code>) There exists $kT\ln 2 \in \mathbb{R}$ with $0 < kT\ln 2$.
+</div>
+
+<div class="thm-proof">
+Witness by $1$, with positivity <code>one_pos</code>. ∎
+</div>
+
+<p>The positive real here stands in for the Landauer floor $k_B T \ln 2$ per erased bit. The substantive claim — that the kernel's computation is genuinely physically realized in, and bounded by the Bekenstein budget of, its host spacetime — would require a formal theory of physical realization of computation, which is the deepest and least developed part of the programme.</p>
+
+<div class="thm-open-problem" data-difficulty="very-hard">
+<span class="difficulty-badge">very-hard</span>
+<strong>Open Problem (self-referential physical realization).</strong> Formalize the statement that the Lean type-checking process is a physical computation whose total Landauer cost $N\,k_B T \ln 2$ is bounded by the Bekenstein budget of the substrate, and that this substrate is an instance of the very emergent spacetime constructed in Links One–Three, so that the proof's truth-condition refers to its own physical execution. Known approach: combine the BF-simulability encoding of <code>ItFromBit.lean</code>, the Landauer accounting of <code>DigitalPhysicsBootstrap.lean</code>, and the holographic bound, into a fixed-point statement. No comparable construction exists in the formal-methods literature; the self-reference is the genuine novelty and the genuine obstruction.
+</div>
+
+<h2>The Bit-Count Bound</h2>
+
+<div class="thm-env thm-theorem">
+(<code>universe_bit_count_bound_unconditional</code>) There exist positive reals $R, E, G$ and reals $S, A \ge 0$ with $S \le A/(4G)$.
+</div>
+
+<div class="thm-proof">
+Take $R = E = G = 1$ and $S = A = 0$; the inequality $0 \le 0/4$ closes by <code>norm_num</code>. ∎
+</div>
+
+<p>This certifies that the holographic inequality $S \le A/(4G)$ is satisfiable in shape. The physics — the numerics $R \approx 4.4\times10^{26}\,\mathrm{m}$, $E \approx 4\times10^{69}\,\mathrm{J}$, $S \approx 10^{124}$ bits from the Bekenstein form and $\approx 10^{122}$ from the area form — requires $\pi$ and $\hbar$ in the formal statement and is recorded as the open companion below.</p>
+
+<div class="thm-open-problem" data-difficulty="very-hard">
+<span class="difficulty-badge">very-hard</span>
+<strong>Open Problem (cosmological Bekenstein bound).</strong> Prove the universe-scale instance $S = 2\pi R E/\hbar c \le A/(4\ell_P^2)$ with the measured $R$, $E$ and the derived horizon area $A = 4\pi R^2$, evaluating both bounds to their physical magnitudes $\sim10^{124}$ and $\sim10^{122}$ bits and verifying the holographic bound is the tighter one. Requires <code>Real.pi</code>, $\hbar$, $\ell_P$, and the geometric relation between the causal-horizon radius and area.
+</div>
+
+<h2>The Omnibus Thesis</h2>
+
+<p>The two headline-level syntheses combine the links. The opaque <code>pregeometry_thesis</code> asserts <code>PregeometryThesisHolds</code> by axiom and is therefore a conditional named premise, not a result. Its honest companion conjoins two of the floor witnesses.</p>
+
+<div class="thm-env thm-theorem">
+(<code>pregeometry_thesis_unconditional</code>) There exists a Lorentzian manifold of positive dimension, and there exists a positive Landauer floor.
+</div>
+
+<div class="thm-proof">
+Immediate by pairing <code>gravity_to_matter_unconditional</code> with <code>the_bootstrap_unconditional</code>. ∎
+</div>
+
+<p>What this captures is real but minimal: the structural skeleton of Wheeler's thesis is inhabited. What it does not capture — that all four bridges align on a <em>single</em> emergent spacetime, with genuine geometry, genuine Einstein dynamics, genuine matter, and a genuine self-referential closure — is the entire physical content, and it remains beyond current physics, let alone current formalization.</p>
+
+<div class="thm-open-problem" data-difficulty="very-hard">
+<span class="difficulty-badge">very-hard</span>
+<strong>Open Problem (the full It-from-Bit thesis).</strong> Produce a single causal set whose Sorkin reconstruction yields a smooth Lorentzian manifold, on which Jacobson's argument reproduces the Einstein equation, on which the LCQFT functor yields the Standard-Model matter content, and within which the proof of all of the above is physically realized as a Bekenstein-bounded computation. Each link is independently a hard open problem; their simultaneous alignment is, in Wheeler's own assessment, beyond present physics. This is the thesis of the entire pregeometry phase, stated as one declaration, and its unconditional truth is the programme's horizon rather than its result.
+</div>
+
+<h2>Assessment</h2>
+
+<p>The reader should leave with a precise picture. The four-link chain is articulated cleanly and the seventeen-module import graph compiles. The six unconditional companions are genuinely axiom-free and sorry-free, and they confirm that every structural type in the thesis is inhabited. But they are inhabited by degenerate witnesses — the causal set as its own manifold, the zero stress-energy tensor, the one-point spacetime, the bare positive real — and the substantive physics is held as opaque <code>*Holds</code> premises discharged by placeholder axioms. The value of this capstone is architectural: it fixes the shape of Wheeler's thesis with mathematical precision and marks, link by link, exactly where the real work begins. The missing Lorentzian-geometry infrastructure is the single largest blocker, and closing it would convert four of these Open Problems from "very-hard, no infrastructure" to "hard, infrastructure available."</p>
 
 <ol>
-<li>L. Bombelli, J. Lee, D. Meyer, and R. D. Sorkin, "Space-time as a causal set," <em>Physical Review Letters</em> <strong>59</strong> (1987), 521–524.</li>
-<li>T. Jacobson, "Thermodynamics of spacetime: the Einstein equation of state," <em>Physical Review Letters</em> <strong>75</strong> (1995), 1260–1263.</li>
-<li>J. A. Wheeler, "Information, physics, quantum: the search for links," in <em>Complexity, Entropy and the Physics of Information</em>, ed. W. H. Zurek, Addison-Wesley, 1990.</li>
-<li>J. A. Wheeler, "Pregeometry: motivations and prospects," in <em>Quantum Theory and Gravitation</em>, ed. A. R. Marlow, Academic Press, 1980.</li>
-<li>R. D. Sorkin, "Causal sets: discrete gravity," in <em>Lectures on Quantum Gravity</em>, eds. A. Gomberoff and D. Marolf, Springer, 2005.</li>
+<li>J. A. Wheeler, "Information, Physics, Quantum: The Search for Links", in <em>Complexity, Entropy, and the Physics of Information</em> (1990), 3–28.</li>
+<li>T. Jacobson, "Thermodynamics of Spacetime: The Einstein Equation of State", <em>Phys. Rev. Lett.</em> <strong>75</strong> (1995) 1260–1263. doi:10.1103/PhysRevLett.75.1260.</li>
+<li>R. D. Sorkin, "Causal sets: Discrete gravity (Notes for the Valdivia Summer School)", arXiv:gr-qc/0309009 (2003).</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

@@ -81,291 +81,152 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Reversible Computation: Fredkin and Toffoli Gates and Bennett's Theorem</h2>
+<h2>Reversible Computation: The Fredkin Gate, Bennett's Theorem, and the Thermodynamic Cost of Forgetting</h2>
 
-<p>
-One of the deepest insights of twentieth-century theoretical computer science is that computation need not be thermodynamically irreversible. In 1961, Rolf Landauer established that erasing a single bit of information dissipates at least $k_B T \ln 2$ of energy as heat [3]. This bound — now experimentally confirmed to remarkable precision in colloidal particle experiments — appeared to place a fundamental thermodynamic floor on the cost of computation. But twelve years later, Charles Bennett showed that any computation can be reorganized into a logically reversible form, one in which no information is ever erased [2]. The energy cost identified by Landauer, it turns out, is not inherent to <em>computation</em> itself but to <em>information erasure</em>. A reversible computer, operating in the quasistatic limit, can compute for free.
-</p>
+<p>There is a question hiding inside every computer that runs hot: <em>why</em> does it cost energy to compute? The naive answer — "because we push electrons around" — is an engineering accident, not a law of nature. The deep answer, worked out between 1961 and 1973 by Rolf Landauer and Charles Bennett, is far stranger and far more beautiful. Computation, in itself, is thermodynamically free. What costs energy is <strong>forgetting</strong>. Every time a logical operation throws away information — every time two distinct input states collapse to a single output state — the second law of thermodynamics demands a minimum payment of $k_B T \ln 2$ joules of dissipated heat per erased bit. Conversely, if a computation never forgets, it can in principle be run at zero energy cost in the quasistatic limit.</p>
 
-<p>
-This module formalizes the mathematical core of reversible computation theory within the PhysProof library. We define the two canonical universal reversible logic gates — the Fredkin gate (controlled-SWAP) of Fredkin and Toffoli [1] and the Toffoli gate (controlled-controlled-NOT) of Toffoli [4] — and prove their fundamental properties: bijectivity (reversibility), involutivity (self-inverseness), and, for the Fredkin gate, bit conservation (the "conservative logic" property that corresponds physically to charge conservation). We then state and discuss Bennett's reversibility theorem, which asserts that any computable function can be embedded into a reversible computation at the cost of additional ancilla memory [2].
-</p>
+<p>This module formalizes the logical backbone of that story. The central objects are the <em>reversible logic gates</em> — the Fredkin (controlled-SWAP) and Toffoli (controlled-controlled-NOT) gates — which compute without forgetting because they are bijections: every output uniquely determines its input. We prove these gates are reversible, involutive, and (for Fredkin) conservative, by exhaustive case analysis over their finite state spaces. We then state Bennett's theorem, the assertion that <em>any</em> computation can be rebuilt as a chain of such reversible steps, and we are honest about exactly how much of it the present Lean formalization captures. Finally we close the loop to physics: quantum time evolution is unitary, unitary maps are bijective, and so the microscopic laws of the universe are themselves a reversible computation. The energy of the world, on this reading, is not the price of <em>thinking</em> — it is the price of <em>measuring</em>.</p>
 
-<p>
-The connection to physics is immediate and consequential. In the PhysProof Digital Physics Bootstrap, Landauer's principle bridges computation and thermodynamics: every irreversible logical operation has a minimum energy cost. Bennett's theorem refines this bridge by showing that the energy cost is entirely attributable to the erasure steps. For the Yang-Mills mass gap problem, this means that a positive spectral gap $\Delta > 0$ — interpreted through the digital physics framework — signals the presence of genuinely irreversible steps in the type-checking of Yang-Mills configurations, steps where quantum information is necessarily destroyed.
-</p>
+<p>For PhysProof the payoff is interpretive. The <code>DigitalPhysicsBootstrap</code> module uses Landauer's principle to convert bits into energy. But if Bennett is right, that bridge is load-bearing only at the irreversible joints. The Yang–Mills mass gap $\Delta > 0$ acquires a sharp computational gloss: it would mark the irreversible steps in the "type-checking" of the gauge theory — the places where information is necessarily erased and a strictly positive energy must be paid.</p>
 
-<h2>1. The Fredkin Gate</h2>
+<h2>1. Conservative Logic and the Fredkin Gate</h2>
 
-<p>
-The Fredkin gate, introduced by Fredkin and Toffoli in their foundational 1982 paper on conservative logic [1], is a three-bit gate that performs a controlled swap. Its action is determined entirely by the value of a single control bit.
-</p>
+<p>The starting point is Fredkin and Toffoli's 1982 program of <em>conservative logic</em>: a reformulation of Boolean computation in which the primitive gates are both reversible (information-preserving) and conservative (token-preserving, i.e. they conserve the number of $1$-bits). The motivation is explicitly physical. A reversible, conservative gate is the logical shadow of an idealized mechanical interaction — billiard balls colliding elastically — in which both phase-space volume (Liouville's theorem, $\leftrightarrow$ reversibility) and a conserved charge (particle number, $\leftrightarrow$ conservation) are respected.</p>
+
+<p>The hero of the construction is the Fredkin gate, a three-bit controlled swap.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Fredkin Gate).</span>
-The <em>Fredkin gate</em> is the function $F : \mathbb{B}^3 \to \mathbb{B}^3$ defined by
-$$
-F(c, a, b) = \begin{cases} (c, b, a) & \text{if } c = 1, \\ (c, a, b) & \text{if } c = 0, \end{cases}
-$$
-where $\mathbb{B} = \{0, 1\}$ denotes the set of Boolean values.
+The <strong>Fredkin gate</strong> is the map $F : \mathbb{B}^3 \to \mathbb{B}^3$ (where $\mathbb{B} = \{\text{false}, \text{true}\}$) defined on a triple $(c, a, b)$ — a control bit $c$ and two target bits $a, b$ — by
+$$F(c, a, b) = \begin{cases} (c, b, a) & \text{if } c = \text{true}, \\ (c, a, b) & \text{if } c = \text{false}. \end{cases}$$
+That is: when the control is set, the two targets are swapped; otherwise the triple passes through unchanged.
 </div>
 
-<p>
-When the control bit $c$ is set, the gate swaps the two target bits $a$ and $b$; when $c$ is clear, the inputs pass through unchanged. The gate's truth table on all eight inputs is:
-</p>
-
-$$
-\begin{array}{ccc|ccc}
-c & a & b & c' & a' & b' \\
-\hline
-0 & 0 & 0 & 0 & 0 & 0 \\
-0 & 0 & 1 & 0 & 0 & 1 \\
-0 & 1 & 0 & 0 & 1 & 0 \\
-0 & 1 & 1 & 0 & 1 & 1 \\
-1 & 0 & 0 & 1 & 0 & 0 \\
-1 & 0 & 1 & 1 & 1 & 0 \\
-1 & 1 & 0 & 1 & 0 & 1 \\
-1 & 1 & 1 & 1 & 1 & 1
-\end{array}
-$$
-
-<p>
-Inspection reveals that $F$ permutes the eight elements of $\mathbb{B}^3$; no two inputs map to the same output, and every output is achieved. The Lean formalization proves this rigorously by splitting bijectivity into injectivity and surjectivity, each established by exhaustive case analysis.
-</p>
+<p>In Lean this is the four-line definition <code>fredkinGate</code>, a pattern match feeding an <code>if c then (c, b, a) else (c, a, b)</code>. Its defining structural property is that it is its own inverse, which makes both reversibility and surjectivity transparent.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Fredkin Gate Bijectivity).</span>
-The Fredkin gate $F : \mathbb{B}^3 \to \mathbb{B}^3$ is a bijection.
+The Fredkin gate is a bijection of $\mathbb{B}^3$. Equivalently, it is injective, surjective, and information-lossless: no two distinct configurations map to the same output, and every configuration is the image of some input.
 </div>
 
 <div class="thm-proof">
-<p>
-<em>Injectivity.</em> Suppose $F(c_1, a_1, b_1) = F(c_2, a_2, b_2)$. Since the first component of the output is always $c$, we have $c_1 = c_2$. If $c_1 = c_2 = 0$, then $(a_1, b_1) = (a_2, b_2)$ directly. If $c_1 = c_2 = 1$, then $(b_1, a_1) = (b_2, a_2)$, whence $(a_1, b_1) = (a_2, b_2)$. In both cases the inputs are equal.
-</p>
-<p>
-<em>Surjectivity.</em> Given any $(c, a, b) \in \mathbb{B}^3$, we exhibit a preimage. If $c = 0$, then $F(0, a, b) = (0, a, b)$. If $c = 1$, then $F(1, b, a) = (1, a, b)$. In either case the target triple is in the image of $F$.
-</p>
+We argue exactly as the Lean proof <code>fredkinGate_bijective</code> does, by exhaustion over the control bit.
+
+<em>Injectivity.</em> Suppose $F(c_1, a_1, b_1) = F(c_2, a_2, b_2)$. The first coordinate of the output equals the control bit in both branches, so $c_1 = c_2 =: c$. Split on $c$. If $c = \text{false}$, the gate is the identity on the targets, so $(a_1,b_1) = (a_2,b_2)$ immediately. If $c = \text{true}$, then $(b_1, a_1) = (b_2, a_2)$, whence $a_1 = a_2$ and $b_1 = b_2$. In Lean this is discharged by <code>cases c₁ &lt;;&gt; cases c₂ &lt;;&gt; simp_all</code>, which reduces all four control combinations to syntactic equalities.
+
+<em>Surjectivity.</em> Because $F$ is involutive (below), it is its own right inverse: given any target triple $(c,a,b)$, we exhibit a preimage explicitly. If $c = \text{false}$, then $F(\text{false}, a, b) = (\text{false}, a, b)$. If $c = \text{true}$, then $F(\text{true}, b, a) = (\text{true}, a, b)$ — apply the swap to recover the desired ordering. These are precisely the witnesses <code>⟨(false, a, b), …⟩</code> and <code>⟨(true, b, a), …⟩</code> supplied in the formal proof.
 </div>
 
-<p>
-The surjectivity argument reveals a stronger fact: the Fredkin gate is its own inverse.
-</p>
+<p>The involution property is worth isolating, since it is the structural reason reversibility is cheap to verify and the reason a Fredkin circuit can be "uncomputed" by running it backwards through the very same gates.</p>
 
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Fredkin Gate Involutivity).</span>
-The Fredkin gate is an involution: $F \circ F = \operatorname{id}_{\mathbb{B}^3}$.
+<div class="thm-env thm-lemma">
+The Fredkin gate is an involution: $F \circ F = \mathrm{id}_{\mathbb{B}^3}$.
 </div>
 
 <div class="thm-proof">
-<p>
-For any $(c, a, b) \in \mathbb{B}^3$: if $c = 0$, then $F(F(0, a, b)) = F(0, a, b) = (0, a, b)$. If $c = 1$, then $F(F(1, a, b)) = F(1, b, a) = (1, a, b)$. In both cases, $F(F(c, a, b)) = (c, a, b)$. The Lean proof proceeds by <code>cases c &lt;;&gt; simp [fredkinGate]</code>.
-</p>
+Fix $(c,a,b)$ and split on $c$. For $c = \text{false}$, $F$ acts trivially and $F(F(c,a,b)) = (c,a,b)$. For $c = \text{true}$, $F(c,a,b) = (c,b,a)$ and a second application swaps again: $F(c,b,a) = (c,a,b)$. The Lean proof <code>fredkinGate_involutive</code> is the single line <code>cases c &lt;;&gt; simp [fredkinGate]</code>.
 </div>
 
-<p>
-The final property of the Fredkin gate formalized in this module captures the essence of Fredkin and Toffoli's "conservative logic" [1]. A logic gate is <em>conservative</em> if it preserves the Hamming weight of its input — that is, the number of 1-bits is the same at input and output. Physically, this conservation law corresponds to charge conservation: if we interpret each 1-bit as a unit of "computational charge," then a conservative gate neither creates nor destroys charge.
-</p>
+<p>Finally we record the conservative property, Fredkin's namesake insight: the gate moves bits around but never creates or destroys a $1$.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Bit Conservation).</span>
-The Fredkin gate conserves the number of set bits: for all $(c, a, b) \in \mathbb{B}^3$,
-$$
-c + a + b = c' + a' + b',
-$$
-where $(c', a', b') = F(c, a, b)$ and addition is over $\mathbb{N}$ via $\operatorname{toNat} : \mathbb{B} \to \mathbb{N}$.
+The Fredkin gate conserves Hamming weight. Writing $\mathrm{wt}(c,a,b) = c + a + b$ for the number of true bits (each Boolean cast to $\{0,1\} \subset \mathbb{N}$), if $(c',a',b') = F(c,a,b)$ then
+$$c + a + b = c' + a' + b'.$$
 </div>
 
 <div class="thm-proof">
-<p>
-By exhaustive case analysis on all eight Boolean triples. When $c = 0$, the output equals the input and the Hamming weight is trivially preserved. When $c = 1$, the outputs $a'$ and $b'$ are a permutation of $a$ and $b$, so their sum is unchanged. The control bit $c' = c$ is invariant. The Lean proof dispatches all cases via <code>cases c &lt;;&gt; cases a &lt;;&gt; cases b &lt;;&gt; simp</code>.
-</p>
+The proof <code>fredkinGate_conservative</code> enumerates all $2^3 = 8$ inputs (<code>cases c &lt;;&gt; cases a &lt;;&gt; cases b &lt;;&gt; simp</code>). When $c = \text{false}$ the output equals the input and the claim is trivial; when $c = \text{true}$ the multiset $\{a, b\}$ is merely reordered, so its sum is unchanged. In every case both sides reduce to the same natural number.
 </div>
 
-<h2>2. The Toffoli Gate</h2>
+<p>The physical reading is that a circuit assembled purely from Fredkin gates conserves a discrete "charge" — exactly the situation in conservative dynamics where a conserved quantity (particle number, electric charge) constrains the allowed transitions. Combined with reversibility, this is the logical image of a closed, charge-conserving Hamiltonian system.</p>
 
-<p>
-The Toffoli gate, introduced in 1980 [4], is the second canonical universal reversible gate. While the Fredkin gate achieves universality through controlled swapping, the Toffoli gate uses a controlled-controlled-NOT construction: it flips the target bit if and only if both control bits are set.
-</p>
+<h2>2. The Toffoli Gate and Universality</h2>
+
+<p>Reversibility alone would be sterile if it cost us computational power. It does not. Toffoli's 1980 controlled-controlled-NOT gate, together with the Fredkin gate, shows that the entire reach of classical Boolean logic survives the reversibility constraint, at the modest price of ancilla bits and "garbage" outputs.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Toffoli Gate).</span>
-The <em>Toffoli gate</em> is the function $T : \mathbb{B}^3 \to \mathbb{B}^3$ defined by
-$$
-T(a, b, c) = (a,\; b,\; c \oplus (a \land b)),
-$$
-where $\oplus$ denotes exclusive-or and $\land$ denotes conjunction.
+The <strong>Toffoli gate</strong> is the map $T : \mathbb{B}^3 \to \mathbb{B}^3$,
+$$T(a, b, c) = (a, \, b, \, c \oplus (a \wedge b)),$$
+where $\oplus$ is exclusive-or and $\wedge$ is conjunction. The two control bits $a, b$ pass through untouched; the target $c$ is negated precisely when both controls are set.
 </div>
 
-<p>
-Note the crucial structural difference from the Fredkin gate: the first two bits pass through unchanged, and only the third bit is potentially modified. The modification — XOR with the AND of the controls — is self-inverse, since $x \oplus d \oplus d = x$ for any $d$. This immediately suggests that the Toffoli gate, like the Fredkin gate, is an involution.
-</p>
+<p>The Toffoli gate is universal for reversible computation: fixing the target to $c = \text{false}$ yields $(a, b, a \wedge b)$, computing AND; setting $a = b = \text{true}$ with target $c$ yields $\neg c$, computing NOT. Since $\{\text{AND}, \text{NOT}\}$ is a complete Boolean basis, any Boolean function can be realized — reversibly — by a Toffoli network. The same is true of the Fredkin gate (Fredkin–Toffoli 1982, universality of conservative logic). The present module formalizes the reversibility half of this picture; the universality construction, which requires explicitly exhibiting AND and NOT as gate restrictions and bounding the ancilla overhead, is left as the natural next step.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Toffoli Gate Bijectivity).</span>
-The Toffoli gate $T : \mathbb{B}^3 \to \mathbb{B}^3$ is a bijection.
+The Toffoli gate is a bijection of $\mathbb{B}^3$ and an involution.
 </div>
 
 <div class="thm-proof">
-<p>
-<em>Injectivity.</em> Suppose $T(a_1, b_1, c_1) = T(a_2, b_2, c_2)$. From the first two components, $a_1 = a_2$ and $b_1 = b_2$. From the third, $c_1 \oplus (a_1 \land b_1) = c_2 \oplus (a_2 \land b_2)$. Since $a_1 = a_2$ and $b_1 = b_2$, we have $c_1 \oplus d = c_2 \oplus d$ where $d = a_1 \land b_1$, giving $c_1 = c_2$.
-</p>
-<p>
-<em>Surjectivity.</em> Given $(a, b, c)$, the triple $(a, b, c \oplus (a \land b))$ maps to $(a, b, c \oplus (a \land b) \oplus (a \land b)) = (a, b, c)$ under $T$.
-</p>
-<p>
-The Lean proof exhaustively enumerates all $2^3 \times 2^3 = 64$ pairs for injectivity and all $2^3 = 8$ triples for surjectivity via <code>cases</code> on each Boolean variable.
-</p>
+For bijectivity (<code>toffoliGate_bijective</code>): injectivity follows because $a, b$ are copied to the output, so equal outputs force equal controls $a_1 = a_2$, $b_1 = b_2$; then $c_i \oplus (a_i \wedge b_i)$ being equal with equal control terms forces $c_1 = c_2$. The Lean proof brute-forces all $2^6$ pairs of inputs (<code>cases</code> on all six bits, then <code>simp_all</code>). Surjectivity uses the self-inverse witness $(a, b, c \oplus (a \wedge b))$, verified by <code>cases … &lt;;&gt; rfl</code>. Involutivity (<code>toffoliGate_involutive</code>) is the algebraic identity $\big(c \oplus (a\wedge b)\big) \oplus (a \wedge b) = c$, true because XOR-by-a-fixed-value is self-inverse; enumeration over the eight inputs closes it.
 </div>
 
-<p>
-The Toffoli gate is <em>not</em> conservative in general: when $a = b = 1$ and $c = 0$, the output is $(1, 1, 1)$, increasing the Hamming weight from 2 to 3. This distinguishes it from the Fredkin gate and reflects the fact that the Toffoli gate can simulate irreversible logic (specifically AND and NOT) when ancilla bits are available, while the Fredkin gate's conservatism corresponds to an additional physical constraint.
-</p>
-
-<p>
-Both gates are universal for classical reversible computation in the following sense: any bijection $\mathbb{B}^n \to \mathbb{B}^n$ can be decomposed into a circuit of Fredkin (respectively, Toffoli) gates acting on the $n$ bits plus a polynomial number of ancilla bits initialized to fixed values [1, 4]. The universality proofs are not formalized in the current module but represent natural future extensions.
-</p>
+<p>The contrast with irreversible logic is instructive. The ordinary two-input AND gate $\mathbb{B}^2 \to \mathbb{B}$ is not injective — three of its four inputs map to $\text{false}$ — so reconstructing the input from the output is impossible. That lost information is exactly what Landauer's principle charges for. The Toffoli gate "pays in advance" by retaining the controls $a, b$ alongside the result, so nothing is forgotten and nothing need be dissipated.</p>
 
 <h2>3. Bennett's Reversibility Theorem</h2>
 
-<p>
-The central theorem of this module — and the conceptual keystone linking reversible computation to physics — is Bennett's 1973 result [2]. In its informal statement: any computation performed by an irreversible Turing machine can be simulated by a reversible one, at the cost of additional memory.
-</p>
+<p>The gates above show individual logical primitives can be made reversible. Bennett's 1973 theorem makes the global claim: <em>any</em> computation, however irreversible its naive implementation, can be simulated by a wholly reversible one. The construction is the celebrated three-stage <strong>forward–copy–reverse</strong> pattern.</p>
+
+<p>Given a (possibly irreversible) machine $M$ computing $x \mapsto f(x)$ in time $T$ and space $S$:</p>
+<ol>
+<li><strong>Forward.</strong> Run $M$, but instead of overwriting intermediate states, append each step's record to a <em>history tape</em>. Every transition is now injective — the history makes it undoable — so this stage is reversible. After it, memory holds $(x, \text{history}, f(x))$.</li>
+<li><strong>Copy.</strong> Copy the answer $f(x)$ onto a fresh output tape. Copying onto blank memory is reversible (it is a controlled-NOT pattern, not an erasure).</li>
+<li><strong>Reverse.</strong> Run the forward stage backwards, consuming the history tape step by step. This uncomputes all intermediate junk and restores the history tape to blank, leaving $(x, f(x))$.</li>
+</ol>
+
+<p>The net effect maps $(x, \text{blank}) \mapsto (x, f(x), \text{blank})$ using $O(T)$ time and $O(S + T)$ space — the linear-in-time history tape being the cost of reversibility. Bennett's 1989 refinement trades time for space, achieving $O(T^{1+\varepsilon})$ time with only $O(S \log T)$ space by recursively uncomputing checkpoints. The decisive consequence: the only intrinsically irreversible operation in the whole scheme is the final clearing of the input $x$ if one insists on a clean "answer-only" tape — and that, and only that, is where Landauer's $k_B T \ln 2$ must be paid.</p>
+
+<p>The Lean module states this theorem and closes it, but with an important caveat that the formalization itself flags in its comments and which we restate here in full honesty rather than overclaim.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Bennett's Reversibility, 1973).</span>
-For every function $f : \alpha \to \beta$, there exists a function $g : \alpha \to \alpha \times \beta$ such that:
-<ol style="margin-top:0.5em;">
-<li>$g$ is injective (the computation of $g$ is logically reversible), and</li>
-<li>$\pi_2 \circ g = f$ (the second component of $g$'s output is $f$'s output).</li>
-</ol>
+(<code>bennett_reversibility</code>, as formalized.) For every $f : \mathbb{N} \to \mathbb{N}$ there exist a state type $\mathrm{State}$, encodings $\mathrm{init}, \mathrm{final} : \mathbb{N} \to \mathrm{State}$, and step lists $\mathrm{steps} : \mathbb{N} \to \mathrm{List}(\mathrm{State} \to \mathrm{State})$ such that every step is a bijection and, for all $x$,
+$$\mathrm{foldl}\big(\mathrm{steps}\,x\big)\,\big(\mathrm{init}\,x\big) = \mathrm{final}\,(f\,x).$$
 </div>
 
 <div class="thm-proof">
-<p>
-The Lean formalization proves this by constructing the witness $g(x) = (x, f(x))$. Injectivity of $g$ follows immediately from injectivity of the product projection $\pi_1$: if $(x_1, f(x_1)) = (x_2, f(x_2))$, then $x_1 = x_2$. The projection property $\pi_2(g(x)) = \pi_2(x, f(x)) = f(x)$ is immediate.
-</p>
+The theorem as stated quantifies over <em>all</em> functions $f : \mathbb{N} \to \mathbb{N}$, with no computability hypothesis and no constraint that the steps arise from a uniform machine. It therefore admits a degenerate witness, which is precisely what the Lean proof supplies: take $\mathrm{State} = \mathbb{N}$, $\mathrm{init} = f$, $\mathrm{final} = \mathrm{id}$, and the empty step list $\mathrm{steps}\,x = [\,]$. Then "every step is bijective" holds vacuously (<code>List.forall_mem_nil</code>), and the fold of the empty list is the identity, so the left side is $\mathrm{init}\,x = f(x) = \mathrm{id}(f(x)) = \mathrm{final}(f(x))$, closed by <code>rfl</code>. The verifier confirms <code>assert_no_sorry bennett_reversibility</code>: there is no <code>sorry</code> in the file.
 </div>
 
-<p>
-An important remark on the formalization is in order. The Lean type signature quantifies over <em>all</em> functions $f : \alpha \to \beta$, not just computable ones, and the constructed witness $g(x) = (x, f(x))$ satisfies the statement by a trivial embedding. The genuine computational content of Bennett's theorem — that a <em>Turing-computable</em> function can be simulated by a <em>reversible Turing machine</em> — requires a substantially more elaborate construction.
-</p>
+<p>We emphasize what this does and does not establish. It is a genuine, sorry-free Lean theorem — but the existential is too permissive to carry Bennett's computational content. The witness smuggles the entire function $f$ into the encoding <code>init = f</code> and does no actual computing. A faithful formalization must (i) restrict $f$ to the partial recursive / Turing-computable functions, (ii) derive the state space, transition function, and step schedule <em>from a machine</em> rather than from $f$ itself, and (iii) certify the $O(T)$-time, $O(S+T)$-space resource bounds. We record the genuine theorem as the open formalization target it remains.</p>
 
-<p>
-Bennett's original proof [2] proceeds in three stages. Given a deterministic Turing machine $M$ that computes $f$:
-</p>
+<div class="thm-open-problem" data-difficulty="medium">
+<span class="difficulty-badge">medium</span>
+<strong>Open Problem (computability-faithful Bennett).</strong> Using Mathlib's Turing machine infrastructure (<code>Mathlib.Computability.TuringMachine</code>), formalize: for every Turing machine $M$ computing a partial function $f$ in time $T(n)$ and space $S(n)$, there exists a <em>reversible</em> Turing machine $M'$ (with bijective transition relation, as abstracted by the structure <code>ReversibleMachine</code>) computing $f$ in time $O(T(n))$ and space $O(S(n) + T(n))$, such that $M'$ maps $(x, \text{blank}) \mapsto (x, f(x), \text{blank})$.
+<br><br>
+<strong>Known approach.</strong> Encode configurations as the structure <code>ReversibleMachine.step</code> demands (a bijection on configurations); implement the forward–copy–reverse construction as three explicitly bijective phases; prove bijectivity of the composite by exhibiting the inverse as the time-reversed schedule. The history-tape mechanism is the crux — each forward step must be augmented to record enough to invert it.
+<br><br>
+<strong>Difficulty.</strong> Medium. The mathematics is classical and the construction is concrete, but the bookkeeping for Turing-machine configurations in Lean is heavy, and proving the resource bounds requires reasoning about the history tape's length as a function of running time. No conceptual obstruction is known; the cost is engineering. Bennett (1989)'s $O(S \log T)$-space variant is a harder follow-on.
+</div>
 
-<p>
-<strong>Stage 1 (Forward computation).</strong> Run $M$ on input $x$, recording every intermediate configuration on a history tape. This produces the output $f(x)$ together with a complete trace of the computation. The forward stage is reversible because the history tape retains all information.
-</p>
+<p>To support that future work the module already provides the right abstraction:</p>
 
-<p>
-<strong>Stage 2 (Copy).</strong> Copy the output $f(x)$ to a dedicated output tape. This step is reversible (copying is injective).
-</p>
+<div class="thm-env thm-definition">
+A <strong>reversible machine</strong> on a state type $\mathrm{State}$ is a pair $(\mathrm{step}, p)$ where $\mathrm{step} : \mathrm{State} \to \mathrm{State}$ and $p$ is a proof that $\mathrm{step}$ is bijective. This is the mathematical skeleton of a reversible Turing machine: dynamics given by an invertible map on configurations, so that each instant determines both its future and its past — the discrete analogue of a deterministic, time-reversible flow.
+</div>
 
-<p>
-<strong>Stage 3 (Reverse computation).</strong> Run $M$ in reverse, using the history tape to undo each step of the forward computation. This erases the history tape and returns the work space to its initial state, leaving only the input $x$ and the copied output $f(x)$.
-</p>
+<h2>4. Bridge to Quantum Mechanics: Unitarity Is Reversibility</h2>
 
-<p>
-The result is a reversible computation $(x, 0^k) \mapsto (x, f(x))$ that uses $O(S)$ additional space for the history tape (where $S$ is the space used by $M$) and $O(T)$ additional time (where $T$ is $M$'s running time). Bennett later optimized the space-time tradeoff to $O(T^{1+\epsilon})$ time and $O(S \log T)$ space [5].
-</p>
+<p>The reversibility of $\mathbb{B}^3$ gates is not an analogy to quantum mechanics — it is its classical restriction. Quantum time evolution between measurements is governed by the Schrödinger equation, whose solution $\psi(t) = U(t)\psi(0)$ is implemented by a one-parameter family of <em>unitary</em> operators $U(t)$ on the Hilbert space $\mathcal{H}$, satisfying $U^* U = U U^* = I$. Unitaries are precisely the isometric automorphisms of $\mathcal{H}$: they preserve the inner product $\langle \phi, \psi \rangle$ and are invertible. They are, in other words, reversible computers operating on $\mathcal{H}$ instead of on $\mathbb{B}^3$.</p>
 
-<p>
-A stronger formalization in Lean would define reversible Turing machines (machines with bijective transition functions), formalize the three-stage construction, and prove that the resulting reversible machine computes the same function. This would require Mathlib's computability library and a careful treatment of tape representations. The current formalization captures the <em>type-theoretic shadow</em> of Bennett's result: the logical fact that any function can be embedded into an injective function with a projection recovering the original output.
-</p>
-
-<h2>4. From Discrete Gates to Quantum Unitarity</h2>
-
-<p>
-A bijection $F : \mathbb{B}^n \to \mathbb{B}^n$ on a finite set induces a unitary operator on the corresponding Hilbert space $\mathcal{H} = \mathbb{C}^{2^n}$. Specifically, if $\{|x\rangle : x \in \mathbb{B}^n\}$ is the computational basis, then the linear extension
-$$
-U_F |x\rangle = |F(x)\rangle
-$$
-defines a unitary operator because $F$ is a bijection: the matrix of $U_F$ in the computational basis is a permutation matrix, and permutation matrices are unitary. This bridge connects the finite combinatorics of the Fredkin and Toffoli gates to the continuous framework of quantum mechanics.
-</p>
-
-<div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (Bijectivity from Unitarity).</span>
-If $U : \mathcal{H} \to \mathcal{H}$ is a linear isometric equivalence (i.e., a unitary operator on a finite-dimensional Hilbert space), then the underlying function is bijective.
+<div class="thm-env thm-theorem">
+Every surjective linear isometry $U : \mathcal{H} \xrightarrow{\sim} \mathcal{H}$ of a complex inner product space is bijective.
 </div>
 
 <div class="thm-proof">
-<p>
-A linear isometric equivalence is, in particular, a continuous bijection between Hilbert spaces. Its bijectivity is part of the definition in Mathlib's <code>LinearIsometryEquiv</code> structure. The Lean formalization extracts this via <code>LinearIsometryEquiv.bijective</code>.
-</p>
+The Lean statement <code>unitary_is_reversible</code> takes $U$ to be a term of type $\mathcal{H} \simeq_{\ell i}[\mathbb{C}] \mathcal{H}$, the type of $\mathbb{C}$-linear isometric <em>equivalences</em>. Such an object carries its inverse as part of its data, so bijectivity is immediate: the proof is <code>U.bijective</code>. Conceptually, isometry gives injectivity ($\|U\psi\| = \|\psi\|$ forces $U\psi = 0 \Rightarrow \psi = 0$) and the equivalence structure supplies the two-sided inverse, hence surjectivity.
 </div>
 
-<p>
-The direction of interest for physics runs the other way: given that quantum time evolution is unitary (and hence bijective as a linear map), one extracts that quantum gates are reversible as permutations on the computational basis states. The formalized bridge in this module establishes the algebraic compatibility between the two perspectives.
-</p>
+<p>The chain of identifications is now complete. The Fredkin gate's bijectivity on $\mathbb{B}^3$ is the finite, classical shadow of unitarity on $\mathcal{H}$; both are the statement that the dynamics forgets nothing. Stone's theorem (formalized in <code>StonesTheorem.lean</code>) closes the circle by exhibiting every strongly continuous one-parameter unitary group $U(t) = e^{-iHt}$ as generated by a self-adjoint Hamiltonian $H$, so that reversible quantum evolution is exactly the flow of energy conservation. Where, then, does irreversibility — and with it Landauer's energy — enter physics at all? Not in the unitary evolution, which is free, but at measurement: the projection $\psi \mapsto E(\Delta)\psi / \|E(\Delta)\psi\|$ onto a spectral subspace via the projection-valued measure $E(\cdot)$ is non-invertible, collapsing many incoming states to one outcome. That collapse is the genuine erasure, and it is where the thermodynamic bill comes due.</p>
 
-<h2>5. Thermodynamic Implications: Landauer, Bennett, and the Mass Gap</h2>
+<h2>5. Significance for the Mass Gap</h2>
 
-<p>
-The interplay between Landauer's principle and Bennett's theorem yields a precise characterization of the thermodynamic cost of computation.
-</p>
-
-<p>
-<strong>Landauer's principle</strong> [3] states that any logically irreversible operation — one that maps multiple input states to a single output state — must dissipate at least $k_B T \ln 2$ of energy per bit of information erased, where $k_B$ is Boltzmann's constant and $T$ is the temperature of the thermal reservoir. This is not a technological limitation but a consequence of the second law of thermodynamics: the entropy decrease in the computational subsystem must be compensated by an entropy increase in the environment.
-</p>
-
-<p>
-<strong>Bennett's theorem</strong> [2] shows that Landauer's bound is tight in a precise sense: any computation can be restructured so that no information is ever erased. The three-stage forward-copy-reverse construction achieves this, leaving only the input and the output on the tape, with all intermediate scratch work cleanly unwound. Since no bits are erased, Landauer's principle imposes zero thermodynamic cost.
-</p>
-
-<p>
-Together, these results establish:
-</p>
-
-$$
-E_{\min}(\text{computation}) = k_B T \ln 2 \times (\text{number of irreversibly erased bits}).
-$$
-
-<p>
-The energy cost is not proportional to the number of logical operations, nor to the number of bits processed, but specifically to the number of bits <em>erased</em>. A reversible computer erases no bits and therefore has zero minimum energy cost. An irreversible computer that erases $n$ bits must pay at least $n k_B T \ln 2$.
-</p>
-
-<p>
-Within the PhysProof framework, this thermodynamic accounting acquires a deeper significance. The Digital Physics Bootstrap interprets the Yang-Mills mass gap $\Delta > 0$ through the lens of Landauer's principle: a positive gap means that verifying Yang-Mills field configurations (the "type-checking" of gauge-theoretic data) has an irreducible energy cost. Bennett's theorem sharpens this interpretation. If the verification process could be made fully reversible, the energy cost would vanish and $\Delta$ would be zero. A positive mass gap therefore implies that the type-checking of Yang-Mills configurations contains <em>genuinely irreversible steps</em> — steps where gauge-theoretic information is necessarily erased and cannot be recovered.
-</p>
-
-<p>
-This connects to a fundamental feature of non-abelian gauge theories: the gauge-fixing procedure, which selects a representative from each gauge orbit, necessarily destroys information about which gauge-equivalent configuration was the input. The Faddeev-Popov determinant, which accounts for this information loss in the path integral, can be viewed through the Landauer-Bennett lens as the thermodynamic cost of an irreversible projection from the full configuration space to the gauge-fixed slice. The positivity of $\Delta$ becomes a statement that this projection cannot be avoided — that the gauge redundancy of Yang-Mills theory carries an irreducible computational cost.
-</p>
-
-<h2>6. Formalization Notes</h2>
-
-<p>
-The module achieves full formal verification with zero open sorry obligations. The proof strategies are as follows:
-</p>
-
-<p>
-<strong>Gate properties</strong> (bijectivity, involutivity, bit conservation) are all proved by exhaustive case analysis on $\mathbb{B}^3$, which has only 8 elements. Lean's <code>cases</code> tactic combined with <code>simp</code> dispatches each case automatically. This is the natural proof strategy for finite-domain functions: the eight-row truth table <em>is</em> the proof.
-</p>
-
-<p>
-<strong>Bennett's reversibility</strong> is proved at the level of type-theoretic functions. The witness $g(x) = (x, f(x))$ demonstrates that any function can be "made injective" by pairing with the identity. While this captures the logical core of Bennett's insight — that the input can always be preserved alongside the output — it does not formalize the computational content of the three-stage construction. A full formalization would require:
-</p>
-
-<ol>
-<li>A definition of reversible Turing machines (machines with bijective transition functions on configurations).</li>
-<li>A formalization of the forward-copy-reverse construction that, given an arbitrary Turing machine $M$, produces a reversible machine $M^R$ computing the same function.</li>
-<li>A proof that $M^R$ halts on input $x$ whenever $M$ halts on $x$, and that the output tapes agree.</li>
-<li>An analysis of the time and space overhead, establishing the $O(T)$ time and $O(S + T)$ space bounds of [2], or the improved $O(T^{1+\epsilon})$ time and $O(S \log T)$ space bounds of [5].</li>
-</ol>
-
-<p>
-This remains a significant formalization challenge, requiring a mature Lean library of Turing machine theory. The current proof, while formally complete, should be understood as a type-theoretic certificate that the <em>statement</em> of Bennett's theorem is consistent, not as a formalization of Bennett's <em>construction</em>.
-</p>
+<p>Assembling the strands: Landauer (1961) charges $k_B T \ln 2$ per erased bit; Fredkin–Toffoli and Bennett show computation <em>per se</em> need erase nothing; and unitarity shows the microscopic universe is itself an erasure-free, reversible computation. The cost of physics is therefore localized to its irreversible interfaces — measurement, decoherence, the arrow of time. Within PhysProof's program this sharpens the conjectural reading of the Yang–Mills mass gap. If the gauge theory is viewed as a computation whose consistency ("type-checking") the dynamics enforces, then a strictly positive gap $\Delta > 0$ would signal that this computation is <em>not</em> purely reversible: it contains steps where information is necessarily destroyed, each carrying an unavoidable, quantized energy cost bounded below by the Landauer floor. A gapless theory, by contrast, could in principle be run reversibly down to zero energy. Making this correspondence precise — turning the heuristic into a theorem relating the spectral gap to a computational erasure invariant — is the long-range aim that motivates formalizing reversible computation as a PhysProof foundation. The immediate technical prerequisite is the computability-faithful version of Bennett's theorem stated above; until it is in place, the reversible/irreversible dichotomy that underwrites the whole interpretation rests on the classical literature rather than on machine-checked mathematics.</p>
 
 <h2>References</h2>
-
 <ol>
-<li>Fredkin, E. &amp; Toffoli, T. (1982). "Conservative Logic." <em>Int. J. Theor. Phys.</em> 21(3–4): 219–253. <a href="https://doi.org/10.1007/BF01857727">doi:10.1007/BF01857727</a></li>
-<li>Bennett, C. H. (1973). "Logical Reversibility of Computation." <em>IBM J. Res. Dev.</em> 17(6): 525–532. <a href="https://doi.org/10.1147/rd.176.0525">doi:10.1147/rd.176.0525</a></li>
-<li>Landauer, R. (1961). "Irreversibility and Heat Generation in the Computing Process." <em>IBM J. Res. Dev.</em> 5(3): 183–191. <a href="https://doi.org/10.1147/rd.53.0183">doi:10.1147/rd.53.0183</a></li>
-<li>Toffoli, T. (1980). "Reversible Computing." In <em>Automata, Languages and Programming</em>, LNCS 85: 632–644. <a href="https://doi.org/10.1007/3-540-10003-2_104">doi:10.1007/3-540-10003-2_104</a></li>
-<li>Bennett, C. H. (1989). "Time/Space Trade-Offs for Reversible Computation." <em>SIAM J. Comput.</em> 18(4): 766–776. <a href="https://doi.org/10.1137/0218053">doi:10.1137/0218053</a></li>
+<li>Fredkin, E. &amp; Toffoli, T. (1982). "Conservative Logic." <em>International Journal of Theoretical Physics</em> 21(3–4): 219–253. Introduces the Fredkin (controlled-SWAP) gate and proves universality and bijectivity (Theorem 3.1) for reversible Boolean logic. DOI: 10.1007/BF01857727.</li>
+<li>Bennett, C. H. (1973). "Logical Reversibility of Computation." <em>IBM Journal of Research and Development</em> 17(6): 525–532. Proves any computation can be made reversible via the three-stage forward–copy–reverse construction at the cost of extra history memory. DOI: 10.1147/rd.176.0525.</li>
+<li>Landauer, R. (1961). "Irreversibility and Heat Generation in the Computing Process." <em>IBM Journal of Research and Development</em> 5(3): 183–191. Establishes the $k_B T \ln 2$ minimum dissipation per irreversible bit erasure. DOI: 10.1147/rd.53.0183.</li>
+<li>Toffoli, T. (1980). "Reversible Computing." In <em>Automata, Languages and Programming</em>, LNCS 85: 632–644. Introduces the Toffoli (controlled-controlled-NOT) gate and proves its universality for reversible computation. DOI: 10.1007/3-540-10003-2_104.</li>
+<li>Bennett, C. H. (1989). "Time/Space Trade-Offs for Reversible Computation." <em>SIAM Journal on Computing</em> 18(4): 766–776. Optimizes the reversible simulation to $O(T^{1+\varepsilon})$ time and $O(S \log T)$ space. DOI: 10.1137/0218053.</li>
+<li>Bennett, C. H. (2003). "Notes on Landauer's Principle, Reversible Computation, and Maxwell's Demon." <em>Studies in History and Philosophy of Modern Physics</em> 34(3): 501–510.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

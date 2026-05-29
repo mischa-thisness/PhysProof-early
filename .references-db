@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-28T14:44:53.223497",
+  "generated": "2026-05-29T15:17:51.205002",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -1946,6 +1946,9 @@
       ],
       "narrative": "PVM integration is the computational engine behind the spectral theorem for\nself-adjoint operators. Given a projection-valued measure E and a function f,\nthe integral int f dE produces the operator f(T) via the Borel functional calculus.\nFor bounded f, the integral is constructed as the norm limit of step approximations\n-- dyadic Riemann sums sum_k f(t_k) E([t_k, t_{k+1})) that converge as the\npartition refines. For unbounded f (e.g., f(t) = t gives back the operator T\nitself), the integral uses domain truncation: restrict to {|f| <= N}, take the\nbounded integral, then let N -> infinity. The remaining sorry -- proving the step\napproximations form a Cauchy sequence for general bounded measurable f -- is the\nirreducible analytical bottleneck of the spectral theory pipeline."
     },
+    "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean": {
+      "narrative": "ST-A6 retires `weighted_stepFun_L2_convergence` along the *continuous-f route*:\nfor continuous `f`, the dyadic step approximations converge by Heine-Cantor\nuniform continuity alone, with no Lebesgue-differentiation input. Session 498\nbuilt nine continuous-f \"artifacts\" but proved seven of them by *bridging*\nthrough `integralBoundedContinuous_eq_integralBounded` \u2014 an agreement theorem\nwhose statement names the measurable `integralBounded`, which is the\naxiom-backed object. `Lean.collectAxioms` follows that reference, so those\nseven theorems silently re-acquired the very axiom the route was meant to\navoid: the \"axiom-free\" docstrings overclaimed.\n\nSession 573 discovered this with the `assert_not_axiom` command (a\n`collectAxioms`-based analogue of Mathlib's `assert_no_sorry`), then re-proved\nthe seven directly on the axiom-free continuous tendsto\n(`integralBoundedContinuous_tendsto_stepApprox`) and limit uniqueness \u2014 the\nsame skeleton the measurable theorems use, but pointed at the Heine-Cantor\nCauchy lemma instead of the axiom. This file is the resulting fail-closed\ncertificate. Every assertion below is a compile error if the named\ndeclaration ever transitively re-acquires `weighted_stepFun_L2_convergence`.\n\n`integralBoundedContinuous_eq_integralBounded` is deliberately NOT asserted:\nits conclusion equates the continuous CLM to the measurable `integralBounded`,\nso it MUST carry the axiom. It is a bridge for callers who already hold the\nmeasurable object, not a continuous-route result."
+    },
     "PhysProof/Analysis/UnboundedOperator/PVMMeasureIntegration.lean": {
       "references": [
         {
@@ -3299,6 +3302,9 @@
         }
       ],
       "narrative": "This file extends the BF gap detector from discrete to continuous spectra using neural\nnetworks as certified function approximators. The core structure CertifiedNeuralApprox\npackages a ReLU MLP together with a uniform error bound on a compact domain, making the\nUniversal Approximation Theorem actionable: not just \"there exists a network\" but \"here is\na specific network AND its error certificate.\" The key theorem neural_certified_gap_detection\ncombines interval bound propagation (IBP) from NeuralVerification.lean with the UAT error\nbound to certify that a continuous spectral gap is positive: if the IBP-certified lower bound\non the network output exceeds the UAT approximation error, the true gap is provably positive.\nThis bridges Layer 1 (discrete BF computation on finite spectra) to Layer 3 (continuous\nspectral theory on infinite-dimensional operators), with learnable function approximation as\nthe interpolation mechanism. The file depends on CertifiedApproximation.lean for the error\ncertificate type and FiniteDimSpectral.lean for the computable eigenvalue infrastructure."
+    },
+    "PhysProof/Foundations/ComputableAnalysis/NeuralGapAxiomAudit.lean": {
+      "narrative": "`spectralGapMatrix_continuous` consumes `hermitian_eigenvalues\u2080_continuous`\n(the Mathlib-debt axiom: continuity of Hermitian eigenvalues for general `n`).\nSession 346 added `_for_n_le_4` companions that dispatch through the proven\nsmall-`n` unconditional theorems (`spectralGapMatrix_n2/n3/n4_continuous_unconditional`)\nand so avoid the axiom for the practical 1\u00d71\u20134\u00d74 cases \u2014 the \"active-surface\nshrinkage\" payload. The docstrings call them \"axiom-free.\"\n\nAfter s573 that claim is no longer a docstring promise. Each `assert_not_axiom`\nbelow fails the build if the named theorem ever transitively re-acquires\n`hermitian_eigenvalues\u2080_continuous`. Verified clean at creation. This is the\nsame mechanical-honesty discipline `PVMIntegrationAxiomAudit.lean` applies to\nthe continuous-f integration route."
     },
     "PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean": {
       "references": [
@@ -6441,6 +6447,9 @@
         }
       ],
       "narrative": "An Ehresmann connection on a principal G-bundle is the mathematical object that\nphysicists call the gauge field. It splits the tangent bundle of the total space\ninto horizontal and vertical components, with the splitting encoded by a Lie-algebra-\nvalued 1-form omega satisfying equivariance under the group action. In local\ncoordinates, the connection reduces to the gauge potential A_mu(x), and the curvature\nF = d omega + omega wedge omega becomes the Yang-Mills field strength tensor. The\nentire Yang-Mills action S[A] = int Tr(F ^ *F) is defined in terms of this connection\nand its curvature. This file defines the connection form, horizontal distribution,\nhorizontal lifts (parallel transport), and flatness, providing the differential-\ngeometric foundation for the gauge theory pipeline."
+    },
+    "PhysProof/Geometry/FiberBundle/ConnectionKernelAudit.lean": {
+      "narrative": "`Connection.lean` mixes a hard analytic gap (`horizontalLift_exists`, sorry'd \u2014\nneeds parallel-transport ODE theory) and a smoothness placeholder axiom\n(`LieAlgValued1FormIsSmooth.placeholder`) with purely algebraic structural\nlemmas about the horizontal lift: that it is horizontal (`\u03c9` kills it), that it\nis gauge-equivariant in coordinates, and that the lift of the zero tangent is\nzero. Those three are pure algebra of the connection form \u2014 they do not touch\nthe ODE sorry or the smoothness axiom.\n\nThis certificate pins that separation. Each `assert_pure_kernel` fails the\nbuild if the named structural lemma ever transitively acquires a project axiom,\na Mathlib-debt axiom, or a `sorry`. So the algebraic core of the gauge-connection\nlayer stays provably independent of the analytic gap above it \u2014 the same\nmechanical-honesty discipline applied across the s573 audit certificates."
     },
     "PhysProof/Geometry/FiberBundle/Curvature.lean": {
       "references": [
@@ -9973,6 +9982,9 @@
       ],
       "narrative": "The transfer matrix bridges the Euclidean lattice formulation (statistical mechanics\npath integral) and the Hamiltonian formulation (quantum mechanics energy spectrum).\nFor a lattice with N_t time slices, the partition function factorizes as Z = Tr(T^N_t),\nand the eigenvalues of T are exp(-E_n a) where E_n are energy eigenvalues. The mass\ngap is therefore Delta = -log(lambda_1/lambda_0)/a, extracting spectral information\nfrom Euclidean data. The transfer matrix acts on L^2(G^{spatial links}) and decomposes\ninto kinetic (temporal plaquettes, Laplacian on G) and potential (spatial plaquettes,\nmultiplication operator) parts. The factorization T = A^dagger A is essential for\nOsterwalder-Schrader reconstruction of the physical Hilbert space."
     },
+    "PhysProof/Physics/QFT/Constructive/TransferMatrixKernelAudit.lean": {
+      "narrative": "The path-\u03b2 lemmas (session 346 Stream D) extract consequences from\n`TransferMatrixSquareRootProperty` taken as a hypothesis \u2014 double application,\ncomposition, idempotency, pointwise factorisation \u2014 without ever reaching for\nthe axiomatized spectral theorem. Their docstrings call them \"sorry-free +\naxiom-free at the kernel level.\" This file makes that a build-gated invariant:\n`assert_pure_kernel` fails compilation if any of them ever transitively acquires\na project axiom, a Mathlib-debt axiom, or a `sorry`.\n\nThis is structurally important for the Yang-Mills road. The comment in\n`TransferMatrix.lean` notes these \"form the stable property surface a future\nMathlib-CFC retirement must preserve.\" Locking the surface mechanically means a\nfuture refactor of the spectral layer cannot silently contaminate the\nproperty-only consequences without the build noticing."
+    },
     "PhysProof/Physics/QFT/Constructive/WickRotation.lean": {
       "references": [
         {
@@ -11232,6 +11244,9 @@
         }
       ],
       "narrative": "The Wheeler-DeWitt equation H*Psi = 0 is the Schrodinger equation of the universe -- but\nwith the Hamiltonian constraint H = 0, there is no external time parameter. This is the\ndeepest \"It from Bit\" challenge for cosmology: time itself must emerge from within the\nwave function rather than being imposed from outside. This file formalizes the\nminisuperspace reduction to FLRW cosmology, where the WDW equation becomes the ODE\n(-d^2/da^2 + U(a))*Psi(a) = 0 with potential U depending on the cosmological constant\nand spatial curvature. The WheelerDeWittEquation structure carries actual mathematical\ncontent: differentiability, the potential equation pointwise, and normalizability. Key\nresults include the de Sitter turning point theorem (proved sorry-free) and statements\nof the Page-Wootters mechanism (time from entanglement) and the Hartle-Hawking\nno-boundary proposal."
+    },
+    "PhysProof/Targets/CapstoneVacuityAudit.lean": {
+      "narrative": "Core Principle 5 (honesty): \"Preserve the strength of every type signature.\nWeakening a conclusion to `True` or `\u2203 x, True` forfeits the proof's content.\"\nThis file makes that principle mechanical for the four headline\n`_unconditional` capstones. Each `assert_not_vacuous` below fails the build if\nthe named theorem's conclusion ever reduces to `True` or a nested `\u2203 _, True`.\n\nThese four are the project's flagship \"honest\" results \u2014 the sorry-free /\naxiom-discharged companions whose value is precisely that they say something\nstrong. A future refactor that quietly trades a hard conclusion for a\ntrivially-true one would sail past every sorry census; here it becomes a\ncompile error. The companion `assert_no_sorry` / `assert_not_axiom` guards live\nwith their own subsystems; this one guards statement strength."
     },
     "PhysProof/Targets/ConstructiveProofChain.lean": {
       "references": [
@@ -12522,6 +12537,47 @@
         }
       ],
       "narrative": "This file states the Yang-Mills existence and mass gap problem -- one of seven Millennium\nPrize Problems worth $1,000,000 -- as a formal theorem in Lean 4, pinning down exactly\nwhat a rigorous solution must deliver: a Hilbert space, a Wightman quantum field theory\nfor any compact simple gauge group, non-triviality, a spectral gap Delta > 0 in the\nHamiltonian, and a classical limit recovering the Yang-Mills Lagrangian. The\nformalization follows the official problem statement of Jaffe and Witten (2000), encoding\nthe gauge field content as Fin 4 x Fin (dim g) components -- 32 for SU(3) (QCD's eight\ngluons), 12 for SU(2) -- and requiring the full Wightman axiom package (W0-W7) rather\nthan the weaker Osterwalder-Schrader reconstruction. Alongside the main 4D theorem, the\nfile states two approachable partial results: mass gap on a finite lattice (provable via\nPerron-Frobenius for the compact transfer matrix) and the 3D Yang-Mills mass gap\n(established by Magnen, Rivasseau, and Seneor in 1993 but never formalized). The mass gap\nis the mechanism behind quark confinement: it explains why the strong force has finite\nrange, why isolated quarks are never observed, and ultimately why protons and neutrons --\nand thus all ordinary matter -- have mass. Of four declarations in the file, one is fully\nproved: the \"It from Bit\" bridge theorem, which shows that if the mass gap exists, a\nBrainfuck program can detect it in any finite spectral approximation, connecting\nWheeler's thesis to the Millennium Problem. The three open sorrys -- the main 4D theorem,\nthe finite-lattice gap, and the 3D gap -- represent genuinely unsolved or un-formalized\nmathematics; the main sorry is the Millennium Prize itself, with the principal\nobstruction being non-perturbative control of the renormalization group flow in the\ncontinuum limit."
+    },
+    "PhysProof/Util/AssertNotAxiom.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "de Moura & Ullrich, \"The Lean 4 Theorem Prover and Programming Language\", CADE 28 (2021)",
+          "url": "https://doi.org/10.1007/978-3-030-79876-5_37",
+          "doi": "10.1007/978-3-030-79876-5_37",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Meta-programming facilities (CommandElabM, environment access) used here",
+          "urls": [
+            "https://doi.org/10.1007/978-3-030-79876-5_37"
+          ]
+        }
+      ],
+      "narrative": "Mathlib ships `assert_no_sorry`, which fails the build if a declaration\ntransitively reaches `sorryAx`. PhysProof's honest-count framework needs the\nsame fail-closed discipline one level up: when we claim a declaration has been\nmoved *off* a specific named axiom (axiom retirement \u2014 e.g. the continuous-f\nroute that avoids `weighted_stepFun_L2_convergence`), that claim should be a\ncompile error if it ever regresses, not a docstring promise. `assert_not_axiom\nfoo uses bar` collects the axioms `foo` transitively depends on and throws if\n`bar` is among them. It is the mechanical certificate behind every\n\"axiom-free route\" sentence in the codebase."
+    },
+    "PhysProof/Util/AssertNotVacuous.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "de Moura & Ullrich, \"The Lean 4 Theorem Prover and Programming Language\", CADE 28 (2021)",
+          "url": "https://doi.org/10.1007/978-3-030-79876-5_37",
+          "doi": "10.1007/978-3-030-79876-5_37",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Meta-programming facilities (MetaM, forallTelescope, whnf) used here",
+          "urls": [
+            "https://doi.org/10.1007/978-3-030-79876-5_37"
+          ]
+        }
+      ],
+      "narrative": "The honesty-enforcement trio. `assert_no_sorry` (Mathlib) catches a body that\nreaches `sorryAx`. `assert_not_axiom` (PhysProof, s573) catches a body that\nleans on a named axiom. Both inspect the *proof*. This third command inspects\nthe *statement*: it fails the build if a declaration's conclusion reduces to\n`True`, or to a (possibly nested) `\u2203 _, True` \u2014 the vacuity class the offline\n`detect-vacuous.py` scanner flags, but lifted to a compile-time guard that a\nsorried theorem cannot slip past.\n\nWhy a sorried theorem needs this: `theorem cap : \u2203 _ : \u211d, True := sorry` reads,\nin a sorry census, as honest open work. It is not \u2014 its conclusion is closable\nby `\u27e80, trivial\u27e9`, so the `sorry` hides nothing of value. The token-counting\nsorry scanner and the closed-vacuity detectors each miss it (one sees an open\nsorry; the other sees no trivializing proof). `assert_not_vacuous cap` looks\nonly at the conclusion's shape and refuses it. Applied to a capstone, it locks\nthe statement against a future \"simplification\" that quietly weakens the\nconclusion to something trivially true."
+    },
+    "PhysProof/Util/AssertPureKernel.lean": {
+      "narrative": "The mechanical-honesty ladder, strongest rung. `assert_no_sorry` forbids\n`sorryAx`. `assert_not_axiom X uses AX` forbids one named axiom. This command\nforbids *every* axiom except Lean's irreducible three \u2014 `propext`,\n`Classical.choice`, `Quot.sound` \u2014 which are the logical bedrock every Mathlib\nproof stands on. A declaration that passes `assert_pure_kernel` rests on\nclassical logic alone: no PhysProof axiom, no Mathlib-debt axiom, no `sorry`.\n\nThis is the right guard for a \"pure-kernel property surface\": a family of\nlemmas deliberately proved from a hypothesis (e.g. a transfer-matrix\nsquare-root *property*) rather than from an axiomatized theorem, so that a\nfuture honest discharge of that axiom preserves them unchanged. Locking the\nsurface with `assert_pure_kernel` makes \"this does not secretly depend on the\nspectral theorem\" a compile-time invariant instead of a docstring."
     },
     "PhysProof/Validation/AwarenessTest.lean": {
       "references": [
@@ -15884,11 +15940,11 @@
     }
   },
   "stats": {
-    "files_with_references": 222,
-    "files_with_narratives": 221,
-    "total_entries": 1057,
+    "files_with_references": 224,
+    "files_with_narratives": 229,
+    "total_entries": 1059,
     "by_type": {
-      "PAPER": 867,
+      "PAPER": 869,
       "TEXTBOOK": 180,
       "EXPERIMENT": 3,
       "OPEN": 7

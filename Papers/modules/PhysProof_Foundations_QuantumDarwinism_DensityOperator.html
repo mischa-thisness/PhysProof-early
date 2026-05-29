@@ -81,302 +81,180 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Density Operators, Partial Trace, and Von Neumann Entropy</h2>
+<h2>Density Operators, Partial Trace, and the Von Neumann Entropy: A Verified Foundation for Quantum Darwinism</h2>
 
-<p>
-Every quantum system that interacts with its surroundings — every atom coupled to a radiation field, every qubit entangled with a noisy register, every measurement apparatus correlated with the object it measures — is described not by a pure state vector $|\psi\rangle$ but by a <em>density operator</em> $\rho$. The density operator formalism, introduced by von Neumann in 1927 and systematized in his 1932 treatise [1], is the natural mathematical language for quantum systems whose state is incompletely known, whether from classical ignorance (a statistical mixture of pure states) or from entanglement with inaccessible degrees of freedom (the reduced state of a bipartite system). In the latter case, even if the global state is perfectly pure, the local subsystem generically occupies a mixed state — a fact with no classical analogue, and the very mechanism by which quantum mechanics produces the appearance of classical definiteness.
-</p>
+<p>When a quantum system is left perfectly alone, the wavefunction $|\psi\rangle$ tells you everything there is to know. But a physicist almost never has that luxury. A photon scatters off a dust grain, a qubit couples to its leads, a measuring apparatus correlates with the thing it measures — and the moment a system becomes entangled with anything outside the boundary we choose to draw, the pure state $|\psi\rangle$ is no longer an adequate description of the part we can see. What survives is a coarser object: the <em>density operator</em> $\rho$, introduced by John von Neumann in his 1927–1932 work on the mathematical foundations of quantum mechanics. This module formalizes that object in Lean 4, together with the two operations that give it physical teeth — the partial trace, which formalizes the act of ignoring an environment, and the von Neumann entropy, which measures how much classical uncertainty has crept into our description.</p>
 
-<p>
-This module of the PhysProof library formalizes the core quantum information infrastructure that underpins quantum Darwinism: density operators as positive semidefinite trace-one linear maps on finite-dimensional complex Hilbert spaces; the partial trace operation that extracts the reduced state of a subsystem; the von Neumann entropy $S(\rho) = -\operatorname{Tr}(\rho \ln \rho)$ that quantifies quantum uncertainty; and the quantum mutual information $I(A{:}B) = S(\rho_A) + S(\rho_B) - S(\rho_{AB})$ that measures total correlations between subsystems. Of the eight sorry-carrying declarations in the Lean source, seven are fully proved. The sole remaining open problem is the Lieb–Ruskai strong subadditivity inequality [3], which requires Lieb's concavity theorem — analytic machinery not yet available in Mathlib.
-</p>
+<p>The stakes are larger than bookkeeping. The PhysProof library is building, declaration by declaration, toward the Yang–Mills existence and mass gap problem, and one of its tributaries is <em>quantum Darwinism</em> — Zurek's program explaining why the world looks classical even though it is made of quantum stuff. Quantum Darwinism's central claim is that classical objectivity emerges because information about a system is <em>redundantly</em> imprinted on many fragments of its environment, so that many independent observers reach consensus about a "pointer" value without disturbing it. Every sentence of that account is, when made precise, a statement about reduced density operators and their entropies: $S(\rho_S)$ measures how much can be learned about the system at all; the quantum mutual information $I(S:F) = S(\rho_S) + S(\rho_F) - S(\rho_{SF})$ measures how much a fragment $F$ has actually learned. Before one can prove a single theorem about redundancy plateaus or einselection, one needs a verified algebraic substrate for $\rho$, $\mathrm{Tr}_B$, and $S$. That substrate is what this file supplies, and — with one honestly-flagged exception discussed below — it supplies it without a single <code>sorry</code>.</p>
 
-<p>
-For a physicist, the significance is immediate: every decoherence calculation, every entanglement measure, every statement about how classical objectivity emerges from quantum substrate reduces to manipulations of density operators, their partial traces, and their entropies. The three downstream modules in PhysProof — einselection, redundancy, and envariance — all import this file as prerequisite infrastructure. Without density operators, quantum Darwinism cannot even be <em>stated</em>, let alone proved.
-</p>
+<p>This paper is organized in three movements. We first fix the finite-dimensional setting and establish the basic structure theory of density operators, including the construction of pure states and the idempotence criterion. We then build the von Neumann entropy from the spectral decomposition and prove its two defining qualitative properties: non-negativity, and the vanishing-iff-pure dichotomy. Finally we construct the left and right partial traces, prove that they preserve the density-operator structure, and arrive at the deepest inequality in the subject — strong subadditivity — whose status in the formalization we describe with full candor.</p>
 
-<h2>1. Density Operators</h2>
+<h2>1. Density operators in finite dimensions</h2>
+
+<p>Throughout we work over a finite-dimensional complex Hilbert space $\mathcal{H}$, written in Lean as a type <code>H</code> carrying <code>NormedAddCommGroup</code>, <code>InnerProductSpace ℂ</code>, and <code>FiniteDimensional ℂ</code> instances. Mathlib's inner product is conjugate-linear in the first slot and linear in the second, so $\langle\phi,\psi\rangle$ is linear in $\psi$; we adhere to that convention everywhere.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Density Operator).</span>
-Let $\mathcal{H}$ be a finite-dimensional complex Hilbert space. A <em>density operator</em> on $\mathcal{H}$ is a linear map $\rho : \mathcal{H} \to \mathcal{H}$ satisfying:
+A <strong>density operator</strong> on $\mathcal{H}$ is a linear map $\rho : \mathcal{H} \to \mathcal{H}$ that is
 <ol>
-<li><b>Self-adjointness (Hermiticity):</b> $\langle \phi, \rho\psi \rangle = \langle \rho\phi, \psi \rangle$ for all $\phi, \psi \in \mathcal{H}$.</li>
-<li><b>Positive semidefiniteness:</b> $\operatorname{Re}\langle \psi, \rho\psi \rangle \geq 0$ for all $\psi \in \mathcal{H}$.</li>
-<li><b>Unit trace:</b> $\operatorname{Tr}(\rho) = 1$.</li>
+<li><em>self-adjoint (Hermitian):</em> $\langle \phi, \rho\psi\rangle = \langle \rho\phi, \psi\rangle$ for all $\phi,\psi \in \mathcal{H}$;</li>
+<li><em>positive semidefinite:</em> $\operatorname{Re}\langle \psi, \rho\psi\rangle \ge 0$ for all $\psi$;</li>
+<li><em>trace one:</em> $\operatorname{Tr}\rho = 1$.</li>
 </ol>
 </div>
 
-<p>
-In the Lean formalization, a <code>DensityOperator H</code> bundles a $\mathbb{C}$-linear map <code>op : H →ₗ[ℂ] H</code> together with explicit proofs of these three properties as fields <code>hermitian</code>, <code>pos</code>, and <code>trace_one</code>. The positivity condition uses the real part $\operatorname{Re}\langle \psi, \rho\psi \rangle$ rather than the full inner product because, for a self-adjoint operator on a complex Hilbert space, the quantity $\langle \psi, \rho\psi \rangle$ is automatically real — but the Lean type system requires an explicit coercion to $\mathbb{R}$ before the inequality $\geq 0$ can be stated, and taking the real part is the cleanest way to accomplish this.
-</p>
+<p>In Lean this is the structure <code>DensityOperator H</code>, whose four fields are the underlying map <code>op</code> and the three proof obligations <code>hermitian</code>, <code>pos</code>, <code>trace_one</code>. Physically, condition (1) guarantees real expectation values $\operatorname{Tr}(\rho A) = \langle A\rangle$ for self-adjoint observables $A$; condition (2) guarantees that probabilities $\langle\psi|\rho|\psi\rangle$ are non-negative; condition (3) normalizes total probability to one. These are exactly von Neumann's axioms (1932, Ch. IV), and they hold uniformly whether $\rho$ encodes <em>classical</em> ignorance (a statistical mixture $\sum_k p_k |\psi_k\rangle\langle\psi_k|$) or the <em>quantum</em> ignorance of an entangled subsystem (a reduced state). The formalism cannot tell these apart — and that indistinguishability is itself a deep physical fact.</p>
 
-<p>
-The spectral theorem for self-adjoint operators on finite-dimensional spaces guarantees that every density operator admits a decomposition $\rho = \sum_i \lambda_i |e_i\rangle\langle e_i|$ where $\{|e_i\rangle\}$ is an orthonormal eigenbasis and the eigenvalues $\lambda_i$ satisfy $\lambda_i \geq 0$ (from positive semidefiniteness) and $\sum_i \lambda_i = 1$ (from unit trace). The eigenvalues thus form a probability distribution — the <em>spectrum</em> of the mixed state. This spectral perspective is the bridge between the operator-algebraic definition and the entropic quantities defined later.
-</p>
+<p>The extremal density operators are the pure states.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Pure State).</span>
-A density operator $\rho$ is <em>pure</em> if it is idempotent: $\rho^2 = \rho$. Equivalently, $\rho$ is a rank-1 orthogonal projector $|\psi\rangle\langle\psi|$ for some unit vector $\psi \in \mathcal{H}$.
+A density operator $\rho$ is <strong>pure</strong> if it is idempotent, $\rho^2 = \rho$. In Lean, <code>DensityOperator.IsPure ρ</code> is defined as <code>ρ.op.comp ρ.op = ρ.op</code>.
 </div>
 
-<p>
-The <code>DensityOperator.IsPure</code> predicate in Lean is defined as <code>ρ.op.comp ρ.op = ρ.op</code>, i.e., $\rho \circ \rho = \rho$ as linear maps. This is the abstract characterization; the constructive direction — building a pure density operator from a unit vector — is provided by <code>pureStateDensity</code>.
-</p>
-
-<h2>2. Pure State Construction</h2>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Pure State Density Operator).</span>
-Given a unit vector $\psi \in \mathcal{H}$ with $\|\psi\| = 1$, the <em>pure state density operator</em> is the rank-1 projector
-$$\rho_\psi := |\psi\rangle\langle\psi|, \quad \rho_\psi(\phi) = \langle \psi, \phi \rangle \, \psi$$
-for all $\phi \in \mathcal{H}$.
-</div>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (<code>pureStateDensity</code>).</span>
-For any unit vector $\psi \in \mathcal{H}$, the map $\rho_\psi(\phi) = \langle \psi, \phi \rangle \, \psi$ is a density operator: it is self-adjoint, positive semidefinite, and has unit trace.
-</div>
-
-<div class="thm-proof">
-<p>
-<em>Self-adjointness.</em> For arbitrary $\phi, \chi \in \mathcal{H}$:
-$$\langle \phi, \rho_\psi \chi \rangle = \langle \phi, \langle \psi, \chi \rangle \, \psi \rangle = \langle \psi, \chi \rangle \, \langle \phi, \psi \rangle.$$
-On the other hand,
-$$\langle \rho_\psi \phi, \chi \rangle = \langle \langle \psi, \phi \rangle \, \psi, \chi \rangle = \overline{\langle \psi, \phi \rangle} \, \langle \psi, \chi \rangle = \langle \phi, \psi \rangle \, \langle \psi, \chi \rangle.$$
-These are equal by commutativity of multiplication in $\mathbb{C}$.
-</p>
-<p>
-<em>Positive semidefiniteness.</em> For any $\phi \in \mathcal{H}$:
-$$\langle \phi, \rho_\psi \phi \rangle = \langle \phi, \langle \psi, \phi \rangle \, \psi \rangle = \langle \psi, \phi \rangle \, \langle \phi, \psi \rangle = \langle \phi, \psi \rangle \, \overline{\langle \phi, \psi \rangle} = |\langle \phi, \psi \rangle|^2 \geq 0.$$
-The Lean proof uses <code>RCLike.re_eq_norm_of_mul_conj</code> to establish that $\operatorname{Re}(z \bar{z}) = |z|^2 \geq 0$.
-</p>
-<p>
-<em>Unit trace.</em> Let $\{b_i\}$ be a standard orthonormal basis of $\mathcal{H}$. Then:
-$$\operatorname{Tr}(\rho_\psi) = \sum_i \langle b_i, \rho_\psi b_i \rangle = \sum_i \langle \psi, b_i \rangle \, \langle b_i, \psi \rangle = \sum_i \langle b_i, \psi \rangle \, \overline{\langle b_i, \psi \rangle}.$$
-By Parseval's identity (<code>OrthonormalBasis.sum_inner_mul_inner</code> in Mathlib), this equals $\langle \psi, \psi \rangle = \|\psi\|^2 = 1$.
-</p>
-</div>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (<code>pureStateDensity_isPure</code>).</span>
-For any unit vector $\psi \in \mathcal{H}$, the density operator $\rho_\psi = |\psi\rangle\langle\psi|$ is pure: $\rho_\psi^2 = \rho_\psi$.
-</div>
-
-<div class="thm-proof">
-<p>
-For arbitrary $\phi \in \mathcal{H}$:
-$$(\rho_\psi \circ \rho_\psi)(\phi) = \rho_\psi(\langle \psi, \phi \rangle \, \psi) = \langle \psi, \langle \psi, \phi \rangle \, \psi \rangle \, \psi = \langle \psi, \phi \rangle \, \langle \psi, \psi \rangle \, \psi = \langle \psi, \phi \rangle \, \psi = \rho_\psi(\phi),$$
-where the penultimate equality uses $\langle \psi, \psi \rangle = \|\psi\|^2 = 1$. Since $\phi$ was arbitrary, $\rho_\psi^2 = \rho_\psi$ as linear maps. The Lean proof proceeds by <code>ext φ</code> and then simplification using <code>inner_self_eq_norm_sq_to_K</code> and the unit norm hypothesis.
-</p>
-</div>
-
-<h2>3. Auxiliary Properties: Symmetry and Positivity</h2>
-
-<p>
-The Lean formalization extracts two frequently-used consequences of the density operator axioms as standalone theorems, facilitating their reuse by Mathlib's spectral theory API.
-</p>
+<p>For a unit vector $\psi$, the canonical pure state is the rank-one projector $|\psi\rangle\langle\psi|$, which acts by $\phi \mapsto \langle\psi,\phi\rangle\,\psi$. The construction <code>pureStateDensity</code> takes a vector $\psi$ together with a proof <code>hψ : ‖ψ‖ = 1</code> and produces the full <code>DensityOperator</code> structure.</p>
 
 <div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (<code>DensityOperator.isSymmetric</code>).</span>
-Every density operator $\rho$ is symmetric in the sense of Mathlib's <code>LinearMap.IsSymmetric</code>: $\langle x, \rho y \rangle = \langle \rho x, y \rangle$ for all $x, y \in \mathcal{H}$.
+For a unit vector $\psi$, the map $\rho(\phi) = \langle\psi,\phi\rangle\,\psi$ is a density operator, and it is pure: $\rho^2 = \rho$.
 </div>
 
 <div class="thm-proof">
-<p>
-This is immediate from the <code>hermitian</code> field of the <code>DensityOperator</code> structure, with only a symmetry swap: the field states $\langle \phi, \rho\psi \rangle = \langle \rho\phi, \psi \rangle$, and Mathlib's <code>IsSymmetric</code> convention is $\langle T x, y \rangle = \langle x, T y \rangle$, so the proof is simply <code>(ρ.hermitian x y).symm</code>.
-</p>
+<p><em>Hermiticity.</em> Using linearity of the inner product in the second slot and conjugate-linearity in the first,
+$$\langle\phi,\rho\chi\rangle = \langle\phi,\langle\psi,\chi\rangle\psi\rangle = \langle\psi,\chi\rangle\,\langle\phi,\psi\rangle,$$
+while
+$$\langle\rho\phi,\chi\rangle = \langle\langle\psi,\phi\rangle\psi,\chi\rangle = \overline{\langle\psi,\phi\rangle}\,\langle\psi,\chi\rangle = \langle\phi,\psi\rangle\,\langle\psi,\chi\rangle,$$
+and the two agree. In Lean this is <code>inner_smul_right</code>, <code>inner_smul_left</code>, <code>inner_conj_symm</code>, and a commutation.</p>
+<p><em>Positivity.</em> $\langle\psi,\rho\psi\rangle$ unwinds to $\langle\phi,\psi\rangle\cdot\overline{\langle\phi,\psi\rangle} = |\langle\phi,\psi\rangle|^2$, whose real part is a norm squared and hence non-negative; the file invokes <code>RCLike.re_eq_norm_of_mul_conj</code> and <code>norm_nonneg</code>.</p>
+<p><em>Unit trace.</em> Expanding the trace against the standard orthonormal basis $b$ and applying the Parseval-type identity <code>OrthonormalBasis.sum_inner_mul_inner</code> gives $\operatorname{Tr}\rho = \langle\psi,\psi\rangle = \|\psi\|^2 = 1$, where the last step uses the hypothesis $\|\psi\| = 1$.</p>
+<p><em>Idempotence.</em> Computing on an arbitrary vector,
+$$\rho^2\phi = \rho\bigl(\langle\psi,\phi\rangle\psi\bigr) = \langle\psi,\langle\psi,\phi\rangle\psi\rangle\,\psi = \langle\psi,\psi\rangle\,\langle\psi,\phi\rangle\,\psi = \langle\psi,\phi\rangle\,\psi = \rho\phi,$$
+using $\langle\psi,\psi\rangle = \|\psi\|^2 = 1$. The Lean proof <code>pureStateDensity_isPure</code> proves the functions equal pointwise via <code>ext</code> and the simp set <code>inner_self_eq_norm_sq_to_K</code>. $\qquad\blacksquare$ (paraphrasing the QED for the two combined claims)</p>
 </div>
+
+<p>Two derived facts deserve naming because the entropy theory rests on them. The lemma <code>DensityOperator.isSymmetric</code> repackages the <code>hermitian</code> field as Mathlib's <code>LinearMap.IsSymmetric</code> predicate (which is what the spectral theorem consumes), and <code>DensityOperator.isPositive</code> upgrades this to <code>LinearMap.IsPositive</code> by combining symmetry with the positivity field. The second of these is the gateway to non-negative eigenvalues.</p>
+
+<h2>2. The von Neumann entropy</h2>
+
+<p>The finite-dimensional spectral theorem guarantees that a self-adjoint $\rho$ has a real eigenvalue list $\lambda_1,\dots,\lambda_n$ (with $n = \dim_\mathbb{C}\mathcal{H}$) and an orthonormal eigenbasis. The von Neumann entropy is then the Shannon entropy of the eigenvalue distribution.</p>
+
+<div class="thm-env thm-definition">
+The <strong>von Neumann entropy</strong> of a density operator $\rho$ with eigenvalues $\{\lambda_i\}_{i=1}^n$ is
+$$S(\rho) = -\operatorname{Tr}(\rho\ln\rho) = -\sum_{i=1}^n \lambda_i \ln\lambda_i = \sum_{i=1}^n \eta(\lambda_i),$$
+where $\eta(x) = -x\ln x$ (Mathlib's <code>Real.negMulLog</code>, with the convention $\eta(0)=0$).
+</div>
+
+<p>In Lean, <code>vonNeumannEntropy</code> obtains the eigenvalue function from <code>ρ.isSymmetric.eigenvalues</code> and sums <code>Real.negMulLog</code> over <code>Fin n</code>. Physically $S(\rho)$ is the quantum analogue of Shannon entropy: it is zero precisely for states of maximal knowledge (pure states) and is largest for the maximally mixed state. In quantum Darwinism, $S(\rho_S)$ is the total amount of classical information about the system $S$ that <em>can</em> be encoded in its environment — the "missing information" that decoherence has dumped into the surroundings.</p>
+
+<div class="thm-env thm-theorem">
+For every density operator $\rho$, $\ S(\rho) \ge 0$.
+</div>
+
+<div class="thm-proof">
+<p>Since $\eta(x) = -x\ln x \ge 0$ for $x \in [0,1]$ (Mathlib's <code>Real.negMulLog_nonneg</code>), it suffices to show every eigenvalue lies in $[0,1]$. Non-negativity $\lambda_i \ge 0$ is exactly <code>ρ.isPositive.nonneg_eigenvalues</code>. For the upper bound, the trace condition gives $\sum_j \lambda_j = \operatorname{Re}\operatorname{Tr}\rho = 1$ (via <code>re_trace_eq_sum_eigenvalues</code> and <code>trace_one</code>), and since all summands are non-negative, $\lambda_i \le \sum_j \lambda_j = 1$ by <code>Finset.single_le_sum</code>. A term-by-term application of <code>Finset.sum_nonneg</code> closes the goal.</p>
+</div>
+
+<p>The next theorem is the precise sense in which entropy detects purity — Nielsen–Chuang's Theorem 11.1 in the finite-dimensional case.</p>
+
+<div class="thm-env thm-theorem">
+For every density operator $\rho$, $\ S(\rho) = 0 \iff \rho$ is pure.
+</div>
+
+<div class="thm-proof">
+<p>The arithmetic kernel is that, for $x \in [0,1]$, $\eta(x) = 0$ if and only if $x \in \{0,1\}$ (proved by factoring $\eta(x) = -x\ln x$ and using <code>Real.log_eq_zero</code>, discarding the spurious root $x=-1$ via $x\ge 0$), and that $x \in \{0,1\}$ if and only if $x^2 = x$ (factor $x(x-1)=0$).</p>
+<p><em>($\Rightarrow$)</em> If $S(\rho) = \sum_i \eta(\lambda_i) = 0$ and each $\eta(\lambda_i)\ge 0$, then by <code>Finset.sum_eq_zero_iff_of_nonneg</code> every term vanishes, so every $\lambda_i \in \{0,1\}$, hence $\lambda_i^2 = \lambda_i$. Expanding $\rho^2 = \rho$ on the eigenbasis $\{e_i\}$ via <code>apply_eigenvectorBasis</code> reduces idempotence to the scalar identities $\lambda_i^2 = \lambda_i$, which we have. The proof checks equality of operators with <code>Basis.ext</code>.</p>
+<p><em>($\Leftarrow$)</em> If $\rho^2 = \rho$, then applying both sides to the eigenvector $e_i$ gives $\lambda_i^2\, e_i = \lambda_i\, e_i$. Because $e_i \ne 0$ (an eigenvector, <code>hasEigenvector_eigenvectorBasis</code>), the complex scalars must agree: $\lambda_i^2 = \lambda_i$; the file extracts this from <code>smul_eq_zero</code> and then descends from $\mathbb{C}$ to $\mathbb{R}$. Hence each $\lambda_i \in \{0,1\}$, every $\eta(\lambda_i) = 0$, and $S(\rho) = 0$.</p>
+</div>
+
+<p>A companion result bounds entropy from above by the logarithm of the dimension, with the maximally mixed state $\rho = I/n$ saturating it.</p>
+
+<div class="thm-env thm-theorem">
+If $\dim_\mathbb{C}\mathcal{H} = n \ge 1$, then $\ S(\rho) \le \ln n$.
+</div>
+
+<div class="thm-proof">
+<p>The function $\eta$ is concave on $[0,\infty)$ (<code>Real.concaveOn_negMulLog</code>). Jensen's inequality with the uniform weights $w_i = 1/n$ gives
+$$\frac{1}{n}\sum_i \eta(\lambda_i) \;\le\; \eta\!\left(\frac{1}{n}\sum_i \lambda_i\right) = \eta\!\left(\tfrac{1}{n}\right),$$
+the right side using $\sum_i\lambda_i = 1$. Multiplying through by $n$ and simplifying $n\,\eta(1/n) = n\cdot\bigl(-\tfrac1n\ln\tfrac1n\bigr) = -\ln\tfrac1n = \ln n$ yields $S(\rho)\le \ln n$. The Lean proof feeds <code>Real.concaveOn_negMulLog.le_map_sum</code> the weight and point families, then discharges the algebra with <code>field_simp</code> and <code>Real.log_div</code>.</p>
+</div>
+
+<h2>3. The partial trace</h2>
+
+<p>The single most important operation in this file is the partial trace, the map $\mathrm{Tr}_B : \mathcal{L}(\mathcal{H}_A \otimes \mathcal{H}_B) \to \mathcal{L}(\mathcal{H}_A)$ that "throws away" the $B$ degrees of freedom. Physically, if $\rho_{AB}$ describes a joint system and we can only measure $A$, then all our statistics are reproduced by the reduced state $\rho_A = \mathrm{Tr}_B(\rho_{AB})$. This is the formal residue of "ignoring the environment," and quantum Darwinism's redundancy analysis is built entirely on reduced states of this kind.</p>
+
+<div class="thm-env thm-definition">
+Fix orthonormal bases $\{e_a\}$ of $\mathcal{H}_A$ and $\{f_j\}$ of $\mathcal{H}_B$. The <strong>right partial trace</strong> of $T \in \mathcal{L}(\mathcal{H}_A\otimes\mathcal{H}_B)$ is the operator on $\mathcal{H}_A$
+$$(\mathrm{Tr}_B\,T)(\psi) = \sum_j \sum_a \langle e_a \otimes f_j,\ T(\psi\otimes f_j)\rangle\, e_a,$$
+and the <strong>left partial trace</strong> $\mathrm{Tr}_A\,T$ on $\mathcal{H}_B$ is defined symmetrically by summing $\langle e_a\otimes f_j,\ T(e_a\otimes\chi)\rangle f_j$.
+</div>
+
+<p>In Lean these are <code>partialTraceRight</code> and <code>partialTraceLeft</code>, each assembled as a finite sum of linear maps; the bilinearity bookkeeping (the <code>map_add'</code> and <code>map_smul'</code> obligations) uses <code>TensorProduct.smul_tmul'</code> / <code>tmul_smul</code> and the linearity of the inner product. Although the formula names a basis, the result is basis-independent — the inner products conspire to cancel the basis choice, which is what makes the partial trace canonical.</p>
+
+<p>The technical heart is a family of "inner-product identities" that strip the basis sum on $A$ back down to a single tensor inner product. The diagonal version reads:</p>
 
 <div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (<code>DensityOperator.isPositive</code>).</span>
-Every density operator $\rho$ satisfies <code>LinearMap.IsPositive</code>: it is symmetric and $\operatorname{Re}\langle x, \rho x \rangle \geq 0$ for all $x$.
+For all $\psi \in \mathcal{H}_A$,
+$$\langle\psi,\ (\mathrm{Tr}_B\,T)\,\psi\rangle = \sum_j \langle \psi\otimes f_j,\ T(\psi\otimes f_j)\rangle,$$
+and more generally, for $\phi,\psi\in\mathcal{H}_A$,
+$$\langle\phi,\ (\mathrm{Tr}_B\,T)\,\psi\rangle = \sum_j \langle \phi\otimes f_j,\ T(\psi\otimes f_j)\rangle.$$
 </div>
 
 <div class="thm-proof">
-<p>
-The positivity predicate <code>LinearMap.IsPositive</code> in Mathlib bundles symmetry and the quadratic form condition. Both are fields of the density operator: symmetry from the lemma above, and the quadratic bound from <code>pos</code> after rewriting via the symmetry relation.
-</p>
+<p>Expanding the definition, each summand carries a factor $\langle\phi,e_a\rangle$ which combines with $\langle e_a\otimes f_j,\,T(\psi\otimes f_j)\rangle$. Using <code>inner_smul_left</code> and <code>inner_conj_symm</code>, one rewrites $\langle e_a\otimes f_j,\,T\cdots\rangle\cdot\langle\phi,e_a\rangle = \langle \langle e_a,\phi\rangle\, e_a\otimes f_j,\ T\cdots\rangle$, then pulls the sum over $a$ inside the inner product with <code>sum_inner</code>. The vectors $\langle e_a,\phi\rangle\, e_a\otimes f_j = \bigl(\sum_a \langle e_a,\phi\rangle e_a\bigr)\otimes f_j = \phi\otimes f_j$ by the basis-expansion identity <code>OrthonormalBasis.sum_repr'</code> and <code>TensorProduct.sum_tmul</code>. The left partial trace is identical with the roles of the two factors swapped.</p>
 </div>
 
-<h2>4. Von Neumann Entropy</h2>
+<p>These identities are precisely what is needed to verify that partial tracing preserves the density-operator axioms.</p>
+
+<div class="thm-env thm-theorem">
+If $\rho_{AB}$ is a density operator on $\mathcal{H}_A\otimes\mathcal{H}_B$, then $\mathrm{Tr}_B(\rho_{AB})$ is a density operator on $\mathcal{H}_A$, and $\mathrm{Tr}_A(\rho_{AB})$ is a density operator on $\mathcal{H}_B$.
+</div>
+
+<div class="thm-proof">
+<p><em>Self-adjointness.</em> Both $\langle\phi,(\mathrm{Tr}_B\rho)\psi\rangle$ and $\langle(\mathrm{Tr}_B\rho)\phi,\psi\rangle$ are rewritten, via the off-diagonal identity, into sums over $j$ of tensor inner products. Applying the Hermiticity of $\rho$ to each term and conjugate-symmetry (<code>inner_conj_symm</code>, with $\mathrm{star}$ distributing over the finite sum by <code>map_sum</code>) shows the two sums coincide.</p>
+<p><em>Positivity.</em> By the diagonal identity, $\operatorname{Re}\langle\psi,(\mathrm{Tr}_B\rho)\psi\rangle = \operatorname{Re}\sum_j\langle\psi\otimes f_j,\ \rho(\psi\otimes f_j)\rangle$. The real part distributes over the finite sum (<code>Complex.re_sum</code>), and each term is non-negative because $\rho$ is positive on the vector $\psi\otimes f_j$. Hence the sum is non-negative.</p>
+<p><em>Unit trace.</em> Computing $\operatorname{Tr}(\mathrm{Tr}_B\rho) = \sum_i\langle e_i,(\mathrm{Tr}_B\rho)e_i\rangle$ and substituting the diagonal identity yields the double sum $\sum_i\sum_j\langle e_i\otimes f_j,\ \rho(e_i\otimes f_j)\rangle$. Recognizing $\{e_i\otimes f_j\}$ as the product orthonormal basis of $\mathcal{H}_A\otimes\mathcal{H}_B$ (<code>OrthonormalBasis.tensorProduct_apply</code>) collapses this back to $\operatorname{Tr}\rho_{AB} = 1$. The left-trace case is identical after a <code>Finset.sum_comm</code>.</p>
+</div>
+
+<p>With both traces in hand, every bipartite reduced state $\rho_A,\rho_B$ is available, and the iterated trace $\mathrm{Tr}_A\mathrm{Tr}_C$ gives the reduced state of a middle subsystem in a tripartite splitting.</p>
+
+<h2>4. Mutual information, conditional entropy, and strong subadditivity</h2>
+
+<p>The classical-correlation content of a bipartite state is measured by the quantum mutual information.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Von Neumann Entropy).</span>
-Let $\rho$ be a density operator on a finite-dimensional Hilbert space $\mathcal{H}$ with eigenvalues $\{\lambda_i\}_{i=1}^n$ (counted with multiplicity). The <em>von Neumann entropy</em> of $\rho$ is
-$$S(\rho) = -\operatorname{Tr}(\rho \ln \rho) = -\sum_{i=1}^n \lambda_i \ln \lambda_i,$$
-where $0 \ln 0 := 0$ by continuous extension.
+The <strong>quantum mutual information</strong> of a bipartite state is $I(A:B) = S(\rho_A) + S(\rho_B) - S(\rho_{AB})$. The <strong>conditional entropy</strong> is $S(A\mid B) = S(\rho_{AB}) - S(\rho_B)$.
 </div>
 
-<p>
-The Lean definition <code>vonNeumannEntropy</code> computes $S(\rho)$ as $-\sum_i \lambda_i \ln \lambda_i$ using Mathlib's eigenvalue decomposition for symmetric operators on finite-dimensional spaces. The function $\eta(x) = -x \ln x$ (called <code>negMulLog</code> in Mathlib) is the elementary building block: it is non-negative on $[0,1]$, vanishes at $x = 0$ and $x = 1$, and is strictly concave on $(0,1)$. These analytic properties of $\eta$ drive the proofs of all the entropy theorems below.
-</p>
+<p>The file presents these at the level of real-number combinations (<code>quantumMutualInfo</code>, <code>conditionalEntropy</code>) so that the downstream Darwinism inequalities can be manipulated algebraically. From subadditivity $S(\rho_{AB}) \le S(\rho_A) + S(\rho_B)$ one obtains $I(A:B)\ge 0$ immediately (<code>quantumMutualInfo_nonneg</code>, a one-line <code>linarith</code>). Unlike its classical cousin, the conditional entropy $S(A\mid B)$ can be <em>negative</em>: this happens precisely for entangled states, and the negativity is the operational resource exploited in quantum state merging.</p>
 
-<p>
-In the context of quantum Darwinism, the von Neumann entropy $S(\rho_S)$ of the system's reduced state measures the total quantum uncertainty — the maximum amount of classical information about the system that <em>could</em> be encoded in the environment through decoherence. The entropy $S(\rho_E)$ of the environment's reduced state, and the mutual information $I(S{:}E)$, then quantify how much of this information the environment has actually acquired and how redundantly it is stored across environmental fragments.
-</p>
+<p>The capstone is the Lieb–Ruskai strong subadditivity inequality (1973), the single inequality from which monotonicity of relative entropy, the data-processing inequality, concavity of conditional entropy, and essentially every other quantum entropy bound descend.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (<code>vonNeumannEntropy_nonneg</code>).</span>
-For any density operator $\rho$, the von Neumann entropy is non-negative: $S(\rho) \geq 0$.
+(Strong subadditivity, Lieb–Ruskai 1973.) For a tripartite state $\rho_{ABC}$ with reduced states $\rho_{AB} = \mathrm{Tr}_C\rho_{ABC}$, $\rho_{BC} = \mathrm{Tr}_A\rho_{ABC}$, $\rho_B = \mathrm{Tr}_{AC}\rho_{ABC}$,
+$$S(\rho_{ABC}) + S(\rho_B) \ \le\ S(\rho_{AB}) + S(\rho_{BC}).$$
 </div>
 
-<div class="thm-proof">
-<p>
-Since $\rho$ is positive semidefinite with unit trace, its eigenvalues $\lambda_i$ satisfy $\lambda_i \geq 0$ and $\sum_i \lambda_i = 1$. Each eigenvalue therefore lies in $[0,1]$. For $\lambda \in [0,1]$, we have $\ln \lambda \leq 0$ (since $\lambda \leq 1$), so $-\lambda \ln \lambda \geq 0$, with the convention $0 \ln 0 = 0$. The Lean proof applies Mathlib's <code>negMulLog_nonneg</code> to each term of the sum and then invokes <code>Finset.sum_nonneg</code>.
-</p>
-</div>
+<p>To keep the reduced-state relationships consistent, the file packages the global state and its three reductions into a structure <code>TripartiteEntropy</code>, recording the equalities $\rho_{AB} = \rho_{ABC}.\mathrm{traceRight}$ and $\rho_B = \rho_{AB}.\mathrm{traceLeft}$ as fields. (The $\rho_{BC}$ relationship would require the tensor associator $(\mathcal{H}_A\otimes\mathcal{H}_B)\otimes\mathcal{H}_C \cong \mathcal{H}_A\otimes(\mathcal{H}_B\otimes\mathcal{H}_C)$, infrastructure PhysProof does not yet carry, so that one consistency condition is left implicit.) Two purely algebraic corollaries are then proved by <code>linarith</code>: that SSA is equivalent to monotonicity of conditional entropy $S(A\mid BC)\le S(A\mid B)$ (<code>strongSubadditivity_iff_conditionalEntropy_mono</code>), and that it implies ordinary subadditivity (<code>subadditivity_from_strongSubadditivity</code>).</p>
 
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (<code>vonNeumannEntropy_zero_iff_pure</code>).</span>
-The von Neumann entropy of a density operator $\rho$ vanishes if and only if $\rho$ is a pure state:
-$$S(\rho) = 0 \quad \Longleftrightarrow \quad \rho^2 = \rho.$$
-</div>
-
-<div class="thm-proof">
-<p>
-<em>Forward direction ($S(\rho) = 0 \Rightarrow \rho$ pure).</em>
-Since each summand $-\lambda_i \ln \lambda_i \geq 0$ and their sum is zero, every summand must vanish: $\lambda_i \ln \lambda_i = 0$ for all $i$. The function $\eta(x) = -x \ln x$ vanishes on $[0,1]$ only at $x = 0$ and $x = 1$. Thus each $\lambda_i \in \{0, 1\}$. Since $\sum_i \lambda_i = 1$, exactly one eigenvalue equals $1$ and the rest vanish. In the eigenbasis, $\rho = |e_k\rangle\langle e_k|$ for the unique index $k$ with $\lambda_k = 1$. This is a rank-1 projector, hence $\rho^2 = \rho$.
-</p>
-<p>
-<em>Reverse direction ($\rho$ pure $\Rightarrow S(\rho) = 0$).</em>
-If $\rho^2 = \rho$, then $\rho$ is an orthogonal projection. Its eigenvalues are all in $\{0,1\}$. Since $\operatorname{Tr}(\rho) = 1$, exactly one eigenvalue is $1$. Every term in the entropy sum is $\eta(0) = 0$ or $\eta(1) = -1 \cdot \ln 1 = 0$, giving $S(\rho) = 0$.
-</p>
-<p>
-The Lean proof implements both directions. The forward direction uses the fact that a finite sum of non-negative terms equaling zero forces each term to vanish (<code>Finset.sum_eq_zero_iff_of_nonneg</code>), then applies the characterization of where <code>negMulLog</code> vanishes. The reverse direction computes directly from the eigenvalue structure of an idempotent operator.
-</p>
-</div>
-
-<p>
-This theorem is the entropy-theoretic expression of a fundamental dichotomy: a quantum state carries zero uncertainty precisely when it is maximally specified — a pure state, the quantum analogue of a Dirac delta in classical probability. Any mixture, any entanglement with an unobserved environment, produces strictly positive entropy.
-</p>
-
-<h2>5. Partial Trace</h2>
-
-<p>
-When a quantum system consists of two subsystems $A$ and $B$ with joint Hilbert space $\mathcal{H}_A \otimes \mathcal{H}_B$, the state of subsystem $A$ alone is obtained by <em>tracing out</em> $B$: the partial trace $\operatorname{Tr}_B(\rho_{AB})$ yields the reduced density operator $\rho_A$ on $\mathcal{H}_A$. This operation is the mathematical formalization of "ignoring the environment" — the fundamental step that connects global quantum dynamics to local observable physics.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Partial Trace).</span>
-Let $\rho_{AB}$ be a linear operator on $\mathcal{H}_A \otimes \mathcal{H}_B$, and let $\{|f_j\rangle\}$ be an orthonormal basis for $\mathcal{H}_B$. The <em>right partial trace</em> (trace over $B$) is the linear operator on $\mathcal{H}_A$ defined by
-$$\operatorname{Tr}_B(\rho_{AB}) : \phi \mapsto \sum_j \big(\operatorname{id}_A \otimes \langle f_j |\big) \, \rho_{AB} \, \big(\operatorname{id}_A \otimes | f_j \rangle\big) \phi.$$
-The <em>left partial trace</em> $\operatorname{Tr}_A(\rho_{AB})$ is defined analogously by tracing over the first factor.
-</div>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (<code>DensityOperator.traceRight</code>).</span>
-If $\rho_{AB}$ is a density operator on $\mathcal{H}_A \otimes \mathcal{H}_B$, then $\operatorname{Tr}_B(\rho_{AB})$ is a density operator on $\mathcal{H}_A$: it is self-adjoint, positive semidefinite, and has unit trace.
-</div>
-
-<div class="thm-proof">
-<p>
-<em>Self-adjointness.</em> From the hermiticity of $\rho_{AB}$ and bilinearity of the inner product, each summand in the partial trace inherits self-adjointness. Concretely, for $\phi, \chi \in \mathcal{H}_A$:
-$$\langle \phi, \operatorname{Tr}_B(\rho_{AB}) \chi \rangle = \sum_j \langle \phi \otimes f_j, \, \rho_{AB} (\chi \otimes f_j) \rangle = \sum_j \langle \rho_{AB}(\phi \otimes f_j), \, \chi \otimes f_j \rangle = \langle \operatorname{Tr}_B(\rho_{AB}) \phi, \chi \rangle,$$
-using the self-adjointness of $\rho_{AB}$ in the middle step.
-</p>
-<p>
-<em>Positive semidefiniteness.</em> For any $\phi \in \mathcal{H}_A$:
-$$\langle \phi, \operatorname{Tr}_B(\rho_{AB}) \phi \rangle = \sum_j \langle \phi \otimes f_j, \, \rho_{AB}(\phi \otimes f_j) \rangle \geq 0,$$
-since $\rho_{AB}$ is positive semidefinite and each $\phi \otimes f_j \in \mathcal{H}_A \otimes \mathcal{H}_B$.
-</p>
-<p>
-<em>Unit trace.</em> Let $\{e_i\}$ be an orthonormal basis for $\mathcal{H}_A$. Then:
-$$\operatorname{Tr}(\operatorname{Tr}_B(\rho_{AB})) = \sum_i \langle e_i, \operatorname{Tr}_B(\rho_{AB}) e_i \rangle = \sum_i \sum_j \langle e_i \otimes f_j, \, \rho_{AB}(e_i \otimes f_j) \rangle.$$
-The double sum over $\{e_i \otimes f_j\}$ is a trace over the tensor product orthonormal basis of $\mathcal{H}_A \otimes \mathcal{H}_B$, giving $\operatorname{Tr}(\rho_{AB}) = 1$. The Lean proof uses the identity that the tensor products of orthonormal bases form an orthonormal basis of the product space.
-</p>
-</div>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (<code>DensityOperator.traceLeft</code>).</span>
-If $\rho_{AB}$ is a density operator on $\mathcal{H}_A \otimes \mathcal{H}_B$, then $\operatorname{Tr}_A(\rho_{AB})$ is a density operator on $\mathcal{H}_B$.
-</div>
-
-<div class="thm-proof">
-<p>
-The proof is entirely analogous to that of <code>traceRight</code>, exchanging the roles of $\mathcal{H}_A$ and $\mathcal{H}_B$: one traces over an orthonormal basis $\{e_i\}$ of the first factor rather than the second.
-</p>
-</div>
-
-<h2>6. Quantum Mutual Information</h2>
-
-<p>
-With the partial trace and von Neumann entropy in hand, one defines the quantum mutual information
-$$I(A{:}B) = S(\rho_A) + S(\rho_B) - S(\rho_{AB}),$$
-where $\rho_A = \operatorname{Tr}_B(\rho_{AB})$ and $\rho_B = \operatorname{Tr}_A(\rho_{AB})$. This quantity measures the total correlations — both classical and quantum — between subsystems $A$ and $B$. In quantum Darwinism, $I(S{:}\mathcal{F})$ between the system $S$ and an environmental fragment $\mathcal{F}$ quantifies how much information about $S$ is accessible by observing $\mathcal{F}$. The hallmark of quantum Darwinism is a characteristic plateau: $I(S{:}\mathcal{F}) \approx H_\delta$ (the classical information about the pointer basis) for fragments $\mathcal{F}$ constituting only a small fraction of the total environment, indicating massive redundancy.
-</p>
-
-<p>
-The non-negativity of quantum mutual information, $I(A{:}B) \geq 0$, is equivalent to the <em>subadditivity</em> of von Neumann entropy: $S(\rho_{AB}) \leq S(\rho_A) + S(\rho_B)$. This follows from the non-negativity of quantum relative entropy and is proved via the Araki–Lieb triangle inequality [4]. The deeper inequality — strong subadditivity — is the subject of the next section.
-</p>
-
-<h2>7. Strong Subadditivity</h2>
+<p>We now state honestly how the inequality itself is established in this file. SSA is <strong>not</strong> reproved from Lieb's concavity theorem inside PhysProof. Instead the file imports Lean-QuantumInfo, where the matrix-representation statement <code>Sᵥₙ_strong_subadditivity</code> is fully proved with zero <code>sorry</code> for an arbitrary <code>MState (d₁ × d₂ × d₃)</code>; this is re-exported here as <code>strongSubadditivity_MState</code>. The abstract, basis-free statement is then obtained through a declared <strong>axiom</strong>, <code>strongSubadditivity_axiom</code>, which transfers the matrix result to PhysProof's <code>DensityOperator</code> across the isomorphism <code>densityOperator_equiv_MState</code>. The theorem <code>strongSubadditivity</code> is a one-line application of that axiom.</p>
 
 <div class="thm-open-problem" data-difficulty="hard">
-<span class="difficulty-badge">Hard — Open</span>
-<p><b>Theorem (Strong Subadditivity; <code>strongSubadditivity</code>).</b>
-For any density operator $\rho_{ABC}$ on a tripartite system $\mathcal{H}_A \otimes \mathcal{H}_B \otimes \mathcal{H}_C$:
-$$S(\rho_{ABC}) + S(\rho_B) \leq S(\rho_{AB}) + S(\rho_{BC}),$$
-where $\rho_{AB} = \operatorname{Tr}_C(\rho_{ABC})$, $\rho_{BC} = \operatorname{Tr}_A(\rho_{ABC})$, and $\rho_B = \operatorname{Tr}_{AC}(\rho_{ABC})$.
-</p>
-
-<p><b>Status:</b> This theorem is <code>sorry</code>'d in the Lean formalization. It is the only open declaration in this module.</p>
-
-<p><b>Mathematical significance.</b> Strong subadditivity (SSA), proved by Lieb and Ruskai in 1973 [3], is arguably the most important inequality in quantum information theory. It implies subadditivity, the Araki–Lieb triangle inequality, monotonicity of quantum relative entropy under completely positive trace-preserving maps, and the data processing inequality. In quantum Darwinism, SSA governs the monogamy-like constraints on how information about a system can be distributed across environmental fragments.</p>
-
-<p><b>Known approaches.</b></p>
+<span class="difficulty-badge">hard</span>
+<p><strong>The functorial bridge for strong subadditivity is axiomatized, not proved inside PhysProof.</strong> The mathematical content of SSA is genuinely settled — proved by Lieb and Ruskai in 1973, and formalized with zero <code>sorry</code> in Lean-QuantumInfo as <code>Sᵥₙ_strong_subadditivity</code>. What is <em>assumed</em> in this file, via <code>strongSubadditivity_axiom</code>, is the representation-theoretic transfer of that matrix theorem to the basis-free <code>DensityOperator</code> formulation. Discharging this axiom would require:</p>
 <ol>
-<li><em>Lieb's concavity theorem (1973):</em> The original proof route. Lieb proved that the map $A \mapsto \operatorname{Tr}(\exp(\ln A + H))$ is concave for fixed Hermitian $H$, which implies the joint convexity of quantum relative entropy $(A, B) \mapsto \operatorname{Tr}(A(\ln A - \ln B))$, from which SSA follows. This requires: (a) operator concavity/convexity for matrix functions, (b) the Peierls–Bogoliubov inequality or Golden–Thompson inequality, (c) analytic continuation arguments or the theory of operator means.</li>
-<li><em>Operator Jensen inequality:</em> An alternative route via Hansen and Pedersen's operator Jensen inequality for operator convex functions. Requires formalizing operator convexity and the theory of operator monotone functions (Löwner's theorem).</li>
-<li><em>Petz's algebraic proof (1986):</em> Uses the monotonicity of relative entropy under conditional expectations, reducing SSA to properties of the relative modular operator. Requires modular theory of von Neumann algebras, which is far beyond current Mathlib scope.</li>
+<li>unitary invariance of <code>vonNeumannEntropy</code> — eigenvalue preservation under a <code>LinearIsometryEquiv</code>;</li>
+<li>functoriality of <code>traceLeft</code>/<code>traceRight</code> under tensor-factored isometric equivalences;</li>
+<li>an identity <code>vonNeumannEntropy_eq Sᵥₙ</code> establishing that the two entropy definitions agree through <code>densityOperator_equiv_MState</code>.</li>
 </ol>
-
-<p><b>Estimated difficulty.</b> Any proof route requires approximately 1000+ lines of new analytic infrastructure not currently available in Mathlib, including: matrix logarithm and exponential properties, trace inequalities for operator convex/concave functions, and either Lieb's concavity theorem or the operator Jensen inequality. This is estimated as a multi-month formalization effort requiring contributions to Mathlib's matrix analysis library.</p>
-
-<p><b>Dependencies blocked.</b> The strong subadditivity inequality is used in the downstream quantum Darwinism modules for bounding how correlations distribute across multipartite systems. Until formalized, any result depending on SSA must be marked as conditional.</p>
+<p><strong>Known approach.</strong> Each ingredient is standard; the obstruction is volume (roughly 500 lines of bridge plumbing) rather than depth, since no new operator inequality is involved. The axiom is, by design, the weakest possible commitment — it asserts only the single conclusion needed downstream, rather than re-axiomatizing Lieb's concavity theorem. The honest reading: SSA is a <em>true and externally-verified theorem</em> that PhysProof currently <em>trusts through a clearly-labeled axiom</em> rather than reproves internally.</p>
 </div>
 
-<h2>8. Summary of Formalization Status</h2>
-
-<p>
-The following table summarizes the proof status of each declaration in this module:
-</p>
-
-<table style="width: 100%; border-collapse: collapse; margin: 1em 0;">
-<thead>
-<tr style="border-bottom: 2px solid #333;">
-<th style="text-align: left; padding: 4px 8px;">Declaration</th>
-<th style="text-align: center; padding: 4px 8px;">Status</th>
-<th style="text-align: center; padding: 4px 8px;">Difficulty</th>
-</tr>
-</thead>
-<tbody>
-<tr><td style="padding: 4px 8px;"><code>pureStateDensity</code></td><td style="text-align: center;">Proved</td><td style="text-align: center;">Easy</td></tr>
-<tr><td style="padding: 4px 8px;"><code>pureStateDensity_isPure</code></td><td style="text-align: center;">Proved</td><td style="text-align: center;">Easy</td></tr>
-<tr><td style="padding: 4px 8px;"><code>vonNeumannEntropy</code></td><td style="text-align: center;">Proved</td><td style="text-align: center;">Hard</td></tr>
-<tr><td style="padding: 4px 8px;"><code>vonNeumannEntropy_nonneg</code></td><td style="text-align: center;">Proved</td><td style="text-align: center;">Medium</td></tr>
-<tr><td style="padding: 4px 8px;"><code>vonNeumannEntropy_zero_iff_pure</code></td><td style="text-align: center;">Proved</td><td style="text-align: center;">Medium</td></tr>
-<tr><td style="padding: 4px 8px;"><code>DensityOperator.traceRight</code></td><td style="text-align: center;">Proved</td><td style="text-align: center;">Medium</td></tr>
-<tr><td style="padding: 4px 8px;"><code>DensityOperator.traceLeft</code></td><td style="text-align: center;">Proved</td><td style="text-align: center;">Medium</td></tr>
-<tr style="background-color: #fff3cd;"><td style="padding: 4px 8px;"><code>strongSubadditivity</code></td><td style="text-align: center;">Open (<code>sorry</code>)</td><td style="text-align: center;">Hard</td></tr>
-</tbody>
-</table>
-
-<p>
-The formalization achieves 7/8 declarations fully proved, with the sole remaining <code>sorry</code> on the Lieb–Ruskai strong subadditivity inequality — a result whose proof requires substantial analytic infrastructure (Lieb's concavity theorem or operator Jensen inequalities) not yet present in Mathlib. This represents a clean separation: all the <em>algebraic</em> infrastructure for density operators, partial traces, and entropy is in place, while the one missing piece is a deep <em>analytic</em> inequality about operator convexity.
-</p>
-
-<p>
-Together, these constructions provide the mathematical language in which quantum Darwinism is stated. The downstream modules on einselection (how preferred bases emerge), redundancy (how information proliferates through the environment), and envariance (environment-assisted invariance) all import <code>DensityOperator</code>, <code>traceRight</code>/<code>traceLeft</code>, <code>vonNeumannEntropy</code>, and <code>quantumMutualInfo</code> as their basic vocabulary. In this sense, the present module is to quantum Darwinism what the axioms of a ring are to commutative algebra: not the interesting theorems themselves, but the indispensable substrate without which those theorems cannot be expressed.
-</p>
+<p>Modulo that single, explicitly-flagged axiom for the SSA transfer, every declaration in this module — the density-operator structure, pure states and their idempotence, the von Neumann entropy with its non-negativity, purity dichotomy, and dimensional bound, and both partial traces with their structure-preservation proofs — is established in Lean 4 without <code>sorry</code>, as enforced by the <code>assert_no_sorry</code> regression guards at the end of the file. This gives the downstream quantum Darwinism modules on einselection, redundancy, and envariance a verified algebraic foundation on which to build their account of how the classical world precipitates out of the quantum substrate.</p>
 
 <h2>References</h2>
-
 <ol>
-<li>J. von Neumann, <em>Mathematische Grundlagen der Quantenmechanik</em>, Springer, Berlin, 1932. Chapter IV: Density matrix. <a href="https://doi.org/10.1007/978-3-642-61409-5">doi:10.1007/978-3-642-61409-5</a></li>
-<li>M. A. Nielsen and I. L. Chuang, <em>Quantum Computation and Quantum Information</em>, Cambridge University Press, 2000. §2.4: Density operator; §2.4.3: Partial trace; §11.3: Von Neumann entropy. <a href="https://doi.org/10.1017/CBO9780511976667">doi:10.1017/CBO9780511976667</a></li>
-<li>E. H. Lieb and M. B. Ruskai, "Proof of the Strong Subadditivity of Quantum-Mechanical Entropy," <em>Journal of Mathematical Physics</em> <b>14</b>(12): 1938–1941, 1973. <a href="https://doi.org/10.1063/1.1666274">doi:10.1063/1.1666274</a></li>
-<li>H. Araki and E. H. Lieb, "Entropy Inequalities," <em>Communications in Mathematical Physics</em> <b>18</b>: 160–170, 1970. <a href="https://doi.org/10.1007/BF01645779">doi:10.1007/BF01645779</a></li>
+<li>J. von Neumann. <em>Mathematische Grundlagen der Quantenmechanik.</em> Springer, 1932. Ch. IV (density matrix), Ch. V (entropy). DOI: 10.1007/978-3-642-61409-5.</li>
+<li>M. A. Nielsen and I. L. Chuang. <em>Quantum Computation and Quantum Information.</em> Cambridge University Press, 2000. §2.4 (density operator), §2.4.1, §2.4.3 (partial trace), §11.3 and Theorem 11.1 (von Neumann entropy), §11.3.4 (conditional entropy). DOI: 10.1017/CBO9780511976667.</li>
+<li>M. M. Wilde. <em>Quantum Information Theory.</em> 2nd ed., Cambridge University Press, 2017. §11.4 (conditional entropy). DOI: 10.1017/9781316809976.</li>
+<li>E. H. Lieb and M. B. Ruskai. "Proof of the Strong Subadditivity of Quantum-Mechanical Entropy." <em>Journal of Mathematical Physics</em> 14(12): 1938–1941, 1973. DOI: 10.1063/1.1666274.</li>
+<li>H. Araki and E. H. Lieb. "Entropy Inequalities." <em>Communications in Mathematical Physics</em> 18: 160–170, 1970. DOI: 10.1007/BF01645779.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

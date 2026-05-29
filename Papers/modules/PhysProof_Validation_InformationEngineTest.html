@@ -81,210 +81,106 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Information Engines: Maxwell's Demon, Szilard's Bound, and the Thermodynamic Cost of Knowledge</h2>
+<h2>Information Engines: Maxwell's Demon, Szilard's Bound, and the Machine-Checked Price of Knowledge</h2>
 
-<p><em>PhysProof module: <code>PhysProof/Validation/InformationEngineTest.lean</code></em></p>
+<p>In 1867 James Clerk Maxwell imagined a "neat-fingered being" — later christened a <em>demon</em> by Kelvin — stationed at a trapdoor between two halves of a gas-filled box. By opening the door only for fast molecules headed one way and slow molecules headed the other, the demon could sort the gas into a hot side and a cold side without performing any obvious work, manufacturing a temperature difference out of equilibrium and apparently violating the second law of thermodynamics. The paradox sat unresolved for over half a century, an irritant precisely because it seemed to show that <em>information</em> — the demon's knowledge of molecular positions and velocities — could be converted into usable energy for free.</p>
 
-<h2>1. Expository Introduction</h2>
+<p>This module formalizes the modern resolution of that paradox and, more importantly, its <em>quantitative</em> form. The story has a clean punchline: information is not free, and its exchange rate with energy is a single universal constant, $kT \ln 2$ per bit. Leó Szilárd's 1929 paper distilled Maxwell's many-molecule contraption down to a single-molecule engine and showed that one bit of information about which half of the box the molecule occupies permits the extraction of exactly $kT \ln 2$ of work from the heat bath — no more. Landauer and Bennett later closed the thermodynamic ledger by noting that the demon's memory must eventually be reset, and that erasing one bit <em>costs</em> at least $kT \ln 2$, exactly cancelling the gain. Sagawa and Ueda (2010) generalized Szilárd's per-bit ceiling into an inequality valid for any feedback-controlled stochastic system, $W_{\text{ext}} \le kT \langle I \rangle$, where $\langle I \rangle$ is the mutual information between the controller's memory and the controlled system.</p>
 
-<p>In 1867 James Clerk Maxwell imagined a tiny intelligent being — later christened "Maxwell's demon" by Lord Kelvin — stationed at a trapdoor between two halves of a gas-filled chamber. By selectively opening the door for fast molecules going one way and slow molecules going the other, the demon could sort hot from cold without performing work, in apparent flagrant violation of the second law of thermodynamics. For over sixty years the paradox stood as a thorn in the side of statistical mechanics: nothing in Newton's laws prohibited such a creature, and yet the second law forbade what it would accomplish.</p>
+<p>What this file contributes is a machine-checked confrontation between that theoretical ceiling and two landmark experiments that pushed real Szilárd engines into the laboratory. The Lean development encodes three dimensionless benchmarks — two experimental central values and the theoretical bound itself — and proves, with zero <code>sorry</code> placeholders and no axioms beyond Lean's kernel, that the measured information engines respect the Szilárd ceiling. The proofs are scalar inequalities over reported central values rather than a derivation of the fluctuation theorem from microscopic dynamics; that honest scope limitation is discussed at the end. But within that scope, every work-extraction bound, every experimental-agreement interval, and the Popper-style falsifier all typecheck unconditionally.</p>
 
-<p>The resolution did not come from a clever mechanical argument. It came from realizing that <em>information itself is a physical quantity with thermodynamic weight</em>. In 1929 Leó Szilárd, working at the University of Berlin, distilled the paradox to its essence: a one-molecule gas in a box, partitioned in the middle, with the demon possessing one bit of information — which half holds the molecule. He showed by explicit construction that this single bit of knowledge permits the extraction of <em>exactly</em> $k_B T \ln 2$ of useful work from a thermal reservoir, no more and no less. Per bit of certainty, the demon converts heat to work at the rate</p>
+<h2>1. The Physics: From a Single Molecule to a Single Electron</h2>
 
-$$W_{\text{ext}} \leq k_B T \ln 2 \approx 0.693 \, k_B T.$$
+<p>The Szilárd engine strips Maxwell's demon to its logical minimum. A single molecule rattles around a box of volume $V$ in contact with a reservoir at temperature $T$. The demon inserts a partition, measures which side the molecule is on (acquiring exactly one bit), and then attaches the partition to a piston that the molecule's pressure drives outward as the box returns to volume $V$. The isothermal expansion of a one-particle gas from $V/2$ to $V$ extracts work</p>
 
-<p>The second law is rescued not by denying the demon its work, but by Bennett's 1973 observation that the demon's memory must eventually be erased — and Landauer's 1961 principle dictates that this erasure costs at least the very same $k_B T \ln 2$ per bit. Information conversion is bidirectional and symmetric: you can buy work with information, but you must pay for that information when you eventually forget it. The thermodynamic ledger balances exactly.</p>
+$$ W_{\text{ext}} = \int_{V/2}^{V} \frac{kT}{V'}\, dV' = kT \ln 2 \approx 0.693\, kT. $$
 
-<p>For eighty years the Szilárd engine remained a gedankenexperiment. The twenty-first century changed that. Toyabe and collaborators in Tokyo (2010) built a colloidal Brownian particle climbing a "spiral staircase" potential under camera-monitored feedback control, demonstrating real-time conversion of one bit of position information into roughly $0.28 \, k_B T$ of mechanical work per cycle. Four years later Koski, Pekola, and collaborators in Helsinki used a single-electron transistor in the Coulomb-blockade regime to realize a quantum Maxwell demon at the single-charge level, extracting approximately $0.30 \, k_B T$ per feedback event. Both experiments live comfortably below the Szilárd ceiling, and both confirm the Sagawa–Ueda generalized integral fluctuation relation</p>
+<p>This is the Szilárd ceiling: a single perfectly correlated bit of information is worth precisely $kT \ln 2$ of extractable work. The same constant reappears, with the opposite sign, as the Landauer erasure cost — a symmetry that PhysProof's companion module <code>LandauerTest.lean</code> formalizes from the other direction, bounding $Q_{\text{erase}} \ge kT \ln 2$. Together the two files trace out a complete information–thermodynamic limit cycle: knowledge can be cashed in for at most $kT \ln 2$ of work, and the bookkeeping bit can be erased for at least $kT \ln 2$ of dissipated heat, so no perpetual-motion loophole survives.</p>
 
-$$\left\langle e^{-\beta(W - \Delta F) - I} \right\rangle = 1,$$
+<p>Sagawa and Ueda recast the bound for the realistic case in which the demon's memory is only imperfectly correlated with the system. Their generalized integral fluctuation relation states that, averaged over the ensemble of feedback trajectories,</p>
 
-<p>which generalizes Jarzynski's equality to feedback-controlled systems. Taking logs and applying Jensen's inequality gives the operational bound $\langle W_{\text{ext}} \rangle \leq k_B T \, \langle I \rangle$ for the average extracted work in terms of the mutual information $I$ between demon memory and system state.</p>
+$$ \big\langle \exp\!\big(-\beta(W - \Delta F) - I\big) \big\rangle = 1, \qquad \beta = \frac{1}{kT}, $$
 
-<p>This PhysProof module formalizes three benchmarks as machine-verified rational arithmetic: the two experimental central values (Toyabe 2010 and Koski 2014) and the theoretical Szilárd ceiling, all expressed as the dimensionless ratio $W_{\text{ext}}/k_B T$. The module pairs with <code>LandauerTest.lean</code>, which formalizes the opposite direction — the minimum energy cost of bit erasure — completing a closed loop around the information-thermodynamic fixed point at $\ln 2$.</p>
+<p>where $I$ is the trajectory-wise mutual information gained by measurement and $\Delta F$ the free-energy change. By Jensen's inequality this convexity statement collapses to the expectation-value bound</p>
 
-<h2>2. Mathematical Framework</h2>
+$$ W_{\text{ext}} \;\le\; kT\,\langle I \rangle, $$
 
-<p>All quantities in this module are dimensionless ratios $W/k_B T$, tagged in the Lean type system via the marker <code>Dimension.dimensionless</code>. A measurement is encoded as a record carrying a central value, a non-negative uncertainty, a dimension tag, and bibliographic metadata. The structure is exposed through the shared <code>Measurement</code> type used throughout the PhysProof validation layer.</p>
+<p>which is the operational second law for information engines. For a single bit of perfect correlation, $\langle I \rangle = \ln 2$ and one recovers Szilárd exactly.</p>
 
-<div class="thm-env thm-definition">
-<strong>(Information-engine measurement.)</strong> A measurement of a Maxwell-demon work-extraction efficiency is a record $M = (v, u, d, \text{meta})$ where $v \in \mathbb{Q}$ is the central value of $W_{\text{ext}}/k_B T$, $u \in \mathbb{Q}_{\geq 0}$ is the $1\sigma$ uncertainty, $d = \text{dimensionless}$ is the dimension tag, and $\text{meta}$ carries the source citation, DOI, and year of publication. The associated $1\sigma$ interval is $[v - u, v + u]$.
-</div>
+<p>Two experiments form the empirical spine of this module. Toyabe, Sagawa, Ueda, Muneyuki and Sano (2010) realized a colloidal Brownian particle in a spiral-staircase potential; feedback-controlled measurement-and-switch cycles converted thermal fluctuations into directed motion against a load, extracting $W \approx 0.28\, kT$ per cycle — roughly $40\%$ of the Szilárd ceiling — and verifying the generalized Jarzynski equality. Koski, Maisi, Pekola and Averin (2014) built a single-electron Maxwell demon from a Coulomb-blockaded single-electron transistor, monitoring individual tunneling events and applying gate feedback; their central work extraction sat near $0.30\, kT$, with a wide bandwidth-dependent uncertainty, and directly tested the Sagawa–Ueda relation $\langle \exp(-\beta W + I)\rangle = 1$. Both numbers live comfortably below $kT \ln 2$, and it is exactly that ordering the Lean proofs certify.</p>
 
-<div class="thm-env thm-definition">
-<strong>(Szilárd ceiling.)</strong> The Szilárd ceiling is the rational number $0.693 \in \mathbb{Q}$ representing $\ln 2$ truncated to three significant figures, equipped with a truncation uncertainty $\pm 0.001$. As an exact mathematical statement, Szilárd's 1929 theorem asserts
-$$W_{\text{ext}} \leq k_B T \ln 2$$
-for any thermodynamic cycle of a single-bit feedback engine in contact with a reservoir at temperature $T$.
-</div>
+<h2>2. Survey of the Formalization</h2>
+
+<p>The module is built on PhysProof's <code>Measurement</code> and <code>TestablePrediction</code> infrastructure. Each benchmark is a <code>Measurement</code> record carrying a dimensionless central value (the ratio $W/kT$), a one-sigma uncertainty, a proof that the uncertainty is non-negative, and a dimensional tag <code>Dimension.dimensionless</code>. All numeric content is rational, so the consistency obligations close by <code>norm_num</code> after unfolding.</p>
 
 <div class="thm-env thm-definition">
-<strong>(Generalized second law of Sagawa–Ueda.)</strong> For a feedback-controlled system with measurement outcome $y$ correlated to system microstate $x$, let $I(x;y) = \log p(x,y) - \log p(x) p(y)$ denote the pointwise mutual information. The generalized integral fluctuation theorem states
-$$\left\langle e^{-\beta(W - \Delta F) - I} \right\rangle = 1,$$
-which by Jensen's inequality implies the operational bound
-$$\langle W_{\text{ext}} \rangle \leq k_B T \, \langle I \rangle - \Delta F.$$
-At fixed free energy ($\Delta F = 0$) and one bit of perfectly correlated memory ($\langle I \rangle = \ln 2$), this reduces to the Szilárd ceiling.
+The three information-engine benchmarks are encoded as the following dimensionless work ratios $W_{\text{ext}}/kT$:
+<ul>
+<li>$\texttt{toyabe\_info\_engine\_work\_ratio} = 28/100 = 0.28$, uncertainty $4/100$ (Toyabe 2010, colloidal Brownian engine);</li>
+<li>$\texttt{koski\_set\_demon\_work\_ratio} = 30/100 = 0.30$, uncertainty $15/100$ (Koski 2014, single-electron demon);</li>
+<li>$\texttt{szilard\_theoretical\_ceiling} = 693/1000 = 0.693$, uncertainty $1/1000$ (Szilárd 1929, the value $\ln 2$).</li>
+</ul>
 </div>
 
-<h2>3. The Three Benchmarks</h2>
+<p>The theoretical ceiling is stored as the three-digit truncation $0.693$ of $\ln 2 = 0.6931\ldots$, with a $\pm 0.001$ truncation uncertainty band $[0.692, 0.694]$ that brackets the true transcendental value. This is a deliberate modelling choice: the file works in exact rational arithmetic, so the irrational $\ln 2$ enters only through a certified rational enclosure.</p>
 
-<h3>3.1 Toyabe 2010 — colloidal Brownian information engine</h3>
-
-<p>The Tokyo experiment confined a $300\,\text{nm}$ dimeric polystyrene bead in a viscous fluid under feedback control. A spiraling staircase potential is rotated in response to real-time imaging of the particle position: if the particle is observed to thermally fluctuate upward against the staircase, the potential is rapidly switched to lock in that gain. The feedback cycle thereby converts purely thermal fluctuations into directed mechanical work.</p>
-
-<div class="thm-env thm-definition">
-<strong>(Toyabe ratio.)</strong> The Toyabe 2010 measurement records
-$$\frac{W_{\text{ext}}}{k_B T} = 0.28 \pm 0.04,$$
-formalized in Lean as <code>toyabe_info_engine_work_ratio</code> with $v = 28/100$, $u = 4/100$.
-</div>
-
-<p>The value $0.28$ is approximately $0.28 / \ln 2 \approx 40\%$ of the Szilárd theoretical maximum. The shortfall reflects measurement noise, finite-bandwidth feedback, and dissipation in the colloidal viscous environment — none of which are forbidden by the second law, but all of which prevent saturation of the information-thermodynamic bound.</p>
-
-<h3>3.2 Koski 2014 — single-electron Maxwell demon</h3>
-
-<p>The Aalto/Stony Brook collaboration realized a Maxwell demon in solid-state hardware: a single-electron transistor (SET) in the Coulomb-blockade regime, where individual electron tunneling events are resolved in real time. A second SET monitors the charge of the system island; based on observed tunneling, gate voltages are adjusted to bias subsequent tunneling events in the work-extracting direction.</p>
-
-<div class="thm-env thm-definition">
-<strong>(Koski ratio.)</strong> The Koski 2014 measurement records
-$$\frac{W_{\text{ext}}}{k_B T} = 0.30 \pm 0.15,$$
-formalized in Lean as <code>koski_set_demon_work_ratio</code> with $v = 30/100$, $u = 15/100$. The wide $\pm 0.15$ band reflects the strong bandwidth-dependence of the SET-demon efficiency reported in the original paper.
-</div>
-
-<p>The Koski experiment directly verified the Sagawa–Ueda integral fluctuation relation $\langle e^{-\beta W + I} \rangle = 1$ via the trajectory-level statistics of mutual information and extracted work — the first direct test of an information-thermodynamic fluctuation theorem at the single-quantum level.</p>
-
-<h3>3.3 Szilárd ceiling — the theoretical reference</h3>
-
-<div class="thm-env thm-definition">
-<strong>(Szilárd ceiling, formalized.)</strong> The numerical value
-$$\frac{W_{\text{max}}}{k_B T} = \ln 2 \approx 0.693$$
-is formalized as <code>szilard_theoretical_ceiling</code> with $v = 693/1000$, $u = 1/1000$. The narrow $\pm 0.001$ uncertainty is purely the truncation error in the rational approximation to $\ln 2$.
-</div>
-
-<h2>4. Formal Theorems and Proofs</h2>
-
-<h3>4.1 Value identities</h3>
+<p>Around these definitions sit three families of results. First, <em>key-value theorems</em> pin each central value and establish positivity. Second, three <code>TestablePrediction</code> instances attach a theoretical bound interval to each benchmark — $[0, 0.7]$ for the two experiments (the Szilárd-obeying band, whose upper edge $0.7$ sits just above $\ln 2$) and $[0.692, 0.694]$ for the definitional $\ln 2$ ceiling — and the corresponding <em>consistency proofs</em> verify that each measurement's uncertainty interval lies inside its declared bound. Third, a <em>second-law check</em>, a <em>Popper falsifier</em>, and a <em>long-chain reasoning theorem</em> certify the physical ordering with progressively stronger margins.</p>
 
 <div class="thm-env thm-theorem">
-<strong>(Central value identities.)</strong> The three benchmark central values evaluate as rationals:
-$$\text{toyabe\_info\_engine\_work\_ratio.value} = \tfrac{28}{100},$$
-$$\text{koski\_set\_demon\_work\_ratio.value} = \tfrac{30}{100},$$
-$$\text{szilard\_theoretical\_ceiling.value} = \tfrac{693}{1000}.$$
+(Second-law ordering of central values.) Both experimental engines extract less than the Szilárd ceiling:
+$$ 0.28 = \texttt{toyabe} < \texttt{szilard} = 0.693 \quad\text{and}\quad 0.30 = \texttt{koski} < \texttt{szilard} = 0.693. $$
 </div>
 
 <div class="thm-proof">
-Each identity is a one-line projection of the corresponding <code>Measurement</code> record's <code>value</code> field, discharged by <code>simp</code> on the definitional equation. In Lean: <code>by simp [toyabe_info_engine_work_ratio]</code>, and analogously for the other two. $\square$
+In Lean this is <code>experimental_engines_under_szilard_ceiling</code>. After <code>simp</code> unfolds the three <code>Measurement</code> records to their rational <code>value</code> fields, both conjuncts reduce to the rational inequalities $28/100 < 693/1000$ and $30/100 < 693/1000$, each discharged by <code>norm_num</code>. Equivalently $0.280 < 0.693$ and $0.300 < 0.693$.
 </div>
 
-<h3>4.2 Positivity</h3>
+<p>The consistency theorems use the library lemma <code>Measurement.consistentWith_Icc_iff</code>, which reduces "the measurement interval $[\text{value}-\text{unc}, \text{value}+\text{unc}]$ is contained in $[a,b]$" to the pair of endpoint inequalities $a \le \text{value}-\text{unc}$ and $\text{value}+\text{unc} \le b$. For Toyabe this is $0 \le 0.28 - 0.04 = 0.24$ and $0.28 + 0.04 = 0.32 \le 0.7$; for Koski, $0 \le 0.15$ and $0.45 \le 0.7$; for the Szilárd band, $0.692 \le 0.692$ and $0.694 \le 0.694$. Each pair closes by <code>norm_num</code>.</p>
 
-<div class="thm-env thm-lemma">
-<strong>(Positivity of extracted work.)</strong> Both <code>toyabe_info_engine_work_ratio.value</code> and <code>szilard_theoretical_ceiling.value</code> are strictly positive as real numbers.
-</div>
+<h2>3. The Falsifier and the Uncertainty-Aware Bound</h2>
 
-<div class="thm-proof">
-The values are $28/100$ and $693/1000$, both manifestly positive rationals. The Lean proof unfolds the definitions and closes by <code>simp</code> reducing to a numerical positivity claim. $\square$
-</div>
-
-<h3>4.3 Second-law containment</h3>
+<p>A formalization that only ever proved positive consistency facts would be vacuously agreeable. To give the second law genuine empirical teeth in Popper's sense, the module proves that a measurement <em>could</em> have contradicted the theory — and that the actual data does not occupy that contradicting region.</p>
 
 <div class="thm-env thm-theorem">
-<strong>(Experimental engines obey the Szilárd ceiling.)</strong> The central values of both experimental information engines lie strictly below the Szilárd ceiling:
-$$0.28 < 0.693 \quad \text{and} \quad 0.30 < 0.693.$$
+(Trans-Szilárd falsifier.) The Toyabe measurement is <em>not</em> consistent with the trans-Szilárd region $[0.8, \infty)$:
+$$ \neg\,\big(\texttt{toyabe\_info\_engine\_work\_ratio}.\texttt{consistentWith}\ [0.8, \infty)\big). $$
+A reported work extraction at or above $0.8\,kT$ — safely above both $\ln 2 \approx 0.693$ and the upper edge of Toyabe's $\pm 0.04$ band — would have falsified either the experimental report or the Sagawa–Ueda generalized second law.
 </div>
 
 <div class="thm-proof">
-Both inequalities are decidable on the rationals and follow from <code>norm_num</code> after unfolding the three <code>Measurement</code> definitions. This is the central-value form of the generalized second law: no experimentally reported information engine extracts more than $k_B T \ln 2$ per bit of mutual information. $\square$
+Suppose, for contradiction, that the Toyabe measurement were consistent with $[0.8,\infty)$. By <code>value_mem_interval</code> the central value $0.28$ lies in the measurement's own uncertainty interval, and consistency would then force $0.28 \in [0.8,\infty)$, i.e. $0.28 \ge 0.8$. Unfolding the record and applying <code>norm_num</code> derives $\bot$ from this false inequality. The threshold $0.8$ is chosen as a strict over-estimate of $\ln 2 \approx 0.693$ so the falsifier is robust to the model's three-digit truncation of the ceiling.
 </div>
 
-<h3>4.4 Testable predictions and consistency</h3>
-
-<p>Each benchmark is wrapped in a <code>TestablePrediction</code> typeclass instance whose <code>theoreticalBound</code> is a closed interval and whose <code>measurement</code> is the corresponding rational record. For Toyabe and Koski the bound is $[0, 0.7]$ — the "Szilárd-obeying band" comfortably containing $\ln 2 \approx 0.693$. For the Szilárd ceiling itself the bound is the tight definitional band $[0.692, 0.694]$.</p>
+<p>The module then sharpens the central-value ordering into a quantified, uncertainty-aware safety margin — the experimentally falsifiable form of the Sagawa–Ueda inequality. Rather than comparing only the best-estimate numbers, it compares the worst-case upper edge of the measurement against the worst-case lower edge of the bound and shows a measurable gap remains even after inserting an extra $0.37\,kT$ of slack.</p>
 
 <div class="thm-env thm-theorem">
-<strong>(Consistency of all three benchmarks.)</strong> Each measurement's $1\sigma$ interval is contained within the corresponding theoretical bound:
-$$[0.24, 0.32] \subseteq [0, 0.7], \quad [0.15, 0.45] \subseteq [0, 0.7], \quad [0.692, 0.694] \subseteq [0.692, 0.694].$$
+(Uncertainty-aware Szilárd margin.) Toyabe's one-sigma upper edge, augmented by a $0.37\,kT$ safety margin, still fits beneath Szilárd's one-sigma lower edge:
+$$ \underbrace{0.28}_{\text{value}} + \underbrace{0.04}_{\text{unc}} + 0.37 \;=\; 0.69 \;\le\; 0.692 \;=\; \underbrace{0.693}_{\text{value}} - \underbrace{0.001}_{\text{unc}}. $$
 </div>
 
 <div class="thm-proof">
-For each predicate the goal reduces via <code>Measurement.consistentWith_Icc_iff</code> to a conjunction of two rational inequalities — that the lower edge of the measurement interval exceeds the lower bound, and that the upper edge falls below the upper bound. All six inequalities close by <code>norm_num</code>. $\square$
+The Lean proof <code>toyabe_long_chain_via_szilard_ceiling</code> assembles four named facts: the Szilárd central value $0.693$ and Toyabe central value $0.28$ (the key-value lemmas), and the two uncertainties $0.001$ and $0.04$ (closed by <code>simp</code> on the record fields). Rewriting the goal with these four equalities reduces it to the rational inequality $28/100 + 4/100 + 37/100 \le 693/1000 - 1/1000$, that is $0.69 \le 0.692$, which <code>norm_num</code> verifies. The chain has depth four: each step is a separately certified lemma feeding the final composition, so the inequality is built from named physical quantities rather than asserted as one opaque numeral.</p>
+
+<p>Physically, this strengthens "the central value is below the ceiling" to "the worst-case measured upper edge sits a measurable distance below the worst-case theoretical lower edge," which is the form an experimentalist actually tests against the generalized second law.</p>
 </div>
 
-<h3>4.5 The Popper falsifier</h3>
+<p>A complementary cross-reference theorem, <code>toyabe_koski_in_experimental_demon_band</code>, records that both experimental central values lie in the band $[0.2, 0.5]$, expressing in rational containment form the empirical observation that the two very different physical realizations — a micron-scale colloid and a single conduction electron — operate at comparable fractions (roughly $40\%$–$43\%$) of the Szilárd ceiling.</p>
 
-<div class="thm-env thm-theorem">
-<strong>(Trans-Szilárd falsification.)</strong> If the Toyabe measurement were consistent with the half-line $[0.8, \infty)$, the Sagawa–Ueda generalized second law would be falsified. Formally,
-$$\neg \, \text{toyabe\_info\_engine\_work\_ratio.consistentWith}\,[0.8, \infty).$$
-</div>
+<h2>4. Discussion and Scope</h2>
 
-<div class="thm-proof">
-By the definition of <code>consistentWith</code>, the assumption would force the central value $0.28$ to lie in $[0.8, \infty)$. But $0.28 < 0.8$, contradiction. The Lean proof: introduce the hypothesis, instantiate it on the canonical witness <code>value_mem_interval</code>, simplify under <code>Set.mem_Ici</code>, and close by <code>norm_num</code>. The threshold $0.8$ is chosen as a safety margin above both $\ln 2 \approx 0.693$ and the upper edge of the Toyabe $\pm 0.04$ band. $\square$
-</div>
+<p>The honest limitation of this module is one of <em>scope</em>, not of rigor. Every declaration is a genuine, complete proof: there are no <code>sorry</code> placeholders and no added axioms, so the work-extraction bounds, the experimental-agreement intervals, and the falsifier all hold unconditionally in Lean's kernel. What the file does <em>not</em> do is derive the Sagawa–Ueda integral fluctuation relation from an underlying model of stochastic dynamics. The theorems here are scalar inequalities over reported central values and uncertainties — a certified confrontation of published numbers with a published bound, in the spirit of a benchmark or validation suite, not a first-principles construction of information thermodynamics. That deeper derivation belongs to the broader stochastic-thermodynamics development the PhysProof project pursues elsewhere; the present file's role is to anchor the experimental and definitional endpoints with machine-checked certainty.</p>
 
-<p>This is the Popperian content of the module: a syntactic statement of what data would refute the framework. Any experimental claim of $W_{\text{ext}}/k_B T \geq 0.8$ per bit would invalidate either the Toyabe report or the Szilárd–Sagawa–Ueda framework as a whole.</p>
-
-<h3>4.6 Efficiency band ordering</h3>
-
-<div class="thm-env thm-lemma">
-<strong>(Experimental demon band.)</strong> Both experimental central values lie in the band $[0.2, 0.5]$:
-$$0.28 \in [0.2, 0.5] \quad \text{and} \quad 0.30 \in [0.2, 0.5].$$
-</div>
-
-<div class="thm-proof">
-Both endpoints are rational inequalities discharged by <code>norm_num</code>. The band has no fundamental significance — it merely codifies the empirical observation that state-of-the-art information engines as of 2014 operate at roughly $30\%$–$50\%$ of the Szilárd maximum. $\square$
-</div>
-
-<h3>4.7 Long-chain composition: uncertainty-aware safety margin</h3>
-
-<p>The flagship theorem of the module composes four named intermediate facts into a single uncertainty-aware inequality. Where <code>experimental_engines_under_szilard_ceiling</code> compares only central values, the long-chain theorem compares the worst-case upper edge of the Toyabe interval, augmented by a $0.37 \, k_B T$ safety margin, against the worst-case lower edge of the Szilárd ceiling.</p>
-
-<div class="thm-env thm-theorem">
-<strong>(Sagawa–Ueda safety margin via the Szilárd ceiling.)</strong> The Toyabe upper $1\sigma$ edge plus a $0.37$ safety margin remains below the Szilárd lower $1\sigma$ edge:
-$$v_{\text{Toy}} + u_{\text{Toy}} + 0.37 \leq v_{\text{Szi}} - u_{\text{Szi}}.$$
-Numerically, $0.28 + 0.04 + 0.37 = 0.69 \leq 0.692 = 0.693 - 0.001$.
-</div>
-
-<div class="thm-proof">
-The proof composes four lemmas. (1) <code>szilard_theoretical_ceiling_value</code>: $v_{\text{Szi}} = 693/1000$. (2) <code>toyabe_info_engine_work_ratio_value</code>: $v_{\text{Toy}} = 28/100$. (3) The Szilárd $1\sigma$ uncertainty $u_{\text{Szi}} = 1/1000$, extracted from the definitional equation. (4) The Toyabe $1\sigma$ uncertainty $u_{\text{Toy}} = 4/100$, extracted analogously. Substituting into the goal and clearing denominators reduces it to the rational identity $0.28 + 0.04 + 0.37 \leq 0.693 - 0.001$, equivalently $690/1000 \leq 692/1000$, which closes by <code>norm_num</code>. $\square$
-</div>
-
-<p>The chain depth (four named steps composed by <code>rw</code> into a single <code>norm_num</code> closing tactic) demonstrates the kind of compositional reasoning the PhysProof framework is designed to support: each step is an independently auditable fact about an experimental record, and the final inequality is the experimentally falsifiable form of the Sagawa–Ueda bound. The $0.37 \, k_B T$ margin is not arbitrary — it is the largest rational margin compatible with closing the inequality given the published Toyabe uncertainty band.</p>
-
-<h2>5. Discussion</h2>
-
-<h3>5.1 Relation to <code>LandauerTest.lean</code></h3>
-
-<p>This module is the mirror image of <code>LandauerTest.lean</code>, which formalizes the Bérut 2012 and Jun 2014 measurements of bit-erasure energy cost. Landauer bounds the energy <em>cost</em> of forgetting:</p>
-
-$$Q_{\text{erase}} \geq k_B T \ln 2 \quad \text{(Landauer)},$$
-
-<p>while Szilárd bounds the work <em>extractable</em> from knowing:</p>
-
-$$W_{\text{extract}} \leq k_B T \ln 2 \quad \text{(Szilárd)}.$$
-
-<p>Both inequalities pivot on the same fundamental constant $k_B T \ln 2$, which is the universal energy-information conversion rate at thermal equilibrium. Bennett's closure of the Maxwell paradox is precisely the observation that any demon-driven work-extraction cycle must end with memory erasure, so the net energy budget is necessarily non-negative: $W_{\text{extract}} - Q_{\text{erase}} \leq 0$, with equality only in the reversible limit. Together the two PhysProof modules formalize both sides of this universal limit cycle.</p>
-
-<h3>5.2 What the formalization does and does not establish</h3>
-
-<p>The module establishes, by machine-checked proof: (i) the recorded central values and uncertainties of the Toyabe 2010, Koski 2014, and Szilárd 1929 benchmarks; (ii) that both experimental values lie strictly below the Szilárd ceiling at the central-value level; (iii) the uncertainty-aware composition theorem with a quantified $0.37 \, k_B T$ safety margin; and (iv) a Popper falsifier specifying what trans-Szilárd measurement would refute the framework.</p>
-
-<p>The module does <em>not</em> formalize the proof of the Sagawa–Ueda integral fluctuation theorem itself — that derivation requires stochastic thermodynamics infrastructure (path-integrals over trajectories of Langevin systems, the time-reversed dynamics, and the Crooks fluctuation relation) which is the subject of separate PhysProof development. What is formalized here is the <em>arithmetic content</em>: that the published experimental numbers, when treated as rational records, are mutually consistent with the published theoretical ceiling and with each other.</p>
-
-<h3>5.3 Toward the Yang–Mills programme</h3>
-
-<p>Information thermodynamics may appear distant from the Clay Yang–Mills problem that anchors PhysProof's long-term agenda. The connection is structural rather than direct: the Szilárd benchmark is a paradigmatic case of a <em>fixed-point energy scale</em> ($k_B T \ln 2$) emerging from a counting argument over a finite-dimensional state space (one bit). The Yang–Mills mass gap is conjecturally another such fixed-point energy scale, emerging from confinement dynamics rather than information geometry. Both belong to the broader class of "universal energy minima" whose machine-checked formalization is the long-term motivation for the PhysProof information-theoretic and quantum-statistical scaffolding.</p>
-
-<h2>6. Summary</h2>
-
-<p>The <code>InformationEngineTest</code> module formalizes the experimental confrontation between Szilárd's 1929 theoretical ceiling and two twenty-first-century laboratory realizations of Maxwell-demon information engines. All three benchmarks are encoded as <code>Measurement</code> records, wrapped in <code>TestablePrediction</code> instances, and shown consistent with the Sagawa–Ueda generalized second law via rational arithmetic discharged by <code>norm_num</code>. A Popper-style falsifier specifies the trans-Szilárd region that would refute the framework, and a long-chain composition theorem upgrades the central-value containment to an uncertainty-aware safety margin of $0.37 \, k_B T$. Zero sorrys, zero axioms beyond the Lean kernel.</p>
+<p>Within that scope the module accomplishes something specific and worthwhile. It paers with <code>LandauerTest.lean</code> to formalize both arms of the information–energy exchange — extraction bounded above by $kT \ln 2$, erasure bounded below by $kT \ln 2$ — around the shared fixed point that Parrondo, Horowitz and Sagawa identify as the organizing principle of the thermodynamics of information. And it does so in a way that is genuinely falsifiable: the trans-Szilárd theorem certifies that the framework forbids an observable outcome, and the data demonstrably avoids it. Maxwell's demon, it turns out, keeps a balanced ledger, and now that ledger has been checked by a proof assistant.</p>
 
 <h2>References</h2>
 
 <ol>
-<li>Szilard, L. (1929). "Über die Entropieverminderung in einem thermodynamischen System bei Eingriffen intelligenter Wesen." <em>Z. Phys.</em> <strong>53</strong>, 840–856. DOI: <a href="https://doi.org/10.1007/BF01341281">10.1007/BF01341281</a>.</li>
-<li>Bennett, C. H. (1973). "Logical Reversibility of Computation." <em>IBM J. Res. Dev.</em> <strong>17</strong>, 525–532. DOI: <a href="https://doi.org/10.1147/rd.176.0525">10.1147/rd.176.0525</a>.</li>
-<li>Sagawa, T. &amp; Ueda, M. (2010). "Generalized Jarzynski Equality under Nonequilibrium Feedback Control." <em>Phys. Rev. Lett.</em> <strong>104</strong>, 090602. <a href="https://arxiv.org/abs/0907.4914">arXiv:0907.4914</a>.</li>
-<li>Toyabe, S., Sagawa, T., Ueda, M., Muneyuki, E. &amp; Sano, M. (2010). "Experimental demonstration of information-to-energy conversion and validation of the generalized Jarzynski equality." <em>Nature Physics</em> <strong>6</strong>, 988–992. DOI: <a href="https://doi.org/10.1038/nphys1821">10.1038/nphys1821</a>.</li>
-<li>Koski, J. V., Maisi, V. F., Pekola, J. P. &amp; Averin, D. V. (2014). "Experimental observation of the role of mutual information in the nonequilibrium dynamics of a Maxwell demon." <em>Phys. Rev. Lett.</em> <strong>113</strong>, 030601. <a href="https://arxiv.org/abs/1405.1272">arXiv:1405.1272</a>.</li>
-<li>Parrondo, J. M. R., Horowitz, J. M. &amp; Sagawa, T. (2015). "Thermodynamics of information." <em>Nature Physics</em> <strong>11</strong>, 131–139. DOI: <a href="https://doi.org/10.1038/nphys3230">10.1038/nphys3230</a>.</li>
+<li>L. Szilárd, "Über die Entropieverminderung in einem thermodynamischen System bei Eingriffen intelligenter Wesen," <em>Z. Phys.</em> <strong>53</strong>, 840–856 (1929). DOI: 10.1007/BF01341281.</li>
+<li>C. H. Bennett, "Logical Reversibility of Computation," <em>IBM J. Res. Dev.</em> <strong>17</strong>, 525–532 (1973). DOI: 10.1147/rd.176.0525.</li>
+<li>T. Sagawa and M. Ueda, "Generalized Jarzynski Equality under Nonequilibrium Feedback Control," <em>Phys. Rev. Lett.</em> <strong>104</strong>, 090602 (2010). arXiv:0907.4914. DOI: 10.1103/PhysRevLett.104.090602.</li>
+<li>S. Toyabe, T. Sagawa, M. Ueda, E. Muneyuki and M. Sano, "Experimental demonstration of information-to-energy conversion and validation of the generalized Jarzynski equality," <em>Nature Physics</em> <strong>6</strong>, 988–992 (2010). DOI: 10.1038/nphys1821.</li>
+<li>J. V. Koski, V. F. Maisi, J. P. Pekola and D. V. Averin, "Experimental observation of the role of mutual information in the nonequilibrium dynamics of a Maxwell demon," <em>Phys. Rev. Lett.</em> <strong>113</strong>, 030601 (2014). arXiv:1405.1272. DOI: 10.1103/PhysRevLett.113.030601.</li>
+<li>J. M. R. Parrondo, J. M. Horowitz and T. Sagawa, "Thermodynamics of information," <em>Nature Physics</em> <strong>11</strong>, 131–139 (2015). DOI: 10.1038/nphys3230.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

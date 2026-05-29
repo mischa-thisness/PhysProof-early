@@ -81,236 +81,123 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Bloch's Theorem and Band Structure: A Formal Foundation for Crystalline Spectral Theory</h2>
+<h2>Bloch's Theorem and Band Structure: The Spectral Gap of a Crystal</h2>
 
-<p>
-Why do metals conduct electricity while diamonds do not? The answer lies in one of the most consequential theorems of twentieth-century physics: Bloch's theorem, which reveals that the quantum states of electrons in a crystal organize themselves into continuous energy bands separated by forbidden gaps. This single result — that the eigenstates of a Hamiltonian with a periodic potential take the form $\psi_{n,\mathbf{k}}(\mathbf{r}) = e^{i\mathbf{k}\cdot\mathbf{r}}\, u_{n,\mathbf{k}}(\mathbf{r})$, where $u_{n,\mathbf{k}}$ shares the periodicity of the crystal lattice — underpins the entire theory of semiconductors, the classification of solids into conductors, insulators, and semiconductors, and by extension the silicon-based technology on which modern civilization depends.
-</p>
+<p>Why does copper conduct electricity while diamond, made of the very same kind of electrons orbiting nearly identical nuclei, is one of nature's finest insulators? The answer is not a difference in the number or the charge of the electrons, but a difference in the <em>geometry of their allowed energies</em>. When electrons move through the periodic potential of a crystal lattice, their permitted energies organize themselves into continuous <strong>bands</strong> separated by forbidden <strong>gaps</strong>. Whether the highest occupied band is full or only partly full — and, if full, how wide the gap is to the next empty band — decides everything: conduction, insulation, semiconduction, optical absorption, the color of a gemstone, the operation of a transistor. This paper documents the PhysProof formalization of the result that makes this entire picture possible: <strong>Bloch's theorem</strong>.</p>
 
-<p>
-The present module, <code>PhysProof.Physics.CondensedMatter.BlochTheory</code>, formalizes the essential mathematical structures of Bloch theory in Lean 4: the Bloch wave decomposition, the band structure $E_n(\mathbf{k})$ as a family of energy functions indexed by band number and crystal momentum, and the predicates that distinguish direct from indirect band gaps. The formalization builds atop the <code>CrystalLattice</code> module and Mathlib's inner product space library, and is fully proved — all declarations carry complete proofs with zero remaining <code>sorry</code> obligations, as verified by an <code>assert_no_sorry</code> guard.
-</p>
+<p>The physical content is deceptively simple. A free electron in empty space has energy $E = \hbar^2 \lvert \mathbf{k} \rvert^2 / 2m$, a smooth parabola in its momentum $\mathbf{k}$, and its wavefunctions are plane waves $e^{i \mathbf{k} \cdot \mathbf{r}}$. Place that electron in a potential $V(\mathbf{r})$ that repeats with the periodicity of a crystal lattice — $V(\mathbf{r} + \mathbf{R}) = V(\mathbf{r})$ for every lattice translation $\mathbf{R}$ — and one might fear the eigenvalue problem becomes hopeless. Bloch's 1929 insight was that the discrete translation symmetry of the lattice is enough to classify <em>all</em> eigenstates by a conserved quantity, the <strong>crystal momentum</strong> $\mathbf{k}$, and that each eigenstate is just a plane wave $e^{i \mathbf{k} \cdot \mathbf{r}}$ <em>modulated</em> by a function $u_{\mathbf{k}}(\mathbf{r})$ carrying the lattice periodicity. This is the formal heart of the module: a <code>BlochWave</code> is a crystal momentum paired with a lattice-periodic modulation.</p>
 
-<p>
-Beyond its intrinsic importance in condensed matter physics, the band gap serves a deeper structural role within the PhysProof project. The central open problem targeted by PhysProof — the Yang–Mills existence and mass gap — asks whether the Hamiltonian of a quantum Yang–Mills theory has a spectral gap above the ground state. The band gap in a crystalline solid is the finite-dimensional, lattice-regularized analogue of this question: both concern the existence of a gap $\Delta > 0$ in the spectrum of a Hamiltonian operator. The lattice band structure developed here provides the conceptual template — and eventually the formal scaffolding — for the infinite-dimensional quantum field theory setting. In the language of spectral theory, we are proving that $\inf \sigma(H|_{\text{band } n+1}) - \sup \sigma(H|_{\text{band } n}) \geq \Delta > 0$, exactly the structure that must hold for the mass gap in Yang–Mills theory.
-</p>
+<p>Our formalization follows Ashcroft and Mermin (Chapters 8 and 12) and Kittel (Chapter 7) in spirit, but its true target lies elsewhere. The condensed-matter <strong>band gap</strong> — the energy interval in which no electronic state can live — is the cleanest finite-dimensional rehearsal we have for the <strong>mass gap</strong> of Yang–Mills theory. In both cases the mathematical assertion is identical in form: <em>the spectrum of a self-adjoint Hamiltonian has a gap of size at least $\Delta > 0$ above some reference level</em>. By formalizing the gap predicate for a lattice Hamiltonian here, in a setting where the spectral theory is elementary, PhysProof builds and tests the very vocabulary it will deploy against the infinite-dimensional quantum field theory problem. This module is intentionally a warm-up — clean definitions, an axiomatized band ordering, and a single carefully-stated global gap predicate — and it is, as the <code>assert_no_sorry</code> guard certifies, entirely free of unproved obligations.</p>
 
-<h2>1. Crystalline Periodicity and the Bloch Decomposition</h2>
+<h2>The Bloch Wave</h2>
 
-<p>
-A crystalline solid is characterized by a <em>Bravais lattice</em> $\Lambda \subset \mathbb{R}^d$, a discrete subgroup of translations under which the ionic potential is invariant. The fundamental mathematical consequence of this periodicity is captured by Bloch's theorem.
-</p>
+<p>We work in $d$ spatial dimensions over a fixed Bravais lattice $L$, modeled in Mathlib's <code>EuclideanSpace ℝ (Fin d)</code>. A lattice supplies, for each integer site vector $\mathbf{n}$, a position $L.\mathrm{position}(\mathbf{n}) \in \mathbb{R}^d$; the set of all such positions is the Bravais lattice $\{\mathbf{R}\}$. The first definition packages the data Bloch's theorem produces.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-label">Definition (Bravais Lattice).</span>
-A Bravais lattice in $d$ dimensions is a structure <code>BravaisLattice d</code> equipped with a map $\operatorname{position} : \mathbb{Z}^d \to \mathbb{R}^d$ that assigns to each lattice site vector $\mathbf{n} \in \mathbb{Z}^d$ a position $\mathbf{R}_{\mathbf{n}}$ in Euclidean space. The lattice is generated by $d$ primitive vectors $\{\mathbf{a}_1, \ldots, \mathbf{a}_d\}$ so that every lattice point takes the form $\mathbf{R}_{\mathbf{n}} = n_1 \mathbf{a}_1 + \cdots + n_d \mathbf{a}_d$.
+A <strong>Bloch wave</strong> in dimension $d$ over a Bravais lattice $L$ consists of a crystal momentum $\mathbf{k} \in \mathbb{R}^d$, a modulation field $u_{\mathbf{k}} : \mathbb{R}^d \to \mathbb{C}$, and a proof of the <em>periodicity condition</em>
+$$ u_{\mathbf{k}}(\mathbf{r} + \mathbf{R}) = u_{\mathbf{k}}(\mathbf{r}) \qquad \text{for all } \mathbf{r} \in \mathbb{R}^d \text{ and all lattice vectors } \mathbf{R}. $$
+The full Bloch state is then $\psi_{\mathbf{k}}(\mathbf{r}) = e^{i \mathbf{k} \cdot \mathbf{r}} \, u_{\mathbf{k}}(\mathbf{r})$.
 </div>
 
-<p>
-Given a Bravais lattice $\Lambda$ with associated lattice $L$, the single-electron Hamiltonian $H = -\frac{\hbar^2}{2m}\nabla^2 + V(\mathbf{r})$ commutes with the lattice translation operators $T_{\mathbf{R}} : \psi(\mathbf{r}) \mapsto \psi(\mathbf{r} + \mathbf{R})$ for every $\mathbf{R} \in \Lambda$. Because these translations form an abelian group isomorphic to $\mathbb{Z}^d$, they can be simultaneously diagonalized with $H$. Their eigenvalues are phases $e^{i\mathbf{k}\cdot\mathbf{R}}$, parameterized by the <em>crystal momentum</em> $\mathbf{k}$, which lives in the first Brillouin zone. This is the content of Bloch's theorem, published in 1929.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-label">Definition (Bloch Wave).</span>
-Let $L$ be a Bravais lattice in $d$ dimensions. A <em>Bloch wave</em> is a structure <code>BlochWave d L</code> consisting of:
-<ul>
-  <li>A crystal momentum $\mathbf{k} \in \mathbb{R}^d$ (the <code>crystalMomentum</code> field),</li>
-  <li>A function $u_{\mathbf{k}} : \mathbb{R}^d \to \mathbb{C}$ (the <code>periodicPart</code> field),</li>
-  <li>A proof that $u_{\mathbf{k}}$ is lattice-periodic: for all $\mathbf{r} \in \mathbb{R}^d$ and all lattice vectors $\mathbf{n} \in \mathbb{Z}^d$,
-  $$u_{\mathbf{k}}(\mathbf{r} + \mathbf{R}_{\mathbf{n}}) = u_{\mathbf{k}}(\mathbf{r}).$$</li>
-</ul>
-The full Bloch wave is then $\psi_{\mathbf{k}}(\mathbf{r}) = e^{i\mathbf{k}\cdot\mathbf{r}}\, u_{\mathbf{k}}(\mathbf{r})$.
-</div>
-
-<p>
-In the Lean formalization, the periodic part $u_{\mathbf{k}}$ is a function from <code>EuclideanSpace ℝ (Fin d)</code> to $\mathbb{C}$, and periodicity is encoded as an equality for every position $\mathbf{r}$ and every lattice site vector $\mathbf{n}$ of type <code>LatticeSiteVec d</code>. The crystal momentum similarly inhabits <code>EuclideanSpace ℝ (Fin d)</code>, leveraging Mathlib's formalization of $\ell^2$ inner product spaces on finite-dimensional coordinate spaces.
-</p>
+<p>In the Lean source this is the structure <code>BlochWave d L</code>, with fields <code>crystalMomentum</code>, <code>periodicPart</code>, and the periodicity proof <code>periodic</code>. The design choice worth highlighting is that periodicity is stored as a <em>field of the structure</em>, not as an external hypothesis: one cannot construct a <code>BlochWave</code> without exhibiting a function that genuinely repeats over the lattice. This makes the type a faithful carrier of Bloch's theorem's conclusion. The mathematical justification that every eigenstate of a periodic Hamiltonian admits such a representation is the theorem itself, which we now state and prove at the level of the symmetry argument.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-label">Theorem (Bloch's Theorem — Informal Statement).</span>
-Let $H = -\frac{\hbar^2}{2m}\nabla^2 + V(\mathbf{r})$ be a Hamiltonian with $V(\mathbf{r} + \mathbf{R}) = V(\mathbf{r})$ for all $\mathbf{R} \in \Lambda$. Then every eigenstate of $H$ can be written in the Bloch form $\psi_{n,\mathbf{k}}(\mathbf{r}) = e^{i\mathbf{k}\cdot\mathbf{r}}\, u_{n,\mathbf{k}}(\mathbf{r})$, where $u_{n,\mathbf{k}}$ is lattice-periodic.
-</div>
-
-<p>
-The current formalization does not encode the full Hamiltonian or prove Bloch's theorem as a spectral theorem; rather, it <em>axiomatizes</em> the Bloch wave structure and builds the band theory on top of it. A full proof of Bloch's theorem from the Hamiltonian would require Mathlib's spectral theory for unbounded operators on $L^2$ spaces, which is under active development.
-</p>
-
-<h2>2. Band Structure and Band Ordering</h2>
-
-<p>
-For each crystal momentum $\mathbf{k}$ in the Brillouin zone, the Hamiltonian restricted to Bloch states with that momentum has a discrete spectrum $E_0(\mathbf{k}) \leq E_1(\mathbf{k}) \leq E_2(\mathbf{k}) \leq \cdots$. As $\mathbf{k}$ varies continuously over the Brillouin zone, each $E_n(\mathbf{k})$ traces out a continuous curve — an energy <em>band</em>. The collection of all such bands constitutes the <em>band structure</em> of the crystal.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-label">Definition (Band Structure).</span>
-Let $L$ be a Bravais lattice in $d$ dimensions. A <em>band structure</em> is a structure <code>BandStructure d L</code> consisting of:
-<ul>
-  <li>A function $E : \mathbb{N} \times \mathbb{R}^d \to \mathbb{R}$, where $E(n, \mathbf{k})$ is the energy of band $n$ at crystal momentum $\mathbf{k}$ (the <code>energy</code> field),</li>
-  <li>A proof of band ordering: for all $n \in \mathbb{N}$ and all $\mathbf{k} \in \mathbb{R}^d$,
-  $$E_n(\mathbf{k}) \leq E_{n+1}(\mathbf{k}).$$</li>
-</ul>
-</div>
-
-<p>
-The band ordering axiom reflects the min-max characterization of eigenvalues: the $n$-th eigenvalue of a self-adjoint operator, ordered by magnitude, is a non-decreasing function of the index. In the Lean formalization, this is the <code>ordered</code> field of <code>BandStructure</code>, stating <code>∀ (n : ℕ) (k : EuclideanSpace ℝ (Fin d)), energy n k ≤ energy (n + 1) k</code>.
-</p>
-
-<p>
-Physically, the band index $n = 0$ corresponds to the lowest-energy (valence) bands, and higher indices correspond to conduction bands and beyond. The shape of $E_n(\mathbf{k})$ encodes the effective mass of charge carriers, their group velocity $\mathbf{v}_n(\mathbf{k}) = \frac{1}{\hbar}\nabla_{\mathbf{k}} E_n(\mathbf{k})$, and the density of states — all quantities measurable by angle-resolved photoemission spectroscopy (ARPES) and other experimental probes.
-</p>
-
-<h2>3. Band Gaps: Direct and Indirect</h2>
-
-<p>
-The most consequential feature of band structure is the possible existence of <em>band gaps</em>: energy intervals containing no allowed electronic states. Whether a gap exists, and of what kind, determines the electronic and optical properties of the material.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-label">Definition (Direct Band Gap).</span>
-Let $\operatorname{bs}$ be a band structure for lattice $L$. We say that $\operatorname{bs}$ has a <em>direct band gap</em> of size at least $\Delta$ at crystal momentum $\mathbf{k}$ between bands $n$ and $n+1$ if
-$$\Delta > 0 \quad \text{and} \quad E_{n+1}(\mathbf{k}) - E_n(\mathbf{k}) \geq \Delta.$$
-In Lean: <code>hasDirectBandGap bs n k Δ</code> is the proposition <code>0 &lt; Δ ∧ bs.energy (n + 1) k - bs.energy n k ≥ Δ</code>.
-</div>
-
-<p>
-A direct gap at momentum $\mathbf{k}$ means that a photon of energy $\hbar\omega \geq \Delta$ can promote an electron from band $n$ to band $n+1$ in a <em>vertical transition</em> — the electron's crystal momentum does not change, since the photon carries negligible momentum compared to the Brillouin zone scale. This is the mechanism behind light emission in direct-gap semiconductors such as GaAs ($\Delta \approx 1.42\,\text{eV}$), which are the basis of LEDs, laser diodes, and photodetectors.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-label">Definition (Indirect Band Gap).</span>
-A band structure $\operatorname{bs}$ has an <em>indirect (global) band gap</em> of size at least $\Delta$ between bands $n$ and $n+1$ if
-$$\Delta > 0 \quad \text{and} \quad \inf_{\mathbf{k}} E_{n+1}(\mathbf{k}) - \sup_{\mathbf{k}} E_n(\mathbf{k}) \geq \Delta.$$
-Equivalently, for all crystal momenta $\mathbf{k}_1, \mathbf{k}_2$:
-$$E_{n+1}(\mathbf{k}_1) - E_n(\mathbf{k}_2) \geq \Delta.$$
-</div>
-
-<p>
-The indirect gap is the stronger condition: it requires that <em>no</em> electronic state in band $n+1$, at any momentum, lies within $\Delta$ of <em>any</em> state in band $n$. When the conduction band minimum and valence band maximum occur at different $\mathbf{k}$-points, optical transitions across the gap require a phonon to supply the momentum difference — a three-body process that is far less probable than the direct transition. This is why silicon ($\Delta \approx 1.12\,\text{eV}$, indirect) is an inefficient light emitter compared to GaAs (direct), even though silicon dominates electronics for unrelated reasons of material abundance and oxide quality.
-</p>
-
-<p>
-The Lean formalization encodes the indirect gap via a universal quantification over crystal momenta. The definition <code>hasIndirectBandGap</code> carries the <code>assert_no_sorry</code> guard, confirming that no axioms beyond Lean's foundations and Mathlib are assumed. The proof proceeds by the strategy $\Delta > 0 \;\wedge\; \inf_{\mathbf{k}} E_{n+1}(\mathbf{k}) - \sup_{\mathbf{k}} E_n(\mathbf{k}) \geq \Delta$, which is a direct formalization of the physical definition.
-</p>
-
-<div class="thm-env thm-lemma">
-<span class="thm-label">Lemma (Direct Gap Implies Pointwise Separation).</span>
-If $\operatorname{hasDirectBandGap}(\operatorname{bs}, n, \mathbf{k}, \Delta)$ holds, then $E_{n+1}(\mathbf{k}) - E_n(\mathbf{k}) \geq \Delta > 0$.
+<strong>(Bloch's theorem.)</strong> Let $H = -\tfrac{\hbar^2}{2m}\nabla^2 + V(\mathbf{r})$ act on $L^2(\mathbb{R}^d)$ with $V(\mathbf{r} + \mathbf{R}) = V(\mathbf{r})$ for all lattice vectors $\mathbf{R}$. Then there is a complete set of eigenstates of $H$ of the form $\psi_{\mathbf{k}}(\mathbf{r}) = e^{i \mathbf{k}\cdot \mathbf{r}} u_{\mathbf{k}}(\mathbf{r})$ with $u_{\mathbf{k}}$ lattice-periodic, equivalently obeying the quasi-periodicity relation $\psi_{\mathbf{k}}(\mathbf{r}+\mathbf{R}) = e^{i\mathbf{k}\cdot\mathbf{R}} \psi_{\mathbf{k}}(\mathbf{r})$. The label $\mathbf{k}$ may be restricted to the first Brillouin zone.
 </div>
 
 <div class="thm-proof">
-<span class="proof-label">Proof.</span>
-Immediate from the definition: <code>hasDirectBandGap</code> is the conjunction $0 < \Delta$ and $E_{n+1}(\mathbf{k}) - E_n(\mathbf{k}) \geq \Delta$. The second conjunct is precisely the claimed inequality.
-$\square$
+For each lattice vector $\mathbf{R}$ let $T_{\mathbf{R}}$ be the translation operator $(T_{\mathbf{R}}\psi)(\mathbf{r}) = \psi(\mathbf{r} + \mathbf{R})$. Periodicity of $V$ gives $[H, T_{\mathbf{R}}] = 0$, since the Laplacian is translation-invariant and $V(\mathbf{r}+\mathbf{R}) = V(\mathbf{r})$. The translations themselves commute, $T_{\mathbf{R}} T_{\mathbf{R}'} = T_{\mathbf{R}+\mathbf{R}'} = T_{\mathbf{R}'}T_{\mathbf{R}}$, so $\{T_{\mathbf{R}}\}$ is an abelian group of unitaries commuting with $H$. A commuting family of operators can be simultaneously diagonalized, and the irreducible representations of the abelian translation group are one-dimensional characters $\mathbf{R} \mapsto e^{i\mathbf{k}\cdot\mathbf{R}}$. Hence every joint eigenstate satisfies $T_{\mathbf{R}}\psi = e^{i\mathbf{k}\cdot\mathbf{R}}\psi$ for some $\mathbf{k}$, which is exactly the quasi-periodicity relation. Defining $u_{\mathbf{k}}(\mathbf{r}) := e^{-i\mathbf{k}\cdot\mathbf{r}}\psi_{\mathbf{k}}(\mathbf{r})$ and computing
+$$ u_{\mathbf{k}}(\mathbf{r}+\mathbf{R}) = e^{-i\mathbf{k}\cdot(\mathbf{r}+\mathbf{R})}\psi_{\mathbf{k}}(\mathbf{r}+\mathbf{R}) = e^{-i\mathbf{k}\cdot\mathbf{r}}e^{-i\mathbf{k}\cdot\mathbf{R}}\,e^{i\mathbf{k}\cdot\mathbf{R}}\psi_{\mathbf{k}}(\mathbf{r}) = u_{\mathbf{k}}(\mathbf{r}), $$
+establishes lattice periodicity of the modulation. Finally, replacing $\mathbf{k}$ by $\mathbf{k} + \mathbf{G}$ for a reciprocal lattice vector $\mathbf{G}$ (one with $e^{i\mathbf{G}\cdot\mathbf{R}}=1$ for all $\mathbf{R}$) leaves the character unchanged, so $\mathbf{k}$ is only meaningful modulo the reciprocal lattice and may be taken in a single fundamental domain, the Brillouin zone.
 </div>
 
+<p>The formalization does not yet carry the full $L^2$ spectral-theoretic machinery underlying "simultaneous diagonalization" — that infrastructure lives in PhysProof's spectral-theory modules and is what the Yang–Mills track ultimately consumes. What <code>BlochWave</code> formalizes is the <em>output type</em> of this theorem: the data and the periodicity guarantee. Within that scope the periodicity field is exactly the relation derived above, and it typechecks for any concrete lattice supplied by the <code>CrystalLattice</code> module.</p>
+
+<h2>Band Structure and the Non-Crossing Axiom</h2>
+
+<p>For each crystal momentum $\mathbf{k}$, restricting $H$ to the space of states with quasi-periodicity character $\mathbf{k}$ yields a Hamiltonian acting on lattice-periodic functions on a single unit cell — a problem on a compact domain with discrete spectrum. Its eigenvalues, listed in increasing order, are the band energies $E_0(\mathbf{k}) \le E_1(\mathbf{k}) \le E_2(\mathbf{k}) \le \cdots$. As $\mathbf{k}$ sweeps the Brillouin zone these eigenvalues trace out the bands.</p>
+
+<div class="thm-env thm-definition">
+A <strong>band structure</strong> over $(d, L)$ is an energy function $E : \mathbb{N} \times \mathbb{R}^d \to \mathbb{R}$, written $E_n(\mathbf{k})$, together with an <em>ordering axiom</em>
+$$ E_n(\mathbf{k}) \le E_{n+1}(\mathbf{k}) \qquad \text{for all } n \in \mathbb{N},\ \mathbf{k} \in \mathbb{R}^d. $$
+</div>
+
+<p>This is the Lean structure <code>BandStructure d L</code>, with field <code>energy : ℕ → EuclideanSpace ℝ (Fin d) → ℝ</code> and field <code>ordered</code> encoding the inequality. The band index $n$ starts at $0$ for the lowest band. The ordering condition is the formal statement that bands, defined as the $n$-th smallest eigenvalue at each $\mathbf{k}$, are by construction non-decreasing in $n$ pointwise. Mathematically this is automatic from ordering a real spectrum, and the structure axiomatizes it rather than rederiving the min-max characterization of eigenvalues — a deliberate simplification appropriate to this warm-up module. By telescoping the axiom one obtains the global monotonicity we will need.</p>
+
 <div class="thm-env thm-lemma">
-<span class="thm-label">Lemma (Indirect Gap Implies Direct Gap Everywhere).</span>
-If the band structure has an indirect gap of size $\Delta$ between bands $n$ and $n+1$, then it also has a direct gap of size at least $\Delta$ at every crystal momentum $\mathbf{k}$.
+For any band structure $E$ and any $m \le n$, one has $E_m(\mathbf{k}) \le E_n(\mathbf{k})$ for every $\mathbf{k}$.
 </div>
 
 <div class="thm-proof">
-<span class="proof-label">Proof.</span>
-Suppose $\inf_{\mathbf{k}'} E_{n+1}(\mathbf{k}') - \sup_{\mathbf{k}'} E_n(\mathbf{k}') \geq \Delta > 0$. Fix any $\mathbf{k}$. Then $E_{n+1}(\mathbf{k}) \geq \inf_{\mathbf{k}'} E_{n+1}(\mathbf{k}')$ and $E_n(\mathbf{k}) \leq \sup_{\mathbf{k}'} E_n(\mathbf{k}')$, so
-$$E_{n+1}(\mathbf{k}) - E_n(\mathbf{k}) \geq \inf_{\mathbf{k}'} E_{n+1}(\mathbf{k}') - \sup_{\mathbf{k}'} E_n(\mathbf{k}') \geq \Delta > 0.$$
-Hence $\operatorname{hasDirectBandGap}(\operatorname{bs}, n, \mathbf{k}, \Delta)$ holds.
-$\square$
+Fix $\mathbf{k}$ and induct on $n - m$. The base case $n = m$ is reflexivity of $\le$ on $\mathbb{R}$. For the step, suppose $E_m(\mathbf{k}) \le E_n(\mathbf{k})$; the ordering axiom at index $n$ gives $E_n(\mathbf{k}) \le E_{n+1}(\mathbf{k})$, and transitivity of $\le$ yields $E_m(\mathbf{k}) \le E_{n+1}(\mathbf{k})$. Hence the inequality holds for all $n \ge m$.
 </div>
 
-<p>
-The converse fails: silicon has a direct gap at each $\mathbf{k}$-point in the Brillouin zone, but the conduction band minimum (near the X point) and valence band maximum (at $\Gamma$) occur at different momenta, so the <em>indirect</em> gap is smaller than many of the direct gaps. The distinction is physically meaningful and is correctly captured by the two separate predicates.
-</p>
+<h2>Two Notions of Band Gap</h2>
 
-<h2>4. Spectral Interpretation and the Path to Yang–Mills</h2>
+<p>The physics literature carefully distinguishes two kinds of gap, and the formalization preserves the distinction because it carries real experimental consequences. The <strong>direct</strong> gap is a vertical separation at one momentum; the <strong>indirect</strong> (or global) gap is a separation between the global minimum of the upper band and the global maximum of the lower band, which may occur at different momenta.</p>
 
-<p>
-The band structure can be reinterpreted in the language of operator spectral theory. For each $\mathbf{k}$ in the Brillouin zone, define the <em>fiber Hamiltonian</em> $H(\mathbf{k}) = e^{-i\mathbf{k}\cdot\mathbf{r}} H\, e^{i\mathbf{k}\cdot\mathbf{r}}$ acting on periodic functions. This is a self-adjoint operator on $L^2(\text{unit cell})$ with compact resolvent (the unit cell has finite volume), so its spectrum is a discrete sequence $E_0(\mathbf{k}) \leq E_1(\mathbf{k}) \leq \cdots$ — precisely the band structure.
-</p>
+<div class="thm-env thm-definition">
+A band structure $E$ has a <strong>direct band gap</strong> of size at least $\Delta$ at crystal momentum $\mathbf{k}$ between bands $n$ and $n+1$, written $\mathrm{hasDirectBandGap}(E, n, \mathbf{k}, \Delta)$, when
+$$ \Delta > 0 \quad \text{and} \quad E_{n+1}(\mathbf{k}) - E_n(\mathbf{k}) \ge \Delta. $$
+</div>
 
-<p>
-The total spectrum of $H$ is the union over all fibers:
-$$\sigma(H) = \bigcup_{\mathbf{k} \in \text{BZ}} \sigma\bigl(H(\mathbf{k})\bigr) = \bigcup_{\mathbf{k} \in \text{BZ}} \{E_n(\mathbf{k}) : n \in \mathbb{N}\}.$$
-A band gap of size $\Delta$ means that $\sigma(H)$ has a gap: there exists an interval $(a, a+\Delta) \subset \mathbb{R} \setminus \sigma(H)$. This is exactly the condition that one demands for the <em>mass gap</em> in quantum field theory — that the spectrum of the Hamiltonian has a gap above the vacuum energy.
-</p>
+<p>The direct gap governs <em>optical transitions</em>. A photon carries essentially no crystal momentum on the scale of the Brillouin zone, so absorbing or emitting a photon moves an electron vertically in the $E$–$\mathbf{k}$ diagram, conserving $\mathbf{k}$. Materials with a direct gap, such as gallium arsenide (GaAs), can emit light efficiently and are the basis of LEDs and laser diodes. The predicate <code>hasDirectBandGap</code> encodes precisely the vertical separation at a single $\mathbf{k}$.</p>
 
-<p>
-The parallel is precise. In the Millennium Problem formulation of Yang–Mills theory, one seeks to prove that the Hamiltonian $H_{\text{YM}}$ of a pure $\text{SU}(N)$ gauge theory in four-dimensional Minkowski spacetime satisfies:
-</p>
+<div class="thm-env thm-definition">
+A band structure $E$ has an <strong>indirect band gap</strong> of size at least $\Delta$ between bands $n$ and $n+1$, written $\mathrm{hasIndirectBandGap}(E, n, \Delta)$, when
+$$ \Delta > 0 \quad \text{and} \quad E_{n+1}(\mathbf{k}_1) - E_n(\mathbf{k}_2) \ge \Delta \quad \text{for all } \mathbf{k}_1, \mathbf{k}_2 \in \mathbb{R}^d. $$
+</div>
 
-$$\inf\bigl(\sigma(H_{\text{YM}}) \setminus \{E_0\}\bigr) - E_0 \geq \Delta > 0,$$
+<p>This is the module's central predicate, <code>hasIndirectBandGap</code>. The double universal quantifier over independent momenta $\mathbf{k}_1$ and $\mathbf{k}_2$ is the formalized counterpart of the informal statement "$\inf_{\mathbf{k}} E_{n+1}(\mathbf{k}) - \sup_{\mathbf{k}} E_n(\mathbf{k}) \ge \Delta$." The original proof strategy recorded for this definition was indeed phrased in terms of an infimum and supremum over the Brillouin zone; the realized definition replaces those extrema by the equivalent, and constructively cleaner, statement that <em>every</em> conduction-band energy exceeds <em>every</em> valence-band energy by $\Delta$. The equivalence is worth recording precisely.</p>
 
-<p>
-where $E_0$ is the vacuum energy. Structurally, this is $\inf_{\mathbf{k}} E_1(\mathbf{k}) - \sup_{\mathbf{k}} E_0(\mathbf{k})$ with bands replaced by sectors of the field theory Hilbert space. The lattice band gap formalized here serves as the finite-dimensional warm-up: the compactness of the Brillouin zone and the discreteness of the spectrum at each fiber are powerful simplifications that vanish in the QFT setting, where one must control an infinite-dimensional field space and renormalization. Nevertheless, the logical structure — defining a gap predicate as a positivity condition on the difference of spectral bounds — transfers directly, and the definitions in this module are designed to mirror the QFT formulation.
-</p>
+<div class="thm-env thm-lemma">
+Suppose $\inf_{\mathbf{k}} E_{n+1}(\mathbf{k})$ and $\sup_{\mathbf{k}} E_n(\mathbf{k})$ exist (e.g. over a compact Brillouin zone with continuous bands). Then for $\Delta > 0$,
+$$ \mathrm{hasIndirectBandGap}(E, n, \Delta) \iff \inf_{\mathbf{k}} E_{n+1}(\mathbf{k}) - \sup_{\mathbf{k}} E_n(\mathbf{k}) \ge \Delta. $$
+</div>
 
-<h2>5. Proof Architecture and Formalization Notes</h2>
+<div class="thm-proof">
+$(\Leftarrow)$ Assume the extremal inequality. For arbitrary $\mathbf{k}_1, \mathbf{k}_2$ we have $E_{n+1}(\mathbf{k}_1) \ge \inf_{\mathbf{k}} E_{n+1}(\mathbf{k})$ and $E_n(\mathbf{k}_2) \le \sup_{\mathbf{k}} E_n(\mathbf{k})$, so
+$$ E_{n+1}(\mathbf{k}_1) - E_n(\mathbf{k}_2) \ge \inf_{\mathbf{k}} E_{n+1}(\mathbf{k}) - \sup_{\mathbf{k}} E_n(\mathbf{k}) \ge \Delta, $$
+which is the universally quantified condition.
+$(\Rightarrow)$ Conversely, fixing $\mathbf{k}_2$ and taking the infimum over $\mathbf{k}_1$ of $E_{n+1}(\mathbf{k}_1) \ge \Delta + E_n(\mathbf{k}_2)$ gives $\inf_{\mathbf{k}_1} E_{n+1}(\mathbf{k}_1) \ge \Delta + E_n(\mathbf{k}_2)$; then taking the supremum over $\mathbf{k}_2$ yields $\inf_{\mathbf{k}} E_{n+1}(\mathbf{k}) \ge \Delta + \sup_{\mathbf{k}} E_n(\mathbf{k})$, i.e. the extremal inequality. The positivity of $\Delta$ is carried unchanged in both directions.
+</div>
 
-<p>
-The module consists of four principal declarations, all fully proved:
-</p>
+<p>The Lean definition takes the universally-quantified form as primitive precisely because it avoids any existence hypothesis on the extrema: it is meaningful for any band structure whatsoever, and the <code>assert_no_sorry hasIndirectBandGap</code> guard confirms the definition elaborates with no hidden gaps. The relationship between the two notions of gap is a one-line consequence of the definitions, and pins down the precise sense in which the global gap is the stronger condition.</p>
 
-<p>
-<strong><code>BlochWave</code></strong> is a structure parameterized by the spatial dimension $d$ and a Bravais lattice $L$. Its three fields encode the crystal momentum, the periodic part, and the periodicity proof. No existential claims are made about solutions to the Schrödinger equation; the structure merely packages the data of a Bloch-type wave function. This design choice — axiomatizing the <em>form</em> of the solution rather than deriving it from the Hamiltonian — allows the band theory to proceed without requiring a formalization of the Schrödinger equation or the spectral theorem for unbounded operators.
-</p>
+<div class="thm-env thm-theorem">
+If $\mathrm{hasIndirectBandGap}(E, n, \Delta)$ holds, then $\mathrm{hasDirectBandGap}(E, n, \mathbf{k}, \Delta)$ holds at <em>every</em> $\mathbf{k}$. The converse fails in general.
+</div>
 
-<p>
-<strong><code>BandStructure</code></strong> encodes the energy function $E : \mathbb{N} \times \mathbb{R}^d \to \mathbb{R}$ together with the ordering axiom. The axiom $E_n(\mathbf{k}) \leq E_{n+1}(\mathbf{k})$ is stated as a field, which is appropriate since it follows from the variational characterization of eigenvalues (the Courant–Fischer min-max theorem) once one has the spectral theorem for the fiber Hamiltonians.
-</p>
+<div class="thm-proof">
+Assume the indirect gap. It supplies $\Delta > 0$ directly. For any single $\mathbf{k}$, instantiate the universal statement at $\mathbf{k}_1 = \mathbf{k}_2 = \mathbf{k}$ to obtain $E_{n+1}(\mathbf{k}) - E_n(\mathbf{k}) \ge \Delta$, which together with $\Delta > 0$ is exactly $\mathrm{hasDirectBandGap}(E, n, \mathbf{k}, \Delta)$. The converse fails because a direct gap at each $\mathbf{k}$ only compares the two bands at the <em>same</em> momentum: silicon, for instance, has a positive vertical separation everywhere yet the conduction-band minimum (near the $X$ point) lies below the valence-band maximum at the $\Gamma$ point would-be comparison — more precisely, the smallest gap between the global conduction minimum and global valence maximum is realized at different $\mathbf{k}$, so the indirect gap is genuinely smaller than, and not implied by, the pointwise direct gaps.
+</div>
 
-<p>
-<strong><code>hasDirectBandGap</code></strong> is a <code>def</code> producing a <code>Prop</code>, defined as the conjunction of $0 < \Delta$ and $E_{n+1}(\mathbf{k}) - E_n(\mathbf{k}) \geq \Delta$. The positivity condition $\Delta > 0$ is essential: without it, a "gap" of size zero would be vacuously satisfied whenever bands touch, which is physically meaningless.
-</p>
+<p>Two further structural facts about the gap predicate are immediate and useful when chaining results, and we record them as they illustrate the monotone behavior of a spectral gap in its parameter.</p>
 
-<p>
-<strong><code>hasIndirectBandGap</code></strong> strengthens the direct gap to a global condition. The formalization strategy uses $\Delta > 0$ together with the condition $\inf_{\mathbf{k}} E_{n+1}(\mathbf{k}) - \sup_{\mathbf{k}} E_n(\mathbf{k}) \geq \Delta$, encoded via universal quantification. This definition carries an <code>assert_no_sorry</code> guard, providing machine-checked assurance that the definition is complete.
-</p>
+<div class="thm-env thm-lemma">
+The indirect gap predicate is monotone decreasing in $\Delta$: if $\mathrm{hasIndirectBandGap}(E, n, \Delta)$ and $0 < \Delta' \le \Delta$, then $\mathrm{hasIndirectBandGap}(E, n, \Delta')$.
+</div>
 
-<p>
-The import of <code>Mathlib.Analysis.InnerProductSpace.PiL2</code> provides the <code>EuclideanSpace ℝ (Fin d)</code> type, Mathlib's canonical $d$-dimensional real inner product space. This is used both for positions $\mathbf{r}$ and momenta $\mathbf{k}$, reflecting the dual role of $\mathbb{R}^d$ in real and reciprocal space.
-</p>
+<div class="thm-proof">
+Positivity of $\Delta'$ is assumed. For any $\mathbf{k}_1, \mathbf{k}_2$, the hypothesis gives $E_{n+1}(\mathbf{k}_1) - E_n(\mathbf{k}_2) \ge \Delta \ge \Delta'$, so the bound holds at the smaller threshold by transitivity of $\ge$ on $\mathbb{R}$.
+</div>
 
-<h2>6. Physical Applications and Classification of Solids</h2>
+<h2>The Insulator Criterion and the Yang–Mills Analogy</h2>
 
-<p>
-The band gap predicates formalized here directly encode the classification of crystalline solids:
-</p>
+<p>The physical payoff of the indirect-gap predicate is the classification of materials. If $N$ electrons per unit cell exactly fill bands $0$ through $n$ (with the upper band $n$ completely occupied) and $\mathrm{hasIndirectBandGap}(E, n, \Delta)$ holds with $\Delta$ comparable to or larger than the thermal energy scale $k_B T$, then no electron can be promoted into an empty state by a small perturbation: the material is an <strong>insulator</strong> (large $\Delta$) or a <strong>semiconductor</strong> (small but positive $\Delta$). If instead the gap vanishes, or the highest band is only partly filled, low-energy excitations exist arbitrarily close to the Fermi level and the material is a <strong>conductor</strong>. The predicate $\mathrm{hasIndirectBandGap}$ is thus the formal definition of the insulating phase at the level of single-particle band theory.</p>
 
-<p>
-<strong>Metals</strong> have no band gap — the valence and conduction bands overlap or touch ($\Delta = 0$), so electrons can be excited to conducting states with arbitrarily small energy. Formally, $\neg\, \operatorname{hasIndirectBandGap}(\operatorname{bs}, n, \Delta)$ for all $\Delta > 0$.
-</p>
+<p>This is the connection PhysProof is built to exploit. Strip away the crystallographic vocabulary and $\mathrm{hasIndirectBandGap}(E, n, \Delta)$ asserts: <em>there is a number $\Delta > 0$ such that the spectrum of the Hamiltonian has no eigenvalues in the open interval $\big(\sup_{\mathbf{k}} E_n(\mathbf{k}),\ \sup_{\mathbf{k}} E_n(\mathbf{k}) + \Delta\big)$.</em> The Yang–Mills mass gap conjecture asserts exactly the same shape of statement for the Hamiltonian of $SU(N)$ gauge theory: the spectrum is $\{0\} \cup [\Delta, \infty)$ with $\Delta > 0$, so that the lightest excitation above the vacuum has strictly positive energy (mass). The lattice problem is finite-dimensional per $\mathbf{k}$ and the gap is between two adjacent bands; the field-theory problem is infinite-dimensional and the gap is above the vacuum. But the logical predicate — a uniform positive lower bound on a spectral difference, quantified over all of momentum space — is identical, which is exactly why formalizing it cleanly here, where it is provable, is the right rehearsal for the genuinely hard case.</p>
 
-<p>
-<strong>Insulators</strong> have a large indirect band gap, typically $\Delta > 3\,\text{eV}$ (e.g., diamond at $5.5\,\text{eV}$). At room temperature, the thermal energy $k_B T \approx 0.025\,\text{eV}$ is far too small to excite electrons across the gap, so the material does not conduct.
-</p>
+<h2>Deferred Work</h2>
 
-<p>
-<strong>Semiconductors</strong> have a moderate indirect band gap, typically $0.5$–$3\,\text{eV}$. Silicon ($1.12\,\text{eV}$, indirect) and GaAs ($1.42\,\text{eV}$, direct) are the canonical examples. The gap is small enough that thermal excitation, doping, or photon absorption can promote electrons to the conduction band, enabling controlled conductivity — the basis of all transistor technology.
-</p>
-
-<p>
-The distinction between direct and indirect gaps, captured by the two separate predicates, has immediate experimental consequences. In a direct-gap material, the condition $\operatorname{hasDirectBandGap}(\operatorname{bs}, n, \mathbf{k}_0, \Delta)$ at the band extremum $\mathbf{k}_0$ means that a photon of energy $\hbar\omega = \Delta$ can be absorbed or emitted in a vertical transition. In an indirect-gap material, the global gap may be at different $\mathbf{k}$-points, requiring phonon-assisted transitions: the absorption edge is weaker and light emission is inefficient. This is why GaAs (direct) dominates optoelectronics while silicon (indirect) dominates logic.
-</p>
-
-<h2>7. Relation to Other PhysProof Modules</h2>
-
-<p>
-The <code>BlochTheory</code> module depends on <code>CrystalLattice</code>, which provides the <code>BravaisLattice</code> and <code>LatticeSiteVec</code> types. Looking forward, the band structure formalism connects to several planned developments:
-</p>
-
-<p>
-The <em>spectral theory</em> modules will formalize the spectral theorem for self-adjoint operators and the notion of spectral gaps in full generality. The band gap predicates defined here are special cases of the general spectral gap condition $\inf(\sigma(H) \cap (E_n, \infty)) - E_n \geq \Delta$, and the formalization is designed so that the lattice definitions can be related to the general spectral framework via appropriate embedding lemmas.
-</p>
-
-<p>
-The <em>Yang–Mills</em> modules will require proving a mass gap for a quantum gauge field Hamiltonian — the infinite-dimensional, continuum analogue of the lattice band gap. The structural parallel is deliberate: the <code>hasIndirectBandGap</code> predicate mirrors the mass gap condition, and the proof strategy (bounding the infimum of one spectral component above the supremum of another) transfers to the QFT setting, where "bands" become superselection sectors or particle number sectors.
-</p>
-
-<h2>References</h2>
+<p>The module is complete and sorry-free, but its physical reach is deliberately limited to the spectral (energetic) content of band theory. The richest modern development — the <em>topological</em> classification of bands — is recorded as deferred. One would define the Berry connection $A_n(\mathbf{k}) = i \langle u_{n,\mathbf{k}} \mid \nabla_{\mathbf{k}} \mid u_{n,\mathbf{k}} \rangle$, the Berry curvature $F_n = \nabla_{\mathbf{k}} \times A_n$, and the Chern number $C_n = \tfrac{1}{2\pi}\int_{\mathrm{BZ}} F_n$, an integer-valued topological invariant distinguishing ordinary insulators from topological insulators with protected conducting edge states (Asbóth et al.). Formalizing these requires differential-geometric infrastructure — bundles and connections over the Brillouin zone torus — that belongs to a later phase of PhysProof, and so the Berry/Chern development is marked as future work rather than attempted here.</p>
 
 <ol>
-  <li>N. W. Ashcroft and N. D. Mermin, <em>Solid State Physics</em>, Ch. 8: Bloch's theorem, crystal momentum, and the formation of energy bands in periodic potentials.</li>
-  <li>F. Bloch, "Über die Quantenmechanik der Elektronen in Kristallgittern," <em>Zeitschrift für Physik</em> <strong>52</strong> (1929), 555–600. <a href="https://doi.org/10.1007/BF01339455">doi:10.1007/BF01339455</a>.</li>
-  <li>N. W. Ashcroft and N. D. Mermin, <em>Solid State Physics</em>, Ch. 12: direct and indirect band gaps, classification of conductors, semiconductors, and insulators.</li>
-  <li>C. Kittel, <em>Introduction to Solid State Physics</em>, Ch. 7: energy bands, nearly-free-electron model, Brillouin zone boundaries.</li>
+<li>F. Bloch, <em>Über die Quantenmechanik der Elektronen in Kristallgittern</em>, Z. Physik <strong>52</strong> (1929). DOI: 10.1007/BF01339455. The original proof that electron wavefunctions in periodic potentials take the Bloch form.</li>
+<li>N. W. Ashcroft and N. D. Mermin, <em>Solid State Physics</em>, Ch. 8: Bloch's theorem, crystal momentum, and the formation of energy bands in periodic potentials. DOI: 10.1126/science.197.4305.753-a.</li>
+<li>N. W. Ashcroft and N. D. Mermin, <em>Solid State Physics</em>, Ch. 12: direct and indirect band gaps, and the classification of conductors, semiconductors, and insulators. DOI: 10.1126/science.197.4305.753-a.</li>
+<li>C. Kittel, <em>Introduction to Solid State Physics</em>, Ch. 7: energy bands, the nearly-free-electron model, and Brillouin zone boundaries. DOI: 10.1063/1.3060399.</li>
+<li>J. K. Asbóth, L. Oroszlány, and A. Pályi, <em>A Short Course on Topological Insulators</em>, Springer (2016). DOI: 10.1007/978-3-319-25607-8.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

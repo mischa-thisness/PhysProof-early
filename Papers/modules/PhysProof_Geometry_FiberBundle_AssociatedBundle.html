@@ -83,228 +83,145 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 <div class="paper-body">
 <h2>Associated Vector Bundles: From Gauge Symmetry to Matter Fields</h2>
 
-<p>
-In gauge theory, the principal bundle encodes the symmetry of a force field — but particles are not sections of the principal bundle itself. A quark is not an $SU(3)$-valued field; it is a $\mathbb{C}^3$-valued field that <em>transforms</em> under $SU(3)$. The mathematical device that bridges this gap is the <strong>associated bundle construction</strong>: given a principal $G$-bundle $P \to M$ and a representation $\rho : G \to \operatorname{GL}(V)$, one forms the associated vector bundle $P \times_G V$, a vector bundle over $M$ with fiber $V$. Matter fields — quarks, leptons, Higgs bosons — are sections of associated bundles, and the covariant derivative $\nabla_A = d + \rho(A)$ acts on these sections to couple matter to the gauge field.
-</p>
+<p>In the gauge-theoretic picture of the fundamental interactions, the carriers of force and the carriers of matter occupy strikingly different mathematical homes. A gauge field — the photon, the gluon, the $W$ and $Z$ bosons — is encoded in a connection on a principal bundle, an object that lives one level of abstraction above spacetime: it remembers the internal symmetry group $G$ at every point but does not, by itself, know how to act on a wavefunction. A matter field — an electron, a quark, a Higgs boson — is by contrast something concrete: a function on spacetime taking values in a vector space on which $G$ acts by a chosen representation. The <em>associated bundle</em> construction is precisely the bridge between these two worlds. Given a principal $G$-bundle $P \to M$ and a representation $\rho : G \to GL(V)$, it manufactures a vector bundle $P \times_G V$ over $M$ whose sections are exactly the matter fields transforming in the representation $\rho$. This module formalizes that construction inside the PhysProof Lean&nbsp;4 development.</p>
 
-<p>
-This module formalizes the associated bundle $P \times_G F$ as the quotient of $P \times F$ by the diagonal $G$-action, following Kobayashi and Nomizu's treatment in <em>Foundations of Differential Geometry</em> (Section I.5) [1]. The central result is the <strong>section–equivariant map correspondence</strong>: sections of $P \times_G F$ biject with $G$-equivariant maps $P \to F$. In the physics literature, this is the equivalence between describing a matter field as a section of a vector bundle (the geometric viewpoint) and as an equivariant function on the principal bundle (the gauge-theoretic viewpoint). The module also defines the adjoint bundle $\operatorname{Ad}(P) = P \times_G \mathfrak{g}$, whose sections are gauge fields themselves, and provides placeholder interfaces for the covariant derivative and the frame bundle. All six declarations in the module are fully proved; no open problems remain.
-</p>
+<p>The physical stakes are easy to state. The choice of representation $\rho$ <em>is</em> the choice of particle species. A quark in quantum chromodynamics is a section of $P \times_{SU(3)} \mathbb{C}^3$, where $\mathbb{C}^3$ carries the fundamental representation — the three colors red, green, blue. A gluon, although it is the gauge boson, also transforms: under the adjoint representation on the Lie algebra $\mathfrak{su}(3)$, so the gluon field is a section of the adjoint bundle $\mathrm{Ad}(P) = P \times_{SU(3)} \mathfrak{su}(3)$. The electron of quantum electrodynamics is a section of the charge-one complex line bundle $P \times_{U(1)} \mathbb{C}$. The weak isospin doublet is a section of $P \times_{SU(2)} \mathbb{C}^2$. In every case the gauge field couples to matter through the covariant derivative $\nabla_A = d + \rho_*(A)$, and the matter sector of the Yang–Mills–Higgs action is built from the kinetic term $\int_M |\nabla_A \phi|^2$. Understanding associated bundles is therefore a prerequisite for stating, let alone solving, the Yang–Mills existence and mass gap problem with matter present.</p>
 
-<p>
-The physical significance of this construction cannot be overstated. In the Standard Model of particle physics:
-</p>
-<ul>
-<li>Quarks are sections of $P \times_{SU(3)} \mathbb{C}^3$ (fundamental representation of QCD),</li>
-<li>Gluons are sections of $P \times_{SU(3)} \mathfrak{su}(3)$ (adjoint representation),</li>
-<li>The electron field is a section of $P \times_{U(1)} \mathbb{C}$ (charge-1 representation of QED),</li>
-<li>Weak isospin doublets are sections of $P \times_{SU(2)} \mathbb{C}^2$.</li>
-</ul>
-<p>
-The full Yang–Mills–matter Lagrangian includes the kinetic term $\int_M |\nabla_A \phi|^2 \, \operatorname{dvol}$ for a matter field $\phi$, which is a section of an associated bundle on which $\nabla_A$ acts. Formalizing this chain — from principal bundle to associated bundle to covariant derivative — is therefore essential infrastructure for any rigorous treatment of Yang–Mills theory, and ultimately for the mass gap problem.
-</p>
+<p>This file follows the classical quotient construction of Kobayashi and Nomizu (Foundations, §I.5) and Bleecker's gauge-theoretic treatment. It defines the total space $P \times_G F$, the adjoint bundle $\mathrm{Ad}(P)$, the type of covariant derivatives on associated sections, and the frame bundle of a vector bundle. Its mathematical centerpiece is a theorem, proved in full and free of any <code>sorry</code>, establishing the equivalence between matter fields described geometrically (as sections of $P \times_G F$) and described gauge-theoretically (as $G$-equivariant functions on $P$). This correspondence is the rigorous content of the statement that "fixing a gauge turns an equivariant function on the bundle into an ordinary field on spacetime."</p>
 
-<h2>1. The Quotient Construction</h2>
+<h2>The Quotient Construction</h2>
+
+<p>We begin with the mathematical definition that motivates the formalization. Let $P \to M$ be a principal $G$-bundle and let $G$ act on a space $F$ through a map $\rho : G \to (F \to F)$ (in the vector-bundle case $\rho$ lands in $GL(V)$). The structure group acts diagonally on the product $P \times F$ by</p>
+
+$$ g \cdot (p, v) = (g \cdot p,\ \rho(g^{-1})(v)), \qquad g \in G. $$
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Diagonal $G$-action).</span>
-Let $G$ be a topological group acting on $P$ from the left, and let $\rho : G \to \operatorname{End}(F)$ be a representation. The <strong>diagonal action</strong> of $G$ on $P \times F$ is
-$$
-g \cdot (p, v) = (g \cdot p, \, \rho(g^{-1})(v)).
-$$
+The <strong>associated bundle</strong> $P \times_G F$ is the orbit space $(P \times F)/G$ of this diagonal action. We write $[p, v]$ for the equivalence class of $(p, v)$, so that for every $g \in G$,
+$$ [p, v] = [\,g \cdot p,\ \rho(g^{-1})(v)\,]. $$
+The projection $\pi_{\times} : P \times_G F \to M$ is $[p, v] \mapsto \pi(p)$, which is well-defined because the $G$-action on $P$ preserves fibers.
 </div>
 
-<p>
-The convention $\rho(g^{-1})$ rather than $\rho(g)$ is forced by the requirement that this define a <em>left</em> action when $G$ acts on $P$ from the left. If $P$ carries a right $G$-action (as is more common in the differential geometry literature), the equivalence relation reads $(p \cdot g, v) \sim (p, \rho(g)(v))$, which is the form found in Kobayashi–Nomizu [1, §I.5]. The two conventions yield isomorphic bundles.
-</p>
+<p>When $F = V$ is a vector space and $\rho$ is linear, each fiber $\pi_\times^{-1}(x)$ inherits a vector-space structure isomorphic to $V$: given a fixed $p$ over $x$, the map $v \mapsto [p, v]$ is a bijection $V \to \pi_\times^{-1}(x)$, and any two such bijections differ by the linear automorphism $\rho(g)$. The result is a genuine rank-$\dim V$ vector bundle.</p>
+
+<p>In the Lean formalization, the total space is currently a <em>placeholder</em>. Rather than constructing the topological quotient $(P \times F)/{\sim}$ with its smooth structure — a substantial undertaking requiring the quotient infrastructure of <code>Mathlib.Topology.FiberBundle.Basic</code> together with smoothness of the local trivializations — the file records the carrier type as the product:</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Associated bundle).</span>
-Let $\pi : P \to M$ be a principal $G$-bundle and $\rho : G \to \operatorname{End}(F)$ a representation. The <strong>associated bundle</strong> is
-$$
-P \times_G F \;=\; (P \times F) / {\sim}
-$$
-where $(p, v) \sim (g \cdot p, \, \rho(g^{-1})(v))$ for all $g \in G$. The equivalence class of $(p,v)$ is denoted $[p, v]$. The projection $\bar{\pi} : P \times_G F \to M$ is defined by $\bar{\pi}([p,v]) = \pi(p)$, which is well-defined since the $G$-action preserves fibers.
+The <strong>associated total space</strong> <code>AssocTotalSpace PB F rho</code> is defined as the product type $P \times F$. The quotient identification $(p,v) \sim (g\cdot p, \rho(g^{-1})v)$ is <em>not</em> imposed on this type; instead it is enforced structurally at the level of sections and equivariant maps, where the gauge-invariant content is what survives. The canonical projection <code>assocProjection</code> sends $(p, v) \mapsto \pi(p)$.
 </div>
 
-<p>
-In the Lean formalization, the total space <code>AssocTotalSpace</code> is defined as the product type $P \times F$:
-</p>
+<p>This is an honest design compromise, and the source comments are explicit about it. The product $P \times F$ is the carrier <em>before</em> quotienting; the genuine bundle is recovered only after one passes to the equivalence relation. What the file proves rigorously is the part of the theory that does not require the quotient topology, namely the algebraic correspondence between sections and equivariant maps. The enrichment of <code>AssocTotalSpace</code> to a quotient space carrying the vector-bundle structure of <code>Mathlib</code> is deferred to a later phase.</p>
 
-<pre><code>def AssocTotalSpace ... : Type _ := P × F</code></pre>
+<h2>Sections and Equivariant Maps</h2>
 
-<p>
-The quotient identification is not imposed at the type level via Lean's <code>Quot</code> but is instead enforced <em>structurally</em>: sections are represented as gauge-independent functions $M \to F$ (see <code>AssocSection</code>), and the correspondence with the full quotient model is established by the theorem <code>sections_equiv_equivariant_maps</code>. This is a pragmatic design choice — working with quotient types in Lean 4 introduces transport overhead that is unnecessary when the mathematical content can be captured by the equivariant map characterization. The projection is straightforward:
-</p>
+<p>There are two complementary descriptions of a matter field, and the heart of this module is the proof that they coincide.</p>
 
-<pre><code>def assocProjection ... : AssocTotalSpace PB F rho → M :=
-  fun pf => PB.proj pf.1</code></pre>
-
-<p>
-This maps $(p, v) \mapsto \pi(p)$, which descends to the quotient since $\pi(g \cdot p) = \pi(p)$ for all $g \in G$ (the group action preserves fibers of the principal bundle).
-</p>
-
-<h2>2. Sections and Equivariant Maps</h2>
+<p><strong>The geometric description.</strong> A field is a section of the associated bundle: a map $s : M \to P \times_G F$ with $\pi_\times \circ s = \mathrm{id}_M$. To pin down such a section concretely one fixes a local section (a "gauge") $\sigma$ of the principal bundle; then over each $x$ the class $s(x)$ has a unique representative of the form $[\sigma(x), v(x)]$, and the section is captured by the $V$-valued function $x \mapsto v(x)$. Changing the gauge $\sigma \mapsto g \cdot \sigma$ transforms $v \mapsto \rho(g) v$ — the familiar gauge transformation law of a matter field. In the formalization this gauge-independent content is taken as the <em>definition</em> of a section:</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Section of the associated bundle).</span>
-A <strong>section</strong> of $P \times_G F \to M$ is a map $s : M \to P \times_G F$ with $\bar{\pi} \circ s = \operatorname{id}_M$. In a local trivialization determined by a section $\sigma : U \to P$ of the principal bundle, the section is uniquely determined by a function $\hat{s} : U \to F$ via $s(x) = [\sigma(x), \hat{s}(x)]$.
+An <strong>associated section</strong> <code>AssocSection PB F rho</code> is a structure wrapping a single field <code>toFun : M → F</code>. This is the gauge-fixed representative $v$ of a section of $P \times_G F$: relative to a trivialization $\sigma$, the full representative at $x$ is $(\sigma(x), v(x)) \in P \times F$.
 </div>
 
-<p>
-The Lean structure <code>AssocSection</code> captures this gauge-independent content directly as a function <code>toFun : M → F</code>. Given a trivialization $\sigma$, the full representative at $x$ is $(\sigma(x), \operatorname{toFun}(x)) \in P \times F$.
-</p>
+<p><strong>The gauge-theoretic description.</strong> A field is a $G$-equivariant function on the total space of the principal bundle:</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition ($G$-equivariant map).</span>
-A map $f : P \to F$ is <strong>$G$-equivariant</strong> (with respect to $\rho$) if
-$$
-f(g \cdot p) = \rho(g)(f(p)) \quad \text{for all } g \in G, \; p \in P.
-$$
+A <strong>$G$-equivariant map</strong> <code>EquivariantMap PB F rho</code> is a structure consisting of a function <code>toFun : P → F</code> together with a proof of the equivariance law
+$$ f(g \cdot p) = \rho(g)\big(f(p)\big) \qquad \text{for all } p \in P,\ g \in G. $$
 </div>
 
-<p>
-This is the defining property recorded in the Lean structure <code>EquivariantMap</code>. The equivariance condition ensures that $f$ descends to a well-defined function on the quotient: if $(p, f(p)) \sim (g \cdot p, \rho(g^{-1})(f(g \cdot p)))$ and $f$ is equivariant, then $\rho(g^{-1})(f(g \cdot p)) = \rho(g^{-1})(\rho(g)(f(p))) = f(p)$, confirming that the equivalence class $[p, f(p)]$ depends only on $\pi(p) \in M$.
-</p>
+<p>The equivalence of these two descriptions is the classical fact (Kobayashi–Nomizu, §I.5) that $\Gamma(P \times_G F) \cong C^\infty_G(P, F)$, the equivariant functions. The intuition: an equivariant $f$ is constant along the quotient identification, since $[p, f(p)] = [g\cdot p,\ \rho(g^{-1}) f(g\cdot p)] = [g \cdot p, f(p)]$ encodes exactly the same class, so $p \mapsto [p, f(p)]$ descends to a section; conversely a section determines $f$ by reading off the $F$-component in each fiber.</p>
 
-<p>
-The central theorem of this module establishes the classical bijection:
-</p>
+<h2>The Section–Equivariant Map Correspondence</h2>
+
+<p>We now state and prove the central theorem of the module. The proof is purely algebraic — it uses freeness and transitivity of the fiber action but not the quotient topology — which is exactly why it can be completed in full while the total-space type remains a placeholder. The argument proceeds in two stages: first an equivalence at the level of bare functions $M \to F$, then a trivial repackaging through the <code>AssocSection</code> wrapper.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Section–equivariant map correspondence).</span>
-Let $\pi : P \to M$ be a principal $G$-bundle with a global section and let $\rho : G \to \operatorname{End}(F)$ be a representation satisfying $\rho(1) = \operatorname{id}$ and $\rho(gh) = \rho(g) \circ \rho(h)$. Then there is a bijection
-$$
-\Gamma(P \times_G F) \;\cong\; C^\infty_G(P, F)
-$$
-between sections of the associated bundle and $G$-equivariant maps $P \to F$.
+Let $P \to M$ be a principal $G$-bundle and $\rho : G \to (F \to F)$ satisfy $\rho(1) = \mathrm{id}_F$ and $\rho(g_1 g_2) = \rho(g_1)\circ\rho(g_2)$. Then there is an equivalence of types
+$$ (M \to F) \;\simeq\; \mathrm{EquivariantMap}(P, F, \rho). $$
+Consequently $\mathrm{AssocSection}(P, F, \rho) \simeq \mathrm{EquivariantMap}(P, F, \rho)$.
 </div>
+
+<p>The hypotheses $\rho(1) = \mathrm{id}$ and $\rho(g_1 g_2) = \rho(g_1)\rho(g_2)$ say precisely that $\rho$ is an action of $G$ on $F$ (a homomorphism into the transformations of $F$); no linearity is needed for the bijection itself.</p>
 
 <div class="thm-proof">
-<p>
-The proof, fully formalized in <code>sections_equiv_equivariant_maps</code>, constructs the equivalence explicitly.
-</p>
+<p><strong>Choice of gauge.</strong> Since the bundle projection $\pi : P \to M$ is surjective, the axiom of choice yields a section $\sigma : M \to P$ with $\pi(\sigma(x)) = x$ for all $x$. By transitivity of the $G$-action on fibers, for each $p \in P$ there exists $g \in G$ with $g \cdot \sigma(\pi(p)) = p$; choose one and call it $g_{\mathrm{of}}(p)$, so that
+$$ g_{\mathrm{of}}(p) \cdot \sigma(\pi(p)) = p \qquad \text{for all } p \in P. \tag{$\ast$}$$
+The function $g_{\mathrm{of}} : P \to G$ records, relative to the gauge $\sigma$, the group element that transports the reference frame $\sigma(\pi(p))$ to $p$.</p>
 
-<p>
-<strong>From sections to equivariant maps.</strong> Given a section $s : M \to F$ (in the gauge-independent representation), define $f : P \to F$ by $f(p) = s(\pi(p))$. We must verify equivariance: $f(g \cdot p) = s(\pi(g \cdot p)) = s(\pi(p)) = f(p)$. But this gives a <em>trivially</em> equivariant map (one that is constant on fibers). The nontrivial direction requires incorporating the group action.
-</p>
+<p><strong>Two structural identities.</strong> Freeness of the action — distinct group elements move every point — forces $g_{\mathrm{of}}$ to behave well.</p>
 
-<p>
-<strong>The fiber-labeling function.</strong> Choose a global section $\sigma : M \to P$ (guaranteed by the surjectivity hypothesis). For each $p \in P$, define $g_{\text{of}}(p) \in G$ to be the unique group element such that $p = g_{\text{of}}(p) \cdot \sigma(\pi(p))$. This exists and is unique by the free and transitive action of $G$ on fibers. The key algebraic identity is:
-$$
-g_{\text{of}}(g \cdot p) = g \cdot g_{\text{of}}(p),
-$$
-which follows from the associativity of the group action: $g \cdot p = g \cdot (g_{\text{of}}(p) \cdot \sigma(\pi(p))) = (g \cdot g_{\text{of}}(p)) \cdot \sigma(\pi(p))$, and by uniqueness of the fiber labeling, $g_{\text{of}}(g \cdot p) = g \cdot g_{\text{of}}(p)$.
-</p>
+<p><em>(i) Normalization:</em> $g_{\mathrm{of}}(\sigma(x)) = 1$. Indeed, evaluating $(\ast)$ at $p = \sigma(x)$ and using $\pi(\sigma(x)) = x$ gives $g_{\mathrm{of}}(\sigma(x)) \cdot \sigma(x) = \sigma(x)$, and freeness (the only group element fixing $\sigma(x)$ is the identity) yields $g_{\mathrm{of}}(\sigma(x)) = 1$.</p>
 
-<p>
-<strong>Constructing the equivariant map.</strong> Given a section $s : M \to F$, define
-$$
-\tilde{f}(p) = \rho(g_{\text{of}}(p))(s(\pi(p))).
-$$
-Then:
-$$
-\tilde{f}(g \cdot p) = \rho(g_{\text{of}}(g \cdot p))(s(\pi(g \cdot p))) = \rho(g \cdot g_{\text{of}}(p))(s(\pi(p))) = \rho(g)(\rho(g_{\text{of}}(p))(s(\pi(p)))) = \rho(g)(\tilde{f}(p)),
-$$
-using the identity $g_{\text{of}}(g \cdot p) = g \cdot g_{\text{of}}(p)$ and the homomorphism property $\rho(gh) = \rho(g) \circ \rho(h)$.
-</p>
+<p><em>(ii) Cocycle / homomorphism property:</em> $g_{\mathrm{of}}(g \cdot p) = g \cdot g_{\mathrm{of}}(p)$. Since the action preserves fibers, $\pi(g\cdot p) = \pi(p)$, so both $g_{\mathrm{of}}(g\cdot p)$ and $g\, g_{\mathrm{of}}(p)$ send $\sigma(\pi(g\cdot p))$ to $g \cdot p$:
+$$ g_{\mathrm{of}}(g\cdot p)\cdot \sigma(\pi(g\cdot p)) = g\cdot p, \qquad (g\, g_{\mathrm{of}}(p))\cdot \sigma(\pi(g\cdot p)) = g\cdot\big(g_{\mathrm{of}}(p)\cdot\sigma(\pi(p))\big) = g\cdot p. $$
+Hence the element $g_{\mathrm{of}}(g\cdot p)^{-1}\,(g\, g_{\mathrm{of}}(p))$ fixes $\sigma(\pi(g\cdot p))$; by freeness it equals $1$, giving $g_{\mathrm{of}}(g\cdot p) = g\, g_{\mathrm{of}}(p)$.</p>
 
-<p>
-<strong>Inverse construction.</strong> Given an equivariant map $f : P \to F$, define the section $s(x) = f(\sigma(x))$. This recovers $f$ from $s$ since $f(p) = f(g_{\text{of}}(p) \cdot \sigma(\pi(p))) = \rho(g_{\text{of}}(p))(f(\sigma(\pi(p)))) = \rho(g_{\text{of}}(p))(s(\pi(p)))$, and $s$ from $f$ since $s(\pi(\sigma(x))) = s(x)$. The identity $\rho(1) = \operatorname{id}$ ensures that evaluating $\tilde{f}$ at $\sigma(x)$ (where $g_{\text{of}}(\sigma(x)) = 1$) recovers $s(x)$. $\square$
-</p>
+<p><strong>The forward map.</strong> Given $v : M \to F$, define $f_v : P \to F$ by
+$$ f_v(p) = \rho\big(g_{\mathrm{of}}(p)\big)\big(v(\pi(p))\big). $$
+This is equivariant: using fiber-invariance of $\pi$, identity (ii), and the homomorphism law for $\rho$,
+$$ f_v(g\cdot p) = \rho\big(g_{\mathrm{of}}(g\cdot p)\big)\big(v(\pi(g\cdot p))\big) = \rho\big(g\, g_{\mathrm{of}}(p)\big)\big(v(\pi(p))\big) = \rho(g)\Big(\rho(g_{\mathrm{of}}(p))\big(v(\pi(p))\big)\Big) = \rho(g)\big(f_v(p)\big). $$
+
+<p><strong>The backward map.</strong> Given an equivariant $f$, define $v_f : M \to F$ by $v_f(x) = f(\sigma(x))$.</p>
+
+<p><strong>Round trips.</strong> For the left inverse, compute at any $x$, using normalization (i), $\pi(\sigma(x)) = x$, and $\rho(1) = \mathrm{id}$:
+$$ v_{f_v}(x) = f_v(\sigma(x)) = \rho\big(g_{\mathrm{of}}(\sigma(x))\big)\big(v(\pi(\sigma(x)))\big) = \rho(1)\big(v(x)\big) = v(x). $$
+For the right inverse, fix an equivariant $f$ and any $p$. Using equivariance of $f$ in reverse and the defining identity $(\ast)$,
+$$ f_{v_f}(p) = \rho\big(g_{\mathrm{of}}(p)\big)\big(v_f(\pi(p))\big) = \rho\big(g_{\mathrm{of}}(p)\big)\big(f(\sigma(\pi(p)))\big) = f\big(g_{\mathrm{of}}(p)\cdot\sigma(\pi(p))\big) = f(p). $$
+Since the underlying functions agree and an <code>EquivariantMap</code> is determined by its underlying function (the equivariance proof being a proposition), the equivariant maps coincide. This establishes $(M \to F) \simeq \mathrm{EquivariantMap}(P,F,\rho)$.</p>
+
+<p><strong>Repackaging.</strong> The structure <code>AssocSection</code> is a one-field wrapper around $M \to F$, so $\mathrm{AssocSection}(P,F,\rho) \simeq (M \to F)$ trivially. Composing with the equivalence just constructed yields $\mathrm{AssocSection}(P,F,\rho) \simeq \mathrm{EquivariantMap}(P,F,\rho)$, with the explicit maps $s \mapsto e(s.\mathrm{toFun})$ and $f \mapsto \langle e^{-1}(f)\rangle$. The round-trip laws follow from <code>Equiv.symm_apply_apply</code> and <code>Equiv.apply_symm_apply</code>.</p>
 </div>
 
-<p>
-The proof uses the hypothesis that the principal bundle admits a global section. In the smooth category, this is equivalent to triviality of the bundle. The formalization captures the algebraic core of the correspondence; extending it to the smooth or continuous category requires additional structure (smooth manifold, continuity of $g_{\text{of}}$) that is deferred to later modules.
-</p>
+<p>This theorem is the formal backbone of gauge theory inside PhysProof. It makes precise the physicist's everyday move of "choosing a gauge": specifying a quark field as a section of $P \times_{SU(3)} \mathbb{C}^3$ is exactly the same data as specifying a color-equivariant function on the principal bundle, with the gauge choice $\sigma$ absorbing the trivialization. The proof's only genuine inputs are the three defining properties of a principal action — surjectivity of $\pi$, transitivity on fibers, and freeness — together with the functoriality of $\rho$. The decisive algebraic step is the homomorphism property $g_{\mathrm{of}}(g\cdot p) = g\, g_{\mathrm{of}}(p)$, which freeness alone forces and which is what makes the forward map equivariant.</p>
 
-<h2>3. The Adjoint Bundle and Covariant Derivative</h2>
+<h2>The Adjoint Bundle</h2>
+
+<p>Among all associated bundles one is distinguished: the bundle built from the adjoint representation of $G$ on its own Lie algebra $\mathfrak{g}$, where $G$ acts by $\mathrm{Ad}_g = (h \mapsto g h g^{-1})_*$.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Adjoint bundle).</span>
-The <strong>adjoint bundle</strong> of a principal $G$-bundle $P \to M$ is the associated bundle
-$$
-\operatorname{Ad}(P) = P \times_G \mathfrak{g}
-$$
-formed using the adjoint representation $\operatorname{Ad} : G \to \operatorname{Aut}(\mathfrak{g})$, where $\operatorname{Ad}(g)(X) = gXg^{-1}$.
+The <strong>adjoint bundle</strong> $\mathrm{Ad}(P) = P \times_G \mathfrak{g}$ is the associated bundle for the adjoint action. In the formalization, <code>AdjointBundle PB</code> is defined as <code>AssocTotalSpace PB (LieAlgebraOf G) (adjointAction G)</code>, reusing the general associated-total-space construction with fiber $\mathfrak{g}$ and structure map $\mathrm{Ad}$.
 </div>
 
-<p>
-In the Lean formalization, <code>AdjointBundle</code> defines the adjoint representation as a placeholder function $G \to \mathfrak{g} \to \mathfrak{g}$ and constructs the associated bundle via <code>AssocTotalSpace</code>. The adjoint bundle is physically important because gauge field strengths (curvature 2-forms) are $\mathfrak{g}$-valued — more precisely, they are sections of $\operatorname{Ad}(P) \otimes \Lambda^2 T^*M$. The gluon field in QCD, for instance, is a connection 1-form whose curvature is a section of $\operatorname{Ad}(P) \otimes \Lambda^2 T^*M$ with $G = SU(3)$ and $\mathfrak{g} = \mathfrak{su}(3)$.
-</p>
+<p>The adjoint bundle is the natural habitat for several of the most important objects of gauge theory. Infinitesimal gauge transformations form the sections $\Gamma(\mathrm{Ad}(P))$, which constitute the Lie algebra of the gauge group $\mathcal{G} = \mathrm{Aut}(P)$. The gauge potential is locally an $\mathrm{Ad}(P)$-valued one-form, $A \in \Omega^1(M; \mathrm{Ad}(P))$, and its curvature (the field strength) is an $\mathrm{Ad}(P)$-valued two-form, $F_A \in \Omega^2(M; \mathrm{Ad}(P))$. The Yang–Mills equation $d_A \star F_A = 0$ and the Bianchi identity $d_A F_A = 0$ are equations among $\mathrm{Ad}(P)$-valued forms. That the gauge field "transforms in the adjoint" is precisely the statement that gluons are sections of $\mathrm{Ad}(P)$ for $G = SU(3)$, $\mathfrak{g} = \mathfrak{su}(3)$.</p>
+
+<h2>The Covariant Derivative</h2>
+
+<p>A connection on $P$ does not merely sit on the principal bundle; it induces, through any representation $\rho$, a covariant derivative on sections of the associated bundle $P \times_G F$. This is the operator that couples matter to gauge fields.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Covariant derivative on associated bundles).</span>
-Let $A$ be a connection on a principal $G$-bundle $P \to M$ and $\rho : G \to \operatorname{GL}(V)$ a representation. The <strong>covariant derivative</strong> on sections of $P \times_G V$ is the operator
-$$
-\nabla_A s = ds + \rho_*(A) \, s,
-$$
-where $\rho_* : \mathfrak{g} \to \operatorname{End}(V)$ is the induced Lie algebra representation and $A$ is the local connection 1-form.
+The <strong>associated covariant derivative</strong> <code>CovariantDerivativeAssoc</code> is the type of an operator induced by a connection one-form $\omega$ on $P$. In the placeholder framework, where sections are functions $M \to F$, it is recorded as the function type
+$$ (M \to F) \to M \to \mathrm{TangentData}(M) \to F, $$
+i.e. a map sending a section, a base point, and a tangent direction to an element of the fiber. The fiber $F$ is required to carry an $\mathbb{R}$-module structure so that the output type is a vector space.
 </div>
 
-<p>
-The Lean definition <code>CovariantDerivativeAssoc</code> provides a placeholder type capturing this interface. In local coordinates with a trivialization, if $s : U \to V$ is the local representative of a section and $A_\mu$ are the components of the connection form, then
-$$
-(\nabla_A s)_\mu = \partial_\mu s + \rho_*(A_\mu) \, s.
-$$
-This is the formula that appears in every quantum field theory textbook: the "minimal coupling" prescription $\partial_\mu \to D_\mu = \partial_\mu + ig A_\mu$ is precisely the covariant derivative on the appropriate associated bundle, with $g$ the coupling constant absorbed into the normalization of $A$.
-</p>
+<p>Mathematically the intended operator is $\nabla_\omega : \Gamma(E) \to \Gamma(T^*M \otimes E)$, written in a local gauge with potential $A = \sigma^*\omega$ as Nakahara's formula</p>
 
-<h2>4. The Frame Bundle</h2>
+$$ (\nabla_A s)_\mu = \partial_\mu s + \rho_*(A_\mu)\, s, $$
+
+<p>where $\rho_* : \mathfrak{g} \to \mathrm{End}(F)$ is the derived representation. The operator obeys the Leibniz rule $\nabla(f s) = df \otimes s + f \nabla s$, and its square is the curvature: $\nabla^2 = \rho_*(F_A)$. In physics this is the gauge-covariant derivative appearing in the matter kinetic term $|\nabla_A \phi|^2$ of the Yang–Mills–Higgs action and in the minimally-coupled Dirac equation $(i\gamma^\mu \nabla_\mu - m)\psi = 0$. The current Lean definition fixes only the <em>type</em> of this operator; equipping it with the differential structure realizing the formula above is deferred along with the smooth structure on the total space.</p>
+
+<h2>The Frame Bundle</h2>
+
+<p>The associated-bundle construction has a partial inverse: from a vector bundle one can recover a principal bundle whose structure group is the general linear group.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Frame bundle).</span>
-The <strong>frame bundle</strong> $\operatorname{Fr}(E)$ of a rank-$n$ vector bundle $E \to M$ is the principal $\operatorname{GL}(n, \mathbb{R})$-bundle whose fiber over $x \in M$ consists of all ordered bases (frames) for $E_x$. The original vector bundle is recovered as $E \cong \operatorname{Fr}(E) \times_{\operatorname{GL}(n)} \mathbb{R}^n$.
+The <strong>frame bundle</strong> $F(E)$ of a rank-$n$ real vector bundle $E \to M$ is the principal $GL(n,\mathbb{R})$-bundle whose fiber over $x$ is the set of ordered bases (frames) of $E_x$, with $GL(n,\mathbb{R})$ acting by change of basis $(g \cdot e)_i = \sum_j g_{ji}\, e_j$. In the formalization, <code>FrameBundle E n M</code> is the placeholder product type $M \times (\mathrm{Fin}\,n \to \mathrm{Fin}\,n \to \mathbb{R})$, representing a frame at each point by an $n\times n$ real matrix.
 </div>
 
-<p>
-This exhibits the associated bundle construction as an equivalence of categories: vector bundles of rank $n$ correspond to principal $\operatorname{GL}(n)$-bundles, and a reduction of the structure group from $\operatorname{GL}(n)$ to a subgroup $G$ corresponds to additional geometric structure on the vector bundle (e.g., reduction to $O(n)$ is a Riemannian metric, reduction to $\operatorname{GL}(n, \mathbb{C})$ is an almost complex structure). The Lean definition <code>FrameBundle</code> provides the type-level interface for this correspondence. Its full differential-geometric content — smooth structure, local trivializations, transition functions valued in $\operatorname{GL}(n)$ — requires the smooth manifold infrastructure and is deferred.
-</p>
+<p>The frame bundle is the prototypical principal bundle, and the original setting for Cartan's moving frames. A linear connection on $E$ is exactly a principal connection on $F(E)$; reducing the structure group from $GL(n,\mathbb{R})$ to $O(n)$ is exactly choosing a fiber metric. The placeholder here uses arbitrary $n\times n$ matrices rather than invertible ones; a faithful implementation would restrict the matrix part to $GL(n,\mathbb{R})$ and equip the total space with a smooth manifold structure compatible with the bundle projection.</p>
 
-<h2>5. Formalization Notes</h2>
+<h2>Status and Outlook</h2>
 
-<p>
-The module makes several deliberate design choices that merit discussion.
-</p>
+<p>All six declarations in this module — the total space, the projection, the section and equivariant-map structures, the adjoint bundle, the covariant-derivative type, and the frame bundle, together with the two correspondence theorems — typecheck and pass the <code>assert_no_sorry</code> regression guards. The module is completely free of <code>sorry</code>. It is important to read this status honestly: the freedom from <code>sorry</code> means every stated proposition is genuinely proved, but several of the <em>definitions</em> are deliberate placeholders. <code>AssocTotalSpace</code> is the un-quotiented product $P \times F$, <code>FrameBundle</code> uses all matrices rather than invertible ones, and <code>CovariantDerivativeAssoc</code> fixes a type signature rather than constructing a differential operator. The genuine mathematical content that the module <em>does</em> establish — the bijection between sections and equivariant maps — is exactly the part that is purely algebraic and so survives intact even at the placeholder level of structure.</p>
 
-<p>
-<strong>Product vs. quotient.</strong> The total space <code>AssocTotalSpace</code> is defined as the bare product $P \times F$ rather than as a quotient type. This avoids the overhead of working with <code>Quot</code> in Lean 4 — in particular, the need to prove that every operation respects the equivalence relation — while capturing the essential mathematical content through the equivariant map characterization. The quotient identification is "compiled away" by representing sections as functions $M \to F$ and proving the correspondence theorem.
-</p>
-
-<p>
-<strong>Global section hypothesis.</strong> The theorem <code>sections_equiv_equivariant_maps</code> assumes the existence of a global section of $P$, which is equivalent to triviality. This is a genuine mathematical restriction: on a nontrivial bundle, the correspondence still holds but must be established locally and then patched via the cocycle conditions. The current formalization captures the algebraic mechanism of the proof; globalization via cocycles requires the sheaf-theoretic machinery that will be developed in later modules.
-</p>
-
-<p>
-<strong>Placeholder definitions.</strong> The definitions <code>CovariantDerivativeAssoc</code> and <code>FrameBundle</code> are interface-level placeholders: they capture the correct type signatures and mathematical intent without encoding the full smooth structure, invertibility constraints, or compatibility conditions. This is consistent with the PhysProof development strategy of establishing the type-theoretic skeleton first and filling in analytic content as the smooth manifold infrastructure matures.
-</p>
-
-<p>
-<strong>Integrity.</strong> All six declarations pass <code>assert_no_sorry</code> guards. The module has an integrity score of 100%, with no unresolved findings or contagion from upstream sorry'd results.
-</p>
-
-<h2>6. Connections to the Yang–Mills Program</h2>
-
-<p>
-The associated bundle construction is the essential link between the gauge-theoretic infrastructure (principal bundles, connections) and the matter sector of Yang–Mills theory. In the PhysProof roadmap, this module enables:
-</p>
-
-<ul>
-<li><strong>The Yang–Mills–Higgs functional:</strong> $\mathcal{L}[A, \phi] = \|F_A\|^2 + \|\nabla_A \phi\|^2 + V(\phi)$, where $\phi$ is a section of an associated bundle and $\nabla_A$ is the covariant derivative formalized here.</li>
-<li><strong>Gauge transformations on matter fields:</strong> under a gauge transformation $g : M \to G$, a section $s$ of $P \times_G V$ transforms as $s \mapsto \rho(g) \cdot s$. This is encoded by the equivariance condition.</li>
-<li><strong>The mass gap problem:</strong> the mass gap is a spectral property of the Hamiltonian acting on sections of associated bundles. The quantum Hilbert space is built from $L^2$ sections of $P \times_G V$.</li>
-</ul>
-
-<p>
-The section–equivariant map correspondence also provides the mathematical basis for the path integral formulation: integrating over sections of $P \times_G V$ is equivalent to integrating over equivariant functions on $P$, which is the formulation most amenable to lattice regularization.
-</p>
+<p>The path forward is clear. Promoting <code>AssocTotalSpace</code> to the topological quotient $(P\times F)/{\sim}$, using <code>Mathlib.Topology.FiberBundle.Basic</code>, would let the section–equivariant correspondence be upgraded from an equivalence of bare types to an isomorphism of $C^\infty(M)$-modules respecting the bundle topology. Constructing the induced connection would turn <code>CovariantDerivativeAssoc</code> from a type into the operator $\nabla_A = d + \rho_*(A)$, at which point the matter kinetic term $\int_M |\nabla_A \phi|^2$ — and with it the full Yang–Mills–Higgs action — becomes expressible. These are the next milestones in PhysProof's ascent toward a formalized statement of the Yang–Mills mass gap problem with matter coupling.</p>
 
 <h2>References</h2>
 
 <ol>
-<li>S. Kobayashi and K. Nomizu, <em>Foundations of Differential Geometry</em>, Vol. I, Wiley-Interscience, 1963. Section I.5: Associated fibre bundles. <a href="https://doi.org/10.1002/9781118165584">doi:10.1002/9781118165584</a></li>
-<li>M. Nakahara, <em>Geometry, Topology and Physics</em>, 2nd ed., CRC Press, 2003. Chapter 10: Connection on principal bundles. <a href="https://doi.org/10.1201/9781315275826">doi:10.1201/9781315275826</a></li>
-<li>D. Bleecker, <em>Gauge Theory and Variational Principles</em>, Addison-Wesley, 1981. Chapter 3: Associated bundles and the adjoint bundle. <a href="https://doi.org/10.1007/978-1-4684-0148-9">doi:10.1007/978-1-4684-0148-9</a></li>
+<li>S. Kobayashi and K. Nomizu, <em>Foundations of Differential Geometry, Vol. I</em>, Wiley (1963). Section I.5: associated fibre bundles, the quotient construction $P \times_G F$, equivariant maps, and the section–equivariant map correspondence. <a href="https://doi.org/10.1002/9781118165584">doi:10.1002/9781118165584</a></li>
+<li>M. Nakahara, <em>Geometry, Topology and Physics</em>, 2nd ed., IOP/CRC (2003). Chapter 10: connections on principal bundles; Section 10.5: the covariant derivative $\nabla_A s = ds + \rho(A)s$ on associated bundles. <a href="https://doi.org/10.1201/9781315275826">doi:10.1201/9781315275826</a></li>
+<li>D. Bleecker, <em>Gauge Theory and Variational Principles</em>, Addison–Wesley (1981). Chapter 3: associated bundles and the adjoint bundle $\mathrm{Ad}(P)$; Chapter 6: covariant derivatives and the Yang–Mills–Higgs Lagrangian. <a href="https://doi.org/10.1007/978-1-4684-0148-9">doi:10.1007/978-1-4684-0148-9</a></li>
+<li>G. B. Folland, <em>Quantum Field Theory: A Tourist Guide for Mathematicians</em>, Mathematical Surveys and Monographs 149, American Mathematical Society (2008). <a href="https://bookstore.ams.org/surv-149">bookstore.ams.org/surv-149</a></li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

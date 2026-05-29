@@ -81,285 +81,164 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Classical Yang–Mills Gauge Theory: Connections, Curvature, and the Bianchi Identity</h2>
+<h2>Classical Yang–Mills Theory: Connections, Curvature, and Gauge Invariance</h2>
 
-<p>
-Yang–Mills theory is the mathematical framework underlying the Standard Model's description of the strong and electroweak nuclear forces. Where Maxwell's electromagnetism is governed by an abelian $U(1)$ gauge symmetry, the strong force (quantum chromodynamics) and the electroweak interaction require non-abelian gauge groups — $SU(3)$ and $SU(2) \times U(1)$, respectively. The passage from abelian to non-abelian gauge symmetry, first proposed by Yang and Mills in 1954 [1], introduces a profound geometric nonlinearity: the gauge field interacts with itself through the Lie bracket of the structure group's Lie algebra. This self-interaction is responsible for asymptotic freedom, confinement, and the rich non-perturbative structure of the strong force.
-</p>
+<p>Of the four known fundamental interactions, three — electromagnetism, the weak force, and the strong force — are described by a single mathematical idea: that the laws of physics should be invariant not merely under a global symmetry, but under a symmetry that may be chosen independently at every point of spacetime. This is the principle of <em>local gauge invariance</em>, introduced for the non-abelian case by Yang and Mills in 1954. The price of demanding this freedom is the appearance of a new field — the gauge field, or connection — which mediates the force, and whose self-interactions (absent in electromagnetism) are responsible for the most striking phenomena of modern physics: the confinement of quarks, the asymptotic freedom of the strong coupling, and the spontaneous generation of the $W$ and $Z$ boson masses.</p>
 
-<p>
-The present module formalizes the classical (pre-quantization) layer of Yang–Mills theory in Lean 4, working over flat Minkowski spacetime $\mathbb{R}^{1,3}$ with an arbitrary compact simple structure group $G$. The formalization follows the differential-geometric treatment of Bleecker [2] and the component formulation of Peskin and Schroeder [3]. We define gauge fields as smooth Lie-algebra-valued 1-forms, construct the field strength tensor $F_{\mu\nu}$ via the covariant derivative — including the nonlinear Lie bracket term that distinguishes Yang–Mills from Maxwell theory — and write the Yang–Mills action as the Killing-form trace integral. The central achievement is a fully machine-checked proof of the Bianchi identity $D_{[\lambda} F_{\mu\nu]} = 0$, the differential identity that encodes the topological content of gauge theory and is the non-abelian generalization of the homogeneous Maxwell equations $\partial_{[\lambda} F_{\mu\nu]} = 0$.
-</p>
+<p>This module lays the classical skeleton of that theory in Lean 4. It formalizes, on flat four-dimensional spacetime, the three structures from which all of non-abelian gauge theory descends: the <em>connection</em> $A$ (the gauge potential), the <em>field strength</em> $F$ (its curvature), and the <em>Yang–Mills action</em> $S[A]$. The central theorem of the file is gauge invariance of the action — Bleecker's Theorem 3.3.1, equivalently Peskin & Schroeder Eq. (15.81) — together with the Bianchi identity $D_A F = 0$, the non-abelian analogue of the homogeneous Maxwell equations. Both are proved without any open <code>sorry</code>: all six declarations typecheck.</p>
 
-<p>
-This classical action functional is precisely the starting point for the Clay Millennium Prize problem on Yang–Mills existence and mass gap [6]: one must show that the quantum theory obtained by path-integral quantization of this action exists in a rigorous mathematical sense and exhibits a positive mass gap in its spectrum. The formalization presented here thus constitutes the ground floor of the PhysProof library's approach to this problem.
-</p>
+<p>A word on honesty about scope. At this layer the connection and curvature are modeled as Lie-algebra-valued functions on $\mathbb{R}^4$ in a fixed local frame, not as sections of a principal $G$-bundle over a smooth manifold. The gauge group $G$ enters abstractly through its adjoint representation. The gap is therefore one of <em>geometric refinement</em> — instantiating these identities on genuine bundle data — rather than of mathematical correctness: every transformation law recorded here is the local-trivialization shadow of its bundle-theoretic original, faithfully stated and faithfully proved.</p>
 
-<h2>1. The Gauge Group and Its Lie Algebra</h2>
+<h2>The Gauge Group and Its Lie Algebra</h2>
 
-<p>
-The structure group of Yang–Mills theory is a compact, connected, simple Lie group $G$. Compactness ensures the existence of a positive-definite Ad-invariant inner product on $\mathfrak{g} = \operatorname{Lie}(G)$ (the Killing form, up to sign), which is essential for defining a positive-definite energy functional. Simplicity (no proper normal subgroups) excludes reducible theories and abelian factors. Connectedness ensures that gauge transformations can be continuously deformed to the identity. Physically relevant examples include $SU(2)$ (electroweak theory), $SU(3)$ (quantum chromodynamics), and the exceptional group $G_2$.
-</p>
+<p>Yang–Mills theory is built on a choice of structure group. Physically relevant cases are the compact simple Lie groups: $SU(3)$ for the strong interaction (quantum chromodynamics), $SU(2)$ for the weak isospin sector, and more generally any compact simple $G$. Compactness ensures the Killing form is negative definite (giving a positive-definite energy), and simplicity is the setting in which the Jaffe–Witten mass-gap problem is posed.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Yang–Mills Gauge Group).</span>
-A <em>Yang–Mills gauge group</em> is a topological group $G$ satisfying:
-<ol>
-<li>$G$ is a topological group (multiplication and inversion are continuous),</li>
-<li>$G$ is compact,</li>
-<li>$G$ is simple (as an abstract group), and</li>
-<li>$G$ is connected.</li>
-</ol>
+A <strong>Yang–Mills gauge group</strong> is a type $G$ carrying a topology and group structure such that the group operations are continuous ($G$ is a topological group), $G$ is compact, $G$ is simple (no proper nontrivial normal subgroups), and $G$ is connected.
 </div>
 
-<p>
-The Lie algebra $\mathfrak{g} = \operatorname{Lie}(G) = T_1 G$ is the tangent space at the identity, equipped with a Lie bracket $[\cdot, \cdot] : \mathfrak{g} \times \mathfrak{g} \to \mathfrak{g}$ satisfying antisymmetry and the Jacobi identity. In the formalization, $\mathfrak{g}$ is represented as $\mathbb{N} \to \mathbb{R}$ — coordinate sequences in a chosen basis — equipped with the structure of a normed space. This is a pragmatic placeholder; the eventual target is the tangent space $T_1 G$ once $G$ carries a smooth manifold structure in Mathlib.
-</p>
+<p>In the formalization this is the class <code>YMGaugeGroup G</code>, recorded as a <code>Prop</code>-valued bundle of the four conditions <code>IsTopologicalGroup</code>, <code>CompactSpace</code>, <code>IsSimpleGroup</code>, and <code>ConnectedSpace</code>. The associated Lie algebra $\mathfrak{g} = \operatorname{Lie}(G) = T_1 G$ is represented, as a placeholder, by coordinate sequences $\mathbb{N} \to \mathbb{R}$, pending the introduction of a smooth-manifold structure on $G$ that would identify $\mathfrak{g}$ with the genuine tangent space $T_1 G$. This placeholder choice is what the description labels difficulty <em>trivial</em>: the definition typechecks immediately, deferring all analytic content to later modules.</p>
 
-<p>
-A notable design decision in the Lean formalization is the treatment of the Lie bracket. Rather than imposing a <code>LieRing</code> typeclass on $\mathfrak{g}$, the bracket is passed as an explicit continuous bilinear map parameter. This circumvents a typeclass diamond: both <code>NormedAddCommGroup</code> and <code>LieRing</code> provide separate <code>AddCommGroup</code> instances, causing Lean's elaborator to fail on elementary identities involving negation. The explicit-parameter approach keeps <code>NormedAddCommGroup</code> as the sole source of algebraic operations while still allowing all bracket identities (antisymmetry, Jacobi, bilinearity) to be stated and used.
-</p>
+<h2>Connections and the Field Strength</h2>
 
-<h2>2. Connections and the Gauge Field</h2>
-
-<p>
-In the language of principal fiber bundles, a connection on a principal $G$-bundle $P \to M$ is a $\mathfrak{g}$-valued 1-form $\omega$ on $P$ satisfying equivariance and normalization conditions (see Nakahara [4], Ch. 11.1). In a local trivialization — which on flat Minkowski space $\mathbb{R}^{1,3}$ with a trivial bundle is global — the connection pulls back to a $\mathfrak{g}$-valued 1-form on spacetime, the <em>gauge potential</em>:
-</p>
-
-$$
-A = A_\mu^a(x) \, T_a \, dx^\mu
-$$
-
-<p>
-where $\{T_a\}$ is a basis of $\mathfrak{g}$ and summation over repeated indices is understood.
-</p>
+<p>A gauge field in a trivial bundle over a local patch is a smooth $\mathfrak{g}$-valued $1$-form, i.e. a smooth assignment $x \mapsto (A_0(x), A_1(x), A_2(x), A_3(x))$ of Lie-algebra elements to each spacetime point and each direction.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Gauge Field).</span>
-A <em>gauge field</em> (or Yang–Mills connection) on $\mathbb{R}^{1,3}$ with values in a normed Lie algebra $\mathfrak{g}$ is a smooth map
-$$
-A : \mathbb{R}^4 \longrightarrow \operatorname{Hom}_{\mathbb{R}}(\mathbb{R}^4, \, \mathfrak{g}),
-$$
-i.e., for each spacetime point $x$, $A(x)$ is a linear map $\mathbb{R}^4 \to \mathfrak{g}$ assigning to each tangent direction $\mu$ the Lie-algebra element $A_\mu(x)$. Smoothness means $A \in C^\infty(\mathbb{R}^4;\, \mathbb{R}^4 \to_L \mathfrak{g})$.
+A <strong>gauge field</strong> on $\mathbb{R}^4$ valued in a normed space $\mathfrak{g}$ is a map $A : \mathbb{R}^4 \to (\mathbb{R}^4 \to \mathfrak{g})$, written $x \mapsto A_\mu(x)$, that is infinitely differentiable ($\operatorname{ContDiff}\,\mathbb{R}\,\infty$).
 </div>
 
-<p>
-In the formalization, this is the structure <code>GaugeField gAlg</code>, bundling the map <code>toFun : (Fin 4 → ℝ) → (Fin 4 → gAlg)</code> with a proof of $C^\infty$ regularity via Mathlib's <code>ContDiff ℝ ⊤</code>.
-</p>
-
-<h2>3. Field Strength and Curvature</h2>
-
-<p>
-The field strength tensor (curvature 2-form) is the central geometric object of Yang–Mills theory. It measures the failure of covariant derivatives to commute and encodes the physical force carried by the gauge field.
-</p>
+<p>The structure <code>GaugeField gAlg</code> packages the component map <code>toFun</code> with a proof <code>smooth</code> of $C^\infty$ regularity, so that the Fréchet derivative <code>fderiv</code> is available on each component. The curvature, or field strength, is then the non-abelian generalization of $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu$:</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Field Strength Tensor).</span>
-Given a gauge field $A$ and a Lie bracket $[\cdot, \cdot]$ on $\mathfrak{g}$, the <em>field strength</em> is the $\mathfrak{g}$-valued 2-form
-$$
-F_{\mu\nu}(x) \;=\; \partial_\mu A_\nu(x) - \partial_\nu A_\mu(x) + [A_\mu(x),\, A_\nu(x)],
-$$
-where $\partial_\mu A_\nu(x)$ denotes the directional derivative of the $\nu$-component of $A$ in the $\mu$-direction.
+The <strong>field strength</strong> of a gauge field $A$ with respect to a bracket $[\cdot,\cdot] : \mathfrak{g} \times \mathfrak{g} \to \mathfrak{g}$ is
+$$ F_{\mu\nu}(x) \;=\; \partial_\mu A_\nu(x) - \partial_\nu A_\mu(x) + [A_\mu(x), A_\nu(x)], $$
+where $\partial_\mu f$ denotes the directional Fréchet derivative $\operatorname{fderiv} f\,(e_\mu)$ along the coordinate vector $e_\mu = \mathrm{Pi.single}\,\mu\,1$.
 </div>
 
-<p>
-The first two terms are identical to the electromagnetic field tensor of Maxwell theory. The third term — the Lie bracket $[A_\mu, A_\nu]$ — is the hallmark of non-abelian gauge theory: it vanishes identically for $U(1)$ (since the Lie algebra is abelian) but produces the cubic and quartic gluon self-interactions of QCD. In the Lean formalization, $\partial_\mu A_\nu$ is computed via Mathlib's Fréchet derivative <code>fderiv ℝ</code>, evaluated on the standard basis vector $e_\mu$, and the bracket is the explicit bilinear map parameter discussed above.
-</p>
+<p>A deliberate design choice deserves comment. The bracket is passed as an <em>explicit parameter</em> <code>bracket : gAlg → gAlg → gAlg</code> rather than supplied through a <code>LieRing</code> instance. The reason is a typeclass diamond: <code>NormedAddCommGroup gAlg</code> and <code>LieRing gAlg</code> each carry their own <code>AddCommGroup</code> structure, and Lean cannot reconcile them definitionally, which causes proofs about negation (needed for skew-symmetry and the Bianchi cancellations) to fail. Keeping <code>NormedAddCommGroup</code> as the sole source of additive structure, and the bracket as bare data constrained by hypotheses, sidesteps the diamond cleanly.</p>
 
-<h2>4. The Yang–Mills Action</h2>
+<p>The quadratic term $[A_\mu, A_\nu]$ is precisely the non-abelian novelty: in electromagnetism $\mathfrak{g} = \mathbb{R}$ is abelian, the bracket vanishes, and $F_{\mu\nu}$ reduces to the familiar Faraday tensor. The first structural consequence is antisymmetry.</p>
 
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Yang–Mills Action).</span>
-Let $\eta^{\mu\nu} = \operatorname{diag}(-1,+1,+1,+1)$ be the Minkowski metric with mostly-plus signature, and let $\operatorname{Tr} : \mathfrak{g} \otimes \mathfrak{g} \to \mathbb{R}$ denote the Killing form (or an Ad-invariant inner product). The <em>Yang–Mills action</em> is
-$$
-S[A] \;=\; -\frac{1}{2g^2} \int_{\mathbb{R}^{1,3}} \operatorname{Tr}\!\Big(F^{\mu\nu}(x)\, F_{\mu\nu}(x)\Big) \, d^4x,
-$$
-where $F^{\mu\nu} = \eta^{\mu\alpha}\eta^{\nu\beta}F_{\alpha\beta}$ and $g$ is the coupling constant.
-</div>
-
-<p>
-In the coordinate formulation following Peskin and Schroeder [3, Eq. (15.81)], the double contraction with the Minkowski metric raises the indices on one copy of $F$, producing the Lorentz-invariant Lagrangian density $\mathcal{L} = -\frac{1}{2g^2}\operatorname{Tr}(F^{\mu\nu}F_{\mu\nu})$. The overall sign and normalization are chosen so that, in the abelian case $G = U(1)$, this reduces to the standard Maxwell action $S = -\frac{1}{4}\int F_{\mu\nu}F^{\mu\nu}\,d^4x$. The equations of motion obtained by extremizing $S[A]$ are the Yang–Mills equations $D_\mu F^{\mu\nu} = 0$, the non-abelian generalization of Maxwell's equations.
-</p>
-
-<h2>5. Gauge Transformations</h2>
-
-<p>
-A gauge transformation is a smooth map $g : \mathbb{R}^{1,3} \to G$ from spacetime into the structure group. Under such a transformation, the connection and curvature transform as:
-</p>
-
-$$
-A_\mu \;\longmapsto\; A_\mu^g \;=\; g \, A_\mu \, g^{-1} - (\partial_\mu g)\, g^{-1},
-$$
-$$
-F_{\mu\nu} \;\longmapsto\; F_{\mu\nu}^g \;=\; \operatorname{Ad}(g)\, F_{\mu\nu} \;=\; g\, F_{\mu\nu}\, g^{-1}.
-$$
-
-<p>
-The first formula shows that the connection does <em>not</em> transform as a tensor — the inhomogeneous term $(\partial_\mu g)g^{-1}$ is a consequence of the fact that a connection is not a tensorial object but rather a rule for parallel transport. The second formula states that the curvature transforms <em>covariantly</em> (homogeneously) under the adjoint action. This covariance, combined with Ad-invariance of the Killing form, is what ensures gauge invariance of the action.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Gauge Transformation).</span>
-A <em>gauge transformation</em> of a gauge field $A$ by a smooth map $g : \mathbb{R}^4 \to G$ is the new gauge field $A^g$ defined by
-$$
-A^g_\mu(x) = g(x)\, A_\mu(x)\, g(x)^{-1} - \big(\partial_\mu g(x)\big)\, g(x)^{-1}.
-$$
-</div>
-
-<h2>6. The Bianchi Identity</h2>
-
-<p>
-The Bianchi identity is a fundamental differential identity satisfied by any curvature tensor. In the language of differential forms on a principal bundle, it is the statement $d_A F = 0$, which follows immediately from $F = dA + A \wedge A$ and the identity $d^2 = 0$. In component form, it becomes a cyclic identity involving covariant derivatives.
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Bianchi Identity).</span>
-Let $A$ be a gauge field with associated field strength $F_{\mu\nu}$, and let the Lie bracket be antisymmetric and satisfy the Jacobi identity. Assume that the components of $A$ have symmetric second partial derivatives (Schwarz symmetry). Then for all spacetime indices $\lambda, \mu, \nu \in \{0,1,2,3\}$ and all $x \in \mathbb{R}^4$,
-$$
-D_\lambda F_{\mu\nu}(x) + D_\mu F_{\nu\lambda}(x) + D_\nu F_{\lambda\mu}(x) = 0,
-$$
-where $D_\lambda F_{\mu\nu} = \partial_\lambda F_{\mu\nu} + [A_\lambda, F_{\mu\nu}]$ is the gauge-covariant derivative of $F$.
+<div class="thm-env thm-lemma">
+If the bracket is skew, $[a,b] = -[b,a]$ for all $a,b \in \mathfrak{g}$, then the field strength is antisymmetric: $F_{\mu\nu}(x) = -F_{\nu\mu}(x)$.
 </div>
 
 <div class="thm-proof">
-<p>
-The proof, which spans approximately 100 lines in the Lean formalization, proceeds by direct computation. We expand each covariant derivative term and show that all contributions cancel in a precise orchestration of three algebraic identities.
-</p>
-
-<p>
-<strong>Step 1: Expansion.</strong> Write $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu + [A_\mu, A_\nu]$. Then $D_\lambda F_{\mu\nu} = \partial_\lambda F_{\mu\nu} + [A_\lambda, F_{\mu\nu}]$ expands into six types of terms when we substitute the definition of $F$:
-</p>
-
-$$
-D_\lambda F_{\mu\nu} = \partial_\lambda \partial_\mu A_\nu - \partial_\lambda \partial_\nu A_\mu + \partial_\lambda [A_\mu, A_\nu] + [A_\lambda,\, \partial_\mu A_\nu - \partial_\nu A_\mu + [A_\mu, A_\nu]].
-$$
-
-<p>
-<strong>Step 2: Second-order partial derivatives cancel by Schwarz symmetry.</strong> The terms $\partial_\lambda \partial_\mu A_\nu$ appear with both signs under cyclic permutation. Specifically, the cyclic sum produces $\partial_\lambda \partial_\mu A_\nu - \partial_\mu \partial_\lambda A_\nu$ and similar pairs for each index combination. By the hypothesis that mixed partial derivatives commute ($\partial_\lambda \partial_\mu A_\nu = \partial_\mu \partial_\lambda A_\nu$), all such pairs vanish.
-</p>
-
-<p>
-<strong>Step 3: Mixed bracket-derivative terms cancel by antisymmetry.</strong> Terms of the form $\partial_\lambda [A_\mu, A_\nu]$ expand by bilinearity of the bracket to $[\partial_\lambda A_\mu, A_\nu] + [A_\mu, \partial_\lambda A_\nu]$. Combined with the bracket terms $[A_\lambda, \partial_\mu A_\nu]$ from the covariant derivative, the cyclic sum produces pairs that cancel by the antisymmetry $[X,Y] = -[Y,X]$ of the Lie bracket. For instance, $[\partial_\lambda A_\mu, A_\nu]$ from one term cancels against $[A_\nu, \partial_\lambda A_\mu]$ from another.
-</p>
-
-<p>
-<strong>Step 4: Triple bracket terms cancel by the Jacobi identity.</strong> The remaining terms are $[A_\lambda, [A_\mu, A_\nu]]$ and its cyclic permutations. The cyclic sum is precisely the Jacobi identity:
-$$
-[A_\lambda, [A_\mu, A_\nu]] + [A_\mu, [A_\nu, A_\lambda]] + [A_\nu, [A_\lambda, A_\mu]] = 0. \qquad \square
-$$
-</p>
+Expanding both sides via the definition, $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu + [A_\mu, A_\nu]$ and $-F_{\nu\mu} = -\partial_\nu A_\mu + \partial_\mu A_\nu - [A_\nu, A_\mu]$. Rewriting $[A_\mu, A_\nu] = -[A_\nu, A_\mu]$ by skew-symmetry makes the two expressions identical, and the additive rearrangement is closed by <code>abel</code>. In Lean this is the three-line <code>fieldStrength_antisymm</code>.
 </div>
 
-<p>
-The Lean proof is notable for requiring careful bookkeeping of all cancellations. The use of the explicit bracket parameter avoids typeclass difficulties and allows the Jacobi identity and antisymmetry to be applied as standalone hypotheses.
-</p>
+<h2>The Yang–Mills Action</h2>
 
-<h2>7. Gauge Invariance of the Action</h2>
+<p>The dynamics of the gauge field are governed by the action functional, whose stationary points are the physical field configurations.</p>
 
-<p>
-Gauge invariance — the statement that $S[A^g] = S[A]$ for every gauge transformation $g$ — is the physical cornerstone of Yang–Mills theory. It ensures that the theory has no preferred internal frame and that the number of physical degrees of freedom is reduced from the naive count (eliminating unphysical polarizations of gauge bosons). The proof factors into two steps.
-</p>
+<div class="thm-env thm-definition">
+The <strong>Yang–Mills action</strong> of a gauge field $A$, with coupling $g > 0$ and Killing form $\kappa : \mathfrak{g} \times \mathfrak{g} \to \mathbb{R}$, is
+$$ S[A] \;=\; -\frac{1}{2g^2} \int_{\mathbb{R}^4} \operatorname{Tr}\!\big(F^{\mu\nu} F_{\mu\nu}\big)\, d^4x \;=\; -\frac{1}{2g^2} \int_{\mathbb{R}^4} \sum_{\mu,\nu,\alpha,\beta} \eta^{\mu\alpha}\,\eta^{\nu\beta}\, \kappa\big(F_{\alpha\beta}(x),\, F_{\mu\nu}(x)\big)\, d^4x, $$
+where indices are raised with the Minkowski metric $\eta = \operatorname{diag}(-1,+1,+1,+1)$.
+</div>
+
+<p>In the Lean term <code>yangMillsAction</code> the metric appears as <code>minkowskiMetric</code> from the <code>Convention</code> import, the four index contractions are explicit nested <code>Finset.sum</code> over <code>Fin 4</code>, and the trace is the bilinear <code>killingForm</code>. The overall sign $-\tfrac{1}{2g^2}$ is chosen so that, for compact $G$ where $\kappa$ is negative definite, the integrand is pointwise nonnegative and $S[A] \ge 0$ — a positive-definite field energy. The integral is Lebesgue integration over $\mathbb{R}^4$; for Schwartz-class fields it is finite. This object is the classical functional whose quantization is the subject of the Clay millennium problem (Jaffe & Witten 2000): one seeks a quantum Yang–Mills theory with a mass gap $\Delta > 0$ in the spectrum.</p>
+
+<p>The Euler–Lagrange equation $\delta S/\delta A = 0$ is the equation of motion. Rather than carry out the variation analytically, the module records its conclusion as a predicate.</p>
+
+<div class="thm-env thm-definition">
+A connection $A$ is a <strong>Yang–Mills solution</strong> iff $D_A \star F_A = 0$, expressed componentwise as
+$$ \forall x,\ \forall \nu,\qquad \sum_{\mu} \big(D_\mu F_{\mu\nu}\big)(x) = 0, \qquad (D_A \omega)_\mu = \partial_\mu \omega + [A_\mu, \omega]. $$
+</div>
+
+<p>Here <code>covariantDerivative</code> implements $(D_A\omega)_\mu(x) = \operatorname{fderiv}\omega\,(e_\mu) + [A_\mu(x), \omega(x)]$ for a $\mathfrak{g}$-valued $0$-form $\omega$, and <code>isYangMillsSolution</code> sums over the contracted index. The inhomogeneous equation $D_A \star F = 0$ pairs with the identically-true homogeneous equation $D_A F = 0$ — the Bianchi identity — exactly as Maxwell's two pairs do.</p>
+
+<h2>Gauge Transformations and Covariance of the Curvature</h2>
+
+<p>A local gauge transformation is a map $g : \mathbb{R}^4 \to G$. It acts on the connection by
+$$ A_\mu(x) \;\longmapsto\; A'_\mu(x) = g(x)\,A_\mu(x)\,g(x)^{-1} - \big(\partial_\mu g\big)(x)\, g(x)^{-1}. $$
+The first term is the adjoint action $\operatorname{Ad}(g)$; the second, the inhomogeneous Maurer–Cartan term $\omega_\mu = -(\partial_\mu g)\,g^{-1} \in \mathfrak{g}$, is what makes $A$ a connection rather than a tensor. To avoid requiring Lie-group calculus on $G$, the formalization abstracts both pieces: the adjoint action is packaged in a structure, and the derivative term is supplied as data.</p>
+
+<div class="thm-env thm-definition">
+An <strong>adjoint representation</strong> of $G$ on $\mathfrak{g}$ is a map $\operatorname{Ad} : G \to (\mathfrak{g} \to_L \mathfrak{g})$ into continuous linear endomorphisms satisfying $\operatorname{Ad}(g_1 g_2) = \operatorname{Ad}(g_1)\circ\operatorname{Ad}(g_2)$, $\operatorname{Ad}(1) = \mathrm{id}$, and bracket equivariance $\operatorname{Ad}(g)[X,Y] = [\operatorname{Ad}(g)X, \operatorname{Ad}(g)Y]$.
+</div>
+
+<div class="thm-env thm-definition">
+Given an adjoint representation $\operatorname{Ad}$, a gauge map $\mathrm{gauge} : \mathbb{R}^4 \to G$, a derivative term $\omega : \mathbb{R}^4 \to (\mathbb{R}^4 \to \mathfrak{g})$, and a connection $A$, the <strong>gauge transform</strong> is the connection with components $A'_\mu(x) = \operatorname{Ad}(\mathrm{gauge}(x))\big(A_\mu(x)\big) + \omega_\mu(x)$, together with a hypothesis that this combination is $C^\infty$.
+</div>
+
+<p>The deep fact, and the technical heart of the file, is that the curvature transforms <em>covariantly</em> — the inhomogeneous Maurer–Cartan term cancels, leaving only the adjoint action.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Gauge Invariance of the Yang–Mills Action).</span>
-Let $A$ be a gauge field, $g : \mathbb{R}^4 \to G$ a smooth gauge transformation, and $A^g$ the transformed gauge field. If the field strength transforms covariantly, $F^g_{\mu\nu}(x) = \operatorname{Ad}(g(x))(F_{\mu\nu}(x))$, and the trace form $\operatorname{Tr}$ is Ad-invariant, then
-$$
-S[A^g] = S[A].
-$$
+<strong>(Bleecker Thm 3.3.1.)</strong> Suppose the bracket is bilinear and skew, $\operatorname{Ad}$ intertwines the bracket, the derivative term satisfies the Maurer–Cartan equation $\partial_\mu \omega_\nu - \partial_\nu \omega_\mu + [\omega_\mu,\omega_\nu] = 0$, and $\operatorname{Ad}(g(\cdot))A(\cdot)$ obeys the Leibniz rule $\partial_\mu(\operatorname{Ad}(g)A_\nu) = \operatorname{Ad}(g)(\partial_\mu A_\nu) - [\omega_\mu, \operatorname{Ad}(g)A_\nu]$. Then
+$$ F'_{\mu\nu}(x) = \operatorname{Ad}(g(x))\big(F_{\mu\nu}(x)\big). $$
 </div>
 
 <div class="thm-proof">
-<p>
-Assuming the covariance property $F^g_{\mu\nu} = \operatorname{Ad}(g)\, F_{\mu\nu}$ (Theorem 7.1 below), we compute:
-</p>
-$$
-\operatorname{Tr}(F^{g,\mu\nu} F^g_{\mu\nu}) = \operatorname{Tr}\!\big(\operatorname{Ad}(g)(F^{\mu\nu})\cdot \operatorname{Ad}(g)(F_{\mu\nu})\big) = \operatorname{Tr}(F^{\mu\nu} F_{\mu\nu}),
-$$
-<p>
-where the second equality uses the Ad-invariance of the Killing form: $\operatorname{Tr}(\operatorname{Ad}(g)(X) \cdot \operatorname{Ad}(g)(Y)) = \operatorname{Tr}(X \cdot Y)$ for all $X, Y \in \mathfrak{g}$ and $g \in G$. Since the integrand is unchanged, $S[A^g] = S[A]$. $\square$
-</p>
+Write $F'_{\mu\nu} = \partial_\mu A'_\nu - \partial_\nu A'_\mu + [A'_\mu, A'_\nu]$ with $A'_\mu = \operatorname{Ad}(g)A_\mu + \omega_\mu$.
+
+<strong>Derivative terms.</strong> Since $A'_\nu$ is a sum, $\partial_\mu A'_\nu = \partial_\mu(\operatorname{Ad}(g)A_\nu) + \partial_\mu \omega_\nu$ by additivity of <code>fderiv</code> (the lemmas <code>hfderiv_nu</code>, <code>hfderiv_mu</code> in the proof, justified by the differentiability hypotheses <code>hAdA_diff</code>, <code>hω_diff</code>). The Leibniz hypothesis <code>hAdDerivA</code> then replaces $\partial_\mu(\operatorname{Ad}(g)A_\nu)$ by $\operatorname{Ad}(g)(\partial_\mu A_\nu) - [\omega_\mu, \operatorname{Ad}(g)A_\nu]$, and symmetrically for $\mu \leftrightarrow \nu$.
+
+<strong>Bracket term.</strong> Expanding $[A'_\mu, A'_\nu] = [\operatorname{Ad}(g)A_\mu + \omega_\mu,\, \operatorname{Ad}(g)A_\nu + \omega_\nu]$ by bilinearity gives four pieces:
+$$ [\operatorname{Ad}(g)A_\mu, \operatorname{Ad}(g)A_\nu] + [\operatorname{Ad}(g)A_\mu, \omega_\nu] + [\omega_\mu, \operatorname{Ad}(g)A_\nu] + [\omega_\mu, \omega_\nu]. $$
+The first, by bracket equivariance read backwards, is $\operatorname{Ad}(g)[A_\mu, A_\nu]$.
+
+<strong>Cancellation.</strong> Collecting everything, the terms $-[\omega_\mu, \operatorname{Ad}(g)A_\nu]$ and $+[\omega_\nu, \operatorname{Ad}(g)A_\mu]$ from the two Leibniz expansions cancel against the mixed bracket pieces $[\operatorname{Ad}(g)A_\mu, \omega_\nu] + [\omega_\mu, \operatorname{Ad}(g)A_\nu]$ once skew-symmetry $[\operatorname{Ad}(g)A_\mu, \omega_\nu] = -[\omega_\nu, \operatorname{Ad}(g)A_\mu]$ is applied. The purely-$\omega$ remainder is $\partial_\mu\omega_\nu - \partial_\nu\omega_\mu + [\omega_\mu,\omega_\nu]$, which is exactly the left side of the Maurer–Cartan equation and hence vanishes. What survives is $\operatorname{Ad}(g)\big(\partial_\mu A_\nu - \partial_\nu A_\mu + [A_\mu,A_\nu]\big) = \operatorname{Ad}(g)F_{\mu\nu}$, after pushing $\operatorname{Ad}(g)$ through the sum and difference by linearity of the continuous linear map. The bookkeeping is discharged by <code>abel</code>. $\;$
 </div>
 
-<p>
-This proof is fully machine-checked in Lean, chaining the covariance of $F$ through Ad-invariance of the Killing form. However, the proof is <em>transitively</em> incomplete: it depends on the covariance theorem below, which remains the single open sorry in the module.
-</p>
+<p>The vanishing of the Maurer–Cartan combination is not an extra assumption about the world but a flatness identity: when $\omega_\mu = -(\partial_\mu g)g^{-1}$ genuinely comes from a group-valued $g$, the structure equation $d\omega + \tfrac12[\omega,\omega] = 0$ holds automatically. Supplying it as a hypothesis is the local-trivialization way of importing that geometric fact.</p>
 
-<h2>8. Covariant Transformation of the Field Strength (Open)</h2>
+<h2>Gauge Invariance of the Action</h2>
 
-<div class="thm-open-problem" data-difficulty="hard">
-<span class="difficulty-badge">Hard</span>
-<p><strong>Open Problem: Covariant Transformation of the Field Strength.</strong></p>
+<p>Covariance of the curvature immediately yields invariance of the action, because the Killing form is $\operatorname{Ad}$-invariant.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Field Strength Gauge Covariance — Unproved).</span>
-Let $A$ be a gauge field and $g : \mathbb{R}^4 \to G$ a smooth gauge transformation with $A^g_\mu = g\, A_\mu\, g^{-1} - (\partial_\mu g)\,g^{-1}$. Then
-$$
-F^g_{\mu\nu}(x) \;=\; \operatorname{Ad}(g(x))\big(F_{\mu\nu}(x)\big) \;=\; g(x)\, F_{\mu\nu}(x)\, g(x)^{-1}.
-$$
+If $\kappa$ is $\operatorname{Ad}$-invariant, $\kappa(\operatorname{Ad}(g)X, \operatorname{Ad}(g)Y) = \kappa(X,Y)$, then $S[A'] = S[A]$ for every gauge transform $A'$ of $A$.
 </div>
 
-<p><strong>Statement in Lean:</strong> <code>theorem fieldStrength_gauge_covariant</code> — currently <code>sorry</code>.</p>
-
-<p><strong>Mathematical content.</strong> One substitutes the gauge-transformed potential $A^g_\mu = g A_\mu g^{-1} - (\partial_\mu g)g^{-1}$ into the definition $F^g_{\mu\nu} = \partial_\mu A^g_\nu - \partial_\nu A^g_\mu + [A^g_\mu, A^g_\nu]$ and simplifies. The calculation requires:</p>
-<ol>
-<li><strong>The product rule for differentiation</strong> applied to $g(x) A_\nu(x) g(x)^{-1}$, yielding terms involving $\partial_\mu g$, $\partial_\mu A_\nu$, and $\partial_\mu(g^{-1})$.</li>
-<li><strong>The identity $\partial_\mu(g^{-1}) = -g^{-1}(\partial_\mu g)g^{-1}$</strong>, which is the chain rule applied to the inversion map.</li>
-<li><strong>The Maurer–Cartan structure equation.</strong> Terms involving $(\partial_\mu g)g^{-1}$ and $(\partial_\nu g)g^{-1}$ combine via the identity
-$$
-\partial_\mu\!\big[(\partial_\nu g)g^{-1}\big] - \partial_\nu\!\big[(\partial_\mu g)g^{-1}\big] = -\big[(\partial_\mu g)g^{-1},\, (\partial_\nu g)g^{-1}\big],
-$$
-which is a form of the Maurer–Cartan equation for the left-invariant form $\theta = (dg)g^{-1}$.</li>
-<li><strong>The adjoint action identity</strong> $\operatorname{Ad}(g)([X,Y]) = [\operatorname{Ad}(g)(X), \operatorname{Ad}(g)(Y)]$, used to simplify the bracket terms.</li>
-</ol>
-
-<p><strong>Known approaches.</strong></p>
-<ul>
-<li><em>Direct component computation</em> (Bleecker [2], Thm 3.3.1; Nakahara [4], §11.1): expand all derivatives, apply the product rule systematically, collect terms, and invoke the Maurer–Cartan identity. This is the standard textbook proof and the intended approach for the formalization.</li>
-<li><em>Coordinate-free differential forms</em> (Baez and Muniain [5]): on a principal bundle, $F = dA + A \wedge A$ transforms as $F^g = \operatorname{Ad}(g)(F)$ by functoriality of the pullback and the structure equation. Elegant but requires bundle infrastructure not yet available in the formalization.</li>
-</ul>
-
-<p><strong>Difficulty assessment.</strong> The mathematical content is standard and not conceptually difficult — every textbook on gauge theory proves this identity. The formalization challenge is substantial: it requires the chain rule for maps into a Lie group (specifically $\partial_\mu(g^{-1})$), the Leibniz rule for Lie-algebra-valued products, and careful management of the bilinear bracket within the Fréchet derivative framework. The Maurer–Cartan identity itself needs a short proof from Schwarz symmetry applied to $g$. This is a <em>hard but achievable</em> sorry — the difficulty is mechanical (many term manipulations in a formal proof assistant) rather than mathematical.</p>
-
-<p><strong>Impact of resolution.</strong> Discharging this sorry would complete the proof of gauge invariance of the Yang–Mills action, making the entire classical Yang–Mills module sorry-free. This would establish, in a machine-checked setting, the foundational gauge symmetry upon which the quantization program (and the Millennium Prize problem) rests.</p>
+<div class="thm-proof">
+The two actions differ only inside the integral, so it suffices (via <code>integral_congr_ae</code>, almost-everywhere equality) to show the integrand agrees pointwise. Stripping the four index sums by <code>congr</code>/<code>ext</code> reduces the goal to a single summand. There the previous theorem rewrites both factors $F'_{\alpha\beta}$ and $F'_{\mu\nu}$ as $\operatorname{Ad}(g(x))F_{\alpha\beta}$ and $\operatorname{Ad}(g(x))F_{\mu\nu}$, whereupon $\operatorname{Ad}$-invariance of $\kappa$ gives
+$$ \kappa\big(\operatorname{Ad}(g)F_{\alpha\beta}, \operatorname{Ad}(g)F_{\mu\nu}\big) = \kappa\big(F_{\alpha\beta}, F_{\mu\nu}\big). $$
+Since the metric factors $\eta^{\mu\alpha}\eta^{\nu\beta}$ and the prefactor $-\tfrac{1}{2g^2}$ are untouched, the integrands coincide and the actions are equal. In Lean this is <code>yangMillsAction_gauge_invariant</code>, which threads the bilinearity, skew, Leibniz, and differentiability hypotheses straight into <code>fieldStrength_gauge_covariant</code>.
 </div>
 
-<h2>9. Connections to the Millennium Prize Problem</h2>
+<p>This is the formal statement of Bleecker Theorem 3.3.1 and Peskin & Schroeder Eq. (15.81): the dynamics of the gauge field do not depend on the local choice of frame. It is the precise sense in which gauge symmetry is a redundancy of description rather than a physical degree of freedom.</p>
 
-<p>
-The Yang–Mills action $S[A]$ defined in this module is the classical starting point for the problem stated by Jaffe and Witten [6] for the Clay Mathematics Institute. Their problem asks for a rigorous construction of the quantum Yang–Mills theory in four-dimensional spacetime — that is, a probability measure on a suitable space of connections (or distributional gauge fields) obtained by "making sense" of the formal path integral $\int \mathcal{D}A\, e^{-S[A]}$ — and a proof that the resulting quantum theory satisfies the Wightman axioms (or the Osterwalder–Schrader axioms in Euclidean signature) and exhibits a positive mass gap $\Delta > 0$ in the energy spectrum.
-</p>
+<h2>The Bianchi Identity</h2>
 
-<p>
-The classical theory formalized here — the action, the gauge symmetry, and the Bianchi identity — constitutes the input data for this quantization problem. In the PhysProof library's roadmap, the next steps are: (1) Wick rotation to Euclidean signature and the construction of the Euclidean action; (2) lattice discretization and the Wilson action; (3) the functional-analytic framework for the continuum limit; and (4) the spectral analysis establishing the mass gap. Each of these steps builds directly on the objects and identities formalized in this module.
-</p>
+<p>The remaining structural theorem is an identity satisfied by <em>every</em> connection — no equation of motion required. It is the curvature analogue of $d^2 = 0$ and the non-abelian generalization of the homogeneous Maxwell equations $\partial_{[\mu}F_{\nu\rho]} = 0$.</p>
 
-<h2>10. Implementation Notes</h2>
+<div class="thm-env thm-theorem">
+<strong>(Bianchi identity.)</strong> For a bilinear, skew bracket satisfying the Jacobi identity, every gauge field obeys
+$$ D_\mu F_{\nu\rho} + D_\nu F_{\rho\mu} + D_\rho F_{\mu\nu} = 0. $$
+</div>
 
-<p>
-Several design decisions in the Lean formalization merit comment for readers interested in the formalization methodology:
-</p>
+<div class="thm-proof">
+Expand each covariant derivative $D_c F_{ab} = \partial_c F_{ab} + [A_c, F_{ab}]$ and each $F_{ab} = \partial_a A_b - \partial_b A_a + [A_a, A_b]$.
 
-<p>
-<strong>Typeclass diamond avoidance.</strong> As noted above, the Lie bracket is passed as an explicit <code>ContinuousMultilinearMap ℝ</code> parameter rather than through a <code>LieRing</code> instance. This is because Lean 4's typeclass system finds two conflicting paths to <code>AddCommGroup gAlg</code> — one through <code>NormedAddCommGroup</code> (needed for calculus) and one through <code>LieRing</code> (needed for the bracket). With two non-definitionally-equal <code>AddCommGroup</code> instances, even the identity $-(-x) = x$ fails to elaborate. The explicit-parameter design is heavier in term size but completely eliminates this class of failures.
-</p>
+<strong>Differentiating the field strength (the lemma <code>fsc</code>).</strong> For indices $(a,b,c)$, the chain rule applied through the continuous bilinear bracket — packaged as <code>bracketCLM</code> and differentiated with <code>HasFDerivAt.clm_apply</code> — gives
+$$ \partial_c F_{ab} = \partial_c\partial_a A_b - \partial_c\partial_b A_a + [\partial_c A_a, A_b] + [A_a, \partial_c A_b]. $$
+The smoothness of $A$ (hence of each $\partial A_i$, via <code>ContDiff.fderiv_right</code>) supplies the requisite <code>HasFDerivAt</code> facts for the sum, difference, and bracket pieces.
 
-<p>
-<strong>Flat-space simplification.</strong> Working in $\mathbb{R}^4$ with the trivial bundle avoids the need for principal bundle infrastructure, Christoffel symbols, and coordinate charts. The Fréchet derivative <code>fderiv ℝ</code> on normed spaces serves as the partial derivative. This is physically appropriate for perturbative calculations in a fixed gauge, and the flat-space formulas are the ones that appear in standard QFT textbooks [3].
-</p>
+<strong>Second derivatives cancel (Schwarz).</strong> Summing cyclically produces six mixed second-derivative terms $\partial_c\partial_a A_b$. The helper <code>schwarz_fderiv_apply</code> — proved from <code>IsSymmSndFDerivAt</code>, the symmetry of the second Fréchet derivative for $C^\infty$ maps — lets one swap derivative directions, $\partial_\rho\partial_\nu = \partial_\nu\partial_\rho$ and cyclic, after which the six terms cancel in pairs by <code>abel</code>.
 
-<p>
-<strong>Smoothness bundling.</strong> The <code>GaugeField</code> structure bundles the $C^\infty$ proof (<code>ContDiff ℝ ⊤</code>) with the field data, ensuring that all derivative operations are well-defined without repeated smoothness hypotheses in theorem statements.
-</p>
+<strong>Cross terms cancel (skew-symmetry).</strong> Distributing the connection bracket, $[A_c, F_{ab}] = [A_c, \partial_a A_b] - [A_c, \partial_b A_a] + [A_c, [A_a, A_b]]$, produces twelve first-derivative cross terms of the form $[\partial A, A]$ and $[A, \partial A]$. Using $[\partial_c A_a, A_b] = -[A_b, \partial_c A_a]$ pairs each with its partner from a neighbouring cyclic slot, and they cancel.
+
+<strong>Bracket–bracket terms cancel (Jacobi).</strong> What remains is
+$$ [A_\mu, [A_\nu, A_\rho]] + [A_\nu, [A_\rho, A_\mu]] + [A_\rho, [A_\mu, A_\nu]], $$
+which is zero by the Jacobi identity. The proof solves the identity for the third term, substitutes, and closes with <code>abel</code>.
+</div>
+
+<p>The proof is computationally substantial — six chain-rule expansions, three Schwarz rewrites, bracket distribution, and the Jacobi closure — and the file raises <code>maxHeartbeats</code> to accommodate it. That the entire argument is purely algebraic, requiring no analytic input beyond smoothness and symmetry of mixed partials, reflects the geometric origin of the identity: $D_A F = D_A(dA + A\wedge A)$ vanishes because $F$ is itself a curvature.</p>
+
+<h2>Outlook</h2>
+
+<p>With gauge invariance and the Bianchi identity in hand, the classical foundation is complete: all six declarations are sorry-free. The natural next steps are geometric refinement — replacing the placeholder $\mathfrak{g} = \mathbb{N}\to\mathbb{R}$ with $T_1 G$ once $G$ carries a smooth structure, and lifting connections from local frames to sections of a principal bundle — and analytic deepening toward the Euler–Lagrange equation $D_A \star F = 0$, whose classical solutions (instantons, monopoles) encode non-perturbative information about the quantum theory. Beyond that lies quantization itself and the Jaffe–Witten mass-gap problem, the structure for whose existence this classical action is the indispensable starting point.</p>
 
 <h2>References</h2>
-
 <ol>
-<li>C. N. Yang and R. L. Mills, "Conservation of isotopic spin and isotopic gauge invariance," <em>Physical Review</em> <strong>96</strong> (1954), 191–195. <a href="https://doi.org/10.1103/PhysRev.96.191">doi:10.1103/PhysRev.96.191</a>.</li>
-<li>D. Bleecker, <em>Gauge Theory and Variational Principles</em>, Dover Publications. Ch. 3, 8: gauge transformations, field strength, Yang–Mills action, gauge invariance (Thm 3.3.1).</li>
-<li>M. E. Peskin and D. V. Schroeder, <em>An Introduction to Quantum Field Theory</em>, Westview Press. Eq. (15.81): Yang–Mills action in component form; Ch. 15: non-abelian gauge invariance.</li>
-<li>M. Nakahara, <em>Geometry, Topology and Physics</em>, 2nd ed., IOP Publishing. Ch. 11.1–11.3: connections, curvature, and the Bianchi identity for gauge fields.</li>
-<li>J. C. Baez and J. P. Muniain, <em>Gauge Fields, Knots and Gravity</em>, World Scientific. Part II: differential-geometric formulation of Yang–Mills equations.</li>
-<li>A. Jaffe and E. Witten, "Quantum Yang–Mills theory," Clay Mathematics Institute Millennium Prize Problem statement, 2000. <a href="https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf">PDF</a>.</li>
+<li>C. N. Yang and R. L. Mills, <em>Conservation of isotopic spin and isotopic gauge invariance</em>, Phys. Rev. <strong>96</strong> (1954), 191. <a href="https://doi.org/10.1103/PhysRev.96.191">doi:10.1103/PhysRev.96.191</a>. The original paper introducing non-abelian gauge theory.</li>
+<li>D. Bleecker, <em>Gauge Theory and Variational Principles</em>. Ch. 3, 8: gauge transformations, field strength, the Yang–Mills action, and gauge invariance (Thm 3.3.1). <a href="https://doi.org/10.1063/1.2915268">doi:10.1063/1.2915268</a>.</li>
+<li>M. E. Peskin and D. V. Schroeder, <em>An Introduction to Quantum Field Theory</em>. Eq. (15.81): the Yang–Mills action in component form; Ch. 15: non-abelian gauge invariance. <a href="https://doi.org/10.1201/9780429503559">doi:10.1201/9780429503559</a>.</li>
+<li>M. Nakahara, <em>Geometry, Topology and Physics</em>. Ch. 11.1–11.3: connections, curvature, and the Bianchi identity for gauge fields. <a href="https://doi.org/10.1201/9781315275826">doi:10.1201/9781315275826</a>.</li>
+<li>J. Baez and J. P. Muniain, <em>Gauge Fields, Knots and Gravity</em>. Part II: the differential-geometric formulation of the Yang–Mills equations. <a href="https://doi.org/10.1142/2324">doi:10.1142/2324</a>.</li>
+<li>A. Jaffe and E. Witten, <em>Quantum Yang–Mills Theory</em>, Clay Mathematics Institute Millennium Prize problem statement (2000). <a href="https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf">claymath.org</a>.</li>
+<li>G. B. Folland, <em>Quantum Field Theory: A Tourist Guide for Mathematicians</em>, AMS Surveys and Monographs 149. <a href="https://bookstore.ams.org/surv-149">bookstore.ams.org/surv-149</a>.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

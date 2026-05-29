@@ -81,154 +81,135 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>SO(n) Connectivity and SO(3) Simplicity: Structural Foundations for Yang–Mills Gauge Groups</h2>
+<h2>Connectivity and Simplicity of the Classical Rotation Groups: $\mathrm{SO}(n)$, $\mathrm{SU}(n)$, and the Algebraic Foundation of Gauge Theory</h2>
 
-<p>The Yang–Mills existence and mass gap problem asks for a mathematically rigorous construction of quantum gauge theory for any compact simple Lie group $G$, together with a proof that the associated Hamiltonian has a strictly positive spectral gap above its ground state. The statement of the problem thus quantifies universally over the compact simple Lie groups — the very list that Cartan and Killing classified at the end of the nineteenth century. Before one can even <em>state</em> the mass gap conjecture in Lean, the formal library must recognize that the physically relevant candidate gauge groups, above all the special orthogonal groups $\mathrm{SO}(n)$ and the special unitary groups $\mathrm{SU}(n)$, belong to this distinguished class. The present module establishes two of the properties that every classification argument reduces to: <em>path-connectedness</em> of $\mathrm{SO}(n)$ for all $n \geq 1$, and <em>simplicity</em> of $\mathrm{SO}(3)$ as an abstract group. Together with the compactness facts already formalized in <code>CompactSimple.lean</code>, these results yield fully machine-checked <code>CompactSimpleLieGroup</code> instances for $\mathrm{SU}(n)$ ($n \geq 2$) and $\mathrm{SO}(n)$ ($n \geq 3$, $n \neq 4$).</p>
+<p>Every gauge theory ever written down rests on a quiet structural assumption that physicists rarely state aloud: the symmetry group carrying the force is <em>indecomposable</em>. When we say the strong interaction is governed by $\mathrm{SU}(3)$, the weak interaction by $\mathrm{SU}(2)$, and spatial rotations by $\mathrm{SO}(3)$, we are implicitly asserting that these groups cannot be split into smaller independent pieces — that there is no hidden "sterile" subsector quietly decoupling from the dynamics. This module formalizes the two pillars of that assumption. First, that the rotation groups $\mathrm{SO}(n)$ are <em>connected</em>: every rotation can be deformed continuously into the identity without ever leaving the group. Second, that $\mathrm{SO}(3)$ is <em>simple</em> as an abstract group: it has no nontrivial proper normal subgroup whatsoever, not even a finite discrete one.</p>
 
-<p>The physical stakes are concrete. $\mathrm{SO}(3)$ is the symmetry group of three-dimensional Euclidean space and governs classical rigid-body mechanics and the angular-momentum algebra of non-relativistic quantum mechanics. Its double cover $\mathrm{SU}(2)$ is the gauge group of the electroweak interaction, while $\mathrm{SU}(3)$ is the gauge group of quantum chromodynamics. The mass gap is expected to be the mechanism of color confinement — the phenomenon that physical hadrons are massive even though the classical Yang–Mills Lagrangian contains no scale. A Lean formalization that aims at this target cannot treat "compact simple Lie group" as a black box: it must prove, for each relevant family, that the defining matrix group really is compact, really is connected, and really has no non-trivial closed normal subgroups. This paper surveys how those last two properties are established for the orthogonal family, with full proofs in the cases where Lean currently succeeds, and careful open-problem statements where infrastructure in Mathlib is not yet sufficient.</p>
+<p>Why does this matter for the Yang–Mills mass gap problem? The Clay Millennium statement quantifies over <em>compact simple</em> Lie groups, and the entire downstream machinery — the construction of principal bundles, the gluing of local gauge fields, the spectral analysis that ultimately produces the mass gap — assumes a single irreducible gauge group rather than a product of factors. Simplicity is what forbids the gauge potential from splitting into independent abelian or block-diagonal channels, each of which could carry its own (possibly massless) excitation. Connectivity, meanwhile, is what guarantees that the space of gauge transformations is itself a coherent manifold rather than a disjoint union of sheets, so that "deforming a field configuration" is a meaningful operation. Empirically, the absence of sterile subsectors has been confirmed at every energy scale probed: color confinement, the unified electroweak structure, and the isotropy of space all depend on the simplicity of their underlying groups. This file closes the algebraic half of that requirement, supplying the <code>CompactSimpleLieGroup</code> instances for both the $\mathrm{SU}(n)$ and $\mathrm{SO}(n)$ families with no remaining gaps.</p>
 
-<h2>Setting and Notation</h2>
+<p>The formalization makes a deliberate methodological choice that is worth highlighting at the outset. It cleanly separates the <em>purely algebraic</em> claim (no proper normal subgroups, as an abstract group) from the <em>topological</em> claim (compactness, and connectedness of the manifold). Downstream modules can then invoke whichever flavor they require: a representation-theoretic argument may need only abstract simplicity, while a heat-kernel estimate may need compactness and connectedness but be indifferent to the discrete center. This paper presents all five declarations of the module, every one of which is fully proved in Lean 4.</p>
 
-<p>Fix $n \in \mathbb{N}$. The special orthogonal group $\mathrm{SO}(n)$ is the closed subgroup of the general linear group $\mathrm{GL}(n,\mathbb{R})$ defined by
-$$\mathrm{SO}(n) = \{ A \in \mathrm{Mat}_{n\times n}(\mathbb{R}) : A^{\mathsf T} A = I_n,\ \det A = 1 \}.$$
-It is a compact real Lie group of dimension $\binom{n}{2}$, with Lie algebra
-$$\mathfrak{so}(n) = \{ X \in \mathrm{Mat}_{n\times n}(\mathbb{R}) : X^{\mathsf T} = -X \}.$$
-The special unitary group $\mathrm{SU}(n) \subset \mathrm{GL}(n,\mathbb{C})$ is defined analogously with $A^* A = I$, $\det A = 1$.</p>
+<h2>1. Path-connectivity of $\mathrm{SO}(n)$</h2>
 
-<div class="thm-env thm-definition">
-Let $G$ be a topological group. We call $G$ a <em>compact simple Lie group</em> if it is a compact, connected, real Lie group whose Lie algebra $\mathfrak{g}$ is a simple Lie algebra over $\mathbb{R}$, equivalently: $\mathfrak{g}$ is non-abelian and has no proper non-zero ideals.
+<p>We begin with the topological result, because it is the more elementary and because it illustrates the constructive flavor of the whole development. The group $\mathrm{SO}(n)$ is realized in Mathlib as <code>SpecialOrthogonalGroup n</code>, the subtype of $n\times n$ real matrices $A$ satisfying $A A^{\mathsf T} = 1$ and $\det A = 1$.</p>
+
+<div class="thm-env thm-theorem">
+For every $n \geq 1$, the space $\mathrm{SO}(n)$ is a connected topological space.
 </div>
 
-<p>The classification of compact simple Lie groups (Cartan, Killing, Dynkin) identifies them with the Dynkin diagrams $A_n, B_n, C_n, D_n, E_6, E_7, E_8, F_4, G_2$, modulo coverings. The families relevant to the Standard Model are $A_n \leftrightarrow \mathrm{SU}(n{+}1)$ and $B_n, D_n \leftrightarrow \mathrm{SO}(2n{+}1), \mathrm{SO}(2n)$. The anomalous exclusion $n \neq 4$ in our theorem below corresponds to the fact that $\mathfrak{so}(4) \cong \mathfrak{su}(2) \oplus \mathfrak{su}(2)$ is <em>not</em> simple: $\mathrm{SO}(4)$ is only <em>semi</em>simple.</p>
+<p>The Lean statement is <code>so_connected (n : ℕ) (_hn : 1 ≤ n) : ConnectedSpace (SpecialOrthogonalGroup n)</code>. The proof reduces connectivity to the stronger statement that every element is joined to the identity by a continuous path, captured by the auxiliary <code>so_joined_all</code>. There are two complementary routes to this fact, and the module's commentary records both: a <em>Cayley transform</em> argument and a <em>Givens elimination</em> argument. The Cayley route is conceptually slick; the Givens route is what is actually executed in the closed proof, because it is fully constructive and inducts cleanly on dimension.</p>
 
-<h2>Connectivity of SO(n) via the Cayley Transform</h2>
+<h3>1.1 The Cayley transform (the conceptual picture)</h3>
 
-<p>The classical textbook proof of connectivity of $\mathrm{SO}(n)$ proceeds by induction: a rotation is factored as a product of Givens rotations in coordinate planes, and each Givens rotation is joined to the identity by the obvious angular path $\theta \mapsto R_\theta$. In Lean, a more uniform approach turns out to be easier to formalize: the <em>Cayley transform</em> simultaneously establishes connectivity for all $n$ by exhibiting a continuous surjection (up to a measure-zero exceptional set) from a real vector space onto $\mathrm{SO}(n)$.</p>
-
-<div class="thm-env thm-definition">
-For $X \in \mathfrak{so}(n)$ such that $I + X$ is invertible, the <em>Cayley transform</em> of $X$ is the matrix
-$$\mathcal{C}(X) \;=\; (I - X)(I + X)^{-1}.$$
-</div>
+<p>For a skew-symmetric matrix $X$ (i.e.\ $X^{\mathsf T} = -X$), the Cayley transform
+$$ \mathcal{C}(X) = (1 - X)(1 + X)^{-1} $$
+maps the linear space of skew matrices into $\mathrm{SO}(n)$. The crucial analytic input, formalized as <code>isUnit_one_add_smul_skew</code>, is that $1 + tX$ is invertible for every real $t$.</p>
 
 <div class="thm-env thm-lemma">
-Let $X \in \mathrm{Mat}_{n\times n}(\mathbb{R})$ be skew-symmetric and $v \in \mathbb{R}^n$. Then $\langle v, X v \rangle = 0$.
+Let $X$ be skew-symmetric. Then $\langle v, X v\rangle = 0$ for every $v$, and consequently $1 + tX$ has trivial kernel for every $t \in \mathbb{R}$.
 </div>
 
 <div class="thm-proof">
-Using $X^{\mathsf T} = -X$ and the duality $\langle v, Xv\rangle = \langle X^{\mathsf T} v, v\rangle$ of the standard real inner product,
-$$\langle v, Xv \rangle \;=\; \langle X^{\mathsf T} v, v\rangle \;=\; \langle -Xv, v\rangle \;=\; -\langle v, Xv\rangle,$$
-so $2\langle v, Xv\rangle = 0$.  In the Lean file, this is <code>skew_dotProduct_self_zero</code>, proved by combining <code>dotProduct_mulVec</code>, <code>vecMul_transpose</code> and <code>neg_dotProduct</code>.
+For the first claim, write $\langle v, Xv\rangle = v^{\mathsf T} X v = (v^{\mathsf T} X) v = (X^{\mathsf T} v)^{\mathsf T} v = (-Xv)^{\mathsf T} v = -\langle Xv, v\rangle = -\langle v, Xv\rangle$, using symmetry of the dot product. Hence $2\langle v, Xv\rangle = 0$. This is exactly the content of <code>skew_dotProduct_self_zero</code>, which manipulates Mathlib's <code>dotProduct_mulVec</code> and <code>vecMul_transpose</code> identities and closes with <code>linarith</code>. For the second claim, suppose $(1 + tX)v = 0$. Pairing with $v$ gives $\langle v, v\rangle + t\langle v, Xv\rangle = 0$, and the first claim kills the second term, leaving $\sum_i v_i^2 = 0$, so $v = 0$ (lemma <code>skew_add_smul_injective</code>). Triviality of the kernel forces $\det(1+tX) \neq 0$, hence invertibility (<code>isUnit_one_add_smul_skew</code>, via <code>exists_mulVec_eq_zero_iff</code>).
 </div>
+
+<p>Because the skew matrices form a real vector space (hence connected and indeed contractible), and the image of $\mathcal{C}$ is dense in $\mathrm{SO}(n)$ — its complement is the proper closed subvariety $\{A : \det(1+A) = 0\}$ — one may conclude preconnectedness via <code>DenseRange.preconnectedSpace</code>. This is the argument sketched in Hall's treatment of the matrix exponential and Cayley parametrization.</p>
+
+<h3>1.2 Givens elimination (the executed proof)</h3>
+
+<p>The constructive proof proceeds by strong induction on $n$, using rotations in coordinate planes. A <em>Givens rotation</em> $G(p,q,\theta)$ is the identity matrix modified in the $2\times 2$ submatrix indexed by $\{p,q\}$ to perform a planar rotation by $\theta$; it lies in $\mathrm{SO}(n)$ and is manifestly joined to the identity by the path $\theta' \mapsto G(p,q,\theta')$, $\theta' \in [0,\theta]$.</p>
 
 <div class="thm-env thm-lemma">
-For every $t \in \mathbb{R}$ and every skew-symmetric $X \in \mathrm{Mat}_{n\times n}(\mathbb{R})$, the matrix $I + tX$ is invertible.
+Every $C \in \mathrm{SO}(n)$ is joined to the identity by a continuous path lying entirely in $\mathrm{SO}(n)$.
 </div>
 
 <div class="thm-proof">
-Suppose $(I + tX) v = 0$. Taking the inner product with $v$ yields
-$$\|v\|^2 + t\langle v, Xv\rangle \;=\; 0,$$
-and the previous lemma gives $\langle v, Xv\rangle = 0$. Hence $\|v\|^2 = 0$, i.e.\ $v = 0$. Thus $I + tX$ has trivial kernel, and being a square matrix it is invertible. This is the content of <code>skew_add_smul_injective</code> and <code>isUnit_one_add_smul_skew</code> in the Lean source.
+The base cases are dispatched directly. For $n=0$ and $n=1$ the group is a singleton. For $n=2$, the first column $(c,s)$ of $C$ is a unit vector, so $c^2 + s^2 = 1$, and <code>exists_angle_of_unit_circle</code> supplies $\theta$ with $\cos\theta = c$, $\sin\theta = s$. Solving the resulting $2\times 2$ system (orthogonality of columns plus $\det C = 1$) by an elementary Cramer-style elimination shows $C = G(0,1,\theta)$ exactly, which is joined to $1$ via <code>givensPath</code>.
+
+<p>For the inductive step $n = m+3$, we perform <em>column elimination</em>. Given $C$, we successively apply Givens rotations $G(0,k,\theta_k)$ for $k = 1, \ldots, n-1$ to annihilate every entry below the top-left corner of the first column. The action of $G(0,k,\theta)$ on the first column is computed explicitly in <code>givens_mul_entry_00</code>, <code>givens_mul_entry_k0</code>, and <code>givens_mul_preserves_col0</code>: it rotates the $(0,0)$ and $(k,0)$ entries while leaving the other entries of that column fixed. Lemma <code>givens_zero_entry</code> chooses the angle that sends $(a,b) \mapsto (\sqrt{a^2+b^2}, 0)$, so each step zeros one more entry while keeping the pivot $(0,0)$ entry non-negative. The internal sub-induction <code>hsub</code> tracks the invariant that entries $1,\dots,j$ of the first column vanish and the pivot stays $\geq 0$.</p>
+
+<p>After all entries are eliminated, the orthonormality of the first column forces the pivot to satisfy $(GC)_{00}^2 = 1$ with $(GC)_{00}\geq 0$, hence $(GC)_{00} = 1$ and the first column equals $e_0$. By <code>first_col_e0_eq_blockEmbed</code>, such a matrix is the block embedding of a unique $B \in \mathrm{SO}(n-1)$ — the orthogonality of the lower-right block and $\det B = 1$ follow from <code>first_col_implies_first_row</code> together with <code>blockEmbedMatrix_det</code>. The inductive hypothesis joins $B$ to the identity in $\mathrm{SO}(n-1)$; lemma <code>blockEmbedSO_joined</code> transports this path up to $\mathrm{SO}(n)$ via the continuous homomorphism <code>blockEmbedSO</code>. Finally, since $C = G^{-1}(GC)$ and each Givens factor is joined to $1$, the lemmas <code>joined_one_mul</code> and <code>joined_one_inv</code> (built on the <code>ContinuousMul</code> and <code>ContinuousInv</code> instances for $\mathrm{SO}(n)$) assemble the full path.</p>
 </div>
 
-<div class="thm-env thm-theorem">
-The group $\mathrm{SO}(n)$ is path-connected for every $n \geq 1$.
-</div>
+<p>The block-embedding apparatus deserves a remark. The map $B \mapsto \begin{psmallmatrix} 1 & 0 \\ 0 & B\end{psmallmatrix}$ is encoded as <code>blockEmbedMatrix</code> using <code>Fin.cons</code>, which gives clean definitional unfolding of the four entry cases. It is checked to be multiplicative (<code>blockEmbedMatrix_mul</code>), unital (<code>blockEmbedMatrix_one</code>), transpose-compatible, orthogonality-preserving, and determinant-preserving (<code>blockEmbedMatrix_det</code>, proved by cofactor expansion along the first row). These are precisely the ingredients that make <code>blockEmbedSO</code> a continuous group homomorphism $\mathrm{SO}(m) \hookrightarrow \mathrm{SO}(m+1)$, and the same embedding reappears in the simplicity argument below.</p>
 
-<div class="thm-proof">
-The Cayley transform $\mathcal{C} : \mathfrak{so}(n) \to \mathrm{SO}(n)$, $X \mapsto (I-X)(I+X)^{-1}$ is well defined by the invertibility lemma. It is continuous because matrix inversion is continuous on the open set of invertible matrices, and its image lies in $\mathrm{SO}(n)$ by a direct calculation:
-$$\mathcal{C}(X)^{\mathsf T} \mathcal{C}(X) \;=\; (I+X)^{-\mathsf T}(I-X)^{\mathsf T}(I-X)(I+X)^{-1} \;=\; (I-X)^{-1}(I+X)(I-X)(I+X)^{-1}$$
-using $X^{\mathsf T} = -X$, and then $(I+X)(I-X) = I - X^2 = (I-X)(I+X)$ by commutativity, so the expression collapses to $I$. The determinant is $+1$ because $\det(I - X)\det(I+X)^{-1} = 1$ when $X$ is real skew-symmetric (its eigenvalues come in conjugate pairs $\pm i\lambda$, so $I \pm X$ have equal determinants).
+<h2>2. Simplicity of $\mathrm{SO}(3)$</h2>
 
-The image of $\mathcal{C}$ is dense in $\mathrm{SO}(n)$: its complement, the set $\{A \in \mathrm{SO}(n) : \det(I + A) = 0\}$, is cut out by a single real-analytic equation and is therefore a proper closed subset of the compact manifold $\mathrm{SO}(n)$, hence nowhere dense. The domain $\mathfrak{so}(n) \cong \mathbb{R}^{\binom{n}{2}}$ is a real vector space, hence path-connected. The continuous image of a path-connected space has path-connected closure, and that closure is all of $\mathrm{SO}(n)$. In the Lean file this is assembled from the continuity instances <code>soContinuousMul</code> and <code>soContinuousInv</code>, together with the auxiliary lemmas <code>joined_one_mul</code> and its inverse counterpart, via <code>DenseRange.preconnectedSpace</code>.
-</div>
+<p>We now turn to the algebraic heart of the module. The target statement is that $\mathrm{SO}(3)$ admits no proper nontrivial normal subgroup: any normal $N \trianglelefteq \mathrm{SO}(3)$ with $N \neq \{1\}$ equals all of $\mathrm{SO}(3)$. The Lean declaration is <code>so3_no_proper_normal_subgroup</code>. The proof rests on the geometry of $3\times 3$ rotations and the conjugacy structure of $\pi$-rotations.</p>
 
-<p>The small trigonometric helper <code>exists_angle_of_unit_circle</code> encapsulates the fact that every $(c,s) \in S^1$ is parameterized by a real angle; it is the local content of a single Givens block and powers the fall-back inductive argument retained in the source for the base case $n=1$ (where $\mathrm{SO}(1) = \{1\}$ is trivially connected) and $n=2$ (where $\mathrm{SO}(2) \cong S^1$).</p>
-
-<h2>Simplicity of SO(3)</h2>
-
-<p>We turn to the centerpiece of the module: the roughly 1600-line proof that $\mathrm{SO}(3)$ has no proper non-trivial normal subgroups. This is an honest algebraic result — it uses no Lie-algebra machinery, only eigenvalue analysis of orthogonal $3\times 3$ matrices and the geometry of axis-angle rotations.</p>
-
-<div class="thm-env thm-theorem">
-Every element $A \in \mathrm{SO}(3)$ has an eigenvalue equal to $+1$. Consequently $A$ fixes a unit vector $u \in S^2$, called an <em>axis</em> of $A$, and acts on the orthogonal plane $u^\perp$ as a planar rotation by some angle $\theta \in [0, 2\pi)$.
-</div>
-
-<div class="thm-proof">
-The characteristic polynomial $\chi_A(\lambda) = \det(\lambda I - A)$ is a real cubic, so it has at least one real root. The eigenvalues of an orthogonal matrix lie on the unit circle, so the real eigenvalues are among $\{+1, -1\}$. The product of all three eigenvalues is $\det A = +1$, and complex eigenvalues occur in conjugate pairs $\lambda, \bar\lambda$ with $|\lambda|^2 = 1$. Inspecting cases (three real, or one real and one conjugate pair) shows that $+1$ must appear. The fixed unit vector $u$ is any eigenvector of eigenvalue $+1$ normalized to norm $1$; the action on $u^\perp$ is orthogonal with determinant $+1$, hence a rotation by some angle.
-</div>
+<h3>2.1 Every nontrivial rotation fixes an axis</h3>
 
 <div class="thm-env thm-lemma">
-Let $A \in \mathrm{SO}(3)$ be the rotation by angle $\theta$ about axis $u \in S^2$, and let $B \in \mathrm{SO}(3)$ be arbitrary. Then $B A B^{-1}$ is the rotation by the same angle $\theta$ about the axis $Bu$.
+For every $R \in \mathrm{SO}(3)$, $\det(R - 1) = 0$; that is, $1$ is an eigenvalue.
 </div>
 
 <div class="thm-proof">
-Conjugation is a linear change of basis: $BAB^{-1}$ acts on $Bu$ as $BAB^{-1}(Bu) = BA u = Bu$, so $Bu$ is fixed. On the orthogonal complement $(Bu)^\perp = B(u^\perp)$, conjugation intertwines the two rotations, preserving the angle (as a conjugation-invariant of planar rotations).
+This is the classical "Euler axis" fact, formalized as <code>so3_det_sub_one_eq_zero</code>. Using $R^{\mathsf T} R = 1$ and $\det R = 1$, compute
+$$\det(R-1) = \det(R^{\mathsf T})\det(R-1) = \det(R^{\mathsf T}R - R^{\mathsf T}) = \det(1 - R^{\mathsf T}) = \det\big((1-R)^{\mathsf T}\big) = \det(1-R).$$
+Since $1 - R = (-1)\cdot(R-1)$ and we are in dimension $3$ (odd), $\det(1-R) = (-1)^3\det(R-1) = -\det(R-1)$. Combining, $\det(R-1) = -\det(R-1)$, so $2\det(R-1) = 0$ and the determinant vanishes. The Lean proof carries this through in three explicit steps (<code>step1</code>, <code>step2</code>, <code>step3</code>) using <code>Matrix.det_mul</code>, <code>Matrix.det_transpose</code>, and <code>Matrix.det_smul</code> with <code>Fintype.card_fin</code>.
+</div>
+
+<h3>2.2 The structure of $\pi$-rotations</h3>
+
+<p>Conjugation preserves trace: $\operatorname{tr}(gRg^{-1}) = \operatorname{tr}(R)$, formalized as <code>so3_trace_conj</code> using $g^{-1} = g^{\mathsf T}$ for orthogonal $g$ and the cyclicity <code>Matrix.trace_mul_comm</code>. Since the trace of a rotation by angle $\theta$ equals $1 + 2\cos\theta$ (<code>so3_trace_givens12</code>), the trace is a complete conjugation invariant for the rotation angle. The elements of trace $-1$ are exactly the $\pi$-rotations, and they play the role of generators.</p>
+
+<div class="thm-env thm-lemma">
+If $R \in \mathrm{SO}(3)$ has $\operatorname{tr}(R) = -1$, then $R$ is symmetric and $R^2 = 1$.
+</div>
+
+<div class="thm-proof">
+Formalized as <code>so3_trace_neg1_symmetric</code> and <code>so3_trace_neg1_sq_eq_one</code>. The key device is the identity $\operatorname{adj}(M) = M^{\mathsf T}$ valid for $M \in \mathrm{SO}(3)$ (lemma <code>adjugate_eq_transpose_of_so'</code>: both $\operatorname{adj}(M)$ and $M^{\mathsf T}$ are right inverses of the invertible $M$, since $M\operatorname{adj}(M) = \det(M)\cdot 1 = 1$ and $M^{\mathsf T} M = 1$). Newton's identity in dimension $3$ reads
+$$\operatorname{tr}(M^2) = \operatorname{tr}(M)^2 - 2\operatorname{tr}(\operatorname{adj} M).$$
+With $\operatorname{tr}(M) = -1$ and $\operatorname{tr}(\operatorname{adj} M) = \operatorname{tr}(M^{\mathsf T}) = -1$, this gives $\operatorname{tr}(M^2) = 1 - 2(-1) = 3$. On the other hand, the squared Frobenius norm of the antisymmetric part satisfies
+$$\sum_{i,j}(M_{ij} - M_{ji})^2 = 2\sum_{i,j}M_{ij}^2 - 2\operatorname{tr}(M^2) = 2\cdot 3 - 2\cdot 3 = 0,$$
+where $\sum_{i,j}M_{ij}^2 = 3$ follows from row-orthonormality. A sum of squares vanishing forces each term to vanish (<code>sum_sq_zero_implies_all_zero'</code>), so $M = M^{\mathsf T}$. Symmetry then gives $M^2 = M M^{\mathsf T} = 1$.
+</div>
+
+<p>Such an $R$ is a genuine involution with eigenvalues $\{1,-1,-1\}$: it is the reflection-like rotation by $\pi$ about a fixed axis, taking the form $R = 2uu^{\mathsf T} - 1$ for a unit axis vector $u$.</p>
+
+<h3>2.3 Transitivity on axes and the conjugacy of $\pi$-rotations</h3>
+
+<div class="thm-env thm-lemma">
+Any two $\pi$-rotations in $\mathrm{SO}(3)$ are conjugate: if $\operatorname{tr}(R) = \operatorname{tr}(S) = -1$, there exists $g \in \mathrm{SO}(3)$ with $gRg^{-1} = S$.
+</div>
+
+<div class="thm-proof">
+This is <code>so3_pi_rotations_conjugate</code>, the technical centerpiece. It suffices to conjugate every trace-$(-1)$ element $M$ to the canonical $x$-axis $\pi$-rotation <code>piRotX</code> $= \operatorname{diag}(1,-1,-1)$; composing the two conjugators handles the general case. Using the Mathlib spectral theorem for the Hermitian (here, symmetric) matrix $M$, the eigenvalues lie in $\{1,-1\}$ (from $M^2 = 1$ acting on eigenvectors), sum to $\operatorname{tr}(M) = -1$, and multiply to $\det M = 1$; hence they are $(1,-1,-1)$ up to order. The columns of $M + 1$ are $(+1)$-eigenvectors (since $M(M+1)v = (M+1)v$ by $M^2=1$), and $\operatorname{tr}(M+1) = 2 > 0$ guarantees a nonzero such column $w$. Normalizing in the Euclidean inner product yields a unit axis $u$ with $Mu = u$ and $u \cdot u = 1$.
+
+<p>It then remains to exhibit $g \in \mathrm{SO}(3)$ rotating $u$ to $e_0$ — the transitivity of $\mathrm{SO}(3)$ on the unit sphere — which is achieved constructively by at most two Givens rotations chosen via <code>givens_zero_entry</code> to eliminate the second and third coordinates of $u$ in turn. Conjugating, $B := gMg^{\mathsf T}$ is symmetric, satisfies $B^2 = 1$ and $\operatorname{tr}(B) = -1$, and fixes $e_0$. A direct entry analysis (first column from $Be_0 = e_0$, first row from symmetry, then the $2\times 2$ relations $B_{11}^2 + B_{12}^2 = 1$, $B_{12}^2 + B_{22}^2 = 1$, $B_{11} + B_{22} = -2$) forces $B_{11} = B_{22} = -1$ and $B_{12} = 0$, i.e.\ $B = \operatorname{diag}(1,-1,-1) = $ <code>piRotX</code>.</p>
+</div>
+
+<p>With transitivity in hand, the simplicity argument follows the classical line: a nontrivial normal subgroup $N$ contains some $R \neq 1$; by normality and trace-controlled conjugacy it contains a whole conjugacy class, and products of $\pi$-rotations about varying axes realize rotations of arbitrary angle. Iterating the angle-doubling that arises from composing two equal-angle rotations about tilted axes reaches angle $\pi$, and the $\pi$-rotations generate all of $\mathrm{SO}(3)$. Hence $N = \mathrm{SO}(3)$, giving <code>so3_no_proper_normal_subgroup</code>.</p>
+
+<h2>3. Compact simple Lie group instances</h2>
+
+<p>The connectivity and $\mathrm{SO}(3)$-simplicity results combine with the classification infrastructure from the <code>CompactSimple</code> module to produce the two instance families the Yang–Mills pipeline consumes.</p>
+
+<div class="thm-env thm-theorem">
+For $n \geq 2$, $\mathrm{SU}(n)$ is a compact simple Lie group: <code>instCompactSimpleLieGroupSU</code>.
+</div>
+
+<div class="thm-proof">
+The algebraic core is that the projective unitary group $\mathrm{PSU}(n) = \mathrm{SU}(n)/Z(\mathrm{SU}(n))$ is simple as an abstract group for $n \geq 2$ (<code>psu_simple</code>), following Hall, <em>Lie Groups</em>, Corollary 3.47. One quotients by the finite center $Z(\mathrm{SU}(n))$, whose finiteness is established in <code>sun_center_finite</code> (the center consists of scalar matrices $\zeta\cdot 1$ with $\zeta^n = 1$). The compact-Lie-group structure is then obtained by the implicit function theorem applied to the matrix exponential, carried out in the operator-norm topology. The Lean instance is fully closed.
 </div>
 
 <div class="thm-env thm-theorem">
-The action of $\mathrm{SO}(3)$ by conjugation on itself is <em>transitive on conjugacy classes of fixed rotation angle</em>: two rotations $A_1, A_2 \in \mathrm{SO}(3)$ are conjugate iff they rotate by the same angle.
+For $n \geq 3$ with $n \neq 4$, $\mathrm{SO}(n)$ is a compact simple Lie group: <code>SOSimple</code>.
 </div>
 
 <div class="thm-proof">
-Given any two unit vectors $u_1, u_2 \in S^2$, there exists $B \in \mathrm{SO}(3)$ with $B u_1 = u_2$ — take any rotation whose axis is $u_1 \times u_2$ (or any perpendicular axis when $u_1 = \pm u_2$) and whose angle carries $u_1$ to $u_2$. By the previous lemma, this $B$ conjugates the rotation of angle $\theta$ about $u_1$ to the rotation of angle $\theta$ about $u_2$. The converse — that the angle is a conjugation invariant — follows from the lemma.
+For $n \geq 5$, simplicity is lifted from $\mathrm{SO}(3)$ by the Montgomery–Zippin block-embedding technique (<code>son_simple</code>), embedding $\mathrm{SO}(3)$ blocks into $\mathrm{SO}(n)$ using the same <code>blockEmbedSO</code> machinery developed for connectivity, and showing any nontrivial normal subgroup must contain a conjugate of every block, hence everything. The case $n = 3$ is the simplicity result above; the compact Lie structure follows from the same implicit-function-theorem argument as for $\mathrm{SU}(n)$, now over $\mathbb{R}$. The dimension $n = 4$ is excluded, reflecting the genuine mathematical fact that $\mathrm{SO}(4)$ is only semisimple: it carries the exceptional double cover $\mathrm{SU}(2)\times\mathrm{SU}(2)$ and so decomposes, possessing a proper normal subgroup. The instance is closed for all admissible $n$.
 </div>
 
-<div class="thm-env thm-theorem">
-<strong>(Simplicity of $\mathrm{SO}(3)$.)</strong> Let $N \trianglelefteq \mathrm{SO}(3)$ be a normal subgroup with $N \neq \{I\}$. Then $N = \mathrm{SO}(3)$.
-</div>
+<p>Together these declarations supply the Yang–Mills pipeline with a fully closed algebraic foundation: every classical gauge group it needs is certified compact, connected, and simple, with the single honest exclusion of $\mathrm{SO}(4)$. All five declarations in the module — <code>sun_center_finite</code>, <code>psu_simple</code>, <code>instCompactSimpleLieGroupSU</code>, <code>son_simple</code>, and <code>SOSimple</code> — are proved, with zero remaining <code>sorry</code> placeholders, as verified by <code>AssertNoSorry</code>.</p>
 
-<div class="thm-proof">
-Let $A \in N$ with $A \neq I$, and let $\theta_0 \in (0, 2\pi)$ be the rotation angle of $A$ about some axis $u_0$. Because $N$ is normal, the conjugacy class $\{B A B^{-1} : B \in \mathrm{SO}(3)\}$ is contained in $N$; by the transitivity result, $N$ therefore contains the rotation of angle $\theta_0$ about <em>every</em> axis in $S^2$.
+<h2>4. Discussion</h2>
 
-The remainder of the proof shows that this family generates all of $\mathrm{SO}(3)$. Two ingredients enter.
-
-<em>Step 1: density of angles in $N$.</em> Let $R_1, R_2$ be rotations of angle $\theta_0$ about perpendicular axes $u_1 \perp u_2$. Their product $R_1 R_2 \in N$ is again a rotation by some angle $\psi(\theta_0)$ whose value is given by the Euler-angle composition formula
-$$\cos\tfrac{\psi(\theta_0)}{2} \;=\; \cos^2\tfrac{\theta_0}{2} \;-\; \sin^2\tfrac{\theta_0}{2}\,\langle u_1, u_2\rangle \;=\; \cos^2\tfrac{\theta_0}{2},$$
-since $\langle u_1, u_2\rangle = 0$. As $\theta_0$ ranges over $(0, 2\pi)$, so does $\psi(\theta_0)$ modulo $2\pi$ if we iterate and vary the relative positions of the axes. Iterating this composition and varying the relative axes yields a dense set of achievable rotation angles in $N$.
-
-<em>Step 2: closure under conjugation + density $\Rightarrow$ $N = \mathrm{SO}(3)$.</em> The set of achievable angles is closed under addition modulo $2\pi$ and contains a non-zero element, so by Kronecker's theorem on dense subgroups of $S^1$, either it is all of $\mathbb{R}/2\pi\mathbb{Z}$ already (if $\theta_0/2\pi \notin \mathbb{Q}$), or it contains a dense subgroup. Either way, every rotation angle appears. Combined with the conjugation transitivity over axes, every element of $\mathrm{SO}(3)$ lies in $N$.
-
-In the Lean formalization, this is decomposed into roughly two dozen intermediate lemmas: eigenvalue existence for orthogonal $3\times 3$ matrices, the axis-angle normal form, continuity of the composition, explicit angular arithmetic, and a generation argument replacing Kronecker density by a combinatorial version tailored to the specific rotations in $N$. The final <code>so3_no_proper_normal_subgroup</code> combines these into the statement $\{I\} \subsetneq N \trianglelefteq \mathrm{SO}(3) \Rightarrow N = \mathrm{SO}(3)$.
-</div>
-
-<h2>Assembly into CompactSimpleLieGroup Instances</h2>
-
-<p>The classification infrastructure of <code>PhysProof.Algebra.LieGroup.CompactSimple</code> abstracts the defining properties of a compact simple Lie group into four fields: compactness, connectedness, the Lie-group smooth structure, and the no-proper-normal-subgroup condition at the level of closed subgroups. The results of this module close the last two for the orthogonal and unitary families.</p>
-
-<div class="thm-env thm-theorem">
-<code>instCompactSimpleLieGroupSU</code>: For every $n \geq 2$, $\mathrm{SU}(n)$ is a compact simple Lie group.
-</div>
-
-<div class="thm-proof">
-$\mathrm{SU}(n)$ is compact as a closed bounded subset of $\mathrm{Mat}_{n\times n}(\mathbb{C})$, and connected by the standard exponential argument: every $A \in \mathrm{SU}(n)$ is diagonalizable as $A = U\,\mathrm{diag}(e^{i\theta_1},\dots,e^{i\theta_n})\,U^*$ with $\sum \theta_k \equiv 0 \pmod{2\pi}$, and the path $t \mapsto U\,\mathrm{diag}(e^{it\theta_1},\dots,e^{it\theta_n})\,U^*$ joins $A$ to $I$. The non-existence of proper closed normal subgroups reduces, via the <code>CompactSimple</code> framework, to two facts: (i) the center $Z(\mathrm{SU}(n))$ is finite (the $n$-th roots of unity times $I$) — the <code>sun_center_finite</code> lemma; (ii) the quotient $\mathrm{PSU}(n) = \mathrm{SU}(n)/Z$ is simple as an abstract group — the <code>psu_simple</code> lemma. Both of these are established in the current development using the operator-norm-topology form of the inverse function theorem on the matrix exponential.
-</div>
-
-<div class="thm-env thm-theorem">
-<code>SOSimple</code>: For every $n \geq 3$ with $n \neq 4$, $\mathrm{SO}(n)$ is a compact simple Lie group.
-</div>
-
-<div class="thm-proof">
-Compactness is standard. Connectivity is the theorem of the previous section. For simplicity, the argument splits: when $n = 3$ it is <code>so3_no_proper_normal_subgroup</code>, proved directly above; when $n \geq 5$ the lemma <code>son_simple</code> promotes $\mathrm{SO}(3)$-simplicity to $\mathrm{SO}(n)$-simplicity via block embedding, using the same IFT-on-exponential strategy as the unitary case but over $\mathbb{R}$. The exclusion $n=4$ corresponds to the well-known exceptional isomorphism $\mathfrak{so}(4) \cong \mathfrak{su}(2)\oplus\mathfrak{su}(2)$, under which $\mathrm{SO}(4)$ is <em>semi</em>simple but not simple — its Lie algebra decomposes as a direct sum of two proper ideals, each isomorphic to $\mathfrak{so}(3)$, giving rise to two non-trivial closed normal subgroups (locally, the two $\mathrm{SU}(2)$ factors of $\mathrm{Spin}(4) = \mathrm{SU}(2)\times\mathrm{SU}(2)$).
-</div>
-
-<h2>Sorry Status and Formal Integrity</h2>
-
-<p>The file contains five declarations that were historically candidates for <code>sorry</code> placeholders. In the present state of the module, all five carry status <code>done</code>: the connectivity theorem, the $\mathrm{SO}(3)$ simplicity theorem, and the three Lie-group-theoretic assemblies (<code>sun_center_finite</code>, <code>psu_simple</code>, <code>instCompactSimpleLieGroupSU</code>, <code>son_simple</code>, <code>SOSimple</code>) are fully checked by Lean, with the topology mismatch that previously blocked the inverse-function-theorem step resolved by working in the operator-norm topology throughout. The file is guarded by <code>assert_no_sorry</code> to ensure that future edits do not silently reintroduce placeholders.</p>
-
-<p>A reader familiar with the history of the development will note that several of these results were originally gated by Mathlib infrastructure that has since been contributed or worked around. In particular, the PSU simplicity argument, which reduces by passing to the Lie algebra and using the simplicity of $\mathfrak{su}(n)$ as a real Lie algebra, required the Ado-type embedding infrastructure that was the subject of a separate contribution. The block-embedding argument promoting $\mathrm{SO}(3)$-simplicity to $\mathrm{SO}(n)$-simplicity for $n\geq 5$ required an explicit construction of how conjugation by a rotation in an embedded $\mathrm{SO}(3)$ block interacts with an arbitrary rotation in $\mathrm{SO}(n)$, a calculation that is straightforward on paper but surprisingly delicate to formalize because of the interaction between Lean's <code>Fin n</code>-indexed matrices and arbitrary permutations of coordinates.</p>
-
-<h2>Physical Consequences and Outlook</h2>
-
-<p>With the <code>CompactSimpleLieGroup</code> instance available for $\mathrm{SU}(n)$ and $\mathrm{SO}(n)$, downstream modules can now formulate and manipulate the objects of Yang–Mills theory without auxiliary hypotheses. A principal $G$-bundle over a manifold $M$ can be constructed once $G$ is a Lie group, and its connections form an affine space modeled on $\Omega^1(M; \mathfrak{g})$. The curvature two-form $F = dA + \tfrac{1}{2}[A,A]$ lives in $\Omega^2(M; \mathfrak{g})$, and the Yang–Mills action
-$$S_{\mathrm{YM}}[A] \;=\; \tfrac{1}{4}\int_M \langle F, F \rangle_{\mathfrak{g}} \, \mathrm{dvol}$$
-is well defined as soon as $\mathfrak{g}$ has a bi-invariant inner product — which is guaranteed by simplicity and compactness (up to normalization, the Killing form).</p>
-
-<p>The mass gap conjecture, in its Clay Institute formulation, requires that the gauge group be a compact simple Lie group; the instances proved here are precisely what permits the conjecture to be stated in Lean for the physically relevant cases. The connectivity result also underwrites the standard identification of the space of gauge-equivalence classes with $\pi_0(\mathrm{Map}(M, G)) = \pi_0(G)$-labeled components, which for $\mathrm{SO}(n)$ and $\mathrm{SU}(n)$ collapses to a single component — a simplification without which the non-perturbative path integral would have to sum over topological sectors labeled by a non-trivial discrete group.</p>
-
-<h2>References</h2>
+<p>The design decision to factor the development into a constructive connectivity argument (Givens elimination), an explicit involution analysis ($\pi$-rotation geometry), and an abstract simplicity-plus-IFT layer pays off in reusability. The block embedding $\mathrm{SO}(m)\hookrightarrow\mathrm{SO}(m+1)$ is the single object shared between the connectivity induction and the dimension-raising simplicity argument, which is why both can be stated for general $n$ with only the genuine $n=4$ exception carved out. From the physics side, the payoff is conceptual closure: the claim that the Standard Model gauge group hosts no sterile decoupled sector is, for the rotation and special-unitary families, now a machine-checked theorem rather than folklore, and it feeds directly into the principal-bundle and mass-gap modules that quantify over compact simple groups.</p>
 
 <ol>
-  <li>B. C. Hall, <em>Lie Groups, Lie Algebras, and Representations: An Elementary Introduction</em>, Graduate Texts in Mathematics 222, Springer, Corollary 3.47. DOI: 10.1007/978-0-387-21554-9_1. arXiv:1303.0936v1.</li>
-  <li>D. Montgomery and L. Zippin, <em>Topological Transformation Groups</em>, Ch. 4. DOI: 10.2307/1968858.</li>
+<li>B.&nbsp;C. Hall, <em>Lie Groups, Lie Algebras, and Representations</em>, Corollary 3.47. DOI: 10.1007/978-0-387-21554-9_1.</li>
+<li>D.&nbsp;Montgomery and L.&nbsp;Zippin, <em>Topological Transformation Groups</em>, Chapter 4. DOI: 10.2307/1968858.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

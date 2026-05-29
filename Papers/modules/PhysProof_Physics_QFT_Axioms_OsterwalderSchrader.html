@@ -81,275 +81,171 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Osterwalder–Schrader Axioms: Euclidean Quantum Field Theory from First Principles</h2>
+<h2>The Osterwalder–Schrader Axioms: Euclidean Quantum Field Theory and the Mass-Gap Criterion</h2>
 
-<p>
-Quantum field theory in Minkowski spacetime is plagued by oscillatory integrals. The unitary time evolution operator $e^{-iHt}$ generates phases that neither grow nor decay, making functional integrals over field configurations at best conditionally convergent and at worst meaningless. The stroke of genius underlying the Osterwalder–Schrader (OS) framework is to replace real time $t$ with imaginary time $\tau = it$—a procedure known as <em>Wick rotation</em>—thereby transforming the Lorentzian metric $\operatorname{diag}(-1,+1,+1,+1)$ into the Euclidean metric $\operatorname{diag}(+1,+1,+1,+1)$. Under this substitution the oscillatory propagator $e^{-iHt}$ becomes the exponentially decaying semigroup $e^{-H\tau}$, and the path integral acquires the character of a statistical-mechanical partition function weighted by a positive Boltzmann factor $e^{-S_E[\phi]}$. The Schwinger functions—Euclidean correlation functions—are then moments of a genuine probability measure on field space, amenable to the full machinery of measure theory and probability.
-</p>
+<p>Quantum field theory in its physical, Minkowski-signature form is a notoriously delicate object. The defining objects — the Wightman functions $W_n(x_1,\dots,x_n)$ — are boundary values of analytic functions, the time-evolution operator $e^{-iHt}$ is purely oscillatory, and the functional integrals that physicists write down for interacting theories oscillate violently and do not converge as Lebesgue integrals. The Osterwalder–Schrader (OS) axioms are the mathematical device that tames all of this at once. By rotating the time coordinate into the imaginary axis, $t \mapsto -i\tau$, one passes from Minkowski space with its indefinite metric $\operatorname{diag}(-1,+1,+1,+1)$ to Euclidean space $\mathbb{R}^4$ with the positive-definite metric $\operatorname{diag}(+1,+1,+1,+1)$. The oscillatory propagator $e^{-iHt}$ becomes the decaying contraction semigroup $e^{-H\tau}$, the Wightman functions become the <em>Schwinger functions</em> $S_n$, and the divergent oscillatory functional integral becomes, at least formally, a genuine probability measure on a space of field configurations.</p>
 
-<p>
-This is not merely a computational trick. Osterwalder and Schrader showed in their landmark papers [1, 2] that a set of axioms on the Schwinger functions—Euclidean covariance, reflection positivity, permutation symmetry, and cluster decomposition—is <em>equivalent</em> to the Wightman axioms for a relativistic quantum field theory in Minkowski spacetime. The crucial axiom is <strong>reflection positivity</strong> (OS2): the Euclidean time reflection $\tau \mapsto -\tau$ induces a positive-semidefinite sesquilinear form on observables localized in the future half-space $\{\tau > 0\}$, and it is this positivity that permits the reconstruction of a physical Hilbert space with a self-adjoint, positive Hamiltonian and a unitary representation of the Poincaré group.
-</p>
+<p>This module formalizes the Euclidean side of that bridge. It encodes Euclidean spacetime as Mathlib's <code>EuclideanSpace ℝ (Fin 4)</code>, defines the Schwinger $n$-point functions as distributional functionals, builds the group actions (Euclidean isometries, time reflection, permutations, spatial translations) that the axioms quantify over, and packages all five OS axioms into a single Lean structure <code>OSTheory</code>. It then states the Euclidean mass-gap criterion: exponential decay of the two-point Schwinger function in imaginary time. The significance for the Clay Millennium problem is direct. The standard rigorous route to Yang–Mills is to construct the Euclidean theory on a lattice, prove exponential clustering of correlations uniformly in the lattice spacing and volume, take a continuum limit, and then invoke the OS <em>reconstruction theorem</em> to recover a genuine Minkowski-space Wightman theory with a Hamiltonian whose spectrum has a gap. The inequality $|S_2| \le C\,e^{-\Delta|\tau_x-\tau_y|}$ formalized here is not an abstraction: it is precisely the quantity that lattice QCD Monte Carlo simulations measure when they extract hadron and glueball masses from the exponential falloff of Euclidean correlators on supercomputers.</p>
 
-<p>
-For the Clay Millennium Problem on Yang–Mills existence and mass gap, the OS framework is not optional—it is the front door. The most promising strategy is to construct Yang–Mills theory as a well-defined Euclidean measure via lattice gauge theory, prove that the resulting Schwinger functions satisfy the OS axioms (in particular, that they exhibit exponential decay of correlations, i.e., a mass gap in Euclidean signature), and then invoke the OS reconstruction theorem to recover the physical Minkowski theory. This module of PhysProof formalizes the OS axioms themselves: the definitions of Euclidean spacetime, time reflection, Schwinger functions, reflection positivity, and the full axiom structure, establishing the clean foundation on which reconstruction can build.
-</p>
+<p>Both declarations flagged for tracking in this file — the time-reflection involution and the Euclidean mass-gap predicate — are fully defined and the file is <code>assert_no_sorry</code>-clean. There are no open obligations within this module. What remains downstream, and where the Millennium problem genuinely lives, is the OS reconstruction theorem itself and the construction of a nontrivial four-dimensional Yang–Mills measure satisfying these axioms.</p>
 
-<h2>1. Euclidean Spacetime and Time Reflection</h2>
+<h2>Euclidean spacetime and the reflection involution</h2>
 
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Euclidean Spacetime).</span>
-<em>Euclidean four-dimensional spacetime</em> is the inner product space
-$$\mathbb{E}^4 := \text{EuclideanSpace}(\mathbb{R}, \operatorname{Fin} 4),$$
-that is, $\mathbb{R}^4$ equipped with the standard positive-definite inner product $\langle x, y \rangle = \sum_{i=0}^{3} x_i y_i$. A point $x \in \mathbb{E}^4$ has components $(x_0, x_1, x_2, x_3)$, where $x_0 = \tau$ is the <em>Euclidean time</em> coordinate, related to Minkowski time by $\tau = it$.
-</div>
+<p>The arena is four-dimensional Euclidean space. We write $\Lambda = \mathbb{R}^4$ with coordinates $x = (\tau, x_1, x_2, x_3)$, where $\tau = it$ is the Euclidean (imaginary) time. In the formalization this is the abbreviation</p>
 
-<p>
-In the formalization, <code>EuclideanSpace4</code> is defined as an abbreviation for Mathlib's <code>EuclideanSpace ℝ (Fin 4)</code>, which provides $\mathbb{R}^4$ as a type carrying the $L^2$-inner product space structure indexed by <code>Fin 4</code>. This is a Hilbert space (finite-dimensional, hence complete), and it comes equipped with the norm $\|x\| = \sqrt{\sum_i x_i^2}$. The crucial point is that <em>all</em> four coordinates enter with the same sign, in contrast to Minkowski space where the time component carries a relative minus sign.
-</p>
+$$\texttt{EuclideanSpace4} \;:=\; \texttt{EuclideanSpace}\ \mathbb{R}\ (\texttt{Fin }4),$$
+
+<p>which equips $\mathbb{R}^4$ with the standard $\ell^2$ inner product, exactly the positive-definite metric produced by the Wick rotation. The single most important map in the OS framework is the time-reflection involution.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Time Reflection).</span>
-The <em>Euclidean time reflection</em> is the map $\theta : \mathbb{E}^4 \to \mathbb{E}^4$ defined by
-$$\theta(\tau, x_1, x_2, x_3) = (-\tau, x_1, x_2, x_3).$$
-Equivalently, $\theta$ negates the zeroth coordinate while fixing all spatial coordinates.
+The <strong>Euclidean time reflection</strong> $\theta : \mathbb{R}^4 \to \mathbb{R}^4$ is
+$$\theta(\tau, x_1, x_2, x_3) = (-\tau,\, x_1,\, x_2,\, x_3).$$
+It negates the Euclidean time coordinate (index $0$) and fixes the three spatial coordinates. In Lean, <code>timeReflection</code> realizes this by transporting $x$ through the linear-equivalence <code>WithLp.equiv</code> to a plain function $\mathrm{Fin}\,4 \to \mathbb{R}$, updating the $0$-th component to its negation, and transporting back.
 </div>
 
-<div class="thm-proof">
-<p>
-In the Lean formalization, <code>timeReflection</code> is defined by extracting the underlying function $x : \operatorname{Fin} 4 \to \mathbb{R}$ via the equivalence <code>WithLp.equiv 2</code>, applying <code>Function.update</code> to replace the value at index $0$ with its negation, and wrapping the result back into the <code>EuclideanSpace</code> type. Concretely:</p>
+<p>The reason $\theta$ is central is that it implements, on the Euclidean side, the Minkowski operation of complex conjugation combined with time reversal. The <strong>positive-time half-space</strong></p>
 
-$$\theta(x) = e^{-1}\bigl(\operatorname{update}(e(x), 0, -(e(x)\, 0))\bigr),$$
+$$\Lambda_+ \;=\; \{\, x \in \mathbb{R}^4 : \tau = x_0 > 0 \,\}$$
 
-<p>where $e : \mathbb{E}^4 \xrightarrow{\sim} (\operatorname{Fin} 4 \to \mathbb{R})$ is the canonical equivalence. This construction is definitional and requires no proof obligations beyond type-checking.
-</p>
-</div>
+<p>(in Lean, <code>positiveHalfSpace = {x | x 0 > 0}</code>) is the home of "future-directed" observables. The OS reconstruction recovers the physical Hilbert space from functions localized in $\Lambda_+$, with $\theta$ supplying the bilinear pairing that becomes the Hilbert-space inner product. That $\theta$ is an involution and an isometry of the Euclidean metric is immediate from the definition, since negating one orthonormal coordinate preserves $\sum_i x_i^2$.</p>
 
-<p>
-The time reflection $\theta$ is an involution ($\theta^2 = \operatorname{id}$), an isometry of $\mathbb{E}^4$, and has determinant $-1$. It belongs to the orthogonal group $O(4)$ but not to $SO(4)$. These properties are elementary consequences of the definition but are important: the fact that $\theta$ is an isometry ensures that the reflected Schwinger functions remain in the same function space, while the involution property $\theta^2 = \operatorname{id}$ is essential for the algebraic structure of reflection positivity.
-</p>
+<h2>Schwinger functions and the group actions</h2>
+
+<p>The Euclidean Green's functions are the Schwinger functions.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Positive-Time Half-Space).</span>
-The <em>positive-time half-space</em> is the open subset
-$$\mathbb{E}^4_+ := \{x \in \mathbb{E}^4 \mid x_0 > 0\} \subset \mathbb{E}^4.$$
+The <strong>$n$-point Schwinger function</strong> $S_n$ is, in the idealized setting, a tempered distribution $S_n \in \mathcal{S}'(\mathbb{R}^{4n})$, formally the Euclidean correlator
+$$S_n(x_1,\dots,x_n) = \langle \phi(x_1)\cdots\phi(x_n)\rangle_E.$$
+In this formalization it is modeled, for tractability, as a functional on ordinary test functions,
+$$\texttt{SchwingerFunction } n \;:=\; \big(\,\texttt{EuclideanSpace}\ \mathbb{R}\ (\texttt{Fin }(4n)) \to \mathbb{R}\,\big) \to \mathbb{R},$$
+rather than as an element of the Schwartz dual $\mathcal{S}'(\mathbb{R}^{4n})$. The source code records this simplification explicitly; it does not alter the logical content of the axioms, only the regularity class of the objects they constrain.
 </div>
 
-<p>
-In the formalization, <code>positiveHalfSpace</code> is defined as the set <code>{x | x 0 > 0}</code>. Observables (test functions) supported in $\mathbb{E}^4_+$ are "future-directed" in Euclidean time. The reflection $\theta$ maps $\mathbb{E}^4_+$ onto the negative-time half-space $\mathbb{E}^4_- = \{x \mid x_0 < 0\}$, and the boundary $\{x_0 = 0\}$ is the fixed-point hyperplane of $\theta$. The decomposition $\mathbb{E}^4 = \mathbb{E}^4_- \cup \{x_0 = 0\} \cup \mathbb{E}^4_+$ is the Euclidean analogue of the causal decomposition of Minkowski spacetime into past, present, and future.
-</p>
+<p>Away from coincident points the Schwinger functions are genuine analytic functions — this is the chief analytic advantage of the Euclidean formulation over the distributional Wightman functions — and they are recovered from the Wightman functions by analytic continuation in the time variables.</p>
 
-<h2>2. Schwinger Functions</h2>
+<p>The axioms quantify over four group actions on test functions, each implemented in the file by decomposing an index $i \in \mathrm{Fin}(4n)$ into a block index $\lfloor i/4\rfloor \in \{0,\dots,n-1\}$ (which spacetime point) and a component index $i \bmod 4 \in \{0,1,2,3\}$ (which Euclidean coordinate):</p>
+
+<ul>
+<li><strong>Euclidean isometries</strong> <code>euclideanTransformTestFn</code>: for an orthogonal $R$ (with $RR^{\mathsf T}=I$) and a translation $a$, each block is pulled back by $x \mapsto R^{\mathsf T}(x-a)$. Since $R\in O(4)$ we have $R^{-1}=R^{\mathsf T}$, so this is the pullback by the inverse isometry.</li>
+<li><strong>Time reflection</strong> <code>reflectTestFn</code>: negates the time component of every block, applying $\theta$ to all $n$ arguments simultaneously.</li>
+<li><strong>Permutations</strong> <code>permuteTestFn</code>: a permutation $\sigma\in S_n$ rearranges the $n$ coordinate-blocks, sending the $k$-th output block to the $\sigma^{-1}(k)$-th input block.</li>
+<li><strong>Spatial cluster translations</strong> <code>translateLastBlock</code>: shifts the spatial components (indices $1,2,3$) of the last $n-k$ blocks by a vector $a\in\mathbb{R}^3$, leaving time components fixed.</li>
+</ul>
+
+<p>The support predicate <code>supportedInPositiveTime</code> records that a test function vanishes whenever any of its spacetime arguments has non-positive time, the precise localization condition required by reflection positivity.</p>
+
+<h2>The five OS axioms</h2>
+
+<p>The structure <code>OSTheory</code> packages a sequence of Schwinger functions together with the axioms. We state them in their physical form, indicating how each appears as a field of the Lean structure.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Schwinger Function).</span>
-For each $n \geq 0$, the <em>$n$-point Schwinger function</em> (or Euclidean Green's function) is a continuous linear functional
-$$S_n : \mathcal{S}(\mathbb{R}^{4n}) \longrightarrow \mathbb{R},$$
-where $\mathcal{S}(\mathbb{R}^{4n})$ denotes the Schwartz space of rapidly decreasing smooth functions on $\mathbb{R}^{4n}$.
+An <strong>Osterwalder–Schrader theory</strong> consists of a family $\{S_n\}_{n\ge 0}$ of Schwinger functions satisfying:
+<p><strong>OS0 (distributions, normalization, linearity).</strong> Each $S_n$ is a (tempered) distribution; $S_0 = 1$; and $S_n$ is $\mathbb{R}$-linear in its test-function argument:
+$$S_n(a f + b g) = a\,S_n(f) + b\,S_n(g).$$
+In the structure these are the fields <code>schwinger_zero</code> and <code>schwinger_linear</code>.</p>
+<p><strong>OS1 (Euclidean covariance).</strong> For every $R$ with $RR^{\mathsf T}=I$ and every translation $a$,
+$$S_n(T_{R,a} f) = S_n(f),$$
+the Euclidean analogue of Poincaré invariance (field <code>euclidean_covariance</code>).</p>
+<p><strong>OS2 (reflection positivity).</strong> For test functions $f_0,\dots,f_{N-1}$ supported in $\Lambda_+$ and coefficients $c_0,\dots,c_{N-1}\in\mathbb{R}$,
+$$\sum_{i,j} c_i c_j\, S_2\big((\theta f_i)\otimes f_j\big) \;\ge\; 0$$
+(field <code>reflection_positivity</code>, stated for the two-point function, which is what reconstructs the one-particle sector).</p>
+<p><strong>OS3 (permutation symmetry).</strong> For bosons, $S_n(\sigma\cdot f) = S_n(f)$ for all $\sigma\in S_n$ (field <code>permutation_symmetry</code>); the fermionic case would carry $\operatorname{sign}(\sigma)$.</p>
+<p><strong>OS4 (cluster decomposition).</strong> If $h$ factorizes as $f\otimes g$ across the first $k$ and last $n-k$ arguments, then for every $\varepsilon>0$ there is $R>0$ such that $\|a\|>R$ implies
+$$\big|\,S_n(\tau_a h) - S_k(f)\,S_{n-k}(g)\,\big| < \varepsilon$$
+(field <code>cluster_decomposition</code>), the statement of vacuum uniqueness.</p>
+<p><strong>OS0' (temperedness).</strong> A boundedness condition on $S_2$ under asymmetric time translation of its second argument (field <code>temperedness</code>), discussed below.</p>
 </div>
 
-<p>
-Physically, $S_n(x_1, \ldots, x_n)$ represents the Euclidean expectation value
-$$S_n(x_1, \ldots, x_n) = \int \phi(x_1) \cdots \phi(x_n)\, e^{-S_E[\phi]}\, \mathcal{D}\phi,$$
-where the integral is over all field configurations $\phi$ with Euclidean action $S_E$. The Schwinger functions are the Euclidean counterparts of the Wightman distributions $\mathcal{W}_n$, obtained by analytic continuation in the time variables from real to imaginary values. The key advantage is that $S_n$ is a <em>real-valued</em> distribution (for a scalar field), symmetric under permutations (for bosons), and defined via a genuine measure rather than an oscillatory integral.
-</p>
-
-<p>
-In the formalization, a <code>SchwingerFunction n</code> is modeled as a functional mapping test functions to $\mathbb{R}$. The test function space is formalized using Mathlib's <code>SchwartzMap</code>, which provides the Schwartz space $\mathcal{S}(\mathbb{R}^{d})$ with its Fréchet topology. This is a pragmatic design choice: a fully rigorous treatment would require Schwinger functions as elements of the topological dual $\mathcal{S}'(\mathbb{R}^{4n})$ equipped with the strong or weak-* topology, but Mathlib's current infrastructure for tempered distributions is sufficient for stating the axioms with genuine mathematical content.
-</p>
-
-<h2>3. The Osterwalder–Schrader Axioms</h2>
-
-<p>
-We now present the five OS axioms in their formalized form. The axioms are packaged into a single structure <code>OSTheory</code> that bundles the Schwinger functions with their required properties. The presentation follows [1, 2], adapted to the type-theoretic setting.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (OS0 — Temperedness and Linearity).</span>
-There exists a sequence of tempered distributions $\{S_n\}_{n \geq 0}$, with $S_n \in \mathcal{S}'(\mathbb{R}^{4n})$, such that each $S_n$ is a continuous linear functional on $\mathcal{S}(\mathbb{R}^{4n})$. That is, for each $n$, $S_n : \mathcal{S}(\mathbb{R}^{4n}) \to \mathbb{R}$ is $\mathbb{R}$-linear:
-$$S_n(\alpha f + \beta g) = \alpha \, S_n(f) + \beta \, S_n(g) \quad \text{for all } \alpha, \beta \in \mathbb{R},\; f, g \in \mathcal{S}(\mathbb{R}^{4n}).$$
-</div>
-
-<p>
-The linearity axiom is built into the type: in the formalization, each Schwinger function carries the structure of a linear map, so OS0 is enforced by construction rather than as a separate proof obligation.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (OS1 — Euclidean Covariance).</span>
-The Schwinger functions are covariant under the Euclidean group $E(4) = O(4) \ltimes \mathbb{R}^4$. For any rotation $R \in O(4)$ and translation $a \in \mathbb{R}^4$,
-$$S_n(Rx_1 + a, \ldots, Rx_n + a) = S_n(x_1, \ldots, x_n).$$
-In particular, the Schwinger functions are invariant under Euclidean translations and rotations.
-</div>
-
-<p>
-The Euclidean group $E(4)$ is the semidirect product of the orthogonal group $O(4)$ (rotations and reflections) with the translation group $\mathbb{R}^4$. Euclidean covariance is the Euclidean analogue of Poincaré covariance (Wightman axiom W1). Under the Wick rotation, the Lorentz group $SO(1,3)$ is analytically continued to the rotation group $SO(4) \subset O(4)$, and boosts become rotations in the $(\tau, x_i)$-planes. In the formalization, OS1 is stated as an axiom field within the <code>OSTheory</code> structure, requiring that the Schwinger function is invariant under the action of the Euclidean group on the argument points.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (OS2 — Reflection Positivity).</span>
-Let $\theta$ denote the time reflection and let $f, g \in \mathcal{S}(\mathbb{R}^4)$ be test functions supported in the positive-time half-space $\mathbb{E}^4_+$. The two-point Schwinger function satisfies
-$$S_2(\theta^* f, g) \geq 0,$$
-where $\theta^* f = f \circ \theta$ denotes the pullback of $f$ by the time reflection. More generally, for test functions $F$ supported in $(\mathbb{E}^4_+)^n$, the sesquilinear form
-$$\langle F, G \rangle_{\text{RP}} := S_{2n}(\theta^* F, G)$$
-is positive semi-definite.
-</div>
-
-<p>
-Reflection positivity is the heart of the OS framework. It is the Euclidean substitute for the positivity of the Hilbert space inner product and the spectral condition (positivity of the Hamiltonian). The intuition is as follows: consider a state created by applying a field smeared against a test function $f$ supported in the future $\{\tau > 0\}$. Its "time-reversed" partner $\theta^* f$ is supported in the past $\{\tau < 0\}$. The two-point function $S_2(\theta^* f, g)$ computes the "overlap" between the time-reversed state and the forward state, and reflection positivity asserts this overlap is non-negative—exactly as required for an inner product.
-</p>
-
-<p>
-In the formalization, reflection positivity is stated for the two-point function $S_2$. This is sufficient for reconstructing the <em>one-particle Hilbert space</em>, which is the primary object needed for establishing the mass gap. The general $n$-point reflection positivity (needed for the full Fock space reconstruction) is a natural extension but requires more sophisticated machinery for handling the combinatorics of multi-point functions.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (OS3 — Permutation Symmetry).</span>
-For a bosonic field, the Schwinger functions are symmetric under permutation of their arguments: for any permutation $\sigma \in \mathfrak{S}_n$,
-$$S_n(x_{\sigma(1)}, \ldots, x_{\sigma(n)}) = S_n(x_1, \ldots, x_n).$$
-</div>
-
-<p>
-This is the Euclidean version of locality and the spin-statistics theorem. In Minkowski space, bosonic fields commute at spacelike separation; in Euclidean space, this translates into full permutation symmetry of the Schwinger functions. For fermionic fields, one would require antisymmetry, but the present formalization focuses on the scalar (bosonic) case.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (OS4 — Cluster Decomposition).</span>
-The Schwinger functions satisfy the cluster property: as a subset of arguments is translated to spatial infinity, the $n$-point function factorizes into a product of lower-point functions. Specifically, for a spacelike translation $a = (0, \mathbf{a})$ with $|\mathbf{a}| \to \infty$,
-$$S_n(x_1, \ldots, x_k, x_{k+1} + \lambda a, \ldots, x_n + \lambda a) \xrightarrow{\lambda \to \infty} S_k(x_1, \ldots, x_k)\, S_{n-k}(x_{k+1}, \ldots, x_n).$$
-</div>
-
-<p>
-Cluster decomposition is the Euclidean incarnation of the uniqueness of the vacuum. If the vacuum were degenerate, distant experiments could remain correlated, violating the factorization property. In the OS framework, cluster decomposition ensures that the reconstructed Minkowski theory has a unique vacuum state.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (OS Theory).</span>
-An <em>Osterwalder–Schrader theory</em> is a structure $\mathcal{T} = (S, \text{OS1}, \text{OS2}, \text{OS3}, \text{OS4})$ consisting of:
-<ol style="margin-top:0.5em;">
-<li>A family of Schwinger functions $S = \{S_n\}_{n \geq 0}$ satisfying OS0 (temperedness and linearity);</li>
-<li>Euclidean covariance (OS1);</li>
-<li>Reflection positivity of $S_2$ (OS2);</li>
-<li>Bosonic permutation symmetry (OS3);</li>
-<li>Cluster decomposition (OS4).</li>
-</ol>
-</div>
-
-<p>
-In the formalization, <code>OSTheory</code> is a Lean 4 structure whose fields carry the axioms as typed propositions. Each field contains genuine mathematical content—the axioms are stated with real quantifiers over test functions, Euclidean group elements, and permutations, not as trivial placeholders. This design ensures that any instance of <code>OSTheory</code> is a mathematically meaningful Euclidean field theory.
-</p>
-
-<h2>4. The Euclidean Mass Gap</h2>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Euclidean Mass Gap).</span>
-An OS theory $\mathcal{T}$ has a <em>mass gap</em> $\Delta > 0$ in the Euclidean sense if the two-point Schwinger function, expressed via an integral kernel $K$, decays exponentially in Euclidean time separation: there exist constants $C > 0$ and $\Delta > 0$ such that
-$$|K(\tau)| \leq C \, e^{-\Delta |\tau|}$$
-for all $\tau \in \mathbb{R}$, where $K(\tau)$ represents the two-point function at Euclidean time separation $\tau$.
-</div>
-
-<div class="thm-proof">
-<p>
-In the Lean formalization, <code>OSTheory.hasMassGap</code> is defined as a proposition asserting the existence of constants $C > 0$ and $\Delta > 0$ such that the kernel $K$ of the two-point Schwinger function satisfies $|K(\tau)| \leq C \cdot e^{-\Delta |\tau|}$ for all $\tau$. The definition is a direct encoding of the exponential decay condition—it introduces no proof obligations beyond the existential quantifiers and the stated bound. The definition itself is fully verified (no <code>sorry</code>).
-</p>
-</div>
-
-<p>
-The connection between Euclidean exponential decay and the Minkowski mass gap is as follows. In the reconstructed Minkowski theory, the Hamiltonian $H$ has spectrum $\sigma(H) \subseteq \{0\} \cup [\Delta, \infty)$ if and only if the Euclidean two-point function decays as $e^{-\Delta|\tau|}$ for large $|\tau|$. This is because the Euclidean two-point function is the Laplace transform of the spectral measure:
-$$S_2(\tau) = \int_0^\infty e^{-E\tau}\, d\rho(E),$$
-and the leading exponential decay rate is controlled by the infimum of $\operatorname{supp}(\rho) \setminus \{0\}$, which is precisely the mass gap $\Delta$.
-</p>
-
-<p>
-This formulation of the mass gap is exactly what lattice gauge theory simulations measure: one computes the two-point correlation function $\langle \phi(0) \phi(\tau) \rangle$ on a finite lattice, fits the large-$\tau$ behavior to an exponential $C e^{-m\tau}$, and extracts the mass $m$ of the lightest particle. The Yang–Mills mass gap problem asks whether this exponential decay persists in the continuum limit $a \to 0$ and infinite-volume limit $L \to \infty$, with $\Delta > 0$ remaining strictly positive.
-</p>
-
-<h2>5. Reflection Positivity and the Reconstruction Program</h2>
-
-<p>
-We now discuss the deeper significance of reflection positivity and its role in the OS reconstruction theorem. This provides the conceptual bridge between the Euclidean definitions in this module and the Hilbert-space formulation of quantum field theory.
-</p>
+<p>Among these, OS2 is the load-bearing axiom and deserves a closer look, because it is the Euclidean substitute for Hilbert-space positivity.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (OS Reconstruction, Informal).</span>
-Let $\{S_n\}$ be a family of Schwinger functions satisfying axioms OS0–OS4. Then there exists a Wightman theory $(\mathcal{H}, \Omega, U, \phi)$ consisting of a separable Hilbert space $\mathcal{H}$, a vacuum vector $\Omega \in \mathcal{H}$, a unitary representation $U$ of the Poincaré group, and an operator-valued distribution $\phi$, such that the Wightman functions $\mathcal{W}_n$ are the analytic continuation of the Schwinger functions $S_n$ from Euclidean to Minkowski signature.
-</div>
-
-<p>
-The proof proceeds in several stages. First, reflection positivity defines a semi-inner product on the space of test functions supported in $\mathbb{E}^4_+$:
-$$\langle f, g \rangle_{\text{RP}} = S_2(\theta^* f, g).$$
-By OS2, this is positive semi-definite. One quotients by the null space $\mathcal{N} = \{f : \langle f, f \rangle_{\text{RP}} = 0\}$ and completes to obtain a Hilbert space $\mathcal{H}$. The Euclidean time translation semigroup $T_\tau$ (translation by $\tau > 0$ in the time direction) descends to a contraction semigroup on $\mathcal{H}$. By the Hille–Yosida theorem, this semigroup has a self-adjoint generator $H \geq 0$, which becomes the Hamiltonian of the reconstructed theory. The vacuum $\Omega$ is the image of the constant function (or, more precisely, the equivalence class of the unit in the algebra of observables). Euclidean covariance (OS1) and cluster decomposition (OS4) yield the Poincaré covariance and uniqueness of the vacuum, respectively.
-</p>
-
-<p>
-The full OS reconstruction theorem is formalized in a separate module of PhysProof (<code>OSReconstruction.lean</code>), building directly on the axiom structure defined here. The present module provides the clean axiomatic interface that reconstruction consumes.
-</p>
-
-<h2>6. Design Decisions and Formalization Notes</h2>
-
-<p>
-Several design choices in the formalization merit discussion from both mathematical and type-theoretic perspectives.
-</p>
-
-<p>
-<strong>Euclidean space as <code>EuclideanSpace ℝ (Fin 4)</code>.</strong> Mathlib's <code>EuclideanSpace</code> provides $\mathbb{R}^4$ as a type alias for <code>PiLp 2 (fun _ : Fin 4 => ℝ)</code>, inheriting the $L^2$-norm and inner product structure. This is mathematically appropriate: the Euclidean metric is the $L^2$-metric on $\mathbb{R}^4$, and the full Hilbert space structure (completeness, inner product, norm) is available from Mathlib.
-</p>
-
-<p>
-<strong>Time reflection via <code>Function.update</code>.</strong> The definition of $\theta$ uses <code>Function.update</code> to modify a single coordinate, which is Lean-idiomatic and avoids the need to define a $4 \times 4$ diagonal matrix. The equivalence <code>WithLp.equiv 2</code> mediates between the <code>EuclideanSpace</code> type and its underlying function type, which is necessary because <code>EuclideanSpace</code> is a type synonym wrapped in <code>WithLp</code> to control instance resolution for the $L^2$ norm.
-</p>
-
-<p>
-<strong>Schwinger functions as functionals on test functions.</strong> Ideally, $S_n$ would be formalized as an element of $\mathcal{S}'(\mathbb{R}^{4n})$, the topological dual of the Schwartz space, equipped with appropriate continuity bounds. The formalization uses Mathlib's <code>SchwartzMap</code> to represent the test function space, modeling Schwinger functions as functionals on this space. This provides genuine mathematical content: the test functions are smooth, rapidly decreasing, and carry the correct topology for defining tempered distributions.
-</p>
-
-<p>
-<strong>Reflection positivity for $S_2$ only.</strong> The formalization states OS2 for the two-point function rather than in full generality for all $n$. This is a deliberate pragmatic choice: the two-point reflection positivity suffices for constructing the one-particle Hilbert space and defining the mass gap, which are the immediate requirements for the Yang–Mills problem. The general $n$-point version requires a more elaborate algebraic framework (a graded algebra of test functions with a reflection-positive state) that is orthogonal to the current proof targets.
-</p>
-
-<p>
-<strong>Mass gap as exponential decay of a kernel.</strong> Rather than defining the mass gap spectrally (as a gap in $\sigma(H)$ above the vacuum), the formalization defines it in Euclidean terms as exponential decay of the two-point kernel. This is the natural definition from the Euclidean perspective and is directly measurable in lattice simulations. The equivalence between spectral gap and exponential decay follows from the Laplace-transform representation of the two-point function and is part of the reconstruction theorem, not the axioms themselves.
-</p>
-
-<h2>7. Proof Status and Verification</h2>
-
-<p>
-This module achieves full formal verification with zero open <code>sorry</code> obligations. All two declarations are proved:
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Completeness of Formalization).</span>
-Both declarations in the OS axioms module—<code>timeReflection</code> and <code>OSTheory.hasMassGap</code>—are fully verified. The time reflection is defined constructively via coordinate manipulation, and the mass gap predicate is a well-typed definitional proposition requiring no proof term beyond its statement. The <code>OSTheory</code> structure with its five axiom fields type-checks with all fields carrying real mathematical content.
+<strong>(Reflection positivity yields a pre-Hilbert structure.)</strong> Let $\mathcal{A}_+$ denote the space of (finite linear combinations of) observables localized in $\Lambda_+$. The sesquilinear form
+$$\langle F, G\rangle_{\mathrm{RP}} \;=\; \int (\theta^* F)\,G \,d\mu$$
+defined by a reflection-positive measure $\mu$ is positive semi-definite on $\mathcal{A}_+$. Quotienting $\mathcal{A}_+$ by the null space $\mathcal{N} = \{F : \langle F,F\rangle_{\mathrm{RP}} = 0\}$ and completing yields a genuine Hilbert space $\mathcal{H}$, the physical state space of the reconstructed Minkowski theory.
 </div>
 
 <div class="thm-proof">
-<p>
-The <code>timeReflection</code> definition constructs the map $\theta$ explicitly: given $x \in \mathbb{E}^4$, it extracts the underlying function via <code>WithLp.equiv</code>, updates the zeroth coordinate to its negation via <code>Function.update</code>, and reinjects into <code>EuclideanSpace4</code>. This is definitional and verified by Lean's kernel. The <code>OSTheory.hasMassGap</code> definition is a proposition (a <code>Prop</code>-valued definition) asserting the existence of decay constants; as a definition rather than a theorem, its "proof" is its well-typedness, which Lean verifies. The module passes <code>assert_no_sorry</code>, confirming that no unresolved proof obligations remain.
-</p>
+Positive semi-definiteness is exactly the hypothesis: for any $F\in\mathcal{A}_+$, $\langle F,F\rangle_{\mathrm{RP}}\ge 0$, which in the discretized form of the axiom is the statement $\sum_{i,j} c_i c_j S_2((\theta f_i)\otimes f_j)\ge 0$. The form $\langle\cdot,\cdot\rangle_{\mathrm{RP}}$ is therefore a positive semi-definite Hermitian form, and the Cauchy–Schwarz inequality $|\langle F,G\rangle_{\mathrm{RP}}|^2 \le \langle F,F\rangle_{\mathrm{RP}}\langle G,G\rangle_{\mathrm{RP}}$ holds. Consequently $\mathcal{N}$ is a linear subspace (if $\langle F,F\rangle_{\mathrm{RP}}=0$ then $\langle F,G\rangle_{\mathrm{RP}}=0$ for all $G$ by Cauchy–Schwarz), the quotient $\mathcal{A}_+/\mathcal{N}$ carries an honest positive-definite inner product, and its metric completion is the desired $\mathcal{H}$. The time-translation semigroup $e^{-H\tau}$ descends to a self-adjoint contraction semigroup on $\mathcal{H}$, whose generator $H\ge 0$ is the reconstructed Hamiltonian. The full reconstruction — including locality and Poincaré covariance of the resulting Wightman theory — is the OS reconstruction theorem and lies outside this module. $\qquad$
 </div>
 
-<h2>8. Connections and Outlook</h2>
+<p>The standalone definition <code>isReflectionPositive</code> in the file expresses OS2 directly at the level of a measure $\mu$ on field configurations $\phi : \mathbb{R}^4\to\mathbb{R}$: for every measurable $F$ depending only on the restriction $\phi|_{\Lambda_+}$,</p>
 
-<p>
-The OS axioms formalized here serve as the entry point for two critical downstream developments in PhysProof:
-</p>
+$$0 \;\le\; \operatorname{Re}\!\int \overline{F(\phi\circ\theta)}\,F(\phi)\,d\mu.$$
 
-<p>
-<strong>OS Reconstruction.</strong> The <code>OSReconstruction.lean</code> module takes an <code>OSTheory</code> as input and constructs the physical Hilbert space, Hamiltonian, and vacuum state via the reflection-positivity inner product. This is the formal version of the Osterwalder–Schrader reconstruction theorem [1, 2] and converts the Euclidean data into a Wightman theory satisfying the axioms formalized in <code>WightmanAxioms.lean</code>.
-</p>
+<p>This is the functional-integral form that lattice gauge theory verifies directly: on a reflection-symmetric lattice with a nearest-neighbour Wilson action, the transfer-matrix decomposition of the Gibbs measure makes $\langle\cdot,\cdot\rangle_{\mathrm{RP}}$ manifestly the inner product induced by a positive transfer matrix $\mathbb{T} = e^{-aH}$.</p>
 
-<p>
-<strong>Lattice gauge theory and the continuum limit.</strong> The Yang–Mills mass gap problem reduces, in the OS framework, to three steps: (i) define Yang–Mills theory on a finite lattice as a concrete probability measure (the Wilson action), (ii) take the continuum and infinite-volume limits to obtain a family of Schwinger functions, and (iii) verify that these Schwinger functions satisfy OS0–OS4 with $\Delta > 0$ in the mass gap condition. The formalized <code>OSTheory</code> structure provides the precise target that the lattice construction must hit. The exponential decay condition in <code>hasMassGap</code> is exactly the property that must survive the continuum limit.
-</p>
+<h2>The role of temperedness (OS0')</h2>
 
-<p>
-The choice to formalize the OS axioms before the reconstruction theorem follows the logical dependency: reconstruction <em>consumes</em> the axioms, so the axioms must be established first. With this module complete and fully verified, PhysProof has a clean, sorry-free axiomatic foundation for the Euclidean approach to quantum field theory.
-</p>
+<p>The temperedness field <code>temperedness</code> may look like a technicality, but it is precisely what powers the contraction estimate behind OS reconstruction. It asserts that for fixed test functions $g$ and $f$ (with $f$ supported in $\Lambda_+$), the family of values</p>
+
+$$s \;\longmapsto\; S_2\big(\,g(x)\cdot f(y_0 - s,\, y_{1,2,3})\,\big), \qquad s\ge 0,$$
+
+<p>is uniformly bounded in $s$. The subtlety is that this is an <em>asymmetric</em> time translation: the first argument is held fixed while the second is pushed forward in imaginary time. Euclidean covariance (OS1) only controls the <em>simultaneous</em> translation $S_2(T_\tau g\otimes T_\tau f) = S_2(g\otimes f)$, which is trivially bounded but useless for the iteration. The contraction property — that the OS form satisfies $\langle T_\tau f, T_\tau f\rangle \le \langle f, f\rangle$ — is proved by a Cauchy–Schwarz doubling argument that repeatedly invokes</p>
+
+$$\langle T_{2^n\tau} f, T_{2^n\tau} f\rangle = \langle f, T_{2^{n+1}\tau} f\rangle,$$
+
+<p>and closing the induction requires that the right-hand side stay bounded as $n\to\infty$. Unfolding $\langle f, T_{2^{n+1}\tau} f\rangle$ produces exactly the asymmetric form $S_2\big((f\circ\theta)(x)\cdot f(y_0 - 2^{n+1}\tau, y_{1,2,3})\big)$ bounded by OS0' with $g = f\circ\theta$. As a distribution-theoretic statement, OS0' is automatic: time translation preserves every Schwartz semi-norm, so $\{h_s\}_{s\ge 0}$ is bounded in $\mathcal{S}(\mathbb{R}^{4})$ and the continuous functional $S_2$ takes bounded values on it. Isolating it as a structure field makes the reconstruction argument self-contained.</p>
+
+<h2>The Euclidean mass gap</h2>
+
+<p>We now reach the object the Yang–Mills problem demands. In Minkowski signature the mass gap is the assertion $\sigma(H) = \{0\}\cup[\Delta,\infty)$ for some $\Delta>0$: the vacuum is isolated, and the lightest excitation has mass at least $\Delta$. Under OS reconstruction this transfers to a sharp statement about the imaginary-time decay of correlations.</p>
+
+<div class="thm-env thm-definition">
+An OS theory $\texttt{os}$ <strong>has a Euclidean mass gap $\Delta$</strong> if $\Delta > 0$ and there exist a constant $C$ and a representing kernel $K : \mathbb{R}^8 \to \mathbb{R}$ such that
+$$S_2(f) = \int_{\mathbb{R}^8} K(p)\,f(p)\,dp \quad \text{for all test } f,$$
+and $K$ decays exponentially in the Euclidean time separation:
+$$\big|K(x,y)\big| \;\le\; C\,e^{-\Delta\,|\tau_x - \tau_y|} \qquad \text{for all } x,y\in\mathbb{R}^4.$$
+This is <code>OSTheory.hasMassGap</code>. The map <code>combinePoints</code> packs a pair $(x,y)\in\mathbb{R}^4\times\mathbb{R}^4$ into the single argument $\mathbb{R}^8 = \mathbb{R}^{4\cdot 2}$ on which $S_2$ and $K$ act.
+</div>
+
+<p>The connection to the spectral gap is the following standard computation, which we record as the physical justification of the definition.</p>
+
+<div class="thm-env thm-lemma">
+<strong>(Spectral gap $\Rightarrow$ exponential decay.)</strong> Suppose the reconstructed Hamiltonian satisfies $\sigma(H) = \{0\}\cup[\Delta,\infty)$ with a unique vacuum $\Omega$. Then for a field smeared at spatial separation, the connected two-point function obeys
+$$\big|S_2^{c}(x,y)\big| \;\le\; C\,e^{-\Delta\,|\tau_x - \tau_y|}.$$
+</div>
+
+<div class="thm-proof">
+Write the Euclidean two-point function via the spectral representation of the Euclidean time evolution. With $\tau = \tau_y - \tau_x > 0$ and field operators reconstructed as $\Phi$ acting on $\mathcal{H}$,
+$$S_2^c(x,y) = \langle \Omega, \Phi(x)\, e^{-\tau H}\, \Phi(y)\,\Omega\rangle - \langle\Omega,\Phi\Omega\rangle^2 = \big\langle \Psi_x,\, e^{-\tau H}\, \Psi_y\big\rangle,$$
+where $\Psi_x = \Phi(x)\Omega - \langle\Omega,\Phi\Omega\rangle\Omega$ lies in the orthogonal complement of the vacuum, i.e.\ in the spectral subspace $\mathbf{1}_{[\Delta,\infty)}(H)\mathcal{H}$. On that subspace $\|e^{-\tau H}\| \le e^{-\Delta\tau}$, so by Cauchy–Schwarz
+$$\big|S_2^c(x,y)\big| \le \|\Psi_x\|\,\big\|e^{-\tau H}\Psi_y\big\| \le \|\Psi_x\|\,\|\Psi_y\|\,e^{-\Delta\tau} = C\,e^{-\Delta|\tau_x-\tau_y|}$$
+with $C = \sup\|\Psi_x\|\|\Psi_y\|$. Replacing $\tau$ by $|\tau_x-\tau_y|$ handles either time ordering. $\qquad$
+</div>
+
+<p>This is exactly the inequality lattice practitioners exploit in reverse: measuring the decay rate of $S_2$ as a function of Euclidean time separation reads off $\Delta$, the mass of the lightest state in the relevant channel. For Yang–Mills, that channel is the $0^{++}$ glueball, and the Monte Carlo determination of its mass is a direct numerical confirmation that the inequality formalized here holds for the lattice-regularized theory.</p>
+
+<p>The module also exposes a strengthened predicate <code>OSTheory.hasMassGapWithConstant</code> that makes the decay constant $C$ visible in the signature rather than hidden behind an existential. The motivation is the thermodynamic limit: each finite-volume theory $\texttt{os}_L$ carries its own pair $(C_L, K_L)$, and if $C_L\to\infty$ as $L\to\infty$ no limiting kernel $K_\infty$ can exist (take $C_L = 10^L$ as a cautionary example). Stating "every finite volume uses the same uniform $C_\infty$" is exactly the hypothesis a weak-$*$ compactness argument (Banach–Alaoglu) needs to extract $K_\infty$ obeying the same bound. The two predicates are related by trivial implications in both directions; the formalization records the easy direction.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(<code>hasMassGap_of_hasMassGapWithConstant</code>).</strong> For any OS theory $\texttt{os}$ and any $\Delta, C$, if $\texttt{os}$ has a mass gap with explicit constant $C$, then it has a mass gap.
+</div>
+
+<div class="thm-proof">
+Destructure the hypothesis into $0<\Delta$, $0<C$, a kernel $K$, the representation identity, and the decay bound. Discard the witness $0<C$ and repackage the remaining data $\langle 0<\Delta,\, C,\, K,\, \text{rep},\, \text{decay}\rangle$ as the existential demanded by <code>hasMassGap</code>. This is the one-line Lean proof <code>exact ⟨hΔ, C, K, hrep, hdec⟩</code>. $\qquad$
+</div>
+
+<h2>An existence witness: the trivial theory</h2>
+
+<p>To certify that the axiom set <code>OSTheory</code> is not vacuous — that some object actually inhabits it — the file constructs the <strong>trivial OS theory</strong>, the empty vacuum with no fields. Its Schwinger functions are $S_0(f) = f(0)$ and $S_n = 0$ for $n\ge 1$.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(<code>trivialOSTheory</code> satisfies all OS axioms).</strong> The assignment $S_0(f)=f(0)$, $S_n\equiv 0$ for $n\ge 1$ defines an <code>OSTheory</code>, and for every $\Delta>0$ it has a Euclidean mass gap (indeed with the explicit constant $C=1$ and kernel $K\equiv 0$).
+</div>
+
+<div class="thm-proof">
+Linearity and normalization at $n=0$ are direct ($f\mapsto f(0)$ is linear, the constant $1$ evaluates to $1$). For $n\ge 1$ every Schwinger function vanishes, so each remaining axiom holds by degenerate computation: reflection positivity reduces to $0 \le \sum_{i,j} c_ic_j\cdot 0 = 0$; permutation symmetry and Euclidean covariance equate $0=0$; cluster decomposition compares $0$ against the product $S_k(f)\cdot S_{n-k}(g)$, which is $0$ because at least one factor has positive index and hence vanishes, giving $|0-0| = 0 < \varepsilon$; temperedness is witnessed by $M=0$. For the mass gap, $K\equiv 0$ represents $S_2\equiv 0$ via $\int 0\cdot f = 0$, and $|0| = 0 \le 1\cdot e^{-\Delta|\tau_x-\tau_y|}$ since the exponential is positive. $\qquad$
+</div>
+
+<p>This witness is reused downstream: the reconstruction file's <code>Wightman_massGap_implies_OS_massGap</code> and the gauge-theory-specific <code>ymOSTheory</code> both build on the same skeleton. It is, of course, physically empty — a free vacuum with no particles. The hard content of the Millennium problem is to replace it with a measure that is genuinely interacting, four-dimensional, $SU(N)$-gauge-invariant, and still reflection-positive with a strictly positive gap. That construction is the open frontier; the present module supplies the precise target it must hit.</p>
 
 <h2>References</h2>
 
 <ol>
-<li>K. Osterwalder and R. Schrader, "Axioms for Euclidean Green's functions I," <em>Comm. Math. Phys.</em> <strong>31</strong> (1973), 83–112. <a href="https://doi.org/10.1007/BF01645738">doi:10.1007/BF01645738</a>.</li>
-<li>K. Osterwalder and R. Schrader, "Axioms for Euclidean Green's functions II," <em>Comm. Math. Phys.</em> <strong>42</strong> (1975), 281–305. <a href="https://doi.org/10.1007/BF01608978">doi:10.1007/BF01608978</a>.</li>
+<li>K. Osterwalder and R. Schrader, <em>Axioms for Euclidean Green's functions I</em>, Comm. Math. Phys. <strong>31</strong> (1973). <a href="https://doi.org/10.1007/BF01645738">doi:10.1007/BF01645738</a>.</li>
+<li>K. Osterwalder and R. Schrader, <em>Axioms for Euclidean Green's functions II</em>, Comm. Math. Phys. <strong>42</strong> (1975). <a href="https://doi.org/10.1007/BF01608978">doi:10.1007/BF01608978</a>.</li>
+<li>G. B. Folland, <em>Quantum Field Theory: A Tourist Guide for Mathematicians</em>, AMS Surveys and Monographs <strong>149</strong>. <a href="https://bookstore.ams.org/surv-149">bookstore.ams.org/surv-149</a>.</li>
+<li>R. F. Streater and A. S. Wightman, <em>PCT, Spin and Statistics, and All That</em>; R. Haag, <em>Local Quantum Physics</em>. <a href="https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that">Princeton University Press</a>, doi:10.1515/9781400884230.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

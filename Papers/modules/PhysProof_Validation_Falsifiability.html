@@ -81,282 +81,115 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Falsifiability Pattern: Formalizing Popper's Criterion in Lean 4</h2>
+<h2>Falsifiability as a Theorem: Popper's Demarcation Criterion in Lean 4</h2>
 
-<h2>1. Introduction</h2>
+<p>Every physical theory worth the name forbids something. Newtonian gravity forbids an apple from falling upward; quantum electrodynamics forbids the electron's anomalous magnetic moment from deviating from its predicted value beyond a known uncertainty; local hidden-variable theories forbid the CHSH correlation from exceeding $2$. It was Karl Popper who elevated this observation from a methodological habit to a definition of science itself: a theory is scientific precisely insofar as it makes predictions that experiment could, in principle, prove wrong. A statement compatible with every conceivable observation says nothing about the world. This module, <code>PhysProof/Validation/Falsifiability.lean</code>, takes Popper's <em>demarcation criterion</em> literally and renders it as a single Lean theorem.</p>
 
-<p>
-Karl Popper argued that the defining feature of a scientific theory is not that it can be confirmed, but that it can be <em>falsified</em> — that it makes predictions which could, in principle, be shown wrong by experiment. A theory that is compatible with every conceivable observation tells us nothing about the world. Only a theory that stakes a claim, one that says "the measurement will fall within this bound," can be tested. And when the measurement falls outside the bound, the theory is refuted.
-</p>
+<p>The mathematical content of that theorem is, deliberately, almost nothing — it is the contrapositive, the logical law of <em>modus tollens</em>, dressed in a physics-meaningful name. But the act of naming is the point. PhysProof is a library that aims to formalize physics from first principles all the way toward the Yang–Mills existence and mass gap problem, and along the way it must connect abstract mathematical structures to actual laboratory numbers. The bridge between "the theory predicts $X$" and "the experiment shows $\neg X$, therefore the theory is false" is crossed dozens of times across the library — in Bell-inequality tests, Bekenstein-bound saturation checks, Lamb-shift splittings, electron and muon $g-2$ anomalies, superconductor gap measurements, and black-hole entropy bounds. Each crossing is the same two-line logical move. By giving that move a discoverable name, <code>Measurement.falsifies</code>, the module lets a physicist who reads no Lean grep across fifteen-plus validation files and find every place where PhysProof commits itself to a refutable prediction.</p>
 
-<p>
-This paper documents the formalization of Popper's falsifiability criterion as a theorem in Lean 4 within the PhysProof library. The formalization is deliberately minimal — a one-line application of modus tollens — because the mathematical content is trivial. What is not trivial is the <em>conceptual move</em>: giving a physics-meaningful name to a rule of classical logic, thereby making the entire pattern of experimental refutation formally discoverable and mechanically checkable.
-</p>
+<p>This paper documents a module that is fully proved: zero <code>sorry</code> placeholders, nothing left open. There is no gap to flag, because the content is the naming, not the logic. What follows is therefore an exposition of why a trivial theorem deserves a careful treatment, how it composes with the <code>Measurement</code> infrastructure of the <code>Validation.Consistency</code> module, and how the included toy example serves as the canonical template every downstream falsification inherits.</p>
 
-<p>
-The module defines two theorems, <code>Measurement.falsifies</code> and <code>Measurement.falsifies'</code>, and demonstrates their use through a toy example in which a measurement with value $3.0 \pm 0.1$ is shown to violate the bound $[0, 2]$, thereby falsifying any theory that predicts consistency with that bound. The entire file is sorry-free: every theorem is fully proved. This paper therefore contains no open problems, only completed proofs — a fitting circumstance for a module whose purpose is to show that some questions admit definitive negative answers.
-</p>
+<h2>The Logic of Refutation</h2>
 
-<h2>2. Logical Foundations: Modus Tollens</h2>
-
-<p>
-The logical backbone of falsification is the inference rule known as <em>modus tollens</em>, or "the way of denying." In its propositional form:
-</p>
-
-$$
-\frac{P \implies Q \qquad \neg Q}{\neg P}
-$$
-
-<p>
-This rule is valid in classical, intuitionistic, and minimal logic alike — it requires no excluded middle, no double negation elimination, nothing beyond the definition of implication. In Lean 4's core library, it appears as the function:
-</p>
-
-$$
-\operatorname{mt} : (P \to Q) \to \neg Q \to \neg P
-$$
-
-<p>
-The proof is immediate: given $f : P \to Q$ and $h : \neg Q$, the term $h \circ f$ has type $P \to \text{False}$, which is definitionally $\neg P$. There is nothing to prove; there is only something to <em>name</em>.
-</p>
-
-<h2>3. The Falsification Theorems</h2>
-
-<h2>3.1. Measurement Consistency</h2>
-
-<p>
-The falsification pattern builds on the notion of measurement consistency defined in the <code>Consistency.lean</code> module. A measurement $m$ consists of a central value $v$ and an uncertainty $\delta \geq 0$, defining a confidence interval:
-</p>
-
-$$
-m.\text{interval} = [v - \delta,\; v + \delta]
-$$
-
-<p>
-A measurement is <em>consistent</em> with a bound $B \subseteq \mathbb{R}$ when its interval is contained in $B$:
-</p>
+<p>The deductive skeleton of an experimental refutation is the syllogism known since antiquity as <em>denying the consequent</em>. If a theory $T$ entails a prediction $P$, and observation establishes $\neg P$, then $T$ cannot hold. Symbolically,
+$$ (T \to P) \;\wedge\; \neg P \;\;\Longrightarrow\;\; \neg T. $$
+In intuitionistic logic — the logic Lean's type theory natively speaks — this implication is valid without any appeal to the law of excluded middle, because it merely composes the prediction $T \to P$ with the refutation $\neg P : P \to \bot$ to obtain $T \to \bot$, which is the definition of $\neg T$. Lean's standard library packages exactly this composition under the name <code>mt</code> (for "modus tollens"). The entire intellectual maneuver of the module is to recognize that <code>mt</code>, specialized to the case where $P$ is the proposition "measurement $m$ is consistent with bound $B$," <em>is</em> Popper's criterion.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Consistency).</span>
-A measurement $m$ is <em>consistent with</em> a bound $B \subseteq \mathbb{R}$ if
-$$
-m.\text{interval} \subseteq B.
-$$
-We write $m.\operatorname{consistentWith}(B)$ for this predicate.
+A <strong>measurement</strong> is a record $m$ carrying a central value $m.\mathrm{value} \in \mathbb{R}$, a nonnegative uncertainty $m.\mathrm{uncertainty} \geq 0$, together with provenance metadata (experiment name, source, DOI, year, physical dimension). Its <strong>interval</strong> is the closed set
+$$ m.\mathrm{interval} \;=\; [\, m.\mathrm{value} - m.\mathrm{uncertainty},\; m.\mathrm{value} + m.\mathrm{uncertainty} \,] \;\subseteq\; \mathbb{R}, $$
+and $m$ is said to be <strong>consistent with</strong> a set $B \subseteq \mathbb{R}$, written $m.\mathrm{consistentWith}\, B$, when $m.\mathrm{interval} \subseteq B$.
 </div>
 
-<p>
-For the special case $B = [a, b]$, consistency reduces to the pair of inequalities $a \leq v - \delta$ and $v + \delta \leq b$.
-</p>
+<p>The notion of consistency is supplied by the upstream module <code>PhysProof.Validation.Consistency</code>, which this file imports and on which it declares itself dependent (in the dashboard metadata, <code>blockedBy: consistency</code>). The reading is the natural one for an experimentalist: a measurement reported as $\mu \pm \sigma$ is "consistent" with a theoretical bound when its entire error bar fits inside the region the theory permits. A violation, then, is the failure of that containment — some point of the error bar escapes the allowed region.</p>
 
-<h2>3.2. The Main Theorem</h2>
+<h2>The Falsification Theorem</h2>
+
+<p>The central declaration of the module is the following, stated with the <code>Measurement</code> namespace prefix so that it is invoked in downstream code as <code>m.falsifies</code> with the measurement as an implicit receiver.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Measurement.falsifies).</span>
-Let $m$ be a measurement, let $T$ be a proposition (a "theory"), and let $B \subseteq \mathbb{R}$ be a bound. If
-$$
-T \implies m.\operatorname{consistentWith}(B)
-$$
-and
-$$
-\neg\, m.\operatorname{consistentWith}(B),
-$$
-then $\neg\, T$.
+(Falsification by measurement.) Let $m$ be a measurement, let $T$ be a proposition (a candidate theory), and let $B \subseteq \mathbb{R}$ be a bound. Suppose
+<ol>
+<li>$T \to m.\mathrm{consistentWith}\, B$ &nbsp;— the theory <em>predicts</em> consistency with the bound, and</li>
+<li>$\neg\,(m.\mathrm{consistentWith}\, B)$ &nbsp;— the experiment <em>refutes</em> that consistency.</li>
+</ol>
+Then $\neg T$: the theory is false.
 </div>
 
 <div class="thm-proof">
-<span class="thm-header">Proof.</span>
-Direct application of modus tollens. Setting $P := T$ and $Q := m.\operatorname{consistentWith}(B)$, the two hypotheses are exactly $P \to Q$ and $\neg Q$. The conclusion $\neg P$ is $\neg T$.
-$$
-\operatorname{mt}\; h_{\text{Theory}}\; h_{\text{Violation}} \;:\; \neg\, T. \qquad \square
-$$
+This is <code>mt</code> applied to the two hypotheses. Concretely, the prediction is a function $h_{\text{theory}} : T \to (m.\mathrm{consistentWith}\, B)$ and the refutation is a function $h_{\text{viol}} : (m.\mathrm{consistentWith}\, B) \to \bot$. Their composite $h_{\text{viol}} \circ h_{\text{theory}} : T \to \bot$ is, by definition of negation in Lean's type theory, a term of type $\neg T$. No classical reasoning is required.
 </div>
 
-<p>
-The Lean proof is equally terse:
-</p>
-
-<pre><code>theorem Measurement.falsifies {m : Measurement} {T : Prop} {bound : Set ℝ}
-    (hTheory : T → m.consistentWith bound)
-    (hViolation : ¬ (m.consistentWith bound)) : ¬ T :=
-  mt hTheory hViolation</code></pre>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Measurement.falsifies').</span>
-Let $m$ be a measurement, let $T$ be a proposition, and let $B \subseteq \mathbb{R}$. If
-$$
-T \implies m.\text{interval} \subseteq B
-$$
-and
-$$
-\neg\,(m.\text{interval} \subseteq B),
-$$
-then $\neg\, T$.
-</div>
-
-<div class="thm-proof">
-<span class="thm-header">Proof.</span>
-Identical to the proof of <code>Measurement.falsifies</code>. The only difference is that the predicate $m.\operatorname{consistentWith}(B)$ is replaced by the definitionally equivalent $m.\text{interval} \subseteq B$. Again: $\operatorname{mt}\; h_{\text{Theory}}\; h_{\text{Violation}}$. $\square$
-</div>
-
-<p>
-The convenience variant <code>falsifies'</code> exists because hypotheses sometimes arrive in the "interval subset" form rather than the named <code>consistentWith</code> wrapper. Both are logically identical, but having both names available prevents the need for unfolding definitions at the call site.
-</p>
-
-<h2>4. Toy Falsification: An End-to-End Example</h2>
-
-<p>
-To demonstrate that the falsification pattern composes correctly with concrete measurements, the module constructs a toy example. Consider a measurement:
-</p>
-
-$$
-m = (v, \delta) = (3,\; 0.1), \qquad m.\text{interval} = [2.9,\; 3.1].
-$$
-
-<p>
-We wish to falsify any theory $T$ that predicts $m.\operatorname{consistentWith}([0, 2])$, i.e., that the interval $[2.9, 3.1]$ is contained in $[0, 2]$.
-</p>
-
-<h2>4.1. The Violation Lemma</h2>
+<p>A convenience variant, <code>Measurement.falsifies'</code>, accepts the prediction and refutation phrased directly in terms of the interval inclusion $m.\mathrm{interval} \subseteq B$ rather than through the <code>consistentWith</code> wrapper. Because <code>consistentWith</code> is <em>definitionally</em> the interval inclusion, the two forms are interchangeable; the primed variant exists only so that downstream proofs whose hypotheses already speak of intervals need not insert an explicit unfolding step. Its proof is identical: <code>mt</code> on the interval-level hypotheses.</p>
 
 <div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (toy_violates).</span>
-The toy measurement $m = (3, 0.1)$ is not consistent with the bound $[0, 2]$:
-$$
-\neg\, m.\operatorname{consistentWith}([0, 2]).
-$$
+<code>Measurement.falsifies'</code> is logically equivalent to <code>Measurement.falsifies</code>, and each is derivable from the other by the definitional unfolding $m.\mathrm{consistentWith}\, B \;\equiv\; m.\mathrm{interval} \subseteq B$.
 </div>
 
 <div class="thm-proof">
-<span class="thm-header">Proof.</span>
-By the characterization of consistency with a closed interval $[a, b]$, we have
-$$
-m.\operatorname{consistentWith}([0, 2]) \iff 0 \leq v - \delta \;\wedge\; v + \delta \leq 2.
-$$
-To show the negation, it suffices to show that the second conjunct fails whenever the first holds (or unconditionally). We push the negation inward:
-$$
-\neg\,(0 \leq 2.9 \;\wedge\; 3.1 \leq 2) \;\longleftarrow\; \neg\,(3.1 \leq 2).
-$$
-Since $3.1 > 2$, the inequality $3.1 \leq 2$ is false. The Lean proof unfolds the definitions and applies <code>norm_num</code> to dispatch the arithmetic. $\square$
+Since the two propositions $m.\mathrm{consistentWith}\, B$ and $m.\mathrm{interval} \subseteq B$ reduce to the same term, the hypothesis types of <code>falsifies</code> and <code>falsifies'</code> are judgmentally equal. Substituting one for the other in the statement and proof of either theorem yields the other verbatim. There is no proof obligation beyond definitional reduction, which the kernel performs automatically.
 </div>
 
-<p>
-With the violation established, the end-to-end falsification follows by a single application of the main theorem:
-</p>
+<h2>Why Name a One-Liner? Design Decision D-07</h2>
+
+<p>A skeptic might ask why the library does not simply write <code>mt hTheory hViolation</code> at each of its fifteen call sites and dispense with the wrapper entirely. The answer is recorded as design decision <strong>D-07</strong>: <code>falsifies</code> is a named wrapper around <code>mt</code>, deliberately <em>not</em> a re-derived manual proof. Three considerations drive this choice.</p>
+
+<p>First, <strong>discoverability</strong>. The string <code>mt</code> is logical infrastructure; it appears in proofs across all of mathematics and carries no physical signal. The string <code>falsifies</code> is unique to PhysProof's experimental commitments. A physicist auditing what the library claims the world cannot do can search for <code>falsifies</code> and read off the complete list of forbidden outcomes. The name is documentation that the type-checker enforces.</p>
+
+<p>Second, <strong>intent</strong>. A named theorem with a docstring stating the Popperian reading makes the <em>physics</em> meaning of each refutation explicit at the call site. The reader of <code>m.falsifies hPredicts hMeasured</code> learns that an experiment has falsified a theory; the reader of <code>mt hPredicts hMeasured</code> learns only that some implication's antecedent has been denied.</p>
+
+<p>Third, <strong>uniformity of the discharge pattern</strong>. Because every downstream test routes through the same wrapper, they all share an identical two-line proof skeleton: state the prediction $T \to m.\mathrm{consistentWith}\, B$, prove the violation $\neg(m.\mathrm{consistentWith}\, B)$, and apply <code>falsifies</code>. The cognitive cost of writing the sixteenth falsification is zero, because it is structurally the fifteenth. This is the sense in which a trivial theorem can be a "workhorse."</p>
+
+<p>A second design decision, <strong>D-09</strong>, records that Phase 1 of the library keeps this module independent of <code>BellTheorem.lean</code>: the falsification pattern is established as a standalone, physics-agnostic logical tool before any specific physical content (such as the CHSH inequality) is layered on top. This ordering ensures that the demarcation machinery cannot accidentally smuggle in assumptions from the very theories it is meant to test.</p>
+
+<h2>The Toy Falsification Pipeline</h2>
+
+<p>The substantive code in the file is not the wrapper but the worked example that exercises it end to end. It constructs a fictitious measurement, proves it violates a fictitious bound, and closes the refutation loop — establishing the template every real test imitates.</p>
+
+<div class="thm-env thm-definition">
+The <strong>toy measurement</strong> is the dimensionless record with central value $3$ and uncertainty $\tfrac{1}{10}$, hence interval $[2.9,\, 3.1]$. The nonnegativity of its uncertainty is discharged by <code>norm_num</code>.
+</div>
+
+<p>The bound chosen for the demonstration is the closed interval $[0, 2]$. Visibly, the error bar $[2.9, 3.1]$ does not fit inside $[0, 2]$ — its lower endpoint $2.9$ already exceeds the upper endpoint $2$ of the bound. The toy theorem makes this rigorous.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (End-to-End Falsification).</span>
-For any proposition $T$, if $T$ implies that the toy measurement is consistent with $[0, 2]$, then $\neg\, T$.
+The toy measurement is <em>not</em> consistent with $[0, 2]$:
+$$ \neg\big(\, \mathrm{toyMeasurement}.\mathrm{consistentWith}\, [0,2] \,\big). $$
 </div>
 
 <div class="thm-proof">
-<span class="thm-header">Proof.</span>
-Apply <code>Measurement.falsifies</code> to the hypothesis $h_{\text{Theory}} : T \to m.\operatorname{consistentWith}([0,2])$ and the lemma $\text{toy\_violates} : \neg\, m.\operatorname{consistentWith}([0,2])$. $\square$
+By the characterization lemma <code>consistentWith_Icc_iff</code> from the <code>Consistency</code> module, consistency of a measurement with a closed interval $[a,b]$ is equivalent to the pair of scalar inequalities
+$$ a \le \mathrm{value} - \mathrm{uncertainty} \quad\text{and}\quad \mathrm{value} + \mathrm{uncertainty} \le b. $$
+Rewriting the goal by this equivalence and pushing the negation inward (<code>push_neg</code>) reduces the claim to: it is not the case that both $0 \le 2.9$ and $3.1 \le 2$ hold. After supplying the (true) first conjunct, the residual obligation is the false inequality $3 + \tfrac{1}{10} \le 2$, i.e. $3.1 \le 2$, whose negation <code>norm_num</code> establishes by direct numerical computation. Hence the containment fails.
 </div>
 
-<p>
-The module also includes an alternative formulation that avoids the <code>consistentWith</code> wrapper entirely, proving directly that it is not the case that every $x \in [2.9, 3.1]$ satisfies $x \leq 2$. The witness is $x = 3.0$, which lies in the interval (since $3 - 0.1 \leq 3 \leq 3 + 0.1$) and satisfies $3 > 2$.
-</p>
+<p>With prediction and refutation in hand, the file states the payoff as an anonymous example:</p>
 
-<h2>5. Discussion</h2>
+<div class="thm-env thm-theorem">
+For every proposition $T$, if $T$ predicts that the toy measurement is consistent with $[0,2]$, then $\neg T$. In Lean: <code>Measurement.falsifies hTheory toy_violates</code> closes the goal.
+</div>
 
-<h2>5.1. Why Formalize the Obvious?</h2>
+<p>This is the complete falsification pipeline in miniature: construct a measurement, prove it violates a bound, and conclude that any theory entailing the violated prediction is false. The file also includes a complementary formulation phrased as an explicit universally-quantified negation — that it is <em>not</em> true that every point of the interval satisfies $x \le 2$ — discharged by exhibiting the witness $x = 3$ (the central value, which lies in the interval by <code>value_mem_interval</code>) together with the arithmetic fact $3 > 2$. This second phrasing illustrates that the same physical refutation can be expressed either as the failure of a set inclusion or as the existence of a forbidden witness, and that PhysProof can produce either on demand.</p>
 
-<p>
-A mathematician confronted with this module may object: "This is just modus tollens. Why give it a name?" The answer is that formalization serves purposes beyond mathematical novelty. Three in particular:
-</p>
+<h2>From Toy to Laboratory: How the Pattern Scales</h2>
 
-<p>
-<strong>Discoverability.</strong> A physicist browsing the PhysProof codebase can search for "falsif" and land on a theorem whose type signature reads like a sentence: <em>if a theory predicts consistency, and consistency is violated, then the theory is false.</em> The name <code>Measurement.falsifies</code> carries semantic weight that <code>mt</code> does not.
-</p>
+<p>The downstream validation files replace the toy numbers with real ones and the toy bound with a genuine theoretical prediction. In the Bell test, $m$ becomes a CHSH correlation measurement and $B$ becomes the local-hidden-variable bound $[-2, 2]$; an observed value exceeding $2$ (with error bar clear of it) falsifies local realism via the very same <code>falsifies</code> call. In the Bekenstein test, $B$ encodes the information-entropy bound $S \le 2\pi k_B R E / \hbar c$, and a super-saturating measurement would falsify the offending theory. The Lamb-shift, electron-$g{-}2$, and muon-$g{-}2$ tests follow the identical template against Dirac degeneracy and QED predictions respectively. In each case the logical core is unchanged; only the physics inhabiting $m$, $T$, and $B$ differs.</p>
 
-<p>
-<strong>Compositionality.</strong> Downstream modules — such as the Bell inequality test or the Bekenstein bound test — will invoke <code>Measurement.falsifies</code> as a building block. Having a named theorem with a physics-meaningful signature makes these downstream proofs self-documenting. The proof term <code>Measurement.falsifies hTheory hViolation</code> reads as a narrative: "the theory predicted consistency; the experiment showed violation; therefore the theory is refuted."
-</p>
+<p>It is worth being precise about what these tests do and do <em>not</em> assert. PhysProof does not claim that local hidden variables, or Dirac degeneracy, are false as a matter of formalized fact — that would require formalizing the empirical measurement itself as a theorem, which no proof assistant can do, since measurements are contingent facts about the world rather than mathematical truths. What the library formalizes is the <em>conditional</em>: <em>were</em> the measurement to fall outside the bound, the theory <em>would</em> be refuted. The empirical premise enters as a hypothesis, supplied by the experimentalist. The toy example makes this structure transparent by choosing numbers ($3.0 \pm 0.1$ against $[0,2]$) where the violation is a provable arithmetic fact, so that the conditional collapses into an unconditional refutation of the toy theory.</p>
 
-<p>
-<strong>Precision.</strong> Popper's falsifiability criterion is often invoked loosely in philosophical discussions. Here it is exact. There are no p-values, no confidence levels, no Bayesian priors. The measurement either lies in the predicted set or it does not. Consistency is set containment; violation is its negation; falsification is modus tollens. The formalization strips away every ambiguity.
-</p>
+<h2>Lakatos and the Growing List of Commitments</h2>
 
-<h2>5.2. Scope and Limitations</h2>
+<p>Popper's criterion, taken alone, is binary: a theory either forbids something or it does not. Imre Lakatos refined this into a dynamic picture of <em>research programmes</em> that are progressive when they predict and confirm novel facts, and degenerative when they survive only by accumulating ad hoc rescues. PhysProof's architecture embodies the Lakatosian view at the level of software: each validation file adds one more forbidden outcome to the library's growing list of commitments, and the dependency graph (with <code>falsifies</code> blocking <code>bell_test</code>, <code>bekenstein_test</code>, the two $g-2$ tests, the Lamb-shift test, the superconductor test, and the black-hole test) makes that list machine-checkable and machine-discoverable.</p>
 
-<p>
-The falsification pattern as formalized here operates in an idealized setting. Several features of real experimental physics are absent:
-</p>
+<p>A research programme formalized this way cannot be degenerative in Lakatos's pejorative sense without that degeneration being visible: every rescue would have to appear as a new hypothesis weakening some prediction, and the type-checker would record exactly which falsification it disarms. The discoverability that motivated design decision D-07 thus serves not only the convenience of readers but the epistemic hygiene of the whole project. The single named contrapositive is the hinge on which PhysProof's status as a genuinely refutable — and therefore genuinely scientific — formalization turns.</p>
 
-<p>
-<strong>Statistical inference.</strong> Real measurements come with statistical uncertainties, systematic errors, and confidence intervals whose boundaries are themselves uncertain. The model used here — a deterministic interval $[v - \delta, v + \delta]$ — represents a worst-case (or guaranteed-coverage) uncertainty model, not a probabilistic one. Extending to statistical falsification (e.g., hypothesis testing with significance levels) would require probability theory, which lies in later phases of PhysProof.
-</p>
+<h2>Conclusion</h2>
 
-<p>
-<strong>Theory refinement.</strong> When a measurement violates a prediction, working physicists rarely conclude "$T$ is false" and discard the theory entirely. More often, they refine $T$, adjust auxiliary assumptions, or question the measurement apparatus. The Duhem–Quine thesis holds that one can always save a theory by modifying auxiliary hypotheses. The formalization sidesteps this by treating $T$ as a single proposition rather than a conjunction of core theory and auxiliary assumptions. This is a deliberate simplification for Phase 1.
-</p>
-
-<p>
-<strong>Multiple measurements.</strong> A single anomalous measurement rarely suffices to overturn a theory. The sociology of science demands replication. The formalization captures the <em>logical</em> structure of a single falsification event, not the full epistemological process of theory rejection.
-</p>
-
-<h2>5.3. Design Decisions</h2>
-
-<p>
-Two design decisions merit comment. First, <code>falsifies</code> is implemented as a <em>named wrapper</em> around <code>mt</code>, not as a manually constructed proof term. This is deliberate: the module's value lies in the name and type signature, not in a novel proof technique. Wrapping <code>mt</code> ensures that the proof is trivially correct and will never break under library changes.
-</p>
-
-<p>
-Second, the module is kept independent of the Bell inequality test (<code>BellTheorem.lean</code>) and other downstream consumers. This separation ensures that the falsification pattern can be used in any measurement context — quantum mechanics, general relativity, thermodynamics — without importing domain-specific machinery. The pattern is purely logical; the physics enters only at the call site.
-</p>
-
-<h2>6. Formal Summary</h2>
-
-<p>
-The following table summarizes the formal content of the module:
-</p>
-
-<table style="border-collapse: collapse; margin: 1em auto;">
-<tr style="border-bottom: 2px solid #333;">
-<th style="padding: 6px 16px; text-align: left;">Declaration</th>
-<th style="padding: 6px 16px; text-align: left;">Type</th>
-<th style="padding: 6px 16px; text-align: left;">Status</th>
-</tr>
-<tr style="border-bottom: 1px solid #ccc;">
-<td style="padding: 6px 16px;"><code>Measurement.falsifies</code></td>
-<td style="padding: 6px 16px;">$(T \to m.\operatorname{consistentWith}(B)) \to \neg\, m.\operatorname{consistentWith}(B) \to \neg\, T$</td>
-<td style="padding: 6px 16px;">Proved</td>
-</tr>
-<tr style="border-bottom: 1px solid #ccc;">
-<td style="padding: 6px 16px;"><code>Measurement.falsifies'</code></td>
-<td style="padding: 6px 16px;">$(T \to m.\text{interval} \subseteq B) \to \neg\,(m.\text{interval} \subseteq B) \to \neg\, T$</td>
-<td style="padding: 6px 16px;">Proved</td>
-</tr>
-<tr style="border-bottom: 1px solid #ccc;">
-<td style="padding: 6px 16px;"><code>toy_violates</code></td>
-<td style="padding: 6px 16px;">$\neg\, m_{\text{toy}}.\operatorname{consistentWith}([0, 2])$</td>
-<td style="padding: 6px 16px;">Proved</td>
-</tr>
-<tr>
-<td style="padding: 6px 16px;">End-to-end example</td>
-<td style="padding: 6px 16px;">$(T \to m_{\text{toy}}.\operatorname{consistentWith}([0,2])) \to \neg\, T$</td>
-<td style="padding: 6px 16px;">Proved</td>
-</tr>
-</table>
-
-<p>
-The module contains zero <code>sorry</code> obligations. All theorems are fully machine-checked.
-</p>
-
-<h2>7. Conclusion</h2>
-
-<p>
-The falsification pattern occupies a unique position in the PhysProof library. It is the simplest module — a named invocation of a single logical rule — yet it carries outsized conceptual weight. Every experimental test in the library, from Bell inequality violations to Bekenstein bound checks, will ultimately route through <code>Measurement.falsifies</code> to reach its conclusion. The theorem is the formal hinge on which prediction meets experiment.
-</p>
-
-<p>
-Popper wrote in 1934 that "the criterion of the scientific status of a theory is its falsifiability." Ninety years later, this file gives that criterion a type signature.
-</p>
-
-<h2>References</h2>
+<p>This module proves no deep mathematics, and it claims none. Its theorem is <em>modus tollens</em>, valid intuitionistically and discharged in one line. Its value lies entirely in the act of naming: by christening the contrapositive <code>Measurement.falsifies</code> and exhibiting a fully worked toy pipeline, it gives the entire library a uniform, discoverable, physics-meaningful vocabulary for experimental refutation. Every downstream test — Bell, Bekenstein, Lamb shift, $g-2$, and the rest — inherits the same two-line discharge pattern, and every commitment PhysProof makes to the world being a certain way becomes a single greppable string. Popper asked that science forbid; this file is where PhysProof writes its prohibitions down. The module is complete with zero open problems.</p>
 
 <ol>
-<li>K. R. Popper, <em>The Logic of Scientific Discovery</em>, Hutchinson & Co., London, 1959 (original German edition: <em>Logik der Forschung</em>, 1934).</li>
+<li>K. Popper, <em>The Logic of Scientific Discovery</em>, Routledge (1959). DOI: <a href="https://doi.org/10.4324/9780203994627">10.4324/9780203994627</a>. Falsifiability as the demarcation criterion for science: theories earn scientific status only by making refutable predictions.</li>
+<li>I. Lakatos, <em>The Methodology of Scientific Research Programmes</em>, Cambridge University Press (1978). DOI: <a href="https://doi.org/10.1017/CBO9780511621123">10.1017/CBO9780511621123</a>. Refinement of Popper into progressive versus degenerative research programmes.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

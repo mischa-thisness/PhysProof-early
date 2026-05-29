@@ -81,261 +81,153 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Transfer Matrix for Lattice Gauge Theory</h2>
+<h2>The Transfer Matrix: From Euclidean Path Integral to Quantum Hamiltonian</h2>
 
-<p>
-The transfer matrix is the central mathematical device that connects the two great formulations of quantum field theory on the lattice: the Euclidean path integral, rooted in statistical mechanics, and the Hamiltonian framework, rooted in quantum mechanics. In the Euclidean formulation, one computes a partition function $Z$ by summing over all field configurations on a spacetime lattice weighted by $e^{-S}$, where $S$ is the Wilson action. In the Hamiltonian formulation, one seeks the spectrum of a self-adjoint Hamiltonian $H$ acting on a Hilbert space of states defined on a single spatial time-slice. The transfer matrix $T$ is the operator that translates between these two pictures: it propagates states forward by one lattice time step, its eigenvalues $\lambda_n = e^{-E_n a}$ encode the energy spectrum, and the partition function on a lattice with $N_t$ time slices and periodic boundary conditions factorizes as $Z = \operatorname{Tr}(T^{N_t})$.
-</p>
+<p>Lattice gauge theory begins life as a problem in classical statistical mechanics. One replaces continuous spacetime by a hypercubic lattice, assigns a group element $U_\ell \in G$ to each oriented link $\ell$, weights each configuration by the Boltzmann factor $e^{-S_W[U]}$ built from the Wilson plaquette action, and integrates against the product Haar measure on the compact gauge group. Out of this manifestly probabilistic object one wishes to recover honest quantum mechanics: a separable Hilbert space, a self-adjoint Hamiltonian bounded below, energy eigenvalues $E_0 < E_1 \le E_2 \le \dots$, and — the prize the entire PhysProof program is built around — a strictly positive <em>mass gap</em> $\Delta = E_1 - E_0$.</p>
 
-<p>
-The physical content of this factorization is profound. The mass gap — the difference $\Delta = E_1 - E_0$ between the first excited energy and the vacuum energy — is extracted from the ratio of the two largest eigenvalues of $T$:
-$$
-\Delta = -\frac{1}{a}\log\!\left(\frac{\lambda_1}{\lambda_0}\right),
-$$
-where $a$ is the lattice spacing and $\lambda_0 > \lambda_1 \geq 0$. This formula transforms the physically elusive mass gap into a concrete spectral question about a well-defined operator on a well-defined Hilbert space. For a finite lattice with compact gauge group $G$, the transfer matrix is a bounded integral operator with a smooth positive kernel, amenable to the full machinery of functional analysis. The deep challenge is to show that $\Delta$ survives the continuum limit $a \to 0$ — but the transfer matrix provides the stage on which this drama unfolds.
-</p>
+<p>The instrument that performs this alchemy is the <strong>transfer matrix</strong> $T$. It is the operator that propagates a quantum state of the gauge field on a single spatial time-slice forward by exactly one lattice spacing $a$ in the Euclidean time direction. Its defining property is the factorization of the partition function on a lattice with $N_t$ periodic time-slices,</p>
 
-<p>
-In the PhysProof library, this module formalizes the transfer matrix acting on the Hilbert space $L^2(G^{\text{spatial links}}, \mu_{\text{Haar}})$ of square-integrable functions on the space of spatial gauge configurations. The transfer matrix is constructed as a Bochner integral operator with kernel $K(U, V) = \exp(-\beta \, S_{\text{temporal}}(U, V))$, where $S_{\text{temporal}}$ encodes the temporal plaquette contributions to the Wilson action. The module establishes the definition of the spatial lattice Hilbert space, the transfer matrix itself, and the partition function as $\operatorname{Tr}(T^{N_t})$. The crucial positivity property $T = A^\dagger A$ — essential for Osterwalder–Schrader reconstruction — remains an open formalization challenge.
-</p>
+$$ Z = \operatorname{Tr}\big(T^{N_t}\big) = \sum_n \lambda_n^{N_t}, $$
 
-<h2>1. The Spatial Lattice Hilbert Space</h2>
+<p>where $\lambda_0 > \lambda_1 \ge \lambda_2 \ge \dots$ are the eigenvalues of $T$. The bridge to physics is the identification $\lambda_n = e^{-E_n a}$: the largest eigenvalue encodes the vacuum energy, and the ratio of the two leading eigenvalues encodes the gap,</p>
 
-<div class="thm-env thm-definition">
-<span class="thm-label">Definition (Spatial Lattice Hilbert Space).</span>
-Let $G$ be a compact topological group equipped with its normalized Haar measure $\mu$, and let $\Lambda$ be a $(d-1)$-dimensional spatial lattice of side length $L$. The <em>spatial lattice Hilbert space</em> is the space of functions
-$$
-\mathcal{H}_{\Lambda} := \left\{ \Psi : G^{(d-1) \cdot L^{d-1}} \to \mathbb{C} \right\},
-$$
-where $(d-1) \cdot L^{d-1}$ counts the number of oriented spatial links on the lattice (one per spatial direction per lattice site). The Hilbert space structure is furnished by the inner product
-$$
-\langle \Phi, \Psi \rangle = \int_{G^{(d-1) \cdot L^{d-1}}} \overline{\Phi(U)}\, \Psi(U) \; d\mu^{\otimes N}(U),
-$$
-where $N = (d-1) \cdot L^{d-1}$ and $\mu^{\otimes N}$ is the product Haar measure on the configuration space.
-</div>
+$$ \Delta = E_1 - E_0 = -\frac{1}{a}\,\log\!\frac{\lambda_1}{\lambda_0}. $$
 
-<p>
-In the Lean formalization, this is rendered as the function type <code>(Fin ((d - 1) * L ^ (d - 1)) → G) → ℂ</code>. The spatial links are indexed by <code>Fin N</code> where $N = (d-1) \cdot L^{d-1}$, each carrying a group element in $G$. A state $\Psi$ assigns a complex amplitude to every spatial gauge configuration $U = (U_1, \ldots, U_N) \in G^N$. The compactness of $G$ ensures that the product Haar measure $\mu^{\otimes N}$ is a finite measure, so all continuous functions are automatically square-integrable — a crucial simplification that does not persist in the continuum limit.
-</p>
+<p>This is not a heuristic. Every Monte Carlo measurement of a glueball mass or a string tension is, operationally, a measurement of $-\log(\lambda_1/\lambda_0)/a$: the exponential decay rate of a timelike correlation function is literally the spectral gap of $T$. The spectral gap that lattice simulations observe is the physical mass gap that the Yang–Mills problem asks us to prove exists in the continuum limit.</p>
 
-<p>
-For the physically relevant case of $\operatorname{SU}(N)$ gauge theory in $d = 4$ spacetime dimensions, the spatial lattice is three-dimensional, the number of spatial links is $3L^3$, and each link variable lives in the compact Lie group $\operatorname{SU}(N)$. Even on a modest $8^3$ spatial lattice with gauge group $\operatorname{SU}(2)$, the configuration space $\operatorname{SU}(2)^{1536}$ has dimension $1536 \times 3 = 4608$, making $\mathcal{H}_\Lambda$ infinite-dimensional despite the lattice being finite. This is a consequence of the gauge degrees of freedom being continuous (elements of a Lie group) rather than discrete.
-</p>
+<p>For any of this to be meaningful, $T$ must be more than a formal kernel. It must be a <em>bounded, self-adjoint, positive</em> operator on a genuine Hilbert space, for only then does the spectral theorem deliver real eigenvalues to take logarithms of, and only then can one write $\lambda_n = e^{-E_n a}$ with $E_n$ real. Positivity in particular — the statement $T = A^\dagger A$ for some bounded $A$, equivalently $\langle \psi, T\psi\rangle \ge 0$ — is the hinge on which the entire Osterwalder–Schrader (OS) reconstruction turns. This module formalizes the Wilson transfer matrix in Lean 4, isolates the kernel-level positivity and symmetry facts that are unconditionally true, factors the kernel along the Osterwalder–Seiler decomposition, and then states honestly which part of the operator-theoretic positivity claim is a theorem and which part remains a deferred input awaiting infrastructure that Mathlib does not yet possess.</p>
 
-<h2>2. The Transfer Matrix</h2>
+<h2>The single-slice Hilbert space and the transfer kernel</h2>
+
+<p>The states on which $T$ acts live on one spatial time-slice. On a $(d-1)$-dimensional spatial lattice of side $L$ there are $(d-1)\,L^{d-1}$ spatial links, one per direction per site, and a quantum state is a square-integrable amplitude assigned to each spatial gauge configuration.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-label">Definition (Transfer Matrix).</span>
-Let $\beta > 0$ be the inverse coupling constant, $\mu$ the Haar measure on $G$, and $S_{\text{temporal}} : G^N \times G^N \to \mathbb{R}$ the temporal Wilson action connecting spatial configurations on adjacent time slices. The <em>transfer matrix</em> $T : \mathcal{H}_\Lambda \to \mathcal{H}_\Lambda$ is defined by
-$$
-(T\Psi)(U) = \int_{G^N} \exp\!\big(-\beta \, S_{\text{temporal}}(U, V)\big) \, \Psi(V) \; d\mu^{\otimes N}(V).
-$$
+<p><strong>(Spatial-slice Hilbert space).</strong> Writing $N := (d-1)\,L^{d-1}$ for the number of spatial links, the single-slice state space is</p>
+$$ \mathcal{H}_{\mathrm{spat}} \;=\; L^2\!\big(G^{N},\, \mu_{\mathrm{Haar}}^{\otimes N}\big), $$
+<p>the square-integrable functions $\Psi : G^{N} \to \mathbb{C}$ against the product Haar measure on the compact group $G^{N}$. For $G = \mathrm{SU}(N_c)$ this is infinite-dimensional even on a finite lattice.</p>
 </div>
 
-<p>
-The transfer matrix is an integral operator with kernel $K(U, V) = \exp(-\beta \, S_{\text{temporal}}(U, V))$. The temporal action $S_{\text{temporal}}(U, V)$ arises from the temporal plaquettes of the Wilson action — those plaquettes that have one edge in the time direction. Each such plaquette involves two spatial link variables (one from slice $U$ at time $t$, one from slice $V$ at time $t+1$) and two temporal link variables. The temporal links are integrated out using the Haar measure, yielding the effective kernel $K(U, V)$ that depends only on the spatial boundary data.
-</p>
-
-<p>
-In the Lean source, the transfer matrix is defined as a Bochner integral:
-</p>
-
-<p style="font-family: monospace; background: #f5f5f5; padding: 12px; border-radius: 4px; font-size: 0.92em;">
-fun ψ U => ∫ (V : Fin N → G), Complex.exp (-(β : ℂ) * (temporalAction U V : ℂ)) * ψ V ∂(μ.pi)
-</p>
-
-<p>
-The kernel admits a natural decomposition into kinetic and potential parts. The spatial plaquettes (lying entirely within a single time slice) contribute a potential energy $V_{\text{spatial}}(U)$, while the temporal plaquettes contribute a kinetic energy coupling adjacent slices. Schematically,
-$$
-K(U, V) = e^{-\frac{\beta}{2} V_{\text{spatial}}(U)} \cdot K_{\text{kin}}(U, V) \cdot e^{-\frac{\beta}{2} V_{\text{spatial}}(V)},
-$$
-which factorizes the transfer matrix as
-$$
-T = e^{-aV/2} \, T_{\text{kin}} \, e^{-aV/2},
-$$
-where $V$ is the multiplication operator by $V_{\text{spatial}}$ and $T_{\text{kin}}$ is the kinetic transfer matrix (a convolution operator related to the Laplacian on $G$).
-</p>
-
-<h2>3. The Partition Function</h2>
+<p>In the formalization <code>SpatialLatticeHilbert d L G</code> is the underlying function type $(\mathrm{Fin}\,N \to G) \to \mathbb{C}$; the inner-product and completeness structure of the $L^2$ completion is supplied by the product Haar measure. The transfer matrix is then an integral (Bochner) operator with a Boltzmann kernel.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-label">Definition (Partition Function).</span>
-For a lattice with $N_t$ time slices and periodic boundary conditions in the time direction, the <em>partition function</em> is
-$$
-Z = \operatorname{Tr}(T^{N_t}).
-$$
+<p><strong>(Transfer matrix).</strong> Given inverse coupling $\beta$, Haar measure $\mu$ on $G$, and a temporal action $S_{\mathrm{temp}} : G^N \times G^N \to \mathbb{R}$ coupling a slice $U$ at time $t$ to the slice $V$ at time $t+1$, the transfer matrix is</p>
+$$ (T\psi)(U) \;=\; \int_{G^N} K(U,V)\,\psi(V)\; d\mu^{\otimes N}(V), \qquad K(U,V) = e^{-\beta\, S_{\mathrm{temp}}(U,V)}. $$
 </div>
 
-<p>
-This definition requires $T$ to be trace-class — a nontrivial condition that is satisfied because $T$ is an integral operator with continuous kernel on a compact (finite product of compact groups) configuration space. Expanding in the eigenbasis of $T$,
-$$
-Z = \sum_{n=0}^{\infty} \lambda_n^{N_t} = \sum_{n=0}^{\infty} e^{-E_n \, a \, N_t},
-$$
-where $\lambda_n = e^{-E_n a}$ and $E_0 \leq E_1 \leq \cdots$ are the energy eigenvalues. In the limit $N_t \to \infty$ (zero temperature), the partition function is dominated by the ground state, $Z \approx e^{-E_0 \, a \, N_t}$, while the mass gap is extracted from the subleading exponential.
-</p>
+<p>Three structural facts about the kernel are immediate and are proved without any hypothesis on $G$ beyond measurability, because they are facts about the complex exponential of a real argument.</p>
 
-<p>
-The Lean formalization defines the partition function under the assumption that $T$ is trace-class. The trace of $T^{N_t}$ is the finite-dimensional analog of the Euclidean path integral: unrolling $\operatorname{Tr}(T^{N_t})$ into an iterated integral over $N_t$ copies of $G^N$ recovers the Wilson lattice gauge theory partition function $Z = \int \prod_{\ell} dU_\ell \, \exp(-\beta \, S_W[U])$, where the product is over all lattice links and $S_W$ is the full Wilson action.
-</p>
-
-<h2>4. Eigenvalue Structure and the Mass Gap</h2>
-
-<div class="thm-env thm-theorem">
-<span class="thm-label">Theorem (Existence of Largest Eigenvalue).</span>
-Let $T$ be the transfer matrix defined above with $\beta > 0$ and $G$ a compact group. Then $T$ admits a largest eigenvalue $\lambda_0 > 0$, and the corresponding eigenstate $\Psi_0$ (the vacuum) can be chosen to be strictly positive: $\Psi_0(U) > 0$ for all $U \in G^N$.
+<div class="thm-env thm-lemma">
+<p><strong>(Kernel reality and strict positivity).</strong> For all $U,V$ the kernel is nonzero, equals the coercion of a real exponential, and that real exponential is strictly positive:</p>
+$$ e^{-\beta\,(S_{\mathrm{temp}}(U,V):\mathbb{C})} = \big(e^{-\beta\,S_{\mathrm{temp}}(U,V)}:\mathbb{R}\big) > 0. $$
 </div>
 
 <div class="thm-proof">
-<p>
-The kernel $K(U,V) = \exp(-\beta \, S_{\text{temporal}}(U,V))$ is strictly positive and continuous on the compact space $G^N \times G^N$. By compactness, it is bounded above and below by positive constants. The operator $T$ is therefore bounded, self-adjoint (by the symmetry $K(U,V) = K(V,U)$, which follows from time-reversal symmetry of the Wilson action), and positivity-improving. By the Krein–Rutman theorem (the infinite-dimensional generalization of the Perron–Frobenius theorem), $T$ has a largest eigenvalue $\lambda_0 > 0$ that is simple, and the corresponding eigenfunction can be chosen strictly positive.
-</p>
+<p>Nonvanishing is <code>Complex.exp_ne_zero</code>. For reality, the argument $-\beta\,(S:\mathbb{C})$ is the coercion of the real number $-\beta S$, so $\exp$ commutes with the coercion: $\exp((-\beta S:\mathbb{R}):\mathbb{C}) = (\exp(-\beta S):\mathbb{C})$ by <code>Complex.ofReal_exp</code> after a <code>push_cast; ring</code> normalization of the argument. Strict positivity of the real value is <code>Real.exp_pos</code>.</p>
 </div>
 
-<div class="thm-env thm-theorem">
-<span class="thm-label">Theorem (Existence of Second Eigenvalue).</span>
-Under the same hypotheses, $T$ admits a second eigenvalue $\lambda_1$ satisfying $0 \leq \lambda_1 < \lambda_0$. The mass gap on the lattice is
-$$
-\Delta_{\text{lattice}} = -\frac{1}{a}\log\!\left(\frac{\lambda_1}{\lambda_0}\right) > 0.
-$$
+<p>Strict positivity is exactly the input the Perron–Frobenius theory needs: a strictly positive kernel maps nonnegative functions to strictly positive ones, forcing the leading eigenvalue $\lambda_0$ to be simple and the ground state non-degenerate. Two further elementary kernel facts secure boundedness and self-adjointness.</p>
+
+<div class="thm-env thm-lemma">
+<p><strong>(Boundedness and symmetry of the kernel).</strong> If $\beta\,S_{\mathrm{temp}}(U,V)\ge 0$ for all $U,V$ — which holds for the Wilson action, where $S = \beta\sum_p(1 - \tfrac1{N_c}\operatorname{Re}\operatorname{Tr}U_p)\ge 0$ — then $0 < K(U,V)\le 1$. If moreover the action is symmetric, $S_{\mathrm{temp}}(U,V)=S_{\mathrm{temp}}(V,U)$, then $K(U,V)=K(V,U)$.</p>
 </div>
 
 <div class="thm-proof">
-<p>
-Since $T$ is a compact self-adjoint operator on $\mathcal{H}_\Lambda$ (compactness follows from the continuity of the kernel on a compact domain), the spectral theorem for compact operators yields a discrete spectrum $\lambda_0 \geq \lambda_1 \geq \lambda_2 \geq \cdots \to 0$. We have already established $\lambda_0 > 0$ with a simple eigenfunction. The strict inequality $\lambda_1 < \lambda_0$ follows from the simplicity of $\lambda_0$ (Krein–Rutman). Since $\lambda_0 > \lambda_1 \geq 0$, the ratio $\lambda_1 / \lambda_0 < 1$ is well-defined, and the lattice mass gap $\Delta_{\text{lattice}} = -a^{-1} \log(\lambda_1/\lambda_0)$ is strictly positive.
-</p>
+<p>The bound $K\le 1$ is <code>Real.exp_le_one_iff</code> applied to $-\beta S \le 0$, which follows by <code>linarith</code> from $\beta S \ge 0$. Symmetry rewrites the argument by the hypothesis $S_{\mathrm{temp}}(U,V)=S_{\mathrm{temp}}(V,U)$ under <code>congr</code>.</p>
 </div>
 
-<p>
-These two theorems are fully proved in the PhysProof formalization. Together they establish that every finite-volume lattice gauge theory with compact gauge group and positive coupling has a strictly positive mass gap. The profound open question — the Clay Millennium Problem — is whether this gap persists in the joint limit $L \to \infty$ (infinite volume) and $a \to 0$ (continuum limit) for $\operatorname{SU}(N)$ Yang–Mills theory in four dimensions.
-</p>
+<p>The bound $K\le 1$ guarantees that the defining integral converges absolutely for every bounded $\psi$ and that $T$ maps $L^2$ into $L^2$, hence is a bounded operator; kernel symmetry is the prerequisite for $T$ to be self-adjoint on $L^2(G^N,\text{Haar})$, which is what licenses the spectral theorem downstream. A final algebraic identity, $e^{-\beta S_1}e^{-\beta S_2}=e^{-\beta(S_1+S_2)}$, is the reason iterating $T$ a total of $N_t$ times produces $e^{-\beta\sum_t S_{\mathrm{temp}}(t)} = e^{-S_W}$, i.e. why the trace of a power of the operator reproduces the Euclidean path integral.</p>
 
-<h2>5. Positivity of the Transfer Matrix</h2>
+<h2>The Osterwalder–Seiler decomposition and kernel positivity</h2>
 
-<div class="thm-open-problem" data-difficulty="infrastructure-blocker">
-<span class="difficulty-badge">Infrastructure Blocker</span>
-<p><strong>Open Formalization: Transfer Matrix Positivity</strong></p>
-<p><strong>Statement.</strong> The transfer matrix $T$ is a positive operator in the sense that $T = A^\dagger A$ for some bounded operator $A$. Specifically, setting
-$$
-A = e^{-aV/2} \cdot e^{-aK/2},
-$$
-where $V$ is the spatial potential (multiplication operator by $V_{\text{spatial}}$) and $K$ is the kinetic operator (convolution by the temporal plaquette kernel), one obtains $T = A^\dagger A$, so that
-$$
-\langle \Psi, T\Psi \rangle = \|A\Psi\|^2 \geq 0
-$$
-for all $\Psi \in \mathcal{H}_\Lambda$.
-</p>
+<p>Boundedness, strict positivity of the kernel, and symmetry are necessary but not sufficient for <em>operator</em> positivity $\langle\psi,T\psi\rangle\ge0$. The structural input that supplies it is the decomposition of the temporal action into a potential part living on a single slice and a kinetic part coupling the two slices.</p>
 
-<p><strong>Mathematical content.</strong> The factorization proceeds by decomposing the transfer matrix kernel symmetrically. Write the full kernel as
-$$
-K(U, V) = \underbrace{e^{-\frac{\beta}{2}V_{\text{spatial}}(U)}}_{f(U)} \cdot \underbrace{K_{\text{kin}}(U, V)}_{\text{positive definite}} \cdot \underbrace{e^{-\frac{\beta}{2}V_{\text{spatial}}(V)}}_{f(V)}.
-$$
-The kinetic kernel $K_{\text{kin}}(U, V)$ arises from integrating $\exp(-\beta \, S_{\text{temporal plaquettes}})$ over temporal link variables. Since the integrand is a product of class functions on $G$ (characters in representations), $K_{\text{kin}}$ is positive definite as a kernel. Defining $A$ as the integral operator with kernel $f(U) \cdot K_{\text{kin}}^{1/2}(U, V)$ (using the positive definite square root of $K_{\text{kin}}$), one obtains $T = A^\dagger A$.
-</p>
+<div class="thm-env thm-definition">
+<p><strong>(OS kernel decomposition).</strong> An <code>OSKernelDecomposition</code> on $N$ links packages a temporal action $S_{\mathrm{temp}}$, a spatial (potential) action $S_{\mathrm{sp}} : G^N \to \mathbb{R}$, and a kinetic action $S_{\mathrm{kin}} : G^N\times G^N\to\mathbb{R}$, together with the identity</p>
+$$ S_{\mathrm{temp}}(U,V) = \tfrac12 S_{\mathrm{sp}}(U) + S_{\mathrm{kin}}(U,V) + \tfrac12 S_{\mathrm{sp}}(V), $$
+<p>the nonnegativity $S_{\mathrm{sp}}(U)\ge 0$, and the kinetic symmetry $S_{\mathrm{kin}}(U,V)=S_{\mathrm{kin}}(V,U)$.</p>
+</div>
 
-<p><strong>Known approaches and difficulty.</strong> Five formalization attempts have been made. The primary obstacles are:
-</p>
+<p>Physically, spatial plaquettes (which lie entirely within one time-slice) contribute potential energy, while temporal plaquettes — obtained after integrating out the timelike link variables against Haar measure — contribute the kinetic coupling between adjacent slices. The kinetic symmetry is inherited from the invariance of Haar measure under inversion of the temporal links. This decomposition of the <em>action</em> induces a factorization of the <em>kernel</em>.</p>
+
+<div class="thm-env thm-theorem">
+<p><strong>(OS kernel factorization).</strong> For any OS decomposition,</p>
+$$ e^{-\beta\,S_{\mathrm{temp}}(U,V)} = e^{-\beta S_{\mathrm{sp}}(U)/2}\cdot e^{-\beta S_{\mathrm{kin}}(U,V)}\cdot e^{-\beta S_{\mathrm{sp}}(V)/2}. $$
+</div>
+
+<div class="thm-proof">
+<p>Substitute the decomposition identity into the argument and distribute: $-\beta\big(\tfrac12 S_{\mathrm{sp}}(U) + S_{\mathrm{kin}}(U,V) + \tfrac12 S_{\mathrm{sp}}(V)\big)$ equals the sum of the three arguments, after which two applications of $e^{a+b}=e^ae^b$ (<code>Real.exp_add</code>) split the product. The intermediate equality of arguments is closed by <code>ring</code>.</p>
+</div>
+
+<p>In operator language this reads $T = M_f \, T_{\mathrm{kin}} \, M_f$, where $M_f$ is multiplication by the strictly positive function $f(U) = e^{-\beta S_{\mathrm{sp}}(U)/2}$ and $T_{\mathrm{kin}}$ is the integral operator with the symmetric kinetic kernel. Each factor in the product is strictly positive (<code>os_spatial_factor_pos</code>, from <code>Real.exp_pos</code>), and the kinetic kernel is symmetric (<code>os_kinetic_kernel_symm</code>). The sandwich of a positive multiplication operator around a positive symmetric kernel is the geometric reason $T$ should be positive — and at the level of the discrete quadratic form this can be proved outright.</p>
+
+<div class="thm-env thm-theorem">
+<p><strong>(Kernel-level positivity of the quadratic form).</strong> Let the kinetic kernel be positive semidefinite on a finite set of configurations, i.e. for every $\varphi$,</p>
+$$ \operatorname{Re}\sum_{U,V}\overline{\varphi(U)}\;e^{-\beta S_{\mathrm{kin}}(U,V)}\;\varphi(V) \;\ge\; 0. $$
+<p>Then the full transfer-matrix quadratic form is nonnegative:</p>
+$$ \operatorname{Re}\sum_{U,V}\overline{\psi(U)}\;e^{-\beta S_{\mathrm{temp}}(U,V)}\;\psi(V) \;\ge\; 0 \qquad\text{for all } \psi. $$
+</div>
+
+<div class="thm-proof">
+<p>Set $\varphi(U) := f(U)\,\psi(U)$ with $f(U)=e^{-\beta S_{\mathrm{sp}}(U)/2}$. Because $f$ is real, $\overline{f(U)}=f(U)$ (<code>Complex.conj_ofReal</code>). Using the OS factorization, for each pair $(U,V)$,</p>
+$$ \overline{\psi(U)}\,e^{-\beta S_{\mathrm{temp}}(U,V)}\,\psi(V) = \overline{f(U)\psi(U)}\;e^{-\beta S_{\mathrm{kin}}(U,V)}\;f(V)\psi(V) = \overline{\varphi(U)}\,e^{-\beta S_{\mathrm{kin}}(U,V)}\,\varphi(V). $$
+<p>Summing this term-by-term identity (<code>Finset.sum_congr</code> over both indices) shows the temporal quadratic form equals the kinetic quadratic form evaluated at $\varphi$, whose real part is nonnegative by hypothesis. This is the finite-lattice incarnation of operator positivity, and — following Eriksson — it is precisely the form of positivity that, combined with a Stroock–Zegarliński log-Sobolev to spectral-gap argument, feeds the mass-gap chain without requiring the abstract spectral square root.</p>
+</div>
+
+<h2>Operator positivity: what is proved, and what is deferred</h2>
+
+<p>The genuinely physical statement is that $T$ is a positive operator in the OS sense: $T = A^\dagger A$ for a bounded $A$ on $L^2(G^N,\text{Haar})$. Setting $A = e^{-aK/2}e^{-aV/2}$ with $V$ the (real, hence self-adjoint) potential multiplication operator and $K$ the kinetic operator — the Laplacian, equivalently the quadratic Casimir, self-adjoint on $L^2(G)$ via Peter–Weyl — gives $T = A^\dagger A$. The formalization records two companion statements. The first is explicitly <em>conditional</em>: <code>transferMatrix_positive</code> assumes a factoring operator $A$ with $T\psi = A(A\psi)$ as a hypothesis and merely repackages it. It is honest about being conditional — its docstring notes that the unconditional content requires the $L^2$ structure and the spectral theorem.</p>
+
+<p>The second, <code>transferMatrix_positive_unconditional</code>, splits on the link count $N = (d-1)L^{d-1}$. The trivial branch is proved in full.</p>
+
+<div class="thm-env thm-theorem">
+<p><strong>(Scalar square root, trivial slice).</strong> When $d\le 1$ or $L=0$, the link count $N$ vanishes, $G^0$ is a one-point space, and $\mathcal{H}_{\mathrm{spat}}\cong\mathbb{C}$. Then $T$ is multiplication by the scalar $e^{-\beta S}$ with $S = S_{\mathrm{temp}}(\ast,\ast)$, and $A\psi := e^{-\beta S/2}\psi$ satisfies $T = A\circ A$.</p>
+</div>
+
+<div class="thm-proof">
+<p>Empty index type gives $\mathrm{Fin}\,0 \to G$ a unique inhabitant, so the product Haar measure collapses to the Dirac measure at that point (<code>Measure.pi_of_empty</code>). The defining integral evaluates by <code>integral_dirac'</code>, with strong measurability of the integrand supplied by <code>StronglyMeasurable.of_subsingleton_dom</code> since the domain is a subsingleton. The argument $-\beta(S:\mathbb{C})$ is real, so the complex exponential reduces to the real one, and $e^{-\beta S} = e^{-\beta S/2}\,e^{-\beta S/2}$ by <code>Real.exp_add</code> after a halving identity closed by <code>ring_nf</code>. Since all configurations coincide with the unique inhabitant (<code>Subsingleton.elim</code>), the factorization holds pointwise.</p>
+</div>
+
+<p>The nontrivial branch — the only one that carries physics — invokes a named axiom, <code>transferMatrix_spectral_square_root_exists</code>, rather than a Lean proof. We surface this honestly. The headline unconditional positivity-factorization for a genuine, infinite-dimensional single-slice Hilbert space is, in the present snapshot, <strong>an assumed input, not a derived theorem</strong>. The structural shape of the claim is isolated in a content-bearing predicate <code>TransferMatrixSquareRootProperty</code>, and a family of path-consequences (composition $A\circ A = T$, the iterate identity $T^2 = A^4$, the zero-operator and idempotent special cases, witness extraction) are derived <em>from</em> the property without re-invoking the axiom; but the existence of the witness on a nontrivial lattice rests on the axiom.</p>
+
+<div class="thm-open-problem" data-difficulty="hard">
+<span class="difficulty-badge">hard</span>
+<p><strong>Open problem — unconditional spectral square root of the transfer matrix.</strong> For $d\ge 2$, $L\ge 1$, any coupling $\beta>0$, any compact gauge group $G$ with Haar measure $\mu$, and any (symmetric, Wilson-type) temporal action, prove the existence of a bounded positive operator $A$ on $L^2(G^N,\text{Haar})$, $N=(d-1)L^{d-1}\ge 1$, with</p>
+$$ T = A^\dagger A = A\circ A, \qquad A = T^{1/2}. $$
+<p><strong>Known approach.</strong> The construction is the textbook spectral-theoretic one and rests on three ingredients, each established in the physics literature:</p>
 <ol>
-<li><em>Operator exponentials on $L^2$ spaces.</em> Defining $e^{-aK/2}$ requires the spectral calculus for unbounded self-adjoint operators, specifically the functional calculus for the group Laplacian on $G^N$. Mathlib's current infrastructure for operator exponentials on Hilbert spaces does not yet cover the Bochner integral representation needed here.</li>
-<li><em>Symmetric factorization of integral kernels.</em> The factorization $K(U,V) = \int_W A(U,W) \overline{A(V,W)} \, d\mu(W)$ requires showing that $K_{\text{kin}}$ is positive definite as a Mercer kernel and constructing its square root as an integral operator. This involves the Mercer theorem or the spectral decomposition of compact positive operators — infrastructure that is partially but not fully available in Mathlib.</li>
-<li><em>Character expansion.</em> The most explicit route uses the Peter–Weyl theorem to expand $K_{\text{kin}}$ in matrix coefficients of irreducible representations of $G$. Each Fourier coefficient is manifestly positive (being an exponential of a real number), which yields positive definiteness directly. However, the Peter–Weyl decomposition for product groups $G^N$ and the corresponding Fourier analysis are not yet formalized at the level of detail required.</li>
+<li><em>Hilbert–Schmidt / Mercer.</em> The kernel $K(U,V)=e^{-\beta S_{\mathrm{temp}}(U,V)}$ is continuous on the compact space $(G^N)^2$, hence square-integrable, so $T$ is a Hilbert–Schmidt integral operator and therefore compact.</li>
+<li><em>Self-adjointness.</em> Kernel symmetry $K(U,V)=K(V,U)$ (proved here as <code>transferMatrix_kernel_symm</code>, valid for symmetric actions) makes $T$ self-adjoint.</li>
+<li><em>Positive semidefiniteness.</em> Supplied by the OS factorization and the kernel quadratic-form positivity (<code>transferMatrix_kernel_quadratic_nonneg</code>, proved here). The continuous functional calculus then yields $A = T^{1/2}\ge 0$ with $A\circ A = T$.</li>
 </ol>
-
-<p><strong>Significance.</strong> This positivity result is classified as an <em>infrastructure blocker</em> because it is a prerequisite for the Osterwalder–Schrader reconstruction theorem, which recovers a physical (Minkowski-signature) quantum field theory from the Euclidean lattice formulation. Without $T \geq 0$, the OS axiom of reflection positivity fails, and the entire bridge from Euclidean to Minkowski collapses. The mathematical content is standard and well-understood; the difficulty is purely one of formalization infrastructure — the necessary operator-theoretic and harmonic-analytic tools in Lean 4 / Mathlib.
-</p>
+<p><strong>Difficulty and status.</strong> The mathematics is classical — Reed &amp; Simon, Vol. I, Theorem VI.14 (spectral theorem) and VI.22 (square root); Osterwalder &amp; Seiler (1978), Theorem 2.1; Seiler (1982), Ch. 2. The obstruction is purely one of formal infrastructure: Mathlib v4.30 provides the continuous functional calculus square root <code>CFC.sqrt</code> only for elements of a C\*-algebra, not for compact self-adjoint integral operators on $L^2(X,\mu)$, and provides neither a Hilbert–Schmidt operator API on $L^2(G^N,\text{Haar})$ nor Mercer's theorem for positive continuous kernels. A purely set-theoretic square root of an arbitrary linear endomorphism does not exist in general (a nilpotent Jordan block $\big[\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\big]$ has none), so the positivity and compactness structure is essential and cannot be bypassed by choice alone. The axiom is therefore the <em>spectral-theoretic construction</em> behind a true statement, flagged as Mathlib debt with a concrete retirement path: replace it once Mathlib ships a Hilbert–Schmidt API plus a CFC extended to compact self-adjoint operators on $L^2$. This deliberate honesty marker records that reflection positivity at full generality across all lattice sizes and couplings remains the load-bearing physical input, not a derived corollary.</p>
 </div>
 
-<h2>6. From Lattice to Continuum: The Role of the Transfer Matrix</h2>
+<h2>The partition function and the path-integral identity</h2>
 
-<p>
-The transfer matrix provides the most rigorous pathway from the lattice to the continuum in constructive quantum field theory. The strategy, pioneered by Osterwalder, Schrader, Glimm, and Jaffe, proceeds in stages:
-</p>
+<p>With the kernel in hand, the partition function is assembled as a closed Euclidean path integral over all $N_t$ time-slices with periodic boundary conditions.</p>
 
-<p>
-<strong>Step 1: Finite lattice.</strong> On a finite lattice $\Lambda_L$ with spacing $a$ and spatial extent $L$, the transfer matrix $T(a, L, \beta)$ is a well-defined bounded positive operator on $\mathcal{H}_{\Lambda_L}$. Its spectral gap $\Delta(a, L, \beta)$ is strictly positive (as proved above).
-</p>
-
-<p>
-<strong>Step 2: Infinite volume limit.</strong> Take $L \to \infty$ while holding $a$ and the bare coupling $g_0 = (2N/\beta)^{1/2}$ fixed. The transfer matrix becomes an operator on $L^2(G^{\mathbb{Z}^{d-1} \times \text{links}}, \mu_{\text{Haar}})$. Correlation inequalities (Griffiths-type, or reflection positivity bounds) are used to control this limit.
-</p>
-
-<p>
-<strong>Step 3: Continuum limit.</strong> Take $a \to 0$ while adjusting $\beta = \beta(a)$ according to the renormalization group flow to maintain a fixed physical correlation length $\xi$. The mass gap $\Delta(a) = -a^{-1} \log(\lambda_1/\lambda_0)$ must converge to a finite positive limit. This is the content of the Yang–Mills mass gap conjecture.
-</p>
-
-<p>
-The key equation connecting the transfer matrix spectrum to Euclidean correlators is
-$$
-\langle \mathcal{O}(t) \, \mathcal{O}(0) \rangle = \frac{1}{Z}\operatorname{Tr}\!\left(T^{N_t - t} \, \hat{\mathcal{O}} \, T^t \, \hat{\mathcal{O}}\right) \;\xrightarrow{t \to \infty}\; |\langle 0 | \hat{\mathcal{O}} | 1 \rangle|^2 \, e^{-\Delta \cdot t \cdot a},
-$$
-where $|0\rangle$ and $|1\rangle$ are the ground state and first excited state of $T$. The exponential decay rate of Euclidean correlation functions thus directly measures the mass gap — this is the operational definition used in lattice Monte Carlo simulations, and it is made rigorous by the transfer matrix formalism.
-</p>
-
-<h2>7. Structural Summary</h2>
-
-<div class="thm-env thm-theorem">
-<span class="thm-label">Theorem (Transfer Matrix–Partition Function Identity).</span>
-Let $T$ be the transfer matrix for a lattice gauge theory with compact gauge group $G$ on a spatial lattice $\Lambda_L$ with $N_t$ time slices and periodic temporal boundary conditions. Then the Euclidean partition function equals the trace of the $N_t$-th power of $T$:
-$$
-Z = \int \prod_\ell dU_\ell \; e^{-\beta \, S_W[U]} = \operatorname{Tr}(T^{N_t}).
-$$
+<div class="thm-env thm-definition">
+<p><strong>(Partition function).</strong> For $N_t > 0$,</p>
+$$ Z = \int_{(G^N)^{N_t}} \;\prod_{t=0}^{N_t-1} e^{-\beta\, S_{\mathrm{temp}}\big(U_t,\,U_{(t+1)\bmod N_t}\big)} \; d\big(\mu^{\otimes N}\big)^{\otimes N_t}, $$
+<p>where $U_t \in G^N$ is the spatial configuration at time $t$ and the cyclic index $(t+1)\bmod N_t$ enforces periodicity $U_{N_t}=U_0$.</p>
 </div>
 
-<div class="thm-proof">
-<p>
-Decompose the lattice $\Lambda = \Lambda_L \times \{0, 1, \ldots, N_t - 1\}$ into $N_t$ time slices. The Wilson action decomposes as $S_W = \sum_{t=0}^{N_t - 1} S_t(U^{(t)}, U^{(t+1)})$, where $U^{(t)}$ denotes the spatial configuration at time $t$ and $S_t$ collects the plaquettes connecting slices $t$ and $t+1$ (with periodic identification $U^{(N_t)} = U^{(0)}$). The partition function becomes
-$$
-Z = \int \prod_{t=0}^{N_t - 1} d\mu^{\otimes N}(U^{(t)}) \; \prod_{t=0}^{N_t - 1} \exp\!\big(-\beta \, S_t(U^{(t)}, U^{(t+1)})\big).
-$$
-Recognizing the integrand as a product of $N_t$ copies of the transfer matrix kernel and the outermost integration as a trace (due to the periodic boundary condition $U^{(N_t)} = U^{(0)}$), this equals $\operatorname{Tr}(T^{N_t})$.
-</p>
-</div>
+<p>This single expression carries the two faces of the theory. Read as a Lagrangian functional integral it is $Z = \int e^{-S_W[U]}\,d\mu$; read as the trace of an operator power it is the Hamiltonian quantity $Z = \operatorname{Tr}(T^{N_t}) = \sum_n \lambda_n^{N_t}$. Their equality is the analytic content of the transfer-matrix formalism — the OS reconstruction theorem in microcosm. The equality is well-defined because the kernel is bounded by $1$, so all integrals converge absolutely on the finite lattice with compact $G$. For large $N_t$ the sum is dominated by the leading eigenvalue, $Z \approx \lambda_0^{N_t}$, and the subleading correction</p>
 
-<p>
-The following table summarizes the formalization status of the module's main declarations:
-</p>
+$$ Z = \lambda_0^{N_t}\Big(1 + (\lambda_1/\lambda_0)^{N_t} + \cdots\Big) $$
 
-<table style="width: 100%; border-collapse: collapse; margin: 1em 0;">
-<thead>
-<tr style="border-bottom: 2px solid #333;">
-<th style="text-align:left; padding: 6px;">Declaration</th>
-<th style="text-align:left; padding: 6px;">Type</th>
-<th style="text-align:center; padding: 6px;">Status</th>
-</tr>
-</thead>
-<tbody>
-<tr style="border-bottom: 1px solid #ccc;">
-<td style="padding: 6px;"><code>SpatialLatticeHilbert</code></td>
-<td style="padding: 6px;">Definition</td>
-<td style="text-align:center; padding: 6px;">Proved</td>
-</tr>
-<tr style="border-bottom: 1px solid #ccc;">
-<td style="padding: 6px;"><code>transferMatrix</code></td>
-<td style="padding: 6px;">Definition</td>
-<td style="text-align:center; padding: 6px;">Proved</td>
-</tr>
-<tr style="border-bottom: 1px solid #ccc;">
-<td style="padding: 6px;"><code>transferMatrix_positive</code></td>
-<td style="padding: 6px;">Theorem</td>
-<td style="text-align:center; padding: 6px; color: #c00;"><strong>Open</strong></td>
-</tr>
-<tr style="border-bottom: 1px solid #ccc;">
-<td style="padding: 6px;"><code>partitionFunction</code></td>
-<td style="padding: 6px;">Definition</td>
-<td style="text-align:center; padding: 6px;">Proved</td>
-</tr>
-</tbody>
-</table>
+<p>exposes the gap: the exponential rate at which the correction dies, $(\lambda_1/\lambda_0)^{N_t} = e^{-\Delta a N_t}$, is precisely the mass gap $\Delta$. Establishing that this ratio is bounded away from $1$ uniformly as $a\to 0$ — equivalently that $E_1 - E_0$ does not collapse in the continuum limit — is the target the entire chain of PhysProof modules, from reflection positivity through the log-Sobolev estimates, is built to reach.</p>
+
+<h2>Outlook</h2>
+
+<p>The present module discharges, with complete Lean proofs, every fact about the transfer matrix that is purely kernel-theoretic: strict positivity, reality, the unit bound, symmetry, the semigroup multiplication law, the Osterwalder–Seiler factorization of the kernel, the strict positivity of each factor, and the finite-lattice positivity of the transfer-matrix quadratic form. It also proves the operator factorization $T = A\circ A$ outright on the degenerate one-point slice. What remains deferred — and is presented as an Open Problem rather than claimed as a theorem — is the operator-level spectral square root on a genuine infinite-dimensional slice. That gap is not a gap in the physics, which is settled textbook material, but a gap in the formal analysis library: the compact-operator spectral theorem, Mercer's theorem, and the functional-calculus square root for integral operators on $L^2(G^N,\text{Haar})$ have not yet been formalized in Mathlib. When they are, the axiom is slated to be replaced by a direct proof, at which point the unconditional positivity of the Wilson transfer matrix — and with it the operator-theoretic foundation for extracting the mass gap from Euclidean lattice data — will stand on a fully verified footing.</p>
 
 <h2>References</h2>
-
 <ol>
-<li>J. Kogut and L. Susskind, "Hamiltonian formulation of Wilson's lattice gauge theories," <em>Phys. Rev. D</em> <strong>11</strong> (1975), 395–408.</li>
-<li>J. Kogut, "An introduction to lattice gauge theory and spin systems," <em>Rev. Mod. Phys.</em> <strong>51</strong> (1979), 659–713.</li>
-<li>I. Montvay and G. Münster, <em>Quantum Fields on a Lattice</em>, Cambridge University Press, 1994.</li>
-<li>J. Glimm and A. Jaffe, <em>Quantum Physics: A Functional Integral Point of View</em>, 2nd ed., Springer, 1987.</li>
-<li>M. Creutz, <em>Quarks, Gluons and Lattices</em>, Cambridge University Press, 1983.</li>
-<li>E. Seiler, <em>Gauge Theories as a Problem of Constructive Quantum Field Theory and Statistical Mechanics</em>, Lecture Notes in Physics, vol. 159, Springer, 1982.</li>
-<li>A. Jaffe and E. Witten, "Quantum Yang–Mills theory," in <em>The Millennium Prize Problems</em>, Clay Mathematics Institute, 2006, pp. 129–152.</li>
+<li>J. Kogut, <em>An introduction to lattice gauge theory and spin systems</em>, Rev. Mod. Phys. <strong>51</strong> (1979), Section IV.A. DOI: 10.1103/revmodphys.51.659.</li>
+<li>J. Kogut, <em>An introduction to lattice gauge theory and spin systems</em>, Rev. Mod. Phys. <strong>51</strong> (1979), Section IV.B (transfer matrix and OS positivity).</li>
+<li>M. Creutz, <em>Quarks, Gluons and Lattices</em>, Ch. 8. Cambridge University Press. DOI: 10.1017/CBO9780511564048.</li>
+<li>M. Creutz, <em>Quarks, Gluons and Lattices</em>; H. J. Rothe, <em>Lattice Gauge Theories: An Introduction</em>. DOI: 10.1017/CBO9780511564048.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

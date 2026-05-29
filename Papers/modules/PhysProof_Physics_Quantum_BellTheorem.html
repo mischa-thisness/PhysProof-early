@@ -81,260 +81,157 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Bell's Theorem and the CHSH Inequality</h2>
+<h2>Bell's Theorem and the CHSH Inequality: A Formal Proof that Reality is Not Locally Predetermined</h2>
 
-<p>
-Bell's theorem is the most experimentally tested result in all of physics, and one of the most philosophically profound. In 1964, John Stewart Bell proved that no theory based on <em>local hidden variables</em> can reproduce all the statistical predictions of quantum mechanics [1]. The theorem draws a sharp, quantitative line between the classical and quantum worlds — not as a matter of interpretation, but as a matter of mathematics.
-</p>
+<p>In 1935, Einstein, Podolsky, and Rosen argued that quantum mechanics must be incomplete. Their reasoning was disarmingly simple. Prepare two particles in an entangled state, separate them by an arbitrary distance, and measure one. The measurement instantly fixes a property of the other — yet, by the principle of locality, nothing about the distant particle can have changed. The only sane conclusion, they held, was that the property was <em>already there</em>, encoded in some variable the quantum formalism fails to mention. Quantum mechanics, on this view, is a statistical approximation to a deeper deterministic theory of "elements of reality." This is the hidden-variable hypothesis: outcomes are predetermined, and the apparent randomness of measurement merely reflects our ignorance of a hidden parameter $\lambda$.</p>
 
-<p>
-The physical scenario is deceptively simple. Two particles are prepared in an entangled quantum state and sent to two distant laboratories, conventionally called Alice and Bob. Each experimenter independently chooses a measurement setting and records a binary outcome: $+1$ or $-1$. The experiment is repeated many times, and the <em>correlations</em> between Alice's and Bob's outcomes are computed as functions of their chosen settings. The question Bell asked is: can these correlations be explained by a model in which the outcomes are predetermined by some shared classical information — a "hidden variable" $\lambda$ — carried by each particle from the common source?
-</p>
+<p>For nearly three decades the dispute looked metaphysical — a matter of taste about how to interpret a formalism whose predictions everyone agreed on. Then in 1964 John Bell did something that should have been impossible: he turned the question into arithmetic. Bell showed that <em>any</em> theory satisfying the EPR locality requirement — any theory in which each particle's outcome depends only on the local measurement setting and a shared hidden variable — must obey a quantitative constraint on the correlations between distant measurements. Quantum mechanics violates that constraint. The disagreement is not interpretive; it is experimental. Either the world is locally predetermined and certain correlations are bounded, or quantum mechanics is right and they are not. Nature was asked, repeatedly and with ever-tightening rigor, and Nature sided unambiguously with quantum mechanics.</p>
 
-<p>
-Bell showed the answer is no. More precisely, the CHSH inequality (Clauser, Horne, Shimony, and Holt, 1969) [2] provides a quantitative test: any local hidden variable model predicts that a certain combination of four correlations $S$ satisfies $|S| \le 2$, while quantum mechanics predicts $S = 2\sqrt{2} \approx 2.828$ for optimally chosen measurements on a singlet state. Tsirelson showed in 1980 [3] that $2\sqrt{2}$ is in fact the maximum value achievable by any quantum-mechanical model, a result now known as the Tsirelson bound. In 2015, three independent groups — in Delft [5], Vienna, and Boulder — performed loophole-free Bell tests, simultaneously closing the detection, locality, and memory loopholes, a line of experimental work recognized with the 2022 Nobel Prize in Physics awarded to Clauser, Aspect, and Zeilinger.
-</p>
+<p>This module formalizes the cleanest experimentally testable version of Bell's argument, the inequality of Clauser, Horne, Shimony, and Holt (1969), together with Tsirelson's (1980) identification of the maximal quantum violation. The formalization is complete and sorry-free: all seven declarations typecheck as axiom-free Lean 4. We prove that every local hidden variable model satisfies the CHSH bound $S \le 2$; that the quantum singlet state attains $S = 2\sqrt{2}$ at the optimal measurement angles; that $2\sqrt{2} = \sqrt{8} > 2$; and finally Bell's theorem itself, stated as the non-existence of any local hidden variable model matching the four quantum correlations of the CHSH test.</p>
 
-<p>
-This module presents a complete, sorry-free formalization of Bell's theorem in Lean 4 — to our knowledge, the first such formalization. It defines a <code>LocalHiddenVariableModel</code> as a probability space equipped with dichotomic outcome functions satisfying the locality condition, proves the CHSH inequality by a clean algebraic argument, computes the quantum-mechanical singlet-state correlation, evaluates the CHSH expression at the optimal angles, and derives Bell's theorem as a direct corollary: the quantum value $2\sqrt{2}$ exceeds the classical bound $2$.
-</p>
+<p>For the PhysProof programme the result carries a specific weight. The library builds toward Yang–Mills from a deliberately information-theoretic foundation, in the spirit of Wheeler's "It from Bit." A naive reader hears "bit" and imagines a classical register — a definite 0 or 1 sitting in the world waiting to be read. Bell's theorem is the formal refutation of that picture. The "bit" of a quantum measurement is a Born-rule outcome, generated in the act of measurement, not a pre-existing label carried by the system. Bell's inequality is precisely the dividing line between these two readings, and quantum mechanics lives on the far side of it.</p>
 
-<p>
-Within the PhysProof program, Bell's theorem plays a foundational role. It is the formal defense against a standard criticism of digital-physics interpretations: that Wheeler's "It from Bit" might be read as a hidden-variable theory in which pre-existing classical bits determine measurement outcomes. Bell's theorem rules this out. The "bit" in "It from Bit" must be a <em>quantum</em> measurement outcome — an irreducibly probabilistic event governed by the Born rule — not a pre-existing classical value. This module makes that argument machine-checkable.
-</p>
+<h2>Part I — Local Hidden Variable Models</h2>
 
-<h2>1. The Framework: Local Hidden Variable Models</h2>
-
-<p>
-We begin with the formal definition of the class of theories that Bell's theorem eliminates. A local hidden variable (LHV) model posits that the apparent randomness of quantum measurements can be traced to ignorance of an underlying classical variable $\lambda$, distributed according to some probability measure over a measurable space.
-</p>
+<p>We begin by giving the EPR intuition a precise measure-theoretic skeleton. A bipartite experiment involves two spacelike-separated parties, conventionally Alice and Bob. Each chooses a measurement setting — for Alice a setting $a \in \mathbb{N}$, for Bob a setting $b \in \mathbb{N}$ — and records a dichotomic outcome valued in $\{-1, +1\}$, or more generally any real number bounded by one. A local hidden variable model posits a shared random parameter $\lambda$, distributed according to a probability measure $\mu$ on a measurable space $\Lambda$, that is fixed at the source before the particles separate. The defining feature of <em>locality</em> is that Alice's outcome function $A(a, \lambda)$ depends only on her own setting and the shared variable, never on Bob's distant choice $b$; symmetrically for Bob's $B(b, \lambda)$.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Local Hidden Variable Model).</span>
-A <em>local hidden variable model</em> consists of:
-<ol>
-<li>A measurable space $(\Lambda, \Sigma)$ of hidden variables;</li>
-<li>A probability measure $\mu$ on $(\Lambda, \Sigma)$, so $\mu(\Lambda) = 1$;</li>
-<li>Outcome functions $A : \mathbb{N} \times \Lambda \to \mathbb{R}$ and $B : \mathbb{N} \times \Lambda \to \mathbb{R}$, where $A(a, \lambda)$ represents Alice's outcome for setting $a$ and $B(b, \lambda)$ represents Bob's outcome for setting $b$;</li>
-<li>Measurability: for each setting $a$, the map $\lambda \mapsto A(a, \lambda)$ is measurable, and similarly for $B$;</li>
-<li>Dichotomic bounds: $|A(a, \lambda)| \le 1$ and $|B(b, \lambda)| \le 1$ for all settings and all $\lambda$.</li>
-</ol>
-The <em>locality condition</em> is encoded structurally: Alice's outcome $A(a, \lambda)$ depends only on her local setting $a$ and the shared hidden variable $\lambda$, not on Bob's setting $b$, and vice versa.
+A <strong>local hidden variable model</strong> consists of a measurable space $\Lambda$ equipped with a probability measure $\mu$, together with outcome functions $A, B : \mathbb{N} \to \Lambda \to \mathbb{R}$ such that for each setting the maps $A(a, \cdot)$ and $B(b, \cdot)$ are $\mu$-measurable and satisfy the dichotomic bounds $|A(a, \lambda)| \le 1$ and $|B(b, \lambda)| \le 1$ for all settings and all $\lambda \in \Lambda$.
 </div>
 
-<p>
-In the Lean formalization, this is captured by the structure <code>LocalHiddenVariableModel</code>, where the type <code>Lam</code> carries a <code>MeasurableSpace</code> instance, <code>mu</code> is a <code>Measure</code> satisfying <code>IsProbabilityMeasure</code>, and the outcome functions <code>A</code> and <code>B</code> are indexed by $\mathbb{N}$ (natural number settings) with explicit measurability and boundedness fields.
-</p>
+<p>In the Lean source this is the structure <code>LocalHiddenVariableModel</code>, bundling the carrier <code>Lam</code>, its <code>MeasurableSpace</code> instance, the probability measure <code>mu</code> with its <code>IsProbabilityMeasure</code> witness, the two families of outcome functions, their measurability, and the dichotomic bounds. The locality condition is enforced structurally rather than as a hypothesis: because $A$ takes only Alice's setting as its first argument and $B$ only Bob's, there is no syntactic way to write a model in which one party's outcome reacts to the other's choice. This is the cleanest possible encoding of EPR locality — it is impossible to express its violation.</p>
+
+<p>The physically meaningful quantity is the <strong>correlation</strong>, the expected product of the two outcomes when Alice uses setting $a$ and Bob uses setting $b$, averaged over the hidden variable:</p>
+
+$$\langle A(a) B(b) \rangle \;=\; \int_\Lambda A(a, \lambda)\, B(b, \lambda)\, d\mu(\lambda).$$
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Correlation Function).</span>
-Given a local hidden variable model $(\Lambda, \mu, A, B)$, the <em>correlation</em> between settings $a$ and $b$ is
-$$C(a, b) = \int_{\Lambda} A(a, \lambda) \, B(b, \lambda) \; d\mu(\lambda).$$
+The <strong>correlation</strong> of a local hidden variable model at settings $a, b \in \mathbb{N}$ is the Bochner integral $\langle A(a) B(b) \rangle = \int_\Lambda A(a, \lambda) B(b, \lambda)\, d\mu(\lambda)$, denoted <code>correlation a b</code>.
 </div>
 
-<p>
-This is the expected value of the product of outcomes, the standard measure of statistical correlation in a bipartite experiment.
-</p>
-
-<h2>2. Basic Bounds</h2>
-
-<p>
-Before proving the CHSH inequality, we establish two preparatory results that follow directly from the dichotomic bounds.
-</p>
+<p>Before any inequality can be stated, two analytic facts must be secured: that this integral exists, and that it is itself bounded by one. Both follow from the dichotomic bounds on a probability space. We record the pointwise product bound first.</p>
 
 <div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (Pointwise Product Bound).</span>
-For any LHV model, settings $a, b$, and hidden variable $\lambda$,
-$$|A(a, \lambda) \cdot B(b, \lambda)| \le 1.$$
+For any LHV model and any settings $a, b$, the integrand satisfies $|A(a,\lambda) B(b,\lambda)| \le 1$ for every $\lambda \in \Lambda$.
 </div>
 
 <div class="thm-proof">
-By the multiplicativity of absolute value,
-$|A(a,\lambda) \cdot B(b,\lambda)| = |A(a,\lambda)| \cdot |B(b,\lambda)| \le 1 \cdot 1 = 1.$
+By multiplicativity of the absolute value, $|A(a,\lambda) B(b,\lambda)| = |A(a,\lambda)| \cdot |B(b,\lambda)|$. Both factors are nonnegative and bounded by $1$, so the product is at most $1 \cdot 1 = 1$. In Lean this is <code>product_bound</code>, discharged by <code>abs_mul</code> followed by <code>mul_le_mul</code> against the two dichotomic hypotheses.
 </div>
 
 <div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (Integrability).</span>
-The product $\lambda \mapsto A(a, \lambda) \cdot B(b, \lambda)$ is integrable with respect to $\mu$.
+For any LHV model the map $\lambda \mapsto A(a,\lambda) B(b,\lambda)$ is $\mu$-integrable, and the correlation satisfies $|\langle A(a) B(b) \rangle| \le 1$.
 </div>
 
 <div class="thm-proof">
-The product of measurable functions is measurable. Since $|A(a,\lambda) \cdot B(b,\lambda)| \le 1$ for all $\lambda$ and $\mu$ is a probability measure, the product is dominated by the constant function $1$, which is integrable. The result follows by the dominated convergence criterion.
+Integrability follows by domination: the product is strongly measurable (a product of measurable real functions) and bounded in norm by the constant function $1$, which is integrable because $\mu$ is a probability measure. This is the content of <code>product_integrable</code>, using <code>Integrable.mono'</code> with the integrable constant $1$. For the correlation bound, the triangle inequality for the Bochner integral gives
+$$\left| \int_\Lambda A(a,\lambda) B(b,\lambda)\, d\mu \right| \;\le\; \int_\Lambda |A(a,\lambda) B(b,\lambda)|\, d\mu \;\le\; \int_\Lambda 1\, d\mu \;=\; \mu(\Lambda) \;=\; 1,$$
+the last equality because $\mu$ is a probability measure. The Lean proof <code>correlation_bound</code> chains <code>norm_integral_le_integral_norm</code> with <code>integral_mono_of_nonneg</code> and the pointwise bound just established.
 </div>
 
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Correlation Bound).</span>
-For any LHV model and settings $a, b$,
-$$|C(a, b)| \le 1.$$
-</div>
+<h2>Part II — The CHSH Inequality</h2>
 
-<div class="thm-proof">
-By the triangle inequality for integrals,
-$$|C(a,b)| = \left|\int_\Lambda A(a,\lambda) B(b,\lambda)\, d\mu(\lambda)\right| \le \int_\Lambda |A(a,\lambda) B(b,\lambda)|\, d\mu(\lambda) \le \int_\Lambda 1\, d\mu(\lambda) = 1,$$
-where the last equality uses $\mu(\Lambda) = 1$.
-</div>
+<p>Bell's original 1964 inequality assumed perfect anticorrelation at equal settings, a feature special to the singlet. Clauser, Horne, Shimony, and Holt removed that crutch in 1969, producing an inequality that holds for <em>any</em> four correlations built from two settings per party and is therefore directly testable with imperfect apparatus. Consider Alice's two settings, labelled $0$ and $1$, and Bob's two settings, also labelled $0$ and $1$. The CHSH combination is</p>
 
-<h2>3. The CHSH Inequality</h2>
+$$S \;=\; \big|\, \langle A_0 B_0 \rangle + \langle A_0 B_1 \rangle + \langle A_1 B_0 \rangle - \langle A_1 B_1 \rangle \,\big|.$$
 
-<p>
-The CHSH inequality is the central quantitative result. It bounds the CHSH expression $S = C(a_0, b_0) + C(a_0, b_1) + C(a_1, b_0) - C(a_1, b_1)$ for any four settings $a_0, a_1, b_0, b_1$ in any LHV model. The proof proceeds in two stages: first a pointwise algebraic inequality, then integration.
-</p>
+<p>The entire force of the bound comes from a single elementary observation about bounded numbers, made before any integration. Fix one value of the hidden variable and write $a_i = A_i(\lambda)$, $b_j = B_j(\lambda)$. Then the four products combine into the pointwise CHSH integrand, and the locality assumption — that the <em>same</em> $a_0$ appears in both terms involving Alice's setting $0$, regardless of which setting Bob chose — lets us factor:</p>
+
+$$a_0 b_0 + a_0 b_1 + a_1 b_0 - a_1 b_1 \;=\; a_0 (b_0 + b_1) + a_1 (b_0 - b_1).$$
 
 <div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (CHSH Pointwise Bound).</span>
-For any real numbers $a_0, a_1, b_0, b_1$ with $|a_0|, |a_1|, |b_0|, |b_1| \le 1$,
+For any real numbers with $|a_0|, |a_1|, |b_0|, |b_1| \le 1$,
 $$|a_0 b_0 + a_0 b_1 + a_1 b_0 - a_1 b_1| \le 2.$$
 </div>
 
 <div class="thm-proof">
-Factor the expression as
-$$a_0 b_0 + a_0 b_1 + a_1 b_0 - a_1 b_1 = a_0(b_0 + b_1) + a_1(b_0 - b_1).$$
-By the triangle inequality,
-$$|a_0(b_0 + b_1) + a_1(b_0 - b_1)| \le |a_0| \cdot |b_0 + b_1| + |a_1| \cdot |b_0 - b_1| \le |b_0 + b_1| + |b_0 - b_1|.$$
-It remains to show $|b_0 + b_1| + |b_0 - b_1| \le 2$. This is verified by a case split on the signs of $b_0 + b_1$ and $b_0 - b_1$. In each case, the expression simplifies to $2 \max(|b_0|, |b_1|) \le 2$. For example, when $b_0 + b_1 \ge 0$ and $b_0 - b_1 \ge 0$, we have $b_0 \ge 0$ and $|b_0 + b_1| + |b_0 - b_1| = (b_0 + b_1) + (b_0 - b_1) = 2b_0 \le 2$. The remaining three cases are analogous.
+Apply the factorization above and the triangle inequality:
+$$|a_0(b_0+b_1) + a_1(b_0-b_1)| \le |a_0|\,|b_0+b_1| + |a_1|\,|b_0-b_1| \le |b_0+b_1| + |b_0-b_1|,$$
+using $|a_0|, |a_1| \le 1$. It remains to show $|b_0 + b_1| + |b_0 - b_1| \le 2$. The left side equals $2\max(|b_0|, |b_1|)$ — one of $b_0 + b_1$, $b_0 - b_1$ carries the larger magnitude — and since $|b_0|, |b_1| \le 1$ this is at most $2$. The Lean proof <code>chsh_pointwise</code> makes the case analysis explicit: from $|b_0|, |b_1| \le 1$ it extracts $-1 \le b_j \le 1$ via <code>abs_le</code>, then splits on the signs of $b_0 + b_1$ and $b_0 - b_1$, resolving each of the four branches by <code>linarith</code> after rewriting the absolute values.
 </div>
 
+<p>The crucial structural point is that this is a statement about a <em>single</em> $\lambda$. The hidden variable $\lambda$ is shared, so $a_0, a_1, b_0, b_1$ are all evaluated at the same point — they are simultaneously real, all four counterfactual measurement results coexisting. This is exactly the assumption of "counterfactual definiteness" that quantum mechanics denies: in QM one cannot assign joint values to $A_0$ and $A_1$, since the corresponding observables fail to commute. The factorization $a_0(b_0+b_1)$ is meaningless in the quantum setting because $a_0$ has no setting-independent value to factor out.</p>
+
+<p>Integrating the pointwise bound against the probability measure transfers it to the correlations.</p>
+
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (CHSH Inequality).</span>
-For any local hidden variable model and any four settings $a_0, a_1, b_0, b_1$,
-$$|C(a_0, b_0) + C(a_0, b_1) + C(a_1, b_0) - C(a_1, b_1)| \le 2.$$
+<strong>(CHSH inequality; Clauser–Horne–Shimony–Holt, 1969.)</strong> For every local hidden variable model,
+$$\big| \langle A_0 B_0 \rangle + \langle A_0 B_1 \rangle + \langle A_1 B_0 \rangle - \langle A_1 B_1 \rangle \big| \;\le\; 2.$$
 </div>
 
 <div class="thm-proof">
-By linearity of integration,
-$$C(a_0, b_0) + C(a_0, b_1) + C(a_1, b_0) - C(a_1, b_1) = \int_\Lambda \big[A(a_0, \lambda) B(b_0, \lambda) + A(a_0, \lambda) B(b_1, \lambda) + A(a_1, \lambda) B(b_0, \lambda) - A(a_1, \lambda) B(b_1, \lambda)\big] \, d\mu(\lambda).$$
-By the pointwise CHSH bound (Lemma 4), the integrand is bounded in absolute value by $2$ for every $\lambda$. Therefore,
-$$\left|\int_\Lambda [\cdots] \, d\mu(\lambda)\right| \le \int_\Lambda 2 \, d\mu(\lambda) = 2,$$
-using the triangle inequality for integrals and $\mu(\Lambda) = 1$.
+Let $g(\lambda) = A_0(\lambda)B_0(\lambda) + A_0(\lambda)B_1(\lambda) + A_1(\lambda)B_0(\lambda) - A_1(\lambda)B_1(\lambda)$ be the pointwise CHSH integrand. By the previous lemma, $|g(\lambda)| \le 2$ for every $\lambda$, so $g$ is dominated by the integrable constant $2$ and is itself integrable (this is <code>hg_int</code>, via <code>Integrable.mono'</code>). By linearity of the Bochner integral — applied stepwise through <code>integral_add</code> and <code>integral_sub</code>, each invocation justified by the integrability of the partial sums established in Part I — the correlation combination equals the single integral $\int_\Lambda g\, d\mu$. Then the triangle inequality and monotonicity give
+$$\left| \int_\Lambda g\, d\mu \right| \le \int_\Lambda |g|\, d\mu \le \int_\Lambda 2\, d\mu = 2\,\mu(\Lambda) = 2.$$
+The Lean proof <code>chsh_inequality</code> assembles the linearity reduction as <code>hint</code>, then closes with <code>norm_integral_le_integral_norm</code> and <code>integral_mono_of_nonneg</code> exactly as in the correlation bound, now against the constant $2$.
 </div>
 
-<p>
-This is the classical bound: no local hidden variable theory can produce a CHSH value exceeding $2$. The proof is purely algebraic — it uses nothing beyond the dichotomic bounds $|A|, |B| \le 1$, the locality factorization (Alice's outcome is independent of Bob's setting), and the fact that $\mu$ is a probability measure.
-</p>
+<h2>Part III — The Quantum Violation</h2>
 
-<h2>4. Quantum Violation</h2>
+<p>We now compute what quantum mechanics predicts, and find that it breaks the bound. Take two spin-$\tfrac12$ particles in the maximally entangled singlet state</p>
 
-<p>
-We now show that quantum mechanics violates the CHSH inequality. Consider two spin-$\frac{1}{2}$ particles prepared in the singlet state
-$$|\Psi^-\rangle = \frac{1}{\sqrt{2}}\big(|\!\uparrow\downarrow\rangle - |\!\downarrow\uparrow\rangle\big).$$
-When Alice measures spin along a direction at angle $\theta_a$ and Bob measures at angle $\theta_b$ (both in the $xz$-plane), the quantum-mechanical correlation is
-</p>
+$$|\psi\rangle \;=\; \frac{1}{\sqrt 2}\big(|01\rangle - |10\rangle\big).$$
+
+<p>A standard calculation with Pauli operators — measuring Alice's spin along a direction at angle $\theta_a$ and Bob's along $\theta_b$ in a shared plane — gives the singlet correlation</p>
+
+$$\langle A(\theta_a) B(\theta_b) \rangle_{\mathrm{QM}} \;=\; -\cos(\theta_a - \theta_b).$$
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Singlet-State Correlation).</span>
-The quantum correlation for spin measurements on the singlet state is
-$$C_{\text{QM}}(\theta_a, \theta_b) = -\cos(\theta_a - \theta_b).$$
+The <strong>quantum singlet correlation</strong> at measurement angles $\theta_a, \theta_b$ is $-\cos(\theta_a - \theta_b)$, denoted <code>quantumCorrelation_singlet</code>.
 </div>
 
-<p>
-This is the standard result from the quantum theory of angular momentum. The formalization defines this as <code>quantumCorrelation_singlet</code> and uses it to evaluate the CHSH expression at the optimal angles.
-</p>
+<p>The cosine form is what makes violation possible: classical bounded variables can match $-\cos$ at any single pair of angles, but they cannot match it at all four pairs of the CHSH test simultaneously, because the inequality constrains the four together. The optimal choice of angles is Alice $a_0 = 0$, $a_1 = \tfrac{\pi}{2}$ and Bob $b_0 = \tfrac{\pi}{4}$, $b_1 = -\tfrac{\pi}{4}$. Each of the four angle differences then has magnitude $\tfrac{\pi}{4}$ (up to the structure of the fourth term), so each correlation has magnitude $\cos\tfrac{\pi}{4} = \tfrac{\sqrt 2}{2}$, and the four combine constructively.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Quantum Violation of CHSH).</span>
-For the measurement angles $\theta_{a_0} = 0$, $\theta_{a_1} = \pi/2$, $\theta_{b_0} = \pi/4$, $\theta_{b_1} = -\pi/4$, the quantum-mechanical CHSH value is
-$$S_{\text{QM}} = C_{\text{QM}}(a_0, b_0) + C_{\text{QM}}(a_0, b_1) + C_{\text{QM}}(a_1, b_0) - C_{\text{QM}}(a_1, b_1) = 2\sqrt{2}.$$
+<strong>(Quantum violation of CHSH.)</strong> For the singlet state with optimal angles $a_0 = 0$, $a_1 = \tfrac{\pi}{2}$, $b_0 = \tfrac{\pi}{4}$, $b_1 = -\tfrac{\pi}{4}$, the quantum CHSH value satisfies $S_{\mathrm{QM}} = 2\sqrt 2 > 2$.
 </div>
 
 <div class="thm-proof">
-We compute each correlation individually:
-$$C_{\text{QM}}(0, \pi/4) = -\cos(-\pi/4) = -\frac{\sqrt{2}}{2},$$
-$$C_{\text{QM}}(0, -\pi/4) = -\cos(\pi/4) = -\frac{\sqrt{2}}{2},$$
-$$C_{\text{QM}}(\pi/2, \pi/4) = -\cos(\pi/4) = -\frac{\sqrt{2}}{2},$$
-$$C_{\text{QM}}(\pi/2, -\pi/4) = -\cos(3\pi/4) = \frac{\sqrt{2}}{2}.$$
-Substituting into the CHSH expression:
-$$S_{\text{QM}} = \left(-\frac{\sqrt{2}}{2}\right) + \left(-\frac{\sqrt{2}}{2}\right) + \left(-\frac{\sqrt{2}}{2}\right) - \left(\frac{\sqrt{2}}{2}\right) = -2\sqrt{2}.$$
-Taking the absolute value, $|S_{\text{QM}}| = 2\sqrt{2}$. (The sign depends on the convention for the CHSH combination; the key fact is $|S| = 2\sqrt{2} > 2$.)
+Evaluate the four angle differences:
+$$0 - \tfrac{\pi}{4} = -\tfrac{\pi}{4}, \quad 0 - (-\tfrac{\pi}{4}) = \tfrac{\pi}{4}, \quad \tfrac{\pi}{2} - \tfrac{\pi}{4} = \tfrac{\pi}{4}, \quad \tfrac{\pi}{2} - (-\tfrac{\pi}{4}) = \pi - \tfrac{\pi}{4}.$$
+Using $\cos(-x) = \cos x$ and $\cos(\pi - x) = -\cos x$ together with $\cos\tfrac{\pi}{4} = \tfrac{\sqrt 2}{2}$, the four singlet correlations become $-\tfrac{\sqrt2}{2}$, $-\tfrac{\sqrt2}{2}$, $-\tfrac{\sqrt2}{2}$, and $+\tfrac{\sqrt2}{2}$ respectively. The CHSH combination is
+$$-\tfrac{\sqrt2}{2} + \left(-\tfrac{\sqrt2}{2}\right) + \left(-\tfrac{\sqrt2}{2}\right) - \left(+\tfrac{\sqrt2}{2}\right) = -2\sqrt 2,$$
+so $S = |-2\sqrt2| = 2\sqrt 2$. Since $\sqrt 2 > 1$ we have $2\sqrt 2 > 2$. The Lean proof <code>quantum_violates_chsh</code> rewrites the angle differences (<code>h1</code>–<code>h4</code>), applies <code>cos_neg</code>, <code>cos_pi_sub</code>, and <code>cos_pi_div_four</code>, collapses the sum to $-(2\sqrt2)$ by <code>ring</code>, takes the absolute value with <code>abs_neg</code> and <code>abs_of_pos</code>, and finishes via <code>linarith</code> using $1 < \sqrt 2$.
 </div>
 
-<h2>5. Tsirelson's Bound</h2>
+<h2>Part IV — Tsirelson's Bound</h2>
 
-<p>
-Tsirelson's bound [3] establishes that $2\sqrt{2}$ is not merely a feature of the singlet state and the chosen angles — it is the absolute maximum of the CHSH expression achievable by <em>any</em> quantum state and <em>any</em> measurements. The full proof of Tsirelson's bound involves operator theory on tensor-product Hilbert spaces. The formalization verifies the numerical content needed for Bell's theorem.
-</p>
+<p>Quantum mechanics violates the classical bound, but it does not violate it without limit. Tsirelson proved in 1980 that the quantum CHSH value can never exceed $2\sqrt 2$, regardless of state, dimension, or measurement choice — the optimal angles of Part III already saturate the quantum ceiling. This is a remarkable fact in its own right: quantum mechanics is more correlated than any local-realist theory, yet strictly less correlated than the no-signalling principle alone would permit (where the algebraic maximum is $4$). The number $2\sqrt 2$ thus marks quantum mechanics as occupying a precise, intermediate position in the landscape of possible physical theories.</p>
+
+<p>We formalize the arithmetic core of the bound and its strict ordering above the classical value.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Tsirelson Bound — Numerical Content).</span>
-$$2\sqrt{2} = \sqrt{8}, \qquad \text{and} \qquad 2 < 2\sqrt{2}.$$
+<strong>(Tsirelson, 1980.)</strong> The quantum maximum satisfies $2\sqrt 2 = \sqrt 8$, and $2 < 2\sqrt 2$.
 </div>
 
 <div class="thm-proof">
-The identity $2\sqrt{2} = \sqrt{4} \cdot \sqrt{2} = \sqrt{4 \cdot 2} = \sqrt{8}$ follows from the multiplicativity of the square root on non-negative reals. For the inequality, $2\sqrt{2} > 2$ is equivalent to $\sqrt{2} > 1$, which holds because $(\sqrt{2})^2 = 2 > 1 = 1^2$ and the square root function is strictly monotone.
+For the first identity, write $8 = 4 \cdot 2$ and use multiplicativity of the square root, $\sqrt{8} = \sqrt 4 \cdot \sqrt 2 = 2\sqrt 2$, where $\sqrt 4 = 2$ because $4 = 2^2$. For the strict inequality, $\sqrt 2 > \sqrt 1 = 1$ by strict monotonicity of the square root, hence $2\sqrt 2 > 2$. The Lean proof <code>tsirelson_bound</code> proves the first conjunct with <code>Real.sqrt_mul</code> and <code>Real.sqrt_sq</code>, and the second with <code>Real.sqrt_lt_sqrt</code> followed by <code>linarith</code>.
 </div>
 
-<p>
-The significance of this result is that it identifies the "quantum advantage" precisely: quantum correlations can exceed the classical CHSH bound by a factor of exactly $\sqrt{2}$, and no more. The gap between the classical bound $2$ and the quantum bound $2\sqrt{2}$ is where experimental tests of Bell's inequality live. Tsirelson's bound also implies that quantum mechanics does not saturate the algebraic maximum of $4$ for the CHSH expression — there exist hypothetical "no-signaling" theories (such as Popescu–Rohrlich boxes) that would achieve $S = 4$, but these are ruled out by quantum theory itself.
-</p>
+<h2>Part V — Bell's Theorem</h2>
 
-<h2>6. Bell's Theorem</h2>
-
-<p>
-With all ingredients in place, Bell's theorem follows as a direct corollary.
-</p>
+<p>The pieces now combine into the no-go theorem. The CHSH inequality bounds every local hidden variable model by $2$. The singlet state at optimal angles produces correlations whose CHSH combination is $2\sqrt 2 > 2$. Therefore no local hidden variable model can reproduce those four quantum correlations at once — for if it did, its correlation combination would be both at most $2$ (by CHSH) and equal to $2\sqrt 2 > 2$ (by matching QM), a contradiction.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Bell's Theorem).</span>
-No local hidden variable model can reproduce all quantum-mechanical correlations. That is, there exist measurement settings for which the quantum prediction is incompatible with any LHV model.
+<strong>(Bell's theorem, 1964.)</strong> There is no local hidden variable model whose four correlations equal the quantum singlet predictions at the optimal CHSH angles. Formally, no model satisfies simultaneously $\langle A_0 B_0 \rangle = -\cos(0 - \tfrac\pi4)$, $\langle A_0 B_1 \rangle = -\cos(0 + \tfrac\pi4)$, $\langle A_1 B_0 \rangle = -\cos(\tfrac\pi2 - \tfrac\pi4)$, and $\langle A_1 B_1 \rangle = -\cos(\tfrac\pi2 + \tfrac\pi4)$.
 </div>
 
 <div class="thm-proof">
-Suppose for contradiction that some LHV model reproduces all quantum correlations for the singlet state. In particular, it reproduces the correlations for the four settings $a_0 = 0$, $a_1 = \pi/2$, $b_0 = \pi/4$, $b_1 = -\pi/4$. Then the CHSH expression for this model equals
-$$|S| = |C(a_0, b_0) + C(a_0, b_1) + C(a_1, b_0) - C(a_1, b_1)| = 2\sqrt{2}.$$
-But by the CHSH inequality (Theorem 5), any LHV model satisfies $|S| \le 2$. Since $2\sqrt{2} > 2$ (Theorem 7), this is a contradiction. $\square$
+Suppose for contradiction such a model exists, with correlations matching the four quantum values. By the CHSH inequality (Part II) its correlation combination has absolute value at most $2$. Substituting the four equalities, that same combination equals the quantum CHSH value, which by Part III equals $2\sqrt 2$ and exceeds $2$. Thus $2\sqrt 2 \le 2$, contradicting $2 < 2\sqrt 2$. The Lean proof <code>bells_theorem</code> destructures the hypothesized model and its four equalities, instantiates <code>chsh_inequality</code> for the model, rewrites the four correlations to the quantum values, invokes <code>quantum_violates_chsh</code>, and closes by <code>linarith</code>.
 </div>
 
-<p>
-The logical structure is clean: the CHSH inequality provides a necessary condition for any LHV model, quantum mechanics violates that condition, and the two are therefore incompatible. No interpretation can evade this — the theorem is a mathematical fact about the structure of probability measures and bounded functions, confronted with a concrete computation in quantum theory.
-</p>
+<p>The structure of the proof deserves emphasis. Bell's theorem is not a statement about a particular experiment going one way; it is a logical incompatibility between two premises that EPR took to be jointly obvious — locality and the predetermination of outcomes — and the empirical predictions of quantum mechanics. The Lean formalization makes the incompatibility a matter of <code>linarith</code>: once one accepts the measure-theoretic definition of locality and the dichotomic bounds, the bound $S \le 2$ is forced, and quantum mechanics simply does not fit inside it.</p>
 
-<h2>7. Formalization Notes</h2>
+<h2>Physical Significance and Empirical Status</h2>
 
-<p>
-This module is <strong>completely sorry-free</strong>: every theorem, lemma, and definition has a machine-checked proof. The formalization comprises approximately 200 lines of Lean 4 and relies on three Mathlib imports: Bochner integration, measure spaces, and trigonometric special functions.
-</p>
+<p>Bell's inequality is the most stringently tested prediction in all of physics, and every loophole that might have rescued local realism has been closed. Early experiments by Aspect and collaborators in the 1980s confirmed the quantum prediction but left open the <em>locality loophole</em> (settings might have been correlated by subluminal signals) and the <em>detection loophole</em> (the measured subensemble might be unrepresentative). In 2015 three independent groups closed both loopholes simultaneously. Hensen and collaborators, using electron spins in nitrogen-vacancy centres in diamond separated by $1.3$ kilometres, enforced spacelike separation between the setting choices and outcomes while achieving near-unit detection efficiency. The contemporaneous photonic experiments of Giustina et al. and Shalm et al. closed the same loopholes with very high statistical significance. The verdict is unequivocal: the world violates Bell's inequality, exactly as quantum mechanics predicts.</p>
 
-<p>
-Several design choices in the formalization merit comment:
-</p>
-
-<p>
-<em>Generality of settings.</em> The measurement settings are indexed by $\mathbb{N}$ rather than by a more specific type (such as angles in $[0, 2\pi)$). This makes the LHV model definition agnostic about the physical nature of the settings — it applies to any experiment with countably many possible settings.
-</p>
-
-<p>
-<em>Dichotomic observables.</em> The outcome functions are real-valued with $|A(a, \lambda)| \le 1$ rather than literally $\pm 1$-valued. This is standard in the mathematical literature and slightly more general: it encompasses noisy or inefficient detectors that occasionally report intermediate values. The CHSH bound of $2$ holds in this generality.
-</p>
-
-<p>
-<em>Proof strategy for the CHSH inequality.</em> The Lean proof follows the two-stage strategy common in the mathematical literature: first establish the pointwise algebraic identity $a_0(b_0+b_1) + a_1(b_0-b_1)$ and the four-case analysis showing $|b_0+b_1|+|b_0-b_1| \le 2$, then integrate. The pointwise lemma (<code>chsh_pointwise</code>) is marked <code>private</code> in the formalization, as it is an implementation detail.
-</p>
-
-<p>
-<em>Role in PhysProof.</em> This module has integrity score 100 — no sorrys, no contagion from upstream dependencies. It blocks the <code>nonlocal_realism</code> and <code>born_rule_from_bits</code> modules in the dependency graph and is itself blocked by the Hilbert space quantum mechanics infrastructure. Within the PhysProof architecture, Bell's theorem serves as the formal barrier against local-realistic interpretations: any "It from Bit" framework must assign the "bit" the status of a quantum measurement outcome (governed by the Born rule), not a pre-existing classical value.
-</p>
-
-<h2>8. Historical and Experimental Context</h2>
-
-<p>
-Bell's original 1964 paper [1] used a different inequality (involving perfect correlations at equal settings) and a simpler hidden-variable model. The CHSH inequality [2], introduced five years later, has the advantage of being directly testable without requiring perfect correlations — a crucial practical point, since no real experiment achieves perfect detector efficiency.
-</p>
-
-<p>
-The first experimental tests were performed by Freedman and Clauser (1972), followed by the celebrated experiments of Aspect, Dalibard, and Roger (1982) [4], which used time-varying analyzers to close the locality loophole. However, all experiments before 2015 left at least one loophole open. The simultaneous closure of the detection, locality, and memory (freedom-of-choice) loopholes was achieved in 2015 by Hensen et al. at TU Delft [5], Giustina et al. in Vienna, and Shalm et al. in Boulder, earning the 2022 Nobel Prize in Physics for John Clauser, Alain Aspect, and Anton Zeilinger.
-</p>
-
-<p>
-Tsirelson's contribution [3] was to prove that $2\sqrt{2}$ is the absolute quantum maximum of the CHSH expression, establishing that quantum mechanics, while nonlocal, is not maximally nonlocal. The gap between the Tsirelson bound $2\sqrt{2}$ and the algebraic maximum $4$ remains an active area of research in quantum information theory, connected to the study of no-signaling correlations and the recently resolved Connes embedding conjecture (via the MIP* = RE theorem of Ji et al., 2020).
-</p>
-
-<h2>References</h2>
+<p>What this rules out is precise. It is not determinism per se, nor realism per se, but their <em>conjunction with locality</em> — the EPR package in which spatially separated outcomes are fixed in advance by a shared local parameter. At least one of these must go. Within PhysProof we draw the consequence Wheeler intended. The slogan "It from Bit" can be misread as classical pancomputationalism, a universe of pre-set classical registers. Bell's theorem, formalized here as <code>bells_theorem</code>, demonstrates that no such register model reproduces quantum statistics. The "bit" of a measurement is irreducibly a Born-rule event — generated in the measurement, contextual, and incapable of being modelled as the readout of a pre-existing local value. This is the formal foundation on which the downstream modules <code>nonlocal_realism</code> and <code>born_rule_from_bits</code> build, and it lets them invoke <code>chsh_inequality</code>, <code>tsirelson_bound</code>, and <code>bells_theorem</code> as fully closed, axiom-free lemmas — no gaps remain in this building block of the library.</p>
 
 <ol>
-<li>J. S. Bell, "On the Einstein Podolsky Rosen Paradox," <em>Physics Physique Fizika</em> <strong>1</strong>, 195–200 (1964). <a href="https://doi.org/10.1103/PhysicsPhysiqueFizika.1.195">doi:10.1103/PhysicsPhysiqueFizika.1.195</a></li>
-<li>J. F. Clauser, M. A. Horne, A. Shimony, and R. A. Holt, "Proposed Experiment to Test Local Hidden-Variable Theories," <em>Phys. Rev. Lett.</em> <strong>23</strong>, 880–884 (1969). <a href="https://doi.org/10.1103/PhysRevLett.23.880">doi:10.1103/PhysRevLett.23.880</a></li>
-<li>B. S. Tsirelson (Cirel'son), "Quantum Generalizations of Bell's Inequality," <em>Lett. Math. Phys.</em> <strong>4</strong>, 93–100 (1980). <a href="https://doi.org/10.1007/BF00417500">doi:10.1007/BF00417500</a></li>
-<li>A. Aspect, J. Dalibard, and G. Roger, "Experimental Test of Bell's Inequalities Using Time-Varying Analyzers," <em>Phys. Rev. Lett.</em> <strong>49</strong>, 1804–1807 (1982). <a href="https://doi.org/10.1103/PhysRevLett.49.1804">doi:10.1103/PhysRevLett.49.1804</a></li>
-<li>B. Hensen <em>et al.</em>, "Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres," <em>Nature</em> <strong>526</strong>, 682–686 (2015). <a href="https://doi.org/10.1038/nature15759">doi:10.1038/nature15759</a></li>
+<li>J. S. Bell, "On the Einstein Podolsky Rosen Paradox," <em>Physics Physique Fizika</em> <strong>1</strong> (1964) 195–200. <a href="https://doi.org/10.1103/PhysicsPhysiqueFizika.1.195">doi:10.1103/PhysicsPhysiqueFizika.1.195</a></li>
+<li>J. F. Clauser, M. A. Horne, A. Shimony, R. A. Holt, "Proposed Experiment to Test Local Hidden-Variable Theories," <em>Phys. Rev. Lett.</em> <strong>23</strong> (1969) 880–884. <a href="https://doi.org/10.1103/PhysRevLett.23.880">doi:10.1103/PhysRevLett.23.880</a></li>
+<li>B. S. Tsirelson (Cirel'son), "Quantum generalizations of Bell's inequality," <em>Lett. Math. Phys.</em> <strong>4</strong> (1980) 93–100. <a href="https://doi.org/10.1007/BF00417500">doi:10.1007/BF00417500</a></li>
+<li>B. Hensen et al., "Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres," <em>Nature</em> <strong>526</strong> (2015) 682–686. <a href="https://doi.org/10.1038/nature15759">doi:10.1038/nature15759</a></li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

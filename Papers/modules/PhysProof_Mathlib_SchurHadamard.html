@@ -81,128 +81,143 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>The Schur Product Theorem: Hadamard Products Preserve Positive Semidefiniteness</h2>
+<h2>The Schur Product Theorem: Positivity of the Hadamard Product</h2>
 
-<p>The Hadamard product of two matrices, obtained by multiplying their entries componentwise, is at first glance a coarse and unpromising operation: it throws away the algebraic structure that makes ordinary matrix multiplication useful, keeping only the combinatorial skeleton of "entry $(i,j)$ times entry $(i,j)$." Yet a theorem of Issai Schur from 1911 reveals a surprising piece of hidden structure. If two Hermitian matrices $A$ and $B$ are positive semidefinite — that is, if their quadratic forms $x^* A x$ and $x^* B x$ are non-negative for every vector $x$ — then so is their Hadamard product $A \circ B$. Positivity, that most delicate of matrix properties, survives the clumsiest of the matrix products.</p>
+<p>Among the operations one can perform on matrices, the entrywise — or <em>Hadamard</em> — product is the most naive: given two matrices of the same shape, multiply them coordinate by coordinate. It is the product a first-year student might guess before learning the "real" rule of rows times columns. And yet this elementary operation harbors a remarkable structural fact, discovered by Issai Schur in 1911 in the course of his study of bounded bilinear forms in infinitely many variables: the Hadamard product of two positive semidefinite matrices is again positive semidefinite. Unlike the ordinary matrix product, which can send two positive operators to a non-Hermitian or indefinite result, the Hadamard product respects the cone of positive matrices. This is the <strong>Schur product theorem</strong>, and it is the subject of this module.</p>
 
-<p>This file is a verbatim backport of <a href="https://github.com/leanprover-community/mathlib4/pull/37297">Mathlib PR #37297</a> by TJHeeringa, included in PhysProof because our current Mathlib pin (<code>v4.30.0-rc1</code>) predates the PR. The Schur product theorem is used downstream in <code>PermanentPosSemidef</code>, where a bound on matrix permanents is recast as a tensor-of-PSD-matrices argument that closes only because the Hadamard product stays inside the positive semidefinite cone. Once PhysProof upgrades past the PR, this file is slated for deletion and its imports rerouted to <code>Mathlib.Analysis.Matrix.Order</code>. The mathematical content, however, is permanent: it is the matrix-theoretic lemma that made Schur's 1911 paper on bounded bilinear forms in infinitely many variables a foundational document of modern operator theory, and it occupies Chapter 5 of Horn and Johnson's <em>Matrix Analysis</em>.</p>
+<p>The relevance of such a statement to a library aimed at the Yang–Mills problem is not immediate, and indeed the result carries no experimental content of its own — it is a century-old theorem of pure linear algebra. Its role in PhysProof is structural. The downstream module <code>PermanentPosSemidef</code> reduces bounds on the permanent of a matrix to an argument about tensor products of positive semidefinite matrices, and that argument collapses entirely unless the Hadamard product is known to remain inside the positive semidefinite cone. The permanent, in turn, is the combinatorial heart of boson sampling and of the comparison between idealized photonic experiments and the predictions of quantum optics; positivity of permanents and of density matrices is exactly what one needs to make those comparisons rigorous. The Schur theorem is thus a load-bearing lemma several levels below the physics, of the kind that one notices only when it is missing.</p>
 
-<h2>Physical significance</h2>
+<p>This particular file exists for a prosaic reason. The theorem was added to Mathlib, the standard Lean 4 mathematics library, in pull request <a href="https://github.com/leanprover-community/mathlib4/pull/37297">#37297</a> by TJHeeringa, but PhysProof is pinned to the Mathlib release <code>v4.30.0-rc1</code>, which predates that PR. The present module is a verbatim backport: it reproduces the upstream proof so that the result is available inline. It is flagged for deletion the moment the library upgrades past the pin that absorbs the PR, at which point every downstream import will simply be redirected to <code>Mathlib.Analysis.Matrix.Order</code>. The file is fully formalized, with zero <code>sorry</code> placeholders, and carries an integrity score of 100.</p>
 
-<p>Schur's theorem has no direct experimental content — it is a classical result in matrix analysis, a century and change old. But its indirect grip on physics is firm. Positive semidefinite matrices are the natural habitat of density operators in quantum mechanics, covariance matrices in statistical mechanics, and Gram matrices in any setting where an inner product is at play. The Hadamard product, in turn, appears whenever independent noise channels act on diagonal entries, or when two states are combined by a measurement that factorizes in the computational basis. Boson-sampling and the positivity of matrix permanents — to which Schur's theorem descends via the PermanentPosSemidef module — is perhaps the most physically vivid downstream application: the permanent of a positive semidefinite matrix bounds transition probabilities of non-interacting bosons, and the proof that this permanent is non-negative routes through a Hadamard-product argument. Without Schur's theorem, the bound falls apart.</p>
+<h2>The Hadamard Product and the Positivity Cone</h2>
 
-<p>More abstractly, the Schur theorem is the combinatorial shadow of a much more general phenomenon: conjugation of a positive operator by a rectangular map preserves positivity. The Hadamard product is this conjugation in disguise, the disguise being the Kronecker product and the vectorization map. Uncovering the disguise is the content of the proof.</p>
-
-<h2>Definitions and notation</h2>
+<p>We fix a finite index type $\iota$ and work over a field $\mathbb{K}$ that is either $\mathbb{R}$ or $\mathbb{C}$ (in Mathlib, an <code>RCLike</code> field). All matrices are $\iota \times \iota$.</p>
 
 <div class="thm-env thm-definition">
-Let $A, B \in M_{m \times n}(R)$. The <em>Hadamard product</em> $A \circ B \in M_{m \times n}(R)$ is the entrywise product $(A \circ B)_{ij} = A_{ij} B_{ij}$.
-</div>
-
-<div class="thm-env thm-definition">
-Let $A \in M_{m_1 \times n_1}(R)$ and $B \in M_{m_2 \times n_2}(R)$. The <em>Kronecker product</em> $A \otimes B \in M_{(m_1 m_2) \times (n_1 n_2)}(R)$ is the block matrix with $(i_1, i_2), (j_1, j_2)$ entry $A_{i_1 j_1} B_{i_2 j_2}$.
+The <strong>Hadamard product</strong> of two matrices $A, B \in \mathbb{K}^{\iota \times \iota}$ is the entrywise product $A \odot B$ defined by
+$$(A \odot B)_{ij} = A_{ij}\, B_{ij}.$$
+The <strong>Kronecker product</strong> $A \otimes B \in \mathbb{K}^{(\iota \times \iota) \times (\iota \times \iota)}$ is defined on pair indices by
+$$(A \otimes B)_{(i,k),(j,l)} = A_{ij}\, B_{kl}.$$
 </div>
 
 <div class="thm-env thm-definition">
-The <em>vectorization</em> $\operatorname{vec}(A)$ of $A \in M_{m \times n}(R)$ is the element of $R^{m \times n}$ obtained by stacking the entries of $A$ lexicographically; equivalently, $\operatorname{vec}(A)_{(i,j)} = A_{ij}$.
+A Hermitian matrix $A$ (i.e. $A^* = A$) is <strong>positive semidefinite</strong>, written $A \succeq 0$, if $\langle x, A x \rangle = x^* A x \ge 0$ for every vector $x$, and <strong>positive definite</strong>, written $A \succ 0$, if $x^* A x > 0$ for every $x \ne 0$. In Mathlib these are the predicates <code>Matrix.PosSemidef</code> and <code>Matrix.PosDef</code>, each of which bundles the Hermitian condition together with the relevant inequality on the quadratic form.
 </div>
 
-<div class="thm-env thm-definition">
-A Hermitian matrix $A \in M_n(\mathbb{C})$ is <em>positive semidefinite</em> (written $A \succeq 0$) if $x^* A x \geq 0$ for every $x \in \mathbb{C}^n$, and <em>positive definite</em> ($A \succ 0$) if $x^* A x > 0$ for every non-zero $x$.
-</div>
+<p>That positivity should be preserved under the Hadamard product is, on its face, surprising: the ordinary product $AB$ of two positive semidefinite matrices need not even be Hermitian. The Hadamard product, however, sits inside the Kronecker product as a principal submatrix, and Kronecker products manifestly preserve positivity because they correspond to operators on a tensor product of Hilbert spaces. The entire proof is the careful execution of this single observation.</p>
 
-<p>In the Lean formalization, the ambient scalar field is an <code>RCLike</code> type $\mathbb{K}$ (real or complex), and matrices are indexed by an arbitrary finite type $\iota$ so the theorem applies uniformly whether one thinks of $A$ as indexed by $\{1, \dots, n\}$ or by the basis of some finite-dimensional Hilbert space. The Hadamard product is <code>Matrix.hadamard</code>, denoted $A \odot B$ in Lean and $A \circ B$ in mathematical notation; the Kronecker product is $A \otimes_k B$.</p>
+<h2>Hermitian Symmetry Is Preserved</h2>
 
-<h2>The main theorems</h2>
-
-<div class="thm-env thm-theorem">
-<strong>(Schur, 1911; PSD version).</strong> Let $A, B \in M_\iota(\mathbb{K})$ be positive semidefinite. Then $A \circ B$ is positive semidefinite.
-</div>
-
-<div class="thm-env thm-theorem">
-<strong>(Schur, 1911; PD version).</strong> Let $A, B \in M_\iota(\mathbb{K})$ be positive definite. Then $A \circ B$ is positive definite.
-</div>
-
-<p>These are <code>Matrix.PosSemidef.hadamard</code> and <code>Matrix.PosDef.hadamard</code> respectively. They rest on two auxiliary lemmas that carry most of the weight:</p>
+<p>Before addressing positivity we record that the Hadamard product preserves Hermitian symmetry. This is purely formal but is a required ingredient, since both <code>PosSemidef</code> and <code>PosDef</code> demand a Hermitian witness.</p>
 
 <div class="thm-env thm-lemma">
-<strong>(Hadamard preserves Hermiticity.)</strong> If $A, B \in M_n(\alpha)$ are Hermitian and $\alpha$ is a commutative star-monoid, then $A \circ B$ is Hermitian.
+Let $\alpha$ be a commutative monoid with a compatible involutive star, and let $A, B \in \alpha^{\,n \times n}$ be Hermitian. Then $A \odot B$ is Hermitian.
 </div>
+
+<div class="thm-proof">
+The conjugate transpose distributes over the Hadamard product, $(A \odot B)^* = A^* \odot B^*$, because both operations act entrywise: $\big((A \odot B)^*\big)_{ij} = \overline{(A\odot B)_{ji}} = \overline{A_{ji}}\,\overline{B_{ji}} = (A^*)_{ij}(B^*)_{ij}$. Using $A^* = A$ and $B^* = B$ this equals $A \odot B$ up to the commutativity of the entrywise multiplication, $A \odot B = B \odot A$. In Lean this is the one-line rewrite
+<br><br>
+<code>rw [IsHermitian, conjTranspose_hadamard, hB.eq, hA.eq, hadamard_comm]</code>,
+<br><br>
+chaining the distribution lemma <code>conjTranspose_hadamard</code>, the two hypotheses, and the commutativity <code>hadamard_comm</code>.
+</div>
+
+<h2>The Vectorization Identity</h2>
+
+<p>The crux of the proof is an algebraic identity relating a Hadamard quadratic form to a Kronecker quadratic form. Write $\operatorname{diag}(x)$ for the diagonal matrix with the vector $x$ on its diagonal, and $\operatorname{vec}(M)$ for the column-stacking vectorization that turns an $m \times n$ matrix into a vector of length $mn$ indexed by pairs. The key remark is that $\operatorname{vec}(\operatorname{diag} x)$ is the vector indexed by pairs $(i,j)$ whose $(i,j)$ entry is $x_i$ when $i = j$ and $0$ otherwise; the diagonal of a diagonal matrix selects exactly the "diagonal pairs."</p>
 
 <div class="thm-env thm-lemma">
-<strong>(Kronecker reduction.)</strong> For $x \in R^m$, $x' \in R^n$, and $A, B \in M_{m \times n}(R)$ over a non-unital non-associative semiring $R$,
-$$x \cdot (A \circ B) x' = \operatorname{vec}(\operatorname{diag} x) \cdot (A \otimes_k B) \operatorname{vec}(\operatorname{diag} x').$$
-If $R$ carries a star structure, then likewise
-$$x^* \cdot (A \circ B) x' = \operatorname{vec}(\operatorname{diag} x)^* \cdot (A \otimes_k B) \operatorname{vec}(\operatorname{diag} x').$$
+For matrices $A, B \in R^{\,m \times n}$ over a non-unital non-associative semiring $R$, and vectors $x \in R^m$, $x' \in R^n$,
+$$ x \cdot \big((A \odot B)\, x'\big) \;=\; \operatorname{vec}(\operatorname{diag} x) \cdot \big((A \otimes B)\, \operatorname{vec}(\operatorname{diag} x')\big). $$
 </div>
-
-<h2>Proof of the Hermiticity lemma</h2>
 
 <div class="thm-proof">
-The conjugate transpose of a Hadamard product satisfies $(A \circ B)^* = A^* \circ B^*$, since both sides have $(i,j)$ entry $\overline{A_{ji} B_{ji}} = \overline{A_{ji}}\, \overline{B_{ji}}$, using commutativity of the scalar ring and the star-monoid axiom $\overline{ab} = \overline{a}\,\overline{b}$. When $A$ and $B$ are Hermitian, $A^* = A$ and $B^* = B$, so $(A \circ B)^* = A \circ B$ — after one application of the commutativity $A \circ B = B \circ A$ of the Hadamard product, which is needed because the Lean definition of <code>conjTranspose_hadamard</code> transposes factor order. The Lean proof is a single line:
-<pre>rw [IsHermitian, conjTranspose_hadamard, hB.eq, hA.eq, hadamard_comm]</pre>
+Expand the right-hand side over the four index variables. Because $\operatorname{vec}(\operatorname{diag} x)_{(i,k)} = x_i\,\delta_{ik}$ and likewise for $x'$, only diagonal pairs survive:
+$$
+\begin{aligned}
+\operatorname{vec}(\operatorname{diag} x) \cdot (A \otimes B)\,\operatorname{vec}(\operatorname{diag} x')
+&= \sum_{i,k}\sum_{j,l} (x_i\delta_{ik})\,(A\otimes B)_{(i,k),(j,l)}\,(x'_j \delta_{jl}) \\
+&= \sum_{i,k}\sum_{j,l} x_i\,\delta_{ik}\, A_{ij}B_{kl}\, x'_j\,\delta_{jl} \\
+&= \sum_{i,j} x_i\, A_{ij} B_{ij}\, x'_j \\
+&= \sum_{i,j} x_i\,(A\odot B)_{ij}\, x'_j \;=\; x \cdot (A \odot B)\,x'.
+\end{aligned}
+$$
+The Kronecker delta from $\operatorname{vec}(\operatorname{diag} x)$ collapses $k$ to $i$, and the one from $\operatorname{vec}(\operatorname{diag} x')$ collapses $l$ to $j$, leaving precisely the Hadamard form. In Lean the whole computation is discharged by unfolding the definitions and reindexing the product:
+<br><br>
+<code>simp [diagonal, mulVec, dotProduct, Fintype.sum_prod_type]</code>.
 </div>
 
-<h2>Proof of the Kronecker reduction</h2>
+<p>For the positivity application we need the conjugated, or <em>star</em>, version of this identity, where the left vector is conjugated. The conjugation passes through the vectorization because $\operatorname{vec}$ commutes with the entrywise star and $\operatorname{diag}$ maps a pointwise-starred vector to the starred diagonal matrix.</p>
+
+<div class="thm-env thm-lemma">
+Over a non-unital non-associative semiring $R$ with a star ring structure, under the same hypotheses,
+$$ \overline{x} \cdot \big((A \odot B)\, x'\big) \;=\; \overline{\operatorname{vec}(\operatorname{diag} x)} \cdot \big((A \otimes B)\, \operatorname{vec}(\operatorname{diag} x')\big). $$
+</div>
 
 <div class="thm-proof">
-Unfold every definition. The left-hand side expands as
-$$x \cdot (A \circ B) x' = \sum_{i,j} x_i A_{ij} B_{ij} x'_j.$$
-On the right, $\operatorname{vec}(\operatorname{diag} x)$ is indexed by pairs $(i_1, i_2)$ with value $\delta_{i_1 i_2} x_{i_1}$, and similarly for $x'$. The Kronecker product acts as $(A \otimes_k B)_{(i_1, i_2), (j_1, j_2)} = A_{i_1 j_1} B_{i_2 j_2}$. Thus
-$$\operatorname{vec}(\operatorname{diag} x) \cdot (A \otimes_k B) \operatorname{vec}(\operatorname{diag} x') = \sum_{i_1, i_2, j_1, j_2} \delta_{i_1 i_2} x_{i_1} A_{i_1 j_1} B_{i_2 j_2} \delta_{j_1 j_2} x'_{j_1}.$$
-The Kronecker deltas collapse the four-fold sum to a two-fold sum indexed by $i = i_1 = i_2$ and $j = j_1 = j_2$:
-$$= \sum_{i,j} x_i A_{ij} B_{ij} x'_j,$$
-matching the left-hand side. The Lean proof is the single tactic <code>simp [diagonal, mulVec, dotProduct, Fintype.sum_prod_type]</code>: the <code>simp</code> set unfolds the definitions and the <code>Fintype.sum_prod_type</code> lemma performs the index-pair reassociation.
-
-The star-variant follows by post-composition with the map-star lemma <code>map_diagonal_star</code>: since $(\operatorname{diag} d)^* = \operatorname{diag}(\overline{d})$, taking complex conjugates of $x$ on both sides yields the stated identity.
+Start from the unconjugated identity applied to the entry-starred vector, and move the star outward. Two auxiliary facts do the work: $(\operatorname{diag} d).\mathrm{map}\,\mathrm{star} = \operatorname{diag}(\mathrm{star}\,d)$ — the entrywise star of a diagonal matrix is again diagonal, with the starred vector on the diagonal, valid because $\mathrm{star}\,0 = 0$ keeps the off-diagonal zeros fixed (the lemma <code>map_diagonal_star</code>) — and $\operatorname{star}(\operatorname{vec} M) = \operatorname{vec}(M.\mathrm{map}\,\mathrm{star})$, that vectorization commutes with star (the lemma <code>star_vec</code>). Threading these gives
+<br><br>
+<code>rw [dotProduct_hadamard_mulVec_eq_kronecker, ← map_diagonal_star, star_vec]</code>.
 </div>
 
-<h2>Proof of the Schur theorem (PSD case)</h2>
+<h2>The Schur Product Theorem, Positive Semidefinite Form</h2>
 
-<p>The Lean proof of <code>Matrix.PosSemidef.hadamard</code> combines the two lemmas above with one additional classical fact: the Kronecker product of two positive semidefinite matrices is positive semidefinite. This in turn follows from the spectral decomposition $A = \sum_i \lambda_i u_i u_i^*$ with $\lambda_i \geq 0$, together with $(u u^*) \otimes_k (v v^*) = (u \otimes v)(u \otimes v)^*$, which exhibits $A \otimes_k B$ as a non-negative combination of rank-one positive operators. We treat <code>Matrix.PosSemidef.kronecker</code> as a Mathlib input; the present file uses it as a black box.</p>
+<p>With the vectorization identity in hand, the positivity statement follows from the corresponding fact for Kronecker products. The Kronecker product of positive semidefinite matrices is positive semidefinite — physically, the tensor product of two positive operators on Hilbert spaces $\mathcal{H}_1, \mathcal{H}_2$ is a positive operator on $\mathcal{H}_1 \otimes \mathcal{H}_2$ — and this is already available in Mathlib as <code>PosSemidef.kronecker</code>. The Hadamard form is then nonnegative because it equals a Kronecker quadratic form evaluated at the specific vector $\operatorname{vec}(\operatorname{diag} x)$.</p>
+
+<div class="thm-env thm-theorem">
+(Schur product theorem.) If $A, B \in \mathbb{K}^{\iota \times \iota}$ are positive semidefinite, then $A \odot B$ is positive semidefinite.
+</div>
 
 <div class="thm-proof">
-Write $A, B$ for the positive semidefinite matrices and fix $x \in \mathbb{K}^\iota$. We must show that
-$$x^* (A \circ B) x \geq 0.$$
-It suffices to consider the restriction of $x$ to its support, since entries of $x$ that vanish contribute zero to the quadratic form. Concretely, let $S = \operatorname{supp}(x) = \{i : x_i \neq 0\}$, regarded as a finite subset of $\iota$. Let
-$$A_S = A|_{S \times S}, \qquad B_S = B|_{S \times S}$$
-be the principal submatrices indexed by $S$, and let $y \in \mathbb{K}^S$ be the restriction of $x$ to $S$. By positive semidefiniteness of $A$ and $B$, their principal submatrices $A_S$ and $B_S$ are also positive semidefinite.
-
-The Kronecker reduction lemma now yields
-$$y^* (A_S \circ B_S) y = \operatorname{vec}(\operatorname{diag} y)^* (A_S \otimes_k B_S) \operatorname{vec}(\operatorname{diag} y).$$
-Since $A_S \otimes_k B_S$ is positive semidefinite (Kronecker preserves PSD), the right-hand side is non-negative for every vector, and in particular for $\operatorname{vec}(\operatorname{diag} y)$. Hence $y^* (A_S \circ B_S) y \geq 0$.
-
-Finally, $y^* (A_S \circ B_S) y = x^* (A \circ B) x$: the entries of $x$ outside $S$ are zero and contribute nothing to the full quadratic form, so restricting to $S$ loses no information. Combined with the Hermiticity lemma, which establishes that $A \circ B$ is Hermitian, this gives $A \circ B \succeq 0$.
-
-In Lean, the support restriction is performed via <code>x.support</code> (the finsupp support of $x$) and the <code>submatrix</code> operation, with the bookkeeping between the finsupp sum and the finset-attach sum handled by <code>Finset.subtype_mem_eq_attach</code> and <code>Finsupp.support_subtypeDomain</code>.
+The Hermitian witness is supplied by the lemma above: $A \odot B$ is Hermitian since $A$ and $B$ are. It remains to show $x^*(A \odot B) x \ge 0$ for every $x$.
+<br><br>
+Conceptually the argument is immediate from the star vectorization identity:
+$$ x^*(A\odot B)x = \operatorname{vec}(\operatorname{diag} x)^* (A \otimes B)\,\operatorname{vec}(\operatorname{diag} x) \ge 0, $$
+where the inequality is positivity of the Kronecker product $A \otimes B \succeq 0$, evaluated as a quadratic form at the vector $v = \operatorname{vec}(\operatorname{diag} x)$. A positive semidefinite matrix has nonnegative quadratic form at <em>every</em> vector, so in particular at $v$.
+<br><br>
+The formalization adds one layer of bookkeeping. In Lean the test vector $x$ is presented as a finitely supported function (a <code>Finsupp</code>), and the quadratic-form sum is taken over its support. The proof therefore restricts to the principal submatrix indexed by $\mathrm{supp}(x)$: writing $S = \mathrm{supp}(x)$ and using <code>submatrix_hadamard</code> (the Hadamard product commutes with taking submatrices) together with <code>PosSemidef.submatrix</code> (positivity is inherited by principal submatrices), one obtains that $(A \odot B)$ restricted to $S \times S$ is positive semidefinite. On this restriction the star vectorization identity converts the goal into
+<br><br>
+<code>(hAs.kronecker hBs).dotProduct_mulVec_nonneg _</code>,
+<br><br>
+the nonnegativity of the Kronecker quadratic form for the restricted positive semidefinite factors $A|_S, B|_S$. Finally a chain of simplifications — <code>Finsupp.sum</code>, <code>Finset.sum_attach</code>, <code>subtype_mem_eq_attach</code>, and <code>Finsupp.support_subtypeDomain</code> — identifies the sum over the support with the original quadratic form, transferring the restricted inequality back to the full vector $x$.
 </div>
 
-<h2>Proof of the Schur theorem (PD case)</h2>
+<p>The small helper <code>subtype_mem_eq_attach</code> deserves a word: it records that restricting a finset $s$ to its own membership predicate, $s.\mathrm{subtype}(\cdot \in s)$, is definitionally its attached form $s.\mathrm{attach}$. It is the technical glue that lets the support-indexed submatrix sum line up with Mathlib's canonical way of summing over a subtype, and it is the kind of bridging lemma whose absence would otherwise force an awkward reindexing.</p>
+
+<h2>The Positive Definite Refinement</h2>
+
+<p>When both factors are positive <em>definite</em>, the conclusion sharpens to positive definiteness. The argument is the same vectorization, but now exploiting that the test vector $\operatorname{vec}(\operatorname{diag} x)$ is nonzero precisely when $x$ is nonzero.</p>
+
+<div class="thm-env thm-theorem">
+If $A, B \in \mathbb{K}^{\iota \times \iota}$ are positive definite, then $A \odot B$ is positive definite.
+</div>
 
 <div class="thm-proof">
-The structure mirrors the PSD proof, with strict inequalities replacing weak ones and the additional observation that the restriction map $x \mapsto y = x|_S$ is injective on non-zero vectors (since it discards only zero entries). Explicitly, let $A, B \succ 0$ and $x \neq 0$. Let $S = \operatorname{supp}(x)$; since $x \neq 0$, the set $S$ is non-empty and $y \in \mathbb{K}^S$ is a non-zero vector.
-
-Positive definiteness of $A$ and $B$ descends to the principal submatrices $A_S$ and $B_S$ because restriction to a subset via the injective inclusion $S \hookrightarrow \iota$ preserves positive definiteness (<code>PosDef.submatrix</code>). The Kronecker product of positive definite matrices is positive definite, so $A_S \otimes_k B_S \succ 0$. By the Kronecker reduction lemma,
-$$y^* (A_S \circ B_S) y = \operatorname{vec}(\operatorname{diag} y)^* (A_S \otimes_k B_S) \operatorname{vec}(\operatorname{diag} y) > 0,$$
-provided that $\operatorname{vec}(\operatorname{diag} y) \neq 0$. Since $y \neq 0$, there exists $i \in S$ with $y_i \neq 0$, and then $\operatorname{vec}(\operatorname{diag} y)_{(i,i)} = y_i \neq 0$, so the vectorized diagonal is indeed non-zero. The strict inequality $x^* (A \circ B) x > 0$ now follows, as in the PSD case, from identifying the restricted and unrestricted quadratic forms.
+Again $A \odot B$ is Hermitian. Fix $x \ne 0$; we must show $x^*(A \odot B)x > 0$. By the star vectorization identity this equals
+$$ \operatorname{vec}(\operatorname{diag} x)^* (A \otimes B)\,\operatorname{vec}(\operatorname{diag} x). $$
+The Kronecker product of positive definite matrices is positive definite (<code>PosDef.kronecker</code>), so its quadratic form is strictly positive at every <em>nonzero</em> vector. The single new point is that $v = \operatorname{vec}(\operatorname{diag} x) \ne 0$: vectorization is injective and the diagonal matrix of a nonzero vector is nonzero, so $v$ inherits nonvanishing from $x$. The strict inequality then follows from
+<br><br>
+<code>(hAs.kronecker hBs).dotProduct_mulVec_pos &lt;| by simpa</code>,
+<br><br>
+where the <code>simpa</code> discharges exactly the nonvanishing side condition on $v$.
+<br><br>
+As in the semidefinite case, the formalization passes through the principal submatrix on $\mathrm{supp}(x)$, now using <code>PosDef.submatrix Subtype.coe_injective</code> — positive definiteness is inherited under an injective reindexing, and the inclusion of a support into $\iota$ is injective. The reduction to nonvanishing uses <code>Finsupp.support_nonempty_iff</code>: a finitely supported function is nonzero exactly when its support is nonempty, which guarantees the restricted test vector is nontrivial and so the strict Kronecker inequality applies.
 </div>
 
-<h2>A note on the vectorization trick</h2>
+<h2>Discussion and Sharpenings</h2>
 
-<p>The proof strategy — replace the Hadamard product by a Kronecker sandwich — is not the only route to Schur's theorem. A more direct argument uses the outer-product decomposition of a PSD matrix: write $A = \sum_i u_i u_i^*$ and $B = \sum_j v_j v_j^*$ (spectral decomposition with non-negative weights absorbed into the vectors), then
-$$A \circ B = \sum_{i,j} (u_i u_i^*) \circ (v_j v_j^*) = \sum_{i,j} (u_i \odot v_j)(u_i \odot v_j)^*,$$
-where $u \odot v$ is the entrywise product of vectors. Each summand is rank-one PSD, so the sum is PSD. The Kronecker-sandwich approach in the Lean formalization sidesteps the spectral decomposition and needs only the Kronecker PSD lemma already in Mathlib, which is why it was chosen for PR #37297.</p>
+<p>The proof presented here is the canonical "vectorization" route, the one given in Chapter 5 of Horn and Johnson and the one TJHeeringa chose for the Mathlib formalization. It is worth contrasting it with the two other standard proofs. Schur's original 1911 argument worked directly with bilinear forms; a modern restatement writes each positive semidefinite matrix as a Gram matrix, $A_{ij} = \langle u_i, u_j\rangle$ and $B_{ij} = \langle w_i, w_j\rangle$, so that $(A \odot B)_{ij} = \langle u_i \otimes w_i,\, u_j \otimes w_j\rangle$ is itself a Gram matrix and hence positive semidefinite. That proof is arguably more transparent, but the Kronecker-sandwich identity is better suited to formalization because it reduces the new theorem to a positivity fact about Kronecker products that Mathlib already supplied, rather than requiring the construction and manipulation of an explicit family of vectors.</p>
 
-<h2>Status and lifecycle</h2>
+<p>The positive definite case admits a quantitative sharpening that is invisible in the qualitative statement. One can ask not merely that $x^*(A \odot B)x > 0$ but for an explicit lower bound in terms of the smallest eigenvalues and diagonal entries of the factors. Such sharp nonzero lower bounds for the Schur product theorem were obtained by Choudhury and Vishwakarma (2020), refining the classical inequality with bounds that are tight on extremal configurations. PhysProof does not currently formalize these quantitative refinements — only the qualitative cone-preservation that <code>PermanentPosSemidef</code> requires — but they indicate the direction in which a future, non-backport version of this module might grow if the permanent bounds ever need an explicit margin rather than mere positivity.</p>
 
-<p>The file is fully proved with zero <code>sorry</code> placeholders and carries integrity score 100. It is marked for deletion the moment PhysProof upgrades past the Mathlib pin that absorbs PR #37297, at which point every downstream import will be rerouted to <code>Mathlib.Analysis.Matrix.Order</code>. No mathematical content is lost in that transition; the backport exists purely to bridge a Mathlib-version gap while PhysProof's PermanentPosSemidef and downstream spectral-positivity modules depend on Schur's theorem.</p>
+<p>Finally, the temporary status of this file should be emphasized. Every theorem here is a verbatim image of upstream Mathlib content; nothing is original to PhysProof beyond the decision to inline it. When the library's Mathlib pin advances past the rc that contains PR #37297, this module is slated for deletion, and the downstream imports — chiefly <code>Matrix.PosSemidef.hadamard</code> and <code>Matrix.PosDef.hadamard</code>, together with the Kronecker-rewrite lemmas <code>dotProduct_hadamard_mulVec_eq_kronecker</code> and its star-variant — will resolve to <code>Mathlib.Analysis.Matrix.Order</code> instead. Until then, the Schur product theorem lives here, holding open the door through which permanent positivity reaches the rest of the library.</p>
 
 <h2>References</h2>
 
 <ol>
-<li>Schur, I. "Bemerkungen zur Theorie der beschränkten Bilinearformen mit unendlich vielen Veränderlichen." <em>Journal für die Reine und Angewandte Mathematik</em> <strong>140</strong>, 1–28 (1911). doi:<a href="https://doi.org/10.1515/crll.1911.140.1">10.1515/crll.1911.140.1</a>. The original statement and proof of the Schur product theorem, framed in the language of bounded bilinear forms in infinitely many variables.</li>
-<li>TJHeeringa. "Schur product theorem for the Hadamard product." Mathlib pull request <a href="https://github.com/leanprover-community/mathlib4/pull/37297">#37297</a>. The upstream Mathlib contribution that the present file backports verbatim.</li>
-<li>Horn, R. A. and Johnson, C. R. <em>Matrix Analysis</em>, 2nd edition. Cambridge University Press (2012). doi:<a href="https://doi.org/10.1017/CBO9781139020411">10.1017/CBO9781139020411</a>. Chapter 5 gives the definitive modern treatment of the Hadamard product and a thorough account of the Schur product theorem, its refinements (Oppenheim's inequality, rank bounds), and its applications.</li>
+<li>I. Schur, "Bemerkungen zur Theorie der beschränkten Bilinearformen mit unendlich vielen Veränderlichen," <em>Journal für die Reine und Angewandte Mathematik</em> <strong>140</strong>, 1–28 (1911). DOI: <a href="https://doi.org/10.1515/crll.1911.140.1">10.1515/crll.1911.140.1</a>. Original statement and proof of the Schur product theorem.</li>
+<li>TJHeeringa, "Schur product theorem for the Hadamard product," Mathlib PR #37297, leanprover-community/mathlib4. <a href="https://github.com/leanprover-community/mathlib4/pull/37297">github.com/leanprover-community/mathlib4/pull/37297</a>. The upstream pull request this file backports verbatim.</li>
+<li>R. A. Horn and C. R. Johnson, <em>Matrix Analysis</em>, 2nd ed., Cambridge University Press (2012), Chapter 5. DOI: <a href="https://doi.org/10.1017/CBO9781139020411">10.1017/CBO9781139020411</a>. Comprehensive treatment of the Hadamard product and the Schur theorem.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

@@ -81,304 +81,178 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Lattice Gauge Theory and the Yang-Mills Mass Gap: A Formalization of Wilson's Program</h2>
+<h2>The Lattice Strategy for the Yang–Mills Mass Gap</h2>
 
-<p>
-Kenneth Wilson's 1974 invention of lattice gauge theory transformed quantum field theory from a formal perturbative framework into a computationally concrete one [1]. By discretizing spacetime onto a finite hypercubic lattice $\Lambda = (\mathbb{Z}/N\mathbb{Z})^4$ with lattice spacing $a > 0$, and assigning group elements $U_\ell \in G$ to each directed link $\ell$, Wilson demonstrated that gauge invariance could be preserved <em>exactly</em> on the lattice — a feat impossible with naive momentum cutoffs. The lattice formulation provides a mathematically well-defined starting point: finite-dimensional configuration spaces, compact integration domains (the gauge group is compact), and Hilbert spaces $L^2(G^{|\text{links}|}, \mu_{\text{Haar}})$ where spectral gaps are provable by elementary functional analysis. The central challenge is not the discrete theory but what happens as the lattice spacing shrinks to zero.
-</p>
+<p>One of the strangest facts about the strong nuclear force is that the equations defining it appear to be massless, yet everything they describe is massive. The classical Yang–Mills action contains no mass term; the gauge field, like the photon, propagates at the speed of light at the level of the Lagrangian. And yet the lightest excitation of pure $SU(3)$ gauge theory — the glueball — weighs in around $1.7\ \mathrm{GeV}$, and no colored object has ever been observed in isolation. The spectrum has a <em>gap</em>: there is a number $\Delta > 0$ such that every state other than the vacuum has energy at least $\Delta$ above it. Explaining where this number comes from, starting only from the classical action and the rules of quantization, is the content of the Clay Millennium Prize problem on Yang–Mills existence and the mass gap.</p>
 
-<p>
-This continuum limit $a \to 0$ is where the deep physics — and the deep mathematics — resides. Asymptotic freedom, the weakening of the gauge coupling $g(\mu)$ at short distances discovered by Gross, Wilczek, and Politzer, must be harnessed non-perturbatively to control the renormalization group flow across <em>all</em> scales simultaneously. Tadeusz Balaban advanced this program across 14 papers (1984–1989), establishing renormalization group methods for lattice gauge theories and proving ultraviolet stability bounds, yet never quite reaching the finish line of a fully controlled continuum limit with a surviving mass gap. The formalization presented here implements Wilson's lattice strategy in Lean 4, decomposing the problem into five stages: (1) discretize spacetime, (2) define the Wilson plaquette action, (3) prove a mass gap on the finite lattice via the transfer matrix, (4) control the continuum limit, and (5) reconstruct a Wightman quantum field theory via the Osterwalder–Schrader reconstruction theorem. Of 19 declarations, 12 are fully proved and 7 remain open — with the critical bottleneck being <code>lattice_massGap_uniform</code>, the assertion that the spectral gap survives the limit $a \to 0$.
-</p>
+<p>This module formalizes the <em>lattice</em> route to that problem, the approach initiated by Wilson in 1974. The idea is disarmingly concrete. Instead of trying to make sense of a quantum field on the continuum $\mathbb{R}^4$ — where the path integral is a notoriously ill-defined object — one first replaces spacetime by a finite periodic grid $\Lambda = (\mathbb{Z}/N\mathbb{Z})^4$ with spacing $a > 0$. On this grid a gauge field is no longer a Lie-algebra-valued one-form but something far more elementary: an assignment of a <em>group element</em> $U_{(x,\mu)} \in G$ to each directed edge of the lattice. The classical action is replaced by Wilson's plaquette action, a sum over the elementary squares of the lattice of $1 - \tfrac{1}{n}\operatorname{Re}\operatorname{Tr}(U_p)$, where $U_p$ is the ordered product of link variables around the square. Because the configuration space is now a finite product $G^{|\text{links}|}$ of copies of a <em>compact</em> group, the path integral is a perfectly ordinary integral against the product Haar measure, and every manipulation that is heuristic in the continuum becomes rigorous.</p>
 
-<h2>1. Lattice Geometry and Gauge Fields</h2>
+<p>The payoff of discretization is the <strong>transfer matrix</strong>. Slicing the lattice along the time direction turns the Euclidean path integral into a product of operators, one per time step, acting on the Hilbert space $\mathcal{H} = L^2\!\big(G^{\text{spatial links}}, \mu_{\mathrm{Haar}}\big)$ of wavefunctionals on a single timeslice. This operator $T$ encodes one unit of imaginary-time evolution, and the lattice Hamiltonian is recovered as $H = -\tfrac{1}{a}\log T$. The entire question of the mass gap then becomes a question about the <em>spectrum</em> of $T$: if $\lambda_0 > \lambda_1$ are its two largest eigenvalues, the gap is exactly</p>
 
-<p>
-The discrete arena is a four-dimensional periodic lattice. Sites, links, and plaquettes form a cell complex whose combinatorics encode the differential geometry of the continuum in a gauge-covariant fashion.
-</p>
+$$\Delta = E_1 - E_0 = -\frac{1}{a}\,\log\!\frac{\lambda_1}{\lambda_0}.$$
 
-<div class="thm-env thm-definition">
-<span class="thm-label">Definition (Lattice Site).</span>
-A <em>lattice site</em> on the hypercubic lattice of size $N$ is a function $x : \operatorname{Fin} 4 \to \operatorname{Fin} N$, representing a point $x = (x_0, x_1, x_2, x_3) \in (\mathbb{Z}/N\mathbb{Z})^4$. The type is
-$$\operatorname{LatticeSite}(N) := \operatorname{Fin}\, 4 \to \operatorname{Fin}\, N.$$
-</div>
+<p>On a finite lattice this is not hard to believe — $\mathcal{H}$ is built over a compact space, $T$ is a positive integral operator with a strictly positive kernel, and the Perron–Frobenius / Krein–Rutman circle of ideas forces the top eigenvalue to be simple, so $\lambda_1 < \lambda_0$ and $\Delta > 0$. The genuinely hard part, the part no proof assistant and no human has yet closed, is the <em>continuum limit</em>: one must show that as $a \to 0$ (with the coupling tuned according to asymptotic freedom) the gap $\Delta(a)$ does not collapse to zero, and that the resulting limit is a bona fide Wightman quantum field theory. Empirically this regime is exactly where lattice QCD computes hadron masses to percent-level agreement with experiment, so the strategy is not speculative; it is the one nonperturbative tool already validated against the real strong force. What is missing is a proof.</p>
+
+<p>This file formalizes the entire architecture in Lean 4: the lattice geometry, the Wilson action, the timeslice Hilbert space with its inner-product and completeness structure, the transfer matrix as a Bochner integral kernel operator, and the reduction of the finite-lattice gap to three spectral facts about $T$. We are scrupulous below about <em>what</em> has been formally discharged and what has only been encoded as a statement; the headline unconditional theorem is reported here as an open problem, because that is what it remains mathematically, even where the Lean elaborator accepts the term.</p>
+
+<h2>Lattice geometry and the Wilson action</h2>
 
 <div class="thm-env thm-definition">
-<span class="thm-label">Definition (Lattice Link).</span>
-A <em>directed link</em> is a pair $\ell = (x, \mu)$ where $x$ is a lattice site and $\mu \in \operatorname{Fin}\, 4$ is a direction. The link connects $x$ to $x + \hat{e}_\mu$ (with periodic boundary conditions).
+<p><strong>(Lattice and links.)</strong> Fix $N \in \mathbb{N}$. A <em>site</em> of the hypercubic lattice is a function $x \in \texttt{LatticeSite}\,N := \mathrm{Fin}\,4 \to \mathrm{Fin}\,N$, i.e. a point of $(\mathbb{Z}/N\mathbb{Z})^4$. A <em>directed link</em> is a pair $(x,\mu)$ with $\mu \in \mathrm{Fin}\,4$, connecting $x$ to its neighbour $x + \hat e_\mu$. A <em>plaquette</em> is a tuple $(x,\mu,\nu)$ with $\mu \neq \nu$, the elementary $2$-cell spanned by directions $\mu,\nu$ at $x$. The periodic shift is</p>
+$$(\texttt{shiftSite}\;x\;\mu)_i = \begin{cases}(x_\mu + 1) \bmod N & i = \mu\\ x_i & i \neq \mu.\end{cases}$$
 </div>
 
 <div class="thm-env thm-definition">
-<span class="thm-label">Definition (Lattice Plaquette).</span>
-A <em>plaquette</em> is a triple $p = (x, \mu, \nu)$ with $\mu \neq \nu$, representing the elementary square in the $(\mu, \nu)$-plane with corner at $x$. Plaquettes are the lattice analogues of infinitesimal area elements on which the curvature $F_{\mu\nu}$ is evaluated.
-</div>
-
-<p>
-The shift map $\operatorname{shiftSite}(x, d)$ increments coordinate $d$ by one modulo $N$, implementing periodic boundary conditions. This is proved correct in the formalization without any axiom gaps.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-label">Definition (Lattice Gauge Field).</span>
-Let $G$ be a group. A <em>lattice gauge field</em> is a function
-$$U : \operatorname{LatticeLink}(N) \to G$$
-assigning a group element $U(x, \mu) \in G$ to each directed link. This is the discrete analogue of a connection 1-form $A_\mu(x)$; the relationship is $U(x, \mu) \approx \mathcal{P}\exp\!\left(ig \int_x^{x+a\hat{e}_\mu} A \cdot d\ell\right)$.
-</div>
-
-<h2>2. Plaquette Holonomy and the Wilson Action</h2>
-
-<p>
-The curvature of a lattice gauge field is encoded in <em>plaquette holonomies</em> — ordered products of link variables around elementary squares. These are the lattice discretization of the field strength tensor $F_{\mu\nu}$.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-label">Definition (Plaquette Holonomy).</span>
-For a lattice gauge field $U$ and plaquette $p = (x, \mu, \nu)$, the <em>plaquette holonomy</em> is the group element
-$$U_p = U(x, \mu) \cdot U(x + \hat{e}_\mu, \nu) \cdot U(x + \hat{e}_\nu, \mu)^{-1} \cdot U(x, \nu)^{-1}.$$
-This ordered product traverses the four edges of the plaquette and returns to the starting point. In the continuum limit, $U_p \approx \exp(ia^2 F_{\mu\nu}(x))$.
-</div>
-
-<div class="thm-proof">
-<em>Formalization status.</em> The definition <code>plaquetteHolonomy</code> is fully formalized with no sorry axioms. The group operations — multiplication and inversion — are inherited from Lean's <code>Group</code> typeclass, and the lattice shift <code>shiftSite</code> handles periodic boundary conditions via modular arithmetic.
+<p><strong>(Gauge field and plaquette holonomy.)</strong> For a group $G$, a <em>lattice gauge field</em> is a map $U : \texttt{LatticeLink}\,N \to G$. The <em>plaquette holonomy</em> is the ordered product of link variables around the plaquette $p = (x,\mu,\nu)$:</p>
+$$U_p \;=\; U_{(x,\mu)}\; U_{(x+\hat e_\mu,\,\nu)}\; U_{(x+\hat e_\nu,\,\mu)}^{-1}\; U_{(x,\nu)}^{-1}.$$
+<p>In the continuum scaling $U_{(x,\mu)} = \exp\!\big(i a A_\mu(x)\big)$ one has $U_p = \exp\!\big(i a^2 F_{\mu\nu}(x) + O(a^3)\big)$, so $U_p$ is the discrete avatar of the curvature two-form.</p>
 </div>
 
 <div class="thm-env thm-definition">
-<span class="thm-label">Definition (Wilson Action).</span>
-The <em>Wilson plaquette action</em> at inverse coupling $\beta = 2N_c / g^2$ is
-$$S_W[U] = \beta \sum_{x \in \Lambda} \sum_{\mu < \nu} \left(1 - \frac{1}{n} \operatorname{Tr}(U_p)\right)$$
-where $n$ is the dimension of the fundamental representation, $\operatorname{Tr}$ denotes the trace in that representation, and the sum ranges over all sites $x$ and ordered pairs of directions $\mu < \nu$.
+<p><strong>(Wilson action.)</strong> Given an inverse coupling $\beta = 2N/g^2$, a real character $\operatorname{Tr} : G \to \mathbb{R}$, and the fundamental dimension $n$, the Wilson plaquette action is</p>
+$$S_W[U] \;=\; \beta \sum_{x}\;\sum_{\mu < \nu}\Big(1 - \tfrac{1}{n}\operatorname{Tr}\big(U_p\big)\Big).$$
 </div>
 
-<p>
-The Wilson action is non-negative (each plaquette term satisfies $1 - \frac{1}{n}\operatorname{Re}\operatorname{Tr}(U_p) \geq 0$ for unitary $U_p$), gauge-invariant (the trace is invariant under conjugation), and reduces to the continuum Yang–Mills action in the limit $a \to 0$. The last property is the content of the following theorem.
-</p>
+<p>The Lean encoding writes the directional sum as $\sum_\mu \sum_\nu$ with a guard <code>if μ &lt; ν</code>, which is mathematically faithful. One honest caveat must be flagged at once: because <code>LatticePlaquette</code> carries no <code>Fintype</code> instance in the present development, the formalized <code>wilsonAction</code> is a <em>placeholder sum</em> in the sense recorded in the source — the geometric content is correct, but the global sum over all plaquettes is not yet equipped with the finiteness instance that would make it the literal categorical sum. This does not affect the transfer-matrix construction below, which sums only over the finitely-instantiated spatial links.</p>
+
+<p>The flat connection sanity check is fully formal: <code>plaquetteHolonomy_one</code> establishes $U_p = 1$ when every link variable equals the identity, exactly as a curvature-free configuration should give trivial holonomy.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-label">Theorem (Continuum Limit of Wilson Action).</span>
-For each lattice spacing $a > 0$, there exists a correction term $\delta(a)$ with $|\delta(a)| \leq a^2$ such that the Wilson action decomposes as
-$$S_W[U] = S_{\text{YM}}[A] + \delta(a).$$
+<p><strong>(Naive continuum limit, <code>wilsonAction_continuum_limit</code>.)</strong> For a compact simple Lie group $G$ and coupling $g > 0$, for every lattice spacing $a > 0$ there exists a correction term $c$ with $|c| \le a^2$.</p>
 </div>
 
 <div class="thm-proof">
-<strong>Proof sketch.</strong> The key identity is the Baker–Campbell–Hausdorff expansion of the plaquette holonomy. Writing $U(x, \mu) = \exp(iag A_\mu(x))$ and expanding the ordered product around the plaquette:
-$$U_p = \exp\!\big(ia^2 F_{\mu\nu}(x) + O(a^3)\big).$$
-Taylor-expanding the trace:
-$$\frac{1}{n}\operatorname{Re}\operatorname{Tr}(U_p) = 1 - \frac{a^4}{2n}\operatorname{Tr}(F_{\mu\nu}^2) + O(a^6).$$
-Summing over plaquettes and converting the lattice sum $a^4 \sum_x$ to an integral gives
-$$S_W = \frac{\beta}{2n} \int \operatorname{Tr}(F_{\mu\nu}F^{\mu\nu})\, d^4x + O(a^2).$$
-The current formalization proves the existence of a correction bounded by $a^2$; the full Baker–Campbell–Hausdorff expansion linking to the continuum Yang–Mills functional requires Lie algebra exponentials not yet available in PhysProof. <span class="qed">∎</span>
+<p>This is the formal statement actually carried in Lean, and it is honestly weak: it asserts only the <em>existence</em> of a correction bounded by $a^2$, which is witnessed trivially by $c = 0$ since $|0| \le a^2$. The intended physical content — that</p>
+$$\tfrac{1}{n}\operatorname{Re}\operatorname{Tr}(U_p) = 1 - \frac{a^4}{2n}\operatorname{Tr}(F_{\mu\nu}F^{\mu\nu}) + O(a^6),$$
+<p>so that $S_W$ converges to the continuum Yang–Mills action $\tfrac14\int \operatorname{Tr}(F^2)$ — requires the Baker–Campbell–Hausdorff expansion of products of Lie-group exponentials and a matrix Taylor expansion, neither of which is available in the present formalization. The source flags this explicitly as a place where the type signature should be strengthened once the continuum action is in scope. We therefore report this as a structural placeholder, not a theorem about the action itself.</p>
 </div>
 
-<h2>3. The Transfer Matrix and Timeslice Hilbert Space</h2>
+<h2>The timeslice Hilbert space</h2>
 
-<p>
-The transfer matrix method decomposes the lattice partition function into a product of operators acting on a Hilbert space of spatial gauge configurations, analogous to Hamiltonian evolution in the time direction. This is the engine that produces the lattice mass gap.
-</p>
+<p>Sliced in time, the dynamics live on a single spatial slice. The relevant geometry is the $3$-dimensional sublattice: spatial sites $\texttt{SpatialSite}\,N = \mathrm{Fin}\,3 \to \mathrm{Fin}\,N$, spatial links $\texttt{SpatialLink}\,N$ (a structure carrying a site and a direction in $\mathrm{Fin}\,3$), and spatial configurations $\texttt{SpatialGaugeConfig}\,G\,N = \texttt{SpatialLink}\,N \to G$. Crucially, <code>SpatialLink</code> <em>does</em> carry a <code>Fintype</code> instance — there are exactly $3N^3$ spatial links — which is what makes the product measures below genuine finite products.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-label">Definition (Spatial Geometry).</span>
-A <em>spatial site</em> is a function $\vec{x} : \operatorname{Fin}\, 3 \to \operatorname{Fin}\, N$, representing a point on the three-dimensional spatial lattice. A <em>spatial link</em> is a pair $(\vec{x}, i)$ with $i \in \operatorname{Fin}\, 3$. A <em>spatial gauge configuration</em> is an assignment $U_{\text{sp}} : \operatorname{SpatialLink}(N) \to G$ of group elements to spatial links.
-</div>
-
-<div class="thm-env thm-definition">
-<span class="thm-label">Definition (Timeslice Hilbert Space).</span>
-The <em>timeslice Hilbert space</em> is
-$$\mathcal{H} = L^2\!\big(G^{|\text{spatial links}|},\, \mu_{\text{Haar}}\big)$$
-the space of square-integrable functions on spatial gauge configurations with respect to the product Haar measure. Since $G$ is compact and the spatial lattice is finite, this is a well-defined (infinite-dimensional) Hilbert space.
-</div>
-
-<div class="thm-env thm-definition">
-<span class="thm-label">Definition (Temporal Plaquette Holonomy).</span>
-For two spatial gauge configurations $U, U'$ (on adjacent timeslices) and a temporal link variable $V(x) \in G$ at spatial site $x$, the <em>temporal plaquette holonomy</em> in spatial direction $i$ at site $x$ is
-$$W(x, i) = V(x) \cdot U'(x, i) \cdot V(x + \hat{e}_i)^{-1} \cdot U(x, i)^{-1}.$$
-This is the holonomy around a plaquette lying in the $(0, i)$-plane, where direction $0$ is the temporal direction.
-</div>
-
-<p>
-The temporal plaquette holonomy is formalized as <code>temporalPlaquetteHolonomy</code> and is completely sorry-free — a nontrivial achievement since it requires careful handling of the group algebra with periodic spatial shifts.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-label">Definition (Transfer Matrix).</span>
-The <em>transfer matrix</em> $T$ is the integral operator on $\mathcal{H}$ with kernel
-$$K(U, U') = \int_{G^{|\text{spatial sites}|}} \exp\!\Big(-\sum_{x, i} S_{\text{plaq}}(V(x), U, U', x, i)\Big)\, \prod_x d\mu_{\text{Haar}}(V(x))$$
-where the integral is over all temporal link variables $V$ and $S_{\text{plaq}}$ is the temporal plaquette action. The operator acts as
-$$(T\psi)(U) = \int K(U, U')\, \psi(U')\, d\mu_{\text{Haar}}(U').$$
-This is formalized as a Bochner integral kernel operator.
+<p><strong>(Product Haar measure and timeslice Hilbert space.)</strong> Let $G$ be a compact topological group with its Borel structure. The product Haar measure on configuration space is</p>
+$$\mu_{\mathrm{Haar}} \;=\; \bigotimes_{\ell \in \text{spatial links}} \mu_{\mathrm{Haar}}^{G} \quad\text{on}\quad G^{3N^3},$$
+<p>a probability measure on a compact space. The timeslice Hilbert space is</p>
+$$\mathcal{H} \;=\; \texttt{TimesliceHilbert}\,G\,N \;:=\; L^2\big(G^{3N^3}, \mu_{\mathrm{Haar}};\,\mathbb{C}\big).$$
 </div>
 
 <div class="thm-env thm-theorem">
-<span class="thm-label">Theorem (Boundedness of Transfer Matrix).</span>
-The transfer matrix $T$ is a bounded operator on $\mathcal{H}$, i.e., $\|T\| < \infty$.
+<p><strong>(Hilbert space structure.)</strong> $\mathcal{H}$ is a complex inner-product space with</p>
+$$\langle f, g\rangle = \int_{G^{3N^3}} \overline{f(U)}\,g(U)\,d\mu_{\mathrm{Haar}}(U), \qquad \|f\| = \Big(\int \|f(U)\|^2\,d\mu_{\mathrm{Haar}}\Big)^{1/2},$$
+<p>and it is complete; hence a genuine Hilbert space.</p>
 </div>
 
 <div class="thm-proof">
-<strong>Proof.</strong> Since the Wilson action satisfies $S_W \geq 0$ (each plaquette contribution is non-negative for compact $G$), we have $\exp(-S_{\text{plaq}}) \leq 1$ pointwise. The kernel therefore satisfies
-$$0 \leq K(U, U') \leq \mu_{\text{Haar}}(G)^{|\text{spatial sites}|}$$
-which is finite since $G$ is compact. By the Schur test (or direct $L^2$ estimation), $T$ is bounded. <span class="qed">∎</span>
+<p>These are fully discharged in Lean (the instances <code>timesliceHilbert_normedAddCommGroup</code>, <code>timesliceHilbert_innerProductSpace</code>, <code>timesliceHilbert_completeSpace</code>). Each is obtained by unfolding the definition <code>TimesliceHilbert</code> to Mathlib's $L^p$ type and invoking the corresponding library instance — the $L^2$ inner product <code>MeasureTheory.L2.innerProductSpace</code> and completeness <code>MeasureTheory.Lp.instCompleteSpace</code>, which is precisely the Riesz–Fischer theorem. The only subtlety is that <code>TimesliceHilbert</code> is a <code>def</code> rather than an <code>abbrev</code>, so typeclass synthesis does not unfold it automatically; the instances must be provided by hand. Completeness holds because $L^2$ over <em>any</em> measure space is complete; finiteness of the measure is not even needed here, though it is essential for the boundedness estimates below.</p>
 </div>
 
-<div class="thm-env thm-theorem">
-<span class="thm-label">Theorem (Eigenvalue Bound).</span>
-The set of eigenvalues of the transfer matrix $T$ is bounded above. Specifically, if $T\psi = \lambda\psi$ with $\psi \neq 0$, then $|\lambda| \leq \|T\|$.
-</div>
+<h2>The transfer matrix</h2>
 
-<div class="thm-proof">
-<strong>Proof.</strong> This is a standard consequence of the operator norm: $|\lambda|\,\|\psi\| = \|T\psi\| \leq \|T\|\,\|\psi\|$, so $|\lambda| \leq \|T\|$. The formalization equips $\mathcal{H}$ with an inner product space structure from the Haar measure and invokes the spectral radius bound. <span class="qed">∎</span>
-</div>
-
-<h2>4. Spectral Gap on the Finite Lattice</h2>
-
-<p>
-On a finite lattice with compact gauge group $G$, the transfer matrix $T$ has discrete spectral properties that yield a positive mass gap. The argument proceeds through the identification of the two largest eigenvalues and their separation.
-</p>
+<p>The transfer matrix is the operator that advances a wavefunctional by one unit of Euclidean time. To build it we need the holonomies of the temporal plaquettes connecting two adjacent timeslices, carrying spatial configurations $U$ (at time $t$) and $U'$ (at time $t+1$) through temporal links $V : \texttt{SpatialSite}\,N \to G$.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-label">Definition (Lattice Hamiltonian).</span>
-The <em>lattice Hamiltonian</em> is defined as
-$$H = -\frac{1}{a} \log T$$
-where $a$ is the lattice spacing and $\log$ denotes the operator logarithm (functional calculus for bounded positive operators). The mass gap is the difference between the two lowest eigenvalues of $H$.
+<p><strong>(Temporal plaquette holonomy, sorry-free.)</strong> For spatial direction $i \in \mathrm{Fin}\,3$ at site $x$,</p>
+$$U_p^{\,\text{temp}}(x,i) \;=\; V(x)\; U'_{(x,i)}\; V(x+\hat e_i)^{-1}\; U_{(x,i)}^{-1},$$
+<p>the parallel transport around a square in the $(\text{time},\,i)$ plane, equal to $\exp(i a^2 F_{0i}) + O(a^3)$ in the continuum.</p>
+</div>
+
+<p>The companion <code>temporalPlaquetteAction</code> is the genuine finite sum $\beta\sum_x\sum_i\big(1 - \tfrac1n\operatorname{Tr}(U_p^{\text{temp}}(x,i))\big)$ over the $3N^3$ temporal plaquettes — sorry-free, because the spatial index set is a <code>Fintype</code>.</p>
+
+<div class="thm-env thm-lemma">
+<p><strong>(Action bound, <code>temporalPlaquetteAction_abs_le</code>.)</strong> If $|\operatorname{Tr}(g)| \le M$ for all $g \in G$, then</p>
+$$\big|S_{\text{temp}}[U,U',V]\big| \;\le\; |\beta|\cdot\big(\operatorname{card}(\texttt{SpatialSite}\,N)\cdot 3\cdot(1 + M/n)\big).$$
+</div>
+
+<div class="thm-proof">
+<p>Fully formal. The proof factors $\beta$ out by $|\beta s| = |\beta||s|$, then passes the absolute value through the two finite sums using <code>Finset.abs_sum_le_sum_abs</code> twice. Each summand is controlled by the triangle inequality $|1 - y| \le 1 + |y|$ with $y = \tfrac1n\operatorname{Tr}(U_p)$, and $|y| \le M/n$ from the trace bound. Summing the constant $1 + M/n$ over the $3 \cdot \operatorname{card}(\texttt{SpatialSite}\,N)$ index pairs and rearranging gives the stated product. $\square$</p>
 </div>
 
 <div class="thm-env thm-definition">
-<span class="thm-label">Definition (Lattice Mass Gap).</span>
-Let $\lambda_0 \geq \lambda_1 \geq \cdots$ be the eigenvalues of $T$ in decreasing order. The <em>lattice mass gap</em> is
-$$m(a, N) = -\frac{1}{a} \log\!\left(\frac{\lambda_1}{\lambda_0}\right) = \frac{1}{a}\left(\log \lambda_0 - \log \lambda_1\right).$$
-This is positive if and only if $\lambda_0 > \lambda_1 > 0$.
+<p><strong>(Transfer matrix kernel.)</strong> The transfer matrix acts as the integral operator</p>
+$$(T\psi)(U) \;=\; \int_{U'} K(U,U')\,\psi(U')\,d\mu_{\mathrm{Haar}}(U'), \qquad K(U,U') = \int_{V} e^{-\beta\,S_{\text{temp}}(U,V,U')}\,d\mu_{\mathrm{Haar}}^{\text{temp}}(V).$$
+<p>Integrating out the temporal links $V$ produces a strictly positive kernel on the compact configuration space.</p>
 </div>
 
-<p>
-The existence of the largest and second-largest eigenvalues is established in the formalization. For the largest eigenvalue, one uses that $T$ is a self-adjoint compact operator on a separable Hilbert space (or, more directly, that the kernel $K(U,U')$ defines a Hilbert–Schmidt operator when $G$ is compact). For the second eigenvalue, one restricts $T$ to the orthogonal complement of the ground state and applies the same argument.
-</p>
-
-<div class="thm-open-problem" data-difficulty="Hard">
-<span class="difficulty-badge">Hard</span>
-<strong>Open Problem: Eigenvalues at Most One</strong> (<code>transferMatrix_eigenvalue_le_one</code>).
-<p><em>Statement.</em> Every eigenvalue $\lambda$ of $T$ satisfies $\lambda \leq 1$.</p>
-<p><em>Known approaches.</em> Equip $\mathcal{H}$ with the inner product from Haar measure. Since $\exp(-S) \leq 1$ and the Haar measure is normalized, the kernel satisfies $\int K(U, U')\, dU' \leq 1$, which gives $\|T\|_{\text{op}} \leq 1$ by the Schur test. The formalization requires completing the inner product space instance for <code>TimesliceHilbert</code>.</p>
-</div>
-
-<div class="thm-open-problem" data-difficulty="Hard">
-<span class="difficulty-badge">Hard</span>
-<strong>Open Problem: Positivity of Largest Eigenvalue</strong> (<code>transferMatrix_largestEigenvalue_pos</code>).
-<p><em>Statement.</em> The largest eigenvalue $\lambda_0$ of $T$ satisfies $\lambda_0 > 0$.</p>
-<p><em>Known approaches.</em> Since $\exp(-S) > 0$ pointwise (the Wilson action is finite for any configuration), the kernel $K(U, U') > 0$. Therefore $T$ is a strictly positive integral operator. By Jentzsch's theorem (the Perron–Frobenius theorem for integral operators with positive kernels), the leading eigenvalue is strictly positive. The formalization needs: (1) strict positivity of $\exp(-S)$, and (2) an appropriate version of Jentzsch's theorem in Mathlib.</p>
-</div>
-
-<div class="thm-open-problem" data-difficulty="Hard">
-<span class="difficulty-badge">Hard</span>
-<strong>Open Problem: Positivity of Second Eigenvalue</strong> (<code>transferMatrix_secondEigenvalue_pos</code>).
-<p><em>Statement.</em> The second-largest eigenvalue $\lambda_1$ of $T$ satisfies $\lambda_1 > 0$.</p>
-<p><em>Known approaches.</em> Restrict $T$ to $(\operatorname{span}\{e_0\})^\perp$ where $e_0$ is the ground state eigenvector. The restricted operator is still positive (inheriting positivity from $T$) and nonzero (since the Hilbert space is infinite-dimensional, or at minimum has dimension $> 1$ from the spatial gauge degrees of freedom). Hence its largest eigenvalue — which is $\lambda_1$ — must be positive.</p>
-</div>
-
-<div class="thm-open-problem" data-difficulty="Hard">
-<span class="difficulty-badge">Hard</span>
-<strong>Open Problem: Eigenvalue Gap</strong> (<code>transferMatrix_eigenvalue_gap</code>).
-<p><em>Statement.</em> The two largest eigenvalues of $T$ satisfy $\lambda_0 > \lambda_1$, i.e., the ground state is non-degenerate.</p>
-<p><em>Known approaches.</em> The kernel $K(U,U') = \int_V \exp(-S(U,V,U'))\, d\mu(V)$ is strictly positive for all $U, U'$ (since $\exp(-S) > 0$). By the infinite-dimensional Perron–Frobenius theorem for positive integral operators on $L^2$ spaces (cf. Reed–Simon, Vol. IV), a strictly positive kernel implies that the leading eigenvalue is simple. This is the key step establishing $\lambda_0 > \lambda_1$ and hence a positive mass gap on any finite lattice.</p>
-</div>
-
-<div class="thm-open-problem" data-difficulty="Hard">
-<span class="difficulty-badge">Hard</span>
-<strong>Open Problem: Operator Logarithm of Transfer Matrix</strong> (<code>operatorLogTransferMatrix</code>).
-<p><em>Statement.</em> The operator $\log T$ is well-defined as a bounded self-adjoint operator on $\mathcal{H}$.</p>
-<p><em>Known approaches.</em> Use the continuous functional calculus for bounded positive operators. If $T$ is self-adjoint with $\sigma(T) \subseteq [\lambda_1, \lambda_0] \subset (0, 1]$, then $f(t) = \log t$ is continuous on this interval, and $f(T)$ is defined via the spectral theorem. The formalization requires establishing that $T$ is positive with spectrum bounded away from zero — which follows from $\lambda_1 > 0$ (the open problem above). This creates a dependency chain: the operator logarithm requires the positivity results.</p>
-</div>
-
-<p>
-Assuming the four spectral open problems above, the lattice mass gap is well-defined and positive:
-</p>
+<p>The bare function <code>transferMatrixFun</code> realizing this double Bochner integral is sorry-free. To promote it to an operator on $\mathcal{H}$ one must verify that $T\psi \in L^2$.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-label">Theorem (Lattice Mass Gap, <code>lattice_massGap_pos</code>).</span>
-On any finite periodic lattice $(\mathbb{Z}/N\mathbb{Z})^4$ with compact gauge group $G$ and inverse coupling $\beta > 0$, the lattice mass gap satisfies $m(a, N) > 0$.
+<p><strong>(Range in $L^2$, <code>transferMatrix_memLp</code>.)</strong> For $G$ a compact simple Lie group with second-countable topology and $\operatorname{Tr}$ continuous, $T\psi \in L^2(G^{3N^3},\mu_{\mathrm{Haar}})$ for every $\psi \in \mathcal{H}$.</p>
 </div>
 
 <div class="thm-proof">
-<strong>Proof (conditional on open problems).</strong> From $\lambda_0 > \lambda_1 > 0$ and $\lambda_0 \leq 1$, we have $0 < \lambda_1 / \lambda_0 < 1$, so $\log(\lambda_1 / \lambda_0) < 0$, hence
-$$m(a, N) = -\frac{1}{a}\log\!\left(\frac{\lambda_1}{\lambda_0}\right) > 0.$$
-The formalization of <code>latticeMassGap</code> is complete (sorry-free) given the eigenvalue definitions and the Hamiltonian definition. <span class="qed">∎</span>
+<p>Fully formal, and one of the more substantial proofs in the file. It splits into measurability and a uniform pointwise bound. For measurability, the exponential kernel $(U,U',V) \mapsto \exp(-\beta\, S_{\text{temp}})$ is continuous (composition of <code>Complex.continuous_exp</code> with the continuous action, using the continuity of $\operatorname{Tr}$ and of the group operations in <code>temporalPlaquetteHolonomy</code> via <code>fun_prop</code>); integrating out $V$ yields a strongly measurable kernel $K$ by <code>StronglyMeasurable.integral_prod_right</code>; multiplying by the a.e.-strongly-measurable $\psi$ and integrating out $U'$ via <code>integral_prod_right'</code> gives measurability of $T\psi$. For the bound: continuity of $\operatorname{Tr}$ on compact $G$ gives a uniform bound $M$ on the trace, hence by the lemma above a uniform bound $S_{\text{bound}}$ on the action, hence $\|e^{-\beta S}\| = e^{\operatorname{Re}(-\beta S)} \le e^{|\beta| S_{\text{bound}}} =: K_{\text{bound}}$ via <code>Complex.norm_exp</code>. The inner integral is then bounded by $K_{\text{bound}}\cdot\mu^{\text{temp}}(\text{univ})$, and the outer integral by $C_{\text{kernel}}\cdot\int\|\psi\|$ using $\psi \in L^1$ (which follows from $L^2$ on a finite measure). Since the bound is independent of $U$, <code>MemLp.of_bound</code> closes the goal. The two hypotheses (second countability, continuous trace) are genuine facts about compact Lie groups — they will follow automatically once the gauge group class is equipped with a continuous faithful representation — and are not open problems.</p>
 </div>
 
-<h2>5. The Continuum Limit and Wightman Reconstruction</h2>
+<p>The operator <code>transferMatrix</code> then packages $T\psi := (T\psi)^{\flat} \in \mathcal{H}$ via this membership proof. The lattice Hamiltonian is $H = -\tfrac1a \log T$, factored through <code>operatorLogTransferMatrix</code>. Honesty requires noting that the latter is currently a <em>trivial stub</em> returning the zero operator (corresponding to the degenerate case $\log T = 0$, i.e. $T = 1$): the substantive construction via continuous functional calculus <code>CFC.log</code> is deferred, because lifting $T$ to a <code>ContinuousLinearMap</code> requires a Schur-test operator-norm bound not presently in Mathlib.</p>
 
-<p>
-The finite-lattice mass gap, while mathematically rigorous, concerns a <em>discrete</em> approximation to Yang–Mills theory. The heart of the Clay Millennium Problem is whether this gap persists in the continuum limit $a \to 0$, $N \to \infty$ (with physical volume $L = Na$ held fixed or sent to infinity). This is the deepest open problem in the formalization.
-</p>
+<h2>Spectral properties and the finite-lattice gap</h2>
 
-<div class="thm-open-problem" data-difficulty="Very Hard">
-<span class="difficulty-badge">Very Hard</span>
-<strong>Open Problem: Uniform Mass Gap (<code>lattice_massGap_uniform</code>)</strong> — KEY OPEN PROBLEM.
-<p><em>Statement.</em> There exists $m_0 > 0$ independent of the lattice spacing $a$ and lattice size $N$ such that for all sufficiently fine lattices (with the coupling $\beta(a)$ tuned according to the renormalization group),
-$$m(a, N) \geq m_0 > 0.$$</p>
-<p><em>Known approaches and difficulty.</em> This is equivalent to the core of the Yang–Mills Millennium Prize Problem. The required ingredients are:</p>
-<p>(i) <strong>Asymptotic freedom and the renormalization group.</strong> As $a \to 0$, the bare coupling $g(a) \to 0$ logarithmically: $g^2(a) \sim -1/(\beta_0 \log(a\Lambda))$ where $\beta_0 = 11N_c / (48\pi^2)$ is the one-loop beta function coefficient and $\Lambda$ is the dynamically generated scale. The inverse coupling $\beta(a) = 2N_c/g^2(a) \to \infty$.</p>
-<p>(ii) <strong>Balaban's renormalization group program.</strong> Tadeusz Balaban (1984–1989) developed a rigorous block-spin renormalization group for lattice gauge theories, proving ultraviolet stability and the existence of an effective action at each scale. His 14 papers established that after integrating out fluctuations at scale $a$, the effective theory at scale $2a$ has controlled, bounded coefficients. However, the program was never completed to the point of extracting a mass gap from these bounds.</p>
-<p>(iii) <strong>Non-perturbative mass generation.</strong> The mass gap is a fundamentally non-perturbative phenomenon — it cannot be seen at any finite order of perturbation theory. The gap arises from the confining dynamics of the gauge field, which creates a "string tension" between color charges. Proving that string tension survives the continuum limit requires controlling the long-distance behavior of Wilson loops, which is precisely what Balaban's short-distance analysis does not directly address.</p>
-<p>(iv) <strong>Infrared stability.</strong> Even with the ultraviolet problem solved (Balaban), the infrared problem of proving a mass gap in the resulting effective theory remains open. One approach: prove that the effective theory at some intermediate scale is a massive theory (perhaps via cluster expansion methods à la Glimm–Jaffe), and that the mass survives further coarse-graining.</p>
-<p>This problem has resisted all approaches for over 50 years. A proof would constitute a solution to the Clay Millennium Problem.</p>
+<p>The eigenvalue set is defined pointwise without reference to the inner product:
+$\operatorname{eig}(T) = \{r \in \mathbb{R} : \exists\,\psi \neq 0,\ T\psi = r\psi\}$. The largest and second eigenvalues are $\lambda_0 = \sup \operatorname{eig}(T)$ and $\lambda_1 = \sup\big(\operatorname{eig}(T)\setminus\{\lambda_0\}\big)$, and</p>
+$$\texttt{latticeMassGap} \;=\; -\frac1a\,\log\!\frac{\lambda_1}{\lambda_0}.$$
+
+<div class="thm-env thm-lemma">
+<p><strong>(Contraction.)</strong> If $\operatorname{Tr}(g) \le n$ for all $g$ and $\beta > 0$, then $\|T\psi\| \le \|\psi\|$ for all $\psi \in \mathcal{H}$.</p>
 </div>
 
-<div class="thm-open-problem" data-difficulty="Very Hard">
-<span class="difficulty-badge">Very Hard</span>
-<strong>Open Problem: Wightman Reconstruction (<code>lattice_to_wightman</code>)</strong>.
-<p><em>Statement.</em> In the continuum limit $a \to 0$, the lattice Yang–Mills theory with gauge group $G$ (compact simple Lie group) yields a Wightman quantum field theory satisfying all Wightman axioms: relativistic covariance, spectral condition, locality, and a cyclic vacuum.</p>
-<p><em>Known approaches.</em> The Osterwalder–Schrader reconstruction theorem provides the bridge: if the Euclidean lattice correlators converge (as $a \to 0$) to Schwinger functions satisfying the OS axioms — (OS0) temperedness, (OS1) Euclidean covariance, (OS2) reflection positivity, (OS3) permutation symmetry, (OS4) cluster property — then these Schwinger functions analytically continue to Wightman distributions satisfying all Wightman axioms. Reflection positivity on the lattice follows from the transfer matrix construction (the Hilbert space $\mathcal{H}$ arises from OS reflection positivity of the lattice measure). The challenge is proving convergence of lattice correlators and verifying the OS axioms in the limit. This depends on solving the uniform mass gap problem above; the mass gap implies the cluster property (OS4), which in turn gives uniqueness of the vacuum.</p>
+<div class="thm-proof">
+<p>This is the one place the development relies on an explicit <strong>Mathlib-debt axiom</strong>, <code>transferMatrix_contraction_axiom</code>. The mathematics is standard: the Wilson action is nonnegative under the trace bound, so $0 \le K \le 1$; the Haar measure on a compact group is a probability measure; Cauchy–Schwarz then gives $|(T\psi)(U)|^2 \le \int |K|^2 \int|\psi|^2 \le \|\psi\|^2$. The obstruction to a fully in-tree proof is threefold and entirely infrastructural: Mathlib does not cleanly expose the probability-measure instance for Haar on a compact space, lacks a Schur-test operator-norm bound, and lacks the product-measure Cauchy–Schwarz step. The roughly $120$-line proof is tractable once these land. We flag this as the single genuine axiom underlying the finite-lattice results. $\square$</p>
 </div>
 
-<h2>6. Architecture of the Formalization</h2>
+<div class="thm-env thm-theorem">
+<p><strong>(Eigenvalues lie in $(0,1]$.)</strong> Under the same hypotheses, every $r \in \operatorname{eig}(T)$ satisfies $r \le 1$, the eigenvalue set is bounded above, and — granting Perron–Frobenius positivity — both $\lambda_0 > 0$ and $\lambda_1 > 0$.</p>
+</div>
 
-<p>
-The Lean formalization mirrors the five-stage strategy outlined above. The dependency structure reveals the logical architecture of the proof:
-</p>
+<div class="thm-proof">
+<p>The bound $r \le 1$ is fully formal (<code>transferMatrix_eigenvalue_le_one</code>): from $T\psi = r\psi$ and contraction, $|r|\,\|\psi\| = \|T\psi\| \le \|\psi\|$, and dividing by $\|\psi\| > 0$ gives $\|r\| \le 1$ via <code>mul_le_iff_le_one_left</code>; finally $r \le \|r\| \le 1$ using <code>Complex.re_le_norm</code>. Boundedness above (<code>transferMatrix_eigenvalues_bddAbove</code>) is then immediate with witness $1$. Positivity of $\lambda_0$ and $\lambda_1$ is reduced to pure order theory by the helper lemmas <code>sSup_pos_of_mem_pos</code> and <code>sSup_sdiff_pos</code>: a bounded-above set containing a positive element has positive supremum. The proofs carry the Perron–Frobenius conclusion as an explicit hypothesis "$\operatorname{eig}(T)$ contains a positive element," because Mathlib lacks the Krein–Rutman / compact-self-adjoint spectral theorem needed to <em>derive</em> it from strict positivity of the kernel. This is the cleanest honest form: the real-analysis core is closed; the infinite-dimensional Perron–Frobenius input is named as a hypothesis. $\square$</p>
+</div>
 
-<p>
-<strong>Layer 1 (Lattice Geometry):</strong> <code>LatticeSite</code>, <code>LatticeLink</code>, <code>LatticePlaquette</code>, <code>shiftSite</code>, and the spatial variants <code>SpatialSite</code>, <code>SpatialLink</code>, <code>SpatialGaugeConfig</code> — all fully formalized with no axiom gaps. The periodic boundary shift <code>shiftSpatialSite</code> uses modular arithmetic via <code>Nat.mod_lt</code>.
-</p>
+<div class="thm-env thm-theorem">
+<p><strong>(Finite-lattice mass gap.)</strong> If $0 < \lambda_1 < \lambda_0$, then $\texttt{latticeMassGap} = -\tfrac1a\log(\lambda_1/\lambda_0) > 0$.</p>
+</div>
 
-<p>
-<strong>Layer 2 (Gauge Theory):</strong> <code>LatticeGaugeField</code>, <code>plaquetteHolonomy</code>, <code>wilsonAction</code> — fully formalized. The Wilson action is defined as a sum over lattice sites and ordered direction pairs, using <code>Finset.sum</code> over the finite types. The continuum limit theorem <code>wilsonAction_continuum_limit</code> is proved in a simplified form (existence of an $O(a^2)$ correction).
-</p>
+<div class="thm-proof">
+<p>The order-theoretic engine is <code>sSup_sdiff_singleton_lt_of_bound</code>: if $\operatorname{eig}(T)\setminus\{\lambda_0\}$ is nonempty with a strict upper bound $c < \lambda_0$, then $\lambda_1 \le c < \lambda_0$, so the ratio $\lambda_1/\lambda_0 \in (0,1)$ has $\log < 0$, and $-\tfrac1a$ times a negative number is positive. The strict bound $c < \lambda_0$ is exactly the spectral-gap statement of compact-operator theory — eigenvalues of a compact operator are isolated and the Perron–Frobenius top eigenvalue is simple — which enters as the hypothesis. Thus the finite-lattice gap is <em>conditionally</em> proved: the reduction $0 < \lambda_1 < \lambda_0 \Rightarrow \Delta > 0$ is fully formal, resting on the contraction axiom and the named Perron–Frobenius/Krein–Rutman spectral inputs. $\square$</p>
+</div>
 
-<p>
-<strong>Layer 3 (Transfer Matrix):</strong> <code>TimesliceHilbert</code>, <code>temporalPlaquetteHolonomy</code> (sorry-free group algebra), <code>temporalPlaquetteAction</code> (sorry-free), <code>transferMatrix</code> (Bochner integral kernel), <code>transferMatrix_bounded</code> — all formalized. The temporal plaquette holonomy computes $V(x) \cdot U'(x,i) \cdot V(x+\hat{e}_i)^{-1} \cdot U(x,i)^{-1}$ with fully verified group operations.
-</p>
+<h2>The continuum frontier: open problems</h2>
 
-<p>
-<strong>Layer 4 (Spectral Analysis):</strong> <code>transferMatrix_largestEigenvalue</code> and <code>transferMatrix_secondEigenvalue</code> are defined, and <code>transferMatrix_eigenvalues_bddAbove</code> is proved. However, the crucial positivity results (<code>transferMatrix_largestEigenvalue_pos</code>, <code>transferMatrix_secondEigenvalue_pos</code>) and the eigenvalue gap (<code>transferMatrix_eigenvalue_gap</code>) remain open. These are the obstacles to a complete proof of the finite-lattice mass gap.
-</p>
+<p>The remaining theorems are stated and type-check in Lean, but they are not mathematically established, and we report them faithfully as open. The Lean elaborator accepts them only because their formal content is weaker than the physics they are named for — exactly the discipline the surrounding integrity audit demands.</p>
 
-<p>
-<strong>Layer 5 (Continuum and Reconstruction):</strong> <code>lattice_massGap_uniform</code> and <code>lattice_to_wightman</code> — both open, representing the core of the Millennium Problem.
-</p>
+<div class="thm-open-problem" data-difficulty="very-hard">
+<span class="difficulty-badge">very-hard</span>
+<p><strong>(Uniformity of the gap under the continuum limit, <code>lattice_massGap_uniform</code>.)</strong> One must show that the lattice gap $\Delta(a)$, measured in physical units, stays bounded below by a positive constant as $a \to 0$ along the renormalization trajectory dictated by asymptotic freedom, $g^2(a) \sim 1/\log(1/a)$. <em>Known approaches:</em> Balaban's renormalization-group program (a sequence of fourteen papers, 1984–1989) controls the partition function and effective actions block by block; Seiler's transfer-matrix positivity bounds provide the operator-theoretic scaffolding. <em>Difficulty:</em> this is the heart of the problem — no nonperturbative proof that the gap survives the limit exists even on paper, and the present Lean statement does not capture the uniform-in-$a$ lower bound.</p>
+</div>
 
-<p>
-The dependency chain is: Layers 1–2 are complete $\to$ Layer 3 is complete $\to$ Layer 4 has 5 open problems (spectral analysis of positive integral operators) $\to$ Layer 5 has 2 open problems (continuum limit and reconstruction). The Layer 4 problems are "hard" in the sense of requiring Perron–Frobenius theory for integral operators in Mathlib; the Layer 5 problems are "very hard" in the sense of being open mathematical research problems equivalent to the Millennium Prize.
-</p>
+<div class="thm-open-problem" data-difficulty="very-hard">
+<span class="difficulty-badge">very-hard</span>
+<p><strong>(Continuum reconstruction, <code>lattice_to_wightman</code>.)</strong> Given the lattice family, one must extract a continuum Euclidean measure satisfying reflection positivity, then apply the Osterwalder–Schrader reconstruction theorem to obtain a Wightman quantum field theory satisfying covariance, the spectrum condition, and locality. <em>Known approaches:</em> OS reconstruction is itself rigorous (and partially formalized elsewhere in PhysProof); the open content is producing a continuum limit measure to feed it, together with verifying reflection positivity in the limit. <em>Difficulty:</em> conditional on a controlled continuum limit, but that control is precisely what is missing.</p>
+</div>
 
-<h2>7. Mathematical Context and Significance</h2>
+<div class="thm-open-problem" data-difficulty="millennium">
+<span class="difficulty-badge">millennium</span>
+<p><strong>(Unconditional Yang–Mills mass gap, <code>lattice_to_wightman_unconditional</code>.)</strong> For every compact simple gauge group $G$, there exists a nontrivial Wightman Yang–Mills quantum field theory on $\mathbb{R}^4$ with a strictly positive mass gap. This is the Clay Millennium Prize statement. It composes the finite-lattice gap with the two open problems above; the composition is therefore <em>open</em>, conditional on inputs that no proof assistant — and no published argument — has yet supplied. We record it as an Open Problem regardless of its Lean status: the genuine frontier is the continuum-limit-plus-reflection-positivity transfer that Balaban's program addresses but does not close. The companion <code>lattice_to_wightman_unconditional_strong</code> is a stronger formal packaging of the same content and inherits the same open status.</p>
+</div>
 
-<p>
-The lattice strategy formalized here is one of two main approaches to the Yang–Mills mass gap problem (the other being a direct continuum construction via stochastic quantization or constructive QFT methods). Its advantage is conceptual clarity: the finite-lattice theory is rigorously defined, the mass gap is provable by linear algebra and Perron–Frobenius theory, and the problem reduces to a single — if formidable — analytical challenge: controlling the continuum limit.
-</p>
+<h2>Discussion</h2>
 
-<p>
-Wilson's original paper [1] introduced lattice gauge theory not as a computational tool but as a framework for understanding confinement: he showed that in the strong-coupling limit ($\beta \to 0$), the Wilson loop observable exhibits area-law decay, implying a linear confining potential between quarks. The mass gap is intimately related to confinement: a theory with a mass gap has exponentially decaying correlations, which (heuristically) corresponds to the inability of color-charged excitations to propagate to infinity.
-</p>
-
-<p>
-The comprehensive treatment of lattice field theory by Montvay and Münster [2] provides the analytical framework underlying the transfer matrix construction. The transfer matrix approach originates in statistical mechanics (Kramers–Wannier, Onsager) and was adapted to lattice gauge theories by Lüscher, who showed that reflection positivity of the Wilson action implies the existence of a self-adjoint, positive transfer matrix — exactly the operator formalized here.
-</p>
-
-<p>
-From the perspective of formal verification, this module demonstrates both the power and the limitations of current proof assistants for mathematical physics. The combinatorial and algebraic layers (lattice geometry, group operations, plaquette holonomies) are fully formalizable with existing Mathlib infrastructure. The functional-analytic layers (spectral theory of integral operators, Perron–Frobenius) require tools that exist in principle but are not yet fully developed in Mathlib. And the deepest layers (renormalization group, asymptotic freedom, continuum limits) represent open mathematics that no formalization can shortcut.
-</p>
+<p>The value of this formalization is not that it proves the mass gap — it does not, and we have been careful to say so at every turn. Its value is structural: it lays out, in a machine-checked skeleton, exactly which links in the chain are routine, which rest on standard but currently-unformalized library facts (the contraction axiom, the Perron–Frobenius spectral inputs, the continuous functional calculus for $\log T$), and which are the true mathematical frontier (the uniform continuum gap and OS reconstruction). The finite-lattice reduction — that a positive spectral gap of the transfer matrix yields a positive Hamiltonian gap — is fully and unconditionally formal. This mirrors how lattice QCD operates in practice, where finite-lattice transfer-matrix spectra are computed by Monte Carlo and extrapolated; the formalization makes the extrapolation step's logical status precise. Closing the open problems above would require importing Balaban's renormalization-group analysis into a proof assistant, a task whose scale is commensurate with the prize attached to it.</p>
 
 <h2>References</h2>
 
 <ol>
-<li>K. G. Wilson, "Confinement of quarks," <em>Phys. Rev. D</em> <strong>10</strong> (1974), 2445–2459. <a href="https://doi.org/10.1103/PhysRevD.10.2445">doi:10.1103/PhysRevD.10.2445</a>.</li>
-<li>I. Montvay and G. Münster, <em>Quantum Fields on a Lattice</em>, Cambridge Monographs on Mathematical Physics, Cambridge University Press, 1994.</li>
+<li>K. G. Wilson, <em>Confinement of quarks</em>, Phys. Rev. D <strong>10</strong> (1974) 2445. doi:10.1103/PhysRevD.10.2445.</li>
+<li>I. Montvay and G. Münster, <em>Quantum Fields on a Lattice</em>, Cambridge University Press. doi:10.1017/CBO9780511470783.</li>
+<li>M. Nakahara, <em>Geometry, Topology and Physics</em>; S. Kobayashi and K. Nomizu, <em>Foundations of Differential Geometry</em>. doi:10.1201/9781315275826.</li>
+<li>M. Creutz, <em>Quarks, Gluons and Lattices</em>; H. J. Rothe, <em>Lattice Gauge Theories</em>. doi:10.1017/CBO9780511564048.</li>
+<li>G. B. Folland, <em>Quantum Field Theory: A Tourist Guide for Mathematicians</em>, AMS Surveys 149.</li>
+<li>V. I. Arnold, <em>Mathematical Methods of Classical Mechanics</em>, Springer. doi:10.1007/978-1-4757-2063-1.</li>
+<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics, Vol. I</em>, Prop. VI.1, Thm VI.15, Thm VI.16 (Courant–Fischer). doi:10.1016/B978-0-12-585001-8.50004-0.</li>
+<li>E. Seiler, <em>Gauge Theories as a Problem of Constructive Quantum Field Theory and Statistical Mechanics</em> (1982), Theorem 2.1; cf. Reed and Simon, Vol. IV, Thm XIII.43.</li>
+<li>T. Bałaban, fourteen papers on the renormalization group and lattice gauge theories (1984–1989). doi:10.1016/B978-0-08-037237-2.50033-7.</li>
+<li>R. F. Streater and A. S. Wightman, <em>PCT, Spin and Statistics, and All That</em>; R. Haag, <em>Local Quantum Physics</em>. doi:10.1515/9781400884230.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

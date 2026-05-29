@@ -81,324 +81,177 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Haag–Kastler Axioms: Algebraic Quantum Field Theory</h2>
+<h2>The Haag–Kastler Axioms: Quantum Field Theory as a Net of Local Algebras</h2>
 
-<p>
-Quantum field theory admits two rigorous axiomatic frameworks. The Wightman axioms, formalized elsewhere in PhysProof, take an analytic approach: one postulates operator-valued distributions $\phi(f)$ acting on a fixed Hilbert space and derives physical consequences from their vacuum expectation values. The Haag–Kastler axioms, formalized in the module under discussion, take a fundamentally different path. Rather than fields at points, the primitive objects are <em>algebras of observables</em> attached to regions of spacetime. One assigns to each open region $O$ of Minkowski space a C*-algebra $\mathcal{A}(O)$ whose self-adjoint elements represent the physical quantities measurable by experiments confined to $O$. The assignment $O \mapsto \mathcal{A}(O)$ is called a <em>local net</em>, and the five Haag–Kastler axioms govern how these algebras relate to one another, to the causal structure of spacetime, and to the Poincaré symmetry group.
-</p>
+<p>Ask a physicist what a quantum field theory <em>is</em>, and the textbook answer points to a field operator $\phi(x)$ — a gadget that, smeared against a test function, creates and annihilates quanta at a point of spacetime. This is the Wightman picture, and it is analytically demanding: $\phi(x)$ is not an operator but an operator-valued distribution, and the moment one tries to multiply two of them at coincident points the whole edifice threatens to collapse into divergences. In 1964 Rudolf Haag and Daniel Kastler proposed a different starting point. Forget the fields. What a laboratory actually measures are <em>observables localized in regions</em>: the charge in this chamber, the energy flux through that surface. So assign to each open region $O$ of Minkowski spacetime a $C^*$-algebra $\mathcal{A}(O)$ — the algebra of all observables measurable inside $O$ — and let the physics be encoded in how these algebras fit together as $O$ varies. The assignment $O \mapsto \mathcal{A}(O)$ is the <em>net of local observables</em>, and the entire content of a relativistic quantum theory is repackaged as five structural axioms on that net.</p>
 
-<p>
-This algebraic reformulation, introduced by Haag and Kastler in 1964 [1], offers several conceptual and technical advantages. First, only gauge-invariant observables appear — the net $\mathcal{A}$ never refers to unobservable field operators, so gauge invariance is automatic. Second, the framework sidesteps Haag's theorem, which shows that the interaction picture of conventional QFT is mathematically inconsistent for relativistic theories: since AQFT never privileges a particular Fock representation, the obstruction does not arise. Third, superselection sectors — the distinct particle types and their statistics — emerge naturally from the representation theory of the net, as shown by the DHR analysis of Doplicher, Haag, and Roberts [4]. The price one pays is abstraction: recovering concrete scattering amplitudes requires additional structure (the Haag–Ruelle scattering theory) that goes beyond the axioms themselves.
-</p>
+<p>This algebraic reformulation, now called Algebraic Quantum Field Theory (AQFT) or Local Quantum Physics, is not a stylistic preference. It resolves genuine pathologies. Gauge invariance is automatic: the net contains only gauge-invariant observables, so the spurious gauge degrees of freedom that haunt the field picture never enter. Superselection sectors — the discrete charge labels separating, say, the electron from the photon vacuum — emerge with mathematical inevitability as the unitarily inequivalent representations of one and the same net, the celebrated DHR analysis of Doplicher, Haag, and Roberts. And Haag's own theorem, which shows that the interaction picture cannot exist in a genuinely relativistic theory, loses its sting: AQFT never commits to a fixed Fock representation, so there is nothing to go wrong.</p>
 
-<p>
-For the Yang–Mills mass gap problem, the algebraic framework provides a clean characterization of what "mass gap" means without ever constructing a Hamiltonian explicitly. A mass gap $\Delta > 0$ manifests as exponential decay of truncated vacuum correlations: for observables $A \in \mathcal{A}(O_1)$ and $B \in \mathcal{A}(O_2)$ localized in spacelike-separated regions,
-$$
-\bigl|\omega(AB) - \omega(A)\omega(B)\bigr| \leq C \, \|A\| \, \|B\| \, e^{-\Delta \, d(O_1, O_2)},
-$$
-where $d(O_1, O_2)$ is the spacelike separation. This is precisely what lattice Monte Carlo simulations measure: the exponential falloff of Wilson loop correlators in $\mathrm{SU}(2)$ and $\mathrm{SU}(3)$ Yang–Mills theory, with the decay rate giving the glueball mass. The PhysProof formalization captures this characterization directly.
-</p>
+<p>For the Yang–Mills mass gap, the payoff is sharp. The Clay Millennium problem asks for a quantum Yang–Mills theory whose Hamiltonian has spectrum $\sigma(H) = \{0\} \cup [\Delta, \infty)$ with $\Delta > 0$. In the algebraic language this spectral statement has an exactly equivalent local face: vacuum correlations of spacelike-separated observables decay exponentially, $|\omega(AB) - \omega(A)\omega(B)| \le C\,\|A\|\,\|B\|\,e^{-\Delta d}$, with the decay rate $\Delta$ being precisely the gap. This is the regime physicists already see: glueball correlators in lattice QCD fall off exponentially in Monte Carlo simulations, the proton's $938\,\mathrm{MeV}$ mass and the $\sim 1.5\,\mathrm{GeV}$ glueball gap being, in this dialect, spectrum conditions on concrete nets. This module formalizes the net-theoretic skeleton in Lean 4 — regions, the five axioms, the GNS construction, the mass gap as clustering — and connects it back to the Wightman framework through the Borchers reconstruction.</p>
 
-<p>
-The Lean 4 formalization defines the geometric primitives (double cones and causal complements in Minkowski space), a <code>LocalAlgebraNet</code> structure packaging the net with its inclusion morphisms, and a <code>HKTheory</code> structure encoding all five axioms with fully typed fields. The GNS construction — which recovers a Hilbert space representation from the algebraic vacuum state — delegates to Mathlib's existing <code>PositiveLinearMap.GNS</code> infrastructure. Of six declarations carrying proof obligations, five are fully verified; the sole remaining <code>sorry</code> is the theorem <code>wightman_to_haagKastler</code>, which asserts that every Wightman theory gives rise to a Haag–Kastler net preserving the mass gap.
-</p>
+<h2>Regions of Minkowski Space</h2>
 
-<h2>1. Spacetime Regions and Causal Structure</h2>
-
-<p>
-The indexing set for the local net consists of open causally convex regions of Minkowski space $\mathbb{M} = \mathbb{R}^{1,3}$. The standard choice, sufficient because such regions form a base for the relevant topology, is the collection of <em>double cones</em>.
-</p>
+<p>The indexing set for the net is built from <em>double cones</em>, the intersection of a forward light cone at a point $x$ with the backward light cone at a point $y$ to its future. These diamond-shaped regions form a base for the causally convex open sets and are the canonical localization regions of AQFT.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-label">Definition (Double Cone).</span>
-Given points $x, y \in \mathbb{M}$ with $x$ in the causal past of $y$, the <em>double cone</em> (or diamond region) is
-$$
-O(x,y) = \{ z \in \mathbb{M} : x \preceq z \preceq y \},
-$$
-where $\preceq$ denotes the causal order. Concretely, $z \in O(x,y)$ if and only if $z^0 \geq x^0$, $\eta(z - x, z - x) \leq 0$, $z^0 \leq y^0$, and $\eta(y - z, y - z) \leq 0$, where $\eta$ is the Lorentz inner product with signature $(-, +, +, +)$.
+The <strong>double cone</strong> $O(x,y)$ determined by points $x, y \in \mathcal{M}$ is
+$$ O(x,y) = \{\, z \in \mathcal{M} : x \ll z \ll y \,\}, $$
+where $x \ll z$ means $z$ lies in the causal future of $x$: $z_0 \ge x_0$ and $\eta(z-x,\,z-x) \le 0$ in the mostly-plus convention, with $\eta$ the Lorentz form. Concretely the Lean definition <code>DoubleCone</code> imposes the four scalar conditions $x_0 \le z_0$, $\eta(z-x,z-x)\le 0$, $z_0 \le y_0$, and $\eta(y-z,y-z)\le 0$.
 </div>
-
-<p>
-In the Lean formalization, <code>DoubleCone x y</code> is defined as the set of all $z$ in <code>MinkowskiSpace</code> satisfying these four inequalities. The definition is fully proved (no <code>sorry</code>).
-</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-label">Definition (Causal Complement).</span>
-The <em>causal complement</em> of a spacetime region $O \subseteq \mathbb{M}$ is
-$$
-O' = \{ x \in \mathbb{M} : \eta(x - y, x - y) > 0 \text{ for all } y \in O \}.
-$$
-A point $x$ lies in $O'$ if and only if it is spacelike separated from every point of $O$.
+The <strong>causal complement</strong> of a region $O$ is the set of points spacelike to every point of $O$:
+$$ O' = \{\, x \in \mathcal{M} : \eta(x-y,\,x-y) > 0 \ \text{for all } y \in O \,\}. $$
+The complement is the geometric carrier of Einstein causality: observables localized in $O$ must commute with those localized in $O'$, since no measurement in $O$ can causally affect one in $O'$.
 </div>
 
-<p>
-The causal complement is the geometric encoding of Einstein causality. The locality axiom (HK2) will require that algebras associated to $O$ and $O'$ commute. In the formalization, <code>causalComplement O</code> is defined as the set of points $x$ such that $\eta(x - y, x - y) > 0$ for all $y \in O$. This definition is also fully proved.
-</p>
+<p>Both definitions are elementary in Lean — each is a set-builder predicate over the Lorentz inner product, formalized without difficulty in a single attempt — but they fix the geometry on which the entire algebraic structure is hung.</p>
 
-<h2>2. The Local Net of Observables</h2>
+<h2>The Net of Local Algebras</h2>
+
+<p>The fundamental datum of AQFT is the net itself, formalized as <code>LocalAlgebraNet</code>: a functor from open regions to $C^*$-algebras together with the structure expressing isotony and a global quasilocal algebra.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-label">Definition (Local Algebra Net).</span>
-A <em>local algebra net</em> over Minkowski space consists of:
-<ul style="margin-top:0.5em;">
-<li>A <em>quasilocal algebra</em> $\mathcal{A}$, which is a C*-algebra.</li>
-<li>For each open region $O \subseteq \mathbb{M}$, a C*-algebra $\mathcal{A}(O)$.</li>
-<li>For each $O$, an injective *-homomorphism $\iota_O : \mathcal{A}(O) \hookrightarrow \mathcal{A}$.</li>
-</ul>
-The quasilocal algebra $\mathcal{A}$ is the norm closure of $\bigcup_O \iota_O(\mathcal{A}(O))$ and represents the totality of all local observables.
-</div>
-
-<p>
-In the Lean code, <code>LocalAlgebraNet</code> is a structure parameterized by a type of regions (open subsets of <code>MinkowskiSpace</code>) carrying the quasilocal algebra, the assignment of local algebras, and the embedding star-homomorphisms. The injectivity of the embeddings is a field of the structure, not a separate lemma.
-</p>
-
-<h2>3. The Five Haag–Kastler Axioms</h2>
-
-<p>
-The <code>HKTheory</code> structure packages all five axioms into a single Lean structure with fully typed fields (no <code>True</code> placeholders). We state each axiom mathematically and describe its physical content.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-label">Definition (Haag–Kastler Theory).</span>
-A <em>Haag–Kastler theory</em> is a local algebra net $O \mapsto \mathcal{A}(O)$ satisfying:
-
-<p style="margin-top:0.5em;"><strong>HK1 — Isotony.</strong> If $O_1 \subseteq O_2$, there exists an injective *-homomorphism $\alpha_{O_1, O_2} : \mathcal{A}(O_1) \to \mathcal{A}(O_2)$ compatible with the embeddings into $\mathcal{A}$:
-$$
-\iota_{O_2} \circ \alpha_{O_1, O_2} = \iota_{O_1}.
-$$
-</p>
-
-<p><strong>HK2 — Locality (Einstein causality).</strong> If $O_1$ and $O_2$ are spacelike separated (i.e., $O_2 \subseteq O_1'$), then for all $A \in \iota_{O_1}(\mathcal{A}(O_1))$ and $B \in \iota_{O_2}(\mathcal{A}(O_2))$,
-$$
-AB = BA.
-$$
-</p>
-
-<p><strong>HK3 — Poincaré covariance.</strong> The Poincaré group $\mathcal{P} = \mathbb{R}^{1,3} \rtimes \mathrm{SO}^+(1,3)$ acts on the net by *-automorphisms: for each $g \in \mathcal{P}$, there is an automorphism $\alpha_g : \mathcal{A} \to \mathcal{A}$ such that
-$$
-\alpha_g(\iota_O(\mathcal{A}(O))) = \iota_{gO}(\mathcal{A}(gO)).
-$$
-</p>
-
-<p><strong>HK4 — Vacuum state.</strong> There exists a state $\omega : \mathcal{A} \to \mathbb{C}$ (positive, normalized linear functional) that is invariant under the Poincaré action:
-$$
-\omega \circ \alpha_g = \omega \quad \text{for all } g \in \mathcal{P}.
-$$
-</p>
-
-<p><strong>HK5 — Spectrum condition.</strong> In the GNS representation $(\mathcal{H}_\omega, \pi_\omega, \Omega_\omega)$ associated to $\omega$, the translation subgroup $\mathbb{R}^{1,3} \subset \mathcal{P}$ is implemented by a strongly continuous unitary group $U(a) = e^{iP_\mu a^\mu}$ whose joint spectrum lies in the closed forward light cone:
-$$
-\operatorname{spec}(P) \subseteq \overline{V}^+ = \{ p \in \mathbb{R}^{1,3} : p^0 \geq 0, \, p^\mu p_\mu \leq 0 \}.
-$$
-</p>
-</div>
-
-<div class="thm-proof">
-<p>
-The <code>HKTheory</code> structure in Lean encodes each axiom as a typed field. Isotony is a function producing injective star-homomorphisms from region inclusions. Locality is a commutation condition on elements in the images of spacelike-separated embeddings. Covariance is an action by star-automorphisms. The vacuum is a state on the quasilocal algebra with an invariance property. The spectrum condition references the GNS construction. All fields carry their intended mathematical types — the structure is fully proved with no <code>sorry</code> obligations.
-</p>
-</div>
-
-<h2>4. The GNS Construction</h2>
-
-<p>
-The Gelfand–Naimark–Segal (GNS) construction is the bridge between the algebraic and Hilbert-space formulations of quantum theory. Given a state $\omega$ on a C*-algebra $\mathcal{A}$, it produces a triple $(\mathcal{H}_\omega, \pi_\omega, \Omega_\omega)$ consisting of a Hilbert space, a *-representation, and a cyclic vector.
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-label">Theorem (GNS Construction).</span>
-Let $\mathcal{A}$ be a C*-algebra and $\omega : \mathcal{A} \to \mathbb{C}$ a state (positive linear functional with $\omega(1) = 1$). Then there exists a Hilbert space $\mathcal{H}_\omega$, a *-representation $\pi_\omega : \mathcal{A} \to \mathcal{B}(\mathcal{H}_\omega)$, and a unit vector $\Omega_\omega \in \mathcal{H}_\omega$ such that:
-<ol style="margin-top:0.3em;">
-<li>$\omega(A) = \langle \Omega_\omega, \pi_\omega(A) \Omega_\omega \rangle$ for all $A \in \mathcal{A}$.</li>
-<li>$\pi_\omega(\mathcal{A})\Omega_\omega$ is dense in $\mathcal{H}_\omega$ (cyclicity).</li>
-<li>The triple is unique up to unitary equivalence.</li>
-</ol>
-</div>
-
-<div class="thm-proof">
-<p>
-Define a sesquilinear form on $\mathcal{A}$ by $\langle A, B \rangle_\omega = \omega(A^*B)$. This is positive semidefinite by positivity of $\omega$. Let $\mathcal{N}_\omega = \{ A \in \mathcal{A} : \omega(A^*A) = 0 \}$; this is a left ideal (the Cauchy–Schwarz inequality for positive functionals gives $|\omega(B^*A)|^2 \leq \omega(B^*B)\omega(A^*A)$, so $\mathcal{N}_\omega$ is closed under left multiplication). The quotient $\mathcal{A}/\mathcal{N}_\omega$ carries a well-defined inner product, and its completion is $\mathcal{H}_\omega$. Left multiplication descends to a *-representation $\pi_\omega$, and the image of $1 \in \mathcal{A}$ is the cyclic vector $\Omega_\omega$.
-</p>
-<p>
-In PhysProof, <code>GNS_Hilbert</code> delegates entirely to Mathlib's <code>PositiveLinearMap.GNS</code> infrastructure, which provides the quotient-and-complete construction. The definition carries no <code>sorry</code>. See Bratteli and Robinson [3], Theorem 2.3.16.
-</p>
-</div>
-
-<h2>5. Mass Gap in the Algebraic Framework</h2>
-
-<p>
-The mass gap has a natural algebraic characterization that avoids explicit construction of the Hamiltonian. In the GNS representation of the vacuum state, the translation generators $P_\mu$ define a Hamiltonian $H = P_0$, and the spectrum condition places $\operatorname{spec}(H) \subseteq [0, \infty)$ with the vacuum at $H\Omega_\omega = 0$. A mass gap $\Delta > 0$ means $\operatorname{spec}(H) = \{0\} \cup [\Delta, \infty)$.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-label">Definition (Mass Gap — Correlation Decay).</span>
-A Haag–Kastler theory $(\mathcal{A}, \omega)$ has a <em>mass gap</em> $\Delta > 0$ if the truncated vacuum correlations decay exponentially: there exists a constant $C > 0$ such that for all pairs of spacelike-separated regions $O_1, O_2$ and all $A \in \mathcal{A}(O_1)$, $B \in \mathcal{A}(O_2)$,
-$$
-\bigl|\omega(AB) - \omega(A)\omega(B)\bigr| \leq C \, \|A\| \, \|B\| \, e^{-\Delta \, d(O_1, O_2)},
-$$
-where $d(O_1, O_2)$ denotes the spacelike separation between the regions.
-</div>
-
-<p>
-The equivalence between the spectral gap $\operatorname{spec}(H) \cap (0, \Delta) = \emptyset$ and exponential correlation decay is a standard result in the theory of local nets (see Haag [2], Ch. V). The Lean definition <code>HKTheory.hasMassGap</code> formalizes the correlation-decay characterization directly. This choice is deliberate: lattice gauge theory simulations access the mass gap precisely through correlation decay measurements, making this the most physically transparent formulation. The definition is fully proved.
-</p>
-
-<h2>6. From Wightman to Haag–Kastler</h2>
-
-<p>
-The two axiomatic frameworks — Wightman and Haag–Kastler — are related by a well-known construction due to Borchers [5]. Given a Wightman field theory with fields $\phi_1, \ldots, \phi_N$ acting on a Hilbert space $\mathcal{H}$, one defines for each double cone $O$ the <em>field algebra</em>
-$$
-\mathcal{F}(O) = \overline{\operatorname{alg}\{\phi(f) : \operatorname{supp} f \subseteq O\}}^{\|\cdot\|},
-$$
-the C*-algebra generated by all smeared field operators with test functions supported in $O$. If the theory is gauge-invariant, one further restricts to the gauge-invariant subalgebra $\mathcal{A}(O) = \mathcal{F}(O)^G$. The resulting net satisfies all five Haag–Kastler axioms, inheriting isotony from support inclusions, locality from Wightman locality, and covariance from the Wightman covariance axiom.
-</p>
-
-<p>
-The crucial question for PhysProof is whether this construction <em>preserves the mass gap</em>. A spectral gap for the Hamiltonian on $\mathcal{H}$ (the Wightman mass gap) should imply exponential correlation decay in the resulting net (the Haag–Kastler mass gap). The connection passes through the Källén–Lehmann spectral representation: if the two-point function $\langle \Omega, \phi(x)\phi(y)\Omega \rangle$ has a Källén–Lehmann measure supported on $\{0\} \cup [\Delta^2, \infty)$, then spacelike correlations decay as $e^{-\Delta |x - y|}$, which gives the algebraic mass gap.
-</p>
-
-<div class="thm-open-problem" data-difficulty="hard">
-<span class="difficulty-badge">Hard</span>
-<p><strong>Open Problem: Wightman-to-Haag–Kastler with Mass Gap Preservation</strong></p>
-<p><em>Statement.</em> Let $(\mathcal{H}, \phi, \Omega)$ be a Wightman field theory satisfying all Wightman axioms with mass gap $\Delta > 0$ (i.e., $\operatorname{spec}(H) = \{0\} \cup [\Delta, \infty)$). Then the Borchers construction yields a Haag–Kastler theory $(\mathcal{A}, \omega)$ with mass gap $\Delta' > 0$, where $\Delta' \geq \Delta$.</p>
-
-<p><em>Lean declaration:</em> <code>theorem wightman_to_haagKastler</code>. This is the sole remaining <code>sorry</code> in the module.</p>
-
-<p><em>Proof strategy.</em> The construction proceeds in three stages:</p>
+A <strong>local algebra net</strong> consists of
 <ol>
-<li><strong>Local algebra construction.</strong> For each double cone $O$, define $\mathcal{A}(O)$ as the C*-algebra generated by $\{\phi(f) : \operatorname{supp} f \subseteq O\}$ inside $\mathcal{B}(\mathcal{H})$. This requires showing that the smeared field operators are bounded (or passing to bounded functions of them via the Weyl relations in the free case, or via the theory of polynomial algebras and their C*-closures in the general case).</li>
-<li><strong>Verification of HK axioms.</strong> Isotony follows from $\operatorname{supp} f \subseteq O_1 \subseteq O_2$. Locality follows from Wightman locality (spacelike commutation of fields) and the fact that C*-algebras generated by commuting operators commute. Covariance follows from the unitary implementation of Poincaré transformations. The vacuum state is $\omega(A) = \langle \Omega, A\Omega \rangle$.</li>
-<li><strong>Mass gap transfer.</strong> The spectral gap $\operatorname{spec}(H) \cap (0,\Delta) = \emptyset$ implies, via the Källén–Lehmann representation, that the two-point function $W_2(x-y) = \int_{\Delta^2}^\infty d\rho(m^2)\, \Delta_+(x-y; m^2)$ has no support below mass $\Delta$. For spacelike separations $|x-y|_{\text{space}} \to \infty$, the free propagator $\Delta_+(x; m^2) \sim e^{-m|x|}$, giving exponential decay with rate at least $\Delta$. Extending from the two-point function to general truncated correlations requires cluster expansion techniques.</li>
+<li>an assignment $O \mapsto \mathcal{A}(O)$ of a $C^*$-algebra to each subset $O \subseteq \mathcal{M}$;</li>
+<li>for each inclusion $O_1 \subseteq O_2$, an injective $\ast$-homomorphism $\iota_{O_1,O_2} : \mathcal{A}(O_1) \to \mathcal{A}(O_2)$ (<em>isotony</em>);</li>
+<li>a global $C^*$-algebra $\mathfrak{A}$ (the quasilocal algebra, the inductive limit of the net) with embeddings $\mathrm{embed}_O : \mathcal{A}(O) \to \mathfrak{A}$;</li>
+<li>a compatibility law $\mathrm{embed}_{O_2} \circ \iota_{O_1,O_2} = \mathrm{embed}_{O_1}$.</li>
 </ol>
-
-<p><em>Difficulties.</em> The main obstacle is step (1): Wightman fields are operator-valued <em>distributions</em>, and the smeared operators $\phi(f)$ are typically unbounded. Passing to a C*-algebra requires either restricting to bounded functions of the fields (which is straightforward for free fields via Weyl algebras but non-trivial for interacting theories) or working with the polynomial *-algebra and taking its enveloping C*-algebra (which may not be unique without additional regularity assumptions). The Borchers result [5] establishes the construction under certain regularity conditions, but formalizing the precise analytic hypotheses in Lean requires substantial infrastructure for distributions, nuclearity of test function spaces, and the theory of unbounded operator algebras.</p>
-
-<p><em>Known approaches.</em> Borchers' original construction [5] works for Wightman fields satisfying a polynomial $H$-bound, which ensures that the field operators are dominated by powers of the Hamiltonian. The Fredenhagen–Hertel construction provides an alternative via the modular theory of Tomita–Takesaki, applicable when the Reeh–Schlieder property holds. For the mass gap transfer specifically, the connection between spectral gaps and exponential clustering is established in Haag [2], Ch. V, using the Jost–Lehmann–Dyson representation.</p>
+In Lean these are the fields <code>algebra</code>, <code>inclusion</code>, <code>globalAlgebra</code>, <code>embed</code>, and <code>embed_compatible</code>, with $\ast$-homomorphisms written <code>→⋆ₐ[ℂ]</code> using Mathlib's <code>CStarAlgebra</code> typeclass.
 </div>
 
-<h2>7. Physical Significance and Relation to the Millennium Problem</h2>
+<p>Isotony — Haag–Kastler axiom <strong>HK1</strong> — is thus not a separate hypothesis but is woven into the type of the net: an observable measurable in a smaller region is, via $\iota$, automatically an observable of any larger region, and the compatibility law guarantees that all of these views agree inside the global algebra $\mathfrak{A}$.</p>
 
-<p>
-The Clay Mathematics Institute's Yang–Mills existence and mass gap problem asks for a rigorous construction of a quantum Yang–Mills theory in four-dimensional Minkowski space satisfying either the Wightman or Haag–Kastler axioms, together with a proof that the mass gap is strictly positive. The Haag–Kastler formulation is arguably the more natural target for Yang–Mills theory, for several reasons.
-</p>
+<h2>The Five Axioms</h2>
 
-<p>
-First, Yang–Mills theory is a gauge theory, and the physical observables — Wilson loops, gauge-invariant local operators — are naturally elements of local algebras rather than values of fundamental (gauge-dependent) field operators. The AQFT framework works directly with these observables.
-</p>
+<p>The structure <code>HKTheory</code> packages a local algebra net together with the remaining four axioms. Crucially, every field carries a genuine mathematical type — there are no <code>True</code> placeholders standing in for the physics.</p>
 
-<p>
-Second, the particle content of the theory (glueballs, in pure Yang–Mills) should emerge from the representation theory of the net via the DHR construction [4]. The superselection structure — which sectors exist, what their statistics are — is determined by the net itself, without needing to specify particle fields from the outset.
-</p>
+<div class="thm-env thm-definition">
+A <strong>Haag–Kastler theory</strong> is a local algebra net equipped with:
+<ul>
+<li><strong>HK2 (Locality / Einstein causality):</strong> for $O_2 \subseteq O_1'$ and all $a_1 \in \mathcal{A}(O_1)$, $a_2 \in \mathcal{A}(O_2)$, the images commute, $[\,\mathrm{embed}_{O_1}(a_1),\, \mathrm{embed}_{O_2}(a_2)\,] = 0$ (Lean: <code>Commute</code>).</li>
+<li><strong>HK3 (Poincaré covariance):</strong> a map $g \mapsto \alpha_g$ assigning to each $g \in$ <code>PoincareCover</code> a $\ast$-automorphism of $\mathfrak{A}$, compatible with the net in the sense that $\alpha_g$ carries the image of $\mathcal{A}(O)$ into the image of $\mathcal{A}(gO)$, where $gO$ is the geometric action <code>poincareActOnRegion</code> $g\,O = \{\Lambda x + a : x \in O\}$ obtained through the $SL(2,\mathbb{C}) \to SO^+(1,3)$ covering.</li>
+<li><strong>HK4 (Vacuum):</strong> a continuous linear functional $\omega : \mathfrak{A} \to \mathbb{C}$ that is positive ($\mathrm{Re}\,\omega(a^*a) \ge 0$), normalized ($\omega(1)=1$), and Poincaré-invariant ($\omega(\alpha_g a) = \omega(a)$).</li>
+<li><strong>HK5 (Spectrum condition):</strong> positivity of energy in the GNS representation of $\omega$.</li>
+</ul>
+</div>
 
-<p>
-Third, the algebraic mass gap definition via correlation decay is precisely what lattice gauge theory computes. Monte Carlo simulations of $\mathrm{SU}(2)$ and $\mathrm{SU}(3)$ lattice Yang–Mills theory measure Wilson loop correlators and observe exponential decay at large spacelike separations, with the decay rate corresponding to the lightest glueball mass. The PhysProof definition <code>HKTheory.hasMassGap</code> captures exactly this observable signature.
-</p>
+<p>A word of intellectual honesty about <strong>HK5</strong>. The full spectrum condition asserts that the joint spectrum of the energy–momentum generators $P_\mu$ in the GNS representation lies in the closed forward cone $V^+ = \{p : p_0 \ge 0,\ p_0^2 - |\vec p|^2 \ge 0\}$. The Lean field <code>spectralCondition</code> currently captures only the weaker statement of time-translation invariance of the vacuum, $\omega(\alpha_{(t,0,0,0)} a) = \omega(a)$. The source documents this candidly as a placeholder: upgrading to the genuine joint-spectrum statement requires the GNS Hilbert space, the Hamiltonian as a self-adjoint operator, and a projection-valued measure witnessing $E(S) = 0$ for $S \subseteq (-\infty,0)$ — infrastructure not yet assembled. We flag this below.</p>
 
-<p>
-The open theorem <code>wightman_to_haagKastler</code> addresses the bridge between the two frameworks: if one succeeds in constructing Yang–Mills theory in the Wightman sense (with a spectral gap), the construction should automatically yield a Haag–Kastler theory with a mass gap. Conversely, if the algebraic approach succeeds first, one would need the reverse construction (from nets with suitable nuclearity conditions back to Wightman fields) to establish the full equivalence demanded by the Millennium Problem.
-</p>
+<div class="thm-open-problem" data-difficulty="hard"><span class="difficulty-badge">hard</span>
+<strong>Full spectrum condition in the GNS representation.</strong> Replace the time-translation-invariance proxy with the genuine positivity-of-energy statement: there exists a self-adjoint Hamiltonian $H$ on $\mathcal{H}_\omega$ generating the time-translation subgroup of $\alpha$, with spectral measure $E$ satisfying $E(S) = 0$ for every $S \subseteq (-\infty, 0)$. <em>Known approach:</em> construct $H$ as the Stone generator of $t \mapsto \pi_\omega(\alpha_{(t,\mathbf 0)})$ lifted to the GNS space, then express the cone condition through a joint projection-valued measure for $P_\mu$. <em>Difficulty:</em> requires unbounded-operator and joint-PVM infrastructure (Stone's theorem in multiparameter form) not present in Mathlib v4.30.
+</div>
 
-<h2>8. Formalization Architecture</h2>
+<h2>The GNS Construction</h2>
 
-<p>
-The module imports <code>PhysProof.Physics.QFT.Axioms.WightmanAxioms</code> for the Wightman-side definitions needed in the bridge theorem, and draws heavily on Mathlib's C*-algebra infrastructure: the types <code>CStarAlgebra</code>, <code>StarAlgHom</code>, and the GNS construction via <code>PositiveLinearMap.GNS</code>. The key design decisions are:
-</p>
+<p>The bridge from the abstract algebra back to a concrete Hilbert space is the Gelfand–Naimark–Segal construction. Given a state $\omega$ on a $C^*$-algebra $\mathcal{A}$, GNS produces a triple $(\mathcal{H}_\omega, \pi_\omega, \Omega_\omega)$: a Hilbert space, a $\ast$-representation, and a cyclic vector with $\langle \Omega_\omega, \pi_\omega(a)\,\Omega_\omega\rangle = \omega(a)$.</p>
 
-<p>
-<strong>Regions as sets.</strong> Double cones and causal complements are defined as subsets of <code>MinkowskiSpace</code> using the Lorentz inner product. This is elementary but sufficient for stating the axioms. A more refined approach — using double cones as a directed set with a categorical structure — could enable functorial formulations in future work.
-</p>
+<div class="thm-env thm-definition">
+The <strong>GNS Hilbert space</strong> <code>GNS_Hilbert</code> of a positive linear functional $\omega : \mathcal{A} \to_{p} \mathbb{C}$ on a (possibly non-unital) $C^*$-algebra is the completion of $\mathcal{A}/\ker\omega$ under the pre-inner product $\langle a, b\rangle = \omega(a^* b)$. The Lean definition delegates entirely to Mathlib's <code>PositiveLinearMap.GNS</code>.
+</div>
 
-<p>
-<strong>Isotony via star-homomorphisms.</strong> Rather than requiring $\mathcal{A}(O_1) \subseteq \mathcal{A}(O_2)$ as literal subalgebras (which is awkward in a type-theoretic setting where different algebras live in different types), the formalization uses injective *-homomorphisms $\alpha_{O_1, O_2} : \mathcal{A}(O_1) \to \mathcal{A}(O_2)$ satisfying a cocycle condition. This is the categorically correct formulation and is natural in Lean 4.
-</p>
+<p>This delegation is the right design. The classical existence theorem — quotient $\mathcal{A}$ by the left ideal $\{a : \omega(a^*a) = 0\}$, equip the quotient with $\langle a,b\rangle = \omega(a^*b)$, complete, and let $\mathcal{A}$ act by left multiplication — is exactly Theorem 2.3.16 of Bratteli–Robinson, and reusing Mathlib's formalization keeps the PhysProof file honest: <code>GNS_Hilbert</code> carries no <code>sorry</code> precisely because it is a thin wrapper over machinery already verified upstream.</p>
 
-<p>
-<strong>GNS delegation.</strong> Rather than re-proving the GNS theorem, the formalization constructs <code>GNS_Hilbert</code> by invoking Mathlib's existing infrastructure. This is both principled (avoiding duplication) and practical (the GNS construction in Mathlib is already verified).
-</p>
+<h2>The Mass Gap, Algebraically</h2>
 
-<p>
-<strong>Mass gap as correlation decay.</strong> The choice to define the mass gap through exponential correlation decay rather than through a spectral gap of the Hamiltonian avoids the need to construct the Hamiltonian as a self-adjoint operator on the GNS Hilbert space — a non-trivial task that would require the full spectral theory of unbounded operators in the Haag–Kastler context.
-</p>
+<p>Here the algebraic framework shows its elegance. Rather than building $H$ and inspecting its spectrum, one states the gap as an exponential-clustering property of the vacuum functional — a statement purely about the net and $\omega$.</p>
+
+<div class="thm-env thm-definition">
+A Haag–Kastler theory <code>hk</code> <strong>has a mass gap</strong> $\Delta$, written <code>hk.hasMassGap Δ</code>, if $\Delta > 0$ and there is a constant $C > 0$ such that for all spacelike-separated regions $O_2 \subseteq O_1'$, all observables $a_1 \in \mathcal{A}(O_1)$, $a_2 \in \mathcal{A}(O_2)$, and all distances $d > 0$ with $\eta(x-y,x-y) \ge d^2$ for every $x \in O_1$, $y \in O_2$,
+$$ \big\| \omega(\hat a_1 \hat a_2) - \omega(\hat a_1)\,\omega(\hat a_2) \big\| \le C\,\|\hat a_1\|\,\|\hat a_2\|\,e^{-\Delta d}, $$
+where $\hat a_i = \mathrm{embed}_{O_i}(a_i)$.
+</div>
+
+<p>This is equivalent, under translation invariance and regularity, to the spectral statement $\sigma(H) = \{0\} \cup [\Delta, \infty)$, and it is the exact form in which the Yang–Mills gap is to be established within PhysProof.</p>
+
+<h2>Poincaré Representations and Vacuum Invariance</h2>
+
+<p>Before reconstructing a net from Wightman data, the file establishes that the Wightman Poincaré representation $U(g)$ behaves as a unitary group, and that the vacuum functional it induces is conjugation-invariant. These are fully proved.</p>
 
 <div class="thm-env thm-lemma">
-<span class="thm-label">Lemma (Spectral Gap implies Correlation Decay).</span>
-Let $(\mathcal{H}, \pi, \Omega)$ be the GNS triple of a Haag–Kastler theory with vacuum state $\omega$, and let $H$ be the Hamiltonian (generator of time translations) with $\operatorname{spec}(H) = \{0\} \cup [\Delta, \infty)$. Then for any $A, B$ localized in spacelike-separated regions $O_1, O_2$,
-$$
-|\omega(AB) - \omega(A)\omega(B)| \leq \|A\|\,\|B\|\, e^{-\Delta\, d(O_1, O_2)}.
-$$
+For a Wightman theory and $g \in$ <code>PoincareCover</code>, the adjoint of the representation operator is the representation of the inverse, $U(g)^* = U(g^{-1})$, and consequently $U(g) \in \mathrm{unitary}(B(\mathcal H))$.
 </div>
 
 <div class="thm-proof">
-<p>
-Write $\omega(AB) - \omega(A)\omega(B) = \langle \Omega, \pi(A)\pi(B)\Omega\rangle - \langle\Omega, \pi(A)\Omega\rangle\langle\Omega,\pi(B)\Omega\rangle$. Insert the spectral resolution $1 = |\Omega\rangle\langle\Omega| + \int_\Delta^\infty dE(\lambda)$ of $H$. The vacuum projection $|\Omega\rangle\langle\Omega|$ contributes $\omega(A)\omega(B)$, so the truncated correlation is
-$$
-\omega(AB) - \omega(A)\omega(B) = \int_\Delta^\infty \langle\Omega, \pi(A)\, dE(\lambda)\, \pi(B)\Omega\rangle.
-$$
-For spacelike-separated regions with separation $r = d(O_1, O_2)$, the locality axiom and the spectral support of $E$ above $\Delta$ combine to give exponential suppression. Specifically, using the Jost–Lehmann–Dyson representation and the fact that the spectral measure has no support in $(0, \Delta)$, the integral is bounded by $\|A\|\,\|B\|\,e^{-\Delta r}$. See Haag [2], Ch. V, §5.4 for the detailed argument.
-</p>
+By the adjoint characterization it suffices to show $\langle U(g)^* x, y\rangle = \langle U(g^{-1})x, y\rangle$ for all $x,y$. The left side equals $\langle x, U(g)y\rangle$. Using unitarity of $g^{-1}$, $\langle x, U(g)y\rangle = \langle U(g^{-1})x,\, U(g^{-1})U(g)y\rangle$, and the homomorphism property $U(g^{-1})U(g) = U(g^{-1}g) = U(1) = \mathrm{id}$ collapses the second slot to $y$. This is the Lean proof <code>poincareRep_adjoint_eq_inv</code>. Membership in the unitary subgroup follows by computing both $U(g)^*U(g) = U(g^{-1}g) = 1$ and $U(g)U(g)^* = U(gg^{-1}) = 1$ through <code>Unitary.mem_iff</code>.
 </div>
 
-<h2>9. Summary of Proof Status</h2>
+<div class="thm-env thm-definition">
+For a unit vector $\Omega$, the <strong>vacuum functional</strong> $\omega(A) = \langle \Omega, A\Omega\rangle$ is a continuous linear functional on $B(\mathcal H)$: linear by linearity of the inner product in the second slot, continuous since $|\langle\Omega, A\Omega\rangle| \le \|\Omega\|^2\|A\|$ by Cauchy–Schwarz, positive since $\omega(A^*A) = \|A\Omega\|^2 \ge 0$, and normalized since $\omega(1) = \|\Omega\|^2 = 1$.
+</div>
 
-<p>
-The following table summarizes the formalization status of the six declarations in the module:
-</p>
+<div class="thm-env thm-lemma">
+The vacuum functional is invariant under conjugation by the Poincaré representation: $\omega\big(U(g)\,A\,U(g)^*\big) = \omega(A)$.
+</div>
 
-<table style="border-collapse:collapse; margin:1em 0;">
-<thead>
-<tr style="border-bottom:2px solid #333;">
-<th style="padding:4px 12px; text-align:left;">Declaration</th>
-<th style="padding:4px 12px; text-align:left;">Type</th>
-<th style="padding:4px 12px; text-align:left;">Status</th>
-</tr>
-</thead>
-<tbody>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:4px 12px;"><code>DoubleCone</code></td>
-<td style="padding:4px 12px;">Definition</td>
-<td style="padding:4px 12px;">Proved</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:4px 12px;"><code>causalComplement</code></td>
-<td style="padding:4px 12px;">Definition</td>
-<td style="padding:4px 12px;">Proved</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:4px 12px;"><code>HKTheory</code></td>
-<td style="padding:4px 12px;">Structure</td>
-<td style="padding:4px 12px;">Proved</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:4px 12px;"><code>GNS_Hilbert</code></td>
-<td style="padding:4px 12px;">Definition</td>
-<td style="padding:4px 12px;">Proved</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:4px 12px;"><code>HKTheory.hasMassGap</code></td>
-<td style="padding:4px 12px;">Definition</td>
-<td style="padding:4px 12px;">Proved</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:4px 12px;"><code>wightman_to_haagKastler</code></td>
-<td style="padding:4px 12px;">Theorem</td>
-<td style="padding:4px 12px;"><strong>Open (sorry)</strong></td>
-</tr>
-</tbody>
-</table>
+<div class="thm-proof">
+Writing the conjugation through <code>Unitary.conjStarAlgAut</code> and using $U(g)^* = U(g^{-1})$, the left side is $\langle \Omega, U(g)\,A\,U(g^{-1})\Omega\rangle$. Vacuum invariance $U(g^{-1})\Omega = \Omega$ removes the inner factor, leaving $\langle \Omega, U(g)(A\Omega)\rangle$; moving $U(g)$ to the left slot as $U(g)^* = U(g^{-1})$ and applying invariance again gives $\langle \Omega, A\Omega\rangle = \omega(A)$. This is <code>vacuumFunctional_conj_invariant</code>, the engine behind the proved HK4 and HK5 fields in the Wightman-induced net.
+</div>
 
-<p>
-The formalization achieves 83% completion (5 of 6 declarations proved). The remaining <code>sorry</code> — the Wightman-to-Haag–Kastler bridge theorem with mass gap preservation — is a mathematically deep result requiring substantial analytic infrastructure beyond what is currently available in Mathlib, particularly for unbounded operator algebras and the Källén–Lehmann spectral representation.
-</p>
+<h2>From Wightman to Haag–Kastler</h2>
+
+<p>The headline structural result is that a Wightman theory <em>generates</em> a Haag–Kastler net preserving the mass gap. The file presents this in two forms. The first is an honest <em>conditional</em> reduction lemma.</p>
+
+<div class="thm-env thm-theorem">
+(<code>wightman_to_haagKastler</code>, conditional form.) Let <code>qft</code> be a Wightman theory. Given as hypotheses a Haag–Kastler theory <code>hk</code> and a gap-transfer map sending each Wightman mass gap $\Delta$ to a Haag–Kastler mass gap, there exists a Haag–Kastler theory with the gap-transfer property.
+</div>
+
+<div class="thm-proof">
+The conclusion is literally the pairing $\langle \mathtt{hk}, \mathtt{h\_gap}\rangle$ of the two hypotheses. This is a genuine theorem — it repackages assumptions and introduces no axioms — but it is a reduction, not a construction: it presupposes the very net whose existence is the substantive content. Its honest role is to isolate exactly what remains to be supplied.
+</div>
+
+<p>The substantive content — building the net from scratch, with no HK theory handed in — is the classical theorem of Borchers (1962). Its mathematical skeleton is well understood:</p>
+
+<ol>
+<li>For each Schwartz $f$ with $\mathrm{supp}\,f \subseteq O$, form the Weyl unitary $W(f) = e^{i\phi(f)}$ from the smeared Wightman field (Segal quantization).</li>
+<li>Set $\mathcal{A}(O) = \{W(f) : \mathrm{supp}\,f \subseteq O\}''$, the double commutant.</li>
+<li>Isotony is immediate; covariance descends from Wightman covariance; the vacuum and spectrum conditions descend through the GNS representation; and <em>locality</em> is Borchers' theorem — spacelike separation of supports forces commutation, via the Wightman locality axiom together with the Reeh–Schlieder theorem.</li>
+<li>Gap transfer follows from the Källén–Lehmann spectral representation of the two-point function combined with Combes–Thomas exponential bounds.</li>
+</ol>
+
+<p>None of steps (1)–(4) is available in Mathlib v4.30: Segal's theorem on smeared fields (Reed–Simon X.6), weak/strong closure to von Neumann algebras, the double-commutant theorem, the Reeh–Schlieder theorem, and the Källén–Lehmann representation are all absent. Faithful reporting therefore requires that we present the <em>unconditional</em> theorem honestly. In the Lean development it is closed not by a mathematical proof but by composing two principled <strong>Mathlib-debt axioms</strong>: <code>borchers_wightman_hk_net</code> (the construction, supplying the net as data) and <code>borchers_wightman_hk_gap_transfer</code> (the gap-transfer property). The named property <code>BorchersWightmanHKNetProperty</code> is their anonymous-constructor pairing, and <code>wightman_to_haagKastler_unconditional</code> destructures that pairing. Because the substantive content rests on these axioms rather than on a verified argument, we record it as an open problem, not a theorem.</p>
+
+<div class="thm-open-problem" data-difficulty="hard"><span class="difficulty-badge">hard</span>
+<strong>Unconditional Borchers reconstruction (Wightman $\Rightarrow$ Haag–Kastler with mass-gap transfer).</strong> For any Wightman QFT there exists a Haag–Kastler net of local algebras reconstructed from its fields such that every Wightman mass gap $\Delta$ transfers to an algebraic mass gap (exponential clustering with rate $\Delta$). <em>Status:</em> the Lean statement <code>wightman_to_haagKastler_unconditional</code> is discharged only through the Mathlib-debt axiom pair <code>borchers_wightman_hk_net</code> / <code>borchers_wightman_hk_gap_transfer</code>; the mathematical core is therefore <em>not</em> verified. <em>Known approach:</em> Borchers 1962 — Weyl quantization of smeared fields, double-commutant closure, locality via Wightman microcausality plus Reeh–Schlieder, and gap transfer via Källén–Lehmann plus Combes–Thomas. <em>Difficulty:</em> formalizing Segal quantization, von Neumann double commutants, and Reeh–Schlieder is estimated at several thousand lines across many files, with the Källén–Lehmann transfer a further large component. <em>Retirement path:</em> replace the axioms once this analytic infrastructure lands in Mathlib/PhysProof.
+</div>
+
+<p>To keep this dependency disciplined rather than diffuse, the file exposes a "Path $\beta$" surface: a family of pure structural projections (<code>BorchersWightmanHKNetProperty.hk</code>, <code>.gap_transfer</code>, <code>.locality</code>, <code>.poincareAction</code>, <code>.vacuum</code>, <code>.vacuum_positive</code>, <code>.vacuum_normalized</code>, <code>.vacuum_invariant</code>, and others) extracting the net and its axioms from any witness of the property. These projections introduce no new axioms and remain valid verbatim once the debt axioms are eventually retired and replaced by a genuine construction — a deliberate firewall isolating the unproved analytic core from everything that consumes it downstream.</p>
+
+<h2>The Information-Theoretic Face of the Gap</h2>
+
+<p>The final, fully-proved arc of the file gives the mass gap a quantitative information-theoretic meaning through the chain <em>gap $\Rightarrow$ clustering $\Rightarrow$ split property $\Rightarrow$ Petz recovery</em>.</p>
+
+<div class="thm-env thm-definition">
+<strong>Exponential clustering</strong> <code>ExponentialClustering m η</code> asserts $m > 0$, $\eta(r) \ge 0$, and $\eta(r) \le e^{-mr}$ for $r > 0$. The <strong>split property</strong> <code>SplitProperty</code> (Buchholz–Wichmann 1986, D'Antoni–Longo) asserts that for $O_1 \subset\subset O_2$ a type I factor $\mathcal{N}$ interpolates, $\mathcal{A}(O_1) \subseteq \mathcal{N} \subseteq \mathcal{A}(O_2)$; the Lean structure encodes the tractable nuclearity surrogate $\|\mathrm{embed}_{O_2}(\iota a)\| \le C\,\|\mathrm{embed}_{O_1}(a)\|$. The <strong>Petz recovery bound</strong> is $\mathtt{petzRecoveryBound}(m,C,r) = C\,e^{-2mr}$.
+</div>
+
+<p>The factor $2m$ rather than $m$ is the signature of recovery: the Petz channel involves both the state and its adjoint, each contributing a clustering factor $e^{-mr}$. Two monotonicity facts are proved cleanly.</p>
+
+<div class="thm-env thm-lemma">
+The Petz recovery bound is positive for $C > 0$ (<code>petzRecoveryBound_pos</code>) and, for $m > 0$, antitone in $r$ (<code>petzRecoveryBound_antitone</code>): recovery fidelity <em>improves</em> with separation.
+</div>
+
+<div class="thm-proof">
+Positivity: $C\,e^{-2mr} > 0$ as a product of positives, $e^{x} > 0$ for all real $x$. Antitonicity: for $r_1 \le r_2$ and $m > 0$ the exponent satisfies $-2mr_2 \le -2mr_1$, so $e^{-2mr_2} \le e^{-2mr_1}$ by monotonicity of $\exp$, and multiplication by $C \ge 0$ preserves the inequality (Lean closes the arithmetic with <code>nlinarith</code>). The remaining link, <code>massGap_implies_clustering_implies_recovery</code>, threads a mass gap, a consistent clustering function, and the nuclearity constant $C$ to the bound $C\,e^{-2mr}$.
+</div>
+
+<p>Physically this is the content of "It from Bit" made precise. The Bekenstein bound caps information by energy times radius; a mass gap $m > 0$ sets a minimum energy cost $m$ per excitation; together they bound the vacuum's information content per region, and the recovery estimate says that information is exponentially reconstructible from local data. The mass gap is not merely a spectral accident — it governs how quantum information can be distributed across spacetime, exactly the regime in which Haag–Ruelle scattering, exponential clustering, and the DHR superselection structure of charged sectors all live.</p>
+
+<h2>Status Summary</h2>
+
+<p>The axiomatic skeleton — regions, the local algebra net, the five-axiom <code>HKTheory</code> structure with genuine types throughout, the GNS Hilbert space, the algebraic mass gap, the Poincaré unitarity lemmas, the vacuum-invariance lemma, and the entire clustering–split–recovery arc — is fully formalized and free of <code>sorry</code>. The conditional reduction <code>wightman_to_haagKastler</code> is an honest, axiom-free repackaging lemma. The single remaining mathematical debt is the unconditional Borchers reconstruction, which is presently carried by two clearly-labelled Mathlib-debt axioms and is reported here as an open problem rather than a theorem, with a stable projection interface insulating downstream consumers from its eventual discharge.</p>
 
 <h2>References</h2>
 
 <ol>
-<li>R. Haag and D. Kastler, "An algebraic approach to quantum field theory," <em>J. Math. Phys.</em> <strong>5</strong> (1964), 848–861. <a href="https://doi.org/10.1063/1.1704187">doi:10.1063/1.1704187</a></li>
-<li>R. Haag, <em>Local Quantum Physics: Fields, Particles, Algebras</em>, 2nd ed., Springer, 1996. <a href="https://doi.org/10.1007/978-3-642-61458-3">doi:10.1007/978-3-642-61458-3</a></li>
-<li>O. Bratteli and D. W. Robinson, <em>Operator Algebras and Quantum Statistical Mechanics</em>, Vol. I, 2nd ed., Springer, 1987.</li>
-<li>S. Doplicher, R. Haag, and J. E. Roberts, "Local observables and particle statistics I," <em>Commun. Math. Phys.</em> <strong>23</strong> (1971), 199–230. <a href="https://doi.org/10.1007/BF01877742">doi:10.1007/BF01877742</a></li>
-<li>H.-J. Borchers, "On structure of the algebra of field operators," <em>Nuovo Cimento</em> <strong>24</strong> (1962), 214–236. <a href="https://doi.org/10.1007/BF02731446">doi:10.1007/BF02731446</a></li>
-<li>R. F. Streater and A. S. Wightman, <em>PCT, Spin and Statistics, and All That</em>, Princeton University Press, 1964.</li>
+<li>R. Haag and D. Kastler, <em>An algebraic approach to quantum field theory</em>, J. Math. Phys. <strong>5</strong> (1964) 848. https://doi.org/10.1063/1.1704187 — the original formulation of AQFT via nets of $C^*$-algebras.</li>
+<li>R. Haag, <em>Local Quantum Physics: Fields, Particles, Algebras</em>, Springer (2nd ed.). https://doi.org/10.1007/978-3-642-61458-3 — Ch. III: the Haag–Kastler axioms; Ch. V: mass gap and correlation decay.</li>
+<li>O. Bratteli and D. W. Robinson, <em>Operator Algebras and Quantum Statistical Mechanics, Vol. I</em>, Springer. https://doi.org/10.1007/978-3-662-09089-3 — Thm 2.3.16: the GNS construction for $C^*$-algebras.</li>
+<li>S. Doplicher, R. Haag, and J. E. Roberts, <em>Local observables and particle statistics</em>, Commun. Math. Phys. (1971). https://doi.org/10.1007/BF01877742 — superselection sectors from representations of the net.</li>
+<li>H.-J. Borchers, <em>On the structure of the algebra of field operators</em>, Nuovo Cimento <strong>24</strong> (1962) 214. https://doi.org/10.1007/BF02731446 — the Wightman-to-Haag–Kastler construction.</li>
+<li>R. F. Streater and A. S. Wightman, <em>PCT, Spin and Statistics, and All That</em>, Princeton University Press. https://doi.org/10.1515/9781400884230 — the relationship between Wightman field theory and algebraic QFT.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

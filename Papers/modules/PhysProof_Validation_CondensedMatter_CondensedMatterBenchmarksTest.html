@@ -81,143 +81,124 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Condensed-Matter Benchmarks: The Josephson Constant, the von Klitzing Constant, and the BCS Universal Ratio</h2>
+<h2>Condensed-Matter Benchmarks: The Josephson, von Klitzing, and BCS Constants as Falsifiable Certificates</h2>
 
-<p>The 2019 redefinition of the International System of Units severed the final umbilical cord between metrology and artifact: the kilogram, the ampere, the kelvin, and the mole were all redefined by fixing the numerical values of fundamental constants — the Planck constant $h$, the elementary charge $e$, the Boltzmann constant $k_B$, and the Avogadro constant $N_A$ — at exact rational numbers. An immediate consequence, sometimes overlooked outside the metrology community, is that two of the most precisely known condensed-matter constants are now <em>not</em> measured quantities at all. The Josephson constant $K_J = 2e/h$ and the von Klitzing constant $R_K = h/e^2$ are exact by definition. Reporting an experimental "value" for either is, post-2019, a category error: the experiment now <em>calibrates the instrument</em> against a defined constant, not the other way around.</p>
+<p>Among all the phenomena that physics has learned to measure, a small number are known so precisely that we have inverted the usual relationship between theory and metrology: rather than measuring nature to refine our constants, we now <em>define</em> certain constants and let nature calibrate our instruments against them. Two of these — the Josephson constant $K_J$ and the von Klitzing constant $R_K$ — emerge from macroscopic quantum coherence in superconductors and two-dimensional electron gases, and since the 2019 redefinition of the International System of Units they are <strong>exact by definition</strong>. A third — the Bardeen–Cooper–Schrieffer (BCS) weak-coupling gap ratio $2\Delta/k_B T_c$ — is a genuine theoretical prediction that conventional superconductors confirm to within a few percent, and whose breakdown in strongly coupled materials carries real physical content. This module formalizes all three in Lean 4, encoding each as a <em>validation theorem</em>: a machine-checked certificate that a formalized physical constant lies within a stated tolerance of its empirical or definitional anchor.</p>
 
-<p>This module formalizes three condensed-matter benchmarks chosen to span this epistemic spectrum. At one extreme sit $K_J$ and $R_K$, both with exact zero uncertainty and bands narrower than any laboratory could ever probe. At the other extreme sits the BCS weak-coupling ratio $2\Delta / (k_B T_c) \approx 3.528$, a textbook mean-field prediction confronted against tunneling-spectroscopy data on tin and aluminum. Between these two regimes lies the substantive physics: the BCS prediction is universal for phonon-mediated superconductors, but it <em>fails</em> dramatically for strongly coupled high-$T_c$ cuprates, where the ratio jumps to $\sim 6$. The falsifier theorems in this file witness that failure as a formal disjointness statement.</p>
+<p>The philosophy here, articulated in PhysProof's <code>VALIDATION-AS-PROOF.md</code>, is that benchmarks should not be unit tests living outside the logical system but theorems living inside it. A unit test passes silently and is forgotten; a theorem of the form "this constant is consistent with that measured band" is a falsifiable certificate that the Lean kernel re-verifies on every build. If the formalized value of $K_J$ ever drifted from $2e/h$, the file would fail to compile. The module contains zero <code>sorry</code> placeholders and zero open declarations: every claim below typechecks against the kernel, and the only deliberate scope boundary is that these theorems certify <em>numerical agreement</em>, not the underlying many-body derivations of superconductivity and the quantum Hall effect.</p>
 
-<h2>1. Physical Background</h2>
+<h2>The Physics of the Three Benchmarks</h2>
 
-<h3>1.1 The AC Josephson Effect</h3>
+<p>The <strong>AC Josephson effect</strong> (Josephson, 1962; Nobel Prize 1973) is perhaps the most direct macroscopic manifestation of quantum phase coherence. When two superconductors are separated by a thin insulating barrier, the superconducting order parameters on each side have phases $\theta_1$ and $\theta_2$, and a supercurrent $I = I_c \sin(\theta_2 - \theta_1)$ flows across the junction with no applied voltage. Apply a DC voltage $V$, and the phase difference evolves as $\hbar\, \dot{\theta} = 2eV$, so the junction radiates at the Josephson frequency $f = (2e/h)\,V$. The proportionality constant is</p>
 
-<p>Brian Josephson predicted in 1962 [4] that a tunnel junction between two superconductors with phase difference $\varphi$ would support a supercurrent $I = I_c \sin\varphi$ in the absence of any applied voltage, and that under an applied DC voltage $V$ the phase would wind at rate $\dot\varphi = 2eV/\hbar$. The latter — the AC Josephson effect — implies that a junction biased at frequency $f$ produces a Shapiro step at voltage</p>
+$$K_J = \frac{2e}{h},$$
 
-$$V = \frac{f}{K_J}, \qquad K_J = \frac{2e}{h}.$$
+<p>where the factor of $2e$ reflects that the charge carriers are Cooper pairs. Conversely, irradiating the junction with microwaves at frequency $f$ produces quantized Shapiro voltage steps at $V = f/K_J$. Because frequency is the most precisely measurable physical quantity, this turns a voltage standard into a frequency standard.</p>
 
-<p>The factor of $2$ reflects the charge of a Cooper pair. Because $K_J$ relates a frequency (measurable at parts in $10^{15}$ via cesium standards) to a voltage, the Josephson effect provides the most precise voltage standard known. After 2019 the SI fixes $e = 1.602176634 \times 10^{-19}\,\mathrm{C}$ and $h = 6.62607015 \times 10^{-34}\,\mathrm{J\,s}$ as exact, so</p>
+<p>The <strong>integer quantum Hall effect</strong> (von Klitzing, Dorda, Pepper, 1980; Nobel Prize 1985) is its resistive counterpart. In a two-dimensional electron gas at low temperature and high magnetic field, the Hall resistance does not vary smoothly with field but locks onto exact plateaus,</p>
 
-$$K_J \equiv \frac{2e}{h} = 483\,597.848\,4\;\mathrm{GHz/V} \quad \text{(exact).}$$
+$$R_H = \frac{R_K}{\nu}, \qquad R_K = \frac{h}{e^2}, \qquad \nu \in \mathbb{N},$$
 
-<h3>1.2 The Integer Quantum Hall Effect</h3>
+<p>where the von Klitzing constant $R_K$ is universal: independent of material, sample geometry, and disorder, a consequence of the topological quantization of the filled Landau levels. The reproducibility of these plateaus across laboratories and materials, to parts in $10^{10}$, made $R_K$ the world resistance standard.</p>
 
-<p>Klaus von Klitzing's 1980 discovery [3] that a two-dimensional electron gas in a strong magnetic field exhibits Hall resistance plateaus at $R_H = R_K / \nu$ for integer $\nu$, with</p>
+<p>The unifying observation, and the reason these two constants anchor this module, is that the <strong>2019 SI redefinition</strong> (BIPM; CODATA 2018, Tiesinga et al., 2021) fixed the numerical values of the elementary charge $e$ and the Planck constant $h$ exactly. Once $e$ and $h$ are definitional rather than measured, so are</p>
 
-$$R_K = \frac{h}{e^2} = 25\,812.807\,45\;\Omega \quad \text{(exact)},$$
+$$K_J = \frac{2e}{h} = 483\,597.848\,4\ \text{GHz/V}, \qquad R_K = \frac{h}{e^2} = 25\,812.807\,45\ \Omega.$$
 
-<p>provides the resistance counterpart to the voltage standard. Topologically, the quantization is a Chern number; physically, the plateaus are flat to one part in $10^9$ independent of sample geometry and disorder. The same 2019 redefinition that made $K_J$ exact makes $R_K$ exact: the relation $R_K K_J^2 = 4/h$ reduces to a fixed numerical identity.</p>
+<p>These carry <em>zero uncertainty</em>. Their benchmark theorems are therefore structural checks: they verify that PhysProof's formalized literals are wired to the correct CODATA values, not that experiment agrees with theory — experiment now agrees by fiat.</p>
 
-<h3>1.3 The BCS Weak-Coupling Ratio</h3>
+<p>The <strong>BCS universal ratio</strong> is of a completely different epistemic character. Bardeen, Cooper, and Schrieffer (1957) showed that an arbitrarily weak attractive interaction between electrons, mediated by phonons, destabilizes the Fermi surface toward a paired condensate with an energy gap $\Delta$. In the weak-coupling limit their self-consistent gap equation yields the celebrated universal relation</p>
 
-<p>Bardeen, Cooper, and Schrieffer's 1957 mean-field theory of superconductivity [1] solves the gap equation</p>
+$$\frac{2\Delta(0)}{k_B T_c} = \frac{2\pi}{e^{\gamma_E}} \approx 3.528,$$
 
-$$1 = N(0)\,V \int_0^{\hbar\omega_D} \frac{d\xi}{\sqrt{\xi^2 + \Delta^2}}\,\tanh\!\left(\frac{\sqrt{\xi^2 + \Delta^2}}{2 k_B T}\right)$$
+<p>where $\gamma_E \approx 0.5772$ is the Euler–Mascheroni constant. This ratio is <em>universal</em> — independent of the material-specific coupling strength and Debye frequency, which cancel between the numerator and denominator. Conventional phonon-mediated superconductors confirm it impressively: tin measures $2\Delta/k_B T_c \approx 3.46 \pm 0.1$ and aluminum $\approx 3.4$, both squarely inside the weak-coupling band $[3.0, 4.0]$. Strongly coupled high-$T_c$ cuprates such as La–Ba–Cu–O measure ratios near $6$, far outside the band — a quantitative signature that BCS mean-field theory breaks down and that these materials require a fundamentally different (and still incompletely understood) pairing description. This breakdown is formalized below as a genuine <em>falsifier theorem</em>.</p>
 
-<p>in the weak-coupling limit $N(0) V \ll 1$. The zero-temperature gap $\Delta(0)$ and the critical temperature $T_c$ both depend exponentially on the coupling, but their ratio is universal:</p>
+<h2>Formal Framework: Measurements and Testable Predictions</h2>
 
-$$\frac{2\Delta(0)}{k_B T_c} = \frac{2\pi}{e^{\gamma_E}} \approx 3.527\,75\dots,$$
+<p>The module builds on PhysProof's validation infrastructure. A <code>Measurement</code> packages an experimental value, its uncertainty, a proof that the uncertainty is nonnegative, and bookkeeping metadata (source, DOI, year, physical dimension). A <code>TestablePrediction</code> pairs a <code>Measurement</code> with a theoretical bound — here always a closed interval $\mathrm{Icc}(a,b) = [a,b] \subset \mathbb{R}$ — and the predicate <code>isConsistent</code> asserts that the measurement's uncertainty interval is contained within (intersects) that bound.</p>
 
-<p>where $\gamma_E \approx 0.5772$ is the Euler–Mascheroni constant. The cancellation of $\hbar\omega_D$ and the coupling is the signature triumph of BCS: a parameter-free prediction. Tunneling spectroscopy on tin gives $3.46 \pm 0.1$ and on aluminum $\approx 3.4$, both inside the conventional weak-coupling band $[3.0, 4.0]$. High-$T_c$ cuprates like La-Ba-Cu-O sit near $6$ — far outside.</p>
-
-<h2>2. Formal Structure</h2>
-
-<p>Each benchmark is encoded as a triple: a <code>Measurement</code> structure carrying a rational central value and uncertainty, a <code>TestablePrediction</code> instance bundling a theoretical interval, and a consistency theorem proving inclusion. We work entirely over $\mathbb{Q} \hookrightarrow \mathbb{R}$ so that all numeric facts close by <code>norm_num</code>.</p>
-
-<div class="thm-env thm-definition"><strong>Definition (Josephson benchmark).</strong> The measurement record $M_{K_J}$ is
-$$M_{K_J} = \left(\text{value} = \tfrac{4\,835\,978\,484}{10\,000},\; \text{uncertainty} = 0\right),$$
-with dimension <code>dimensionless</code> (the unit GHz/V is absorbed into the dashboard metadata). The associated theoretical bound is the closed interval
-$$B_{K_J} = \left[\tfrac{4\,835\,978\,483}{10\,000},\; \tfrac{4\,835\,978\,485}{10\,000}\right] \subset \mathbb{R}.$$
+<div class="thm-env thm-definition">
+The three benchmark <em>measurements</em> are the rational-literal structures
+$$K_J = \tfrac{4835978484}{10000} = 483597.8484,\quad u = 0;$$
+$$R_K = \tfrac{2581280745}{100000} = 25812.80745,\quad u = 0;$$
+$$\big(2\Delta/k_B T_c\big)_{\text{Sn}} = \tfrac{346}{100} = 3.46,\quad u = \tfrac{10}{100} = 0.1.$$
+All values are exact rationals, dimensionless in the formalization, with nonnegativity of $u$ discharged by <code>norm_num</code>. The two SI constants carry $u=0$; the tin gap ratio carries the genuine experimental $u = 0.1$.
 </div>
 
-<div class="thm-env thm-definition"><strong>Definition (von Klitzing benchmark).</strong> The measurement record $M_{R_K}$ is
-$$M_{R_K} = \left(\text{value} = \tfrac{2\,581\,280\,745}{100\,000},\; \text{uncertainty} = 0\right),$$
-with theoretical bound $B_{R_K} = \left[\tfrac{258\,128\,074}{10\,000},\; \tfrac{258\,128\,075}{10\,000}\right]$.
+<p>Working with exact rational literals rather than floating-point is a deliberate design choice: it lets every numeric claim be closed by <code>norm_num</code> against the ordered field $\mathbb{R}$, with no rounding and no appeal to interval arithmetic. The price is that "exact by definition" must be encoded as a vanishingly thin band rather than a point, which is exactly what the Josephson and von Klitzing predictions do.</p>
+
+<h2>Consistency Theorems</h2>
+
+<p>Each <code>TestablePrediction</code> instance is accompanied by a consistency proof. We record the theoretical bands first.</p>
+
+<div class="thm-env thm-definition">
+The three theoretical bounds are
+$$B_{K_J} = \Big[\tfrac{4835978483}{10000},\ \tfrac{4835978485}{10000}\Big] = [483597.8483,\ 483597.8485],$$
+$$B_{R_K} = \Big[\tfrac{258128074}{10000},\ \tfrac{258128075}{10000}\Big] = [25812.8074,\ 25812.8075],$$
+$$B_{\text{BCS}} = [3,\ 4].$$
+The first is a band of width $2\times10^{-4}$ GHz/V — roughly one part in $10^{10}$ — centered exactly on the SI value; the second is analogous for $R_K$; the third is the physical BCS weak-coupling band.
 </div>
 
-<div class="thm-env thm-definition"><strong>Definition (BCS-tin benchmark).</strong> The measurement record $M_{\mathrm{Sn}}$ is
-$$M_{\mathrm{Sn}} = \left(\text{value} = \tfrac{346}{100},\; \text{uncertainty} = \tfrac{10}{100}\right),$$
-with theoretical bound $B_{\mathrm{BCS}} = [3, 4] \subset \mathbb{R}$ — the conventional weak-coupling band.
+<div class="thm-env thm-theorem">
+The Josephson constant $K_J = 483597.8484$ GHz/V is consistent with the band $B_{K_J}$; the von Klitzing constant $R_K = 25812.80745\ \Omega$ is consistent with $B_{R_K}$; and the tin BCS ratio $3.46 \pm 0.1$ is consistent with the weak-coupling band $[3,4]$.
 </div>
 
-<p>The predicate <code>consistentWith</code> for a measurement $M$ and an interval $[a,b]$ requires that the uncertainty ball $[M.\text{value} - M.\text{uncertainty},\, M.\text{value} + M.\text{uncertainty}]$ intersect $[a,b]$; equivalently (in the encoding used here),
-$$a \le M.\text{value} + M.\text{uncertainty} \;\wedge\; M.\text{value} - M.\text{uncertainty} \le b.$$
-The lemma <code>Measurement.consistentWith_Icc_iff</code> exposes this conjunction, after which each benchmark closes by <code>norm_num</code>.</p>
-
-<h2>3. Consistency Theorems</h2>
-
-<div class="thm-env thm-theorem"><strong>Theorem (Josephson consistency).</strong> The Josephson measurement $M_{K_J}$ is consistent with the post-2019 SI band $B_{K_J}$:
-$$M_{K_J}.\text{value} \in B_{K_J}.$$
+<div class="thm-proof">
+The proof reduces consistency to a pair of rational inequalities via the lemma <code>Measurement.consistentWith_Icc_iff</code>, which states that a measurement with value $v$ and uncertainty $u$ is consistent with $[a,b]$ exactly when its uncertainty interval meets the band, i.e. $a \le v + u$ and $v - u \le b$. For the SI constants $u=0$, so the two conditions collapse to $a \le v \le b$:
+$$\tfrac{4835978483}{10000} \le \tfrac{4835978484}{10000} \le \tfrac{4835978485}{10000}, \qquad \tfrac{258128074}{10000} \le \tfrac{2581280745}{100000} \le \tfrac{258128075}{10000}.$$
+Both chains hold because the central literal is the exact arithmetic midpoint of the band (note the denominator alignment: $\tfrac{2581280745}{100000} = \tfrac{258128074.5}{10000}$ sits between the endpoints). For tin, with $v = 3.46$ and $u = 0.1$, the conditions are $3 \le 3.46 + 0.1 = 3.56$ and $3.46 - 0.1 = 3.36 \le 4$, both immediate. After <code>rw [Measurement.consistentWith_Icc_iff]</code> and unfolding each definition by <code>simp</code>, every inequality is closed by <code>norm_num</code> over $\mathbb{R}$.
 </div>
 
-<div class="thm-proof">Because the uncertainty is exactly $0$, the consistency predicate reduces to plain interval membership of the rational $4\,835\,978\,484 / 10\,000$. Both endpoints differ from the value by exactly one in the last decimal place: $4\,835\,978\,484 - 4\,835\,978\,483 = 1$ and $4\,835\,978\,485 - 4\,835\,978\,484 = 1$. The pair of inequalities is decided by <code>norm_num</code> after unfolding the <code>Measurement</code> projection. ∎</div>
+<p>The accompanying sanity theorems — that each <code>.value</code> equals its declared literal and that each is strictly positive — are proved by <code>simp</code> unfolding followed by <code>norm_num</code>. They guard against silent corruption of the structure fields.</p>
 
-<div class="thm-env thm-theorem"><strong>Theorem (von Klitzing consistency).</strong> $M_{R_K}.\text{value} \in B_{R_K}$.</div>
+<h2>The Falsifiers</h2>
 
-<div class="thm-proof">Identical structure: the value $2\,581\,280\,745 / 100\,000$ is the exact midpoint of $[258\,128\,074/10\,000,\; 258\,128\,075/10\,000] = [25\,812.8074,\, 25\,812.8075]$, since $2\,581\,280\,745/100\,000 = 25\,812.80745$ lies within $5 \times 10^{-5}$ of either endpoint. <code>norm_num</code> closes. ∎</div>
+<p>A validation suite that can only confirm is scientifically vacuous; the module's scientific content lies in its falsifiers — theorems asserting that certain values <em>cannot</em> be consistent with a band. The central one captures the empirical failure of BCS mean-field theory in the cuprates.</p>
 
-<div class="thm-env thm-theorem"><strong>Theorem (BCS-tin consistency).</strong> $M_{\mathrm{Sn}}$ is consistent with the BCS weak-coupling band $[3,4]$.</div>
-
-<div class="thm-proof">Here the uncertainty is nonzero. We must check
-$$3 \le 3.46 + 0.10 = 3.56 \quad \text{and} \quad 3.46 - 0.10 = 3.36 \le 4.$$
-Both rational inequalities are immediate. The width of the band ($1.0$) and the experimental uncertainty ($0.1$) place tin's measurement comfortably inside, consistent with the BCS prediction $2\pi/e^{\gamma_E} \approx 3.528$ at its center. ∎</div>
-
-<h2>4. Positivity and Sanity Lemmas</h2>
-
-<div class="thm-env thm-lemma"><strong>Lemma (positivity).</strong> Each of $M_{K_J}.\text{value}$, $M_{R_K}.\text{value}$, $M_{\mathrm{Sn}}.\text{value}$ is strictly positive as a real number.</div>
-
-<div class="thm-proof">Each value is a quotient of positive integers; <code>simp</code> unfolds the projection and <code>norm_num</code> certifies positivity. These lemmas exist not for mathematical interest but to anchor downstream uses where a positivity hypothesis is required (e.g., taking logarithms in derived consistency arguments, or asserting a constant lies in $\mathbb{R}_{>0}$). ∎</div>
-
-<h2>5. Falsifiers</h2>
-
-<p>A benchmark library that only proves agreement is epistemically incomplete. Following Popper, we want each benchmark to specify what observation would refute the underlying theory. The module furnishes three.</p>
-
-<div class="thm-env thm-theorem"><strong>Theorem (Strong-coupling falsifier for BCS).</strong> There is no real number $r$ lying simultaneously in the cuprate band $[5.8, 6.2]$ and in the BCS weak-coupling band $[3, 4]$:
-$$\neg\,\exists r \in \mathbb{R},\; r \in [5.8, 6.2] \;\wedge\; r \in [3, 4].$$
+<div class="thm-env thm-theorem">
+(Strong-coupling falsifier for BCS.) No real number lies simultaneously in the high-$T_c$ cuprate band $[5.8, 6.2]$ and the BCS weak-coupling band $[3,4]$:
+$$\neg\, \exists\, r \in \mathbb{R},\ r \in [\tfrac{58}{10}, \tfrac{62}{10}] \ \wedge\ r \in [3, 4].$$
 </div>
 
-<div class="thm-proof">Suppose such an $r$ exists. From the first membership we extract $r \ge 5.8$; from the second, $r \le 4$. But $5.8 > 4$, so $r \ge 5.8 > 4 \ge r$, a contradiction. The Lean proof uses <code>linarith</code> after destructuring both interval hypotheses. ∎</div>
-
-<p>The physical content of this theorem is exactly the empirical observation that motivated thirty years of theoretical work on unconventional superconductivity: the BCS gap-ratio prediction is universal for phonon-mediated pairing, and its dramatic violation in cuprates is a signal that the pairing mechanism is something else (spin-fluctuation exchange, $d$-wave symmetry, possibly RVB physics). The theorem formalizes the <em>negation</em> — what BCS cannot accommodate — not the alternative.</p>
-
-<div class="thm-env thm-theorem"><strong>Theorem (Band disjointness).</strong> The cuprate band $[5.8, 6.2]$ and the BCS weak-coupling band $[3, 4]$ are disjoint as subsets of $\mathbb{R}$:
-$$[5.8, 6.2] \cap [3, 4] = \emptyset.$$
+<div class="thm-proof">
+Suppose such an $r$ existed. Membership in the cuprate band gives the lower bound $r \ge 5.8$, and membership in the BCS band gives the upper bound $r \le 4$. Together these force $5.8 \le r \le 4$, a contradiction. Formally, after <code>rintro</code> destructures the existential and the two interval memberships, only the cuprate lower bound $h_{\text{cuprate,lo}}: 5.8 \le r$ and the BCS upper bound $h_{\text{bcs,hi}}: r \le 4$ are needed; the other two endpoint hypotheses are discarded, and <code>linarith</code> derives <code>False</code> from $5.8 \le r \le 4$.
 </div>
 
-<div class="thm-proof">Disjointness of two sets $A, B$ in Mathlib is equivalent to: for every $r$, if $r \in A$ then $r \notin B$. Take $r \in [5.8, 6.2]$, so $r \ge 5.8$. Suppose for contradiction $r \in [3, 4]$, so $r \le 4$. Then $5.8 \le r \le 4$, contradiction. <code>linarith</code> closes after rewriting via <code>Set.disjoint_left</code>. ∎</div>
+<p>This is the physical heart of the file: a measured ratio of $6$, characteristic of La–Ba–Cu–O, is not merely a poor fit to BCS but is <em>logically excluded</em> from the weak-coupling band. The cuprates demand a pairing mechanism beyond phonon-mediated mean-field theory. The companion theorem states the same fact set-theoretically.</p>
 
-<p>This disjointness theorem is logically equivalent to the previous strong-coupling falsifier but stated at the level of <em>sets</em> rather than the existence of a common witness; it is the form most useful for downstream consumers that need to combine multiple bands.</p>
-
-<div class="thm-env thm-theorem"><strong>Theorem (Pre-2019 exclusion).</strong> The pre-2019 CODATA 2014 central value $483\,597.852\,5\;\mathrm{GHz/V}$ does <em>not</em> lie in the post-2019 SI band $B_{K_J} = [483\,597.848\,3,\, 483\,597.848\,5]$:
-$$\tfrac{4\,835\,978\,525}{10\,000} \notin B_{K_J}.$$
+<div class="thm-env thm-lemma">
+(Band disjointness.) The cuprate band $[5.8,6.2]$ and the BCS band $[3,4]$ are <code>Disjoint</code> as subsets of $\mathbb{R}$.
 </div>
 
-<div class="thm-proof">The candidate $4\,835\,978\,525 / 10\,000$ exceeds the upper endpoint $4\,835\,978\,485 / 10\,000$ by $40/10\,000 = 4 \times 10^{-3}$. <code>linarith</code> on the assumed upper-bound hypothesis closes after the negation is destructured. ∎</div>
+<div class="thm-proof">
+By <code>Set.disjoint_left</code>, disjointness is equivalent to: every $r$ in the cuprate band is outside the BCS band. Assuming $r \in [5.8,6.2]$ and, for contradiction, $r \in [3,4]$, the cuprate lower bound $r \ge 5.8$ and BCS upper bound $r \le 4$ again contradict via <code>linarith</code>. This is the propositional dual of the existential falsifier above and certifies that the two physical regimes occupy non-overlapping regions of ratio space.
+</div>
 
-<p>This last falsifier deserves comment. The discrepancy between the pre-2019 and post-2019 values of $K_J$ is roughly $4$ parts in $10^9$, two orders of magnitude below the precision of any direct voltage measurement. As an experimental falsifier it is therefore vacuous — no experiment can distinguish the two. But it is not vacuous <em>formally</em>: it certifies that the SI redefinition is logically not a no-op, that the new $K_J$ is genuinely a different rational number from the old one, and that any theoretical model fixing $K_J$ at the pre-2019 value would, in the formalism, fail consistency. This is the kind of metrological hygiene that becomes important once one stacks many benchmarks: the formal pipeline must not silently identify constants that the SI distinguishes.</p>
+<p>The third falsifier is metrologically subtle. It demonstrates that the post-2019 SI value of $K_J$ is formally distinguishable from the pre-2019 CODATA 2014 central value.</p>
 
-<h2>6. Epistemic Stratification</h2>
+<div class="thm-env thm-theorem">
+(Pre-2019 exclusion.) The CODATA 2014 central value $483597.8525$ GHz/V does not lie in the post-2019 exact band $B_{K_J} = [483597.8483, 483597.8485]$:
+$$\neg\,\big(\tfrac{4835978525}{10000} \in [\tfrac{4835978483}{10000}, \tfrac{4835978485}{10000}]\big).$$
+</div>
 
-<p>The three benchmarks here illustrate a stratification that recurs throughout the PhysProof validation layer:</p>
+<div class="thm-proof">
+Assume the membership held. Its upper-bound component asserts $483597.8525 \le 483597.8485$, i.e. $\tfrac{4835978525}{10000} \le \tfrac{4835978485}{10000}$, which is false since $4835978525 > 4835978485$. The lower-bound component is discarded; <code>linarith</code> closes the contradiction from the upper bound alone.
+</div>
 
-<ol>
-<li><strong>Defined exact.</strong> $K_J$ and $R_K$ are not measured; they are defined. Their measurement records carry uncertainty zero, and their consistency theorems verify that a rational literal equals the midpoint of an arbitrarily narrow band. The epistemic content is that the formalization correctly tracks an SI definition.</li>
-<li><strong>Universal predicted.</strong> The BCS ratio $2\pi/e^{\gamma_E}$ is a theoretical universal — a parameter-free prediction of a mean-field theory. The benchmark tests whether a representative experimental value (tin) lies in the band predicted by the theory.</li>
-<li><strong>Falsifier-witnessed.</strong> The cuprate-vs-BCS theorems make explicit the empirical regime where the theory must fail. They are not assertions of cuprate physics; they are assertions about the <em>limits</em> of BCS.</li>
-</ol>
+<p>The gap is about $4$ parts in $10^9$ — tighter than any physical voltage measurement can resolve, so this falsifier will never be triggered by experiment. Its value is conceptual: it is a Popper-style demonstration that the redefinition genuinely changed the constant, and that the formalization is sharp enough to see the difference. The 2019 redefinition was not a relabeling of an old measured quantity but the installation of a new definitional one, and the Lean kernel can prove they are distinct.</p>
 
-<p>The condensed-matter domain in PhysProof expands from $8$ to $11$ benchmarks with this module. No new axioms are introduced; every theorem closes by <code>norm_num</code> or <code>linarith</code> after destructuring interval membership. The module is fully proved — no <code>sorry</code> appears — and serves as a template for future benchmark extensions where the central object is a rational measurement compared against a rational interval.</p>
+<h2>Epistemic Summary</h2>
 
-<h2>7. Outlook</h2>
+<p>The three benchmarks span the full range of how physical knowledge is certified. The Josephson and von Klitzing constants are <em>definitionally exact</em>: their consistency theorems verify that PhysProof's literals match the BIPM/CODATA values to the last digit, and their zero-uncertainty structure lets them sit at the exact midpoint of arbitrarily tight bands. The BCS ratio is a <em>falsifiable empirical claim</em>: tin's $3.46 \pm 0.1$ confirms weak-coupling theory, while the cuprate falsifier records, as a theorem, that strongly coupled superconductors violate it. Together with the disjointness lemma and the pre-2019 exclusion, the module expands the <code>condensed_matter</code> benchmark domain from $8$ to $11$ entries, with no new axioms, no <code>sorry</code>, and no conditional or axiom-discharge debt. Every inequality is a rational fact closed by <code>norm_num</code> or <code>linarith</code>, re-verified by the kernel on each build.</p>
 
-<p>Three directions extend this work naturally. First, the BCS ratio admits a tighter band $[3.4, 3.6]$ if one restricts attention to phonon-mediated superconductors with weak electron-phonon coupling $\lambda < 0.3$; formalizing the Eliashberg correction to the BCS ratio as a function of $\lambda$ would refine the weak-coupling band into a one-parameter family. Second, $K_J$ and $R_K$ together determine $h$ and $e$ via $h = 4 / (R_K K_J^2)$ and $e = 2/(K_J R_K)$; a formal derivation of these identities would close the loop between the SI-defined constants and the measurement records. Third, the universal-ratio structure here generalizes: many other dimensionless ratios in condensed-matter physics (the Wilson ratio, the Kadowaki-Woods ratio, the Lorenz number) carry the same epistemic flavor and would fit the same template.</p>
+<p>What this file does <em>not</em> do, and does not claim to do, is rederive the microscopic theories. It does not solve the BCS gap equation, does not establish the topological quantization of the Hall conductance, and does not derive the Josephson relation from a tunneling Hamiltonian. Those are the substantive physics; here the scope is the metrological interface — the guarantee that the constants PhysProof carries forward into deeper formalizations are wired correctly to the most precisely known numbers in condensed-matter physics. In a library whose ultimate target is the Yang–Mills mass gap, this kind of disciplined constant-checking is the unglamorous foundation on which the harder structural results must rest.</p>
 
 <h2>References</h2>
-
 <ol>
-<li>Bardeen, J., Cooper, L. N., Schrieffer, J. R. "Theory of Superconductivity." <em>Phys. Rev.</em> <strong>108</strong>, 1175 (1957). doi:10.1103/PhysRev.108.1175.</li>
-<li>Tiesinga, E., Mohr, P. J., Newell, D. B., Taylor, B. N. "CODATA Recommended Values of the Fundamental Physical Constants: 2018." <em>Rev. Mod. Phys.</em> <strong>93</strong>, 025010 (2021). doi:10.1103/RevModPhys.93.025010.</li>
-<li>von Klitzing, K., Dorda, G., Pepper, M. "New Method for High-Accuracy Determination of the Fine-Structure Constant Based on Quantized Hall Resistance." <em>Phys. Rev. Lett.</em> <strong>45</strong>, 494 (1980). doi:10.1103/PhysRevLett.45.494.</li>
-<li>Josephson, B. D. "Possible new effects in superconductive tunnelling." <em>Phys. Lett.</em> <strong>1</strong>, 251 (1962). doi:10.1016/0031-9163(62)91369-0.</li>
+<li>J. Bardeen, L. N. Cooper, J. R. Schrieffer, "Theory of Superconductivity," <em>Phys. Rev.</em> <strong>108</strong>, 1175 (1957). DOI: 10.1103/PhysRev.108.1175.</li>
+<li>B. D. Josephson, "Possible new effects in superconductive tunnelling," <em>Phys. Lett.</em> <strong>1</strong>, 251 (1962). DOI: 10.1016/0031-9163(62)91369-0.</li>
+<li>K. von Klitzing, G. Dorda, M. Pepper, "New Method for High-Accuracy Determination of the Fine-Structure Constant Based on Quantized Hall Resistance," <em>Phys. Rev. Lett.</em> <strong>45</strong>, 494 (1980). DOI: 10.1103/PhysRevLett.45.494.</li>
+<li>E. Tiesinga, P. J. Mohr, D. B. Newell, B. N. Taylor, "CODATA Recommended Values of the Fundamental Physical Constants: 2018," <em>Rev. Mod. Phys.</em> <strong>93</strong>, 025010 (2021). DOI: 10.1103/RevModPhys.93.025010.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

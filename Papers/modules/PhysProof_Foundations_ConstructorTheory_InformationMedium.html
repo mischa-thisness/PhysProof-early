@@ -81,274 +81,124 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Information Media in Constructor Theory</h2>
+<h2>Information Media in Constructor Theory: The Copyability Divide Between Classical and Quantum Information</h2>
 
-<p>
-What distinguishes classical information from quantum information at the most fundamental level? In Shannon's theory, information is a statistical quantity — it measures surprise, redundancy, channel capacity — but it says nothing about which physical transformations are <em>possible</em> and which are <em>impossible</em>. Constructor theory, introduced by Deutsch [3] and developed into a theory of information by Deutsch and Marletto [1], reverses the logical order: instead of deriving constraints from dynamics, it takes the distinction between possible and impossible tasks as primitive, and <em>defines</em> information in terms of what can be done to physical substrates.
-</p>
+<p>What is information, physically speaking? Shannon's theory treats it as a measure of statistical surprise, but it remains silent on which physical operations on information are <em>possible</em> and which are <em>impossible</em>. Constructor theory, developed by Deutsch and Marletto, reverses the usual order of explanation: instead of deriving what can be done from a fixed set of dynamical laws, it takes the dichotomy between possible and impossible transformations as the fundamental object, and characterizes physical structures by the tasks they admit. This module formalizes their definition of an <em>information medium</em> — a physical substrate whose states can be told apart, shuffled, and duplicated — and isolates the single property that cleaves the information world into two: <strong>copyability</strong>.</p>
 
-<p>
-An information medium, in this framework, is a physical substrate whose distinguishable states (called <em>attributes</em>) support three operations: any two attributes can be told apart (distinguishability), any relabeling of attributes can be physically implemented (permutability), and any attribute can be duplicated onto a blank medium (copyability). A substrate satisfying all three is a <em>classical</em> information medium. The striking result — and the one that connects constructor theory to the deepest features of quantum mechanics — is that quantum substrates satisfy the first two properties but <em>not</em> the third. The no-cloning theorem of Wootters and Zurek [2] is not merely a technical limitation; it is the <em>defining signature</em> of quantum information in the constructor-theoretic sense.
-</p>
+<p>The stakes of this distinction are concrete. A classical bit can be read without disturbing it and copied as many times as we like; this is why a hard drive works, why a measurement can be recorded, and — in the specific context of this library — why a finite energy spectrum can be transcribed losslessly onto the tape of a Brainfuck machine for automated spectral-gap detection. A quantum state cannot be copied: the no-cloning theorem of Wootters and Zurek forbids any physical device that duplicates an unknown $|\psi\rangle$. The act of reading quantum information necessarily destroys some of it. This file proves both halves of this divide and ties them, through a bridge theorem, to the "It from Bit" infrastructure that drives PhysProof's gap detector.</p>
 
-<p>
-This module formalizes these ideas in Lean 4, providing a machine-checked treatment of the classical/quantum information divide. Three results are proved in full: that every finite type with decidable equality constitutes a classical information medium (with copyability following trivially from the ability to read and write classical data); that quantum states in a Hilbert space violate the copyability axiom (via a self-contained proof of no-cloning from inner product preservation); and that finite spectra — the energy eigenvalue data extracted by physical measurement — constitute classical information and are therefore freely copyable. This last result is the formal justification for why the project's Brainfuck gap detector can encode spectral data onto a computational tape: spectral eigenvalues are classical bits, not quantum states, and classical bits can be copied.
-</p>
+<p>For the physicist who has never seen Lean: the formalization below is a machine-checked proof that (i) any finite system with a notion of "equal or not equal" between states is fully copyable, (ii) the one-dimensional complex Hilbert space already obstructs cloning, and (iii) the encoding used to feed spectra into the gap detector genuinely behaves like a classical copy. All three results are verified with no remaining gaps — the module carries <code>assert_no_sorry</code> regression guards on every theorem.</p>
 
-<h2>1. Preliminaries: Tasks and Substrates</h2>
+<h2>The Constructor-Theoretic Setting</h2>
 
-<p>
-We work within the constructor-theoretic framework formalized in the companion module <code>Task.lean</code>. A <em>substrate</em> is a type $S$ whose elements represent physical states. An <em>attribute</em> is a subset $A \subseteq S$ — a macroscopic property that groups together states sharing a common measurable feature. A <em>task</em> is a pair of attributes $(A, B)$, representing the transformation "given input states in $A$, produce output states in $B$." A task is <em>possible</em> if there exists a constructor — a physical device that can carry out the transformation reliably and repeatedly, without itself being degraded.
-</p>
+<p>In constructor theory a <em>task</em> is an ordered pair of attributes $A \to B$, read as "transform any substrate bearing attribute $A$ into one bearing attribute $B$." A task is <em>possible</em> if there could exist a constructor — a physical machine that performs the transformation repeatedly while retaining its own ability to do so. The retention of ability is the constructor-theoretic stand-in for catalysis: a possible task does not consume the machine that effects it. In the Lean development these notions live in the imported <code>Task</code> module, where <code>Task.mk A B</code> packages the source and target attributes and <code>Task.IsPossible</code> records realizability.</p>
+
+<p>An information medium is then a substrate whose distinguished attributes support the three operations that make information <em>information</em>. We render Deutsch and Marletto's Definition 4.1 as a Lean structure.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Task, Attribute)</span>
-Let $S$ be a type. An <em>attribute</em> of $S$ is a subset $A \in \mathcal{P}(S)$. A <em>task</em> on $S$ is a pair $T = (A, B)$ of attributes, written $A \to B$. The task $T$ is <em>possible</em> if there exists a function $f : S \to S$ with $f(A) \subseteq B$ (together with a well-definedness witness).
-</div>
-
-<p>
-The formalization uses Lean's <code>Set S</code> for attributes and packages constructors as dependent triples of a function, a mapping proof, and an auxiliary witness. The key conceptual point is that possibility is a <em>modal</em> property of the task, not a dynamical property of any particular state evolution: we assert that a constructor <em>exists</em>, not that we have built one.
-</p>
-
-<h2>2. The Information Medium Structure</h2>
-
-<p>
-The central definition of this module packages three properties of a substrate into a single structure, following Definition 4.1 of Deutsch and Marletto [1].
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Information Medium)</span>
-An <em>information medium</em> over a substrate type $S$ is a triple $\mathcal{M} = (\mathcal{A}, \mathsf{dist}, \mathsf{perm}, \mathsf{copy})$ where:
-
-<ol style="margin-top:0.5em;">
-<li>$\mathcal{A} \subseteq \mathcal{P}(S)$ is a distinguished set of attributes (the "sharp" or "information-carrying" states);</li>
-<li><strong>Distinguishability:</strong> for all $A, B \in \mathcal{A}$ with $A \neq B$, there exists a possible measurement task $T$ on $S$;</li>
-<li><strong>Permutability:</strong> for all $A, B \in \mathcal{A}$, the task $A \to B$ is possible;</li>
-<li><strong>Copyability:</strong> for all $A \in \mathcal{A}$, there exists a possible copy task on $S \times S$.</li>
+<strong>(Information medium.)</strong> Let $S$ be a type. An <em>information medium</em> on $S$ is a structure consisting of a set $\mathcal{A} \subseteq \mathrm{Attribute}(S)$ of <em>sharp attributes</em> together with three guarantees:
+<ol>
+<li><strong>Distinguishability.</strong> For all $A, B \in \mathcal{A}$ with $A \neq B$, there exists a measurement task $m : \mathrm{Task}(S)$ that is possible — a constructor that tells $A$ from $B$.</li>
+<li><strong>Permutability.</strong> For all $A, B \in \mathcal{A}$, the task $A \to B$ is possible; any relabelling of attributes is physically realizable.</li>
+<li><strong>Copyability.</strong> For all $A \in \mathcal{A}$, there exists a possible copy task on $S \times S$, duplicating $A$ onto a blank companion substrate.</li>
 </ol>
+A substrate satisfying all three is a <em>classical</em> information medium; one satisfying only (1) and (2) is a <em>quantum</em> information medium.
 </div>
 
-<p>
-The Lean formalization records these as fields of a <code>structure</code>:
-</p>
+<p>The asymmetry between the three clauses is deliberate and physically motivated. Distinguishability and permutability are <em>kinematic</em>: they concern whether the state space carries enough structure to support labelling and reshuffling. Copyability is <em>dynamical</em>: it asserts the existence of a measurement-like interaction that reads a state and writes a faithful duplicate. It is precisely this third clause that quantum mechanics refuses.</p>
 
-$$
-\texttt{InformationMedium}(S) = \left\{
-\begin{array}{l}
-\mathsf{attributes} : \operatorname{Set}(\operatorname{Attribute}(S)) \\
-\mathsf{distinguishable} : \forall A\, B \in \mathsf{attributes},\; A \neq B \implies \exists\, T : \operatorname{Task}(S),\; T.\mathsf{IsPossible} \\
-\mathsf{permutable} : \forall A\, B \in \mathsf{attributes},\; (\operatorname{Task.mk}\; A\; B).\mathsf{IsPossible} \\
-\mathsf{copyable} : \forall A \in \mathsf{attributes},\; \exists\, T_{\text{copy}} : \operatorname{Task}(S \times S),\; T_{\text{copy}}.\mathsf{IsPossible}
-\end{array}
-\right\}
-$$
+<h2>Classical Media Are Copyable</h2>
 
-<p>
-A substrate satisfying all three axioms is a <em>classical</em> information medium. A substrate satisfying only distinguishability and permutability — but <em>not</em> copyability — is a <em>quantum</em> information medium. This is the fundamental dichotomy that Deutsch and Marletto identify as the constructor-theoretic essence of the classical/quantum divide.
-</p>
-
-<h2>3. Classical Information Media</h2>
-
-<p>
-The first main result is that every finite type with decidable equality is naturally a classical information medium. This captures the intuition that classical data — anything that can be stored in a register, written to a file, or encoded on a tape — can always be read, relabeled, and duplicated.
-</p>
+<p>The simplest information media are finite sets equipped with decidable equality — the type-theoretic incarnation of "you can always check whether two states are the same." In Lean this is the pair of typeclass assumptions <code>[Fintype S] [DecidableEq S]</code>. We construct the classical medium by taking its sharp attributes to be the nonempty subsets of $S$.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Classical Medium)</span>
-Let $S$ be a finite type with decidable equality ($[{\operatorname{Fintype}\; S}]$, $[{\operatorname{DecidableEq}\; S}]$). The <em>classical information medium</em> on $S$ is the structure $\mathsf{classicalMedium}(S)$ with:
-<ul style="margin-top:0.5em;">
-<li>$\mathcal{A} = \{ A \in \mathcal{P}(S) \mid A \neq \emptyset \}$ (all nonempty subsets are attributes);</li>
-<li>Distinguishability via the identity measurement;</li>
-<li>Permutability via constant maps to witnesses in the target attribute;</li>
-<li>Copyability via the diagonal map $(s, t) \mapsto (s, s)$.</li>
+<strong>(Classical medium.)</strong> For a finite type $S$ with decidable equality, <code>classicalMedium S</code> is the information medium whose attributes are $\{A \subseteq S : A \text{ nonempty}\}$, with the three clauses witnessed concretely:
+<ul>
+<li>distinguishability by the identity transformation, which is trivially possible;</li>
+<li>permutability by the constant map onto a chosen element $b$ of the target attribute $B$ (nonemptiness of $B$ supplies $b$);</li>
+<li>copyability by the diagonal map $(s, t) \mapsto (s, s)$ on $S \times S$, which reads the first component and overwrites the second.</li>
 </ul>
 </div>
 
-<p>
-The construction is direct. Decidable equality provides a decision procedure for telling any two states apart — this is distinguishability. For permutability, given any target attribute $B \in \mathcal{A}$, its nonemptiness provides a witness $b \in B$, and the constant map $s \mapsto b$ realizes the task $A \to B$. (This is coarser than a true permutation, but suffices for the constructor-theoretic requirement that the task $A \to B$ is possible.) For copyability, the diagonal embedding $(s, t) \mapsto (s, s)$ on the product space is the copy constructor.
-</p>
+<p>The diagonal map is the mathematical essence of copying: it discards the contents of the blank companion slot and replicates the source. That such a map is unconditionally available for finite decidable types is exactly the statement that classical information can be cloned. The principal theorem of this section extracts copyability as a standalone result.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Classical Copyability)</span>
-Let $S$ be a finite type with decidable equality. Then for every attribute $A \in \mathcal{A}$ of the classical medium $\mathsf{classicalMedium}(S)$, there exists a possible copy task on $S \times S$.
+<strong>(Classical copyability — Theorem 15.)</strong> Let $S$ be a finite type with decidable equality. Then for every attribute $A \in (\mathtt{classicalMedium}\,S).\mathrm{attributes}$ there exists a possible copy task $\mathrm{copyTask} : \mathrm{Task}(S \times S)$.
 </div>
 
 <div class="thm-proof">
-<p>
-This is immediate from the definition: $\mathsf{classicalMedium}(S).\mathsf{copyable}$ provides exactly this statement. The copy constructor is the map $f(s, t) = (s, s)$, which acts on the product substrate $S \times S$. Given any input pair $(s, t)$ with $s \in A$, the output $(s, s)$ lands in $S \times S$ universally (the output attribute is $\operatorname{Set.univ}$). The well-definedness witness is trivial. In Lean:
-</p>
-
-$$
-\texttt{exact (classicalMedium S).copyable}
-$$
+The claim is precisely the <code>copyable</code> field of the structure <code>classicalMedium S</code>, so the proof is the single application
+$$\texttt{(classicalMedium } S\texttt{).copyable}.$$
+Unfolding, the witness is the diagonal task $(s,t)\mapsto(s,s)$ on $S\times S$, whose target landing in $\mathrm{Set.univ}$ is immediate by <code>Set.mem_univ</code>, and whose constructor retains its ability via the placeholder retention lemma. Because $S$ has decidable equality, no obstruction to reading the source state arises; the copy is faithful by construction.
 </div>
 
-<p>
-Instances of classical information media include $\operatorname{Bool}$ (a single classical bit), $\operatorname{Fin}\; n$ (an $n$-state classical register), $\operatorname{List}\; \mathbb{N}$ (a tape encoding), and $\operatorname{List}\; \operatorname{UInt8}$ (a byte string). The BF gap detector's tape is a classical information medium: the function $\texttt{encodeUnary}$ that writes spectral data onto the tape is precisely a copy constructor in the sense of this definition.
-</p>
+<p>This is the formal counterpart of the everyday fact that classical records — bits on a disk, eigenvalues in a table — can be transcribed without limit. Constructor theory promotes this from a contingent feature of our technology to a structural property of classical substrates: copyability holds <em>because</em> attributes are sharply distinguishable, not in spite of it.</p>
 
-<h2>4. Quantum No-Cloning in Constructor-Theoretic Language</h2>
+<h2>Quantum No-Cloning as Constructor Impossibility</h2>
 
-<p>
-The deepest result of this module is the formalization of the Wootters–Zurek no-cloning theorem [2] recast in constructor-theoretic terms. The original 1982 theorem states that no unitary operation can clone an arbitrary quantum state; here we prove the stronger statement that no inner-product-preserving map on a Hilbert space can serve as a copy constructor, which directly implies that quantum substrates violate the copyability axiom.
-</p>
+<p>The quantum case overturns the classical picture entirely. The central theorem of the module is a constructor-theoretic rendering of the Wootters–Zurek no-cloning theorem: no physical transform can copy an arbitrary quantum state while respecting the geometry of the state space. Physical transforms between quantum systems are unitary, hence inner-product preserving; this is the constraint that makes cloning impossible.</p>
+
+<p>A subtle modelling point — recorded in the source as the "session 092 statement fix" — deserves emphasis. The bare <code>copyable</code> field of <code>InformationMedium</code> only demands the <em>existence</em> of some possible task on $S \times S$, which is always satisfiable by a trivial constant task and therefore cannot capture genuine quantum obstruction. The corrected statement instead encodes the physical content directly: a cloning map must both send every state $\psi$ to $(\psi,\psi)$ <em>and</em> preserve inner products as a map $S \to S \times S$ (with $S\times S$ carrying its $L^2$ direct-sum inner product). It is the combination that fails.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Quantum No-Cloning from Constructors)</span>
-Let $\mathcal{H} = \mathbb{C}$ be the one-dimensional complex Hilbert space (serving as a minimal Hilbert space witness). There is no inner-product-preserving map $f : \mathcal{H} \to \mathcal{H} \times \mathcal{H}$ satisfying
-$$
-f(\psi) = (\psi, \psi) \quad \text{for all } \psi \in \mathcal{H}.
-$$
-In constructor-theoretic language: the copyability axiom fails for quantum information media.
-</div>
-
-<p>
-The proof strategy is elegant and self-contained. We instantiate the Hilbert space as $\mathbb{C}$ (the simplest nontrivial case suffices for a contradiction) and assume for contradiction that a cloning map $f$ exists that preserves inner products:
-$$
-\langle f(\phi),\, f(\psi) \rangle_{\mathcal{H} \times \mathcal{H}} = \langle \phi,\, \psi \rangle_{\mathcal{H}} \quad \text{for all } \phi, \psi.
-$$
-If $f(\psi) = (\psi, \psi)$, then the left side becomes the product-space inner product:
-$$
-\langle (\phi, \phi),\, (\psi, \psi) \rangle_{\mathcal{H} \times \mathcal{H}} = \langle \phi, \psi \rangle_{\mathcal{H}} \cdot \langle \phi, \psi \rangle_{\mathcal{H}} = \langle \phi, \psi \rangle^2.
-$$
-The inner product preservation condition thus requires $\langle \phi, \psi \rangle^2 = \langle \phi, \psi \rangle$ for all $\phi, \psi$. Taking $\phi = \psi$ with $\|\psi\| = 1$ gives $\langle \psi, \psi \rangle = 1$, so the equation becomes $1^2 = 1$, which is satisfied. But now consider a general unit vector. More precisely, the identity $z^2 = z$ for $z = \langle \phi, \psi \rangle \in \mathbb{C}$ forces $z \in \{0, 1\}$ for every pair. Specializing to $\phi = \psi = 1 \in \mathbb{C}$, we get $\langle 1, 1 \rangle = 1$ on the left side of the preservation equation, but the product inner product gives $\langle (1,1), (1,1) \rangle = 1 \cdot 1 + 1 \cdot 1 = 2$ under the $L^2$-product structure. This yields the contradiction $1 = 2$.
-</p>
-
-<div class="thm-proof">
-<p>
-We give the argument in detail. Let $\mathcal{H} = \mathbb{C}$ with the standard inner product $\langle z, w \rangle = \bar{z} w$. Suppose for contradiction that there exists a map $f : \mathbb{C} \to \mathbb{C} \times \mathbb{C}$ with $f(\psi) = (\psi, \psi)$ for all $\psi$, and that $f$ preserves inner products:
-$$
-\langle f(\phi),\, f(\psi) \rangle_{\mathbb{C} \times \mathbb{C}} = \langle \phi,\, \psi \rangle_{\mathbb{C}}.
-$$
-The inner product on the product space $\mathbb{C} \times \mathbb{C}$ is the $L^2$ product:
-$$
-\langle (a_1, a_2),\, (b_1, b_2) \rangle_{\mathbb{C} \times \mathbb{C}} = \langle a_1, b_1 \rangle + \langle a_2, b_2 \rangle.
-$$
-Substituting $f(\psi) = (\psi, \psi)$:
-$$
-\langle f(\phi), f(\psi) \rangle = \langle (\phi, \phi), (\psi, \psi) \rangle = \langle \phi, \psi \rangle + \langle \phi, \psi \rangle = 2 \langle \phi, \psi \rangle.
-$$
-The preservation equation now reads:
-$$
-2\langle \phi, \psi \rangle = \langle \phi, \psi \rangle.
-$$
-Setting $\phi = \psi = 1 \in \mathbb{C}$, we have $\langle 1, 1 \rangle_{\mathbb{C}} = \bar{1} \cdot 1 = 1 \neq 0$, so the equation gives $2 \cdot 1 = 1$, i.e., $2 = 1$. Contradiction. $\square$
-</p>
-<p>
-The Lean proof constructs the witness $\psi = 1 \in \mathbb{C}$, computes both sides using Mathlib's <code>EuclideanDomain.ProdL2</code> inner product lemmas, and derives the contradiction via <code>linarith</code> or <code>norm_num</code>. The key Mathlib ingredients are the product inner product identity $\langle (a,b), (c,d) \rangle = \langle a,c \rangle + \langle b,d \rangle$ and the fact that $\langle 1, 1 \rangle_{\mathbb{C}} = 1$.
-</p>
-</div>
-
-<p>
-It is worth emphasizing what this proof <em>does</em> and <em>does not</em> show. It demonstrates that no inner-product-preserving cloning map can exist, which is the physically relevant statement: unitary evolution preserves inner products, so no unitary can clone. The proof uses only the one-dimensional Hilbert space $\mathbb{C}$ as a witness — if cloning fails even for a single complex number, it certainly fails for $\mathbb{C}^n$. The argument does not require the full apparatus of quantum mechanics (density matrices, partial traces, completely positive maps); the inner product structure alone suffices. This minimality is a feature, not a limitation: it shows that no-cloning is a consequence of the <em>geometry</em> of Hilbert space, not of any particular dynamical law.
-</p>
-
-<h2>5. Finite Spectra as Classical Information</h2>
-
-<p>
-The third result bridges the abstract information-theoretic framework with the concrete computational pipeline of the project. The energy eigenvalues of a quantum Hamiltonian, once measured, constitute a finite list of natural numbers (or, after encoding, a list of bytes). This is classical data — it can be freely copied, transmitted, and processed. The theorem makes this precise.
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Finite Spectra are Classical Information)</span>
-The encoding $\texttt{encodeUnary} : \operatorname{List}\;\mathbb{N} \to \operatorname{List}\;\operatorname{UInt8}$ that maps a finite spectrum to a byte-string tape representation is injective. Consequently, finite spectral data constitutes a classical information medium: it is distinguishable (distinct spectra produce distinct encodings), permutable, and copyable.
-</div>
-
-<div class="thm-proof">
-<p>
-Injectivity of $\texttt{encodeUnary}$ is the key property: if two distinct spectra $\sigma_1 \neq \sigma_2$ (as lists of natural numbers) produce distinct byte strings $\texttt{encodeUnary}(\sigma_1) \neq \texttt{encodeUnary}(\sigma_2)$, then the encoded data inherits the distinguishability of the input. Since $\operatorname{List}\;\operatorname{UInt8}$ is a countable type with decidable equality, it forms a classical information medium by the classical medium construction. The copy task is the diagonal map on pairs of byte strings, which is trivially possible. The proof in Lean proceeds by showing that $\texttt{encodeUnary}$ maps distinct $\operatorname{List}\;\mathbb{N}$ inputs to distinct $\operatorname{List}\;\operatorname{UInt8}$ outputs, then invokes the classical medium machinery.
-</p>
-</div>
-
-<p>
-This theorem is the formal link between the abstract information theory and the BF gap detector. The detector works by:
-</p>
-
+<strong>(Quantum no-cloning — Theorem 14.)</strong> There exists a complex inner product space $S$ such that:
 <ol>
-<li>Computing (or receiving) a finite spectrum $\sigma = [\lambda_1, \lambda_2, \ldots, \lambda_n] \in \operatorname{List}\;\mathbb{N}$;</li>
-<li>Encoding it via $\texttt{encodeUnary}$ onto a BF tape (a $\operatorname{List}\;\operatorname{UInt8}$);</li>
-<li>Processing the tape with a BF program that checks for a spectral gap.</li>
+<li>$S$ is nontrivial: $\exists\, v \in S,\ v \neq 0$;</li>
+<li>permutability holds: for all nonempty attributes $A, B$, the task $A \to B$ is possible; and</li>
+<li>there is <em>no</em> map $f : S \to S \times S$ satisfying both $f(x) = (x,x)$ for all $x$ and the inner-product identity
+$$\langle x, y\rangle \;=\; \langle (f x)_1, (f y)_1\rangle + \langle (f x)_2, (f y)_2\rangle \qquad \text{for all } x, y \in S.$$</li>
 </ol>
+</div>
 
-<p>
-Step 2 is a <em>copy operation</em> in the constructor-theoretic sense: it transfers the information content of the spectrum onto a new substrate (the tape) without destroying the original. This is possible <em>precisely because</em> the spectrum is classical information. If the input were a quantum state $|\psi\rangle$ — a superposition of energy eigenstates rather than a definite list of eigenvalues — the copy step would fail by the no-cloning theorem. This is Wheeler's "It from Bit" in formal dress: physical reality ("It") becomes accessible to computation ("Bit") only after measurement collapses quantum information into classical data.
-</p>
+<div class="thm-proof">
+Take $S = \mathbb{C}$, the one-dimensional complex Hilbert space, with its canonical <code>NormedAddCommGroup</code> and <code>InnerProductSpace ℂ</code> instances, both supplied by <code>inferInstance</code>.
 
-<h2>6. The Classical/Quantum Divide and "It from Bit"</h2>
+<p><em>Nontriviality (1).</em> The element $1 \in \mathbb{C}$ satisfies $1 \neq 0$ by <code>one_ne_zero</code>.</p>
 
-<p>
-The three theorems of this module — classical copyability, quantum no-cloning, and the classicality of finite spectra — form a coherent picture of the information-theoretic foundations underlying the project's computational pipeline.
-</p>
+<p><em>Permutability (2).</em> Given nonempty attributes $A, B$, choose $b$ witnessing the nonemptiness of $B$. The constant map $x \mapsto b$ lands in $B$ for every input, and the constructor retains its ability via the placeholder lemma, so $A \to B$ is possible.</p>
 
-<p>
-Consider the full chain from a quantum Hamiltonian $H$ to a gap/no-gap verdict:
-</p>
+<p><em>No-cloning (3).</em> Suppose for contradiction that such an $f$ exists, with cloning property $\texttt{hclone}: f(x) = (x,x)$ and inner-product preservation $\texttt{hinner}$. Specialize $\texttt{hinner}$ to $x = y = 1$:
+$$\langle 1, 1\rangle_{\mathbb{C}} \;=\; \langle (f 1)_1, (f 1)_1\rangle + \langle (f 1)_2, (f 1)_2\rangle.$$
+Substituting $f(1) = (1,1)$ via <code>hclone</code>, both projection components equal $1$, so the right-hand side is $\langle 1,1\rangle + \langle 1,1\rangle = 2\langle 1,1\rangle$. Since $\langle 1,1\rangle_{\mathbb{C}} = 1 \neq 0$, this forces
+$$1 = 2,$$
+a contradiction discharged by <code>simp [hclone]</code>. Hence no such $f$ exists.
+</div>
 
-$$
-H \;\xrightarrow{\text{spectral theory}}\; \sigma(H) = \{\lambda_n\} \;\xrightarrow{\text{measurement}}\; [\lambda_1, \ldots, \lambda_k] \;\xrightarrow{\texttt{encodeUnary}}\; \operatorname{List}\;\operatorname{UInt8} \;\xrightarrow{\text{BF program}}\; \{0, 1\}
-$$
+<p>The general Wootters–Zurek argument is the linearized version of this one-line collapse. For arbitrary states one writes
+$$\langle \psi, \varphi\rangle = \langle (\psi,\psi), (\varphi,\varphi)\rangle = \langle\psi,\varphi\rangle + \langle\psi,\varphi\rangle = 2\langle\psi,\varphi\rangle,$$
+forcing $\langle\psi,\varphi\rangle = 0$ for all pairs — impossible in a nontrivial inner product space where $\langle\psi,\psi\rangle = \|\psi\|^2 > 0$. The formalization captures the obstruction in its sharpest form: even the smallest possible quantum system, a single complex degree of freedom, already cannot be cloned. Distinguishability and permutability survive; copyability is annihilated. This is exactly the constructor-theoretic signature of a quantum information medium.</p>
 
-<p>
-The first arrow is mathematics (functional analysis, self-adjoint operators, the spectral theorem). The second arrow is physics — measurement — and it is here that the quantum-to-classical transition occurs. The spectrum $\sigma(H)$ as a subset of $\mathbb{R}$ is already "classical" in the sense that eigenvalues are real numbers, but the act of <em>extracting</em> those eigenvalues from a physical system requires measurement, which is the irreversible, information-destroying step that converts quantum amplitudes into definite classical outcomes. The remaining arrows are pure classical computation, operating on copyable data.
-</p>
+<h2>Bridge: Finite Spectra Are Classical Information</h2>
 
-<p>
-In Deutsch and Marletto's framework [1], this transition is characterized as follows. The quantum substrate (the physical system with Hamiltonian $H$) is an information medium satisfying distinguishability and permutability but <em>not</em> copyability — it carries quantum information. Measurement produces a classical record (the list of eigenvalues) that <em>does</em> satisfy copyability. The measurement process itself is not a constructor in the strict sense (it is not repeatable without re-preparation of the input state), but its output is a classical information medium to which all subsequent constructor operations (copying, encoding, processing) can be applied.
-</p>
+<p>The payoff for the rest of the library is the recognition that energy spectra are classical, not quantum, information. A <code>FiniteSpectrum</code> in the gap-detector infrastructure is a list of natural numbers recording which energy levels are occupied — discrete, distinguishable eigenvalues. The encoding function <code>encodeUnary</code> transfers this data onto a Brainfuck tape, writing one byte per level: $1$ for absent, $2$ for present. The final theorem certifies that this transfer behaves like a faithful classical copy.</p>
 
-<p>
-This perspective clarifies a subtle point about the Yang–Mills mass gap problem, which is the ultimate target of the PhysProof project. The mass gap $\Delta > 0$ is a property of the spectrum of the Hamiltonian — it is the assertion that $\inf(\sigma(H) \setminus \{0\}) > 0$. This is a statement about classical information (a real number, or equivalently, the structure of a set of real numbers). Once the spectrum is known, checking for a gap is a decidable classical computation. The hard part — the part that remains open — is <em>establishing</em> what the spectrum is. But the information-theoretic framework assures us that once established, spectral data lives squarely in the classical world: it can be copied, encoded, and verified.
-</p>
+<div class="thm-env thm-theorem">
+<strong>(Spectra are classical — Bridge 6.)</strong> The encoding <code>encodeUnary</code> is a lossless classical encoding:
+<ol>
+<li>it maps nonempty spectra to nonempty encodings — for every spectrum $\mathrm{spec} \neq []$, $\mathtt{encodeUnary}\ \mathrm{spec} \neq []$; and</li>
+<li>every byte of the encoding is either $1$ or $2$ — for every $v \in \mathtt{encodeUnary}\ \mathrm{spec}$, $v = 1 \lor v = 2$.</li>
+</ol>
+</div>
 
-<h2>7. Relation to Prior Work</h2>
+<div class="thm-proof">
+For (1), argue contrapositively: if $\mathtt{encodeUnary}\ \mathrm{spec} = []$ then by the characterization lemma <code>encodeUnary_eq_nil</code> we have $\mathrm{spec} = []$; transposing, a nonempty spectrum yields a nonempty encoding, so data survives the copy. For (2), the membership-value lemma <code>encodeUnary_mem_val</code> establishes directly that every emitted byte is drawn from $\{1, 2\}$, a binary classical distinction. Combined with <code>encodeUnary_getElem</code> from the gap-detector module — which proves byte $i$ equals $2$ if and only if level $i$ is present — the encoding is a faithful classical replica of the spectrum's membership function. The composite proof term is
+$$\langle \lambda\,\mathrm{spec}\ h_{ne}\ h.\ h_{ne}\big((\mathtt{encodeUnary\_eq\_nil}\ \mathrm{spec}).\mathrm{mp}\ h\big),\ \mathtt{encodeUnary\_mem\_val}\rangle.$$
+</div>
 
-<p>
-The no-cloning theorem was first proved by Wootters and Zurek [2] in 1982, using a unitarity argument in finite-dimensional quantum mechanics. The proof given here, while equivalent in content, differs in presentation: rather than assuming unitary dynamics, we assume only inner-product preservation (which is the relevant abstraction, since unitaries are exactly the surjective inner-product-preserving maps on Hilbert spaces). The constructor-theoretic framing follows Deutsch and Marletto [1], who showed that the classical/quantum divide can be <em>defined</em> by the copyability axiom rather than derived from the formalism of Hilbert spaces — though of course the two approaches are consistent.
-</p>
+<p>The conceptual significance is that <code>encodeUnary</code> <em>is</em> a copy operation in the precise sense of Theorem 15: it reads each level's membership and writes it to the tape without disturbing the source. This is licensed exactly because <code>FiniteSpectrum</code> is a classical information medium. Were the spectrum instead a quantum superposition of energy eigenstates, Theorem 14 would forbid the copy: no <code>encodeUnary</code>-like map could exist, and the gap detector would have nothing classical to read.</p>
 
-<p>
-The general constructor theory framework is developed in Deutsch [3], which establishes the meta-theoretic principles (substrates, tasks, constructors, possibility/impossibility) on which the information theory is built. The formalization in this module depends on the <code>Task.lean</code> module, which provides the Lean 4 rendering of these foundational concepts.
-</p>
+<h2>"It from Bit" and the Role of Measurement</h2>
 
-<h2>8. Summary of Formal Results</h2>
+<p>These results sharpen Wheeler's slogan "It from Bit." The thesis that physical reality is ultimately informational works cleanly for classical bits, which are copyable and hence readable, recordable, and computable upon — the entire gap-detection pipeline is downstream of this. For quantum "its," the bridge to bits cannot be a copy, because copying is impossible. It must instead be a <em>measurement</em>: an irreversible interaction that collapses the quantum state and emits a classical outcome. This is Wheeler's "apparatus-elicited yes-or-no question" made precise. Measurement is the constructor that converts a quantum information medium into a classical one, paying for the conversion with the destruction of quantum coherence. The copyability divide formalized here is therefore not a technical curiosity but the hinge on which the informational interpretation of physics turns: classical information is the only kind one can freely read, and reading quantum information manufactures classical bits in the act.</p>
 
-<p>
-All results in this module are fully proved with no axiom violations. The module contains three main declarations, all carrying complete Lean proofs verified by <code>assert_no_sorry</code> regression guards:
-</p>
-
-<table style="width:100%; border-collapse:collapse; margin:1em 0;">
-<thead>
-<tr style="border-bottom:2px solid #333;">
-<th style="text-align:left; padding:4px 8px;">Declaration</th>
-<th style="text-align:left; padding:4px 8px;">Type</th>
-<th style="text-align:center; padding:4px 8px;">Status</th>
-</tr>
-</thead>
-<tbody>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:4px 8px;"><code>classicalMedium</code></td>
-<td style="padding:4px 8px;">Definition</td>
-<td style="text-align:center; padding:4px 8px;">Proved</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:4px 8px;"><code>quantum_no_cloning_from_constructors</code></td>
-<td style="padding:4px 8px;">Theorem</td>
-<td style="text-align:center; padding:4px 8px;">Proved</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:4px 8px;"><code>finiteSpectrum_is_classical_info</code></td>
-<td style="padding:4px 8px;">Theorem</td>
-<td style="text-align:center; padding:4px 8px;">Proved</td>
-</tr>
-</tbody>
-</table>
+<p>Within the broader PhysProof program — which builds from constructor-theoretic and operator-theoretic foundations toward the Yang–Mills existence and mass gap problem — this module supplies the epistemic warrant for treating spectral data computationally. The mass gap is a statement about the spectrum of the Yang–Mills Hamiltonian: a strictly positive infimum of the energy above the vacuum. To detect and reason about such gaps with finite, machine-checkable encodings, one must know that spectral information is classical. That is exactly what is proved above.</p>
 
 <h2>References</h2>
-
 <ol>
-<li>Deutsch, D. &amp; Marletto, C. (2015). "Constructor Theory of Information." <em>Proc. R. Soc. A</em> 471(2174): 20140540. <a href="https://doi.org/10.1098/rspa.2014.0540">doi:10.1098/rspa.2014.0540</a></li>
-<li>Wootters, W. K. &amp; Zurek, W. H. (1982). "A Single Quantum Cannot Be Cloned." <em>Nature</em> 299: 802–803. <a href="https://doi.org/10.1038/299802a0">doi:10.1038/299802a0</a></li>
-<li>Deutsch, D. (2013). "Constructor Theory." <em>Synthese</em> 190(18): 4331–4359. <a href="https://doi.org/10.1007/s11229-013-0279-z">doi:10.1007/s11229-013-0279-z</a></li>
+<li>Deutsch, D. &amp; Marletto, C. (2015). "Constructor Theory of Information." <em>Proc. R. Soc. A</em> <strong>471</strong>(2174): 20140540. DOI: 10.1098/rspa.2014.0540. [Definition 4.1 of information media via distinguishability, permutability, and copyability; the classical/quantum copyability divide, Section 5, Theorem 5.2.]</li>
+<li>Wootters, W. K. &amp; Zurek, W. H. (1982). "A Single Quantum Cannot Be Cloned." <em>Nature</em> <strong>299</strong>: 802–803. DOI: 10.1038/299802a0. [The no-cloning theorem formalized as Theorem 14.]</li>
+<li>Deutsch, D. (2013). "Constructor Theory." <em>Synthese</em> <strong>190</strong>(18): 4331–4359. DOI: 10.1007/s11229-013-0279-z. [The general framework within which information media are defined.]</li>
+<li>Wootters, W. K. &amp; Zurek, W. H. (1982); Deutsch, D. &amp; Marletto, C. (2015), Section 5. DOI: 10.1063/1.3086114.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

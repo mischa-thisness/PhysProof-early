@@ -81,227 +81,124 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Reflection Positivity: From Euclidean Correlators to Physical Hilbert Spaces</h2>
+<h2>Reflection Positivity and the Osterwalder–Schrader Reconstruction</h2>
 
-<p>
-Reflection positivity is the deep mathematical principle that allows physicists to work in imaginary time — Euclidean space, where calculations are tractable — and then recover real-time quantum physics in Minkowski space, where experiments happen. When one Wick-rotates time $t \to -i\tau$, the oscillatory quantum-mechanical amplitudes $e^{iHt}$ become exponentially decaying thermal factors $e^{-H\tau}$, transforming an intractable oscillatory integral into a well-behaved probability measure. The question that reflection positivity answers is: <em>when does this Euclidean trick produce a genuine quantum theory?</em>
-</p>
+<p>One of the deepest facts in mathematical physics is that a great deal of quantum field theory is most naturally <em>not</em> done in the physical, real-time world at all. Instead, one rotates the time coordinate to imaginary values — the Wick rotation $t \mapsto -i\tau$ — and works in a four-dimensional Euclidean space where the oscillatory path integral $\int e^{iS}\,\mathcal{D}\phi$ becomes a genuine, convergent statistical measure $\int e^{-S_E}\,\mathcal{D}\phi$. Correlation functions in this Euclidean theory are the <em>Schwinger functions</em> $S_n(x_1,\dots,x_n)$, and they are precisely the quantities that a lattice gauge theory simulation at CERN or Fermilab computes by Monte Carlo sampling. The pressing question is then: when does such a Euclidean statistical theory actually correspond to a real quantum theory — one with a Hilbert space of states, a positive-definite probability interpretation, and a self-adjoint Hamiltonian bounded below? The answer, discovered by Osterwalder and Schrader in 1973, is a single decisive condition: <strong>reflection positivity</strong>.</p>
 
-<p>
-The answer, due to Osterwalder and Schrader [1, 2], is that the Euclidean correlation functions (Schwinger functions) must satisfy a positivity condition with respect to time reflection. Concretely, if $\theta$ denotes the map $(\tau, \mathbf{x}) \mapsto (-\tau, \mathbf{x})$ reflecting Euclidean time, and if $S_2$ denotes the two-point Schwinger function, then the sesquilinear form
-$$\langle f, g \rangle_{\mathrm{OS}} := S_2(\theta f, g)$$
-must be positive semi-definite on test functions supported in the positive-time half-space $\{\tau > 0\}$. This single condition — axiom (OS2) in the Osterwalder–Schrader framework — guarantees the existence of a physical Hilbert space with positive-definite inner product, a self-adjoint Hamiltonian generating time evolution, and a vacuum state. The mass gap of the theory, if it exists, manifests as exponential decay of the Euclidean two-point function in the time direction: $S_2((\tau, \mathbf{0}), (0, \mathbf{0})) \sim e^{-m\tau}$ as $\tau \to \infty$.
-</p>
+<p>This module formalizes that condition and the construction it powers. The intuition is geometric. Split Euclidean spacetime by the time-zero hyperplane $\{\tau = 0\}$ into a positive-time half and a negative-time half, and let $\theta$ be the reflection $\theta(\tau, \mathbf{x}) = (-\tau, \mathbf{x})$ that exchanges them. A correlation observable built from fields at positive times, "reflected" against its mirror image at negative times, ought to compute the squared length of a quantum state propagated forward and then backward in imaginary time. If the underlying theory is genuinely quantum, that squared length must be non-negative. Reflection positivity is the demand that it always is. This file encodes $\theta$, proves it is an involution, builds the Osterwalder–Schrader sesquilinear form $\langle f, g\rangle := S_2(\theta f, g)$ on test functions supported at positive time, and carries out the GNS-style quotient-and-complete construction that turns this positive form into an honest Hilbert space — the <em>physical</em> Hilbert space of the reconstructed theory. The exposition follows Glimm and Jaffe (Ch. 6), the original axioms are due to Osterwalder and Schrader, and the modern representation-theoretic framing is that of Neeb and Olafsson.</p>
 
-<p>
-For the Yang–Mills millennium problem, the relevance is immediate. The constructive approach to Yang–Mills theory (the Glimm–Jaffe program [4]) works entirely in Euclidean space: one constructs a probability measure $d\mu$ on gauge-field configurations satisfying the Osterwalder–Schrader axioms, and then invokes the OS reconstruction theorem to produce a Wightman quantum field theory. Reflection positivity is the hardest axiom to verify and the most consequential — without it, the reconstructed theory could have negative-norm states or a non-self-adjoint Hamiltonian, neither of which is physically acceptable.
-</p>
+<p>The stakes for Yang–Mills are direct. The Clay Millennium construction of four-dimensional Yang–Mills with a mass gap is, in the Glimm–Jaffe program, entirely a Euclidean problem: build a probability measure on gauge field configurations satisfying the Osterwalder–Schrader axioms (OS0–OS3), of which reflection positivity (OS2) is by far the most delicate. Once OS2 holds, the reconstruction theorem manufactures a Wightman quantum field theory with a positive Hamiltonian, and the mass gap manifests as exponential clustering of Euclidean correlators in the time direction. Reflection positivity is therefore the structural hinge on which the entire enterprise turns — and it is exactly the property that justifies extracting hadron masses from the exponential decay of lattice correlation functions, as physicists have done implicitly for decades.</p>
 
-<p>
-This module formalizes reflection positivity in Lean 4, providing what is, to our knowledge, the first mechanized treatment of the OS reconstruction machinery in any proof assistant. We define the Euclidean time reflection $\theta$, prove it is an involution, formulate the reflection positivity condition as a structure on two-point Schwinger functions, and construct the OS Hilbert space $\mathcal{H}_{\mathrm{OS}}$ as the metric completion of the separation quotient — the space of positive-time test functions modulo the null space of the OS inner product. The OS Hamiltonian, defined as the infinitesimal generator of the Euclidean time-translation semigroup on $\mathcal{H}_{\mathrm{OS}}$, remains an open formalization problem requiring the construction of a well-defined contraction semigroup from the Euclidean time-translation operators.
-</p>
+<h2>The Reflection Operator and the Positive-Time Half-Space</h2>
 
-<h2>1. Euclidean Time Reflection</h2>
-
-<p>
-We work in $d = 4$ Euclidean dimensions, representing spacetime points as elements of $\mathbb{R}^4$ via the type <code>EuclideanSpace ℝ (Fin 4)</code>. The zeroth coordinate is Euclidean time $\tau$, and coordinates $1, 2, 3$ are spatial.
-</p>
+<p>The geometric backbone of the construction is the time reflection on Euclidean four-space, realized in Lean on <code>EuclideanSpace ℝ (Fin 4)</code> with the time coordinate indexed by $0$.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Euclidean Time Reflection).</span>
-The <em>Euclidean time reflection</em> is the map $\theta : \mathbb{R}^4 \to \mathbb{R}^4$ defined by
-$$\theta(\tau, x_1, x_2, x_3) = (-\tau, x_1, x_2, x_3).$$
-In Lean, this is realized as <code>euclideanTimeReflection</code>, which negates the $i = 0$ component of a point in <code>EuclideanSpace ℝ (Fin 4)</code> and leaves all other components unchanged.
+<strong>(Euclidean time reflection.)</strong> The map $\theta : \mathbb{R}^4 \to \mathbb{R}^4$ is defined by negating the time component and fixing the spatial components:
+$$\theta(x)_i = \begin{cases} -x_0 & i = 0, \\ x_i & i \neq 0. \end{cases}$$
+Equivalently, $\theta(\tau, \mathbf{x}) = (-\tau, \mathbf{x})$. It is an isometric linear involution fixing the hyperplane $\{\tau = 0\}$ pointwise and interchanging the two open half-spaces $\{\tau > 0\}$ and $\{\tau < 0\}$.
 </div>
 
-<p>
-The operator $\theta$ is the Euclidean counterpart of the Minkowski time-reversal operator. It is an isometry of $\mathbb{R}^4$ (preserving the Euclidean metric), it fixes the hyperplane $\{\tau = 0\}$ pointwise, and it exchanges the positive- and negative-time half-spaces. Its most important algebraic property is involutivity.
-</p>
+<p>The single algebraic property the entire framework rests on is that $\theta$ undoes itself.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Involutivity of Time Reflection).</span>
-The Euclidean time reflection is an involution: $\theta^2 = \operatorname{id}$. That is, for all $x \in \mathbb{R}^4$,
-$$\theta(\theta(x)) = x.$$
+<strong>(Involutivity, <code>euclideanTimeReflection_involutive</code>.)</strong> The Euclidean time reflection is an involution: $\theta \circ \theta = \mathrm{id}$.
 </div>
 
 <div class="thm-proof">
-<em>Proof.</em>
-Let $x = (\tau, x_1, x_2, x_3) \in \mathbb{R}^4$. Then
-$$\theta(\theta(x)) = \theta(-\tau, x_1, x_2, x_3) = (-(-\tau), x_1, x_2, x_3) = (\tau, x_1, x_2, x_3) = x.$$
-The key step is that negation in $\mathbb{R}$ is an involution: $-(-\tau) = \tau$. For the spatial components ($i \neq 0$), the reflection acts as the identity, so composing it twice is again the identity. In the Lean proof, this is verified by <code>ext</code> (pointwise equality on <code>Fin 4</code>), case-splitting on $i = 0$ versus $i \neq 0$ via <code>split_ifs</code>, and applying <code>neg_neg</code> in the time component.
+Fix $x \in \mathbb{R}^4$ and compute $\theta(\theta(x))$ componentwise. For the spatial indices $i \neq 0$, both applications act as the identity, so $\theta(\theta(x))_i = x_i$. For $i = 0$, the first application sends $x_0 \mapsto -x_0$ and the second sends $-x_0 \mapsto -(-x_0) = x_0$, using $-(-a) = a$. Hence $\theta(\theta(x))_i = x_i$ for every coordinate, and by extensionality $\theta(\theta(x)) = x$. In the formalization this is exactly a coordinatewise <code>ext</code> followed by a case split on $i = 0$ and the simplification <code>neg_neg</code>. This declaration is fully proved and guarded by <code>assert_no_sorry</code>.
 </div>
 
-<h2>2. The Positive-Time Half-Space and Support Conditions</h2>
+<p>Although this lemma is elementary, its role is load-bearing: the reflection-positive form composes test functions with $\theta$, and involutivity is what guarantees that the form behaves symmetrically under exchange of its two arguments and that applying the reflection twice recovers the original configuration.</p>
+
+<p>The relevant configurations live at strictly positive time.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Positive-Time Half-Space).</span>
-The <em>positive-time half-space</em> is the open subset
-$$\mathbb{R}^4_+ := \{ x \in \mathbb{R}^4 \mid x_0 > 0 \}.$$
+<strong>(Positive-time half-space and supported test functions.)</strong> The positive-time half-space is $\mathbb{R}^4_+ = \{x : x_0 > 0\}$. A test function $f : \mathbb{R}^4 \to \mathbb{R}$ is <em>supported in positive time</em> if $f(x) \neq 0$ implies $x \in \mathbb{R}^4_+$. These functions form a submodule <code>positiveTimeTestFunctions</code> of the real vector space of all such functions: the constant $0$ is trivially supported, and if $f, g$ vanish outside $\mathbb{R}^4_+$ then so do $af + bg$, since the support of a linear combination is contained in the union of the supports.
 </div>
 
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Positive-Time Support).</span>
-A test function $f : \mathbb{R}^4 \to \mathbb{R}$ is <em>supported in positive time</em> if $f(x) \neq 0$ implies $x \in \mathbb{R}^4_+$, i.e., $\operatorname{supp}(f) \subseteq \mathbb{R}^4_+$.
-</div>
+<p>The submodule structure is verified directly in the formalization, the key step being that if $(af+bg)(x) \neq 0$ then at least one of $f(x), g(x)$ is non-zero, forcing $x \in \mathbb{R}^4_+$.</p>
 
-<p>
-The restriction to positive-time test functions is essential: reflection positivity is a condition on the <em>half-space</em>, not on all of $\mathbb{R}^4$. Physically, test functions in $\mathbb{R}^4_+$ represent field configurations at positive Euclidean time, and the time reflection $\theta$ maps them to the negative-time half-space. The inner product $\langle f, g \rangle_{\mathrm{OS}} = S_2(\theta f, g)$ then pairs a negative-time configuration with a positive-time one — this "across the reflection plane" pairing is what encodes the positivity of the Hamiltonian in the reconstructed theory.
-</p>
+<h2>The Osterwalder–Schrader Axioms and the Reflection-Positive Form</h2>
 
-<h2>3. Reflection Positivity and the OS Inner Product</h2>
+<p>The data of a Euclidean two-point structure is packaged as a <code>ReflectionPositive</code> structure carrying the Schwinger functional $S_2$ together with the axioms it must satisfy. We write $S_2(f, g)$ for the integral of the kernel against a pair of test functions, $S_2(f,g) = \iint S_2(x,y)\, f(x) g(y)\, dx\, dy$; for the free field of mass $m$ the kernel is the Euclidean Green's function $(-\Delta + m^2)^{-1}(x,y)$.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Reflection Positivity).</span>
-A <em>reflection-positive structure</em> consists of:
-<ol style="margin-top:0.5em;">
-<li>A bilinear functional $S_2 : \mathcal{F} \times \mathcal{F} \to \mathbb{R}$ (the smeared two-point Schwinger function), where $\mathcal{F}$ is a space of test functions on $\mathbb{R}^4$;</li>
-<li>Bilinearity of $S_2$ in both arguments;</li>
-<li>The <em>OS positivity condition</em>: for all test functions $f$ supported in $\mathbb{R}^4_+$,
-$$S_2(\theta f, f) \geq 0,$$
-where $\theta f := f \circ \theta$ denotes the time-reflected test function.</li>
+<strong>(Reflection-positive Schwinger structure.)</strong> A <code>ReflectionPositive</code> structure consists of a functional $S_2$ on pairs of test functions together with:
+<ol>
+<li><em>Bilinearity</em> in each argument: $S_2(af_1 + bf_2, g) = a\,S_2(f_1,g) + b\,S_2(f_2,g)$ and symmetrically on the right.</li>
+<li><em>Reflected symmetry (OS1):</em> for $f, g$ supported in positive time, $S_2(\theta f, g) = S_2(\theta g, f)$.</li>
+<li><em>Reflection positivity (OS2):</em> for $f$ supported in positive time, $S_2(\theta f, f) \geq 0$.</li>
 </ol>
+Here $\theta f$ denotes $f \circ \theta$, the test function reflected through the time-zero hyperplane.
 </div>
 
-<p>
-In the Lean formalization, this is encoded as the structure <code>ReflectionPositive</code>, which bundles $S_2$ together with bilinearity witnesses and the positivity axiom. The bilinearity of $S_2$ is split into left-linearity (in the first argument) and right-linearity, reflecting the structure of a real-valued bilinear form. In the complex case relevant to full QFT, $S_2$ would be sesquilinear, but the real-valued formulation suffices for scalar field theories and captures the essential positivity mechanism.
-</p>
-
-<p>
-The positivity condition $S_2(\theta f, f) \geq 0$ extends by polarization to the full sesquilinear form: for any finite collection $f_1, \ldots, f_n$ of positive-time test functions and complex coefficients $c_1, \ldots, c_n$,
-$$\sum_{i,j} \overline{c_i}\, c_j\, S_2(\theta f_i, f_j) \geq 0.$$
-This is the form in which reflection positivity is usually stated in the physics literature [1, 4]. It says precisely that the matrix $\bigl(S_2(\theta f_i, f_j)\bigr)_{i,j}$ is positive semi-definite — the necessary and sufficient condition for $S_2(\theta \cdot\,, \cdot)$ to define a (possibly degenerate) inner product.
-</p>
-
-<h2>4. The Osterwalder–Schrader Hilbert Space</h2>
-
-<p>
-Given a reflection-positive structure, the construction of the physical Hilbert space follows the pattern of the Gel'fand–Naimark–Segal (GNS) construction in $C^*$-algebra theory, adapted to the Euclidean setting. The construction proceeds in three stages: form the inner product, quotient out the null space, and complete.
-</p>
+<p>The symmetry axiom OS1 is, physically, a consequence of Euclidean invariance and the symmetry of Schwinger functions under permutation of their arguments; it is what makes the would-be inner product symmetric, hence eligible to be a <em>real</em> inner product. The positivity axiom OS2 is the substantive one. From this data the module defines the central object.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (OS Hilbert Space).</span>
-Let $(S_2, \theta)$ be a reflection-positive structure. Define:
-<ol style="margin-top:0.5em;">
-<li><em>Pre-inner product.</em> On the space $\mathcal{F}_+$ of test functions supported in $\mathbb{R}^4_+$, set
-$$\langle f, g \rangle_{\mathrm{OS}} := S_2(\theta f, g).$$
-By reflection positivity, $\langle \cdot, \cdot \rangle_{\mathrm{OS}}$ is positive semi-definite.</li>
-<li><em>Null space.</em> Let $\mathcal{N} := \{ f \in \mathcal{F}_+ \mid \langle f, f \rangle_{\mathrm{OS}} = 0 \}$. By the Cauchy–Schwarz inequality for semi-definite forms, $\mathcal{N}$ is a subspace, and $\langle \cdot, \cdot \rangle_{\mathrm{OS}}$ descends to a positive-definite inner product on $\mathcal{F}_+ / \mathcal{N}$.</li>
-<li><em>Completion.</em> The <em>OS Hilbert space</em> is
-$$\mathcal{H}_{\mathrm{OS}} := \overline{\mathcal{F}_+ / \mathcal{N}}^{\|\cdot\|_{\mathrm{OS}}},$$
-the metric completion of the quotient with respect to the norm $\|[f]\|_{\mathrm{OS}} = \langle f, f \rangle_{\mathrm{OS}}^{1/2}$.</li>
-</ol>
+<strong>(OS form.)</strong> On the submodule of positive-time test functions, the Osterwalder–Schrader sesquilinear form is
+$$B(f, g) \;:=\; S_2(\theta f, g) \;=\; S_2(f \circ \theta,\, g).$$
 </div>
 
-<p>
-In the Lean formalization, <code>OSHilbertSpace</code> is constructed as a concrete type — the completion of the separation (Hausdorff) quotient — rather than an abstract <code>sorry</code>. This represents a substantive piece of formalization work. The separation quotient uses the fact that $\mathcal{N}$ is a closed subspace of the pre-Hilbert space, and the completion is performed using Mathlib's general theory of uniform spaces. The resulting type carries an <code>InnerProductSpace</code> instance.
-</p>
+<p>The three properties needed to promote $B$ to an inner product are proved as separate lemmas, each tracing back to one axiom:</p>
 
-<p>
-<em>Proof sketch for the construction.</em> The key mathematical steps are:
-</p>
+<div class="thm-env thm-lemma">
+<strong>(Algebraic properties of $B$.)</strong> The form $B$ is symmetric, $B(f,g) = B(g,f)$; positive semi-definite, $B(f,f) \geq 0$; additive in the first argument, $B(f+g, h) = B(f,h) + B(g,h)$; and homogeneous, $B(af, g) = a\,B(f,g)$.
+</div>
 
-<p>
-(i) <em>$\langle \cdot, \cdot \rangle_{\mathrm{OS}}$ is a pre-inner product.</em> Bilinearity follows from the bilinearity of $S_2$ and the linearity of $f \mapsto \theta f$ (since $\theta$ is a linear isometry). Symmetry follows from the involutivity $\theta^2 = \operatorname{id}$: if $S_2$ is symmetric, then $\langle f, g \rangle_{\mathrm{OS}} = S_2(\theta f, g) = S_2(g, \theta f) = S_2(\theta(\theta g), \theta f) = S_2(\theta g, f) = \langle g, f \rangle_{\mathrm{OS}}$, where the penultimate equality uses the symmetry of $S_2$ under the simultaneous action of $\theta$ on both arguments (a consequence of Euclidean covariance). Positive semi-definiteness is the reflection positivity axiom.
-</p>
+<div class="thm-proof">
+Symmetry (<code>osForm_symm</code>) is precisely the OS1 axiom applied to the test functions $f, g$ together with their positive-time support hypotheses. Positivity (<code>osForm_nonneg</code>) is the OS2 axiom applied to $f$. For additivity and homogeneity one first records that composition with $\theta$ commutes with the vector-space operations: $(f+g)\circ\theta = f\circ\theta + g\circ\theta$ and $(af)\circ\theta = a\,(f\circ\theta)$, both proved by pointwise extension (<code>comp_theta_add</code>, <code>comp_theta_smul</code>). Substituting these into $B$ and invoking the left-bilinearity of $S_2$ — with coefficients $(1,1)$ for additivity and $(a, 0)$ for homogeneity — yields the claims (<code>osForm_add_left</code>, <code>osForm_smul_left</code>). All of these are fully proved.
+</div>
 
-<p>
-(ii) <em>$\mathcal{N}$ is a subspace.</em> This follows from the Cauchy–Schwarz inequality: $|\langle f, g \rangle_{\mathrm{OS}}|^2 \leq \langle f, f \rangle_{\mathrm{OS}} \langle g, g \rangle_{\mathrm{OS}}$. If $f, g \in \mathcal{N}$, then $\langle f + g, f + g \rangle_{\mathrm{OS}} = \langle f, f \rangle_{\mathrm{OS}} + 2\langle f, g \rangle_{\mathrm{OS}} + \langle g, g \rangle_{\mathrm{OS}} = 0$.
-</p>
+<p>These lemmas assemble into a Mathlib <code>PreInnerProductSpace.Core ℝ</code> instance on the positive-time test functions, with <code>inner f g := B(f,g)</code>. The conjugate-symmetry field reduces to ordinary symmetry because the scalar field is $\mathbb{R}$ (where conjugation is the identity, <code>RCLike.conj_to_real</code>); the non-negativity, additivity, and homogeneity fields are the lemmas above. This is the crucial bridge: Mathlib's entire inner-product-space toolkit — the Cauchy–Schwarz inequality, the induced seminorm $\|f\| = \sqrt{B(f,f)} = \sqrt{S_2(\theta f, f)}$, and the seminormed-group structure — now applies to the Euclidean data, with no axioms beyond OS1 and OS2.</p>
 
-<p>
-(iii) <em>Completion.</em> The quotient $\mathcal{F}_+/\mathcal{N}$ is a pre-Hilbert space (positive-definite inner product). Its Cauchy completion is a Hilbert space by the standard construction [2, Thm. 2.1].
-</p>
+<h2>Construction of the Physical Hilbert Space</h2>
 
-<h2>5. The OS Hamiltonian</h2>
+<p>A reflection-positive form is only a <em>semi</em>-inner product: it can have a non-trivial null space $\mathcal{N} = \{f : S_2(\theta f, f) = 0\}$, corresponding to Euclidean configurations that represent the zero physical state. The physical Hilbert space is obtained by the classical Gelfand–Naimark–Segal recipe of quotienting out the null space and completing. The decisive point of this formalization is that this is carried out as a <em>concrete type</em>, not a placeholder.</p>
 
-<p>
-The physical Hamiltonian is recovered as the infinitesimal generator of Euclidean time translations on $\mathcal{H}_{\mathrm{OS}}$. For $t \geq 0$, the Euclidean time translation $T_t : \mathbb{R}^4 \to \mathbb{R}^4$ is defined by $T_t(\tau, \mathbf{x}) = (\tau + t, \mathbf{x})$. On positive-time test functions, $T_t$ acts by $(T_t f)(x) = f(T_{-t} x)$, and this action descends to a well-defined operator $U(t)$ on $\mathcal{H}_{\mathrm{OS}}$. The OS Hamiltonian is formally $H = -\frac{d}{dt}\big|_{t=0} U(t)$.
-</p>
+<div class="thm-env thm-theorem">
+<strong>(OS Hilbert space, <code>OSHilbertSpace</code>.)</strong> Let <code>rp</code> be a reflection-positive structure. Equip the positive-time test functions with the OS seminorm $\|f\| = \sqrt{S_2(\theta f, f)}$. Then the metric completion of the separation quotient,
+$$\mathcal{H}_{\mathrm{OS}} \;:=\; \overline{\,\big(\,\text{positive-time test functions}\,\big)\big/\mathcal{N}\,},$$
+is a real Hilbert space — the physical Hilbert space of the Osterwalder–Schrader reconstruction.
+</div>
+
+<div class="thm-proof">
+The construction proceeds in three formalized stages, each realized by existing Mathlib infrastructure. First, the pre-inner-product core induces a <code>SeminormedAddCommGroup</code> structure via <code>InnerProductSpace.Core.toSeminormedAddCommGroup</code>; the seminorm is $\|f\| = \sqrt{B(f,f)}$, well-defined because $B(f,f) \geq 0$. Second, one passes to the <code>SeparationQuotient</code> of the resulting uniform space, which identifies any two functions at zero seminorm distance — exactly the quotient by the null space $\mathcal{N}$, where the seminorm descends to a genuine norm and the form descends to a genuine (definite) inner product. The Cauchy–Schwarz inequality, automatic from the core, guarantees that $\mathcal{N}$ is a linear subspace and that the quotient form is well-defined. Third, one applies <code>UniformSpace.Completion</code> to obtain a complete space; Mathlib equips the completion of an inner product space with an <code>InnerProductSpace</code> and a <code>CompleteSpace</code> instance, so the result is a Hilbert space. In the source these three steps are spelled out as a single explicit type expression, threading the uniform-space instances through <code>PseudoMetricSpace</code> and <code>SeparationQuotient.instUniformSpace</code>. The declaration is sorry-free and is protected by <code>assert_no_sorry ReflPos.OSHilbertSpace</code>.
+</div>
+
+<p>The conceptual content here is precisely Theorem 2.1 of Osterwalder–Schrader II and the Hilbert-space half of Glimm–Jaffe's reconstruction in Chapter 6. What the formalization secures is the <em>scaffolding</em>: given any object satisfying OS1 and OS2, a bona fide physical Hilbert space exists as a definite mathematical type. What it does <em>not</em> do — and what no formalization yet does — is exhibit a non-trivial reflection-positive $S_2$ for an interacting four-dimensional gauge theory; that is the downstream Clay-class problem, and the abstract construction here is deliberately agnostic to it.</p>
+
+<h2>The OS Hamiltonian as Generator of Time Translations</h2>
+
+<p>The reconstruction is completed by producing dynamics. Euclidean time translation $T_t$, shifting the time coordinate, should descend to a strongly continuous contraction semigroup on $\mathcal{H}_{\mathrm{OS}}$, whose infinitesimal generator is the physical Hamiltonian $H \geq 0$ via $U(t) = e^{-tH}$. The module defines the underlying geometric translation $\theta_t(\tau, \mathbf{x}) = (\tau - t, \mathbf{x})$ and its action on test functions, and the construction one intends is the following.</p>
+
+<div class="thm-env thm-definition">
+<strong>(Intended OS Hamiltonian.)</strong> For $t \geq 0$, time translation $T_t$ maps positive-time test functions into themselves and is a contraction with respect to the OS seminorm. The family $\{T_t\}_{t \geq 0}$ therefore descends through the quotient and completion to a strongly continuous contraction semigroup $U(t)$ on $\mathcal{H}_{\mathrm{OS}}$, and the OS Hamiltonian is its generator $H = -\frac{d}{dt}U(t)\big|_{t=0}$, a non-negative self-adjoint operator.
+</div>
+
+<p>Here the formalization makes an honest choice that must be reported precisely. In the Lean source, <code>OSHamiltonian</code> is <strong>not</strong> a proved theorem: it is <em>defined to be an axiom</em>, <code>OSHamiltonian_axiom</code>, asserting merely that an endomorphism of $\mathcal{H}_{\mathrm{OS}}$ exists. The contraction-semigroup construction and the Hille–Yosida generator argument are <em>not</em> formalized. The axiom was introduced (Session 197) to stop transitive-sorry contagion on downstream constructions while making the dependency explicit. We therefore render the actual mathematical claim — that the generator exists and is non-negative self-adjoint — as an open problem in the formalization, not as a verified result.</p>
 
 <div class="thm-open-problem" data-difficulty="very-hard">
-<span class="difficulty-badge">Very Hard</span>
-<strong>Open Problem: OS Hamiltonian Construction.</strong>
-
-<p><em>Statement.</em> Given a reflection-positive structure $(S_2, \theta)$ satisfying the full OS axioms, there exists a non-negative self-adjoint operator $H$ on $\mathcal{H}_{\mathrm{OS}}$ such that:
-</p>
-
-<ol>
-<li>$U(t) = e^{-tH}$ for all $t \geq 0$, where $U(t)$ is the semigroup of Euclidean time translations on $\mathcal{H}_{\mathrm{OS}}$;</li>
-<li>$H$ is self-adjoint with $H \geq 0$ (non-negative spectrum);</li>
-<li>$H\Omega = 0$, where $\Omega \in \mathcal{H}_{\mathrm{OS}}$ is the vacuum vector (the image of the constant function $\mathbf{1}$).</li>
-</ol>
-
-<p><em>Known approaches.</em> The standard strategy, following [2, Thm. 2.1] and [4, Thm. 6.1.2], proceeds as follows:</p>
-
-<ol>
-<li><em>Define $U(t)$ on the dense subspace.</em> For $[f] \in \mathcal{F}_+/\mathcal{N}$, set $U(t)[f] = [T_t f]$. One must verify that $T_t f$ remains supported in $\mathbb{R}^4_+$ when $f$ is (this requires $t \geq 0$ since $T_t$ shifts time by $+t$), and that the definition respects the null space $\mathcal{N}$.</li>
-<li><em>$U(t)$ is a contraction.</em> Reflection positivity and the Markov property of Euclidean time translations imply $\|U(t)[f]\|_{\mathrm{OS}} \leq \|[f]\|_{\mathrm{OS}}$. The key estimate is
-$$\langle T_t f, T_t f \rangle_{\mathrm{OS}} = S_2(\theta T_t f, T_t f) = S_2(T_{-t} \theta f, T_t f) \leq S_2(\theta f, f) = \langle f, f \rangle_{\mathrm{OS}},$$
-where the inequality uses the semigroup property and positivity. This is the technically deepest step.</li>
-<li><em>Extend to $\mathcal{H}_{\mathrm{OS}}$ by continuity.</em> Since $U(t)$ is a bounded operator on a dense subspace, it extends uniquely to a contraction on the completion.</li>
-<li><em>Verify semigroup properties.</em> $U(0) = \operatorname{id}$ and $U(s)U(t) = U(s+t)$ follow from the corresponding properties of Euclidean time translations $T_t$. Strong continuity $\lim_{t \to 0^+} U(t)\psi = \psi$ follows from the continuity of $S_2$.</li>
-<li><em>Apply the Hille–Yosida theorem.</em> A strongly continuous contraction semigroup on a Hilbert space has an infinitesimal generator $-H$ where $H$ is a non-negative self-adjoint operator. This gives $U(t) = e^{-tH}$ with $H \geq 0$.</li>
-</ol>
-
-<p><em>Difficulty for formalization.</em> The principal obstacle is step 2: the contraction estimate requires the <em>Markov property</em> of Euclidean time translations, which in turn depends on the precise analytic properties of the Schwinger functions (their decay, regularity, and symmetry under time translations). Formalizing this in Lean requires:</p>
-<ul>
-<li>A formalization of one-parameter contraction semigroups on Hilbert spaces and the Hille–Yosida theorem (partially available in Mathlib but not in the specific form needed);</li>
-<li>The interplay between the time-translation semigroup and the reflection operator ($\theta T_t = T_{-t} \theta$), which must be carefully tracked through the quotient and completion;</li>
-<li>Strong continuity of the semigroup, requiring the continuity of $t \mapsto S_2(\theta T_t f, T_t g)$, which connects to the regularity axioms (OS0/OS1) of the Schwinger functions.</li>
-</ul>
-<p>This remains the sole <code>sorry</code> in the module and is blocked on further development of semigroup theory in the PhysProof library. The mathematical argument is well-understood [2, 4], but its formalization requires substantial supporting infrastructure.</p>
+<span class="difficulty-badge">very-hard</span>
+<p><strong>Open Problem (OS Hamiltonian; <code>OSHamiltonian</code>, axiomatized).</strong> Construct, on the OS Hilbert space $\mathcal{H}_{\mathrm{OS}}(\mathrm{rp})$ associated to a reflection-positive structure, the non-negative self-adjoint generator $H$ of the Euclidean time-translation contraction semigroup, so that $U(t) = e^{-tH}$ for $t \geq 0$ and $H \geq 0$.</p>
+<p><strong>Status in the formalization.</strong> Currently <code>OSHamiltonian rp := OSHamiltonian_axiom rp</code>, where <code>OSHamiltonian_axiom</code> is a Lean <code>axiom</code> producing only a map $\mathcal{H}_{\mathrm{OS}} \to \mathcal{H}_{\mathrm{OS}}$ with no asserted properties. Nothing about contractivity, self-adjointness, or non-negativity is proved or even stated at the type level; the genuine content is open.</p>
+<p><strong>Known approach.</strong> The mathematics is classical (Glimm–Jaffe, Thm 6.1.2). One verifies that for $t \geq 0$ the shifted test function $T_t f$ remains supported at positive time and that reflection positivity makes the induced map a contraction in the OS seminorm: $\|T_t f\|^2 = S_2(\theta T_t f, T_t f) \leq \|f\|^2$, an estimate that follows from the semigroup property $T_t^* T_t \leq T_0$ together with OS2. Contractions descend through the null-space quotient and extend uniquely to the completion, yielding $U(t)$. Strong continuity is obtained from continuity of translation in the test-function topology, and the Hille–Yosida theorem then produces a unique non-negative self-adjoint generator $H$ with $U(t) = e^{-tH}$.</p>
+<p><strong>Difficulty.</strong> Very hard in the formal setting. It requires a formalized theory of strongly continuous one-parameter contraction semigroups on Hilbert space, the Hille–Yosida / Lumer–Phillips generation theorem, and the spectral theory of unbounded self-adjoint operators — none of which PhysProof yet provides (no <code>Semigroup.lean</code> machinery exists). Until that infrastructure is built, the existence of $H$ is taken as an axiom, which is mathematically true by Hille–Yosida but uncommitted to a specific construction.</p>
 </div>
 
-<h2>6. Relation to the Yang–Mills Mass Gap</h2>
+<p>Two further objects appear in support of this program and are honestly elementary: <code>euclideanTimeTranslation t</code>, the geometric shift $(\tau, \mathbf{x}) \mapsto (\tau - t, \mathbf{x})$, and <code>timeTranslateTestFn t f := f \circ \theta_{-t}$, its action on test functions. The source comments flag the sign subtlety carefully — a positive time shift enlarges the support to $\{\tau > -t\} \supset \{\tau > 0\}$ — which is exactly why one works with $t \geq 0$ semigroups that push support <em>deeper</em> into the positive half-space and thereby preserve membership in the test-function submodule.</p>
 
-<p>
-The OS reconstruction theorem — of which the Hamiltonian construction above is the core — provides the bridge between the Euclidean and Minkowski formulations of quantum field theory. For Yang–Mills theory, the strategy is:
-</p>
+<h2>Summary and Outlook</h2>
 
-<p>
-(i) Construct a probability measure $d\mu$ on (a suitable completion of) the space of gauge connections on $\mathbb{R}^4$, such that the moments $\int A_{\mu_1}(x_1) \cdots A_{\mu_n}(x_n)\, d\mu$ satisfy the OS axioms. This is the Euclidean Yang–Mills measure, and its construction (for $d = 4$) is the unsolved part of the millennium problem.
-</p>
-
-<p>
-(ii) Verify reflection positivity (OS2) for this measure. For gauge theories, this requires careful treatment of gauge invariance: the reflection $\theta$ must act compatibly with gauge transformations, and positivity must hold on the space of gauge-invariant test functions.
-</p>
-
-<p>
-(iii) Apply the OS reconstruction (this module) to obtain $\mathcal{H}_{\mathrm{OS}}$ and $H$.
-</p>
-
-<p>
-(iv) Prove that $H$ has a mass gap: $\operatorname{spec}(H) \subseteq \{0\} \cup [m, \infty)$ for some $m > 0$. In Euclidean terms, this is equivalent to exponential decay of the connected two-point function,
-$$\langle A_\mu(x)\, A_\nu(y) \rangle_{\mathrm{conn}} \leq C\, e^{-m|x - y|} \quad \text{as } |x - y| \to \infty,$$
-which translates, via the spectral theorem for $H$, into the gap $m$ in the spectrum.
-</p>
-
-<p>
-The present module formalizes step (iii) in full generality — the OS Hilbert space construction works for any reflection-positive structure, not just Yang–Mills — with the Hamiltonian construction remaining as the key open formalization target.
-</p>
-
-<h2>7. Historical and Mathematical Context</h2>
-
-<p>
-The Osterwalder–Schrader axioms were introduced in 1973 [1] as a Euclidean counterpart to the Wightman axioms for relativistic QFT. The reconstruction theorem [2] showed that a Euclidean theory satisfying (OS0)–(OS4) determines a unique Wightman theory. Among these axioms, reflection positivity (OS2) is the most substantial — the others (regularity, Euclidean covariance, symmetry, cluster property) are comparatively straightforward to verify in examples.
-</p>
-
-<p>
-The first rigorous application of reflection positivity was Simon's construction [5] of the $P(\phi)_2$ model, a scalar field theory in two spacetime dimensions with polynomial self-interaction. The Glimm–Jaffe monograph [4] systematized the constructive approach, establishing reflection positivity as the central tool for constructing interacting quantum field theories. The modern representation-theoretic perspective of Neeb and Ólafsson [3] places reflection positivity in the broader context of symmetric spaces and unitary representations of groups with involution, revealing deep connections to harmonic analysis and the theory of positive-definite functions.
-</p>
-
-<p>
-To our knowledge, no proof assistant has previously formalized any component of the Osterwalder–Schrader framework. The present formalization — defining the time reflection, encoding the positivity axiom, and constructing the OS Hilbert space as a concrete type — establishes a foundation for the formal verification of constructive quantum field theory.
-</p>
+<p>This module establishes the abstract architecture of reflection positivity in a proof assistant for the first time: the time reflection $\theta$ and its involutivity are fully proved; the reflection-positive form $B(f,g) = S_2(\theta f, g)$ is shown bilinear, symmetric, and positive semi-definite directly from the OS1 and OS2 axioms, yielding a verified pre-inner-product core; and the physical Hilbert space is built as a concrete completion-of-quotient type rather than a placeholder. The one piece of genuine dynamical content — the OS Hamiltonian as semigroup generator — remains beyond the current infrastructure and is carried as an explicit axiom, faithfully flagged here as an open problem. The path forward divides cleanly: building the semigroup-generator and spectral-theory libraries to discharge the Hamiltonian axiom, and, separately and far harder, constructing an interacting reflection-positive Schwinger functional for four-dimensional Yang–Mills, where the mass gap would emerge as the spectral gap of exactly this $H$.</p>
 
 <h2>References</h2>
-
 <ol>
-<li>K. Osterwalder and R. Schrader, <em>Axioms for Euclidean Green's Functions</em>, Comm. Math. Phys. <strong>31</strong> (1973), 83–112. <a href="https://doi.org/10.1007/BF01645738">doi:10.1007/BF01645738</a></li>
-<li>K. Osterwalder and R. Schrader, <em>Axioms for Euclidean Green's Functions II</em>, Comm. Math. Phys. <strong>42</strong> (1975), 281–305. <a href="https://doi.org/10.1007/BF01608978">doi:10.1007/BF01608978</a></li>
-<li>K.-H. Neeb and G. Ólafsson, <em>Reflection Positivity: A Representation Theoretic Perspective</em>, 2018. <a href="https://arxiv.org/abs/1802.09037">arXiv:1802.09037</a></li>
-<li>J. Glimm and A. Jaffe, <em>Quantum Physics: A Functional Integral Point of View</em>, 2nd ed., Springer, 1987. <a href="https://doi.org/10.1007/978-1-4612-4728-9">doi:10.1007/978-1-4612-4728-9</a></li>
-<li>B. Simon, <em>The $P(\phi)_2$ Euclidean (Quantum) Field Theory</em>, Princeton University Press, 1974. <a href="https://press.princeton.edu/books/paperback/9780691081441/the-pphi2-euclidean-quantum-field-theory">Princeton UP</a></li>
+<li>K. Osterwalder and R. Schrader, <em>Axioms for Euclidean Green's Functions</em>, Comm. Math. Phys. <strong>31</strong> (1973), 83–112. doi:10.1007/BF01645738. — Original formulation of the OS axioms, including reflection positivity (OS2).</li>
+<li>K. Osterwalder and R. Schrader, <em>Axioms for Euclidean Green's Functions II</em>, Comm. Math. Phys. <strong>42</strong> (1975), 281–305. doi:10.1007/BF01608978. — Reconstruction theorem and the OS Hilbert space construction (Thm 2.1).</li>
+<li>K.-H. Neeb and G. Ólafsson, <em>Reflection Positivity: A Representation Theoretic Perspective</em>, 2018. arXiv:1802.09037. — Modern treatment of reflection positivity from the representation-theory viewpoint.</li>
+<li>J. Glimm and A. Jaffe, <em>Quantum Physics: A Functional Integral Point of View</em> (2nd ed.), Springer, 1987. doi:10.1007/978-1-4612-4728-9. — Ch. 6: OS reconstruction, the physical Hilbert space, and the OS Hamiltonian (Thm 6.1.2).</li>
+<li>B. Simon, <em>The $P(\phi)_2$ Euclidean (Quantum) Field Theory</em>, Princeton University Press, 1974. — First rigorous construction using reflection positivity in two-dimensional scalar field theory.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

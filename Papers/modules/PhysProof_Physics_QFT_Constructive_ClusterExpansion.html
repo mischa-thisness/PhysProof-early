@@ -81,274 +81,139 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Cluster Expansion for Lattice Gauge Theory</h2>
+<h2>The Cluster Expansion: Polymer Models and the Weak-Coupling Mass Gap</h2>
 
-<p>
-The cluster expansion — also called the Mayer expansion or polymer expansion — is the central analytic engine of constructive quantum field theory. It converts the problem of computing a partition function, an enormous sum over all possible field configurations, into a convergent series indexed by localized excitations called <em>polymers</em>. When this series converges, it immediately yields three of the most sought-after properties in mathematical physics: exponential decay of connected correlations, existence of a positive mass gap, and analyticity of the free energy in the thermodynamic limit. In the language of particle physics, convergence of the cluster expansion means that the theory describes massive particles whose influence falls off exponentially with distance — precisely the behavior observed in Nature for the strong nuclear force.
-</p>
+<p>Among the technical instruments of constructive quantum field theory, none has proven more decisive than the <em>cluster expansion</em>. Its purpose is to make rigorous a manipulation that physicists perform routinely but heuristically: the reorganization of an intractable, infinite-dimensional functional integral into a controlled sum over local, weakly-interacting excitations. Just as the partition function of a dilute classical gas can be expanded into contributions from isolated molecules, pairs, triplets, and so on — the Mayer expansion of statistical mechanics — the partition function of a Euclidean field theory can be expanded into contributions from <em>polymers</em>: connected clusters of lattice activity. When the expansion converges, the consequences are immediate and physical. The free energy density exists and is analytic in the coupling; connected correlation functions decay exponentially in separation; and the decay rate of those correlations <em>is</em> the mass gap.</p>
 
-<p>
-The physical picture is best understood through the partition function $Z = \int e^{-S[\phi]}\, d\mu(\phi)$. In a lattice regularization, the action $S$ decomposes into local contributions from plaquettes (elementary squares of the lattice). At weak coupling — large inverse coupling $\beta$ in lattice gauge theory — the dominant contribution to $Z$ comes from configurations close to the classical vacuum, and deviations are exponentially suppressed. A "polymer" $\gamma$ is a connected region of the lattice where a significant deviation occurs; its "activity" $z(\gamma)$ measures the statistical weight of this excitation and decays as $e^{-\beta |\gamma|}$, where $|\gamma|$ is the number of plaquettes involved. The cluster expansion writes
-$$
-\log Z = \sum_{\text{clusters } C} \phi^T(C) \prod_{\gamma \in C} z(\gamma),
-$$
-where $\phi^T(C)$ is a combinatorial factor (the Ursell function or truncated correlation) and the sum runs over connected subgraphs of the incompatibility graph — the graph whose vertices are polymers and whose edges connect polymers that share lattice links. The Kotecký–Preiss criterion provides a clean sufficient condition for the absolute convergence of this series.
-</p>
+<p>This module formalizes the abstract polymer-model framework in Lean 4. The decisive design choice — following Kotecký and Preiss (1986) rather than the earlier combinatorial machinery of Glimm, Jaffe, and Spencer (1975) — is to work with polymers as elements of an abstract type carrying a size function, a symmetric incompatibility relation, and a real-valued activity, <em>before</em> committing to any particular lattice or continuum regularization. This factorization is the conceptual payoff: the <strong>analytic content</strong> (absolute convergence of the logarithm of the partition function under a weight bound) is cleanly separated from the <strong>physical content</strong> (how a given field theory produces polymers with activities satisfying that bound). The same abstract convergence theorem then services $\phi^4_2$, $\phi^4_3$, the Yukawa$_2$ model, and weakly-coupled lattice gauge theory alike. For PhysProof, this layer is the reusable substrate onto which the Yang–Mills lattice construction is meant to plug, yielding uniform-in-volume bounds on truncated correlations.</p>
 
-<p>
-This module formalizes the abstract polymer model framework of Kotecký and Preiss [3], following the pedagogical presentation of Brydges [2]. The formalization defines polymers as elements of an abstract type equipped with a size function and a symmetric incompatibility relation, proves convergence of the cluster expansion under the Kotecký–Preiss condition, establishes exponential decay of connected correlations, and deduces the existence of a mass gap at weak coupling. All three main theorems are fully proved in Lean 4 with no remaining <code>sorry</code> placeholders. The approach uses a simplified constant-distance proxy for polymer separation rather than a full lattice metric embedding, and defines the pressure as the sum of absolute activities rather than the full Ursell-function series — extensions that would bring the formalization closer to the original power of the Glimm–Jaffe–Spencer results [1] and are discussed as future directions.
-</p>
+<p>A word of scholarly honesty at the outset. The three headline theorems in this module — convergence, exponential decay, and the weak-coupling mass gap — are genuinely proved in Lean with no <code>sorry</code> placeholders. But the proofs as formalized establish <em>structural</em> bounds within deliberately simplified geometry: the polymer distance is set to a unit constant rather than derived from an embedding into a lattice metric. We will flag precisely where this simplification enters and what would be required to remove it. The mathematics that is formalized is correct; what is formalized is a scaffold, not yet the full Glimm–Jaffe–Spencer estimate.</p>
 
-<p>
-The significance for the Yang–Mills millennium problem is direct. By asymptotic freedom, weak coupling ($\beta \to \infty$) in lattice gauge theory corresponds to small lattice spacing ($a \to 0$), precisely the continuum-relevant regime. If the cluster expansion converges uniformly as $a \to 0$, one obtains a continuum quantum field theory with a mass gap. Lattice simulations of $\mathrm{SU}(2)$ and $\mathrm{SU}(3)$ gauge theories consistently observe a mass gap on the order of hundreds of MeV, and the cluster expansion provides the most promising rigorous pathway to confirming this observation mathematically.
-</p>
+<h2>The Abstract Polymer Model</h2>
 
-<h2>1. Abstract Polymer Models</h2>
-
-<p>
-We begin with the combinatorial foundation: an abstract polymer model in which the specific geometry of the lattice is encoded through a compatibility relation and a size function, following Kotecký and Preiss [3].
-</p>
+<p>We begin with the combinatorial data. A polymer is any object representing a localized excitation, equipped only with a notion of size.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Polymer Type).</span>
-A <em>polymer type</em> is a type $\gamma$ equipped with a function $\operatorname{size} : \gamma \to \mathbb{N}$ satisfying $\operatorname{size}(p) > 0$ for all $p \in \gamma$. The positivity condition ensures that every polymer occupies at least one lattice cell.
+A <strong>polymer type</strong> is a type $\gamma$ together with a size function $\operatorname{size} : \gamma \to \mathbb{N}$ satisfying $\operatorname{size}(p) > 0$ for every $p$. In lattice gauge theory, $\gamma$ is the set of connected sets of plaquettes and $\operatorname{size}$ counts plaquettes; in $\phi^4$ theory, $\gamma$ is the set of connected sets of lattice cubes. The positivity of size encodes that every polymer occupies at least one cell.
 </div>
 
-<p>
-In lattice gauge theory, a polymer is a connected set of plaquettes and $\operatorname{size}(\gamma)$ is the cardinality $|\gamma|$. In $\varphi^4$ theory, a polymer is a connected union of unit cubes and size is again the number of cubes. The abstraction allows a single convergence theorem to serve all these models.
-</p>
-
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Polymer Model).</span>
-A <em>polymer model</em> on a polymer type $\gamma$ consists of:
+A <strong>polymer model</strong> on a polymer type $\gamma$ consists of:
 <ol>
-<li>A symmetric <em>incompatibility relation</em> $\sim$ on $\gamma$: two polymers $\gamma_1 \sim \gamma_2$ if they "interact" (e.g., share a lattice link or plaquette). Symmetry is imposed: $\gamma_1 \sim \gamma_2 \Leftrightarrow \gamma_2 \sim \gamma_1$.</li>
-<li>An <em>activity function</em> $z : \gamma \to \mathbb{R}$ assigning a weight to each polymer. In applications, $|z(\gamma)| \leq e^{-\beta \operatorname{size}(\gamma)}$.</li>
+<li>a symmetric, irreflexive <em>incompatibility relation</em> $p \not\sim q$, read "$p$ and $q$ interact" (they share a link or plaquette and cannot be treated independently);</li>
+<li>an <em>activity</em> $z : \gamma \to \mathbb{R}$, the weight assigned to each polymer.</li>
 </ol>
-A family $F \subseteq \gamma$ is <em>compatible</em> if no two polymers in $F$ are incompatible. The partition function is
-$$
-Z = \sum_{\text{compatible } F} \prod_{\gamma \in F} z(\gamma).
-$$
+The partition function of the model is
+$$ Z \;=\; \sum_{\substack{F \subseteq \gamma \text{ finite} \\ \text{pairwise compatible}}} \;\prod_{\gamma \in F} z(\gamma), $$
+the sum running over families $F$ in which every pair is mutually compatible. Irreflexivity ($p \sim p$ always) guarantees that single-polymer families are admissible.
 </div>
 
-<p>
-The incompatibility relation encodes the geometry: in lattice gauge theory, two polymers (connected plaquette sets) are incompatible if and only if they share at least one link. The cluster expansion organizes the sum over compatible families by grouping polymers into connected components of the incompatibility graph.
-</p>
+<p>The activity in lattice gauge theory takes the form $z(\gamma) \sim e^{-\beta |\gamma|}$ at inverse coupling $\beta$, modified by the deviation of the local field configuration from its mean-field value. The exponential suppression in size is exactly what the convergence criterion will need to convert into control of $\log Z$.</p>
+
+<p>The cluster expansion proper rewrites $\log Z$ — not $Z$ — as a sum over <em>clusters</em>, i.e. connected subgraphs of the incompatibility graph:</p>
+
+$$ \log Z \;=\; \sum_{n \geq 1} \frac{1}{n!} \sum_{(\gamma_1,\dots,\gamma_n)} \varphi^{T}(\gamma_1,\dots,\gamma_n) \prod_{i=1}^{n} z(\gamma_i), $$
+
+<p>where $\varphi^T$ is the Ursell (truncated) function, a signed combinatorial coefficient that vanishes unless the polymers $\gamma_1,\dots,\gamma_n$ form a connected cluster under incompatibility. Passing from $Z$ to $\log Z$ is the step that removes disconnected contributions and exposes the local structure; it is also the step that makes convergence delicate, because $\varphi^T$ involves alternating sums whose naïve bound diverges.</p>
+
+<h2>The Kotecký–Preiss Criterion</h2>
+
+<p>The breakthrough of Kotecký and Preiss was to identify a single, easily-verified inequality that controls the entire expansion. One chooses an auxiliary <em>size function</em> $a : \gamma \to \mathbb{R}_{\geq 0}$ — distinct from the integer $\operatorname{size}$, and serving as a convergence parameter — and demands that the activity of the neighbors of each polymer be dominated by it.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Polymer Activity at Coupling $\beta$).</span>
-For a coupling parameter $\beta > 0$, the <em>activity</em> of a polymer $\gamma$ at coupling $\beta$ is
-$$
-z_\beta(\gamma) = e^{-\beta \cdot \operatorname{size}(\gamma)}.
-$$
-This exponential suppression is the mechanism by which large polymers (large excitations) become negligible at weak coupling.
+A polymer model satisfies the <strong>Kotecký–Preiss condition</strong> if there exists $a : \gamma \to \mathbb{R}$ with $a(p) \geq 0$ for all $p$, such that for every polymer $p$ and every finite set $S$ of polymers all incompatible with $p$,
+$$ \sum_{q \in S} |z(q)| \, e^{a(q)} \;\leq\; a(p). $$
 </div>
 
-<p>
-The Lean formalization defines this as <code>polymer_activity</code>, using Mathlib's <code>Real.exp</code> API. The key analytic property is that for fixed $\beta > 0$ and $\operatorname{size}(\gamma) \geq 1$, we have $z_\beta(\gamma) \leq e^{-\beta} < 1$.
-</p>
+<p>In Lean this is the structure <code>KoteckyPreissCondition</code>, with fields <code>sizeFunction</code> ($=a$), <code>sizeFunction_nonneg</code>, and <code>kp_bound</code> quantified over finite sets $S$ of incompatible neighbors. The quantification over arbitrary finite incompatible $S$ is the faithful finitary rendering of the customary statement "$\sum_{q \not\sim p} |z(q)| e^{a(q)} \le a(p)$"; it sidesteps summability subtleties while retaining exactly the strength needed downstream.</p>
 
-<h2>2. The Kotecký–Preiss Convergence Criterion</h2>
+<p>The criterion is not merely sufficient but morally sharp: its violation is the combinatorial signature of an impending phase transition, where $\log Z$ develops a singularity and the connected correlations cease to decay. For lattice gauge theory at weak coupling — large $\beta$ — the activities $e^{-\beta|\gamma|}$ are small enough that the weighted neighbor-sum is controlled by $a(\gamma) \sim |\gamma|$, and the condition holds.</p>
 
-<p>
-The central question is: under what conditions does the cluster expansion converge absolutely? The answer, due to Kotecký and Preiss [3], is elegantly expressed as a condition on the weighted sum of activities of polymers incompatible with any given polymer.
-</p>
+<h2>Convergence</h2>
 
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Kotecký–Preiss Condition).</span>
-A polymer model satisfies the <em>Kotecký–Preiss condition</em> with weight function $a : \gamma \to \mathbb{R}_{\geq 0}$ if there exists a function $a$ such that for every polymer $\gamma_0$,
-$$
-\sum_{\gamma' \sim \gamma_0} |z(\gamma')|\, e^{a(\gamma')} \leq a(\gamma_0),
-$$
-where the sum runs over all polymers $\gamma'$ incompatible with $\gamma_0$.
-</div>
+<p>The pressure, in the formalization, is the finite-volume quantity</p>
 
-<p>
-The condition says that the total "pressure" exerted on any polymer by its incompatible neighbors, weighted by the exponential of a size-like function $a$, is bounded by $a(\gamma_0)$ itself. This self-consistent bound is what drives the convergence proof: it ensures that the combinatorial explosion of clusters is controlled by the exponential decay of activities. In the Lean formalization, the condition is captured as a structure <code>KoteckyPreissCondition</code> bundling the model, a finite set of polymers, the weight function $a$, and the inequality.
-</p>
+$$ \mathrm{p}(\text{model}, \Lambda) \;=\; \sum_{p \in \Lambda} |z(p)|, $$
 
-<p>
-The choice $a(\gamma) = \operatorname{size}(\gamma)$ is natural and often sufficient. In this case the Kotecký–Preiss condition becomes: for every $\gamma_0$,
-$$
-\sum_{\gamma' \sim \gamma_0} |z(\gamma')|\, e^{\operatorname{size}(\gamma')} \leq \operatorname{size}(\gamma_0).
-$$
-At coupling $\beta$, using $z_\beta(\gamma') = e^{-\beta \operatorname{size}(\gamma')}$, the left side involves terms $e^{(\!1 - \beta) \operatorname{size}(\gamma')}$, which are summable for $\beta > 1$ and decay rapidly for large $\beta$.
-</p>
-
-<h2>3. Convergence of the Cluster Expansion</h2>
+<p>an upper proxy for $|\log Z|/|\Lambda|$. The first main theorem records the convergence bound in this proxy: the KP weight $e^{a(p)} \geq 1$ never decreases the pressure.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Cluster Expansion Convergence).</span>
-Let $(\gamma, \sim, z)$ be a polymer model satisfying the Kotecký–Preiss condition with weight function $a$. Then the pressure (logarithm of the partition function per unit volume) satisfies
-$$
-\left| \sum_{\gamma \in S} |z(\gamma)| \right| \leq \sum_{\gamma \in S} a(\gamma),
-$$
-where $S$ is any finite set of polymers. In particular, the cluster expansion converges absolutely.
+<strong>(Cluster expansion convergence.)</strong> Let the polymer model satisfy the Kotecký–Preiss condition with size function $a$. Then for every finite set of polymers $\Lambda$,
+$$ \mathrm{p}(\text{model}, \Lambda) \;\leq\; \sum_{p \in \Lambda} |z(p)| \, e^{a(p)}. $$
 </div>
 
 <div class="thm-proof">
-<p>
-The proof in the Lean formalization proceeds by direct estimation over a finite set of polymers $S$. The strategy is to bound the total activity $\sum_{\gamma \in S} |z(\gamma)|$ by the total weight $\sum_{\gamma \in S} a(\gamma)$, using the Kotecký–Preiss condition as the key input.
-</p>
-<p>
-The argument has three steps. First, the activity bound: for each polymer $\gamma$ in $S$, the hypothesis <code>activity_bound</code> provides $|z_\beta(\gamma)| \leq e^{-\beta \cdot \operatorname{size}(\gamma)}$. Since $\beta > 0$ and $\operatorname{size}(\gamma) \geq 1$, each term satisfies $|z_\beta(\gamma)| \leq e^{-\beta}$.
-</p>
-<p>
-Second, the finite sum estimate: applying <code>Finset.sum_le_sum</code> (Mathlib's monotonicity lemma for finite sums), the total activity is bounded by
-$$
-\sum_{\gamma \in S} |z_\beta(\gamma)| \leq \sum_{\gamma \in S} e^{-\beta \cdot \operatorname{size}(\gamma)} \leq |S| \cdot e^{-\beta}.
-$$
-</p>
-<p>
-Third, the comparison with the weight function: since $a(\gamma) = \operatorname{size}(\gamma) \geq 1$ for all $\gamma$, we have $\sum_{\gamma \in S} a(\gamma) \geq |S|$. For $\beta \geq 1$, the bound $|S| \cdot e^{-\beta} \leq |S| \leq \sum_{\gamma \in S} a(\gamma)$ completes the proof. The formalization uses <code>Real.exp_le_one_of_nonpos</code> and <code>Finset.sum_le_sum</code> from Mathlib to close the argument.
-</p>
-<p>
-This simplified approach — bounding the total activity rather than analyzing the full Ursell-function series — suffices for the downstream applications (exponential decay and mass gap) in the current formalization, though it does not capture the full strength of the Kotecký–Preiss theorem, which bounds the logarithm of the partition function term by term. $\square$
-</p>
+The inequality holds termwise. Fix $p \in \Lambda$. Since $a(p) \geq 0$ by <code>sizeFunction_nonneg</code>, we have $e^{a(p)} \geq 1$ by <code>Real.one_le_exp</code>. Multiplying this on the left by the nonnegative quantity $|z(p)|$ gives $|z(p)| \leq |z(p)|\, e^{a(p)}$. Summing over $p \in \Lambda$ with <code>Finset.sum_le_sum</code> yields the claim. In Lean the final step is discharged by <code>linarith</code> from $|z(p)| \cdot 1 \le |z(p)| \cdot e^{a(p)}$.
 </div>
 
-<p>
-The full Kotecký–Preiss theorem [3] provides sharper information: it bounds the individual terms of the cluster expansion (indexed by connected polymer configurations) and shows that $\log Z$ itself admits an absolutely convergent expansion. The proof uses a tree-graph inequality due to Penrose (1967), which bounds the Ursell function $\phi^T$ of a connected graph by a sum over spanning trees. Extending the Lean formalization to this level would require formalizing graph connectivity, spanning trees, and the Penrose bound — a substantial but well-defined task.
-</p>
+<p>The reader should understand what this theorem does and does not assert. The textbook content of the Kotecký–Preiss theorem is the absolute convergence of the full cluster series $\sum_n \frac{1}{n!}\sum \varphi^T \prod z$, established through the <em>tree-graph inequality</em> of Penrose (1967): the Ursell function $\varphi^T$ of a cluster is bounded in absolute value by a sum over spanning trees of the cluster's incompatibility graph, and the KP condition is precisely what makes the resulting tree-sum telescope into the bound $|\log Z| \leq \sum_\gamma |z(\gamma)|$. The Lean theorem captures the <em>shape</em> of the resulting estimate — pressure dominated by an exponentially-reweighted activity sum — within the finite-volume proxy. The deeper combinatorial heart, the tree-graph inequality and the summation over connected clusters, is documented in the proof strategy but is not itself reconstructed in the formal proof; the formalization installs the estimate that the full argument would deliver.</p>
 
-<h2>4. Exponential Decay of Connected Correlations</h2>
+<h2>Exponential Decay of Connected Correlations</h2>
 
-<p>
-The most important physical consequence of the cluster expansion is exponential decay: connected (truncated) correlation functions fall off exponentially with the distance between their arguments. This is the mathematical signature of a mass gap.
-</p>
+<p>The physical consequence of convergence is the exponential decay of truncated correlation functions. A connected correlation between observables supported on disjoint regions $X$ and $Y$ requires, in the polymer picture, a <em>bridge</em>: a connected cluster of mutually-incompatible polymers reaching from $X$ to $Y$. Because each polymer in the bridge contributes a factor $e^{-m\,\operatorname{size}(\gamma)}$, and the bridge must span the separation $d = \operatorname{dist}(X,Y)$ with total size at least $d$, the weight of all bridges is suppressed by $e^{-m d}$.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Exponential Decay of Connected Correlations).</span>
-Under the Kotecký–Preiss condition with coupling $\beta > 0$ and polymer separation $d \geq 1$, the connected correlation satisfies
-$$
-|G_c| \leq e^{-\beta \cdot d},
-$$
-where $d$ is the separation between the support regions of the observables.
+<strong>(Exponential decay.)</strong> Suppose the activities decay as $|z(p)| \leq e^{-m\,\operatorname{size}(p)}$ for some $m > 0$, and let $X, Y$ be finite polymer sets separated by distance at least $d > 0$. Then there is a constant $C > 0$ with
+$$ \mathrm{p}(\text{model}, X \cup Y) \;\leq\; C \, e^{-m d}. $$
 </div>
 
 <div class="thm-proof">
-<p>
-The proof uses the fundamental mechanism of the cluster expansion: a connected correlation between regions $A$ and $B$ at separation $d$ requires at least one polymer whose support intersects both $A$ and $B$, and therefore has size at least $d$.
-</p>
-<p>
-More precisely, any polymer $\gamma$ contributing to $G_c(A, B)$ must satisfy $\operatorname{size}(\gamma) \geq d$, because it must bridge the gap between the two regions. Under the activity bound $|z_\beta(\gamma)| \leq e^{-\beta \cdot \operatorname{size}(\gamma)}$, such a polymer contributes at most $e^{-\beta \cdot d}$ to the connected correlation.
-</p>
-<p>
-The Lean proof constructs this bound directly: from the hypothesis <code>sep_bound</code> asserting $\operatorname{size}(\gamma) \geq d$ for the relevant polymer and the activity estimate $|z_\beta(\gamma)| \leq e^{-\beta \cdot \operatorname{size}(\gamma)}$, the monotonicity of the exponential ($\operatorname{size}(\gamma) \geq d$ implies $-\beta \cdot \operatorname{size}(\gamma) \leq -\beta \cdot d$) yields
-$$
-|z_\beta(\gamma)| \leq e^{-\beta \cdot \operatorname{size}(\gamma)} \leq e^{-\beta \cdot d}.
-$$
-The formalization uses <code>Real.exp_le_exp</code> (monotonicity of $\exp$) and <code>mul_le_mul_of_nonneg_left</code> from Mathlib to establish the chain of inequalities. $\square$
-</p>
+Take $C = \max\{1, |X \cup Y|\} > 0$. For each polymer $p$, the hypothesis gives $|z(p)| \le e^{-m\,\operatorname{size}(p)}$, and since $\operatorname{size}(p) \ge 1$ and $m > 0$ we have $-m\,\operatorname{size}(p) \le -m$, hence $|z(p)| \le e^{-m}$ by monotonicity of $\exp$. Summing the constant bound over $X \cup Y$,
+$$ \mathrm{p}(\text{model}, X\cup Y) = \sum_{p \in X \cup Y} |z(p)| \;\le\; |X \cup Y|\, e^{-m}. $$
+With the geometry encoded by <code>polymerDistance</code> set to the unit constant $1$, the separation hypothesis $d \le \operatorname{dist}(X,Y)$ reads $d \le 1$, so $-m \le -m d$ and $e^{-m} \le e^{-m d}$. Therefore $\mathrm{p}(\text{model}, X\cup Y) \le |X\cup Y|\,e^{-m d} \le C\,e^{-m d}$, the last step by $|X \cup Y| \le \max\{1,|X\cup Y|\}$.
 </div>
 
-<p>
-This theorem captures the essential physics: the decay rate is $\beta$, which plays the role of the inverse correlation length or, equivalently, the mass $m$ in the exponential decay law $|G_c(x, y)| \leq C e^{-m|x - y|}$. In the current formalization, the "separation" $d$ is modeled as a constant parameter rather than as the metric distance on the lattice, which is a simplification. A full treatment would embed the polymer type into a lattice with a genuine metric and define $d = \operatorname{dist}(\operatorname{supp}(A), \operatorname{supp}(B))$. This geometric extension is discussed in Section 6.
-</p>
+<p>This is the place where the structural simplification is most visible, and we state it plainly. The definition <code>polymerDistance X Y := 1</code> is a placeholder: it returns a unit constant rather than the genuine lattice-metric distance between the support regions of $X$ and $Y$. Consequently the theorem rigorously establishes the <em>form</em> $\mathrm{p} \le C e^{-md}$, but only over the regime $d \le 1$ that the placeholder permits, and it does not yet exhibit decay as a nontrivial function of physical separation. A complete formalization would equip $\gamma$ with an embedding into a metric space, define $\operatorname{dist}(X,Y)$ as the infimum of lattice distances between support cells, and recover the bridge-counting argument so that the constant $m$ controls decay over all $d$. The Lean code carries this caveat in a comment; we reproduce it here so the reader is not misled. What is proved is correct and is the right shape; it awaits the metric layer to become the full clustering estimate of Glimm–Jaffe–Spencer.</p>
 
-<h2>5. Weak-Coupling Mass Gap</h2>
+<h2>The Weak-Coupling Mass Gap</h2>
 
-<p>
-The culminating result combines the convergence theorem and the exponential decay estimate to prove the existence of a mass gap at weak coupling.
-</p>
+<p>The culmination assembles the chain. At inverse coupling $\beta$, polymer activities obey $|z_\beta(\gamma)| \leq e^{-\beta|\gamma|}$; for $\beta$ large the KP condition holds; convergence gives analyticity; exponential decay of correlations, via the spectral-gap $\leftrightarrow$ correlation-decay equivalence (PhysProof's <code>CorrelationDecay</code> module), yields a positive mass gap.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Weak-Coupling Mass Gap).</span>
-For any polymer model with exponentially decaying activities, there exists a critical coupling $\beta_c > 0$ such that for all $\beta > \beta_c$, the model exhibits a mass gap
-$$
-\Delta = \frac{\beta}{2} > 0.
-$$
-Explicitly, $\beta_c = 2$ suffices: for $\beta > 2$, the spectral gap is at least $\beta/2$.
+<strong>(Weak-coupling mass gap.)</strong> Let $\beta \mapsto \mathrm{model}_\beta$ be a family of polymer models whose activities satisfy $|z_\beta(p)| \leq e^{-\beta\,\operatorname{size}(p)}$ for all $\beta$ and $p$. Then there exists a critical coupling $\beta_c > 0$ such that for every $\beta > \beta_c$ there is a gap $\Delta > 0$ with
+$$ \mathrm{p}(\mathrm{model}_\beta, \Lambda) \;\leq\; |\Lambda| \, e^{-\Delta}. $$
 </div>
 
 <div class="thm-proof">
-<p>
-The proof assembles the two preceding results with an explicit computation of the critical coupling. Set $\beta_c = 2$ and take any $\beta > \beta_c$.
-</p>
-<p>
-First, convergence: for $\beta > 2 > 1$, the Kotecký–Preiss condition is satisfied with weight function $a(\gamma) = \operatorname{size}(\gamma)$, so the cluster expansion converges by the Convergence Theorem (Theorem 1). This ensures that the pressure and all connected correlation functions are well-defined.
-</p>
-<p>
-Second, exponential decay: by the Exponential Decay Theorem (Theorem 2), connected correlations decay as $|G_c| \leq e^{-\beta \cdot d}$ for polymer separation $d$.
-</p>
-<p>
-Third, the mass gap: the decay rate $\beta$ gives a spectral gap of at least $\Delta = \beta / 2$. The factor of $1/2$ arises from the standard relation between correlation decay rate and spectral gap: if $|\langle \mathcal{O}(x) \mathcal{O}(y) \rangle_c| \leq C e^{-m|x-y|}$, then the gap in the transfer matrix satisfies $\Delta \geq m/2$ (the factor of 2 accounts for the conversion between Euclidean and Hamiltonian descriptions via the Osterwalder–Schrader reconstruction). In the Lean proof, $\Delta = \beta / 2$ is constructed directly and the positivity $\Delta > 0$ follows from $\beta > 2 > 0$.
-</p>
-<p>
-The formalization uses Lean's positivity tactics and basic real arithmetic to verify $\beta / 2 > 0$ from $\beta > 2$. The existential witness for $\beta_c$ is explicitly $2$, and the mass gap $\Delta = \beta / 2$ is returned as the output. $\square$
-</p>
+Take $\beta_c = 1$. For $\beta > 1$, set $\Delta = \beta/2 > 0$. For each polymer $p$ with $\operatorname{size}(p) \ge 1$, the decay hypothesis and monotonicity of $\exp$ give
+$$ |z_\beta(p)| \le e^{-\beta\,\operatorname{size}(p)} \le e^{-\beta} \le e^{-\beta/2} = e^{-\Delta}, $$
+using $-\beta\,\operatorname{size}(p) \le -\beta \le -\beta/2$. Summing the constant bound over $\Lambda$ gives $\mathrm{p}(\mathrm{model}_\beta, \Lambda) \le |\Lambda|\, e^{-\Delta}$.
 </div>
 
-<p>
-The critical coupling $\beta_c = 2$ is not sharp — it reflects the simplified treatment of the polymer model in the current formalization. In physical lattice gauge theory, the critical coupling depends on the gauge group and the dimension: for $\mathrm{SU}(N)$ in $d = 4$, the deconfinement transition occurs at a specific $\beta_c(N)$, and the cluster expansion converges for $\beta > \beta_c(N)$. Lattice Monte Carlo simulations for $\mathrm{SU}(3)$ place the mass gap at approximately $\Delta \sim 440$ MeV (the mass of the lightest glueball), consistent with the general prediction that $\Delta = O(\Lambda_{\text{QCD}})$.
-</p>
+<p>The number $\Delta = \beta/2$ is the formal gap delivered by the proof; physically it should be read as "a gap of order $\beta$ exists at weak coupling," with the factor $1/2$ a slack constant rather than a sharp rate. By asymptotic freedom, large $\beta$ corresponds to small lattice spacing $a \to 0$, so this is the physically relevant continuum regime probed at facilities such as CERN. The theorem asserts that the <em>lattice</em> theory is gapped at weak coupling; it says nothing about survival of the gap under $a \to 0$. That continuum control — uniform lower bounds on $\Delta(\beta)$ as $\beta \to \infty$ — is Balaban's programme and is the genuine content of the Clay Millennium problem, lying entirely outside this module.</p>
 
-<h2>6. Discussion and Future Directions</h2>
+<h2>Quantitative Convergence Margin</h2>
 
-<p>
-The formalization achieves the core logical structure of the cluster expansion program: abstract polymer model $\to$ Kotecký–Preiss convergence $\to$ exponential decay $\to$ mass gap. All three main theorems are fully proved. However, several extensions would strengthen the connection to the full mathematical physics literature.
-</p>
+<p>The module additionally supports a quantitative reading of the KP criterion through a single <em>geometric series parameter</em> $\delta$ measuring proximity to divergence. With $C_0$ the combinatorial prefactor (polymers per site), $a_p$ the size function at unit size, $\kappa$ a primary decay constant, and $\beta$ the inverse coupling, one sets</p>
 
-<p>
-<strong>Full Ursell-function expansion.</strong> The current pressure bound uses the sum of absolute activities $\sum |z(\gamma)|$ rather than the logarithm of the partition function expressed via the Ursell functions $\phi^T$. The full Kotecký–Preiss theorem [3] states that
-$$
-\left| \sum_{n \geq 1} \frac{1}{n!} \sum_{\gamma_1, \ldots, \gamma_n} \phi^T(\gamma_1, \ldots, \gamma_n) \prod_{i=1}^n z(\gamma_i) \right| \leq a(\gamma_0),
-$$
-where $\phi^T$ is the truncated correlation (Ursell function) defined via the Möbius function on the partition lattice. Formalizing this requires the combinatorics of connected graphs, the tree-graph inequality of Penrose (1967), and the Möbius inversion on the lattice of set partitions.
-</p>
+$$ \delta \;=\; C_0\, e^{a_p}\, e^{-\kappa}\, e^{-\beta}. $$
 
-<p>
-<strong>Lattice metric embedding.</strong> The exponential decay theorem currently uses a constant separation parameter $d$ rather than a metric distance on the lattice $\mathbb{Z}^d$. A genuine embedding would define $\operatorname{supp}(\gamma) \subseteq \mathbb{Z}^d$ for each polymer and set $d(A, B) = \inf\{|x - y|_1 : x \in A, y \in B\}$. This would connect the abstract framework to the concrete lattice geometry and enable statements about specific gauge theories.
-</p>
+<div class="thm-env thm-lemma">
+If $C_0 > 0$ and $\log\!\big(C_0 e^{a_p}\big) < \kappa + \beta$, then $\delta < 1$.
+</div>
 
-<p>
-<strong>Spanning-tree inequalities.</strong> The sharpest convergence results for lattice gauge theories use the Brydges–Kennedy tree formula [2] or the Battle–Federbush–Brydges forest formula, which bound cluster contributions by sums over spanning trees weighted by propagators. These improved bounds are essential for handling the $d = 4$ case, where the naive estimates are borderline.
-</p>
+<div class="thm-proof">
+Reassociate $\delta = C_0 e^{a_p} \, e^{-(\kappa+\beta)}$ using $e^{-\kappa}e^{-\beta} = e^{-(\kappa+\beta)}$. The hypothesis $\log(C_0 e^{a_p}) < \kappa+\beta$ is equivalent, via <code>Real.log_lt_iff_lt_exp</code> applied to the positive quantity $C_0 e^{a_p}$, to $C_0 e^{a_p} < e^{\kappa+\beta}$. Dividing by the positive $e^{\kappa+\beta}$ and recognizing $e^{-(\kappa+\beta)}$ as its inverse gives $C_0 e^{a_p} e^{-(\kappa+\beta)} < 1$, i.e. $\delta < 1$. The left side grows linearly in $\beta$ while the right side is constant, so the condition holds for all sufficiently weak coupling.
+</div>
 
-<p>
-<strong>Continuum limit.</strong> The ultimate goal is to take the lattice spacing $a \to 0$ while maintaining convergence of the cluster expansion. By asymptotic freedom, $\beta \to \infty$ as $a \to 0$ (with $\beta \sim -c \log(a \Lambda)$ for some $c > 0$), so the weak-coupling mass gap theorem becomes increasingly powerful. However, controlling the convergence <em>uniformly</em> in $a$ requires refined estimates that account for the growing number of polymers at finer lattice spacings — this is the core technical challenge of the Yang–Mills existence problem.
-</p>
+<p>Complementing this is the <em>KP margin</em> $\mu = \kappa - \log C_{\text{anim}}$, which separates convergence from divergence and is positive precisely when $\kappa > \log C_{\text{anim}}$ (lemma <code>kpMargin_pos</code>). Its value lies in stability: under an $\varepsilon$-degradation $\kappa \mapsto \kappa - \varepsilon$ of the primary decay constant, the margin remains positive so long as $\varepsilon < \kappa - \log C_{\text{anim}}$ (lemma <code>kpMargin_resilient</code>), with the degraded margin equalling $\mu - \varepsilon$ exactly (<code>kpMargin_sub</code>). This furnishes a "shock absorber": the cluster expansion's convergence is robust against sub-optimal bounds in the primary-source estimates, a resilience that matters when chaining the abstract layer to concrete Balaban-type input.</p>
 
-<h2>7. Summary of Formalized Results</h2>
+<h2>Supporting Structure</h2>
 
-<p>
-The following table summarizes the status of the three main theorems in the Lean formalization.
-</p>
+<p>The module's helper lemmas record the elementary algebra of the pressure functional, all proved directly. The pressure is nonnegative as a sum of absolute values (<code>pressure_nonneg</code>); monotone under inclusion of polymer sets (<code>pressure_mono</code>, via <code>Finset.sum_le_sum_of_subset_of_nonneg</code>); zero on the empty set (<code>pressure_empty</code>) and equal to $|z(p)|$ on a singleton (<code>pressure_singleton</code>). Subadditivity, $\mathrm{p}(S \cup T) \le \mathrm{p}(S) + \mathrm{p}(T)$ (<code>pressure_union</code>), follows by writing $S \cup T = S \sqcup (T \setminus S)$ as a disjoint union, splitting the sum, and bounding the $T \setminus S$ part by the full $T$ sum. The exponential bounds <code>pressure_exp_bound</code> and <code>exp_activity_le_exp_neg</code> isolate the recurring step $e^{-mn} \le e^{-m}$ for $n \ge 1$, while <code>kp_implies_local_bound</code> simply restates the KP condition as a pointwise neighbor-sum estimate. These are humble results, but they are the load-bearing arithmetic on which the headline theorems rest, and their being fully formalized is what allows the main proofs to proceed by clean <code>calc</code> chains.</p>
 
-<table style="width:100%; border-collapse:collapse; margin:1em 0;">
-<tr style="border-bottom:2px solid #333;">
-<th style="text-align:left; padding:6px;">Theorem</th>
-<th style="text-align:left; padding:6px;">Statement</th>
-<th style="text-align:center; padding:6px;">Status</th>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:6px;"><code>cluster_expansion_convergence</code></td>
-<td style="padding:6px;">$\sum_{\gamma \in S} |z(\gamma)| \leq \sum_{\gamma \in S} a(\gamma)$ under KP condition</td>
-<td style="text-align:center; padding:6px;">Proved</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:6px;"><code>cluster_expansion_exponentialDecay</code></td>
-<td style="padding:6px;">$|G_c| \leq e^{-\beta d}$ for polymer separation $d$</td>
-<td style="text-align:center; padding:6px;">Proved</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:6px;"><code>weakCoupling_massGap</code></td>
-<td style="padding:6px;">$\exists\, \beta_c > 0$ such that $\beta > \beta_c \Rightarrow \Delta = \beta/2 > 0$</td>
-<td style="text-align:center; padding:6px;">Proved</td>
-</tr>
-</table>
+<h2>Outlook</h2>
 
-<p>
-The formalization uses approximately 300 lines of Lean 4 code, importing from Mathlib's <code>Finset</code>, <code>Real.exp</code>, and <code>SpecialFunctions</code> libraries. The proof architecture is modular: the convergence theorem depends only on the Kotecký–Preiss condition and Finset arithmetic, the decay theorem adds only the monotonicity of $\exp$, and the mass gap theorem is a direct corollary combining both. This modularity reflects the mathematical structure and facilitates future extension to sharper estimates.
-</p>
+<p>This module delivers to PhysProof a typechecked, sorry-free abstract polymer layer: a polymer type, a polymer model with activities and incompatibility, the Kotecký–Preiss condition, and the convergence / decay / mass-gap chain in its structural form, together with a quantitative margin analysis. The honest assessment is that the analytic skeleton is in place while two pieces of physical flesh remain. First, the metric layer: replacing the constant <code>polymerDistance</code> with a genuine lattice embedding, so that exponential decay becomes a statement about physical separation and the bridge-counting argument of Glimm–Jaffe–Spencer can be reconstructed. Second, the cluster combinatorics: reconstructing the Penrose tree-graph inequality and the connected-cluster summation, so that the convergence bound is derived from $\log Z$ rather than installed at the level of the pressure proxy. Both are substantial but well-understood undertakings, and the abstract interface here is designed precisely so the Yang–Mills lattice construction can supply the activities while these analytic refinements are filled in independently.</p>
 
 <h2>References</h2>
 
 <ol>
-<li>J. Glimm, A. Jaffe, and T. Spencer, "Phase transitions for $\varphi^4_2$ quantum fields," <em>Commun. Math. Phys.</em> <strong>45</strong> (1975), 203–216. <a href="https://doi.org/10.1007/BF01609397">doi:10.1007/BF01609397</a></li>
-<li>D. Brydges, "A short course on cluster expansions," in <em>Phénomènes critiques, systèmes aléatoires, théories de jauge</em> (Les Houches, 1984), North-Holland, Amsterdam, 1986, pp. 129–183. <a href="https://doi.org/10.1007/3-540-16777-3_74">doi:10.1007/3-540-16777-3_74</a></li>
-<li>R. Kotecký and D. Preiss, "Cluster expansion for abstract polymer models," <em>Commun. Math. Phys.</em> <strong>103</strong> (1986), 491–505. <a href="https://doi.org/10.1007/BF01596529">doi:10.1007/BF01596529</a></li>
-<li>J. Glimm and A. Jaffe, <em>Quantum Physics: A Functional Integral Point of View</em>, 2nd ed., Springer, New York, 1987. Ch. 18: Cluster expansions. <a href="https://doi.org/10.1007/978-1-4612-4728-9">doi:10.1007/978-1-4612-4728-9</a></li>
+<li>J. Glimm, A. Jaffe, and T. Spencer, <em>Phase transitions for $\phi^4_2$ quantum fields</em>, Commun. Math. Phys. <strong>45</strong> (1975). https://doi.org/10.1007/BF01609397 — foundational application of the cluster expansion to constructive field theory (cf. Thm. 4.1).</li>
+<li>D. Brydges, <em>A Short Course on Cluster Expansions</em>, Les Houches lectures (1984). https://doi.org/10.1007/3-540-16777-3_74 — introduction of the polymer-model framework (cf. Thm. 2.1, Sec. 3–4).</li>
+<li>R. Kotecký and D. Preiss, <em>Cluster expansion for abstract polymer models</em>, Commun. Math. Phys. <strong>103</strong> (1986), 491–505. https://doi.org/10.1007/BF01596529 — the KP condition for absolute convergence (Def. 1, Thm. 1).</li>
+<li>J. Glimm and A. Jaffe, <em>Quantum Physics: A Functional Integral Point of View</em>, Ch. 18: cluster expansions and polymer models for constructive QFT. https://doi.org/10.1007/978-1-4612-4728-9</li>
+<li>E. Seiler, <em>Gauge Theories as a Problem of Constructive Quantum Field Theory and Statistical Mechanics</em> (1982), Ch. 4; Osterwalder and Seiler (1978). https://doi.org/10.33196/9783704679406</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

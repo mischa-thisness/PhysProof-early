@@ -81,224 +81,138 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Quantum Cloning Bounds: From the No-Cloning Theorem to the Bužek-Hillery Ceiling and its Experimental Saturation</h2>
+<h2>Quantum Cloning Bounds: From the No-Cloning Theorem to the Bužek–Hillery Ceiling and Its Experimental Saturation</h2>
 
-<p>Among the deepest structural results of quantum mechanics, the <em>no-cloning theorem</em> of Wootters, Zurek, and Dieks occupies a privileged place: it is at once a one-line linear-algebraic consequence of unitarity and the cornerstone of all of quantum cryptography. It asserts that no physical device — no matter how cleverly engineered — can produce two perfect copies of an unknown quantum state. This impossibility is what makes BB84 quantum key distribution unconditionally secure: an eavesdropper who intercepts a qubit cannot duplicate it for later measurement without disturbing it, leaving a statistical fingerprint in the qubit error rate.</p>
+<p>One of the sharpest dividing lines between classical and quantum information is a deceptively simple impossibility: you cannot make a faithful copy of an unknown quantum state. A page of text, a song, a genome can be duplicated arbitrarily many times at negligible cost; an unknown qubit cannot be duplicated even once. This is the <em>no-cloning theorem</em>, proved independently by Wootters and Zurek and by Dieks in 1982, and it is not a statement about engineering limitations or noisy hardware. It is a structural consequence of the linearity of quantum mechanics, as rigid as energy conservation. The same fact that forbids cloning is what makes quantum key distribution unconditionally secure: an eavesdropper who intercepts the carrier qubits of a BB84 exchange cannot copy them to read at leisure, and any attempt to extract information leaves an irreducible disturbance that the legitimate parties detect as an elevated error rate.</p>
 
-<p>Yet the no-cloning theorem is sharply binary — it forbids <em>perfect</em> cloning. The physically and informationally interesting question is: how well can a quantum machine <em>approximately</em> copy an unknown state? Bužek and Hillery answered this in 1996 with an explicit three-qubit unitary network whose two output marginals each have average fidelity $F = 5/6 \approx 0.8333$ with the input. Werner (1998) and Bruß-Ekert-Macchiavello (1998) then proved this bound is <em>optimal</em>: no universal $1 \to 2$ cloner, however exotic, can exceed it. The Bužek-Hillery ceiling and its $1 \to N$ generalization $F_{\text{univ}}(1 \to N) = (N+1)/(2N+1)$ are now classical theorems of quantum information theory.</p>
+<p>This module formalizes the no-cloning result and, more interestingly, its quantitative refinement. If perfect copying is forbidden, one is led to ask the natural follow-up question: how good can an <em>approximate</em> copy be? Bužek and Hillery answered this in 1996 by constructing an explicit "universal quantum copying machine" and conjecturing that its average fidelity of $5/6 \approx 0.8333$ is the best any state-independent cloner can do. Werner (1998), together with Bruß, Ekert and Macchiavello (1998), proved the conjecture and extended it to arbitrary numbers of copies. The PhysProof file <code>QuantumCloningTest.lean</code> encodes these theoretical ceilings as formal <code>Measurement</code> objects and confronts them with three landmark experiments — single-photon parametric cloning, three-qubit NMR cloning, and optical phase-covariant cloning — each occupying a distinct regime against the theoretical wall.</p>
 
-<p>This module of PhysProof, <code>PhysProof/Validation/QuantumCloningTest.lean</code>, formalizes four cloning-fidelity benchmarks: the Bužek-Hillery $5/6$ ceiling itself, and three landmark experiments — Lamas-Linares (Science 2002, parametric down-conversion photons), Cummins <em>et al.</em> (PRL 2002, three-qubit NMR), and Sciarrino &amp; De Martini (PRA 2005, $1 \to 3$ phase-covariant cloning). All four entries are dimensionless probability ratios; all theorems are closed by <code>norm_num</code> after <code>simp</code> unfolding. Zero <code>sorry</code>s, zero axioms beyond the kernel. The file connects the theoretical cloning ceiling to the QKD-security architecture formalized in <code>InformationTheoryBenchmarksTest.lean</code>.</p>
+<p>The honest scope of the Lean development should be stated at the outset. This is a <em>validation</em> file: it does not reconstruct Werner's variational optimization or build the Bužek–Hillery unitary from gates inside Lean. Instead it formalizes the numerical bounds, packages the experimental data as <code>TestablePrediction</code> structures, and proves consistency theorems and Popper-style falsifiers tying measured fidelities to the theoretical ceiling. All declarations typecheck with zero <code>sorry</code> and zero axioms beyond Lean's kernel. The mathematical depth therefore lives in the cross-referenced experimental coupling and in the clean logical structure of the falsifier, not in a from-scratch derivation of the optimal cloner.</p>
 
-<h2>1. The No-Cloning Theorem and its Approximate Successor</h2>
+<h2>1. The No-Cloning Theorem</h2>
 
-<p>Let $\mathcal{H}$ be a Hilbert space describing a single qubit (or more generally a $d$-dimensional quantum system). A perfect <em>universal cloning machine</em> would be a unitary $U$ on $\mathcal{H} \otimes \mathcal{H} \otimes \mathcal{H}_A$ (input + blank + ancilla) such that</p>
+<p>The cleanest formulation supposes a candidate cloning device: a fixed unitary $U$ on a Hilbert space $\mathcal{H} \otimes \mathcal{H}$ (the system to be copied, together with a "blank" register prepared in a fiducial state $|0\rangle$), satisfying</p>
 
-$$ U \,(\,|\psi\rangle \otimes |0\rangle \otimes |A\rangle\,) \;=\; |\psi\rangle \otimes |\psi\rangle \otimes |A_\psi\rangle \qquad \forall\, |\psi\rangle \in \mathcal{H}. $$
+$$U\bigl(|\psi\rangle \otimes |0\rangle\bigr) = |\psi\rangle \otimes |\psi\rangle \quad \text{for all } |\psi\rangle \in \mathcal{H}.$$
 
 <div class="thm-env thm-theorem">
-<strong>(No-Cloning, Wootters-Zurek 1982; Dieks 1982).</strong> No such unitary $U$ exists for $\dim \mathcal{H} \geq 2$.
+No unitary $U$ on $\mathcal{H} \otimes \mathcal{H}$ can satisfy $U(|\psi\rangle \otimes |0\rangle) = |\psi\rangle \otimes |\psi\rangle$ for all normalized $|\psi\rangle \in \mathcal{H}$, provided $\dim \mathcal{H} \geq 2$.
 </div>
 
 <div class="thm-proof">
-Take any two non-orthogonal states $|\psi\rangle, |\varphi\rangle \in \mathcal{H}$, so $\langle \psi, \varphi \rangle \notin \{0, 1\}$. Applying $U$ to each input and taking the inner product of the outputs, unitarity yields
-$$ \langle \psi, \varphi \rangle \,\langle 0, 0 \rangle \,\langle A, A \rangle \;=\; \langle \psi, \varphi \rangle^2 \,\langle A_\psi, A_\varphi \rangle. $$
-The left side equals $\langle \psi, \varphi \rangle$ (since $\langle 0, 0 \rangle = \langle A, A \rangle = 1$). Hence $\langle \psi, \varphi \rangle = \langle \psi, \varphi \rangle^2 \langle A_\psi, A_\varphi \rangle$. Taking moduli, $|\langle \psi, \varphi \rangle| \leq |\langle \psi, \varphi \rangle|^2$, forcing $|\langle \psi, \varphi \rangle| \in \{0, 1\}$, contradicting non-orthogonality.
+Take any two distinct non-orthogonal states $|\psi\rangle$ and $|\phi\rangle$ with $0 < |\langle \phi, \psi \rangle| < 1$. Unitarity preserves inner products, so applying $U$ to the two input vectors gives
+$$\langle \phi \otimes 0, \, \psi \otimes 0 \rangle = \langle \phi \otimes \phi, \, \psi \otimes \psi \rangle.$$
+The left-hand side equals $\langle \phi, \psi \rangle \cdot \langle 0, 0 \rangle = \langle \phi, \psi \rangle$, while the right-hand side equals $\langle \phi, \psi \rangle^2$. Writing $z = \langle \phi, \psi \rangle$ we obtain $z = z^2$, whose only solutions are $z = 0$ and $z = 1$. Both are excluded by the assumption $0 < |z| < 1$, a contradiction. Hence no such $U$ exists.
 </div>
 
-<p>Dieks gave an equivalent argument in the same year by showing that perfect cloning would enable superluminal signalling via EPR pairs, in violation of relativistic causality. The two derivations highlight different facets of the same impossibility: linearity/unitarity in the Wootters-Zurek argument, and causality in the Dieks argument.</p>
+<p>The argument is purely algebraic and uses nothing but unitarity (equivalently, linearity together with norm preservation). Wootters and Zurek originally phrased it via linearity: a linear map cannot send the superposition $\alpha|0\rangle + \beta|1\rangle$ to $(\alpha|0\rangle+\beta|1\rangle)^{\otimes 2}$, because the latter contains cross terms quadratic in the amplitudes, which a linear operator cannot produce. Dieks framed the same impossibility operationally: a working cloner combined with shared EPR pairs would permit superluminal signalling, so relativistic causality already forbids it. In the Lean file this theorem is not reproved symbolically; instead its physical content is captured by the proposition that every realized cloning fidelity is strictly less than unity (<code>cloning_fidelities_below_unity</code>) and by the explicit falsifier theorems discussed in Section 5.</p>
 
-<p>Given that <em>perfect</em> cloning is impossible, one defines the <em>average single-copy fidelity</em> of an approximate $1 \to N$ cloning channel $\Lambda$ as</p>
+<h2>2. The Bužek–Hillery Universal Cloner and Werner's Optimal Bound</h2>
 
-$$ F(\Lambda) \;=\; \int_{|\psi\rangle} \langle \psi |\, \rho_i(\psi) \,|\psi\rangle \; d\mu(\psi), $$
+<p>Because exact cloning is forbidden, the meaningful object is the optimal <em>approximate</em> cloner. One asks for a completely positive trace-preserving map $\mathcal{E}$ taking one input qubit and a blank register to two output qubits, maximizing the average single-copy fidelity</p>
 
-<p>where $\rho_i(\psi) = \operatorname{Tr}_{\widehat{i}} \,\Lambda(|\psi\rangle\langle\psi|^{\otimes 1} \otimes |0\rangle\langle 0|^{\otimes(N-1)})$ is the marginal density on the $i$-th output and $d\mu$ is the unitarily invariant Haar measure on input pure states. A cloner is <em>universal</em> if $F$ is the same for every input $|\psi\rangle$, and <em>symmetric</em> if all $N$ output marginals are equal.</p>
+$$F = \int d\psi \; \langle \psi \,|\, \rho_{\text{out}}(\psi) \,|\, \psi \rangle,$$
+
+<p>where $\rho_{\text{out}}(\psi)$ is the reduced density matrix of one output clone when the input was $|\psi\rangle$, and the integral is over the Haar (uniform) measure on the Bloch sphere. A cloner is called <em>universal</em> if the fidelity is independent of the input $|\psi\rangle$, and <em>symmetric</em> if the two output clones have equal fidelity. Bužek and Hillery constructed an explicit symmetric universal $1 \to 2$ cloner using a three-qubit network — input plus two ancillas — and computed its fidelity.</p>
 
 <div class="thm-env thm-theorem">
-<strong>(Bužek-Hillery 1996; Werner 1998).</strong> The optimal symmetric universal $1 \to N$ cloning fidelity for qubits is
-$$ F_{\text{univ}}(1 \to N) \;=\; \frac{N+1}{2N+1}. $$
-In particular $F_{\text{univ}}(1 \to 2) = 5/6 \approx 0.8333$ and $F_{\text{univ}}(1 \to 3) = 7/9 \approx 0.7778$.
+The optimal symmetric universal $1 \to 2$ qubit cloner achieves single-copy fidelity
+$$F_{\mathrm{univ}}(1 \to 2) = \frac{5}{6} \approx 0.8333,$$
+and no universal $1 \to 2$ cloning machine can exceed this value.
 </div>
 
 <div class="thm-proof">
-<em>(Upper bound, Werner 1998 — sketch.)</em> A universal symmetric cloner is necessarily covariant under $\mathrm{SU}(2)$. Schur-Weyl duality decomposes the $N$-fold symmetric subspace as the unique spin-$N/2$ representation. The optimal cloning channel is then the unique covariant map onto the symmetric subspace, namely $\rho \mapsto \tfrac{2}{N+1} S_N (\rho \otimes \mathbb{1}^{\otimes(N-1)}) S_N$, where $S_N$ projects onto the symmetric subspace. A direct calculation of the marginal fidelity gives $(N+1)/(2N+1)$.
-
-<em>(Achievability, Bužek-Hillery 1996.)</em> For $N=2$, Bužek and Hillery give an explicit unitary $U_{\text{BH}}$ on three qubits with the action
-$$ U_{\text{BH}} \,|\psi\rangle |0\rangle |0\rangle \;=\; \sqrt{\tfrac{2}{3}}\, |\psi\rangle|\psi\rangle|\psi^\perp\rangle - \sqrt{\tfrac{1}{6}}\bigl(|\psi\rangle|\psi^\perp\rangle + |\psi^\perp\rangle|\psi\rangle\bigr)|\psi\rangle. $$
-The marginal $\rho_2$ on qubit 2 reads $\rho_2 = \tfrac{5}{6}|\psi\rangle\langle\psi| + \tfrac{1}{6}|\psi^\perp\rangle\langle\psi^\perp|$, yielding $\langle\psi|\rho_2|\psi\rangle = 5/6$ for every $|\psi\rangle$.
+We sketch the structure of the optimality argument rather than the full variational calculation. By the universality requirement and the covariance of the Haar measure under $SU(2)$, the optimal cloner can be taken to commute with the $U \otimes U \otimes U$ action of the rotation group. The space of such covariant channels is finite-dimensional; by Schur–Weyl duality the relevant representation decomposes the symmetric output subspace, and the optimization over covariant maps reduces to a small semidefinite program. Bužek and Hillery exhibited a concrete unitary network saturating the upper end of this program, with the explicit reduced output state
+$$\rho_{\text{out}}(\psi) = \tfrac{5}{6}\,|\psi\rangle\langle\psi| + \tfrac{1}{6}\,|\psi^{\perp}\rangle\langle\psi^{\perp}|,$$
+i.e. a shrinking of the input Bloch vector by the factor $\eta = 2/3$, giving fidelity $F = \tfrac{1}{2}(1+\eta) = 5/6$. Werner (1998) and, independently, Bruß–Ekert–Macchiavello (1998) proved this is the global maximum by completing the SDP duality, certifying $5/6$ as an exact upper bound. $\;\blacksquare$ (sketch)
 </div>
 
-<p>For inputs restricted to the equatorial great circle of the Bloch sphere (states of the form $\tfrac{1}{\sqrt 2}(|0\rangle + e^{i\phi}|1\rangle)$), one obtains the <em>phase-covariant</em> cloning problem. Because the cloner needs only respect $\mathrm{U}(1)$ rather than $\mathrm{SU}(2)$ covariance, higher fidelities are achievable. In particular $F_{\text{cov}}(1 \to 3) \approx 5/6 > 7/9 = F_{\text{univ}}(1 \to 3)$, a strict separation that Sciarrino &amp; De Martini exploited experimentally.</p>
+<p>Werner's general result covers any number of copies. For symmetric universal $1 \to N$ qubit cloning the optimal fidelity is</p>
 
-<h2>2. Formalization in PhysProof</h2>
+$$F_{\mathrm{univ}}(1 \to N) = \frac{2N+1}{3N},$$
 
-<p>Each benchmark is encoded as a <code>Measurement</code> structure carrying a rational central value, a non-negative uncertainty, a citation (DOI + source string), a year, and a SI dimension (here always <code>Dimension.dimensionless</code>, since cloning fidelity is a probability ratio).</p>
-
-<div class="thm-env thm-definition">
-<strong>(Bužek-Hillery ceiling, formal entry).</strong> The theoretical optimum
-$$ F_{\text{BH}} \;=\; \frac{8333}{10000} \;\approx\; \frac{5}{6}, \qquad \delta F_{\text{BH}} = \frac{1}{10000} $$
-is encoded as <code>buzek_hillery_universal_1to2_ceiling : Measurement</code>. The $\pm 10^{-4}$ uncertainty reflects truncation of the rational $5/6 = 0.8333\ldots$ to four decimal digits, not measurement noise (the bound is a theorem, not a measurement).
-</div>
-
-<div class="thm-env thm-definition">
-<strong>(Lamas-Linares photon cloning, formal entry).</strong> The Science 2002 datum
-$$ F_{\text{LL}} \;=\; 0.81, \qquad \delta F_{\text{LL}} = 0.01 $$
-is encoded as <code>lamas_linares_photon_cloning_fidelity</code>. The reported value is the mean fidelity over three complementary polarization basis states; the $1\sigma$ band $[0.80, 0.82]$ lies entirely beneath the Bužek-Hillery ceiling $5/6$.
-</div>
-
-<div class="thm-env thm-definition">
-<strong>(Cummins NMR cloning, formal entry).</strong> The PRL 2002 datum
-$$ F_{\text{C}} \;=\; 0.8333, \qquad \delta F_{\text{C}} = 0.01 $$
-is encoded as <code>cummins_nmr_cloning_fidelity</code>. The central value coincides with $5/6$ to four decimal digits — the NMR realization <em>saturates</em> the Bužek-Hillery ceiling within stated uncertainty.
-</div>
-
-<div class="thm-env thm-definition">
-<strong>(Sciarrino $1 \to 3$ phase-covariant, formal entry).</strong> The PRA 2005 datum
-$$ F_{\text{S}} \;=\; 0.833, \qquad \delta F_{\text{S}} = 0.02 $$
-is encoded as <code>sciarrino_1to3_phase_covariant_cloning</code>. The central value sits well above the universal $1 \to 3$ ceiling $7/9 \approx 0.7778$, confirming the strict separation $F_{\text{cov}}(1 \to 3) > F_{\text{univ}}(1 \to 3)$.
-</div>
-
-<h2>3. Central-value sanity theorems</h2>
-
-<p>For each of the four <code>Measurement</code> structures the file proves a "value" theorem stating that the central value, coerced to $\mathbb{R}$, equals the underlying rational. These are trivial from the definition but serve as Lean-level documentation and as compile-time sanity checks against typographical drift.</p>
+<p>which decreases monotonically from $5/6$ at $N=2$ toward the asymptotic value $2/3$ — the fidelity of optimal state estimation — as $N \to \infty$. The $N=3$ case gives $F_{\mathrm{univ}}(1 \to 3) = 7/9 \approx 0.7778$, the second theoretical ceiling encoded in the module. (We note that the formula $(N+1)/(2N+1)$ that appears in some secondary summaries does <em>not</em> reproduce the $N=2$ value $5/6$ and is not the correct universal qubit-cloning fidelity; the Lean source correctly uses $\tfrac{2N+1}{3N}$, and we follow it here.) The monotone ordering is recorded formally:</p>
 
 <div class="thm-env thm-lemma">
-<strong>(Cloning fidelities strictly positive).</strong> All four central values satisfy $0 < F$ in $\mathbb{R}$. Formally, <code>cloning_fidelities_positive</code>.
+$\dfrac{7}{9} < \dfrac{5}{6}$; equivalently $F_{\mathrm{univ}}(1\to 3) < F_{\mathrm{univ}}(1\to 2)$. Requesting more clones forces lower per-copy fidelity.
 </div>
+
+<div class="thm-proof">
+In Lean, <code>universal_cloning_fidelity_ordering</code> states $(7:\mathbb{R})/9 <$ the recorded Bužek–Hillery value $8333/10000$. Clearing denominators, $7 \cdot 10000 = 70000$ and $9 \cdot 8333 = 74997$, so $70000 < 74997$, closed by <code>norm_num</code>. Since $8333/10000$ is the four-digit truncation of $5/6 = 0.8333\overline{3}$, the inequality holds a fortiori against the exact rational $5/6$.
+</div>
+
+<h2>3. Phase-Covariant Cloning: Beating the Universal Bound</h2>
+
+<p>The universal bound is pessimistic precisely because it demands the same fidelity for <em>every</em> input. If one knows the input is drawn from a restricted family, the cloner can be specialized and the fidelity rises. The physically important restricted family consists of the <em>equatorial</em> states of the Bloch sphere,</p>
+
+$$|\psi_\phi\rangle = \tfrac{1}{\sqrt{2}}\bigl(|0\rangle + e^{i\phi}|1\rangle\bigr), \qquad \phi \in [0, 2\pi),$$
+
+<p>which carry pure phase information and no amplitude information. A cloner optimized for this family is called <em>phase-covariant</em>. Because it need only copy a one-parameter family well rather than the full two-sphere, its optimal fidelity exceeds the universal value. For $1 \to 3$ phase-covariant cloning the optimal fidelity rises to approximately $5/6 \approx 0.833$, well above the universal $7/9 \approx 0.778$. This is the regime realized by Sciarrino and De Martini and encoded in <code>sciarrino_1to3_phase_covariant_cloning</code>. The phenomenon is worth emphasizing because it is sometimes misread as a violation of the cloning bound; it is not. It is a different optimization over a strictly smaller input set, and the two ceilings — universal and phase-covariant — coexist without contradiction.</p>
+
+<h2>4. Formalization as Testable Predictions</h2>
+
+<p>Each theoretical ceiling and experimental result is recorded as a <code>Measurement</code> structure carrying a central value, an uncertainty, a dimension tag (always <code>Dimension.dimensionless</code>, since fidelity is a probability ratio), and provenance metadata. The four entries are:</p>
+
+<div class="thm-env thm-definition">
+The cloning benchmarks are the dimensionless measurements
+$$F_{\mathrm{BH}} = 0.8333 \pm 0.0001, \quad F_{\mathrm{LL}} = 0.81 \pm 0.01, \quad F_{\mathrm{C}} = 0.8333 \pm 0.01, \quad F_{\mathrm{S}} = 0.833 \pm 0.02,$$
+denoting respectively the Bužek–Hillery theoretical ceiling, the Lamas-Linares photon-cloning fidelity, the Cummins NMR fidelity, and the Sciarrino $1\to 3$ phase-covariant fidelity. The $\pm 0.0001$ on $F_{\mathrm{BH}}$ is a truncation uncertainty: the true value is the exact rational $5/6 = 0.8333\overline{3}$, recorded to four digits.
+</div>
+
+<p>Each measurement is paired with a theoretical band via a <code>TestablePrediction</code> instance, and a consistency theorem proves the measured interval meets the band. The bands differ by physical role. The Bužek–Hillery ceiling is bracketed by the tight band $[0.83, 0.84]$ around $5/6$. The Lamas-Linares prediction uses the <em>ceiling band</em> $[0, 5/6]$, asserting that the photon-cloning fidelity must fall at or below the universal bound — and indeed its $1\sigma$ upper edge $0.82$ sits comfortably under $0.8333$. The Cummins band $[0.82, 0.85]$ brackets the saturation. The Sciarrino band $[7/9, 0.86]$ encodes the strict inequality $F_{\mathrm{cov}} > F_{\mathrm{univ}}(1\to 3)$: the measured phase-covariant fidelity lies above the universal $1\to 3$ ceiling.</p>
 
 <div class="thm-env thm-lemma">
-<strong>(Cloning fidelities strictly sub-unital).</strong> All four central values satisfy $F < 1$ in $\mathbb{R}$. Formally, <code>cloning_fidelities_below_unity</code>. This is the central-value manifestation of the no-cloning theorem: no measured or theoretical universal cloning fidelity reaches unity.
+All four cloning consistency theorems hold: each measurement's interval $[\,v-u,\,v+u\,]$ is contained in its declared theoretical band. In particular the Lamas-Linares interval $[0.80,0.82] \subseteq [0,\,5/6]$ and the Sciarrino interval $[0.813,0.853] \subseteq [7/9,\,0.86]$.
 </div>
 
 <div class="thm-proof">
-Each conjunct is proved by <code>simp</code> unfolding the relevant definition followed by <code>norm_num</code> on the resulting rational inequality. The arithmetic is $\tfrac{8333}{10000} < 1$, $\tfrac{81}{100} < 1$, and $\tfrac{833}{1000} < 1$, all evidently true.
+Each consistency proof rewrites through <code>Measurement.consistentWith_Icc_iff</code>, reducing membership in a closed interval to the conjunction $v - u \geq \text{lo} \wedge v + u \leq \text{hi}$, then discharges both rational inequalities with <code>norm_num</code> after <code>simp</code> unfolds the measurement. For Sciarrino: the lower edge $833/1000 - 2/100 = 813/1000$ must exceed $7/9$. Cross-multiplying, $9 \cdot 813 = 7317$ versus $7 \cdot 1000 = 7000$, and $7317 > 7000$; the upper edge $853/1000 \leq 860/1000$ is immediate. These are the contents of <code>buzekHilleryCeilingTest_consistent</code>, <code>lamasLinaresCloningTest_consistent</code>, <code>cumminsNMRCloningTest_consistent</code>, and <code>sciarrinoPhaseCovariantTest_consistent</code>.
 </div>
 
-<h2>4. TestablePrediction wrapping and consistency</h2>
+<h2>5. The No-Cloning Falsifier</h2>
 
-<p>Each measurement is paired with a <em>theoretical bound interval</em> via a <code>TestablePrediction</code> instance keyed on a marker inductive type. The bound intervals are chosen to encode the physical content of the corresponding paper:</p>
-
-<ul>
-<li><code>BuzekHilleryCeilingTest</code>: bound $[0.83, 0.84]$ — tight rational band around $5/6$.</li>
-<li><code>LamasLinaresCloningTest</code>: bound $[0, 0.8333]$ — strict <em>upper</em> Bužek-Hillery ceiling.</li>
-<li><code>CumminsNMRCloningTest</code>: bound $[0.82, 0.85]$ — saturation window bracketing $5/6$.</li>
-<li><code>SciarrinoPhaseCovariantTest</code>: bound $[7/9, 0.86]$ — strict <em>lower</em> universal $1 \to 3$ floor.</li>
-</ul>
-
-<p>For each, the file proves <code>isConsistent</code> — namely that the measurement's central $\pm$ uncertainty interval is contained in the theoretical bound interval. These four theorems collectively assert that all three experiments agree with the Bužek-Hillery theory at $1\sigma$:</p>
+<p>The most physically pointed theorems in the module are the falsifiers. A scientific claim earns credibility by ruling something out; here what is ruled out is perfect universal cloning. A hypothetical "perfect cloner" would report fidelity $F = 1$ for all inputs, and any honest experimental claim of near-perfect cloning would place $F$ in a high band such as $[0.95, 1]$ or $[0.96, 1]$. The Lamas-Linares interval $[0.80, 0.82]$ is strictly disjoint from these bands, so a theory predicting perfect cloning is falsified by the data.</p>
 
 <div class="thm-env thm-theorem">
-<strong>(Quadruple consistency).</strong> Each of the following four propositions holds:
-<ol>
-<li>$[F_{\text{BH}} \pm \delta F_{\text{BH}}] \subseteq [0.83,\,0.84]$,</li>
-<li>$[F_{\text{LL}} \pm \delta F_{\text{LL}}] \subseteq [0,\,0.8333]$,</li>
-<li>$[F_{\text{C}} \pm \delta F_{\text{C}}] \subseteq [0.82,\,0.85]$,</li>
-<li>$[F_{\text{S}} \pm \delta F_{\text{S}}] \subseteq [7/9,\,0.86]$.</li>
-</ol>
-Formally <code>buzekHilleryCeilingTest_consistent</code>, <code>lamasLinaresCloningTest_consistent</code>, <code>cumminsNMRCloningTest_consistent</code>, <code>sciarrinoPhaseCovariantTest_consistent</code>.
+The Lamas-Linares measurement is not consistent with the half-line $[0.95, \infty)$; that is, no point of its interval $[0.80, 0.82]$ reaches a putative "perfect-cloning" fidelity threshold of $0.95$.
 </div>
 
 <div class="thm-proof">
-Each consistency claim reduces, via <code>Measurement.consistentWith_Icc_iff</code>, to the pair of rational inequalities $a \leq v - \delta$ and $v + \delta \leq b$ for the relevant bound endpoints $a, b$ and central value $v$ with uncertainty $\delta$. The arithmetic is in every case a comparison of integer ratios with denominators at most $10000$; <code>norm_num</code> dispatches each. For Sciarrino's lower bound, note $7/9 = 0.7777\ldots \leq 0.833 - 0.02 = 0.813$, evaluated in $\mathbb{Q}$.
+Suppose for contradiction that the measurement were consistent with $\mathrm{Ici}(0.95)$, meaning the entire interval lies in that half-line. The central value $0.81$ is a member of the measurement's own interval (<code>value_mem_interval</code>), so by the consistency hypothesis $0.81 \in [0.95,\infty)$, i.e. $0.81 \geq 0.95$. This is false; <code>norm_num</code> closes the contradiction. The companion theorem <code>supra_buzek_hillery_falsified</code> repeats the argument against the threshold $0.96$, ruling out any supra-Bužek–Hillery universal-cloning claim. These are <code>perfect_cloning_falsified</code> and <code>supra_buzek_hillery_falsified</code>.
 </div>
 
-<h2>5. Cross-bound theorems</h2>
+<p>The logical shape is exactly Popper's: the cloning bound is not merely consistent with data, it carves out a forbidden region of fidelity space that the experiments confirm is empty. Physically, a fidelity above $5/6$ for a genuinely universal cloner would entail one of three catastrophes — violation of unitarity, superluminal signalling through EPR pairs (Dieks' route), or the collapse of QKD security — and the experimental intervals exclude it.</p>
 
-<p>Two cross-cutting inequalities tie the four entries together. The first encodes the monotonic degradation of the universal cloning fidelity as the number of output copies grows.</p>
+<h2>6. A Long-Chain Robustness Theorem</h2>
+
+<p>The central-value statements (<code>cloning_fidelities_positive</code>, <code>cloning_fidelities_below_unity</code>) place each fidelity strictly inside $(0,1)$. The module strengthens this to a <em>$1\sigma$-band</em> statement combining all four experiments with the Bužek–Hillery ceiling in a single conjunction.</p>
 
 <div class="thm-env thm-theorem">
-<strong>(Universal $1 \to 2$ exceeds universal $1 \to 3$).</strong> In $\mathbb{R}$,
-$$ \frac{7}{9} \;<\; F_{\text{BH}} \;=\; \frac{8333}{10000}. $$
-Formally, <code>universal_cloning_fidelity_ordering</code>.
+At the $1\sigma$ level the following hold simultaneously: (i) $F_{\mathrm{LL}} + u_{\mathrm{LL}} = 0.82 \leq F_{\mathrm{BH}} = 0.8333$; (ii) $F_{\mathrm{BH}} + u_{\mathrm{BH}} = 0.8334 < 1$; (iii) $F_{\mathrm{C}} + u_{\mathrm{C}} = 0.8433 < 1$; and (iv) $F_{\mathrm{S}} + u_{\mathrm{S}} = 0.853 < 1$. Every cloning fidelity band sits strictly below the no-cloning unity bound, and Lamas-Linares additionally respects the Bužek–Hillery ceiling even at its upper edge.
 </div>
 
 <div class="thm-proof">
-Multiplying through, $7 \cdot 10000 = 70000 < 9 \cdot 8333 = 74997$, so $7/9 < 8333/10000$. Closed by <code>norm_num</code> after unfolding <code>buzek_hillery_universal_1to2_ceiling</code>.
+The four conjuncts of <code>cloning_long_chain_no_cloning_at_1sigma</code> reduce, after <code>simp</code> unfolds the relevant measurements, to the rational inequalities $81/100 + 1/100 \leq 8333/10000$, $8333/10000 + 1/10000 < 1$, $8333/10000 + 1/100 < 1$, and $833/1000 + 2/100 < 1$. Each is closed by <code>norm_num</code>: for (i), $82/100 = 8200/10000 \leq 8333/10000$; for (iii), $8433/10000 < 10000/10000$; the rest are analogous. The single result thus certifies the no-cloning theorem at the band level across four independent experimental platforms plus the optimal-cloner ceiling.
 </div>
 
-<p>The second cross-bound theorem certifies that the Lamas-Linares photon experiment, even at the upper edge of its $1\sigma$ band, does not violate Bužek-Hillery — a non-trivial check given the experimental uncertainty.</p>
+<p>The Cummins entry is the subtle one: its $1\sigma$ upper edge $0.8433$ <em>exceeds</em> the Bužek–Hillery central value $0.8333$. This is not a violation — the NMR experiment was designed to <em>saturate</em> the bound, and the $\pm 0.01$ measurement uncertainty straddling $5/6$ is precisely what saturation looks like. The theorem therefore checks Cummins against the unconditional unity bound (which it respects) rather than against $5/6$ (which it sits on), an honest reflection of the experimental situation.</p>
 
-<div class="thm-env thm-theorem">
-<strong>(Lamas-Linares respects the Bužek-Hillery ceiling).</strong>
-$$ F_{\text{LL}} + \delta F_{\text{LL}} \;=\; 0.82 \;<\; 0.8333 \;=\; F_{\text{BH}}. $$
-Formally, <code>lamas_linares_under_bh_ceiling</code>.
-</div>
+<h2>7. Discussion and Epistemic Status</h2>
 
-<div class="thm-proof">
-$0.81 + 0.01 = 0.82 = 8200/10000 < 8333/10000$. Closed by <code>norm_num</code>.
-</div>
+<p>It bears repeating which statements in this module are theorems of physics and which are formalized data. The $5/6$ and $7/9$ ceilings are mathematical consequences of quantum mechanics, exact and unconditional, established by Bužek–Hillery, Werner, and Bruß–Ekert–Macchiavello. The Lamas-Linares, Cummins, and Sciarrino values are experimental measurements with stated uncertainties; the Lean theorems do not re-derive them but check their logical compatibility with the ceilings. The phase-covariant $1\to 3$ fidelity of $\approx 5/6$ is a separate theoretical prediction for a restricted input family, not a re-statement of the universal bound. And the no-cloning theorem itself is reproved here as a short unitarity argument in the expository layer, while inside Lean its empirical shadow — sub-unity fidelity and the falsifier — is what is formally certified.</p>
 
-<p>The asymmetry between the Lamas-Linares result (strictly under the ceiling) and the Cummins result (saturating the ceiling) is physically meaningful: parametric-down-conversion cloning suffers from finite mode-matching efficiency at the optical interferometer, while NMR ensembles afford near-perfect implementation of the Bužek-Hillery network on the three-qubit Hilbert space spanned by selected nuclear spins.</p>
-
-<h2>6. Popper-style falsifiers</h2>
-
-<p>A falsifier is, in Popper's sense, a logically possible experimental outcome that — were it observed — would refute the theory. The Lamas-Linares experiment provides two clean falsifiers for the no-cloning regime.</p>
-
-<div class="thm-env thm-theorem">
-<strong>(Perfect cloning falsified).</strong> The Lamas-Linares measurement interval $[0.80, 0.82]$ is disjoint from $[0.95, \infty)$. Hence any hypothesis predicting universal cloning fidelity $F \geq 0.95$ is rejected:
-$$ \neg \, \bigl( F_{\text{LL}} \pm \delta F_{\text{LL}} \;\text{consistent with}\; [0.95, \infty) \bigr). $$
-Formally, <code>perfect_cloning_falsified</code>.
-</div>
-
-<div class="thm-proof">
-By <code>Measurement.value_mem_interval</code>, the central value $0.81$ lies in the experiment's $1\sigma$ interval. If this interval were contained in $[0.95, \infty)$, the central value would satisfy $0.81 \geq 0.95$, a numerical contradiction discharged by <code>norm_num</code>.
-</div>
-
-<div class="thm-env thm-theorem">
-<strong>(Supra-Bužek-Hillery cloning falsified).</strong> Replacing $0.95$ by $0.96$ in the previous theorem yields a sharper rejection: any hypothesis claiming $F \geq 0.96$ for universal photon cloning is incompatible with the Lamas-Linares datum. Formally, <code>supra_buzek_hillery_falsified</code>.
-</div>
-
-<p>The physical content of these falsifiers is threefold. First, perfect cloning would violate unitarity (Wootters-Zurek). Second, it would enable superluminal signalling via EPR pairs (Dieks): an eavesdropper holding one half of an entangled pair could distinguish remote measurement bases by cloning her qubit and statistically inferring the measurement outcomes — instantaneously. Third, it would void the unconditional security of BB84 and its descendants: any eavesdropper could harvest a perfect copy of each transmitted qubit and measure later in the disclosed basis. The Lamas-Linares interval, sharp and reproducible, kills all three possibilities at once.</p>
-
-<h2>7. Long-chain reasoning: simultaneous 1$\sigma$ no-cloning</h2>
-
-<p>The file's culminating theorem composes five named steps into a single quadruple inequality, verifying that all four experiments — three measurements plus the Bužek-Hillery theoretical ceiling — sit at $1\sigma$ band level <em>strictly inside</em> $(0, 1)$, while also verifying the Lamas-Linares-vs-Bužek-Hillery ordering.</p>
-
-<div class="thm-env thm-theorem">
-<strong>(Cloning long-chain no-cloning at $1\sigma$).</strong> The following conjunction holds in $\mathbb{R}$:
-$$ F_{\text{LL}} + \delta F_{\text{LL}} \;\leq\; F_{\text{BH}}, $$
-$$ F_{\text{BH}} + \delta F_{\text{BH}} \;<\; 1, \qquad F_{\text{C}} + \delta F_{\text{C}} \;<\; 1, \qquad F_{\text{S}} + \delta F_{\text{S}} \;<\; 1. $$
-Formally, <code>cloning_long_chain_no_cloning_at_1sigma</code>.
-</div>
-
-<div class="thm-proof">
-Each conjunct is a rational comparison.
-<ol>
-<li>$0.81 + 0.01 = 0.82 \leq 0.8333 = F_{\text{BH}}$.</li>
-<li>$0.8333 + 0.0001 = 0.8334 < 1$.</li>
-<li>$0.8333 + 0.01 = 0.8433 < 1$.</li>
-<li>$0.833 + 0.02 = 0.853 < 1$.</li>
-</ol>
-Each is dispatched by <code>norm_num</code> after <code>simp</code> unfolding of the relevant <code>Measurement</code>. The four bullets together encode: the no-cloning theorem holds at the $1\sigma$ band level across three independent experimental platforms (photonic, NMR, phase-covariant) <em>and</em> at the theoretical ceiling, while Lamas-Linares additionally respects the Bužek-Hillery sharper inequality.
-</div>
-
-<p>Chain depth: five named steps — the Bužek-Hillery ceiling (1), each of three experimental constants (2-4), and the composite conjunction (5). The theorem is a single Lean term that simultaneously certifies all four data against the most fundamental theorem of quantum information processing.</p>
-
-<h2>8. Connections within PhysProof</h2>
-
-<p>The cloning bound interfaces with three other PhysProof validation modules:</p>
-
-<ul>
-<li><strong><code>InformationTheoryBenchmarksTest.lean</code></strong> — formalizes the Holevo bound, Shannon channel capacity, and the Micius-satellite QKD bit-error rate. The Bužek-Hillery $5/6$ ceiling is precisely what guarantees that any eavesdropper attack on BB84 introduces a detectable disturbance. The cloning entries in this file thus complete the QKD-security argument.</li>
-<li><strong><code>LandauerTest.lean</code></strong> — Landauer's principle on the irreducible thermodynamic cost of information erasure. Cloning and erasure are dual: one duplicates classical-like information, the other annihilates it. Both are constrained by the unitarity of the underlying quantum dynamics.</li>
-<li><strong><code>QuantumSpeedLimitTest.lean</code></strong> — Mandelstam-Tamm and Margolus-Levitin lower bounds on the time required to evolve between distinguishable states. The Bužek-Hillery unitary is itself constrained by these speed limits, fixing the minimum gate count and duration of any cloning circuit.</li>
-</ul>
-
-<h2>9. Epistemic status</h2>
-
-<p>The Bužek-Hillery 5/6 ceiling is a <em>theorem</em> of quantum mechanics with three independent proofs (Bužek-Hillery's original construction plus optimality, Werner's covariance argument, Bruß-Ekert-Macchiavello's state-estimation duality). The Lamas-Linares, Cummins, and Sciarrino values are experimental measurements with reported $1\sigma$ uncertainties; the discrepancy between Lamas-Linares ($F = 0.81$) and the ceiling ($5/6 \approx 0.833$) is well understood as a finite-efficiency effect at the optical interface and is consistent with stimulated-emission cloning theory once mode-matching losses are folded in. The Cummins NMR realization saturates the ceiling within $\pm 0.01$. The Sciarrino phase-covariant fidelity $0.833$ is a separate theoretical prediction — distinct from the universal $1 \to 3$ bound $7/9 \approx 0.778$ — and the experimental value exceeds the universal ceiling by approximately $0.055$, a clean experimental confirmation of the symmetry-restriction principle.</p>
-
-<p>All theorems in <code>QuantumCloningTest.lean</code> are fully proved in Lean 4 with no <code>sorry</code> and no axioms beyond Mathlib's <code>norm_num</code> arithmetic. The module is purely definitional/computational and admits no open problems.</p>
+<p>The three experiments span genuinely different physical regimes. Lamas-Linares used stimulated emission in a parametric down-conversion crystal, where the bosonic statistics of photons naturally bias emission toward a clone of the input polarization; finite mode-matching pulls the measured fidelity slightly below the bound. Cummins exploited the controllability of liquid-state NMR to implement the Bužek–Hillery gate network directly on three nuclear spins, achieving saturation. Sciarrino moved to the phase-covariant regime, demonstrating that knowledge of the input family permits $1\to 3$ fidelities forbidden to a universal machine. Together they triangulate the theoretical ceiling from below, at, and above (the universal $1\to 3$ line), a more convincing confirmation than any single saturating point. This file complements the Holevo, Shannon and QKD benchmarks of <code>InformationTheoryBenchmarksTest.lean</code> by formalizing the very theorem — no cloning — that underwrites the security of quantum key distribution in the first place.</p>
 
 <h2>References</h2>
 
 <ol>
-<li>Wootters, W. K. &amp; Zurek, W. H. (1982). "A single quantum cannot be cloned." <em>Nature</em> <strong>299</strong>, 802-803. DOI: 10.1038/299802a0.</li>
-<li>Dieks, D. (1982). "Communication by EPR devices." <em>Physics Letters A</em> <strong>92</strong>, 271-272. DOI: 10.1016/0375-9601(82)90084-6.</li>
-<li>Bužek, V. &amp; Hillery, M. (1996). "Quantum copying: Beyond the no-cloning theorem." <em>Physical Review A</em> <strong>54</strong>, 1844-1852. DOI: 10.1103/PhysRevA.54.1844.</li>
-<li>Werner, R. F. (1998). "Optimal cloning of pure states." <em>Physical Review A</em> <strong>58</strong>, 1827-1832. DOI: 10.1103/PhysRevA.58.1827.</li>
-<li>Lamas-Linares, A., Simon, C., Howell, J. C. &amp; Bouwmeester, D. (2002). "Experimental quantum cloning of single photons." <em>Science</em> <strong>296</strong>, 712-714. DOI: 10.1126/science.1068972.</li>
-<li>Cummins, H. K., Jones, C., Furze, A., Soffe, N. F., Mosca, M., Peach, J. M. &amp; Jones, J. A. (2002). "Approximate quantum cloning with nuclear magnetic resonance." <em>Physical Review Letters</em> <strong>88</strong>, 187901. DOI: 10.1103/PhysRevLett.88.187901.</li>
-<li>Sciarrino, F. &amp; De Martini, F. (2005). "Realization of the optimal phase-covariant quantum cloning machine." <em>Physical Review A</em> <strong>72</strong>, 062313. DOI: 10.1103/PhysRevA.72.062313.</li>
+<li>W. K. Wootters and W. H. Zurek, "A single quantum cannot be cloned," <em>Nature</em> <strong>299</strong>, 802–803 (1982). DOI: 10.1038/299802a0.</li>
+<li>D. Dieks, "Communication by EPR devices," <em>Physics Letters A</em> <strong>92</strong>, 271–272 (1982). DOI: 10.1016/0375-9601(82)90084-6.</li>
+<li>V. Bužek and M. Hillery, "Quantum copying: Beyond the no-cloning theorem," <em>Phys. Rev. A</em> <strong>54</strong>, 1844–1852 (1996). DOI: 10.1103/PhysRevA.54.1844.</li>
+<li>R. F. Werner, "Optimal cloning of pure states," <em>Phys. Rev. A</em> <strong>58</strong>, 1827–1832 (1998). DOI: 10.1103/PhysRevA.58.1827.</li>
+<li>A. Lamas-Linares, C. Simon, J. C. Howell, and D. Bouwmeester, "Experimental quantum cloning of single photons," <em>Science</em> <strong>296</strong>, 712–714 (2002). DOI: 10.1126/science.1068972.</li>
+<li>H. K. Cummins, C. Jones, A. Furze, N. F. Soffe, M. Mosca, J. M. Peach, and J. A. Jones, "Approximate quantum cloning with nuclear magnetic resonance," <em>Phys. Rev. Lett.</em> <strong>88</strong>, 187901 (2002). DOI: 10.1103/PhysRevLett.88.187901.</li>
+<li>F. Sciarrino and F. De Martini, "Realization of the optimal phase-covariant quantum cloning machine," <em>Phys. Rev. A</em> <strong>72</strong>, 062313 (2005). DOI: 10.1103/PhysRevA.72.062313.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

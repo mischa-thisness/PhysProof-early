@@ -81,227 +81,131 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>The Quark Mass Spectrum: Formalization of the PDG 2024 World Averages and the Falsification of the Massless Up Quark</h2>
+<h2>The Quark Mass Spectrum: A Machine-Checked Validation of the PDG 2024 World Averages</h2>
 
-<p>The five measurable quark masses — those of the up, down, strange, charm, and bottom quarks — constitute one of the most precisely determined and theoretically loaded data sets in the Standard Model. They are not free parameters in any deep sense: they emerge from Yukawa couplings to the Higgs field, they run logarithmically with the renormalization scale, and they are extracted from hadronic observables only through the intricate machinery of lattice QCD and chiral perturbation theory. This module, <code>PhysProof/Validation/ParticlePhysics/QuarkMassTest.lean</code>, encodes the Particle Data Group's 2024 world averages as formal <code>Measurement</code> objects in Lean 4 and proves a sequence of theorems establishing the mass hierarchy, the isospin-breaking ratio, the SU(3) flavor-breaking ratio, and — most pointedly — the experimental falsification of the massless up quark hypothesis that was once proposed as a resolution of the strong CP problem.</p>
+<p>The masses of the quarks are among the most fundamental numbers in all of physics, and among the most stubbornly inaccessible. A quark has never been weighed on a scale, never been caught flying freely through a detector, never been isolated for even a fleeting instant. Confinement—the defining feature of the strong interaction—guarantees that quarks exist only inside colour-singlet bound states: the protons and neutrons of ordinary matter, the pions that mediate the nuclear force, and the heavier hadrons produced at accelerators. And yet, despite this radical hiddenness, we know the quark masses to remarkable precision. The up quark weighs about $2.16$ MeV, roughly one two-thousandth the mass of the proton it helps to build. This paper formalizes the five measurable quark masses—up, down, strange, charm, and bottom—exactly as recorded in the 2024 edition of the Particle Data Group's <em>Review of Particle Physics</em>, and turns the qualitative folklore of the "quark mass hierarchy" into a sequence of fully machine-checked theorems.</p>
 
-<p>The top quark is conspicuously absent. With a mass of roughly $172.6\ \text{GeV}$ and a lifetime shorter than the QCD hadronization timescale $\Lambda_{\mathrm{QCD}}^{-1}$, the top decays before it can form a bound state, and hence does not admit a meaningful "constituent" or "pole" mass extracted from spectroscopy in the same sense as the other five flavors. The PDG quark mass review accordingly treats the top separately, and PhysProof follows that convention.</p>
+<p>Why does a Lean library aimed at the Yang–Mills mass gap care about quark masses? Because the light-quark masses are the small explicit perturbation that breaks chiral symmetry, and chiral symmetry breaking is the engine that generates almost all of the mass of visible matter. If the up and down quarks were exactly massless, the QCD Lagrangian would possess an exact $SU(2)_L \times SU(2)_R$ chiral symmetry, spontaneously broken to its diagonal subgroup, producing exactly massless Goldstone bosons—the pions. The fact that the physical pion weighs $m_\pi \approx 140$ MeV rather than zero is a direct measurement of the explicit breaking, and via the Gell-Mann–Oakes–Renner relation $m_\pi^2 f_\pi^2 \approx (m_u + m_d)\,\langle\bar q q\rangle$ it ties the pion mass to the quark masses and the chiral condensate. The mass gap of pure Yang–Mills theory sits underneath all of this: the confinement scale $\Lambda_{\mathrm{QCD}}$ generates hadron masses dynamically even in the chiral limit, while the quark masses supply the small, calculable corrections. Getting the quark masses right is therefore a prerequisite for any honest account of where mass comes from.</p>
 
-<p>Why does this matter for the Yang–Mills mass gap programme that motivates PhysProof? Three reasons. First, the light quark masses $(m_u, m_d, m_s)$ enter chiral perturbation theory ($\chi$PT) as the small parameters whose powers organize the low-energy expansion of QCD; the pion mass squared is, to leading order, $M_\pi^2 = B_0(m_u + m_d)$ via the Gell-Mann–Oakes–Renner relation, so the existence of a nonzero pseudoscalar octet — and the very notion of pseudo-Nambu–Goldstone bosons — depends on these numbers being small but nonzero. Second, the heavy quark masses $(m_c, m_b)$ set the matching scales between full QCD and the heavy-quark effective theories used to compute observables in charm and bottom physics, and provide an independent window onto the running coupling. Third, although the Yang–Mills mass gap conjecture concerns pure gauge theory <em>without</em> quarks, any formalization of QCD as it appears in nature must eventually couple gauge fields to matter; the quark masses are the irreducible input data for that coupling.</p>
+<p>The module is, in the taxonomy of PhysProof, a <em>validation</em> file: it contains no physical conjectures of its own but instead encodes empirical inputs as machine-checked objects and proves that they satisfy the structural relations physicists expect. Each quark mass is recorded as a <code>Measurement</code>—a bundle of central value, uncertainty, dimension, and provenance (source, DOI, year)—and the theorems establish the mass orderings, the isospin-breaking ratio, the Leutwyler $SU(3)$-breaking ratio, and, most pointedly, the empirical death of the massless-up-quark hypothesis. The file carries zero <code>sorry</code> placeholders and zero open declarations: every claim below typechecks completely. The only "assumptions" that remain are the inherited correctness of the PDG world averages themselves—which is exactly as it should be, since a formalization cannot certify an experiment, only the logic that connects it to its consequences.</p>
 
-<h2>1. The Measurement Framework</h2>
+<h2>The measurements</h2>
 
-<p>PhysProof represents each empirical datum as a term of a structure <code>Measurement</code> bundling a central value, a one-sigma uncertainty, a physical dimension, and provenance metadata (experiment name, source citation, DOI, year). The arithmetic on values is exact rational, reflecting the fact that quoted PDG numbers are themselves rationals to finite precision and that the consistency predicates we verify are inequalities over $\mathbb{Q} \subset \mathbb{R}$.</p>
-
-<div class="thm-env thm-definition">
-A <em>Measurement</em> is a record $(v, \sigma, d, \mathrm{meta})$ where $v \in \mathbb{Q}$ is the central value, $\sigma \in \mathbb{Q}_{\geq 0}$ is the standard uncertainty, $d$ is a physical <code>Dimension</code>, and $\mathrm{meta}$ records the experimental source. A Measurement is said to be <em>consistent with</em> a set $S \subseteq \mathbb{R}$ if $[v - \sigma,\ v + \sigma] \subseteq S$, and consistent with the closed interval $[a, b]$ iff $a \leq v - \sigma$ and $v + \sigma \leq b$.
-</div>
-
-<p>The five quark mass measurements are then defined verbatim from PDG 2024:</p>
-
-$$
-\begin{aligned}
-m_u &= 2.16 \pm 0.07 \ \text{MeV} \quad (\overline{\mathrm{MS}},\ \mu = 2\ \text{GeV}) \\
-m_d &= 4.70 \pm 0.07 \ \text{MeV} \quad (\overline{\mathrm{MS}},\ \mu = 2\ \text{GeV}) \\
-m_s &= 93.5 \pm 0.8 \ \text{MeV} \quad (\overline{\mathrm{MS}},\ \mu = 2\ \text{GeV}) \\
-m_c &= 1.273 \pm 0.004 \ \text{GeV} \quad (\overline{\mathrm{MS}},\ \mu = m_c) \\
-m_b &= 4.183 \pm 0.007 \ \text{GeV} \quad (\overline{\mathrm{MS}},\ \mu = m_b)
-\end{aligned}
-$$
-
-<p>The choice of scheme is significant. Quark masses are not physical observables in the strict sense — they are scheme- and scale-dependent parameters of the renormalized Lagrangian. The $\overline{\mathrm{MS}}$ scheme is the de facto standard for quoting light quark masses (where the pole mass is infrared-singular due to confinement) and is paired with a renormalization scale of $2\ \text{GeV}$ for $u, d, s$ and the self-consistent choice $\mu = m_q$ for the heavy quarks $c, b$. The numerical values quoted by PDG 2024 are the result of a global average over lattice QCD determinations supplemented by sum-rule and perturbative-QCD inputs.</p>
-
-<h2>2. The Light Quark Hierarchy</h2>
-
-<p>The most basic structural fact about the quark spectrum is its strict ordering. We prove it in two pieces — light, then heavy — and then bridge the two with a unit-conversion lemma.</p>
-
-<div class="thm-env thm-theorem">
-(Light quark mass hierarchy.) Working in $\mathrm{MeV}$, the central values satisfy
-$$ m_u < m_d < m_s. $$
-</div>
-
-<div class="thm-proof">
-The numerical content is $2.16 < 4.70 < 93.5$. In Lean this reduces, after unfolding the <code>Measurement</code> projections, to two strict inequalities on rationals $216/100 < 470/100$ and $470/100 < 935/10$, both discharged by <code>norm_num</code>. The conjunction is packaged as <code>quark_mass_hierarchy</code> at line 191. $\square$
-</div>
-
-<p>This hierarchy is not derived from any deeper Standard-Model principle within PhysProof; it is an empirical fact reported by PDG and inherited from the Yukawa sector. Theoretical attempts to <em>predict</em> the hierarchy — Froggatt–Nielsen models, anarchy hypotheses with $U(1)_{\mathrm{FN}}$ symmetries, textures inspired by grand unification — remain speculative. What PhysProof certifies is the empirical input, not the model that would explain it.</p>
-
-<div class="thm-env thm-theorem">
-(Heavy quark mass hierarchy.) In $\mathrm{GeV}$,
-$$ m_c < m_b. $$
-</div>
-
-<div class="thm-proof">
-Reduces to $1273/1000 < 4183/1000$, closed by <code>norm_num</code>. $\square$
-</div>
-
-<p>The two hierarchies sit in different units, and one might worry whether the "global" hierarchy $m_s \ll m_c$ holds. It does, and PhysProof states it in a unit-converted form:</p>
-
-<div class="thm-env thm-lemma">
-(Light–heavy gap.) Converting strange to $\mathrm{GeV}$,
-$$ \frac{m_s}{1000} < m_c, $$
-where $m_s$ is read in $\mathrm{MeV}$ and $m_c$ in $\mathrm{GeV}$, giving $0.0935\ \text{GeV} < 1.273\ \text{GeV}$.
-</div>
-
-<div class="thm-proof">
-The Lean statement <code>light_heavy_gap</code> performs the explicit MeV $\to$ GeV conversion by dividing by $1000$ and reduces to $935/10000 < 1273/1000$, closed by <code>norm_num</code>. The gap is roughly a factor of $13.6$. $\square$
-</div>
-
-<p>This light-heavy gap is the physical content of the distinction between "current quarks" treated by chiral perturbation theory and "heavy quarks" treated by heavy quark effective theory (HQET) and non-relativistic QCD (NRQCD). The charm quark sits awkwardly near the boundary: $m_c \sim 1.3\ \text{GeV}$ is large enough that HQET is reasonable but small enough that subleading corrections are non-negligible.</p>
-
-<h2>3. Isospin Breaking and the Up–Down Ratio</h2>
-
-<p>The most phenomenologically consequential ratio in the light quark sector is $m_d / m_u$. Isospin symmetry — the approximate $SU(2)$ rotational invariance among $u$ and $d$ — would be exact if $m_u = m_d$ and electromagnetism were turned off. Its breaking, which manifests in the proton–neutron mass difference, in $\pi^0$–$\eta$ mixing, and in $K \to \pi\pi$ amplitude ratios, is driven by the quark mass difference $m_d - m_u$.</p>
-
-<div class="thm-env thm-theorem">
-(Isospin-breaking ratio.) The ratio of central values satisfies
-$$ \frac{m_d}{m_u} \in [1.8,\ 2.8], $$
-with central value $4.70/2.16 \approx 2.176$.
-</div>
-
-<div class="thm-proof">
-After unfolding, the statement reduces to showing $\frac{470/100}{216/100} \in [18/10,\ 28/10]$, i.e. $1.8 \leq 470/216 \leq 2.8$. Cross-multiplying gives $1.8 \cdot 216 = 388.8 \leq 470$ and $470 \leq 604.8 = 2.8 \cdot 216$, both true. The <code>norm_num</code> tactic discharges both. The Lean theorem <code>up_down_mass_ratio</code> packages the conjunction. $\square$
-</div>
-
-<p>The interval $[1.8, 2.8]$ generously brackets the PDG central value to account for the substantial systematic uncertainty in extracting individual light quark masses (as opposed to their sum or ratio) from lattice or sum-rule analyses. Modern lattice determinations of $m_u/m_d$ — see for example FLAG averages cited within PDG — quote $m_d/m_u \approx 2.16 \pm 0.10$, comfortably inside our interval.</p>
-
-<p>Physically, this ratio enters the leading-order $\chi$PT formula for the isospin-breaking part of the kaon mass splitting:</p>
-
-$$ \left(M_{K^0}^2 - M_{K^+}^2\right)_{\mathrm{QCD}} \propto (m_d - m_u), $$
-
-<p>after subtracting the electromagnetic Dashen contribution. It also controls $\pi^0$–$\eta$–$\eta'$ mixing and the strong-isospin contribution to the neutron–proton mass difference $M_n - M_p \approx 1.293\ \text{MeV}$, of which roughly $+2.5\ \text{MeV}$ is QCD ($d$ heavier than $u$) and roughly $-1.2\ \text{MeV}$ is electromagnetic (proton charged, neutron neutral).</p>
-
-<h2>4. Leutwyler's Ratio and SU(3) Flavor Breaking</h2>
-
-<p>One step up in the chiral hierarchy is the SU(3) flavor breaking ratio</p>
-
-$$ R \;\equiv\; \frac{m_s}{\hat{m}}, \qquad \hat{m} \equiv \tfrac{1}{2}(m_u + m_d), $$
-
-<p>which controls the size of $SU(3)_V$-violating corrections in three-flavor $\chi$PT. Leutwyler's 1996 analysis [2], using Dashen's theorem and meson mass splittings, gave $R \approx 27.3$. Modern lattice averages confirm $R = 27.42 \pm 0.12$ (FLAG 2021), and this is the value cited by PDG 2024.</p>
-
-<div class="thm-env thm-theorem">
-(Leutwyler ratio.) The strange-to-average-light ratio satisfies
-$$ \frac{m_s}{\hat{m}} = \frac{m_s}{(m_u + m_d)/2} \in [25,\ 30], $$
-with central value $93.5 / 3.43 \approx 27.26$.
-</div>
-
-<div class="thm-proof">
-Unfolding, $\hat{m} = (216/100 + 470/100)/2 = 686/200 = 343/100\ \text{MeV}$, so $m_s/\hat{m} = (935/10)/(343/100) = 93500/3430 = 9350/343 \approx 27.26$. Both bounds $25 \leq 9350/343$ (i.e. $25 \cdot 343 = 8575 \leq 9350$) and $9350/343 \leq 30$ (i.e. $9350 \leq 30 \cdot 343 = 10290$) hold and are verified by <code>norm_num</code>. The Lean statement <code>strange_to_light_ratio</code> packages this. $\square$
-</div>
-
-<p>The agreement with Leutwyler is striking. Leutwyler did not have lattice QCD; his determination relied on combining</p>
-
-<ul>
-<li>the Kaplan–Manohar ambiguity for $m_u/m_d$ (resolved by additional input),</li>
-<li>the GMOR relation for pseudoscalar masses,</li>
-<li>and the meson mass splitting $M_K^2 - M_\pi^2$ which is leading-order proportional to $m_s - \hat{m}$.</li>
-</ul>
-
-<p>That a chiral-perturbation-theoretic estimate from the mid-1990s agrees with three decades of lattice progress at the 1% level is a triumph for the chiral expansion.</p>
-
-<h2>5. Falsification of the Massless Up Quark</h2>
-
-<p>This is the philosophically and physically most consequential result of the module. The strong CP problem — the puzzle that the QCD vacuum angle $\bar\theta$ is bounded by neutron electric dipole moment experiments to be less than about $10^{-10}$, despite no symmetry principle apparently forcing it to be small — has driven decades of theoretical speculation. Among the proposed resolutions, Peccei–Quinn symmetry (with its axion) is the most popular. But in 1986, Kaplan and Manohar [3] proposed a remarkably simple alternative: if $m_u = 0$, then the $\bar\theta$ angle could be rotated away by a chiral transformation of the $u$ quark, rendering the strong CP problem moot.</p>
-
-<p>The Kaplan–Manohar proposal exploited an ambiguity in extracting $m_u$ from low-energy chiral data: at next-to-leading order in $\chi$PT, an instanton-induced correction to the Lagrangian could shift $m_u$ by an amount proportional to $m_d m_s / \Lambda_\chi$. This generates an apparent additive contribution that, in principle, could absorb the entire $m_u$ extracted from meson masses, leaving the "true" $m_u = 0$.</p>
-
-<p>Lattice QCD has falsified this. Modern lattice determinations directly compute $m_u$ from first principles without recourse to chiral perturbation theory ambiguities, and the answer is robustly nonzero. PDG 2024 quotes $m_u = 2.16 \pm 0.07\ \text{MeV}$.</p>
-
-<div class="thm-env thm-theorem">
-(Up quark mass is strictly positive at $1\sigma$.) The lower edge of the PDG $1\sigma$ confidence interval lies strictly above zero:
-$$ m_u - \sigma(m_u) \;=\; 2.16 - 0.07 \;=\; 2.09 \;>\; 0 \quad \text{MeV}. $$
-</div>
-
-<div class="thm-proof">
-After unfolding <code>up_quark_mass</code>, the goal is $0 < 216/100 - 7/100 = 209/100$, immediate by <code>norm_num</code>. This is <code>up_quark_mass_nonzero</code> in the source. $\square$
-</div>
-
-<div class="thm-env thm-theorem">
-(Massless up quark hypothesis is falsified.) The Measurement <code>up_quark_mass</code> is <em>not</em> consistent with any interval of the form $[a, b]$ containing zero with $b \leq 0.1\ \text{MeV}$. In particular, taking the test interval $[-0.1, 0.1]\ \text{MeV}$,
-$$ \neg\, \mathrm{consistentWith}(m_u,\ [-0.1, 0.1]). $$
-</div>
-
-<div class="thm-proof">
-Recall that <code>consistentWith $[a,b]$</code> requires $a \leq v - \sigma$ and $v + \sigma \leq b$. With $v = 2.16$ and $\sigma = 0.07$, we have $v + \sigma = 2.23$, which is not $\leq 0.1$. Hence the conjunction defining consistency fails. In Lean this is discharged by first rewriting using <code>Measurement.consistentWith_Icc_iff</code>, pushing the negation through to <code>¬ (a ≤ v - σ ∧ v + σ ≤ b)</code>, introducing the lower bound, and observing that $2.23 \not\leq 0.1$ by <code>norm_num</code>. This is <code>massless_up_quark_falsified</code>. $\square$
-</div>
-
-<p>The contrapositive is the headline: any theoretical framework whose internal consistency requires $m_u = 0$ is incompatible with PDG 2024 data at high statistical significance ($> 30\sigma$, since $2.09/0.07 \approx 30$). The Kaplan–Manohar resolution of the strong CP problem is, on present evidence, ruled out. The strong CP problem remains open, and the axion (or some unforeseen mechanism) remains the leading candidate resolution.</p>
-
-<p>It is worth being precise about what this formalization does and does not prove. PhysProof certifies that <em>if</em> one accepts the PDG 2024 world averages as given, <em>then</em> the algebraic consequence $0 \notin [m_u - \sigma, m_u + \sigma]$ follows. It does not — and could not — certify the underlying lattice QCD computations themselves; those involve Monte Carlo integration over gauge field configurations, chiral extrapolations, and continuum limits that are far beyond present formalization technology. The contribution here is to capture the empirical claim as a checkable mathematical statement and to derive its phenomenological consequences with full rigor.</p>
-
-<h2>6. TestablePrediction Instances and the Validation Interface</h2>
-
-<p>PhysProof exposes a uniform interface, the <code>TestablePrediction</code> typeclass, by which any module can certify that a measurement falls within a theoretical bound. The quark mass module instantiates this for two representative tests.</p>
+<p>All five masses are quoted in the modern $\overline{\mathrm{MS}}$ (modified minimal subtraction) renormalization scheme. This matters: unlike the pole mass of an electron, a quark mass is not a physical observable but a scheme- and scale-dependent coupling in the Lagrangian, a "running" parameter governed by the QCD renormalization-group equations. The three light quarks are conventionally quoted at the reference scale $\mu = 2$ GeV; the heavy charm and bottom masses are quoted at the scale equal to the mass itself, $m_c(m_c)$ and $m_b(m_b)$. The PDG values are world averages dominated by lattice QCD, supplemented by QCD sum rules for the heavy quarks.</p>
 
 <div class="thm-env thm-definition">
-A <em>TestablePrediction</em> on a phantom type $\alpha$ is a pair consisting of a theoretical bound $T \subseteq \mathbb{R}$ and a <code>Measurement</code> $M$, with the predicate $\mathrm{isConsistent}(\alpha)$ unfolding to $M.\mathrm{consistentWith}(T)$.
+The five quark-mass measurements, in the $\overline{\mathrm{MS}}$ scheme, are
+$$m_u = 2.16 \pm 0.07\ \text{MeV}, \qquad m_d = 4.70 \pm 0.07\ \text{MeV}, \qquad m_s = 93.5 \pm 0.8\ \text{MeV},$$
+$$m_c = 1.273 \pm 0.004\ \text{GeV}, \qquad m_b = 4.183 \pm 0.007\ \text{GeV}.$$
+In Lean each is a term of type <code>Measurement</code> carrying these data together with a proof <code>uncertainty_nonneg</code> that the quoted uncertainty is nonnegative and a tag <code>dimension := Dimension.energy</code>. The rational encodings (e.g. <code>value := 216/100</code>) are exact, avoiding floating-point ambiguity entirely.
 </div>
 
-<p>For the up quark, the theoretical bound is the PDG allowed range $[1, 5]\ \text{MeV}$:</p>
+<p>The top quark is conspicuously absent. With a mass of about $173$ GeV its lifetime, $\sim 5 \times 10^{-25}$ s, is shorter than the hadronization timescale $\sim 1/\Lambda_{\mathrm{QCD}}$, so it decays via the weak interaction before it can bind into a hadron. The top therefore has no $\overline{\mathrm{MS}}$ "light-quark-style" determination of the same character, and the file restricts itself to the five quarks whose masses are extracted from bound-state spectroscopy.</p>
+
+<h2>The mass hierarchy</h2>
+
+<p>The most basic structural fact is the ordering of the masses across the three generations. The light sector exhibits $m_u < m_d < m_s$—note that the down quark is heavier than the up, despite the down-type quarks carrying smaller electric charge, an "inversion" relative to the charged-lepton and up-type patterns that has deep consequences for the stability of the proton. The heavy sector adds $m_c < m_b$, and between the two sectors yawns an enormous gap.</p>
 
 <div class="thm-env thm-theorem">
-(Up quark mass test passes.) With $T = [1, 5]$ MeV and $M = m_u$,
-$$ \mathrm{isConsistent}(\mathtt{UpQuarkMassTest}) $$
-holds.
+(<code>quark_mass_hierarchy</code>) The light-quark central values satisfy $m_u < m_d$ and $m_d < m_s$.
 </div>
 
 <div class="thm-proof">
-Unfolding, we must show $1 \leq 2.09$ and $2.23 \leq 5$. Both are immediate by <code>norm_num</code>. The Lean proof uses the helper <code>Measurement.consistentWith_Icc</code> taking the two endpoint inequalities. This is <code>upQuarkMassTest_consistent</code>. $\square$
+Both inequalities are decidable comparisons of exact rationals. In Lean the proof unfolds the <code>Measurement</code> records with <code>simp</code> to expose the stored values $216/100$, $470/100$, $935/10$ and closes each branch with <code>norm_num</code>: indeed $216/100 = 2.16 < 4.70 = 470/100$, and $4.70 < 93.5 = 935/10$. Because the values are rationals rather than floats, the comparison is exact and the kernel verifies it by ordinary arithmetic.
 </div>
 
-<p>For the bottom quark, the theoretical bound is $[4, 5]$ GeV:</p>
-
 <div class="thm-env thm-theorem">
-(Bottom quark mass test passes.) With $T = [4, 5]$ GeV and $M = m_b$,
-$$ \mathrm{isConsistent}(\mathtt{BottomQuarkMassTest}) $$
-holds, since $4 \leq 4.176$ and $4.190 \leq 5$.
+(<code>heavy_quark_hierarchy</code>) The heavy-quark central values satisfy $m_c < m_b$, i.e. $1.273\ \text{GeV} < 4.183\ \text{GeV}$.
 </div>
 
 <div class="thm-proof">
-Same pattern as the up quark case, with $m_b \pm \sigma = 4.183 \pm 0.007 \in [4, 5]$. <code>norm_num</code> closes both bounds. $\square$
+Identical in structure: unfold <code>charm_quark_mass</code> and <code>bottom_quark_mass</code>, then <code>norm_num</code> verifies $1273/1000 < 4183/1000$.
 </div>
 
-<h2>7. Long-Chain Reasoning Bundle</h2>
-
-<p>To exercise PhysProof's commitment to formal compositionality, the module concludes with a single theorem bundling five independent results into one quintuple. This is not just bookkeeping: it certifies that, within Lean's type system, the entire phenomenological picture of the SM quark mass sector is simultaneously consistent and derivable from the basic <code>Measurement</code> definitions.</p>
+<p>The light–heavy gap requires a word of care, because the light masses are stored in MeV and the heavy masses in GeV. A naive comparison of the bare stored numbers would be physically meaningless—$93.5$ as a raw number exceeds $1.273$—so the theorem makes the unit conversion explicit, dividing the strange mass by $1000$ to bring it into GeV before comparing.</p>
 
 <div class="thm-env thm-theorem">
-(SM quark-mass hierarchy bundle.) The following conjunction holds:
-$$
-\begin{aligned}
-&(m_u < m_d \wedge m_d < m_s) \\
-&\wedge\; (m_c < m_b) \\
-&\wedge\; \frac{m_d}{m_u} \in [1.8,\ 2.8] \\
-&\wedge\; \frac{m_s}{(m_u + m_d)/2} \in [25,\ 30] \\
-&\wedge\; m_u - \sigma(m_u) > 0.
-\end{aligned}
-$$
+(<code>light_heavy_gap</code>) After converting MeV to GeV, $m_s/1000 < m_c$, i.e. $0.0935\ \text{GeV} < 1.273\ \text{GeV}$.
 </div>
 
 <div class="thm-proof">
-The five conjuncts are exactly <code>quark_mass_hierarchy</code>, <code>heavy_quark_hierarchy</code>, <code>up_down_mass_ratio</code>, <code>strange_to_light_ratio</code>, and <code>up_quark_mass_nonzero</code>, established in §§2–5. The bundle theorem <code>quark_mass_long_chain_5flavor_sm_hierarchy</code> is the anonymous constructor on their conjunction. $\square$
+The statement is $\bigl(\texttt{strange\_quark\_mass.value}\bigr)/1000 < \texttt{charm\_quark\_mass.value}$. Unfolding gives $(935/10)/1000 = 0.0935 < 1.273$, closed by <code>norm_num</code>. The factor of $1000$ encodes the MeV$\to$GeV conversion; the physical content is that the charm quark is roughly fourteen times heavier than the strange quark, marking the boundary between the chiral-perturbation-theory regime (light quarks) and the heavy-quark-effective-theory regime (charm and bottom).
 </div>
 
-<h2>8. Outlook: Connecting to the Mass Gap Problem</h2>
+<h2>Isospin breaking and the down-to-up ratio</h2>
 
-<p>The Yang–Mills mass gap problem asks for a rigorous construction of pure $SU(3)$ (or more generally simple compact) gauge theory in four dimensions, together with a proof that its Hamiltonian has a strictly positive lower bound above the vacuum energy. The quark masses formalized here lie one level above pure gauge theory — they enter the full QCD Lagrangian as Yukawa-induced fermion mass terms. They are not strictly required for the mass gap, but they govern its observable proxy: the pion mass.</p>
+<p>The near-equality of $m_u$ and $m_d$, both far below $\Lambda_{\mathrm{QCD}}$, is the origin of isospin symmetry—the approximate interchangeability of protons and neutrons that organizes nuclear physics. The <em>breaking</em> of isospin is controlled by the ratio $m_d/m_u$, whose deviation from unity (together with electromagnetic effects) produces the neutron–proton mass difference $m_n - m_p \approx 1.29$ MeV. That this difference is positive—the neutron heavier than the proton—is why the free neutron decays and the proton is stable, a fact on which the existence of hydrogen, and hence chemistry, depends. Remarkably, the quark-mass contribution and the electromagnetic contribution work in opposite directions: electromagnetism would make the (charged) proton heavier, but the larger down-quark mass overcompensates, leaving the neutron heavier overall.</p>
 
-<p>The Gell-Mann–Oakes–Renner relation,</p>
+<div class="thm-env thm-theorem">
+(<code>up_down_mass_ratio</code>) The ratio $m_d/m_u$ lies in the interval $[1.8, 2.8]$. The central value is $4.70/2.16 \approx 2.176$.
+</div>
 
-$$ M_\pi^2 F_\pi^2 \;=\; (m_u + m_d)\, |\langle \bar q q \rangle|, $$
+<div class="thm-proof">
+We must show $470/216 \in [18/10,\,28/10]$ as a member of <code>Set.Icc</code>. Membership unfolds to the conjunction $18/10 \le 470/216$ and $470/216 \le 28/10$. After <code>simp</code> exposes the rational values, the goal splits via <code>constructor</code> and each inequality is discharged by <code>norm_num</code>: clearing denominators, $1.8 \times 216 = 388.8 \le 470$ and $470 \le 604.8 = 2.8 \times 216$. The chosen window $[1.8, 2.8]$ comfortably brackets the chiral-perturbation-theory determinations of this notoriously delicate ratio.
+</div>
 
-<p>relates the pion mass-squared to the sum of the two light quark masses and the chiral condensate $\langle \bar q q \rangle$. In the chiral limit $m_u, m_d \to 0$, the pion becomes a true Nambu–Goldstone boson of spontaneously broken $SU(2)_L \times SU(2)_R$ chiral symmetry, with $M_\pi \to 0$, and the would-be gap in the pseudoscalar channel collapses. Physical QCD lives away from this limit, and the measured $M_\pi \approx 135\ \text{MeV}$ is, via GMOR, a direct consequence of $m_u + m_d \approx 6.86\ \text{MeV} \neq 0$.</p>
+<h2>The Leutwyler ratio and $SU(3)$ flavour breaking</h2>
 
-<p>Conversely, the gluonic spectrum — glueballs in the lightest case — is conjectured to have a mass gap of order $1.5$–$1.7\ \text{GeV}$ that is independent of the quark masses (and indeed exists in pure Yang–Mills). The empirical separation of scales between the quark-mass-driven pion sector and the glue-driven mass gap sector is itself testimony to the validity of the chiral expansion.</p>
+<p>Where isospin breaking is a small effect within the light doublet, the strange quark breaks the larger $SU(3)$ flavour symmetry strongly: $m_s$ is roughly twenty-seven times the average up–down mass. This ratio, often written $m_s/\hat m$ with $\hat m \equiv (m_u + m_d)/2$, is a classic prediction of chiral perturbation theory. Leutwyler's 1996 analysis, combining the leading-order Weinberg mass relations with the next-to-leading-order corrections and the constraints of the meson spectrum, fixed it near $27.3$—a value that has stood for nearly three decades and is now confirmed to per-cent precision by lattice QCD. The ratio governs the splitting of the pseudoscalar meson octet (pions versus kaons versus the eta) and is the single most important $SU(3)$-breaking parameter in low-energy QCD.</p>
 
-<p>Future PhysProof modules will tie these threads together: the quark masses certified here will be inputs to a formal GMOR-based pion mass theorem; the chiral condensate, formalized elsewhere, will provide the second factor; and ultimately the mass gap of pure Yang–Mills (still open) will provide the gluonic backbone on which all of this rests.</p>
+<div class="thm-env thm-theorem">
+(<code>strange_to_light_ratio</code>) The ratio $m_s/\hat m = m_s/\bigl((m_u+m_d)/2\bigr)$ lies in $[25, 30]$, with central value $93.5/3.43 \approx 27.26$, matching Leutwyler's $\approx 27.3$.
+</div>
+
+<div class="thm-proof">
+The average light mass is $\hat m = (2.16 + 4.70)/2 = 3.43$ MeV, so $m_s/\hat m = 93.5/3.43 = 9350/343 \approx 27.26$. The Lean goal is membership of this value in <code>Set.Icc 25 30</code>. After unfolding the three measurements, <code>constructor</code> separates the two bounds and <code>norm_num</code> verifies $25 \le 9350/343$ (i.e. $8575 \le 9350$) and $9350/343 \le 30$ (i.e. $9350 \le 10290$). The interval $[25,30]$ is centred on the chiral-perturbation-theory prediction; the agreement of the formalized PDG values with Leutwyler's independent theoretical determination is the cross-check that gives this validation its teeth.
+</div>
+
+<h2>Falsifying the massless up quark</h2>
+
+<p>The most consequential theorem in the file is a refutation. The "strong CP problem" asks why the QCD vacuum angle $\bar\theta$, which would induce an electric dipole moment of the neutron, is experimentally bounded to be smaller than $10^{-10}$. One elegant resolution, proposed by Kaplan and Manohar in 1986, exploits a quirk of the renormalization group: if the up quark were exactly massless, $m_u = 0$, then $\bar\theta$ would become unphysical—rotatable away by a chiral transformation—and the strong CP problem would simply evaporate, with no need for an axion or any new particle. The idea hinges on the observation that the combination of $m_u$ and the higher-dimensional operators can mimic a vanishing up mass, so that the "physical" $m_u$ could plausibly be zero even though naive current-algebra ratios suggested otherwise.</p>
+
+<p>The proposal was theoretically beautiful and, for two decades, not obviously wrong. It is now decisively dead. Precision lattice QCD, which controls exactly the higher-order chiral effects the Kaplan–Manohar mechanism relied upon, finds $m_u$ separated from zero by tens of standard deviations. The PDG world average $m_u = 2.16 \pm 0.07$ MeV makes the point starkly: even the lower edge of the one-sigma band sits at $2.09$ MeV, far above zero. The strong CP problem is real, and the axion (or some other dynamical solution) remains necessary.</p>
+
+<div class="thm-env thm-theorem">
+(<code>up_quark_mass_nonzero</code>) The up-quark mass is strictly positive even after subtracting one standard deviation: $m_u - \delta m_u = 2.16 - 0.07 = 2.09\ \text{MeV} > 0$.
+</div>
+
+<div class="thm-proof">
+The goal $0 < \texttt{up\_quark\_mass.value} - \texttt{up\_quark\_mass.uncertainty}$ unfolds to $0 < 216/100 - 7/100 = 209/100$, which <code>norm_num</code> verifies immediately. This is the formal statement that the measurement excludes zero by more than one sigma; in fact, since the separation is $2.09/0.07 \approx 30$ standard deviations, the exclusion is overwhelming.
+</div>
+
+<div class="thm-env thm-theorem">
+(<code>massless_up_quark_falsified</code>) The up-quark measurement is <em>not</em> consistent with any theory placing $m_u$ in the interval $[-0.1, 0.1]$ MeV around zero.
+</div>
+
+<div class="thm-proof">
+Consistency of a <code>Measurement</code> with an interval is governed by the library lemma <code>Measurement.consistentWith_Icc_iff</code>, which characterizes consistency as overlap between the measurement's own one-sigma band $[v - \sigma, v + \sigma] = [2.09, 2.23]$ and the target interval. Rewriting with this characterization and applying <code>push_neg</code> reduces the negation to showing that the bands are disjoint. After <code>simp</code> exposes the numbers, <code>norm_num</code> certifies $2.09 > 0.1$, so the measurement band lies entirely above the hypothesized zero-mass window. Hence no $m_u = 0$ theory survives contact with the PDG data. The formalization thus functions as a <em>falsifier</em>, not merely a confirmation—a Popperian asymmetry encoded in type theory.
+</div>
+
+<h2>Testable predictions and the long chain</h2>
+
+<p>Two of the masses are additionally packaged as <code>TestablePrediction</code> instances, the PhysProof abstraction that pairs a theoretical bound with an empirical measurement and exposes an <code>isConsistent</code> predicate. The up quark is asserted to fall within the PDG allowed range $[1,5]$ MeV and the bottom quark within $[4,5]$ GeV; both consistency theorems are proved by the generic lemma <code>Measurement.consistentWith_Icc</code>, which requires only that the central value lie within the bound (the side conditions reduce to $1 \le 2.16 \le 5$ and $4 \le 4.183 \le 5$, both closed by <code>norm_num</code>).</p>
+
+<div class="thm-env thm-theorem">
+(<code>upQuarkMassTest_consistent</code>, <code>bottomQuarkMassTest_consistent</code>) The up- and bottom-quark measurements are each consistent with their respective PDG allowed ranges $[1,5]$ MeV and $[4,5]$ GeV.
+</div>
+
+<p>Finally, the file aggregates the structural facts into a single bundled statement, a "long-chain" theorem that conjoins the light hierarchy, the heavy hierarchy, the isospin ratio, the Leutwyler ratio, and the massless-up falsifier into one proposition proved by tupling the five component lemmas.</p>
+
+<div class="thm-env thm-theorem">
+(<code>quark_mass_long_chain_5flavor_sm_hierarchy</code>) The full five-flavour Standard Model quark-mass picture holds simultaneously: $m_u < m_d < m_s$, $m_c < m_b$, $m_d/m_u \in [1.8,2.8]$, $m_s/\hat m \in [25,30]$, and $m_u - \delta m_u > 0$.
+</div>
+
+<div class="thm-proof">
+The proof is the anonymous constructor $\langle$ <code>quark_mass_hierarchy</code>, <code>heavy_quark_hierarchy</code>, <code>up_down_mass_ratio</code>, <code>strange_to_light_ratio</code>, <code>up_quark_mass_nonzero</code> $\rangle$, assembling the previously established lemmas into the nested conjunction. No new arithmetic is performed; the theorem's value is organizational, certifying that the five independent claims are mutually consistent and jointly derivable from the same encoded data. It is the formal counterpart of the textbook sentence "the quark masses obey a clean hierarchy with calculable flavour-breaking ratios and a strictly positive up mass."</p>
+</div>
+
+<h2>Significance for the mass gap programme</h2>
+
+<p>This module contributes no new mathematics to the Yang–Mills problem directly; it is a piece of empirical scaffolding. But the scaffolding is load-bearing. Any formalization that aims to connect pure Yang–Mills theory—where the mass gap is a statement about a quark-free gauge field—to the observed hadron spectrum must eventually reintroduce quarks with their physical masses, and those masses must be the right numbers, encoded unambiguously and proven to satisfy the relations that downstream chiral-perturbation-theory results assume. By pinning the five masses to exact rationals, certifying their hierarchy, reproducing Leutwyler's $SU(3)$-breaking ratio, and machine-checking the falsification of the massless-up escape from the strong CP problem, this file supplies a clean, auditable foundation. The remaining epistemic gap is not in any proof but in the trust placed in the PDG averages—precisely the kind of assumption a formal library should make explicit rather than hide.</p>
 
 <h2>References</h2>
 
 <ol>
-  <li>R. L. Workman et al. (Particle Data Group), "Review of Particle Physics", <em>Prog. Theor. Exp. Phys.</em> <strong>2022</strong>, 083C01 (2024 update). DOI: <a href="https://doi.org/10.1093/ptep/ptac097">10.1093/ptep/ptac097</a>. Quark mass world averages in the $\overline{\mathrm{MS}}$ scheme: $m_u, m_d, m_s, m_c, m_b$. Online review: <a href="https://pdg.lbl.gov/2024/reviews/rpp2024-rev-quark-masses.pdf">pdg.lbl.gov/2024/reviews/rpp2024-rev-quark-masses.pdf</a>.</li>
-  <li>H. Leutwyler, "On the light quark masses", <em>Phys. Lett. B</em> <strong>378</strong>, 313–318 (1996). DOI: <a href="https://doi.org/10.1016/0370-2693(96)00386-3">10.1016/0370-2693(96)00386-3</a>. Quark mass ratios from chiral perturbation theory; established $m_s/\hat{m} \approx 27.3$.</li>
-  <li>D. B. Kaplan and A. V. Manohar, "Current mass ratios of the light quarks", <em>Phys. Rev. Lett.</em> <strong>56</strong>, 2004–2007 (1986). DOI: <a href="https://doi.org/10.1103/PhysRevLett.56.2004">10.1103/PhysRevLett.56.2004</a>. Proposed $m_u = 0$ as a solution to the strong CP problem; the proposal is falsified by modern lattice and PDG determinations as formalized in §5.</li>
+<li>PDG 2024, R. L. Workman et al. (Particle Data Group), "Review of Particle Physics", <em>Prog. Theor. Exp. Phys.</em> <strong>2022</strong>, 083C01 (and 2024 update). DOI: 10.1093/ptep/ptac097. Quark mass world averages in the $\overline{\mathrm{MS}}$ scheme: $m_u, m_d, m_s, m_c, m_b$.</li>
+<li>H. Leutwyler, "On the light quark masses", <em>Phys. Lett. B</em> <strong>378</strong>, 313 (1996). DOI: 10.1016/0370-2693(96)00386-3. Quark mass ratios from chiral perturbation theory: $m_s/\hat m \approx 27.3$.</li>
+<li>D. B. Kaplan and A. V. Manohar, "Current mass ratios of the light quarks", <em>Phys. Rev. Lett.</em> <strong>56</strong>, 2004 (1986). DOI: 10.1103/PhysRevLett.56.2004. Proposed $m_u = 0$ solution to the strong CP problem—now falsified by lattice QCD.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

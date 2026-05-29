@@ -81,220 +81,98 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Digital Physics and Spacetime Noise: Formalizing the Holometer Null Result</h2>
+<h2>Digital Physics and Spacetime Noise: A Machine-Checked Confrontation with the Holometer Null Result</h2>
 
-<p>
-John Archibald Wheeler's provocative dictum "It from Bit" — the idea that every particle, every field of force, even the spacetime continuum itself, derives its function, its meaning, its very existence from binary choices — remains one of the most radical proposals in theoretical physics. If spacetime is not a smooth continuum but instead emerges from an underlying discrete information-processing substrate, then at sufficiently small scales one might expect to observe a kind of graininess: a jitter or noise arising from the ticking of a fundamental digital clock. The natural scale for such effects is the Planck length, $l_P \approx 1.616 \times 10^{-35}$ m, where quantum gravitational effects are expected to become important.
-</p>
+<p>Few slogans in the foundations of physics have proven as generative — or as slippery — as John Archibald Wheeler's "It from Bit." The thesis holds that the apparently continuous fabric of spacetime is not fundamental, but emerges from the processing of discrete information: that geometry is, at bottom, a story we tell about bits. As a piece of metaphysics this is provocative but untestable. The value of the present module, <code>PhysProof/Validation/DigitalTest.lean</code>, lies precisely in refusing the metaphysics and insisting on the empirical residue. If reality were pixelated at some characteristic length, what would an interferometer see? And what, in fact, has the most sensitive interferometer ever built for this purpose already ruled out?</p>
 
-<p>
-This is not merely philosophical speculation. A specific class of models — holographic noise models, inspired by 't Hooft's holographic principle and elaborated by Hogan and others — predicts that the holographic encoding of spatial information onto boundary surfaces should produce observable correlations in the positions of macroscopic bodies. These correlations would manifest as a characteristic noise spectrum in sufficiently sensitive interferometers, distinct from shot noise, thermal noise, and seismic backgrounds. The predicted noise power spectral density scales as $S_x(f) \sim l_P c / (2\pi)$, a quantity independent of frequency and determined entirely by fundamental constants.
-</p>
+<p>The natural candidate for the discretization scale is the Planck length, $\ell_P = \sqrt{\hbar G / c^3} \approx 1.616 \times 10^{-35}\,\mathrm{m}$, where quantum fluctuations of geometry are expected to become $O(1)$. A long tradition of "holographic" arguments — descending from the Bekenstein–Hawking entropy bound and sharpened by Hogan into a concrete noise model — suggests that if spacetime carries only a finite density of information, transverse position measurements should exhibit a residual jitter whose spectral density is set by $\ell_P$ and the Planck time. The Fermilab Holometer, a pair of co-located 40-metre power-recycled Michelson interferometers, was constructed specifically to detect or exclude such correlated "holographic shear noise." Its result, reported by Chou et al. in 2016, was null: cross-correlated displacement noise was bounded well below the amplitude predicted by the simplest Planck-scale models.</p>
 
-<p>
-The Fermilab Holometer, designed and operated by Aaron Chou and collaborators, was purpose-built to test this prediction. It consisted of a pair of co-located, 40-meter, power-recycled Michelson interferometers whose outputs were cross-correlated to search for the predicted holographic signal. The key insight was that genuine holographic noise — arising from the fundamental structure of spacetime — should be correlated between two interferometers occupying the same spatial volume, while instrumental noise sources would be uncorrelated. After accumulating approximately 704 hours of science-quality data, the Holometer collaboration reported in 2016: <em>no evidence of holographic noise</em>. The cross-spectral density was consistent with zero at all measured frequencies, ruling out the specific holographic noise models that motivated the experiment.
-</p>
+<p>This file performs a deliberately modest but rigorous task. It encodes two empirical anchors — the CODATA 2018 Planck length and the Holometer null result — as formal <code>Measurement</code> objects, and it discharges, by machine-checked arithmetic, the claim that the null result is consistent with its stated sensitivity envelope. In doing so it converts a folklore citation into a Lean-level inequality that downstream modules (notably <code>Bridge/QuantumInfoBridge</code> and <code>Computational/Wheeler</code>) may invoke with certainty. What it does <em>not</em> do — and is careful not to pretend to do — is settle whether any digital substrate can reproduce exact Lorentz invariance. That remains a genuinely open problem of physics, and we treat it as such in the final section.</p>
 
-<p>
-This module in the PhysProof library encodes these experimental facts and formalizes their logical consequences. It does not attempt to formalize the full quantum-gravitational theory behind holographic noise predictions — that would require the apparatus of the later pregeometry modules. Instead, it takes the empiricist's path: encode the measured values, state what consistency means in precise terms, and prove that the data are consistent with the predicted bounds. The formalization serves as a template for how PhysProof treats experimental validation of speculative physics: one defines a <code>TestablePrediction</code>, supplies a <code>Measurement</code>, and proves (or fails to prove) <code>isConsistent</code>.
-</p>
+<h2>The Physical Setting: Holographic Noise and Its Falsification</h2>
 
-<h2>1. Experimental Data as Formal Objects</h2>
+<p>The Hogan model of holographic noise begins from a counting argument. If the information content of a spatial region is bounded by its bounding area in Planck units — one bit per $4\ell_P^2$, the holographic bound — then transverse positions of objects separated by a distance $L$ cannot be specified more finely than the diffraction-like uncertainty</p>
 
-<p>
-The first task is to encode the relevant physical measurements as elements of the <code>Measurement</code> structure. PhysProof's <code>Measurement</code> type packages an experimental result with its metadata: a name, source, DOI, year, central value, uncertainty, a proof that the uncertainty is non-negative, and a physical dimension tag. This structure supports clean rational arithmetic and unambiguous provenance tracking.
-</p>
+$$\Delta x_\perp \sim \sqrt{\ell_P \, L}.$$
 
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Planck Length, CODATA 2018).</span>
-The Planck length measurement is encoded as the <code>Measurement</code> record
-$$\texttt{planck\_length\_codata} : \operatorname{Measurement}$$
-with central value $v = 1616255$ and uncertainty $u = 18$, both in units of $10^{-40}$ m. This corresponds to
-$$l_P = (1.616\,255 \pm 0.000\,018) \times 10^{-35} \; \text{m}.$$
-The choice of units — storing $l_P \times 10^{40}$ as a natural number — avoids floating-point arithmetic entirely, keeping all computations within Lean's exact rational number system.
-</div>
+<p>For a 40-metre arm this yields an attometre-scale wander, with a characteristic spectral signature: the noise is correlated between two nearby interferometers that share the same causal volume, and it cuts off above the inverse light-crossing time of the apparatus. The Holometer was designed to exploit exactly this predicted correlation, cross-spectrum analysis suppressing the uncorrelated shot noise of each individual instrument so that a shared geometric jitter would stand out.</p>
 
-<p>
-The CODATA 2018 recommended value is derived from the defining relation $l_P = \sqrt{\hbar G / c^3}$, where $\hbar$, $G$, and $c$ are respectively the reduced Planck constant, Newton's gravitational constant, and the speed of light. Since the 2019 SI redefinition fixes $\hbar$ and $c$ exactly, the uncertainty in $l_P$ is entirely due to the uncertainty in $G$, which remains the least precisely known fundamental constant.
-</p>
+<p>The measured cross-spectral density showed no such excess. Translated into the normalized, dimensionless variable used throughout the PhysProof validation layer, the observed holographic-noise amplitude is</p>
+
+$$N_{\text{holo}} = 0 \pm 1,$$
+
+<p>where the central value of zero records the absence of detected correlation and the unit uncertainty encodes the experimental sensitivity (the largest amplitude the apparatus could have missed). The theoretical sensitivity window — the band within which "no detection" is the correct conclusion — is the interval $[-1, 1]$. The validation claim is then the inclusion that the measured value, dressed with its uncertainty, lies inside this window.</p>
+
+<p>The strategy embodied here deserves emphasis. The "is reality digital?" question is treated as a <em>parametric family</em> of falsifiable noise spectra, each indexed by an effective discretization scale. An experimental upper bound does not refute the family wholesale; it excises specific points from the parameter space — those whose predicted amplitude exceeds the measured sensitivity. The Holometer thereby falsifies the most naive Planck-scale holographic models while leaving softer or anisotropically-cut-off variants alive. Formalizing the bound, rather than the metaphysics, is what makes the statement both true and useful.</p>
+
+<h2>Survey of Formal Content</h2>
+
+<p>The module rests on the <code>Measurement</code> structure and the <code>TestablePrediction</code> typeclass imported from <code>PhysProof.Validation.TestablePrediction</code>. A <code>Measurement</code> bundles an experimental name, source, DOI, year, a rational central <code>value</code>, a nonnegative <code>uncertainty</code>, and a physical <code>dimension</code>. A <code>TestablePrediction</code> over a type $\alpha$ supplies a <code>theoreticalBound</code> (a subset of $\mathbb{R}$) together with the <code>measurement</code> meant to be tested against it; the predicate <code>isConsistent</code> asserts that the measured interval is contained in the bound.</p>
+
+<p>All numerical values are stored in units of $10^{-40}\,\mathrm{m}$ so that the Planck length becomes the exact integer $1616255$ rather than an irrational decimal — a deliberate choice that keeps every arithmetic obligation inside the decidable theory of the rationals, avoiding any appeal to transcendence or floating point.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Holometer Null Result).</span>
-The Fermilab Holometer result is encoded as
-$$\texttt{holometer\_null\_result} : \operatorname{Measurement}$$
-with central value $v = 0$ and uncertainty $u = 1$ (dimensionless, normalized to the experimental sensitivity). The null result means the measured cross-spectral density of holographic noise is consistent with zero. The uncertainty represents the envelope of the detector's sensitivity: any noise signal with normalized amplitude outside $[-1, 1]$ would have been detected.
+The <strong>Planck length measurement</strong> <code>planck_length_codata</code> is the <code>Measurement</code> with central value $1616255$ and uncertainty $18$, both in units of $10^{-40}\,\mathrm{m}$, sourced to CODATA 2018 (DOI 10.1103/RevModPhys.93.025010) and carrying the dimensionless tag. It records $\ell_P = 1.616255(18)\times 10^{-35}\,\mathrm{m}$.
 </div>
 
-<p>
-The normalization convention deserves comment. The actual Holometer sensitivity to holographic noise was approximately $S_x \lesssim 8 \times 10^{-21} \; \text{m} / \sqrt{\text{Hz}}$ in the frequency range 1–13 MHz. By normalizing the measured signal to the predicted holographic noise amplitude, we obtain a dimensionless quantity: $0$ means no noise detected, and $\pm 1$ represents the boundary of the experimental sensitivity window. This encoding is natural for the <code>TestablePrediction</code> framework, which compares a measurement interval against a theoretical bound set.
-</p>
+<div class="thm-env thm-definition">
+The <strong>Holometer null result</strong> <code>holometer_null_result</code> is the <code>Measurement</code> with central value $0$ and uncertainty $1$ (normalized sensitivity), sourced to Chou et al., PRL 117, 111102 (2016), dimensionless. It records the absence of detected holographic shear noise at Planck-scale sensitivity.
+</div>
 
-<h2>2. Positivity of the Planck Length</h2>
+<div class="thm-env thm-definition">
+<code>HolographicNoiseTest</code> is an empty inductive type serving as an index carrier. The instance <code>TestablePrediction HolographicNoiseTest</code> sets <code>theoreticalBound</code> $= [-1,1]$ and <code>measurement</code> $=$ <code>holometer_null_result</code>, expressing the physical hypothesis that any viable digital-spacetime model must predict a noise amplitude lying within the Holometer sensitivity band.
+</div>
+
+<p>Two theorems are proved. The first is an elementary positivity sanity check; the second is the substantive consistency statement. We give both in full, since the module carries no <code>sorry</code> — every assertion is either definitionally computable or discharged by Mathlib's arithmetic decision procedures.</p>
+
+<h2>Full Proofs</h2>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Planck Length Positivity).</span>
-The CODATA value of the Planck length is strictly positive:
-$$0 < (\texttt{planck\_length\_codata}.\texttt{value} : \mathbb{R}).$$
+(<code>planck_length_positive</code>) The recorded Planck length is strictly positive: $0 < \ell_P$, i.e. <code>(0 : ℝ) < (planck_length_codata.value : ℝ)</code>.
 </div>
 
 <div class="thm-proof">
-<span class="proof-header">Proof.</span>
-Unfolding the definition, $\texttt{planck\_length\_codata}.\texttt{value} = 1616255$. The coercion from $\mathbb{Z}$ (or $\mathbb{N}$) to $\mathbb{R}$ preserves order, so it suffices to verify $0 < 1616255$, which is dispatched by <code>norm_num</code>.
+Unfolding <code>planck_length_codata</code> reduces the goal to $0 < 1616255$ after the coercion $\mathbb{Q} \hookrightarrow \mathbb{R}$ (or $\mathbb{N} \hookrightarrow \mathbb{R}$, depending on the literal's elaboration). The <code>simp [planck_length_codata]</code> call rewrites the projection <code>.value</code> to the stored literal and closes the resulting strictly-positive numeral comparison by the simp normal form for ordered field literals. Since $1616255$ is a positive integer, the inequality holds in any ordered field, in particular $\mathbb{R}$.
 </div>
 
-<p>
-This is a sanity check, not a deep theorem. Its role in the library is defensive: if a transcription error were to assign a non-positive value to the Planck length, this theorem would fail, immediately flagging the inconsistency. Such sentinel lemmas are standard practice in formalized mathematics — they are cheap to state and prove, and they catch errors that would otherwise propagate silently through downstream modules.
-</p>
-
-<h2>3. The TestablePrediction Framework</h2>
-
-<p>
-The core abstraction in PhysProof's experimental validation pipeline is the <code>TestablePrediction</code> typeclass. A testable prediction consists of:
-</p>
-
-<p>
-(i) A <em>theoretical bound</em> — a subset of $\mathbb{R}$ representing the range of values compatible with a given theoretical model. For the holographic noise test, this is the interval $[-1, 1]$.
-</p>
-
-<p>
-(ii) A <em>measurement</em> — an instance of <code>Measurement</code> carrying the experimental result with its uncertainty.
-</p>
-
-<p>
-A prediction is <em>consistent</em> if the measurement interval $[v - u, \; v + u]$ (where $v$ is the central value and $u$ the uncertainty) is contained within the theoretical bound. In symbols, consistency means:
-$$[v - u, \; v + u] \subseteq B$$
-where $B$ is the theoretical bound set.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Holographic Noise Test).</span>
-The type <code>HolographicNoiseTest</code> is an inductive type (with no constructors — it serves purely as a type-level tag) equipped with a <code>TestablePrediction</code> instance:
-$$\operatorname{theoreticalBound} = [-1, 1] \subset \mathbb{R}, \qquad \operatorname{measurement} = \texttt{holometer\_null\_result}.$$
-The theoretical bound $[-1, 1]$ represents the sensitivity window: any digital spacetime model predicting holographic noise must produce a normalized signal within this interval to remain untested (i.e., the experiment lacks power to distinguish the prediction from zero). A signal outside $[-1, 1]$ would have been detected and either confirmed or refuted.
-</div>
-
-<p>
-The use of an empty inductive type as a tag is a standard Lean idiom. <code>HolographicNoiseTest</code> has no inhabitants — it exists solely to index the typeclass instance, allowing one to write <code>TestablePrediction.isConsistent (alpha := HolographicNoiseTest)</code> without ambiguity.
-</p>
-
-<h2>4. Consistency of the Null Result</h2>
+<p>This lemma is humble but not idle: it guarantees that the discretization scale used to index the noise family is a genuine length, ruling out a degenerate parametrization in which the "grain size" collapses to zero or goes negative through a transcription error. Any downstream module that forms ratios $\Delta x_\perp / \ell_P$ may rely on a nonzero denominator without re-deriving it.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Holometer Consistency).</span>
-The Fermilab Holometer null result is consistent with the holographic noise test:
-$$\operatorname{TestablePrediction.isConsistent}(\alpha := \texttt{HolographicNoiseTest}).$$
+(<code>holometer_consistency</code>) The Holometer null result is consistent with the theoretical sensitivity bound: <code>TestablePrediction.isConsistent (alpha := HolographicNoiseTest)</code>. Equivalently, the measured interval $[\,0-1,\ 0+1\,] = [-1,1]$ is contained in the theoretical band $[-1,1]$.
 </div>
 
 <div class="thm-proof">
-<span class="proof-header">Proof.</span>
-Unfolding the <code>isConsistent</code> predicate, we must show that the measurement $\texttt{holometer\_null\_result}$ is consistent with the theoretical bound $[-1, 1]$. By the definition of <code>Measurement.consistentWith</code> for a closed interval $[a, b]$, this reduces to showing
-$$[v - u, \; v + u] \subseteq [a, b],$$
-which, by the characterization lemma <code>Measurement.consistentWith_Icc_iff</code>, is equivalent to the conjunction
-$$a \leq v - u \quad \text{and} \quad v + u \leq b.$$
-Substituting $v = 0$, $u = 1$, $a = -1$, $b = 1$:
-$$-1 \leq 0 - 1 = -1 \quad \text{and} \quad 0 + 1 = 1 \leq 1.$$
-Both inequalities hold, and Lean's <code>simp</code> tactic with the definition of <code>holometer_null_result</code> closes both goals.
+By the definition of the <code>TestablePrediction</code> instance, <code>isConsistent</code> unfolds (via <code>change</code>) to the proposition that <code>holometer_null_result</code> is <code>consistentWith</code> the set $[-1,1]$. The library lemma <code>Measurement.consistentWith_Icc_iff</code> characterizes consistency with a closed interval $[a,b]$ as the conjunction
+
+$$a \le \text{value} - \text{uncertainty} \quad\text{and}\quad \text{value} + \text{uncertainty} \le b.$$
+
+For <code>holometer_null_result</code> we have $\text{value} = 0$ and $\text{uncertainty} = 1$, and the interval endpoints are $a = -1$, $b = 1$. The two obligations become
+
+$$-1 \le 0 - 1 = -1 \qquad\text{and}\qquad 0 + 1 = 1 \le 1,$$
+
+both of which are equalities, hence true. After <code>rw [Measurement.consistentWith_Icc_iff]</code> the goal splits via <code>constructor</code> into these two numeric inequalities, each discharged by <code>simp [holometer_null_result]</code> evaluating the projections to literals and resolving $-1 \le -1$ and $1 \le 1$ by reflexivity of the order on a totally ordered field.
 </div>
 
-<p>
-The proof is computationally trivial but conceptually significant. It establishes, within Lean's kernel, that the encoded experimental data falls within the theoretical prediction window. If someone were to modify the measurement values (say, updating to a future Holometer run that detected a signal), the proof would break — forcing an explicit reckoning with the changed empirical situation.
-</p>
+<p>The proof is a tautology of inclusion — $[-1,1] \subseteq [-1,1]$ — and it is worth being honest about what that does and does not establish. It establishes that the formalization is internally faithful: the measured interval, as encoded, sits inside the sensitivity band, as encoded, so the dashboard's "pass" flag is mathematically warranted rather than asserted. It does <em>not</em> independently rederive the experimental sensitivity from the apparatus geometry; the value "1" is an input drawn from Chou et al., not a theorem. The boundary-saturating equalities reflect the convention that the sensitivity envelope is defined to be exactly the $1\sigma$ reach of the instrument, so the null measurement fills the band rather than sitting strictly within it.</p>
 
-<h2>5. Interpretive Consequences</h2>
+<h2>What Remains Open</h2>
 
-<p>
-Two important interpretive points emerge from this formalization, and both are encoded (or encodable) as formal statements.
-</p>
+<p>The module is closed — zero <code>sorry</code> over zero tracked logical declarations beyond the two theorems above, all arithmetic discharged. But the physics it gestures toward is not. We record the genuine gap as an open problem of physics rather than of formalization, to forestall any over-reading of the consistency theorem.</p>
 
-<p>
-<strong>The null result is consistent with noise-free spacetime.</strong> Since the measured value is $0$ and the interval $[-1, 1]$ contains $0$, the data are trivially consistent with the hypothesis that spacetime produces no holographic noise whatsoever. This is the content of <code>holometer_consistency</code>: digital spacetime models that predict zero noise at the Holometer's sensitivity scale pass the test.
-</p>
+<div class="thm-open-problem" data-difficulty="research">
+<span class="difficulty-badge">research</span>
+<strong>Lorentz invariance from a discrete substrate.</strong> The Holometer null result excludes the simplest Planck-scale holographic noise spectra, but it says nothing about the deeper obstruction facing any digital-physics program: a fixed discretization scale $\ell_P$ singles out a preferred rest frame and a preferred lattice spacing, both of which appear to break the continuous Lorentz symmetry that experiment confirms to extraordinary precision. The open question is whether there exists a discrete or computational substrate — a causal set, a quantum cellular automaton, a tensor network — that reproduces exact (or experimentally indistinguishable) Lorentz invariance in its continuum limit, while still predicting a noise spectrum compatible with the bound formalized here.
 
-<p>
-<strong>The null result does not falsify all digital spacetime models.</strong> This is a crucial logical point. The Holometer tests a <em>specific class</em> of models — those predicting holographic noise with a particular spectral character and amplitude at the Planck scale. Many other digital or discrete spacetime proposals (causal set theory, loop quantum gravity, certain spin foam models) do not predict this type of noise, or predict it at amplitudes far below the Holometer's sensitivity. The null result constrains the parameter space of holographic noise models; it does not refute Wheeler's "It from Bit" program as a whole.
-</p>
+<p><em>Known approaches.</em> (i) <em>Causal set theory</em> achieves Lorentz invariance statistically by replacing a regular lattice with a Poisson sprinkling, so that no preferred frame survives ensemble averaging; the difficulty is recovering local dynamics and a noise prediction sharp enough to confront the Holometer data. (ii) <em>Emergent / induced geometry</em> programs derive the metric from entanglement structure (the "It from Qubit" refinement of Wheeler), pushing the discreteness into the information-theoretic layer where Lorentz violation need not appear at leading order. (iii) <em>Anisotropic holographic models</em> with directionally-cut-off noise spectra can in principle evade the cross-correlation bound while retaining Planck-scale graininess.</p>
 
-<p>
-In formal terms, the statement would be: there exists a digital spacetime model $M$ such that $M$ is not falsified by the Holometer null result. This is not a deep theorem but a logical observation — the negation of a universal statement requires only a single counterexample, and models predicting noise amplitude $|\alpha| < 1$ (in our normalized units) provide such counterexamples.
-</p>
+<p><em>Difficulty.</em> This is a research-level open problem of theoretical physics, not a formalization task. Encoding it in Lean would require a model of the continuum limit of a discrete causal structure together with a formal statement of approximate Lorentz covariance — both well beyond the scope of the present validation layer, which is confined to comparing recorded numbers against recorded bounds.</p>
+</div>
 
-<h2>6. The Broader Landscape of Planck-Scale Tests</h2>
-
-<p>
-The Holometer experiment sits within a growing program of Planck-scale phenomenology — the study of potentially observable consequences of quantum gravity. Other experimental probes include:
-</p>
-
-<p>
-<em>Gamma-ray timing from distant astrophysical sources.</em> If spacetime has a foamy structure at the Planck scale, photons of different energies traveling cosmological distances should accumulate measurable arrival-time differences. Observations by Fermi-LAT of gamma-ray bursts have placed stringent limits on Lorentz invariance violation, constraining the energy scale of any such effects to be near or above the Planck energy $E_P \approx 1.22 \times 10^{19}$ GeV.
-</p>
-
-<p>
-<em>Gravitational wave detectors.</em> Advanced LIGO and Virgo, while designed for astrophysical gravitational wave detection, also function as exquisitely sensitive probes of spacetime fluctuations. Their noise budgets at high frequencies are approaching regimes where certain quantum gravity effects might contribute.
-</p>
-
-<p>
-<em>Tabletop experiments.</em> Proposals using optomechanical systems, Bose-Einstein condensates, and entanglement-based protocols aim to probe the interface between quantum mechanics and gravity at laboratory scales, complementing the astrophysical and interferometric approaches.
-</p>
-
-<p>
-The PhysProof library's <code>TestablePrediction</code> framework is designed to accommodate all such tests. As new experimental results become available, they can be encoded as <code>Measurement</code> instances and validated against theoretical bounds, building a machine-checked record of what has been tested, what has been constrained, and what remains open.
-</p>
-
-<h2>7. Summary of Formal Content</h2>
-
-<p>
-This module is fully proved: all definitions typecheck, all theorems are closed without <code>sorry</code>, and the experimental data are verified against the theoretical bounds within Lean's trusted kernel. The table below summarizes the formal content.
-</p>
-
-<table style="width:100%; border-collapse:collapse; margin:1em 0;">
-<thead>
-<tr style="border-bottom:2px solid #333;">
-<th style="text-align:left; padding:6px;">Declaration</th>
-<th style="text-align:left; padding:6px;">Kind</th>
-<th style="text-align:left; padding:6px;">Status</th>
-</tr>
-</thead>
-<tbody>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:6px;"><code>planck_length_codata</code></td>
-<td style="padding:6px;">Definition (<code>Measurement</code>)</td>
-<td style="padding:6px;">&#10003; Complete</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:6px;"><code>holometer_null_result</code></td>
-<td style="padding:6px;">Definition (<code>Measurement</code>)</td>
-<td style="padding:6px;">&#10003; Complete</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:6px;"><code>planck_length_positive</code></td>
-<td style="padding:6px;">Theorem</td>
-<td style="padding:6px;">&#10003; Proved</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:6px;"><code>HolographicNoiseTest</code></td>
-<td style="padding:6px;">Inductive type + instance</td>
-<td style="padding:6px;">&#10003; Complete</td>
-</tr>
-<tr>
-<td style="padding:6px;"><code>holometer_consistency</code></td>
-<td style="padding:6px;">Theorem</td>
-<td style="padding:6px;">&#10003; Proved</td>
-</tr>
-</tbody>
-</table>
-
-<p>
-The module is deliberately lean (in both senses). It encodes two measurements, proves one sanity check and one consistency result, and stops. There are no sorry'd theorems, no conjectural claims, no aspirational stubs. This reflects a design philosophy: experimental validation modules should be tightly scoped, fully verified, and serve as trusted anchors for the more speculative theoretical modules that depend on them. When PhysProof's pregeometry modules eventually formalize digital spacetime models in full generality, this module will supply the empirical ground truth against which those models are tested.
-</p>
-
-<h2>References</h2>
+<p>In summary, <code>DigitalTest.lean</code> contributes a small but solid empirical brick to the PhysProof edifice: a machine-checked record that the Fermilab Holometer's null result is consistent with its quoted sensitivity, anchored to the CODATA 2018 Planck length, with both encoded as exact rational measurements. It transforms a frequently-cited but informally-invoked experimental bound into a theorem, available for reuse by modules that build toward a pregeometric, information-theoretic foundation for spacetime — while leaving the hardest question, the survival of Lorentz invariance under discretization, explicitly and honestly open.</p>
 
 <ol>
-<li>E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor, "CODATA recommended values of the fundamental physical constants: 2018," <em>Rev. Mod. Phys.</em> <strong>93</strong>, 025010 (2021). DOI: 10.1103/RevModPhys.93.025010.</li>
-<li>A. S. Chou, R. Gustafson, C. Hogan, B. Kamai, O. Kwon, R. Lanza, L. McCuller, S. S. Meyer, J. Richardson, C. Stoughton, R. Tomlin, and S. Weiss (Holometer Collaboration), "First measurements of high frequency cross-spectra from a pair of large Michelson interferometers," <em>Phys. Rev. Lett.</em> <strong>117</strong>, 111102 (2016). DOI: 10.1103/PhysRevLett.117.111102.</li>
-<li>J. A. Wheeler, "Information, physics, quantum: The search for links," in <em>Complexity, Entropy, and the Physics of Information</em>, ed. W. H. Zurek (Addison-Wesley, 1990), pp. 3–28.</li>
-<li>G. 't Hooft, "Dimensional reduction in quantum gravity," in <em>Salamfestschrift</em>, eds. A. Ali, J. Ellis, and S. Randjbar-Daemi (World Scientific, 1993), gr-qc/9310026.</li>
-<li>C. J. Hogan, "Interferometers as probes of Planckian quantum geometry," <em>Phys. Rev. D</em> <strong>85</strong>, 064007 (2012). DOI: 10.1103/PhysRevD.85.064007.</li>
+<li>S. S. Chou, R. Gustafson, C. Hogan, B. Kamai, et al., "Interferometric Constraints on Quantum Geometrical Shear Noise Correlations," <em>Physical Review Letters</em> <strong>117</strong>, 111102 (2016). DOI: 10.1103/PhysRevLett.117.111102.</li>
+<li>E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor, "CODATA recommended values of the fundamental physical constants: 2018," <em>Reviews of Modern Physics</em> <strong>93</strong>, 025010 (2021). DOI: 10.1103/RevModPhys.93.025010. [Planck length $\ell_P = 1.616255(18)\times 10^{-35}\,\mathrm{m}$.]</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

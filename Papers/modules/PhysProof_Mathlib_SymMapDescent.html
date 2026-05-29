@@ -81,213 +81,126 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>SymMap Descent: Linear Left-Inverses and the Retirement of a Mathlib-Debt Axiom</h2>
+<h2>Descent of the Symmetrization Map: A Constructive Left-Inverse on the Iterated Tensor Power</h2>
 
-<p>The construction of bosonic Fock space rests on a deceptively simple piece of multilinear algebra: the symmetric tensor power $\operatorname{Sym}^n \mathcal{H}$ as a quotient of the full tensor power $\mathcal{H}^{\otimes n}$. In the rigorous mathematical-physics literature — Reed and Simon's treatment of second quantization, Bourbaki's <em>Algebra I</em>, the constructive approach in Glimm–Jaffe — this quotient is presented with such transparency that the reader is invited to forget the underlying machinery. Yet when one descends to the level of a fully formal proof assistant, every elision must be made explicit, and the descent of the symmetrization map to the symmetric power emerges as a genuine technical obstruction.</p>
+<p>In quantum field theory the deepest physical facts are often the most elementary algebraic ones. That two identical photons cannot be told apart — that swapping them changes nothing observable — is not a dynamical statement but a kinematic one, baked into the very vector space on which the theory lives. For bosons that space is the <em>symmetric tensor power</em>: the $n$-particle sector of bosonic Fock space is $\operatorname{Sym}^n(\mathcal{H})$, where $\mathcal{H}$ is the single-particle Hilbert space. This module formalizes the precise sense in which $\operatorname{Sym}^n(\mathcal{H})$ sits inside the unrestricted $n$-fold tensor power $\bigotimes^n \mathcal{H}$, and it does so constructively, by exhibiting an explicit linear map that undoes the tensor product one factor at a time.</p>
 
-<p>This module formalizes a single, sharp result: the symmetrization map $\operatorname{sym}_n : \mathcal{H}^{\otimes n} \to \mathcal{H}^{\otimes_{\mathrm{iter}} n}$ descends to an <em>injective</em> linear map on the symmetric power. In the PhysProof project, this fact previously lived as the session-233 axiom <code>symMap_descent_injective</code> — a piece of Mathlib-debt accumulated when the universal property of the symmetric tensor power had not yet been formalized in Mathlib (and indeed, as of the cited Mathlib commit, remained an open TODO). The contribution of this module is to discharge that axiom completely by constructing an explicit linear left-inverse to the elementary embedding $\operatorname{elemMap} : \mathcal{H}^{\otimes n} \to \mathcal{H}^{\otimes_{\mathrm{iter}} n}$, deducing its injectivity, and then transferring this injectivity through the averaging operator to the symmetric power quotient.</p>
+<p>The mathematical heart of the matter is a <em>descent</em> problem. The full tensor power $\bigotimes^n \mathcal{H}$ remembers the order of its factors; the symmetric power forgets it. To pass cleanly between the two — to know that a symmetric construction "descends" to the quotient without losing information — one needs the universal property of the symmetric power. Mathlib's recent <code>LinearAlgebra.TensorPower.Symmetric</code> (Kenny Lau, 2025) defines $\operatorname{Sym}[R]\,\iota\,M$ as a quotient $(\operatorname{addConGen}(\mathrm{Rel}\,R\,\iota\,M)).\mathrm{Quotient}$ but, at the time of writing, leaves that universal property as an explicit <code>TODO</code>. The PhysProof project, building its Yang–Mills state space in-house rather than waiting on the Mathlib queue, cannot afford to leave the corresponding injectivity statement as an unproved hypothesis. This file therefore <strong>retires the session-233 Mathlib-debt axiom <code>symMap_descent_injective</code> to a genuine theorem</strong>, by an argument that is pure linear algebra: it constructs a recursive left-inverse to the elementary-tensor inclusion, deduces injectivity from the existence of that left-inverse, and then transfers the conclusion across the symmetrization quotient by an averaging identity.</p>
 
-<p>Physically, this is the linear-algebraic skeleton beneath the statement that an $n$-boson wavefunction is determined by its values on symmetric pure tensors. Whenever one writes $|\psi_1, \ldots, \psi_n\rangle_S$ for a totally symmetric state and asserts that this state is zero if and only if its un-symmetrized PiTensor representative averages to zero, one is implicitly invoking the descent theorem proved here. For the Yang–Mills mass-gap programme, the same lemma underpins the construction of the bosonic sector of the gauge-field Fock space and the well-posedness of normal-ordered polynomial expressions in the creation operators.</p>
+<p>The conventions follow the universal-property route of Bourbaki's <em>Algebra I</em> (§III.6) and the symmetric-algebra treatment of Reed &amp; Simon's <em>Methods of Modern Mathematical Physics II</em> (Ch. X.7), which realize the symmetric power as a quotient of the tensor power onto which any map factoring through the symmetrization relation descends. What is novel here is not the mathematics — it is classical — but its complete formalization, with every step machine-checked and no <code>sorry</code> remaining.</p>
 
-<h2>1. Mathematical Setting</h2>
+<h2>Setting and Notation</h2>
 
-<p>Fix a base field $\mathbb{K}$ with the structure of an <code>RCLike</code> field (so $\mathbb{K} = \mathbb{R}$ or $\mathbb{C}$ in practice) and a $\mathbb{K}$-inner-product space $h$. We work with two competing models of the $n$-fold tensor power:</p>
+<p>Throughout, $\mathbb{k}$ is a field with an <code>RCLike</code> structure (so $\mathbb{k} = \mathbb{R}$ or $\mathbb{C}$), and $h$ is a $\mathbb{k}$-inner-product space. Two ambient functors are in play:</p>
 
 <ul>
-<li>The <em>PiTensor</em> model $\bigotimes_{\mathbb{K}}^{(i : \mathrm{Fin}\,n)} h$, written below as $\mathcal{T}_n := \bigotimes^n_{\mathbb{K}} h$. This is Mathlib's <code>PiTensorProduct</code>, indexed by a finite type, with universal property over multilinear maps and canonical generators $\operatorname{tprod} f$ for $f : \mathrm{Fin}\,n \to h$.</li>
-<li>The <em>IterTensor</em> model $\mathcal{I}_n := h^{\otimes_{\mathrm{iter}} n}$, defined recursively by $\mathcal{I}_0 := \operatorname{ULift} \mathbb{K}$ and $\mathcal{I}_{n+1} := h \otimes_{\mathbb{K}} \mathcal{I}_n$. This is the model used downstream in PhysProof because the recursive definition propagates inner-product space structure cleanly through tensor power induction.</li>
+<li>The <strong>PiTensorProduct</strong> $\bigotimes[\mathbb{k}]_{(\,\_ : \mathrm{Fin}\,n)} h$, written $\bigotimes^n h$, with universal pure tensors $\operatorname{tprod}_{\mathbb{k}} g$ for $g : \mathrm{Fin}\,n \to h$.</li>
+<li>The <strong>iterated binary tensor product</strong> $\mathrm{IterTensor}\,\mathbb{k}\,h\,n$, defined recursively by $\mathrm{IterTensor}\,\mathbb{k}\,h\,0 = \mathrm{ULift}\,\mathbb{k}$ and $\mathrm{IterTensor}\,\mathbb{k}\,h\,(n{+}1) = h \otimes_{\mathbb{k}} \mathrm{IterTensor}\,\mathbb{k}\,h\,n$.</li>
 </ul>
 
-<p>These two models are linearly isomorphic, and the isomorphism in one direction is captured by:</p>
+<p>The bridge map from the upstream module is the elementary-tensor inclusion $\operatorname{elemMap}_n : \bigotimes^n h \to \mathrm{IterTensor}\,\mathbb{k}\,h\,n$, characterized on pure tensors by $\operatorname{elemMap}_n(\operatorname{tprod} f) = \operatorname{elemTensor} f$, where $\operatorname{elemTensor}$ rebuilds the iterated product factor-by-factor: $\operatorname{elemTensor}_0 f = \langle 1\rangle$ and $\operatorname{elemTensor}_{n+1} f = f(0) \otimes \operatorname{elemTensor}_n(\operatorname{Fin.tail} f)$. The symmetrization map $\operatorname{symMap}_n : \bigotimes^n h \to \mathrm{IterTensor}\,\mathbb{k}\,h\,n$ is the multilinear extension of $f \mapsto \sum_{\sigma \in S_n} \operatorname{elemTensor}(f \circ \sigma)$. Finally, $\operatorname{mk}$ denotes the canonical quotient map $\bigotimes^n h \to \operatorname{Sym}[\mathbb{k}]^n h$.</p>
+
+<h2>Survey of Results</h2>
+
+<p>The construction proceeds in seven steps, culminating in the retirement theorem. We state each piece, then give full proofs in the following section.</p>
 
 <div class="thm-env thm-definition">
-The <strong>elementary embedding</strong> $\operatorname{elemMap}_n : \mathcal{T}_n \to \mathcal{I}_n$ is the unique linear map satisfying $\operatorname{elemMap}_n(\operatorname{tprod} f) = \operatorname{elemTensor}_n(f)$, where $\operatorname{elemTensor}_n$ is the iterated elementary tensor $f(0) \otimes f(1) \otimes \cdots \otimes f(n-1) \otimes 1_{\mathbb{K}}$, parsed right-associatively.
+<strong>(Prepend).</strong> For $v \in h$, the map $\operatorname{prepend}_n(v) : \bigotimes^n h \to \bigotimes^{n+1} h$ is the linear extension of $\operatorname{tprod} g \mapsto \operatorname{tprod}(\operatorname{Fin.cons} v\, g)$. It is obtained as $\operatorname{PiTensorProduct.lift}$ of the multilinear map $\operatorname{prependMulti}_n(v) = \operatorname{curryLeft}(\operatorname{tprod}_{\mathbb{k}})(v)$, and bundles into a $\mathbb{k}$-linear assignment $\operatorname{prependLinear}_n : h \to_{\mathbb{k}} (\bigotimes^n h \to_{\mathbb{k}} \bigotimes^{n+1} h)$.
 </div>
 
-<p>On the symmetric side, recall that Mathlib (per Kenny Lau's <code>LinearAlgebra.TensorPower.Symmetric</code> [3]) defines</p>
-
-$$\operatorname{Sym}[\mathbb{K}]^n h \;:=\; \mathcal{T}_n \,/\, \langle \operatorname{tprod} f - \operatorname{tprod}(f \circ \sigma) \mid \sigma \in S_n \rangle,$$
-
-<p>realised as the quotient of $\mathcal{T}_n$ by the additive congruence generated by the symmetry relation. We denote the projection by $\operatorname{mk} : \mathcal{T}_n \twoheadrightarrow \operatorname{Sym}[\mathbb{K}]^n h$.</p>
-
-<p>The symmetrization map of interest is</p>
-
-$$\operatorname{sym}_n : \mathcal{T}_n \longrightarrow \mathcal{I}_n, \qquad \operatorname{sym}_n(\operatorname{tprod} f) = \sum_{\sigma \in S_n} \operatorname{elemTensor}_n(f \circ \sigma).$$
-
-<p>Because $\operatorname{sym}_n$ is symmetric in $f$ — that is, $\operatorname{sym}_n(\operatorname{tprod}(f \circ \tau)) = \operatorname{sym}_n(\operatorname{tprod} f)$ for any permutation $\tau$ — it descends along $\operatorname{mk}$ to a map $\widetilde{\operatorname{sym}}_n : \operatorname{Sym}[\mathbb{K}]^n h \to \mathcal{I}_n$. The descent theorem asserts:</p>
+<div class="thm-env thm-definition">
+<strong>(The left-inverse).</strong> The map $\operatorname{piTensorOfIter}_n : \mathrm{IterTensor}\,\mathbb{k}\,h\,n \to_{\mathbb{k}} \bigotimes^n h$ is defined by recursion on $n$:
+$$\operatorname{piTensorOfIter}_0(\langle c\rangle) = c \cdot \operatorname{tprod}(\operatorname{Fin.elim0}), \qquad \operatorname{piTensorOfIter}_{n+1}(v \otimes w) = \operatorname{prepend}_n(v)\big(\operatorname{piTensorOfIter}_n(w)\big),$$
+the inductive step being $\operatorname{TensorProduct.lift}$ of the bilinear map $(v,w) \mapsto \operatorname{prepend}_n(v)(\operatorname{piTensorOfIter}_n w)$.
+</div>
 
 <div class="thm-env thm-theorem">
-<strong>(Descent injectivity.)</strong> Over $\mathbb{K} = \mathbb{C}$ and for any $n \in \mathbb{N}$, the induced map $\widetilde{\operatorname{sym}}_n : \operatorname{Sym}[\mathbb{C}]^n h \to \mathcal{I}_n$ is injective. Equivalently, if $\operatorname{sym}_n(a) = 0$ in $\mathcal{I}_n$, then $\operatorname{mk}(a) = 0$ in $\operatorname{Sym}[\mathbb{C}]^n h$.
+$\operatorname{piTensorOfIter}_n$ is a left inverse to $\operatorname{elemMap}_n$: for all $a \in \bigotimes^n h$, $\operatorname{piTensorOfIter}_n(\operatorname{elemMap}_n a) = a$. Consequently $\operatorname{elemMap}_n$ is injective.
 </div>
-
-<p>The proof passes through three concrete pieces of linear-algebraic infrastructure, each of independent technical interest.</p>
-
-<h2>2. Step 1: The Prepend Operator</h2>
-
-<p>The recursive nature of $\mathcal{I}_n$ forces us to think of $\mathcal{T}_{n+1}$ in a recursive way as well, even though the PiTensor construction is intrinsically non-recursive. The bridge is the <em>prepend</em> operator.</p>
-
-<div class="thm-env thm-definition">
-For $v \in h$, the <strong>prepend multilinear map</strong> $\operatorname{prepMulti}_n(v) : \mathrm{Fin}\,n \to h \;\rightsquigarrow\; \mathcal{T}_{n+1}$ is defined as the curry-left of $\operatorname{tprod}_{\mathbb{K}} : \mathrm{Fin}(n+1) \to h \rightsquigarrow \mathcal{T}_{n+1}$ at the slot-zero argument $v$. Concretely,
-$$\operatorname{prepMulti}_n(v)(g) \;=\; \operatorname{tprod}_{\mathbb{K}}(\operatorname{Fin.cons}\, v\, g).$$
-By the universal property of $\mathcal{T}_n$, this multilinear map lifts to a <strong>linear</strong> map
-$$\operatorname{prep}_n(v) : \mathcal{T}_n \to \mathcal{T}_{n+1}, \qquad \operatorname{prep}_n(v)(\operatorname{tprod} g) = \operatorname{tprod}(\operatorname{Fin.cons}\, v\, g).$$
-</div>
-
-<p>The dependence on $v$ is itself linear: since $\operatorname{tprod}_{\mathbb{K}}$ is multilinear in <em>all</em> slots, currying out the first slot produces a $\mathbb{K}$-linear map $h \to \operatorname{MultilinearMap}(\mathrm{Fin}\,n \to h, \mathcal{T}_{n+1})$. Post-composing with the linear equivalence <code>PiTensorProduct.lift</code>, we obtain:</p>
 
 <div class="thm-env thm-lemma">
-There is a $\mathbb{K}$-bilinear pairing
-$$\operatorname{prepLin}_n : h \otimes_{\mathbb{K}} \mathcal{T}_n \to \mathcal{T}_{n+1}$$
-such that for all $v \in h$ and $a \in \mathcal{T}_n$, $\operatorname{prepLin}_n(v \otimes a) = \operatorname{prep}_n(v)(a)$.
+<strong>(Averaging factorization).</strong> Let $\operatorname{avg}_n = \sum_{\sigma \in S_n} \operatorname{reindex}(\sigma^{-1})$. Then $\operatorname{symMap}_n = \operatorname{elemMap}_n \circ \operatorname{avg}_n$, and on the quotient $\operatorname{mk}(\operatorname{avg}_n a) = |S_n| \cdot \operatorname{mk}(a) = (n!)\cdot \operatorname{mk}(a)$.
 </div>
 
-<div class="thm-proof">
-The proof in Lean is essentially the composition $\operatorname{prepLin}_n := \operatorname{PiTensorProduct.lift}_{\mathrm{toLinearMap}} \circ \operatorname{MultilinearMap.curryLeft}(\operatorname{tprod}_{\mathbb{K}})$, where both factors are $\mathbb{K}$-linear by construction. Evaluation at $v$ recovers $\operatorname{prep}_n(v)$ by <code>rfl</code> after unfolding the definitions, which is what makes the inductive construction below typecheck without coercion gymnastics.
+<div class="thm-env thm-theorem">
+<strong>(Descent injectivity — retires the axiom).</strong> Over $\mathbb{k} = \mathbb{C}$, for any $\mathbb{C}$-inner-product space $H_{\mathbb{C}}$ and any $a \in \bigotimes^n H_{\mathbb{C}}$, if $\operatorname{symMap}_n a = 0$ then $\operatorname{mk}(a) = 0$ in $\operatorname{Sym}[\mathbb{C}]^n H_{\mathbb{C}}$.
 </div>
 
-<h2>3. Step 2: The Recursive Left-Inverse <code>piTensorOfIter</code></h2>
+<h2>Full Proofs</h2>
 
-<p>We now construct, by induction on $n$, a linear map $\Pi_n : \mathcal{I}_n \to \mathcal{T}_n$ that will turn out to be a left inverse to $\operatorname{elemMap}_n$.</p>
-
-<div class="thm-env thm-definition">
-The <strong>iter-to-pi descent</strong> $\Pi_n : \mathcal{I}_n \to \mathcal{T}_n$ is defined recursively:
-<ul>
-<li><strong>Base case</strong> ($n = 0$): $\mathcal{I}_0 = \operatorname{ULift} \mathbb{K}$ definitionally. Set
-$$\Pi_0\bigl(\operatorname{ULift.up}(c)\bigr) \;=\; c \cdot \operatorname{tprod}(\operatorname{Fin.elim0}).$$
-Here $\operatorname{Fin.elim0} : \mathrm{Fin}\,0 \to h$ is the unique (vacuous) function, and $\operatorname{tprod}(\operatorname{Fin.elim0}) \in \mathcal{T}_0$ is the canonical generator of the rank-one $\mathbb{K}$-module $\mathcal{T}_0$.</li>
-<li><strong>Inductive step</strong> ($n \mapsto n+1$): $\mathcal{I}_{n+1} = h \otimes_{\mathbb{K}} \mathcal{I}_n$ definitionally. Define
-$$\Pi_{n+1}(v \otimes w) \;=\; \operatorname{prep}_n(v)\bigl(\Pi_n(w)\bigr).$$
-The right-hand side is bilinear in $(v, w)$ by the lemma of Step 1, so by the universal property of the tensor product (via <code>TensorProduct.lift</code>) this extends uniquely to a $\mathbb{K}$-linear map $\Pi_{n+1} : \mathcal{I}_{n+1} \to \mathcal{T}_{n+1}$.</li>
-</ul>
-</div>
-
-<p>The inductive step requires the inner-product-space structure on $\mathcal{I}_n$ to be in scope; this is provided by the auxiliary instances <code>instNormedAddCommGroup</code> and <code>instInnerProductSpace</code> from the upstream module <code>IteratedTensor</code>. We record two computation lemmas that follow immediately from the construction:</p>
+<p>We now give the complete arguments, each of which is fully formalized in the Lean source with no <code>sorry</code>.</p>
 
 <div class="thm-env thm-lemma">
-For all $c \in \mathbb{K}$:
-$$\Pi_0(\operatorname{ULift.up}\,c) = c \cdot \operatorname{tprod}(\operatorname{Fin.elim0}).$$
-For all $n \in \mathbb{N}$, $v \in h$, $w \in \mathcal{I}_n$:
-$$\Pi_{n+1}(v \otimes w) = \operatorname{prep}_n(v)\bigl(\Pi_n(w)\bigr).$$
-</div>
-
-<h2>4. Step 3: The Left-Inverse Identity</h2>
-
-<p>The central computational lemma is the identification of $\Pi_n$ as a left-inverse to $\operatorname{elemMap}_n$:</p>
-
-<div class="thm-env thm-theorem">
-<strong>(Left-inverse identity.)</strong> For all $n \in \mathbb{N}$ and $f : \mathrm{Fin}\,n \to h$,
-$$\Pi_n\bigl(\operatorname{elemTensor}_n(f)\bigr) \;=\; \operatorname{tprod}_{\mathbb{K}}(f).$$
-Consequently $\Pi_n \circ \operatorname{elemMap}_n = \operatorname{id}_{\mathcal{T}_n}$, and $\operatorname{elemMap}_n$ is injective.
+<strong>(Prepend on pure tensors).</strong> $\operatorname{prepend}_n(v)(\operatorname{tprod} g) = \operatorname{tprod}(\operatorname{Fin.cons}\,v\,g)$ for all $g : \mathrm{Fin}\,n \to h$.
 </div>
 
 <div class="thm-proof">
-Proceed by induction on $n$.
-
-<p><em>Base case.</em> When $n = 0$, the function $f : \mathrm{Fin}\,0 \to h$ is forced to be $\operatorname{Fin.elim0}$ (by function extensionality on the empty type), and $\operatorname{elemTensor}_0(f) = \operatorname{ULift.up}(1_{\mathbb{K}})$. Hence
-$$\Pi_0(\operatorname{elemTensor}_0(f)) = 1 \cdot \operatorname{tprod}(\operatorname{Fin.elim0}) = \operatorname{tprod}(\operatorname{Fin.elim0}) = \operatorname{tprod}(f).$$
-
-<p><em>Inductive step.</em> Assume the result for $n$ and consider $f : \mathrm{Fin}(n+1) \to h$. By construction $\operatorname{elemTensor}_{n+1}(f) = f(0) \otimes \operatorname{elemTensor}_n(\operatorname{Fin.tail}\,f)$, where $\operatorname{Fin.tail}\,f : \mathrm{Fin}\,n \to h$ is the shift $i \mapsto f(i+1)$. Applying the inductive computation lemma for $\Pi_{n+1}$:
-$$\Pi_{n+1}(\operatorname{elemTensor}_{n+1}(f)) = \operatorname{prep}_n(f(0))\bigl(\Pi_n(\operatorname{elemTensor}_n(\operatorname{Fin.tail}\,f))\bigr).$$
-By the inductive hypothesis applied to $\operatorname{Fin.tail}\,f$, the inner expression equals $\operatorname{tprod}(\operatorname{Fin.tail}\,f)$. Applying $\operatorname{prep}_n(f(0))$ then yields $\operatorname{tprod}(\operatorname{Fin.cons}\,(f(0))\,(\operatorname{Fin.tail}\,f))$. Finally, $\operatorname{Fin.cons}\,(f(0))\,(\operatorname{Fin.tail}\,f) = f$ by the standard $\operatorname{cons}/\operatorname{tail}$ inversion identity, completing the inductive step.
-
-<p>For the global identity, $\Pi_n \circ \operatorname{elemMap}_n$ is a linear endomorphism of $\mathcal{T}_n$ that agrees with the identity on every pure tensor $\operatorname{tprod}\,f$. By <code>PiTensorProduct.lift.unique</code> (i.e., by <code>ext</code> in Lean's tactic vocabulary), it equals the identity globally. Injectivity of $\operatorname{elemMap}_n$ then follows from the general principle that any function with a left inverse is injective.
+By definition $\operatorname{prepend}_n(v) = \operatorname{PiTensorProduct.lift}(\operatorname{prependMulti}_n(v))$. The defining property of $\operatorname{lift}$ on pure tensors gives $\operatorname{prepend}_n(v)(\operatorname{tprod} g) = \operatorname{prependMulti}_n(v)(g)$. The right-hand side is $\operatorname{curryLeft}(\operatorname{tprod}_{\mathbb{k}})(v)(g)$, which by the definition of $\operatorname{curryLeft}$ is $\operatorname{tprod}_{\mathbb{k}}(\operatorname{Fin.cons}\,v\,g)$. The bundled form satisfies $\operatorname{prependLinear}_n(v) = \operatorname{prepend}_n(v)$ definitionally, since $\operatorname{PiTensorProduct.lift}$ is realized as a linear equivalence $\mathrm{MultilinearMap} \cong \mathrm{LinearMap}$, and post-composing the linear equivalence with the linear $\operatorname{curryLeft}$ reproduces the same underlying function.
 </div>
 
-<h2>5. Step 4: The Averaging Operator</h2>
-
-<p>To transfer injectivity to the symmetric power, we factor $\operatorname{sym}_n$ as the composition of an averaging operator with $\operatorname{elemMap}_n$. The averaging operator on the PiTensor side is:</p>
-
-<div class="thm-env thm-definition">
-The <strong>PiTensor averaging operator</strong> is the $\mathbb{K}$-linear endomorphism
-$$\operatorname{avg}_n \;:=\; \sum_{\sigma \in S_n} \operatorname{reindex}(\sigma^{-1}) \;\;:\;\; \mathcal{T}_n \to \mathcal{T}_n,$$
-where $\operatorname{reindex}(\tau) : \mathcal{T}_n \to \mathcal{T}_n$ is Mathlib's <code>PiTensorProduct.reindex</code> action of permutations on the index set.
+<div class="thm-proof">
+<strong>(Recursion equations for $\operatorname{piTensorOfIter}$).</strong> The base equation $\operatorname{piTensorOfIter}_0(\langle c\rangle) = c \cdot \operatorname{tprod}(\operatorname{Fin.elim0})$ holds by <code>rfl</code>, since at $n = 0$ the map is defined as the explicit additive-and-scalar-homomorphism $\langle c\rangle \mapsto c \cdot \operatorname{tprod}(\operatorname{Fin.elim0})$; its <code>map_add'</code> and <code>map_smul'</code> obligations are discharged by <code>add_smul</code> and <code>smul_smul</code> respectively. For the successor equation we must evaluate the inductive definition on a simple tensor. By construction $\operatorname{piTensorOfIter}_{n+1} = \operatorname{TensorProduct.lift}(\mathrm{blin})$, where
+$$\mathrm{blin} = \big((\operatorname{llcomp}_{\mathbb{k}}).\mathrm{flip}\,(\operatorname{piTensorOfIter}_n)\big)\circ \operatorname{prependLinear}_n.$$
+Evaluating $\operatorname{TensorProduct.lift}(\mathrm{blin})(v \otimes w) = \mathrm{blin}(v)(w)$, and unwinding the flipped <code>llcomp</code> composition, we obtain
+$$\mathrm{blin}(v)(w) = \big(\operatorname{prependLinear}_n(v)\big)\circ \operatorname{piTensorOfIter}_n)(w) = \operatorname{prepend}_n(v)\big(\operatorname{piTensorOfIter}_n(w)\big),$$
+using $\operatorname{prependLinear}_n(v) = \operatorname{prepend}_n(v)$. This is exactly the claimed identity.
 </div>
-
-<p>On pure tensors, a direct calculation using <code>PiTensorProduct.reindex_tprod</code> gives:</p>
 
 <div class="thm-env thm-lemma">
-For all $f : \mathrm{Fin}\,n \to h$,
-$$\operatorname{avg}_n(\operatorname{tprod}_{\mathbb{K}} f) = \sum_{\sigma \in S_n} \operatorname{tprod}_{\mathbb{K}}(f \circ \sigma).$$
-</div>
-
-<p>Note the involution $\sigma \mapsto \sigma^{-1}$ in the definition: <code>reindex(σ⁻¹)</code> applied to $\operatorname{tprod} f$ yields $\operatorname{tprod}(f \circ \sigma)$ (rather than $\operatorname{tprod}(f \circ \sigma^{-1})$), and we want the sum to range over all $f \circ \sigma$. Since $\sigma \mapsto \sigma^{-1}$ is a bijection of $S_n$, the sum is the same either way; the choice of convention only affects the bookkeeping inside individual identities.</p>
-
-<h2>6. Step 5: The Factorisation $\operatorname{sym}_n = \operatorname{elemMap}_n \circ \operatorname{avg}_n$</h2>
-
-<p>We can now identify $\operatorname{sym}_n$ with the composition of $\operatorname{avg}_n$ and $\operatorname{elemMap}_n$:</p>
-
-<div class="thm-env thm-theorem">
-<strong>(Factorisation.)</strong> $\operatorname{sym}_n = \operatorname{elemMap}_n \circ \operatorname{avg}_n$ as linear maps $\mathcal{T}_n \to \mathcal{I}_n$.
+<strong>(Inverse on elementary tensors).</strong> For every $n$ and every $f : \mathrm{Fin}\,n \to h$,
+$$\operatorname{piTensorOfIter}_n(\operatorname{elemTensor}_n f) = \operatorname{tprod}(f).$$
 </div>
 
 <div class="thm-proof">
-Both sides are $\mathbb{K}$-linear, so by <code>PiTensorProduct.ext</code> it suffices to verify the identity on pure tensors $\operatorname{tprod}\,f$. The left-hand side unfolds via $\operatorname{symTensorMulti}$:
-$$\operatorname{sym}_n(\operatorname{tprod} f) = \sum_{\sigma \in S_n} \operatorname{elemTensor}_n(f \circ \sigma).$$
-The right-hand side, by the previous lemma, becomes
-$$\operatorname{elemMap}_n\Bigl(\sum_{\sigma \in S_n} \operatorname{tprod}(f \circ \sigma)\Bigr) = \sum_{\sigma \in S_n} \operatorname{elemMap}_n(\operatorname{tprod}(f \circ \sigma)) = \sum_{\sigma \in S_n} \operatorname{elemTensor}_n(f \circ \sigma),$$
-using linearity of $\operatorname{elemMap}_n$ and the defining identity $\operatorname{elemMap}_n(\operatorname{tprod} g) = \operatorname{elemTensor}_n(g)$. The two sides agree term-by-term.
-</div>
+By induction on $n$. For $n = 0$ we have $\operatorname{elemTensor}_0 f = \langle 1\rangle$, so the base recursion equation gives $\operatorname{piTensorOfIter}_0(\langle 1\rangle) = 1\cdot \operatorname{tprod}(\operatorname{Fin.elim0}) = \operatorname{tprod}(\operatorname{Fin.elim0})$. Since $f : \mathrm{Fin}\,0 \to h$ has empty domain, $f = \operatorname{Fin.elim0}$ by function extensionality on the empty type, and the two pure tensors agree.
 
-<h2>7. Step 6: Specialising to $\mathbb{C}$ and the Average Multiplicity</h2>
-
-<p>Up to this point everything is $\mathbb{K}$-linear, but the final step — transferring injectivity to $\operatorname{Sym}[\mathbb{C}]^n h$ — requires us to specialize to $\mathbb{C}$ for two reasons. First, the Mathlib type <code>SymmetricPower 𝕜 ι M</code> imposes a universe constraint that $\mathbb{K}$ and the index type $\mathrm{Fin}\,n$ live in the same universe; since $\mathrm{Fin}\,n : \operatorname{Type}\,0$, we need $\mathbb{K} : \operatorname{Type}\,0$, of which $\mathbb{C}$ is the relevant instance in PhysProof's downstream code. Second, the final cancellation step relies on $n!$ being invertible in the base field — a property of characteristic zero that fails over $\mathbb{F}_p$ for $p \le n$ and which we therefore restrict by working over $\mathbb{C}$.</p>
-
-<p>The key passage from $\operatorname{avg}_n$ to multiplication by $n!$ in the symmetric quotient is:</p>
-
-<div class="thm-env thm-theorem">
-<strong>(Average multiplicity.)</strong> For all $a \in \mathcal{T}_n$ (with $\mathbb{K} = \mathbb{C}$),
-$$\operatorname{mk}(\operatorname{avg}_n(a)) \;=\; |S_n| \cdot \operatorname{mk}(a) \;=\; n!\, \operatorname{mk}(a) \quad\text{in } \operatorname{Sym}[\mathbb{C}]^n h.$$
+For the successor step, $\operatorname{elemTensor}_{n+1} f = f(0) \otimes \operatorname{elemTensor}_n(\operatorname{Fin.tail} f)$. Applying the successor recursion equation,
+$$\operatorname{piTensorOfIter}_{n+1}\big(f(0)\otimes \operatorname{elemTensor}_n(\operatorname{Fin.tail}f)\big) = \operatorname{prepend}_n(f(0))\big(\operatorname{piTensorOfIter}_n(\operatorname{elemTensor}_n(\operatorname{Fin.tail}f))\big).$$
+By the induction hypothesis applied to $\operatorname{Fin.tail}f$, the inner term is $\operatorname{tprod}(\operatorname{Fin.tail}f)$. Then the prepend lemma yields $\operatorname{tprod}(\operatorname{Fin.cons}(f\,0)(\operatorname{Fin.tail}f))$, which equals $\operatorname{tprod}(f)$ by the identity $\operatorname{Fin.cons}(f\,0)(\operatorname{Fin.tail}f) = f$ (<code>Fin.cons_self_tail</code>).
 </div>
 
 <div class="thm-proof">
-The argument is by induction on the additive structure of $\mathcal{T}_n$, using <code>PiTensorProduct.induction_on'</code>. There are two cases:
-
-<p><em>Coefficient–pure-tensor case.</em> For $a = c \cdot \operatorname{tprod}\,f$, we compute
-$$\operatorname{mk}(\operatorname{avg}_n(c \cdot \operatorname{tprod} f)) = c \cdot \operatorname{mk}\Bigl(\sum_{\sigma \in S_n} \operatorname{tprod}(f \circ \sigma)\Bigr) = c \cdot \sum_{\sigma \in S_n} \operatorname{mk}(\operatorname{tprod}(f \circ \sigma)).$$
-But by the very definition of the symmetric power as a quotient by the relation $\operatorname{tprod}\,f \sim \operatorname{tprod}(f \circ \sigma)$, every term in the sum equals $\operatorname{mk}(\operatorname{tprod}\,f)$. This is exactly the role of <code>SymmetricPower.tprod_equiv σ f</code> in Mathlib's API [3]. The sum collapses to $|S_n|$ copies of $\operatorname{mk}(\operatorname{tprod}\,f)$:
-$$c \cdot |S_n| \cdot \operatorname{mk}(\operatorname{tprod} f) = |S_n| \cdot \operatorname{mk}(c \cdot \operatorname{tprod} f).$$
-The conversion between the natural-number scalar action $n \bullet$ and the complex scalar $(n : \mathbb{C}) \cdot$ is handled by <code>Nat.cast_smul_eq_nsmul</code>; the final reordering by <code>smul_comm</code> brings the expression into the required form.
-
-<p><em>Additive case.</em> If the identity holds for $x$ and $y$ separately, then by linearity of $\operatorname{avg}_n$ and $\operatorname{mk}$:
-$$\operatorname{mk}(\operatorname{avg}_n(x+y)) = \operatorname{mk}(\operatorname{avg}_n(x)) + \operatorname{mk}(\operatorname{avg}_n(y)) = |S_n|\operatorname{mk}(x) + |S_n|\operatorname{mk}(y) = |S_n|\operatorname{mk}(x+y).$$
+<strong>(Left inverse and injectivity).</strong> To show $\operatorname{piTensorOfIter}_n \circ \operatorname{elemMap}_n = \mathrm{id}$ it suffices, by the universal property of the PiTensorProduct (<code>PiTensorProduct.ext</code> / <code>lift.unique'</code>), to check equality of the two linear maps on pure tensors $\operatorname{tprod} f$. There,
+$$(\operatorname{piTensorOfIter}_n \circ \operatorname{elemMap}_n)(\operatorname{tprod} f) = \operatorname{piTensorOfIter}_n(\operatorname{elemTensor}_n f) = \operatorname{tprod}(f),$$
+by $\operatorname{elemMap}_n(\operatorname{tprod}f) = \operatorname{elemTensor}_n f$ and the preceding lemma. Hence the composite is the identity on all of $\bigotimes^n h$. A map possessing a left inverse is injective, so $\operatorname{elemMap}_n$ is injective.
 </div>
 
-<h2>8. Step 7: Retirement of the Axiom</h2>
+<p>This already accomplishes the structurally hard part: $\operatorname{elemMap}_n$ embeds the unordered tensor power faithfully into the iterated product. The remaining work transfers injectivity of $\operatorname{elemMap}_n$ into the desired statement about the symmetric quotient, where the symmetrization map — not $\operatorname{elemMap}$ itself — is the object of physical interest.</p>
 
-<p>The final theorem assembles all of the above into the descent injectivity statement, retiring the session-233 axiom:</p>
-
-<div class="thm-env thm-theorem">
-<strong>(Retirement of <code>symMap_descent_injective</code>.)</strong> Let $H_{\mathbb{C}}$ be a complex inner-product space and $n \in \mathbb{N}$. For any $a \in \mathcal{T}_n = \bigotimes_{\mathbb{C}}^{(i:\mathrm{Fin}\,n)} H_{\mathbb{C}}$,
-$$\operatorname{sym}_n(a) = 0 \text{ in } \mathcal{I}_n \quad\Longrightarrow\quad \operatorname{mk}(a) = 0 \text{ in } \operatorname{Sym}[\mathbb{C}]^n H_{\mathbb{C}}.$$
-Equivalently, the induced map $\widetilde{\operatorname{sym}}_n : \operatorname{Sym}[\mathbb{C}]^n H_{\mathbb{C}} \to \mathcal{I}_n$ is injective.
+<div class="thm-proof">
+<strong>(Averaging factorization $\operatorname{symMap} = \operatorname{elemMap}\circ\operatorname{avg}$).</strong> Both sides are linear maps $\bigotimes^n h \to \mathrm{IterTensor}\,\mathbb{k}\,h\,n$, so by <code>PiTensorProduct.ext</code> it suffices to compare on $\operatorname{tprod} f$. On the right, $\operatorname{avg}_n(\operatorname{tprod} f) = \sum_{\sigma}\operatorname{tprod}(f\circ\sigma)$ — this is the reindexing identity <code>reindex_tprod</code> together with $\sigma^{-1}{}^{-1} = \sigma$ — and applying $\operatorname{elemMap}_n$ termwise gives $\sum_\sigma \operatorname{elemMap}_n(\operatorname{tprod}(f\circ\sigma))$. On the left, $\operatorname{symMap}_n(\operatorname{tprod} f) = \operatorname{symTensorMulti}_n(f) = \sum_\sigma \operatorname{elemTensor}_n(f\circ\sigma)$ by unfolding the definition of the symmetrization multilinear map and using <code>MultilinearMap.sum_apply</code> with <code>domDomCongr</code>. Since $\operatorname{elemMap}_n(\operatorname{tprod}(f\circ\sigma)) = \operatorname{elemTensor}_n(f\circ\sigma)$ for each $\sigma$, the two sums agree termwise.
 </div>
 
 <div class="thm-proof">
-Suppose $\operatorname{sym}_n(a) = 0$. By the factorisation theorem (Step 5),
-$$\operatorname{elemMap}_n(\operatorname{avg}_n(a)) = \operatorname{sym}_n(a) = 0 = \operatorname{elemMap}_n(0).$$
-By injectivity of $\operatorname{elemMap}_n$ (Step 4), $\operatorname{avg}_n(a) = 0$. Applying $\operatorname{mk}$, which is linear, gives $\operatorname{mk}(\operatorname{avg}_n(a)) = 0$. By the average-multiplicity theorem (Step 6),
-$$0 = \operatorname{mk}(\operatorname{avg}_n(a)) = n!\, \operatorname{mk}(a) \quad\text{in } \operatorname{Sym}[\mathbb{C}]^n H_{\mathbb{C}}.$$
-Since $n! \in \mathbb{N}_{>0}$, its image in $\mathbb{C}$ is nonzero. Hence by <code>smul_eq_zero</code>, $\operatorname{mk}(a) = 0$. $\square$
+<strong>(Quotient identity $\operatorname{mk}(\operatorname{avg}\,a) = (n!)\cdot\operatorname{mk}(a)$, over $\mathbb{C}$).</strong> By the induction principle <code>induction_on'</code> for the PiTensorProduct, it suffices to treat $a = c\cdot\operatorname{tprod} f$ (the additive case being immediate from linearity of $\operatorname{mk}$ and $\operatorname{avg}$). Using linearity of both $\operatorname{avg}_n$ and $\operatorname{mk}$ to pull out $c$, and the pure-tensor formula for $\operatorname{avg}_n$, the left side becomes
+$$c \cdot \sum_{\sigma \in S_n} \operatorname{mk}\big(\operatorname{tprod}(f\circ\sigma)\big).$$
+The crucial input is the defining relation of the symmetric quotient: for every permutation $\sigma$,
+$$\operatorname{mk}\big(\operatorname{tprod}(f\circ\sigma)\big) = \operatorname{mk}\big(\operatorname{tprod}f\big),$$
+which is precisely <code>SymmetricPower.tprod_equiv</code> — the statement that reordering factors is killed by the congruence $\operatorname{addConGen}(\mathrm{Rel})$. The sum is therefore constant, with $|S_n| = \operatorname{card}(\mathrm{Perm}(\mathrm{Fin}\,n)) = n!$ identical terms:
+$$c \cdot \big(n! \cdot \operatorname{mk}(\operatorname{tprod}f)\big).$$
+Converting the natural-number scalar action to the $\mathbb{C}$-scalar action via <code>Nat.cast_smul_eq_nsmul</code> and commuting the two scalars (<code>smul_comm</code>) recovers $(n! : \mathbb{C})\cdot \operatorname{mk}(c\cdot\operatorname{tprod}f)$, as required.
 </div>
 
-<p>The theorem is provided in two formulations. The form <code>symMap_descent_injective_thm</code> uses Mathlib's typeclass-friendly <code>SymmetricPower.mk</code>; the form <code>symMap_descent_injective_addCon</code>, with the explicit <code>(addConGen (SymmetricPower.Rel ℂ (Fin n) Hℂ)).mk' a</code>, matches the exact signature of the legacy axiom and is the one that downstream files can drop in as a direct replacement.</p>
+<div class="thm-proof">
+<strong>(Descent injectivity).</strong> Suppose $\operatorname{symMap}_n a = 0$. By the factorization lemma this reads $\operatorname{elemMap}_n(\operatorname{avg}_n a) = 0$. Since $\operatorname{elemMap}_n$ is injective and $\operatorname{elemMap}_n(0) = 0$, we conclude $\operatorname{avg}_n a = 0$. Applying the (linear) quotient map $\operatorname{mk}$ gives $\operatorname{mk}(\operatorname{avg}_n a) = 0$, and rewriting by the quotient identity yields
+$$(n! : \mathbb{C}) \cdot \operatorname{mk}(a) = 0.$$
+In $\mathbb{C}$ the scalar $n!$ is nonzero — indeed $\operatorname{card}(\mathrm{Perm}(\mathrm{Fin}\,n)) > 0$, cast to a nonzero complex number — so cancelling (via <code>smul_eq_zero</code> and resolving the nonzero left factor) forces $\operatorname{mk}(a) = 0$. This is the conclusion. The same statement in the raw quotient form $(\operatorname{addConGen}(\mathrm{Rel})).\mathrm{mk'}\,a = 0$ holds by definitional unfolding of $\operatorname{SymmetricPower.mk}$, matching the original axiom signature exactly.
+</div>
 
-<h2>9. Discussion: Why This Is Not in Mathlib</h2>
+<h2>Discussion</h2>
 
-<p>One may reasonably ask why the descent of $\operatorname{sym}_n$ to $\operatorname{Sym}[\mathbb{C}]^n h$ is not already a Mathlib lemma. The answer is twofold. First, Mathlib's <code>SymmetricPower</code> [3] is a recent addition (Kenny Lau, 2025) and its API is, by the maintainers' own admission, incomplete — the universal property as a representable functor is listed as a TODO. Second, the precise descent statement we need is parameterised by a <em>specific</em> codomain (the IterTensor model), not by an arbitrary multilinear target. Lifting the result to full generality would require articulating the IterTensor-versus-PiTensor isomorphism abstractly, which is itself nontrivial scaffolding that PhysProof currently builds by hand in the <code>IteratedTensor</code> module.</p>
+<p>It is worth isolating <em>why</em> the field must be $\mathbb{C}$ (or at least of characteristic zero) for the final step, even though everything preceding it is characteristic-free. The averaging operator $\operatorname{avg}_n$ is the unnormalized symmetrizer; its natural normalization is $\frac{1}{n!}\operatorname{avg}_n$, the projection onto the symmetric subspace. Over a field where $n!$ is invertible, the descent argument cancels the factor of $n!$ cleanly. In positive characteristic $p \le n$ the symmetrizer degenerates and the symmetric power is no longer a direct summand of the tensor power — a failure with no physical cost here, since bosonic Fock space lives over $\mathbb{C}$, but a genuine mathematical boundary. The Lean development reflects this honestly by specializing the last two steps to $\mathbb{C}$, where the universe constraint of <code>SymmetricPower</code> (requiring the scalar ring and the index type $\mathrm{Fin}\,n$ to share a universe) is also met automatically, since both $\mathbb{C}$ and $\mathrm{Fin}\,n$ inhabit <code>Type 0</code>. In practice PhysProof's $\mathtt{BosonNParticleSpace}$ takes $H_{\mathbb{C}} = L^2(\mathbb{R}^3, d\Omega_m)$, itself a <code>Type 0</code>, so no generality is lost.</p>
 
-<p>The construction here is therefore both a concrete elimination of an axiom in PhysProof and a candidate Mathlib contribution: $\Pi_n$ together with the identity $\Pi_n \circ \operatorname{elemMap}_n = \operatorname{id}$ would slot directly into <code>Mathlib.LinearAlgebra.TensorPower</code> as the missing iter-to-pi equivalence. The eventual upstreaming of this result — alongside the matching $\operatorname{elemMap}_n \circ \Pi_n = \operatorname{id}$, which we have not needed but which follows from a parallel induction — would give Mathlib a clean equivalence $\mathcal{T}_n \cong \mathcal{I}_n$ of linear types.</p>
+<p>The result delivered here is exactly one direction of the universal property left as a <code>TODO</code> in Mathlib's symmetric-power module: it certifies that the symmetric quotient does not collapse symmetric tensors that the symmetrization map already separates. Combined with the surjectivity of $\operatorname{mk}$, this is the injective half of the isomorphism between $\operatorname{Sym}[\mathbb{C}]^n H_{\mathbb{C}}$ and the image of the symmetrizer in $\bigotimes^n H_{\mathbb{C}}$, which is what the bosonic $n$-particle sector of Fock space requires. With the session-233 Mathlib-debt axiom <code>symMap_descent_injective</code> now retired to a fully proved theorem — replacing one axiom by one theorem and roughly six supporting lemmas, all <code>sorry</code>-free — the constructive Yang–Mills state space loses one of its standing assumptions and gains a verified foundation block.</p>
 
-<h2>10. Connection to the Yang–Mills Programme</h2>
-
-<p>The descent theorem is one entry in PhysProof's stack of formalised bosonic Fock space machinery. The chain of dependencies is roughly: gauge-field configuration space → single-particle Hilbert space $\mathcal{H}_1$ → $n$-particle symmetric power $\operatorname{Sym}^n \mathcal{H}_1$ → bosonic Fock space $\mathcal{F}_+ = \bigoplus_n \operatorname{Sym}^n \mathcal{H}_1$ → creation/annihilation operators → Wightman axioms → mass-gap conjecture. The descent injectivity proved here is what makes the third arrow well-defined as a linear monomorphism, which is in turn what permits the inner-product structure on $\operatorname{Sym}^n \mathcal{H}_1$ to be transferred from $\mathcal{I}_n$ in a controlled way. Eliminating the axiom thus closes one of the remaining cracks in PhysProof's foundation for the bosonic sector.</p>
+<p>The module contains no open problems: every declaration above is proved in Lean 4 against Mathlib, and the recursive left-inverse $\operatorname{piTensorOfIter}$ is the linchpin that turns an existence claim about the universal property into an effective, computation-ready map.</p>
 
 <h2>References</h2>
 
 <ol>
-<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics II: Fourier Analysis, Self-Adjointness</em>, Academic Press, 1975. Ch. X.7 treats the symmetric tensor algebra and its quotient construction over PiTensorProduct. <a href="https://www.sciencedirect.com/book/9780125850025/fourier-analysis-selfadjointness">https://www.sciencedirect.com/book/9780125850025/fourier-analysis-selfadjointness</a></li>
-<li>N. Bourbaki, <em>Algebra I</em>, Springer, 1989. Section III.6 develops the universal property of the symmetric tensor power and the descent from PiTensor. DOI: <a href="https://doi.org/10.1007/978-3-662-07539-1">10.1007/978-3-662-07539-1</a></li>
-<li>K. Lau, <em>Lean Mathlib: LinearAlgebra.TensorPower.Symmetric</em>, 2025. Defines $\operatorname{Sym}[R]\,\iota\,M := (\operatorname{addConGen}(\operatorname{Rel}\,R\,\iota\,M)).\operatorname{Quotient}$; universal property listed as TODO. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/TensorPower/Symmetric.html">https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/TensorPower/Symmetric.html</a></li>
+<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics II: Fourier Analysis, Self-Adjointness</em>, Academic Press (1975). Ch. X.7: the symmetric tensor algebra and its quotient construction over the tensor power. <a href="https://www.sciencedirect.com/book/9780125850025/fourier-analysis-selfadjointness">[link]</a></li>
+<li>N. Bourbaki, <em>Algebra I</em>, Springer (1989), §III.6: the universal property of the symmetric tensor power and descent from the tensor product. DOI: 10.1007/978-3-662-07539-1. <a href="https://doi.org/10.1007/978-3-662-07539-1">[link]</a></li>
+<li>K. Lau, <em>Lean Mathlib, <code>LinearAlgebra.TensorPower.Symmetric</code></em> (2025). Defines $\operatorname{Sym}[R]\,\iota\,M := (\operatorname{addConGen}(\mathrm{Rel}\,R\,\iota\,M)).\mathrm{Quotient}$; the universal property remains a TODO. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/TensorPower/Symmetric.html">[link]</a></li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

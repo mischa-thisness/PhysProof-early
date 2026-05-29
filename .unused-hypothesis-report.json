@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-29T01:36:18.139171+00:00",
+  "generated": "2026-05-29T21:18:11.373285+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -99,6 +99,17 @@
       "total_hypotheses": 2,
       "confidence": "high",
       "proof_preview": "bells_theorem h"
+    },
+    {
+      "name": "AnalyticOrbit.summable_unitary_smul",
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 5504,
+      "unused": [
+        "hs"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "high",
+      "proof_preview": "by   refine o.summable_complex_smul (Complex.I * (s : \u2102)) ?_   rwa [norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs]"
     },
     {
       "name": "born_probability_consistent_with_QM",
@@ -443,7 +454,7 @@
     {
       "name": "AnalyticOrbit.hasDerivAt_expOrbit_general",
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 2212,
+      "line": 2214,
       "unused": [
         "ht"
       ],
@@ -454,7 +465,7 @@
     {
       "name": "AnalyticOrbit.hasDerivAt_shift_expOrbit_general",
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 2346,
+      "line": 2348,
       "unused": [
         "ht"
       ],
@@ -1267,9 +1278,9 @@
     }
   ],
   "stats": {
-    "total_findings": 112,
+    "total_findings": 113,
     "findings_with_3plus": 7,
-    "high_confidence": 20,
+    "high_confidence": 21,
     "low_confidence": 92,
     "high_confidence_3plus": 3
   }

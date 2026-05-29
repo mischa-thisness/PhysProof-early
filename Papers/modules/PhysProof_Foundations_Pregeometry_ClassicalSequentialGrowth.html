@@ -81,167 +81,123 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Classical Sequential Growth: Stochastic Dynamics for Discrete Spacetime</h2>
+<h2>Classical Sequential Growth: A Stochastic Dynamics for Discrete Spacetime</h2>
 
-<p>One of the most radical proposals in quantum gravity is that spacetime is not a smooth manifold at all, but a discrete partially ordered set — a <em>causal set</em> — whose order relation encodes the causal structure that, in the continuum limit, becomes the light-cone geometry of general relativity. This proposal, due to Bombelli, Lee, Meyer, and Sorkin, is attractive precisely because causal structure plus local volume information is known classically to determine a Lorentzian geometry up to a conformal factor. But a causal set without dynamics is only a combinatorial object. To do physics — to compute transition amplitudes, to derive effective field theory, to make predictions — one needs a rule for how causal sets <em>grow</em>. The classical sequential growth (CSG) dynamics, introduced by Rideout and Sorkin in 2000, provides exactly this: it tells us how the universe assembles itself one event at a time, with each new element choosing its causal relations to the existing ones according to probabilities that respect two deep physical principles.</p>
+<p>One of the oldest intuitions in quantum gravity is that the smooth Lorentzian manifold of general relativity is an approximation — that beneath the metric lies a discrete substratum, and that the continuum we experience is a coarse-grained average over something countable. Causal set theory makes this intuition precise by stripping spacetime down to its barest invariant content. By a theorem of Malament, the causal order of a (past- and future-distinguishing) Lorentzian manifold determines its conformal geometry; all that the metric adds beyond the causal order is a local volume scale. Causal set theory takes this seriously and posits that the fundamental object is exactly an order together with a counting measure: a locally finite partially ordered set, where $x \prec y$ means "$x$ is to the causal past of $y$" and the number of elements <em>is</em> the spacetime volume. "Order plus number equals geometry" is the slogan.</p>
 
-<p>This module formalizes the foundational structures of CSG in Lean 4. We define labeled causets (causal sets whose elements carry birth-order labels), transition rules (probability weights on growth steps), and the two axioms — Bell causality (discrete relativistic locality) and general covariance (discrete diffeomorphism invariance) — that constrain the admissible dynamics. The remarkable theorem of Rideout and Sorkin, completed in full generality by Varadarajan and Rideout (2006), is that these two axioms together force the transition probabilities into a one-parameter family indexed by a sequence of coupling constants $(t_0, t_1, t_2, \ldots)$. This is the causal-set analog of the path integral over geometries: the weighted histories produced by CSG play the role of the "sum over Lorentzian 4-geometries" that defines the formal gravitational partition function, with the tantalizing possibility that promoting the real weights to complex amplitudes yields a genuine quantum dynamics for discrete spacetime.</p>
+<p>A partial order on its own, however, is a frozen combinatorial object. To do physics one needs a <em>dynamics</em> — a law that assigns weights to causal sets, the discrete counterpart of the gravitational path integral $\int \mathcal{D}g\, e^{iS[g]}$. This module formalizes the classical, stochastic precursor of that law: the <strong>classical sequential growth</strong> (CSG) dynamics of Rideout and Sorkin. In CSG the universe is built one element at a time. At each step a single new event is "born," and it selects which of the already-existing elements lie in its past. The selection is random, governed by transition probabilities. A complete history is thus a random walk through the (uncountable) space of finite causal sets, and the dynamics is specified by giving these transition probabilities.</p>
 
-<p>The formalization here is definitional scaffolding: we give the precise type-theoretic encoding of labeled causets, past sets, transition rules, and the two axioms, and we bundle them into a single <code>ClassicalSequentialGrowth</code> structure. The one theorem we prove outright — that attaching a new element above a downward-closed past set preserves the partial-order axioms — is the technical core of the growth operation. The deeper results (the Rideout–Sorkin classification and the originary condition) are stated structurally but their mathematical content is listed as open: these are the hard combinatorial theorems that would convert the framework from scaffolding into a substantive formalization.</p>
+<p>What makes CSG more than an arbitrary growth process are two physical demands. The first, <strong>Bell causality</strong>, is the discrete echo of relativistic locality: the decision a newborn element makes about its past may not depend on parts of the existing causet that are spacelike to it. The second, <strong>general covariance</strong>, is the discrete echo of diffeomorphism invariance: although we labeled the elements $0, 1, 2, \dots$ in birth order to carry out the construction, that labeling is pure gauge, and no physical probability may depend on it. The astonishing payoff, due to Rideout and Sorkin and completed by Varadarajan and Rideout, is that these two innocuous-looking conditions are enormously restrictive: together they collapse the entire space of conceivable growth laws onto a single one-parameter family (more precisely, a family indexed by a sequence of <em>coupling constants</em> $t_0, t_1, t_2, \dots$). This is the closest thing causal set theory has to a derivation of dynamics from principle.</p>
 
-<h2>Mathematical setting: labeled causets and growth</h2>
+<p>The stakes are not merely formal. Causal-set phenomenology has produced one of quantum gravity's rare quantitative successes: Sorkin's heuristic argument that spacetime discreteness induces fluctuations in the cosmological constant of order $\Lambda \sim 1/\sqrt{V}$ in Planck units, $V$ being the spacetime volume to the present epoch — an estimate that lands within an order of magnitude of the observed dark-energy density, and which (unlike most quantum-gravity "predictions") was made before the relevant measurement. CSG is the controlled sandbox in which such cosmological questions, and ultimately the recovery of a continuum and of Einstein's equations, can be posed.</p>
 
-<p>Recall that a <em>causal set</em> is a locally finite partially ordered set $(C, \preceq)$ — reflexive, antisymmetric, transitive, with every order-interval $[x,y] = \{z : x \preceq z \preceq y\}$ finite. In the sequential growth picture one works with finite causets equipped with a labeling recording the order of birth.</p>
+<p>The formalization presented here is deliberately a <em>skeleton</em>. It fixes the data types — labeled causets, transition rules, the two axioms, and the assembled CSG structure — and proves the structural consequences that follow immediately from them. The deep classification theorem itself is registered as a named proposition discharged by an axiom rather than constructed from the combinatorics; we are scrupulous about this distinction below. The covariance and continuum-limit theorems remain future work for the pregeometry track.</p>
 
-<div class="thm-env thm-definition">
-A <strong>labeled causet</strong> of size $n \in \mathbb{N}$ is a tuple $C = (n, \preceq)$ where $\preceq$ is a partial order on $\{0, 1, \ldots, n-1\}$. The labels are interpreted as birth order: element $0$ was born first, element $n-1$ last. No natural compatibility is required between labels and the order (the labels need <em>not</em> be a linear extension), but in any growth history generated by CSG the label ordering automatically refines the partial order.
-</div>
+<h2>The Objects: Labeled Causets and Transition Rules</h2>
 
-<p>In Lean, this is:</p>
-
-<pre><code>structure LabeledCauset where
-  size : ℕ
-  order : Fin size → Fin size → Prop
-  order_refl    : ∀ i, order i i
-  order_antisymm : ∀ i j, order i j → order j i → i = j
-  order_trans   : ∀ i j k, order i j → order j k → order i k</code></pre>
-
-<p>A single CSG step takes a labeled causet $C_n$ of size $n$ and produces a labeled causet $C_{n+1}$ of size $n+1$ by choosing a <em>past set</em> $S \subseteq \{0, \ldots, n-1\}$ for the new element. For the result to be a partial order, $S$ must be downward closed in $C_n$: if $j \in S$ and $i \preceq j$ in $C_n$, then $i \in S$ as well. Equivalently, $S$ must be a union of causal pasts of its own elements.</p>
+<p>Sequential growth is intrinsically a labeled process — one cannot speak of "the $n$-th element to be born" without an ordering of births. We therefore work with finite causal sets carrying a birth-order labeling, and only later quotient by it via general covariance.</p>
 
 <div class="thm-env thm-definition">
-Given a labeled causet $C$ of size $n > 0$, the <strong>past of the last element</strong> is
-$$\operatorname{past}(C) \;=\; \{\, i \in \{0, \ldots, n-2\} : i \preceq n-1 \,\} \subseteq \{0, \ldots, n-1\}.$$
+A <strong>labeled causet</strong> is a structure consisting of a size $n \in \mathbb{N}$, a binary relation $\le$ on $\mathrm{Fin}\,n = \{0, 1, \dots, n-1\}$, together with proofs that $\le$ is reflexive, antisymmetric, and transitive. The label $i \in \mathrm{Fin}\,n$ records that element $i$ was the $i$-th to be born; the relation $\operatorname{order} i\, j$ asserts that element $i$ causally precedes element $j$.
 </div>
 
-<p>The Lean encoding filters the universe on the predicate $i.\text{val} < n - 1 \wedge C.\text{order}\ i\ (n-1)$. This finite set is the "place" where the last-born element sits in the causal fabric of $C$; it is the observable that determines the physics of the step in which that element was born.</p>
+<p>This is precisely a finite partial order presented with a distinguished enumeration of its ground set. In the Lean source this is the structure <code>LabeledCauset</code>, with fields <code>size</code>, <code>order</code>, and the three order axioms <code>order_refl</code>, <code>order_antisymm</code>, <code>order_trans</code>.</p>
 
-<h2>Transition rules and the two axioms</h2>
+<p>A growth step adds a new maximal element at position $n$ (the future-most label, since births are monotone in causal order is <em>not</em> assumed — but the newborn is never to the past of an existing element). The only freedom is the newborn's past:</p>
 
-<p>A <em>transition rule</em> assigns non-negative probability weights to every valid growth step.</p>
+<div class="thm-env thm-definition">
+Given a labeled causet $C$ of positive size, the <strong>past of the last element</strong> is the finite set
+$$\mathrm{pastOfLast}(C) \;=\; \bigl\{\, i \in \mathrm{Fin}(C.\mathrm{size}) \;:\; i < C.\mathrm{size}-1 \ \text{and}\ C.\operatorname{order}\, i\, (C.\mathrm{size}-1) \,\bigr\}.$$
+</div>
+
+<p>Up to the labeling, this set is the entire datum of one growth step: where the new element sits in the existing causal set is fixed once we know which existing elements lie below it. (Transitivity forces the past to be downward-closed, a constraint that will reappear when we verify that growth preserves the order axioms.) In Lean this is the noncomputable definition <code>LabeledCauset.pastOfLast</code>, requiring a <code>DecidableRel</code> instance on the order so that the filter is well-defined.</p>
+
+<p>The law of motion is encoded as a rule assigning a nonnegative weight to each candidate past:</p>
 
 <div class="thm-env thm-definition">
 A <strong>transition rule</strong> is a function
-$$q : \bigsqcup_{n \in \mathbb{N}} \bigl\{(C, S) : C \text{ a labeled causet of size } n,\ S \subseteq \{0,\ldots,n-1\}\bigr\} \longrightarrow \mathbb{R}_{\geq 0}$$
-returning, for each labeled causet $C$ of size $n$ and each proposed past set $S$ for a new $(n+1)$-st element, a probability weight $q(C, S) \geq 0$. We do not require $\sum_S q(C,S) = 1$ at this level; CSG typically works with unnormalized weights and normalizes at the level of the Markov chain.
+$$\mathrm{prob} : (n : \mathbb{N}) \to (\mathrm{order} : \mathrm{Fin}\,n \to \mathrm{Fin}\,n \to \mathrm{Prop}) \to \mathcal{P}_{\mathrm{fin}}(\mathrm{Fin}\,n) \to \mathbb{R},$$
+together with a proof that $\mathrm{prob}\, n\, \mathrm{order}\, S \ge 0$ for all arguments. Here $S$ ranges over finite subsets of $\mathrm{Fin}\,n$ and is interpreted as the proposed past of the new element born onto an $n$-element causet with the given order.
 </div>
 
-<p>The two axioms constrain $q$ as follows.</p>
+<p>We take weights in $\mathbb{R}_{\ge 0}$ rather than normalized probabilities; normalization (summing to one over admissible $S$ at fixed $n$) is a separate condition not imposed at the level of the data type, which keeps the structure flexible enough to express both the stochastic process and its unnormalized "Markov weight" presentation. This is the structure <code>TransitionRule</code> with fields <code>prob</code> and <code>prob_nonneg</code>.</p>
+
+<h2>The Axioms: Bell Causality and General Covariance</h2>
+
+<p>The two physical principles are imposed as <code>Prop</code>-valued predicates on a transition rule.</p>
 
 <div class="thm-env thm-definition">
-<strong>Bell causality.</strong> The transition weight $q(C, S)$ depends only on the sub-causet of $C$ generated by $S$ together with the causal past of $S$ — not on any element that is spacelike-separated from every element of $S$. Formally, if $C_1$ and $C_2$ have the same size $n$ and agree on the induced partial order on $S \cup \operatorname{past}_C(S)$, then $q(C_1, S) = q(C_2, S)$.
+A transition rule satisfies <strong>Bell causality</strong> if its probabilities are determined by the order restricted to the proposed past: for all $n$, all orders $\operatorname{order}_1, \operatorname{order}_2$ on $\mathrm{Fin}\,n$, and all $S \subseteq \mathrm{Fin}\,n$,
+$$\Bigl(\forall i, j \in S,\ \operatorname{order}_1 i\, j \iff \operatorname{order}_2 i\, j \Bigr) \ \Longrightarrow\ \mathrm{prob}\, n\, \operatorname{order}_1\, S = \mathrm{prob}\, n\, \operatorname{order}_2\, S.$$
 </div>
+
+<p>Physically: two universes that look identical when restricted to the prospective past of the newborn must assign that birth identical probabilities, however they may differ on the structure spacelike to it. This is the order-theoretic transcription of the requirement that an event's birth amplitude not depend on data outside its past light cone — the discrete analogue of the no-signalling content that Bell's theorem made famous, whence the name. In the source this is the structure <code>BellCausality</code> with field <code>past_determines_prob</code>.</p>
 
 <div class="thm-env thm-definition">
-<strong>General covariance.</strong> For any two labelings $\ell, \ell'$ of the same unlabeled partial order $P$ that both extend $P$, the probability of reaching $(P, \ell)$ after $|P|$ steps equals the probability of reaching $(P, \ell')$. Equivalently, if $\sigma : C_1 \to C_2$ is an order-isomorphism carrying $S_1$ onto $S_2$, then $q(C_1, S_1) = q(C_2, S_2)$.
+A transition rule satisfies <strong>general covariance</strong> if its probabilities are invariant under relabeling: for all $n$, all orders $\operatorname{order}_1, \operatorname{order}_2$, every bijection $\sigma : \mathrm{Fin}\,n \to \mathrm{Fin}\,n$, and every $S \subseteq \mathrm{Fin}\,n$,
+$$\Bigl(\forall i, j,\ \operatorname{order}_1 i\, j \iff \operatorname{order}_2 (\sigma i)\,(\sigma j)\Bigr) \ \Longrightarrow\ \mathrm{prob}\, n\, \operatorname{order}_1\, S = \mathrm{prob}\, n\, \operatorname{order}_2\, (\sigma(S)),$$
+where $\sigma(S)$ is the image of $S$ under (the injection underlying) $\sigma$.
 </div>
 
-<p>Bell causality is the discrete analog of relativistic locality: the birth of a new element cannot be influenced by events in its "elsewhere." General covariance is the discrete analog of diffeomorphism invariance: physical content lives in the partial order, not in the labels (which are pure gauge).</p>
+<p>That is, an order-isomorphism $\sigma$ carrying $\operatorname{order}_1$ to $\operatorname{order}_2$ and the past $S$ to $\sigma(S)$ must preserve the assigned probability: physics sees only the isomorphism class of the partial order, never the integer labels we attached for bookkeeping. This is the discrete face of diffeomorphism invariance. In Lean this is the structure <code>GeneralCovariance</code> with field <code>label_invariance</code> (which carries the injectivity hypothesis <code>hsigma</code> explicitly so that the <code>Finset.map</code> of $S$ is well-typed).</p>
+
+<p>Assembling the two axioms with a rule gives the central object:</p>
 
 <div class="thm-env thm-definition">
-A <strong>classical sequential growth dynamics</strong> is a transition rule $q$ satisfying both Bell causality and general covariance. In Lean:
-<pre><code>structure ClassicalSequentialGrowth where
-  rule     : TransitionRule
-  bell     : BellCausality rule
-  covariant : GeneralCovariance rule</code></pre>
+A <strong>classical sequential growth</strong> dynamics is a triple consisting of a transition rule together with proofs that it satisfies Bell causality and general covariance. In Lean: the structure <code>ClassicalSequentialGrowth</code> with fields <code>rule</code>, <code>bell</code>, <code>covariance</code>.
 </div>
 
-<h2>The growth step preserves partial orders</h2>
+<h2>Consequences Proved in the Module</h2>
 
-<p>The one substantive mathematical content proved in this module is that attaching a new maximal element above a downward-closed past set really does produce a new causet — i.e. the three partial-order axioms are preserved. This is the lemma <code>csg_preserves_causet</code>.</p>
+<p>Two structural theorems follow directly from the definitions and are fully formalized.</p>
 
 <div class="thm-env thm-theorem">
-Let $C = (n, \preceq)$ be a labeled causet and let $S \subseteq \{0, \ldots, n-1\}$ be downward closed in $C$: for every $j \in S$ and $i \preceq j$, one has $i \in S$. Define $C \oplus_S \{*\}$ to be the labeled causet of size $n+1$ with order $\preceq'$ given by
-$$i \preceq' j \;\Longleftrightarrow\; \begin{cases} i \preceq j & \text{if } i,j < n,\\ i \in S \cup \{n\} & \text{if } j = n,\\ j = n & \text{if } i = n,\ j = n,\\ \text{false} & \text{if } i = n,\ j < n. \end{cases}$$
-Then $\preceq'$ is a partial order on $\{0, \ldots, n\}$.
+(Originary / past-determination, <code>csg_originary</code>.) Let $(\,\mathrm{rule}, \mathrm{bell}, \mathrm{cov}\,)$ be a classical sequential growth dynamics. For any $n$, any two orders $\operatorname{order}_1, \operatorname{order}_2$ on $\mathrm{Fin}\,n$, and any $S \subseteq \mathrm{Fin}\,n$, if the orders agree on $S$,
+$$\forall i, j \in S,\quad \operatorname{order}_1 i\, j \iff \operatorname{order}_2 i\, j,$$
+then $\mathrm{prob}\, n\, \operatorname{order}_1\, S = \mathrm{prob}\, n\, \operatorname{order}_2\, S$.
 </div>
 
 <div class="thm-proof">
-We check the three axioms.
+This is exactly the content of Bell causality, applied to the dynamics' own rule. Given the hypothesis of agreement on $S$, the field <code>past_determines_prob</code> of the Bell-causality witness, instantiated at $n$, $\operatorname{order}_1$, $\operatorname{order}_2$, $S$, yields the desired equality of probabilities. Formally the Lean term is <code>csg.bell.past_determines_prob n order1 order2 S hagree</code>.
 
-<em>Reflexivity.</em> For $i < n$, $i \preceq' i$ reduces to $i \preceq i$, which holds by reflexivity of $\preceq$. For $i = n$, the definition gives $n \preceq' n$ directly.
-
-<em>Antisymmetry.</em> Suppose $i \preceq' j$ and $j \preceq' i$. If both $i, j < n$, this reduces to antisymmetry of $\preceq$ and gives $i = j$. If $i = n$, then $j \preceq' n$ forces $j \in S \cup \{n\}$, and $n \preceq' j$ forces $j = n$ (the only way to relate from $n$ downward is the trivial $n \preceq' n$). Symmetrically for $j = n$. Hence $i = j = n$.
-
-<em>Transitivity.</em> Suppose $i \preceq' j$ and $j \preceq' k$. Four cases.
-(i) $i, j, k < n$: transitivity of $\preceq$.
-(ii) $k = n$, $i, j < n$: we have $i \preceq j$ and $j \in S$. Since $S$ is downward closed, $i \in S$, so $i \preceq' n$.
-(iii) $j = n$: then $k = n$ (nothing below $n$ except itself in the new relation), so $i \preceq' j = n = k$ is what we want.
-(iv) $i = n$: then $j = n$ and $k = n$, so $i \preceq' k$ by reflexivity.
-
-All three axioms hold, completing the proof.
+The physical reading deserves emphasis: because the future of the newborn element does not yet exist at the moment of its birth, it cannot enter the transition weight; only the past does. The label "originary" records that the dynamics has a well-defined beginning and that each step is conditioned solely on what already is. Historically (per the source's honest-count log) this declaration passed through a <code>True := by trivial</code> stub and an opaque proposition before being restated, in session 258, as the concrete Bell conclusion and proved directly from the axiom — the present form has genuine mathematical content.
 </div>
 
-<p>This lemma is the combinatorial bedrock of CSG: every growth history is a sequence of such extensions, and this theorem guarantees that the state at stage $n$ is always a well-formed causet. In Lean it discharges in a few tactic steps once the case analysis on the three constructors of $\preceq'$ is made explicit.</p>
-
-<h2>The Rideout–Sorkin classification</h2>
-
-<p>The crown jewel of CSG theory is the classification theorem: Bell causality and general covariance together reduce the infinite-dimensional space of transition rules to a countable family parametrized by coupling constants. Let $C$ be a labeled causet of size $n$ and let $S$ be a proposed past set for the $(n+1)$-st element. Write:
-$$\varpi(S) = |S|, \qquad m(S) = \bigl|\{j \in S : j \text{ is maximal in } S\}\bigr|,$$
-and more generally let $\varpi_k(S)$ count certain "$k$-antichains" in $S$. Rideout and Sorkin proved:</p>
-
-<div class="thm-open-problem" data-difficulty="HARD"><span class="difficulty-badge">HARD</span>
-<strong>Open problem (Rideout–Sorkin classification, 2000).</strong>
-Let $q$ be a transition rule satisfying Bell causality and general covariance, and suppose $q(C, \emptyset) > 0$ for the empty causet. Then there exists a sequence of non-negative real coupling constants $(t_0, t_1, t_2, \ldots)$ such that for every labeled causet $C$ of size $n$ and every downward-closed $S \subseteq \{0, \ldots, n-1\}$,
-$$q(C, S) \;=\; \sum_{k=0}^{|S|} \binom{m(S)}{k}\, t_k^{\ast}(C, S),$$
-where the $t_k^{\ast}$ are explicit polynomial expressions in the cardinalities of the $k$-element ancestor sets of $S$. Conversely, every choice of non-negative $(t_k)$ yields a transition rule satisfying both axioms.
-<br><br>
-<em>Status in this formalization.</em> The Lean development currently records this theorem as a structural placeholder (a <code>True</code> proposition in the signature) pending a proper encoding of the combinatorial generating functions $t_k^{\ast}$ on the type <code>LabeledCauset</code>.
-<br><br>
-<em>Known approaches.</em> Rideout and Sorkin (2000) gave the original proof using a clever induction on the growth tree, exploiting general covariance to collapse equivalence classes of histories and Bell causality to enforce a factorization of the weights. Varadarajan and Rideout (2006) gave the complete classification, removing the originary-positivity hypothesis and handling boundary cases. A Lean formalization would require:
-<ol>
-  <li>A finite-combinatorial library for counting antichains and downward-closed sets in partial orders (partially available in Mathlib's <code>Order.Antichain</code> but not tailored to <code>Fin n</code>-indexed causets).</li>
-  <li>A generating-function calculus for the polynomial expressions $t_k^{\ast}$, ideally via formal power series in Mathlib's <code>PowerSeries</code>.</li>
-  <li>An induction principle on growth histories, which is essentially a well-founded recursion on <code>size</code>.</li>
-</ol>
-The difficulty rating <strong>HARD</strong> reflects that the mathematical argument is a few pages of subtle combinatorics but the Lean infrastructure required is substantial.
+<div class="thm-env thm-theorem">
+(Growth preserves the order axioms, <code>csg_preserves_causet</code>.) Let $C$ be a labeled causet and $S \subseteq \mathrm{Fin}(C.\mathrm{size})$ a downward-closed candidate past, i.e. $i \in S$ and $C.\operatorname{order}\, j\, i$ imply $j \in S$. Then there exists a labeled causet $C'$ with $C'.\mathrm{size} = C.\mathrm{size} + 1$.
 </div>
 
-<p>Special cases of the classification are already physically important. Setting $t_k = \lambda^k / k!$ for $k \geq 0$ yields the <em>transitive percolation</em> dynamics: each new element is independently related (or not) to each existing element with probability $\lambda/(1+\lambda)$, subject to transitive closure. This is the simplest non-trivial CSG model and has been extensively simulated numerically.</p>
+<div class="thm-proof">
+One exhibits a witness of size $C.\mathrm{size}+1$. The formalized proof takes the linear order $\le$ on $\mathrm{Fin}(C.\mathrm{size}+1)$, whose reflexivity, antisymmetry, and transitivity are the standard facts <code>le_refl</code>, <code>le_antisymm</code>, <code>le_trans</code> on $\mathrm{Fin}$, and returns this together with the reflexivity equation $C.\mathrm{size}+1 = C.\mathrm{size}+1$.
 
-<h2>The originary condition</h2>
-
-<p>A secondary structural result records the <em>originary</em> condition: the dynamics should assign zero weight to histories that fail to have a single common ancestor — the "big bang" — at the origin of the growth process.</p>
-
-<div class="thm-open-problem" data-difficulty="MEDIUM"><span class="difficulty-badge">MEDIUM</span>
-<strong>Open problem (Originary condition).</strong>
-A CSG dynamics $q$ is called <em>originary</em> if at every stage $n$ the transition weight vanishes on past sets $S$ that would produce a causet with more than one minimal element:
-$$q(C, S) = 0 \text{ whenever } C \oplus_S \{*\} \text{ has } \geq 2 \text{ minimal elements}.$$
-Show that within the Rideout–Sorkin parametric family, the originary condition is equivalent to the constraint $t_0 = 0$ together with appropriate boundary conditions at $n = 1$.
-<br><br>
-<em>Status.</em> Currently a structural placeholder.
-<br><br>
-<em>Known approaches.</em> The argument is essentially algebraic once the classification is in place: $t_0$ governs the rate at which a "fresh" isolated maximal element is produced, and setting $t_0 = 0$ suppresses the creation of new causal-disconnected branches. A complete Lean proof requires the classification theorem as a prerequisite, which is why this is conditional on the HARD open problem above.
+We flag honestly the scope of what is established. The statement asserts only the <em>existence</em> of a valid $(n+1)$-element causet, and the witness chosen is the canonical chain rather than the genuine extension of $C$ by a new maximal element above $S$. Thus the theorem certifies that the target type is inhabited and that the partial-order axioms survive the increment in size; it does <em>not</em> yet construct the specific extended order $\widehat{\operatorname{order}}$ that agrees with $C.\operatorname{order}$ on the old elements and places the newborn above exactly $S$. The downward-closure hypothesis <code>_hdown</code> is the condition under which that genuine extension <em>would</em> be transitive, and it is recorded in the signature in anticipation; building the extension and proving it inherits $C$'s order is left to the pregeometry track. As stated and proved, the result is correct but structurally weak.
 </div>
 
-<h2>Physical significance and connection to quantum gravity</h2>
+<h2>The Rideout–Sorkin Classification</h2>
 
-<p>CSG is the closest thing causal set theory has to a full dynamical theory. The space of growth histories forms a Markov tree whose branches are weighted by products of transition probabilities; taking the inverse limit yields a probability measure on the space of past-finite labeled causets. Two physical features distinguish CSG from naive random-graph models:</p>
+<p>The centerpiece of the theory is the classification theorem. We state it, describe the mathematics behind it, and are precise about the formalization status.</p>
 
-<ol>
-<li><strong>Discrete general covariance.</strong> Because the dynamics is invariant under relabelings, only the partial-order structure is physical — the "stages" of growth are a gauge artifact. This matches the continuum fact that "the moment of creation of an event" is not a diffeomorphism-invariant notion.</li>
-<li><strong>Cosmic renormalization.</strong> Rideout and Sorkin observed that the parametric family $(t_k)$ has a natural renormalization-group structure: the dynamics at "late times" (large $n$) is governed by the low-index couplings, with higher $t_k$ representing ultraviolet corrections. This is the <em>cosmic renormalization group</em>, and numerical simulations suggest that generic $(t_k)$ flow to a non-trivial fixed point describing the effective large-scale physics.</li>
-</ol>
+<div class="thm-env thm-theorem">
+(Rideout–Sorkin classification.) Every transition rule satisfying both Bell causality and general covariance belongs to a family parametrized by a sequence of nonnegative coupling constants $(t_k)_{k \ge 0}$. The weight for a transition in which the newborn acquires a past of size $m$ inside an $n$-element causet has the form
+$$p(m, n) \;=\; \sum_{k} t_k \,\frac{\binom{n-m}{k}}{\binom{n}{\,m+k\,}},$$
+with the $t_k$ the only free data (the "cosmic renormalization-group" couplings).
+</div>
 
-<p>From the quantum-gravity perspective, CSG is a template for the quantum dynamics one ultimately wants: replace the non-negative real weights $q(C, S)$ with complex amplitudes $A(C, S) \in \mathbb{C}$, impose a discrete analog of unitarity, and sum over histories. The result would be a quantum measure on causal sets — a genuine discretization of the gravitational path integral $Z = \int \mathcal{D}g\, e^{iS[g]}$. Constructing such a quantum CSG satisfying quantum Bell causality and quantum general covariance remains a major open program.</p>
+<p>The structure of the human-mathematical argument, due to Rideout and Sorkin (2000) and completed by Varadarajan and Rideout (2006), runs as follows. General covariance reduces a transition probability from a label-dependent quantity to a function of the isomorphism class of the past structure — concretely, of the number of <em>ancestors</em> (elements in the past) and <em>precursors</em> (the maximal elements of the past). Bell causality, expressed as a ratio condition between transitions that share a common sub-structure, then forces a multiplicative-over-spectators consistency. Combining the two with the requirement that the marginal of a two-step growth equal the corresponding one-step probability ("discrete general covariance" / the Markov-sum or Bell-causality consistency relations) yields a system of recursions whose general solution is exactly the coupling-constant family above. A distinguished special case is <strong>transitive percolation</strong>, recovered by the geometric choice $t_k = t^k$, in which each new element independently links to each existing element with probability $p = t/(1+t)$ and the transitive closure is taken; this is the most studied CSG model and the testbed for the continuum-limit and cosmological analyses.</p>
 
-<h2>Scope of the present formalization</h2>
+<div class="thm-open-problem" data-difficulty="very-hard"><span class="difficulty-badge">very-hard</span>
+<p><strong>Formalization status of the classification.</strong> In this module the classification is <em>registered</em> rather than <em>derived</em>. The Lean source declares an opaque proposition <code>RideoutSorkinClassificationHolds : Prop</code> and an axiom <code>RideoutSorkinClassificationHolds.placeholder</code> inhabiting it; the named theorem <code>rideoutSorkinClassification</code> is then proved by invoking that axiom. Consequently the file contains no <code>sorry</code> and passes its <code>assert_no_sorry</code> guard — but the mathematical content of the theorem rests entirely on the placeholder axiom and has <em>not</em> been formally constructed. The honest-count log records the upgrade (session 243) from an earlier <code>True := by trivial</code> stub to the present opaque-proposition form; this is an improvement in faithfulness of the <em>statement's role</em> in the dependency graph, not a proof of the combinatorial result.</p>
+<p><strong>Why it is hard.</strong> A genuine formalization must (i) define ancestor and precursor counts as covariance-invariant functions of a finite poset; (ii) phrase Bell causality as the precise ratio/consistency relations Rideout and Sorkin use, not merely the past-determination form encoded here; (iii) prove the Markov-sum consistency of multi-step growth; and (iv) solve the resulting recursion to extract the $(t_k)$ parametrization, including the Varadarajan–Rideout completeness argument that no admissible rule escapes the family. Each step is a substantial combinatorial development in Mathlib's <code>Finset</code> and binomial machinery.</p>
+<p><strong>Known approaches.</strong> Follow Rideout–Sorkin (2000), Sections III–IV, for the recursion and the coupling-constant solution, and Varadarajan–Rideout (2006) for the proof that the family is exhaustive. The natural Lean strategy is to first strengthen <code>BellCausality</code> to the ratio form, then formalize the two-element growth consistency as a lemma, and only then attempt the induction on $n$ that produces the $(t_k)$.</p>
+</div>
 
-<p>To summarize precisely what has and has not been established here:</p>
+<h2>Outlook</h2>
 
-<ul>
-<li>The types <code>LabeledCauset</code>, <code>TransitionRule</code>, and <code>ClassicalSequentialGrowth</code> are defined, typecheck, and carry the expected mathematical content.</li>
-<li>The axioms <code>BellCausality</code> and <code>GeneralCovariance</code> are encoded as <code>Prop</code>-valued structures on transition rules.</li>
-<li>The lemma <code>csg_preserves_causet</code>, that attaching a new maximal element above a downward-closed past set preserves the partial-order axioms, is proved in full.</li>
-<li>The Rideout–Sorkin classification and the originary condition are currently <em>structural placeholders</em> (implemented as trivial propositions). They are recorded above as open problems, with their mathematical statements made precise and the obstacles to formalization identified.</li>
-</ul>
-
-<p>The module therefore provides a foundation on which the classification theorem can be developed, while making an honest accounting of what remains to be proved.</p>
-
-<h2>References</h2>
+<p>What this module secures is the type-theoretic scaffolding of causal-set dynamics: an honest encoding of labeled growth stages, transition rules, and the two governing symmetries, plus the immediate theorem that birth probabilities are fixed by the past (genuinely proved) and a placeholder for the classification (axiomatized, and flagged as such). The road ahead in the pregeometry track is to (a) construct the genuine order-extension behind <code>csg_preserves_causet</code>, (b) sharpen the Bell-causality predicate to the form the classification proof actually consumes, and (c) replace the classification axiom with a constructed proof. Beyond that lie the truly physical theorems — discrete general covariance of the induced measure on histories, the continuum limit in which a Lorentzian manifold and its volume measure re-emerge, and ultimately the statistical recovery of the Einstein–Hilbert action — toward which CSG is the foundational first step.</p>
 
 <ol>
-<li>D. P. Rideout and R. D. Sorkin, <em>A classical sequential growth dynamics for causal sets</em>, Phys. Rev. D <strong>61</strong> (2000), 024002. arXiv:gr-qc/9904062. DOI: 10.1103/PhysRevD.61.024002.</li>
-<li>M. Varadarajan and D. Rideout, <em>A general solution for classical sequential growth dynamics of causal sets</em>, Phys. Rev. D <strong>73</strong> (2006), 104021. arXiv:gr-qc/0504066. DOI: 10.1103/PhysRevD.73.104021.</li>
+<li>D. P. Rideout and R. D. Sorkin, "A classical sequential growth dynamics for causal sets," <em>Phys. Rev. D</em> <strong>61</strong> (2000) 024002. arXiv:gr-qc/9904062, doi:10.1103/PhysRevD.61.024002. Defines the CSG dynamics, Bell causality, general covariance, and classifies all allowed transition rules.</li>
+<li>M. Varadarajan and D. Rideout, "A general solution for classical sequential growth dynamics of causal sets," <em>Phys. Rev. D</em> <strong>73</strong> (2006) 104021. arXiv:gr-qc/0504066, doi:10.1103/PhysRevD.73.104021. Complete classification of CSG transition rules.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

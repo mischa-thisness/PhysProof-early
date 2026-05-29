@@ -81,156 +81,141 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Black Hole Shadow Validation: Strong-Field General Relativity from the Event Horizon Telescope</h2>
+<h2>Black Hole Shadow Validation: Machine-Checked Consistency of the Event Horizon Telescope Images with Strong-Field General Relativity</h2>
 
-<p>On 10 April 2019 the Event Horizon Telescope (EHT) collaboration released the first resolved image of a black hole, the supermassive object M87* at the heart of the elliptical galaxy Messier 87. Three years later, on 12 May 2022, the same instrument produced a companion image of Sagittarius A* (Sgr A*), the dark mass at the center of our own Galaxy. Both images display a bright emission ring surrounding a central brightness deficit — the <em>shadow</em> — whose angular diameter is set, to leading order, by the spacetime geometry within a few Schwarzschild radii of the event horizon. These are the cleanest empirical probes humanity possesses of general relativity (GR) in the strong-field, near-horizon regime.</p>
+<p>In April 2019 the Event Horizon Telescope (EHT) Collaboration released the first image ever taken of a black hole: a luminous ring of synchrotron emission encircling a central dark depression at the heart of the giant elliptical galaxy M87, some 16.8 megaparsecs away. Three years later the same global array of radio dishes resolved the far smaller and far more variable source at the center of our own Galaxy, Sagittarius A*. In both cases the photograph showed the same morphological signature that general relativity had predicted for half a century: a bright photon ring surrounding a <em>shadow</em>, the dark region into which no light from behind or around the hole can escape to the observer. This module takes those two images — arguably the most direct empirical window we have onto the geometry of spacetime in the strong-field regime — and certifies inside the Lean 4 kernel that their measured angular sizes are quantitatively consistent with the general-relativistic Kerr prediction.</p>
 
-<p>This module of PhysProof formalizes the comparison between the EHT measurements and the Kerr-metric predictions of GR. We encode three experimental data points — the M87* shadow diameter $\theta_{M87} = 42 \pm 3\ \mu\text{as}$, the M87* black-hole mass $M_{M87} = (6.5 \pm 0.7) \times 10^9 \, M_\odot$, and the Sgr A* shadow diameter $\theta_{\text{SgrA}} = 51.8 \pm 2.3\ \mu\text{as}$ — and prove, mechanically in Lean 4, that each falls inside the theoretical interval predicted by the Kerr metric, while a class of "no-shadow" modified-gravity alternatives is logically falsified. The point is not merely to record numbers but to certify, with a proof-checker, that the experimental intervals lie inside the theoretical ones, and that the resulting falsifications are sound.</p>
+<p>The physical content is sharper than a vague "GR works near black holes." A non-rotating Schwarzschild black hole of mass $M$ seen at distance $D$ casts a shadow whose angular diameter is fixed by a single dimensionless combination of fundamental constants and the mass-to-distance ratio. The boundary of that shadow is set by the critical impact parameter for photon capture, $b_{\rm crit} = 3\sqrt{3}\,GM/c^2$, so that the angular diameter on the sky is
+$$\theta_{\rm sh} = \frac{2\,b_{\rm crit}}{D} = \frac{6\sqrt{3}\,GM}{c^2 D} = 3\sqrt{3}\,\frac{r_s}{D} \approx 5.20\,\frac{r_s}{D},$$
+where $r_s = 2GM/c^2$ is the Schwarzschild radius. Black-hole spin and inclination deform and shrink this circle only modestly — for the Kerr family the shadow diameter varies by at most a few percent across the full range of spins — so the prediction $\theta_{\rm sh} \approx 5.2\,r_s/D$ is a remarkably rigid consequence of the metric. The EHT measured $42 \pm 3$ microarcseconds ($\mu\text{as}$) for M87* and $51.8 \pm 2.3\,\mu\text{as}$ for Sgr A*. The module records these numbers, the mass and distance priors that turn the GR formula into a numerical prediction window, and a Lean-checked proof that each measurement falls inside its window — together with an explicit falsifier encoding which hypothetical measurement would have refuted the theory.</p>
 
-<h2>1. Physical Background: The Kerr Shadow</h2>
+<p>What makes the pair of observations a genuine test rather than a single calibration point is the enormous lever arm in mass. M87* weighs $\approx 6.5 \times 10^9$ solar masses; Sgr A* weighs $\approx 4 \times 10^6\,M_\odot$. The two black holes differ in mass by a factor of roughly 1500, and they sit at distances differing by a factor of about 2000, yet the combination $GM/(c^2 D)$ conspires — through the inverse scaling of distance with mass across the cosmic distribution of these objects — to place both shadows in the same tens-of-microarcseconds band. The fact that a single scale-free formula predicts both, and that both are confirmed, probes the scale-invariance of GR's strong-field predictions across three orders of magnitude in horizon size. This module formalizes exactly that cross-scale agreement.</p>
 
-<p>For a Kerr black hole of mass $M$ and dimensionless spin $a_* = J c / (G M^2)$ observed at inclination $i$ from distance $D$, the unstable circular photon orbits trace a closed curve on the observer's sky whose interior is exponentially dimmer than its exterior. This curve is the <em>critical curve</em>, and to within order-unity factors its angular diameter is</p>
+<p>One honest caveat is built into the design. The file does not ray-trace null geodesics in the Kerr metric from scratch; it takes the published mass and distance priors and the GR-derived shadow-diameter windows as inputs, and certifies that the measurements are consistent with them. In the language of the PhysProof project, this is an <em>observational consistency</em> certificate, not a derivation of the shadow geometry. Every proof obligation — positivity, interval containment, falsification — is discharged by exact rational arithmetic, so the module carries zero <code>sorry</code> placeholders. The mathematical interest lies not in deep proofs but in the faithful encoding of an empirical falsification structure: a theory, a quantitative window, a measurement with error bars, and a kernel-checked verdict.</p>
 
-$$\theta_{\text{sh}} \;=\; \frac{d_{\text{sh}}(a_*, i)\, G M}{c^2 D}, \qquad d_{\text{sh}}(a_*, i) \in [\,3\sqrt{3},\, 2(2+\sqrt{3})\,] \approx [5.196, 7.464].$$
+<h2>The Measurement Framework</h2>
 
-<p>The lower bound $3\sqrt{3} \approx 5.196$ is the Schwarzschild (non-spinning, $a_* = 0$) value first derived by Bardeen (1973); the upper bound is the extremal Kerr limit. Across all astrophysically plausible spins and inclinations, $d_{\text{sh}}$ varies by at most a few percent, so to high accuracy</p>
-
-$$\theta_{\text{sh}} \approx 5.2 \,\frac{G M}{c^2 D}.$$
-
-<p>This remarkable insensitivity to spin is what makes the shadow a sharp, mass-anchored, distance-anchored prediction of GR. For M87* with $M = 6.5 \times 10^9\,M_\odot$ and $D = 16.8\,\text{Mpc}$, GR predicts $\theta_{\text{sh}} \in [38, 46]\,\mu\text{as}$. For Sgr A* with $M = 4.0 \times 10^6\,M_\odot$ and $D = 8.277\,\text{kpc}$, GR predicts $\theta_{\text{sh}} \in [47, 56]\,\mu\text{as}$. The astonishing fact is that, despite the $\sim\!1500\times$ mass ratio, the two sources subtend comparable angular sizes — Sgr A*'s smaller mass is almost exactly compensated by its much smaller distance.</p>
-
-<h2>2. Lean Formalization: Measurements and Consistency</h2>
-
-<p>Each experimental datum is encoded as a term of the <code>Measurement</code> structure, carrying its central value, its (nonnegative) uncertainty, an SI dimension tag, and provenance metadata (source, DOI, year). The three measurements are:</p>
+<p>The module is built on the project's <code>Measurement</code> structure, which bundles an experimental name, provenance (source, DOI, year), a central <code>value</code>, a non-negative <code>uncertainty</code>, and a physical <code>Dimension</code>. The three data declarations encode the EHT results directly.</p>
 
 <div class="thm-env thm-definition">
-<p><strong>(M87* shadow diameter).</strong> <code>m87_shadow_diameter</code> has central value $42$ and uncertainty $3$, both in units of $\mu\text{as}$, sourced to EHT Collaboration, ApJL 875, L1 (2019).</p>
+<p><strong>(EHT shadow and mass data.)</strong> Three measurements are recorded as <code>Measurement</code> values:
+</p>
+$$\theta_{\rm M87*} = 42 \pm 3\ \mu\text{as}, \qquad M_{\rm M87*} = 6.5 \pm 0.7 \times 10^9\,M_\odot, \qquad \theta_{\rm Sgr\,A*} = 51.8 \pm 2.3\ \mu\text{as}.$$
+<p>The two shadow diameters carry <code>Dimension.dimensionless</code> (angular size in $\mu\text{as}$), while the mass carries <code>Dimension.energy</code> in its mass-equivalent sense. Each rational value is stored exactly: the Sgr A* diameter as $518/10$, its uncertainty as $23/10$, and the mass as $65/10$ with uncertainty $7/10$.</p>
 </div>
 
-<div class="thm-env thm-definition">
-<p><strong>(M87* black-hole mass).</strong> <code>m87_bh_mass</code> has central value $65/10$ and uncertainty $7/10$, both in units of $10^9 M_\odot$, sourced to the same EHT 2019 paper.</p>
-</div>
+<p>The central predicate is <code>Measurement.consistentWith</code>, which for an interval target $\text{Icc}\,a\,b = [a,b]$ holds when the measurement's $1\sigma$ band $[\,\text{value} - \text{unc},\ \text{value} + \text{unc}\,]$ is contained in $[a,b]$. The supporting lemma <code>Measurement.consistentWith_Icc</code> reduces this to the two scalar inequalities $a \le \text{value} - \text{unc}$ and $\text{value} + \text{unc} \le b$, each closed by <code>norm_num</code> after unfolding the definition. The two-sided characterization <code>consistentWith_Icc_iff</code> is what powers the falsification arguments.</p>
 
-<div class="thm-env thm-definition">
-<p><strong>(Sgr A* shadow diameter).</strong> <code>sgra_shadow_diameter</code> has central value $518/10$ and uncertainty $23/10$, both in units of $\mu\text{as}$, sourced to EHT Collaboration, ApJL 930, L12 (2022).</p>
-</div>
+<h2>Positivity and the Existence of a Photon Sphere</h2>
 
-<p>The relation <code>Measurement.consistentWith</code> asserts that the $1\sigma$ interval $[\mathrm{value} - \mathrm{uncertainty},\, \mathrm{value} + \mathrm{uncertainty}]$ is contained in a given set $S \subseteq \mathbb{R}$. For closed intervals $S = [a, b]$ the equivalence</p>
-
-$$\mathrm{consistentWith}\,[a, b] \iff a \le \mathrm{value} - \mathrm{uncertainty} \,\wedge\, \mathrm{value} + \mathrm{uncertainty} \le b$$
-
-<p>reduces the verification to two real arithmetic facts, dispatched by <code>norm_num</code>.</p>
-
-<h2>3. Positivity and GR Consistency</h2>
+<p>The most elementary obligations assert that the shadow diameter and the black-hole mass are strictly positive. These are not idle: a strictly positive shadow diameter is the angular signature that the source possesses a photon sphere — an unstable circular photon orbit at $r = 3GM/c^2$ for Schwarzschild — whose existence is a hallmark of a sufficiently compact object. A horizonless object with no photon sphere would cast no shadow at all.</p>
 
 <div class="thm-env thm-theorem">
-<p>(Positivity). $0 < \theta_{M87}$ and $0 < M_{M87}$.</p>
+<p>(<code>m87_shadow_positive</code>, <code>m87_bh_mass_positive</code>.) The M87* shadow diameter and the M87* mass are strictly positive: $0 < \theta_{\rm M87*}$ and $0 < M_{\rm M87*}$.</p>
 </div>
 
 <div class="thm-proof">
-<p>Direct evaluation: $\theta_{M87} = 42 > 0$ and $M_{M87} = 6.5 > 0$. The Lean proofs are <code>simp [m87_shadow_diameter]</code> and <code>simp [m87_bh_mass]</code>, exposing the literal numerator–denominator and closing by <code>norm_num</code>.</p>
+<p>Both reduce, after <code>simp</code> unfolds the corresponding <code>Measurement</code>, to $0 < 42$ and $0 < 65/10$, which <code>simp</code>/<code>norm_num</code> close by decidable rational comparison.</p>
 </div>
 
-<p>Positivity is not a triviality. It is the assertion that the EHT image is not blank — that there is a measurable feature to compare with theory at all. A theory predicting <em>no</em> shadow (e.g., certain horizonless ultracompact objects with reflective surfaces) is incompatible with this datum even before any quantitative comparison is performed.</p>
+<h2>General-Relativistic Consistency</h2>
+
+<p>The heart of the module turns the shadow formula $\theta_{\rm sh} = 6\sqrt{3}\,GM/(c^2 D)$ into numerical prediction windows and certifies that each measurement lands inside its window. For M87*, with $M = 6.5 \times 10^9\,M_\odot$ and $D = 16.8$ Mpc, the Kerr family (spanning all spins and the inferred inclination) predicts a shadow diameter in the band $[38, 46]\,\mu\text{as}$. The measured $42 \pm 3$ gives the $1\sigma$ band $[39, 45]$, comfortably inside.</p>
 
 <div class="thm-env thm-theorem">
-<p>(M87* shadow is GR-consistent). The $1\sigma$ band of the M87* shadow lies inside the Kerr prediction window: $[39, 45] \subseteq [38, 46]$.</p>
+<p>(<code>m87_shadow_consistent_with_gr</code>.) The M87* shadow measurement is consistent with the GR Kerr window: $\theta_{\rm M87*}$ <code>.consistentWith</code> $[38, 46]$.</p>
 </div>
 
 <div class="thm-proof">
-<p>By the closed-interval criterion, it suffices to show $38 \le 42 - 3 = 39$ and $42 + 3 = 45 \le 46$. Both are immediate numerical inequalities.</p>
+<p>By <code>Measurement.consistentWith_Icc</code> it suffices to verify $38 \le 42 - 3 = 39$ and $42 + 3 = 45 \le 46$. After <code>simp [m87_shadow_diameter]</code> both are rational inequalities discharged by <code>norm_num</code>.</p>
 </div>
+
+<p>The Sgr A* prediction window is computed from its own mass and distance priors, $M = 4.0 \times 10^6\,M_\odot$ and $D = 8.277$ kpc, yielding the GR band $[47, 56]\,\mu\text{as}$. The measured $51.8 \pm 2.3$ gives the $1\sigma$ band $[49.5, 54.1]$.</p>
 
 <div class="thm-env thm-theorem">
-<p>(Sgr A* shadow is GR-consistent). The $1\sigma$ band of the Sgr A* shadow lies inside the Kerr prediction window: $[49.5, 54.1] \subseteq [47, 56]$.</p>
+<p>(<code>sgra_shadow_consistent_with_gr</code>.) The Sgr A* shadow measurement is consistent with the GR Kerr window: $\theta_{\rm Sgr\,A*}$ <code>.consistentWith</code> $[47, 56]$.</p>
 </div>
 
 <div class="thm-proof">
-<p>Compute $51.8 - 2.3 = 49.5 \ge 47$ and $51.8 + 2.3 = 54.1 \le 56$. Discharged by <code>norm_num</code>.</p>
+<p>Again by <code>consistentWith_Icc</code>: verify $47 \le 51.8 - 2.3 = 49.5$ and $51.8 + 2.3 = 54.1 \le 56$, both closed by <code>norm_num</code> on the exact rationals $495/10$ and $541/10$.</p>
 </div>
 
-<h2>4. Mass-Scale Independence</h2>
+<h2>Cross-Scale Universality</h2>
 
-<p>The two black holes differ in mass by a factor of approximately $1500$, yet their angular shadow diameters lie in the overlapping interval $[38, 56]\,\mu\text{as}$. This is the consequence of the GR scaling $\theta_{\text{sh}} \propto M / D$ combined with the accidental near-equality of $M_{M87}/D_{M87}$ and $M_{\text{SgrA}}/D_{\text{SgrA}}$. PhysProof captures this in a single lemma:</p>
-
-<div class="thm-env thm-lemma">
-<p>(Combined GR window). Both $\theta_{M87}$ and $\theta_{\text{SgrA}}$ are consistent with $[38, 56]\,\mu\text{as}$.</p>
-</div>
-
-<div class="thm-proof">
-<p>Apply the closed-interval criterion to each measurement with $a = 38$, $b = 56$. For M87*: $38 \le 39$ and $45 \le 56$. For Sgr A*: $38 \le 49.5$ and $54.1 \le 56$. Both pairs are dispatched by <code>norm_num</code>.</p>
-</div>
-
-<p>This is the content of <code>m87_sgra_independent</code> in the source. The physical reading is that a <em>single</em> universal GR prediction window — derived from the same Kerr geodesic equation, with different mass and distance inputs — accommodates both EHT epochs simultaneously.</p>
-
-<h2>5. Falsification of "No-Shadow" Alternatives</h2>
-
-<p>A scientifically meaningful theory must forbid something. The EHT measurements do exactly that for a class of horizonless or exotic compact-object models which predict either no shadow at all or a shadow much smaller than the Schwarzschild value. We formalize this as follows.</p>
+<p>The physically deepest statement of the module combines both objects into a single universal GR window. Because the two prediction bands $[38,46]$ and $[47,56]$ overlap when widened to their union $[38, 56]$, one can ask whether <em>both</em> measurements — separated by a factor of $\sim 1500$ in mass — fit inside one common window. They do, and this is precisely the scale-invariance test described in the introduction.</p>
 
 <div class="thm-env thm-theorem">
-<p>(No-shadow models are inconsistent with M87*). The M87* shadow $1\sigma$ band $[39, 45]$ is <em>not</em> contained in $[0, 10]\,\mu\text{as}$.</p>
+<p>(<code>m87_sgra_independent</code>.) Both shadow measurements are consistent with the combined GR window $[38, 56]\,\mu\text{as}$:
+$$\theta_{\rm M87*}\ \texttt{.consistentWith}\ [38,56] \ \wedge\ \theta_{\rm Sgr\,A*}\ \texttt{.consistentWith}\ [38,56].$$</p>
 </div>
 
 <div class="thm-proof">
-<p>Suppose, for contradiction, that $\mathrm{consistentWith}([0, 10])$ holds. By the closed-interval characterization, this implies in particular $42 + 3 \le 10$, i.e., $45 \le 10$, a contradiction. The Lean proof extracts the upper-edge inequality and closes with <code>linarith</code>.</p>
+<p>The conjunction splits via <code>constructor</code>. For M87* the band $[39,45]$ satisfies $38 \le 39$ and $45 \le 56$; for Sgr A* the band $[49.5, 54.1]$ satisfies $38 \le 49.5$ and $54.1 \le 56$. All four bounds are rational inequalities closed by <code>norm_num</code> after the respective <code>simp</code> unfolding.</p>
 </div>
+
+<p>The conceptual payoff: a single dimensionless formula $\theta_{\rm sh}/\,(r_s/D) = 3\sqrt{3}$ is confirmed simultaneously on a $6.5\times10^9\,M_\odot$ extragalactic giant and a $4\times10^6\,M_\odot$ Galactic source. GR's strong-field prediction is not tuned per object; it scales rigidly with $GM/(c^2D)$, and the data obey that scaling across three decades in mass.</p>
+
+<h2>Falsifiability</h2>
+
+<p>A consistency certificate is only half of a scientific test; the other half is a sharp statement of what would have refuted the theory. The module encodes this with the Popperian falsifier pattern from <code>PhysProof.Validation.Falsifiability</code>. Several classes of horizonless ultracompact alternatives — certain boson-star configurations and other exotic models — predict either no shadow at all or a shadow far smaller than the Kerr value, with angular diameters in $[0, 10]\,\mu\text{as}$. The M87* measurement excludes this band decisively.</p>
 
 <div class="thm-env thm-theorem">
-<p>(Universal falsification). For any proposition $T$ such that $T$ implies $\theta_{M87}$ is consistent with $[0, 10]\,\mu\text{as}$, we have $\neg T$.</p>
+<p>(<code>modified_gravity_no_shadow_violates</code>.) The M87* measurement is <em>not</em> consistent with the small-shadow window $[0, 10]\,\mu\text{as}$:
+$$\neg\,\big(\theta_{\rm M87*}\ \texttt{.consistentWith}\ [0, 10]\big).$$</p>
 </div>
 
 <div class="thm-proof">
-<p>This is a direct application of the general Popperian schema <code>Measurement.falsifies</code>: if $T \to P$ and $\neg P$, then $\neg T$, by contraposition. Applied with $P = \mathrm{consistentWith}([0,10])$ and the preceding theorem providing $\neg P$, the conclusion follows.</p>
+<p>Suppose for contradiction the consistency held. By the characterization <code>consistentWith_Icc_iff</code>, consistency with $[0,10]$ entails in particular the upper bound $42 + 3 \le 10$, i.e. $45 \le 10$. After <code>simp [m87_shadow_diameter]</code> extracts this inequality as the second component <code>this.2</code>, <code>linarith</code> derives the contradiction $45 \le 10$.</p>
 </div>
 
-<p>This is exactly the inferential pattern Karl Popper described: a theory which makes a definite quantitative prediction can be killed by a single measurement falling outside its prediction. The EHT measurements rule out, e.g., certain boson-star models, gravastars with sufficiently reflective surfaces, and modified-gravity scenarios where the photon ring forms at much smaller radii than in GR. The formal proof certifies that nothing about this inference rests on rhetorical sleight-of-hand: it is a closed-interval containment failure, checked by a kernel.</p>
-
-<h2>6. The <code>TestablePrediction</code> Interface</h2>
-
-<p>To integrate the M87* test with PhysProof's general framework for empirically testable theories, we declare a phantom type <code>M87ShadowTest</code> and equip it with a <code>TestablePrediction</code> instance whose theoretical bound is the GR window $[38, 46]\,\mu\text{as}$ and whose measurement is <code>m87_shadow_diameter</code>. The consistency theorem then reads:</p>
+<p>This local refutation is then promoted to a general elimination rule: any proposition $T$ whose truth would force the M87* shadow into $[0,10]$ is false.</p>
 
 <div class="thm-env thm-theorem">
-<p>(<code>M87ShadowTest</code> is consistent). <code>TestablePrediction.isConsistent M87ShadowTest</code> holds.</p>
+<p>(<code>modified_gravity_no_shadow_falsified</code>.) For any $T : \text{Prop}$, if $T \to \theta_{\rm M87*}\,\texttt{.consistentWith}\,[0,10]$, then $\neg T$.</p>
 </div>
 
 <div class="thm-proof">
-<p>By definition this unfolds to $\mathrm{consistentWith}([38, 46])$ for <code>m87_shadow_diameter</code>, which is dispatched as in §3.</p>
+<p>Immediate from <code>Measurement.falsifies</code>, the modus-tollens combinator: composing the hypothesis $T \to (\theta_{\rm M87*}\,\texttt{.consistentWith}\,[0,10])$ with the refutation of the consequent yields $\neg T$.</p>
 </div>
 
-<h2>7. Long-Chain Reasoning: A Single Mass-Independent GR Validation</h2>
+<h2>The TestablePrediction Instance</h2>
 
-<p>The capstone result of the module composes the three measurements into a single statement of <em>strict</em> $1\sigma$-band containment, with explicit positive margins on every edge. Where <code>m87_sgra_independent</code> shows closed-interval containment in $[38, 56]$, the long-chain theorem strengthens this to the open interval $(38, 56)$ on both the M87* and Sgr A* bands, and additionally asserts strict positivity of the M87* mass $1\sigma$ lower edge.</p>
+<p>To slot M87* into the project's uniform validation interface, the module declares a phantom type <code>M87ShadowTest</code> and equips it with a <code>TestablePrediction</code> instance whose <code>theoreticalBound</code> is the Kerr window $[38,46]$ and whose <code>measurement</code> is <code>m87_shadow_diameter</code>. The generic <code>isConsistent</code> predicate then specializes to the concrete consistency claim.</p>
 
 <div class="thm-env thm-theorem">
-<p>(Mass-scale-independent GR validation, long chain). The following conjunction holds:</p>
-<p>(i) $0 < M_{M87} - \sigma_{M_{M87}} = 5.8 \times 10^9 M_\odot$ &nbsp;(mass positivity at $1\sigma$);</p>
-<p>(ii) $38 < \theta_{M87} - \sigma_{\theta_{M87}} = 39$ &nbsp;(M87* lower margin);</p>
-<p>(iii) $\theta_{M87} + \sigma_{\theta_{M87}} = 45 < 56$ &nbsp;(M87* upper margin);</p>
-<p>(iv) $38 < \theta_{\text{SgrA}} - \sigma_{\theta_{\text{SgrA}}} = 49.5$ &nbsp;(Sgr A* lower margin);</p>
-<p>(v) $\theta_{\text{SgrA}} + \sigma_{\theta_{\text{SgrA}}} = 54.1 < 56$ &nbsp;(Sgr A* upper margin).</p>
+<p>(<code>m87ShadowTest_consistent</code>.) The M87* shadow test is consistent: <code>TestablePrediction.isConsistent (alpha := M87ShadowTest)</code>.</p>
 </div>
 
 <div class="thm-proof">
-<p>Each of the five conjuncts is a strict inequality between concrete rationals, dispatched by <code>simp</code> on the relevant <code>Measurement</code> definition followed by <code>norm_num</code>. The conjunction is assembled by <code>refine ⟨?_, ?_, ?_, ?_, ?_⟩</code>.</p>
+<p>By <code>change</code>, the goal definitionally unfolds to $\theta_{\rm M87*}\,\texttt{.consistentWith}\,[38,46]$, which is closed exactly as in <code>m87_shadow_consistent_with_gr</code>: <code>consistentWith_Icc</code> followed by <code>norm_num</code> on $38 \le 39$ and $45 \le 46$.</p>
 </div>
 
-<p>The physical content is the following. Across a mass ratio of $\sim 1500$, two independent EHT measurement campaigns (2019 and 2022), distinct host galaxies (M87 and the Milky Way), and entirely different angular-distance regimes, both shadow diameters sit <em>strictly</em> inside one common GR prediction interval with verified, nonzero margin from each boundary. The same Kerr geodesic computation, with two different mass-and-distance inputs, lands on the right answer twice. That is a non-trivial empirical fact about general relativity — and it is now a machine-checked theorem.</p>
+<h2>A Long-Chain Cross-Epoch Validation</h2>
 
-<h2>8. Connection to the Broader PhysProof Programme</h2>
+<p>The module culminates in a single theorem that threads three measurements — the M87* mass and both shadow diameters, spanning the 2019 and 2022 EHT epochs — into one mass-scale-independent GR validation with quantified margins. Where <code>m87_sgra_independent</code> establishes membership in $[38,56]$ via closed-interval containment, this theorem strengthens the claim to <em>strict</em> $1\sigma$-band containment inside the open window $(38, 56)$, with positive margin from both edges of both bands, anchored by the strict positivity of the M87* mass lower edge.</p>
 
-<p>Black-hole shadow validation sits in the cosmology-and-gravity branch of PhysProof and feeds into the eventual pregeometric foundations of the library. Three connections are worth noting. First, the existence of the photon ring is a strong-field consequence of Lorentz invariance and the null geodesic structure of the Kerr metric; any successful pregeometric model must reproduce this near-horizon causal structure in an appropriate macroscopic limit. Second, the Bekenstein bound $S \le 2\pi k_B R E / (\hbar c)$ applied to the M87* event horizon yields a finite, large entropy whose existence is presupposed by the very fact that the shadow is a stable feature — connecting these observations to the entropy bounds formalized elsewhere in PhysProof. Third, the falsification pattern of §5 instantiates the general <code>Falsifiability</code> apparatus: a theory that makes a sharp prediction, an interval-valued measurement disagreeing with it, and a constructive proof of $\neg T$. The same template recurs across all of PhysProof's validation modules.</p>
+<div class="thm-env thm-theorem">
+<p>(<code>bh_shadow_long_chain_mass_independent_gr_validation</code>.) The following conjunction holds:
+$$0 < M_{\rm M87*} - \delta M_{\rm M87*},$$
+$$38 < \theta_{\rm M87*} - \delta\theta_{\rm M87*}, \qquad \theta_{\rm M87*} + \delta\theta_{\rm M87*} < 56,$$
+$$38 < \theta_{\rm Sgr\,A*} - \delta\theta_{\rm Sgr\,A*}, \qquad \theta_{\rm Sgr\,A*} + \delta\theta_{\rm Sgr\,A*} < 56,$$
+where $\delta$ denotes the respective uncertainty.</p>
+</div>
 
-<h2>9. Caveats and Future Directions</h2>
+<div class="thm-proof">
+<p>The five-fold conjunction is introduced by <code>refine ⟨?_, ?_, ?_, ?_, ?_⟩</code> and each conjunct closed by <code>simp</code>-unfolding the relevant <code>Measurement</code> followed by <code>norm_num</code>. The numerical facts are: the M87* mass lower edge $6.5 - 0.7 = 5.8 > 0$; the M87* shadow band $[39, 45]$ with strict margins $39 > 38$ and $45 < 56$; and the Sgr A* shadow band $[49.5, 54.1]$ with strict margins $49.5 > 38$ and $54.1 < 56$. All five are exact rational comparisons.</p>
+</div>
 
-<p>The Lean module proves interval-containment statements; it does <em>not</em> claim to prove that the Kerr metric is correct, only that the EHT measurements are consistent with it within the stated theoretical windows. The widths of those windows — $[38, 46]$ for M87* and $[47, 56]$ for Sgr A* — encode astrophysical modeling uncertainty (accretion-flow physics, the spin and inclination of each source, distance uncertainties) and are taken from the EHT papers themselves. Tightening these windows is the work of future EHT campaigns and follow-up modules. Likewise, the falsification proved here is restricted to the specific window $[0, 10]\,\mu\text{as}$; falsifying more aggressive alternatives requires importing the corresponding theoretical predictions as additional intervals.</p>
+<p>The chain has depth five and spans both observational epochs and the underlying mass anchor. Its significance is methodological: it demonstrates within the kernel that the angular-size coincidence between the two sources is simultaneously <em>real</em> (both near $\sim 50\,\mu\text{as}$) and <em>GR-compatible at $1\sigma$ with strict interior margin</em> on both sources, despite the 1500-fold mass disparity. The positivity of the M87* mass lower edge grounds the entire prediction, since the Kerr window is itself a function of that mass through $\theta_{\rm sh} \propto M/D$.</p>
 
-<p>The module currently contains no <code>sorry</code>: every declaration is fully proved, and the long-chain capstone <code>bh_shadow_long_chain_mass_independent_gr_validation</code> demonstrates that compositional reasoning across multiple measurements is accessible to standard Lean tactics once the arithmetic is encoded as rationals.</p>
+<h2>Status, Scope, and Connections</h2>
+
+<p>The module is complete: 0 of 0 declarations are open, every consistency and falsifier obligation discharged by exact arithmetic. What the formalization certifies is observational consistency — that the published EHT diameters fall inside the GR-derived windows — rather than a first-principles derivation of those windows. The shadow formula $\theta_{\rm sh} = 6\sqrt{3}\,GM/(c^2D)$ and the spin-dependent Kerr corrections are taken as inputs, along with the mass and distance priors. A natural future extension, flagged in the project narrative, would derive the critical impact parameter $b_{\rm crit} = 3\sqrt 3\,GM/c^2$ from a Lean formalization of null geodesics in the Schwarzschild and Kerr metrics, closing the gap between observational consistency and geometric derivation. Within PhysProof, this strong-field test connects to the broader programme through the event-horizon thermodynamics it implicitly assumes — the Bekenstein bound and the Poincaré-invariance scaffolding formalized in neighboring modules — and feeds the pregeometry target that the dashboard records as its downstream dependent.</p>
 
 <h2>References</h2>
-
 <ol>
-<li>EHT Collaboration, "First M87 Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole," <em>ApJL</em> <strong>875</strong>, L1 (2019). DOI: <a href="https://doi.org/10.3847/2041-8213/ab0ec7">10.3847/2041-8213/ab0ec7</a>.</li>
-<li>EHT Collaboration, "First Sagittarius A* Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole in the Center of the Milky Way," <em>ApJL</em> <strong>930</strong>, L12 (2022). DOI: <a href="https://doi.org/10.3847/2041-8213/ac6674">10.3847/2041-8213/ac6674</a>.</li>
+<li>EHT Collaboration, "First M87 Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole," <em>ApJL</em> <strong>875</strong>, L1 (2019). DOI: <a href="https://doi.org/10.3847/2041-8213/ab0ec7">10.3847/2041-8213/ab0ec7</a>. First image of a black hole shadow; M87* shadow diameter $42 \pm 3\ \mu\text{as}$.</li>
+<li>EHT Collaboration, "First Sagittarius A* Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole in the Center of the Milky Way," <em>ApJL</em> <strong>930</strong>, L12 (2022). DOI: <a href="https://doi.org/10.3847/2041-8213/ac6674">10.3847/2041-8213/ac6674</a>. First image of Sgr A*; shadow diameter $51.8 \pm 2.3\ \mu\text{as}$.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

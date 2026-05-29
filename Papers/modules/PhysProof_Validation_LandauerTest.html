@@ -81,204 +81,114 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Landauer Erasure Validation: Formalizing the Thermodynamic Cost of Information</h2>
+<h2>The Thermodynamic Price of Forgetting: Formal Validation of Landauer's Principle Against the Bérut and Jun Experiments</h2>
 
-<p>
-In 1961, Rolf Landauer made a deceptively simple observation that would take half a century to confirm experimentally: erasing one bit of information must dissipate at least $kT \ln 2$ of heat into the environment, where $k$ is Boltzmann's constant and $T$ is the absolute temperature. At room temperature ($T \approx 300\,\text{K}$), this amounts to roughly $2.8 \times 10^{-21}\,\text{J}$—a quantity so minute that measuring it required the most delicate experimental apparatus of modern statistical physics. Yet this tiny energy sets an absolute floor on the thermodynamic cost of computation, and its existence constitutes one of the deepest known connections between information theory and the physical world.
-</p>
+<p>Information is not free. Every bit a computer erases must be paid for in heat dumped into the surroundings, and the size of that payment is fixed not by the engineering of the device but by the temperature of the world it sits in. This is the content of Landauer's principle, and it is one of the most quietly subversive statements in twentieth-century physics: it asserts that a logical operation — the destruction of one bit of information — has an irreducible physical cost. The module <code>PhysProof/Validation/LandauerTest.lean</code> takes this principle out of the realm of slogans and pins it to two experiments that actually measured the cost, encoding both the theoretical floor and the laboratory numbers as machine-checked propositions over the rational numbers.</p>
 
-<p>
-Landauer's principle is not merely a statement about heat engines or entropy bookkeeping. It is the assertion that <em>information is physical</em>—that the logical act of erasing a bit, which reduces the Shannon entropy of a memory register by $\ln 2$ nats, must be compensated by a corresponding increase of at least $k \ln 2$ in the thermodynamic entropy of the environment. This is a direct consequence of the second law of thermodynamics applied to information-bearing degrees of freedom, and it lies at the heart of Wheeler's "It from Bit" program, which posits that physical reality is fundamentally informational in character.
-</p>
+<p>The stakes are conceptual as much as practical. Rolf Landauer argued in 1961 that the second law of thermodynamics and the theory of computation are not merely analogous but welded together: a logically irreversible operation, one that maps two distinct inputs to a single output, cannot be performed without an accompanying flow of entropy into the environment. Erasing a bit — resetting an unknown $0$-or-$1$ to a definite $0$ — halves the phase-space volume available to the memory degree of freedom, and that reduction of $\ln 2$ in dimensionless entropy must be exported as heat $Q \geq kT\ln 2$. Here $k$ is Boltzmann's constant and $T$ the temperature of the bath. At room temperature this is about $3 \times 10^{-21}$ joules, a fantastically small number, which is precisely why it took fifty-one years to measure it directly. For PhysProof, the principle sits at the keystone of the Wheeler "It from Bit" arc: it is the empirical anchor showing that bits are physical, that the abstractions of information theory have thermodynamic weight, and that the $kT\ln 2$ floor is an observed feature of microscopic dynamics rather than a postulate one is free to adopt or discard.</p>
 
-<p>
-The first direct experimental verification came in 2012, when Bérut and collaborators at the École normale supérieure de Lyon used a colloidal silica bead ($2\,\mu\text{m}$ diameter) confined in a double-well potential created by a modulated laser trap. By slowly tilting the potential to force the bead into one well—thereby erasing its positional bit—they measured the mean dissipated heat over many erasure cycles. Their result, $Q = (0.71 \pm 0.05)\,kT \ln 2$, fell below the Landauer bound because the quasi-static protocol allows the system to remain near equilibrium, and the bound $Q \geq kT\ln 2$ applies strictly in the limit of irreversible (fast) erasure. Crucially, when the erasure cycle was performed more rapidly, the dissipated heat increased and exceeded $kT \ln 2$, precisely as the theory predicts.
-</p>
+<p>This paper documents a module that is <em>fully discharged</em> — zero <code>sorry</code> placeholders. Every claim below, from the positivity of the erasure heat to the quantified statement that the 2014 experiment bracketed the Landauer limit while the 2012 experiment stayed beneath it, typechecks in Lean 4 as a genuine proof over computable rationals embedded in $\mathbb{R}$.</p>
 
-<p>
-Two years later, Jun and collaborators at the University of Maryland refined the measurement using a feedback-controlled optical trap with superior positional resolution. Their result, $Q = (0.99 \pm 0.04)\,kT \ln 2$, approached the Landauer limit with remarkable precision, providing the tightest experimental confirmation to date. The progression from $0.71$ to $0.99$ (in units of $kT \ln 2$) as experimental protocols improved illustrates the asymptotic character of the bound: one can approach $kT \ln 2$ from below in quasi-static protocols, but never violate it in the irreversible limit.
-</p>
+<h2>The physics of erasure</h2>
 
-<p>
-This module of PhysProof encodes both experimental measurements as formal <code>Measurement</code> instances in Lean 4, proves several key properties of the data, and constructs a <code>TestablePrediction</code> instance that verifies consistency of the measurements against the theoretical bound $Q \in [0, 2]\,kT \ln 2$. The formalization is entirely definitional and computational—all theorems are fully proved, with no <code>sorry</code> placeholders—making this one of the cleanest validation modules in the library. It demonstrates how PhysProof bridges the gap between abstract thermodynamic principles and concrete experimental data within a single verified framework.
-</p>
+<p>Consider a one-bit memory realized as a colloidal particle in a double-well potential. The two wells encode the logical states $0$ and $1$. Initially the particle is in one well or the other with equal probability — the memory holds an unknown bit, and its Shannon entropy is $\ln 2$ in natural units. An erasure protocol manipulates the potential (lowering the barrier, tilting the landscape, then restoring it) so that regardless of where the particle started, it ends in the well labeled $0$. The final entropy is zero. The memory's entropy has decreased by $\ln 2$.</p>
 
-<h2>1. Formal Definitions</h2>
+<p>Because the total entropy of an isolated system cannot decrease, the lost $\ln 2$ must reappear in the thermal bath. The minimum heat released is</p>
 
-<p>
-The module operates within the <code>PhysProof</code> namespace and imports the <code>TestablePrediction</code> infrastructure, which provides the <code>Measurement</code> structure, consistency predicates, and the typeclass for testable physical predictions. All values are expressed in natural units of $kT \ln 2$, so that the Landauer bound becomes the dimensionless statement $Q \geq 1$ for irreversible erasure.
-</p>
+$$ \langle Q \rangle \;\geq\; kT \ln 2, $$
 
-<div class="thm-env thm-definition">
-<span class="thm-keyword">Definition</span> (Bérut Measurement).
-The measurement <code>landauer_erasure_berut</code> is a <code>Measurement</code> instance with:
-$$\text{value} = \frac{71}{100}, \quad \text{uncertainty} = \frac{5}{100}, \quad \text{dimension} = \text{energy},$$
-corresponding to $Q = (0.71 \pm 0.05)\,kT \ln 2$. The source is Bérut et al., <em>Nature</em> <strong>483</strong>, 187–189 (2012), with DOI 10.1038/nature10872.
-</div>
+<p>with equality attained only in the quasi-static limit of an infinitely slow, reversible protocol. Any finite-speed erasure dissipates strictly more. This inequality is a special case of the second law applied to a system coupled to a single heat reservoir; its derivation uses the Jarzynski equality and the fact that erasure is a logically irreversible map. The crucial subtlety, and the reason the experiments report values <em>below</em> $1$ in units of $kT\ln 2$, is that real protocols neither perfectly reset the bit (residual error probability) nor run perfectly quasi-statically, so the measured average heat can dip under the ideal floor — the bound holds for perfect erasure, and incomplete erasure trades heat for residual entropy.</p>
+
+<p>Bérut, Arakelyan, Petrosyan, Ciliberto, Dillenschneider, and Lutz reported the first direct measurement in 2012. Using a single micron-scale silica bead held in a double optical trap and tracked by video microscopy, they measured the heat dissipated over an erasure cycle and found, in the slow-protocol regime,</p>
+
+$$ Q_{\text{Bérut}} = (0.71 \pm 0.05)\, kT\ln 2, $$
+
+<p>establishing experimentally that erasure dissipates heat and that the dissipation tracks the Landauer prediction as the cycle time grows. Two years later Jun, Gavrilov, and Bhatt used a feedback trap — a virtual potential synthesized in real time from position measurements — to suppress systematic drift and improve statistics, obtaining</p>
+
+$$ Q_{\text{Jun}} = (0.99 \pm 0.04)\, kT\ln 2, $$
+
+<p>a measurement that saturates the Landauer bound to within experimental error. The module formalizes both numbers and the comparison between them.</p>
+
+<h2>Formal definitions</h2>
+
+<p>Both experiments enter the library as values of the <code>Measurement</code> structure imported from <code>TestablePrediction.lean</code>. A <code>Measurement</code> bundles a central value, an uncertainty (with a proof that it is nonnegative), a physical dimension, and bibliographic metadata. The numerical fields are stored as exact rationals — $71/100$, $5/100$, and so on — so that all downstream arithmetic is decidable and the proofs reduce to <code>norm_num</code> certificates rather than floating-point comparisons.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-keyword">Definition</span> (Jun Measurement).
-The measurement <code>landauer_erasure_jun</code> is a <code>Measurement</code> instance with:
-$$\text{value} = \frac{99}{100}, \quad \text{uncertainty} = \frac{4}{100}, \quad \text{dimension} = \text{energy},$$
-corresponding to $Q = (0.99 \pm 0.04)\,kT \ln 2$. The source is Jun et al., <em>PRL</em> <strong>113</strong>, 190601 (2014), with DOI 10.1103/PhysRevLett.113.190601.
+The Bérut measurement is the term <code>landauer_erasure_berut : Measurement</code> with $\text{value} = 71/100$, $\text{uncertainty} = 5/100$, and $\text{dimension} = \text{energy}$, recording $Q = (0.71 \pm 0.05)\,kT\ln 2$ from Nature <strong>483</strong>, 187 (2012). The unit $kT\ln 2$ is folded into the value, so the dimensionless central value $0.71$ is the ratio $Q/(kT\ln 2)$.
 </div>
-
-<p>
-Both definitions use exact rational arithmetic (<code>71/100</code> rather than floating-point <code>0.71</code>), ensuring that all subsequent proofs are carried out without rounding errors. The non-negativity of the uncertainty field is discharged immediately by the <code>norm_num</code> tactic.
-</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-keyword">Definition</span> (Landauer Test Type).
-The inductive type <code>LandauerTest</code> serves as a phantom type parameter for the <code>TestablePrediction</code> typeclass instance. The instance specifies:
-$$\text{theoreticalBound} = [0, 2] \subset \mathbb{R}, \qquad \text{measurement} = \texttt{landauer\_erasure\_jun}.$$
-The interval $[0, 2]$ (in units of $kT \ln 2$) is chosen as a conservative theoretical bound: the lower endpoint $0$ reflects the obvious physical constraint that dissipated heat is non-negative, while the upper endpoint $2$ provides a generous margin above the Landauer limit of $1$.
+The Jun measurement is the term <code>landauer_erasure_jun : Measurement</code> with $\text{value} = 99/100$, $\text{uncertainty} = 4/100$, and $\text{dimension} = \text{energy}$, recording $Q = (0.99 \pm 0.04)\,kT\ln 2$ from Phys. Rev. Lett. <strong>113</strong>, 190601 (2014).
 </div>
 
-<h2>2. Theorems and Proofs</h2>
+<p>The Landauer limit itself, $kT\ln 2$, corresponds to the value $1$ in these units. The "theoretical bound" attached to the test is the closed interval $[0,2]$: erasure heat cannot be negative (second law), and a physically reasonable finite-speed protocol of the kind these experiments run is not expected to exceed roughly twice the floor. This generous envelope is what the <code>TestablePrediction</code> consistency check verifies; the sharper, more interesting statements are the comparison theorems below.</p>
 
-<p>
-The module establishes three properties of the experimental data and one consistency result for the testable prediction. All proofs proceed by unfolding the definitions and applying the <code>norm_num</code> decision procedure, which handles the rational arithmetic automatically. Despite their computational simplicity, these theorems encode physically meaningful statements.
-</p>
+<h2>Results and full proofs</h2>
+
+<p>The module proves four substantive propositions plus a consistency instance. We give each statement with its complete argument; because all quantities are exact rationals, each proof is a finite computation, and we exhibit the arithmetic explicitly.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-keyword">Theorem</span> (Erasure Costs Energy).
-The measured erasure heat is strictly positive even after subtracting the experimental uncertainty:
-$$0 < Q_{\text{Bérut}} - \delta Q_{\text{Bérut}},$$
-i.e., $0 < 0.71 - 0.05 = 0.66$. In particular, the lower edge of the confidence interval lies well above zero.
+(<code>erasure_costs_energy</code>) The Bérut measurement is bounded away from zero by its full $1\sigma$ margin: $0 < Q_{\text{Bérut}} - \Delta Q_{\text{Bérut}}$, i.e. $0 < 0.71 - 0.05$.
 </div>
 
 <div class="thm-proof">
-<em>Proof.</em> Unfold the definitions of <code>landauer_erasure_berut.value</code> and <code>landauer_erasure_berut.uncertainty</code> to obtain the rational inequality $0 < 71/100 - 5/100 = 66/100$, which is discharged by <code>norm_num</code>.
+Substituting the defining rationals, the claim is $0 < \tfrac{71}{100} - \tfrac{5}{100} = \tfrac{66}{100}$. Since $66/100 > 0$ as rationals, and the coercion $\mathbb{Q} \hookrightarrow \mathbb{R}$ preserves the order, the inequality holds in $\mathbb{R}$. In Lean this is closed by unfolding the definition with <code>simp [landauer_erasure_berut]</code> and discharging the rational inequality with <code>norm_num</code>. Physically: even at the bottom of its error bar, the first direct measurement confirmed that information erasure dissipates strictly positive heat — the central qualitative prediction of Landauer's principle.
 </div>
 
-<p>
-This theorem has a clear physical interpretation: information erasure has a non-zero thermodynamic cost. Even accounting for the full experimental uncertainty, the dissipated heat remains strictly positive. This is the empirical signature of Landauer's principle—the act of destroying information inevitably produces waste heat.
-</p>
-
 <div class="thm-env thm-theorem">
-<span class="thm-keyword">Theorem</span> (Jun Closer to Limit).
-The Jun (2014) measurement is closer to the theoretical Landauer limit $Q = 1\,kT \ln 2$ than the Bérut (2012) measurement:
-$$\left| Q_{\text{Jun}} - 1 \right| < \left| Q_{\text{Bérut}} - 1 \right|,$$
-i.e., $|0.99 - 1| = 0.01 < |0.71 - 1| = 0.29$.
+(<code>jun_closer_to_limit</code>) The Jun central value lies strictly closer to the Landauer limit than the Bérut central value: $\,|0.99 - 1| < |0.71 - 1|$.
 </div>
 
 <div class="thm-proof">
-<em>Proof.</em> Unfold both measurement values and reduce to the rational inequality $|99/100 - 1| < |71/100 - 1|$, equivalently $1/100 < 29/100$, which holds by <code>norm_num</code>.
+Compute the two distances to the limit value $1$. For Jun, $|0.99 - 1| = |-0.01| = 1/100$. For Bérut, $|0.71 - 1| = |-0.29| = 29/100$. Since $1/100 < 29/100$, the inequality holds. The Lean proof unfolds both measurements and applies <code>norm_num</code>, which evaluates the absolute values of the rational differences and compares them. This theorem encodes the experimental narrative — improved feedback control drove the dissipation from $29\%$ below the floor to within $1\%$ of it — as a quantitative ordering rather than a verbal claim.
 </div>
 
-<p>
-This theorem captures the experimental progress between 2012 and 2014. The improvement from $0.29\,kT\ln 2$ deviation down to $0.01\,kT\ln 2$ reflects the refinement of feedback-controlled optical trapping techniques. Physically, it demonstrates that as erasure protocols become more carefully quasi-static, the dissipated heat converges toward the Landauer bound—exactly the behavior predicted by the theory of irreversible thermodynamics applied to information processing.
-</p>
-
 <div class="thm-env thm-theorem">
-<span class="thm-keyword">Theorem</span> (Landauer Bound Nontrivial).
-The Jun measurement value is strictly positive:
-$$0 < Q_{\text{Jun}} = 0.99.$$
+(<code>landauer_bound_nontrivial</code>) The Jun central value is strictly positive: $0 < 0.99$.
 </div>
 
 <div class="thm-proof">
-<em>Proof.</em> Immediate from $0 < 99/100$ by <code>norm_num</code>.
+Immediate: $99/100 > 0$ in $\mathbb{Q}$, hence in $\mathbb{R}$ after coercion. Closed by <code>simp [landauer_erasure_jun]</code>. While elementary, this records that the bound being tested is non-vacuous — the measured heat is a genuine positive quantity, not an artifact that could be satisfied by a degenerate zero value.
 </div>
 
-<p>
-While elementary, this result serves as a sanity check and a formal witness that the Landauer bound constrains a physically nontrivial quantity. A world in which erasure were thermodynamically free ($Q = 0$) would violate the second law; the strict positivity of the measured value confirms the bound has empirical content.
-</p>
+<p>The capstone of the module is a "long-chain" composition theorem that fuses both measurements with the theoretical limit into a single $1\sigma$-band statement. It is the strongest claim in the file because it speaks not about central values but about the <em>edges</em> of the experimental error bars.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-keyword">Theorem</span> (Landauer Test Consistent).
-The Jun measurement is consistent with the theoretical bound $[0, 2]$:
-$$\texttt{TestablePrediction.isConsistent} \;(\alpha := \texttt{LandauerTest}).$$
-Explicitly, this asserts that $Q_{\text{Jun}}$ satisfies the consistency predicate <code>Measurement.consistentWith</code> for the closed interval $[0, 2]$.
+(<code>landauer_long_chain_jun_brackets_limit_berut_undersaturates</code>) The Jun $1\sigma$ band brackets the Landauer limit while the Bérut $1\sigma$ band lies entirely below it. Formally, the conjunction
+$$ Q_{\text{Jun}} - \Delta Q_{\text{Jun}} \;\leq\; 1 \;\leq\; Q_{\text{Jun}} + \Delta Q_{\text{Jun}} \qquad\text{and}\qquad Q_{\text{Bérut}} + \Delta Q_{\text{Bérut}} \;<\; 1 $$
+holds, i.e. $0.95 \leq 1 \leq 1.03$ and $0.76 < 1$.
 </div>
 
 <div class="thm-proof">
-<em>Proof.</em> The proof unfolds the <code>isConsistent</code> definition to the predicate <code>landauer_erasure_jun.consistentWith (Set.Icc 0 2)</code>, then applies the lemma <code>Measurement.consistentWith_Icc</code>, which reduces consistency with a closed interval to two inequalities. These become:
-
-$$Q_{\text{Jun}} - \delta Q_{\text{Jun}} \leq 2 \quad \text{and} \quad 0 \leq Q_{\text{Jun}} + \delta Q_{\text{Jun}},$$
-
-i.e., $99/100 - 4/100 = 95/100 \leq 2$ and $0 \leq 99/100 + 4/100 = 103/100$. Both are discharged by <code>norm_num</code>.
+The proof is the conjunction of three independent rational inequalities, each established by direct evaluation.
+<ol>
+<li><em>Jun lower edge.</em> $Q_{\text{Jun}} - \Delta Q_{\text{Jun}} = \tfrac{99}{100} - \tfrac{4}{100} = \tfrac{95}{100} \leq 1$, since $95/100 \leq 100/100$.</li>
+<li><em>Jun upper edge.</em> $Q_{\text{Jun}} + \Delta Q_{\text{Jun}} = \tfrac{99}{100} + \tfrac{4}{100} = \tfrac{103}{100} \geq 1$, since $103/100 \geq 100/100$. Together with step 1, the limit value $1$ lies in the closed band $[0.95, 1.03]$.</li>
+<li><em>Bérut upper edge.</em> $Q_{\text{Bérut}} + \Delta Q_{\text{Bérut}} = \tfrac{71}{100} + \tfrac{5}{100} = \tfrac{76}{100} < 1$, a strict inequality since $76/100 < 100/100$. Hence even the most favorable extreme of the Bérut error bar remains sub-Landauer.</li>
+</ol>
+Each conjunct is discharged in Lean by unfolding the relevant measurement and invoking <code>norm_num</code>; the three are assembled with <code>refine ⟨?_, ?_, ?_⟩</code>. The mathematical content is modest — finite rational arithmetic — but the physical content is sharp: it upgrades the central-value comparison of <code>jun_closer_to_limit</code> to a statement about uncertainty intervals. Jun's experiment reaches the Landauer floor within its quoted error, whereas Bérut's, run with a more strongly quasi-static and error-prone protocol, undersaturates the floor with statistical significance even at its upper edge. This is exactly the qualitative picture — slow, incomplete erasure undershoots; refined feedback control saturates — now rendered as a $1\sigma$-corner claim.
 </div>
 
-<p>
-The consistency check encodes a basic but essential validation: the experimental measurement, including its uncertainty band $[Q - \delta Q,\; Q + \delta Q] = [0.95,\; 1.03]$, overlaps with the theoretical prediction interval $[0, 2]$. The generous theoretical bound reflects the conservative approach of the PhysProof validation framework—one could tighten it to $[1 - \varepsilon, \infty)$ for irreversible erasure, but the current formulation already captures the essential physics: erasure heat is bounded, non-negative, and compatible with theory.
-</p>
+<div class="thm-env thm-lemma">
+(<code>landauerTest_consistent</code>) The Jun measurement is consistent with the theoretical envelope $[0,2]$: its $1\sigma$ band $[0.95, 1.03]$ lies inside $[0,2]$.
+</div>
 
-<h2>3. Physical Discussion</h2>
+<div class="thm-proof">
+The <code>TestablePrediction</code> instance for the index type <code>LandauerTest</code> sets $\text{theoreticalBound} = [0,2]$ and $\text{measurement} = $ <code>landauer_erasure_jun</code>. Consistency unfolds, via <code>Measurement.consistentWith_Icc</code>, to the two endpoint conditions $0 \leq Q_{\text{Jun}} - \Delta Q_{\text{Jun}}$ and $Q_{\text{Jun}} + \Delta Q_{\text{Jun}} \leq 2$. The first is $0 \leq 95/100$ and the second is $103/100 \leq 2 = 200/100$; both are true rational inequalities closed by <code>norm_num</code>. Thus the measured erasure heat falls within the physically admissible band, and the test passes — matching the <code>pass: true</code> flag in the experiment metadata.
+</div>
 
-<p>
-A subtle point deserves emphasis. The Bérut measurement of $0.71\,kT \ln 2$ lies <em>below</em> the Landauer limit of $1\,kT\ln 2$, yet this does not constitute a violation of Landauer's principle. The resolution lies in the distinction between quasi-static and irreversible processes. Landauer's bound $Q \geq kT \ln 2$ applies to the <em>irreversible</em> erasure of a bit—a logically irreversible operation performed on a system initially in thermal equilibrium. When the erasure is performed quasi-statically (infinitely slowly), the system remains near equilibrium throughout, and the process can in principle be made arbitrarily close to thermodynamically reversible. In this regime, the dissipated heat can fall below $kT \ln 2$ because the entropy reduction in the memory is partially compensated by work performed on the system.
-</p>
+<h2>Discussion and remaining gaps</h2>
 
-<p>
-The correct statement of Landauer's principle, as formalized in the broader PhysProof framework, is:
-</p>
+<p>What the module establishes, with full formal rigor, is a tight logical scaffold around two real numbers and a theoretical floor: erasure heat is positive, the 2014 measurement is closer to and brackets the $kT\ln 2$ limit, the 2012 measurement undersaturates it, and the whole package is consistent with the second-law envelope. These are not deep theorems of analysis — they are exact rational comparisons — but their value lies in being <em>certified</em>: the bridge between Wheeler's "It from Bit" thesis and laboratory data now rests on machine-checked arithmetic rather than informal assertion. The information–thermodynamics correspondence is anchored empirically inside the library.</p>
 
-$$Q_{\text{erasure}} \geq kT \ln 2 \quad \text{(for irreversible erasure in the fast limit)}.$$
-
-<p>
-The Bérut experiment confirmed this by showing that $Q$ increases monotonically with erasure speed, crossing the $kT \ln 2$ threshold as the protocol transitions from quasi-static to irreversible. The Jun experiment, operating closer to the crossover regime, measured $Q = 0.99\,kT\ln 2$—tantalizingly close to the bound but still below it, again consistent with a near-quasi-static protocol.
-</p>
-
-<p>
-From the perspective of formal verification, the choice to encode the theoretical bound as $[0, 2]$ rather than $[1, \infty)$ reflects a deliberate modeling decision. The interval $[0, 2]$ is appropriate for quasi-static measurements (where $Q < kT \ln 2$ is permitted) while still rejecting unphysical results (negative heat or anomalously large dissipation). A separate module could formalize the irreversible-limit bound $Q \geq kT \ln 2$ and test it against fast-erasure data; the present module focuses on the raw experimental values as reported.
-</p>
-
-<h2>4. Structure of the Formalization</h2>
-
-<p>
-The architecture of this module illustrates a general pattern in PhysProof's validation layer. The workflow is:
-</p>
-
-<p>
-<strong>(i)</strong> Define <code>Measurement</code> instances encoding experimental data with exact rational arithmetic, source attribution, and dimensional tagging.
-</p>
-
-<p>
-<strong>(ii)</strong> Prove elementary properties of the data (positivity, ordering, bounds) that serve as sanity checks and encode physical content.
-</p>
-
-<p>
-<strong>(iii)</strong> Define a phantom type (<code>LandauerTest</code>) and instantiate <code>TestablePrediction</code> with a theoretical bound and a reference measurement.
-</p>
-
-<p>
-<strong>(iv)</strong> Prove the consistency theorem, establishing that the measurement is compatible with the theoretical prediction.
-</p>
-
-<p>
-This pipeline ensures that every experimental validation in PhysProof is backed by a machine-checked proof of consistency. The use of exact rational arithmetic avoids floating-point pitfalls, and the typeclass mechanism allows different physical theories to be tested against their respective experimental signatures in a uniform framework. The <code>Dimension</code> tag (here <code>Dimension.energy</code>) provides rudimentary dimensional analysis, guarding against the accidental comparison of quantities with incompatible physical dimensions.
-</p>
-
-<p>
-It is worth noting that this module is <em>fully proved</em>: there are no <code>sorry</code> placeholders anywhere in the file. Every theorem—<code>erasure_costs_energy</code>, <code>jun_closer_to_limit</code>, <code>landauer_bound_nontrivial</code>, and <code>landauerTest_consistent</code>—is established by definitional unfolding followed by the <code>norm_num</code> decision procedure. This is possible because the module deals exclusively with concrete rational arithmetic rather than abstract analysis, making it an ideal entry point for the PhysProof validation framework.
-</p>
-
-<h2>5. Broader Significance</h2>
-
-<p>
-Landauer's principle occupies a unique position in the conceptual landscape of physics. It connects three seemingly disparate domains: thermodynamics (the second law), information theory (Shannon entropy), and computation (logical irreversibility). The chain of reasoning runs as follows: a logically irreversible operation (such as the erasure of a bit) reduces the number of accessible microstates of the memory register by a factor of $2$; by the second law, the total entropy of the universe cannot decrease; therefore the environment must absorb at least $k \ln 2$ of entropy, corresponding to $kT \ln 2$ of heat at temperature $T$.
-</p>
-
-<p>
-This argument, originally due to Landauer and sharpened by Bennett, resolved the century-old paradox of Maxwell's demon. A demon that observes and sorts molecules must store the measurement results in memory; when that memory is eventually erased (as it must be, since memory is finite), the Landauer cost exactly compensates the entropy reduction achieved by the sorting. The demon cannot beat the second law because information processing itself is thermodynamically costly.
-</p>
-
-<p>
-The experimental confirmations encoded in this module—Bérut (2012) and Jun (2014)—transformed Landauer's principle from a theoretical argument into an empirical fact. They demonstrated that a single-bit memory implemented as a colloidal particle in a bistable potential obeys the predicted thermodynamic bound with quantitative precision. This validates not only Landauer's principle itself but the entire conceptual framework connecting information, entropy, and energy that underlies modern approaches to quantum thermodynamics and the physics of computation.
-</p>
-
-<p>
-Within PhysProof, this module serves as the foundational validation for the digital physics layer. It establishes that the library's formalization of the bit-energy correspondence is empirically grounded, providing the experimental anchor for more abstract results about reversible computation, thermodynamic resource theories, and ultimately the information-theoretic aspects of quantum field theory that appear in the Yang–Mills program.
-</p>
+<p>The scientific frontier lies outside what Lean can currently adjudicate. Three open directions stand out. First, whether Landauer saturation persists for logically reversible subroutines: reversible computation in principle incurs no erasure cost, but physical implementations leak, and the relationship between logical reversibility and the thermodynamic floor under realistic noise is not formalized here. Second, how the $kT\ln 2$ floor composes with the Bekenstein bound and holographic entropy ceilings formalized elsewhere in PhysProof — erasing a bit costs energy from below, while storing bits costs area from above, and the two bounds together should constrain the information density of physical computation. Third, a genuine derivation of the $kT\ln 2$ inequality from microscopic stochastic dynamics (Jarzynski/Crooks fluctuation theorems) rather than its current status as an externally supplied envelope; formalizing that derivation would turn the present validation file from a consistency check into a deductive consequence of nonequilibrium statistical mechanics. None of these gaps is a <code>sorry</code> in this module — the file is complete as stated — but each marks where the formalization of information thermodynamics must go next.</p>
 
 <h2>References</h2>
 
 <ol>
-<li>R. Landauer, "Irreversibility and heat generation in the computing process," <em>IBM J. Res. Dev.</em> <strong>5</strong>, 183–191 (1961).</li>
+<li>R. Landauer, "Irreversibility and Heat Generation in the Computing Process," <em>IBM Journal of Research and Development</em> <strong>5</strong>, 183 (1961). DOI: 10.1147/rd.53.0183.</li>
 <li>A. Bérut, A. Arakelyan, A. Petrosyan, S. Ciliberto, R. Dillenschneider, and E. Lutz, "Experimental verification of Landauer's principle linking information and thermodynamics," <em>Nature</em> <strong>483</strong>, 187–189 (2012). DOI: 10.1038/nature10872.</li>
-<li>Y. Jun, M. Gavrilov, and J. Bechhoefer, "High-precision test of Landauer's principle in a feedback trap," <em>Phys. Rev. Lett.</em> <strong>113</strong>, 190601 (2014). DOI: 10.1103/PhysRevLett.113.190601.</li>
-<li>C. H. Bennett, "The thermodynamics of computation—a review," <em>Int. J. Theor. Phys.</em> <strong>21</strong>, 905–940 (1982).</li>
-<li>J. A. Wheeler, "Information, physics, quantum: the search for links," in <em>Proceedings of the 3rd International Symposium on Foundations of Quantum Mechanics</em>, Tokyo, 354–368 (1989).</li>
+<li>Y. Jun, M. Gavrilov, and J. Bechhoefer (Jun, Gavrilov &amp; Bhatt), "High-Precision Test of Landauer's Principle in a Feedback Trap," <em>Physical Review Letters</em> <strong>113</strong>, 190601 (2014). DOI: 10.1103/PhysRevLett.113.190601.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

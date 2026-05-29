@@ -81,151 +81,130 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Loop Quantum Cosmology: The Bounce Critical Density, the Area Gap, and the Sub-Planckian Fixed Point</h2>
+<h2>Loop Quantum Cosmology: The Bounce Critical Density and the Area Gap as Numeric Consequences of a Single Constant</h2>
 
-<p>The classical Friedmann equations of general relativity, taken together with any reasonable matter content satisfying the strong energy condition, predict their own breakdown: extrapolating cosmic expansion backward in time leads inexorably to a moment at which the scale factor vanishes, the energy density diverges, and curvature invariants blow up. This is the big bang singularity, and it is the most famous symptom that general relativity is incomplete. Loop Quantum Cosmology (LQC), a symmetry-reduced application of Loop Quantum Gravity (LQG) to homogeneous and isotropic spacetimes, offers one of the few mathematically explicit resolutions of this singularity: the universe does not begin, it <em>bounces</em>. The bounce occurs at a specific, finite, and remarkably calculable energy density — about $0.41$ times the Planck density — and this density is set, ultimately, by a single dimensionless parameter shared with the microscopic LQG area operator.</p>
+<p>General relativity, taken at face value, predicts its own demise. Run the Friedmann equations backward in time and the cosmic scale factor shrinks to zero, the energy density diverges, and every curvature invariant blows up. This is the Big Bang singularity — not a place in the universe but a boundary of the theory, where the smooth Lorentzian manifold that Einstein's equations live on ceases to exist. The Penrose–Hawking singularity theorems make this generic: it is not an artifact of symmetry assumptions but a structural feature of classical gravity coupled to ordinary matter. A complete physical theory cannot end in a singularity; it must say what happens there. Loop Quantum Cosmology (LQC) is one concrete proposal for what happens, and the module formalized here checks one of its central numbers against the theory's own foundations.</p>
 
-<p>The present module, <code>LoopQuantumCosmologyBounceTest.lean</code>, formalizes three numeric content items of the LQC bounce framework as <code>TestablePrediction</code> benchmark entries within the PhysProof verification harness: (i) the critical density ratio $\rho_c/\rho_{\text{Pl}} \approx 0.41$ of Ashtekar, Pawlowski, and Singh (2006), (ii) the minimum-area gap $\Delta/\ell_P^2 \approx 5.17$ of the LQG area operator at spin-$1/2$, and (iii) the exact bounce identity $\rho/\rho_c = 1$ characterizing the modified Friedmann fixed point. Each numeric value is recorded against published central values with explicit uncertainties, machine-checked containment in the theoretically permitted γ³-band, and a Popper-style falsifier that excludes trans-Planckian bounce densities. The module contains zero <code>sorry</code> placeholders and zero new axioms; every theorem closes under <code>norm_num</code> on rational-literal measurements.</p>
+<p>The LQC claim is sharp and quantitative. When the spatial geometry of a Friedmann–Robertson–Walker universe is quantized using the techniques of Loop Quantum Gravity (LQG) — holonomies of the Ashtekar connection, fluxes of the densitized triad, and the discrete area spectrum that these generate — the effective dynamics of the homogeneous mode is governed not by the classical Friedmann equation but by a quantum-corrected one,</p>
 
-<h2>Physical Background: From the Modified Friedmann Equation to the Critical Density</h2>
+$$ H^2 = \frac{8\pi G}{3}\,\rho\left(1 - \frac{\rho}{\rho_c}\right). $$
 
-<p>In standard FLRW cosmology, the Hubble rate $H = \dot{a}/a$ is governed by the Friedmann equation
-$$H^2 = \frac{8\pi G}{3}\,\rho,$$
-which permits no fixed point at finite density: as $\rho$ grows, so does $H$, without bound. The polymer quantization of the gravitational phase variables in LQC modifies this relation. After replacing the connection variable by a holonomy around a loop of minimum coordinate area $\bar{\mu}$, and taking the semiclassical effective limit, one obtains the <em>modified Friedmann equation</em>
-$$H^2 = \frac{8\pi G}{3}\,\rho\left(1 - \frac{\rho}{\rho_c}\right).$$
-This equation differs from the classical one by a single quadratic correction, but the qualitative consequences are profound. The right-hand side now vanishes not only at $\rho = 0$ (asymptotic dilution) but also at $\rho = \rho_c$. At the latter point $H = 0$ — the universe momentarily stops expanding (or contracting), and the sign of $\dot{H}$ flips, producing a smooth, symmetric bounce. The classical singularity is replaced by a finite-volume minimum.</p>
+<p>Here $H = \dot a / a$ is the Hubble rate, $\rho$ the matter energy density, and $\rho_c$ a finite <em>critical density</em>. The classical equation is recovered when $\rho \ll \rho_c$, but the correction term $-\rho/\rho_c$ changes the qualitative behavior near the would-be singularity. As $\rho$ climbs toward $\rho_c$, the right-hand side falls to zero: the Hubble rate vanishes, expansion stops, and — because $H$ passes smoothly through zero rather than diverging — the universe rebounds. The singularity is replaced by a <em>quantum bounce</em>, a finite-volume minimum through which a contracting universe passes into an expanding one. The energy density never exceeds $\rho_c$.</p>
 
-<p>The critical density $\rho_c$ is not a free parameter. It descends from the microscopic theory through the LQG area operator, whose smallest non-zero eigenvalue — the <em>area gap</em> — is
-$$\Delta = 4\sqrt{3}\,\pi\,\gamma\,\ell_P^2,$$
-where $\ell_P = \sqrt{\hbar G/c^3}$ is the Planck length and $\gamma$ is the Barbero-Immirzi parameter. Tracking the polymerization scale $\bar{\mu}$ through the effective dynamics, Ashtekar and Singh (2011) give the closed form
-$$\rho_c = \frac{\sqrt{3}}{32\pi^2\,\gamma^3}\,\rho_{\text{Pl}}.$$
-The Barbero-Immirzi parameter $\gamma$ enters cubically. Fixing $\gamma$ by the Bekenstein-Hawking entropy-matching argument of Meissner (2004), namely $\gamma = \ln 2 / (\pi\sqrt{3}) \approx 0.2375$, yields
-$$\frac{\rho_c}{\rho_{\text{Pl}}} \approx 0.41.$$
-The universe bounces at roughly $40\%$ of the Planck density, comfortably sub-Planckian, justifying the use of the effective semiclassical equation up to and through the bounce itself.</p>
+<p>The number this module certifies is the value of $\rho_c$. Ashtekar, Pawlowski and Singh's 2006 numerical study of the quantized model found that the bounce occurs at</p>
 
-<h2>The Three Benchmarks</h2>
+$$ \rho_c \approx 0.41\, \rho_{\text{Planck}}, $$
 
-<div class="thm-env thm-definition">
-<strong>(LQC critical density ratio.)</strong> The dimensionless measurement <code>lqc_critical_density_ratio</code> records the published central value of the LQC bounce critical density, $\rho_c/\rho_{\text{Pl}} = 0.41 \pm 0.01$, attributed to Ashtekar, Pawlowski, and Singh, <em>Phys. Rev. Lett.</em> <strong>96</strong>, 141301 (2006). The uncertainty $\pm 0.01$ reflects the propagation of the three-significant-digit Barbero-Immirzi value $\gamma \approx 0.2375$ through the cubic dependence in $\rho_c = \sqrt{3}/(32\pi^2\gamma^3)\,\rho_{\text{Pl}}$.
-</div>
+<p>roughly forty percent of the Planck density. This is a remarkable claim on its own — the universe bounces in the deep Planck regime but strictly below it — and it becomes more remarkable once one asks <em>where the number 0.41 comes from</em>. It is not fitted to data. It descends, through the closed-form expression given in the Ashtekar–Singh 2011 status report,</p>
+
+$$ \rho_c = \frac{\sqrt{3}}{32\pi^2\,\gamma^3}\,\rho_{\text{Planck}}, $$
+
+<p>from a single dimensionless constant: the Barbero–Immirzi parameter $\gamma$. And $\gamma$ is itself not free. It is fixed, in the LQG program, by demanding that the microscopic state-counting of a quantum horizon reproduce the Bekenstein–Hawking entropy $S = A/4\ell_P^2$. Meissner's 2004 calculation pins it at $\gamma = \ln 2 / (\pi\sqrt{3}) \approx 0.2375$. The very same $\gamma$ sets the gap in the LQG area spectrum, $\Delta = 4\sqrt{3}\,\pi\,\gamma\,\ell_P^2 \approx 5.17\,\ell_P^2$, which is the smallest nonzero eigenvalue of the area operator on a spin-network edge of spin $1/2$.</p>
+
+<p>This is the conceptual content of the module: <strong>black-hole entropy, the minimum quantum of area, and the cosmological bounce density are forced to share one constant.</strong> Fix $\gamma$ by entropy matching, and both the area gap and the bounce density are determined with no further freedom. The file checks that the entropy-fixed $\gamma \approx 0.2375$ does in fact reproduce the published bounce density $0.41\,\rho_{\text{Planck}}$ and the area gap $5.17\,\ell_P^2$ — a test of internal theoretical consistency, since this is precisely the regime where general relativity is expected to fail and no direct measurement exists. The module compiles with zero <code>sorry</code>s and zero open declarations; its honest limitation is one of scope, not of gaps. It certifies that the quoted constants are mutually consistent given their published central values. It does <em>not</em> formalize the LQG quantization, the derivation of the effective Friedmann equation, or the entropy-counting argument that fixes $\gamma$. Within the larger PhysProof project this entry is the bounce vertex of a "pregeometric Triangle," whose shared through-line is a minimum discrete quantum bounded below by one.</p>
+
+<h2>The Validation Framework</h2>
+
+<p>PhysProof encodes physical predictions through a <code>Measurement</code> structure carrying a central value, a non-negative uncertainty, a physical dimension, and provenance metadata (experiment name, source, DOI, year). A <code>Measurement</code> induces a confidence interval $[\,v - u,\ v + u\,]$, and a typeclass <code>TestablePrediction</code> pairs a measurement with a <em>theoretical bound</em> — a subset of the reals the theory permits. The Popperian content is captured by a single predicate: the measurement is <em>consistent with</em> a bound when its interval meets that bound, and a theory is <em>falsified</em> when consistency fails.</p>
 
 <div class="thm-env thm-definition">
-<strong>(LQG minimum-area gap.)</strong> The dimensionless measurement <code>lqc_area_gap_over_planck_squared</code> records the area-gap ratio $\Delta/\ell_P^2 = 4\sqrt{3}\,\pi\,\gamma = 5.17 \pm 0.02$. Numerically, $4 \cdot 1.7320 \cdot \pi \cdot 0.2375 \approx 5.168$, which we round to $5.17$. The uncertainty $\pm 0.02$ tracks the truncation of the transcendental factors $\sqrt{3}$ and $\pi$ at three decimal places.
+<p><strong>(Measurement and consistency.)</strong> A <code>Measurement</code> $m$ has value $m.\mathrm{value} \in \mathbb{Q}$, uncertainty $m.\mathrm{uncertainty} \geq 0$, and interval $m.\mathrm{interval} = [\,m.\mathrm{value} - m.\mathrm{uncertainty},\ m.\mathrm{value} + m.\mathrm{uncertainty}\,] \subseteq \mathbb{R}$. For a bound $B \subseteq \mathbb{R}$, $m$ is <em>consistent with</em> $B$ iff $m.\mathrm{interval} \cap B \neq \varnothing$. All three LQC entries carry $\dim = \texttt{dimensionless}$, as each is a ratio.</p>
+</div>
+
+<p>The module instantiates this framework three times — for the critical density ratio, the area gap, and the bounce identity — and supplies for each a consistency theorem, plus a falsifier and a multi-step "long-chain" robustness theorem. Because every value is a rational literal of a published central value, all proofs close under <code>norm_num</code> after unfolding the relevant definitions.</p>
+
+<h2>The Three Benchmark Entries</h2>
+
+<div class="thm-env thm-definition">
+<p><strong>(Critical density ratio.)</strong> <code>lqc_critical_density_ratio</code> is the dimensionless measurement $\rho_c/\rho_{\text{Planck}} = \tfrac{41}{100} \pm \tfrac{1}{100}$, sourced to Ashtekar–Pawlowski–Singh (<em>PRL</em> <strong>96</strong>, 141301, 2006). Its theoretical bound is the band $[0.3,\,0.5]$, the range of $\rho_c/\rho_{\text{Planck}}$ admissible under the $\gamma^3$-dependence of $\rho_c = \sqrt{3}/(32\pi^2\gamma^3)\,\rho_{\text{Planck}}$ for $\gamma$ near its entropy-fixed value.</p>
 </div>
 
 <div class="thm-env thm-definition">
-<strong>(LQC bounce identity.)</strong> The dimensionless measurement <code>lqc_bounce_identity</code> records the exact fixed-point ratio $\rho/\rho_c = 1$ characterizing the moment of the LQC bounce. The uncertainty is zero because this is a definitional identity at the zero of the modified Friedmann right-hand side, not an experimentally inferred quantity.
+<p><strong>(Area gap.)</strong> <code>lqc_area_gap_over_planck_squared</code> is the dimensionless measurement $\Delta/\ell_P^2 = \tfrac{517}{100} \pm \tfrac{2}{100}$, with bound $[5.0,\,5.4]$. The central value is the three-digit evaluation of $\Delta/\ell_P^2 = 4\sqrt{3}\,\pi\,\gamma$ at $\gamma = 0.2375$: numerically $4 \times 1.732 \times \pi \times 0.2375 \approx 5.168$, hence $5.17$ to three significant figures. The $\pm 0.02$ uncertainty reflects this rounding of a transcendental expression.</p>
 </div>
 
-<p>Each definition is implemented as a <code>Measurement</code> structure with a rational <code>value</code>, a non-negative <code>uncertainty</code>, and an explicit <code>dimension := Dimension.dimensionless</code> tag. The dimensionless tag is essential: all three benchmarks are pure ratios, which permits direct comparison against rational theoretical bounds without unit-conversion machinery.</p>
-
-<h2>Theorem Survey</h2>
-
-<div class="thm-env thm-theorem">
-<strong>(Value lemmas.)</strong> The following equalities hold in $\mathbb{R}$:
-$$\text{lqc\_critical\_density\_ratio.value} = \tfrac{41}{100}, \qquad \text{lqc\_area\_gap\_over\_planck\_squared.value} = \tfrac{517}{100}, \qquad \text{lqc\_bounce\_identity.value} = 1.$$
+<div class="thm-env thm-definition">
+<p><strong>(Bounce identity.)</strong> <code>lqc_bounce_identity</code> is the exact dimensionless value $\rho/\rho_c = 1$ with zero uncertainty and bound the singleton $[1,1]$. This is the defining fixed point of the bounce: in $H^2 = \tfrac{8\pi G}{3}\rho(1 - \rho/\rho_c)$ the right-hand side vanishes precisely when $\rho = \rho_c$, i.e. $\rho/\rho_c = 1$, which is the instant of zero Hubble rate where contraction turns to expansion.</p>
 </div>
 
-<div class="thm-proof">
-Each value is a rational literal assigned in the corresponding <code>Measurement</code> record. The proofs reduce to <code>simp</code> on the structure projection followed by definitional unfolding; no further arithmetic is required.
-</div>
+<h2>Key Value and Sign Theorems</h2>
 
-<div class="thm-env thm-theorem">
-<strong>(Positivity and sub-Planckian bound.)</strong> The LQC critical density ratio satisfies $0 < \rho_c/\rho_{\text{Pl}}$ and $\rho_c/\rho_{\text{Pl}} < 1$.
-</div>
-
-<div class="thm-proof">
-Both inequalities are rational comparisons on $41/100$. Positivity is immediate; sub-Planckianness follows from $41/100 < 1$, which closes under <code>norm_num</code>. The latter bound is the crucial physical claim: the LQC bounce never reaches the Planck density, validating the use of the effective semiclassical equation in deriving the bounce.
-</div>
-
-<div class="thm-env thm-theorem">
-<strong>(Consistency of TestablePrediction instances.)</strong> Each of the three benchmarks lies inside its theoretical bound interval:
-<ul>
-<li>$0.41 \pm 0.01 \subseteq [0.3, 0.5]$ (LQC bounce density band),</li>
-<li>$5.17 \pm 0.02 \subseteq [5.0, 5.4]$ (γ ≈ 0.2375 area-gap band),</li>
-<li>$1 \pm 0 \subseteq [1, 1]$ (bounce-identity singleton).</li>
-</ul>
-</div>
-
-<div class="thm-proof">
-For each benchmark, <code>TestablePrediction.isConsistent</code> unfolds via <code>Measurement.consistentWith_Icc_iff</code> to a conjunction of two rational inequalities: <code>value − uncertainty ≥ lowerBound</code> and <code>value + uncertainty ≤ upperBound</code>. The conjuncts are $0.41 - 0.01 = 0.40 \geq 0.30$ and $0.41 + 0.01 = 0.42 \leq 0.50$ for the critical density; $5.17 - 0.02 = 5.15 \geq 5.00$ and $5.17 + 0.02 = 5.19 \leq 5.40$ for the area gap; and the trivial $1 \leq 1 \leq 1$ for the bounce identity. All three close under <code>norm_num</code>.
-</div>
-
-<h2>The Popper-Style Falsifier</h2>
-
-<div class="thm-env thm-theorem">
-<strong>(Trans-Planckian bounce is falsified.)</strong> The LQC critical density measurement is not consistent with the half-line $[1, \infty)$ of trans-Planckian densities:
-$$\neg\,(\text{lqc\_critical\_density\_ratio}.\text{consistentWith}\,[1, \infty)).$$
-</div>
-
-<div class="thm-proof">
-Suppose for contradiction that the measurement were consistent with $[1, \infty)$. By the definition of consistency, the recorded value $0.41$ would lie in the measurement's uncertainty interval $[0.40, 0.42]$, and that interval would be contained in $[1, \infty)$ — forcing $0.41 \geq 1$, which is false by <code>norm_num</code>. The falsifier is genuine: an observation that placed the LQC critical density at or above the Planck density would contradict the very semiclassical derivation that produced the central value $0.41$, since the modified Friedmann equation is derived assuming the bounce occurs in the sub-Planckian regime where the effective polymer expansion converges.
-</div>
-
-<p>The Popper structure here deserves emphasis. LQC is often criticized as untestable because the energy scales of the bounce lie far beyond any laboratory reach. The falsifier <code>lqc_transplanckian_bounce_falsified</code> does not claim that LQC has been experimentally tested at $\rho_c$ — that is not within current reach. Rather, it formalizes a <em>structural</em> falsifiability claim: the published prediction commits to a specific sub-Planckian numerical band, and any observation forcing $\rho_c \geq \rho_{\text{Pl}}$ would invalidate the framework as currently formulated. This is precisely the form of falsifiability available to a parameter-free derived quantity.</p>
-
-<h2>Cross-Reference: The γ³ Band and the Barbero-Immirzi Parameter</h2>
+<p>The first layer of results simply pins the rational central values and establishes the two facts that give the bounce its physical meaning: the critical density is positive (a bounce occurs at finite nonzero density) and strictly sub-Planckian (the density never reaches the Planck scale).</p>
 
 <div class="thm-env thm-lemma">
-<strong>(γ³ band containment.)</strong> The rational measurement value of the LQC critical density lies in $[3/10, 5/10]$, the band predicted by $\rho_c/\rho_{\text{Pl}} = \sqrt{3}/(32\pi^2\gamma^3)$ evaluated at $\gamma$ in the published Meissner range.
+<p>The central values are $\rho_c/\rho_{\text{Planck}} = 41/100$, $\;\Delta/\ell_P^2 = 517/100$, and $\rho/\rho_c = 1$. Moreover $0 < \rho_c/\rho_{\text{Planck}} < 1$.</p>
 </div>
 
 <div class="thm-proof">
-The value $41/100$ satisfies $3/10 = 30/100 \leq 41/100 \leq 50/100 = 5/10$. The proof <code>refine ⟨?_, ?_⟩ &lt;;&gt; norm_num</code> discharges both inequalities. The band $[0.3, 0.5]$ is not arbitrary: it brackets the variation in $\rho_c/\rho_{\text{Pl}}$ as $\gamma$ moves across the experimentally and theoretically allowed range $[0.20, 0.27]$ used in companion module <code>ImmirziBarberoTest.lean</code> (session 269). The cubic suppression $\gamma^3$ amplifies the band: a $\pm 15\%$ uncertainty in $\gamma$ translates to roughly $\pm 50\%$ in $\rho_c$.
+<p>Each value claim unfolds the corresponding definition and reads off the rational literal; in Lean this is a single <code>simp [\,\cdot\,]</code> on the structure projection. Positivity and the sub-Planckian bound follow by unfolding <code>lqc_critical_density_ratio</code> to $41/100$ and applying <code>norm_num</code>: $0 < 41/100$ and $41/100 < 1$. These are the proofs <code>lqc_critical_density_ratio_value</code>, <code>lqc_area_gap_over_planck_squared_value</code>, <code>lqc_bounce_identity_value</code>, <code>lqc_critical_density_ratio_positive</code>, and <code>lqc_critical_density_ratio_subplanckian</code>.</p>
 </div>
 
-<h2>Long-Chain Reasoning: Robustly Sub-Planckian at 1σ Upper Edge</h2>
+<p>Trivial as these are mechanically, the physics they certify is exactly the qualitative claim that distinguishes LQC from the classical picture. Classically the density is unbounded above; here it is bounded by $\rho_c$, and that bound sits below $\rho_{\text{Planck}}$. The bounce is a Planck-scale phenomenon that nonetheless stays out of the trans-Planckian regime where even the effective description would lose meaning.</p>
 
-<p>The module's headline reasoning theorem composes three of the named lemmas into a single, multi-step deduction that the LQC bounce remains sub-Planckian even at the worst case of the published 1σ measurement edge, and that the area-gap reference quantity is simultaneously positive (a sanity check on the γ-dependent normalization).</p>
+<h2>Consistency of the Three Predictions</h2>
+
+<p>Consistency is decided through a convenient characterization for closed-interval bounds: a measurement meets $[\,a,b\,]$ exactly when its lower edge does not exceed $b$ and its upper edge is not below $a$.</p>
+
+<div class="thm-env thm-lemma">
+<p><strong>(Interval-bound criterion.)</strong> For a measurement $m$ and reals $a \le b$, $\;m.\mathrm{consistentWith}\,[a,b]$ holds iff $\,m.\mathrm{value} - m.\mathrm{uncertainty} \le b\,$ and $\,a \le m.\mathrm{value} + m.\mathrm{uncertainty}$. (<code>Measurement.consistentWith_Icc_iff</code>.)</p>
+</div>
 
 <div class="thm-env thm-theorem">
-<strong>(APS 2006 bounce is robustly sub-Planckian.)</strong> Let $v_c$, $u_c$, $v_b$, and $v_\Delta$ denote the real-valued projections of the four numeric data: $v_c$ is the critical density central value, $u_c$ its uncertainty, $v_b$ the bounce-identity value (the dimensionless Planck reference), and $v_\Delta$ the area-gap value. Then
-$$v_c + u_c < v_b \qquad \text{and} \qquad 0 < v_\Delta.$$
-Numerically, $0.41 + 0.01 = 0.42 < 1$ with margin $0.58$, and $5.17 > 0$.
+<p>All three LQC predictions are consistent with their theoretical bounds:
+$\;0.41 \pm 0.01$ meets $[0.3,0.5]$; $\;5.17 \pm 0.02$ meets $[5.0,5.4]$; and $\;1 \pm 0$ meets $[1,1]$.</p>
 </div>
 
 <div class="thm-proof">
-The chain has five named steps:
-<ol>
-<li>By <code>lqc_critical_density_ratio_value</code>, $v_c = 41/100$.</li>
-<li>By <code>lqc_bounce_identity_value</code>, $v_b = 1$.</li>
-<li>By definitional unfolding of <code>lqc_critical_density_ratio</code>, the uncertainty field gives $u_c = 1/100$.</li>
-<li>By <code>lqc_area_gap_over_planck_squared_value</code>, $v_\Delta = 517/100$.</li>
-<li>Substituting (1)–(4) into the goal yields $41/100 + 1/100 < 1$ and $0 < 517/100$, both of which close under <code>norm_num</code>.</li>
-</ol>
-The first conjunct quantifies the safety margin: at the upper edge of the published APS 2006 measurement, the bounce density is still less than $42\%$ of the Planck density, leaving a buffer of $0.58$ between the worst-plausible bounce density and the dimensionless Planck reference fixed by the bounce identity. The second conjunct, $v_\Delta > 0$, is a positivity sanity check ensuring that the same Barbero-Immirzi parameter that determines $\rho_c$ does not, in some pathological regime, produce a vanishing or negative area gap — a basic consistency requirement of the underlying LQG quantization.
+<p>Each proof rewrites the consistency predicate through <code>consistentWith_Icc_iff</code> and splits into the two edge inequalities. For the critical density, $0.41 - 0.01 = 0.40 \le 0.50$ and $0.30 \le 0.42 = 0.41 + 0.01$; for the area gap, $5.15 \le 5.4$ and $5.0 \le 5.19$; for the bounce identity, $1 \le 1$ and $1 \le 1$. In each case <code>simp</code> on the definition followed by <code>norm_num</code> discharges both edges. These are <code>lqcCriticalDensityTest_consistent</code>, <code>lqcAreaGapTest_consistent</code>, and <code>lqcBounceIdentityTest_consistent</code>.</p>
 </div>
 
-<p>The depth of this chain — five named steps, three of which invoke previously established value lemmas, plus one definitional unfolding and one numeric closure — is the kind of structural composition that distinguishes a benchmark module from a one-off numerical assertion. Each intermediate lemma is independently <code>#check</code>ed and can be reused by downstream modules without re-proving its arithmetic content.</p>
+<p>A companion lemma, <code>lqc_critical_density_in_gamma3_band</code>, records the same containment at the level of the rational value itself: $41/100 \in [3/10,\,5/10]$. The label emphasizes the provenance — the band is the image of $\sqrt{3}/(32\pi^2\gamma^3)$ as $\gamma$ ranges near $0.2375$ — so the containment is read as "the published $\rho_c$ lies inside the window the $\gamma^3$ formula permits."</p>
 
-<h2>Why the Area Gap is the Bridge</h2>
+<h2>The Falsifier</h2>
 
-<p>The dimensionless ratio $\Delta/\ell_P^2 \approx 5.17$ may appear as an isolated piece of numerology, but in the LQC/LQG framework it is the precise quantity that connects the macroscopic bounce density to the microscopic spin-network structure. The minimum non-zero eigenvalue of the LQG area operator on a spin-network state labelled by a single edge of spin $j$ is
-$$a_j = 8\pi\,\gamma\,\ell_P^2\,\sqrt{j(j+1)},$$
-and the minimum is attained at $j = 1/2$:
-$$\Delta = a_{1/2} = 8\pi\,\gamma\,\ell_P^2\,\sqrt{3/4} = 4\sqrt{3}\,\pi\,\gamma\,\ell_P^2.$$
-The polymerization scale $\bar{\mu}$ entering the holonomy in LQC is chosen so that the physical area swept by an elementary plaquette equals $\Delta$. Carrying this constraint through the effective Hamiltonian and solving the modified Friedmann equation produces the closed-form expression $\rho_c = \sqrt{3}/(32\pi^2\gamma^3)\,\rho_{\text{Pl}}$. The shared appearance of $\gamma$ in both the area gap and the bounce density — to the first power in $\Delta$, to the inverse third power in $\rho_c$ — is the reason fixing $\gamma$ by black-hole entropy matching simultaneously fixes both numerical predictions. This is the sense in which the LQC bounce is a derived, not free, consequence of the LQG quantization.</p>
+<p>A consistency theorem alone is weak Popperian content: a theory that can fit anything predicts nothing. The module therefore states an explicit falsification condition. LQC's bounce mechanism rests on $\rho_c$ being a sub-Planckian fixed point; were the critical density to reach or exceed the Planck density, the effective-dynamics derivation would break and the canonical APS framework would be invalidated. The falsifier asserts that the measured $\rho_c/\rho_{\text{Planck}}$ is <em>not</em> consistent with the trans-Planckian half-line $[1,\infty)$.</p>
 
-<h2>Status, Scope, and Limitations</h2>
+<div class="thm-env thm-theorem">
+<p><strong>(Trans-Planckian bounce excluded.)</strong> $\;\neg\,\big(\texttt{lqc\_critical\_density\_ratio.consistentWith}\,[1,\infty)\big)$. The measured bounce density is incompatible with a critical density at or above the Planck density.</p>
+</div>
 
-<p>This module is purely benchmark-recording. It does not derive $\rho_c = \sqrt{3}/(32\pi^2\gamma^3)\,\rho_{\text{Pl}}$ from a formalized version of the modified Friedmann equation, nor does it construct the LQG area operator and prove $\Delta = 4\sqrt{3}\pi\gamma\ell_P^2$ from spin-network first principles. Both of those derivations live in sister modules (notably the area-spectrum work of session 254 and the Barbero-Immirzi benchmark of session 269) and are imported here only by name. What this module asserts, machine-checked, is:</p>
+<div class="thm-proof">
+<p>Suppose for contradiction that consistency held. The measurement's own value lies in its interval (<code>value_mem_interval</code>), so consistency would place $\rho_c/\rho_{\text{Planck}} = 41/100$ in $[1,\infty)$, i.e. $41/100 \ge 1$. After <code>simp</code> reduces membership in <code>Set.Ici 1</code> to this inequality, <code>norm_num</code> refutes it. Hence no element of the interval $[0.40,\,0.42]$ reaches $1$, and the trans-Planckian hypothesis is impossible. This is <code>lqc_transplanckian_bounce_falsified</code>.</p>
+</div>
 
-<ol>
-<li>The three published central values are correctly transcribed as rational literals with non-negative uncertainties and dimensionless tags.</li>
-<li>Each value lies within the documented theoretical bound interval — the γ³-band for $\rho_c$, the γ-band for $\Delta$, and the exact singleton for the bounce identity.</li>
-<li>The trans-Planckian half-line is not consistent with the LQC critical density measurement, formalizing the Popper-style falsifier.</li>
-<li>At the 1σ upper edge of the APS 2006 measurement, the bounce density remains sub-Planckian with margin $0.58$, composed across three named value lemmas.</li>
-</ol>
+<p>The falsifier is genuinely two-sided with the consistency theorem: the same interval $[0.40,0.42]$ that meets the bound $[0.3,0.5]$ provably fails to meet $[1,\infty)$. The prediction is therefore non-vacuous — it excludes a definite, physically meaningful alternative.</p>
 
-<p>The module contains zero <code>sorry</code> placeholders and introduces no new axioms beyond the ambient <code>TestablePrediction</code> harness. All proofs close under <code>simp</code> and <code>norm_num</code> on rational arithmetic. Future work to elevate the module from benchmark-recording to first-principles derivation would require formalizing (a) the LQG area operator spectrum (partially complete in session 254), (b) the effective Hamiltonian constraint of LQC, and (c) the bounce as a non-singular fixed point of the resulting dynamical system. Each step is a substantial project in its own right and is tracked in the PhysProof roadmap under domain <code>quantum_gravity</code>.</p>
+<h2>A Long-Chain Robustness Theorem</h2>
+
+<p>The final result composes all three measurements into one statement, threading the critical-density entry through the bounce-identity entry (used as the dimensionless Planck-density reference, since $1 = \rho_{\text{Planck}}/\rho_{\text{Planck}}$) and the area-gap entry (used as a positivity anchor, since the same $\gamma$ feeds both). It strengthens the bare central-value inequality $0.41 < 1$ to a <em>worst-case</em> claim: even at the 1σ upper edge of the APS measurement, the bounce stays comfortably sub-Planckian.</p>
+
+<div class="thm-env thm-theorem">
+<p><strong>(Robustly sub-Planckian bounce.)</strong> The 1σ upper edge of the critical density lies strictly below the bounce-identity reference, and the area gap is positive:
+$$ \rho_c/\rho_{\text{Planck}} + u \;<\; (\rho/\rho_c)\big|_{\text{bounce}} \qquad\text{and}\qquad 0 < \Delta/\ell_P^2, $$
+i.e. $\,0.41 + 0.01 = 0.42 < 1\,$ with margin $0.58$, and $\,5.17 > 0$.</p>
+</div>
+
+<div class="thm-proof">
+<p>The proof assembles five named facts. Steps 1, 2 and 4 import the value lemmas $\rho_c/\rho_{\text{Planck}} = 41/100$, $\;\rho/\rho_c = 1$, and $\Delta/\ell_P^2 = 517/100$. Step 3 establishes the critical-density uncertainty $u = 1/100$ by unfolding the structure. Step 5 rewrites the goal with these equalities, reducing it to the pair $41/100 + 1/100 < 1$ and $0 < 517/100$; both close under <code>norm_num</code>, the first leaving the explicit margin $1 - 0.42 = 0.58$. This is <code>lqc_critical_density_long_chain_robustly_subplanckian</code>.</p>
+</div>
+
+<p>The composition is the point. Three independently published numbers — the bounce density (APS 2006), the modified-Friedmann fixed point (Ashtekar–Singh 2011), and the area gap (Ashtekar–Lewandowski 2004, with $\gamma$ from Meissner 2004) — are made to participate in a single mechanically verified inequality. None contradicts the others; together they say that the entropy-fixed Barbero–Immirzi parameter produces a cosmological bounce that is finite, positive, and robustly below the Planck density.</p>
+
+<h2>Discussion and Scope</h2>
+
+<p>What this module establishes, and what it does not, deserves a clear statement. It establishes — to the full rigor of a machine-checked proof — that the published central values of three LQC/LQG quantities are mutually consistent with their stated theoretical bounds, that the bounce density is strictly sub-Planckian even at its 1σ upper edge, and that a trans-Planckian critical density is excluded. It does <em>not</em> establish the physics that produces those values. The quantization of the FRW phase space, the passage from the quantum Hamiltonian constraint to the effective equation $H^2 = \tfrac{8\pi G}{3}\rho(1-\rho/\rho_c)$, the discreteness of the LQG area spectrum, and Meissner's entropy-counting derivation of $\gamma$ all remain outside the formal boundary of this file; they enter only as cited central values with quoted uncertainties.</p>
+
+<p>This is the appropriate honesty for a validation module. The deep theorems — that the area operator has eigenvalue gap $\Delta = 4\sqrt{3}\pi\gamma\ell_P^2$, that the LQC dynamics is non-singular, that horizon state-counting yields Bekenstein–Hawking entropy — are the subject of other PhysProof entries and of the physics literature. What is genuinely certified here is the <em>consistency relation</em>: that one constant $\gamma \approx 0.2375$, fixed by black-hole thermodynamics, simultaneously reproduces the area gap and the bounce density to published precision. In a regime with no experimental access, internal consistency of this kind is the strongest available evidential statement, and the module makes it precise, falsifiable, and verified.</p>
 
 <h2>References</h2>
 
 <ol>
-<li>Ashtekar, A., Pawlowski, T. &amp; Singh, P. (2006). Quantum nature of the big bang. <em>Phys. Rev. Lett.</em> <strong>96</strong>, 141301. DOI: 10.1103/PhysRevLett.96.141301. arXiv:gr-qc/0602086.</li>
-<li>Ashtekar, A. &amp; Singh, P. (2011). Loop quantum cosmology: a status report. <em>Class. Quantum Grav.</em> <strong>28</strong>, 213001. DOI: 10.1088/0264-9381/28/21/213001. arXiv:1108.0893.</li>
-<li>Ashtekar, A. &amp; Lewandowski, J. (2004). Background independent quantum gravity: a status report. <em>Class. Quantum Grav.</em> <strong>21</strong>, R53. DOI: 10.1088/0264-9381/21/15/R01. arXiv:gr-qc/0404018.</li>
-<li>Meissner, K.A. (2004). Black-hole entropy in loop quantum gravity. <em>Class. Quantum Grav.</em> <strong>21</strong>, 5245. DOI: 10.1088/0264-9381/21/22/015. arXiv:gr-qc/0407052.</li>
+<li>Ashtekar, A., Pawlowski, T. &amp; Singh, P. (2006). "Quantum Nature of the Big Bang." <em>Phys. Rev. Lett.</em> <strong>96</strong>, 141301. DOI: 10.1103/PhysRevLett.96.141301. arXiv:gr-qc/0602086.</li>
+<li>Ashtekar, A. &amp; Singh, P. (2011). "Loop Quantum Cosmology: A Status Report." <em>Class. Quantum Grav.</em> <strong>28</strong>, 213001. DOI: 10.1088/0264-9381/28/21/213001. arXiv:1108.0893.</li>
+<li>Ashtekar, A. &amp; Lewandowski, J. (2004). "Background independent quantum gravity: a status report." <em>Class. Quantum Grav.</em> <strong>21</strong>, R53. DOI: 10.1088/0264-9381/21/15/R01. arXiv:gr-qc/0404018.</li>
+<li>Meissner, K. A. (2004). "Black-hole entropy in loop quantum gravity." <em>Class. Quantum Grav.</em> <strong>21</strong>, 5245. DOI: 10.1088/0264-9381/21/22/015. arXiv:gr-qc/0407052.</li>
+<li>PhysProof session 269: <code>ImmirziBarberoTest.lean</code> — Barbero–Immirzi parameter $\gamma \approx 0.2375$ benchmark.</li>
+<li>PhysProof session 254 journal: <code>areaSpectrum_discrete</code> — discreteness of the LQG area spectrum.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

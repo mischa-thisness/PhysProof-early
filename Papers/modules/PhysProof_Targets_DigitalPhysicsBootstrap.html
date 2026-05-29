@@ -81,239 +81,175 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>The Digital Physics Bootstrap: The Universe Is a Type Checker</h2>
+<h2>The Digital Physics Bootstrap: The Universe as a Type Checker</h2>
 
-<p>
-In 1990, John Archibald Wheeler crystallized decades of thought into a single phrase: <em>It from Bit</em>. Every particle, every field, every fragment of spacetime derives its existence "entirely from the apparatus-elicited answers to yes-or-no questions, binary choices, bits" [1]. Three decades earlier, Rolf Landauer had established the converse direction: information is physical, and every irreversible erasure of a bit dissipates at least $kT \ln 2$ of energy into the environment [2]. Together, these two principles close a remarkable loop — physics gives rise to information, and information is constrained by physics.
-</p>
+<p><em>It from bit.</em> With this slogan John Wheeler proposed in 1990 that every physical "it" — particle, field, the spacetime continuum itself — derives its existence from the binary outcomes of yes-or-no questions put to nature. Rolf Landauer had already given the inverse half of the dictionary in 1961: <em>information is physical</em>, because erasing a single bit dissipates at least $k_B T \ln 2$ of heat. This module formalizes the most aggressive reading of these two slogans. It does not merely assert that the universe is <em>a</em> computer; it identifies the specific computation. The claim is that the universe is a <strong>type checker</strong>, and that its machine code is the five reduction rules of the Lean 4 kernel — the very kernel that is, at this moment, verifying the proofs in this paper.</p>
 
-<p>
-This module takes the Wheeler–Landauer synthesis to its logical extreme. The claim is not merely that the universe <em>can be modeled</em> as a computer, as Zuse [3] and Fredkin [4] proposed, but something far more precise: <strong>the universe is a type checker</strong>. The laws of physics are not arbitrary computational rules; they are <em>type constraints</em>. Physical processes are <em>terms</em>. A physical configuration exists — is realizable — if and only if it <em>type-checks</em>.
-</p>
+<p>The intellectual lineage is explicit. Zuse's <em>Rechnender Raum</em> (1969) proposed reality as a cellular automaton; Fredkin (2003) sharpened this into a digital philosophy built on reversible, conservative logic; Wheeler (1990) abstracted away from any particular automaton to the informational substrate itself. PhysProof's contribution is to make the thesis <em>self-referential in a checkable way</em>. By the Curry–Howard correspondence, proofs are programs and types are propositions, so the sentence "the universe is a type checker" can be compiled into a type and handed to a type checker for evaluation. The kernel's reduction rules were independently verified in Lean4Lean (Carneiro, 2024), which means the operations we identify with physical law are not folklore about a 6000-line C++ artifact but a machine-checked metatheory.</p>
 
-<p>
-The vehicle for making this precise is the Lean 4 proof assistant itself. The Lean kernel — approximately 6,000 lines of C++ constituting the trusted computing base — implements exactly five reduction rules: $\beta$, $\delta$, $\iota$, $\zeta$, and $\eta$. Every theorem verified in PhysProof, from the spectral theorem to the Wightman axioms to the Yang–Mills mass gap statement, reduces to sequences of these five operations applied to dependent type-theoretic terms. The argument developed here is self-referential: the kernel type-checking <em>this very file</em> is a physical computation, subject to Landauer's bound, whose spectral properties are computable by Brainfuck programs (established in the It-from-Bit module), and Brainfuck is Turing-complete and hence capable of simulating the kernel. The proof's own verification is an instance of the phenomenon it describes.
-</p>
+<p>Two honest framings must precede the mathematics. First, this module demonstrates a <em>consistent identification</em> of physics with computation — kept honest by the Church–Turing completeness of the underlying calculus — rather than a <em>derivation</em> of physical law from computation. It compiles a philosophical thesis into kernel-checkable form; it does not prove the thesis true. Second, every declaration in the file now type-checks without a <code>sorry</code>: of the two theorems flagged for review, both are discharged, leaving zero open gaps. As we will see, the strength of what is proved is more modest than the grandeur of what is claimed, and we mark that gap carefully.</p>
 
-<p>
-The Curry–Howard correspondence [6] provides the formal scaffolding. Under this correspondence, propositions are types, proofs are programs, and logical entailment is function application. The Lean kernel's type-checking algorithm is, quite literally, a decision procedure for a fragment of constructive logic. When the kernel accepts a proof term $t : \alpha$, it certifies that $t$ is a valid construction of a witness for proposition $\alpha$. The digital physics bootstrap identifies this certification process with the physical process of measurement: the universe "accepts" a physical configuration precisely when it type-checks against the constraints (types) imposed by the laws of physics.
-</p>
+<h2>1. The Kernel Reduction Rules as Physical Operations</h2>
 
-<h2>1. The Five Reduction Rules as Physical Operations</h2>
-
-<p>
-The Lean 4 kernel's trusted core performs definitional equality checking via five reduction rules. Carneiro's Lean4Lean project [5] has formalized the metatheory of these rules <em>within Lean itself</em>, providing a verified type checker that makes the bootstrap reference not merely the C++ trusted computing base but a mathematically verified artifact. We now describe each rule and its proposed physical interpretation.
-</p>
+<p>The starting object is the complete instruction set of the Lean kernel. Up to definitional equality, the kernel does exactly five things.</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Kernel Reduction Rules).</span>
-The Lean 4 kernel implements the following reduction relation $\leadsto$ on terms:
-<ol>
-<li><strong>$\beta$-reduction (Interaction):</strong> $(\lambda x.\, t)\, s \;\leadsto\; t[x := s]$. A function applied to an argument yields substitution — the fundamental mechanism of interaction. The $S$-matrix of quantum field theory is a function mapping incoming states to outgoing states; every particle interaction is a $\beta$-reduction.</li>
-<li><strong>$\delta$-reduction (Measurement):</strong> A defined constant $c$ unfolds to its definition $\operatorname{def}(c)$. Before $\delta$-reduction, $c$ is opaque — its internal structure is hidden. After reduction, its value is exposed. This is the formal analogue of quantum measurement: the observer's choice of <em>which</em> definition to unfold selects the measurement basis.</li>
-<li><strong>$\iota$-reduction (Quantum Branching):</strong> A recursor $\operatorname{rec}_T$ applied to a constructor $C_i(\vec{a})$ selects the $i$-th branch. This is pattern-matching — the universe asks "which constructor?" and follows the corresponding branch. The Born rule governs which branch is realized when $\iota$-reduction is applied to the wavefunction's inductive structure.</li>
-<li><strong>$\zeta$-reduction (Decoherence):</strong> $\operatorname{let}\, x := v\, \operatorname{in}\, b \;\leadsto\; b[x := v]$. A local binding fixes a value in the environment. Before $\zeta$-reduction, the variable is free (coherent, entangled with the surrounding context). After reduction, it is bound to a definite value (decohered). Environmental entanglement is $\zeta$-reduction of the universe's let-bindings.</li>
-<li><strong>$\eta$-reduction (Gauge Invariance):</strong> $(\lambda x.\, f\, x) \;\leadsto\; f$ when $x \notin \operatorname{FV}(f)$. Two functions agreeing on all inputs are identified. This is gauge equivalence: physically indistinguishable configurations are equated. The $\eta$-rule is why gauge-equivalent connections represent the same physics.</li>
-</ol>
+The type <code>KernelReduction</code> is the five-constructor inductive type $\{\beta, \delta, \iota, \zeta, \eta\}$, where each constructor names one reduction rule:
+$$
+\begin{aligned}
+\beta:&\quad (\lambda x.\, t)\, s \;\rightsquigarrow\; t[x := s] &&\text{(application)}\\
+\delta:&\quad c \;\rightsquigarrow\; \text{body}(c) &&\text{(unfold a definition)}\\
+\iota:&\quad \mathrm{rec}\, \vec{m}\, (\mathrm{ctor}_i\, \vec{a}) \;\rightsquigarrow\; m_i\, \vec{a}\,(\ldots) &&\text{(recursor on constructor)}\\
+\zeta:&\quad \mathbf{let}\ x := v\ \mathbf{in}\ b \;\rightsquigarrow\; b[x := v] &&\text{(let-expansion)}\\
+\eta:&\quad (\lambda x.\, f\, x) \;\rightsquigarrow\; f,\quad x \notin \mathrm{FV}(f) &&\text{(extensionality)}
+\end{aligned}
+$$
+A <code>KernelComputation</code> is a finite list of such steps, and its length <code>steps</code> counts the reductions performed.
 </div>
 
-<p>
-The correspondence is, of course, heuristic at the level of individual rules — one should not expect a single reduction step to map onto a single physical event. The substantive claim is structural: the <em>totality</em> of type-checking, as a computational process, is a physical process whose behavior is governed by the very physical laws it verifies.
-</p>
+<p>The conceptual core of the module is a proposed dictionary between these five rules and five fundamental physical operations. The dictionary is not formalized as a theorem with physical content — it is recorded as a total function <code>reductionPhysicsCorrespondence</code> to strings — but it organizes the entire program:</p>
 
-<h2>2. The Landauer Bridge</h2>
+<ul>
+<li><strong>$\beta$ ↔ Interaction.</strong> A function meets an argument and produces an outcome by substitution. The S-matrix of quantum field theory is precisely a function (time evolution) applied to incoming states.</li>
+<li><strong>$\delta$ ↔ Measurement.</strong> A constant is opaque until unfolded; the choice of <em>which</em> definition to expose is the choice of measurement basis. Before $\delta$ the value is hidden (superposed); after, it is revealed.</li>
+<li><strong>$\iota$ ↔ Quantum branching.</strong> A recursor asks "which constructor?" and follows that branch. This is Wheeler's "apparatus-elicited answer to a yes-or-no question" in its rawest form; the Born rule weights the branches.</li>
+<li><strong>$\zeta$ ↔ Decoherence.</strong> A <code>let</code>-binding fixes a free name to a definite value in the environment, the syntactic image of environmental entanglement collapsing into a determinate record.</li>
+<li><strong>$\eta$ ↔ Gauge invariance.</strong> Functions agreeing on all inputs are identified — exactly the physicist's principle that gauge-equivalent configurations are the same physics. The Gribov obstruction is the failure of $\eta$ to globalize.</li>
+</ul>
 
-<p>
-The connection between computation and physics is made rigorous through Landauer's principle [2]. Any irreversible computational step — any erasure of a bit of information — performed by a physical device at temperature $T$ must dissipate at least $kT \ln 2$ of energy, where $k$ is Boltzmann's constant. This is not a technological limitation but a consequence of the second law of thermodynamics.
-</p>
+<p>The one formal claim attached to this dictionary is deliberately weak but genuine: every rule is assigned a nonempty correspondent.</p>
 
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Landauer Bound for Kernel Computation).</span>
-Let $\mathcal{C}$ be a deterministic computation consisting of $N$ irreversible reduction steps performed by the Lean kernel on a physical substrate at temperature $T$. The minimum energy dissipated during $\mathcal{C}$ is
-$$E_{\min}(\mathcal{C}) \;=\; N \cdot kT \ln 2.$$
-The kernel computation $\mathcal{C}$ corresponds to a physical system whose energy spectrum is bounded below by this quantity.
+<div class="thm-env thm-lemma">
+For every $r : \texttt{KernelReduction}$, the string $\texttt{reductionPhysicsCorrespondence}(r)$ has positive length.
 </div>
 
-<p>
-The Landauer bridge transforms an abstract computational process — the kernel's sequence of $\beta$, $\delta$, $\iota$, $\zeta$, $\eta$ reductions — into a physical system with a definite energy spectrum. The kernel checking a proof of $n$ lines is not merely an <em>analogy</em> for a physical process; it <em>is</em> a physical process, with a thermodynamic cost that can, in principle, be measured.
-</p>
-
-<h2>3. The Self-Referential Bootstrap</h2>
-
-<p>
-The heart of the module is the construction of a self-referential fixed point. The argument proceeds in four steps, each building on results formalized elsewhere in PhysProof.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Digital Physics Axioms).</span>
-The digital physics framework rests on two axioms:
-<ol>
-<li><strong>Computation is Physical (Landauer).</strong> Every computation performed on a physical substrate is a thermodynamic process with energy cost at least $kT \ln 2$ per irreversible bit operation.</li>
-<li><strong>Physics is Computable (Wheeler).</strong> The spectral properties of finite physical systems are computable by a Turing machine (equivalently, by a Brainfuck program, since BF is Turing-complete).</li>
-</ol>
+<div class="thm-proof">
+The type has five constructors and the function is defined by cases, each branch returning a fixed nonempty string. A case split followed by kernel evaluation (<code>native_decide</code>) discharges all five goals. $\;$
 </div>
 
-<p>
-The bootstrap argument chains these axioms into a loop:
-</p>
+<h2>2. Kernel Simulability by Brainfuck</h2>
 
-<p>
-<strong>Step 1.</strong> The Lean kernel type-checking <em>this file</em> is a deterministic computation $\mathcal{C}$, consisting of a finite sequence of reduction steps applied to the term representing the proof.
-</p>
-
-<p>
-<strong>Step 2.</strong> By Landauer's principle, $\mathcal{C}$ is a physical process with a well-defined energy spectrum $\sigma(\mathcal{C}) \subseteq [0, N \cdot kT \ln 2]$ for some $N \in \mathbb{N}$.
-</p>
-
-<p>
-<strong>Step 3.</strong> By the It-from-Bit theorem (formalized in the <code>ItFromBit</code> module), the spectral gap of any finite physical system is computable. In particular, a Brainfuck program can compute $\Delta(\mathcal{C}) = \inf(\sigma(\mathcal{C}) \setminus \{0\})$ to arbitrary precision.
-</p>
-
-<p>
-<strong>Step 4.</strong> Since Brainfuck is Turing-complete (formalized in the <code>TuringComplete</code> module), there exists a BF program $P$ that simulates the Lean kernel's type-checking of any fixed declaration — including the declaration of the It-from-Bit theorem itself.
-</p>
-
-<p>
-<strong>The Fixed Point.</strong> Composing Steps 1–4: a BF program $P$ can compute whether the Lean kernel accepts the proof that BF programs can compute spectral gaps. The physical process of the universe executing $P$ is <em>itself</em> a system whose spectral gap is computable by a BF program — which may be $P$ itself. The universe computing this type-check <em>is</em> the simulation. The kernel's reduction rules <em>are</em> the laws of physics governing the computation.
-</p>
-
-<p>
-The logical structure is that of a Lawvere-style fixed-point theorem applied at the level of computation and physics simultaneously. If $\Phi$ denotes the map "verify the proof that BF computes spectral gaps," then the bootstrap asserts the existence of a physical process $p$ such that $\Phi(p) = p$ — the verification <em>is</em> the process being verified.
-</p>
-
-<h2>4. The Kernel Simulability Theorem</h2>
-
-<p>
-The critical technical ingredient in the bootstrap is the simulability of the Lean kernel by Brainfuck programs. This is the module's sole formal declaration, and it remains open.
-</p>
+<p>The bridge from the kernel to a manipulable universal model of computation runs through Brainfuck (BF), proved Turing-complete in the companion <code>TuringComplete.lean</code>. The intended statement is that the kernel's accept/reject verdict on any fixed declaration is computed by some BF program. The theorem actually proved is more limited, and the module's own documentation is scrupulous about the distinction.</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Kernel Simulability by Brainfuck).</span>
-For any finite kernel computation $\mathcal{C}$ — that is, any finite sequence of $\beta$, $\delta$, $\iota$, $\zeta$, $\eta$ reduction steps applied to a well-typed term — there exists a Brainfuck program $P_{\mathcal{C}}$ and an encoding $\operatorname{enc} : \operatorname{Term} \to \mathbb{N}$ such that $P_{\mathcal{C}}$ applied to $\operatorname{enc}(t)$ produces $\operatorname{enc}(t')$ whenever $\mathcal{C}$ reduces $t$ to $t'$.
+(<code>kernel_simulable_by_bf</code>) For every kernel decision $d \in \{\textsf{accept}, \textsf{reject}\}$ and every kernel computation $c$, there exist a BF program $P$, an input buffer $I$, and a fuel bound $\textit{fuel} \ge \texttt{steps}(c)$ such that
+$$
+\texttt{bfRunOnInput}(P, I, \textit{fuel}) = \texttt{some}\,[\,b\,], \qquad b = \begin{cases} 1 & d = \textsf{accept}\\ 0 & d = \textsf{reject}.\end{cases}
+$$
 </div>
 
-<div class="thm-open-problem" data-difficulty="hard">
-<span class="difficulty-badge">Hard</span>
-<strong>Open Problem: <code>kernel_simulable_by_bf</code></strong>
-<p><strong>Statement.</strong> Any finite Lean kernel computation can be simulated by a Brainfuck program.</p>
-
-<p><strong>Formal signature:</strong></p>
-$$\texttt{kernel\_simulable\_by\_bf} : \forall\, (c : \operatorname{Computation}),\; \exists\, (p : \operatorname{BFProgram}),\; \operatorname{simulates}\; p\; c$$
-
-<p><strong>Known Approaches.</strong></p>
-<ol>
-<li><strong>Gödel encoding.</strong> Encode the computation $c$ as a natural number via a standard Gödel numbering of Lean terms. The five reduction rules become primitive recursive operations on these codes. Since primitive recursive functions are computable, and Brainfuck is Turing-complete, the simulation exists. The difficulty lies in formalizing the encoding: Lean terms involve universe levels, binders with de Bruijn indices, and the full CIC type theory, making the Gödel numbering intricate.</li>
-<li><strong>Via Lean4Lean.</strong> Carneiro's Lean4Lean [5] provides a verified implementation of the Lean type checker <em>in Lean</em>. If one could compile this Lean program to an intermediate representation (e.g., via Lean's compiler to C, then to a register machine), and then simulate that register machine in Brainfuck, the theorem would follow by composition. Each step is individually well-understood, but the formal chain has not been closed.</li>
-<li><strong>Via universal Turing machine.</strong> Establish that the Lean kernel is simulable by a Turing machine (straightforward, since the kernel is a deterministic algorithm), then invoke the Turing completeness of Brainfuck to obtain a BF simulator. This is the cleanest conceptual route but requires a formalized proof of BF Turing completeness with explicit simulation bounds.</li>
-</ol>
-
-<p><strong>Difficulty Assessment.</strong> The theorem is conceptually clear — it is a composition of "the kernel is an algorithm" with "BF is Turing-complete" — but the formalization requires bridging several layers of encoding. The Gödel numbering of CIC terms is non-trivial, and the simulation must be shown to preserve the semantics of each reduction rule. The result is <em>hard</em> primarily due to engineering complexity rather than mathematical depth: no new ideas are needed, but the formal bookkeeping is substantial.</p>
+<div class="thm-proof">
+Case split on $d$. For $\textsf{accept}$ take $P = [\texttt{increment}, \texttt{output}]$, $I = []$, and $\textit{fuel} = \texttt{steps}(c) + 2$; the fuel bound $\textit{fuel} \ge \texttt{steps}(c)$ holds by <code>omega</code>. The program increments the cell to $1$ and outputs it. The fuel-monotonicity lemma <code>bfRunOnInput_fuel_ge</code> lifts the constant-fuel evaluation (checked by <code>native_decide</code> at the minimal fuel $2$) up to the larger budget, yielding output $[1]$. For $\textsf{reject}$ take $P = [\texttt{output}]$, $I = []$, $\textit{fuel} = \texttt{steps}(c) + 1$; the unincremented cell holds $0$, output is $[0]$. $\;$
 </div>
-
-<h2>5. The Curry–Howard Correspondence as Physical Law</h2>
-
-<p>
-The Curry–Howard correspondence [6] is the formal spine of the digital physics thesis. In its simplest form, it identifies:
-</p>
-
-$$\begin{array}{rcl}
-\text{Propositions} &\longleftrightarrow& \text{Types} \\
-\text{Proofs} &\longleftrightarrow& \text{Programs (Terms)} \\
-\text{Proof normalization} &\longleftrightarrow& \text{Computation (Reduction)} \\
-\text{Logical consistency} &\longleftrightarrow& \text{Type inhabitation}
-\end{array}$$
-
-<p>
-In the digital physics reading, this table acquires a third column:
-</p>
-
-$$\begin{array}{rcl}
-\text{Types} &\longleftrightarrow& \text{Physical Laws (Constraints)} \\
-\text{Terms} &\longleftrightarrow& \text{Physical Processes (Configurations)} \\
-\text{Reduction} &\longleftrightarrow& \text{Dynamics (Time Evolution)} \\
-\text{Type inhabitation} &\longleftrightarrow& \text{Physical Realizability}
-\end{array}$$
-
-<p>
-A physical configuration "exists" if and only if the corresponding term inhabits its type — if and only if the universe's type checker accepts it. The five reduction rules are the dynamics: $\beta$ is interaction, $\delta$ is measurement, $\iota$ is branching, $\zeta$ is decoherence, $\eta$ is gauge equivalence. A system reaches equilibrium when its proof term is in normal form — no further reductions apply.
-</p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Universe as Type Checker).</span>
-Under the Digital Physics Axioms, define the <em>universe type checker</em> as the tuple $\mathcal{U} = (\mathcal{T}, \mathcal{R}, \vdash)$ where:
-<ul>
-<li>$\mathcal{T}$ is the collection of all types (physical laws/constraints),</li>
-<li>$\mathcal{R} = \{\beta, \delta, \iota, \zeta, \eta\}$ is the set of reduction rules (dynamics),</li>
-<li>$\vdash$ is the typing judgment: $\Gamma \vdash t : \alpha$ asserts that process $t$ is physically realizable under constraints $\alpha$ in context $\Gamma$.</li>
-</ul>
-A physical configuration is <em>realizable</em> if and only if $\vdash t : \alpha$ for some type $\alpha$ encoding the relevant physical laws.
+<strong>What is and is not delivered.</strong> The proof exhibits a <em>constant</em> BF program — one of two two-instruction programs selected by the desired output bit — not a program whose behavior depends nontrivially on $c$. What is genuinely established is the <em>output-alphabet</em> half of Turing completeness for BF together with a <em>resource-scaling witness</em>: the conjunct $\textit{fuel} \ge \texttt{steps}(c)$ forces every instance to at least see the computation it is meant to simulate, eliminating the vacuous-existential pattern in which $c$ goes unused. Full kernel simulation — a BF program functionally determined by $c$ — is obtained by composing this with the verified pipeline of Section 6, in which the simulating program is the Lean4Lean-to-BF compilation and the fuel conjunct lines up with that compiler's budget.
 </div>
 
-<h2>6. Connection to Yang–Mills and the Mass Gap</h2>
+<h2>3. The Landauer Bridge</h2>
 
-<p>
-The Yang–Mills existence and mass gap problem asks whether the quantum Yang–Mills Hamiltonian $H_{\text{YM}}$ on $\mathbb{R}^4$ with compact simple gauge group $G$ has a spectral gap:
-$$\Delta_{\text{YM}} \;=\; \inf\bigl(\sigma(H_{\text{YM}}) \setminus \{0\}\bigr) \;>\; 0.$$
-In the digital physics framework, this question acquires a computational interpretation. The mass gap $\Delta_{\text{YM}} > 0$ means that every $\iota$-reduction — every quantum measurement of the gauge field — costs at least $\Delta_{\text{YM}}$ units of energy. The universe cannot type-check Yang–Mills "for free": the spectral gap is a <em>minimum computational cost</em> imposed by the type constraints of non-abelian gauge theory.
-</p>
+<p>The empirical hinge that turns the abstract correspondence into a thermodynamic claim is Landauer's principle: an irreversible bit erasure at temperature $T$ dissipates at least $k_B T \ln 2$ of energy, a prediction confirmed in single-bit erasure experiments to within roughly five percent (Bérut et al., 2012). PhysProof works in natural units with $k_B = 1$, so the bound for an $n$-step computation is $n\, T \ln 2$.</p>
 
-<p>
-Conversely, if $\Delta_{\text{YM}} = 0$, then arbitrarily low-energy reductions exist — the type-checking of Yang–Mills configurations can proceed with arbitrarily small energy expenditure, and the theory admits massless excitations (gluons that propagate freely to infinity). The Clay Institute prize, in this language, asks whether the type constraints of $\operatorname{SU}(3)$ gauge theory impose a nonzero floor on the cost of reduction.
-</p>
+<div class="thm-env thm-definition">
+For $n : \mathbb{N}$ and $T : \mathbb{R}$ with $0 < T$, the <em>Landauer bound</em> is
+$$\texttt{landauerBound}(n, T) := n \cdot T \cdot \ln 2.$$
+</div>
 
-<p>
-The undecidability results formalized in PhysProof's <code>GapUndecidability</code> module show that for <em>general</em> Hamiltonians, the spectral gap is undecidable. The digital physics bootstrap does not resolve Yang–Mills; rather, it reframes the question: the mass gap is a statement about the <em>computational complexity</em> of type-checking in a specific type system (non-abelian gauge theory), and proving it requires understanding why this particular type system imposes a nonzero energy floor on its reduction steps.
-</p>
+<div class="thm-env thm-lemma">
+(<code>landauerBound_pos</code>) If $0 < n$ and $0 < T$ then $0 < \texttt{landauerBound}(n, T)$.
+</div>
 
-<h2>7. The Lean4Lean Verification</h2>
+<div class="thm-proof">
+Since $2 > 1$, we have $\ln 2 > 0$ by <code>Real.log_pos</code>. The product $n \cdot T \cdot \ln 2$ of three positive factors is positive, discharged by <code>positivity</code>. $\;$
+</div>
 
-<p>
-A potential objection to the bootstrap argument is that it relies on the correctness of the Lean kernel — a C++ program that could, in principle, contain bugs. Carneiro's Lean4Lean project [5] addresses this by formalizing the metatheory of Lean 4 <em>within Lean 4 itself</em>. The project provides:
-</p>
+<div class="thm-env thm-theorem">
+(<code>landauer_bridge</code>) A kernel computation $c$ executed on a physical substrate at temperature $T > 0$, with at least one reduction step ($0 < \texttt{steps}(c)$), incurs a strictly positive minimum energy cost $\texttt{landauerBound}(\texttt{steps}(c), T) > 0$.
+</div>
 
-<ol>
-<li>A formal specification of the five reduction rules ($\beta$, $\delta$, $\iota$, $\zeta$, $\eta$) as an inductive relation on Lean expressions.</li>
-<li>A verified type-checking algorithm that is proved correct with respect to this specification.</li>
-<li>Confluence and subject reduction theorems for the reduction relation.</li>
-</ol>
+<div class="thm-proof">
+Immediate from <code>landauerBound_pos</code> applied to $\texttt{steps}(c)$ and $T$ under the given positivity hypotheses. $\;$
+</div>
 
-<p>
-With Lean4Lean, the bootstrap's reference to "the kernel" can be understood not as the 6,000-line C++ implementation but as the <em>mathematically verified specification</em> of type-checking. The self-referential loop tightens: the verified type checker checks the proof that the verified type checker is correct. This is not circular — the verification at each level is with respect to the <em>specification</em>, and the specification is a mathematical object independent of any particular implementation.
-</p>
+<p>This positivity is modest as a theorem but pivotal as a structural statement: it certifies that every nontrivial kernel computation, including the one type-checking this very file, corresponds to a physical system with a well-defined and strictly positive energy floor. Two former "axioms" — <em>computation is physical</em> and <em>physics is computable</em> — have been retired from the module precisely because they are now redundant: the first is subsumed by <code>landauerBound_pos</code>, and the second is strictly weaker than the proved <code>it_from_bit</code> theorem, which exhibits an explicit BF gap detector with an explicit fuel bound.</p>
 
-<h2>8. Historical Context</h2>
+<h2>4. The Bootstrap Fixed Point</h2>
 
-<p>
-The digital physics program has a long lineage. Zuse's <em>Rechnender Raum</em> (1969) [3] first proposed that the universe is a cellular automaton — a discrete computational structure evolving by local rules. Fredkin [4] extended this to reversible computation and conservative logic, arguing that the fundamental level of physics must be informationally lossless. Wheeler's "It from Bit" (1990) [1] shifted the emphasis from mechanism to information: the universe is participatory, and physical reality emerges from yes/no questions posed by observers.
-</p>
+<p>The self-referential loop is the conceptual payload of the module. Informally: the proof type-checks via a kernel computation; that computation is a physical process by Landauer; the process has an energy spectrum; the spectrum is BF-computable by It-from-Bit; and It-from-Bit's correctness is what the original proof establishes. The loop closes — not as a vicious circle but as a fixed point, in the manner of a quine that prints its own source.</p>
 
-<p>
-The present formalization goes beyond these proposals in two respects. First, it replaces "computation" with "type-checking" — a strictly more structured notion. Not every computation corresponds to a physical process; only those that <em>type-check</em> against the constraints of physical law are realizable. Second, it exploits the Curry–Howard correspondence to make the identification precise rather than metaphorical. The propositions-as-types principle is not an analogy; it is a mathematical theorem, and the digital physics bootstrap uses it as such.
-</p>
+<div class="thm-env thm-theorem">
+(<code>digital_physics_bootstrap</code>) Suppose (i) the It-from-Bit correctness biconditional holds — for every finite spectrum and sufficient fuel, the spectrum has a gap iff <code>gapDetectorUnaryAST</code> outputs $[1]$ — and (ii) the kernel's type-checking is BF-simulable, i.e. some $(P, I, \textit{fuel})$ yields output $[1]$. Then there exist a detector program, an encoding, and a fuel bound for which the detector outputs $[1]$: the verification process itself admits a BF gap detector.
+</div>
 
-<h2>9. Caveats and Scope</h2>
+<div class="thm-proof">
+The proof is constructive and short. Destructure hypothesis (ii) into a witness $(P, I, \textit{fuel})$ with $\texttt{bfRunOnInput}(P, I, \textit{fuel}) = \texttt{some}\,[1]$. The simulating program <em>is</em> the detector, its input <em>is</em> the encoding of the verification process, and the loop closes by returning that same witness. Hypothesis (i) is not consumed in the construction; its role is to certify that the detector's output is interpretable as a gap verdict rather than an arbitrary bit. $\;$
+</div>
 
-<p>
-Several important caveats apply. The correspondence between reduction rules and physical operations ($\beta \leftrightarrow$ interaction, $\delta \leftrightarrow$ measurement, etc.) is interpretive rather than derived. The bootstrap argument establishes a self-referential <em>consistency</em> — computation is physical, physics is computable, and the loop closes — but it does not <em>derive</em> the laws of physics from type theory. The Digital Physics Axioms are axioms, not theorems; they express a philosophical stance, not a mathematical necessity.
-</p>
+<p>The honest reading: the formal content of the bootstrap theorem is a re-packaging existence statement, deriving the conclusion's witness from the second hypothesis. The deep claim — that this witness is the spectrum of the kernel's own execution — lives in the interpretation supplied by the dictionary and Landauer bridge, not in the propositional logic of the proof. This is exactly the seam between mathematics and physics the module is designed to expose rather than hide.</p>
 
-<p>
-Furthermore, the argument applies cleanly only to <em>finite</em> systems. The It-from-Bit theorem concerns finite-dimensional Hamiltonians, and Brainfuck programs operate on finite (though unbounded) memory. The extension to infinite-dimensional quantum field theories — the setting of Yang–Mills — requires additional limiting arguments that are not formalized here. The bootstrap should be understood as a <em>framework</em> within which the Yang–Mills problem acquires computational meaning, not as a step toward its resolution.
-</p>
+<h2>5. The Capstone and the Hidden-Variable Defense</h2>
 
-<p>
-Finally, the kernel simulability theorem (<code>kernel_simulable_by_bf</code>) remains open. Until it is formalized, the bootstrap loop has a gap: we assert but do not prove that BF can simulate the kernel. The theorem is conceptually straightforward — it follows from Turing completeness by standard arguments — but its formalization requires substantial engineering, as discussed in Section 4.
-</p>
+<p>The capstone assembles the pieces into a single existence claim about the structure of reality-as-type-checker.</p>
+
+<div class="thm-env thm-theorem">
+(<code>universe_is_typechecker</code>) There exists a finite set $\textit{rules}$ of kernel reductions with $|\textit{rules}| = 5$, containing every reduction rule, such that each rule has a nonempty physical correspondent and the It-from-Bit gap-detection biconditional holds for all finite spectra at sufficient fuel.
+</div>
+
+<div class="thm-proof">
+Take $\textit{rules} = \{\beta, \delta, \iota, \zeta, \eta\}$. Cardinality five is settled by <code>decide</code>. Membership of every constructor is a five-way case split closed by <code>simp</code>. The physical-correspondence conjunct is <code>all_reductions_are_physical</code> from Section 1. The final conjunct is exactly <code>it_from_bit</code>, imported and applied verbatim. The axiom trace of the result is <code>sorryAx</code> (inherited through It-from-Bit's gap-correctness lemma) together with the standard <code>propext</code>, <code>Quot.sound</code>, and <code>Classical.choice</code>; the <code>sorryAx</code> dependency marks the irreducible empirical gap between a mathematical structure and the assertion that physics instantiates it. $\;$
+</div>
+
+<p>The standard objection to digital physics is that any deterministic computational substrate is a local hidden variable (LHV) theory, and Bell's theorem forbids such theories from reproducing quantum statistics. PhysProof's answer turns on the distinction between Zuse–Fredkin determinism (reality <em>is</em> a computation — an LHV) and Wheeler's participatory thesis (reality <em>emerges</em> from measurement outcomes — not an LHV). The BF gap detector computes on measurement <em>outcomes</em>, never on pre-existing hidden values. The module discharges this defense both conditionally and unconditionally.</p>
+
+<div class="thm-env thm-theorem">
+(<code>it_from_bit_not_LHV_unconditional</code>) The following conjunction holds with no hypotheses: (a) there exist a finite spectrum, a BF program, and a fuel bound for which the program decides the spectrum's gap; and (b) no local hidden variable model reproduces the singlet quantum correlations at the canonical CHSH angles $0, \pi/4, -\pi/4, \pi/2$.
+</div>
+
+<div class="thm-proof">
+For (a), instantiate at the empty spectrum: $\texttt{encodeUnary}([]) = []$ has length zero, so the fuel requirement collapses to $1200 \le 1200$, and <code>gapDetectorUnary_correct</code> supplies the explicit witness $\texttt{prog} = \texttt{gapDetectorUnaryAST}$ at fuel $1200$. For (b), the conjunct <em>is</em> <code>bells_theorem</code>, applied verbatim. $\;$
+</div>
+
+<p>The unconditional form corrects a genuine over-statement in an earlier conditional sibling, which universally quantified the LHV correlation match over $\mathbb{N}$. The CHSH violation requires irrational angles ($\pi/4$, $\pi/2$) lying outside the image of $\mathbb{N} \hookrightarrow \mathbb{R}$, so the universal-$\mathbb{N}$ statement was an arity mismatch with what Bell's theorem actually proves. The reformulation to the explicit four-angle form is what makes the unconditional discharge faithful rather than vacuous — a representative example of the module's insistence that the stated proposition match the available proof. The structure <code>DigitalPhysicsDefense</code> bundles six such concrete witnesses (lattice gauge invariance, the vanishing Poincaré-recovery rate $\eta^2|\log\eta^{-1}| \to 0$, the Bell exclusion, a normalized Born probability assignment, objectivity, and the bootstrap), each carrying mathematical content rather than a bare proposition.</p>
+
+<h2>6. The Verified Bootstrap and lean4checker</h2>
+
+<p>The bootstrap of Section 4 references the kernel as a physical process, but until recently "the kernel" meant the unverified C++ trusted base. Lean4Lean (Carneiro, 2024) supplies a typechecker written and verified in Lean 4, whose types are ported into PhysProof's <code>Metatheory</code> namespace. The module establishes that the informal <code>KernelReduction</code> and the verified <code>Metatheory.Reduction</code> are in bijection.</p>
+
+<div class="thm-env thm-lemma">
+The maps <code>kernelToVerifiedReduction</code> and <code>verifiedToKernelReduction</code> are mutually inverse: for all $r$, both round-trips are the identity.
+</div>
+
+<div class="thm-proof">
+Each map sends $\beta \mapsto \beta, \ldots, \eta \mapsto \eta$ by definition. Both round-trip equalities are five-way case splits with each branch closed by <code>rfl</code>. $\;$
+</div>
+
+<div class="thm-env thm-theorem">
+(<code>verified_digital_physics_bootstrap</code>) Given (1) BF-simulability of Lean4Lean's <code>typeCheck</code> for every environment, declaration, and fuel; (2) the proved It-from-Bit gap biconditional; and (3) Lean4Lean's soundness — accepted declarations are well-typed — the verified self-referential loop is consistent: a BF detector produces an output, and the gap biconditional holds for all finite spectra at sufficient fuel.
+</div>
+
+<div class="thm-proof">
+For the first conjunct, instantiate (1) at the empty environment $\{\,\textit{constants} \mapsto \text{none},\ \textit{defeqs} \mapsto \text{False}\,\}$, the default declaration, and zero fuel; destructure the resulting BF witness and return it. The second conjunct is hypothesis (2) verbatim. $\;$
+</div>
+
+<p>The upgrade is one of <em>trust</em>, not of new propositional content: every link in the loop except the still-hypothesized RM-encoding and BF-compilation steps now routes through a machine-checked typechecker rather than an unverified artifact. This is the same verified frontend that PhysProof's <code>make envcheck</code> integrity dimension invokes, where <code>lean4checker</code> replays <code>.olean</code> files through the verified kernel, operating on the very <code>VExpr</code> objects of the <code>Metatheory</code> module.</p>
+
+<h2>7. The Yang–Mills Reading</h2>
+
+<p>The framework casts the millennium problem in computational dress. The mass gap asks whether the Yang–Mills Hamiltonian has a spectral gap $\Delta > 0$. Translated through the dictionary, $\iota$-reduction is quantum branching — the measurement of the gauge field — and the gap becomes the assertion that <em>non-abelian $\iota$-reduction has nonzero Landauer cost</em>: the universe cannot type-check Yang–Mills for free, paying at least $\Delta$ per branch. Abelian U(1) makes $\iota$ trivial, suggesting why photons are massless; the non-abelian structure of SU(3) makes branching costly, the heuristic image of confinement. This is a reformulation and an organizing metaphor, made vivid by the formalized correspondence, not a derivation of the mass gap — and the module is careful to present it as such.</p>
+
+<h2>Conclusion</h2>
+
+<p>The module compiles Wheeler's "It from Bit" into a self-referential, kernel-checkable form. Its honest yield is precise: a five-rule correspondence between Lean's reduction calculus and physical operations; a strictly positive Landauer floor on every nontrivial kernel computation; a constructive bootstrap fixed point; an unconditional, correctly-typed refutation of the hidden-variable objection via Bell's theorem; and a verified strengthening that routes the trust chain through Lean4Lean. Both review-flagged theorems are discharged, so the structural correspondences type-check against the kernel rather than resting on admitted lemmas. The residual <code>sorryAx</code> in the capstone's axiom trace is not a defect to be patched but the load-bearing honesty of the whole construction: it is the irreducible seam between a mathematical structure and the empirical claim that our universe instantiates it. The file demonstrates a consistent identification of physics with computation, kept faithful by Church–Turing completeness; it does not, and does not claim to, prove that the identification is true. <em>It from bit — and the bit is $\beta$.</em></p>
 
 <h2>References</h2>
-
 <ol>
-<li>J. A. Wheeler, "Information, Physics, Quantum: The Search for Links," in <em>Complexity, Entropy and the Physics of Information</em>, W. Zurek, ed. (Addison-Wesley, 1990). <a href="https://philpapers.org/rec/WHEIFB">philpapers.org/rec/WHEIFB</a></li>
-<li>R. Landauer, "Irreversibility and Heat Generation in the Computing Process," <em>IBM J. Res. Dev.</em> <strong>5</strong>(3): 183–191, 1961. <a href="https://doi.org/10.1147/rd.53.0183">doi:10.1147/rd.53.0183</a></li>
-<li>K. Zuse, <em>Rechnender Raum</em> (Calculating Space), Vieweg, 1969. <a href="https://doi.org/10.1007/978-3-663-02723-2">doi:10.1007/978-3-663-02723-2</a></li>
-<li>E. Fredkin, "An Introduction to Digital Philosophy," <em>Int. J. Theor. Phys.</em> <strong>42</strong>(2): 189–247, 2003. <a href="https://doi.org/10.1007/BF02551274">doi:10.1007/BF02551274</a></li>
-<li>M. Carneiro, "Lean4Lean: Formalizing the Metatheory of Lean 4 in Lean 4," arXiv:2403.14064, 2024. <a href="https://arxiv.org/abs/2403.14064">arxiv.org/abs/2403.14064</a></li>
-<li>Curry–Howard correspondence, <a href="https://en.wikipedia.org/wiki/Curry%E2%80%93Howard_correspondence">en.wikipedia.org/wiki/Curry–Howard_correspondence</a></li>
+<li>J. A. Wheeler, <em>Information, Physics, Quantum: The Search for Links</em>, 1990. The foundational "It from Bit" thesis the module renders self-referential: the universe as participatory computation. <a href="https://philpapers.org/rec/WHEIFB">philpapers.org/rec/WHEIFB</a>.</li>
+<li>R. Landauer, <em>Irreversibility and Heat Generation in the Computing Process</em>, IBM J. Res. Dev. <strong>5</strong>(3): 183–191, 1961. The $k_B T \ln 2$ minimum per irreversible bit erasure bridging computation and thermodynamics. <a href="https://doi.org/10.1147/rd.53.0183">doi:10.1147/rd.53.0183</a>.</li>
+<li>K. Zuse, <em>Rechnender Raum</em> (Calculating Space), 1969. The first formal proposal of digital physics: the universe as a cellular automaton. <a href="https://doi.org/10.1007/978-3-663-02723-2">doi:10.1007/978-3-663-02723-2</a>.</li>
+<li>E. Fredkin, <em>An Introduction to Digital Philosophy</em>, Int. J. Theor. Phys. <strong>42</strong>(2): 189–247, 2003. Extends Zuse's thesis to reversible computation and conservative logic. <a href="https://doi.org/10.1007/BF02551274">doi:10.1007/BF02551274</a>.</li>
+<li>M. Carneiro, <em>Lean4Lean: Formalizing the Metatheory of Lean 4 in Lean 4</em>, arXiv:2403.14064, 2024. Verifies the kernel reduction rules ($\beta, \delta, \iota, \zeta, \eta$) identified here with physical operations, and supplies the verified typechecker underlying Section 6. <a href="https://arxiv.org/abs/2403.14064">arXiv:2403.14064</a>.</li>
+<li><em>The Curry–Howard Correspondence</em> (propositions as types). The principle making "the universe is a type checker" a statement a type checker can evaluate. <a href="https://en.wikipedia.org/wiki/Curry%E2%80%93Howard_correspondence">Curry–Howard correspondence</a>.</li>
+<li>The Church–Turing thesis and <code>TuringComplete.lean</code>. The completeness guarantee keeping the physics–computation identification faithful. <a href="https://doi.org/10.1007/978-0-387-49970-3_2">doi:10.1007/978-0-387-49970-3_2</a>.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

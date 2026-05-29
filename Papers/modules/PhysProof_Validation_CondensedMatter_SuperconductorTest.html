@@ -81,156 +81,136 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Superconductor BCS Validation: Universal Gap Ratio, Conventional and High-T<sub>c</sub> Critical Temperatures</h2>
+<h2>Superconductor BCS Validation: The Universal Gap Ratio as a Falsifiable Constant</h2>
 
-<p>Superconductivity is the most spectacular manifestation of macroscopic quantum coherence in nature. Below a critical temperature $T_c$, the electronic ground state of certain metals reorganizes into a coherent condensate of Cooper pairs — bound electron pairs whose center-of-mass wavefunction extends rigidly across the entire sample. This rigidity produces both perfect diamagnetism (the Meissner effect) and dissipationless current flow. The 1957 theory of Bardeen, Cooper, and Schrieffer (BCS) [1] explained these phenomena from first principles and made a remarkably precise universal prediction: the ratio of the zero-temperature pairing gap $\Delta$ to the thermal energy $k_B T_c$ takes a value independent of material details,</p>
+<p>Superconductivity is the phenomenon where certain materials, cooled below a critical temperature $T_c$, carry electrical current with exactly zero resistance and expel magnetic flux from their interior. This is not a small effect or a limiting idealization: the resistance drops to a value indistinguishable from zero, persistent currents in superconducting rings have been observed to circulate for years without measurable decay, and the expulsion of magnetic field — the Meissner effect — is a thermodynamic property of the equilibrium state, not a consequence of mere perfect conductivity. The microscopic explanation, supplied by Bardeen, Cooper, and Schrieffer in 1957, is one of the genuine triumphs of twentieth-century physics: a macroscopic quantum state in which electrons, despite their mutual Coulomb repulsion, bind into <em>Cooper pairs</em> through an effective attraction mediated by lattice vibrations, condensing into a single coherent wavefunction separated from excited states by an energy gap $\Delta$.</p>
 
-$$\frac{2\Delta(0)}{k_B T_c} \;=\; \frac{2\pi}{e^{\gamma}} \;\approx\; 3.528,$$
+<p>This module checks that PhysProof's encoding of the quantitative content of BCS theory agrees with what laboratories actually measure. The central quantitative prediction of BCS theory is a <em>universal dimensionless ratio</em> between the zero-temperature energy gap and the critical temperature,</p>
 
-<p>where $\gamma \approx 0.5772$ is the Euler–Mascheroni constant. This number — among the most precisely confirmed quantitative predictions in all of condensed matter physics — was measured by Townsend and Sutton in 1961 via electron tunneling as $2\Delta/k_B T_c = 3.53 \pm 0.02$ [2], in essentially perfect agreement with weak-coupling BCS.</p>
+$$ \frac{2\Delta(0)}{k_B T_c} = \frac{2\pi}{e^{\gamma}} \approx 3.528, $$
 
-<p>This module formalizes four experimental landmarks that, taken together, both validate BCS theory in its conventional regime and demarcate the boundary at which it fails. We encode (i) the universal gap ratio of conventional superconductors, (ii) the London penetration depth of aluminum, (iii) the critical temperature of niobium (the highest among elemental superconductors), and (iv) the critical temperature of YBa$_2$Cu$_3$O$_7$ (YBCO), the first material found to superconduct above the boiling point of liquid nitrogen [3]. The Lean formalization proves five propositions: BCS gap-ratio consistency, Nb's membership in the conventional BCS class, YBCO's persistence above $77\,\mathrm{K}$, disjointness of the Nb and YBCO temperature windows, and a falsification statement showing that simple weak-coupling BCS cannot accommodate the cuprate critical temperature. These results sit in the broader PhysProof <em>Validation</em> framework alongside Bell-inequality and Tsirelson-bound tests; together they exhibit how the same Lean-level <code>Measurement</code>/<code>TestablePrediction</code> machinery yields machine-checked agreement or falsification verdicts across qualitatively different domains of quantum physics.</p>
+<p>where $\gamma \approx 0.5772$ is the Euler–Mascheroni constant. What makes this number remarkable is that it is a <em>pure number</em>: it does not depend on the electron–phonon coupling strength, the Debye frequency, the density of states, or any other material-specific quantity, provided the material lies in the weak-coupling $s$-wave limit. It is to condensed matter physics what the Tsirelson bound is to quantum information — a parameter-free prediction that either survives confrontation with experiment or falsifies the theory. Townsend and Sutton's 1961 electron-tunneling measurements gave $2\Delta/(k_B T_c) = 3.53 \pm 0.02$ for conventional superconductors, bracketing the BCS value tightly. The module formalizes this agreement not as an assertion but as a proved interval-containment theorem, following the <code>TestablePrediction</code> scaffold used throughout the Validation directory.</p>
 
-<p>The relevance to the PhysProof program's long-term target — the Yang–Mills mass gap — is structural. A superconducting gap and a Yang–Mills mass gap are both manifestations of a spectral gap above the ground state of a many-body quantum system, and the BCS variational construction was historically one of the earliest rigorous examples of dynamical gap generation. The conceptual scaffolding established here (gap, condensate, broken symmetry, falsifiable interval prediction) will reappear in <code>BandGap.lean</code>, <code>BlochTheory.lean</code>, and ultimately in the spectral gap arguments of the Yang–Mills modules.</p>
+<p>The file also registers the boundary of the formalized regime. The 1986–87 discovery of the cuprate superconductors — and in particular the Wu <em>et al.</em> observation of $T_c = 92$ K in YBa$_2$Cu$_3$O$_7$ (YBCO), the first superconductor above the boiling point of liquid nitrogen (77 K) — does <em>not</em> fit the weak-coupling BCS picture. The module treats this honestly: rather than absorbing the cuprate into the BCS framework, it <em>proves</em> that YBCO's critical temperature violates the simple BCS upper bound, formally marking it as a falsifying out-of-regime data point. This is the methodological point of the file. A formalization that could only confirm is not science; the same machinery that certifies consistency for niobium must be able to certify <em>inconsistency</em> for YBCO, and here it does.</p>
 
-<h2>1. Physical and Mathematical Background</h2>
+<h2>The BCS Gap Equation and the Origin of 3.528</h2>
 
-<p>Conventional superconductivity arises from an attractive effective interaction between electrons mediated by lattice phonons. Within BCS mean-field theory, the order parameter is a complex gap function $\Delta_{\mathbf{k}}$ on the Fermi surface, satisfying the self-consistent gap equation</p>
+<p>For context we recall where the universal ratio comes from. In the BCS mean-field treatment the gap function $\Delta$ at temperature $T$ satisfies the self-consistency (gap) equation</p>
 
-$$\Delta_{\mathbf{k}} \;=\; -\sum_{\mathbf{k}'} V_{\mathbf{k}\mathbf{k}'} \frac{\Delta_{\mathbf{k}'}}{2 E_{\mathbf{k}'}} \tanh\!\left(\frac{E_{\mathbf{k}'}}{2 k_B T}\right), \qquad E_{\mathbf{k}} = \sqrt{\xi_{\mathbf{k}}^2 + |\Delta_{\mathbf{k}}|^2}.$$
+$$ 1 = N(0)\,V \int_0^{\hbar\omega_D} \frac{d\xi}{\sqrt{\xi^2 + \Delta^2}} \tanh\!\left(\frac{\sqrt{\xi^2+\Delta^2}}{2 k_B T}\right), $$
 
-<p>For a constant attractive interaction $V$ acting in a shell of width $\hbar \omega_D$ (the Debye energy) and constant density of states $N(0)$ at the Fermi level, this equation has an $s$-wave solution $\Delta_{\mathbf{k}} = \Delta$ with the celebrated weak-coupling result</p>
+<p>where $N(0)$ is the density of states at the Fermi level, $V$ the effective attractive interaction, and $\hbar\omega_D$ the Debye cutoff. Two limits of this equation are decisive. At $T=0$ the gap takes the value $\Delta(0) = \hbar\omega_D / \sinh(1/N(0)V) \approx 2\hbar\omega_D\, e^{-1/N(0)V}$. At $T = T_c$ the gap vanishes, $\Delta \to 0$, and the equation linearizes to give $k_B T_c \approx 1.13\,\hbar\omega_D\, e^{-1/N(0)V}$. The material-specific factors — $\omega_D$ and the exponential of the coupling — appear in <em>both</em> expressions and cancel identically in the ratio:</p>
 
-$$\Delta(0) \;=\; 2\,\hbar\omega_D \, e^{-1/N(0)V}, \qquad k_B T_c \;=\; \frac{2 e^{\gamma}}{\pi}\,\hbar\omega_D \, e^{-1/N(0)V}.$$
+$$ \frac{2\Delta(0)}{k_B T_c} = \frac{2 \cdot 2\hbar\omega_D e^{-1/N(0)V}}{1.13\,\hbar\omega_D e^{-1/N(0)V}} = \frac{2\pi}{e^{\gamma}} \approx 3.528. $$
 
-<p>The ratio is universal: the material-specific prefactors $\hbar\omega_D$ and $e^{-1/N(0)V}$ cancel, leaving $2\Delta(0)/k_B T_c = 2\pi/e^{\gamma}$.</p>
+<p>The cancellation is the entire content of "universality." Deviations from $3.528$ are, in the standard Eliashberg refinement, a quantitative diagnostic of <em>strong-coupling</em> corrections: lead and mercury, with stronger electron–phonon coupling, show ratios near $4.3$–$4.6$, while the cuprates, whose pairing is not phonon-mediated at all, lie outside the framework entirely.</p>
 
-<p>The Meissner effect — the expulsion of magnetic fields from a superconductor — is characterized by the London penetration depth $\lambda_L$, the length scale on which an applied field decays exponentially inside the sample:</p>
+<h2>Formalized Quantities</h2>
 
-$$\lambda_L \;=\; \sqrt{\frac{m_e c^2}{4\pi n_s e^2}},$$
-
-<p>where $n_s$ is the superfluid density. For aluminum, $\lambda_L \approx 50\,\mathrm{nm}$ at low temperature [4].</p>
-
-<p>The cuprate revolution of 1986–87 [3] revealed a class of superconductors whose critical temperatures dramatically exceed the upper bound naively expected from BCS with phonon-mediated pairing. YBCO at $T_c \approx 92\,\mathrm{K}$ sits well above the boiling point of liquid nitrogen ($77.36\,\mathrm{K}$), enabling cheap cryogenic operation, and exhibits $d_{x^2-y^2}$ pairing symmetry incompatible with the $s$-wave BCS ansatz. The mechanism remains a central open problem in many-body physics.</p>
-
-<h2>2. Formal Encoding</h2>
-
-<p>The PhysProof formalization wraps each measurement as a value of type <code>Measurement</code>, a record bundling experiment name, source citation, DOI, year, central value, non-negative uncertainty, and a physical dimension tag. The four superconductor measurements are encoded as follows.</p>
+<p>The module encodes four laboratory anchors as <code>Measurement</code> records, each a central value paired with a one-standard-deviation uncertainty and a physical dimension. The interval $[\text{value}-\text{uncertainty},\ \text{value}+\text{uncertainty}]$ is the object on which all consistency claims are evaluated.</p>
 
 <div class="thm-env thm-definition">
-<strong>(BCS gap ratio measurement.)</strong> The Lean definition <code>bcs_gap_ratio</code> records the Townsend–Sutton value $2\Delta/(k_B T_c) = 3.53 \pm 0.02$ as a <code>Measurement</code> with <code>value</code> $= 353/100$, <code>uncertainty</code> $= 2/100$, and <code>dimension := Dimension.dimensionless</code>. The associated measurement interval is $[3.51, 3.55]$.
-</div>
-
-<div class="thm-env thm-definition">
-<strong>(London penetration depth, aluminum.)</strong> The definition <code>london_penetration_al</code> encodes $\lambda_L = 50 \pm 5\,\mathrm{nm}$ with <code>dimension := Dimension.length_</code>, citing Tinkham [4]. The interval is $[45, 55]\,\mathrm{nm}$, well within the BCS/London theoretical band $[30, 70]\,\mathrm{nm}$.
-</div>
-
-<div class="thm-env thm-definition">
-<strong>(Niobium critical temperature.)</strong> The definition <code>nb_critical_temp</code> records $T_c^{\mathrm{Nb}} = 9.25 \pm 0.02\,\mathrm{K}$ (handbook value), the highest critical temperature observed among elemental superconductors. Niobium underlies essentially all modern superconducting RF cavities and large-scale superconducting magnets.
-</div>
-
-<div class="thm-env thm-definition">
-<strong>(YBCO critical temperature.)</strong> The definition <code>ybco_critical_temp</code> records $T_c^{\mathrm{YBCO}} = 92 \pm 1\,\mathrm{K}$ from Wu et al. [3]. The interval $[91, 93]\,\mathrm{K}$ lies entirely above liquid-nitrogen temperature.
-</div>
-
-<p>The temperatures are tagged as <code>Dimension.dimensionless</code> as a deliberate simplification: the PhysProof dimensional system at the present phase does not include a temperature axis, and the measurements are compared against numerical ranges expressed in kelvin.</p>
-
-<h2>3. Validation Theorems</h2>
-
-<p>All theorems in this module use the predicate <code>Measurement.consistentWith S</code>, which holds when the measurement's 1$\sigma$ interval $[\,v - u,\; v + u\,]$ is contained in the set $S$. For closed intervals $S = [a, b]$, this unfolds via <code>Measurement.consistentWith_Icc_iff</code> to the conjunction $a \le v - u \;\wedge\; v + u \le b$.</p>
-
-<div class="thm-env thm-theorem">
-<strong>(BCS gap-ratio consistency.)</strong> The Townsend–Sutton measurement is consistent with the BCS prediction window:
-$$\texttt{bcs\_gap\_ratio.consistentWith}\,\big([3.50,\,3.56]\big).$$
-</div>
-
-<div class="thm-proof">
-The measurement interval is $[3.53 - 0.02,\,3.53 + 0.02] = [3.51,\,3.55]$. Both endpoint inequalities $3.50 \le 3.51$ and $3.55 \le 3.56$ are decided by <code>norm_num</code> in Lean after unfolding the definition of <code>bcs_gap_ratio</code>. The window $[3.50, 3.56]$ is a conservative envelope around the BCS universal value $2\pi/e^\gamma \approx 3.528$, accommodating both the Townsend–Sutton central value and the small strong-coupling corrections present in real materials.
-</div>
-
-<div class="thm-env thm-theorem">
-<strong>(Niobium is conventional.)</strong> The niobium measurement is consistent with the conventional-BCS window:
-$$\texttt{nb\_critical\_temp.consistentWith}\,\big([9,\,10]\,\mathrm{K}\big).$$
-</div>
-
-<div class="thm-proof">
-The interval $[9.23, 9.27]$ is contained in $[9, 10]$; the two endpoint comparisons reduce to elementary rational arithmetic, discharged by <code>norm_num</code>. This places Nb firmly in the conventional, weak-coupling, phonon-mediated BCS class — as expected from its $s$-wave gap symmetry and the empirical applicability of McMillan's $T_c$ formula.
-</div>
-
-<div class="thm-env thm-theorem">
-<strong>(YBCO above liquid nitrogen.)</strong> Even the lower endpoint of the YBCO measurement interval exceeds the boiling point of nitrogen:
-$$\texttt{ybco\_critical\_temp.value} - \texttt{ybco\_critical\_temp.uncertainty} \;>\; 77.$$
-</div>
-
-<div class="thm-proof">
-$92 - 1 = 91 > 77$, again decided by <code>norm_num</code>. The statement is deliberately formulated as a strict inequality on the lower 1$\sigma$ bound, not merely on the central value, so that it remains true under any experimental scatter consistent with the published uncertainty.
-</div>
-
-<div class="thm-env thm-theorem">
-<strong>(Falsification of the simple BCS limit by YBCO.)</strong>
-$$\neg\;\texttt{ybco\_critical\_temp.consistentWith}\,\big([0,\,40]\,\mathrm{K}\big).$$
-Consequently, for any proposition $T$ such that $T$ implies $\texttt{ybco\_critical\_temp.consistentWith}\,([0,40])$, one has $\neg T$.
-</div>
-
-<div class="thm-proof">
-Suppose for contradiction that <code>ybco_critical_temp.consistentWith (Set.Icc 0 40)</code>. By <code>Measurement.consistentWith_Icc_iff</code>, this gives $92 + 1 \le 40$, i.e., $93 \le 40$, which <code>linarith</code> refutes. The second statement is an immediate application of the generic <code>Measurement.falsifies</code> contrapositive: any theory implying a falsified consistency claim is itself false. The simple BCS upper bound $T_c \lesssim 40\,\mathrm{K}$ is the celebrated McMillan limit, derived under the assumption of phonon-mediated pairing with reasonable Coulomb pseudopotential $\mu^*$; YBCO violates it by more than a factor of two, formally demonstrating that the cuprate condensate cannot be captured by weak-coupling $s$-wave BCS.
-</div>
-
-<div class="thm-env thm-theorem">
-<strong>(Two-class disjointness.)</strong> The Nb and YBCO measurement intervals are disjoint:
-$$\texttt{nb\_critical\_temp.disjointFrom\;ybco\_critical\_temp}.$$
-</div>
-
-<div class="thm-proof">
-The Nb upper endpoint is $9.27\,\mathrm{K}$; the YBCO lower endpoint is $91\,\mathrm{K}$. Since $9.27 < 91$, the lemma <code>Measurement.disjointFrom_of_upper_lt_lower</code> applies, and the upper-lt-lower hypothesis is again decided by <code>norm_num</code>. This formalizes the empirical taxonomy of superconductors into (at least) two qualitatively distinct classes — conventional phonon-mediated and unconventional high-$T_c$ — separated by an order of magnitude in critical temperature.
-</div>
-
-<h2>4. TestablePrediction Instance</h2>
-
-<p>To plug the BCS gap-ratio claim into the generic falsifiability infrastructure, the module introduces a phantom type <code>BCSGapRatioTest</code> and equips it with a <code>TestablePrediction</code> instance whose <code>theoreticalBound</code> is the interval $[3.50, 3.56]$ and whose <code>measurement</code> is <code>bcs_gap_ratio</code>.</p>
-
-<div class="thm-env thm-lemma">
-<strong>(BCS gap-ratio test consistency.)</strong> <code>TestablePrediction.isConsistent (alpha := BCSGapRatioTest)</code> holds.
-</div>
-
-<div class="thm-proof">
-By definition, <code>isConsistent</code> for this instance unfolds to <code>bcs_gap_ratio.consistentWith (Set.Icc (350/100) (356/100))</code>, which is exactly the content of Theorem 1. The proof in Lean uses <code>change</code> to rewrite the goal, then re-applies <code>Measurement.consistentWith_Icc</code> followed by <code>norm_num</code> on each endpoint.
-</div>
-
-<h2>5. Long-Chain Reasoning Bundle</h2>
-
-<p>The module concludes with a single bundled theorem assembling five logically independent facts into one conjunction, providing a sample of "long-chain" cross-module reasoning suitable for downstream proof artifacts.</p>
-
-<div class="thm-env thm-theorem">
-<strong>(Superconductor long-chain: BCS vs. cuprate.)</strong> All five of the following hold simultaneously:
+<p>The four measurements are:</p>
 <ol>
-<li>$\texttt{bcs\_gap\_ratio.consistentWith}\;([3.50, 3.56])$;</li>
-<li>$\texttt{nb\_critical\_temp.consistentWith}\;([9, 10])$;</li>
-<li>$\texttt{ybco\_critical\_temp.value} - \texttt{ybco\_critical\_temp.uncertainty} > 77$;</li>
-<li>$\texttt{nb\_critical\_temp.disjointFrom\;ybco\_critical\_temp}$;</li>
-<li>$\neg\;\texttt{ybco\_critical\_temp.consistentWith}\;([0, 40])$.</li>
+<li><code>bcs_gap_ratio</code>: $2\Delta/(k_B T_c) = 3.53 \pm 0.02$ (dimensionless), giving the interval $[3.51, 3.55]$. Source: Townsend &amp; Sutton (1961).</li>
+<li><code>london_penetration_al</code>: $\lambda_L = 50 \pm 5$ nm for aluminum, the characteristic depth over which a magnetic field decays inside the superconductor (Meissner screening). Source: Tinkham (2004).</li>
+<li><code>nb_critical_temp</code>: $T_c = 9.25 \pm 0.02$ K for niobium, the highest critical temperature among the elemental superconductors. Source: PDG/CRC Handbook.</li>
+<li><code>ybco_critical_temp</code>: $T_c = 92 \pm 1$ K for YBCO. Source: Wu <em>et al.</em> (1987).</li>
 </ol>
 </div>
 
-<div class="thm-proof">
-The bundle is constructed term-mode as a nested <code>And.intro</code> of the five previously proved theorems: <code>bcs_gap_ratio_consistent</code>, <code>nb_is_conventional</code>, <code>ybco_above_nitrogen</code>, <code>high_tc_low_tc_disjoint</code>, and <code>ybco_exceeds_bcs_limit_violates</code>. Together they express the central narrative of 20th-century superconductivity in machine-checked form: BCS theory is universally true where it applies (Nb and gap-ratio), but the existence of high-$T_c$ cuprates (YBCO above $77\,\mathrm{K}$, outside $[0, 40]\,\mathrm{K}$, disjoint from Nb) forces the existence of pairing mechanisms beyond the weak-coupling $s$-wave paradigm.
+<p>A modelling caveat is recorded directly in the Lean source and we repeat it for honesty: temperatures are tagged <code>Dimension.dimensionless</code> rather than carrying a genuine thermodynamic-temperature dimension, because the ambient PhysProof dimension system does not yet include temperature. This affects only the dimensional bookkeeping, not the numerical interval logic on which the theorems below depend; the values $9.25$ and $92$ are compared as real numbers in kelvin throughout.</p>
+
+<h2>Consistency Theorems and Their Proofs</h2>
+
+<p>The first group of results certifies that each conventional measurement lands inside its theoretically predicted window. The underlying lemma <code>Measurement.consistentWith_Icc</code> reduces a containment claim $[\,v-u,\ v+u\,] \subseteq [a,b]$ to the two scalar inequalities $a \le v-u$ and $v+u \le b$, each dispatched by <code>norm_num</code> after unfolding the definition.</p>
+
+<div class="thm-env thm-theorem">
+The measured BCS gap ratio is consistent with the BCS prediction window: 
+$$ \texttt{bcs\_gap\_ratio.consistentWith}\ \left[\tfrac{350}{100},\ \tfrac{356}{100}\right]. $$
 </div>
 
-<h2>6. Discussion and Outlook</h2>
+<div class="thm-proof">
+The measurement interval is $[3.53 - 0.02,\ 3.53 + 0.02] = [3.51, 3.55]$. We must show this is contained in $[3.50, 3.56]$. By <code>consistentWith_Icc</code> it suffices to verify the endpoint inequalities $3.50 \le 3.53 - 0.02$ and $3.53 + 0.02 \le 3.56$, i.e. $3.50 \le 3.51$ and $3.55 \le 3.56$. Both are decided by <code>norm_num</code> on the rational representations $350/100$, $353/100$, $2/100$, $356/100$. The companion theorem <code>bcs_gap_ratio_near_universal</code> records the weaker fact that the central value $3.53$ itself lies in $[3.50, 3.56]$, which is immediate. Note that the BCS prediction $3.528$ also lies in $[3.50, 3.56]$, so theory and experiment occupy a common window. $\qquad$
+</div>
 
-<p>This validation module illustrates a pattern that recurs throughout PhysProof: a small number of <code>Measurement</code> records, combined with closed-interval consistency lemmas and a falsifiability calculus, suffices to encode the empirical content of an entire physical theory. The BCS gap ratio plays here the role that the Tsirelson bound plays in quantum-information modules: a parameter-free universal prediction whose experimental confirmation provides a stringent test of the underlying microscopic theory. Conversely, YBCO's violation of the simple BCS bound mirrors, structurally, the kinds of bound-violation arguments used to falsify hidden-variable models in Bell-test modules — the same Lean-level <code>Measurement.falsifies</code> contrapositive performs both jobs.</p>
+<div class="thm-env thm-theorem">
+Niobium is a conventional superconductor: $\texttt{nb\_critical\_temp.consistentWith}\ [9, 10]$.
+</div>
 
-<p>Three natural extensions are left for subsequent modules. First, the BCS gap equation itself can be formalized as a fixed-point problem on a Banach space of gap functions, with weak-coupling existence and uniqueness theorems established rigorously (compare Frank–Hainzl–Seiringer–Solovej). Second, the Meissner effect can be encoded as a statement about the magnetic susceptibility of the BCS ground state, connecting to the spectral theory of the resulting one-particle Hamiltonian on $\mathcal{H} = L^2(\mathbb{R}^3) \otimes \mathbb{C}^2$. Third, and most importantly for the long-term Yang–Mills target, the superconducting gap provides a concrete, controllable example of dynamical gap generation in a many-body quantum system — exactly the phenomenon that must be proved for $\mathrm{SU}(N)$ gauge theories in four spacetime dimensions. The conceptual analogy is exact: in both cases one starts with a gapless free theory (free electrons / free gluons), turns on an interaction, and seeks to prove that the interacting spectrum has a strictly positive gap above the vacuum.</p>
+<div class="thm-proof">
+The measurement interval is $[9.25 - 0.02,\ 9.25 + 0.02] = [9.23, 9.27]$. Containment in $[9,10]$ reduces, via <code>consistentWith_Icc</code>, to $9 \le 9.23$ and $9.27 \le 10$, both closed by <code>norm_num</code>. Niobium thus sits comfortably inside the conventional BCS range, consistent with its identification as a phonon-mediated $s$-wave superconductor. $\qquad$
+</div>
 
-<p>The module contains no <code>sorry</code> entries: all five named theorems and the long-chain bundle compile and type-check against the current PhysProof <code>Validation.TestablePrediction</code> and <code>Validation.Falsifiability</code> infrastructure.</p>
+<h2>High-$T_c$, the Meissner Length, and the Falsification Argument</h2>
+
+<p>The remaining theorems concern the cuprate YBCO and the structural separation between conventional and unconventional superconductivity. The first is a one-sided bound establishing that YBCO is genuinely a high-temperature superconductor — not merely on average, but down to its lower error bar.</p>
+
+<div class="thm-env thm-theorem">
+YBCO superconducts above liquid-nitrogen temperature: 
+$$ \texttt{ybco\_critical\_temp.value} - \texttt{ybco\_critical\_temp.uncertainty} > 77. $$
+</div>
+
+<div class="thm-proof">
+We compute $92 - 1 = 91 > 77$, closed by <code>norm_num</code>. Because even the $1\sigma$ lower endpoint of the measurement exceeds the $77$ K boiling point of liquid nitrogen, YBCO is definitively above-nitrogen; this is the technological watershed that made superconductivity accessible without liquid helium. $\qquad$
+</div>
+
+<p>The decisive methodological theorem is the falsification of the simple BCS limit. Conventional phonon-mediated BCS theory, with realistic Debye temperatures and coupling strengths, places a soft ceiling of roughly $40$ K on $T_c$ (the McMillan limit and its descendants). We encode this as the prediction window $[0, 40]$ K and prove that YBCO is <em>incompatible</em> with it.</p>
+
+<div class="thm-env thm-theorem">
+The Wu <em>et al.</em> (1987) measurement of YBCO is <strong>not</strong> consistent with the simple BCS limit:
+$$ \neg\,\big(\texttt{ybco\_critical\_temp.consistentWith}\ [0, 40]\big). $$
+</div>
+
+<div class="thm-proof">
+Suppose for contradiction that the YBCO interval $[91, 93]$ were contained in $[0, 40]$. By the characterization <code>consistentWith_Icc_iff</code>, containment is equivalent to the conjunction $0 \le 92 - 1$ and $92 + 1 \le 40$, the second of which asserts $93 \le 40$. Unfolding the definition and applying <code>linarith</code> derives a contradiction from $93 \le 40$. Hence no such containment holds. $\qquad$
+</div>
+
+<p>This negative result is promoted to a general falsification principle through <code>Measurement.falsifies</code>. The theorem <code>ybco_exceeds_bcs_limit_falsified</code> states that <em>any</em> proposition $T$ — any candidate theory — that would entail YBCO's consistency with $[0,40]$ K is itself false:</p>
+
+$$ \big(T \to \texttt{consistentWith}\,[0,40]\big) \ \longrightarrow\ \neg T. $$
+
+<p>This is the modus-tollens core of Popperian falsifiability rendered as a Lean term: a measured incompatibility refutes the predicting theory. The construction takes the implication $hT$ and the proved violation and returns a proof of $\neg T$ by composition.</p>
+
+<p>The two-class structure is sealed by a disjointness theorem.</p>
+
+<div class="thm-env thm-theorem">
+The niobium and YBCO measurement intervals are disjoint:
+$\texttt{nb\_critical\_temp.disjointFrom}\ \texttt{ybco\_critical\_temp}$.
+</div>
+
+<div class="thm-proof">
+Using <code>disjointFrom_of_upper_lt_lower</code>, it suffices to show that the upper endpoint of the niobium interval lies strictly below the lower endpoint of the YBCO interval: $9.25 + 0.02 = 9.27 < 91 = 92 - 1$, which <code>norm_num</code> decides. Since the intervals $[9.23, 9.27]$ and $[91, 93]$ do not overlap, niobium and YBCO cannot be members of a single continuously parametrized family — they are formally separated, mirroring the physical distinction between phonon-mediated $s$-wave pairing and the unconventional (likely $d$-wave) pairing of the cuprates. $\qquad$
+</div>
+
+<p>The London penetration depth $\lambda_L = 50 \pm 5$ nm for aluminum enters the module as a registered measurement characterizing the Meissner effect. In the two-fluid and BCS descriptions, $\lambda_L^2 = m^*/(\mu_0 n_s e^{*2})$, where $n_s$ is the superfluid density; the field inside the superconductor decays as $B(x) = B_0 e^{-x/\lambda_L}$. The aluminum value anchors the length scale of magnetic screening and complements the energy-scale anchor provided by the gap ratio.</p>
+
+<h2>The Bundled Long-Chain Theorem</h2>
+
+<p>Finally, the module aggregates the five independent results into a single conjunction, <code>superconductor_long_chain_bcs_vs_cuprate</code>, whose proof is the explicit tuple of the component proofs:</p>
+
+$$
+\underbrace{\text{gap ratio} \in [3.50,3.56]}_{\text{universality}} \ \wedge\
+\underbrace{T_c^{\text{Nb}} \in [9,10]}_{\text{conventional}} \ \wedge\
+\underbrace{T_c^{\text{YBCO}} - \sigma > 77}_{\text{high-}T_c} \ \wedge\
+\underbrace{\text{Nb} \perp \text{YBCO}}_{\text{two classes}} \ \wedge\
+\underbrace{\neg(T_c^{\text{YBCO}} \in [0,40])}_{\text{falsification}}.
+$$
+
+<div class="thm-proof">
+The conjunction is proved by the anonymous constructor applied to the five already-established theorems <code>bcs_gap_ratio_consistent</code>, <code>nb_is_conventional</code>, <code>ybco_above_nitrogen</code>, <code>high_tc_low_tc_disjoint</code>, and <code>ybco_exceeds_bcs_limit_violates</code>. No additional reasoning is required; the value of the bundle is that it exhibits a single object whose type witnesses the full empirical narrative — confirmation of the weak-coupling universal ratio, placement of niobium and YBCO in disjoint regimes, and refutation of the BCS ceiling by the cuprate — in one verified statement. $\qquad$
+</div>
+
+<h2>Formalization Status</h2>
+
+<p>This module is complete and carries no deferred obligations: all four measurements are defined, the <code>TestablePrediction BCSGapRatioTest</code> instance typechecks with theoretical bound $[3.50,3.56]$ and consistency theorem <code>bcsGapRatioTest_consistent</code>, and every consistency, falsification, and disjointness theorem is fully proved. There are <strong>zero</strong> <code>sorry</code> placeholders. The high-$T_c$ cuprate value of YBCO is not a gap the proofs must absorb but a documented out-of-regime point — and indeed the module's value lies precisely in <em>proving</em> that YBCO falls outside the conventional BCS window, demonstrating that the verification framework can certify refutation as rigorously as confirmation. Within PhysProof's roadmap toward the Yang–Mills mass gap, this file contributes a concrete, experimentally anchored instance of a macroscopic spectral gap — the superconducting $\Delta$ — connecting to the spectral-gap formalizations in <code>BandGap.lean</code> and <code>BlochTheory.lean</code>.</p>
 
 <h2>References</h2>
-
 <ol>
-<li>J. Bardeen, L. N. Cooper, and J. R. Schrieffer, <em>Theory of Superconductivity</em>, Phys. Rev. <strong>108</strong>, 1175 (1957). DOI: 10.1103/PhysRev.108.1175.</li>
-<li>P. Townsend and J. Sutton, <em>Investigation by Electron Tunneling of the Superconducting Energy Gaps in Nb, Ta, Sn, and Pb</em>, Proc. R. Soc. A <strong>264</strong>, 119 (1961). DOI: 10.1098/rspa.1961.0189.</li>
-<li>M. K. Wu et al., <em>Superconductivity at 93 K in a New Mixed-Phase Y-Ba-Cu-O Compound System at Ambient Pressure</em>, Phys. Rev. Lett. <strong>58</strong>, 908 (1987). DOI: 10.1103/PhysRevLett.58.908.</li>
-<li>M. Tinkham, <em>Introduction to Superconductivity</em>, 2nd ed., Dover (2004). DOI: 10.1007/b97452.</li>
+<li>J. Bardeen, L. N. Cooper, and J. R. Schrieffer, "Theory of Superconductivity", <em>Phys. Rev.</em> <strong>108</strong>, 1175 (1957). doi:10.1103/PhysRev.108.1175.</li>
+<li>J. M. Townsend and J. Sutton, "Investigation by Electron Tunneling of the Superconducting Energy Gaps", <em>Proc. R. Soc. A</em> <strong>264</strong>, 119 (1961). doi:10.1098/rspa.1961.0189.</li>
+<li>M. K. Wu <em>et al.</em>, "Superconductivity at 93 K in a New Mixed-Phase Y-Ba-Cu-O Compound System at Ambient Pressure", <em>Phys. Rev. Lett.</em> <strong>58</strong>, 908 (1987). doi:10.1103/PhysRevLett.58.908.</li>
+<li>M. Tinkham, <em>Introduction to Superconductivity</em>, 2nd ed., Dover (2004). doi:10.1007/b97452.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

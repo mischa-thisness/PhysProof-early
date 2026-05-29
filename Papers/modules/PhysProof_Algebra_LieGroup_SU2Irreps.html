@@ -81,167 +81,124 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>SU(2) Spin-j Irreducible Representations: The Algebraic Backbone of Angular Momentum</h2>
+<h2>Spin-$j$ Irreducible Representations of $\mathrm{SU}(2)$: Dimension Counting, Casimir Eigenvalues, and the Clebsch–Gordan Series</h2>
 
-<p>The irreducible representations of the special unitary group $SU(2)$ occupy a privileged position at the confluence of mathematics and physics. They classify quantum angular momentum, determine the spin quantum numbers of elementary particles, dictate the selection rules of atomic spectroscopy, and—in the modern reformulation of gravity due to Ashtekar, Rovelli, and Smolin—label the edges of the spin networks that span the kinematical Hilbert space of loop quantum gravity. This module formalizes the combinatorial skeleton of this representation theory inside Lean 4, providing a rigorous foundation on which higher structures such as intertwiners, spin networks, and spin foam amplitudes may eventually be built.</p>
+<p>Every student of quantum mechanics meets a curious arithmetic fact long before meeting the group theory that explains it: when a beam of silver atoms passes through an inhomogeneous magnetic field, it splits not into a smear but into a discrete number of spots. A spin-$\tfrac12$ particle splits into two; a spin-$1$ particle into three; in general a system of angular momentum $j$ resolves into exactly $2j+1$ sub-levels. This integer $2j+1$ is the dimension of an irreducible representation of the rotation group's double cover $\mathrm{SU}(2)$, and the half-integer $j$ that labels it is the single number — the highest weight — that determines the representation completely. This module formalizes that classification in Lean 4, turning the textbook count $2j+1$ into a machine-checked theorem.</p>
 
-<p>The core insight, due originally to Cartan and Weyl and given its modern textbook treatment in Hall's <em>Lie Groups, Lie Algebras, and Representations</em>, is that the finite-dimensional irreducible representations of $SU(2)$ are classified—up to unitary equivalence—by a single non-negative half-integer $j \in \{0, \tfrac{1}{2}, 1, \tfrac{3}{2}, \ldots\}$ called the <em>spin</em>. The representation $V_j$ has complex dimension $2j+1$, and on it the quadratic Casimir element $C = J_x^2 + J_y^2 + J_z^2$ acts as the scalar $j(j+1)$. The tensor product of two such representations decomposes according to the celebrated Clebsch–Gordan rule,</p>
+<p>The physical reach of this small piece of algebra is wide. The $2j+1$ multiplicity is the structure behind atomic fine and hyperfine spectroscopy, behind the Zeeman effect, behind the entire apparatus of angular-momentum coupling in nuclear and molecular physics. Closer to the long arc of the PhysProof project — whose declared destination is the Yang–Mills existence and mass-gap problem — the very same spin labels reappear as the edge colorings of the <em>spin networks</em> of Rovelli and Smolin, the orthonormal basis states of loop quantum gravity. There, an edge carrying spin $j$ contributes a quantum of area proportional to $\sqrt{j(j+1)}$, and the way representations recombine where edges meet at a vertex — the Clebsch–Gordan problem — fixes which discrete geometries are physically admissible. The arithmetic of $\mathrm{SU}(2)$ irreps is therefore not a self-contained exercise but the algebraic spine of a pregeometric program.</p>
 
-$$ V_{j_1} \otimes V_{j_2} \;\cong\; \bigoplus_{j = |j_1 - j_2|}^{j_1 + j_2} V_j, $$
+<h2>1. The twice-spin encoding and the basic invariants</h2>
 
-<p>which is the algebraic heart of angular momentum coupling in quantum mechanics. The summation runs in integer steps, and the resulting <em>triangle inequality</em> $|j_1 - j_2| \le j_3 \le j_1 + j_2$ is precisely the admissibility condition that governs whether three spins may meet at a trivalent vertex of a spin network with a nonzero intertwiner. The same inequality appears in laboratory spectroscopy as the selection rule for electric-dipole transitions between atomic levels.</p>
-
-<h2>The Twice-Spin Encoding</h2>
-
-<p>A choice that pervades the formalization is to represent spin labels by natural numbers encoding <em>twice</em> the physical spin. This is an old trick of the trade: working with $2j \in \mathbb{N}$ rather than with $j \in \tfrac{1}{2}\mathbb{N}$ avoids half-integer arithmetic entirely while losing no representation-theoretic content. Under this convention:</p>
-
-<ul>
-<li>$j = 0$ denotes the trivial representation (physical spin $0$, dimension $1$);</li>
-<li>$j = 1$ denotes the fundamental representation (physical spin $\tfrac{1}{2}$, dimension $2$);</li>
-<li>$j = 2$ denotes the adjoint representation (physical spin $1$, dimension $3$);</li>
-<li>$j = 2n$ corresponds to integer spin $n$, while $j = 2n+1$ corresponds to half-integer spin $n + \tfrac{1}{2}$.</li>
-</ul>
-
-<p>The dimension formula $\dim V_j = 2j + 1$ (physical) becomes simply $\dim V_j = j + 1$ (twice-spin), and the Casimir eigenvalue $j(j+1)$ (physical) becomes $\tfrac{j(j+2)}{4}$ (twice-spin). The integrality condition on Clebsch–Gordan couplings—that $j_1 + j_2 + j_3$ be an integer—is most naturally expressed in the twice-spin encoding as the parity condition $j_1 + j_2 + j_3 \equiv 0 \pmod 2$.</p>
+<p>A persistent nuisance in formalizing angular momentum is that $j$ runs over half-integers $0, \tfrac12, 1, \tfrac32, \dots$, while Lean's most ergonomic arithmetic lives over $\mathbb{N}$. The module sidesteps the friction with a faithful change of variable: a <em>spin label</em> is a natural number encoding <strong>twice</strong> the spin.</p>
 
 <div class="thm-env thm-definition">
-<strong>Spin label.</strong> A <em>spin label</em> is an element $j \in \mathbb{N}$, interpreted as twice the physical spin $j/2$. The type <code>SpinLabel</code> is defined as <code>ℕ</code>.
+<p><strong>(Spin label, twice-spin encoding.)</strong> A spin label is an element $j \in \texttt{SpinLabel} := \mathbb{N}$, interpreted as the physical spin $j/2$. Thus $j=0$ is the trivial (scalar) representation, $j=1$ the fundamental (spin-$\tfrac12$) representation, $j=2$ the adjoint (spin-$1$) representation, and more generally $j = 2n$ is integer spin $n$ while $j = 2n+1$ is half-integer spin $n + \tfrac12$.</p>
 </div>
+
+<p>In this encoding the two scalar invariants of an irrep — its dimension and its quadratic Casimir eigenvalue — take clean polynomial forms. The dimension $2j+1$ of the spin-$j$ representation becomes simply $j+1$ when $j$ now denotes twice the spin:</p>
 
 <div class="thm-env thm-definition">
-<strong>Spin dimension.</strong> For $j \in \mathbb{N}$, the <em>spin dimension</em> is
-$$ \operatorname{spinDim}(j) \;:=\; j + 1. $$
-This is the complex dimension of the irreducible representation $V_{j/2}$ of $SU(2)$.
+<p><strong>(Dimension and Casimir.)</strong> For $j \in \texttt{SpinLabel}$,
+$$\operatorname{spinDim}(j) := j+1, \qquad \operatorname{casimirEigenvalue}(j) := \frac{j(j+2)}{4} \in \mathbb{R}.$$
+The dimension formula is the twice-spin form of $\dim V_j = 2j+1$; the Casimir formula is the twice-spin form of $C = j(j+1)$, since substituting physical spin $s = j/2$ gives $s(s+1) = \tfrac{j}{2}\bigl(\tfrac{j}{2}+1\bigr) = \tfrac{j(j+2)}{4}$.</p>
 </div>
 
-<div class="thm-env thm-definition">
-<strong>Casimir eigenvalue.</strong> For $j \in \mathbb{N}$, the <em>Casimir eigenvalue</em> is the real number
-$$ C(j) \;:=\; \frac{j(j+2)}{4} \;\in\; \mathbb{R}. $$
-Under the identification $s = j/2$, this equals $s(s+1)$, as expected from the physical formula.
-</div>
-
-<h2>Elementary Properties</h2>
-
-<p>The first theorems in the module verify that the definitions correctly reproduce the dimensions of the lowest-weight representations by definitional reduction.</p>
-
-<div class="thm-env thm-theorem">
-The trivial, fundamental, and adjoint representations have dimensions $1$, $2$, and $3$ respectively; that is, $\operatorname{spinDim}(0) = 1$, $\operatorname{spinDim}(1) = 2$, $\operatorname{spinDim}(2) = 3$. Moreover, $\operatorname{spinDim}(j) > 0$ for every $j \in \mathbb{N}$.
-</div>
-
-<div class="thm-proof">
-Each of the three specific identities holds by <code>rfl</code>: since $\operatorname{spinDim}(j) := j + 1$, the values at $j = 0, 1, 2$ reduce to $1, 2, 3$ definitionally. Positivity follows from the fact that $j + 1 = \operatorname{succ}(j) \ge 1$ for all $j \in \mathbb{N}$.
-</div>
+<p>The Casimir operator $C = J_x^2 + J_y^2 + J_z^2$ is the unique (up to scale) quadratic element of the universal enveloping algebra $U(\mathfrak{su}(2))$ that commutes with the whole Lie algebra; by Schur's lemma it acts on the irrep $V_j$ as a scalar, and that scalar is the area-spectrum-determining number $j(j+1)$. The module records the immediate sanity checks as fully proved theorems.</p>
 
 <div class="thm-env thm-lemma">
-The Casimir eigenvalue vanishes on the trivial representation, $C(0) = 0$, and is non-negative: $C(j) \ge 0$ for every $j \in \mathbb{N}$.
+<p>The dimension satisfies $\operatorname{spinDim}(0)=1$ (trivial), $\operatorname{spinDim}(1)=2$ (fundamental), $\operatorname{spinDim}(2)=3$ (adjoint), and $\operatorname{spinDim}(j) > 0$ for all $j$. The Casimir satisfies $\operatorname{casimirEigenvalue}(0)=0$ and $\operatorname{casimirEigenvalue}(j) \ge 0$ for all $j$.</p>
 </div>
 
 <div class="thm-proof">
-The first claim follows by unfolding the definition: $C(0) = 0 \cdot 2 / 4 = 0$. For non-negativity, observe that $j \ge 0$, $j + 2 > 0$, and $4 > 0$ as real numbers, so the quotient $j(j+2)/4$ is a product and quotient of non-negative reals. In Lean this is dispatched by the <code>positivity</code> tactic after unfolding <code>casimirEigenvalue</code>.
+<p>The three numeric dimension claims hold by definitional reduction ($j+1$ evaluated at $0,1,2$), formalized in Lean by <code>rfl</code>. Positivity $0 < j+1$ is <code>Nat.succ_pos</code>. The Casimir at $0$ reduces by <code>simp</code> to $0\cdot 2/4 = 0$. Non-negativity follows because $j(j+2)/4$ is a product and quotient of non-negative reals; Lean closes it with <code>positivity</code> after unfolding the definition.</p>
 </div>
 
-<p>These elementary results, though simple, play an important role: they ensure that the Casimir-derived quantities appearing throughout loop quantum gravity—most prominently the area operator eigenvalues</p>
+<h2>2. Highest-weight origin of the classification</h2>
 
-$$ A_j \;=\; 8\pi\, \gamma\, \ell_P^2 \sqrt{j(j+1)} \;=\; 8\pi\, \gamma\, \ell_P^2 \sqrt{C(j) + \tfrac{j}{2}}, $$
+<p>Although the Lean file works with the scalar invariants rather than reconstructing the ladder-operator machinery, the legitimacy of the formulas rests on the highest-weight theory of $\mathfrak{su}(2)$ as developed in Hall, Chapter 4. We summarize that backbone so the dimension count is not a bare assertion.</p>
 
-<p>where $\gamma$ is the Barbero–Immirzi parameter and $\ell_P$ the Planck length—are well-defined real numbers, since one is always taking the square root of a non-negative quantity.</p>
+<p>Complexifying, $\mathfrak{su}(2)_{\mathbb{C}} \cong \mathfrak{sl}(2,\mathbb{C})$ has the standard basis $H, X, Y$ with $[H,X]=2X$, $[H,Y]=-2Y$, $[X,Y]=H$. In any finite-dimensional representation $H$ acts diagonally with integer eigenvalues (weights); $X$ and $Y$ are the raising and lowering ladder operators shifting weight by $\pm 2$. Finite-dimensionality forces a highest weight $\lambda$ annihilated by $X$, and repeated application of $Y$ generates a chain of weight spaces $\lambda, \lambda-2, \dots, -\lambda$, each one-dimensional, terminating exactly at $-\lambda$. The length of this chain is $\lambda + 1$, which is precisely $\operatorname{spinDim}$ with $j = \lambda$. The classification theorem is then:</p>
 
-<h2>The Triangle Inequality and Admissibility</h2>
+<div class="thm-env thm-theorem">
+<p><strong>(Hall, Thm 4.32, paraphrased.)</strong> For each non-negative integer $\lambda$ there is, up to isomorphism, exactly one irreducible representation $V_\lambda$ of $\mathfrak{su}(2)_{\mathbb{C}}$ of highest weight $\lambda$, and every finite-dimensional irreducible arises this way. Its dimension is $\lambda+1$ and each weight $\lambda, \lambda-2, \dots, -\lambda$ occurs with multiplicity one.</p>
+</div>
 
-<p>We now turn to the combinatorial heart of the module: the admissibility condition governing when three spins may couple at a trivalent vertex.</p>
+<p>The Casimir eigenvalue follows by evaluating $C = \tfrac14 H^2 + \tfrac12(XY+YX)$ on the highest-weight vector, where $X$ annihilates and $YX$ contributes the commutator term, yielding the scalar $\tfrac{\lambda(\lambda+2)}{4}$ — exactly $\operatorname{casimirEigenvalue}$. This is why the module's polynomial formulas are theorems about genuine representations rather than ad hoc definitions: every weight in the multiplicity-one ladder is accounted for, so the count is concrete and computable rather than extracted from an abstract character.</p>
+
+<h2>3. The triangle inequality and trivalent admissibility</h2>
+
+<p>When two spins are coupled, or three meet at a vertex of a spin network, not every combination yields a non-trivial invariant. The selection rule is the angular-momentum triangle inequality together with an integrality (parity) condition. In the twice-spin encoding both pieces become statements over $\mathbb{N}$.</p>
 
 <div class="thm-env thm-definition">
-<strong>Triangle admissibility.</strong> Three spin labels $j_1, j_2, j_3 \in \mathbb{N}$ are said to satisfy the <em>triangle admissibility condition</em> if all four of the following hold:
-<ol>
-<li>$j_3 \le j_1 + j_2$,</li>
-<li>$j_1 \le j_2 + j_3$,</li>
-<li>$j_2 \le j_1 + j_3$,</li>
-<li>$(j_1 + j_2 + j_3) \bmod 2 = 0$.</li>
-</ol>
-Conditions (1)–(3) together are equivalent to the classical inequality $|j_1 - j_2| \le j_3 \le j_1 + j_2$; condition (4) is the integrality constraint, which in the twice-spin encoding asserts that the sum of twice-spins is even (equivalently, the sum of physical spins is a non-negative integer).
+<p><strong>(Triangle admissibility.)</strong> Three spin labels $j_1,j_2,j_3$ are <em>admissible</em>, written $\operatorname{triangleAdmissible}(j_1,j_2,j_3)$, when
+$$j_3 \le j_1+j_2,\quad j_1 \le j_2+j_3,\quad j_2 \le j_1+j_3,\quad (j_1+j_2+j_3) \bmod 2 = 0.$$
+The three inequalities encode $|j_1-j_2| \le j_3 \le j_1+j_2$ symmetrically, and the parity condition encodes that the coupled total be an integer (half-integers must pair up).</p>
 </div>
 
-<p>The predicate is decidable: each of the four clauses is a decidable proposition on $\mathbb{N}$, so their conjunction admits a <code>Decidable</code> instance by instance inference. This is what enables the module to discharge concrete admissibility checks by <code>native_decide</code>.</p>
-
-<div class="thm-env thm-theorem">
-<strong>Trivial coupling.</strong> For every $j \in \mathbb{N}$, the triple $(0, j, j)$ is triangle-admissible.
-</div>
-
-<div class="thm-proof">
-The three inequalities $j \le 0 + j$, $0 \le j + j$, and $j \le 0 + j$ are immediate from $0 \le j$ and the fact that addition by $0$ is the identity. For the parity condition, compute $0 + j + j = 2j$, which is even:
-$$ (2j) \bmod 2 \;=\; (2 \cdot j) \bmod 2 \;=\; 0, $$
-by the general lemma $n + n = 2n$ combined with $\operatorname{Nat.mul\_mod\_right}$. This corresponds physically to the coupling of the trivial representation with itself: $V_0 \otimes V_j \cong V_j$.
-</div>
-
-<div class="thm-env thm-theorem">
-<strong>Singlet coupling.</strong> The triple $(1, 1, 0)$—two spin-$\tfrac{1}{2}$ particles coupling to a spin-$0$ singlet—is triangle-admissible.
-</div>
-
-<div class="thm-proof">
-All four conditions are finite arithmetic statements: $0 \le 1+1$, $1 \le 1+0$, $1 \le 1+0$, and $(1+1+0) \bmod 2 = 0$. Each is verified by <code>native_decide</code>, which reduces the claim to kernel-level computation. Physically, this is the statement that two spin-$\tfrac{1}{2}$ fermions (e.g., the two electrons of a helium ground state, or the two quarks of a pion) can form a total-spin-$0$ singlet; the other admissible coupling is the spin-$1$ triplet $(1,1,2)$, which also passes the decidability test.
-</div>
+<p>Admissibility is decidable — it is a finite conjunction of decidable arithmetic propositions — and the module installs the corresponding <code>Decidable</code> instance, so concrete couplings can be settled by <code>decide</code> or <code>native_decide</code>. Three structural facts are proved.</p>
 
 <div class="thm-env thm-lemma">
-<strong>Symmetry under $1 \leftrightarrow 2$.</strong> If $(j_1, j_2, j_3)$ is triangle-admissible, then so is $(j_2, j_1, j_3)$.
+<p>The trivial coupling $(0,j,j)$ is admissible for every $j$; the singlet coupling $(1,1,0)$ — two spin-$\tfrac12$'s coupling to spin $0$ — is admissible; and admissibility is invariant under transposing the first two arguments, $\operatorname{triangleAdmissible}(j_1,j_2,j_3) \Rightarrow \operatorname{triangleAdmissible}(j_2,j_1,j_3)$.</p>
 </div>
 
 <div class="thm-proof">
-Suppose $(j_1, j_2, j_3)$ is admissible, giving hypotheses $h_1 : j_3 \le j_1 + j_2$, $h_2 : j_1 \le j_2 + j_3$, $h_3 : j_2 \le j_1 + j_3$, and $h_4 : (j_1 + j_2 + j_3) \bmod 2 = 0$. For the swapped triple, the first inequality $j_3 \le j_2 + j_1$ follows from $h_1$ by commutativity of addition on $\mathbb{N}$; the second and third are $h_3$ and $h_2$ respectively; and the parity condition transforms via $j_2 + j_1 + j_3 = j_1 + j_2 + j_3$.
+<p>For $(0,j,j)$ each inequality is $j \le j$ or $j \le 0+j$, discharged by <code>le_add_self</code>, and the parity obligation is $(0+j+j)\bmod 2 = 0$, which follows from the helper $\operatorname{double\_mod\_two}(n): (n+n)\bmod 2 = 0$ (rewrite $n+n = 2n$ and apply $\texttt{Nat.mul\_mod\_right}$). The singlet $(1,1,0)$ is closed by <code>native_decide</code> on the decidable predicate. Symmetry permutes the hypotheses: the bound $j_3 \le j_1+j_2$ becomes $j_3 \le j_2+j_1$ by commutativity of addition (rewriting with <code>Nat.add_comm</code>), the two side inequalities swap roles, and the parity sum is invariant under reordering, again via <code>Nat.add_comm</code>.</p>
 </div>
 
-<p>Full $S_3$-symmetry follows by composing this $1\leftrightarrow 2$ transposition with the analogous $2\leftrightarrow 3$ swap (or by direct unfolding); the reader may verify that the four defining clauses are already written in a manifestly $S_3$-symmetric form up to reordering.</p>
+<p>Physically, this lemma is the statement that the trivalent intertwiner — the invariant tensor at a three-edge vertex — exists and is unique (up to scale) exactly when the spins are admissible. The module packages this as $\operatorname{trivalentIntertwinerDim}(j_1,j_2,j_3) = 1$ if admissible and $0$ otherwise, recording $\operatorname{trivalentIntertwinerDim}(0,j,j)=1$ as a consequence of trivial admissibility. This $0$-or-$1$ dichotomy is the cornerstone selection rule of spin-foam vertex amplitudes.</p>
 
-<h2>Connection to Spin Networks and Loop Quantum Gravity</h2>
+<h2>4. The Clebsch–Gordan series: dimension shadow versus equivariant content</h2>
 
-<p>The significance of admissibility for quantum gravity is best appreciated by recalling the definition of a <em>spin network</em> in the sense of Rovelli and Smolin (1995). A spin network is an embedded graph $\Gamma \subset \Sigma$ in a spatial slice, whose edges $e$ carry spin labels $j_e \in \tfrac{1}{2}\mathbb{N}$ (equivalently, $j_e \in \mathbb{N}$ in the twice-spin encoding), and whose vertices $v$ carry <em>intertwiners</em>—equivariant linear maps</p>
+<p>The central theorem of $\mathrm{SU}(2)$ recoupling is the Clebsch–Gordan decomposition of a tensor product into irreducibles:
+$$V_{j_1} \otimes V_{j_2} \;\cong\; \bigoplus_{k=|j_1-j_2|}^{j_1+j_2} V_k,$$
+the sum running in unit steps of physical spin — that is, in steps of $2$ in the twice-spin encoding, which automatically enforces the parity condition. This single statement has two layers of content that it is essential to keep distinct, and the formalization is scrupulous about the boundary between them.</p>
 
-$$ \iota_v : \bigotimes_{e \text{ incoming at } v} V_{j_e} \;\longrightarrow\; \bigotimes_{e \text{ outgoing at } v} V_{j_e}. $$
+<p>The <strong>shallow</strong> layer is a numerical shadow: taking dimensions of both sides must give an identity of natural numbers, $\sum_k \dim V_k = \dim V_{j_1}\dim V_{j_2}$. The <strong>deep</strong> layer is the existence of an actual $\mathrm{SU}(2)$-<em>equivariant</em> isomorphism realizing the direct-sum splitting — the content carried by the Wigner $D$-matrices and the Clebsch–Gordan coefficients themselves. The module proves the first outright and discharges the second against an explicitly named axiom, refusing to conflate the two.</p>
 
-<p>At a trivalent vertex with edge spins $(j_1, j_2, j_3)$, the space of intertwiners $\mathrm{Hom}_{SU(2)}(V_{j_1} \otimes V_{j_2}, V_{j_3})$ is one-dimensional when the triple is admissible and zero-dimensional otherwise. Thus <em>triangle admissibility is exactly the combinatorial condition for a trivalent vertex to support a nontrivial state</em>. The module's predicate <code>triangleAdmissible</code> is the formal counterpart of this selection rule.</p>
-
-<p>The identical selection rule governs the coupling of angular momenta in atomic physics: the electric-dipole transition $|\ell, m\rangle \to |\ell', m'\rangle$ proceeds if and only if $(\ell, 1, \ell')$ satisfies the triangle inequality and the parity condition. The same combinatorics that organizes the Lyman and Balmer series of hydrogen also organizes the vertex amplitudes of the EPRL spin foam model—a remarkable example of mathematical unity across scales of $10^{35}$ orders of magnitude.</p>
-
-<h2>The Clebsch–Gordan Decomposition: An Upstream Dependency</h2>
-
-<p>The module declares the Clebsch–Gordan decomposition in the form of a combinatorial range of output spins, and the full decomposition theorem is the natural next step. In its complete representation-theoretic form, the statement reads:</p>
+<div class="thm-env thm-definition">
+<p><strong>(Clebsch–Gordan range.)</strong> The admissible summand labels of $V_{j_1}\otimes V_{j_2}$ form the finite set
+$$\operatorname{clebschGordanRange}(j_1,j_2) := \bigl\{\,(\max-\min) + 2i \;:\; i = 0,\dots,\min\,\bigr\},$$
+where $\min = \min(j_1,j_2)$, $\max=\max(j_1,j_2)$. This is $\{|j_1-j_2|, |j_1-j_2|+2, \dots, j_1+j_2\}$, with cardinality $\min(j_1,j_2)+1$.</p>
+</div>
 
 <div class="thm-env thm-theorem">
-<strong>Clebsch–Gordan decomposition (classical, informal).</strong> Let $j_1, j_2 \in \tfrac{1}{2}\mathbb{N}$. Then there is an isomorphism of $SU(2)$-representations
-$$ V_{j_1} \otimes V_{j_2} \;\cong\; \bigoplus_{j = |j_1 - j_2|}^{j_1 + j_2} V_j, $$
-where the direct sum runs in integer steps. In the twice-spin encoding with $j_1, j_2 \in \mathbb{N}$, the sum runs over $j \in \{|j_1 - j_2|, |j_1 - j_2| + 2, \ldots, j_1 + j_2\}$—equivalently, over those $j$ for which $(j_1, j_2, j)$ is triangle-admissible.
+<p><strong>(Clebsch–Gordan dimension consistency — proved.)</strong> For all $j_1,j_2 \in \texttt{SpinLabel}$,
+$$\sum_{k \in \operatorname{clebschGordanRange}(j_1,j_2)} \operatorname{spinDim}(k) \;=\; \operatorname{spinDim}(j_1)\cdot \operatorname{spinDim}(j_2),$$
+i.e. $\sum_{i=0}^{\min}\bigl((\max-\min)+2i+1\bigr) = (j_1+1)(j_2+1)$.</p>
 </div>
 
-<p>A complete Lean 4 proof of this theorem requires a substantial body of representation-theoretic infrastructure that is not yet present in Mathlib, notably a treatment of tensor products of finite-dimensional representations of a compact Lie group together with the associated character theory. In the current module the full statement appears only as a <code>True</code> placeholder annotated with <code>@[nolint vacuousDecl]</code>, making explicit that the combinatorial content (the range of output spins, the admissibility predicate) has been formalized, but the algebraic decomposition itself remains an upstream dependency.</p>
-
-<div class="thm-open-problem" data-difficulty="HIGH">
-<span class="difficulty-badge">HIGH</span>
-<strong>Open Problem (Clebsch–Gordan decomposition for $SU(2)$).</strong> Construct, inside Mathlib/PhysProof, an explicit $SU(2)$-equivariant isomorphism
-$$ \Phi_{j_1, j_2} \;:\; V_{j_1} \otimes V_{j_2} \;\xrightarrow{\;\cong\;}\; \bigoplus_{\substack{j = |j_1 - j_2| \\ (j_1, j_2, j) \text{ admissible}}}^{j_1 + j_2} V_j $$
-for every pair $(j_1, j_2) \in \mathbb{N}^2$.
-<br><br>
-<strong>Known approaches.</strong>
-(i) <em>Highest-weight method.</em> Following Hall (Ch. 4), realize $V_j$ as homogeneous polynomials of degree $j$ in two variables, so that $V_{j_1} \otimes V_{j_2}$ sits inside a four-variable polynomial ring. The highest-weight vector of each summand is then computable via the lowering operator $J_-$, and orthogonality of Clebsch–Gordan coefficients provides an explicit decomposition.
-(ii) <em>Character-theoretic method.</em> Compute the character $\chi_{j_1} \cdot \chi_{j_2}$ as a Laurent polynomial in the torus variable and compare with the character of the right-hand side; by complete reducibility of unitary representations of the compact group $SU(2)$, equality of characters implies equivalence of representations.
-(iii) <em>Peter–Weyl approach.</em> Expand both sides in the basis of matrix coefficients and match dimensions.
-<br><br>
-<strong>Difficulty.</strong> HIGH. The theorem is mathematically elementary and appears in every graduate textbook on representation theory, but the Lean formalization requires: (a) a formal treatment of tensor products of group representations on finite-dimensional vector spaces; (b) character theory of compact Lie groups, including the Weyl integration formula or at least the orthogonality relations for $SU(2)$; (c) a proof of complete reducibility (Weyl's unitarian trick or averaging); (d) explicit Clebsch–Gordan coefficients with their recursion relations. Each of these is a nontrivial Mathlib PR in its own right. A minimal first step would be to formalize the polynomial realization of $V_j$ on $\operatorname{Sym}^j(\mathbb{C}^2)$ and prove the decomposition for the special case $j_1 = 1$ (the Pauli–fundamental tensor product).
+<div class="thm-proof">
+<p>Because the shift map $i \mapsto (\max-\min)+2i$ is injective (if $d+2a=d+2b$ then $a=b$, an <code>omega</code> fact), the sum over the image set equals the sum over $i \in \{0,\dots,\min\}$ of the dimensions $(\max-\min)+2i+1$ (Lean: <code>Finset.sum_image</code> with the injectivity witness <code>cg_shift_inj</code>). Write $m=\min(j_1,j_2)$, $M=\max(j_1,j_2)$ and regroup each summand as $(M-m+1)+2i$. Splitting the sum,
+$$\sum_{i=0}^{m}\bigl((M-m+1)+2i\bigr) = (m+1)(M-m+1) + 2\sum_{i=0}^{m} i.$$
+The constant part uses $\texttt{Finset.sum\_const}$ with $\texttt{card\_range} = m+1$; the linear part uses Gauss's identity $\texttt{Finset.sum\_range\_id}$. The arithmetical heart is the division lemma $2\cdot\bigl((k+1)(k+1-1)/2\bigr) = (k+1)k$: after simplifying $k+1-1 = k$, one exhibits $2 \mid (k+1)k$ by case-splitting on the parity of $k$ — if $k=2q$ the witness is $(k+1)q$, if $k=2q+1$ the witness is $qk+k$ — and concludes by $\texttt{Nat.mul\_div\_cancel'}$. This reduces the goal to
+$$(m+1)(M-m+1) + (m+1)m = (j_1+1)(j_2+1).$$
+A case split on $j_1 \le j_2$ versus $j_2 \le j_1$ identifies $\{m,M\}$ with $\{j_1,j_2\}$ concretely. In the case $j_1 \le j_2$, with $m=j_1, M=j_2$, the truncated subtraction satisfies $j_2-j_1+j_1 = j_2$ (<code>Nat.sub_add_cancel</code>), hence $j_2-j_1+1+j_1 = j_2+1$, and factoring $(j_1+1)$ out of the left-hand side via $\texttt{Nat.mul\_add}$ collapses it to $(j_1+1)(j_2+1)$. The symmetric case is identical after a final commutation. $\square$ as recorded; no <code>sorry</code>.</p>
 </div>
 
-<h2>Physical Interpretation and Outlook</h2>
+<p>This proof is genuinely combinatorial and self-contained — it is the honest, fully discharged content available without the heavy representation-theoretic machinery. The module is explicit (in its source commentary) that an earlier session had encoded the full decomposition as a vacuous <code>opaque … : Prop</code> with a placeholder axiom; that antipattern was retired in favor of the concrete dimension identity above, which actually carries information.</p>
 
-<p>The material of this module is, in the terminology of Rovelli, the <em>kinematic algebra</em> of loop quantum gravity: the labels that may decorate spin networks, the selection rules at their vertices, and the eigenvalues of geometric operators acting on them. The area operator, whose spectrum</p>
+<p>The deep, equivariant layer is segregated into a separate declaration and treated with full transparency about its logical status.</p>
 
-$$ \operatorname{Spec}(\hat{A}_S) \;=\; \Bigl\{\, 8\pi\gamma\ell_P^2 \sum_i \sqrt{j_i(j_i+1)} \;:\; j_i \in \tfrac{1}{2}\mathbb{N} \,\Bigr\} $$
+<div class="thm-open-problem" data-difficulty="very-hard">
+<span class="difficulty-badge">very-hard</span>
+<p><strong>(Equivariant Clebsch–Gordan isomorphism — axiom-discharged, not a theorem of pure Lean.)</strong> The genuinely deep statement is the existence of an $\mathrm{SU}(2)$-equivariant isomorphism
+$$V_{j_1}\otimes V_{j_2} \;\xrightarrow{\;\sim\;}\; \bigoplus_{k} V_k$$
+intertwining the group action on both sides. In the module this is encoded by an opaque type $\operatorname{ClebschGordanEquivariantIso}(j_1,j_2)$, and the theorem $\operatorname{clebschGordanDecomp\_unconditional}$ proves only $\operatorname{Nonempty}\bigl(\operatorname{ClebschGordanEquivariantIso}(j_1,j_2)\bigr)$ — <em>by appeal to a named axiom</em> $\operatorname{clebschGordan\_equivariant\_iso\_inhabited\_axiom}$, not by construction.</p>
+<p><strong>Why an axiom and not a sorry.</strong> An <code>opaque</code> type has no inhabitants accessible from inside Lean without either a concrete body or an external witness; a bare <code>sorry</code> on such a <code>Nonempty</code> goal would silently conflate "open mathematics" with "structurally un-inhabitable type." The honest reformulation declares the inhabitation as a principled, named Mathlib-debt axiom and discharges the theorem against it — moving the trust boundary to an explicit, auditable axiom tracked in <code>PhysProof/Axioms/MathLibDebt.lean</code>.</p>
+<p><strong>Known approach.</strong> Construct the isomorphism explicitly via Wigner $D$-matrices and Clebsch–Gordan coefficients realized as unitary matrices, with unitarity established through Schur orthogonality of matrix coefficients (Hall, Theorem 4.18; the Wigner $3j$-symbol construction). Mathlib v4.30 supplies the abstract <code>Representation</code> API but no $\mathrm{SU}(2)$-specific Clebsch–Gordan coefficient construction.</p>
+<p><strong>Difficulty.</strong> Estimated $500$–$1000$ lines of new Lean if built within PhysProof. The axiom retires — becoming a derived theorem and $\operatorname{ClebschGordanEquivariantIso}$ gaining a concrete body — once Mathlib acquires the spin-$j$ representation infrastructure (Wigner $D$-matrices, CG-coefficient unitaries, Schur orthogonality).</p>
+</div>
 
-<p>encodes the prediction that area is quantized in units of the Planck scale, is built directly from the Casimir eigenvalues formalized here. The volume operator of Ashtekar and Lewandowski similarly depends on intertwiners at vertices, whose classification reduces—via repeated Clebsch–Gordan decomposition—to the combinatorics of admissible triangles. Thus the present module, modest as its proved content may appear, supplies the combinatorial vocabulary in which any formal statement of LQG kinematics must ultimately be phrased.</p>
+<p>It is worth stating plainly: the dimension-consistency theorem $\operatorname{clebschGordanDecomp}$ is fully and unconditionally proved. Its companion $\operatorname{clebschGordanDecomp\_unconditional}$ is proved <em>relative to</em> a named axiom that stands in for missing upstream infrastructure; it is not a free-standing Lean theorem, and the module's own commentary, the <code>assert_no_sorry</code> regression guards, and the Mathlib-debt registry all document this honestly. No declaration in the file contains a <code>sorry</code>.</p>
 
-<p>Looking beyond loop quantum gravity, the spin-$j$ irreps of $SU(2)$ govern the color-singlet structure of mesons and baryons (via the isospin and spin $SU(2)$ subgroups of flavor $SU(3)$), the selection rules of atomic and molecular spectroscopy, and the decomposition of tensor products that underlies the Wigner–Eckart theorem. A complete Lean formalization of this representation theory—extending the combinatorial skeleton given here to the full Clebsch–Gordan isomorphism, Wigner $3j$ and $6j$ symbols, and eventually the Racah algebra—would provide formal-verification-grade foundations for large portions of theoretical physics. The present module is a first stone in that wall.</p>
+<h2>5. Why this matters downstream</h2>
+
+<p>The payoff of nailing down $\mathrm{SU}(2)$ irreps is structural. A spin network is a graph whose edges carry spin labels and whose vertices carry intertwiners; its kinematic legitimacy is exactly the conjunction of (i) each edge being a valid irrep — settled by the $2j+1$ classification — and (ii) each vertex satisfying admissibility — settled by $\operatorname{triangleAdmissible}$ and the $0/1$ intertwiner dimension. The area carried by an edge, $8\pi\gamma\,\ell_P^2\sqrt{j(j+1)}$ with $\gamma$ the Barbero–Immirzi parameter, is the square root of the Casimir eigenvalue this module computes. The recombination of representations at higher-valence vertices is iterated Clebsch–Gordan, whose dimension bookkeeping the proved theorem certifies and whose equivariant realization the axiom-discharged companion tracks as outstanding Mathlib debt. What remains beyond this file is the generalization from $\mathrm{SU}(2)$ to $\mathrm{SU}(N)$ that the full gauge-field construction needs; but the $\mathrm{SU}(2)$ base case — dimension, Casimir, admissibility, and the combinatorial Clebsch–Gordan identity — is closed and depends on no admitted gap in pure Lean.</p>
 
 <h2>References</h2>
-
 <ol>
-<li>B. C. Hall, <em>Lie Groups, Lie Algebras, and Representations: An Elementary Introduction</em>, Graduate Texts in Mathematics, vol. 222, 2nd ed., Springer, 2015. Chapter 4: <em>The representations of $\mathfrak{su}(2)$</em>. DOI: <a href="https://doi.org/10.1007/978-3-319-13467-3">10.1007/978-3-319-13467-3</a>.</li>
-<li>C. Rovelli and L. Smolin, <em>Spin Networks and Quantum Gravity</em>, Physical Review D <strong>52</strong> (1995), 5743–5759. arXiv: <a href="https://arxiv.org/abs/gr-qc/9505006">gr-qc/9505006</a>.</li>
+<li>B. C. Hall, <em>Lie Groups, Lie Algebras, and Representations</em>, 2nd ed., Springer, 2015. Chapter 4: the representations of $\mathfrak{su}(2)$ — highest-weight theory, the spin-$j$ classification, and (Theorems 4.18, 4.32) the Clebsch–Gordan decomposition. DOI: 10.1007/978-3-319-13467-3.</li>
+<li>C. Rovelli and L. Smolin, <em>Spin Networks and Quantum Gravity</em>, Phys. Rev. D <strong>52</strong> (1995) 5743. Spin networks as the orthonormal basis states of loop quantum gravity, with $\mathrm{SU}(2)$ irreps coloring edges and intertwiners at vertices. arXiv: gr-qc/9505006.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

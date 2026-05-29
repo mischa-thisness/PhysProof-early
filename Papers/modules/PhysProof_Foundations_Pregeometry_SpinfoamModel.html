@@ -81,157 +81,135 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Spinfoam Models: The Path Integral for Loop Quantum Gravity</h2>
+<h2>Spinfoam Models: A Path Integral for Discrete Quantum Geometry</h2>
 
-<p>In Feynman's reformulation of quantum mechanics, the amplitude for a particle to travel from one point to another is a sum over all possible trajectories, weighted by the exponential of the classical action. Loop quantum gravity's covariant face is built on the same idea, but with spacetime itself in the role of the trajectory: the transition amplitude between two quantum states of three-dimensional geometry is a sum over all four-dimensional quantum geometries that interpolate between them. These quantum four-geometries are called <em>spinfoams</em>, and they generalize spin networks from static snapshots of space to dynamical histories of spacetime.</p>
+<p>What is spacetime made of? General relativity treats it as a smooth manifold equipped with a metric, but a quantum theory of gravity must reckon with the possibility that this smoothness is an emergent, large-scale illusion — that at the Planck length $\ell_P \sim 10^{-35}\,\text{m}$ the geometric continuum dissolves into something discrete. Loop quantum gravity makes this concrete on the kinematical side: the eigenstates of geometric operators (area, volume) are <em>spin networks</em>, graphs whose edges carry $SU(2)$ irreducible representations and whose nodes carry intertwiners. A spin network is a quantum state of three-dimensional space. The dynamical question — how does one such state evolve into another? — is answered by the <strong>spinfoam</strong>.</p>
 
-<p>The present module, <code>SpinfoamModel.lean</code>, lays down the combinatorial backbone on which this path integral rests. Following the comprehensive review of Perez [3] and the foundational amplitude constructions of Barrett and Crane [1] and Engle, Livine, Pereira, and Rovelli [2], we formalize the <em>2-complex</em>—a finite cell complex of vertices, edges, and faces with boundary maps—and the <em>spinfoam</em>, a 2-complex whose faces are colored by irreducible representations of $\operatorname{SU}(2)$. What is <em>not</em> yet formalized here, and is honestly marked as such, is the physical content itself: the Barrett–Crane vertex amplitude based on simple representations of $\operatorname{Spin}(4)$, the EPRL amplitude incorporating the Barbero–Immirzi parameter, the semiclassical Regge limit, the partition function, the quantum-group regularization, and the TQFT sewing property. These are the summits of the theory, and they require representation-theoretic infrastructure—SL(2,$\mathbb{C}$) unitary representations, coherent state asymptotics, $\operatorname{SU}_q(2)$ representation theory—that Mathlib does not yet provide. In the current Lean file they appear as vacuously true placeholders: signposts marking where the theorems will live, not the theorems themselves.</p>
+<p>The analogy that organizes the entire subject is with Feynman's sum over histories. A Feynman diagram interpolates between an incoming and an outgoing particle state; summing the amplitudes of all diagrams yields the transition amplitude. A spinfoam interpolates between an incoming and an outgoing spin network: it is a two-dimensional cell complex whose faces sweep out the worldsheets of spin-network edges and whose edges sweep out the worldlines of spin-network nodes. Where the worldsheets meet — at the <em>vertices</em> of the spinfoam — the quantum dynamics is concentrated, encoded in a <em>vertex amplitude</em>. Summing the product of vertex (and edge, and face) amplitudes over all colorings gives the gravitational transition amplitude. A spinfoam is, quite literally, a history of space woven from quanta of geometry.</p>
 
-<p>This paper is therefore a survey of where we are and where we are going. The sections below explain the combinatorial structures that <em>are</em> formalized, sketch the mathematical content of the theorems that <em>will be</em> formalized, and record, as Open Problem blocks, the obstructions that stand in the way. The experimental stakes are real: EPRL amplitudes have been shown to reproduce the correct graviton propagator in their semiclassical limit, and the Regge action emerges from spinfoam amplitudes in the large-spin regime. Formalizing these results in Lean is a long-term program, and this file is its first stone.</p>
+<p>This module, <code>SpinfoamModel.lean</code>, formalizes the structural skeleton of that program. It does not — and given the present state of the mathematics, could not — verify the deep analytic facts (convergence of the partition function, the asymptotic emergence of the Regge action). What it does is pin down the combinatorial object, the <code>TwoComplex</code>, give it a spin labeling to produce a <code>Spinfoam</code>, and state the physically central propositions as typed declarations. Seven declarations typecheck with zero <code>sorry</code>. But honesty requires a sharp distinction: the combinatorial definitions are genuine Lean content, whereas the seven physics theorems are <em>opaque placeholders</em> — propositions asserted via an axiom rather than derived. They mark exactly where the genuine open mathematics lives. Below we treat the structural definitions as proved and the physics propositions as the open problems they are.</p>
 
-<h2>1. From Feynman Diagrams to Spinfoams</h2>
+<h2>The combinatorial substrate: two-complexes and spinfoams</h2>
 
-<p>A Feynman diagram in ordinary quantum field theory is a graph: edges carry momenta and field species, vertices carry interaction factors, and the amplitude is obtained by integrating over internal degrees of freedom. Loop quantum gravity promotes this picture by one dimension. The elementary objects are no longer graphs but <em>2-complexes</em>: cell complexes with vertices, edges, and faces. Faces carry irreducible representations $j \in \tfrac{1}{2}\mathbb{N}$ of $\operatorname{SU}(2)$ (the analogs of propagators), edges carry intertwiners between the representations of their adjacent faces (the analogs of interaction factors), and vertices carry <em>vertex amplitudes</em> $A_v$ that encode the quantum dynamics.</p>
-
-<p>In the simplicial picture most commonly used in practice, one begins with a triangulation of a four-manifold. Its dual 2-complex has:</p>
-
-<ul>
-<li>one vertex per 4-simplex (the spacetime atoms),</li>
-<li>one edge per tetrahedron (the 3-cells bounding pairs of 4-simplices),</li>
-<li>one face per triangle (the 2-cells where four-dimensional flow of geometry takes place).</li>
-</ul>
-
-<p>The <em>boundary</em> of a spinfoam is a spin network — precisely the quantum states of three-dimensional geometry defined in the companion module <code>SpinNetwork.lean</code>. A spinfoam is to a spin network what a spacetime is to a Cauchy surface.</p>
-
-<h2>2. Formal Definitions</h2>
+<p>Before any representation theory enters, one needs the bare topological scaffold. In a four-dimensional triangulation, a spinfoam is dual to the triangulation: its vertices are dual to 4-simplices (the "atoms" of spacetime), its edges dual to tetrahedra (the three-dimensional interfaces between atoms), and its faces dual to triangles (where the dynamics of area lives). The Lean structure abstracts this to a purely combinatorial datum.</p>
 
 <div class="thm-env thm-definition">
-A <strong>combinatorial 2-complex</strong> is a tuple $K = (V, E, F, s, t, \partial)$ where $V$, $E$, $F$ are finite types with decidable equality on $E$, and
-$$s, t : E \to V, \qquad \partial : F \to \operatorname{List}(E)$$
-are the <em>source</em>, <em>target</em>, and <em>face-boundary</em> maps. The list $\partial(f)$ records the ordered cycle of edges bounding the face $f$.
+A <strong>combinatorial 2-complex</strong> $K$ consists of three finite types — $\mathrm{Vertices}$, $\mathrm{Edges}$, $\mathrm{Faces}$ — together with source and target maps $s, t : \mathrm{Edges} \to \mathrm{Vertices}$ and a boundary map $\partial : \mathrm{Faces} \to \mathrm{List}(\mathrm{Edges})$ assigning to each face an ordered cycle of edges. The edge type carries decidable equality. We write $|K|_0 = \#\,\mathrm{Vertices}$, $|K|_1 = \#\,\mathrm{Edges}$, $|K|_2 = \#\,\mathrm{Faces}$.
 </div>
 
-<p>In Lean this is the structure <code>TwoComplex</code>, with cardinalities
-$$|V| = \texttt{numVertices}(K),\ \ |E| = \texttt{numEdges}(K),\ \ |F| = \texttt{numFaces}(K).$$
-Finiteness of all three cell types is imposed as an instance; this rules out continuum limits at the level of the data structure, a choice consistent with the regularized nature of spinfoam amplitudes as discussed in §5.</p>
+<p>The finiteness constraints are deliberate: they make the partition function a finite formal sum over a finite complex, deferring all genuine analytic subtlety to the <em>spin sums</em> on each face rather than to the topology. A <code>Spinfoam</code> dresses this skeleton with quantum geometric data.</p>
 
 <div class="thm-env thm-definition">
-A <strong>spinfoam</strong> is a pair $\sigma = (K, j)$ where $K$ is a 2-complex and
-$$j : F_K \to \tfrac{1}{2}\mathbb{N}$$
-is a labeling of its faces by $\operatorname{SU}(2)$ irreducible representations, encoded in Lean as <code>SpinLabel</code> (twice-spin integer encoding: a face carrying spin $j$ is stored as $2j \in \mathbb{N}$).
+A <strong>spinfoam</strong> is a pair $(K, j)$ where $K$ is a 2-complex and $j : \mathrm{Faces}(K) \to \mathrm{SpinLabel}$ assigns to each face an $SU(2)$ irreducible representation, encoded in the twice-spin convention $j_f \in \tfrac12\mathbb{N}$ via the integer $2j_f$. The <strong>total spin</strong> is $\sum_{f} j_f$.
 </div>
 
-<p>The <strong>total spin</strong> of a spinfoam is
-$$\operatorname{tot}(\sigma) \;=\; \sum_{f \in F_K} j_f,$$
-a useful coarse invariant that distinguishes, for instance, the low-spin regime (quantum) from the high-spin regime (semiclassical).</p>
+<p>In the twice-spin encoding a <code>SpinLabel</code> is a natural number $n_f = 2j_f$, so that the half-integer spins $j_f \in \{0, \tfrac12, 1, \tfrac32, \dots\}$ are represented without leaving $\mathbb{N}$ — a standard device that keeps the formalization within decidable arithmetic. The face label is the irreducible representation $V_{j_f}$ of dimension $\dim V_{j_f} = 2j_f + 1$ coloring the worldsheet. Edge intertwiners and vertex amplitudes are <em>not</em> stored in the structure; they are functions of the labeling determined by the choice of model, and it is precisely those functions whose well-definedness the physics theorems assert.</p>
 
-<p>Note what is <em>absent</em> from this structure. A genuine spinfoam in the physical sense carries additional data:</p>
+<h2>The boundary: spinfoams as morphisms between spin networks</h2>
+
+<p>The first physical proposition formalizes the claim that gives spinfoams their meaning: restricting a spinfoam to the boundary of its 2-complex recovers a spin network. If $\partial K$ denotes the sub-complex of faces and edges lying on the boundary, then the boundary faces become spin-network edges (a face meets the boundary in an edge) and the boundary edges become spin-network nodes, with the face spins descending to the spin-network edge colorings.</p>
+
+<div class="thm-open-problem" data-difficulty="hard">
+<span class="difficulty-badge">hard</span>
+<strong>Boundary of a spinfoam is a spin network.</strong> For a spinfoam $(K, j)$ with boundary 2-complex $\partial K$, the restriction $(K,j)|_{\partial K}$ is a spin network state $\psi_{\partial K} \in \mathcal{H}_{\partial K}$, the kinematical Hilbert space attached to the boundary graph. Consequently a spinfoam $\sigma$ with $\partial \sigma = \gamma_{\text{in}} \sqcup \gamma_{\text{out}}$ defines a transition amplitude
+$$ A(\gamma_{\text{in}} \to \gamma_{\text{out}}) = \langle \psi_{\gamma_{\text{out}}} \mid Z_\sigma \mid \psi_{\gamma_{\text{in}}} \rangle, $$
+the inner product between initial and final spin-network states mediated by the spinfoam amplitude.
+
+<p><strong>Formalization status.</strong> In Lean this appears as <code>spinfoamBoundary : SpinfoamBoundaryHolds</code>, where <code>SpinfoamBoundaryHolds</code> is an <code>opaque</code> proposition discharged by the axiom <code>SpinfoamBoundaryHolds.placeholder</code>. The combinatorial extraction of $\partial K$ from the <code>faceBoundary</code> and source/target data is mechanical; the open content is the construction of the boundary Hilbert space $\mathcal{H}_{\partial K}$ and the proof that the restriction lands in it as a genuine spin-network state. This requires the full $L^2$ representation theory on the boundary graph, not yet available in the library.</p>
+
+<p><strong>Known approaches / difficulty.</strong> Hard. Conceptually settled in Perez (2013, §3.2); the obstruction is infrastructural — one needs $\mathcal{H}_\gamma = L^2(SU(2)^{|E_\gamma|}/SU(2)^{|V_\gamma|})$ formalized with its Peter–Weyl decomposition.</p>
+</div>
+
+<h2>Vertex amplitudes: Barrett–Crane and EPRL</h2>
+
+<p>The heart of any spinfoam model is the rule assigning an amplitude to each vertex. Historically the first such rule for four-dimensional Lorentzian (or Riemannian) gravity was the Barrett–Crane amplitude. The local geometry at a vertex is that of a 4-simplex, which has ten triangles (hence ten boundary faces, carrying spins $j_1, \dots, j_{10}$) and five tetrahedra (hence five edges).</p>
+
+<div class="thm-open-problem" data-difficulty="very-hard">
+<span class="difficulty-badge">very-hard</span>
+<strong>Barrett–Crane vertex amplitude.</strong> For a 4-simplex dual vertex $v$ with ten boundary faces carrying spins $j_1, \dots, j_{10}$, the Riemannian Barrett–Crane amplitude is built from <em>simple</em> (balanced) representations of $\mathrm{Spin}(4) \cong SU(2)\times SU(2)$, those of the form $(j,j)$ for which the self-dual and anti-self-dual parts coincide. Schematically,
+$$ A_v^{\mathrm{BC}} \;=\; \{15j\}_{j_1,\dots,j_{10}}, $$
+the $15j$-symbol obtained by contracting five $6j$-symbols according to the combinatorics of the 4-simplex.
+
+<p><strong>Formalization status.</strong> Lean: <code>barrettCraneAmplitude : BarrettCraneAmplitudeHolds</code>, an opaque proposition. The open content is the construction of simple $\mathrm{Spin}(4)$ representations, the $6j$- and $15j$-recoupling symbols, and the proof that the contraction is well-defined and finite. None of the $SU(2)$ recoupling apparatus ($6j$-symbols, Wigner symbols) is yet formalized at the depth required.</p>
+
+<p><strong>Physical caveat.</strong> The BC model imposes the simplicity constraints too rigidly: by forcing balanced representations it <em>eliminates</em> the Barbero–Immirzi parameter, degenerates the boundary intertwiner space to a single state, and yields an incorrect graviton propagator. It is superseded by EPRL but remains the conceptual prototype. Reference: Barrett &amp; Crane (1998), §4. Difficulty: very hard.</p>
+</div>
+
+<p>The EPRL model of Engle, Livine, Pereira, and Rovelli repairs these defects by imposing the simplicity constraints <em>linearly</em> and <em>weakly</em>, which reintroduces the Barbero–Immirzi parameter $\gamma$ and an entire space of intertwiners on each edge.</p>
+
+<div class="thm-open-problem" data-difficulty="very-hard">
+<span class="difficulty-badge">very-hard</span>
+<strong>EPRL vertex amplitude.</strong> The EPRL prescription maps each $SU(2)$ spin $j_f$ on a boundary face to a unitary irreducible representation of $SL(2,\mathbb{C})$ in the principal series, labeled $(k, \rho)$, via the linear simplicity constraint
+$$ k = j_f, \qquad \rho = \gamma\, j_f, $$
+with $\gamma$ the Barbero–Immirzi parameter. The vertex amplitude for a 4-simplex with ten faces and five edges is
+$$ A_v^{\mathrm{EPRL}} \;=\; \sum_{\{i_e\}} \;\prod_{e=1}^{5} \dim(i_e)\;\cdot\; \{15j\}\!\left(j_f, i_e;\, \gamma\right), $$
+the sum running over $SU(2)$ intertwiners $i_e$ on the five edges, with the $\gamma$-dependent $15j$-symbol built from $SL(2,\mathbb{C})$ booster functions.
+
+<p><strong>Formalization status.</strong> Lean: <code>EPRLAmplitude : EPRLAmplitudeHolds</code>, opaque. The open content is the entire principal-series representation theory of $SL(2,\mathbb{C})$, the $Y_\gamma$ embedding map $SU(2)\hookrightarrow SL(2,\mathbb{C})$ implementing the constraint, and the booster (fusion) coefficients. This is the most representation-theoretically demanding object in the module.</p>
+
+<p><strong>Significance.</strong> The EPRL amplitude is the one that yields the correct two-point graviton propagator and, crucially, reproduces the Regge action in the large-spin limit (next section). Reference: Engle, Livine, Pereira &amp; Rovelli (2008), §4. Difficulty: very hard.</p>
+</div>
+
+<h2>The semiclassical limit: emergence of the Regge action</h2>
+
+<p>The single most important consistency check of a spinfoam model is that it reduces to classical general relativity in the appropriate limit — the analog of the WKB recovery of classical mechanics from quantum mechanics. The relevant regime is that of <em>large spins</em>: geometric quantities scale with the spins (area $\sim j$), so $j \to \infty$ probes the macroscopic, classical geometry. The Regge action is the simplicial discretization of the Einstein–Hilbert action, a sum over hinges (triangles) of (area) $\times$ (deficit angle).</p>
+
+<div class="thm-open-problem" data-difficulty="unknown">
+<span class="difficulty-badge">unknown</span>
+<strong>Spinfoam Regge limit.</strong> Scaling the boundary spins of a single 4-simplex as $j_f = \lambda\, j_f^0$ and taking $\lambda \to \infty$, the EPRL vertex amplitude has the stationary-phase asymptotics
+$$ A_v \;\sim\; N_+\, e^{\,i\lambda\, S_{\text{Regge}}(j_f^0)} \;+\; N_-\, e^{-i\lambda\, S_{\text{Regge}}(j_f^0)}, $$
+where $S_{\text{Regge}}$ is the Regge action of the 4-simplex whose geometry is reconstructed from the boundary areas $A_f \propto j_f^0$, and $N_\pm$ are subleading prefactors. The two exponentials correspond to the two orientations of the reconstructed simplex.
+
+<p><strong>Formalization status.</strong> Lean: <code>spinfoamReggeLimit : SpinfoamReggeLimitHolds</code>, opaque. This is the deepest open problem in the module. It demands a stationary-phase / steepest-descent analysis of a high-dimensional oscillatory integral over the $SL(2,\mathbb{C})$ group manifold, identification of the critical points with non-degenerate simplicial geometries, and a computation showing the critical action equals $S_{\text{Regge}}$. The module's own difficulty annotation marks it "millennium-level"; it is open here in the strong sense that even the supporting asymptotic-analysis machinery is absent.</p>
+
+<p><strong>Known approaches.</strong> The asymptotic analysis was carried out (non-rigorously, by physics standards) by Barrett, Dowdall, Fairbairn, Gomes &amp; Hellmann for the EPRL model. A rigorous formalization would need a Lean treatment of multidimensional stationary phase plus the reconstruction theorem for simplicial geometries from spins. Difficulty: open / unknown.</p>
+</div>
+
+<h2>The partition function and its regularization</h2>
+
+<p>Given a fixed 2-complex, summing the amplitudes over all admissible colorings produces the spinfoam partition function — the candidate for the gravitational path integral on that complex.</p>
+
+<div class="thm-open-problem" data-difficulty="very-hard">
+<span class="difficulty-badge">very-hard</span>
+<strong>Spinfoam partition function.</strong> For a fixed 2-complex $K$ the partition function is the formal sum
+$$ Z(K) \;=\; \sum_{\{j_f\}} \;\prod_{f} (2j_f + 1)\;\prod_{e} A_e(j_f)\;\prod_{v} A_v(j_f), $$
+over all spin assignments $j : \mathrm{Faces} \to \tfrac12\mathbb{N}$, with face weights $\dim V_{j_f} = 2j_f + 1$ from the $SU(2)$ Plancherel measure and edge/vertex amplitudes fixed by the model.
+
+<p><strong>Formalization status.</strong> Lean: <code>spinfoamPartitionFunction_exists : SpinfoamPartitionFunctionHolds</code>, opaque. The genuine open problem is <em>convergence</em>: the sum ranges over infinitely many spin values per face, and for the EPRL model the existence of $Z(K)$ as a finite quantity is not known in general. Reference: Perez (2013), §4. Difficulty: very hard.</p>
+</div>
+
+<p>One mechanism widely believed to render the sum finite is the introduction of a positive cosmological constant $\Lambda$, which acts as an infrared cutoff by deforming the gauge group to a quantum group.</p>
+
+<div class="thm-open-problem" data-difficulty="very-hard">
+<span class="difficulty-badge">very-hard</span>
+<strong>Cosmological-constant regularization.</strong> Replacing $SU(2)$ by the quantum group $SU_q(2)$ with deformation parameter $q = \exp\!\big(i\,\Lambda\,\ell_P^2\big)$ (a root of unity) truncates the admissible spins to $j \le j_{\max} \sim 1/(\Lambda \ell_P^2)$, because $SU_q(2)$ at a root of unity has only finitely many "physical" irreducible representations. The deformed sum is then manifestly finite, and the cosmological constant enters the dynamics as a genuine coupling.
+
+<p><strong>Formalization status.</strong> Lean: <code>spinfoam_cosmological_constant : SpinfoamCosmologicalConstantHolds</code>, opaque. This is one of the two placeholders the module's narrative singles out as marking "genuine open mathematics." The open content is the entire theory of $SU_q(2)$ at roots of unity, the quantum $6j$-symbols, and the proof that the deformed partition function converges. The Turaev–Viro and Crane–Yetter state-sum invariants are the rigorous prototypes in three and four dimensions. Difficulty: very hard.</p>
+</div>
+
+<h2>Compositionality: the TQFT sewing axiom</h2>
+
+<p>For spinfoam amplitudes to define a consistent quantum theory, they must compose: gluing two spinfoams along a shared boundary spin network should yield the product of amplitudes, summed over the shared boundary states. This is the discrete incarnation of the gluing (sewing) axiom of a topological quantum field theory in the sense of Atiyah, and it is what allows large spinfoams to be assembled from elementary ones.</p>
+
+<div class="thm-open-problem" data-difficulty="hard">
+<span class="difficulty-badge">hard</span>
+<strong>Spinfoam composition.</strong> If $\sigma_1$ and $\sigma_2$ are spinfoams sharing a boundary spin network, their union satisfies
+$$ Z(\sigma_1 \cup \sigma_2) \;=\; \sum_{\psi} \langle \sigma_1 \mid \psi\rangle\,\langle \psi \mid \sigma_2\rangle, $$
+the sum running over an orthonormal basis $\{\psi\}$ of the shared boundary Hilbert space $\mathcal{H}_{\partial}$.
+
+<p><strong>Formalization status.</strong> Lean: <code>spinfoamComposition : SpinfoamCompositionHolds</code>, opaque — the second placeholder flagged as genuine open mathematics. The open content is the construction of the boundary Hilbert space with its inner product and the resolution of identity that makes the gluing formula hold. It is downstream of <code>spinfoamBoundary</code>: one first needs boundary states to exist before one can sew along them. Reference: Perez (2013), §3.3. Difficulty: hard.</p>
+</div>
+
+<h2>What is, and is not, established here</h2>
+
+<p>To summarize without overclaiming: this module rigorously defines the combinatorial backbone of spinfoam theory — the finite 2-complex with its source, target, and face-boundary structure, and its decoration by $SU(2)$ spin labels into a <code>Spinfoam</code> with a well-defined total spin. These definitions are honest Lean content and the basic cardinality operations on them are theorems in the ordinary sense. The seven physical propositions — boundary recovery, the Barrett–Crane and EPRL vertex amplitudes, the Regge limit, the partition function, its cosmological-constant regularization, and the TQFT sewing law — are stated as typed <code>opaque</code> propositions discharged by axioms. They typecheck, but they are <em>not proved</em>: each is a precise signpost to mathematics that remains genuinely open, ranging from the "merely" infrastructural (boundary Hilbert spaces) through the representation-theoretically heavy ($SL(2,\mathbb{C})$ principal series, quantum $6j$-symbols) to the analytically formidable (the stationary-phase emergence of the Regge action). The value of the formalization at this stage is architectural: it fixes the types, names the theorems, and records exactly where the frontier lies, so that the lineage Barrett–Crane $\to$ EPRL $\to$ semiclassical Regge limit can be filled in declaration by declaration as the underlying Mathlib and PhysProof infrastructure matures.</p>
+
+<p>The physical stakes connect outward to the rest of PhysProof. The Barbero–Immirzi parameter $\gamma$ that calibrates the EPRL vertex is the same parameter that fixes the coefficient in the loop-quantum-gravity black-hole entropy law — the one quantitative bridge by which this Planck-scale structure reaches toward observable physics — and the simplicial complex on which a spinfoam lives is supplied by the causal-dynamical-triangulation construction, while its semiclassical shadow is the Regge action formalized in the companion module. Spinfoams are not a tested theory of nature; they are a mathematically articulate hypothesis about what spacetime is made of, and this file gives that hypothesis a typed home.</p>
 
 <ol>
-<li>an <em>intertwiner</em> $i_e$ assigned to each edge $e$, living in the invariant subspace
-$$\operatorname{Inv}_{\operatorname{SU}(2)}\!\Big(\bigotimes_{f \ni e} V_{j_f}\Big);$$</li>
-<li>a <em>vertex amplitude</em> $A_v(\{j_f\}, \{i_e\})$ for each vertex $v$;</li>
-<li>face and edge amplitudes $A_f$, $A_e$ (often $A_f = 2j_f+1$, the dimension of $V_{j_f}$).</li>
-</ol>
-
-<p>These ingredients depend on the model (Barrett–Crane, EPRL, Freidel–Krasnov, etc.) and belong to the analytic rather than combinatorial layer of the theory. The current file stops at the combinatorial layer, which is already a nontrivial amount of infrastructure and suffices to state the theorems we want to eventually prove.</p>
-
-<h2>3. Vertex Amplitudes: Barrett–Crane and EPRL</h2>
-
-<p>The physical content of a spinfoam model lives in its choice of vertex amplitude. We sketch the two historically most important constructions.</p>
-
-<h3>3.1 The Barrett–Crane vertex</h3>
-
-<p>Barrett and Crane [1] observed that the euclidean quantum gravity path integral can be discretized using only <em>simple</em> (balanced) representations of $\operatorname{Spin}(4) \cong \operatorname{SU}(2) \times \operatorname{SU}(2)$: those of the form $(j,j)$ with $j \in \tfrac{1}{2}\mathbb{N}$. The vertex amplitude for a 4-simplex with ten triangles carrying spins $j_1,\dots,j_{10}$ is a $\{10j\}$-symbol constructed by contracting five $\{4j\}$ symbols (one per tetrahedron) with five simple intertwiners:
-$$A_{BC}(j_1,\dots,j_{10}) \;=\; \sum_{i_1,\dots,i_5} \prod_{k=1}^5 \{4j\}_{k}(j, i_k) \cdot \mathbb{1}_{i_k \text{ simple}}.$$
-Its most celebrated feature is the projection onto simple intertwiners, which in the classical limit enforces the constraint that bivectors be "simple" (i.e. $B = \pm \star (e \wedge e)$), a discrete version of the simplicity constraint underlying the Plebanski formulation of general relativity.</p>
-
-<h3>3.2 The EPRL vertex</h3>
-
-<p>The Barrett–Crane model suffers from a well-known pathology: it over-constrains the intertwiner space, leading to a semiclassical limit that does not reproduce the correct graviton propagator in all polarization channels. Engle, Livine, Pereira, and Rovelli [2] resolved this by imposing the simplicity constraints <em>linearly</em> rather than quadratically, and by introducing the Barbero–Immirzi parameter $\gamma \in \mathbb{R}$. The EPRL vertex amplitude is
-$$A_{EPRL}^{\gamma}(\{j_f\}, \{i_e\}) \;=\; \int_{\operatorname{SL}(2,\mathbb{C})^5} \prod_{e=1}^{10} K^{\gamma}_{j_{f(e)}, i_e}(g_{e^+}, g_{e^-}) \, \prod_{v=1}^{5} dg_v,$$
-where $K^{\gamma}$ is the EPRL fusion kernel built from the principal series representations of $\operatorname{SL}(2,\mathbb{C})$ labeled by $(\gamma j, j)$. The parameter $\gamma$ enters through this $(\gamma j, j)$ identification and controls the area spectrum of LQG.</p>
-
-<div class="thm-open-problem" data-difficulty="very-hard"><span class="difficulty-badge">very-hard</span>
-<strong>Open Problem (EPRL vertex amplitude).</strong> Define the EPRL vertex amplitude $A_{EPRL}^\gamma$ in Lean 4 as a function
-$$A : \text{4-simplex data} \to \mathbb{C}$$
-and prove that it is well-defined and $\operatorname{SL}(2,\mathbb{C})$-gauge invariant.
-<p><em>Known approaches.</em> The standard construction uses the unitary principal series of $\operatorname{SL}(2,\mathbb{C})$, the Naimark decomposition of $L^2(\operatorname{SL}(2,\mathbb{C}))$, and Clebsch–Gordan coefficients for non-compact groups. None of this infrastructure exists in Mathlib as of 2026. A complete formalization would require: (i) Haar measure on $\operatorname{SL}(2,\mathbb{C})$ (currently available only for compact groups), (ii) the principal series construction for semisimple Lie groups, (iii) convergence of the group integral (nontrivial because $\operatorname{SL}(2,\mathbb{C})$ is non-compact; absolute convergence holds only after imposing face amplitude weighting).</p>
-<p><em>Difficulty.</em> Very hard — foundational representation-theoretic machinery is missing.</p>
-</div>
-
-<h2>4. The Semiclassical Regge Limit</h2>
-
-<p>The deepest result in the spinfoam program is the <em>semiclassical limit</em>: when all face spins are uniformly rescaled $j_f \mapsto \lambda j_f$ with $\lambda \to \infty$, the EPRL vertex amplitude behaves asymptotically as
-$$A_{EPRL}^{\gamma}(\lambda j_1, \dots, \lambda j_{10}) \;\sim\; \sum_{\pm} N_{\pm} \, \lambda^{-12} \, \exp\!\big(\pm i \lambda \, S_{\text{Regge}}(j_1, \dots, j_{10})\big) + O(\lambda^{-13}),$$
-where $S_{\text{Regge}} = \sum_f A_f \, \Theta_f$ is the <em>Regge action</em> of the boundary 4-simplex: a sum over triangles of the triangle area $A_f = \gamma j_f$ times the deficit angle $\Theta_f$. This is the discrete analogue of the WKB limit $\psi \sim e^{iS/\hbar}$, with the spin $j$ playing the role of $1/\hbar$.</p>
-
-<p>This result—due to Barrett, Dowdall, Fairbairn, Gomes, Hellmann, and Pereira in the euclidean and lorentzian cases between 2009 and 2011—is what earns the EPRL model its status as the leading candidate for a UV-complete quantum theory of gravity. It says, in a precise asymptotic sense, that the classical limit of the spinfoam path integral is the Regge approximation to general relativity.</p>
-
-<div class="thm-open-problem" data-difficulty="very-hard"><span class="difficulty-badge">very-hard</span>
-<strong>Open Problem (Regge asymptotics of EPRL).</strong> Prove that the EPRL vertex amplitude satisfies
-$$\lim_{\lambda \to \infty} \lambda^{12} A_{EPRL}^{\gamma}(\lambda \mathbf{j}) \cdot e^{-i\lambda S_{\text{Regge}}(\mathbf{j})} \;=\; N_+,$$
-for non-degenerate Regge boundary data, with an analogous statement for the other saddle.
-<p><em>Known approaches.</em> The proof is a stationary phase analysis of a 20-dimensional oscillatory integral over $\operatorname{SL}(2,\mathbb{C})^5 \times \mathbb{CP}^{1,10}$, using Livine–Speziale coherent states to rewrite the amplitude as $\int e^{\lambda S[g, z]}$ for an effective action $S$ whose critical points correspond to non-degenerate 4-simplex geometries.</p>
-<p><em>Difficulty.</em> Very hard. Beyond the SL(2,$\mathbb{C}$) infrastructure, the proof requires: stationary phase with manifold-valued parameters (cf. Hörmander's stationary phase in Mathlib only covers finite-dimensional euclidean integrals), a classification of critical points matched to Regge geometries, and a Hessian determinant computation yielding the $\lambda^{-12}$ prefactor.</p>
-</div>
-
-<h2>5. The Partition Function and Regularization</h2>
-
-<p>Given a fixed 2-complex $K$ and a choice of vertex amplitude $A_v$, the formal partition function of the associated spinfoam model is
-$$Z(K) \;=\; \sum_{j : F_K \to \tfrac{1}{2}\mathbb{N}} \ \sum_{i : E_K \to \text{intertwiners}} \ \prod_f A_f(j_f) \prod_e A_e(i_e) \prod_v A_v(\{j_f\}, \{i_e\}).$$
-Even for fixed $K$ this sum is generically divergent: face amplitudes grow polynomially in $j$ while the number of terms in the sum grows faster than any polynomial, and vertex amplitudes decay only as $\lambda^{-12}$ in the Regge regime. Two regularization strategies are in use:</p>
-
-<ol>
-<li><strong>Quantum-group deformation.</strong> Replace $\operatorname{SU}(2)$ by the quantum group $\operatorname{SU}_q(2)$ at a root of unity $q = e^{i\pi/(k+2)}$. Only finitely many irreducibles (spins $j \leq k/2$) are then admissible, making the sum finite. The deformation parameter $k$ is identified physically with the inverse cosmological constant: $\Lambda \sim 1/k^2$. This is the Turaev–Viro (euclidean 3D) / Crane–Yetter (4D) construction.</li>
-<li><strong>Refinement and the continuum limit.</strong> One studies the limit of $Z(K_n)$ as the 2-complex $K_n$ is refined, potentially with renormalization-group-like rescaling of the amplitudes.</li>
-</ol>
-
-<div class="thm-open-problem" data-difficulty="very-hard"><span class="difficulty-badge">very-hard</span>
-<strong>Open Problem (Crane–Yetter finiteness).</strong> Define the quantum-group-regularized EPRL partition function $Z_q(K)$ and prove that for any finite 2-complex $K$ and any level $k \in \mathbb{N}$, the sum defining $Z_q(K)$ has only finitely many nonzero terms and converges absolutely in $\mathbb{C}$.
-<p><em>Known approaches.</em> Finiteness of admissible labels at level $k$ follows from the truncation of the dominant Weyl chamber at $\operatorname{SU}_q(2)$ roots of unity. The proof is combinatorial once the $\operatorname{SU}_q(2)$ representation category is in hand.</p>
-<p><em>Difficulty.</em> Very hard — Mathlib has no quantum group infrastructure. A first step would be formalizing the $\operatorname{SU}_q(2)$ Hopf algebra and its category of type-1 representations at a root of unity.</p>
-</div>
-
-<h2>6. Sewing and the TQFT Property</h2>
-
-<p>If $K$ is a 2-complex with boundary $\partial K$ decomposed as a disjoint union $\partial K = \Sigma_{\text{in}} \sqcup \Sigma_{\text{out}}$, the spinfoam amplitude defines a linear map
-$$Z(K) : \mathcal{H}_{\Sigma_{\text{in}}} \to \mathcal{H}_{\Sigma_{\text{out}}},$$
-where $\mathcal{H}_\Sigma$ is the Hilbert space of spin networks on the boundary graph $\Sigma$. The <em>sewing property</em> states that if $K = K_1 \cup_\Sigma K_2$ is obtained by gluing along a common boundary component, then
-$$Z(K) \;=\; Z(K_2) \circ Z(K_1).$$
-This is the characteristic axiom of an Atiyah–Segal topological quantum field theory, adapted to the spinfoam setting. In 3D euclidean gravity the Ponzano–Regge model is a genuine TQFT; in 4D the sewing property holds formally but requires regularization in the quantum-group-deformed theory (Crane–Yetter TQFT).</p>
-
-<div class="thm-env thm-theorem">
-(Ponzano–Regge sewing, 3D). Let $K = K_1 \cup_\Sigma K_2$ be a 2-complex obtained by gluing two 2-complexes along a common boundary $\Sigma$. Let $Z_{PR}$ denote the Ponzano–Regge partition function with face amplitude $A_f = (-1)^{2j_f}(2j_f+1)$ and vertex amplitude the $\{6j\}$-symbol. Then, in the sense of formal (distributional) sums,
-$$Z_{PR}(K) \;=\; Z_{PR}(K_2) \circ Z_{PR}(K_1).$$
-</div>
-
-<div class="thm-proof">
-This is classical and goes back to Ponzano and Regge. The sewing property reduces to the Biedenharn–Elliott identity on $\{6j\}$-symbols, which states that the product of two $\{6j\}$ symbols summed over a common spin equals a third $\{6j\}$ symbol up to phase. Each tetrahedron in $K_1$ or $K_2$ adjacent to $\Sigma$ contributes a $\{6j\}$ symbol; summing over boundary spins (the inner product in $\mathcal{H}_\Sigma$) reassembles them into the $\{6j\}$ symbols of the glued complex $K$. This theorem is not yet formalized in PhysProof; the formalization would require the $\{6j\}$-symbol and the Biedenharn–Elliott identity as prerequisites.
-</div>
-
-<h2>7. What Is Formalized</h2>
-
-<p>To summarize the <em>current state</em> of <code>SpinfoamModel.lean</code>: the file contains two genuine structural definitions — <code>TwoComplex</code> and <code>Spinfoam</code> — together with finiteness instances and cardinality functions <code>numVertices</code>, <code>numEdges</code>, <code>numFaces</code>, and a noncomputable <code>totalSpin</code>. These are non-trivial: <code>TwoComplex</code> provides a mathlib-friendly combinatorial skeleton on which every subsequent spinfoam construction can be built, and <code>Spinfoam</code> couples this skeleton to the <code>SpinLabel</code> type from <code>SpinNetwork.lean</code>. The six physical statements — Barrett–Crane amplitude, EPRL amplitude, Regge limit, partition function, quantum-group regularization, TQFT sewing — appear in the file as vacuously true placeholders (opaque propositions with placeholder axioms), faithfully signalling that no mathematical content is currently asserted at the type level. This is a deliberate design choice: we prefer honest stubs to false claims, and the placeholders reserve namespace and document intent for future work.</p>
-
-<p>The road ahead is clear, if long. The next milestones are:</p>
-
-<ol>
-<li>Formalize the $\{6j\}$-symbol and the Biedenharn–Elliott identity to obtain the Ponzano–Regge sewing theorem.</li>
-<li>Build $\operatorname{SL}(2,\mathbb{C})$ representation theory (principal series, Plancherel theorem) in Mathlib.</li>
-<li>Define the EPRL fusion kernel and vertex amplitude, and prove absolute convergence under face-amplitude weighting.</li>
-<li>Formalize Livine–Speziale coherent states and attack the stationary phase analysis of §4.</li>
-<li>Formalize $\operatorname{SU}_q(2)$ at a root of unity and state Crane–Yetter finiteness.</li>
-</ol>
-
-<p>Each of these is a substantial project in its own right; none is a matter of closing a single <code>sorry</code>. The spinfoam layer of PhysProof is therefore a long-term program, and the present file is its combinatorial foundation — the grammar on which the sentences of quantum gravity will eventually be written.</p>
-
-<h2>References</h2>
-
-<ol>
-<li>J. W. Barrett and L. Crane, <em>Relativistic spin networks and quantum gravity</em>, J. Math. Phys. <strong>39</strong> (1998) 3296–3302, arXiv:<a href="https://arxiv.org/abs/gr-qc/9709028">gr-qc/9709028</a>, doi:10.1063/1.532254.</li>
-<li>J. Engle, E. Livine, R. Pereira and C. Rovelli, <em>LQG vertex with finite Immirzi parameter</em>, Nucl. Phys. B <strong>799</strong> (2008) 136–149, arXiv:<a href="https://arxiv.org/abs/0708.3059">0708.3059</a>, doi:10.1016/j.nuclphysb.2008.02.018.</li>
-<li>A. Perez, <em>The spinfoam approach to quantum gravity</em>, Living Reviews in Relativity <strong>16</strong> (2013) 3, doi:<a href="https://doi.org/10.12942/lrr-2013-3">10.12942/lrr-2013-3</a>.</li>
+<li>J. W. Barrett and L. Crane, "Relativistic spin networks and quantum gravity," <em>J. Math. Phys.</em> <strong>39</strong> (1998) 3296–3302. arXiv:gr-qc/9709028, doi:10.1063/1.532254.</li>
+<li>J. Engle, E. Livine, R. Pereira, and C. Rovelli, "LQG vertex with finite Immirzi parameter," <em>Nucl. Phys. B</em> <strong>799</strong> (2008) 136–149. arXiv:0708.3059, doi:10.1016/j.nuclphysb.2008.02.018.</li>
+<li>A. Perez, "The spinfoam approach to quantum gravity," <em>Living Rev. Relativity</em> <strong>16</strong> (2013) 3. doi:10.12942/lrr-2013-3.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

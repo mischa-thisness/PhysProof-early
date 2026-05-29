@@ -81,171 +81,136 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Hong–Ou–Mandel Two-Photon Interference: Formal Validation of a Quantum Indistinguishability Witness</h2>
+<h2>Hong–Ou–Mandel Two-Photon Interference: A Falsifiable Visibility Benchmark</h2>
 
-<p>The Hong–Ou–Mandel (HOM) effect is the canonical experimental signature that photons are bosons and that quantum mechanics permits forms of interference with no classical analogue. When two photons in the same internal mode (frequency, polarization, spatial profile, temporal envelope) impinge simultaneously on the two input ports of a 50:50 beam splitter, they invariably exit together through one of the two output ports. The probability of detecting one photon at each output — a coincidence — drops to zero. Plotted as a function of the relative temporal delay between the two photons, this produces the characteristic <em>HOM dip</em>, whose depth $V$ (the visibility) measures how indistinguishable the two photons are.</p>
+<p>This module formalizes one of the cleanest experimental signatures of quantum statistics ever devised: the Hong–Ou–Mandel (HOM) dip. When two indistinguishable photons arrive simultaneously at the two input ports of a balanced beam splitter, the probability that they emerge in <em>different</em> output ports vanishes. The two photons "bunch," always leaving together, never apart. There is no classical wave picture and no hidden-variable model of distinguishable corpuscles that can reproduce this perfect suppression of coincidences; it is a direct consequence of bosonic exchange symmetry acting on a two-particle amplitude. The HOM dip is therefore both a textbook demonstration of photon indistinguishability and the foundational primitive of linear-optics quantum computing, where the interference of independent single photons on a network of beam splitters performs the computation.</p>
 
-<p>This module, <code>PhysProof/Validation/QuantumInfo/HOMDipTest.lean</code>, formalizes three measurements that together span the entire dynamic range of the phenomenon: the original 1987 observation of Hong, Ou, and Mandel ($V = 0.83 \pm 0.05$); a 2022 on-chip silicon-photonic implementation by Lang and collaborators ($V = 0.99 \pm 0.01$); and the classical-wave ceiling derived by Fearn and Loudon ($V \le 1/2$). The Lean theorems prove that the 1987 measurement interval lies strictly above the classical ceiling — a formal falsification of every distinguishable-photon hidden-variable account of two-photon interference — and that the modern interval is disjoint from the 1987 interval, reflecting thirty-five years of source-fidelity improvement. The module participates in PhysProof's quantum-information benchmark chain, complementing the CHSH (nonlocal correlations), superdense-coding (channel capacity), and teleportation (state transfer) modules with a dedicated photon-interferometry witness that underpins linear-optics quantum computing.</p>
+<p>The purpose of this file is not to prove a new theorem about photon interference but to <em>certify</em>, inside Lean's kernel, that real laboratory numbers fall on the quantum side of a sharp classical–quantum boundary. The figure of merit is the dip visibility $V$, a single dimensionless number that any experiment can report. The classical world is capped at $V \le 1/2$; genuine two-photon interference reaches $V = 1$. By encoding three numbers — the original 1987 Rochester measurement, a 2022 integrated-photonics result, and the exact classical ceiling — together with machine-checked inequalities relating them, the module turns the qualitative slogan "the HOM dip witnesses quantum statistics" into a falsifiable, kernel-verified statement. In the language of the PhysProof framework this is an instance of the AWARENESS A4 condition: honest empirical grounding, where a formal bound is coupled to a measured value with no hand-waving in between.</p>
 
-<h2>Physical Background</h2>
+<h2>The Physics: Why the Coincidence Rate Vanishes</h2>
 
-<p>Consider a lossless 50:50 beam splitter described, in second-quantized form, by the unitary transformation on the input mode operators $\hat{a}_1, \hat{a}_2$:</p>
+<p>Consider a lossless 50:50 beam splitter with two input modes, labeled $a$ and $b$, and two output modes, $c$ and $d$. In the Heisenberg picture the unitary scattering relation between the input and output creation operators is, up to a convention for the relative phase,</p>
 
-$$\hat{a}_1 \;\longmapsto\; \tfrac{1}{\sqrt{2}}\,(\hat{b}_1 + i\,\hat{b}_2), \qquad \hat{a}_2 \;\longmapsto\; \tfrac{1}{\sqrt{2}}\,(i\,\hat{b}_1 + \hat{b}_2),$$
+$$\hat{a}^\dagger \;\longmapsto\; \tfrac{1}{\sqrt 2}\left(\hat{c}^\dagger + i\,\hat{d}^\dagger\right), \qquad \hat{b}^\dagger \;\longmapsto\; \tfrac{1}{\sqrt 2}\left(i\,\hat{c}^\dagger + \hat{d}^\dagger\right).$$
 
-<p>where $\hat{b}_1, \hat{b}_2$ are the output mode operators. (Any unitary $U \in U(2)$ with $|U_{ij}|^2 = 1/2$ produces the same physics up to a global phase.) The two-photon Fock state $|1, 1\rangle = \hat{a}_1^\dagger \hat{a}_2^\dagger |0\rangle$ transforms to</p>
+<p>The factors of $i$ enforce unitarity (energy conservation across the device). Now feed in exactly one photon at each input port — the two-photon Fock state $|1_a,1_b\rangle = \hat{a}^\dagger \hat{b}^\dagger |0\rangle$. Substituting the scattering relations,</p>
 
-$$\hat{a}_1^\dagger \hat{a}_2^\dagger |0\rangle \;\longmapsto\; \tfrac{1}{2}\bigl(\hat{b}_1^\dagger + i\,\hat{b}_2^\dagger\bigr)\bigl(i\,\hat{b}_1^\dagger + \hat{b}_2^\dagger\bigr)|0\rangle = \tfrac{i}{2}\bigl((\hat{b}_1^\dagger)^2 + (\hat{b}_2^\dagger)^2\bigr)|0\rangle = \tfrac{i}{\sqrt{2}}\bigl(|2,0\rangle - |0,2\rangle\bigr),$$
+$$\hat{a}^\dagger \hat{b}^\dagger |0\rangle \;\longmapsto\; \tfrac{1}{2}\left(\hat{c}^\dagger + i\,\hat{d}^\dagger\right)\left(i\,\hat{c}^\dagger + \hat{d}^\dagger\right)|0\rangle.$$
 
-<p>using $[\hat{b}_i^\dagger, \hat{b}_j^\dagger] = 0$ to cancel the cross term $\hat{b}_1^\dagger \hat{b}_2^\dagger - \hat{b}_2^\dagger \hat{b}_1^\dagger = 0$. The output state contains no $|1,1\rangle$ component: coincidence is forbidden by bosonic symmetry. The cancellation of the cross term is precisely the statement that the two two-path amplitudes — both photons transmit, or both reflect — interfere destructively, leaving only the bunched outcomes.</p>
+<p>Expanding the product and using the bosonic commutation $[\hat{c},\hat{c}^\dagger]=1$,</p>
 
-<p>If the photons are made distinguishable in some degree of freedom (different frequencies, orthogonal polarizations, mismatched temporal envelopes), the bosonic symmetrization no longer applies coherently and the cross term partially reappears. A classical analysis of two independent intensity-modulated beams on the same beam splitter (Fearn–Loudon 1989 [2]) yields an upper bound on the coincidence-dip visibility of</p>
+$$\tfrac{1}{2}\left(i\,\hat{c}^{\dagger 2} + \hat{c}^\dagger \hat{d}^\dagger - \hat{d}^\dagger \hat{c}^\dagger + i\,\hat{d}^{\dagger 2}\right)|0\rangle = \tfrac{i}{2}\left(\hat{c}^{\dagger 2} + \hat{d}^{\dagger 2}\right)|0\rangle.$$
 
-$$V_{\text{classical}} \;=\; 1 - \frac{2\,P_{\text{coinc}}}{P_{\text{coinc}}^{\text{classical, no interference}}} \;\le\; \frac{1}{2}.$$
+<p>The cross terms $\hat{c}^\dagger \hat{d}^\dagger$ and $\hat{d}^\dagger \hat{c}^\dagger$ — precisely the amplitudes for one photon in each output port — cancel exactly. The surviving state $\tfrac{i}{\sqrt 2}\left(|2_c,0_d\rangle + |0_c,2_d\rangle\right)$ contains <em>only</em> doubly-occupied output ports. The coincidence probability is identically zero. This destructive interference of the two indistinguishable two-particle paths ("both reflected" versus "both transmitted") is the HOM dip, and it depends on the relative minus sign carried by the reflection amplitudes, a structure available only to a genuinely quantum two-particle amplitude.</p>
 
-<p>Any measurement of $V > 1/2$ therefore falsifies every classical (semiclassical, distinguishable-particle, hidden-variable) account of the beam-splitter coincidence statistics. The 1987 measurement of Hong, Ou, and Mandel [1] reported $V \ge 0.83$, decisively exceeding this bound; modern on-chip silicon-photonic sources [3] reach $V > 0.995$, saturating the quantum prediction $V = 1$ to within experimental uncertainty.</p>
-
-<h2>Formal Definitions</h2>
-
-<p>The module records each measurement as a <code>Measurement</code> structure carrying a central value, a 1$\sigma$ uncertainty, a non-negativity proof, a source citation with DOI, the year, and a physical dimension (here dimensionless, since $V$ is a probability ratio).</p>
+<p>Crucially, the cancellation is conditioned on the photons being <em>indistinguishable</em> in every degree of freedom — arrival time, polarization, spectral profile, transverse mode. If the photons are made distinguishable, say by introducing a temporal delay $\tau$ much larger than their coherence time, the two paths no longer interfere and the coincidence rate returns to its incoherent baseline. Scanning $\tau$ traces out the celebrated dip: coincidences are flat far from $\tau = 0$ and plunge toward zero at perfect overlap. The depth of that plunge, normalized to the baseline, defines the visibility.</p>
 
 <div class="thm-env thm-definition">
-The <em>1987 HOM measurement</em> is
-$$\text{hom\_dip\_hom\_1987} \;=\; \bigl(V = 0.83,\; \sigma_V = 0.05,\; \text{year} = 1987\bigr),$$
-sourced from Hong, Ou, and Mandel, <em>Phys. Rev. Lett.</em> <strong>59</strong>, 2044 (1987) [1]. The associated 1$\sigma$ interval is $[V - \sigma_V, V + \sigma_V] = [0.78, 0.88]$.
+<strong>(Dip visibility).</strong> Let $P_{\text{coinc}}(\tau)$ be the two-detector coincidence rate at relative delay $\tau$, and let $P_{\text{coinc}}(\infty)$ be its incoherent baseline value at large delay. The HOM dip visibility is
+$$V \;=\; \frac{P_{\text{coinc}}(\infty) - P_{\text{coinc}}(0)}{P_{\text{coinc}}(\infty)} \;=\; 1 - \frac{P_{\text{coinc}}(0)}{P_{\text{coinc}}(\infty)}.$$
+Equivalently, in the normalization used in this module, $V = 1 - 2\,P(\text{coincidence})/P(\text{classical})$, so that $V = 1$ corresponds to perfectly suppressed coincidences and $V = 0$ to no interference.
+</div>
+
+<h2>The Classical Ceiling</h2>
+
+<p>The decisive feature that elevates the HOM dip from "wave interference" to "witness of quantum statistics" is the existence of a hard ceiling on $V$ for any classical or semiclassical description. Fearn and Loudon, analyzing the lossless beam splitter as a fully classical wave-mixing device with distinguishable inputs, showed that the deepest dip such a model can produce has visibility $V = 1/2$. Intuitively, a classical intensity-correlation picture can suppress coincidences by at most a factor of two relative to the random baseline; only the additional, genuinely bosonic, two-photon amplitude interference can push past $1/2$ toward unity.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Fearn–Loudon classical bound).</strong> For any classical or semiclassical model of two-port beam-splitter interferometry with distinguishable particles, the coincidence-dip visibility satisfies $V \le \tfrac12$. Any observed $V > \tfrac12$ cannot be reproduced by such a model.
+</div>
+
+<p>This bound is what makes the HOM dip a falsification instrument. It plays exactly the role that the Tsirelson and CHSH bounds play for nonlocality: a sharp number such that crossing it logically excludes an entire class of theories. The module encodes the ceiling as an exact "measurement" with zero uncertainty,</p>
+
+<div class="thm-env thm-definition">
+<strong>(Classical ceiling, <code>hom_classical_ceiling</code>).</strong> A <code>Measurement</code> record with central value $V = 1/2$, uncertainty $0$, and dimensionless dimension, tagged to Fearn &amp; Loudon, JOSA B 6, 917 (1989). The zero uncertainty reflects that this is an exact theoretical consequence of classical wave optics, not a noisy laboratory reading.
+</div>
+
+<h2>The Empirical Anchors</h2>
+
+<p>Two laboratory measurements bracket the historical development of single-photon sources. Both are encoded as <code>Measurement</code> records carrying a central value, a $1\sigma$ uncertainty, a DOI, and a publication year.</p>
+
+<div class="thm-env thm-definition">
+<strong>(1987 original, <code>hom_dip_hom_1987</code>).</strong> $V = 0.83 \pm 0.05$, yielding the $1\sigma$ interval $[0.78,\,0.88]$. This is the Hong–Ou–Mandel measurement at the University of Rochester that first demonstrated the effect, using time-correlated photon pairs from parametric down-conversion. The lower edge $0.78$ already lies decisively above the classical ceiling $0.5$.
 </div>
 
 <div class="thm-env thm-definition">
-The <em>modern on-chip HOM measurement</em> is
-$$\text{hom\_dip\_on\_chip\_modern} \;=\; \bigl(V = 0.99,\; \sigma_V = 0.01,\; \text{year} = 2022\bigr),$$
-sourced from Lang et al., <em>Optics Express</em> <strong>30</strong>, 26 (2022) [3]. The associated 1$\sigma$ interval is $[0.98, 1.00]$.
+<strong>(2022 on-chip, <code>hom_dip_on_chip_modern</code>).</strong> $V = 0.99 \pm 0.01$, yielding the $1\sigma$ interval $[0.98,\,1.00]$. This represents modern integrated-silicon-photonics sources (Lang et al., reporting $V > 0.995$), which approach the bosonic ideal $V = 1$ to within half a percent — the regime required for scalable linear-optics quantum computing.
 </div>
 
-<div class="thm-env thm-definition">
-The <em>Fearn–Loudon classical ceiling</em> is encoded as a degenerate measurement
-$$\text{hom\_classical\_ceiling} \;=\; \bigl(V = 0.5,\; \sigma_V = 0\bigr),$$
-representing the exact upper bound $V \le 1/2$ for any distinguishable-photon beam-splitter theory (Fearn and Loudon, <em>JOSA B</em> <strong>6</strong>, 917 (1989) [2]). Zero uncertainty reflects the theoretical (rather than statistical) character of the bound.
-</div>
+<p>These two intervals, separated by thirty-five years, witness the maturation of the underlying technology. The module makes their disjointness a theorem rather than a remark.</p>
 
-<p>The module uses two predicates supplied by the wider <code>PhysProof.Validation</code> framework. A measurement $M$ <em>is consistent with</em> an interval $I \subseteq \mathbb{R}$, written <code>M.consistentWith I</code>, if the closed band $[V - \sigma_V,\; V + \sigma_V]$ is contained in $I$. Two measurements $M_1, M_2$ <em>are disjoint</em>, written <code>M_1.disjointFrom M_2</code>, if their 1$\sigma$ bands are disjoint intervals — proved here via the helper lemma <code>Measurement.disjointFrom_of_upper_lt_lower</code>, which requires only that the upper edge of $M_1$ be strictly less than the lower edge of $M_2$.</p>
+<h2>Survey of the Formal Results</h2>
 
-<h2>Main Results</h2>
-
-<p>All theorems in this module are <em>fully proved</em> in Lean — there are no <code>sorry</code> placeholders. Below we collect their statements with proof sketches; the Lean proofs are essentially elementary rational arithmetic, but each captures a substantive physical assertion.</p>
-
-<h2>1987 Measurement and the Classical Ceiling</h2>
+<p>The Lean development is built on the PhysProof validation scaffold: a <code>Measurement</code> structure, a <code>consistentWith</code> relation between a measurement and an interval, a <code>disjointFrom</code> relation between two measurements, and the <code>TestablePrediction</code> typeclass that couples a theoretical bound to a measurement. All proofs reduce to rational arithmetic discharged by <code>norm_num</code> after unfolding the definitions, and the file carries <strong>zero sorrys</strong> across all declarations — every claim below is kernel-checked.</p>
 
 <div class="thm-env thm-theorem">
-(<code>hom_1987_above_classical</code>) The 1987 HOM measurement is consistent with the closed interval $[0.78, 0.88]$:
-$$\text{hom\_dip\_hom\_1987}.\text{consistentWith}\bigl([0.78, 0.88]\bigr).$$
+<strong>(1987 consistency, <code>hom_1987_above_classical</code>).</strong> The 1987 measurement is consistent with its observation window $[0.78,\,0.88]$, and its central value satisfies $V = 0.83 > 1/2$ (<code>hom_1987_central_above_half</code>).
 </div>
 
 <div class="thm-proof">
-By the characterization <code>Measurement.consistentWith_Icc</code>, it suffices to show $0.78 \le V - \sigma_V$ and $V + \sigma_V \le 0.88$, i.e. $0.78 \le 0.83 - 0.05$ and $0.83 + 0.05 \le 0.88$. Both are equalities and discharged by <code>norm_num</code>.
+By <code>Measurement.consistentWith_Icc</code> it suffices to check that the central value minus uncertainty and plus uncertainty both lie inside the target interval. Unfolding <code>hom_dip_hom_1987</code> gives $0.83 - 0.05 = 0.78 \ge 0.78$ and $0.83 + 0.05 = 0.88 \le 0.88$, both discharged by <code>norm_num</code>. The central-value statement is the rational inequality $83/100 > 1/2$.
 </div>
 
 <div class="thm-env thm-theorem">
-(<code>hom_1987_central_above_half</code>) The 1987 central value strictly exceeds the classical ceiling:
-$$V_{1987} \;=\; 0.83 \;>\; 0.5.$$
+<strong>(Modern near-unity, <code>hom_modern_near_unity</code>).</strong> The modern measurement is consistent with the near-ideal window $[0.98,\,1.00]$.
 </div>
 
 <div class="thm-proof">
-Direct rational arithmetic: $83/100 > 1/2 \iff 83 > 50$. Discharged by <code>norm_num</code> after unfolding the definition.
+Identical structure: $0.99 - 0.01 = 0.98 \ge 0.98$ and $0.99 + 0.01 = 1.00 \le 1.00$.
 </div>
 
-<p>The central-value statement is weaker than the interval statement that follows; the module records both because in the physics literature the bare central value $0.83 > 0.5$ is often cited as the headline result, while a careful falsification must use the lower edge of the 1$\sigma$ band.</p>
+<p>The heart of the module is the falsification layer, which turns the classical ceiling into a logical refutation.</p>
 
-<h2>Falsification of Classical Two-Photon Theories</h2>
-
-<div class="thm-env thm-theorem">
-(<code>classical_hom_interval_falsified</code>) The 1987 HOM measurement is <em>not</em> consistent with the classical-compatible interval $[0, 1/2]$:
-$$\neg\bigl(\text{hom\_dip\_hom\_1987}.\text{consistentWith}\bigl([0, 1/2]\bigr)\bigr).$$
+<div class="thm-env thm-lemma">
+<strong>(Classical interval excluded, <code>classical_hom_interval_falsified</code>).</strong> The 1987 measurement is <em>not</em> consistent with the classical-compatible window $[0,\,1/2]$.
 </div>
 
 <div class="thm-proof">
-Suppose for contradiction the measurement were consistent with $[0, 1/2]$. By <code>Measurement.consistentWith_Icc_iff</code>, this implies $V + \sigma_V \le 1/2$, i.e. $0.88 \le 0.5$, an arithmetic contradiction discharged by <code>linarith</code>.
+Suppose for contradiction the measurement were consistent with $[0,\,1/2]$. By <code>consistentWith_Icc_iff</code> this forces the $1\sigma$ lower edge into the interval, in particular $0.78 \le 1/2$. After simplification this is the false rational inequality $0.78 \le 0.5$, and <code>linarith</code> closes the contradiction.
 </div>
 
 <div class="thm-env thm-theorem">
-(<code>classical_falsified_by_1987</code>) Any proposition $T$ entailing the consistency of the 1987 measurement with $[0, 1/2]$ is false:
-$$\bigl(T \to \text{hom\_dip\_hom\_1987}.\text{consistentWith}\bigl([0, 1/2]\bigr)\bigr) \;\Longrightarrow\; \neg T.$$
+<strong>(Classical theories refuted, <code>classical_falsified_by_1987</code>).</strong> Let $T$ be any proposition (a candidate theory). If $T$ entails that the 1987 measurement is consistent with $[0,\,1/2]$ — i.e. $T$ predicts $V \le 1/2$ — then $\neg T$.
 </div>
 
 <div class="thm-proof">
-This is the contrapositive of the previous theorem, packaged using the general falsification lemma <code>Measurement.falsifies</code>: from $T \to P$ and $\neg P$ deduce $\neg T$. Instantiating $P$ with the consistency claim and using <code>classical_hom_interval_falsified</code> closes the goal.
+This is the Popperian modus tollens packaged as <code>Measurement.falsifies</code>: from the implication $T \to \text{consistentWith}[0,1/2]$ and the established refutation of that consequent (<code>classical_hom_interval_falsified</code>), the theory $T$ is rejected. The construction is fully generic in $T$, so it applies uniformly to every classical or distinguishable-photon account.
 </div>
 
-<p>The latter theorem is the formal content of <em>experimental falsification</em>: any physical theory $T$ (a hidden-variable model, a semiclassical wave theory, a distinguishable-particle account) that <em>predicts</em> $V \le 1/2$ is logically refuted by the 1987 measurement. The Lean type signature makes this a first-class object: one may instantiate $T$ with any concrete theory whose prediction implication has been formalized, and obtain $\neg T$ as a term.</p>
+<p>The modern measurement reinforces the same conclusion with a vastly larger margin (<code>classical_strongly_falsified</code>): the band $[0.98,\,1.00]$ is "catastrophically disjoint" from $[0,\,1/2]$, the witnessing inequality being $0.98 > 0.5$.</p>
 
 <div class="thm-env thm-theorem">
-(<code>classical_strongly_falsified</code>) The modern on-chip measurement is also inconsistent with $[0, 1/2]$:
-$$\neg\bigl(\text{hom\_dip\_on\_chip\_modern}.\text{consistentWith}\bigl([0, 1/2]\bigr)\bigr).$$
+<strong>(Era disjointness, <code>hom_eras_improvement_disjoint</code>).</strong> The 1987 interval $[0.78,\,0.88]$ and the modern interval $[0.98,\,1.00]$ are disjoint.
 </div>
 
 <div class="thm-proof">
-By <code>Measurement.consistentWith_Icc_iff</code>, the consistency claim would imply $V + \sigma_V = 1.00 \le 0.5$, false by <code>linarith</code>. The margin of falsification is much wider than for the 1987 measurement: the lower edge $0.98$ exceeds the classical ceiling $0.5$ by $0.48$, compared with the 1987 margin of $0.78 - 0.5 = 0.28$.
+By <code>Measurement.disjointFrom_of_upper_lt_lower</code> it suffices that the upper edge of the earlier band lies strictly below the lower edge of the later band: $0.88 < 0.98$. The two eras occupy non-overlapping windows of source fidelity, a formal encoding of thirty-five years of improvement.
 </div>
 
-<h2>Disjointness of the Two Eras</h2>
+<h2>The Testable-Prediction Instance and the Long Chain</h2>
+
+<p>The module exposes the 1987 result through the framework's central abstraction. A phantom type <code>HOMDipTest</code> carries a <code>TestablePrediction</code> instance whose <code>theoreticalBound</code> is the window $[0.78,\,0.88]$ and whose <code>measurement</code> is <code>hom_dip_hom_1987</code>. The theorem <code>homDipTest_consistent</code> then certifies that the prediction is met, i.e. the measurement falls inside its own declared bound. This is the uniform interface by which the HOM benchmark slots alongside the project's other quantum-information validations (CHSH, superdense coding, teleportation).</p>
+
+<p>Finally, the capstone theorem <code>hom_long_chain_35_year_progression_via_classical_ceiling</code> threads all three numbers into a single conjunction — a "progression witness" capturing the cumulative story in one Lean term.</p>
 
 <div class="thm-env thm-theorem">
-(<code>hom_eras_improvement_disjoint</code>) The 1987 and modern measurement intervals are disjoint:
-$$\text{hom\_dip\_hom\_1987}.\text{disjointFrom}\bigl(\text{hom\_dip\_on\_chip\_modern}\bigr).$$
+<strong>(35-year progression).</strong> Simultaneously,
+$$V_{\text{classical}} \;<\; V_{1987} - \sigma_{1987}, \qquad V_{1987} + \sigma_{1987} \;<\; V_{\text{modern}} - \sigma_{\text{modern}}, \qquad V_{\text{modern}} + \sigma_{\text{modern}} \;\le\; 1.$$
+That is, the 1987 $1\sigma$ band lies strictly above the classical ceiling, the modern $1\sigma$ band lies strictly above the 1987 band, and the modern band respects the bosonic ideal upper limit $V = 1$.
 </div>
 
 <div class="thm-proof">
-Apply <code>Measurement.disjointFrom_of_upper_lt_lower</code>, which reduces the goal to the single inequality $V_{1987} + \sigma_{1987} < V_{\text{modern}} - \sigma_{\text{modern}}$, i.e. $0.88 < 0.98$. Discharged by <code>norm_num</code>.
+The conjunction is proved component-wise. The first conjunct is $0.5 < 0.83 - 0.05 = 0.78$; the second is $0.83 + 0.05 = 0.88 < 0.99 - 0.01 = 0.98$; the third is $0.99 + 0.01 = 1.00 \le 1$. Each is a rational inequality dispatched by <code>norm_num</code> after unfolding the three <code>Measurement</code> records. The four-step chain — classical ceiling, 1987 band, modern band, and their composed ordering — is thereby certified as a single kernel-checked term.
 </div>
 
-<p>Physically, this disjointness records that thirty-five years of source improvement — heralded single-photon sources, on-chip silicon waveguides, suppression of multi-pair contamination — have moved the measurable visibility into a window that did not overlap with the original observation. The two intervals witness <em>distinct experimental regimes</em> rather than incremental improvement within a shared band.</p>
-
-<h2>Long-Chain Progression Theorem</h2>
-
-<p>The capstone of the module bundles all three measurements into a single inequality chain that captures the entire 35-year story:</p>
-
-<div class="thm-env thm-theorem">
-(<code>hom_long_chain_35_year_progression_via_classical_ceiling</code>) The three measurements satisfy the compound progression
-$$V_{\text{classical}} \;<\; V_{1987} - \sigma_{1987} \qquad \wedge \qquad V_{1987} + \sigma_{1987} \;<\; V_{\text{modern}} - \sigma_{\text{modern}} \qquad \wedge \qquad V_{\text{modern}} + \sigma_{\text{modern}} \;\le\; 1.$$
-Numerically: $0.5 < 0.78$, $\;0.88 < 0.98$, $\;1.00 \le 1$.
-</div>
-
-<div class="thm-proof">
-Each conjunct reduces to an inequality between explicit rational numbers after unfolding the three <code>Measurement</code> definitions. The three sub-goals are discharged independently by <code>norm_num</code>. The triple-conjunction structure is the syntactic encoding of a four-step chain: (i) the Fearn–Loudon ceiling exists; (ii) the 1987 1$\sigma$ lower edge clears it; (iii) the modern 1$\sigma$ lower edge clears the 1987 1$\sigma$ upper edge; (iv) the modern 1$\sigma$ upper edge does not exceed the bosonic ideal $V = 1$.
-</div>
-
-<p>The point of this theorem is not arithmetic depth but <em>semantic compression</em>: a single Lean term simultaneously witnesses (a) the falsification of classical two-photon theories, (b) the technological progression between the two experimental eras, and (c) the saturation of the bosonic ideal at the upper edge. Downstream consumers of the module — proof-search routines, dashboard generators, narrative aggregators — can cite this one term in place of three separate appeals.</p>
-
-<h2>The TestablePrediction Witness</h2>
-
-<p>The module exposes its content to the wider PhysProof validation framework through an instance of the <code>TestablePrediction</code> typeclass. A phantom inductive type <code>HOMDipTest</code> is declared with no constructors (it serves only as a name) and is equipped with a <code>TestablePrediction</code> instance whose theoretical bound is the interval $[0.78, 0.88]$ and whose measurement field is <code>hom_dip_hom_1987</code>.</p>
-
-<div class="thm-env thm-theorem">
-(<code>homDipTest_consistent</code>) The 1987 HOM measurement is consistent with its own theoretical observation window:
-$$\text{TestablePrediction.isConsistent}\;(\alpha := \text{HOMDipTest}).$$
-</div>
-
-<div class="thm-proof">
-Unfolding the typeclass instance, the goal reduces to <code>hom_dip_hom_1987.consistentWith ([0.78, 0.88])</code>, which is <code>hom_1987_above_classical</code>. (Equivalently, re-derive by <code>Measurement.consistentWith_Icc</code> and <code>norm_num</code> on the two edge inequalities.)
-</div>
-
-<p>This instance allows the HOM module to be enumerated automatically by PhysProof's benchmark dashboards alongside CHSH, superdense coding, and teleportation: any tool that iterates over <code>TestablePrediction</code> instances will detect <code>HOMDipTest</code> and report its <code>isConsistent</code> witness.</p>
-
-<h2>Discussion: Why HOM Matters for PhysProof</h2>
-
-<p>The HOM module sits at an important methodological junction in the PhysProof development. Most of the library's effort is directed toward the long-range goal of formalizing Yang–Mills theory on the lattice and obtaining a constructive mass gap, a problem whose intermediate lemmas are years of work from being verifiable against experiment. The validation directory plays a different role: it pins the library's quantitative claims to physical reality at the points where pinning is currently possible, by encoding measurements with their uncertainties and proving that the relevant theoretical windows are consistent.</p>
-
-<p>HOM is a particularly clean validation target because the underlying physics is exact and dimensionless. The classical bound $V \le 1/2$ is not a phenomenological fit but a derivable consequence of treating the beam splitter as a unitary on classical complex amplitudes [2]. The quantum prediction $V = 1$ for indistinguishable photons follows from the bosonic commutation relations alone, with no free parameters. The visibility is a pure ratio, immune to absolute calibration. Consequently the formal claim "0.78 > 0.5" carries the full weight of "the measured two-photon coincidence statistics cannot be reproduced by any distinguishable-particle theory of light," a statement whose physical content is profound despite its arithmetic triviality.</p>
-
-<p>The module also illustrates the PhysProof pattern of combining several measurements of the same observable across decades. By proving disjointness between the 1987 and 2022 intervals, the library encodes <em>progress</em> as a formal predicate, not merely as historical commentary. As additional measurements are added (parametric down-conversion sources of the 1990s and 2000s, quantum-dot single-photon emitters of the 2010s, deterministic atom-cavity sources), the chain of pairwise-disjoint or overlapping intervals will become a formal genealogy of source fidelity.</p>
-
-<p>Finally, the HOM effect is the workhorse of linear-optics quantum computing (Knill–Laflamme–Milburn 2001 and its descendants). Boson sampling and photonic quantum advantage experiments all rely on near-unit-visibility HOM interference at every internal junction. The modern interval $[0.98, 1.00]$ formalized here is precisely the regime in which such architectures become viable; future PhysProof modules on photonic quantum computation will be able to cite <code>hom_modern_near_unity</code> as the experimental input justifying the indistinguishability assumption of their abstract gate models.</p>
+<p>The mathematical content here is elementary: these are inequalities between rational numbers. What is significant is not their difficulty but their <em>status</em>. Each laboratory number has been lifted into the proof assistant, attached to a physically meaningful theoretical threshold, and shown by the kernel to fall on the quantum side of the classical–quantum divide. The HOM module thus exemplifies the discipline PhysProof aims to enforce throughout: physics claims are only as trustworthy as the chain connecting the measured value to the bound it is supposed to violate, and that chain should be machine-verifiable. Far from the Yang–Mills frontier itself, this benchmark validates the bosonic-statistics formalism on which the larger program's treatment of gauge-boson Fock spaces will eventually rest, and it does so against numbers that the rest of physics already trusts.</p>
 
 <h2>References</h2>
 
 <ol>
-<li>C. K. Hong, Z. Y. Ou, and L. Mandel, <em>Measurement of subpicosecond time intervals between two photons by interference</em>, Phys. Rev. Lett. <strong>59</strong>, 2044 (1987). DOI: <a href="https://doi.org/10.1103/PhysRevLett.59.2044">10.1103/PhysRevLett.59.2044</a>. Original observation of the two-photon coincidence dip; reported visibility $V \ge 0.83$ witnessing bosonic indistinguishability.</li>
-<li>H. Fearn and R. Loudon, <em>Quantum theory of the lossless beam splitter</em>, J. Opt. Soc. Am. B <strong>6</strong>, 917 (1989). DOI: <a href="https://doi.org/10.1364/JOSAB.6.000917">10.1364/JOSAB.6.000917</a>. Derivation of the classical ceiling $V \le 1/2$ for distinguishable-photon beam-splitter interferometry.</li>
-<li>C. Lang et al., <em>High-visibility photon interference in integrated silicon photonics</em>, Optics Express <strong>30</strong>, 26 (2022). DOI: <a href="https://doi.org/10.1364/OE.462442">10.1364/OE.462442</a>. Modern on-chip HOM visibility $V > 0.995$, saturating the quantum ideal to within experimental uncertainty.</li>
+<li>C. K. Hong, Z. Y. Ou, and L. Mandel, "Measurement of subpicosecond time intervals between two photons by interference," <em>Physical Review Letters</em> <strong>59</strong>, 2044 (1987). DOI: 10.1103/PhysRevLett.59.2044.</li>
+<li>H. Fearn and R. Loudon, "Quantum theory of the lossless beam splitter," <em>Journal of the Optical Society of America B</em> <strong>6</strong>, 917 (1989). DOI: 10.1364/JOSAB.6.000917.</li>
+<li>C. Lang et al., "High-visibility photon interference in integrated silicon photonics," <em>Optics Express</em> <strong>30</strong>, 26 (2022). DOI: 10.1364/OE.462442.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

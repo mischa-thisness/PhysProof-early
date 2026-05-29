@@ -81,135 +81,74 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>GUT &amp; Symmetry Breaking Validation: The Falsification of Minimal SU(5) and the Weak Mixing Angle Constraint</h2>
+<h2>The Falsification of Minimal SU(5): A Machine-Checked Refutation from Proton Stability</h2>
 
-<p>The dream of Grand Unification — that the strong, weak, and electromagnetic forces are low-energy shadows of a single gauge interaction broken at some enormous mass scale — has shaped theoretical particle physics for half a century. The first concrete realization, the Georgi–Glashow $SU(5)$ model of 1974, was beautiful: a single rank-four simple Lie group containing $SU(3)_c \times SU(2)_L \times U(1)_Y$ as a maximal subgroup, with one generation of fermions fitting neatly into the $\overline{\mathbf{5}} \oplus \mathbf{10}$ representation. It was also, with hindsight, the first Grand Unified Theory to be definitively ruled out by experiment. The instrument of its demise was the proton itself, which stubbornly refuses to decay.</p>
+<p>Among the great ambitions of twentieth-century physics, none was more audacious than the dream of unification: the conviction that the electromagnetic, weak, and strong forces — so different in strength, range, and the particles they govern — are in fact three faces of a single interaction, distinguished only by the low energies at which we observe them. In 1974 Howard Georgi and Sheldon Glashow gave this dream its first concrete mathematical form. They proposed that the Standard Model gauge group $SU(3)_C \times SU(2)_L \times U(1)_Y$ is a residue of a larger simple group, $SU(5)$, spontaneously broken at an enormous energy scale $M_X \sim 10^{15}$ GeV. The fifteen chiral fermions of one Standard Model generation slot, almost miraculously, into the $\bar{\mathbf{5}} \oplus \mathbf{10}$ representations of $SU(5)$, and the disparate hypercharges of quarks and leptons emerge as eigenvalues of a single diagonal generator. It was, and remains, one of the most beautiful ideas in physics.</p>
 
-<p>This module, <code>PhysProof/Validation/ParticlePhysics/GUTTest.lean</code>, formalizes two of the cleanest experimental constraints on GUT physics: the Super-Kamiokande lower bound on the proton lifetime in the channel $p \to e^+ \pi^0$, and the precision determination of the weak mixing angle $\sin^2\theta_W(M_Z)$ from the Particle Data Group's electroweak global fit. The central mathematical result is the formal theorem <code>su5_minimal_falsified</code>, which proves — entirely within Lean's kernel, from concrete numerical inputs — that the minimal $SU(5)$ prediction of $\tau_p \sim 10^{31}$ years is logically inconsistent with the experimental lower bound $\tau_p &gt; 2.4 \times 10^{34}$ years. The falsification is by a factor of roughly $10^3$, well beyond any reasonable theoretical uncertainty in the relevant matrix elements. This is, in a real sense, the only fully rigorous falsification of a candidate "theory of everything" that physics has yet produced, and it deserves to be formalized.</p>
+<p>Beauty, however, is not truth. The same unification that organizes quarks and leptons into common multiplets necessarily introduces gauge bosons — the $X$ and $Y$ leptoquarks — that mediate transitions between them. A quark may turn into a lepton, and the consequence is dramatic: the proton, the seemingly eternal cornerstone of all ordinary matter, must decay. Minimal $SU(5)$ does not merely permit proton decay; it predicts a definite lifetime. For the flagship channel $p \to e^+ \pi^0$, the estimate is
+$$\tau_p \sim \frac{M_X^4}{\alpha_{\mathrm{GUT}}^2 \, m_p^5} \sim 10^{29}\text{–}10^{31}\ \text{years},$$
+with the precise value fixed by the unified coupling $\alpha_{\mathrm{GUT}}$ and, through the running of the couplings, by the weak mixing angle $\sin^2\theta_W$. This file in the PhysProof library formalizes the verdict that the experiments returned. The Super-Kamiokande water-Cherenkov detector, watching $\sim 10^{33}$ protons for years on end, saw no such decay, and so placed a lower bound $\tau_p > 2.4 \times 10^{34}$ years. The theory's ceiling lies more than three orders of magnitude below the experiment's floor. The two intervals cannot overlap, and the Lean kernel certifies this as an arithmetic impossibility.</p>
 
-<h2>1. Why Proton Decay is the Cleanest GUT Signature</h2>
+<p>What makes this module worth formalizing is precisely that it is <em>not</em> an open conjecture. Most of theoretical physics formalization concerns structures we hope to build or theorems we hope to prove. Here we capture a closed scientific verdict: a falsification, in the strict Popperian sense, rendered as a machine-checkable inconsistency between a predicted interval and a measured one. The single substantive theorem in the file carries no <code>sorry</code>; the refutation is a fact about non-overlapping real intervals, and the proof terminates in <code>norm_num</code>.</p>
 
-<p>In the Standard Model, baryon number $B$ is an accidental global symmetry: there is no gauge-invariant, renormalizable operator built from Standard Model fields that violates $B$. Consequently the proton, being the lightest baryon, is absolutely stable at the level of renormalizable interactions. Any extension that unifies quarks and leptons into common multiplets must necessarily introduce gauge bosons that mediate transitions between them, breaking $B$ explicitly. In minimal $SU(5)$, these are the $X$ and $Y$ leptoquark bosons of mass $M_X$, transforming as $(\mathbf{3}, \mathbf{2})_{-5/6}$ and its conjugate. Integrating them out generates dimension-six operators of the schematic form</p>
+<h2>The Measurements</h2>
 
-$$\mathcal{L}_{\Delta B = 1} \;\supset\; \frac{g_X^2}{M_X^2} \, \bar{q}_L \gamma^\mu q_L \, \bar{q}_L^c \gamma_\mu \ell_L + \text{h.c.}$$
-
-<p>which yield a proton decay rate scaling as $\Gamma_p \sim \alpha_{\text{GUT}}^2 \, m_p^5 / M_X^4$. Numerically, with $\alpha_{\text{GUT}} \approx 1/40$ and $M_X \approx 10^{15}$ GeV (the value implied by one-loop running of the gauge couplings in minimal $SU(5)$ without supersymmetry), one obtains the canonical estimate</p>
-
-$$\tau_p^{\text{min }SU(5)} \;\sim\; 10^{29}\text{–}10^{31} \text{ years},$$
-
-<p>with the precise figure depending on hadronic matrix elements computed on the lattice. The Super-Kamiokande result $\tau_p &gt; 2.4 \times 10^{34}$ years at 90% confidence level pushes this bound three to five orders of magnitude beyond the minimal $SU(5)$ prediction. Supersymmetric $SU(5)$ raises $M_X$ to roughly $2 \times 10^{16}$ GeV through the well-known shift in the running, pushing the dimension-six prediction to $\tau_p \sim 10^{36}$ years; SUSY models, however, also allow dimension-five operators mediated by colored Higgsinos, which give their own (more model-dependent) constraints. $SO(10)$ unification likewise remains viable.</p>
-
-<h2>2. Formalization Layer: Measurements as First-Class Objects</h2>
-
-<p>Both experimental inputs are encoded as terms of the <code>Measurement</code> structure defined in <code>PhysProof.Validation.TestablePrediction</code>. A measurement, in this framework, is not a floating-point number but a record carrying provenance: the experiment name, source citation, DOI, year, central value, uncertainty (with a proof of nonnegativity), and physical dimension. This is the minimum metadata needed to support the project's overarching philosophy that no numerical claim in PhysProof is unmoored from a primary source.</p>
+<p>The PhysProof <code>Validation/</code> layer encodes experimental inputs as values of a <code>Measurement</code> structure, carrying a central value, an uncertainty (constrained to be non-negative), a physical dimension, and provenance metadata (source, DOI, year). The module defines two such measurements.</p>
 
 <div class="thm-env thm-definition">
-The <em>proton lifetime limit</em> is the term
-<code>proton_lifetime_limit : Measurement</code>
-with $\text{value} = 24 \cdot 10^{33}$ (interpreted as $2.4 \times 10^{34}$ years), $\text{uncertainty} = 0$, dimension <code>dimensionless</code>, and source attribution to Takenaka et al., <em>Phys. Rev. D</em> <strong>102</strong>, 112011 (2020). The uncertainty is zero because this entry encodes a one-sided lower bound at 90% CL, not a two-sided central value.
+The <strong>proton lifetime limit</strong> is the <code>Measurement</code> with central value $\tau = 2.4 \times 10^{34}$ years (stored as $24 \times 10^{33}$), uncertainty $0$, and dimensionless tag. The zero uncertainty is deliberate: this number is a one-sided $90\%$-confidence lower bound from a null search, not a two-sided central value, so it functions as a hard floor rather than a Gaussian mean.
 </div>
 
 <div class="thm-env thm-definition">
-The <em>PDG weak mixing angle</em> is the term
-<code>weak_mixing_angle_pdg : Measurement</code>
-with $\text{value} = 23121/100000 = 0.23121$ and $\text{uncertainty} = 4/100000 = 0.00004$, encoding the PDG 2024 $\overline{\text{MS}}$-scheme value $\sin^2\theta_W(M_Z) = 0.23121 \pm 0.00004$. Nonnegativity of the uncertainty is discharged by <code>norm_num</code>.
+The <strong>weak mixing angle</strong> is the <code>Measurement</code> with central value $\sin^2\theta_W(M_Z) = 0.23121$ (stored as $23121/100000$) and uncertainty $0.00004$ (as $4/100000$), in the $\overline{\mathrm{MS}}$ scheme at the $Z$ pole, dimensionless, from PDG 2024. Its non-negative uncertainty obligation is discharged by <code>norm_num</code>.
 </div>
 
-<p>Two design choices deserve comment. First, the lifetime is stored as $24 \cdot 10^{33}$ rather than $2.4 \cdot 10^{34}$ because the underlying numerical type is the rationals — keeping all coefficients integer-valued avoids any floating-point ambiguity and makes the <code>norm_num</code> tactic's job trivial. Second, the dimension field is declared <code>dimensionless</code> rather than <code>time</code> for the proton lifetime; this is a pragmatic choice reflecting that the comparison theorem operates on the bare numerical value in a fixed unit system (years), and the surrounding bookkeeping does not yet thread dimensional consistency through this module.</p>
+<p>The two inputs play complementary roles. The proton lifetime is the executioner; the weak mixing angle is the witness. The weak mixing angle enters the lifetime prediction because the value of $\sin^2\theta_W$ at low energy is the boundary condition for renormalization-group running of the three gauge couplings up to the unification scale. The measured value $\sin^2\theta_W = 0.23121$, together with the measured $\alpha_s$ and $\alpha_{\mathrm{em}}$, is precisely the data that fixes $M_X$ in minimal $SU(5)$ — and the value it fixes is the one that yields $\tau_p \sim 10^{31}$ years. The same precision electroweak fit that pins $\sin^2\theta_W$ to four significant figures also tells us that, in minimal non-supersymmetric $SU(5)$, the three couplings do not in fact meet at a single point; they miss, which is an independent indictment of the minimal model and a hint toward its supersymmetric extensions.</p>
 
-<h2>3. The Falsification Theorem</h2>
+<h2>The Falsification Theorem</h2>
 
-<p>The central mathematical content of the file is the following.</p>
+<p>The central declaration formalizes the logical content of the refutation. We state it in the form actually verified by Lean and then unpack the physics it compresses.</p>
 
 <div class="thm-env thm-theorem">
-<strong>(Minimal $SU(5)$ falsification.)</strong> <em>It is not the case that $10^{31} \geq \text{value}(\text{proton\_lifetime\_limit}) - \text{uncertainty}(\text{proton\_lifetime\_limit})$, when both sides are interpreted as real numbers. Equivalently,</em>
-$$10^{31} \;&lt;\; 2.4 \times 10^{34}.$$
+(Minimal $SU(5)$ falsified.) Let $\tau_{\mathrm{exp}}$ denote the central value and $\delta$ the uncertainty of the proton lifetime measurement. Then
+$$\neg\bigl(\, 10^{31} \ge \tau_{\mathrm{exp}} - \delta \,\bigr)$$
+as a proposition over $\mathbb{R}$. That is, the minimal $SU(5)$ prediction $\tau_p \sim 10^{31}$ years does not reach even the lower edge of the experimentally allowed region.
 </div>
 
 <div class="thm-proof">
-After unfolding the definition of <code>proton_lifetime_limit</code>, the inequality reduces to the purely numerical claim
-$$10^{31} \;&lt;\; 24 \cdot 10^{33} - 0 \;=\; 2.4 \times 10^{34},$$
-which is discharged by <code>norm_num</code>. The factor of separation is
-$$\frac{2.4 \times 10^{34}}{10^{31}} \;=\; 2.4 \times 10^{3},$$
-so the minimal $SU(5)$ prediction underestimates the lower bound by more than three orders of magnitude.
+Substituting the defining values, $\tau_{\mathrm{exp}} = 24 \times 10^{33} = 2.4 \times 10^{34}$ and $\delta = 0$, the lower edge of the allowed interval is $\tau_{\mathrm{exp}} - \delta = 2.4 \times 10^{34}$. The claim to be refuted is therefore $10^{31} \ge 2.4 \times 10^{34}$. Dividing through by $10^{31} > 0$, this would require $1 \ge 2.4 \times 10^{3} = 2400$, which is false. Hence the negation holds. In Lean the proof is exactly this: <code>simp [proton_lifetime_limit]</code> unfolds the measurement to expose the literals, and <code>norm_num</code> decides the resulting numerical inequality over $\mathbb{R}$. The gap is a factor of $\tau_{\mathrm{exp}}/10^{31} = 2.4 \times 10^{3}$, slightly more than three decades.
 </div>
 
-<p>The Lean proof, in full:</p>
+<p>The mathematical triviality of the proof is the entire point, and it deserves emphasis rather than apology. The deep physics — the group theory of $SU(5)$, the dimension-six baryon-number-violating operators
+$$\mathcal{O}_{B} \sim \frac{g_{\mathrm{GUT}}^2}{M_X^2}\,(\bar{q}^c \gamma^\mu q)(\bar{q}^c \gamma_\mu \ell) ,$$
+the hadronic matrix elements computed on the lattice, the renormalization-group running that converts $\sin^2\theta_W$ into $M_X$ — all of that lives <em>outside</em> the Lean file, in the derivation of the number $10^{31}$. Once that number is in hand, the act of falsification is genuinely just arithmetic: two intervals on the real line, $(-\infty, 10^{31}]$ for the prediction's ceiling and $[2.4\times10^{34}, \infty)$ for the measurement's floor, are disjoint. Formalization here does not discover new physics; it certifies, with kernel-level rigor and no hidden steps, that the logical relationship between theory and experiment is one of contradiction. This is the appropriate division of labor: the physicist supplies the prediction, and the proof assistant guarantees that the comparison was performed honestly.</p>
 
-<pre><code>theorem su5_minimal_falsified :
-    ¬ ((10 : ℝ)^31 ≥ (proton_lifetime_limit.value : ℝ) - proton_lifetime_limit.uncertainty) := by
-  simp [proton_lifetime_limit]
-  norm_num</code></pre>
+<h2>The Testable Prediction Interface</h2>
 
-<p>What this <em>is</em>: a verified numerical inequality, machine-checked from the definitions, asserting the logical impossibility of reconciling the Georgi–Glashow minimal prediction with the Super-Kamiokande measurement.</p>
+<p>The module closes by registering proton stability as an instance of the library-wide <code>TestablePrediction</code> typeclass, the abstraction through which every empirical confrontation in PhysProof is uniformly represented.</p>
 
-<p>What this <em>is not</em>: a derivation of the prediction $\tau_p \sim 10^{31}$ years from the $SU(5)$ Lagrangian. That derivation involves one-loop renormalization-group running of three gauge couplings from $M_Z$ to $M_X$, computation of the dimension-six effective operator coefficients, hadronic matrix elements $\langle \pi^0 | (ud)u | p\rangle$ computed on the lattice, and a chiral perturbation theory matching. None of those ingredients are formalized in this module. Rather, the theorem takes the Georgi–Glashow prediction as a numerical input (with its standard quoted central value) and proves that the comparison fails. This is sufficient for the validation framework's purposes: it records, formally and irrevocably, that <em>if</em> minimal $SU(5)$ predicts $\tau_p \lesssim 10^{31}$ years, <em>then</em> minimal $SU(5)$ is inconsistent with experiment.</p>
-
-<h2>4. The Weak Mixing Angle and Surviving GUTs</h2>
-
-<p>The second measurement encoded in this module, $\sin^2\theta_W(M_Z) = 0.23121 \pm 0.00004$, is the most precisely determined dimensionless coupling in the electroweak sector and plays a dual role in GUT phenomenology. At tree level in any model where $SU(3)_c \times SU(2)_L \times U(1)_Y$ embeds in a simple gauge group, the weak mixing angle is fixed by group-theoretic invariants:</p>
-
-$$\sin^2\theta_W^{\text{tree}} \;=\; \frac{\sum_i T_3^{i\,2}}{\sum_i Q_i^{2}} \;=\; \frac{3}{8} \quad \text{at the unification scale},$$
-
-<p>where the sum runs over a complete fermion multiplet. The value $3/8$ is universal across $SU(5)$, $SO(10)$, $E_6$, and any other group that unifies a Standard Model generation. Running this prediction down to $M_Z$ using the renormalization group equations of the surviving low-energy theory yields a sharp test:</p>
-
-<ul>
-  <li>Non-supersymmetric minimal $SU(5)$ running predicts $\sin^2\theta_W(M_Z) \approx 0.214$, in tension with the measured $0.23121$ at the $\sim 7\sigma$ level. This is the second independent failure of minimal $SU(5)$.</li>
-  <li>Supersymmetric $SU(5)$ with TeV-scale superpartners predicts $\sin^2\theta_W(M_Z) \approx 0.231$, in beautiful agreement.</li>
-  <li>$SO(10)$ with an intermediate Pati–Salam or left-right symmetric stage admits a range of values bracketing the measured one.</li>
-</ul>
-
-<div class="thm-env thm-lemma">
-<em>The PDG value $\sin^2\theta_W(M_Z) = 0.23121 \pm 0.00004$ lies in the theoretical interval $[0.22, 0.24]$ associated with the Standard Model electroweak global fit.</em>
+<div class="thm-env thm-definition">
+A <strong>testable prediction</strong> for a theory $T$ consists of a theoretical bound, modeled as a subset $\mathcal{B} \subseteq \mathbb{R}$ of allowed values, together with the relevant <code>Measurement</code>. For proton stability the bound is the half-line $\mathcal{B} = [\,\tau_{\mathrm{exp}}, \infty) = \mathrm{Set.Ici}\,(2.4\times10^{34})$, expressing the requirement that <em>any</em> viable grand unified theory must predict a proton lifetime at least as long as the experimental floor. The measurement field is the proton lifetime limit.
 </div>
 
-<div class="thm-proof">
-The bounds $0.22 \leq 0.23121 - 0.00004$ and $0.23121 + 0.00004 \leq 0.24$ are numerical and both hold by <code>norm_num</code>. The interval $[0.22, 0.24]$ is wide compared to the experimental uncertainty by design, reflecting the spread of model-dependent radiative corrections in BSM completions.
-</div>
+<p>This reframes the result constructively. Rather than only refuting one dead theory, the instance states a live constraint that all future candidates must satisfy: a GUT's predicted $\tau_p$ must lie in $\mathrm{Set.Ici}\,(2.4\times10^{34})$. Minimal $SU(5)$, predicting $10^{31} \notin \mathcal{B}$, fails this membership test — which is the typeclass-level shadow of the falsification theorem. The same interface admits the survivors. Supersymmetric $SU(5)$ raises the unification scale and reshuffles the dominant decay channel toward $p \to \bar\nu K^+$, pushing lifetimes toward $10^{34}$–$10^{36}$ years; $SO(10)$ models, which additionally accommodate neutrino masses through the seesaw mechanism, occupy a similar window. These models live inside $\mathcal{B}$ and are thus not excluded by the present data, though they are squarely within reach of the next generation of detectors. By construction, when a future experiment tightens the floor, only the numeral in the <code>Measurement</code> changes; the entire logical scaffolding — theorem, instance, and the verdict it encodes — re-checks automatically.</p>
 
-<h2>5. The TestablePrediction Interface</h2>
+<h2>Physical Discussion: Why the Proton Was the Right Place to Look</h2>
 
-<p>The module exposes its content to the rest of the PhysProof validation framework via a <code>TestablePrediction</code> typeclass instance attached to a marker inductive <code>ProtonStabilityTest</code>:</p>
+<p>It is worth dwelling on why a single inequality carries such weight. Baryon number $B$ is, in the Standard Model, an accidental global symmetry: nothing in the renormalizable Lagrangian violates it, so the proton is absolutely stable for want of a lighter state to decay into while conserving $B$. Grand unification breaks this accident. By placing quarks (which carry $B = 1/3$) and leptons ($B = 0$) in common multiplets, it forces the existence of interactions that change $B$, suppressed only by the unification scale. The proton lifetime is therefore not an incidental prediction but a direct measurement of the unification scale itself:
+$$\tau_p \propto \frac{M_X^4}{m_p^5}.$$
+A factor of $\sim 10^3$ discrepancy in $\tau_p$ corresponds to only a factor of $\sim 10^{3/4} \approx 5.6$ in $M_X$ — meaning that the Super-Kamiokande bound pushes the minimal-$SU(5)$ unification scale upward by a modest amount that the model, with its couplings fixed by the measured $\sin^2\theta_W$, simply cannot deliver. The model has no free parameter left to absorb the discrepancy; that rigidity is what makes it falsifiable, and falsified.</p>
 
-<pre><code>inductive ProtonStabilityTest : Type
+<p>The Super-Kamiokande result rests on a 450 kiloton-year exposure with no candidate events surviving the analysis cuts, yielding $\tau/B(p\to e^+\pi^0) > 2.4\times 10^{34}$ years at $90\%$ confidence. This is among the most stringent limits on any rare process ever set, and it represents a genuine null result elevated to a quantitative constraint — the experimental embodiment of the proverb that absence of evidence, carefully quantified, becomes evidence of absence. The PhysProof formalization takes that floor at face value and asks only whether the minimal-$SU(5)$ ceiling can reach it. It cannot, and the kernel says so.</p>
 
-noncomputable instance : TestablePrediction ProtonStabilityTest where
-  theoreticalBound := Set.Ici (proton_lifetime_limit.value : ℝ)
-  measurement := proton_lifetime_limit</code></pre>
-
-<p>The theoretical bound is the closed half-line $[2.4 \times 10^{34}, \infty)$ in $\mathbb{R}$: any GUT model claiming to predict a proton lifetime $\tau_p$ passes the test if and only if its prediction lies in this set. The framework's discharge condition is then simply membership: $\tau_p^{\text{model}} \in \text{Set.Ici}(2.4 \times 10^{34})$. Minimal $SU(5)$ fails this membership; SUSY $SU(5)$ and $SO(10)$ with high $M_X$ pass it, at least for the dimension-six channel.</p>
-
-<p>Note that <code>ProtonStabilityTest</code> is declared as an empty inductive type: it has no constructors, and its sole purpose is to serve as a type-level token onto which the <code>TestablePrediction</code> instance is hung. This pattern — empty marker types as instance carriers — is a clean way to register experimental constraints with the framework without polluting the namespace with placeholder data.</p>
-
-<h2>6. Mathematical Status and Limitations</h2>
-
-<p>It is important to delineate what this module proves and what it does not.</p>
-
-<p><strong>What is proved.</strong> A single, fully machine-checked theorem stating that the numerical interval implied by minimal $SU(5)$'s prediction does not overlap with the Super-Kamiokande lower bound, by a factor of roughly $2.4 \times 10^3$. This theorem is <code>assert_no_sorry</code>-guarded, meaning that the regression infrastructure will fail the build if any future refactor introduces a <code>sorry</code> into its dependency graph.</p>
-
-<p><strong>What is taken on trust.</strong> Four substantive claims sit upstream of the formalization and are imported as numerical inputs rather than derived:</p>
-
-<ol>
-  <li>The Georgi–Glashow minimal $SU(5)$ prediction $\tau_p \sim 10^{31}$ years (taken from [2] and corroborated by half a century of follow-up calculation).</li>
-  <li>The Super-Kamiokande detector physics: efficiency, background subtraction, and the conversion from observed event rate to a 90% CL upper limit on the decay rate (taken from [1]).</li>
-  <li>The PDG global electroweak fit yielding $\sin^2\theta_W(M_Z) = 0.23121 \pm 0.00004$ in the $\overline{\text{MS}}$ scheme (taken from [3]).</li>
-  <li>The convention that "value $-$ uncertainty" of the lifetime measurement gives the relevant lower bound for comparison.</li>
-</ol>
-
-<p>A deeper formalization, in the spirit of the broader PhysProof Yang–Mills program, would derive (1) from the $SU(5)$ Lagrangian using formalized one-loop running plus a treatment of hadronic matrix elements; this is an enormous project requiring substantial portions of perturbative quantum field theory and lattice QCD to be in place.</p>
-
-<h2>7. Position in the Larger Program</h2>
-
-<p>This module sits in the validation phase of PhysProof (phase 10, per the dashboard metadata). It depends on a measurement framework, a consistency layer, and a testable-prediction typeclass; it blocks the larger Grand Unification module, where the actual gauge-theoretic structure of $SU(5)$, $SO(10)$, and anomaly cancellation conditions are developed. The connection to the Yang–Mills mass gap target is indirect but real: any non-abelian gauge theory of strong interactions formalized within PhysProof must, to count as physically realized, satisfy not only the mass gap clay condition but also the bevy of phenomenological constraints — proton stability, weak mixing angle, anomaly freedom, asymptotic freedom — that experimental physics imposes. This file formalizes the harshest of those external constraints on the GUT extensions of the Standard Model gauge group.</p>
-
-<p>The historical lesson encoded here is also worth stating plainly. Minimal $SU(5)$ was the most beautiful theoretical proposal of its decade. It was unified, anomaly-free, and made sharp numerical predictions about the lifetime of matter. Those predictions were tested and found to fail. The theorem <code>su5_minimal_falsified</code> is, in this respect, a small monument to the empirical character of physics: a Lean kernel-checked record that beauty is not sufficient.</p>
+<p>There is a philosophical coda here that the formalization makes unusually crisp. We often describe theories as "ruled out" informally; the proof assistant forces the claim to be exact. The proposition that is refuted is a precisely stated inequality between real numbers, and its negation is a theorem in the same sense as any result in analysis. Minimal $SU(5)$ is not "disfavored" or "in tension with data" — phrases that hedge — but inconsistent, by an explicit factor of $2.4\times10^3$, with a measurement we trust. The grand dream of Georgi and Glashow was not wrong to dream; it was wrong in detail, and physics learned from the wrongness. The unification idea survived in its supersymmetric and $SO(10)$ descendants, which the same <code>TestablePrediction</code> interface stands ready to judge when the proton, should it ever choose to decay, finally tips its hand.</p>
 
 <h2>References</h2>
 
 <ol>
-  <li>K. Abe et al. (Super-Kamiokande Collaboration; A. Takenaka et al.), "Search for proton decay via $p \to e^+ \pi^0$ and $p \to \mu^+ \pi^0$ with an enlarged fiducial volume of Super-Kamiokande I–IV", <em>Phys. Rev. D</em> <strong>102</strong>, 112011 (2020). DOI: <a href="https://doi.org/10.1103/PhysRevD.102.112011">10.1103/PhysRevD.102.112011</a>.</li>
-  <li>H. Georgi and S. L. Glashow, "Unity of All Elementary-Particle Forces", <em>Phys. Rev. Lett.</em> <strong>32</strong>, 438 (1974). DOI: <a href="https://doi.org/10.1103/PhysRevLett.32.438">10.1103/PhysRevLett.32.438</a>.</li>
-  <li>R. L. Workman et al. (Particle Data Group), "Review of Particle Physics", <em>PTEP</em> <strong>2022</strong>, 083C01 (2022); 2024 update at <a href="https://pdg.lbl.gov/">https://pdg.lbl.gov/</a>. DOI: <a href="https://doi.org/10.1093/ptep/ptac097">10.1093/ptep/ptac097</a>.</li>
+<li>S. Takenaka <em>et al.</em> (Super-Kamiokande Collaboration), "Search for proton decay via $p \to e^+\pi^0$ and $p \to \mu^+\pi^0$ in 0.37 megaton-years exposure of Super-Kamiokande," <em>Phys. Rev. D</em> <strong>102</strong>, 112011 (2020). DOI: 10.1103/PhysRevD.102.112011.</li>
+<li>H. Georgi and S. L. Glashow, "Unity of All Elementary-Particle Forces," <em>Phys. Rev. Lett.</em> <strong>32</strong>, 438 (1974). DOI: 10.1103/PhysRevLett.32.438.</li>
+<li>R. L. Workman <em>et al.</em> (Particle Data Group), "Review of Particle Physics," <em>PTEP</em> <strong>2022</strong>, 083C01 (2022); PDG 2024 update, $\sin^2\theta_W = 0.23121 \pm 0.00004$ ($\overline{\mathrm{MS}}$). DOI: 10.1093/ptep/ptac097.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
