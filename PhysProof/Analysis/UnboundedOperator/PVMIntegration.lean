@@ -1848,6 +1848,25 @@ and `PVMMeasureIntegration.lean`, and involves ~200+ lines of ENNReal-Real
 bridging. Sessions 161, 164, 194, 200, 201, and 252 attempted the monolithic
 proof and hit the same plumbing gap.
 
+**Blast radius + retirement lever (s573, ST-A7 scoping).** The continuous-f
+route was made genuinely axiom-free in s573 (ST-A6) — verified mechanically by
+`PVMIntegrationAxiomAudit.lean` via the new `assert_not_axiom` command. A
+`#print axioms` sweep over the measurable consumers confirms this axiom is
+still load-bearing for `cauchySeq_stepApprox_measurable`, `norm_integralBounded_le`,
+`borelFunctionalCalculus`, and `spectral_theorem`: the *measurable* functional
+calculus genuinely rests on it, so ST-A7 cannot be closed by a one-shot proof.
+Two honest closure paths remain, both multi-session: (a) build the averaged
+dyadic form (conditional expectation against the dyadic filtration + Mathlib
+martingale L² convergence, `MeasureTheory.Submartingale.ae_tendsto_limitProcess`),
+replacing the left-endpoint `stepFun` whose pointwise convergence s402 already
+showed fails for general measurable f; or (b) reformulate the consumers that
+only ever feed *continuous* symbols to route through the now-axiom-free
+`integralBoundedContinuous`. Path (b) has a concrete lever: `resolventFun z`
+(the resolvent symbol `λ ↦ 1/(λ-z)`, `z.im ≠ 0`) is `Continuous`
+(`resolventFun_continuous`), so a resolvent-first reconstruction of the
+spectral calculus could discharge this axiom for the Stone/mass-gap road
+without the averaged-form machinery. Recorded as the ST-A7 starting point.
+
 **Reference.**
 * Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I,
   Thm VII.2 (spectral integral convergence),

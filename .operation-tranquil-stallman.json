@@ -364,8 +364,8 @@
       "horizon": "H1",
       "stream": "A",
       "title": "weighted_stepFun_L2_convergence retirement (measurable-f route)",
-      "status": "pending",
-      "session_started": null,
+      "status": "in_progress",
+      "session_started": 573,
       "session_completed": null,
       "est_effort_hours": 8,
       "priority": 3,
@@ -373,7 +373,8 @@
         "ST-A6"
       ],
       "blocker": null,
-      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean"
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "partial": "s573: continuous-f route certified axiom-free (ST-A6). #print-axioms blast-radius confirms weighted_stepFun_L2_convergence is load-bearing for cauchySeq_stepApprox_measurable / norm_integralBounded_le / borelFunctionalCalculus / spectral_theorem — NOT closable one-shot. Two multi-session paths documented on the axiom docstring: (a) averaged dyadic form via Mathlib martingale L2 convergence; (b) resolvent-first reformulation (resolventFun is Continuous → eligible for the axiom-free integralBoundedContinuous route)."
     },
     {
       "id": "ST-A8",
