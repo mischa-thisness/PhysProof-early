@@ -5385,6 +5385,38 @@ lemma AnalyticOrbit.expCoeff_antidiagonal_sum_eq_zero (t : ℝ) (k : ℕ) (hk : 
   rw [hsum, hcast, AnalyticOrbit.alternating_inv_factorial_sum_eq_zero k hk,
       Complex.ofReal_zero, mul_zero]
 
+/-- **Exponential-orbit anti-diagonal coefficient sum (Kronecker form)**
+    (s575, ST-A3 Nelson Step 5 / Stone-reconstruction isometry chain —
+    binomial collapse, complete).
+
+    The complete-anti-diagonal conjugate-coefficient sum of the unitary
+    orbit is the Kronecker delta `δ_{k,0}`:
+
+      ∑ n ∈ range (k+1), conj((i·t)ⁿ/n!) · ((i·t)^(k−n)/(k−n)!)
+        = if k = 0 then 1 else 0
+
+    **Significance.** The single closed statement of the binomial
+    collapse: every anti-diagonal `k ≥ 1` cancels (this session's
+    `expCoeff_antidiagonal_sum_eq_zero`), and the `k = 0` anti-diagonal
+    contributes `conj(a₀)·a₀ = conj(1)·1 = 1`. This is precisely the
+    coefficient pattern that makes the `N → ∞` double-sum collapse to
+    `⟨x, seq 0⟩ = ‖x‖²`, i.e. the orbit isometry `‖U(t)x‖² = ‖x‖²`.
+
+    **Proof.** `k = 0`: the range-`1` sum has the single `n = 0` term
+    `conj(1)·1 = 1`. `k ≠ 0`: `expCoeff_antidiagonal_sum_eq_zero`.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — binomial collapse
+    Kronecker form). -/
+lemma AnalyticOrbit.expCoeff_antidiagonal_sum (t : ℝ) (k : ℕ) :
+    ∑ n ∈ Finset.range (k + 1),
+        starRingEnd ℂ ((Complex.I * (t : ℂ)) ^ n / (Nat.factorial n : ℂ)) *
+          ((Complex.I * (t : ℂ)) ^ (k - n) / (Nat.factorial (k - n) : ℂ))
+      = if k = 0 then 1 else 0 := by
+  by_cases hk : k = 0
+  · subst hk; simp [Finset.sum_range_one]
+  · rw [if_neg hk]
+    exact AnalyticOrbit.expCoeff_antidiagonal_sum_eq_zero t k hk
+
 end UnboundedOperator
 
 end PhysProof
