@@ -131,7 +131,29 @@ many legitimate).
 
 ## FINAL TALLY (s575) — sweep of clearly-stale candidates COMPLETE
 
-**52 theorems re-locked** this session (all build-verified, default build green).
+**66 theorems re-locked** this session (all build-verified, default build green).
+The bare-"(auto)" sweep is COMPLETE (every bare-auto skip in the codebase was
+build-verified; StonesTheorem.StronglyContUnitaryGroup.generator was the last).
+Final additions beyond 52: SpectralGapUndecidability.gap_detector_correct_but_not_universal
+(CPW undecidability capstone), MassGapFromLattice transferMatrix + transferMatrix_memLp
++ TimesliceHilbert.toFun + transferMatrix_eigenvalues (the original L2-sorry was
+fully closed), all 8 Reconstruction OS lemmas (OS_contraction_property,
+OS_S2_timeTranslation_invariance, time-translation), StonesTheorem
+StronglyContUnitaryGroup.generator (abstract def, vs the still-skipped spectral
+construction cluster).
+
+**REVISED LESSON (final): bare "(auto)" skips were ~100% stale; even some SPECIFIC
+skips (GrandUnification's baez_huerta/stabilizer, SymmetryBreaking's "2 transitive
+sorrys") had gone stale.** Only skips naming a blocker that is *still verifiably
+sorry'd* (stepApprox_convergence, h_bound_ev, sun_center_finite, gaussian_envelope,
+bitmap native_decide, FockSpace N-particle instances) held up. The build is the
+sole arbiter; comments — even specific ones — decay. Remaining legitimately-left
+skips all sit in those confirmed-live chains (SpectralTheorem ×18, PVMIntegration
+×7, GapCorrectness ×6, HarmonicOscillator hermite/gaussian, StonesTheorem spectral
+cluster ×10, RiemannHypothesis ×2, WickRotation ×3, FockSpace ×3, HilleYosida ×2,
+GaussianMeasure cameron_martin, plus AdjointRep [a structure, not assertable]).
+
+(first-tally count, superseded:) **52 theorems re-locked** this session (all build-verified, default build green).
 Added after the first tally: `MassGapFromOS` ×2 (YMEuclideanMeasure,
 os_reconstruction_with_mass_gap), `YangMillsMassGap` ×2 (yang_mills_existence_and_mass_gap,
 yang_mills_it_from_bit), `GrandUnification` ×2 (grand_unified_proof_su5,
