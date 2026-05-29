@@ -12,7 +12,7 @@
   "autopilot_state": "executing",
   "budget_state": "ok",
   "cost_aware_mode": false,
-  "last_updated": "2026-05-29T17:48:08Z",
+  "last_updated": "2026-05-29T19:05:38Z",
   "last_updated_session": 468,
   "horizons": {
     "H1": {
@@ -54,7 +54,7 @@
   "next_three_actionable": [
     "OTS-AUTO-8",
     "ST-A3",
-    "ST-A6"
+    "ST-A7"
   ],
   "deliverables": [
     {
@@ -304,7 +304,7 @@
       ],
       "blocker": null,
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "partial": "session 498 added offdiagonal_pair_symmetric lemma — the pair-swap symmetry foundation for the binomial-collapse step. Full Stone reconstruction of the self-adjoint generator is a multi-session arc per hb 240-245."
+      "partial": "session 498 added offdiagonal_pair_symmetric; session 575 shipped the off-diagonal halving chain — offdiagonal_eq_lower_plus_upper (triangle split, generic), sum_strictLower_eq_strictUpper (symmetric relabeling via Finset.sum_comm), offdiagonal_eq_two_mul_strictUpper (N² off-diagonal = 2× strict-upper triangle). Partial-sum norm² is now diagonal-norm-sum + 2× single upper-triangular correction. Remaining: binomial collapse for a n=(it)^n/n! on the strict-upper slice, then N→∞ isometry limit. Full Stone reconstruction of the self-adjoint generator is a multi-session arc per hb 240-245."
     },
     {
       "id": "ST-A4",
