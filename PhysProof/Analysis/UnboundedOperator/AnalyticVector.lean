@@ -5937,6 +5937,35 @@ lemma AnalyticOrbit.inner_x_expOrbit_unitary
   refine tsum_congr fun n => ?_
   rw [inner_smul_right]
 
+/-- **Closed operators pass to limits (graph/sequence form)** (s575, ST-A3
+    group-law STEP-1 staging utility — TODO promote to
+    `UnboundedOperator/Basic.lean`, it is general, not orbit-specific).
+
+    If `T` is closed and `xₙ ∈ D(T)` with `↑xₙ → v` and `T xₙ → w`, then
+    `(v, w)` lies in the graph of `T` — i.e. `v ∈ D(T)` and `T v = w`.
+
+    **Significance.** The closed-graph property in sequence form: the bridge
+    needed to push an (unbounded, hence discontinuous) `T` through the
+    convergent orbit partial sums. With it, the group law `U(s+t)=U(s)U(t)`
+    becomes reachable — the partial sums `S_N → U(t)x` have `T(S_N) =
+    Σ aₙ•seq(n+1) → (o.shift).expOrbit t`, so closedness gives
+    `U(t)x ∈ D(T)` and `T(U(t)x) = (o.shift).expOrbit t` (the group-law
+    bridge; see the ST-A3 group_law_roadmap in the OTS tracker). Requires
+    `T.IsClosed` (Nelson works with the closure of the symmetric `T`).
+
+    **Proof.** The pairs `(↑xₙ, T xₙ)` lie in the closed graph and converge to
+    `(v, w)` in `H × H`; `IsClosed.mem_of_tendsto` places the limit in it.
+
+    Charter Layer 1, Nelson Step 5 (group law — closed-graph bridge utility). -/
+lemma closedOp_mem_graph_of_seq_tendsto
+    {T : UnboundedOperator H} (hT : T.IsClosed)
+    {x : ℕ → T.domain} {v w : H}
+    (hv : Filter.Tendsto (fun n => (↑(x n) : H)) Filter.atTop (nhds v))
+    (hw : Filter.Tendsto (fun n => T.toFun (x n)) Filter.atTop (nhds w)) :
+    (v, w) ∈ (T.graph : Set (H × H)) :=
+  IsClosed.mem_of_tendsto hT (hv.prodMk_nhds hw)
+    (Filter.Eventually.of_forall (fun n => ⟨x n, rfl⟩))
+
 /-! ### Module-level validation: the zero operator (ST-A4, Nelson Step 5,
 retirement-plan step 5)
 
@@ -6092,6 +6121,7 @@ assert_no_sorry UnboundedOperator.AnalyticOrbit.expOrbit_unitary_ne_zero
 assert_no_sorry UnboundedOperator.AnalyticOrbit.continuousAt_unitary_orbit
 assert_no_sorry UnboundedOperator.AnalyticOrbit.expOrbit_unitary_zero
 assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_x_expOrbit_unitary
+assert_no_sorry UnboundedOperator.closedOp_mem_graph_of_seq_tendsto
 assert_no_sorry UnboundedOperator.trivialZeroOperator_isSymmetric
 end PhysProof
 -- ============================================================
