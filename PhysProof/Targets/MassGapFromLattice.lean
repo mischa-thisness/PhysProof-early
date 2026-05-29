@@ -1668,5 +1668,12 @@ assert_no_sorry transferMatrix_largestEigenvalue_pos
 assert_no_sorry transferMatrix_secondEigenvalue_pos
 assert_no_sorry transferMatrix_contraction
 assert_no_sorry lattice_to_wightman_unconditional_strong
+-- s575: remaining sorry-free decls (.sorry-db sorry_count=0) now guarded; the old
+-- "latticeHamiltonian transitively depends on sorry'd operatorLogTransferMatrix" note was stale.
+assert_no_sorry operatorLogTransferMatrix
+assert_no_sorry latticeHamiltonian
+assert_no_sorry latticeMassGap
+assert_no_sorry transferMatrix_largestEigenvalue
+assert_no_sorry transferMatrix_secondEigenvalue
 end PhysProof
 -- ============================================================
