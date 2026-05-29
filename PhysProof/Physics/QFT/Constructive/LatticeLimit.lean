@@ -156,5 +156,28 @@ theorem latticeGapSurvivesContinuumLimit_unconditional
   --   action admits the bound, not that some arbitrary function does.
   --   Discharging with a constant function would re-introduce the same
   --   tautological character that the conditional-form variant exhibits.
+  --
+  -- STATEMENT-VERIFICATION FINDING (s573): the previously-planned
+  --   strengthening "tie `latticeGap` to the `LatticeMassGap` formula"
+  --   does NOT close the vacuity trap. Replacing `∃ latticeGap : ℝ → ℝ`
+  --   with `∃ ev₀ ev₁ : ℝ → ℝ, (0 < ev₁ a) ∧ (ev₁ a < ev₀ a) ∧
+  --   gapBound ≤ LatticeMassGap (ev₀ a) (ev₁ a) a` is STILL vacuously
+  --   closable: take `gapBound := 1`, `ev₀ a := Real.exp (-a)`,
+  --   `ev₁ a := Real.exp (-2*a)`. Then `ev₁ a < ev₀ a` (since `a > 0`),
+  --   `0 < ev₁ a`, and `LatticeMassGap (ev₀ a)(ev₁ a) a =
+  --   -log(exp(-2a)/exp(-a))/a = -log(exp(-a))/a = 1 ≥ gapBound`.
+  --   The spectral-ordering + physical-formula constraints are satisfied
+  --   by hand-chosen eigenvalues, so the existential is gamed.
+  --   CONCLUSION: any *existential* over the gap-defining data is gameable.
+  --   The ONLY non-vacuous form makes the eigenvalue functions a *defined
+  --   construction* from the Wilson-action transfer matrix (TransferMatrix.lean
+  --   must EXPORT `ev₀(a), ev₁(a)` as functions of the gauge theory, not as
+  --   existential witnesses), then asserts `∃ gapBound > 0, ∀ a > 0,
+  --   gapBound ≤ LatticeMassGap (evDefined₀ a) (evDefined₁ a) a`. That is
+  --   the concrete remaining obligation; existential re-statement is a
+  --   dead end. The `sorry` is preserved precisely because no honest
+  --   *statement* refactor (short of the construction) removes the
+  --   tautology — and an honest proof of the gameable form would be the
+  --   forbidden vacuous close.
 
 end PhysProof
