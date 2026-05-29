@@ -5509,6 +5509,35 @@ lemma AnalyticOrbit.summable_unitary_smul
   refine o.summable_complex_smul (Complex.I * (s : ℂ)) ?_
   rwa [norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs]
 
+/-- **Inner product commutes with a summable sum (right argument)** (s575,
+    ST-A3 Nelson Step 5 / Stone-reconstruction isometry chain — limit
+    interchange scaffold).
+
+    For any fixed `x` and summable family `g : ℕ → H`,
+
+      ⟪x, ∑' n, g n⟫ = ∑' n, ⟪x, g n⟫
+
+    **Significance.** The continuity step needed to push the inner product
+    through the orbit tsum. With `g n = aₙ • seq n`, this turns
+    `⟪x, U(s)x⟫` into `∑'ₙ ⟪x, aₙ • seq n⟫`; applied on both arguments it
+    expands `⟪U(s)x, U(s)x⟫ = ‖U(s)x‖²` into the double series whose
+    anti-diagonal grouping the binomial collapse
+    (`expCoeff_natAntidiagonal_sum`) evaluates. Mathlib has no
+    `HasSum.inner` convenience lemma, so this is the hand-built bridge.
+
+    **Proof.** `⟪x, ·⟫` is the continuous linear map `innerSL ℂ x`;
+    continuous linear maps commute with `tsum` of a summable family
+    (`HasSum.mapL`), and `innerSL_apply_apply` unfolds the map back to the
+    inner product.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — inner/tsum
+    continuity). -/
+lemma AnalyticOrbit.inner_x_tsum {x : H} {g : ℕ → H} (hg : Summable g) :
+    @inner ℂ H _ x (∑' n, g n) = ∑' n, @inner ℂ H _ x (g n) := by
+  have h := hg.hasSum.mapL (innerSL ℂ x)
+  rw [← innerSL_apply_apply (𝕜 := ℂ) x (∑' n, g n), ← h.tsum_eq]
+  simp only [innerSL_apply_apply]
+
 end UnboundedOperator
 
 end PhysProof
