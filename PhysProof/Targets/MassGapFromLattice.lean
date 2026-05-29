@@ -1631,12 +1631,13 @@ assert_no_sorry plaquetteHolonomy_one
 assert_no_sorry temporalPlaquetteAction
 assert_no_sorry temporalPlaquetteAction_abs_le
 assert_no_sorry transferMatrixFun
--- assert_no_sorry TimesliceHilbert.toFun  -- skip: transitive sorry (auto)
--- assert_no_sorry transferMatrix_memLp  -- skip: sorry (L2 membership)
--- assert_no_sorry transferMatrix  -- skip: transitive sorry via transferMatrix_memLp
--- assert_no_sorry transferMatrix_eigenvalues  -- skip: transitive sorry (auto)
--- assert_no_sorry transferMatrix_largestEigenvalue  -- skip: transitive sorry via transferMatrix
--- assert_no_sorry transferMatrix_secondEigenvalue  -- skip: transitive sorry via transferMatrix
+-- s575: these were stale skips — transferMatrix_memLp + transferMatrix are sorry-free
+-- (.sorry-db sc=0; the L2-membership sorry was closed). largest/secondEigenvalue are
+-- already asserted above. TimesliceHilbert.toFun + transferMatrix_eigenvalues likewise clean.
+assert_no_sorry TimesliceHilbert.toFun
+assert_no_sorry transferMatrix_memLp
+assert_no_sorry transferMatrix
+assert_no_sorry transferMatrix_eigenvalues
 -- assert_no_sorry latticeMassGap  -- skip: transitive sorry via transferMatrix
 assert_no_sorry massGap_pos_of_eigenvalue_gap
 assert_no_sorry sSup_pos_of_mem_pos
