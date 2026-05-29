@@ -2205,10 +2205,12 @@ lemma AnalyticOrbit.norm_expOrbit_taylor_bound_at_t
     `C · ‖h‖²`. Then `C · ‖h‖² ≤ ε · ‖h‖` whenever `‖h‖ ≤ ε / (C + 1)`.
     Squeeze on the safe ball.
 
-    **Status:** scaffolded sorry, dependent on
-    `norm_expOrbit_taylor_bound_at_t` (also sorry). Closing both
-    completes Nelson Step-2 from continuity → first derivative on the
-    open ball. -/
+    **Status (corrected s573):** PROVED — sorry-free. The earlier
+    "scaffolded sorry" note was stale: `norm_expOrbit_taylor_bound_at_t`
+    was closed in s450, and this lemma's proof (below) routes through
+    `hasDerivAt_tsum_of_isPreconnected` with the per-term helpers, with no
+    `sorry`. This completes Nelson Step-2 from continuity → first
+    derivative on the open ball. -/
 lemma AnalyticOrbit.hasDerivAt_expOrbit_general
     {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x)
     (t : ℂ) (ht : ‖t‖ < o.radius / 2) :
