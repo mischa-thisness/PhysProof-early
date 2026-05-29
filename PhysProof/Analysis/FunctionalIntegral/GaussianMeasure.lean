@@ -857,7 +857,7 @@ assert_no_sorry GaussianCharFunctionHolds
 assert_no_sorry GaussianCharFunctionHolds.dirac_zero_covariance
 assert_no_sorry GaussianCharFunctionHolds.of_charFun_eq
 assert_no_sorry GaussianCharFunctionHolds.placeholder
--- assert_no_sorry GaussianCharFunctionHolds.placeholder_unconditional
+assert_no_sorry GaussianCharFunctionHolds.placeholder_unconditional
 -- skip: honest sorry'd companion (session 346 iter 18 retirement)
 end PhysProof
 -- ============================================================
