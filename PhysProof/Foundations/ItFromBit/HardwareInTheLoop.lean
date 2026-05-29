@@ -116,6 +116,6 @@ end PhysProof
 -- ============================================================
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
--- assert_no_sorry hardware_preserves_gap_detection  -- skip: transitive sorry (auto)
+assert_no_sorry hardware_preserves_gap_detection
 end PhysProof
 -- ============================================================
