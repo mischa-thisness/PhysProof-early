@@ -304,7 +304,7 @@
       ],
       "blocker": null,
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "partial": "session 498 added offdiagonal_pair_symmetric; session 575 shipped the off-diagonal halving chain — offdiagonal_eq_lower_plus_upper (triangle split, generic), sum_strictLower_eq_strictUpper (symmetric relabeling via Finset.sum_comm), offdiagonal_eq_two_mul_strictUpper (N² off-diagonal = 2× strict-upper triangle). Partial-sum norm² is now diagonal-norm-sum + 2× single upper-triangular correction. Remaining: binomial collapse for a n=(it)^n/n! on the strict-upper slice, then N→∞ isometry limit. Full Stone reconstruction of the self-adjoint generator is a multi-session arc per hb 240-245."
+      "partial": "s498: offdiagonal_pair_symmetric. s575: completed the off-diagonal HALVING arc + binomial-collapse ENTRY (6 sorry-free lemmas): offdiagonal_eq_lower_plus_upper (triangle split), sum_strictLower_eq_strictUpper (relabel via Finset.sum_comm), offdiagonal_eq_two_mul_strictUpper (N² off-diag = 2× strict-upper), bilinear_sum_halved_decomposition, norm_sq_sum_smul_seq_eq_halved (lands ‖partialSum‖² = diagonal-norm-sum + 2× strict-upper correction — isometry content now isolated in ONE triangle), expCoeff_conj_mul (conj((it)ⁿ/n!)·((it)ᵐ/m!) = (-1)ⁿ(it)^(n+m)/(n!m!) — separates anti-diagonal power from local weight). REMAINING (multi-session): reindex strict-upper triangle by k=n+m, sum (it)^k via binomial theorem, take N→∞ for ‖U(t)x‖²=‖x‖². NOTE AnalyticVector is orphaned from default lake build (hb 259) — verified via explicit module target. Full Stone reconstruction is a multi-session arc per hb 240-245."
     },
     {
       "id": "ST-A4",
