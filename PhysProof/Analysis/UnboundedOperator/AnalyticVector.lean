@@ -5417,6 +5417,33 @@ lemma AnalyticOrbit.expCoeff_antidiagonal_sum (t : ℝ) (k : ℕ) :
   · rw [if_neg hk]
     exact AnalyticOrbit.expCoeff_antidiagonal_sum_eq_zero t k hk
 
+/-- **Norm of the unitary-orbit coefficient** (s575, ST-A3 Nelson Step 5
+    / Stone-reconstruction isometry chain — convergence input).
+
+      ‖(i·t)ⁿ / n!‖ = |t|ⁿ / n!
+
+    **Significance.** The size of the unitary-orbit coefficient
+    `aₙ = (i·t)ⁿ/n!`. Because `‖i·t‖ = |t|`, the unitary coefficients
+    have exactly the same magnitudes as the real-orbit coefficients
+    `tⁿ/n!` whose summability is already established (cf. the
+    `RCLike.norm_natCast` computations for `expOrbit`). This is the
+    estimate that controls absolute convergence of the double series in
+    the `N → ∞` step that turns the binomial collapse
+    (`expCoeff_antidiagonal_sum`) into the isometry `‖U(t)x‖² = ‖x‖²`.
+
+    **Proof.** Distribute the norm over the quotient and power
+    (`norm_div`, `norm_pow`), evaluate `‖i·t‖ = ‖i‖·‖↑t‖ = 1·|t|`
+    (`Complex.norm_I`, `Complex.norm_ofReal`) and `‖↑n!‖ = n!`
+    (`RCLike.norm_natCast`).
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — coefficient
+    magnitude). -/
+lemma AnalyticOrbit.norm_expCoeff (t : ℝ) (n : ℕ) :
+    ‖(Complex.I * (t : ℂ)) ^ n / (Nat.factorial n : ℂ)‖
+      = |t| ^ n / (Nat.factorial n : ℝ) := by
+  rw [norm_div, norm_pow, RCLike.norm_natCast, norm_mul, Complex.norm_I, one_mul,
+      Complex.norm_real, Real.norm_eq_abs]
+
 end UnboundedOperator
 
 end PhysProof
