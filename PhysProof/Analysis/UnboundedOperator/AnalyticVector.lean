@@ -5043,6 +5043,75 @@ lemma AnalyticOrbit.offdiagonal_eq_lower_plus_upper
     · rintro ⟨hmrange, hnltm⟩
       exact ⟨⟨(ne_of_lt hnltm).symm, hmrange⟩, le_of_lt hnltm⟩
 
+/-- **Strict-lower triangle equals strict-upper triangle (symmetric form)**
+    (s575, ST-A3 Nelson Step 5 / Stone-reconstruction isometry chain).
+
+    When `F : ℕ → ℕ → ℝ` is symmetric (`F n m = F m n`), the strict-lower
+    triangle sum equals the strict-upper triangle sum:
+
+      ∑ n ∈ range N, ∑ m ∈ (range N).filter (· < n), F n m
+        = ∑ n ∈ range N, ∑ m ∈ (range N).filter (n < ·), F n m
+
+    **Significance.** This is the relabeling that turns the triangle
+    *split* (`offdiagonal_eq_lower_plus_upper`) into a triangle
+    *halving*: with both triangles equal, the off-diagonal contribution
+    is exactly twice the strict-upper triangle. For the bilinear
+    partial-sum form the symmetry hypothesis is supplied by
+    `offdiagonal_pair_symmetric`.
+
+    **Proof.** Apply `Finset.sum_comm'` to the strict-lower double sum,
+    exchanging the roles of the two indices: the pair `(n, m)` with
+    `m < n` is in bijection with `(m, n)` with `m < n`, i.e. the strict-
+    upper pairs in the swapped orientation. The membership equivalence
+    is pure arithmetic (`tauto` over `mem_filter`/`mem_range`); the
+    summand `F n m` becomes `F m n`, closed pointwise by symmetry.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — triangle
+    relabeling). -/
+lemma AnalyticOrbit.sum_strictLower_eq_strictUpper
+    (N : ℕ) (F : ℕ → ℕ → ℝ) (hF : ∀ n m, F n m = F m n) :
+    (∑ n ∈ Finset.range N, ∑ m ∈ (Finset.range N).filter (· < n), F n m)
+      = (∑ n ∈ Finset.range N, ∑ m ∈ (Finset.range N).filter (n < ·), F n m) := by
+  rw [Finset.sum_comm' (s := Finset.range N)
+        (t := fun n => (Finset.range N).filter (· < n))
+        (t' := Finset.range N)
+        (s' := fun m => (Finset.range N).filter (m < ·))
+        (f := fun n m => F n m)
+        (by intro n m; simp only [Finset.mem_filter, Finset.mem_range]; tauto)]
+  refine Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ => ?_))
+  exact hF b a
+
+/-- **Off-diagonal halving** (s575, ST-A3 Nelson Step 5 / Stone-
+    reconstruction isometry chain).
+
+    For symmetric `F : ℕ → ℕ → ℝ` (`F n m = F m n`), the off-diagonal
+    contribution of a `range N × range N` double sum is exactly twice
+    its strict-upper triangle:
+
+      ∑ n ∈ range N, ∑ m ∈ (range N).erase n, F n m
+        = 2 * ∑ n ∈ range N, ∑ m ∈ (range N).filter (n < ·), F n m
+
+    **Significance.** This is the payoff of the triangle split +
+    relabeling: the `N²`-term off-diagonal sum reduces to twice an
+    `N(N-1)/2`-term strict-upper sum. Specialised to the bilinear
+    partial-sum form `F n m = (conj aₙ · aₘ).re · ⟨x, seq(n+m)⟩.re`
+    (symmetric by `offdiagonal_pair_symmetric`), this is the slice on
+    which the binomial collapse for `a n = (it)^n / n!` operates
+    (heartbeat 242).
+
+    **Proof.** `offdiagonal_eq_lower_plus_upper` splits the off-diagonal
+    into lower + upper; `sum_strictLower_eq_strictUpper` rewrites the
+    lower triangle as the upper one; `two_mul` collapses `upper + upper`.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — off-diagonal
+    halving). -/
+lemma AnalyticOrbit.offdiagonal_eq_two_mul_strictUpper
+    (N : ℕ) (F : ℕ → ℕ → ℝ) (hF : ∀ n m, F n m = F m n) :
+    (∑ n ∈ Finset.range N, ∑ m ∈ (Finset.range N).erase n, F n m)
+      = 2 * ∑ n ∈ Finset.range N, ∑ m ∈ (Finset.range N).filter (n < ·), F n m := by
+  rw [AnalyticOrbit.offdiagonal_eq_lower_plus_upper N F,
+      AnalyticOrbit.sum_strictLower_eq_strictUpper N F hF, two_mul]
+
 end UnboundedOperator
 
 end PhysProof
