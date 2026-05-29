@@ -5538,6 +5538,32 @@ lemma AnalyticOrbit.inner_x_tsum {x : H} {g : ℕ → H} (hg : Summable g) :
   rw [← innerSL_apply_apply (𝕜 := ℂ) x (∑' n, g n), ← h.tsum_eq]
   simp only [innerSL_apply_apply]
 
+/-- **Inner product commutes with a summable sum (left argument)** (s575,
+    ST-A3 Nelson Step 5 / Stone-reconstruction isometry chain — limit
+    interchange scaffold).
+
+    The conjugate-linear companion of `inner_x_tsum`: for any fixed `x`
+    and summable family `g : ℕ → H`,
+
+      ⟪∑' n, g n, x⟫ = ∑' n, ⟪g n, x⟫
+
+    **Significance.** Together with `inner_x_tsum` this lets *both*
+    arguments of `⟪U(s)x, U(s)x⟫ = ‖U(s)x‖²` be expanded into series,
+    producing the double sum `∑ₙ ∑ₘ ⟪aₙ•seq n, aₘ•seq m⟫` whose
+    anti-diagonal grouping the binomial collapse evaluates to `‖x‖²`.
+
+    **Proof.** Conjugate `inner_x_tsum` through `inner_conj_symm`:
+    `⟪∑'g, x⟫ = (⟪x, ∑'g⟫)† = (∑'ₙ ⟪x, g n⟫)†`, then `conj_tsum`
+    distributes the conjugation over the sum and `inner_conj_symm` turns
+    each `⟪x, g n⟫†` back into `⟪g n, x⟫`.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — inner/tsum
+    continuity, left). -/
+lemma AnalyticOrbit.inner_tsum_x {x : H} {g : ℕ → H} (hg : Summable g) :
+    @inner ℂ H _ (∑' n, g n) x = ∑' n, @inner ℂ H _ (g n) x := by
+  rw [← inner_conj_symm (∑' n, g n) x, inner_x_tsum hg, Complex.conj_tsum]
+  simp only [inner_conj_symm]
+
 end UnboundedOperator
 
 end PhysProof
