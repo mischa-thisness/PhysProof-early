@@ -5444,6 +5444,42 @@ lemma AnalyticOrbit.norm_expCoeff (t : ℝ) (n : ℕ) :
   rw [norm_div, norm_pow, RCLike.norm_natCast, norm_mul, Complex.norm_I, one_mul,
       Complex.norm_real, Real.norm_eq_abs]
 
+/-- **Exponential-orbit coefficient sum over `Nat.antidiagonal` (Kronecker
+    form)** (s575, ST-A3 Nelson Step 5 / Stone-reconstruction isometry
+    chain — Cauchy-product bridge).
+
+    The pair-indexed restatement of `expCoeff_antidiagonal_sum` over
+    `Finset.Nat.antidiagonal k = {(n, m) : n + m = k}`:
+
+      ∑ (n,m) ∈ antidiagonal k, conj((i·t)ⁿ/n!) · ((i·t)ᵐ/m!)
+        = if k = 0 then 1 else 0
+
+    **Significance.** This is the form the `N → ∞` Cauchy-product
+    reindexing of the partial-sum double product
+    `∑ₙ ∑ₘ conj(aₙ)·aₘ·⟨x, seq(n+m)⟩` naturally produces: grouping the
+    `(n, m)` plane by anti-diagonals indexes the coefficient of
+    `⟨x, seq k⟩` by `Finset.Nat.antidiagonal k`. For `k < N` the partial
+    sum's truncated anti-diagonal coincides with the full
+    `antidiagonal k`, so this Kronecker value applies directly and only
+    the `k = 0` term survives.
+
+    **Proof.** `Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk`
+    rewrites the `antidiagonal k` sum as the `range (k+1)` sum
+    `∑ᵢ f (i, k−i)`, which is exactly `expCoeff_antidiagonal_sum`.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — antidiagonal-indexed
+    collapse). -/
+lemma AnalyticOrbit.expCoeff_natAntidiagonal_sum (t : ℝ) (k : ℕ) :
+    ∑ p ∈ Finset.antidiagonal k,
+        starRingEnd ℂ ((Complex.I * (t : ℂ)) ^ p.1 / (Nat.factorial p.1 : ℂ)) *
+          ((Complex.I * (t : ℂ)) ^ p.2 / (Nat.factorial p.2 : ℂ))
+      = if k = 0 then 1 else 0 := by
+  rw [Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk
+        (fun p : ℕ × ℕ =>
+          starRingEnd ℂ ((Complex.I * (t : ℂ)) ^ p.1 / (Nat.factorial p.1 : ℂ)) *
+            ((Complex.I * (t : ℂ)) ^ p.2 / (Nat.factorial p.2 : ℂ))) k]
+  exact AnalyticOrbit.expCoeff_antidiagonal_sum t k
+
 end UnboundedOperator
 
 end PhysProof
