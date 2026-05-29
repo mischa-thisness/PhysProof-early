@@ -5151,6 +5151,44 @@ lemma AnalyticOrbit.bilinear_sum_halved_decomposition
           (@inner ℂ H _ x (o.seq (n + m))).re)
         (fun n m => o.offdiagonal_pair_symmetric a n m)]
 
+/-- **Partial-sum norm² in halved form** (s575, ST-A3 Nelson Step 5 /
+    Stone-reconstruction isometry chain).
+
+    The partial-sum norm² itself — not an abstract double sum — expressed
+    as the diagonal norm-sum plus twice a single strict-upper-triangular
+    correction:
+
+      ‖∑ n ∈ range N, aₙ • seq n‖²
+        = (∑ n ∈ range N, ‖aₙ‖² · ‖seq n‖²)
+          + 2 * (∑ n ∈ range N, ∑ m ∈ (range N).filter (n < ·),
+                  (conj(aₙ)·aₘ).re · ⟨x, seq(n+m)⟩.re)
+
+    **Significance.** This is the endpoint of the off-diagonal halving
+    for the isometry: it lands the *actual* `‖partialSum‖²` (via
+    `norm_sq_sum_smul_seq_eq_real`) into the halved closed form. The
+    diagonal term `∑ ‖aₙ‖²‖seq n‖²` is non-negative (cf.
+    `diagonal_partialSum_terms_nonneg`); all the remaining isometry
+    content — the binomial collapse for `a n = (it)^n / n!` and the
+    `N → ∞` limit `‖U(t)x‖² = ‖x‖²` — now concentrates in the single
+    strict-upper correction term (heartbeat 242, 260).
+
+    **Proof.** `norm_sq_sum_smul_seq_eq_real` rewrites the norm² as the
+    all-real double sum, then `bilinear_sum_halved_decomposition` folds
+    it to diagonal + 2× strict-upper.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — norm² halved
+    form). -/
+lemma AnalyticOrbit.norm_sq_sum_smul_seq_eq_halved
+    {T : UnboundedOperator H} (hsym : T.IsSymmetric)
+    {x : H} (o : AnalyticOrbit T x) (a : ℕ → ℂ) (N : ℕ) :
+    ‖∑ n ∈ Finset.range N, a n • o.seq n‖ ^ 2
+      = (∑ n ∈ Finset.range N, ‖a n‖ ^ 2 * ‖o.seq n‖ ^ 2)
+        + 2 * (∑ n ∈ Finset.range N, ∑ m ∈ (Finset.range N).filter (n < ·),
+            (starRingEnd ℂ (a n) * a m).re *
+              (@inner ℂ H _ x (o.seq (n + m))).re) := by
+  rw [o.norm_sq_sum_smul_seq_eq_real hsym a N,
+      o.bilinear_sum_halved_decomposition hsym a N]
+
 end UnboundedOperator
 
 end PhysProof
