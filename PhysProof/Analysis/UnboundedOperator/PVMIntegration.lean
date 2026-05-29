@@ -4217,7 +4217,7 @@ assert_no_sorry ProjectionValuedMeasure.norm_pvmIntegralMap_le
 -- skip: transitive sorry via stepApprox_convergence
 -- assert_no_sorry ProjectionValuedMeasure.integralBounded_comp
 -- skip: transitive sorry via stepApprox_convergence
--- assert_no_sorry ProjectionValuedMeasure.cauchySeq_stepApprox_fixed  -- skip: transitive sorry (auto)
+assert_no_sorry ProjectionValuedMeasure.cauchySeq_stepApprox_fixed
 assert_no_sorry ProjectionValuedMeasure.stepApprox_stepFun_eq
 -- assert_no_sorry ProjectionValuedMeasure.integralDomain_dense
 -- skip: transitive sorry via integralBounded_indicatorBdd_tendsto
