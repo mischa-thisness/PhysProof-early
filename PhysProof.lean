@@ -4,6 +4,9 @@
 -- Linter (must come before other imports so env_linter is registered early)
 import PhysProof.Linter
 
+-- Meta utilities (build-gated axiom-retirement certificates)
+import PhysProof.Util.AssertNotAxiom
+
 -- Foundations
 import PhysProof.Foundations.Units
 import PhysProof.Foundations.PhysicalConstants
@@ -99,6 +102,7 @@ import PhysProof.Analysis.UnboundedOperator.Spectrum
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 import PhysProof.Analysis.UnboundedOperator.PVMMeasureIntegration
 import PhysProof.Analysis.UnboundedOperator.PVMIntegration
+import PhysProof.Analysis.UnboundedOperator.PVMIntegrationAxiomAudit
 import PhysProof.Analysis.UnboundedOperator.SpectralTheorem
 import PhysProof.Analysis.UnboundedOperator.StonesTheorem
 import PhysProof.Analysis.UnboundedOperator.Semigroup
