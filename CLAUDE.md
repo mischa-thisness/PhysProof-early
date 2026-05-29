@@ -332,10 +332,20 @@ producing source-file changes. The autopilot is *not* auto-started — run
   (`mfderivWithin` for `Set.Icc 0 1 → P` under `SmoothManifoldWithCorners`)
   — this is the build-queue item that converts the horizontalLift blocker
   into a provable ODE-existence problem.
-- Strengthen `latticeGapSurvivesContinuumLimit_unconditional`'s signature to
-  tie `latticeGap` to the Wilson-action transfer-matrix spectrum: its current
-  conclusion is closable by a constant witness (a latent `∃x,True`-class trap,
-  disciplined-not-to-close only by an in-source comment). Add the `∃ _, True`
-  / `True`-conclusion-on-sorried-theorem linter (the detector A1-gap).
+- `latticeGapSurvivesContinuumLimit_unconditional` remains a latent
+  `∃x,True`-class trap, but s573 verified that **existential strengthening is
+  a dead end**: tying `latticeGap` to the `LatticeMassGap` formula is still
+  vacuously closable (explicit witness `gapBound:=1, ev₀:=exp(-a),
+  ev₁:=exp(-2a)` ⇒ gap ≡ 1; see the in-source NOTE in `LatticeLimit.lean`).
+  The only non-vacuous fix makes the eigenvalue functions a *defined
+  construction* exported from `TransferMatrix.lean` (not existential
+  witnesses) — a multi-session build-queue item, not a signature tweak.
+- DONE (s573): the A1-gap detector ships as the `assert_not_vacuous` command
+  (`PhysProof/Util/AssertNotVacuous.lean`) + the `assert_not_axiom` /
+  `assert_pure_kernel` mechanical-honesty siblings; four audit certificates
+  apply them (see [[project_assert_not_axiom]] / the `*Audit.lean` files).
+  Note `assert_not_vacuous` catches *literal* `True`/`∃_,True`, not the
+  "morally vacuous" latticeGap form above (whose constraints are real but
+  constant-satisfiable).
 - The open sorry pool is dry of tractable targets; default to
   `make build-queue` construction over pool fishing.
