@@ -5966,6 +5966,58 @@ lemma closedOp_mem_graph_of_seq_tendsto
   IsClosed.mem_of_tendsto hT (hv.prodMk_nhds hw)
     (Filter.Eventually.of_forall (fun n => ⟨x n, rfl⟩))
 
+/-- **The orbit bridge: T(U(t)x) = (o.shift).expOrbit t** (s575, ST-A3 group-law
+    STEP-2 — needs `T.IsClosed`).
+
+    For closed `T` and `‖t‖ < radius/2`, the evolved vector `U(t)x = expOrbit o t`
+    lies in `D(T)` and `T(U(t)x) = (o.shift).expOrbit t = ∑' (tⁿ/n!)•seq(n+1)`:
+
+      (o.expOrbit t, (o.shift).expOrbit t) ∈ graph T.
+
+    **Significance.** This is the bridge that pushes the unbounded `T` through the
+    convergent orbit series — the crux for the group law. The partial sums
+    `S_N = ∑_{n<N}(tⁿ/n!)•seq n` lie in `D(T)`, converge to `U(t)x`, and their
+    `T`-images `T(S_N) = ∑_{n<N}(tⁿ/n!)•seq(n+1)` converge to `(o.shift).expOrbit t`;
+    closedness (`closedOp_mem_graph_of_seq_tendsto`) places the limit pair in the
+    graph. Combined with `hasDerivAt_expOrbit_general` (dU/dt = (o.shift).expOrbit t)
+    this gives the evolution ODE `dU/dt = T(U(t)x)`, the last ingredient before the
+    group law `U(s+t)=U(s)U(t)`.
+
+    **Proof.** Build the partial sums as `T.domain` elements (`Submodule.sum_mem`
+    + `smul_mem`); `T.toFun` distributes over the sum (`map_sum`/`map_smul`) and
+    `seq_step` rewrites `T(seq n)=seq(n+1)=(o.shift).seq n`; the two convergences are
+    `HasSum.tendsto_sum_nat` of `hasSum_expOrbit` for `o` and `o.shift`.
+
+    Charter Layer 1, Nelson Step 5 (group law — orbit bridge). -/
+lemma AnalyticOrbit.expOrbit_mem_graph_shift
+    {T : UnboundedOperator H} (hTc : T.IsClosed) {x : H} (o : AnalyticOrbit T x)
+    (t : ℂ) (ht : ‖t‖ < o.radius) (hts : ‖t‖ < (o.shift).radius) :
+    (o.expOrbit t, (o.shift).expOrbit t) ∈ (T.graph : Set (H × H)) := by
+  have hmem : ∀ N, (∑ n ∈ Finset.range N, (t ^ n / (Nat.factorial n : ℂ)) • o.seq n) ∈ T.domain :=
+    fun N => Submodule.sum_mem _ (fun n _ => T.domain.smul_mem _ (o.seq_in_domain n))
+  set xN : ℕ → T.domain :=
+    fun N => ⟨∑ n ∈ Finset.range N, (t ^ n / (Nat.factorial n : ℂ)) • o.seq n, hmem N⟩ with hxN
+  have hv : Filter.Tendsto (fun N => (↑(xN N) : H)) Filter.atTop (nhds (o.expOrbit t)) :=
+    (o.hasSum_expOrbit t ht).tendsto_sum_nat
+  have hTeq : ∀ N, T.toFun (xN N)
+      = ∑ n ∈ Finset.range N, (t ^ n / (Nat.factorial n : ℂ)) • (o.shift).seq n := by
+    intro N
+    have hsplit : xN N = ∑ n ∈ Finset.range N,
+        (t ^ n / (Nat.factorial n : ℂ)) • (⟨o.seq n, o.seq_in_domain n⟩ : T.domain) := by
+      apply Subtype.ext
+      simp only [hxN, Submodule.coe_sum, Submodule.coe_smul]
+    rw [hsplit, map_sum]
+    refine Finset.sum_congr rfl (fun n _ => ?_)
+    rw [map_smul, AnalyticOrbit.shift_seq]
+    congr 1
+    exact o.seq_step n
+  have hw : Filter.Tendsto (fun N => T.toFun (xN N)) Filter.atTop (nhds ((o.shift).expOrbit t)) := by
+    rw [show (fun N => T.toFun (xN N))
+          = (fun N => ∑ n ∈ Finset.range N, (t ^ n / (Nat.factorial n : ℂ)) • (o.shift).seq n)
+        from funext hTeq]
+    exact ((o.shift).hasSum_expOrbit t hts).tendsto_sum_nat
+  exact closedOp_mem_graph_of_seq_tendsto hTc hv hw
+
 /-! ### Module-level validation: the zero operator (ST-A4, Nelson Step 5,
 retirement-plan step 5)
 
@@ -6122,6 +6174,7 @@ assert_no_sorry UnboundedOperator.AnalyticOrbit.continuousAt_unitary_orbit
 assert_no_sorry UnboundedOperator.AnalyticOrbit.expOrbit_unitary_zero
 assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_x_expOrbit_unitary
 assert_no_sorry UnboundedOperator.closedOp_mem_graph_of_seq_tendsto
+assert_no_sorry UnboundedOperator.AnalyticOrbit.expOrbit_mem_graph_shift
 assert_no_sorry UnboundedOperator.trivialZeroOperator_isSymmetric
 end PhysProof
 -- ============================================================
