@@ -7,6 +7,7 @@ import PhysProof.Linter
 -- Meta utilities (build-gated axiom-retirement + vacuity certificates)
 import PhysProof.Util.AssertNotAxiom
 import PhysProof.Util.AssertNotVacuous
+import PhysProof.Util.AssertPureKernel
 
 -- Foundations
 import PhysProof.Foundations.Units
@@ -163,6 +164,7 @@ import PhysProof.Physics.QFT.Axioms.Reconstruction
 import PhysProof.Physics.QFT.Renormalization.EpsteinGlaser
 import PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory
 import PhysProof.Physics.QFT.Constructive.TransferMatrix
+import PhysProof.Physics.QFT.Constructive.TransferMatrixKernelAudit
 import PhysProof.Physics.QFT.Constructive.ContinuumLimit
 import PhysProof.Physics.QFT.Constructive.ClusterExpansion
 import PhysProof.Physics.QFT.Constructive.WickRotation
