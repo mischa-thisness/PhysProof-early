@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 from typing import List, Dict, Optional
 
-HEARTBEAT_HEADER = re.compile(r"^### Heartbeat (\d+)\s*$", re.MULTILINE)
+HEARTBEAT_HEADER = re.compile(r"^### Heartbeat (?:\(sub-agent [^)]+\) )?(\d+)\b.*$", re.MULTILINE)  # tolerant: inline titles (s575)
 # Match bullets like "- **Label:** rest" OR "- **Label.** rest" at the start of
 # a line after left-stripping, with optional indentation that the caller
 # tracks separately via `ln.startswith(" ")` to identify top-level vs nested.
@@ -162,14 +162,14 @@ def render_heartbeat(hb: Dict) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--path", default="Claude.Nature.md")
+    ap.add_argument("--path", default="heartbeats.md")
     ap.add_argument("--last", type=int, default=10, help="How many most-recent heartbeats (default bumped from 3 → 10 for 1M context)")
     ap.add_argument("--markdown", action="store_true", default=True)
     args = ap.parse_args()
 
     heartbeats = load_heartbeats(Path(args.path))
     if not heartbeats:
-        print("_(no heartbeats found in Claude.Nature.md)_")
+        print("_(no heartbeats found in heartbeats.md)_")
         return 0
 
     # Most-recent first in file → already in order; take first N

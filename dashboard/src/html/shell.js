@@ -11409,6 +11409,104 @@ function renderSysmetricsWidget() {
 //    (codename · horizon · session · state · progress · streams · next 3 ·
 //    recent completions · plan/tracker footer). Style derives from the
 //    sysmetrics-widget; accent color swapped to amber/yellow (#fbbf77).
+// ── Heartbeats frame (session 575) ──────────────────────────────────
+// Heartbeats moved out of Claude.Nature.md into their own source
+// (heartbeats.md -> heartbeats.json -> /api/heartbeats). Rendered in the
+// HEARTBEATS frame below the session journal AND in the Claude.Nature.md
+// modal heartbeats section. Inline SVG is drawn via DOMPurify (real
+// graphics); prose via renderMd (SVG already split into its own field, so
+// the renderMd-escapes-everything bug never touches it). One shared card
+// renderer keeps both surfaces identical.
+var heartbeatsData = null;
+var heartbeatsLoading = false;
+
+function hbSvgHtml(svg) {
+  if (!svg) return '';
+  var prepared = svg.replace(/<svg /, '<svg style="width:100%;height:auto;display:block" ');
+  var inner = (typeof DOMPurify !== 'undefined')
+    ? DOMPurify.sanitize(prepared, { USE_PROFILES: { svg: true, svgFilters: true }, ADD_ATTR: ['style'] })
+    : '';
+  return inner ? '<div class="hb-card-svg">' + inner + '</div>' : '';
+}
+
+function renderHeartbeatCardHTML(e, isFirst) {
+  var head = '<div class="hb-card-head"><span class="hb-card-n">#' + esc(e.label || String(e.n)) + '</span>'
+    + (e.date ? '<span class="hb-card-date">' + esc(e.date) + '</span>' : '') + '</div>';
+  var title = e.title ? '<div class="hb-card-title">' + esc(e.title) + '</div>' : '';
+  var haiku = (isFirst && e.haiku) ? '<div class="hb-card-haiku">' + esc(e.haiku) + '</div>' : '';
+  var svg = hbSvgHtml(e.svg);
+  var body = e.body_md ? '<div class="hb-card-body">' + renderMd(e.body_md) + '</div>' : '';
+  return '<article class="hb-card' + (isFirst ? ' hb-card-latest' : '') + '">' + head + title + haiku + svg + body + '</article>';
+}
+
+function fetchHeartbeats(cb) {
+  if (heartbeatsData) { cb(heartbeatsData); return; }
+  if (heartbeatsLoading) return;
+  heartbeatsLoading = true;
+  fetch('/api/heartbeats').then(function(r){ return r.json(); }).then(function(d){
+    heartbeatsData = d || { entries: [], count: 0 };
+    heartbeatsLoading = false;
+    cb(heartbeatsData);
+  }).catch(function(){ heartbeatsLoading = false; });
+}
+
+function renderHeartbeatsPanel() {
+  // Skeleton; ensureHeartbeats() hydrates it after content.innerHTML is set.
+  return '<div class="heartbeats-panel" id="heartbeats-panel">'
+    + '<div class="hb-header">'
+    + '<span class="hb-title">Heartbeats</span>'
+    + '<span class="hb-count" id="hb-count" title="Total heartbeats in heartbeats.md">--</span>'
+    + '<span class="hb-lastgen" id="hb-lastgen"></span>'
+    + '</div>'
+    + '<div class="hb-haiku" id="hb-haiku" title="5-7-5 summary of the most recent heartbeat" style="display:none"></div>'
+    + '<div class="hb-scroll" id="hb-scroll"><div class="hb-loading">Loading heartbeats...</div></div>'
+    + '</div>';
+}
+
+function hydrateHeartbeatsPanel(d) {
+  var scroll = document.getElementById('hb-scroll');
+  if (!scroll) return;
+  var countEl = document.getElementById('hb-count');
+  var lastEl = document.getElementById('hb-lastgen');
+  var haikuEl = document.getElementById('hb-haiku');
+  var entries = (d && d.entries) || [];
+  if (countEl) countEl.textContent = (d && d.count != null ? d.count : entries.length) + ' total';
+  if (lastEl) {
+    var latest = d && d.latest;
+    lastEl.textContent = latest ? ('latest #' + esc(latest.label || latest.n) + (latest.date ? ' · ' + esc(latest.date) : '')) : '';
+  }
+  if (haikuEl) {
+    var hk = d && d.latest && d.latest.haiku;
+    if (hk) { haikuEl.textContent = hk; haikuEl.style.display = ''; }
+    else { haikuEl.style.display = 'none'; }
+  }
+  if (!entries.length) { scroll.innerHTML = '<div class="hb-loading">No heartbeats yet.</div>'; return; }
+  scroll.innerHTML = entries.map(function(e, i){ return renderHeartbeatCardHTML(e, i === 0); }).join('');
+}
+
+function ensureHeartbeats() {
+  // Called after every render(); fetch once, hydrate from cache thereafter.
+  if (!document.getElementById('hb-scroll')) return;
+  fetchHeartbeats(function(d){ hydrateHeartbeatsPanel(d); });
+}
+
+// Inject the extracted heartbeats into the Claude.Nature.md modal's
+// heartbeats section (it now carries only a pointer in the markdown).
+function loadHeartbeatsIntoNature(root) {
+  var section = root && root.querySelector('[data-slug="heartbeats"]');
+  if (!section || section.dataset.hbLoaded === '1') return;
+  fetchHeartbeats(function(d){
+    var entries = (d && d.entries) || [];
+    if (!entries.length) return;
+    section.dataset.hbLoaded = '1';
+    var grid = document.createElement('div');
+    grid.className = 'cn-heartbeat-grid';
+    grid.innerHTML = entries.map(function(e, i){ return renderHeartbeatCardHTML(e, i === 0); }).join('');
+    section.appendChild(grid);
+    try { buildClaudeNatureSearchIndex(root); } catch (_) {}
+  });
+}
+
 function renderOtsWidget() {
   var ots = appData && appData.ots;
   if (!ots) return '';
@@ -12114,6 +12212,9 @@ function renderLiveView() {
   // Journal panel (left column)
   html += '<div class="main">';
 
+  // Left column wrapper (s575): Session journal stacked over the Heartbeats
+  // frame. The .main grid is now [left-col | right-col].
+  html += '<div class="left-col">';
 
   html += '<div class="journal-panel">'
     + '<div class="journal-header"><span>Session journal</span>'
@@ -12162,6 +12263,10 @@ function renderLiveView() {
   // next 3 actionable · recent completions). Renders empty string when
   // appData.ots is absent, so the layout degrades cleanly.
   html += renderOtsWidget();
+
+  // Heartbeats frame — lower-left quadrant, below the journal + OTS widget.
+  html += renderHeartbeatsPanel();
+  html += '</div>'; // close left-col
 
   var ctxBar = '';
   var ctx = appData && appData.contextUsage;
@@ -12259,6 +12364,9 @@ function renderLiveView() {
   html += '</div>'; // close main
   html += '</div>'; // close live-container
   content.innerHTML = html;
+
+  // Hydrate the Heartbeats frame (fetch once, render from cache thereafter).
+  try { ensureHeartbeats(); } catch (_) {}
 
 
   // Keyboard shortcuts for live feed: j/k navigate events
@@ -16222,6 +16330,10 @@ function loadClaudeNature() {
       try { restyleClaudeNatureBody(el); } catch (_) {}
       // Build the section index for search filtering
       try { buildClaudeNatureSearchIndex(el); } catch (_) {}
+      // Heartbeats now live in their own source (s575) — load them from
+      // /api/heartbeats into the pointer-stub Heartbeats section, with inline
+      // SVG drawn as real graphics (DOMPurify), not escaped literal text.
+      try { loadHeartbeatsIntoNature(el); } catch (_) {}
     }
   }).catch(function(){});
   // Populate the header strip inside the modal from cached meta (if any)

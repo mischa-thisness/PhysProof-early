@@ -254,6 +254,28 @@ export async function handleApiRequest(request, env, path, url) {
         return Response.json(data || {}, { headers: apiHeaders });
       }
 
+      // Heartbeats: structured Claude.Nature.md heartbeat reflections, extracted
+      // into their own source (heartbeats.md → heartbeats.json) in session 575.
+      // POST stores the heartbeats payload; GET serves it to the dashboard frame
+      // and the Claude.Nature.md heartbeats view. ~1.2 MB; cap raised to 4 MiB.
+      if (path === "/api/heartbeats" && request.method === "POST") {
+        const authErr = checkAuth(request, env);
+        if (authErr) return authErr;
+        const rlErr = checkRateLimit("/api/heartbeats");
+        if (rlErr) return rlErr;
+        const rawBody = await request.text();
+        if (rawBody.length > 4 * 1024 * 1024) {
+          return new Response(JSON.stringify({ error: "Request too large" }), { status: 413, headers: apiHeaders });
+        }
+        await env.PHYSPROOF.put("heartbeats", rawBody);
+        return Response.json({ ok: true, bytes: rawBody.length }, { headers: apiHeaders });
+      }
+
+      if (path === "/api/heartbeats") {
+        const hb = await env.PHYSPROOF.get("heartbeats", "json") || { entries: [], count: 0, latest: null, latest_label: null, generated: "" };
+        return Response.json(hb, { headers: apiHeaders });
+      }
+
       if (path === "/api/annotations" && request.method === "POST") {
         const authErr = checkAuth(request, env);
         if (authErr) return authErr;
@@ -336,6 +358,7 @@ export async function handleApiRequest(request, env, path, url) {
         if (body.claude_md) kvWrites.push(env.PHYSPROOF.put("claude-md", body.claude_md));
         if (body.claude_nature) kvWrites.push(env.PHYSPROOF.put("claude-nature", body.claude_nature));
         if (body.claude_nature_meta) kvWrites.push(env.PHYSPROOF.put("claude-nature-meta", JSON.stringify(body.claude_nature_meta)));
+        if (body.heartbeats) kvWrites.push(env.PHYSPROOF.put("heartbeats", JSON.stringify(body.heartbeats)));
         if (body.readme) kvWrites.push(env.PHYSPROOF.put("readme", body.readme));
         if (body.fun100) kvWrites.push(env.PHYSPROOF.put("fun100-done", body.fun100));
         if (body.crazy200) kvWrites.push(env.PHYSPROOF.put("crazy200-done", body.crazy200));

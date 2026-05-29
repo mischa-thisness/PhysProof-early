@@ -1,0 +1,85 @@
+#!/bin/bash
+# sync-heartbeats.sh — Lightweight sync of heartbeats.json to dashboard KV.
+#
+# Pushes the structured heartbeats payload to /api/heartbeats (POST), which
+# stores it under the KV key "heartbeats". Safe to call from emit-heartbeat.sh
+# and the post-commit hook — fast, no side effects on other KV keys.
+#
+# Sibling of sync-nature.sh (which now syncs only the pointer-stub
+# Claude.Nature.md). Since session 575 the heartbeats live in heartbeats.md →
+# heartbeats.json; this is their dedicated fast path so the live dashboard's
+# HEARTBEATS frame updates on every heartbeat without a full session sync.
+#
+# Usage: ./scripts/sync-heartbeats.sh
+# Regenerate heartbeats.json first (extract-heartbeats.py) if stale.
+
+set -uo pipefail
+
+DIR="$(cd "$(dirname "$0")" && pwd)"
+PROJECT_DIR="$(cd "$DIR/.." && pwd)"
+LOGFILE="${PROJECT_DIR}/.sync-heartbeats.log"
+
+log_result() {
+    local line="$1" stamp
+    stamp="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+    printf '%s %s\n' "$stamp" "$line" >> "$LOGFILE" 2>/dev/null || true
+    if [ -f "$LOGFILE" ]; then
+        tail -n 200 "$LOGFILE" > "$LOGFILE.tmp" 2>/dev/null && mv "$LOGFILE.tmp" "$LOGFILE" 2>/dev/null || true
+    fi
+}
+
+# Narrow env load: only the two keys we need.
+if [ -f "$PROJECT_DIR/.env" ]; then
+    eval "$(grep -E '^PHYSPROOF_(DASH_URL|SYNC_KEY)=' "$PROJECT_DIR/.env" | sed 's/^/export /')" 2>/dev/null || true
+fi
+
+DASH_URL="${PHYSPROOF_DASH_URL:-}"
+SYNC_KEY="${PHYSPROOF_SYNC_KEY:-}"
+
+if [ -z "$DASH_URL" ] || [ -z "$SYNC_KEY" ]; then
+    log_result "SKIP missing-creds"
+    exit 0
+fi
+
+HB_FILE="$PROJECT_DIR/heartbeats.json"
+# Regenerate if missing so callers don't have to.
+if [ ! -f "$HB_FILE" ] && [ -f "$DIR/extract-heartbeats.py" ]; then
+    python3 "$DIR/extract-heartbeats.py" >/dev/null 2>&1 || true
+fi
+if [ ! -f "$HB_FILE" ]; then
+    log_result "SKIP no-heartbeats-json"
+    exit 0
+fi
+
+cd "$PROJECT_DIR"
+
+HDR_FILE="$(umask 077 && mktemp /tmp/physproof-hb-hdr-XXXXXX.txt)"
+trap 'rm -f "$HDR_FILE"' EXIT
+printf 'X-Sync-Key: %s\n' "$SYNC_KEY" > "$HDR_FILE"
+
+PAYLOAD_BYTES="$(wc -c < "$HB_FILE" | tr -d ' ')"
+
+# POST the heartbeats.json body verbatim; the worker stores it under KV
+# "heartbeats". Stream from file to sidestep argv limits on the ~1.2 MB payload.
+HTTP_CODE="$(curl -sS -X POST "${DASH_URL}/api/heartbeats" \
+    -H "Content-Type: application/json" \
+    -H @"$HDR_FILE" \
+    --data-binary @"$HB_FILE" \
+    --max-time 20 \
+    -o /dev/null \
+    -w '%{http_code}' 2>>"$LOGFILE.curlerr" || echo '')"
+
+if [ "$HTTP_CODE" = "200" ]; then
+    log_result "OK http=200 bytes=$PAYLOAD_BYTES"
+    echo "  heartbeats.json synced to dashboard ($PAYLOAD_BYTES bytes)"
+    exit 0
+else
+    curl_tail=""
+    if [ -f "$LOGFILE.curlerr" ]; then
+        curl_tail="$(tail -c 200 "$LOGFILE.curlerr" 2>/dev/null | tr '\n' ' ')"
+        rm -f "$LOGFILE.curlerr"
+    fi
+    log_result "FAIL http=${HTTP_CODE:-empty} bytes=$PAYLOAD_BYTES stderr=${curl_tail:-none}"
+    echo "  heartbeats.json sync failed (HTTP ${HTTP_CODE:-empty}, see $LOGFILE)" >&2
+    exit 1
+fi

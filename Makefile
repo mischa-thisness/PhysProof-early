@@ -213,9 +213,10 @@ supersession:
 	@echo ""
 	@echo "Phase 4/5: Dashboard regeneration (references + narratives + metrics)..."
 	@python3 scripts/scan-references.py 2>&1 | tail -1 | sed 's/^/  /'
-	@echo "  Regenerating node graph (paradigm-data) + experiment benchmark..."
+	@echo "  Regenerating node graph (paradigm-data) + experiment benchmark + heartbeats..."
 	@python3 scripts/extract-paradigm-data.py 2>&1 | tail -1 | sed 's/^/  /' || true
 	@python3 scripts/extract-experiment-benchmark.py 2>&1 | tail -1 | sed 's/^/  /' || true
+	@python3 scripts/extract-heartbeats.py 2>&1 | tail -1 | sed 's/^/  /' || true
 	@echo "  Generating AI narratives (this takes a few minutes)..."
 	@python3 scripts/generate-narratives.py 2>&1 | tail -3 | sed 's/^/  /'
 	@echo "  Generating mathematical papers (this takes a while)..."

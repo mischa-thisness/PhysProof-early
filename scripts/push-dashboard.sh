@@ -61,6 +61,12 @@ PAYLOAD_FILE=$(umask 077 && mktemp /tmp/physproof-sync-XXXXXX.json)
 CLEANUP_FILES="$PAYLOAD_FILE"
 trap 'rm -f $CLEANUP_FILES' EXIT
 
+# Regenerate heartbeats.json from heartbeats.md so the synced payload is fresh
+# (single source of truth; cheap). Non-fatal if the source is absent.
+if [ -f scripts/extract-heartbeats.py ] && [ -f heartbeats.md ]; then
+    python3 scripts/extract-heartbeats.py >/dev/null 2>&1 || true
+fi
+
 export PAYLOAD_FILE BUILD_STATUS GIT_HASH
 python3 <<'PYSCRIPT'
 import json, sys, os, subprocess
@@ -368,6 +374,14 @@ paradigm_data = None
 if os.path.isfile('.paradigm-data.json'):
     with open('.paradigm-data.json') as f:
         paradigm_data = json.load(f)
+
+# Heartbeats (session 575): structured Claude.Nature.md heartbeat reflections,
+# now their own source (heartbeats.md → heartbeats.json). Folded into the sync
+# payload so the dashboard HEARTBEATS frame + Nature view render from KV.
+heartbeats = None
+if os.path.isfile('heartbeats.json'):
+    with open('heartbeats.json') as f:
+        heartbeats = json.load(f)
 
 # ── OTS widget data (session 469, sub-journal yellow status card) ──
 # Surface OPERATION TRANQUIL STALLMAN state to the live view. Mirrors the
@@ -705,6 +719,7 @@ payload = {
     'narratives': narratives,
     'mathlib_imports': mathlib_imports,
     'paradigm_data': paradigm_data,
+    'heartbeats': heartbeats,
     'ots': ots,
     'lean_file_index': lean_file_index,
     'intelligence': intelligence if intelligence else None,

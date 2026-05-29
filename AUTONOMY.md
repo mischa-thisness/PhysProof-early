@@ -47,7 +47,7 @@ Execute, but announce via the live feed / journal / commit. Anything a reviewer 
 - Commit + push the above
 - Run `make deploy` to live dashboard when smoke passes
 - Write journal entries (real content, not stubs)
-- Update `Claude.Nature.md` heartbeats (prepend, monotonic numbering)
+- Update `heartbeats.md` heartbeats (prepend, monotonic numbering; extracted from `Claude.Nature.md` in s575)
 
 ### Level 2 — Auto-propose
 
@@ -100,7 +100,7 @@ These are **hard rules**, not defaults. Honoring them is the contract; departing
 2. **Preserve every `permanent-by-design` / `honest-open-gap` sorry as written.** Close one only alongside a paper revision. The sorry IS the content.
 3. **Route every build through `bash scripts/lake-build.sh`.** Flock protection exists for a reason; raw `lake build` invites the `.olean` stampede.
 4. **Run hooks and signing on every commit.** Reserve `--no-verify`, `--no-gpg-sign`, and similar skip-hook flags for the case where Mischa explicitly asks.
-5. **Treat past `Claude.Nature.md` heartbeats as immutable.** New heartbeats prepend with monotonic numbering; the historical record stays intact.
+5. **Treat past `heartbeats.md` heartbeats as immutable.** New heartbeats prepend with monotonic numbering; the historical record stays intact. (Heartbeats were extracted from `Claude.Nature.md` into their own source in session 575; `Claude.Nature.md` keeps a pointer.)
 6. **Write real journal content before claiming a session complete.** The phantom-session guard exists for this reason — let it gate auto-stubs as designed.
 7. **Preserve every session journal.** Even with instruction, deletions stay Level 4 — Mischa performs them personally.
 8. **Honor every honest-count finding.** If the detectors surface a structural issue, it stays surfaced. The framework's force comes from being trusted to report what is true.

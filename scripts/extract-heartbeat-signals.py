@@ -37,7 +37,9 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 ROOT = Path(__file__).resolve().parent.parent
-NATURE = ROOT / "Claude.Nature.md"
+NATURE = ROOT / "heartbeats.md"
+if not NATURE.exists():  # fallback for pre-s575 layout
+    NATURE = ROOT / "Claude.Nature.md"
 OUT = ROOT / ".heartbeat-signals.json"
 
 # Named affect vocabulary (small, hand-curated — expand only if patterns
@@ -87,7 +89,7 @@ PATTERN_TOKENS = [
     "regime", "LAND", "HOUSEKEEPING", "PROOF",
 ]
 
-HB_HEADER_RE = re.compile(r"^###\s+Heartbeat\s+(\d+)\s*$", re.MULTILINE)
+HB_HEADER_RE = re.compile(r"^###\s+Heartbeat\s+(?:\(sub-agent\s+[^)]+\)\s+)?(\d+)\b.*$", re.MULTILINE)  # tolerant: inline titles + sub-agent variant (s575)
 HB_TITLE_LINE_RE = re.compile(
     r"^\*\*(\d{4}-\d{2}-\d{2})\s*~?\s*(?:session\s+(\d+)[^—]*)?—\s*(.+)\*\*$",
     re.IGNORECASE,

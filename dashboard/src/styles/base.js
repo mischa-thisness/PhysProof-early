@@ -482,6 +482,35 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .main { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; height: 100%; overflow: hidden; position: relative; flex: 1; min-height: 0; }
 .left-col { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow: hidden; }
 .right-col { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow: hidden; }
+/* Left column reflow (s575): Session journal (top) stacked over the Heartbeats
+   frame (bottom ~quarter of the dashboard). Each scrolls internally; the page
+   never grows. */
+.left-col { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow: hidden; }
+.left-col > .journal-panel { flex: 1.4 1 0; }
+.heartbeats-panel { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; background: var(--bg1); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.hb-header { padding: 10px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: baseline; gap: 10px; position: sticky; top: 0; background: var(--bg1); z-index: 1; flex-shrink: 0; }
+.hb-title { font-size: 10px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: .06em; }
+.hb-count { font-size: 11px; font-weight: 700; color: var(--accent); }
+.hb-lastgen { font-size: 9px; color: var(--text3); margin-left: auto; white-space: nowrap; }
+.hb-haiku { padding: 7px 14px; font-size: 10.5px; font-style: italic; color: var(--cyan); border-bottom: 1px solid var(--border); background: var(--bg2); letter-spacing: .01em; flex-shrink: 0; }
+.hb-scroll { flex: 1 1 0; min-height: 0; overflow-y: auto; padding: 10px 12px; display: flex; flex-direction: column; gap: 10px; }
+.hb-scroll::-webkit-scrollbar { width: 4px; }
+.hb-scroll::-webkit-scrollbar-track { background: transparent; }
+.hb-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+.hb-loading { color: var(--text3); font-size: 10px; padding: 8px; }
+.hb-card { background: var(--bg2); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 3px; padding: 9px 11px; }
+.hb-card-latest { border-left-color: var(--cyan); }
+.hb-card-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 3px; }
+.hb-card-n { font-size: 10.5px; font-weight: 700; color: var(--accent); }
+.hb-card-latest .hb-card-n { color: var(--cyan); }
+.hb-card-date { font-size: 9px; color: var(--text3); font-variant-numeric: tabular-nums; }
+.hb-card-title { font-size: 11px; font-weight: 600; color: var(--text); line-height: 1.4; margin-bottom: 4px; }
+.hb-card-haiku { font-size: 10px; font-style: italic; color: var(--cyan); margin-bottom: 6px; }
+.hb-card-svg { background: var(--bg); border-radius: 4px; padding: 6px; margin: 6px 0; overflow-x: auto; max-width: 100%; }
+.hb-card-body { font-size: 10.5px; line-height: 1.55; color: var(--text-dim); }
+.hb-card-body p { margin: 4px 0; }
+.hb-card-body pre { font-size: 9.5px; overflow-x: auto; }
+.hb-card-body h2, .hb-card-body h3 { font-size: 10.5px; color: var(--text2); margin: 6px 0 2px; }
 
 /* Ant swarm animation removed */
 .journal-panel { display: flex; flex-direction: column; gap: 0; background: var(--bg1); border: 1px solid var(--border); border-radius: 8px; overflow-y: auto; min-height: 0; }

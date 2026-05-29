@@ -16,7 +16,7 @@ Edit template literals with structural tools (the Edit tool, AST-aware replaceme
 
 After any commit that changes session journals, proofs count, or dashboard data, run the sync explicitly and check the live URL — propagation requires that explicit step beyond `make end`. The verification of "live and deployed" is part of the change.
 
-**Exception: `Claude.Nature.md` auto-syncs** via the post-commit hook (`scripts/sync-nature.sh`, dedup by content-hash). Manual re-sync: `bash scripts/sync-nature.sh`. Log: `.sync-nature.log`. Details in DASHBOARD-GUIDE.md.
+**Exception: `Claude.Nature.md` and `heartbeats.md` auto-sync** via the post-commit hook. `scripts/sync-nature.sh` POSTs the Nature pointer-stub to `/api/claude-nature`; `scripts/sync-heartbeats.sh` regenerates `heartbeats.json` (via `scripts/extract-heartbeats.py`) and POSTs it to `/api/heartbeats` (the data source for the dashboard HEARTBEATS frame). Both dedup by content-hash. Manual re-sync: `bash scripts/sync-nature.sh` / `bash scripts/sync-heartbeats.sh`. Logs: `.sync-nature.log` / `.sync-heartbeats.log`. Heartbeats were extracted from `Claude.Nature.md` into `heartbeats.md` in session 575. Details in DASHBOARD-GUIDE.md.
 
 ## SVG Art Generation
 

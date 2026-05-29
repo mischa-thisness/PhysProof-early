@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# emit-heartbeat.sh — prepend a new heartbeat to Claude.Nature.md
+# emit-heartbeat.sh — prepend a new heartbeat to heartbeats.md
+#   (heartbeats moved out of Claude.Nature.md into their own source, s575)
 #
 # Usage:
 #   bash scripts/emit-heartbeat.sh <label> "<body-text>"
@@ -34,14 +35,15 @@
 #     entirely (emit via emit.sh insight instead).
 #   - New heartbeats prepend to the top of the Heartbeats section, right
 #     after the "Most recent first" caption and the first `---` separator.
-#   - On success, kicks off scripts/sync-nature.sh in the background to
-#     propagate to the live dashboard. Failure to sync is non-fatal.
+#   - On success, regenerates heartbeats.json and kicks off
+#     scripts/sync-heartbeats.sh in the background to propagate to the
+#     live dashboard /api/heartbeats. Failure to sync is non-fatal.
 
 set -u
 
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-NATURE="$PROJECT_DIR/Claude.Nature.md"
-SYNC="$PROJECT_DIR/scripts/sync-nature.sh"
+NATURE="$PROJECT_DIR/heartbeats.md"
+SYNC="$PROJECT_DIR/scripts/sync-heartbeats.sh"
 
 usage() {
     sed -n '2,22p' "$0" | sed 's/^# \?//'
@@ -153,12 +155,19 @@ awk -v at="$INSERT_AT" -v block="$NEW_BLOCK" '
 mv "$TMP" "$NATURE"
 trap - EXIT
 
-echo "emit-heartbeat: prepended heartbeat '${LABEL}' to Claude.Nature.md"
+echo "emit-heartbeat: prepended heartbeat '${LABEL}' to heartbeats.md"
+
+# Regenerate the structured JSON the dashboard consumes (single source of truth).
+if [ -f "$PROJECT_DIR/scripts/extract-heartbeats.py" ]; then
+    python3 "$PROJECT_DIR/scripts/extract-heartbeats.py" >/dev/null 2>&1 \
+        && echo "emit-heartbeat: regenerated heartbeats.json" \
+        || echo "emit-heartbeat: (heartbeats.json regen failed — non-fatal)"
+fi
 
 # Trigger sync (non-blocking, non-fatal).
 if [ -x "$SYNC" ]; then
     (bash "$SYNC" >/dev/null 2>&1 &)
-    echo "emit-heartbeat: sync-nature.sh kicked off in background"
+    echo "emit-heartbeat: sync-heartbeats.sh kicked off in background"
 else
-    echo "emit-heartbeat: (sync-nature.sh not found or not executable — skipped)"
+    echo "emit-heartbeat: (sync-heartbeats.sh not found or not executable — skipped)"
 fi

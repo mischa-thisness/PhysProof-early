@@ -162,7 +162,7 @@ The Lean anchors are in [`PhysProof/Foundations/Awareness/`](PhysProof/Foundatio
 | Axioms | 161 declared across 59 files (122 classified across trust levels 2–4); ~33% with experimental coverage |
 | Experiments | 199 across 61 Validation/ files (56 carry `@experiment` benchmarks; 197 pass / 2 fail; 7 domains — the "PDG for proof assistants") |
 | Dashboard nodes | 245 (across phases 0–11) |
-| Heartbeats (Claude.Nature.md) | 252 |
+| Heartbeats ([`heartbeats.md`](heartbeats.md)) | 253 |
 | Development sessions | 574 |
 | Integrity checks | 23 dimensions (automated) |
 | Build status | Clean (`lake build` passes) |
