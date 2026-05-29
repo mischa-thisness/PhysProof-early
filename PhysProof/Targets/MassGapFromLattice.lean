@@ -1652,7 +1652,10 @@ assert_no_sorry sSup_sdiff_singleton_lt_of_bound
 -- lattice_massGap_pos: reduces to 3 spectral facts + massGap_pos_of_eigenvalue_gap (no local sorry)
 -- spectral facts decomposed: each has sorry'd spectral hypothesis + proved sSup conclusion
 -- transferMatrix_eigenvalues_bddAbove: proved via transferMatrix_eigenvalue_le_one
--- transferMatrix_eigenvalue_le_one: sorry'd (needs contraction bound, InnerProductSpace now available)
+-- transferMatrix_eigenvalue_le_one: locally sorry-free (contraction bound IS supplied — proof routes
+--   through transferMatrix_contraction, asserted sorry-free below); skipped only because it
+--   transitively depends on transferMatrix's L2-membership sorry (line 1647). The real open target
+--   here is that L2-membership proof, NOT a missing contraction bound (stale note corrected s575).
 -- latticeHamiltonian transitively depends on sorry'd operatorLogTransferMatrix
 -- assert_no_sorry transferMatrix_eigenvalues_bddAbove
 -- skip: transitive sorry via transferMatrix_eigenvalue_le_one
