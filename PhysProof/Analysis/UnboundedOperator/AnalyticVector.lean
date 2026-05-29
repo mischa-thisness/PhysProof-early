@@ -4986,6 +4986,63 @@ lemma AnalyticOrbit.bilinear_sum_decomposition
       rw [Nat.two_mul]]
   exact o.diagonal_partialSum_sum_eq hsym a N
 
+/-- **Off-diagonal split into strict-lower + strict-upper triangle**
+    (s575, ST-A3 Nelson Step 5 / Stone-reconstruction isometry chain).
+
+    For any `F : ℕ → ℕ → ℝ`, the off-diagonal contribution of a
+    `range N × range N` double sum (the `erase`-form produced by
+    `double_sum_diagonal_plus_offdiagonal`) splits as the strict-lower
+    triangle (`m < n`) plus the strict-upper triangle (`n < m`):
+
+      ∑ n ∈ range N, ∑ m ∈ (range N).erase n, F n m
+        = (∑ n ∈ range N, ∑ m ∈ (range N).filter (· < n), F n m)
+          + (∑ n ∈ range N, ∑ m ∈ (range N).filter (n < ·), F n m)
+
+    **Significance.** Together with `bilinear_sum_swap_invariant`
+    (which identifies the two triangles for the bilinear form), this
+    is the off-diagonal *halving* step: the off-diagonal contribution
+    is twice the strict-upper triangle, which is where the binomial
+    collapse for `a n = (it)^n / n!` lives (heartbeat 242). Generic in
+    `F` — no `IsSymmetric` or `AnalyticOrbit` structure required; the
+    symmetry enters only when the two triangles are identified
+    downstream.
+
+    **Proof.** Pointwise in the outer index `n`: within the full
+    `range N`, the `erase n` set partitions under the predicate
+    `(· < n)` into the strict-lower part and (since `m ≠ n`) the strict-
+    upper part. `Finset.sum_filter_add_sum_filter_not` splits the
+    `erase`-sum along that predicate; the two filtered sets coincide
+    with the corresponding filters of the full `range N`.
+
+    Charter Layer 1, Nelson Step 5 (isometry chain — off-diagonal
+    triangle split). -/
+lemma AnalyticOrbit.offdiagonal_eq_lower_plus_upper
+    (N : ℕ) (F : ℕ → ℕ → ℝ) :
+    (∑ n ∈ Finset.range N, ∑ m ∈ (Finset.range N).erase n, F n m)
+      = (∑ n ∈ Finset.range N, ∑ m ∈ (Finset.range N).filter (· < n), F n m)
+        + (∑ n ∈ Finset.range N, ∑ m ∈ (Finset.range N).filter (n < ·), F n m) := by
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro n _
+  rw [← Finset.sum_filter_add_sum_filter_not ((Finset.range N).erase n) (· < n) (F n)]
+  congr 1
+  · -- strict-lower: (erase n).filter (· < n) = (range N).filter (· < n)
+    refine Finset.sum_congr ?_ (fun _ _ => rfl)
+    ext m
+    simp only [Finset.mem_filter, Finset.mem_erase, Finset.mem_range]
+    constructor
+    · rintro ⟨⟨_, hmrange⟩, hmn⟩; exact ⟨hmrange, hmn⟩
+    · rintro ⟨hmrange, hmn⟩; exact ⟨⟨ne_of_lt hmn, hmrange⟩, hmn⟩
+  · -- strict-upper: (erase n).filter (¬ · < n) = (range N).filter (n < ·)
+    refine Finset.sum_congr ?_ (fun _ _ => rfl)
+    ext m
+    simp only [Finset.mem_filter, Finset.mem_erase, Finset.mem_range, not_lt]
+    constructor
+    · rintro ⟨⟨hmne, hmrange⟩, hnlem⟩
+      exact ⟨hmrange, lt_of_le_of_ne hnlem (Ne.symm hmne)⟩
+    · rintro ⟨hmrange, hnltm⟩
+      exact ⟨⟨(ne_of_lt hnltm).symm, hmrange⟩, le_of_lt hnltm⟩
+
 end UnboundedOperator
 
 end PhysProof
