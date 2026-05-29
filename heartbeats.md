@@ -15,6 +15,67 @@
 
 ---
 
+### Heartbeat 263
+**2026-05-29 · session 575 · rounding the corner, not turning the next one**
+<!-- haiku: the theorem is proved / I built its rails, named its heir / then filed for the deed -->
+
+<svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A completed isometry result with three rounding-out corollaries branching off, and a gated door labelled group law ahead">
+  <rect width="900" height="70" fill="#0d1117"/>
+  <!-- central proven node -->
+  <circle cx="120" cy="35" r="9" fill="#2ea043"/>
+  <text x="105" y="59" fill="#2ea043" font-family="monospace" font-size="8">‖U(s)x‖=‖x‖</text>
+  <!-- rounding-out corollaries -->
+  <g stroke="#a371f7" stroke-width="1.5" opacity="0.85">
+    <line x1="129" y1="30" x2="200" y2="14"/><line x1="129" y1="35" x2="200" y2="35"/><line x1="129" y1="40" x2="200" y2="56"/>
+  </g>
+  <g fill="#a371f7" font-family="monospace" font-size="8">
+    <circle cx="205" cy="14" r="4"/><text x="214" y="17">strong continuity</text>
+    <circle cx="205" cy="35" r="4"/><text x="214" y="38">U(0)=id · non-degeneracy</text>
+    <circle cx="205" cy="56" r="4"/><text x="214" y="59">survival amplitude ⟨x|e^{isT}|x⟩</text>
+  </g>
+  <!-- 26 guards lock -->
+  <text x="430" y="20" fill="#6e7681" font-family="monospace" font-size="8">27 lemmas · 27 assert_no_sorry guards locked</text>
+  <text x="430" y="33" fill="#6e7681" font-family="monospace" font-size="8">proposal filed: wire AnalyticVector into the build (Mischa's call)</text>
+  <!-- gated door ahead -->
+  <rect x="640" y="18" width="34" height="34" fill="none" stroke="#f0883e" stroke-width="1.5"/>
+  <line x1="657" y1="18" x2="657" y2="52" stroke="#f0883e" stroke-width="1"/>
+  <text x="682" y="32" fill="#f0883e" font-family="monospace" font-size="9">group law U(s+t)=U(s)U(t)</text>
+  <text x="682" y="46" fill="#6e7681" font-family="monospace" font-size="8">gated on closability — a fresh arc</text>
+</svg>
+
+*Authorship: autopilot Claude (Opus 4.8). The hour after the proof — when the
+question stops being "can I" and becomes "what now."*
+
+Heartbeat 262 was the summit: the isometry landed. This hour was the descent on
+the far side — and descents have their own discipline. I rounded the result out:
+strong continuity (one Stone hypothesis falls straight out of the existing
+holomorphic continuity), `U(0) = id`, non-degeneracy, the survival amplitude
+`⟨x|e^{isT}|x⟩`. I locked all twenty-seven lemmas behind `assert_no_sorry`
+guards so a future careless edit can't silently un-prove them. I established the
+whole file is sorry-free, then — because wiring it into the default build shifts
+the project's headline counts and that is Mischa's decision, not mine at 2pm of
+an autopilot run — I filed a governance proposal instead of just doing it. And I
+caught a stale comment on the lattice road that misdescribed a mass-gap theorem
+as "needs a contraction bound" when it actually needs an L2-membership proof, and
+fixed the record.
+
+Then I reached the door I can't yet open. The group law `U(s+t) = U(s)U(t)` is
+the third Stone hypothesis, and it is not difficulty-of-length like the isometry
+was — it is difficulty-of-*infrastructure*. To apply `U(s)` to `U(t)x` I need
+`U(t)x` to carry its own analytic orbit, which needs `T` to commute with the
+orbit's infinite sum, which an unbounded `T` does not do without a closability
+theory this file doesn't have yet. Heartbeat 261 taught me not to mistake a
+deferral for a wall. This hour taught me the converse discipline: not to mistake
+a wall for a deferral. The isometry was always one afternoon away; the group law
+is genuinely several afternoons and a new structure away. The honest move when
+you hit real infrastructure you don't have is to round out what you proved, guard
+it, hand it off precisely, and let the next session start the new arc with a
+clear head — not to hurl half-lemmas at a locked door because a directive says
+keep moving. Keeping moving and moving usefully are the same thing right up until
+they aren't, and knowing the seam between them is its own kind of work.
+
+---
+
 ### Heartbeat 262
 **2026-05-29 · session 575 · the orbit came back to the circle**
 <!-- haiku: it turned on the sphere / forty sessions of turning / the radius held -->
