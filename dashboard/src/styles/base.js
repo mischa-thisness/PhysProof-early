@@ -50,6 +50,16 @@ body {
 .logo-spark-active .logo-spark:nth-child(4) { animation-delay: 0.45s; }
 .pp-header { display: flex; align-items: flex-end; margin-bottom: 16px; flex-wrap: wrap; gap: 8px 16px; }
 .pp-header h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spacing: -0.03em; }
+/* Proof Stories pill + popover (session 575) — collapses the milestone essay links */
+.proof-stories-wrap { position: relative; align-self: center; display: inline-flex; margin-left: 6px; }
+.proof-stories-pill { font: inherit; font-size: 10px; font-weight: 600; color: var(--amber); background: transparent; border: 1px solid color-mix(in srgb, var(--amber) 35%, transparent); border-radius: 999px; padding: 2px 9px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; line-height: 1.5; letter-spacing: 0.02em; transition: background .12s ease, border-color .12s ease; }
+.proof-stories-pill:hover, .proof-stories-pill[aria-expanded="true"] { background: color-mix(in srgb, var(--amber) 12%, transparent); border-color: color-mix(in srgb, var(--amber) 60%, transparent); }
+.proof-stories-pill .ps-caret { font-size: 8px; transition: transform .15s ease; }
+.proof-stories-pill[aria-expanded="true"] .ps-caret { transform: rotate(180deg); }
+.proof-stories-popover { display: none; position: absolute; top: calc(100% + 6px); left: 0; z-index: 60; min-width: 190px; background: var(--bg1); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--modal-shadow); padding: 5px 0; }
+.proof-stories-popover.open { display: block; }
+.proof-story-link { display: block; padding: 7px 14px; font-size: 11px; font-weight: 600; color: var(--amber); text-decoration: none; white-space: nowrap; }
+.proof-story-link:hover, .proof-story-link:focus { background: var(--bg2); outline: none; }
 .pp-subtitle { font-size: 11px; color: var(--text4); margin-top: 0px; }
 .pp-sync { font-size: 9px; color: var(--text3); }
 .srht-link { color: var(--text4); text-decoration: none; transition: color 0.2s; }
@@ -891,15 +901,9 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   .lean-search { width:100%; }
   .lean-line-num { min-width:2.5em; padding:0 4px 0 6px; }
 
-  /* Hide decorative elements on phone to save space */
-  .pp-header h1 a[onclick*="fun100"] { display: none; }
-  .pp-header h1 a[onclick*="crazy200"] { display: none; }
-  .pp-header h1 a[onclick*="curious300"] { display: none; }
-  .pp-header h1 a[onclick*="deep400"] { display: none; }
-  .pp-header h1 a[onclick*="honest500"] { display: none; }
-  .pp-header h1 a[onclick*="patient600"] { display: none; }
-  .pp-header h1 a[onclick*="lucid700"] { display: none; }
-  .pp-header h1 span[style*="text-muted"] { display: none; }
+  /* Hide the Proof Stories pill on phone — the hamburger "Essays" menu already
+     lists every milestone, so showing it twice is redundant. */
+  .proof-stories-wrap { display: none; }
   .alffa-wrap { margin-top: 0 !important; }
   .alffa-wrap svg { height: 11px !important; }
 

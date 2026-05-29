@@ -4099,6 +4099,15 @@ function renderHeader() {
 
   document.getElementById('header').innerHTML = renderHeaderHtml(navHtml);
 
+  // Keep the Proof Stories pill count in sync with however many milestone
+  // links actually exist, so adding a future 900-Done just works (no header
+  // edit, no stale "(8)").
+  try {
+    var _psLinks = document.querySelectorAll('#proof-stories-popover .proof-story-link').length;
+    var _psCountEl = document.getElementById('proof-stories-count');
+    if (_psCountEl && _psLinks) _psCountEl.textContent = '(' + _psLinks + ')';
+  } catch (e) {}
+
   // Restore Claude.Nature badge state after innerHTML wipe
   if (claudeNatureMeta) { try { updateClaudeNatureBadge(); } catch(e) {} }
 
@@ -4433,6 +4442,43 @@ function initMobileMenu() {
   });
 }
 
+// Proof Stories popover (session 575) — collapses the per-100-proof milestone
+// essay links behind one compact header pill so they stop crowding the title
+// row (and so future milestones never re-bloat it). Reuses the dismiss-on-
+// outside-click idiom from the bottom-tab "More" menu. Document-level listeners
+// are attached only while the popover is open and removed on close, so this
+// adds no per-render listener leak (cf. the addEventListener NOTE in this file).
+function toggleProofStories(pill) {
+  var pop = document.getElementById('proof-stories-popover');
+  if (!pop) return;
+  if (pop.classList.contains('open')) { closeProofStories(); return; }
+  pop.classList.add('open');
+  if (pill) pill.setAttribute('aria-expanded', 'true');
+  function dismiss(ev) {
+    // The pill's own onclick handles toggling; ignore clicks on it here so we
+    // don't immediately re-close what the pill just opened.
+    if (ev && pill && pill.contains(ev.target)) return;
+    closeProofStories();
+  }
+  function escDismiss(ev) { if (ev.key === 'Escape') closeProofStories(); }
+  window._psDismiss = dismiss;
+  window._psEsc = escDismiss;
+  // Defer so the opening click doesn't trip the dismiss handler.
+  setTimeout(function() {
+    document.addEventListener('click', dismiss);
+    document.addEventListener('keydown', escDismiss);
+  }, 0);
+}
+
+function closeProofStories() {
+  var pop = document.getElementById('proof-stories-popover');
+  var pill = document.getElementById('proof-stories-pill');
+  if (pop) pop.classList.remove('open');
+  if (pill) pill.setAttribute('aria-expanded', 'false');
+  if (window._psDismiss) { document.removeEventListener('click', window._psDismiss); window._psDismiss = null; }
+  if (window._psEsc) { document.removeEventListener('keydown', window._psEsc); window._psEsc = null; }
+}
+
 function renderHeaderHtml(navHtml) {
   return '<div class="pp-header">'
     + '<div class="pp-header-left" style="display:flex;align-items:flex-start;gap:14px;flex:1 1 0;min-width:0">'
@@ -4451,7 +4497,7 @@ function renderHeaderHtml(navHtml) {
     + '<a href="#" onclick="loadReadme();openModal(&apos;readme-modal&apos;,this);return false" title="View project README" style="position:absolute;top:2px;left:132px;text-decoration:none;font-size:9px;font-weight:600;letter-spacing:0.5px;color:var(--text4);white-space:nowrap">README</a>'
     + '</div>'
     + '<div class="pp-header-title" style="margin-top:22px;margin-left:-12px;display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;min-width:0;flex:1 1 0">'
-    + '<h1 style="display:flex;align-items:flex-start;gap:2px"><a href="#" onclick="openLeanFile(&apos;PhysProof.lean&apos;);return false" title="View root import file" style="color:inherit;text-decoration:none">PhysProof</a><span class="alffa-wrap" id="alffa-wrap" style="margin-top:-2px">${ALFFA_SVG}</span> <a href="#" onclick="loadFun100();openModal(&apos;fun100-modal&apos;,this);return false" title="First 100 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;margin-left:6px;align-self:center">Fun\u2011100\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadCrazy200();openModal(&apos;crazy200-modal&apos;,this);return false" title="First 200 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Crazy\u2011200\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadCurious300();openModal(&apos;curious300-modal&apos;,this);return false" title="First 300 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Curious\u2011300\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadDeep400();openModal(&apos;deep400-modal&apos;,this);return false" title="First 400 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Deep\u2011400\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadHonest500();openModal(&apos;honest500-modal&apos;,this);return false" title="First 500 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Honest\u2011500\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadPatient600();openModal(&apos;patient600-modal&apos;,this);return false" title="First 600 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Patient\u2011600\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadLucid700();openModal(&apos;lucid700-modal&apos;,this);return false" title="First 700 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Lucid\u2011700\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadBuilding800();openModal(&apos;building800-modal&apos;,this);return false" title="First 800 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Building\u2011800\u2011Done</a></h1>'
+    + '<h1 style="display:flex;align-items:flex-start;gap:2px"><a href="#" onclick="openLeanFile(&apos;PhysProof.lean&apos;);return false" title="View root import file" style="color:inherit;text-decoration:none">PhysProof</a><span class="alffa-wrap" id="alffa-wrap" style="margin-top:-2px">${ALFFA_SVG}</span> <span class="proof-stories-wrap"><button type="button" class="proof-stories-pill" id="proof-stories-pill" aria-haspopup="true" aria-expanded="false" onclick="toggleProofStories(this);return false" title="Milestone essays \u2014 the project told in 100-proof eras">\ud83d\udcd6 Proof Stories <span id="proof-stories-count">(8)</span> <span class="ps-caret">\u25be</span></button><div class="proof-stories-popover" id="proof-stories-popover" role="menu"><a href="#" class="proof-story-link" role="menuitem" onclick="loadBuilding800();openModal(&apos;building800-modal&apos;,this);closeProofStories();return false" title="First 800 proofs completed">Building\u2011800\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadLucid700();openModal(&apos;lucid700-modal&apos;,this);closeProofStories();return false" title="First 700 proofs completed">Lucid\u2011700\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadPatient600();openModal(&apos;patient600-modal&apos;,this);closeProofStories();return false" title="First 600 proofs completed">Patient\u2011600\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadHonest500();openModal(&apos;honest500-modal&apos;,this);closeProofStories();return false" title="First 500 proofs completed">Honest\u2011500\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadDeep400();openModal(&apos;deep400-modal&apos;,this);closeProofStories();return false" title="First 400 proofs completed">Deep\u2011400\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadCurious300();openModal(&apos;curious300-modal&apos;,this);closeProofStories();return false" title="First 300 proofs completed">Curious\u2011300\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadCrazy200();openModal(&apos;crazy200-modal&apos;,this);closeProofStories();return false" title="First 200 proofs completed">Crazy\u2011200\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadFun100();openModal(&apos;fun100-modal&apos;,this);closeProofStories();return false" title="First 100 proofs completed">Fun\u2011100\u2011Done</a></div></span></h1>'
     + '<div class="pp-subtitle">Formalizing foundational physics in <a href="#" onclick="openModal(&apos;wheeler-essay-modal&apos;,this);return false" title="Wheeler&apos;s \\u0022It from Bit\\u0022 and computational type theory" style="color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--text3)">computational</a> type theory <span class="strachey-wrap" id="strachey-wrap"><span class="strachey-dots">&middot;&middot;&middot;</span><div class="strachey-tooltip" id="strachey-tooltip"><button class="tooltip-close" id="strachey-tooltip-close" aria-label="Close">&times;</button>&ldquo;It has long been my personal view that the separation of practical and theoretical work is artificial and injurious. Much of the practical work done in computing, both in software and in hardware design, is unsound and clumsy because the people who do it have not any clear understanding of the fundamental design principles of their work. Most of the abstract mathematical and theoretical work is sterile because it has no point of contact with real computing. One of the central aims of the Programming Research Group as a teaching and research group has been to set up an atmosphere in which this separation cannot happen.&rdquo;<div class="strachey-attr">&mdash; <a href="https://www.cs.ox.ac.uk/activities/concurrency/courses/stracheys.html" target="_blank" rel="noopener noreferrer">Christopher Strachey</a></div></div></span> toward a tractable, constructive <span class="itfrombit-trigger" id="itfrombit-trigger" style="cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--amber)" title="The Living Proof: click to see how this project demonstrates It from Bit">\\u201cit from bit\\u201d</span><span style="color:var(--text-muted);margin:0 8px">|</span><a href="/awareness" target="_blank" rel="noopener" title="The Participatory Proof — a formal scaffolding for digital machine awareness (paper, April 2026)" style="color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--text3)">The Participatory Proof</a><span style="color:var(--text-muted);margin:0 8px">|</span><a href="/in-verse" target="_blank" rel="noopener" title="The In-Verse Elephant, Compiled — local-to-global failure as a machine-checkable taxonomy, in reply to Curt Jaimungal (paper, April 2026)" style="color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--text3)">The In-Verse Elephant</a></div>'
     + '<div id="stats-inline" role="status" aria-live="polite" aria-atomic="false" aria-label="Project metrics"></div>'
     + '</div>'

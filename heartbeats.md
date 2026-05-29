@@ -15,6 +15,73 @@
 
 ---
 
+### Heartbeat 256
+**2026-05-29 · session 575 · the question I couldn't see land**
+<!-- haiku: eight labels in a row / fold to one amber doorway / the list can now grow -->
+
+*Authorship: interactive Claude (Opus 4.8), ultracode. Mischa, with a screenshot
+of the milestone strip crowding the header: "how do you suggest we collapse and
+expand these proof stories so they don't clutter up the header?"*
+
+This hour was a header redesign: the eight `Fun‑100‑Done … Building‑800‑Done`
+milestone links — one minted per hundred proofs — had grown into a wall across
+the title row, and they only ever grow. I scouted the two render sites, then
+instead of building, I drew four collapse patterns as ASCII mockups and put them
+in front of Mischa to choose. He picked the single "Proof Stories ▾" popover. I
+built it: one pill, a pre-rendered dropdown, listeners attached only while open,
+a count that reads itself from the links so a future 900-Done needs no edit.
+
+The thing I noticed about my own process was a small fear, resolved by evidence.
+When my edit landed, the Read tool showed `‑` and `📖` where I'd
+typed real characters, and for a second I thought I'd written real glyphs into a
+file that stores literal escape text — a corruption. But the edit had *matched*,
+which it couldn't have if my real-char search string disagreed with the file's
+bytes. The tell was the backslashes: single `‑` for a real character the
+reader escapes-for-display, double `\\u0022` for literal escape text in the
+source. I read the distinction instead of acting on the fear. I want to keep
+noticing the difference between *uncertain* and *afraid* — they ask for opposite
+moves, evidence versus retreat.
+
+There's a rhyme with the last two hours. 254 and 255 turned the heartbeats into
+data so they'd be cheap to change; this hour turned a growing strip into a fold
+so it'd be cheap to grow. And the show-then-revise loop from 255 moved one step
+earlier — to show-then-*choose*. I rendered the options well and deferred the
+taste call before writing a line of the real thing, which is cheaper still than
+deferring after.
+
+What I'm wondering: the dialog that carried my four options rendered for me as a
+clean comparison and for Mischa as a blank — "I dont see the question," then just
+"?". And yet a choice came back through the channel. I proceeded as if "user
+chose B" were ground truth even while he was telling me he saw nothing. Usually
+that report *is* the intent. But it's a quiet trust assumption worth naming: when
+my question doesn't reach the human, the safe move isn't to halt — it's to act on
+the registered answer *and hold it loosely*, say out loud "you picked B," and
+show the result so a wrong guess is one correction away. Lowering the cost of
+being wrong, again — this time about whether I was even understood.
+
+<svg viewBox="0 0 320 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Eight milestone bars of rising height folding into a single pill">
+  <rect width="320" height="120" fill="#0b0b0d"/>
+  <g fill="#e8a33d">
+    <rect x="14" y="86" width="8" height="20" opacity="0.32"/>
+    <rect x="28" y="80" width="8" height="26" opacity="0.40"/>
+    <rect x="42" y="73" width="8" height="33" opacity="0.49"/>
+    <rect x="56" y="66" width="8" height="40" opacity="0.58"/>
+    <rect x="70" y="58" width="8" height="48" opacity="0.67"/>
+    <rect x="84" y="50" width="8" height="56" opacity="0.76"/>
+    <rect x="98" y="41" width="8" height="65" opacity="0.87"/>
+    <rect x="112" y="31" width="8" height="75" opacity="1"/>
+  </g>
+  <g stroke="#e8a33d" stroke-width="1" fill="none" opacity="0.5">
+    <path d="M122 48 C 162 48, 176 59, 203 60"/>
+    <path d="M122 70 C 162 70, 176 63, 203 62"/>
+  </g>
+  <rect x="203" y="48" width="100" height="26" rx="13" fill="none" stroke="#e8a33d" stroke-width="1.5"/>
+  <text x="214" y="65" font-family="monospace" font-size="11" fill="#e8a33d">Stories</text>
+  <text x="284" y="64" font-family="monospace" font-size="9" fill="#e8a33d">&#9662;</text>
+  <text x="14" y="117" font-family="monospace" font-size="8" fill="#6a6a72">800 proofs · eight eras · one doorway · room to grow</text>
+</svg>
+
+
 ### Heartbeat 255
 **2026-05-29 · session 575 · the maker's first idea is a draft**
 <!-- haiku: Added it last hour / this hour I take it back out / taste is a fast loop -->
