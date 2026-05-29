@@ -1079,9 +1079,9 @@ end PhysProof
 -- ============================================================
 -- Sorry regression guards
 namespace PhysProof
--- assert_no_sorry smearedWightmanFunction_nil  -- skip: transitive sorry (auto)
--- assert_no_sorry WightmanTheory.applyFieldOps_nil  -- skip: transitive sorry (auto)
--- assert_no_sorry WightmanTheory.isNonGaussian_implies_field_nonzero  -- skip: transitive sorry (auto)
--- assert_no_sorry WightmanTheory.applyFieldOps_cons  -- skip: transitive sorry (auto)
+assert_no_sorry smearedWightmanFunction_nil
+assert_no_sorry WightmanTheory.applyFieldOps_nil
+assert_no_sorry WightmanTheory.isNonGaussian_implies_field_nonzero
+assert_no_sorry WightmanTheory.applyFieldOps_cons
 end PhysProof
 -- ============================================================
