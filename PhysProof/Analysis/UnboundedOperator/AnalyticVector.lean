@@ -6666,6 +6666,31 @@ example (x : H) (s : ℝ) (hs : |s| < 1) :
     ‖(trivialZeroOrbit x).expOrbit (Complex.I * (s : ℂ))‖ = ‖x‖ :=
   (trivialZeroOrbit x).norm_expOrbit_unitary trivialZeroOperator_isSymmetric s hs
 
+/-- **Non-vacuity witness for the glued evolution's domain.** Every vector `x`
+    of `H` lies in the radius-union domain of `candidateU_global` for the zero
+    operator at any imaginary parameter `i·s` with `|s| < 1` — witnessed by the
+    trivial orbit (radius `1`). Confirms the Stage-4 step-1 domain is not the
+    trivial `{0}` submodule: the gluing genuinely captures vectors. -/
+example (x : H) (s : ℝ) (hs : |s| < 1) :
+    x ∈ (candidateU_global (trivialZeroOperator (H := H))
+      (Complex.I * (s : ℂ))).domain := by
+  rw [mem_domain_candidateU_global]
+  refine ⟨1, one_pos, ?_, ⟨trivialZeroOrbit x, le_refl (1 : ℝ)⟩⟩
+  rw [norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs]
+  exact hs
+
+/-- **End-to-end instantiation of the operator-level isometry.** On the zero
+    operator (`U(s) = e^{is·0} = id`), the glued `candidateU_global`'s
+    norm-preservation `candidateU_global_norm_imag_eq` instantiates concretely
+    for every domain element — a kernel-checked exercise of the full Stage-4
+    step-1 chain (gluing + `sSup_apply` + lifted isometry) on a real operator. -/
+example (s : ℝ)
+    (v : (candidateU_global (trivialZeroOperator (H := H)) (Complex.I * (s : ℂ))).domain) :
+    ‖candidateU_global (trivialZeroOperator (H := H)) (Complex.I * (s : ℂ)) v‖
+      = ‖(v : H)‖ :=
+  candidateU_global_norm_imag_eq (trivialZeroOperator (H := H))
+    trivialZeroOperator_isSymmetric s v.property
+
 end UnboundedOperator
 
 end PhysProof
