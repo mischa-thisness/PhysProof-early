@@ -279,7 +279,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-30T15:24:58-06:00 -->
+<!-- Last updated: 2026-05-30T16:55:07-06:00 -->
 
 ## Current Project State
 
@@ -309,15 +309,14 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       576 sessions
+       577 sessions
 
 ### Next Priority
-1. **Assemble the strongly-continuous one-parameter unitary group object**
-   from the three landed hypotheses (identity + isometry + strong
-   continuity + group law) — the direct input to Stone reconstruction
-   (Nelson Step 5 → Step 4 closure).
-2. **Promote `closedOp_mem_graph_of_seq_tendsto`** to
-   `UnboundedOperator/Basic.lean` (its docstring TODO — general, not
-   orbit-specific).
-3. **Charter Layer 7** remains the honest path for
-   `horizontalLift_exists_unconditional`: re-type the bund
+1. **Stage 4, step 1:** define `U(i·s)` on the radius-union
+   `⋃_{R>0} uniformAnalyticSubmodule T R hR` as a single coherent LinearMap,
+   gluing the per-R maps via `candidateU_LinearMap_compatible`.
+2. **Stage 4, step 2:** extend the resulting `LinearIsometry` to the
+   closure (all of `H`, given dense analytic vectors) via the BLT theorem
+   / `LinearIsometry` completion.
+3. **Stage 4, step 3:** the group law `U(s+t) = U(s) U(t)` on the
+   extension (the s576 orbit group law lifts once the op

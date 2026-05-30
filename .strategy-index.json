@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-30T15:24:34.892278",
+  "generated": "2026-05-30T16:54:44.385141",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -17564,6 +17564,46 @@
       "session": 576,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked:** the orbit\u2192operator reduction was clean once the core-membership",
+      "session": 577,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't (gotcha):** my first placement put the operator-isometry lemma",
+      "session": 577,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*after* `norm_expOrbit_unitary`, in the s576 group-law section.",
+      "session": 577,
+      "heading": "What worked",
+      "sorry_refs": [
+        "norm_expOrbit_unitary"
+      ]
+    },
+    {
+      "description": "**Forward-reference ordering in a monolithic file.** In a 6500-line",
+      "session": 577,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`LinearIsometry` from a norm-preservation lemma.** Build the structure",
+      "session": 577,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "LinearIsometry"
+      ]
+    },
+    {
+      "description": "Heartbeat 278 wrote itself into the session: I had warned against",
+      "session": 577,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -19961,6 +20001,11 @@
       "type": "pattern",
       "context": "worktree_recon_build",
       "description": "Ultracode pattern that paid off: a worktree recon agent classified the blocked #1 target (saving a doomed effort ladder), and a worktree proof-builder ground the HARD 2-D summability lemma against its own isolated build. Applied its verified output by diffing worktree-vs-main (single clean insertion"
+    },
+    {
+      "type": "strategy",
+      "context": "session_577",
+      "description": "session 577: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -24347,10 +24392,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2489,
+    "journal_insights": 2495,
     "successful_attempts": 304,
     "failed_attempts": 34,
-    "activity_events": 5,
+    "activity_events": 6,
     "effectiveness_scored": 291
   },
   "by_module": {

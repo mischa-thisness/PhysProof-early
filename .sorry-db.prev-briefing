@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-30T14:39:03.471867",
+  "generated": "2026-05-30T16:39:33.099091",
   "stats": {
     "total": 11,
     "total_sorry_tokens": 11,
@@ -17493,9 +17493,9 @@
         "digital_physics",
         "gauge_transform"
       ],
-      "attempts": 1,
-      "last_attempt": "2026-05-28T13:01:55.047188",
-      "last_attempt_notes": "[fail] ultracode recon (definitions + Mathlib Picard-Lindelof + adversarial statement-verify); independently verified Classical.choose opacity of pathVelocity_coords: Genuinely blocked. pathVelocity_coords = Classical.choose of Prop-existential PathVelocityCoordsProperty, exposing only the constant-path-vanishing clause; for non-constant gamma the velocity is opaque so is_horizontal is unreachable. Mathlib Picard-Lindelof requires NormedSpace+HasDerivAt; P carries only TopologicalSpace. No hollow close available (degenerate constant witness fails covers for non-constant gamma; Prop-existential design deliberately blocks the vacuous all-paths-horizontal proof). Real fix: replace pathVelocity_coords with mfderivWithin under SmoothManifoldWithCorners then apply manifold-valued PL \u2014 charter Layer 4, multi-session refactor across ~900 LOC + Curvature.lean + YM pipeline.",
+      "attempts": 2,
+      "last_attempt": "2026-05-30T14:52:57.966831",
+      "last_attempt_notes": "[fail] POSTMORTEM: s576 effort pass (ultracode recon agent + direct read). Ladder: statement-veri probe -> def-unfold -> Mathlib search -> degenerate-route -> POSTMORTEM. Verdict: genuinely-blocked, NOT vacuous, NOT provable-as-stated. Probe: no witness for ARBITRARY gamma. is_horizontal needs omega.form.apply(lift t)(pathVelocity lift t)=0 for all t; pathVelocity_coords is Classical.choose-opaque (pathVelocity_coords_property, Connection.lean:766), constrained =0 only for CONSTANT paths. The sole vanishing lever connectionForm_apply_zero fires only on zero-coord velocity; covers forces non-constant sigma for non-constant gamma => opaque velocity => no route. Constant-lift trick (parallelTransport_const_loop:1637) works only for constant gamma. Antecedent IS inhabitable (constant-gamma), so softening to trivial = fraud. Named referent: charter Layer 7 manifold-valued Picard-Lindelof + flow extension over [0,1] + equivariant patching. Mathlib has only Banach-space IsPicardLindelof + exists_isMIntegralCurveAt_of_contMDiffAt (needs C1 vector field + SmoothManifoldWithCorners P, which P lacks). RECOMMEND: preserve honest _unconditional companion; do not re-attempt until Layer 7 lands.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -17514,6 +17514,13 @@
           "reason": "Genuinely blocked. pathVelocity_coords = Classical.choose of Prop-existential PathVelocityCoordsProperty, exposing only the constant-path-vanishing clause; for non-constant gamma the velocity is opaque so is_horizontal is unreachable. Mathlib Picard-Lindelof requires NormedSpace+HasDerivAt; P carries only TopologicalSpace. No hollow close available (degenerate constant witness fails covers for non-constant gamma; Prop-existential design deliberately blocks the vacuous all-paths-horizontal proof). Real fix: replace pathVelocity_coords with mfderivWithin under SmoothManifoldWithCorners then apply manifold-valued PL \u2014 charter Layer 4, multi-session refactor across ~900 LOC + Curvature.lean + YM pipeline.",
           "timestamp": "2026-05-28T13:01:55.047188",
           "key_error": "cannot prove omega.form.apply (sigma t) (pathVelocity sigma t) = 0 for non-constant sigma"
+        },
+        {
+          "session": 576,
+          "strategy": "POSTMORTEM",
+          "result": "fail",
+          "reason": "s576 effort pass (ultracode recon agent + direct read). Ladder: statement-veri probe -> def-unfold -> Mathlib search -> degenerate-route -> POSTMORTEM. Verdict: genuinely-blocked, NOT vacuous, NOT provable-as-stated. Probe: no witness for ARBITRARY gamma. is_horizontal needs omega.form.apply(lift t)(pathVelocity lift t)=0 for all t; pathVelocity_coords is Classical.choose-opaque (pathVelocity_coords_property, Connection.lean:766), constrained =0 only for CONSTANT paths. The sole vanishing lever connectionForm_apply_zero fires only on zero-coord velocity; covers forces non-constant sigma for non-constant gamma => opaque velocity => no route. Constant-lift trick (parallelTransport_const_loop:1637) works only for constant gamma. Antecedent IS inhabitable (constant-gamma), so softening to trivial = fraud. Named referent: charter Layer 7 manifold-valued Picard-Lindelof + flow extension over [0,1] + equivariant patching. Mathlib has only Banach-space IsPicardLindelof + exists_isMIntegralCurveAt_of_contMDiffAt (needs C1 vector field + SmoothManifoldWithCorners P, which P lacks). RECOMMEND: preserve honest _unconditional companion; do not re-attempt until Layer 7 lands.",
+          "timestamp": "2026-05-30T14:52:57.966831"
         }
       ],
       "proof_kind": "open"

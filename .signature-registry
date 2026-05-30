@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-30T15:24:32.929459",
+  "generated": "2026-05-30T16:54:42.426307",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -5125,30 +5125,44 @@
       "signature": "lemma AnalyticOrbit.expOrbit_add_param {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (s t : \u2102) (hst : \u2016s\u2016 + \u2016t\u2016 < o.radius) : o.expOrbit (s + t) = \u2211' k : \u2115, (s ^ k / (Nat.factorial k : \u2102)) \u2022 o.kthExpOrbit k t",
       "hash": "29a32b20c392e0eb"
     },
+    "candidateU_LinearMap_norm_imag_eq": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 6396,
+      "kind": "lemma",
+      "signature": "lemma candidateU_LinearMap_norm_imag_eq {T : UnboundedOperator H} (hsym : T.IsSymmetric) {R : \u211d} (hR : 0 < R) (s : \u211d) (hsR : \u2016Complex.I * (s : \u2102)\u2016 < R) {x : H} (hx : x \u2208 uniformAnalyticSubmodule T R hR) : \u2016AnalyticVector.candidateU_LinearMap hR (Complex.I * (s : \u2102)) hsR \u27e8x, hx\u27e9\u2016 = \u2016x\u2016",
+      "hash": "2d1d10b143a2ae02"
+    },
+    "candidateU_LinearIsometry_imag": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 6428,
+      "kind": "def",
+      "signature": "noncomputable def candidateU_LinearIsometry_imag {T : UnboundedOperator H} (hsym : T.IsSymmetric) {R : \u211d} (hR : 0 < R) (s : \u211d) (hsR : \u2016Complex.I * (s : \u2102)\u2016 < R) : uniformAnalyticSubmodule T R hR \u2192\u2097\u1d62[\u2102] H where toLinearMap",
+      "hash": "b87ba18f9eaf3925"
+    },
     "trivialZeroOperator": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 6376,
+      "line": 6450,
       "kind": "def",
       "signature": "def trivialZeroOperator : UnboundedOperator H where domain",
       "hash": "94aeff022e72a84e"
     },
     "trivialZeroOperator_toFun": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 6381,
+      "line": 6455,
       "kind": "lemma",
       "signature": "@[simp] lemma trivialZeroOperator_toFun (v : (trivialZeroOperator (H := H)).domain) : (trivialZeroOperator (H",
       "hash": "54a390bbf3b73af4"
     },
     "trivialZeroOperator_isSymmetric": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 6385,
+      "line": 6459,
       "kind": "lemma",
       "signature": "lemma trivialZeroOperator_isSymmetric : (trivialZeroOperator (H := H)).IsSymmetric := by intro x y simp /",
       "hash": "b90dcba7bdad947c"
     },
     "trivialZeroOrbit": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 6391,
+      "line": 6465,
       "kind": "def",
       "signature": "def trivialZeroOrbit (x : H) : AnalyticOrbit (trivialZeroOperator (H := H)) x where seq",
       "hash": "3b50bb8368b7cd61"
