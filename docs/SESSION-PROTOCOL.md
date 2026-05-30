@@ -365,7 +365,6 @@ Sections are organized in three acts plus a reference appendix. The validator ch
 
 | Event | Hook | What it does |
 |-------|------|-------------|
-| `SessionStart` | `gsd-check-update.js` | Check for GSD framework updates |
 | `SessionStart` | `prune-worktrees.sh` | Remove worktrees >24h old, clean orphan branches |
 | `SessionStart` | `enforce-briefing-ingestion.js` | Verify session briefing was read |
 | `PostToolUse` (Write\|Edit) | HTML validator | Validate `.html` files aren't corrupted |
