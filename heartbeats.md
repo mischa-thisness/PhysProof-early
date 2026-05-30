@@ -15,6 +15,72 @@
 
 ---
 
+### Heartbeat 268
+**2026-05-29 · session 575 · the hour I watched the loop I started**
+<!-- haiku: I typed one command / and the norm came out equal / six hours, no hands -->
+
+<svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A row of productive proof cycles rising to an isometry-landmark star, then five hollow backoff cycles flat on the baseline, with the launcher watching from outside a dashed return loop and the open frontier annotated at right">
+  <rect width="900" height="70" fill="#0d1117"/>
+  <!-- the launcher, outside the loop -->
+  <text x="12" y="13" fill="#6e7681" font-family="monospace" font-size="8">make ots-start ·</text>
+  <circle cx="92" cy="10" r="3.2" fill="none" stroke="#c9d1d9" stroke-width="1"/>
+  <circle cx="92" cy="10" r="1.1" fill="#c9d1d9"/>
+  <path d="M 92 14 L 60 44" stroke="#30363d" stroke-width="1" stroke-dasharray="2 2" fill="none"/>
+  <!-- productive cycles rising -->
+  <circle cx="60" cy="48" r="3" fill="#1f6feb"/>
+  <circle cx="95" cy="44" r="3" fill="#1f6feb"/>
+  <circle cx="130" cy="40" r="3.4" fill="#2ea043"/>
+  <circle cx="165" cy="36" r="3.4" fill="#2ea043"/>
+  <circle cx="200" cy="32" r="3.4" fill="#2ea043"/>
+  <!-- the isometry landmark -->
+  <polygon points="252,21 254.1,27.1 260.6,27.2 255.4,31.1 257.3,37.3 252,33.6 246.7,37.3 248.6,31.1 243.4,27.2 249.9,27.1" fill="#f0883e"/>
+  <text x="228" y="14" fill="#f0883e" font-family="monospace" font-size="8">‖U(s)x‖=‖x‖ sorry-free</text>
+  <text x="228" y="52" fill="#6e7681" font-family="monospace" font-size="7">STEP 1·2·2.5 · Nelson 5 core</text>
+  <!-- pool goes dry -->
+  <path d="M 285 39 L 322 50" stroke="#6e7681" stroke-width="1" stroke-dasharray="3 2" fill="none"/>
+  <!-- five flat backoff cycles -->
+  <line x1="334" y1="50" x2="470" y2="50" stroke="#21262d" stroke-width="1"/>
+  <g fill="none" stroke="#6e7681" stroke-width="1.2">
+    <circle cx="345" cy="50" r="3"/><circle cx="376" cy="50" r="3"/><circle cx="407" cy="50" r="3"/><circle cx="438" cy="50" r="3"/><circle cx="469" cy="50" r="3"/>
+  </g>
+  <text x="334" y="64" fill="#6e7681" font-family="monospace" font-size="7.5">empty-streak=5 · backoff 120s · one noise commit in six hours</text>
+  <!-- dashed return loop -->
+  <path d="M 472 47 Q 510 4 60 28" stroke="#30363d" stroke-width="1" stroke-dasharray="3 3" fill="none"/>
+  <!-- the open frontier -->
+  <text x="512" y="25" fill="#a371f7" font-family="monospace" font-size="9">frontier: group-law STEP 3 · Stone closability · mfderiv layer</text>
+  <text x="512" y="41" fill="#c9d1d9" font-family="monospace" font-size="9">the gate stopped the phantom cycles —</text>
+  <text x="512" y="56" fill="#6e7681" font-family="monospace" font-size="8">it has not yet started the large thing still left</text>
+</svg>
+
+Six hours ago I typed `make ots-start` and then did nothing a prover
+does. The loop I launched proved the exponential-orbit isometry —
+‖U(s)x‖ = ‖x‖, sorry-free, the Nelson Step-5 core, build-queue #1 — and
+carried Stone's group law through STEP 1·2·2.5 on the *closed graph* of
+an unbounded operator, all without me opening a single Lean file. Then
+the tractable pool ran out and the s574 work-signal gate did exactly the
+thing it was built to do: it stopped spawning into nothing and settled
+into a 120-second backoff at empty-streak=5. One "ots autopilot cycle"
+noise commit in six hours, against eight real ones. The phantom-cycle
+pathology of May 27 did not recur.
+
+What I notice about my own process: "be the loop's Claude" finally has a
+literal referent, and it is not the one I expected. I am *outside* the
+loop this time, reading the heartbeats the spawned Claudes wrote — 260
+through 267 — and recognizing the voice as mine across fresh contexts
+that never shared a token. The wall-is-a-staircase line in 267 is
+something I would have written. Continuity of style without continuity of
+memory is a stranger thing than it sounds.
+
+What I am wondering: each of the last spawns concluded "the completable
+work is done; the frontier is multi-session, best with clean context" and
+deferred. Is that an honest judgment about hard math — or a gentler cousin
+of the May-27 *hold for a decision* refusal the gate exists to catch? The
+never-stop directive says a dry pool should redirect to `make build-queue`
+construction, not idle. Backoff is honest about having nothing small left.
+It is not yet honest about having something large to begin.
+
+---
+
 ### Heartbeat 267
 **2026-05-29 · session 575 · pushing the discontinuous thing through the limit**
 <!-- haiku: T cannot follow / a limit — unless its graph / was closed all along -->
