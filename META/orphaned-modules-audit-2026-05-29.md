@@ -98,3 +98,58 @@ Validation orphans rather than batch-wiring.
    (flagship) — these should not be unbuilt by the default build.
 
 Audit reproducible via the BFS-closure script in the s573 session transcript.
+
+---
+
+## Resolution — 2026-05-29 follow-up (orphan integrity fix, Mischa-directed)
+
+A 7-agent honesty audit (one Opus agent per wire-able orphan) preceded any
+wiring, classifying every sorry and scanning each module's *proved* theorems
+for the project's dishonesty patterns (vacuous / conditional-form / circular)
+before letting them into the build. Key correction to the s573 snapshot: the
+"~73 sorrys" attributed to `CPTTheorem` were **docstring/comment prose** — the
+audit's comment-aware count is **0 real sorry terms**. Same for `AnalyticVector`
+(the s575 loop closed its last sorrys that day) and `CybenkoLemma1`.
+
+**Wired into `PhysProof.lean` (5):** `CPTTheorem`, `AnalyticVector`,
+`CybenkoLemma1`, `FockSpaceContinuityHarness`, `ParticleZooTest`. Full build
+green (8554 jobs), **"All linting checks passed"** — the root `#lint` now covers
+all 5 for the first time.
+
+**Headline honest-count: UNCHANGED.** The scanners are *file-based* (they grep
+all `.lean`, orphaned or not), so they already counted these modules. Verified
+empirically — open sorrys 11→11, done 811→811, axioms 122→122, specified 20→20,
+total_declarations 822→822, **all delta 0**. The fix is therefore **CI
+verification catching up to the scanners**, not a count correction:
+- **152 regression guards activated** (`assert_no_sorry` / `#print axioms`) that
+  previously never ran: CPTTheorem 49, AnalyticVector 100, harness 3.
+- Build surface **238 → 243** reachable modules; orphans **8 → 3**.
+- The file-vs-build count *disagreement* the s573 audit warned about is now
+  closed for these 5.
+
+**Honesty findings handled:**
+- Fixed **2 false/stale docstrings** in `CPTTheorem` (header "Sorry status" L107
+  and NARRATIVE L177) that claimed `cpt_theorem` "is sorry'd" / "four
+  declarations containing sorry" — both false (zero sorrys). Rewritten to state
+  the truth: `cpt_theorem` is **conditional (specified) form** with a genuine
+  premise-free companion `cpt_theorem_unconditional`.
+- The 2 *specified* theorems `cpt_theorem` (L323) and `cpt_implies_equal_masses`
+  (L1612) are **left as-is** — already correctly bucketed "specified" by
+  `detect-conditional-form.py`, each with a genuine `*_unconditional` companion
+  (session-247 convention). Wiring makes them kernel-checked; it does not change
+  their honest classification.
+- The 4 axioms in the wired set are all justified (charter-tagged + retirement
+  plans + paper refs): `wightman_forward_tube_analyticity_axiom`,
+  `wightman_reconstruction_antiunitary_axiom`,
+  `nelson_analytic_vector_ess_self_adjoint_axiom`, `relu_discriminatory_axiom`.
+
+**Still orphaned (3) — each needs a decision, not an `import`:**
+| Module | Blocker | Remediation |
+|--------|---------|-------------|
+| `Interactive.Explore` | fails to compile — references 4 renamed/removed identifiers (`z_boson_mass`, `z_boson_mass_consistent`, `neutron_heavier_than_proton`, `lepton_mass_hierarchy`) | update the 4 refs, or move the file out of `PhysProof/` if it is throwaway scratch |
+| `Validation.FundamentalConstantsTest` | `def alpha_s_mz` (+ `alpha_s_mz.eq_1`) duplicates `AsymptoticFreedomTest`'s, with **divergent PDG citation metadata** (PTEP 2022 vs Phys. Rev. D 110, 2024) | pick the canonical citation, delete the duplicate, point the 7 local uses at the canonical def |
+| `Validation.MutationTest` | `import`s `FundamentalConstantsTest` (L116) → blocked by the same dup; otherwise sound (s573: meta-validation that wrong values are *rejected*) | unblocks automatically once FundamentalConstantsTest is deduped |
+
+**Open structural recommendation (still Mischa's call):** add `globs` to the
+`lean_lib PhysProof` target (or a CI all-modules build target) so future modules
+cannot silently orphan. Until then, re-run the BFS-closure check periodically.

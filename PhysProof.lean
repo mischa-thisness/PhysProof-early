@@ -302,6 +302,24 @@ import PhysProof.Axioms.MathLibDebt
 -- Cross-Project Bridge
 import PhysProof.Bridge.QuantumInfoBridge
 
+-- Orphan-integrity wiring (2026-05-29 orphan audit, follow-up to s573 META/orphaned-modules-audit).
+-- These modules existed in PhysProof/ but were imported by nothing, so `lake build`/CI never
+-- compiled them: their assert_no_sorry / #print axioms footers never ran and regressions were
+-- invisible. The 5 wired here all build clean standalone (0 real sorry terms each); their axioms
+-- and conditional-form theorems were already counted by the file-based scanners, so this changes
+-- BUILD coverage, not headline counts. Three of the 8 audited orphans are left orphaned:
+--   • Interactive.Explore — fails to compile against 4 renamed identifiers (z_boson_mass, …);
+--   • Validation.FundamentalConstantsTest — duplicates `def alpha_s_mz` (with divergent PDG
+--     citation metadata) already defined in Validation.ParticlePhysics.AsymptoticFreedomTest;
+--     reconciling requires a canonical-citation decision before it can join the build;
+--   • Validation.MutationTest — imports FundamentalConstantsTest, so blocked by the same dup.
+-- See META/orphaned-modules-audit.
+import PhysProof.Validation.ParticleZooTest
+import PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness
+import PhysProof.Foundations.ComputableAnalysis.CybenkoLemma1
+import PhysProof.Physics.QFT.Axioms.CPTTheorem
+import PhysProof.Analysis.UnboundedOperator.AnalyticVector
+
 -- Run PhysProof linters across all imported modules.
 -- Three linters active (session 144):
 --   vacuousDecl: catches True conclusions, exists-True bodies, True structure fields

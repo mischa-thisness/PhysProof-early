@@ -102,15 +102,22 @@ regardless of the C, P, T labels on the fields.
 - `cpt_implies_equal_masses` : particle and antiparticle have equal masses
 - `cpt_vacuum_invariant` : the vacuum is CPT-invariant
 
-## Sorry status
+## Sorry / honest-count status
 
-The main theorem `cpt_theorem` is sorry'd (requires analytic continuation of
-Wightman functions via the Bargmann-Hall-Wightman theorem). The mass equality
-consequence `cpt_implies_equal_masses` is proved: the intertwining property
-was incorporated into `cpt_theorem`'s conclusion (where it belongs — it is
-part of what Jost's construction produces), and `cpt_implies_equal_masses`
-extracts it from the existential. Session 151 identified the prior approach
-as circular; session 153 resolved it via this restructuring.
+This module contains **zero real `sorry` terms**. The headline theorem
+`cpt_theorem` is in *conditional (specified) form*: it takes the output of
+Jost's construction — the CPT operator together with its vacuum-invariance,
+domain-preservation, and intertwining properties — as a hypothesis tuple and
+projects it into the existential conclusion. The genuine, premise-free
+derivation is `cpt_theorem_unconditional`, which obtains the operator via
+`jost_cpt_theorem` from the two named Mathlib-debt axioms
+(`wightman_forward_tube_analyticity_axiom`,
+`wightman_reconstruction_antiunitary_axiom`). The mass-equality consequence
+follows the same convention: `cpt_implies_equal_masses` is conditional-form,
+`cpt_implies_equal_masses_unconditional` is its genuine companion. Session 151
+identified the prior approach as circular; session 153 resolved it by moving
+the intertwining property into the existential conclusion where Jost's
+construction produces it.
 -/
 
 /- REFERENCES
@@ -173,12 +180,15 @@ the key to mass equality, following a circularity fix in session 153 that moved 
 intertwining from a separate derivation into the existential conclusion where it belongs
 as part of Jost's construction. The CPLEAR experiment's measurement that the neutral kaon
 mass difference satisfies |m(K0) - m(K0bar)|/m(K0) < 6e-19 is encoded as a concrete
-bound, representing one of the most precise null tests in physics. Of the four
-declarations containing sorry, only the main cpt_theorem remains open, requiring the
-Bargmann-Hall-Wightman analytic continuation machinery not yet available in Mathlib; the
-ten downstream results -- including norm preservation, bijectivity, translation inner
-product identities, mass expectation invariance, and the equal-masses corollary -- are
-all fully proved and regression-guarded by assert_no_sorry.
+bound, representing one of the most precise null tests in physics. The module
+contains zero real sorry terms: `cpt_theorem` and `cpt_implies_equal_masses` are
+stated in conditional (specified) form, each paired with a genuine premise-free
+companion (`cpt_theorem_unconditional`, `cpt_implies_equal_masses_unconditional`)
+that discharges through `jost_cpt_theorem` and the two named Wightman Mathlib-debt
+axioms (forward-tube analyticity, Wightman reconstruction). The downstream results
+-- including norm preservation, bijectivity, translation inner product identities,
+mass expectation invariance, and the equal-masses corollary -- are all fully proved
+and regression-guarded by assert_no_sorry.
 -/
 
 set_option autoImplicit false
