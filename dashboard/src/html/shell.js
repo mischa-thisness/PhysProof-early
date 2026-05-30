@@ -1003,6 +1003,74 @@ function pkTrendSpark(history) {
   return svg;
 }
 
+// Trust waterfall: raw headline stepped down by each bucket's discount to the
+// trust-weighted total. Shows WHICH kind costs how much trust.
+function pkWaterfall(twData) {
+  if (!twData || !twData.per_bucket) return '';
+  var pb = twData.per_bucket;
+  var raw = twData.raw_headline_done || 0;
+  var tw = twData.trust_weighted_done || 0;
+  if (raw <= 0) return '';
+  var losses = [];
+  [['specified', 'Specified', 'var(--cyan)'], ['axiom_discharged', 'Axiom-disch.', 'var(--purple)'], ['vacuous', 'Vacuous', 'var(--red)']].forEach(function(o) {
+    var b = pb[o[0]] || {};
+    var loss = (b.count || 0) - pkBucketContrib(b);
+    if (loss > 0.4) losses.push({ label: o[1], loss: loss, color: o[2] });
+  });
+  var n = 2 + losses.length;
+  var W = 1000, H = 175, padT = 26, padB = 34, padL = 6, padR = 6, gap = 16;
+  var maxv = raw > 0 ? raw : 1;
+  var sy = function(v) { return padT + (1 - v / maxv) * (H - padT - padB); };
+  var bw = (W - padL - padR - (n - 1) * gap) / n;
+  var bar = function(x, topV, botV, color, label, valTxt) {
+    var y0 = sy(Math.max(topV, botV)), y1 = sy(Math.min(topV, botV));
+    var h = Math.max(2, y1 - y0);
+    var s = '<rect x="' + x.toFixed(1) + '" y="' + y0.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + color + '" rx="2" opacity="0.9"/>';
+    s += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (y0 - 5).toFixed(1) + '" fill="var(--text)" font-size="19" font-family="monospace" text-anchor="middle" font-weight="700">' + valTxt + '</text>';
+    s += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 14).toFixed(1) + '" fill="var(--text3)" font-size="15" font-family="monospace" text-anchor="middle">' + label + '</text>';
+    return s;
+  };
+  var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" preserveAspectRatio="xMidYMid meet" style="display:block;max-height:195px">';
+  var x = padL;
+  var running = raw;
+  svg += bar(x, raw, 0, 'var(--green)', 'raw', String(raw));
+  x += bw + gap;
+  losses.forEach(function(l) {
+    var top = running, bot = running - l.loss;
+    svg += '<line x1="' + (x - gap).toFixed(1) + '" y1="' + sy(top).toFixed(1) + '" x2="' + x.toFixed(1) + '" y2="' + sy(top).toFixed(1) + '" stroke="var(--border3)" stroke-width="1" stroke-dasharray="2 2"/>';
+    svg += bar(x, top, bot, l.color, l.label, '-' + l.loss.toFixed(l.loss < 10 ? 1 : 0));
+    running = bot;
+    x += bw + gap;
+  });
+  svg += bar(x, tw, 0, 'var(--green)', 'trust', tw.toFixed(0));
+  svg += '</svg>';
+  return svg;
+}
+
+// One concrete example theorem per bucket, pulled from the detector findings.
+function pkExemplar(key, intel) {
+  if (!intel) return '';
+  try {
+    if (key === 'axiom_discharged' && intel.axiom_discharged) {
+      var ks = Object.keys(intel.axiom_discharged);
+      if (!ks.length) return '';
+      var r = intel.axiom_discharged[ks[0]] || {};
+      return 'e.g. <code>' + esc(ks[0]) + '</code> &equiv; <code>' + esc(r.axiom || '?') + '</code>';
+    }
+    if (key === 'specified' && intel.conditional) {
+      var k2 = Object.keys(intel.conditional);
+      if (!k2.length) return '';
+      return 'e.g. <code>' + esc(k2[0]) + '</code>';
+    }
+    if (key === 'vacuous' && intel.exfalso_vacuous) {
+      var k3 = Object.keys(intel.exfalso_vacuous);
+      if (!k3.length) return '';
+      return 'e.g. <code>' + esc(k3[0]) + '</code>';
+    }
+  } catch (e) { return ''; }
+  return '';
+}
+
 // =====================================================// Theme toggle: 3-state cycle (dark -> light -> auto)
 
 function cycleTheme() {
@@ -2929,6 +2997,8 @@ function showStatTip(which) {
       defHtml += '<span style="font-size:18px;font-weight:700;color:' + c.color + ';font-variant-numeric:tabular-nums;line-height:1">' + cnt + '</span>';
       defHtml += '</div>';
       defHtml += '<div style="font-size:10px;color:var(--text3);margin-top:5px;line-height:1.5">' + c.desc + '</div>';
+      var pkEx = pkExemplar(c.key, intelData);
+      if (pkEx) defHtml += '<div style="font-size:9px;color:var(--text2);margin-top:4px;font-family:ui-monospace,monospace;word-break:break-word;line-height:1.4">' + pkEx + '</div>';
       if (c.extra) defHtml += c.extra;
       defHtml += '</div>';
     });
@@ -2974,8 +3044,12 @@ function showStatTip(which) {
                    + 'trust-weighted total = ' + twData.trust_weighted_done + '\\n'
                    + 'trust ratio          = ' + twData.trust_weighted_done + ' / ' + (twData.raw_headline_done || pkHead)
                    + ' = ' + (twData.trust_ratio || 0).toFixed(4);
+      var wfSvg = pkWaterfall(twData);
+      var wfHtml = wfSvg
+        ? '<div style="margin-bottom:10px"><div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px">Where the trust goes &mdash; raw headline stepped down by each kind&apos;s discount</div>' + wfSvg + '</div>'
+        : '';
       pkFormula = {
-        display: 'trust_weighted = &Sigma;<sub>bucket</sub> count(bucket) &middot; weight(bucket)   ;   ratio = trust_weighted / raw_headline',
+        display: wfHtml + 'trust_weighted = &Sigma;<sub>bucket</sub> count(bucket) &middot; weight(bucket)   ;   ratio = trust_weighted / raw_headline',
         code: formulaCode
       };
     }
