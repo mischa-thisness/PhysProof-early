@@ -6053,6 +6053,88 @@ lemma AnalyticOrbit.hasDerivAt_expOrbit_eq_T
   rw [hzeq, hzsnd]
   exact o.hasDerivAt_expOrbit_general t ht
 
+/-! ### Group law (Stone hypothesis 3) — binomial route (s576, ST-A4, Nelson Step 5)
+
+The one-parameter group law `U(s+t) = U(s)·U(t)` for the analytic orbit,
+in orbit form
+
+    expOrbit o (s+t) = ∑' k, (sᵏ/k!) • o.kthExpOrbit k t,
+
+where `o.kthExpOrbit k t = Tᵏ(U(t)x)` is the evolution of the k-shifted
+orbit (`exists_kth_shift_strong`). The route is the exponential Cauchy
+product: binomial-expand `(s+t)ⁿ`, regroup the `(k,m)` plane by
+anti-diagonals `k+m=n`, and factor the inner `m`-sum as the
+k-shifted-orbit evolution. This is the third and final Stone hypothesis
+(the isometry and strong continuity landed in s575). Charter Layer 1,
+Nelson Step 5. -/
+
+/-- **Scalar exponential Cauchy-product coefficient identity** (s576, ST-A4).
+
+    For complex `s, t` and `n : ℕ`, the `n`-th exponential coefficient of
+    `s+t` factors as the anti-diagonal convolution of the coefficients of
+    `s` and `t`:
+
+      (s+t)ⁿ/n! = ∑ (k,m) ∈ antidiagonal n, (sᵏ/k!)·(tᵐ/m!).
+
+    The scalar core of the orbit group law (the vector analogue of
+    `Complex.exp_add`'s Cauchy product). Proof: `Commute.add_pow'` gives
+    `(s+t)ⁿ = ∑ choose n k • sᵏtᵐ`; dividing by `n!` and using
+    `choose n k · k! · m! = n!` (`Nat.choose_mul_factorial_mul_factorial`,
+    with `m = n − k`) turns `choose n k / n!` into `1/(k!·m!)`.
+
+    Charter Layer 1, Nelson Step 5 (group law — scalar Cauchy product). -/
+lemma expCoeff_add_antidiagonal (s t : ℂ) (n : ℕ) :
+    (s + t) ^ n / (Nat.factorial n : ℂ)
+      = ∑ p ∈ Finset.antidiagonal n,
+          (s ^ p.1 / (Nat.factorial p.1 : ℂ)) * (t ^ p.2 / (Nat.factorial p.2 : ℂ)) := by
+  rw [(Commute.all s t).add_pow' n, Finset.sum_div]
+  refine Finset.sum_congr rfl (fun p hp => ?_)
+  have hpn : p.1 + p.2 = n := Finset.mem_antidiagonal.mp hp
+  have hp1n : p.1 ≤ n := hpn ▸ Nat.le_add_right p.1 p.2
+  have hsub : n - p.1 = p.2 := by omega
+  have hfact : (Nat.choose n p.1 : ℂ) * (Nat.factorial p.1 : ℂ) * (Nat.factorial p.2 : ℂ)
+      = (Nat.factorial n : ℂ) := by
+    have h := Nat.choose_mul_factorial_mul_factorial hp1n
+    rw [hsub] at h
+    have hc : ((Nat.choose n p.1 * Nat.factorial p.1 * Nat.factorial p.2 : ℕ) : ℂ)
+        = ((Nat.factorial n : ℕ) : ℂ) := by exact_mod_cast h
+    push_cast at hc
+    linear_combination hc
+  have h10 : (Nat.factorial p.1 : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero p.1)
+  have h20 : (Nat.factorial p.2 : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero p.2)
+  have hn0 : (Nat.factorial n : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero n)
+  rw [nsmul_eq_mul]
+  field_simp
+  linear_combination (s ^ p.1 * t ^ p.2) * hfact
+
+/-- **Anti-diagonal regrouping of an `H`-valued double series** (s576, ST-A4).
+
+    The vector-valued analogue of `tsum_tsum_eq_tsum_sum_antidiagonal_complex`:
+    a summable `H`-valued family over `ℕ × ℕ` may be summed by
+    anti-diagonals `k = n + m`:
+
+      ∑' n, ∑' m, F (n, m) = ∑' k, ∑ p ∈ antidiagonal k, F p.
+
+    Identical proof to the ℂ-valued version (every step —
+    `Summable.tsum_prod`, `sigmaAntidiagonalEquivProd`, `Summable.tsum_sigma`,
+    `tsum_fintype`, `Finset.sum_attach` — is valid in any complete normed
+    space, here `H`). Used by the orbit group law to convert the
+    binomial double series into the k-indexed sum of k-shifted-orbit
+    evolutions.
+
+    Charter Layer 1, Nelson Step 5 (group law — vector anti-diagonal
+    regrouping). -/
+lemma tsum_tsum_eq_tsum_sum_antidiagonal_vec {F : ℕ × ℕ → H} (hF : Summable F) :
+    ∑' n : ℕ, ∑' m : ℕ, F (n, m) = ∑' k : ℕ, ∑ p ∈ Finset.antidiagonal k, F p := by
+  rw [← hF.tsum_prod, ← Finset.sigmaAntidiagonalEquivProd.tsum_eq F]
+  have hsig : Summable
+      (fun q : Σ k : ℕ, Finset.antidiagonal k => F (Finset.sigmaAntidiagonalEquivProd q)) :=
+    Finset.sigmaAntidiagonalEquivProd.summable_iff.mpr hF
+  rw [hsig.tsum_sigma]
+  refine tsum_congr fun k => ?_
+  rw [tsum_fintype]
+  exact Finset.sum_attach (Finset.antidiagonal k) (fun p => F p)
+
 /-! ### Module-level validation: the zero operator (ST-A4, Nelson Step 5,
 retirement-plan step 5)
 
