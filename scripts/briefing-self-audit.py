@@ -19,6 +19,7 @@ import datetime as dt
 import json
 import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 from typing import List
@@ -266,63 +267,28 @@ def main() -> int:
         try:
             code = composer.read_text(encoding="utf-8", errors="replace")
             doc_text = doc.read_text(encoding="utf-8", errors="replace")
-            code_titles = re.findall(
-                r'^\s+\w+_blocks\.append\(\(\s*[fr]?"([^"]+)"',
-                code,
-                flags=re.MULTILINE,
-            )
-            actual_count = len(code_titles)
-            m = re.search(r"renders\s+(\d+)\s+`?##`?\s+sections", doc_text)
-            documented_count = int(m.group(1)) if m else None
-            if documented_count is not None and documented_count != actual_count:
-                concerns.append(
-                    f"- **DOC DRIFT — section count:** `compose-briefing.py` has "
-                    f"{actual_count} `*_blocks.append` calls; "
-                    f"`docs/BRIEFING-SYSTEM.md` says {documented_count}. Update "
-                    f"either the doc's L88 'renders N `##` sections' claim or "
-                    f"the composer's `compose()` block lists."
+            # Section drift is now AUTHORITATIVE via the manifest (WS-5, s576):
+            # `sync-briefing-doc.py --check` AST-walks compose() and compares the
+            # ordered (tier, title) list to `.briefing-section-manifest.json`.
+            # One robust check replaces the old count + title regexes, which
+            # mis-handled line-wrapped / f-string appends and fudged "up to 3"
+            # drifts. Resync with `--write` (one command, no hand-editing).
+            try:
+                r = subprocess.run(
+                    ["python3", str(pd / "scripts" / "sync-briefing-doc.py"), "--check"],
+                    cwd=str(pd), capture_output=True, text=True, timeout=20, check=False,
                 )
-
-            # Best-effort title-set diff. Sections are documented in the
-            # numbered lists under `## Section ordering` (Layer 1-5). The doc
-            # uses bolded titles; the code uses raw strings. Match leniently.
-            ord_block = re.search(
-                r"## Section ordering.*?(?=\n##\s|\Z)",
-                doc_text,
-                flags=re.DOTALL,
-            )
-            if ord_block:
-                doc_titles_raw = re.findall(
-                    r"\d+\.\s+\*\*([^*]+?)\*\*",
-                    ord_block.group(0),
-                )
-                # Strip parentheticals (e.g. "Cross-session digest (last 80
-                # sessions)" vs "Cross-session digest (last 80 sessions, top
-                # 20 per category)") and trailing em-dash qualifiers before
-                # normalizing — the doc's prose qualifier doesn't have to match
-                # the code's literal string token-for-token.
-                def norm(s: str) -> str:
-                    s = re.sub(r"\([^)]*\)", "", s)
-                    s = re.sub(r"[—–]\s.*$", "", s)
-                    return re.sub(r"[^a-z0-9]+", "", s.lower())
-                code_norm = {norm(t) for t in code_titles}
-                doc_norm = {norm(t) for t in doc_titles_raw}
-                in_code_only = sorted(code_norm - doc_norm)
-                in_doc_only = sorted(doc_norm - code_norm)
-                # Tolerate up to 3 minor naming drifts (titles get rephrased
-                # frequently); flag only structural divergence.
-                if len(in_code_only) > 3 or len(in_doc_only) > 3:
-                    titles_by_norm = {norm(t): t for t in code_titles}
-                    sample = ", ".join(
-                        f"`{titles_by_norm.get(n, n)}`" for n in in_code_only[:5]
-                    )
+                if r.returncode != 0:
+                    head = (r.stdout or r.stderr or "briefing section manifest drift").strip()
+                    head = head.splitlines()[0] if head else "briefing section manifest drift"
                     concerns.append(
-                        f"- **DOC DRIFT — section titles:** {len(in_code_only)} "
-                        f"section(s) in `compose-briefing.py` not in "
-                        f"`docs/BRIEFING-SYSTEM.md` (sample: {sample}); "
-                        f"{len(in_doc_only)} doc-only entries. Refresh the "
-                        f"`## Section ordering` block in BRIEFING-SYSTEM.md."
+                        f"- **SECTION DRIFT:** {head.lstrip('⚠ ').strip()} "
+                        f"Run `python3 scripts/sync-briefing-doc.py --write` to resync the "
+                        f"manifest + doc count, then refresh the prose in "
+                        f"`docs/BRIEFING-SYSTEM.md`."
                     )
+            except Exception:
+                pass
 
             # Window-size drift: spot-check the cross-session digest window.
             cs_code = re.search(

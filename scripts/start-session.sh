@@ -750,6 +750,12 @@ python3 scripts/compose-briefing.py 2> >(tee -a .composer-crash.log | sed 's/^/ 
     #            fall back to the minimal 8-line shell.
     FALLBACK_TMPDIR="$TMPDIR_SESSION"
     CRASH_TS=$(date '+%Y-%m-%d %H:%M:%S')
+    # Crash diagnosis inline (WS-5, session 576): run compose-briefing-doctor so
+    # the reader sees the classification + suggested fix IN the briefing, not
+    # just a pointer to .composer-crash.log. `|| true` — the doctor returns 1/2
+    # on a real crash and must not abort the fallback handler.
+    DOCTOR_REPORT=$(python3 scripts/compose-briefing-doctor.py 2>/dev/null || true)
+    [ -z "$DOCTOR_REPORT" ] && DOCTOR_REPORT="(compose-briefing-doctor produced no output; read .composer-crash.log directly)"
     PREV_BRIEFING=".session-briefing.prev.md"
 
     if [ -f "$PREV_BRIEFING" ] && [ -s "$PREV_BRIEFING" ]; then
@@ -769,6 +775,11 @@ python3 scripts/compose-briefing.py 2> >(tee -a .composer-crash.log | sed 's/^/ 
   counts embedded in the briefing prose below.
 - Post-mortem artefacts for this session are in \`$FALLBACK_TMPDIR\`
   and the crash traceback in \`.composer-crash.log\`.
+
+**Crash diagnosis (compose-briefing-doctor):**
+\`\`\`
+$DOCTOR_REPORT
+\`\`\`
 
 **Before doing proof work:**
 1. Read \`.composer-crash.log\` and fix \`scripts/compose-briefing.py\` if
@@ -803,6 +814,11 @@ Strategic synthesis is MISSING:
 - No heartbeat digest · No plausible plays · No carry-forward · No LLM narrative
 - No regime capsule · No strategy cards · No effort audit
 - No cross-session digest · No open koans · No docs excerpts
+
+**Crash diagnosis (compose-briefing-doctor):**
+\`\`\`
+$DOCTOR_REPORT
+\`\`\`
 
 **Do NOT proceed as if this were a normal session.** Claude must:
 

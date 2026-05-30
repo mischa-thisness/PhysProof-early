@@ -53,18 +53,29 @@ CACHE_DIR = PROJECT_DIR / ".llm-narrative-cache"
 ERROR_LOG = PROJECT_DIR / ".llm-narrative.error.log"
 STATS_FILE = PROJECT_DIR / ".llm-narrative.stats.json"
 MAX_INPUT_BYTES = 200_000
-TIMEOUT_SECS = 180  # 3 minutes — session 308 tightening from 300s
-MAX_BUDGET_USD = "0.50"
+TIMEOUT_SECS = 300  # 5 minutes (session 576: restored from the 308 tightening
+                    # to 180s — a real opus synthesis over the 200KB digest can
+                    # take 60-150s, and the directive is fresh > fast)
+# Session 576: raised from "0.50". The 200KB digest is ~50K input tokens; at
+# Opus pricing that's ~$0.75 of INPUT alone, so the old $0.50 cap aborted the
+# call before it could generate (rc=1, ~32-char budget message) — it had been
+# silently failing and serving stale since 2026-04-25. The directive is "token
+# cost does not matter; the briefing must be fresh every session." $3 is a
+# generous ceiling that still bounds a runaway.
+MAX_BUDGET_USD = "3.00"
 MODEL = "opus"  # alias for latest Opus; falls back to default if unavailable
 
-# Detect whether we're being invoked from inside a Claude Code session. The
-# parent harness blocks recursive `claude -p --dangerously-skip-permissions`
-# spawns to prevent unsafe autonomous-agent loops, so the call would burn the
-# 180s timeout and return rc=1 unconditionally. Honour that boundary: when
-# nested, short-circuit straight to the cache fallback path WITHOUT touching
-# the failure counters. Session 326 root-cause fix — the 10-session
-# degradation since session 322 was the desktop-app rollout setting CLAUDECODE.
-NESTED_CLAUDE_ENV_VARS = ("CLAUDECODE", "CLAUDE_CODE_ENTRYPOINT")
+# Session 576: the old nested-skip (CLAUDECODE/CLAUDE_CODE_ENTRYPOINT →
+# short-circuit to stale cache) was REMOVED. Its premise — that the parent
+# harness blocks recursive `claude -p --dangerously-skip-permissions` — is no
+# longer true (verified: the nested call returns rc=0 fresh). The skip made the
+# narrative a permanent deferral banner for every reader inside Claude Code,
+# violating the directive that the briefing be fresh every session including
+# `make loop`. The cache is keyed on SHA1(digest); since the digest includes
+# journals + sorry-db state, a fresh call fires only when content changed and a
+# cache hit serves instantly otherwise — self-throttling, no skip needed. If a
+# future environment DOES block the nested call, the failure path below already
+# degrades to a loud ⚠ stale-fallback (not a silent permanent deferral).
 
 # A fresh synthesis must carry at least this many of the six documented sections.
 # Fewer = likely a truncated / degenerate response; don't cache it.
@@ -445,14 +456,6 @@ def cache_key(digest: str) -> str:
     return hashlib.sha1(digest.encode("utf-8", errors="replace")).hexdigest()
 
 
-def is_nested_claude_session() -> bool:
-    """True when invoked from within a Claude Code session.
-    The parent harness blocks recursive `claude -p` with --dangerously-skip-permissions
-    (unsafe autonomous-agent loop), so we should short-circuit rather than burn
-    the 180s timeout."""
-    return any(os.environ.get(k) for k in NESTED_CLAUDE_ENV_VARS)
-
-
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1] if __doc__ else "")
     ap.add_argument("--journals", type=int, default=10,
@@ -489,55 +492,10 @@ def main() -> int:
         except Exception:
             pass
 
-    # Nested Claude Code session → recursive `claude -p` is blocked by the
-    # parent harness. Skip the call cleanly and use stale-fallback. Don't
-    # increment failure counters (this isn't a failure — it's a deferred
-    # refresh). Cron-driven `make session` runs (CLAUDECODE unset) refresh
-    # the narrative; interactive sessions read the cache.
-    if not args.force and is_nested_claude_session():
-        fallback = _most_recent_cache()
-        # Determine current session for staleness math (best-effort).
-        try:
-            sess_file = Path(PROJECT_DIR) / ".session-number"
-            current_sess = int(sess_file.read_text(encoding="utf-8", errors="replace").strip())
-        except Exception:
-            current_sess = 0
-
-        if fallback:
-            stale_sess_raw = _cache_session_hint(fallback)
-            try:
-                stale_sess_int = int(stale_sess_raw)
-            except (TypeError, ValueError):
-                stale_sess_int = 0
-            ts = dt.datetime.fromtimestamp(fallback.stat().st_mtime).strftime("%Y-%m-%d %H:%M")
-            gap = (current_sess - stale_sess_int) if (current_sess and stale_sess_int) else None
-            gap_text = f" — **{gap} sessions stale**" if gap is not None else ""
-            print(
-                f"ℹ **NESTED SESSION — narrative deferred.** Running inside a Claude "
-                f"Code session (CLAUDECODE={os.environ.get('CLAUDECODE', '?')}); "
-                f"recursive `claude -p` calls are blocked by the parent harness. "
-                f"The most recent fresh synthesis is from session {stale_sess_raw} "
-                f"({ts}){gap_text}; not rendered here because thematic reads decay "
-                f"fast and a session-{stale_sess_raw} read is not a directional "
-                f"signal at session {current_sess or '?'}."
-            )
-            print()
-            print(
-                f"To refresh: run `python3 scripts/llm-narrative-synthesis.py --force` "
-                f"from a fresh terminal (no `CLAUDECODE` env var) or schedule it via "
-                f"cron — the BRIEF tier's heartbeat digest, strategic carry-forward, "
-                f"and plausible plays carry the directional load in the meantime."
-            )
-            print(f"\n<!-- llm-narrative: nested-skip key={key[:8]} "
-                  f"stale_sess={stale_sess_raw} stale_gap={gap if gap is not None else '?'} -->")
-            return 0
-        # No cache available — emit a clear stub but do not count as failure.
-        print("_(llm-narrative-synthesis: nested Claude Code session, no cache to fall back on. "
-              "Run `python3 scripts/llm-narrative-synthesis.py --force` from a fresh "
-              "terminal or cron context to refresh.)_")
-        print(f"\n<!-- llm-narrative: nested-skip-no-cache key={key[:8]} -->")
-        return 0
-
+    # Always attempt a fresh synthesis on a cache miss — including inside a
+    # Claude Code session (the old nested-skip was removed in session 576; see
+    # the note near the top of this file). On failure the path below degrades
+    # to a loud ⚠ stale-fallback, so the briefing is never silently deferred.
     ok, body = call_claude(digest)
     stats = _record_attempt(ok)
 

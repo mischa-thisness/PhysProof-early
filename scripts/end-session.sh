@@ -654,6 +654,13 @@ PID_CLAUDE=$!
 ) > "$TMPDIR_END/doc-state" &
 PID_DOC_STATE=$!
 
+# 8b. Refresh the briefing section manifest so docs/code drift can't accumulate
+# (WS-5, session 576). AST-walks compose-briefing.py:compose() and rewrites
+# .briefing-section-manifest.json + the "renders N sections" count in
+# docs/BRIEFING-SYSTEM.md. Fast + synchronous; briefing-self-audit.py --check
+# compares against this manifest next session.
+python3 scripts/sync-briefing-doc.py --write 2>/dev/null || echo "  (briefing-doc sync skipped)"
+
 # 9. Journal completeness validation
 (
     LATEST=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")

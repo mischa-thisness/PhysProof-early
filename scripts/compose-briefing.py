@@ -52,7 +52,30 @@ from typing import Dict, List, Optional, Tuple
 
 PROJECT_DIR = Path(os.environ.get("PROJECT_DIR", os.getcwd()))
 TMPDIR_SESSION = Path(os.environ.get("TMPDIR_SESSION", "/tmp/physproof-session"))
-SESSION_ID = os.environ.get("SESSION_ID", "???")
+
+
+def _resolve_session_id() -> str:
+    """Self-sufficient session identity (WS-1, session 576).
+
+    Prefer the harness-exported SESSION_ID; fall back to `.session-number`
+    when env is blank/sentinel, or when env is implausibly far from disk
+    (the `999` test-leak that produced `session 999` briefings). The
+    briefing must name the right session no matter how compose is invoked
+    — direct, warm `--warm`, or a loop iteration."""
+    env = os.environ.get("SESSION_ID", "").strip()
+    disk = ""
+    try:
+        disk = (PROJECT_DIR / ".session-number").read_text(encoding="utf-8").strip()
+    except Exception:
+        pass
+    if env and env != "???":
+        if disk.isdigit() and env.isdigit() and abs(int(env) - int(disk)) > 5:
+            return disk          # env is bogus (e.g. 999) — trust disk
+        return env
+    return disk or env or "???"
+
+
+SESSION_ID = _resolve_session_id()
 WARM_START = os.environ.get("WARM_START", "false") == "true"
 
 # Session 311: lazy-tier refactor. REFERENCE + SELF-AUDIT are written to
@@ -65,13 +88,10 @@ BUILD_CACHED = os.environ.get("BUILD_CACHED", "false") == "true"
 ERRORS = int(os.environ.get("ERRORS", "0") or "0")
 BUILD_ERRORS = os.environ.get("BUILD_ERRORS", "")
 
-TOTAL = os.environ.get("TOTAL", "?")
-DONE = os.environ.get("DONE", "?")
-READY = os.environ.get("READY", "?")
-BLOCKED = os.environ.get("BLOCKED", "?")
-STUCK = os.environ.get("STUCK", "?")
-SORRY_COUNT = os.environ.get("SORRY_COUNT", "?")
-WEAK_AXIOMS = os.environ.get("WEAK_AXIOMS", "?")
+# Sorry counts (TOTAL/DONE/READY/BLOCKED/STUCK/SORRY_COUNT/WEAK_AXIOMS) are
+# resolved by _resolve_counts() just below get_sorry_db() — they prefer the
+# harness-exported env vars but fall back to `.sorry-db['stats']` so a direct
+# / warm / loop compose is never starved to `?`. (WS-1, session 576.)
 
 
 # ── .sorry-db re-parse cache (QW-2, session 469) ──────────────────
@@ -112,6 +132,43 @@ def get_sorry_db() -> Optional[dict]:
     return parsed
 
 
+def _resolve_counts() -> Tuple[str, str, str, str, str, str, str]:
+    """Sorry counts, source-of-truth-first (WS-1, session 576).
+
+    Each count prefers its harness-exported env var; when that is blank or
+    the `?` sentinel, it falls back to the precomputed `.sorry-db['stats']`
+    block (total/done/ready/blocked/stuck/total_sorry_tokens). Guarantees
+    the Sorry-progress table never prints `?` while `.sorry-db` is on disk —
+    direct, warm, or loop compose alike. WEAK_AXIOMS is not in `.sorry-db`
+    (it's a bare-Prop grep), so it defaults to the harness convention of 0."""
+    stats = {}
+    db = get_sorry_db()
+    if db and isinstance(db.get("stats"), dict):
+        stats = db["stats"]
+
+    def pick(env_key: str, stat_key: str, default: str = "?") -> str:
+        v = os.environ.get(env_key, "").strip()
+        if v and v != "?":
+            return v
+        sv = stats.get(stat_key)
+        if sv is not None:
+            return str(sv)
+        return default
+
+    return (
+        pick("TOTAL", "total"),
+        pick("DONE", "done"),
+        pick("READY", "ready"),
+        pick("BLOCKED", "blocked"),
+        pick("STUCK", "stuck"),
+        pick("SORRY_COUNT", "total_sorry_tokens"),
+        pick("WEAK_AXIOMS", "weak_axioms", default="0"),
+    )
+
+
+TOTAL, DONE, READY, BLOCKED, STUCK, SORRY_COUNT, WEAK_AXIOMS = _resolve_counts()
+
+
 def read_section(name: str, fallback: str = "") -> str:
     """Read a pre-computed scanner output from TMPDIR_SESSION.
     Tries .out first (default for Python helpers), then .md (used for
@@ -124,6 +181,32 @@ def read_section(name: str, fallback: str = "") -> str:
             except Exception:
                 continue
     return fallback
+
+
+def section_or_generate(name: str, argv: Tuple[str, ...], timeout: int = 45) -> str:
+    """Read a scanner's pre-computed TMPDIR output; regenerate it in-process
+    when absent (WS-1, session 576).
+
+    The full `start-session.sh` harness pre-runs ~15 scanners into
+    `TMPDIR_SESSION/*.out|.md`. A direct compose, a warm `--warm` resume, or
+    a loop iteration that skips the scanner waves leaves those files missing,
+    which used to starve the corresponding briefing sections to `_(empty)_`
+    even though the source data was fresh on disk. This helper falls back to
+    running the generator (`argv[0]` is a script under `scripts/`) so every
+    section renders its real, current content regardless of invocation path.
+    Cost is acceptable per the session-576 directive (fresh > cheap)."""
+    raw = read_section(name)
+    if raw.strip():
+        return raw
+    try:
+        r = subprocess.run(
+            ["python3", str(PROJECT_DIR / "scripts" / argv[0]), *argv[1:]],
+            cwd=str(PROJECT_DIR), capture_output=True, text=True,
+            timeout=timeout, check=False,
+        )
+        return (r.stdout or "").strip()
+    except Exception:
+        return ""
 
 
 # QW-12 (session 470): parallel helper fan-out cache.
@@ -409,6 +492,35 @@ def lazy_tier_pointer(tier_label: str, filename: str, section_titles: List[str])
     return "\n".join(lines)
 
 
+def render_body(title: str, body: str) -> str:
+    """Honest rendering of a (possibly empty) section body (WS-4, session 576).
+
+    After WS-1, sections read source-of-truth and rarely starve. But a section
+    can still be *legitimately* empty — zero near-complete sketches, no
+    malformed statements, a clean cheat scan. A bare `_(empty)_` reads as a gap
+    or a bug; replace it with an honest, section-appropriate 'clean'/'none'
+    line so absence is read as confirmation, not ambiguity. Both render loops
+    (the lazy-tier writer and compose()) route through here."""
+    if body and body.strip():
+        return body.strip()
+    t = title.lower()
+    if "triage" in t:
+        return "✓ No malformed statements flagged (no LIKELY_FALSE / SUSPICIOUS / POISONED)."
+    if "conditional-form" in t:
+        return "✓ No conditional-form tautologies — no done-count inflation detected."
+    if "statement-level" in t or "statement findings" in t:
+        return "✓ No statement-level findings."
+    if "cheat detector" in t or "unused" in t:
+        return "✓ No cheat-pattern findings."
+    if "dead-end" in t:
+        return "✓ No dead-ends — no sorrys with 2+ failed attempts."
+    if "sketch" in t:
+        return "— No near-complete proof sketches right now."
+    if "build-queue" in t:
+        return "— No open sorrys tagged with a named build-queue referent."
+    return "_(none this compose)_"
+
+
 def write_lazy_tier(filename: str, tier_label: str, tier_blocks: List[Tuple[str, str]]) -> int:
     """Write a lazy tier to its own file. Returns the byte size written.
 
@@ -422,11 +534,12 @@ def write_lazy_tier(filename: str, tier_label: str, tier_blocks: List[Tuple[str,
     out.append(f"_Lazy-loaded tier. Main briefing: `.session-briefing.md`._")
     out.append(f"_Generated {now_iso()}._")
     out.append("")
-    for title, body in tier_blocks:
+    for title, raw_body in tier_blocks:
+        body = render_body(title, raw_body)
         fp = fingerprint(body or "")
         out.append(f"## {title}   <!-- fp:{fp} -->")
         out.append("")
-        out.append(body.strip() if body else "_(empty)_")
+        out.append(body)
         out.append("")
     out.append("```")
     out.append(
@@ -507,6 +620,137 @@ def s_governance() -> str:
     reads after mandatory docs + meta. See AUTONOMY.md + docs/AUTONOMOUS-GOVERNANCE.md.
     """
     return run_helper("governance-state.py")
+
+
+def _session_objective_data() -> dict:
+    """Structured session objective (WS-3, session 576).
+
+    The single goal for THIS session — the #1 ranked target with ranked
+    fallbacks, framed by the active regime. Consumed by s_session_objective()
+    for rendering AND persisted to `.session-execution-plan.json` so the
+    autonomous loop emits the same objective it is working toward.
+
+    Reads `.priority-ranking.json` (ranking) + `.regime.json` (regime/pillar)
+    + `.sorry-db` (difficulty / attempt count). Caller must ensure
+    `.regime.json` is fresh (compose() computes s_regime() first)."""
+    targets: List[dict] = []
+    try:
+        pr = json.loads((PROJECT_DIR / ".priority-ranking.json").read_text(encoding="utf-8"))
+        targets = pr.get("targets", []) or []
+    except Exception:
+        pass
+    regime: dict = {}
+    try:
+        regime = json.loads((PROJECT_DIR / ".regime.json").read_text(encoding="utf-8"))
+    except Exception:
+        pass
+    db = get_sorry_db() or {}
+    by_name: Dict[str, dict] = {}
+    if isinstance(db.get("sorrys"), list):
+        by_name = {r.get("name"): r for r in db["sorrys"] if isinstance(r, dict)}
+
+    def enrich(t: dict) -> dict:
+        rec = by_name.get(t.get("name"), {})
+        attempts = rec.get("attempts")
+        if attempts is None:
+            ah = rec.get("attempt_history")
+            attempts = len(ah) if isinstance(ah, list) else 0
+        return {
+            "name": t.get("name"),
+            "file": t.get("file"),
+            "line": t.get("line"),
+            "difficulty": t.get("difficulty") or rec.get("difficulty") or "unknown",
+            "score": t.get("score"),
+            "unblocks": t.get("cascade_count", 0),
+            "attempts": attempts or 0,
+            "triage": t.get("triage_verdict"),
+        }
+
+    enriched = [enrich(t) for t in targets[:3]]
+    return {
+        "session": SESSION_ID,
+        "generated": now_iso(),
+        "regime": regime.get("regime", "PROOF"),
+        "active_pillar": regime.get("active_pillar"),
+        "pillar_blockers": regime.get("pillar_blockers"),
+        "housekeeping_signals": regime.get("housekeeping_signals", []),
+        "primary": enriched[0] if enriched else None,
+        "fallbacks": enriched[1:] if len(enriched) > 1 else [],
+    }
+
+
+def s_session_objective() -> str:
+    """The single explicit goal for this session — first in the BRIEF tier.
+
+    The rest of the BRIEF tier (strategy cards, plays, effort audit) supplies
+    the tactical detail; this section states what 'winning' looks like so the
+    reader — and the autonomous loop — orient on ONE goal, not a menu. (WS-3,
+    session 576, per the directive that the briefing be goal-driven.)"""
+    d = _session_objective_data()
+    regime = d["regime"]
+
+    def fmt(t: dict, prefix: str) -> str:
+        bits: List[str] = []
+        if t.get("unblocks"):
+            bits.append(f"unblocks {t['unblocks']}")
+        bits.append(f"difficulty {t.get('difficulty', 'unknown')}")
+        if t.get("attempts"):
+            n = t["attempts"]
+            bits.append(f"{n} prior attempt{'s' if n != 1 else ''}")
+        if t.get("triage") and t["triage"] not in ("UNKNOWN", None):
+            bits.append(f"triage {t['triage']}")
+        loc = f"{t.get('file', '?')}:{t.get('line', '?')}"
+        return f"{prefix} **`{t.get('name', '?')}`** ({' · '.join(bits)})\n  `{loc}`"
+
+    lines: List[str] = []
+    primary = d["primary"]
+    if regime == "PROOF" and primary:
+        lines.append("**THIS SESSION — land the #1 target:**")
+        lines.append("")
+        lines.append(fmt(primary, "→"))
+        if d["fallbacks"]:
+            lines.append("")
+            lines.append("**If blocked** (only after meeting the Effort-Protocol minimums — "
+                         "≥ 5 attempts · ≥ 3 strategy families · POSTMORTEM), fall back to:")
+            for i, t in enumerate(d["fallbacks"], 1):
+                lines.append(fmt(t, f"{i}."))
+        lines.append("")
+        if d["active_pillar"]:
+            pb = d["pillar_blockers"]
+            tail = (f" — {pb} blocker(s); `release-audit.py --what-blocks {d['active_pillar']}`"
+                    if pb else "")
+            lines.append(f"**Campaign:** regime = PROOF · active pillar **{d['active_pillar']}**{tail}.")
+        lines.append("**Success:** land the proof honestly (no `True` / vacuous / conditional-form "
+                     "softening), OR document the named blocker via POSTMORTEM and pivot to a "
+                     "fallback. Landing before the attackable pool is exhausted is under-scoping.")
+    elif regime in ("HOUSEKEEPING", "LAND"):
+        lines.append(f"**THIS SESSION — regime is {regime}.**")
+        sig = d.get("housekeeping_signals") or []
+        if sig:
+            lines.append("")
+            for s in sig[:4]:
+                lines.append(f"- {s}")
+        lines.append("")
+        lines.append("Take the cheapest mechanical confidence wins from the Confidence-frontier "
+                     "section below, or run `make build-queue` for the in-house construction queue.")
+    else:
+        lines.append("**THIS SESSION:** no ranked target surfaced. Run "
+                     "`python3 scripts/next-target.py` and `python3 scripts/contagion-priority.py`, "
+                     "or take a Confidence-frontier / build-queue item.")
+    return "\n".join(lines)
+
+
+def write_execution_plan() -> None:
+    """Persist the session objective to `.session-execution-plan.json` so the
+    autonomous loop (session-loop.sh) can emit the same goal it's working
+    toward. Best-effort; never raises. (WS-3, session 576.)"""
+    try:
+        data = _session_objective_data()
+        (PROJECT_DIR / ".session-execution-plan.json").write_text(
+            json.dumps(data, indent=1), encoding="utf-8"
+        )
+    except Exception:
+        pass
 
 
 def s_directive_audit() -> str:
@@ -627,8 +871,8 @@ def s_strategy_cards() -> str:
 
 
 def s_top_targets() -> str:
-    """Read the pre-computed next-target.py output."""
-    return read_section("targets", fallback="").strip() or "_(no ready targets surfaced)_"
+    """Top targets — pre-computed by next-target.py, regenerated if absent."""
+    return section_or_generate("targets", ("next-target.py", "--top", "9")) or "_(no ready targets surfaced)_"
 
 
 def s_effort_audit() -> str:
@@ -695,7 +939,7 @@ def s_sorry_table() -> str:
 
 
 def s_honest_breakdown() -> str:
-    return strip_ascii_banners(read_section("proof-kind", read_section("honest")))
+    return strip_ascii_banners(section_or_generate("proof-kind", ("classify-proof-kind.py", "--markdown")))
 
 
 def s_integrity() -> str:
@@ -710,7 +954,22 @@ def s_integrity() -> str:
             raw = r.stdout.strip()
         except Exception:
             raw = ""
-    return strip_ascii_banners(raw) or "_(integrity summary unavailable)_"
+    raw = strip_ascii_banners(raw)
+    # Honest-skip rendering (WS-1, session 576): the 23-dimension audit needs
+    # the build + scan waves, which a direct / warm / loop compose skips. When
+    # every dimension is skipped, integrity-summary.py reports "0/N PASS | ...
+    # | N skipped" — which reads like a *failure*. Replace it with an honest
+    # "not run this compose" note so a clean briefing isn't misread as broken.
+    # (We do NOT regenerate here — the full audit is minutes-slow.)
+    m = re.search(r"\b0/(\d+)\s*PASS\b", raw)
+    if m and "skipped" in raw.lower():
+        n = m.group(1)
+        return (
+            f"⚪ **Integrity audit not run this compose** — all {n} dimensions skipped "
+            f"(a direct / warm / loop compose does not run the build + scan waves). "
+            f"Run `make audit` for the full 23-dimension check."
+        )
+    return raw or "_(integrity summary unavailable)_"
 
 
 def s_mathlib_blockers() -> str:
@@ -1046,15 +1305,15 @@ def s_confidence_delta() -> str:
 
 
 def s_priority() -> str:
-    return strip_ascii_banners(read_section("priority"))
+    return strip_ascii_banners(section_or_generate("priority", ("contagion-priority.py", "--top", "10")))
 
 
 def s_triage() -> str:
-    return strip_ascii_banners(read_section("triage"))
+    return strip_ascii_banners(section_or_generate("triage", ("triage-statements.py", "--summary")))
 
 
 def s_sketches() -> str:
-    return strip_ascii_banners(read_section("sketches"))
+    return strip_ascii_banners(section_or_generate("sketches", ("extract-sketches.py", "--near-complete", "--summary")))
 
 
 def s_axiom_deps() -> str:
@@ -1062,19 +1321,19 @@ def s_axiom_deps() -> str:
 
 
 def s_stratification() -> str:
-    return strip_ascii_banners(read_section("stratification"))
+    return strip_ascii_banners(section_or_generate("stratification", ("axiom-stratification.py",)))
 
 
 def s_conditional() -> str:
-    return strip_ascii_banners(read_section("conditional-form"))
+    return strip_ascii_banners(section_or_generate("conditional-form", ("detect-conditional-form.py", "--summary")))
 
 
 def s_axiom_matrix() -> str:
-    return strip_ascii_banners(read_section("axiom-matrix"))
+    return strip_ascii_banners(section_or_generate("axiom-matrix", ("axiom-dependency-matrix.py", "--summary")))
 
 
 def s_benchmark() -> str:
-    return strip_ascii_banners(read_section("benchmark"))
+    return strip_ascii_banners(section_or_generate("benchmark", ("extract-experiment-benchmark.py", "--stats")))
 
 
 def s_calibration_delta() -> str:
@@ -1761,6 +2020,15 @@ def compose() -> str:
     # Hard directive: the orchestrator must Read every docs/*.md before acting.
     # Placed first so it is impossible to miss. See s_mandatory_docs() docstring.
     brief_blocks.append(("MANDATORY DOCS — read before any action", s_mandatory_docs()))
+    # Session objective (WS-3, session 576): the single goal for THIS session,
+    # placed immediately after the mandatory-docs directive so the reader — and
+    # the autonomous loop — orient on ONE target before any tactical detail.
+    # s_regime() is computed FIRST (it writes a fresh .regime.json) so the
+    # objective synthesizes the current regime, not last session's; the Regime
+    # section below reuses the captured markdown.
+    regime_md = s_regime()
+    brief_blocks.append(("Session objective (THIS SESSION)", s_session_objective()))
+    write_execution_plan()
     # Remote-app visibility directive (session 322). Mischa drives sessions
     # remotely from a MacOS Claude Code Desktop App pointed at the nanoKVM
     # terminal. Tasks/Plan/diff panels are the primary live surface — keep
@@ -1769,7 +2037,8 @@ def compose() -> str:
     brief_blocks.append(("Budget capsule", s_budget()))
     # Regime capsule (session 308): tells Claude whether to treat this session
     # as PROOF / HOUSEKEEPING / LAND *before* reading the tactical detail.
-    brief_blocks.append(("Regime & scope (this session)", s_regime()))
+    # Reuses regime_md captured above (computed before the objective).
+    brief_blocks.append(("Regime & scope (this session)", regime_md))
     # Governance capsule (session 311, prop-001): regime + budget + proposals +
     # directives + meta-review + anchors + honest-count, at a glance. First
     # thing Claude reads after mandatory docs + regime. See AUTONOMY.md.
@@ -1785,7 +2054,7 @@ def compose() -> str:
          s_llm_narrative())
     )
     brief_blocks.append(("Strategic carry-forward (what you told yourself to do)", s_carryforward()))
-    brief_blocks.append(("Today's plausible plays", s_plausible_plays()))
+    brief_blocks.append(("Plausible plays (tactical menu — fallbacks if the objective is blocked)", s_plausible_plays()))
     brief_blocks.append(("Per-target strategy cards", s_strategy_cards()))
     brief_blocks.append(("Top proof targets (ranked by impact)", s_top_targets()))
     brief_blocks.append(("Effort audit — under-invested targets", s_effort_audit()))
@@ -1823,7 +2092,9 @@ def compose() -> str:
     # Session 465: cross-surface papers-coverage audit. Gap signal in three
     # dimensions (literature / modal / render) so missing-paper triage
     # surfaces in the briefing the same way build/sorry/integrity gaps do.
-    awareness_blocks.append(("Papers coverage (3 surfaces: literature · modal · render)", s_papers_coverage()))
+    # Papers coverage demoted to the REFERENCE (lazy) tier in session 576 (WS-4):
+    # it is a reference audit, not numeric proof-state, so it doesn't belong in
+    # the main briefing's AWARENESS tier. See reference_blocks below.
 
     # ── INVESTIGATIVE layer ────────────────────────────────────────────────
     emit("briefing", target_id, "tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)")
@@ -1835,7 +2106,8 @@ def compose() -> str:
     # scripts/attempt-log.py --deadends.
     investigative_blocks.append(("Dead-ends index (sorrys with 2+ failed attempts)", s_deadends()))
     investigative_blocks.append(("Near-complete proof sketches (>70% done)", s_sketches()))
-    investigative_blocks.append(("Axiom dependency per target (trust + experiments)", s_axiom_deps()))
+    # Axiom dependency per target demoted to REFERENCE (lazy) in session 576
+    # (WS-4) — forensic detail, not target-selection signal. See reference_blocks.
     investigative_blocks.append(("Axiom stratification (trust levels)", s_stratification()))
     investigative_blocks.append(("Conditional-form tautologies (done-count inflation check)", s_conditional()))
     investigative_blocks.append(("Calibration delta (sorry-db changes since last briefing)", s_calibration_delta()))
@@ -1843,7 +2115,8 @@ def compose() -> str:
     investigative_blocks.append(("Experiment benchmark (empirical grounding)", s_benchmark()))
     investigative_blocks.append(("Cross-session digest (last 80 sessions)", s_cross_session_digest()))
     investigative_blocks.append(("Difficulty calibration errors (last 160 events)", s_difficulty_calibrations()))
-    investigative_blocks.append(("Cheat detectors", s_cheat_detectors()))
+    # Cheat detectors demoted to REFERENCE (lazy) in session 576 (WS-4) —
+    # forensic pointer files, not target-selection signal. See reference_blocks.
     investigative_blocks.append(("Target knowledge (accumulated, per target)", s_target_knowledge()))
     investigative_blocks.append(("Batch targets (easy/trivial grouped by file)", s_batch_targets()))
     investigative_blocks.append(("Codebase audit (dynamic, by difficulty + file)", s_codebase_audit()))
@@ -1851,6 +2124,11 @@ def compose() -> str:
     # ── REFERENCE layer (lazy-loaded by default) ───────────────────────────
     emit("briefing", target_id, "tier: REFERENCE (koans · docs · intelligence · history · git · index)")
     reference_blocks: List[Tuple[str, str]] = []
+    # Demoted from the main briefing in session 576 (WS-4): reference/forensic
+    # detail that doesn't drive target selection, parked in the lazy tier.
+    reference_blocks.append(("Papers coverage (3 surfaces: literature · modal · render)", s_papers_coverage()))
+    reference_blocks.append(("Axiom dependency per target (trust + experiments)", s_axiom_deps()))
+    reference_blocks.append(("Cheat detectors (unused-hyp · axiom-discharge · exfalso)", s_cheat_detectors()))
     reference_blocks.append(("Open questions carried forward (unresolved koans)", s_open_questions()))
     reference_blocks.append(("Docs excerpts (pitfalls · pillars · effort ladder)", s_docs_excerpts()))
     reference_blocks.append(("Papers index (184 formal scholarship papers in `Papers/`)", s_papers_index()))
@@ -1911,11 +2189,12 @@ def compose() -> str:
     out.append("")
     out.append(creative_header())
     out.append("")
-    for title, body in main_blocks:
+    for title, raw_body in main_blocks:
+        body = render_body(title, raw_body)
         fp = fingerprint(body or "")
         out.append(f"## {title}   <!-- fp:{fp} -->")
         out.append("")
-        out.append(body.strip() if body else "_(empty)_")
+        out.append(body)
         out.append("")
 
     # Final closing

@@ -236,8 +236,9 @@ Emit using: `bash scripts/emit.sh TYPE TARGET "message" [depth]`
 ## PROTOCOL (follow for each iteration)
 
 ### 1. Orient + Emit
-- Read `.session-briefing.md` — the targets, knowledge, integrity, sorry breakdown
-- EMIT your session strategy immediately after reading
+- Read `.session-briefing.md` — start with the **Session objective (THIS SESSION)** section at the very top: it names your #1 target, ranked fallbacks, and the success metric. The structured form is in `.session-execution-plan.json` (keys: `primary`, `fallbacks`, `regime`, `active_pillar`).
+- EMIT the chosen objective immediately: `./scripts/emit.sh strategy "$SESSION_ID" "Objective: prove <primary> (regime <R>, pillar <P>); fallbacks <f1>, <f2>"`
+- Then read the rest — knowledge, integrity, sorry breakdown
 - EMIT which targets you're considering and why (explain the ranking to viewers)
 
 ### 2. Select target

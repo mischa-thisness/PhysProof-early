@@ -67,6 +67,49 @@ Secondary fixes:
 - `mark-briefing-ingested.sh --verify` closes the handshake loop — checks
   that a `strategy`/`insight` event was actually emitted post-briefing.
 
+## Session 576 — freshness & goal-driven overhaul
+
+After OTS (the phantom-cycle autopilot) was uninstalled, the briefing is
+again read by interactive + spawned Claude sessions. The directive: *the
+briefing must be fresh, relevant, and goal-driven every session, including
+during `make loop`; token cost does not matter.* Six changes:
+
+1. **Self-sufficiency (WS-1).** The composer no longer trusts env vars or
+   `TMPDIR_SESSION/*.out` for *correctness*. `SESSION_ID` falls back to
+   `.session-number`; sorry counts fall back to `.sorry-db['stats']`; the
+   scanner-fed sections (`s_priority`, `s_triage`, `s_honest_breakdown`,
+   `s_stratification`, `s_conditional`, `s_axiom_matrix`, `s_benchmark`,
+   `s_top_targets`, …) regenerate from source in-process when TMPDIR is
+   empty (`section_or_generate()`). A direct / warm / loop compose now
+   renders the same real data the full harness does — no more `session 999`,
+   `?`-counts, `0/22 PASS`, or starved `_(empty)_` sections. Litmus:
+   `env -i python3 scripts/compose-briefing.py` shows none of those tokens.
+2. **Narrative always fresh (WS-2).** The `CLAUDECODE` nested-skip was
+   **removed** — it made the narrative a permanent deferral banner for every
+   in-Claude-Code reader. Its premise (recursive `claude -p` blocked) is no
+   longer true. The real bug was the `--max-budget-usd 0.50` cap: the ~200KB
+   digest is ~$0.75 of Opus input alone, so the call had been silently failing
+   since 2026-04-25 and serving stale. Cap raised to `$3.00`, timeout restored
+   to 300s. The SHA1(digest) cache is self-throttling — a fresh call fires only
+   when journals/sorry-db change, a cache-hit serves instantly otherwise.
+3. **Session objective (WS-3).** A new `s_session_objective()` leads the BRIEF
+   tier (right after MANDATORY DOCS): the #1 ranked target + ranked fallbacks +
+   success metric, synthesized from `.priority-ranking.json` + `.regime.json` +
+   `.sorry-db`. Persisted to `.session-execution-plan.json`; the autonomous loop
+   emits the chosen objective. The reader orients on ONE goal, not a menu.
+4. **Honest-empty + de-noise (WS-4).** All section rendering routes through
+   `render_body()`, which turns a legitimately-empty section into an honest
+   `✓ clean` / `— none` line instead of `_(empty)_`. Papers-coverage,
+   axiom-deps, and cheat-detectors demoted from the main briefing to the lazy
+   REFERENCE tier.
+5. **Drift-proofing (WS-5).** `scripts/sync-briefing-doc.py` AST-walks
+   `compose()` and writes `.briefing-section-manifest.json` (`--write` from
+   `end-session.sh`); `briefing-self-audit.py` calls `--check` (one
+   authoritative check, replacing the old count + title regexes).
+6. **Crash diagnosis inline (WS-5).** `start-session.sh`'s composer-crash
+   fallback now embeds `compose-briefing-doctor.py`'s classification + suggested
+   fix directly in the briefing.
+
 ## Architecture
 
 ```
@@ -80,33 +123,38 @@ scripts/start-session.sh
                  ├─ reads TMPDIR_SESSION outputs
                  ├─ runs 10 synthesis helpers
                  ├─ preserves .session-briefing.prev.md (for next-run diff)
-                 └─ writes .session-briefing.md (44 sections, fingerprinted)
+                 └─ writes .session-briefing.md (self-sufficient · fingerprinted;
+                    section list tracked by .briefing-section-manifest.json)
 ```
 
 ## Section ordering (attention economics)
 
-The briefing renders 53 `##` sections in five layers (one section,
+The briefing renders 56 `##` sections in five layers (one section,
 *Statement-level findings*, is conditional and only appears when
 `.statement-findings.json` reports a non-empty list). Numbering matches
-the order produced by `compose()` in `scripts/compose-briefing.py`. When
-adding or removing a section, also update this list — the doc-drift
-detector in `scripts/briefing-self-audit.py` checks the count and a
-title-set diff against this block.
+the order produced by `compose()` in `scripts/compose-briefing.py`. The
+**authoritative** ordered list lives in `.briefing-section-manifest.json`,
+regenerated from `compose()` by `scripts/sync-briefing-doc.py --write`
+(run from `end-session.sh`); `briefing-self-audit.py` calls
+`sync-briefing-doc.py --check` to flag any code↔manifest drift. This prose
+list is documentation — when you add or reorder a section, run `--write`
+and refresh the bullets below.
 
 ### Layer 1 — BRIEF (first ~10KB, load-bearing)
 
 Read this before anything else.
 
 1. **MANDATORY DOCS — read before any action** *(s310)* — pointers to the always-load reference docs: AUTONOMY, DIRECTIVES, ARCHITECTURE, SESSION-PROTOCOL, BRIEFING-SYSTEM, EFFORT-PROTOCOL, etc.
+1a. **Session objective (THIS SESSION)** *(s576)* — the single goal: #1 ranked target (`.priority-ranking.json`) + ranked fallbacks + success metric, framed by `.regime.json`. Persisted to `.session-execution-plan.json`; the autonomous loop emits it. Placed first so the reader orients on ONE goal before the tactical detail.
 2. **Briefing meta** — generation timestamp, warm/cold, cache state
 3. **Budget capsule** — one line: 5h/7d usage, last proof age, velocity, contagion
 4. **Regime & scope (this session)** *(s308)* — PROOF / HOUSEKEEPING / LAND classification from `regime-detect.py`; gates iteration scoping
 5. **Governance state (collaboration at a glance)** *(s311)* — proposal queue, temporal awareness, governance aggregator
 6. **Δ since last briefing** — diff vs `.session-briefing.prev.md`: session gap, Δopen, Δdone, changed sections
 7. **Heartbeat digest** — last 20 heartbeats' "To the next me" + "Open wondering" + "Orientation" (verbatim).
-8. **LLM-synthesized narrative** *(s274; nested-skip behaviour s403)* — `claude -p` synthesis across the last 10 journals + 20 heartbeats + 40-session digest. Bounded 5-min wall / $0.50 spend / content-hash cached. **When `CLAUDECODE=1`, the section renders only a deferred-refresh banner — no stale narrative body. See *Nested Claude Code session* below.**
+8. **LLM-synthesized narrative** *(s274; nested-skip removed s576)* — `claude -p` Opus synthesis across the last 10 journals + 20 heartbeats + 80-session digest. Bounded 5-min wall / **$3.00** spend / content-hash cached. **Fresh every session, including inside Claude Code and during `make loop`** — the old `CLAUDECODE` nested-skip was removed in s576 (the recursive call is not blocked here; the real failure had been the too-low $0.50 budget). The SHA1(digest) cache self-throttles: a fresh call fires only when content changed. On genuine failure the helper degrades to a loud ⚠ stale-fallback.
 9. **Strategic carry-forward** — deduped "What should happen next" from last 20 journals (top 24), ranked by recurrence
-10. **Today's plausible plays** — 3-4 synthesized plays from budget + open-sorry state + heartbeat directive + domain gaps
+10. **Plausible plays (tactical menu — fallbacks if the objective is blocked)** *(subordinated to the Session objective in s576)* — 3-4 synthesized plays from budget + open-sorry state + heartbeat directive + domain gaps
 11. **Per-target strategy cards** — for each active sorry: win/loss rates, named blocker, module stats, verdict
 12. **Top proof targets (ranked by impact)** — from `next-target.py`
 13. **Effort audit — under-invested targets** — RED/YELLOW/GREEN verdicts per target (from `effort-check.py --briefing`); permanent-by-design and fatigued-blocker classes routed elsewhere by `_sorry_classify.py`
@@ -263,7 +311,8 @@ All live in `scripts/`. Each reads from static project state, never mutates.
 | `docs-excerpts.py` | Top-3 from GOTCHAS/STRATEGY/EFFORT/FRONTIER | `docs/*.md` |
 | `briefing-self-audit.py` | Input freshness + blind-spot ribbon + s403 doc-drift checks | all scanner JSONs, `scripts/compose-briefing.py`, this doc |
 | `plausible-plays.py` | 3-4 synthesized plays from budget + state + heartbeat | `.sorry-db`, `.priority-ranking.json`, `Claude.Nature.md`, `data/experiment-benchmark.json` |
-| `llm-narrative-synthesis.py` *(s274; nested-skip s403)* | `claude -p` one-shot narrative synthesis (texture · threads · tensions · directional reads) for the BRIEF tier. Content-hash cached under `.llm-narrative-cache/`. Nested-mode (`CLAUDECODE=1`) renders banner-only without the stale body — see *Nested Claude Code session* below. | last 10 journals (trimmed to load-bearing sections), `extract-heartbeat-digest.py --last 20`, `cross-session-digest.py --last-sessions 80 --top 20`, `Claude.Nature.md` koans, `.sorry-db` snapshot |
+| `llm-narrative-synthesis.py` *(s274; nested-skip removed s576)* | `claude -p` Opus narrative synthesis (texture · threads · tensions · directional reads) for the BRIEF tier. Content-hash cached under `.llm-narrative-cache/`; **runs fresh every session including inside Claude Code** (`$3.00` budget, 300s wall). On failure → loud ⚠ stale-fallback. | last 10 journals (trimmed to load-bearing sections), `extract-heartbeat-digest.py --last 20`, `cross-session-digest.py --last-sessions 80 --top 20`, `Claude.Nature.md` koans, `.sorry-db` snapshot |
+| `sync-briefing-doc.py` *(s576)* | AST-walks `compose()` → `.briefing-section-manifest.json`; `--write` resyncs manifest + doc count, `--check` flags code↔manifest drift. | `scripts/compose-briefing.py`, `docs/BRIEFING-SYSTEM.md` |
 | `regime-detect.py` *(s308)* | PROOF / HOUSEKEEPING / LAND classifier; writes `.regime.json` as side effect | `.sorry-db`, `_sorry_classify.py` per-sorry routing |
 | `_sorry_classify.py` *(s308)* | Per-sorry routing into `permanent` / `fatigued_blocker` / `attackable`; imported by composer, effort-check, strategy-card | `.sorry-db` |
 | `governance-state.py` *(s311)* | Proposal queue + temporal awareness + governance aggregator capsule | `.temporal-state.json`, `.proposal-queue.json` |
@@ -302,34 +351,25 @@ threads, decelerating ones, tensions the project is holding in suspension.
   out, or returns empty, the helper falls forward to the most recent cached
   synthesis with a `⚠ STALE NARRATIVE` banner.
 
-### Nested Claude Code session — narrative deferred (s403)
+### Nested Claude Code session — nested-skip REMOVED (s576)
 
-When the env var `CLAUDECODE` (or `CLAUDE_CODE_ENTRYPOINT`) is set, the
-helper is running *inside* a Claude Code session — recursive `claude -p`
-calls are blocked by the parent harness. Before s403 the helper served
-the most recent cached synthesis with a soft `ℹ NESTED SESSION` banner;
-the s403 audit found the cache was 79+ sessions stale (last fresh:
-session 311) and the section was reading as authoritative current
-context. **Project policy: thematic reads are not directional signal
-once the gap is more than a handful of sessions, and presenting a
-session-311 read at session 403 is worse than rendering nothing.**
+**Historical (s403):** when `CLAUDECODE` / `CLAUDE_CODE_ENTRYPOINT` was set,
+the helper short-circuited to a banner-only deferral on the belief that the
+parent harness blocked recursive `claude -p`. The s403 audit had found the
+cache 79+ sessions stale and judged a stale thematic read worse than nothing.
 
-The helper now emits a banner-only block in nested mode:
-
-- States that refresh is deferred and that `claude -p` is blocked.
-- Names the last fresh session number, the cache timestamp, and the
-  staleness gap (when both numbers are available).
-- Points at `python3 scripts/llm-narrative-synthesis.py --force` from a
-  fresh terminal (no `CLAUDECODE`) or a cron context as the refresh path.
-- Does **not** print the cached narrative body. The reader's
-  load-bearing signal in BRIEF comes from the heartbeat digest, the
-  strategic carry-forward, and the plausible plays — those carry the
-  directional weight in nested mode.
-
-The cache itself is preserved; `--force` from a fresh terminal still
-reads/writes the same `.llm-narrative-cache/<key>.md`. Stats and error
-logs (`.llm-narrative.stats.json`, `.llm-narrative.error.log`) are
-untouched in nested mode — nested-skip is not counted as a failure.
+**Now (s576):** that nested-skip is **removed**. The recursive call is *not*
+blocked here (verified: `claude -p --dangerously-skip-permissions` returns
+rc=0 fresh nested), so the skip was making the narrative a permanent deferral
+banner for every in-Claude-Code reader — exactly the population that reads the
+briefing post-OTS. The genuine bug it masked was the `--max-budget-usd 0.50`
+cap (too low for the ~200KB Opus-input digest; failing since 2026-04-25). With
+the cap raised to `$3.00`, the helper now runs **fresh every session including
+inside Claude Code and during `make loop`**. The SHA1(digest) cache
+self-throttles (fresh call only when content changed); on a genuine failure the
+existing `⚠ STALE NARRATIVE` fall-forward applies. `--force` still bypasses the
+cache. If a future environment *does* block the nested call, the stale-fallback
+degrades honestly rather than silently deferring.
 
 **Why this lives in BRIEF and not REFERENCE.** The BRIEF tier carries
 *load-bearing strategic signal.* Heartbeats are verbatim prior voice;
