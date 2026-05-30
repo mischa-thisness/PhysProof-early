@@ -60,7 +60,7 @@ export default {
 
     try {
       // API routes + RSS/ATOM feeds
-      if (path.startsWith('/api/') || path === '/feed.xml' || path === '/atom.xml') {
+      if (path.startsWith('/api/') || path === '/feed.xml' || path === '/atom.xml' || path === '/heartbeats.xml') {
         return handleApiRequest(request, env, path, url);
       }
 
@@ -526,7 +526,7 @@ pb.querySelectorAll("a.paper-xref").forEach(function(a){a.addEventListener("clic
           });
           lines.push("");
           lines.push("Routes: / /live /sorrys /paradigm /learn /awareness /awareness/live /falsifiers /lessons /honest-history /axiom-simulator /glossary");
-          lines.push("RSS:    /feed.xml");
+          lines.push("RSS:    /feed.xml /heartbeats.xml");
           lines.push("HTML:   /");
         } catch (e) {
           lines.push("Error rendering plain text: " + e.message);

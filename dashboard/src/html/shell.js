@@ -26,6 +26,7 @@ const HTML_HEAD = `<!DOCTYPE html>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 88'><path d='M 20 18 V 60 A 30 30 0 0 0 80 60 V 22' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><line x1='20' y1='40' x2='40' y2='40' stroke='white' stroke-width='5' stroke-linecap='round'/><line x1='60' y1='40' x2='80' y2='40' stroke='white' stroke-width='5' stroke-linecap='round'/><circle cx='20' cy='11' r='9' fill='white'/><circle cx='80' cy='11' r='9' fill='none' stroke='white' stroke-width='4'/></svg>">
 <title>PhysProof — Dependency Graph</title>
 <link rel="alternate" type="application/rss+xml" title="PhysProof Session Journal" href="/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="PhysProof Heartbeats" href="/heartbeats.xml">
 <style>
 @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/jetbrains-mono-v21-latin-regular.woff2') format('woff2'); }
 @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/jetbrains-mono-v21-latin-600.woff2') format('woff2'); }
@@ -11496,6 +11497,8 @@ function renderHeartbeatsPanel() {
     + '<div class="hb-header">'
     + '<span class="hb-title">Heartbeats</span>'
     + '<span class="hb-lastgen" id="hb-lastgen"></span>'
+    + '<div class="feed-header-sep">|</div>'
+    + '<a href="/heartbeats.xml" target="_blank" rel="noopener noreferrer" title="RSS Feed" class="hb-rss"><svg width="12" height="12" viewBox="0 0 448 448" fill="currentColor"><circle cx="80" cy="368" r="80"/><path d="M0 176v80c132.5 0 240 107.5 240 240h80C320 319.4 176.6 176 0 176z"/><path d="M0 0v80c215 0 368 153 368 368h80C448 200.9 247.1 0 0 0z"/></svg><span style="text-transform:uppercase">rss</span></a>'
     + '</div>'
     + '<div class="hb-scroll" id="hb-scroll"><div class="hb-loading">Loading heartbeats...</div></div>'
     + '</div>';

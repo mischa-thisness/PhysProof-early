@@ -501,6 +501,10 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .hb-header { padding: 10px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: baseline; gap: 10px; position: sticky; top: 0; background: var(--bg1); z-index: 1; flex-shrink: 0; }
 .hb-title { font-size: 10px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: .06em; }
 .hb-lastgen { font-size: 9px; color: var(--text3); margin-left: auto; white-space: nowrap; }
+.hb-rss { display: flex; align-items: center; align-self: center; gap: 4px; color: var(--text3); text-decoration: none; font-size: 9px; font-weight: 600; letter-spacing: .04em; transition: color .15s; flex-shrink: 0; }
+.hb-rss:hover { color: var(--warning-text); }
+.hb-rss svg { opacity: .7; }
+.hb-rss:hover svg { opacity: 1; }
 .hb-scroll { flex: 1 1 0; min-height: 0; overflow-y: auto; padding: 10px 12px; display: flex; flex-direction: column; gap: 10px; }
 .hb-scroll::-webkit-scrollbar { width: 4px; }
 .hb-scroll::-webkit-scrollbar-track { background: transparent; }

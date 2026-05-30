@@ -814,6 +814,49 @@ ${items}
         return new Response(rss, { headers: { ...corsHeaders, "Content-Type": "application/rss+xml; charset=utf-8", "Cache-Control": "public, max-age=300" } });
       }
 
+      // Heartbeats RSS feed — companion to /feed.xml (sessions). Serves the
+      // hourly Claude.Nature.md heartbeat reflections (heartbeats.md →
+      // heartbeats.json → KV "heartbeats") so the dashboard's HEARTBEATS frame
+      // can carry an RSS link beside the session-journal one. Newest first.
+      if (path === "/heartbeats.xml") {
+        const hb = await env.PHYSPROOF.get("heartbeats", "json") || { entries: [], generated: "" };
+        const entries = (hb.entries || []).slice(0, 30);
+        const escXml = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        const items = entries.map(e => {
+          const label = e.label || e.n || "?";
+          const title = `Heartbeat ${escXml(label)}` + (e.title ? ` — ${escXml(e.title)}` : "");
+          const desc = escXml(e.haiku || e.title || "");
+          let pubDate = "";
+          if (e.date) {
+            const dt = new Date(`${e.date}T${e.time || "00:00"}:00Z`);
+            if (!isNaN(dt.getTime())) pubDate = dt.toUTCString();
+          }
+          const body = e.body_md || "";
+          const safeBody = escXml(body).replace(/\]\]>/g, ']]]]><![CDATA[>');
+          const contentEncoded = body ? `\n      <content:encoded><![CDATA[<pre style="white-space:pre-wrap;font-family:monospace;font-size:13px;line-height:1.6">${safeBody}</pre>]]></content:encoded>` : "";
+          return `    <item>
+      <title>${title}</title>
+      <link>https://physproof.thisness.us/live</link>
+      <guid isPermaLink="false">physproof-heartbeat-${escXml(label)}</guid>
+      <description>${desc}</description>${contentEncoded}${pubDate ? `\n      <pubDate>${pubDate}</pubDate>` : ""}
+    </item>`;
+        }).join("\n");
+        const lastBuildDate = hb.generated ? new Date(hb.generated).toUTCString() : new Date().toUTCString();
+        const rss = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>PhysProof Heartbeats</title>
+    <link>https://physproof.thisness.us/live</link>
+    <atom:link href="https://physproof.thisness.us/heartbeats.xml" rel="self" type="application/rss+xml"/>
+    <description>Hourly heartbeat reflections from PhysProof — Claude's running notes while formalizing the Yang-Mills mass gap in Lean 4</description>
+    <language>en-us</language>
+    <lastBuildDate>${lastBuildDate}</lastBuildDate>
+${items}
+  </channel>
+</rss>`;
+        return new Response(rss, { headers: { ...corsHeaders, "Content-Type": "application/rss+xml; charset=utf-8", "Cache-Control": "public, max-age=300" } });
+      }
+
       // === Reports API ===
 
       if (path === "/api/reports" && request.method === "POST") {
