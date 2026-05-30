@@ -44,8 +44,8 @@ contagion: 0
   theory_bound: "[0, 0.5]"
   theory_bound_name: "Perturbative QCD at Z pole"
   pass: true
-  reference: "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
-  doi: "10.1093/ptep/ptac097"
+  reference: "PDG 2024, Navas et al., Phys. Rev. D 110, 030001 (2024)"
+  doi: "10.1103/PhysRevD.110.030001"
   year: 2024
   lab: "PDG"
 - name: alpha_s_1tev
@@ -173,11 +173,11 @@ def alpha_s_tau : Measurement where
   dimension := Dimension.dimensionless
 
 /-- Strong coupling at the Z mass scale (world average).
-    Reference: PDG 2024. -/
+    Reference: PDG 2024 (Navas et al., Phys. Rev. D 110, 030001). -/
 def alpha_s_mz : Measurement where
   experimentName := "Strong coupling α_s(M_Z) world average"
-  source := "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
-  doi := "10.1093/ptep/ptac097"
+  source := "PDG 2024, Navas et al., Phys. Rev. D 110, 030001 (2024)"
+  doi := "10.1103/PhysRevD.110.030001"
   year := 2024
   value := 1180 / 10000 -- 0.1180
   uncertainty := 9 / 10000 -- ± 0.0009

@@ -153,3 +153,34 @@ verification catching up to the scanners**, not a count correction:
 **Open structural recommendation (still Mischa's call):** add `globs` to the
 `lean_lib PhysProof` target (or a CI all-modules build target) so future modules
 cannot silently orphan. Until then, re-run the BFS-closure check periodically.
+
+### Update (same day) — all 8 orphans closed + guard installed
+
+The "3 still orphaned" turned out to be cheaply fixable on inspection:
+
+- **`alpha_s_mz` dedup.** `FundamentalConstantsTest`'s `def alpha_s_mz` was
+  value-identical to `AsymptoticFreedomTest`'s (0.1180 ± 0.0009); only the
+  citation differed — and the *orphan* carried the **correct** PDG-2024 reference
+  (Navas et al., Phys. Rev. D 110, 030001) while the built canonical had a stale
+  one (labelled "2024" but citing the PTEP-2022 publication). Resolved by
+  promoting the correct citation into the canonical def **and** its `@dashboard`
+  node, deleting the duplicate (and its duplicate dashboard node), and importing
+  the canonical into `FundamentalConstantsTest`. This automatically unblocked
+  `MutationTest` (which imports it).
+- **`Interactive.Explore`** did not reference *renamed* identifiers after all —
+  `z_boson_mass`, `neutron_heavier_than_proton`, `lepton_mass_hierarchy` all live
+  in `ParticleZooTest`; Explore simply never imported it. One-line fix.
+
+All 8 audited orphans are now wired into `PhysProof.lean`. Full build green
+(8557 jobs), "All linting checks passed". Headline metrics unchanged (file-based
+scanners — verified delta-0, incl. `total_declarations`, since deleting a `def`
+doesn't touch the proof census). **Orphans: 8 → 0.**
+
+**Guard installed.** `scripts/check-orphans.sh` + `make orphan-check` BFS the
+import closure from `PhysProof.lean` and fail (exit 1) if any module is
+unreachable, with an allowlist (`scripts/orphan-allowlist.txt`, currently empty)
+for deliberate standalones. Wired as a prerequisite of `make audit`. **Chosen
+over lakefile `globs` deliberately:** import-reachability enforces the *stronger*
+property — every module is built AND `#lint`'d AND footer-checked — whereas a
+glob only guarantees compilation, leaving glob-built-but-unimported modules still
+outside the root `#lint`.

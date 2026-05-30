@@ -305,20 +305,24 @@ import PhysProof.Bridge.QuantumInfoBridge
 -- Orphan-integrity wiring (2026-05-29 orphan audit, follow-up to s573 META/orphaned-modules-audit).
 -- These modules existed in PhysProof/ but were imported by nothing, so `lake build`/CI never
 -- compiled them: their assert_no_sorry / #print axioms footers never ran and regressions were
--- invisible. The 5 wired here all build clean standalone (0 real sorry terms each); their axioms
--- and conditional-form theorems were already counted by the file-based scanners, so this changes
--- BUILD coverage, not headline counts. Three of the 8 audited orphans are left orphaned:
---   • Interactive.Explore — fails to compile against 4 renamed identifiers (z_boson_mass, …);
---   • Validation.FundamentalConstantsTest — duplicates `def alpha_s_mz` (with divergent PDG
---     citation metadata) already defined in Validation.ParticlePhysics.AsymptoticFreedomTest;
---     reconciling requires a canonical-citation decision before it can join the build;
---   • Validation.MutationTest — imports FundamentalConstantsTest, so blocked by the same dup.
--- See META/orphaned-modules-audit.
+-- invisible. All 8 audited orphans are now wired (0 real sorry terms each); their axioms and
+-- conditional-form theorems were already counted by the file-based scanners, so this changed
+-- BUILD coverage, not headline counts. Two needed a fix before they could compile in-tree
+-- (also 2026-05-29):
+--   • FundamentalConstantsTest duplicated `def alpha_s_mz`; deduped against the canonical def in
+--     ParticlePhysics.AsymptoticFreedomTest (identical value — the correct PDG-2024 citation was
+--     promoted into the canonical def). MutationTest imports it, so both are now wireable.
+--   • Interactive.Explore referenced identifiers it never imported (z_boson_mass et al.); fixed
+--     by importing ParticleZooTest.
+-- `make orphan-check` now fails if any module becomes unreachable from this root again.
 import PhysProof.Validation.ParticleZooTest
+import PhysProof.Validation.FundamentalConstantsTest
+import PhysProof.Validation.MutationTest
 import PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness
 import PhysProof.Foundations.ComputableAnalysis.CybenkoLemma1
 import PhysProof.Physics.QFT.Axioms.CPTTheorem
 import PhysProof.Analysis.UnboundedOperator.AnalyticVector
+import PhysProof.Interactive.Explore
 
 -- Run PhysProof linters across all imported modules.
 -- Three linters active (session 144):

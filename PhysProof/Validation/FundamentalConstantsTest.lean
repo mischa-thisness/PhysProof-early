@@ -48,19 +48,6 @@ links:
   doi: "10.1103/RevModPhys.93.025010"
   year: 2021
   lab: "CODATA"
-- name: alpha_s_mz
-  display_name: "Strong coupling constant alpha_s(M_Z) (PDG 2024)"
-  lean_def: alpha_s_mz
-  value: 0.1180
-  uncertainty: 0.0009
-  unit: "dimensionless"
-  theory_bound: "[0.10, 0.13]"
-  theory_bound_name: "Asymptotic freedom range"
-  pass: true
-  reference: "S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)"
-  doi: "10.1103/PhysRevD.110.030001"
-  year: 2024
-  lab: "PDG"
 - name: sin2_theta_w
   display_name: "Weak mixing angle sin^2(theta_W) MSbar (PDG 2024)"
   lean_def: sin2_theta_w
@@ -177,6 +164,8 @@ PAPER: Tiesinga et al., "CODATA recommended values of the fundamental physical c
 -/
 
 import PhysProof.Validation.TestablePrediction
+-- alpha_s_mz is defined canonically here (dedup 2026-05-29 orphan-integrity pass):
+import PhysProof.Validation.ParticlePhysics.AsymptoticFreedomTest
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -218,19 +207,13 @@ def alpha_inverse_codata2018 : Measurement where
 
 /-! ## QCD and electroweak constants -/
 
-/-- Strong coupling constant alpha_s(M_Z) = 0.1180 +- 0.0009 (PDG 2024).
-    Governs all strong interactions. Runs with energy scale per the beta function;
-    the quoted value is at the Z pole mass. Asymptotic freedom implies alpha_s -> 0
-    at high energies, confinement implies alpha_s -> large at low energies. -/
-def alpha_s_mz : Measurement where
-  experimentName := "Strong coupling alpha_s(M_Z) (PDG 2024)"
-  source := "S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)"
-  doi := "10.1103/PhysRevD.110.030001"
-  year := 2024
-  value := 1180 / 10000              -- 0.1180
-  uncertainty := 9 / 10000           -- +- 0.0009
-  uncertainty_nonneg := by norm_num
-  dimension := Dimension.dimensionless
+-- `alpha_s_mz` (strong coupling at M_Z) is now defined canonically in
+-- PhysProof.Validation.ParticlePhysics.AsymptoticFreedomTest (imported above), to
+-- avoid a duplicate definition. The two copies were identical in value/uncertainty
+-- (0.1180 ± 0.0009); this module's copy carried the correct PDG-2024 citation
+-- (Navas et al., Phys. Rev. D 110, 030001), which has been promoted into the
+-- canonical def and its @dashboard node. The consistency theorem below resolves
+-- `alpha_s_mz` to that canonical def.
 
 /-- Weak mixing angle sin^2(theta_W) = 0.23129 +- 0.00004 (PDG 2024, MS-bar).
     Relates the W and Z boson masses: cos(theta_W) = m_W / m_Z. The value

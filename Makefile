@@ -4,7 +4,7 @@
 
 .PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic doc-freshness paradigm-data knowledge query-history reclassify strategies metrics loop loop-start loop-end compliance freshness analytics analytics-audit journal-quality retro knowledge-query auto-calibrate axiom-matrix conditional-form
 # Aliases (backward compat)
-.PHONY: sorry-list sorry-ready scan-references narratives papers diagrams vacuous-update audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable monitor validate-statements mathlib-gaps nolint-audit triage sketches priority obligations axiom-debt prove watch benchmark module-graph module-graph-md build-queue papers-coverage papers-render-check papers-audit
+.PHONY: sorry-list sorry-ready scan-references narratives papers diagrams vacuous-update audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable monitor validate-statements mathlib-gaps nolint-audit triage sketches priority obligations axiom-debt prove watch benchmark module-graph module-graph-md orphan-check build-queue papers-coverage papers-render-check papers-audit
 # Session 247 honest-count tooling
 .PHONY: honesty honest proof-kind unused-hyp axiom-discharge exfalso
 # Session 248 effort protocol
@@ -335,7 +335,9 @@ lint:
 	@bash scripts/run-lint.sh
 
 # Individual checks (usable standalone, not in help)
-audit:
+# Depends on orphan-check: a module unreachable from PhysProof.lean is never
+# built/linted by CI, so the audit must fail loudly if one appears (2026-05-29).
+audit: orphan-check
 	@bash scripts/audit-scan.sh
 	@echo ""
 	@bash scripts/audit-scan.sh --stats
@@ -707,6 +709,7 @@ axiom-matrix: ; @python3 scripts/axiom-dependency-matrix.py
 conditional-form: ; @python3 scripts/detect-conditional-form.py
 module-graph: ; @python3 scripts/export-module-import-graph.py
 module-graph-md: ; @python3 scripts/export-module-import-graph.py --markdown
+orphan-check: ; @bash scripts/check-orphans.sh   # fail if any module is unreachable from PhysProof.lean
 
 # ── Honest-count tooling (session 247) ───────────────────────
 # These detectors expose structured fraud that the token-counting

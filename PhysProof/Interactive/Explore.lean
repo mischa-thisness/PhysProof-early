@@ -77,6 +77,7 @@ PAPER: S. Navas et al. (PDG), "Review of Particle Physics", Phys. Rev. D 110, 03
 
 
 import PhysProof.Validation.FundamentalConstantsTest
+import PhysProof.Validation.ParticleZooTest  -- z_boson_mass, neutron_heavier_than_proton, lepton_mass_hierarchy, …
 import PhysProof.Validation.ParticlePhysics.BellTest
 import PhysProof.Foundations.ItFromBit.Interpreter
 import PhysProof.Foundations.ItFromBit.GapDetector

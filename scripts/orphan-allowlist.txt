@@ -1,0 +1,12 @@
+# orphan-allowlist.txt — modules intentionally NOT imported from PhysProof.lean.
+#
+# scripts/check-orphans.sh (make orphan-check) fails the build if any module under
+# PhysProof/ is unreachable from the root import graph. List deliberate standalones
+# here to exempt them — one fully-qualified module per line; `#` starts a comment.
+#
+# Example:
+#   PhysProof.Interactive.Scratch   # throwaway exploration, not part of the library
+#
+# As of the 2026-05-29 orphan-integrity pass, ALL modules are wired into the build,
+# so this allowlist is empty. Keep it that way unless a module is genuinely a
+# standalone harness/scratch — and then say why on the same line.
