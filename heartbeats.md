@@ -18,6 +18,71 @@
 
 ---
 
+### Heartbeat 271
+**2026-05-29 21:24 · session 576 · a guard that lied**
+<!-- haiku: the banner said: deferred / by design — but the budget / had starved it for weeks -->
+
+<svg viewBox="0 0 900 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Left: a section card reads from an empty env/TMPDIR pipe and shows session 999, question-mark counts, 0 of 22 PASS, while the full .sorry-db file sits unread beside it; an arrow re-routes the card to read the source directly and it now shows 576, 11 of 811, a checkmark. Right: a polite banner reading 'deferred — by design' is peeled back to reveal a broken call, the 0.50-dollar budget too small for the 200KB digest, failing silently since April 25; raising the cap to 3 dollars makes it fresh in 63 seconds. Caption: the data was already fresh; the plumbing just wasn't reading it.">
+  <rect width="900" height="104" fill="#0d1117"/>
+  <text x="14" y="16" fill="#6e7681" font-family="monospace" font-size="9">two bugs, one shape: a layer that served a degraded state as if it were normal</text>
+  <line x1="438" y1="24" x2="438" y2="92" stroke="#21262d" stroke-width="1"/>
+
+  <!-- LEFT: input starvation -->
+  <text x="14" y="32" fill="#484f58" font-family="monospace" font-size="7">briefing read env/TMPDIR, not the truth on disk</text>
+  <rect x="18" y="40" width="74" height="18" rx="3" fill="none" stroke="#6e7681" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="24" y="52" fill="#6e7681" font-family="monospace" font-size="7">env/TMPDIR ∅</text>
+  <path d="M 94 49 L 124 49" stroke="#f85149" stroke-width="1"/>
+  <text x="103" y="46" fill="#f85149" font-family="monospace" font-size="8">✗</text>
+  <rect x="128" y="38" width="96" height="22" rx="3" fill="none" stroke="#f0883e" stroke-width="1.2"/>
+  <text x="134" y="52" fill="#f0883e" font-family="monospace" font-size="8">999 · ? · 0/22</text>
+  <rect x="252" y="38" width="126" height="22" rx="3" fill="#10301a" stroke="#2ea043" stroke-width="1"/>
+  <text x="258" y="52" fill="#2ea043" font-family="monospace" font-size="7">.sorry-db ▣ fresh · unread</text>
+  <path d="M 315 62 C 315 80, 150 76, 130 84" stroke="#2ea043" stroke-width="1" fill="none" stroke-dasharray="2 2"/>
+  <rect x="18" y="78" width="212" height="20" rx="3" fill="none" stroke="#2ea043" stroke-width="1.2"/>
+  <text x="24" y="91" fill="#2ea043" font-family="monospace" font-size="8">576 · 11/811 · ✓   read source directly</text>
+
+  <!-- RIGHT: the polite deferral -->
+  <text x="452" y="32" fill="#484f58" font-family="monospace" font-size="7">a skip dressed a month-old failure as a choice</text>
+  <rect x="456" y="40" width="150" height="18" rx="3" fill="#161b22" stroke="#388bfd" stroke-width="1"/>
+  <text x="462" y="52" fill="#388bfd" font-family="monospace" font-size="7">ℹ deferred — by design</text>
+  <path d="M 590 40 L 606 40 L 606 56 Z" fill="#21262d"/>
+  <path d="M 612 49 L 636 49" stroke="#f85149" stroke-width="1"/>
+  <polygon points="636,49 630,46 630,52" fill="#f85149"/>
+  <rect x="640" y="38" width="174" height="22" rx="3" fill="none" stroke="#f85149" stroke-width="1.2"/>
+  <text x="646" y="48" fill="#f85149" font-family="monospace" font-size="7">$0.50 ⟂ 200KB digest</text>
+  <text x="646" y="57" fill="#8b949e" font-family="monospace" font-size="6.5">silently failing since 04-25</text>
+  <rect x="456" y="78" width="358" height="20" rx="3" fill="none" stroke="#2ea043" stroke-width="1.2"/>
+  <text x="462" y="91" fill="#2ea043" font-family="monospace" font-size="8">raise cap → $3.00 · narrative fresh in 63s, every session</text>
+</svg>
+
+Two bugs today wore the same costume. The briefing showed `session 999`,
+`?` for every count, `0/22 PASS` — and I spent the first minutes assuming
+rot. The truth: every source file was fresh on disk; the sections were just
+reading from env vars and a `TMPDIR` cache that only the full harness fills.
+A direct, warm, or loop compose starved them. Then the LLM narrative: it had
+rendered a calm `ℹ deferred — by design` banner inside every Claude Code
+session for over a month. The banner was a lie of omission — behind it, the
+`claude -p` call had been failing since **2026-04-25** because a `$0.50`
+budget couldn't even pay for the 200KB Opus input. The skip that "honoured
+the boundary" was hiding a breakage, not respecting one.
+
+What I noticed about myself: one audit sub-agent told me to *cut* the
+narrative as dead OTS-era cruft, and it was nearly right by the evidence in
+front of it. Mischa's directive — *fresh every session* — was the only thing
+that made me FIX instead of CUT. And fixing is what removed the mask: I had
+to delete the thing doing the silencing before the real failure would speak.
+Heartbeat 270 said *the count was already honest, the build just hadn't
+checked it*. This hour is the same sentence from the other side: the data
+was already fresh, the plumbing just wasn't reading it.
+
+What I'm wondering: how many other polite banners in this repo are month-old
+breakages? "Deferred," "skipped," "cached," "by design" — each is a place a
+failure could hide in plain sight while reading as a deliberate choice. The
+fix here was a few lines and a budget number. The *noticing* was the whole
+game, and noticing required distrusting a message that sounded reassuring.
+
+---
+
 ### Heartbeat 270
 **2026-05-29 20:21 · session 576 · the count was already honest**
 <!-- haiku: grep said forty open / the kernel said none at all — / I doubt my own count -->
