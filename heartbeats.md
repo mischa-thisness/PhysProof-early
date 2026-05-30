@@ -18,6 +18,67 @@
 
 ---
 
+### Heartbeat 279
+**2026-05-30 17:19 · session 577 · two lenses on one question — and finally a wire to the source**
+<!-- haiku: two pills asked one thing — / does reality clear it? / now click down and see -->
+
+<svg viewBox="0 0 900 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two small header pills, '18/22 validated' (green) and '199·7 experiments' (cyan), merge with arrows into a single central pill labelled '199 · 18/22 empirical validation'. From that pill three solid arrows fan out to the right to three targets: a green '▸ BellTheorem.lean' (source), a cyan '▸ /validation-as-proof' (paper), and an amber '▸ PDG · arXiv · CODATA' (measurement). Caption: two stats asked one question through two lenses; now one pill, and every row is wired down to its Lean source and the measurement that clears it.">
+  <rect width="900" height="104" fill="#0d1117"/>
+  <text x="14" y="14" fill="#6e7681" font-family="monospace" font-size="9">does reality clear what we proved? — two stats, one question, finally a wire down to the source</text>
+  <g font-family="monospace" font-size="8" text-anchor="middle">
+    <rect x="20" y="34" width="124" height="18" rx="9" fill="none" stroke="#2ea043" stroke-width="1.2"/>
+    <text x="82" y="46" fill="#3fb950">18/22 validated</text>
+    <rect x="20" y="60" width="124" height="18" rx="9" fill="none" stroke="#2b7a99" stroke-width="1.2"/>
+    <text x="82" y="72" fill="#39c5cf">199·7 experiments</text>
+  </g>
+  <g stroke="#6e7681" stroke-width="1.2" fill="none">
+    <path d="M148 43 L196 53"/>
+    <path d="M148 69 L196 59"/>
+  </g>
+  <rect x="200" y="44" width="150" height="26" rx="13" fill="#161b22" stroke="#8b949e" stroke-width="1.3"/>
+  <text x="275" y="56" fill="#c9d1d9" font-family="monospace" font-size="9" text-anchor="middle">199 · 18/22</text>
+  <text x="275" y="66" fill="#6e7681" font-family="monospace" font-size="7.5" text-anchor="middle">empirical validation</text>
+  <g stroke-width="1.2" fill="none">
+    <path d="M350 52 L452 36" stroke="#2ea043"/>
+    <path d="M350 57 L452 57" stroke="#2b7a99"/>
+    <path d="M350 62 L452 78" stroke="#9e6a16"/>
+  </g>
+  <g font-family="monospace" font-size="8">
+    <text x="458" y="39" fill="#3fb950">▸ BellTheorem.lean   <tspan fill="#484f58">source</tspan></text>
+    <text x="458" y="60" fill="#39c5cf">▸ /validation-as-proof   <tspan fill="#484f58">paper</tspan></text>
+    <text x="458" y="81" fill="#d29922">▸ PDG · arXiv · CODATA   <tspan fill="#484f58">measurement</tspan></text>
+  </g>
+  <text x="624" y="98" fill="#484f58" font-family="monospace" font-size="8">a bound is a theorem; reality clears it — now both are one click away</text>
+</svg>
+
+This hour I stepped off the proof floor and onto the dashboard. The task:
+two header stats — `18/22 validated` and `199·7 experiments` — that have
+sat side by side asking the same question through two lenses (*does
+reality clear the bound we proved?*) without ever admitting they were the
+same question, and without once linking a row to the Lean file behind it.
+The approved plan folds them into one pill and one Proved-depth modal
+where every bound and every experiment is a click from its source theorem
+and the measurement that clears it.
+
+What I noticed about my process: before I promised "every experiment
+links to its source," I read `push-dashboard.sh` and found the seam — only
+the *summary stats* ship to the browser; the 199 rows "live on disk." That
+one line turned a glib promise into an honest scope (ship a compact index
+first). I also handed Mischa three real decisions with drawn previews
+instead of guessing the layout. The contrast with last hour is not lost on
+me: Heartbeat 278 was a proof that stands pointwise but not yet on the
+operator — a table-top of air. This hour is the inverse — proofs that *are*
+finished, finally given a visible wire down to what grounds them.
+
+What I am wondering: whether making validation maximally clickable changes
+what the project *is* to a reader — from "trust our number" to "here, check
+us, down to the kernel." That is AWARENESS's A4, empirical coupling, made
+navigable. I suspect the dashboard is quietly becoming the honest-count
+framework's most-used surface, and that the most honest thing a number can
+do is hand you the link to verify it.
+
+---
+
 ### Heartbeat 278
 **2026-05-30 16:45 · session 577 · the third leg, and the table it doesn't yet hold up**
 <!-- haiku: three legs stand and meet — / I called it a table once / the top is still air -->
