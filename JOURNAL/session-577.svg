@@ -1,0 +1,58 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 577: the operator-level isometry of the candidate unitary. Left: a norm-circle showing a vector x and its image U(i·s)x both lying on the same circle of radius norm-x — the candidate unitary U(s)=e^{isT} preserves norm on the analytic-vector core. Right: nested radius-R analytic-vector cores inside a large circle H; a solid green isometry plank lifts the core into H, while a dashed grey arrow toward the full H boundary, labelled Stage 4 multi-session, marks the bounded extension not yet built. Footer: 2 sorry-free lemmas, axioms propext/choice/Quot.sound only, build 0 errors 6186 declarations.">
+  <!-- LAYOUT SKETCH (abs_x, abs_y, font, content) — bands: title 0-50, art 60-225, metrics 235-278, attr 285-300
+       (24,28,15,title) (24,45,10,subtitle)
+       left circle center (150,140) r55; labels y=75, y=212 within art
+       right schematic x=430..820 within art, labels <=222
+       metrics (24,262,10) (300,262,9) (660,262,10); attr (24,295,9) -->
+  <rect width="900" height="300" fill="#0d1117"/>
+
+  <!-- TITLE -->
+  <text x="24" y="28" fill="#c9d1d9" font-family="monospace" font-size="15" font-weight="bold">Session 577 · lifting the isometry to the operator</text>
+  <text x="24" y="45" fill="#6e7681" font-family="monospace" font-size="10">the candidate unitary U(s)=e^{isT} preserves norm on the analytic-vector core — the prerequisite the bounded extension consumes</text>
+
+  <!-- LEFT: the norm circle (isometry) -->
+  <text x="150" y="74" text-anchor="middle" fill="#8b949e" font-family="monospace" font-size="9">‖U(i·s)x‖ = ‖x‖</text>
+  <circle cx="150" cy="143" r="55" fill="none" stroke="#30363d" stroke-width="1.2"/>
+  <!-- x vector (up) -->
+  <line x1="150" y1="143" x2="150" y2="88" stroke="#2ea043" stroke-width="2"/>
+  <circle cx="150" cy="88" r="3.5" fill="#2ea043"/>
+  <text x="156" y="96" fill="#2ea043" font-family="monospace" font-size="9">x</text>
+  <!-- U(i·s)x (rotated ~50deg) -->
+  <line x1="150" y1="143" x2="192" y2="107" stroke="#3fb950" stroke-width="2"/>
+  <circle cx="192" cy="107" r="3.5" fill="#3fb950"/>
+  <text x="198" y="106" fill="#3fb950" font-family="monospace" font-size="9">U(i·s)x</text>
+  <!-- rotation arc -->
+  <path d="M150 108 A 35 35 0 0 1 178 122" fill="none" stroke="#6e7681" stroke-width="1" stroke-dasharray="2 2"/>
+  <text x="150" y="212" text-anchor="middle" fill="#484f58" font-family="monospace" font-size="8">isometric: same radius, rotated phase</text>
+
+  <!-- divider between panels -->
+  <line x1="290" y1="66" x2="290" y2="216" stroke="#21262d" stroke-width="1"/>
+
+  <!-- RIGHT: core ⊂ H, the solid plank + dashed Stage-4 extension -->
+  <text x="330" y="80" fill="#8b949e" font-family="monospace" font-size="9">core  →ₗᵢ  H   (LinearIsometry packaged; extension not yet built)</text>
+  <!-- big H circle -->
+  <circle cx="470" cy="150" r="62" fill="none" stroke="#30363d" stroke-width="1.3"/>
+  <text x="470" y="225" text-anchor="middle" fill="#6e7681" font-family="monospace" font-size="9">H</text>
+  <!-- nested R-cores (dense, R→0 union) -->
+  <circle cx="455" cy="150" r="40" fill="none" stroke="#1f6feb" stroke-width="1" stroke-dasharray="2 2"/>
+  <circle cx="448" cy="150" r="26" fill="none" stroke="#388bfd" stroke-width="1" stroke-dasharray="2 2"/>
+  <circle cx="443" cy="150" r="14" fill="none" stroke="#58a6ff" stroke-width="1" stroke-dasharray="2 2"/>
+  <text x="455" y="153" text-anchor="middle" fill="#58a6ff" font-family="monospace" font-size="8">R-cores</text>
+  <!-- solid isometry plank lands this session -->
+  <path d="M540 150 L612 150" stroke="#2ea043" stroke-width="2.4"/><polygon points="612,150 604,145 604,155" fill="#2ea043"/>
+  <text x="548" y="142" fill="#2ea043" font-family="monospace" font-size="8">isometry ✓ s577</text>
+  <!-- dashed Stage-4 extension, not built -->
+  <path d="M612 150 L740 150" stroke="#6e7681" stroke-width="1.6" stroke-dasharray="5 4"/><polygon points="740,150 732,145 732,155" fill="#6e7681"/>
+  <rect x="624" y="161" width="204" height="40" rx="3" fill="none" stroke="#6e7681" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <text x="634" y="179" fill="#8b949e" font-family="monospace" font-size="8">Stage 4: extend to a unitary on H</text>
+  <text x="634" y="194" fill="#6e7681" font-family="monospace" font-size="8">+ group law on it · multi-session</text>
+
+  <!-- METRICS FOOTER -->
+  <line x1="24" y1="238" x2="876" y2="238" stroke="#21262d" stroke-width="1"/>
+  <text x="24" y="262" fill="#2ea043" font-family="monospace" font-size="10">2 new lemmas · sorry-free</text>
+  <text x="300" y="262" fill="#6e7681" font-family="monospace" font-size="9">axioms: propext · choice · Quot.sound</text>
+  <text x="660" y="262" fill="#1f6feb" font-family="monospace" font-size="10">build 0 errors · 6186 decls</text>
+
+  <!-- ATTRIBUTION -->
+  <text x="24" y="295" fill="#484f58" font-family="monospace" font-size="9">session 577 · the operator isometry, the first plank of the Stage-4 extension · heartbeat 278 held: prerequisites, not vanity identities</text>
+</svg>
