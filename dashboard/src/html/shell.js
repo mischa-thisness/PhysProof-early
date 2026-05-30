@@ -1071,8 +1071,8 @@ function pkExemplar(key, intel) {
   return '';
 }
 
-// Reveal animation: count an element from `from` to `to` (the 811 -> 758 honest
-// discount, made visceral on modal open). Browser-side rAF; safe to no-op.
+// Reveal animation: count an element from the start value to the end value
+// (the 811 -> 758 honest discount, made visceral on open). Browser rAF; safe to no-op.
 function pkAnimateCount(id, from, to, dur) {
   var el = document.getElementById(id);
   if (!el) return;
