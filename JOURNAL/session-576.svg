@@ -1,0 +1,77 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 576: the analytic-orbit one-parameter group law U(s+t)=U(s)U(t), the third and final Stone-theorem hypothesis, landed sorry-free. A horizontal Stone-chain timeline shows three green nodes — isometry (s575), strong continuity (s575), and the group law (s576, a large green star) — feeding a dashed future node 'Stone reconstruction'. Lower-left: an N-by-N antidiagonal grid depicting the exponential Cauchy product, with anti-diagonals k=n+m colored, regrouping into the equation expOrbit(s+t) = sum over k of (s^k/k!) acting on U_k(t). Lower-right: a red blocked chip for horizontalLift, charter Layer 7. Footer: 6 lemmas, sorry-free, axioms propext/choice/Quot.sound only, build 8557 jobs 0 errors.">
+  <rect width="900" height="300" fill="#0d1117"/>
+
+  <!-- title -->
+  <text x="24" y="30" fill="#c9d1d9" font-family="monospace" font-size="15" font-weight="bold">Session 576 · Stone hypothesis 3 — the one-parameter group law</text>
+  <text x="24" y="48" fill="#6e7681" font-family="monospace" font-size="10">U(s+t) = U(s)·U(t)  for the analytic orbit  ·  Charter Layer 1, Nelson Step 5  ·  in-house, sorry-free</text>
+
+  <!-- Stone-chain timeline -->
+  <line x1="60" y1="86" x2="700" y2="86" stroke="#21262d" stroke-width="2"/>
+  <!-- isometry node (s575) -->
+  <circle cx="120" cy="86" r="7" fill="#2ea043"/>
+  <text x="120" y="73" text-anchor="middle" fill="#2ea043" font-family="monospace" font-size="9">isometry</text>
+  <text x="120" y="106" text-anchor="middle" fill="#6e7681" font-family="monospace" font-size="8">‖U(s)x‖=‖x‖ · s575</text>
+  <!-- strong continuity node (s575) -->
+  <circle cx="320" cy="86" r="7" fill="#2ea043"/>
+  <text x="320" y="73" text-anchor="middle" fill="#2ea043" font-family="monospace" font-size="9">strong continuity</text>
+  <text x="320" y="106" text-anchor="middle" fill="#6e7681" font-family="monospace" font-size="8">s↦U(s)x cont. · s575</text>
+  <!-- group law node (s576) — the landing, a star -->
+  <g transform="translate(520,86)">
+    <path d="M0,-13 L3.8,-4 L13,-4 L5.6,2.6 L8.6,12 L0,6 L-8.6,12 L-5.6,2.6 L-13,-4 L-3.8,-4 Z" fill="#3fb950" stroke="#2ea043" stroke-width="1"/>
+  </g>
+  <text x="520" y="70" text-anchor="middle" fill="#3fb950" font-family="monospace" font-size="9" font-weight="bold">GROUP LAW</text>
+  <text x="520" y="109" text-anchor="middle" fill="#3fb950" font-family="monospace" font-size="8">U(s+t)=U(s)U(t) · s576</text>
+  <!-- future: Stone reconstruction -->
+  <line x1="540" y1="86" x2="690" y2="86" stroke="#30363d" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <circle cx="690" cy="86" r="6" fill="none" stroke="#6e7681" stroke-width="1.4" stroke-dasharray="2 2"/>
+  <text x="690" y="73" text-anchor="middle" fill="#6e7681" font-family="monospace" font-size="9">Stone recon</text>
+  <text x="690" y="106" text-anchor="middle" fill="#484f58" font-family="monospace" font-size="8">→ self-adjoint gen.</text>
+
+  <!-- divider -->
+  <line x1="24" y1="132" x2="876" y2="132" stroke="#21262d" stroke-width="1"/>
+
+  <!-- LOWER LEFT: antidiagonal Cauchy product grid -->
+  <text x="24" y="152" fill="#8b949e" font-family="monospace" font-size="10">the exponential Cauchy product — binomial over the (k,m) anti-diagonals</text>
+  <g transform="translate(40,164)">
+    <!-- grid 7x7, color by anti-diagonal k=n+m -->
+    <!-- row m=0..6, col k=0..6; cell colored by (k+m) mod palette -->
+    <g font-family="monospace">
+      <!-- generate cells: we hand-place a 6x6 block, anti-diagonal stripes -->
+      <!-- k+m = 0 -->
+      <rect x="0"  y="100" width="13" height="13" fill="#3fb950"/>
+      <!-- k+m = 1 -->
+      <rect x="18" y="100" width="13" height="13" fill="#2ea043"/><rect x="0" y="82" width="13" height="13" fill="#2ea043"/>
+      <!-- k+m = 2 -->
+      <rect x="36" y="100" width="13" height="13" fill="#1f6feb"/><rect x="18" y="82" width="13" height="13" fill="#1f6feb"/><rect x="0" y="64" width="13" height="13" fill="#1f6feb"/>
+      <!-- k+m = 3 -->
+      <rect x="54" y="100" width="13" height="13" fill="#388bfd"/><rect x="36" y="82" width="13" height="13" fill="#388bfd"/><rect x="18" y="64" width="13" height="13" fill="#388bfd"/><rect x="0" y="46" width="13" height="13" fill="#388bfd"/>
+      <!-- k+m = 4 -->
+      <rect x="72" y="100" width="13" height="13" fill="#a371f7"/><rect x="54" y="82" width="13" height="13" fill="#a371f7"/><rect x="36" y="64" width="13" height="13" fill="#a371f7"/><rect x="18" y="46" width="13" height="13" fill="#a371f7"/><rect x="0" y="28" width="13" height="13" fill="#a371f7"/>
+      <!-- k+m = 5 (fading) -->
+      <rect x="90" y="100" width="13" height="13" fill="#6e40c9"/><rect x="72" y="82" width="13" height="13" fill="#6e40c9"/><rect x="54" y="64" width="13" height="13" fill="#6e40c9"/><rect x="36" y="46" width="13" height="13" fill="#6e40c9"/><rect x="18" y="28" width="13" height="13" fill="#6e40c9"/><rect x="0" y="10" width="13" height="13" fill="#6e40c9"/>
+    </g>
+    <!-- axes labels -->
+    <text x="-6" y="122" fill="#6e7681" font-family="monospace" font-size="8">k→</text>
+    <text x="-30" y="20" fill="#6e7681" font-family="monospace" font-size="8">m↑</text>
+  </g>
+  <!-- regroup arrow + equation -->
+  <path d="M150 218 L196 218" stroke="#6e7681" stroke-width="1.3"/><polygon points="196,218 189,214 189,222" fill="#6e7681"/>
+  <text x="150" y="206" fill="#6e7681" font-family="monospace" font-size="8">regroup k=n+m</text>
+  <text x="210" y="200" fill="#c9d1d9" font-family="monospace" font-size="11">expOrbit o (s+t)  =  ∑′ₖ (sᵏ/k!) · o.kthExpOrbit k t</text>
+  <text x="210" y="222" fill="#6e7681" font-family="monospace" font-size="9">= U(s)·(U(t)x)   ·   absolutely summable for ‖s‖+‖t‖ &lt; radius</text>
+  <text x="210" y="240" fill="#484f58" font-family="monospace" font-size="8">sigmaAntidiagonal + summable_sigma_of_nonneg → ‖seqₙ‖·(‖s‖+‖t‖)ⁿ/n!</text>
+
+  <!-- LOWER RIGHT: horizontalLift blocked chip -->
+  <g transform="translate(636,150)">
+    <rect x="0" y="0" width="240" height="56" rx="4" fill="#1a1011" stroke="#f85149" stroke-width="1.2"/>
+    <text x="12" y="18" fill="#f85149" font-family="monospace" font-size="10" font-weight="bold">#1 target · BLOCKED (honest)</text>
+    <text x="12" y="33" fill="#8b949e" font-family="monospace" font-size="8">horizontalLift_exists_unconditional</text>
+    <text x="12" y="47" fill="#6e7681" font-family="monospace" font-size="8">charter Layer 7 · manifold Picard-Lindelöf</text>
+  </g>
+
+  <!-- footer stats -->
+  <line x1="24" y1="262" x2="876" y2="262" stroke="#21262d" stroke-width="1"/>
+  <text x="24" y="282" fill="#2ea043" font-family="monospace" font-size="10">6 new lemmas · sorry-free</text>
+  <text x="250" y="282" fill="#6e7681" font-family="monospace" font-size="10">#print axioms = {propext, Classical.choice, Quot.sound}</text>
+  <text x="700" y="282" fill="#1f6feb" font-family="monospace" font-size="10">build 8557 jobs · 0 errors</text>
+</svg>
