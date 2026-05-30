@@ -64,6 +64,7 @@ import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.SmoothSeries
+import Mathlib.LinearAlgebra.LinearPMap
 import Mathlib.Util.AssertNoSorry
 
 /- REFERENCES
@@ -6434,6 +6435,188 @@ noncomputable def candidateU_LinearIsometry_imag
     obtain ⟨x, hx⟩ := v
     exact candidateU_LinearMap_norm_imag_eq hsym hR s hsR hx
 
+/-! ### Stage 4, step 1 (s578, ST-A4, Nelson Step 5) — gluing the per-radius
+candidate-evolution maps into a single partial linear map on the radius-union.
+
+For a fixed parameter `t`, the per-radius linear maps
+`candidateU_LinearMap hR t htR` (each defined on `uniformAnalyticSubmodule T R hR`,
+valid for `‖t‖ < R`) form a family that is
+
+* **directed** under submodule containment — the submodules are antitone in `R`
+  (`uniformAnalyticSubmodule_le_of_le`), so any two share a common larger member
+  at the smaller radius `min R₁ R₂`;
+* **coherent** — the members agree on overlaps (`candidateU_LinearMap_compatible`,
+  which holds by `rfl`).
+
+`LinearPMap.sSup` is Mathlib's purpose-built tool for exactly this situation: it
+glues a directed set of partially-defined linear maps into a single partial map
+whose domain is the union of the member domains. Applying it yields
+`candidateU_global T t : H →ₗ.[ℂ] H`, the candidate evolution `U(t)` defined on
+the radius-union `⋃_{R > ‖t‖} uniformAnalyticSubmodule T R hR`.
+
+This is the **Stage-4 step-1** object named by the heartbeat-278 seam: the lift
+from a per-orbit / per-radius family of "legs" to a single operator-level map.
+The bounded (BLT) extension across the closure to all of `H`, and the operator
+group law `U(s+t) = U(s) U(t)`, remain the subsequent multi-session Stage-4
+steps. Charter Layer 1, Nelson Step 5 (orbit → operator lift). -/
+
+/-- **The per-radius candidate evolution as a partial linear map** (s578, ST-A4).
+
+    Re-packages `candidateU_LinearMap hR t htR` — the linear map on the
+    uniform-radius analytic submodule `uniformAnalyticSubmodule T R hR`, valid
+    for `‖t‖ < R` — as a `LinearPMap` (partial linear map) on `H` with that
+    submodule as its domain. This is the `LinearPMap`-shaped member that
+    `LinearPMap.sSup` consumes when gluing the family across radii.
+
+    Charter Layer 1, Nelson Step 5 (orbit → operator lift). -/
+noncomputable def candidateU_pmapAt (T : UnboundedOperator H) (t : ℂ) {R : ℝ}
+    (hR : 0 < R) (htR : ‖t‖ < R) : H →ₗ.[ℂ] H :=
+  ⟨uniformAnalyticSubmodule T R hR, AnalyticVector.candidateU_LinearMap hR t htR⟩
+
+@[simp] lemma candidateU_pmapAt_domain (T : UnboundedOperator H) (t : ℂ) {R : ℝ}
+    (hR : 0 < R) (htR : ‖t‖ < R) :
+    (candidateU_pmapAt T t hR htR).domain = uniformAnalyticSubmodule T R hR := rfl
+
+/-- **The directed family of per-radius candidate-evolution partial maps**
+    (s578, ST-A4).
+
+    For fixed `t`, the set of partial maps `candidateU_pmapAt T t hR htR`, one
+    for each radius `R > ‖t‖`. Its `LinearPMap.sSup` is the glued global
+    evolution `candidateU_global T t`.
+
+    Charter Layer 1, Nelson Step 5 (orbit → operator lift). -/
+def candidateU_pmapFamily (T : UnboundedOperator H) (t : ℂ) : Set (H →ₗ.[ℂ] H) :=
+  { f | ∃ (R : ℝ) (hR : 0 < R) (htR : ‖t‖ < R), f = candidateU_pmapAt T t hR htR }
+
+/-- **The per-radius family is nonempty** (s578, ST-A4).
+
+    Witnessed by the radius `R := ‖t‖ + 1 > ‖t‖`. Needed so that the glued
+    domain is the *full* directed union (`mem_domain_candidateU_global`).
+
+    Charter Layer 1, Nelson Step 5. -/
+lemma candidateU_pmapFamily_nonempty (T : UnboundedOperator H) (t : ℂ) :
+    (candidateU_pmapFamily T t).Nonempty := by
+  have hR : (0 : ℝ) < ‖t‖ + 1 := by positivity
+  have htR : ‖t‖ < ‖t‖ + 1 := by linarith
+  exact ⟨candidateU_pmapAt T t hR htR, ‖t‖ + 1, hR, htR, rfl⟩
+
+/-- **The per-radius family is directed under `≤`** (s578, ST-A4).
+
+    Given members at radii `R₁, R₂ > ‖t‖`, the member at the smaller radius
+    `min R₁ R₂ > ‖t‖` dominates both: its domain contains both (antitonicity,
+    `uniformAnalyticSubmodule_le_of_le`) and it agrees with each on the smaller
+    domain (`candidateU_LinearMap_compatible`, by `rfl`). This is the
+    hypothesis `LinearPMap.sSup` needs to glue the family coherently.
+
+    Charter Layer 1, Nelson Step 5. -/
+lemma candidateU_pmapFamily_directedOn (T : UnboundedOperator H) (t : ℂ) :
+    DirectedOn (· ≤ ·) (candidateU_pmapFamily T t) := by
+  rintro f ⟨R₁, hR₁, htR₁, rfl⟩ g ⟨R₂, hR₂, htR₂, rfl⟩
+  refine ⟨candidateU_pmapAt T t (lt_min hR₁ hR₂) (lt_min htR₁ htR₂),
+    ⟨min R₁ R₂, lt_min hR₁ hR₂, lt_min htR₁ htR₂, rfl⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
+  · exact uniformAnalyticSubmodule_le_of_le hR₁ (lt_min hR₁ hR₂) (min_le_left R₁ R₂)
+  · rintro ⟨xv, hxv⟩ ⟨yv, hyv⟩ (hxy : xv = yv)
+    subst hxy
+    rfl
+  · exact uniformAnalyticSubmodule_le_of_le hR₂ (lt_min hR₁ hR₂) (min_le_right R₁ R₂)
+  · rintro ⟨xv, hxv⟩ ⟨yv, hyv⟩ (hxy : xv = yv)
+    subst hxy
+    rfl
+
+/-- **Stage 4, step 1: the glued candidate evolution `U(t)` on the radius-union**
+    (s578, ST-A4, Nelson Step 5).
+
+    For fixed `t`, `LinearPMap.sSup` glues the directed family of per-radius maps
+    (`candidateU_pmapFamily`) into a single partial linear map on `H`:
+
+        candidateU_global T t : H →ₗ.[ℂ] H
+
+    whose domain is the directed union `⋃_{R > ‖t‖} uniformAnalyticSubmodule T R hR`
+    (see `mem_domain_candidateU_global`) and which restricts to each per-radius
+    `candidateU_LinearMap` on its piece (see `candidateU_global_apply`).
+
+    **Significance.** This is the orbit→operator lift the project's heartbeat-278
+    seam named ("three legs stand, the table-top is still air"): the isometry,
+    strong continuity, and group law were proved on each analytic *orbit*; this
+    object is the single operator-level evolution they should belong to. On the
+    imaginary axis it preserves the norm on its whole domain
+    (`candidateU_global_norm_imag_eq`). The continuous (BLT) extension to all of
+    `H` and the operator group law are the next Stage-4 steps.
+
+    Charter Layer 1, Nelson Step 5 (orbit → operator lift). -/
+noncomputable def candidateU_global (T : UnboundedOperator H) (t : ℂ) : H →ₗ.[ℂ] H :=
+  LinearPMap.sSup (candidateU_pmapFamily T t) (candidateU_pmapFamily_directedOn T t)
+
+/-- **The glued domain is the supremum of the per-radius domains** (s578, ST-A4).
+    Definitional unfolding via `LinearPMap.domain_sSup`. -/
+lemma candidateU_global_domain (T : UnboundedOperator H) (t : ℂ) :
+    (candidateU_global T t).domain
+      = sSup (LinearPMap.domain '' candidateU_pmapFamily T t) :=
+  LinearPMap.domain_sSup _
+
+/-- **Domain characterization: membership ⇔ membership in some per-radius
+    submodule with `R > ‖t‖`** (s578, ST-A4).
+
+    `x` lies in the glued evolution's domain exactly when some convergence
+    radius `R > ‖t‖` makes `x` uniformly analytic at radius `R`. In other words
+    the domain is the directed union `⋃_{R > ‖t‖} uniformAnalyticSubmodule T R hR`.
+
+    Charter Layer 1, Nelson Step 5. -/
+lemma mem_domain_candidateU_global (T : UnboundedOperator H) (t : ℂ) {x : H} :
+    x ∈ (candidateU_global T t).domain
+      ↔ ∃ (R : ℝ) (hR : 0 < R) (_htR : ‖t‖ < R),
+          x ∈ uniformAnalyticSubmodule T R hR := by
+  rw [candidateU_global,
+    LinearPMap.mem_domain_sSup_iff (candidateU_pmapFamily_nonempty T t)
+      (candidateU_pmapFamily_directedOn T t)]
+  constructor
+  · rintro ⟨f, ⟨R, hR, htR, rfl⟩, hxf⟩
+    exact ⟨R, hR, htR, hxf⟩
+  · rintro ⟨R, hR, htR, hx⟩
+    exact ⟨candidateU_pmapAt T t hR htR, ⟨R, hR, htR, rfl⟩, hx⟩
+
+/-- **The glued evolution restricts to each per-radius `candidateU_LinearMap`**
+    (s578, ST-A4).
+
+    On the piece `uniformAnalyticSubmodule T R hR` (with `‖t‖ < R`), the global
+    map agrees with the concrete per-radius map. This is the working lemma that
+    pushes computations on `candidateU_global` down to the orbit machinery via
+    `candidateU_LinearMap_eq_expOrbit`. Proof: `LinearPMap.sSup_apply`.
+
+    Charter Layer 1, Nelson Step 5. -/
+lemma candidateU_global_apply (T : UnboundedOperator H) (t : ℂ) {R : ℝ}
+    (hR : 0 < R) (htR : ‖t‖ < R) {x : H} (hx : x ∈ uniformAnalyticSubmodule T R hR)
+    (hxg : x ∈ (candidateU_global T t).domain) :
+    candidateU_global T t ⟨x, hxg⟩
+      = AnalyticVector.candidateU_LinearMap hR t htR ⟨x, hx⟩ := by
+  have hl : candidateU_pmapAt T t hR htR ∈ candidateU_pmapFamily T t := ⟨R, hR, htR, rfl⟩
+  exact LinearPMap.sSup_apply (candidateU_pmapFamily_directedOn T t) hl ⟨x, hx⟩
+
+/-- **Stage 4, step 1 isometry: the glued evolution preserves the norm on the
+    imaginary axis** (s578, ST-A4, Nelson Step 5).
+
+    For symmetric `T`, the candidate one-parameter group `U(s) = e^{isT}`,
+    realised here as the glued partial map `candidateU_global T (i·s)`, is
+    norm-preserving on the whole of its (radius-union) domain:
+
+        ‖candidateU_global T (i·s) ⟨x, hxg⟩‖ = ‖x‖.
+
+    This lifts the per-radius operator isometry `candidateU_LinearMap_norm_imag_eq`
+    (s577) from a single fixed radius to the directed union, via the agreement
+    lemma `candidateU_global_apply`. It is the genuinely operator-level form of
+    the s575 orbit isometry `norm_expOrbit_unitary`: no choice of radius appears
+    in the statement. The continuous extension of this isometry to all of `H`
+    (which needs density of the domain) is the next Stage-4 step.
+
+    Charter Layer 1, Nelson Step 5 (operator-level isometry on the union). -/
+lemma candidateU_global_norm_imag_eq (T : UnboundedOperator H) (hsym : T.IsSymmetric)
+    (s : ℝ) {x : H} (hxg : x ∈ (candidateU_global T (Complex.I * (s : ℂ))).domain) :
+    ‖candidateU_global T (Complex.I * (s : ℂ)) ⟨x, hxg⟩‖ = ‖x‖ := by
+  obtain ⟨R, hR, htR, hx⟩ :=
+    (mem_domain_candidateU_global T (Complex.I * (s : ℂ))).mp hxg
+  rw [candidateU_global_apply T (Complex.I * (s : ℂ)) hR htR hx hxg]
+  exact candidateU_LinearMap_norm_imag_eq hsym hR s htR hx
+
 /-! ### Module-level validation: the zero operator (ST-A4, Nelson Step 5,
 retirement-plan step 5)
 
@@ -6602,6 +6785,15 @@ assert_no_sorry UnboundedOperator.AnalyticOrbit.expOrbit_add_param
 -- s577 operator-level isometry (candidateU_LinearMap on the imaginary axis)
 assert_no_sorry UnboundedOperator.candidateU_LinearMap_norm_imag_eq
 assert_no_sorry UnboundedOperator.candidateU_LinearIsometry_imag
+-- s578 Stage-4 step 1 (glue per-radius maps into one partial map on the radius-union)
+assert_no_sorry UnboundedOperator.candidateU_pmapAt
+assert_no_sorry UnboundedOperator.candidateU_pmapFamily_nonempty
+assert_no_sorry UnboundedOperator.candidateU_pmapFamily_directedOn
+assert_no_sorry UnboundedOperator.candidateU_global
+assert_no_sorry UnboundedOperator.candidateU_global_domain
+assert_no_sorry UnboundedOperator.mem_domain_candidateU_global
+assert_no_sorry UnboundedOperator.candidateU_global_apply
+assert_no_sorry UnboundedOperator.candidateU_global_norm_imag_eq
 assert_no_sorry UnboundedOperator.trivialZeroOperator_isSymmetric
 end PhysProof
 -- ============================================================
