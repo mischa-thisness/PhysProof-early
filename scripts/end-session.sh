@@ -1041,11 +1041,11 @@ fi
 #
 # s470 tightening: the original `STUB_AGE < 900 AND NEW_PROOFS == 0`
 # pair was unreliable. NEW_PROOFS is `DONE - BEFORE_DONE` (line ~420);
-# whenever a real-Claude session shipped sorry-free lemmas, the next
-# autopilot cycle's BEFORE_DONE inherits the bumped value, so NEW_PROOFS
-# can stay > 0 across multiple subsequent vacuous cycles. This bypassed
-# the guard and let auto-stub journals (sessions 471–477, deleted s470)
-# get committed and pushed to the dashboard.
+# whenever a session shipped sorry-free lemmas, the next cycle's
+# BEFORE_DONE inherits the bumped value, so NEW_PROOFS can stay > 0
+# across multiple subsequent vacuous cycles. This bypassed the guard
+# and let auto-stub journals (sessions 471–477, deleted s470) get
+# committed and pushed to the dashboard.
 #
 # The tightened guard combines THREE signals — any one of them firing
 # is sufficient to classify the journal as a phantom:
@@ -1127,9 +1127,9 @@ fi
 echo "-> Phase D: Committing + pushing..."
 
 # ── Vacuous-cycle guard ─────────────────────────────────────────────
-# Heartbeat 214 (s468, 2026-05-24): when the autopilot calls session-loop.sh
-# resume without a Claude doing real work, the cycle's diff is purely
-# state-file noise (json maintained by the learning loop, .sorry-db sentinels,
+# Heartbeat 214 (s468, 2026-05-24): when a session-loop.sh resume runs
+# without real work happening, the cycle's diff is purely state-file
+# noise (json maintained by the learning loop, .sorry-db sentinels,
 # axiom-debt snapshots, etc.). Detect "all-noise diff" and skip commit+push
 # to keep git history honest. State accumulates in the working tree until a
 # substantive cycle lands and commits everything together.
@@ -1226,13 +1226,6 @@ if [ "$COMMIT_OK" -eq 0 ]; then
     echo "-> Phase E: SKIPPED (commit failed — not emitting session_end)"
 else
 echo "-> Phase E: Syncing + emitting..."
-
-# Refresh .next-session-prompt.md so the OTS spawn-loop's next iteration
-# (autopilot-spawn-claude.sh feeds this prompt to `claude -p` headless)
-# sees current heartbeat numbers, current session ID, current tracker
-# state. Cheap (<1s) and non-fatal if it fails.
-python3 scripts/refresh-next-session-prompt.py 2>/dev/null \
-    || echo "  next-session-prompt: refresh failed (non-fatal)"
 
 SID=$(echo "$LATEST_JOURNAL" | grep -oE '[0-9]+' | tail -1 || echo "?")
 if [ "$SID" = "?" ]; then

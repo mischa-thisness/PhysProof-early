@@ -383,55 +383,6 @@ if os.path.isfile('heartbeats.json'):
     with open('heartbeats.json') as f:
         heartbeats = json.load(f)
 
-# ── OTS widget data (session 469, sub-journal yellow status card) ──
-# Surface OPERATION TRANQUIL STALLMAN state to the live view. Mirrors the
-# in-terminal status block (`OPERATION TRANQUIL STALLMAN · H1 · sNNN ...`)
-# as a yellow widget below the journal panel. Reads .operation-tranquil-
-# stallman.json + derives recent completions + horizon progress.
-ots = None
-if os.path.isfile('.operation-tranquil-stallman.json'):
-    try:
-        with open('.operation-tranquil-stallman.json') as f:
-            _ots_raw = json.load(f)
-        _delivs = _ots_raw.get('deliverables', []) or []
-        _completed = [d for d in _delivs if d.get('status') == 'complete']
-        _recent = sorted(_completed, key=lambda d: d.get('session_completed') or 0, reverse=True)[:3]
-        _next3 = _ots_raw.get('next_three_actionable', []) or []
-        # Look up titles for next-actionable IDs (compact display)
-        _next3_full = []
-        _by_id = {d.get('id'): d for d in _delivs}
-        for nid in _next3:
-            d = _by_id.get(nid, {})
-            _next3_full.append({
-                'id': nid,
-                'title': d.get('title', ''),
-                'lane': d.get('lane', ''),
-                'est_hours': d.get('est_effort_hours'),
-                'level': d.get('level', 0),
-                'requires_approval': d.get('requires_mischa_approval', False),
-            })
-        # Strip the heavy `deliverables` array; only ship summary fields.
-        ots = {
-            'codename': _ots_raw.get('codename', 'OPERATION TRANQUIL STALLMAN'),
-            'abbreviation': _ots_raw.get('abbreviation', 'OTS'),
-            'current_horizon': _ots_raw.get('current_horizon', 'H1'),
-            'current_session': _ots_raw.get('current_session'),
-            'autopilot_state': _ots_raw.get('autopilot_state', 'unknown'),
-            'budget_state': _ots_raw.get('budget_state', 'unknown'),
-            'budgets': _ots_raw.get('budgets', {}),  # OTS-AUTO-7 (s469): 5h + 7d gauge data
-            'active_streams': _ots_raw.get('active_streams', []),
-            'next_three': _next3_full,
-            'recently_completed': [{'id': d.get('id'), 'session': d.get('session_completed')} for d in _recent],
-            'horizons': _ots_raw.get('horizons', {}),
-            'total': len(_delivs),
-            'completed': len(_completed),
-            'last_updated': _ots_raw.get('last_updated'),
-            'plan_path': _ots_raw.get('plan_path', '.claude/plans/perform-a-super-duper-audit-tranquil-stallman.md'),
-        }
-    except Exception as _e:
-        print(f"  WARNING: failed to load OTS state: {_e}", file=sys.stderr)
-        ots = None
-
 # ── Intelligence data: 7 analysis stores for decision-support in the inspect panel ──
 intelligence = {}
 
@@ -720,7 +671,6 @@ payload = {
     'mathlib_imports': mathlib_imports,
     'paradigm_data': paradigm_data,
     'heartbeats': heartbeats,
-    'ots': ots,
     'lean_file_index': lean_file_index,
     'intelligence': intelligence if intelligence else None,
     'briefing': briefing,

@@ -141,7 +141,7 @@ metrics:
 	@bash scripts/start-daemons.sh
 
 # Unified daemon supervisor (QW-1, s469). Single PID registry, single status
-# surface across sysmetrics / inverter / ots-autopilot / ots-pulser.
+# surface across the metric daemons (sysmetrics / inverter).
 daemons-status:
 	@python3 scripts/daemon-supervisor.py status
 
@@ -686,57 +686,6 @@ parallel-outcomes:
 #        make archive FILE=docs/X.md REASON="resolved" DEST=docs/audit-archive
 archive:
 	@bash scripts/archive-stale.sh "$(FILE)" "$(REASON)" $(if $(DEST),--dest=$(DEST),)
-
-# ── OPERATION TRANQUIL STALLMAN (OTS) ──────────────────────
-# The meta-charter organizing math + infra + external lanes on one timeline.
-# Single source of truth: .operation-tranquil-stallman.json
-# Plan: .claude/plans/perform-a-super-duper-audit-tranquil-stallman.md
-# Codename: OTS. Sibling charter: docs/YANG-MILLS-CONSTRUCTION.md (math lane).
-
-.PHONY: ots-start ots-stop ots-pause ots-resume ots-status ots-skip ots-advance ots-init ots-spawn-loop ots-refresh-prompt
-
-ots-status:
-	@bash scripts/ots-autopilot.sh status
-
-# Launch the autopilot. DEFAULT is autonomous spawn-loop mode (session 574):
-# each EXECUTING iteration spawns a fresh `claude -p` headless process from
-# .next-session-prompt.md so a real Claude does the proof work. The work-signal
-# (phantom-streak) gate pauses the loop if cycles stop producing source changes.
-# Use `make ots-start MANUAL=1` for the legacy file-mechanics mode, which is
-# correct ONLY when a human-driven Claude is already attached to the loop.
-ots-start:
-	@SPAWN_FRESH_CLAUDE=$(if $(MANUAL),0,1) bash scripts/ots-autopilot.sh start
-
-# Explicit alias for the spawn-loop default (kept for back-compat, s470).
-ots-spawn-loop:
-	@SPAWN_FRESH_CLAUDE=1 bash scripts/ots-autopilot.sh start
-
-# Regenerate .next-session-prompt.md from current state. Hooked into
-# end-session.sh Phase E; also runnable manually to refresh the
-# continuation prompt mid-run.
-ots-refresh-prompt:
-	@python3 scripts/refresh-next-session-prompt.py
-
-ots-stop:
-	@bash scripts/ots-autopilot.sh stop
-
-ots-pause:
-	@bash scripts/ots-autopilot.sh pause
-
-ots-resume:
-	@bash scripts/ots-autopilot.sh resume
-
-# Mark a deliverable as skipped. Usage: make ots-skip ID=QW-8 REASON="deferred to H2"
-ots-skip:
-	@bash scripts/ots-skip.sh "$(ID)" "$(REASON)"
-
-# Advance a deliverable status. Usage: make ots-advance ID=QW-1 STATUS=complete
-ots-advance:
-	@bash scripts/ots-advance.sh "$(ID)" "$(STATUS)" $(SESSION)
-
-# Print just the briefing-format OTS block (useful for piping into briefings/dashboards).
-ots-init:
-	@python3 scripts/ots-status.py --format=briefing
 
 # ── Backward-compat aliases ──────────────────────────────────
 

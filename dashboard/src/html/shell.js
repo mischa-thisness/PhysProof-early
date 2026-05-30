@@ -5118,20 +5118,6 @@ function renderStats() {
   if (latestTime) {
     extraHtml += sep;
     extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;last-activity&apos;)" title="Last dashboard sync / activity — click for freshness report" style="cursor:pointer"><div class="pp-stat-label" style="font-size:10px;color:var(--text2)">⧖ ' + relTime(latestTime) + '</div></div>';
-    // ── OPERATION TRANQUIL STALLMAN — autopilot status (its own stat block,
-    //    separated from the freshness chip by the standard sep divider).
-    extraHtml += sep;
-    extraHtml += '<div class="pp-stat ots-pulse-stat off" id="ots-pulse-group" title="OPERATION TRANQUIL STALLMAN — autopilot status (loading…)">'
-      + '<span id="ots-pulse-light" class="ots-pulse off">'
-      +   '<span class="ots-glitter g1"></span>'
-      +   '<span class="ots-glitter g2"></span>'
-      +   '<span class="ots-glitter g3"></span>'
-      +   '<span class="ots-glitter g4"></span>'
-      +   '<span class="ots-glitter g5"></span>'
-      +   '<span class="ots-glitter g6"></span>'
-      + '</span>'
-      + '<span class="ots-pulse-label">Autopilot Engaged</span>'
-      + '</div>';
   }
   if (buildStatus === 'clean' || buildStatus === 'broken') {
     var bsColor = buildStatus === 'clean' ? 'var(--green)' : 'var(--red)';
@@ -10842,8 +10828,7 @@ var TYPE_LABELS = {
   // the emission-analytics rolling-window trend. Distinct from note (used
   // for general audit flags) by being specifically about whether the
   // emission stream itself meets the 15-manual-events-per-session floor.
-  compliance:'compliance',
-  ots_advance:'OTS advance'  // OTS-INT-2 (s469): autopilot picked next deliverable
+  compliance:'compliance'
 };
 var TYPE_COLORS = {
   proved:'var(--green)', error:'var(--red)', insight:'#a28de8',
@@ -10866,8 +10851,7 @@ var TYPE_COLORS = {
   session_end:'var(--coral)',        // session ending (matches milestone)
   build:'var(--cyan)',               // unified with lakebuild
   code:'var(--blue)',                // "key change" events; same family as attempt
-  compliance:'#fbbf77',              // QW-13: live compliance signal — amber/yellow for visibility
-  ots_advance:'#fbbf77'              // OTS-INT-2 (s469): autopilot deliverable transitions — amber to match OTS widget
+  compliance:'#fbbf77'               // QW-13: live compliance signal — amber/yellow for visibility
 };
 
 function formatEventMessage(e) {
@@ -11450,11 +11434,6 @@ function renderSysmetricsWidget() {
   return html;
 }
 
-// ── OTS widget (session 469): yellow status card sitting just below the
-//    journal feed in the live view. Mirrors the in-terminal OTS status block
-//    (codename · horizon · session · state · progress · streams · next 3 ·
-//    recent completions · plan/tracker footer). Style derives from the
-//    sysmetrics-widget; accent color swapped to amber/yellow (#fbbf77).
 // ── Heartbeats frame (session 575) ──────────────────────────────────
 // Heartbeats moved out of Claude.Nature.md into their own source
 // (heartbeats.md -> heartbeats.json -> /api/heartbeats). Rendered in the
@@ -11546,163 +11525,6 @@ function loadHeartbeatsIntoNature(root) {
     section.appendChild(grid);
     try { buildClaudeNatureSearchIndex(root); } catch (_) {}
   });
-}
-
-function renderOtsWidget() {
-  var ots = appData && appData.ots;
-  if (!ots) return '';
-
-  function esc2(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
-
-  var horizon = ots.current_horizon || 'H?';
-  var horizonInfo = (ots.horizons && ots.horizons[horizon]) || {};
-  var horizonLabel = horizonInfo.label || '';
-  var pct = horizonInfo.pct_complete != null ? horizonInfo.pct_complete : (ots.total ? Math.round(ots.completed / ots.total * 100) : 0);
-  var pctClamped = Math.max(0, Math.min(100, pct));
-  var done = horizonInfo.completed_count != null ? horizonInfo.completed_count : ots.completed;
-  var total = horizonInfo.deliverable_count != null ? horizonInfo.deliverable_count : ots.total;
-  var sessionId = ots.current_session;
-
-  // Compute session-day within horizon span (e.g. "468-497" → day 1/30)
-  var dayLabel = '';
-  if (horizonInfo.span && sessionId) {
-    var span = String(horizonInfo.span).split('-');
-    var start = parseInt(span[0], 10);
-    var sessions = horizonInfo.duration_sessions || (parseInt(span[1], 10) - start + 1);
-    if (!isNaN(start) && !isNaN(sessions)) {
-      var dayNum = Math.max(1, Math.min(sessions, sessionId - start + 1));
-      dayLabel = 'day ' + dayNum + '/' + sessions;
-    }
-  }
-
-  var apState = (ots.autopilot_state || 'unknown').toLowerCase();
-  var apPill = apState === 'executing' ? 'ots-pip' : (apState === 'idle' || apState === 'window_wait' ? 'ots-pip-muted' : 'ots-pip-warn');
-  var budgetState = (ots.budget_state || 'unknown').toLowerCase();
-  var budgetPill = budgetState === 'ok' ? 'ots-pip' : 'ots-pip-warn';
-
-  var html = '<div id="ots-widget" class="ots-widget">';
-
-  // ── ROW 1: Codename · horizon · session · state · budget ──
-  html += '<div class="ots-row">';
-  html += '<span class="ots-codename" title="OPERATION TRANQUIL STALLMAN — autonomous-runtime tracker">'
-        + esc2(ots.codename || 'OPERATION TRANQUIL STALLMAN') + '</span>';
-  html += '<span class="ots-cell"><span class="ots-label">HORIZON</span>'
-        + '<span class="ots-val">' + esc2(horizon) + (horizonLabel ? ' ' + esc2(horizonLabel) : '') + '</span></span>';
-  if (sessionId) {
-    html += '<span class="ots-cell"><span class="ots-label">SESSION</span>'
-          + '<span class="ots-val">s' + esc2(sessionId) + '</span></span>';
-  }
-  html += '<span class="ots-cell"><span class="ots-label">STATE</span>'
-        + '<span class="' + apPill + '" title="autopilot state machine">autopilot=' + esc2(apState) + '</span>'
-        + '<span class="' + budgetPill + '" title="budget guard">budget=' + esc2(budgetState) + '</span></span>';
-  html += '</div>';
-
-  // ── ROW 2: Horizon progress bar + completion ratio + day-in-horizon ──
-  html += '<div class="ots-row">';
-  html += '<span class="ots-cell" style="flex:1 1 240px">'
-        + '<span class="ots-label">PROGRESS</span>'
-        + '<div class="ots-progress-track" title="' + esc2(done) + '/' + esc2(total) + ' deliverables complete">'
-        + '  <div class="ots-progress-fill" style="width:' + pctClamped + '%"></div>'
-        + '</div>'
-        + '<span class="ots-val">' + Math.round(pctClamped) + '%</span>'
-        + '<span class="ots-val-muted">(' + esc2(done) + '/' + esc2(total) + (dayLabel ? ' &middot; ' + esc2(dayLabel) : '') + ')</span>'
-        + '</span>';
-  // Active streams (compact pip list)
-  if (Array.isArray(ots.active_streams) && ots.active_streams.length) {
-    html += '<span class="ots-cell"><span class="ots-label">STREAMS</span>';
-    ots.active_streams.forEach(function(s) {
-      html += '<span class="ots-pip-muted" title="active stream">' + esc2(s) + '</span>';
-    });
-    html += '</span>';
-  }
-  html += '</div>';
-
-  // ── ROW 2.5: Budget gauges (OTS-AUTO-7, s469) ──
-  // Two thin progress bars showing 5h-window and 7d-window remaining,
-  // colour-coded amber→green→red against the budget-guard state.
-  if (ots.budgets && (ots.budgets.window_5h || ots.budgets.window_7d)) {
-    var w5h = ots.budgets.window_5h || {};
-    var w7d = ots.budgets.window_7d || {};
-    var p5h = w5h.remaining_pct != null ? Math.max(0, Math.min(100, w5h.remaining_pct)) : null;
-    var p7d = w7d.remaining_pct != null ? Math.max(0, Math.min(100, w7d.remaining_pct)) : null;
-    function budgetColor(p) {
-      if (p == null) return '#5a6c92';
-      if (p < 5) return '#e24b4a';
-      if (p < 20) return '#fbbf77';
-      return '#7df5b8';
-    }
-    html += '<div class="ots-row">';
-    if (p5h != null) {
-      html += '<span class="ots-cell" style="flex:1 1 200px">'
-            + '<span class="ots-label">5h BUDGET</span>'
-            + '<div class="ots-progress-track" title="5-hour rate-limit window remaining">'
-            + '<div class="ots-progress-fill" style="width:' + p5h + '%;background:' + budgetColor(p5h) + '"></div>'
-            + '</div>'
-            + '<span class="ots-val" style="color:' + budgetColor(p5h) + '">' + Math.round(p5h) + '%</span>'
-            + '</span>';
-    }
-    if (p7d != null) {
-      html += '<span class="ots-cell" style="flex:1 1 200px">'
-            + '<span class="ots-label">7d BUDGET</span>'
-            + '<div class="ots-progress-track" title="7-day rate-limit window remaining">'
-            + '<div class="ots-progress-fill" style="width:' + p7d + '%;background:' + budgetColor(p7d) + '"></div>'
-            + '</div>'
-            + '<span class="ots-val" style="color:' + budgetColor(p7d) + '">' + Math.round(p7d) + '%</span>'
-            + '</span>';
-    }
-    html += '</div>';
-  }
-
-  // ── ROW 3: Next 3 actionable ──
-  if (Array.isArray(ots.next_three) && ots.next_three.length) {
-    html += '<div class="ots-row">';
-    html += '<span class="ots-cell" style="flex:1 1 100%"><span class="ots-label">NEXT</span>';
-    ots.next_three.forEach(function(item, i) {
-      var isFirst = (i === 0);
-      var arrow = isFirst ? '<span class="ots-arrow">&rarr;</span>' : '<span class="ots-arrow" style="opacity:0.4">&middot;</span>';
-      var lockBadge = item.requires_approval ? ' <span class="ots-pip-warn" title="level-4 — requires Mischa approval">L4</span>' : '';
-      var meta = [];
-      if (item.lane) meta.push('lane: ' + item.lane);
-      if (item.est_hours != null) meta.push('est ' + item.est_hours + 'h');
-      html += arrow
-            + '<span class="ots-pip">' + esc2(item.id) + '</span>'
-            + (item.title ? '<span class="ots-next-title" title="' + esc2(item.title) + '">' + esc2(item.title) + '</span>' : '')
-            + (meta.length ? '<span class="ots-next-meta">(' + esc2(meta.join(' &middot; ').replace(/&amp;middot;/g, '&middot;')) + ')</span>' : '')
-            + lockBadge;
-    });
-    html += '</span>';
-    html += '</div>';
-  }
-
-  // ── ROW 4: Recent completions + cross-horizon flags ──
-  var hasRecent = Array.isArray(ots.recently_completed) && ots.recently_completed.length;
-  if (hasRecent) {
-    html += '<div class="ots-row">';
-    html += '<span class="ots-cell"><span class="ots-label">RECENT</span>';
-    ots.recently_completed.forEach(function(r) {
-      html += '<span class="ots-pip-muted">'
-            + '<span class="ots-recent-id">' + esc2(r.id) + '</span>'
-            + (r.session ? ' <span class="ots-recent-sess">s' + esc2(r.session) + '</span>' : '')
-            + '</span>';
-    });
-    html += '</span>';
-    html += '<span class="ots-cell"><span class="ots-label">FLAGS</span>'
-          + '<span class="ots-val-muted">none</span></span>';
-    html += '</div>';
-  }
-
-  // ── Footer: plan + tracker + dashboard link ──
-  html += '<div class="ots-footer">';
-  html += '<span title="autopilot plan document"><span class="ots-label" style="margin-right:4px">PLAN</span><code>' + esc2(ots.plan_path || '.claude/plans/operation-tranquil-stallman.md') + '</code></span>';
-  html += '<span title="deliverable tracker JSON"><span class="ots-label" style="margin-right:4px">TRACKER</span><code>.operation-tranquil-stallman.json</code></span>';
-  html += '</div>';
-
-  html += '</div>';
-  return html;
 }
 
 function renderSessionVitals() {
@@ -12232,15 +12054,14 @@ function renderLiveView() {
   var db = (state && state.sorry_db) || { stats: {}, sorrys: [] };
   var sorrys = db.sorrys || [];
   // Filter spammy autopilot signals from the visible feed (2026-05-24, hb214).
-  // - pulse/autopilot keeps the head pulse-light fresh; rendered separately.
-  // - calibration loop_iter with 0-cognitive-event message is the empty-cycle
-  //   stub the autopilot fires whenever no Claude was in the loop; not feed-worthy.
-  // Pulse events stay in window.appData.events so updateOtsPulse can find them.
+  // - pulse/autopilot events are telemetry noise, not feed-worthy.
+  // - calibration loop_iter with 0-cognitive-event message is an empty-cycle
+  //   stub; not feed-worthy.
   var evts = events.filter(function(e) {
     if (!e) return false;
     var t = (e.type || '').toLowerCase();
     var tgt = (e.target || '').toLowerCase();
-    if (t === 'pulse' && (tgt.indexOf('autopilot') !== -1 || tgt.indexOf('ots') !== -1)) return false;
+    if (t === 'pulse' && tgt.indexOf('autopilot') !== -1) return false;
     if (t === 'calibration' && tgt.indexOf('loop_iter') === 0
         && e.message && e.message.indexOf('(0 manual cognitive events') !== -1) return false;
     return true;
@@ -12298,14 +12119,7 @@ function renderLiveView() {
   }
   html += '</div>'; // close journal-panel
 
-  // OTS status widget (s469) — sits just below the journal feed.
-  // Yellow variant of the sysmetrics widget, surfacing the OPERATION
-  // TRANQUIL STALLMAN tracker state (horizon · progress · streams ·
-  // next 3 actionable · recent completions). Renders empty string when
-  // appData.ots is absent, so the layout degrades cleanly.
-  html += renderOtsWidget();
-
-  // Heartbeats frame — lower-left quadrant, below the journal + OTS widget.
+  // Heartbeats frame — lower-left quadrant, below the journal feed.
   html += renderHeartbeatsPanel();
   html += '</div>'; // close left-col
 
@@ -16986,71 +16800,9 @@ var _footerTimer = setInterval(function() {
 }, 2000);
 
 // Auto-update relative timestamps every 30s (keeps "2 min ago" fresh)
-// Also refresh the OTS pulse light (autopilot liveness indicator).
 setInterval(function() {
   updateRelativeTimes();
-  if (typeof updateOtsPulse === 'function') updateOtsPulse();
 }, 30000);
-
-// ─── OPERATION TRANQUIL STALLMAN — pulse-light updater ───
-// Scans the live feed for the most recent pulse event with target=autopilot.
-// Maps the age of that event to a class on #ots-pulse-light:
-//   under 5min   → .active (full breathing yellow + sparkles)
-//   5 to 15min   → .warn   (dimmer, slower breathe)
-//   over 15min   → .stale  (gray, no animation)
-//   missing      → .off    (hidden)
-// The autopilot emits a pulse event every 5 min while alive (see scripts/ots-autopilot.sh).
-window.updateOtsPulse = function() {
-  var el = document.getElementById('ots-pulse-light');
-  var group = document.getElementById('ots-pulse-group');
-  var labelEl = group ? group.querySelector('.ots-pulse-label') : null;
-  if (!el) return;
-  var feed = (window.appData && (window.appData.feed || window.appData.events || window.appData.history)) || [];
-  if (!Array.isArray(feed) || !feed.length) {
-    // also check window.allEvents / liveFeedData in case naming differs
-    feed = window.allEvents || window.liveFeedData || [];
-  }
-  var latestPulseAt = null;
-  for (var i = 0; i < feed.length; i++) {
-    var ev = feed[i] || {};
-    var t = (ev.type || ev.kind || '').toLowerCase();
-    if (t !== 'pulse') continue;
-    var tgt = (ev.target || '').toLowerCase();
-    if (tgt && tgt.indexOf('autopilot') === -1 && tgt.indexOf('ots') === -1) continue;
-    var ts = ev.ts || ev.timestamp || ev.at || ev.time;
-    if (!ts) continue;
-    var d = new Date(ts);
-    if (isNaN(d.getTime())) continue;
-    if (!latestPulseAt || d > latestPulseAt) latestPulseAt = d;
-  }
-  el.classList.remove('active', 'warn', 'stale', 'off');
-  if (group) group.classList.remove('active', 'warn', 'stale', 'off');
-  function setState(stateClass, tooltip, labelText) {
-    el.classList.add(stateClass);
-    if (group) {
-      group.classList.add(stateClass);
-      group.title = tooltip;
-    }
-    el.title = tooltip;
-    if (labelEl) labelEl.textContent = labelText;
-  }
-  if (!latestPulseAt) {
-    setState('off', 'OTS autopilot — not running (no pulse events received)', '');
-    return;
-  }
-  var ageMs = Date.now() - latestPulseAt.getTime();
-  var ageMin = Math.round(ageMs / 60000);
-  var ageLabel = ageMin < 1 ? 'just now' : ageMin + ' min ago';
-  if (ageMs < 5 * 60 * 1000) {
-    setState('active', 'OTS autopilot alive · last pulse ' + ageLabel, 'Autopilot Engaged');
-  } else if (ageMs < 15 * 60 * 1000) {
-    setState('warn', 'OTS autopilot slowing · last pulse ' + ageLabel, 'Autopilot Slowing');
-  } else {
-    setState('stale', 'OTS autopilot stale · last pulse ' + ageLabel + ' — check make ots-status', 'Autopilot Stale');
-  }
-};
-// Initial paint shortly after first fetchData resolves.
-setTimeout(function() { if (typeof updateOtsPulse === 'function') updateOtsPulse(); }, 1500);
 
 // Periodic refresh — 5s on live view for real-time feel, 30s elsewhere
 var _pollTimer = setInterval(fetchData, currentView === 'live' ? 5000 : 30000);

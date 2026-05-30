@@ -14,24 +14,6 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 WORKER_FILE="$PROJECT_DIR/dashboard/dist/index.js"
 
-# Dry-run gate (s498, OTS-AUTO-8 Artifact 3): if the current PROJECT_DIR
-# carries an `.ots-dry-run` flag, abort. The flag is created by
-# `scripts/ots-dry-run-setup.sh` for the isolated 24-hour autopilot
-# test; a deploy from that worktree would push the dry-run state to
-# production — exactly what dry-run mode is supposed to prevent.
-#
-# Override (rarely needed): unset the flag explicitly with
-#   `rm "$PROJECT_DIR/.ots-dry-run"`
-# before retrying, OR run from the canonical main repo tree.
-if [ -f "$PROJECT_DIR/.ots-dry-run" ]; then
-    echo "deploy-dashboard.sh: ABORT — .ots-dry-run flag present at $PROJECT_DIR" >&2
-    echo "  This worktree is in OTS dry-run mode; deploying would push" >&2
-    echo "  the dry-run state to production. See" >&2
-    echo "  META/OTS-AUTO-8-CHECKLIST.md § 'During-test invariants'." >&2
-    echo "  To deploy anyway: remove the flag (rm .ots-dry-run) and retry." >&2
-    exit 2
-fi
-
 ACCOUNT_ID="${CF_ACCOUNT_ID:-0e9177e2217d7e43ef702b28ef906314}"
 KV_NAMESPACE_ID="${CF_KV_NAMESPACE_ID:-3997ceb3dec04d4b87bfbaaa20262a23}"
 WORKER_NAME="physproof-dash"

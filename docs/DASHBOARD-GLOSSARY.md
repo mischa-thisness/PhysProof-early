@@ -174,15 +174,7 @@ The preprint server at arxiv.org. Many PhysProof validation files cite an arXiv 
 
 ---
 
-## Autopilot & operations
-
-### OTS / Operation Tranquil Stallman {#ots}
-
-The project's named multi-session deliverable plan (established session 468), tracked in `.operation-tranquil-stallman.json`. The OTS *autopilot* (`scripts/ots-autopilot.sh`) is a supervisor loop that, while Mischa is away, picks the next actionable deliverable and — as of session 574 — spawns a fresh headless Claude each iteration (`make ots-start`) to do the actual proof work, pausing itself when cycles stop producing source changes. Before s574 the default path did file-mechanics only and never invoked a Claude, producing phantom cycles.
-
-### phantom cycle {#phantom-cycle}
-
-An autopilot iteration that commits only state-file churn with no change to a source file — no real work landed. The `.ots-phantom-streak` counter escalates after 3 consecutive phantom cycles, setting a pause flag. The 2026-05-27 forensic audit found the loop spinning ~45 phantom cycles/hour around an "empty chair"; the s574 fix makes spawning a real Claude the default.
+## Operations
 
 ### build-queue {#build-queue}
 

@@ -114,8 +114,7 @@ def target_knowledge_bundle(name, timeout=20):
 #
 #   lean   — minimal enrichment. Skip knowledge bundles and papers.
 #            Target blocks contain only signature + verdict + flags.
-#            Engaged automatically by `CONTEXT_PACK=lean` from
-#            ots-autopilot's cost-aware branch.
+#            Engaged via the `CONTEXT_PACK=lean` environment variable.
 #
 #   normal — current default (session-311 enrichment). Knowledge bundles,
 #            3 domain papers, filtered heartbeat hits.

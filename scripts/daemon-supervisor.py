@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
-"""daemon-supervisor.py — unified status + lifecycle surface for the metric/autopilot daemons (QW-1, session 469).
+"""daemon-supervisor.py — unified status + lifecycle surface for the metric daemons (QW-1, session 469).
 
-Background. PhysProof has four background daemons:
+Background. PhysProof has two background daemons:
   * sysmetrics       — emit-sysmetrics.py (CPU/RAM/load/lean, 30s interval)
   * inverter         — push-inverter.sh   (battery/solar/inverter, 60s interval)
-  * ots-autopilot    — ots-autopilot.sh   (OTS state machine, event-driven)
-  * ots-pulser       — child of ots-autopilot (5min heartbeat pulse to live feed)
 
 Before QW-1: each daemon owned its own `.NAME.pid` sentinel and the registry
 file was only partially populated. The scattered PID files duplicated state
@@ -23,7 +21,7 @@ orphan-killing). It DOES provide:
 
 Usage:
     python3 scripts/daemon-supervisor.py status
-    python3 scripts/daemon-supervisor.py stop ots-pulser
+    python3 scripts/daemon-supervisor.py stop inverter
     python3 scripts/daemon-supervisor.py restart sysmetrics
     python3 scripts/daemon-supervisor.py status --json
 
@@ -50,8 +48,7 @@ REGISTRY_PATH = PROJECT_DIR / ".daemon-registry.json"
 
 # Known daemons. `legacy_pid` is the deprecated .NAME.pid file (compat: we
 # still check it when the registry entry is missing). `start_hook` is the
-# command to spawn the daemon — keep aligned with scripts/start-daemons.sh
-# and scripts/ots-autopilot.sh.
+# command to spawn the daemon — keep aligned with scripts/start-daemons.sh.
 DAEMONS: Dict[str, Dict[str, object]] = {
     "sysmetrics": {
         "legacy_pid": ".sysmetrics.pid",
@@ -64,20 +61,6 @@ DAEMONS: Dict[str, Dict[str, object]] = {
         "interval": 60,
         "start_hook": ["bash", str(SCRIPT_DIR / "start-daemons.sh")],
         "process_pattern": "push-inverter.sh",
-    },
-    "ots-autopilot": {
-        "legacy_pid": ".ots.pid",
-        "interval": None,  # event-driven
-        "start_hook": ["bash", str(SCRIPT_DIR / "ots-autopilot.sh"), "start"],
-        "process_pattern": "ots-autopilot.sh",
-    },
-    "ots-pulser": {
-        "legacy_pid": ".ots-pulser.pid",
-        "interval": 300,
-        # ots-pulser is spawned as a child of ots-autopilot; restarting it
-        # alone means restarting its parent. There is no direct start hook.
-        "start_hook": None,
-        "process_pattern": None,  # subshell of ots-autopilot — pattern is unreliable
     },
 }
 
@@ -303,8 +286,8 @@ def cmd_stop(args) -> int:
 
 def cmd_restart(args) -> int:
     if args.target in (None, "all"):
-        # `restart all` is risky — would tear down sysmetrics + inverter +
-        # ots-autopilot at once. Require an explicit target.
+        # `restart all` is risky — would tear down sysmetrics + inverter at
+        # once. Require an explicit target.
         print("restart requires an explicit daemon name (refusing 'all').", file=sys.stderr)
         return 2
     ok, msg = restart_daemon(args.target)
@@ -327,7 +310,7 @@ def cmd_list(_args) -> int:
 
 def main(argv: List[str]) -> int:
     parser = argparse.ArgumentParser(
-        description="Unified daemon supervisor for sysmetrics / inverter / ots-autopilot / ots-pulser",
+        description="Unified daemon supervisor for sysmetrics / inverter",
     )
     sub = parser.add_subparsers(dest="cmd", required=True)
 

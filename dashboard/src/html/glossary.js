@@ -114,8 +114,6 @@ export const GLOSSARY_HTML = `<!DOCTYPE html>
   <a href="#pdg">PDG</a>
   <a href="#codata">CODATA</a>
   <a href="#arxiv">arXiv</a>
-  <a href="#ots">OTS</a>
-  <a href="#phantom-cycle">phantom cycle</a>
   <a href="#build-queue">build-queue</a>
   <a href="#charter">charter</a>
   <a href="#mathlib-debt">Mathlib-debt</a>
@@ -328,12 +326,6 @@ export const GLOSSARY_HTML = `<!DOCTYPE html>
 
 <h2>Autopilot &amp; operations</h2>
 
-<h3 id="ots">OTS / Operation Tranquil Stallman <a class="anchor" href="#ots">¶</a></h3>
-<p>The project's named multi-session deliverable plan (established session 468), tracked in <code>.operation-tranquil-stallman.json</code> (62 deliverables across several "horizons"). The OTS <em>autopilot</em> (<code>scripts/ots-autopilot.sh</code>) is a supervisor loop that, while Mischa is away, picks the next actionable deliverable and — as of session 574 — spawns a fresh headless Claude each iteration (<code>make ots-start</code>) to do the actual proof work, pacing against rate-limit windows and pausing itself when cycles stop producing source changes. Before s574 the default path did file-mechanics only and never invoked a Claude, producing <a href="#phantom-cycle">phantom cycles</a>.</p>
-
-<h3 id="phantom-cycle">phantom cycle <a class="anchor" href="#phantom-cycle">¶</a></h3>
-<p>An <a href="#ots">autopilot</a> iteration that commits only state-file churn (analytics JSON, counters, journal stubs) with no change to a <code>.lean</code> / <code>Papers/</code> / <code>dashboard/</code> / <code>scripts/</code> source file — i.e. no real work landed. The <code>.ots-phantom-streak</code> counter escalates after 3 consecutive phantom cycles, setting a pause flag. The 2026-05-27 forensic audit found the loop spinning ~45 phantom cycles/hour around an "empty chair" (no Claude attached); the s574 fix makes spawning a real Claude the default so the chair is never empty.</p>
-
 <h3 id="build-queue">build-queue <a class="anchor" href="#build-queue">¶</a></h3>
 <p>The in-house construction backlog (<code>make build-queue</code>) of mathematics PhysProof will build itself, in priority order, per the <a href="#charter">Yang-Mills Construction Charter</a>. It replaces the older "Mathlib-blocked" framing: when a proof needs infrastructure Mathlib lacks, that gap is a build-queue item to construct here, not an upstream dependency to wait on. When the <a href="#attackable-sorry">attackable-sorry</a> pool is dry, build-queue construction is the default work.</p>
 
@@ -443,7 +435,7 @@ export const GLOSSARY_HTML = `<!DOCTYPE html>
       <span class="cl-when">+28 entries</span>
     </header>
     <div class="cl-body">
-      <p><strong>Exhaustive vocabulary pass</strong> — added two sections. <em>Autopilot &amp; operations</em>: <a href="#ots">OTS</a>, <a href="#phantom-cycle">phantom cycle</a>, <a href="#build-queue">build-queue</a>, <a href="#charter">charter</a>, <a href="#mathlib-debt">Mathlib-debt</a>, <a href="#axiom-discharge">axiom-discharge</a>, <a href="#exfalso">exfalso</a>, <a href="#supersession">supersession</a>, <a href="#testable-prediction">TestablePrediction</a>, <a href="#tetrahedron">Tetrahedron</a> — the PhysProof-specific operational terms a reader hits in the briefing and dashboard and cannot look up elsewhere. <em>Physics &amp; information theory (extended)</em>: <a href="#stones-theorem">Stone's theorem</a>, <a href="#lattice-gauge">lattice gauge</a>, <a href="#transfer-matrix">transfer matrix</a>, <a href="#reflection-positivity">reflection positivity</a>, <a href="#cluster-expansion">cluster expansion</a>, <a href="#renormalization-group">RG / asymptotic freedom</a>, <a href="#constructor-theory">constructor theory</a>, <a href="#brainfuck">Brainfuck</a>, <a href="#solomonoff">Solomonoff</a>, <a href="#kraft">Kraft</a>, <a href="#born-rule">Born rule</a>, <a href="#bell-theorem">Bell / Tsirelson</a>, <a href="#pregeometry">pregeometry</a>, <a href="#causal-set">causal set</a>, <a href="#regge">Regge</a>, <a href="#lcqft">LCQFT</a>, <a href="#wheeler-dewitt">Wheeler-DeWitt</a>, <a href="#holographic-entropy">Ryu-Takayanagi</a>, <a href="#bousso">Bousso</a>, <a href="#barbero-immirzi">Barbero-Immirzi</a>, <a href="#gut">GUT</a>, <a href="#anomaly">anomaly cancellation</a>, <a href="#lean4lean">Lean4Lean</a>, <a href="#bootstrap">bootstrap</a>.</p>
+      <p><strong>Exhaustive vocabulary pass</strong> — added two sections. <em>Autopilot &amp; operations</em>: <a href="#build-queue">build-queue</a>, <a href="#charter">charter</a>, <a href="#mathlib-debt">Mathlib-debt</a>, <a href="#axiom-discharge">axiom-discharge</a>, <a href="#exfalso">exfalso</a>, <a href="#supersession">supersession</a>, <a href="#testable-prediction">TestablePrediction</a>, <a href="#tetrahedron">Tetrahedron</a> — the PhysProof-specific operational terms a reader hits in the briefing and dashboard and cannot look up elsewhere. <em>Physics &amp; information theory (extended)</em>: <a href="#stones-theorem">Stone's theorem</a>, <a href="#lattice-gauge">lattice gauge</a>, <a href="#transfer-matrix">transfer matrix</a>, <a href="#reflection-positivity">reflection positivity</a>, <a href="#cluster-expansion">cluster expansion</a>, <a href="#renormalization-group">RG / asymptotic freedom</a>, <a href="#constructor-theory">constructor theory</a>, <a href="#brainfuck">Brainfuck</a>, <a href="#solomonoff">Solomonoff</a>, <a href="#kraft">Kraft</a>, <a href="#born-rule">Born rule</a>, <a href="#bell-theorem">Bell / Tsirelson</a>, <a href="#pregeometry">pregeometry</a>, <a href="#causal-set">causal set</a>, <a href="#regge">Regge</a>, <a href="#lcqft">LCQFT</a>, <a href="#wheeler-dewitt">Wheeler-DeWitt</a>, <a href="#holographic-entropy">Ryu-Takayanagi</a>, <a href="#bousso">Bousso</a>, <a href="#barbero-immirzi">Barbero-Immirzi</a>, <a href="#gut">GUT</a>, <a href="#anomaly">anomaly cancellation</a>, <a href="#lean4lean">Lean4Lean</a>, <a href="#bootstrap">bootstrap</a>.</p>
     </div>
   </article>
   <article class="cl-card">

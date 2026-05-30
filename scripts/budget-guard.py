@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""budget-guard.py — 5h + 7d Anthropic rate-limit budget reader for OTS autopilot.
+"""budget-guard.py — 5h + 7d Anthropic rate-limit budget reader.
 
 Reads the most recent `limits` event from `JOURNAL/activity.log`. The
 emit-sysmetrics.py daemon writes these events with the format:
@@ -8,7 +8,7 @@ emit-sysmetrics.py daemon writes these events with the format:
 
 where U=used_pct (0-100), T=100, R=seconds-until-reset.
 
-Outputs a decision recommendation per OTS plan thresholds:
+Outputs a decision recommendation per the budget thresholds below:
   - ok        : >20% 5h AND >30% 7d remaining
   - warn      : 5-20% 5h remaining (slow parallel dispatch 6→3)
   - cost-aware: 10-30% 7d remaining (defer Opus dispatches, prefer Haiku)
@@ -18,7 +18,7 @@ Outputs a decision recommendation per OTS plan thresholds:
 
 Usage:
   budget-guard.py                  # human-readable terminal output
-  budget-guard.py --json           # machine-readable JSON for autopilot
+  budget-guard.py --json           # machine-readable JSON output
   budget-guard.py --state-only     # just the state string (ok/warn/...)
   budget-guard.py --check-pause    # exit 0 if work allowed, 1 if pause needed
 """
@@ -34,7 +34,7 @@ from typing import Any, Dict, Optional
 ROOT = Path(__file__).resolve().parents[1]
 ACTIVITY_LOG = ROOT / "JOURNAL" / "activity.log"
 
-# Plan thresholds (from .operation-tranquil-stallman.json budgets)
+# Budget thresholds (hardcoded defaults).
 THRESH_5H_WARN = 20      # % remaining below which → warn-mode
 THRESH_5H_PAUSE = 5      # % remaining below which → WINDOW_WAIT
 THRESH_7D_COST_AWARE = 30  # % remaining below which → cost-aware mode

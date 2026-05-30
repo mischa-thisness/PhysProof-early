@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""context-probe.py — Context-window utilization estimator for OTS autopilot.
+"""context-probe.py — Context-window utilization estimator.
 
 Reads recent `context` events from JOURNAL/activity.log to estimate the
 current session's context-buffer utilization. Emit-sysmetrics.py writes
@@ -10,14 +10,14 @@ these with the format:
 where USED is current token count and TOTAL is the model's context window
 (typically 1000000 for Opus 4.7 1M).
 
-Output decision per OTS plan thresholds:
+Output decision per the utilization thresholds below:
   - normal:     <70% utilization
   - cycle:      70-85% — recommend graceful cycle (warm session-loop resume)
   - hard_cycle: >85% — emergency cycle, skip pending work
 
 Usage:
   context-probe.py                  # terminal one-liner
-  context-probe.py --json           # JSON for autopilot
+  context-probe.py --json           # JSON output
   context-probe.py --pct-only       # just the percent
   context-probe.py --check-cycle    # exit 0 if normal, 1 if cycle, 2 if hard
 

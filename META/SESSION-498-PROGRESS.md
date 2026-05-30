@@ -32,12 +32,6 @@ up?" step be one read instead of a directory scan.
   s469 type-membership variants) or the categorical setup for the
   uniqueness theorem proper.
 
-- **[OTS-AUTO-8-CHECKLIST.md](OTS-AUTO-8-CHECKLIST.md)** — the
-  24-hour autopilot dry-run test scaffold + verification rubric.
-  4 artifacts shipped: setup script, emit.sh dry-run flag, deploy
-  dry-run gate, post-test report script. Remaining: fire the
-  actual 24-hour run (wall-clock-bound, not engineering-bound).
-
 ## Completed-this-session memos
 
 - **[journal-audit-2026-05-26.md](journal-audit-2026-05-26.md)** —
@@ -67,16 +61,15 @@ up?" step be one read instead of a directory scan.
 
 ## How the next session reads this
 
-1. `make ots-status` for the live tracker state.
-2. The four in-progress arc memos above for the next-artifact
+1. The four in-progress arc memos above for the next-artifact
    pickup point per arc.
-3. The journal-audit memo if any new corruption surfaces in
+2. The journal-audit memo if any new corruption surfaces in
    activity.log.
-4. `META/ST-A6-PROGRESS.md` if attempting another `_continuous_*`
+3. `META/ST-A6-PROGRESS.md` if attempting another `_continuous_*`
    sibling — its "Future shape" section names the binding
    constraint that broke the agreement-multiplier pattern at
    Artifact 9.
-5. `META/ST-A3-PROGRESS.md` if continuing the off-diagonal arc —
+4. `META/ST-A3-PROGRESS.md` if continuing the off-diagonal arc —
    the "Future shape" section names the next lemma's shape.
 
 ---

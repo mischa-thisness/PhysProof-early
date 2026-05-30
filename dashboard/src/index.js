@@ -300,27 +300,6 @@ pb.querySelectorAll("a.paper-xref").forEach(function(a){a.addEventListener("clic
         });
       }
 
-      // OTS panel — physproof.thisness.us/ots (OTS-INT-2, s469).
-      // Redirects to the main dashboard with a hash anchor that scrolls
-      // the OTS widget into view. The widget itself (yellow status card
-      // below the journal feed) is rendered in shell.js renderOtsWidget;
-      // this route is a citation-friendly entrypoint and a future home
-      // for a deeper drill-down view (currently delegated to the widget).
-      if (path === "/ots" || path === "/ots/") {
-        return new Response(
-          "<!doctype html><html><head><meta charset='utf-8'>"
-          + "<meta http-equiv='refresh' content='0; url=/#ots-widget'>"
-          + "<title>OPERATION TRANQUIL STALLMAN — redirecting</title>"
-          + "</head><body style='font-family:ui-serif,Georgia,serif;background:#0a0e1d;color:#e7ecff;padding:40px'>"
-          + "<p>Redirecting to <a href='/#ots-widget' style='color:#fbbf77'>the OTS widget on the main dashboard</a>...</p>"
-          + "</body></html>",
-          { status: 200, headers: withSecurityHeaders({
-              "Content-Type": "text/html; charset=utf-8",
-              "Cache-Control": "public, max-age=300"
-          })}
-        );
-      }
-
       // Citation snapshot — physproof.thisness.us/cite/{sha} (EW-12, s469).
       // Citation-stable URL for a specific commit. The page tells the visitor
       // what they would cite: project name, commit SHA, forgejo link, BibTeX

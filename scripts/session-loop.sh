@@ -346,32 +346,16 @@ PROTOCOL
         # ── F1.2 — Empty-cycle gating ───────────────────────────────
         # If nothing happened since the last tick (no commits, no proofs,
         # < 30 min wall-clock), don't run the full end→start cycle. Just
-        # record the skip, bump the empty-streak counter (F1.3 reads it),
-        # and exit 0. The session number does NOT advance.
+        # record the skip and exit 0. The session number does NOT advance.
         if ! loop_cycle_is_meaningful; then
-            STREAK_FILE=".session-loop-empty-streak"
-            STREAK=$(( $(cat "$STREAK_FILE" 2>/dev/null || echo 0) + 1 ))
-            echo "$STREAK" > "$STREAK_FILE"
-            echo "  ⏭  Empty cycle — no work since last tick (streak: $STREAK)."
+            echo "  ⏭  Empty cycle — no work since last tick."
             echo "     HEAD=$(git rev-parse --short HEAD 2>/dev/null), done=${LOOP_TICK_DONE_COUNT}, age=${LOOP_AGE_S:-?}s"
             bash scripts/emit.sh pipeline_step "loop_empty_skip" \
-                "iteration $ITER skipped — no work signals (streak=$STREAK)" 2>/dev/null || true
-            # F1.3 — back off / halt the autopilot via the streak counter.
-            # ots-autopilot.sh reads this file and slows / stops accordingly.
-            if [ "$STREAK" -ge 10 ]; then
-                echo "  ⚠ Empty-cycle streak hit 10 — halting loop."
-                log_stop_reason "empty_cycle_streak_halt" "10 consecutive empty cycles since last work"
-                bash scripts/emit.sh stuck "autopilot_empty_streak" \
-                    "10 consecutive empty cycles — halting (was: $MSG)" 2>/dev/null || true
-                rm -f .session-loop-state.json .session-loop-yield .session-start-sorry-db
-                exit 1
-            fi
-            # Re-arm the yield sentinel so the autopilot loops again.
+                "iteration $ITER skipped — no work signals" 2>/dev/null || true
+            # Re-arm the yield sentinel so the next resume re-enters the loop.
             : > .session-loop-yield
             exit 0
         fi
-        # Reset the empty-streak counter — meaningful work happened.
-        rm -f .session-loop-empty-streak
 
         echo "╔══════════════════════════════════════════════════════════════╗"
         echo "║  SESSION LOOP — iteration $ITER (warm restart)                ║"
@@ -466,10 +450,10 @@ PROTOCOL
         EMIT_FLOOR=10
         ITER_MANUAL=$(awk '/^\[.*\] session_start/{c=0;next} /^\[[0-9:]*\] (strategy|discovery|pivot|stuck|connection|pattern|insight|explain|milestone|calibration|counterexample) \| / && $0 !~ /\| (retro:|subagent:)/ {c++} END{print c+0}' JOURNAL/activity.log 2>/dev/null || echo 0)
         # Heartbeat 214 (s468, 2026-05-24): suppress the calibration emit when
-        # the iteration produced zero manual cognitive events. The autopilot
-        # loops without a Claude in the middle; emitting an "iteration N closed
-        # (0 manual cognitive events)" event per cycle is feed spam. Keep the
-        # console warning so a human-driven loop still sees the floor message.
+        # the iteration produced zero manual cognitive events. When a cycle
+        # runs without real work, emitting an "iteration N closed (0 manual
+        # cognitive events)" event is feed spam. Keep the console warning so a
+        # human-driven loop still sees the floor message.
         if [ "${ITER_MANUAL:-0}" -ge 1 ]; then
             bash scripts/emit.sh calibration "loop_iter_${ITER}" \
                 "[auto] iteration $LOOP_ITERATION closed (${ITER_MANUAL} manual cognitive events, floor ${EMIT_FLOOR}): $MSG" 1 2>/dev/null || true

@@ -90,8 +90,8 @@ CLASSIFIERS = [
     ("JSONDecodeError", r".*",
      "high", "malformed-json-input",
      "A JSON state file is malformed. Check the most recently modified .json "
-     "in the project root or .state/; common culprits: .sorry-db, "
-     ".paradigm-data.json, .operation-tranquil-stallman.json. Run "
+     "in the project root or .state/; common culprits: .sorry-db and "
+     ".paradigm-data.json. Run "
      "`python3 -c 'import json; json.load(open(\"FILE\"))'` on each suspect."),
     ("FileNotFoundError", r".*",
      "high", "missing-input-file",

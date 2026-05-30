@@ -178,9 +178,8 @@ established).
 - `docs/UPSTREAM-STRATEGY.md` (EW-8, s469) — how PhysProof
   publications relate to Mathlib publications (different timelines,
   different processes).
-- EW-14, EW-15, EW-16, EW-17, EW-18 in `.operation-tranquil-stallman.json`
-  — the level-4 arXiv-deposit + announce deliverables this plan
-  pre-stages.
+- The level-4 arXiv-deposit + announce deliverables (the former
+  EW-14 … EW-18) that this plan pre-stages, deferred to Mischa approval.
 
 ---
 
