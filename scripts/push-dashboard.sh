@@ -891,7 +891,17 @@ entries.sort(key=lambda e: e['session_id'])
 import tempfile, math
 from concurrent.futures import ThreadPoolExecutor, as_completed
 CHUNK_SIZE = 15  # ~15 sessions per chunk keeps well under 2MB
-PARALLEL_WORKERS = 8  # tuned for Cloudflare API; lower if 429s appear
+# PARALLEL_WORKERS MUST be 1 (s576). The /api/session handler does a
+# read-modify-write on ONE shared KV key ("sessions"): get -> merge -> put.
+# Concurrent chunk POSTs race on that single key — Cloudflare throttles
+# >1 write/sec to the same key, the un-try/caught put() throws -> HTTP 500
+# (this caused 'Chunk 24/28 of 34 failed' on the s576 deploy), AND parallel
+# read-modify-write silently clobbers each other's additions (last-write-wins,
+# no transactions) even when chunks return 200. Serial writes fix both.
+# The QW-4 (s469) parallelization was an unsafe optimization for this endpoint;
+# payload prep is cheap, the POSTs are what must be serialized. ~34 sequential
+# chunks at session-end is acceptable (~20-35s).
+PARALLEL_WORKERS = 1  # MUST stay 1 — single shared-key write, see note above
 chunks = [entries[i:i+CHUNK_SIZE] for i in range(0, len(entries), CHUNK_SIZE)]
 total_pushed = 0
 total_failed = 0
