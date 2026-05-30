@@ -11444,6 +11444,12 @@ function renderSysmetricsWidget() {
 // renderer keeps both surfaces identical.
 var heartbeatsData = null;
 var heartbeatsLoading = false;
+var heartbeatsFetchedAt = 0;
+// Re-fetch /api/heartbeats at most once per minute. The dashboard poll loop
+// re-renders every 5-30s and calls ensureHeartbeats(); with this TTL a newly
+// generated/synced heartbeat shows up on an open dashboard within ~60s, no
+// page reload needed (the payload is ~1.3MB so we don't re-pull it every poll).
+var HEARTBEATS_TTL_MS = 60000;
 
 function hbSvgHtml(svg) {
   if (!svg) return '';
@@ -11468,11 +11474,17 @@ function renderHeartbeatCardHTML(e, isFirst) {
 }
 
 function fetchHeartbeats(cb) {
-  if (heartbeatsData) { cb(heartbeatsData); return; }
-  if (heartbeatsLoading) return;
+  // Serve the cache only while fresh; after HEARTBEATS_TTL_MS, re-fetch so
+  // newly-generated heartbeats appear on an open dashboard without a reload.
+  var fresh = heartbeatsData && (Date.now() - heartbeatsFetchedAt) < HEARTBEATS_TTL_MS;
+  if (fresh) { cb(heartbeatsData); return; }
+  // A refresh is already in flight — hydrate from the stale cache meanwhile
+  // (avoids a "Loading..." flash) and let the in-flight fetch update it.
+  if (heartbeatsLoading) { if (heartbeatsData) cb(heartbeatsData); return; }
   heartbeatsLoading = true;
   fetch('/api/heartbeats').then(function(r){ return r.json(); }).then(function(d){
     heartbeatsData = d || { entries: [], count: 0 };
+    heartbeatsFetchedAt = Date.now();
     heartbeatsLoading = false;
     cb(heartbeatsData);
   }).catch(function(){ heartbeatsLoading = false; });
