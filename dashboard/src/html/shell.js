@@ -788,6 +788,221 @@ function renderMetricReport(modalId, spec) {
   openModal(modalId);
 }
 
+// =====================================================// Honest-count visuals (session 576): trust bar, confidence
+// histogram, honesty x confidence grid, witness mini-bar, axiom-level breakout, trend spark.
+
+function pkBucketContrib(b) {
+  if (!b) return 0;
+  if (b.total_contribution != null) return b.total_contribution;
+  if (b.contribution != null) return b.contribution;
+  var w = (b.weight != null) ? b.weight : 0;
+  return (b.count || 0) * w;
+}
+
+// Segmented "trust bar": width = raw headline; each done-kind a colored block,
+// the discounted part of each block hatched. Un-hatched area = trust-weighted.
+function pkTrustBar(twData, height, idSuffix) {
+  if (!twData || !twData.per_bucket) return '';
+  var pb = twData.per_bucket;
+  var raw = twData.raw_headline_done || 0;
+  if (raw <= 0) return '';
+  var order = [
+    { k: 'genuine', c: 'var(--green)' },
+    { k: 'specified', c: 'var(--cyan)' },
+    { k: 'axiom_discharged', c: 'var(--purple)' },
+    { k: 'vacuous', c: 'var(--red)' }
+  ];
+  var pid = 'pkhatch' + (idSuffix || '');
+  var W = 1000, bh = height || 24, H = bh + 2;
+  var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" preserveAspectRatio="none" style="display:block;height:' + H + 'px;border-radius:3px">';
+  svg += '<defs><pattern id="' + pid + '" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="none"/><line x1="0" y1="0" x2="0" y2="7" stroke="var(--bg1)" stroke-width="3.4" opacity="0.6"/></pattern></defs>';
+  var x = 0;
+  order.forEach(function(o) {
+    var b = pb[o.k] || {};
+    var cnt = b.count || 0;
+    if (cnt <= 0) return;
+    var contrib = pkBucketContrib(b);
+    var segW = (cnt / raw) * W;
+    svg += '<rect x="' + x.toFixed(2) + '" y="1" width="' + segW.toFixed(2) + '" height="' + bh + '" fill="' + o.c + '"/>';
+    var lost = Math.max(0, cnt - contrib);
+    if (lost > 0.4) {
+      var lw = (lost / raw) * W;
+      svg += '<rect x="' + (x + segW - lw).toFixed(2) + '" y="1" width="' + lw.toFixed(2) + '" height="' + bh + '" fill="url(#' + pid + ')"/>';
+    }
+    x += segW;
+  });
+  svg += '</svg>';
+  return svg;
+}
+
+// Axiom-discharged broken out by axiom epistemic level (L2 Mathlib-debt ... L4 frontier).
+function pkAxiomLevelBar(twData) {
+  if (!twData || !twData.per_bucket) return '';
+  var ad = twData.per_bucket.axiom_discharged || {};
+  var byLevel = ad.by_level || {};
+  var keys = Object.keys(byLevel).sort();
+  if (!keys.length) return '';
+  var lvlColor = function(lv) {
+    if (lv === '2') return 'var(--cyan)';
+    if (lv === '3') return 'var(--purple)';
+    if (lv === '4') return 'var(--coral)';
+    return 'var(--text3)';
+  };
+  var html = '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">';
+  keys.forEach(function(lv) {
+    var li = byLevel[lv] || {};
+    var c = lvlColor(lv);
+    html += '<div style="flex:1;min-width:120px;border:1px solid var(--border);border-top:2px solid ' + c + ';border-radius:4px;padding:6px 8px;background:var(--bg1)">';
+    html += '<div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.04em">L' + esc(lv) + ' &middot; ' + esc(li.level_name || '') + '</div>';
+    html += '<div style="display:flex;align-items:baseline;gap:6px;margin-top:2px">';
+    html += '<span style="font-size:17px;font-weight:700;color:' + c + ';font-variant-numeric:tabular-nums">' + (li.count || 0) + '</span>';
+    html += '<span style="font-size:9px;color:var(--text3)">&times; ' + (li.weight != null ? li.weight.toFixed(2) : '?') + ' = ' + (li.contribution != null ? li.contribution : 0) + ' trust</span>';
+    html += '</div></div>';
+  });
+  html += '</div>';
+  return html;
+}
+
+// Confidence histogram from .file-confidence stats.bands (4 quality bands).
+function pkConfidenceHist(fc) {
+  if (!fc || !fc.stats || !fc.stats.bands) return '';
+  var bands = fc.stats.bands;
+  var keys = Object.keys(bands);
+  if (!keys.length) return '';
+  var bandColor = function(label) {
+    var l = label.toLowerCase();
+    if (l.indexOf('caution') >= 0) return 'var(--amber)';
+    if (l.indexOf('mid') >= 0) return 'var(--cyan)';
+    if (l.indexOf('excellent') >= 0) return 'var(--green)';
+    if (l.indexOf('strong') >= 0) return 'var(--green)';
+    return 'var(--text3)';
+  };
+  var maxv = 0;
+  keys.forEach(function(k) { if (bands[k] > maxv) maxv = bands[k]; });
+  if (maxv <= 0) return '';
+  var W = 1000, H = 150, padB = 40, padT = 24, gap = 16, n = keys.length;
+  var bw = (W - (n - 1) * gap) / n;
+  var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" preserveAspectRatio="xMidYMid meet" style="display:block;max-height:170px">';
+  keys.forEach(function(k, i) {
+    var v = bands[k];
+    var h = (H - padB - padT) * (v / maxv);
+    var x = i * (bw + gap);
+    var yTop = H - padB - h;
+    var c = bandColor(k);
+    svg += '<rect x="' + x.toFixed(1) + '" y="' + yTop.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, h).toFixed(1) + '" fill="' + c + '" rx="2" opacity="0.88"/>';
+    svg += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (yTop - 6).toFixed(1) + '" fill="var(--text)" font-size="26" font-family="monospace" text-anchor="middle" font-weight="700">' + v + '</text>';
+    var range = k.split(' ')[0];
+    var _wi = k.indexOf('(');
+    var word = _wi >= 0 ? k.slice(_wi + 1).replace(')', '') : '';
+    svg += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 18).toFixed(1) + '" fill="var(--text3)" font-size="17" font-family="monospace" text-anchor="middle">' + esc(range) + '</text>';
+    svg += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 2).toFixed(1) + '" fill="' + c + '" font-size="15" font-family="monospace" text-anchor="middle">' + esc(word) + '</text>';
+  });
+  svg += '</svg>';
+  return svg;
+}
+
+// Honesty x confidence: a 2x2 quadrant of file COUNTS. Honesty proxy per file =
+// genuine fraction of its classified declarations; confidence = the 8-axis rating.
+function pkHonestyConfidenceGrid(fc) {
+  if (!fc || !fc.files) return '';
+  var files = fc.files;
+  var cells = { hh: 0, hl: 0, lh: 0, ll: 0 };
+  var any = false;
+  Object.keys(files).forEach(function(path) {
+    var f = files[path] || {};
+    var conf = f.confidence;
+    var hc = (f.axes && f.axes.honest_count) || null;
+    if (typeof conf !== 'number' || !hc) return;
+    var tot = (hc.genuine || 0) + (hc.specified || 0) + (hc.axiom_discharged || 0) + (hc.vacuous || 0);
+    if (tot <= 0) return;
+    any = true;
+    var honesty = (hc.genuine || 0) / tot;
+    var hiH = honesty >= 0.8;
+    var hiC = conf >= 75;
+    if (hiH && hiC) cells.hh++;
+    else if (hiH && !hiC) cells.hl++;
+    else if (!hiH && hiC) cells.lh++;
+    else cells.ll++;
+  });
+  if (!any) return '';
+  var cell = function(n, label, color, sub) {
+    return '<div style="border:1px solid var(--border);border-radius:5px;padding:9px 10px;background:var(--bg1);text-align:center">'
+      + '<div style="font-size:20px;font-weight:700;color:' + color + ';font-variant-numeric:tabular-nums">' + n + '</div>'
+      + '<div style="font-size:9px;color:var(--text2);margin-top:1px">' + label + '</div>'
+      + '<div style="font-size:8px;color:var(--text3);margin-top:1px">' + sub + '</div></div>';
+  };
+  var html = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:6px">';
+  html += cell(cells.hh, 'solid &amp; believed', 'var(--green)', 'genuine + conf&ge;75');
+  html += cell(cells.lh, 'leaned but believed', 'var(--cyan)', 'axiom-y + conf&ge;75');
+  html += cell(cells.hl, 'real but shaky', 'var(--amber)', 'genuine + conf&lt;75');
+  html += cell(cells.ll, 'watch', 'var(--red)', 'leaned + conf&lt;75');
+  html += '</div>';
+  html += '<div style="font-size:9px;color:var(--text3);margin-top:5px;line-height:1.5">Rows = honesty (proof does real work) &times; columns folded in; the top-left is the trustworthy core, the bottom-right is where honest <em>and</em> confidence effort should focus.</div>';
+  return html;
+}
+
+// Witness-depth classification mini-bar (the 5 classes as a segmented strip).
+function pkWitnessBar(wdData) {
+  if (!wdData || !wdData.stats || !wdData.stats.by_classification) return '';
+  var bc = wdData.stats.by_classification;
+  var keys = Object.keys(bc);
+  if (!keys.length) return '';
+  var total = 0;
+  keys.forEach(function(k) { total += bc[k] || 0; });
+  if (total <= 0) return '';
+  var clsColor = function(k) {
+    if (k === 'no-conditional') return 'var(--green)';
+    if (k === 'type-equivalent') return 'var(--cyan)';
+    if (k === 'specification') return 'var(--purple)';
+    if (k === 'smuggle-only') return 'var(--amber)';
+    if (k === 'axiom-shim') return 'var(--coral)';
+    return 'var(--text3)';
+  };
+  keys.sort(function(a, b) { return (bc[b] || 0) - (bc[a] || 0); });
+  var W = 1000, H = 22;
+  var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" preserveAspectRatio="none" style="display:block;height:' + H + 'px;border-radius:3px">';
+  var x = 0;
+  keys.forEach(function(k) {
+    var w = (bc[k] / total) * W;
+    svg += '<rect x="' + x.toFixed(2) + '" y="0" width="' + w.toFixed(2) + '" height="' + H + '" fill="' + clsColor(k) + '" opacity="0.9"/>';
+    x += w;
+  });
+  svg += '</svg>';
+  var legend = '<div style="display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px">';
+  keys.forEach(function(k) {
+    legend += '<span style="font-size:9.5px;color:var(--text2);display:inline-flex;align-items:center;gap:4px">'
+      + '<span style="width:8px;height:8px;border-radius:2px;background:' + clsColor(k) + ';display:inline-block"></span>'
+      + esc(k.replace(/-/g, ' ')) + ' <strong style="color:var(--text)">' + bc[k] + '</strong></span>';
+  });
+  legend += '</div>';
+  return svg + legend;
+}
+
+// Trust-ratio trend sparkline from proof_kind.history (built forward from s576).
+function pkTrendSpark(history) {
+  if (!history || history.length < 2) return '';
+  var pts = history.filter(function(r) { return r && typeof r.trust_ratio === 'number'; });
+  if (pts.length < 2) return '';
+  var W = 1000, H = 90, padT = 12, padB = 16, padL = 6, padR = 6;
+  var ratios = pts.map(function(r) { return r.trust_ratio; });
+  var lo = Math.min.apply(null, ratios), hi = Math.max.apply(null, ratios);
+  if (hi - lo < 0.02) { lo = Math.max(0, lo - 0.02); hi = Math.min(1, hi + 0.02); }
+  var sx = function(i) { return padL + (i / (pts.length - 1)) * (W - padL - padR); };
+  var sy = function(v) { return padT + (1 - (v - lo) / (hi - lo)) * (H - padT - padB); };
+  var d = '';
+  pts.forEach(function(r, i) { d += (i === 0 ? 'M' : 'L') + sx(i).toFixed(1) + ' ' + sy(r.trust_ratio).toFixed(1) + ' '; });
+  var last = pts[pts.length - 1], first = pts[0];
+  var delta = (last.trust_ratio - first.trust_ratio) * 100;
+  var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" preserveAspectRatio="none" style="display:block;height:' + H + 'px">';
+  svg += '<path d="' + d + '" fill="none" stroke="var(--green)" stroke-width="3"/>';
+  svg += '<circle cx="' + sx(pts.length - 1).toFixed(1) + '" cy="' + sy(last.trust_ratio).toFixed(1) + '" r="6" fill="var(--green)"/>';
+  svg += '</svg>';
+  var arrow = delta > 0.05 ? '&uarr;' : (delta < -0.05 ? '&darr;' : '&rarr;');
+  var dcol = delta > 0.05 ? 'var(--green)' : (delta < -0.05 ? 'var(--amber)' : 'var(--text3)');
+  svg += '<div style="font-size:9.5px;color:var(--text3);margin-top:3px">trust-ratio over ' + pts.length + ' snapshots &middot; <span style="color:' + dcol + '">' + arrow + ' ' + (delta >= 0 ? '+' : '') + delta.toFixed(1) + ' pts</span> since session ' + (first.session || '?') + '</div>';
+  return svg;
+}
+
 // =====================================================// Theme toggle: 3-state cycle (dark -> light -> auto)
 
 function cycleTheme() {
@@ -2637,6 +2852,10 @@ function showStatTip(which) {
     var twData = intelData && intelData.trust_weighted;
     var hstData = intelData && intelData.honesty_self_test;
     var wdData = intelData && intelData.witness_depth;
+    var fcData = intelData && intelData.file_confidence;
+    var uhStats = (intelData && intelData.unused_hypothesis_stats) || {};
+    var pkHistory = (pkData && pkData.history) || [];
+    var pkOpen = (pkCounts.open != null) ? pkCounts.open : Math.max(0, pkTotal - pkHead - pkStuck);
     // ── Glance cards: trust-weighted center stage, then per-bucket counts. ──
     var pkGlance = [];
     if (twData && typeof twData.trust_weighted_done === 'number') {
@@ -2654,7 +2873,11 @@ function showStatTip(which) {
     pkGlance.push({ valueHtml: pkSpec, label: 'Specified', sub: 'conditional-form', color: 'var(--cyan)' });
     pkGlance.push({ valueHtml: pkAxd, label: 'Axiom-disch.', sub: 'one-line invocation', color: 'var(--purple)' });
     pkGlance.push({ valueHtml: pkVac, label: 'Vacuous', sub: 'False&rarr;anything', color: 'var(--red)' });
-    pkGlance.push({ valueHtml: pkStuck, label: 'Stuck', sub: 'effort-exhausted open', color: 'var(--amber)' });
+    if (fcData && fcData.stats && typeof fcData.stats.mean === 'number') {
+      var fcMean = fcData.stats.mean;
+      var fcCol = fcMean >= 75 ? 'var(--green)' : (fcMean >= 65 ? 'var(--cyan)' : 'var(--amber)');
+      pkGlance.push({ valueHtml: fcMean.toFixed(0), label: 'Confidence', sub: 'mean 8-axis &middot; ' + (fcData.stats.count || 0) + ' files', color: fcCol });
+    }
     if (hstData && typeof hstData.detectors_total === 'number') {
       var hstAll = !!hstData.all_pass;
       pkGlance.push({
@@ -2672,16 +2895,32 @@ function showStatTip(which) {
         color: 'var(--cyan)'
       });
     }
-    // ── Bucket-card grid (rich descriptions) — embedded in definition section. ──
+    // ── The Trust Bar: the headline 811 decomposed by done-kind; the hatched
+    //    area inside each block is the trust the weighting discounts away. ──
+    var defHtml = '';
+    var trustBarSvg = pkTrustBar(twData, 26, 'm');
+    if (trustBarSvg) {
+      var twLost = (twData.raw_headline_done || pkHead) - (twData.trust_weighted_done || 0);
+      defHtml += '<div style="margin:2px 0 14px">';
+      defHtml += '<div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:5px">The trust bar &mdash; every &ldquo;done&rdquo; declaration, by kind &middot; hatched = discounted</div>';
+      defHtml += trustBarSvg;
+      defHtml += '<div style="display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:7px">';
+      defHtml += '<span style="font-size:9.5px;color:var(--text2);display:inline-flex;align-items:center;gap:4px"><span style="width:9px;height:9px;border-radius:2px;background:var(--green);display:inline-block"></span>Genuine <strong style="color:var(--text)">' + pkGen + '</strong></span>';
+      defHtml += '<span style="font-size:9.5px;color:var(--text2);display:inline-flex;align-items:center;gap:4px"><span style="width:9px;height:9px;border-radius:2px;background:var(--cyan);display:inline-block"></span>Specified <strong style="color:var(--text)">' + pkSpec + '</strong></span>';
+      defHtml += '<span style="font-size:9.5px;color:var(--text2);display:inline-flex;align-items:center;gap:4px"><span style="width:9px;height:9px;border-radius:2px;background:var(--purple);display:inline-block"></span>Axiom-disch. <strong style="color:var(--text)">' + pkAxd + '</strong></span>';
+      defHtml += '<span style="font-size:9.5px;color:var(--text2);display:inline-flex;align-items:center;gap:4px"><span style="width:9px;height:9px;border-radius:2px;background:var(--red);display:inline-block"></span>Vacuous <strong style="color:var(--text)">' + pkVac + '</strong></span>';
+      defHtml += '<span style="font-size:9.5px;color:var(--amber)">&minus;' + twLost.toFixed(1) + ' trust discounted</span>';
+      defHtml += '</div></div>';
+    }
+    // ── Four done-kinds (stuck/open are lifecycle, shown separately below). ──
     var pkCats = [
-      { key: 'genuine', label: 'Genuine', color: 'var(--green)', desc: 'Proof does real mathematical work. Default classification when no detector fires.' },
-      { key: 'specified', label: 'Specified', color: 'var(--cyan)', desc: 'Conditional-form: theorem takes its conclusion as a hypothesis, repackages it via tuple projection. Useful as a reduction lemma; not a proof of the conclusion. Detector: <code>detect-conditional-form.py</code>.' },
-      { key: 'axiom_discharged', label: 'Axiom-discharged', color: 'var(--purple)', desc: 'Proof body is a single invocation of a project axiom (the axiom IS the conclusion). Detector: <code>detect-axiom-discharge.py</code>.' },
-      { key: 'vacuous', label: 'Vacuous', color: 'var(--red)', desc: 'Discharged by <code>exfalso</code> from an unsatisfiable hypothesis, or the conclusion is literally <code>True</code> / <code>&exist; x, True</code>. Detectors: <code>detect-exfalso-vacuous.py</code> + <code>detect-vacuous.py</code>.' },
-      { key: 'stuck', label: 'Stuck', color: 'var(--amber)', desc: 'Open sorry that has cleared the Effort Protocol thresholds (&ge; 5 attempts, &ge; 3 strategy families, post-mortem written) and is honestly waiting on external work.' }
+      { key: 'genuine', label: 'Genuine', color: 'var(--green)', desc: 'Proof does real mathematical work. Default classification when no detector fires. Weight 1.00.' },
+      { key: 'specified', label: 'Specified', color: 'var(--cyan)', desc: 'Conditional-form: theorem takes its conclusion as a hypothesis, repackages it via tuple projection. Useful as a reduction lemma; not a proof of the conclusion. Weight 0.30. Detector: <code>detect-conditional-form.py</code>.' },
+      { key: 'axiom_discharged', label: 'Axiom-discharged', color: 'var(--purple)', desc: 'Proof body is a single invocation of a project axiom (the axiom IS the conclusion). Weighted by the axiom&apos;s epistemic level &mdash; Mathlib-debt counts more than frontier conjecture. Detector: <code>detect-axiom-discharge.py</code>.', extra: pkAxiomLevelBar(twData) },
+      { key: 'vacuous', label: 'Vacuous', color: 'var(--red)', desc: 'Discharged by <code>exfalso</code> from an unsatisfiable hypothesis, or the conclusion is literally <code>True</code> / <code>&exist; x, True</code>. Weight 0.00. Detectors: <code>detect-exfalso-vacuous.py</code> + <code>detect-vacuous.py</code>.' }
     ];
-    var defHtml = '<p>Lean&apos;s kernel checks proof terms; it cannot tell you which proofs do real <em>mathematical</em> work. The honest-count framework (session 247) names four ways a theorem can be marked &ldquo;proved&rdquo; without one. Each entry below has a regex-based detector and is aggregated nightly into <code>.proof-kind-summary.json</code>.</p>';
-    defHtml += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:10px">';
+    defHtml += '<p>Lean&apos;s kernel checks proof terms; it cannot tell you which proofs do real <em>mathematical</em> work. The honest-count framework (session 247) names four ways a theorem can be marked &ldquo;proved&rdquo; without one. Each is detected and aggregated into <code>.proof-kind-summary.json</code>; the four below sum to the <strong>' + pkHead + '</strong> headline done.</p>';
+    defHtml += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin-top:10px">';
     pkCats.forEach(function(c) {
       var cnt = pkCounts[c.key] || 0;
       defHtml += '<div style="border:1px solid var(--border);border-left:3px solid ' + c.color + ';border-radius:4px;padding:9px 11px;background:var(--bg2)">';
@@ -2690,14 +2929,31 @@ function showStatTip(which) {
       defHtml += '<span style="font-size:18px;font-weight:700;color:' + c.color + ';font-variant-numeric:tabular-nums;line-height:1">' + cnt + '</span>';
       defHtml += '</div>';
       defHtml += '<div style="font-size:10px;color:var(--text3);margin-top:5px;line-height:1.5">' + c.desc + '</div>';
+      if (c.extra) defHtml += c.extra;
       defHtml += '</div>';
     });
     defHtml += '</div>';
+    // ── Unused-hypothesis soft flag: a real proof of a looser-than-needed statement. ──
+    var uhCount = uhStats.total != null ? uhStats.total : (uhStats.count != null ? uhStats.count : null);
+    if (uhCount && uhCount > 0) {
+      defHtml += '<p style="margin-top:11px;font-size:11px"><strong style="color:var(--amber)">Soft flag &mdash; ' + uhCount + ' over-parameterised signatures.</strong> '
+        + 'These are genuine proofs whose statement carries hypotheses the proof never uses &mdash; real work, looser statement than needed. Not a discount (the proof is honest), but a signal that the <em>type signature</em> could be tightened. Detector: <code>detect-unused-hypothesis.py</code>.</p>';
+    }
     var silentTotal = (pkSilent.specified || 0) + (pkSilent.axiom_discharged || 0) + (pkSilent.vacuous || 0);
     if (silentTotal > 0) {
-      defHtml += '<p style="margin-top:12px"><strong>Silent findings:</strong> ' + silentTotal + ' theorems are detected by one of the scanners but are not in <code>.sorry-db</code>. They count toward the headline total but slip past the kernel-honest pipeline. Reset to zero is the goal; current breakdown is '
+      defHtml += '<p style="margin-top:11px"><strong>Silent findings:</strong> ' + silentTotal + ' theorems are detected by one of the scanners but are not in <code>.sorry-db</code>. They count toward the headline total but slip past the kernel-honest pipeline. Reset to zero is the goal; current breakdown is '
         + (pkSilent.specified || 0) + ' specified / ' + (pkSilent.axiom_discharged || 0) + ' axiom-discharged / ' + (pkSilent.vacuous || 0) + ' vacuous.</p>';
     }
+    // ── Lifecycle strip: stuck/open are a DIFFERENT axis from done-kind. ──
+    defHtml += '<div style="margin-top:13px;padding:9px 11px;border:1px solid var(--border);border-radius:4px;background:var(--bg1)">';
+    defHtml += '<div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px">Lifecycle (not a done-kind)</div>';
+    defHtml += '<div style="display:flex;flex-wrap:wrap;gap:5px 16px;font-size:11px">';
+    defHtml += '<span style="color:var(--text2)">Open <strong style="color:var(--text)">' + pkOpen + '</strong> <span style="font-size:9px;color:var(--text3)">attackable</span></span>';
+    defHtml += '<span style="color:var(--text2)">Stuck <strong style="color:var(--amber)">' + pkStuck + '</strong> <span style="font-size:9px;color:var(--text3)">effort-exhausted, waiting on external work</span></span>';
+    defHtml += '<span style="color:var(--text2)">Total decls <strong style="color:var(--text)">' + pkTotal + '</strong></span>';
+    defHtml += '</div>';
+    defHtml += '<div style="font-size:9.5px;color:var(--text3);margin-top:5px;line-height:1.5">A done-kind asks <em>what kind of proof is this?</em>; lifecycle asks <em>where in the work is it?</em> &mdash; orthogonal questions, kept on separate axes so a clean headline is not mistaken for finished work.</div>';
+    defHtml += '</div>';
     // ── Formula: trust-weight schedule ──
     var pkFormula = null;
     if (twData && typeof twData.trust_weighted_done === 'number') {
@@ -2728,24 +2984,29 @@ function showStatTip(which) {
     if (wdData && wdData.pairs && wdData.pairs.length > 0) {
       var byCls2 = (wdData.stats || {}).by_classification || {};
       var wdOrphans = wdData.orphan_specified || [];
-      sigHtml += '<p style="margin-top:8px">Currently <strong>' + wdData.pairs.length + '</strong> companion pairs across the codebase: ';
-      var clsBits = [];
-      Object.keys(byCls2).sort().forEach(function(k) {
-        clsBits.push(byCls2[k] + ' <em>' + k + '</em>');
-      });
-      sigHtml += clsBits.join(' &middot; ') + '.';
+      sigHtml += '<p style="margin-top:8px">Currently <strong>' + wdData.pairs.length + '</strong> conditional/unconditional companion pairs, by how the unconditional is reached (a finer honesty lens than the buckets):</p>';
+      sigHtml += pkWitnessBar(wdData);
       if (wdOrphans.length > 0) {
-        sigHtml += ' <strong style="color:var(--amber)">' + wdOrphans.length + ' orphan</strong>: '
+        sigHtml += '<p style="margin-top:6px;font-size:11px"><strong style="color:var(--amber)">' + wdOrphans.length + ' orphan</strong>: '
                 + '<code>' + esc(wdOrphans[0].conditional_name || '') + '</code>'
                 + (wdOrphans.length > 1 ? ' &hellip;' : '')
-                + ' has no <code>*_unconditional</code> companion.';
+                + ' has no <code>*_unconditional</code> companion.</p>';
       }
-      sigHtml += '</p>';
     }
     if (hstData && typeof hstData.detectors_total === 'number') {
       var hstAll2 = !!hstData.all_pass;
       var hstColor2 = hstAll2 ? 'var(--green)' : 'var(--red)';
-      sigHtml += '<p style="margin-top:8px"><strong>Honesty machinery self-test.</strong> Each detector is run against a planted-fraud corpus (<code>tests/honesty-fraud-corpus/</code>) every session. If a detector silently regresses, the gate fails before letting new fraud through the silent-findings count. <strong style="color:' + hstColor2 + '">' + (hstData.detectors_passed || 0) + '/' + (hstData.detectors_total || 0) + ' detectors</strong> caught their planted fraud at the last run.</p>';
+      sigHtml += '<p style="margin-top:8px"><strong>The auditor, audited.</strong> Each detector is run against a planted-fraud corpus (<code>tests/honesty-fraud-corpus/</code>) every session &mdash; the honesty machinery is itself checked for honesty. If a detector silently regresses, the gate fails before letting new fraud through the silent-findings count. <strong style="color:' + hstColor2 + '">' + (hstData.detectors_passed || 0) + '/' + (hstData.detectors_total || 0) + ' detectors</strong> caught their planted fraud at the last run.</p>';
+    }
+    // ── Honesty x confidence: bridge the kernel-honesty buckets to the 8-axis rating. ──
+    var confHist = pkConfidenceHist(fcData);
+    if (confHist) {
+      var fcCount = (fcData.stats && fcData.stats.count) || 0;
+      var fcMeanTxt = (fcData.stats && fcData.stats.mean != null) ? fcData.stats.mean.toFixed(1) : '?';
+      sigHtml += '<p style="margin-top:12px"><strong>Honesty &times; confidence.</strong> Proof-kind (above) is a <em>kernel-level</em> honesty signal &mdash; does the proof do real work? <a href="/glossary#confidence" target="_blank">File confidence</a> is a wider, Opus-judged 8-axis rating per file (statement integrity, axiom level, physical realism, witness depth, documentation, contagion, open-sorry health). Different lenses: a genuine proof of a shaky statement scores high on one, low on the other. Distribution across ' + fcCount + ' files (mean ' + fcMeanTxt + '):</p>';
+      sigHtml += confHist;
+      var hcGrid = pkHonestyConfidenceGrid(fcData);
+      if (hcGrid) sigHtml += hcGrid;
     }
     // ── Drilldown: witness-depth ladder (top pairs) ──
     var pkDrilldown = null;
@@ -2797,7 +3058,7 @@ function showStatTip(which) {
       header: {
         title: 'Honest Proof Count',
         valueHtml: pkValueHtml,
-        subtitle: 'Five-bucket structural classification of every <code>done</code> declaration in <code>.sorry-db</code>, weighted by axiom epistemic level for the trust-weighted aggregate.',
+        subtitle: 'Four done-kinds classifying every <code>done</code> declaration, each weighted by the epistemic strength of what it leans on &mdash; the trust-weighted number is the honest headline, not the raw count.',
         updatedLabel: pkData.generated ? esc(pkData.generated.replace('T', ' ').slice(0, 16)) + ' UTC' : ''
       },
       hook: '<strong>Not every theorem marked &ldquo;proved&rdquo; is a real proof.</strong> '
@@ -2810,6 +3071,7 @@ function showStatTip(which) {
       definition: defHtml,
       formula: pkFormula,
       significance: sigHtml,
+      trend: { render: function() { return pkTrendSpark(pkHistory); } },
       drilldown: pkDrilldown,
       related: [
         { key: 'effort', label: 'Effort protocol' },
@@ -4963,16 +5225,34 @@ function renderStats() {
   var sep = '<span class="pp-stat-sep">|</span>';
   var html = '<div class="pp-stats">';
 
-  // 1. Progress bar + sorrys proved / open (clickable for honest proof-kind breakdown)
-  html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;proof-kind&quot;)" title="Click for honest genuine/specified/axiom-discharged/vacuous breakdown" style="gap:3px;cursor:pointer">'
-    + '<div class="pp-stat-value" style="color:var(--green)">' + provenCount + '</div>'
-    + '<div class="pp-stat-value" style="color:var(--text3);font-size:14px">/</div>'
-    + '<div class="pp-stat-value" style="color:var(--red)">' + totalAllSorry + '</div>'
-    + '<div class="pp-stat-label">proved <span style="font-size:8px;opacity:0.7">(breakdown)</span></div>'
-    + '<div class="pp-progress">'
-    + '<div class="pp-progress-bar"><div class="pp-progress-fill" style="width:' + pct + '%;background:var(--green)"></div></div>'
-    + '<div class="pp-progress-pct">' + pct + '%</div>'
-    + '</div>';
+  // 1. Honest headline (session 576): lead with the trust-weighted number, not
+  //    the rosy raw ratio. The bar is the trust-segmented Trust Bar (colored by
+  //    done-kind, hatched where discounted), not a flat green fill. Falls back to
+  //    the raw display when trust data hasn't loaded yet.
+  var twHdr = intelData && intelData.trust_weighted;
+  html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;proof-kind&quot;)" title="Click for the honest genuine/specified/axiom-discharged/vacuous breakdown + trust weighting" style="gap:3px;cursor:pointer">';
+  if (twHdr && typeof twHdr.trust_weighted_done === 'number') {
+    var twHdrRatio = twHdr.trust_ratio || 0;
+    var twHdrPct = (twHdrRatio * 100).toFixed(0);
+    var twHdrCol = twHdrRatio >= 0.85 ? 'var(--green)' : (twHdrRatio >= 0.7 ? 'var(--cyan)' : 'var(--amber)');
+    html += '<div class="pp-stat-value" style="color:var(--green)">' + (twHdr.raw_headline_done || provenCount) + '</div>'
+      + '<div class="pp-stat-value" style="color:var(--text3);font-size:13px">&rarr;</div>'
+      + '<div class="pp-stat-value" style="color:' + twHdrCol + '">' + twHdr.trust_weighted_done + '</div>'
+      + '<div class="pp-stat-label">proved <span style="font-size:8px;opacity:0.75">(trust-weighted)</span></div>'
+      + '<div class="pp-progress">'
+      + '<div class="pp-progress-bar" style="overflow:hidden;padding:0">' + pkTrustBar(twHdr, 8, 'h') + '</div>'
+      + '<div class="pp-progress-pct" style="color:' + twHdrCol + '">' + twHdrPct + '%</div>'
+      + '</div>';
+  } else {
+    html += '<div class="pp-stat-value" style="color:var(--green)">' + provenCount + '</div>'
+      + '<div class="pp-stat-value" style="color:var(--text3);font-size:14px">/</div>'
+      + '<div class="pp-stat-value" style="color:var(--red)">' + totalAllSorry + '</div>'
+      + '<div class="pp-stat-label">proved <span style="font-size:8px;opacity:0.7">(breakdown)</span></div>'
+      + '<div class="pp-progress">'
+      + '<div class="pp-progress-bar"><div class="pp-progress-fill" style="width:' + pct + '%;background:var(--green)"></div></div>'
+      + '<div class="pp-progress-pct">' + pct + '%</div>'
+      + '</div>';
+  }
   html += '</div>';
   html += sep;
 

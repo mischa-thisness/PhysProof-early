@@ -617,10 +617,59 @@ if os.path.isfile('.file-confidence.json'):
             'generated_utc': _fc.get('generated_utc'),
             'session': _fc.get('session'),
             'rubric_version': _fc.get('rubric_version'),
+            'stats': _fc.get('stats', {}),
             'files': _fc.get('files', {}),
         }
     except Exception:
         pass
+
+# Honest-count history — a per-session trust-ratio series so the modal can show
+# a trend sparkline (session 576). We append the CURRENT snapshot (deduped by
+# session number) to .proof-kind-history.jsonl every push, then ship the last
+# 60 rows. This builds history forward from now; no backfill.
+try:
+    _pk = intelligence.get('proof_kind') or {}
+    _tw = intelligence.get('trust_weighted') or {}
+    _pkc = _pk.get('counts') or {}
+    _sess = 0
+    try:
+        with open('.session-number') as _snf:
+            _sess = int(_snf.read().strip())
+    except Exception:
+        _sess = 0
+    _row = {
+        'session': _sess,
+        'date': _pk.get('generated') or _tw.get('generated'),
+        'raw': _tw.get('raw_headline_done') or _pk.get('headline_done'),
+        'trust_weighted': _tw.get('trust_weighted_done'),
+        'trust_ratio': _tw.get('trust_ratio'),
+        'genuine': _pkc.get('genuine'),
+        'specified': _pkc.get('specified'),
+        'axiom_discharged': _pkc.get('axiom_discharged'),
+        'vacuous': _pkc.get('vacuous'),
+    }
+    _hist_by_sess = {}
+    if os.path.isfile('.proof-kind-history.jsonl'):
+        with open('.proof-kind-history.jsonl') as _hf:
+            for _ln in _hf:
+                _ln = _ln.strip()
+                if not _ln:
+                    continue
+                try:
+                    _r = json.loads(_ln)
+                    _hist_by_sess[_r.get('session', 0)] = _r
+                except Exception:
+                    pass
+    if _row.get('trust_ratio') is not None:
+        _hist_by_sess[_sess] = _row
+    _hist = [_hist_by_sess[k] for k in sorted(_hist_by_sess.keys())]
+    with open('.proof-kind-history.jsonl', 'w') as _hf:
+        for _r in _hist:
+            _hf.write(json.dumps(_r) + '\n')
+    if 'proof_kind' in intelligence:
+        intelligence['proof_kind']['history'] = _hist[-60:]
+except Exception:
+    pass
 
 # Build lean file index: basename → full PhysProof/ path for ALL .lean files
 lean_file_index = {}
