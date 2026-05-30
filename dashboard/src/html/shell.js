@@ -379,6 +379,13 @@ const HTML_BODY = `
   </div>
 </div>
 
+<div id="the-work-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
+  <div class="modal-content modal-content-report">
+    <button class="modal-close mreport-close" aria-label="Close" onclick="closeModal('the-work-modal')">&times;</button>
+    <div class="modal-body" id="the-work-modal-body" style="white-space:normal"></div>
+  </div>
+</div>
+
 <div id="effort-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
   <div class="modal-content modal-content-report">
     <button class="modal-close mreport-close" aria-label="Close" onclick="closeModal('effort-modal')">&times;</button>
@@ -2136,7 +2143,319 @@ function toggleJournal(sid) {
   if (el.classList.contains('open')) renderLazyJournalContent(el);
 }
 
+// ====================================================================
+// THE WORK (session 577) — unified open-work modal.
+// The former effort / unblocked / stuck header chips were three lenses on
+// the SAME set of open targets (11 = 8 attackable + 3 permanent-by-design).
+// This merges them into one modal: a funnel + 4 tabs (Queue / Effort protocol /
+// Permanent / Trend). Data is joined client-side from appData.state.sorry_db
+// (stats + per-sorry attempt_history / post-mortems, already shipped) and
+// intelData.{effort, priority, triage, retrospective}.
+// NOTE: this code is emitted inside a template literal, so it avoids
+// backticks and dollar-brace interpolation and doubles any single backslash.
+var _theWorkTab = 'queue';
+
+function _twBareName(nm) {
+  var p = (nm || '').split(' ');
+  return (p.length > 1 && /^(theorem|lemma|def|instance|abbrev|structure)$/.test(p[0])) ? p.slice(1).join(' ') : (nm || '');
+}
+
+function theWorkSetTab(t) {
+  _theWorkTab = t;
+  renderTheWorkModal();
+}
+
+function theWorkToggle(id) {
+  var el = document.getElementById('tw-pm-' + id);
+  if (!el) return;
+  el.style.display = (el.style.display === 'none' || !el.style.display) ? 'block' : 'none';
+}
+
+function renderTheWorkModal(initialTab) {
+  if (initialTab) _theWorkTab = initialTab;
+  var body = document.getElementById('the-work-modal-body');
+  if (!body) return;
+  // intelData carries effort / priority / triage / retrospective; load lazily.
+  if (!intelData) {
+    body.innerHTML = '<div style="padding:24px;text-align:center"><div style="font-size:11px;color:var(--text3)">Loading the work&hellip;</div></div>';
+    openModal('the-work-modal');
+    loadIntelData().then(function() { renderTheWorkModal(); });
+    return;
+  }
+  var sdb = appData && appData.state && appData.state.sorry_db;
+  var sorrys = (sdb && sdb.sorrys) || [];
+  var stats = (sdb && sdb.stats) || {};
+  var eff = intelData.effort || {};
+  var effCounts = eff.counts || {};
+  var effTargets = eff.targets || {};   // keyed by FULL name ("theorem foo")
+  var pri = intelData.priority || {};   // keyed by BARE name
+  var tri = intelData.triage || {};     // keyed by BARE name
+  var thr = eff.thresholds || { attempts: 5, distinct_families: 3, probes: 3, mathlib_searches: 1, counterexample_attempts: 1 };
+
+  function shortFile(t) {
+    if (!t.file) return '';
+    return t.file.replace(/^PhysProof\\//, '').replace(/\\.lean$/, '') + (t.line ? ':' + t.line : '');
+  }
+  function pips(n, max, color) {
+    var s = '';
+    for (var k = 0; k < max; k++) {
+      s += '<span style="color:' + (k < n ? color : 'var(--border3)') + ';font-size:9px">' + (k < n ? '&#9679;' : '&#9675;') + '</span>';
+    }
+    return s;
+  }
+
+  // sorry_db index by bare name (carries attempt_history + post-mortems + file:line)
+  var sdbByBare = {};
+  sorrys.forEach(function(s) { sdbByBare[_twBareName(s.name || s.decl_name || '')] = s; });
+
+  // Build the unified list from the authoritative effort set.
+  var targets = Object.keys(effTargets).map(function(fullName) {
+    var e = effTargets[fullName] || {};
+    var bare = _twBareName(fullName);
+    var p = pri[bare] || {};
+    var tr = tri[bare] || {};
+    var sd = sdbByBare[bare] || {};
+    return {
+      bare: bare,
+      cls: e.class || 'attackable',
+      verdict: e.verdict || 'RED',
+      attempts: e.attempts || 0,
+      families: e.distinct_families || 0,
+      probes: e.probes || 0,
+      postmortem: !!e.postmortem_written,
+      difficulty: e.difficulty || p.difficulty || 'unknown',
+      file: e.file || p.file || sd.file || '',
+      line: e.line || p.line || sd.line || 0,
+      score: (typeof p.score === 'number') ? p.score : null,
+      isFrontier: !!p.is_frontier,
+      leverage: tr.blocks_count || 0,
+      attemptHistory: sd.attempt_history || [],
+      lastNotes: sd.last_attempt_notes || '',
+      tags: e.tags || sd.tags || []
+    };
+  });
+
+  var attackable = targets.filter(function(t) { return t.cls !== 'permanent'; });
+  var permanent = targets.filter(function(t) { return t.cls === 'permanent'; });
+  attackable.sort(function(a, b) { return (b.score == null ? -999 : b.score) - (a.score == null ? -999 : a.score); });
+
+  var totalOpen = effCounts.total_open || targets.length;
+  var nAtk = effCounts.total_attackable || attackable.length;
+  var nPerm = effCounts.total_permanent || permanent.length;
+  var red = effCounts.red || 0, yel = effCounts.yellow || 0, grn = effCounts.green || 0;
+  var zero = effCounts.zero_attempts || 0;
+  var updLabel = eff.generated_at ? esc(eff.generated_at.replace('T', ' ').slice(0, 16)) + ' UTC' : '';
+  var accent = red > 0 ? 'var(--red)' : 'var(--amber)';
+
+  function twRow(t, i) {
+    var vColor = t.verdict === 'GREEN' ? 'var(--green)' : (t.verdict === 'YELLOW' ? 'var(--amber)' : 'var(--red)');
+    var pm = t.lastNotes || (t.attemptHistory.length ? (t.attemptHistory[t.attemptHistory.length - 1].reason || '') : '');
+    var lastResult = t.attemptHistory.length ? (t.attemptHistory[t.attemptHistory.length - 1].result || '') : '';
+    var r = '<div style="border-bottom:1px solid color-mix(in srgb,var(--border) 50%,transparent);padding:9px 4px">';
+    r += '<div style="display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:baseline">';
+    r += '<div style="font-size:11px;color:var(--text3);font-variant-numeric:tabular-nums">#' + (i + 1) + '</div>';
+    r += '<div style="min-width:0">';
+    r += '<div style="font-size:11px;color:var(--text);overflow:hidden;text-overflow:ellipsis"><code>' + esc(t.bare) + '</code>' + (t.isFrontier ? ' <span title="frontier" style="color:var(--coral);font-size:8px">&#11088;</span>' : '') + '</div>';
+    r += '<div style="font-size:9.5px;color:var(--text3);margin-top:3px">';
+    r += pips(t.attempts, thr.attempts || 5, vColor) + ' <span style="opacity:0.85">' + t.attempts + '/' + (thr.attempts || 5) + ' att</span>';
+    r += ' &middot; ' + t.families + '/' + (thr.distinct_families || 3) + ' fam';
+    r += ' &middot; ' + esc(t.difficulty);
+    if (t.file) r += ' &middot; ' + esc(shortFile(t));
+    r += '</div>';
+    if (pm) {
+      var rc = lastResult === 'success' ? 'var(--green)' : (lastResult === 'partial' ? 'var(--amber)' : 'var(--red)');
+      r += '<div style="font-size:9.5px;margin-top:4px;cursor:pointer" onclick="theWorkToggle(' + i + ')">';
+      r += '<span style="color:' + rc + '">&#9656; last attempt' + (lastResult ? ' [' + esc(lastResult) + ']' : '') + '</span> <span style="color:var(--text3);opacity:0.8">&mdash; read post-mortem</span>';
+      r += '</div>';
+      r += '<div id="tw-pm-' + i + '" style="display:none;font-size:10px;color:var(--text2);line-height:1.55;margin-top:6px;padding:8px 10px;background:var(--bg2);border-radius:4px;border-left:2px solid ' + vColor + ';white-space:pre-wrap">' + esc(pm.slice(0, 1400)) + (pm.length > 1400 ? '&hellip;' : '') + '</div>';
+    } else {
+      r += '<div style="font-size:9.5px;color:var(--amber);margin-top:4px">zero-touch &mdash; no attempt logged yet</div>';
+    }
+    r += '</div>';
+    r += '<div style="text-align:right;white-space:nowrap">';
+    r += '<div style="font-size:10px;color:' + (t.leverage > 0 ? 'var(--coral)' : 'var(--text4)') + ';font-weight:600">' + (t.leverage > 0 ? 'unblocks ' + t.leverage : '&middot;') + '</div>';
+    r += '<div style="font-size:8px;color:' + vColor + ';font-weight:700;letter-spacing:0.05em;margin-top:3px">' + esc(t.verdict) + '</div>';
+    if (t.score != null) r += '<div style="font-size:9px;color:var(--text3);margin-top:2px">score ' + t.score + '</div>';
+    r += '</div>';
+    r += '</div></div>';
+    return r;
+  }
+
+  // ── Header + funnel (always visible) ──
+  var html = '<div style="padding:22px 26px 26px">';
+  html += '<div class="mreport-header" style="padding-right:48px">';
+  html += '<div class="mreport-title" style="color:' + accent + '">The Work</div>';
+  html += '<div class="mreport-value" style="color:' + accent + '">' + nAtk + '<span style="font-size:26px;color:var(--text3);font-weight:400">&#8202;/&#8202;' + totalOpen + '</span><span class="mreport-unit">attackable now</span></div>';
+  html += '<div class="mreport-subtitle">Every open target in PhysProof, in one place. <strong>' + nAtk + '</strong> are attackable; <strong>' + nPerm + '</strong> are permanent-by-design admissions that must never be closed. The number above is the honest frontier &mdash; what an agent can actually move this session.' + (updLabel ? ' <span style="opacity:0.7">Updated ' + updLabel + '</span>' : '') + '</div>';
+  html += '</div>';
+
+  var atkPct = totalOpen ? Math.round(100 * nAtk / totalOpen) : 0;
+  html += '<div style="margin:2px 0 16px">';
+  html += '<div style="display:flex;height:26px;border-radius:5px;overflow:hidden;border:1px solid var(--border)">';
+  html += '<div style="width:' + atkPct + '%;background:color-mix(in srgb,var(--amber) 72%,transparent);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--bg1)">' + nAtk + ' attackable</div>';
+  html += '<div style="width:' + (100 - atkPct) + '%;background:color-mix(in srgb,var(--gray) 55%,transparent);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--text)">' + nPerm + ' permanent</div>';
+  html += '</div>';
+  html += '<div style="font-size:9.5px;color:var(--text3);margin-top:7px;letter-spacing:0.04em">EFFORT VERDICT &nbsp;&middot;&nbsp; <span style="color:var(--red);font-weight:700">' + red + ' RED</span> &middot; <span style="color:var(--amber);font-weight:700">' + yel + ' YEL</span> &middot; <span style="color:var(--green);font-weight:700">' + grn + ' GRN</span>' + (zero > 0 ? ' &nbsp;&middot;&nbsp; <span style="color:var(--amber)">' + zero + ' zero-touch</span>' : '') + '</div>';
+  html += '</div>';
+
+  // ── Tab bar ──
+  var tabs = [['queue', 'Queue (' + nAtk + ')'], ['effort', 'Effort protocol'], ['permanent', 'Permanent (' + nPerm + ')'], ['trend', 'Trend']];
+  html += '<div style="display:flex;gap:2px;border-bottom:1px solid var(--border);margin-bottom:16px;flex-wrap:wrap">';
+  tabs.forEach(function(tb) {
+    var on = _theWorkTab === tb[0];
+    html += '<button onclick="theWorkSetTab(&apos;' + tb[0] + '&apos;)" style="background:' + (on ? 'var(--bg2)' : 'none') + ';border:none;border-bottom:2px solid ' + (on ? accent : 'transparent') + ';color:' + (on ? 'var(--text)' : 'var(--text3)') + ';font-family:inherit;font-size:11px;font-weight:' + (on ? '700' : '500') + ';padding:8px 14px;cursor:pointer;letter-spacing:0.02em;border-radius:4px 4px 0 0">' + tb[1] + '</button>';
+  });
+  html += '</div>';
+
+  // ── Tab: QUEUE ──
+  if (_theWorkTab === 'queue') {
+    var top = attackable[0];
+    if (top) {
+      html += '<div style="background:color-mix(in srgb,var(--amber) 9%,transparent);border-left:3px solid var(--amber);border-radius:0 4px 4px 0;padding:11px 14px;margin-bottom:14px">';
+      html += '<div style="font-size:9px;text-transform:uppercase;letter-spacing:0.1em;color:var(--amber);font-weight:700;margin-bottom:3px">Do this next &middot; highest priority</div>';
+      html += '<div style="font-size:12.5px;color:var(--text)"><code>' + esc(top.bare) + '</code></div>';
+      html += '<div style="font-size:10px;color:var(--text3);margin-top:3px">score ' + (top.score == null ? '?' : top.score) + ' &middot; unblocks ' + top.leverage + ' &middot; ' + top.attempts + '/' + (thr.attempts || 5) + ' attempts &middot; ' + esc(shortFile(top)) + '</div>';
+      html += '</div>';
+    }
+    html += '<div style="font-size:9px;text-transform:uppercase;letter-spacing:0.08em;color:var(--text3);margin-bottom:6px">Attackable queue &middot; by priority score</div>';
+    if (attackable.length) {
+      attackable.forEach(function(t, i) { html += twRow(t, i); });
+    } else {
+      html += '<div style="font-size:11px;color:var(--text3);font-style:italic;padding:8px 4px">No attackable targets &mdash; every open sorry is permanent-by-design or transitively blocked.</div>';
+    }
+  }
+
+  // ── Tab: EFFORT PROTOCOL ──
+  else if (_theWorkTab === 'effort') {
+    html += '<div class="mreport-hook" style="border-left-color:var(--red)"><strong>RED is not a verdict on the problem &mdash; it is the ground truth that we have not actually tried.</strong> Claude under-invests on hard proofs by default (concision bias, first-strategy anchoring, &ldquo;deliver progress&rdquo; pressure). The Effort Protocol is the guardrail: before any open target may be abandoned to <code>sorry</code> or called &ldquo;blocked,&rdquo; it must clear six thresholds, all logged via <code>scripts/attempt-log.py</code>.</div>';
+    html += '<div style="font-size:9px;text-transform:uppercase;letter-spacing:0.08em;color:var(--text3);margin:14px 0 8px">The six thresholds</div>';
+    html += '<table style="width:100%;font-size:10.5px;border-collapse:collapse">';
+    html += '<tr><th style="text-align:left;color:var(--text3);padding:4px 0;border-bottom:1px solid var(--border);font-size:9px;text-transform:uppercase">Threshold</th><th style="text-align:right;color:var(--text3);padding:4px 0;border-bottom:1px solid var(--border);font-size:9px">Min</th><th style="text-align:left;padding:4px 0 4px 16px;color:var(--text3);border-bottom:1px solid var(--border);font-size:9px;text-transform:uppercase">Why</th></tr>';
+    var thrRows = [
+      ['Attempts logged', thr.attempts || 5, 'Defeats first-strategy anchoring.'],
+      ['Distinct strategy families', thr.distinct_families || 3, 'Five tweaks of one tactic do not count.'],
+      ['<code>#check</code> / <code>example</code> probes', thr.probes || 3, 'Verifies the statement is even instantiable.'],
+      ['Mathlib searches', thr.mathlib_searches || 1, '12% of statements turn out Mathlib-shaped, not unprovable.'],
+      ['Counterexample attempts', thr.counterexample_attempts || 1, 'Catches false statements before sinking time.'],
+      ['Written post-mortem', '&#10003;', 'A named referent for what would unblock &mdash; never &ldquo;just hard.&rdquo;']
+    ];
+    thrRows.forEach(function(tr2) {
+      html += '<tr><td style="padding:3px 0;color:var(--text);border-bottom:1px solid color-mix(in srgb,var(--border) 50%,transparent)">' + tr2[0] + '</td><td style="padding:3px 0;text-align:right;color:var(--amber);font-weight:700;border-bottom:1px solid color-mix(in srgb,var(--border) 50%,transparent);font-variant-numeric:tabular-nums">' + tr2[1] + '</td><td style="padding:3px 0 3px 16px;color:var(--text3);font-size:10px;border-bottom:1px solid color-mix(in srgb,var(--border) 50%,transparent)">' + tr2[2] + '</td></tr>';
+    });
+    html += '</table>';
+    var ladder = (eff.ladder && eff.ladder.length) ? eff.ladder : ['mathlib-lookup', 'direct', 'decomposition', 'alt', 'parallel', 'verification'];
+    html += '<div style="font-size:9px;text-transform:uppercase;letter-spacing:0.08em;color:var(--text3);margin:16px 0 8px">The strategy ladder</div>';
+    html += '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:10px">';
+    ladder.forEach(function(step, i) {
+      html += '<span style="background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:3px 10px;color:var(--text2)"><code>' + esc(step) + '</code></span>';
+      if (i < ladder.length - 1) html += '<span style="color:var(--text4)">&rarr;</span>';
+    });
+    html += '</div>';
+    html += '<div style="font-size:9px;text-transform:uppercase;letter-spacing:0.08em;color:var(--text3);margin:16px 0 8px">Token budget by difficulty</div>';
+    html += '<div style="font-size:10.5px;color:var(--text2);line-height:1.8"><code>TRIVIAL</code> 10&ndash;30k &middot; <code>EASY</code> 50&ndash;100k &middot; <code>MEDIUM</code> 100&ndash;300k &middot; <code>HARD</code> 300k&ndash;1M &middot; <code>CLAY</code> multi-session. Under expected spend and tempted to bail &rarr; keep going. Pivot fast between strategies; persist long on the target.</div>';
+    html += '<div style="font-size:9px;text-transform:uppercase;letter-spacing:0.08em;color:var(--text3);margin:16px 0 8px">The vocabulary ban</div>';
+    html += '<div style="font-size:10.5px;color:var(--text2);line-height:1.7">&ldquo;Mathlib-blocked,&rdquo; &ldquo;Stuck,&rdquo; &ldquo;Too hard&rdquo; are forbidden without a <em>named referent</em> &mdash; a specific Lean error, a specific missing lemma, a specific counterexample candidate. A blocker you cannot name is under-investment wearing a responsible-looking coat.</div>';
+    html += '<div style="font-size:9px;text-transform:uppercase;letter-spacing:0.08em;color:var(--text3);margin:16px 0 8px">Statement-verification (run before sinking time)</div>';
+    var checks = [
+      ['Vacuity', 'Can the hypotheses be instantiated at all, or is it true over an empty domain?'],
+      ['Circularity', 'Do the premises secretly require the conclusion?'],
+      ['Conditional-form', 'Does it take its own conclusion as a hypothesis and repackage it?'],
+      ['Type-constraint', 'Hidden constraints (&#8469; vs &#8474;, bounded vs unbounded)?'],
+      ['Counterexample', 'Try <code>norm_num</code> / <code>decide</code> / small cases first.']
+    ];
+    html += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px">';
+    checks.forEach(function(c) {
+      html += '<div style="border:1px solid var(--border);border-left:3px solid var(--cyan);border-radius:4px;padding:8px 10px;background:var(--bg2)"><div style="font-size:10.5px;font-weight:700;color:var(--text)">' + c[0] + '</div><div style="font-size:9.5px;color:var(--text3);margin-top:3px;line-height:1.5">' + c[1] + '</div></div>';
+    });
+    html += '</div>';
+    html += '<div style="font-size:9px;color:var(--text3);margin-top:14px">Verdict <code>GREEN</code> iff all six thresholds met &middot; <code>YELLOW</code> iff &#8805; half &middot; <code>RED</code> otherwise. Source: <code>scripts/effort-check.py</code>, <code>docs/EFFORT-PROTOCOL.md</code>.</div>';
+  }
+
+  // ── Tab: PERMANENT ──
+  else if (_theWorkTab === 'permanent') {
+    html += '<div class="mreport-hook" style="border-left-color:var(--gray)"><strong>These are not unsolved &mdash; they are deliberately open.</strong> The three targets below are the §8 admitted gaps of <em>The In-Verse Elephant, Compiled</em>. The <code>sorry</code> <em>is</em> the content of the admission: closing one without revising the paper would falsify the framework. They carry <code>verdict: N/A</code> &mdash; the Effort Protocol does not apply, and no agent should attempt them.</div>';
+    if (permanent.length) {
+      permanent.forEach(function(t) {
+        html += '<div style="border:1px solid var(--border);border-left:3px solid var(--gray);border-radius:0 4px 4px 0;padding:11px 14px;margin-bottom:10px;background:var(--bg2)">';
+        html += '<div style="font-size:11.5px;color:var(--text)"><code>' + esc(t.bare) + '</code></div>';
+        if (t.file) html += '<div style="font-size:9.5px;color:var(--text4);margin-top:3px">' + esc(shortFile(t)) + '</div>';
+        if (t.tags && t.tags.length) {
+          html += '<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px">';
+          t.tags.forEach(function(tag) { html += '<span style="font-size:8px;background:var(--bg1);border:1px solid var(--border);border-radius:9px;padding:2px 8px;color:var(--text3)">' + esc(tag) + '</span>'; });
+          html += '</div>';
+        }
+        html += '</div>';
+      });
+    } else {
+      html += '<div style="font-size:11px;color:var(--text3);font-style:italic;padding:8px 4px">No permanent-by-design admissions currently registered.</div>';
+    }
+    html += '<div style="font-size:9px;color:var(--text3);margin-top:8px">Source: <code>PhysProof/Foundations/Metatheory/HonestGaps.lean</code> &middot; <code>Papers/in-verse-elephant/</code> §8.</div>';
+  }
+
+  // ── Tab: TREND ──
+  else if (_theWorkTab === 'trend') {
+    var retro = intelData.retrospective || {};
+    var sess = (retro.sessions || []);
+    var proved = sess.map(function(s) { return s.targets_proved || 0; });
+    if (proved.length > 1) {
+      html += '<div style="font-size:9px;text-transform:uppercase;letter-spacing:0.08em;color:var(--text3);margin-bottom:6px">Proved / session &middot; last ' + proved.length + '</div>';
+      html += '<div style="background:var(--bg2);border:1px solid var(--border);border-radius:4px;padding:10px">' + sparklineSvg(proved, 600, 70, 'var(--green)') + '</div>';
+      var em = sess.map(function(s) { return s.emission_score || 0; });
+      var jn = sess.map(function(s) { return s.journal_score || 0; });
+      html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">';
+      html += '<div><div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px">Emission score</div><div style="background:var(--bg2);border:1px solid var(--border);border-radius:4px;padding:8px">' + sparklineSvg(em, 280, 44, 'var(--cyan)') + '</div></div>';
+      html += '<div><div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px">Journal score</div><div style="background:var(--bg2);border:1px solid var(--border);border-radius:4px;padding:8px">' + sparklineSvg(jn, 280, 44, 'var(--purple)') + '</div></div>';
+      html += '</div>';
+    } else {
+      html += '<div style="font-size:11px;color:var(--text3);font-style:italic;padding:8px 4px">Not enough session history for a trend yet.</div>';
+    }
+    // Phase histogram from sorry_db.stats.phases
+    var phases = stats.phases || {};
+    var pkeys = Object.keys(phases).map(Number).sort(function(a, b) { return a - b; });
+    var maxTot = 0;
+    pkeys.forEach(function(k) { var pe = phases[k] || {}; maxTot = Math.max(maxTot, (pe.open || 0) + (pe.done || 0)); });
+    if (maxTot > 0) {
+      html += '<div style="font-size:9px;text-transform:uppercase;letter-spacing:0.08em;color:var(--text3);margin:16px 0 8px">Open vs done by phase</div>';
+      pkeys.forEach(function(k) {
+        var pe = phases[k] || {};
+        var o = pe.open || 0, d = pe.done || 0, tot = o + d;
+        if (tot === 0) return;
+        var w = Math.round(100 * tot / maxTot);
+        html += '<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;font-size:9.5px">';
+        html += '<div style="width:30px;color:var(--text3);text-align:right;font-variant-numeric:tabular-nums">P' + k + '</div>';
+        html += '<div style="flex:1;display:flex;height:13px;border-radius:3px;overflow:hidden;background:var(--bg2);max-width:' + w + '%">';
+        if (d > 0) html += '<div style="width:' + Math.round(100 * d / tot) + '%;background:color-mix(in srgb,var(--green) 65%,transparent)"></div>';
+        if (o > 0) html += '<div style="width:' + Math.round(100 * o / tot) + '%;background:color-mix(in srgb,var(--amber) 75%,transparent)"></div>';
+        html += '</div>';
+        html += '<div style="color:var(--text3);white-space:nowrap;font-variant-numeric:tabular-nums">' + (o > 0 ? '<span style="color:var(--amber)">' + o + ' open</span> / ' : '') + '<span style="color:var(--green)">' + d + ' done</span></div>';
+        html += '</div>';
+      });
+      html += '<div style="font-size:9px;color:var(--text3);margin-top:6px">Open work concentrates in the late phases (10&ndash;11) &mdash; the capstones. Source: <code>.sorry-db stats.phases</code>, <code>.retrospective.json</code>.</div>';
+    }
+  }
+
+  // ── Footer: cross-links + refs ──
+  html += '<div style="margin-top:18px;padding-top:12px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:6px">';
+  html += '<button class="mreport-related-chip" onclick="closeModal(&apos;the-work-modal&apos;); showStatTip(&apos;proof-kind&apos;)">Honest proof count</button>';
+  html += '<button class="mreport-related-chip" onclick="closeModal(&apos;the-work-modal&apos;); showStatTip(&apos;build&apos;)">Build status</button>';
+  html += '<button class="mreport-related-chip" onclick="closeModal(&apos;the-work-modal&apos;); showStatTip(&apos;axioms&apos;)">Axiom ledger</button>';
+  html += '<a class="mreport-related-chip" style="text-decoration:none" href="/glossary#effort-protocol" target="_blank">Glossary: effort protocol</a>';
+  html += '</div>';
+  html += '<div style="font-size:9px;color:var(--text3);margin-top:8px;line-height:1.7">Sources: <code>scripts/effort-check.py</code> &middot; <code>scripts/attempt-log.py</code> &middot; <code>.priority-ranking.json</code> &middot; <code>.triage-report.json</code> &middot; <code>docs/EFFORT-PROTOCOL.md</code></div>';
+
+  html += '</div>';
+  body.innerHTML = html;
+  openModal('the-work-modal');
+}
+
 function showStatTip(which) {
+  // THE WORK (session 577): the former effort / unblocked / stuck chips are three
+  // lenses on one set of open targets — route all three to the unified modal,
+  // each landing on its most relevant tab.
+  if (which === 'effort' || which === 'unblocked' || which === 'stuck') {
+    renderTheWorkModal({ effort: 'effort', unblocked: 'queue', stuck: 'permanent' }[which]);
+    return;
+  }
   if (which === 'chsh') {
     // CHSH is a standalone interactive page, not a modal. Open in a new tab.
     window.open('/chsh', '_blank', 'noopener');
@@ -5390,27 +5709,28 @@ function renderStats() {
   html += '</div>';
   html += sep;
 
-  // 1b. Effort verdict pill (session 248) — RED/YELLOW/GREEN counts, clickable for under-invested targets
+  // 1b. THE WORK — unified open-work chip (session 577). Replaces the former
+  //     effort / unblocked / stuck chips: they were three lenses on the SAME
+  //     open-target set. Value = attackable / total_open, colored by effort
+  //     verdict. Opens the funnel modal (queue / effort / permanent / trend).
   var effData = intelData && intelData.effort;
+  var twAtk, twTotal, twColor;
   if (effData && effData.counts) {
-    var effCounts = effData.counts || {};
-    var effRed = effCounts.red || 0;
-    var effYel = effCounts.yellow || 0;
-    var effGrn = effCounts.green || 0;
-    var effTotal = effCounts.total_open || (effRed + effYel + effGrn);
-    var effColor = effRed > 0 ? "var(--red)" : (effYel > 0 ? "var(--amber)" : "var(--green)");
-    var effLabel = effRed > 0 ? (effRed + " under-invested") : "all invested";
-    html += sep;
-    html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;effort&quot;)" title="Effort Protocol: per-target investment verdict. Click for under-invested targets." style="cursor:pointer">'
-      + '<div class="pp-stat-value" style="color:' + effColor + '">' + effRed + '<span style="color:var(--text3);font-size:13px">/</span>' + effTotal + '</div>'
-      + '<div class="pp-stat-label">effort <span style="font-size:8px;opacity:0.7">(RED)</span></div>'
-      + '</div>';
+    var twC = effData.counts;
+    twAtk = (typeof twC.total_attackable === 'number') ? twC.total_attackable : readyCount;
+    twTotal = twC.total_open || (readyCount + stuckCount + blockedCount);
+    twColor = (twC.red || 0) > 0 ? 'var(--red)' : ((twC.yellow || 0) > 0 ? 'var(--amber)' : 'var(--green)');
+  } else {
+    twAtk = readyCount;
+    twTotal = readyCount + stuckCount + blockedCount;
+    twColor = stuckCount > 0 ? 'var(--red)' : 'var(--amber)';
   }
-
-  // 2. Unblocked count (replaces "ready to attempt")
-  html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;unblocked&apos;)" title="Ready-to-attempt sorrys — click for frontier list" style="cursor:pointer"><div class="pp-stat-value" style="color:var(--amber)">' + readyCount + '</div><div class="pp-stat-label">unblocked</div></div>';
+  html += sep;
+  html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;unblocked&apos;)" title="The Work — every open target (attackable / total). Click for the funnel: queue, effort protocol, permanent gaps, trend." style="cursor:pointer">'
+    + '<div class="pp-stat-value" style="color:' + twColor + '">' + twAtk + '<span style="color:var(--text3);font-size:13px">/</span>' + twTotal + '</div>'
+    + '<div class="pp-stat-label">the work</div>'
+    + '</div>';
   if (blockedCount > 0) { html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;blocked&apos;)" title="Sorrys waiting on upstream — click for cascade ROI" style="cursor:pointer"><div class="pp-stat-value" style="color:var(--gray)">' + blockedCount + '</div><div class="pp-stat-label">blocked</div></div>'; }
-  if (stuckCount > 0) { html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;stuck&apos;)" title="Effort-exhausted sorrys — click for post-mortems" style="cursor:pointer"><div class="pp-stat-value" style="color:var(--red)">' + stuckCount + '</div><div class="pp-stat-label">stuck</div></div>'; }
   if (inProgressCount > 0) { html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;in-progress&apos;)" title="Active proof attempts — click for targets" style="cursor:pointer"><div class="pp-stat-value" style="color:var(--blue)">' + inProgressCount + '</div><div class="pp-stat-label">in progress</div></div>'; }
 
   // 2b. Live validation pass count
