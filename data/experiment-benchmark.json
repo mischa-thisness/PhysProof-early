@@ -2,7 +2,7 @@
   "$schema": "PhysProof Experiment Benchmark v1.0",
   "description": "Formalized experimental physics measurements for proof assistant validation. Each experiment is encoded as a Lean 4 definition with full citation metadata (DOI, reference, lab). Extracted from PhysProof's Validation/ directory.",
   "project": "PhysProof (https://git.sr.ht/~thisness/PhysProof)",
-  "generated": "2026-05-30T22:55:01.685334+00:00",
+  "generated": "2026-05-30T23:22:00.523214+00:00",
   "stats": {
     "total_experiments": 198,
     "total_files": 56,
@@ -110,7 +110,8 @@
       "domain": "information_theory",
       "sorry_free": true,
       "dashboard_id": "awareness_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/AwarenessTest.lean"
     },
     {
       "name": "awareness_A2_temperature_kelvin",
@@ -130,7 +131,8 @@
       "domain": "information_theory",
       "sorry_free": true,
       "dashboard_id": "awareness_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/AwarenessTest.lean"
     },
     {
       "name": "awareness_A3_genuine_fibre_distinct_kinds",
@@ -150,7 +152,8 @@
       "domain": "information_theory",
       "sorry_free": true,
       "dashboard_id": "awareness_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/AwarenessTest.lean"
     },
     {
       "name": "awareness_A4_error_budget",
@@ -170,7 +173,8 @@
       "domain": "information_theory",
       "sorry_free": true,
       "dashboard_id": "awareness_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/AwarenessTest.lean"
     },
     {
       "name": "casimir_force_lamoreaux",
@@ -190,7 +194,8 @@
       "domain": "condensed_matter",
       "sorry_free": true,
       "dashboard_id": "casimir_qhe_test",
-      "phase": 3
+      "phase": 3,
+      "source_path": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean"
     },
     {
       "name": "casimir_force_decca",
@@ -210,7 +215,8 @@
       "domain": "condensed_matter",
       "sorry_free": true,
       "dashboard_id": "casimir_qhe_test",
-      "phase": 3
+      "phase": 3,
+      "source_path": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean"
     },
     {
       "name": "qhe_resistance",
@@ -230,7 +236,8 @@
       "domain": "condensed_matter",
       "sorry_free": true,
       "dashboard_id": "casimir_qhe_test",
-      "phase": 3
+      "phase": 3,
+      "source_path": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean"
     },
     {
       "name": "qhe_alpha_inverse",
@@ -250,7 +257,8 @@
       "domain": "condensed_matter",
       "sorry_free": true,
       "dashboard_id": "casimir_qhe_test",
-      "phase": 3
+      "phase": 3,
+      "source_path": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean"
     },
     {
       "name": "josephson_constant_KJ_2019",
@@ -270,7 +278,8 @@
       "domain": "condensed_matter",
       "sorry_free": true,
       "dashboard_id": "condensed_matter_benchmarks_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean"
     },
     {
       "name": "von_klitzing_constant_RK_2019",
@@ -290,7 +299,8 @@
       "domain": "condensed_matter",
       "sorry_free": true,
       "dashboard_id": "condensed_matter_benchmarks_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean"
     },
     {
       "name": "bcs_ratio_tin",
@@ -310,7 +320,8 @@
       "domain": "condensed_matter",
       "sorry_free": true,
       "dashboard_id": "condensed_matter_benchmarks_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean"
     },
     {
       "name": "helium4_lambda_temperature",
@@ -330,7 +341,8 @@
       "domain": "condensed_matter",
       "sorry_free": true,
       "dashboard_id": "condensed_matter_classics_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean"
     },
     {
       "name": "von_klitzing_1980_original",
@@ -350,7 +362,8 @@
       "domain": "condensed_matter",
       "sorry_free": true,
       "dashboard_id": "condensed_matter_classics_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean"
     },
     {
       "name": "debye_temperature_copper",
@@ -370,7 +383,8 @@
       "domain": "condensed_matter",
       "sorry_free": true,
       "dashboard_id": "condensed_matter_classics_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean"
     },
     {
       "name": "bkt_universal_jump_temperature",
@@ -390,7 +404,8 @@
       "domain": "condensed_matter",
       "sorry_free": true,
       "dashboard_id": "condensed_matter_classics_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean"
     },
     {
       "name": "aluminum_coherence_length",
@@ -410,7 +425,8 @@
       "domain": "condensed_matter",
       "sorry_free": true,
       "dashboard_id": "condensed_matter_classics_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean"
     },
     {
       "name": "depicciotto_1997_fqhe_quasiparticle_charge_third",
@@ -430,7 +446,8 @@
       "domain": "condensed_matter",
       "sorry_free": true,
       "dashboard_id": "fqhe_fractional_charge_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean"
     },
     {
       "name": "dolev_2008_fqhe_quasiparticle_charge_quarter",
@@ -450,7 +467,8 @@
       "domain": "condensed_matter",
       "sorry_free": true,
       "dashboard_id": "fqhe_fractional_charge_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean"
     },
     {
       "name": "laughlin_1983_fqhe_fractional_charge_third",
@@ -470,7 +488,8 @@
       "domain": "condensed_matter",
       "sorry_free": true,
       "dashboard_id": "fqhe_fractional_charge_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean"
     },
     {
       "name": "graphene_rxy_nu2",
@@ -490,7 +509,8 @@
       "domain": "condensed_matter",
       "sorry_free": true,
       "dashboard_id": "graphene_qhe_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean"
     },
     {
       "name": "graphene_rxy_nu6",
@@ -510,7 +530,8 @@
       "domain": "condensed_matter",
       "sorry_free": true,
       "dashboard_id": "graphene_qhe_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean"
     },
     {
       "name": "graphene_rxy_nu10",
@@ -530,7 +551,8 @@
       "domain": "condensed_matter",
       "sorry_free": true,
       "dashboard_id": "graphene_qhe_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean"
     },
     {
       "name": "graphene_berry_phase",
@@ -550,7 +572,8 @@
       "domain": "condensed_matter",
       "sorry_free": true,
       "dashboard_id": "graphene_qhe_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean"
     },
     {
       "name": "josephson_cgpm_1988",
@@ -570,7 +593,8 @@
       "domain": "condensed_matter",
       "sorry_free": true,
       "dashboard_id": "josephson_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean"
     },
     {
       "name": "josephson_si_2019",
@@ -590,7 +614,8 @@
       "domain": "condensed_matter",
       "sorry_free": true,
       "dashboard_id": "josephson_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean"
     },
     {
       "name": "flux_quantum_deaver_fairbank",
@@ -610,7 +635,8 @@
       "domain": "condensed_matter",
       "sorry_free": true,
       "dashboard_id": "josephson_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean"
     },
     {
       "name": "shapiro_step_10ghz",
@@ -630,7 +656,8 @@
       "domain": "condensed_matter",
       "sorry_free": true,
       "dashboard_id": "josephson_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean"
     },
     {
       "name": "bcs_gap_ratio",
@@ -650,7 +677,8 @@
       "domain": "condensed_matter",
       "sorry_free": true,
       "dashboard_id": "superconductor_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean"
     },
     {
       "name": "london_penetration_al",
@@ -670,7 +698,8 @@
       "domain": "condensed_matter",
       "sorry_free": true,
       "dashboard_id": "superconductor_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean"
     },
     {
       "name": "nb_critical_temp",
@@ -690,7 +719,8 @@
       "domain": "condensed_matter",
       "sorry_free": true,
       "dashboard_id": "superconductor_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean"
     },
     {
       "name": "ybco_critical_temp",
@@ -710,7 +740,8 @@
       "domain": "condensed_matter",
       "sorry_free": true,
       "dashboard_id": "superconductor_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean"
     },
     {
       "name": "eht_m87_2019_ring_diameter_uas",
@@ -730,7 +761,8 @@
       "domain": "cosmology_gravity",
       "sorry_free": true,
       "dashboard_id": "black_hole_shadow_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean"
     },
     {
       "name": "eht_sgr_a_2022_ring_diameter_uas",
@@ -750,7 +782,8 @@
       "domain": "cosmology_gravity",
       "sorry_free": true,
       "dashboard_id": "black_hole_shadow_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean"
     },
     {
       "name": "kerr_shadow_diameter_coefficient",
@@ -770,7 +803,8 @@
       "domain": "cosmology_gravity",
       "sorry_free": true,
       "dashboard_id": "black_hole_shadow_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean"
     },
     {
       "name": "m87_shadow_diameter",
@@ -790,7 +824,8 @@
       "domain": "cosmology_gravity",
       "sorry_free": true,
       "dashboard_id": "black_hole_test",
-      "phase": 3
+      "phase": 3,
+      "source_path": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean"
     },
     {
       "name": "m87_bh_mass",
@@ -810,7 +845,8 @@
       "domain": "cosmology_gravity",
       "sorry_free": true,
       "dashboard_id": "black_hole_test",
-      "phase": 3
+      "phase": 3,
+      "source_path": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean"
     },
     {
       "name": "sgra_shadow_diameter",
@@ -830,7 +866,8 @@
       "domain": "cosmology_gravity",
       "sorry_free": true,
       "dashboard_id": "black_hole_test",
-      "phase": 3
+      "phase": 3,
+      "source_path": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean"
     },
     {
       "name": "cmb_temperature",
@@ -850,7 +887,8 @@
       "domain": "cosmology_gravity",
       "sorry_free": true,
       "dashboard_id": "cmb_test",
-      "phase": 3
+      "phase": 3,
+      "source_path": "PhysProof/Validation/CosmologyGravity/CMBTest.lean"
     },
     {
       "name": "hubble_planck",
@@ -870,7 +908,8 @@
       "domain": "cosmology_gravity",
       "sorry_free": true,
       "dashboard_id": "cmb_test",
-      "phase": 3
+      "phase": 3,
+      "source_path": "PhysProof/Validation/CosmologyGravity/CMBTest.lean"
     },
     {
       "name": "hubble_shoes",
@@ -890,7 +929,8 @@
       "domain": "cosmology_gravity",
       "sorry_free": true,
       "dashboard_id": "cmb_test",
-      "phase": 3
+      "phase": 3,
+      "source_path": "PhysProof/Validation/CosmologyGravity/CMBTest.lean"
     },
     {
       "name": "dark_energy_density",
@@ -910,7 +950,8 @@
       "domain": "cosmology_gravity",
       "sorry_free": true,
       "dashboard_id": "cmb_test",
-      "phase": 3
+      "phase": 3,
+      "source_path": "PhysProof/Validation/CosmologyGravity/CMBTest.lean"
     },
     {
       "name": "mercury_perihelion_precession_arcsec_per_century",
@@ -930,7 +971,8 @@
       "domain": "cosmology_gravity",
       "sorry_free": true,
       "dashboard_id": "classical_and_pta_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean"
     },
     {
       "name": "nanograv_15yr_gwb_amplitude",
@@ -950,7 +992,8 @@
       "domain": "cosmology_gravity",
       "sorry_free": true,
       "dashboard_id": "classical_and_pta_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean"
     },
     {
       "name": "gw170817_chirp_mass_solar",
@@ -970,7 +1013,8 @@
       "domain": "cosmology_gravity",
       "sorry_free": true,
       "dashboard_id": "classical_and_pta_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean"
     },
     {
       "name": "gw150914_final_mass",
@@ -990,7 +1034,8 @@
       "domain": "cosmology_gravity",
       "sorry_free": true,
       "dashboard_id": "gravitational_wave_test",
-      "phase": 3
+      "phase": 3,
+      "source_path": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean"
     },
     {
       "name": "gw150914_primary_initial_mass",
@@ -1010,7 +1055,8 @@
       "domain": "cosmology_gravity",
       "sorry_free": true,
       "dashboard_id": "gravitational_wave_test",
-      "phase": 3
+      "phase": 3,
+      "source_path": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean"
     },
     {
       "name": "gw150914_secondary_initial_mass",
@@ -1030,7 +1076,8 @@
       "domain": "cosmology_gravity",
       "sorry_free": true,
       "dashboard_id": "gravitational_wave_test",
-      "phase": 3
+      "phase": 3,
+      "source_path": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean"
     },
     {
       "name": "gw150914_energy_radiated",
@@ -1050,7 +1097,8 @@
       "domain": "cosmology_gravity",
       "sorry_free": true,
       "dashboard_id": "gravitational_wave_test",
-      "phase": 3
+      "phase": 3,
+      "source_path": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean"
     },
     {
       "name": "speed_of_gravity",
@@ -1070,7 +1118,8 @@
       "domain": "cosmology_gravity",
       "sorry_free": true,
       "dashboard_id": "gravitational_wave_test",
-      "phase": 3
+      "phase": 3,
+      "source_path": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean"
     },
     {
       "name": "ligo_bbh_count",
@@ -1090,7 +1139,8 @@
       "domain": "cosmology_gravity",
       "sorry_free": true,
       "dashboard_id": "gravitational_wave_test",
-      "phase": 3
+      "phase": 3,
+      "source_path": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean"
     },
     {
       "name": "gw250114_initial_total_area",
@@ -1110,7 +1160,8 @@
       "domain": "cosmology_gravity",
       "sorry_free": true,
       "dashboard_id": "gravitational_wave_test",
-      "phase": 3
+      "phase": 3,
+      "source_path": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean"
     },
     {
       "name": "gw250114_final_area",
@@ -1130,7 +1181,8 @@
       "domain": "cosmology_gravity",
       "sorry_free": true,
       "dashboard_id": "gravitational_wave_test",
-      "phase": 3
+      "phase": 3,
+      "source_path": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean"
     },
     {
       "name": "ppn_gamma",
@@ -1150,7 +1202,8 @@
       "domain": "cosmology_gravity",
       "sorry_free": true,
       "dashboard_id": "precision_gr_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean"
     },
     {
       "name": "ppn_beta",
@@ -1170,7 +1223,8 @@
       "domain": "cosmology_gravity",
       "sorry_free": true,
       "dashboard_id": "precision_gr_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean"
     },
     {
       "name": "hulse_taylor_ratio",
@@ -1190,7 +1244,8 @@
       "domain": "cosmology_gravity",
       "sorry_free": true,
       "dashboard_id": "precision_gr_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean"
     },
     {
       "name": "gw_speed_ratio",
@@ -1210,7 +1265,8 @@
       "domain": "cosmology_gravity",
       "sorry_free": true,
       "dashboard_id": "precision_gr_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean"
     },
     {
       "name": "planck_length_codata",
@@ -1230,7 +1286,8 @@
       "domain": "information_theory",
       "sorry_free": true,
       "dashboard_id": "digital_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/DigitalTest.lean"
     },
     {
       "name": "holometer_null_result",
@@ -1250,7 +1307,8 @@
       "domain": "information_theory",
       "sorry_free": true,
       "dashboard_id": "digital_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/DigitalTest.lean"
     },
     {
       "name": "alpha_inverse_codata2022",
@@ -1270,7 +1328,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "fundamental_constants_test",
-      "phase": 1
+      "phase": 1,
+      "source_path": "PhysProof/Validation/FundamentalConstantsTest.lean"
     },
     {
       "name": "alpha_inverse_codata2018",
@@ -1290,7 +1349,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "fundamental_constants_test",
-      "phase": 1
+      "phase": 1,
+      "source_path": "PhysProof/Validation/FundamentalConstantsTest.lean"
     },
     {
       "name": "sin2_theta_w",
@@ -1310,7 +1370,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "fundamental_constants_test",
-      "phase": 1
+      "phase": 1,
+      "source_path": "PhysProof/Validation/FundamentalConstantsTest.lean"
     },
     {
       "name": "proton_electron_mass_ratio",
@@ -1330,7 +1391,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "fundamental_constants_test",
-      "phase": 1
+      "phase": 1,
+      "source_path": "PhysProof/Validation/FundamentalConstantsTest.lean"
     },
     {
       "name": "rydberg_constant",
@@ -1350,7 +1412,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "fundamental_constants_test",
-      "phase": 1
+      "phase": 1,
+      "source_path": "PhysProof/Validation/FundamentalConstantsTest.lean"
     },
     {
       "name": "gravitational_constant",
@@ -1370,7 +1433,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "fundamental_constants_test",
-      "phase": 1
+      "phase": 1,
+      "source_path": "PhysProof/Validation/FundamentalConstantsTest.lean"
     },
     {
       "name": "proton_charge_radius",
@@ -1390,7 +1454,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "fundamental_constants_test",
-      "phase": 1
+      "phase": 1,
+      "source_path": "PhysProof/Validation/FundamentalConstantsTest.lean"
     },
     {
       "name": "heisenberg_to_sql_ratio_n4",
@@ -1410,7 +1475,8 @@
       "domain": "information_theory",
       "sorry_free": true,
       "dashboard_id": "heisenberg_metrology_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/HeisenbergMetrologyTest.lean"
     },
     {
       "name": "heisenberg_to_sql_ratio_n3",
@@ -1430,7 +1496,8 @@
       "domain": "information_theory",
       "sorry_free": true,
       "dashboard_id": "heisenberg_metrology_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/HeisenbergMetrologyTest.lean"
     },
     {
       "name": "nagata_four_photon_visibility",
@@ -1450,7 +1517,8 @@
       "domain": "information_theory",
       "sorry_free": true,
       "dashboard_id": "heisenberg_metrology_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/HeisenbergMetrologyTest.lean"
     },
     {
       "name": "nagata_phase_sensitivity_multiple",
@@ -1470,7 +1538,8 @@
       "domain": "information_theory",
       "sorry_free": true,
       "dashboard_id": "heisenberg_metrology_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/HeisenbergMetrologyTest.lean"
     },
     {
       "name": "toyabe_info_engine_work_ratio",
@@ -1490,7 +1559,8 @@
       "domain": "information_theory",
       "sorry_free": true,
       "dashboard_id": "information_engine_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/InformationEngineTest.lean"
     },
     {
       "name": "koski_set_demon_work_ratio",
@@ -1510,7 +1580,8 @@
       "domain": "information_theory",
       "sorry_free": true,
       "dashboard_id": "information_engine_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/InformationEngineTest.lean"
     },
     {
       "name": "szilard_theoretical_ceiling",
@@ -1530,7 +1601,8 @@
       "domain": "information_theory",
       "sorry_free": true,
       "dashboard_id": "information_engine_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/InformationEngineTest.lean"
     },
     {
       "name": "shannon_hartley_v92",
@@ -1550,7 +1622,8 @@
       "domain": "information_theory",
       "sorry_free": true,
       "dashboard_id": "information_theory_benchmarks_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean"
     },
     {
       "name": "holevo_qubit_bound",
@@ -1570,7 +1643,8 @@
       "domain": "information_theory",
       "sorry_free": true,
       "dashboard_id": "information_theory_benchmarks_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean"
     },
     {
       "name": "micius_qkd_rate_ratio",
@@ -1590,7 +1664,8 @@
       "domain": "information_theory",
       "sorry_free": true,
       "dashboard_id": "information_theory_benchmarks_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean"
     },
     {
       "name": "landauer_erasure_berut",
@@ -1610,7 +1685,8 @@
       "domain": "information_theory",
       "sorry_free": true,
       "dashboard_id": "landauer_test",
-      "phase": 3
+      "phase": 3,
+      "source_path": "PhysProof/Validation/LandauerTest.lean"
     },
     {
       "name": "landauer_erasure_jun",
@@ -1630,7 +1706,8 @@
       "domain": "information_theory",
       "sorry_free": true,
       "dashboard_id": "landauer_test",
-      "phase": 3
+      "phase": 3,
+      "source_path": "PhysProof/Validation/LandauerTest.lean"
     },
     {
       "name": "z_mass_mutant_rejected",
@@ -1650,7 +1727,8 @@
       "domain": "other",
       "sorry_free": true,
       "dashboard_id": "mutation_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/MutationTest.lean"
     },
     {
       "name": "alpha_inverse_mutant_rejected",
@@ -1670,7 +1748,8 @@
       "domain": "other",
       "sorry_free": true,
       "dashboard_id": "mutation_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/MutationTest.lean"
     },
     {
       "name": "moreva_2014_external_visibility",
@@ -1690,7 +1769,8 @@
       "domain": "information_theory",
       "sorry_free": true,
       "dashboard_id": "page_wootters_time_emergence_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean"
     },
     {
       "name": "moreva_2014_internal_stationarity_fidelity",
@@ -1710,7 +1790,8 @@
       "domain": "information_theory",
       "sorry_free": true,
       "dashboard_id": "page_wootters_time_emergence_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean"
     },
     {
       "name": "page_wootters_qm_ceiling",
@@ -1730,7 +1811,8 @@
       "domain": "information_theory",
       "sorry_free": true,
       "dashboard_id": "page_wootters_time_emergence_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean"
     },
     {
       "name": "alpha_s_tau",
@@ -1750,7 +1832,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "asymptotic_freedom_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean"
     },
     {
       "name": "alpha_s_mz",
@@ -1770,7 +1853,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "asymptotic_freedom_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean"
     },
     {
       "name": "alpha_s_1tev",
@@ -1790,7 +1874,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "asymptotic_freedom_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean"
     },
     {
       "name": "alpha1_inv_mz",
@@ -1810,7 +1895,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "asymptotic_freedom_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean"
     },
     {
       "name": "alpha2_inv_mz",
@@ -1830,7 +1916,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "asymptotic_freedom_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean"
     },
     {
       "name": "hensen2015",
@@ -1850,7 +1937,8 @@
       "domain": "quantum_info",
       "sorry_free": true,
       "dashboard_id": "bell_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/ParticlePhysics/BellTest.lean"
     },
     {
       "name": "aspect1982",
@@ -1870,7 +1958,8 @@
       "domain": "quantum_info",
       "sorry_free": true,
       "dashboard_id": "bell_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/ParticlePhysics/BellTest.lean"
     },
     {
       "name": "giustina2015",
@@ -1890,7 +1979,8 @@
       "domain": "quantum_info",
       "sorry_free": true,
       "dashboard_id": "bell_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/ParticlePhysics/BellTest.lean"
     },
     {
       "name": "shalm2015",
@@ -1910,7 +2000,8 @@
       "domain": "quantum_info",
       "sorry_free": true,
       "dashboard_id": "bell_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/ParticlePhysics/BellTest.lean"
     },
     {
       "name": "hensen_lhv_violation",
@@ -1930,7 +2021,8 @@
       "domain": "quantum_info",
       "sorry_free": true,
       "dashboard_id": "chsh_loophole_free_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean"
     },
     {
       "name": "shalm_lhv_violation",
@@ -1950,7 +2042,8 @@
       "domain": "quantum_info",
       "sorry_free": true,
       "dashboard_id": "chsh_loophole_free_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean"
     },
     {
       "name": "giustina_lhv_violation",
@@ -1970,7 +2063,8 @@
       "domain": "quantum_info",
       "sorry_free": true,
       "dashboard_id": "chsh_loophole_free_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean"
     },
     {
       "name": "storz_lhv_violation",
@@ -1990,7 +2084,8 @@
       "domain": "quantum_info",
       "sorry_free": true,
       "dashboard_id": "chsh_loophole_free_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean"
     },
     {
       "name": "ckm_vud",
@@ -2010,7 +2105,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "cp_violation_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean"
     },
     {
       "name": "ckm_vus",
@@ -2030,7 +2126,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "cp_violation_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean"
     },
     {
       "name": "ckm_vcb",
@@ -2050,7 +2147,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "cp_violation_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean"
     },
     {
       "name": "jarlskog_invariant",
@@ -2070,7 +2168,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "cp_violation_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean"
     },
     {
       "name": "beta_coefficient_su2",
@@ -2090,7 +2189,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "constructive_qft_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean"
     },
     {
       "name": "mass_gap_2d_su2_g1",
@@ -2110,7 +2210,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "constructive_qft_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean"
     },
     {
       "name": "mass_gap_2d_su3_g1",
@@ -2130,7 +2231,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "constructive_qft_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean"
     },
     {
       "name": "electron_ae_measured",
@@ -2150,7 +2252,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "electron_gminus2_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean"
     },
     {
       "name": "electron_ae_qed",
@@ -2170,7 +2273,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "electron_gminus2_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean"
     },
     {
       "name": "proton_lifetime_limit",
@@ -2190,7 +2294,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "gut_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/ParticlePhysics/GUTTest.lean"
     },
     {
       "name": "weak_mixing_angle_pdg",
@@ -2210,7 +2315,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "gut_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/ParticlePhysics/GUTTest.lean"
     },
     {
       "name": "glueball_0pp",
@@ -2230,7 +2336,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "glueball_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean"
     },
     {
       "name": "glueball_2pp",
@@ -2250,7 +2357,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "glueball_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean"
     },
     {
       "name": "glueball_0mp",
@@ -2270,7 +2378,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "glueball_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean"
     },
     {
       "name": "string_tension",
@@ -2290,7 +2399,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "glueball_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean"
     },
     {
       "name": "pion_mass_pdg",
@@ -2310,7 +2420,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "glueball_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean"
     },
     {
       "name": "higgs_mass_combined",
@@ -2330,7 +2441,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "higgs_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticlePhysics/HiggsTest.lean"
     },
     {
       "name": "higgs_vev",
@@ -2350,7 +2462,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "higgs_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticlePhysics/HiggsTest.lean"
     },
     {
       "name": "lamb_shift_2s_2p",
@@ -2370,7 +2483,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "lamb_shift_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean"
     },
     {
       "name": "lamb_shift_qed_prediction",
@@ -2390,7 +2504,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "lamb_shift_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean"
     },
     {
       "name": "muon_amu_fnal",
@@ -2410,7 +2525,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "muon_gminus2_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean"
     },
     {
       "name": "muon_amu_sm",
@@ -2430,7 +2546,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "muon_gminus2_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean"
     },
     {
       "name": "neutrino_mass_katrin",
@@ -2450,7 +2567,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "neutrino_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean"
     },
     {
       "name": "delta_m21_squared",
@@ -2470,7 +2588,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "neutrino_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean"
     },
     {
       "name": "neutrino_generations_lep",
@@ -2490,7 +2609,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "neutrino_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean"
     },
     {
       "name": "strong_coupling_mz",
@@ -2510,7 +2630,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "qcd_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/ParticlePhysics/QCDTest.lean"
     },
     {
       "name": "proton_mass_pdg",
@@ -2530,7 +2651,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "qcd_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/ParticlePhysics/QCDTest.lean"
     },
     {
       "name": "su3_gauge_dimension",
@@ -2550,7 +2672,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "qcd_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/ParticlePhysics/QCDTest.lean"
     },
     {
       "name": "up_quark_mass",
@@ -2570,7 +2693,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "quark_mass_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticlePhysics/QuarkMassTest.lean"
     },
     {
       "name": "down_quark_mass",
@@ -2590,7 +2714,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "quark_mass_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticlePhysics/QuarkMassTest.lean"
     },
     {
       "name": "strange_quark_mass",
@@ -2610,7 +2735,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "quark_mass_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticlePhysics/QuarkMassTest.lean"
     },
     {
       "name": "charm_quark_mass",
@@ -2630,7 +2756,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "quark_mass_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticlePhysics/QuarkMassTest.lean"
     },
     {
       "name": "bottom_quark_mass",
@@ -2650,7 +2777,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "quark_mass_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticlePhysics/QuarkMassTest.lean"
     },
     {
       "name": "rydbergFrequency",
@@ -2670,7 +2798,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "spectral_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean"
     },
     {
       "name": "hydrogen_1s_2s",
@@ -2690,7 +2819,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "spectral_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean"
     },
     {
       "name": "top_mass_cms",
@@ -2710,7 +2840,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "top_quark_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean"
     },
     {
       "name": "top_mass_atlas",
@@ -2730,7 +2861,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "top_quark_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean"
     },
     {
       "name": "top_mass_world",
@@ -2750,7 +2882,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "top_quark_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean"
     },
     {
       "name": "w_boson_mass_cms",
@@ -2770,7 +2903,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "wboson_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticlePhysics/WBosonTest.lean"
     },
     {
       "name": "z_boson_mass_pdg",
@@ -2790,7 +2924,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "wboson_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticlePhysics/WBosonTest.lean"
     },
     {
       "name": "z_boson_mass",
@@ -2810,7 +2945,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "particle_zoo_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticleZooTest.lean"
     },
     {
       "name": "z_boson_width",
@@ -2830,7 +2966,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "particle_zoo_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticleZooTest.lean"
     },
     {
       "name": "tau_lepton_mass",
@@ -2850,7 +2987,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "particle_zoo_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticleZooTest.lean"
     },
     {
       "name": "electron_mass",
@@ -2870,7 +3008,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "particle_zoo_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticleZooTest.lean"
     },
     {
       "name": "muon_mass",
@@ -2890,7 +3029,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "particle_zoo_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticleZooTest.lean"
     },
     {
       "name": "proton_mass",
@@ -2910,7 +3050,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "particle_zoo_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticleZooTest.lean"
     },
     {
       "name": "neutron_mass",
@@ -2930,7 +3071,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "particle_zoo_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticleZooTest.lean"
     },
     {
       "name": "pion_charged_mass",
@@ -2950,7 +3092,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "particle_zoo_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticleZooTest.lean"
     },
     {
       "name": "pion_neutral_mass",
@@ -2970,7 +3113,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "particle_zoo_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticleZooTest.lean"
     },
     {
       "name": "kaon_charged_mass",
@@ -2990,7 +3134,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "particle_zoo_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticleZooTest.lean"
     },
     {
       "name": "jpsi_mass",
@@ -3010,7 +3155,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "particle_zoo_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticleZooTest.lean"
     },
     {
       "name": "upsilon_mass",
@@ -3030,7 +3176,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "particle_zoo_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticleZooTest.lean"
     },
     {
       "name": "neutron_lifetime",
@@ -3050,7 +3197,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "particle_zoo_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticleZooTest.lean"
     },
     {
       "name": "muon_lifetime",
@@ -3070,7 +3218,8 @@
       "domain": "particle_physics",
       "sorry_free": true,
       "dashboard_id": "particle_zoo_test",
-      "phase": 4
+      "phase": 4,
+      "source_path": "PhysProof/Validation/ParticleZooTest.lean"
     },
     {
       "name": "buzek_hillery_universal_1to2_ceiling",
@@ -3090,7 +3239,8 @@
       "domain": "information_theory",
       "sorry_free": true,
       "dashboard_id": "quantum_cloning_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumCloningTest.lean"
     },
     {
       "name": "lamas_linares_photon_cloning_fidelity",
@@ -3110,7 +3260,8 @@
       "domain": "information_theory",
       "sorry_free": true,
       "dashboard_id": "quantum_cloning_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumCloningTest.lean"
     },
     {
       "name": "cummins_nmr_cloning_fidelity",
@@ -3130,7 +3281,8 @@
       "domain": "information_theory",
       "sorry_free": true,
       "dashboard_id": "quantum_cloning_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumCloningTest.lean"
     },
     {
       "name": "sciarrino_1to3_phase_covariant_cloning",
@@ -3150,7 +3302,8 @@
       "domain": "information_theory",
       "sorry_free": true,
       "dashboard_id": "quantum_cloning_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumCloningTest.lean"
     },
     {
       "name": "sgrA_mass",
@@ -3170,7 +3323,8 @@
       "domain": "quantum_gravity",
       "sorry_free": true,
       "dashboard_id": "bekenstein_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean"
     },
     {
       "name": "m87_mass",
@@ -3190,7 +3344,8 @@
       "domain": "quantum_gravity",
       "sorry_free": true,
       "dashboard_id": "bekenstein_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean"
     },
     {
       "name": "bd_2d_coeff_c0",
@@ -3210,7 +3365,8 @@
       "domain": "quantum_gravity",
       "sorry_free": true,
       "dashboard_id": "benincasa_dowker_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean"
     },
     {
       "name": "bd_2d_coeff_c1",
@@ -3230,7 +3386,8 @@
       "domain": "quantum_gravity",
       "sorry_free": true,
       "dashboard_id": "benincasa_dowker_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean"
     },
     {
       "name": "bd_2d_coeff_c2",
@@ -3250,7 +3407,8 @@
       "domain": "quantum_gravity",
       "sorry_free": true,
       "dashboard_id": "benincasa_dowker_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean"
     },
     {
       "name": "bd_2d_chain_action",
@@ -3270,7 +3428,8 @@
       "domain": "quantum_gravity",
       "sorry_free": true,
       "dashboard_id": "benincasa_dowker_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean"
     },
     {
       "name": "universe_entropy_egan_lineweaver_log10",
@@ -3290,7 +3449,8 @@
       "domain": "quantum_gravity",
       "sorry_free": true,
       "dashboard_id": "bousso_bound_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean"
     },
     {
       "name": "cosmic_horizon_bousso_bound_log10",
@@ -3310,7 +3470,8 @@
       "domain": "quantum_gravity",
       "sorry_free": true,
       "dashboard_id": "bousso_bound_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean"
     },
     {
       "name": "smbh_entropy_dominance_fraction",
@@ -3330,7 +3491,8 @@
       "domain": "quantum_gravity",
       "sorry_free": true,
       "dashboard_id": "bousso_bound_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean"
     },
     {
       "name": "schwarzschild_bousso_saturation_ratio",
@@ -3350,7 +3512,8 @@
       "domain": "quantum_gravity",
       "sorry_free": true,
       "dashboard_id": "bousso_bound_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean"
     },
     {
       "name": "immirzi_dreyer_2003",
@@ -3370,7 +3533,8 @@
       "domain": "quantum_gravity",
       "sorry_free": true,
       "dashboard_id": "immirzi_barbero_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean"
     },
     {
       "name": "immirzi_meissner_2004",
@@ -3390,7 +3554,8 @@
       "domain": "quantum_gravity",
       "sorry_free": true,
       "dashboard_id": "immirzi_barbero_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean"
     },
     {
       "name": "lqc_critical_density_ratio",
@@ -3410,7 +3575,8 @@
       "domain": "quantum_gravity",
       "sorry_free": true,
       "dashboard_id": "loop_quantum_cosmology_bounce_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumGravity/LoopQuantumCosmologyBounceTest.lean"
     },
     {
       "name": "lqc_area_gap_over_planck_squared",
@@ -3430,7 +3596,8 @@
       "domain": "quantum_gravity",
       "sorry_free": true,
       "dashboard_id": "loop_quantum_cosmology_bounce_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumGravity/LoopQuantumCosmologyBounceTest.lean"
     },
     {
       "name": "lqc_bounce_identity",
@@ -3450,7 +3617,8 @@
       "domain": "quantum_gravity",
       "sorry_free": true,
       "dashboard_id": "loop_quantum_cosmology_bounce_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumGravity/LoopQuantumCosmologyBounceTest.lean"
     },
     {
       "name": "mm_ratio_dim5",
@@ -3470,7 +3638,8 @@
       "domain": "quantum_gravity",
       "sorry_free": true,
       "dashboard_id": "myrheim_meyer_high_dim_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean"
     },
     {
       "name": "mm_ratio_dim6",
@@ -3490,7 +3659,8 @@
       "domain": "quantum_gravity",
       "sorry_free": true,
       "dashboard_id": "myrheim_meyer_high_dim_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean"
     },
     {
       "name": "mm_ratio_dim7",
@@ -3510,7 +3680,8 @@
       "domain": "quantum_gravity",
       "sorry_free": true,
       "dashboard_id": "myrheim_meyer_high_dim_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean"
     },
     {
       "name": "mm_ratio_dim2",
@@ -3530,7 +3701,8 @@
       "domain": "quantum_gravity",
       "sorry_free": true,
       "dashboard_id": "myrheim_meyer_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean"
     },
     {
       "name": "mm_ratio_dim4",
@@ -3550,7 +3722,8 @@
       "domain": "quantum_gravity",
       "sorry_free": true,
       "dashboard_id": "myrheim_meyer_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean"
     },
     {
       "name": "mm_dim_inferred_from_ratio",
@@ -3570,7 +3743,8 @@
       "domain": "quantum_gravity",
       "sorry_free": true,
       "dashboard_id": "myrheim_meyer_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean"
     },
     {
       "name": "lqg_min_nonzero_spin_label",
@@ -3590,7 +3764,8 @@
       "domain": "quantum_gravity",
       "sorry_free": true,
       "dashboard_id": "spin_network_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean"
     },
     {
       "name": "lqg_spin_half_casimir",
@@ -3610,7 +3785,8 @@
       "domain": "quantum_gravity",
       "sorry_free": true,
       "dashboard_id": "spin_network_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean"
     },
     {
       "name": "lqg_barbero_immirzi_parameter",
@@ -3630,7 +3806,8 @@
       "domain": "quantum_gravity",
       "sorry_free": true,
       "dashboard_id": "spin_network_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean"
     },
     {
       "name": "hbt_thermal_g2_zero",
@@ -3650,7 +3827,8 @@
       "domain": "quantum_info",
       "sorry_free": true,
       "dashboard_id": "hbt_coherence_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean"
     },
     {
       "name": "hbt_coherent_g2_zero",
@@ -3670,7 +3848,8 @@
       "domain": "quantum_info",
       "sorry_free": true,
       "dashboard_id": "hbt_coherence_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean"
     },
     {
       "name": "beveratos_2002_nv_g2_zero",
@@ -3690,7 +3869,8 @@
       "domain": "quantum_info",
       "sorry_free": true,
       "dashboard_id": "hbt_coherence_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean"
     },
     {
       "name": "hom_dip_hom_1987",
@@ -3710,7 +3890,8 @@
       "domain": "quantum_info",
       "sorry_free": true,
       "dashboard_id": "hom_dip_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean"
     },
     {
       "name": "hom_dip_on_chip_modern",
@@ -3730,7 +3911,8 @@
       "domain": "quantum_info",
       "sorry_free": true,
       "dashboard_id": "hom_dip_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean"
     },
     {
       "name": "hom_classical_ceiling",
@@ -3750,7 +3932,8 @@
       "domain": "quantum_info",
       "sorry_free": true,
       "dashboard_id": "hom_dip_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean"
     },
     {
       "name": "grover_3qubit_iterations",
@@ -3770,7 +3953,8 @@
       "domain": "quantum_info",
       "sorry_free": true,
       "dashboard_id": "quantum_algorithm_benchmarks_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean"
     },
     {
       "name": "heisenberg_phase_scaling",
@@ -3790,7 +3974,8 @@
       "domain": "quantum_info",
       "sorry_free": true,
       "dashboard_id": "quantum_algorithm_benchmarks_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean"
     },
     {
       "name": "magic_state_input_fidelity",
@@ -3810,7 +3995,8 @@
       "domain": "quantum_info",
       "sorry_free": true,
       "dashboard_id": "quantum_algorithm_benchmarks_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean"
     },
     {
       "name": "barreiro_2008_sdc_capacity",
@@ -3830,7 +4016,8 @@
       "domain": "quantum_info",
       "sorry_free": true,
       "dashboard_id": "super_dense_coding_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean"
     },
     {
       "name": "sdc_linear_optics_classical_bound",
@@ -3850,7 +4037,8 @@
       "domain": "quantum_info",
       "sorry_free": true,
       "dashboard_id": "super_dense_coding_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean"
     },
     {
       "name": "sdc_quantum_theoretical_maximum",
@@ -3870,7 +4058,8 @@
       "domain": "quantum_info",
       "sorry_free": true,
       "dashboard_id": "super_dense_coding_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean"
     },
     {
       "name": "teleportation_fidelity",
@@ -3890,7 +4079,8 @@
       "domain": "quantum_info",
       "sorry_free": true,
       "dashboard_id": "teleportation_test",
-      "phase": 3
+      "phase": 3,
+      "source_path": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean"
     },
     {
       "name": "entanglement_distance",
@@ -3910,7 +4100,8 @@
       "domain": "quantum_info",
       "sorry_free": true,
       "dashboard_id": "teleportation_test",
-      "phase": 3
+      "phase": 3,
+      "source_path": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean"
     },
     {
       "name": "sycamore_xeb",
@@ -3930,7 +4121,8 @@
       "domain": "quantum_info",
       "sorry_free": true,
       "dashboard_id": "teleportation_test",
-      "phase": 3
+      "phase": 3,
+      "source_path": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean"
     },
     {
       "name": "mandelstam_tamm_saturation_coefficient",
@@ -3950,7 +4142,8 @@
       "domain": "information_theory",
       "sorry_free": true,
       "dashboard_id": "quantum_speed_limit_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumSpeedLimitTest.lean"
     },
     {
       "name": "margolus_levitin_saturation_coefficient",
@@ -3970,7 +4163,8 @@
       "domain": "information_theory",
       "sorry_free": true,
       "dashboard_id": "quantum_speed_limit_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumSpeedLimitTest.lean"
     },
     {
       "name": "lloyd_computation_ceiling_coefficient",
@@ -3990,7 +4184,8 @@
       "domain": "information_theory",
       "sorry_free": true,
       "dashboard_id": "quantum_speed_limit_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/QuantumSpeedLimitTest.lean"
     },
     {
       "name": "commodity_laptop_2003_ops_per_second",
@@ -4010,7 +4205,8 @@
       "domain": "information_theory",
       "sorry_free": true,
       "dashboard_id": "ultimate_laptop_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/UltimateLaptopTest.lean"
     },
     {
       "name": "apple_m4_max_2025_ops_per_second",
@@ -4030,7 +4226,8 @@
       "domain": "information_theory",
       "sorry_free": true,
       "dashboard_id": "ultimate_laptop_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/UltimateLaptopTest.lean"
     },
     {
       "name": "lloyd_2000_ultimate_ceiling_ops_per_second",
@@ -4050,7 +4247,8 @@
       "domain": "information_theory",
       "sorry_free": true,
       "dashboard_id": "ultimate_laptop_test",
-      "phase": 10
+      "phase": 10,
+      "source_path": "PhysProof/Validation/UltimateLaptopTest.lean"
     }
   ]
 }

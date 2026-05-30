@@ -291,6 +291,11 @@ def extract_benchmark():
             if dashboard.get('phase') is not None:
                 normalized['phase'] = dashboard['phase']
 
+            # Repo-relative path (e.g. PhysProof/Validation/ParticlePhysics/BellTest.lean)
+            # so the dashboard can deep-link each experiment into the Lean source
+            # viewer via openLeanFile(). `source_file` stays the basename for display.
+            normalized['source_path'] = os.path.relpath(filepath, PROJECT_DIR).replace(os.sep, '/')
+
             experiments.append(normalized)
             domain_counts[domain] += 1
             file_exp_counts[basename] += 1

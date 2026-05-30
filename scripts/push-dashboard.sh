@@ -566,18 +566,33 @@ if os.path.isfile('.axiom-stratification.json'):
         'by_level': dict(_lvl),
     }
 
-# Experiment benchmark — 163 experiments across 7 physics domains. Surfaced on the
-# stats bar as the EXPERIMENTS pill and as a modal showing per-domain coverage.
-# Only ship the stats block (small) — the full experiment list lives on disk.
+# Experiment benchmark — ~198 experiments across 7 physics domains. Surfaced on the
+# stats bar as the merged EMPIRICAL-VALIDATION pill and in the consolidated
+# validation modal (Proved-depth, two-column). Ship the stats block AND a COMPACT
+# per-row index so the modal can deep-link each experiment to its Lean source
+# (source_path), its DOI, and the relevant paper. The trimmed rows carry only the
+# display/link fields (~150 B each, ~30 KB total) — the verbose theory_bound prose
+# and lean_def stay on disk.
 if os.path.isfile('data/experiment-benchmark.json'):
     try:
         with open('data/experiment-benchmark.json') as _ebf:
             _eb = json.load(_ebf)
         _ebStats = _eb.get('stats') or {}
         if _ebStats:
+            _EB_ROW_FIELDS = (
+                'display_name', 'name', 'source_path', 'source_file', 'domain',
+                'pass', 'sorry_free', 'year', 'lab', 'doi', 'unit',
+                'value', 'uncertainty', 'theory_bound_name',
+            )
+            _ebRows = []
+            for _e in (_eb.get('experiments') or []):
+                _row = {_k: _e[_k] for _k in _EB_ROW_FIELDS if _k in _e and _e[_k] not in (None, '')}
+                if _row:
+                    _ebRows.append(_row)
             intelligence['experiment_benchmark'] = {
                 'stats': _ebStats,
                 'generated': _eb.get('generated'),
+                'experiments': _ebRows,
             }
     except Exception:
         pass

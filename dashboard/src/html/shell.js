@@ -2218,6 +2218,275 @@ function theWorkToggle(id) {
   el.style.display = (el.style.display === 'none' || !el.style.display) ? 'block' : 'none';
 }
 
+// ============================================================
+// Empirical Validation modal (session 577) — consolidates the former
+// "validated" (FORMAL_BOUNDS x PHYS_DATASETS) and "experiments" (benchmark)
+// modals into ONE Proved-depth, two-column report in which every bound and
+// every experiment deep-links to its Lean source + the relevant paper.
+// Escaping note: this code lives inside the SPA template literal, so use
+// HTML entities or literal unicode (not backslash-u escapes), plain string
+// concatenation (no nested template literals or interpolation), split-join
+// instead of regex, and HTML line breaks instead of newline escapes.
+// ============================================================
+
+// Dotted Lean module ("PhysProof.Physics.Quantum.BellTheorem") -> repo path
+// that openLeanFile() / /api/file expect. split/join, NOT regex.
+function leanModulePath(mod) {
+  if (!mod) return '';
+  var p = String(mod).split('.').join('/');
+  return (p.indexOf('.lean') >= 0) ? p : (p + '.lean');
+}
+
+// Papers a bound/experiment can deep-link to. Always offers the methodology
+// paper (/validation-as-proof); adds a pillar paper only on a confident match.
+function validationPapers(leanModule, domain, sourceFile) {
+  var out = [];
+  var hay = (String(leanModule || '') + ' ' + String(sourceFile || '')).toLowerCase();
+  function add(route, label) { for (var i = 0; i < out.length; i++) { if (out[i].route === route) return; } out.push({ route: route, label: label }); }
+  if (hay.indexOf('glueball') >= 0 || hay.indexOf('qcd') >= 0 || hay.indexOf('asymptoticfreedom') >= 0 || hay.indexOf('yangmills') >= 0 || hay.indexOf('massgap') >= 0) add('/yang-mills', 'Yang-Mills paper');
+  if (hay.indexOf('gut') >= 0 || hay.indexOf('anomaly') >= 0 || hay.indexOf('neutrino') >= 0 || hay.indexOf('grandunif') >= 0) add('/gup', 'GUP paper');
+  if (hay.indexOf('bell') >= 0 || hay.indexOf('chsh') >= 0 || hay.indexOf('landauer') >= 0 || hay.indexOf('digital') >= 0 || hay.indexOf('itfrombit') >= 0) add('/bootstrap', 'Bootstrap paper');
+  if (hay.indexOf('awareness') >= 0) add('/awareness', 'Awareness paper');
+  if (hay.indexOf('riemann') >= 0 || hay.indexOf('berry') >= 0) add('/riemann', 'Riemann paper');
+  add('/validation-as-proof', 'Validation-as-Proof');
+  return out;
+}
+
+function validationPaperLinksHtml(papers) {
+  if (!papers || !papers.length) return '';
+  var parts = [];
+  papers.forEach(function(p) {
+    parts.push('<a href="' + p.route + '" target="_blank" rel="noopener" style="color:var(--cyan);border-bottom:1px dotted var(--cyan);text-decoration:none">' + esc(p.label) + '</a>');
+  });
+  return parts.join(' <span style="color:var(--text4)">&middot;</span> ');
+}
+
+// Toggle a collapsible domain block in the validation modal.
+function valToggle(id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  var hidden = (el.style.display === 'none' || el.style.display === '');
+  el.style.display = hidden ? 'block' : 'none';
+  var ic = document.getElementById(id + '-ico');
+  if (ic) ic.innerHTML = hidden ? '&#9662;' : '&#9656;';
+}
+
+function renderValidationModal() {
+  var vModal = document.getElementById('validation-modal');
+  if (!vModal) {
+    vModal = document.createElement('div');
+    vModal.id = 'validation-modal';
+    vModal.className = 'modal-overlay';
+    vModal.setAttribute('role', 'dialog');
+    vModal.setAttribute('aria-modal', 'true');
+    vModal.onclick = function(ev) { if (ev.target === vModal) closeModal('validation-modal'); };
+    vModal.innerHTML = '<div class="modal-content modal-content-report">'
+      + '<button class="modal-close mreport-close" aria-label="Close" onclick="closeModal(&apos;validation-modal&apos;)">&times;</button>'
+      + '<div class="modal-body" id="validation-modal-body" style="white-space:normal"></div></div>';
+    document.body.appendChild(vModal);
+  }
+  // Bounds are static (FORMAL_BOUNDS/PHYS_DATASETS); the experiment index needs
+  // intelData. Lazy-load like renderTheWorkModal so the modal opens instantly.
+  if (!intelData) {
+    var lb = document.getElementById('validation-modal-body');
+    if (lb) lb.innerHTML = '<div style="padding:26px;text-align:center;font-size:11px;color:var(--text3)">Loading empirical validation&hellip;</div>';
+    openModal('validation-modal');
+    loadIntelData().then(function() { renderValidationModal(); });
+    return;
+  }
+
+  function vFmt(x) {
+    if (x === 0 || x == null) return String(x);
+    var a = Math.abs(x);
+    if (a < 1e-3 || a >= 1e5) return x.toExponential(2);
+    return (+x.toPrecision(4)).toString();
+  }
+  var pct = function(x) { return (x * 100).toFixed(x >= 0.995 ? 0 : 1) + '%'; };
+  var yy = function(y) { var m = y % 100; return (m < 10 ? '0' + m : '' + m); };
+
+  // ── 1. Validated bounds: FORMAL_BOUNDS x PHYS_DATASETS ──
+  var vRows = [];
+  if (typeof FORMAL_BOUNDS !== 'undefined' && typeof PHYS_DATASETS !== 'undefined') {
+    FORMAL_BOUNDS.forEach(function(fb) {
+      if (!fb.bound) return;
+      var ds = PHYS_DATASETS[fb.dataset];
+      if (!ds) return;
+      (ds.entries || []).forEach(function(e) {
+        if (!(fb.matchSymbols || []).some(function(s) { return e.symbol === s; })) return;
+        var r = (typeof checkBound === 'function') ? checkBound(fb, e) : { status: 'unknown', details: [] };
+        vRows.push({ fb: fb, entry: e, result: r, ds: ds });
+      });
+    });
+  }
+  var vPass = vRows.filter(function(rr) { return rr.result.status === 'pass'; });
+  var vFail = vRows.filter(function(rr) { return rr.result.status !== 'pass'; });
+
+  // ── 2. Experiment benchmark index ──
+  var ebBundle = intelData.experiment_benchmark || null;
+  var ebS = (ebBundle && ebBundle.stats) || null;
+  var ebExps = (ebBundle && ebBundle.experiments) || [];
+  var ebTotal = (ebS && ebS.total_experiments) || ebExps.length;
+  var domCounts = (ebS && ebS.domains) || {};
+  if (!Object.keys(domCounts).length && ebExps.length) {
+    domCounts = {}; ebExps.forEach(function(e) { var d = e.domain || 'other'; domCounts[d] = (domCounts[d] || 0) + 1; });
+  }
+  var domKeys = Object.keys(domCounts).sort();
+  var domainCount = domKeys.length;
+  var ebPass = (ebS && ebS.pass_count) || 0;
+  var uniqueLabs = (ebS && ebS.unique_labs) || 0;
+  var withDoi = (ebS && ebS.with_doi) || 0;
+  var sorryFreeExp = (ebS && ebS.sorry_free_experiments) || 0;
+  var yearMin = ebS && ebS.year_min, yearMax = ebS && ebS.year_max;
+  var expByDom = {};
+  ebExps.forEach(function(e) { var d = e.domain || 'other'; (expByDom[d] = expByDom[d] || []).push(e); });
+
+  var accent = 'var(--cyan)';
+
+  // ── Left-column "definition" HTML: educational core + the two linked lists ──
+  var def = '';
+  def += '<p style="margin:0 0 10px">PhysProof proves <strong>bounds</strong> &mdash; inequalities and equalities on measurable quantities (electron mass &gt; 0, CHSH &le; 2&radic;2, Bekenstein entropy caps). Each is a Lean theorem. This panel cross-checks those theorems against the measured world two ways, and links every row down to its source.</p>';
+
+  // 2a. Strict bounds vs measurement
+  def += '<div style="font-size:9px;text-transform:uppercase;letter-spacing:0.08em;color:' + accent + ';font-weight:700;margin:16px 0 4px">A &middot; Strict bounds vs measurement &mdash; ' + vPass.length + '/' + vRows.length + ' clear at 1&sigma;</div>';
+  def += '<div style="font-size:10.5px;color:var(--text3);line-height:1.5;margin-bottom:8px">A bound <em>passes</em> only if the measurement clears it after subtracting one standard deviation: <code style="color:var(--cyan)">value &minus; &sigma; &gt; bound</code>. A graze (central value passes, the 1&sigma; band touches the threshold) is reported honestly, not hidden.</div>';
+
+  function boundRow(row, grazed) {
+    var fb = row.fb, e = row.entry;
+    var unc = e.uncertainty || 0;
+    var path = leanModulePath(fb.leanModule);
+    var papers = validationPapers(fb.leanModule, '', fb.id);
+    var srcUrl = (row.ds && row.ds.sourceUrl) || '';
+    var bc = grazed ? 'var(--amber)' : 'var(--green)';
+    var leaf = String(fb.leanModule || '').split('.').slice(-1)[0] || 'source';
+    var s = '<div style="border:1px solid var(--border);border-left:3px solid ' + bc + ';border-radius:0 4px 4px 0;padding:7px 9px;margin-bottom:6px;background:var(--bg2)">';
+    s += '<div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline">';
+    s += '<b style="color:var(--text);font-size:11px">' + esc(fb.name) + '</b>';
+    s += '<span style="font-size:8px;font-weight:700;letter-spacing:0.04em;color:' + bc + '">' + (grazed ? 'GRAZE' : 'PASS') + '</span>';
+    s += '</div>';
+    s += '<div style="color:var(--text2);margin-top:3px;font-family:var(--mono);font-size:10px">' + esc(e.symbol) + ' = ' + vFmt(e.value) + ' &plusmn; ' + vFmt(unc) + ' ' + esc(e.unit || fb.unit || '') + ' <span style="color:var(--text3)">&middot; gate: value &minus; &sigma; ' + (fb.bound.type === 'lower' ? '&gt;' : (fb.bound.type === 'equals' ? '=' : '&approx;')) + ' ' + vFmt(fb.bound.value) + '</span></div>';
+    s += '<div style="font-size:9.5px;margin-top:5px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">';
+    if (path) s += '<span onclick="openLeanFile(&apos;' + esc(path) + '&apos;)" style="cursor:pointer;color:var(--green);border-bottom:1px dotted var(--green)">&#9656; ' + esc(leaf) + '.lean</span>';
+    if (srcUrl) s += '<a href="' + esc(srcUrl) + '" target="_blank" rel="noopener" style="color:var(--amber);border-bottom:1px dotted var(--amber);text-decoration:none">measurement &#8599;</a>';
+    s += '<span style="color:var(--text4)">paper:</span> ' + validationPaperLinksHtml(papers);
+    s += '</div></div>';
+    return s;
+  }
+  vPass.forEach(function(r) { def += boundRow(r, false); });
+  if (vFail.length) {
+    def += '<div style="font-size:10px;color:var(--amber);margin:8px 0 5px;font-weight:600">&#9650; ' + vFail.length + ' grazing (1&sigma; boundary)</div>';
+    vFail.forEach(function(r) { def += boundRow(r, true); });
+    def += '<div style="font-size:9.5px;color:var(--text3);margin:6px 0 2px;line-height:1.5;padding:6px 8px;background:var(--bg3);border-left:2px solid var(--amber);border-radius:3px">Why not loosen the gate to <code>&ge;</code>? The grazing bounds (the 1.66 GeV glueball floor, the two Landauer entries at <em>kT</em> ln 2) sit at the 1&sigma; edge <em>by construction</em> &mdash; relaxing the gate would silently turn honest near-misses into green lights.</div>';
+  }
+
+  // 2b. Formal experiments by domain
+  def += '<div style="font-size:9px;text-transform:uppercase;letter-spacing:0.08em;color:' + accent + ';font-weight:700;margin:18px 0 4px">B &middot; Formal experiments by domain &mdash; ' + ebTotal + ' across ' + domainCount + ' domains</div>';
+  def += '<div style="font-size:10.5px;color:var(--text3);line-height:1.5;margin-bottom:8px">A formal experiment is a Lean theorem reproducing a real measurement (e.g. &ldquo;the electron mass lies in [0.5108, 0.5110] MeV/c&sup2;&rdquo;), proved against PDG / CODATA / arXiv data. Expand a domain to see each experiment and open its Lean source.</div>';
+  if (!ebExps.length) {
+    def += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:6px">';
+    domKeys.forEach(function(k) { def += '<div style="background:var(--bg2);padding:7px 9px;border-left:3px solid var(--cyan);border-radius:0 4px 4px 0;font-size:10.5px;color:var(--text2)"><strong style="color:var(--text)">' + esc(k.split('_').join(' ')) + '</strong> &middot; ' + domCounts[k] + '</div>'; });
+    def += '</div>';
+    def += '<div style="font-size:9.5px;color:var(--text3);margin-top:6px">Per-experiment links appear once the compact index is bundled (run <code>bash scripts/push-dashboard.sh</code>).</div>';
+  } else {
+    domKeys.forEach(function(k) {
+      var rows = (expByDom[k] || []);
+      var passN = rows.filter(function(r) { return r.pass === true; }).length;
+      var paperBadge = validationPaperLinksHtml(validationPapers('', k, (rows[0] && rows[0].source_file) || ''));
+      var did = 'val-dom-' + k;
+      def += '<div style="margin-bottom:5px;border:1px solid var(--border);border-radius:4px;overflow:hidden">';
+      def += '<div onclick="valToggle(&apos;' + did + '&apos;)" style="cursor:pointer;display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--bg2)">';
+      def += '<span id="' + did + '-ico" style="color:var(--text3);font-size:9px">&#9656;</span>';
+      def += '<strong style="color:var(--text);font-size:11px">' + esc(k.split('_').join(' ')) + '</strong>';
+      def += '<span style="font-size:9.5px;color:var(--text3)">' + rows.length + ' exp &middot; ' + passN + ' pass</span>';
+      def += '<span style="margin-left:auto;font-size:9px">' + paperBadge + '</span>';
+      def += '</div>';
+      def += '<div id="' + did + '" style="display:none;padding:4px 8px 8px">';
+      rows.forEach(function(e) {
+        var ppN = (e.pass === true);
+        var pc = ppN ? 'var(--green)' : 'var(--amber)';
+        var nm = e.display_name || e.name || e.source_file || 'experiment';
+        def += '<div style="border-bottom:1px solid color-mix(in srgb,var(--border) 50%,transparent);padding:5px 2px;font-size:10px">';
+        def += '<div style="display:flex;gap:8px;align-items:baseline"><span style="color:' + pc + ';font-size:8px;font-weight:700">' + (ppN ? '&#10003;' : '&#9650;') + '</span><span style="color:var(--text);flex:1;min-width:0">' + esc(nm) + '</span>';
+        if (typeof e.value === 'number') def += '<span style="color:var(--text3);font-family:var(--mono);font-size:9px;white-space:nowrap">' + vFmt(e.value) + (e.uncertainty ? ' &plusmn; ' + vFmt(e.uncertainty) : '') + ' ' + esc(e.unit || '') + '</span>';
+        def += '</div>';
+        def += '<div style="font-size:9px;color:var(--text3);margin-top:2px;display:flex;gap:9px;flex-wrap:wrap;align-items:center">';
+        if (e.year) def += '<span>' + e.year + '</span>';
+        if (e.lab) def += '<span>' + esc(e.lab) + '</span>';
+        if (e.source_path) def += '<span onclick="openLeanFile(&apos;' + esc(e.source_path) + '&apos;)" style="cursor:pointer;color:var(--green);border-bottom:1px dotted var(--green)">&#9656; ' + esc(e.source_file || 'source') + '</span>';
+        if (e.doi) def += '<a href="https://doi.org/' + esc(e.doi) + '" target="_blank" rel="noopener" style="color:var(--amber);border-bottom:1px dotted var(--amber);text-decoration:none">DOI &#8599;</a>';
+        var pls = validationPaperLinksHtml(validationPapers('', e.domain, e.source_file));
+        if (pls) def += '<span style="color:var(--text4)">paper:</span> ' + pls;
+        def += '</div></div>';
+      });
+      def += '</div></div>';
+    });
+  }
+
+  // ── glance cards (right column) ──
+  var glance = [];
+  glance.push({ valueHtml: String(vRows.length), label: 'Lean bounds', sub: 'numeric thresholds' });
+  glance.push({ valueHtml: String(vPass.length), label: 'cleared', sub: '1&sigma; margin', color: 'var(--green)' });
+  if (vFail.length) glance.push({ valueHtml: String(vFail.length), label: 'grazes', sub: 'within error', color: 'var(--amber)' });
+  glance.push({ valueHtml: String(ebTotal), label: 'experiments', sub: 'Lean theorems', color: 'var(--cyan)' });
+  glance.push({ valueHtml: String(domainCount), label: 'domains', color: 'var(--purple)' });
+  if (uniqueLabs) glance.push({ valueHtml: String(uniqueLabs), label: 'labs / obs' });
+  if (withDoi) glance.push({ valueHtml: String(withDoi), label: 'with DOI', sub: ebTotal ? pct(withDoi / ebTotal) : '' });
+  if (ebTotal) glance.push({ valueHtml: sorryFreeExp + '/' + ebTotal, label: 'sorry-free', color: 'var(--green)' });
+  if (yearMin && yearMax) glance.push({ valueHtml: yearMin + '&ndash;' + yy(yearMax), label: 'year span', sub: (yearMax - yearMin) + ' yr', color: 'var(--amber)' });
+
+  // ── trend: decade distribution (returns HTML bars, not SVG — renderMetricReport injects raw) ──
+  var trendRender = null;
+  var decadesObj = (ebS && ebS.decades) || {};
+  var decadeKeys = Object.keys(decadesObj).map(function(k) { return parseInt(k, 10); }).filter(function(k) { return !isNaN(k); }).sort(function(a, b) { return a - b; });
+  if (decadeKeys.length) {
+    trendRender = function() {
+      var decMax = 0; decadeKeys.forEach(function(d) { if (decadesObj[d] > decMax) decMax = decadesObj[d]; });
+      var h = '<div style="display:flex;align-items:flex-end;gap:3px;padding:6px 4px 2px">';
+      decadeKeys.forEach(function(d) {
+        var n = decadesObj[d] || 0;
+        var bh = decMax ? Math.max(2, Math.round((n / decMax) * 40)) : 2;
+        h += '<div style="display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;min-width:14px">'
+          + '<div style="font-size:8px;color:var(--text3)">' + n + '</div>'
+          + '<div title="' + d + 's: ' + n + '" style="width:100%;height:' + bh + 'px;background:linear-gradient(180deg,var(--cyan),var(--purple));border-radius:2px 2px 0 0;opacity:' + (0.4 + 0.6 * (decMax ? n / decMax : 0)).toFixed(2) + '"></div>'
+          + '<div style="font-size:8px;color:var(--text3)">&rsquo;' + yy(d) + '</div>'
+          + '</div>';
+      });
+      h += '</div>';
+      return h;
+    };
+  }
+
+  var generated = (ebBundle && ebBundle.generated) ? ((typeof relTime === 'function') ? relTime(ebBundle.generated) : ebBundle.generated) : '';
+
+  var spec = {
+    accentColor: accent,
+    header: {
+      title: 'Empirical Validation',
+      valueHtml: String(ebTotal) + ' <span class="mreport-unit">experiments</span> <span style="color:var(--text3);font-weight:400">&middot;</span> ' + vPass.length + '/' + vRows.length + ' <span class="mreport-unit">bounds</span>',
+      subtitle: 'Does reality clear what we proved? Every PhysProof bound is a Lean theorem; this panel checks each against PDG / CODATA / LHC data and links it down to the source.',
+      updatedLabel: generated
+    },
+    hook: 'A bound here is a theorem with a numeric threshold. This panel asks the question the rest of PhysProof does not: not &ldquo;did we prove it?&rdquo; but &ldquo;does the measured world clear what we proved?&rdquo; A bound passes only when the measurement clears it with a full 1&sigma; to spare &mdash; an honesty guard, not a scoreboard.',
+    definition: def,
+    formula: {
+      display: 'pass &nbsp;&#8660;&nbsp; value &minus; &sigma; &gt; bound',
+      code: 'lower:&nbsp;&nbsp;&nbsp; value &minus; &sigma; &gt; bound<br>equals:&nbsp;&nbsp; | value &minus; bound | &le; 3&sigma;<br>tension:&nbsp; proved intervals disjoint<br>Tsirelson: value + &sigma; &le; 2&radic;2'
+    },
+    significance: 'These benchmarks are theorems, not tests (see <a href="/validation-as-proof" target="_blank" rel="noopener" style="color:var(--cyan)">Validation-as-Proof</a>). Coverage across ' + domainCount + ' domains is a measure of proof quality &mdash; each agreement is one more place the formalization touches the measured world. The strict 1&sigma; gate keeps the count honest: a proved bound that only grazes its measurement is reported as a graze, never silently as a pass.',
+    glance: glance,
+    related: [ { key: 'proof-kind', label: 'Honest proofs' }, { key: 'unblocked', label: 'The Work' } ],
+    refs: [
+      { label: 'scripts/extract-experiment-benchmark.py', fileHint: 'extracts the @experiment blocks' },
+      { label: 'dashboard/src/lib/bundled-data.js', fileHint: 'bundled PDG / CODATA / LHC measurements (PHYS_DATASETS)' },
+      { label: 'shell.js : FORMAL_BOUNDS', fileHint: 'the Lean-proved numeric bounds (cross-joined with the measurements)' },
+      { href: '/validation-as-proof', label: 'Validation-as-Proof paper', fileHint: 'benchmarks are theorems' },
+      { label: 'docs/VALIDATION-AS-PROOF.md', fileHint: 'the framing' }
+    ]
+  };
+  if (trendRender) spec.trend = { render: trendRender };
+
+  renderMetricReport('validation-modal', spec);
+}
+
 function renderTheWorkModal(initialTab) {
   if (initialTab) _theWorkTab = initialTab;
   var body = document.getElementById('the-work-modal-body');
@@ -2629,99 +2898,8 @@ function showStatTip(which) {
     openModal('bootstrap-modal');
     return;
   }
-  if (which === 'validated') {
-    var vRows = [];
-    if (typeof FORMAL_BOUNDS !== 'undefined' && typeof PHYS_DATASETS !== 'undefined') {
-      FORMAL_BOUNDS.forEach(function(fb) {
-        if (!fb.bound) return;
-        var ds = PHYS_DATASETS[fb.dataset];
-        if (!ds) return;
-        (ds.entries || []).forEach(function(e) {
-          if (!(fb.matchSymbols || []).some(function(s) { return e.symbol === s; })) return;
-          var r = (typeof checkBound === 'function') ? checkBound(fb, e) : { status: 'unknown', details: [] };
-          vRows.push({ fb: fb, entry: e, result: r });
-        });
-      });
-    }
-    var vPass = vRows.filter(function(rr) { return rr.result.status === 'pass'; });
-    var vFail = vRows.filter(function(rr) { return rr.result.status !== 'pass'; });
-    function vFmt(x) {
-      if (x === 0 || x == null) return String(x);
-      var a = Math.abs(x);
-      if (a < 1e-3 || a >= 1e5) return x.toExponential(2);
-      return (+x.toPrecision(4)).toString();
-    }
-    var vh = '<div style="padding:14px;max-height:72vh;overflow:auto">';
-    vh += '<div style="font-size:14px;font-weight:700;color:var(--heading-color);margin-bottom:6px">How &quot;' + vPass.length + '/' + vRows.length + ' validated&quot; is computed</div>';
-    // Plain-English hook — always the lead; formalism below.
-    vh += '<div class="mreport-hook" style="margin-top:2px;margin-bottom:14px">'
-      + 'We wrote <strong>' + vRows.length + ' formal bounds</strong> on measurable quantities '
-      + '(e.g. electron mass &gt; 0, CHSH &le; 2, Bekenstein entropy caps). '
-      + 'This pill asks the opposite question the rest of PhysProof asks: not '
-      + '&ldquo;did we prove the theorem?&rdquo; but &ldquo;does reality actually clear the bound we proved?&rdquo; '
-      + '<strong>Pass = measurement clears it with room to spare (&ge; 1&sigma; margin).</strong> '
-      + 'Fail = the measurement&apos;s error bar touches the bound &mdash; the proof is still valid, '
-      + 'but the bound is too tight (or too loose) to be a useful constraint. See '
-      + '<a href="/glossary#chsh" target="_blank">CHSH</a>, '
-      + '<a href="/glossary#pdg" target="_blank">PDG</a>, '
-      + '<a href="/glossary#codata" target="_blank">CODATA</a>.'
-      + '</div>';
-    vh += '<div style="font-size:11px;color:var(--text2);line-height:1.55;margin-bottom:10px">'
-      + '<strong>How it&apos;s computed.</strong> Cross-join of <b>FORMAL_BOUNDS</b> (Lean-proved inequalities with a numeric threshold) '
-      + '\\u00d7 <b>PHYS_DATASETS</b> (bundled PDG / CODATA / LHC measurements) on matching symbols. '
-      + 'Each pair is a claim that the measurement clears the proved bound strictly, after subtracting one standard deviation. Pass iff '
-      + '<code style="color:var(--cyan)">value \\u2212 \\u03c3 &gt; bound</code> (for <code>type=lower</code>; '
-      + '<code>equals</code> and <code>tension</code> use analogous strict checks). '
-      + 'Bounds with no numeric threshold render as <i>formalized</i> and are excluded from the count.</div>';
-    vh += '<div style="font-size:10px;color:var(--text3);margin-bottom:10px;padding:6px 8px;background:var(--bg3);border-left:2px solid var(--cyan);border-radius:3px">'
-      + '<b>Source:</b> <code>FORMAL_BOUNDS</code> array (shell.js \\u2248 L8410), '
-      + '<code>checkBound()</code> (\\u2248 L8607), pill aggregator (\\u2248 L2250). '
-      + '<b>Why the 1\\u03c3 margin:</b> guards against false-positives where a bound is proved but the measurement only grazes it within error. The pill is an honesty check, not a scoreboard.</div>';
-    vh += '<div style="font-size:12px;font-weight:600;color:var(--amber);margin:10px 0 6px">'
-      + '\\u25b2 ' + vFail.length + ' not-passing (1\\u03c3 boundary grazes)</div>';
-    vFail.forEach(function(row) {
-      var fb = row.fb, e = row.entry;
-      var unc = e.uncertainty || 0;
-      var lower = e.value - unc;
-      var cmpOp = fb.bound.type === 'lower' ? '&gt;' : (fb.bound.type === 'equals' ? '=' : '?');
-      var gate = fb.bound.type === 'lower' ? ('lower edge ' + vFmt(lower) + ' \\u2264 ' + vFmt(fb.bound.value))
-        : ('|value \\u2212 bound| exceeds tolerance');
-      vh += '<div style="font-size:11px;border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:3px;padding:7px 9px;margin-bottom:6px;background:var(--bg2)">';
-      vh += '<div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><b style="color:var(--text)">' + esc(fb.name) + '</b>'
-        + '<span style="color:var(--text3);font-size:10px;font-family:var(--mono)">' + esc(fb.leanModule) + '</span></div>';
-      vh += '<div style="color:var(--text2);margin-top:3px;font-family:var(--mono);font-size:10px">'
-        + esc(e.symbol) + ' = ' + vFmt(e.value) + ' \\u00b1 ' + vFmt(unc) + ' ' + esc(e.unit || fb.unit || '')
-        + '<span style="color:var(--text3)">  \\u2014  gate: value \\u2212 \\u03c3 ' + cmpOp + ' ' + vFmt(fb.bound.value) + '</span></div>';
-      vh += '<div style="color:var(--amber);margin-top:3px;font-size:10px">\\u2717 ' + gate
-        + ' \\u2014 central value passes, but the 1\\u03c3 band crosses the threshold.</div>';
-      vh += '</div>';
-    });
-    vh += '<div style="font-size:12px;font-weight:600;color:var(--green);margin:12px 0 6px">'
-      + '\\u25cf ' + vPass.length + ' passing</div>';
-    vh += '<div style="font-size:10px;color:var(--text3);line-height:1.7;font-family:var(--mono)">';
-    vPass.forEach(function(row, i) {
-      if (i > 0) vh += ', ';
-      vh += '<span style="color:var(--text2)">' + esc(row.fb.id) + '</span><span style="color:var(--text4)">::' + esc(row.entry.symbol) + '</span>';
-    });
-    vh += '</div>';
-    vh += '<div style="font-size:10px;color:var(--text3);margin-top:12px;line-height:1.5;padding-top:8px;border-top:1px solid var(--border)">'
-      + '<b>Why not loosen to <code>&ge;</code>?</b> The 1.66 GeV glueball lower bound <i>is</i> the 1\\u03c3 floor of the very measurement being tested \\u2014 unpassable by construction. The two Landauer entries sit right at <i>kT</i> ln 2 \\u2014 dissipation approaches the limit from above; that is the physics, not a gap to close. Relaxing the gate would silently convert honest near-misses into false green lights.</div>';
-    vh += '</div>';
-    var vModal = document.getElementById('validated-modal');
-    if (!vModal) {
-      vModal = document.createElement('div');
-      vModal.id = 'validated-modal';
-      vModal.className = 'modal-overlay';
-      vModal.setAttribute('role', 'dialog');
-      vModal.setAttribute('aria-modal', 'true');
-      vModal.onclick = function(ev) { if (ev.target === vModal) closeModal('validated-modal'); };
-      vModal.innerHTML = '<div class="modal-content modal-content-report">'
-        + '<button class="modal-close" aria-label="Close" onclick="closeModal(&apos;validated-modal&apos;)">&times;</button>'
-        + '<div class="modal-body" id="validated-modal-body"></div></div>';
-      document.body.appendChild(vModal);
-    }
-    document.getElementById('validated-modal-body').innerHTML = vh;
-    openModal('validated-modal');
+  if (which === 'validation' || which === 'validated' || which === 'experiments') {
+    renderValidationModal();
     return;
   }
   var um = appData && appData.universeMetrics;
@@ -3855,191 +4033,6 @@ function showStatTip(which) {
     emHtml += '</div>';
     emBody.innerHTML = emHtml;
     openModal('emission-analytics-modal');
-  } else if (which === 'experiments') {
-    // EXPERIMENTS — data/experiment-benchmark.json (pushed via intelligence.experiment_benchmark).
-    var ebBundle = (intelData && intelData.experiment_benchmark) || null;
-    var ebS = ebBundle && ebBundle.stats;
-    var exHtml = '<div style="padding:18px;max-width:720px">';
-    exHtml += '<div style="font-size:15px;font-weight:700;color:var(--heading-color);margin-bottom:4px">Experiment Benchmark</div>';
-    exHtml += '<div class="mreport-hook" style="margin:4px 0 14px">'
-      + '<strong>A formal experiment is a Lean theorem that reproduces a real measurement.</strong> '
-      + 'E.g., <em>&ldquo;the electron&apos;s mass is between 0.5108 and 0.5110 MeV/c&sup2;&rdquo;</em> '
-      + '&mdash; encoded as a proposition, proved against the '
-      + '<a href="/glossary#pdg" target="_blank">PDG 2024</a> table, and typechecked by Lean. '
-      + 'Each row in this modal is one such theorem. '
-      + '<strong>Pass</strong> = our formal bound clears the measured value with room to spare. '
-      + '<strong>Fail</strong> = the measurement grazes the bound &mdash; worth investigating (either the bound is too tight or the measurement has drifted). '
-      + 'Data sources: <a href="/glossary#pdg" target="_blank">PDG</a>, '
-      + '<a href="/glossary#codata" target="_blank">CODATA</a>, and '
-      + '<a href="/glossary#arxiv" target="_blank">arXiv</a> papers.'
-      + '</div>';
-    if (!ebS) {
-      exHtml += '<div style="padding:14px;background:var(--bg2);border-left:3px solid var(--amber);border-radius:0 6px 6px 0;font-size:11px;color:var(--text2)">'
-        + '<strong>Not loaded.</strong> <code>data/experiment-benchmark.json</code> has not yet been bundled into the dashboard intelligence payload. Run <code>python3 scripts/extract-experiment-benchmark.py</code> then <code>bash scripts/push-dashboard.sh</code> to surface the stats.</div>';
-    } else {
-      var domKeys = Object.keys(ebS.domains || {}).sort();
-      var totalExp = ebS.total_experiments || 0;
-      var totalFiles = ebS.total_files || 0;
-      var passN = ebS.pass_count || 0;
-      var _failN = ebS.fail_count || 0;
-      var passRate = (typeof ebS.pass_rate === 'number') ? ebS.pass_rate : (totalExp ? passN / totalExp : 0);
-      var failRate = totalExp ? (_failN / totalExp) : 0;
-      var sorryFreeFiles = ebS.sorry_free_files || 0;
-      var sorryFreeExp = ebS.sorry_free_experiments || 0;
-      var sorryFreeRate = (typeof ebS.sorry_free_rate === 'number') ? ebS.sorry_free_rate : (totalExp ? sorryFreeExp / totalExp : 0);
-      var withDoi = ebS.with_doi || 0;
-      var doiRate = (typeof ebS.doi_rate === 'number') ? ebS.doi_rate : (totalExp ? withDoi / totalExp : 0);
-      var uniqueLabs = ebS.unique_labs || 0;
-      var avgPerFile = (typeof ebS.avg_per_file === 'number') ? ebS.avg_per_file : (totalFiles ? (totalExp / totalFiles) : 0);
-      var yearMin = ebS.year_min || null;
-      var yearMax = ebS.year_max || null;
-      var yearSpan = ebS.year_span || (yearMin && yearMax ? (yearMax - yearMin) : 0);
-      var domainCount = domKeys.length;
-      var pct = function(x) { return (x * 100).toFixed(x >= 0.995 ? 0 : 1) + '%'; };
-      var fmtTs = function(iso) {
-        if (!iso) return '';
-        try {
-          var d = new Date(iso);
-          if (isNaN(d.getTime())) return '';
-          var now = Date.now();
-          var diffMin = Math.round((now - d.getTime()) / 60000);
-          if (diffMin < 1) return 'just now';
-          if (diffMin < 60) return diffMin + 'm ago';
-          if (diffMin < 60 * 24) return Math.round(diffMin / 60) + 'h ago';
-          return Math.round(diffMin / (60 * 24)) + 'd ago';
-        } catch (_e) { return ''; }
-      };
-      var generatedAgo = fmtTs(ebBundle && ebBundle.generated);
-
-      // Header status bar — primary stats
-      exHtml += '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:8px">';
-      exHtml += '<div style="background:var(--bg2);padding:10px 8px;border-radius:6px;text-align:center;border-top:2px solid var(--cyan)">'
-        + '<div style="font-size:22px;font-weight:700;color:var(--cyan);line-height:1.1">' + totalExp + '</div>'
-        + '<div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.04em;margin-top:3px">experiments</div>'
-        + '<div style="font-size:9px;color:var(--text3);margin-top:2px">~' + avgPerFile.toFixed(1) + ' / file</div>'
-        + '</div>';
-      exHtml += '<div style="background:var(--bg2);padding:10px 8px;border-radius:6px;text-align:center;border-top:2px solid var(--text3)">'
-        + '<div style="font-size:22px;font-weight:700;color:var(--text);line-height:1.1">' + (totalFiles || '—') + '</div>'
-        + '<div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.04em;margin-top:3px">files</div>'
-        + '<div style="font-size:9px;color:var(--text3);margin-top:2px">' + sorryFreeFiles + ' sorry-free</div>'
-        + '</div>';
-      exHtml += '<div style="background:var(--bg2);padding:10px 8px;border-radius:6px;text-align:center;border-top:2px solid var(--green)">'
-        + '<div style="font-size:22px;font-weight:700;color:var(--green);line-height:1.1">' + passN + '</div>'
-        + '<div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.04em;margin-top:3px">pass</div>'
-        + '<div style="font-size:9px;color:var(--green);margin-top:2px;opacity:0.85">' + pct(passRate) + '</div>'
-        + '</div>';
-      exHtml += '<div style="background:var(--bg2);padding:10px 8px;border-radius:6px;text-align:center;border-top:2px solid ' + (_failN ? 'var(--amber)' : 'var(--text3)') + '">'
-        + '<div style="font-size:22px;font-weight:700;color:' + (_failN ? 'var(--amber)' : 'var(--text2)') + ';line-height:1.1">' + _failN + '</div>'
-        + '<div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.04em;margin-top:3px">fail</div>'
-        + '<div style="font-size:9px;color:' + (_failN ? 'var(--amber)' : 'var(--text3)') + ';margin-top:2px;opacity:0.85">' + (_failN ? pct(failRate) : '0%') + '</div>'
-        + '</div>';
-      exHtml += '</div>';
-
-      // Pass-rate progress strip
-      exHtml += '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:10px;color:var(--text3)">'
-        + '<span style="text-transform:uppercase;letter-spacing:0.06em;font-weight:600">pass rate</span>'
-        + '<div style="flex:1;height:6px;background:var(--bg2);border-radius:3px;overflow:hidden;position:relative">'
-        +   '<div style="position:absolute;left:0;top:0;bottom:0;width:' + (passRate * 100).toFixed(2) + '%;background:linear-gradient(90deg,var(--green),var(--cyan))"></div>'
-        + '</div>'
-        + '<span style="color:var(--text2);font-variant-numeric:tabular-nums">' + passN + ' / ' + totalExp + '</span>'
-        + '<span style="color:var(--green);font-weight:700;font-variant-numeric:tabular-nums;min-width:48px;text-align:right">' + pct(passRate) + '</span>'
-        + '</div>';
-
-      // Secondary stats — domains, labs, DOI, year span, sorry-free
-      exHtml += '<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px">';
-      var _scell = function(value, label, sub, color) {
-        return '<div style="background:var(--bg2);padding:8px 6px;border-radius:5px;text-align:center;border:1px solid var(--border)">'
-          + '<div style="font-size:15px;font-weight:700;color:' + (color || 'var(--text)') + ';line-height:1.1">' + value + '</div>'
-          + '<div style="font-size:8px;color:var(--text3);text-transform:uppercase;letter-spacing:0.05em;margin-top:3px">' + label + '</div>'
-          + (sub ? '<div style="font-size:8px;color:var(--text3);margin-top:2px;opacity:0.85">' + sub + '</div>' : '')
-          + '</div>';
-      };
-      exHtml += _scell(domainCount, 'domains', domKeys.length ? esc(domKeys[0].replace(/_/g, ' ').slice(0, 12)) + '…' : '', 'var(--purple)');
-      exHtml += _scell(uniqueLabs, 'labs', 'observatories', 'var(--cyan)');
-      exHtml += _scell(withDoi, 'with DOI', pct(doiRate) + ' coverage', 'var(--text)');
-      exHtml += _scell(sorryFreeExp, 'sorry-free', pct(sorryFreeRate), 'var(--green)');
-      exHtml += _scell(
-        (yearMin && yearMax) ? (yearMin + '–' + (yearMax % 100 < 10 ? '0' + (yearMax % 100) : (yearMax % 100))) : '—',
-        'year span',
-        yearSpan ? (yearSpan + ' yr range') : '',
-        'var(--amber)'
-      );
-      exHtml += '</div>';
-
-      // Top labs strip
-      var topLabs = (ebS.top_labs || []).slice(0, 5);
-      if (topLabs.length) {
-        exHtml += '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px;font-size:10px;color:var(--text3)">'
-          + '<span style="text-transform:uppercase;letter-spacing:0.06em;font-weight:600;color:var(--text3);margin-right:2px">top sources</span>';
-        topLabs.forEach(function(t) {
-          // Strip "(...)" suffixes without using \( in regex — esbuild's
-          // template-literal pipeline strips single backslashes (see line ~10131
-          // for the same gotcha). Use indexOf so the build is robust.
-          var labRaw = (t.lab || '').toString();
-          var _pi = labRaw.indexOf(' (');
-          var labName = (_pi > 0) ? labRaw.slice(0, _pi) : labRaw;
-          exHtml += '<span style="background:var(--bg2);padding:3px 8px;border-radius:11px;border:1px solid var(--border);color:var(--text2);font-size:10px">'
-            + '<strong style="color:var(--text)">' + esc(labName) + '</strong>'
-            + ' <span style="color:var(--text3);font-variant-numeric:tabular-nums">' + t.count + '</span>'
-            + '</span>';
-        });
-        exHtml += '</div>';
-      }
-
-      // Decade distribution sparkline
-      var decadesObj = ebS.decades || {};
-      var decadeKeys = Object.keys(decadesObj).map(function(k) { return parseInt(k, 10); }).filter(function(k) { return !isNaN(k); }).sort(function(a, b) { return a - b; });
-      if (decadeKeys.length) {
-        var decMax = 0;
-        decadeKeys.forEach(function(d) { if (decadesObj[d] > decMax) decMax = decadesObj[d]; });
-        exHtml += '<div style="display:flex;align-items:flex-end;gap:3px;margin-bottom:10px;padding:8px 10px;background:var(--bg2);border-radius:5px">'
-          + '<div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.06em;font-weight:600;margin-right:6px;align-self:center">decades</div>';
-        decadeKeys.forEach(function(d) {
-          var n = decadesObj[d] || 0;
-          var h = decMax ? Math.max(2, Math.round((n / decMax) * 26)) : 2;
-          var label = (d % 100 < 10 ? '0' + (d % 100) : (d % 100)) + 's';
-          exHtml += '<div style="display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;min-width:18px">'
-            + '<div style="font-size:8px;color:var(--text3);font-variant-numeric:tabular-nums">' + n + '</div>'
-            + '<div title="' + d + 's: ' + n + ' experiments" style="width:100%;height:' + h + 'px;background:linear-gradient(180deg,var(--cyan),var(--purple));border-radius:2px 2px 0 0;opacity:' + (0.4 + 0.6 * (decMax ? n / decMax : 0)).toFixed(2) + '"></div>'
-            + '<div style="font-size:8px;color:var(--text3);font-variant-numeric:tabular-nums">’' + label + '</div>'
-            + '</div>';
-        });
-        exHtml += '</div>';
-      }
-
-      // Generated-at meta line
-      if (generatedAgo) {
-        exHtml += '<div style="font-size:9px;color:var(--text3);text-align:right;margin:-4px 0 8px;letter-spacing:0.04em">'
-          + 'regenerated ' + esc(generatedAgo)
-          + '</div>';
-      }
-
-      exHtml += '<div style="font-size:12px;font-weight:700;color:var(--heading-color);margin:14px 0 6px">Domain coverage</div>';
-      exHtml += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px">';
-      domKeys.forEach(function(k) {
-        var v = (ebS.domains || {})[k];
-        exHtml += '<div style="background:var(--bg2);padding:8px 10px;border-left:3px solid var(--cyan);border-radius:0 4px 4px 0;font-size:11px;color:var(--text2)"><strong style="color:var(--text)">' + esc(k.replace(/_/g, ' ')) + '</strong> &middot; ' + v + '</div>';
-      });
-      exHtml += '</div>';
-      exHtml += '<div style="font-size:10px;color:var(--text3);margin-top:14px;padding-top:10px;border-top:1px solid var(--border)">'
-        + 'See <code>docs/VALIDATION-AS-PROOF.md</code> for the &ldquo;benchmarks are theorems&rdquo; framing. Regenerate with <code>python3 scripts/extract-experiment-benchmark.py</code>.</div>';
-    }
-    exHtml += '</div>';
-    var exModal = document.getElementById('experiments-modal');
-    if (!exModal) {
-      exModal = document.createElement('div');
-      exModal.id = 'experiments-modal';
-      exModal.className = 'modal-overlay';
-      exModal.setAttribute('role', 'dialog');
-      exModal.setAttribute('aria-modal', 'true');
-      exModal.onclick = function(e) { if (e.target === exModal) closeModal('experiments-modal'); };
-      exModal.innerHTML = '<div class="modal-content modal-content-report">'
-        + '<button class="modal-close" aria-label="Close" onclick="closeModal(&apos;experiments-modal&apos;)">&times;</button>'
-        + '<div class="modal-body" id="experiments-modal-body"></div></div>';
-      document.body.appendChild(exModal);
-    }
-    document.getElementById('experiments-modal-body').innerHTML = exHtml;
-    openModal('experiments-modal');
   }
 }
 
@@ -5798,24 +5791,29 @@ function renderStats() {
       });
     });
   }
-  if (valTotalCount > 0) {
-    var valColor = valPassCount === valTotalCount ? 'var(--green)' : 'var(--amber)';
-    html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;validated&quot;)" title="Click for breakdown of how this pill is computed"><div class="pp-stat-value" style="color:' + valColor + '">' + valPassCount + '/' + valTotalCount + '</div><div class="pp-stat-label">validated</div></div>';
-  }
-
-  // 2c. Experiment benchmark pill (sessions 214-273): ~199 formal experiments across 7 domains (count is data-driven from intelData.experiment_benchmark).
-  //     Empirical north-star. Data source: intelligence.experiment_benchmark (pushed from
-  //     data/experiment-benchmark.json). Pill is omitted when the upstream JSON is not bundled.
+  // 2b+2c. Merged EMPIRICAL VALIDATION pill (consolidated s577): one stat carrying
+  //        both the strict bound cross-join (valPassCount/valTotalCount) AND the full
+  //        @experiment benchmark. Opens the consolidated validation modal, where every
+  //        bound and experiment links to its Lean source + the relevant paper.
   var ebStats = (intelData && intelData.experiment_benchmark && intelData.experiment_benchmark.stats) || null;
-  if (ebStats && ebStats.total_experiments) {
-    var ebDomains = Object.keys(ebStats.domains || {}).length;
-    var ebPass = ebStats.pass_count || 0;
-    var ebTotal = ebStats.total_experiments;
-    var ebColor = (ebPass === ebTotal) ? 'var(--green)' : 'var(--cyan)';
+  var hasBounds = valTotalCount > 0;
+  var hasExp = !!(ebStats && ebStats.total_experiments);
+  if (hasBounds || hasExp) {
+    var valColor = (hasBounds && valPassCount === valTotalCount) ? 'var(--green)' : 'var(--amber)';
+    var ebTotal = hasExp ? ebStats.total_experiments : 0;
+    var ebDomains = hasExp ? Object.keys(ebStats.domains || {}).length : 0;
+    var ebPass = hasExp ? (ebStats.pass_count || 0) : 0;
+    var ttl = [];
+    if (hasExp) ttl.push(ebTotal + ' experiments across ' + ebDomains + ' domains (' + ebPass + '/' + ebTotal + ' pass)');
+    if (hasBounds) ttl.push(valPassCount + '/' + valTotalCount + ' Lean bounds cleared by measurement at 1σ');
+    var vPillVal = '';
+    if (hasExp) vPillVal += '<span style="color:var(--cyan)">' + ebTotal + '</span>';
+    if (hasExp && hasBounds) vPillVal += '<span style="color:var(--text3);font-size:12px;margin:0 3px">·</span>';
+    if (hasBounds) vPillVal += '<span style="color:' + valColor + '">' + valPassCount + '/' + valTotalCount + '</span>';
     html += sep;
-    html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;experiments&quot;)" title="' + ebTotal + ' formal experiments across ' + ebDomains + ' domains; ' + ebPass + '/' + ebTotal + ' pass." style="cursor:pointer">'
-      + '<div class="pp-stat-value" style="color:' + ebColor + '">' + ebTotal + '<span style="color:var(--text3);font-size:12px;margin:0 1px">·</span><span style="color:var(--text2);font-size:12px">' + ebDomains + '</span></div>'
-      + '<div class="pp-stat-label">experiments <span style="font-size:8px;opacity:0.7">/ domains</span></div>'
+    html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;validation&apos;)" title="Empirical validation — ' + ttl.join(' · ') + '. Click for the full breakdown, linked to source + papers." style="cursor:pointer">'
+      + '<div class="pp-stat-value">' + vPillVal + '</div>'
+      + '<div class="pp-stat-label">empirical validation</div>'
       + '</div>';
   }
 
