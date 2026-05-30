@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-28T19:36:17.056832",
+  "generated": "2026-05-30T15:24:32.929459",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -4266,619 +4266,892 @@
     },
     "AnalyticOrbit.hasDerivAt_expOrbit_general": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 2212,
+      "line": 2214,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.hasDerivAt_expOrbit_general {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (t : \u2102) (ht : \u2016t\u2016 < o.radius / 2) : HasDerivAt o.expOrbit ((o.shift).expOrbit t) t",
       "hash": "b14f0883c2f30ded"
     },
     "AnalyticOrbit.hasDerivAt_shift_expOrbit_general": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 2346,
+      "line": 2348,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.hasDerivAt_shift_expOrbit_general {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (t : \u2102) (ht : \u2016t\u2016 < o.radius / 4) : HasDerivAt (o.shift).expOrbit (((o.shift).shift).expOrbit t) t",
       "hash": "b8b86e23028f29e7"
     },
     "AnalyticOrbit.kthExpOrbit": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 2375,
+      "line": 2377,
       "kind": "def",
       "signature": "def AnalyticOrbit.kthExpOrbit {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) : \u2115 \u2192 \u2102 \u2192 H | 0 => o.expOrbit | k + 1 => (o.shift).kthExpOrbit k /",
       "hash": "5618face68fb7683"
     },
     "AnalyticOrbit.kthExpOrbit_succ": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 2387,
+      "line": 2389,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.kthExpOrbit_succ {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (k : \u2115) : o.kthExpOrbit (k + 1) = (o.shift).kthExpOrbit k",
       "hash": "36b13e056531f861"
     },
     "AnalyticOrbit.kthExpOrbit_one": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 2393,
+      "line": 2395,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.kthExpOrbit_one {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) : o.kthExpOrbit 1 = (o.shift).expOrbit",
       "hash": "37a026ef5ada9c3e"
     },
     "AnalyticOrbit.kthExpOrbit_two": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 2400,
+      "line": 2402,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.kthExpOrbit_two {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) : o.kthExpOrbit 2 = ((o.shift).shift).expOrbit",
       "hash": "a34576ead69478b1"
     },
     "AnalyticOrbit.hasDerivAt_kthExpOrbit": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 2425,
+      "line": 2427,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.hasDerivAt_kthExpOrbit {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (k : \u2115) (t : \u2102) (ht : \u2016t\u2016 < o.radius / 2 ^ (k + 1)) : HasDerivAt (o.kthExpOrbit k) (o.kthExpOrbit (k + 1) t) t",
       "hash": "2704eb463f1909bb"
     },
     "AnalyticOrbit.exists_kth_shift": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 2483,
+      "line": 2485,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.exists_kth_shift {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (k : \u2115) : \u2203 (y : H) (ok : AnalyticOrbit T y), o.kthExpOrbit k = ok.expOrbit \u2227 ok.radius = o.radius / 2 ^ k",
       "hash": "3634c9b9296f6127"
     },
     "AnalyticOrbit.norm_kthExpOrbit_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 2522,
+      "line": 2524,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.norm_kthExpOrbit_le {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (k : \u2115) (t : \u2102) (ht : \u2016t\u2016 < o.radius / 2 ^ k) : \u2203 (y : H) (ok : AnalyticOrbit T y), ok.radius = o.radius / 2 ^ k \u2227 \u2016o.kthExpOrbit k t\u2016 \u2264 \u2211' n : \u2115, \u2016ok.seq n\u2016 * \u2016t\u2016 ^ n / (Nat.factorial n : \u211d)",
       "hash": "06bab64880fc4a82"
     },
     "AnalyticOrbit.kthExpOrbit_eval_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 2560,
+      "line": 2562,
       "kind": "lemma",
       "signature": "@[simp] lemma AnalyticOrbit.kthExpOrbit_eval_zero {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (k : \u2115) : o.kthExpOrbit k 0 = o.seq k",
       "hash": "a0796a0dd43a4654"
     },
     "AnalyticOrbit.exists_kth_shift_strong": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 2589,
+      "line": 2591,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.exists_kth_shift_strong {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (k : \u2115) : \u2203 (y : H) (ok : AnalyticOrbit T y), o.kthExpOrbit k = ok.expOrbit \u2227 ok.radius = o.radius / 2 ^ k \u2227 \u2200 n, ok.seq n = o.seq (n + k)",
       "hash": "6037d3aca3fffa68"
     },
     "AnalyticOrbit.norm_partialSum_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 2632,
+      "line": 2634,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.norm_partialSum_le {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (t : \u2102) (N : \u2115) : \u2016\u2211 n \u2208 Finset.range N, (t ^ n / (Nat.factorial n : \u2102)) \u2022 o.seq n\u2016 \u2264 \u2211 n \u2208 Finset.range N, \u2016o.seq n\u2016 * \u2016t\u2016 ^ n / (Nat.factorial n : \u211d)",
       "hash": "349a5ac6b87d3849"
     },
     "AnalyticOrbit.norm_partialSum_le_tsum": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 2679,
+      "line": 2681,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.norm_partialSum_le_tsum {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (t : \u2102) (ht : \u2016t\u2016 < o.radius) (N : \u2115) : \u2016\u2211 n \u2208 Finset.range N, (t ^ n / (Nat.factorial n : \u2102)) \u2022 o.seq n\u2016 \u2264 \u2211' n : \u2115, \u2016o.seq n\u2016 * \u2016t\u2016 ^ n / (Nat.factorial n : \u211d)",
       "hash": "3c180621363da30d"
     },
     "AnalyticOrbit.tendsto_partialSum_expOrbit": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 2715,
+      "line": 2717,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.tendsto_partialSum_expOrbit {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (t : \u2102) (ht : \u2016t\u2016 < o.radius) : Filter.Tendsto (fun N : \u2115 => \u2211 n \u2208 Finset.range N, (t ^ n / (Nat.factorial n : \u2102)) \u2022 o.seq n) Filter.atTop (nhds (o.expOrbit t))",
       "hash": "23bdd2ed34490c28"
     },
     "AnalyticOrbit.partialSum_cauchySeq": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 2746,
+      "line": 2748,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.partialSum_cauchySeq {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (t : \u2102) (ht : \u2016t\u2016 < o.radius) : CauchySeq (fun N : \u2115 => \u2211 n \u2208 Finset.range N, (t ^ n / (Nat.factorial n : \u2102)) \u2022 o.seq n)",
       "hash": "99e41ac1707024d9"
     },
     "AnalyticOrbit.norm_expOrbit_le_at_larger_t": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 2785,
+      "line": 2787,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.norm_expOrbit_le_at_larger_t {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) {t\u2081 t\u2082 : \u2102} (h_le : \u2016t\u2081\u2016 \u2264 \u2016t\u2082\u2016) (h_lt : \u2016t\u2082\u2016 < o.radius) : \u2016o.expOrbit t\u2081\u2016 \u2264 \u2211' n : \u2115, \u2016o.seq n\u2016 * \u2016t\u2082\u2016 ^ n / (Nat.factorial n : \u211d)",
       "hash": "ef8637256210df0b"
     },
     "AnalyticOrbit.norm_expOrbit_le_at_half_radius": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 2847,
+      "line": 2849,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.norm_expOrbit_le_at_half_radius {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) {t : \u2102} (ht : \u2016t\u2016 \u2264 o.radius / 2) : \u2016o.expOrbit t\u2016 \u2264 \u2211' n : \u2115, \u2016o.seq n\u2016 * (o.radius / 2) ^ n / (Nat.factorial n : \u211d)",
       "hash": "c1b1f0a9271ac415"
     },
     "AnalyticOrbit.tendsto_norm_expOrbit_sub_partialSum": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 2890,
+      "line": 2892,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.tendsto_norm_expOrbit_sub_partialSum {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (t : \u2102) (ht : \u2016t\u2016 < o.radius) : Filter.Tendsto (fun N : \u2115 => \u2016o.expOrbit t - \u2211 n \u2208 Finset.range N, (t ^ n / (Nat.factorial n : \u2102)) \u2022 o.seq n\u2016) Filter.atTop (nhds 0)",
       "hash": "41a1cfa6da4e62a4"
     },
     "AnalyticOrbit.continuousAt_kthExpOrbit": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 2921,
+      "line": 2923,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.continuousAt_kthExpOrbit {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (k : \u2115) (t : \u2102) (ht : \u2016t\u2016 < o.radius / 2 ^ (k + 1)) : ContinuousAt (o.kthExpOrbit k) t",
       "hash": "b463cddde07f6698"
     },
     "AnalyticOrbit.norm_kthExpOrbit_le_explicit": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 2948,
+      "line": 2950,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.norm_kthExpOrbit_le_explicit {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (k : \u2115) (t : \u2102) (ht : \u2016t\u2016 < o.radius / 2 ^ k) : \u2016o.kthExpOrbit k t\u2016 \u2264 \u2211' n : \u2115, \u2016o.seq (n + k)\u2016 * \u2016t\u2016 ^ n / (Nat.factorial n : \u211d)",
       "hash": "8c45ffa5ab5f048b"
     },
     "AnalyticOrbit.seq_eq_of_same_basepoint": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 2984,
+      "line": 2986,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.seq_eq_of_same_basepoint {T : UnboundedOperator H} {x : H} (o\u2081 o\u2082 : AnalyticOrbit T x) : o\u2081.seq = o\u2082.seq",
       "hash": "3a5516bbb593779b"
     },
     "AnalyticOrbit.expOrbit_eq_of_same_basepoint": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 3013,
+      "line": 3015,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.expOrbit_eq_of_same_basepoint {T : UnboundedOperator H} {x : H} (o\u2081 o\u2082 : AnalyticOrbit T x) (t : \u2102) : o\u2081.expOrbit t = o\u2082.expOrbit t",
       "hash": "b03c6f043fe58bce"
     },
     "AnalyticVector.candidateU": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 3038,
+      "line": 3040,
       "kind": "def",
       "signature": "noncomputable def AnalyticVector.candidateU {T : UnboundedOperator H} (t : \u2102) {x : H} (hx : AnalyticVector T x) : H",
       "hash": "865994222cf9c9bd"
     },
     "AnalyticVector.candidateU_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 3055,
+      "line": 3057,
       "kind": "lemma",
       "signature": "lemma AnalyticVector.candidateU_eq {T : UnboundedOperator H} (t : \u2102) {x : H} (o : AnalyticOrbit T x) : AnalyticVector.candidateU t (\u27e8o\u27e9 : AnalyticVector T x) = o.expOrbit t",
       "hash": "127bd4adec2c603c"
     },
     "AnalyticVector.candidateU_eq_expOrbit": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 3077,
+      "line": 3079,
       "kind": "lemma",
       "signature": "lemma AnalyticVector.candidateU_eq_expOrbit {T : UnboundedOperator H} (t : \u2102) {x : H} (o : AnalyticOrbit T x) (hx : AnalyticVector T x) : AnalyticVector.candidateU t hx = o.expOrbit t",
       "hash": "ce5605b76321c5af"
     },
     "AnalyticVector.candidateU_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 3096,
+      "line": 3098,
       "kind": "lemma",
       "signature": "@[simp] lemma AnalyticVector.candidateU_zero {T : UnboundedOperator H} {x : H} (hx : AnalyticVector T x) : AnalyticVector.candidateU 0 hx = x",
       "hash": "95b1dfa84ae35d73"
     },
     "AnalyticVector.candidateU_smul": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 3119,
+      "line": 3121,
       "kind": "lemma",
       "signature": "lemma AnalyticVector.candidateU_smul {T : UnboundedOperator H} (t : \u2102) (c : \u2102) {x : H} (o : AnalyticOrbit T x) (ht : \u2016t\u2016 < o.radius) : AnalyticVector.candidateU t (AnalyticVector.smul c \u27e8o\u27e9 : AnalyticVector T (c \u2022 x)) = c \u2022 AnalyticVector.candidateU t (\u27e8o\u27e9 : AnalyticVector T x)",
       "hash": "d0ecd42cd13cc031"
     },
     "AnalyticVector.candidateU_add": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 3150,
+      "line": 3152,
       "kind": "lemma",
       "signature": "lemma AnalyticVector.candidateU_add {T : UnboundedOperator H} (t : \u2102) {x y : H} (a : AnalyticOrbit T x) (b : AnalyticOrbit T y) (ha : \u2016t\u2016 < a.radius) (hb : \u2016t\u2016 < b.radius) : AnalyticVector.candidateU t (AnalyticVector.add \u27e8a\u27e9 \u27e8b\u27e9 : AnalyticVector T (x + y)) = AnalyticVector.candidateU t (\u27e8a\u27e9 : AnalyticVector T x) + AnalyticVector.candidateU t (\u27e8b\u27e9 : AnalyticVector T y)",
       "hash": "696c49c4a924df77"
     },
     "AnalyticVector.candidateU_norm_le_at_half_radius": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 3191,
+      "line": 3193,
       "kind": "lemma",
       "signature": "lemma AnalyticVector.candidateU_norm_le_at_half_radius {T : UnboundedOperator H} (t : \u2102) {x : H} (o : AnalyticOrbit T x) (ht : \u2016t\u2016 \u2264 o.radius / 2) : \u2016AnalyticVector.candidateU t (\u27e8o\u27e9 : AnalyticVector T x)\u2016 \u2264 \u2211' n : \u2115, \u2016o.seq n\u2016 * (o.radius / 2) ^ n / (Nat.factorial n : \u211d)",
       "hash": "f66d6707507c7e98"
     },
     "AnalyticVector.candidateU_zero_vector": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 3215,
+      "line": 3217,
       "kind": "lemma",
       "signature": "@[simp] lemma AnalyticVector.candidateU_zero_vector {T : UnboundedOperator H} (t : \u2102) (h0 : AnalyticVector T (0 : H)) : AnalyticVector.candidateU t h0 = 0",
       "hash": "f5def3dae43aaea5"
     },
     "AnalyticVector.continuousOn_candidateU_on_ball": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 3243,
+      "line": 3245,
       "kind": "lemma",
       "signature": "lemma AnalyticVector.continuousOn_candidateU_on_ball {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) : ContinuousOn (fun t : \u2102 => AnalyticVector.candidateU t (\u27e8o\u27e9 : AnalyticVector T x)) (Metric.ball (0 : \u2102) o.radius)",
       "hash": "9525890ead586918"
     },
     "AnalyticVector.hasDerivAt_candidateU": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 3282,
+      "line": 3284,
       "kind": "lemma",
       "signature": "lemma AnalyticVector.hasDerivAt_candidateU {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (t : \u2102) (ht : \u2016t\u2016 < o.radius / 2) : HasDerivAt (fun s : \u2102 => AnalyticVector.candidateU s (\u27e8o\u27e9 : AnalyticVector T x)) ((o.shift).expOrbit t) t",
       "hash": "048f6acaf9a49b6f"
     },
     "AnalyticVector.candidateU_on_submodule": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 3313,
+      "line": 3315,
       "kind": "def",
       "signature": "noncomputable def AnalyticVector.candidateU_on_submodule {T : UnboundedOperator H} (t : \u2102) (x : analyticSubmodule T) : H",
       "hash": "30544bc5199920e3"
     },
     "AnalyticVector.candidateU_on_submodule_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 3327,
+      "line": 3329,
       "kind": "lemma",
       "signature": "@[simp] lemma AnalyticVector.candidateU_on_submodule_zero {T : UnboundedOperator H} (x : analyticSubmodule T) : AnalyticVector.candidateU_on_submodule 0 x = x.val",
       "hash": "bcb4c97ae97c05bd"
     },
     "AnalyticVector.candidateU_on_submodule_zero_vector": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 3351,
+      "line": 3353,
       "kind": "lemma",
       "signature": "@[simp] lemma AnalyticVector.candidateU_on_submodule_zero_vector {T : UnboundedOperator H} (t : \u2102) : AnalyticVector.candidateU_on_submodule t (0 : analyticSubmodule T) = 0",
       "hash": "f7f48a39fd2376bd"
     },
     "AnalyticVector.candidateU_on_submodule_smul": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 3378,
+      "line": 3380,
       "kind": "lemma",
       "signature": "lemma AnalyticVector.candidateU_on_submodule_smul {T : UnboundedOperator H} (t : \u2102) (c : \u2102) {x : H} (o : AnalyticOrbit T x) (ht : \u2016t\u2016 < o.radius) (hx : x \u2208 analyticSubmodule T) (hcx : c \u2022 x \u2208 analyticSubmodule T) : AnalyticVector.candidateU_on_submodule t \u27e8c \u2022 x, hcx\u27e9 = c \u2022 AnalyticVector.candidateU_on_submodule t \u27e8x, hx\u27e9",
       "hash": "e4bcb5a73075d8ae"
     },
     "AnalyticVector.candidateU_on_submodule_add": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 3404,
+      "line": 3406,
       "kind": "lemma",
       "signature": "lemma AnalyticVector.candidateU_on_submodule_add {T : UnboundedOperator H} (t : \u2102) {x y : H} (a : AnalyticOrbit T x) (b : AnalyticOrbit T y) (ha : \u2016t\u2016 < a.radius) (hb : \u2016t\u2016 < b.radius) (hx : x \u2208 analyticSubmodule T) (hy : y \u2208 analyticSubmodule T) (hxy : x + y \u2208 analyticSubmodule T) : AnalyticVector.candidateU_on_submodule t \u27e8x + y, hxy\u27e9 = AnalyticVector.candidateU_on_submodule t \u27e8x, hx\u27e9 + AnalyticVector.candidateU_on_submodule t \u27e8y, hy\u27e9",
       "hash": "3668ce5013abfc05"
     },
     "AnalyticVector.candidateU_on_submodule_smul_of_uniform": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 3438,
+      "line": 3440,
       "kind": "lemma",
       "signature": "lemma AnalyticVector.candidateU_on_submodule_smul_of_uniform {T : UnboundedOperator H} {R : \u211d} (hR : 0 < R) (t : \u2102) (htR : \u2016t\u2016 < R) (c : \u2102) {x : H} (hx : x \u2208 uniformAnalyticSubmodule T R hR) : AnalyticVector.candidateU_on_submodule t \u27e8c \u2022 x, uniformAnalyticSubmodule_le_analyticSubmodule T hR (uniformAnalyticVectorSet_smul_mem c hx)\u27e9 = c \u2022 AnalyticVector.candidateU_on_submodule t \u27e8x, uniformAnalyticSubmodule_le_analyticSubmodule T hR hx\u27e9",
       "hash": "472ae958c6efdc42"
     },
     "AnalyticVector.candidateU_on_submodule_add_of_uniform": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 3464,
+      "line": 3466,
       "kind": "lemma",
       "signature": "lemma AnalyticVector.candidateU_on_submodule_add_of_uniform {T : UnboundedOperator H} {R : \u211d} (hR : 0 < R) (t : \u2102) (htR : \u2016t\u2016 < R) {x y : H} (hx : x \u2208 uniformAnalyticSubmodule T R hR) (hy : y \u2208 uniformAnalyticSubmodule T R hR) : AnalyticVector.candidateU_on_submodule t \u27e8x + y, uniformAnalyticSubmodule_le_analyticSubmodule T hR (uniformAnalyticVectorSet_add_mem hx hy)\u27e9 = AnalyticVector.candidateU_on_submodule t \u27e8x, uniformAnalyticSubmodule_le_analyticSubmodule T hR hx\u27e9 + AnalyticVector.candidateU",
       "hash": "20c849021ea8b66b"
     },
     "AnalyticVector.candidateU_LinearMap": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 3502,
+      "line": 3504,
       "kind": "def",
       "signature": "noncomputable def AnalyticVector.candidateU_LinearMap {T : UnboundedOperator H} {R : \u211d} (hR : 0 < R) (t : \u2102) (htR : \u2016t\u2016 < R) : uniformAnalyticSubmodule T R hR \u2192\u2097[\u2102] H where toFun x",
       "hash": "cbbb5a66022a69b4"
     },
     "AnalyticVector.candidateU_LinearMap_eq_expOrbit": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 3527,
+      "line": 3529,
       "kind": "lemma",
       "signature": "lemma AnalyticVector.candidateU_LinearMap_eq_expOrbit {T : UnboundedOperator H} {R : \u211d} (hR : 0 < R) (t : \u2102) (htR : \u2016t\u2016 < R) {x : H} (hx : x \u2208 uniformAnalyticSubmodule T R hR) (o : AnalyticOrbit T x) : AnalyticVector.candidateU_LinearMap hR t htR \u27e8x, hx\u27e9 = o.expOrbit t",
       "hash": "8a8dc1c93aa323b8"
     },
     "AnalyticVector.candidateU_LinearMap_apply_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 3558,
+      "line": 3560,
       "kind": "lemma",
       "signature": "@[simp] lemma AnalyticVector.candidateU_LinearMap_apply_zero {T : UnboundedOperator H} {R : \u211d} (hR : 0 < R) (htR : \u2016(0 : \u2102)\u2016 < R) {x : H} (hx : x \u2208 uniformAnalyticSubmodule T R hR) : AnalyticVector.candidateU_LinearMap hR 0 htR \u27e8x, hx\u27e9 = x",
       "hash": "093e6e7e7593f6c4"
     },
     "AnalyticVector.candidateU_LinearMap_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 3585,
+      "line": 3587,
       "kind": "lemma",
       "signature": "lemma AnalyticVector.candidateU_LinearMap_zero {T : UnboundedOperator H} {R : \u211d} (hR : 0 < R) (htR : \u2016(0 : \u2102)\u2016 < R) : AnalyticVector.candidateU_LinearMap (T",
       "hash": "6d432c07d443bbbe"
     },
     "uniformAnalyticSubmodule_le_of_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 3614,
+      "line": 3616,
       "kind": "lemma",
       "signature": "lemma uniformAnalyticSubmodule_le_of_le {T : UnboundedOperator H} {R\u2081 R\u2082 : \u211d} (hR\u2081 : 0 < R\u2081) (hR\u2082 : 0 < R\u2082) (h : R\u2082 \u2264 R\u2081) : uniformAnalyticSubmodule T R\u2081 hR\u2081 \u2264 uniformAnalyticSubmodule T R\u2082 hR\u2082",
       "hash": "d9ba7595dc9af8b1"
     },
     "analyticVectorSet_subset_iUnion_uniform": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 3641,
+      "line": 3643,
       "kind": "lemma",
       "signature": "lemma analyticVectorSet_subset_iUnion_uniform (T : UnboundedOperator H) : analyticVectorSet T \u2286 \u22c3 R \u2208 Set.Ioi (0 : \u211d), uniformAnalyticVectorSet T R",
       "hash": "60f9cbecad7e58a2"
     },
     "dense_iUnion_uniform_of_dense_analytic": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 3669,
+      "line": 3671,
       "kind": "lemma",
       "signature": "lemma dense_iUnion_uniform_of_dense_analytic {T : UnboundedOperator H} (hd : HasDenseAnalyticVectors T) : Dense (\u22c3 R \u2208 Set.Ioi (0 : \u211d), uniformAnalyticVectorSet T R)",
       "hash": "0a9577790d24ff99"
     },
     "candidateU_LinearMap_compatible": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 3698,
+      "line": 3700,
       "kind": "lemma",
       "signature": "lemma candidateU_LinearMap_compatible {T : UnboundedOperator H} {R\u2081 R\u2082 : \u211d} (hR\u2081 : 0 < R\u2081) (hR\u2082 : 0 < R\u2082) (h : R\u2082 \u2264 R\u2081) (t : \u2102) (htR\u2082 : \u2016t\u2016 < R\u2082) {x : H} (hx\u2081 : x \u2208 uniformAnalyticSubmodule T R\u2081 hR\u2081) : AnalyticVector.candidateU_LinearMap hR\u2082 t htR\u2082 \u27e8x, uniformAnalyticSubmodule_le_of_le hR\u2081 hR\u2082 h hx\u2081\u27e9 = AnalyticVector.candidateU_LinearMap hR\u2081 t (lt_of_lt_of_le htR\u2082 h) \u27e8x, hx\u2081\u27e9",
       "hash": "5a640af4fdbcfbe1"
     },
     "candidateU_LinearMap_apply_norm_le_via_orbit": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 3734,
+      "line": 3736,
       "kind": "lemma",
       "signature": "lemma candidateU_LinearMap_apply_norm_le_via_orbit {T : UnboundedOperator H} {R : \u211d} (hR : 0 < R) (t : \u2102) (ht : \u2016t\u2016 < R) {x : H} (hx : x \u2208 uniformAnalyticSubmodule T R hR) (o : AnalyticOrbit T x) (ho : \u2016t\u2016 \u2264 o.radius / 2) : \u2016AnalyticVector.candidateU_LinearMap hR t ht \u27e8x, hx\u27e9\u2016 \u2264 \u2211' n : \u2115, \u2016o.seq n\u2016 * (o.radius / 2) ^ n / (Nat.factorial n : \u211d)",
       "hash": "e1fdc933367a4fae"
     },
     "range_candidateU_LinearMap_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 3763,
+      "line": 3765,
       "kind": "lemma",
       "signature": "lemma range_candidateU_LinearMap_zero {T : UnboundedOperator H} {R : \u211d} (hR : 0 < R) (htR : \u2016(0 : \u2102)\u2016 < R) : LinearMap.range (AnalyticVector.candidateU_LinearMap (T",
       "hash": "9b554f5789721102"
     },
     "ker_candidateU_LinearMap_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 3787,
+      "line": 3789,
       "kind": "lemma",
       "signature": "lemma ker_candidateU_LinearMap_zero {T : UnboundedOperator H} {R : \u211d} (hR : 0 < R) (htR : \u2016(0 : \u2102)\u2016 < R) : LinearMap.ker (AnalyticVector.candidateU_LinearMap (T",
       "hash": "249905dbf55c6b74"
     },
     "candidateU_LinearMap_zero_injective": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 3807,
+      "line": 3809,
       "kind": "lemma",
       "signature": "lemma candidateU_LinearMap_zero_injective {T : UnboundedOperator H} {R : \u211d} (hR : 0 < R) (htR : \u2016(0 : \u2102)\u2016 < R) : Function.Injective (AnalyticVector.candidateU_LinearMap (T",
       "hash": "2cc13d98933f078f"
     },
     "exists_uniformAnalyticSubmodule_le_both": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 3837,
+      "line": 3839,
       "kind": "lemma",
       "signature": "lemma exists_uniformAnalyticSubmodule_le_both {T : UnboundedOperator H} {R\u2081 R\u2082 : \u211d} (hR\u2081 : 0 < R\u2081) (hR\u2082 : 0 < R\u2082) : \u2203 (R : \u211d) (hR : 0 < R), R \u2264 R\u2081 \u2227 R \u2264 R\u2082 \u2227 uniformAnalyticSubmodule T R\u2081 hR\u2081 \u2264 uniformAnalyticSubmodule T R hR \u2227 uniformAnalyticSubmodule T R\u2082 hR\u2082 \u2264 uniformAnalyticSubmodule T R hR",
       "hash": "83c246b5505305c3"
     },
     "uniformAnalyticVectorSet_subset_analyticVectorSet": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 3868,
+      "line": 3870,
       "kind": "lemma",
       "signature": "lemma uniformAnalyticVectorSet_subset_analyticVectorSet {T : UnboundedOperator H} {R : \u211d} (hR : 0 < R) : uniformAnalyticVectorSet T R \u2286 analyticVectorSet T",
       "hash": "9ee7f2297e1d39a6"
     },
     "iUnion_uniformAnalyticVectorSet_subset": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 3885,
+      "line": 3887,
       "kind": "lemma",
       "signature": "lemma iUnion_uniformAnalyticVectorSet_subset (T : UnboundedOperator H) : (\u22c3 R \u2208 Set.Ioi (0 : \u211d), uniformAnalyticVectorSet T R) \u2286 analyticVectorSet T",
       "hash": "d730e0e1c13612d5"
     },
     "analyticVectorSet_eq_iUnion_uniform": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 3909,
+      "line": 3911,
       "kind": "lemma",
       "signature": "lemma analyticVectorSet_eq_iUnion_uniform (T : UnboundedOperator H) : analyticVectorSet T = \u22c3 R \u2208 Set.Ioi (0 : \u211d), uniformAnalyticVectorSet T R",
       "hash": "ae4be1233d6b6372"
     },
     "uniformAnalyticSubmodule_coe": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 3925,
+      "line": 3927,
       "kind": "lemma",
       "signature": "@[simp] lemma uniformAnalyticSubmodule_coe (T : UnboundedOperator H) {R : \u211d} (hR : 0 < R) : (uniformAnalyticSubmodule T R hR : Set H) = uniformAnalyticVectorSet T R",
       "hash": "caee41699bd8513e"
     },
     "uniformAnalyticSubmodule_proof_irrelevance": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 3948,
+      "line": 3950,
       "kind": "lemma",
       "signature": "lemma uniformAnalyticSubmodule_proof_irrelevance (T : UnboundedOperator H) {R : \u211d} (hR hR' : 0 < R) : uniformAnalyticSubmodule T R hR = uniformAnalyticSubmodule T R hR'",
       "hash": "f5618af7849285b4"
     },
     "continuous_candidateU_LinearMap_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 3969,
+      "line": 3971,
       "kind": "lemma",
       "signature": "lemma continuous_candidateU_LinearMap_zero {T : UnboundedOperator H} {R : \u211d} (hR : 0 < R) (htR : \u2016(0 : \u2102)\u2016 < R) : Continuous (AnalyticVector.candidateU_LinearMap (T",
       "hash": "d36acd7e095f1645"
     },
     "candidateU_LinearMap_factor_inclusion": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 3995,
+      "line": 3997,
       "kind": "lemma",
       "signature": "lemma candidateU_LinearMap_factor_inclusion {T : UnboundedOperator H} {R\u2081 R\u2082 : \u211d} (hR\u2081 : 0 < R\u2081) (hR\u2082 : 0 < R\u2082) (h : R\u2082 \u2264 R\u2081) (t : \u2102) (htR\u2082 : \u2016t\u2016 < R\u2082) : (AnalyticVector.candidateU_LinearMap hR\u2082 t htR\u2082).comp (Submodule.inclusion (uniformAnalyticSubmodule_le_of_le (T",
       "hash": "9959a68f594b5a54"
     },
     "candidateU_LinearMap_apply_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 4024,
+      "line": 4026,
       "kind": "lemma",
       "signature": "@[simp] lemma candidateU_LinearMap_apply_eq {T : UnboundedOperator H} {R : \u211d} (hR : 0 < R) (t : \u2102) (htR : \u2016t\u2016 < R) {x : H} (hx : x \u2208 uniformAnalyticSubmodule T R hR) : AnalyticVector.candidateU_LinearMap hR t htR \u27e8x, hx\u27e9 = AnalyticVector.candidateU_on_submodule t \u27e8x, uniformAnalyticSubmodule_le_analyticSubmodule T hR hx\u27e9",
       "hash": "f1edc7f05f67bcd0"
     },
     "AnalyticOrbit.inner_seq_shift": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 4064,
+      "line": 4066,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.inner_seq_shift {T : UnboundedOperator H} (hsym : T.IsSymmetric) {x : H} (o : AnalyticOrbit T x) (n m : \u2115) : @inner \u2102 H _ (o.seq n) (o.seq m) = @inner \u2102 H _ x (o.seq (n + m))",
       "hash": "9f7e88817b456c82"
     },
     "AnalyticOrbit.inner_seq_eq_of_add_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 4108,
+      "line": 4110,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.inner_seq_eq_of_add_eq {T : UnboundedOperator H} (hsym : T.IsSymmetric) {x : H} (o : AnalyticOrbit T x) {n\u2081 m\u2081 n\u2082 m\u2082 : \u2115} (h : n\u2081 + m\u2081 = n\u2082 + m\u2082) : @inner \u2102 H _ (o.seq n\u2081) (o.seq m\u2081) = @inner \u2102 H _ (o.seq n\u2082) (o.seq m\u2082)",
       "hash": "8247e948ba303a48"
     },
     "AnalyticOrbit.inner_seq_self_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 4137,
+      "line": 4139,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.inner_seq_self_eq {T : UnboundedOperator H} (hsym : T.IsSymmetric) {x : H} (o : AnalyticOrbit T x) (n : \u2115) : @inner \u2102 H _ (o.seq n) (o.seq n) = @inner \u2102 H _ x (o.seq (2 * n))",
       "hash": "d1eaab21ed9f7c95"
     },
     "AnalyticOrbit.norm_sq_seq_eq_re_inner_shift": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 4163,
+      "line": 4165,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.norm_sq_seq_eq_re_inner_shift {T : UnboundedOperator H} (hsym : T.IsSymmetric) {x : H} (o : AnalyticOrbit T x) (n : \u2115) : \u2016o.seq n\u2016 ^ 2 = (@inner \u2102 H _ x (o.seq (2 * n))).re",
       "hash": "b4b5b247d4ead80b"
     },
     "AnalyticOrbit.im_inner_x_seq_two_n_eq_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 4192,
+      "line": 4194,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.im_inner_x_seq_two_n_eq_zero {T : UnboundedOperator H} (hsym : T.IsSymmetric) {x : H} (o : AnalyticOrbit T x) (n : \u2115) : (@inner \u2102 H _ x (o.seq (2 * n))).im = 0",
       "hash": "b3f77314a0a6140b"
     },
     "AnalyticOrbit.inner_x_seq_two_n_eq_norm_sq": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 4222,
+      "line": 4224,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.inner_x_seq_two_n_eq_norm_sq {T : UnboundedOperator H} (hsym : T.IsSymmetric) {x : H} (o : AnalyticOrbit T x) (n : \u2115) : @inner \u2102 H _ x (o.seq (2 * n)) = ((\u2016o.seq n\u2016 ^ 2 : \u211d) : \u2102)",
       "hash": "9c09a6e0c8abb66c"
     },
     "AnalyticOrbit.re_inner_x_seq_two_n_nonneg": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 4251,
+      "line": 4253,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.re_inner_x_seq_two_n_nonneg {T : UnboundedOperator H} (hsym : T.IsSymmetric) {x : H} (o : AnalyticOrbit T x) (n : \u2115) : 0 \u2264 (@inner \u2102 H _ x (o.seq (2 * n))).re",
       "hash": "a5608d43859123f5"
     },
     "AnalyticOrbit.inner_sum_smul_seq_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 4280,
+      "line": 4282,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.inner_sum_smul_seq_eq {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (a : \u2115 \u2192 \u2102) (N : \u2115) (y : H) : @inner \u2102 H _ (\u2211 n \u2208 Finset.range N, a n \u2022 o.seq n) y = \u2211 n \u2208 Finset.range N, starRingEnd \u2102 (a n) * @inner \u2102 H _ (o.seq n) y",
       "hash": "71dc0950d68551ff"
     },
     "AnalyticOrbit.inner_seq_sum_smul_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 4302,
+      "line": 4304,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.inner_seq_sum_smul_eq {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (y : H) (a : \u2115 \u2192 \u2102) (N : \u2115) : @inner \u2102 H _ y (\u2211 n \u2208 Finset.range N, a n \u2022 o.seq n) = \u2211 n \u2208 Finset.range N, a n * @inner \u2102 H _ y (o.seq n)",
       "hash": "9cc7cee1d7fad2f2"
     },
     "AnalyticOrbit.inner_sum_smul_seq_sum_smul_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 4339,
+      "line": 4341,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.inner_sum_smul_seq_sum_smul_eq {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (a b : \u2115 \u2192 \u2102) (N M : \u2115) : @inner \u2102 H _ (\u2211 n \u2208 Finset.range N, a n \u2022 o.seq n) (\u2211 m \u2208 Finset.range M, b m \u2022 o.seq m) = \u2211 n \u2208 Finset.range N, \u2211 m \u2208 Finset.range M, starRingEnd \u2102 (a n) * b m * @inner \u2102 H _ (o.seq n) (o.seq m)",
       "hash": "bc6860e983992a0a"
     },
     "AnalyticOrbit.inner_sum_smul_seq_sum_smul_eq_shifted": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 4379,
+      "line": 4381,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.inner_sum_smul_seq_sum_smul_eq_shifted {T : UnboundedOperator H} (hsym : T.IsSymmetric) {x : H} (o : AnalyticOrbit T x) (a b : \u2115 \u2192 \u2102) (N M : \u2115) : @inner \u2102 H _ (\u2211 n \u2208 Finset.range N, a n \u2022 o.seq n) (\u2211 m \u2208 Finset.range M, b m \u2022 o.seq m) = \u2211 n \u2208 Finset.range N, \u2211 m \u2208 Finset.range M, starRingEnd \u2102 (a n) * b m * @inner \u2102 H _ x (o.seq (n + m))",
       "hash": "340c6ecedf44d5e6"
     },
     "AnalyticOrbit.norm_sq_sum_smul_seq_eq_collapsed": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 4422,
+      "line": 4424,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.norm_sq_sum_smul_seq_eq_collapsed {T : UnboundedOperator H} (hsym : T.IsSymmetric) {x : H} (o : AnalyticOrbit T x) (a : \u2115 \u2192 \u2102) (N : \u2115) : (((\u2016\u2211 n \u2208 Finset.range N, a n \u2022 o.seq n\u2016 : \u211d) : \u2102)) ^ 2 = \u2211 n \u2208 Finset.range N, \u2211 m \u2208 Finset.range N, starRingEnd \u2102 (a n) * a m * @inner \u2102 H _ x (o.seq (n + m))",
       "hash": "acacebc1ab7e6055"
     },
     "AnalyticOrbit.norm_sq_sum_smul_seq_eq_re_collapsed": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 4454,
+      "line": 4456,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.norm_sq_sum_smul_seq_eq_re_collapsed {T : UnboundedOperator H} (hsym : T.IsSymmetric) {x : H} (o : AnalyticOrbit T x) (a : \u2115 \u2192 \u2102) (N : \u2115) : \u2016\u2211 n \u2208 Finset.range N, a n \u2022 o.seq n\u2016 ^ 2 = (\u2211 n \u2208 Finset.range N, \u2211 m \u2208 Finset.range N, starRingEnd \u2102 (a n) * a m * @inner \u2102 H _ x (o.seq (n + m))).re",
       "hash": "021b460ff143b10a"
     },
     "AnalyticOrbit.norm_sq_partialSum_one": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 4486,
+      "line": 4488,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.norm_sq_partialSum_one {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (a : \u2115 \u2192 \u2102) : \u2016\u2211 n \u2208 Finset.range 1, a n \u2022 o.seq n\u2016 ^ 2 = \u2016a 0\u2016 ^ 2 * \u2016x\u2016 ^ 2",
       "hash": "95bccf5a46085a2a"
     },
     "AnalyticOrbit.im_inner_x_seq_eq_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 4515,
+      "line": 4517,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.im_inner_x_seq_eq_zero {T : UnboundedOperator H} (hsym : T.IsSymmetric) {x : H} (o : AnalyticOrbit T x) (n : \u2115) : (@inner \u2102 H _ x (o.seq n)).im = 0",
       "hash": "3fe3a357bb40cd9e"
     },
     "AnalyticOrbit.inner_x_seq_eq_ofReal_re": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 4558,
+      "line": 4560,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.inner_x_seq_eq_ofReal_re {T : UnboundedOperator H} (hsym : T.IsSymmetric) {x : H} (o : AnalyticOrbit T x) (n : \u2115) : @inner \u2102 H _ x (o.seq n) = (((@inner \u2102 H _ x (o.seq n)).re : \u211d) : \u2102)",
       "hash": "e5a1293d728a2c63"
     },
     "AnalyticOrbit.norm_sq_partialSum_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 4576,
+      "line": 4578,
       "kind": "lemma",
       "signature": "@[simp] lemma AnalyticOrbit.norm_sq_partialSum_zero {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (a : \u2115 \u2192 \u2102) : \u2016\u2211 n \u2208 Finset.range 0, a n \u2022 o.seq n\u2016 ^ 2 = 0",
       "hash": "296cb3ee81884f0a"
     },
     "AnalyticOrbit.im_inner_seq_seq_eq_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 4598,
+      "line": 4600,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.im_inner_seq_seq_eq_zero {T : UnboundedOperator H} (hsym : T.IsSymmetric) {x : H} (o : AnalyticOrbit T x) (n m : \u2115) : (@inner \u2102 H _ (o.seq n) (o.seq m)).im = 0",
       "hash": "6a880735d31b2fcc"
     },
     "AnalyticOrbit.inner_seq_seq_eq_ofReal_re": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 4626,
+      "line": 4628,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.inner_seq_seq_eq_ofReal_re {T : UnboundedOperator H} (hsym : T.IsSymmetric) {x : H} (o : AnalyticOrbit T x) (n m : \u2115) : @inner \u2102 H _ (o.seq n) (o.seq m) = (((@inner \u2102 H _ (o.seq n) (o.seq m)).re : \u211d) : \u2102)",
       "hash": "1c1b907c3bd29547"
     },
     "AnalyticOrbit.inner_sum_smul_seq_sum_smul_eq_shifted_ofReal": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 4654,
+      "line": 4656,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.inner_sum_smul_seq_sum_smul_eq_shifted_ofReal {T : UnboundedOperator H} (hsym : T.IsSymmetric) {x : H} (o : AnalyticOrbit T x) (a b : \u2115 \u2192 \u2102) (N M : \u2115) : @inner \u2102 H _ (\u2211 n \u2208 Finset.range N, a n \u2022 o.seq n) (\u2211 m \u2208 Finset.range M, b m \u2022 o.seq m) = \u2211 n \u2208 Finset.range N, \u2211 m \u2208 Finset.range M, starRingEnd \u2102 (a n) * b m * (((@inner \u2102 H _ x (o.seq (n + m))).re : \u211d) : \u2102)",
       "hash": "a2acb68522657a3e"
     },
     "AnalyticOrbit.re_inner_sum_smul_seq_sum_smul": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 4695,
+      "line": 4697,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.re_inner_sum_smul_seq_sum_smul {T : UnboundedOperator H} (hsym : T.IsSymmetric) {x : H} (o : AnalyticOrbit T x) (a b : \u2115 \u2192 \u2102) (N M : \u2115) : (@inner \u2102 H _ (\u2211 n \u2208 Finset.range N, a n \u2022 o.seq n) (\u2211 m \u2208 Finset.range M, b m \u2022 o.seq m)).re = \u2211 n \u2208 Finset.range N, \u2211 m \u2208 Finset.range M, (starRingEnd \u2102 (a n) * b m).re * (@inner \u2102 H _ x (o.seq (n + m))).re",
       "hash": "a1a663b89ee61cec"
     },
     "AnalyticOrbit.norm_sq_sum_smul_seq_eq_real": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 4738,
+      "line": 4740,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.norm_sq_sum_smul_seq_eq_real {T : UnboundedOperator H} (hsym : T.IsSymmetric) {x : H} (o : AnalyticOrbit T x) (a : \u2115 \u2192 \u2102) (N : \u2115) : \u2016\u2211 n \u2208 Finset.range N, a n \u2022 o.seq n\u2016 ^ 2 = \u2211 n \u2208 Finset.range N, \u2211 m \u2208 Finset.range N, (starRingEnd \u2102 (a n) * a m).re * (@inner \u2102 H _ x (o.seq (n + m))).re",
       "hash": "12d40fba93549985"
     },
     "AnalyticOrbit.diagonal_partialSum_terms_nonneg": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 4773,
+      "line": 4775,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.diagonal_partialSum_terms_nonneg {T : UnboundedOperator H} (hsym : T.IsSymmetric) {x : H} (o : AnalyticOrbit T x) (a : \u2115 \u2192 \u2102) (N : \u2115) : 0 \u2264 \u2211 n \u2208 Finset.range N, (starRingEnd \u2102 (a n) * a n).re * (@inner \u2102 H _ x (o.seq (2 * n))).re",
       "hash": "42a293bee4840c5f"
     },
     "AnalyticOrbit.diagonal_partialSum_sum_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 4810,
+      "line": 4812,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.diagonal_partialSum_sum_eq {T : UnboundedOperator H} (hsym : T.IsSymmetric) {x : H} (o : AnalyticOrbit T x) (a : \u2115 \u2192 \u2102) (N : \u2115) : \u2211 n \u2208 Finset.range N, (starRingEnd \u2102 (a n) * a n).re * (@inner \u2102 H _ x (o.seq (2 * n))).re = \u2211 n \u2208 Finset.range N, \u2016a n\u2016 ^ 2 * \u2016o.seq n\u2016 ^ 2",
       "hash": "69ef38420b908cff"
     },
     "AnalyticOrbit.offdiagonal_pair_symmetric": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 4849,
+      "line": 4851,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.offdiagonal_pair_symmetric {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (a : \u2115 \u2192 \u2102) (n m : \u2115) : (starRingEnd \u2102 (a n) * a m).re * (@inner \u2102 H _ x (o.seq (n + m))).re = (starRingEnd \u2102 (a m) * a n).re * (@inner \u2102 H _ x (o.seq (m + n))).re",
       "hash": "ca9a17134f95d474"
     },
     "AnalyticOrbit.bilinear_sum_swap_invariant": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 4883,
+      "line": 4885,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.bilinear_sum_swap_invariant {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (a : \u2115 \u2192 \u2102) (N : \u2115) : (\u2211 n \u2208 Finset.range N, \u2211 m \u2208 Finset.range N, (starRingEnd \u2102 (a n) * a m).re * (@inner \u2102 H _ x (o.seq (n + m))).re) = (\u2211 n \u2208 Finset.range N, \u2211 m \u2208 Finset.range N, (starRingEnd \u2102 (a m) * a n).re * (@inner \u2102 H _ x (o.seq (m + n))).re)",
       "hash": "ffd471f9d222e9af"
     },
     "AnalyticOrbit.double_sum_diagonal_plus_offdiagonal": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 4918,
+      "line": 4920,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.double_sum_diagonal_plus_offdiagonal (N : \u2115) (F : \u2115 \u2192 \u2115 \u2192 \u211d) : (\u2211 n \u2208 Finset.range N, \u2211 m \u2208 Finset.range N, F n m) = (\u2211 n \u2208 Finset.range N, F n n) + (\u2211 n \u2208 Finset.range N, \u2211 m \u2208 (Finset.range N).erase n, F n m)",
       "hash": "dd71b5f9d3b042c1"
     },
     "AnalyticOrbit.bilinear_sum_decomposition": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 4957,
+      "line": 4959,
       "kind": "lemma",
       "signature": "lemma AnalyticOrbit.bilinear_sum_decomposition {T : UnboundedOperator H} (hsym : T.IsSymmetric) {x : H} (o : AnalyticOrbit T x) (a : \u2115 \u2192 \u2102) (N : \u2115) : (\u2211 n \u2208 Finset.range N, \u2211 m \u2208 Finset.range N, (starRingEnd \u2102 (a n) * a m).re * (@inner \u2102 H _ x (o.seq (n + m))).re) = (\u2211 n \u2208 Finset.range N, \u2016a n\u2016 ^ 2 * \u2016o.seq n\u2016 ^ 2) + (\u2211 n \u2208 Finset.range N, \u2211 m \u2208 (Finset.range N).erase n, (starRingEnd \u2102 (a n) * a m).re * (@inner \u2102 H _ x (o.seq (n + m))).re)",
       "hash": "ba858a2f04db2bd0"
+    },
+    "AnalyticOrbit.offdiagonal_eq_lower_plus_upper": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 5019,
+      "kind": "lemma",
+      "signature": "lemma AnalyticOrbit.offdiagonal_eq_lower_plus_upper (N : \u2115) (F : \u2115 \u2192 \u2115 \u2192 \u211d) : (\u2211 n \u2208 Finset.range N, \u2211 m \u2208 (Finset.range N).erase n, F n m) = (\u2211 n \u2208 Finset.range N, \u2211 m \u2208 (Finset.range N).filter (\u00b7 < n), F n m) + (\u2211 n \u2208 Finset.range N, \u2211 m \u2208 (Finset.range N).filter (n < \u00b7), F n m)",
+      "hash": "c854041b29606892"
+    },
+    "AnalyticOrbit.sum_strictLower_eq_strictUpper": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 5071,
+      "kind": "lemma",
+      "signature": "lemma AnalyticOrbit.sum_strictLower_eq_strictUpper (N : \u2115) (F : \u2115 \u2192 \u2115 \u2192 \u211d) (hF : \u2200 n m, F n m = F m n) : (\u2211 n \u2208 Finset.range N, \u2211 m \u2208 (Finset.range N).filter (\u00b7 < n), F n m) = (\u2211 n \u2208 Finset.range N, \u2211 m \u2208 (Finset.range N).filter (n < \u00b7), F n m)",
+      "hash": "1d156c63072dc80b"
+    },
+    "AnalyticOrbit.offdiagonal_eq_two_mul_strictUpper": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 5108,
+      "kind": "lemma",
+      "signature": "lemma AnalyticOrbit.offdiagonal_eq_two_mul_strictUpper (N : \u2115) (F : \u2115 \u2192 \u2115 \u2192 \u211d) (hF : \u2200 n m, F n m = F m n) : (\u2211 n \u2208 Finset.range N, \u2211 m \u2208 (Finset.range N).erase n, F n m) = 2 * \u2211 n \u2208 Finset.range N, \u2211 m \u2208 (Finset.range N).filter (n < \u00b7), F n m",
+      "hash": "4719d309982cda2e"
+    },
+    "AnalyticOrbit.bilinear_sum_halved_decomposition": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 5138,
+      "kind": "lemma",
+      "signature": "lemma AnalyticOrbit.bilinear_sum_halved_decomposition {T : UnboundedOperator H} (hsym : T.IsSymmetric) {x : H} (o : AnalyticOrbit T x) (a : \u2115 \u2192 \u2102) (N : \u2115) : (\u2211 n \u2208 Finset.range N, \u2211 m \u2208 Finset.range N, (starRingEnd \u2102 (a n) * a m).re * (@inner \u2102 H _ x (o.seq (n + m))).re) = (\u2211 n \u2208 Finset.range N, \u2016a n\u2016 ^ 2 * \u2016o.seq n\u2016 ^ 2) + 2 * (\u2211 n \u2208 Finset.range N, \u2211 m \u2208 (Finset.range N).filter (n < \u00b7), (starRingEnd \u2102 (a n) * a m).re * (@inner \u2102 H _ x (o.seq (n + m))).re)",
+      "hash": "27f118e9ca4bd9fe"
+    },
+    "AnalyticOrbit.norm_sq_sum_smul_seq_eq_halved": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 5181,
+      "kind": "lemma",
+      "signature": "lemma AnalyticOrbit.norm_sq_sum_smul_seq_eq_halved {T : UnboundedOperator H} (hsym : T.IsSymmetric) {x : H} (o : AnalyticOrbit T x) (a : \u2115 \u2192 \u2102) (N : \u2115) : \u2016\u2211 n \u2208 Finset.range N, a n \u2022 o.seq n\u2016 ^ 2 = (\u2211 n \u2208 Finset.range N, \u2016a n\u2016 ^ 2 * \u2016o.seq n\u2016 ^ 2) + 2 * (\u2211 n \u2208 Finset.range N, \u2211 m \u2208 (Finset.range N).filter (n < \u00b7), (starRingEnd \u2102 (a n) * a m).re * (@inner \u2102 H _ x (o.seq (n + m))).re)",
+      "hash": "4f737339e59f7832"
+    },
+    "AnalyticOrbit.expCoeff_conj_mul": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 5220,
+      "kind": "lemma",
+      "signature": "lemma AnalyticOrbit.expCoeff_conj_mul (t : \u211d) (n m : \u2115) : starRingEnd \u2102 ((Complex.I * (t : \u2102)) ^ n / (Nat.factorial n : \u2102)) * ((Complex.I * (t : \u2102)) ^ m / (Nat.factorial m : \u2102)) = (-1 : \u2102) ^ n * (Complex.I * (t : \u2102)) ^ (n + m) / ((Nat.factorial n : \u2102) * (Nat.factorial m : \u2102))",
+      "hash": "e9c0883065e82d4e"
+    },
+    "AnalyticOrbit.expCoeff_conj_mul_re": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 5258,
+      "kind": "lemma",
+      "signature": "lemma AnalyticOrbit.expCoeff_conj_mul_re (t : \u211d) (n m : \u2115) : (starRingEnd \u2102 ((Complex.I * (t : \u2102)) ^ n / (Nat.factorial n : \u2102)) * ((Complex.I * (t : \u2102)) ^ m / (Nat.factorial m : \u2102))).re = ((-1 : \u211d) ^ n * t ^ (n + m) / ((Nat.factorial n : \u211d) * (Nat.factorial m : \u211d))) * (Complex.I ^ (n + m)).re",
+      "hash": "9d4c1e5297030d53"
+    },
+    "AnalyticOrbit.alternating_inv_factorial_sum_eq_zero": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 5301,
+      "kind": "lemma",
+      "signature": "lemma AnalyticOrbit.alternating_inv_factorial_sum_eq_zero (k : \u2115) (hk : k \u2260 0) : \u2211 n \u2208 Finset.range (k + 1), (-1 : \u211d) ^ n / ((Nat.factorial n : \u211d) * (Nat.factorial (k - n) : \u211d)) = 0",
+      "hash": "df27603b0a6fbd31"
+    },
+    "AnalyticOrbit.expCoeff_antidiagonal_sum_eq_zero": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 5363,
+      "kind": "lemma",
+      "signature": "lemma AnalyticOrbit.expCoeff_antidiagonal_sum_eq_zero (t : \u211d) (k : \u2115) (hk : k \u2260 0) : \u2211 n \u2208 Finset.range (k + 1), starRingEnd \u2102 ((Complex.I * (t : \u2102)) ^ n / (Nat.factorial n : \u2102)) * ((Complex.I * (t : \u2102)) ^ (k - n) / (Nat.factorial (k - n) : \u2102)) = 0",
+      "hash": "ada7833c12076c4d"
+    },
+    "AnalyticOrbit.expCoeff_antidiagonal_sum": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 5410,
+      "kind": "lemma",
+      "signature": "lemma AnalyticOrbit.expCoeff_antidiagonal_sum (t : \u211d) (k : \u2115) : \u2211 n \u2208 Finset.range (k + 1), starRingEnd \u2102 ((Complex.I * (t : \u2102)) ^ n / (Nat.factorial n : \u2102)) * ((Complex.I * (t : \u2102)) ^ (k - n) / (Nat.factorial (k - n) : \u2102)) = if k = 0 then 1 else 0",
+      "hash": "3932a29fc146c316"
+    },
+    "AnalyticOrbit.norm_expCoeff": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 5441,
+      "kind": "lemma",
+      "signature": "lemma AnalyticOrbit.norm_expCoeff (t : \u211d) (n : \u2115) : \u2016(Complex.I * (t : \u2102)) ^ n / (Nat.factorial n : \u2102)\u2016 = |t| ^ n / (Nat.factorial n : \u211d)",
+      "hash": "345bc6490a40f2a7"
+    },
+    "AnalyticOrbit.expCoeff_natAntidiagonal_sum": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 5472,
+      "kind": "lemma",
+      "signature": "lemma AnalyticOrbit.expCoeff_natAntidiagonal_sum (t : \u211d) (k : \u2115) : \u2211 p \u2208 Finset.antidiagonal k, starRingEnd \u2102 ((Complex.I * (t : \u2102)) ^ p.1 / (Nat.factorial p.1 : \u2102)) * ((Complex.I * (t : \u2102)) ^ p.2 / (Nat.factorial p.2 : \u2102)) = if k = 0 then 1 else 0",
+      "hash": "f18b7fbe2fd32b73"
+    },
+    "AnalyticOrbit.summable_unitary_smul": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 5504,
+      "kind": "lemma",
+      "signature": "lemma AnalyticOrbit.summable_unitary_smul {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (s : \u211d) (hs : |s| < o.radius) : Summable (fun n : \u2115 => ((Complex.I * (s : \u2102)) ^ n / (Nat.factorial n : \u2102)) \u2022 o.seq n)",
+      "hash": "34c3827831299bb5"
+    },
+    "AnalyticOrbit.inner_x_tsum": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 5535,
+      "kind": "lemma",
+      "signature": "lemma AnalyticOrbit.inner_x_tsum {x : H} {g : \u2115 \u2192 H} (hg : Summable g) : @inner \u2102 H _ x (\u2211' n, g n) = \u2211' n, @inner \u2102 H _ x (g n)",
+      "hash": "d9314aa67878080b"
+    },
+    "AnalyticOrbit.inner_tsum_x": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 5562,
+      "kind": "lemma",
+      "signature": "lemma AnalyticOrbit.inner_tsum_x {x : H} {g : \u2115 \u2192 H} (hg : Summable g) : @inner \u2102 H _ (\u2211' n, g n) x = \u2211' n, @inner \u2102 H _ (g n) x",
+      "hash": "11b4c12bd1637c5c"
+    },
+    "AnalyticOrbit.inner_tsum_tsum": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 5590,
+      "kind": "lemma",
+      "signature": "lemma AnalyticOrbit.inner_tsum_tsum {g : \u2115 \u2192 H} (hg : Summable g) : @inner \u2102 H _ (\u2211' n, g n) (\u2211' m, g m) = \u2211' n, \u2211' m, @inner \u2102 H _ (g n) (g m)",
+      "hash": "c6ac1443adfb6aae"
+    },
+    "AnalyticOrbit.inner_smul_seq_smul_seq": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 5622,
+      "kind": "lemma",
+      "signature": "lemma AnalyticOrbit.inner_smul_seq_smul_seq {T : UnboundedOperator H} (hsym : T.IsSymmetric) {x : H} (o : AnalyticOrbit T x) (a : \u2115 \u2192 \u2102) (n m : \u2115) : @inner \u2102 H _ (a n \u2022 o.seq n) (a m \u2022 o.seq m) = starRingEnd \u2102 (a n) * a m * @inner \u2102 H _ x (o.seq (n + m))",
+      "hash": "4acb409fc27c1d58"
+    },
+    "AnalyticOrbit.summable_norm_unitary_smul": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 5651,
+      "kind": "lemma",
+      "signature": "lemma AnalyticOrbit.summable_norm_unitary_smul {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (s : \u211d) (hs : |s| < o.radius) : Summable (fun n : \u2115 => \u2016((Complex.I * (s : \u2102)) ^ n / (Nat.factorial n : \u2102)) \u2022 o.seq n\u2016)",
+      "hash": "bcb263cfb9e1d990"
+    },
+    "AnalyticOrbit.summable_inner_orbit_prod": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 5689,
+      "kind": "lemma",
+      "signature": "lemma AnalyticOrbit.summable_inner_orbit_prod {g : \u2115 \u2192 H} (hg : Summable (fun n : \u2115 => \u2016g n\u2016)) : Summable (fun p : \u2115 \u00d7 \u2115 => @inner \u2102 H _ (g p.1) (g p.2))",
+      "hash": "8e8cf33dfdf6c87e"
+    },
+    "tsum_tsum_eq_tsum_sum_antidiagonal_complex": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 5721,
+      "kind": "lemma",
+      "signature": "lemma tsum_tsum_eq_tsum_sum_antidiagonal_complex {F : \u2115 \u00d7 \u2115 \u2192 \u2102} (hF : Summable F) : \u2211' n : \u2115, \u2211' m : \u2115, F (n, m) = \u2211' k : \u2115, \u2211 p \u2208 Finset.antidiagonal k, F p",
+      "hash": "559c2953727907e7"
+    },
+    "AnalyticOrbit.inner_self_expOrbit_unitary": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 5759,
+      "kind": "lemma",
+      "signature": "lemma AnalyticOrbit.inner_self_expOrbit_unitary {T : UnboundedOperator H} (hsym : T.IsSymmetric) {x : H} (o : AnalyticOrbit T x) (s : \u211d) (hs : |s| < o.radius) : @inner \u2102 H _ (o.expOrbit (Complex.I * (s : \u2102))) (o.expOrbit (Complex.I * (s : \u2102))) = @inner \u2102 H _ x x",
+      "hash": "7ceb356dd79569bc"
+    },
+    "AnalyticOrbit.norm_expOrbit_unitary": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 5816,
+      "kind": "lemma",
+      "signature": "lemma AnalyticOrbit.norm_expOrbit_unitary {T : UnboundedOperator H} (hsym : T.IsSymmetric) {x : H} (o : AnalyticOrbit T x) (s : \u211d) (hs : |s| < o.radius) : \u2016o.expOrbit (Complex.I * (s : \u2102))\u2016 = \u2016x\u2016",
+      "hash": "75cbc547f7e06cd3"
+    },
+    "AnalyticOrbit.expOrbit_unitary_ne_zero": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 5848,
+      "kind": "lemma",
+      "signature": "lemma AnalyticOrbit.expOrbit_unitary_ne_zero {T : UnboundedOperator H} (hsym : T.IsSymmetric) {x : H} (o : AnalyticOrbit T x) (hx : x \u2260 0) (s : \u211d) (hs : |s| < o.radius) : o.expOrbit (Complex.I * (s : \u2102)) \u2260 0",
+      "hash": "06085167fc20e12f"
+    },
+    "AnalyticOrbit.continuousAt_unitary_orbit": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 5877,
+      "kind": "lemma",
+      "signature": "lemma AnalyticOrbit.continuousAt_unitary_orbit {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (s\u2080 : \u211d) (hs\u2080 : |s\u2080| < o.radius) : ContinuousAt (fun s : \u211d => o.expOrbit (Complex.I * (s : \u2102))) s\u2080",
+      "hash": "e6e1681437d3fb9e"
+    },
+    "AnalyticOrbit.expOrbit_unitary_zero": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 5903,
+      "kind": "lemma",
+      "signature": "@[simp] lemma AnalyticOrbit.expOrbit_unitary_zero {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) : o.expOrbit (Complex.I * ((0 : \u211d) : \u2102)) = x",
+      "hash": "374a61b10a33c867"
+    },
+    "AnalyticOrbit.inner_x_expOrbit_unitary": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 5928,
+      "kind": "lemma",
+      "signature": "lemma AnalyticOrbit.inner_x_expOrbit_unitary {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (s : \u211d) (hs : |s| < o.radius) : @inner \u2102 H _ x (o.expOrbit (Complex.I * (s : \u2102))) = \u2211' n : \u2115, ((Complex.I * (s : \u2102)) ^ n / (Nat.factorial n : \u2102)) * @inner \u2102 H _ x (o.seq n)",
+      "hash": "e243bcca10efda6e"
+    },
+    "closedOp_mem_graph_of_seq_tendsto": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 5960,
+      "kind": "lemma",
+      "signature": "lemma closedOp_mem_graph_of_seq_tendsto {T : UnboundedOperator H} (hT : T.IsClosed) {x : \u2115 \u2192 T.domain} {v w : H} (hv : Filter.Tendsto (fun n => (\u2191(x n) : H)) Filter.atTop (nhds v)) (hw : Filter.Tendsto (fun n => T.toFun (x n)) Filter.atTop (nhds w)) : (v, w) \u2208 (T.graph : Set (H \u00d7 H))",
+      "hash": "4da42125db16a83f"
+    },
+    "AnalyticOrbit.expOrbit_mem_graph_shift": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 5992,
+      "kind": "lemma",
+      "signature": "lemma AnalyticOrbit.expOrbit_mem_graph_shift {T : UnboundedOperator H} (hTc : T.IsClosed) {x : H} (o : AnalyticOrbit T x) (t : \u2102) (ht : \u2016t\u2016 < o.radius) (hts : \u2016t\u2016 < (o.shift).radius) : (o.expOrbit t, (o.shift).expOrbit t) \u2208 (T.graph : Set (H \u00d7 H))",
+      "hash": "61d85304aedd176c"
+    },
+    "AnalyticOrbit.hasDerivAt_expOrbit_eq_T": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 6041,
+      "kind": "lemma",
+      "signature": "lemma AnalyticOrbit.hasDerivAt_expOrbit_eq_T {T : UnboundedOperator H} (hTc : T.IsClosed) {x : H} (o : AnalyticOrbit T x) (t : \u2102) (ht : \u2016t\u2016 < o.radius / 2) : \u2203 (hmem : o.expOrbit t \u2208 T.domain), HasDerivAt o.expOrbit (T.toFun \u27e8o.expOrbit t, hmem\u27e9) t",
+      "hash": "31313e539d968a69"
+    },
+    "expCoeff_add_antidiagonal": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 6086,
+      "kind": "lemma",
+      "signature": "lemma expCoeff_add_antidiagonal (s t : \u2102) (n : \u2115) : (s + t) ^ n / (Nat.factorial n : \u2102) = \u2211 p \u2208 Finset.antidiagonal n, (s ^ p.1 / (Nat.factorial p.1 : \u2102)) * (t ^ p.2 / (Nat.factorial p.2 : \u2102))",
+      "hash": "ccce397db1301932"
+    },
+    "tsum_tsum_eq_tsum_sum_antidiagonal_vec": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 6127,
+      "kind": "lemma",
+      "signature": "lemma tsum_tsum_eq_tsum_sum_antidiagonal_vec {F : \u2115 \u00d7 \u2115 \u2192 H} (hF : Summable F) : \u2211' n : \u2115, \u2211' m : \u2115, F (n, m) = \u2211' k : \u2115, \u2211 p \u2208 Finset.antidiagonal k, F p",
+      "hash": "29e97f42eff4675a"
+    },
+    "expCoeff_add_antidiagonal_real": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 6153,
+      "kind": "lemma",
+      "signature": "lemma expCoeff_add_antidiagonal_real (a b : \u211d) (n : \u2115) : (a + b) ^ n / (Nat.factorial n : \u211d) = \u2211 p \u2208 Finset.antidiagonal n, (a ^ p.1 / (Nat.factorial p.1 : \u211d)) * (b ^ p.2 / (Nat.factorial p.2 : \u211d))",
+      "hash": "ee30f20e422f6abf"
+    },
+    "AnalyticOrbit.summable_norm_pair_orbit": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 6200,
+      "kind": "lemma",
+      "signature": "lemma AnalyticOrbit.summable_norm_pair_orbit {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (s t : \u2102) (hst : \u2016s\u2016 + \u2016t\u2016 < o.radius) : Summable (fun p : \u2115 \u00d7 \u2115 => \u2016((s ^ p.1 / (Nat.factorial p.1 : \u2102)) * (t ^ p.2 / (Nat.factorial p.2 : \u2102))) \u2022 o.seq (p.1 + p.2)\u2016)",
+      "hash": "0dbb2b483e1513a5"
+    },
+    "AnalyticOrbit.expOrbit_add_param_pair": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 6286,
+      "kind": "lemma",
+      "signature": "lemma AnalyticOrbit.expOrbit_add_param_pair {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (s t : \u2102) (hst : \u2016s\u2016 + \u2016t\u2016 < o.radius) : o.expOrbit (s + t) = \u2211' p : \u2115 \u00d7 \u2115, ((s ^ p.1 / (Nat.factorial p.1 : \u2102)) * (t ^ p.2 / (Nat.factorial p.2 : \u2102))) \u2022 o.seq (p.1 + p.2)",
+      "hash": "2c26f5c3df9ebb3c"
+    },
+    "AnalyticOrbit.expOrbit_add_param": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 6338,
+      "kind": "lemma",
+      "signature": "lemma AnalyticOrbit.expOrbit_add_param {T : UnboundedOperator H} {x : H} (o : AnalyticOrbit T x) (s t : \u2102) (hst : \u2016s\u2016 + \u2016t\u2016 < o.radius) : o.expOrbit (s + t) = \u2211' k : \u2115, (s ^ k / (Nat.factorial k : \u2102)) \u2022 o.kthExpOrbit k t",
+      "hash": "29a32b20c392e0eb"
+    },
+    "trivialZeroOperator": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 6376,
+      "kind": "def",
+      "signature": "def trivialZeroOperator : UnboundedOperator H where domain",
+      "hash": "94aeff022e72a84e"
+    },
+    "trivialZeroOperator_toFun": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 6381,
+      "kind": "lemma",
+      "signature": "@[simp] lemma trivialZeroOperator_toFun (v : (trivialZeroOperator (H := H)).domain) : (trivialZeroOperator (H",
+      "hash": "54a390bbf3b73af4"
+    },
+    "trivialZeroOperator_isSymmetric": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 6385,
+      "kind": "lemma",
+      "signature": "lemma trivialZeroOperator_isSymmetric : (trivialZeroOperator (H := H)).IsSymmetric := by intro x y simp /",
+      "hash": "b90dcba7bdad947c"
+    },
+    "trivialZeroOrbit": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 6391,
+      "kind": "def",
+      "signature": "def trivialZeroOrbit (x : H) : AnalyticOrbit (trivialZeroOperator (H := H)) x where seq",
+      "hash": "3b50bb8368b7cd61"
     },
     "UnboundedOperator": {
       "file": "PhysProof/Analysis/UnboundedOperator/Basic.lean",
@@ -5358,378 +5631,378 @@
     },
     "weighted_stepFun_L2_convergence_continuous": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 1907,
+      "line": 1926,
       "kind": "theorem",
       "signature": "theorem weighted_stepFun_L2_convergence_continuous (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (hfc : Continuous f) (N : \u2115) (y : H) (hy : y = (E.proj (Ico (-(N : \u211d)) N)).toClm y) : \u2200 \u03b5 > 0, \u2203 K : \u2115, \u2200 n \u2265 K, \u2200 m \u2265 n, N \u2264 n \u2192 Finset.sum (Finset.range (2 * m * 2^m)) (fun k => let ik",
       "hash": "ac7073bf969d5657"
     },
     "cauchySeq_stepApprox_measurable_fixed": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2137,
+      "line": 2156,
       "kind": "theorem",
       "signature": "private theorem cauchySeq_stepApprox_measurable_fixed (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (hf_meas : Measurable f) (N : \u2115) (y : H) (hy : y = (E.proj (Ico (-(N : \u211d)) N)).toClm y) : CauchySeq (fun k => (stepApprox E f k) y)",
       "hash": "dbd29e687b649ae5"
     },
     "cauchySeq_stepApprox": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2299,
+      "line": 2318,
       "kind": "theorem",
       "signature": "theorem cauchySeq_stepApprox (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (hfc : Continuous f) (x : H) : CauchySeq (fun n => (stepApprox E f n) x)",
       "hash": "95d5bbae06eac97e"
     },
     "cauchySeq_stepApprox_measurable": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2402,
+      "line": 2421,
       "kind": "theorem",
       "signature": "theorem cauchySeq_stepApprox_measurable (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (hf_meas : Measurable f) (x : H) : CauchySeq (fun n => (stepApprox E f n) x)",
       "hash": "1c431b4cb37899c9"
     },
     "stepApprox_convergence": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2510,
+      "line": 2529,
       "kind": "theorem",
       "signature": "private theorem stepApprox_convergence (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hf_meas : Measurable f) : \u2200 x, \u2203 l, Filter.Tendsto (fun n => (stepApprox E f n) x) Filter.atTop (nhds l)",
       "hash": "4017a83f9671775e"
     },
     "stepApprox_convergence_continuous": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2638,
+      "line": 2657,
       "kind": "theorem",
       "signature": "theorem stepApprox_convergence_continuous (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hfc : Continuous f) : \u2200 x, \u2203 l, Filter.Tendsto (fun n => (stepApprox E f n) x) Filter.atTop (nhds l)",
       "hash": "45210831b991b991"
     },
     "integralBounded": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2649,
+      "line": 2668,
       "kind": "def",
       "signature": "noncomputable def integralBounded (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hf_meas : Measurable f) : H \u2192L[\u2102] H",
       "hash": "02abb39710f52c5a"
     },
     "integralBoundedContinuous": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2680,
+      "line": 2699,
       "kind": "def",
       "signature": "noncomputable def integralBoundedContinuous (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hfc : Continuous f) : H \u2192L[\u2102] H",
       "hash": "91663b2295ea6bad"
     },
     "integralBoundedContinuous_eq_integralBounded": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2696,
+      "line": 2715,
       "kind": "theorem",
       "signature": "theorem integralBoundedContinuous_eq_integralBounded (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hfc : Continuous f) : integralBoundedContinuous E f hf_bdd hfc = integralBounded E f hf_bdd hfc.measurable",
       "hash": "5e7bd7203b110df4"
     },
     "integralBounded_eq_pvmIntegralOp": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2710,
+      "line": 2729,
       "kind": "theorem",
       "signature": "theorem integralBounded_eq_pvmIntegralOp (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) {hf_meas : Measurable f} (hconv : \u2200 x, \u2203 l, Filter.Tendsto (fun n => (stepApprox E f n) x) Filter.atTop (nhds l)) : integralBounded E f hf_bdd hf_meas = pvmIntegralOp E f hf_bdd hconv",
       "hash": "bf03a6731571c4f1"
     },
     "integralBoundedContinuous_eq_pvmIntegralOp": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2730,
+      "line": 2749,
       "kind": "theorem",
       "signature": "theorem integralBoundedContinuous_eq_pvmIntegralOp (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hfc : Continuous f) (hconv : \u2200 x, \u2203 l, Filter.Tendsto (fun n => (stepApprox E f n) x) Filter.atTop (nhds l)) : integralBoundedContinuous E f hf_bdd hfc = pvmIntegralOp E f hf_bdd hconv",
       "hash": "4f9301060246ba12"
     },
     "integralBounded_tendsto_stepApprox": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2741,
+      "line": 2772,
       "kind": "theorem",
       "signature": "theorem integralBounded_tendsto_stepApprox (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hfc : Continuous f) (x : H) : Filter.Tendsto (fun n => (stepApprox E f n) x) Filter.atTop (nhds ((integralBounded E f hf_bdd hfc.measurable) x))",
       "hash": "f268c8bc28be6f3b"
     },
     "integralBoundedContinuous_tendsto_stepApprox": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2786,
+      "line": 2820,
       "kind": "theorem",
       "signature": "theorem integralBoundedContinuous_tendsto_stepApprox (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hfc : Continuous f) (x : H) : Filter.Tendsto (fun n => (stepApprox E f n) x) Filter.atTop (nhds ((integralBoundedContinuous E f hf_bdd hfc) x))",
       "hash": "9757d946fa54241b"
     },
     "integralBounded_tendsto_stepApprox_meas": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2802,
+      "line": 2856,
       "kind": "theorem",
       "signature": "theorem integralBounded_tendsto_stepApprox_meas (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hf_meas : Measurable f) (x : H) : Filter.Tendsto (fun n => (stepApprox E f n) x) Filter.atTop (nhds ((integralBounded E f hf_bdd hf_meas) x))",
       "hash": "1c39d6d55f7d2372"
     },
     "integralBounded_one": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2825,
+      "line": 2879,
       "kind": "theorem",
       "signature": "theorem integralBounded_one (E : ProjectionValuedMeasure H) : integralBounded E (fun _ => (1 : \u2102)) const_one_bdd measurable_const = ContinuousLinearMap.id \u2102 H",
       "hash": "aaff13625250da60"
     },
     "integralBoundedContinuous_one": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2848,
+      "line": 2904,
       "kind": "theorem",
       "signature": "theorem integralBoundedContinuous_one (E : ProjectionValuedMeasure H) : integralBoundedContinuous E (fun _ => (1 : \u2102)) const_one_bdd continuous_const = ContinuousLinearMap.id \u2102 H",
       "hash": "974b132e04c0e9da"
     },
     "mul_bdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2858,
+      "line": 2921,
       "kind": "theorem",
       "signature": "theorem mul_bdd {f g : \u211d \u2192 \u2102} (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hg : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016g t\u2016 \u2264 C) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016(f * g) t\u2016 \u2264 C",
       "hash": "03223ce0c764870e"
     },
     "add_bdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2869,
+      "line": 2932,
       "kind": "theorem",
       "signature": "theorem add_bdd {f g : \u211d \u2192 \u2102} (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hg : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016g t\u2016 \u2264 C) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016(f + g) t\u2016 \u2264 C",
       "hash": "5abe7a0fc355de53"
     },
     "proj_dyadic_comp_eq_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2881,
+      "line": 2944,
       "kind": "theorem",
       "signature": "private theorem proj_dyadic_comp_eq_zero (E : ProjectionValuedMeasure H) (n : \u2115) (k j : \u2115) (hkj : k \u2260 j) : \u2200 (x : H), let NN",
       "hash": "706901c78ad8ac2b"
     },
     "stepApprox_comp": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2911,
+      "line": 2974,
       "kind": "theorem",
       "signature": "private theorem stepApprox_comp (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (n : \u2115) : (stepApprox E f n).comp (stepApprox E g n) = stepApprox E (f * g) n",
       "hash": "de87937125180092"
     },
     "inner_stepApprox_comp_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2983,
+      "line": 3046,
       "kind": "theorem",
       "signature": "private theorem inner_stepApprox_comp_eq (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (n : \u2115) (x y : H) : @inner \u2102 H _ ((stepApprox E f n) ((stepApprox E g n) x)) y = @inner \u2102 H _ ((stepApprox E (f * g) n) x) y",
       "hash": "da758e8cbd1db4eb"
     },
     "integralBounded_comp": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2996,
+      "line": 3059,
       "kind": "theorem",
       "signature": "theorem integralBounded_comp (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hg : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016g t\u2016 \u2264 C) {hf_meas : Measurable f} {hg_meas : Measurable g} : (integralBounded E f hf hf_meas).comp (integralBounded E g hg hg_meas) = integralBounded E (f * g) (mul_bdd hf hg) (hf_meas.mul hg_meas)",
       "hash": "59bfc94ace3c0b8a"
     },
     "integralBounded_comp_continuous": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3105,
+      "line": 3168,
       "kind": "theorem",
       "signature": "theorem integralBounded_comp_continuous (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hg : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016g t\u2016 \u2264 C) (hfc : Continuous f) (hgc : Continuous g) : (integralBounded E f hf hfc.measurable).comp (integralBounded E g hg hgc.measurable) = integralBounded E (f * g) (mul_bdd hf hg) (hfc.measurable.mul hgc.measurable)",
       "hash": "68deaebe4495c8a7"
     },
     "integralBoundedContinuous_comp": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3189,
+      "line": 3254,
       "kind": "theorem",
       "signature": "theorem integralBoundedContinuous_comp (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hg : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016g t\u2016 \u2264 C) (hfc : Continuous f) (hgc : Continuous g) : (integralBoundedContinuous E f hf hfc).comp (integralBoundedContinuous E g hg hgc) = integralBoundedContinuous E (f * g) (mul_bdd hf hg) (hfc.mul hgc)",
       "hash": "36b06f864c2bee20"
     },
     "conj_bdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3204,
+      "line": 3329,
       "kind": "theorem",
       "signature": "theorem conj_bdd {f : \u211d \u2192 \u2102} (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016starRingEnd \u2102 (f t)\u2016 \u2264 C",
       "hash": "0a1ad698e97a65bd"
     },
     "integralBounded_add": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3216,
+      "line": 3341,
       "kind": "theorem",
       "signature": "theorem integralBounded_add (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hg : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016g t\u2016 \u2264 C) {hf_meas : Measurable f} {hg_meas : Measurable g} : integralBounded E (f + g) (add_bdd hf hg) (hf_meas.add hg_meas) = integralBounded E f hf hf_meas + integralBounded E g hg hg_meas",
       "hash": "d5addd67d301e93f"
     },
     "integralBoundedContinuous_add": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3254,
+      "line": 3379,
       "kind": "theorem",
       "signature": "theorem integralBoundedContinuous_add (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hg : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016g t\u2016 \u2264 C) (hfc : Continuous f) (hgc : Continuous g) : integralBoundedContinuous E (f + g) (add_bdd hf hg) (hfc.add hgc) = integralBoundedContinuous E f hf hfc + integralBoundedContinuous E g hg hgc",
       "hash": "11407da848142017"
     },
     "integralBoundedContinuous_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3282,
+      "line": 3428,
       "kind": "theorem",
       "signature": "theorem integralBoundedContinuous_zero (E : ProjectionValuedMeasure H) : integralBoundedContinuous E (fun _ => (0 : \u2102)) \u27e80, fun _ => by simp\u27e9 continuous_const = 0",
       "hash": "2c355471a0f00bc7"
     },
     "inner_stepApprox_adjoint": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3308,
+      "line": 3454,
       "kind": "theorem",
       "signature": "private theorem inner_stepApprox_adjoint (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (n : \u2115) (x y : H) : @inner \u2102 H _ ((stepApprox E f n) x) y = @inner \u2102 H _ x ((stepApprox E (fun t => starRingEnd \u2102 (f t)) n) y)",
       "hash": "9050a216fe8ad661"
     },
     "integralBounded_adjoint": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3330,
+      "line": 3476,
       "kind": "theorem",
       "signature": "theorem integralBounded_adjoint (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) {hf_meas : Measurable f} (x y : H) : @inner \u2102 H _ (integralBounded E f hf hf_meas x) y = @inner \u2102 H _ x (integralBounded E (fun t => starRingEnd \u2102 (f t)) (conj_bdd hf) (continuous_star.measurable.comp hf_meas) y)",
       "hash": "2ed2e87870fcde95"
     },
     "integralBounded_adjoint_continuous": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3399,
+      "line": 3545,
       "kind": "theorem",
       "signature": "theorem integralBounded_adjoint_continuous (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hfc : Continuous f) (x y : H) : @inner \u2102 H _ (integralBounded E f hf hfc.measurable x) y = @inner \u2102 H _ x (integralBounded E (fun t => starRingEnd \u2102 (f t)) (conj_bdd hf) (continuous_star.measurable.comp hfc.measurable) y)",
       "hash": "8316f0eb07ac064a"
     },
     "integralBoundedContinuous_adjoint": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3455,
+      "line": 3603,
       "kind": "theorem",
       "signature": "theorem integralBoundedContinuous_adjoint (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hfc : Continuous f) (x y : H) : @inner \u2102 H _ (integralBoundedContinuous E f hf hfc x) y = @inner \u2102 H _ x (integralBoundedContinuous E (fun t => starRingEnd \u2102 (f t)) (conj_bdd hf) (continuous_star.comp hfc) y)",
       "hash": "1e9f7e39673cd6e8"
     },
     "truncFun": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3469,
+      "line": 3648,
       "kind": "def",
       "signature": "private def truncFun (f : \u211d \u2192 \u2102) (n : \u2115) : \u211d \u2192 \u2102 := fun t => if \u2016f t\u2016 \u2264 (n : \u211d) then f t else 0 private theorem truncFun_bdd (f : \u211d \u2192 \u2102) (n : \u2115) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016truncFun f n t\u2016 \u2264 C",
       "hash": "8b8403e1091e2922"
     },
     "truncFun_measurable": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3480,
+      "line": 3659,
       "kind": "theorem",
       "signature": "private theorem truncFun_measurable (f : \u211d \u2192 \u2102) (n : \u2115) (hf : Measurable f) : Measurable (truncFun f n)",
       "hash": "9ccd10b19d7f636b"
     },
     "indicatorBdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3488,
+      "line": 3667,
       "kind": "def",
       "signature": "def indicatorBdd (f : \u211d \u2192 \u2102) (n : \u2115) : \u211d \u2192 \u2102 := fun t => if \u2016f t\u2016 \u2264 (n : \u211d) then 1 else 0",
       "hash": "a6b8ea7790510bbc"
     },
     "indicatorBdd_bdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3491,
+      "line": 3670,
       "kind": "theorem",
       "signature": "theorem indicatorBdd_bdd (f : \u211d \u2192 \u2102) (n : \u2115) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016indicatorBdd f n t\u2016 \u2264 C",
       "hash": "377c658d1aba881e"
     },
     "indicatorBdd_measurable": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3499,
+      "line": 3678,
       "kind": "theorem",
       "signature": "theorem indicatorBdd_measurable (f : \u211d \u2192 \u2102) (n : \u2115) (hf : Measurable f) : Measurable (indicatorBdd f n)",
       "hash": "99197e1f12d2b2e3"
     },
     "integralBounded_proof_irrel": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3543,
+      "line": 3722,
       "kind": "theorem",
       "signature": "private theorem integralBounded_proof_irrel (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (h\u2081 h\u2082 : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hf_meas : Measurable f) : integralBounded E f h\u2081 hf_meas = integralBounded E f h\u2082 hf_meas",
       "hash": "454d897c6fbcf726"
     },
     "truncFun_mul_indicatorBdd_bdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3555,
+      "line": 3734,
       "kind": "theorem",
       "signature": "private theorem truncFun_mul_indicatorBdd_bdd (f : \u211d \u2192 \u2102) (N : \u2115) (n : \u2115) (t : \u211d) : \u2016(truncFun f n * indicatorBdd f N) t\u2016 \u2264 (N : \u211d)",
       "hash": "80d7e8a89c40787a"
     },
     "truncFun_mul_indicatorBdd_bdd'": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3568,
+      "line": 3747,
       "kind": "theorem",
       "signature": "private theorem truncFun_mul_indicatorBdd_bdd' (f : \u211d \u2192 \u2102) (N : \u2115) (n : \u2115) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016(truncFun f n * indicatorBdd f N) t\u2016 \u2264 C",
       "hash": "6cf95469bf1727a4"
     },
     "integralBounded_indicatorBdd_in_domain": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3578,
+      "line": 3757,
       "kind": "theorem",
       "signature": "private theorem integralBounded_indicatorBdd_in_domain (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_meas : Measurable f) (N : \u2115) (x : H) : (integralBounded E (indicatorBdd f N) (indicatorBdd_bdd f N) (indicatorBdd_measurable f N hf_meas)) x \u2208 (integralDomain E f hf_meas : Set H)",
       "hash": "274c761ec083d4b2"
     },
     "stepApprox_indicatorBdd_eq_one": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3622,
+      "line": 3801,
       "kind": "theorem",
       "signature": "private theorem stepApprox_indicatorBdd_eq_one (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (m : \u2115) (N : \u2115) (hN : \u2200 k \u2208 Finset.range (2 * m * 2 ^ m), let ik",
       "hash": "f501739edea34a0d"
     },
     "exists_stepApprox_indicatorBdd_eq_one": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3649,
+      "line": 3828,
       "kind": "theorem",
       "signature": "private theorem exists_stepApprox_indicatorBdd_eq_one (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (m : \u2115) : \u2203 N\u2080 : \u2115, \u2200 N : \u2115, N\u2080 \u2264 N \u2192 stepApprox E (indicatorBdd f N) m = stepApprox E (fun _ => (1 : \u2102)) m",
       "hash": "94b088564075f9d8"
     },
     "integralBounded_indicatorBdd_tendsto": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3728,
+      "line": 3907,
       "kind": "theorem",
       "signature": "theorem integralBounded_indicatorBdd_tendsto (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_meas : Measurable f) (x : H) : Filter.Tendsto (fun N : \u2115 => (integralBounded E (indicatorBdd f N) (indicatorBdd_bdd f N) (indicatorBdd_measurable f N hf_meas)) x) Filter.atTop (nhds x)",
       "hash": "043f434733c6cc07"
     },
     "integralDomain_dense": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3735,
+      "line": 3914,
       "kind": "theorem",
       "signature": "private theorem integralDomain_dense (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_meas : Measurable f) : Dense ((integralDomain E f hf_meas : Submodule \u2102 H) : Set H)",
       "hash": "6e51410cdc284b2a"
     },
     "conj_truncFun_mul_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3758,
+      "line": 3937,
       "kind": "theorem",
       "signature": "private theorem conj_truncFun_mul_eq (f : \u211d \u2192 \u2102) (n m : \u2115) (hnm : n \u2264 m) (t : \u211d) : starRingEnd \u2102 (truncFun f n t) * truncFun f m t = starRingEnd \u2102 (truncFun f n t) * truncFun f n t",
       "hash": "28ee67a4151415d0"
     },
     "inner_truncIntegrals_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3783,
+      "line": 3962,
       "kind": "theorem",
       "signature": "private theorem inner_truncIntegrals_eq (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) {hf_meas : Measurable f} (x : H) (n m : \u2115) (hnm : n \u2264 m) : @inner \u2102 H _ ((integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) x) ((integralBounded E (truncFun f m) (truncFun_bdd f m) (truncFun_measurable f m hf_meas)) x) = (\u2016(integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) x\u2016 : \u2102) * \u2016(integralBounded E (truncFun f n) (truncFun_bdd f n) (tru",
       "hash": "3da779aecf8771f3"
     },
     "norm_sq_truncIntegral_diff": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3838,
+      "line": 4017,
       "kind": "theorem",
       "signature": "private theorem norm_sq_truncIntegral_diff (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) {hf_meas : Measurable f} (x : H) (n m : \u2115) (hnm : n \u2264 m) : \u2016(integralBounded E (truncFun f m) (truncFun_bdd f m) (truncFun_measurable f m hf_meas)) x - (integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) x\u2016 ^ 2 = \u2016(integralBounded E (truncFun f m) (truncFun_bdd f m) (truncFun_measurable f m hf_meas)) x\u2016 ^ 2 - \u2016(integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_me",
       "hash": "bcc638d682201cc9"
     },
     "cauchySeq_truncIntegrals": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3864,
+      "line": 4043,
       "kind": "theorem",
       "signature": "private theorem cauchySeq_truncIntegrals (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) {hf_meas : Measurable f} (x : H) (hx : x \u2208 (integralDomain E f hf_meas : Set H)) : CauchySeq (fun n => (integralBounded E (truncFun f n) (truncFun_bdd f n) (truncFun_measurable f n hf_meas)) x)",
       "hash": "72501c33d00e101b"
     },
     "integralUnbounded": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3976,
+      "line": 4155,
       "kind": "def",
       "signature": "noncomputable def integralUnbounded (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_meas : Measurable f) : UnboundedOperator H where domain",
       "hash": "14de5d1232ed6702"
     },
     "SpectralMeasure": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3984,
+      "line": 4163,
       "kind": "structure",
       "signature": "structure SpectralMeasure (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) where pvm : ProjectionValuedMeasure H",
       "hash": "b44a6697b61a5127"
     },
     "HasMassGap": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3987,
+      "line": 4166,
       "kind": "def",
       "signature": "def HasMassGap (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (\u0394 : \u211d) : Prop",
       "hash": "1b9cf4c749dee36e"
     },
     "ProjectionValuedMeasure4": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3993,
+      "line": 4172,
       "kind": "structure",
       "signature": "structure ProjectionValuedMeasure4 (H : Type*) [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] where proj : Set (Fin 4 \u2192 \u211d) \u2192 OrthogonalProjection H proj_empty : proj \u2205 = OrthogonalProjection.zero proj_univ : proj Set.univ = OrthogonalProjection.id proj_inter : \u2200 (S T : Set (Fin 4 \u2192 \u211d)), (proj (S \u2229 T)).toClm = (proj S).toClm.comp (proj T).toClm proj_iUnion_disjoint : \u2200 (f : \u2115 \u2192 Set (Fin 4 \u2192 \u211d)), Pairwise (Disjoint on f) \u2192 \u2200 (x : H), Filter.Tendsto (fun n => Finset.sum (Finset.ra",
       "hash": "31eb8dd33aeeba9e"
     },
     "JointSpectralMeasure": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 4005,
+      "line": 4184,
       "kind": "structure",
       "signature": "structure JointSpectralMeasure {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (P : Fin 4 \u2192 UnboundedOperator H) (hsa : \u2200 \u03bc, (P \u03bc).IsSelfAdjoint) where pvm : ProjectionValuedMeasure4 H",
       "hash": "4abc9babaa17591a"
@@ -7843,21 +8116,21 @@
     },
     "HasKleeneFixedPoint": {
       "file": "PhysProof/Foundations/Awareness/FixedPoint.lean",
-      "line": 75,
+      "line": 76,
       "kind": "def",
       "signature": "def HasKleeneFixedPoint (S : PhysicalAwareSystem) : Prop := \u2200 F : List S.A.sym \u2192 List S.A.sym, \u2203 c : List S.A.sym, \u2200 input : List S.A.sym, S.f.interp c input = S.f.interp (F c) input /-! ## Capstone theorems -/ /",
       "hash": "d077b26f80970c1f"
     },
     "physproof_alphabetizer_has_kleene_fixed_point_unconditional": {
       "file": "PhysProof/Foundations/Awareness/FixedPoint.lean",
-      "line": 101,
+      "line": 102,
       "kind": "theorem",
       "signature": "theorem physproof_alphabetizer_has_kleene_fixed_point_unconditional : HasKleeneFixedPoint physproofSystem",
       "hash": "8ab0c5e09c45d3f3"
     },
     "physproof_alphabetizer_has_kleene_fixed_point": {
       "file": "PhysProof/Foundations/Awareness/FixedPoint.lean",
-      "line": 125,
+      "line": 126,
       "kind": "theorem",
       "signature": "theorem physproof_alphabetizer_has_kleene_fixed_point : HasKleeneFixedPoint physproofSystem",
       "hash": "8849cab2c5c97fb6"
@@ -16054,105 +16327,105 @@
     },
     "TriangleFamily": {
       "file": "PhysProof/Foundations/TrianglePattern.lean",
-      "line": 91,
+      "line": 99,
       "kind": "structure",
       "signature": "structure TriangleFamily where /",
       "hash": "0dc78c156ef9f74e"
     },
     "commonRole": {
       "file": "PhysProof/Foundations/TrianglePattern.lean",
-      "line": 123,
+      "line": 131,
       "kind": "def",
       "signature": "def commonRole : T.Role := T.\u03c1\u2081 T.v\u2081 /",
       "hash": "26b030509f3ab729"
     },
     "rho1_eq_commonRole": {
       "file": "PhysProof/Foundations/TrianglePattern.lean",
-      "line": 127,
+      "line": 135,
       "kind": "theorem",
       "signature": "theorem rho1_eq_commonRole : T.\u03c1\u2081 T.v\u2081 = T.commonRole := rfl /",
       "hash": "b88c96a0df1ba04a"
     },
     "rho2_eq_commonRole": {
       "file": "PhysProof/Foundations/TrianglePattern.lean",
-      "line": 131,
+      "line": 139,
       "kind": "theorem",
       "signature": "theorem rho2_eq_commonRole : T.\u03c1\u2082 T.v\u2082 = T.commonRole := T.unity.1.symm /",
       "hash": "876401e6b2556547"
     },
     "rho3_eq_commonRole": {
       "file": "PhysProof/Foundations/TrianglePattern.lean",
-      "line": 135,
+      "line": 143,
       "kind": "theorem",
       "signature": "theorem rho3_eq_commonRole : T.\u03c1\u2083 T.v\u2083 = T.commonRole := by show T.\u03c1\u2083 T.v\u2083 = T.\u03c1\u2081 T.v\u2081 rw [T.unity.1, T.unity.2] /",
       "hash": "2baec443505e6e66"
     },
     "all_projections_eq_commonRole": {
       "file": "PhysProof/Foundations/TrianglePattern.lean",
-      "line": 143,
+      "line": 151,
       "kind": "theorem",
       "signature": "theorem all_projections_eq_commonRole : T.\u03c1\u2081 T.v\u2081 = T.commonRole \u2227 T.\u03c1\u2082 T.v\u2082 = T.commonRole \u2227 T.\u03c1\u2083 T.v\u2083 = T.commonRole",
       "hash": "68f59162cc47bfe3"
     },
     "exampleSumTriangle": {
       "file": "PhysProof/Foundations/TrianglePattern.lean",
-      "line": 158,
+      "line": 166,
       "kind": "def",
       "signature": "def exampleSumTriangle : TriangleFamily.{0, 0, 0, 0} where V\u2081",
       "hash": "5442c87b202ae39f"
     },
     "infoThermoFamilyAbstract": {
       "file": "PhysProof/Foundations/TrianglePattern.lean",
-      "line": 203,
+      "line": 211,
       "kind": "def",
       "signature": "noncomputable def infoThermoFamilyAbstract : TriangleFamily.{0, 0, 0, 0} where V\u2081",
       "hash": "8bd67e1ce3b37f65"
     },
     "infoThermoFamilyAbstract_commonRole": {
       "file": "PhysProof/Foundations/TrianglePattern.lean",
-      "line": 217,
+      "line": 225,
       "kind": "theorem",
       "signature": "theorem infoThermoFamilyAbstract_commonRole : infoThermoFamilyAbstract.commonRole = Real.log 2",
       "hash": "176df3b280008408"
     },
     "holographicFamilyAbstract": {
       "file": "PhysProof/Foundations/TrianglePattern.lean",
-      "line": 245,
+      "line": 253,
       "kind": "def",
       "signature": "noncomputable def holographicFamilyAbstract : TriangleFamily.{0, 0, 0, 0} where V\u2081",
       "hash": "eb1d9f9c5100692a"
     },
     "holographicFamilyAbstract_commonRole": {
       "file": "PhysProof/Foundations/TrianglePattern.lean",
-      "line": 259,
+      "line": 267,
       "kind": "theorem",
       "signature": "theorem holographicFamilyAbstract_commonRole : holographicFamilyAbstract.commonRole = (1 : \u211d) / 4",
       "hash": "b8bd68f0b5d9ec87"
     },
     "pregeometricFamilyAbstractAtMin": {
       "file": "PhysProof/Foundations/TrianglePattern.lean",
-      "line": 290,
+      "line": 298,
       "kind": "def",
       "signature": "def pregeometricFamilyAbstractAtMin : TriangleFamily.{0, 0, 0, 0} where V\u2081",
       "hash": "a30e7fcdab45b502"
     },
     "pregeometricFamilyAbstractAtMin_commonRole": {
       "file": "PhysProof/Foundations/TrianglePattern.lean",
-      "line": 304,
+      "line": 312,
       "kind": "theorem",
       "signature": "theorem pregeometricFamilyAbstractAtMin_commonRole : pregeometricFamilyAbstractAtMin.commonRole = (1 : \u211d)",
       "hash": "53d4170ac86e7ada"
     },
     "infoThermo_holographic_pregeometric_throughlines_distinct": {
       "file": "PhysProof/Foundations/TrianglePattern.lean",
-      "line": 323,
+      "line": 331,
       "kind": "theorem",
       "signature": "theorem infoThermo_holographic_pregeometric_throughlines_distinct : infoThermoFamilyAbstract.commonRole \u2260 holographicFamilyAbstract.commonRole \u2227 infoThermoFamilyAbstract.commonRole \u2260 pregeometricFamilyAbstractAtMin.commonRole \u2227 holographicFamilyAbstract.commonRole \u2260 pregeometricFamilyAbstractAtMin.commonRole",
       "hash": "84260716784073d1"
     },
     "triangleFamily_sameRole_commonRole_heq": {
       "file": "PhysProof/Foundations/TrianglePattern.lean",
-      "line": 372,
+      "line": 380,
       "kind": "theorem",
       "signature": "theorem triangleFamily_sameRole_commonRole_heq (R : Type u\u2084) (target : R) (T\u2081 T\u2082 : TriangleFamily.{u\u2081, u\u2082, u\u2083, u\u2084}) (_hR\u2081 : T\u2081.Role = R) (_hR\u2082 : T\u2082.Role = R) (ht\u2081 : HEq T\u2081.commonRole target) (ht\u2082 : HEq T\u2082.commonRole target) : HEq T\u2081.commonRole T\u2082.commonRole",
       "hash": "f30e12c16c9bfe13"
@@ -18721,28 +18994,28 @@
     },
     "xorRule": {
       "file": "PhysProof/Interactive/Explore.lean",
-      "line": 147,
+      "line": 148,
       "kind": "def",
       "signature": "private def xorRule : Bool -> Bool -> Bool -> Bool | _, true, _ => false | _, false, true => true | true, false, false => true | false, false, false => false",
       "hash": "75bf946d23c1abd1"
     },
     "singleCell": {
       "file": "PhysProof/Interactive/Explore.lean",
-      "line": 158,
+      "line": 159,
       "kind": "def",
       "signature": "private def singleCell : \u2124 -> Bool | 0 => true | _ => false",
       "hash": "785f36d5cfc0fb29"
     },
     "myExperiment": {
       "file": "PhysProof/Interactive/Explore.lean",
-      "line": 304,
+      "line": 305,
       "kind": "def",
       "signature": "private def myExperiment : Measurement where experimentName",
       "hash": "06f9b4cd0b436064"
     },
     "highMeasurement": {
       "file": "PhysProof/Interactive/Explore.lean",
-      "line": 321,
+      "line": 322,
       "kind": "def",
       "signature": "private def highMeasurement : Measurement where experimentName",
       "hash": "7164c9a85eb6e505"
@@ -21213,308 +21486,308 @@
     },
     "CPTOperator": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 224,
+      "line": 234,
       "kind": "structure",
       "signature": "structure CPTOperator (H : Type*) [NormedAddCommGroup H] [InnerProductSpace \u2102 H] where /",
       "hash": "1af059d418e3798a"
     },
     "CPTOperator.preserves_norm": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 239,
+      "line": 249,
       "kind": "theorem",
       "signature": "theorem CPTOperator.preserves_norm {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] (\u0398 : CPTOperator H) (x : H) : \u2016\u0398.toFun x\u2016 = \u2016x\u2016",
       "hash": "62fd1142b60732a8"
     },
     "CPTOperator.involutive_toFun": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 252,
+      "line": 262,
       "kind": "theorem",
       "signature": "theorem CPTOperator.involutive_toFun {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] (\u0398 : CPTOperator H) : Function.Involutive \u0398.toFun",
       "hash": "0247c5a361bf28a3"
     },
     "CPTOperator.bijective": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 258,
+      "line": 268,
       "kind": "theorem",
       "signature": "theorem CPTOperator.bijective {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] (\u0398 : CPTOperator H) : Function.Bijective \u0398.toFun",
       "hash": "cd231dbec28785ee"
     },
     "CPTOperator.injective": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 264,
+      "line": 274,
       "kind": "theorem",
       "signature": "theorem CPTOperator.injective {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] (\u0398 : CPTOperator H) : Function.Injective \u0398.toFun",
       "hash": "1b3377e1f1f2173c"
     },
     "CPTOperator.surjective": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 270,
+      "line": 280,
       "kind": "theorem",
       "signature": "theorem CPTOperator.surjective {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] (\u0398 : CPTOperator H) : Function.Surjective \u0398.toFun",
       "hash": "21a8780aa7a9b87d"
     },
     "cpt_theorem": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 323,
+      "line": 333,
       "kind": "theorem",
       "signature": "theorem cpt_theorem {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) /- Conditional form (session 209): axiomatize Jost's construction as an explicit CPT operator \u0398 satisfying the three properties. The substantive ~months-of-work analytic continuation (Bargmann-Hall-Wightman",
       "hash": "76b1c08b73382d89"
     },
     "WightmanForwardTubeProperty": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 474,
+      "line": 484,
       "kind": "def",
       "signature": "def WightmanForwardTubeProperty {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) : Prop",
       "hash": "4a0f2111eff4f644"
     },
     "BargmannHallWightmanProperty": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 580,
+      "line": 590,
       "kind": "def",
       "signature": "def BargmannHallWightmanProperty {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) : Prop",
       "hash": "8f2a018f10ce56ab"
     },
     "JostPointReflectionProperty": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 650,
+      "line": 660,
       "kind": "def",
       "signature": "def JostPointReflectionProperty {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) : Prop",
       "hash": "70a0eeacfe0870ad"
     },
     "WightmanForwardTubeProperty.tubeBasePoint": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 741,
+      "line": 751,
       "kind": "def",
       "signature": "noncomputable def WightmanForwardTubeProperty.tubeBasePoint {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanForwardTubeProperty qft) : Fin 4 \u2192 \u2102",
       "hash": "070b8380ecabebe3"
     },
     "WightmanForwardTubeProperty.tubeBasePoint_im_time_pos": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 751,
+      "line": 761,
       "kind": "theorem",
       "signature": "theorem WightmanForwardTubeProperty.tubeBasePoint_im_time_pos {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanForwardTubeProperty qft) : 0 < (h.tubeBasePoint 0).im",
       "hash": "678db504e7182837"
     },
     "WightmanForwardTubeProperty.tubeBasePoint_im_in_V_plus": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 761,
+      "line": 771,
       "kind": "theorem",
       "signature": "theorem WightmanForwardTubeProperty.tubeBasePoint_im_in_V_plus {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanForwardTubeProperty qft) : lorentzInner (fun \u03bc => (h.tubeBasePoint \u03bc).im) (fun \u03bc => (h.tubeBasePoint \u03bc).im) < 0",
       "hash": "61fb157584c5c2f9"
     },
     "WightmanForwardTubeProperty.extension": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 775,
+      "line": 785,
       "kind": "def",
       "signature": "noncomputable def WightmanForwardTubeProperty.extension {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanForwardTubeProperty qft) : (Fin 4 \u2192 \u2102) \u2192 \u2102",
       "hash": "0b71d506875385a8"
     },
     "WightmanForwardTubeProperty.extension_analytic_on_tube": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 786,
+      "line": 796,
       "kind": "theorem",
       "signature": "theorem WightmanForwardTubeProperty.extension_analytic_on_tube {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanForwardTubeProperty qft) : AnalyticOn \u2102 h.extension { \u03b6 : Fin 4 \u2192 \u2102 | 0 < (\u03b6 0).im \u2227 lorentzInner (fun \u03bc => (\u03b6 \u03bc).im) (fun \u03bc => (\u03b6 \u03bc).im) < 0 }",
       "hash": "4d34e0b0c1fd6b29"
     },
     "WightmanForwardTubeProperty.extension_origin_value": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 800,
+      "line": 810,
       "kind": "theorem",
       "signature": "theorem WightmanForwardTubeProperty.extension_origin_value {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanForwardTubeProperty qft) : h.extension (fun _ => 0) = (\u2016qft.vacuum\u2016 : \u2102) ^ 2",
       "hash": "7361b04f4ddef0a2"
     },
     "WightmanForwardTubeProperty.extension_origin_eq_one": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 811,
+      "line": 821,
       "kind": "theorem",
       "signature": "theorem WightmanForwardTubeProperty.extension_origin_eq_one {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanForwardTubeProperty qft) : h.extension (fun _ => 0) = (1 : \u2102)",
       "hash": "83e94a7c23dc896a"
     },
     "bargmann_hall_wightman_extension_axiom": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 888,
+      "line": 898,
       "kind": "theorem",
       "signature": "theorem bargmann_hall_wightman_extension_axiom {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (_hForwardTube : WightmanForwardTubeProperty qft) : BargmannHallWightmanProperty qft",
       "hash": "7fde26360f43d3ed"
     },
     "BargmannHallWightmanProperty.forwardTube": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 917,
+      "line": 927,
       "kind": "theorem",
       "signature": "theorem BargmannHallWightmanProperty.forwardTube {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : BargmannHallWightmanProperty qft) : WightmanForwardTubeProperty qft",
       "hash": "55211b64df5372fa"
     },
     "BargmannHallWightmanProperty.extensionElement": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 929,
+      "line": 939,
       "kind": "def",
       "signature": "noncomputable def BargmannHallWightmanProperty.extensionElement {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : BargmannHallWightmanProperty qft) : LorentzGroupC",
       "hash": "995ca5d944130a24"
     },
     "BargmannHallWightmanProperty.extensionElement_eq_negOne": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 941,
+      "line": 951,
       "kind": "theorem",
       "signature": "theorem BargmannHallWightmanProperty.extensionElement_eq_negOne {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : BargmannHallWightmanProperty qft) : h.extensionElement = LorentzGroupC.negOne",
       "hash": "f1a15e19fc833c54"
     },
     "BargmannHallWightmanProperty.extensionElement_val": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 955,
+      "line": 965,
       "kind": "theorem",
       "signature": "theorem BargmannHallWightmanProperty.extensionElement_val {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : BargmannHallWightmanProperty qft) : h.extensionElement.val = (-1 : Matrix (Fin 4) (Fin 4) \u2102)",
       "hash": "79bf376a9799985f"
     },
     "BargmannHallWightmanProperty.extensionElement_ne_one": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 970,
+      "line": 980,
       "kind": "theorem",
       "signature": "theorem BargmannHallWightmanProperty.extensionElement_ne_one {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : BargmannHallWightmanProperty qft) : h.extensionElement.val \u2260 (1 : Matrix (Fin 4) (Fin 4) \u2102)",
       "hash": "8cbc3562427905b1"
     },
     "jost_point_total_reflection_axiom": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1061,
+      "line": 1071,
       "kind": "theorem",
       "signature": "theorem jost_point_total_reflection_axiom {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (_hExtendedTube : BargmannHallWightmanProperty qft) : JostPointReflectionProperty qft",
       "hash": "39a8418a7ed99e47"
     },
     "WightmanReconstructionAntiunitaryProperty": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1130,
+      "line": 1140,
       "kind": "def",
       "signature": "def WightmanReconstructionAntiunitaryProperty {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) : Prop",
       "hash": "d5142962504cb394"
     },
     "WightmanReconstructionAntiunitaryProperty.cptOperator": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1225,
+      "line": 1235,
       "kind": "def",
       "signature": "noncomputable def WightmanReconstructionAntiunitaryProperty.cptOperator {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanReconstructionAntiunitaryProperty qft) : CPTOperator H",
       "hash": "0cdf0fb62a016b2b"
     },
     "WightmanReconstructionAntiunitaryProperty.cptOperator_vacuum": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1234,
+      "line": 1244,
       "kind": "theorem",
       "signature": "theorem WightmanReconstructionAntiunitaryProperty.cptOperator_vacuum {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanReconstructionAntiunitaryProperty qft) : h.cptOperator.toFun qft.vacuum = qft.vacuum",
       "hash": "65e44cb1123c444b"
     },
     "WightmanReconstructionAntiunitaryProperty.cptOperator_domain": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1243,
+      "line": 1253,
       "kind": "theorem",
       "signature": "theorem WightmanReconstructionAntiunitaryProperty.cptOperator_domain {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanReconstructionAntiunitaryProperty qft) : \u2200 (v : H), v \u2208 qft.commonDomain \u2192 h.cptOperator.toFun v \u2208 qft.commonDomain",
       "hash": "0a81560c1fa479fe"
     },
     "WightmanReconstructionAntiunitaryProperty.cptOperator_intertwine": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1253,
+      "line": 1263,
       "kind": "theorem",
       "signature": "theorem WightmanReconstructionAntiunitaryProperty.cptOperator_intertwine {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanReconstructionAntiunitaryProperty qft) : \u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192 h.cptOperator.toFun (qft.poincareRep (a, 1) v) = qft.poincareRep ((-a : MinkowskiSpace), 1) (h.cptOperator.toFun v)",
       "hash": "14dd7d8ef1ffc593"
     },
     "WightmanReconstructionAntiunitaryProperty.cptOperator_preserves_norm": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1267,
+      "line": 1277,
       "kind": "theorem",
       "signature": "theorem WightmanReconstructionAntiunitaryProperty.cptOperator_preserves_norm {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanReconstructionAntiunitaryProperty qft) (x : H) : \u2016h.cptOperator.toFun x\u2016 = \u2016x\u2016",
       "hash": "626de57ea2cabae5"
     },
     "WightmanReconstructionAntiunitaryProperty.cptOperator_bijective": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1277,
+      "line": 1287,
       "kind": "theorem",
       "signature": "theorem WightmanReconstructionAntiunitaryProperty.cptOperator_bijective {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanReconstructionAntiunitaryProperty qft) : Function.Bijective h.cptOperator.toFun",
       "hash": "0349f2fc983fef4c"
     },
     "WightmanReconstructionAntiunitaryProperty.cptOperator_self_inverse": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1287,
+      "line": 1297,
       "kind": "theorem",
       "signature": "theorem WightmanReconstructionAntiunitaryProperty.cptOperator_self_inverse {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanReconstructionAntiunitaryProperty qft) (x : H) : h.cptOperator.toFun (h.cptOperator.toFun x) = x",
       "hash": "4f17f64583668ca5"
     },
     "WightmanReconstructionAntiunitaryProperty.cptOperator_inner_swap": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1303,
+      "line": 1313,
       "kind": "theorem",
       "signature": "theorem WightmanReconstructionAntiunitaryProperty.cptOperator_inner_swap {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanReconstructionAntiunitaryProperty qft) (x y : H) : @inner \u2102 H _ (h.cptOperator.toFun x) y = @inner \u2102 H _ (h.cptOperator.toFun y) x",
       "hash": "18267a93c7312d87"
     },
     "BargmannHallWightmanProperty.feeds_jost_point": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1329,
+      "line": 1339,
       "kind": "theorem",
       "signature": "theorem BargmannHallWightmanProperty.feeds_jost_point {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (hForwardTube : WightmanForwardTubeProperty qft) : JostPointReflectionProperty qft",
       "hash": "22fd2d9b233286f0"
     },
     "BargmannHallWightmanProperty.feeds_wightman_reconstruction": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1349,
+      "line": 1359,
       "kind": "theorem",
       "signature": "theorem BargmannHallWightmanProperty.feeds_wightman_reconstruction {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (hForwardTube : WightmanForwardTubeProperty qft) : WightmanReconstructionAntiunitaryProperty qft",
       "hash": "217b5a5eaf70533d"
     },
     "jost_cpt_theorem": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1445,
+      "line": 1455,
       "kind": "theorem",
       "signature": "theorem jost_cpt_theorem {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) : \u2203 (\u0398 : CPTOperator H), \u0398.toFun qft.vacuum = qft.vacuum \u2227 (\u2200 (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun v \u2208 qft.commonDomain) \u2227 (\u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun (qft.poincareRep (a, 1) v) = qft.poincareRep ((-a : MinkowskiSpace), 1) (\u0398.toFun v))",
       "hash": "783d8346f3667b66"
     },
     "cpt_theorem_unconditional": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1526,
+      "line": 1536,
       "kind": "theorem",
       "signature": "theorem cpt_theorem_unconditional {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) : \u2203 (\u0398 : CPTOperator H), \u0398.toFun qft.vacuum = qft.vacuum \u2227 (\u2200 (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun v \u2208 qft.commonDomain) \u2227 (\u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun (qft.poincareRep (a, 1) v) = qft.poincareRep ((-a : MinkowskiSpace), 1) (\u0398.toFun v))",
       "hash": "e3847c242057fd3d"
     },
     "cpt_implies_equal_masses": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1612,
+      "line": 1622,
       "kind": "theorem",
       "signature": "theorem cpt_implies_equal_masses {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) /- Conditional form: takes the CPT operator + intertwining directly. -/ (\u0398 : CPTOperator H) (h_intertwine : \u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun (qft.poincareRep (a, 1) v) = qft.poincareRep ((-a : MinkowskiSpace), 1) (\u0398.toFun v)) : \u2203 (\u0398 : CPTOperator H), /- \u0398 i",
       "hash": "9f39cf1756ac0b50"
     },
     "cpt_implies_equal_masses_unconditional": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1646,
+      "line": 1656,
       "kind": "theorem",
       "signature": "theorem cpt_implies_equal_masses_unconditional {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) : \u2203 (\u0398 : CPTOperator H), \u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun (qft.poincareRep (a, 1) v) = qft.poincareRep ((-a : MinkowskiSpace), 1) (\u0398.toFun v)",
       "hash": "19da8a075f2c1ab2"
     },
     "cpt_translation_inner_product": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1677,
+      "line": 1687,
       "kind": "theorem",
       "signature": "theorem cpt_translation_inner_product {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (\u0398 : CPTOperator H) (h\u0398_intertwines : \u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun (qft.poincareRep (a, 1) v) = qft.poincareRep ((-a : MinkowskiSpace), 1) (\u0398.toFun v)) (a : MinkowskiSpace) (v w : H) (hv : v \u2208 qft.commonDomain) (hw : w \u2208 qft.commonDomain) : @inner ",
       "hash": "513daf8defb65c65"
     },
     "cpt_mass_expectation_invariant": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1708,
+      "line": 1718,
       "kind": "theorem",
       "signature": "theorem cpt_mass_expectation_invariant {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (\u0398 : CPTOperator H) (h\u0398_intertwines : \u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun (qft.poincareRep (a, 1) v) = qft.poincareRep ((-a : MinkowskiSpace), 1) (\u0398.toFun v)) (a : MinkowskiSpace) (v : H) (hv : v \u2208 qft.commonDomain) : @inner \u2102 H _ (\u0398.toFun v) (qft.poinca",
       "hash": "bc0d6306abee1a65"
     },
     "cplear_mass_test_bound": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1753,
+      "line": 1763,
       "kind": "def",
       "signature": "noncomputable def cplear_mass_test_bound : \u211d := 6e-19 /",
       "hash": "f029b1e1e0682f20"
     },
     "cplear_mass_test_bound_pos": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1756,
+      "line": 1766,
       "kind": "theorem",
       "signature": "theorem cplear_mass_test_bound_pos : 0 < cplear_mass_test_bound := by unfold cplear_mass_test_bound; positivity /-! ### Connection to other PhysProof modules -/ /",
       "hash": "f8d42d2f5a38df11"
     },
     "cpt_preserves_mass_gap": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1779,
+      "line": 1789,
       "kind": "theorem",
       "signature": "theorem cpt_preserves_mass_gap {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (\u0394 : \u211d) (_hgap : qft.hasMassGap \u0394) (\u0398 : CPTOperator H) (_h\u0398_vacuum : \u0398.toFun qft.vacuum = qft.vacuum) /- CPT intertwines translations (from cpt_implies_equal_masses) -/ (_h\u0398_intertwines : \u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun (qft.poincareRep (a, 1) v) = qft.poinc",
       "hash": "277d516490301f98"
@@ -28946,6 +29219,41 @@
       "signature": "theorem yang_mills_it_from_bit (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (H_space : Type*) [NormedAddCommGroup H_space] [InnerProductSpace \u2102 H_space] [CompleteSpace H_space] (qft : WightmanTheory (yangMillsFieldContent G) H_space) (Ham : UnboundedOperator H_space) (hsa : Ham.IsSelfAdjoint) (E : SpectralMeasure Ham hsa) (\u0394 : \u211d) (hgap : HasMassGap Ham hsa E \u0394) (spec : FiniteSpectrum) (hembed : FiniteSpectrumEmbedsInSpectrum spec Ham) (h0 : (0 : Nat) \u2208 spec) (hexcited : \u2203",
       "hash": "2f0333761dad83d9"
     },
+    "_anv_vacuous_exists": {
+      "file": "PhysProof/Util/AssertNotVacuous.lean",
+      "line": 105,
+      "kind": "theorem",
+      "signature": "private theorem _anv_vacuous_exists : \u2203 _ : Nat, True := \u27e80, trivial\u27e9 /",
+      "hash": "c254f29dc41ed0ff"
+    },
+    "_anv_vacuous_true": {
+      "file": "PhysProof/Util/AssertNotVacuous.lean",
+      "line": 107,
+      "kind": "theorem",
+      "signature": "private theorem _anv_vacuous_true (n : Nat) : True := trivial /",
+      "hash": "de60e2149b95fe50"
+    },
+    "_anv_vacuous_nested": {
+      "file": "PhysProof/Util/AssertNotVacuous.lean",
+      "line": 109,
+      "kind": "theorem",
+      "signature": "private theorem _anv_vacuous_nested : \u2203 _ : Nat, \u2203 _ : Nat, True := \u27e80, 0, trivial\u27e9 /",
+      "hash": "2de5aacb7d459ae9"
+    },
+    "_anv_real": {
+      "file": "PhysProof/Util/AssertNotVacuous.lean",
+      "line": 111,
+      "kind": "theorem",
+      "signature": "private theorem _anv_real : \u2203 n : Nat, 0 < n := \u27e81, Nat.zero_lt_one\u27e9 /",
+      "hash": "0f2ec71470ffff3b"
+    },
+    "_anv_real_eq": {
+      "file": "PhysProof/Util/AssertNotVacuous.lean",
+      "line": 113,
+      "kind": "theorem",
+      "signature": "private theorem _anv_real_eq : 1 + 1 = 2 := rfl",
+      "hash": "71369a95e3ac4600"
+    },
     "awareness_A1_witness_length": {
       "file": "PhysProof/Validation/AwarenessTest.lean",
       "line": 169,
@@ -30572,119 +30880,112 @@
     },
     "constant": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 134,
+      "line": 121,
       "kind": "structure",
       "signature": "structure constant for shift detection.",
       "hash": "b08c3fe4d40c8b3f"
     },
     "alpha_inverse_codata2022": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 196,
+      "line": 185,
       "kind": "def",
       "signature": "def alpha_inverse_codata2022 : Measurement where experimentName",
       "hash": "e0aa12da79fd308c"
     },
     "alpha_inverse_codata2018": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 209,
+      "line": 198,
       "kind": "def",
       "signature": "def alpha_inverse_codata2018 : Measurement where experimentName",
       "hash": "2a63e3731a19a318"
     },
-    "alpha_s_mz": {
-      "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
-      "line": 177,
-      "kind": "def",
-      "signature": "def alpha_s_mz : Measurement where experimentName",
-      "hash": "92a87a04ccd1592c"
-    },
     "sin2_theta_w": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 238,
+      "line": 221,
       "kind": "def",
       "signature": "def sin2_theta_w : Measurement where experimentName",
       "hash": "b78598c427c9cff6"
     },
     "proton_electron_mass_ratio": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 253,
+      "line": 236,
       "kind": "def",
       "signature": "def proton_electron_mass_ratio : Measurement where experimentName",
       "hash": "9a25f1781f9dff49"
     },
     "rydberg_constant": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 266,
+      "line": 249,
       "kind": "def",
       "signature": "def rydberg_constant : Measurement where experimentName",
       "hash": "13708c44e451ac70"
     },
     "gravitational_constant_scaled": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 282,
+      "line": 265,
       "kind": "def",
       "signature": "def gravitational_constant_scaled : Measurement where experimentName",
       "hash": "6fce94f70ddd906f"
     },
     "proton_charge_radius": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 296,
+      "line": 279,
       "kind": "def",
       "signature": "def proton_charge_radius : Measurement where experimentName",
       "hash": "2db40597fbba1e6f"
     },
     "alpha_inverse_2022_consistent": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 308,
+      "line": 291,
       "kind": "theorem",
       "signature": "theorem alpha_inverse_2022_consistent : alpha_inverse_codata2022.consistentWith (Set.Icc 137 (13704/100))",
       "hash": "b2df7f4af35d9522"
     },
     "alpha_s_consistent": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 314,
+      "line": 297,
       "kind": "theorem",
       "signature": "theorem alpha_s_consistent : alpha_s_mz.consistentWith (Set.Icc (10/100) (13/100))",
       "hash": "0cdbc77a9fe2edaa"
     },
     "sin2_theta_w_consistent": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 320,
+      "line": 303,
       "kind": "theorem",
       "signature": "theorem sin2_theta_w_consistent : sin2_theta_w.consistentWith (Set.Icc (22/100) (24/100))",
       "hash": "82d214f8dc21d34d"
     },
     "mass_ratio_consistent": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 326,
+      "line": 309,
       "kind": "theorem",
       "signature": "theorem mass_ratio_consistent : proton_electron_mass_ratio.consistentWith (Set.Icc 1836 1837)",
       "hash": "96cf96c91e2d5196"
     },
     "rydberg_consistent": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 332,
+      "line": 315,
       "kind": "theorem",
       "signature": "theorem rydberg_consistent : rydberg_constant.consistentWith (Set.Icc 10973731 10973732)",
       "hash": "2e57abcb0c95c25b"
     },
     "gravitational_constant_consistent": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 338,
+      "line": 321,
       "kind": "theorem",
       "signature": "theorem gravitational_constant_consistent : gravitational_constant_scaled.consistentWith (Set.Icc (667/100) (668/100))",
       "hash": "e9ebc092989a5ab7"
     },
     "alpha_codata_shift_detected": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 356,
+      "line": 339,
       "kind": "theorem",
       "signature": "theorem alpha_codata_shift_detected : alpha_inverse_codata2018.disjointFrom alpha_inverse_codata2022",
       "hash": "25630f5a62981768"
     },
     "codata2022_long_chain_3_constant_1sigma_witness": {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 413,
+      "line": 396,
       "kind": "theorem",
       "signature": "theorem codata2022_long_chain_3_constant_1sigma_witness : (alpha_inverse_codata2022.value : \u211d) + (alpha_inverse_codata2022.uncertainty : \u211d) \u2264 (137036 / 1000 : \u211d) \u2227 (proton_electron_mass_ratio.value : \u211d) + (proton_electron_mass_ratio.uncertainty : \u211d) \u2264 (1836153 / 1000 : \u211d) \u2227 alpha_inverse_codata2018.disjointFrom alpha_inverse_codata2022",
       "hash": "bc89091bb7d03831"
@@ -31311,6 +31612,13 @@
       "kind": "def",
       "signature": "def alpha_s_tau : Measurement where experimentName",
       "hash": "bb60e271924f113c"
+    },
+    "alpha_s_mz": {
+      "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+      "line": 177,
+      "kind": "def",
+      "signature": "def alpha_s_mz : Measurement where experimentName",
+      "hash": "92a87a04ccd1592c"
     },
     "alpha_s_1tev": {
       "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",

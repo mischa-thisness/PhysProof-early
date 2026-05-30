@@ -279,7 +279,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-29T15:18:16-06:00 -->
+<!-- Last updated: 2026-05-30T15:24:58-06:00 -->
 
 ## Current Project State
 
@@ -309,17 +309,15 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       575 sessions
+       576 sessions
 
 ### Next Priority
-============================================================
-  Top 5 proof targets
-  Total: 8 open | 811 done | 3 stuck
-============================================================
-
- → 1. theorem horizontalLift_exists_unconditional
-      PhysProof/Geometry/FiberBundle/Connection.lean:1471
-      Difficulty: unknown  |  Unblocks: 3  |  Attempts: 1
-      Last attempt: [fail] ultracode recon (definitions + Mathlib Picard-Lindelof + adversarial statement-veri...
-
-   2. theorem haagKastler_is_lcqft_on
+1. **Assemble the strongly-continuous one-parameter unitary group object**
+   from the three landed hypotheses (identity + isometry + strong
+   continuity + group law) — the direct input to Stone reconstruction
+   (Nelson Step 5 → Step 4 closure).
+2. **Promote `closedOp_mem_graph_of_seq_tendsto`** to
+   `UnboundedOperator/Basic.lean` (its docstring TODO — general, not
+   orbit-specific).
+3. **Charter Layer 7** remains the honest path for
+   `horizontalLift_exists_unconditional`: re-type the bund

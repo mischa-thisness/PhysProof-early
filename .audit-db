@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-28T19:36:17.802885",
+  "generated": "2026-05-30T14:39:04.523267",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 238,
+    "files_audited": 246,
     "files_with_findings": 8,
-    "files_clean": 230,
+    "files_clean": 238,
     "integrity_avg": 94
   },
   "findings": [
@@ -343,6 +343,15 @@
       "auditDate": "2026-04-04"
     },
     {
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+      "id": "pvm_continuous_axiom_audit",
+      "label": "Continuous-f route axiom certificate",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMMeasureIntegration.lean",
       "id": "pvm_measure_integration",
       "label": "PVM Measure Integration Bridge",
@@ -528,6 +537,15 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-24"
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralGapAxiomAudit.lean",
+      "id": "neural_gap_axiom_audit",
+      "label": "Spectral-gap n\u22644 axiom certificate",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean",
@@ -1101,6 +1119,15 @@
       "auditDate": "2026-03-17"
     },
     {
+      "file": "PhysProof/Geometry/FiberBundle/ConnectionKernelAudit.lean",
+      "id": "connection_kernel_audit",
+      "label": "Horizontal-lift pure-kernel certificate",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
       "id": "curvature",
       "label": "Curvature 2-Form",
@@ -1595,6 +1622,15 @@
       "auditDate": "2026-03-17"
     },
     {
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrixKernelAudit.lean",
+      "id": "transfer_matrix_kernel_audit",
+      "label": "Transfer-matrix path-\u03b2 pure-kernel certificate",
+      "phase": 8,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
       "id": "wick_rotation",
       "label": "Wick Rotation",
@@ -1717,6 +1753,15 @@
       "findings": 0
     },
     {
+      "file": "PhysProof/Targets/CapstoneVacuityAudit.lean",
+      "id": "capstone_vacuity_audit",
+      "label": "Capstone vacuity certificate",
+      "phase": 11,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Targets/ConstructiveProofChain.lean",
       "id": "constructive_proof_chain",
       "label": "Constructive Proof Chain",
@@ -1741,7 +1786,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-05-28"
+      "auditDate": "2026-05-30"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -1845,7 +1890,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-05-28"
+      "auditDate": "2026-05-30"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
@@ -1856,6 +1901,33 @@
       "findings": 1,
       "contagion": 3,
       "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Util/AssertNotAxiom.lean",
+      "id": "assert_not_axiom",
+      "label": "assert_not_axiom command",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Util/AssertNotVacuous.lean",
+      "id": "assert_not_vacuous",
+      "label": "assert_not_vacuous command",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Util/AssertPureKernel.lean",
+      "id": "assert_pure_kernel",
+      "label": "assert_pure_kernel command",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
     },
     {
       "file": "PhysProof/Validation/AwarenessTest.lean",

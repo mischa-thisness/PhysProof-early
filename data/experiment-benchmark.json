@@ -2,32 +2,32 @@
   "$schema": "PhysProof Experiment Benchmark v1.0",
   "description": "Formalized experimental physics measurements for proof assistant validation. Each experiment is encoded as a Lean 4 definition with full citation metadata (DOI, reference, lab). Extracted from PhysProof's Validation/ directory.",
   "project": "PhysProof (https://git.sr.ht/~thisness/PhysProof)",
-  "generated": "2026-05-29T21:18:10.195307+00:00",
+  "generated": "2026-05-30T21:24:51.853171+00:00",
   "stats": {
-    "total_experiments": 199,
+    "total_experiments": 198,
     "total_files": 56,
     "domains": {
       "condensed_matter": 27,
       "cosmology_gravity": 25,
       "information_theory": 31,
       "other": 2,
-      "particle_physics": 67,
+      "particle_physics": 66,
       "quantum_gravity": 24,
       "quantum_info": 23
     },
-    "pass_count": 197,
+    "pass_count": 196,
     "fail_count": 2,
     "pass_rate": 0.9899,
     "sorry_free_files": 56,
-    "sorry_free_experiments": 199,
+    "sorry_free_experiments": 198,
     "sorry_free_rate": 1.0,
-    "with_doi": 192,
-    "doi_rate": 0.9648,
+    "with_doi": 191,
+    "doi_rate": 0.9646,
     "unique_labs": 116,
     "top_labs": [
       {
         "lab": "PDG",
-        "count": 27
+        "count": 26
       },
       {
         "lab": "CODATA",
@@ -52,12 +52,12 @@
         "count": 14
       },
       {
-        "file": "FundamentalConstantsTest.lean",
+        "file": "GravitationalWaveTest.lean",
         "count": 8
       },
       {
-        "file": "GravitationalWaveTest.lean",
-        "count": 8
+        "file": "FundamentalConstantsTest.lean",
+        "count": 7
       },
       {
         "file": "AsymptoticFreedomTest.lean",
@@ -68,7 +68,7 @@
         "count": 5
       }
     ],
-    "avg_per_file": 3.55,
+    "avg_per_file": 3.54,
     "year_min": 1929,
     "year_max": 2026,
     "year_span": 97,
@@ -82,10 +82,10 @@
       "1990": 11,
       "2000": 32,
       "2010": 51,
-      "2020": 73
+      "2020": 72
     },
     "phases": {
-      "1": 8,
+      "1": 7,
       "10": 121,
       "3": 24,
       "4": 46
@@ -1293,26 +1293,6 @@
       "phase": 1
     },
     {
-      "name": "alpha_s_mz",
-      "display_name": "Strong coupling constant alpha_s(M_Z) (PDG 2024)",
-      "lean_def": "alpha_s_mz",
-      "value": 0.118,
-      "uncertainty": 0.0009,
-      "unit": "dimensionless",
-      "theory_bound": "[0.10, 0.13]",
-      "theory_bound_name": "Asymptotic freedom range",
-      "pass": true,
-      "reference": "S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)",
-      "doi": "10.1103/PhysRevD.110.030001",
-      "year": 2024,
-      "lab": "PDG",
-      "source_file": "FundamentalConstantsTest.lean",
-      "domain": "particle_physics",
-      "sorry_free": true,
-      "dashboard_id": "fundamental_constants_test",
-      "phase": 1
-    },
-    {
       "name": "sin2_theta_w",
       "display_name": "Weak mixing angle sin^2(theta_W) MSbar (PDG 2024)",
       "lean_def": "sin2_theta_w",
@@ -1782,8 +1762,8 @@
       "theory_bound": "[0, 0.5]",
       "theory_bound_name": "Perturbative QCD at Z pole",
       "pass": true,
-      "reference": "PDG 2024, Workman et al. (PTEP 2022, 083C01)",
-      "doi": "10.1093/ptep/ptac097",
+      "reference": "PDG 2024, Navas et al., Phys. Rev. D 110, 030001 (2024)",
+      "doi": "10.1103/PhysRevD.110.030001",
       "year": 2024,
       "lab": "PDG",
       "source_file": "AsymptoticFreedomTest.lean",

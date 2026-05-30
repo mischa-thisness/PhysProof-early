@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-29T15:17:52.674755",
+  "generated": "2026-05-30T15:24:34.284111",
   "stats": {
     "total": 11,
     "total_sorry_tokens": 11,
@@ -17493,9 +17493,9 @@
         "digital_physics",
         "gauge_transform"
       ],
-      "attempts": 1,
-      "last_attempt": "2026-05-28T13:01:55.047188",
-      "last_attempt_notes": "[fail] ultracode recon (definitions + Mathlib Picard-Lindelof + adversarial statement-verify); independently verified Classical.choose opacity of pathVelocity_coords: Genuinely blocked. pathVelocity_coords = Classical.choose of Prop-existential PathVelocityCoordsProperty, exposing only the constant-path-vanishing clause; for non-constant gamma the velocity is opaque so is_horizontal is unreachable. Mathlib Picard-Lindelof requires NormedSpace+HasDerivAt; P carries only TopologicalSpace. No hollow close available (degenerate constant witness fails covers for non-constant gamma; Prop-existential design deliberately blocks the vacuous all-paths-horizontal proof). Real fix: replace pathVelocity_coords with mfderivWithin under SmoothManifoldWithCorners then apply manifold-valued PL \u2014 charter Layer 4, multi-session refactor across ~900 LOC + Curvature.lean + YM pipeline.",
+      "attempts": 2,
+      "last_attempt": "2026-05-30T14:52:57.966831",
+      "last_attempt_notes": "[fail] POSTMORTEM: s576 effort pass (ultracode recon agent + direct read). Ladder: statement-veri probe -> def-unfold -> Mathlib search -> degenerate-route -> POSTMORTEM. Verdict: genuinely-blocked, NOT vacuous, NOT provable-as-stated. Probe: no witness for ARBITRARY gamma. is_horizontal needs omega.form.apply(lift t)(pathVelocity lift t)=0 for all t; pathVelocity_coords is Classical.choose-opaque (pathVelocity_coords_property, Connection.lean:766), constrained =0 only for CONSTANT paths. The sole vanishing lever connectionForm_apply_zero fires only on zero-coord velocity; covers forces non-constant sigma for non-constant gamma => opaque velocity => no route. Constant-lift trick (parallelTransport_const_loop:1637) works only for constant gamma. Antecedent IS inhabitable (constant-gamma), so softening to trivial = fraud. Named referent: charter Layer 7 manifold-valued Picard-Lindelof + flow extension over [0,1] + equivariant patching. Mathlib has only Banach-space IsPicardLindelof + exists_isMIntegralCurveAt_of_contMDiffAt (needs C1 vector field + SmoothManifoldWithCorners P, which P lacks). RECOMMEND: preserve honest _unconditional companion; do not re-attempt until Layer 7 lands.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -17514,6 +17514,13 @@
           "reason": "Genuinely blocked. pathVelocity_coords = Classical.choose of Prop-existential PathVelocityCoordsProperty, exposing only the constant-path-vanishing clause; for non-constant gamma the velocity is opaque so is_horizontal is unreachable. Mathlib Picard-Lindelof requires NormedSpace+HasDerivAt; P carries only TopologicalSpace. No hollow close available (degenerate constant witness fails covers for non-constant gamma; Prop-existential design deliberately blocks the vacuous all-paths-horizontal proof). Real fix: replace pathVelocity_coords with mfderivWithin under SmoothManifoldWithCorners then apply manifold-valued PL \u2014 charter Layer 4, multi-session refactor across ~900 LOC + Curvature.lean + YM pipeline.",
           "timestamp": "2026-05-28T13:01:55.047188",
           "key_error": "cannot prove omega.form.apply (sigma t) (pathVelocity sigma t) = 0 for non-constant sigma"
+        },
+        {
+          "session": 576,
+          "strategy": "POSTMORTEM",
+          "result": "fail",
+          "reason": "s576 effort pass (ultracode recon agent + direct read). Ladder: statement-veri probe -> def-unfold -> Mathlib search -> degenerate-route -> POSTMORTEM. Verdict: genuinely-blocked, NOT vacuous, NOT provable-as-stated. Probe: no witness for ARBITRARY gamma. is_horizontal needs omega.form.apply(lift t)(pathVelocity lift t)=0 for all t; pathVelocity_coords is Classical.choose-opaque (pathVelocity_coords_property, Connection.lean:766), constrained =0 only for CONSTANT paths. The sole vanishing lever connectionForm_apply_zero fires only on zero-coord velocity; covers forces non-constant sigma for non-constant gamma => opaque velocity => no route. Constant-lift trick (parallelTransport_const_loop:1637) works only for constant gamma. Antecedent IS inhabitable (constant-gamma), so softening to trivial = fraud. Named referent: charter Layer 7 manifold-valued Picard-Lindelof + flow extension over [0,1] + equivariant patching. Mathlib has only Banach-space IsPicardLindelof + exists_isMIntegralCurveAt_of_contMDiffAt (needs C1 vector field + SmoothManifoldWithCorners P, which P lacks). RECOMMEND: preserve honest _unconditional companion; do not re-attempt until Layer 7 lands.",
+          "timestamp": "2026-05-30T14:52:57.966831"
         }
       ],
       "proof_kind": "open"
@@ -21934,7 +21941,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-03T00:00:00",
       "last_attempt_notes": "[session 141] [success] 5 lines. Antiunitary gives inner(\u0398x,\u0398x)=inner(x,x), then inner_self_eq_norm_sq_to_K converts to \u2102, exact_mod_cast to \u211d, pow_left_inj\u2080 extracts equality.",
-      "line": 239,
+      "line": 249,
       "missing_typeclasses": [],
       "name": "theorem CPTOperator.preserves_norm",
       "reference": "Streater & Wightman Ch. 1",
@@ -21949,7 +21956,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 323,
+      "line": 333,
       "name": "theorem cpt_theorem",
       "kind": "theorem",
       "decl_name": "cpt_theorem",
@@ -21983,7 +21990,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1349,
+      "line": 1359,
       "name": "theorem BargmannHallWightmanProperty.feeds_wightman_reconstruction",
       "kind": "theorem",
       "decl_name": "BargmannHallWightmanProperty.feeds_wightman_reconstruction",
@@ -22020,7 +22027,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1526,
+      "line": 1536,
       "name": "theorem cpt_theorem_unconditional",
       "kind": "theorem",
       "decl_name": "cpt_theorem_unconditional",
@@ -22088,7 +22095,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-04T00:00:00",
       "last_attempt_notes": "[session 153] [success] restructured cpt_theorem conclusion",
-      "line": 1612,
+      "line": 1622,
       "missing_typeclasses": [],
       "name": "theorem cpt_implies_equal_masses",
       "reference": "Streater & Wightman, Thm 4-4",
@@ -22103,7 +22110,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1646,
+      "line": 1656,
       "name": "theorem cpt_implies_equal_masses_unconditional",
       "kind": "theorem",
       "decl_name": "cpt_implies_equal_masses_unconditional",
@@ -22168,7 +22175,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-03T00:00:00",
       "last_attempt_notes": "[session 145] [success] (from journal)",
-      "line": 1779,
+      "line": 1789,
       "missing_typeclasses": [],
       "name": "theorem cpt_preserves_mass_gap",
       "reference": "Streater & Wightman, Thm 4-3, property (2)",
@@ -46264,7 +46271,7 @@
     },
     {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "body": "/- @experiment\n- name: alpha_inverse_codata2022\n  display_name: \"Inverse fine structure constant (CODATA 2022)\"\n  lean_def: alpha_inverse_codata2022\n  value: 137.035999177\n  uncertainty: 0.000000021\n  unit: \"dimensionless\"\n  theory_bound: \"[137.03, 137.04]\"\n  theory_bound_name: \"QED consistency\"\n  pass: true\n  reference: \"Tiesinga et al., Rev. Mod. Phys. 97, 025002 (2025)\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"CODATA\"\n- name: alpha_inverse_codata2018\n  display_name: \"Inverse fine structure constant (CODATA 2018)\"\n  lean_def: alpha_inverse_codata2018\n  value: 137.035999084\n  uncertainty: 0.000000021\n  unit: \"dimensionless\"\n  theory_bound: \"[137.03, 137.04]\"\n  theory_bound_name: \"QED consistency\"\n  pass: true\n  reference: \"Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)\"\n  doi: \"10.1103/RevModPhys.93.025010\"\n  year: 2021\n  lab: \"CODATA\"\n- name: alpha_s_mz\n  display_name: \"Strong coupling constant alpha_s(M_Z) (PDG 2024)\"\n  lean_def: alpha_s_mz\n  value: 0.1180\n  uncertainty: 0.0009\n  unit: \"dimensionless\"\n  theory_bound: \"[0.10, 0.13]\"\n  theory_bound_name: \"Asymptotic freedom range\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: sin2_theta_w\n  display_name: \"Weak mixing angle sin^2(theta_W) MSbar (PDG 2024)\"\n  lean_def: sin2_theta_w\n  value: 0.23129\n  uncertainty: 0.00004\n  unit: \"dimensionless\"\n  theory_bound: \"[0.22, 0.24]\"\n  theory_bound_name: \"EW precision fit\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: proton_electron_mass_ratio\n  display_name: \"Proton-to-electron mass ratio (CODATA 2022)\"\n  lean_def: proton_electron_mass_ratio\n  value: 1836.152673426\n  uncertainty: 0.000000032\n  unit: \"dimensionless\"\n  theory_bound: \"[1836.0, 1837.0]\"\n  theory_bound_name: \"QCD+QED consistency\"\n  pass: true\n  reference: \"Tiesinga et al., Rev. Mod. Phys. 97, 025002 (2025)\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"CODATA\"\n- name: rydberg_constant\n  display_name: \"Rydberg constant R_inf (CODATA 2022)\"\n  lean_def: rydberg_constant\n  value: 10973731.568157\n  uncertainty: 0.000012\n  unit: \"m^-1\"\n  theory_bound: \"[10973731, 10973732]\"\n  theory_bound_name: \"QED hydrogen spectroscopy\"\n  pass: true\n  reference: \"Tiesinga et al., Rev. Mod. Phys. 97, 025002 (2025)\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"CODATA\"\n- name: gravitational_constant\n  display_name: \"Newtonian gravitational constant G (CODATA 2022)\"\n  lean_def: gravitational_constant_scaled\n  value: 6.67430\n  uncertainty: 0.00015\n  unit: \"10^-11 m^3 kg^-1 s^-2\"\n  theory_bound: \"[6.67, 6.68]\"\n  theory_bound_name: \"Gravity measurement range\"\n  pass: true\n  reference: \"Tiesinga et al., Rev. Mod. Phys. 97, 025002 (2025)\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"CODATA\"\n- name: proton_charge_radius\n  display_name: \"Proton charge radius (CODATA 2022)\"\n  lean_def: proton_charge_radius\n  value: 0.84075\n  uncertainty: 0.00640\n  unit: \"fm\"\n  theory_bound: \"[0.82, 0.88]\"\n  theory_bound_name: \"Hydrogen spectroscopy range\"\n  pass: true\n  reference: \"Tiesinga et al., Rev. Mod. Phys. 97, 025002 (2025)\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"CODATA\"",
+      "body": "/- @experiment\n- name: alpha_inverse_codata2022\n  display_name: \"Inverse fine structure constant (CODATA 2022)\"\n  lean_def: alpha_inverse_codata2022\n  value: 137.035999177\n  uncertainty: 0.000000021\n  unit: \"dimensionless\"\n  theory_bound: \"[137.03, 137.04]\"\n  theory_bound_name: \"QED consistency\"\n  pass: true\n  reference: \"Tiesinga et al., Rev. Mod. Phys. 97, 025002 (2025)\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"CODATA\"\n- name: alpha_inverse_codata2018\n  display_name: \"Inverse fine structure constant (CODATA 2018)\"\n  lean_def: alpha_inverse_codata2018\n  value: 137.035999084\n  uncertainty: 0.000000021\n  unit: \"dimensionless\"\n  theory_bound: \"[137.03, 137.04]\"\n  theory_bound_name: \"QED consistency\"\n  pass: true\n  reference: \"Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)\"\n  doi: \"10.1103/RevModPhys.93.025010\"\n  year: 2021\n  lab: \"CODATA\"\n- name: sin2_theta_w\n  display_name: \"Weak mixing angle sin^2(theta_W) MSbar (PDG 2024)\"\n  lean_def: sin2_theta_w\n  value: 0.23129\n  uncertainty: 0.00004\n  unit: \"dimensionless\"\n  theory_bound: \"[0.22, 0.24]\"\n  theory_bound_name: \"EW precision fit\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: proton_electron_mass_ratio\n  display_name: \"Proton-to-electron mass ratio (CODATA 2022)\"\n  lean_def: proton_electron_mass_ratio\n  value: 1836.152673426\n  uncertainty: 0.000000032\n  unit: \"dimensionless\"\n  theory_bound: \"[1836.0, 1837.0]\"\n  theory_bound_name: \"QCD+QED consistency\"\n  pass: true\n  reference: \"Tiesinga et al., Rev. Mod. Phys. 97, 025002 (2025)\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"CODATA\"\n- name: rydberg_constant\n  display_name: \"Rydberg constant R_inf (CODATA 2022)\"\n  lean_def: rydberg_constant\n  value: 10973731.568157\n  uncertainty: 0.000012\n  unit: \"m^-1\"\n  theory_bound: \"[10973731, 10973732]\"\n  theory_bound_name: \"QED hydrogen spectroscopy\"\n  pass: true\n  reference: \"Tiesinga et al., Rev. Mod. Phys. 97, 025002 (2025)\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"CODATA\"\n- name: gravitational_constant\n  display_name: \"Newtonian gravitational constant G (CODATA 2022)\"\n  lean_def: gravitational_constant_scaled\n  value: 6.67430\n  uncertainty: 0.00015\n  unit: \"10^-11 m^3 kg^-1 s^-2\"\n  theory_bound: \"[6.67, 6.68]\"\n  theory_bound_name: \"Gravity measurement range\"\n  pass: true\n  reference: \"Tiesinga et al., Rev. Mod. Phys. 97, 025002 (2025)\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"CODATA\"\n- name: proton_charge_radius\n  display_name: \"Proton charge radius (CODATA 2022)\"\n  lean_def: proton_charge_radius\n  value: 0.84075\n  uncertainty: 0.00640\n  unit: \"fm\"\n  theory_bound: \"[0.82, 0.88]\"\n  theory_bound_name: \"Hydrogen spectroscopy range\"\n  pass: true\n  reference: \"Tiesinga et al., Rev. Mod. Phys. 97, 025002 (2025)\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"CODATA\"",
       "id": "fundamental_constants_test",
       "label": "CODATA 2022 Constants",
       "domain": "particle_physics",
@@ -46574,7 +46581,7 @@
     },
     {
       "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
-      "body": "/- @experiment\n- name: alpha_s_tau\n  display_name: \"Strong coupling alpha_s(m_tau) (PDG 2024)\"\n  lean_def: alpha_s_tau\n  value: 0.330\n  uncertainty: 0.014\n  unit: \"dimensionless\"\n  theory_bound: \"(0, 1)\"\n  theory_bound_name: \"Perturbative QCD regime\"\n  pass: true\n  reference: \"PDG 2024, from tau hadronic width\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"\n- name: alpha_s_mz\n  display_name: \"Strong coupling alpha_s(M_Z) world average (PDG 2024)\"\n  lean_def: alpha_s_mz\n  value: 0.1180\n  uncertainty: 0.0009\n  unit: \"dimensionless\"\n  theory_bound: \"[0, 0.5]\"\n  theory_bound_name: \"Perturbative QCD at Z pole\"\n  pass: true\n  reference: \"PDG 2024, Workman et al. (PTEP 2022, 083C01)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"\n- name: alpha_s_1tev\n  display_name: \"Strong coupling alpha_s(1 TeV) (CMS 2015)\"\n  lean_def: alpha_s_1tev\n  value: 0.0876\n  uncertainty: 0.0047\n  unit: \"dimensionless\"\n  theory_bound: \"[0, 0.5]\"\n  theory_bound_name: \"Perturbative QCD at TeV\"\n  pass: true\n  reference: \"CMS Collaboration, Eur. Phys. J. C 75, 186 (2015)\"\n  doi: \"10.1140/epjc/s10052-015-3376-y\"\n  year: 2015\n  lab: \"CERN CMS\"\n- name: alpha1_inv_mz\n  display_name: \"Inverse U(1) coupling alpha1^-1(M_Z) (PDG 2024)\"\n  lean_def: alpha1_inv_mz\n  value: 59.00\n  uncertainty: 0.02\n  unit: \"dimensionless\"\n  theory_bound: \"[55, 65]\"\n  theory_bound_name: \"GUT normalization\"\n  pass: true\n  reference: \"PDG 2024, LEP Electroweak Working Group\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"LEP/PDG\"\n- name: alpha2_inv_mz\n  display_name: \"Inverse SU(2) coupling alpha2^-1(M_Z) (PDG 2024)\"\n  lean_def: alpha2_inv_mz\n  value: 29.57\n  uncertainty: 0.02\n  unit: \"dimensionless\"\n  theory_bound: \"[27, 32]\"\n  theory_bound_name: \"Electroweak fit\"\n  pass: true\n  reference: \"PDG 2024, LEP Electroweak Working Group\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"LEP/PDG\"",
+      "body": "/- @experiment\n- name: alpha_s_tau\n  display_name: \"Strong coupling alpha_s(m_tau) (PDG 2024)\"\n  lean_def: alpha_s_tau\n  value: 0.330\n  uncertainty: 0.014\n  unit: \"dimensionless\"\n  theory_bound: \"(0, 1)\"\n  theory_bound_name: \"Perturbative QCD regime\"\n  pass: true\n  reference: \"PDG 2024, from tau hadronic width\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"\n- name: alpha_s_mz\n  display_name: \"Strong coupling alpha_s(M_Z) world average (PDG 2024)\"\n  lean_def: alpha_s_mz\n  value: 0.1180\n  uncertainty: 0.0009\n  unit: \"dimensionless\"\n  theory_bound: \"[0, 0.5]\"\n  theory_bound_name: \"Perturbative QCD at Z pole\"\n  pass: true\n  reference: \"PDG 2024, Navas et al., Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: alpha_s_1tev\n  display_name: \"Strong coupling alpha_s(1 TeV) (CMS 2015)\"\n  lean_def: alpha_s_1tev\n  value: 0.0876\n  uncertainty: 0.0047\n  unit: \"dimensionless\"\n  theory_bound: \"[0, 0.5]\"\n  theory_bound_name: \"Perturbative QCD at TeV\"\n  pass: true\n  reference: \"CMS Collaboration, Eur. Phys. J. C 75, 186 (2015)\"\n  doi: \"10.1140/epjc/s10052-015-3376-y\"\n  year: 2015\n  lab: \"CERN CMS\"\n- name: alpha1_inv_mz\n  display_name: \"Inverse U(1) coupling alpha1^-1(M_Z) (PDG 2024)\"\n  lean_def: alpha1_inv_mz\n  value: 59.00\n  uncertainty: 0.02\n  unit: \"dimensionless\"\n  theory_bound: \"[55, 65]\"\n  theory_bound_name: \"GUT normalization\"\n  pass: true\n  reference: \"PDG 2024, LEP Electroweak Working Group\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"LEP/PDG\"\n- name: alpha2_inv_mz\n  display_name: \"Inverse SU(2) coupling alpha2^-1(M_Z) (PDG 2024)\"\n  lean_def: alpha2_inv_mz\n  value: 29.57\n  uncertainty: 0.02\n  unit: \"dimensionless\"\n  theory_bound: \"[27, 32]\"\n  theory_bound_name: \"Electroweak fit\"\n  pass: true\n  reference: \"PDG 2024, LEP Electroweak Working Group\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"LEP/PDG\"",
       "id": "asymptotic_freedom_test",
       "label": "Asymptotic Freedom Validation",
       "domain": "particle_physics",

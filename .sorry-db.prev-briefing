@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-28T19:36:16.784445",
+  "generated": "2026-05-30T14:39:03.471867",
   "stats": {
     "total": 11,
     "total_sorry_tokens": 11,
@@ -5158,7 +5158,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 2212,
+      "line": 2214,
       "name": "lemma AnalyticOrbit.hasDerivAt_expOrbit_general",
       "kind": "lemma",
       "decl_name": "AnalyticOrbit.hasDerivAt_expOrbit_general",
@@ -5312,7 +5312,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-07T20:50:49.026561",
       "last_attempt_notes": "",
-      "line": 2402,
+      "line": 2421,
       "missing_typeclasses": [],
       "name": "theorem cauchySeq_stepApprox_measurable",
       "reference": "",
@@ -5327,7 +5327,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2510,
+      "line": 2529,
       "name": "theorem stepApprox_convergence",
       "kind": "theorem",
       "decl_name": "stepApprox_convergence",
@@ -5380,7 +5380,7 @@
       "known_elaborator_errors": "session 98: false statement detected",
       "last_attempt": "2026-04-13T11:44:38.413360",
       "last_attempt_notes": "",
-      "line": 2649,
+      "line": 2668,
       "missing_typeclasses": [],
       "name": "def integralBounded",
       "reference": "",
@@ -5414,7 +5414,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413381",
       "last_attempt_notes": "",
-      "line": 2996,
+      "line": 3059,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_comp",
       "reference": "",
@@ -5448,7 +5448,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413388",
       "last_attempt_notes": "",
-      "line": 3330,
+      "line": 3476,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_adjoint",
       "reference": "",
@@ -5482,7 +5482,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413394",
       "last_attempt_notes": "[session 149] [success] (from journal)",
-      "line": 3578,
+      "line": 3757,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_indicatorBdd_in_domain",
       "reference": "",
@@ -5497,7 +5497,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3728,
+      "line": 3907,
       "name": "theorem integralBounded_indicatorBdd_tendsto",
       "kind": "theorem",
       "decl_name": "integralBounded_indicatorBdd_tendsto",
@@ -9432,7 +9432,7 @@
     },
     {
       "file": "PhysProof/Foundations/Awareness/FixedPoint.lean",
-      "line": 125,
+      "line": 126,
       "name": "theorem physproof_alphabetizer_has_kleene_fixed_point",
       "kind": "theorem",
       "decl_name": "physproof_alphabetizer_has_kleene_fixed_point",
@@ -21934,7 +21934,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-03T00:00:00",
       "last_attempt_notes": "[session 141] [success] 5 lines. Antiunitary gives inner(\u0398x,\u0398x)=inner(x,x), then inner_self_eq_norm_sq_to_K converts to \u2102, exact_mod_cast to \u211d, pow_left_inj\u2080 extracts equality.",
-      "line": 239,
+      "line": 249,
       "missing_typeclasses": [],
       "name": "theorem CPTOperator.preserves_norm",
       "reference": "Streater & Wightman Ch. 1",
@@ -21949,7 +21949,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 323,
+      "line": 333,
       "name": "theorem cpt_theorem",
       "kind": "theorem",
       "decl_name": "cpt_theorem",
@@ -21983,7 +21983,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1349,
+      "line": 1359,
       "name": "theorem BargmannHallWightmanProperty.feeds_wightman_reconstruction",
       "kind": "theorem",
       "decl_name": "BargmannHallWightmanProperty.feeds_wightman_reconstruction",
@@ -22020,7 +22020,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1526,
+      "line": 1536,
       "name": "theorem cpt_theorem_unconditional",
       "kind": "theorem",
       "decl_name": "cpt_theorem_unconditional",
@@ -22088,7 +22088,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-04T00:00:00",
       "last_attempt_notes": "[session 153] [success] restructured cpt_theorem conclusion",
-      "line": 1612,
+      "line": 1622,
       "missing_typeclasses": [],
       "name": "theorem cpt_implies_equal_masses",
       "reference": "Streater & Wightman, Thm 4-4",
@@ -22103,7 +22103,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1646,
+      "line": 1656,
       "name": "theorem cpt_implies_equal_masses_unconditional",
       "kind": "theorem",
       "decl_name": "cpt_implies_equal_masses_unconditional",
@@ -22168,7 +22168,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-03T00:00:00",
       "last_attempt_notes": "[session 145] [success] (from journal)",
-      "line": 1779,
+      "line": 1789,
       "missing_typeclasses": [],
       "name": "theorem cpt_preserves_mass_gap",
       "reference": "Streater & Wightman, Thm 4-3, property (2)",
@@ -36275,6 +36275,34 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean",
+      "body": "# Continuous-f route axiom certificate (ST-A6)\n\nA build-gated certificate that the continuous-f bounded functional calculus\nis free of the `weighted_stepFun_L2_convergence` axiom.",
+      "id": "pvm_continuous_axiom_audit",
+      "label": "Continuous-f route axiom certificate",
+      "phase": 1,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "pvm_integration"
+      ],
+      "desc": "A build-gated certificate that the continuous-f bounded-functional-calculus chain in PVMIntegration is free of the weighted_stepFun_L2_convergence axiom. ST-A6's fail-closed witness.",
+      "relevance": "ST-A6 retires weighted_stepFun_L2_convergence along the continuous-f route. The agreement-theorem bridge (s498) made the continuous-f *algebra* theorems silently inherit the axiom; session 573 re-proved them directly off the axiom-free continuous tendsto. This file pins that result mechanically: every continuous-f operator-algebra result is asserted free of the axiom, so a regression breaks the build instead of passing silently.",
+      "ref": "PVMIntegration.lean, PhysProof/Util/AssertNotAxiom.lean",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Ch. VII",
+          "url": "https://doi.org/10.1016/B978-0-12-585001-8.X5001-6",
+          "type": "source"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMMeasureIntegration.lean",
       "body": "# PVM Measure Integration Bridge\n\nBase-case bridge lemmas linking the PhysProof-side PVM integration\n(`integralBounded`/`stepApprox`) with Mathlib's Lebesgue integration\n(`\u222b\u207b f \u2202\u03bc`) applied to the scalar PVM measure `scalarPVMMeasure E x`.\n\n## Purpose\n\nThe spectral theorem uniqueness (`scalarMeasure_eq_of_bounded_integrals_agree`\nin SpectralTheorem.lean) and the L\u00b2 convergence of weighted step-function\nsums (`weighted_stepFun_L2_convergence` in PVMIntegration.lean) both need a\nbridge that rewrites PhysProof-side Pythagorean sums as Mathlib lintegrals\nagainst `scalarPVMMeasure E x`.\n\nThe finishing step for uniqueness is Mathlib's\n`MeasureTheory.ext_of_forall_integral_eq_of_IsFiniteMeasure`. This file\nprovides the base cases (indicators + finite linear combinations of\nindicators = simple functions) that all downstream uses can compose.\n\n## Base cases\n\n1. `lintegral_indicator_scalarPVMMeasure` \u2014 the indicator of a half-open\n   interval integrates to the measure of that interval.\n\n2. `lintegral_simpleFun_scalarPVMMeasure` \u2014 a finite linear combination of\n   indicators integrates to the linear combination of measures. This is the\n   linearity step that connects to Pythagorean sums.",
       "id": "pvm_measure_integration",
@@ -37360,6 +37388,34 @@
         }
       ],
       "axiom_count": 1,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralGapAxiomAudit.lean",
+      "body": "# Spectral-gap n\u22644 axiom certificate\n\nA build-gated certificate that the `_for_n_le_4` spectral-gap continuity\ntheorems are free of `hermitian_eigenvalues\u2080_continuous`.",
+      "id": "neural_gap_axiom_audit",
+      "label": "Spectral-gap n\u22644 axiom certificate",
+      "phase": 6,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "neural_gap_detection"
+      ],
+      "desc": "A build-gated certificate that the n\u22644 spectral-gap continuity theorems are free of the hermitian_eigenvalues\u2080_continuous axiom, as their docstrings claim. The active-surface-shrinkage payload, mechanically pinned.",
+      "relevance": "NeuralGapDetection states that its _for_n_le_4 continuity theorems are \"axiom-free \u2014 does not consume hermitian_eigenvalues\u2080_continuous.\" That is a verifiable claim about what the kernel sees. This file turns the docstring promise into a compile error if a future edit ever routes one of them back through the axiom.",
+      "ref": "PhysProof/Util/AssertNotAxiom.lean, NeuralGapDetection.lean",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "de Moura & Ullrich, The Lean 4 Theorem Prover and Programming Language, CADE 28 (2021)",
+          "url": "https://doi.org/10.1007/978-3-030-79876-5_37",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
     },
@@ -40341,6 +40397,34 @@
       "axiom_count": 3,
       "status": "ready",
       "sorry_count": 1
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/ConnectionKernelAudit.lean",
+      "body": "# Horizontal-lift pure-kernel certificate\n\nA build-gated certificate that the horizontal-lift structural theorems rest\nonly on Lean's three standard axioms.",
+      "id": "connection_kernel_audit",
+      "label": "Horizontal-lift pure-kernel certificate",
+      "phase": 2,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "connection"
+      ],
+      "desc": "A build-gated certificate that the horizontal-lift structural theorems (horizontality, gauge-equivariance, zero-lift) rest on Lean's three standard axioms alone \u2014 no dependence on the ODE-existence sorry or the smoothness placeholder axiom they sit beside.",
+      "relevance": "Connection.lean contains the horizontalLift_exists sorry (ODE theory) and the LieAlgValued1FormIsSmooth placeholder axiom. The structural lift lemmas, by contrast, are pure algebra of the connection form and so are pure-kernel. assert_pure_kernel pins that separation: a future edit that accidentally routes them through the sorry/axiom breaks the build.",
+      "ref": "PhysProof/Util/AssertPureKernel.lean, Connection.lean",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Kobayashi & Nomizu, Foundations of Differential Geometry, Vol. I, Ch. II",
+          "url": "https://doi.org/10.1002/9781118788561",
+          "type": "source"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
@@ -43453,6 +43537,34 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrixKernelAudit.lean",
+      "body": "# Transfer-matrix path-\u03b2 pure-kernel certificate\n\nA build-gated certificate that the path-\u03b2 transfer-matrix square-root lemmas\nrest only on Lean's three standard axioms.",
+      "id": "transfer_matrix_kernel_audit",
+      "label": "Transfer-matrix path-\u03b2 pure-kernel certificate",
+      "phase": 8,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "transfer_matrix"
+      ],
+      "desc": "A build-gated certificate that the transfer-matrix square-root path-\u03b2 lemmas rest on Lean's three standard axioms alone \u2014 no spectral-theorem axiom, no sorry. Locks the Yang-Mills property surface a future Mathlib-CFC retirement must preserve.",
+      "relevance": "The path-\u03b2 lemmas extract structural content from TransferMatrixSquareRootProperty as a hypothesis, deliberately NOT invoking the axiomatized spectral theorem, so that an honest discharge of that axiom leaves them intact. assert_pure_kernel turns \"axiom-free at the kernel level\" from a docstring into a compile-time invariant on the mass-gap road.",
+      "ref": "PhysProof/Util/AssertPureKernel.lean, TransferMatrix.lean",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "de Moura & Ullrich, The Lean 4 Theorem Prover and Programming Language, CADE 28 (2021)",
+          "url": "https://doi.org/10.1007/978-3-030-79876-5_37",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
       "body": "# Wick Rotation: Minkowski \u2194 Euclidean Analytic Continuation\n\nWick rotation is the analytic continuation from Minkowski spacetime (real time t)\nto Euclidean spacetime (imaginary time \u03c4 = it). This is the technical bridge\nbetween two formulations of quantum field theory:\n\n- **Minkowski (Wightman):** vacuum expectations W_n(x\u2081,...,x\u2099) satisfy the\n  Wightman axioms. The mass gap appears as a spectral condition on the\n  Hamiltonian: \u03c3(H) = {0} \u222a [\u0394, \u221e).\n\n- **Euclidean (Osterwalder-Schrader):** Schwinger functions S_n(x\u2081,...,x\u2099)\n  satisfy the OS axioms. The mass gap appears as exponential decay:\n  S\u2082(x, y) ~ exp(-\u0394|\u03c4_x - \u03c4_y|).\n\nThe connection: W_n analytically continues to S_n (and vice versa) via\nt \u2192 -i\u03c4. The OS reconstruction theorem (Reconstruction.lean) goes from\nEuclidean to Minkowski. This file establishes the reverse direction and\nthe equivalence of the mass gap condition.\n\n## The key insight for the mass gap\n\nIn Minkowski spacetime, the 2-point function is:\n  W\u2082(t, x) = \u27e8\u03a9, e^{iHt} \u03c6(0) e^{-iHt} \u03c6(x) \u03a9\u27e9\n\nThe spectral decomposition of H gives:\n  W\u2082(t, x) = \u222b_\u0394^\u221e e^{iEt} \u03c1(E, x) dE\n\nWick-rotating t \u2192 -i\u03c4:\n  S\u2082(\u03c4, x) = \u222b_\u0394^\u221e e^{-E\u03c4} \u03c1(E, x) dE\n\nThis converges for \u03c4 > 0 and decays as e^{-\u0394\u03c4} \u2014 the mass gap \u0394 appears\nas the leading exponential decay rate. Measuring this decay rate in the\nEuclidean formulation is how lattice QCD computations extract masses.\n\n## Main definitions\n\n* `WickRotation` \u2014 structure connecting Minkowski and Euclidean formulations\n* `wick_rotation_wightman_to_schwinger` \u2014 W_n \u2192 S_n via t \u2192 -i\u03c4\n* `massGap_equivalence` \u2014 Minkowski gap \u0394 \u2194 Euclidean decay rate \u0394\n* `schwinger_two_point_decay` \u2014 S\u2082 decays exponentially with rate = mass gap\n\n## References\n\n* Osterwalder & Schrader, *Commun. Math. Phys.* 31 (1973) and 42 (1975)\n* Glimm & Jaffe, *Quantum Physics*, Ch. 6\n* Reed & Simon, *Methods of Modern Math. Physics II*, Ch. X",
       "id": "wick_rotation",
@@ -44303,6 +44415,34 @@
         }
       ],
       "axiom_count": 3,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Targets/CapstoneVacuityAudit.lean",
+      "body": "# Capstone vacuity certificate\n\nA build-gated certificate that the headline `_unconditional` capstones\nhave non-vacuous conclusions.",
+      "id": "capstone_vacuity_audit",
+      "label": "Capstone vacuity certificate",
+      "phase": 11,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "assert_not_vacuous"
+      ],
+      "desc": "A build-gated certificate that the headline _unconditional capstones have non-vacuous conclusions \u2014 they do not reduce to True or \u2203 _, True. Locks the project's flagship honest results against a silent weakening of their statements.",
+      "relevance": "The honest-count framework's whole point is that a proof's strength lives in its statement. A capstone \"simplified\" down to a trivially-true conclusion would pass every sorry census while proving nothing. assert_not_vacuous makes that regression a compile error for the four headline _unconditional theorems.",
+      "ref": "PhysProof/Util/AssertNotVacuous.lean, detect-vacuous.py",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "de Moura & Ullrich, The Lean 4 Theorem Prover and Programming Language, CADE 28 (2021)",
+          "url": "https://doi.org/10.1007/978-3-030-79876-5_37",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
     },
@@ -45354,6 +45494,84 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Util/AssertNotAxiom.lean",
+      "body": "# assert_not_axiom\n\nA build-gated command asserting a declaration is free of a named axiom.",
+      "id": "assert_not_axiom",
+      "label": "assert_not_axiom command",
+      "phase": 0,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [],
+      "desc": "A build-gated command that fails compilation if a declaration transitively depends on a named axiom. The mechanical certificate behind axiom-retirement claims.",
+      "relevance": "Axiom retirement (e.g. the ST-A continuous-f route off weighted_stepFun_L2_convergence) needs a fail-closed witness. assert_no_sorry checks sorryAx; this checks any named axiom, so \"this declaration no longer uses axiom X\" becomes a compile error if it ever regresses.",
+      "ref": "Lean.collectAxioms, Mathlib.Util.AssertNoSorry",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "de Moura & Ullrich, The Lean 4 Theorem Prover and Programming Language, CADE 28 (2021)",
+          "url": "https://doi.org/10.1007/978-3-030-79876-5_37",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Util/AssertNotVacuous.lean",
+      "body": "# assert_not_vacuous\n\nA build-gated command asserting a declaration's conclusion is not vacuous.",
+      "id": "assert_not_vacuous",
+      "label": "assert_not_vacuous command",
+      "phase": 0,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [],
+      "desc": "A build-gated command that fails compilation if a declaration's conclusion is True or a (nested) \u2203 _, True \u2014 the vacuity that even a sorried theorem can hide. Completes the assert_no_sorry / assert_not_axiom / assert_not_vacuous mechanical-honesty trio.",
+      "relevance": "A sorried theorem with a vacuous conclusion (\u2203x,True / True) is open work that, even when \"closed\", proves nothing \u2014 the closed-vacuity detectors miss it because the body is still `sorry`. This command checks the STATEMENT, independent of the body, so a capstone can be locked against silent weakening to a trivially-true conclusion. The A1-gap detector named in CLAUDE.md Next Priority.",
+      "ref": "detect-vacuous.py, PhysProof/Util/AssertNotAxiom.lean",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "de Moura & Ullrich, The Lean 4 Theorem Prover and Programming Language, CADE 28 (2021)",
+          "url": "https://doi.org/10.1007/978-3-030-79876-5_37",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Util/AssertPureKernel.lean",
+      "body": "# assert_pure_kernel\n\nA build-gated command asserting a declaration rests only on Lean's three\nstandard axioms.",
+      "id": "assert_pure_kernel",
+      "label": "assert_pure_kernel command",
+      "phase": 0,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [],
+      "desc": "A build-gated command that fails compilation unless a declaration rests on nothing but Lean's three standard axioms (propext, Classical.choice, Quot.sound) \u2014 no project axiom, no sorry. The strongest mechanical-honesty assertion.",
+      "relevance": "\"Axiom-free at the kernel level\" is the strongest honest claim a PhysProof declaration can make: it rests on classical logic alone, no project-specific debt and no sorry. assert_not_axiom checks against ONE named axiom; this checks against ALL of them at once, so a pure-kernel property surface (e.g. the Yang-Mills transfer-matrix path-\u03b2 lemmas) is locked against any future contamination.",
+      "ref": "PhysProof/Util/AssertNotAxiom.lean, Lean.collectAxioms",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "de Moura & Ullrich, The Lean 4 Theorem Prover and Programming Language, CADE 28 (2021)",
+          "url": "https://doi.org/10.1007/978-3-030-79876-5_37",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/AwarenessTest.lean",
       "body": "/- @experiment\n- name: awareness_A1_witness_length\n  display_name: \"AWARENESS A1 \u2014 alphabetization-closure witness length\"\n  lean_def: awareness_A1_witness_length\n  value: 0\n  uncertainty: 0\n  unit: \"characters\"\n  theory_bound: \"[0, infinity)\"\n  theory_bound_name: \"A1 Alphabetization closure (\u2203 code, ...)\"\n  pass: true\n  reference: \"Mischa & Claude, Participatory Proof \u00a74.1 (2026)\"\n  doi: \"\"\n  year: 2026\n  lab: \"PhysProof (self-measurement)\"\n- name: awareness_A2_temperature_kelvin\n  display_name: \"AWARENESS A2 \u2014 substrate temperature (ambient)\"\n  lean_def: awareness_A2_temperature\n  value: 295\n  uncertainty: 5\n  unit: \"K\"\n  theory_bound: \"(0, 500]\"\n  theory_bound_name: \"A2 Landauer-Bekenstein positivity (T > 0)\"\n  pass: true\n  reference: \"Mischa & Claude, Participatory Proof \u00a74.2 (2026); Landauer 1961\"\n  doi: \"10.1147/rd.53.0183\"\n  year: 2026\n  lab: \"PhysProof (self-measurement)\"\n- name: awareness_A3_genuine_fibre_distinct_kinds\n  display_name: \"AWARENESS A3 \u2014 honest-count classifier distinct buckets\"\n  lean_def: awareness_A3_classifier_buckets\n  value: 2\n  uncertainty: 0\n  unit: \"buckets\"\n  theory_bound: \"[1, 5]\"\n  theory_bound_name: \"A3 Honest self-accounting (nontrivial classifier)\"\n  pass: true\n  reference: \"Mischa & Claude, Participatory Proof \u00a74.3 (2026); session 247 classifier\"\n  doi: \"\"\n  year: 2026\n  lab: \"PhysProof (self-measurement)\"\n- name: awareness_A4_error_budget\n  display_name: \"AWARENESS A4 \u2014 empirical-coupling error budget\"\n  lean_def: awareness_A4_error_budget\n  value: 3\n  uncertainty: 0\n  unit: \"percent\"\n  theory_bound: \"[0, 10]\"\n  theory_bound_name: \"A4 Empirical anchoring (|pred - meas| \u2264 \u03b5\u00b7err)\"\n  pass: true\n  reference: \"Mischa & Claude, Participatory Proof \u00a74.4 (2026); PDG 2024\"\n  doi: \"\"\n  year: 2026\n  lab: \"PhysProof (self-measurement)\"",
       "id": "awareness_test",
@@ -46046,7 +46264,7 @@
     },
     {
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "body": "/- @experiment\n- name: alpha_inverse_codata2022\n  display_name: \"Inverse fine structure constant (CODATA 2022)\"\n  lean_def: alpha_inverse_codata2022\n  value: 137.035999177\n  uncertainty: 0.000000021\n  unit: \"dimensionless\"\n  theory_bound: \"[137.03, 137.04]\"\n  theory_bound_name: \"QED consistency\"\n  pass: true\n  reference: \"Tiesinga et al., Rev. Mod. Phys. 97, 025002 (2025)\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"CODATA\"\n- name: alpha_inverse_codata2018\n  display_name: \"Inverse fine structure constant (CODATA 2018)\"\n  lean_def: alpha_inverse_codata2018\n  value: 137.035999084\n  uncertainty: 0.000000021\n  unit: \"dimensionless\"\n  theory_bound: \"[137.03, 137.04]\"\n  theory_bound_name: \"QED consistency\"\n  pass: true\n  reference: \"Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)\"\n  doi: \"10.1103/RevModPhys.93.025010\"\n  year: 2021\n  lab: \"CODATA\"\n- name: alpha_s_mz\n  display_name: \"Strong coupling constant alpha_s(M_Z) (PDG 2024)\"\n  lean_def: alpha_s_mz\n  value: 0.1180\n  uncertainty: 0.0009\n  unit: \"dimensionless\"\n  theory_bound: \"[0.10, 0.13]\"\n  theory_bound_name: \"Asymptotic freedom range\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: sin2_theta_w\n  display_name: \"Weak mixing angle sin^2(theta_W) MSbar (PDG 2024)\"\n  lean_def: sin2_theta_w\n  value: 0.23129\n  uncertainty: 0.00004\n  unit: \"dimensionless\"\n  theory_bound: \"[0.22, 0.24]\"\n  theory_bound_name: \"EW precision fit\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: proton_electron_mass_ratio\n  display_name: \"Proton-to-electron mass ratio (CODATA 2022)\"\n  lean_def: proton_electron_mass_ratio\n  value: 1836.152673426\n  uncertainty: 0.000000032\n  unit: \"dimensionless\"\n  theory_bound: \"[1836.0, 1837.0]\"\n  theory_bound_name: \"QCD+QED consistency\"\n  pass: true\n  reference: \"Tiesinga et al., Rev. Mod. Phys. 97, 025002 (2025)\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"CODATA\"\n- name: rydberg_constant\n  display_name: \"Rydberg constant R_inf (CODATA 2022)\"\n  lean_def: rydberg_constant\n  value: 10973731.568157\n  uncertainty: 0.000012\n  unit: \"m^-1\"\n  theory_bound: \"[10973731, 10973732]\"\n  theory_bound_name: \"QED hydrogen spectroscopy\"\n  pass: true\n  reference: \"Tiesinga et al., Rev. Mod. Phys. 97, 025002 (2025)\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"CODATA\"\n- name: gravitational_constant\n  display_name: \"Newtonian gravitational constant G (CODATA 2022)\"\n  lean_def: gravitational_constant_scaled\n  value: 6.67430\n  uncertainty: 0.00015\n  unit: \"10^-11 m^3 kg^-1 s^-2\"\n  theory_bound: \"[6.67, 6.68]\"\n  theory_bound_name: \"Gravity measurement range\"\n  pass: true\n  reference: \"Tiesinga et al., Rev. Mod. Phys. 97, 025002 (2025)\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"CODATA\"\n- name: proton_charge_radius\n  display_name: \"Proton charge radius (CODATA 2022)\"\n  lean_def: proton_charge_radius\n  value: 0.84075\n  uncertainty: 0.00640\n  unit: \"fm\"\n  theory_bound: \"[0.82, 0.88]\"\n  theory_bound_name: \"Hydrogen spectroscopy range\"\n  pass: true\n  reference: \"Tiesinga et al., Rev. Mod. Phys. 97, 025002 (2025)\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"CODATA\"",
+      "body": "/- @experiment\n- name: alpha_inverse_codata2022\n  display_name: \"Inverse fine structure constant (CODATA 2022)\"\n  lean_def: alpha_inverse_codata2022\n  value: 137.035999177\n  uncertainty: 0.000000021\n  unit: \"dimensionless\"\n  theory_bound: \"[137.03, 137.04]\"\n  theory_bound_name: \"QED consistency\"\n  pass: true\n  reference: \"Tiesinga et al., Rev. Mod. Phys. 97, 025002 (2025)\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"CODATA\"\n- name: alpha_inverse_codata2018\n  display_name: \"Inverse fine structure constant (CODATA 2018)\"\n  lean_def: alpha_inverse_codata2018\n  value: 137.035999084\n  uncertainty: 0.000000021\n  unit: \"dimensionless\"\n  theory_bound: \"[137.03, 137.04]\"\n  theory_bound_name: \"QED consistency\"\n  pass: true\n  reference: \"Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)\"\n  doi: \"10.1103/RevModPhys.93.025010\"\n  year: 2021\n  lab: \"CODATA\"\n- name: sin2_theta_w\n  display_name: \"Weak mixing angle sin^2(theta_W) MSbar (PDG 2024)\"\n  lean_def: sin2_theta_w\n  value: 0.23129\n  uncertainty: 0.00004\n  unit: \"dimensionless\"\n  theory_bound: \"[0.22, 0.24]\"\n  theory_bound_name: \"EW precision fit\"\n  pass: true\n  reference: \"S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: proton_electron_mass_ratio\n  display_name: \"Proton-to-electron mass ratio (CODATA 2022)\"\n  lean_def: proton_electron_mass_ratio\n  value: 1836.152673426\n  uncertainty: 0.000000032\n  unit: \"dimensionless\"\n  theory_bound: \"[1836.0, 1837.0]\"\n  theory_bound_name: \"QCD+QED consistency\"\n  pass: true\n  reference: \"Tiesinga et al., Rev. Mod. Phys. 97, 025002 (2025)\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"CODATA\"\n- name: rydberg_constant\n  display_name: \"Rydberg constant R_inf (CODATA 2022)\"\n  lean_def: rydberg_constant\n  value: 10973731.568157\n  uncertainty: 0.000012\n  unit: \"m^-1\"\n  theory_bound: \"[10973731, 10973732]\"\n  theory_bound_name: \"QED hydrogen spectroscopy\"\n  pass: true\n  reference: \"Tiesinga et al., Rev. Mod. Phys. 97, 025002 (2025)\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"CODATA\"\n- name: gravitational_constant\n  display_name: \"Newtonian gravitational constant G (CODATA 2022)\"\n  lean_def: gravitational_constant_scaled\n  value: 6.67430\n  uncertainty: 0.00015\n  unit: \"10^-11 m^3 kg^-1 s^-2\"\n  theory_bound: \"[6.67, 6.68]\"\n  theory_bound_name: \"Gravity measurement range\"\n  pass: true\n  reference: \"Tiesinga et al., Rev. Mod. Phys. 97, 025002 (2025)\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"CODATA\"\n- name: proton_charge_radius\n  display_name: \"Proton charge radius (CODATA 2022)\"\n  lean_def: proton_charge_radius\n  value: 0.84075\n  uncertainty: 0.00640\n  unit: \"fm\"\n  theory_bound: \"[0.82, 0.88]\"\n  theory_bound_name: \"Hydrogen spectroscopy range\"\n  pass: true\n  reference: \"Tiesinga et al., Rev. Mod. Phys. 97, 025002 (2025)\"\n  doi: \"10.1103/RevModPhys.97.025002\"\n  year: 2025\n  lab: \"CODATA\"",
       "id": "fundamental_constants_test",
       "label": "CODATA 2022 Constants",
       "domain": "particle_physics",
@@ -46356,7 +46574,7 @@
     },
     {
       "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
-      "body": "/- @experiment\n- name: alpha_s_tau\n  display_name: \"Strong coupling alpha_s(m_tau) (PDG 2024)\"\n  lean_def: alpha_s_tau\n  value: 0.330\n  uncertainty: 0.014\n  unit: \"dimensionless\"\n  theory_bound: \"(0, 1)\"\n  theory_bound_name: \"Perturbative QCD regime\"\n  pass: true\n  reference: \"PDG 2024, from tau hadronic width\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"\n- name: alpha_s_mz\n  display_name: \"Strong coupling alpha_s(M_Z) world average (PDG 2024)\"\n  lean_def: alpha_s_mz\n  value: 0.1180\n  uncertainty: 0.0009\n  unit: \"dimensionless\"\n  theory_bound: \"[0, 0.5]\"\n  theory_bound_name: \"Perturbative QCD at Z pole\"\n  pass: true\n  reference: \"PDG 2024, Workman et al. (PTEP 2022, 083C01)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"\n- name: alpha_s_1tev\n  display_name: \"Strong coupling alpha_s(1 TeV) (CMS 2015)\"\n  lean_def: alpha_s_1tev\n  value: 0.0876\n  uncertainty: 0.0047\n  unit: \"dimensionless\"\n  theory_bound: \"[0, 0.5]\"\n  theory_bound_name: \"Perturbative QCD at TeV\"\n  pass: true\n  reference: \"CMS Collaboration, Eur. Phys. J. C 75, 186 (2015)\"\n  doi: \"10.1140/epjc/s10052-015-3376-y\"\n  year: 2015\n  lab: \"CERN CMS\"\n- name: alpha1_inv_mz\n  display_name: \"Inverse U(1) coupling alpha1^-1(M_Z) (PDG 2024)\"\n  lean_def: alpha1_inv_mz\n  value: 59.00\n  uncertainty: 0.02\n  unit: \"dimensionless\"\n  theory_bound: \"[55, 65]\"\n  theory_bound_name: \"GUT normalization\"\n  pass: true\n  reference: \"PDG 2024, LEP Electroweak Working Group\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"LEP/PDG\"\n- name: alpha2_inv_mz\n  display_name: \"Inverse SU(2) coupling alpha2^-1(M_Z) (PDG 2024)\"\n  lean_def: alpha2_inv_mz\n  value: 29.57\n  uncertainty: 0.02\n  unit: \"dimensionless\"\n  theory_bound: \"[27, 32]\"\n  theory_bound_name: \"Electroweak fit\"\n  pass: true\n  reference: \"PDG 2024, LEP Electroweak Working Group\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"LEP/PDG\"",
+      "body": "/- @experiment\n- name: alpha_s_tau\n  display_name: \"Strong coupling alpha_s(m_tau) (PDG 2024)\"\n  lean_def: alpha_s_tau\n  value: 0.330\n  uncertainty: 0.014\n  unit: \"dimensionless\"\n  theory_bound: \"(0, 1)\"\n  theory_bound_name: \"Perturbative QCD regime\"\n  pass: true\n  reference: \"PDG 2024, from tau hadronic width\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"\n- name: alpha_s_mz\n  display_name: \"Strong coupling alpha_s(M_Z) world average (PDG 2024)\"\n  lean_def: alpha_s_mz\n  value: 0.1180\n  uncertainty: 0.0009\n  unit: \"dimensionless\"\n  theory_bound: \"[0, 0.5]\"\n  theory_bound_name: \"Perturbative QCD at Z pole\"\n  pass: true\n  reference: \"PDG 2024, Navas et al., Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: alpha_s_1tev\n  display_name: \"Strong coupling alpha_s(1 TeV) (CMS 2015)\"\n  lean_def: alpha_s_1tev\n  value: 0.0876\n  uncertainty: 0.0047\n  unit: \"dimensionless\"\n  theory_bound: \"[0, 0.5]\"\n  theory_bound_name: \"Perturbative QCD at TeV\"\n  pass: true\n  reference: \"CMS Collaboration, Eur. Phys. J. C 75, 186 (2015)\"\n  doi: \"10.1140/epjc/s10052-015-3376-y\"\n  year: 2015\n  lab: \"CERN CMS\"\n- name: alpha1_inv_mz\n  display_name: \"Inverse U(1) coupling alpha1^-1(M_Z) (PDG 2024)\"\n  lean_def: alpha1_inv_mz\n  value: 59.00\n  uncertainty: 0.02\n  unit: \"dimensionless\"\n  theory_bound: \"[55, 65]\"\n  theory_bound_name: \"GUT normalization\"\n  pass: true\n  reference: \"PDG 2024, LEP Electroweak Working Group\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"LEP/PDG\"\n- name: alpha2_inv_mz\n  display_name: \"Inverse SU(2) coupling alpha2^-1(M_Z) (PDG 2024)\"\n  lean_def: alpha2_inv_mz\n  value: 29.57\n  uncertainty: 0.02\n  unit: \"dimensionless\"\n  theory_bound: \"[27, 32]\"\n  theory_bound_name: \"Electroweak fit\"\n  pass: true\n  reference: \"PDG 2024, LEP Electroweak Working Group\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"LEP/PDG\"",
       "id": "asymptotic_freedom_test",
       "label": "Asymptotic Freedom Validation",
       "domain": "particle_physics",
