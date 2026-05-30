@@ -6135,6 +6135,231 @@ lemma tsum_tsum_eq_tsum_sum_antidiagonal_vec {F : ℕ × ℕ → H} (hF : Summab
   rw [tsum_fintype]
   exact Finset.sum_attach (Finset.antidiagonal k) (fun p => F p)
 
+/-- **Real-valued exponential Cauchy-product coefficient identity** (s576, ST-A4).
+
+    The `ℝ`-valued analogue of `expCoeff_add_antidiagonal`: for real `a, b`
+    and `n : ℕ`, the `n`-th exponential coefficient of `a+b` factors as the
+    anti-diagonal convolution of the coefficients of `a` and `b`:
+
+      (a+b)ⁿ/n! = ∑ (k,m) ∈ antidiagonal n, (aᵏ/k!)·(bᵐ/m!).
+
+    Identical proof to the ℂ version (`(Commute.all a b).add_pow'`,
+    `Nat.choose_mul_factorial_mul_factorial`, `field_simp`,
+    `linear_combination`), specialized to ℝ. Used by
+    `AnalyticOrbit.summable_norm_pair_orbit` to collapse the inner
+    anti-diagonal norm sum into `(‖s‖+‖t‖)ⁿ/n!`.
+
+    Charter Layer 1, Nelson Step 5 (group law — real scalar Cauchy product). -/
+lemma expCoeff_add_antidiagonal_real (a b : ℝ) (n : ℕ) :
+    (a + b) ^ n / (Nat.factorial n : ℝ)
+      = ∑ p ∈ Finset.antidiagonal n,
+          (a ^ p.1 / (Nat.factorial p.1 : ℝ)) * (b ^ p.2 / (Nat.factorial p.2 : ℝ)) := by
+  rw [(Commute.all a b).add_pow' n, Finset.sum_div]
+  refine Finset.sum_congr rfl (fun p hp => ?_)
+  have hpn : p.1 + p.2 = n := Finset.mem_antidiagonal.mp hp
+  have hp1n : p.1 ≤ n := hpn ▸ Nat.le_add_right p.1 p.2
+  have hsub : n - p.1 = p.2 := by omega
+  have hfact : (Nat.choose n p.1 : ℝ) * (Nat.factorial p.1 : ℝ) * (Nat.factorial p.2 : ℝ)
+      = (Nat.factorial n : ℝ) := by
+    have h := Nat.choose_mul_factorial_mul_factorial hp1n
+    rw [hsub] at h
+    have hc : ((Nat.choose n p.1 * Nat.factorial p.1 * Nat.factorial p.2 : ℕ) : ℝ)
+        = ((Nat.factorial n : ℕ) : ℝ) := by exact_mod_cast h
+    push_cast at hc
+    linear_combination hc
+  have h10 : (Nat.factorial p.1 : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero p.1)
+  have h20 : (Nat.factorial p.2 : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero p.2)
+  have hn0 : (Nat.factorial n : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero n)
+  rw [nsmul_eq_mul]
+  field_simp
+  linear_combination (a ^ p.1 * b ^ p.2) * hfact
+
+/-- **2-D summability of the binomial double series of orbit norms** (s576,
+    ST-A4, Nelson Step 5).
+
+    For an analytic orbit `o` and complex `s, t` with `‖s‖ + ‖t‖ < o.radius`,
+    the `ℕ × ℕ`-indexed family of norms of the Cauchy-product terms
+
+      p ↦ ‖(sᵖ¹/p₁!·tᵖ²/p₂!) • seq(p₁+p₂)‖
+
+    is summable. This is the analytic core that justifies the absolute
+    convergence — hence the Fubini/Cauchy-product regrouping — in the orbit
+    group law `expOrbit_add_param`.
+
+    **Proof.** Rewrite the summand to the all-real, nonneg form
+    `(‖s‖ᵖ¹/p₁!)·(‖t‖ᵖ²/p₂!)·‖seq(p₁+p₂)‖`. Transport along
+    `Finset.sigmaAntidiagonalEquivProd` and apply `summable_sigma_of_nonneg`:
+    the per-fiber sums are finite (`antidiagonal n` is a `Fintype`), and the
+    outer fiber sum collapses — on `antidiagonal n` the index sum is `n`, so
+    `‖seq(p₁+p₂)‖ = ‖seq n‖` is constant and factors out, leaving
+    `∑ (a/p₁!)·(b/p₂!) = (‖s‖+‖t‖)ⁿ/n!` (`expCoeff_add_antidiagonal_real`).
+    The resulting outer summand `‖seq n‖ · (‖s‖+‖t‖)ⁿ/n!` is summable by
+    `summable_at_smaller_radius` at `r = ‖s‖+‖t‖ ≤ o.radius`.
+
+    Charter Layer 1, Nelson Step 5 (group law — 2-D absolute convergence). -/
+lemma AnalyticOrbit.summable_norm_pair_orbit {T : UnboundedOperator H} {x : H}
+    (o : AnalyticOrbit T x) (s t : ℂ) (hst : ‖s‖ + ‖t‖ < o.radius) :
+    Summable (fun p : ℕ × ℕ =>
+      ‖((s ^ p.1 / (Nat.factorial p.1 : ℂ)) * (t ^ p.2 / (Nat.factorial p.2 : ℂ)))
+        • o.seq (p.1 + p.2)‖) := by
+  -- Step 1: rewrite to the all-real, nonneg form.
+  have hrw : (fun p : ℕ × ℕ =>
+        ‖((s ^ p.1 / (Nat.factorial p.1 : ℂ)) * (t ^ p.2 / (Nat.factorial p.2 : ℂ)))
+          • o.seq (p.1 + p.2)‖)
+      = (fun p : ℕ × ℕ =>
+          ‖s‖ ^ p.1 / (Nat.factorial p.1 : ℝ) * (‖t‖ ^ p.2 / (Nat.factorial p.2 : ℝ))
+            * ‖o.seq (p.1 + p.2)‖) := by
+    funext p
+    rw [norm_smul, norm_mul, norm_div, norm_div, norm_pow, norm_pow,
+      RCLike.norm_natCast, RCLike.norm_natCast]
+  rw [hrw]
+  -- Abbreviation for the all-real, nonneg summand.
+  set g : ℕ × ℕ → ℝ := fun p =>
+    ‖s‖ ^ p.1 / (Nat.factorial p.1 : ℝ) * (‖t‖ ^ p.2 / (Nat.factorial p.2 : ℝ))
+      * ‖o.seq (p.1 + p.2)‖ with hg
+  -- Step 2: it suffices to prove summability of `g ∘ e` over the sigma type
+  -- (`Finset.sigmaAntidiagonalEquivProd : (Σ n, antidiagonal n) ≃ ℕ × ℕ`,
+  -- sending `⟨n, p⟩ ↦ ↑p`); transport back via `.summable_iff.mp`.
+  refine Finset.sigmaAntidiagonalEquivProd.summable_iff.mp ?_
+  -- Normalize the composition `g ∘ ⇑e` into an explicit lambda so we can name it.
+  change Summable (fun q : (Σ n : ℕ, Finset.antidiagonal n) =>
+    g (Finset.sigmaAntidiagonalEquivProd q))
+  -- Step 3: summable_sigma_of_nonneg.
+  set G : (Σ n : ℕ, Finset.antidiagonal n) → ℝ :=
+    fun q => g (Finset.sigmaAntidiagonalEquivProd q) with hGdef
+  have hGnonneg : ∀ q, 0 ≤ G q := by
+    intro q
+    rw [hGdef, hg]
+    positivity
+  rw [summable_sigma_of_nonneg hGnonneg]
+  refine ⟨fun n => Summable.of_finite, ?_⟩
+  -- Outer summand: ∑' (p : antidiagonal n), G ⟨n, p⟩ = ‖seq n‖ · (‖s‖+‖t‖)ⁿ/n!.
+  have houter : ∀ n : ℕ, (∑' p : Finset.antidiagonal n, G ⟨n, p⟩)
+      = ‖o.seq n‖ * (‖s‖ + ‖t‖) ^ n / (Nat.factorial n : ℝ) := by
+    intro n
+    -- Convert the tsum over the finite subtype to a Finset.sum over antidiagonal n.
+    -- (`G ⟨n, p⟩ = g (sigmaAntidiagonalEquivProd ⟨n, p⟩) = g ↑p` definitionally; the
+    -- `tsum_fintype` + `Finset.sum_attach` step mirrors the helper above and is
+    -- closed by `exact` to absorb the `univ`/`attach` defeq.)
+    have htsum_eq : (∑' p : Finset.antidiagonal n, G ⟨n, p⟩)
+        = ∑ p ∈ Finset.antidiagonal n, g p := by
+      rw [tsum_fintype]
+      exact Finset.sum_attach (Finset.antidiagonal n) (fun p => g p)
+    rw [htsum_eq]
+    -- On antidiagonal n, p.1+p.2 = n, so ‖seq (p.1+p.2)‖ = ‖seq n‖; pull it out.
+    have hrw2 : (∑ p ∈ Finset.antidiagonal n, g p)
+        = ‖o.seq n‖ * ∑ p ∈ Finset.antidiagonal n,
+            (‖s‖ ^ p.1 / (Nat.factorial p.1 : ℝ) * (‖t‖ ^ p.2 / (Nat.factorial p.2 : ℝ))) := by
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl (fun p hp => ?_)
+      have hpn : p.1 + p.2 = n := Finset.mem_antidiagonal.mp hp
+      rw [hg]
+      simp only [hpn]
+      ring
+    rw [hrw2, ← expCoeff_add_antidiagonal_real ‖s‖ ‖t‖ n]
+    ring
+  rw [funext houter]
+  -- ‖seq n‖ · (‖s‖+‖t‖)ⁿ / n! is summable by summable_at_smaller_radius.
+  exact o.summable_at_smaller_radius
+    (r := ‖s‖ + ‖t‖) (add_nonneg (norm_nonneg s) (norm_nonneg t)) hst.le
+
+/-- **Group law in Cauchy-product (pair) form** (s576, ST-A4, Nelson Step 5).
+
+    For an analytic orbit `o` and complex `s, t` with `‖s‖ + ‖t‖ < o.radius`,
+    the evolution `expOrbit o (s+t)` equals the `ℕ × ℕ`-indexed Cauchy
+    product of the `s`- and `t`-series:
+
+      expOrbit o (s+t) = ∑' (k,m), (sᵏ/k!·tᵐ/m!) • seq(k+m).
+
+    The pair-form of the one-parameter group law; recognizable form follows
+    in `expOrbit_add_param`.
+
+    **Proof.** Let `F (p) = (sᵖ¹/p₁!·tᵖ²/p₂!) • seq(p₁+p₂)`. `F` is summable
+    (`summable_norm_pair_orbit` + `Summable.of_norm`). Fold the genuine pair
+    tsum into iterated sums (`Summable.tsum_prod`), regroup by anti-diagonals
+    (`tsum_tsum_eq_tsum_sum_antidiagonal_vec`), and on each `antidiagonal k`
+    the index sum is `k`, so `seq(p₁+p₂) = seq k` factors out and the scalar
+    sum collapses to `(s+t)ᵏ/k!` (`expCoeff_add_antidiagonal`). The outer sum
+    `∑' k, ((s+t)ᵏ/k!) • seq k` is exactly `expOrbit o (s+t)` by definition.
+
+    Charter Layer 1, Nelson Step 5 (group law — Cauchy-product form). -/
+lemma AnalyticOrbit.expOrbit_add_param_pair {T : UnboundedOperator H} {x : H}
+    (o : AnalyticOrbit T x) (s t : ℂ) (hst : ‖s‖ + ‖t‖ < o.radius) :
+    o.expOrbit (s + t)
+      = ∑' p : ℕ × ℕ, ((s ^ p.1 / (Nat.factorial p.1 : ℂ)) * (t ^ p.2 / (Nat.factorial p.2 : ℂ)))
+          • o.seq (p.1 + p.2) := by
+  set F : ℕ × ℕ → H := fun p =>
+    ((s ^ p.1 / (Nat.factorial p.1 : ℂ)) * (t ^ p.2 / (Nat.factorial p.2 : ℂ)))
+      • o.seq (p.1 + p.2) with hF
+  -- `F` is summable (absolutely, from Lemma 3).
+  have hFsum : Summable F := (o.summable_norm_pair_orbit s t hst).of_norm
+  -- Fold the pair tsum into iterated sums, then regroup by anti-diagonals.
+  rw [hFsum.tsum_prod, tsum_tsum_eq_tsum_sum_antidiagonal_vec hFsum]
+  -- Each anti-diagonal sum collapses to `((s+t)ᵏ/k!) • seq k`.
+  have hterm : ∀ k : ℕ, (∑ p ∈ Finset.antidiagonal k, F p)
+      = ((s + t) ^ k / (Nat.factorial k : ℂ)) • o.seq k := by
+    intro k
+    -- On antidiagonal k, p.1+p.2 = k, so seq(p.1+p.2) = seq k is constant.
+    have hstep : (∑ p ∈ Finset.antidiagonal k, F p)
+        = ∑ p ∈ Finset.antidiagonal k,
+            ((s ^ p.1 / (Nat.factorial p.1 : ℂ)) * (t ^ p.2 / (Nat.factorial p.2 : ℂ)))
+              • o.seq k := by
+      refine Finset.sum_congr rfl (fun p hp => ?_)
+      have hpk : p.1 + p.2 = k := Finset.mem_antidiagonal.mp hp
+      simp only [hF, hpk]
+    rw [hstep, ← Finset.sum_smul, ← expCoeff_add_antidiagonal s t k]
+  rw [tsum_congr hterm]
+  -- The outer sum is `expOrbit o (s+t)` by definition.
+  rfl
+
+/-- **One-parameter group law for the analytic orbit** (s576, ST-A4, Nelson
+    Step 5 — third Stone hypothesis).
+
+    For an analytic orbit `o` and complex `s, t` with `‖s‖ + ‖t‖ < o.radius`,
+
+      expOrbit o (s+t) = ∑' k, (sᵏ/k!) • o.kthExpOrbit k t.
+
+    This is the group law `U(s+t)x = U(s)·(U(t)x)`: the right-hand side is
+    the `s`-series `U(s) = ∑ sᵏ/k!·Tᵏ` applied to `U(t)x` (whose `k`-shifted
+    component is `o.kthExpOrbit k t = Tᵏ(U(t)x)`, by `exists_kth_shift_strong`).
+    Together with the s575 isometry and strong-continuity results, this is
+    the third and final hypothesis of Stone's theorem for the orbit
+    one-parameter family.
+
+    **Proof.** From the Cauchy-product (pair) form `expOrbit_add_param_pair`
+    and `Summable.tsum_prod`, `expOrbit o (s+t) = ∑' k, ∑' m, F (k,m)` with
+    `F (k,m) = (sᵏ/k!·tᵐ/m!) • seq(k+m)`. For each `k`, factor the scalar
+    `sᵏ/k!` out of the inner `m`-sum (`mul_smul`, `tsum_const_smul''`); the
+    remaining `∑' m, (tᵐ/m!) • seq(k+m)` is `o.kthExpOrbit k t` via the
+    `k`-shifted orbit `ok` of `exists_kth_shift_strong`
+    (`ok.seq m = seq(m+k)`, `ok.expOrbit t = o.kthExpOrbit k t`).
+
+    Charter Layer 1, Nelson Step 5 (group law — Stone hypothesis 3). -/
+lemma AnalyticOrbit.expOrbit_add_param {T : UnboundedOperator H} {x : H}
+    (o : AnalyticOrbit T x) (s t : ℂ) (hst : ‖s‖ + ‖t‖ < o.radius) :
+    o.expOrbit (s + t) = ∑' k : ℕ, (s ^ k / (Nat.factorial k : ℂ)) • o.kthExpOrbit k t := by
+  set F : ℕ × ℕ → H := fun p =>
+    ((s ^ p.1 / (Nat.factorial p.1 : ℂ)) * (t ^ p.2 / (Nat.factorial p.2 : ℂ)))
+      • o.seq (p.1 + p.2) with hF
+  have hFsum : Summable F := (o.summable_norm_pair_orbit s t hst).of_norm
+  -- pair form + Summable.tsum_prod give the iterated `k`/`m` sum.
+  rw [o.expOrbit_add_param_pair s t hst, hFsum.tsum_prod]
+  -- For each `k`, the inner `m`-sum is `(sᵏ/k!) • o.kthExpOrbit k t`.
+  refine tsum_congr (fun k => ?_)
+  -- Obtain the `k`-shifted orbit `ok` with `ok.seq m = seq(m+k)`.
+  obtain ⟨y, ok, hk_eq, _, hk_seq⟩ := o.exists_kth_shift_strong k
+  -- Rewrite each inner term: factor `sᵏ/k!`, commute the index to `m+k`.
+  have hinner : ∀ m : ℕ, F (k, m)
+      = (s ^ k / (Nat.factorial k : ℂ)) • ((t ^ m / (Nat.factorial m : ℂ)) • ok.seq m) := by
+    intro m
+    rw [hF]
+    simp only
+    rw [mul_smul, hk_seq m, Nat.add_comm m k]
+  rw [tsum_congr hinner, tsum_const_smul'']
+  -- The remaining inner sum is `ok.expOrbit t = o.kthExpOrbit k t`.
+  rw [show (∑' m : ℕ, (t ^ m / (Nat.factorial m : ℂ)) • ok.seq m) = ok.expOrbit t from rfl,
+    ← hk_eq]
+
 /-! ### Module-level validation: the zero operator (ST-A4, Nelson Step 5,
 retirement-plan step 5)
 
@@ -6293,6 +6518,13 @@ assert_no_sorry UnboundedOperator.AnalyticOrbit.inner_x_expOrbit_unitary
 assert_no_sorry UnboundedOperator.closedOp_mem_graph_of_seq_tendsto
 assert_no_sorry UnboundedOperator.AnalyticOrbit.expOrbit_mem_graph_shift
 assert_no_sorry UnboundedOperator.AnalyticOrbit.hasDerivAt_expOrbit_eq_T
+-- s576 group law (Stone hypothesis 3 — binomial / Cauchy-product route)
+assert_no_sorry UnboundedOperator.expCoeff_add_antidiagonal
+assert_no_sorry UnboundedOperator.tsum_tsum_eq_tsum_sum_antidiagonal_vec
+assert_no_sorry UnboundedOperator.expCoeff_add_antidiagonal_real
+assert_no_sorry UnboundedOperator.AnalyticOrbit.summable_norm_pair_orbit
+assert_no_sorry UnboundedOperator.AnalyticOrbit.expOrbit_add_param_pair
+assert_no_sorry UnboundedOperator.AnalyticOrbit.expOrbit_add_param
 assert_no_sorry UnboundedOperator.trivialZeroOperator_isSymmetric
 end PhysProof
 -- ============================================================
