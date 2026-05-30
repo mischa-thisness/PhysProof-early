@@ -455,27 +455,70 @@ export async function handleApiRequest(request, env, path, url) {
           return String(a.id).localeCompare(String(b.id));
         });
         await env.PHYSPROOF.put("sessions", JSON.stringify(sessions.slice(-100)));
+        // Per-session keys (s577): in addition to the capped blob above (which
+        // feeds /api/state's last-30), write each session to its own
+        // `session:<id>` key so the full, uncapped history is browsable via
+        // /api/sessions (index from list metadata) and /api/session/:id (full
+        // entry). Distinct keys => no shared-key write contention, and no -100
+        // cap. We rebuild the entry from the deduped/sorted list so per-key and
+        // blob agree. KV list metadata stays < 1KB (goal truncated) so the index
+        // can be served without value reads.
+        await Promise.all(deduped.map(function (s) {
+          var meta = {
+            id: String(s.id),
+            goal: (s.goal || "").slice(0, 180),
+            sorrys_proved: s.sorrys_proved || 0,
+            timestamp: s.timestamp || "",
+          };
+          return env.PHYSPROOF.put("session:" + String(s.id), JSON.stringify(s), { metadata: meta });
+        }));
         return Response.json({ ok: true, count: entries.length }, { headers: apiHeaders });
       }
 
       // GET /api/sessions — list all session journals (id, goal, sorrys_proved)
       // GET /api/session/:id — check if a specific session exists
       if (path === "/api/sessions" && request.method === "GET") {
-        const sessions = await env.PHYSPROOF.get("sessions", "json") || [];
-        const summary = sessions.map(function(s) {
-          return { id: s.id, goal: s.goal || "", sorrys_proved: s.sorrys_proved || 0 };
-        });
+        // Uncapped index (s577): list `session:*` keys and read their metadata
+        // (id/goal/sorrys_proved) WITHOUT fetching values. Falls back to the
+        // legacy blob if per-key storage hasn't been populated yet (zero-downtime
+        // before the first re-push). KV list returns up to 1000 keys/call; the
+        // project has ~500 sessions, so a single page suffices for now.
+        const listed = await env.PHYSPROOF.list({ prefix: "session:" });
+        let summary;
+        if (listed && listed.keys && listed.keys.length > 0) {
+          summary = listed.keys.map(function(k) {
+            const m = k.metadata || {};
+            return { id: m.id || k.name.replace("session:", ""), goal: m.goal || "", sorrys_proved: m.sorrys_proved || 0 };
+          });
+          summary.sort(function(a, b) {
+            const na = parseFloat(a.id) || 0, nb = parseFloat(b.id) || 0;
+            if (na !== nb) return na - nb;
+            return String(a.id).localeCompare(String(b.id));
+          });
+        } else {
+          const sessions = await env.PHYSPROOF.get("sessions", "json") || [];
+          summary = sessions.map(function(s) {
+            return { id: s.id, goal: s.goal || "", sorrys_proved: s.sorrys_proved || 0 };
+          });
+        }
         return Response.json({ sessions: summary, count: summary.length }, { headers: apiHeaders });
       }
 
       if (path.startsWith("/api/session/") && request.method === "GET") {
         const sid = path.replace("/api/session/", "");
-        const sessions = await env.PHYSPROOF.get("sessions", "json") || [];
-        const match = sessions.find(function(s) {
-          return String(s.id) === sid || String(parseInt(s.id, 10)) === sid;
-        });
+        // Full single-session fetch (s577): return the complete entry (incl.
+        // markdown + svg) so the client can lazy-load journals beyond the last
+        // 30 that /api/state ships. Try the per-key store first, then fall back
+        // to scanning the legacy blob (handles the pre-re-push window).
+        let match = await env.PHYSPROOF.get("session:" + sid, "json");
+        if (!match) {
+          const sessions = await env.PHYSPROOF.get("sessions", "json") || [];
+          match = sessions.find(function(s) {
+            return String(s.id) === sid || String(parseInt(s.id, 10)) === sid;
+          }) || null;
+        }
         if (match) {
-          return Response.json({ ok: true, id: match.id, goal: match.goal || "", has_markdown: !!match.markdown, has_svg: !!match.svg }, { headers: apiHeaders });
+          return Response.json({ ok: true, session: match }, { headers: apiHeaders });
         }
         return new Response(JSON.stringify({ ok: false, error: "Session not found" }), { status: 404, headers: apiHeaders });
       }
@@ -499,9 +542,13 @@ export async function handleApiRequest(request, env, path, url) {
           return !(String(s.id) === sid || String(parseInt(s.id, 10)) === sid);
         });
         if (filtered.length === before) {
+          // Not in the blob, but it may still exist as a per-key entry — delete
+          // that too before reporting 404 (s577).
+          await env.PHYSPROOF.delete("session:" + sid);
           return new Response(JSON.stringify({ ok: false, error: "Session not found" }), { status: 404, headers: apiHeaders });
         }
         await env.PHYSPROOF.put("sessions", JSON.stringify(filtered));
+        await env.PHYSPROOF.delete("session:" + sid);  // s577: drop the per-key copy too
         return Response.json({ ok: true, id: sid, removed: before - filtered.length }, { headers: apiHeaders });
       }
 

@@ -2120,6 +2120,41 @@ function renderInline(s) {
   return out;
 }
 
+// Render one session's body (svg + markdown) into a content element.
+function _renderJournalBody(contentEl, sess) {
+  var mdHtml = '';
+  if (sess.svg) mdHtml += '<div class="journal-svg" style="margin:8px 0 12px;border-radius:6px;overflow:hidden;opacity:0.9">' + (typeof DOMPurify !== 'undefined' ? DOMPurify.sanitize(sess.svg.replace(/<svg /, '<svg style="width:100%;height:auto;display:block" '), {USE_PROFILES: {svg: true, svgFilters: true}, ADD_ATTR: ['style']}) : esc(sess.svg)) + '<a class="teaching-help" href="/teaching" target="_blank" rel="noopener" title="What is this graphic? &#183; Six teaching templates">?</a></div>';
+  mdHtml += sess.markdown ? renderMd(sess.markdown) : '<div style="color:var(--text3);font-size:10px">' + esc(sess.summary || 'No content') + '</div>';
+  contentEl.innerHTML = mdHtml;
+  contentEl.removeAttribute('data-lazy');
+}
+
+// Cache of full session entries fetched on demand via /api/session/:id (s577).
+// The dashboard ships only the last 30 in appData.sessions; older journals are
+// pulled per-key when their entry is expanded.
+var _fetchedSessions = {};
+
+// Full uncapped session index [{id,goal,sorrys_proved}] from /api/sessions (s577).
+// Fetched once so the journal browser can list every session, not just the 30
+// that /api/state ships. Markdown for older entries is lazy-loaded on expand.
+var _fullSessionIndex = null;
+var _fullSessionIndexPending = false;
+function _ensureFullSessionIndex() {
+  if (_fullSessionIndex !== null || _fullSessionIndexPending) return;
+  _fullSessionIndexPending = true;
+  fetch('/api/sessions')
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(d) {
+      _fullSessionIndex = (d && d.sessions) ? d.sessions : [];
+      _fullSessionIndexPending = false;
+      // Re-render the live view if it's showing, now that the full list is known.
+      if (typeof currentView !== 'undefined' && currentView === 'live' && typeof renderCurrentView === 'function') {
+        renderCurrentView();
+      }
+    })
+    .catch(function() { _fullSessionIndex = []; _fullSessionIndexPending = false; });
+}
+
 function renderLazyJournalContent(el) {
   if (!el) return;
   var contentEl = el.querySelector('.journal-content');
@@ -2128,12 +2163,24 @@ function renderLazyJournalContent(el) {
   var sess = (appData && appData.sessions || []).find(function(s) {
     return String(s.id || s.session_id || '') === mdKey;
   });
-  if (!sess) return; // leave data-lazy in place so a later refresh with fresh data can render
-  var mdHtml = '';
-  if (sess.svg) mdHtml += '<div class="journal-svg" style="margin:8px 0 12px;border-radius:6px;overflow:hidden;opacity:0.9">' + (typeof DOMPurify !== 'undefined' ? DOMPurify.sanitize(sess.svg.replace(/<svg /, '<svg style="width:100%;height:auto;display:block" '), {USE_PROFILES: {svg: true, svgFilters: true}, ADD_ATTR: ['style']}) : esc(sess.svg)) + '<a class="teaching-help" href="/teaching" target="_blank" rel="noopener" title="What is this graphic? &#183; Six teaching templates">?</a></div>';
-  mdHtml += sess.markdown ? renderMd(sess.markdown) : '<div style="color:var(--text3);font-size:10px">' + esc(sess.summary || 'No content') + '</div>';
-  contentEl.innerHTML = mdHtml;
-  contentEl.removeAttribute('data-lazy');
+  if (sess) { _renderJournalBody(contentEl, sess); return; }
+  // Not in the last-30 payload — fetch the full entry per-key (s577).
+  if (_fetchedSessions[mdKey]) { _renderJournalBody(contentEl, _fetchedSessions[mdKey]); return; }
+  fetch('/api/session/' + encodeURIComponent(mdKey))
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(d) {
+      if (d && d.session) {
+        _fetchedSessions[mdKey] = d.session;
+        // Only render if this entry is still open and still awaiting content.
+        if (contentEl.getAttribute('data-lazy') === mdKey) _renderJournalBody(contentEl, d.session);
+      } else {
+        contentEl.innerHTML = '<div style="color:var(--text3);font-size:10px;padding:8px">Journal unavailable.</div>';
+        contentEl.removeAttribute('data-lazy');
+      }
+    })
+    .catch(function() {
+      contentEl.innerHTML = '<div style="color:var(--text3);font-size:10px;padding:8px">Failed to load journal.</div>';
+    });
 }
 
 function toggleJournal(sid) {
@@ -12688,14 +12735,9 @@ function scrollToJournal(sid) {
   if (!entry) return;
   if (!entry.classList.contains('open')) {
     entry.classList.add('open');
-    var lazyDiv = entry.querySelector('[data-lazy="' + sid + '"]');
-    if (lazyDiv) {
-      var session = (appData && appData.sessions || []).find(function(s) { return String(s.id || s.session_id) === String(sid); });
-      if (session && session.markdown) {
-        lazyDiv.innerHTML = (session.svg ? '<div class="journal-svg" style="margin:8px 0 12px;border-radius:6px;overflow:hidden;opacity:0.9">' + session.svg.replace(/<svg /, '<svg style="width:100%;height:auto;display:block" ') + '<a class="teaching-help" href="/teaching" target="_blank" rel="noopener" title="What is this graphic? · Six teaching templates">?</a></div>' : '')
-          + renderMd(session.markdown);
-      }
-    }
+    // Route through the shared lazy renderer so entries beyond the last-30
+    // payload are fetched per-key via /api/session/:id (s577).
+    renderLazyJournalContent(entry);
   }
   entry.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -12835,17 +12877,38 @@ function renderLiveView() {
 ;
   html += renderSvgGallery(sessions);
   html += renderProjectArt(db, sessions, events);
-  if (sessions.length === 0) {
+  // s577: merge the full uncapped index (fetched from /api/sessions) with the
+  // last-30 full entries already in appData.sessions, so EVERY journal is
+  // browsable — not just the most recent 30 that /api/state ships. Entries from
+  // the index that aren't in the last-30 carry only {id,goal} and lazy-fetch
+  // their markdown via /api/session/:id on expand.
+  var byId = {};
+  sessions.forEach(function(s) { byId[String(s.id || s.session_id)] = s; });
+  var mergedSessions = sessions.slice();
+  if (_fullSessionIndex && _fullSessionIndex.length) {
+    _fullSessionIndex.forEach(function(ix) {
+      if (!byId[String(ix.id)]) mergedSessions.push({ id: ix.id, goal: ix.goal || '', sorrys_proved: ix.sorrys_proved || 0 });
+    });
+    mergedSessions.sort(function(a, b) {
+      var na = parseFloat(a.id || a.session_id) || 0, nb = parseFloat(b.id || b.session_id) || 0;
+      return na - nb;
+    });
+  } else {
+    _ensureFullSessionIndex();  // kicks off the fetch; a later poll re-renders with the full list
+  }
+  if (mergedSessions.length === 0) {
     html += '<div class="journal-empty">No sessions recorded yet.<br>Push via <code>POST /api/session</code></div>';
   } else {
-    var revSessions = sessions.slice().reverse();
+    var revSessions = mergedSessions.slice().reverse();
     html += revSessions.map(function(s, ri) {
       var isFirst = ri === 0;
       var sid = esc(String(s.id || s.session_id || '?'));
       var hasContent = !!(s.markdown);
-      // Lazy render: only render markdown for the first (open) entry; others render on click
+      // Lazy render: only render markdown for the first (open) entry; others
+      // render on click. Entries outside the last-30 payload have no inline
+      // markdown — they fetch per-key on expand (data-lazy path, s577).
       var contentHtml;
-      if (isFirst) {
+      if (isFirst && hasContent) {
         contentHtml = '<div class="journal-content">'
           + (s.svg ? '<div class="journal-svg" style="margin:8px 0 12px;border-radius:6px;overflow:hidden;opacity:0.9">' + s.svg.replace(/<svg /, '<svg style="width:100%;height:auto;display:block" ') + '<a class="teaching-help" href="/teaching" target="_blank" rel="noopener" title="What is this graphic? · Six teaching templates">?</a></div>' : '')
           + (hasContent ? renderMd(s.markdown) : '<div style="color:var(--text3);font-size:10px">' + esc(s.summary || 'No content') + '</div>')
