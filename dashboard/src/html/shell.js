@@ -1071,6 +1071,48 @@ function pkExemplar(key, intel) {
   return '';
 }
 
+// Reveal animation: count an element from `from` to `to` (the 811 -> 758 honest
+// discount, made visceral on modal open). Browser-side rAF; safe to no-op.
+function pkAnimateCount(id, from, to, dur) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  var frac = Math.abs(to - Math.round(to)) > 0.001;
+  var t0 = null;
+  var step = function(ts) {
+    if (t0 === null) t0 = ts;
+    var p = Math.min(1, (ts - t0) / (dur || 800));
+    var ease = 1 - Math.pow(1 - p, 3);
+    var v = from + (to - from) * ease;
+    el.textContent = frac ? v.toFixed(1) : String(Math.round(v));
+    if (p < 1) requestAnimationFrame(step);
+    else el.textContent = frac ? to.toFixed(2) : String(to);
+  };
+  requestAnimationFrame(step);
+}
+
+// Interactive "what-if": the trust weights are a judgment, not a fact. The user
+// can nudge the specified / axiom-discharged weights and watch the ratio move.
+// Inline oninput handlers (no delegation). Reads counts from window.__pkWI.
+function pkWhatIf() {
+  var wi = window.__pkWI;
+  if (!wi) return;
+  var sEl = document.getElementById('pk-wi-spec'), aEl = document.getElementById('pk-wi-ax');
+  if (!sEl || !aEl) return;
+  var ws = parseFloat(sEl.value), wa = parseFloat(aEl.value);
+  var sv = document.getElementById('pk-wi-specv'), av = document.getElementById('pk-wi-axv');
+  if (sv) sv.textContent = ws.toFixed(2);
+  if (av) av.textContent = wa.toFixed(2);
+  var tw = wi.gen * 1 + wi.spec * ws + wi.ax * wa + wi.vac * 0;
+  var ratio = wi.raw > 0 ? (tw / wi.raw) : 0;
+  var col = ratio >= 0.85 ? 'var(--green)' : (ratio >= 0.7 ? 'var(--cyan)' : 'var(--amber)');
+  var out = document.getElementById('pk-wi-out');
+  if (out) {
+    var delta = tw - (wi.actualTw || tw);
+    var deltaTxt = Math.abs(delta) > 0.05 ? ' <span style="color:var(--text3);font-size:10px">(' + (delta >= 0 ? '+' : '') + delta.toFixed(1) + ' vs actual)</span>' : '';
+    out.innerHTML = 'trust-weighted &asymp; <strong>' + tw.toFixed(1) + '</strong> &middot; ratio <strong style="color:' + col + '">' + (ratio * 100).toFixed(1) + '%</strong>' + deltaTxt;
+  }
+}
+
 // =====================================================// Theme toggle: 3-state cycle (dark -> light -> auto)
 
 function cycleTheme() {
@@ -3048,8 +3090,18 @@ function showStatTip(which) {
       var wfHtml = wfSvg
         ? '<div style="margin-bottom:10px"><div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px">Where the trust goes &mdash; raw headline stepped down by each kind&apos;s discount</div>' + wfSvg + '</div>'
         : '';
+      // Interactive what-if: the weights are a judgment, not a fact. Effective
+      // aggregate axiom weight = its total contribution / its count.
+      var wiAx = pkAxd > 0 ? (pkBucketContrib(adB) / pkAxd) : 0.4;
+      var whatIf = '<div style="margin-top:11px;padding:9px 11px;border:1px dashed var(--border3);border-radius:5px">'
+        + '<div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:7px">Try it &mdash; the weights are a judgment (what-if; does not change the real count)</div>'
+        + '<div style="display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:10px;color:var(--text2)">'
+        + '<label style="display:inline-flex;align-items:center;gap:6px">specified &times;<input id="pk-wi-spec" type="range" min="0" max="1" step="0.05" value="0.30" oninput="pkWhatIf()" style="vertical-align:middle;width:96px"><span id="pk-wi-specv" style="color:var(--cyan);min-width:28px">0.30</span></label>'
+        + '<label style="display:inline-flex;align-items:center;gap:6px">axiom-disch &times;<input id="pk-wi-ax" type="range" min="0" max="1" step="0.05" value="' + wiAx.toFixed(2) + '" oninput="pkWhatIf()" style="vertical-align:middle;width:96px"><span id="pk-wi-axv" style="color:var(--purple);min-width:28px">' + wiAx.toFixed(2) + '</span></label>'
+        + '</div>'
+        + '<div id="pk-wi-out" style="font-size:12px;margin-top:8px;color:var(--text)"></div></div>';
       pkFormula = {
-        display: wfHtml + 'trust_weighted = &Sigma;<sub>bucket</sub> count(bucket) &middot; weight(bucket)   ;   ratio = trust_weighted / raw_headline',
+        display: wfHtml + 'trust_weighted = &Sigma;<sub>bucket</sub> count(bucket) &middot; weight(bucket)   ;   ratio = trust_weighted / raw_headline' + whatIf,
         code: formulaCode
       };
     }
@@ -3122,10 +3174,13 @@ function showStatTip(which) {
       pkAccent = twData.trust_ratio >= 0.85 ? 'var(--green)' : (twData.trust_ratio >= 0.7 ? 'var(--cyan)' : 'var(--amber)');
       pkValueHtml = '<span style="font-variant-numeric:tabular-nums">' + (twData.raw_headline_done || pkHead)
         + ' <span style="font-size:24px;color:var(--text3);font-weight:500;margin:0 8px">&rarr;</span> '
-        + twData.trust_weighted_done + '</span><span class="mreport-unit">trust-ratio ' + twPct2 + '%</span>';
+        + '<span id="pk-tw-anim">' + twData.trust_weighted_done + '</span></span><span class="mreport-unit">trust-ratio ' + twPct2 + '%</span>';
     } else {
       pkAccent = 'var(--green)';
       pkValueHtml = pkHead + '<span class="mreport-unit">headline done</span>';
+    }
+    if (twData && typeof twData.trust_weighted_done === 'number') {
+      window.__pkWI = { gen: pkGen, spec: pkSpec, ax: pkAxd, vac: pkVac, raw: (twData.raw_headline_done || pkHead), actualTw: twData.trust_weighted_done };
     }
     renderMetricReport('proof-kind-modal', {
       accentColor: pkAccent,
@@ -3162,6 +3217,11 @@ function showStatTip(which) {
         { label: 'CLAUDE.md', fileHint: 'sect; Honest-Count Framework' }
       ]
     });
+    // Reveal: count the headline down from raw to trust-weighted; init what-if.
+    if (twData && typeof twData.trust_weighted_done === 'number') {
+      try { pkAnimateCount('pk-tw-anim', (twData.raw_headline_done || pkHead), twData.trust_weighted_done, 850); } catch (e) {}
+      try { pkWhatIf(); } catch (e) {}
+    }
   } else if (which === 'effort') {
     var efData = intelData && intelData.effort;
     var efBody = document.getElementById('effort-modal-body');
