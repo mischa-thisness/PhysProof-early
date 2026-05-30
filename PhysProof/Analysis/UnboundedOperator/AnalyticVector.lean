@@ -6360,6 +6360,80 @@ lemma AnalyticOrbit.expOrbit_add_param {T : UnboundedOperator H} {x : H}
   rw [show (∑' m : ℕ, (t ^ m / (Nat.factorial m : ℂ)) • ok.seq m) = ok.expOrbit t from rfl,
     ← hk_eq]
 
+/-! ### Operator-level Stone hypotheses (s577, ST-A4) — lifting the orbit
+isometry to the candidate evolution LinearMap. Placed here (after both
+`candidateU_LinearMap` and the isometry chain `norm_expOrbit_unitary`) so the
+forward references resolve. -/
+
+/-- **Operator-level isometry of the candidate evolution on the imaginary
+    axis** (s577, ST-A4, Nelson Step 5 / Stone reconstruction).
+
+    For a symmetric `T` and real `s` with `‖i·s‖ < R`, the candidate
+    evolution LinearMap at imaginary time `i·s` preserves the norm on the
+    uniform-radius analytic-vector core:
+
+        ‖candidateU_LinearMap hR (i·s) hsR ⟨x, hx⟩‖ = ‖x‖.
+
+    **Significance for Stone reconstruction.** This lifts the s575 orbit
+    isometry `norm_expOrbit_unitary` from individual orbits to the
+    `candidateU_LinearMap` operator: the candidate unitary `U(s) = e^{isT}`
+    acts isometrically on the dense core. It is the genuine norm prerequisite
+    the **Stage-4 bounded extension** to `H` (via `LinearMap.extendOfDense`)
+    consumes — an isometric LinearMap on a dense subspace extends to a
+    `LinearIsometry` on the closure. Together with `candidateU_LinearMap_apply_zero`
+    (`U(0)=id`) it is operator-level structural data for the eventual
+    `StronglyContUnitaryGroup`. (Stage 4 itself — the bounded extension that
+    realises `U(s)` as a single operator on `H` and `s ↦ U(s)` as a
+    homomorphism — remains the multi-session next step; this lemma supplies
+    one of its hypotheses, not the extension.)
+
+    **Proof.** Extract a witnessing orbit `o` with `R ≤ o.radius` from the
+    uniform-core membership `hx`; reduce the LinearMap value to `o.expOrbit (i·s)`
+    (`candidateU_LinearMap_eq_expOrbit`); apply the orbit isometry
+    `norm_expOrbit_unitary` (`|s| = ‖i·s‖ < R ≤ o.radius`).
+
+    Charter Layer 1, Nelson Step 5 (operator-level isometry). -/
+lemma candidateU_LinearMap_norm_imag_eq
+    {T : UnboundedOperator H} (hsym : T.IsSymmetric) {R : ℝ} (hR : 0 < R)
+    (s : ℝ) (hsR : ‖Complex.I * (s : ℂ)‖ < R)
+    {x : H} (hx : x ∈ uniformAnalyticSubmodule T R hR) :
+    ‖AnalyticVector.candidateU_LinearMap hR (Complex.I * (s : ℂ)) hsR ⟨x, hx⟩‖ = ‖x‖ := by
+  have hex : ∃ o : AnalyticOrbit T x, R ≤ o.radius := hx
+  obtain ⟨o, hoR⟩ := hex
+  rw [AnalyticVector.candidateU_LinearMap_eq_expOrbit hR (Complex.I * (s : ℂ)) hsR hx o]
+  have habs : ‖Complex.I * (s : ℂ)‖ = |s| := by
+    rw [norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs]
+  have hsrad : |s| < o.radius := by rw [habs] at hsR; exact lt_of_lt_of_le hsR hoR
+  exact o.norm_expOrbit_unitary hsym s hsrad
+
+/-- **The candidate evolution as a `LinearIsometry` on the core (imaginary
+    axis)** (s577, ST-A4, Nelson Step 5 / Stone reconstruction).
+
+    Packages `candidateU_LinearMap hR (i·s) hsR` together with its
+    norm-preservation (`candidateU_LinearMap_norm_imag_eq`) into a genuine
+    `LinearIsometry` from the uniform-radius analytic-vector core into `H`:
+
+        candidateU_LinearIsometry_imag : uniformAnalyticSubmodule T R hR →ₗᵢ[ℂ] H.
+
+    **Significance for Stone reconstruction.** This is the structured object
+    the **Stage-4 bounded extension** consumes directly: a `LinearIsometry`
+    on a (dense, in the `R → 0⁺` union limit) subspace extends to a
+    `LinearIsometry` on the closure, the candidate unitary `U(s) = e^{isT}`
+    on all of `H`. It upgrades the bare norm equality to the typeclass-level
+    isometric-embedding the completion machinery expects. (The extension
+    across the radius-union to a single operator on `H`, and the group law
+    on it, remain the multi-session Stage-4 work.)
+
+    Charter Layer 1, Nelson Step 5 (operator-level isometric embedding). -/
+noncomputable def candidateU_LinearIsometry_imag
+    {T : UnboundedOperator H} (hsym : T.IsSymmetric) {R : ℝ} (hR : 0 < R)
+    (s : ℝ) (hsR : ‖Complex.I * (s : ℂ)‖ < R) :
+    uniformAnalyticSubmodule T R hR →ₗᵢ[ℂ] H where
+  toLinearMap := AnalyticVector.candidateU_LinearMap hR (Complex.I * (s : ℂ)) hsR
+  norm_map' := fun v => by
+    obtain ⟨x, hx⟩ := v
+    exact candidateU_LinearMap_norm_imag_eq hsym hR s hsR hx
+
 /-! ### Module-level validation: the zero operator (ST-A4, Nelson Step 5,
 retirement-plan step 5)
 
@@ -6525,6 +6599,9 @@ assert_no_sorry UnboundedOperator.expCoeff_add_antidiagonal_real
 assert_no_sorry UnboundedOperator.AnalyticOrbit.summable_norm_pair_orbit
 assert_no_sorry UnboundedOperator.AnalyticOrbit.expOrbit_add_param_pair
 assert_no_sorry UnboundedOperator.AnalyticOrbit.expOrbit_add_param
+-- s577 operator-level isometry (candidateU_LinearMap on the imaginary axis)
+assert_no_sorry UnboundedOperator.candidateU_LinearMap_norm_imag_eq
+assert_no_sorry UnboundedOperator.candidateU_LinearIsometry_imag
 assert_no_sorry UnboundedOperator.trivialZeroOperator_isSymmetric
 end PhysProof
 -- ============================================================
