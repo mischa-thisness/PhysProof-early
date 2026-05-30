@@ -11476,8 +11476,11 @@ function hbSvgHtml(svg) {
 }
 
 function renderHeartbeatCardHTML(e, isFirst) {
+  // Date-line stamp: "YYYY-MM-DD · HH:MM" when a time was authored, else date only.
+  var when = e.date ? (esc(e.date) + (e.time ? ' · ' + esc(e.time) : ''))
+                    : (e.time ? esc(e.time) : '');
   var head = '<div class="hb-card-head"><span class="hb-card-n">#' + esc(e.label || String(e.n)) + '</span>'
-    + (e.date ? '<span class="hb-card-date">' + esc(e.date) + '</span>' : '') + '</div>';
+    + (when ? '<span class="hb-card-date">' + when + '</span>' : '') + '</div>';
   var title = e.title ? '<div class="hb-card-title">' + esc(e.title) + '</div>' : '';
   var haiku = (isFirst && e.haiku) ? '<div class="hb-card-haiku">' + esc(e.haiku) + '</div>' : '';
   var svg = hbSvgHtml(e.svg);
@@ -11501,7 +11504,6 @@ function renderHeartbeatsPanel() {
   return '<div class="heartbeats-panel" id="heartbeats-panel">'
     + '<div class="hb-header">'
     + '<span class="hb-title">Heartbeats</span>'
-    + '<span class="hb-count" id="hb-count" title="Total heartbeats in heartbeats.md">--</span>'
     + '<span class="hb-lastgen" id="hb-lastgen"></span>'
     + '</div>'
     + '<div class="hb-scroll" id="hb-scroll"><div class="hb-loading">Loading heartbeats...</div></div>'
@@ -11511,13 +11513,13 @@ function renderHeartbeatsPanel() {
 function hydrateHeartbeatsPanel(d) {
   var scroll = document.getElementById('hb-scroll');
   if (!scroll) return;
-  var countEl = document.getElementById('hb-count');
   var lastEl = document.getElementById('hb-lastgen');
   var entries = (d && d.entries) || [];
-  if (countEl) countEl.textContent = (d && d.count != null ? d.count : entries.length) + ' total';
   if (lastEl) {
     var latest = d && d.latest;
-    lastEl.textContent = latest ? ('latest #' + esc(latest.label || latest.n) + (latest.date ? ' · ' + esc(latest.date) : '')) : '';
+    lastEl.textContent = latest ? ('latest #' + esc(latest.label || latest.n)
+      + (latest.date ? ' · ' + esc(latest.date) : '')
+      + (latest.time ? ' · ' + esc(latest.time) : '')) : '';
   }
   if (!entries.length) { scroll.innerHTML = '<div class="hb-loading">No heartbeats yet.</div>'; return; }
   scroll.innerHTML = entries.map(function(e, i){ return renderHeartbeatCardHTML(e, i === 0); }).join('');

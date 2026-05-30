@@ -27,8 +27,8 @@ Output schema (heartbeats.json):
     "source":     "heartbeats.md",
     "count":      <number of entries>,
     "latest_label": <str label of the newest entry, e.g. "254">,
-    "latest": { "n", "label", "date", "title", "haiku" },
-    "entries": [ { "n","label","subagent","date","title","authorship",
+    "latest": { "n", "label", "date", "time", "title", "haiku" },
+    "entries": [ { "n","label","subagent","date","time","title","authorship",
                    "body_md","svg","haiku" }, ... ]   # newest-first
   }
 
@@ -61,6 +61,10 @@ HB_HEADER_RE = re.compile(
 # The bold date/title line that usually follows a header. Lenient: we only
 # need the date and the trailing title text; the separator may be —, ·, or |.
 DATE_RE = re.compile(r"(\d{4}-\d{2}-\d{2})")
+# Optional time-of-day immediately following the date on the bold date-line
+# (e.g. "2026-05-29 18:03 · session 575 · ..."). Anchored to a preceding date
+# so it never grabs an unrelated HH:MM out of the prose body. Seconds optional.
+TIME_RE = re.compile(r"\d{4}-\d{2}-\d{2}[ T]+([012]?\d:[0-5]\d(?::[0-5]\d)?)")
 HAIKU_RE = re.compile(r"<!--\s*haiku:\s*(.+?)\s*-->", re.IGNORECASE | re.DOTALL)
 SVG_RE = re.compile(r"<svg\b.*?</svg>", re.IGNORECASE | re.DOTALL)
 
@@ -88,6 +92,12 @@ def _title_from_block(header_tail: str, body: str) -> str:
 
 def _date_from_block(body: str) -> str:
     m = DATE_RE.search(body)
+    return m.group(1) if m else ""
+
+
+def _time_from_block(body: str) -> str:
+    """Time-of-day (HH:MM[:SS]) attached to the entry's date, or '' if none."""
+    m = TIME_RE.search(body)
     return m.group(1) if m else ""
 
 
@@ -125,6 +135,7 @@ def parse(text: str) -> list[dict]:
             "label": label,
             "subagent": subagent,
             "date": _date_from_block(block),
+            "time": _time_from_block(block),
             "title": _title_from_block(header_tail, block),
             "authorship": _authorship(block),
             "body_md": body_no_svg.strip(),
@@ -144,7 +155,7 @@ def build(text: str) -> dict:
         "latest_label": latest["label"] if latest else None,
         "latest": {
             "n": latest["n"], "label": latest["label"], "date": latest["date"],
-            "title": latest["title"], "haiku": latest["haiku"],
+            "time": latest["time"], "title": latest["title"], "haiku": latest["haiku"],
         } if latest else None,
         "entries": entries,
     }
