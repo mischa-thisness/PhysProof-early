@@ -3365,9 +3365,9 @@ function showStatTip(which) {
     });
     defHtml += '</div>';
     // ── Unused-hypothesis soft flag: a real proof of a looser-than-needed statement. ──
-    var uhCount = uhStats.total != null ? uhStats.total : (uhStats.count != null ? uhStats.count : null);
+    var uhCount = uhStats.high_confidence != null ? uhStats.high_confidence : (uhStats.total_findings != null ? uhStats.total_findings : (uhStats.total != null ? uhStats.total : (uhStats.count != null ? uhStats.count : null)));
     if (uhCount && uhCount > 0) {
-      defHtml += '<p style="margin-top:11px;font-size:11px"><strong style="color:var(--amber)">Soft flag &mdash; ' + uhCount + ' over-parameterised signatures.</strong> '
+      defHtml += '<p style="margin-top:11px;font-size:11px"><strong style="color:var(--amber)">Soft flag &mdash; ' + uhCount + ' high-confidence over-parameterised signatures.</strong> '
         + 'These are genuine proofs whose statement carries hypotheses the proof never uses &mdash; real work, looser statement than needed. Not a discount (the proof is honest), but a signal that the <em>type signature</em> could be tightened. Detector: <code>detect-unused-hypothesis.py</code>.</p>';
     }
     var silentTotal = (pkSilent.specified || 0) + (pkSilent.axiom_discharged || 0) + (pkSilent.vacuous || 0);
