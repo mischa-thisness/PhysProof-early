@@ -202,11 +202,19 @@ structure NegativeTwentyQuestions where
     -- In physics: each measurement outcome must be consistent with
     -- all prior outcomes and the Hilbert space structure
 
-/-- The entropy of a negative 20 questions game is at most numQuestions bits. -/
+/-- **Information bound for Wheeler's negative twenty questions.**
+
+The space of possible answer-sequences `Fin game.numQuestions → Bool` has exactly
+`2 ^ game.numQuestions` elements: a "negative 20 questions" game over `numQuestions`
+yes/no answers can distinguish at most `2 ^ numQuestions` realities, i.e. it creates
+at most `numQuestions` bits of information.
+
+(This replaces a former vacuous `game.numQuestions ≤ game.numQuestions := le_refl _`,
+which asserted a number is ≤ itself and carried no entropy content. The statement
+below actually mentions and counts the answer space — session 579 hardening.) -/
 theorem n20q_entropy_bound (game : NegativeTwentyQuestions) :
-    -- At most numQuestions bits of information were created
-    game.numQuestions ≤ game.numQuestions :=
-  le_refl _
+    Fintype.card (Fin game.numQuestions → Bool) = 2 ^ game.numQuestions := by
+  simp [Fintype.card_pi]
 
 /-- Opaque placeholder for Wheeler's "law without law" thesis. -/
 opaque LawWithoutLawHolds : Prop

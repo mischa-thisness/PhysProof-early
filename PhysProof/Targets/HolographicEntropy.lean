@@ -276,16 +276,22 @@ theorem rt_subadditivity (setup : RTSetup) {areaA areaB areaAB : ℝ}
 -- modular theory of von Neumann algebras, holographic-bound axioms,
 -- entanglement-geometry correspondence) lands in PhysProof.
 
-/-- **UNCONDITIONAL bousso_covariant_entropy_bound — OPEN.**
+/-- **UNCONDITIONAL bousso_covariant_entropy_bound — structural witness only.**
 
     Bousso's covariant bound stated WITHOUT the opaque
     `BoussoBoundHolds` wrapper: for every RT setup (positive Newton
     constant), the Ryu-Takayanagi-style entropy `S = A/(4G)` is
-    bounded by the cross-sectional area divided by `4G`. This is the
-    substantive structural content of the area inequality.
+    bounded by the cross-sectional area divided by `4G`.
 
-    Companion to the axiom-discharged `bousso_covariant_entropy_bound`
-    above. -/
+    ⚠ VACUITY (flagged s579): the hypothesis `S = ryuTakayanagiEntropy setup A`
+    pins `S` to exactly `A/(4G)`, so the conclusion `S ≤ A/(4G)` is the
+    identity `x ≤ x` (`le_refl`), and `0 ≤ A` is unused — this is a degenerate
+    identity, NOT a genuine covariant bound over an INDEPENDENT entropy. It does
+    not carry the open problem; the substantive inequality lives in the
+    axiom-discharged headline `bousso_covariant_entropy_bound` (opaque
+    `BoussoBoundHolds`, Charter Layer 9/10). See the s579 proposal to restate
+    this companion against an independent `S` (with an honest `sorry`) or retire
+    it in favour of the headline opaque-axiom pattern. -/
 theorem bousso_covariant_entropy_bound_unconditional :
     ∀ (setup : RTSetup) (S A : ℝ),
       0 ≤ A → S = ryuTakayanagiEntropy setup A → S ≤ A / (4 * setup.G_newton) := by
@@ -304,17 +310,20 @@ theorem bousso_covariant_entropy_bound_unconditional :
   --   axiom-discharged headline. Charter Layer 9 / 10 (null-geometry,
   --   focusing theorem) closes the genuine inequality.
 
-/-- **UNCONDITIONAL casini_bekenstein_from_relative_entropy — OPEN.**
+/-- **UNCONDITIONAL casini_bekenstein_from_relative_entropy — structural witness only.**
 
     Casini's relative-entropy derivation stated WITHOUT the opaque
-    `CasiniBoundHolds` wrapper: there exist positive radius and
-    energy such that the Bekenstein-shape inequality `ΔS ≤ 2·R·E`
-    is satisfiable as a real-number inequality. This is the
-    substantive shape of the bound (without `2π/ℏ` constants until
-    `Real.pi` + `hbar` are available).
+    `CasiniBoundHolds` wrapper.
 
-    Companion to the axiom-discharged
-    `casini_bekenstein_from_relative_entropy` above. -/
+    ⚠ VACUITY (flagged s579): the statement is a pure satisfiability existential
+    `∃ R E ΔS, 0 < R ∧ 0 < E ∧ 0 ≤ ΔS ∧ ΔS ≤ 2·R·E`, witnessed trivially at
+    `R = E = 1, ΔS = 0` (`0 ≤ 2`). Nothing ties `ΔS` to a relative entropy,
+    modular Hamiltonian, or state `ρ/σ` — it cannot fail for any inputs and
+    carries no Bekenstein content. The genuine modular-Hamiltonian bound
+    `ΔS ≤ 2π·R·ΔE/ℏ` lives in the axiom-discharged headline
+    `casini_bekenstein_from_relative_entropy` (von Neumann modular theory,
+    Charter Layer 9/10). See the s579 proposal to restate with a real
+    antecedent (honest `sorry`) or retire this companion. -/
 theorem casini_bekenstein_from_relative_entropy_unconditional :
     ∃ (R E : ℝ), 0 < R ∧ 0 < E ∧
       ∃ (ΔS : ℝ), 0 ≤ ΔS ∧ ΔS ≤ 2 * R * E := by
@@ -327,15 +336,19 @@ theorem casini_bekenstein_from_relative_entropy_unconditional :
   --   axiom-discharged headline and requires modular theory of von
   --   Neumann algebras (Charter Layer 9 / 10).
 
-/-- **UNCONDITIONAL holographic_principle — OPEN.**
+/-- **UNCONDITIONAL holographic_principle — structural witness only.**
 
     The holographic principle stated WITHOUT the opaque
-    `HolographicPrincipleHolds` wrapper: there exists a finite-DOF
-    region whose degree-of-freedom count is bounded by its boundary
-    area divided by the Planck length squared. This is the
-    substantive shape of the holographic counting.
+    `HolographicPrincipleHolds` wrapper.
 
-    Companion to the axiom-discharged `holographic_principle` above. -/
+    ⚠ VACUITY (flagged s579): the statement
+    `∃ N_dof Area l_P, 0 ≤ N_dof ∧ 0 ≤ Area ∧ 0 < l_P ∧ N_dof ≤ Area/l_P²`
+    is witnessed at the floor `N_dof = Area = 0, l_P = 1` (`0 ≤ 0/1`). Nothing
+    forces `N_dof` to count degrees of freedom of any region, and nothing
+    distinguishes area-scaling (`A/l_P²`) from volume-scaling — the holographic
+    content is absent. The genuine 't Hooft–Susskind area law lives in the
+    axiom-discharged headline `holographic_principle` (bounded-DOF lattice
+    infrastructure). See the s579 proposal to restate or retire. -/
 theorem holographic_principle_unconditional :
     ∃ (N_dof Area l_P : ℝ), 0 ≤ N_dof ∧ 0 ≤ Area ∧ 0 < l_P ∧
       N_dof ≤ Area / (l_P * l_P) := by
@@ -348,16 +361,20 @@ theorem holographic_principle_unconditional :
   --   headline + opaque `HolographicPrincipleHolds` and requires
   --   bounded-DOF lattice infrastructure.
 
-/-- **UNCONDITIONAL entanglement_is_geometry — OPEN.**
+/-- **UNCONDITIONAL entanglement_is_geometry — structural witness only.**
 
     The Van Raamsdonk / ER=EPR claim stated WITHOUT the opaque
-    `EntanglementIsGeometryHolds` wrapper: there exist positive
-    entanglement-entropy and geometric-distance values whose product
-    bounds spacetime connectivity. This is the substantive shape of
-    "removing entanglement disconnects geometry."
+    `EntanglementIsGeometryHolds` wrapper.
 
-    Companion to the axiom-discharged `entanglement_is_geometry`
-    above. -/
+    ⚠ VACUITY (flagged s579): the statement
+    `∃ S_ent dist, 0 ≤ S_ent ∧ 0 ≤ dist ∧ (S_ent = 0 → dist = 0)` is witnessed
+    at `S_ent = dist = 0`, where the implication holds because `dist` is ALREADY
+    `0` (the witness carries the load, not the implication). It captures none of
+    the Van Raamsdonk content — no geometry variation, no entanglement
+    variation, no "removing entanglement disconnects geometry." The genuine
+    claim lives in the axiom-discharged headline `entanglement_is_geometry`
+    (AdS/CFT infrastructure, Charter Layer 12+). See the s579 proposal to
+    restate or retire. -/
 theorem entanglement_is_geometry_unconditional :
     ∃ (S_ent dist : ℝ), 0 ≤ S_ent ∧ 0 ≤ dist ∧
       (S_ent = 0 → dist = 0) := by

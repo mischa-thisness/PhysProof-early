@@ -118,16 +118,22 @@ example : ∀ (a : ℝ), 0 < a → 0 < (fun a => 1 + a) a :=
     `LatticeMassGap` arising from the transfer-matrix spectrum of the
     Wilson action, valid across *all* lattice spacings `a > 0`.
 
-    This is the honest, non-vacuous form: rather than *assuming* a uniform
-    lower bound `huniform` (as the conditional-form
-    `latticeGapSurvivesContinuumLimit` above does), the unconditional
-    statement *asserts the existence* of such a bound for the actual
-    lattice gauge theory `LatticeMassGap ev₀(a) ev₁(a) a` derived from
-    Wilson-action transfer-matrix eigenvalues. The hypothesis
-    `huniform` IS the Millennium-Prize content; replacing the abstract
-    `latticeGap : ℝ → ℝ` with the concrete `LatticeMassGap`-derived
-    function and demanding the bound exist is what makes the statement
-    honest rather than tautological.
+    ⚠ STATEMENT-LEVEL VACUITY (flagged s579): the conclusion as *currently
+    written below* quantifies over an ABSTRACT `latticeGap : ℝ → ℝ`, so it is
+    gameable by the constant witness `gapBound := 1, latticeGap := fun _ => 1`
+    (`0 < 1`, `1 ≤ 1`, `0 < 1` all hold) — it carries no Yang-Mills content.
+    The `sorry` here is the honest response to a gameable statement, NOT a lift
+    of the conditional theorem's content (the proof-body NOTE says the same).
+
+    The INTENDED honest, non-vacuous form replaces the abstract
+    `latticeGap : ℝ → ℝ` with the concrete `LatticeMassGap ev₀(a) ev₁(a) a`
+    derived from Wilson-action transfer-matrix eigenvalues — i.e. demand the
+    bound for the *defined* lattice gauge theory, not for *some* function. That
+    restatement is blocked on `TransferMatrix.lean` exporting defined
+    (non-existential) eigenvalue functions `transferEv₀/transferEv₁` (a
+    YM-charter in-house construction obligation, not a textbook gap), so it
+    cannot be made build-safe yet. Until that export lands, the current
+    existential + preserved `sorry` + this flag is the honest holding pattern.
 
     **Closure requires** Balaban's multi-scale RG (1984-1989) for UV
     stability + Glimm-Jaffe-Spencer cluster expansion to control the
