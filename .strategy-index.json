@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-30T16:54:44.385141",
+  "generated": "2026-05-30T21:13:22.396899",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -17604,6 +17604,80 @@
       "session": 577,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked: recognising `LinearPMap.sSup` as the Stone-aligned gluing tool.** A",
+      "session": 578,
+      "heading": "What worked",
+      "sorry_refs": [
+        "LinearPMap.sSup"
+      ]
+    },
+    {
+      "description": "**Worked: the `rfl` compatibility lemma paid its debt.** `candidateU_LinearMap_compatible`",
+      "session": 578,
+      "heading": "What worked",
+      "sorry_refs": [
+        "rfl",
+        "candidateU_LinearMap_compatible"
+      ]
+    },
+    {
+      "description": "**Worked: recon-against-source before effort.** Verified `LinearPMap.sSup`'s",
+      "session": 578,
+      "heading": "What worked",
+      "sorry_refs": [
+        "LinearPMap.sSup"
+      ]
+    },
+    {
+      "description": "**Didn't waste: no pool-fishing.** The briefing's auto-ranked #1 (`horizontalLift`)",
+      "session": 578,
+      "heading": "What worked",
+      "sorry_refs": [
+        "horizontalLift"
+      ]
+    },
+    {
+      "description": "**Directed-union of partial maps via `LinearPMap.sSup`.** When a family of",
+      "session": 578,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "LinearPMap.sSup"
+      ]
+    },
+    {
+      "description": "**Antitone-family directedness witness = `min`.** For an antitone family",
+      "session": 578,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "min"
+      ]
+    },
+    {
+      "description": "The \"single operator vs per-radius family\" gap that heartbeat 278 named is now",
+      "session": 578,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "`LinearPMap` is not a detour from the `LinearMap`/`LinearIsometry` endgame: it",
+      "session": 578,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "LinearPMap",
+        "LinearMap",
+        "LinearIsometry"
+      ]
+    },
+    {
+      "description": "Proof-irrelevance of the `0 < R` witness (`uniformAnalyticSubmodule_proof_irrelevance`,",
+      "session": 578,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "0 < R",
+        "uniformAnalyticSubmodule_proof_irrelevance"
+      ]
     }
   ],
   "successful_strategies": [
@@ -20006,6 +20080,26 @@
       "type": "strategy",
       "context": "session_577",
       "description": "session 577: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_578",
+      "description": "session 578: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "candidateU_global",
+      "description": "Glue per-radius candidateU_LinearMap maps via LinearPMap.sSup over the directed (antitone-in-R) family"
+    },
+    {
+      "type": "discovery",
+      "context": "stone_stage4",
+      "description": "LinearPMap.sSup is the Stone-aligned gluing tool; directedness from antitonicity + rfl compatibility lemma"
+    },
+    {
+      "type": "discovery",
+      "context": "stone_stage4_blt",
+      "description": "ContinuousLinearMap.extend is Mathlib's packaged BLT; only obstruction to U(s) on H is Nelson radius-bounded density"
     }
   ],
   "effectiveness": [
@@ -24392,10 +24486,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2495,
+    "journal_insights": 2504,
     "successful_attempts": 304,
     "failed_attempts": 34,
-    "activity_events": 6,
+    "activity_events": 10,
     "effectiveness_scored": 291
   },
   "by_module": {

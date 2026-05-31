@@ -279,7 +279,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-30T16:55:07-06:00 -->
+<!-- Last updated: 2026-05-30T21:13:45-06:00 -->
 
 ## Current Project State
 
@@ -309,14 +309,13 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       577 sessions
+       578 sessions
 
 ### Next Priority
-1. **Stage 4, step 1:** define `U(i·s)` on the radius-union
-   `⋃_{R>0} uniformAnalyticSubmodule T R hR` as a single coherent LinearMap,
-   gluing the per-R maps via `candidateU_LinearMap_compatible`.
-2. **Stage 4, step 2:** extend the resulting `LinearIsometry` to the
-   closure (all of `H`, given dense analytic vectors) via the BLT theorem
-   / `LinearIsometry` completion.
-3. **Stage 4, step 3:** the group law `U(s+t) = U(s) U(t)` on the
-   extension (the s576 orbit group law lifts once the op
+1. **THE next target: the Nelson density sub-theorem.** State and prove
+   `Dense (⋃_{R > c} uniformAnalyticVectorSet T R)` for symmetric `T` with dense
+   analytic vectors — the one remaining hypothesis of
+   `candidateU_global_extends_to_isometry`. This is Nelson's heat-operator density
+   fact; discharging it makes the global isometry `U(s) : H →ₗᵢ H` unconditional.
+   Genuinely hard (likely multi-session); do not pool-fish meanwhile.
+2. ~~Step 2 conditional skeleton~~ **DONE this session** —
