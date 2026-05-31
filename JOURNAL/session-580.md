@@ -164,6 +164,23 @@ None. 11 open → 11 open. Added 6 sorry-free declarations (genuine). No compani
 added (the open content is genuinely downstream of the spectral theorem; a bare
 companion would fake intent against an abstract operator).
 
+## Session audit (22 dimensions)
+
+Build clean (full `lake build`: 0 errors / 6205 declarations / 8557 jobs). No
+signature drift (additions only — no renames, no signature changes). Honest-count
+unchanged in kind: +6 genuine declarations, 0 specified / 0 axiom-discharged /
+0 vacuous added; open sorrys 11 → 11; no new axioms. Contagion: the new
+declarations are theorems/lemmas + 2 defs with no `sorry` in any body (kernel-clean
+`assert_no_sorry` guards added for all five proof-carrying decls). No
+`permanent-by-design` sorry touched.
+
+One `make end` integrity warning fired — SVG text-overlap + sub-8pt fonts on the
+first cut of `session-580.svg`; **resolved post-hoc** (rebuilt with ≥8pt fonts,
+generous row spacing, clear of the y=225–235 gutter; `smoke-session-svg.py` now
+reports clean). Note: the close-out recap printed "0 open / 0 done" — the known
+s574 superend recap-counting bug, not a real regression (the rescanned `.sorry-db`
+carries 11 open / 817 done).
+
 ## Files modified
 
 - `PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean` (+186 lines): predicate,
