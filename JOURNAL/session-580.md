@@ -179,7 +179,9 @@ first cut of `session-580.svg`; **resolved post-hoc** (rebuilt with ≥8pt fonts
 generous row spacing, clear of the y=225–235 gutter; `smoke-session-svg.py` now
 reports clean). Note: the close-out recap printed "0 open / 0 done" — the known
 s574 superend recap-counting bug, not a real regression (the rescanned `.sorry-db`
-carries 11 open / 817 done).
+carries 11 open / 811 done, both **unchanged**: the 6 additions were born
+sorry-free, so they raise the codebase declaration count 6199 → 6205 but not the
+proved-from-sorry tally, which only tracks sorrys that were closed).
 
 ## Files modified
 
