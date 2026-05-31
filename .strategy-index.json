@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-30T22:26:19.520323",
+  "generated": "2026-05-31T14:16:41.616199",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -17714,6 +17714,85 @@
         "Fin.cast h.symm",
         "\u2203 C'"
       ]
+    },
+    {
+      "description": "**Worked: statement verification before effort.** Reading",
+      "session": 580,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: name-it-in-the-type instead of soften-or-axiomatize.** The honest",
+      "session": 580,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't fight: the unused-simp linter.** `simp [Nat.succ_ne_zero]` (copied from",
+      "session": 580,
+      "heading": "What worked",
+      "sorry_refs": [
+        "simp [Nat.succ_ne_zero]"
+      ]
+    },
+    {
+      "description": "**`show` \u2192 `change`:** the style linter rejects goal-changing `show`; switched both.",
+      "session": 580,
+      "heading": "What worked",
+      "sorry_refs": [
+        "show",
+        "change",
+        "show"
+      ]
+    },
+    {
+      "description": "**\"Name the gate in the type\" pattern.** When a capstone is conditional on a",
+      "session": 580,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Boundary-as-checked-theorem.** A docstring claim (\"c=0 is exactly X\") becomes",
+      "session": 580,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "`(candidateU_global T t).domain` is `LinearPMap.sSup`'s domain, characterized",
+      "session": 580,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "(candidateU_global T t).domain",
+        "LinearPMap.sSup"
+      ]
+    },
+    {
+      "description": "`Submodule` membership (`x \u2208 uniformAnalyticSubmodule T R hR`) is defeq to set",
+      "session": 580,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Submodule",
+        "x \u2208 uniformAnalyticSubmodule T R hR"
+      ]
+    },
+    {
+      "description": "`Dense.mono` is `Dense s \u2192 s \u2286 t \u2192 Dense t` (method form `hs.mono hsub`); the T=0",
+      "session": 580,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Dense.mono",
+        "Dense s \u2192 s \u2286 t \u2192 Dense t",
+        "hs.mono hsub"
+      ]
+    },
+    {
+      "description": "`\u2016Complex.I * (s:\u2102)\u2016 = |s|` via `norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs`",
+      "session": 580,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "\u2016Complex.I * (s:\u2102)\u2016 = |s|",
+        "norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs"
+      ]
     }
   ],
   "successful_strategies": [
@@ -20151,6 +20230,26 @@
       "type": "discovery",
       "context": "statement-bugs",
       "description": "audit found 7 vacuous-conclusion statement-bugs the closed-body detectors structurally miss (s573/s574 gap): n20q n<=n, csg size-only exists, 5 vacuous companions"
+    },
+    {
+      "type": "strategy",
+      "context": "session_580",
+      "description": "session 580: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "candidateU_global",
+      "description": "Stage-4 frontier sharpened: candidateU_global.domain = {x: analytic orbit radius>|s|}. Plan: name the PRECISE density predicate HasDenseUniformAnalyticVectorsAbove, bridge it to Dense(domain), and package the s578 BLT into a correctly-typed conditional capstone exists_global_isometry_of_dense_unifor"
+    },
+    {
+      "type": "discovery",
+      "context": "candidateU_global",
+      "description": "Statement-verification: density of the RADIUS-BOUNDED union (R>|s|) does NOT follow from HasDenseAnalyticVectors. R |-> uniformAnalyticVectorSet T R is antitone (uniformAnalyticSubmodule_le_of_le) and orbit seqs are forced, so HasDenseAnalyticVectors = the c=0 case only; for c>0 it is strictly stron"
+    },
+    {
+      "type": "pattern",
+      "context": "candidateU_global",
+      "description": "Reusable: 'name the gate in the type'. When a capstone is conditional on an open hypothesis that is easy to mis-state, (1) define the precise predicate, (2) prove Dense(domain)<->predicate, (3) restate the capstone behind it, (4) prove the boundary instance + a concrete discharge. The type then pins"
     }
   ],
   "effectiveness": [
@@ -24537,10 +24636,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2509,
+    "journal_insights": 2519,
     "successful_attempts": 304,
     "failed_attempts": 34,
-    "activity_events": 13,
+    "activity_events": 17,
     "effectiveness_scored": 291
   },
   "by_module": {

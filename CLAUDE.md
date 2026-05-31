@@ -279,7 +279,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-30T22:26:42-06:00 -->
+<!-- Last updated: 2026-05-31T14:17:04-06:00 -->
 
 ## Current Project State
 
@@ -309,13 +309,15 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       579 sessions
+       580 sessions
 
 ### Next Priority
-1. Resolve `prop-2026-05-31-001` (restate-or-retire the 4 HolographicEntropy
-   companions). Recommendation in the dossier: retire casini/holographic/entanglement
-   (no stronger statement is build-stateable pre-Charter-Layers-9–12); drop the
-   "OPEN" claim on bousso or restate against an independent `S`.
-2. The `NegativeTwentyQuestions.consistent : ∀ k, True` vacuous *field* (under a
-   docstring claiming "each answer is consistent") — needs a real consistency
-   predicate; design decision, fl
+### Previous predictions
+- s578/s579 predicted: "go straight at the Nelson density sub-theorem; genuinely
+  hard, likely multi-session." Confirmed — and sharpened: the target is now the
+  *named* predicate at c>0 for a self-adjoint operator, not a general reduction.
+
+### Predictions for next session
+- The honest open target is `HasDenseUniformAnalyticVectorsAbove T c` (c>0) for a
+  *specific* (essentially) self-adjoint operator, via spectral truncation
+  (`e^{-εT²}ψ` entire). This is downstream 

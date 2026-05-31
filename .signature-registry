@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-30T22:26:17.545687",
+  "generated": "2026-05-31T14:16:39.729781",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -5223,33 +5223,89 @@
       "signature": "theorem candidateU_global_extends_to_isometry (T : UnboundedOperator H) (hsym : T.IsSymmetric) (s : \u211d) (hdense : Dense ((candidateU_global T (Complex.I * (s : \u2102))).domain : Set H)) : \u2203 \u03a6 : H \u2192\u2097\u1d62[\u2102] H, \u2200 v : (candidateU_global T (Complex.I * (s : \u2102))).domain, \u03a6 (v : H) = candidateU_global T (Complex.I * (s : \u2102)) v",
       "hash": "710d72027ef1053c"
     },
+    "HasDenseUniformAnalyticVectorsAbove": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 6764,
+      "kind": "def",
+      "signature": "def HasDenseUniformAnalyticVectorsAbove (T : UnboundedOperator H) (c : \u211d) : Prop := Dense (\u22c3 R \u2208 Set.Ioi c, uniformAnalyticVectorSet T R) /",
+      "hash": "c4f177256793c54c"
+    },
+    "hasDenseUniformAnalyticVectorsAbove_zero_of_hasDense": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 6775,
+      "kind": "lemma",
+      "signature": "lemma hasDenseUniformAnalyticVectorsAbove_zero_of_hasDense {T : UnboundedOperator H} (hd : HasDenseAnalyticVectors T) : HasDenseUniformAnalyticVectorsAbove T 0",
+      "hash": "614601cbf2630cf6"
+    },
+    "coe_domain_candidateU_global": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 6787,
+      "kind": "lemma",
+      "signature": "lemma coe_domain_candidateU_global (T : UnboundedOperator H) (t : \u2102) : ((candidateU_global T t).domain : Set H) = \u22c3 R \u2208 Set.Ioi \u2016t\u2016, uniformAnalyticVectorSet T R",
+      "hash": "ac553801b1d37157"
+    },
+    "dense_domain_candidateU_global_iff": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 6804,
+      "kind": "lemma",
+      "signature": "lemma dense_domain_candidateU_global_iff (T : UnboundedOperator H) (t : \u2102) : Dense ((candidateU_global T t).domain : Set H) \u2194 HasDenseUniformAnalyticVectorsAbove T \u2016t\u2016",
+      "hash": "867b9c1f62ce5f62"
+    },
+    "exists_global_isometry_of_dense_uniform_analytic": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 6828,
+      "kind": "theorem",
+      "signature": "theorem exists_global_isometry_of_dense_uniform_analytic (T : UnboundedOperator H) (hsym : T.IsSymmetric) (s : \u211d) (hdense : HasDenseUniformAnalyticVectorsAbove T |s|) : \u2203 \u03a6 : H \u2192\u2097\u1d62[\u2102] H, \u2200 v : (candidateU_global T (Complex.I * (s : \u2102))).domain, \u03a6 (v : H) = candidateU_global T (Complex.I * (s : \u2102)) v",
+      "hash": "9ba6153bacdc1161"
+    },
     "trivialZeroOperator": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 6734,
+      "line": 6854,
       "kind": "def",
       "signature": "def trivialZeroOperator : UnboundedOperator H where domain",
       "hash": "94aeff022e72a84e"
     },
     "trivialZeroOperator_toFun": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 6739,
+      "line": 6859,
       "kind": "lemma",
       "signature": "@[simp] lemma trivialZeroOperator_toFun (v : (trivialZeroOperator (H := H)).domain) : (trivialZeroOperator (H",
       "hash": "54a390bbf3b73af4"
     },
     "trivialZeroOperator_isSymmetric": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 6743,
+      "line": 6863,
       "kind": "lemma",
       "signature": "lemma trivialZeroOperator_isSymmetric : (trivialZeroOperator (H := H)).IsSymmetric := by intro x y simp /",
       "hash": "b90dcba7bdad947c"
     },
     "trivialZeroOrbit": {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 6749,
+      "line": 6869,
       "kind": "def",
       "signature": "def trivialZeroOrbit (x : H) : AnalyticOrbit (trivialZeroOperator (H := H)) x where seq",
       "hash": "3b50bb8368b7cd61"
+    },
+    "trivialZeroOrbitAt": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 6919,
+      "kind": "def",
+      "signature": "def trivialZeroOrbitAt (x : H) (R : \u211d) (hR : 0 < R) : AnalyticOrbit (trivialZeroOperator (H",
+      "hash": "50db2aa552935474"
+    },
+    "trivialZeroOperator_hasDenseUniformAnalyticVectorsAbove": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 6942,
+      "kind": "lemma",
+      "signature": "lemma trivialZeroOperator_hasDenseUniformAnalyticVectorsAbove (c : \u211d) : HasDenseUniformAnalyticVectorsAbove (trivialZeroOperator (H",
+      "hash": "844c836e0a748494"
+    },
+    "trivialZeroOperator_exists_global_isometry": {
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 6965,
+      "kind": "theorem",
+      "signature": "theorem trivialZeroOperator_exists_global_isometry (s : \u211d) : \u2203 \u03a6 : H \u2192\u2097\u1d62[\u2102] H, \u2200 v : (candidateU_global (trivialZeroOperator (H",
+      "hash": "3088a2cd5a5f7076"
     },
     "UnboundedOperator": {
       "file": "PhysProof/Analysis/UnboundedOperator/Basic.lean",
