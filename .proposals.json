@@ -324,6 +324,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-05-31-001",
+      "created_at": "2026-05-31T04:09:54Z",
+      "expires_at": "2026-06-30T04:09:54Z",
+      "session": 579,
+      "level": 2,
+      "title": "Restate or retire the 4 vacuous HolographicEntropy *_unconditional companions",
+      "rationale": "The s579 low-confidence hardening audit found that the four `*_unconditional` companions in Targets/HolographicEntropy.lean (bousso_covariant_entropy_bound_unconditional, casini_bekenstein_from_relative_entropy_unconditional, holographic_principle_unconditional, entanglement_is_geometry_unconditional) are vacuously-true: three are satisfiability existentials witnessed at the floor (e.g. R=E=1,\u0394S=0; N_dof=Area=0,l_P=1; S_ent=dist=0) and one (bousso) is an S=A/4G\u2192S\u2264A/4G identity via le_refl with 0\u2264A unused. Under an '\u2014 OPEN' docstring claiming 'substantive structural content', this violates WITNESS-DEPTH.md point 3 (the s247 _unconditional companion must CARRY the open problem, typically via sorry \u2014 not be trivially true). s579 surfaced the vacuity in each docstring (Level-1, build-clean) but the deeper fix is a design decision: per companion, either (a) RESTATE against a genuine antecedent (independent entropy S / real DOF count / modular-Hamiltonian \u0394S) and close with an honest `sorry` tagged honest-unconditional \u2014 but each currently carries an assert_no_sorry guard (lines ~382-385) that a sorry would trip, so the guards must move too; or (b) RETIRE the four companions and rely on the already-honest axiom-discharged headline + opaque-Holds-axiom pattern alone (which does not pretend to be open). Recommendation: (b) for casini/holographic/entanglement (no stronger statement is build-stateable until Charter Layers 9-12 land the modular/lattice/AdS-CFT infra), and (b) or a clearly-labelled identity (drop the OPEN claim) for bousso. This touches the honest-count contract on a Targets capstone (4 axiom-discharged + 4 companions) so it is Level-2, not auto-applied. Evidence + per-companion analysis in META/hardening-dossier-s579.md.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }
