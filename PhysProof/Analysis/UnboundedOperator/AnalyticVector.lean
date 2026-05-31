@@ -65,6 +65,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.SmoothSeries
 import Mathlib.LinearAlgebra.LinearPMap
+import Mathlib.Analysis.Normed.Operator.Extend
 import Mathlib.Util.AssertNoSorry
 
 /- REFERENCES
@@ -6617,6 +6618,106 @@ lemma candidateU_global_norm_imag_eq (T : UnboundedOperator H) (hsym : T.IsSymme
   rw [candidateU_global_apply T (Complex.I * (s : ℂ)) hR htR hx hxg]
   exact candidateU_LinearMap_norm_imag_eq hsym hR s htR hx
 
+/-! ### Stage 4, step 2 (s578, ST-A4, Nelson Step 5) — the glued evolution as a
+`LinearIsometry` on its union domain, and its continuous (BLT) extension to `H`.
+
+Step 1 produced the partial map `candidateU_global T (i·s)` and its
+norm-preservation on the union domain. Step 2 upgrades this to the structured
+objects the Stone endgame consumes:
+
+* `candidateU_global_LinearIsometry_imag` — the partial map repackaged as a
+  genuine `LinearIsometry` on its domain (the union analog of the per-radius
+  `candidateU_LinearIsometry_imag`);
+* `candidateU_global_extends_to_isometry` — the **bounded-extension (BLT)**
+  step: *given* that the union domain is dense in `H`, the partial isometry
+  extends to a `LinearIsometry H →ₗᵢ[ℂ] H` agreeing with it on the domain. This
+  is `Mathlib`'s `ContinuousLinearMap.extend` (BLT) applied to the submodule
+  inclusion, with the extension's isometry recovered by density.
+
+The density hypothesis is the genuine remaining content (it is *not* the
+conclusion): `HasDenseAnalyticVectors` gives density of *all* analytic vectors,
+but the union domain here is the *radius-bounded* set `⋃_{R > |s|}`, whose
+density is Nelson's heat-operator theorem and the next Stage-4 sub-target. By
+isolating it as a named hypothesis, everything downstream of the density is now
+proved. Charter Layer 1, Nelson Step 5 (operator-level isometric embedding +
+bounded extension). -/
+
+/-- **The glued evolution as a `LinearIsometry` on its union domain** (s578,
+    ST-A4, Nelson Step 5).
+
+    Packages `candidateU_global T (i·s)` (a partial linear map) together with its
+    norm-preservation `candidateU_global_norm_imag_eq` into a genuine
+    `LinearIsometry` from the radius-union domain into `H`. This is the union
+    analog of the per-radius `candidateU_LinearIsometry_imag` (s577), and the
+    object `candidateU_global_extends_to_isometry` feeds to the BLT extension.
+
+    Charter Layer 1, Nelson Step 5. -/
+noncomputable def candidateU_global_LinearIsometry_imag (T : UnboundedOperator H)
+    (hsym : T.IsSymmetric) (s : ℝ) :
+    (candidateU_global T (Complex.I * (s : ℂ))).domain →ₗᵢ[ℂ] H where
+  toLinearMap := (candidateU_global T (Complex.I * (s : ℂ))).toFun
+  norm_map' := fun v => candidateU_global_norm_imag_eq T hsym s v.property
+
+/-- **Stage 4, step 2: the candidate evolution extends to a `LinearIsometry` on
+    all of `H`, given a dense domain** (s578, ST-A4, Nelson Step 5).
+
+    If the radius-union domain `⋃_{R > |s|} uniformAnalyticSubmodule T R` of the
+    glued evolution `candidateU_global T (i·s)` is dense in `H`, then the
+    bounded-extension (BLT) theorem `ContinuousLinearMap.extend` extends the
+    domain-isometry to a genuine `LinearIsometry Φ : H →ₗᵢ[ℂ] H` that agrees with
+    `candidateU_global` on the domain. `Φ` is the candidate unitary
+    `U(s) = e^{isT}` realised as a single operator on all of `H`.
+
+    **The density hypothesis is the genuine remaining content** — not the
+    conclusion. `HasDenseAnalyticVectors` only gives density of all analytic
+    vectors; density of the *radius-bounded* union is Nelson's heat-operator
+    theorem (the next Stage-4 sub-target). Everything else — the extension, its
+    linearity, its global isometry, and the agreement on the domain — is proved
+    here.
+
+    Charter Layer 1, Nelson Step 5 (bounded extension to the full space). -/
+theorem candidateU_global_extends_to_isometry (T : UnboundedOperator H)
+    (hsym : T.IsSymmetric) (s : ℝ)
+    (hdense : Dense ((candidateU_global T (Complex.I * (s : ℂ))).domain : Set H)) :
+    ∃ Φ : H →ₗᵢ[ℂ] H, ∀ v : (candidateU_global T (Complex.I * (s : ℂ))).domain,
+      Φ (v : H) = candidateU_global T (Complex.I * (s : ℂ)) v := by
+  set c : ℂ := Complex.I * (s : ℂ) with hc
+  set D : Submodule ℂ H := (candidateU_global T c).domain with hD
+  -- the submodule subtype is a uniform additive group (needed by the BLT
+  -- `ContinuousLinearMap.extend`); not an auto-instance, supplied via the
+  -- underlying `AddSubgroup` (cf. `Module/FiniteDimension.lean`).
+  haveI : IsUniformAddGroup (↥D) := D.toAddSubgroup.isUniformAddGroup
+  -- the domain-isometry, as a continuous linear map
+  set φ : D →ₗᵢ[ℂ] H := candidateU_global_LinearIsometry_imag T hsym s with hφ
+  set φSL : D →L[ℂ] H := φ.toContinuousLinearMap with hφSL
+  -- the dense uniform-inducing embedding `e = D ↪ H`
+  set e : D →L[ℂ] H := D.subtypeL with he
+  have hui : IsUniformInducing e := isUniformEmbedding_subtype_val.isUniformInducing
+  have hde : DenseRange e := by
+    have hr : Set.range e = (D : Set H) := by
+      ext y
+      constructor
+      · rintro ⟨z, rfl⟩; exact z.2
+      · intro hy; exact ⟨⟨y, hy⟩, rfl⟩
+    rw [DenseRange, hr]; exact hdense
+  -- the BLT extension to all of `H`
+  set Φcl : H →L[ℂ] H := φSL.extend e with hΦcl
+  -- the extension is a global isometry: equality of two continuous functions on a
+  -- dense set
+  have hiso : ∀ x : H, ‖Φcl x‖ = ‖x‖ := by
+    intro x
+    refine hde.induction_on x (isClosed_eq Φcl.cont.norm continuous_norm) (fun y => ?_)
+    rw [hΦcl, ContinuousLinearMap.extend_eq φSL hde hui y]
+    -- on the dense range, `Φcl (e y) = φSL y`; both `φSL` and `e` preserve norm
+    have hφn : ‖φSL y‖ = ‖y‖ := φ.norm_map y
+    have hen : ‖e y‖ = ‖y‖ := (Submodule.subtypeₗᵢ D).norm_map y
+    rw [hφn, hen]
+  refine ⟨{ toLinearMap := Φcl.toLinearMap, norm_map' := hiso }, fun v => ?_⟩
+  show Φcl (v : H) = candidateU_global T c v
+  have hv : (v : H) = e v := rfl
+  rw [hv, hΦcl, ContinuousLinearMap.extend_eq φSL hde hui v]
+  rfl
+
 /-! ### Module-level validation: the zero operator (ST-A4, Nelson Step 5,
 retirement-plan step 5)
 
@@ -6819,6 +6920,9 @@ assert_no_sorry UnboundedOperator.candidateU_global_domain
 assert_no_sorry UnboundedOperator.mem_domain_candidateU_global
 assert_no_sorry UnboundedOperator.candidateU_global_apply
 assert_no_sorry UnboundedOperator.candidateU_global_norm_imag_eq
+-- s578 Stage-4 step 2 (LinearIsometry on the union + conditional BLT extension to H)
+assert_no_sorry UnboundedOperator.candidateU_global_LinearIsometry_imag
+assert_no_sorry UnboundedOperator.candidateU_global_extends_to_isometry
 assert_no_sorry UnboundedOperator.trivialZeroOperator_isSymmetric
 end PhysProof
 -- ============================================================
