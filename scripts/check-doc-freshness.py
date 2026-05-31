@@ -17,7 +17,8 @@ Usage:
   python3 scripts/check-doc-freshness.py [file...]
   python3 scripts/check-doc-freshness.py --self-test
 
-Default file if no args: CLAUDE.md
+Default if no args: the always-loaded docs (CLAUDE.md, README, the four
+operating manuals AUTONOMY/DIRECTIVES/PROTOCOLS/OPERATIONS, key docs/*.md).
 
 Exit codes:
   0 — no drift (all numeric claims match live data)
@@ -353,9 +354,20 @@ def main(argv: list[str]) -> int:
     if not args:
         # Default scan: all always-loaded docs + README. Follows the
         # "mandatory-load" list from CLAUDE.md §Reference Documents.
+        # The four operating manuals (split out of CLAUDE.md in s498) are
+        # loaded at every session start, so they belong here too — added
+        # s579 after an audit found OPERATIONS.md carrying a stale snapshot
+        # (done 803 vs live 811, axioms 123 vs 122, a self-contradictory
+        # trust-avg "≈1.86 exceeding the 2.20 target"). The manuals were
+        # de-hardcoded to source-of-truth pointers; registering them here
+        # guards against any future session re-introducing a frozen count.
         args = [
             "CLAUDE.md",
             "README.md",
+            "AUTONOMY.md",
+            "DIRECTIVES.md",
+            "PROTOCOLS.md",
+            "OPERATIONS.md",
             "docs/ARCHITECTURE.md",
             "docs/SESSION-PROTOCOL.md",
             "docs/VALIDATION-AS-PROOF.md",
