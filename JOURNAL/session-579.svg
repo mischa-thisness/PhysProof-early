@@ -1,0 +1,74 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 579 hardening of low-confidence theorems. On the left, a stack of 21 file tiles labelled 'confidence at most 66' feeds a 21-auditor plus 21-skeptic Opus workflow that emits 87 findings. The findings fan into five outcome lanes. Green APPLIED: 21 smoke-tests and stale-doc corrections, plus n20q_entropy_bound strengthened from a number-less-than-itself to card(Fin n to Bool)=2 to the n, plus 5 vacuous companions whose vacuity is now surfaced in-file. Amber PROPOSED: 4 HolographicEntropy companions to restate-or-retire (Level-2 prop-2026-05-31-001). Blue IN-FLIGHT: csg_preserves_causet being hardened to a real order-extension proof in a worktree. Grey REFUSED: 19 plus 2 missing companions deliberately NOT added because a sorry on a textbook or opaque-Prop axiom would fake intent. Caption: hardening is honesty, and honesty sometimes means refusing to add the fake-intent sorry.">
+  <rect width="900" height="300" fill="#0d1117"/>
+  <text x="20" y="26" fill="#c9d1d9" font-family="monospace" font-size="14" font-weight="bold">session 579 · harden low-confidence theorems</text>
+  <text x="20" y="44" fill="#6e7681" font-family="monospace" font-size="10">hardening = protect a theorem's honesty — strengthen or surface, never weaken; and refuse the fake-intent sorry</text>
+
+  <!-- left: 21 low-confidence file tiles -->
+  <text x="20" y="74" fill="#8b949e" font-family="monospace" font-size="9">21 files · confidence ≤ 66</text>
+  <g>
+    <rect x="20" y="80" width="84" height="150" rx="3" fill="#161b22" stroke="#30363d"/>
+    <g fill="#1f6feb" opacity="0.5">
+      <rect x="28" y="88" width="68" height="6"/><rect x="28" y="98" width="68" height="6"/><rect x="28" y="108" width="68" height="6"/>
+      <rect x="28" y="118" width="68" height="6"/><rect x="28" y="128" width="68" height="6"/><rect x="28" y="138" width="68" height="6"/>
+      <rect x="28" y="148" width="68" height="6"/><rect x="28" y="158" width="68" height="6"/><rect x="28" y="168" width="68" height="6"/>
+      <rect x="28" y="178" width="68" height="6"/><rect x="28" y="188" width="68" height="6"/><rect x="28" y="198" width="68" height="6"/>
+    </g>
+    <text x="62" y="222" text-anchor="middle" fill="#6e7681" font-family="monospace" font-size="8">9 stmt=partial</text>
+  </g>
+
+  <!-- funnel: audit -->
+  <path d="M104 110 L190 140 L190 170 L104 200 Z" fill="#10231a" stroke="#2ea043" stroke-width="1.2"/>
+  <text x="147" y="148" text-anchor="middle" fill="#3fb950" font-family="monospace" font-size="8">21 audit</text>
+  <text x="147" y="160" text-anchor="middle" fill="#3fb950" font-family="monospace" font-size="8">+21 skeptic</text>
+  <text x="147" y="172" text-anchor="middle" fill="#3fb950" font-family="monospace" font-size="8">→ 87 finds</text>
+
+  <!-- five outcome lanes -->
+  <g font-family="monospace">
+    <!-- APPLIED -->
+    <rect x="225" y="66" width="300" height="58" rx="4" fill="#0f2417" stroke="#2ea043" stroke-width="1.2"/>
+    <text x="233" y="80" fill="#3fb950" font-size="9" font-weight="bold">APPLIED ✓ (build-clean)</text>
+    <text x="233" y="94" fill="#aeb7c0" font-size="8">21 smoke-tests + stale-doc fixes (RH "all sorry'd"→false)</text>
+    <text x="233" y="105" fill="#aeb7c0" font-size="8">n20q: n≤n  →  card(Fin n→Bool)=2^n  (real bound)</text>
+    <text x="233" y="116" fill="#aeb7c0" font-size="8">5 vacuous companions: vacuity surfaced at statement level</text>
+
+    <!-- PROPOSED -->
+    <rect x="225" y="130" width="300" height="34" rx="4" fill="#241c0f" stroke="#d29922" stroke-width="1.2"/>
+    <text x="233" y="144" fill="#e3b341" font-size="9" font-weight="bold">PROPOSED ⟳ (Level-2)</text>
+    <text x="233" y="156" fill="#aeb7c0" font-size="8">4 HolographicEntropy companions: restate-or-retire · prop-…-001</text>
+
+    <!-- IN-FLIGHT -->
+    <rect x="225" y="170" width="300" height="32" rx="4" fill="#0f1d24" stroke="#1f6feb" stroke-width="1.2"/>
+    <text x="233" y="184" fill="#58a6ff" font-size="9" font-weight="bold">IN-FLIGHT ◷ (worktree)</text>
+    <text x="233" y="196" fill="#aeb7c0" font-size="8">csg_preserves_causet: size-only ∃ → real order-extension proof</text>
+
+    <!-- REFUSED -->
+    <rect x="225" y="208" width="300" height="48" rx="4" fill="#1a1d22" stroke="#6e7681" stroke-width="1.2"/>
+    <text x="233" y="222" fill="#8b949e" font-size="9" font-weight="bold">REFUSED — the honest boundary</text>
+    <text x="233" y="235" fill="#8b949e" font-size="8">19 + 2 missing _unconditional companions NOT added:</text>
+    <text x="233" y="246" fill="#8b949e" font-size="8">a sorry on a textbook / opaque-Prop axiom fakes intent.</text>
+  </g>
+
+  <!-- arrows from funnel to lanes -->
+  <g stroke="#30363d" stroke-width="1" fill="none">
+    <path d="M190 150 L225 95"/>
+    <path d="M190 152 L225 147"/>
+    <path d="M190 155 L225 186"/>
+    <path d="M190 158 L225 230"/>
+  </g>
+
+  <!-- right rail: the through-line -->
+  <line x1="545" y1="66" x2="545" y2="256" stroke="#21262d" stroke-width="1"/>
+  <text x="560" y="80" fill="#8b949e" font-family="monospace" font-size="9" font-weight="bold">the through-line</text>
+  <text x="560" y="100" fill="#aeb7c0" font-family="monospace" font-size="8.5">closed-body detectors were clean</text>
+  <text x="560" y="112" fill="#aeb7c0" font-family="monospace" font-size="8.5">(silent: 0). the value was in</text>
+  <text x="560" y="124" fill="#aeb7c0" font-family="monospace" font-size="8.5">what scanners structurally miss:</text>
+  <text x="560" y="136" fill="#3fb950" font-family="monospace" font-size="8.5">· vacuous CONCLUSIONS on bodies</text>
+  <text x="560" y="148" fill="#3fb950" font-family="monospace" font-size="8.5">· docstrings that overclaim "OPEN"</text>
+  <text x="560" y="160" fill="#3fb950" font-family="monospace" font-size="8.5">· stale "all sorry'd" headers</text>
+  <text x="560" y="178" fill="#aeb7c0" font-family="monospace" font-size="8.5">and the hardest call of all —</text>
+  <text x="560" y="190" fill="#e3b341" font-family="monospace" font-size="8.5">knowing when the honest move is</text>
+  <text x="560" y="202" fill="#e3b341" font-family="monospace" font-size="8.5">to NOT add the companion, because</text>
+  <text x="560" y="214" fill="#e3b341" font-family="monospace" font-size="8.5">the named axiom already IS the</text>
+  <text x="560" y="238" fill="#e3b341" font-family="monospace" font-size="8.5">honest end state.</text>
+  <text x="560" y="256" fill="#6e7681" font-family="monospace" font-size="8">open pool unchanged · 6 commits · full build clean</text>
+</svg>
