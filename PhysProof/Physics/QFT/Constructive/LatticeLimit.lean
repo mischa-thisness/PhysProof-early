@@ -104,6 +104,13 @@ theorem latticeGapSurvivesContinuumLimit
   intro a ha
   linarith [huniform a ha]
 
+-- Smoke test (CLAUDE.md principle 6): the conditional theorem instantiated on a
+-- concrete uniformly-bounded gap function. With gapBound = 1 and latticeGap a = 1 + a,
+-- the uniform bound 1 ≤ 1 + a holds for a > 0, so positivity follows.
+example : ∀ (a : ℝ), 0 < a → 0 < (fun a => 1 + a) a :=
+  latticeGapSurvivesContinuumLimit 1 (by norm_num) (fun a => 1 + a)
+    (fun a ha => by linarith)
+
 /-- **UNCONDITIONAL lattice-gap-survives-continuum-limit — OPEN.**
 
     For pure Yang-Mills with a compact gauge group `G`, there exists a

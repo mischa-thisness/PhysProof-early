@@ -2665,6 +2665,20 @@ theorem stepApprox_convergence_continuous (E : ProjectionValuedMeasure H)
   have hC_nn : 0 ≤ C := le_trans (norm_nonneg (f 0)) (hC_bound 0)
   exact cauchySeq_stepApprox E f C hC_nn hC_bound hfc x
 
+/-- **Bounded functional calculus integral** `∫ f dE` for bounded measurable `f : ℝ → ℂ`.
+
+The norm limit of dyadic step approximations `stepApprox E f n`, packaged as a
+continuous linear map `H →L[ℂ] H` via `InnerProductSpace.continuousLinearMapOfBilin`
+on `sesquilinearFormOfBounded`. This is the computational engine behind the spectral
+theorem and the mass-gap definition.
+
+**Axiom dependency.** The measurable-f convergence (`stepApprox_convergence`) routes
+through the `weighted_stepFun_L2_convergence` axiom (Mathlib-debt: Lebesgue
+differentiation for finite Borel measures on ℝ). Callers whose `f` is in fact
+continuous should prefer `integralBoundedContinuous` (axiom-free, via Heine-Cantor);
+the two agree on continuous `f` by `integralBoundedContinuous_eq_integralBounded`.
+
+Charter Layer 1, in-house QFT construction (Yang-Mills charter §1). -/
 noncomputable def integralBounded (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
     (hf_meas : Measurable f) :
@@ -4152,6 +4166,18 @@ private noncomputable def integralLinearMap (E : ProjectionValuedMeasure H)
     rw [hlx.limUnder_eq, hlcx.limUnder_eq, hlcx_eq]
     rfl
 
+/-- **Unbounded functional calculus integral** `∫ f dE` for general measurable `f : ℝ → ℂ`.
+
+Extends `integralBounded` past the bounded case by domain truncation: on the dense
+domain `integralDomain E f hf_meas` (points where the truncated integrals
+`integralBounded E (truncFun f n)` stay norm-bounded), the value is the limit of those
+truncated integrals (`integralLinearMap`). Taking `f t = t` recovers the
+self-adjoint operator `T` itself, which is why this def is the bridge from a PVM back
+to its generating operator.
+
+The domain is dense (`integralDomain_dense`, which rests on
+`integralBounded_indicatorBdd_tendsto_axiom`, PVM σ-additivity), so the result is a
+bona-fide `UnboundedOperator H`. Charter Layer 1, in-house QFT construction. -/
 noncomputable def integralUnbounded (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf_meas : Measurable f) : UnboundedOperator H where
   domain := integralDomain E f hf_meas
@@ -4163,6 +4189,17 @@ end ProjectionValuedMeasure
 structure SpectralMeasure (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) where
   pvm : ProjectionValuedMeasure H
 
+/-- **Mass gap predicate.** A self-adjoint operator `T` with spectral measure `E` has a
+mass gap of size `Δ > 0` when its spectrum has no point in the open interval `(0, Δ)`
+yet does meet `[Δ, ∞)`.
+
+Three genuine (non-vacuous) conjuncts:
+* `0 < Δ` — the gap is positive;
+* `∀ S ⊆ Ioo 0 Δ, E.pvm.proj S = 0` — empty spectrum strictly between `0` and `Δ`;
+* `E.pvm.proj (Ici Δ) ≠ 0` — spectral mass at or above `Δ` is present (this conjunct
+  rules out the trivial all-zero PVM, so the predicate is not vacuously satisfiable).
+
+This is the target predicate of the Yang-Mills mass-gap road (Clay Millennium Prize). -/
 def HasMassGap (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     (E : SpectralMeasure T hsa) (Δ : ℝ) : Prop :=
   0 < Δ ∧
@@ -4227,6 +4264,11 @@ assert_no_sorry ProjectionValuedMeasure.stepApprox_stepFun_eq
 assert_no_sorry ProjectionValuedMeasure.cauchySeq_stepApprox_measurable
 -- assert_no_sorry ProjectionValuedMeasure.integralBounded_indicatorBdd_in_domain
 -- skip: transitive sorry via integralBounded_comp (hf_meas parameter propagation)
+-- NOTE: `assert_no_sorry` checks only for `sorryAx`, NOT for regular axioms.
+-- `weighted_stepFun_L2_convergence` is itself a (Mathlib-debt) axiom and
+-- `stepApprox_convergence` rests on it, so both pass this guard while still
+-- carrying that axiom. The AXIOM-free certification of the continuous-f route
+-- lives in `PVMIntegrationAxiomAudit.lean` via the stronger `assert_not_axiom`.
 assert_no_sorry ProjectionValuedMeasure.weighted_stepFun_L2_convergence
 assert_no_sorry ProjectionValuedMeasure.stepApprox_convergence
 assert_no_sorry ProjectionValuedMeasure.integralBounded_indicatorBdd_tendsto

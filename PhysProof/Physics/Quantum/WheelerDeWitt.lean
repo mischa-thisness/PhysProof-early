@@ -268,6 +268,12 @@ theorem deSitter_turning_point (Λ : ℝ) (hΛ : 0 < Λ) :
   field_simp
   ring
 
+-- Smoke-tests (CLAUDE.md principle 6): the public structures and defs elaborate.
+#check (MinisuperspaceWDW.potential : MinisuperspaceWDW → ℝ → ℝ)
+#check (deSitterPotential : ℝ → ℝ → ℝ)
+#check (WheelerDeWittEquation.waveFunction : WheelerDeWittEquation → (ℝ → ℂ))
+#check @WheelerDeWittEquation.potential_equation
+
 end PhysProof.WheelerDeWitt
 
 -- ============================================================

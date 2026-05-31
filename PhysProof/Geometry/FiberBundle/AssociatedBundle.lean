@@ -363,7 +363,12 @@ It plays several central roles in gauge theory:
   differential forms.
 
 Reference: Kobayashi & Nomizu, Foundations of Differential Geometry,
-Vol. I, Section I.5; Nakahara, Geometry, Topology and Physics, Ch. 10. -/
+Vol. I, Section I.5; Nakahara, Geometry, Topology and Physics, Ch. 10.
+
+NOTE (placeholder): `adjointAction G` is currently the identity action
+(`fun _g X => X`, see Connection.lean), so the structure-group twist is
+trivial. This is faithful in the abelian case; the genuine Ad-twist is
+deferred until `LieAlgebraOf G` is upgraded to `TangentSpace I (1 : G)`. -/
 def AdjointBundle
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
@@ -440,6 +445,20 @@ def FrameBundle (_E : Type*) [TopologicalSpace _E]
 end PhysProof
 
 end
+
+namespace PhysProof
+
+-- Smoke tests (CLAUDE.md principle 6): type-level checks that the core
+-- correspondence theorems and public placeholder defs have the intended signatures.
+#check @functions_equiv_equivariant_maps
+#check @sections_equiv_equivariant_maps
+#check @AssocTotalSpace
+#check @assocProjection
+#check @AdjointBundle
+#check @CovariantDerivativeAssoc
+#check @FrameBundle
+
+end PhysProof
 
 -- ============================================================
 -- Sorry regression guards (auto-generated from .sorry-db)

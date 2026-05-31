@@ -167,6 +167,15 @@ theorem spontaneous_dimensional_reduction : SpontaneousDimensionalReductionHolds
   -- DIFFICULTY: Open physics problem (no analytic proof exists)
   -- REFERENCE: Carlip, "Dimension and dimensional reduction" (2017)
 
+-- Smoke tests (CLAUDE.md principle 6)
+#check @graphBallSize
+#check @volumeScalingDimension
+#check @spectralDimension
+
+/-- A constant return probability yields spectral dimension 0 at every t. -/
+example : spectralDimension (fun _ => (1 : ℝ)) 5 = 0 :=
+  spectralDimension_of_constant (fun _ => 1) (fun _ => rfl) 5
+
 -- ============================================================
 -- WHEELER'S "NEGATIVE TWENTY QUESTIONS"
 -- ============================================================

@@ -377,6 +377,16 @@ activities, which gives the exponential suppression.
 - In condensed matter: exponential decay of density-density correlations
   → insulating phase with correlation length 1/m.
 
+## Scope of the current proof
+This theorem is proved against `polymerDistance X Y = 1` (a constant
+placeholder — see `polymerDistance`). Consequently the hypothesis
+`_hdist : d ≤ polymerDistance X Y` forces `d ≤ 1`, and the conclusion's
+`exp(-m·d)` carries no genuine large-separation content yet. The decay
+*structure* (activity bound `exp(-m·size)` propagated to a pressure bound)
+is real; the *distance dependence* awaits a metric-space embedding of
+polymers into the lattice. Do not read this as decay over arbitrary
+lattice separations.
+
 Reference: Glimm, Jaffe & Spencer, *Commun. Math. Phys.* 45 (1975);
            Brydges, *Les Houches* (1984), Sec. 4. -/
 theorem cluster_expansion_exponentialDecay {γ : Type*}
@@ -473,6 +483,16 @@ The proof strategy:
 This theorem says the lattice theory has a gap. The hard part (not addressed
 here) is showing the gap survives the continuum limit a → 0. That requires
 uniform bounds on Δ(β) as β → ∞, which is Balaban's programme.
+
+## What this theorem proves vs. claims
+The Lean conclusion bounds the *pressure* (the Finset sum `∑ |z(γ)|`) by
+`↑polymers.card · exp(-Δ)` with `Δ = β/2`. This is an exponential bound on
+the polymer-activity sum, NOT yet a proved spectral gap of any Hamiltonian:
+the existential `Δ` is a decay-rate parameter, not the spectrum of an
+operator. The passage `pressure bound → spectral gap` is supplied separately
+by the spectral-gap ↔ correlation-decay equivalence (`CorrelationDecay.lean`)
+and is NOT discharged here. Read `Δ` as a convergence rate, not as a proved
+mass gap.
 
 Reference: Glimm & Jaffe, *Quantum Physics*, Ch. 18;
            Seiler, *Gauge Theories as a Problem of Constructive QFT* (1982). -/

@@ -516,6 +516,20 @@ theorem it_from_bit_handles_continuous_symmetries :
   -- NOTE: documentary claim. Formal results are in gauge_invariance_is_exact
   --   (proved) and continuum_limit_implies_poincare (opaque placeholder).
 
+/-! ## In-file smoke tests (CLAUDE.md principle 6) -/
+
+-- hypercubicGroupOrder is |W₄| = 2⁴·4! = 384.
+example : hypercubicGroupOrder = 2 ^ 4 * Nat.factorial 4 := by decide
+
+#check (os1VanishingRate : ℝ → ℝ)
+#check @os1VanishingRate_tendsto_zero
+#check @os1VanishingRate_quantitative
+#check @gauge_invariance_is_exact
+
+-- Quantitative bound instantiated at η = 1/2 ∈ (0,1).
+example : os1VanishingRate (1 / 2) ≤ 2 * (1 / 2 : ℝ) ^ ((3 : ℝ) / 2) :=
+  os1VanishingRate_quantitative (by norm_num) (by norm_num)
+
 end PhysProof.Constructive
 
 -- ============================================================

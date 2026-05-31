@@ -281,6 +281,21 @@ theorem csg_preserves_causet (C : LabeledCauset) (S : Finset (Fin C.size))
     fun _ _ h1 h2 => le_antisymm h1 h2,
     fun _ _ _ h1 h2 => le_trans h1 h2⟩, rfl⟩
 
+-- Smoke tests (CLAUDE.md principle 6)
+#check (LabeledCauset.pastOfLast)
+#check @csg_originary
+#check @csg_preserves_causet
+#check (rideoutSorkinClassification : RideoutSorkinClassificationHolds)
+
+/-- `csg_originary` specialised: any CSG dynamics gives equal probabilities
+for two orderings that agree on the (here empty) past set, since the
+hypothesis is then trivially satisfiable. -/
+example (csg : ClassicalSequentialGrowth) (n : ℕ)
+    (o1 o2 : Fin n → Fin n → Prop)
+    (hagree : ∀ i j, i ∈ (∅ : Finset (Fin n)) → j ∈ (∅ : Finset (Fin n)) → (o1 i j ↔ o2 i j)) :
+    csg.rule.prob n o1 ∅ = csg.rule.prob n o2 ∅ :=
+  csg_originary csg n o1 o2 ∅ hagree
+
 end PhysProof.Pregeometry
 
 -- ============================================================

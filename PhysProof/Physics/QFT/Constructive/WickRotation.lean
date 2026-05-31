@@ -227,6 +227,9 @@ theorem wick_rotation_wightman_to_schwinger
   obtain ⟨os, hos⟩ := Wightman_massGap_implies_OS_massGap wightman Δ hΔpos hΔgap
   exact ⟨os, Δ, hΔpos, hos⟩
 
+-- Smoke-test: forward Wick rotation (Wightman gap -> existence of OS theory with gap).
+#check @wick_rotation_wightman_to_schwinger
+
 /-! ### Schwinger two-point decay from mass gap -/
 
 /-- **Schwinger two-point function decays exponentially with rate = mass gap.**
@@ -290,6 +293,9 @@ theorem schwinger_two_point_decay
     _ ≤ (|C₀| + 1) * Real.exp (-Δ * τ) := by
         gcongr
         linarith
+
+-- Smoke-test: the Euclidean exponential-decay bound is a well-typed public claim.
+#check @schwinger_two_point_decay
 
 /-! ### Mass gap equivalence: Wightman ↔ OS -/
 

@@ -468,5 +468,32 @@ assert_no_sorry GaugeTransformation.determined_by_function
 assert_no_sorry PrincipalBundle.transitionFunction
 assert_no_sorry PrincipalBundle.transition_cocycle
 assert_no_sorry global_section_iff_trivial
+
+-- Smoke tests (CLAUDE.md principle 6): exercise the public type signatures.
+section SmokeTests
+variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+variable {P : Type*} [TopologicalSpace P] [MulAction G P]
+variable {M : Type*} [TopologicalSpace M]
+variable (PB : PrincipalBundle G P M)
+
+-- Core torsor / equivariance API.
+#check (PrincipalBundle.fiber_nonempty PB :
+  ∀ x : M, (PB.proj ⁻¹' {x}).Nonempty)
+#check (PrincipalBundle.fiber_is_torsor PB :
+  ∀ p q : P, PB.proj p = PB.proj q → ∃! g : G, g • p = q)
+#check (PrincipalBundle.stabilizer_trivial PB :
+  ∀ (p : P) (g : G), g • p = p → g = 1)
+#check (PrincipalBundle.transitionFunction PB :
+  ∀ (U V : Set M), PrincipalBundle.LocalSection PB U →
+    PrincipalBundle.LocalSection PB V → ∀ x ∈ U ∩ V, G)
+#check (PrincipalBundle.IsTrivializable PB : Prop)
+#check (global_section_iff_trivial PB :
+  (∀ p : P, IsOpenMap (fun g : G => g • p)) →
+    ((∃ sigma : C(M, P), ∀ x : M, PB.proj (sigma x) = x) ↔ PB.IsTrivializable))
+#check (@GaugeTransformation.determined_by_function G _ _ _ P _ _ M _ PB :
+  ∀ f : GaugeTransformation PB,
+    ∃ phi : P → G, (∀ p : P, f.toFun p = (phi p) • p) ∧
+      (∀ (g : G) (p : P), phi (g • p) = g * phi p * g⁻¹))
+end SmokeTests
 end PhysProof
 -- ============================================================

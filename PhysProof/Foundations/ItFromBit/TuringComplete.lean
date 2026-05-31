@@ -4332,8 +4332,10 @@ The proof composes:
 1. One BF step for the initial `+` (sets running = 1)
 2. `multiStepSimulation` for the main loop (proved by induction on fuel)
 
-The real proof work is in `singleStepSimulation` (two "other cells"
-sorrys remain) and `haltSimulation_of_halt` (proved). -/
+The real proof work is in `singleStepSimulation` (fully proved; see the
+`assert_no_sorry singleStepSimulation` guard) and `haltSimulation_of_halt`
+(proved). Both are sorry-free; the whole module is checked sorry-free by
+the `assert_no_sorry` block at the end of the file. -/
 theorem brainfuck_simulates_register_machine_from_zero
     (rm : RegisterMachine)
     (fuel : Nat)

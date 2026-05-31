@@ -108,4 +108,9 @@ by the universal property of quotient types. -/
 noncomputable def GaugeQuotientSpace (PB : PrincipalBundle G P M) :=
   @Quotient (ConnectionForm G P M PB) (gaugeSetoid PB)
 
+-- Smoke tests (CLAUDE.md principle 6): pin the two def signatures.
+#check (gaugeSetoid PB : Setoid (ConnectionForm G P M PB))
+#check (GaugeQuotientSpace PB : Type _)
+#check (Quotient.mk (gaugeSetoid PB) : ConnectionForm G P M PB → GaugeQuotientSpace PB)
+
 end PhysProof

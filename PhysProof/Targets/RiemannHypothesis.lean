@@ -56,8 +56,15 @@ PhysProof has unique infrastructure for this connection:
 
 ## Status
 
-All theorems are sorry'd. This is a Millennium Prize Problem. The type
-signatures connecting spectral theory to zeta zeros are the contribution.
+No theorem in this file is `sorry`'d. The conditional-form theorems
+(`berryKeatingConjecture`, `spectralBridge`, `riemannHypothesis_conditional`)
+are genuine proofs from explicit hypotheses; the unconditional capstone
+(`berryKeatingConjecture_unconditional`) closes against the registered
+Mathlib-debt axiom `berry_keating_operator_existence_axiom` (Tier-5
+charter item, `Axioms/MathLibDebt.lean`), with an honest companion
+convention. This remains a Millennium Prize Problem: the axiom encapsulates
+the open Berry-Keating / Hilbert-Polya construction. The type signatures
+connecting spectral theory to zeta zeros are the contribution.
 -/
 
 /- NARRATIVE
@@ -592,9 +599,13 @@ number-theoretic conjecture to a spectral-theoretic fact. PhysProof's
 `spectrum_real` theorem (proved for unbounded self-adjoint operators)
 provides the formal backbone.
 
-NOTE: This theorem is sorry'd because it depends on `berryKeatingConjecture`.
-But the STRUCTURE of the proof -- from self-adjointness to real spectrum to
-critical line -- is the mathematical content. -/
+NOTE: This theorem is PROVED (conditional form): given the explicit
+critical-line reconstruction hypothesis `hrec`, the proof reads off the
+real part by `rw [hrec]; simp`. It is NOT sorry'd and does not depend on
+`berryKeatingConjecture`. The STRUCTURE -- self-adjointness to real spectrum
+to critical line -- is the mathematical content; the missing `hrec` field on
+`BerryKeatingOperator` is what keeps the *unconditional* RH open (see the
+conditional-form NOTE below). -/
 theorem spectralBridge (_bk : BerryKeatingOperator H) (z : NontrivialZetaZero)
     (hrec : z.val = (1 / 2 : ℂ) + (z.val.im : ℂ) * Complex.I) :
     z.val.re = 1 / 2 := by
@@ -621,7 +632,11 @@ All nontrivial zeros of the Riemann zeta function have real part 1/2.
 This is the conditional form: IF the Berry-Keating operator exists, THEN RH holds.
 The unconditional RH remains a Millennium Prize Problem.
 
-NOTE: sorry'd. This packages spectralBridge into the standard RH statement form. -/
+NOTE: PROVED (conditional form, not sorry'd): the body is
+`fun z => spectralBridge bk z (hrec z)`. This packages `spectralBridge`
+into the standard RH statement form `∀ z, z.val.re = 1/2`, gated on the
+per-zero reconstruction hypothesis `hrec`. The *unconditional* RH stays
+open because no `BerryKeatingOperator` field supplies `hrec`. -/
 theorem riemannHypothesis_conditional (bk : BerryKeatingOperator H)
     (hrec : ∀ z : NontrivialZetaZero,
       z.val = (1 / 2 : ℂ) + (z.val.im : ℂ) * Complex.I) :
