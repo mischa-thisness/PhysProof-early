@@ -6718,6 +6718,126 @@ theorem candidateU_global_extends_to_isometry (T : UnboundedOperator H)
   rw [hv, hΦcl, ContinuousLinearMap.extend_eq φSL hde hui v]
   rfl
 
+/-! ### Stage 4, step 2 (cont.) — naming the *precise* density content and the
+clean conditional capstone (s580, ST-A4, Nelson Step 5).
+
+`candidateU_global_extends_to_isometry` takes its density hypothesis on the
+*coe* of `(candidateU_global T (i·s)).domain`. By `mem_domain_candidateU_global`
+that domain is the radius-*bounded* union `⋃_{R > |s|} uniformAnalyticVectorSet T R`
+— the set of vectors possessing an analytic orbit of convergence radius strictly
+greater than `|s|`. This block isolates that set as a named predicate, bridges
+it to the abstract `Dense (domain)` hypothesis, and repackages the BLT extension
+behind the correctly-typed hypothesis. The point is to record, in the *type*,
+that the open content is the radius-bounded density and **not** plain
+`HasDenseAnalyticVectors`. -/
+
+/-- **Density of the uniform analytic vectors above threshold `c`** (s580,
+    ST-A4, Nelson Step 5).
+
+    `Dense (⋃_{R > c} uniformAnalyticVectorSet T R)`: the set of vectors that
+    possess an analytic orbit of convergence radius strictly greater than `c`
+    is dense in `H`.
+
+    **This is the precise density content the Stone/Nelson endgame consumes.**
+    By `dense_domain_candidateU_global_iff` it is *exactly* density of
+    `(candidateU_global T t).domain` for `‖t‖ = c`, i.e. the genuine remaining
+    hypothesis of `candidateU_global_extends_to_isometry`.
+
+    **Strictly stronger than `HasDenseAnalyticVectors` for `c > 0`.** Because
+    `R ↦ uniformAnalyticVectorSet T R` is *antitone*
+    (`uniformAnalyticSubmodule_le_of_le`: a larger radius admits fewer vectors)
+    and the orbit sequence is forced (`seq 0 = x`, `seq (n+1) = T (seq n)`), the
+    `c = 0` instance is exactly `HasDenseAnalyticVectors T`
+    (`⋃_{R > 0} uniformAnalyticVectorSet T R = analyticVectorSet T`, via
+    `dense_iUnion_uniform_of_dense_analytic`). Density of the *full* analytic
+    vector set does **not** imply density of the faster-converging sub-union for
+    any `c > 0`: a vector whose only analytic orbits have radius `≤ c` is an
+    analytic vector but lies outside `⋃_{R > c}`. Establishing the predicate for
+    `c > 0` is Nelson's heat-operator theorem — for (essentially) self-adjoint
+    `T` the *entire* vectors `e^{-εT²}ψ` (radius `= ∞`) are dense by the spectral
+    theorem. That is the genuinely open Charter Layer 1 content, companion to
+    `nelson_analytic_vector_ess_self_adjoint_axiom` and the spectral functional
+    calculus route in `StoneTheorem.lean`; it is *not* a corollary of dense
+    analytic vectors.
+
+    Charter Layer 1, Nelson Step 5. -/
+def HasDenseUniformAnalyticVectorsAbove (T : UnboundedOperator H) (c : ℝ) : Prop :=
+  Dense (⋃ R ∈ Set.Ioi c, uniformAnalyticVectorSet T R)
+
+/-- **The `c = 0` instance is exactly `HasDenseAnalyticVectors`** (s580, ST-A4).
+
+    Machine-checks the boundary claim in the predicate docstring: dense analytic
+    vectors give the `c = 0` density — and, by antitonicity, *only* that. The
+    threshold `c > 0` case is the genuinely open Nelson heat-operator content,
+    not a corollary of this lemma. Direct via
+    `dense_iUnion_uniform_of_dense_analytic`
+    (`⋃_{R > 0} uniformAnalyticVectorSet T R = analyticVectorSet T`). -/
+lemma hasDenseUniformAnalyticVectorsAbove_zero_of_hasDense
+    {T : UnboundedOperator H} (hd : HasDenseAnalyticVectors T) :
+    HasDenseUniformAnalyticVectorsAbove T 0 :=
+  dense_iUnion_uniform_of_dense_analytic hd
+
+/-- **The glued domain (as a set) is the radius-bounded union** (s580, ST-A4).
+
+    `((candidateU_global T t).domain : Set H) = ⋃_{R > ‖t‖} uniformAnalyticVectorSet T R`.
+    Direct from `mem_domain_candidateU_global`; the redundant `0 < R` clause of
+    the domain characterization is implied by `‖t‖ < R` and `0 ≤ ‖t‖`.
+
+    Charter Layer 1, Nelson Step 5. -/
+lemma coe_domain_candidateU_global (T : UnboundedOperator H) (t : ℂ) :
+    ((candidateU_global T t).domain : Set H)
+      = ⋃ R ∈ Set.Ioi ‖t‖, uniformAnalyticVectorSet T R := by
+  ext x
+  simp only [SetLike.mem_coe, mem_domain_candidateU_global, Set.mem_iUnion₂, Set.mem_Ioi]
+  constructor
+  · rintro ⟨R, _hR, htR, hx⟩
+    exact ⟨R, htR, hx⟩
+  · rintro ⟨R, htR, hx⟩
+    exact ⟨R, lt_of_le_of_lt (norm_nonneg t) htR, htR, hx⟩
+
+/-- **The abstract domain-density hypothesis is exactly the radius-bounded
+    density predicate** (s580, ST-A4).
+
+    `Dense ((candidateU_global T t).domain : Set H) ↔ HasDenseUniformAnalyticVectorsAbove T ‖t‖`.
+    The bridge that lets the Stone endgame state its remaining hypothesis in the
+    geometrically meaningful form. Charter Layer 1, Nelson Step 5. -/
+lemma dense_domain_candidateU_global_iff (T : UnboundedOperator H) (t : ℂ) :
+    Dense ((candidateU_global T t).domain : Set H)
+      ↔ HasDenseUniformAnalyticVectorsAbove T ‖t‖ := by
+  change Dense ((candidateU_global T t).domain : Set H)
+      ↔ Dense (⋃ R ∈ Set.Ioi ‖t‖, uniformAnalyticVectorSet T R)
+  rw [coe_domain_candidateU_global]
+
+/-- **Stage 4, step 2 capstone: the candidate evolution extends to a global
+    isometry, given the radius-bounded density** (s580, ST-A4, Nelson Step 5).
+
+    Restatement of `candidateU_global_extends_to_isometry` with its density
+    hypothesis named in the precise, geometrically meaningful form
+    `HasDenseUniformAnalyticVectorsAbove T |s|` (density of the vectors with an
+    analytic orbit of radius `> |s|`). Given that hypothesis there is a genuine
+    `LinearIsometry Φ : H →ₗᵢ[ℂ] H` agreeing with the glued evolution
+    `candidateU_global T (i·s)` on its domain — the candidate unitary
+    `U(s) = e^{isT}` as a single operator on all of `H`.
+
+    The hypothesis is **not** the conclusion (density of a subspace is not the
+    existence of a global isometry) and is **not** `HasDenseAnalyticVectors`
+    (see the predicate docstring): it is the genuinely open Nelson heat-operator
+    content. Everything else is proved.
+
+    Charter Layer 1, Nelson Step 5. -/
+theorem exists_global_isometry_of_dense_uniform_analytic
+    (T : UnboundedOperator H) (hsym : T.IsSymmetric) (s : ℝ)
+    (hdense : HasDenseUniformAnalyticVectorsAbove T |s|) :
+    ∃ Φ : H →ₗᵢ[ℂ] H,
+      ∀ v : (candidateU_global T (Complex.I * (s : ℂ))).domain,
+        Φ (v : H) = candidateU_global T (Complex.I * (s : ℂ)) v := by
+  refine candidateU_global_extends_to_isometry T hsym s ?_
+  rw [dense_domain_candidateU_global_iff]
+  have hn : ‖Complex.I * (s : ℂ)‖ = |s| := by
+    rw [norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs]
+  rw [hn]
+  exact hdense
+
 /-! ### Module-level validation: the zero operator (ST-A4, Nelson Step 5,
 retirement-plan step 5)
 
@@ -6791,6 +6911,65 @@ example (s : ℝ)
       = ‖(v : H)‖ :=
   candidateU_global_norm_imag_eq (trivialZeroOperator (H := H))
     trivialZeroOperator_isSymmetric s v.property
+
+/-- **The trivial zero-operator orbit of `x` at an arbitrary radius `R > 0`:**
+    `seq = (x, 0, 0, …)`. Generalizes `trivialZeroOrbit` (radius `1`) to any
+    positive radius, so that — for `T = 0` — *every* vector is uniformly
+    analytic at *every* radius. -/
+def trivialZeroOrbitAt (x : H) (R : ℝ) (hR : 0 < R) :
+    AnalyticOrbit (trivialZeroOperator (H := H)) x where
+  seq := fun n => if n = 0 then x else 0
+  seq_zero := by simp
+  seq_in_domain := fun _ => Submodule.mem_top
+  seq_step := fun n => by simp
+  radius := R
+  radius_pos := hR
+  series_summable := by
+    refine summable_of_ne_finset_zero (s := {0}) ?_
+    intro n hn
+    have hn0 : n ≠ 0 := by simpa using hn
+    simp [hn0]
+
+/-- **The zero operator has dense uniform analytic vectors above every
+    threshold** (s580, ST-A4, Nelson Step 5).
+
+    For `T = 0` the orbit `(x, 0, 0, …)` of any vector `x` converges at *every*
+    radius (the power series collapses to the single term `‖x‖`), so every
+    vector is uniformly analytic at radius `c + 1 > c`; the radius-bounded union
+    is all of `H`. This **discharges** the density hypothesis of
+    `exists_global_isometry_of_dense_uniform_analytic` — the Nelson heat-operator
+    content is trivial in the bounded regime `T = 0`. -/
+lemma trivialZeroOperator_hasDenseUniformAnalyticVectorsAbove (c : ℝ) :
+    HasDenseUniformAnalyticVectorsAbove (trivialZeroOperator (H := H)) c := by
+  change Dense (⋃ R ∈ Set.Ioi c, uniformAnalyticVectorSet (trivialZeroOperator (H := H)) R)
+  have hsub : (Set.univ : Set H)
+      ⊆ ⋃ R ∈ Set.Ioi c, uniformAnalyticVectorSet (trivialZeroOperator (H := H)) R := by
+    intro x _
+    have hcR : c < max c 0 + 1 := lt_of_le_of_lt (le_max_left c 0) (by linarith)
+    have hR : 0 < max c 0 + 1 := lt_of_le_of_lt (le_max_right c 0) (by linarith)
+    exact Set.mem_iUnion₂.mpr
+      ⟨max c 0 + 1, Set.mem_Ioi.mpr hcR,
+        ⟨trivialZeroOrbitAt x (max c 0 + 1) hR, le_refl _⟩⟩
+  exact dense_univ.mono hsub
+
+/-- **End-to-end Stage-4 on the zero operator: an unconditional global
+    isometry** (s580, ST-A4, Nelson Step 5).
+
+    For `T = 0` the density hypothesis is discharged outright
+    (`trivialZeroOperator_hasDenseUniformAnalyticVectorsAbove`), so
+    `exists_global_isometry_of_dense_uniform_analytic` yields a genuine
+    `U(s) : H →ₗᵢ[ℂ] H` on *all* of `H` with **no** remaining hypothesis — the
+    Stone-endgame object, realising `e^{is·0} = id`. A kernel-checked witness
+    that the Stage-4 capstone fires end-to-end on a real operator once its
+    density input is met. -/
+theorem trivialZeroOperator_exists_global_isometry (s : ℝ) :
+    ∃ Φ : H →ₗᵢ[ℂ] H,
+      ∀ v : (candidateU_global (trivialZeroOperator (H := H))
+              (Complex.I * (s : ℂ))).domain,
+        Φ (v : H)
+          = candidateU_global (trivialZeroOperator (H := H)) (Complex.I * (s : ℂ)) v :=
+  exists_global_isometry_of_dense_uniform_analytic _ trivialZeroOperator_isSymmetric s
+    (trivialZeroOperator_hasDenseUniformAnalyticVectorsAbove |s|)
 
 end UnboundedOperator
 
@@ -6924,5 +7103,12 @@ assert_no_sorry UnboundedOperator.candidateU_global_norm_imag_eq
 assert_no_sorry UnboundedOperator.candidateU_global_LinearIsometry_imag
 assert_no_sorry UnboundedOperator.candidateU_global_extends_to_isometry
 assert_no_sorry UnboundedOperator.trivialZeroOperator_isSymmetric
+-- s580 Stage-4 step 2 (precise radius-bounded density predicate + bridge + capstone)
+assert_no_sorry UnboundedOperator.hasDenseUniformAnalyticVectorsAbove_zero_of_hasDense
+assert_no_sorry UnboundedOperator.coe_domain_candidateU_global
+assert_no_sorry UnboundedOperator.dense_domain_candidateU_global_iff
+assert_no_sorry UnboundedOperator.exists_global_isometry_of_dense_uniform_analytic
+assert_no_sorry UnboundedOperator.trivialZeroOperator_hasDenseUniformAnalyticVectorsAbove
+assert_no_sorry UnboundedOperator.trivialZeroOperator_exists_global_isometry
 end PhysProof
 -- ============================================================
