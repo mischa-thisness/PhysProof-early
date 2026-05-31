@@ -35,6 +35,36 @@ Classical.choice, Quot.sound]`, no `sorryAx`, no physics axiom):
   domain. No choice of radius appears in the statement. This is the genuinely
   operator-level form of the s575 orbit isometry `norm_expOrbit_unitary`.
 
+## What we proved — Stage 4 step 2 (same session, continued)
+
+After step 1 landed, the pool still being dry, I pushed straight into step 2 —
+the bounded-extension. Both landed, kernel-clean:
+
+- **`candidateU_global_LinearIsometry_imag`** — `candidateU_global T (i·s)`
+  repackaged as a genuine `LinearIsometry` on its radius-union domain (the union
+  analog of the per-radius `candidateU_LinearIsometry_imag`).
+- **`candidateU_global_extends_to_isometry`** — the BLT step: **given** the union
+  domain is dense in `H`, `candidateU_global (i·s)` extends to a `LinearIsometry
+  Φ : H →ₗᵢ[ℂ] H` agreeing with it on the domain. Built via Mathlib's
+  `ContinuousLinearMap.extend` along the submodule inclusion; the extension's
+  global isometry recovered by density (`DenseRange.induction_on` + `isClosed_eq`).
+  `#print axioms` = `[propext, Classical.choice, Quot.sound]`, sorryAx-free; the
+  conditional-form detector does **not** flag it (density ≠ conclusion).
+
+**This means the entire mechanism of Stage 4 is now proved.** The only remaining
+content is the single density fact — `Dense (⋃_{R>|s|} uniformAnalyticVectorSet
+T R)` — which is Nelson's heat-operator theorem, honestly isolated as the named
+hypothesis `hdense`. Everything downstream of density is closed.
+
+**Two API frictions worth recording:**
+- The submodule subtype `↥D` lacks an auto `IsUniformAddGroup` instance (only
+  `Subgroup` has one); supplied via `D.toAddSubgroup.isUniformAddGroup` (cf.
+  `Mathlib/Topology/Algebra/Module/FiniteDimension.lean`). This is the load-bearing
+  fix that made `ContinuousLinearMap.extend` apply.
+- `LinearIsometry.coe_toContinuousLinearMap` won't fire under `rw` (coe-pattern
+  mismatch); the norm-preservation steps close by defeq `exact φ.norm_map y` /
+  `(Submodule.subtypeₗᵢ D).norm_map y` instead.
+
 ## What we advanced but didn't complete
 
 The two remaining Stage-4 steps are now sharply scoped:
@@ -132,16 +162,20 @@ on its domain is the first operator-level "it really is unitary" statement.
 
 ## What should happen next
 
-1. **Scope step 2's density obstruction as its own named sub-theorem.** State
+1. **THE next target: the Nelson density sub-theorem.** State and prove
    `Dense (⋃_{R > c} uniformAnalyticVectorSet T R)` for symmetric `T` with dense
-   analytic vectors — this is the Nelson heat-operator density fact and the gate
-   for the BLT extension. Do not pool-fish meanwhile.
-2. **Step 2 conditional skeleton (honest):** state `candidateU_global (i·s)`
-   extends to a `LinearIsometry H →ₗᵢ[ℂ] H` *given* domain density as an explicit
-   named hypothesis. This is genuine (the hypothesis is not the conclusion), and
-   it wires the isometry to the completion machinery.
-3. **Promote `candidateU_global` value lemmas** (`apply_zero`, additivity across
-   the union) as they're needed by step 2/3.
+   analytic vectors — the one remaining hypothesis of
+   `candidateU_global_extends_to_isometry`. This is Nelson's heat-operator density
+   fact; discharging it makes the global isometry `U(s) : H →ₗᵢ H` unconditional.
+   Genuinely hard (likely multi-session); do not pool-fish meanwhile.
+2. ~~Step 2 conditional skeleton~~ **DONE this session** —
+   `candidateU_global_extends_to_isometry`. The whole BLT mechanism is proved;
+   only the density gate remains.
+3. **Step 3: the operator group law** `U(s+t) = U(s) U(t)` on the extension —
+   needs "evolution preserves analytic vectors." Pairs with the group law already
+   proved on orbits (s576).
+4. **Promote `candidateU_global` value lemmas** (`apply_zero`, additivity across
+   the union) as needed by step 3.
 
 ## Open questions
 
