@@ -164,7 +164,7 @@ here as the load-bearing minimum.
 
 **Always-load (every session, every orchestrator, every sub-agent working in this repo):**
 
-- **[AUTONOMY.md](AUTONOMY.md)** — Collaboration contract (session 310). Five-level initiative taxonomy (auto-execute / auto-emit / auto-propose / propose-wait / user-only) + ten hard invariants. Governs what Claude may do without asking. Consult before any level-2 or level-3 action.
+- **[AUTONOMY.md](AUTONOMY.md)** — Collaboration contract (session 310). Five-level initiative taxonomy (auto-execute / auto-emit / auto-propose / propose-wait / user-only) + eleven hard invariants. Governs what Claude may do without asking. Consult before any level-2 or level-3 action.
 - **[DIRECTIVES.md](DIRECTIVES.md)** — Mischa's standing operational directives. Read at every session start; takes precedence over CLAUDE.md defaults when there is conflict. Distinct from `memory/` (Claude's private notes) and CLAUDE.md (architectural).
 - **[PROTOCOLS.md](PROTOCOLS.md)** — Workflow rules carved out of CLAUDE.md in session 498 (EW-13): honest-count framework, blocker classification, effort protocol, contagion awareness, coding standards, parallel-session scaling, file-confidence rating, parallel-agent protocol.
 - **[OPERATIONS.md](OPERATIONS.md)** — Lifecycle / dashboard / deploy material carved out of CLAUDE.md in session 498 (EW-13): dashboard editing, dashboard sync, SVG art generation, emission protocol, intelligence layer, session regimes, autonomous proof loop, innovation tooling, cross-surface linting, papers coverage audit, empirical grounding, lifecycle wiring, briefing audit tooling.

@@ -5,7 +5,7 @@
 > requires explicit human direction. Living document — Claude proposes
 > edits via the proposal queue; Mischa approves.
 >
-> Established: session 310 (2026-04-24). Contract version: 1.0.
+> Established: session 310 (2026-04-24). Current contract version: 1.4 (see Revision log).
 
 ## Parties
 
@@ -104,7 +104,7 @@ These are **hard rules**, not defaults. Honoring them is the contract; departing
 6. **Write real journal content before claiming a session complete.** The phantom-session guard exists for this reason — let it gate auto-stubs as designed.
 7. **Preserve every session journal.** Even with instruction, deletions stay Level 4 — Mischa performs them personally.
 8. **Honor every honest-count finding.** If the detectors surface a structural issue, it stays surfaced. The framework's force comes from being trusted to report what is true.
-9. **Operate within worktree boundaries.** Agents editing Lean files use `isolation: "worktree"`; `emit.sh` runs from the canonical repo root.
+9. **Operate within worktree boundaries.** Agents editing Lean files use `isolation: "worktree"`; `scripts/emit.sh` runs from the canonical repo root.
 10. **Keep sensitive data out of git.** `.env`, credentials, private keys, 1Password references stay untracked.
 11. **Gate work on tokens-exhausting and on content, not on the 5-hour window's "remaining minutes."** That value is a *reset countdown*, not a capacity cap — when the window elapses, the token allowance refreshes. Per-target effort follows the quotas in `docs/EFFORT-PROTOCOL.md`. Window state stays informational telemetry. Real loop-stop signals are: rate-limit hits (429/529, handled by retry/pivot), `regime_error` (fail-closed), SVG smoke gate failure, and explicit `make loop-end`. **Per the s397 charter, regime=LAND is informational — the autonomous loop continues on charter build-queue work (`make build-queue`, see `docs/YANG-MILLS-CONSTRUCTION.md`) rather than halting.** (Added session 320; charter-extended session 397.)
 
@@ -178,3 +178,4 @@ When in doubt, err toward asking. The cost of a proposal is one line in a JSON f
 - **v1.1** (2026-04-24, session 320) — added invariant #11: gate work on content rather than 5h window time-remaining (reset countdown, not capacity cap). Companion edit to `DIRECTIVES.md` "Reset cycle vs capacity" entry.
 - **v1.2** (2026-04-29, session 356) — affirmative-framing audit. Renamed Invariants section from "things Claude never does" to "commitments Claude upholds"; reframed all eleven invariants from "NEVER X" to positive commitments while preserving absolute force. Companion edits across CLAUDE.md, DIRECTIVES.md, and `docs/*.md`. Goal: orient the directive language toward best work, away from a checklist of fears.
 - **v1.3** (2026-05-03, session 397) — Yang-Mills construction charter. Invariant #11 extended: autonomous loop now runs until tokens genuinely exhaust (rate-limit / fail-closed / SVG-gate / user `make loop-end`); regime=LAND is informational and redirects the iteration to charter build-queue work per `docs/YANG-MILLS-CONSTRUCTION.md`. Companion edits to CLAUDE.md (Autonomous Proof Loop + Session Regimes table), DIRECTIVES.md (new s397 entries), `docs/LAND-CRITERIA.md` (charter banner), `scripts/session-loop.sh` (`check_regime` no longer halts on LAND), `scripts/regime-detect.py` (LAND reason now points at build queue), and downstream consumers (`directive-audit.py`, `meta-review.py`, `briefing-self-audit.py`).
+- **v1.4** (2026-05-31, session 579) — audit & hygiene pass (no rule, level, or mechanism changed). Corrected the header version, which had been stale at "1.0" since v1.1 despite line 171's "every change bumps the version number" rule; qualified `emit.sh` → `scripts/emit.sh` in invariant #9 for path consistency with the other script references. Companion: corrected the AUTONOMY.md reference line in CLAUDE.md from "ten" to "eleven hard invariants" (the body has listed eleven since #11 was added at v1.1). Earlier revision-log entries (e.g. v1.3's "CLAUDE.md Autonomous Proof Loop / Session Regimes" pointer) are left verbatim as dated records, even though those sections were later carved into OPERATIONS.md in s498.

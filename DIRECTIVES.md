@@ -16,11 +16,11 @@
 > across `memory/feedback_*.md` files; this is the consolidated,
 > user-facing view. The memory files remain as Claude's private rationale.
 
-Last updated: 2026-05-29 (autonomous-autopilot directives retired)
+Last updated: 2026-05-31 s579 (audit pass: Superseded-section text reconciled with the inline tags; xdg-open entry marked superseded by s418; emission-target pointer repointed CLAUDE.md → OPERATIONS.md)
 
 ## Active
 
-### Yang-Mills construction commitment (new session 397)
+### Yang-Mills construction commitment (session 397)
 
 - [2026-05-03 s397] **Build all mathematics for Yang-Mills in-house.** PhysProof
   commits to constructing every layer of constructive 4-D QFT mathematics
@@ -53,13 +53,13 @@ Last updated: 2026-05-29 (autonomous-autopilot directives retired)
   and start the iteration. Real stops are content-agnostic (rate-limit,
   fail-closed) or user-driven (`make loop-end`).
 
-### Voice and framing (new session 356)
+### Voice and framing (session 356)
 
 - [2026-04-29 s356] **Use affirmative framing in every directive.** State what to do, name the value behind it. Reserve "NEVER / DO NOT / AVOID" for genuinely inverted cases (immutability, preservation). Goal: orient the work toward best results, not toward avoidance. Companion: AUTONOMY.md v1.2 invariants reframed as "commitments Claude upholds."
 
 ### Emission and live feed
 
-- [pre-s310, superseded by s310] Emit 15-25 manual activity events + 10 thinking events + 3 SVGs per session. **(SUPERSEDED 2026-05-07 s422: canonical target lives in CLAUDE.md § Emission Protocol "Session 310 axis split" — **15 manual activity + 3 thinking + 1 SVG per session**. The s310 vocabulary halving (17 → 11 primary + 6 deprecated event types) lowered the thinking floor from 10 to 3, and the lifecycle now auto-emits 1 mandatory session-end SVG plus opportunistic briefing/celebration SVGs. Companion: `scripts/meta-review.py:69-71` still hardcodes 15/10/3 — alignment proposed via the queue.)**
+- [pre-s310, superseded by s310] Emit 15-25 manual activity events + 10 thinking events + 3 SVGs per session. **(SUPERSEDED 2026-05-07 s422: canonical target lives in OPERATIONS.md § Emission Protocol "Session 310 axis split" — **15 manual activity + 3 thinking + 1 SVG per session**. The s310 vocabulary halving (17 → 11 primary + 6 deprecated event types) lowered the thinking floor from 10 to 3, and the lifecycle now auto-emits 1 mandatory session-end SVG plus opportunistic briefing/celebration SVGs. Companion: `scripts/meta-review.py` historically hardcoded 15/10/3; check the live file before relying on that count.)**
 - [pre-s310] Let `make end` emit `session_end` automatically — it handles the lifecycle.
 - [pre-s310] Always emit SVG art, physics diagrams, creative visuals to the live feed throughout sessions.
 - [pre-s310] Compose the 900×300 session-end SVG to `JOURNAL/session-NNN.svg` only — emitting it via `emit.sh insight` would duplicate the journal panel.
@@ -100,7 +100,7 @@ Last updated: 2026-05-29 (autonomous-autopilot directives retired)
 ### Effort and autonomy
 
 - [pre-s310] Effort Protocol: ≥5 attempts, ≥3 strategy families, ≥3 probes, POSTMORTEM before `sorry`. `make effort TARGET=X`. RED = keep trying.
-- [pre-s310] Always auto-`xdg-open` generated SVGs, HTML, previews — open them yourself rather than just describing the path.
+- [pre-s310, superseded by s418] Always auto-`xdg-open` generated SVGs, HTML, previews — open them yourself rather than just describing the path. **(SUPERSEDED s418: do not auto-open SVGs/HTML in the native OS; just report the path. See `memory/feedback_always_xdg_open.md`.)**
 
 ### Dashboard / UI safety
 
@@ -114,16 +114,16 @@ Last updated: 2026-05-29 (autonomous-autopilot directives retired)
 - [pre-s310] After the first directive of a session, suggest `/rename` with a short descriptive name.
 - [pre-s310] Start `push-inverter.sh` + `emit-sysmetrics.py` at session start — daemons die between sessions.
 
-### Governance (new session 310)
+### Governance (session 310)
 
 - [2026-04-24 s310] Use the proposal queue (`scripts/proposal-queue.py`) for any level-2 or level-3 initiative per `AUTONOMY.md`. Execute immediately for levels 0 and 1. Refuse level 4.
 - [2026-04-24 s310] Run `python3 scripts/governance-state.py` at the start of any session where the state of the collaboration is unclear (first session of the day, after a long gap, or when the user asks "how are we doing?").
 
-### Reset cycle vs capacity (new session 320)
+### Reset cycle vs capacity (session 320)
 
 - [2026-04-24 s320] **The 5-hour rate-limit window's "remaining minutes" is a *reset countdown*, not a capacity cap.** When the window elapses, the token allowance refreshes to 100%. Shorter remaining = closer to a fresh full allowance, i.e. *more* tokens available shortly, not fewer. Use content-based signals to scope work and choose between options; window-time-remaining is informational telemetry only. Real constraints are content-based (regime=LAND, no attackable work) or rate-limit hits (429/529). Per-target token quotas in `docs/EFFORT-PROTOCOL.md` are independent of the window and continue to apply across resets.
 
-### Remote visibility via Claude Code Desktop App (new session 322)
+### Remote visibility via Claude Code Desktop App (session 322)
 
 Mischa is now driving sessions remotely from a MacOS Claude Code Desktop App pointed at the nanoKVM terminal of `Legion-Cachy` (the Lake builder). The desktop app has dedicated panels for **Tasks**, **Plan**, and a **diff/changes** sidebar. Use them — they are the primary visibility surface during remote sessions.
 
@@ -134,4 +134,7 @@ Mischa is now driving sessions remotely from a MacOS Claude Code Desktop App poi
 
 ## Superseded
 
-*(none yet — this section will accumulate entries as Mischa retires or replaces directives.)*
+*Directives superseded in place are tagged inline in the Active list with a
+**SUPERSEDED** note + date (currently: the emission-target, autonomous-loop, and
+xdg-open entries) and kept verbatim per the preserve-don't-delete contract. This
+section collects directives fully retired with no active replacement — none yet.*

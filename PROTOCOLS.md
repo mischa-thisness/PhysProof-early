@@ -27,9 +27,9 @@ clickable — the modal shows the same breakdown live.
 **Policy**: Every headline-class theorem (capstone, milestone, Clay-class)
 must have an honest `_unconditional` companion alongside its conditional-form
 variant. The companion states the claim *without* taking the conclusion as
-input and has a `sorry` body. Session 247 established this pattern; the set
-is currently 20 conditional-form capstones (session 306 added
-`state_to_measurement_closure_via_A2_A3`). See `yang_mills_existence_and_mass_gap_unconditional`
+input and has a `sorry` body. Session 247 established this pattern (session 306
+added `state_to_measurement_closure_via_A2_A3`); for the live count of flagged
+capstones see `.conditional-form-report.json`. See `yang_mills_existence_and_mass_gap_unconditional`
 and siblings as the template.
 
 **Silent findings**: the session-247 audit exposed a class of "silent
@@ -68,7 +68,7 @@ paper-§8 admissions as `RED / KEEP TRYING` — a direct policy contradiction.
 | Class | Tags triggering it | Treatment |
 |-------|--------------------|-----------|
 | **permanent** | `permanent-by-design` · `honest-open-gap` · `paper-admission` · `in-verse-elephant-§8` | Treated as permanent admissions. **Project policy: preserve as written.** The sorry IS the content. Surfaced only in the `Permanent admissions` briefing section, kept clear of Effort audit, Strategy cards, Top proof targets, and Plausible plays. Closing one without corresponding paper revision falsifies the framework. |
-| **fatigued_blocker** | `mathlib-blocker` + status = `stuck` | Surfaced in a dedicated "Fatigued Mathlib blockers (informational, well-invested)" block. Treated as awaiting upstream Mathlib infrastructure rather than further retry. Named-referent blockers stable across sessions. |
+| **fatigued_blocker** | `mathlib-blocker` + status = `stuck` | Surfaced in a dedicated "Fatigued blockers (informational, well-invested)" block. Treated as awaiting an in-house build-queue layer (charter §3, `docs/YANG-MILLS-CONSTRUCTION.md`) rather than further retry. Named-referent blockers stable across sessions. |
 | **attackable** | everything else | Normal Effort Protocol treatment (RED/YELLOW/GREEN, ladder, tokens-as-quota). |
 
 The classifier is the one place in the codebase that owns the tag-to-class
@@ -95,7 +95,7 @@ Claude under-invests in proofs by default (concision bias + first-strategy ancho
 - `.contagion-db` tracks source-level chains; `.kernel-sorry-db` tracks full `collectAxioms` transitive closure. `make contagion` reports both.
 - Use `opaque` or `axiom` instead of `def ... := sorry` when the value matters downstream
 - The 3 custom build-gated linters (`vacuousDecl`, `sorryInDef`, `barePropField`) catch the most dangerous patterns at compile time
-- **Detector hygiene (s439).** `scripts/axiom-contagion.py` uses word-boundary `\bsorry\b` matching with comment + string-literal stripping AND docstring-blanked next-decl boundary search. Substring matches on identifiers (`sorryStepCount`), enum values (`.sorryD`), error-message strings (`m!"... \`sorry\`. ..."`), and docstring text containing keywords like `\ntheorem ` no longer trigger false positives.
+- **Detector hygiene (s439).** `scripts/axiom-contagion.py` uses word-boundary `\bsorry\b` matching with comment/string/docstring stripping, so identifier, enum-value, and docstring substrings no longer false-positive.
 
 ## Physical Realism Principle
 
@@ -148,7 +148,7 @@ theorem <name>_unconditional (<only-really-given-inputs>) :
   -- NOTE: honest companion added session N.
 ```
 
-All 20 flagged conditional-form capstones have companions as of session 247.
+As of the session-247 audit all 20 flagged conditional-form capstones had companions; the live count tracks `.conditional-form-report.json`.
 
 ## Proof Patterns
 
@@ -228,10 +228,9 @@ integrity-conservative-default-justify-the-lower-score).
 
 ## Parallel-Agent Protocol (Session 311)
 
-Session 311 also rewrote `scripts/meta-orchestrator.py` and
-`scripts/parallel-prove.sh` to address the April-15 dispatch's 1/27 yield.
-Full detail in `docs/PARALLEL-SESSIONS.md` and `docs/EFFORT-PROTOCOL.md`.
-Key changes:
+Dispatch rules governing `scripts/meta-orchestrator.py` and
+`scripts/parallel-prove.sh` (originated s311 to fix the April-15 1/27 yield;
+full detail in `docs/PARALLEL-SESSIONS.md` and `docs/EFFORT-PROTOCOL.md`):
 
 - **Per-target context enrichment** — the agent prompts emitted into
   `.proof-agents/*.md` now include contagion cascade (what proving the
