@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-31T03:13:41.326141+00:00",
+  "generated": "2026-05-31T04:26:38.518933+00:00",
   "total_axioms": 166,
   "total_findings": 66,
   "findings": [
@@ -30,9 +30,9 @@
     {
       "theorem": "integralBounded_indicatorBdd_tendsto",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3907,
+      "line": 3921,
       "axiom": "integralBounded_indicatorBdd_tendsto_axiom",
-      "axiom_location": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:3892",
+      "axiom_location": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:3906",
       "proof_preview": "integralBounded_indicatorBdd_tendsto_axiom E f hf_meas x  private theorem integralDomain_dense (E : ProjectionValuedMeasure H)     (f : \u211d \u2192 "
     },
     {
@@ -105,22 +105,22 @@
       "line": 164,
       "axiom": "SpontaneousDimensionalReductionHolds.placeholder",
       "axiom_location": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean:153",
-      "proof_preview": "SpontaneousDimensionalReductionHolds.placeholder                                                                                            "
+      "proof_preview": "SpontaneousDimensionalReductionHolds.placeholder"
     },
     {
       "theorem": "law_without_law",
       "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
-      "line": 216,
+      "line": 233,
       "axiom": "LawWithoutLawHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean:204",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean:221",
       "proof_preview": "LawWithoutLawHolds.placeholder                                                                                                        opaque"
     },
     {
       "theorem": "bit_count_determines_dimension",
       "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
-      "line": 237,
+      "line": 254,
       "axiom": "BitCountDeterminesDimensionHolds.placeholder",
-      "axiom_location": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean:225",
+      "axiom_location": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean:242",
       "proof_preview": "BitCountDeterminesDimensionHolds.placeholder"
     },
     {
@@ -369,7 +369,7 @@
       "line": 513,
       "axiom": "ItFromBitHandlesContinuousSymmetriesHolds.placeholder",
       "axiom_location": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean:510",
-      "proof_preview": "ItFromBitHandlesContinuousSymmetriesHolds.placeholder"
+      "proof_preview": "ItFromBitHandlesContinuousSymmetriesHolds.placeholder                                                            example : hypercubicGroupOr"
     },
     {
       "theorem": "creation_adjoint",
@@ -502,25 +502,25 @@
     {
       "theorem": "berryKeatingOperatorExistenceProperty",
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 387,
+      "line": 394,
       "axiom": "berry_keating_operator_existence_axiom",
-      "axiom_location": "PhysProof/Targets/RiemannHypothesis.lean:365",
+      "axiom_location": "PhysProof/Targets/RiemannHypothesis.lean:372",
       "proof_preview": "berry_keating_operator_existence_axiom"
     },
     {
       "theorem": "montgomeryPairCorrelation",
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 655,
+      "line": 670,
       "axiom": "MontgomeryPairCorrelationHolds.placeholder",
-      "axiom_location": "PhysProof/Targets/RiemannHypothesis.lean:653",
+      "axiom_location": "PhysProof/Targets/RiemannHypothesis.lean:668",
       "proof_preview": "MontgomeryPairCorrelationHolds.placeholder                                                                                                  "
     },
     {
       "theorem": "connesTraceFormula",
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 683,
+      "line": 698,
       "axiom": "ConnesTraceFormulaHolds.placeholder",
-      "axiom_location": "PhysProof/Targets/RiemannHypothesis.lean:681",
+      "axiom_location": "PhysProof/Targets/RiemannHypothesis.lean:696",
       "proof_preview": "ConnesTraceFormulaHolds.placeholder"
     },
     {

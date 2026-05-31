@@ -279,7 +279,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-30T21:13:45-06:00 -->
+<!-- Last updated: 2026-05-30T22:26:42-06:00 -->
 
 ## Current Project State
 
@@ -309,13 +309,13 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       578 sessions
+       579 sessions
 
 ### Next Priority
-1. **THE next target: the Nelson density sub-theorem.** State and prove
-   `Dense (⋃_{R > c} uniformAnalyticVectorSet T R)` for symmetric `T` with dense
-   analytic vectors — the one remaining hypothesis of
-   `candidateU_global_extends_to_isometry`. This is Nelson's heat-operator density
-   fact; discharging it makes the global isometry `U(s) : H →ₗᵢ H` unconditional.
-   Genuinely hard (likely multi-session); do not pool-fish meanwhile.
-2. ~~Step 2 conditional skeleton~~ **DONE this session** —
+1. Resolve `prop-2026-05-31-001` (restate-or-retire the 4 HolographicEntropy
+   companions). Recommendation in the dossier: retire casini/holographic/entanglement
+   (no stronger statement is build-stateable pre-Charter-Layers-9–12); drop the
+   "OPEN" claim on bousso or restate against an independent `S`.
+2. The `NegativeTwentyQuestions.consistent : ∀ k, True` vacuous *field* (under a
+   docstring claiming "each answer is consistent") — needs a real consistency
+   predicate; design decision, fl

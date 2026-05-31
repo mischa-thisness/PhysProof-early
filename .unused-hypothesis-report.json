@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-31T03:13:40.551216+00:00",
+  "generated": "2026-05-31T04:26:37.726490+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -619,7 +619,7 @@
     {
       "name": "cluster_expansion_exponentialDecay",
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 382,
+      "line": 392,
       "unused": [
         "hm"
       ],
@@ -692,6 +692,17 @@
       "total_hypotheses": 3,
       "confidence": "low",
       "proof_preview": "by      set V\u2080 : Submodule \u2102 H := Submodule.span \u2102     (Set.range fun (j : Fin ((k + 1) + 1)) =>       hsa.isSymmetric.eigenvectorBasis         (rfl : Module.fi"
+    },
+    {
+      "name": "csg_preserves_causet",
+      "file": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean",
+      "line": 298,
+      "unused": [
+        "C'"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "proof_preview": "by      set order' : Fin (C.size + 1) \u2192 Fin (C.size + 1) \u2192 Prop :=     fun i j =>       Fin.lastCases         (motive := fun _ => Prop)                  (Fin.la"
     },
     {
       "name": "cybenkoMLP_eq_PL_of_le",
@@ -861,7 +872,7 @@
     {
       "name": "kpMargin_pos",
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 719,
+      "line": 739,
       "unused": [
         "h"
       ],
@@ -872,7 +883,7 @@
     {
       "name": "kpMargin_resilient",
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 737,
+      "line": 757,
       "unused": [
         "hbound"
       ],
@@ -900,7 +911,7 @@
       ],
       "total_hypotheses": 3,
       "confidence": "low",
-      "proof_preview": "by                           intro a ha   linarith [huniform a ha]"
+      "proof_preview": "by                           intro a ha   linarith [huniform a ha]     example : \u2200 (a : \u211d), 0 < a \u2192 0 < (fun a => 1 + a) a :=   latticeGapSurvivesContinuumLimit"
     },
     {
       "name": "latticeMassGap_pos",
@@ -1136,7 +1147,7 @@
     {
       "name": "schwinger_two_point_decay",
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 253,
+      "line": 256,
       "unused": [
         "h\u0394"
       ],
@@ -1278,10 +1289,10 @@
     }
   ],
   "stats": {
-    "total_findings": 113,
+    "total_findings": 114,
     "findings_with_3plus": 7,
     "high_confidence": 21,
-    "low_confidence": 92,
+    "low_confidence": 93,
     "high_confidence_3plus": 3
   }
 }

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-30T21:13:22.396899",
+  "generated": "2026-05-30T22:26:19.520323",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -17678,6 +17678,42 @@
         "0 < R",
         "uniformAnalyticSubmodule_proof_irrelevance"
       ]
+    },
+    {
+      "description": "**Worked:** the audit\u2192adversarial-verify pipeline. The skeptics *applied + rebuilt",
+      "session": 579,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't (and shouldn't have):** the naive read of \"companion-convention",
+      "session": 579,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Surface, don't soften.** When a statement is vacuous but the honest fix is",
+      "session": 579,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`Fin.lastCases` \u00d7 `Fin.lastCases` for one-element causet extension.** The",
+      "session": 579,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "Fin.lastCases",
+        "Fin.lastCases"
+      ]
+    },
+    {
+      "description": "**`Fin.cast h.symm` to state an order-extension over an abstract `\u2203 C'`.**",
+      "session": 579,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "Fin.cast h.symm",
+        "\u2203 C'"
+      ]
     }
   ],
   "successful_strategies": [
@@ -20100,6 +20136,21 @@
       "type": "discovery",
       "context": "stone_stage4_blt",
       "description": "ContinuousLinearMap.extend is Mathlib's packaged BLT; only obstruction to U(s) on H is Nelson radius-bounded density"
+    },
+    {
+      "type": "strategy",
+      "context": "session_579",
+      "description": "session 579: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "low-confidence-files",
+      "description": "21-auditor + 21-skeptic Opus workflow over the lowest-confidence files (<=66/100); hardening = protect theorem honesty, never weaken"
+    },
+    {
+      "type": "discovery",
+      "context": "statement-bugs",
+      "description": "audit found 7 vacuous-conclusion statement-bugs the closed-body detectors structurally miss (s573/s574 gap): n20q n<=n, csg size-only exists, 5 vacuous companions"
     }
   ],
   "effectiveness": [
@@ -24486,10 +24537,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2504,
+    "journal_insights": 2509,
     "successful_attempts": 304,
     "failed_attempts": 34,
-    "activity_events": 10,
+    "activity_events": 13,
     "effectiveness_scored": 291
   },
   "by_module": {
