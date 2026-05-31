@@ -523,6 +523,14 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .hb-card-body p { margin: 4px 0; }
 .hb-card-body pre { font-size: 9.5px; overflow-x: auto; }
 .hb-card-body h2, .hb-card-body h3 { font-size: 10.5px; color: var(--text2); margin: 6px 0 2px; }
+/* Heartbeat SVG art is authored at viewBox 900x104; below ~900px container width
+   its internal text scales to ~3-6px (illegible). On phone + tablet, hide the art
+   and keep the readable 10.5px text body — every heartbeat has body_md (52/281 carry
+   art, 0 are art-only), so no content is lost. Desktop (>1023px) keeps the art.
+   (audit s579 follow-up — the dominant /live sub-12px source.) */
+@media (max-width: 1023px) {
+  .hb-card-svg { display: none; }
+}
 
 /* Ant swarm animation removed */
 .journal-panel { display: flex; flex-direction: column; gap: 0; background: var(--bg1); border: 1px solid var(--border); border-radius: 8px; overflow-y: auto; min-height: 0; }
