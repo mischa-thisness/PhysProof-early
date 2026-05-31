@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-30T21:13:21.792891",
+  "generated": "2026-05-30T22:20:40.098132",
   "stats": {
     "total": 11,
     "total_sorry_tokens": 11,
@@ -5380,7 +5380,7 @@
       "known_elaborator_errors": "session 98: false statement detected",
       "last_attempt": "2026-04-13T11:44:38.413360",
       "last_attempt_notes": "",
-      "line": 2668,
+      "line": 2682,
       "missing_typeclasses": [],
       "name": "def integralBounded",
       "reference": "",
@@ -5414,7 +5414,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413381",
       "last_attempt_notes": "",
-      "line": 3059,
+      "line": 3073,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_comp",
       "reference": "",
@@ -5448,7 +5448,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413388",
       "last_attempt_notes": "",
-      "line": 3476,
+      "line": 3490,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_adjoint",
       "reference": "",
@@ -5482,7 +5482,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-13T11:44:38.413394",
       "last_attempt_notes": "[session 149] [success] (from journal)",
-      "line": 3757,
+      "line": 3771,
       "missing_typeclasses": [],
       "name": "theorem integralBounded_indicatorBdd_in_domain",
       "reference": "",
@@ -5497,7 +5497,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3907,
+      "line": 3921,
       "name": "theorem integralBounded_indicatorBdd_tendsto",
       "kind": "theorem",
       "decl_name": "integralBounded_indicatorBdd_tendsto",
@@ -13557,8 +13557,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -13594,8 +13593,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -13631,8 +13629,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -13675,8 +13672,7 @@
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.534750"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -13719,8 +13715,7 @@
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.602770"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -13763,8 +13758,7 @@
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.667987"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -13807,8 +13801,7 @@
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.731016"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -13851,8 +13844,7 @@
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.795359"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "attempt_history": [
@@ -14418,7 +14410,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
-      "line": 216,
+      "line": 233,
       "name": "theorem law_without_law",
       "kind": "theorem",
       "decl_name": "law_without_law",
@@ -14455,7 +14447,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
-      "line": 237,
+      "line": 254,
       "name": "theorem bit_count_determines_dimension",
       "kind": "theorem",
       "decl_name": "bit_count_determines_dimension",
@@ -16980,7 +16972,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T00:00:00",
       "last_attempt_notes": "[session 16] [success] (from journal)",
-      "line": 367,
+      "line": 372,
       "missing_typeclasses": [],
       "name": "def AdjointBundle",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -17024,7 +17016,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T00:00:00",
       "last_attempt_notes": "[session 16] [success] (from journal)",
-      "line": 401,
+      "line": 406,
       "missing_typeclasses": [],
       "name": "def CovariantDerivativeAssoc",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -17068,7 +17060,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T00:00:00",
       "last_attempt_notes": "[session 16] [success] (from journal)",
-      "line": 436,
+      "line": 441,
       "missing_typeclasses": [],
       "name": "def FrameBundle",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -17522,8 +17514,7 @@
           "reason": "s576 effort pass (ultracode recon agent + direct read). Ladder: statement-veri probe -> def-unfold -> Mathlib search -> degenerate-route -> POSTMORTEM. Verdict: genuinely-blocked, NOT vacuous, NOT provable-as-stated. Probe: no witness for ARBITRARY gamma. is_horizontal needs omega.form.apply(lift t)(pathVelocity lift t)=0 for all t; pathVelocity_coords is Classical.choose-opaque (pathVelocity_coords_property, Connection.lean:766), constrained =0 only for CONSTANT paths. The sole vanishing lever connectionForm_apply_zero fires only on zero-coord velocity; covers forces non-constant sigma for non-constant gamma => opaque velocity => no route. Constant-lift trick (parallelTransport_const_loop:1637) works only for constant gamma. Antecedent IS inhabitable (constant-gamma), so softening to trivial = fraud. Named referent: charter Layer 7 manifold-valued Picard-Lindelof + flow extension over [0,1] + equivariant patching. Mathlib has only Banach-space IsPicardLindelof + exists_isMIntegralCurveAt_of_contMDiffAt (needs C1 vector field + SmoothManifoldWithCorners P, which P lacks). RECOMMEND: preserve honest _unconditional companion; do not re-attempt until Layer 7 lands.",
           "timestamp": "2026-05-30T14:52:57.966831"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "attempt_history": [
@@ -22701,8 +22692,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "open"
+      "statement_typechecks": true
     },
     {
       "attempts": 0,
@@ -24444,7 +24434,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 87] [success] Bridge polymer union bound",
-      "line": 382,
+      "line": 392,
       "missing_typeclasses": [],
       "name": "theorem cluster_expansion_exponentialDecay",
       "reference": "Glimm, Jaffe & Spencer (1975), Thm 4.1",
@@ -24492,7 +24482,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 87] [success] \u03b2_c=1, \u0394=\u03b2/2",
-      "line": 479,
+      "line": 499,
       "missing_typeclasses": [],
       "name": "theorem weakCoupling_massGap",
       "reference": "Seiler (1982), Ch. 4; Osterwalder & Seiler (1978)",
@@ -25039,7 +25029,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
-      "line": 143,
+      "line": 156,
       "name": "theorem latticeGapSurvivesContinuumLimit_unconditional",
       "kind": "theorem",
       "decl_name": "latticeGapSurvivesContinuumLimit_unconditional",
@@ -25088,8 +25078,7 @@
           "reason": "The existential admits gapBound := 1, latticeGap := fun _ => 1 trivially. The inline NOTE in the file explicitly REFUSES this constant-witness escape: 'the intent of the theorem is that the lattice gap derived from the physical Wilson action admits the bound, not that some arbitrary function does. Discharging with a constant function would re-introduce the same tautological character that the conditional-form variant exhibits.' Closure requires the genuine Wilson-action transfer-matrix construction (Balaban UV stability, ~1500 pages of analytical work; cluster expansion for infinite-volume gap control). Right path: in-house build queue. Named referent: Wilson-action transfer matrix module + Balaban UV stability + cluster expansion infrastructure (multi-session, charter Layer 11/14 per docs/YANG-MILLS-CONSTRUCTION.md).",
           "timestamp": "2026-05-24T09:20:41.923180"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "attempt_history": [
@@ -26016,7 +26005,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 87] [success] Extracted exponential decay bound from OSTheory.hasMassGap, evaluated at specific spacetime points",
-      "line": 253,
+      "line": 256,
       "missing_typeclasses": [],
       "name": "theorem schwinger_two_point_decay",
       "reference": "Glimm & Jaffe, Quantum Physics, Prop. 6.1.4",
@@ -26062,7 +26051,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-04T00:00:00",
       "last_attempt_notes": "[session 154] [success] statement fix + proved",
-      "line": 320,
+      "line": 326,
       "missing_typeclasses": [],
       "name": "theorem massGap_equivalence",
       "reference": "Osterwalder & Schrader (1975), Thm 3.1",
@@ -30750,7 +30739,7 @@
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 289,
+      "line": 295,
       "name": "theorem bousso_covariant_entropy_bound_unconditional",
       "kind": "theorem",
       "decl_name": "bousso_covariant_entropy_bound_unconditional",
@@ -30788,7 +30777,7 @@
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 318,
+      "line": 327,
       "name": "theorem casini_bekenstein_from_relative_entropy_unconditional",
       "kind": "theorem",
       "decl_name": "casini_bekenstein_from_relative_entropy_unconditional",
@@ -30826,7 +30815,7 @@
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 339,
+      "line": 352,
       "name": "theorem holographic_principle_unconditional",
       "kind": "theorem",
       "decl_name": "holographic_principle_unconditional",
@@ -30864,7 +30853,7 @@
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
-      "line": 361,
+      "line": 378,
       "name": "theorem entanglement_is_geometry_unconditional",
       "kind": "theorem",
       "decl_name": "entanglement_is_geometry_unconditional",
@@ -33468,7 +33457,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 209,
+      "line": 216,
       "name": "theorem berryKeatingConjecture",
       "kind": "theorem",
       "decl_name": "berryKeatingConjecture",
@@ -33502,7 +33491,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 387,
+      "line": 394,
       "name": "theorem berryKeatingOperatorExistenceProperty",
       "kind": "theorem",
       "decl_name": "berryKeatingOperatorExistenceProperty",
@@ -33539,7 +33528,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 427,
+      "line": 434,
       "name": "theorem berryKeatingConjecture_unconditional",
       "kind": "theorem",
       "decl_name": "berryKeatingConjecture_unconditional",
@@ -33575,7 +33564,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 598,
+      "line": 609,
       "name": "theorem spectralBridge",
       "kind": "theorem",
       "decl_name": "spectralBridge",
@@ -33609,7 +33598,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 655,
+      "line": 670,
       "name": "theorem montgomeryPairCorrelation",
       "kind": "theorem",
       "decl_name": "montgomeryPairCorrelation",
@@ -33646,7 +33635,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 683,
+      "line": 698,
       "name": "theorem connesTraceFormula",
       "kind": "theorem",
       "decl_name": "connesTraceFormula",
@@ -45159,7 +45148,7 @@
     },
     {
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "body": "# Riemann Hypothesis: The Spectral Bridge\n\nThis file formalizes the Berry-Keating spectral interpretation of the\nRiemann Hypothesis as a bridge between number theory and quantum mechanics.\n\n## The Berry-Keating Conjecture\n\nThe nontrivial zeros of the Riemann zeta function lie on the critical\nline Re(s) = 1/2. Berry and Keating (1999) proposed that these zeros\nare eigenvalues of a self-adjoint operator -- a quantum Hamiltonian\nwhose classical limit is H = xp (position times momentum). If such\nan operator exists, the Riemann Hypothesis would follow from the\nspectral theorem: self-adjoint operators have REAL eigenvalues, and\nthe critical line becomes Re(s) = 1/2 via the substitution s = 1/2 + it.\n\n## Connection to PhysProof\n\nPhysProof has unique infrastructure for this connection:\n- `UnboundedOperator` -- the Berry-Keating operator is necessarily unbounded\n- `IsSelfAdjoint` -- self-adjointness is the key condition for real spectrum\n- `spectral_theorem` -- existence of spectral decomposition\n- `pointSpectrum` -- eigenvalue characterization\n\n## Main definitions\n\n* `BerryKeatingOperator` -- structure capturing a self-adjoint operator\n  whose point spectrum encodes the nontrivial zeta zeros\n* `berryKeatingConjecture` -- the nontrivial zeros of zeta are eigenvalues\n* `spectralBridge` -- from PhysProof's spectral theory to number theory:\n  self-adjointness implies all eigenvalues are real, hence Re(s) = 1/2\n\n## Status\n\nAll theorems are sorry'd. This is a Millennium Prize Problem. The type\nsignatures connecting spectral theory to zeta zeros are the contribution.",
+      "body": "# Riemann Hypothesis: The Spectral Bridge\n\nThis file formalizes the Berry-Keating spectral interpretation of the\nRiemann Hypothesis as a bridge between number theory and quantum mechanics.\n\n## The Berry-Keating Conjecture\n\nThe nontrivial zeros of the Riemann zeta function lie on the critical\nline Re(s) = 1/2. Berry and Keating (1999) proposed that these zeros\nare eigenvalues of a self-adjoint operator -- a quantum Hamiltonian\nwhose classical limit is H = xp (position times momentum). If such\nan operator exists, the Riemann Hypothesis would follow from the\nspectral theorem: self-adjoint operators have REAL eigenvalues, and\nthe critical line becomes Re(s) = 1/2 via the substitution s = 1/2 + it.\n\n## Connection to PhysProof\n\nPhysProof has unique infrastructure for this connection:\n- `UnboundedOperator` -- the Berry-Keating operator is necessarily unbounded\n- `IsSelfAdjoint` -- self-adjointness is the key condition for real spectrum\n- `spectral_theorem` -- existence of spectral decomposition\n- `pointSpectrum` -- eigenvalue characterization\n\n## Main definitions\n\n* `BerryKeatingOperator` -- structure capturing a self-adjoint operator\n  whose point spectrum encodes the nontrivial zeta zeros\n* `berryKeatingConjecture` -- the nontrivial zeros of zeta are eigenvalues\n* `spectralBridge` -- from PhysProof's spectral theory to number theory:\n  self-adjointness implies all eigenvalues are real, hence Re(s) = 1/2\n\n## Status\n\nNo theorem in this file is `sorry`'d. The conditional-form theorems\n(`berryKeatingConjecture`, `spectralBridge`, `riemannHypothesis_conditional`)\nare genuine proofs from explicit hypotheses; the unconditional capstone\n(`berryKeatingConjecture_unconditional`) closes against the registered\nMathlib-debt axiom `berry_keating_operator_existence_axiom` (Tier-5\ncharter item, `Axioms/MathLibDebt.lean`), with an honest companion\nconvention. This remains a Millennium Prize Problem: the axiom encapsulates\nthe open Berry-Keating / Hilbert-Polya construction. The type signatures\nconnecting spectral theory to zeta zeros are the contribution.",
       "id": "riemann_hypothesis",
       "label": "Riemann Hypothesis (Spectral Bridge)",
       "phase": 10,
@@ -47925,8 +47914,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }

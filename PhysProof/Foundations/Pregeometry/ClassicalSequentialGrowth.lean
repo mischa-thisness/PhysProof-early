@@ -268,18 +268,105 @@ theorem csg_originary (csg : ClassicalSequentialGrowth)
     csg.rule.prob n order1 S = csg.rule.prob n order2 S :=
   csg.bell.past_determines_prob n order1 order2 S hagree
 
-/-- CSG preserves the partial order axioms: if C is a valid labeled
-causet and we add a new element with a valid past set, the result
-is again a valid labeled causet. -/
+/-- CSG preserves the partial order axioms: if `C` is a valid labeled
+causet and we add a new top element whose past is exactly the
+downward-closed set `S`, the result is again a valid labeled causet
+that **extends** `C` order-preservingly via the canonical embedding
+`Fin.castSucc`.
+
+The extended order on `Fin (C.size + 1)` is defined by case analysis
+(`Fin.lastCases`) on both arguments:
+
+* old/old   `castSucc a ≤ castSucc b  :=  C.order a b`     (inherit C's order)
+* old/new   `castSucc a ≤ last        :=  a ∈ S`           (past of the new top is exactly S)
+* new/old   `last ≤ castSucc b        :=  False`           (nothing comes after the new top)
+* new/new   `last ≤ last              :=  True`            (reflexivity at the top)
+
+The downward-closure hypothesis `hdown` is load-bearing: it is exactly
+what makes transitivity hold in the case `castSucc a ≤ castSucc b`
+(= `C.order a b`) together with `castSucc b ≤ last` (= `b ∈ S`),
+forcing `castSucc a ≤ last` (= `a ∈ S`). The conclusion records both
+that the size grew by one (`h : C'.size = C.size + 1`) and that the
+embedding `Fin.castSucc` is order-preserving — the `Fin.cast h.symm`
+transports the old-element index `a.castSucc : Fin (C.size + 1)` into
+`Fin C'.size` so the order-extension equivalence can be stated. With the
+witness, `h := rfl` and the transport is the identity, so the clause
+says exactly `C'.order a.castSucc b.castSucc ↔ C.order a b` (C' genuinely
+extends C).
+
+Reference: Rideout & Sorkin (2000), Section III. -/
 theorem csg_preserves_causet (C : LabeledCauset) (S : Finset (Fin C.size))
     -- The past set must be downward-closed (transitivity-compatible)
-    (_hdown : ∀ i j, i ∈ S → C.order j i → j ∈ S) :
-    -- Then adding a new element above S produces a valid causet
-    -- (the extended order is still a partial order)
-    ∃ (C' : LabeledCauset), C'.size = C.size + 1 :=
-  ⟨⟨C.size + 1, fun i j => i ≤ j, fun _ => le_refl _,
-    fun _ _ h1 h2 => le_antisymm h1 h2,
-    fun _ _ _ h1 h2 => le_trans h1 h2⟩, rfl⟩
+    (hdown : ∀ i j, i ∈ S → C.order j i → j ∈ S) :
+    -- Adding a new top element above exactly S produces a valid causet
+    -- whose order, restricted to the old elements (via `castSucc`),
+    -- agrees with C — i.e. C' extends C order-preservingly.
+    ∃ (C' : LabeledCauset) (h : C'.size = C.size + 1),
+      ∀ a b : Fin C.size,
+        C'.order (Fin.cast h.symm a.castSucc) (Fin.cast h.symm b.castSucc) ↔ C.order a b := by
+  -- The extended order on `Fin (C.size + 1)`, by `Fin.lastCases` on each argument.
+  set order' : Fin (C.size + 1) → Fin (C.size + 1) → Prop :=
+    fun i j =>
+      Fin.lastCases
+        (motive := fun _ => Prop)
+        -- i = last (the new top)
+        (Fin.lastCases (motive := fun _ => Prop) True (fun _ => False) j)
+        -- i = castSucc a (an old element)
+        (fun a => Fin.lastCases (motive := fun _ => Prop) (a ∈ S) (fun b => C.order a b) j)
+        i with horder
+  -- order_refl
+  have refl' : ∀ i, order' i i := by
+    intro i
+    induction i using Fin.lastCases with
+    | last => simp [horder]
+    | cast a => simpa [horder] using C.order_refl a
+  -- order_antisymm
+  have antisymm' : ∀ i j, order' i j → order' j i → i = j := by
+    intro i j
+    induction i using Fin.lastCases with
+    | last =>
+      induction j using Fin.lastCases with
+      | last => intro _ _; rfl
+      | cast b => simp [horder]              -- `last ≤ castSucc b` is `False`
+    | cast a =>
+      induction j using Fin.lastCases with
+      | last => simp [horder]                -- `castSucc a ≤ last`/`last ≤ castSucc a`: latter False
+      | cast b =>
+        simp only [horder, Fin.lastCases_castSucc]
+        intro h1 h2
+        exact congrArg Fin.castSucc (C.order_antisymm a b h1 h2)
+  -- order_trans
+  have trans' : ∀ i j k, order' i j → order' j k → order' i k := by
+    intro i j k
+    induction i using Fin.lastCases with
+    | last =>
+      induction k using Fin.lastCases with
+      | last => intro _ _; simp [horder]
+      | cast c =>
+        -- conclusion `last ≤ castSucc c` is `False`; the hypotheses are unsatisfiable.
+        induction j using Fin.lastCases with
+        | last => simp [horder]               -- second hyp `last ≤ castSucc c` is False
+        | cast b => simp [horder]             -- first hyp `last ≤ castSucc b` is False
+    | cast a =>
+      induction j using Fin.lastCases with
+      | last =>
+        induction k using Fin.lastCases with
+        | last => intro h1 _; simpa [horder] using h1  -- need `castSucc a ≤ last` (= a ∈ S); have it
+        | cast c => simp [horder]             -- second hyp `last ≤ castSucc c` is False
+      | cast b =>
+        induction k using Fin.lastCases with
+        | last =>
+          -- hyps: `C.order a b` and `b ∈ S`; need `a ∈ S` — exactly `hdown`.
+          simp only [horder, Fin.lastCases_castSucc, Fin.lastCases_last]
+          intro h1 h2
+          exact hdown b a h2 h1
+        | cast c =>
+          simp only [horder, Fin.lastCases_castSucc]
+          exact C.order_trans a b c
+  -- Assemble the extended causet and prove it extends C order-preservingly.
+  refine ⟨⟨C.size + 1, order', refl', antisymm', trans'⟩, rfl, ?_⟩
+  intro a b
+  simp only [Fin.cast_refl, id_eq, horder, Fin.lastCases_castSucc]
 
 -- Smoke tests (CLAUDE.md principle 6)
 #check (LabeledCauset.pastOfLast)
