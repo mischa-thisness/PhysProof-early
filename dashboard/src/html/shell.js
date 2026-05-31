@@ -4934,10 +4934,19 @@ function renderHeader() {
         ms.textContent = '.more-menu-item{display:block;padding:10px 14px;color:var(--text);text-decoration:none;font-size:13px;border-bottom:1px solid var(--border);font-family:inherit}.more-menu-item:last-child{border-bottom:0}.more-menu-item:hover,.more-menu-item:focus{background:var(--bg2);outline:none}';
         document.head.appendChild(ms);
       }
+      // audit s579 NAV-01: these content routes had NO tap-driven path on a
+      // touch-only phone (the command palette is keyboard-only). Listing them
+      // here is the sole phone entry point. Desktop is unaffected — this menu
+      // only renders inside the phone-only bottom tab bar.
       var items = [
+        { href: '/sorrys', label: 'Wall of Open Sorrys' },
+        { href: '/awareness', label: 'Awareness paper' },
+        { href: '/awareness/live', label: 'AWARENESS live (A1-A4)' },
         { href: '/falsifiers', label: 'How would PhysProof be wrong?' },
         { href: '/in-verse', label: 'In-Verse Elephant' },
         { href: '/lessons', label: 'Lessons learned' },
+        { href: '/honest-history', label: 'Honest-count history' },
+        { href: '/axiom-simulator', label: 'Axiom-discharge simulator' },
         { href: '/glossary', label: 'Glossary' },
         { href: '/feed.xml', label: 'RSS feed' }
       ];
@@ -6260,11 +6269,28 @@ function initDrawer() {
   var startY = 0;
   var currentY = 0;
   var isDragging = false;
+  var didDrag = false;
+
+  // audit s579 DRWR-01: the handle is role="button" aria-label="Close drawer",
+  // so a plain tap, Enter, or Space must close it (previously only swipe/scrim/Esc
+  // worked, leaving keyboard + screen-reader users with a dead control). didDrag
+  // guards against a swipe's synthesized click re-firing the close.
+  handleArea.addEventListener('click', function() {
+    if (didDrag) { didDrag = false; return; }
+    closeDrawer();
+  });
+  handleArea.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+      e.preventDefault();
+      closeDrawer();
+    }
+  });
 
   handleArea.addEventListener('touchstart', function(e) {
     startY = e.touches[0].clientY;
     currentY = startY;
     isDragging = true;
+    didDrag = false;
     drawer.style.transition = 'none';
   });
 
@@ -6272,6 +6298,7 @@ function initDrawer() {
     if (!isDragging) return;
     currentY = e.touches[0].clientY;
     var dy = Math.max(0, currentY - startY);
+    if (dy > 6) didDrag = true;
     drawer.style.transform = 'translateY(' + dy + 'px)';
   });
 
@@ -10087,8 +10114,6 @@ function renderCommandPaletteResults(query) {
     { kind: 'route', label: 'Graph', sub: 'Dependency graph of all proof targets', href: '/' },
     { kind: 'route', label: 'Live', sub: 'Real-time session activity feed', href: '/live' },
     { kind: 'route', label: 'Wall of Sorrys', sub: 'Browse all open proof obligations', href: '/sorrys' },
-    { kind: 'route', label: 'Paradigm', sub: 'Trust pyramid, validation, empirical coverage', href: '/paradigm' },
-    { kind: 'route', label: 'Learn', sub: 'Diagrams and educational content', href: '/learn' },
     { kind: 'route', label: 'Awareness paper', sub: 'The Participatory Proof (April 2026)', href: '/awareness' },
     { kind: 'route', label: 'AWARENESS live (A1–A4)', sub: 'Live evaluation of the four conditions', href: '/awareness/live' },
     { kind: 'route', label: 'How would PhysProof be wrong?', sub: 'Falsifiability page', href: '/falsifiers' },
@@ -13183,6 +13208,7 @@ function renderSorrysView() {
     + '.sorry-filter-pill{background:var(--bg2);border:1px solid var(--border);color:var(--text2);font-size:10px;padding:3px 8px;border-radius:11px;cursor:pointer;font-family:inherit}'
     + '.sorry-filter-pill.active{background:var(--amber);color:var(--bg);border-color:var(--amber)}'
     + '.sorry-filter-pill:hover{border-color:var(--amber)}'
+    + '@media (max-width:1023px){.sorry-filter-pill{min-height:44px;display:inline-flex;align-items:center;font-size:12px}}'
     + '.sorry-card{background:var(--bg1);border:1px solid var(--border);border-left:3px solid var(--text3);border-radius:6px;padding:10px 12px;cursor:pointer;transition:border-color 120ms,transform 120ms}'
     + '.sorry-card:hover{border-color:var(--amber);transform:translateY(-1px)}'
     + '.sorry-card.good-first{border-left-color:var(--green)}'
@@ -13491,13 +13517,13 @@ function renderHonestHistoryView() {
       + '</div></div>';
   }
   var chart =
-    '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;max-width:1000px;height:auto;background:var(--bg1);border:1px solid var(--border);border-radius:6px;padding:8px">'
+    '<svg class="honest-chart" viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;max-width:1000px;height:auto;background:var(--bg1);border:1px solid var(--border);border-radius:6px;padding:8px">'
     + '<text x="' + (padX/2) + '" y="' + padY + '" font-size="9" fill="var(--text3)">' + maxN + '</text>'
     + '<text x="' + (padX/2) + '" y="' + (h-padY) + '" font-size="9" fill="var(--text3)">0</text>'
     + '<text x="' + padX + '" y="' + (h-4) + '" font-size="9" fill="var(--text3)">session ' + minS + '</text>'
     + '<text x="' + (w-padX) + '" y="' + (h-4) + '" font-size="9" fill="var(--text3)" text-anchor="end">session ' + maxS + '</text>'
     + annotMarks
-    + '<path d="' + path + '" fill="none" stroke="var(--green)" stroke-width="2"/>'
+    + '<path d="' + path + '" fill="none" stroke="var(--green)" stroke-width="2" vector-effect="non-scaling-stroke"/>'
     + '</svg>'
     + '<div style="font-size:10px;color:var(--text3);margin-top:8px">Cumulative proved declarations (sourced from <code>/api/history</code>). Annotated marks: framework inflection points.</div>';
   _surfaceShell('Honest-Count Trajectory', 'Watching the honest count evolve over ' + (maxS - minS + 1) + ' sessions. Are we proving more <em>genuinely</em>, or just shuffling buckets?', chart + bucketHtml);
@@ -13568,7 +13594,7 @@ function renderAxiomSimulatorView() {
     + (depCount > 12 ? '<div style="font-size:10px;color:var(--text3);margin-top:6px">\\u2026 and ' + (depCount - 12) + ' more</div>' : '')
     + '</div>'
     + '</div>';
-  var html = '<div style="display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:18px;align-items:start">'
+  var html = '<div class="axsim-grid" style="display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:18px;align-items:start">'
     + '<div style="background:var(--bg2);border:1px solid var(--border);border-radius:6px;max-height:70vh;overflow-y:auto">'
     + '<div style="padding:10px 12px;font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.6px;border-bottom:1px solid var(--border);background:var(--bg1)">' + axioms.length + ' axioms</div>'
     + listHtml
@@ -13712,7 +13738,7 @@ function navigateTo(viewId) {
   syncAPP();
   var pathMap = {
     graph: '/', live: '/live',
-    sorrys: '/sorrys', paradigm: '/paradigm', learn: '/learn',
+    sorrys: '/sorrys',
     'awareness-live': '/awareness/live', falsifiers: '/falsifiers',
     lessons: '/lessons', 'honest-history': '/honest-history',
     'axiom-sim': '/axiom-simulator'
@@ -16471,10 +16497,10 @@ function refreshFromAPI(apiKey) {
 
 function renderCurrentView() {
   var content = document.getElementById('content');
-  var SCROLLABLE = { learn: 1, paradigm: 1, sorrys: 1, 'awareness-live': 1, falsifiers: 1, lessons: 1, 'honest-history': 1 };
+  var SCROLLABLE = { sorrys: 1, 'awareness-live': 1, falsifiers: 1, lessons: 1, 'honest-history': 1 };
   if (content) {
     content.style.overflow = SCROLLABLE[currentView] ? 'auto' : 'hidden';
-    content.style.padding = (currentView === 'learn' || currentView === 'paradigm') ? '0' : '0 20px';
+    content.style.padding = '0 20px';
   }
   // Body-attached, fixed-positioned graph-only widgets must be torn down on
   // navigation — their render paths early-return on non-graph views, so they
@@ -17582,14 +17608,10 @@ history.replaceState({ view: currentView }, '', window.location.pathname);
 // Initial render with loading state
 renderHeader();
 document.getElementById('footer').innerHTML = WHEELER_QUOTE;
-// Learn view doesn't need data — render it immediately; other views show loading
-if (currentView === 'learn') {
-  renderLearnView();
-} else if (currentView === 'paradigm') {
-  renderParadigmView();
-} else {
-  document.getElementById('content').innerHTML = '<div class="loading">Loading PhysProof state...</div>';
-}
+// Initial loading state (audit s579: the orphaned learn/paradigm render branches
+// were removed — their render functions were deleted in s156 and VIEW_IDS never
+// produced those view ids, so the branches were dead code).
+document.getElementById('content').innerHTML = '<div class="loading">Loading PhysProof state...</div>';
 
 // Read lens/color/overlay state from URL (session 253 redesign)
 _readGraphStateFromURL();

@@ -525,7 +525,7 @@ pb.querySelectorAll("a.paper-xref").forEach(function(a){a.addEventListener("clic
             lines.push("[" + t.slice(0, 19) + "] " + (e.type || "?").padEnd(12) + " " + (e.target || "").slice(0, 40).padEnd(42) + " " + msg);
           });
           lines.push("");
-          lines.push("Routes: / /live /sorrys /paradigm /learn /awareness /awareness/live /falsifiers /lessons /honest-history /axiom-simulator /glossary");
+          lines.push("Routes: / /live /sorrys /awareness /awareness/live /falsifiers /lessons /honest-history /axiom-simulator /glossary");
           lines.push("RSS:    /feed.xml /heartbeats.xml");
           lines.push("HTML:   /");
         } catch (e) {
@@ -539,10 +539,17 @@ pb.querySelectorAll("a.paper-xref").forEach(function(a){a.addEventListener("clic
         });
       }
 
+      // audit s579: /paradigm and /learn were retired — their client render
+      // functions were deleted in s156, so the routes only ever showed the graph
+      // fallback. Redirect legacy links to the graph rather than serve a dead page.
+      if (path === "/paradigm" || path === "/learn") {
+        return new Response(null, { status: 301, headers: withSecurityHeaders({ "Location": "/" }) });
+      }
+
       // SPA — serve for all dashboard routes (client-side router reads location.pathname)
       const SPA_ROUTES = new Set([
         "/", "/index.html", "/live",
-        "/sorrys", "/paradigm", "/learn",
+        "/sorrys",
         "/awareness/live", "/falsifiers", "/lessons", "/honest-history",
         "/axiom-simulator"
       ]);

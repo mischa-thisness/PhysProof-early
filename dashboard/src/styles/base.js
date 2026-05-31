@@ -820,7 +820,7 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   .pp-header-left { gap: 6px !important; width: 100%; }
   .pp-header-title { margin-top: 2px !important; margin-left: 0 !important; }
   .pp-header h1 { font-size: 20px !important; flex-wrap: wrap; }
-  .pp-subtitle { font-size: 10px !important; }
+  .pp-subtitle { font-size: 11px !important; }
 
   /* Hide nav links, search, and nav bar on phone — bottom tab bar replaces them */
   .pp-header-nav { display: none !important; }
@@ -828,7 +828,14 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   /* Stats: smaller, tighter, less margin, allow wrap for expanded extras */
   .pp-stats { gap: 8px !important; margin-left: 0 !important; margin-top: 2px !important; font-size: 12px; flex-wrap: wrap !important; overflow-x: visible !important; }
   .pp-stat-value { font-size: 12px !important; }
-  .pp-stat-label { font-size: 8px !important; }
+  /* Readability floor (audit s579 TYPO-01/HDR-01/HDR-02): the flagship honest-count
+     label and its inline qualifier spans ("(trust-weighted)", "(breakdown)", "/ analyzed")
+     must clear the ~10px floor on phone. A stylesheet !important here also beats the
+     inline font-size:8px on those child spans, so desktop (no phone media) stays 8px. */
+  .pp-stat-label { font-size: 10px !important; }
+  .pp-stat-label span { font-size: 10px !important; }
+  /* Tap-target floor for the clickable header stat chips (audit s579 TYPO-03) */
+  .pp-stat-clickable { min-height: 44px; }
   .pp-stat-sep { display: none; }
   .pp-progress-bar { width: 40px !important; }
 
@@ -883,8 +890,8 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
     top: 8px;
     right: 12px;
     z-index: 150;
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
     align-items: center;
     justify-content: center;
     background: color-mix(in srgb, var(--bg1) 92%, transparent);
@@ -901,7 +908,7 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   .mobile-menu-panel {
     display: none;
     position: fixed;
-    top: 50px;
+    top: 56px;
     right: 12px;
     z-index: 150;
     background: var(--bg1);
@@ -942,17 +949,26 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   #footer { display: none !important; }
   .wheeler-fierce-row { display: none !important; }
 
-  /* Event feed: tighter on phone */
+  /* Hide the Hypothesis annotation edge-toggle on phone (audit s579 TYPO-04/LIVE-01/FEAT-02):
+     it is a 24px-wide desktop control opening a fixed 320px side panel that covers a ~360px
+     phone screen and floats over the live feed + honest-history chart. Desktop annotation
+     feature; not core mobile UX. */
+  .hyp-panel-toggle { display: none !important; }
+
+  /* Event feed: tighter on phone (audit s579 TYPO-01 — lift read-text off the floor) */
   .event { padding: 8px 10px; }
-  .event-message { padding-left: 18px; font-size: 10px; }
-  .event-code { margin-left: 18px; font-size: 9px; }
+  .event-message { padding-left: 18px; font-size: 11px; }
+  .event-code { margin-left: 18px; font-size: 10px; }
+  .event-time, .event-branch { font-size: 10px; }
 
   /* Analytics grid */
   .analytics-grid { grid-template-columns: 1fr; }
 
-  /* Bottom padding for fixed tab bar */
-  body { padding-bottom: 56px; }
-  #footer { padding-bottom: 56px; }
+  /* Bottom padding for fixed tab bar (audit s579 VPSA-01): reserve the bar's TRUE
+     height — 52px + the home-indicator safe-area inset — so the last rows of
+     scrollable content are never hidden behind the bar on notched phones.
+     (#footer is display:none on phone, so it needs no reservation.) */
+  body { padding-bottom: var(--tabbar-h); }
 }
 
 .hyp-panel-toggle {

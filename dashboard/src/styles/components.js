@@ -68,11 +68,17 @@ export const COMPONENT_CSS = `
   }
 }
 
-/* === Categorized List View (phone only, replaces SVG graph) === */
+/* === Categorized List View (phone + tablet, replaces SVG graph) === */
+/* audit s579 GRPH-01/BRK-01: widened 599→1023 to kill the 600–1023px "tablet
+   dead-zone" where the full SVG graph rendered with ~5.5px node labels. The
+   list-view + drawer are already in the DOM at every width (renderGraphView
+   emits both); the detail-drawer + main-3col single-column already use the
+   1023px breakpoint, so this aligns the graph swap with them. Desktop (>1023px)
+   keeps the SVG graph. */
 .graph-list-view {
   display: none;
 }
-@media (max-width: 599px) {
+@media (max-width: 1023px) {
   .graph-list-view { display: block; overflow-y: auto; }
   .graph-wrap { display: none !important; }
 
@@ -183,10 +189,12 @@ export const COMPONENT_CSS = `
 @media (max-width: 599px) {
   .detail-drawer {
     max-height: 50vh;
-    bottom: 52px;
+    /* audit s579 DRWR-02: clear the tab bar's true height (52px + safe-area inset)
+       so the drawer's bottom edge isn't swallowed behind the bar on notched phones */
+    bottom: var(--tabbar-h);
   }
   .detail-drawer-scrim.visible {
-    bottom: 52px;
+    bottom: var(--tabbar-h);
   }
 }
 
@@ -344,9 +352,26 @@ export const COMPONENT_CSS = `
 
 @media (max-width: 599px) {
   .svg-gallery { padding: 6px 12px 4px; }
-  .narrative-banner { font-size: 10px; padding: 6px 12px; }
+  .narrative-banner { font-size: 11px; padding: 6px 12px; }
   .intel-links { flex-wrap: wrap; }
   .modal-close { min-width: 44px; min-height: 44px; }
+}
+
+/* === Live feed on phone + tablet (audit s579 LIVE-01 / LIVE-02) === */
+@media (max-width: 1023px) {
+  /* Embedded event-card SVGs (celebration / briefing art) scale to ~0.33 at phone
+     widths, so their internal <text> renders at ~2.6–3.6px — illegible. The art
+     reads fine; the tiny text overlays do not, so hide them rather than show noise.
+     Scoped to the unique .event-svg-render wrapper, so no other SVG is touched. */
+  .event-svg-render svg text,
+  .event-svg-render svg tspan { display: none !important; }
+
+  /* Long Lean theorem targets are a non-wrapping flex row that clips the relative
+     timestamp off the right edge. Let the row wrap and give the inner target a
+     min-width:0 so it can shrink; pad the file-link anchor up to a real tap target. */
+  .event-top { flex-wrap: wrap; }
+  .event-target { min-width: 0; flex: 1 1 auto; }
+  .event-target a { display: inline-block; padding: 6px 2px; }
 }
 
 /* === Unified state affordances (empty / error / loading / staleness) === */
@@ -462,11 +487,35 @@ export const COMPONENT_CSS = `
 .welcome-card-dismiss:hover { color: var(--text); }
 @media (max-width: 599px) {
   .welcome-card {
-    bottom: 60px;
+    /* sit clear of the tab bar's true height on notched phones (audit s579) */
+    bottom: calc(var(--tabbar-h) + 8px);
     right: 8px;
     left: 8px;
     max-width: none;
   }
+  /* 44px tap target for the dismiss X, re-anchored to the corner (audit s579 TYPO-04) */
+  .welcome-card-dismiss {
+    top: 0;
+    right: 0;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
   .project-art { display: none; }
+}
+
+/* === Feature pages on phone (audit s579 FEAT-01 / FEAT-02) === */
+@media (max-width: 599px) {
+  /* Axiom-discharge simulator: the two-pane minmax(280px,360px) 1fr grid leaves the
+     detail pane ~0px wide inside a ~276px phone content box. Stack to one column.
+     !important is required to beat the element's inline grid-template-columns. */
+  .axsim-grid { grid-template-columns: 1fr !important; }
+
+  /* Honest-history trajectory: the SVG scales to ~0.34 at phone width, so the
+     font-size="9" axis labels render at ~3px. Bump to 30 user-units (~10px rendered).
+     vector-effect:non-scaling-stroke (set on the path) keeps the trend line visible. */
+  .honest-chart text { font-size: 30px; }
 }
 `;

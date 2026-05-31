@@ -5,6 +5,13 @@ export const THEME_CSS = `
 :root {
   color-scheme: light dark;
 
+  /* Phone bottom-tab-bar true height = 52px + home-indicator safe-area inset.
+     Single source of truth (audit s579 VPSA-01): body padding, drawer/scrim
+     offsets, and bottom-anchored overlays all reference this so notched phones
+     never hide content behind the bar. env() resolves to 0 on non-notched
+     devices, so this is byte-identical to a flat 52px there. */
+  --tabbar-h: calc(52px + env(safe-area-inset-bottom, 0px));
+
   /* Background tones */
   --bg: light-dark(#f8f9fa, #0d0d0d);
   --bg1: light-dark(#f1f3f5, #111);
