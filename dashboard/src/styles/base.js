@@ -833,8 +833,20 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   /* Hide nav links, search, and nav bar on phone — bottom tab bar replaces them */
   .pp-header-nav { display: none !important; }
 
-  /* Stats: smaller, tighter, less margin, allow wrap for expanded extras */
-  .pp-stats { gap: 8px !important; margin-left: 0 !important; margin-top: 2px !important; font-size: 12px; flex-wrap: wrap !important; overflow-x: visible !important; }
+  /* Stats: smaller, tighter, less margin, allow wrap for expanded extras.
+     Deliberate two-axis spacing on phone (audit s580 HDR): a tight column-gap
+     keeps chips compact across a row; a larger row-gap gives wrapped rows clear
+     breathing room so the stack reads as even bands rather than a cramped blob. */
+  .pp-stats, .pp-stats-bar { gap: 8px 6px !important; margin-left: 0 !important; margin-top: 2px !important; font-size: 12px; flex-wrap: wrap !important; overflow-x: visible !important; }
+  .pp-stats-extra { gap: 8px 6px !important; }
+  /* Tidy the header dividers on phone (audit s580 HDR). The header-grid stacks
+     three rows: [title + (hidden) nav] · honest-count banner · stats. Give the
+     grid a clean 8px rhythm and draw exactly ONE hairline under the title block;
+     the honest banner keeps its own subtle bordered-chip box (full width here),
+     so the result reads as evenly-spaced bands instead of mixed stray lines. */
+  .pp-header-grid { gap: 8px !important; }
+  .pp-header-row { border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+  .honest-banner { margin-top: 0 !important; width: 100%; box-sizing: border-box; }
   .pp-stat-value { font-size: 12px !important; }
   /* Readability floor (audit s579 TYPO-01/HDR-01/HDR-02): the flagship honest-count
      label and its inline qualifier spans ("(trust-weighted)", "(breakdown)", "/ analyzed")
@@ -861,14 +873,28 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   .right-sidebar { display: none !important; }
   .main-3col { height: auto; overflow: visible; grid-template-columns: 1fr; }
 
-  /* Live view: show only one panel based on active mobile sub-view */
-  .main { gap: 12px !important; height: auto !important; overflow: visible !important; }
-  .journal-panel, .feed { max-height: none; }
-  /* Default: show feed (Live tab), hide journals */
+  /* Live view: single column, one panel at a time. The three phone sub-views
+     (Live / Journals / Heartbeats) are mutually exclusive — each shows exactly
+     one full-width panel and hides the other two. (audit s580 NAV) */
+  .main { display: block !important; grid-template-columns: 1fr !important; gap: 0 !important; height: auto !important; overflow: visible !important; }
+  .left-col, .right-col { display: block !important; gap: 0 !important; overflow: visible !important; }
+  .journal-panel, .feed, .heartbeats-panel { max-height: none; }
+  /* The heartbeats panel is flex:1 inside .left-col on desktop; when it is the
+     sole visible panel on phone it must not collapse — give it real height with
+     internal scroll on .hb-scroll. */
+  body.mobile-view-heartbeats .heartbeats-panel { display: flex !important; min-height: 70vh; }
+
+  /* mobile-view-live → only the feed */
   body.mobile-view-live .journal-panel { display: none !important; }
+  body.mobile-view-live .heartbeats-panel { display: none !important; }
   body.mobile-view-live .feed { display: block !important; }
+  /* mobile-view-journals → only the journal panel */
   body.mobile-view-journals .feed { display: none !important; }
+  body.mobile-view-journals .heartbeats-panel { display: none !important; }
   body.mobile-view-journals .journal-panel { display: block !important; }
+  /* mobile-view-heartbeats → only the heartbeats panel */
+  body.mobile-view-heartbeats .feed { display: none !important; }
+  body.mobile-view-heartbeats .journal-panel { display: none !important; }
 
   /* Video popups */
   .alffa-video-popup { width: calc(100vw - 20px) !important; }

@@ -4880,43 +4880,26 @@ function renderHeader() {
   var iconGraph = '<svg ' + svgAttrs + '><circle cx="10" cy="4" r="2.5"/><circle cx="4" cy="15" r="2.5"/><circle cx="16" cy="15" r="2.5"/><line x1="8.5" y1="6" x2="5.5" y2="12.5"/><line x1="11.5" y1="6" x2="14.5" y2="12.5"/></svg>';
   var iconLive = '<svg ' + svgAttrs + '><polyline points="1,10 4,10 6,4 8,16 10,7 12,13 14,10 16,10 19,10"/></svg>';
   var iconJournals = '<svg ' + svgAttrs + '><path d="M2 3.5h5c1.1 0 2.1.5 3 1.3.9-.8 1.9-1.3 3-1.3h5v12h-5c-1.1 0-2.1.5-3 1.3-.9-.8-1.9-1.3-3-1.3H2z"/><line x1="10" y1="4.8" x2="10" y2="16.8"/></svg>';
-  var iconSearch = '<svg ' + svgAttrs + '><circle cx="8.5" cy="8.5" r="5.5"/><line x1="13" y1="13" x2="18" y2="18"/></svg>';
+  var iconHeart = '<svg ' + svgAttrs + '><path d="M10 16.5l-1.05-.96C5.2 12.18 2.75 9.95 2.75 7.2 2.75 4.97 4.5 3.25 6.7 3.25c1.24 0 2.43.58 3.3 1.5.87-.92 2.06-1.5 3.3-1.5 2.2 0 3.95 1.72 3.95 3.95 0 2.75-2.45 4.98-6.2 8.34z"/></svg>';
   var iconMore = '<svg ' + svgAttrs + '><circle cx="4" cy="10" r="1.4"/><circle cx="10" cy="10" r="1.4"/><circle cx="16" cy="10" r="1.4"/></svg>';
 
+  // Phone bottom-tab bar: exactly 5 items — Graph · Live · Journals · Heartbeats · More.
+  // Search + Theme moved into the More popover (they are actions, not routes), keeping
+  // the bar uncramped at 320px. (audit s580 NAV)
   tabBar.innerHTML = '<a href="/" class="bottom-tab-item' + (currentView === 'graph' ? ' active' : '') + '" data-nav="graph">'
     + '<span class="bottom-tab-icon">' + iconGraph + '</span><span>Graph</span></a>'
     + '<a href="/live" class="bottom-tab-item' + (currentView === 'live' ? ' active' : '') + '" data-nav="live">'
     + '<span class="bottom-tab-icon">' + iconLive + '</span><span>Live</span></a>'
     + '<a class="bottom-tab-item' + (currentView === 'journals' ? ' active' : '') + '" data-nav="journals">'
     + '<span class="bottom-tab-icon">' + iconJournals + '</span><span>Journals</span></a>'
-    + '<button class="bottom-tab-item" id="tab-search-toggle" aria-label="Search">'
-    + '<span class="bottom-tab-icon">' + iconSearch + '</span><span>Search</span></button>'
+    + '<a class="bottom-tab-item' + (currentView === 'heartbeats' ? ' active' : '') + '" data-nav="heartbeats">'
+    + '<span class="bottom-tab-icon">' + iconHeart + '</span><span>Heartbeats</span></a>'
     + '<button class="bottom-tab-item" id="tab-more-toggle" aria-label="More navigation" aria-expanded="false">'
-    + '<span class="bottom-tab-icon">' + iconMore + '</span><span>More</span></button>'
-    + '<button class="bottom-tab-item" id="tab-theme-toggle" aria-label="Toggle color theme">'
-    + '<span class="bottom-tab-icon" id="tab-theme-icon"></span><span>Theme</span></button>';
-
-  // Wire tab bar theme toggle
-  var tabThemeBtn = document.getElementById('tab-theme-toggle');
-  if (tabThemeBtn) {
-    var tabThemeIcon = document.getElementById('tab-theme-icon');
-    // Set icon based on current theme
-    var iconSun = '<svg ' + svgAttrs + '><circle cx="10" cy="10" r="3.5"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="10" y1="16" x2="10" y2="18"/><line x1="3.2" y1="3.2" x2="4.6" y2="4.6"/><line x1="15.4" y1="15.4" x2="16.8" y2="16.8"/><line x1="2" y1="10" x2="4" y2="10"/><line x1="16" y1="10" x2="18" y2="10"/><line x1="3.2" y1="16.8" x2="4.6" y2="15.4"/><line x1="15.4" y1="4.6" x2="16.8" y2="3.2"/></svg>';
-    var iconMoon = '<svg ' + svgAttrs + '><path d="M16.5 11.5a6.5 6.5 0 1 1-8-8 5 5 0 0 0 8 8z"/></svg>';
-    var curTheme = document.documentElement.getAttribute('data-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    if (tabThemeIcon) tabThemeIcon.innerHTML = curTheme === 'dark' ? iconSun : iconMoon;
-    tabThemeBtn.addEventListener('click', function() {
-      // Reuse existing theme toggle logic
-      var existingToggle = document.querySelector('.theme-toggle');
-      if (existingToggle) existingToggle.click();
-      // Update tab icon
-      var newTheme = document.documentElement.getAttribute('data-theme') || 'light';
-      if (tabThemeIcon) tabThemeIcon.innerHTML = newTheme === 'dark' ? iconSun : iconMoon;
-    });
-  }
+    + '<span class="bottom-tab-icon">' + iconMore + '</span><span>More</span></button>';
 
   // Wire tab bar More button — popover menu for routes that don't fit
-  // the 5-icon mobile nav (Falsifiers, In-Verse, Lessons, Glossary, RSS).
+  // the 5-icon mobile nav (Falsifiers, In-Verse, Lessons, Glossary, RSS),
+  // plus the Search + Toggle-theme ACTIONS that used to be their own tabs.
   var tabMoreBtn = document.getElementById('tab-more-toggle');
   if (tabMoreBtn) {
     tabMoreBtn.addEventListener('click', function(e) {
@@ -4931,13 +4914,20 @@ function renderHeader() {
       if (!document.getElementById('more-menu-style')) {
         var ms = document.createElement('style');
         ms.id = 'more-menu-style';
-        ms.textContent = '.more-menu-item{display:block;padding:10px 14px;color:var(--text);text-decoration:none;font-size:13px;border-bottom:1px solid var(--border);font-family:inherit}.more-menu-item:last-child{border-bottom:0}.more-menu-item:hover,.more-menu-item:focus{background:var(--bg2);outline:none}';
+        ms.textContent = '.more-menu-item{display:block;width:100%;box-sizing:border-box;text-align:left;padding:10px 14px;color:var(--text);text-decoration:none;font-size:13px;border:0;border-bottom:1px solid var(--border);background:none;font-family:inherit;cursor:pointer}.more-menu-item:last-child{border-bottom:0}.more-menu-item:hover,.more-menu-item:focus{background:var(--bg2);outline:none}';
         document.head.appendChild(ms);
       }
       // audit s579 NAV-01: these content routes had NO tap-driven path on a
       // touch-only phone (the command palette is keyboard-only). Listing them
       // here is the sole phone entry point. Desktop is unaffected — this menu
       // only renders inside the phone-only bottom tab bar.
+      // Actions (Search + Toggle theme) live at the top of the menu — they are
+      // behaviours, not routes, so they render as <button data-action> rather
+      // than <a href>. Routes follow below.
+      var actions = [
+        { action: 'search', label: 'Search' },
+        { action: 'theme', label: 'Toggle theme' }
+      ];
       var items = [
         { href: '/sorrys', label: 'Wall of Open Sorrys' },
         { href: '/awareness', label: 'Awareness paper' },
@@ -4950,7 +4940,12 @@ function renderHeader() {
         { href: '/glossary', label: 'Glossary' },
         { href: '/feed.xml', label: 'RSS feed' }
       ];
-      menu.innerHTML = items.map(function(it) {
+      var actionHtml = actions.map(function(a) {
+        // data-action buttons styled identically to the link items via the
+        // shared .more-menu-item class (see more-menu-style below).
+        return '<button type="button" role="menuitem" class="more-menu-item" data-action="' + a.action + '">' + a.label + '</button>';
+      }).join('');
+      menu.innerHTML = actionHtml + items.map(function(it) {
         // Note: avoid inline onmouseover with var(--bg2) literal — esbuild
         // strips the apostrophe escapes and the outer single-quoted string
         // breaks (the documented shell.js apostrophe trap). Use a class instead
@@ -4959,6 +4954,25 @@ function renderHeader() {
       }).join('');
       document.body.appendChild(menu);
       tabMoreBtn.setAttribute('aria-expanded', 'true');
+
+      // Wire the action buttons (Search + Toggle theme). These reproduce the
+      // exact behaviour of the former #tab-search-toggle / #tab-theme-toggle tabs.
+      var searchActionBtn = menu.querySelector('[data-action="search"]');
+      if (searchActionBtn) {
+        searchActionBtn.addEventListener('click', function() {
+          dismiss();
+          openMobileSearchOverlay();
+        });
+      }
+      var themeActionBtn = menu.querySelector('[data-action="theme"]');
+      if (themeActionBtn) {
+        themeActionBtn.addEventListener('click', function() {
+          // Reuse existing theme toggle logic (same as the old Theme tab).
+          var existingToggle = document.querySelector('.theme-toggle');
+          if (existingToggle) existingToggle.click();
+          dismiss();
+        });
+      }
       function dismiss(ev) {
         if (ev && (ev.target === tabMoreBtn || tabMoreBtn.contains(ev.target))) return;
         menu.remove();
@@ -4974,43 +4988,40 @@ function renderHeader() {
     });
   }
 
-  // Wire tab bar search button
-  var tabSearchBtn = document.getElementById('tab-search-toggle');
-  if (tabSearchBtn) {
-    tabSearchBtn.addEventListener('click', function() {
-      var searchBar = document.querySelector('.search-bar');
-      if (searchBar) {
-        // On phone, show search bar temporarily as an overlay
-        searchBar.style.display = 'flex';
-        searchBar.style.position = 'fixed';
-        searchBar.style.top = '0';
-        searchBar.style.left = '0';
-        searchBar.style.right = '0';
-        searchBar.style.zIndex = '100';
-        searchBar.style.padding = '8px 12px';
-        searchBar.style.background = 'var(--bg1)';
-        searchBar.style.borderBottom = '1px solid var(--border)';
-        var inp = searchBar.querySelector('input');
-        if (inp) { inp.style.width = '100%'; inp.style.flex = '1'; inp.focus(); }
-        // Close on blur or Escape
-        function closeSearch() {
-          searchBar.style.display = '';
-          searchBar.style.position = '';
-          searchBar.style.top = '';
-          searchBar.style.left = '';
-          searchBar.style.right = '';
-          searchBar.style.zIndex = '';
-          searchBar.style.padding = '';
-          searchBar.style.background = '';
-          searchBar.style.borderBottom = '';
-          if (inp) { inp.style.width = ''; inp.style.flex = ''; }
-        }
-        if (inp) {
-          inp.addEventListener('blur', function() { setTimeout(closeSearch, 200); }, { once: true });
-          inp.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeSearch(); });
-        }
-      }
-    });
+  // Phone search overlay — invoked from the More menu "Search" action (the
+  // dedicated Search tab was retired in s580). Hoisted, so the More-menu
+  // handler above can call it. Same behaviour as the former #tab-search-toggle.
+  function openMobileSearchOverlay() {
+    var searchBar = document.querySelector('.search-bar');
+    if (!searchBar) return;
+    searchBar.style.display = 'flex';
+    searchBar.style.position = 'fixed';
+    searchBar.style.top = '0';
+    searchBar.style.left = '0';
+    searchBar.style.right = '0';
+    searchBar.style.zIndex = '100';
+    searchBar.style.padding = '8px 12px';
+    searchBar.style.background = 'var(--bg1)';
+    searchBar.style.borderBottom = '1px solid var(--border)';
+    var inp = searchBar.querySelector('input');
+    if (inp) { inp.style.width = '100%'; inp.style.flex = '1'; inp.focus(); }
+    // Close on blur or Escape
+    function closeSearch() {
+      searchBar.style.display = '';
+      searchBar.style.position = '';
+      searchBar.style.top = '';
+      searchBar.style.left = '';
+      searchBar.style.right = '';
+      searchBar.style.zIndex = '';
+      searchBar.style.padding = '';
+      searchBar.style.background = '';
+      searchBar.style.borderBottom = '';
+      if (inp) { inp.style.width = ''; inp.style.flex = ''; }
+    }
+    if (inp) {
+      inp.addEventListener('blur', function() { setTimeout(closeSearch, 200); }, { once: true });
+      inp.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeSearch(); });
+    }
   }
 
   bindNavHandlers();
@@ -13708,27 +13719,32 @@ function renderLighthouse() {
 // =====================================================// Router & Navigation
 
 function navigateTo(viewId) {
-  // "journals" is a phone-only sub-view of live — show only journal panel
+  // "journals" and "heartbeats" are phone-only sub-views of live — each shows
+  // only its own panel (journal panel / heartbeats panel) within the live view.
   var mobileSubView = null;
   if (viewId === 'journals') {
     mobileSubView = 'journals';
+    viewId = 'live';
+  } else if (viewId === 'heartbeats') {
+    mobileSubView = 'heartbeats';
     viewId = 'live';
   } else if (viewId === 'live') {
     mobileSubView = 'live';
   }
   // Clear previous mobile sub-view classes
-  document.body.classList.remove('mobile-view-live', 'mobile-view-journals');
+  document.body.classList.remove('mobile-view-live', 'mobile-view-journals', 'mobile-view-heartbeats');
   if (mobileSubView && window.innerWidth < 600) {
     document.body.classList.add('mobile-view-' + mobileSubView);
   }
   if (viewId === currentView && mobileSubView) {
     // Already on live view, just toggle panels
     window.scrollTo(0, 0);
-    // Update tab bar active state
+    // Update tab bar active state — the active data-nav mirrors the sub-view
+    // (heartbeats / journals / live).
     var tabBar = document.getElementById('bottom-tab-bar');
     if (tabBar) {
       tabBar.querySelectorAll('.bottom-tab-item').forEach(function(el) { el.classList.remove('active'); });
-      var activeNav = mobileSubView === 'journals' ? 'journals' : 'live';
+      var activeNav = mobileSubView === 'live' ? 'live' : mobileSubView;
       var activeEl = tabBar.querySelector('[data-nav="' + activeNav + '"]');
       if (activeEl) activeEl.classList.add('active');
     }
@@ -13750,6 +13766,17 @@ function navigateTo(viewId) {
   renderHeader();
   renderStats();
   renderCurrentView();
+  // renderHeader() rebuilt the tab bar with currentView='live', so a sub-view
+  // tap (journals / heartbeats) would otherwise highlight the Live tab. Re-point
+  // the active state at the real sub-view tab.
+  if (mobileSubView && mobileSubView !== 'live') {
+    var tabBar2 = document.getElementById('bottom-tab-bar');
+    if (tabBar2) {
+      tabBar2.querySelectorAll('.bottom-tab-item').forEach(function(el) { el.classList.remove('active'); });
+      var activeEl2 = tabBar2.querySelector('[data-nav="' + mobileSubView + '"]');
+      if (activeEl2) activeEl2.classList.add('active');
+    }
+  }
 }
 
 // =====================================================// Learn View
