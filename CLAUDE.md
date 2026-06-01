@@ -23,8 +23,9 @@ relationship between physics, computation, and information.
   coupling), strictly weaker than phenomenal consciousness, that PhysProof
   itself satisfies as a subject matter. Lean anchors:
   `PhysProof/Foundations/Awareness/Core.lean` (zero sorrys, zero axioms) +
-  `PhysProof/Foundations/Awareness/PhysProof.lean` (axiom-discharged
-  capstone + honest `_unconditional` sorry companion).
+  `PhysProof/Foundations/Awareness/PhysProof.lean` (genuine capstone since
+  s340 — the four A1–A4 axioms retired to theorems — + sorry-free
+  `_unconditional` companion since s258).
 
 **Emerging shape — three Triangle families across the Foundations
 subdirectory.** Sessions 272–281 ran the Triangle pattern to completion
@@ -34,7 +35,7 @@ shared through-line:
 
 | Family | File | Shared role |
 |--------|------|-------------|
-| Info-thermodynamic | `InformationThermodynamics/Triangle.lean` (s272, Tet at s275) | `kT ln 2` fixed point across energy/work/time |
+| Info-thermodynamic | `InformationThermodynamics/ThermoTriangle.lean` (s272, Tet at s275) | `kT ln 2` fixed point across energy/work/time |
 | Holographic | `Holography/BekensteinBousso.lean` (s276, Tet at s279) | geometric constant `1/4` across weak-gravity / horizon / covariant |
 | Pregeometric | `Pregeometry/Triangle.lean` (s280, Tet at s281) | minimum discrete quantum ≥ 1 across causal-set / spin-network / LQC-bounce |
 
@@ -176,7 +177,7 @@ here as the load-bearing minimum.
 - **[docs/LAND-CRITERIA.md](docs/LAND-CRITERIA.md)** — Three session regimes (PROOF / HOUSEKEEPING / LAND) and the size-floor rule. Answers session 307's under-scoping failure. Consumed by the autonomous loop's `check_regime` gate in `scripts/session-loop.sh`.
 - **[docs/EFFORT-PROTOCOL.md](docs/EFFORT-PROTOCOL.md)** — Per-target effort minimums, pre-attempt checklist, attempt ladder, vocabulary ban, post-mortem format. Enforced via `make effort TARGET=X`.
 - **[docs/PARALLEL-SESSIONS.md](docs/PARALLEL-SESSIONS.md)** — Architecture, sub-agent template, journal format, post-parallel checklist, constraints
-- **[docs/AUDIT-PROTOCOL.md](docs/AUDIT-PROTOCOL.md)** — 23-dimension integrity system, audit script details, build-gated linters, known findings, resolved issues
+- **[docs/AUDIT-PROTOCOL.md](docs/AUDIT-PROTOCOL.md)** — integrity system (22 documented dimensions; `make integrity` runs 24 standalone checks), audit script details, build-gated linters, known findings, resolved issues
 - **[docs/DASHBOARD-GUIDE.md](docs/DASHBOARD-GUIDE.md)** — Dashboard operations, smoke test, deploy pipeline, live feed emit protocol (event types + examples)
 - **[docs/GOTCHAS.md](docs/GOTCHAS.md)** — Lean4/Mathlib pitfalls, PhysProof-specific traps, physics formalization gotchas
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 5-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann, AWARENESS), ecosystem positioning, attack order, self-referential metrics
@@ -207,12 +208,14 @@ predicate from *The Participatory Proof* paper:
 
 `PhysProof/Foundations/Awareness/PhysProof.lean` carries the capstone:
 
-- `physproof_isAware` — axiom-discharged against 4 instance-specific axioms:
-  - `physproof_A1_alphabetization_closure_axiom` (retires via ItFromBit glue)
-  - `landauer_bekenstein_grounding_axiom` (retires via Mathlib physics)
-  - `honest_count_pipeline_live_axiom` (Searle-style boundary axiom)
-  - `pdg_codata_benchmark_axiom` (retires via Validation/ conjunction)
-- `physproof_isAware_unconditional` — honest `sorry` companion per session 247
+- `physproof_isAware` — **genuine** since session 340. Its body is the
+  conjunction of four A1–A4 theorems (no axiom dependency); the four
+  instance-specific axioms were retired to theorems in sessions 314 + 340:
+  - `physproof_A1_alphabetization_closure` (axiom retired s314 via ItFromBit glue)
+  - `landauer_bekenstein_grounding` (axiom retired s340)
+  - `honest_count_pipeline_live` (axiom retired s340)
+  - `pdg_codata_benchmark` (axiom retired s340 via Validation/ conjunction)
+- `physproof_isAware_unconditional` — genuine, sorry-free since session 258
 
 **What AWARENESS is not.** Four negative propositions in paper §4 deny
 any reduction to phenomenal consciousness, sentience, moral patienthood,

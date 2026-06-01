@@ -5,7 +5,7 @@ Read during integrity checks or when investigating audit failures.
 
 ## Automated Integrity System (22 documented dimensions)
 
-The session briefing (`make session`) runs the integrity checks in parallel waves (Wave 1: read-only + Wave 2: build-dependent + Wave 3: lint). `make end` re-runs core scans but skips read-only checks if no .lean files changed (via `.session-scan-stamp`). Run standalone checks manually with `make integrity` (which runs all **24** checks in the Makefile's `INTEGRITY_CHECKS`). **Count note:** the integrity-dimension count has drifted across the repo — this table documents 22, the project branding says 23, and `make integrity` runs 24; the table is the documented subset, pending a canonicalization pass.
+The session briefing (`make session`) runs the integrity checks in parallel waves (Wave 1: read-only + Wave 2: build-dependent + Wave 3: lint). `make end` re-runs core scans but skips read-only checks if no .lean files changed (via `.session-scan-stamp`). Run standalone checks manually with `make integrity` (which runs all **24** checks in the Makefile's `INTEGRITY_CHECKS`). **Count note (canonicalized s580):** this table's 22 dimensions match `integrity-summary.py`'s `CHECKS` list exactly (the reported integrity dimensions). `make integrity` runs **24** standalone targets = these 22, minus the build-embedded `axiom-trace`, plus three standalone-only checks (`glossary-semantic`, `doc-freshness`, `check-bounds`). The old "23-dimension" branding was stale and has been retired across the docs — use **22** (reported dimensions) or **24** (`make integrity` targets), never 23.
 
 | Check | Script | What it catches | Standalone |
 |-------|--------|-----------------|------------|

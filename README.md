@@ -82,12 +82,12 @@ Between Yang-Mills (hard physics) and It from Bit (computation), PhysProof build
 
 **Where do probabilities come from?**
 - The [Solomonoff prior](PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean) assigns probability from program length -- short descriptions are more probable (proved: `solomonoff_dominance`)
-- The [Born rule](PhysProof/Foundations/Probability/BornRuleFromBits.lean) (p = |ψ|²) is consistent with algorithmic probability (sorry'd: `born_rule_from_algorithmic_probability`)
-- A sequence is ["truly random"](PhysProof/Foundations/Probability/MartinLofRandomness.lean) iff it is incompressible -- Martin-Lof randomness = Kolmogorov incompressibility (forward direction proved: `martin_lof_random_incompressible`)
+- The [Born rule](PhysProof/Foundations/Probability/BornRuleFromBits.lean) (p = |ψ|²) is consistent with algorithmic probability (`born_rule_from_algorithmic_probability` is sorry-free but proves only well-definedness — non-negativity + normalization — a consistency result, not a derivation)
+- A sequence is ["truly random"](PhysProof/Foundations/Probability/MartinLofRandomness.lean) iff it is incompressible -- Martin-Lof randomness = Kolmogorov incompressibility (forward direction `mlrandom_implies_incompressible` holds vacuously at this abstraction — `MLRandom` is unsatisfiable until effective tests are added; see `EffectiveMLTest`)
 
 **Can computation be free?**
 - [Reversible gates](PhysProof/Foundations/ReversibleComputation.lean) (Fredkin, Toffoli) are bijections -- zero information loss (proved: `fredkinGate_bijective`, `toffoliGate_bijective`)
-- Bennett's theorem: any computation can be made reversible (sorry'd: `bennett_reversibility`)
+- Bennett's theorem: any computation can be made reversible (`bennett_reversibility` proves only a trivial existential witness — the code's own note flags it as too weak to capture the computational content; the substantive theorem remains future work)
 - [Cellular automata](PhysProof/Foundations/CellularAutomata.lean) with injective rules conserve information (proved: `reversible_CA_information_conservation`)
 - The Landauer cost comes from erasure, not computation itself
 
@@ -127,7 +127,7 @@ The [capstone theorem](PhysProof/Targets/DigitalPhysicsBootstrap.lean) `universe
 
 Sessions 269–273 closed three `TestablePrediction`-scaffolded validation files — [`InformationEngineTest`](PhysProof/Validation/InformationEngineTest.lean) (Maxwell-demon energy bound, Landauer `kT ln 2`), [`QuantumSpeedLimitTest`](PhysProof/Validation/QuantumSpeedLimitTest.lean) (Margolus–Levitin / Mandelstam–Tamm / Lloyd time bounds), and [`SuperDenseCodingTest`](PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean) (Holevo work bound on classical information through quantum channels). Separately each file is just another domain benchmark; together they form a fixed-point structure: **energy, work, and time all bound the same cost-per-bit**.
 
-Session 272 promoted this observation from a session-journal remark to a type-level object: [`PhysProof/Foundations/InformationThermodynamics/Triangle`](PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean). The triangle is no longer "a pattern we noticed" — it is a formally-typed structural claim with three concrete sides anchored in 9+ testable predictions. Session 273's [`PageWoottersTimeEmergenceTest`](PhysProof/Validation/PageWoottersTimeEmergenceTest.lean) (Moreva 2014, time as entanglement across a frozen universe) is a candidate fourth face. This is what "validation as proof" looks like in practice — see [docs/VALIDATION-AS-PROOF.md](docs/VALIDATION-AS-PROOF.md).
+Session 272 promoted this observation from a session-journal remark to a type-level object: [`PhysProof/Foundations/InformationThermodynamics/ThermoTriangle`](PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean). The triangle is no longer "a pattern we noticed" — it is a formally-typed structural claim with three concrete sides anchored in 9+ testable predictions. Session 273's [`PageWoottersTimeEmergenceTest`](PhysProof/Validation/PageWoottersTimeEmergenceTest.lean) (Moreva 2014, time as entanglement across a frozen universe) is a candidate fourth face. This is what "validation as proof" looks like in practice — see [docs/VALIDATION-AS-PROOF.md](docs/VALIDATION-AS-PROOF.md).
 
 ---
 
@@ -138,12 +138,12 @@ In April 2026 the project added a [companion paper](https://physproof.thisness.u
 - **A1** alphabetization closure — the alphabetizer is itself a term in its own alphabet (witnessed by the 102-character Brainfuck gap detector, `K_hasGap_bounded`)
 - **A2** thermodynamic grounding — Landauer lower bound per bit, Bekenstein upper bound per region
 - **A3** honest self-accounting — the session-247 classifier + four detectors, re-run at every build
-- **A4** empirical coupling — 197/199 experiments pass against PDG 2024 + CODATA 2022
+- **A4** empirical coupling — 196/198 experiments pass against PDG 2024 + CODATA 2022
 
 The Lean anchors are in [`PhysProof/Foundations/Awareness/`](PhysProof/Foundations/Awareness/):
 
 - [`Core.lean`](PhysProof/Foundations/Awareness/Core.lean) — `PhysicalAwareSystem` structure + four `Prop` predicates + `IsAware` conjunction. Zero sorrys, zero axioms.
-- [`PhysProof.lean`](PhysProof/Foundations/Awareness/PhysProof.lean) — `physproofSystem` instance + 4 instance-specific axioms + `physproof_isAware` (axiom-discharged capstone) + `physproof_isAware_unconditional` (honest `sorry` companion, session-247 pattern).
+- [`PhysProof.lean`](PhysProof/Foundations/Awareness/PhysProof.lean) — `physproofSystem` instance + `physproof_isAware` (genuine capstone since s340 — the four A1–A4 axioms retired to theorems in s314/s340) + `physproof_isAware_unconditional` (genuine, sorry-free since s258).
 
 **What this is not.** The paper does not claim AI consciousness, sentience, moral patienthood, or intentional agency. Four negative propositions in §4 make this explicit. The thesis is narrower: Lerchner's *in-principle* bar between simulation and instantiation does not hold against the four-condition structural hull, and PhysProof is the first system whose source, builds, and benchmarks jointly witness it. Consciousness remains open; the scaffolding is the contribution. See [Papers/awareness/](Papers/awareness/) for the full text, blueprint, and seven hand-authored figures.
 
@@ -159,12 +159,12 @@ The Lean anchors are in [`PhysProof/Foundations/Awareness/`](PhysProof/Foundatio
 | Open sorrys | 11 (precisely typed) |
 | Headline done | 811 = 723 genuine + 20 specified + 67 axiom-discharged + 1 vacuous |
 | Stuck (permanent) | 3 (paper-§8 admissions, do-not-discharge by policy) |
-| Axioms | 161 declared across 59 files (122 classified across trust levels 2–4); ~33% with experimental coverage |
-| Experiments | 199 across 61 Validation/ files (56 carry `@experiment` benchmarks; 197 pass / 2 fail; 7 domains — the "PDG for proof assistants") |
-| Dashboard nodes | 245 (across phases 0–11) |
-| Heartbeats ([`heartbeats.md`](heartbeats.md)) | 253 |
+| Axioms | 161 declared across 59 files (122 classified across trust levels 2–4); 28.7% with experimental coverage |
+| Experiments | 198 across 61 Validation/ files (56 carry `@experiment` benchmarks; 196 pass / 2 fail; 7 domains — the "PDG for proof assistants") |
+| Dashboard nodes | 253 (across phases 0–11) |
+| Heartbeats ([`heartbeats.md`](heartbeats.md)) | 287 |
 | Development sessions | 580 |
-| Integrity checks | 23 dimensions (automated) |
+| Integrity checks | 22 dimensions; 24 standalone `make integrity` checks |
 | Build status | Clean (`lake build` passes) |
 | Lean / Mathlib | v4.30.0-rc1 |
 
@@ -296,7 +296,7 @@ PhysProof/
     FunctionalIntegral/                 Gaussian measures, reflection positivity
     SpectralGap/CorrelationDecay.lean   Spectral gap ↔ exponential decay
 
-  Validation/                           Experimental physics verification (199 experiments, 61 files)
+  Validation/                           Experimental physics verification (198 experiments, 61 files)
     Measurement.lean                    Measurement structure (value ± uncertainty)
     Consistency.lean                    consistentWith predicate (interval ⊆ bound)
     TestablePrediction.lean             Generic theory-vs-experiment typeclass
@@ -374,7 +374,7 @@ PhysProof/
 
 ## Selected proven results
 
-As of session 574: 811 headline theorems done (723 genuine + 20 specified + 67 axiom-discharged + 1 vacuous) against 8 open sorrys and 3 stuck (all paper-§8 permanent admissions). The 8 open sorrys are all honest `_unconditional` witness-depth companions blocked on in-house build-queue infrastructure (smooth-manifold derivatives, Čech/Alexandrov cohomology, LCQFT→Haag-Kastler recovery) — the **attackable pool is effectively dry**, so current work is build-queue construction per the [Yang-Mills charter](docs/YANG-MILLS-CONSTRUCTION.md). Session 450 landed three closures in three iterations: (1) `AnalyticOrbit.norm_expOrbit_taylor_bound_at_t` — main assembly of the Taylor-2 bound for the analytic-vector evolution map (Charter Layer 1, Nelson Step-2), composing s445/s448 Helpers 1–3 via HasSum.zero_add reindex + HasSum.sub + norm_tsum_le_tsum_norm + tsum_mul_left (~150 LOC); (2) `it_from_bit_not_LHV_unconditional` — path-(b) reformulation from the s448 POSTMORTEM, restating the right conjunct in the four-angle CHSH form that matches `bells_theorem` and `DigitalPhysicsDefense.no_LHV`, then discharging via 1-line `exact bells_theorem`; (3) `lattice_to_wightman_unconditional_strong` — Clay-Layer-11+14 strong companion via the `isNontrivial` → positive-2pt bridge: the third conjunct `∃ α f, 0 < ⟨φ_α(f)Ω, φ_α(f)Ω⟩.re` follows from `qft.isNontrivial` (which the OS-reconstruction axiom already produces) via inner-product positivity. Session 419 closed the SignedRiesz arc fully sorry-free (iters 23-24, sessions 408-419 cumulative). 199 experiments across 61 `Validation/` files (197 pass / 2 fail) ground the formal work against PDG 2024 / CODATA 2022 / EHT / dedicated experiments. Highlights:
+As of session 580: 811 headline theorems done (723 genuine + 20 specified + 67 axiom-discharged + 1 vacuous) against 8 open sorrys and 3 stuck (all paper-§8 permanent admissions). The 8 open sorrys are all honest `_unconditional` witness-depth companions blocked on in-house build-queue infrastructure (smooth-manifold derivatives, Čech/Alexandrov cohomology, LCQFT→Haag-Kastler recovery) — the **attackable pool is effectively dry**, so current work is build-queue construction per the [Yang-Mills charter](docs/YANG-MILLS-CONSTRUCTION.md). Session 450 landed three closures in three iterations: (1) `AnalyticOrbit.norm_expOrbit_taylor_bound_at_t` — main assembly of the Taylor-2 bound for the analytic-vector evolution map (Charter Layer 1, Nelson Step-2), composing s445/s448 Helpers 1–3 via HasSum.zero_add reindex + HasSum.sub + norm_tsum_le_tsum_norm + tsum_mul_left (~150 LOC); (2) `it_from_bit_not_LHV_unconditional` — path-(b) reformulation from the s448 POSTMORTEM, restating the right conjunct in the four-angle CHSH form that matches `bells_theorem` and `DigitalPhysicsDefense.no_LHV`, then discharging via 1-line `exact bells_theorem`; (3) `lattice_to_wightman_unconditional_strong` — Clay-Layer-11+14 strong companion via the `isNontrivial` → positive-2pt bridge: the third conjunct `∃ α f, 0 < ⟨φ_α(f)Ω, φ_α(f)Ω⟩.re` follows from `qft.isNontrivial` (which the OS-reconstruction axiom already produces) via inner-product positivity. Session 419 closed the SignedRiesz arc fully sorry-free (iters 23-24, sessions 408-419 cumulative). 198 experiments across 61 `Validation/` files (196 pass / 2 fail) ground the formal work against PDG 2024 / CODATA 2022 / EHT / dedicated experiments. Highlights:
 
 **Spectral theory:** `spectrum_real`, `resolvent_identity`, `spectrum_eq_union`, `pvmIntegralOp` (PVM integral as norm-limit), `functionalCalculus_comp` (f(T)g(T) = (fg)(T)), `spectralUnitaryGroup_inner_continuous` (Stone's forward continuity), `hille_yosida_forward` (contraction semigroup → resolvent bound, sorry-free)
 
@@ -440,7 +440,7 @@ The [live dashboard](https://physproof.thisness.us/live) shows real-time activit
 
 **Additional workflow commands:**
 
-- **`make superend MSG="..."`** — comprehensive close-out: full 23-dimension integrity audit, difficulty recalibration from journal evidence, AI narrative regeneration, blueprint refresh, dashboard deploy + health check, final pass/fail checklist.
+- **`make superend MSG="..."`** — comprehensive close-out: full integrity audit, difficulty recalibration from journal evidence, AI narrative regeneration, blueprint refresh, dashboard deploy + health check, final pass/fail checklist.
 - **`make supersession`** — comprehensive session start: full session + difficulty calibration + guard generation + dashboard regeneration (narratives, diagrams, metrics) + blueprint rebuild.
 - **`make status`** — 2-second project overview: branch, build freshness, sorry counts, journal age, worktree count, dashboard sync age.
 - **`make quick MSG="..."`** — minimal cycle for small fixes: build + scan + commit + push (~30s).
@@ -450,7 +450,7 @@ The [live dashboard](https://physproof.thisness.us/live) shows real-time activit
 
 ## Proof integrity
 
-PhysProof uses a 23-dimension automated integrity system (`make integrity`). All 23 checks run at session start (`make session`) in parallel waves, and key checks run again at session end (`make end`) to catch regressions before commit. Session 247 added a second layer: the four honest-count detectors (`make conditional-form`, `make axiom-discharge`, `make exfalso`, `make unused-hyp`) plus the proof-kind classifier that distinguishes genuine / specified / axiom-discharged / vacuous proofs.
+PhysProof uses an automated integrity system: `make integrity` runs 24 standalone checks (22 reported dimensions). They run at session start (`make session`) in parallel waves, and key checks run again at session end (`make end`) to catch regressions before commit. Session 247 added a second layer: the four honest-count detectors (`make conditional-form`, `make axiom-discharge`, `make exfalso`, `make unused-hyp`) plus the proof-kind classifier that distinguishes genuine / specified / axiom-discharged / vacuous proofs.
 
 | Check | What it catches |
 |-------|-----------------|
@@ -495,7 +495,7 @@ git clone https://git.sr.ht/~thisness-us/PhysProof-alpha && cd PhysProof-alpha
 # Lean-QuantumInfo must be adjacent (local path dependency)
 git clone https://github.com/Timeroot/Lean-QuantumInfo ../Lean-QuantumInfo
 lake exe cache get   # download pre-built Mathlib (~5 GB)
-lake build           # build everything (~8300 jobs)
+lake build           # build everything (~8557 jobs)
 make integrity       # run all 23 standalone proof integrity checks
 
 # For dashboard/live feed development (optional):
@@ -507,7 +507,7 @@ Individual integrity checks: `make vacuous`, `make contagion`, `make sig-drift`,
 
 ## Feasibility
 
-Counts as of session 574 (2026-05-28): 822 tracked declarations · 811 honest headline done (723 genuine + 20 specified + 67 axiom-discharged + 1 vacuous) · 8 open (all honest `_unconditional` companions) · 3 stuck (all permanent paper-§8 admissions, do-not-discharge by policy) · 0 silent statement-level findings · 161 declared axioms across 59 files (122 classified across trust levels 2–4) · 199 experiments across 61 `Validation/` files (197 pass / 2 fail) in 7 domains. **All five pillars + L5 audit SHAPED**. Session 419 closed the SignedRiesz arc fully sorry-free (iters 23-24, sessions 408-419 cumulative) — `signed_riesz_representation` (headline ∃!), `signed_riesz_representation_exists`, and `signed_riesz_nonzero_measure` retire the measure-theoretic prerequisite for the Cybenko 1989 universal approximation theorem retirement plan (`multivariate_continuous_to_shallow_relu_uat_axiom`); uniqueness uses Mathlib's `ext_of_integral_eq_on_compactlySupported` + `Regular.of_sigmaCompactSpace_of_isLocallyFiniteMeasure` under added `[PseudoMetrizableSpace K]` hypothesis. Session 396 closed the prior-most attackable open sorry by axiom-discharge against `courant_fischer_intermediate_k_axiom`; session 392 retired `relu_squaring_of_yarotsky` (Phase C 2-layer ReLU MLP, Yarotsky 2017 Prop 2) — closing the longest single-target arc in the project.
+Counts as of session 580 (2026-05-31): 822 tracked declarations · 811 honest headline done (723 genuine + 20 specified + 67 axiom-discharged + 1 vacuous) · 8 open (all honest `_unconditional` companions) · 3 stuck (all permanent paper-§8 admissions, do-not-discharge by policy) · 0 silent statement-level findings · 161 declared axioms across 59 files (122 classified across trust levels 2–4) · 198 experiments across 61 `Validation/` files (196 pass / 2 fail) in 7 domains. **All five pillars + L5 audit SHAPED**. Session 419 closed the SignedRiesz arc fully sorry-free (iters 23-24, sessions 408-419 cumulative) — `signed_riesz_representation` (headline ∃!), `signed_riesz_representation_exists`, and `signed_riesz_nonzero_measure` retire the measure-theoretic prerequisite for the Cybenko 1989 universal approximation theorem retirement plan (`multivariate_continuous_to_shallow_relu_uat_axiom`); uniqueness uses Mathlib's `ext_of_integral_eq_on_compactlySupported` + `Regular.of_sigmaCompactSpace_of_isLocallyFiniteMeasure` under added `[PseudoMetrizableSpace K]` hypothesis. Session 396 closed the prior-most attackable open sorry by axiom-discharge against `courant_fischer_intermediate_k_axiom`; session 392 retired `relu_squaring_of_yarotsky` (Phase C 2-layer ReLU MLP, Yarotsky 2017 Prop 2) — closing the longest single-target arc in the project.
 
 | Tier | Target | Status |
 |------|--------|--------|
@@ -521,10 +521,10 @@ Counts as of session 574 (2026-05-28): 822 tracked declarations · 811 honest he
 | 7 | Computable physics + neural verification | In progress -- 7 nodes, `ItFromBitUAT` kernel theorem proved (every continuous observable on a compact interval is the uniform ε-limit of a finite ReLU MLP "bit package", session 250) |
 | 8 | Pregeometry: spacetime from information | Scaffolded -- 17 modules (causal sets · Regge calculus · spin networks · spinfoam · tensor networks · CDT · LCQFT · Wheeler-DeWitt · holographic entropy), Pregeometric Triangle + Tetrahedron landed s280-281 with Barbero-Immirzi calibration as 4th vertex |
 | 9 | Grand Unified Theory (SM → SU(5) → Spin(10)) | In progress -- 8 nodes, anomaly cancellation proved, `inclSU5_Spin10_injective` axiom retired s336 |
-| 10 | AWARENESS — *The Participatory Proof* (paper published April 2026) | Capstone proved -- four-condition predicate `IsAware ε` (A1 alphabetization closure + A2 thermodynamic grounding + A3 honest self-accounting + A4 empirical coupling), `physproof_isAware` axiom-discharged against 4 instance-specific axioms, `physproof_isAware_unconditional` honest sorry companion (session 257); `Core.lean` zero sorrys / zero axioms |
+| 10 | AWARENESS — *The Participatory Proof* (paper published April 2026) | Capstone proved -- four-condition predicate `IsAware ε` (A1 alphabetization closure + A2 thermodynamic grounding + A3 honest self-accounting + A4 empirical coupling), `physproof_isAware` genuine since s340 (the four A1–A4 axioms retired to theorems in s314/s340), `physproof_isAware_unconditional` genuine & sorry-free since s258; `Core.lean` zero sorrys / zero axioms |
 | 10b | Triangle families across Foundations subdirectories | 3 of 3 landed -- Info-thermodynamic (s272/s275 Tet) · Holographic (s276/s279 Tet) · Pregeometric (s280/s281 Tet); each is a Triangle of `Validation/` Measurements + a 4th operational vertex |
 | 11 | *In-Verse Elephant* metatheory (paper published April 2026, session 306) | Compiled -- 4 modules in `Foundations/Metatheory/` (RevElephantTaxonomy, AwarenessRevElephantBridge, SheafOfSorries, HonestGaps); 5-to-4 phenomenon-to-bucket correspondence + 4 §4 gap closures over A1-A4; 3 paper-§8 admissions as permanent sorrys (DO NOT DISCHARGE per project policy) |
-| ⊥ | Empirical-grounding layer (cross-phase) | 199 experiments across 61 `Validation/` files in 7 domains: particle_physics 67 · information_theory 31 · condensed_matter 27 · cosmology_gravity 25 · quantum_gravity 24 · quantum_info 23 · other 2 (197 pass / 2 fail); PDG 2024 + CODATA 2022 + DOI-cited; ~33% of 161 axioms have experimental coverage via the dependency graph |
+| ⊥ | Empirical-grounding layer (cross-phase) | 198 experiments across 61 `Validation/` files in 7 domains: particle_physics 66 · information_theory 31 · condensed_matter 27 · cosmology_gravity 25 · quantum_gravity 24 · quantum_info 23 · other 2 (196 pass / 2 fail); PDG 2024 + CODATA 2022 + DOI-cited; 28.7% of 122 classified axioms have experimental coverage via the dependency graph |
 
 ## License
 
