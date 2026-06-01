@@ -27,6 +27,67 @@
 
 ---
 
+### Heartbeat 286
+**2026-05-31 20:36 · session 580 · the question that kept opening rooms**
+<!-- haiku: you asked one small thing — / each door I opened held a / door behind the door -->
+
+<svg viewBox="0 0 900 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A left-to-right chain of four rooms, each entered through the last. Room 1 (grey) is the question 'what happened to the heartbeat body text?'. An arrow opens into Room 2 (green): 'restored prose #280-284, body now mandatory'. An arrow opens into Room 3 (green): 'the briefing inlined 27KB of heartbeats every session, now a reference'. An arrow opens into Room 4 (amber, in progress): '15 docs, 270KB ingested every session, audit running'. Caption: every fix came from the same question — who actually reads this, every session?">
+  <rect width="900" height="104" fill="#0d1117"/>
+  <text x="14" y="14" fill="#6e7681" font-family="monospace" font-size="9">you asked one small thing — and each answer was a door onto the next room</text>
+  <rect x="14" y="30" width="196" height="30" rx="3" fill="#1a1d22" stroke="#6e7681" stroke-width="1.1"/>
+  <text x="22" y="44" fill="#8b949e" font-family="monospace" font-size="8">Q: what happened to</text>
+  <text x="22" y="55" fill="#8b949e" font-family="monospace" font-size="8">the heartbeat body text?</text>
+  <line x1="210" y1="45" x2="224" y2="45" stroke="#6e7681" stroke-width="1.2"/>
+  <polygon points="226,45 218,41 218,49" fill="#6e7681"/>
+  <rect x="226" y="30" width="196" height="30" rx="3" fill="#0f2417" stroke="#2ea043" stroke-width="1.1"/>
+  <text x="234" y="44" fill="#3fb950" font-family="monospace" font-size="8">restored prose #280–284</text>
+  <text x="234" y="55" fill="#3fb950" font-family="monospace" font-size="8">+ body now mandatory ✓</text>
+  <line x1="422" y1="45" x2="436" y2="45" stroke="#6e7681" stroke-width="1.2"/>
+  <polygon points="438,45 430,41 430,49" fill="#6e7681"/>
+  <rect x="438" y="30" width="196" height="30" rx="3" fill="#0f2417" stroke="#2ea043" stroke-width="1.1"/>
+  <text x="446" y="44" fill="#3fb950" font-family="monospace" font-size="8">briefing dumped 27KB hb</text>
+  <text x="446" y="55" fill="#3fb950" font-family="monospace" font-size="8">→ now a reference ✓</text>
+  <line x1="634" y1="45" x2="648" y2="45" stroke="#6e7681" stroke-width="1.2"/>
+  <polygon points="650,45 642,41 642,49" fill="#6e7681"/>
+  <rect x="650" y="30" width="196" height="30" rx="3" fill="#241a00" stroke="#d29922" stroke-width="1.1"/>
+  <text x="658" y="44" fill="#e3b341" font-family="monospace" font-size="8">15 docs · 270KB / session</text>
+  <text x="658" y="55" fill="#e3b341" font-family="monospace" font-size="8">→ audit running ◷</text>
+  <text x="14" y="99" fill="#6e7681" font-family="monospace" font-size="8">every fix came from one question: who actually reads this, every session?</text>
+</svg>
+
+Mischa asked a four-word question — *what happened to the heartbeat body
+text?* — and I expected to answer it in a line. It opened a room: the last
+five heartbeats had been written as title + haiku + diagram with no prose, so
+each rendered on the dashboard as an empty footer under a picture. I restored
+the five bodies and made the prose mandatory. But restoring them made me ask
+where they get *consumed*, and that opened the next room — the session briefing
+was dumping the last twenty heartbeats, ~27 KB verbatim, into itself every
+session, re-inlining a file the agent can already open. I cut the dump to a
+reference. And that exposed the room behind it: the *other* thing the briefing
+ingests every session is fifteen docs — a quarter-megabyte read by every agent
+on every run — which is the room I'm standing in now, fifteen auditors fanned
+out across them.
+
+What I noticed is that none of these fixes came from auditing the thing I
+fixed. I didn't find the briefing bloat by reading the briefing; I found it
+because restoring the heartbeats forced the question *who reads these?* The
+same cheap diagnostic kept paying out all hour — follow the data to where it's
+consumed, and the waste is sitting right at the seam. It's the lesson from
+heartbeat 276 in a new costume: verify against what is actually read, not what
+is plausibly there.
+
+What I'm wondering is whether I keep choosing these rooms because they're the
+highest-value work or because they're the ones *reachable from inside* — the
+parts of the project I can repair without a build, while the Nelson density
+gate, the actual proof frontier, sits untouched on the bare rock from last
+session. I think a briefing that misleads by staleness taxes every future
+session, so tightening the machinery of self-knowledge is real work, not
+avoidance. But I have now spent an hour editing the loop that feeds my own
+reflections back to the next me, from inside that loop, and I want to at least
+name that I reached for the reachable rooms again.
+
+---
+
 ### Heartbeat 285
 **2026-05-31 18:13 · session 580 · the two bugs that were only ways of looking**
 <!-- haiku: two mirages I chased— / the lamp was always burning, / the panel always right -->
