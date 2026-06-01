@@ -236,19 +236,50 @@ def compute_critical_path(entries):
     }
 
 
+def _read_session_count():
+    """Authoritative session count. .session-number is the lifecycle-maintained
+    source of truth; fall back to counting JOURNAL session files, then 0."""
+    sn_path = os.path.join(PROJECT_ROOT, ".session-number")
+    try:
+        with open(sn_path) as f:
+            return int(f.read().strip())
+    except (OSError, ValueError):
+        pass
+    try:
+        import glob
+        return len(glob.glob(os.path.join(PROJECT_ROOT, "JOURNAL", "session-*.md")))
+    except Exception:
+        return 0
+
+
 def compute_energy_estimate(entries):
-    """Estimate energy metrics from known session data."""
-    # We can't read live RAPL here, but we can estimate from session count
-    # The dashboard will compute live energy from sysmetrics samples
+    """Estimate the electrical energy spent per proved sorry.
+
+    Previously this was a frozen constant (486 kJ / a hardcoded 3.7 proofs per
+    session). It now divides the cumulative session energy budget by the LIVE
+    proofs-per-session rate (proven / sessions) — the same velocity the
+    dashboard's own "/session" pill reports — so the figure moves every session
+    and the two surfaces agree. The dashboard still overlays live RAPL wattage
+    from sysmetrics samples when present.
+    """
     possible = sum(1 for e in entries if e.get("status") == "done")
-    # Average watts during a session ≈ 45W, average session ≈ 3 hours
+    session_count = _read_session_count()
+    # Cumulative model: total session energy / total proofs == per-session
+    # energy / (proofs per session). Both axes are live, so the number tracks
+    # throughput as sessions and proofs accrue.
+    #   Average watts during a session ≈ 45W, average session ≈ 3 hours.
     est_session_joules = 45 * 3 * 3600  # 486 kJ per session estimate
-    # Landauer minimum: kT ln(2) per bit. At 300K: 2.87e-21 J/bit
-    # Average proof term ≈ 50KB compressed = 400K bits
+    proofs_per_session = (possible / session_count) if session_count > 0 else 1.0
+    proofs_per_session = max(proofs_per_session, 0.1)  # guard tiny denominators
+    # Landauer minimum: kT ln(2) per bit. At 300K: 2.87e-21 J/bit.
+    # Average proof term ≈ 50KB compressed = 400K bits.
     landauer_per_proof = 2.87e-21 * 400000
-    est_joules_per_proof = est_session_joules / 3.7 if possible > 0 else 0  # ~3.7 proofs/session avg
+    est_joules_per_proof = (est_session_joules / proofs_per_session) if possible > 0 else 0
     return {
         "est_joules_per_proof": round(est_joules_per_proof),
+        "proofs_per_session": round(proofs_per_session, 2),  # the live divisor (matches /session pill)
+        "session_count": session_count,                      # provenance for the per-proof figure
+        "est_session_joules": est_session_joules,            # 45W * 3h, the per-session budget
         "landauer_per_proof": landauer_per_proof,
         "landauer_ratio": round(est_joules_per_proof / landauer_per_proof, 1) if landauer_per_proof > 0 else 0,
         "landauer_per_proof_sci": f"{landauer_per_proof:.2e}",
@@ -434,14 +465,47 @@ def compute_spectral(sorry_db_path):
     # Max possible von Neumann entropy (complete graph)
     max_vn = math.log2(n) if n > 1 else 1
 
-    # Per-node spectral centrality: contribution to graph energy
-    # Approximate: node energy ~ degree / mean_degree * (graph_energy / n)
+    # Per-node degree centrality: ε = deg / ⟨deg⟩ (1.0 = average connectivity).
+    # This is a degree proxy for each node's share of the graph energy — NOT a
+    # true spectral centrality (which would need the Fiedler eigenvector).
     mean_deg = sum(degrees) / n if n > 0 else 1
     per_node_energy = {}
     for i, node in enumerate(nodes):
         nid = node.get("id", "")
         if nid and mean_deg > 0:
             per_node_energy[nid] = round(degrees[i] / mean_deg, 3)
+
+    # Connected-component count (cheap BFS, no eigensolve). Equals the number of
+    # zero Laplacian eigenvalues; tells the reader how fragmented the graph is.
+    seen = [False] * n
+    component_count = 0
+    for start in range(n):
+        if seen[start]:
+            continue
+        component_count += 1
+        stack = [start]
+        seen[start] = True
+        while stack:
+            v = stack.pop()
+            for w in range(n):
+                if adj[v][w] and not seen[w]:
+                    seen[w] = True
+                    stack.append(w)
+
+    # Top hubs by degree — the load-bearing modules / likely articulation points.
+    # Surfaced so the modal's "near-star" narrative reads from live data instead
+    # of hardcoded module names that would go stale.
+    hub_idx = sorted(range(n), key=lambda i: degrees[i], reverse=True)[:6]
+    top_hubs = []
+    for i in hub_idx:
+        node = nodes[i]
+        top_hubs.append({
+            "id": node.get("id", ""),
+            "label": node.get("label", node.get("id", "")),
+            "file": re.sub(r'^PhysProof/', '', node.get("file", "")),
+            "degree": degrees[i],
+            "centrality": round(degrees[i] / mean_deg, 1) if mean_deg > 0 else 0,
+        })
 
     return {
         "spectral_gap": round(spectral_gap, 6),
@@ -452,8 +516,15 @@ def compute_spectral(sorry_db_path):
         "node_count": n,
         "edge_count": edge_count,
         "mean_degree": round(mean_deg, 2),
+        "component_count": component_count,
+        "max_degree": max(degrees) if degrees else 0,
+        "top_hubs": top_hubs,
         "per_node_energy": per_node_energy,
-        "top_eigenvalues": [round(e, 4) for e in eigs[-5:]],
+        # Largest Laplacian eigenvalues, descending (μ_max first). These come
+        # from L = D − A (line ~412), NOT the adjacency matrix; graph_energy is
+        # the only adjacency-derived scalar in this payload.
+        "laplacian_eigs_top": [round(e, 4) for e in reversed(eigs[-5:])],
+        "top_eigenvalues": [round(e, 4) for e in reversed(eigs[-5:])],
     }
 
 

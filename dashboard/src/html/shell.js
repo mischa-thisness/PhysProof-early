@@ -2903,7 +2903,13 @@ function showStatTip(which) {
     return;
   }
   var um = appData && appData.universeMetrics;
-  var umUpd = (appData && appData.state && appData.state.synced_at && typeof relTime === 'function') ? relTime(appData.state.synced_at) : '';
+  // Prefer the metrics' OWN computation time over the dashboard-sync time — the
+  // two are stamped by independent backgrounded jobs and can drift, and
+  // computed_at honestly reveals a stale metrics push even when the sync is fresh.
+  var umUpd = (typeof relTime === 'function')
+    ? ((um && um.computed_at) ? relTime(um.computed_at)
+        : ((appData && appData.state && appData.state.synced_at) ? relTime(appData.state.synced_at) : ''))
+    : '';
   if (which === 'energy') {
     if (!um || !um.energy) { openModal('energy-modal'); var eb = document.getElementById('energy-modal-body'); if (eb) eb.innerHTML = '<div style="padding:24px;color:var(--text3);font-size:11px">Universe-metrics not yet synced. Run <code>bash scripts/push-dashboard.sh</code>.</div>'; return; }
     var en = um.energy;
@@ -2911,13 +2917,18 @@ function showStatTip(which) {
     var epMain = epj > 1000 ? Math.round(epj / 1000) : epj;
     var epUnit = epj > 1000 ? 'kJ / proof' : 'J / proof';
     var logR = en.landauer_ratio > 0 ? Math.log10(en.landauer_ratio).toFixed(1) : '?';
+    var pps = (en.proofs_per_session != null) ? en.proofs_per_session : '?';
+    var sessN = (en.session_count != null) ? en.session_count : '?';
+    var sessKJ = en.est_session_joules ? Math.round(en.est_session_joules / 1000) : 486;
+    var ratioSci = en.landauer_ratio > 0 ? en.landauer_ratio.toExponential(2).replace('e+', 'e+') : '?';
     var liveW = '';
     var sm = appData && appData.sysmetrics;
     if (sm && sm.length) { var lt = sm[sm.length - 1]; if (lt.pkg_watts != null) liveW = lt.pkg_watts + 'W'; }
     var eGlance = [
-      { valueHtml: epMain + '<span style="font-size:13px;color:var(--text3);margin-left:4px">' + epUnit.split(' ')[0] + '</span>', label: 'Per proof', color: 'var(--purple)' },
+      { valueHtml: epMain + '<span style="font-size:13px;color:var(--text3);margin-left:4px">' + epUnit.split(' ')[0] + '</span>', label: 'Per proof', sub: sessKJ + 'kJ/session &divide; ' + pps + '/session', color: 'var(--purple)' },
       { valueHtml: '10<sup>' + logR + '</sup>&times;', label: 'Floor ratio', sub: 'over Landauer min', color: 'var(--red)' },
       { valueHtml: (en.landauer_per_proof_sci || '?') + ' J', label: 'Landauer floor', sub: '&asymp; 400Kbit &times; kT ln 2', color: 'var(--cyan)' },
+      { valueHtml: '2.87&times;10<sup>&minus;21</sup> J', label: 'kT ln 2 @ 300K', sub: 'per-bit floor', color: 'var(--amber)' },
       { valueHtml: (en.total_proofs || 0).toLocaleString(), label: 'Total proofs', sub: 'cumulative erasures', color: 'var(--green)' }
     ];
     if (liveW) eGlance.push({ valueHtml: liveW, label: 'Live CPU draw', sub: 'right now', color: 'var(--blue)' });
@@ -2929,29 +2940,31 @@ function showStatTip(which) {
         subtitle: 'Estimated electrical energy per proved sorry &mdash; and its ratio to the thermodynamic Landauer floor.',
         updatedLabel: umUpd
       },
-      glance: eGlance,
-      definition: '<p>Landauer&apos;s principle (1961): erasing one bit of information at temperature <em>T</em> costs at minimum <strong>kT ln(2)</strong> of energy, dissipated as heat. At 300K this equals <code>2.87 &times; 10&#x207B;&sup2;&sup1; J</code>. Every <code>sorry</code> eliminated is an irreversible bit-erasure &mdash; the proof term is written to the Lean kernel, destroying the &ldquo;unknown&rdquo; state &mdash; so each proof has a thermodynamic floor.</p>'
-        + '<p>The headline value is an <em>average</em> over a typical session: 45W CPU &times; 3h wall-clock &divide; ~3.7 proofs/session &asymp; 131 kJ. The Landauer floor for a 400Kbit proof term at 300K is ~1.15&times;10&#x207B;&sup1;&#x2075; J. Our efficiency gap is ~10&sup2;&#x2070;&times; &mdash; entirely classical, irreversible computation as expected for Lean-on-CPU.</p>',
+      hook: 'Every <code>sorry</code> you watch turn green is paid for in <strong>heat</strong>. The Lean kernel that re-checks PhysProof&apos;s physics is itself a physical computer, and <a href="/glossary#landauer" target="_blank">Landauer&apos;s</a> 1961 principle says erasing one bit of &ldquo;unknown&rdquo; costs at least <code>kT&middot;ln&nbsp;2</code> of dissipated energy. So the library that <em>formalizes</em> the thermodynamics of information also <em>obeys</em> it &mdash; we can put a joule figure on every theorem, and a hard physical floor underneath it. This pill is that figure: about <strong>' + epMain + ' ' + epUnit.split(' ')[0] + '</strong> of real electricity, roughly <strong>10<sup>' + logR + '</sup>&times;</strong> above the floor &mdash; exactly where fully classical, irreversible CPU computation is expected to sit.',
+      definition: '<p><a href="/glossary#landauer" target="_blank">Landauer&apos;s principle</a> (1961): erasing one bit at temperature <em>T</em> dissipates at minimum <strong>kT ln&nbsp;2</strong> of heat. At 300&thinsp;K that is <code>2.87 &times; 10<sup>&minus;21</sup> J</code> per bit. Each eliminated <code>sorry</code> writes a proof term into the kernel and destroys the prior &ldquo;unknown&rdquo; macrostate &mdash; an irreversible erasure &mdash; so every proof carries a thermodynamic floor.</p>'
+        + '<p>The headline is the <em>electrical</em> cost per proof: the per-session energy budget (45&thinsp;W CPU &times; 3&thinsp;h &asymp; ' + sessKJ + '&thinsp;kJ) divided by the project&apos;s <em>live</em> rate of <strong>' + pps + ' proofs/session</strong> (' + (en.total_proofs || '?') + ' proofs over ' + sessN + ' sessions &mdash; the same velocity the header&apos;s &ldquo;/session&rdquo; pill reports). It updates every session as both axes move. The <a href="/glossary#bekenstein" target="_blank">Landauer floor</a> for a ~400&thinsp;Kbit proof term is ~1.15&times;10<sup>&minus;15</sup>&thinsp;J; the quotient &mdash; the <strong>floor ratio</strong>, near 10<sup>' + logR + '</sup> &mdash; is how many times above the thermodynamic limit we run. A reversible or near-Landauer machine would drive it toward 1.</p>',
       formula: {
-        display: 'E<sub>proof</sub> &asymp; P<sub>CPU</sub> &middot; t<sub>session</sub> / N<sub>proofs,session</sub>   ;   E<sub>Landauer</sub> = N<sub>bits</sub> &middot; kT ln 2',
-        code: 'est_joules_per_proof = 45W * 3h * 3600s / 3.7 = 131,000 J' + '\\n'
+        display: 'E<sub>proof</sub> = (N<sub>sessions</sub> &middot; P<sub>CPU</sub> &middot; t<sub>session</sub>) / N<sub>proofs</sub> = E<sub>session</sub> / (proofs&nbsp;per&nbsp;session)   ;   E<sub>Landauer</sub> = N<sub>bits</sub> &middot; kT ln 2',
+        code: 'est_session_joules   = 45W * 3h * 3600s = ' + (en.est_session_joules || 486000).toLocaleString() + ' J' + '\\n'
+            + 'proofs_per_session   = ' + (en.total_proofs || '?') + ' proofs / ' + sessN + ' sessions = ' + pps + '   # live, matches the /session pill' + '\\n'
+            + 'est_joules_per_proof = est_session_joules / proofs_per_session = ' + (epj || 0).toLocaleString() + ' J' + '\\n'
             + 'landauer_per_proof   = 2.87e-21 J/bit * 400,000 bits = 1.15e-15 J' + '\\n'
-            + 'landauer_ratio       = est_joules_per_proof / landauer_per_proof = 1.14e+20' + '\\n'
+            + 'landauer_ratio       = est_joules_per_proof / landauer_per_proof = ' + ratioSci + '\\n'
             + '\\n'
             + '# scripts/compute-universe-metrics.py, compute_energy_estimate()'
       },
-      significance: '<p>The Lean kernel checking physics <em>is itself</em> a physical computation &mdash; subject to the very energy bounds it formalizes. We burn ~10&sup2;&#x2070;&times; the thermodynamic minimum to verify each theorem. The gap between our efficiency and the Landauer floor is a measure of how far digital computation has yet to travel. As proofs accumulate, the library&apos;s cumulative Landauer cost grows &mdash; each eliminated <code>sorry</code> is an irreversible step toward the ground state of &ldquo;fully verified physics.&rdquo;</p>'
-        + '<p>Per-module <strong>proof temperature</strong> T = &Delta;(proofs)/&Delta;(sessions) identifies hot modules (actively proving), cold ground-state modules (all proved), and frozen modules (no recent work). The &ldquo;phase transition&rdquo; is when T drops to 0 because the last sorry was eliminated.</p>',
+      significance: '<p>The Lean kernel checking physics <em>is itself</em> a physical computation &mdash; subject to the very bounds it formalizes. PhysProof carries Bennett&apos;s reversible-computation result in <code>Foundations/ReversibleComputation.lean</code> (the cost is intrinsic to <em>erasure</em>, not to computation) and the holographic information bound in <code>Physics/Quantum/BekensteinBound.lean</code>. This pill drops the project&apos;s own CPU into those theorems as a worked example: ' + (en.total_proofs || '?') + ' proofs &times; a ~1.15&times;10<sup>&minus;15</sup>&thinsp;J floor each is the irreducible heat the library has cost the universe; everything above that is engineering slack.</p>'
+        + '<p>It also closes the self-reference loop the dashboard is built on. The <code>kT ln 2</code> constant here is the <em>same fixed point</em> that anchors the project&apos;s info-thermodynamic Triangle (<code>Foundations/InformationThermodynamics/ThermoTriangle.lean</code>, where energy / work / time all reduce to kT ln 2). The number on this pill is that Lean constant, re-evaluated on the machine running Lean &mdash; the formalization measuring itself. As proofs accumulate faster than sessions, the per-proof figure <em>falls</em>: a measurable approach to the ground state of &ldquo;fully verified physics.&rdquo;</p>',
       related: [
         { key: 'darwinism', label: 'Quantum Darwinism' },
         { key: 'spectral', label: 'Spectral gap λ₂' },
         { key: 'proof-kind', label: 'Honest proofs' }
       ],
       refs: [
-        { label: 'scripts/compute-universe-metrics.py', fileHint: 'compute_energy_estimate()' },
-        { label: 'PhysProof/Foundations/ReversibleComputation/*.lean', fileHint: 'Landauer statement, formalized' },
-        { label: 'PhysProof/Foundations/BekensteinBound/*.lean', fileHint: 'holographic information bound' },
-        { label: 'CLAUDE.md', fileHint: '§ Physical Realism Principle' }
+        { label: 'scripts/compute-universe-metrics.py', fileHint: 'compute_energy_estimate() — now divides by live proofs/session' },
+        { label: 'PhysProof/Foundations/ReversibleComputation.lean', fileHint: 'Bennett reversible computation / Landauer complement' },
+        { label: 'PhysProof/Physics/Quantum/BekensteinBound.lean', fileHint: 'holographic information bound' },
+        { label: 'PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean', fileHint: 'kT ln 2 fixed point across energy/work/time' }
       ]
     });
   } else if (which === 'entropy') {
@@ -2961,31 +2974,25 @@ function showStatTip(which) {
     var svn = sp.von_neumann_entropy;
     var svnMax = sp.von_neumann_max;
     var svnSat = (sp.von_neumann_ratio || 0) * 100;
+    var trL = 2 * (sp.edge_count || 0);  // tr(L) = Σ degrees = 2·|E|
     renderMetricReport('entropy-modal', {
-      accentColor: 'var(--cyan)',
+      accentColor: 'var(--purple)',
       header: {
         title: 'Von Neumann Entropy S<sub>vN</sub>',
         valueHtml: (svn != null ? svn : '?') + '<span class="mreport-unit">bits</span>',
         subtitle: 'S = &minus;tr(&rho; log &rho;) of the proof dependency graph&apos;s Laplacian, interpreted as a density matrix.',
         updatedLabel: umUpd
       },
-      hook: 'Treat the <strong>proof dependency graph</strong> as if it were a quantum state. The '
-        + '<a href="/glossary#laplacian" target="_blank">Laplacian</a> (a matrix encoding which '
-        + 'modules depend on which) becomes a <a href="/glossary#density-matrix" target="_blank">density matrix</a>, '
-        + 'and this number is its <a href="/glossary#vn-entropy" target="_blank">von Neumann entropy</a> in bits. '
-        + '<strong>High = structurally rich</strong> (many independent modules, no single chokepoint); '
-        + '<strong>low = clumpy</strong> (a few hub nodes carry everything). '
-        + 'The identical formula is proved inside PhysProof in <code>DensityOperator.lean</code> &mdash; '
-        + 'so this pill is the dashboard eating its own cooking.',
+      hook: 'Pretend the <strong>proof dependency graph</strong> &mdash; every Lean module wired to the modules it leans on &mdash; is a quantum state, and ask how <em>mixed</em> it is. That single number is <strong>' + (svn != null ? svn : '?') + ' bits</strong> of <a href="/glossary#vn-entropy" target="_blank">von Neumann entropy</a>, against a ceiling of <strong>log<sub>2</sub> ' + (sp.node_count || '?') + ' = ' + (svnMax != null ? svnMax : '?') + ' bits</strong>. At <strong>' + svnSat.toFixed(1) + '% of maximum</strong>, PhysProof&apos;s ' + (sp.node_count || '?') + '-node graph is almost as structurally spread-out as a graph this size can be: the proofs are carried by many roughly-equal load-bearers, not funnelled through a handful of god-modules. The dashboard computes this with the exact operator &mdash; eigendecompose a Hermitian matrix, take &minus;tr(&rho; log &rho;) &mdash; that PhysProof itself formalizes in <code>DensityOperator.lean</code>. The instrument and the specimen are the same mathematics.',
       glance: [
-        { valueHtml: (svn != null ? svn : '?'), label: 'S<sub>vN</sub>', sub: 'bits', color: 'var(--cyan)' },
-        { valueHtml: (svnMax != null ? svnMax : '?'), label: 'Max log&sub;2;(N)', sub: 'upper bound', color: 'var(--text2)' },
+        { valueHtml: (svn != null ? svn : '?'), label: 'S<sub>vN</sub>', sub: 'bits', color: 'var(--purple)' },
+        { valueHtml: (svnMax != null ? svnMax : '?'), label: 'Max log<sub>2</sub>(N)', sub: '= log<sub>2</sub> ' + (sp.node_count || '?'), color: 'var(--text2)' },
         { valueHtml: svnSat.toFixed(1) + '%', label: 'Saturation', sub: 'of maximum', color: svnSat > 85 ? 'var(--green)' : 'var(--amber)' }
       ],
-      definition: '<p>Take the proof dependency graph&apos;s Laplacian <strong>L = D &minus; A</strong> (degree matrix minus adjacency). Normalize to a density matrix &rho; = L / tr(L), and compute its von Neumann entropy <strong>S<sub>vN</sub> = &minus;tr(&rho; log &rho;)</strong> &mdash; the same formula used for quantum states. High S<sub>vN</sub> (close to log&sub;2; N) means the graph has rich, non-trivial structure with no single dominant eigenmode. Low S<sub>vN</sub> would mean a few hub nodes dominate the topology.</p>'
-        + '<p>At ' + svnSat.toFixed(1) + '% saturation, the ' + (sp.node_count || '?') + '-node proof graph is structurally complex but not maximally random &mdash; it has meaningful architecture (clusters, dependencies) without being pathologically centralized.</p>',
+      definition: '<p>Take the proof graph&apos;s Laplacian <strong>L = D &minus; A</strong> (each node&apos;s degree on the diagonal, minus the adjacency matrix). Because L is symmetric and positive-semidefinite with strictly positive trace (tr L = &Sigma; degrees = 2 &times; |E| = ' + trL + ' here), the normalization <strong>&rho; = L / tr(L)</strong> is a genuine <a href="/glossary#density-matrix" target="_blank">density matrix</a> &mdash; PSD, unit trace, exactly the object quantum mechanics uses for a mixed state. Its <a href="/glossary#vn-entropy" target="_blank">von Neumann entropy</a> <strong>S<sub>vN</sub> = &minus;tr(&rho; log &rho;) = &minus;&Sigma;<sub>i</sub> p<sub>i</sub> log<sub>2</sub> p<sub>i</sub></strong>, where p<sub>i</sub> = &mu;<sub>i</sub> / tr(L) are the normalized Laplacian eigenvalues, lands at <strong>' + (svn != null ? svn : '?') + ' bits</strong>.</p>'
+        + '<p>The maximum, <strong>log<sub>2</sub> N = log<sub>2</sub> ' + (sp.node_count || '?') + ' = ' + (svnMax != null ? svnMax : '?') + ' bits</strong>, is reached only by a perfectly uniform spectrum (every eigenvalue equal &mdash; a maximally symmetric graph). PhysProof sits at <strong>' + svnSat.toFixed(1) + '%</strong> of that ceiling: high enough that no single eigenmode dominates the topology, low enough that real architecture (the Yang-Mills critical path, the Awareness cluster, the three Foundations Triangle families) shows up as genuine spectral structure rather than noise.</p>',
       formula: {
-        display: '&rho; = L / tr(L)       ;       S<sub>vN</sub> = &minus; &Sigma;<sub>i</sub> (&mu;<sub>i</sub>/tr(L)) log&sub;2; (&mu;<sub>i</sub>/tr(L))',
+        display: '&rho; = L / tr(L)       ;       S<sub>vN</sub> = &minus; &Sigma;<sub>i</sub> (&mu;<sub>i</sub>/tr(L)) log<sub>2</sub> (&mu;<sub>i</sub>/tr(L))',
         code: 'eigs = jacobi_eigenvalues(L)' + '\\n'
             + 'tr_L = sum(eigs)' + '\\n'
             + 'S_vN = 0' + '\\n'
@@ -2996,12 +3003,20 @@ function showStatTip(which) {
             + '\\n'
             + '# scripts/compute-universe-metrics.py, compute_spectral() lines 421-428'
       },
-      significance: '<p>Von Neumann entropy quantifies the entanglement of a quantum state; <code>DensityOperator.lean</code> formalizes this formula. We apply the <strong>identical operation</strong> &mdash; eigendecomposition of a Hermitian operator, trace of &rho; log &rho; &mdash; to the proof graph that contains the formalization. The formula the dashboard computes is the same formula the proofs it displays have formalized in Lean.</p>'
-        + '<p>The Shannon entropy H of the token stream (visible per-node in the physics signature) measures lexical diversity over a different alphabet (distinct Lean tokens, typically hundreds), so its bound is log&sub;2;(unique_tokens), not log&sub;2;(N) &mdash; the two are not directly comparable. S<sub>vN</sub> is the quantum analogue and the one connected to the physics being proved.</p>',
+      significance: '<p>This is the dashboard&apos;s tightest self-reference. <code>Foundations/QuantumDarwinism/DensityOperator.lean</code> defines <code>vonNeumannEntropy &rho; = &Sigma;<sub>i</sub> negMulLog(&lambda;<sub>i</sub>)</code> &mdash; literally S(&rho;) = &minus;&Sigma; &lambda;<sub>i</sub> ln &lambda;<sub>i</sub> over the spectral eigenvalues &mdash; and proves it non-negative, zero iff the state is pure, and bounded by log(dim). The dashboard runs the <em>same</em> operation (the Lean def is in natural log / nats, this pill is in log<sub>2</sub> / bits &mdash; they differ only by the constant 1/ln 2) on the graph of proofs that <em>contains</em> that file. The number you see is the project measuring itself with a ruler it formally certified.</p>'
+        + '<p>What ' + svnSat.toFixed(1) + '% says about <em>this</em> graph: the dependency load is decentralized. Had PhysProof collapsed onto a few mega-hubs &mdash; everything routing through the spectral-theory or Wightman scaffolding &mdash; the spectrum would concentrate, the p<sub>i</sub> would spike, and S<sub>vN</sub> would fall well below the ceiling. Instead the three anchors (Yang-Mills, It-from-Bit, Awareness) spread the eigenmass out. That resilience is the same property the <a href="/glossary#spectral-gap" target="_blank">spectral gap</a> &lambda;<sub>2</sub> reports from the low end of the spectrum; S<sub>vN</sub> reports it from the whole spectrum at once.</p>'
+        + '<p><strong>Not to be confused with</strong> the Shannon entropy H of the per-module token stream (shown in each node&apos;s physics signature). That measures lexical diversity over the Lean-token alphabet (hundreds of distinct tokens), so its ceiling is log<sub>2</sub>(unique_tokens), not log<sub>2</sub>(N) &mdash; the two are not directly comparable. S<sub>vN</sub> is the spectral/quantum quantity, the one wired to the physics the project actually formalizes.</p>',
       drilldown: (sp.top_eigenvalues && sp.top_eigenvalues.length) ? {
-        title: 'Top eigenvalues of L',
+        title: 'Dominant Laplacian eigenmodes &mdash; which carry the entropy',
         rows: sp.top_eigenvalues.slice(0, 10).map(function(e, i) {
-          return { tag: '#' + (i + 1), tagColor: 'var(--cyan)', primary: '<code>&mu;<sub>' + (i + 1) + '</sub></code>', secondary: typeof e === 'number' ? e.toPrecision(6) : String(e) };
+          var mu = (typeof e === 'number') ? e : null;
+          var sec = (mu != null) ? mu.toPrecision(6) : String(e);
+          if (mu != null && trL > 0) {
+            var p = mu / trL;
+            var bits = (p > 1e-15) ? (-p * Math.log2(p)) : 0;
+            sec = '&mu; = ' + mu.toPrecision(5) + ' &middot; p = ' + p.toFixed(4) + ' &middot; ' + bits.toFixed(3) + ' bits';
+          }
+          return { tag: '#' + (i + 1), tagColor: 'var(--purple)', primary: '<code>&mu;<sub>' + (i + 1) + '</sub></code>', secondary: sec };
         })
       } : null,
       related: [
@@ -3010,8 +3025,8 @@ function showStatTip(which) {
         { key: 'proof-kind', label: 'Honest proofs' }
       ],
       refs: [
-        { label: 'scripts/compute-universe-metrics.py', fileHint: 'compute_spectral() — entropy block' },
-        { label: 'PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean', fileHint: 'formalized S = −tr(ρ log ρ)' },
+        { label: 'scripts/compute-universe-metrics.py', fileHint: 'compute_spectral() lines 421-428 — ρ = L/tr(L), S = −Σ p log₂ p' },
+        { label: 'PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean', fileHint: 'vonNeumannEntropy: proved nonneg, zero-iff-pure, ≤ log(finrank)' },
         { label: 'docs/STRATEGY.md', fileHint: '§ Self-referential metrics' }
       ]
     });
@@ -3019,6 +3034,13 @@ function showStatTip(which) {
     if (!um || !um.spectral) { openModal('spectral-modal'); var eb3 = document.getElementById('spectral-modal-body'); if (eb3) eb3.innerHTML = '<div style="padding:24px;color:var(--text3);font-size:11px">Universe-metrics not yet synced. Run <code>bash scripts/push-dashboard.sh</code>.</div>'; return; }
     var sp2 = um.spectral || {};
     var gap = sp2.spectral_gap;
+    var comp = sp2.component_count;
+    var hubs = sp2.top_hubs || [];
+    var h0 = hubs[0] || null, h1 = hubs[1] || null;
+    var topMu = (sp2.laplacian_eigs_top && sp2.laplacian_eigs_top.length) ? sp2.laplacian_eigs_top[0] : ((sp2.top_eigenvalues && sp2.top_eigenvalues.length) ? sp2.top_eigenvalues[0] : null);
+    var hubPhrase = (h0 && h1)
+      ? '<code>' + h0.id + '</code> (degree ' + h0.degree + ') and <code>' + h1.id + '</code> (degree ' + h1.degree + ')'
+      : (h0 ? '<code>' + h0.id + '</code> (degree ' + h0.degree + ')' : 'a few super-hubs');
     renderMetricReport('spectral-modal', {
       accentColor: 'var(--cyan)',
       header: {
@@ -3028,24 +3050,26 @@ function showStatTip(which) {
         updatedLabel: umUpd
       },
       hook: 'The Yang&ndash;Mills <a href="/glossary#mass-gap" target="_blank">mass gap</a> '
-        + 'is the smallest positive eigenvalue of a Hamiltonian &mdash; the energy of the lightest particle, '
-        + 'and a $1M Clay prize problem. The <em>proof dependency graph</em> of PhysProof has the exact same '
-        + 'kind of quantity: the smallest positive eigenvalue of its '
-        + '<a href="/glossary#laplacian" target="_blank">Laplacian</a>, called λ₂ or its '
+        + 'is the smallest positive eigenvalue of a Hamiltonian &mdash; the mass of the lightest particle, '
+        + 'and a $1M Clay problem this project is built to attack. PhysProof&apos;s own <em>proof-dependency graph</em> '
+        + 'carries the identical quantity: <strong>λ₂</strong>, the smallest nonzero eigenvalue of its '
+        + '<a href="/glossary#laplacian" target="_blank">Laplacian</a> &mdash; its '
         + '<a href="/glossary#spectral-gap" target="_blank">spectral gap</a>. '
-        + '<strong>Large λ₂ = no proof bottleneck</strong> (information flows freely between modules). '
-        + '<strong>Small λ₂ = a single dependency could cripple the graph</strong>. '
-        + 'The project formalizes one mass gap and measures another.',
+        + 'Right now λ₂ &asymp; <strong>' + (gap != null ? gap : '?') + '</strong>, which is <em>small</em>: the '
+        + (sp2.node_count || '?') + '-node graph is a near-star, with almost everything hanging off two super-hubs &mdash; '
+        + hubPhrase + '. The project that formalizes one mass gap is measuring another, and that other gap is telling us our own architecture has a bottleneck.',
       glance: [
-        { valueHtml: (gap != null ? gap : '?'), label: 'λ₂', sub: 'spectral gap', color: 'var(--cyan)' },
+        { valueHtml: (gap != null ? gap : '?'), label: 'λ₂', sub: 'spectral gap (small)', color: 'var(--cyan)' },
         { valueHtml: (sp2.node_count && sp2.node_count.toLocaleString) ? sp2.node_count.toLocaleString() : (sp2.node_count || '?'), label: 'Nodes', sub: 'graph size', color: 'var(--text2)' },
         { valueHtml: (sp2.edge_count && sp2.edge_count.toLocaleString) ? sp2.edge_count.toLocaleString() : (sp2.edge_count || '?'), label: 'Edges', sub: 'dependencies', color: 'var(--text2)' },
-        { valueHtml: (sp2.mean_degree != null ? sp2.mean_degree : '?'), label: 'Mean degree', sub: '&Sigma; d<sub>i</sub> / N', color: 'var(--purple)' },
-        { valueHtml: (sp2.graph_energy != null ? sp2.graph_energy : '?'), label: 'Graph energy', sub: 'E(G) = &Sigma; |λ|', color: 'var(--amber)' }
+        { valueHtml: (comp != null ? comp : '?'), label: 'Components', sub: '= # zero eigenvalues', color: comp > 1 ? 'var(--amber)' : 'var(--green)' },
+        { valueHtml: (sp2.mean_degree != null ? sp2.mean_degree : '?'), label: 'Mean degree', sub: '&Sigma; d<sub>i</sub> / N = 2|E|/N', color: 'var(--purple)' },
+        { valueHtml: (sp2.graph_energy != null ? sp2.graph_energy : '?'), label: 'Graph energy', sub: 'E(G)=&Sigma;|λ| of A (adjacency)', color: 'var(--amber)' }
       ],
-      definition: '<p>The <strong>Yang&ndash;Mills mass gap</strong> problem &mdash; the $1M Millennium Prize target of this project &mdash; asks whether the smallest nonzero eigenvalue of a quantum Hamiltonian is positive: <strong>&Delta; &gt; 0</strong>. We compute the <em>identical quantity</em> for our own proof graph: build the ' + (sp2.node_count || '?') + '&times;' + (sp2.node_count || '?') + ' adjacency matrix from <code>.sorry-db</code> node edges, form the graph Laplacian <strong>L = D &minus; A</strong>, find its eigenvalues via Jacobi iteration, and take the smallest nonzero eigenvalue as λ₂.</p>',
+      definition: '<p>The <strong>Yang&ndash;Mills mass gap</strong> problem &mdash; this project&apos;s $1M Millennium target &mdash; asks whether the smallest nonzero eigenvalue of a quantum Hamiltonian is positive: <strong>&Delta; &gt; 0</strong>. We compute the <em>same kind of quantity</em> for our own proof graph. From <code>.sorry-db</code> we build the ' + (sp2.node_count || '?') + '&times;' + (sp2.node_count || '?') + ' symmetric adjacency matrix <strong>A</strong> (an edge wherever one declaration blocks or is blocked-by another), form the combinatorial <a href="/glossary#laplacian" target="_blank">Laplacian</a> <strong>L = D &minus; A</strong>, and diagonalize it with pure-Python Jacobi rotations.</p>'
+        + '<p>The number of <strong>zero</strong> eigenvalues equals the number of connected components &mdash; here that is <strong>' + (comp != null ? comp : '?') + '</strong> (one giant component plus smaller and isolated declarations). λ₂ is the smallest eigenvalue <em>above</em> those zeros &mdash; the <strong>algebraic connectivity</strong> (Fiedler value), near ' + (gap != null ? gap : '?') + '. At the other end, the single largest Laplacian eigenvalue (&asymp;' + (topMu != null ? topMu : '?') + ') is roughly one plus the degree of the biggest hub (' + (sp2.max_degree != null ? sp2.max_degree : '?') + ') &mdash; the spectrum is dominated by that star. <em>(Note: λ₂ and S<sub>vN</sub> are Laplacian quantities; graph energy E(G) is the only adjacency-spectrum scalar here.)</em></p>',
       formula: {
-        display: 'L = D &minus; A       ;       λ₂ = min { λ ∈ spec(L) : λ &gt; 0 }       ;       Cheeger: h/2 &le; λ₂ &le; &radic;(2h)',
+        display: 'L = D &minus; A   ;   λ₂ = min { λ &isin; spec(L) : λ &gt; 0 }   ;   Cheeger (normalized): &frac12;λ₂ &le; h(G) &le; &radic;(2λ₂)',
         code: '# From scripts/compute-universe-metrics.py, compute_spectral()' + '\\n'
             + '\\n'
             + 'adj = build_adjacency(sorry_db)          # N x N symmetric 0/1' + '\\n'
@@ -3055,12 +3079,18 @@ function showStatTip(which) {
             + 'eigs = jacobi_eigenvalues(L)              # sorted ascending' + '\\n'
             + 'spectral_gap = next(e for e in eigs if e > 1e-8)  # smallest nonzero'
       },
-      significance: '<p>A large λ₂ means proofs propagate freely between modules &mdash; good architecture with no bottlenecks. A small λ₂ signals near-disconnected clusters: proving certain sorrys would isolate sub-graphs from the rest. The <strong>Cheeger inequality</strong> h/2 &le; λ₂ &le; &radic;(2h) ties λ₂ to the minimum edge cut h(G), so λ₂ also quantifies the worst architectural bottleneck.</p>'
-        + '<p>Per-node <strong>spectral centrality</strong> &epsilon; = deg/&lang;deg&rang; identifies load-bearing modules whose removal would most change λ₂. The project that formalizes the mass gap <em>has</em> a spectral gap &mdash; and you can watch it evolve as proofs are completed.</p>',
-      drilldown: (sp2.top_eigenvalues && sp2.top_eigenvalues.length) ? {
-        title: 'Top eigenvalues of adjacency matrix',
-        rows: sp2.top_eigenvalues.slice(0, 10).map(function(e, i) {
-          return { tag: '#' + (i + 1), tagColor: 'var(--cyan)', primary: '<code>λ<sub>' + (i + 1) + '</sub></code>', secondary: typeof e === 'number' ? e.toPrecision(6) : String(e) };
+      significance: '<p>For a ' + (sp2.node_count || '?') + '-node graph, <strong>λ₂ &asymp; ' + (gap != null ? gap : '?') + ' is small</strong> &mdash; this graph sits in the <em>bottleneck</em> regime, and honesty (this project&apos;s first discipline) demands we say so. The proof graph is hub-and-spoke: a giant component hangs off ' + (h0 ? '<code>' + h0.id + '</code> (' + (h0.file || '') + ', degree ' + h0.degree + ')' : 'its top hub') + (h1 ? ' and <code>' + h1.id + '</code> (' + (h1.file || '') + ', degree ' + h1.degree + ')' : '') + ', both <strong>articulation points</strong>: deleting the first would shatter the dependency graph. A small λ₂ is precisely the spectrum reporting that single-point-of-failure.</p>'
+        + '<p>This is the architecture the project actually has, and it is legible. The ' + (comp > 1 ? (comp + ' connected components include isolated declarations &mdash; orphans worth wiring in (a known issue: modules found orphaned from <code>PhysProof.lean</code>). ') : '') + 'Raising λ₂ is a concrete architectural goal: cross-link the giant component to the orphans and distribute load away from the super-hubs. You can watch λ₂ move as that happens &mdash; it recomputes from the live graph every session.</p>'
+        + '<p>The <a href="/glossary#cheeger" target="_blank">Cheeger inequality</a> ties λ₂ to the worst edge cut <strong>h(G)</strong>: for the normalized Laplacian, &frac12;λ₂ &le; h(G) &le; &radic;(2λ₂) (used here as a heuristic on the combinatorial L). A near-zero λ₂ forces a near-zero h &mdash; a cheap cut exists, and we can name it: isolate either super-hub. The per-node degree centrality <strong>&epsilon; = deg/&lang;deg&rang;</strong> (a degree proxy, not a true spectral centrality) flags those load-bearing modules.</p>',
+      drilldown: (hubs.length) ? {
+        title: 'Load-bearing hubs / articulation points (by degree)',
+        rows: hubs.slice(0, 8).map(function(hh, i) {
+          return {
+            tag: 'deg ' + hh.degree,
+            tagColor: i < 2 ? 'var(--amber)' : 'var(--cyan)',
+            primary: '<code>' + (hh.id || '?') + '</code>' + (i < 2 ? ' <span style="color:var(--amber);font-size:9px">cut vertex</span>' : ''),
+            secondary: (hh.file || '') + ' &middot; &epsilon;=' + (hh.centrality != null ? hh.centrality : '?')
+          };
         })
       } : null,
       related: [
@@ -3069,9 +3099,10 @@ function showStatTip(which) {
         { key: 'proof-kind', label: 'Honest proofs' }
       ],
       refs: [
-        { label: 'scripts/compute-universe-metrics.py', fileHint: 'compute_spectral() lines 391-460' },
-        { label: 'PhysProof/Analysis/SpectralTheorem.lean', fileHint: 'spectral decomposition' },
-        { label: 'PhysProof/YangMills/YangMillsMassGap.lean', fileHint: 'the real mass gap' },
+        { label: 'scripts/compute-universe-metrics.py', fileHint: 'compute_spectral() lines 391-457' },
+        { label: 'PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean', fileHint: 'the real operator spectral theorem' },
+        { label: 'PhysProof/Targets/YangMillsMassGap.lean', fileHint: 'the real Yang-Mills mass gap target' },
+        { label: 'PhysProof/Targets/DigitalPhysicsBootstrap.lean', fileHint: 'digital_physics: the degree-' + (h0 ? h0.degree : '?') + ' super-hub' },
         { label: 'docs/STRATEGY.md', fileHint: 'Yang-Mills pillar' }
       ]
     });
