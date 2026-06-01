@@ -13,24 +13,28 @@ question is the failure mode this document names.
 ## The distinction, concretely
 
 Consider `physproofSystem : PhysicalAwareSystem`
-(`PhysProof/Foundations/Awareness/PhysProof.lean`). It has four fields
-(`P`, `A`, `f`, `T`, `B`) — the population, alphabet, alphabetizer,
-T-stamp, and benchmark. The type signature of each field is fixed. The
-*value* you put in each field has wide latitude.
+(`PhysProof/Foundations/Awareness/PhysProof.lean`). It has five fields
+(`P`, `A`, `f`, `classifier`, `benchmark`) — the physical substrate,
+alphabet, alphabetizer, honest classifier, and benchmark. (The
+temperature that grounds A2 is a sub-field of `P`.) The type signature of
+each field is fixed. The *value* you put in each field has wide latitude.
 
 - **Declared witness level** — whatever values are actually written in
-  the definition. You can satisfy the type with stubs: `P := []`,
-  `A := []`, `f := fun _ => []`, `T := 0`, `B := []`. The structure
-  typechecks. The four predicates `A1`–`A4` evaluate on these stubs.
-  At the stub level, most of the predicates reduce to trivialities —
-  e.g. A1 (alphabetization closure) becomes "`f []` is in the alphabet of
-  `[]`," which is vacuously true.
+  the definition. You can satisfy the type with minimal witnesses: `P` a
+  one-state substrate (`state := Unit`, `temperature := 295`), `A := Char`,
+  the three alphabetizer maps all `fun _ => []`, a classifier that returns
+  `.genuine` on the empty derivation, and a single-entry benchmark. The
+  structure typechecks. The four predicates `A1`–`A4` evaluate on these
+  stubs. At the stub level, most of the predicates reduce to trivialities —
+  e.g. A1 (alphabetization closure) is witnessed by the empty code word
+  `[]` via `rfl`; A2 (thermodynamic grounding) by `0 < 295`.
 - **Intended witness level** — the values that make the claim
-  *scientifically load-bearing*. A rich population (the repo's real
-  Lean files), a rich alphabet (the Lean 4 lexicon), a real alphabetizer
-  (the parser/elaborator), a real T-stamp (the Bekenstein budget of the
-  running build), a real benchmark (the 163-entry `experiment-benchmark.json`).
-  At this level A1–A4 are nontrivial claims, and some of them are open.
+  *scientifically load-bearing*. A rich substrate (the running build's
+  real Bekenstein budget), a rich alphabet (the Lean 4 lexicon), a real
+  alphabetizer (the parser/elaborator backed by the Brainfuck gap
+  detector), a real classifier (the live honest-count pipeline), a real
+  benchmark (the 184+-experiment `Validation/` benchmark). At this level
+  A1–A4 are nontrivial claims, and some of them are open.
 
 The type system cannot distinguish these two levels. A proof that
 typechecks at the declared witness level and a proof that typechecks at
@@ -58,21 +62,31 @@ which witness-depth honesty is maintained for headline-class theorems.
 
 For AWARENESS specifically:
 
-- `physproof_isAware` — axiom-discharged against four instance-specific
-  axioms (`physproof_A1_alphabetization_closure_axiom`,
-  `landauer_bekenstein_grounding_axiom`, `honest_count_pipeline_live_axiom`,
-  `pdg_codata_benchmark_axiom`). The axioms *assert* that the rich-witness
-  versions of A1–A4 hold. The theorem then follows trivially. This is the
-  "at the intended witness level" statement, with the axioms holding the
-  unproved work.
-- `physproof_isAware_unconditional` — honest `sorry` companion. States
-  `∃ system : PhysicalAwareSystem, IsAware ε system` without assuming any
-  of the instance-specific axioms. The `sorry` is the real open problem.
+- `physproof_isAware` — **genuine** (since session 340). Its body is a
+  conjunction of four A1–A4 witness theorems, each proved at the *stub*
+  witness level. Through session 339 it was axiom-discharged against four
+  instance-specific axioms; sessions 314 + 340 retired those axioms to
+  stub-witness theorems (`physproof_A1_alphabetization_closure`,
+  `landauer_bekenstein_grounding`, `honest_count_pipeline_live`,
+  `pdg_codata_benchmark`), preserving the richer intended content (BF gap
+  detector, full Landauer/Bekenstein bounds, live Python pipeline, full
+  PDG/CODATA benchmark) as honest "What was retired" / "Future work"
+  docstring notes. Retiring the axioms makes the witness-depth gap *more*
+  visible, not less: the theorem genuinely holds at the declared witness,
+  while the intended-witness claim stays open in the docstrings.
+- `physproof_isAware_unconditional` — **genuine** (proved session 258),
+  sorry-free (`assert_no_sorry`). States
+  `∃ system : PhysicalAwareSystem, IsAware ε system` without any axiom
+  dependency, at the declared witness level.
 
-Both sit in `PhysProof/Foundations/Awareness/PhysProof.lean`. Neither
-fires any of the four honest-count detectors. The honesty comes from the
-pairing itself: the conditional-form admits its axiomatic scaffolding;
-the unconditional admits its sorry.
+Both sit in `PhysProof/Foundations/Awareness/PhysProof.lean`, and as of
+s314/s340 both are genuine at the declared (stub) witness level — the
+AWARENESS pair is no longer a textbook conditional(axiom)/unconditional(sorry)
+split. The honesty now lives in the docstrings: each witness theorem names
+its intended-witness gap in a "Future work" note, keeping the
+declared-vs-intended distinction explicit. The general `_unconditional`
+companion mechanism below remains the convention for capstones that *are*
+still axiom-discharged or sorry-bearing.
 
 ## Policy for future capstones
 
@@ -94,14 +108,15 @@ When a capstone claim admits a rich-witness vs. stub-witness distinction:
 ## What this means for "proved" counts
 
 The honest-count framework (session 247) gives a four-way decomposition
-of the 765 "done" declarations: 681 genuine + 19 specified + 65
-axiom-discharged + 0 vacuous. Witness depth is an implicit fifth
-dimension on top of this: some of the 681 genuine proofs may hold only
-at a stub witness level, where a richer witness would uncover real open
-work.
+of the "done" declarations (genuine / specified / axiom-discharged /
+vacuous); run `make proof-kind` for the current split (session 580: 811
+done = 723 genuine + 20 specified + 67 axiom-discharged + 1 vacuous).
+Witness depth is an implicit fifth dimension on top of this: some of the
+genuine proofs may hold only at a stub witness level, where a richer
+witness would uncover real open work.
 
-This is not an indictment of the 681 — for most declarations the
-declared witness *is* the intended witness, and there is no gap. It is
+This is not an indictment of those genuine proofs — for most declarations
+the declared witness *is* the intended witness, and there is no gap. It is
 a flag that says: **when a capstone involves witnesses the type system
 can't pin down, "proved" is not the whole story.**
 
@@ -110,9 +125,13 @@ can't pin down, "proved" is not the whole story.**
 Active witness-depth pairings, all in
 `PhysProof/Foundations/Awareness/PhysProof.lean`:
 
-| Conditional-form (rich witness via axioms) | Unconditional (honest sorry) |
+| Declared-witness capstone | Axiom-free unconditional |
 |---|---|
 | `physproof_isAware` | `physproof_isAware_unconditional` |
+
+Both are now genuine at the declared (stub) witness level; the
+intended-witness gaps live in the witness theorems' "Future work"
+docstrings (see the `_unconditional` companion section above).
 
 Candidate future instances — any theorem whose statement involves
 quantification over the `physproofSystem` fields should be checked for
@@ -123,7 +142,7 @@ witness-depth honesty.
 - Session 247 journal — introduction of the four honest-count detectors.
 - Session 257 journal — AWARENESS capstone and the first conditional-form/
   unconditional pairing for a capstone that isn't Clay-class.
-- Heartbeats 58–74 in `Claude.Nature.md` — the evolving recognition of
+- Heartbeats 58–74 in `heartbeats.md` — the evolving recognition of
   witness depth as an epistemological category.
 - `Papers/awareness/main.tex` — the formal paper stating `IsAware ε` and
   the four conditions.

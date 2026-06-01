@@ -4,12 +4,12 @@
 > the sole programmatic loop-stop signal" — is **superseded** for the
 > autonomous loop. Per the Yang-Mills construction charter
 > (`docs/YANG-MILLS-CONSTRUCTION.md`), PhysProof commits to building all 4-D
-> constructive YM mathematics in-house, and the charter's 32-axiom L2 build
-> queue + 15 construction layers are always non-empty. Therefore the
-> autonomous loop **always runs until the 5h token budget is genuinely
-> exhausted** (rate-limit hit, handled by retry/pivot), `regime_error`
-> (fail-closed: regime-detect.py produces no JSON), the SVG smoke gate
-> fails, or the user runs `make loop-end`.
+> constructive YM mathematics in-house, and the charter's L2 build queue
+> (in-house axioms across 15 construction layers; live count via
+> `make build-queue`) is always non-empty. Therefore the autonomous loop
+> **always runs until the 5h token budget is genuinely exhausted**, a
+> `regime_error` / SVG-gate failure occurs, or the user runs `make loop-end`
+> (full halt list under §LAND).
 >
 > LAND is now an **informational** classification. When it fires, the loop
 > continues — the iteration's task is to pick the next item from
@@ -18,17 +18,12 @@
 > (still valuable for understanding session shape and the size-floor rule),
 > but no longer drives the loop's stop decision.
 
-Written session 308 after session 307 closed with a commit message naming the
-missing rule: *"arc under-scoped at 6% budget; loop mode no longer fits the
-remaining work; Size-floor rule missing from LAND criteria."* The "6 % budget"
-phrasing is incidental — the under-scoping was a *content* problem (no
-attackable work, no housekeeping signal), not a capacity problem. The 5h
-rate-limit window's "remaining minutes" stays informational; the LAND
-verdict is content-based.
-(Reframed session 320, charter-banner session 397.)
-
-This document codifies the rule that was implicit in the arc but absent from
-the tooling.
+Written session 308 after session 307 under-scoped at the seam (commit:
+*"Size-floor rule missing from LAND criteria"*). The under-scoping was a
+*content* problem (no attackable work, no housekeeping signal), not a capacity
+one — the LAND verdict is content-based, and the 5h window's "remaining
+minutes" stay informational. Reframed session 320; LAND demoted to
+informational by the session 397 charter banner above.
 
 ## The three regimes
 
@@ -75,8 +70,9 @@ task is to pick from `make build-queue` — the in-house construction queue per
 `docs/YANG-MILLS-CONSTRUCTION.md` §3. Zero attackable sorrys does not mean
 "no work to do"; it means "no attackable sorry-DB target right now." The
 charter commits PhysProof to building all 4-D constructive YM mathematics
-in-house, so layer-build work is always available (31 L2 axioms, 15
-construction layers, ~100 k LOC aggregate).
+in-house, so layer-build work is always available (the L2 build-queue axioms
+span 15 construction layers, ~100 k LOC aggregate; live counts via
+`make build-queue` / `.axiom-stratification.json`).
 
 LAND remains a meaningful classification for session shape: a session that
 spent its iteration on charter Layer 1 should journal that as charter work,
@@ -117,12 +113,10 @@ either padding (wrong) or a real problem (blocked / build-broken).
 - **The autonomous loop runs until tokens exhaust.** `session-loop.sh` calls
   `check_regime` on every resume; under the s397 charter, LAND is logged as
   `regime_land_informational` in `.session-loop-stops.log` but does **not**
-  halt the loop. The loop continues until rate-limit hit (429/529), SVG
-  smoke gate failure, `regime_error` (fail-closed), or explicit
-  `make loop-end`. The 5h reset countdown is reported as informational
-  telemetry; window time never enters the loop-stop decision.
-  (Reframed session 320 — the previous `budget_pct >= 85%` stop gate was
-  removed. Charter-banner session 397 — LAND demoted from halt to
+  halt the loop. It halts only per the four conditions in §LAND above; the 5h
+  reset countdown is informational telemetry and never enters the loop-stop
+  decision. (Reframed session 320 — the previous `budget_pct >= 85%` stop gate
+  was removed. Charter-banner session 397 — LAND demoted from halt to
   informational; charter build queue is always available.)
 - **Permanent admissions stay outside the target pool.** `effort-check.py`
   and `strategy-card.py` route them to a dedicated section, kept clear of

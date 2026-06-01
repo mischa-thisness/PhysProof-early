@@ -1,12 +1,10 @@
 # Next-Loop Instructions — the carry-forward mechanism
 
-Historically this document was a static target list generated at a fixed
-point in time (session 237, `docs/audit-archive/next-loop-237.md`). That
-shape decayed fast: 35 sessions later the P0 target had been retired,
-the P1 cluster had converged, and the enumerated priorities were no
-longer current. This rewrite describes the **mechanism** that replaces
-the static list, so that the doc stays evergreen even when specific
-targets move.
+This document describes the **mechanism** that carries priorities
+forward between autonomous-loop iterations, rather than a static target
+list — so the doc stays evergreen even when specific targets move. (The
+prior static list, session 237, decayed within ~35 sessions; see the
+Historical section.)
 
 ## The principle
 
@@ -31,11 +29,11 @@ this order:
    live from `.priority-ranking.json` + `.sorry-db` + `.contagion-db` +
    `.triage-report.json`. Numbers are regenerated every session; the
    briefing is the authoritative target scoreboard.
-3. **The heartbeat digest.** `Claude.Nature.md` heartbeats 60+ reflect
-   on the state of the loop itself — what the loop is good at, where it
-   should pivot, when breadth is over-extending. The heartbeat digest
-   helper in the briefing surfaces the last few heartbeats to the next
-   iteration.
+3. **The heartbeats.** `heartbeats.md` (source of truth since s575) and
+   `Claude.Nature.md` carry the loop's own running reflection — what it
+   is good at, where it should pivot, when breadth over-extends. The
+   briefing no longer inlines the digest (s581); it points to both files
+   as the source, so the next iteration reads them directly.
 4. **The dashboard `/live` panel.** For cross-session learning about
    the loop's own phenomenology (decay modes, template thrall,
    convergence signals). Not a priority source; a context source.
@@ -49,14 +47,12 @@ These don't change between sessions; they are the loop contract.
 
 ### Before attempting a proof
 
-- **Statement verification** (CLAUDE.md Statement Verification Protocol):
-  vacuity check, circularity check, conditional-form check, type
-  constraint check, counterexample search. Verify the statement before
-  spending proof effort on it.
-- **Effort protocol** (`docs/EFFORT-PROTOCOL.md`): ≥5 attempts logged in
-  `.sorry-db`, ≥3 structurally distinct strategies, ≥3 probes, ≥1
-  Mathlib search, ≥1 counterexample attempt, ≥200k tokens on target
-  before any `sorry` fallback.
+- **Statement verification** — run the CLAUDE.md Statement Verification
+  Protocol (vacuity, circularity, conditional-form, type-constraint,
+  counterexample) before spending proof effort on a sorry.
+- **Effort protocol** — meet the per-target attempt minimums in
+  `docs/EFFORT-PROTOCOL.md` before any `sorry` fallback (logged in
+  `.sorry-db`; `make effort TARGET=X` reports the verdict).
 
 ### After proving a sorry
 
@@ -84,9 +80,13 @@ These don't change between sessions; they are the loop contract.
 - **Preserve every type signature.** Use `sorry` for what isn't yet
   proved, rather than weakening to `True` or `trivial` on a vacuous
   statement (CLAUDE.md core principle #5).
-- **Run the loop until budget ≥85% used or `make loop-end` is invoked.**
-  Stop on content signals (regime=LAND, attackable pool empty), not on
-  time cutoffs.
+- **Run the loop until the 5h token budget is genuinely exhausted** —
+  rate-limit hit (429/529), `regime_error` (fail-closed), SVG smoke-gate
+  failure, or explicit `make loop-end`. Per the session-397 charter
+  (`scripts/session-loop.sh`), no content-based signal halts the loop:
+  regime=LAND / empty attackable pool is informational only, and the
+  iteration redirects to `make build-queue` (charter build queue) rather
+  than stopping.
 - **Agents editing Lean files use `isolation: "worktree"`** — the flag
   prevents the build stampede (CLAUDE.md Parallel Session Scaling).
 - **Route every build invocation through `bash scripts/lake-build.sh`** —
@@ -119,7 +119,7 @@ above) — no target lists, just the rules of the system:
   criteria. Mirror at `docs/PILLAR-COMPLETION-CRITERIA.md`.
 - **`scripts/release-audit.py --what-blocks <pillar>`** — lists remaining
   blockers (axioms needing named referents, theorems needing proof or
-  blocker-tag, Mathlib upstream PRs to file). Each iteration's briefing
+  blocker-tag, in-house modules to build). Each iteration's briefing
   surfaces these as the campaign's target candidates.
 - **`scripts/regime-detect.py`** — when `.active-pillar` is present and
   the named pillar has open blockers, regime is forced to PROOF
@@ -128,16 +128,17 @@ above) — no target lists, just the rules of the system:
   (verdict=SHAPED), edit `.active-pillar` to the next pillar name per
   the criteria-doc ordering. Append a heartbeat declaring the
   transition.
-- **Mathlib upstream campaign** — `scripts/mathlib-contribution-tracker.py`
-  ledger captures upstream PRs filed; `release-audit.py --version 4.0.0`
-  treats the ledger as a release-gate.
+- **Mathlib ledger (release gate)** — per the session-397 charter,
+  Mathlib is a peer, not an upstream we wait on; the default path for any
+  blocker is an in-house module. Where a Mathlib PR is nonetheless filed,
+  `scripts/mathlib-contribution-tracker.py` records it and
+  `release-audit.py --version 4.0.0` treats the ledger as one
+  release-gate input.
 
 The campaign ends when `release-audit.py --version 4.0.0` exits 0 OR
 Mischa explicitly removes `.active-pillar`.
 
-The plan that introduced this mechanism is at
-`~/.claude/plans/what-will-it-take-deep-blossom.md`. Heartbeat 122 records
-the meta-context for the campaign's beginning.
+Heartbeat 122 records the meta-context for the campaign's beginning.
 
 ## Historical
 

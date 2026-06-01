@@ -38,8 +38,9 @@ Adding more tests doesn't change the theorem.
 agreement bound carries mathematical content." Adding more benchmarks
 grows the library's proved surface area, fills domain gaps, and can
 reveal cross-benchmark structure that wasn't in the original theorem
-set. The 163 experiments in `data/experiment-benchmark.json` are
-theorems in the library, not inputs to it.
+set. The ~200 experiments in `data/experiment-benchmark.json` (live
+count in `stats.total_experiments`) are theorems in the library, not
+inputs to it.
 
 The information-thermodynamic triangle (sessions 269–273) is the
 existence proof. Three separately-motivated validation files
@@ -48,7 +49,8 @@ existence proof. Three separately-motivated validation files
 were proved did the shared geometry become visible: energy, work, and
 time bounding the same `kT ln 2` cost-per-bit. Session 272 promoted this
 to a type-level object in
-`PhysProof/Foundations/InformationThermodynamics/Triangle`. The triangle
+`PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean`
+(the `Triangle` structure lives in that file). The triangle
 is a theorem that came *from* benchmark work, not one that benchmark
 work *checked*.
 
@@ -76,8 +78,10 @@ Files that follow this scaffold: `BellTest`, `ParticleZooTest`,
 `FundamentalConstantsTest`, `BekensteinTest`, `QCDTest`,
 `InformationEngineTest`, `QuantumSpeedLimitTest`, `SuperDenseCodingTest`,
 `BlackHoleShadowTest`, `FQHEFractionalChargeTest`, `HBTCoherenceTest`,
-`PageWoottersTimeEmergenceTest`. The benchmark has grown to ≥ 51 files
-across 7 domains — current count in `data/experiment-benchmark.json`.
+`PageWoottersTimeEmergenceTest`. The benchmark spans dozens of files
+across 7 domains — live count in `data/experiment-benchmark.json`
+(`stats.total_files`). Many now live under domain subdirectories of
+`Validation/`, e.g. `Validation/QuantumGravity/BekensteinTest.lean`.
 
 ## Why the `_bound` matters
 
@@ -85,47 +89,40 @@ Every consistency proof carries an explicit `ε` (or `σ`). This is not
 decoration. The bound is the load-bearing number: it is the width of the
 claim we are willing to defend. Two benchmarks that agree to `ε = 10⁻⁶`
 are telling you more than two that agree to `ε = 10⁻²`. When the axiom
-scanner reports "33.6% of axioms have experimental coverage," the 33.6
-is computed per-axiom by finding benchmarks whose `ε` is tight enough
-to discriminate that axiom's claim.
+scanner reports its `coverage_pct` (currently ~29%; live value in
+`.axiom-dependency-matrix.json` → `stats.coverage_pct`), that figure is
+computed per-axiom by finding benchmarks whose `ε` is tight enough to
+discriminate that axiom's claim.
 
-The 33.6% figure itself is an honest-count artifact. Before the
-session-270 scanner fix (commit `d82afa12`, "scripts: fix
-axiom-dependency-matrix scanner to attribute by usage, not co-location")
-the scanner over-attributed coverage by counting phantom edges: axioms
-in files that imported a benchmark were counted as covered by it, even
-when the axiom wasn't semantically used by the benchmark. The fix
-eliminated 51 phantom edges, dropping the coverage figure from 71.1%
-to 33.6%. **The drop is a credibility upgrade.** A scanner that claims
-71.1% coverage on phantom edges is less trustworthy than one that
-claims 33.6% on real edges.
+The coverage figure is an honest-count artifact: the session-270 scanner
+fix (commit `d82afa12`) eliminated 51 phantom edges — axioms merely
+co-located with a benchmark file, not semantically used by it — which
+dropped the figure sharply. **A lower number on real edges is a
+credibility upgrade over a higher number on phantom edges.**
 
 ## The bound only tightens
 
-A consistency bound, once committed, is a pre-registered claim — the width
-PhysProof is willing to defend for that measurement. The validation-as-proof
-methodology distinguishes *calibration* (a bound drawn to enclose a known
-measurement) from *validation* (a bound the measurement is tested against),
-and that distinction collapses the moment a bound can be retroactively
-*widened* to accommodate a new PDG/CODATA release that no longer fits — that
-is calibration dressed as validation. `scripts/check-bound-widening.py` makes
-the move structurally impossible: it compares every `consistentWith (Set.Icc
-lo hi)` interval and every `theory_bound: "[lo, hi]"` YAML field across a
-commit and fails when an endpoint relaxes (`new_lo < old_lo` or `new_hi >
-old_hi`). Tightening a bound, adding a new one, and removing one all pass;
-only widening fails — and a *changed* bound whose endpoint is not a rational
-literal fails loudly rather than being skipped, since an unverifiable bound
-cannot be waved through. Adjusting a bound on a new, not-yet-committed
-benchmark is an addition and passes (the "if the bound is too tight — widen
-it" advice below applies at authoring time); the ratchet binds only bounds
-already in git history. The check runs as a `.git/hooks/pre-commit` gate and
-as `make check-bounds` (wired into `make integrity`); a genuinely intentional
-relaxation is committed with `SKIP_BOUND_CHECK=1`. This is the first of the
-three architectural enhancements named in the methodology report's conclusion
-— the structural instantiation of Putnam's verificationist exit — and it
-converts calibration-mode TestablePredictions into validation-mode ones for
-every new-release cycle: a measurement that drifts out of a frozen bound now
-fails the build instead of being quietly accommodated.
+A consistency bound, once committed, is a pre-registered claim. The
+calibration-vs-validation distinction collapses the moment a bound can be
+retroactively *widened* to accommodate a new PDG/CODATA release that no
+longer fits — that is calibration dressed as validation.
+`scripts/check-bound-widening.py` makes the move structurally impossible:
+it compares every `consistentWith (Set.Icc lo hi)` interval and every
+`theory_bound: "[lo, hi]"` YAML field across a commit and fails when an
+endpoint relaxes (`new_lo < old_lo` or `new_hi > old_hi`). Tightening,
+adding, and removing a bound all pass; only widening fails — and a
+*changed* bound whose endpoint is not a rational literal fails loudly
+rather than being skipped, since an unverifiable bound cannot be waved
+through. A bound on a new, not-yet-committed benchmark is an addition and
+passes (the "if the bound is too tight — widen it" advice below applies at
+authoring time); the ratchet binds only bounds already in git history. The
+check runs as a `.git/hooks/pre-commit` gate and as `make check-bounds`
+(wired into `make integrity`); a genuinely intentional relaxation is
+committed with `SKIP_BOUND_CHECK=1`. This is the first of the three
+architectural enhancements named in the methodology report's conclusion,
+and it converts calibration-mode TestablePredictions into validation-mode
+ones: a measurement that drifts out of a frozen bound now fails the build
+instead of being quietly accommodated.
 
 ## What qualifies as a PhysProof benchmark
 
@@ -152,19 +149,24 @@ files.
 
 ## Domain balance as a strategy output
 
-The benchmark domain distribution (snapshot — the live count is in
-`data/experiment-benchmark.json`):
+The benchmark's seven domain keys (live split + per-domain counts in
+`data/experiment-benchmark.json` → `stats.domains`):
 
 - information_theory
 - quantum_gravity
 - quantum_info
 - condensed_matter
 - cosmology_gravity
-- particle_physics: covered through ParticleZooTest + FundamentalConstantsTest
-- computable_physics: covered through HydrogenSpectrum + FiniteDimSpectral
+- particle_physics (currently the largest domain)
+- other
 
-Sessions 270–273 explicitly targeted domain gaps (information_theory
-jumped 11 → 20, quantum_info 13 → 19) as the loop's breadth objective.
+Computable-physics coverage (via `Computable/HydrogenSpectrum` +
+`Foundations/ComputableAnalysis/FiniteDimSpectral`) sits outside the
+benchmark's domain taxonomy.
+
+Sessions 270–273 explicitly targeted domain gaps (at the time,
+information_theory jumped 11 → 20, quantum_info 13 → 19; both have grown
+further since) as the loop's breadth objective.
 This is not a load-balancing exercise; it is a **coverage-as-proof-quality**
 operation: axioms cited across many domains are better supported than
 axioms sitting in one silo.
@@ -190,7 +192,7 @@ question (benchmarks are a growing share of the proved surface).
 When you add a benchmark and the consistency proof fails:
 
 1. **Check units.** The #1 cause of benchmark failures is unit
-   confusion. `GOTCHAS.md` #12 (session 270) documents this.
+   confusion. `GOTCHAS.md` (the natural-units entry) documents this.
 2. **Check the measurement's epoch.** CODATA 2018 ≠ CODATA 2022 ≠ PDG
    2022 ≠ PDG 2024. Session 214's `FundamentalConstantsTest` formally
    proved a 3.1σ shift between CODATA 2018 and 2022 — the shift is

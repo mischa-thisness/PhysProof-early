@@ -23,7 +23,7 @@ The session-loop infrastructure works: Claude can run unattended for hours, prov
 
 ### A. Autonomy Contract — `AUTONOMY.md`
 
-At repo root. Defines five initiative levels (auto-execute / auto-emit / auto-propose / propose-wait / user-only) and ten hard invariants. Living document; modifications are level-3 gated. See the contract itself for the full content.
+At repo root. Defines five initiative levels (auto-execute / auto-emit / auto-propose / propose-wait / user-only) and eleven hard invariants. Living document; modifications are level-3 gated. See the contract itself for the full content.
 
 ### B. Proposal Queue — `.proposals.json` + `scripts/proposal-queue.py`
 
@@ -234,15 +234,15 @@ Each step after session 310 lands as a proposal in the queue. Nothing is force-d
 
 ## Why this design, not another
 
-**Why not just add more cron jobs?** Cron is an execution mechanism, not a governance one. Without the contract + proposal queue + meta-review, more automation just makes more things happen faster — including things that shouldn't.
+**Why not just add more cron jobs?** Cron is an execution mechanism, not a governance one — without the contract + proposal queue + meta-review, more automation just makes more things happen faster, including things that shouldn't.
 
-**Why not just expand CLAUDE.md?** CLAUDE.md is the architectural spec. AUTONOMY.md is the operational contract. The spec describes what PhysProof *is*; the contract describes what Claude *may do*. Conflating them would make CLAUDE.md too long and the contract too implicit.
+**Why not just expand CLAUDE.md?** CLAUDE.md is the architectural spec (what PhysProof *is*); AUTONOMY.md is the operational contract (what Claude *may do*). Conflating them would make CLAUDE.md too long and the contract too implicit.
 
-**Why a proposal queue and not slack/email/issue-tracker?** The queue lives in the repo, versions with git, surfaces in briefings, and has a machine-readable schema. External tools add dependencies and break the "everything in one repo" principle.
+**Why a proposal queue and not slack/email/issue-tracker?** The queue lives in the repo, versions with git, surfaces in briefings, and has a machine-readable schema — external tools break the "everything in one repo" principle.
 
-**Why a meta-review loop and not ad-hoc audits?** Ad-hoc audits only fire when a human notices something. The meta-review fires on schedule regardless, catching drift that hasn't become noticeable yet. The periodic cadence is the point.
+**Why a meta-review loop and not ad-hoc audits?** Ad-hoc audits only fire when a human notices something; the meta-review fires on schedule regardless, catching drift before it becomes noticeable. The periodic cadence is the point.
 
-**Why not have Claude enforce AUTONOMY.md in code?** Soft enforcement via convention + proposal queue is resilient to edge cases. Hard enforcement via pre-commit hooks would block legitimate actions. The live feed + meta-review + human review provide layered defense.
+**Why not have Claude enforce AUTONOMY.md in code?** Soft enforcement (convention + proposal queue + live feed + meta-review + human review) is resilient to edge cases; hard pre-commit hooks would block legitimate actions.
 
 ## What this doesn't do
 

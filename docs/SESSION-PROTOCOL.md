@@ -36,7 +36,7 @@ lake build PhysProof.Test
 # Session lifecycle
 make session               # prepare new Claude Code session (build + scan + integrity + briefing)
 make end                   # wrap up session (scan + commit + push)
-make superend              # EVERYTHING: end + full 23-dim integrity + calibrate + regen + deploy + verify
+make superend              # EVERYTHING: end + full integrity suite + calibrate + regen + deploy + verify
 make parallel              # parallel session (default: 12 agents; AGENTS=6 to override)
 make quick                 # quick session: build + scan + commit + push (no full audit)
 make status                # project status at a glance (~2 seconds)
@@ -57,7 +57,7 @@ make targets               # show top proof targets (runs scan first)
 make stats                 # project statistics
 make sorry                 # list ready sorrys (ALL=1 for all)
 
-# Integrity (23 dimensions: 17 Wave 1 + 4 Wave 2 + 1 Wave 3)
+# Integrity (3 waves; dimension list in docs/AUDIT-PROTOCOL.md)
 make integrity             # run ALL standalone checks
 make vacuous               # detect vacuous declarations (UPDATE=1 to tag DB)
 make lint                  # run env_linters + compile custom linter
@@ -82,14 +82,13 @@ make retro                 # retrospective learning loop (prediction accuracy, t
 # Empirical alignment (session 213+)
 make axiom-matrix          # axiom-to-experiment dependency matrix (which experiments validate which axioms)
 make stratification        # classify axioms by epistemic level, compute per-node trust scores
-make conditional-form      # detect tautological theorems inflating done count (22 found)
+make conditional-form      # detect conditional-form theorems inflating done count
 make benchmark             # extract 198 experiments to data/experiment-benchmark.json
 
 # Dashboard & publishing
 make regenerate            # refresh all: references + narratives + metrics + diagrams + sync
 make research              # enrich Lean /- REFERENCES -/ blocks via scholarly APIs (Crossref, S2, arXiv)
 make deploy                # deploy dashboard to physproof.thisness.us
-make blueprints            # generate HTML blueprints (FORMAT=latex for LaTeX)
 make docs                  # fetch Hypothesis annotations + push reports
 make emit                  # emit stats (STREAM=1 for continuous monitoring)
 make sync-srht             # sync to SourceHut
@@ -112,18 +111,15 @@ Prepares a session briefing (`.session-briefing.md`) using the v2 composer
 1. **Build** — `lake build` with caching (skips if no `.lean` files changed)
 2. **Sorry scan** — updates `.sorry-db` with dependency-aware `blocks/blocked_by` fields
 3. **Stats** — sorry counts from `.sorry-db`
-4. **22 integrity checks** run in parallel waves, all writing to `$TMPDIR_SESSION/*.out` / `*.md`:
-   - Wave 1 (17 checks, parallel): audit scan, vacuous, contagion, deps, sig-drift, sorry-docs, csimp, imports, noncomputable, struct-fields, tautologies, instance-sorrys, vacuous-axioms, citation-lint, dashboard-yaml-lint, proof-chain-lint, nolint-audit
-   - Wave 2 (4 checks, parallel, build-dependent): axiom trace, axiom audit, envcheck, proof metrics
-   - Wave 3 (overlapped): #lint
+4. **Integrity checks** run in parallel waves (Wave 1 read-only, Wave 2 build-dependent, Wave 3 lint), all writing to `$TMPDIR_SESSION/*.out` / `*.md`; per-check inventory + dimension count in **[docs/AUDIT-PROTOCOL.md](AUDIT-PROTOCOL.md)**.
    - Steps 5-8 (targets, target knowledge bundles, reclassify unblocked, triage, sketches, priority, **axiom stratification**, **conditional-form detection**, **axiom-experiment matrix**, **experiment benchmark**, git context, hypothesis, history) run concurrently with Wave 1
    - **Steps 5k-5n (session 247)**: `detect-unused-hypothesis.py`, `detect-axiom-discharge.py`, `detect-exfalso-vacuous.py`, `classify-proof-kind.py` (produces `.proof-kind-summary.json`)
 5. **Lean file index** — `session_helpers.py file-index`
 6. **Briefing composition (v2)** — `start-session.sh` exports scanner state as env vars (`SESSION_ID`, `ERRORS`, `TOTAL`, `DONE`, ...) + `TMPDIR_SESSION`, then invokes `scripts/compose-briefing.py`. The composer:
    - Reads the scanner outputs from `$TMPDIR_SESSION`
-   - Runs 10 synthesis helpers: `extract-heartbeat-digest.py`, `extract-carryforward.py`, `strategy-card.py`, `mathlib-blocker-inventory.py`, `budget-capsule.py`, `cross-session-digest.py`, `axiom-target-deps.py`, `docs-excerpts.py`, `briefing-self-audit.py`, `plausible-plays.py`
+   - Runs synthesis helpers (`extract-carryforward.py`, `strategy-card.py`, `mathlib-blocker-inventory.py`, `budget-capsule.py`, `cross-session-digest.py`, `axiom-target-deps.py`, `docs-excerpts.py`, `briefing-self-audit.py`, `plausible-plays.py`). Since s581 the heartbeat digest is **not** inlined — the composer emits a pointer to `heartbeats.md` / `Claude.Nature.md` (the heartbeat source of truth) instead.
    - Preserves the previous briefing to `.session-briefing.prev.md` for next-run diffing
-   - Renders 44 sections in attention-economics order (BRIEF → AWARENESS → INVESTIGATIVE → REFERENCE → SELF-AUDIT) with SHA1 fingerprints per section
+   - Renders sections in attention-economics order (BRIEF → AWARENESS → INVESTIGATIVE → REFERENCE → SELF-AUDIT) with SHA1 fingerprints per section; see **[docs/BRIEFING-SYSTEM.md](BRIEFING-SYSTEM.md)** for the live section inventory.
    - Emits a minimal-fallback briefing if the composer crashes
 
 See **[docs/BRIEFING-SYSTEM.md](BRIEFING-SYSTEM.md)** for the full section inventory, helper contracts, and extension protocol.
@@ -132,13 +128,13 @@ See **[docs/BRIEFING-SYSTEM.md](BRIEFING-SYSTEM.md)** for the full section inven
 
 The v2 briefing's first 10KB (the BRIEF layer) contains the load-bearing signal — read it before anything else:
 
-1. Heartbeat digest (last 3 heartbeats' "To the next me")
+1. Heartbeat pointer (orientation into `heartbeats.md` / `Claude.Nature.md` — the heartbeat source of truth since s581)
 2. Strategic carry-forward (deduped directives from last 5 journals)
 3. Today's plausible plays (3-4 synthesized from budget + state + heartbeat)
 4. Per-target strategy cards (win/loss + blocker + verdict per open sorry)
 5. Top proof targets + effort audit
 
-Then skim build/sorry stats to confirm reality, then drop into whichever investigative section is relevant for the play you pick. You do not need to read all 90KB every session, but all of it is there if you need long-chain reasoning across the last 20 sessions.
+Then skim build/sorry stats to confirm reality, then drop into whichever investigative section is relevant for the play you pick. You do not need to read all ~80KB every session, but all of it is there if you need long-chain reasoning across the last 20 sessions.
 
 - Restate intent before non-trivial changes. Wait for confirmation.
 - Validate before marking tasks complete (show `lake build` output).
@@ -147,7 +143,16 @@ Then skim build/sorry stats to confirm reality, then drop into whichever investi
 ### `make end MSG="session NNN: what was done"`
 
 Pipeline:
-- **Phase A (11 parallel integrity jobs + learning loop + empirical alignment + honesty audit + intelligence loop + truth audit + governance closing):** sorry scan, reference scan, vacuous regression, sig-drift snapshot, contagion check, journal bridge, struct-field audit, instance sorry audit, tautology/false-done audit, vacuous axiom audit, @[nolint] suppression audit. Then learning loop: backfill attempt history, reclassify unblocked sorrys, extract session errors, rebuild strategy index (with effectiveness scoring), triage, sketches, priority ranking, axiom debt. Then **empirical alignment**: regenerate axiom stratification, conditional-form report, axiom-experiment dependency matrix, experiment benchmark. Then **honesty audit (session 247)**: axiom-discharge detector, exfalso-vacuous detector, unused-hypothesis detector (all in parallel, ~1.3s), followed by the proof-kind classifier that consumes them to produce `.proof-kind-summary.json`. Then intelligence loop: auto-calibrate difficulty from attempt signals, auto-emit thinking events from session behavior, emission analytics update. Then **truth audit (session 311)**: `validate-statements.py` (catches vacuous/false statements per CLAUDE.md's 12 % rate), `mathlib-gaps.py`, `check-glossary-semantic.py`, `check-doc-freshness.py` — all in parallel, emits a `stuck` live-feed event on any `LIKELY_BUG` finding. Then **governance closing (session 311)**: `governance-state.py` end-of-session snapshot, `directive-audit.py` (did the session honour `DIRECTIVES.md`?), `meta-review.py` (drift detection, self-gates on cadence) — all in parallel, emits `stuck` on directive violations and `insight` on meta-review drift. Read-only checks skip if no `.lean` files changed since `make session` (via `.session-scan-stamp`) or `--warm` flag.
+- **Phase A** runs, in sequence, several parallel sub-blocks (individual scripts are tabulated in the Learning / Intelligence tables below and in **[docs/AUDIT-PROTOCOL.md](AUDIT-PROTOCOL.md)**):
+  - **Integrity jobs** (11 parallel): sorry scan, reference scan, vacuous regression, sig-drift snapshot, contagion check, journal bridge, struct-field audit, instance sorry audit, tautology/false-done audit, vacuous axiom audit, @[nolint] suppression audit.
+  - **Learning loop**: backfill attempt history, reclassify unblocked sorrys, extract session errors, rebuild strategy index, triage, sketches, priority ranking, axiom debt.
+  - **Empirical alignment**: regenerate axiom stratification, conditional-form report, axiom-experiment dependency matrix, experiment benchmark.
+  - **Honesty audit (session 247)**: axiom-discharge, exfalso-vacuous, unused-hypothesis detectors (parallel), then the proof-kind classifier consuming them → `.proof-kind-summary.json`.
+  - **Intelligence loop**: auto-calibrate difficulty, auto-emit thinking events, emission analytics update.
+  - **Truth audit (session 311)**: `validate-statements.py` (catches vacuous/false statements per CLAUDE.md's 12 % rate) + mathlib-gaps / glossary / doc-freshness checks; emits a `stuck` event on any `LIKELY_BUG` finding.
+  - **Governance closing (session 311)**: end-of-session governance snapshot, directive audit (honour `DIRECTIVES.md`?), meta-review drift detection; emits `stuck` on directive violations and `insight` on meta-review drift.
+
+  Read-only checks skip if no `.lean` files changed since `make session` (via `.session-scan-stamp`) or `--warm` flag.
 - **Phase B (parallel artifacts):** sorry regression guards, CLAUDE.md + README.md update, journal completeness validation, sorry documentation coverage, **journal quality scoring** (0-100 across 7 dimensions), **emission compliance recording** (tracks activity/thinking/SVG event counts vs protocol targets)
 - **Phase C (cleanup):** stale worktree removal + orphan branch cleanup + activity log rotation
 - **Phase D (commit):** `git add` + `git commit` + `git push origin main`. **Phantom-session guard (session 247)**: if the journal is a fresh auto-stub and `NEW_PROOFS == 0`, Phase D is SKIPPED (no commit, no push) so the next start-session reuses the session number. Override with `ALLOW_PHANTOM_COMMIT=1`.
@@ -318,7 +323,7 @@ Fills all 12 required journal sections. Not as rich as human-written journals, b
 | `emission-compliance.py` | Track activity/thinking/SVG counts vs protocol | `make end` Phase B | `make compliance` |
 | `retrospective.py` | Meta-learning: target accuracy, difficulty accuracy | `make end` Phase E | `make retro` |
 | `knowledge-query.py` | Unified query across all 6 data stores | (manual) | `make knowledge-query` |
-| `emission-schema.py` | Event payload validation (35 types defined) | (manual) | (inline) |
+| `emission-schema.py` | Event payload validation (36 event schemas defined) | (manual) | (inline) |
 
 ### Intelligence databases (git-committed via `_session-lib.sh`)
 
@@ -355,7 +360,7 @@ Sections are organized in three acts plus a reference appendix. The validator ch
 
 **Reference (auto-extractable):**
 12. **Sorry status changes** — with scanner count (open/done)
-13. **Session audit (23 dimensions)** — integrity check results
+13. **Session audit** — integrity check results (dimension list in docs/AUDIT-PROTOCOL.md)
 14. **Files modified** — git diff stat for .lean files
 15. **Activity log highlights** — highlight events from activity log
 
@@ -404,8 +409,8 @@ Three sources consolidated into Lean `/- REFERENCES -/` blocks:
 ### Source-Embedded Metadata
 
 Lean source files contain three types of structured metadata:
-- **`/- REFERENCES -/`** — Academic citations enriched with DOIs, abstracts (108 files)
-- **`/- NARRATIVE -/`** — AI-generated module descriptions (71 files)
+- **`/- REFERENCES -/`** — Academic citations enriched with DOIs, abstracts
+- **`/- NARRATIVE -/`** — AI-generated module descriptions
 - **`/- @dashboard -/`** — Dashboard node metadata (id, label, phase, difficulty)
 
 ### Database Persistence
@@ -431,7 +436,7 @@ Ephemeral databases are gitignored and regenerated from source on each session.
 ## Related Documentation
 
 - **[ARCHITECTURE.md](ARCHITECTURE.md)** — Directory tree, conceptual architecture, 8 parallel tracks, phase descriptions, knowledge architecture, dashboard architecture
-- **[AUDIT-PROTOCOL.md](AUDIT-PROTOCOL.md)** — 23-dimension integrity system, script descriptions, linter details, known findings
+- **[AUDIT-PROTOCOL.md](AUDIT-PROTOCOL.md)** — integrity system, script descriptions, linter details, known findings
 - **[DASHBOARD-GUIDE.md](DASHBOARD-GUIDE.md)** — Dashboard operations, smoke test, deploy pipeline, live feed emit protocol
 - **[PARALLEL-SESSIONS.md](PARALLEL-SESSIONS.md)** — Multi-agent session architecture, journal format, constraints
 - **[GOTCHAS.md](GOTCHAS.md)** — Lean4/Mathlib pitfalls, PhysProof-specific traps

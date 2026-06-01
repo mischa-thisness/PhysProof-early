@@ -198,7 +198,7 @@ Closing a goal from a false/unsatisfiable hypothesis (`False` implies anything).
 
 ### supersession {#supersession}
 
-The comprehensive session-start command (`make supersession`): full build + honest-count scan + 23-dimension integrity audit + difficulty recalibration + dashboard regeneration + briefing. Close-out counterpart: `make superend`.
+The comprehensive session-start command (`make supersession`): full build + honest-count scan + full integrity audit + difficulty recalibration + dashboard regeneration + briefing. Close-out counterpart: `make superend`.
 
 ### TestablePrediction {#testable-prediction}
 

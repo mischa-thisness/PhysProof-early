@@ -33,7 +33,7 @@ the demonstration **visible, continuous, and accelerating**.
 
 ### Pillar 1: Yang-Mills Mass Gap ($1M Millennium Prize)
 
-**Current state (session 579):** **0 attackable open** (attackable pool empty) · 0 statement-level findings · 3 stuck (all paper-§8 permanent admissions, preserved by policy) · **811 headline done** (723 genuine + 20 specified + 67 axiom-discharged + 1 vacuous). Session 450 landed three closures in three iterations — `AnalyticOrbit.norm_expOrbit_taylor_bound_at_t` (Charter Layer 1, Nelson Step-2 bound, ~150 LOC main assembly composing s445/s448 Helpers 1–3); `it_from_bit_not_LHV_unconditional` (path-(b) reformulation of the right conjunct to the four-angle CHSH form matching `bells_theorem`; 1-line discharge); `lattice_to_wightman_unconditional_strong` (Clay-Layer-11+14 strong companion closed via the `isNontrivial` → positive-2pt bridge — the third conjunct follows from `qft.isNontrivial` which the OS-reconstruction axiom already produces). With the attackable pool empty, future iterations turn to charter §3 build-queue work (Yang-Mills construction layers) per `docs/YANG-MILLS-CONSTRUCTION.md`. The s439–s443 loop landed 15 newly resolved across companion-convention sweep + charter Layer 1 first-derivative closure + universe-pinning bridge closure. Session 419 closed the SignedRiesz arc fully sorry-free across iters 23–24 (sessions 408–419), discharging the measure-theoretic prerequisite for the Cybenko 1989 universal approximation theorem retirement plan — `signed_riesz_representation` (headline ∃!), `signed_riesz_representation_exists`, and `signed_riesz_nonzero_measure` are all sorry-free, with uniqueness routing through `Measure.ext_of_integral_eq_on_compactlySupported` under added `[PseudoMetrizableSpace K]` hypothesis. Session 394 reformulated all three s347 statement-level findings: KraftInequalityHolds.placeholder_unconditional was hypothesis-FALSE (∃ _f : programs → S, True is satisfied by any function) — strengthened to ∃ f : programs ≃ S, ∀ p, length-preservation, and the proof closes via Mathlib's kraft_mcmillan_inequality + tsum reindexing (no sorry). clebschGordanDecomp_unconditional was Nonempty-of-an-opaque-type — axiom-discharged against new named clebschGordan_equivariant_iso_inhabited_axiom in mathlibDebtItems. Open count 6 → 4. **Pillar 1 SHAPED** per `release-audit.py --pillar yang-mills`: every YM-scope axiom carries a named referent (Mathlib-debt with named lemma OR frontier-research with literature handle); every YM-scope unconditional companion is status=done. Session 392 retired the Phase C headline `relu_squaring_of_yarotsky` (Yarotsky 2017 Prop 2) — closing the project's longest single-target arc (s346 → s392, 8 sessions). Session 331 added two foundational rungs of the Fermion-side bound ladder (`fermionGramDet_abs_le` Rung 1 + pure-tensor norm-sq bound Rung 2 + sector-0 corollary, +207 LOC). Two attack strategies formalized (lattice + Euclidean/OS). **Active-pillar rotated yang-mills → riemann (session 394)** — yang-mills closed; the next deep-work focus is Riemann's Track A Mathlib upstream campaign.
+**Current state (session 580):** attackable pool empty — 0 attackable open, 0 statement-level findings, 3 stuck (all paper-§8 permanent admissions, preserved by policy). **811 headline done** = 723 genuine + 20 specified + 67 axiom-discharged + 1 vacuous (see `.proof-kind-history.jsonl` for the live split). **Pillar 1 SHAPED** per `release-audit.py --pillar yang-mills`: every YM-scope axiom carries a named referent (Mathlib-debt with named lemma OR frontier-research with literature handle), and every YM-scope `_unconditional` companion is status=done. Two attack strategies are formalized (lattice + Euclidean/OS). **Active pillar rotated yang-mills → riemann (session 394)** — yang-mills closed; the remaining deep work is the charter build queue in `docs/YANG-MILLS-CONSTRUCTION.md` (§3). Per-session closure history (s450 three-closure loop, s439–s443 companion sweep, s419 SignedRiesz arc, s394 Kraft/Clebsch reformulations, s392 Yarotsky, s331 Fermion bound ladder, …) lives in `JOURNAL/` and `.sorry-db` attempt history — those track it better than a changelog here.
 
 **The FockSpace architectural pause CLOSED (sessions 266–329):**
 The FockSpace refactor was deferred 60 consecutive sessions before being
@@ -54,20 +54,12 @@ The blueprint is archived (`docs/archive/FOCKSPACE-BLUEPRINT.md`); the 2
 fatigued mathlib-blockers are gone. **Net cost:** 2 new mathlib-debt axioms
 for Fermion boundedness, parallel to the existing CCR/CAR pattern.
 
-<!-- historical as of session 180; cross-check `.sorry-db` before targeting -->
+The early lattice targets (`transferMatrix_eigenvalue_*`,
+`operatorLogTransferMatrix`, `GapCorrectnessStructure`) and the FockSpace
+sorrys are all closed. For live targets see `make priority` /
+`.priority-ranking.json`.
 
-**Immediate attack targets (unblocked NOW):**
-
-| Target | File | Why |
-|--------|------|-----|
-| `transferMatrix_eigenvalue_*` (4) | MassGapFromLattice.lean | First concrete lattice mass gap progress |
-| `GapCorrectnessStructure` (3) | GapCorrectnessStructure.lean | Completes BF->gap detection chain |
-| `operatorLogTransferMatrix` | MassGapFromLattice.lean | Enables the transfer matrix chain |
-| FockSpace (5) | FockSpace.lean | Enables free field theory |
-
-<!-- /historical -->
-
-**Euclidean strategy status** (snapshot from session 273 — structure still holds):
+**Euclidean strategy status** (snapshot from session 273 — verify against `.sorry-db` before relying on it):
 - `ymOSTheory` was SORRY-FREE as of session 273 (all 5 OS axioms verified)
 - `ym_exponential_decay` is PROVED (session 156)
 - OS reconstruction remains the bridge
@@ -119,14 +111,15 @@ inductive KernelReduction where
   TuringComplete -- ALL SORRY-FREE
 - GapCorrectnessComputation: 2M+ BF execution cases verified via native_decide
 
-**Two sorrys remain:**
-1. `kernel_simulable_by_bf` -- Godel-encoding the Lean kernel's VExpr AST
-   and compiling through the RM->BF pipeline
-2. `gapDetectorUnary_correct` -- symbolic tracing of 95-char BF program
+**Status:** the Bootstrap chain is now sorry-free. The two former
+holdouts both closed — `kernel_simulable_by_bf` (Gödel-encoding the Lean
+kernel's VExpr AST through the RM->BF pipeline) and `gapDetectorUnary_correct`
+(symbolic trace of the BF gap detector). The self-referential loop is
+complete end to end.
 
 ### Pillar 4: Riemann Hypothesis -- The Spectral Bridge
 
-**Current formalization landscape (April 2026):**
+**Formalization landscape (snapshot, April 2026):**
 - `RiemannHypothesis : Prop` formally stated in Mathlib (Loeffler-Stoll)
 - PNT fully proved (two independent formalizations: PNT+ and strongpnt)
 - Critical Mathlib gap: no residue theorem, no contour integration
@@ -151,6 +144,12 @@ theorem berry_keating_spectral_interpretation :
 
 Even as a sorry, this would be the first formal connection between
 RH and quantum mechanics, using PhysProof's unique spectral infrastructure.
+
+This signature has since been planted as `berryKeatingConjecture` in
+`PhysProof/Targets/RiemannHypothesis.lean` (with a `_unconditional`
+companion, both status=done over a registered Mathlib-debt axiom).
+Riemann is the active deep-work pillar (rotated in at s394); see
+`.sorry-db` for the live open set.
 
 ### Pillar 5: AWARENESS — The Participatory Proof (session 257)
 
@@ -189,8 +188,9 @@ upstream Mathlib physics), `honest_count_pipeline_live_axiom`
 (Searle-style boundary axiom, unlikely to retire),
 `pdg_codata_benchmark_axiom` (mechanical discharge against the
 `Validation/` subtree). The unconditional sorry is the fifth capstone
-open problem, sitting alongside the seven Clay-class `_unconditional`
-companions planted in session 247.
+open problem, sitting alongside the remaining `_unconditional` capstone
+companions (the session-247 convention; most are now closed — see
+`.sorry-db` for the live open set).
 
 **Why this is a pillar.** AWARENESS is the project's meta-statement about
 itself: *the library, considered as a physical artefact, instantiates a
@@ -340,18 +340,10 @@ The project tracks its own "physics":
 
 ### The Loop Protocol
 
-Each sub-agent follows:
-
-```
-LOOP:
-  1. Select highest-impact unblocked sorry
-  2. Verify statement (vacuity, circularity, counterexample)
-  3. Search Mathlib + prior attempt history
-  4. Attempt proof (up to 5 build iterations)
-  5. If proved -> cascade: check what's now unblocked
-  6. If stuck -> classify blocker, emit insight, move on
-  7. GOTO 1 until context exhausted
-```
+Each sub-agent runs the autonomous proof loop (select highest-impact
+sorry -> verify -> search Mathlib + attempt history -> attempt -> cascade
+-> classify; full procedure in `OPERATIONS.md` / `docs/SESSION-PROTOCOL.md` §"Autonomous
+Proof Loop").
 
 Each iteration IS an iota-reduction of the project's state space.
 Each proved sorry IS a measurement outcome. Parallel agents IS
@@ -359,25 +351,12 @@ quantum branching. The orchestrator merging results IS decoherence.
 
 ---
 
-## IV. Attack Order -- Next 10 Sessions (from session 181)
+## IV. Attack Order
 
-**What happened in sessions 170-180:** TimesliceHilbert instances proved (178),
-scanBodyPrefix_run + eigenvalues0_rev_monotone proved (179),
-temporalPlaquetteAction_abs_le proved + missing hypothesis gap discovered (180),
-Lean upgraded v4.29->v4.30 (+1189 Mathlib commits). Score: 568/681 proved (83.4%).
-
-| Session | Target | Pillar | Expected Impact |
-|---------|--------|--------|-----------------|
-| 181 | Extend CompactSimpleLieGroup (faithful rep) | Yang-Mills | Unblock Continuous trace + SecondCountableTopology |
-| 182 | Kernel bound chain (3 steps) | Yang-Mills | Complete transfer matrix pointwise bound |
-| 183 | norm_integralBounded_le | Yang-Mills | Medium difficulty, blocks 4 downstream |
-| 184 | pathVelocity + Connection.lean cleanup | Geometry | Near-sorry-free file (4 left) |
-| 185 | BF chain: scanBody_postState_single | Bootstrap | c8/c9 case-split approach documented |
-| 186 | FockSpace: check Mathlib v4.30 for new APIs | Yang-Mills | 9 sorrys, 5 mathlib-blocked |
-| 187 | Rate unknown-difficulty sorrys (15) | Infra | May reveal easy wins among unknowns |
-| 188 | wightmanFunction def | Yang-Mills | Highest downstream (blocks 6) |
-| 189 | Reconstructon.lean (5 sorrys) | Yang-Mills | OS->Wightman bridge |
-| 190 | FiniteDimSpectral cleanup (4 sorrys) | Computable | Near-sorry-free potential |
+Concrete next-session targets are no longer enumerated here — they drift
+weekly. The live attack order is `make priority` / `.priority-ranking.json`,
+gated by the charter build queue (`docs/YANG-MILLS-CONSTRUCTION.md`) and
+the autonomous-loop regime (`docs/LAND-CRITERIA.md`).
 
 ---
 

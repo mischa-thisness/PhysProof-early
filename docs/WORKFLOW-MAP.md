@@ -169,7 +169,7 @@ phases and hard gates. Wall-clock 3–8 minutes.
 
 ```
 Phase 0  Build gate (hard gate, retries 2×)
-Phase A  Full integrity (23 dimensions, 2 waves)
+Phase A  Full integrity (2 waves)
 Phase B  Calibration + learning (with honesty audit
          + Structural audits, session 311; parallel:
            audit-scripts · audit-state-paths

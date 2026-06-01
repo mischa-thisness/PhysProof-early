@@ -1,11 +1,11 @@
 # Audit Protocol
 
-Reference document for the 23-dimension integrity system, audit script descriptions, known findings, and historical resolutions.
+Reference document for the integrity system (22 dimensions documented below; `make integrity` runs 24 standalone checks), audit script descriptions, known findings, and historical resolutions.
 Read during integrity checks or when investigating audit failures.
 
-## Automated Integrity System (23 Dimensions)
+## Automated Integrity System (22 documented dimensions)
 
-The session briefing (`make session`) automatically runs 23 integrity checks (Wave 1: parallel read-only + Wave 2: build-dependent + Wave 3: lint). `make end` re-runs core scans but skips read-only checks if no .lean files changed (via `.session-scan-stamp`). Run standalone checks manually with `make integrity`.
+The session briefing (`make session`) runs the integrity checks in parallel waves (Wave 1: read-only + Wave 2: build-dependent + Wave 3: lint). `make end` re-runs core scans but skips read-only checks if no .lean files changed (via `.session-scan-stamp`). Run standalone checks manually with `make integrity` (which runs all **24** checks in the Makefile's `INTEGRITY_CHECKS`). **Count note:** the integrity-dimension count has drifted across the repo — this table documents 22, the project branding says 23, and `make integrity` runs 24; the table is the documented subset, pending a canonicalization pass.
 
 | Check | Script | What it catches | Standalone |
 |-------|--------|-----------------|------------|
@@ -137,7 +137,7 @@ A sorry in a **definition body** is dangerous: downstream code inherits a silent
 4. Flags poisoned milestone theorems
 5. Outputs `.contagion-db` (JSON)
 
-Known contagion chains:
+Historical contagion chains (all resolved — illustrate the shape the scan looks for; run `make contagion` for live state):
 - `sl2c_to_lorentz := sorry` → `PoincareCover.mul` → Wightman covariance (W6)
 - `BosonNParticleSpace := sorry` → 13 downstream dependents in FockSpace
 - `freeScalarField := sorry` → mass gap theorem and axiom verification
@@ -162,7 +162,7 @@ Prevents weakening type signatures to make a sorry disappear. Detection patterns
 
 ### @[csimp] / Compiler Trust Scan (`csimp-scan.sh`)
 
-`@[csimp]` can **smuggle axioms into proofs** without `#print axioms` detecting them ([lean4#7463](https://github.com/leanprover/lean4/issues/7463)). Also checks `@[implemented_by]` and `@[extern]`. Currently 0 compiler-trust declarations but 71 `native_decide` uses.
+`@[csimp]` can **smuggle axioms into proofs** without `#print axioms` detecting them ([lean4#7463](https://github.com/leanprover/lean4/issues/7463)). Also checks `@[implemented_by]` and `@[extern]`. Currently 0 compiler-trust declarations but 165 `native_decide` uses.
 
 ### #lint — All Env Linters (`run-lint.sh`)
 
@@ -170,14 +170,14 @@ Prevents weakening type signatures to make a sorry disappear. Detection patterns
 
 | Linter | Source | What it catches | Suppressed |
 |--------|--------|----------------|-----------|
-| `vacuousDecl` | PhysProof Linter.lean | True conclusions, ∃ x True, True struct fields | 47 |
-| `sorryInDef` | PhysProof Linter.lean | sorry in def/instance/abbrev bodies | 13 |
-| `barePropField` | PhysProof Linter.lean | bare Prop structure fields | 12 |
+| `vacuousDecl` | PhysProof Linter.lean | True conclusions, ∃ x True, True struct fields | 8 |
+| `sorryInDef` | PhysProof Linter.lean | sorry in def/instance/abbrev bodies | 2 |
+| `barePropField` | PhysProof Linter.lean | bare Prop structure fields | 0 |
 | `impossibleInstance` | Batteries | instances with uninferrable arguments | 3 |
 | `synTaut` | Batteries | syntactic tautologies (`a = a`) | 3 |
-| `checkUnivs` | Batteries | bad `max u v` universe levels | 3 |
+| `checkUnivs` | Batteries | bad `max u v` universe levels | 6 |
 
-All 79 suppressed cases tracked in `.nolint-registry` via `scripts/nolint-audit.sh`.
+The `Suppressed` counts are a snapshot — run `make nolint-audit` for the live tally tracked in `.nolint-registry` (22 entries at last scan).
 
 **13 informational linters** (don't block build): unusedArguments (~156), docBlame (~75), simpNF/simpVarHead/simpComm, dupNamespace, defLemma, unusedHavesSuffices, structureInType, checkType/nonClassInstance, deprecatedNoSince/tacticDocs.
 
@@ -217,41 +217,42 @@ Sorry'd typeclass instances propagate via silent resolution. Different from axio
 | `.signature-registry` | Committed | `signature-registry.py` | Type signature snapshots |
 | `.proof-metrics-db` | Committed | `proof-metrics.sh` | Proof term size/complexity (validated: skips write on extraction failure) |
 | `.nolint-registry` | Committed | `nolint-audit.sh --snapshot` | Current @[nolint] suppressions |
-| `.references-db` | **Ephemeral** | `scan-references.py` | Parsed from Lean `/- REFERENCES -/` blocks |
+| `.references-db` | Committed | `scan-references.py` | Parsed from Lean `/- REFERENCES -/` blocks |
 | `.session-scan-stamp` | **Ephemeral** | `start-session.sh` | Dedup timestamp |
 
 ### Source-Embedded Metadata
 
 Audit-relevant metadata lives directly in Lean source files:
 
-- **`/- REFERENCES -/` blocks** — Academic citations enriched with DOIs, abstracts, citation counts (108 files). Enriched by `scripts/enrich-references.py` via scholarly APIs.
-- **`/- NARRATIVE -/` blocks** — AI-generated module descriptions (71 files).
+- **`/- REFERENCES -/` blocks** — Academic citations enriched with DOIs, abstracts, citation counts (226 files). Enriched by `scripts/enrich-references.py` via scholarly APIs.
+- **`/- NARRATIVE -/` blocks** — AI-generated module descriptions (230 files).
 - **`/- @dashboard -/` blocks** — Node metadata (id, label, phase, difficulty, ref, url).
 
 ## Known Audit Findings
 
-Run `make integrity` for the full suite. Prioritized actions in `AUDIT-ACTIONS.md`.
+Run `make integrity` for the full suite. Prioritized actions in `docs/audit-archive/AUDIT-ACTIONS.md` (archived).
 
 ### Open Issues
 
-**Axiom contagion** (13 sorry'd defs, 33 source-level downstream, 139 kernel-level transitive):
-- `constructiveProofChain` → 17 downstream (infrastructure tracking only, not math)
-- `segalFieldFn` → 6 downstream, poisons `freeScalarField` chain
-- `freeScalarField` → `free_scalar_has_mass_gap` milestone poisoned
-- FockSpace cluster: `bosonSectorCore`, `bosonSymInner`, `fermionSectorCore` (Mathlib-blocked)
-- `spectralPVM` → blocks `bounded_spectral_theorem`
-- Resolved: `adjoint` definition (session 142), `sl2c_to_lorentz`, `YMConfigSpace`
+These are point-in-time findings — run `make integrity` for live state.
 
-**True placeholder fields:**
-- 3 CRITICAL: `LieGroupRep.smooth`, `LieAlgValued1Form.smooth`, `LieAlgValued2Form.smooth`
-- 1 HIGH: `PrefixFreeSet.kraft_inequality`
-- 41 "done" proofs tainted
+**Axiom contagion:** 0 sorry'd defs, 0 downstream poisoned at last scan. The
+former chains (`segalFieldFn`/`freeScalarField` → `free_scalar_has_mass_gap`,
+the FockSpace cluster) resolved sessions 328-333; see Resolved Issues. Run
+`make contagion` for live numbers.
+
+**True placeholder fields:** restructured to opaque Prop + named placeholder
+axiom (the `feedback_true_placeholder_fix_pattern` convention) — the former
+`LieGroupRep.smooth`, `LieAlgValued{1,2}Form.smooth`, and
+`PrefixFreeSet.kraft_inequality` `: True` fields are now visible in
+`#print axioms`. Run `make struct-fields` / `make vacuous-axioms` for any live
+bare-Prop findings.
 
 **Tautological proofs:** `gluonRep_dim` (definitional rfl), `quantum_classical_without_LHV` (restates hypotheses)
 
-**Instance sorry contagion:** 5 CRITICAL (3 FockSpace, 2 GrandUnification)
+**Instance sorry contagion:** 0 at last scan (the former FockSpace + GrandUnification clusters resolved).
 
-**Vacuous axiomatizations:** 5 structures with all-bare-Prop fields
+**Vacuous axiomatizations:** 1 HIGH at last scan — `SheafOfSorriesAgenda` (3 bare-Prop fields), the In-Verse Elephant §5-§6 cohomological skeleton (intentional research direction; see `Foundations/Metatheory/SheafOfSorries.lean`). Run `make vacuous-axioms` for live state.
 
 **False/deprecated statements:**
 - `haltSimulation` → use `haltSimulation_of_halt`
@@ -270,4 +271,4 @@ Run `make integrity` for the full suite. Prioritized actions in `AUDIT-ACTIONS.m
 - **Session 151** — Dashboard apostrophe/esbuild blank-page bug. Added Layer 1.5 JS syntax gate.
 - **Session 152** — esbuild comment-separator blank-page bug. Added `--use-gl=swiftshader` for Puppeteer.
 - **Session 214** — Gemini cross-audit fixes: `.audit-db` tally bug (case-sensitive severity counting masked 1 critical + 2 high), `.proof-metrics-db` corruption (16 `?` entries pruned, guard added), `.contagion-db` now surfaces `.kernel-sorry-db` transitive closure (139 vs 33), `end-session.sh` guards `write_loop_state` against `?` SID.
-- **Session 156** — Dashboard node inspect overhaul: kind badges, tags, statement_typechecks, missing_typeclasses, hover hints on all sections. Reference deduplication across 4 sources (SRC, links, REFERENCES, sorry-db) with DOI/arXiv/citation badges. Narratives migrated to `/- NARRATIVE -/` blocks. `.references-db` made ephemeral. Scan deduplication via `.session-scan-stamp`. Smoke test `/data` crash fixed. Removed ~580 lines dead code (renderDataView, /data tests).
+- **Session 156** — Dashboard node inspect overhaul: kind badges, tags, statement_typechecks, missing_typeclasses, hover hints on all sections. Reference deduplication across 4 sources (SRC, links, REFERENCES, sorry-db) with DOI/arXiv/citation badges. Narratives migrated to `/- NARRATIVE -/` blocks. `.references-db` made ephemeral (later re-committed; it is git-tracked now — see the Database Layer table). Scan deduplication via `.session-scan-stamp`. Smoke test `/data` crash fixed. Removed ~580 lines dead code (renderDataView, /data tests).

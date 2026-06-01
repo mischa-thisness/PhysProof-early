@@ -1,7 +1,7 @@
 # PhysProof Architecture
 
 Reference document for codebase structure, conceptual architecture, build order, and phase descriptions.
-Read on demand when exploring the codebase or planning work across modules.
+Consult when exploring the codebase or planning cross-module work.
 
 ## Directory Structure
 
@@ -204,40 +204,21 @@ PhysProof/
 │       ├── GrandUnification.lean                # THE Grand Unified Proof capstone (Phase 9)
 │       └── RiemannHypothesis.lean               # Berry-Keating spectral bridge (Pillar 4)
 │
-│   ├── Validation/
+│   ├── Validation/                              # 61 files, reorganized into 5 subdirs (April 2026)
 │   │   ├── Measurement.lean                    # Measurement structure (value ± uncertainty)
 │   │   ├── Consistency.lean                    # consistentWith predicate (interval ⊆ bound)
 │   │   ├── Falsifiability.lean                 # Popper's falsifiability framework
 │   │   ├── TestablePrediction.lean             # Generic theory-vs-experiment typeclass
-│   │   ├── BellTest.lean                       # Bell inequality tests (Hensen, Aspect, etc.)
-│   │   ├── BekensteinTest.lean                 # Black hole entropy (Sgr A*, M87*)
-│   │   ├── SpectralTest.lean                   # Hydrogen 1S-2S spectral test
-│   │   ├── QCDTest.lean                        # Strong coupling + proton mass (PDG 2024)
-│   │   ├── GUTTest.lean                        # Proton decay limits (Super-K 2020)
-│   │   ├── DigitalTest.lean                    # Holometer null result (spacetime noise)
-│   │   ├── AsymptoticFreedomTest.lean          # QCD asymptotic freedom predictions
-│   │   ├── CMBTest.lean                        # Cosmic microwave background predictions
-│   │   ├── CasimirQHETest.lean                 # Casimir effect + quantum Hall effect
-│   │   ├── ConstructiveQFTTest.lean            # Constructive QFT pipeline validation
-│   │   ├── GlueballTest.lean                   # Glueball mass predictions (lattice QCD)
-│   │   ├── GravitationalWaveTest.lean          # Gravitational wave predictions (LIGO)
-│   │   ├── HiggsTest.lean                      # Higgs boson mass + couplings (LHC)
-│   │   ├── LandauerTest.lean                   # Landauer's principle experimental tests
-│   │   ├── NeutrinoTest.lean                   # Neutrino oscillation predictions
-│   │   ├── TeleportationTest.lean              # Quantum teleportation fidelity
-│   │   ├── WBosonTest.lean                     # W boson mass + width (CMS/LEP)
-│   │   ├── ElectronGMinus2Test.lean            # Electron g-2 (most precise QED test)
-│   │   ├── LambShiftTest.lean                  # Hydrogen Lamb shift (QED triumph)
-│   │   ├── MuonGMinus2Test.lean                # Muon g-2 anomaly (5σ tension)
-│   │   ├── TopQuarkTest.lean                   # Top quark mass (CMS/ATLAS)
-│   │   ├── QuarkMassTest.lean                  # Quark mass spectrum (PDG 2024)
-│   │   ├── CPViolationTest.lean                # CKM matrix + Jarlskog invariant
-│   │   ├── BlackHoleTest.lean                  # EHT black hole shadows (M87*/Sgr A*)
-│   │   ├── SuperconductorTest.lean             # BCS gap ratio + high-Tc
 │   │   ├── CrossValidation.lean                # Cross-experiment consistency proofs
-│   │   ├── ParticleZooTest.lean                # 13 PDG 2024 particle masses + Z width + lifetimes (session 214)
-│   │   ├── FundamentalConstantsTest.lean       # CODATA 2022 constants + 3.1σ shift detection (session 214)
-│   │   └── MutationTest.lean                   # Specification strength via deliberate mutation (session 214)
+│   │   ├── MutationTest.lean                   # Specification strength via deliberate mutation (session 214)
+│   │   ├── ParticleZooTest.lean                # PDG particle masses + Z width + lifetimes (session 214)
+│   │   ├── FundamentalConstantsTest.lean       # CODATA constants + σ-shift detection (session 214)
+│   │   ├── (loose *Test.lean)                  # DigitalTest, LandauerTest, AwarenessTest, + other top-level tests
+│   │   ├── ParticlePhysics/                    # 17 files: QCD, GUT, Higgs, Bell, W/Top quark, electron/muon g-2, Lamb shift, neutrino, CP violation, spectral, ...
+│   │   ├── CondensedMatter/                    # 7 files: Casimir/QHE, superconductor, Josephson, graphene QHE, FQHE, ...
+│   │   ├── QuantumInfo/                        # 5 files: teleportation, super-dense coding, HOM dip, HBT coherence, quantum-algorithm benchmarks
+│   │   ├── QuantumGravity/                     # 8 files: Bekenstein, Bousso bound, Benincasa-Dowker, Immirzi-Barbero, LQC bounce, Myrheim-Meyer, spin network
+│   │   └── CosmologyGravity/                   # 6 files: black-hole shadow, CMB, gravitational wave, precision GR, PTA, ...
 │   │
 │   ├── Interactive/
 │   │   └── Explore.lean                         # Guided physics REPL: computation, validation, proofs (session 214)
@@ -252,8 +233,8 @@ PhysProof/
 
 Three types of structured metadata live directly in Lean source files:
 
-- **`/- REFERENCES ... -/`** blocks — Academic citations enriched with DOIs, abstracts, citation counts via `scripts/enrich-references.py` (arXiv, Semantic Scholar, Crossref APIs). 108 files have these.
-- **`/- NARRATIVE ... -/`** blocks — AI-generated prose descriptions of each module's mathematical content. 71 files have these.
+- **`/- REFERENCES ... -/`** blocks — Academic citations enriched with DOIs, abstracts, citation counts via `scripts/enrich-references.py` (arXiv, Semantic Scholar, Crossref APIs). 225 files have these.
+- **`/- NARRATIVE ... -/`** blocks — AI-generated prose descriptions of each module's mathematical content. 229 files have these.
 - **`/- @dashboard ... -/`** blocks — Dashboard node metadata (id, label, phase, difficulty, ref, url). All Targets/ and Validation/ files.
 
 ### Derived Databases (Ephemeral)
@@ -262,19 +243,21 @@ These are regenerated from source during `make session` — not committed to git
 
 | File | Generated by | Purpose |
 |------|-------------|---------|
-| `.references-db` | `scan-references.py` | Parsed REFERENCES + NARRATIVE blocks → JSON for dashboard |
 | `.narratives-db` | `generate-narratives.py` | AI narrative cache (Claude Opus) |
 | `.session-scan-stamp` | `start-session.sh` | Timestamp for scan deduplication in `make end` |
 
 ### Committed Databases
 
+Sizes grow every session; not annotated here.
+
 | File | Generated by | Purpose |
 |------|-------------|---------|
-| `.sorry-db` (1.5M) | `sorry-scan.sh` | Master sorry registry: status, difficulty, deps, attempts |
-| `.audit-db` (44K) | `audit-scan.sh` | 23-dimension integrity findings |
-| `.contagion-db` (11K) | `axiom-contagion.py` | Sorry'd defs that silently poison downstream |
-| `.proof-metrics-db` (11K) | `proof-metrics.sh` | Proof term size/complexity per session |
-| `.papers-db` (3.1M) | `generate-papers.py` | AI-generated HTML mathematical papers (cached) |
+| `.sorry-db` | `sorry-scan.sh` | Master sorry registry: status, difficulty, deps, attempts |
+| `.audit-db` | `audit-scan.sh` | Integrity findings (22 dimensions) |
+| `.contagion-db` | `axiom-contagion.py` | Sorry'd defs that silently poison downstream |
+| `.proof-metrics-db` | `proof-metrics.sh` | Proof term size/complexity per session |
+| `.papers-db` | `generate-papers.py` | AI-generated HTML mathematical papers (cached) |
+| `.references-db` | `scan-references.py` | Parsed REFERENCES + NARRATIVE blocks → JSON for dashboard (committed) |
 
 ### Reference Enrichment Pipeline
 
@@ -284,7 +267,7 @@ sorry-db references ──┐
 existing REFERENCES ───┘         │                          │
                         Crossref/S2/arXiv APIs       scan-references.py
                                                             │
-                                                     .references-db (ephemeral)
+                                                     .references-db (committed)
                                                             │
                                                push-dashboard.sh → KV → dashboard
 ```
@@ -364,7 +347,7 @@ Each phase must `lake build` successfully before starting the next phase in its 
 **Do not rely on code examples in this document.** Always read the actual `.lean` source files for current definitions.
 
 ### Phase 0: Project Skeleton (COMPLETE)
-All 167 files exist with correct imports and type signatures. `lake build` succeeds.
+All skeleton files exist with correct imports and type signatures. `lake build` succeeds.
 
 ### Phase 1: Unbounded Operator Library (Track A — Critical Path)
 Files: `Analysis/UnboundedOperator/{Basic,Adjoint,Spectrum,SpectralMeasure,SpectralTheorem,StonesTheorem,Semigroup}.lean` + `Analysis/SpectralTheory/PVMBridge.lean`. Key subtlety: Symmetric ≠ self-adjoint for unbounded operators.
@@ -418,69 +401,31 @@ propositions in paper §4 make the non-implications explicit.
 
 ## Dashboard Architecture
 
-### Navigation
-Two main views accessible from the header nav bar:
-- **Graph** (`/`) — Interactive dependency graph of all proof targets
-- **Live** (`/live`) — Real-time session activity feed
+Dashboard structure (navigation, status bar, node-inspect panel, live feed,
+deploy pipeline) is documented in **[docs/DASHBOARD-GUIDE.md](DASHBOARD-GUIDE.md)**
+— the authoritative reference. Orienting summary only:
 
-Hidden views (accessible by URL, no nav button):
-- **Paradigm** (`/paradigm`) — Trust pyramid, validation, coverage, health
-- **Learn** (`/learn`) — Diagrams and educational content
-
-### Status Bar
-Shows: proved/total + progress bar, unblocked count, stuck count, validated count, empirical coverage %, energy/proof, proof entropy, session count.
-
-### Node Inspect Panel
-Clicking a graph node opens a detail panel with:
-- **Meta line**: status, difficulty, kind badge (theorem/def/instance), estimated lines, file link
-- **Warning badges**: statement broken, axiom candidate, tags (statement-bug, mathlib-blocker)
-- **Missing typeclasses**: concrete Mathlib blockers when present
-- **Kolmogorov density**: information-theoretic complexity (bytes/decl after gzip)
-- **Integrity**: proof integrity %, axiom health %, tainted warnings
-- **Health grade**: A-F with upstream contagion trace
-- **Dependencies**: blocked-by / unblocks with navigation
-- **Open sorrys**: per-sorry kind badge, reference, missing typeclasses, goal state
-- **References**: deduplicated across @dashboard/REFERENCES/sorry-db, with DOI/arXiv/citation count/PDF badges
-- **Proof replay**: tactic traces for proved sorrys
-- **Attempt history**: strategy + result per session
-- **Critical path**: longest chain to millennium prize targets
-- **Hawking radiation**: cross-file sorry impact
-- **Confinement index**: mutually-dependent open sorrys
-- **Experimental evidence**: PDG/CODATA/LHC measurements
-
-All section titles have hover hints explaining what they measure.
+- Two header nav views: **Graph** (`/`, dependency graph) and **Live**
+  (`/live`, session activity feed). The legacy `/paradigm` and `/learn`
+  routes were retired (views removed s156) and 301-redirect to `/`; the
+  `/api/paradigm` data endpoint remains, feeding the paradigm stats overlay.
+- Clicking a graph node opens a detail panel (meta line, integrity/health
+  grade, dependencies, open sorrys, references, proof replay, critical path,
+  experimental evidence, …). Field-by-field breakdown lives in the guide.
 
 ## Frontier Research Areas (Surveyed April 2026)
 
-Six areas investigated for potential integration. Full details in `docs/FRONTIER-RESEARCH.md`.
+Six frontier areas were surveyed for potential integration, in priority
+order: **Constructive QFT 4D** (highest — PhysProof's unbounded spectral
+theory is unique and on the critical path), **Confinement / mass-gap →
+area-law** (high — a bounded, publishable conditional theorem),
+**General Relativity** and **Quantum Gravity / causal sets** (medium),
+**Riemann Hypothesis** (low — number theorists own the pipeline), and
+**Hodge Conjecture** (very low — decades of missing prerequisites).
 
-### Highest Priority: Constructive QFT 4D
-PhysProof has 80% of needed infrastructure. Douglas et al. (March 2026) formalized free bosonic QFT in 4D Euclidean Lean 4 — validates the approach. PhysProof's unbounded spectral theory is unique and on the critical path. `stepApprox_convergence` is the field-wide bottleneck.
-
-### High Priority: Confinement (Mass Gap → Area Law)
-Chatterjee (2021) proved on paper: strong mass gap ⟹ Wilson area law. Not machine-checked. PhysProof already has Wilson loops, lattice gauge theory, Lie groups. Formalizing this conditional theorem is a bounded, publishable goal.
-
-### Medium Priority: General Relativity
-Schwarzschild coordinate pipeline exists (Lean 4, 2026). Rothgang-Massot adding connections to Mathlib. PhysProof has fiber bundles + Jacobson derivation. Can axiomatize Einstein equations as a structure before Mathlib has the full differential geometry chain. Lorentzian geometry exists in NO proof assistant.
-
-### Medium Priority: Quantum Gravity (Causal Sets)
-PhysProof already has causal set foundations, LCQFT, tensor networks. The Hauptvermutung (causality determines conformal geometry) is the natural next target. LQG requires SU(2) representation theory not yet available.
-
-### Low Priority: Riemann Hypothesis
-Statement in Mathlib, PNT proved. Number theorists own this pipeline. PhysProof connection only via Berry-Keating spectral interpretation (speculative).
-
-### Very Low Priority: Hodge Conjecture
-20-40 person-years of missing prerequisite infrastructure. 8 dependency layers, almost all missing. Not tractable for any project in the foreseeable future.
-
-### The Formalization Ecosystem (April 2026)
-
-| Project | Focus | Relationship to PhysProof |
-|---------|-------|--------------------------|
-| Douglas et al. | Free QFT (Euclidean) | Complementary — we have Wightman/unbounded |
-| PhysLean | Particle physics/HEP | Complementary — they have Lorentz algebra |
-| Lean-QuantumInfo | Quantum information | Complementary — we have QD bridge |
-| Rothgang-Massot | Differential geometry | Upstream — their connections benefit us |
-| strongpnt | PNT, zeta function | Orthogonal — number theory |
+Full per-area analysis and the formalization-ecosystem comparison table
+(Douglas et al., PhysLean, Lean-QuantumInfo, Rothgang-Massot, strongpnt)
+live in **[docs/FRONTIER-RESEARCH.md](FRONTIER-RESEARCH.md)**.
 
 ---
 

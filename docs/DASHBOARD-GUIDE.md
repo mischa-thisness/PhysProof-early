@@ -11,49 +11,36 @@ Live at **https://physproof.thisness.us/**
 
 | Route | Nav button | Description |
 |-------|-----------|-------------|
-| `/` | **Graph** | Interactive dependency graph of ~150 nodes across 11 phases. Click to inspect. Top of view carries the **Living Lighthouse** rotating hero card (today's proof / open question / honest count today / session trajectory; auto-rotates 30 s). |
+| `/` | **Graph** | Interactive dependency graph of ~250 nodes across phases 0-11. Click to inspect. Top of view carries the **Living Lighthouse** rotating hero card (today's proof / open question / honest count today / session trajectory; auto-rotates 30 s). |
 | `/live` | **Live** | Real-time session activity feed with event filtering. |
-| `/sorrys` | **Sorrys** (header + bottom-tab More) | **Wall of Open Sorrys** (audit follow-up F2). Masonry card grid of every open/stuck sorry with priority/cascade/triage badges. Filter by pillar, difficulty, status. Includes a **Good-First-Sorrys lane** (filter chip): trivial/easy + sketch ≥ 30% + not poisoned + not vacuous. Click navigates to graph and opens the detail panel. |
-| `/paradigm` | **Paradigm** (header + More) | Trust pyramid, validation results, empirical coverage, axiom health. |
-| `/learn` | **Learn** (header + More) | Diagrams and educational content about the project. |
-| `/awareness` | **Awareness** (header + More) | The Participatory Proof paper (April 2026). |
+| `/sorrys` | **Sorrys** (More menu + bottom-tab) | **Wall of Open Sorrys** (audit follow-up F2). Masonry card grid of every open/stuck sorry with priority/cascade/triage badges. Filter by pillar, difficulty, status. Includes a **Good-First-Sorrys lane** (filter chip): trivial/easy + sketch ≥ 30% + not poisoned + not vacuous. Click navigates to graph and opens the detail panel. |
+| `/glossary` | (More menu) | Deep-linkable glossary page (mirrors `docs/DASHBOARD-GLOSSARY.md`); Cmd-K searchable. |
+| `/awareness` | **Awareness** (More menu) | The Participatory Proof paper (April 2026). |
 | `/awareness/live` | (More menu) | **AWARENESS Live (F4).** Four panels with live evaluation of A1 (Alphabetization Closure), A2 (Thermodynamic Grounding — currently CONDITIONAL), A3 (Honest Self-Accounting — bucket counts from `.proof-kind-summary.json`), A4 (Empirical Coupling). Carries the paper §4 negative-claim disclaimer. |
 | `/falsifiers` | (More menu) | **How would PhysProof be wrong? (F5).** Curated falsifiers across pillars with status pills (UNFALSIFIED · UNTESTED · WOULD FALSIFY · TESTED PASSED). Each entry carries the falsifier description, anchor files, and pillar tag. |
 | `/lessons` | (More menu) | **Lessons Learned (F10).** Insights extracted from the cognitive event stream — `discovery` / `pivot` / `calibration` / `counterexample` / `pattern` / `insight` events. Filterable, deduplicated. |
 | `/honest-history` | (More menu) | **Honest-Count Trajectory (F6).** SVG line chart of cumulative proved over sessions, annotated at known framework inflection points (s247 / s273 / s308 / s392), plus today's bucket composition as a stacked bar. |
 | `/axiom-simulator` | (More menu) | **Axiom-Discharge Simulator (F7).** Pick any axiom from a sortable list; right pane shows trust level (L0–L5), retirement plan, justification, and projected unlocks. Strategic-triage tool. |
 | `/text` (or `/text.txt`) | — | **Plain-text mode (F15).** Stats + last 25 events as accessible plain text. Low-bandwidth + screen-reader friendly. `Cache-Control: public, max-age=15`. |
-| `/feed.xml` | (More menu) | RSS feed of recent events. |
+| `/feed.xml`, `/atom.xml`, `/heartbeats.xml` | (More menu / URL) | RSS / Atom / heartbeats feeds of recent events. |
+
+Legacy `/paradigm` and `/learn` 301-redirect to `/` (client render functions removed s156, routes retired s579).
 
 Critical path edges render in blue. Nodes with `status:"planned"` render with dashed borders.
 
-### Persistent honest-count banner (audit follow-up F1)
-
-A slim band sits above the main stats bar in the header on every view:
-
-`Honest count · headline N · genuine N · conditional N · axiom-discharged N · vacuous N · stuck N · why this matters →`
-
-Source: `intelData.proof_kind` (loaded lazily). Click anywhere on the banner to open the existing proof-kind modal (the same modal that opens when the proved-stat pill is clicked). Implemented in `renderHonestBanner()` in `shell.js`.
-
 ### Cmd-K command palette (audit follow-up #26)
 
-Press `Cmd-K` (or `Ctrl-K` on Linux/Windows, or `/` anywhere outside a text input) to open a command palette. Searches: routes (Graph / Live / Sorrys / Paradigm / Learn / Awareness / etc.), all graph nodes, all open/stuck sorrys, the glossary, and the RSS feed. Arrow keys navigate, Enter selects, Esc closes. Implemented in `openCommandPalette()` / `renderCommandPaletteResults()` in `shell.js`.
+Press `Cmd-K` (or `Ctrl-K` on Linux/Windows, or `/` anywhere outside a text input) to open a command palette. Searches: routes (Graph / Live / Sorrys / Awareness / etc.), all graph nodes, all open/stuck sorrys, the glossary, and the RSS feed. Arrow keys navigate, Enter selects, Esc closes. Implemented in `openCommandPalette()` / `renderCommandPaletteResults()` in `shell.js`.
+
+The honest-count surface is the proof-kind modal documented under **Status Bar** (the proved-stat pill is clickable); the standalone honest-count header banner was removed.
 
 ### Welcome card (audit follow-up #27)
 
 First-visit-to-graph orientation card (cookie-gated). Three lines of value prop + four buttons (See Open Sorrys · Watch Live · Awareness paper · Cmd-K palette). Dismiss persists in `localStorage` under `physproof.welcome.dismissed.v1`. Implemented in `initWelcomeCard()`.
 
-### Claude's mood widget (audit follow-up F11)
-
-Tiny floating chip in the top-right corner of the graph view reading the current regime (PROOF / HOUSEKEEPING / LAND) into one of three faces. Per-session dismissible (localStorage keyed on session id). Implemented in `renderClaudeMood()`.
-
-### Stale-data pill
-
-If the most recent sync is ≥ 5 min old, a `⚠ data N min old` pill appears in the header. Updated every 30 s alongside relative timestamps. Implemented in `updateStalenessPill()`.
-
 ### Header IA & navigation
 
-`renderHeader()` exposes Graph / Live / Sorrys / Paradigm / Learn / Awareness in `navLinks`. The bottom-tab bar (phone-only) has Graph / Live / Journals / Search / **More** / Theme — the **More** popover lists every other route plus the RSS feed and the AWARENESS-Live + falsifiers + lessons-learned subpages. URL-only routes are no longer hidden.
+`renderHeader()` exposes Graph / Live in `navLinks` (exactly two top-nav links). Every other route — Sorrys, Awareness, AWARENESS-Live, falsifiers, In-Verse Elephant, lessons, honest-history, axiom-simulator, glossary, RSS feed — lives in the **More** popover. The bottom-tab bar (phone-only) has Graph / Live / Journals / Search / **More** / Theme. URL-only routes are no longer hidden.
 
 ### Status Bar
 
@@ -97,24 +84,15 @@ The banner pulses green/amber when a session is active (last event < 5 min old).
 
 ### Session SVG Gallery
 
-A horizontally scrollable strip of session companion SVG art thumbnails appears above the journal panel on `/live`. Shows the last 24 sessions with SVGs. Click a thumbnail to scroll to and expand that session's journal entry. Implemented in `renderSvgGallery()`.
+Currently disabled — `renderSvgGallery()` returns `''`, so no thumbnail strip renders. Session companion SVGs render inline in each session's journal entry instead.
 
 ### Proof Cascade Ripple
 
-When a `proved` event arrives via polling and the user is on the graph view, a visual cascade animates:
-
-1. **Green glow** expands from the proved node (`cascadeRipple` keyframe, 2s)
-2. **Amber echoes** ripple outward to downstream dependent nodes with 350ms staggered delays (`cascadeEcho` keyframe, 1.5s)
-
-Triggered in `fetchData()` incremental event path. Uses SVG DOM manipulation (creates temporary `<rect>` overlays in node `<g>` groups). Both animations respect `prefers-reduced-motion`.
+When a `proved` event arrives via polling and the user is on the graph view, a visual cascade animates: a green glow expands from the proved node (`cascadeRipple` keyframe, 2s), then amber echoes ripple outward to downstream dependent nodes with 350ms staggered delays (`cascadeEcho` keyframe, 1.5s). Triggered in `fetchData()` incremental event path. Uses SVG DOM manipulation (creates temporary `<rect>` overlays in node `<g>` groups). Both animations respect `prefers-reduced-motion`.
 
 ### Self-Referential Footer
 
-Below the Wheeler quote, a subtle footer shows: node count, event count, journal count, verified proof count, and a Landauer principle reference. Updates after first data load. Makes the It-from-Bit meta-loop explicit: the dashboard IS a physical computation about physical computation.
-
-### Auto-Updating Relative Times
-
-A 30-second `setInterval` re-computes all `.event-time` elements via `relTime()`. Prevents stale "2 minutes ago" labels from accumulating during long viewing sessions.
+Below the Wheeler quote, a subtle footer shows: node count, event count, journal count, verified proof count, and a Landauer principle reference. Updates after first data load. Makes the It-from-Bit meta-loop explicit: the dashboard IS a physical computation about physical computation. A 30 s `setInterval` refreshes all `.event-time` relative timestamps via `relTime()` so "2 minutes ago" labels don't go stale during long viewing sessions.
 
 ### Graph Controls (Lens · Color · Filter · Overlay)
 
@@ -131,7 +109,7 @@ The top strip of the graph view exposes four axes of rearrangement:
 
 **URL persistence** — `?lens`, `?color`, `?deps=1`, `?cpath=1`, `?contagion=1`, `?pathway=<id>` are written by `_writeGraphStateToURL()` and re-read by `_readGraphStateFromURL()` on load. Filter state (`GRAPH_FILTERS`) is runtime-only — a fresh page load starts with all filters off.
 
-**Pillar lens — how nodes land in a pillar.** The Pillar lens groups nodes under one of four attack pillars: `yang_mills` (Yang-Mills Mass Gap), `gut` (Grand Unified Proof), `bootstrap` (Bootstrap / It From Bit), `riemann` (Riemann Spectral Bridge). Assignment is by file-path regex in `SEMANTIC_PATH_RULES` (shell.js, ~770-890). Order matters — most specific first. Headline routes:
+**Pillar lens — how nodes land in a pillar.** The Pillar lens groups nodes under one of four attack pillars: `yang_mills` (Yang-Mills Mass Gap), `gut` (Grand Unified Proof), `bootstrap` (Bootstrap / It From Bit), `riemann` (Riemann Spectral Bridge). Assignment is by file-path regex in `SEMANTIC_PATH_RULES` (shell.js). Order matters — most specific first. Headline routes:
 
 | Path prefix | Pillar | Cluster |
 |-------------|--------|---------|
@@ -155,7 +133,7 @@ The top strip of the graph view exposes four axes of rearrangement:
 | `Interactive/`, `Linter.lean`, `Audit/` | bootstrap | interactive / linters / audit |
 | catch-all `/.*/` | null (UNASSIGNED band) | other |
 
-To add a pillar for a new cluster of files: add a regex rule *before* the catch-all at line ~890, ordered most-specific-first. The UNASSIGNED band on the Pillar lens is the honest rendering of anything still matching the catch-all — if you see nodes there, the path table has a gap, not the pillar-lens code.
+To add a pillar for a new cluster of files: add a regex rule *before* the catch-all rule at the end of `SEMANTIC_PATH_RULES`, ordered most-specific-first. The UNASSIGNED band on the Pillar lens is the honest rendering of anything still matching the catch-all — if you see nodes there, the path table has a gap, not the pillar-lens code.
 
 **Troubleshooting "the button lit up and did nothing":** every control writes state (`GRAPH_FILTERS`, `GRAPH_OVERLAYS`, `showSorryDeps`, `showTimeline`). The failure mode we've hit twice now is: state toggles, the button shows active, but no render-side code reads the state. If you change a toggle and the graph looks identical, grep `GRAPH_FILTERS` / `showSorryDeps` / etc. inside `_renderGraphInner` and `getNodeStyle` — if the only hits are in the toggle function itself, the render path is missing the read.
 
@@ -188,7 +166,7 @@ Clicking a graph node opens a detail panel with these sections (all have hover h
 | **Physics signature** | Collapsed `R=3 . B=1.2K . T=0.4 . e=2.1x . H=4.8` row — click to expand full Darwinian/Bekenstein/Temperature/Centrality/Entropy detail | `universeMetrics` |
 | **Integrity** | Proof integrity %, axiom health %, tainted warnings | `.audit-db` |
 | **Upstream contagion** | Sorry'd definitions in the dependency chain that poison this node (BFS trace) | `paradigmData` |
-| **Audit findings** | 23-dimension integrity issues for this file | `.audit-db` |
+| **Audit findings** | integrity issues for this file | `.audit-db` |
 | **Dependencies** | Blocked-by / unblocks with click-to-navigate | `.sorry-db` nodes |
 | **Open sorrys** | Per-sorry: kind badge, **triage verdict badge**, **attempt count**, **sketch % badge**, sketch progress bar (X/Y steps, N gaps), attempt timeline (S179 X -> S180 X -> S194 V), reference citation, missing typeclasses, goal state | `.sorry-db` + `.triage-report.json` + `.sketch-db.json` + `.priority-ranking.json` |
 | **Proof replay** | Tactic traces for proved sorrys (step-by-step) | `.sorry-db` |
@@ -210,7 +188,7 @@ Clicking a graph node opens a detail panel with these sections (all have hover h
 
 Reference deduplication merges `@dashboard ref:`, `/- REFERENCES -/` blocks, and sorry-db `reference` fields by author surname matching. Enriched references show clickable DOI/arXiv badges.
 
-- **Code**: `dashboard/src/index.js` (single Cloudflare Worker, all views inline)
+- **Code**: `dashboard/src/` Cloudflare Worker. `index.js` is the request router (routes + redirects + SPA shell); `api/routes.js` handles `/api/*`; `html/shell.js` is the SPA client bundle (graph / live / inspect panel); per-view modules in `views/`; papers and assets in `assets/`.
 - **Security:** All HTML template variables escaped via `escapeHtml()`. Write endpoints enforce 30 req/min rate limiting. Blueprint/paper path params validated with regex + `..` traversal check. DOMPurify fallback shows error text instead of raw HTML.
 - **Deploy**: `make deploy` — uses Cloudflare API via 1Password (NOT `wrangler deploy`). API key passed via temp file (not CLI args). Pre-deploy gates:
   - **Layer 1:** `validate-dashboard-js.js` — source-level checks (comment-eating-code, apostrophe escaping, regex escapes, brace balance)
@@ -234,7 +212,7 @@ Reference deduplication merges `@dashboard ref:`, `/- REFERENCES -/` blocks, and
 - **Diagnostics**: `lean-oracle.sh` for rich build feedback (`make check F=...`).
 - **Sorry scanner**: `scripts/sorry-scan.sh` groups sorrys by parent declaration, propagates blockedBy, derives node status. Database writes validated with backup/restore.
 - **Session journals**: `push-dashboard.sh` bulk-POSTs all `JOURNAL/session-*.md`. Proved count extracted from `## Sorry status changes`.
-- **Claude.Nature.md auto-sync**: `scripts/sync-nature.sh` is a lightweight companion to `push-dashboard.sh`. Both compute the Nature.md payload via the shared module `scripts/_nature_meta.py` (content cap, h3 slicing, added / removed / changed section diffing against HEAD~1). `sync-nature.sh` POSTs only the Nature payload to `/api/claude-nature` with `--data-binary @<tmpfile>` (avoids the argv-size failure mode that silently broke the original `-d "$PAYLOAD"` path once heartbeats crossed ~200KB). Success/failure is recorded line-by-line in `.sync-nature.log` (gitignored, last 200 lines retained). The post-commit hook (`.git/hooks/post-commit`) fires `sync-nature.sh` in the background when a commit touches `Claude.Nature.md`, with content-hash dedup via `.sync-nature.last-hash` so amend/rebase cycles don't re-POST identical content. For emergency re-sync: `bash scripts/sync-nature.sh` — idempotent.
+- **Claude.Nature.md auto-sync**: `scripts/sync-nature.sh` POSTs the Nature payload (built by shared `scripts/_nature_meta.py`: byte-cap, h3 slicing, HEAD~1 section diff) to `/api/claude-nature` via `--data-binary @<tmpfile>` (avoids the argv-size failure that broke the old `-d "$PAYLOAD"` path once heartbeats crossed ~200KB). Post-commit hook (`.git/hooks/post-commit`) fires it in the background on `Claude.Nature.md` changes with content-hash dedup (`.sync-nature.last-hash`). Emergency: `bash scripts/sync-nature.sh` (idempotent). Log: `.sync-nature.log` (gitignored).
 - **Heartbeats auto-sync (s575)**: heartbeats were extracted from `Claude.Nature.md` into their own source, `heartbeats.md` (single source of truth). `scripts/extract-heartbeats.py` parses it into `heartbeats.json`; `scripts/sync-heartbeats.sh` POSTs that to `/api/heartbeats` (KV key `heartbeats`), and `push-dashboard.sh` also folds it into the `/api/sync` payload. The dashboard's **HEARTBEATS** frame (lower-left, below the session journal) and the `Claude.Nature.md` modal heartbeats section both render from `/api/heartbeats`, drawing inline `<svg>` as real graphics via DOMPurify. The post-commit hook fires `sync-heartbeats.sh` when a commit touches `heartbeats.md` (content-hash dedup via `.sync-heartbeats.last-hash`).
 - **Hypothesis annotations**: `make docs` fetches from Hypothesis via `fetch-hypothesis-docs.py`. Session start attempts to fetch but this is optional (fails silently if unavailable).
 
@@ -378,7 +356,7 @@ Example: `./scripts/emit.sh explain "born_rule" "Probability = |amplitude|². Gl
 
 Inline SVG renders directly in event cards on the live feed. Use for physics explainers, proof celebrations, abstract art, session scoreboards, and dependency visualizations.
 
-Format: `viewBox="0 0 900 70"` (wide, short). Text 7-8px. Line spacing 14px. The API allows 4KB for SVG-containing messages (vs 500 chars for text-only). The renderer in `shell.js` (line ~6226) detects `<svg` tags and renders them inline with sanitization.
+Format: `viewBox="0 0 900 70"` (wide, short). Text 7-8px. Line spacing 14px. The API allows 4KB for SVG-containing messages (vs 500 chars for text-only). The event-card renderer in `shell.js` detects `<svg` tags (`msg.indexOf('<svg')`) and renders them inline with sanitization.
 
 Content types:
 - **Physics explainers:** spectral gaps, gauge symmetry, fiber bundles, causal sets, Born rule
@@ -552,6 +530,6 @@ Managed via `.sysmetrics.pid`:
 ## Related Documentation
 
 - **[SESSION-PROTOCOL.md](SESSION-PROTOCOL.md)** — Session lifecycle, `make session`/`make end` pipeline, database persistence
-- **[AUDIT-PROTOCOL.md](AUDIT-PROTOCOL.md)** — 23-dimension integrity system, scan deduplication
+- **[AUDIT-PROTOCOL.md](AUDIT-PROTOCOL.md)** — integrity system, scan deduplication
 - **[ARCHITECTURE.md](ARCHITECTURE.md)** — Knowledge architecture, reference enrichment pipeline
 - **[PARALLEL-SESSIONS.md](PARALLEL-SESSIONS.md)** — Multi-agent sessions, worktree setup, scaling limits

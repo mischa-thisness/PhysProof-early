@@ -15,25 +15,24 @@ This protocol exists because Claude's default behavior under-invests. Self-repor
 ## Scope — which sorrys this protocol applies to (session 308)
 
 This protocol applies only to sorrys classified as **`attackable`** by
-`scripts/_sorry_classify.py`. Two classes are explicitly out of scope:
+`scripts/_sorry_classify.py` (tag-to-class mapping owned there; see
+PROTOCOLS.md §Target classes). Two classes are explicitly out of scope:
 
-- **`permanent` class** (tags: `permanent-by-design`, `honest-open-gap`,
-  `paper-admission`, `in-verse-elephant-§8`). Project policy (CLAUDE.md
-  § Honest-Count Framework, `HonestGaps.lean`) preserves these as
-  permanent admissions. `effort-check.py` carries an `N/A` verdict on
-  them in the JSON output and surfaces them in a dedicated "Permanent
-  admissions" briefing section. Attempting to discharge one falsifies
-  the policy frame — the sorry IS the content of the admission.
-- **`fatigued_blocker` class** (tags include `mathlib-blocker` AND status
-  is `stuck`). The named referent is stable across sessions; the
-  resolution path runs through a **multi-session in-house build**
-  (charter Layer 13-14 typically — cluster expansion, block-spin RG, or
-  similarly large layers in `docs/YANG-MILLS-CONSTRUCTION.md`) rather
-  than further per-target retry. Surfaced tersely in the briefing's
-  effort section ("informational, well-invested"), kept off the RED
-  ladder. The class name preserves the "mathlib-blocker" tag for tooling
-  continuity, but the **resolution semantics are in-house**: when the
-  charter layer that retires the named referent lands, the tag is
+- **`permanent` class**. Project policy (CLAUDE.md § Honest-Count
+  Framework, `HonestGaps.lean`) preserves these as permanent admissions.
+  `effort-check.py` carries an `N/A` verdict on them in the JSON output
+  and surfaces them in a dedicated "Permanent admissions" briefing
+  section. Attempting to discharge one falsifies the policy frame — the
+  sorry IS the content of the admission.
+- **`fatigued_blocker` class**. The named referent is stable across
+  sessions; the resolution path runs through a **multi-session in-house
+  build** (charter Layer 13-14 typically — cluster expansion, block-spin
+  RG, or similarly large layers in `docs/YANG-MILLS-CONSTRUCTION.md`)
+  rather than further per-target retry. Surfaced tersely in the
+  briefing's effort section ("informational, well-invested"), kept off
+  the RED ladder. The class name preserves the "mathlib-blocker" tag for
+  tooling continuity, but the **resolution semantics are in-house**: when
+  the charter layer that retires the named referent lands, the tag is
   removed and the target re-enters the `attackable` class. Mathlib
   shipping the result first is a happy accident, not the plan.
 
@@ -65,7 +64,7 @@ A RED verdict overrides any subjective sense that the target is blocked. If effo
 
 ## Pre-attempt checklist (5 checks, 2–5 minutes)
 
-Run this before the first real proof attempt. It catches the 12% false-statement rate that killed sessions 148–153.
+Run this before the first real proof attempt (expands CLAUDE.md §Statement Verification Protocol with the operational recipes below). It catches the 12% false-statement rate that killed sessions 148–153.
 
 1. **Vacuity check.** Can the hypotheses be instantiated at all? Try `example : <hypotheses> := ...` with a concrete case. If you can't construct even one witness, the theorem is vacuously true and the statement is wrong.
 2. **Circularity check.** Does your intended strategy's premises require the conclusion? Write the strategy as prose first: *"To prove P, I need Q. To prove Q, I need P."* — stop immediately if P appears on the right.
@@ -73,7 +72,7 @@ Run this before the first real proof attempt. It catches the 12% false-statement
 4. **Type constraint scan.** Hidden constraints — ℕ vs ℚ, bounded vs unbounded, `MeasurableSet` vs `BorelMeasurable`, `HasCompactSupport` assumptions. Read the type signature character-by-character; half the stuck sessions are a missing instance, not a missing proof.
 5. **Counterexample search.** Try `decide`, `norm_num`, or hand-pick 2–3 small instances. Find counterexamples before investing in a proof.
 
-If any of 1–5 fails, **stop and verify the statement before proving**. Tag the sorry appropriately (`@audit false-statement` or run `update-sorry.py --tag false-statement`) and move on.
+If any of 1–5 fails, **stop and verify the statement before proving**. Tag the sorry appropriately (`@audit false-statement` in-source, or run `python3 scripts/update-sorry.py <name> --tags false-statement`) and move on.
 
 ## Attempt ladder (what to try, in order)
 
@@ -113,7 +112,7 @@ The following phrases require the specified proof before use in journals, commit
 | "Too hard" | Log ≥ 5 attempts first; reclassify as "blocked-by-X" with named blocker |
 | "Stuck" | Cite the specific error message + line number that you cannot advance past |
 
-These aren't rhetorical rules. They're operational: bail-reasons without named referents are indistinguishable from "I got bored." The bans force the diagnosis to be concrete and checkable.
+These are operational, not rhetorical: bail-reasons without named referents force the diagnosis to be concrete and checkable.
 
 **Session 397 charter extension.** The Yang-Mills construction charter
 (`docs/YANG-MILLS-CONSTRUCTION.md` §6) extends the ban: "Mathlib-blocked"
@@ -153,7 +152,7 @@ Pivot *fast* between strategies; persist *long* on the target.
 
 ## Session-wide effort audit
 
-At the end of every session, `scripts/effort-check.py --session` scans activity log for targets touched but not logged. Outputs a list of "under-invested targets this session."
+At the end of every session, `scripts/effort-session-audit.py --session N --strict` (run automatically by `make end` via `end-session.sh`) scans `JOURNAL/activity.log` for targets touched but not logged in `.sorry-db`. Touched-but-unlogged targets block `make end` unless `EFFORT_AUDIT_SKIP=1`.
 
 The session journal must either:
 - Account for each under-invested target (why it was set aside), or
@@ -182,12 +181,7 @@ hard ones — not touch 8 and abandon 6.
 | HARD | 300k–1M | Bail at 1.2M + post-mortem; expect 2–3 sessions |
 | CLAY-CLASS | Multi-session | Decompose into smaller targets across sessions rather than bailing in one |
 
-If you're under the expected spend and thinking about bailing, **keep going**. If you're over the bail threshold without a proof, **post-mortem and move on** (the marginal return has dropped).
-
-**Window time stays informational.** The 5h window's "remaining minutes"
-is a reset countdown, separate from the bail decision. If a HARD target
-is mid-attempt at the 4h45m mark and the window is about to refresh,
-you keep going; the next iteration will have a fresh allowance.
+If you're under the expected spend and thinking about bailing, **keep going**. If you're over the bail threshold without a proof, **post-mortem and move on** (the marginal return has dropped). These quotas span rate-limit windows: if a HARD target is mid-attempt when the 5h window refreshes (reset countdown per Core principle), keep going on the fresh allowance.
 
 ## Integration with existing tooling
 
@@ -210,22 +204,16 @@ level. Each stage requires an `attempt-log.py` entry before the agent may
 advance. Every target accumulates ≥ 3 logged attempts or it is treated as
 under-invested by `effort-session-audit.py`.
 
-1. **Stage 0 — Statement verification gate.** Read `.statement-validation.json`
-   for the target. If verdict is `LIKELY_BUG`, emit `stuck` and skip — spend
-   effort on statements that can actually hold.
-2. **Stage 1 — Mathlib lookup.** `exact?` / `apply?` / `simp?`, grep the Mathlib
-   tree. Log `parallel:mathlib-lookup:<query>`.
-3. **Stage 2 — Direct tactic.** Manual `have`-chain / `calc`. Log `parallel:direct:<approach>`.
-4. **Stage 3 — Decomposition.** Split the goal into ≥ 2 sub-lemmas. Log
-   `parallel:decomposition:<split>`.
-5. **Stage 4 — Alternative strategy.** Pull from the target's knowledge bundle
-   (`similar_proved`, `recent_strategies`) — pick an approach NOT in
-   attempt_history. Log `parallel:alternative:<what>`.
-6. **Stage 5 — Counterexample hunt.** Before declaring stuck, try to falsify
-   the statement. A committed `example : ¬ <statement>` is a **positive
-   outcome** (status=`counterexample`), not a failure.
-7. **Stage 6 — Classify and retire.** Named blocker (vocabulary ban applies),
-   900×70 SVG of the proof tree explored, post-mortem attempt-log entry.
+Stages 1–6 mirror the Attempt ladder above, enforced per-agent and logged with a `parallel:` strategy prefix (`parallel:mathlib-lookup:`, `parallel:direct:`, `parallel:decomposition:`, `parallel:alternative:`). What is new at the agent level:
+
+- **Stage 0 — Statement verification gate.** Read `.statement-validation.json`
+  for the target. If verdict is `LIKELY_BUG`, emit `stuck` and skip — spend
+  effort on statements that can actually hold.
+- **Stage 5 — Counterexample hunt.** Before declaring stuck, try to falsify
+  the statement. A committed `example : ¬ <statement>` is a **positive
+  outcome** (status=`counterexample`), not a failure.
+- **Stage 6 — Classify and retire.** Named blocker (vocabulary ban applies),
+  900×70 SVG of the proof tree explored, post-mortem attempt-log entry.
 
 **Prompt context enrichment** (session 311 I1–I4): each target's prompt block
 includes contagion cascade (what proving it unlocks), knowledge-bundle inline
