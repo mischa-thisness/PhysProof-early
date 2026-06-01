@@ -1,0 +1,161 @@
+{
+  "doc": "docs/DASHBOARD-GUIDE.md",
+  "current_bytes": 41332,
+  "health": "Largely accurate on infrastructure (scripts, make targets, API endpoints, smoke test, emit protocol, telemetry pipeline all verified present and correct), and OPERATIONS.md correctly defers to this doc as the canonical emit-protocol reference. But the front-of-doc Dashboard/Views/Header sections carry several stale UI claims: /paradigm and /learn were retired (now 301-redirects) yet are still listed as live views and nav buttons; three described header features (honest-count banner F1, Claude mood widget F11, stale-data pill) and the Session SVG Gallery no longer exist in the code (functions absent or stubbed to return ''); navLinks now holds only Graph/Live; node count is 253 not ~150; and several shell.js line-number / file-structure references drifted (SEMANTIC_PATH_RULES ~770-890 is now 1589-1700, SVG renderer ~6226 is now ~11675, index.js is no longer a single inline-views worker).",
+  "findings": [
+    {
+      "kind": "stale-fact",
+      "severity": "high",
+      "anchor": "| `/paradigm` | **Paradigm** (header + More) | Trust pyramid, validation results, empirical coverage, axiom health. |",
+      "issue": "/paradigm route was retired in s579 and now 301-redirects to /. It is no longer a live view or nav button, yet the views table presents it as a current Paradigm nav button.",
+      "evidence": "dashboard/src/index.js:545 `if (path === \"/paradigm\" || path === \"/learn\") return 301 -> \"/\"`; comment at :542 'audit s579: /paradigm and /learn were retired'. navLinks (shell.js:4819) contains only Graph and Live. Memory note project_mobile_audit_harness confirms 'retired /paradigm + /learn'.",
+      "proposed_fix": "delete: the /paradigm row (route is a legacy 301 redirect, not a view). If a pointer is wanted, replace with a single note under the table: 'Legacy `/paradigm` and `/learn` 301-redirect to `/` (client render functions removed s156, routes retired s579).'",
+      "est_bytes_saved": 180
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "high",
+      "anchor": "| `/learn` | **Learn** (header + More) | Diagrams and educational content about the project. |",
+      "issue": "/learn route was retired in s579 and now 301-redirects to /. Still listed as a live Learn nav button.",
+      "evidence": "dashboard/src/index.js:545-546 redirects /learn to / with status 301. navLinks (shell.js:4819-4822) has no Learn entry. Note: a views/learn.js module exists but the top-level /learn route is a redirect.",
+      "proposed_fix": "delete: the /learn row (route is a legacy 301 redirect). Fold into the single legacy-redirect note proposed for /paradigm.",
+      "est_bytes_saved": 150
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "high",
+      "anchor": "### Persistent honest-count banner (audit follow-up F1)",
+      "issue": "The persistent honest-count banner (the slim band 'Honest count · headline N · genuine N ... why this matters →', implemented in renderHonestBanner()) does not exist in the current code. The described function and the literal banner string are both absent.",
+      "evidence": "grep for `renderHonestBanner` and for the literal strings 'Honest count', 'why this matters' across dashboard/src/html/shell.js and dashboard/src/views/*.js returns zero matches. (The proof-kind breakdown MODAL on the proved-stat pill, described separately under Status Bar, does still exist.)",
+      "proposed_fix": "delete: the entire 'Persistent honest-count banner (audit follow-up F1)' subsection (lines 30-36). The surviving honest-count surface is the proof-kind modal already documented under Status Bar.",
+      "est_bytes_saved": 620
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "high",
+      "anchor": "### Claude's mood widget (audit follow-up F11)",
+      "issue": "The Claude mood widget (floating regime chip implemented in renderClaudeMood()) does not exist in the current code.",
+      "evidence": "grep for `renderClaudeMood`, `claude-mood`, and `mood` across shell.js and views/*.js returns no widget implementation (only unrelated string matches). No regime-face chip renders.",
+      "proposed_fix": "delete: the entire 'Claude's mood widget (audit follow-up F11)' subsection (lines 46-48).",
+      "est_bytes_saved": 360
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "high",
+      "anchor": "### Stale-data pill",
+      "issue": "The stale-data pill ('⚠ data N min old', implemented in updateStalenessPill()) does not exist in the current code.",
+      "evidence": "grep for `updateStalenessPill`, `stalenessPill`, `stale-data`, and 'data N min old' across shell.js and views/*.js returns zero implementation matches.",
+      "proposed_fix": "delete: the entire 'Stale-data pill' subsection (lines 50-52).",
+      "est_bytes_saved": 290
+    },
+    {
+      "kind": "drift",
+      "severity": "high",
+      "anchor": "`renderHeader()` exposes Graph / Live / Sorrys / Paradigm / Learn / Awareness in `navLinks`.",
+      "issue": "navLinks now contains only Graph and Live; Sorrys/Paradigm/Learn/Awareness are no longer top-nav links (Paradigm/Learn retired; the rest live in the More popover). The sentence overstates the header IA.",
+      "evidence": "shell.js:4819-4822 `var navLinks = [ {Graph}, {Live} ];` — exactly two entries.",
+      "proposed_fix": "Replace with: '`renderHeader()` exposes Graph / Live in `navLinks`. Every other route (Sorrys, Awareness, AWARENESS-Live, falsifiers, lessons, honest-history, axiom-simulator, glossary, RSS feed) lives in the **More** popover and the phone bottom-tab bar. URL-only routes are no longer hidden.'",
+      "est_bytes_saved": 120
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "high",
+      "anchor": "### Session SVG Gallery",
+      "issue": "The Session SVG Gallery is currently disabled: renderSvgGallery() is a stub returning '' so no thumbnail strip renders, contradicting the detailed description.",
+      "evidence": "shell.js:12765 `function renderSvgGallery() { return ''; }`. It is still called at :12912 but always returns empty.",
+      "proposed_fix": "Either delete the subsection (lines 98-100) or mark it accurately: 'Session SVG Gallery — currently disabled (`renderSvgGallery()` returns `''`). Session companion SVGs render inline in each journal entry instead.' Prefer the one-line disabled note over full description.",
+      "est_bytes_saved": 360
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "medium",
+      "anchor": "Interactive dependency graph of ~150 nodes across 11 phases.",
+      "issue": "Node count is stale: the graph now carries 253 nodes, and node phases span 0-11 (12 phase bands, not 11).",
+      "evidence": ".sorry-db has 253 nodes (python json len). Phases present in nodes: [0..11] = 12 distinct phases. Stats also report phases 0-11.",
+      "proposed_fix": "Replace '~150 nodes across 11 phases' with '~250 nodes across 12 phases' (or drop the exact count: 'the full dependency graph of every proof target across phases 0-11').",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "drift",
+      "severity": "medium",
+      "anchor": "- **Code**: `dashboard/src/index.js` (single Cloudflare Worker, all views inline)",
+      "issue": "The worker is no longer a single inline-views file; index.js imports ~18 modules (api/routes.js, html/shell.js, per-view and per-paper assets). 'all views inline' is wrong.",
+      "evidence": "dashboard/src/index.js lines 3-20 import handleApiRequest (api/routes.js), buildSpaHtml (html/shell.js), GLOSSARY_HTML, CHSH_HTML, view modules, and 9 paper-asset modules. dashboard/src/ contains api/, html/, views/, assets/, lib/, styles/ subdirs.",
+      "proposed_fix": "Replace with: '- **Code**: `dashboard/src/` Cloudflare Worker. `index.js` is the request router (routes + redirects + SPA shell); `api/routes.js` handles `/api/*`; `html/shell.js` is the SPA client bundle (graph/live/inspect panel); per-view modules in `views/`; papers and assets in `assets/`.'",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "broken-ref",
+      "severity": "medium",
+      "anchor": "Assignment is by file-path regex in `SEMANTIC_PATH_RULES` (shell.js, ~770-890). Order matters",
+      "issue": "Stale line numbers: SEMANTIC_PATH_RULES is at shell.js lines 1589-1700, not ~770-890. The 'catch-all at line ~890' reference is likewise off by ~800 lines.",
+      "evidence": "grep: `var SEMANTIC_PATH_RULES = [` at shell.js:1589; array closes (`];`) at line 1700.",
+      "proposed_fix": "Replace '(shell.js, ~770-890)' with '(shell.js `SEMANTIC_PATH_RULES`)' and replace 'the catch-all at line ~890' (line 158) with 'the catch-all rule at the end of `SEMANTIC_PATH_RULES`'. Drop hard line numbers — they drift every refactor.",
+      "est_bytes_saved": 30
+    },
+    {
+      "kind": "broken-ref",
+      "severity": "medium",
+      "anchor": "The renderer in `shell.js` (line ~6226) detects `<svg` tags and renders them inline with sanitization.",
+      "issue": "Stale line number: the inline-SVG event renderer is at shell.js ~11675 (`var svgStart = msg.indexOf('<svg')`), not ~6226.",
+      "evidence": "shell.js:11675-11676 `// Render inline SVG ...` / `var svgStart = msg.indexOf('<svg');`. No SVG-event renderer near line 6226.",
+      "proposed_fix": "Replace '(line ~6226)' with 'the event-card renderer'. Drop the line number.",
+      "est_bytes_saved": 12
+    },
+    {
+      "kind": "structure",
+      "severity": "low",
+      "anchor": "| `/feed.xml` | (More menu) | RSS feed of recent events. |",
+      "issue": "Views table omits two real routes that exist in the worker: `/glossary` (a served HTML page, also Cmd-K-searchable) and `/atom.xml` + `/heartbeats.xml` feeds (alongside /feed.xml).",
+      "evidence": "index.js:135 serves `/glossary`; index.js:63 allowlists `/feed.xml`, `/atom.xml`, `/heartbeats.xml`; routes.js handles all three feeds. The /text plain-text route's own route list (index.js:528) names /glossary.",
+      "proposed_fix": "Add a `/glossary` row ('Deep-linkable glossary page (mirrors docs/DASHBOARD-GLOSSARY.md); Cmd-K searchable') and change the feed row to '`/feed.xml`, `/atom.xml`, `/heartbeats.xml` | (More menu) | RSS / Atom / heartbeats feeds of recent events'.",
+      "est_bytes_saved": -120
+    },
+    {
+      "kind": "bloat",
+      "severity": "low",
+      "anchor": "### Auto-Updating Relative Times",
+      "issue": "Three micro-subsections (Auto-Updating Relative Times, Self-Referential Footer, Proof Cascade Ripple) are each a full ### heading for a small UI detail; the relative-times one in particular is a single setInterval restated verbosely.",
+      "evidence": "Lines 102-117. The relTime 30s interval is also implied by 'Auto-Updating Relative Times' heading itself; the footer/ripple are cosmetic.",
+      "proposed_fix": "Tighten: collapse 'Auto-Updating Relative Times' into one sentence appended to the Self-Referential Footer paragraph ('A 30s setInterval refreshes all relative timestamps via relTime().'). Keep Cascade Ripple (it documents a non-obvious DOM-overlay mechanism) but trim the numbered steps to one line each.",
+      "est_bytes_saved": 350
+    },
+    {
+      "kind": "redundancy-internal",
+      "severity": "low",
+      "anchor": "**Setup:** `cd tests && npm init -y && npm install puppeteer`",
+      "issue": "The Puppeteer launch-args code block + swiftshader note appears in 'Dashboard Smoke Test' AND again in 'JavaScript / HTML Editing Rules' ('All launches MUST include --use-gl=swiftshader') AND the incident table. The launch-args block is the most verbose copy.",
+      "evidence": "swiftshader / --use-gl appears at lines 267, 438, and (Chrome 131+) 260, 438. tests/dashboard-smoke.js:160 confirms the actual arg.",
+      "proposed_fix": "Keep the full launch-args block once (in Smoke Test). In the Editing Rules section, the one-line 'All launches MUST include --use-gl=swiftshader (Chrome 131+)' is fine; no further trim needed — just don't duplicate the full block elsewhere.",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "bloat",
+      "severity": "low",
+      "anchor": "- **Claude.Nature.md auto-sync**: `scripts/sync-nature.sh` is a lightweight companion",
+      "issue": "The Nature.md auto-sync bullet (line 237) is one ~900-char paragraph restating sync-nature.sh internals (argv-size failure mode, --data-binary, post-commit hook, dedup) that OPERATIONS.md line 19 already summarizes and points back here for. The internal detail is fine but over-verbose for a reference doc.",
+      "evidence": "OPERATIONS.md:19 covers sync-nature.sh + sync-heartbeats.sh and says 'Details in DASHBOARD-GUIDE.md', so this is the canonical home — but the paragraph can lose the historical argv-size anecdote without losing operational guidance.",
+      "proposed_fix": "Tighten to: '`scripts/sync-nature.sh` POSTs the Nature payload (built by shared `scripts/_nature_meta.py`: byte-cap, h3 slicing, HEAD~1 diff) to `/api/claude-nature` via `--data-binary @tmpfile`. Post-commit hook fires it in background on `Claude.Nature.md` changes with content-hash dedup (`.sync-nature.last-hash`). Emergency: `bash scripts/sync-nature.sh` (idempotent). Log: `.sync-nature.log`.'",
+      "est_bytes_saved": 380
+    }
+  ],
+  "cross_doc_overlap": [
+    "Live Feed Emit Protocol — overlaps OPERATIONS.md §Emission Protocol, but OPERATIONS.md explicitly defers here ('Full event-type reference ... in DASHBOARD-GUIDE.md'), so this doc is the canonical home; keep.",
+    "JavaScript / HTML Editing Rules (apostrophe escaping, comment separators, swiftshader) — OPERATIONS.md:13 points here for the full gotcha list; keep here as canonical.",
+    "Claude.Nature.md / heartbeats auto-sync — OPERATIONS.md:19 summarizes and says 'Details in DASHBOARD-GUIDE.md'; keep here but tighten (see bloat finding)."
+  ],
+  "must_preserve": [
+    "Live Feed Emit Protocol: 11 primary event types table + 6 deprecated types + lifecycle/telemetry types (OPERATIONS.md defers here as canonical reference).",
+    "emit.sh command syntax, subcommands (--stats/--context/--limits/--vitals/--health/--flush), depth parameter, channel tagging, SVG-in-events 4KB limit + viewBox guidance.",
+    "Dashboard Smoke Test procedure, port 8787, 10 assertions, and the Puppeteer --use-gl=swiftshader launch-args block (Chrome 131+ requirement).",
+    "make deploy pipeline + 3 pre-deploy gates + 3-layer post-deploy verification (uses Cloudflare API not wrangler deploy).",
+    "push-dashboard.sh data-sync list including the 7 intelligence stores (.priority-ranking / .triage-report / .sketch-db / .strategy-index / .axiom-stratification / .conditional-form-report / .retrospective).",
+    "Known Failure Modes & Incident History table + Session-163 recovery procedure + vm.Script vs new Function syntax-validation note.",
+    "Telemetry Pipeline architecture diagram, 4 scripts table, metrics event types, daemon lifecycle (.sysmetrics.pid), security notes.",
+    "API Endpoints table + X-Sync-Key auth + 120 req/min rate limit.",
+    "Pillar lens path-rule table (SEMANTIC_PATH_RULES) and the 'button lit up and did nothing' troubleshooting note — both load-bearing for graph work.",
+    "Node Inspect Panel section data-source tables (each row maps a UI section to its backing .db file)."
+  ],
+  "recommended_target_bytes": 38000,
+  "total_est_bytes_saved": 3302
+}

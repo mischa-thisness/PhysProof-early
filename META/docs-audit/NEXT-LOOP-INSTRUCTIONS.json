@@ -1,0 +1,77 @@
+{
+  "doc": "docs/NEXT-LOOP-INSTRUCTIONS.md",
+  "current_bytes": 6997,
+  "health": "Structurally sound and mostly current: it is a mechanism doc (not a stale target list), and nearly every file/script/make-target reference still resolves against the live repo. One high-severity drift: the loop-stop policy in the 'Loop discipline' section ('Run the loop until budget >=85% used ... Stop on content signals') directly contradicts the session-397 charter now enforced in scripts/session-loop.sh and CLAUDE.md, which says NO content-based signal halts the loop and it runs until tokens genuinely exhaust. Plus one broken reference (a ~/.claude plan file that no longer exists) and a softer Mathlib-upstream framing that predates the in-house charter.",
+  "findings": [
+    {
+      "kind": "drift",
+      "severity": "high",
+      "anchor": "**Run the loop until budget ≥85% used or `make loop-end` is invoked.**\n  Stop on content signals (regime=LAND, attackable pool empty), not on\n  time cutoffs.",
+      "issue": "This stop policy is reversed from the current charter. The session-397 Yang-Mills charter (memory feedback_loop_never_stop_early, CLAUDE.md, and scripts/session-loop.sh) explicitly SUPERSEDES the 85%-budget rule and states the opposite: the loop runs until tokens are GENUINELY exhausted (429/529 rate-limit, regime_error fail-closed, SVG smoke gate, or explicit make loop-end). regime=LAND / empty attackable pool is INFORMATIONAL ONLY and never halts the loop — the iteration redirects to make build-queue. The doc tells agents to stop exactly when the charter says to keep going.",
+      "evidence": "scripts/session-loop.sh L4-21: 'always runs until tokens exhaust', '(Reframed 2026-04-24, session 320 — was previously a budget-stop gate.)', 'constraints are content-based ... or rate-limit hits ... not 85% of window elapsed'. memory/feedback_loop_never_stop_early.md: 'Charter policy (session 397, supersedes the 85%-budget / LAND-halt rules) ... No content-based stop signal halts the loop.'",
+      "proposed_fix": "Replace with: '- **Run the loop until the 5h token budget is genuinely exhausted** — rate-limit hit (429/529), `regime_error` (fail-closed), SVG smoke-gate failure, or explicit `make loop-end`. Per the session-397 charter, no content-based signal halts the loop: regime=LAND / empty attackable pool is informational only, and the iteration redirects to `make build-queue` (charter §3 priority order) rather than stopping.'",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "broken-ref",
+      "severity": "medium",
+      "anchor": "The plan that introduced this mechanism is at\n`~/.claude/plans/what-will-it-take-deep-blossom.md`. Heartbeat 122 records\nthe meta-context for the campaign's beginning.",
+      "issue": "The referenced plan file does not exist on disk. An agent following this pointer hits a dead path. The heartbeat-122 reference is fine (heartbeats run to 285+, so 122 is valid historical provenance).",
+      "evidence": "ls ~/.claude/plans/what-will-it-take-deep-blossom.md -> 'No such file or directory'. heartbeats.md exists with heartbeats up to ~285.",
+      "proposed_fix": "Drop the dead plan-file path and keep only the durable provenance: 'Heartbeat 122 records the meta-context for the campaign's beginning.' (Or, if the plan was archived, repoint to its new location — but it is not present anywhere under ~/.claude/plans/.)",
+      "est_bytes_saved": 110
+    },
+    {
+      "kind": "drift",
+      "severity": "medium",
+      "anchor": "- **Mathlib upstream campaign** — `scripts/mathlib-contribution-tracker.py`\n  ledger captures upstream PRs filed; `release-audit.py --version 4.0.0`\n  treats the ledger as a release-gate.",
+      "issue": "The 'Mathlib upstream campaign' framing predates and reads against the session-397 Yang-Mills Construction Charter, which reframes Mathlib as 'a peer repository we cooperate with — not an upstream we wait on' and directs work 'toward an in-house module with a path, not toward a Mathlib PR queue'. The 'Mathlib upstream PRs to file' phrase in the release-audit bullet above carries the same pre-charter framing. The mechanism still exists in code (release-audit.py does consult the ledger as a v4.0.0 gate), so this is a framing/drift issue, not a broken reference — the bullet should note the charter reframing rather than present upstream-PR-filing as the primary path.",
+      "evidence": "docs/YANG-MILLS-CONSTRUCTION.md L3-5,38: 'Mathlib is a peer repository ... not an upstream we wait on ... toward an in-house module with a path, not toward a Mathlib PR queue.' release-audit.py still has _eval_mathlib_upstream / mathlib_pr ledger logic (L199-206), so the gate mechanism is live.",
+      "proposed_fix": "Tighten to align with the charter: '- **Mathlib ledger (release gate)** — per the session-397 charter, Mathlib is a peer, not an upstream we wait on; the default path for any blocker is an in-house module. Where a Mathlib PR is nonetheless filed, `scripts/mathlib-contribution-tracker.py` records it and `release-audit.py --version 4.0.0` treats the ledger as one release-gate input.'",
+      "est_bytes_saved": 40
+    },
+    {
+      "kind": "drift",
+      "severity": "low",
+      "anchor": "and `release-audit.py --pillar X` exits 0\n  (verdict=SHAPED)",
+      "issue": "Minor flag-precision: release-audit.py's per-pillar exit-0 verdict is via `--pillar <name>` (exits 0 iff criterion met). The blocker-enumeration mode the briefing actually calls is `--what-blocks <pillar>` (exit 0 iff none). Both flags exist, so this is correct; only flag this if the apply pass wants to make the SHAPED-verdict / blocker-list distinction explicit. Not a defect.",
+      "evidence": "release-audit.py L410-413: --pillar 'Single pillar verdict. Exits 0 iff criterion met.'; --what-blocks 'List remaining blockers ... Exit 0 iff none.' Both present and used.",
+      "proposed_fix": "No change required (flags verified correct). Optional clarity edit only if desired.",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "redundancy-cross-doc",
+      "severity": "low",
+      "anchor": "- **Statement verification** (CLAUDE.md Statement Verification Protocol):\n  vacuity check, circularity check, conditional-form check, type\n  constraint check, counterexample search.",
+      "issue": "These two 'Before attempting a proof' bullets re-enumerate the full CLAUDE.md Statement Verification Protocol checklist and the docs/EFFORT-PROTOCOL.md attempt minimums verbatim. Both source docs are mandatory always-load. The re-enumeration risks drift (e.g. the effort minimums '>=5 attempts / >=3 strategies / >=3 probes / >=200k tokens' are duplicated numbers that can fall out of sync with EFFORT-PROTOCOL.md). Keep the pointer; drop the duplicated enumeration.",
+      "evidence": "CLAUDE.md 'Statement Verification Protocol' section lists vacuity/circularity/conditional-form/type-constraint/counterexample checks. docs/EFFORT-PROTOCOL.md owns the per-target attempt minimums. Both are always-load session-contract docs.",
+      "proposed_fix": "Collapse to: '- **Statement verification** — run the CLAUDE.md Statement Verification Protocol (vacuity, circularity, conditional-form, type, counterexample) before spending proof effort.\\n- **Effort protocol** — meet the per-target minimums in `docs/EFFORT-PROTOCOL.md` before any `sorry` fallback.' (Drops the duplicated numeric thresholds so they live in one place.)",
+      "est_bytes_saved": 200
+    },
+    {
+      "kind": "bloat",
+      "severity": "low",
+      "anchor": "Historically this document was a static target list generated at a fixed\npoint in time (session 237, `docs/audit-archive/next-loop-237.md`). That\nshape decayed fast: 35 sessions later the P0 target had been retired,\nthe P1 cluster had converged, and the enumerated priorities were no\nlonger current. This rewrite describes the **mechanism** that replaces\nthe static list, so that the doc stays evergreen even when specific\ntargets move.",
+      "issue": "The opening paragraph and the closing 'Historical' section both explain the same thing (the doc used to be the session-237 static list, which decayed, hence the mechanism rewrite). The session-237 origin story is told twice. The intro can be tightened since the 'Historical' section at the bottom already preserves the provenance and the archive pointer.",
+      "evidence": "Lines 3-9 (intro) and lines 144-148 (Historical) both narrate the session-237 static-list -> mechanism transition and both cite docs/audit-archive/next-loop-237.md (verified to exist).",
+      "proposed_fix": "Tighten the intro to one or two sentences and let the 'Historical' section carry the detail: 'This document describes the **mechanism** that carries priorities forward between autonomous-loop iterations, rather than a static target list. (The prior static list — session 237 — decayed within ~35 sessions; see the Historical section.)'",
+      "est_bytes_saved": 230
+    }
+  ],
+  "cross_doc_overlap": [
+    "CLAUDE.md Statement Verification Protocol — re-enumerated in 'Before attempting a proof'",
+    "docs/EFFORT-PROTOCOL.md attempt minimums — re-enumerated (>=5 attempts/>=3 strategies/>=3 probes/>=200k tokens) in 'Before attempting a proof'",
+    "CLAUDE.md core principle #5 (preserve type signatures, no True/trivial) — restated in 'Loop discipline'",
+    "CLAUDE.md Parallel Session Scaling (isolation:worktree) and lake-build.sh flock — restated in 'Loop discipline' (kept; one-liner is fine)",
+    "docs/WITNESS-DEPTH.md _unconditional companion convention — pointer in 'Honest-count hygiene' (correct, keep as pointer)"
+  ],
+  "must_preserve": [
+    "The four target-discovery sources (journal tail / briefing priority-ranking / heartbeat digest / dashboard /live) — this is the doc's core unique content and all four artifacts verified live.",
+    "'When to extend this doc' + 'If you find yourself wanting to write the P0 target is X here, stop' — the anti-static-list discipline that is the whole point of the rewrite.",
+    "The All-pillars campaign mechanism section: .active-pillar (currently 'riemann', confirmed present), docs/pillar-criteria.json, release-audit.py --what-blocks/--pillar/--version, regime-detect.py PROOF-forcing, phase-transition rule. All files/flags verified to exist and the campaign is currently active.",
+    "Post-proof workflow steps (generate-guards.py, make contagion, emit.sh insight celebration SVG, make calibrate) — all scripts/targets verified live.",
+    "Honest-count hygiene rules (_unconditional companion requirement, axiom-discharge tracking in MathLibDebt.lean, make honesty four detectors) — verified live."
+  ],
+  "recommended_target_bytes": 6500,
+  "total_est_bytes_saved": 580
+}

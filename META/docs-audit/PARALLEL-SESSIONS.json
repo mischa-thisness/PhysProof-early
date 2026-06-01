@@ -1,0 +1,68 @@
+{
+  "doc": "docs/PARALLEL-SESSIONS.md",
+  "current_bytes": 13477,
+  "health": "Highly accurate and load-bearing: every script, make target, skill, and cross-doc reference resolves against the live repo, and the behavioral claims (reflink .lake copy in setup-worktree.sh, the 311 protocol upgrades, the meta-orchestrator integrate dry-dispatch fallback) all match current code. Two genuine staleness items: the rate-limit anecdote is misattributed to session 150 (it was session 141), and the scaling guidance ('4-6 sweet spot') contradicts the actual `make parallel` default of 12 agents without acknowledging it. Mild bullet-level overlap with PROTOCOLS.md's Session-311 Parallel-Agent Protocol, but this doc is the designated deep-reference so the detail belongs here; only a cross-pointer is warranted.",
+  "findings": [
+    {
+      "kind": "stale-fact",
+      "severity": "medium",
+      "anchor": "8+ agents hit API rate limits (session 150: 8/12 throttled).",
+      "issue": "Wrong session number. The '8/12 agents throttled' event was session 141, not session 150. Session 150 was a clean 6-agent parallel session with no throttling.",
+      "evidence": "JOURNAL/session-141.md:95 = '8/12 agents hit rate limits (~8 min in)... Future: use 6-8 agents instead of 12'. JOURNAL/session-150.md:1 header = '6-agent parallel: 3 proved...' with no throttle mention. activity-archive log also flags 'throttled in session 141'.",
+      "proposed_fix": "Replace with: '8+ agents hit API rate limits (session 141: 8/12 throttled).'",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "drift",
+      "severity": "medium",
+      "anchor": "**4-6 agents is the sweet spot.** 8+ agents hit API rate limits",
+      "issue": "The doc's scaling guidance (4-6 sweet spot, 8+ throttles) directly contradicts the actual default of `make parallel`, which spawns 12 agents. A reader who runs the documented `make parallel` command gets 12 agents, the exact regime the doc warns against. The April-2026 activity log already flagged this exact mismatch.",
+      "evidence": "Makefile:245 = '@bash scripts/start-parallel-session.sh $(or $(AGENTS),12)' and scripts/start-parallel-session.sh:22 = 'NUM_AGENTS=${1:-12}'. The bare `make parallel` therefore dispatches 12, not 4-6.",
+      "proposed_fix": "Append to the sweet-spot bullet: 'Note: bare `make parallel` defaults to 12 agents — pass `AGENTS=6` to stay in the sweet spot.'",
+      "est_bytes_saved": -90
+    },
+    {
+      "kind": "redundancy-cross-doc",
+      "severity": "low",
+      "anchor": "## Session 311 protocol upgrade",
+      "issue": "The five upgrade bullets (per-target context, 6-stage effort ladder, hot-target strategy diversity, exhausted-target gate, integration-agent fallback) are also enumerated in PROTOCOLS.md's '## Parallel-Agent Protocol (Session 311)'. PROTOCOLS.md explicitly names 'full detail in docs/PARALLEL-SESSIONS.md', so this doc is the intended deep-reference and should keep the detail — but a one-line cross-pointer prevents drift.",
+      "evidence": "PROTOCOLS.md:229 '## Parallel-Agent Protocol (Session 311)' lists the same five mechanisms and at :232 says 'full detail in docs/PARALLEL-SESSIONS.md and docs/EFFORT-PROTOCOL.md'.",
+      "proposed_fix": "Add one line under the heading: 'Summarized in PROTOCOLS.md (Parallel-Agent Protocol); the full mechanism detail lives here.' Do NOT delete the bullets.",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "redundancy-cross-doc",
+      "severity": "low",
+      "anchor": "1. WRITE HONEST PROOFS. Preserve the strength of every type signature.",
+      "issue": "The CARDINAL RULES block (honesty, Mathlib-first, verify-before-proving, classify-blockers) restates CLAUDE.md Core Principles + Statement Verification Protocol and PROTOCOLS.md's Blocker Classification table. This is intentional inlining for the worktree-agent prompt (isolated agents may not have the top-level docs loaded), so it should be KEPT self-contained — flagged only so the apply pass does not mistake it for unique prose and keeps it in sync with the sources.",
+      "evidence": "CLAUDE.md:131-135 (Vacuity/Circularity/Counterexample checks), CLAUDE.md:104 (Preserve the strength of every type signature), PROTOCOLS.md:53-56 (Circular/False/Mathlib-blocked rows). Near-identical wording.",
+      "proposed_fix": "KEEP as-is (the prompt template must be self-contained for isolated worktree agents). No edit; recorded for sync-awareness only.",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "bloat",
+      "severity": "low",
+      "anchor": "so merges are always conflict-free.",
+      "issue": "The 'merges are always conflict-free' absolute is contradicted by the doc's own Known Pitfalls section, which documents that worktree merges 'can silently lose code' when later branches touch adjacent lines. The absolute overstates the safety property.",
+      "evidence": "Same file, line 235 (Known Pitfalls): 'Worktree merges can silently lose code... three-way merge occasionally drops changes from earlier phases if later branches touch adjacent lines.' Memory note project_worktree_merge_code_loss.md confirms.",
+      "proposed_fix": "Soften to: '...so file-level merge conflicts do not arise (though adjacent-line edits across branches still need a post-merge grep — see Known Pitfalls).'",
+      "est_bytes_saved": -55
+    }
+  ],
+  "cross_doc_overlap": [
+    "PROTOCOLS.md '## Parallel-Agent Protocol (Session 311)' — overlaps the 'Session 311 protocol upgrade' section; this doc is the canonical deep-reference, keep detail + add back-pointer.",
+    "CLAUDE.md Core Principles + Statement Verification Protocol and PROTOCOLS.md Blocker Classification — overlap the CARDINAL RULES / VERIFY-BEFORE-PROVING in the sub-agent prompt template (intentional inlining for self-contained isolated agents; keep)."
+  ],
+  "must_preserve": [
+    "The Architecture ASCII diagram and the orchestrator 9-step flow (1 make parallel -> 9 make end).",
+    "The full Sub-Agent Prompt Template (lines ~65-154) — injected verbatim into worktree agents; must stay self-contained (CARDINAL RULES, PROOF WORKFLOW loop, REUSABLE PROOF PATTERNS, EVENTS list, COMMIT AND REPORT).",
+    "Scaling Limits bullets: worktree-isolation requirement, build-cache reflink rationale, the session-187 9-concurrent-compiles stampede lesson, separate-batch grouping.",
+    "Post-Parallel Session Checklist (8 steps) and the Key Files list (all paths verified to exist).",
+    "Constraints section (clean build, file-disjoint, one-session-one-journal, orchestrator-runs-make-end, Always-Opus).",
+    "Known Pitfalls (silent merge code-loss + post-merge grep; Semantic Scholar 429 above ~5 agents; stale .sorry-db in worktrees).",
+    "Session 311 upgrade detail — this doc is the canonical source for the five mechanisms.",
+    "Related Documentation pointers (SESSION-PROTOCOL / AUDIT-PROTOCOL / ARCHITECTURE — all verified live)."
+  ],
+  "recommended_target_bytes": 13500,
+  "total_est_bytes_saved": 0
+}

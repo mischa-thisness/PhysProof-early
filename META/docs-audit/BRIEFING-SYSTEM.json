@@ -1,0 +1,107 @@
+{
+  "doc": "docs/BRIEFING-SYSTEM.md",
+  "current_bytes": 36292,
+  "health": "Factually accurate at the script-reference level: every helper, script, and make-target it names exists, and the s576 freshness/goal-driven overhaul is faithfully described. But it carries two genuinely-stale numbers that contradict the live code (the LLM-narrative contract block still shows the pre-s576 $0.50/5-min budget that the rest of the doc already corrected to $3.00/300s; and the '53 ## sections' tier-header sentence conflicts with the manifest-true 56). The biggest issue is structural: the hand-maintained 52-item 'Section ordering' prose list (which the doc itself says must be refreshed by hand) has drifted from the authoritative .briefing-section-manifest.json in tier placement and content. The doc is also ~30% bloat: the 'Confidence frontier (session 439)' essay and a fully-duplicated LLM-narrative contract block re-document material that the BRIEF-tier section list and helper table already cover.",
+  "findings": [
+    {
+      "kind": "drift",
+      "severity": "high",
+      "anchor": "- **Budget.** `claude -p --model opus --max-budget-usd 0.50 --no-session-persistence`\n  with 5-minute wall timeout.",
+      "issue": "Stale budget cap presented as the current contract. Source sets MAX_BUDGET_USD = \"3.00\" and TIMEOUT_SECS = 300; the rest of THIS doc (lines 92, 155, 314, 367) already says $3.00/300s. This single block was missed in the s576 update and now contradicts both the code and the doc's own prose.",
+      "evidence": "scripts/llm-narrative-synthesis.py: `MAX_BUDGET_USD = \"3.00\"` (line 65), `TIMEOUT_SECS = 300` (line 56). Doc lines 92/155/314 say `$3.00` and `300s`.",
+      "proposed_fix": "Replace with: `- **Budget.** `claude -p --model opus --max-budget-usd 3.00 --no-session-persistence` with a 300-second (5-minute) wall timeout (raised from $0.50 in s576 — the ~200KB Opus-input digest is ~$0.75 of input alone).`",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "drift",
+      "severity": "high",
+      "anchor": "Numbering matches\nthe order produced by `compose()` in `scripts/compose-briefing.py`. The\n**authoritative** ordered list lives in `.briefing-section-manifest.json`",
+      "issue": "The hand-maintained 52-item Section ordering prose list (lines 143-218) has drifted from the authoritative manifest. The doc itself flags this list as 'documentation — when you add or reorder a section, run --write and refresh the bullets'; that refresh has not happened. Concretely: prose places 'Axiom dependency per target' at INVESTIGATIVE #29 and 'Cheat detectors' at INVESTIGATIVE #37, but the manifest has both in the REFERENCE tier (positions 41 and 42); the manifest's REFERENCE #40 'Papers coverage (3 surfaces)' section is absent from the prose entirely; and INVESTIGATIVE #29 in the manifest is actually 'Near-complete proof sketches'. An agent reading this list for tier placement is misled.",
+      "evidence": ".briefing-section-manifest.json (count 56): #29 Near-complete proof sketches [INVESTIGATIVE]; #40 Papers coverage (3 surfaces) [REFERENCE]; #41 Axiom dependency per target [REFERENCE]; #42 Cheat detectors [REFERENCE]. compose-briefing.py defines s_papers_coverage() appended at REFERENCE tier (line 2155).",
+      "proposed_fix": "Regenerate the numbered bullets in the five Layer subsections from the current manifest (move Axiom-dependency and Cheat-detectors into the REFERENCE list, add a 'Papers coverage (3 surfaces)' bullet, fix INVESTIGATIVE #29 to Near-complete proof sketches). Better: replace the entire 52-item hand-list with a 2-line pointer ('The authoritative ordered section list with tiers is .briefing-section-manifest.json; regenerate with `python3 scripts/sync-briefing-doc.py --write`. The five attention layers are BRIEF -> AWARENESS -> INVESTIGATIVE -> REFERENCE -> SELF-AUDIT.') plus the per-layer one-line purpose statements, eliminating the recurring drift source.",
+      "est_bytes_saved": 3200
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "medium",
+      "anchor": "These count toward the 53 `##`\nsections rendered in the briefing",
+      "issue": "Says 53 sections; line 132 of the same doc and the manifest both say 56. Internally inconsistent and stale.",
+      "evidence": ".briefing-section-manifest.json count = 56; compose-briefing.py has 56 blocks.append() calls; doc line 132 says '56 ## sections'.",
+      "proposed_fix": "Change '53 `##`' to '56 `##`' (or, if the two tier-header pointer sections are excluded by intent, state the figure consistently with line 132).",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "redundancy-internal",
+      "severity": "medium",
+      "anchor": "## LLM-synthesized narrative (session 274)",
+      "issue": "This whole section (lines 328-389, ~3.5KB) re-documents the LLM-narrative helper that is already fully described in (a) BRIEF-tier section #8 (line 155), (b) the Helpers table row for llm-narrative-synthesis.py (line 314), and (c) the 'Why this lives in BRIEF' / 'Nested skip REMOVED' subsections. The Contract/Inputs/Prompt/Budget/Cache bullets duplicate the helper table's inputs column and the section-#8 prose, and this is where the stale $0.50 cap survived.",
+      "evidence": "Inputs list at lines 337-342 duplicates the Helpers-table inputs column (line 314); the six fixed sections at 343-345 duplicate section-#8 and the EXPECTED_HEADINGS in source. Three places already say $3.00.",
+      "proposed_fix": "Collapse to a short pointer: keep only the 'When to tune' guidance (lines 384-389) which is unique, and the one-sentence rationale for why it lives in BRIEF. Delete the duplicated Contract bullets (Inputs/Prompt/Budget/Cache/Graceful-degradation) — they live in the helper table + section #8. This also removes the stale-budget surface.",
+      "est_bytes_saved": 2200
+    },
+    {
+      "kind": "bloat",
+      "severity": "medium",
+      "anchor": "## Confidence frontier (session 439)",
+      "issue": "This ~3.6KB section (lines 220-296) is a strategy essay ('five strategic levers', 'how the four surfaces close the loop', 'when the frontier is empty') largely orthogonal to documenting the briefing composer. The lever content (companion-convention enforcement, defat sorry'd defs, Statement Verification gate, axiom retirement, re-rate cadence) duplicates guidance owned by CLAUDE.md (Statement Verification Protocol), docs/WITNESS-DEPTH.md (companion convention), and docs/YANG-MILLS-CONSTRUCTION.md (axiom retirement). The doc only needs to say WHICH briefing sections surface confidence data.",
+      "evidence": "CLAUDE.md L127 owns 'Statement Verification Protocol'; PROTOCOLS.md + docs/WITNESS-DEPTH.md own the _unconditional companion convention; the four briefing surfaces (frontier #15, delta #16, histogram #20) are already listed in the section-ordering list.",
+      "proposed_fix": "Tighten to ~4 sentences: the s438 audit produced .file-confidence.json (per-file 8-axis rating); the briefing surfaces it in three sections (frontier, delta, histogram) plus the dashboard node-card badge; re-run the 8-agent audit every ~30 sessions (protocol in the s438 journal); on missing data the frontier degrades to a one-line pointer. Delete the five-levers subsection (owned by CLAUDE.md / WITNESS-DEPTH / YANG-MILLS-CONSTRUCTION).",
+      "est_bytes_saved": 2600
+    },
+    {
+      "kind": "redundancy-internal",
+      "severity": "low",
+      "anchor": "### Nested Claude Code session — nested-skip REMOVED (s576)",
+      "issue": "The nested-skip removal is documented three times: the 's576' overhaul list item #2 (lines 87-94), section-#8 prose (line 155), and this dedicated subsection (lines 354-372). Three full re-tellings of the same change.",
+      "evidence": "Lines 87-94, 155, and 354-372 all narrate the CLAUDECODE nested-skip removal + $0.50->$3.00 cap fix.",
+      "proposed_fix": "Keep the s576-overhaul item #2 as the canonical telling; reduce the dedicated subsection (354-372) to one sentence pointing back to it, retaining only the still-useful 'if a future environment does block the nested call, the stale-fallback degrades honestly' caveat.",
+      "est_bytes_saved": 900
+    },
+    {
+      "kind": "bloat",
+      "severity": "low",
+      "anchor": "## Comparison: v1 → v2 → v2.2 → v2.3 (session 403)",
+      "issue": "A 24-row v1/v2/v2.2/v2.3 evolution matrix (lines 458-484). v1 (bash heredoc) and v2 columns are dead history; the matrix mixes provenance with current state, and its 'Sections | 23 | 44 | 45 | 50' row is now stale (current is 56). The current-state column duplicates facts stated elsewhere in the doc.",
+      "evidence": "Manifest count = 56 but the matrix's last column shows '50 (one conditional)'. v1 heredoc was removed in s267 (provenance, not operational).",
+      "proposed_fix": "Either delete the table (it is changelog, not reference — the s308/s576 overhaul sections already carry the load-bearing deltas) or, if kept for provenance, collapse to the v2->current delta only and drop the stale '50' figure / update to 56. Recommend delete.",
+      "est_bytes_saved": 2400
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "low",
+      "anchor": "Reference document for `scripts/compose-briefing.py` and its 10 synthesis helpers.",
+      "issue": "'10 synthesis helpers' is presented as a current count but the Helpers table (lines 302-322) lists 19 helper rows, and the Architecture diagram also says 'runs 10 synthesis helpers' (line 124). The figure is from the s267 launch and no longer matches.",
+      "evidence": "Helpers table contains 19 `| `helper`` rows; compose-briefing.py imports/calls more than 10 helper scripts.",
+      "proposed_fix": "Either drop the number ('its synthesis helpers') or state it as provenance ('originally 10 synthesis helpers at the s267 launch; see the Helpers table below for the current set'). Apply the same fix at line 124 ('runs the synthesis helpers').",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "low",
+      "anchor": "  ERRORS=0 TOTAL=2 DONE=713 READY=0 BLOCKED=0 STUCK=2 \\",
+      "issue": "The single-section test snippet hardcodes DONE=713 STUCK=2 as example env values; current ledger is done=811, stuck=3. Harmless as a code example but reads as a stale state snapshot.",
+      "evidence": ".sorry-db stats: done=811, stuck=3, total(open)=11.",
+      "proposed_fix": "Update example values to current-ish (DONE=811 STUCK=3) or add a comment '# example values, not live counts' so it is unambiguously illustrative.",
+      "est_bytes_saved": 0
+    }
+  ],
+  "cross_doc_overlap": [
+    "Confidence frontier 'Statement Verification Protocol gate' lever (lines 248-252) duplicates CLAUDE.md § Statement Verification Protocol (the four checks: vacuity, circularity, conditional-form, hidden type constraints)",
+    "Confidence frontier 'Companion-convention enforcement' lever (lines 236-241) duplicates the _unconditional companion convention owned by docs/WITNESS-DEPTH.md and PROTOCOLS.md",
+    "Confidence frontier 'L4/L5 axiom retirement' lever (lines 253-258) duplicates docs/YANG-MILLS-CONSTRUCTION.md § 3 in-house build queue / axiom-retirement ladder",
+    "Regime PROOF/HOUSEKEEPING/LAND classification (line 151, 473) overlaps docs/LAND-CRITERIA.md — but the doc correctly points to it rather than restating the rule, so this is a clean pointer, not redundancy"
+  ],
+  "must_preserve": [
+    "Architecture diagram (lines 115-128): the start-session.sh -> scanners -> compose-briefing.py data-flow with .session-briefing.prev.md preservation and manifest tracking",
+    "The five attention layers (BRIEF -> AWARENESS -> INVESTIGATIVE -> REFERENCE -> SELF-AUDIT) and the rule that the first ~10KB BRIEF tier is the load-bearing strategic signal",
+    "The authoritative-manifest mechanism: .briefing-section-manifest.json is source of truth, regenerated by sync-briefing-doc.py --write from end-session.sh, --check flags drift",
+    "Composer contract: the env-var table (SESSION_ID/TMPDIR_SESSION/PROJECT_DIR/ERRORS/TOTAL/DONE/... ) and the never-raises / fingerprint / prev-briefing-diff behaviors",
+    "s576 self-sufficiency rules: section_or_generate()/render_body() fall-backs, SESSION_ID->.session-number, sorry counts->.sorry-db['stats'], the env -i litmus test",
+    "LLM-narrative graceful-degradation + SHA1(digest) self-throttling cache + nested-skip-removed behavior (the WHAT, deduped to one telling)",
+    "The Helpers table (which helper reads which input) and the 'helpers never raise / never mutate' contract",
+    "The Extending recipe (how to add a new section) and the single-section test invocation",
+    "Session-specific wisdom: cold-path-first, heartbeat-label-drift, self-audit-catches-wrongness-signals"
+  ],
+  "recommended_target_bytes": 26000,
+  "total_est_bytes_saved": 11300
+}

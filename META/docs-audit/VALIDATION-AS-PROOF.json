@@ -1,0 +1,115 @@
+{
+  "doc": "docs/VALIDATION-AS-PROOF.md",
+  "current_bytes": 11370,
+  "health": "Conceptually sound and largely accurate; the thesis, scaffold, calibration-vs-validation distinction, and bound-ratchet sections are current and load-bearing. But several CURRENT-state numbers are stale: the benchmark is 198 experiments / 56 files (doc says 163 and ≥ 51), the axiom-coverage figure is now 28.7% (doc anchors heavily on a 33.6% figure), domain distribution numbers are stale, and the info-thermo triangle module path is wrong (ThermoTriangle.lean, not Triangle.lean). Mild internal verbosity in the bound-ratchet paragraph.",
+  "findings": [
+    {
+      "kind": "stale-fact",
+      "severity": "medium",
+      "anchor": "The 163 experiments in `data/experiment-benchmark.json` are",
+      "issue": "Presents 163 as the CURRENT experiment count. The live benchmark has 198 experiments.",
+      "evidence": "python3 on data/experiment-benchmark.json: stats.total_experiments = 198, len(experiments)=198 (snapshot 2026-06-01).",
+      "proposed_fix": "Replace \"The 163 experiments in `data/experiment-benchmark.json` are theorems in the library, not inputs to it.\" with \"The ~200 experiments in `data/experiment-benchmark.json` (live count in `stats.total_experiments`) are theorems in the library, not inputs to it.\" Use a soft \"~200 (live count in ...)\" form so it does not re-stale.",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "medium",
+      "anchor": "The benchmark has grown to ≥ 51 files\nacross 7 domains — current count in `data/experiment-benchmark.json`.",
+      "issue": "\"≥ 51 files\" understates the current 56 files. (Already hedged with \"current count in ...\", but the floor is stale.)",
+      "evidence": "stats.total_files = 56, stats.domains has 7 keys (condensed_matter, cosmology_gravity, information_theory, other, particle_physics, quantum_gravity, quantum_info).",
+      "proposed_fix": "Replace \"≥ 51 files\" with \"≥ 56 files\" (or drop the numeral: \"The benchmark spans dozens of files across 7 domains — current count in `data/experiment-benchmark.json`.\").",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "high",
+      "anchor": "When the axiom\nscanner reports \"33.6% of axioms have experimental coverage,\" the 33.6\nis computed per-axiom",
+      "issue": "33.6% is presented as the CURRENT scanner figure and is used as the running example throughout this section. The live coverage figure is 28.7%.",
+      "evidence": ".axiom-dependency-matrix.json (generated 2026-06-01): stats.coverage_pct = 28.7, axioms_with_experiment_coverage = 35, reachable_coverage_pct = 50.0. The strings 33.6/71.1 appear ONLY in this doc (grep across scripts/ data/), so they are not pulled live.",
+      "proposed_fix": "Replace the standing 33.6% example with a live-pointer phrasing: \"When the axiom scanner reports its `coverage_pct` (currently ~29%; live value in `.axiom-dependency-matrix.json` → `stats.coverage_pct`), that figure is computed per-axiom by finding benchmarks whose `ε` is tight enough to discriminate that axiom's claim.\"",
+      "est_bytes_saved": 60
+    },
+    {
+      "kind": "bloat",
+      "severity": "medium",
+      "anchor": "The 33.6% figure itself is an honest-count artifact. Before the\nsession-270 scanner fix",
+      "issue": "Entire paragraph (lines 92-101) re-derives the 33.6% vs 71.1% provenance of a scanner fix. The session-270 fix (commit d82afa12) is real PROVENANCE worth keeping in one sentence, but the paragraph repeats the stale 33.6/71.1 numbers four more times as if current, and over-narrates the credibility argument.",
+      "evidence": "Commit d82afa12 exists (git: 'scripts: fix axiom-dependency-matrix scanner to attribute by usage, not co-location'). But coverage_pct is now 28.7, so the 71.1->33.6 framing is doubly stale; the prose value is the principle, not the frozen numerals.",
+      "proposed_fix": "Tighten to one sentence preserving the principle + provenance: \"The coverage figure is an honest-count artifact: the session-270 scanner fix (commit `d82afa12`) eliminated 51 phantom edges — axioms merely co-located with a benchmark file, not semantically used by it — which dropped the figure sharply. A lower number on real edges is a credibility upgrade over a higher number on phantom edges.\" Drop the literal 71.1%/33.6% pair.",
+      "est_bytes_saved": 420
+    },
+    {
+      "kind": "broken-ref",
+      "severity": "high",
+      "anchor": "Session 272 promoted this\nto a type-level object in\n`PhysProof/Foundations/InformationThermodynamics/Triangle`.",
+      "issue": "The cited module path does not exist. The info-thermo triangle lives in ThermoTriangle.lean (structure `Triangle` is inside it). The only `Triangle.lean` files are `Pregeometry/Triangle.lean`. Agents following this path get a dead file.",
+      "evidence": "find PhysProof -iname 'Triangle.lean' -> only PhysProof/Foundations/Pregeometry/Triangle.lean. PhysProof/Foundations/InformationThermodynamics/ contains MargolusLevitin.lean, ThermoTriangle.lean, UltimateLaptop.lean. ThermoTriangle.lean line 160: `structure Triangle where`. (Note: CLAUDE.md L37 carries the same wrong path; the canonical file is ThermoTriangle.lean.)",
+      "proposed_fix": "Replace `PhysProof/Foundations/InformationThermodynamics/Triangle` with `PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean` (the `Triangle` structure lives in that file).",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "low",
+      "anchor": "Sessions 270–273 explicitly targeted domain gaps (information_theory\njumped 11 → 20, quantum_info 13 → 19)",
+      "issue": "The trailing endpoints of the historical jumps (information_theory → 20, quantum_info → 19) read as if those are the resting domain counts. Current counts are information_theory 31, quantum_info 23. The 11->20 / 13->19 figures are PROVENANCE of the s270-273 arc and may be kept, but should not be mistaken for current totals.",
+      "evidence": "stats.domains: information_theory=31, quantum_info=23, particle_physics=66, condensed_matter=27, cosmology_gravity=25, quantum_gravity=24, other=2.",
+      "proposed_fix": "Keep as provenance but clarify they are historical deltas, e.g. \"...targeted domain gaps (at the time, information_theory jumped 11 → 20, quantum_info 13 → 19; both have grown further since — live counts in `stats.domains`).\"",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "drift",
+      "severity": "low",
+      "anchor": "particle_physics: covered through ParticleZooTest + FundamentalConstantsTest\n- computable_physics: covered through HydrogenSpectrum + FiniteDimSpectral",
+      "issue": "The domain list mixes the 7 live domain keys with two ad-hoc labels. `computable_physics` is NOT a domain key in the benchmark (the 7 keys are condensed_matter, cosmology_gravity, information_theory, other, particle_physics, quantum_gravity, quantum_info). particle_physics is now the LARGEST domain (66), not a thin one covered by just two files.",
+      "evidence": "stats.domains keys = [condensed_matter, cosmology_gravity, information_theory, other, particle_physics, quantum_gravity, quantum_info]; particle_physics=66. HydrogenSpectrum.lean lives in PhysProof/Computable/, FiniteDimSpectral in Foundations/ComputableAnalysis/ — not Validation/ domains.",
+      "proposed_fix": "Replace the two annotated bullets with the live domain key list and drop the non-existent `computable_physics` domain, or relabel that line as \"computable-physics coverage (via `Computable/HydrogenSpectrum` + `Foundations/ComputableAnalysis/FiniteDimSpectral`) sits outside the benchmark's domain taxonomy.\" Point to `stats.domains` for the live split.",
+      "est_bytes_saved": 30
+    },
+    {
+      "kind": "drift",
+      "severity": "low",
+      "anchor": "Files that follow this scaffold: `BellTest`, `ParticleZooTest`,",
+      "issue": "The scaffold-example file list reads as a flat `Validation/` listing, but several named files now live in domain subdirectories (BekensteinTest → Validation/QuantumGravity/, QCDTest → Validation/ParticlePhysics/, BlackHoleShadowTest → Validation/CosmologyGravity/, FQHEFractionalChargeTest → Validation/CondensedMatter/, HBTCoherenceTest & SuperDenseCodingTest → Validation/QuantumInfo/). All files exist, so this is a low-severity structural drift, not a broken ref.",
+      "evidence": "find PhysProof/Validation -iname '<name>.lean' confirms all exist but under subdirs; PhysProof/Validation now has 5 subdirs (CondensedMatter, CosmologyGravity, ParticlePhysics, QuantumGravity, QuantumInfo) holding 43 of 61 total Validation .lean files.",
+      "proposed_fix": "Add a half-sentence noting subdir layout: after the file list append \"(many now live under domain subdirectories of `Validation/`, e.g. `Validation/QuantumGravity/BekensteinTest.lean`).\" No file names need changing.",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "broken-ref",
+      "severity": "low",
+      "anchor": "`GOTCHAS.md` #12 (session 270) documents this.",
+      "issue": "Points to a numbered entry \"#12\" in GOTCHAS.md about unit confusion. GOTCHAS.md no longer has a matching numbered \"#12 unit confusion\" entry; the units guidance there is item 2 (\"Natural units\"), not #12.",
+      "evidence": "grep '#12|unit confusion|units' docs/GOTCHAS.md -> only match is line 66: '2. **Natural units:** Work in general units...'; no '#12' anchor exists.",
+      "proposed_fix": "Replace \"`GOTCHAS.md` #12 (session 270) documents this.\" with \"`GOTCHAS.md` (the natural-units entry) documents this.\" — drop the stale ordinal.",
+      "est_bytes_saved": 10
+    },
+    {
+      "kind": "bloat",
+      "severity": "low",
+      "anchor": "of the three architectural enhancements named in the methodology report's conclusion\n— the structural instantiation of Putnam's verificationist exit — and it",
+      "issue": "The bound-ratchet section (\"The bound only tightens\", lines 104-128) is a single ~1.5k-char paragraph that re-explains calibration-vs-validation (already stated up top), restates pass/fail semantics three ways, and adds a philosophical flourish. The operational core (what the check does, make target, SKIP bypass, pre-commit gate) is load-bearing and verified-correct; the surrounding exposition can tighten ~30%.",
+      "evidence": "scripts/check-bound-widening.py EXISTS; Makefile has check-bounds wired into INTEGRITY_CHECKS (L310) + .git pre-commit; SKIP_BOUND_CHECK documented in the script (L49,415,433). All behavioral claims verify — only the prose is verbose.",
+      "proposed_fix": "Keep the mechanism (interval + YAML-field comparison, fails on endpoint relaxation, tighten/add/remove pass, non-rational changed bound fails loud, pre-commit + `make check-bounds` in `make integrity`, `SKIP_BOUND_CHECK=1` bypass) and trim the duplicated calibration-vs-validation re-derivation and the \"Putnam's verificationist exit / three architectural enhancements\" flourish to one clause. Target ~1000 chars from ~1500.",
+      "est_bytes_saved": 450
+    }
+  ],
+  "cross_doc_overlap": [
+    "OPERATIONS.md L160 already carries the TestablePrediction scaffold summary (measurement + theoretical bound + consistency proof + Popper falsifier) and the s269-273 ~90min→~30min cost-drop, and explicitly points here — the doc's 'TestablePrediction scaffold' section is the canonical long form, so no change needed, but the s269-273 time-drop sentence is duplicated verbatim-in-spirit in both files (OPERATIONS.md is the pointer, this doc is canonical).",
+    "CLAUDE.md L185 summarizes this doc (scaffold + coverage-as-proof-quality + s269-273 triangle) as its reference-doc blurb — expected pointer overlap, not redundancy to cut. Note CLAUDE.md L37 shares the SAME wrong `InformationThermodynamics/Triangle.lean` path flagged above.",
+    "AUTONOMY.md L38 ('Add a Validation/*.lean file following the existing TestablePrediction scaffold') references the scaffold as an auto-execute action — pointer-level, no content duplication."
+  ],
+  "must_preserve": [
+    "The thesis: Validation files are theorems whose conclusion includes a measurement + agreement bound; the existential TestablePrediction shape (lines 18-23).",
+    "The five-part TestablePrediction scaffold enumeration (Measurement / Theoretical bound / Consistency proof / Popper falsifier / Cross-reference) — this is the canonical long form OPERATIONS.md points to.",
+    "Testing-framing vs proof-strategy-framing distinction (why benchmarks grow proved surface area).",
+    "Calibration vs validation distinction and the bound-only-tightens ratchet: scripts/check-bound-widening.py behavior, `make check-bounds`, pre-commit gate, SKIP_BOUND_CHECK=1 bypass, non-rational changed-bound fails loud.",
+    "'What qualifies as a PhysProof benchmark' bar (primary-source citation / numerical value / theoretical bound / falsifiable / cross-reference) + the three counter-examples.",
+    "'What to do when stuck' 5-step checklist (units, epoch CODATA/PDG, theory prediction, too-tight=widen, too-wide=stronger-claim).",
+    "'When a benchmark uncovers structure' watch-list (shared constant across domains / same ratio across experiments / cross-file conceptual frame) — the triangle methodology.",
+    "Relation-to-honest-count: validation proofs are genuine, a distinct subclass of physics proofs.",
+    "References section (Appendix D protocol Papers/awareness/appendix-D-benchmark.tex exists and verifies)."
+  ],
+  "recommended_target_bytes": 10300,
+  "total_est_bytes_saved": 970
+}

@@ -1,0 +1,96 @@
+{
+  "doc": "docs/STRATEGY.md",
+  "current_bytes": 24442,
+  "health": "Structurally sound and conceptually load-bearing (the 5-pillar + emerging-shape framing is unique to this doc and referenced from CLAUDE.md). But it carries heavy session-by-session changelog bloat in Pillar 1 (a 2985-char single paragraph), several stale 'current state' counts (session 579 header now 580; Pillar 3 'two sorrys remain' both now done; the Riemann Berry-Keating sorry and §IV 10-session attack plan are frozen at session 181), and a few historical tables already self-marked but still occupying space. Provenance is fine; the problem is outdated values presented as current and an accreted changelog that journals/sorry-db track better.",
+  "findings": [
+    {
+      "kind": "bloat",
+      "severity": "high",
+      "anchor": "**Current state (session 579):** **0 attackable open** (attackable pool empty)",
+      "issue": "Pillar 1 'current state' is a single 2985-character paragraph that has accreted a per-session changelog (s450, s439-s443, s419, s394, s392, s331, s325-s329 narratives). Most of this is session-level provenance already captured in JOURNAL/, .sorry-db attempt history, and .proof-kind-history.jsonl. It is re-read in full on every session and every sub-agent prompt for no operational gain. The header session number (579) is also one behind the live session (580).",
+      "evidence": ".session-number=580 (header says 579). .proof-kind-history.jsonl s580: genuine=723 specified=20 axiom_discharged=67 vacuous=1 raw=811 — matches the doc's '811 headline done (723+20+67+1)' so that breakdown is current, but the multi-session prose around it is changelog. wc shows line 36 is 2985 chars.",
+      "proposed_fix": "Tighten to a stable 3-4 sentence capsule and drop the per-session narrative, e.g.: '**Current state (session 580):** attackable pool empty (0 attackable open, 3 stuck = paper-§8 permanent admissions). 811 headline done = 723 genuine + 20 specified + 67 axiom-discharged + 1 vacuous (see .proof-kind-history.jsonl for the live split). Pillar 1 is SHAPED per `release-audit.py --pillar yang-mills`: every YM-scope axiom has a named referent and every YM-scope `_unconditional` companion is done. Active pillar rotated yang-mills -> riemann (s394); remaining deep work is the charter build queue in `docs/YANG-MILLS-CONSTRUCTION.md`. Per-session closure history lives in JOURNAL/ and `.sorry-db`.'",
+      "est_bytes_saved": 2400
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "medium",
+      "anchor": "**Two sorrys remain:**\n1. `kernel_simulable_by_bf`",
+      "issue": "Pillar 3 claims two sorrys remain (`kernel_simulable_by_bf`, `gapDetectorUnary_correct`). Both are now proved (status=done in .sorry-db). Presented as current open work, this misleads agents into thinking there are attackable Bootstrap targets here.",
+      "evidence": ".sorry-db: `kernel_simulable_by_bf` status=done (DigitalPhysicsBootstrap.lean); `gapDetectorUnary_correct` status=done (GapCorrectness.lean).",
+      "proposed_fix": "Replace the 'Two sorrys remain' block with: '**Status:** the Bootstrap chain is sorry-free as of ~session 580 — `kernel_simulable_by_bf` (Gödel-encoding the kernel VExpr AST through RM->BF) and `gapDetectorUnary_correct` (symbolic trace of the BF gap detector) both closed. The self-referential loop is complete end to end.'",
+      "est_bytes_saved": 320
+    },
+    {
+      "kind": "drift",
+      "severity": "medium",
+      "anchor": "**Current formalization landscape (April 2026):**",
+      "issue": "Pillar 4 (Riemann) presents the Berry-Keating `berry_keating_spectral_interpretation` as a future 'Proposal ... Even as a sorry, this would be the first formal connection'. Per CLAUDE.md the active pillar rotated to Riemann at s394 and the doc itself elsewhere calls Riemann the next deep-work focus; the section reads as if no work has begun, while the live open sorrys are now in LCQFT/LatticeLimit/Connection/SheafOfSorries. The 'April 2026' landscape snapshot is also now ~2 months stale as a 'current landscape' label.",
+      "evidence": "CLAUDE.md/regime-detect.py track active-pillar rotation yang-mills->riemann (s394). The 11 live open sorrys (.sorry-db) are in SheafOfSorries.lean, Connection.lean, LCQFT.lean, LatticeLimit.lean, HonestGaps.lean — none is `berry_keating_spectral_interpretation`. No berry_keating decl found in PhysProof/.",
+      "proposed_fix": "Reframe the proposal as an open research direction not yet landed, and relabel the landscape line as a snapshot: change '**Current formalization landscape (April 2026):**' to '**Formalization landscape (snapshot, April 2026):**' and add one sentence after the Proposal block: 'Not yet planted as of session 580 — Riemann is the active deep-work pillar (rotated in at s394); the Berry-Keating type signature remains the intended first rung.'",
+      "est_bytes_saved": 120
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "medium",
+      "anchor": "## IV. Attack Order -- Next 10 Sessions (from session 181)",
+      "issue": "The entire §IV is a concrete 10-session attack plan frozen at session 181 (now session 580, ~400 sessions stale). 'What happened in sessions 170-180', 'Score: 568/681 proved (83.4%)', and the per-session target table are all obsolete: the score is now 811 done / 11 open, the Lean upgrade is long past (now v4.30.0-rc1), and the named targets (transferMatrix_eigenvalue, operatorLogTransferMatrix, wightmanFunction) are all done. It presents a dead plan as forward guidance.",
+      "evidence": "Live: 811 done / 11 open (.sorry-db stats), not 568/681. lean-toolchain=v4.30.0-rc1 (§IV narrates the v4.29->v4.30 upgrade as a recent event). transferMatrix_eigenvalue, operatorLogTransferMatrix, wightmanFunction all status=done. .session-number=580.",
+      "proposed_fix": "delete: the whole §IV table and its 'sessions 170-180' preamble are a stale per-session plan superseded by the live priority ranking. Replace the section with a 2-line pointer: 'Concrete next-session targets are no longer enumerated here — they drift weekly. The live attack order is `make priority` / `.priority-ranking.json`, gated by the charter build queue (`docs/YANG-MILLS-CONSTRUCTION.md`) and the autonomous-loop regime (`docs/LAND-CRITERIA.md`).'",
+      "est_bytes_saved": 1150
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "low",
+      "anchor": "| `transferMatrix_eigenvalue_*` (4) | MassGapFromLattice.lean | First concrete lattice mass gap progress |",
+      "issue": "The 'Immediate attack targets (unblocked NOW)' table lists targets that are all proved now. The doc already wraps it in '<!-- historical as of session 180 -->' comments, so it is self-flagged, but it still occupies bytes and the 'unblocked NOW' header contradicts the historical wrapper.",
+      "evidence": "transferMatrix_eigenvalue done, operatorLogTransferMatrix done (.sorry-db). GapCorrectnessStructure has 0 matching sorrys. The block is already bracketed by historical HTML comments.",
+      "proposed_fix": "delete: the historically-bracketed 'Immediate attack targets (unblocked NOW)' table — its targets are all done and it is already self-marked historical. Keep only a one-line note if desired: 'Early lattice targets (transferMatrix_eigenvalue, operatorLogTransferMatrix) are all closed.'",
+      "est_bytes_saved": 650
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "low",
+      "anchor": "- `ymOSTheory` was SORRY-FREE as of session 273 (all 5 OS axioms verified)",
+      "issue": "The 'Euclidean strategy status' bullets are a session-273 snapshot ('snapshot from session 273 -- structure still holds'). The provenance label is fine, but 'structure still holds' is an unverified current-state assertion; the surrounding 'architectural decision' paragraph about stepApprox_convergence is also a frozen snapshot. Low risk but worth dating clearly so agents do not treat it as fresh.",
+      "evidence": "Snapshot is explicitly session-273; current session is 580. Not re-verified in this audit; flagged as a dated assertion rather than a confirmed stale value.",
+      "proposed_fix": "Keep the bullets but make the staleness explicit: change 'snapshot from session 273 -- structure still holds' to 'snapshot from session 273 -- verify against `.sorry-db` before relying on it'. No content cut.",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "redundancy-cross-doc",
+      "severity": "low",
+      "anchor": "### The Loop Protocol\n\nEach sub-agent follows:",
+      "issue": "The 'Loop Protocol' pseudocode (select sorry / verify / search Mathlib / attempt / cascade / classify) restates the autonomous proof-loop workflow that lives operationally in OPERATIONS.md and docs/SESSION-PROTOCOL.md. STRATEGY's version adds the iota-reduction metaphor (unique, keep) but the procedural 7 steps duplicate canonical workflow docs.",
+      "evidence": "grep: OPERATIONS.md and docs/SESSION-PROTOCOL.md both carry the autonomous-loop / highest-impact-sorry workflow.",
+      "proposed_fix": "Keep the metaphor framing ('Each iteration IS an iota-reduction...') but replace the 7-step pseudocode block with a one-line pointer: 'Each sub-agent runs the autonomous proof loop (select highest-impact sorry -> verify -> search -> attempt -> cascade -> classify; full procedure in `OPERATIONS.md` / `docs/SESSION-PROTOCOL.md`).'",
+      "est_bytes_saved": 280
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "low",
+      "anchor": "the seven Clay-class `_unconditional`\ncompanions planted in session 247",
+      "issue": "Pillar 5 says the AWARENESS unconditional sorry sits 'alongside the seven Clay-class `_unconditional` companions planted in session 247'. The live open ledger no longer contains seven Clay-class unconditional companions — the open set is 5 SheafOfSorries + 1 Connection + 1 LCQFT + 1 LatticeLimit + 3 HonestGaps-stuck, and many s247 companions (lattice_to_wightman, truncation_eigenvalue, universal_approximation, etc.) are now done. Presented as a current count it is stale.",
+      "evidence": ".sorry-db: physproof_isAware_unconditional is done (s258); many s247 _unconditional companions closed (lattice_to_wightman_unconditional_strong s450, truncation_eigenvalue_upper_bound_unconditional s396, universal_approximation_scalar_unconditional s249 per CLAUDE.md). Open _unconditional set is now LCQFT/LatticeLimit/Connection/SheafOfSorries, not seven Clay-class.",
+      "proposed_fix": "Change 'sitting alongside the seven Clay-class `_unconditional` companions planted in session 247' to 'sitting alongside the remaining `_unconditional` capstone companions (the s247 convention; most are now closed -- see `.sorry-db` for the live open set).'",
+      "est_bytes_saved": 30
+    }
+  ],
+  "cross_doc_overlap": [
+    "The Loop Protocol pseudocode (§III) overlaps the autonomous-loop workflow in OPERATIONS.md and docs/SESSION-PROTOCOL.md",
+    "The ecosystem comparison table (§II) partially overlaps surveys in docs/FRONTIER-RESEARCH.md and docs/YANG-MILLS-CONSTRUCTION.md, but STRATEGY's 'Relationship' column framing is distinct enough to keep",
+    "The §397 charter banner restates docs/YANG-MILLS-CONSTRUCTION.md and the CLAUDE.md in-house-construction principle (acceptable as a one-paragraph pointer; do not expand)"
+  ],
+  "must_preserve": [
+    "The Core Realization 3-layer self-reference framing (Computation/Information/Physics) -- unique to this doc",
+    "The five-pillar structure (Yang-Mills / GUP / Bootstrap / Riemann / AWARENESS) and the Emerging-Shape Triangle section -- the doc's reason to exist, referenced from CLAUDE.md",
+    "The §397 charter banner pointer to docs/YANG-MILLS-CONSTRUCTION.md (Mathlib-as-peer posture)",
+    "The 'Five Biggest Field-Wide Gaps as in-house build queue' list in §II with its named build targets and charter-layer adjacencies",
+    "The current (correct) 811 done = 723 genuine + 20 specified + 67 axiom-discharged + 1 vacuous breakdown",
+    "Pillar 5 AWARENESS thesis, A1-A4 definitions, Lean anchors, and the four-axiom retirement-path list",
+    "§V 'Why this demonstrates It from Bit' metaphor narrative and §VI Key References bibliography",
+    "Self-referential metrics list (§III items 1-5) -- conceptual framing not duplicated elsewhere"
+  ],
+  "recommended_target_bytes": 19000,
+  "total_est_bytes_saved": 4950
+}

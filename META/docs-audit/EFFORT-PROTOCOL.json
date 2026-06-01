@@ -1,0 +1,90 @@
+{
+  "doc": "docs/EFFORT-PROTOCOL.md",
+  "current_bytes": 17946,
+  "health": "Substantially current and accurate: every script, doc, and make-target reference verified live, the per-target minimums / attempt ladder / vocabulary ban / tokens-as-quota are load-bearing and not stale. Two genuine reference bugs (a wrong script invocation for the session-wide audit, and a wrong update-sorry flag). The doc is the canonical full version that PROTOCOLS.md correctly summarizes-and-points-to, so the cross-doc overlap is by-design and should be left as the source of truth, not deleted. Moderate internal verbosity around the 5h-window reset-countdown idea, which is restated in three separate places.",
+  "findings": [
+    {
+      "kind": "broken-ref",
+      "severity": "high",
+      "anchor": "`scripts/effort-check.py --session` scans activity log for targets touched but not logged",
+      "issue": "Wrong script. effort-check.py has no --session flag (verified: its argparse exposes only --target/--report/--summary/--under-invested/--briefing/--json/--write-json/--limit/--db). The real session-wide touched-but-unlogged audit is scripts/effort-session-audit.py, invoked as `python3 scripts/effort-session-audit.py --session N --strict` and wired into scripts/end-session.sh (lines 557/559). The doc's own 'Integration' section even lists `make effort-audit` and effort-session-audit elsewhere, so this section's command is the stale/incorrect one.",
+      "evidence": "grep 'add_argument' scripts/effort-check.py shows no --session; grep '--session' scripts/effort-check.py returns nothing. scripts/end-session.sh:557 runs `python3 scripts/effort-session-audit.py --session \"$SESSION_NUM_FOR_AUDIT\" --strict`. effort-session-audit.py docstring: 'Detect targets touched this session but not logged ... reads JOURNAL/activity.log'.",
+      "proposed_fix": "Replace 'At the end of every session, `scripts/effort-check.py --session` scans activity log for targets touched but not logged.' with 'At the end of every session, `scripts/effort-session-audit.py --session N --strict` (run automatically by `make end` via `end-session.sh`) scans `JOURNAL/activity.log` for targets touched but not logged in `.sorry-db`. Touched-but-unlogged targets block `make end` unless `EFFORT_AUDIT_SKIP=1`.'",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "broken-ref",
+      "severity": "medium",
+      "anchor": "run `update-sorry.py --tag false-statement`",
+      "issue": "Wrong flag and non-existent tag handling. update-sorry.py's flag is `--tags` (plural, comma-separated), not `--tag`. There is no special 'false-statement' code path in update-sorry.py (grep for false.statement returns nothing). The instruction as written would error or be a no-op for the intended semantics.",
+      "evidence": "grep 'add_argument' scripts/update-sorry.py shows `--tags` (line 87), no `--tag`. grep -i 'false.statement' scripts/update-sorry.py: no matches. The earlier `@audit false-statement` text is an in-source audit tag convention, not a CLI flag.",
+      "proposed_fix": "Change 'Tag the sorry appropriately (`@audit false-statement` or run `update-sorry.py --tag false-statement`) and move on.' to 'Tag the sorry appropriately (`@audit false-statement` in-source, or run `python3 scripts/update-sorry.py <name> --tags false-statement`) and move on.'",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "redundancy-internal",
+      "severity": "medium",
+      "anchor": "The 5-hour rate-limit window's \"remaining minutes\" is a *reset countdown* — when the window elapses, the token allowance refreshes to 100 %.",
+      "issue": "The 'window-time-is-a-reset-countdown / keep going across window refresh' idea is stated three times in near-identical prose: (1) Core principle blockquote (lines 11), (2) 'Tokens-as-quota mindset' opening paragraph + (3) its '**Window time stays informational**' callout (lines 166-169, 187-190). One canonical statement plus terse back-references would lose no guidance.",
+      "evidence": "Three passages all assert the same fact: line 11 ('reset countdown — when the window elapses, the token allowance refreshes to 100 %'), lines 166-169 ('independent of the 5-hour rate-limit window — when the window elapses, the allowance refreshes'), lines 187-190 ('Window time stays informational. The 5h window's remaining minutes is a reset countdown'). This also duplicates memory feedback_window_time_is_reset_countdown.md.",
+      "proposed_fix": "Keep the Core-principle statement (line 11) as canonical. Collapse the 'Window time stays informational' callout (lines 187-190) into one sentence appended to the tokens-as-quota paragraph: 'These quotas apply per target and span rate-limit windows — if a HARD target is mid-attempt when the 5h window refreshes, keep going on the fresh allowance.' Delete the standalone callout block.",
+      "est_bytes_saved": 380
+    },
+    {
+      "kind": "redundancy-internal",
+      "severity": "low",
+      "anchor": "## Attempt ladder (what to try, in order)",
+      "issue": "Two near-identical 6/7-step ladders coexist: the session-level 'Attempt ladder' (lines 78-100) and the 'Parallel-dispatch prompt protocol' Stage 0-6 ladder (lines 205-238). They describe the same escalation (mathlib lookup -> direct -> decomposition -> alternative -> counterexample/parallel -> classify) at two altitudes. The parallel-dispatch section is genuinely distinct (it documents the agent-level enforcement in meta-orchestrator), so keep it, but the overlap could be acknowledged with one cross-reference instead of fully re-narrating each step's strategy-prefix.",
+      "evidence": "Lines 82-88 (steps 1-7) and lines 216-228 (Stage 1-6) map 1:1 onto the same strategy families; both verified against scripts/attempt-log.py prefixes and scripts/meta-orchestrator.py:1141 (.proof-agents). The Stage 0 statement-validation gate and exhausted-target gate ARE unique to the parallel section.",
+      "proposed_fix": "Tighten the parallel-dispatch stage list to lead with 'mirrors the Attempt ladder above, enforced per-agent:' and drop the redundant strategy-prefix re-explanations, keeping only what is new (Stage 0 statement gate, the `parallel:` log prefix requirement, exhausted-target gate). No deletion of unique content.",
+      "est_bytes_saved": 300
+    },
+    {
+      "kind": "redundancy-cross-doc",
+      "severity": "low",
+      "anchor": "## Scope — which sorrys this protocol applies to (session 308)",
+      "issue": "The three target classes (attackable / permanent / fatigued_blocker) and their tag lists are defined authoritatively in _sorry_classify.py and summarized in PROTOCOLS.md §'Target classes (session 308)'. This Scope section re-explains the class semantics at length. Because PROTOCOLS.md points to THIS doc for the full protocol, some elaboration is warranted, but the tag enumerations are duplicated verbatim across three places.",
+      "evidence": "PROTOCOLS.md lines 61-75 define the three target classes and note 'The classifier is the one place ... that owns the tag-to-class mapping' (effort-check.py, strategy-card.py, compose-briefing.py, _sorry_classify.py). _sorry_classify.py PERMANENT_TAGS / fatigued-blocker logic verified. Tag lists ('permanent-by-design', 'honest-open-gap', 'paper-admission', 'in-verse-elephant-§8') appear in CLAUDE.md, PROTOCOLS.md, and here.",
+      "proposed_fix": "Keep the operational consequence (effort protocol does not apply to permanent/fatigued classes; consult regime instead) but replace the embedded tag enumerations with 'tags owned by `scripts/_sorry_classify.py` (see PROTOCOLS.md §Target classes)'. Preserve the unique fatigued-blocker -> charter-layer resolution-semantics paragraph, which is not in PROTOCOLS.md.",
+      "est_bytes_saved": 350
+    },
+    {
+      "kind": "redundancy-cross-doc",
+      "severity": "low",
+      "anchor": "## Pre-attempt checklist (5 checks, 2–5 minutes)",
+      "issue": "The 5-check pre-attempt checklist (vacuity / circularity / conditional-form / type-constraint / counterexample) restates CLAUDE.md's 'Statement Verification Protocol', which lists the same five checks. This doc adds operational detail (the `example : <hyp> := ...` recipe, tagging guidance) that CLAUDE.md lacks, so it is the legitimate expanded home — flag only the framing-sentence overlap, not the content.",
+      "evidence": "CLAUDE.md lines 131-135 enumerate the identical five checks (Vacuity / Circularity / Conditional-form / Type constraint / Counterexample search) with the same session citations (148-153). This doc's version is the fuller operational one.",
+      "proposed_fix": "Optionally add a one-line back-pointer 'expands CLAUDE.md §Statement Verification Protocol' to make the source-of-truth relationship explicit; no content deletion.",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "bloat",
+      "severity": "low",
+      "anchor": "These aren't rhetorical rules. They're operational: bail-reasons without named referents are indistinguishable from \"I got bored.\"",
+      "issue": "Several motivational/editorializing sentences add tone but no operational guidance and could tighten. Examples: the 'resignation theater' phrasing appears 3x (lines 120, 143, and parallel-dispatch); the 'indistinguishable from I got bored' aside.",
+      "evidence": "Lines 116, 120, 143 all use 'resignation theater' / equivalent. These are stylistic reinforcement of the already-stated rule that bail reasons need named referents.",
+      "proposed_fix": "Keep one 'resignation theater' usage (the post-mortem one at line 143 is the most load-bearing). Trim the duplicate editorializing in the vocabulary-ban closer (line 116) to a single clause. No rule content lost.",
+      "est_bytes_saved": 200
+    }
+  ],
+  "cross_doc_overlap": [
+    "PROTOCOLS.md §'Effort Protocol' (lines 79-89) summarizes this entire doc and explicitly links to it as the full version — per-target minimums, attempt ladder, post-mortem, vocabulary ban, tokens-as-quota, pivot rules all appear compactly there.",
+    "PROTOCOLS.md §'Target classes (session 308)' (lines 61-75) duplicates the attackable/permanent/fatigued_blocker class definitions and tag lists from this doc's Scope section.",
+    "CLAUDE.md §'Statement Verification Protocol' (lines 131-135) lists the same five pre-attempt checks (vacuity/circularity/conditional-form/type-constraint/counterexample) this doc's Pre-attempt checklist expands.",
+    "memory/feedback_window_time_is_reset_countdown.md and feedback_effort_protocol.md restate the reset-countdown framing and the >=5/>=3/>=3/POSTMORTEM minimums."
+  ],
+  "must_preserve": [
+    "Per-target investment minimums table (>=5 attempts, >=3 strategy families, >=3 probes, >=1 Mathlib search, >=1 counterexample, >=200k tokens) and the GREEN/YELLOW/RED verdict semantics — enforced by scripts/effort-check.py.",
+    "Per-target token-quota table (TRIVIAL/EASY/MEDIUM/HARD/CLAY-CLASS spend + bail thresholds).",
+    "The 7-step Attempt ladder and the strategy-prefix logging convention (mathlib-lookup:/direct:/decomposition:/alt:/parallel:/verification:) consumed by attempt-log.py.",
+    "Vocabulary-ban table with required-proof-before-use, including the s397 charter extension requiring a named in-house build target for 'Mathlib-blocked'.",
+    "Bail post-mortem format and 4-part structure; the attempt-log.py POSTMORTEM invocation.",
+    "Pre-attempt 5-check checklist (the expanded operational version with the example-witness recipe).",
+    "fatigued_blocker resolution-semantics-are-in-house paragraph (charter Layer 13-14, not in PROTOCOLS.md).",
+    "Parallel-dispatch Stage 0 statement-validation gate, the .statement-validation.json read, and the exhausted-target auto-exclusion gate (unique to meta-orchestrator agent-level enforcement).",
+    "Integration table of make targets (prove/priority/triage/obligations/knowledge-query/effort/effort-report/effort-audit/parallel-outcomes) — all verified live in Makefile.",
+    "The 6 known failure modes from the session-247 introspection."
+  ],
+  "recommended_target_bytes": 16400,
+  "total_est_bytes_saved": 1230
+}

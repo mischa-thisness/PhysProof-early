@@ -1,0 +1,99 @@
+{
+  "doc": "docs/AUDIT-PROTOCOL.md",
+  "current_bytes": 19874,
+  "health": "Structurally accurate and load-bearing: every script, make target, database, step-number, and the 6 build-gated / 19 env-linter facts verify against the live repo. But the header says '23 Dimensions' while the table has 22 rows; the 'Known Audit Findings > Open Issues' block is stale (contagion-db now reports 0 sorry'd defs / 0 poisoned, nolint registry is 22 not 79); one cross-reference (AUDIT-ACTIONS.md) moved to docs/audit-archive/; and a handful of inline counts (native_decide 71->165, REFERENCES 108->226, NARRATIVE 71->230) drifted. No cross-doc duplication of concern.",
+  "findings": [
+    {
+      "kind": "stale-fact",
+      "severity": "high",
+      "anchor": "## Automated Integrity System (23 Dimensions)",
+      "issue": "Header claims 23 dimensions but the table immediately below it has exactly 22 data rows (verified by counting '| **' rows between this header and '## Empirical Alignment'). The number is also repeated in the intro line and in CLAUDE.md's pointer.",
+      "evidence": "awk-extracted table rows between the two headers count = 22; OPERATIONS.md L206 also says 'all 23 standalone integrity checks'. Makefile has all 22 listed targets + 'integrity' aggregate.",
+      "proposed_fix": "Either restore the missing 22nd->23rd dimension row (likely the Axiom-trace row, which is listed as '(Wave 2, build-dependent)' with no standalone make target and may not be counted), or change every '23' to '22'. Conservative fix: change header to '## Automated Integrity System (22 Dimensions)' and intro 'automatically runs 23 integrity checks' -> '22 integrity checks', keeping the Axiom-trace row. Reconcile with OPERATIONS.md L206.",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "broken-ref",
+      "severity": "medium",
+      "anchor": "Prioritized actions in `AUDIT-ACTIONS.md`.",
+      "issue": "References AUDIT-ACTIONS.md at an unqualified (implied repo-root or docs/) path. That file no longer exists there; it was archived to docs/audit-archive/AUDIT-ACTIONS.md. An agent following this pointer hits a dead path.",
+      "evidence": "find . -name AUDIT-ACTIONS.md -> only ./docs/audit-archive/AUDIT-ACTIONS.md. No root-level or docs/ copy.",
+      "proposed_fix": "Replace with 'Prioritized actions in `docs/audit-archive/AUDIT-ACTIONS.md` (archived).' or drop the pointer if the archive is no longer maintained.",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "drift",
+      "severity": "high",
+      "anchor": "**Axiom contagion** (13 sorry'd defs, 33 source-level downstream, 139 kernel-level transitive):",
+      "issue": "This 'Open Issues' block presents stale numbers as CURRENT state. The live .contagion-db stats are sorry_definitions: 0, total_downstream_poisoned: 0, critical/high/medium/low all 0 \u2014 the FockSpace cluster and freeScalarField/segalFieldFn chains named here are no longer `:= sorry` (freeScalarField body has 0 sorrys). CLAUDE.md's ledger shows Stuck: 3 (the HonestGaps permanents), not the old contagion clusters. An agent reads this as a live finding list and chases resolved issues.",
+      "evidence": ".contagion-db stats = {sorry_definitions:0, total_downstream_poisoned:0, all severities 0}. sed of freeScalarField def body (ScalarField.lean:904+) -> grep -c sorry = 0. .sorry-db stuck list is empty at entry level; 3 stuck = HonestGaps permanents per CLAUDE.md.",
+      "proposed_fix": "Replace the parenthetical counts and bullet list with current state: 'Axiom contagion: 0 sorry'd defs, 0 downstream poisoned as of the latest scan (FockSpace cluster + freeScalarField/segalFieldFn chains resolved sessions 328-329). Run `make contagion` for live numbers.' Move the named historical chains into the Resolved Issues section as provenance.",
+      "est_bytes_saved": 350
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "medium",
+      "anchor": "All 79 suppressed cases tracked in `.nolint-registry` via `scripts/nolint-audit.sh`.",
+      "issue": "Claims 79 suppressed nolint cases; the table above sums to 81 (47+13+12+3+3+3). The live .nolint-registry has 22 entries (8 vacuousDecl, 6 checkUnivs, 3 synTaut, 3 impossibleInstance, 2 sorryInDef). Both the per-linter 'Suppressed' column and the 79 total are stale.",
+      "evidence": "wc -l .nolint-registry = 22; uniq -c on last column = vacuousDecl 8, checkUnivs 6, synTaut 3, impossibleInstance 3, sorryInDef 2. PhysProof.lean comments still cite 13/12/3/3/3 but registry disagrees.",
+      "proposed_fix": "Update the 'Suppressed' column to live counts (vacuousDecl 8, sorryInDef 2, barePropField 0, impossibleInstance 3, synTaut 3, checkUnivs 6) and change 'All 79 suppressed cases' -> 'All 22 suppressed cases'. Better: replace specific numbers with 'tracked in `.nolint-registry` (run `make nolint-audit` for the live count)' to avoid re-drift.",
+      "est_bytes_saved": 40
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "low",
+      "anchor": "Currently 0 compiler-trust declarations but 71 `native_decide` uses.",
+      "issue": "native_decide use count is stale: doc says 71, live source has 165.",
+      "evidence": "grep -rho 'native_decide' PhysProof/ | wc -l = 165.",
+      "proposed_fix": "Change '71 `native_decide` uses' -> '165 `native_decide` uses', or drop the count: 'Currently 0 compiler-trust declarations; `native_decide` uses are tracked by the scan.'",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "low",
+      "anchor": "citation counts (108 files). Enriched by `scripts/enrich-references.py`",
+      "issue": "REFERENCES-block file count stale: doc says 108 files, live grep finds 226 files containing a REFERENCES block.",
+      "evidence": "grep -rl 'REFERENCES' PhysProof/ | wc -l = 226.",
+      "proposed_fix": "Change '(108 files)' -> '(226 files)' or replace with '(every module with a `/- REFERENCES -/` block)'.",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "low",
+      "anchor": "AI-generated module descriptions (71 files).",
+      "issue": "NARRATIVE-block file count stale: doc says 71 files, live grep finds 230.",
+      "evidence": "grep -rl 'NARRATIVE' PhysProof/ | wc -l = 230.",
+      "proposed_fix": "Change '(71 files)' -> '(230 files)' or drop the parenthetical count.",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "medium",
+      "anchor": "| `.references-db` | **Ephemeral** | `scan-references.py` | Parsed from Lean `/- REFERENCES -/` blocks |",
+      "issue": "Database table marks .references-db as 'Ephemeral', but it is actually tracked in git (not gitignored). Only .session-scan-stamp is gitignored. Note the 'Written by' column says scan-references.py, while the Source-Embedded Metadata section says enrich-references.py enriches them \u2014 script name is fine, but the persistence label is wrong.",
+      "evidence": "git check-ignore .references-db -> (no output, not ignored); git ls-files --error-unmatch .references-db -> .references-db (tracked). git check-ignore .session-scan-stamp -> .session-scan-stamp (the only ignored one of the two).",
+      "proposed_fix": "Change the .references-db Persistence cell from '**Ephemeral**' to 'Committed' (or verify intent and re-gitignore it). If it is meant to be ephemeral, that is a repo-hygiene bug to flag rather than a doc fix \u2014 but as written the doc contradicts the repo.",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "structure",
+      "severity": "low",
+      "anchor": "## Known Audit Findings",
+      "issue": "The 'Open Issues' subsection mixes a few still-live items (True placeholder fields LieGroupRep.smooth etc. confirmed present; deprecated-statement aliases confirmed present) with stale ones (the contagion block, finding #3). The verified-still-true items are fine, but the whole block presents point-in-time counts ('41 done proofs tainted', '5 CRITICAL', '5 structures') with no scan date, so it silently rots.",
+      "evidence": "LieGroupRep present (Representations.lean:45); haltSimulation_of_halt / brainfuck_simulates_register_machine_from_zero / kraft_counting_restricted all present in source. But proof-kind buckets drifted (live 723/20/67/1 of 822 vs the section-247 snapshot it does not own).",
+      "proposed_fix": "Prefix the 'Open Issues' subsection with a one-line 'Snapshot as of session NNN \u2014 run `make integrity` for live state' and keep only the items that are not reproduced by a live scan. Move resolved contagion items to Resolved Issues. No content loss for the still-true placeholder-field and deprecated-statement entries.",
+      "est_bytes_saved": 100
+    }
+  ],
+  "cross_doc_overlap": [],
+  "must_preserve": [
+    "The full 22-row integrity-checks table (check name / script / what it catches / standalone make target) \u2014 every script and target verified to exist and is the canonical map agents use.",
+    "Empirical Alignment, Honest-Count (s247), Truth Audit (s311), Governance Closing (s311), Structural Audits (s311), and Briefing Self-Audit (s308) tables \u2014 all step-numbering (5g-5n), wiring into start/end/superend, and scripts verified accurate.",
+    "Scan Deduplication mechanics (.session-scan-stamp touch/find-newer logic) \u2014 verified against start-session.sh and end-session.sh.",
+    "Detailed Script Descriptions (axiom-contagion, validate-deps, signature-registry drift patterns, csimp, run-lint 6 build-gated + 19 env linters, noncomputable layers, structure/tautology/instance-sorry audits, manual dimensions) \u2014 these are the operational specs; verified 6 build-gated linters in PhysProof.lean and 19 env_linters in run-lint.sh.",
+    "Database Layer table and Source-Embedded Metadata block (correct the .references-db persistence cell only).",
+    "All historical-provenance markers (Session 213/247/311/308 etc.) and the Resolved Issues log \u2014 these are provenance, keep verbatim."
+  ],
+  "recommended_target_bytes": 19500,
+  "total_est_bytes_saved": 490
+}

@@ -1,0 +1,130 @@
+{
+  "doc": "docs/ARCHITECTURE.md",
+  "current_bytes": 35956,
+  "health": "Structurally sound and uniquely load-bearing (directory map, conceptual 3-layer architecture, build-order tracks, phase descriptions are not duplicated elsewhere), but the factual layer has drifted significantly. Every 'N files / N% / N-KB' figure in the Knowledge Architecture and DB tables is stale, the Validation/ subtree shows a flat layout that was reorganized into 5 subdirectories, and two behavioral claims (Paradigm/Learn 'hidden views', .references-db 'ephemeral') no longer match the live system. Provenance dates and '(PLANNED)' markers are honest and must be kept.",
+  "findings": [
+    {
+      "kind": "stale-fact",
+      "severity": "medium",
+      "anchor": "via `scripts/enrich-references.py` (arXiv, Semantic Scholar, Crossref APIs). 108 files have these.",
+      "issue": "REFERENCES-block file count is stale (presented as current state).",
+      "evidence": "`grep -rl REFERENCES PhysProof/ --include=*.lean | wc -l` = 225, not 108.",
+      "proposed_fix": "Replace '108 files have these.' with '225 files have these.' (or drop the exact count: 'Most module files have these.')",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "medium",
+      "anchor": "AI-generated prose descriptions of each module's mathematical content. 71 files have these.",
+      "issue": "NARRATIVE-block file count is stale.",
+      "evidence": "`grep -rl NARRATIVE PhysProof/ --include=*.lean | wc -l` = 229, not 71.",
+      "proposed_fix": "Replace '71 files have these.' with '229 files have these.' (or 'Most module files have these.')",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "drift",
+      "severity": "high",
+      "anchor": "│   ├── Validation/\n│   │   ├── Measurement.lean",
+      "issue": "The entire Validation/ subtree in the directory map shows the OLD flat layout (~33 files). The directory was reorganized into 5 subdirectories and now holds 61 files. Every domain Test file the map lists at Validation/<Name>Test.lean has moved; 23 of the listed paths no longer resolve, and 8+ newer files (AwarenessTest, HeisenbergMetrologyTest, InformationEngineTest, PageWoottersTimeEmergenceTest, QuantumCloningTest, QuantumSpeedLimitTest, plus whole CondensedMatter/QuantumGravity/QuantumInfo/CosmologyGravity subdirs) are absent from the map.",
+      "evidence": "Actual: PhysProof/Validation has subdirs ParticlePhysics/, CondensedMatter/, QuantumInfo/, QuantumGravity/, CosmologyGravity/ + flat files; 61 .lean total. Doc-listed paths like Validation/QCDTest.lean, Validation/HiggsTest.lean, Validation/BellTest.lean do not exist (now under Validation/ParticlePhysics/). 23 doc-listed Validation files fail `test -f`.",
+      "proposed_fix": "Rewrite the Validation/ block to reflect the 5-subdirectory grouping. Suggested compact form: list the flat top-level files (Measurement, Consistency, Falsifiability, TestablePrediction, CrossValidation, MutationTest, ParticleZooTest, FundamentalConstantsTest, plus the loose *Test.lean), then summarize the subdirs as 'ParticlePhysics/ (QCD, GUT, Higgs, Bell, electron/muon g-2, ... — 17 files), CondensedMatter/ (7), QuantumInfo/ (5), QuantumGravity/ (8), CosmologyGravity/ (6)' rather than enumerating all 61 paths.",
+      "est_bytes_saved": 400
+    },
+    {
+      "kind": "drift",
+      "severity": "low",
+      "anchor": "│   ├── Validation/\n│   │   ├── Measurement.lean                    # Measurement structure (value ± uncertainty)",
+      "issue": "Cosmetic/structural: the Validation/, Interactive/, Computable/, and Linter.lean blocks are drawn at the wrong tree depth. They are placed AFTER the Targets/ block closes and use a 4-space '│   ├──' prefix that nests them visually as siblings of Targets rather than as siblings of the top-level PhysProof/ submodules (Foundations/Analysis/Geometry/...). Validation/ is actually directly under PhysProof/.",
+      "evidence": "`find PhysProof/Validation` confirms it is PhysProof/Validation, a direct child of PhysProof/ at the same level as Foundations/, Analysis/, Targets/. The ASCII-tree prefix on these lines does not match.",
+      "proposed_fix": "Re-indent the Validation/, Interactive/, Computable/, Linter.lean blocks to the same depth as the Foundations/Analysis/Geometry/Targets siblings (handled naturally if the Validation/ block is rewritten per the previous finding).",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "low",
+      "anchor": "| `.references-db` | `scan-references.py` | Parsed REFERENCES + NARRATIVE blocks → JSON for dashboard |",
+      "issue": "`.references-db` is listed under 'Derived Databases (Ephemeral) — regenerated from source during make session, not committed to git', but it IS git-tracked. Misclassified.",
+      "evidence": "`git ls-files .references-db` returns the file (tracked). .gitignore only ignores .references-db.tmp, not .references-db. By contrast .narratives-db and .session-scan-stamp are correctly gitignored/ephemeral.",
+      "proposed_fix": "Move the `.references-db` row from the 'Ephemeral' table to the 'Committed Databases' table (with its real size, 900K), or note it is committed. Leave .narratives-db and .session-scan-stamp in the Ephemeral table.",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "medium",
+      "anchor": "| `.sorry-db` (1.5M) | `sorry-scan.sh`",
+      "issue": "All five committed-DB size annotations are stale (sizes grow every session; presenting exact byte counts as current state guarantees drift).",
+      "evidence": "Actual du -h: .sorry-db 2.1M (doc 1.5M), .audit-db 68K (doc 44K), .contagion-db 4.0K (doc 11K), .proof-metrics-db 24K (doc 11K), .papers-db 4.4M (doc 3.1M).",
+      "proposed_fix": "Drop the parenthetical sizes from all rows of the Committed Databases table (and .sorry-db references elsewhere). The size is volatile metadata that adds no operational value and is wrong on most reads. E.g. '`.sorry-db` | `sorry-scan.sh` | Master sorry registry: ...'.",
+      "est_bytes_saved": 60
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "medium",
+      "anchor": "### Phase 0: Project Skeleton (COMPLETE)\nAll 167 files exist with correct imports and type signatures.",
+      "issue": "'All 167 files' is stale — the repo has grown to 246 .lean files. Presented as current state.",
+      "evidence": "`find PhysProof -name '*.lean' | wc -l` = 246.",
+      "proposed_fix": "Replace 'All 167 files exist with correct imports' with 'All skeleton files exist with correct imports' (drop the count, which is a moving target) or update to 246.",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "drift",
+      "severity": "high",
+      "anchor": "Hidden views (accessible by URL, no nav button):\n- **Paradigm** (`/paradigm`) — Trust pyramid, validation, coverage, health\n- **Learn** (`/learn`) — Diagrams and educational content",
+      "issue": "Behavioral claim no longer true: /paradigm and /learn are not live hidden views — both were retired and now 301-redirect to '/'. An agent told these are reachable views will be misled.",
+      "evidence": "dashboard/src/index.js L542-547: '// audit s579: /paradigm and /learn were retired ... Redirect legacy links to the graph' then `if (path === \"/paradigm\" || path === \"/learn\") return 301 Location: \"/\"`. The client render functions were deleted in s156. /api/paradigm still exists (data endpoint), but the views do not.",
+      "proposed_fix": "Delete the two 'Hidden views' bullets, or replace with: 'Retired routes: `/paradigm` and `/learn` 301-redirect to `/` (views removed s156; the `/api/paradigm` data endpoint remains, feeding the paradigm stats overlay).'",
+      "est_bytes_saved": 80
+    },
+    {
+      "kind": "redundancy-cross-doc",
+      "severity": "low",
+      "anchor": "## Dashboard Architecture\n\n### Navigation",
+      "issue": "The 'Dashboard Architecture' section (Navigation, Status Bar, Node Inspect Panel — ~33 lines) overlaps the dedicated docs/DASHBOARD-GUIDE.md (41 KB, the authoritative dashboard reference). Maintaining a second copy of the node-inspect-panel field list in ARCHITECTURE means it drifts (it already carries the retired Paradigm/Learn views).",
+      "evidence": "docs/DASHBOARD-GUIDE.md exists and covers navigation/status-bar/node-inspect (33 hits for those terms). CLAUDE.md points to DASHBOARD-GUIDE.md as 'Dashboard operations' authority.",
+      "proposed_fix": "Replace the bulk of the Dashboard Architecture section with a one-line pointer: 'Dashboard structure (navigation, status bar, node-inspect panel, deploy) is documented in docs/DASHBOARD-GUIDE.md.' Keep at most a 2-line orienting summary if desired. Do not duplicate the field-by-field node-inspect list.",
+      "est_bytes_saved": 1700
+    },
+    {
+      "kind": "redundancy-cross-doc",
+      "severity": "low",
+      "anchor": "## Frontier Research Areas (Surveyed April 2026)\n\nSix areas investigated for potential integration. Full details in `docs/FRONTIER-RESEARCH.md`.",
+      "issue": "The Frontier Research Areas section (~33 lines incl. the ecosystem table) restates content the section itself says lives in docs/FRONTIER-RESEARCH.md (296 lines). It is reference-only material in a session-contract doc, and the per-area prose duplicates the dedicated survey.",
+      "evidence": "docs/FRONTIER-RESEARCH.md exists (296 lines) and is the authoritative survey; this section opens by deferring to it ('Full details in docs/FRONTIER-RESEARCH.md').",
+      "proposed_fix": "Collapse to a 3-4 line pointer keeping only the priority ordering: 'Six frontier areas surveyed (April 2026): Constructive QFT 4D (highest), Confinement/area-law, General Relativity, Quantum Gravity/causal sets, Riemann (low), Hodge (very low). Full survey + ecosystem comparison table in docs/FRONTIER-RESEARCH.md.' Drop the per-area paragraphs and the duplicated ecosystem table.",
+      "est_bytes_saved": 1900
+    },
+    {
+      "kind": "bloat",
+      "severity": "low",
+      "anchor": "Read on demand when exploring the codebase or planning work across modules.",
+      "issue": "Minor: the doc's own header says 'Read on demand', but CLAUDE.md classifies ARCHITECTURE.md as an always-load session-contract doc. Mild internal contradiction with the loading policy.",
+      "evidence": "CLAUDE.md lists docs/ARCHITECTURE.md under 'Always-load' / 'MANDATORY — load at session start'.",
+      "proposed_fix": "Soften to 'Consult when exploring the codebase or planning cross-module work.' (removes the on-demand claim that conflicts with the always-load contract).",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "low",
+      "anchor": "Most recently retired: `STRUCTURAL-AUDIT-2026-04.md`",
+      "issue": "Spot-check only — the named archive file is confirmed present, so this is NOT a broken reference. Flagged only to note the 'most recently retired' superlative will need re-checking if newer audits land in docs/audit-archive/; currently accurate.",
+      "evidence": "docs/audit-archive/STRUCTURAL-AUDIT-2026-04.md exists. The audit-archive directory and its GEMINI-* reports also exist as described.",
+      "proposed_fix": "No change required now; keep as-is. (Listed for completeness; verified correct.)",
+      "est_bytes_saved": 0
+    }
+  ],
+  "cross_doc_overlap": [
+    "Dashboard Architecture section (Navigation / Status Bar / Node Inspect Panel) duplicates docs/DASHBOARD-GUIDE.md",
+    "Frontier Research Areas section + ecosystem table duplicates docs/FRONTIER-RESEARCH.md (the section explicitly defers to it)"
+  ],
+  "must_preserve": [
+    "The full directory-structure ASCII map (the per-module one-line descriptions are the primary value of this doc) — only the Validation/ subtree needs updating, not removal",
+    "Knowledge Architecture: the three in-source metadata block types (REFERENCES / NARRATIVE / @dashboard) and the reference-enrichment pipeline diagram",
+    "The Committed vs Ephemeral database tables (with .references-db reclassified) — they map each DB to its generator script",
+    "Conceptual Architecture: the 3-layer (Computation / Information Bridge / Physics) + Bootstrap model — unique to this doc, not in CLAUDE/PROTOCOLS/OPERATIONS",
+    "Build Order parallel-tracks diagram (Tracks A-H) and the 'Key dependency facts' bullets",
+    "Phase Descriptions (Phase 0-10), including the '(PLANNED)' markers and AnomalyMatching 'planned but not yet created' note — all verified honest/current",
+    "Provenance: every 'session NNN' / 'Phase N' / 'April 2026' date and the '(SORRY-FREE)' / '(PLANNED)' annotations"
+  ],
+  "recommended_target_bytes": 31000,
+  "total_est_bytes_saved": 4140
+}

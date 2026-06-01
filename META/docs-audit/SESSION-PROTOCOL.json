@@ -1,0 +1,117 @@
+{
+  "doc": "docs/SESSION-PROTOCOL.md",
+  "current_bytes": 29296,
+  "health": "Structurally sound and overwhelmingly accurate: every make target verified except one (make blueprints does not exist), all hook files exist, the lakefile/mathlib rev (0c154d67) is current, and the 198-experiment benchmark count is exact. The decay is in stale embedded counts (REFERENCES 108->226, NARRATIVE 71->230, conditional-form 22->21, briefing 44->54 sections, schema 35->36) and one internal contradiction about the integrity-dimension count (23 vs 22, with bad 17+4+1 arithmetic). One genuine behavior drift: since s581 the composer no longer inlines the heartbeat digest, but the doc still lists it as an inlined synthesis helper / BRIEF-layer item.",
+  "findings": [
+    {
+      "kind": "broken-ref",
+      "severity": "high",
+      "anchor": "make blueprints              # generate HTML blueprints (FORMAT=latex for LaTeX)",
+      "issue": "make blueprints is not a target in the Makefile (no `blueprint` rule anywhere in Makefile or scripts). Agents told to run it will get 'No rule to make target'.",
+      "evidence": "grep -nE 'blueprint' Makefile -> no matches; grep -rnE 'blueprint' scripts/*.sh -> no matches. The Makefile .PHONY lines do not contain `blueprints`.",
+      "proposed_fix": "delete: the `make blueprints` line (no such target exists; HTML blueprint generation is not wired to a Makefile target). If blueprint generation is still desired, replace with the actual current invocation, but none was found.",
+      "est_bytes_saved": 70
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "medium",
+      "anchor": "make conditional-form      # detect tautological theorems inflating done count (22 found)",
+      "issue": "Parenthetical count '(22 found)' is stale; the detector now reports 21 conditional-form (20 counted as done).",
+      "evidence": "python3 scripts/detect-conditional-form.py --summary -> 'SUMMARY: 21 conditional-form, 0 tautological / 2348 total theorems; WARNING: 20 theorems counted as done are conditional-form'.",
+      "proposed_fix": "Drop the volatile count to a stable description: `make conditional-form      # detect conditional-form theorems inflating done count`. (Removing the number prevents future drift on every detector run.)",
+      "est_bytes_saved": 10
+    },
+    {
+      "kind": "drift",
+      "severity": "medium",
+      "anchor": "# Integrity (23 dimensions: 17 Wave 1 + 4 Wave 2 + 1 Wave 3)",
+      "issue": "Internal contradiction + bad arithmetic. This comment claims 23 dimensions but its own breakdown sums to 22 (17+4+1). Line 115 then says '22 integrity checks', while line 358 and AUDIT-PROTOCOL.md say 23. The wave split here also disagrees with AUDIT-PROTOCOL.md (which describes Wave 1 read-only + Wave 2 build-dependent + Wave 3 lint without the 17/4/1 numerics).",
+      "evidence": "Doc L60='23 dimensions: 17 Wave 1 + 4 Wave 2 + 1 Wave 3' (=22); L115='22 integrity checks'; L358='Session audit (23 dimensions)'. docs/AUDIT-PROTOCOL.md L8='runs 23 integrity checks (Wave 1: parallel read-only + Wave 2: build-dependent + Wave 3: lint)' with no 17/4/1 split.",
+      "proposed_fix": "Replace the parenthetical with a stable, contradiction-free pointer: `# Integrity (23 dimensions across 3 waves; see docs/AUDIT-PROTOCOL.md)`. Also change L115 '22 integrity checks' to '23 integrity checks' to match. This removes both the broken arithmetic and the cross-line inconsistency.",
+      "est_bytes_saved": 25
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "medium",
+      "anchor": "- **`/- REFERENCES -/`** — Academic citations enriched with DOIs, abstracts (108 files)",
+      "issue": "File counts are stale by more than 2x. REFERENCES is now in 226 files (not 108) and NARRATIVE in 230 files (not 71).",
+      "evidence": "grep -rl 'REFERENCES' PhysProof | wc -l -> 226; grep -rl 'NARRATIVE' PhysProof | wc -l -> 230.",
+      "proposed_fix": "Drop the per-type file counts entirely (they drift every session): `- **/- REFERENCES -/** — Academic citations enriched with DOIs, abstracts` and `- **/- NARRATIVE -/** — AI-generated module descriptions`. Counts belong in a generated dashboard metric, not a hand-maintained doc.",
+      "est_bytes_saved": 22
+    },
+    {
+      "kind": "drift",
+      "severity": "medium",
+      "anchor": "1. Heartbeat digest (last 3 heartbeats' \"To the next me\")",
+      "issue": "Behavior drift: since s581 the composer deliberately does NOT inline the heartbeat digest into the briefing — it emits a pointer to heartbeats.md/heartbeats.json instead. The BRIEF-layer list here, and the synthesis-helper list at L124 ('extract-heartbeat-digest.py'), describe the pre-s581 inlined behavior.",
+      "evidence": "scripts/compose-briefing.py def s_heartbeat_digest (L803): 's581: do NOT inline the last-20 heartbeat digest (~27 KB verbatim)... heartbeats are their own single source of truth (heartbeats.md -> heartbeats.json -> /api/heartbeats)... Cheap orientation pointer from heartbeats.json'. extract-heartbeat-digest.py is no longer invoked by compose-briefing.py (grep IN-COMPOSER negative).",
+      "proposed_fix": "Change item 1 to: `1. Heartbeat pointer (orientation into heartbeats.md / heartbeats.json — the heartbeat source of truth since s581)`. In the L124 helper list, remove `extract-heartbeat-digest.py` (composer no longer calls it) or note it now writes the pointer, making the list 9 helpers.",
+      "est_bytes_saved": 15
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "low",
+      "anchor": "Renders 44 sections in attention-economics order",
+      "issue": "Section count is stale. The composer defines 54 section functions (`def s_...`), not 44.",
+      "evidence": "grep -cE '^def s_' scripts/compose-briefing.py -> 54.",
+      "proposed_fix": "Replace fixed count with a stable reference: `Renders sections in attention-economics order (BRIEF -> AWARENESS -> INVESTIGATIVE -> REFERENCE -> SELF-AUDIT) with SHA1 fingerprints per section; see docs/BRIEFING-SYSTEM.md for the live section inventory.`",
+      "est_bytes_saved": 8
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "low",
+      "anchor": "Event payload validation (35 types defined)",
+      "issue": "Off by one: emission-schema.py now defines 36 event schemas, not 35.",
+      "evidence": "EVENT_SCHEMAS dict in scripts/emission-schema.py has 36 keys (introspected via module load).",
+      "proposed_fix": "`Event payload validation (event schemas defined)` — drop the exact count to avoid per-addition drift, or update to 36.",
+      "est_bytes_saved": 4
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "low",
+      "anchor": "You do not need to read all 90KB every session",
+      "issue": "Briefing-size descriptor is mildly stale. The current briefing is ~77 KB; BRIEFING-SYSTEM.md lists typical ~80 KB. '90KB' overstates current size.",
+      "evidence": "wc -c .session-briefing.md -> 76793; docs/BRIEFING-SYSTEM.md size table: '~80 KB (papers trim + nested-mode narrative banner)'.",
+      "proposed_fix": "Change '90KB' to '~80KB' to match the current composer output and BRIEFING-SYSTEM.md. (The 'first 10KB BRIEF layer' figure is still fine.)",
+      "est_bytes_saved": 2
+    },
+    {
+      "kind": "redundancy-cross-doc",
+      "severity": "low",
+      "anchor": "Wave 1 (17 checks, parallel): audit scan, vacuous, contagion, deps, sig-drift, sorry-docs, csimp, imports, noncomputable, struct-fields, tautologies, instance-sorrys, vacuous-axioms, citation-lint, dashboard-yaml-lint, proof-chain-lint, nolint-audit",
+      "issue": "The full per-check enumeration of Waves 1-3 duplicates the authoritative per-dimension table in docs/AUDIT-PROTOCOL.md, and is the source of the 17/4/1 contradiction above. SESSION-PROTOCOL already points to AUDIT-PROTOCOL.md for this.",
+      "evidence": "docs/AUDIT-PROTOCOL.md is the named 23-dimension integrity reference (CLAUDE.md lists it as the audit authority); SESSION-PROTOCOL L434 already links it. Maintaining the wave membership in two files guarantees drift.",
+      "proposed_fix": "Tighten the bulleted Wave 1/2/3 enumeration to a one-line pointer: `4. **23 integrity checks** run in parallel waves (Wave 1 read-only, Wave 2 build-dependent, Wave 3 lint), writing to $TMPDIR_SESSION/*.out; per-check inventory in docs/AUDIT-PROTOCOL.md.` Keep the Steps 5-8 / 5k-5n provenance lines (those are session-pipeline detail, not duplicated in AUDIT-PROTOCOL).",
+      "est_bytes_saved": 380
+    },
+    {
+      "kind": "bloat",
+      "severity": "low",
+      "anchor": "Then **truth audit (session 311)**:",
+      "issue": "The `make end` Phase A paragraph (L150) is a single ~1.5 KB run-on sentence that re-lists every sub-script of every sub-loop. Much of it is just naming scripts already tabulated in the Learning/Intelligence tables below (L287-331). The operational signal is 'Phase A = integrity + learning + empirical + honesty + truth + governance, read-only steps skip via .session-scan-stamp'.",
+      "evidence": "All named scripts (validate-statements, mathlib-gaps, governance-state, directive-audit, meta-review, reclassify, strategy-index, retrospective, etc.) are independently documented in the Learning-scripts (L287), Intelligence-scripts (L309), and AUDIT-PROTOCOL truth/governance sections. The session provenance tags (s247/s311) are correct and should be kept.",
+      "proposed_fix": "Tighten to named sub-blocks without re-listing every script: keep the block names + their session tags + the gating rule ('Read-only checks skip if no .lean files changed since make session via .session-scan-stamp or --warm'), and drop the inline script roll-call (covered by the tables and AUDIT-PROTOCOL.md). Preserve the integrity-gate bullet list at L156-161 verbatim.",
+      "est_bytes_saved": 600
+    }
+  ],
+  "cross_doc_overlap": [
+    "Wave 1/2/3 per-check enumeration (L115-119) duplicates the 23-dimension table in docs/AUDIT-PROTOCOL.md and is the source of the 23-vs-22 contradiction.",
+    "Briefing section count + attention-economics ordering + synthesis-helper list (L122-141) overlaps docs/BRIEFING-SYSTEM.md, which is already cited as the authority at L129.",
+    "make-end Phase A script roll-call (L150) re-lists scripts also covered by the Learning-scripts table (L287), Intelligence-scripts table (L309), and AUDIT-PROTOCOL.md truth/governance sections.",
+    "Reset-countdown framing (L211-216, 'remaining minutes is a reset countdown ... informational telemetry') restates the same point as the budget-management section and matches OPERATIONS/DIRECTIVES window-time guidance — kept once here is fine, but it appears twice within this doc (L212 and L246-251)."
+  ],
+  "must_preserve": [
+    "Workflow Commands block (L18-101) — the verified make-target catalog; every target except `blueprints` is live and load-bearing.",
+    "make session pipeline steps 0/0c/1-6 including governance Step 0c (s311) and the s247 Steps 5k-5n script names — these are real, exist, and tell agents what runs.",
+    "make end Phase A-E structure and especially the integrity-gate bullet list (!! VACUOUS REGRESSION / SIGNATURE DRIFT / NEW CONTAGION / FALSE-DONE / TRUE PLACEHOLDER FIELDS) — these are the commit-blocking gates.",
+    "Phantom-session guard (s247): skip Phase D when journal is fresh auto-stub and NEW_PROOFS==0; ALLOW_PHANTOM_COMMIT=1 override.",
+    "Autonomous Close-Out Protocol 9-step table (L180-192) and the final-checklist format (L195-206) — the example numbers there are illustrative samples, NOT current-state claims, and must stay.",
+    "Autonomous Proof Loop section: regime classification table (PROOF/HOUSEKEEPING/LAND), budget auto-stop thresholds (>=85% usage, <10 min, regime=LAND), and the reset-countdown-vs-capacity distinction.",
+    "Session Journal Requirements: the 3-act 15-section template and the 12-required-section validator contract.",
+    "Hooks table (L366-373) — all four hook files verified to exist and are wired in .claude/settings.json.",
+    "Database Persistence table (committed vs ephemeral) and the Source-Embedded Metadata block (the /- REFERENCES -/, /- NARRATIVE -/, /- @dashboard -/ idioms) minus the stale per-type file counts.",
+    "All historical session provenance tags (s192/s213/s247/s267/s308/s311/s320 etc.) — these are provenance, not staleness."
+  ],
+  "recommended_target_bytes": 27800,
+  "total_est_bytes_saved": 1136
+}

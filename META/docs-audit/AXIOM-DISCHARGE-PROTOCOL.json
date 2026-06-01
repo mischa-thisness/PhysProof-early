@@ -1,0 +1,159 @@
+{
+  "doc": "docs/AXIOM-DISCHARGE-PROTOCOL.md",
+  "current_bytes": 10718,
+  "health": "Structurally sound and still load-bearing as the per-session axiom-discharge playbook (charter banner, 6 tiers, dispatch protocol, anti-fraud guards). But several headline counts and one anti-fraud sentinel are stale: the axiom total drifted 123->122 with no level 5; the 'silent axiom-discharge' Tier-2 premise (60 silent) is now 0 silent; the exfalso sentinel names a theorem removed in s269; and two Tier-0 build targets (courant_fischer, exterior_gramDet) are already retired. Also carries duplicated effort/dispatch boilerplate that overlaps EFFORT-PROTOCOL.md and itself.",
+  "findings": [
+    {
+      "kind": "stale-fact",
+      "severity": "high",
+      "anchor": "Read `.axiom-stratification.json` — 123 axioms across levels 2/3/4/5",
+      "issue": "Axiom total and level set are stale. The doc claims 123 axioms across levels 2/3/4/5, but the live stratification reports 122 axioms across levels 2/3/4 only (30/24/68). There is no level 5 in the stratification.",
+      "evidence": "python3 on .axiom-stratification.json: stats.total_axioms=122, by_level={'2':30,'3':24,'4':68}; len(axioms)=122. No level-5 key.",
+      "proposed_fix": "Read `.axiom-stratification.json` — 122 axioms across levels 2/3/4 (currently 30/24/68; check the live `stats.by_level` rather than this snapshot)",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "high",
+      "anchor": "Read `.axiom-discharge-report.json` — 71 theorems whose body is `some_axiom args` (60 silent)",
+      "issue": "Both numbers are stale. The report now lists 66 findings, and 0 of them are silent (all axiom-discharged decls are tracked in .sorry-db).",
+      "evidence": "`.axiom-discharge-report.json`: total_findings=66. `make honesty`: 'Axiom-discharged ... Silent (not tracked) 0'. Stratification/honesty report 0 silent non-genuine.",
+      "proposed_fix": "Read `.axiom-discharge-report.json` — ~66 theorems whose body is `some_axiom args` (0 silent as of s580; check the live `total_findings` and the `make honesty` Silent column)",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "high",
+      "anchor": "### Tier 2 — Silent axiom-discharges (60 theorems)",
+      "issue": "The Tier-2 premise (60 SILENT theorems needing to be surfaced into .sorry-db) is empty: there are 0 silent axiom-discharges. The whole tier is now a bookkeeping no-op as written, and its '60' header is wrong.",
+      "evidence": "`make honesty` Honest proof-kind breakdown: Axiom-discharged Silent (not tracked) = 0. .axiom-discharge-report has 66 findings, all tracked.",
+      "proposed_fix": "Retitle to '### Tier 2 — Axiom-discharge bookkeeping' and reword to: 'Each finding in `.axiom-discharge-report.json` should already be tracked in `.sorry-db` as `axiom-discharged` (silent count is currently 0; if `make honesty` ever shows Silent>0, surface those). For each: classify Tier 0/1 (wait) vs Tier 3/4 (theorem IS axiomatic), and add an `_unconditional` companion only where the project-intent convention applies (see project_companion_refusal_boundary).'",
+      "est_bytes_saved": 120
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "high",
+      "anchor": "Tier 2: 60 → 0 silent findings (bookkeeping)",
+      "issue": "Expected-outcome line restates the stale 60-silent premise. The silent count is already 0, so '60 -> 0' cannot occur.",
+      "evidence": "`make honesty`: Axiom-discharged Silent = 0. Already at the target.",
+      "proposed_fix": "Tier 2: silent findings stay at 0 (bookkeeping; all axiom-discharges tracked)",
+      "est_bytes_saved": 10
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "high",
+      "anchor": "high-severity count stays at 0 (currently 1:\n  `bit_implies_it` from session 250)",
+      "issue": "Anti-fraud sentinel is doubly stale: the exfalso high-severity count is now 0, not 1, and the named theorem `bit_implies_it` was removed in session 269 as a vacuous-exfalso (replaced by `bit_implies_it_unconditional`). A guard that names a deleted theorem as the 'current' baseline misleads every agent.",
+      "evidence": "`make exfalso`: 'EXFALSO-VACUOUS SCANNER — 0 theorems (high: 0)'. ItFromBitBridge.lean:11 states the legacy `bit_implies_it` 'was removed session 269 as vacuous-exfalso'.",
+      "proposed_fix": "high-severity count stays at 0 (the session-250 `bit_implies_it` baseline was removed in s269; the scanner has read 0 since)",
+      "est_bytes_saved": 5
+    },
+    {
+      "kind": "drift",
+      "severity": "high",
+      "anchor": "`courant_fischer_intermediate_k_axiom` (s396) — intermediate-`k`\n  Courant-Fischer min-max. In-house target:\n  `Analysis/SpectralTheory/CourantFischer.lean` (new file).",
+      "issue": "Listed as an active Tier-0 build target with a NEW file to create, but the axiom was already retired in s476. The proof lives in an EXISTING file (`Analysis/Hermitian/CourantFischerMinMax.lean`), not the proposed `Analysis/SpectralTheory/CourantFischer.lean` (which does not exist).",
+      "evidence": "MathLibDebt.lean:635 '-- RETIRED s476: courant_fischer_intermediate_k_axiom was the L2 ...'. CourantFischerMinMax.lean:9 'Retires courant_fischer_intermediate_k_axiom (L2)'. `find PhysProof -iname CourantFischer*` returns only Analysis/Hermitian/CourantFischerMinMax.lean.",
+      "proposed_fix": "delete: retired s476 via Analysis/Hermitian/CourantFischerMinMax.lean (discharges truncation_eigenvalue_upper_bound_unconditional). Remove this bullet from the active Tier-0 list, or move it to a 'retired' note.",
+      "est_bytes_saved": 230
+    },
+    {
+      "kind": "drift",
+      "severity": "medium",
+      "anchor": "`symMap_descent_injective`, `exterior_gramDet_quadForm_definite`\n  (`Axioms/MathLibDebt.lean`) — symmetric / exterior power algebra.",
+      "issue": "Lists `exterior_gramDet_quadForm_definite` as a remaining Tier-0 axiom build target, but it is now a theorem (MathLibDebt.lean:1102 `theorem exterior_gramDet_quadForm_definite`), proved from `antiExtLift_injective`. The 'remaining sibling' framing is stale: both `symMap_descent_injective` (s333) and `exterior_gramDet_quadForm_definite` are theorems now.",
+      "evidence": "grep: MathLibDebt.lean:1102 'theorem exterior_gramDet_quadForm_definite' (no `axiom` form). SymMapDescent.lean:361 'theorem symMap_descent_injective_thm'.",
+      "proposed_fix": "Replace the bullet with a note that both symMap_descent_injective (s333) and exterior_gramDet_quadForm_definite are now theorems via PhysProof/Mathlib/SymMapDescent.lean + antiExtLift_injective; only antiExtLift_injective remains the in-house axiom target. Charter Layer 8. ~200-500 LOC.",
+      "est_bytes_saved": 80
+    },
+    {
+      "kind": "broken-ref",
+      "severity": "medium",
+      "anchor": "in-house target: port from Lean4Lean repo (Carneiro arXiv:2403.14064)\n  into PhysProof's `Foundations/Metatheory/`.",
+      "issue": "Mislocated file reference. The doc points Soundness/SymMapDescent work at `Foundations/Metatheory/`, but the SymMapDescent retirement actually lives at `PhysProof/Mathlib/SymMapDescent.lean` (not Foundations/Metatheory/). Soundness.lean itself is correctly in Foundations/Metatheory/, so only the symMap target path is wrong (see prior finding).",
+      "evidence": "`find PhysProof -iname '*SymMapDescent*'` -> PhysProof/Mathlib/SymMapDescent.lean. PhysProof/Foundations/Metatheory/SymMapDescent.lean does NOT exist (test -e MISS).",
+      "proposed_fix": "Keep the IsDefEq/Soundness target at Foundations/Metatheory/ (correct). For the symMap bullet, reference PhysProof/Mathlib/SymMapDescent.lean as the existing retirement file.",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "drift",
+      "severity": "low",
+      "anchor": "`weighted_stepFun_L2_convergence` (`PVMIntegration.lean:1927`)",
+      "issue": "Line number drift. The cited PVMIntegration.lean:1927 no longer points at weighted_stepFun_L2_convergence; that area now holds weighted_stepFun_L2_convergence_continuous, and the file is at Analysis/UnboundedOperator/PVMIntegration.lean (path also not given in the doc, only the bare filename).",
+      "evidence": "sed -n 1925,1930p Analysis/UnboundedOperator/PVMIntegration.lean shows `theorem weighted_stepFun_L2_convergence_continuous` near 1927. File path is Analysis/UnboundedOperator/PVMIntegration.lean.",
+      "proposed_fix": "Drop the brittle `:1927` line number (or replace with `PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean`, no line). Line numbers in docs/ drift every refactor; the symbol name is the stable locator.",
+      "est_bytes_saved": 10
+    },
+    {
+      "kind": "drift",
+      "severity": "low",
+      "anchor": "`cauchySeq_stepApprox_measurable_inner` (`PVMIntegration.lean:514`)",
+      "issue": "Line-number drift on the same brittle pattern. PVMIntegration.lean:514 is a comment region near cauchySeq_stepApprox handling but the bare filename omits the Analysis/UnboundedOperator/ path.",
+      "evidence": "sed -n 512,516p shows comment context at 505 ('Session 252: The forward-declaration axiom cauchySeq_stepApprox_measurable_inner'); file is Analysis/UnboundedOperator/PVMIntegration.lean.",
+      "proposed_fix": "Drop `:514`; use the symbol name (and full path PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean) as the locator.",
+      "est_bytes_saved": 5
+    },
+    {
+      "kind": "redundancy-internal",
+      "severity": "medium",
+      "anchor": "Per-agent prompt template:",
+      "issue": "The Step-3 per-agent prompt template (lines 164-180) re-states the same effort minimum (5 attempts / 3 distinct strategies / 1 Mathlib search), the same success path (replace axiom with theorem, lake build, commit), the same fail path (4-part post-mortem naming the missing Mathlib lemma; no True/trivial/exfalso) that the Step-2 'Dispatch protocol' block (lines 71-84) already gives verbatim. Two copies of one dispatch contract.",
+      "evidence": "grep in doc: '5 Mathlib search queries' (L75) and 'Effort minimum: 5 attempts' (L167); 'On fail: 4-part post-mortem' appears at L82 and L174; isolation:\"worktree\" at L71 and L162.",
+      "proposed_fix": "Keep ONE canonical dispatch contract (Step 2's). In Step 3, replace the duplicated prose template with a tight pointer: 'Per-agent prompt = the Step-2 dispatch protocol (effort minimum + success/fail paths) instantiated on `<axiom> in <file>`. Return JSON: {status, attempts, final_strategy, commit_sha_if_success, post_mortem_if_fail}.'",
+      "est_bytes_saved": 520
+    },
+    {
+      "kind": "redundancy-cross-doc",
+      "severity": "low",
+      "anchor": "- ≥5 Mathlib search queries (`grep .lake/packages/mathlib/`, `exact?`,\n  `apply?`, Context7)\n- ≥3 decomposition attempts via `axiom` stubs that typecheck",
+      "issue": "The effort-minimum bullet list duplicates EFFORT-PROTOCOL.md's per-target minimums (≥3 distinct families, ≥1 Mathlib search, attempt ladder), which the doc already cites one line above ('from docs/EFFORT-PROTOCOL.md'). The numbers can drift out of sync with the canonical source.",
+      "evidence": "docs/EFFORT-PROTOCOL.md L52 '≥ 3 distinct families', L54 '≥ 1 documented grep/exact? session', L78 'Attempt ladder'. The doc says 'Per-agent effort minimum (from docs/EFFORT-PROTOCOL.md):' then re-lists them.",
+      "proposed_fix": "Replace the 4-bullet re-statement with: 'Per-agent effort minimum: the EFFORT-PROTOCOL.md ladder (≥3 distinct strategy families, ≥1 documented Mathlib search, decomposition probes, attempt-log per try). On success replace axiom->theorem + lake build + atomic commit; on fail, 4-part post-mortem naming the missing Mathlib lemma. Preserve the axiom's stated strength.'",
+      "est_bytes_saved": 180
+    },
+    {
+      "kind": "drift",
+      "severity": "low",
+      "anchor": "### Tier 1 — Tractable physics infrastructure (8 axioms)",
+      "issue": "Header says '8 axioms' but only 5 distinct axiom names are enumerated (3 in Connection.lean + 1 Hermite + 1 cauchySeq). Note also `hermiteFunction_integral_g'_lower_bound_axiom` is already a `theorem` in HarmonicOscillator.lean:2069, so it is not an open axiom target.",
+      "evidence": "Doc lists horizontalLift_ode_existence, horizontalLift_ode_uniqueness, pathVelocity_const_coords, hermiteFunction_integral_g'_lower_bound_axiom, cauchySeq_stepApprox_measurable_inner = 5 names. grep: 'theorem hermiteFunction_integral_g'_lower_bound_axiom (n : N) (x : R)' at HarmonicOscillator.lean:2069.",
+      "proposed_fix": "Change header to reflect the enumerated set (drop the '8' or list the missing ones), and move hermiteFunction_integral_g'_lower_bound_axiom out of the open-target list (it is a theorem now).",
+      "est_bytes_saved": 20
+    },
+    {
+      "kind": "bloat",
+      "severity": "low",
+      "anchor": "## Expected realistic outcome\n\n- Tier 0: 5–7 axioms discharged",
+      "issue": "The 'Expected realistic outcome' block hard-codes per-tier numeric predictions (Tier 2: 60->0; Tier 4: -5 to -15; 'Total eliminated: ~10-20'). With 122 axioms now (not 123) and 0 silent, the Tier-2 line is impossible and the per-session estimates read as overconfident bookkeeping rather than guidance.",
+      "evidence": "Stratification 122 axioms; silent=0. The Tier-2 '60 -> 0' target cannot occur.",
+      "proposed_fix": "Tighten to qualitative guidance: 'Per session, expect a handful of Tier-0/1 discharges, no net change in principled Tier-3/Tier-5 axioms, and Tier-4 consolidation where one placeholder implies another. The headline axiom count should fall slowly, never collapse.' Keep the closing roll-back rule but update '123' -> '122' (or 'all axioms').",
+      "est_bytes_saved": 180
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "low",
+      "anchor": "implies hidden weakening rather than legitimate progress.",
+      "issue": "The closing roll-back rule references 'all 123 discharged'; the live total is 122. Minor but it is the doc's final sentinel.",
+      "evidence": "stats.total_axioms=122.",
+      "proposed_fix": "Change 'all 123 discharged' to 'all axioms discharged' (count-free, so it never goes stale).",
+      "est_bytes_saved": 0
+    }
+  ],
+  "cross_doc_overlap": [
+    "Per-agent effort minimum bullets (≥5 Mathlib queries / ≥3 decomposition attempts / attempt-log / post-mortem) duplicate docs/EFFORT-PROTOCOL.md, which the doc already cites by reference",
+    "'Dispatch in waves of 4–6 agents (8+ hits rate limits)' duplicates PROTOCOLS.md '4–6 agents is the sweet spot. Beyond 8, API rate limits become the bottleneck' and project_parallel_scaling.md",
+    "isolation:\"worktree\" / session-187 build-stampede rule duplicates the parallel-agent protocol in PROTOCOLS.md and feedback_agent_worktree_isolation.md"
+  ],
+  "must_preserve": [
+    "Session-397 charter banner: retirement plans must name an in-house target file + LOC + charter layer, not a Mathlib PR queue",
+    "Out-of-scope multi-session charter axioms (constructive_yang_mills_existence_axiom L15, berry_keating_operator_existence_axiom, compact_simple_classification L6, os_reconstruction_* L11) and Tier 5 framing as in-house builds not Mathlib waits",
+    "The 6-tier attack order (Tier 0 in-house build queue -> Tier 5 multi-session) with its 'do NOT reorder' directive",
+    "Anti-fraud guards in Step 5 (conditional-form non-increasing, exfalso high stays 0, axiom-discharge drops on real work, honesty genuine-count must match commit count, #print axioms on touched headline theorems)",
+    "The roll-back rule: a session ending with 'all axioms discharged' implies hidden weakening -> roll back",
+    "Step 0-4 lifecycle (make session bootstrap; ground-truth ingestion; parallel dispatch with worktree isolation; make honesty/axiom-discharge/freshness close-out; per-axiom insight SVG; real journal)",
+    "Honesty discipline: preserve the axiom's stated strength; no True/trivial/exfalso/hypothesis-smuggling substitutions",
+    "The stable Tier-3/Tier-4 distinction (principled cited postulates vs opaque-Prop+.placeholder frontier stubs) and the session-243 honest pattern"
+  ],
+  "recommended_target_bytes": 9400,
+  "total_est_bytes_saved": 1340
+}

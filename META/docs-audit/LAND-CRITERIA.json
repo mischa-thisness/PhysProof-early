@@ -1,0 +1,66 @@
+{
+  "doc": "docs/LAND-CRITERIA.md",
+  "current_bytes": 7430,
+  "health": "The doc's core rule (three regimes + size-floor + s397 charter demotion of LAND to informational) is accurate and the behavioral claims all verify against scripts/regime-detect.py and scripts/session-loop.sh. Two problems: (1) hardcoded L2-axiom counts (32 in the banner, 31 in the body) are both stale and mutually inconsistent — the live count is 30 (.axiom-stratification.json / build-queue.py); LAND-CRITERIA was missed in the s579 de-hardcoding pass. (2) The entire three-regime table, the s307 provenance, the four halt conditions, and the build-queue pointer are duplicated near-verbatim in OPERATIONS.md § Session Regimes, which already points to LAND-CRITERIA for the full rule.",
+  "findings": [
+    {
+      "kind": "stale-fact",
+      "severity": "medium",
+      "anchor": "the charter's 32-axiom L2 build",
+      "issue": "Banner hardcodes '32-axiom L2 build queue'. Live L2-axiom count is 30 (build-queue.py reports 'L2 axioms: 30'; .axiom-stratification.json has 30 level-2 axioms). This is the only place in the banner that a count appears and it is stale.",
+      "evidence": "`python3 scripts/build-queue.py` prints 'L2 axioms:     30 (in-house build-queue items)'; `.axiom-stratification.json` L2 count = 30. The doc says 32 (banner) and 31 (body) — both wrong and inconsistent with each other.",
+      "proposed_fix": "Replace 'the charter's 32-axiom L2 build\\nqueue + 15 construction layers are always non-empty' with 'the charter's L2 build\\nqueue (in-house axioms across 15 construction layers; live count via\\n`make build-queue`) is always non-empty'. Drop the hardcoded number so it tracks the source of truth.",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "medium",
+      "anchor": "in-house, so layer-build work is always available (31 L2 axioms, 15\nconstruction layers, ~100 k LOC aggregate).",
+      "issue": "Body hardcodes '31 L2 axioms'. Live count is 30, and the banner says 32 — the doc disagrees with itself and with the code. The '15 construction layers' and '~100 k LOC' figures DO verify (charter line 43 / line 577).",
+      "evidence": "build-queue.py: 'L2 axioms: 30', 'Layers total: 15'. Charter line 577: 'Total | ~100 k LOC of new in-house Lean'. So 15 and ~100k are correct; only the axiom count is stale.",
+      "proposed_fix": "Replace '(31 L2 axioms, 15\\nconstruction layers, ~100 k LOC aggregate)' with '(the L2 build-queue axioms\\nspan 15 construction layers, ~100 k LOC aggregate; live counts via\\n`make build-queue` / `.axiom-stratification.json`)' — matching how OPERATIONS.md § Session Regimes already phrases the same fact.",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "redundancy-cross-doc",
+      "severity": "medium",
+      "anchor": "## The three regimes\n\nEvery session opens in one of three regimes.",
+      "issue": "The three-regime descriptions (PROOF / HOUSEKEEPING / LAND with triggers and 'What to do' blocks, lines 33-96) are duplicated in OPERATIONS.md § Session Regimes (lines 81-119) as a compact table conveying the same triggers, actions, and the four halt conditions. OPERATIONS.md already says 'See docs/LAND-CRITERIA.md for the full rule' — so LAND-CRITERIA is meant to be the authoritative long form, but the two copies will drift (and already have: OPERATIONS points to live axiom counts while LAND hardcodes 31/32).",
+      "evidence": "OPERATIONS.md lines 89-119 carry the same PROOF/HOUSEKEEPING/LAND table, the same s307 commit-message provenance, the same four-halt list, and the same `regime_land_informational` + `make build-queue` pointers. grep confirms both docs cover regime/size-floor/LAND.",
+      "proposed_fix": "Keep LAND-CRITERIA as the authoritative long form (this is the intended split), but TIGHTEN the per-regime 'What to do' prose so it is the single canonical source and OPERATIONS' table is clearly the digest. No deletion needed here; the higher-leverage fix is removing the hardcoded counts so the two copies stop diverging. Flagging the overlap so the apply pass does not accidentally duplicate further.",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "redundancy-internal",
+      "severity": "low",
+      "anchor": "The autonomous loop only halts on:\n\n1. **rate-limit hit (429/529)**",
+      "issue": "The four halt conditions are stated three times in this one file: in the banner (lines 9-12), in the LAND section's numbered list (lines 86-93), and again in the Policy-implications bullet (lines 117-123). All three say the same thing (rate-limit / regime_error / SVG smoke gate / make loop-end + '5h countdown informational').",
+      "evidence": "Lines 9-12, 86-96, and 117-123 each enumerate the identical four-condition halt set plus the 'window time never gates the loop' clause.",
+      "proposed_fix": "State the four halt conditions ONCE (keep the numbered list at lines 86-93, it is the clearest). In the banner shorten to 'the loop always runs until the 5h token budget is genuinely exhausted, a regime_error / SVG-gate failure occurs, or the user runs make loop-end (full list under §LAND)'. In the Policy-implications bullet, replace the re-enumeration with 'halts only per the four conditions in §LAND above'.",
+      "est_bytes_saved": 600
+    },
+    {
+      "kind": "bloat",
+      "severity": "low",
+      "anchor": "Written session 308 after session 307 closed with a commit message naming the\nmissing rule:",
+      "issue": "The s307/s308 origin story (lines 21-31) plus the reframing parentheticals are verbose. The provenance ('Written session 308 after session 307', 'Reframed session 320, charter-banner session 397') is worth keeping as a one-liner, but the 'The \"6 % budget\" phrasing is incidental...' explanation and the 'This document codifies the rule that was implicit in the arc but absent from the tooling' restatement add length without operational guidance.",
+      "evidence": "Lines 21-31 are ~480 bytes of origin narrative; the same provenance is captured more tersely in OPERATIONS.md lines 99-102. The operational content (regimes + size-floor) starts at line 33.",
+      "proposed_fix": "Collapse lines 21-31 to: 'Written s308 after s307 under-scoped at the seam (commit: \"Size-floor rule missing from LAND criteria\"); the under-scoping was a content problem, not a capacity one. Reframed s320; LAND demoted to informational by the s397 charter banner above.' Drop the standalone 'This document codifies...' sentence.",
+      "est_bytes_saved": 350
+    }
+  ],
+  "cross_doc_overlap": [
+    "OPERATIONS.md § Session Regimes (lines 81-119) duplicates the three-regime table (PROOF/HOUSEKEEPING/LAND), the s307 commit-message provenance, the four-halt-condition list, the `regime_land_informational` logging fact, and the `make build-queue` pointer",
+    "PROTOCOLS.md § blocker classification (lines 70-72) duplicates the permanent-admission / fatigued_blocker / attackable tag definitions that LAND-CRITERIA restates in its PROOF and LAND sections (lines 41-46, 67-69)",
+    "OPERATIONS.md lines 112-119 + 122-123 duplicate the autonomous-loop halt policy and the build-queue-during-LAND guidance restated in LAND-CRITERIA § Policy implications (lines 117-126)"
+  ],
+  "must_preserve": [
+    "s397 charter banner: LAND is now informational, the loop continues on charter build-queue work and only halts on rate-limit / regime_error / SVG-gate / make loop-end (verified against session-loop.sh lines 126-160)",
+    "The three regime definitions and their precise triggers (PROOF = ≥1 attackable sorry; HOUSEKEEPING = 0 attackable + ≥1 non-proof signal; LAND = 0 attackable + no signal + (all-permanent-or-fatigued OR 3 consecutive zero-commit iters)) — these match regime-detect.py exactly",
+    "The size-floor rule (≥1 substantive commit OR regime=LAND) and the four-item 'Substantive excludes' list",
+    "The 'When to update this document' section listing the live thresholds (experiment floor 20, zero-commit streak 3) and the scripts/_sorry_classify.py tag-set pointer — both numbers verified live in regime-detect.py",
+    "The definition of an 'attackable' sorry (not permanent-by-design/honest-open-gap/paper-admission/in-verse-elephant-§8, not fatigued mathlib-blocker)"
+  ],
+  "recommended_target_bytes": 6400,
+  "total_est_bytes_saved": 950
+}

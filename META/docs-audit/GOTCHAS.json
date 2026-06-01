@@ -1,0 +1,66 @@
+{
+  "doc": "docs/GOTCHAS.md",
+  "current_bytes": 8781,
+  "health": "Mostly current and high-value: the Lean4/Mathlib and Physics sections are durable, evidence-backed pitfalls that still hold (CFC 17 files, v4.30.0-rc1, native_decide split, scripts all present). Two stale claims survive around FockSpace, which was closed across s328-333 and now has ZERO open/stuck sorrys blocked. The 7-item 'Dashboard / JavaScript' section is near-verbatim duplicated in docs/DASHBOARD-GUIDE.md, which OPERATIONS.md already designates as the canonical home of the full dashboard gotcha list.",
+  "findings": [
+    {
+      "kind": "stale-fact",
+      "severity": "high",
+      "anchor": "4. **FockSpace is the critical path blocker.** Boson/Fermion n-particle spaces need `SymmetricPower`/`ExteriorPower` having `InnerProductSpace` instances, which Mathlib (as of v4.30.0-rc1) still doesn't provide. 9 open sorrys blocked.",
+      "issue": "Presents FockSpace as the CURRENT critical-path blocker with '9 open sorrys blocked'. This is stale: FockSpace was closed in-house via Hilbert completion across s328-329 and made sorry-AND-axiom-free in both Bose and Fermi sectors in s333. There are ZERO open or stuck sorrys in any FockSpace file today.",
+      "evidence": ".sorry-db: all 34 FockSpace entries have status 'done'; the project's 8 open sorrys are in SheafOfSorries / Connection / LCQFT / LatticeLimit (no FockSpace), and the 3 stuck are HonestGaps §8 permanents. git log c227bf62f/2c798257b: 'FockSpace continuity surface now sorry-AND-axiom-free in BOTH Bose AND Fermi sectors'. Memory project_fockspace_blocker: 'FockSpace closed via in-house Hilbert completion (s328-329)'. (FockSpace.lean retains 8 sorry tokens in non-critical helper lemmas, but they are tracked 'done'/not blocking and not '9 open'.)",
+      "proposed_fix": "Replace with a provenance-framed closed note: '4. **FockSpace was the historical critical-path blocker — closed in-house (s328-333).** Boson/Fermion n-particle spaces were migrated to `UniformSpace.Completion` via `HilbertSymmetricPower`/`HilbertExteriorPower` wrappers; the continuity surface is sorry- and axiom-free in both Bose and Fermi sectors. Mathlib still lacks `InnerProductSpace` on `SymmetricPower`/`ExteriorPower` (v4.30.0-rc1) — we build it ourselves per the Yang-Mills construction charter rather than waiting upstream.'",
+      "est_bytes_saved": 40
+    },
+    {
+      "kind": "drift",
+      "severity": "medium",
+      "anchor": "Known blockers: `SymmetricPower` lacks `InnerProductSpace` (blocks FockSpace), `SimplyConnectedSpace` missing for non-contractible spaces, fibration long exact sequence missing.",
+      "issue": "The parenthetical '(blocks FockSpace)' is stale — FockSpace is no longer blocked (closed in-house s328-333). Also 'SimplyConnectedSpace missing' overstates: Mathlib v4.30 DOES carry SimplyConnectedSpace (Topology/Homotopy/Lifting.lean, AlgebraicTopology/.../SimplyConnected.lean); the gap is specifically instances for the non-contractible spaces PhysProof needs, not the typeclass itself.",
+      "evidence": "git log: FockSpace unblocked in-house s328-333 (see finding 1). `grep -rl SimplyConnectedSpace .lake/packages/mathlib` returns SimplyConnected.lean, PoincareConjecture.lean, Lifting.lean — the class exists. CLAUDE.md 'Recently Proven' lists `simply_connected — session 237` as already discharged.",
+      "proposed_fix": "Reword to: 'Known in-house build-queue items (per the YM construction charter): `SymmetricPower`/`ExteriorPower` lack `InnerProductSpace` instances, `SimplyConnectedSpace` instances are absent for the non-contractible spaces we need, fibration long exact sequence missing.' Drop the stale '(blocks FockSpace)' parenthetical.",
+      "est_bytes_saved": 20
+    },
+    {
+      "kind": "redundancy-cross-doc",
+      "severity": "high",
+      "anchor": "## Dashboard / JavaScript\n\n1. **Deploy method:** Use `make deploy`",
+      "issue": "The entire 7-item 'Dashboard / JavaScript' section (apostrophe escaping, comment separators, minify, new Function/vm.Script, array bracket balance, deploy method, incremental deploy) is near-verbatim duplicated in docs/DASHBOARD-GUIDE.md. OPERATIONS.md line 13 already designates DASHBOARD-GUIDE.md as the home of the 'Full gotcha list (apostrophe escaping, comment separators, ...)'. Maintaining two copies risks divergence and wastes per-session tokens.",
+      "evidence": "docs/DASHBOARD-GUIDE.md L436 (apostrophe escaping, identical wording incl. 'Sorry'd'/\\u0027), L437 (comment separators, identical), L449 (minify:false→blank page), L460 (vm.Script vs new Function, identical), L448 (array bracket balance), L454 (minify:true). OPERATIONS.md:13 points the full gotcha list to DASHBOARD-GUIDE.md.",
+      "proposed_fix": "Replace the whole section body with a one-line pointer: '## Dashboard / JavaScript\\n\\nThe full dashboard-JS gotcha list (deploy method, `minify: true`, array-bracket balance, `new Function` vs `vm.Script`, apostrophe escaping, comment separators, incremental deploy) lives in **[DASHBOARD-GUIDE.md](DASHBOARD-GUIDE.md)** and is enforced by `scripts/validate-dashboard-js.js`. Read it before editing `shell.js` / `esbuild.config.mjs`.'",
+      "est_bytes_saved": 1450
+    },
+    {
+      "kind": "bloat",
+      "severity": "low",
+      "anchor": "13. **Lean comments NEST — `+a/-b` in prose breaks `/- ... -/` blocks (session 348).**",
+      "issue": "This item is ~1090 bytes and restates the same point (a literal '/-' substring in prose opens a nested comment) four times across the body, the example list, and the fix list. It can be tightened by ~50% with zero loss of operational guidance.",
+      "evidence": "Item is the single largest entry in the Lean section; the core rule + the three fix options (spaces / em-dash / symmetric ±) is the load-bearing content. The expanded explanation of nesting semantics and repeated '(+x/-y)' restatements are redundant.",
+      "proposed_fix": "Tighten to: '13. **Lean block comments NEST — a literal `/-` substring in prose breaks `/- ... -/` (session 348).** Asymmetric uncertainty like `+0.7/-0.6` contains `/-`, which opens a nested comment inside a `/-- ... -/` docstring or `/- @dashboard ... -/` YAML block and yields \"unterminated comment\" at EOF. Fix: use `± 0.7` (cleanest), `+0.7 / -0.6` (spaces), or em-dash `−`. Detected by `lake build`.'",
+      "est_bytes_saved": 520
+    },
+    {
+      "kind": "bloat",
+      "severity": "low",
+      "anchor": "11. **`native_decide` build cost is per-file, not per-call (session 187).**",
+      "issue": "~870-byte entry; the C-pipeline explanation and the GapCorrectnessStructure 25min→5sec anecdote are restated, and the closing 'Pattern:' sentence duplicates the lead claim. Tightenable ~30% with no loss of the actionable rule.",
+      "evidence": "Item is the second-largest Lean entry. GapCorrectnessStructureNative.lean exists, confirming the split pattern is real — so the rule must stay; only the prose is over-long.",
+      "proposed_fix": "Tighten to: '11. **`native_decide` build cost is per-file, not per-call (session 187).** One `native_decide` triggers Lean's full native pipeline (gen C for every decl, compile .so, dlopen, run) for the whole file. Removing ALL of them eliminates the pipeline entirely (GapCorrectnessStructure: 25min→5sec via splitting them into a separate stable file). Pattern: isolate `native_decide` proofs in rarely-changed files; keep active proof work in a `native_decide`-free file.'",
+      "est_bytes_saved": 220
+    }
+  ],
+  "cross_doc_overlap": [
+    "Dashboard / JavaScript section (all 7 items) duplicates docs/DASHBOARD-GUIDE.md L436-460 (apostrophe escaping, comment separators, minify:true, vm.Script vs new Function, array bracket balance, deploy method) — OPERATIONS.md L13 already names DASHBOARD-GUIDE.md as the canonical home"
+  ],
+  "must_preserve": [
+    "Lean #2 sorry-in-definition-vs-theorem rule + axiom-contagion.py reference (load-bearing integrity discipline, unique to GOTCHAS)",
+    "Lean #6 in-house build-queue items (SymmetricPower/ExteriorPower InnerProductSpace, SimplyConnectedSpace instances, fibration LES) once de-stale-d — these are real current gaps; keep CFC '17 files in v4.30' (verified accurate)",
+    "Lean #7 Lp-via-def pattern, #11 native_decide per-file cost, #12 Measurement.consistentWith is Set.Subset, #13 Lean comments nest on '/-' — all verified-real, non-duplicated traps",
+    "Lean #8 missing-hypotheses-vs-hard-proofs and #10 opaque-equivalences (eigenvalues0) — statement-verification discipline",
+    "PhysProof #1-#3 sorry'd typeclass / True placeholder / bare Prop danger + their three audit scripts (instance-sorry-audit.py, structure-field-audit.py, vacuous-axiom-audit.py — all present)",
+    "PhysProof #5 permanent-by-design HonestGaps §8 sorrys (3 stuck, names verified) + _sorry_classify.py / effort-check.py routing — preserve-as-permanent policy",
+    "Physics-Specific #1-#4 (inner-product convention, natural units, operator domains, bra-ket→Lean types) — durable physics-formalization guidance, no duplication found"
+  ],
+  "recommended_target_bytes": 6900,
+  "total_est_bytes_saved": 2250
+}

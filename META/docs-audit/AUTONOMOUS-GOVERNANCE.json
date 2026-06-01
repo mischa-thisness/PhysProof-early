@@ -1,0 +1,58 @@
+{
+  "doc": "docs/AUTONOMOUS-GOVERNANCE.md",
+  "current_bytes": 11280,
+  "health": "Structurally healthy and accurate: every script, state file, make target, and behavioral-wiring claim (start-session Step 0c, end-session Truth-audit + Governance-closing, superend structural audits, meta-review every-20-sessions-or-30-days cadence, governance-state output labels) verifies against the live repo. One confirmed staleness: the invariant count says 'ten' while AUTONOMY.md (v1.4) and CLAUDE.md both say 'eleven' (invariant #11 landed at v1.1/s320). The illustrative example blocks (schema, governance-state sample output) are verbose but correctly framed as examples, not current-state claims, so they carry no staleness. Mild verbosity in the 'Why this design' rationale and a small invariant-category overlap with AUTONOMY.md are the only trim opportunities.",
+  "findings": [
+    {
+      "kind": "stale-fact",
+      "severity": "high",
+      "anchor": "user-only) and ten hard invariants. Living document",
+      "issue": "Says AUTONOMY.md defines 'ten hard invariants', but the body of AUTONOMY.md lists eleven (invariants 1-11; #11 added at v1.1 / session 320). CLAUDE.md line 167 and AUTONOMY.md's own v1.4 revision log both say 'eleven'. The v1.4 audit (s579) explicitly corrected this same 'ten'->'eleven' drift in CLAUDE.md but did not reach this doc.",
+      "evidence": "grep AUTONOMY.md shows invariants numbered 1 through 11; CLAUDE.md L167 reads 'eleven hard invariants'; AUTONOMY.md v1.4 log: 'corrected the AUTONOMY.md reference line in CLAUDE.md from \"ten\" to \"eleven hard invariants\" (the body has listed eleven since #11 was added at v1.1)'.",
+      "proposed_fix": "Replace 'ten hard invariants' with 'eleven hard invariants'.",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "medium",
+      "anchor": "Defines five initiative levels (auto-execute / auto-emit / auto-propose / propose-wait / user-only) and ten hard invariants.",
+      "issue": "The level label 'propose-wait' does not appear in AUTONOMY.md. AUTONOMY.md actually defines Level 0 (Auto-execute, silent), Level 1 (Auto-execute, emit), Level 2 (Auto-propose), Level 3 (the propose-and-wait tier, unlabeled with this exact name), Level 4 (User-only). The five-name shorthand here is internally repeated from CLAUDE.md L167, so it is a shared convention rather than a unique invention, but 'propose-wait' has no matching header in the contract it points to.",
+      "evidence": "grep AUTONOMY.md headers: 'Level 0 - Auto-execute, silent', 'Level 1 - Auto-execute, emit', 'Level 2 - Auto-propose', 'Level 4 - User-only' (Level 3 present but not labeled 'propose-wait'). CLAUDE.md L167 uses the identical five-name list, so any rename must be kept consistent across both files.",
+      "proposed_fix": "Leave as-is unless CLAUDE.md is also updated (the two must stay identical). If reconciling, the safest tightening is the level-number form: 'Defines five initiative levels (0 auto-execute-silent / 1 auto-execute-emit / 2 auto-propose / 3 propose-and-wait / 4 user-only) and eleven hard invariants.' Low priority; documented here for the apply pass's awareness, not for unilateral edit.",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "redundancy-cross-doc",
+      "severity": "low",
+      "anchor": "**Anchor progress:**\n- Yang-Mills: DAG node sorry-count delta since last review",
+      "issue": "The meta-review category list in Component E (Anchor progress / Honest-count health / Emission quality / Vocabulary ban / Contract adherence / Loop health, lines 105-131) restates the same six categories that AUTONOMY.md's own meta-review section enumerates (lines 160-165). The bulleted sub-items here add a little detail, but the category skeleton is duplicated.",
+      "evidence": "AUTONOMY.md lines 160-165 list 'Anchor progress', 'Honest-count health', 'Emission quality', 'Vocabulary-ban violations', 'Contract adherence', 'Loop health' — the identical six categories.",
+      "proposed_fix": "Keep the architecture-level detail here (this doc is the authoritative description of meta-review.py's internals) but it is acceptable to tighten the six sub-bullet blocks into a single denser list if a trim pass wants the bytes. No unique guidance is lost either way; low priority.",
+      "est_bytes_saved": 250
+    },
+    {
+      "kind": "bloat",
+      "severity": "low",
+      "anchor": "## Why this design, not another",
+      "issue": "The 'Why this design, not another' section (5 Q&A paragraphs, lines 235-245) plus 'What this doesn't do' (lines 247-255) are well-written but rationale-heavy; they justify decisions already settled and read more like a design-defense essay than operational guidance an agent acts on each session. Distinct content, but the most compressible part of the doc.",
+      "evidence": "Sections contain no script names, file paths, or make targets — pure rationale. The operational substance lives in Components A-F and 'How the pieces compose'.",
+      "proposed_fix": "Optional light trim: collapse the five 'Why not X?' paragraphs to one-sentence answers each (drop the second explanatory clause where it merely restates the first). Preserve all five questions and the 'What this doesn't do' bullets. Only do this if a global byte target demands it; the guidance is correct as written.",
+      "est_bytes_saved": 600
+    }
+  ],
+  "cross_doc_overlap": [
+    "Five-level initiative taxonomy + invariant count (lines 24-26, Component A) duplicates CLAUDE.md L167 and AUTONOMY.md headers — intentional pointer ('See the contract itself for the full content'), keep as pointer.",
+    "Meta-review six-category list (Component E, lines 105-131) overlaps AUTONOMY.md meta-review section (lines 160-165).",
+    "Reset-countdown / 5h-window 'informational telemetry' framing (lines 16, 53-60) overlaps AUTONOMY.md invariant #11, DIRECTIVES.md, and OPERATIONS.md — this doc's copies are brief and correctly cross-reference; keep."
+  ],
+  "must_preserve": [
+    "Six awareness-gaps table (lines 11-20) — the canonical map from gap to closure mechanism.",
+    "Components A-F (lines 22-154): each names a real, verified script/state-file pair (temporal-check.sh/.temporal-state.json, proposal-queue.py/.proposals.json, governance-state.py/.governance-state.json, meta-review.py/META/review-*.md, AUTONOMY.md, DIRECTIVES.md) — all confirmed present.",
+    "Proposal-queue JSON schema (lines 32-51) — machine-readable contract consumed by proposal-queue.py.",
+    "'How the pieces compose' wiring (lines 156-195): start-session Step 0c, end-session Truth-audit + Governance-closing blocks, superend structural audits, monthly/every-20-sessions cadence — all verified against the live scripts.",
+    "Meta-review cadence 'every 20 sessions or monthly (whichever comes first)' (line 103) — matches meta-review.py DUE_SESSIONS=20 / DUE_DAYS=30.",
+    "Cron-automation section + Implementation roadmap s312+ items still marked '[ ]' / 'proposed, level 3' (lines 197-233) — verified: no cron is scheduled, so these remain accurate forward-looking proposals, not stale claims."
+  ],
+  "recommended_target_bytes": 10900,
+  "total_est_bytes_saved": 850
+}

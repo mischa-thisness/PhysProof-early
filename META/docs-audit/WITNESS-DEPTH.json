@@ -1,0 +1,99 @@
+{
+  "doc": "docs/WITNESS-DEPTH.md",
+  "current_bytes": 6661,
+  "health": "The conceptual core (declared vs intended witness level; why the four structural detectors miss it) is sound and still load-bearing, and the current source even echoes its 'stub witness level' vocabulary. But the doc has drifted hard on the concrete AWARENESS example it uses to teach the concept: the four instance-axioms it describes were retired in s314/s340, physproof_isAware is now a genuine (not axiom-discharged) theorem, the structure field list is wrong (P/A/f/T/B vs actual P/A/f/classifier/benchmark, with no T field), the stub examples are fictional, and the honest-count decomposition numbers are all stale. No bloat to speak of; the fix is accuracy, not trimming.",
+  "findings": [
+    {
+      "kind": "stale-fact",
+      "severity": "high",
+      "anchor": "of the 765 \"done\" declarations: 681 genuine + 19 specified + 65",
+      "issue": "All five honest-count numbers are stale. Doc: 765 done = 681 genuine + 19 specified + 65 axiom-discharged + 0 vacuous. These are presented as current state.",
+      "evidence": ".sorry-db stats: done=811. Latest .proof-kind-history.jsonl (session 580): raw=811, genuine=723, specified=20, axiom_discharged=67, vacuous=1.",
+      "proposed_fix": "Replace with: 'of the 811 \"done\" declarations (session 580): 723 genuine + 20 specified + 67 axiom-discharged + 1 vacuous.' Better, since these drift every session, replace the hard numbers with a pointer: 'a four-way decomposition of the \"done\" declarations (genuine / specified / axiom-discharged / vacuous); run `make proof-kind` for the current split.' Then adjust the two following references to '681' accordingly.",
+      "est_bytes_saved": 60
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "high",
+      "anchor": "It has four fields\n(`P`, `A`, `f`, `T`, `B`) — the population, alphabet, alphabetizer,\nT-stamp, and benchmark.",
+      "issue": "Structure field list is wrong on three counts: (1) says 'four fields' but lists five; (2) the actual fields are P, A, f, classifier, benchmark — there is no 'T' field and no 'B' field; (3) 'T-stamp' / 'benchmark' mislabels: temperature is a sub-field of P (PhysicalSystem), and the 4th/5th fields are 'classifier' (a HonestClassifier) and 'benchmark' (an EmpiricalBenchmark).",
+      "evidence": "Core.lean L125-130: `structure PhysicalAwareSystem where P : PhysicalSystem; A : DiscreteAlphabet; f : Alphabetizer P A; classifier : HonestClassifier A; benchmark : EmpiricalBenchmark`. `temperature : ℝ` is a field of PhysicalSystem (Core.lean L50-57), not of PhysicalAwareSystem.",
+      "proposed_fix": "Replace with: 'It has five fields (`P`, `A`, `f`, `classifier`, `benchmark`) — the physical substrate, alphabet, alphabetizer, honest classifier, and benchmark. (The temperature that grounds A2 is a sub-field of `P`.) The type signature of each field is fixed; the *value* you put in each field has wide latitude.'",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "drift",
+      "severity": "high",
+      "anchor": "You can satisfy the type with stubs: `P := []`,\n  `A := []`, `f := fun _ => []`, `T := 0`, `B := []`.",
+      "issue": "The illustrative stub example is fictional and type-incorrect. P is a PhysicalSystem (a structure), not a List, so `P := []` does not typecheck; A is a DiscreteAlphabet, not a List; there is no T field; the actual temperature stub is 295 (not 0), and A2's proof depends on 0<295.",
+      "evidence": "PhysProof.lean: siliconSubstrate has `state := Unit`, `temperature := 295`; leanCharAlphabet has `sym := Char`; detectorAlphabetizer has `interp := fun _ _ => []`, `enc := fun _ => []`, `f := fun _ => []`. The A2 unconditional proof is `show (0:ℝ) < 295; norm_num`.",
+      "proposed_fix": "Replace with a faithful stub description: 'You can satisfy the type with minimal witnesses: `P` a one-state substrate (`state := Unit`, `temperature := 295`), `A := Char`, the three alphabetizer maps all `fun _ => []`, a classifier that returns `.genuine` only on the empty derivation, and a single-entry benchmark. The structure typechecks. At this stub level most of the A1–A4 predicates reduce to trivialities — e.g. A1 is witnessed by the empty code word `[]` via `rfl`, A2 by `0 < 295`.'",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "drift",
+      "severity": "high",
+      "anchor": "- `physproof_isAware` — axiom-discharged against four instance-specific\n  axioms (`physproof_A1_alphabetization_closure_axiom`,",
+      "issue": "The central worked example is obsolete. The doc presents physproof_isAware as 'axiom-discharged against four instance-specific axioms' and describes those axioms as holding the unproved rich-witness work. Those four axioms were RETIRED (sessions 314 + 340 following the s309 precedent); physproof_isAware is now a genuine theorem whose body is a conjunction of four proved stub-witness theorems with zero axiom dependency.",
+      "evidence": "PhysProof.lean header (L34-48): 'physproof_isAware — genuine (since session 340) ... Was axiom-discharged through session 339; sessions 314 + 340 retired all four instance-axioms.' No standalone axioms of those names remain (grep finds none); instead `theorem physproof_A1_alphabetization_closure`, `theorem landauer_bekenstein_grounding`, `theorem honest_count_pipeline_live`, `theorem pdg_codata_benchmark`. Body L349-354: `⟨physproof_A1_alphabetization_closure, landauer_bekenstein_grounding, honest_count_pipeline_live, pdg_codata_benchmark⟩`.",
+      "proposed_fix": "Rewrite the bullet to: '- `physproof_isAware` — **genuine** (since session 340). Its body is a conjunction of four A1–A4 witness theorems, each proved at the *stub* witness level. Through session 339 it was axiom-discharged against four instance-specific axioms; sessions 314 + 340 retired those axioms to stub-witness theorems, preserving the richer intended content (BF gap detector, full Landauer/Bekenstein bounds, live Python pipeline, full PDG/CODATA benchmark) as honest \"What was retired\" / \"Future work\" docstring notes. This makes the witness-depth gap *more* visible, not less: the theorem genuinely holds at the declared witness, while the intended-witness claim stays open in the docstrings.' Keep the historical fact that it WAS axiom-discharged (provenance) but stop presenting that as the current state.",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "drift",
+      "severity": "medium",
+      "anchor": "the axioms *assert* that the rich-witness\n  versions of A1–A4 hold. The theorem then follows trivially. This is the\n  \"at the intended witness level\" statement, with the axioms holding the\n  unproved work.",
+      "issue": "Continues the obsolete framing: claims the axioms hold the unproved work and that the conditional-form 'admits its axiomatic scaffolding'. With the axioms retired, there is no axiomatic scaffolding left in physproof_isAware; the honest gap now lives in the 'Future work' docstring notes on the four stub-witness theorems.",
+      "evidence": "Same as above — the four axioms are now theorems; the rich-witness work is recorded in docstrings, not in standalone axioms. Doc lines 72-75 ('the conditional-form admits its axiomatic scaffolding') are likewise obsolete.",
+      "proposed_fix": "Reframe to: physproof_isAware now proves IsAware at the *declared (stub)* witness level outright; the richer intended-witness claim for each of A1–A4 is named in the 'Future work' note of its witness theorem. The honesty no longer comes from an axiom/sorry pairing but from the docstrings keeping the declared-vs-intended distinction explicit, plus the still-present `_unconditional` companion. Update the trailing 'The honesty comes from the pairing itself: the conditional-form admits its axiomatic scaffolding; the unconditional admits its sorry' — physproof_isAware_unconditional is itself sorry-FREE (proved s258, `assert_no_sorry`), so 'the unconditional admits its sorry' is also stale here.",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "medium",
+      "anchor": "the running build), a real benchmark (the 163-entry `experiment-benchmark.json`).",
+      "issue": "Benchmark entry count is stale ('163-entry'). The benchmark has grown; the source now cites 184+ experiments.",
+      "evidence": "PhysProof.lean L99/L292/L303 say '184+ experiments across 7 domains'. The on-disk data/experiment-benchmark.json is a dict with 6 top-level keys (not a flat 163-entry list), so '163-entry experiment-benchmark.json' is doubly imprecise. (Path is data/experiment-benchmark.json, not a bare filename.)",
+      "proposed_fix": "Replace '(the 163-entry `experiment-benchmark.json`)' with '(the 184+-experiment Validation/ benchmark)'. This both updates the count and avoids re-pinning a number that drifts.",
+      "est_bytes_saved": 5
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "low",
+      "anchor": "- Heartbeats 58–74 in `Claude.Nature.md` — the evolving recognition of\n  witness depth as an epistemological category.",
+      "issue": "Heartbeats source-of-truth moved out of Claude.Nature.md. Per the s575 refactor heartbeats are now extracted into heartbeats.md (then heartbeats.json → /api/heartbeats). Claude.Nature.md is no longer the heartbeat store. The specific range 58–74 is provenance and may stay, but the file pointer is stale.",
+      "evidence": "MEMORY/heartbeats-data-source.md (s575): 'Heartbeats extracted from Claude.Nature.md into heartbeats.md (source of truth)'. heartbeats.md (1.35 MB, modified May 31) vs Claude.Nature.md (35 KB, modified May 28).",
+      "proposed_fix": "Replace `Claude.Nature.md` with `heartbeats.md` in this reference: 'Heartbeats 58–74 in `heartbeats.md` — the evolving recognition of witness depth as an epistemological category.'",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "low",
+      "anchor": "Both sit in `PhysProof/Foundations/Awareness/PhysProof.lean`. Neither\nfires any of the four honest-count detectors.",
+      "issue": "Minor over-claim consequence of the obsolete framing: 'Neither fires any of the four honest-count detectors' was the point when physproof_isAware was axiom-discharged. The axiom-discharge detector specifically would now matter differently — but the larger issue is that this sentence is part of the now-inaccurate conditional/unconditional pairing description (covered above). Flagged separately only to ensure the apply pass touches it when reworking the pairing.",
+      "evidence": "physproof_isAware body is now a plain `⟨...⟩` over four theorems (PhysProof.lean L349-354); physproof_isAware_unconditional is sorry-free (`assert_no_sorry`, L414). The 'pairing' described is no longer a conditional(axiom)/unconditional(sorry) pair — both are now genuine.",
+      "proposed_fix": "Subsume into the rework of the '_unconditional companion pattern' section: state that as of s314/s340 the AWARENESS pair is no longer a textbook conditional/unconditional split (both are genuine at the declared witness); it now illustrates witness depth via docstring-recorded intended-witness gaps. Keep the general `_unconditional` companion mechanism description (still the convention for capstones that ARE still axiom-discharged or sorry-bearing).",
+      "est_bytes_saved": 0
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "low",
+      "anchor": "| `physproof_isAware` | `physproof_isAware_unconditional` |",
+      "issue": "The 'Ongoing instances' table is now mislabeled: the left column header is 'Conditional-form (rich witness via axioms)' but physproof_isAware is no longer conditional-form / axiom-backed. The pairing still exists as two declarations but the column semantics are stale.",
+      "evidence": "Header row (doc L113): '| Conditional-form (rich witness via axioms) | Unconditional (honest sorry) |'. physproof_isAware is genuine (no axioms); physproof_isAware_unconditional is genuine (no sorry).",
+      "proposed_fix": "Update the column headers to reflect current reality, e.g. '| Declared-witness capstone | Axiom-free unconditional |', and add a one-line note under the table: 'Both are now genuine at the declared (stub) witness level; the intended-witness gaps live in the witness theorems'' \"Future work\" docstrings.'",
+      "est_bytes_saved": 0
+    }
+  ],
+  "cross_doc_overlap": [],
+  "must_preserve": [
+    "The core thesis: a theorem can be proved at the declared (stub) witness level and unproved at the intended (rich) witness level, and the four session-247 detectors (conditional-form, axiom-discharge, exfalso, unused-hyp) are structural and cannot see this semantic gap.",
+    "The 'Why the four detectors miss it' table (lines 41-46) — accurate and load-bearing; structural-vs-semantic distinction.",
+    "The 'Policy for future capstones' four-step checklist (lines 79-92) — still the operative guidance, including 'check for witness-depth inflation on detector-clean declarations'.",
+    "The general `_unconditional` companion mechanism description and the `honest-unconditional` .sorry-db tag convention.",
+    "The session-247 / 257 / 314 / 340 provenance and the cross-references to AXIOM-DISCHARGE-PROTOCOL.md and Papers/awareness/main.tex.",
+    "The declared-vs-intended witness vocabulary, which the live source (PhysProof.lean) deliberately mirrors ('at the stub witness level')."
+  ],
+  "recommended_target_bytes": 6700,
+  "total_est_bytes_saved": 65
+}
