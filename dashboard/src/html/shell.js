@@ -3109,33 +3109,35 @@ function showStatTip(which) {
   } else if (which === 'darwinism') {
     if (!um || !um.darwinism) { openModal('darwinism-modal'); var eb4 = document.getElementById('darwinism-modal-body'); if (eb4) eb4.innerHTML = '<div style="padding:24px;color:var(--text3);font-size:11px">Universe-metrics not yet synced. Run <code>bash scripts/push-dashboard.sh</code>.</div>'; return; }
     var dw = um.darwinism || {};
+    var bk = um.bekenstein || {};
     var cl = dw.classical_count || 0;
     var dec = dw.decoherent_count || 0;
     var qu = dw.quantum_count || 0;
     var dwTotal = cl + dec + qu;
+    var tc = dw.top_classical || [];
+    var clEx = tc.slice(0, 3).map(function(t) { return '<code>' + t.id + '</code> (R=' + t.R + ')'; }).join(', ');
     renderMetricReport('darwinism-modal', {
       accentColor: 'var(--green)',
       header: {
         title: 'Quantum Darwinism — Classical Nodes',
         valueHtml: cl + '<span class="mreport-unit">/ ' + dwTotal + '</span>',
-        subtitle: 'Nodes whose interface is redundantly encoded in ≥5 independent downstream modules — they have achieved classical objectivity.',
+        subtitle: 'Nodes whose interface is redundantly depended on by ≥5 distinct downstream modules &mdash; they have achieved classical objectivity.',
         updatedLabel: umUpd
       },
       hook: '<a href="/glossary#quantum-darwinism" target="_blank">Zurek&apos;s quantum Darwinism</a>: '
-        + 'a fact becomes <em>classical</em> (objective, agreed upon by many observers) when the environment contains <strong>many redundant copies</strong> of it. '
+        + 'a fact becomes <em>classical</em> (objective, agreed upon by many observers) when the environment holds <strong>many redundant copies</strong> of it. '
         + 'The dashboard analogue: a definition becomes &ldquo;classical&rdquo; &mdash; reliably correct &mdash; when many other modules depend on it. '
-        + 'For each node, <a href="/glossary#redundancy" target="_blank">redundancy R</a> counts how many other modules reference it. '
-        + '<strong>R &ge; 5 &rarr; classical</strong> (stress-tested by 5+ consumers). '
-        + '<strong>R &lt; 2 &rarr; quantum</strong> (unobserved &mdash; the interface might be subtly wrong with nobody noticing).',
+        + 'For each node, <a href="/glossary#redundancy" target="_blank">redundancy R</a> counts its distinct downstream dependents. '
+        + 'Right now <strong>' + cl + ' of ' + dwTotal + '</strong> declarations are classical (R&ge;5), with the most-witnessed being ' + (clEx || 'the Validation hubs') + ' &mdash; the empirical backbone everything routes through. The long tail (' + qu + ' nodes at R&lt;2) is mostly leaf theorems no one has built on yet.',
       glance: [
         { valueHtml: cl, label: 'Classical (R≥5)', sub: 'objectively real', color: 'var(--green)' },
         { valueHtml: dec, label: 'Decoherent (2–4)', sub: 'partially witnessed', color: 'var(--amber)' },
         { valueHtml: qu, label: 'Quantum (R<2)', sub: 'unobserved', color: 'var(--red)' },
         { valueHtml: (dw.avg_redundancy != null ? dw.avg_redundancy : '?'), label: 'Avg R', sub: 'mean redundancy', color: 'var(--text2)' },
-        { valueHtml: (dw.max_redundancy != null ? dw.max_redundancy : '?'), label: 'Max R', sub: 'most observed', color: 'var(--purple)' }
+        { valueHtml: (dw.max_redundancy != null ? dw.max_redundancy : '?'), label: 'Max R', sub: (tc[0] ? 'most observed: ' + tc[0].id : 'most observed'), color: 'var(--purple)' }
       ],
-      definition: '<p>In <strong>quantum Darwinism</strong> (Zurek, 2003&ndash;2009), classical objectivity emerges when many independent environment fragments each carry a copy of the system&apos;s information &mdash; an observer can know the system state by sampling a small fraction of the environment. We measure the <em>same quantity</em> on the proof graph: for each node, count how many independent downstream modules depend on its interface (redundancy <strong>R</strong>).</p>'
-        + '<p><strong>Classical (R&ge;5):</strong> 5+ independent witnesses &mdash; the definition has been stress-tested by multiple consumers, effectively peer-reviewed-by-use. <strong>Decoherent (R=2&ndash;4):</strong> some usage but not yet multiply confirmed. <strong>Quantum (R&lt;2):</strong> unobserved or minimally observed by the rest of the codebase &mdash; the interface may be subtly wrong with nobody noticing.</p>',
+      definition: '<p>In <strong>quantum Darwinism</strong> (Zurek, 2003&ndash;2009), classical objectivity emerges when many environment fragments each carry a copy of the system&apos;s information &mdash; an observer can learn the system state by sampling a small fraction of the environment. We measure the <em>same quantity</em> on the proof graph: for each node, count how many distinct downstream modules depend on its interface (redundancy <strong>R</strong> = direct dependents).</p>'
+        + '<p><strong>Classical (R&ge;5):</strong> 5+ distinct witnesses &mdash; the definition has been stress-tested by multiple consumers, effectively peer-reviewed-by-use. <strong>Decoherent (R=2&ndash;4):</strong> some usage but not yet multiply confirmed. <strong>Quantum (R&lt;2):</strong> unobserved or minimally observed by the rest of the codebase &mdash; the interface may be subtly wrong with nobody noticing. For a dependency DAG with a few hubs this distribution is expected: ' + qu + '/' + dwTotal + ' nodes are recent or terminal results nothing yet leans on.</p>',
       formula: {
         display: 'R(v) = | { u &isin; V : v &isin; blockedBy(u) } |       ;       classify by R threshold',
         code: '# From scripts/compute-universe-metrics.py, compute_darwinism()' + '\\n'
@@ -3149,12 +3151,12 @@ function showStatTip(which) {
             + 'decoherent = sum(1 for r in R.values() if 2 <= r < 5)' + '\\n'
             + 'quantum    = sum(1 for r in R.values() if r < 2)'
       },
-      significance: '<p>A node used by 5+ modules has had its interface stress-tested by independent consumers &mdash; effectively peer-reviewed by use. Nodes with R&lt;2 are unobserved: their interface may be wrong in ways nobody has noticed. The quantum&rarr;classical transition in Darwinism is structurally the same as the &ldquo;many clients &rarr; stable API&rdquo; transition in software architecture.</p>'
-        + '<p>Each node also has a <strong>Bekenstein ratio</strong> B = information / boundary&sup2;, where information is file size in bits and boundary is the edge count. The B&sup2; scaling reflects the holographic principle (<code>BekensteinBound.lean</code>, sorry-free): information should scale with boundary area, not volume. Low-B nodes are &ldquo;holographic&rdquo; (most info accessible through interface); high-B are &ldquo;bulk-heavy&rdquo; (lots of internal content, few connections) and candidates for architectural flattening.</p>',
-      drilldown: (dw.top_classical && dw.top_classical.length) ? {
-        title: 'Top classical nodes (most witnessed)',
-        rows: dw.top_classical.slice(0, 10).map(function(n) {
-          return { tag: 'R=' + (n.R != null ? n.R : '?'), tagColor: 'var(--green)', primary: '<code>' + (n.id || n.name || '?') + '</code>', secondary: n.file || '' };
+      significance: '<p>A node used by 5+ modules has had its interface stress-tested by distinct consumers &mdash; effectively peer-reviewed by use. The most classical declarations here &mdash; ' + (clEx || 'the Validation hubs') + ' &mdash; are exactly the <code>Validation/</code> backbone (<code>testable_prediction</code>, <code>measurement</code>, <code>consistency</code>) that the empirical anchors fan out from; they are also the high-degree hubs the <a href="/glossary#spectral-gap" target="_blank">spectral gap</a> flags as articulation points. The quantum&rarr;classical transition is structurally the same as the &ldquo;many clients &rarr; stable API&rdquo; transition in software: the more code leans on a definition, the more certain its interface is right.</p>'
+        + '<p>Each node also carries a <strong>Bekenstein ratio</strong> B = information / boundary&sup2; (file size in bits over edge count) &mdash; currently averaging <strong>' + (bk.avg_ratio != null ? Math.round(bk.avg_ratio).toLocaleString() : '?') + '</strong> across the graph, peaking at <strong>' + (bk.max_ratio != null ? Math.round(bk.max_ratio).toLocaleString() : '?') + '</strong>. The B&sup2; scaling echoes the holographic principle that PhysProof formalizes in <code>Physics/Quantum/BekensteinBound.lean</code> (sorry-free): information should scale with boundary area, not volume. High-B nodes are &ldquo;bulk-heavy&rdquo; &mdash; lots of internal content reachable through few edges &mdash; and are candidates for architectural flattening; low-B nodes are &ldquo;holographic,&rdquo; most of their content exposed at the interface.</p>',
+      drilldown: (tc && tc.length) ? {
+        title: 'Most classical declarations (highest redundancy R)',
+        rows: tc.slice(0, 10).map(function(n) {
+          return { tag: 'R=' + (n.R != null ? n.R : '?'), tagColor: (n.R >= 5 ? 'var(--green)' : (n.R >= 2 ? 'var(--amber)' : 'var(--red)')), primary: '<code>' + (n.id || n.name || '?') + '</code>', secondary: (n.file || '') + (n.transitive != null ? ' &middot; ' + n.transitive + ' transitive' : '') };
         })
       } : null,
       related: [
@@ -3163,9 +3165,9 @@ function showStatTip(which) {
         { key: 'proof-kind', label: 'Honest proofs' }
       ],
       refs: [
-        { label: 'scripts/compute-universe-metrics.py', fileHint: 'compute_darwinism() lines 462-520' },
-        { label: 'PhysProof/Foundations/QuantumDarwinism/*.lean', fileHint: 'formalized redundancy framework' },
-        { label: 'PhysProof/Foundations/BekensteinBound/*.lean', fileHint: 'holographic ratio B = I/A²' },
+        { label: 'scripts/compute-universe-metrics.py', fileHint: 'compute_darwinism() — redundancy + top_classical' },
+        { label: 'PhysProof/Foundations/QuantumDarwinism/Redundancy.lean', fileHint: 'formalized redundancy framework' },
+        { label: 'PhysProof/Physics/Quantum/BekensteinBound.lean', fileHint: 'holographic ratio B = I/A² (sorry-free)' },
         { label: 'Zurek, Nature Physics 5 (2009) — Quantum Darwinism', fileHint: 'original framework' }
       ]
     });

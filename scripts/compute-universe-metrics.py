@@ -584,6 +584,20 @@ def compute_darwinism(sorry_db_path):
     decoherent = sum(1 for r in redundancies if 2 <= r < 5)
     quantum = sum(1 for r in redundancies if r < 2)
 
+    # Most-classical declarations (highest redundancy). Surfaced so the modal's
+    # drilldown — which reads dw.top_classical — actually renders (it never had
+    # data to render before).
+    ranked = sorted(per_node.items(), key=lambda kv: kv[1]["redundancy"], reverse=True)
+    top_classical = []
+    for nid, v in ranked[:10]:
+        node = id_to_node.get(nid, {})
+        top_classical.append({
+            "id": nid,
+            "file": re.sub(r'^PhysProof/', '', node.get("file", "")),
+            "R": v["redundancy"],
+            "transitive": v["transitive"],
+        })
+
     return {
         "per_node": per_node,
         "avg_redundancy": avg,
@@ -591,6 +605,7 @@ def compute_darwinism(sorry_db_path):
         "classical_count": classical,
         "decoherent_count": decoherent,
         "quantum_count": quantum,
+        "top_classical": top_classical,
     }
 
 
