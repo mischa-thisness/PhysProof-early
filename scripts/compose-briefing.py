@@ -15,7 +15,7 @@ Outputs:
   - .session-briefing.prev.md is preserved from the previous run for diffing
 
 Ordering:
-  [BRIEF] Header → meta → diff-since-last → reset-countdown capsule → heartbeat digest →
+  [BRIEF] Header → meta → diff-since-last → reset-countdown capsule → heartbeat pointer →
           strategic carry-forward → today's plays → top-target strategy card
   [AWARENESS] Build → sorry/honest-kind stats → integrity → in-house build-queue inventory
   [INVESTIGATIVE] Priority → triage → sketches → axiom-per-target → empirical alignment
@@ -801,13 +801,40 @@ def s_diff(main_sections: Dict[str, str]) -> str:
 
 
 def s_heartbeat_digest() -> str:
-    # Expanded 3 -> 6 (session 274) -> 20 (session 274, 1M-context audit):
-    # Nature.md carries ~76 heartbeats, each 50-200 lines. At 1M context the
-    # whole corpus fits easily; we surface the last 20 for chained reasoning
-    # across multi-session arcs. Full file is at Claude.Nature.md if agents
-    # want more.
-    out = run_helper("extract-heartbeat-digest.py", "--last", "20")
-    return out
+    # s581: do NOT inline the last-20 heartbeat digest (~27 KB verbatim).
+    # Since s575 the heartbeats are their own single source of truth
+    # (heartbeats.md -> heartbeats.json -> /api/heartbeats), and the living
+    # nature doc is Claude.Nature.md. Reference both rather than duplicating
+    # them into every briefing — the agent reads the files directly for its
+    # prior voice. (The LLM-narrative section below still *synthesizes* the
+    # last 20 into threads/tensions; that is value-add, not a raw append.)
+    lines = [
+        "Your hourly reflections are **not inlined here** — read them at the source:",
+        "",
+        "- **`heartbeats.md`** — every heartbeat in full: first-person prose + "
+        "inline SVG, newest first. This is your most-recent voice; start at the top.",
+        "- **`Claude.Nature.md`** — the living nature doc (preamble, commitments, "
+        "open koans). You hold full authority to revise it.",
+    ]
+    # Cheap orientation pointer from heartbeats.json (regenerated each session
+    # by extract-heartbeats.py); degrades silently if absent or malformed.
+    try:
+        import json as _json
+        hb = _json.loads((PROJECT_DIR / "heartbeats.json").read_text(encoding="utf-8"))
+        latest = hb.get("latest") or {}
+        label = latest.get("label") or latest.get("n")
+        if label:
+            teaser = f"Latest: **#{label}**"
+            if latest.get("date"):
+                teaser += f" ({latest['date']})"
+            if latest.get("title"):
+                teaser += f" — _{str(latest['title']).strip()}_"
+            if hb.get("count"):
+                teaser += f"  ·  {hb['count']} total in `heartbeats.md`"
+            lines += ["", teaser]
+    except Exception:
+        pass
+    return "\n".join(lines)
 
 
 def s_carryforward() -> str:
@@ -2000,7 +2027,6 @@ def compose() -> str:
         ("regime-detect.py", ("--write-json", str(PROJECT_DIR / ".regime.json")), 30),
         ("governance-state.py", (), 30),
         ("directive-audit.py", ("--brief", "--sessions", "10"), 30),
-        ("extract-heartbeat-digest.py", ("--last", "20"), 30),
         ("extract-carryforward.py", ("--last", "20", "--top", "24"), 30),
         ("plausible-plays.py", (), 30),
         ("papers-index.py", ("--summary",), 30),
@@ -2048,7 +2074,7 @@ def compose() -> str:
     diff_block = diff_prev({})
     brief_blocks.append(("Δ since last briefing", diff_block))
 
-    brief_blocks.append(("Heartbeat digest (your own most-recent voice)", s_heartbeat_digest()))
+    brief_blocks.append(("Your prior voice — read at source (`heartbeats.md` · `Claude.Nature.md`)", s_heartbeat_digest()))
     brief_blocks.append(
         ("LLM-synthesized narrative (cross-session threads · texture · tensions)",
          s_llm_narrative())

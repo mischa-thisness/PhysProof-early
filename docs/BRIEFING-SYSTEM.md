@@ -151,7 +151,7 @@ Read this before anything else.
 4. **Regime & scope (this session)** *(s308)* — PROOF / HOUSEKEEPING / LAND classification from `regime-detect.py`; gates iteration scoping
 5. **Governance state (collaboration at a glance)** *(s311)* — proposal queue, temporal awareness, governance aggregator
 6. **Δ since last briefing** — diff vs `.session-briefing.prev.md`: session gap, Δopen, Δdone, changed sections
-7. **Heartbeat digest** — last 20 heartbeats' "To the next me" + "Open wondering" + "Orientation" (verbatim).
+7. **Your prior voice — read at source** *(s581: reference, not inlined)* — a compact pointer to `heartbeats.md` (every heartbeat in full prose + inline SVG, newest first) and `Claude.Nature.md` (living nature doc + open koans), plus a one-line "latest #N — title" orientation read from `heartbeats.json`. Replaces the old ~27 KB verbatim last-20 digest; the agent reads the files directly. The LLM narrative (#8) still *synthesizes* the last 20.
 8. **LLM-synthesized narrative** *(s274; nested-skip removed s576)* — `claude -p` Opus synthesis across the last 10 journals + 20 heartbeats + 80-session digest. Bounded 5-min wall / **$3.00** spend / content-hash cached. **Fresh every session, including inside Claude Code and during `make loop`** — the old `CLAUDECODE` nested-skip was removed in s576 (the recursive call is not blocked here; the real failure had been the too-low $0.50 budget). The SHA1(digest) cache self-throttles: a fresh call fires only when content changed. On genuine failure the helper degrades to a loud ⚠ stale-fallback.
 9. **Strategic carry-forward** — deduped "What should happen next" from last 20 journals (top 24), ranked by recurrence
 10. **Plausible plays (tactical menu — fallbacks if the objective is blocked)** *(subordinated to the Session objective in s576)* — 3-4 synthesized plays from budget + open-sorry state + heartbeat directive + domain gaps
@@ -301,7 +301,7 @@ All live in `scripts/`. Each reads from static project state, never mutates.
 
 | Helper | Purpose | Key inputs |
 |--------|---------|------------|
-| `extract-heartbeat-digest.py` | Last N heartbeats' "To the next me" blocks | `Claude.Nature.md` |
+| `extract-heartbeat-digest.py` | Last N heartbeats' "To the next me" blocks — s581: feeds the LLM narrative only (the BRIEF tier now references `heartbeats.md` directly instead of inlining this) | `heartbeats.md` |
 | `extract-carryforward.py` | Deduped "What should happen next" from last N journals | `JOURNAL/session-*.md` |
 | `strategy-card.py` | Per-target attempt history + blocker + verdict | `.sorry-db`, `.strategy-index.json` |
 | `mathlib-blocker-inventory.py` | Shared named blockers across open sorrys | `.sorry-db`, `.mathlib-gaps.json` |
@@ -462,7 +462,7 @@ SESSION_ID=test TMPDIR_SESSION=/tmp/test-tmp PROJECT_DIR=$(pwd) \
 | Implementation | bash heredoc in start-session.sh | Python composer + 10 helpers | + `llm-narrative-synthesis.py` (spends Claude tokens) | + `regime-detect.py`, `_sorry_classify.py`, `governance-state.py`, `directive-audit.py`, `papers-index.py --summary`, doc-drift checks |
 | Sections | 23 | 44 | 45 | **50** (one conditional) |
 | Ordering | Execution order | Attention economics | unchanged | unchanged (BRIEF → AWARENESS → INVESTIGATIVE → REFERENCE → SELF-AUDIT) |
-| Heartbeat digest | None | Last 3 | Last 20 | unchanged |
+| Heartbeat block | None | Last 3 | Last 20 (verbatim ~27 KB) | **s581: file reference, not inlined** |
 | Carry-forward window | None | Last 5 journals · top 8 | Last 20 journals · top 24 | unchanged |
 | Plausible plays | None | 3-4 | unchanged | unchanged |
 | Cross-session digest | None | Last 20 sessions · top 6 | Last 40 sessions · top 12 | **Last 80 sessions · top 20** |
