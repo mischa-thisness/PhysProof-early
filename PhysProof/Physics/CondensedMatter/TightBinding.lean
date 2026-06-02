@@ -139,6 +139,7 @@ humblest two-site chain.
 
 import PhysProof.Physics.CondensedMatter.CrystalLattice
 import PhysProof.Analysis.UnboundedOperator.Spectrum
+import PhysProof.Analysis.UnboundedOperator.AnalyticVector
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.LinearAlgebra.Matrix.Hermitian
 import Mathlib.Analysis.CStarAlgebra.Matrix
@@ -288,6 +289,42 @@ theorem TightBindingHamiltonian.isSelfAdjoint {N : ℕ}
     change @inner ℂ _ _ (↑x) (H.toCLM v) = @inner ℂ _ _ (H.toCLM ↑x) v
     exact (hsym ↑x v).symm
 
+/-- **The bounded operator `H.toCLM` is self-adjoint** (Mathlib `IsSelfAdjoint`),
+directly from Hermiticity of the tight-binding matrix. Exposed standalone (s582)
+so the Stone Stage-4 capstone for bounded self-adjoint operators
+(`UnboundedOperator.boundedSelfAdjoint_exists_global_isometry`, s581) can be
+applied to this concrete Hamiltonian — the proof is the local `have hclm_sa`
+inside `isSelfAdjoint` above. -/
+theorem TightBindingHamiltonian.toCLM_isSelfAdjoint {N : ℕ}
+    (H : TightBindingHamiltonian N) :
+    IsSelfAdjoint H.toCLM := by
+  have hclm_eq : H.toCLM = Matrix.toEuclideanCLM (𝕜 := ℂ) H.toMatrix :=
+    ContinuousLinearMap.ext (fun _ => rfl)
+  rw [hclm_eq, IsSelfAdjoint, ← map_star]
+  congr 1
+  exact H.matrix_isHermitian
+
+/-- **Unconditional time evolution for a tight-binding Hamiltonian** (s582).
+
+A genuine, multi-eigenvalue Hermitian (tight-binding) Hamiltonian `H`, embedded as
+a bounded self-adjoint operator on the finite-dimensional state space
+`EuclideanSpace ℂ (Fin N)`, gets a real global isometry `U(s) = e^{is·H}` on **all**
+of `H` with **no** remaining hypothesis — the Stone Stage-4 capstone instantiated on
+a concrete condensed-matter model. A strictly richer concrete witness than the
+zero/identity operators: a bounded generator with a nontrivial multi-point spectrum.
+Follows from `boundedSelfAdjoint_exists_global_isometry` (s581: every bounded vector
+is entire, so the Nelson density input is met unconditionally for a bounded
+generator) applied to `H.toCLM_isSelfAdjoint`. -/
+theorem TightBindingHamiltonian.exists_global_isometry {N : ℕ}
+    (H : TightBindingHamiltonian N) [Fact (0 < N)] (s : ℝ) :
+    ∃ Φ : EuclideanSpace ℂ (Fin N) →ₗᵢ[ℂ] EuclideanSpace ℂ (Fin N),
+      ∀ v : (UnboundedOperator.candidateU_global H.toUnboundedOperator
+              (Complex.I * (s : ℂ))).domain,
+        Φ (v : EuclideanSpace ℂ (Fin N))
+          = UnboundedOperator.candidateU_global H.toUnboundedOperator
+              (Complex.I * (s : ℂ)) v :=
+  UnboundedOperator.boundedSelfAdjoint_exists_global_isometry H.toCLM_isSelfAdjoint s
+
 /-- For `ofContinuousLinearMap`, `shiftByScalar z` acts as (f - z * id) on the
 underlying space. This is the key computation linking the unbounded operator
 spectrum to eigenvalues of the original bounded operator. -/
@@ -385,5 +422,8 @@ assert_no_sorry TightBindingHamiltonian.spectrum_eq_eigenvalues
 assert_no_sorry TightBindingHamiltonian.toCLM
 assert_no_sorry TightBindingHamiltonian.toUnboundedOperator
 assert_no_sorry sshModel
+-- s582: concrete tight-binding Stone instance (bounded self-adjoint, s581 capstone)
+assert_no_sorry TightBindingHamiltonian.toCLM_isSelfAdjoint
+assert_no_sorry TightBindingHamiltonian.exists_global_isometry
 end PhysProof
 -- ============================================================

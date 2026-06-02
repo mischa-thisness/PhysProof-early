@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-02T15:09:00.837406",
+  "generated": "2026-06-02T15:52:51.488844",
   "stats": {
     "total": 11,
     "total_sorry_tokens": 11,
@@ -13557,8 +13557,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -13594,8 +13593,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -13631,8 +13629,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -13675,8 +13672,7 @@
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.534750"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -13719,8 +13715,7 @@
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.602770"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -13763,8 +13758,7 @@
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.667987"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -13807,8 +13801,7 @@
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.731016"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -13851,8 +13844,7 @@
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.795359"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "attempt_history": [
@@ -17522,8 +17514,7 @@
           "reason": "s576 effort pass (ultracode recon agent + direct read). Ladder: statement-veri probe -> def-unfold -> Mathlib search -> degenerate-route -> POSTMORTEM. Verdict: genuinely-blocked, NOT vacuous, NOT provable-as-stated. Probe: no witness for ARBITRARY gamma. is_horizontal needs omega.form.apply(lift t)(pathVelocity lift t)=0 for all t; pathVelocity_coords is Classical.choose-opaque (pathVelocity_coords_property, Connection.lean:766), constrained =0 only for CONSTANT paths. The sole vanishing lever connectionForm_apply_zero fires only on zero-coord velocity; covers forces non-constant sigma for non-constant gamma => opaque velocity => no route. Constant-lift trick (parallelTransport_const_loop:1637) works only for constant gamma. Antecedent IS inhabitable (constant-gamma), so softening to trivial = fraud. Named referent: charter Layer 7 manifold-valued Picard-Lindelof + flow extension over [0,1] + equivariant patching. Mathlib has only Banach-space IsPicardLindelof + exists_isMIntegralCurveAt_of_contMDiffAt (needs C1 vector field + SmoothManifoldWithCorners P, which P lacks). RECOMMEND: preserve honest _unconditional companion; do not re-attempt until Layer 7 lands.",
           "timestamp": "2026-05-30T14:52:57.966831"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "attempt_history": [
@@ -20544,7 +20535,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-16T00:00:00",
       "last_attempt_notes": "[session 28] [success] SSH model with alternating hoppings t1/t2 and full hermiticity proof via `propext Or.comm` + `Nat.min_comm` + `Complex.conj_ofReal`",
-      "line": 180,
+      "line": 181,
       "missing_typeclasses": [],
       "name": "def sshModel",
       "reference": "[Asb\u00f3th et al., A Short Course on Topological Insulators; Ashcroft & Mermin, Solid State Physics](https://link.springer.com/book/10.1007/978-3-319-25607-8)",
@@ -20589,7 +20580,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-16T00:00:00",
       "last_attempt_notes": "[session 28] [success] (from journal)",
-      "line": 210,
+      "line": 211,
       "missing_typeclasses": [],
       "name": "theorem TightBindingHamiltonian.matrix_isHermitian",
       "reference": "[Arnold, Mathematical Methods of Classical Mechanics](https://link.springer.com/book/10.1007/978-1-4757-2063-1)",
@@ -20634,7 +20625,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-16T00:00:00",
       "last_attempt_notes": "[session 28] [success] (from journal)",
-      "line": 223,
+      "line": 224,
       "missing_typeclasses": [],
       "name": "def TightBindingHamiltonian.toCLM",
       "reference": "[Arnold, Mathematical Methods of Classical Mechanics](https://link.springer.com/book/10.1007/978-1-4757-2063-1)",
@@ -20679,7 +20670,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-16T00:00:00",
       "last_attempt_notes": "[session 28] [success] (from journal)",
-      "line": 234,
+      "line": 235,
       "missing_typeclasses": [],
       "name": "def TightBindingHamiltonian.toUnboundedOperator",
       "reference": "[Arnold, Mathematical Methods of Classical Mechanics](https://link.springer.com/book/10.1007/978-1-4757-2063-1)",
@@ -20724,7 +20715,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-16T00:00:00",
       "last_attempt_notes": "[session 40] [success] was open).",
-      "line": 243,
+      "line": 244,
       "missing_typeclasses": [],
       "name": "theorem TightBindingHamiltonian.isSelfAdjoint",
       "reference": "[Reed & Simon Vol. I, Thm VIII.2 (Hellinger-Toeplitz)](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -20769,7 +20760,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-16T00:00:00",
       "last_attempt_notes": "[session 41] [success] was open). TightBinding.lean: 0 sorry's remaining.",
-      "line": 301,
+      "line": 338,
       "missing_typeclasses": [],
       "name": "theorem TightBindingHamiltonian.spectrum_eq_eigenvalues",
       "reference": "[Arnold, Mathematical Methods of Classical Mechanics](https://link.springer.com/book/10.1007/978-1-4757-2063-1)",
@@ -22701,8 +22692,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "open"
+      "statement_typechecks": true
     },
     {
       "attempts": 0,
@@ -25088,8 +25078,7 @@
           "reason": "The existential admits gapBound := 1, latticeGap := fun _ => 1 trivially. The inline NOTE in the file explicitly REFUSES this constant-witness escape: 'the intent of the theorem is that the lattice gap derived from the physical Wilson action admits the bound, not that some arbitrary function does. Discharging with a constant function would re-introduce the same tautological character that the conditional-form variant exhibits.' Closure requires the genuine Wilson-action transfer-matrix construction (Balaban UV stability, ~1500 pages of analytical work; cluster expansion for infinite-volume gap control). Right path: in-house build queue. Named referent: Wilson-action transfer matrix module + Balaban UV stability + cluster expansion infrastructure (multi-session, charter Layer 11/14 per docs/YANG-MILLS-CONSTRUCTION.md).",
           "timestamp": "2026-05-24T09:20:41.923180"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "attempt_history": [
@@ -47925,8 +47914,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }
