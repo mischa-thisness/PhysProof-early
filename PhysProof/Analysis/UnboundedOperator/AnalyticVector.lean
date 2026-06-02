@@ -57,6 +57,7 @@ continuum action. Both routes feed into the Layer-9 Wightman-axiom verification.
 -/
 
 import PhysProof.Analysis.UnboundedOperator.Adjoint
+import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Basic
 import Mathlib.Analysis.Normed.Group.FunctionSeries
@@ -6971,6 +6972,159 @@ theorem trivialZeroOperator_exists_global_isometry (s : ℝ) :
   exists_global_isometry_of_dense_uniform_analytic _ trivialZeroOperator_isSymmetric s
     (trivialZeroOperator_hasDenseUniformAnalyticVectorsAbove |s|)
 
+/-! ### Module-level validation: bounded self-adjoint operators (ST-A4,
+Nelson Step 5) — the entire bounded class (s581)
+
+The second concrete worked instance, generalizing `trivialZeroOperator`
+(`T = 0`) to **every** bounded operator `f : H →L[ℂ] H`. Embedded as an
+everywhere-defined `UnboundedOperator` via `ofContinuousLinearMap`
+(`Basic.lean`), every vector `x` has an *entire* analytic orbit: the
+orbit `(x, f x, f² x, …)` satisfies `‖fⁿ x‖ ≤ ‖f‖ⁿ ‖x‖`, so its formal
+power series `∑ ‖fⁿ x‖ · Rⁿ / n!` is dominated term-by-term by
+`‖x‖ · ∑ (‖f‖R)ⁿ / n! = ‖x‖ · e^{‖f‖R}` and converges at **every**
+radius `R` (`Real.summable_pow_div_factorial`). Hence
+`HasDenseUniformAnalyticVectorsAbove (ofContinuousLinearMap f) c` holds
+for *every* threshold `c` — the radius-bounded union is all of `H`.
+
+When `f` is self-adjoint (`IsSelfAdjoint f`) the embedded operator is
+symmetric, so `exists_global_isometry_of_dense_uniform_analytic` fires
+with **no** remaining hypothesis: an unconditional global isometry
+`U(s) = e^{is·f}` on all of `H`, for the entire class of bounded
+self-adjoint generators (every Hermitian matrix on a finite-dimensional
+`H`, every bounded multiplication operator, …).
+
+This is the honest content of "Stone's theorem is unconditional for
+bounded generators": for a bounded `f` the Nelson heat-operator density
+input is met trivially (every vector is entire, radius `= ∞`), so the
+genuinely-open work is confined to the *unbounded* case, where the
+analytic radius is finite per vector and density is the real content
+(`e^{-εT²}ψ` via the spectral theorem — the Charter-Layer-1 frontier).
+Elementary — uses only operator-norm submultiplicativity and the
+exponential series, **not** the spectral theorem. Strictly generalizes
+the `T = 0` instance (`f = 0`). -/
+
+/-- `(ofContinuousLinearMap f).toFun` on a domain element is just `f`
+    applied to the underlying vector. -/
+@[simp] lemma ofContinuousLinearMap_toFun (f : H →L[ℂ] H)
+    (v : (ofContinuousLinearMap f).domain) :
+    (ofContinuousLinearMap f).toFun v = f (v : H) := rfl
+
+/-- The iterated-norm bound `‖fⁿ x‖ ≤ ‖f‖ⁿ · ‖x‖` for a bounded operator,
+    by induction on `n` (operator-norm submultiplicativity). -/
+lemma norm_pow_apply_le (f : H →L[ℂ] H) (x : H) (n : ℕ) :
+    ‖(f ^ n) x‖ ≤ ‖f‖ ^ n * ‖x‖ := by
+  induction n with
+  | zero => simp
+  | succ k ih =>
+    have hstep : (f ^ (k + 1)) x = f ((f ^ k) x) := by
+      rw [pow_succ', ContinuousLinearMap.mul_apply]
+    calc ‖(f ^ (k + 1)) x‖ = ‖f ((f ^ k) x)‖ := by rw [hstep]
+      _ ≤ ‖f‖ * ‖(f ^ k) x‖ := f.le_opNorm _
+      _ ≤ ‖f‖ * (‖f‖ ^ k * ‖x‖) := mul_le_mul_of_nonneg_left ih (norm_nonneg f)
+      _ = ‖f‖ ^ (k + 1) * ‖x‖ := by ring
+
+/-- **The entire analytic orbit of `x` under a bounded operator `f`,** at
+    any positive radius `R`: `seq n = fⁿ x`. Because `‖fⁿ x‖ ≤ ‖f‖ⁿ ‖x‖`,
+    the power series converges at *every* radius — every vector is entire
+    for a bounded generator. -/
+def boundedOrbit (f : H →L[ℂ] H) (x : H) (R : ℝ) (hR : 0 < R) :
+    AnalyticOrbit (ofContinuousLinearMap f) x where
+  seq n := (f ^ n) x
+  seq_zero := by simp
+  seq_in_domain _ := Submodule.mem_top
+  seq_step n := by
+    simp only [ofContinuousLinearMap_toFun]
+    rw [pow_succ', ContinuousLinearMap.mul_apply]
+  radius := R
+  radius_pos := hR
+  series_summable := by
+    have hdom : Summable (fun n => ‖x‖ * ((‖f‖ * R) ^ n / (Nat.factorial n : ℝ))) :=
+      (Real.summable_pow_div_factorial (‖f‖ * R)).mul_left ‖x‖
+    refine Summable.of_nonneg_of_le (fun n => by positivity) (fun n => ?_) hdom
+    have hbound := norm_pow_apply_le f x n
+    have key : ‖(f ^ n) x‖ * R ^ n ≤ ‖x‖ * (‖f‖ * R) ^ n := by
+      rw [mul_pow]
+      calc ‖(f ^ n) x‖ * R ^ n
+          ≤ (‖f‖ ^ n * ‖x‖) * R ^ n :=
+            mul_le_mul_of_nonneg_right hbound (by positivity)
+        _ = ‖x‖ * (‖f‖ ^ n * R ^ n) := by ring
+    calc ‖(f ^ n) x‖ * R ^ n / (Nat.factorial n : ℝ)
+        ≤ ‖x‖ * (‖f‖ * R) ^ n / (Nat.factorial n : ℝ) := by gcongr
+      _ = ‖x‖ * ((‖f‖ * R) ^ n / (Nat.factorial n : ℝ)) := mul_div_assoc _ _ _
+
+/-- **Every bounded operator has dense uniform analytic vectors above every
+    threshold** (s581, ST-A4, Nelson Step 5).
+
+    For a bounded `f`, *every* vector is uniformly analytic at radius
+    `max c 0 + 1 > c` (via `boundedOrbit`), so the radius-bounded union is
+    all of `H`. Discharges the density hypothesis of
+    `exists_global_isometry_of_dense_uniform_analytic` for the whole
+    bounded class — no spectral theorem, no eigenbasis. Mirrors the `T = 0`
+    discharge `trivialZeroOperator_hasDenseUniformAnalyticVectorsAbove`. -/
+lemma boundedOperator_hasDenseUniformAnalyticVectorsAbove (f : H →L[ℂ] H) (c : ℝ) :
+    HasDenseUniformAnalyticVectorsAbove (ofContinuousLinearMap f) c := by
+  change Dense (⋃ R ∈ Set.Ioi c, uniformAnalyticVectorSet (ofContinuousLinearMap f) R)
+  have hsub : (Set.univ : Set H)
+      ⊆ ⋃ R ∈ Set.Ioi c, uniformAnalyticVectorSet (ofContinuousLinearMap f) R := by
+    intro x _
+    have hcR : c < max c 0 + 1 := lt_of_le_of_lt (le_max_left c 0) (by linarith)
+    have hR : 0 < max c 0 + 1 := lt_of_le_of_lt (le_max_right c 0) (by linarith)
+    exact Set.mem_iUnion₂.mpr
+      ⟨max c 0 + 1, Set.mem_Ioi.mpr hcR,
+        ⟨boundedOrbit f x (max c 0 + 1) hR, le_refl _⟩⟩
+  exact dense_univ.mono hsub
+
+/-- **A bounded self-adjoint operator induces a symmetric unbounded
+    operator** (s581). For `f` self-adjoint, `adjoint f = f`, so
+    `⟪f x, y⟫ = ⟪(adjoint f) x, y⟫ = ⟪x, f y⟫` by the fundamental adjoint
+    property. (`IsSelfAdjoint` here is the Mathlib star-algebra predicate
+    `_root_.IsSelfAdjoint`, distinct from the project's
+    `UnboundedOperator.IsSelfAdjoint`.) -/
+lemma ofContinuousLinearMap_isSymmetric {f : H →L[ℂ] H} (hf : _root_.IsSelfAdjoint f) :
+    (ofContinuousLinearMap f).IsSymmetric := by
+  intro x y
+  simp only [ofContinuousLinearMap_toFun]
+  have hadj : ContinuousLinearMap.adjoint f = f :=
+    (ContinuousLinearMap.star_eq_adjoint f).symm.trans hf
+  calc @inner ℂ H _ (f (x : H)) (y : H)
+      = @inner ℂ H _ ((ContinuousLinearMap.adjoint f) (x : H)) (y : H) := by rw [hadj]
+    _ = @inner ℂ H _ (x : H) (f (y : H)) :=
+        ContinuousLinearMap.adjoint_inner_left f (y : H) (x : H)
+
+/-- **End-to-end Stage-4 for a bounded self-adjoint operator: an
+    unconditional global isometry** (s581, ST-A4, Nelson Step 5).
+
+    For any bounded self-adjoint `f : H →L[ℂ] H`, the density hypothesis is
+    discharged outright (`boundedOperator_hasDenseUniformAnalyticVectorsAbove`),
+    so `exists_global_isometry_of_dense_uniform_analytic` yields a genuine
+    `U(s) : H →ₗᵢ[ℂ] H` on *all* of `H` with **no** remaining hypothesis —
+    realising `e^{is·f}`. Generalizes `trivialZeroOperator_exists_global_isometry`
+    (the `f = 0` case) to the entire bounded self-adjoint class. -/
+theorem boundedSelfAdjoint_exists_global_isometry {f : H →L[ℂ] H}
+    (hf : _root_.IsSelfAdjoint f) (s : ℝ) :
+    ∃ Φ : H →ₗᵢ[ℂ] H,
+      ∀ v : (candidateU_global (ofContinuousLinearMap f)
+              (Complex.I * (s : ℂ))).domain,
+        Φ (v : H)
+          = candidateU_global (ofContinuousLinearMap f) (Complex.I * (s : ℂ)) v :=
+  exists_global_isometry_of_dense_uniform_analytic _
+    (ofContinuousLinearMap_isSymmetric hf) s
+    (boundedOperator_hasDenseUniformAnalyticVectorsAbove f |s|)
+
+/-- **Concrete non-trivial witness.** The identity operator `1 = id_H` is a
+    bounded self-adjoint generator (`IsSelfAdjoint.one`), so it carries an
+    unconditional global isometry `U(s) = e^{is}·id` — a genuinely *nonzero*
+    instance beyond `T = 0`, with nontrivial spectrum `{1}`. -/
+example (s : ℝ) :
+    ∃ Φ : H →ₗᵢ[ℂ] H,
+      ∀ v : (candidateU_global (ofContinuousLinearMap (1 : H →L[ℂ] H))
+              (Complex.I * (s : ℂ))).domain,
+        Φ (v : H)
+          = candidateU_global (ofContinuousLinearMap (1 : H →L[ℂ] H))
+              (Complex.I * (s : ℂ)) v :=
+  boundedSelfAdjoint_exists_global_isometry
+    (_root_.IsSelfAdjoint.one (R := H →L[ℂ] H)) s
+
 end UnboundedOperator
 
 end PhysProof
@@ -7110,5 +7264,12 @@ assert_no_sorry UnboundedOperator.dense_domain_candidateU_global_iff
 assert_no_sorry UnboundedOperator.exists_global_isometry_of_dense_uniform_analytic
 assert_no_sorry UnboundedOperator.trivialZeroOperator_hasDenseUniformAnalyticVectorsAbove
 assert_no_sorry UnboundedOperator.trivialZeroOperator_exists_global_isometry
+-- s581 Stage-4 worked instance #2: the entire bounded self-adjoint class
+assert_no_sorry UnboundedOperator.ofContinuousLinearMap_toFun
+assert_no_sorry UnboundedOperator.norm_pow_apply_le
+assert_no_sorry UnboundedOperator.boundedOrbit
+assert_no_sorry UnboundedOperator.boundedOperator_hasDenseUniformAnalyticVectorsAbove
+assert_no_sorry UnboundedOperator.ofContinuousLinearMap_isSymmetric
+assert_no_sorry UnboundedOperator.boundedSelfAdjoint_exists_global_isometry
 end PhysProof
 -- ============================================================
