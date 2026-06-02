@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="'Segoe UI',system-ui,sans-serif">
+  <defs>
+    <linearGradient id="bg582" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1326"/>
+      <stop offset="1" stop-color="#060b18"/>
+    </linearGradient>
+    <radialGradient id="ph582" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#2b6cff" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#2b6cff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg582)"/>
+
+  <text x="28" y="32" fill="#eaf2ff" font-size="17" font-weight="600">Session 582 — a lattice, and the time evolution it was always going to have</text>
+  <text x="28" y="50" fill="#7f93b8" font-size="11">a concrete Hermitian Hamiltonian gets U(s) = e^{is·H} from Stone's theorem — derived, not postulated</text>
+  <line x1="28" y1="60" x2="872" y2="60" stroke="#1d2c4d" stroke-width="1"/>
+
+  <!-- ============ LEFT: tight-binding chain (the Hermitian operator) ============ -->
+  <text x="40" y="92" fill="#8fa6cf" font-size="11" font-weight="600">a tight-binding chain — electron hops between sites</text>
+
+  <!-- bonds (hopping amplitudes t) -->
+  <g stroke="#3f7dff" stroke-width="3" opacity="0.8">
+    <line x1="62" y1="150" x2="118" y2="150"/>
+    <line x1="118" y1="150" x2="174" y2="150"/>
+    <line x1="174" y1="150" x2="230" y2="150"/>
+    <line x1="230" y1="150" x2="286" y2="150"/>
+  </g>
+  <!-- sites (on-site energies ε) -->
+  <g>
+    <circle cx="62"  cy="150" r="11" fill="#0e1f3a" stroke="#56b0ff" stroke-width="2"/>
+    <circle cx="118" cy="150" r="11" fill="#0e1f3a" stroke="#56b0ff" stroke-width="2"/>
+    <circle cx="174" cy="150" r="11" fill="#0e1f3a" stroke="#56b0ff" stroke-width="2"/>
+    <circle cx="230" cy="150" r="11" fill="#0e1f3a" stroke="#56b0ff" stroke-width="2"/>
+    <circle cx="286" cy="150" r="11" fill="#0e1f3a" stroke="#56b0ff" stroke-width="2"/>
+  </g>
+  <!-- an electron amplitude on site 2 -->
+  <circle cx="118" cy="150" r="5" fill="#39d0c8"/>
+  <text x="92" y="128" fill="#39d0c8" font-size="9">ψ</text>
+  <text x="86" y="180" fill="#5f7090" font-size="9">t (hopping)</text>
+  <text x="40" y="206" fill="#a9bbe0" font-size="11">H = Hᵀ̄  (Hermitian):  Hᵢⱼ = conj(Hⱼᵢ),  εᵢ ∈ ℝ</text>
+
+  <!-- arrow 1: matrix -> spectrum -->
+  <path d="M 314 150 L 360 150" stroke="#7f93b8" stroke-width="1.5"/>
+  <polygon points="360,150 351,146 351,154" fill="#7f93b8"/>
+  <text x="312" y="140" fill="#5f7090" font-size="8.5">diagonalise</text>
+
+  <!-- ============ MIDDLE: real spectrum (non-scalar, multi-point) ============ -->
+  <text x="378" y="92" fill="#8fa6cf" font-size="11" font-weight="600">real spectrum {λₖ}</text>
+  <line x1="380" y1="150" x2="520" y2="150" stroke="#33486f" stroke-width="1"/>
+  <g>
+    <circle cx="398" cy="150" r="4" fill="#9be8c0"/>
+    <circle cx="430" cy="150" r="4" fill="#9be8c0"/>
+    <circle cx="466" cy="150" r="4" fill="#9be8c0"/>
+    <circle cx="498" cy="150" r="4" fill="#9be8c0"/>
+  </g>
+  <text x="392" y="172" fill="#5f7090" font-size="8">λ₁</text>
+  <text x="424" y="172" fill="#5f7090" font-size="8">λ₂</text>
+  <text x="460" y="172" fill="#5f7090" font-size="8">λ₃</text>
+  <text x="492" y="172" fill="#5f7090" font-size="8">λ₄</text>
+  <text x="378" y="206" fill="#a9bbe0" font-size="10">Hermitian ⟹ real eigenvalues</text>
+  <text x="378" y="222" fill="#39d0c8" font-size="9">bounded ⟹ every vector entire ⟹ density free</text>
+
+  <!-- arrow 2: Stone -->
+  <path d="M 540 150 L 596 150" stroke="#7f93b8" stroke-width="1.5"/>
+  <polygon points="596,150 587,146 587,154" fill="#7f93b8"/>
+  <text x="540" y="140" fill="#56b0ff" font-size="8.5">Stone</text>
+
+  <!-- ============ RIGHT: unitary evolution (phases on the circle) ============ -->
+  <text x="610" y="92" fill="#8fa6cf" font-size="11" font-weight="600">U(s) = e^{is·H} on all of H</text>
+  <circle cx="715" cy="150" r="58" fill="url(#ph582)"/>
+  <circle cx="715" cy="150" r="58" fill="none" stroke="#56b0ff" stroke-width="2"/>
+  <circle cx="715" cy="150" r="3" fill="#eaf2ff"/>
+  <!-- four eigen-phasors e^{is λk} at different angles -->
+  <g stroke-width="2">
+    <line x1="715" y1="150" x2="767" y2="124" stroke="#9be8c0"/>
+    <line x1="715" y1="150" x2="752" y2="106" stroke="#9be8c0"/>
+    <line x1="715" y1="150" x2="700" y2="94"  stroke="#9be8c0"/>
+    <line x1="715" y1="150" x2="662" y2="120" stroke="#9be8c0"/>
+  </g>
+  <circle cx="767" cy="124" r="3" fill="#39d0c8"/>
+  <circle cx="752" cy="106" r="3" fill="#39d0c8"/>
+  <circle cx="700" cy="94"  r="3" fill="#39d0c8"/>
+  <circle cx="662" cy="120" r="3" fill="#39d0c8"/>
+  <text x="715" y="242" fill="#cfe0ff" font-size="10" text-anchor="middle">each mode rotates:  e^{is·λₖ}</text>
+
+  <!-- footer: the arc -->
+  <text x="28" y="262" fill="#8fa6cf" font-size="10" font-weight="600">the bounded-class arc, completed:</text>
+  <text x="220" y="262" fill="#a9bbe0" font-size="10">T = 0  →  T = id  →  every bounded self-adjoint f  →  a real Hermitian Hamiltonian</text>
+  <text x="28" y="294" fill="#566888" font-size="9">2 sorry-free theorems · toCLM_isSelfAdjoint exposed + boundedSelfAdjoint capstone applied · the YM Hamiltonian is unbounded — that frontier stays open · open sorrys 11 → 11</text>
+</svg>
