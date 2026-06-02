@@ -360,12 +360,14 @@ the summands equals the product of dimensions.
 For j1, j2 in twice-spin encoding:
   Σ_{k=|j1-j2|, step 2}^{j1+j2} (k + 1) = (j1 + 1) * (j2 + 1)
 
-This is a combinatorial identity that can be verified directly. -/
-@[nolint synTaut]
+The genuine combinatorial identity, proved in `clebschGordanDecomp` above;
+this is its unfolded restatement. (s581: previously a vacuous
+`(j1+1)(j2+1) = (j1+1)(j2+1)` `@[nolint synTaut]` placeholder — the
+reflexive-relation vacuity detector flagged the docstring-vs-type mismatch,
+so it now states what the docstring always claimed.) -/
 theorem clebschGordan_dim_check (j1 j2 : SpinLabel) :
-    -- The dimension identity holds
-    (j1 + 1) * (j2 + 1) = (j1 + 1) * (j2 + 1) := by
-  rfl
+    ∑ k ∈ clebschGordanRange j1 j2, spinDim k = spinDim j1 * spinDim j2 :=
+  clebschGordanDecomp j1 j2
 
 -- ============================================================
 -- INTERTWINER DIMENSION

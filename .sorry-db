@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-02T14:46:43.621365",
+  "generated": "2026-06-02T15:02:08.342328",
   "stats": {
     "total": 11,
     "total_sorry_tokens": 11,
@@ -45524,8 +45524,8 @@
       "difficulty": "easy",
       "blocks": [],
       "blockedBy": [],
-      "desc": "A build-gated command that fails compilation if a declaration's conclusion is True or a (nested) \u2203 _, True \u2014 the vacuity that even a sorried theorem can hide. Completes the assert_no_sorry / assert_not_axiom / assert_not_vacuous mechanical-honesty trio.",
-      "relevance": "A sorried theorem with a vacuous conclusion (\u2203x,True / True) is open work that, even when \"closed\", proves nothing \u2014 the closed-vacuity detectors miss it because the body is still `sorry`. This command checks the STATEMENT, independent of the body, so a capstone can be locked against silent weakening to a trivially-true conclusion. The A1-gap detector named in CLAUDE.md Next Priority.",
+      "desc": "A build-gated command that fails compilation if a declaration's conclusion is vacuous \u2014 True, a reflexive relation a R a (=/\u2264/\u2265/\u2194/HEq/\u2223/\u2286 on identical sides, the s579 n\u2264n class), a trivial-witness \u2203 x, x=c, a nested \u2203 _, True, or a conjunction of these. The vacuity even a sorried theorem can hide. Completes the assert_no_sorry / assert_not_axiom / assert_not_vacuous mechanical-honesty trio.",
+      "relevance": "A theorem with a vacuous conclusion proves nothing even when \"closed\" \u2014 the closed-body detectors miss it because (sorried) the body has no trivializing proof to inspect, or (reflexive/trivial-witness) the proof IS honest but the STATEMENT is empty. This command checks the statement shape independent of the body, locking a capstone against silent weakening. s581 extended it past True/\u2203_,True to the reflexive + trivial-witness syntactic forms (the recurring A1-gap from s573/s579); it does NOT catch the harder semantic class (floor-witness satisfiability, reflexivity-after-substitution) \u2014 see the isVacuous scope note.",
       "ref": "detect-vacuous.py, PhysProof/Util/AssertNotAxiom.lean",
       "integrity": "100",
       "findings": "0",

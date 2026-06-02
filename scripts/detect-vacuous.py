@@ -58,6 +58,12 @@ VACUOUS_PATTERNS = {
         "description": "Existential with True body (witness exists trivially)",
         "severity": "high",
     },
+    "reflexive_relation": {
+        "description": "Conclusion is a reflexive relation on identical sides "
+                       "(a = a / a ≤ a / a ⊆ a / a ↔ a) — provable by "
+                       "reflexivity, no content (s579 n≤n class)",
+        "severity": "high",
+    },
     "exists_unique_true": {
         "description": "Unique-existential with True body (uniqueness is vacuous)",
         "severity": "critical",
@@ -198,6 +204,31 @@ def classify_vacuous(sig_text, kind):
                 if kind in ("theorem", "lemma") and not findings:
                     findings.append(("conclusion_true", "conclusion is True"))
 
+    # Reflexive relation on identical sides: `X R X` for R in {↔, =, ≤, ≥, ⊆, ∣}.
+    # The s579 `n ≤ n := le_refl _` class — provable by reflexivity, no content.
+    # Conservative offline twin of the Lean `assert_not_vacuous` command
+    # (PhysProof/Util/AssertNotVacuous.lean, which is exact + defeq-aware): only
+    # fires when the WHOLE conclusion splits into exactly two *identical* sides
+    # around a single relation operator, so `n ≤ n + 1`, `1 + 1 = 2`, and any
+    # compound conclusion are never flagged. `<` / `≠` / `⊂` are excluded (those
+    # are FALSE on identical sides, a separate concern — not vacuous).
+    if kind in ("theorem", "lemma") and not findings:
+        concl = None
+        rparts = clean.split(":=")
+        if len(rparts) >= 2:
+            tp = rparts[0].strip().rsplit(":", 1)
+            if len(tp) == 2:
+                concl = tp[1].strip()
+        if concl:
+            # Check ↔ first so `(a = b) ↔ (a = b)` is matched as Iff, not mis-split on `=`.
+            for relop in ("↔", "=", "≤", "≥", "⊆", "∣"):
+                sides = concl.split(f" {relop} ")
+                if len(sides) == 2:
+                    lhs, rhs = sides[0].strip(), sides[1].strip()
+                    if lhs and lhs == rhs:
+                        findings.append(("reflexive_relation", f"{lhs} {relop} {lhs}"))
+                    break
+
     return findings
 
 
@@ -243,6 +274,19 @@ def scan_file(filepath):
 
         sig_text, _body_start = extract_decl_type_region(lines, i)
         findings = classify_vacuous(sig_text, kind)
+
+        # Respect an explicit `@[nolint synTaut]` acknowledgment for the
+        # reflexive-relation pattern: that attribute is the author's
+        # build-enforced acknowledgment to Mathlib's compile-time syntactic-
+        # tautology linter, so this offline census-twin should not re-flag it.
+        # We still catch *un*-acknowledged reflexive vacuity (the value), and the
+        # Lean `assert_not_vacuous` capstone-lock cannot be nolinted away.
+        nolint_synTaut = any(
+            "nolint synTaut" in lines[j]
+            for j in range(max(0, i - 4), i + 1)
+        )
+        if nolint_synTaut:
+            findings = [f for f in findings if f[0] != "reflexive_relation"]
 
         for pattern_name, detail in findings:
             pinfo = VACUOUS_PATTERNS[pattern_name]
