@@ -3,7 +3,6 @@
 import { handleApiRequest } from './api/routes.js';
 import { buildSpaHtml } from './html/shell.js';
 import { PRIVACY_HTML } from './html/privacy.js';
-import { TEACHING_HTML, TEACHING_SVGS } from './html/teaching.js';
 import { GLOSSARY_HTML } from './html/glossary.js';
 import { CHSH_HTML } from './html/chsh.js';
 import { corsHeaders } from './api/cors.js';
@@ -140,19 +139,6 @@ export default {
       // See docs/DASHBOARD-GLOSSARY.md#chsh and PhysProof/Physics/Quantum/BellTheorem.lean.
       if (path === "/chsh") {
         return new Response(CHSH_HTML, { headers: withSecurityHeaders({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" }) });
-      }
-
-      // Teaching-graphics explainer (six-variant educational popup)
-      if (path === "/teaching") {
-        return new Response(TEACHING_HTML, { headers: withSecurityHeaders({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache" }) });
-      }
-
-      // Teaching SVG fetch: /teaching/svg/audit etc.
-      if (path.startsWith("/teaching/svg/")) {
-        const kind = path.slice("/teaching/svg/".length);
-        const svg = TEACHING_SVGS[kind];
-        if (!svg) return new Response("unknown teaching kind", { status: 404 });
-        return new Response(svg, { headers: withSecurityHeaders({ "Content-Type": "image/svg+xml; charset=utf-8", "Cache-Control": "public, max-age=3600" }) });
       }
 
       // Standalone paper view (full-page rendering with KaTeX)

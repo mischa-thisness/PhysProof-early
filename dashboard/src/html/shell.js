@@ -2123,7 +2123,7 @@ function renderInline(s) {
 // Render one session's body (svg + markdown) into a content element.
 function _renderJournalBody(contentEl, sess) {
   var mdHtml = '';
-  if (sess.svg) mdHtml += '<div class="journal-svg" style="margin:8px 0 12px;border-radius:6px;overflow:hidden;opacity:0.9">' + (typeof DOMPurify !== 'undefined' ? DOMPurify.sanitize(sess.svg.replace(/<svg /, '<svg style="width:100%;height:auto;display:block" '), {USE_PROFILES: {svg: true, svgFilters: true}, ADD_ATTR: ['style']}) : esc(sess.svg)) + '<a class="teaching-help" href="/teaching" target="_blank" rel="noopener" title="What is this graphic? &#183; Six teaching templates">?</a></div>';
+  if (sess.svg) mdHtml += '<div class="journal-svg" style="margin:8px 0 12px;border-radius:6px;overflow:hidden;opacity:0.9">' + (typeof DOMPurify !== 'undefined' ? DOMPurify.sanitize(sess.svg.replace(/<svg /, '<svg style="width:100%;height:auto;display:block" '), {USE_PROFILES: {svg: true, svgFilters: true}, ADD_ATTR: ['style']}) : esc(sess.svg)) + '</div>';
   mdHtml += sess.markdown ? renderMd(sess.markdown) : '<div style="color:var(--text3);font-size:10px">' + esc(sess.summary || 'No content') + '</div>';
   contentEl.innerHTML = mdHtml;
   contentEl.removeAttribute('data-lazy');
@@ -13269,7 +13269,7 @@ function renderLiveView() {
       var contentHtml;
       if (isFirst && hasContent) {
         contentHtml = '<div class="journal-content">'
-          + (s.svg ? '<div class="journal-svg" style="margin:8px 0 12px;border-radius:6px;overflow:hidden;opacity:0.9">' + s.svg.replace(/<svg /, '<svg style="width:100%;height:auto;display:block" ') + '<a class="teaching-help" href="/teaching" target="_blank" rel="noopener" title="What is this graphic? · Six teaching templates">?</a></div>' : '')
+          + (s.svg ? '<div class="journal-svg" style="margin:8px 0 12px;border-radius:6px;overflow:hidden;opacity:0.9">' + s.svg.replace(/<svg /, '<svg style="width:100%;height:auto;display:block" ') + '</div>' : '')
           + (hasContent ? renderMd(s.markdown) : '<div style="color:var(--text3);font-size:10px">' + esc(s.summary || 'No content') + '</div>')
           + '</div>';
       } else {

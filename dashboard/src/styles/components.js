@@ -272,48 +272,6 @@ export const COMPONENT_CSS = `
 .journal-svg { position: relative; }
 .journal-svg svg { width: 100%; height: auto; display: block; }
 
-/* Teaching-graphics help affordance — appears in top-right of any .journal-svg.
-   Subtle (hover-to-reveal), links to the /teaching explainer page. */
-.teaching-help {
-  position: absolute;
-  top: 8px; right: 8px;
-  width: 24px; height: 24px;
-  border-radius: 50%;
-  background: rgba(14, 18, 32, 0.82);
-  border: 1px solid rgba(113, 225, 247, 0.35);
-  color: rgba(113, 225, 247, 0.85);
-  font-family: ui-monospace, "SF Mono", Menlo, monospace;
-  font-size: 13px; font-weight: 600;
-  display: flex; align-items: center; justify-content: center;
-  cursor: pointer; text-decoration: none;
-  opacity: 0;
-  transition: opacity 0.2s, border-color 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
-  z-index: 2;
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-}
-.journal-svg:hover .teaching-help { opacity: 0.85; }
-.teaching-help:hover {
-  opacity: 1 !important;
-  border-color: rgba(113, 225, 247, 0.95);
-  color: rgb(180, 240, 255);
-  transform: scale(1.12);
-  box-shadow: 0 0 14px rgba(113, 225, 247, 0.35);
-}
-.teaching-help::after {
-  content: "";
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  border: 1px dashed rgba(113, 225, 247, 0.25);
-  animation: teachingHelpPulse 3s ease-in-out infinite;
-  pointer-events: none;
-}
-@keyframes teachingHelpPulse {
-  0%, 100% { transform: scale(1); opacity: 0.4; }
-  50% { transform: scale(1.15); opacity: 0.7; }
-}
-
 /* === Intelligence Links (burndown, calibration, strategy) === */
 .intel-links {
   display: flex;

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-02T15:09:01.332853",
+  "generated": "2026-06-02T15:56:28.915042",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -17895,6 +17895,55 @@
         "reflexiveArgs?",
         "whnf"
       ]
+    },
+    {
+      "description": "**Worked: harvest an already-proved local fact.** The recon from s581 (agent B) had",
+      "session": 582,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: defeq tie-through.** `H.toUnboundedOperator` is *definitionally*",
+      "session": 582,
+      "heading": "What worked",
+      "sorry_refs": [
+        "H.toUnboundedOperator"
+      ]
+    },
+    {
+      "description": "**No friction:** `IsSelfAdjoint` resolves to Mathlib's `_root_` version in",
+      "session": 582,
+      "heading": "What worked",
+      "sorry_refs": [
+        "IsSelfAdjoint",
+        "_root_"
+      ]
+    },
+    {
+      "description": "**Expose-then-delegate.** When a capstone is general (`\u2200 bounded self-adjoint f`) and a",
+      "session": 582,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "\u2200 bounded self-adjoint f"
+      ]
+    },
+    {
+      "description": "`H.toCLM = Matrix.toEuclideanCLM (\ud835\udd5c:=\u2102) H.toMatrix` by `ContinuousLinearMap.ext (fun _",
+      "session": 582,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "H.toCLM = Matrix.toEuclideanCLM (\ud835\udd5c:=\u2102) H.toMatrix"
+      ]
+    },
+    {
+      "description": "`matrix_isHermitian` needs **no** `[Fact (0 < N)]`; `toUnboundedOperator` does (so",
+      "session": 582,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "matrix_isHermitian",
+        "[Fact (0 < N)]",
+        "toUnboundedOperator"
+      ]
     }
   ],
   "successful_strategies": [
@@ -20387,6 +20436,16 @@
       "type": "pattern",
       "context": "581",
       "description": "structural checks that key on a generic head (LE.le, Dvd.dvd) must run BEFORE whnf \u2014 whnf unfolds the class projection to the concrete impl (n\u2264n \u2192 Nat.le n n), dodging the generic pattern. Eq/Iff/HEq survive whnf (not projections)."
+    },
+    {
+      "type": "strategy",
+      "context": "session_582",
+      "description": "session 582: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "582",
+      "description": "iteration 2: wire s581's bounded-class Stone theorem to a CONCRETE non-scalar Hermitian operator \u2014 the tight-binding Hamiltonian. IsSelfAdjoint H.toCLM already proved locally; expose it + add tightBinding exists_global_isometry. A real condensed-matter model gets unconditional U(s)=e^{isH}."
     }
   ],
   "effectiveness": [
@@ -24773,10 +24832,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2531,
+    "journal_insights": 2537,
     "successful_attempts": 304,
     "failed_attempts": 34,
-    "activity_events": 24,
+    "activity_events": 26,
     "effectiveness_scored": 291
   },
   "by_module": {
