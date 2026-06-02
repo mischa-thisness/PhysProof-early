@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="'Segoe UI',system-ui,sans-serif">
+  <defs>
+    <linearGradient id="bg583" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1326"/>
+      <stop offset="1" stop-color="#060b18"/>
+    </linearGradient>
+    <linearGradient id="cliff583" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#10182b"/>
+      <stop offset="1" stop-color="#1a2540"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg583)"/>
+
+  <text x="28" y="32" fill="#eaf2ff" font-size="17" font-weight="600">Session 583 — the cliff gets a drawn route</text>
+  <text x="28" y="50" fill="#7f93b8" font-size="11">no proof this hour — a surveyed, Mathlib-validated ascent to the first UNBOUNDED operator</text>
+  <line x1="28" y1="60" x2="872" y2="60" stroke="#1d2c4d" stroke-width="1"/>
+
+  <!-- ===== basecamp ledge: the three bounded instances (flags planted) ===== -->
+  <text x="40" y="86" fill="#8fa6cf" font-size="11" font-weight="600">basecamp — the bounded class (density free)</text>
+  <line x1="40" y1="172" x2="300" y2="172" stroke="#2ea043" stroke-width="2"/>
+  <g stroke="#2ea043" stroke-width="1.5">
+    <line x1="80" y1="172" x2="80" y2="140"/>
+    <line x1="160" y1="172" x2="160" y2="128"/>
+    <line x1="248" y1="172" x2="248" y2="112"/>
+  </g>
+  <polygon points="80,140 110,146 80,152" fill="#3fb950"/>
+  <polygon points="160,128 192,134 160,140" fill="#3fb950"/>
+  <polygon points="248,112 282,118 248,124" fill="#3fb950"/>
+  <text x="84" y="138" fill="#3fb950" font-size="8.5">T = 0</text>
+  <text x="164" y="126" fill="#3fb950" font-size="8.5">T = id</text>
+  <text x="252" y="110" fill="#3fb950" font-size="8.5">tight-binding H</text>
+  <text x="40" y="190" fill="#5f7090" font-size="9">U(s)=e^{isf} proved · every bounded vector entire</text>
+
+  <!-- ===== the cliff + surveyed route ===== -->
+  <path d="M 320 200 L 320 70 L 348 70 L 348 200 Z" fill="url(#cliff583)" stroke="#30363d"/>
+  <circle cx="334" cy="135" r="3" fill="#d29922"/>
+
+  <text x="372" y="86" fill="#8fa6cf" font-size="11" font-weight="600">surveyed route up the unbounded cliff — number operator N on ℓ²(ℕ),  λₙ = n</text>
+  <g font-size="9">
+    <line x1="348" y1="104" x2="408" y2="104" stroke="#388bfd" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <circle cx="408" cy="104" r="3.4" fill="#388bfd"/><text x="418" y="107" fill="#a9bbe0">ℓ²(ℕ) Hilbert space — instances exist</text>
+    <line x1="348" y1="126" x2="408" y2="126" stroke="#388bfd" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <circle cx="408" cy="126" r="3.4" fill="#3fb950"/><text x="418" y="129" fill="#a9bbe0">finite-support density — SOLVED · lp.hasSum_single</text>
+    <line x1="348" y1="148" x2="408" y2="148" stroke="#388bfd" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <circle cx="408" cy="148" r="3.4" fill="#388bfd"/><text x="418" y="151" fill="#a9bbe0">diagonal LinearMap on the core — hand-built</text>
+    <line x1="348" y1="170" x2="408" y2="170" stroke="#f0883e" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <circle cx="408" cy="170" r="4.4" fill="#f0883e"/><text x="418" y="173" fill="#f4b183">orbit bound ‖Dⁿx‖ ≤ Mⁿ‖x‖ — THE CRUX (~80 LOC)</text>
+    <line x1="348" y1="192" x2="408" y2="192" stroke="#388bfd" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <circle cx="408" cy="192" r="3.4" fill="#56b0ff"/><text x="418" y="195" fill="#a9bbe0">capstone = exists_global_isometry (chain already proved)</text>
+  </g>
+
+  <!-- ===== the entire-vector mechanism (why the climb is possible) ===== -->
+  <text x="600" y="244" fill="#8fa6cf" font-size="10" font-weight="600">why a finite-support state is entire:</text>
+  <g>
+    <rect x="600" y="256" width="10" height="14" fill="#39d0c8" opacity="0.85"/>
+    <rect x="614" y="252" width="10" height="18" fill="#39d0c8" opacity="0.8"/>
+    <rect x="628" y="258" width="10" height="12" fill="#39d0c8" opacity="0.7"/>
+    <rect x="642" y="263" width="10" height="7" fill="#39d0c8" opacity="0.6"/>
+    <rect x="656" y="266" width="10" height="4" fill="#39d0c8" opacity="0.5"/>
+    <rect x="670" y="268" width="10" height="2" fill="#39d0c8" opacity="0.4"/>
+  </g>
+  <text x="690" y="266" fill="#a9bbe0" font-size="9">Σ Mⁿ Rⁿ/n! &lt; e^{MR}: n! beats Mⁿ</text>
+
+  <!-- footer (clear of 225-235 gutter) -->
+  <text x="28" y="214" fill="#566888" font-size="9">run total: 3 Stone instances proved · vacuity A1-gap closed (+ a masked bug fixed) · the unbounded frontier de-risked from named → mapped · open sorrys 11 → 11</text>
+  <text x="28" y="290" fill="#566888" font-size="9">deliverable = a validated ~300-LOC build plan (no axiom, no sorry), handed forward rather than rushed at hour 3 — restraint as a form of honesty</text>
+</svg>
