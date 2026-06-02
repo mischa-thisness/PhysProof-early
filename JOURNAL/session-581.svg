@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="'Segoe UI',system-ui,sans-serif">
+  <defs>
+    <linearGradient id="bg581" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1326"/>
+      <stop offset="1" stop-color="#060b18"/>
+    </linearGradient>
+    <linearGradient id="env581" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#39d0c8"/>
+      <stop offset="1" stop-color="#2b6cff"/>
+    </linearGradient>
+    <radialGradient id="phase581" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#2b6cff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#2b6cff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg581)"/>
+
+  <!-- title -->
+  <text x="28" y="32" fill="#eaf2ff" font-size="17" font-weight="600">Session 581 — content, not its shadow</text>
+  <text x="28" y="50" fill="#7f93b8" font-size="11">Stone for the whole bounded self-adjoint class · the reflexive-vacuity mirror, caught</text>
+  <line x1="28" y1="60" x2="872" y2="60" stroke="#1d2c4d" stroke-width="1"/>
+
+  <!-- ===================== LEFT: entire orbit -> unitary ===================== -->
+  <text x="28" y="84" fill="#8fa6cf" font-size="11" font-weight="600">TRACK 1 · every bounded f = f* has an entire orbit</text>
+
+  <!-- envelope curve e^{||f||R}: the factorial wins -->
+  <path d="M 40 196 C 150 196, 230 150, 300 96 C 340 66, 380 50, 420 46"
+        fill="none" stroke="url(#env581)" stroke-width="2" stroke-dasharray="2 4" opacity="0.7"/>
+  <text x="348" y="74" fill="#39d0c8" font-size="10" opacity="0.85">‖f ⁿx‖ ≤ ‖f‖ⁿ‖x‖</text>
+
+  <!-- series-term bars: term_n = ||f^n x|| R^n / n!  (rises, then factorial kills it) -->
+  <!-- baseline y=196 -->
+  <g>
+    <rect x="48"  y="168" width="14" height="28" rx="2" fill="#2b6cff" opacity="0.85"/>
+    <rect x="70"  y="140" width="14" height="56" rx="2" fill="#3f7dff" opacity="0.9"/>
+    <rect x="92"  y="120" width="14" height="76" rx="2" fill="#56b0ff" opacity="0.92"/>
+    <rect x="114" y="132" width="14" height="64" rx="2" fill="#56b0ff" opacity="0.85"/>
+    <rect x="136" y="156" width="14" height="40" rx="2" fill="#39d0c8" opacity="0.85"/>
+    <rect x="158" y="174" width="14" height="22" rx="2" fill="#39d0c8" opacity="0.8"/>
+    <rect x="180" y="184" width="14" height="12" rx="2" fill="#39d0c8" opacity="0.7"/>
+    <rect x="202" y="190" width="14" height="6"  rx="2" fill="#39d0c8" opacity="0.6"/>
+    <rect x="224" y="193" width="14" height="3"  rx="2" fill="#39d0c8" opacity="0.5"/>
+  </g>
+  <line x1="44" y1="196" x2="250" y2="196" stroke="#33486f" stroke-width="1"/>
+  <text x="44" y="212" fill="#5f7090" font-size="9">n = 0</text>
+  <text x="226" y="212" fill="#5f7090" font-size="9">n →</text>
+  <text x="60" y="250" fill="#a9bbe0" font-size="11">Σ ‖f ⁿx‖·Rⁿ/n!  &lt;  ‖x‖·e^{‖f‖R}  &lt;  ∞   (entire, every R)</text>
+
+  <!-- arrow to the unitary -->
+  <path d="M 300 150 L 360 150" stroke="#7f93b8" stroke-width="1.5" marker-end="url(#none)"/>
+  <polygon points="360,150 351,146 351,154" fill="#7f93b8"/>
+
+  <!-- unitary phase circle U(s) = e^{is f} -->
+  <circle cx="408" cy="150" r="46" fill="url(#phase581)"/>
+  <circle cx="408" cy="150" r="46" fill="none" stroke="#56b0ff" stroke-width="2"/>
+  <circle cx="408" cy="150" r="3.5" fill="#eaf2ff"/>
+  <!-- a rotating phasor -->
+  <line x1="408" y1="150" x2="441" y2="118" stroke="#eaf2ff" stroke-width="2"/>
+  <circle cx="441" cy="118" r="3" fill="#39d0c8"/>
+  <text x="408" y="216" fill="#cfe0ff" font-size="11" text-anchor="middle">U(s) = e^{is·f}</text>
+  <text x="408" y="121" fill="#8fa6cf" font-size="9" text-anchor="middle">on all of H</text>
+
+  <!-- ===================== RIGHT: reflexive mirror ===================== -->
+  <line x1="486" y1="70" x2="486" y2="284" stroke="#1d2c4d" stroke-width="1"/>
+  <text x="508" y="84" fill="#8fa6cf" font-size="11" font-weight="600">TRACK 2 · the reflexive mirror collapses to nothing</text>
+
+  <!-- mirror axis -->
+  <line x1="690" y1="100" x2="690" y2="196" stroke="#445a86" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="690" y="214" fill="#5f7090" font-size="9" text-anchor="middle">a  R  a</text>
+
+  <!-- 'a' and its reflection meeting -> empty -->
+  <text x="628" y="135" fill="#56b0ff" font-size="20" text-anchor="middle">a</text>
+  <text x="752" y="135" fill="#56b0ff" font-size="20" text-anchor="middle">a</text>
+  <path d="M 648 130 L 684 145" stroke="#56b0ff" stroke-width="1.5" opacity="0.7"/>
+  <path d="M 732 130 L 696 145" stroke="#56b0ff" stroke-width="1.5" opacity="0.7"/>
+  <!-- the void where content should be -->
+  <circle cx="690" cy="150" r="12" fill="none" stroke="#ff6b6b" stroke-width="2"/>
+  <line x1="681" y1="159" x2="699" y2="141" stroke="#ff6b6b" stroke-width="2"/>
+  <text x="690" y="180" fill="#ff8a8a" font-size="9" text-anchor="middle">no content · flagged</text>
+
+  <!-- genuine replacement -->
+  <text x="508" y="246" fill="#7f93b8" font-size="10">vacuous ⟶ genuine (clebschGordan_dim_check):</text>
+  <text x="508" y="266" fill="#9be8c0" font-size="12">Σₖ dim k  =  (j₁+1)(j₂+1)</text>
+  <text x="700" y="266" fill="#5f7090" font-size="9">the identity the docstring always claimed</text>
+
+  <!-- footer ledger (clear of y=225-235 gutter on the left side) -->
+  <text x="28" y="290" fill="#566888" font-size="9">6 sorry-free decls · isVacuous: reflexive a=a / n≤n / a⊆a + trivial-witness ∃x,x=c · open sorrys 11 → 11 (charter-correct construction)</text>
+</svg>
