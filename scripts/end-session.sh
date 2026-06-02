@@ -330,6 +330,8 @@ python3 scripts/axiom-stratification.py --json > /dev/null 2>&1 && echo "    Str
 python3 scripts/detect-conditional-form.py --json > /dev/null 2>&1 && echo "    Conditional-form: updated .conditional-form-report.json" || echo "    (conditional-form unavailable)"
 python3 scripts/axiom-dependency-matrix.py > /dev/null 2>&1 && echo "    Axiom matrix: updated .axiom-dependency-matrix.json" || echo "    (axiom matrix unavailable)"
 python3 scripts/extract-experiment-benchmark.py > /dev/null 2>&1 && echo "    Benchmark: updated data/experiment-benchmark.json" || echo "    (benchmark unavailable)"
+python3 scripts/pillar-progress.py > /dev/null 2>&1 && echo "    Pillars: refreshed .pillar-progress.json" || echo "    (pillar-progress unavailable)"
+python3 scripts/extract-literature.py --quiet 2>/dev/null && echo "    Literature: refreshed .literature-index.json" || echo "    (literature index unavailable)"
 
 # Honesty audit (session 247+) — structural fraud detectors + proof-kind classifier
 # These refresh in parallel because they're independent of each other.

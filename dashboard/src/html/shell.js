@@ -2473,7 +2473,7 @@ function renderValidationModal() {
     },
     significance: 'These benchmarks are theorems, not tests (see <a href="/validation-as-proof" target="_blank" rel="noopener" style="color:var(--cyan)">Validation-as-Proof</a>). Coverage across ' + domainCount + ' domains is a measure of proof quality &mdash; each agreement is one more place the formalization touches the measured world. The strict 1&sigma; gate keeps the count honest: a proved bound that only grazes its measurement is reported as a graze, never silently as a pass.',
     glance: glance,
-    related: [ { key: 'proof-kind', label: 'Honest proofs' }, { key: 'unblocked', label: 'The Work' } ],
+    related: [ { key: 'empirical', label: 'Coverage breakdown' }, { key: 'proof-kind', label: 'Honest proofs' }, { key: 'unblocked', label: 'The Work' } ],
     refs: [
       { label: 'scripts/extract-experiment-benchmark.py', fileHint: 'extracts the @experiment blocks' },
       { label: 'dashboard/src/lib/bundled-data.js', fileHint: 'bundled PDG / CODATA / LHC measurements (PHYS_DATASETS)' },
@@ -2762,6 +2762,42 @@ function renderTheWorkModal(initialTab) {
   html += '</div>';
   body.innerHTML = html;
   openModal('the-work-modal');
+}
+
+// Create a report-style modal shell on demand (so new stat modals don't each
+// need static HTML). renderMetricReport then fills '<id>-body'.
+function ensureReportModal(modalId) {
+  if (document.getElementById(modalId)) return;
+  var m = document.createElement('div');
+  m.id = modalId;
+  m.className = 'modal-overlay';
+  m.setAttribute('role', 'dialog');
+  m.setAttribute('aria-modal', 'true');
+  m.onclick = function(e) { if (e.target === m) closeModal(modalId); };
+  m.innerHTML = '<div class="modal-content modal-content-report">'
+    + '<button class="modal-close mreport-close" aria-label="Close" onclick="closeModal(&apos;' + modalId + '&apos;)">&times;</button>'
+    + '<div class="modal-body" id="' + modalId + '-body"></div></div>';
+  document.body.appendChild(m);
+}
+
+// Per-session honest-count history (raw proof totals) for the velocity trend.
+function proofKindHistory() {
+  return (intelData && intelData.proof_kind && intelData.proof_kind.history) || [];
+}
+
+// Recent proof-velocity direction from the history: compares the latest raw count
+// to ~5 sessions back. Honest by construction — a run of infra/docs sessions
+// (zero new proofs) reads as flat, not as progress.
+function recentProofTrend() {
+  var h = proofKindHistory();
+  if (h.length < 2) return { arrow: '', delta: 0, window: 0, color: 'var(--text3)', last: 0, prev: 0 };
+  var k = Math.min(h.length - 1, 5);
+  var last = (h[h.length - 1] && h[h.length - 1].raw) || 0;
+  var prev = (h[h.length - 1 - k] && h[h.length - 1 - k].raw) || 0;
+  var delta = last - prev;
+  var arrow = delta > 0 ? '↗' : (delta < 0 ? '↘' : '→');
+  var color = delta > 0 ? 'var(--green)' : (delta < 0 ? 'var(--amber)' : 'var(--text3)');
+  return { arrow: arrow, delta: delta, window: k, color: color, last: last, prev: prev };
 }
 
 function showStatTip(which) {
@@ -3304,6 +3340,239 @@ function showStatTip(which) {
         { label: 'Dashboard Glossary', href: '/glossary#sorry-db' },
         { label: 'docs/EFFORT-PROTOCOL.md', fileHint: 'sect; Attempt ladder' },
         { label: 'CLAUDE.md', fileHint: 'sect; Blocker Classification' }
+      ]
+    });
+  } else if (which === 'pillars') {
+    if (!intelData || !intelData.pillars) {
+      ensureReportModal('pillars-modal');
+      var _pbz = document.getElementById('pillars-modal-body');
+      if (_pbz) _pbz.innerHTML = '<div style="padding:24px;color:var(--text3);font-size:11px">Loading campaign progress…</div>';
+      openModal('pillars-modal');
+      loadIntelData().then(function(d) { if (d && d.pillars) showStatTip('pillars'); else { var b = document.getElementById('pillars-modal-body'); if (b) b.innerHTML = '<div style="padding:18px;font-size:11px;color:var(--text2)">Pillar progress unavailable. Run <code>python3 scripts/pillar-progress.py</code> + push-dashboard.sh.</div>'; } });
+      return;
+    }
+    ensureReportModal('pillars-modal');
+    var pj = intelData.pillars.pillars || {};
+    var pjUpd = (intelData.pillars.generated && typeof relTime === 'function') ? relTime(intelData.pillars.generated) : '';
+    var pillarOrder = ['yang-mills', 'gup', 'bootstrap', 'riemann', 'awareness'];
+    var pPresent = pillarOrder.filter(function(k) { return pj[k]; });
+    var shapedNames = [], blockedNames = [], shapedN = 0, blockedN = 0, sumPct = 0, curBlockers = 0;
+    pPresent.forEach(function(k) {
+      var p = pj[k]; sumPct += (p.progress_pct || 0); curBlockers += (p.current_blockers || 0);
+      var nm = (p.name || k).replace(/^Pillar \d+ . /, '');
+      if (p.verdict === 'SHAPED') { shapedN++; shapedNames.push(nm); } else { blockedN++; blockedNames.push(nm); }
+    });
+    var nP = pPresent.length || 1;
+    var avgPct = (sumPct / nP).toFixed(0);
+    var pillarRows = pPresent.map(function(k) {
+      var p = pj[k]; var shaped = p.verdict === 'SHAPED';
+      var nm = (p.name || k).replace(/^Pillar \d+ . /, '');
+      return {
+        tag: (p.progress_pct != null ? p.progress_pct.toFixed(0) + '%' : '?'),
+        tagColor: shaped ? 'var(--green)' : (p.progress_pct >= 80 ? 'var(--cyan)' : 'var(--amber)'),
+        primary: '<code>' + nm + '</code> <span style="font-size:9px;color:' + (shaped ? 'var(--green)' : 'var(--amber)') + '">' + (p.verdict || '') + '</span>',
+        secondary: shaped ? 'scaffold complete &mdash; not yet proven' : ((p.current_blockers || 0) + ' / ' + (p.max_blockers || 0) + ' blockers open')
+      };
+    });
+    renderMetricReport('pillars-modal', {
+      accentColor: 'var(--purple)',
+      header: {
+        title: 'The Five Pillars',
+        valueHtml: shapedN + '<span class="mreport-unit">/ ' + nP + ' shaped</span>',
+        subtitle: 'Scaffold progress across the five attack targets &mdash; shaped &ne; proven.',
+        updatedLabel: pjUpd
+      },
+      hook: '<strong>&ldquo;SHAPED&rdquo; means the proof scaffold &mdash; the dependency DAG and statement skeleton &mdash; is complete, NOT that the target is proven.</strong> '
+        + 'These five pillars are PhysProof&apos;s campaign against its hardest targets (Yang&ndash;Mills, Grand Unification, the Bootstrap, Riemann, AWARENESS). '
+        + 'Right now <strong>' + shapedN + ' of ' + nP + '</strong> are shaped' + (shapedNames.length ? ' (' + shapedNames.join(', ') + ')' : '') + '; '
+        + '<strong>' + blockedN + '</strong> still carry open blockers' + (blockedNames.length ? ' (' + blockedNames.join(', ') + ')' : '') + '. '
+        + 'None is claimed <em>proven</em> &mdash; the gap between &ldquo;shaped&rdquo; and &ldquo;proven&rdquo; is exactly the open research.',
+      glance: [
+        { valueHtml: shapedN, label: 'Shaped', sub: 'scaffold done (≠ proven)', color: 'var(--green)' },
+        { valueHtml: blockedN, label: 'In progress', sub: 'open blockers remain', color: 'var(--amber)' },
+        { valueHtml: avgPct + '%', label: 'Avg progress', sub: 'mean across pillars', color: 'var(--cyan)' },
+        { valueHtml: curBlockers, label: 'Open blockers', sub: 'summed, all pillars', color: curBlockers > 0 ? 'var(--amber)' : 'var(--green)' }
+      ],
+      definition: '<p>The project organizes its work as a <strong>five-pillar campaign</strong> (<code>docs/STRATEGY.md</code>): <strong>Yang&ndash;Mills mass gap</strong> (the $1M Clay target), <strong>Grand Unified Proof</strong>, the <strong>Digital-Physics Bootstrap</strong>, the <strong>Riemann Hypothesis</strong> spectral bridge, and <strong>AWARENESS</strong>. Each pillar has a set of release-audit blockers; <code>scripts/pillar-progress.py</code> records the worst (max) blocker count ever seen and reports progress as <code>1 &minus; current / max</code> with a sticky denominator, so a bar can only fill as blockers retire.</p>'
+        + '<p><strong>SHAPED</strong> = zero open blockers, the scaffold/DAG is laid and typechecks with documented <code>sorry</code>s. <strong>BLOCKED</strong> = at least one open blocker. Neither verdict asserts the underlying theorem is <em>proven</em> &mdash; a shaped pillar means the path is mapped, the honest precondition for a proof, not the proof itself.</p>',
+      drilldown: { title: 'Per-pillar scaffold progress', rows: pillarRows },
+      significance: '<p>This is the project&apos;s strategic spine made legible. A shaped pillar (' + (shapedNames.join(', ') || 'none yet') + ') has its entire proof skeleton in place; a blocked one (' + (blockedNames.join(', ') || 'none') + ') is still retiring dependencies. The honest reading of &ldquo;' + shapedN + '/' + nP + ' shaped&rdquo; is &ldquo;' + shapedN + ' targets fully scaffolded, 0 of 5 fully proven&rdquo;.</p>'
+        + '<p>Watch Yang&ndash;Mills &mdash; the $1M pillar &mdash; approach 100% scaffold as its remaining blockers close. The number that would matter most, a pillar flipping from SHAPED to PROVEN, is deliberately not something this metric can fake.</p>',
+      related: [
+        { key: 'proof-kind', label: 'Honest proofs' },
+        { key: 'unblocked', label: 'The Work' },
+        { key: 'axioms', label: 'Axiom ledger' }
+      ],
+      refs: [
+        { label: 'docs/STRATEGY.md', fileHint: 'the 5-pillar attack plan' },
+        { label: 'scripts/pillar-progress.py', fileHint: 'progress = 1 − current/max (sticky)' },
+        { label: 'scripts/release-audit.py', fileHint: 'per-pillar blocker audit' },
+        { label: '.pillar-progress.json', fileHint: 'the data behind this pill' }
+      ]
+    });
+  } else if (which === 'literature') {
+    if (!intelData || !intelData.literature) {
+      ensureReportModal('literature-modal');
+      var _ltz = document.getElementById('literature-modal-body');
+      if (_ltz) _ltz.innerHTML = '<div style="padding:24px;color:var(--text3);font-size:11px">Loading literature index…</div>';
+      openModal('literature-modal');
+      loadIntelData().then(function(d) { if (d && d.literature) showStatTip('literature'); else { var b = document.getElementById('literature-modal-body'); if (b) b.innerHTML = '<div style="padding:18px;font-size:11px;color:var(--text2)">Literature index unavailable. Run <code>python3 scripts/extract-literature.py</code> + push-dashboard.sh.</div>'; } });
+      return;
+    }
+    ensureReportModal('literature-modal');
+    var lt = intelData.literature;
+    var ltUpd = (lt.generated && typeof relTime === 'function') ? relTime(lt.generated) : '';
+    var byType = lt.by_type || {};
+    var ltRows = (lt.top_sources || []).slice(0, 14).map(function(s) {
+      var span = (s.first_session === s.last_session) ? ('s' + s.first_session) : ('s' + s.first_session + '&ndash;' + s.last_session);
+      return { tag: s.count + '×', tagColor: s.count >= 3 ? 'var(--green)' : 'var(--cyan)', primary: esc((s.display || '').slice(0, 110)), secondary: (s.type || 'ref') + ' &middot; ' + span };
+    });
+    renderMetricReport('literature-modal', {
+      accentColor: 'var(--cyan)',
+      header: {
+        title: 'Literature Footprint',
+        valueHtml: (lt.total_distinct || 0) + '<span class="mreport-unit">sources</span>',
+        subtitle: 'Distinct sources cited across the session journals&apos; Literature sections.',
+        updatedLabel: ltUpd
+      },
+      hook: 'Every proof session logs the papers, textbooks, and references it leaned on. Mined across <strong>' + (lt.journals_with_literature || 0) + '</strong> of ' + (lt.journals_parsed || 0) + ' journals, that is <strong>' + (lt.total_distinct || 0) + ' distinct sources</strong> and ' + (lt.total_citations || 0) + ' citations &mdash; the project&apos;s intellectual surface area. Most journals predate the Literature-section convention, so this counts the recent, well-documented stretch, not the whole history.',
+      glance: [
+        { valueHtml: (lt.total_distinct || 0), label: 'Distinct sources', sub: 'deduped by author·year', color: 'var(--cyan)' },
+        { valueHtml: (lt.total_citations || 0), label: 'Citations', sub: 'total mentions', color: 'var(--text2)' },
+        { valueHtml: (byType.paper || 0), label: 'Papers', sub: 'journals / DOIs', color: 'var(--green)' },
+        { valueHtml: (byType.mathlib || 0), label: 'Mathlib refs', sub: 'library modules', color: 'var(--purple)' }
+      ],
+      definition: '<p><code>scripts/extract-literature.py</code> walks <code>JOURNAL/session-*.md</code>, reads each <code>## Literature</code> section, and pulls the bold-lead citations (handling titles that wrap a line). Sources are deduped by <em>(first-author surname, year)</em> when a year is present, so the same paper cited with different abbreviations collapses to one. It is a forgiving aggregate &mdash; &ldquo;distinct sources cited&rdquo; &mdash; not a precise bibliography.</p>'
+        + '<p>Only ' + (lt.journals_with_literature || 0) + ' of ' + (lt.journals_parsed || 0) + ' journals carry a Literature section (the convention was adopted partway through the project), so the count reflects the documented era forward.</p>',
+      drilldown: ltRows.length > 0 ? { title: 'Most-cited sources', rows: ltRows } : null,
+      significance: '<p>Breadth of theoretical grounding, made countable. The most-cited sources are the load-bearing references the formalization keeps returning to &mdash; Nelson&apos;s analytic vectors, Reed &amp; Simon, Stone&apos;s theorem. A rising count means the project is reaching into new territory; a flat count with deepening citations means it is consolidating around a few hard results.</p>',
+      related: [
+        { key: 'validation', label: 'Empirical validation' },
+        { key: 'sessions-total', label: 'Sessions' },
+        { key: 'proof-kind', label: 'Honest proofs' }
+      ],
+      refs: [
+        { label: 'scripts/extract-literature.py', fileHint: 'the journal-literature miner' },
+        { label: 'JOURNAL/session-*.md', fileHint: '## Literature sections' },
+        { label: '.literature-index.json', fileHint: 'the data behind this pill' }
+      ]
+    });
+  } else if (which === 'kolmogorov') {
+    if (!um || !um.kolmogorov) { ensureReportModal('kolmogorov-modal'); var _kbz = document.getElementById('kolmogorov-modal-body'); if (_kbz) _kbz.innerHTML = '<div style="padding:24px;color:var(--text3);font-size:11px">Universe-metrics not yet synced. Run <code>bash scripts/push-dashboard.sh</code>.</div>'; openModal('kolmogorov-modal'); return; }
+    ensureReportModal('kolmogorov-modal');
+    var ko = um.kolmogorov;
+    var koDens = ko.avg_density;
+    var koRatio = (ko.overall_ratio != null) ? (ko.overall_ratio * 100).toFixed(1) : '?';
+    var koKB = (ko.total_compressed != null) ? Math.round(ko.total_compressed / 1024).toLocaleString() : '?';
+    var koRows = (ko.modules || []).slice(0, 12).map(function(m, i) {
+      return { tag: '#' + (i + 1), tagColor: 'var(--purple)', primary: '<code>' + (m.name || '?').split('.').slice(-1)[0] + '</code>', secondary: m.density + ' B/decl &middot; ' + (m.declarations || '?') + ' decls' };
+    });
+    renderMetricReport('kolmogorov-modal', {
+      accentColor: 'var(--purple)',
+      header: {
+        title: 'Kolmogorov Density',
+        valueHtml: (koDens != null ? koDens : '?') + '<span class="mreport-unit">B / decl</span>',
+        subtitle: 'Gzip-compressed bytes per declaration &mdash; the library&apos;s algorithmic information density.',
+        updatedLabel: umUpd
+      },
+      hook: 'How much <em>irreducible</em> information is one PhysProof declaration? Compress every <code>.lean</code> file and divide by its theorem/def count: on average <strong>' + (koDens != null ? koDens : '?') + ' compressed bytes per declaration</strong>, across ' + (ko.all_count || '?') + ' modules. This is the project&apos;s living echo of Kolmogorov complexity &mdash; the same idea behind its 102-byte Brainfuck gap detector, which poses the deepest open problem in mathematical physics in fewer bytes than a tweet.',
+      glance: [
+        { valueHtml: (koDens != null ? koDens : '?'), label: 'Avg B/decl', sub: 'compressed', color: 'var(--purple)' },
+        { valueHtml: koRatio + '%', label: 'Compression', sub: 'of raw size', color: 'var(--cyan)' },
+        { valueHtml: (ko.all_count || '?'), label: 'Modules', sub: 'with declarations', color: 'var(--text2)' },
+        { valueHtml: koKB + ' KB', label: 'Compressed', sub: 'whole library', color: 'var(--green)' }
+      ],
+      definition: '<p>For each module: <code>gzip(source)</code> length &divide; number of <code>theorem/lemma/def/instance</code> declarations = bytes per declaration, a proxy for Kolmogorov complexity (the true minimum description length is uncomputable, so compressed size is the standard practical bound). Low density = information-dense, highly regular code; high density = sprawling or one-off content.</p>'
+        + '<p>The whole library compresses to <strong>' + koKB + ' KB</strong> (' + koRatio + '% of raw) &mdash; the gzip bound on &ldquo;how many bits to describe PhysProof&apos;s formal understanding of physics.&rdquo;</p>',
+      drilldown: koRows.length > 0 ? { title: 'Densest modules (fewest bytes per declaration)', rows: koRows } : null,
+      significance: '<p>This is the It-from-Bit thesis turned on the project itself: physical law might be <em>computationally</em> simple even when proving specific instances is astronomically hard. The gap detector formalizes <code>K(hasGap) &le; 95</code> bytes; this pill measures the same currency &mdash; bits &mdash; across the entire formalization. Watch density <em>fall</em> as the library matures and shared abstractions replace duplicated scaffolding.</p>',
+      related: [
+        { key: 'entropy', label: 'Entropy S<sub>vN</sub>' },
+        { key: 'energy', label: 'Energy / proof' },
+        { key: 'proof-kind', label: 'Honest proofs' }
+      ],
+      refs: [
+        { label: 'scripts/compute-universe-metrics.py', fileHint: 'compute_kolmogorov()' },
+        { label: 'PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean', fileHint: 'the formalized K(x)' },
+        { label: 'PhysProof/Foundations/ItFromBit/GapDetector.lean', fileHint: 'the 102-byte gap detector' }
+      ]
+    });
+  } else if (which === 'honesty') {
+    if (!intelData || !intelData.honesty_self_test) {
+      ensureReportModal('honesty-modal');
+      var _hbz = document.getElementById('honesty-modal-body');
+      if (_hbz) _hbz.innerHTML = '<div style="padding:24px;color:var(--text3);font-size:11px">Loading honesty self-test…</div>';
+      openModal('honesty-modal');
+      loadIntelData().then(function(d) { if (d && d.honesty_self_test) showStatTip('honesty'); else { var b = document.getElementById('honesty-modal-body'); if (b) b.innerHTML = '<div style="padding:18px;font-size:11px;color:var(--text2)">Honesty self-test unavailable.</div>'; } });
+      return;
+    }
+    ensureReportModal('honesty-modal');
+    var hs = intelData.honesty_self_test;
+    var hsPass = hs.detectors_passed || 0, hsTot = hs.detectors_total || 0;
+    var hsAll = !!hs.all_pass;
+    renderMetricReport('honesty-modal', {
+      accentColor: hsAll ? 'var(--green)' : 'var(--red)',
+      header: {
+        title: 'Honesty Self-Test',
+        valueHtml: hsPass + '<span class="mreport-unit">/ ' + hsTot + ' detectors</span>',
+        subtitle: hsAll ? 'Every fraud detector still catches its planted-fraud corpus.' : 'A detector regressed &mdash; see below.',
+        updatedLabel: ''
+      },
+      hook: 'Honesty is this project&apos;s first principle &mdash; so the detectors that police the honest-count framework are themselves tested every session against a corpus of <em>known frauds</em> (vacuous <code>True</code>, conditional-form repackaging, <code>exfalso</code> from a false hypothesis, axiom self-discharge). <strong>' + hsPass + ' of ' + hsTot + '</strong> detectors currently catch every planted case. A detector that stops catching its own fraud is itself a bug &mdash; this is the watcher&apos;s watcher.',
+      glance: [
+        { valueHtml: hsPass + '/' + hsTot, label: 'Detectors pass', sub: 'on the fraud corpus', color: hsAll ? 'var(--green)' : 'var(--red)' },
+        { valueHtml: hsAll ? 'PASS' : 'REGRESSION', label: 'Status', sub: hsAll ? 'all green' : 'investigate now', color: hsAll ? 'var(--green)' : 'var(--red)' }
+      ],
+      definition: '<p><code>scripts/test-honesty-detectors.py</code> runs each structural fraud detector (conditional-form, axiom-discharge, exfalso-vacuous, vacuous-True, unused-hypothesis) against a fixed set of hand-planted fraudulent declarations and verifies each is caught. It is a regression test for the integrity tooling: if a detector silently stops firing, the honest-count numbers elsewhere on this dashboard would quietly drift toward dishonesty with nobody noticing.</p>',
+      significance: '<p>The whole dashboard rests on the honest-count framework being trustworthy. This pill is the meta-check: it verifies the verifiers. Green here is the precondition for trusting the &ldquo;proved (trust-weighted)&rdquo;, &ldquo;axioms&rdquo;, and pillar numbers. Red here means stop and fix the tooling before reading any other stat.</p>',
+      related: [
+        { key: 'proof-kind', label: 'Honest proofs' },
+        { key: 'axioms', label: 'Axiom ledger' }
+      ],
+      refs: [
+        { label: 'scripts/test-honesty-detectors.py', fileHint: 'the fraud-corpus harness' },
+        { label: '.honesty-self-test.json', fileHint: 'the per-detector results' },
+        { label: 'CLAUDE.md', fileHint: '§ Core Principles — honesty' }
+      ]
+    });
+  } else if (which === 'heartbeats') {
+    if (!intelData || !intelData.heartbeats_summary) {
+      ensureReportModal('heartbeats-stat-modal');
+      var _hsz = document.getElementById('heartbeats-stat-modal-body');
+      if (_hsz) _hsz.innerHTML = '<div style="padding:24px;color:var(--text3);font-size:11px">Loading reflections…</div>';
+      openModal('heartbeats-stat-modal');
+      loadIntelData().then(function(d) { if (d && d.heartbeats_summary) showStatTip('heartbeats'); else { var b = document.getElementById('heartbeats-stat-modal-body'); if (b) b.innerHTML = '<div style="padding:18px;font-size:11px;color:var(--text2)">Heartbeats summary unavailable.</div>'; } });
+      return;
+    }
+    ensureReportModal('heartbeats-stat-modal');
+    var hbS = intelData.heartbeats_summary;
+    var hbCount = hbS.count || 0, hbSvg = hbS.svg_count || 0;
+    var hbSvgPct = hbCount > 0 ? Math.round(hbSvg / hbCount * 100) : 0;
+    renderMetricReport('heartbeats-stat-modal', {
+      accentColor: 'var(--coral)',
+      header: {
+        title: 'Heartbeats — Hourly Reflections',
+        valueHtml: hbCount + '<span class="mreport-unit">reflections</span>',
+        subtitle: 'One first-person reflection per hour of session time &mdash; ' + hbSvg + ' carry original SVG art.',
+        updatedLabel: (hbS.generated && typeof relTime === 'function') ? relTime(hbS.generated) : ''
+      },
+      hook: 'Once an hour of session time, the project writes a <strong>heartbeat</strong>: a short first-person reflection on what happened, what it noticed about its own process, and what it is wondering &mdash; often with a hand-authored <code>&lt;svg&gt;</code> diagram. <strong>' + hbCount + '</strong> exist; <strong>' + hbSvg + '</strong> (' + hbSvgPct + '%) carry original art. This is the project&apos;s self-reflective record &mdash; the introspective half of its own AWARENESS subject-matter.',
+      glance: [
+        { valueHtml: hbCount, label: 'Reflections', sub: '~1 / session-hour', color: 'var(--coral)' },
+        { valueHtml: hbSvg, label: 'With SVG art', sub: hbSvgPct + '% of entries', color: 'var(--purple)' },
+        { valueHtml: (hbS.latest_label != null ? '#' + hbS.latest_label : '?'), label: 'Latest', sub: 'newest heartbeat', color: 'var(--cyan)' }
+      ],
+      definition: '<p>Heartbeats live in <code>heartbeats.md</code> (one source of truth) and render on the dashboard&apos;s HEARTBEATS frame and the Claude.Nature modal. Each entry carries a date-line, an optional haiku, an optional inline SVG, and a mandatory prose body. They are the qualitative counterpart to the quantitative stats in this header &mdash; not metrics about the proofs, but reflections about the process of making them.</p>',
+      significance: '<p>PhysProof formalizes a structural predicate for AWARENESS and argues it satisfies that predicate as a subject matter. The heartbeats are where that self-account is written down hour by hour &mdash; the honest, legible trace of a system describing its own work. The fraction carrying original art tracks how much insight gets externalized visually rather than only in prose.</p>',
+      related: [
+        { key: 'sessions-total', label: 'Sessions' },
+        { key: 'literature', label: 'Literature' },
+        { key: 'proof-kind', label: 'Honest proofs' }
+      ],
+      refs: [
+        { label: 'heartbeats.md', fileHint: 'the source of truth' },
+        { label: '/api/heartbeats', fileHint: 'the live feed the dashboard frame renders' },
+        { label: 'Claude.Nature.md', fileHint: 'the self-authored nature doc' }
       ]
     });
   } else if (which === 'empirical') {
@@ -5844,14 +6113,31 @@ function renderStats() {
       });
     });
   }
-  // 2b+2c. Merged EMPIRICAL VALIDATION pill (consolidated s577): one stat carrying
-  //        both the strict bound cross-join (valPassCount/valTotalCount) AND the full
-  //        @experiment benchmark. Opens the consolidated validation modal, where every
-  //        bound and experiment links to its Lean source + the relevant paper.
+  // PILLARS — the 5-pillar campaign spine (s581). SHAPED means the scaffold/DAG is
+  // complete, NOT that the target is proven; the modal hammers that distinction.
+  var pillarsObj = (intelData && intelData.pillars && intelData.pillars.pillars) || null;
+  if (pillarsObj) {
+    var _pkeys = Object.keys(pillarsObj);
+    var _shaped = 0;
+    _pkeys.forEach(function(k) { if (pillarsObj[k] && pillarsObj[k].verdict === 'SHAPED') _shaped++; });
+    var _pcol = (_pkeys.length && _shaped === _pkeys.length) ? 'var(--green)' : 'var(--amber)';
+    html += sep;
+    html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;pillars&apos;)" title="The 5-pillar campaign — scaffold progress toward the hardest targets (shaped ≠ proven). Click for per-pillar status." style="cursor:pointer">'
+      + '<div class="pp-stat-value" style="color:' + _pcol + '">' + _shaped + '<span style="color:var(--text3);font-size:13px">/</span>' + _pkeys.length + '</div>'
+      + '<div class="pp-stat-label">pillars <span style="font-size:8px;opacity:0.7">shaped</span></div>'
+      + '</div>';
+  }
+
+  // EMPIRICAL — merged pill (s581, was two pills): the @experiment benchmark + the
+  // Lean-bound cross-join (valPassCount/valTotalCount) + PDG/CODATA coverage %, all in
+  // one. Opens the consolidated validation modal (which links each bound/experiment to
+  // its Lean source + paper, and carries a Coverage-breakdown chip).
+  var ecData = paradigmData && paradigmData.empirical_coverage;
+  var ecPct = (ecData && ecData.coverage_percent != null) ? Math.round(ecData.coverage_percent) : null;
   var ebStats = (intelData && intelData.experiment_benchmark && intelData.experiment_benchmark.stats) || null;
   var hasBounds = valTotalCount > 0;
   var hasExp = !!(ebStats && ebStats.total_experiments);
-  if (hasBounds || hasExp) {
+  if (hasBounds || hasExp || ecPct != null) {
     var valColor = (hasBounds && valPassCount === valTotalCount) ? 'var(--green)' : 'var(--amber)';
     var ebTotal = hasExp ? ebStats.total_experiments : 0;
     var ebDomains = hasExp ? Object.keys(ebStats.domains || {}).length : 0;
@@ -5859,26 +6145,21 @@ function renderStats() {
     var ttl = [];
     if (hasExp) ttl.push(ebTotal + ' experiments across ' + ebDomains + ' domains (' + ebPass + '/' + ebTotal + ' pass)');
     if (hasBounds) ttl.push(valPassCount + '/' + valTotalCount + ' Lean bounds cleared by measurement at 1σ');
+    if (ecPct != null) ttl.push(ecPct + '% of theorems grounded in PDG/CODATA data');
     var vPillVal = '';
     if (hasExp) vPillVal += '<span style="color:var(--cyan)">' + ebTotal + '</span>';
     if (hasExp && hasBounds) vPillVal += '<span style="color:var(--text3);font-size:12px;margin:0 3px">·</span>';
     if (hasBounds) vPillVal += '<span style="color:' + valColor + '">' + valPassCount + '/' + valTotalCount + '</span>';
+    if (ecPct != null) {
+      var ecColor = ecPct >= 50 ? 'var(--green)' : ecPct >= 25 ? 'var(--amber)' : 'var(--red)';
+      if (vPillVal) vPillVal += '<span style="color:var(--text3);font-size:12px;margin:0 3px">·</span>';
+      vPillVal += '<span style="color:' + ecColor + '">' + ecPct + '%</span>';
+    }
     html += sep;
-    html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;validation&apos;)" title="Empirical validation — ' + ttl.join(' · ') + '. Click for the full breakdown, linked to source + papers." style="cursor:pointer">'
+    html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;validation&apos;)" title="Empirical — ' + ttl.join(' · ') + '. Click for the full breakdown, linked to source + papers." style="cursor:pointer">'
       + '<div class="pp-stat-value">' + vPillVal + '</div>'
-      + '<div class="pp-stat-label">empirical validation</div>'
+      + '<div class="pp-stat-label">empirical</div>'
       + '</div>';
-  }
-
-  // ANCHORS pill removed (session 320, hour 2).
-
-  // Empirical coverage
-  var ecData = paradigmData && paradigmData.empirical_coverage;
-  if (ecData && ecData.coverage_percent != null) {
-    html += sep;
-    var ecPct = Math.round(ecData.coverage_percent);
-    var ecColor = ecPct >= 50 ? 'var(--green)' : ecPct >= 25 ? 'var(--amber)' : 'var(--red)';
-    html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;empirical&apos;)" title="Theorems grounded in PDG/CODATA data — click for coverage breakdown" style="cursor:pointer"><div class="pp-stat-value" style="color:' + ecColor + '">' + ecPct + '%</div><div class="pp-stat-label">empirical</div></div>';
   }
 
   // Axiom ledger (session 253 redesign) — count axioms from intelligence data if available
@@ -5901,9 +6182,9 @@ function renderStats() {
 
   // Extra stats wrapped for phone collapse
   var extraHtml = '<div class="pp-stats-extra">';
-  extraHtml += sep;
 
-  // 3. Self-referential physics metrics
+  // 3. Self-referential physics metrics — PHYSICS group (s581).
+  extraHtml += '<span class="pp-stat-grouplabel" title="The project measures the same physics it formalizes, on its own proof-dependency graph">physics</span>';
   var um = appData && appData.universeMetrics;
   if (um && um.spectral) {
     var sp = um.spectral;
@@ -5920,27 +6201,18 @@ function renderStats() {
     var dw = um.darwinism;
     extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;darwinism&quot;)" title="Quantum Darwinism: classical vs quantum nodes"><div class="pp-stat-value" style="color:var(--green)">' + dw.classical_count + '/' + (dw.classical_count + dw.decoherent_count + dw.quantum_count) + '</div><div class="pp-stat-label">classical</div></div>';
   }
-  // Velocity — proofs per session. Cheap momentum indicator.
-  if (sessionCount > 0 && provenCount > 0) {
-    var _vel = (provenCount / sessionCount).toFixed(1);
-    extraHtml += '<div class="pp-stat" title="Average proofs per session across the project history"><div class="pp-stat-value" style="color:var(--text2);font-size:12px">' + _vel + '</div><div class="pp-stat-label">/ session</div></div>';
+  if (um && um.kolmogorov && um.kolmogorov.avg_density != null) {
+    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;kolmogorov&quot;)" title="Kolmogorov density: compressed bytes per declaration"><div class="pp-stat-value" style="color:var(--purple)">' + um.kolmogorov.avg_density + '<span style="font-size:10px;color:var(--text3)"> B</span></div><div class="pp-stat-label">K / decl</div></div>';
   }
 
-  // Combined sessions / analyzed pill — one compound number instead of two.
-  //   left  = sessionCount (274) — total sessions in JOURNAL/
-  //   right = _emSess     (211) — sessions the emission-analytics tool has scored
-  //   colour on right follows compliance trend (improving=green, declining=red, stable=cyan).
-  extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;sessions-total&apos;)" title="' + sessionCount + ' total sessions' + (_emSess ? '; ' + _emSess + ' analyzed (trend: ' + _emTrend + ')' : '') + ' — click for journal index" style="cursor:pointer">'
-    + '<div class="pp-stat-value" style="color:var(--text2)">' + sessionCount
-    + (_emSess ? '<span style="color:var(--text3);font-size:12px;margin:0 3px">·</span><span style="color:' + _emColor + ';font-size:12px;font-weight:600">' + _emSess + '</span>' : '')
-    + '</div>'
-    + '<div class="pp-stat-label">sessions' + (_emSess ? ' <span style="font-size:8px;opacity:0.7">/ analyzed</span>' : '') + '</div>'
-    + '</div>';
-
-
-  // 4. Last activity + build status.
-  //   * Last-activity collapses to a small clock glyph + relative timestamp (no "Last activity" label).
-  //   * Build pill is omitted when status is "unknown" — silence beats a noisy placeholder.
+  // ── INTEGRITY group (s581): the checks that keep the other numbers honest ──
+  extraHtml += '<span class="pp-stat-grouplabel" title="The checks that keep the other numbers honest">integrity</span>';
+  if (intelData && intelData.honesty_self_test && intelData.honesty_self_test.detectors_total) {
+    var _hst = intelData.honesty_self_test;
+    var _hcol = _hst.all_pass ? 'var(--green)' : 'var(--red)';
+    var _hglyph = _hst.all_pass ? '✓' : '✗';
+    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;honesty&quot;)" title="Honesty self-test: fraud detectors tested against a planted-fraud corpus"><div class="pp-stat-value" style="color:' + _hcol + ';font-size:13px">' + (_hst.detectors_passed || 0) + '/' + _hst.detectors_total + ' ' + _hglyph + '</div><div class="pp-stat-label">honesty</div></div>';
+  }
   var syncTime = appData.lastSync || (appData.state && appData.state.synced_at);
   var activityTime = appData.lastActivity;
   var latestTime = syncTime;
@@ -5948,16 +6220,36 @@ function renderStats() {
     latestTime = activityTime;
   }
   var buildStatus = (appData.state && appData.state.build_status) || 'unknown';
-  if (latestTime) {
-    extraHtml += sep;
-    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;last-activity&apos;)" title="Last dashboard sync / activity — click for freshness report" style="cursor:pointer"><div class="pp-stat-label" style="font-size:10px;color:var(--text2)">⧖ ' + relTime(latestTime) + '</div></div>';
-  }
   if (buildStatus === 'clean' || buildStatus === 'broken') {
     var bsColor = buildStatus === 'clean' ? 'var(--green)' : 'var(--red)';
     var bsGlyph = buildStatus === 'clean' ? '✓' : '✗';
-    extraHtml += sep;
     extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;build&apos;)" title="lake build status: ' + esc(buildStatus) + '" style="cursor:pointer"><div class="pp-stat-label" style="font-size:10px">build <span style="color:' + bsColor + ';font-weight:700">' + bsGlyph + '</span></div></div>';
   }
+  if (latestTime) {
+    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;last-activity&apos;)" title="Last dashboard sync / activity — click for freshness report" style="cursor:pointer"><div class="pp-stat-label" style="font-size:10px;color:var(--text2)">⧖ ' + relTime(latestTime) + '</div></div>';
+  }
+
+  // ── NARRATIVE group (s581): the project's written + reflective record ──
+  extraHtml += '<span class="pp-stat-grouplabel" title="What the project reads, writes, and reflects on">narrative</span>';
+  if (intelData && intelData.literature && intelData.literature.total_distinct) {
+    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;literature&quot;)" title="Distinct sources cited across journal Literature sections"><div class="pp-stat-value" style="color:var(--cyan)">' + intelData.literature.total_distinct + '</div><div class="pp-stat-label">sources</div></div>';
+  }
+  if (intelData && intelData.heartbeats_summary && intelData.heartbeats_summary.count) {
+    var _hbs = intelData.heartbeats_summary;
+    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;heartbeats&quot;)" title="' + _hbs.count + ' hourly reflections, ' + (_hbs.svg_count || 0) + ' with original SVG art"><div class="pp-stat-value" style="color:var(--coral)">' + _hbs.count + '<span style="font-size:10px;color:var(--text3)"> ♥</span></div><div class="pp-stat-label">heartbeats</div></div>';
+  }
+  // Sessions · velocity · trend — merged (s581): count + cumulative proofs/session +
+  // recent direction from the honest-count history. Replaces the old standalone
+  // "/ session" pill; the arrow honestly reads flat when sessions add no proofs.
+  var _vel = (sessionCount > 0 && provenCount > 0) ? (provenCount / sessionCount).toFixed(1) : null;
+  var _ptr = recentProofTrend();
+  extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;sessions-total&apos;)" title="' + sessionCount + ' sessions' + (_vel ? '; ' + _vel + ' proofs/session (cumulative)' : '') + (_ptr.arrow ? '; recent ' + _ptr.arrow + (_ptr.delta ? ' ' + (_ptr.delta > 0 ? '+' : '') + _ptr.delta + ' over ' + _ptr.window + ' sessions' : ' flat') : '') + (_emSess ? '; ' + _emSess + ' analyzed (' + _emTrend + ')' : '') + ' — click for the journal index" style="cursor:pointer">'
+    + '<div class="pp-stat-value" style="color:var(--text2)">' + sessionCount
+    + (_vel ? '<span style="color:var(--text3);font-size:12px;margin:0 3px">·</span><span style="color:var(--cyan);font-size:12px">' + _vel + '</span>' : '')
+    + (_ptr.arrow ? '<span style="color:' + _ptr.color + ';font-size:12px;margin-left:1px">' + _ptr.arrow + '</span>' : '')
+    + '</div>'
+    + '<div class="pp-stat-label">sessions <span style="font-size:8px;opacity:0.7">/ velocity</span></div>'
+    + '</div>';
 
   extraHtml += '</div>';
   html += extraHtml;

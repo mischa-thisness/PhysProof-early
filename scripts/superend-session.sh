@@ -519,6 +519,8 @@ wait $PID_SE_AXD $PID_SE_EXF $PID_SE_UH 2>/dev/null || true
 cat "$TMPDIR_END/se-hon-axd" "$TMPDIR_END/se-hon-exf" "$TMPDIR_END/se-hon-uh" 2>/dev/null || true
 SE_PKIND_OUT=$(python3 scripts/classify-proof-kind.py --summary 2>/dev/null || echo "(proof-kind unavailable)")
 echo "    Proof-kind: $SE_PKIND_OUT"
+python3 scripts/pillar-progress.py > /dev/null 2>&1 && echo "    Pillars: refreshed .pillar-progress.json" || echo "    (pillar-progress unavailable)"
+python3 scripts/extract-literature.py --quiet 2>/dev/null && echo "    Literature: refreshed .literature-index.json" || echo "    (literature index unavailable)"
 
 # Emit honesty events to the live feed (counts + deltas + alarms)
 bash scripts/emit-honesty-events.sh 2>/dev/null || true

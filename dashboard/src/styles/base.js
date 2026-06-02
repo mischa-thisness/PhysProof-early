@@ -74,6 +74,10 @@ body {
 .pp-stat-label { font-size: 9px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.04em; }
 .pp-stat-sub { font-size: 10px; color: var(--text3); margin-left: 2px; }
 .pp-stat-sep { color: var(--border); font-size: 9px; user-select: none; opacity: 0.28; margin: 0 -2px; }
+/* Drawer group labels (s581): physics / integrity / narrative. On desktop the
+   .pp-stats-extra wrapper is display:contents, so these flow inline and double as
+   subtle dividers (the left border replaces the old | separators). */
+.pp-stat-grouplabel { font-size: 8px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.11em; opacity: 0.55; align-self: center; padding: 0 1px 0 7px; margin-left: 3px; border-left: 1px solid var(--border); user-select: none; white-space: nowrap; cursor: default; }
 .pp-progress { display: flex; align-items: center; gap: 8px; }
 .pp-progress-bar { width: 80px; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
 .pp-progress-fill { height: 100%; border-radius: 2px; transition: width .3s; }
@@ -857,6 +861,9 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   /* Tap-target floor for the clickable header stat chips (audit s579 TYPO-03) */
   .pp-stat-clickable { min-height: 44px; }
   .pp-stat-sep { display: none; }
+  /* On phone the expanded drawer is a flex-wrap container, so each group label
+     starts its own full-width band (s581) instead of acting as an inline divider. */
+  .pp-stat-grouplabel { flex-basis: 100%; border-left: none !important; padding: 6px 0 0 !important; margin: 0 !important; font-size: 9px !important; opacity: 0.6; }
   .pp-progress-bar { width: 40px !important; }
 
   /* Tooltips: constrain to screen */

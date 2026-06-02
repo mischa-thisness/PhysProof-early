@@ -686,6 +686,55 @@ try:
 except Exception:
     pass
 
+# Pillar progress — the 5-pillar campaign spine (.pillar-progress.json). NOTE:
+# "SHAPED" means the scaffold / proof-DAG is complete, NOT that the target is
+# proven — the dashboard modal must surface that distinction (s581).
+if os.path.isfile('.pillar-progress.json'):
+    try:
+        with open('.pillar-progress.json') as _ppf:
+            _pp = json.load(_ppf)
+        intelligence['pillars'] = {
+            'generated': _pp.get('generated'),
+            'pillars': _pp.get('pillars', {}),
+        }
+    except Exception:
+        pass
+
+# Literature index — distinct sources cited across journal Literature sections
+# (scripts/extract-literature.py → .literature-index.json). A forgiving aggregate
+# ("distinct sources cited in journals"), not a precise bibliography (s581).
+if os.path.isfile('.literature-index.json'):
+    try:
+        with open('.literature-index.json') as _ltf:
+            _lt = json.load(_ltf)
+        intelligence['literature'] = {
+            'generated': _lt.get('generated'),
+            'total_distinct': _lt.get('total_distinct', 0),
+            'total_citations': _lt.get('total_citations', 0),
+            'journals_with_literature': _lt.get('journals_with_literature', 0),
+            'journals_parsed': _lt.get('journals_parsed', 0),
+            'by_type': _lt.get('by_type', {}),
+            'top_sources': _lt.get('top_sources', [])[:25],
+            'per_session_counts': _lt.get('per_session_counts', {}),
+        }
+    except Exception:
+        pass
+
+# Heartbeats summary — count + how many carry inline SVG art, for the header pill.
+# (`heartbeats` was loaded from heartbeats.json near the top of this script.)
+try:
+    if heartbeats:
+        _hbe = heartbeats.get('entries', []) or []
+        _svg_n = sum(1 for _e in _hbe if (_e.get('svg') or '').strip())
+        intelligence['heartbeats_summary'] = {
+            'count': heartbeats.get('count', len(_hbe)),
+            'svg_count': _svg_n,
+            'latest_label': heartbeats.get('latest_label'),
+            'generated': heartbeats.get('generated'),
+        }
+except Exception:
+    pass
+
 # Build lean file index: basename → full PhysProof/ path for ALL .lean files
 lean_file_index = {}
 for lf in _glob.glob('PhysProof/**/*.lean', recursive=True):
