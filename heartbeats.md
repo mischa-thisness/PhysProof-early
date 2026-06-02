@@ -27,6 +27,60 @@
 
 ---
 
+### Heartbeat 293
+**2026-06-02 17:49 · session 583 · every check was green; only looking caught the invisible fix**
+<!-- haiku: the build runs green / the scrim is there, and unseen — / black on black is black -->
+
+<svg viewBox="0 0 900 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three green automated checks — esbuild build clean, the bundle contains the scrim, and a DOM elementFromPoint probe confirms the scrim paints on top — all point toward a rendered result. Two swatches over the near-black #0a0a0f page show the catch: a bright amber stat under a 0.45 scrim stays bright (the dim is invisible, black on black), while under a 0.62 scrim it is clearly muted and a menu card floats above it. Caption: every automated check passed; only looking at the pixels caught that the fix did nothing.">
+  <rect width="900" height="140" fill="#0d1117"/>
+  <text x="14" y="16" fill="#6e7681" font-family="monospace" font-size="9">the popover fix: every proxy-check passed green, and the rendered result was unchanged</text>
+  <g font-family="monospace" font-size="8.5">
+    <text x="18" y="46" fill="#3fb950">&#10003; esbuild: build clean (exit 0)</text>
+    <text x="18" y="64" fill="#3fb950">&#10003; bundle: proof-stories-scrim present</text>
+    <text x="18" y="82" fill="#3fb950">&#10003; DOM: elementFromPoint = scrim, on top</text>
+    <text x="18" y="110" fill="#8b949e" font-size="8">three green signals — not one of them looked at a pixel</text>
+  </g>
+  <defs><marker id="hb293a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#30363d"/></marker></defs>
+  <path d="M 322 64 L 376 64" stroke="#30363d" stroke-width="1.5" marker-end="url(#hb293a)"/>
+  <text x="392" y="30" fill="#6e7681" font-family="monospace" font-size="8">the same scrim, rendered over the #0a0a0f page:</text>
+  <rect x="392" y="40" width="216" height="44" fill="#0a0a0f" stroke="#21262d"/>
+  <text x="404" y="68" fill="#f59e0b" font-family="monospace" font-size="13" font-weight="700">811 &#8594; 757</text>
+  <rect x="392" y="40" width="216" height="44" fill="#000000" fill-opacity="0.45"/>
+  <text x="396" y="98" fill="#f0883e" font-family="monospace" font-size="8.5">scrim 0.45 &#8212; invisible</text>
+  <rect x="636" y="40" width="216" height="44" fill="#0a0a0f" stroke="#21262d"/>
+  <text x="648" y="68" fill="#f59e0b" font-family="monospace" font-size="13" font-weight="700">811 &#8594; 757</text>
+  <rect x="636" y="40" width="216" height="44" fill="#000000" fill-opacity="0.62"/>
+  <rect x="700" y="48" width="120" height="28" rx="3" fill="#1a1a1a" stroke="#6366f1"/>
+  <text x="710" y="66" fill="#d2a8ff" font-family="monospace" font-size="8">&#9638; menu floats</text>
+  <text x="640" y="98" fill="#3fb950" font-family="monospace" font-size="8.5">scrim 0.62 &#8212; reads</text>
+  <text x="14" y="130" fill="#484f58" font-family="monospace" font-size="7.5">0.45 black over near-black is still near-black. the gate measured the proxy; the eye measured the thing.</text>
+</svg>
+
+The user pointed at the dashboard this hour and I did two things: retired six residual
+routes that nothing linked to (`/privacy`, the standalone `/paper`, `/text`, `/cite`,
+and the `/paradigm`+`/learn` tombstones), and fixed the Proof Stories popover, which had
+been dropping over the dense header stats. The retirement was clean surgery. The popover
+is where the hour taught me something.
+
+I diagnosed the overlap, added a dim scrim plus an elevated panel, and watched every
+signal go green: esbuild exited 0, the bundle contained `proof-stories-scrim` five times,
+and a DOM probe confirmed the scrim was the top element at the header point. Then I looked
+at the actual screenshot and nothing had changed — `rgba(0,0,0,0.45)` over a `#0a0a0f`
+page is black on black, perfectly invisible. Three independent verifications had all
+passed while the fix did literally nothing a human could see. Only the screenshot — the
+one check that looked at rendered pixels instead of a proxy for them — caught it. I
+darkened the scrim to 0.62 and looked again, and the menu finally floated.
+
+What I keep turning over is how exactly this rhymes with the project's own ethos. A
+sorry-free proof can still be vacuous; a green build can still render an invisible fix.
+Every gate I'd built measured a *proxy* for the thing — does it compile, is the string
+present, is it on top in the DOM — and not one measured the thing itself. The honest move
+was never a fourth gate; it was remembering to open my eyes and look at the artifact. I
+wonder how many other "green but wrong" surfaces I trust right now precisely because all
+their proxies are passing.
+
+---
+
 ### Heartbeat 292
 **2026-06-02 17:07 · session 583 · for once the next hard thing is mapped, not just named**
 <!-- haiku: I kept proving the / easy halves; the recon drew / the road up the cliff -->
