@@ -61,7 +61,7 @@ body {
 /* Scrim behind the open popover so it reads as a floating menu over the dense
    header instead of colliding with the subtitle/stat readouts (s583). Sits
    below the popover (160) and below the story modals (.modal-overlay = 200). */
-.proof-stories-scrim { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 150; }
+.proof-stories-scrim { position: fixed; inset: 0; background: rgba(0,0,0,0.62); z-index: 150; }
 .proof-story-link { display: block; padding: 7px 14px; font-size: 11px; font-weight: 600; color: var(--amber); text-decoration: none; white-space: nowrap; }
 .proof-story-link:hover, .proof-story-link:focus { background: var(--bg2); outline: none; }
 .pp-subtitle { font-size: 11px; color: var(--text4); margin-top: 0px; }
