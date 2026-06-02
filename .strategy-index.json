@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-02T15:56:28.915042",
+  "generated": "2026-06-02T17:31:43.696423",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -17944,6 +17944,50 @@
         "[Fact (0 < N)]",
         "toUnboundedOperator"
       ]
+    },
+    {
+      "description": "**Worked: recon-as-de-risking.** Front-loading the construction-path question turned a",
+      "session": 583,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Restraint over momentum.** The plan is completable in one session, and the user wanted",
+      "session": 583,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**De-risk before building.** For a known-multi-session construction, a focused parallel",
+      "session": 583,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "`lp (fun _:\u2115=>\u2102) 2` is a ready complete \u2102-Hilbert space (instances in",
+      "session": 583,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "lp (fun _:\u2115=>\u2102) 2"
+      ]
+    },
+    {
+      "description": "`domain := Submodule.span \u2102 (Set.range (fun i => lp.single 2 i 1))` + `lp.hasSum_single`",
+      "session": 583,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "domain := Submodule.span \u2102 (Set.range (fun i => lp.single 2 i 1))",
+        "lp.hasSum_single"
+      ]
+    },
+    {
+      "description": "The diagonal `toFun` must be hand-built (no Mathlib `lp` diagonal-multiplication map);",
+      "session": 583,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "toFun",
+        "lp"
+      ]
     }
   ],
   "successful_strategies": [
@@ -20446,6 +20490,16 @@
       "type": "strategy",
       "context": "582",
       "description": "iteration 2: wire s581's bounded-class Stone theorem to a CONCRETE non-scalar Hermitian operator \u2014 the tight-binding Hamiltonian. IsSelfAdjoint H.toCLM already proved locally; expose it + add tightBinding exists_global_isometry. A real condensed-matter model gets unconditional U(s)=e^{isH}."
+    },
+    {
+      "type": "strategy",
+      "context": "session_583",
+      "description": "session 583: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "583",
+      "description": "unbounded-frontier recon verdict: a concrete unbounded diagonal operator on lp\u00b2(\u2115) IS cleanly buildable (~300 LOC, no axiom/sorry). Density crux SOLVED by Mathlib lp.hasSum_single (finite-support truncations converge \u2014 NOT the spectral theorem). Real crux moved to the orbit norm bound \u2016D\u207fx\u2016\u2264M\u207f\u2016x\u2016 (~"
     }
   ],
   "effectiveness": [
@@ -24832,10 +24886,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2537,
+    "journal_insights": 2543,
     "successful_attempts": 304,
     "failed_attempts": 34,
-    "activity_events": 26,
+    "activity_events": 28,
     "effectiveness_scored": 291
   },
   "by_module": {

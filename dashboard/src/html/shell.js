@@ -5532,6 +5532,13 @@ function toggleProofStories(pill) {
   if (pop.classList.contains('open')) { closeProofStories(); return; }
   pop.classList.add('open');
   if (pill) pill.setAttribute('aria-expanded', 'true');
+  // Dim the busy header behind a scrim so the menu floats clearly (s583).
+  if (!document.getElementById('proof-stories-scrim')) {
+    var scrim = document.createElement('div');
+    scrim.className = 'proof-stories-scrim';
+    scrim.id = 'proof-stories-scrim';
+    document.body.appendChild(scrim);
+  }
   function dismiss(ev) {
     // The pill's own onclick handles toggling; ignore clicks on it here so we
     // don't immediately re-close what the pill just opened.
@@ -5553,6 +5560,8 @@ function closeProofStories() {
   var pill = document.getElementById('proof-stories-pill');
   if (pop) pop.classList.remove('open');
   if (pill) pill.setAttribute('aria-expanded', 'false');
+  var scrim = document.getElementById('proof-stories-scrim');
+  if (scrim) scrim.remove();
   if (window._psDismiss) { document.removeEventListener('click', window._psDismiss); window._psDismiss = null; }
   if (window._psEsc) { document.removeEventListener('keydown', window._psEsc); window._psEsc = null; }
 }

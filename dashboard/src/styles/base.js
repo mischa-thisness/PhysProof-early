@@ -56,8 +56,12 @@ body {
 .proof-stories-pill:hover, .proof-stories-pill[aria-expanded="true"] { background: color-mix(in srgb, var(--amber) 12%, transparent); border-color: color-mix(in srgb, var(--amber) 60%, transparent); }
 .proof-stories-pill .ps-caret { font-size: 8px; transition: transform .15s ease; }
 .proof-stories-pill[aria-expanded="true"] .ps-caret { transform: rotate(180deg); }
-.proof-stories-popover { display: none; position: absolute; top: calc(100% + 6px); left: 0; z-index: 60; min-width: 190px; background: var(--bg1); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--modal-shadow); padding: 5px 0; }
+.proof-stories-popover { display: none; position: absolute; top: calc(100% + 6px); left: 0; z-index: 160; min-width: 190px; background: var(--bg2); border: 1px solid var(--border3); border-radius: 8px; box-shadow: 0 14px 44px rgba(0,0,0,0.8); padding: 5px 0; }
 .proof-stories-popover.open { display: block; }
+/* Scrim behind the open popover so it reads as a floating menu over the dense
+   header instead of colliding with the subtitle/stat readouts (s583). Sits
+   below the popover (160) and below the story modals (.modal-overlay = 200). */
+.proof-stories-scrim { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 150; }
 .proof-story-link { display: block; padding: 7px 14px; font-size: 11px; font-weight: 600; color: var(--amber); text-decoration: none; white-space: nowrap; }
 .proof-story-link:hover, .proof-story-link:focus { background: var(--bg2); outline: none; }
 .pp-subtitle { font-size: 11px; color: var(--text4); margin-top: 0px; }

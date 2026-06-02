@@ -282,7 +282,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-02T15:56:52-06:00 -->
+<!-- Last updated: 2026-06-02T17:32:07-06:00 -->
 
 ## Current Project State
 
@@ -312,15 +312,15 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       582 sessions
+       583 sessions
 
 ### Next Priority
 ### Previous predictions
-- s581 predicted: "the next concrete instance is an unbounded diagonal/number operator;
-  consider wiring the bounded theorem to TightBinding." The TightBinding wiring is done
-  this session; the unbounded build remains.
+- s582 predicted the unbounded diagonal as the next target and flagged the lp-density
+  question as the crux. Confirmed the target; the density question is now *answered*
+  (solved by Mathlib), and the crux relocated to the orbit norm bound.
 
 ### Predictions for next session
-- Begin the **unbounded diagonal operator on `lp 2`** (or a Fock number operator): define
-  the `UnboundedOperator` with domain = finitely-supported / `Σλₖ²|xₖ|² < ∞`, prove
-  `domain_dense`, symmetry from real `λₖ`, and
+- Execute `memory/project_unbounded_diagonal_build_plan.md`: build the unbounded diagonal
+  operator on `lp²(ℕ)` in a new `DiagonalOperator.lean` (import AnalyticVector + l2Space; add
+  to PhysProof.
