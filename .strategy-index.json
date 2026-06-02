@@ -1,5 +1,5 @@
 {
-  "generated": "2026-05-31T14:16:41.616199",
+  "generated": "2026-06-02T15:09:01.332853",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -17793,6 +17793,108 @@
         "\u2016Complex.I * (s:\u2102)\u2016 = |s|",
         "norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs"
       ]
+    },
+    {
+      "description": "**Worked: recon-before-effort, again.** The 4-agent workflow surfaced (a) that",
+      "session": 581,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: the detector earned its keep on first run.** Its pre-nolint-respect dry-run",
+      "session": 581,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't dodge: the `LE.le \u2192 Nat.le` whnf trap.** First fire-test, `n \u2264 n` did NOT",
+      "session": 581,
+      "heading": "What worked",
+      "sorry_refs": [
+        "LE.le \u2192 Nat.le",
+        "n \u2264 n"
+      ]
+    },
+    {
+      "description": "**Namespace shadow:** `IsSelfAdjoint` inside `namespace UnboundedOperator` resolves to",
+      "session": 581,
+      "heading": "What worked",
+      "sorry_refs": [
+        "IsSelfAdjoint",
+        "namespace UnboundedOperator"
+      ]
+    },
+    {
+      "description": "**Bounded-operator entire orbit.** For `f : H \u2192L[\u2102] H`, `seq n = (f^n) x` with the",
+      "session": 581,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "f : H \u2192L[\u2102] H",
+        "seq n = (f^n) x"
+      ]
+    },
+    {
+      "description": "**Check syntactic invariants pre-`whnf`.** When a structural check keys on a generic",
+      "session": 581,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "whnf"
+      ]
+    },
+    {
+      "description": "**Honesty-as-type-discipline, applied to a found bug.** The s579 \"vacuous \u2192 genuine\"",
+      "session": 581,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "`AnalyticOrbit` is *user-supplied* orbit data (fields `seq`/`radius`/`series_summable`),",
+      "session": 581,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "AnalyticOrbit",
+        "seq",
+        "radius",
+        "series_summable"
+      ]
+    },
+    {
+      "description": "`ofContinuousLinearMap f` has `domain := \u22a4`, `toFun := f.toLinearMap \u2218\u2097 (\u22a4).subtype`,",
+      "session": 581,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "ofContinuousLinearMap f",
+        "domain := \u22a4",
+        "toFun := f.toLinearMap \u2218\u2097 (\u22a4).subtype"
+      ]
+    },
+    {
+      "description": "`pow_succ'` (`a^(n+1) = a * a^n`) + `ContinuousLinearMap.mul_apply` ((a*b)x = a(bx))",
+      "session": 581,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "pow_succ'",
+        "a^(n+1) = a * a^n",
+        "ContinuousLinearMap.mul_apply"
+      ]
+    },
+    {
+      "description": "`Summable.of_nonneg_of_le (hg) (hgf) (hf)` proves the *smaller* `g` from a dominating",
+      "session": 581,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Summable.of_nonneg_of_le (hg) (hgf) (hf)",
+        "g"
+      ]
+    },
+    {
+      "description": "`reflexiveArgs?` must run before `whnf`; arg layouts differ per relation",
+      "session": 581,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "reflexiveArgs?",
+        "whnf"
+      ]
     }
   ],
   "successful_strategies": [
@@ -20250,6 +20352,41 @@
       "type": "pattern",
       "context": "candidateU_global",
       "description": "Reusable: 'name the gate in the type'. When a capstone is conditional on an open hypothesis that is easy to mis-state, (1) define the precise predicate, (2) prove Dense(domain)<->predicate, (3) restate the capstone behind it, (4) prove the boundary instance + a concrete discharge. The type then pins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_581",
+      "description": "session 581: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "581",
+      "description": "fanning out 4 Opus recon agents: (A) Stone/AnalyticVector machinery types + concrete-operator requirements, (B) repo inventory of diagonal/number/bounded operators for an explicit-entire-vectors discharge of c>0 density, (C) exact vacuity-detector A1-gap spec, (D) empirical sweep for non-True vacuou"
+    },
+    {
+      "type": "discovery",
+      "context": "581",
+      "description": "recon verdict: reuse existing ofContinuousLinearMap (Basic.lean:280); add boundedOrbit (seq=f\u207fx, \u2016f\u207fx\u2016\u2264\u2016f\u2016\u207f\u2016x\u2016 \u2192 entire) \u2192 HasDenseUniformAnalyticVectorsAbove for the WHOLE bounded self-adjoint class. Generalizes the T=0 instance; elementary, no spectral theorem."
+    },
+    {
+      "type": "discovery",
+      "context": "581",
+      "description": "vacuity A1-gap is ~80% built: assert_not_vacuous (Util/AssertNotVacuous.lean) already guards True/\u2203_,True at compile time. Honest gap = extend isVacuous with reflexive relations (x=x, x\u2264x) + trivial-witness \u2203. Validation set: agent D found 4 live HolographicEntropy vacuities (harder semantic class, "
+    },
+    {
+      "type": "strategy",
+      "context": "581",
+      "description": "Track 2: close the vacuity A1-gap (recommended 3x). It's ~80% built \u2014 assert_not_vacuous already guards True/\u2203_,True at compile time. Extending isVacuous with reflexive-relation detection (a=a, n\u2264n, S\u2286S; syntactic not defeq so 1+1=2 stays safe) + guarded trivial-witness \u2203. Mirroring into detect-vacu"
+    },
+    {
+      "type": "discovery",
+      "context": "581",
+      "description": "new reflexive-relation detector found 2 REAL vacuity bugs the existing detectors missed: CA_deterministic (CellularAutomata.lean:183) states 'evolve config n = evolve config n' (rfl tautology under a determinism name); clebschGordan_dim_check (SU2Irreps.lean:365) states '(j1+1)(j2+1)=(j1+1)(j2+1)'. "
+    },
+    {
+      "type": "pattern",
+      "context": "581",
+      "description": "structural checks that key on a generic head (LE.le, Dvd.dvd) must run BEFORE whnf \u2014 whnf unfolds the class projection to the concrete impl (n\u2264n \u2192 Nat.le n n), dodging the generic pattern. Eq/Iff/HEq survive whnf (not projections)."
     }
   ],
   "effectiveness": [
@@ -24636,10 +24773,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2519,
+    "journal_insights": 2531,
     "successful_attempts": 304,
     "failed_attempts": 34,
-    "activity_events": 17,
+    "activity_events": 24,
     "effectiveness_scored": 291
   },
   "by_module": {

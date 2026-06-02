@@ -1,0 +1,41 @@
+{
+  "tabBar": {
+    "count": 5,
+    "labels": [
+      "Graph",
+      "Live",
+      "Journals",
+      "Heartbeats",
+      "More"
+    ],
+    "navs": [
+      "graph",
+      "live",
+      "journals",
+      "heartbeats",
+      "tab-more-toggle"
+    ]
+  },
+  "heartbeats": {
+    "bodyClass": "mobile-view-heartbeats",
+    "feed": "hidden",
+    "journal": "hidden",
+    "heartbeats": "shown",
+    "active": "live"
+  },
+  "journals": {
+    "bodyClass": "mobile-view-journals",
+    "feed": "hidden",
+    "journal": "shown",
+    "heartbeats": "hidden",
+    "active": "journals"
+  },
+  "moreMenu": {
+    "present": true,
+    "actions": [
+      "search",
+      "theme"
+    ],
+    "itemCount": 12
+  }
+}

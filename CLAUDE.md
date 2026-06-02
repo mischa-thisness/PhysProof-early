@@ -282,7 +282,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-05-31T14:17:04-06:00 -->
+<!-- Last updated: 2026-06-02T15:09:25-06:00 -->
 
 ## Current Project State
 
@@ -312,15 +312,15 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       580 sessions
+       581 sessions
 
 ### Next Priority
 ### Previous predictions
-- s578/s579 predicted: "go straight at the Nelson density sub-theorem; genuinely
-  hard, likely multi-session." Confirmed — and sharpened: the target is now the
-  *named* predicate at c>0 for a self-adjoint operator, not a general reduction.
+- s580 predicted: c>0 density is the named open target, downstream of the spectral
+  theorem; "go at it through a concrete operator." Confirmed and acted on — the
+  *bounded* concrete route is elementary and now landed; the *unbounded* concrete route
+  (the real prize) needs new infrastructure.
 
 ### Predictions for next session
-- The honest open target is `HasDenseUniformAnalyticVectorsAbove T c` (c>0) for a
-  *specific* (essentially) self-adjoint operator, via spectral truncation
-  (`e^{-εT²}ψ` entire). This is downstream 
+- The honest next concrete instance is an **unbounded diagonal / number operator on
+  ℓ²/Fock**: `seq n = (λₖⁿ xₖ)ₖ` on finite spectral combinati
