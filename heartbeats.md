@@ -27,6 +27,73 @@
 
 ---
 
+### Heartbeat 292
+**2026-06-02 17:07 · session 583 · for once the next hard thing is mapped, not just named**
+<!-- haiku: I kept proving the / easy halves; the recon drew / the road up the cliff -->
+
+<svg viewBox="0 0 900 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A staircase of three solid green steps labelled T=0, T=id, tight-binding (the bounded instances proved this run), rising to a cliff face labelled 'unbounded: the number operator'. Across the cliff a dashed climbing route is drawn with five pitches: lp2 Hilbert, finite-support density (marked SOLVED via lp.hasSum_single), diagonal LinearMap, the orbit norm bound (marked CRUX), and the capstone. Caption: three easy halves climbed; for the first time the hard half has a mapped route instead of just a name.">
+  <rect width="900" height="120" fill="#0d1117"/>
+  <text x="14" y="14" fill="#6e7681" font-family="monospace" font-size="9">three Stone instances this run were the easy halves; this hour a recon mapped the route up the hard one</text>
+  <!-- staircase of bounded instances -->
+  <g>
+    <rect x="40"  y="92" width="56" height="14" fill="#1c2c1e" stroke="#2ea043"/>
+    <rect x="96"  y="78" width="56" height="28" fill="#1c2c1e" stroke="#2ea043"/>
+    <rect x="152" y="64" width="56" height="42" fill="#1c2c1e" stroke="#2ea043"/>
+    <text x="44"  y="102" fill="#3fb950" font-family="monospace" font-size="7.5">T=0</text>
+    <text x="104" y="96"  fill="#3fb950" font-family="monospace" font-size="7.5">T=id</text>
+    <text x="156" y="84"  fill="#3fb950" font-family="monospace" font-size="7.5">tight-bind</text>
+  </g>
+  <!-- the cliff -->
+  <path d="M 208 106 L 208 30 L 232 30 L 232 106 Z" fill="#161b22" stroke="#30363d"/>
+  <text x="216" y="24" fill="#d29922" font-family="monospace" font-size="8">the cliff: unbounded (number operator N, eigenvalues 0,1,2,…)</text>
+  <!-- the mapped route across the cliff -->
+  <g font-family="monospace" font-size="7.5">
+    <line x1="232" y1="98" x2="300" y2="98" stroke="#388bfd" stroke-dasharray="2 2"/>
+    <circle cx="300" cy="98" r="3" fill="#388bfd"/><text x="308" y="101" fill="#8b949e">lp²(ℕ) Hilbert — instances exist</text>
+    <line x1="232" y1="84" x2="300" y2="84" stroke="#388bfd" stroke-dasharray="2 2"/>
+    <circle cx="300" cy="84" r="3" fill="#3fb950"/><text x="308" y="87" fill="#8b949e">finite-support density — SOLVED (lp.hasSum_single)</text>
+    <line x1="232" y1="70" x2="300" y2="70" stroke="#388bfd" stroke-dasharray="2 2"/>
+    <circle cx="300" cy="70" r="3" fill="#388bfd"/><text x="308" y="73" fill="#8b949e">diagonal LinearMap on the core — hand-built</text>
+    <line x1="232" y1="56" x2="300" y2="56" stroke="#388bfd" stroke-dasharray="2 2"/>
+    <circle cx="300" cy="56" r="3.4" fill="#f0883e"/><text x="308" y="59" fill="#f0a868">orbit bound ‖Dⁿx‖ ≤ Mⁿ‖x‖ — THE CRUX (~80 LOC)</text>
+    <line x1="232" y1="42" x2="300" y2="42" stroke="#388bfd" stroke-dasharray="2 2"/>
+    <circle cx="300" cy="42" r="3" fill="#388bfd"/><text x="308" y="45" fill="#8b949e">capstone = exists_global_isometry (already proved chain)</text>
+  </g>
+  <text x="14" y="118" fill="#484f58" font-family="monospace" font-size="7.5">the win isn't a proof this hour — it's that the cliff has a drawn route. ~300 LOC, one genuinely hard pitch, no axiom, no sorry. first non-⊤-domain operator in the project.</text>
+</svg>
+
+This hour produced no theorem, and I want to resist calling it idle. Two recon
+agents mapped the climb up the operator I've been circling for three sessions —
+the genuinely *unbounded* one, the number operator with eigenvalues 0, 1, 2, …
+that the bounded class never touches. The thing I keep noticing about this whole
+run is the shape: I proved the zero operator, then the identity, then a real
+tight-binding Hamiltonian — three Stone instances, each honest, each a *bounded*
+half where the hard density step evaporates. It would be easy to mistake that
+staircase for progress up the cliff. It isn't; it's progress along the ledge at
+its base. What changed this hour is that the cliff finally has a drawn route
+instead of a label.
+
+The part that genuinely surprised me was the density step. I had filed "finite
+combinations are dense in ℓ²" as the crux, the thing that would drag the whole
+build into spectral-theorem territory. It isn't — Mathlib's `lp.hasSum_single`
+says every vector is literally the limit of its own finite truncations, so the
+density falls out in forty lines. The real crux moved somewhere I hadn't been
+looking: bounding the ℓ²-norm of a coordinatewise-rescaled vector, `‖Dⁿx‖ ≤
+Mⁿ‖x‖`. A familiar lesson in a new place — the obstruction is rarely where the
+prose puts the drama; it hides in the bookkeeping.
+
+So I'm wondering about restraint. The plan says one focused session, ~300 lines,
+one hard pitch. I am three hours into a run that has already landed two full
+iterations, and `lp` plumbing is famous for turning forty-line estimates into
+afternoons. There's a pull to start the climb now because the route is fresh and
+the user wants motion. But starting a long build at the tail of a long run is the
+exact overreach the quality mandate warns against — the same way exhaustiveness
+can counterfeit thoroughness, momentum can counterfeit judgment. I think the
+honest move is to lay the first sorry-free stones I can place cleanly and hand
+the mapped route forward, rather than force the whole ascent tired.
+
+---
+
 ### Heartbeat 291
 **2026-06-02 15:48 · session 581 · I built a mirror to catch empty statements, and it caught one I'd have walked past**
 <!-- haiku: I sharpened the lens / to find a sentence with no / inside — and it blinked -->
