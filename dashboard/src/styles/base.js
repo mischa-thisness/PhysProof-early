@@ -855,6 +855,14 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   .pp-stats, .pp-stats-bar { gap: 5px !important; margin-left: 0 !important; margin-top: 5px !important; align-items: stretch !important; flex-wrap: wrap !important; overflow-x: visible !important; }
   .pp-stats-extra, .pp-stats-extra.expanded { gap: 5px !important; }
   .pp-stat { align-items: center !important; gap: 4px; white-space: nowrap; min-width: 0; }
+  /* Mobile: collapse the header to JUST the proved count + the "more" toggle — the
+     header was eating too much vertical room. Hide every OTHER primary chip (the work /
+     pillars / empirical / axioms — i.e. any .pp-stat-clickable after the first) until
+     "more" is tapped. The toggle flips .pp-stats-extra to .expanded, which (via :has)
+     also reveals these primary chips alongside the physics/integrity/narrative groups.
+     (s584c — user request) */
+  .pp-stats > .pp-stat-clickable ~ .pp-stat-clickable { display: none; }
+  .pp-stats:has(.pp-stats-extra.expanded) > .pp-stat-clickable ~ .pp-stat-clickable { display: inline-flex; }
   /* Compact pills (s584b): the user found the 44px-tall pills too bulky. Keep the
      bounded/readable pill look but drop the WCAG 44px floor + heavy padding so each
      chip is ~24px tall and several pack per row. These are secondary info chips that

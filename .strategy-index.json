@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-03T07:47:26.212566",
+  "generated": "2026-06-03T08:02:49.413592",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -18374,6 +18374,40 @@
       "session": 593,
       "heading": "Proof patterns discovered",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked:** the transport is pure graph-chasing. `(e\u2096, \u03bb\u2096 e\u2096)` is in `D`'s graph",
+      "session": 594,
+      "heading": "What worked",
+      "sorry_refs": [
+        "(e\u2096, \u03bb\u2096 e\u2096)",
+        "D"
+      ]
+    },
+    {
+      "description": "**Worked:** idempotence and \"closed \u21d2 own closure\" fall straight out of `ext` +",
+      "session": 594,
+      "heading": "What worked",
+      "sorry_refs": [
+        "ext"
+      ]
+    },
+    {
+      "description": "**Didn't (lint):** one `show` that changed the goal \u2192 `change` (the recurring nit).",
+      "session": 594,
+      "heading": "What worked",
+      "sorry_refs": [
+        "show",
+        "change"
+      ]
+    },
+    {
+      "description": "**Eigenvectors ride the extension for free.** An eigen-pair `(x, \u03bbx)` of an",
+      "session": 594,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "(x, \u03bbx)"
+      ]
     }
   ],
   "successful_strategies": [
@@ -20953,6 +20987,11 @@
       "type": "discovery",
       "context": "593",
       "description": "Honest footprint split confirmed: the iff + forward direction are axiom-free [propext,choice,Quot.sound]; only the CONCRETE numberOperator_closure_isSelfAdjoint carries nelson_axiom (inherited from the operator's ess-self-adjointness). The general theory is clean; the specific physics invokes the on"
+    },
+    {
+      "type": "strategy",
+      "context": "session_594",
+      "description": "session 594: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -25354,10 +25393,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2596,
+    "journal_insights": 2600,
     "successful_attempts": 305,
     "failed_attempts": 34,
-    "activity_events": 40,
+    "activity_events": 41,
     "effectiveness_scored": 292
   },
   "by_module": {

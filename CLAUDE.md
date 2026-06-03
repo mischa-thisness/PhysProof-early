@@ -282,7 +282,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-03T07:47:50-06:00 -->
+<!-- Last updated: 2026-06-03T08:03:13-06:00 -->
 
 ## Current Project State
 
@@ -312,13 +312,13 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       593 sessions
+       594 sessions
 
 ### Next Priority
-- **The full spectrum** `σ(D̄) = closure{λₖ}`: build the bounded resolvent
-  `(D̄ − z)⁻¹` (diagonal `1/(λₖ − z)`, norm `≤ 1/dist(z, {λₖ})`) for
-  `z ∉ closure{λₖ}`, and combine with `σₚ(D) = {λₖ}` (s588). This is the headline
-  the whole arc has been approaching.
-- **Uniqueness of the self-adjoint extension**: `IsEssSelfAdjoint` ⇒ the
-  self-adjoint extension is unique (a corollary of the minimality identity proved
-  here).
+- **Axiom-free closability of `diagOp`** (coordinate-convergence on the diagonal
+  graph) — would lift the Nelson dependency off the point-spectrum transport.
+- **`D̄`'s maximal domain** `{x : Σλₖ²|xₖ|² < ∞}` and **the bounded resolvent**
+  `(D̄ − z)⁻¹` for `z ∉ closure{λₖ}` — the remaining half of the full spectrum.
+- **Uniqueness of the self-adjoint extension** — once adjoint-antitone
+  (`A ⊆ B ⇒ B* ⊆ A*`) is built, `IsEssSelfAdjoint ⇒ unique self-adjoint extension`
+  follows from s592/s593's 

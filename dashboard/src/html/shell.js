@@ -241,45 +241,7 @@ const HTML_BODY = `
 
 <div class="itfrombit-tooltip" id="itfrombit-tooltip">
   <button class="tooltip-close" id="itfrombit-close" aria-label="Close">&times;</button>
-  <h3>The Living Proof: It from Bit in Action</h3>
-  <svg viewBox="0 0 480 280" width="460" height="270" xmlns="http://www.w3.org/2000/svg" style="font-family:inherit">
-    <defs>
-      <marker id="ifb-arrow" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--amber)"/></marker>
-    </defs>
-    <!-- Central loop: three layers -->
-    <circle cx="240" cy="140" r="100" fill="none" stroke="var(--border3)" stroke-width="1" stroke-dasharray="4 3" opacity="0.5"/>
-    <circle cx="240" cy="140" r="65" fill="none" stroke="var(--border3)" stroke-width="1" stroke-dasharray="3 4" opacity="0.4"/>
-    <circle cx="240" cy="140" r="30" fill="none" stroke="var(--amber)" stroke-width="1.5" opacity="0.6"/>
-    <!-- Layer labels -->
-    <text x="240" y="30" text-anchor="middle" fill="var(--text3)" font-size="8" font-weight="600" letter-spacing="0.5">LAYER 3: PHYSICS</text>
-    <text x="240" y="68" text-anchor="middle" fill="var(--text3)" font-size="8" font-weight="600" letter-spacing="0.5">LAYER 2: INFORMATION</text>
-    <text x="240" y="135" text-anchor="middle" fill="var(--amber)" font-size="9" font-weight="700">LAYER 1</text>
-    <text x="240" y="148" text-anchor="middle" fill="var(--amber)" font-size="8">COMPUTATION</text>
-    <!-- Three nodes on the outer ring -->
-    <circle cx="140" cy="100" r="18" fill="color-mix(in srgb, var(--bg2) 90%, transparent)" stroke="var(--green)" stroke-width="1.5"/>
-    <text x="140" y="97" text-anchor="middle" fill="var(--green)" font-size="7" font-weight="600">Yang</text>
-    <text x="140" y="107" text-anchor="middle" fill="var(--green)" font-size="7" font-weight="600">Mills</text>
-    <circle cx="340" cy="100" r="18" fill="color-mix(in srgb, var(--bg2) 90%, transparent)" stroke="var(--purple)" stroke-width="1.5"/>
-    <text x="340" y="97" text-anchor="middle" fill="var(--purple)" font-size="7" font-weight="600">Spectral</text>
-    <text x="340" y="107" text-anchor="middle" fill="var(--purple)" font-size="7" font-weight="600">Bridge</text>
-    <circle cx="240" cy="248" r="18" fill="color-mix(in srgb, var(--bg2) 90%, transparent)" stroke="var(--red)" stroke-width="1.5"/>
-    <text x="240" y="245" text-anchor="middle" fill="var(--red)" font-size="7" font-weight="600">BF Gap</text>
-    <text x="240" y="255" text-anchor="middle" fill="var(--red)" font-size="7" font-weight="600">Detector</text>
-    <!-- Arrows connecting the three -->
-    <path d="M158,108 Q240,80 322,100" fill="none" stroke="var(--amber)" stroke-width="1.2" marker-end="url(#ifb-arrow)" opacity="0.7"/>
-    <path d="M340,118 Q310,200 258,242" fill="none" stroke="var(--amber)" stroke-width="1.2" marker-end="url(#ifb-arrow)" opacity="0.7"/>
-    <path d="M222,242 Q170,200 140,118" fill="none" stroke="var(--amber)" stroke-width="1.2" marker-end="url(#ifb-arrow)" opacity="0.7"/>
-    <!-- Arrow labels -->
-    <text x="240" y="88" text-anchor="middle" fill="var(--text3)" font-size="6.5">mass gap &#x394; &gt; 0</text>
-    <text x="315" y="185" text-anchor="middle" fill="var(--text3)" font-size="6.5" transform="rotate(60,315,185)">spectral thm</text>
-    <text x="165" y="185" text-anchor="middle" fill="var(--text3)" font-size="6.5" transform="rotate(-60,165,185)">Turing complete</text>
-    <!-- Center: bootstrap symbol -->
-    <text x="240" y="164" text-anchor="middle" fill="var(--amber)" font-size="16" opacity="0.6">&#x221E;</text>
-  </svg>
-  <div class="ifb-section"><strong>1. Every session is a measurement.</strong> The orchestrator observes the sorry-db (superposition), spawns agents (branching), and collapses results (decoherence). Each proved sorry is an irreversible bit.</div>
-  <div class="ifb-section"><strong>2. The spectral gap narrows.</strong> As blockers fall, cascades unblock. The "energy" required to prove the next sorry decreases. Proof velocity accelerates &mdash; exactly as a physical system approaching a phase transition.</div>
-  <div class="ifb-section"><strong>3. The bootstrap tightens.</strong> Each proved sorry completes the chain from "BF is Turing-complete" through "the kernel is simulable" to "Yang-Mills has a mass gap." The project IS the computation it describes.</div>
-  <div class="ifb-section"><strong>4. The Landauer cost is real.</strong> Every <code>lake build</code> dissipates heat. The energy cost of type-checking PhysProof IS bounded by the Bekenstein bound. This is the content of the proved <code>landauer_bridge</code> theorem.</div>
+  <div id="itfrombit-content"></div>
 </div>
 
 <div id="wheeler-essay-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
