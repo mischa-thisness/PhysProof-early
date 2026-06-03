@@ -5526,19 +5526,32 @@ function initMobileMenu() {
 // outside-click idiom from the bottom-tab "More" menu. Document-level listeners
 // are attached only while the popover is open and removed on close, so this
 // adds no per-render listener leak (cf. the addEventListener NOTE in this file).
+// Anchor the fixed-position popover just below the pill, clamped to the
+// viewport so it never spills off the right/bottom edge (s584). Fixed
+// positioning is what lets the menu escape the header's overflow:hidden clip.
+function positionProofStories(pill) {
+  var pop = document.getElementById('proof-stories-popover');
+  if (!pop || !pill) return;
+  var r = pill.getBoundingClientRect();
+  var menuW = pop.offsetWidth || 190;
+  var menuH = pop.offsetHeight || 0;
+  var left = r.left;
+  if (left + menuW > window.innerWidth - 8) left = Math.max(8, window.innerWidth - 8 - menuW);
+  var top = r.bottom + 6;
+  // If it would run off the bottom, drop the gap; max-height/scroll handles
+  // the rest. (Won't normally trigger — the pill sits high in the header.)
+  if (menuH && top + menuH > window.innerHeight - 8) top = Math.max(8, r.bottom + 2);
+  pop.style.left = left + 'px';
+  pop.style.top = top + 'px';
+}
+
 function toggleProofStories(pill) {
   var pop = document.getElementById('proof-stories-popover');
   if (!pop) return;
   if (pop.classList.contains('open')) { closeProofStories(); return; }
   pop.classList.add('open');
   if (pill) pill.setAttribute('aria-expanded', 'true');
-  // Dim the busy header behind a scrim so the menu floats clearly (s583).
-  if (!document.getElementById('proof-stories-scrim')) {
-    var scrim = document.createElement('div');
-    scrim.className = 'proof-stories-scrim';
-    scrim.id = 'proof-stories-scrim';
-    document.body.appendChild(scrim);
-  }
+  positionProofStories(pill);
   function dismiss(ev) {
     // The pill's own onclick handles toggling; ignore clicks on it here so we
     // don't immediately re-close what the pill just opened.
@@ -5546,12 +5559,15 @@ function toggleProofStories(pill) {
     closeProofStories();
   }
   function escDismiss(ev) { if (ev.key === 'Escape') closeProofStories(); }
+  function reposition() { positionProofStories(pill); }
   window._psDismiss = dismiss;
   window._psEsc = escDismiss;
+  window._psReposition = reposition;
   // Defer so the opening click doesn't trip the dismiss handler.
   setTimeout(function() {
     document.addEventListener('click', dismiss);
     document.addEventListener('keydown', escDismiss);
+    window.addEventListener('resize', reposition);
   }, 0);
 }
 
@@ -5560,10 +5576,9 @@ function closeProofStories() {
   var pill = document.getElementById('proof-stories-pill');
   if (pop) pop.classList.remove('open');
   if (pill) pill.setAttribute('aria-expanded', 'false');
-  var scrim = document.getElementById('proof-stories-scrim');
-  if (scrim) scrim.remove();
   if (window._psDismiss) { document.removeEventListener('click', window._psDismiss); window._psDismiss = null; }
   if (window._psEsc) { document.removeEventListener('keydown', window._psEsc); window._psEsc = null; }
+  if (window._psReposition) { window.removeEventListener('resize', window._psReposition); window._psReposition = null; }
 }
 
 function renderHeaderHtml(navHtml) {
