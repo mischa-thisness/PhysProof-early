@@ -282,7 +282,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-02T17:32:07-06:00 -->
+<!-- Last updated: 2026-06-02T19:00:41-06:00 -->
 
 ## Current Project State
 
@@ -312,15 +312,18 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       583 sessions
+       584 sessions
 
 ### Next Priority
 ### Previous predictions
-- s582 predicted the unbounded diagonal as the next target and flagged the lp-density
-  question as the crux. Confirmed the target; the density question is now *answered*
-  (solved by Mathlib), and the crux relocated to the orbit norm bound.
+
+s583 predicted the unbounded diagonal as the next target, with the orbit norm
+bound `‖Dⁿx‖≤Mⁿ‖x‖` as the relocated crux (density already solved by Mathlib).
+**Confirmed and executed in full this session.** The crux was indeed the norm
+bound, and indeed `lp.norm_mono` was the lever (as scouted). Built sorry-free,
+axiom-clean, first-try on the hard step.
 
 ### Predictions for next session
-- Execute `memory/project_unbounded_diagonal_build_plan.md`: build the unbounded diagonal
-  operator on `lp²(ℕ)` in a new `DiagonalOperator.lean` (import AnalyticVector + l2Space; add
-  to PhysProof.
+
+- **Generalize the diagonal to a Hilbert-basis multiplication operator**, or
+  build

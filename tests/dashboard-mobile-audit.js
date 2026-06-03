@@ -223,6 +223,69 @@ const MEASURE_FN = (viewportW, TAP_MIN, FONT_MIN) => {
   };
 };
 
+// Vertical-scroll-health probe. Runs in the browser context.
+//
+// The dashboard uses a fixed-frame shell: html / body / #app-shell are
+// overflow:hidden and #content is the *designated* scroll container on phone
+// (#content { overflow-y:auto }). A tab view "can't scroll" when an
+// intermediate wrapper (e.g. .live-container { height:100%; overflow:hidden })
+// is exactly #content's height and clips the real content, so #content has
+// nothing to scroll. This probe finds that directly:
+//   - is #content actually scrollable (scrollHeight > clientHeight)?
+//   - which clipping ancestors (overflowY hidden/clip) hide overflowing
+//     content the user cannot reach? (the scroll trap)
+const SCROLL_FN = () => {
+  const content = document.getElementById('content');
+  const se = document.scrollingElement || document.documentElement;
+  const docScrollable = se.scrollHeight > se.clientHeight + 2;
+
+  let contentScrollable = false, contentOverflow = 0, contentClientH = 0, contentScrollH = 0;
+  if (content) {
+    contentClientH = content.clientHeight;
+    contentScrollH = content.scrollHeight;
+    contentScrollable = contentScrollH > contentClientH + 2;
+    contentOverflow = contentScrollH - contentClientH;
+  }
+
+  // Clip traps: visible elements whose computed overflowY hides/clips, while
+  // their own content is meaningfully taller than their box. That content is
+  // unreachable by scrolling — the signature of the "can't scroll" bug.
+  const traps = [];
+  const scope = content || document.body;
+  for (const el of scope.querySelectorAll('*')) {
+    const s = getComputedStyle(el);
+    if (s.display === 'none' || s.visibility === 'hidden') continue;
+    const oy = s.overflowY;
+    if (oy !== 'hidden' && oy !== 'clip') continue;
+    const clipped = el.scrollHeight - el.clientHeight;
+    if (clipped > 8 && el.clientHeight > 0) {
+      const id = el.id ? '#' + el.id : '';
+      const cls = (el.className && typeof el.className === 'string')
+        ? '.' + el.className.trim().split(/\s+/).slice(0, 2).join('.') : '';
+      traps.push({
+        sel: (el.tagName.toLowerCase() + id + cls).slice(0, 50),
+        clippedPx: Math.round(clipped),
+        boxH: Math.round(el.clientHeight),
+      });
+    }
+  }
+  traps.sort((a, b) => b.clippedPx - a.clippedPx);
+
+  // "Trapped" = the visible content overflows the viewport but #content can't
+  // scroll to reveal it. That's the user-facing failure.
+  const trapped = !contentScrollable && traps.length > 0 && traps[0].clippedPx > 40;
+
+  return {
+    docScrollable,
+    contentScrollable,
+    contentOverflow: Math.round(contentOverflow),
+    contentClientH: Math.round(contentClientH),
+    contentScrollH: Math.round(contentScrollH),
+    trapped,
+    traps: traps.slice(0, 8),
+  };
+};
+
 // ---------------------------------------------------------------------------
 // Main
 // ---------------------------------------------------------------------------
@@ -275,7 +338,7 @@ const MEASURE_FN = (viewportW, TAP_MIN, FONT_MIN) => {
         page.on('pageerror', e => pageErrors.push(e.message.slice(0, 120)));
 
         const url = `${baseUrl}${route}`;
-        let measure = null, shot = null, err = null;
+        let measure = null, shot = null, err = null, scroll = null, subviews = [];
         try {
           await page.goto(url, { waitUntil: 'networkidle2', timeout: 45000 }).catch(async () => {
             // networkidle2 can hang on long-poll feeds; fall back to domcontentloaded
@@ -283,11 +346,33 @@ const MEASURE_FN = (viewportW, TAP_MIN, FONT_MIN) => {
           });
           await new Promise(r => setTimeout(r, 4500)); // client-side render + data fetch
           measure = await page.evaluate(MEASURE_FN, width, TAP_MIN, FONT_MIN);
+          scroll = await page.evaluate(SCROLL_FN);
           const file = `${slug(route)}__${width}.png`;
           shot = path.join(outDir, file);
           await page.screenshot({ path: shot, fullPage: true }).catch(async () => {
             await page.screenshot({ path: shot, fullPage: false });
           });
+
+          // Drive the phone bottom-tab bar (Graph / Live / Journals / Heartbeats /
+          // More) and re-probe scroll per sub-view. This reproduces the exact
+          // "tap a tab, can't scroll" report — the sub-views share one .live-container
+          // and toggle via body.mobile-view-* classes, so each must be checked.
+          if (isPhone) {
+            const tabCount = await page.$$eval('.bottom-tab-item', els => els.length).catch(() => 0);
+            for (let ti = 0; ti < tabCount; ti++) {
+              try {
+                const label = await page.$$eval('.bottom-tab-item',
+                  (els, i) => (els[i] && els[i].textContent || '').trim().slice(0, 16), ti);
+                await page.$$eval('.bottom-tab-item', (els, i) => { if (els[i]) els[i].click(); }, ti);
+                await new Promise(r => setTimeout(r, 900));
+                const sp = await page.evaluate(SCROLL_FN);
+                const slabel = (label || ('tab' + ti)).replace(/[^a-z0-9]/gi, '').toLowerCase() || ('tab' + ti);
+                const sfile = `${slug(route)}__${width}__${slabel}.png`;
+                await page.screenshot({ path: path.join(outDir, sfile), fullPage: true }).catch(() => {});
+                subviews.push({ tab: label, ...sp, screenshot: path.relative(__dirname, path.join(outDir, sfile)) });
+              } catch { /* best-effort per tab */ }
+            }
+          }
         } catch (e) {
           err = e.message.slice(0, 160);
         }
@@ -297,10 +382,17 @@ const MEASURE_FN = (viewportW, TAP_MIN, FONT_MIN) => {
           pageErrors: pageErrors.slice(0, 5),
           error: err,
           ...(measure || {}),
+          scroll,
+          subviews,
         };
         report.results.push(entry);
+        const trapNote = scroll && scroll.trapped
+          ? `SCROLL-TRAPPED(${scroll.traps[0] ? scroll.traps[0].sel + ' clips ' + scroll.traps[0].clippedPx + 'px' : '?'})`
+          : (scroll ? `scroll=${scroll.contentScrollable ? 'ok' : 'none'}` : '');
+        const subTrapped = subviews.filter(s => s.trapped).map(s => (s.tab || '?'));
+        const subNote = subTrapped.length ? `subviews-trapped[${subTrapped.join(',')}]` : '';
         const tag = err ? `ERROR ${err}` :
-          `overflow=${measure.overflowPx}px tap<44=${measure.tapTooSmallCount} tinyFont=${measure.tinyFontsCount}(min ${measure.minFontPx}) ${measure.blank ? 'BLANK' : ''}`;
+          `overflow=${measure.overflowPx}px tap<44=${measure.tapTooSmallCount} tinyFont=${measure.tinyFontsCount}(min ${measure.minFontPx}) ${trapNote} ${subNote} ${measure.blank ? 'BLANK' : ''}`;
         console.log(`  ${route} @${width}  ${tag}`);
         await page.close();
       }
@@ -317,15 +409,18 @@ const MEASURE_FN = (viewportW, TAP_MIN, FONT_MIN) => {
     for (const r of report.results) {
       if (r.error) continue;
       const k = r.route;
-      byRoute[k] = byRoute[k] || { overflow: 0, tap: 0, tiny: 0, minFont: 99, blankW: [] };
+      byRoute[k] = byRoute[k] || { overflow: 0, tap: 0, tiny: 0, minFont: 99, blankW: [], trapped: new Set() };
       byRoute[k].overflow = Math.max(byRoute[k].overflow, r.overflowPx || 0);
       byRoute[k].tap = Math.max(byRoute[k].tap, r.tapTooSmallCount || 0);
       byRoute[k].tiny = Math.max(byRoute[k].tiny, r.tinyFontsCount || 0);
       if (r.minFontPx != null) byRoute[k].minFont = Math.min(byRoute[k].minFont, r.minFontPx);
       if (r.blank) byRoute[k].blankW.push(r.width);
+      if (r.scroll && r.scroll.trapped) byRoute[k].trapped.add('view@' + r.width);
+      (r.subviews || []).forEach(sv => { if (sv.trapped) byRoute[k].trapped.add((sv.tab || 'tab') + '@' + r.width); });
     }
     for (const [route, s] of Object.entries(byRoute)) {
       const flags = [];
+      if (s.trapped.size) flags.push(`SCROLL-TRAPPED{${[...s.trapped].join(',')}}`);
       if (s.overflow > 1) flags.push(`OVERFLOW ${s.overflow}px`);
       if (s.tap > 0) flags.push(`${s.tap} small-tap`);
       if (s.tiny > 0) flags.push(`${s.tiny} tiny-font(min ${s.minFont}px)`);

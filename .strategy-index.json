@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-02T17:31:43.696423",
+  "generated": "2026-06-02T19:00:17.677859",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -17988,6 +17988,64 @@
         "toFun",
         "lp"
       ]
+    },
+    {
+      "description": "**Worked.** Skeleton-first: writing the full file with real structural bodies",
+      "session": 584,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked.** `lp.norm_mono` (the s583-recon's named lever) collapsed the feared",
+      "session": 584,
+      "heading": "What worked",
+      "sorry_refs": [
+        "lp.norm_mono"
+      ]
+    },
+    {
+      "description": "**Didn't (minor friction, all resolved).** Four Lean-specific snags:",
+      "session": 584,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*noncomputable* lp instance errors \"mark noncomputable\" \u2014 drop the sanity",
+      "session": 584,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Per-vector entirety on a finite-support core.** An unbounded operator has",
+      "session": 584,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "*no* global `\u2016T\u207f\u2016 \u2264 M\u207f` bound, but on the finite-support domain each vector's",
+      "session": 584,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "\u2016T\u207f\u2016 \u2264 M\u207f"
+      ]
+    },
+    {
+      "description": "**`lp.norm_mono` + finite-support case-split.** To bound an \u2113\u00b2 norm by a",
+      "session": 584,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "lp.norm_mono"
+      ]
+    },
+    {
+      "description": "**Construct `lp` elements via the subtype.** `lp E p` membership *is* `Mem\u2113p f p`",
+      "session": 584,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "lp",
+        "lp E p",
+        "Mem\u2113p f p"
+      ]
     }
   ],
   "successful_strategies": [
@@ -20500,6 +20558,31 @@
       "type": "discovery",
       "context": "583",
       "description": "unbounded-frontier recon verdict: a concrete unbounded diagonal operator on lp\u00b2(\u2115) IS cleanly buildable (~300 LOC, no axiom/sorry). Density crux SOLVED by Mathlib lp.hasSum_single (finite-support truncations converge \u2014 NOT the spectral theorem). Real crux moved to the orbit norm bound \u2016D\u207fx\u2016\u2264M\u207f\u2016x\u2016 (~"
+    },
+    {
+      "type": "strategy",
+      "context": "session_584",
+      "description": "session 584: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "DiagonalOperator",
+      "description": "Objective: build the first genuinely-unbounded concrete operator (diagonal D on lp2(N), e.g. number op lambda n=n), prove HasDenseUniformAnalyticVectorsAbove D c + symmetry, fire exists_global_isometry_of_dense_uniform_analytic. Mirror the s581 bounded trio. ~300 LOC, no axiom/sorry. Hard step: orbi"
+    },
+    {
+      "type": "discovery",
+      "context": "DiagonalOperator",
+      "description": "API fully de-risked: lp.norm_mono (lpSpace.lean:624, pointwise norm-le => norm-le) collapses the orbit norm bound to a pointwise check \u2014 the feared hard step is ~30 LOC. lp membership IS Mem\u2113p (construct via subtype), lp.ext reduces eq to coeFn-eq, finite-support => Mem\u2113p via (mem\u2113p_zero hfin).of_ex"
+    },
+    {
+      "type": "discovery",
+      "context": "DiagonalOperator",
+      "description": "the hard step landed first-try: orbit norm bound \u2016D\u207fx\u2016\u2264M\u207f\u2016x\u2016 proved via lp.norm_mono + finite-support case split, series_summable mirrors the bounded class verbatim. The s583 recon was exactly right \u2014 lp.norm_mono is the lever. 1 sorry left (uniform-analytic density)."
+    },
+    {
+      "type": "pattern",
+      "context": "DiagonalOperator",
+      "description": "Reusable: per-vector entirety on a finite-support core. An unbounded operator has no global \u2016T\u207f\u2016\u2264M\u207f bound, but on the finite-support domain each vector's support is a fixed finite set, so M=1+\u03a3_{k\u2208supp}|\u03bb\u2096| dominates FOR THAT VECTOR. Entirety recovered per-vector though it fails globally \u2014 the hones"
     }
   ],
   "effectiveness": [
@@ -24886,10 +24969,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2543,
+    "journal_insights": 2551,
     "successful_attempts": 304,
     "failed_attempts": 34,
-    "activity_events": 28,
+    "activity_events": 33,
     "effectiveness_scored": 291
   },
   "by_module": {

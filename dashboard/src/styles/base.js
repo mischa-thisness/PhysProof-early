@@ -842,34 +842,46 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   /* Hide nav links, search, and nav bar on phone — bottom tab bar replaces them */
   .pp-header-nav { display: none !important; }
 
-  /* Stats: smaller, tighter, less margin, allow wrap for expanded extras.
-     Deliberate two-axis spacing on phone (audit s580 HDR): a tight column-gap
-     keeps chips compact across a row; a larger row-gap gives wrapped rows clear
-     breathing room so the stack reads as even bands rather than a cramped blob. */
-  .pp-stats, .pp-stats-bar { gap: 8px 6px !important; margin-left: 0 !important; margin-top: 2px !important; font-size: 12px; flex-wrap: wrap !important; overflow-x: visible !important; }
-  .pp-stats-extra { gap: 8px 6px !important; }
-  /* Tidy the header dividers on phone (audit s580 HDR). The header-grid stacks
-     three rows: [title + (hidden) nav] · honest-count banner · stats. Give the
-     grid a clean 8px rhythm and draw exactly ONE hairline under the title block;
-     the honest banner keeps its own subtle bordered-chip box (full width here),
-     so the result reads as evenly-spaced bands instead of mixed stray lines. */
-  .pp-header-grid { gap: 8px !important; }
-  .pp-header-row { border-bottom: 1px solid var(--border); padding-bottom: 6px; }
-  .honest-banner { margin-top: 0 !important; width: 100%; box-sizing: border-box; }
-  .pp-stat-value { font-size: 12px !important; }
-  /* Readability floor (audit s579 TYPO-01/HDR-01/HDR-02): the flagship honest-count
-     label and its inline qualifier spans ("(trust-weighted)", "(breakdown)", "/ analyzed")
-     must clear the ~10px floor on phone. A stylesheet !important here also beats the
-     inline font-size:8px on those child spans, so desktop (no phone media) stays 8px. */
-  .pp-stat-label { font-size: 10px !important; }
+  /* Header stat chips → bounded, centered, comfortable pills (audit s584 HDR-STATS).
+     The phone header used to drop the "|" separators yet keep a per-chip dotted
+     underline, so the metrics read as a run-on row of numbers sitting above stray
+     dotted rules, with large dead gaps from invisible 44px baseline-aligned boxes.
+     Each chip is now a self-contained tappable pill (subtle border + fill + radius),
+     content vertically centered so the 44px tap height reads as a real button, and
+     the value stays dominant over its uppercase label. Desktop is untouched — every
+     rule here is phone-only. (Dead rules .pp-header-grid / .pp-header-row /
+     .honest-banner removed: never emitted by renderHeader()/renderStats(); the
+     .pp-header-row hairline was the phantom behind the stray-line confusion.) */
+  .pp-stats, .pp-stats-bar { gap: 8px !important; margin-left: 0 !important; margin-top: 6px !important; align-items: stretch !important; flex-wrap: wrap !important; overflow-x: visible !important; }
+  .pp-stats-extra, .pp-stats-extra.expanded { gap: 8px !important; }
+  .pp-stat { align-items: center !important; gap: 5px; white-space: nowrap; min-width: 0; }
+  .pp-stat-clickable {
+    display: inline-flex; align-items: center;
+    min-height: 44px; box-sizing: border-box;
+    padding: 6px 11px; margin: 0;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-bottom: 1px solid var(--border) !important; /* override the desktop dotted underline */
+    border-radius: 10px;
+  }
+  .pp-stat-clickable:active { background: color-mix(in srgb, var(--amber) 12%, var(--bg2)); border-color: color-mix(in srgb, var(--amber) 55%, transparent); }
+  /* The flagship proved chip carries an inline progress bar and the longest text,
+     so allow its contents to wrap to a second line inside the pill rather than
+     forcing one nowrap row that could overflow narrow (320px) phones. */
+  .pp-stat-clickable:has(.pp-progress) { flex-wrap: wrap; white-space: normal; row-gap: 4px; }
+  /* Value dominant, label subordinate. The label + its inline qualifier spans keep the
+     s579 ~10px readability floor (a stylesheet !important also beats the inline 8px on
+     those child spans, so desktop stays 8px). */
+  .pp-stat-value { font-size: 14px !important; line-height: 1.1; }
+  .pp-stat-label { font-size: 10px !important; line-height: 1.1; }
   .pp-stat-label span { font-size: 10px !important; }
-  /* Tap-target floor for the clickable header stat chips (audit s579 TYPO-03) */
-  .pp-stat-clickable { min-height: 44px; }
-  .pp-stat-sep { display: none; }
-  /* On phone the expanded drawer is a flex-wrap container, so each group label
-     starts its own full-width band (s581) instead of acting as an inline divider. */
-  .pp-stat-grouplabel { flex-basis: 100%; border-left: none !important; padding: 6px 0 0 !important; margin: 0 !important; font-size: 9px !important; opacity: 0.6; }
-  .pp-progress-bar { width: 40px !important; }
+  .pp-stat-clickable .pp-progress { align-items: center; gap: 6px; }
+  .pp-progress-bar { width: 48px !important; }
+  /* Separators stay gone — the pill borders ARE the separation now. */
+  .pp-stat-sep { display: none !important; }
+  /* Group band labels (physics / integrity / narrative) in the expanded "more" drawer:
+     each starts its own full-width band above its pills — a quiet caption, not a pill. */
+  .pp-stat-grouplabel { flex-basis: 100%; width: 100%; border: none !important; background: none !important; min-height: 0; padding: 8px 2px 0 !important; margin: 4px 0 0 !important; font-size: 9px !important; letter-spacing: 0.11em; opacity: 0.6; cursor: default; }
 
   /* Tooltips: constrain to screen */
   .logo-tooltip, .strachey-tooltip {
@@ -878,8 +890,23 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
     font-size: 10.5px !important;
   }
 
-  /* Content: allow scroll on phone */
-  #content { overflow: visible !important; overflow-y: auto !important; padding: 0 12px; }
+  /* Content: the single phone scroll container. The tab-bar clearance must live
+     HERE (not on body, which is overflow:hidden and never scrolls) and carry
+     !important — renderCurrentView() inline-sets content.style.padding='0 20px'
+     on every render (shell.js), so a non-important padding-bottom is wiped and the
+     last ~52px of content would hide behind the fixed bottom tab bar. (audit s584 SCROLL-01) */
+  #content { overflow: visible !important; overflow-y: auto !important; padding: 0 12px var(--tabbar-h) !important; }
+
+  /* Phone scroll model (audit s584 SCROLL): #content is the ONE scroll container;
+     every inner view wrapper flows naturally so its content stacks into #content's
+     scroll instead of being clipped. The bug was that .live-container { height:100%;
+     overflow:hidden } sat at #content's exact height and clipped the Live / Journals /
+     Heartbeats sub-views, so #content had nothing to scroll (empirically: div.live-container
+     clipped its overflow while #content.scrollHeight == clientHeight). .hb-scroll's inner
+     flex scroller is collapsed to flow inline. */
+  .live-container { height: auto !important; overflow: visible !important; }
+  .graph-list-view { overflow: visible !important; }
+  .hb-scroll { overflow-y: visible !important; flex: 0 0 auto; min-height: 0; }
 
   /* Graph layout: hide sidebar on phone, use drawer instead */
   .right-sidebar { display: none !important; }
@@ -890,11 +917,13 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
      one full-width panel and hides the other two. (audit s580 NAV) */
   .main { display: block !important; grid-template-columns: 1fr !important; gap: 0 !important; height: auto !important; overflow: visible !important; }
   .left-col, .right-col { display: block !important; gap: 0 !important; overflow: visible !important; }
-  .journal-panel, .feed, .heartbeats-panel { max-height: none; }
-  /* The heartbeats panel is flex:1 inside .left-col on desktop; when it is the
-     sole visible panel on phone it must not collapse — give it real height with
-     internal scroll on .hb-scroll. */
-  body.mobile-view-heartbeats .heartbeats-panel { display: flex !important; min-height: 70vh; }
+  /* Panels flow into the page scroll: drop their height caps + inner overflow so
+     they grow to content height and #content scrolls the whole thing (audit s584). */
+  .journal-panel, .feed, .heartbeats-panel { max-height: none; overflow: visible !important; }
+  /* The heartbeats panel is flex:1 inside .left-col on desktop; when it is the sole
+     visible panel on phone it must not collapse on short/loading data — keep the 70vh
+     floor (with !important so the s584 overflow:visible override above can't defeat it). */
+  body.mobile-view-heartbeats .heartbeats-panel { display: flex !important; min-height: 70vh !important; }
 
   /* mobile-view-live → only the feed */
   body.mobile-view-live .journal-panel { display: none !important; }
@@ -926,8 +955,12 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   /* Hide the Proof Stories pill on phone — the hamburger "Essays" menu already
      lists every milestone, so showing it twice is redundant. */
   .proof-stories-wrap { display: none; }
-  .alffa-wrap { margin-top: 0 !important; }
+  /* Keep the wordmark + alffa glyph on one centered line and give the alffa SVG real
+     left separation, so its internal left whitespace can't slide back over the end of
+     "PhysProof". (audit s584 VIS-01) */
+  .alffa-wrap { margin-top: 0 !important; margin-left: 7px !important; flex: 0 0 auto; }
   .alffa-wrap svg { height: 11px !important; }
+  .pp-header h1 { flex-wrap: nowrap !important; align-items: center !important; }
 
   /* Mobile essays menu (top-right hamburger) */
   .mobile-menu-btn {
@@ -988,8 +1021,11 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   /* Logo: smaller on mobile */
   .logo-wrap svg { width: 40px !important; height: 58px !important; }
 
-  /* sr.ht link: reposition */
+  /* sr.ht + README links carry desktop-tuned absolute positions (left:87px / left:132px)
+     that float into dead space beside the 40px phone logo — reset both to inline flow and
+     lift to the 10px legibility floor. (audit s584 VIS-02) */
   a[href*="sr.ht"][style*="position:absolute"] { position: static !important; display: block; font-size: 10px !important; }
+  a[onclick*="loadReadme"] { position: static !important; display: inline-block; font-size: 10px !important; }
 
   /* Hide footer on phone — saves vertical space */
   #footer { display: none !important; }

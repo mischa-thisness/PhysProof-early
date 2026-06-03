@@ -13568,7 +13568,7 @@ function renderSorrysView() {
     + '.sorry-filter-pill{background:var(--bg2);border:1px solid var(--border);color:var(--text2);font-size:10px;padding:3px 8px;border-radius:11px;cursor:pointer;font-family:inherit}'
     + '.sorry-filter-pill.active{background:var(--amber);color:var(--bg);border-color:var(--amber)}'
     + '.sorry-filter-pill:hover{border-color:var(--amber)}'
-    + '@media (max-width:1023px){.sorry-filter-pill{min-height:44px;display:inline-flex;align-items:center;font-size:12px}}'
+    + '@media (max-width:1023px){.sorry-filter-pill{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;font-size:12px}}'
     + '.sorry-card{background:var(--bg1);border:1px solid var(--border);border-left:3px solid var(--text3);border-radius:6px;padding:10px 12px;cursor:pointer;transition:border-color 120ms,transform 120ms}'
     + '.sorry-card:hover{border-color:var(--amber);transform:translateY(-1px)}'
     + '.sorry-card.good-first{border-left-color:var(--green)}'
