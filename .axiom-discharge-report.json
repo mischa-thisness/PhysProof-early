@@ -1,7 +1,7 @@
 {
-  "generated": "2026-06-03T01:00:37.439447+00:00",
+  "generated": "2026-06-03T01:10:59.430269+00:00",
   "total_axioms": 166,
-  "total_findings": 66,
+  "total_findings": 67,
   "findings": [
     {
       "theorem": "simply_connected",
@@ -26,6 +26,14 @@
       "axiom": "cameron_martin_withDensity_axiom",
       "axiom_location": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:783",
       "proof_preview": "cameron_martin_withDensity_axiom \u03bc k"
+    },
+    {
+      "theorem": "diagOp_isEssSelfAdjoint",
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
+      "line": 341,
+      "axiom": "nelson_analytic_vector_ess_self_adjoint_axiom",
+      "axiom_location": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:220",
+      "proof_preview": "nelson_analytic_vector_ess_self_adjoint_axiom (diagOp lam)     (diagOp_isSymmetric lam) (diagOp_hasDenseAnalyticVectors lam)"
     },
     {
       "theorem": "integralBounded_indicatorBdd_tendsto",
