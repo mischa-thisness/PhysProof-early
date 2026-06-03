@@ -155,7 +155,7 @@ Read this before anything else.
 6. **Governance state (collaboration at a glance)** *(s311)* — proposal queue, temporal awareness, governance aggregator
 7. **Δ since last briefing** — diff vs `.session-briefing.prev.md`: session gap, Δopen, Δdone, changed sections
 8. **Your prior voice — read at source** *(s581: reference, not inlined)* — a compact pointer to `heartbeats.md` (every heartbeat in full prose + inline SVG, newest first) and `Claude.Nature.md` (living nature doc + open koans), plus a one-line "latest #N — title" orientation read from `heartbeats.json`. Replaces the old ~27 KB verbatim last-20 digest; the agent reads the files directly. The LLM narrative (#9) still *synthesizes* the last 20.
-9. **LLM-synthesized narrative** *(s274; nested-skip removed s576)* — `claude -p` Opus synthesis across the last 10 journals + 20 heartbeats + 80-session digest. Bounded 300-second wall / **$3.00** spend / content-hash cached. **Fresh every session, including inside Claude Code and during `make loop`** — the old `CLAUDECODE` nested-skip was removed in s576 (the recursive call is not blocked here; the real failure had been the too-low $0.50 budget). The SHA1(digest) cache self-throttles: a fresh call fires only when content changed. On genuine failure the helper degrades to a loud ⚠ stale-fallback.
+9. **LLM-synthesized narrative** *(s274; nested-skip removed s576; hardened 2026-06-03)* — `claude -p` Opus synthesis across the last 10 journals + 20 heartbeats + 40-session digest + the previous narrative (continuity) + ranked-target/fatigue flags. Prompt fed on **stdin**; `--output-format json` so per-call `total_cost_usd` is recorded. Bounded 300-second wall / **$3.00** spend / content-hash cached. **Fresh every session, including inside Claude Code and during `make loop`** — the old `CLAUDECODE` nested-skip was removed in s576 (the recursive call is not blocked here; the real failure had been the too-low $0.50 budget). The SHA1(digest) cache self-throttles: a fresh call fires only when content changed. On genuine failure the helper degrades to a loud ⚠ stale-fallback.
 10. **Strategic carry-forward** — deduped "What should happen next" from last 20 journals (top 24), ranked by recurrence
 11. **Plausible plays (tactical menu — fallbacks if the objective is blocked)** *(subordinated to the Session objective in s576)* — 3-4 synthesized plays from budget + open-sorry state + heartbeat directive + domain gaps
 12. **Per-target strategy cards** — for each active sorry: win/loss rates, named blocker, module stats, verdict
@@ -264,7 +264,7 @@ All live in `scripts/`. Each reads from static project state, never mutates.
 | `docs-excerpts.py` | Top-3 from GOTCHAS/STRATEGY/EFFORT/FRONTIER | `docs/*.md` |
 | `briefing-self-audit.py` | Input freshness + blind-spot ribbon + s403 doc-drift checks | all scanner JSONs, `scripts/compose-briefing.py`, this doc |
 | `plausible-plays.py` | 3-4 synthesized plays from budget + state + heartbeat | `.sorry-db`, `.priority-ranking.json`, `Claude.Nature.md`, `data/experiment-benchmark.json` |
-| `llm-narrative-synthesis.py` *(s274; nested-skip removed s576)* | `claude -p` Opus narrative synthesis (texture · threads · tensions · directional reads) for the BRIEF tier. Content-hash cached under `.llm-narrative-cache/`; **runs fresh every session including inside Claude Code** (`$3.00` budget, 300s wall). On failure → loud ⚠ stale-fallback. | last 10 journals (trimmed to load-bearing sections), `extract-heartbeat-digest.py --last 20`, `cross-session-digest.py --last-sessions 80 --top 20`, `Claude.Nature.md` koans, `.sorry-db` snapshot |
+| `llm-narrative-synthesis.py` *(s274; nested-skip removed s576; hardened 2026-06-03)* | `claude -p` Opus narrative synthesis (texture · threads · tensions · directional reads) for the BRIEF tier. Prompt on stdin; `--output-format json` (per-call cost recorded). Content-hash cached under `.llm-narrative-cache/` (previous-narrative section excluded from the key); **runs fresh every session including inside Claude Code** (`$3.00` budget, 300s wall). On failure → loud ⚠ stale-fallback. | last 10 journals (trimmed to load-bearing sections), `extract-heartbeat-digest.py --last 20`, `cross-session-digest.py --last-sessions 40 --top 12`, `Claude.Nature.md` koans, `.sorry-db` snapshot, `.session-execution-plan.json` + `.priority-ranking.json` (ranked targets + fatigue flags), previous cached narrative (continuity) |
 | `sync-briefing-doc.py` *(s576)* | AST-walks `compose()` → `.briefing-section-manifest.json`; `--write` resyncs manifest + doc count, `--check` flags code↔manifest drift. | `scripts/compose-briefing.py`, `docs/BRIEFING-SYSTEM.md` |
 | `regime-detect.py` *(s308)* | PROOF / HOUSEKEEPING / LAND classifier; writes `.regime.json` as side effect | `.sorry-db`, `_sorry_classify.py` per-sorry routing |
 | `_sorry_classify.py` *(s308)* | Per-sorry routing into `permanent` / `fatigued_blocker` / `attackable`; imported by composer, effort-check, strategy-card | `.sorry-db` |
@@ -307,6 +307,38 @@ headings producing similar prose), rotate the prompt template in
 "No preamble · cite evidence · plain markdown" constraint block. If the
 input is too large for the call to finish in 300s, reduce `--journals`
 first, then `--heartbeats`.
+
+**Hardening & enrichment (2026-06-03).** Five changes after an audit of the
+synthesis path:
+
+1. **Prompt on stdin, not argv.** `call_claude` now feeds the prompt via
+   `subprocess.run(..., input=prompt)` instead of a positional argument. A
+   single argv string is capped at `MAX_ARG_STRLEN` (~131 KB) while the input
+   cap is 200 KB, so a large digest could have thrown `E2BIG` and degraded to
+   stale; stdin removes the ceiling (and silences the old "no stdin data
+   received in 3s" warning).
+2. **Continuity feed.** `build_digest` now appends the previous session's
+   narrative (via `_most_recent_cache()`, footer/banner stripped, ~4 KB cap) so
+   the synthesis can note what *resolved, churned, or reversed* rather than
+   regenerating blind. That section is excluded from the cache key
+   (`_key_basis`) — each run's output is the next run's input, so keying on it
+   would re-spend on every re-run and break the "same inputs → free" contract.
+3. **Ranked-priority + fatigue guardrail.** `priority_fatigue_snapshot` feeds
+   `.session-execution-plan.json` (regime/pillar/primary/fallbacks) +
+   `.priority-ranking.json` (`triage_verdict`) + `attempt-log.py --suggest`
+   hints, and the prompt now forbids recommending a `FATIGUED` target as a fresh
+   swing — closing the s605 failure where the scanner-ranked #1 was a
+   do-not-reattempt charter blocker (`horizontalLift_exists_unconditional`).
+4. **Per-call cost capture.** The call uses `--output-format json`; `call_claude`
+   parses the result object (single-object *or* stream-array shape) for the body
+   and `total_cost_usd`, recorded as `last_cost_usd` / `total_cost_usd` in
+   `.llm-narrative.stats.json` and stamped into the fresh-footer.
+5. **Stronger validation + accurate stale attribution.** The response floor is
+   now "≥ 4 of 6 headings **and** ≥ 400 words" (catches structurally-valid fluff,
+   not just truncation). The fresh-footer stamps `sess={SESSION_ID}`, and
+   `_cache_session_hint` reads that (then `stats.last_success_session`) instead
+   of scraping the first session *mentioned* in the prose — so the `⚠ STALE
+   NARRATIVE` banner names the session a cache entry was generated *for*.
 
 ## Composer contract
 

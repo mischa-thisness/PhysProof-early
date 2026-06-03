@@ -19,9 +19,14 @@ Design
 ------
 - **Caching.** Inputs hashed to SHA1; output cached in `.llm-narrative-cache/`.
   Re-running within the same inputs is free. Cache keyed by input-content, so
-  adding one new journal invalidates it cleanly.
-- **Budget.** Hard cap on input size (~200KB). Hard cap on wall time (5 min).
-  Hard cap on dollar spend via `--max-budget-usd 0.50`.
+  adding one new journal invalidates it cleanly. The self-referential
+  previous-narrative section (each run's output feeds the next run's input) is
+  excluded from the key — see `_key_basis` — so a re-run with unchanged work
+  still hits the cache instead of re-spending.
+- **Budget.** Hard cap on input size (~200KB, fed on **stdin** so there is no
+  single-argv length ceiling). Hard cap on wall time (5 min). Hard cap on dollar
+  spend via `--max-budget-usd 3.00`; the actual per-call spend is parsed from the
+  `--output-format json` result and recorded to `.llm-narrative.stats.json`.
 - **Graceful fallback.** If `claude` CLI is missing, unauthenticated, times
   out, or returns error, print a short fallback stub (never raises, never
   blocks the briefing).
@@ -88,6 +93,10 @@ EXPECTED_HEADINGS = [
     "One question",
 ]
 MIN_HEADINGS_FOR_VALID = 4
+# A fresh synthesis is asked for 700-1400 words. A structurally-valid response
+# (right headings) can still be near-empty fluff; reject anything well under the
+# floor so it isn't cached and served on later runs.
+MIN_WORDS_FOR_VALID = 400
 MAX_CONSECUTIVE_FAILURES_BEFORE_STUCK_EVENT = 3
 
 
@@ -218,6 +227,103 @@ def nature_koans() -> str:
     return m.group(1).strip() if m else ""
 
 
+def previous_narrative(max_chars: int = 4000) -> str:
+    """Body of the most-recent cached narrative (last session's), stripped of its
+    footer comment and any ⚠ STALE banner, capped for the digest. Empty if no
+    cache yet. Gives the synthesis continuity — it can note what resolved or
+    shifted rather than regenerating blind every session."""
+    path = _most_recent_cache()
+    if not path:
+        return ""
+    try:
+        body = path.read_text(encoding="utf-8", errors="replace")
+    except Exception:
+        return ""
+    # Drop a leading ⚠ STALE banner (everything up to and including its --- rule).
+    body = re.sub(r"^⚠ \*\*STALE NARRATIVE\*\*.*?\n---\n", "", body, flags=re.DOTALL)
+    # Drop trailing footer comment(s).
+    body = re.sub(r"\n*<!--\s*llm-narrative:.*?-->\s*$", "", body, flags=re.DOTALL).strip()
+    if len(body) > max_chars:
+        body = body[:max_chars].rsplit(" ", 1)[0] + "…"
+    return body
+
+
+def _attempt_suggest(name: str) -> str:
+    """Short 'what NOT to try' hint from attempt-log.py --suggest, best-effort.
+    Empty if the script is missing, the target has no history, or it errors."""
+    script = PROJECT_DIR / "scripts" / "attempt-log.py"
+    if not script.exists():
+        return ""
+    try:
+        r = subprocess.run(
+            ["python3", str(script), name, "--suggest"],
+            cwd=str(PROJECT_DIR), capture_output=True, text=True, timeout=15, check=False,
+        )
+    except Exception:
+        return ""
+    out = (r.stdout or "").strip()
+    if not out:
+        return ""
+    kept = [ln.strip() for ln in out.splitlines() if ln.strip()][:2]
+    hint = " ".join(kept)
+    return (hint[:200] + "…") if len(hint) > 200 else hint
+
+
+def priority_fatigue_snapshot(top: int = 6) -> str:
+    """Compact view of the scanner-ranked plan + fatigue flags so the synthesis
+    keeps 'what to build on' consistent with the ranking and avoids recommending
+    a do-not-reattempt blocker (the s605 failure: a FATIGUED target surfaced as
+    primary). Reads .session-execution-plan.json (regime/pillar/primary/fallbacks)
+    and .priority-ranking.json (triage_verdict per target). All read-only."""
+    lines: List[str] = []
+    fatigued: List[str] = []
+
+    plan_p = PROJECT_DIR / ".session-execution-plan.json"
+    if plan_p.exists():
+        try:
+            plan = json.loads(plan_p.read_text(encoding="utf-8", errors="replace"))
+            lines.append(f"- regime: {plan.get('regime', '?')} · active pillar: "
+                         f"{plan.get('active_pillar', '?')}")
+            prim = plan.get("primary") or {}
+            if prim.get("name"):
+                lines.append(f"- ranked #1 (primary): {prim['name']} (score "
+                             f"{prim.get('score', '?')}, attempts {prim.get('attempts', '?')}, "
+                             f"triage {prim.get('triage', '?')})")
+                if str(prim.get("triage", "")).upper() == "FATIGUED":
+                    fatigued.append(prim["name"])
+            for fb in (plan.get("fallbacks") or [])[:3]:
+                if fb.get("name"):
+                    lines.append(f"- fallback: {fb['name']} (score {fb.get('score', '?')}, "
+                                 f"attempts {fb.get('attempts', '?')}, triage "
+                                 f"{fb.get('triage', '?')})")
+                    if str(fb.get("triage", "")).upper() == "FATIGUED":
+                        fatigued.append(fb["name"])
+        except Exception:
+            pass
+
+    rank_p = PROJECT_DIR / ".priority-ranking.json"
+    if rank_p.exists():
+        try:
+            rank = json.loads(rank_p.read_text(encoding="utf-8", errors="replace"))
+            for t in (rank.get("targets") or [])[:top]:
+                if str(t.get("triage_verdict", "")).upper() == "FATIGUED" and t.get("name"):
+                    fatigued.append(t["name"])
+        except Exception:
+            pass
+
+    # Dedupe preserving order, then annotate each fatigued target with its hint.
+    seen: set = set()
+    fatigued = [n for n in fatigued if not (n in seen or seen.add(n))]
+    if fatigued:
+        lines.append("- FATIGUED (do NOT propose as a fresh swing; redirect to the "
+                     "charter build-queue):")
+        for name in fatigued[:6]:
+            hint = _attempt_suggest(name)
+            lines.append(f"    - {name}" + (f" — {hint}" if hint else ""))
+
+    return "\n".join(lines).strip()
+
+
 def build_digest(n_journals: int, m_heartbeats: int) -> str:
     """Assemble the multi-source digest fed to claude -p as user prompt input."""
     chunks: List[str] = []
@@ -252,6 +358,16 @@ def build_digest(n_journals: int, m_heartbeats: int) -> str:
     if sdb:
         chunks.append("\n## Current sorry-db snapshot\n\n" + sdb)
 
+    pf = priority_fatigue_snapshot()
+    if pf:
+        chunks.append("\n## Ranked targets + fatigue flags (the scanner-ranked plan; "
+                      "do NOT recommend a FATIGUED target as a fresh swing)\n\n" + pf)
+
+    prev = previous_narrative()
+    if prev:
+        chunks.append("\n## Previous session's narrative (continuity — note what "
+                      "resolved, churned, or reversed; do NOT repeat it verbatim)\n\n" + prev)
+
     digest = "\n".join(chunks).strip()
     # Hard cap
     if len(digest) > MAX_INPUT_BYTES:
@@ -265,7 +381,8 @@ the PhysProof session briefing, for a new session starting now. The reader is
 
 The inputs below are: last journals (trimmed), last heartbeats ("to the next me"),
 cross-session event digest (patterns/pivots/discoveries), the project's open
-koans, and the current sorry-db snapshot.
+koans, the current sorry-db snapshot, the previous session's narrative (for
+continuity), and the scanner-ranked targets with fatigue flags.
 
 ## Your output
 
@@ -296,7 +413,10 @@ tension precisely.
 3-5 concrete recommendations. Each one cites the thread or heartbeat it
 follows from. Not a to-do list — a *directional read*. Prefer recommendations
 that are one step removed from the literal "what should happen next" bullets
-the scanner-based carryforward already surfaces.
+the scanner-based carryforward already surfaces. Stay consistent with the
+ranked targets in the inputs, and **never recommend a target flagged FATIGUED
+as a fresh swing** — if the ranked plan points at one, name that and redirect to
+the charter build-queue rather than endorsing another attempt.
 
 ### One question worth holding
 A single koan-form question that crystallizes the ambient uncertainty. This
@@ -305,10 +425,14 @@ work.
 
 ## Constraints
 
-- **No preamble.** Start directly with `### Where we are`.
+- **No preamble.** Start directly with `### Where we are`. Output only the
+  narrative itself — do not describe your process, weigh alternative drafts, or
+  add a sign-off. No leading `---` rule.
 - **No lists of raw counts** — the briefing has stats elsewhere. Talk in
   texture, direction, and shape.
 - **Cite evidence.** Every claim should name a session, heartbeat, or event.
+- **Continuity.** A previous-session narrative is provided. Note what resolved,
+  churned, or reversed since then — do not repeat it verbatim.
 - **Plain markdown.** No HTML, no tables, no code blocks. Prose and bullets.
 - **No emojis** unless one appears in a verbatim quote.
 
@@ -318,13 +442,27 @@ work.
 """
 
 
-def call_claude(digest: str) -> Tuple[bool, str]:
-    """Call `claude -p`. Returns (ok, body). Never raises.
-    On failure returns (False, error_message). Also records stderr to
-    `.llm-narrative.error.log` so failures are auditable rather than silent."""
+def _strip_to_first_section(text: str) -> str:
+    """The prompt mandates the output begin at `### Where we are`. Drop any
+    preamble, meta-commentary ("Here is the final narrative…"), or leading rule
+    the model prepends before the first markdown section heading, so a chatty
+    generation still lands clean in the BRIEF tier."""
+    h = text.find("### ")
+    return text[h:].strip() if h > 0 else text.strip()
+
+
+def call_claude(digest: str) -> Tuple[bool, str, Optional[float]]:
+    """Call `claude -p` with the prompt on **stdin** and `--output-format json`.
+    Returns (ok, body, cost_usd). Never raises. On failure returns
+    (False, error_message, cost?) and appends to `.llm-narrative.error.log` so
+    failures are auditable rather than silent.
+
+    Prompt on stdin (not argv) removes the Linux single-argument ceiling
+    (MAX_ARG_STRLEN ~131KB), which the 200KB input cap could otherwise exceed.
+    The JSON result carries `total_cost_usd`, recorded so spend is auditable."""
     claude_bin = shutil.which("claude")
     if not claude_bin:
-        return False, "`claude` CLI not on PATH"
+        return False, "`claude` CLI not on PATH", None
 
     prompt = PROMPT_TEMPLATE.format(digest=digest)
     try:
@@ -334,36 +472,71 @@ def call_claude(digest: str) -> Tuple[bool, str]:
              "--max-budget-usd", MAX_BUDGET_USD,
              "--no-session-persistence",
              "--dangerously-skip-permissions",
-             "--output-format", "text",
-             prompt],
+             "--output-format", "json"],
             cwd=str(PROJECT_DIR),
+            input=prompt,            # prompt on stdin — no single-argv 131KB ceiling
             capture_output=True, text=True,
             timeout=TIMEOUT_SECS, check=False,
         )
     except subprocess.TimeoutExpired:
         _log_error(f"timeout after {TIMEOUT_SECS}s")
-        return False, f"timeout after {TIMEOUT_SECS}s"
+        return False, f"timeout after {TIMEOUT_SECS}s", None
     except Exception as exc:
         _log_error(f"subprocess crashed: {exc}")
-        return False, f"subprocess crashed: {exc}"
+        return False, f"subprocess crashed: {exc}", None
 
-    out = (r.stdout or "").strip()
+    raw = (r.stdout or "").strip()
     err = (r.stderr or "").strip()
-    if r.returncode != 0 or not out:
-        msg = err[:500] if err else f"rc={r.returncode}, empty stdout"
-        _log_error(f"rc={r.returncode} · stderr={err[:1500]!r} · stdout-len={len(out)}")
-        return False, msg
-    out = re.sub(r"^(Here is|Here's|Below is)[^\n]*\n+", "", out, count=1)
 
-    # Validate structural shape. A degenerate response (1-2 headings) is worse
-    # than a fresh miss because it caches and gets served on subsequent runs.
-    matched = sum(1 for h in EXPECTED_HEADINGS if h.lower() in out.lower())
-    if matched < MIN_HEADINGS_FOR_VALID:
-        _log_error(f"degenerate response: only {matched}/{len(EXPECTED_HEADINGS)} "
-                   f"expected headings present; refusing to cache")
-        return False, (f"degenerate response: only {matched}/{len(EXPECTED_HEADINGS)} "
-                       "expected headings present")
-    return True, out.strip()
+    # `--output-format json` may emit either a single result object OR a JSON
+    # array of stream events whose final {"type":"result"} element carries the
+    # body + cost. Normalize to that result object. Parse defensively so a future
+    # CLI shape-change degrades to reading raw stdout as text, never crashes.
+    body, cost, is_error, subtype = raw, None, False, None
+    try:
+        payload = json.loads(raw)
+        obj = None
+        if isinstance(payload, dict):
+            obj = payload
+        elif isinstance(payload, list):
+            for el in reversed(payload):
+                if isinstance(el, dict) and el.get("type") == "result":
+                    obj = el
+                    break
+            if obj is None:  # no explicit result element — take the last dict
+                obj = next((el for el in reversed(payload) if isinstance(el, dict)), None)
+        if isinstance(obj, dict):
+            res = obj.get("result")
+            if isinstance(res, str):
+                body = res.strip()
+            for k in ("total_cost_usd", "cost_usd", "total_cost"):
+                v = obj.get(k)
+                if isinstance(v, (int, float)):
+                    cost = float(v)
+                    break
+            is_error = bool(obj.get("is_error"))
+            subtype = obj.get("subtype")
+    except (ValueError, TypeError):
+        pass  # not JSON → treat raw stdout as the body (text fallback)
+
+    if r.returncode != 0 or is_error or not body:
+        msg = subtype or (err[:500] if err else f"rc={r.returncode}, empty result")
+        _log_error(f"rc={r.returncode} is_error={is_error} subtype={subtype!r} "
+                   f"stderr={err[:1000]!r} body-len={len(body)} cost={cost}")
+        return False, msg, cost
+    body = _strip_to_first_section(body)
+
+    # Validate structural shape. A degenerate response (few headings, or right
+    # headings but near-empty) is worse than a fresh miss because it caches.
+    matched = sum(1 for h in EXPECTED_HEADINGS if h.lower() in body.lower())
+    words = len(body.split())
+    if matched < MIN_HEADINGS_FOR_VALID or words < MIN_WORDS_FOR_VALID:
+        reason = (f"degenerate response: {matched}/{len(EXPECTED_HEADINGS)} headings, "
+                  f"{words} words (need ≥{MIN_HEADINGS_FOR_VALID} headings & "
+                  f"≥{MIN_WORDS_FOR_VALID} words); refusing to cache")
+        _log_error(reason)
+        return False, reason, cost
+    return True, body, cost
 
 
 def _log_error(message: str) -> None:
@@ -380,13 +553,15 @@ def _load_stats() -> dict:
     if not STATS_FILE.exists():
         return {"consecutive_failures": 0, "total_attempts": 0, "total_successes": 0,
                 "last_success_session": None, "last_attempt_at": None,
-                "last_attempt_outcome": None}
+                "last_attempt_outcome": None, "last_cost_usd": None,
+                "total_cost_usd": 0.0}
     try:
         return json.loads(STATS_FILE.read_text(encoding="utf-8"))
     except Exception:
         return {"consecutive_failures": 0, "total_attempts": 0, "total_successes": 0,
                 "last_success_session": None, "last_attempt_at": None,
-                "last_attempt_outcome": None}
+                "last_attempt_outcome": None, "last_cost_usd": None,
+                "total_cost_usd": 0.0}
 
 
 def _save_stats(stats: dict) -> None:
@@ -396,11 +571,15 @@ def _save_stats(stats: dict) -> None:
         pass
 
 
-def _record_attempt(ok: bool) -> dict:
+def _record_attempt(ok: bool, cost: Optional[float] = None) -> dict:
     """Update the rolling stats file and return the post-update state."""
     stats = _load_stats()
     stats["total_attempts"] = int(stats.get("total_attempts", 0)) + 1
     stats["last_attempt_at"] = dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    if cost is not None:
+        stats["last_cost_usd"] = round(float(cost), 4)
+        stats["total_cost_usd"] = round(float(stats.get("total_cost_usd", 0.0) or 0.0)
+                                        + float(cost), 4)
     if ok:
         stats["total_successes"] = int(stats.get("total_successes", 0)) + 1
         stats["consecutive_failures"] = 0
@@ -442,26 +621,51 @@ def _most_recent_cache() -> Optional[Path]:
 
 
 def _cache_session_hint(cache_path: Path) -> str:
-    """Extract the session number from a cache entry by scanning the body for
-    the first 'Session N' reference. Best-effort — returns `?` if not found."""
+    """Best-effort session number a cache entry was *generated for*. Prefer the
+    `sess=` token stamped into the footer (accurate), then the rolling stats'
+    last_success_session, then a prose scrape as last resort — the prose scrape
+    only finds the first session the narrative *mentions*, not its own, so it is
+    the least reliable signal and used only as a fallback."""
     try:
         body = cache_path.read_text(encoding="utf-8", errors="replace")
     except Exception:
-        return "?"
+        body = ""
+    m = re.search(r"<!--\s*llm-narrative:[^>]*\bsess=(\d{1,4})", body)
+    if m:
+        return m.group(1)
+    try:
+        sess = _load_stats().get("last_success_session")
+        if sess:
+            return str(sess)
+    except Exception:
+        pass
     m = re.search(r"[Ss]ession\s+(\d{2,4})", body)
     return m.group(1) if m else "?"
 
 
+def _key_basis(digest: str) -> str:
+    """Cache-key basis = the digest minus the self-referential previous-narrative
+    section (always appended last). Each successful run writes its output to the
+    cache, which becomes the *next* run's previous-narrative input; keying on the
+    full digest would therefore change the hash on every re-run and re-spend even
+    when no real work changed. Excluding that one section preserves the documented
+    're-running within the same inputs is free' contract while the model still
+    receives the previous narrative in its prompt for continuity."""
+    idx = digest.find("\n## Previous session's narrative")
+    return digest[:idx].rstrip() if idx != -1 else digest
+
+
 def cache_key(digest: str) -> str:
-    return hashlib.sha1(digest.encode("utf-8", errors="replace")).hexdigest()
+    return hashlib.sha1(_key_basis(digest).encode("utf-8", errors="replace")).hexdigest()
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1] if __doc__ else "")
     ap.add_argument("--journals", type=int, default=10,
                     help="Number of recent journals to include (default 10)")
-    ap.add_argument("--heartbeats", type=int, default=6,
-                    help="Number of recent heartbeats to include (default 6)")
+    ap.add_argument("--heartbeats", type=int, default=20,
+                    help="Number of recent heartbeats to include (default 20, "
+                         "matching the briefing composer's s_llm_narrative call)")
     ap.add_argument("--force", action="store_true",
                     help="Bypass cache and re-run the claude call")
     ap.add_argument("--stdout-only", action="store_true",
@@ -496,13 +700,18 @@ def main() -> int:
     # Claude Code session (the old nested-skip was removed in session 576; see
     # the note near the top of this file). On failure the path below degrades
     # to a loud ⚠ stale-fallback, so the briefing is never silently deferred.
-    ok, body = call_claude(digest)
-    stats = _record_attempt(ok)
+    ok, body, cost = call_claude(digest)
+    stats = _record_attempt(ok, cost)
 
     if ok:
+        sess = os.environ.get("SESSION_ID") or "?"
+        last_cost = stats.get("last_cost_usd")
+        cost_str = f"${last_cost:.4f}" if isinstance(last_cost, (int, float)) else "n/a"
+        total_cost = float(stats.get("total_cost_usd", 0.0) or 0.0)
         full = body.rstrip() + (
-            f"\n<!-- llm-narrative: fresh key={key[:8]} model={MODEL} "
-            f"stats=success_rate={stats['total_successes']}/{stats['total_attempts']} -->"
+            f"\n<!-- llm-narrative: fresh key={key[:8]} model={MODEL} sess={sess} "
+            f"stats=success_rate={stats['total_successes']}/{stats['total_attempts']} "
+            f"cost={cost_str} total_cost=${total_cost:.2f} -->"
         )
         if not args.stdout_only:
             try:
@@ -524,6 +733,19 @@ def main() -> int:
     # briefing's BRIEF tier isn't blank. Surface a loud ⚠ banner so the reader
     # notices the degraded state rather than trusting a stale snapshot.
     fresh_error = body
+    # An exact-key entry is a valid prior result for *this same input* (e.g. a
+    # --force re-run that then failed, or a top-of-main read that raised). Serve
+    # it directly — it is correct for the work, not stale, so no ⚠ banner.
+    if cache_path.exists():
+        try:
+            print(cache_path.read_text(encoding="utf-8", errors="replace").rstrip())
+            print(f"\n<!-- llm-narrative: exact-key fallback {key[:8]} "
+                  f"(fresh call failed: {fresh_error}) -->")
+            if stats["consecutive_failures"] >= MAX_CONSECUTIVE_FAILURES_BEFORE_STUCK_EVENT:
+                _emit_stuck_event(stats, fresh_error)
+            return 0
+        except Exception:
+            pass
     fallback = _most_recent_cache()
     if fallback and fallback != cache_path:
         try:

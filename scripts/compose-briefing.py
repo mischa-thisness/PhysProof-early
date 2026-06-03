@@ -849,7 +849,7 @@ def s_llm_narrative() -> str:
     a one-shot synthesis that the scanner-based helpers can't produce
     (thematic threads, accelerating vs decelerating, unresolved tensions).
     Cached by input-content hash. Degrades gracefully if `claude` CLI is
-    unavailable. Budget: 5min wall, $0.50 spend cap (see script)."""
+    unavailable. Budget: 5min wall, $3.00 spend cap (see script)."""
     return run_helper(
         "llm-narrative-synthesis.py",
         "--journals", "10",
