@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-03T08:28:51.276551",
+  "generated": "2026-06-03T08:37:56.452550",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -18473,6 +18473,37 @@
       "session": 596,
       "heading": "Proof patterns discovered",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked, first try.** The whole capstone compiled on the first build. The",
+      "session": 597,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked:** `lp.single_smul` (`single i (c\u2022a) = c \u2022 single i a`) is exactly the",
+      "session": 597,
+      "heading": "What worked",
+      "sorry_refs": [
+        "lp.single_smul",
+        "single i (c\u2022a) = c \u2022 single i a"
+      ]
+    },
+    {
+      "description": "**Operator equality from two extension inclusions.** `S = T` for unbounded",
+      "session": 597,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "S = T"
+      ]
+    },
+    {
+      "description": "**A graph closure is a density argument on pairs.** Showing `(x, Tx)` is a graph",
+      "session": 597,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "(x, Tx)"
+      ]
     }
   ],
   "successful_strategies": [
@@ -21072,6 +21103,11 @@
       "type": "strategy",
       "context": "session_596",
       "description": "session 596: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_597",
+      "description": "session 597: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -25473,10 +25509,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2609,
+    "journal_insights": 2613,
     "successful_attempts": 305,
     "failed_attempts": 34,
-    "activity_events": 44,
+    "activity_events": 45,
     "effectiveness_scored": 292
   },
   "by_module": {

@@ -282,7 +282,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-03T08:29:15-06:00 -->
+<!-- Last updated: 2026-06-03T08:38:20-06:00 -->
 
 ## Current Project State
 
@@ -312,13 +312,13 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       596 sessions
+       597 sessions
 
 ### Next Priority
-- **`D_max ⊆ D̄`** via truncation convergence: for `x ∈ maxDomain`, the finite
-  truncations `xₙ` satisfy `(xₙ, D_max xₙ) → (x, D_max x)` in `ℓ² × ℓ²` (both
-  coordinates converge by dominated convergence on `Σ|xₖ|²` and `Σ λₖ²|xₖ|²`), so the
-  graph point is a limit of core points, i.e. in `Γ(D̄)`. With this session's `⊆`,
-  that gives `D̄ = D_max`.
-- Then **`D_max` self-adjoint** (`= D̄`, and `D̄` self-adjoint by s593) and the
-  **bounded resolvent** → `σ(D̄) = closure{λₖ}`.
+- **The bounded resolvent** `(D_max − z)⁻¹ = diag(1/(λₖ − z))` for
+  `z ∉ closure{λₖ}`: define it as a `ContinuousLinearMap` (bounded by
+  `1/dist(z, {λₖ})`), check it inverts `D_max − z` on the maximal domain, conclude
+  `z ∈ ρ(D_max)`. With `σₚ(D_max) = {λₖ}` (transported via `D̄ = D_max` from s588),
+  this gives `σ(D_max) = closure{λₖ}` — the full spectrum.
+- Transport `σₚ(N̄) = ℕ`, ground state, gap to `D_max`/`N_max` now that `D̄ = D_max`
+  (the s594 transport already gives `⊆`; equality is
