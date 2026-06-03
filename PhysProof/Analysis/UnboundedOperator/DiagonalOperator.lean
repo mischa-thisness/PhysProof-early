@@ -314,6 +314,41 @@ theorem numberOperator_exists_global_isometry (s : ℝ) :
           = candidateU_global numberOperator (Complex.I * (s : ℂ)) v :=
   diagOp_exists_global_isometry (fun n => (n : ℝ)) s
 
+/-! ### Essential self-adjointness (a concrete use-site of Nelson's theorem) -/
+
+/-- **The diagonal operator has a dense set of analytic vectors** (s585). Every
+    finite-support vector carries an analytic orbit (`diagOrbit`, radius `1`),
+    and finite-support vectors are dense, so the analytic-vector set is dense. -/
+lemma diagOp_hasDenseAnalyticVectors (lam : ℕ → ℝ) :
+    HasDenseAnalyticVectors (diagOp lam) := by
+  apply finiteSupp_dense.mono
+  intro x hx
+  rw [SetLike.mem_coe, mem_finiteSupp] at hx
+  exact ⟨diagOrbit lam x hx 1 one_pos⟩
+
+/-- **The diagonal operator with real eigenvalues is essentially self-adjoint**
+    (s585). A concrete *use-site* of Nelson's analytic-vector theorem: `diagOp`
+    is symmetric (`diagOp_isSymmetric`) with a dense set of analytic vectors
+    (`diagOp_hasDenseAnalyticVectors`), hence essentially self-adjoint.
+
+    HONESTY NOTE: this theorem **depends on**
+    `nelson_analytic_vector_ess_self_adjoint_axiom` — it *exercises* the axiom at
+    a concrete unbounded operator, it does **not** retire it (the general
+    symmetric-`T` case still needs the in-house heat-operator construction). The
+    Stone-isometry results above (`diagOp_exists_global_isometry`,
+    `numberOperator_exists_global_isometry`) remain axiom-free; only the
+    `IsEssSelfAdjoint` statements here invoke the Nelson axiom. -/
+theorem diagOp_isEssSelfAdjoint (lam : ℕ → ℝ) : (diagOp lam).IsEssSelfAdjoint :=
+  nelson_analytic_vector_ess_self_adjoint_axiom (diagOp lam)
+    (diagOp_isSymmetric lam) (diagOp_hasDenseAnalyticVectors lam)
+
+/-- **The number operator `N |n⟩ = n |n⟩` is essentially self-adjoint** — the
+    textbook fact (Reed-Simon X.39) that `N` on the finite-particle domain has a
+    unique self-adjoint extension, here for the abstract `ℓ²(ℕ)` number operator.
+    Depends on the Nelson axiom (see `diagOp_isEssSelfAdjoint`). -/
+theorem numberOperator_isEssSelfAdjoint : numberOperator.IsEssSelfAdjoint :=
+  diagOp_isEssSelfAdjoint (fun n => (n : ℝ))
+
 end UnboundedOperator
 
 end PhysProof
@@ -334,5 +369,8 @@ assert_no_sorry UnboundedOperator.diagOp_hasDenseUniformAnalyticVectorsAbove
 assert_no_sorry UnboundedOperator.diagOp_exists_global_isometry
 assert_no_sorry UnboundedOperator.numberOperator
 assert_no_sorry UnboundedOperator.numberOperator_exists_global_isometry
+assert_no_sorry UnboundedOperator.diagOp_hasDenseAnalyticVectors
+assert_no_sorry UnboundedOperator.diagOp_isEssSelfAdjoint
+assert_no_sorry UnboundedOperator.numberOperator_isEssSelfAdjoint
 end PhysProof
 -- ============================================================
