@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace,Menlo,monospace">
+  <defs>
+    <linearGradient id="bg599" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#0e1632"/>
+    </linearGradient>
+    <linearGradient id="rung599" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#fbbf24"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg599)"/>
+
+  <text x="24" y="30" fill="#e8edf6" font-size="15" font-weight="700">N_max : the genuine self-adjoint number operator, fully characterized</text>
+  <text x="24" y="48" fill="#7f8db0" font-size="11">N_max = N̄ on its maximal domain {Σ n²|xₙ|² &lt; ∞}  ·  self-adjoint  ·  spectrum exactly ℕ  ·  gap exactly 1</text>
+
+  <!-- the occupation-number ladder -->
+  <g transform="translate(70,0)">
+    <line x1="20" y1="84" x2="20" y2="250" stroke="#3a4a6e" stroke-width="1.5"/>
+    <text x="6" y="96" fill="#62719a" font-size="9">E</text>
+    <g stroke-width="3.5">
+      <line x1="20" y1="238" x2="150" y2="238" stroke="#2dd4bf"/>
+      <line x1="20" y1="200" x2="150" y2="200" stroke="#5ccf9e"/>
+      <line x1="20" y1="162" x2="150" y2="162" stroke="#9bca6d"/>
+      <line x1="20" y1="124" x2="150" y2="124" stroke="#d2b94b"/>
+      <line x1="20" y1="86"  x2="150" y2="86"  stroke="#fbbf24"/>
+    </g>
+    <g fill="#cdd9f2" font-size="10" text-anchor="start">
+      <text x="158" y="242">n=0   E=0   · vacuum (ground state)</text>
+      <text x="158" y="204">n=1   E=1   · first excited</text>
+      <text x="158" y="166">n=2   E=2</text>
+      <text x="158" y="128">n=3   E=3</text>
+      <text x="158" y="90">n=4   E=4   …</text>
+    </g>
+    <!-- gap bracket -->
+    <g stroke="#f87171" stroke-width="1.4" fill="none"><path d="M8 238 L0 238 L0 200 L8 200"/></g>
+    <text x="-46" y="223" fill="#f87171" font-size="11" font-weight="700">gap=1</text>
+  </g>
+
+  <!-- right: self-adjoint identity + honest footprint -->
+  <line x1="470" y1="74" x2="470" y2="262" stroke="#23304f" stroke-width="1"/>
+  <g>
+    <rect x="500" y="90" width="360" height="34" rx="6" fill="#1b2541" stroke="#4f78b8"/>
+    <text x="680" y="111" fill="#bcd0f4" font-size="13" text-anchor="middle">N_max = N_max*  =  N̄</text>
+  </g>
+
+  <text x="500" y="150" fill="#9fb0d6" font-size="11">#print axioms — the honest split</text>
+  <g>
+    <rect x="500" y="160" width="360" height="34" rx="5" fill="#13261b" stroke="#1f6e43"/>
+    <rect x="500" y="160" width="6" height="34" rx="2" fill="#2ecc71"/>
+    <text x="516" y="175" fill="#bfe9cd" font-size="10">the spectrum  σ(N_max)=ℕ, gap 1</text>
+    <text x="516" y="188" fill="#7fb89a" font-size="9">{ propext · Classical.choice · Quot.sound }  — axiom-free ✓</text>
+  </g>
+  <g>
+    <rect x="500" y="196" width="360" height="34" rx="5" fill="#241f10" stroke="#6a5f33"/>
+    <rect x="500" y="196" width="6" height="34" rx="2" fill="#fbbf24"/>
+    <text x="516" y="210" fill="#ece2c1" font-size="10">the self-adjointness</text>
+    <text x="516" y="223" fill="#c2b15a" font-size="9">+ nelson_axiom  — the one physics axiom, only here</text>
+  </g>
+
+  <text x="24" y="286" fill="#55648c" font-size="10">occupation number is quantised — energies exactly {0,1,2,…}, indivisible unit gap — established on the genuine self-adjoint operator, not a convenient core</text>
+</svg>

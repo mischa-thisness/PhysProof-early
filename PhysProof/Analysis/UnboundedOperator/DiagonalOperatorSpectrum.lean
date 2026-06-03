@@ -403,6 +403,52 @@ theorem diagOpMax_pointSpectrum (lam : ℕ → ℝ) :
   rintro z ⟨k, rfl⟩
   exact diagOpMax_lam_mem_pointSpectrum lam k
 
+/-! ### The genuine self-adjoint number operator `N_max` -/
+
+/-- **The number operator on its maximal domain** — the genuine *self-adjoint*
+realization of `N` (`= N̄`, the closure of the finite-particle number operator),
+acting by `N_max |n⟩ = n |n⟩` on `{x : Σ n²|xₙ|² < ∞}`. -/
+noncomputable def numberOperatorMax : UnboundedOperator DiagH := diagOpMax (fun n => (n : ℝ))
+
+/-- **`N_max` is self-adjoint** — the canonical unbounded self-adjoint operator,
+here as a genuine `IsSelfAdjoint` `UnboundedOperator`. -/
+theorem numberOperatorMax_isSelfAdjoint : numberOperatorMax.IsSelfAdjoint :=
+  diagOpMax_isSelfAdjoint (fun n => (n : ℝ))
+
+/-- **The spectrum of `N_max` is exactly the natural numbers** `σₚ(N_max) = ℕ ⊂ ℂ`
+— the discrete, bounded-below occupation-number spectrum of the *self-adjoint*
+operator (no eigenvalue growth on passage from the finite-particle core). -/
+theorem numberOperatorMax_pointSpectrum :
+    numberOperatorMax.pointSpectrum = Set.range (fun n : ℕ => (n : ℂ)) := by
+  have h : numberOperatorMax.pointSpectrum = (diagOpMax (fun n => (n : ℝ))).pointSpectrum := rfl
+  rw [h, diagOpMax_pointSpectrum]
+  simp only [Complex.ofReal_natCast]
+
+/-- **The ground state** `0 ∈ σₚ(N_max)` — the vacuum, bottom of the spectrum. -/
+theorem numberOperatorMax_groundState_mem : (0 : ℂ) ∈ numberOperatorMax.pointSpectrum := by
+  rw [numberOperatorMax_pointSpectrum]
+  exact ⟨0, by norm_num⟩
+
+/-- **The first excited state** `1 ∈ σₚ(N_max)`. -/
+theorem numberOperatorMax_firstExcited_mem : (1 : ℂ) ∈ numberOperatorMax.pointSpectrum := by
+  rw [numberOperatorMax_pointSpectrum]
+  exact ⟨1, by norm_num⟩
+
+/-- **The spectral gap of `N_max` is `1`** — every eigenvalue is real and either the
+ground-state value `0` or `≥ 1`; with `numberOperatorMax_firstExcited_mem` this pins
+the gap above the ground state at exactly `1`, now for the genuine self-adjoint
+operator. -/
+theorem numberOperatorMax_spectral_gap {z : ℂ} (hz : z ∈ numberOperatorMax.pointSpectrum) :
+    z = 0 ∨ (z.im = 0 ∧ 1 ≤ z.re) := by
+  rw [numberOperatorMax_pointSpectrum] at hz
+  obtain ⟨n, rfl⟩ := hz
+  rcases Nat.eq_zero_or_pos n with h | h
+  · subst h; left; norm_num
+  · right
+    refine ⟨Complex.natCast_im n, ?_⟩
+    rw [Complex.natCast_re]
+    exact_mod_cast h
+
 end UnboundedOperator
 
 end PhysProof
@@ -432,6 +478,12 @@ assert_no_sorry UnboundedOperator.diagOpMax_isSelfAdjoint
 assert_no_sorry UnboundedOperator.diagOpMax_lam_mem_pointSpectrum
 assert_no_sorry UnboundedOperator.diagOpMax_pointSpectrum_subset_range
 assert_no_sorry UnboundedOperator.diagOpMax_pointSpectrum
+assert_no_sorry UnboundedOperator.numberOperatorMax
+assert_no_sorry UnboundedOperator.numberOperatorMax_isSelfAdjoint
+assert_no_sorry UnboundedOperator.numberOperatorMax_pointSpectrum
+assert_no_sorry UnboundedOperator.numberOperatorMax_groundState_mem
+assert_no_sorry UnboundedOperator.numberOperatorMax_firstExcited_mem
+assert_no_sorry UnboundedOperator.numberOperatorMax_spectral_gap
 assert_no_sorry UnboundedOperator.diagOp_closure_lam_mem_pointSpectrum
 assert_no_sorry UnboundedOperator.numberOperator_closure_n_mem_pointSpectrum
 end PhysProof
