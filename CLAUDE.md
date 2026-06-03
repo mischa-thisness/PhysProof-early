@@ -282,7 +282,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-03T08:48:42-06:00 -->
+<!-- Last updated: 2026-06-03T08:58:57-06:00 -->
 
 ## Current Project State
 
@@ -312,12 +312,13 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       598 sessions
+       599 sessions
 
 ### Next Priority
-- **The bounded resolvent** → `σ(D_max) = closure{λₖ}` (the full spectrum). The one
-  new estimate is the inf-distance positivity `0 < dist(z, closure{λₖ})` for `z`
-  outside, then the coordinatewise `|1/(λₖ − z)| ≤ 1/dist` + `lp.norm_mono` bound —
-  the same lever as the s584 orbit bound. A focused multi-iteration build.
-- The number-operator specialization (`σₚ(N_max) = ℕ`, ground state, gap) is now a
-  one-liner from `diagOpMax_pointSpectrum` at `λ n = n` (deferred trivially).
+- **The continuous spectrum / full spectrum** `σ(N_max) = ℕ` (closed, so `= ℕ`): the
+  bounded resolvent `(N_max − z)⁻¹ = diag(1/(n − z))` for `z ∉ ℕ`, the one remaining
+  multi-iteration build. The surjectivity is clean (`n xₙ = yₙ + z xₙ ∈ ℓ²`); the
+  vehicle is a bounded multiplication operator on `ℓ²` by the bounded sequence
+  `1/(n − z)` (bound `1/dist(z, ℕ)`, positive by `infDist_pos_iff_notMem_closure`).
+- The Fock-space number operator (`BoseFockSpace`) once the `Sym[ℂ]^n` sector norms
+ 
