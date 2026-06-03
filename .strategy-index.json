@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-03T07:24:59.036549",
+  "generated": "2026-06-03T07:37:00.934481",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -18308,6 +18308,43 @@
         "IsClosable",
         "toLinearPMap"
       ]
+    },
+    {
+      "description": "**Worked:** Mathlib's `closure_minimal` is *the* lever for both",
+      "session": 592,
+      "heading": "What worked",
+      "sorry_refs": [
+        "closure_minimal"
+      ]
+    },
+    {
+      "description": "**Worked:** the `IsEssSelfAdjoint` definition in `Adjoint.lean` was written",
+      "session": 592,
+      "heading": "What worked",
+      "sorry_refs": [
+        "IsEssSelfAdjoint",
+        "Adjoint.lean"
+      ]
+    },
+    {
+      "description": "**Clean throughout:** no build errors this iteration \u2014 the s591 groundwork",
+      "session": 592,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**A predicate defined as \"\u2203 minimal witness\" wants a concrete constructor.** The",
+      "session": 592,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**One topological lemma, two operator facts.** `closure_minimal` gives both",
+      "session": 592,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "closure_minimal"
+      ]
     }
   ],
   "successful_strategies": [
@@ -20690,31 +20727,6 @@
   "activity_strategies": [
     {
       "type": "strategy",
-      "context": "session_576",
-      "description": "session 576: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "stone_group_law",
-      "description": "Session plan: #1 target horizontalLift_exists_unconditional verified genuinely-blocked (charter Layer 7 manifold Picard-Lindelof, opaque pathVelocity) -> preserve honest companion. Pivot to genuine momentum: extend the in-house Stone chain (Charter Layer 1, build-queue #1) toward the 3rd Stone hypot"
-    },
-    {
-      "type": "pattern",
-      "context": "stone_chain",
-      "description": "Stone reconstruction needs 3 hypotheses on U(s)=e^{isT}: isometry (done s575), strong continuity (done s575), group law U(s+t)=U(s)U(t) (this session). The chain reached the evolution ODE dU/dt=T(U(t)x) at hasDerivAt_expOrbit_eq_T; the group law is the natural next frontier via the exponential Cauch"
-    },
-    {
-      "type": "pattern",
-      "context": "stone_chain",
-      "description": "Stone reconstruction needs 3 hypotheses on U(s)=e^{isT}: isometry + strong continuity (both done s575), and the group law U(s+t)=U(s)U(t) (this session, via the exponential Cauchy product on the convergent orbit series). Chain reached the evolution ODE dU/dt=T(U(t)x) at hasDerivAt_expOrbit_eq_T."
-    },
-    {
-      "type": "pattern",
-      "context": "worktree_recon_build",
-      "description": "Ultracode pattern that paid off: a worktree recon agent classified the blocked #1 target (saving a doomed effort ladder), and a worktree proof-builder ground the HARD 2-D summability lemma against its own isolated build. Applied its verified output by diffing worktree-vs-main (single clean insertion"
-    },
-    {
-      "type": "strategy",
       "context": "session_577",
       "description": "session 577: briefing ingested; specific strategy events to follow as work begins"
     },
@@ -20897,6 +20909,11 @@
       "type": "discovery",
       "context": "591",
       "description": "The hard step (LinearMap from a single-valued closed graph) was already in Mathlib: Submodule.toLinearPMap + toLinearPMap_graph_eq. IsClosable is EXACTLY its single-valuedness hypothesis. So the operator closure is a ~120-line reuse, not a 300-line from-scratch build \u2014 recon found the lever."
+    },
+    {
+      "type": "strategy",
+      "context": "session_592",
+      "description": "session 592: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -25298,10 +25315,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2587,
+    "journal_insights": 2592,
     "successful_attempts": 305,
     "failed_attempts": 34,
-    "activity_events": 42,
+    "activity_events": 38,
     "effectiveness_scored": 292
   },
   "by_module": {

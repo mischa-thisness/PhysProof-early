@@ -282,7 +282,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-03T07:25:24-06:00 -->
+<!-- Last updated: 2026-06-03T07:37:24-06:00 -->
 
 ## Current Project State
 
@@ -312,14 +312,13 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       591 sessions
+       592 sessions
 
 ### Next Priority
-- **The full spectrum of the diagonal operator** is now buildable: `D` is
-  essentially self-adjoint (s585), so `D̄ = closure D` is self-adjoint; construct
-  the bounded resolvent `(D̄ − z)⁻¹` (diagonal `1/(λₖ − z)` for
-  `z ∉ closure{λₖ}`) and conclude `σ(D̄) = closure{λₖ}` — the honest full spectrum
-  s588 deferred.
-- **`closure` minimality / `IsCore`**: `T.domain` is a core for `T̄`
-  (`closure_isExtension` is half of it); the converse minimality (`T̄` is the
-  *smallest* closed extension) is
+- **The self-adjointness of `D̄`** (`closure D` for the diagonal operator):
+  combine `diagOp_isEssSelfAdjoint` (s585) with a uniqueness argument to identify
+  the abstract `T_bar` of s585 with the concrete `closure D`, yielding
+  `(closure D).IsSelfAdjoint`. Then the full spectrum `σ(D̄) = closure{λₖ}` via the
+  bounded resolvent is the headline result this whole arc has been building toward.
+- **`closure` minimality at the operator level** (not just graphs): upgrade
+  `closure_idempotent_graph
