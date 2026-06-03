@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-03T06:33:23.610408",
+  "generated": "2026-06-03T06:56:03.180748",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -18194,6 +18194,45 @@
         "diagOp",
         "shiftByScalar z"
       ]
+    },
+    {
+      "description": "**Worked:** scoping by recon. Two greps ruled out the Fock route (sorry'd",
+      "session": 589,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked:** the proof is short and robust \u2014 `Function.update_of_ne` +",
+      "session": 589,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Function.update_of_ne"
+      ]
+    },
+    {
+      "description": "**Didn't (lint):** my first pass used `show` to unfold `ofParallel`'s update;",
+      "session": 589,
+      "heading": "What worked",
+      "sorry_refs": [
+        "show",
+        "ofParallel"
+      ]
+    },
+    {
+      "description": "**Local confluence from coordinate-locality + `Function.update_comm`.** When",
+      "session": 589,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "Function.update_comm"
+      ]
+    },
+    {
+      "description": "**Promotion as honest-count event.** Turning a `structuralOnly` carrier into",
+      "session": 589,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "structuralOnly"
+      ]
     }
   ],
   "successful_strategies": [
@@ -20761,6 +20800,11 @@
       "type": "pattern",
       "context": "588",
       "description": "Pattern (unbounded-operator spectrum): the point spectrum is well-posed on the OPERATOR CORE (eigenvectors are core elements), but the full spectrum/resolvent requires the operator CLOSURE \u2014 (D\u2212z) on a finite-support core is never surjective. So 'spectrum off the diagonal' = point spectrum; full \u03c3 n"
+    },
+    {
+      "type": "strategy",
+      "context": "session_589",
+      "description": "session 589: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -25147,10 +25191,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2572,
+    "journal_insights": 2577,
     "successful_attempts": 304,
     "failed_attempts": 34,
-    "activity_events": 39,
+    "activity_events": 40,
     "effectiveness_scored": 291
   },
   "by_module": {

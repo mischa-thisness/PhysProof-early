@@ -282,7 +282,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-03T06:33:47-06:00 -->
+<!-- Last updated: 2026-06-03T06:56:27-06:00 -->
 
 ## Current Project State
 
@@ -312,13 +312,13 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       588 sessions
+       589 sessions
 
 ### Next Priority
-- **The Fock number operator** (carry-forward #6): build `N` on `BoseFockSpace`
-  as `n · id` on the `n`-particle sector, then transport these spectrum results
-  (`σₚ(N) = ℕ`, ground state, gap) onto the physically-anchored Fock space. More
-  glue (sector bookkeeping) than the abstract `ℓ²` instance.
-- **The full spectrum via the closure.** Construct `D̄` (self-adjoint via
-  `diagOp_isEssSelfAdjoint`) and the bounded resolvent `(D̄ − z)⁻¹` =
-  diagonal `1/(λₖ − z)` for `z ∉ closure {λₖ}`, yieldi
+- The asymmetric next rung: **global confluence via Newman's lemma** for a
+  *terminating* local network (e.g. a monotone Boolean network) — the diamond is
+  the local half; termination + Newman gives the global statement.
+- Per-bucket **cardinality lemmas** for the Wheeler classifier (`#hasKernel = 17`
+  by `decide`) — a stronger honesty claim than the surjectivity omnibus, now that
+  the counts have moved (flagged in `project_wheeler_subtree` memory).
+- The unbounded-operator depth arc still w

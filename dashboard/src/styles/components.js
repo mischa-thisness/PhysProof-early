@@ -204,20 +204,19 @@ export const COMPONENT_CSS = `
 @media (max-width: 599px) {
   .pp-stats-extra { display: none; }
   .pp-stats-extra.expanded { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
-  /* The "more"/"less" toggle is the ONLY way a phone user reveals the collapsed
-     physics/integrity/narrative stat groups — make it a real 44px tap target above
-     the 12px font floor, in the pill language of the header stat chips. (audit s584 TAP-01) */
+  /* The "more"/"less" toggle reveals the collapsed physics/integrity/narrative stat
+     groups — keep it in the pill language of the header chips, compact to match the
+     smaller stat pills (s584b — user asked for smaller buttons). */
   .pp-stats-toggle {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 44px;
-    font-size: 12px;
+    font-size: 11px;
     color: var(--amber);
     background: none;
     border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 0 14px;
+    border-radius: 7px;
+    padding: 3px 10px;
     cursor: pointer;
     font-family: inherit;
   }

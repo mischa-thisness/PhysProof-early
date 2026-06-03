@@ -852,36 +852,39 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
      rule here is phone-only. (Dead rules .pp-header-grid / .pp-header-row /
      .honest-banner removed: never emitted by renderHeader()/renderStats(); the
      .pp-header-row hairline was the phantom behind the stray-line confusion.) */
-  .pp-stats, .pp-stats-bar { gap: 8px !important; margin-left: 0 !important; margin-top: 6px !important; align-items: stretch !important; flex-wrap: wrap !important; overflow-x: visible !important; }
-  .pp-stats-extra, .pp-stats-extra.expanded { gap: 8px !important; }
-  .pp-stat { align-items: center !important; gap: 5px; white-space: nowrap; min-width: 0; }
+  .pp-stats, .pp-stats-bar { gap: 5px !important; margin-left: 0 !important; margin-top: 5px !important; align-items: stretch !important; flex-wrap: wrap !important; overflow-x: visible !important; }
+  .pp-stats-extra, .pp-stats-extra.expanded { gap: 5px !important; }
+  .pp-stat { align-items: center !important; gap: 4px; white-space: nowrap; min-width: 0; }
+  /* Compact pills (s584b): the user found the 44px-tall pills too bulky. Keep the
+     bounded/readable pill look but drop the WCAG 44px floor + heavy padding so each
+     chip is ~24px tall and several pack per row. These are secondary info chips that
+     open detail modals, so a sub-44px target is an accepted tradeoff per direct request. */
   .pp-stat-clickable {
     display: inline-flex; align-items: center;
-    min-height: 44px; box-sizing: border-box;
-    padding: 6px 11px; margin: 0;
+    box-sizing: border-box;
+    padding: 3px 8px; margin: 0;
     background: var(--bg2);
     border: 1px solid var(--border);
     border-bottom: 1px solid var(--border) !important; /* override the desktop dotted underline */
-    border-radius: 10px;
+    border-radius: 7px;
   }
   .pp-stat-clickable:active { background: color-mix(in srgb, var(--amber) 12%, var(--bg2)); border-color: color-mix(in srgb, var(--amber) 55%, transparent); }
   /* The flagship proved chip carries an inline progress bar and the longest text,
      so allow its contents to wrap to a second line inside the pill rather than
      forcing one nowrap row that could overflow narrow (320px) phones. */
-  .pp-stat-clickable:has(.pp-progress) { flex-wrap: wrap; white-space: normal; row-gap: 4px; }
-  /* Value dominant, label subordinate. The label + its inline qualifier spans keep the
-     s579 ~10px readability floor (a stylesheet !important also beats the inline 8px on
-     those child spans, so desktop stays 8px). */
-  .pp-stat-value { font-size: 14px !important; line-height: 1.1; }
+  .pp-stat-clickable:has(.pp-progress) { flex-wrap: wrap; white-space: normal; row-gap: 3px; }
+  /* Value dominant, label subordinate. Label kept at the s579 ~10px readability floor
+     (it sits inline with the value, so it doesn't add pill height). */
+  .pp-stat-value { font-size: 13px !important; line-height: 1.1; }
   .pp-stat-label { font-size: 10px !important; line-height: 1.1; }
   .pp-stat-label span { font-size: 10px !important; }
-  .pp-stat-clickable .pp-progress { align-items: center; gap: 6px; }
-  .pp-progress-bar { width: 48px !important; }
+  .pp-stat-clickable .pp-progress { align-items: center; gap: 5px; }
+  .pp-progress-bar { width: 44px !important; }
   /* Separators stay gone — the pill borders ARE the separation now. */
   .pp-stat-sep { display: none !important; }
   /* Group band labels (physics / integrity / narrative) in the expanded "more" drawer:
      each starts its own full-width band above its pills — a quiet caption, not a pill. */
-  .pp-stat-grouplabel { flex-basis: 100%; width: 100%; border: none !important; background: none !important; min-height: 0; padding: 8px 2px 0 !important; margin: 4px 0 0 !important; font-size: 9px !important; letter-spacing: 0.11em; opacity: 0.6; cursor: default; }
+  .pp-stat-grouplabel { flex-basis: 100%; width: 100%; border: none !important; background: none !important; min-height: 0; padding: 5px 2px 0 !important; margin: 1px 0 0 !important; font-size: 9px !important; letter-spacing: 0.11em; opacity: 0.55; cursor: default; }
 
   /* Tooltips: constrain to screen */
   .logo-tooltip, .strachey-tooltip {
