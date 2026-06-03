@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-03T06:01:07.240113",
+  "generated": "2026-06-03T11:23:52.475092",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -5419,6 +5419,202 @@
       "signature": "def ofContinuousLinearMap (f : H \u2192L[\u2102] H) : UnboundedOperator H where domain",
       "hash": "35c567a9042b3498"
     },
+    "mulLp_mem\u2113p": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean",
+      "line": 46,
+      "kind": "lemma",
+      "signature": "lemma mulLp_mem\u2113p (c : \u03b9 \u2192 \u2102) (M : \u211d) (hM : \u2200 i, \u2016c i\u2016 \u2264 M) (x : lp E 2) : Mem\u2113p (fun i => c i \u2022 (x : \u2200 i, E i) i) 2",
+      "hash": "6b38337acb3e0cce"
+    },
+    "mulLp": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean",
+      "line": 62,
+      "kind": "def",
+      "signature": "noncomputable def mulLp (c : \u03b9 \u2192 \u2102) (M : \u211d) (hM : \u2200 i, \u2016c i\u2016 \u2264 M) : lp E 2 \u2192L[\u2102] lp E 2 := LinearMap.mkContinuous { toFun",
+      "hash": "3c5fb05b01c0ca0b"
+    },
+    "mulLp_apply": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean",
+      "line": 89,
+      "kind": "lemma",
+      "signature": "@[simp] lemma mulLp_apply (c : \u03b9 \u2192 \u2102) (M : \u211d) (hM : \u2200 i, \u2016c i\u2016 \u2264 M) (x : lp E 2) (i : \u03b9) : ((mulLp c M hM x) : \u2200 i, E i) i = c i \u2022 (x : \u2200 i, E i) i",
+      "hash": "ce6644145520e688"
+    },
+    "mulLp_norm_le": {
+      "file": "PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean",
+      "line": 95,
+      "kind": "lemma",
+      "signature": "lemma mulLp_norm_le (c : \u03b9 \u2192 \u2102) (M : \u211d) (hM : \u2200 i, \u2016c i\u2016 \u2264 M) : \u2016mulLp (E",
+      "hash": "b09245590693d594"
+    },
+    "ofLinearPMap": {
+      "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
+      "line": 47,
+      "kind": "def",
+      "signature": "def ofLinearPMap (f : H \u2192\u2097.[\u2102] H) (hd : Dense (f.domain : Set H)) : UnboundedOperator H where domain",
+      "hash": "5da5e1eb4b85eaa5"
+    },
+    "ofLinearPMap_domain": {
+      "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
+      "line": 52,
+      "kind": "lemma",
+      "signature": "@[simp] lemma ofLinearPMap_domain (f : H \u2192\u2097.[\u2102] H) (hd : Dense (f.domain : Set H)) : (ofLinearPMap f hd).domain = f.domain",
+      "hash": "3c0522f2e60a1b22"
+    },
+    "ofLinearPMap_toFun": {
+      "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
+      "line": 55,
+      "kind": "lemma",
+      "signature": "@[simp] lemma ofLinearPMap_toFun (f : H \u2192\u2097.[\u2102] H) (hd : Dense (f.domain : Set H)) : (ofLinearPMap f hd).toFun = f.toFun",
+      "hash": "0ce4c134d7f52fee"
+    },
+    "ofLinearPMap_graph": {
+      "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
+      "line": 60,
+      "kind": "lemma",
+      "signature": "lemma ofLinearPMap_graph (f : H \u2192\u2097.[\u2102] H) (hd : Dense (f.domain : Set H)) : ((ofLinearPMap f hd).graph : Set (H \u00d7 H)) = (f.graph : Set (H \u00d7 H))",
+      "hash": "8b0ba9e384234233"
+    },
+    "isClosable_single_valued": {
+      "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
+      "line": 75,
+      "kind": "lemma",
+      "signature": "lemma isClosable_single_valued {T : UnboundedOperator H} (hT : T.IsClosable) (x : H \u00d7 H) (hx : x \u2208 T.graph.topologicalClosure) (hx1 : x.fst = 0) : x.snd = 0",
+      "hash": "c3c50dc7944af674"
+    },
+    "closure_domain_dense": {
+      "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
+      "line": 88,
+      "kind": "lemma",
+      "signature": "lemma closure_domain_dense (T : UnboundedOperator H) : Dense ((T.graph.topologicalClosure.toLinearPMap).domain : Set H)",
+      "hash": "aebb93a609878978"
+    },
+    "closure": {
+      "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
+      "line": 107,
+      "kind": "def",
+      "signature": "noncomputable def closure (T : UnboundedOperator H) : UnboundedOperator H := ofLinearPMap (T.graph.topologicalClosure).toLinearPMap (closure_domain_dense T) /",
+      "hash": "3890b40f9fac95bb"
+    },
+    "closure_graph": {
+      "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
+      "line": 113,
+      "kind": "lemma",
+      "signature": "lemma closure_graph {T : UnboundedOperator H} (hT : T.IsClosable) : ((closure T).graph : Set (H \u00d7 H)) = _root_.closure (T.graph : Set (H \u00d7 H))",
+      "hash": "f677b341bdb507ff"
+    },
+    "closure_isClosed": {
+      "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
+      "line": 120,
+      "kind": "lemma",
+      "signature": "lemma closure_isClosed {T : UnboundedOperator H} (hT : T.IsClosable) : (closure T).IsClosed",
+      "hash": "2abc75e3eafc203e"
+    },
+    "closure_isExtension": {
+      "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
+      "line": 126,
+      "kind": "lemma",
+      "signature": "lemma closure_isExtension {T : UnboundedOperator H} (hT : T.IsClosable) : (closure T).IsExtensionOf T",
+      "hash": "851c06276c590b36"
+    },
+    "graph_zero_snd": {
+      "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
+      "line": 136,
+      "kind": "lemma",
+      "signature": "lemma graph_zero_snd {S : UnboundedOperator H} {y : H} (h : ((0 : H), y) \u2208 S.graph) : y = 0",
+      "hash": "eafcb58b935eef4e"
+    },
+    "isClosable_of_closed_extension": {
+      "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
+      "line": 146,
+      "kind": "lemma",
+      "signature": "lemma isClosable_of_closed_extension {T S : UnboundedOperator H} (hSc : S.IsClosed) (hSe : S.IsExtensionOf T) : T.IsClosable",
+      "hash": "7ccfe44dbc443867"
+    },
+    "closure_isMinimal": {
+      "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
+      "line": 154,
+      "kind": "lemma",
+      "signature": "lemma closure_isMinimal {T S : UnboundedOperator H} (hSc : S.IsClosed) (hSe : S.IsExtensionOf T) : S.IsExtensionOf (closure T)",
+      "hash": "cd201a65243c075b"
+    },
+    "closure_idempotent_graph": {
+      "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
+      "line": 162,
+      "kind": "lemma",
+      "signature": "lemma closure_idempotent_graph {T : UnboundedOperator H} (hT : T.IsClosable) : ((closure (closure T)).graph : Set (H \u00d7 H)) = ((closure T).graph : Set (H \u00d7 H))",
+      "hash": "4600ac195d0d1be0"
+    },
+    "closure_closure_eq": {
+      "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
+      "line": 169,
+      "kind": "lemma",
+      "signature": "lemma closure_closure_eq {T : UnboundedOperator H} (hT : T.IsClosable) : closure (closure T) = closure T",
+      "hash": "b53bcd74c4860834"
+    },
+    "closure_eq_self": {
+      "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
+      "line": 174,
+      "kind": "lemma",
+      "signature": "lemma closure_eq_self {T : UnboundedOperator H} (hT : T.IsClosed) : closure T = T",
+      "hash": "9c441d2c5d18acaf"
+    },
+    "isEssSelfAdjoint_of_closure_isSelfAdjoint": {
+      "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
+      "line": 184,
+      "kind": "theorem",
+      "signature": "theorem isEssSelfAdjoint_of_closure_isSelfAdjoint {T : UnboundedOperator H} (hT : T.IsClosable) (hsa : (closure T).IsSelfAdjoint) : T.IsEssSelfAdjoint",
+      "hash": "3860202aaca2ed47"
+    },
+    "isSelfAdjoint_closure_of_isEssSelfAdjoint": {
+      "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
+      "line": 195,
+      "kind": "theorem",
+      "signature": "theorem isSelfAdjoint_closure_of_isEssSelfAdjoint {T : UnboundedOperator H} (hess : T.IsEssSelfAdjoint) : (closure T).IsSelfAdjoint",
+      "hash": "dbe6853d89721a0c"
+    },
+    "isEssSelfAdjoint_iff_closure_isSelfAdjoint": {
+      "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
+      "line": 211,
+      "kind": "theorem",
+      "signature": "theorem isEssSelfAdjoint_iff_closure_isSelfAdjoint {T : UnboundedOperator H} (hT : T.IsClosable) : T.IsEssSelfAdjoint \u2194 (closure T).IsSelfAdjoint",
+      "hash": "4d232923f3c300cd"
+    },
+    "diagOnBasis": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean",
+      "line": 53,
+      "kind": "def",
+      "signature": "noncomputable def diagOnBasis (b : HilbertBasis \u03b9 \u2102 H) (c : \u03b9 \u2192 \u2102) (M : \u211d) (hM : \u2200 i, \u2016c i\u2016 \u2264 M) : H \u2192L[\u2102] H",
+      "hash": "1ae0120a7facfbbd"
+    },
+    "diagOnBasis_apply": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean",
+      "line": 60,
+      "kind": "lemma",
+      "signature": "lemma diagOnBasis_apply (b : HilbertBasis \u03b9 \u2102 H) (c : \u03b9 \u2192 \u2102) (M : \u211d) (hM : \u2200 i, \u2016c i\u2016 \u2264 M) (x : H) : diagOnBasis b c M hM x = b.repr.symm (mulLp (E",
+      "hash": "f8b3069614342c0c"
+    },
+    "diagOnBasis_repr_apply": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean",
+      "line": 68,
+      "kind": "lemma",
+      "signature": "@[simp] lemma diagOnBasis_repr_apply (b : HilbertBasis \u03b9 \u2102 H) (c : \u03b9 \u2192 \u2102) (M : \u211d) (hM : \u2200 i, \u2016c i\u2016 \u2264 M) (x : H) (i : \u03b9) : (b.repr (diagOnBasis b c M hM x) : \u2200 _ : \u03b9, \u2102) i = c i * (b.repr x : \u2200 _ : \u03b9, \u2102) i",
+      "hash": "47ab19a4fa4b08c0"
+    },
+    "diagOnBasis_norm_le": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean",
+      "line": 75,
+      "kind": "lemma",
+      "signature": "lemma diagOnBasis_norm_le (b : HilbertBasis \u03b9 \u2102 H) (c : \u03b9 \u2192 \u2102) (M : \u211d) (hM : \u2200 i, \u2016c i\u2016 \u2264 M) : \u2016diagOnBasis b c M hM\u2016 \u2264 M",
+      "hash": "3c229bf2fd75811d"
+    },
+    "diagOnBasis_repr_apply_zero": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean",
+      "line": 88,
+      "kind": "lemma",
+      "signature": "lemma diagOnBasis_repr_apply_zero (b : HilbertBasis \u03b9 \u2102 H) (x : H) (i : \u03b9) : (b.repr (diagOnBasis b (fun _ => 0) 0 (fun _ => by simp) x) : \u2200 _ : \u03b9, \u2102) i = 0",
+      "hash": "d56f2e662fc97c50"
+    },
     "DiagH": {
       "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
       "line": 59,
@@ -5572,6 +5768,391 @@
       "kind": "theorem",
       "signature": "theorem numberOperator_isEssSelfAdjoint : numberOperator.IsEssSelfAdjoint := diagOp_isEssSelfAdjoint (fun n => (n : \u211d))",
       "hash": "484e6f4432e52262"
+    },
+    "maxDomain": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorMaximal.lean",
+      "line": 42,
+      "kind": "def",
+      "signature": "def maxDomain (lam : \u2115 \u2192 \u211d) : Submodule \u2102 DiagH where carrier",
+      "hash": "3c8ce224b488fa42"
+    },
+    "mem_maxDomain": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorMaximal.lean",
+      "line": 61,
+      "kind": "lemma",
+      "signature": "@[simp] lemma mem_maxDomain (lam : \u2115 \u2192 \u211d) {x : DiagH} : x \u2208 maxDomain lam \u2194 Mem\u2113p (fun k => (lam k : \u2102) * x k) 2",
+      "hash": "0f305043bb5c2c76"
+    },
+    "finiteSupp_le_maxDomain": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorMaximal.lean",
+      "line": 66,
+      "kind": "lemma",
+      "signature": "lemma finiteSupp_le_maxDomain (lam : \u2115 \u2192 \u211d) : finiteSupp \u2264 maxDomain lam := by intro x hx rw [mem_finiteSupp] at hx rw [mem_maxDomain] exact mulMem\u2113p (fun k => (lam k : \u2102)) hx /-! ### The maximal multiplication operator -/ /",
+      "hash": "b12416bc7e1b279c"
+    },
+    "maxMulToFun": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorMaximal.lean",
+      "line": 75,
+      "kind": "def",
+      "signature": "noncomputable def maxMulToFun (lam : \u2115 \u2192 \u211d) : maxDomain lam \u2192\u2097[\u2102] DiagH where toFun x",
+      "hash": "29f079da04c483a0"
+    },
+    "maxMulToFun_apply": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorMaximal.lean",
+      "line": 86,
+      "kind": "lemma",
+      "signature": "@[simp] lemma maxMulToFun_apply (lam : \u2115 \u2192 \u211d) (x : maxDomain lam) (k : \u2115) : ((maxMulToFun lam x) : DiagH) k = (lam k : \u2102) * (x : DiagH) k",
+      "hash": "13871beb6bd76a53"
+    },
+    "diagOpMax": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorMaximal.lean",
+      "line": 91,
+      "kind": "def",
+      "signature": "noncomputable def diagOpMax (lam : \u2115 \u2192 \u211d) : UnboundedOperator DiagH where domain",
+      "hash": "08f3ae94e133cb59"
+    },
+    "diagOpMax_toFun_apply": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorMaximal.lean",
+      "line": 99,
+      "kind": "lemma",
+      "signature": "@[simp] lemma diagOpMax_toFun_apply (lam : \u2115 \u2192 \u211d) (x : (diagOpMax lam).domain) (k : \u2115) : ((diagOpMax lam).toFun x) k = (lam k : \u2102) * (x : DiagH) k",
+      "hash": "cfd95c9380c8d44d"
+    },
+    "diagOpMax_isSymmetric": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorMaximal.lean",
+      "line": 105,
+      "kind": "lemma",
+      "signature": "lemma diagOpMax_isSymmetric (lam : \u2115 \u2192 \u211d) : (diagOpMax lam).IsSymmetric := by intro x y rw [lp.inner_eq_tsum, lp.inner_eq_tsum] refine tsum_congr (fun k => ?_) simp only [diagOpMax_toFun_apply, RCLike.inner_apply', map_mul, Complex.conj_ofReal] ring /-! ### `D_max` extends the core `diagOp` -/ /",
+      "hash": "848cbd1d1c90d85c"
+    },
+    "diagOpMax_isExtension": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorMaximal.lean",
+      "line": 116,
+      "kind": "lemma",
+      "signature": "lemma diagOpMax_isExtension (lam : \u2115 \u2192 \u211d) : (diagOpMax lam).IsExtensionOf (diagOp lam) := by rintro p \u27e8x, rfl\u27e9",
+      "hash": "2fcf4316cf6dc565"
+    },
+    "diagOpMax_isClosed": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorMaximal.lean",
+      "line": 132,
+      "kind": "lemma",
+      "signature": "lemma diagOpMax_isClosed (lam : \u2115 \u2192 \u211d) : (diagOpMax lam).IsClosed := by rw [UnboundedOperator.IsClosed] apply isClosed_of_closure_subset intro q hq rw [mem_closure_iff_seq_limit] at hq obtain \u27e8p, hp_mem, hp_tend\u27e9",
+      "hash": "8aff7e36ef4740e8"
+    },
+    "closure_diagOp_le_diagOpMax": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorMaximal.lean",
+      "line": 179,
+      "kind": "theorem",
+      "signature": "theorem closure_diagOp_le_diagOpMax (lam : \u2115 \u2192 \u211d) : (diagOpMax lam).IsExtensionOf (closure (diagOp lam))",
+      "hash": "17416c49c159b314"
+    },
+    "diagOp_apply_single": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 78,
+      "kind": "theorem",
+      "signature": "theorem diagOp_apply_single (lam : \u2115 \u2192 \u211d) (k : \u2115) (a : \u2102) : (diagOp lam).toFun \u27e8lp.single 2 k a, single_mem_finiteSupp k a\u27e9 = (lam k : \u2102) \u2022 lp.single 2 k a",
+      "hash": "4c55c51a7f29fd22"
+    },
+    "single_one_ne_zero": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 93,
+      "kind": "lemma",
+      "signature": "lemma single_one_ne_zero (k : \u2115) : (lp.single 2 k (1 : \u2102)) \u2260 (0 : DiagH) := by intro h have h1",
+      "hash": "dd83e80753099f9d"
+    },
+    "diagOp_lam_mem_pointSpectrum": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 105,
+      "kind": "theorem",
+      "signature": "theorem diagOp_lam_mem_pointSpectrum (lam : \u2115 \u2192 \u211d) (k : \u2115) : (lam k : \u2102) \u2208 (diagOp lam).pointSpectrum",
+      "hash": "0880a468684ad082"
+    },
+    "diagOp_pointSpectrum_subset_range": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 122,
+      "kind": "theorem",
+      "signature": "theorem diagOp_pointSpectrum_subset_range (lam : \u2115 \u2192 \u211d) : (diagOp lam).pointSpectrum \u2286 Set.range (fun k => (lam k : \u2102))",
+      "hash": "8e648f8028020ad0"
+    },
+    "diagOp_pointSpectrum": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 150,
+      "kind": "theorem",
+      "signature": "theorem diagOp_pointSpectrum (lam : \u2115 \u2192 \u211d) : (diagOp lam).pointSpectrum = Set.range (fun k => (lam k : \u2102))",
+      "hash": "6c90060174564680"
+    },
+    "diagOp_pointSpectrum_real": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 161,
+      "kind": "theorem",
+      "signature": "theorem diagOp_pointSpectrum_real (lam : \u2115 \u2192 \u211d) : (diagOp lam).pointSpectrum \u2286 {z : \u2102 | z.im = 0}",
+      "hash": "cfd3d2f6f5d5785b"
+    },
+    "numberOperator_apply_single": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 172,
+      "kind": "theorem",
+      "signature": "theorem numberOperator_apply_single (n : \u2115) (a : \u2102) : numberOperator.toFun \u27e8lp.single 2 n a, single_mem_finiteSupp n a\u27e9 = (n : \u2102) \u2022 lp.single 2 n a",
+      "hash": "6d0bb00bb093d519"
+    },
+    "numberOperator_pointSpectrum": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 182,
+      "kind": "theorem",
+      "signature": "theorem numberOperator_pointSpectrum : numberOperator.pointSpectrum = Set.range (fun n : \u2115 => (n : \u2102))",
+      "hash": "c4555826e6da41da"
+    },
+    "numberOperator_groundState_mem": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 190,
+      "kind": "theorem",
+      "signature": "theorem numberOperator_groundState_mem : (0 : \u2102) \u2208 numberOperator.pointSpectrum := by rw [numberOperator_pointSpectrum] exact \u27e80, by norm_num\u27e9 /",
+      "hash": "3c0f596b1dfb401e"
+    },
+    "numberOperator_firstExcited_mem": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 196,
+      "kind": "theorem",
+      "signature": "theorem numberOperator_firstExcited_mem : (1 : \u2102) \u2208 numberOperator.pointSpectrum := by rw [numberOperator_pointSpectrum] exact \u27e81, by norm_num\u27e9 /",
+      "hash": "2bfd5bb60b694ffe"
+    },
+    "numberOperator_spectral_gap": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 205,
+      "kind": "theorem",
+      "signature": "theorem numberOperator_spectral_gap {z : \u2102} (hz : z \u2208 numberOperator.pointSpectrum) : z = 0 \u2228 (z.im = 0 \u2227 1 \u2264 z.re)",
+      "hash": "aae7effae9889d63"
+    },
+    "diagOp_closure_isSelfAdjoint": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 230,
+      "kind": "theorem",
+      "signature": "theorem diagOp_closure_isSelfAdjoint (lam : \u2115 \u2192 \u211d) : (UnboundedOperator.closure (diagOp lam)).IsSelfAdjoint",
+      "hash": "30cdf80441894623"
+    },
+    "numberOperator_closure_isSelfAdjoint": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 236,
+      "kind": "theorem",
+      "signature": "theorem numberOperator_closure_isSelfAdjoint : (UnboundedOperator.closure numberOperator).IsSelfAdjoint",
+      "hash": "96e381af990be164"
+    },
+    "diagOp_isClosable": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 250,
+      "kind": "theorem",
+      "signature": "theorem diagOp_isClosable (lam : \u2115 \u2192 \u211d) : (diagOp lam).IsClosable := by intro y h0y rw [mem_closure_iff_seq_limit] at h0y obtain \u27e8p, hp_mem, hp_tend\u27e9",
+      "hash": "9e2cb21166ad3bcc"
+    },
+    "diagOpMax_le_closure": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 296,
+      "kind": "theorem",
+      "signature": "theorem diagOpMax_le_closure (lam : \u2115 \u2192 \u211d) : (UnboundedOperator.closure (diagOp lam)).IsExtensionOf (diagOpMax lam)",
+      "hash": "241998b9d8b46509"
+    },
+    "closure_diagOp_eq_diagOpMax": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 318,
+      "kind": "theorem",
+      "signature": "theorem closure_diagOp_eq_diagOpMax (lam : \u2115 \u2192 \u211d) : UnboundedOperator.closure (diagOp lam) = diagOpMax lam",
+      "hash": "9dc77c4ea4c53bfb"
+    },
+    "diagOpMax_isSelfAdjoint": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 327,
+      "kind": "theorem",
+      "signature": "theorem diagOpMax_isSelfAdjoint (lam : \u2115 \u2192 \u211d) : (diagOpMax lam).IsSelfAdjoint := by rw [\u2190 closure_diagOp_eq_diagOpMax] exact diagOp_closure_isSelfAdjoint lam /-! ### The point spectrum survives passage to the closure -/ /",
+      "hash": "c655b8641eb6cb7f"
+    },
+    "diagOp_closure_lam_mem_pointSpectrum": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 339,
+      "kind": "theorem",
+      "signature": "theorem diagOp_closure_lam_mem_pointSpectrum (lam : \u2115 \u2192 \u211d) (k : \u2115) : (lam k : \u2102) \u2208 (UnboundedOperator.closure (diagOp lam)).pointSpectrum",
+      "hash": "dda2e4f2423a9969"
+    },
+    "numberOperator_closure_n_mem_pointSpectrum": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 361,
+      "kind": "theorem",
+      "signature": "theorem numberOperator_closure_n_mem_pointSpectrum (n : \u2115) : (n : \u2102) \u2208 (UnboundedOperator.closure numberOperator).pointSpectrum",
+      "hash": "59553b1675d81328"
+    },
+    "diagOpMax_lam_mem_pointSpectrum": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 370,
+      "kind": "theorem",
+      "signature": "theorem diagOpMax_lam_mem_pointSpectrum (lam : \u2115 \u2192 \u211d) (k : \u2115) : (lam k : \u2102) \u2208 (diagOpMax lam).pointSpectrum",
+      "hash": "05eb34d69f498fa9"
+    },
+    "diagOpMax_pointSpectrum_subset_range": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 378,
+      "kind": "theorem",
+      "signature": "theorem diagOpMax_pointSpectrum_subset_range (lam : \u2115 \u2192 \u211d) : (diagOpMax lam).pointSpectrum \u2286 Set.range (fun k => (lam k : \u2102))",
+      "hash": "61085e09c6fe515b"
+    },
+    "diagOpMax_pointSpectrum": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 400,
+      "kind": "theorem",
+      "signature": "theorem diagOpMax_pointSpectrum (lam : \u2115 \u2192 \u211d) : (diagOpMax lam).pointSpectrum = Set.range (fun k => (lam k : \u2102))",
+      "hash": "282f66c2d4138c5b"
+    },
+    "diagOpMax_closure_range_subset_spectrum": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 414,
+      "kind": "theorem",
+      "signature": "theorem diagOpMax_closure_range_subset_spectrum (lam : \u2115 \u2192 \u211d) : _root_.closure (Set.range (fun k => (lam k : \u2102))) \u2286 (diagOpMax lam).spectrum",
+      "hash": "cc85adef822e8a35"
+    },
+    "numberOperatorMax": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 427,
+      "kind": "def",
+      "signature": "noncomputable def numberOperatorMax : UnboundedOperator DiagH := diagOpMax (fun n => (n : \u211d)) /",
+      "hash": "89d672f216447935"
+    },
+    "numberOperatorMax_isSelfAdjoint": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 431,
+      "kind": "theorem",
+      "signature": "theorem numberOperatorMax_isSelfAdjoint : numberOperatorMax.IsSelfAdjoint := diagOpMax_isSelfAdjoint (fun n => (n : \u211d)) /",
+      "hash": "38aeb33e1841444f"
+    },
+    "numberOperatorMax_pointSpectrum": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 437,
+      "kind": "theorem",
+      "signature": "theorem numberOperatorMax_pointSpectrum : numberOperatorMax.pointSpectrum = Set.range (fun n : \u2115 => (n : \u2102))",
+      "hash": "140ea5e9e446248a"
+    },
+    "numberOperatorMax_groundState_mem": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 444,
+      "kind": "theorem",
+      "signature": "theorem numberOperatorMax_groundState_mem : (0 : \u2102) \u2208 numberOperatorMax.pointSpectrum := by rw [numberOperatorMax_pointSpectrum] exact \u27e80, by norm_num\u27e9 /",
+      "hash": "3d234b3589355bd2"
+    },
+    "numberOperatorMax_firstExcited_mem": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 449,
+      "kind": "theorem",
+      "signature": "theorem numberOperatorMax_firstExcited_mem : (1 : \u2102) \u2208 numberOperatorMax.pointSpectrum := by rw [numberOperatorMax_pointSpectrum] exact \u27e81, by norm_num\u27e9 /",
+      "hash": "90747600bfff727d"
+    },
+    "numberOperatorMax_spectral_gap": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 457,
+      "kind": "theorem",
+      "signature": "theorem numberOperatorMax_spectral_gap {z : \u2102} (hz : z \u2208 numberOperatorMax.pointSpectrum) : z = 0 \u2228 (z.im = 0 \u2227 1 \u2264 z.re)",
+      "hash": "86f6f9db2f79a77d"
+    },
+    "mul\u21132_mem\u2113p": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 472,
+      "kind": "lemma",
+      "signature": "lemma mul\u21132_mem\u2113p (c : \u2115 \u2192 \u2102) (M : \u211d) (hM : \u2200 k, \u2016c k\u2016 \u2264 M) (y : DiagH) : Mem\u2113p (fun k => c k * (y : DiagH) k) 2",
+      "hash": "318e106c0a067b50"
+    },
+    "mul\u21132": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 488,
+      "kind": "def",
+      "signature": "noncomputable def mul\u21132 (c : \u2115 \u2192 \u2102) (M : \u211d) (hM : \u2200 k, \u2016c k\u2016 \u2264 M) : DiagH \u2192L[\u2102] DiagH := LinearMap.mkContinuous { toFun",
+      "hash": "9c03c8c63519115d"
+    },
+    "mul\u21132_apply": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 514,
+      "kind": "lemma",
+      "signature": "@[simp] lemma mul\u21132_apply (c : \u2115 \u2192 \u2102) (M : \u211d) (hM : \u2200 k, \u2016c k\u2016 \u2264 M) (y : DiagH) (k : \u2115) : ((mul\u21132 c M hM y) : DiagH) k = c k * (y : DiagH) k",
+      "hash": "89a03f6df5921820"
+    },
+    "diagResolvent": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 522,
+      "kind": "def",
+      "signature": "noncomputable def diagResolvent (lam : \u2115 \u2192 \u211d) (z : \u2102) (hz : z \u2209 _root_.closure (Set.range (fun k => (lam k : \u2102)))) : DiagH \u2192L[\u2102] DiagH",
+      "hash": "445943063e9caacb"
+    },
+    "diagResolvent_sub_ne": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 537,
+      "kind": "lemma",
+      "signature": "lemma diagResolvent_sub_ne (lam : \u2115 \u2192 \u211d) {z : \u2102} (hz : z \u2209 _root_.closure (Set.range (fun k => (lam k : \u2102)))) (k : \u2115) : (lam k : \u2102) - z \u2260 0",
+      "hash": "21d12c4bd5075eb8"
+    },
+    "diagResolvent_mem": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 547,
+      "kind": "lemma",
+      "signature": "lemma diagResolvent_mem (lam : \u2115 \u2192 \u211d) {z : \u2102} (hz : z \u2209 _root_.closure (Set.range (fun k => (lam k : \u2102)))) (y : DiagH) : (diagResolvent lam z hz y : DiagH) \u2208 maxDomain lam",
+      "hash": "38180589b3ff5841"
+    },
+    "diagResolvent_shiftByScalar": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 561,
+      "kind": "lemma",
+      "signature": "lemma diagResolvent_shiftByScalar (lam : \u2115 \u2192 \u211d) {z : \u2102} (hz : z \u2209 _root_.closure (Set.range (fun k => (lam k : \u2102)))) (y : DiagH) : (diagOpMax lam).shiftByScalar z \u27e8diagResolvent lam z hz y, diagResolvent_mem lam hz y\u27e9 = y",
+      "hash": "18bc000b3863f609"
+    },
+    "diagOpMax_mem_resolventSet": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 575,
+      "kind": "theorem",
+      "signature": "theorem diagOpMax_mem_resolventSet (lam : \u2115 \u2192 \u211d) {z : \u2102} (hz : z \u2209 _root_.closure (Set.range (fun k => (lam k : \u2102)))) : z \u2208 (diagOpMax lam).resolventSet",
+      "hash": "f388b90bbcef717e"
+    },
+    "diagOpMax_spectrum_subset": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 601,
+      "kind": "theorem",
+      "signature": "theorem diagOpMax_spectrum_subset (lam : \u2115 \u2192 \u211d) : (diagOpMax lam).spectrum \u2286 _root_.closure (Set.range (fun k => (lam k : \u2102)))",
+      "hash": "ebb35f4a5e903a91"
+    },
+    "diagOpMax_spectrum": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 610,
+      "kind": "theorem",
+      "signature": "theorem diagOpMax_spectrum (lam : \u2115 \u2192 \u211d) : (diagOpMax lam).spectrum = _root_.closure (Set.range (fun k => (lam k : \u2102)))",
+      "hash": "a1103e1362fb5fa7"
+    },
+    "numberOperatorMax_spectrum": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 617,
+      "kind": "theorem",
+      "signature": "theorem numberOperatorMax_spectrum : numberOperatorMax.spectrum = _root_.closure (Set.range (fun n : \u2115 => (n : \u2102)))",
+      "hash": "8d297516a10602f9"
+    },
+    "isClosed_range_natCast_complex": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 626,
+      "kind": "theorem",
+      "signature": "theorem isClosed_range_natCast_complex : _root_.IsClosed (Set.range (fun n : \u2115 => (n : \u2102))) := by have h : (fun n : \u2115 => (n : \u2102)) = Complex.ofReal \u2218 (fun n : \u2115 => (n : \u211d))",
+      "hash": "90e71b68c9fdd13b"
+    },
+    "numberOperatorMax_spectrum_eq": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 636,
+      "kind": "theorem",
+      "signature": "theorem numberOperatorMax_spectrum_eq : numberOperatorMax.spectrum = Set.range (fun n : \u2115 => (n : \u2102))",
+      "hash": "4bab42f3913ce04c"
+    },
+    "numberOperatorMax_zero_mem_spectrum": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 641,
+      "kind": "theorem",
+      "signature": "theorem numberOperatorMax_zero_mem_spectrum : (0 : \u2102) \u2208 numberOperatorMax.spectrum := by rw [numberOperatorMax_spectrum_eq] exact \u27e80, by norm_num\u27e9 /",
+      "hash": "544c4121869771a2"
+    },
+    "numberOperatorMax_spectrum_gap": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 652,
+      "kind": "theorem",
+      "signature": "theorem numberOperatorMax_spectrum_gap {z : \u2102} (hz : z \u2208 numberOperatorMax.spectrum) : z = 0 \u2228 (z.im = 0 \u2227 1 \u2264 z.re)",
+      "hash": "333b30f9fa0d935a"
     },
     "hille_yosida_forward": {
       "file": "PhysProof/Analysis/UnboundedOperator/HilleYosida.lean",
@@ -35323,6 +35904,41 @@
       "signature": "theorem ofParallel_globalStep {\u03b9 : Type*} {S : \u03b9 \u2192 Type*} (f : \u2200 i, S i \u2192 S i) : (NetworkMachine.ofParallel f).globalStep = parallelRun f",
       "hash": "e78a275814b449d6"
     },
+    "NetworkMachine.asyncStep": {
+      "file": "PhysProof/Wheeler/Architecture.lean",
+      "line": 181,
+      "kind": "def",
+      "signature": "def NetworkMachine.asyncStep {\u03b9 : Type*} {S : \u03b9 \u2192 Type*} [DecidableEq \u03b9] (M : NetworkMachine S) (i : \u03b9) : (\u2200 j, S j) \u2192 (\u2200 j, S j)",
+      "hash": "291c9873dc00ffce"
+    },
+    "NetworkMachine.LocalUpdates": {
+      "file": "PhysProof/Wheeler/Architecture.lean",
+      "line": 189,
+      "kind": "def",
+      "signature": "def NetworkMachine.LocalUpdates {\u03b9 : Type*} {S : \u03b9 \u2192 Type*} (M : NetworkMachine S) : Prop",
+      "hash": "d512895c7a38f4ba"
+    },
+    "NetworkMachine.ofParallel_localUpdates": {
+      "file": "PhysProof/Wheeler/Architecture.lean",
+      "line": 195,
+      "kind": "theorem",
+      "signature": "theorem NetworkMachine.ofParallel_localUpdates {\u03b9 : Type*} {S : \u03b9 \u2192 Type*} (f : \u2200 i, S i \u2192 S i) : (NetworkMachine.ofParallel f).LocalUpdates",
+      "hash": "945d0f247e7cd1d3"
+    },
+    "NetworkMachine.asyncStep_comm": {
+      "file": "PhysProof/Wheeler/Architecture.lean",
+      "line": 213,
+      "kind": "theorem",
+      "signature": "theorem NetworkMachine.asyncStep_comm {\u03b9 : Type*} {S : \u03b9 \u2192 Type*} [DecidableEq \u03b9] (M : NetworkMachine S) (hM : M.LocalUpdates) {i j : \u03b9} (hij : i \u2260 j) (s : \u2200 k, S k) : M.asyncStep i (M.asyncStep j s) = M.asyncStep j (M.asyncStep i s)",
+      "hash": "3656f3179266fa79"
+    },
+    "NetworkMachine.ofParallel_asyncStep_comm": {
+      "file": "PhysProof/Wheeler/Architecture.lean",
+      "line": 230,
+      "kind": "theorem",
+      "signature": "theorem NetworkMachine.ofParallel_asyncStep_comm {\u03b9 : Type*} {S : \u03b9 \u2192 Type*} [DecidableEq \u03b9] (f : \u2200 i, S i \u2192 S i) {i j : \u03b9} (hij : i \u2260 j) (s : \u2200 k, S k) : (NetworkMachine.ofParallel f).asyncStep i ((NetworkMachine.ofParallel f).asyncStep j s) = (NetworkMachine.ofParallel f).asyncStep j ((NetworkMachine.ofParallel f).asyncStep i s)",
+      "hash": "e86699bd9ff4337a"
+    },
     "MetaphorId": {
       "file": "PhysProof/Wheeler/Basic.lean",
       "line": 100,
@@ -35353,38 +35969,73 @@
     },
     "recursive_iteration_semigroup": {
       "file": "PhysProof/Wheeler/Catalogue.lean",
-      "line": 86,
+      "line": 87,
       "kind": "theorem",
       "signature": "theorem recursive_iteration_semigroup {S : Type*} (f : S \u2192 S) (m n : \u2115) (x : S) : serialRun f (m + n) x = serialRun f m (serialRun f n x)",
       "hash": "b28ea4f646911ed6"
     },
     "Memory": {
       "file": "PhysProof/Wheeler/Catalogue.lean",
-      "line": 96,
+      "line": 97,
       "kind": "structure",
       "signature": "structure Memory (S A : Type*) where /",
       "hash": "b6056e74d92d8451"
     },
     "AdminHierarchy": {
       "file": "PhysProof/Wheeler/Catalogue.lean",
-      "line": 105,
+      "line": 106,
       "kind": "structure",
       "signature": "structure AdminHierarchy (\u03b9 : Type*) where /",
       "hash": "d6d74dc4347a16dc"
     },
     "classifyMetaphor": {
       "file": "PhysProof/Wheeler/Catalogue.lean",
-      "line": 115,
+      "line": 116,
       "kind": "def",
       "signature": "def classifyMetaphor (i : MetaphorId) : FormalStatus := match i.val with",
       "hash": "b25048133b674684"
     },
     "classifyMetaphor_uses_all_buckets": {
       "file": "PhysProof/Wheeler/Catalogue.lean",
-      "line": 179,
+      "line": 180,
       "kind": "theorem",
       "signature": "theorem classifyMetaphor_uses_all_buckets : Function.Surjective classifyMetaphor := by intro s cases s with | hasKernel => exact \u27e8\u27e80, by norm_num\u27e9, rfl\u27e9",
       "hash": "fa41c176b29fbc8d"
+    },
+    "count_hasKernel": {
+      "file": "PhysProof/Wheeler/Catalogue.lean",
+      "line": 208,
+      "kind": "theorem",
+      "signature": "theorem count_hasKernel : (Finset.univ.filter (fun m => classifyMetaphor m = FormalStatus.hasKernel)).card = 17",
+      "hash": "9598080923310fff"
+    },
+    "count_reuseCited": {
+      "file": "PhysProof/Wheeler/Catalogue.lean",
+      "line": 213,
+      "kind": "theorem",
+      "signature": "theorem count_reuseCited : (Finset.univ.filter (fun m => classifyMetaphor m = FormalStatus.reuseCited)).card = 9",
+      "hash": "5e8d6d66a3c09661"
+    },
+    "count_structuralOnly": {
+      "file": "PhysProof/Wheeler/Catalogue.lean",
+      "line": 218,
+      "kind": "theorem",
+      "signature": "theorem count_structuralOnly : (Finset.univ.filter (fun m => classifyMetaphor m = FormalStatus.structuralOnly)).card = 11",
+      "hash": "7c8bfff8326afa83"
+    },
+    "count_philosophical": {
+      "file": "PhysProof/Wheeler/Catalogue.lean",
+      "line": 223,
+      "kind": "theorem",
+      "signature": "theorem count_philosophical : (Finset.univ.filter (fun m => classifyMetaphor m = FormalStatus.philosophical)).card = 11",
+      "hash": "41d6688adfa503ca"
+    },
+    "counts_partition": {
+      "file": "PhysProof/Wheeler/Catalogue.lean",
+      "line": 230,
+      "kind": "theorem",
+      "signature": "theorem counts_partition : (Finset.univ.filter (fun m => classifyMetaphor m = FormalStatus.hasKernel)).card + (Finset.univ.filter (fun m => classifyMetaphor m = FormalStatus.reuseCited)).card + (Finset.univ.filter (fun m => classifyMetaphor m = FormalStatus.structuralOnly)).card + (Finset.univ.filter (fun m => classifyMetaphor m = FormalStatus.philosophical)).card = Fintype.card MetaphorId",
+      "hash": "52ddca4f4229ef91"
     },
     "finitism_eventual_periodicity": {
       "file": "PhysProof/Wheeler/Discreteness.lean",
