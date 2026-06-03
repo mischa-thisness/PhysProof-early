@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace,Menlo,monospace">
+  <defs>
+    <linearGradient id="bg595" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#0e1732"/>
+    </linearGradient>
+    <marker id="ar595" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#7c8bb3"/>
+    </marker>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg595)"/>
+
+  <text x="24" y="30" fill="#e8edf6" font-size="15" font-weight="700">Closability by a coordinate squeeze — and the spectrum goes axiom-free</text>
+  <text x="24" y="48" fill="#7f8db0" font-size="11">graph limits of a diagonal operator are single-valued by an elementary limit argument — no essential self-adjointness needed</text>
+
+  <!-- ===== left: the coordinate-k squeeze ===== -->
+  <text x="40" y="80" fill="#9fb0d6" font-size="11">coordinate k, as (0,y) = lim (xₙ , D xₙ)</text>
+  <g transform="translate(40,150)">
+    <!-- value axis -->
+    <line x1="0" y1="0" x2="380" y2="0" stroke="#33507a" stroke-width="1"/>
+    <line x1="20" y1="-70" x2="20" y2="14" stroke="#23304f" stroke-width="1"/>
+    <text x="20" y="30" fill="#5ad6a0" font-size="10" text-anchor="middle">0</text>
+    <!-- the sequence (D xₙ)ₖ marching to 0 -->
+    <g fill="#fbbf24">
+      <circle cx="340" cy="0" r="4"/><circle cx="240" cy="0" r="4"/><circle cx="160" cy="0" r="4"/><circle cx="100" cy="0" r="4"/><circle cx="60" cy="0" r="4"/><circle cx="34" cy="0" r="3.4"/>
+    </g>
+    <g fill="#62719a" font-size="8" text-anchor="middle">
+      <text x="340" y="-10">n=1</text><text x="240" y="-10">2</text><text x="160" y="-10">3</text><text x="100" y="-10">4</text><text x="60" y="-10">5</text>
+    </g>
+    <path d="M348 16 C 220 40, 90 40, 28 16" stroke="#7c8bb3" stroke-width="1.2" fill="none" marker-end="url(#ar595)"/>
+    <text x="200" y="46" fill="#9db2d8" font-size="9" text-anchor="middle">(D xₙ)ₖ = λₖ (xₙ)ₖ  →  λₖ · 0  =  0</text>
+    <text x="200" y="-50" fill="#7f8db0" font-size="9" text-anchor="middle">but (D xₙ)ₖ → yₖ ,  and limits are unique</text>
+    <text x="40" y="-26" fill="#5ad6a0" font-size="10" text-anchor="middle">⇒ yₖ = 0</text>
+    <text x="0" y="64" fill="#62719a" font-size="9">coordinate eval is 1-Lipschitz on ℓ²  (lp.norm_apply_le_norm)</text>
+  </g>
+
+  <!-- divider -->
+  <line x1="470" y1="70" x2="470" y2="250" stroke="#23304f" stroke-width="1"/>
+
+  <!-- ===== right: the footprint transition for λₖ ∈ σₚ(D̄) ===== -->
+  <text x="500" y="86" fill="#9fb0d6" font-size="11">#print axioms  λₖ ∈ σₚ(D̄)</text>
+
+  <g>
+    <rect x="500" y="100" width="360" height="40" rx="5" fill="#241f10" stroke="#6a5f33"/>
+    <rect x="500" y="100" width="6" height="40" rx="2" fill="#a8923a"/>
+    <text x="516" y="118" fill="#9a8c63" font-size="10">before</text>
+    <text x="516" y="133" fill="#7d7150" font-size="9">propext · choice · Quot.sound · <tspan fill="#c98">nelson_axiom</tspan></text>
+    <line x1="640" y1="129" x2="828" y2="129" stroke="#c0593a" stroke-width="1.4"/>
+  </g>
+
+  <text x="680" y="160" fill="#5ad6a0" font-size="13" text-anchor="middle">↓ prove closability elementarily</text>
+
+  <g>
+    <rect x="500" y="170" width="360" height="40" rx="5" fill="#13261b" stroke="#1f6e43"/>
+    <rect x="500" y="170" width="6" height="40" rx="2" fill="#2ecc71"/>
+    <text x="516" y="188" fill="#bfe9cd" font-size="10">after</text>
+    <text x="516" y="203" fill="#7fb89a" font-size="9">{ propext · Classical.choice · Quot.sound }  —  axiom-free ✓</text>
+  </g>
+
+  <text x="500" y="240" fill="#62719a" font-size="9.5">the Nelson toll was never needed for the spectrum — only for self-adjointness (D̄ = D̄*).</text>
+
+  <text x="24" y="286" fill="#55648c" font-size="10">same theorem, lighter footprint: lighten the borrowed axiom before strengthening the claim · the truncation machinery now warms up the maximal-domain build</text>
+</svg>

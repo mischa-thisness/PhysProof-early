@@ -61,6 +61,7 @@ Charter Layer 1. No axiom, no sorry.
 import PhysProof.Analysis.UnboundedOperator.DiagonalOperator
 import PhysProof.Analysis.UnboundedOperator.Spectrum
 import PhysProof.Analysis.UnboundedOperator.Closure
+import Mathlib.Topology.Sequences
 
 namespace PhysProof
 
@@ -235,21 +236,64 @@ theorem numberOperator_closure_isSelfAdjoint :
     (UnboundedOperator.closure numberOperator).IsSelfAdjoint :=
   diagOp_closure_isSelfAdjoint (fun n => (n : ℝ))
 
+/-! ### Closability, the elementary (axiom-free) way -/
+
+open Filter Topology in
+/-- **The diagonal operator is closable — axiom-free.** If `(0, y)` is a limit of
+graph points `(xₙ, D xₙ)`, then at each coordinate `k`, `(D xₙ)ₖ = λₖ (xₙ)ₖ → λₖ·0 = 0`
+(coordinate evaluation is `1`-Lipschitz on `ℓ²`, `lp.norm_apply_le_norm`), while also
+`(D xₙ)ₖ → yₖ`; by uniqueness of limits `yₖ = 0` for all `k`, so `y = 0`. This is the
+single-valuedness of the closed graph proved by an elementary limit argument, with
+**no appeal to essential self-adjointness** — so it lifts the Nelson dependency off
+the point-spectrum transport below. -/
+theorem diagOp_isClosable (lam : ℕ → ℝ) : (diagOp lam).IsClosable := by
+  intro y h0y
+  rw [mem_closure_iff_seq_limit] at h0y
+  obtain ⟨p, hp_mem, hp_tend⟩ := h0y
+  have h1 : Tendsto (fun n => (p n).1) atTop (𝓝 (0 : DiagH)) :=
+    (continuous_fst.tendsto _).comp hp_tend
+  have h2 : Tendsto (fun n => (p n).2) atTop (𝓝 y) :=
+    (continuous_snd.tendsto _).comp hp_tend
+  -- coordinate evaluation is continuous on ℓ² (1-Lipschitz)
+  have coord : ∀ (f : ℕ → DiagH) (g : DiagH), Tendsto f atTop (𝓝 g) →
+      ∀ j, Tendsto (fun n => (f n) j) atTop (𝓝 (g j)) := by
+    intro f g hfg j
+    rw [tendsto_iff_norm_sub_tendsto_zero] at hfg ⊢
+    refine squeeze_zero (fun n => norm_nonneg _) (fun n => ?_) hfg
+    calc ‖(f n) j - g j‖ = ‖((f n) - g) j‖ := by rw [lp.coeFn_sub, Pi.sub_apply]
+      _ ≤ ‖(f n) - g‖ := lp.norm_apply_le_norm (by norm_num) _ j
+  apply lp.eq_zero_iff_coeFn_eq_zero.mpr
+  funext k
+  have hc1 : Tendsto (fun n => (p n).1 k) atTop (𝓝 0) := by
+    have := coord _ _ h1 k; simpa using this
+  have hc2 : Tendsto (fun n => (p n).2 k) atTop (𝓝 (y k)) := coord _ _ h2 k
+  -- the diagonal graph relation at coordinate k
+  have hrel : ∀ n, (p n).2 k = (lam k : ℂ) * (p n).1 k := by
+    intro n
+    obtain ⟨z, hz⟩ := SetLike.mem_coe.mp (hp_mem n)
+    have e1 : (↑z : DiagH) = (p n).1 := congrArg Prod.fst hz
+    have e2 : (diagOp lam).toFun z = (p n).2 := congrArg Prod.snd hz
+    rw [← e2, ← e1]
+    exact diagOp_toFun_apply lam z k
+  have hlim : Tendsto (fun n => (p n).2 k) atTop (𝓝 0) := by
+    have hm : Tendsto (fun n => (lam k : ℂ) * (p n).1 k) atTop (𝓝 ((lam k : ℂ) * 0)) :=
+      tendsto_const_nhds.mul hc1
+    rw [mul_zero] at hm
+    simp only [hrel]
+    exact hm
+  exact tendsto_nhds_unique hc2 hlim
+
 /-! ### The point spectrum survives passage to the closure -/
 
 /-- **Each eigenvalue `λₖ` is still an eigenvalue of the self-adjoint closure `D̄`.**
 The eigen-graph-point `(eₖ, λₖ eₖ)` of `D` lies in `D̄`'s graph (since `D̄` extends
 `D`), so `eₖ` is a nonzero eigenvector of `D̄` with eigenvalue `λₖ`. This transports
 the core point spectrum (s588) onto the genuine self-adjoint operator `D̄` (s593) —
-the spectrum lives on the closure, and it still contains every `λₖ`.
-
-Inherits the Nelson dependency (closability of `diagOp` is obtained here from
-`diagOp_isEssSelfAdjoint`, s585). -/
+the spectrum lives on the closure, and it still contains every `λₖ`. Axiom-free:
+closability comes from the elementary `diagOp_isClosable`, not from Nelson. -/
 theorem diagOp_closure_lam_mem_pointSpectrum (lam : ℕ → ℝ) (k : ℕ) :
     (lam k : ℂ) ∈ (UnboundedOperator.closure (diagOp lam)).pointSpectrum := by
-  have hT : (diagOp lam).IsClosable := by
-    obtain ⟨_, hc, he, _, _⟩ := diagOp_isEssSelfAdjoint lam
-    exact UnboundedOperator.isClosable_of_closed_extension hc he
+  have hT : (diagOp lam).IsClosable := diagOp_isClosable lam
   -- the eigen graph point of D, transported into D̄'s graph (D̄ extends D)
   have hcore : (lp.single 2 k 1, (lam k : ℂ) • lp.single 2 k 1)
       ∈ ((diagOp lam).graph : Set (DiagH × DiagH)) := by
@@ -296,6 +340,7 @@ assert_no_sorry UnboundedOperator.numberOperator_firstExcited_mem
 assert_no_sorry UnboundedOperator.numberOperator_spectral_gap
 assert_no_sorry UnboundedOperator.diagOp_closure_isSelfAdjoint
 assert_no_sorry UnboundedOperator.numberOperator_closure_isSelfAdjoint
+assert_no_sorry UnboundedOperator.diagOp_isClosable
 assert_no_sorry UnboundedOperator.diagOp_closure_lam_mem_pointSpectrum
 assert_no_sorry UnboundedOperator.numberOperator_closure_n_mem_pointSpectrum
 end PhysProof
