@@ -1,0 +1,234 @@
+/-
+Copyright (c) 2026 PhysProof. Released under Apache 2.0.
+
+# The point spectrum of the diagonal operator, read off the diagonal (s588)
+
+`DiagonalOperator.lean` (s584–585) builds the genuinely *unbounded* diagonal
+operator `D` with real eigenvalues `λ : ℕ → ℝ` on `ℓ²(ℕ, ℂ)`, equips it with an
+unconditional Stone isometry `e^{is·D}` and (via a Nelson use-site) essential
+self-adjointness. But the *defining physical identity* it keeps invoking —
+`N |n⟩ = n |n⟩` for the number operator — was never actually a theorem there.
+This module closes that gap and reads the **entire point spectrum** off the
+diagonal, with **no spectral theorem** and **no new axiom**:
+
+1. **The eigenvalue equation** `diagOp_apply_single`:
+      `D (a · eₖ) = λₖ · (a · eₖ)`,   `eₖ = lp.single 2 k 1`.
+   A one-line pointwise identity: `(λⱼ xⱼ)` collapses to `λₖ` exactly on the
+   support of a basis vector.
+
+2. **The point-spectrum characterization** `diagOp_pointSpectrum`:
+      `σₚ(D) = { λₖ : k ∈ ℕ }`   (`= Set.range (fun k => (λ k : ℂ))`).
+   - **⊇** Each `λₖ` is an eigenvalue, witnessed by `eₖ ≠ 0`.
+   - **⊆** Any eigenvalue `z` has a nonzero finitely-supported eigenvector `x`;
+     at any index `k` with `xₖ ≠ 0`, the diagonal kernel condition forces
+     `(λₖ − z) xₖ = 0`, hence `z = λₖ`. No off-diagonal eigenvector exists
+     because the operator is literally diagonal.
+   The argument never uses injectivity of `λ`, so it is exact even with
+   repeated eigenvalues (`Set.range` collapses the duplicates).
+
+3. **The number operator** `N |n⟩ = n |n⟩` (`numberOperator_apply_single`),
+   its spectrum `σₚ(N) = ℕ ⊂ ℂ` (`numberOperator_pointSpectrum`), its
+   **ground state** `0 ∈ σₚ(N)`, its **first excited state** `1 ∈ σₚ(N)`, and
+   its **spectral gap = 1**: every eigenvalue is real and either `0` or `≥ 1`
+   (`numberOperator_spectral_gap`). This is the discrete-spectrum,
+   bounded-below structure of the quantum-harmonic-oscillator occupation
+   number — derived, not postulated.
+
+This is the s585 open question answered: the spectrum of the concrete unbounded
+operator is established *directly from diagonal structure*, the same elementary
+way density was, sidestepping the spectral theorem entirely. It connects the
+s584 operator to the project's `pointSpectrum` machinery in
+`Spectrum.lean`.
+
+**Why the point spectrum and not the full `spectrum`.** `diagOp` is defined on
+the finitely-supported *core*, and `(D − z)` maps finite-support vectors to
+finite-support vectors — whose range is dense but never all of `ℓ²`. So
+`shiftByScalar z` is *never* surjective on the core, and the `resolventSet` of
+`Spectrum.lean` (which requires bijectivity `domain → H`) is empty for the
+*un-closed* `diagOp`. The honest full-spectrum statement `σ(D̄) = closure {λₖ}`
+is a fact about the **closure** `D̄` (self-adjoint, since `diagOp` is essentially
+self-adjoint — `diagOp_isEssSelfAdjoint`, s585), and needs the closure /
+bounded-inverse construction, not the bare core. The **point** spectrum, by
+contrast, is well-posed directly on the core: every eigenvector `eₖ` already
+lives in the finite-support domain. That is what this module establishes.
+
+Charter Layer 1. No axiom, no sorry.
+
+## References
+* Reed-Simon, *Methods of Modern Mathematical Physics I*, VII (point spectrum).
+* Reed-Simon, *Methods of Modern Mathematical Physics II*, X.39 (number operator).
+-/
+import PhysProof.Analysis.UnboundedOperator.DiagonalOperator
+import PhysProof.Analysis.UnboundedOperator.Spectrum
+
+namespace PhysProof
+
+namespace UnboundedOperator
+
+/-! ### The eigenvalue equation `D (a·eₖ) = λₖ (a·eₖ)` -/
+
+/-- **The diagonal operator acts on a basis vector by its eigenvalue.**
+    `D (a · eₖ) = λₖ · (a · eₖ)` where `eₖ = lp.single 2 k 1`. Pointwise the
+    coefficient `λⱼ` multiplies `(lp.single 2 k a) j`, which vanishes off `k`,
+    so only the value `λₖ` survives — the defining property of a diagonal
+    operator, here for the genuinely unbounded `D`. -/
+theorem diagOp_apply_single (lam : ℕ → ℝ) (k : ℕ) (a : ℂ) :
+    (diagOp lam).toFun ⟨lp.single 2 k a, single_mem_finiteSupp k a⟩
+      = (lam k : ℂ) • lp.single 2 k a := by
+  -- the coercion of the explicit domain element back to ℓ² is the basis vector
+  have hcoe : ((⟨lp.single 2 k a, single_mem_finiteSupp k a⟩ : (diagOp lam).domain) : DiagH)
+      = lp.single 2 k a := rfl
+  apply lp.ext
+  funext j
+  rw [diagOp_toFun_apply, hcoe, lp.coeFn_smul, Pi.smul_apply, smul_eq_mul]
+  by_cases hjk : j = k
+  · subst hjk; rfl
+  · simp only [lp.single_apply, Pi.single_eq_of_ne hjk, mul_zero]
+
+/-- A single basis vector `eₖ = lp.single 2 k 1` is nonzero in `ℓ²`
+    (its `k`-th coordinate is `1`). -/
+lemma single_one_ne_zero (k : ℕ) : (lp.single 2 k (1 : ℂ)) ≠ (0 : DiagH) := by
+  intro h
+  have h1 := congrArg (fun f : DiagH => f k) h
+  simp only [lp.single_apply_self, lp.coeFn_zero, Pi.zero_apply] at h1
+  exact one_ne_zero h1
+
+/-! ### The point spectrum is exactly the eigenvalue set -/
+
+/-- **Every `λₖ` is an eigenvalue of `D`** — the forward inclusion
+    `{λₖ} ⊆ σₚ(D)`. The eigenvector is the basis vector `eₖ = lp.single 2 k 1`,
+    which is nonzero and satisfies `(D − λₖ) eₖ = 0` by the eigenvalue
+    equation. -/
+theorem diagOp_lam_mem_pointSpectrum (lam : ℕ → ℝ) (k : ℕ) :
+    (lam k : ℂ) ∈ (diagOp lam).pointSpectrum := by
+  refine ⟨⟨lp.single 2 k 1, single_mem_finiteSupp k 1⟩, ?_, ?_⟩
+  · -- the basis vector is a nonzero element of the domain
+    exact fun hzero => single_one_ne_zero k (Submodule.coe_eq_zero.mpr hzero)
+  · -- (D − λₖ) eₖ = λₖ eₖ − λₖ eₖ = 0
+    have heq : (diagOp lam).shiftByScalar (lam k : ℂ)
+          ⟨lp.single 2 k 1, single_mem_finiteSupp k 1⟩
+        = (diagOp lam).toFun ⟨lp.single 2 k 1, single_mem_finiteSupp k 1⟩
+          - (lam k : ℂ) • lp.single 2 k 1 := rfl
+    rw [heq, diagOp_apply_single, sub_self]
+
+/-- **Every eigenvalue of `D` is some `λₖ`** — the reverse inclusion
+    `σₚ(D) ⊆ {λₖ}`. A nonzero eigenvector `x` has some coordinate `xₖ ≠ 0`;
+    the diagonal kernel condition `(λₖ − z) xₖ = 0` at that index forces
+    `z = λₖ`. No injectivity of `λ` is used, so repeated eigenvalues are
+    handled automatically. -/
+theorem diagOp_pointSpectrum_subset_range (lam : ℕ → ℝ) :
+    (diagOp lam).pointSpectrum ⊆ Set.range (fun k => (lam k : ℂ)) := by
+  rintro z ⟨x, hx0, hxeq⟩
+  -- the underlying ℓ² vector is nonzero, so it has a nonzero coordinate
+  have hxne : (↑x : DiagH) ≠ 0 := fun h => hx0 (Submodule.coe_eq_zero.mp h)
+  obtain ⟨k, hk⟩ : ∃ k, (↑x : DiagH) k ≠ 0 := by
+    by_contra hcon
+    rw [not_exists] at hcon
+    apply hxne
+    apply lp.eq_zero_iff_coeFn_eq_zero.mpr
+    funext j
+    exact not_not.mp (hcon j)
+  refine ⟨k, ?_⟩
+  -- evaluate the kernel condition (D − z) x = 0 at the index k
+  have hsub0 : (diagOp lam).toFun x - z • (↑x : DiagH) = 0 := hxeq
+  have hk_eq : (lam k : ℂ) * (↑x : DiagH) k - z * (↑x : DiagH) k = 0 := by
+    have h2 : ((diagOp lam).toFun x - z • (↑x : DiagH)) k = (0 : DiagH) k := by rw [hsub0]
+    rwa [lp.coeFn_sub, Pi.sub_apply, diagOp_toFun_apply, lp.coeFn_smul, Pi.smul_apply,
+      smul_eq_mul, lp.coeFn_zero, Pi.zero_apply] at h2
+  -- factor (λₖ − z) xₖ = 0; xₖ ≠ 0 ⇒ λₖ = z
+  have hfac : ((lam k : ℂ) - z) * (↑x : DiagH) k = 0 := by rw [sub_mul]; exact hk_eq
+  rcases mul_eq_zero.mp hfac with h | h
+  · exact sub_eq_zero.mp h
+  · exact absurd h hk
+
+/-- **The point spectrum of the diagonal operator is exactly its eigenvalue
+    set** `σₚ(D) = { λₖ : k ∈ ℕ }`, established directly from diagonal structure
+    with no spectral theorem. -/
+theorem diagOp_pointSpectrum (lam : ℕ → ℝ) :
+    (diagOp lam).pointSpectrum = Set.range (fun k => (lam k : ℂ)) := by
+  apply Set.Subset.antisymm (diagOp_pointSpectrum_subset_range lam)
+  rintro z ⟨k, rfl⟩
+  exact diagOp_lam_mem_pointSpectrum lam k
+
+/-- **The eigenvalues of a real diagonal operator are real** — `σₚ(D) ⊆ ℝ ⊂ ℂ`.
+    A direct, elementary witness of the self-adjoint spectral-reality principle
+    (`spectrum_real`): here it is read straight off the real eigenvalue sequence
+    `λ : ℕ → ℝ` via `diagOp_pointSpectrum`, rather than routed through the adjoint
+    machinery. -/
+theorem diagOp_pointSpectrum_real (lam : ℕ → ℝ) :
+    (diagOp lam).pointSpectrum ⊆ {z : ℂ | z.im = 0} := by
+  rw [diagOp_pointSpectrum]
+  rintro z ⟨k, rfl⟩
+  simp [Complex.ofReal_im]
+
+/-! ### The number operator `N |n⟩ = n |n⟩` and its spectrum -/
+
+/-- **`N |n⟩ = n |n⟩`** — the defining eigenvalue equation of the number
+    operator, the special case `λ n = n` of `diagOp_apply_single`. The physical
+    identity the module repeatedly invokes, now a theorem. -/
+theorem numberOperator_apply_single (n : ℕ) (a : ℂ) :
+    numberOperator.toFun ⟨lp.single 2 n a, single_mem_finiteSupp n a⟩
+      = (n : ℂ) • lp.single 2 n a := by
+  have h := diagOp_apply_single (fun m => (m : ℝ)) n a
+  simp only [Complex.ofReal_natCast] at h
+  exact h
+
+/-- **The spectrum of the number operator is the natural numbers**
+    `σₚ(N) = ℕ ⊂ ℂ`. The discrete, bounded-below occupation-number spectrum,
+    derived from the diagonal structure. -/
+theorem numberOperator_pointSpectrum :
+    numberOperator.pointSpectrum = Set.range (fun n : ℕ => (n : ℂ)) := by
+  have h : numberOperator.pointSpectrum = (diagOp (fun n => (n : ℝ))).pointSpectrum := rfl
+  rw [h, diagOp_pointSpectrum]
+  simp only [Complex.ofReal_natCast]
+
+/-- **The ground state** `0 ∈ σₚ(N)` — the vacuum `|0⟩` has occupation number
+    zero, the bottom of the spectrum. -/
+theorem numberOperator_groundState_mem : (0 : ℂ) ∈ numberOperator.pointSpectrum := by
+  rw [numberOperator_pointSpectrum]
+  exact ⟨0, by norm_num⟩
+
+/-- **The first excited state** `1 ∈ σₚ(N)` — `|1⟩` has occupation number one,
+    realising the spectral gap above the ground state. -/
+theorem numberOperator_firstExcited_mem : (1 : ℂ) ∈ numberOperator.pointSpectrum := by
+  rw [numberOperator_pointSpectrum]
+  exact ⟨1, by norm_num⟩
+
+/-- **The spectral gap of the number operator is `1`.** Every eigenvalue is
+    real (`z.im = 0`) and either the ground-state value `0` or at least `1` —
+    there is no eigenvalue strictly between `0` and `1`. Together with
+    `numberOperator_firstExcited_mem` (`1` *is* attained) this pins the gap
+    above the ground state at exactly `1`. -/
+theorem numberOperator_spectral_gap {z : ℂ} (hz : z ∈ numberOperator.pointSpectrum) :
+    z = 0 ∨ (z.im = 0 ∧ 1 ≤ z.re) := by
+  rw [numberOperator_pointSpectrum] at hz
+  obtain ⟨n, rfl⟩ := hz
+  rcases Nat.eq_zero_or_pos n with h | h
+  · subst h; left; norm_num
+  · right
+    refine ⟨Complex.natCast_im n, ?_⟩
+    rw [Complex.natCast_re]
+    exact_mod_cast h
+
+end UnboundedOperator
+
+end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (s588): the diagonal-operator point spectrum is
+-- entirely sorry-free and introduces no new axiom (no Nelson dependency —
+-- the spectrum is read directly off the diagonal).
+namespace PhysProof
+assert_no_sorry UnboundedOperator.diagOp_apply_single
+assert_no_sorry UnboundedOperator.single_one_ne_zero
+assert_no_sorry UnboundedOperator.diagOp_lam_mem_pointSpectrum
+assert_no_sorry UnboundedOperator.diagOp_pointSpectrum_subset_range
+assert_no_sorry UnboundedOperator.diagOp_pointSpectrum
+assert_no_sorry UnboundedOperator.diagOp_pointSpectrum_real
+assert_no_sorry UnboundedOperator.numberOperator_apply_single
+assert_no_sorry UnboundedOperator.numberOperator_pointSpectrum
+assert_no_sorry UnboundedOperator.numberOperator_groundState_mem
+assert_no_sorry UnboundedOperator.numberOperator_firstExcited_mem
+assert_no_sorry UnboundedOperator.numberOperator_spectral_gap
+end PhysProof
+-- ============================================================
