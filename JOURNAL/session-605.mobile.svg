@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="820" viewBox="0 0 460 820" font-family="ui-sans-serif, system-ui, sans-serif">
+  <!-- LEVEL grad · VIEWPORT mobile · session 605 · portrait twin of session-605.svg
+       the transport square, re-laid-out as a vertical stack -->
+  <defs>
+    <linearGradient id="gmbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#131a33"/></linearGradient>
+    <linearGradient id="gmacc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+    <marker id="gmar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8b9bd4"/></marker>
+  </defs>
+  <rect width="460" height="820" fill="url(#gmbg)"/>
+  <rect x="0" y="0" width="460" height="5" fill="url(#gmacc)"/>
+
+  <text x="28" y="54" fill="#e8edff" font-size="22" font-weight="700">diagOnBasis b c M hM</text>
+  <text x="28" y="82" fill="#8b9bd4" font-size="15">the bounded diagonal operator,</text>
+  <text x="28" y="104" fill="#8b9bd4" font-size="15">built by transport through b.repr</text>
+
+  <!-- vertical transport: H  (b.repr)  to  l2(N,C)  (mulLp c)  back to  H via b.repr.symm -->
+  <g text-anchor="middle">
+    <rect x="170" y="150" width="120" height="56" rx="12" fill="#1b2547" stroke="#5eead4" stroke-width="1.6"/>
+    <text x="230" y="186" fill="#e8edff" font-size="22">H</text>
+
+    <rect x="150" y="320" width="160" height="56" rx="12" fill="#211a40" stroke="#a78bfa" stroke-width="1.6"/>
+    <text x="230" y="356" fill="#e8edff" font-size="20">&#8467;&#178;(&#0953;, &#8450;)</text>
+
+    <rect x="170" y="490" width="120" height="56" rx="12" fill="#1b2547" stroke="#5eead4" stroke-width="1.6"/>
+    <text x="230" y="526" fill="#e8edff" font-size="22">H</text>
+  </g>
+
+  <g stroke="#8b9bd4" stroke-width="2.2" fill="none">
+    <line x1="230" y1="208" x2="230" y2="318" marker-end="url(#gmar)"/>
+    <line x1="230" y1="378" x2="230" y2="488" marker-end="url(#gmar)"/>
+  </g>
+  <text x="246" y="268" fill="#cdd6f4" font-size="14">b.repr</text>
+  <text x="246" y="438" fill="#cdd6f4" font-size="14">b.repr.symm</text>
+  <text x="300" y="352" fill="#a78bfa" font-size="14">mulLp c</text>
+
+  <!-- the action + the bound -->
+  <text x="28" y="600" fill="#8b9bd4" font-size="14">diagonal in the basis:</text>
+  <text x="28" y="626" fill="#e8edff" font-size="17">b.repr(D x)&#7522; = c&#7522; &#183; b.repr(x)&#7522;</text>
+  <text x="28" y="662" fill="#8b9bd4" font-size="14">bounded by the symbol:</text>
+  <text x="28" y="688" fill="#e8edff" font-size="17">&#8214;diagOnBasis&#8214; &#8804; M</text>
+
+  <text x="28" y="744" fill="#5eead4" font-size="14">7 decls · 0 sorry · 0 axiom · build green</text>
+  <text x="28" y="766" fill="#8b9bd4" font-size="14">next: &#963;(diagOnBasis) = closure(range c)</text>
+
+  <text x="28" y="804" fill="#8b9bd4" font-size="12" font-style="italic">Session 605 · diagonal operator · grad / Lean</text>
+</svg>

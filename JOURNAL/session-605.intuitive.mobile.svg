@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="820" viewBox="0 0 460 820" font-family="ui-sans-serif, system-ui, sans-serif">
+  <!-- LEVEL intuitive · VIEWPORT mobile · session 605 · portrait, vertical energy ladder
+       fonts >= 12 (clears the 8px floor at a 360px column: 12*0.78=9.4) -->
+  <defs>
+    <linearGradient id="imbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#131a33"/></linearGradient>
+    <linearGradient id="imacc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+  </defs>
+  <rect width="460" height="820" fill="url(#imbg)"/>
+  <rect x="0" y="0" width="460" height="5" fill="url(#imacc)"/>
+
+  <text x="28" y="56" fill="#e8edff" font-size="26" font-weight="700">A ground floor,</text>
+  <text x="28" y="90" fill="#e8edff" font-size="26" font-weight="700">a gap, then a ladder</text>
+  <text x="28" y="128" fill="#8b9bd4" font-size="15">a diagonal operator labels each</text>
+  <text x="28" y="150" fill="#8b9bd4" font-size="15">rung with its own number</text>
+
+  <!-- vertical energy ladder: ground at the bottom, gap, then climbing rungs -->
+  <line x1="120" y1="680" x2="120" y2="250" stroke="#3a4570" stroke-width="2"/>
+  <!-- ground state -->
+  <circle cx="120" cy="680" r="8" fill="#5ad6a0"/>
+  <text x="140" y="686" fill="#5ad6a0" font-size="15">0 · ground state</text>
+  <!-- gap region between ground (680) and first rung (612) -->
+  <path d="M104 674 Q86 646 104 618" fill="none" stroke="#fbbf24" stroke-width="2"/>
+  <text x="150" y="650" fill="#fbbf24" font-size="15" font-weight="700">the gap — empty</text>
+  <!-- climbing rungs (length grows with energy) -->
+  <g stroke="#a78bfa" stroke-width="3">
+    <line x1="120" y1="612" x2="168" y2="612"/>
+    <line x1="120" y1="552" x2="188" y2="552"/>
+    <line x1="120" y1="492" x2="208" y2="492"/>
+    <line x1="120" y1="432" x2="228" y2="432"/>
+    <line x1="120" y1="372" x2="248" y2="372"/>
+    <line x1="120" y1="312" x2="268" y2="312"/>
+  </g>
+  <g fill="#cdd6f4" font-size="15">
+    <text x="178" y="617">1</text>
+    <text x="198" y="557">2</text>
+    <text x="218" y="497">3</text>
+    <text x="238" y="437">4</text>
+    <text x="258" y="377">5</text>
+    <text x="278" y="317">6</text>
+  </g>
+  <text x="300" y="300" fill="#8b9bd4" font-size="14">higher</text>
+  <text x="300" y="320" fill="#8b9bd4" font-size="14">energy &#8593;</text>
+
+  <text x="28" y="730" fill="#5eead4" font-size="15">No energy is allowed in the gap.</text>
+  <text x="28" y="752" fill="#5eead4" font-size="15">That empty first step above the</text>
+  <text x="28" y="774" fill="#5eead4" font-size="15">ground state is what a mass gap is.</text>
+
+  <text x="28" y="804" fill="#8b9bd4" font-size="12" font-style="italic">Session 605 · diagonal operator · intuitive</text>
+</svg>

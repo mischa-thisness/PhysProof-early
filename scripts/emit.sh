@@ -473,29 +473,13 @@ fi
 if [ "$EVENT_TYPE" = "proved" ] && [ -n "$TARGET" ]; then
     CELEB_GEN="$DIR/generate-celebration-svg.py"
     if [ -f "$CELEB_GEN" ]; then
-        # Extract unblock count + difficulty from sorry-db for the generator
-        UNBLOCK_COUNT=0
-        DIFF_LABEL="UNKNOWN"
-        if [ -f "$PROJECT_DIR/.sorry-db" ]; then
-            CELEB_META=$(python3 -c "
-import json, sys
-try:
-    with open(sys.argv[1]) as f: db = json.load(f)
-    target = sys.argv[2]
-    for entry in db.get('sorrys', []):
-        dn = entry.get('decl_name', '')
-        if dn == target or dn.endswith('.' + target):
-            blocks = entry.get('blocks', [])
-            diff = entry.get('difficulty', 'UNKNOWN').upper()
-            print(f'{len(blocks)} {diff}')
-            break
-except Exception: pass
-" "$PROJECT_DIR/.sorry-db" "$TARGET" 2>/dev/null)
-            if [ -n "$CELEB_META" ]; then
-                read -r UNBLOCK_COUNT DIFF_LABEL <<< "$CELEB_META"
-            fi
-        fi
-        CELEB_SVG=$(python3 "$CELEB_GEN" "$TARGET" "$UNBLOCK_COUNT" "$DIFF_LABEL" 2>/dev/null)
+        # The generator looks the theorem up in .sorry-db itself — its plain
+        # meaning, symbolic identifier, Lean locator, and honesty bucket — and
+        # emits a physics-bearing strip well under the 4 KB message cap (the old
+        # ~16 KB fireworks were truncated by the API). The --explain block lets
+        # the feed's "?" reveal the intuitive + grad levels.
+        CELEB_SVG=$(python3 "$CELEB_GEN" "$TARGET" --explain \
+            --db "$PROJECT_DIR/.sorry-db" 2>/dev/null)
         if [ -n "$CELEB_SVG" ]; then
             # Recurse into emit.sh as insight — fire in background so the
             # original `proved` event doesn't wait on the celebration.

@@ -148,7 +148,8 @@ except Exception:
     BRIEFING_SVG=$(python3 scripts/generate-briefing-svg.py \
         "$SESSION_NUM" "$BUILD_LABEL" \
         "$OPEN_SORRYS" "$DONE_SORRYS" "$READY_SORRYS" "$STUCK_SORRYS" \
-        "$COMPLETION_PCT" "$LAST_SCORE" 2>/dev/null)
+        "$COMPLETION_PCT" "$LAST_SCORE" \
+        --priority .priority-ranking.json --db .sorry-db 2>/dev/null)
     if [ -n "$BRIEFING_SVG" ]; then
         bash scripts/emit.sh insight "session_${SESSION_NUM}_briefing" "$BRIEFING_SVG" 2>/dev/null || true
     fi

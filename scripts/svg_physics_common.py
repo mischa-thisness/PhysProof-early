@@ -366,18 +366,20 @@ def render_strip(content: dict, viewport: str = "desktop") -> str:
         out.append(f'<text x="14" y="58" fill="{BASE["dim"]}" font-size="9">'
                    f'{xesc(truncate(secondary, 92))}</text>')
     else:
-        # portrait mobile: stacked, larger fonts
-        out.append(render_motif(dom, 12, h - 42, w - 24, 34))
-        out.append(_badge(badge_label, tone, 14, 14, 11))
+        # portrait mobile: stacked, larger fonts. The motif sits in a dedicated
+        # bottom band with clear separation from the secondary text above it (a
+        # motif's only text — the spectral Δ — must not crowd the caption).
+        out.append(_badge(badge_label, tone, 14, 16, 11))
         if kicker:
-            out.append(f'<text x="14" y="52" fill="{BASE["faint"]}" font-size="10">'
+            out.append(f'<text x="14" y="42" fill="{BASE["faint"]}" font-size="10">'
                        f'{xesc(truncate(kicker, 34))}</text>')
         # primary may wrap to two lines on mobile
-        for i, line in enumerate(_wrap(primary, 34)[:2]):
-            out.append(f'<text x="14" y="{74 + i*20}" fill="{BASE["text"]}" font-size="14" '
+        for i, line in enumerate(_wrap(primary, 32)[:2]):
+            out.append(f'<text x="14" y="{66 + i*20}" fill="{BASE["text"]}" font-size="13" '
                        f'font-weight="600">{xesc(line)}</text>')
-        out.append(f'<text x="14" y="118" fill="{BASE["dim"]}" font-size="11">'
+        out.append(f'<text x="14" y="108" fill="{BASE["dim"]}" font-size="10">'
                    f'{xesc(truncate(secondary, 40))}</text>')
+        out.append(render_motif(dom, 12, 122, w - 24, 24))
     out.append("</svg>")
     return "".join(out)
 

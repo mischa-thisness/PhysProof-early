@@ -787,6 +787,10 @@ fi
 LATEST_J=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
 if [ -n "$LATEST_J" ]; then
     LATEST_SVG="${LATEST_J%.md}.svg"
+    # Self-test the scripted strip generators (briefing/celebration) — they pipe
+    # straight to emit.sh so nothing lands on disk to scan. Checks size (4 KB
+    # cap), mobile legibility, and honesty-bucket labels. Non-blocking.
+    echo "  $(python3 scripts/smoke-session-svg.py --check-generators --counts 2>/dev/null || true)"
     if [ -f "$LATEST_SVG" ]; then
         SIZE=$(wc -c < "$LATEST_SVG")
         echo "  SVG: $(basename "$LATEST_SVG") ($SIZE bytes, hand-authored)"

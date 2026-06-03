@@ -14,13 +14,20 @@ breaking the end flow. Flags:
     at translate(390,78))
   - <text> baselines sitting inside a layout-band gutter on 900x300 SVGs
   - <text> font-size below the 8pt floor (readability)
+  - OVERSIZE: an emitted strip (900x70 / 360x150) over the 4000-byte message
+    cap (the old fireworks bug — the API truncates and it renders garbled)
+  - MOBILE-ILLEGIBLE: a portrait variant (viewBox width <= 480) whose text
+    falls below the legibility floor after the phone-column down-scale
+  - HONESTY-MISMATCH (--check-generators): a non-genuine target rendered as PROVED
 
 Usage:
     python3 scripts/smoke-session-svg.py              # check all JOURNAL/session-*.svg
     python3 scripts/smoke-session-svg.py --latest     # check only the most recent
     python3 scripts/smoke-session-svg.py PATH.svg ... # check specific files
-    python3 scripts/smoke-session-svg.py --strict ... # exit 1 if any overlap/font-floor
+    python3 scripts/smoke-session-svg.py --strict ... # exit 1 on a real bug
     python3 scripts/smoke-session-svg.py --counts ... # one-line count summary, exit 0
+    python3 scripts/smoke-session-svg.py --mobile-width N ...  # phone column width (default 360)
+    python3 scripts/smoke-session-svg.py --check-generators   # drive + check the strip generators
 """
 import re
 import sys
@@ -84,6 +91,29 @@ FONT_SIZE_FLOOR = 8.0         # anything smaller is flagged as unreadable
 CHAR_WIDTH_FACTOR = 0.55      # monospace+sans average; conservative overestimate
 OVERLAP_Y_FACTOR = 1.5        # how close in y to consider "same row"
 OVERLAP_X_PAD = 8.0           # horizontal clearance required between text boxes
+
+# Generated-strip checks (2026-06 overhaul). The dashboard API truncates
+# SVG-bearing event messages at 4000 bytes (routes.js msgLimit); the old
+# celebration generator emitted ~16-27 KB, so strips arrived garbled. Only the
+# *emitted* strips are message-capped — briefing/celebration (900x70) and their
+# 360x150 mobile twins; session art (900x300) and heartbeat art ride other
+# pipelines with much larger caps, so OVERSIZE is scoped to strip dimensions.
+LEVELS = ("intuitive", "undergrad", "grad")
+VIEWPORTS = ("desktop", "mobile")
+SVG_BYTE_BUDGET = 4096
+# Portrait variants (viewBox width <= this) are shown at the phone column width;
+# their text must clear the legibility floor after the container down-scales.
+MOBILE_VARIANT_MAX_W = 480
+MOBILE_PX_FLOOR = 8.0
+MOBILE_WIDTH = 360            # assumed phone column width (overridable: --mobile-width)
+
+
+def _is_strip(vb):
+    """A message-emitted strip: 900x70 desktop or <=360x<=160 mobile twin."""
+    if vb is None:
+        return False
+    w, h = int(round(vb[2])), int(round(vb[3]))
+    return h <= 70 or (w <= 360 and h <= 160)
 
 _TRANSLATE_RE = re.compile(
     r'translate\(\s*([-\d.]+)\s*(?:[,\s]+\s*([-\d.]+)\s*)?\)'
@@ -248,17 +278,45 @@ def check_text_layout(text, vb):
                 f'"{t["content"]}" font-size={t["fs"]:g} below {FONT_SIZE_FLOOR:g}pt floor'
             )
 
+    # Mobile-variant legibility: a portrait twin (vb width <= 480) renders at the
+    # phone column width, so its viewBox-unit fonts down-scale by mobile_w/vb_w.
+    # The effective on-screen px must still clear the floor. (Wide desktop
+    # variants are NOT checked here — they are hidden on phones in favour of the
+    # twin, so flagging them would be noise.)
+    if vb is not None and vb[2] and vb[2] <= MOBILE_VARIANT_MAX_W:
+        scale = MOBILE_WIDTH / vb[2]
+        for t in texts:
+            eff = t["fs"] * scale
+            if eff < MOBILE_PX_FLOOR:
+                findings.append(
+                    f"  MOBILE-ILLEGIBLE: "
+                    f'"{t["content"]}" ~{eff:.1f}px effective at {MOBILE_WIDTH}px column '
+                    f'(< {MOBILE_PX_FLOOR:g}px floor; font-size={t["fs"]:g} on a {int(vb[2])}-wide canvas)'
+                )
+
     return findings
 
 
 def check_svg(path: Path) -> list:
+    return check_svg_text(path.read_text())
+
+
+def check_svg_text(text: str) -> list:
     findings = []
-    text = path.read_text()
     vb = parse_viewbox(text)
     if vb is None:
         findings.append(f"  no viewBox found")
         return findings
     vb_x, vb_y, vb_w, vb_h = vb
+
+    # Byte budget — only for message-emitted strips (see SVG_BYTE_BUDGET note).
+    if _is_strip(vb):
+        nbytes = len(text.encode("utf-8"))
+        if nbytes > SVG_BYTE_BUDGET:
+            findings.append(
+                f"  OVERSIZE: {nbytes} bytes > {SVG_BYTE_BUDGET} — the dashboard API "
+                f"truncates SVG event messages at 4000 bytes (strip would render garbled)"
+            )
 
     # Template-smell: scale > 20 is the buddy_scale = 26 signature.
     for m in re.finditer(r'transform="scale\(([-\d.]+)\)"', text):
@@ -331,16 +389,107 @@ def check_svg(path: Path) -> list:
     return findings
 
 
+def check_generators():
+    """Drive both scripted strip generators over representative targets and run
+    the strip checks on their output. The generators pipe straight to emit.sh —
+    nothing lands on disk — so this self-test is how end-session.sh validates
+    them. Also confirms the honesty badge matches each target's proof_kind.
+    Non-blocking. Returns a list of finding strings."""
+    import json
+    import subprocess
+    here = Path(__file__).resolve().parent
+    root = here.parent
+    findings = []
+    try:
+        es = json.loads((root / ".sorry-db").read_text()).get("sorrys", [])
+    except Exception:
+        es = []
+
+    def first(pred):
+        return next((e.get("decl_name") for e in es if e.get("decl_name") and pred(e)), None)
+
+    samples = []
+    g = first(lambda e: e.get("proof_kind") == "genuine" and e.get("description"))
+    if g:
+        samples.append((g, "genuine", "PROVED"))
+    sp = first(lambda e: e.get("proof_kind") == "specified")
+    if sp:
+        samples.append((sp, "specified", "SPECIFIED"))
+    ax = first(lambda e: e.get("proof_kind") == "axiom_discharged")
+    if ax:
+        samples.append((ax, "axiom_discharged", "DISCHARGED"))
+    nd = first(lambda e: e.get("proof_kind") == "genuine" and not e.get("description"))
+    if nd:
+        samples.append((nd, "genuine", "PROVED"))
+    longest = max((e.get("decl_name", "") for e in es), key=len, default="")
+    if longest:
+        samples.append((longest, None, None))
+    samples.append(("nonexistent_target_zzz", None, None))  # not-found fallback
+
+    celeb = here / "generate-celebration-svg.py"
+    for tgt, pk, badge_tok in samples:
+        for lvl in LEVELS:
+            for vp in VIEWPORTS:
+                tag = f"celebration[{tgt[:26]} {lvl}/{vp}]"
+                r = subprocess.run(
+                    ["python3", str(celeb), tgt, "--level", lvl, "--viewport", vp,
+                     "--db", str(root / ".sorry-db")],
+                    capture_output=True, text=True)
+                if r.returncode != 0 or not r.stdout.strip():
+                    findings.append(f"  GEN-FAIL: {tag}: {r.stderr.strip()[:120]}")
+                    continue
+                findings.extend(f"  {tag}:{f}" for f in check_svg_text(r.stdout))
+                if badge_tok and badge_tok not in r.stdout:
+                    findings.append(f"  HONESTY-MISSING: {tag}: expected badge '{badge_tok}'")
+                if pk and pk != "genuine" and badge_tok != "PROVED" and "PROVED" in r.stdout:
+                    findings.append(f"  HONESTY-MISMATCH: {tag}: non-genuine ({pk}) rendered as PROVED")
+
+    brief = here / "generate-briefing-svg.py"
+    for lvl in LEVELS:
+        for vp in VIEWPORTS:
+            tag = f"briefing[{lvl}/{vp}]"
+            r = subprocess.run(
+                ["python3", str(brief), "0", "green", "824", "813", "8", "3", "98", "75",
+                 "--level", lvl, "--viewport", vp,
+                 "--priority", str(root / ".priority-ranking.json"),
+                 "--db", str(root / ".sorry-db")],
+                capture_output=True, text=True)
+            if r.returncode != 0 or not r.stdout.strip():
+                findings.append(f"  GEN-FAIL: {tag}: {r.stderr.strip()[:120]}")
+                continue
+            findings.extend(f"  {tag}:{f}" for f in check_svg_text(r.stdout))
+    return findings
+
+
 def main():
+    global MOBILE_WIDTH
     args = sys.argv[1:]
-    strict = False
-    counts_only = False
-    if '--strict' in args:
-        strict = True
-        args = [a for a in args if a != '--strict']
-    if '--counts' in args:
-        counts_only = True
-        args = [a for a in args if a != '--counts']
+    strict = '--strict' in args
+    counts_only = '--counts' in args
+    check_gen = '--check-generators' in args
+    args = [a for a in args if a not in ('--strict', '--counts', '--check-generators')]
+    if '--mobile-width' in args:
+        i = args.index('--mobile-width')
+        try:
+            MOBILE_WIDTH = float(args[i + 1])
+            del args[i:i + 2]
+        except (IndexError, ValueError):
+            del args[i:i + 1]
+
+    if check_gen:
+        findings = check_generators()
+        gating = [f for f in findings
+                  if any(k in f for k in ('OVERSIZE', 'MOBILE-ILLEGIBLE', 'HONESTY', 'GEN-FAIL'))]
+        if counts_only:
+            print("smoke-session-svg(generators): "
+                  + ("clean" if not findings else f"{len(findings)} finding(s)"))
+        elif findings:
+            print("generators:")
+            for f in findings:
+                print(f)
+        else:
+            print("smoke-session-svg(generators): clean")
+        return 1 if (strict and gating) else 0
 
     if not args:
         paths = sorted(glob.glob('JOURNAL/session-*.svg'))
@@ -354,6 +503,8 @@ def main():
     overlap_count = 0
     band_count = 0
     font_count = 0
+    oversize_count = 0
+    mobile_count = 0
     for p in paths:
         path = Path(p)
         if not path.exists():
@@ -370,11 +521,16 @@ def main():
                     band_count += 1
                 elif 'FONT-TOO-SMALL' in f:
                     font_count += 1
+                elif 'OVERSIZE' in f:
+                    oversize_count += 1
+                elif 'MOBILE-ILLEGIBLE' in f:
+                    mobile_count += 1
             if not counts_only:
                 print(f"{path.name}:")
                 for f in findings:
                     print(f)
 
+    extra = f" oversize={oversize_count} mobile={mobile_count}" if (oversize_count or mobile_count) else ""
     if counts_only:
         # One-line summary suitable for end-session.sh banner.
         if flagged_files == 0:
@@ -382,7 +538,7 @@ def main():
         else:
             print(
                 f"smoke-session-svg: {flagged_files}/{len(paths)} flagged · "
-                f"overlaps={overlap_count} band={band_count} font={font_count}"
+                f"overlaps={overlap_count} band={band_count} font={font_count}{extra}"
             )
     elif flagged_files == 0:
         print(f"smoke-session-svg: {len(paths)} SVG(s) clean")
@@ -390,13 +546,13 @@ def main():
         print(
             f"smoke-session-svg: {flagged_files}/{len(paths)} SVG(s) flagged, "
             f"{total_warnings} warning(s) "
-            f"(overlap={overlap_count} band={band_count} font={font_count})"
+            f"(overlap={overlap_count} band={band_count} font={font_count}{extra})"
         )
 
-    # Strict mode: exit 1 if any overlap or font-floor finding.
-    # Band-gutter alone is advisory (1px crossings are common); the gating
-    # signal is collisions + sub-floor text, which always indicate a real bug.
-    if strict and (overlap_count > 0 or font_count > 0):
+    # Strict mode: exit 1 on a real bug — collisions, sub-floor text, an
+    # oversize strip (would be truncated), or an illegible mobile variant.
+    # Band-gutter alone stays advisory (1px crossings are common).
+    if strict and (overlap_count or font_count or oversize_count or mobile_count):
         return 1
     return 0
 
