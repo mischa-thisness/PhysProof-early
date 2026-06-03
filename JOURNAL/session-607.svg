@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace,Menlo,Consolas,monospace">
+  <defs>
+    <radialGradient id="bg607" cx="50%" cy="40%" r="85%">
+      <stop offset="0%" stop-color="#101a2e"/><stop offset="100%" stop-color="#070b14"/>
+    </radialGradient>
+    <radialGradient id="up607" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a5b4fc"/><stop offset="100%" stop-color="#6366f1"/>
+    </radialGradient>
+    <radialGradient id="dn607" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fbcfe8"/><stop offset="100%" stop-color="#ec4899"/>
+    </radialGradient>
+    <filter id="g607" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg607)"/>
+
+  <text x="28" y="30" fill="#e2e8f0" font-size="17" font-weight="700">A† = diag( c̄ )   —   real entries ⟹ self-adjoint ⟹ real σ</text>
+  <text x="28" y="48" fill="#64748b" font-size="11">session 607 · the dagger conjugates the diagonal; a Hermitian observable is its own mirror</text>
+
+  <!-- the real axis = the mirror line of conjugation -->
+  <line x1="40" y1="150" x2="612" y2="150" stroke="#334155" stroke-width="1.2"/>
+  <text x="44" y="143" fill="#475569" font-size="9">Re</text>
+
+  <!-- ZONE 1: A = diag(c) above, A† = diag(c̄) below (mirror across Re axis) -->
+  <text x="44" y="76" fill="#a5b4fc" font-size="11" letter-spacing="1">A = diag(c)</text>
+  <text x="44" y="214" fill="#f9a8d4" font-size="11" letter-spacing="1">A† = diag(c̄)</text>
+  <!-- complex entries c_i above; conjugates below; vertical mirror links -->
+  <g stroke="#334155" stroke-width="0.7" stroke-dasharray="2 3">
+    <line x1="78"  y1="116" x2="78"  y2="184"/>
+    <line x1="126" y1="104" x2="126" y2="196"/>
+    <line x1="174" y1="126" x2="174" y2="174"/>
+    <line x1="222" y1="110" x2="222" y2="190"/>
+  </g>
+  <g filter="url(#g607)">
+    <circle cx="78"  cy="116" r="7" fill="url(#up607)"/>
+    <circle cx="126" cy="104" r="7" fill="url(#up607)"/>
+    <circle cx="174" cy="126" r="6.5" fill="url(#up607)"/>
+    <circle cx="222" cy="110" r="7" fill="url(#up607)"/>
+  </g>
+  <g filter="url(#g607)">
+    <circle cx="78"  cy="184" r="7" fill="url(#dn607)"/>
+    <circle cx="126" cy="196" r="7" fill="url(#dn607)"/>
+    <circle cx="174" cy="174" r="6.5" fill="url(#dn607)"/>
+    <circle cx="222" cy="190" r="7" fill="url(#dn607)"/>
+  </g>
+  <g fill="#0b1020" font-size="8" font-weight="700" text-anchor="middle">
+    <text x="78" y="119">c₀</text><text x="126" y="107">c₁</text><text x="174" y="129">c₂</text><text x="222" y="113">c₃</text>
+  </g>
+  <text x="250" y="150" fill="#94a3b8" font-size="13">↧ †  (conjugate each entry)</text>
+
+  <!-- ZONE 2: the self-adjoint fixed point — entries pinned to the axis -->
+  <text x="330" y="96" fill="#94a3b8" font-size="11">c real  ⟺  c̄ = c  ⟺  A† = A</text>
+  <g filter="url(#g607)">
+    <circle cx="360" cy="150" r="6" fill="#34d399"/>
+    <circle cx="404" cy="150" r="6" fill="#34d399"/>
+    <circle cx="448" cy="150" r="6" fill="#34d399"/>
+    <circle cx="492" cy="150" r="6" fill="#34d399"/>
+    <circle cx="536" cy="150" r="5.5" fill="#34d399"/>
+  </g>
+  <text x="330" y="186" fill="#475569" font-size="10">entries collapse onto Re ⇒ self-adjoint</text>
+  <text x="330" y="200" fill="#475569" font-size="10">(its own mirror image)</text>
+
+  <!-- mirror-symmetric buddy straddling the axis = self-adjointness -->
+  <g transform="translate(566,150)">
+    <path d="M0 -16 Q14 -10 14 0 Q14 10 0 16 Q-14 10 -14 0 Q-14 -10 0 -16 Z" fill="#0f1b2e" stroke="#34d399" stroke-width="1.1"/>
+    <circle cx="-5" cy="-5" r="2" fill="#34d399"/><circle cx="5" cy="-5" r="2" fill="#34d399"/>
+    <circle cx="-5" cy="5" r="2" fill="#ec4899"/><circle cx="5" cy="5" r="2" fill="#ec4899"/>
+    <line x1="-14" y1="0" x2="14" y2="0" stroke="#334155" stroke-width="0.8" stroke-dasharray="2 2"/>
+  </g>
+
+  <!-- ZONE 3: real spectrum on the real line — the observable -->
+  <text x="636" y="76" fill="#94a3b8" font-size="11" letter-spacing="1">σ(A) ⊂ ℝ</text>
+  <line x1="636" y1="150" x2="866" y2="150" stroke="#334155" stroke-width="1.2"/>
+  <g filter="url(#g607)" fill="#34d399">
+    <circle cx="664" cy="150" r="5"/><circle cx="700" cy="150" r="5"/>
+    <circle cx="742" cy="150" r="4.5"/><circle cx="788" cy="150" r="4"/>
+    <circle cx="820" cy="150" r="3.2"/><circle cx="836" cy="150" r="2.4"/>
+  </g>
+  <text x="636" y="186" fill="#475569" font-size="10">real eigenvalues = measurable</text>
+  <text x="636" y="200" fill="#475569" font-size="10">energies of an observable</text>
+
+  <text x="28" y="272" fill="#e2e8f0" font-size="11">(mulLp c)† = mulLp(c̄)  ·  transported across the unitary b.repr by adjoint_conj</text>
+  <text x="28" y="290" fill="#475569" font-size="10">axiom-clean · ⟪A x, y⟫ = ∑ᵢ cᵢ⟪xᵢ,yᵢ⟫ = ⟪x, A† y⟫   (inner_smul + lp.inner_eq_tsum)</text>
+</svg>
