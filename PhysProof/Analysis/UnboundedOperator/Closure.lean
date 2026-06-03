@@ -164,6 +164,17 @@ lemma closure_idempotent_graph {T : UnboundedOperator H} (hT : T.IsClosable) :
   rw [closure_graph (closure_isClosed hT).isClosable]
   exact (closure_isClosed hT).closure_eq
 
+/-- **The closure is idempotent.** Closing twice equals closing once
+(`closure (closure T) = closure T`) — a closed operator is its own closure. -/
+lemma closure_closure_eq {T : UnboundedOperator H} (hT : T.IsClosable) :
+    closure (closure T) = closure T :=
+  UnboundedOperator.ext (closure_idempotent_graph hT)
+
+/-- **A closed operator is its own closure.** -/
+lemma closure_eq_self {T : UnboundedOperator H} (hT : T.IsClosed) :
+    closure T = T :=
+  UnboundedOperator.ext (by rw [closure_graph hT.isClosable]; exact hT.closure_eq)
+
 /-- **If the closure is self-adjoint, `T` is essentially self-adjoint** — the
 practically useful direction (one builds `T` on a convenient symmetric core and
 shows `T̄` is self-adjoint). The concrete `closure T` of s591 serves as the
@@ -224,5 +235,7 @@ assert_no_sorry UnboundedOperator.closure_idempotent_graph
 assert_no_sorry UnboundedOperator.isEssSelfAdjoint_of_closure_isSelfAdjoint
 assert_no_sorry UnboundedOperator.isSelfAdjoint_closure_of_isEssSelfAdjoint
 assert_no_sorry UnboundedOperator.isEssSelfAdjoint_iff_closure_isSelfAdjoint
+assert_no_sorry UnboundedOperator.closure_closure_eq
+assert_no_sorry UnboundedOperator.closure_eq_self
 end PhysProof
 -- ============================================================

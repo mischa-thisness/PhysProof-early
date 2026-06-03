@@ -235,6 +235,45 @@ theorem numberOperator_closure_isSelfAdjoint :
     (UnboundedOperator.closure numberOperator).IsSelfAdjoint :=
   diagOp_closure_isSelfAdjoint (fun n => (n : ℝ))
 
+/-! ### The point spectrum survives passage to the closure -/
+
+/-- **Each eigenvalue `λₖ` is still an eigenvalue of the self-adjoint closure `D̄`.**
+The eigen-graph-point `(eₖ, λₖ eₖ)` of `D` lies in `D̄`'s graph (since `D̄` extends
+`D`), so `eₖ` is a nonzero eigenvector of `D̄` with eigenvalue `λₖ`. This transports
+the core point spectrum (s588) onto the genuine self-adjoint operator `D̄` (s593) —
+the spectrum lives on the closure, and it still contains every `λₖ`.
+
+Inherits the Nelson dependency (closability of `diagOp` is obtained here from
+`diagOp_isEssSelfAdjoint`, s585). -/
+theorem diagOp_closure_lam_mem_pointSpectrum (lam : ℕ → ℝ) (k : ℕ) :
+    (lam k : ℂ) ∈ (UnboundedOperator.closure (diagOp lam)).pointSpectrum := by
+  have hT : (diagOp lam).IsClosable := by
+    obtain ⟨_, hc, he, _, _⟩ := diagOp_isEssSelfAdjoint lam
+    exact UnboundedOperator.isClosable_of_closed_extension hc he
+  -- the eigen graph point of D, transported into D̄'s graph (D̄ extends D)
+  have hcore : (lp.single 2 k 1, (lam k : ℂ) • lp.single 2 k 1)
+      ∈ ((diagOp lam).graph : Set (DiagH × DiagH)) := by
+    refine SetLike.mem_coe.mpr ⟨⟨lp.single 2 k 1, single_mem_finiteSupp k 1⟩, ?_⟩
+    rw [diagOp_apply_single]
+  have hmem := (UnboundedOperator.closure_isExtension hT) hcore
+  obtain ⟨x, hx⟩ := SetLike.mem_coe.mp hmem
+  have hfst : (↑x : DiagH) = lp.single 2 k 1 := congrArg Prod.fst hx
+  have hsnd : (UnboundedOperator.closure (diagOp lam)).toFun x
+      = (lam k : ℂ) • lp.single 2 k 1 := congrArg Prod.snd hx
+  refine ⟨x, ?_, ?_⟩
+  · intro hx0
+    apply single_one_ne_zero k
+    rw [← hfst, hx0]; simp
+  · change (UnboundedOperator.closure (diagOp lam)).toFun x - (lam k : ℂ) • (↑x : DiagH) = 0
+    rw [hsnd, hfst, sub_self]
+
+/-- **The number operator's occupation spectrum survives to `N̄`:** every `n ∈ ℕ`
+is an eigenvalue of the self-adjoint closure `N̄`. -/
+theorem numberOperator_closure_n_mem_pointSpectrum (n : ℕ) :
+    (n : ℂ) ∈ (UnboundedOperator.closure numberOperator).pointSpectrum := by
+  have h := diagOp_closure_lam_mem_pointSpectrum (fun m => (m : ℝ)) n
+  rwa [Complex.ofReal_natCast] at h
+
 end UnboundedOperator
 
 end PhysProof
@@ -257,5 +296,7 @@ assert_no_sorry UnboundedOperator.numberOperator_firstExcited_mem
 assert_no_sorry UnboundedOperator.numberOperator_spectral_gap
 assert_no_sorry UnboundedOperator.diagOp_closure_isSelfAdjoint
 assert_no_sorry UnboundedOperator.numberOperator_closure_isSelfAdjoint
+assert_no_sorry UnboundedOperator.diagOp_closure_lam_mem_pointSpectrum
+assert_no_sorry UnboundedOperator.numberOperator_closure_n_mem_pointSpectrum
 end PhysProof
 -- ============================================================
