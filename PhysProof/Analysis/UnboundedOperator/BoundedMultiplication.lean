@@ -1,0 +1,102 @@
+/-
+Copyright (c) 2026 PhysProof. Released under Apache 2.0.
+
+# The bounded multiplication operator on `lp E 2` (s605)
+
+`DiagonalOperatorSpectrum.lean` (s601) built `mulℓ2`: multiplication of an
+`ℓ²(ℕ, ℂ)` vector by a *bounded scalar sequence* is a bounded operator. That is the
+constant-family case `E = fun _ : ℕ => ℂ` of a general fact, which this module
+isolates as reusable infrastructure: for *any* family `E : ι → Type` of normed
+`ℂ`-spaces, the **sector-scaling** operator
+
+    (mulLp c x) i = c i • x i                       (c : ι → ℂ bounded by M)
+
+on the Hilbert sum `lp E 2` is a `ContinuousLinearMap` with operator norm `≤ M`.
+
+This is the form a general bounded "diagonal" operator on a Hilbert sum takes — the
+abstraction underlying both the s588→s604 `ℓ²(ℕ)` arc (`E = fun _ => ℂ`) and the
+eventual bosonic Fock number operator (`E i` = the `i`-particle sector, currently
+blocked on the sorry'd `Sym[ℂ]^n` sector norms). It depends only on Mathlib's `lp`
+machinery — no PhysProof imports — so the diagonal-operator development can later be
+refactored to instantiate it.
+
+Charter Layer 1. No axiom, no sorry.
+
+## References
+* Reed-Simon, *Methods of Modern Mathematical Physics I*, VII.3 (multiplication
+  operators are bounded with `‖M_f‖ = ‖f‖_∞`).
+-/
+import Mathlib.Analysis.Normed.Lp.lpSpace
+import Mathlib.Analysis.Normed.Module.Basic
+import Mathlib.Util.AssertNoSorry
+
+open scoped ENNReal
+
+namespace PhysProof
+
+namespace UnboundedOperator
+
+variable {ι : Type*} {E : ι → Type*} [∀ i, NormedAddCommGroup (E i)]
+  [∀ i, NormedSpace ℂ (E i)] [Nonempty ι]
+
+/-- Pointwise scaling of an `lp E 2` vector by a scalar sequence bounded by `M`
+keeps it in `lp E 2` — each sector `x i` is scaled by `c i`, and the result is
+dominated by the *uniform* scaling `(M : ℂ) • x`. -/
+lemma mulLp_memℓp (c : ι → ℂ) (M : ℝ) (hM : ∀ i, ‖c i‖ ≤ M) (x : lp E 2) :
+    Memℓp (fun i => c i • (x : ∀ i, E i) i) 2 := by
+  have hM0 : 0 ≤ M := le_trans (norm_nonneg _) (hM (Classical.arbitrary ι))
+  refine Memℓp.mono' (g := fun i => (M : ℂ) • (x : ∀ i, E i) i) ?_ ?_
+  · have h : (fun i => (M : ℂ) • (x : ∀ i, E i) i) = (M : ℂ) • (x : ∀ i, E i) := rfl
+    rw [h]; exact (lp.memℓp x).const_smul (M : ℂ)
+  · intro i
+    rw [norm_smul, norm_smul]
+    refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg _)
+    rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hM0]
+    exact hM i
+
+/-- **Multiplication by a bounded scalar sequence is a bounded operator on `lp E 2`.**
+For a family `E` of normed `ℂ`-spaces, the sector-scaling map `(mulLp c x) i = c i • x i`
+is a `ContinuousLinearMap` of operator norm `≤ M` when `‖c i‖ ≤ M`. Generalizes `mulℓ2`
+(the case `E = fun _ : ℕ => ℂ`, where `•` is `*`) off `ℓ²(ℕ, ℂ)` to any normed family. -/
+noncomputable def mulLp (c : ι → ℂ) (M : ℝ) (hM : ∀ i, ‖c i‖ ≤ M) : lp E 2 →L[ℂ] lp E 2 :=
+  LinearMap.mkContinuous
+    { toFun := fun x => ⟨fun i => c i • (x : ∀ i, E i) i, mulLp_memℓp c M hM x⟩
+      map_add' := fun x y => by
+        apply lp.ext; funext i
+        simp only [lp.coeFn_add, Pi.add_apply, smul_add]
+      map_smul' := fun a x => by
+        apply lp.ext; funext i
+        simp only [lp.coeFn_smul, Pi.smul_apply, RingHom.id_apply]
+        exact smul_comm (c i) a ((x : ∀ i, E i) i) }
+    M (by
+      have hM0 : 0 ≤ M := le_trans (norm_nonneg _) (hM (Classical.arbitrary ι))
+      intro x
+      calc ‖(⟨fun i => c i • (x : ∀ i, E i) i, mulLp_memℓp c M hM x⟩ : lp E 2)‖
+          ≤ ‖(M : ℂ) • x‖ := by
+            apply lp.norm_mono (by norm_num : (2 : ℝ≥0∞) ≠ 0)
+            intro i
+            rw [lp.coeFn_smul, Pi.smul_apply]
+            change ‖c i • (x : ∀ i, E i) i‖ ≤ ‖(M : ℂ) • (x : ∀ i, E i) i‖
+            rw [norm_smul, norm_smul]
+            refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg _)
+            rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hM0]
+            exact hM i
+        _ = M * ‖x‖ := by
+            rw [lp.norm_const_smul (by norm_num : (2 : ℝ≥0∞) ≠ 0), Complex.norm_real,
+              Real.norm_eq_abs, abs_of_nonneg hM0])
+
+@[simp] lemma mulLp_apply (c : ι → ℂ) (M : ℝ) (hM : ∀ i, ‖c i‖ ≤ M) (x : lp E 2) (i : ι) :
+    ((mulLp c M hM x) : ∀ i, E i) i = c i • (x : ∀ i, E i) i := rfl
+
+end UnboundedOperator
+
+end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (s605): the abstract bounded multiplication operator is
+-- entirely sorry-free.
+namespace PhysProof
+assert_no_sorry UnboundedOperator.mulLp_memℓp
+assert_no_sorry UnboundedOperator.mulLp
+end PhysProof
+-- ============================================================
