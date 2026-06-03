@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" font-family="ui-sans-serif, system-ui, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#131a33"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5eead4"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8b9bd4"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg)"/>
+  <rect x="0" y="0" width="900" height="4" fill="url(#acc)"/>
+
+  <text x="36" y="46" fill="#e8edff" font-size="23" font-weight="700">Session 605 — the abstract diagonal operator on a Hilbert basis</text>
+  <text x="36" y="72" fill="#8b9bd4" font-size="14">build-queue #1 · finish the unbounded-operator spectral theorem — bounded layer · axiom-clean</text>
+
+  <!-- transport square -->
+  <g font-size="20" fill="#e8edff" text-anchor="middle">
+    <rect x="120" y="120" width="120" height="56" rx="10" fill="#1b2547" stroke="#5eead4" stroke-width="1.5"/>
+    <text x="180" y="155">H</text>
+    <rect x="660" y="120" width="120" height="56" rx="10" fill="#1b2547" stroke="#5eead4" stroke-width="1.5"/>
+    <text x="720" y="155">H</text>
+    <rect x="350" y="210" width="200" height="52" rx="10" fill="#211a40" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="450" y="243" font-size="18">&#8467;&#178;(&#0953;, &#8450;)</text>
+    <rect x="350" y="34" width="200" height="0" fill="none"/>
+  </g>
+
+  <!-- arrows: H -> l2 -> l2 -> H, and the composite -->
+  <g stroke="#8b9bd4" stroke-width="2" fill="none">
+    <path d="M210 176 C 270 230, 320 236, 348 236" marker-end="url(#ar)"/>
+    <path d="M552 236 C 600 236, 650 220, 712 178" marker-end="url(#ar)"/>
+    <path d="M240 148 L 658 148" marker-end="url(#ar)" stroke="url(#acc)" stroke-width="2.5"/>
+  </g>
+  <g font-size="13" fill="#cdd6f4" text-anchor="middle">
+    <text x="262" y="222">b.repr</text>
+    <text x="640" y="214">b.repr.symm</text>
+    <text x="450" y="138" fill="#5eead4" font-size="15" font-weight="700">diagOnBasis b c M hM</text>
+    <text x="450" y="200" fill="#a78bfa">mulLp c M hM</text>
+  </g>
+
+  <!-- key facts -->
+  <g font-size="15" fill="#e8edff">
+    <text x="36" y="116" fill="#8b9bd4" font-size="13">diagonal in the basis</text>
+    <text x="36" y="138">b.repr(D x)&#7522; = c&#7522; &#183; b.repr(x)&#7522;</text>
+  </g>
+  <g font-size="15" fill="#e8edff" text-anchor="end">
+    <text x="864" y="116" fill="#8b9bd4" font-size="13" text-anchor="end">bounded by the symbol</text>
+    <text x="864" y="138" text-anchor="end">&#8214;diagOnBasis&#8214; &#8804; M</text>
+  </g>
+
+  <!-- footer badges -->
+  <g font-size="12.5">
+    <rect x="36" y="270" width="150" height="22" rx="11" fill="#10241d" stroke="#2dd4bf" stroke-width="1"/>
+    <text x="111" y="285" fill="#5eead4" text-anchor="middle">7 decls · 0 sorry · 0 axiom</text>
+    <rect x="196" y="270" width="150" height="22" rx="11" fill="#1a1633" stroke="#a78bfa" stroke-width="1"/>
+    <text x="271" y="285" fill="#c4b5fd" text-anchor="middle">full build green · 8571</text>
+    <rect x="356" y="270" width="196" height="22" rx="11" fill="#241a10" stroke="#fbbf24" stroke-width="1"/>
+    <text x="454" y="285" fill="#fcd34d" text-anchor="middle">transport by isometry · &#8214;&#183;&#8214; preserved</text>
+  </g>
+  <text x="864" y="285" fill="#5b6690" font-size="12" text-anchor="end">next: &#963;(diagOnBasis) = closure(range c)</text>
+</svg>
