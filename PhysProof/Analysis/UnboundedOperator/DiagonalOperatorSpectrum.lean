@@ -620,6 +620,23 @@ theorem numberOperatorMax_spectrum :
   rw [h, diagOpMax_spectrum]
   simp only [Complex.ofReal_natCast]
 
+/-- The occupation numbers `ℕ ⊂ ℂ` form a *closed* set: `n ↦ (n : ℂ)` is
+`Complex.ofReal ∘ (n ↦ (n : ℝ))`, a closed embedding (closed `ℕ ↪ ℝ` followed by
+the isometry `ofReal`). -/
+theorem isClosed_range_natCast_complex : _root_.IsClosed (Set.range (fun n : ℕ => (n : ℂ))) := by
+  have h : (fun n : ℕ => (n : ℂ)) = Complex.ofReal ∘ (fun n : ℕ => (n : ℝ)) := by
+    funext n; exact (Complex.ofReal_natCast n).symm
+  rw [h]
+  exact (Complex.isometry_ofReal.isClosedEmbedding.comp
+    Nat.isClosedEmbedding_coe_real).isClosed_range
+
+/-- **The spectrum of the self-adjoint number operator is exactly the naturals:**
+`σ(N_max) = ℕ ⊂ ℂ`. The complete, rigorous, first-principles spectrum of the quantum
+occupation number — energies precisely `{0, 1, 2, …}`. Axiom-free. -/
+theorem numberOperatorMax_spectrum_eq :
+    numberOperatorMax.spectrum = Set.range (fun n : ℕ => (n : ℂ)) := by
+  rw [numberOperatorMax_spectrum, isClosed_range_natCast_complex.closure_eq]
+
 end UnboundedOperator
 
 end PhysProof
@@ -667,5 +684,7 @@ assert_no_sorry UnboundedOperator.numberOperatorMax_firstExcited_mem
 assert_no_sorry UnboundedOperator.numberOperatorMax_spectral_gap
 assert_no_sorry UnboundedOperator.diagOp_closure_lam_mem_pointSpectrum
 assert_no_sorry UnboundedOperator.numberOperator_closure_n_mem_pointSpectrum
+assert_no_sorry UnboundedOperator.isClosed_range_natCast_complex
+assert_no_sorry UnboundedOperator.numberOperatorMax_spectrum_eq
 end PhysProof
 -- ============================================================
