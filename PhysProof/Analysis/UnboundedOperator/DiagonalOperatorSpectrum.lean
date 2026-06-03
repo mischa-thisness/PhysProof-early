@@ -60,6 +60,7 @@ Charter Layer 1. No axiom, no sorry.
 -/
 import PhysProof.Analysis.UnboundedOperator.DiagonalOperator
 import PhysProof.Analysis.UnboundedOperator.Spectrum
+import PhysProof.Analysis.UnboundedOperator.Closure
 
 namespace PhysProof
 
@@ -210,6 +211,30 @@ theorem numberOperator_spectral_gap {z : ℂ} (hz : z ∈ numberOperator.pointSp
     rw [Complex.natCast_re]
     exact_mod_cast h
 
+/-! ### The self-adjoint closure `D̄` -/
+
+/-- **The closure `D̄` of the diagonal operator is self-adjoint.** Since `D` is
+essentially self-adjoint (`diagOp_isEssSelfAdjoint`, s585), the forward direction
+`isSelfAdjoint_closure_of_isEssSelfAdjoint` (s593) identifies the abstract minimal
+closed self-adjoint extension with the concrete `closure D` (s591) and transports
+self-adjointness onto it. This is the self-adjoint operator the full spectrum
+`σ(D̄) = closure {λₖ}` lives on.
+
+HONESTY NOTE: inherits the Nelson dependency of `diagOp_isEssSelfAdjoint` (the
+general symmetric-`T` essential self-adjointness still rests on
+`nelson_analytic_vector_ess_self_adjoint_axiom`). The closure construction itself
+(`closure`, `closure_graph`, …) is axiom-free; only the *self-adjointness* here
+invokes Nelson, exactly as in s585. -/
+theorem diagOp_closure_isSelfAdjoint (lam : ℕ → ℝ) :
+    (UnboundedOperator.closure (diagOp lam)).IsSelfAdjoint :=
+  UnboundedOperator.isSelfAdjoint_closure_of_isEssSelfAdjoint (diagOp_isEssSelfAdjoint lam)
+
+/-- **The closure of the number operator `N̄` is self-adjoint** — the canonical
+unbounded self-adjoint operator, here as a genuine `IsSelfAdjoint` `UnboundedOperator`. -/
+theorem numberOperator_closure_isSelfAdjoint :
+    (UnboundedOperator.closure numberOperator).IsSelfAdjoint :=
+  diagOp_closure_isSelfAdjoint (fun n => (n : ℝ))
+
 end UnboundedOperator
 
 end PhysProof
@@ -230,5 +255,7 @@ assert_no_sorry UnboundedOperator.numberOperator_pointSpectrum
 assert_no_sorry UnboundedOperator.numberOperator_groundState_mem
 assert_no_sorry UnboundedOperator.numberOperator_firstExcited_mem
 assert_no_sorry UnboundedOperator.numberOperator_spectral_gap
+assert_no_sorry UnboundedOperator.diagOp_closure_isSelfAdjoint
+assert_no_sorry UnboundedOperator.numberOperator_closure_isSelfAdjoint
 end PhysProof
 -- ============================================================

@@ -175,6 +175,32 @@ theorem isEssSelfAdjoint_of_closure_isSelfAdjoint {T : UnboundedOperator H}
   ⟨closure T, closure_isClosed hT, closure_isExtension hT,
     fun _ hSc hSe => closure_isMinimal hSc hSe, hsa⟩
 
+/-- **If `T` is essentially self-adjoint, its closure is self-adjoint.** The
+abstract minimal closed self-adjoint extension `T_bar` of `IsEssSelfAdjoint`
+*coincides* with the concrete `closure T`: each is a minimal closed extension of
+`T`, so by mutual minimality their graphs agree, hence (by `ext`) the operators
+agree — and `T_bar` is self-adjoint. This is what makes the abstract existential
+in `IsEssSelfAdjoint` pin down the one concrete operator `closure T`. -/
+theorem isSelfAdjoint_closure_of_isEssSelfAdjoint {T : UnboundedOperator H}
+    (hess : T.IsEssSelfAdjoint) : (closure T).IsSelfAdjoint := by
+  obtain ⟨Tbar, hTbar_closed, hTbar_ext, hTbar_min, hTbar_sa⟩ := hess
+  have hT : T.IsClosable := isClosable_of_closed_extension hTbar_closed hTbar_ext
+  -- closure T extends Tbar: Tbar is minimal and closure T is a closed extension of T
+  have h1 : (Tbar.graph : Set (H × H)) ⊆ ((closure T).graph : Set (H × H)) :=
+    hTbar_min (closure T) (closure_isClosed hT) (closure_isExtension hT)
+  -- Tbar extends closure T: closure T is minimal and Tbar is a closed extension of T
+  have h2 : ((closure T).graph : Set (H × H)) ⊆ (Tbar.graph : Set (H × H)) :=
+    closure_isMinimal hTbar_closed hTbar_ext
+  have heq : closure T = Tbar := UnboundedOperator.ext (Set.Subset.antisymm h2 h1)
+  rw [heq]; exact hTbar_sa
+
+/-- **Essential self-adjointness ⇔ the closure is self-adjoint** (for closable
+`T`) — the standard characterization, with the *concrete* `closure T` on the
+right-hand side. -/
+theorem isEssSelfAdjoint_iff_closure_isSelfAdjoint {T : UnboundedOperator H}
+    (hT : T.IsClosable) : T.IsEssSelfAdjoint ↔ (closure T).IsSelfAdjoint :=
+  ⟨isSelfAdjoint_closure_of_isEssSelfAdjoint, isEssSelfAdjoint_of_closure_isSelfAdjoint hT⟩
+
 end UnboundedOperator
 
 end PhysProof
@@ -196,5 +222,7 @@ assert_no_sorry UnboundedOperator.isClosable_of_closed_extension
 assert_no_sorry UnboundedOperator.closure_isMinimal
 assert_no_sorry UnboundedOperator.closure_idempotent_graph
 assert_no_sorry UnboundedOperator.isEssSelfAdjoint_of_closure_isSelfAdjoint
+assert_no_sorry UnboundedOperator.isSelfAdjoint_closure_of_isEssSelfAdjoint
+assert_no_sorry UnboundedOperator.isEssSelfAdjoint_iff_closure_isSelfAdjoint
 end PhysProof
 -- ============================================================
