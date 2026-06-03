@@ -1,9 +1,9 @@
 {
-  "generated": "2026-06-02T19:03:43.504683",
+  "generated": "2026-06-02T20:28:17.486882",
   "stats": {
     "total": 11,
     "total_sorry_tokens": 11,
-    "done": 811,
+    "done": 812,
     "vacuous": 1,
     "ready": 8,
     "blocked": 0,
@@ -5226,6 +5226,39 @@
       "tags": [],
       "universe_polymorphism": [],
       "proof_kind": "genuine"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
+      "line": 341,
+      "name": "theorem diagOp_isEssSelfAdjoint",
+      "kind": "theorem",
+      "decl_name": "diagOp_isEssSelfAdjoint",
+      "status": "done",
+      "difficulty": "unknown",
+      "sorry_count": 0,
+      "description": "**The diagonal operator with real eigenvalues is essentially self-adjoint** (s585). A concrete *use-site* of Nelson's analytic-vector theorem: `diagOp` is symmetric (`diagOp_isSymmetric`) with a dense",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: nelson_analytic_vector_ess_self_adjoint_axiom",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-02T19:10:39.580423",
+  "generated": "2026-06-02T21:42:50.351757",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -18076,6 +18076,67 @@
       "session": 585,
       "heading": "Proof patterns discovered",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked.** Building each Lean file behind `scripts/lake-build.sh` and iterating on",
+      "session": 587,
+      "heading": "What worked",
+      "sorry_refs": [
+        "scripts/lake-build.sh"
+      ]
+    },
+    {
+      "description": "**Didn't (at first).** `rw`-then-auto-`rfl` failed twice because the trailing rfl runs",
+      "session": 587,
+      "heading": "What worked",
+      "sorry_refs": [
+        "rw",
+        "rfl"
+      ]
+    },
+    {
+      "description": "**The vacuity check rides along when you only *cite*.** The existing",
+      "session": 587,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Pure-kernel guard as a contagion firewall for breadth work.** `assert_pure_kernel`",
+      "session": 587,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "assert_pure_kernel"
+      ]
+    },
+    {
+      "description": "**\"Name the axiom in the guard, not just the docstring.\"** The ML-derived",
+      "session": 587,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "The honest line for metaphor 34 (\"information and computation are indistinguishable\")",
+      "session": 587,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "Metaphor 46 (\"totally finitistic\") has a genuinely Wheelerian kernel: a finite",
+      "session": 587,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "*consequence* of finitism, never finitism itself \u2014 the premise is the metaphor.",
+      "session": 587,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "The philosophical metaphors (mind, half-mental, process) correctly received NO",
+      "session": 587,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -20618,6 +20679,16 @@
       "type": "strategy",
       "context": "session_585",
       "description": "session 585: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_587",
+      "description": "session 587: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "48_list_provenance",
+      "description": "Provenance bombshell: the famous 'Wheeler 48-list' is NOT a Wheeler paper \u2014 it's an unpublished APS note catalogued to Patrick Gunkel (ideonomy). Real Wheeler anchor: 'The Computer and the Universe' (1982)"
     }
   ],
   "effectiveness": [
@@ -25004,10 +25075,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2556,
+    "journal_insights": 2565,
     "successful_attempts": 304,
     "failed_attempts": 34,
-    "activity_events": 34,
+    "activity_events": 36,
     "effectiveness_scored": 291
   },
   "by_module": {

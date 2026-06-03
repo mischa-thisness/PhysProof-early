@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-02T18:23:10.264978",
+  "generated": "2026-06-02T21:42:48.440022",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -5418,6 +5418,160 @@
       "kind": "def",
       "signature": "def ofContinuousLinearMap (f : H \u2192L[\u2102] H) : UnboundedOperator H where domain",
       "hash": "35c567a9042b3498"
+    },
+    "DiagH": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
+      "line": 59,
+      "kind": "abbrev",
+      "signature": "abbrev DiagH : Type := lp (fun _ : \u2115 => \u2102) 2 /-! ### The finitely-supported domain -/ /",
+      "hash": "51b97d946322cc5f"
+    },
+    "finiteSupp": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
+      "line": 67,
+      "kind": "def",
+      "signature": "def finiteSupp : Submodule \u2102 DiagH where carrier",
+      "hash": "c4a742ef0c81941c"
+    },
+    "mem_finiteSupp": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
+      "line": 92,
+      "kind": "lemma",
+      "signature": "@[simp] lemma mem_finiteSupp {x : DiagH} : x \u2208 finiteSupp \u2194 { i : \u2115 | x i \u2260 0 }.Finite",
+      "hash": "39c16a082d2d6431"
+    },
+    "single_mem_finiteSupp": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
+      "line": 96,
+      "kind": "lemma",
+      "signature": "lemma single_mem_finiteSupp (i : \u2115) (a : \u2102) : lp.single 2 i a \u2208 finiteSupp := by rw [mem_finiteSupp] refine (Set.finite_singleton i).subset ?_ intro k hk simp only [Set.mem_setOf_eq, ne_eq, lp.single_apply, Set.mem_singleton_iff] at hk \u22a2 by_contra hki apply hk rw [Pi.single_eq_of_ne hki] /",
+      "hash": "a1ae024ac028b1c6"
+    },
+    "finiteSupp_dense": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
+      "line": 108,
+      "kind": "lemma",
+      "signature": "lemma finiteSupp_dense : Dense (finiteSupp : Set DiagH) := by intro x have hsum : HasSum (fun i => lp.single 2 i (x i)) x",
+      "hash": "4181aad237dc9dd9"
+    },
+    "mulMem\u2113p": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
+      "line": 120,
+      "kind": "lemma",
+      "signature": "lemma mulMem\u2113p (coef : \u2115 \u2192 \u2102) {x : DiagH} (hx : { i : \u2115 | x i \u2260 0 }.Finite) : Mem\u2113p (fun k => coef k * x k) 2",
+      "hash": "9ffc2c57ba891b26"
+    },
+    "diagScale": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
+      "line": 131,
+      "kind": "def",
+      "signature": "def diagScale (coef : \u2115 \u2192 \u2102) (x : DiagH) (hx : { i : \u2115 | x i \u2260 0 }.Finite) : DiagH := \u27e8fun k => coef k * x k, mulMem\u2113p coef hx\u27e9 @[simp] lemma diagScale_apply (coef : \u2115 \u2192 \u2102) (x : DiagH) (hx : { i : \u2115 | x i \u2260 0 }.Finite) (k : \u2115) : diagScale coef x hx k = coef k * x k",
+      "hash": "ef4faab7c0093c4a"
+    },
+    "diagToFun": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
+      "line": 139,
+      "kind": "def",
+      "signature": "noncomputable def diagToFun (lam : \u2115 \u2192 \u211d) : finiteSupp \u2192\u2097[\u2102] DiagH where toFun x",
+      "hash": "b8600bc17d9397c3"
+    },
+    "diagOp": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
+      "line": 154,
+      "kind": "def",
+      "signature": "noncomputable def diagOp (lam : \u2115 \u2192 \u211d) : UnboundedOperator DiagH where domain",
+      "hash": "30b4986f98b77247"
+    },
+    "diagOp_toFun_apply": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
+      "line": 159,
+      "kind": "lemma",
+      "signature": "@[simp] lemma diagOp_toFun_apply (lam : \u2115 \u2192 \u211d) (x : (diagOp lam).domain) (k : \u2115) : ((diagOp lam).toFun x) k = (lam k : \u2102) * (x : DiagH) k",
+      "hash": "f1e8c02e5f2d79f8"
+    },
+    "diagOp_isSymmetric": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
+      "line": 166,
+      "kind": "lemma",
+      "signature": "lemma diagOp_isSymmetric (lam : \u2115 \u2192 \u211d) : (diagOp lam).IsSymmetric := by intro x y rw [lp.inner_eq_tsum, lp.inner_eq_tsum] refine tsum_congr (fun k => ?_) simp only [diagOp_toFun_apply, RCLike.inner_apply', map_mul, Complex.conj_ofReal] ring /-! ### The entire analytic orbit of a finitely-supported vector -/ /",
+      "hash": "03c1fa80aeec8f88"
+    },
+    "orbitBound": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
+      "line": 177,
+      "kind": "def",
+      "signature": "noncomputable def orbitBound (lam : \u2115 \u2192 \u211d) {x : DiagH} (hx : { i : \u2115 | x i \u2260 0 }.Finite) : \u211d",
+      "hash": "9f7168ff4659655f"
+    },
+    "one_le_orbitBound": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
+      "line": 181,
+      "kind": "lemma",
+      "signature": "lemma one_le_orbitBound (lam : \u2115 \u2192 \u211d) {x : DiagH} (hx : { i : \u2115 | x i \u2260 0 }.Finite) : 1 \u2264 orbitBound lam hx",
+      "hash": "e968ea0f16f9eef4"
+    },
+    "abs_lam_le_orbitBound": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
+      "line": 187,
+      "kind": "lemma",
+      "signature": "lemma abs_lam_le_orbitBound (lam : \u2115 \u2192 \u211d) {x : DiagH} (hx : { i : \u2115 | x i \u2260 0 }.Finite) {k : \u2115} (hk : x k \u2260 0) : |lam k| \u2264 orbitBound lam hx",
+      "hash": "cd5e6fae2c11fc99"
+    },
+    "diagOrbit": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
+      "line": 202,
+      "kind": "def",
+      "signature": "noncomputable def diagOrbit (lam : \u2115 \u2192 \u211d) (x : DiagH) (hx : { i : \u2115 | x i \u2260 0 }.Finite) (R : \u211d) (hR : 0 < R) : AnalyticOrbit (diagOp lam) x where seq n",
+      "hash": "03dca2026b3d5056"
+    },
+    "diagOp_hasDenseUniformAnalyticVectorsAbove": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
+      "line": 272,
+      "kind": "lemma",
+      "signature": "lemma diagOp_hasDenseUniformAnalyticVectorsAbove (lam : \u2115 \u2192 \u211d) (c : \u211d) : HasDenseUniformAnalyticVectorsAbove (diagOp lam) c",
+      "hash": "f31b08501de4994b"
+    },
+    "diagOp_exists_global_isometry": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
+      "line": 293,
+      "kind": "theorem",
+      "signature": "theorem diagOp_exists_global_isometry (lam : \u2115 \u2192 \u211d) (s : \u211d) : \u2203 \u03a6 : DiagH \u2192\u2097\u1d62[\u2102] DiagH, \u2200 v : (candidateU_global (diagOp lam) (Complex.I * (s : \u2102))).domain, \u03a6 (v : DiagH) = candidateU_global (diagOp lam) (Complex.I * (s : \u2102)) v",
+      "hash": "4d5c46949e95ed69"
+    },
+    "numberOperator": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
+      "line": 305,
+      "kind": "def",
+      "signature": "noncomputable def numberOperator : UnboundedOperator DiagH := diagOp (fun n => (n : \u211d)) /",
+      "hash": "c8e1e12f5c912983"
+    },
+    "numberOperator_exists_global_isometry": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
+      "line": 310,
+      "kind": "theorem",
+      "signature": "theorem numberOperator_exists_global_isometry (s : \u211d) : \u2203 \u03a6 : DiagH \u2192\u2097\u1d62[\u2102] DiagH, \u2200 v : (candidateU_global numberOperator (Complex.I * (s : \u2102))).domain, \u03a6 (v : DiagH) = candidateU_global numberOperator (Complex.I * (s : \u2102)) v",
+      "hash": "166b514adfbee700"
+    },
+    "diagOp_hasDenseAnalyticVectors": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
+      "line": 322,
+      "kind": "lemma",
+      "signature": "lemma diagOp_hasDenseAnalyticVectors (lam : \u2115 \u2192 \u211d) : HasDenseAnalyticVectors (diagOp lam)",
+      "hash": "43048dbca8491a91"
+    },
+    "diagOp_isEssSelfAdjoint": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
+      "line": 341,
+      "kind": "theorem",
+      "signature": "theorem diagOp_isEssSelfAdjoint (lam : \u2115 \u2192 \u211d) : (diagOp lam).IsEssSelfAdjoint := nelson_analytic_vector_ess_self_adjoint_axiom (diagOp lam) (diagOp_isSymmetric lam) (diagOp_hasDenseAnalyticVectors lam) /",
+      "hash": "8ea4667ae606644b"
+    },
+    "numberOperator_isEssSelfAdjoint": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
+      "line": 349,
+      "kind": "theorem",
+      "signature": "theorem numberOperator_isEssSelfAdjoint : numberOperator.IsEssSelfAdjoint := diagOp_isEssSelfAdjoint (fun n => (n : \u211d))",
+      "hash": "484e6f4432e52262"
     },
     "hille_yosida_forward": {
       "file": "PhysProof/Analysis/UnboundedOperator/HilleYosida.lean",
@@ -35098,6 +35252,342 @@
       "kind": "theorem",
       "signature": "theorem lloyd_ceiling_in_band : lloyd_2000_ultimate_ceiling_ops_per_second.value \u2208 Set.Icc (54257 * 10 ^ 46 : \u211a) (54259 * 10 ^ 46 : \u211a)",
       "hash": "19fe68ca2640650c"
+    },
+    "serialRun": {
+      "file": "PhysProof/Wheeler/Architecture.lean",
+      "line": 71,
+      "kind": "def",
+      "signature": "def serialRun {S : Type*} (f : S \u2192 S) (n : \u2115) : S \u2192 S := f^[n] /",
+      "hash": "b929d8d656ccc2c1"
+    },
+    "serialRun_add": {
+      "file": "PhysProof/Wheeler/Architecture.lean",
+      "line": 80,
+      "kind": "theorem",
+      "signature": "theorem serialRun_add {S : Type*} (f : S \u2192 S) (m n : \u2115) (x : S) : serialRun f (m + n) x = serialRun f m (serialRun f n x)",
+      "hash": "83a4780bf8a10991"
+    },
+    "parallelRun": {
+      "file": "PhysProof/Wheeler/Architecture.lean",
+      "line": 90,
+      "kind": "def",
+      "signature": "def parallelRun {\u03b9 : Type*} {S : \u03b9 \u2192 Type*} (f : \u2200 i, S i \u2192 S i) : (\u2200 i, S i) \u2192 (\u2200 i, S i)",
+      "hash": "4fe0f98903d2732b"
+    },
+    "parallelRun_iterate": {
+      "file": "PhysProof/Wheeler/Architecture.lean",
+      "line": 104,
+      "kind": "theorem",
+      "signature": "theorem parallelRun_iterate {\u03b9 : Type*} {S : \u03b9 \u2192 Type*} (f : \u2200 i, S i \u2192 S i) (n : \u2115) (s : \u2200 i, S i) (i : \u03b9) : (parallelRun f)^[n] s i = (f i)^[n] (s i)",
+      "hash": "ded25a9cdc11f9f4"
+    },
+    "homogeneous_array_card": {
+      "file": "PhysProof/Wheeler/Architecture.lean",
+      "line": 125,
+      "kind": "theorem",
+      "signature": "theorem homogeneous_array_card {S : Type*} [Fintype S] (n : \u2115) : Fintype.card (Fin n \u2192 S) = Fintype.card S ^ n",
+      "hash": "b8aea9f09ac7e02c"
+    },
+    "heterogeneous_array_card": {
+      "file": "PhysProof/Wheeler/Architecture.lean",
+      "line": 132,
+      "kind": "theorem",
+      "signature": "theorem heterogeneous_array_card {n : \u2115} (S : Fin n \u2192 Type*) [\u2200 i, Fintype (S i)] : Fintype.card (\u2200 i, S i) = \u220f i, Fintype.card (S i)",
+      "hash": "b511dc3714bfd0a1"
+    },
+    "NetworkMachine": {
+      "file": "PhysProof/Wheeler/Architecture.lean",
+      "line": 149,
+      "kind": "structure",
+      "signature": "structure NetworkMachine {\u03b9 : Type*} (S : \u03b9 \u2192 Type*) where /",
+      "hash": "9605f5d3a303d13b"
+    },
+    "NetworkMachine.globalStep": {
+      "file": "PhysProof/Wheeler/Architecture.lean",
+      "line": 156,
+      "kind": "def",
+      "signature": "def NetworkMachine.globalStep {\u03b9 : Type*} {S : \u03b9 \u2192 Type*} (M : NetworkMachine S) : (\u2200 i, S i) \u2192 (\u2200 i, S i)",
+      "hash": "a5eec994a285a269"
+    },
+    "NetworkMachine.ofParallel": {
+      "file": "PhysProof/Wheeler/Architecture.lean",
+      "line": 163,
+      "kind": "def",
+      "signature": "def NetworkMachine.ofParallel {\u03b9 : Type*} {S : \u03b9 \u2192 Type*} (f : \u2200 i, S i \u2192 S i) : NetworkMachine S",
+      "hash": "f4b4a67d8fb07432"
+    },
+    "ofParallel_globalStep": {
+      "file": "PhysProof/Wheeler/Architecture.lean",
+      "line": 168,
+      "kind": "theorem",
+      "signature": "theorem ofParallel_globalStep {\u03b9 : Type*} {S : \u03b9 \u2192 Type*} (f : \u2200 i, S i \u2192 S i) : (NetworkMachine.ofParallel f).globalStep = parallelRun f",
+      "hash": "e78a275814b449d6"
+    },
+    "MetaphorId": {
+      "file": "PhysProof/Wheeler/Basic.lean",
+      "line": 100,
+      "kind": "abbrev",
+      "signature": "abbrev MetaphorId := Fin 48 /",
+      "hash": "65b9f6a423d15ee6"
+    },
+    "MetaphorEntry": {
+      "file": "PhysProof/Wheeler/Basic.lean",
+      "line": 106,
+      "kind": "structure",
+      "signature": "structure MetaphorEntry where id : MetaphorId cluster : Cluster status : FormalStatus deriving DecidableEq, Repr /",
+      "hash": "11768726ef97eadb"
+    },
+    "entry": {
+      "file": "PhysProof/Wheeler/Basic.lean",
+      "line": 113,
+      "kind": "def",
+      "signature": "def entry (k : MetaphorId) (c : Cluster) (s : FormalStatus) : MetaphorEntry := \u27e8k, c, s\u27e9 /",
+      "hash": "3352a7853e5f8cec"
+    },
+    "card_metaphorId": {
+      "file": "PhysProof/Wheeler/Basic.lean",
+      "line": 119,
+      "kind": "theorem",
+      "signature": "theorem card_metaphorId : Fintype.card MetaphorId = 48 := by simp [MetaphorId]",
+      "hash": "fb7590ec7264f6ef"
+    },
+    "recursive_iteration_semigroup": {
+      "file": "PhysProof/Wheeler/Catalogue.lean",
+      "line": 86,
+      "kind": "theorem",
+      "signature": "theorem recursive_iteration_semigroup {S : Type*} (f : S \u2192 S) (m n : \u2115) (x : S) : serialRun f (m + n) x = serialRun f m (serialRun f n x)",
+      "hash": "b28ea4f646911ed6"
+    },
+    "Memory": {
+      "file": "PhysProof/Wheeler/Catalogue.lean",
+      "line": 96,
+      "kind": "structure",
+      "signature": "structure Memory (S A : Type*) where /",
+      "hash": "b6056e74d92d8451"
+    },
+    "AdminHierarchy": {
+      "file": "PhysProof/Wheeler/Catalogue.lean",
+      "line": 105,
+      "kind": "structure",
+      "signature": "structure AdminHierarchy (\u03b9 : Type*) where /",
+      "hash": "d6d74dc4347a16dc"
+    },
+    "classifyMetaphor": {
+      "file": "PhysProof/Wheeler/Catalogue.lean",
+      "line": 115,
+      "kind": "def",
+      "signature": "def classifyMetaphor (i : MetaphorId) : FormalStatus := match i.val with",
+      "hash": "b25048133b674684"
+    },
+    "classifyMetaphor_uses_all_buckets": {
+      "file": "PhysProof/Wheeler/Catalogue.lean",
+      "line": 179,
+      "kind": "theorem",
+      "signature": "theorem classifyMetaphor_uses_all_buckets : Function.Surjective classifyMetaphor := by intro s cases s with | hasKernel => exact \u27e8\u27e80, by norm_num\u27e9, rfl\u27e9",
+      "hash": "fa41c176b29fbc8d"
+    },
+    "finitism_eventual_periodicity": {
+      "file": "PhysProof/Wheeler/Discreteness.lean",
+      "line": 98,
+      "kind": "theorem",
+      "signature": "theorem finitism_eventual_periodicity {S : Type*} [Finite S] (g : S \u2192 S) (x : S) : \u2203 m p : \u2115, 0 < p \u2227 g^[m + p] x = g^[m] x",
+      "hash": "262740aa265d4e04"
+    },
+    "finitism_periodic_of_bijective": {
+      "file": "PhysProof/Wheeler/Discreteness.lean",
+      "line": 123,
+      "kind": "theorem",
+      "signature": "theorem finitism_periodic_of_bijective {S : Type*} [Finite S] (g : S \u2192 S) (hg : Function.Injective g) (x : S) : \u2203 p : \u2115, 0 < p \u2227 g^[p] x = x",
+      "hash": "20aeb5b3c7a43da5"
+    },
+    "digital_approximates_analogue": {
+      "file": "PhysProof/Wheeler/Discreteness.lean",
+      "line": 145,
+      "kind": "theorem",
+      "signature": "theorem digital_approximates_analogue (x : \u211d) (\u03b5 : \u211d) (h\u03b5 : 0 < \u03b5) : \u2203 q : \u211a, |x - (q : \u211d)| < \u03b5",
+      "hash": "4fa806d1c3d20f2a"
+    },
+    "ca_reversible_conserves_information": {
+      "file": "PhysProof/Wheeler/Discreteness.lean",
+      "line": 160,
+      "kind": "theorem",
+      "signature": "theorem ca_reversible_conserves_information {S : Type*} [Fintype S] [DecidableEq S] (ca : CellularAutomaton S) (hrev : ca.IsReversible) (n : \u2115) : Function.Injective (ca.evolve \u00b7 n)",
+      "hash": "0926c1010f5a35ee"
+    },
+    "ca_evolve_globalRule_comm": {
+      "file": "PhysProof/Wheeler/Discreteness.lean",
+      "line": 177,
+      "kind": "theorem",
+      "signature": "theorem ca_evolve_globalRule_comm {S : Type*} [Fintype S] [DecidableEq S] (ca : CellularAutomaton S) (config : Configuration S) (n : \u2115) : ca.evolve config (n + 1) = ca.globalRule (ca.evolve config n)",
+      "hash": "246f2b2bd08db617"
+    },
+    "nand": {
+      "file": "PhysProof/Wheeler/InformationReduction.lean",
+      "line": 73,
+      "kind": "def",
+      "signature": "def nand (a b : Bool) : Bool := !(a && b) /",
+      "hash": "80bb8b7b7c8a0ccb"
+    },
+    "nand_functional_completeness": {
+      "file": "PhysProof/Wheeler/InformationReduction.lean",
+      "line": 89,
+      "kind": "theorem",
+      "signature": "theorem nand_functional_completeness : \u2200 a b : Bool, (!a = nand a a) \u2227 ((a && b) = nand (nand a b) (nand a b)) \u2227 ((a || b) = nand (nand a a) (nand b b))",
+      "hash": "9d96c5d5c0fac47d"
+    },
+    "infoComputationEquiv": {
+      "file": "PhysProof/Wheeler/InformationReduction.lean",
+      "line": 103,
+      "kind": "def",
+      "signature": "def infoComputationEquiv (n : \u2115) : (Fin n \u2192 Bool) \u2243 Fin (2 ^ n) := (Equiv.arrowCongr (Equiv.refl (Fin n)) finTwoEquiv.symm).trans finFunctionFinEquiv /",
+      "hash": "1a81231a6c0290fa"
+    },
+    "infoComputation_bijective": {
+      "file": "PhysProof/Wheeler/InformationReduction.lean",
+      "line": 116,
+      "kind": "theorem",
+      "signature": "theorem infoComputation_bijective (n : \u2115) : Function.Bijective (infoComputationEquiv n)",
+      "hash": "4909554ae44fb3a3"
+    },
+    "info_computation_card": {
+      "file": "PhysProof/Wheeler/InformationReduction.lean",
+      "line": 124,
+      "kind": "theorem",
+      "signature": "theorem info_computation_card (n : \u2115) : Fintype.card (Fin n \u2192 Bool) = 2 ^ n",
+      "hash": "d92dce5c52a5e418"
+    },
+    "finite_reversible_trichotomy": {
+      "file": "PhysProof/Wheeler/Reversibility.lean",
+      "line": 91,
+      "kind": "theorem",
+      "signature": "theorem finite_reversible_trichotomy {S : Type*} [Finite S] (f : S \u2192 S) : (Function.Injective f \u2194 Function.Bijective f) \u2227 (Function.Surjective f \u2194 Function.Bijective f)",
+      "hash": "8f67276de20479ca"
+    },
+    "fredkin_reversible": {
+      "file": "PhysProof/Wheeler/Reversibility.lean",
+      "line": 101,
+      "kind": "theorem",
+      "signature": "theorem fredkin_reversible : Function.Bijective fredkinGate := fredkinGate_bijective /",
+      "hash": "7a797f2af5e87f68"
+    },
+    "toffoli_reversible": {
+      "file": "PhysProof/Wheeler/Reversibility.lean",
+      "line": 104,
+      "kind": "theorem",
+      "signature": "theorem toffoli_reversible : Function.Bijective toffoliGate := toffoliGate_bijective /",
+      "hash": "bf1eaf07f8261fe0"
+    },
+    "fredkin_surjective_via_trichotomy": {
+      "file": "PhysProof/Wheeler/Reversibility.lean",
+      "line": 110,
+      "kind": "theorem",
+      "signature": "theorem fredkin_surjective_via_trichotomy : Function.Surjective fredkinGate := (finite_reversible_trichotomy fredkinGate).2.mpr fredkin_reversible /-! ## Synchrony, asynchrony, indeterminism (metaphors 22, 35, 36) -/ /",
+      "hash": "fe5918dd2df25cb9"
+    },
+    "asyncStep": {
+      "file": "PhysProof/Wheeler/Reversibility.lean",
+      "line": 119,
+      "kind": "def",
+      "signature": "def asyncStep {\u03b9 : Type*} [DecidableEq \u03b9] {S : Type*} (f : \u03b9 \u2192 S \u2192 S) (i : \u03b9) (s : \u03b9 \u2192 S) : \u03b9 \u2192 S",
+      "hash": "12ed85c04137642f"
+    },
+    "asyncStep_eq_of_ne": {
+      "file": "PhysProof/Wheeler/Reversibility.lean",
+      "line": 127,
+      "kind": "theorem",
+      "signature": "theorem asyncStep_eq_of_ne {\u03b9 : Type*} [DecidableEq \u03b9] {S : Type*} (f : \u03b9 \u2192 S \u2192 S) (i j : \u03b9) (s : \u03b9 \u2192 S) (h : j \u2260 i) : asyncStep f i s j = s j",
+      "hash": "d3cfa6d1a110b50a"
+    },
+    "NondetStep": {
+      "file": "PhysProof/Wheeler/Reversibility.lean",
+      "line": 135,
+      "kind": "def",
+      "signature": "def NondetStep (S : Type*) : Type _ := S \u2192 S \u2192 Prop /",
+      "hash": "7b82813dc82f874d"
+    },
+    "Deterministic": {
+      "file": "PhysProof/Wheeler/Reversibility.lean",
+      "line": 138,
+      "kind": "def",
+      "signature": "def Deterministic {S : Type*} (R : NondetStep S) : Prop := \u2200 a b c, R a b \u2192 R a c \u2192 b = c /",
+      "hash": "1edd8abbbb58a052"
+    },
+    "funRel": {
+      "file": "PhysProof/Wheeler/Reversibility.lean",
+      "line": 142,
+      "kind": "def",
+      "signature": "def funRel {S : Type*} (f : S \u2192 S) : NondetStep S := fun a b => f a = b /",
+      "hash": "273e323875500d05"
+    },
+    "funRel_deterministic": {
+      "file": "PhysProof/Wheeler/Reversibility.lean",
+      "line": 149,
+      "kind": "theorem",
+      "signature": "theorem funRel_deterministic {S : Type*} (f : S \u2192 S) : Deterministic (funRel f) := by intro a b c hb hc exact hb.symm.trans hc",
+      "hash": "9f5835384c728e2d"
+    },
+    "Simulates": {
+      "file": "PhysProof/Wheeler/Simulation.lean",
+      "line": 82,
+      "kind": "def",
+      "signature": "def Simulates {A B : Type*} (h : A \u2192 B) (f : A \u2192 A) (g : B \u2192 B) : Prop := \u2200 a, h (f a) = g (h a) /",
+      "hash": "b33a5c6a085b1189"
+    },
+    "simulation_preserves_orbits": {
+      "file": "PhysProof/Wheeler/Simulation.lean",
+      "line": 95,
+      "kind": "theorem",
+      "signature": "theorem simulation_preserves_orbits {A B : Type*} (h : A \u2192 B) (f : A \u2192 A) (g : B \u2192 B) (hsim : Simulates h f g) (n : \u2115) (a : A) : h (f^[n] a) = g^[n] (h a)",
+      "hash": "3225e3457927d166"
+    },
+    "simulation_exists_injective_encoding": {
+      "file": "PhysProof/Wheeler/Simulation.lean",
+      "line": 112,
+      "kind": "theorem",
+      "signature": "theorem simulation_exists_injective_encoding {A : Type*} [Countable A] : \u2203 enc : A \u2192 \u2115, Function.Injective enc",
+      "hash": "cfed987f588cfd59"
+    },
+    "SelfModel": {
+      "file": "PhysProof/Wheeler/Simulation.lean",
+      "line": 126,
+      "kind": "structure",
+      "signature": "structure SelfModel (S : Type*) where /",
+      "hash": "5913128551adaacc"
+    },
+    "ProgrammaticProjection": {
+      "file": "PhysProof/Wheeler/Simulation.lean",
+      "line": 134,
+      "kind": "structure",
+      "signature": "structure ProgrammaticProjection (Real Apparent : Type*) where /",
+      "hash": "d11b368283bbab2f"
+    },
+    "Programmable": {
+      "file": "PhysProof/Wheeler/Simulation.lean",
+      "line": 142,
+      "kind": "structure",
+      "signature": "structure Programmable (S I : Type*) where /",
+      "hash": "96eabe8c39e082a9"
+    },
+    "SelfModel.trivial": {
+      "file": "PhysProof/Wheeler/Simulation.lean",
+      "line": 149,
+      "kind": "def",
+      "signature": "def SelfModel.trivial (S : Type*) : SelfModel S := \u27e8id\u27e9",
+      "hash": "822069572a9948f3"
+    },
+    "wheeler_finite_energy_bounds_orthogonalization_time": {
+      "file": "PhysProof/Wheeler/Thermodynamics.lean",
+      "line": 93,
+      "kind": "theorem",
+      "signature": "theorem wheeler_finite_energy_bounds_orthogonalization_time (e : OrthogonalizingEvolution) : piHbarHalfJouleSeconds / e.meanEnergyJoules \u2264 e.durationSeconds",
+      "hash": "7d2a9ba6ecbc69a6"
+    },
+    "wheeler_orthogonalization_time_pos": {
+      "file": "PhysProof/Wheeler/Thermodynamics.lean",
+      "line": 104,
+      "kind": "theorem",
+      "signature": "theorem wheeler_orthogonalization_time_pos (e : OrthogonalizingEvolution) : 0 < piHbarHalfJouleSeconds / e.meanEnergyJoules",
+      "hash": "489e24654503f3be"
     }
   }
 }
