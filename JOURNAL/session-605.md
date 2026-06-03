@@ -15,7 +15,7 @@ postmortems recommending against re-attack, so per the Effort-Protocol scope rul
 session redirected to the charter build-queue, which is exactly the spectral-theorem
 continuation.
 
-## What we proved
+## What we advanced
 
 Two new sorry-free, axiom-clean (`propext`/`Classical.choice`/`Quot.sound` only) modules:
 
@@ -47,7 +47,7 @@ Open pool unchanged at 11; 7 new sorry-free declarations; full build green (8571
   notation does not parse inside a `(… : … →L[ℂ] …)` type ascription — replaced with
   `lp (fun _ : ι => ℂ) 2` / `.toContinuousLinearEquiv.toContinuousLinearMap`.
 
-## Proof patterns discovered
+## Formalization insights
 
 - **Conjugate-by-isometry = transport of all norm facts for free.** A bounded operator
   diagonal w.r.t. an orthonormal basis IS the `b.repr`-conjugate of an `lp` multiplication
@@ -82,7 +82,7 @@ deferred rather than rushed into a half-finished sorry.
   [Spectrum (functional analysis), Wikipedia](https://en.wikipedia.org/wiki/Spectrum_(functional_analysis)),
   [Normal operator, Wikipedia](https://en.wikipedia.org/wiki/Normal_operator).
 
-## How this connects to the bigger picture
+## How this connects to the mass gap
 
 The Yang–Mills mass-gap target is, at its spectral core, a self-adjoint Hamiltonian whose
 spectrum has the shape `{0} ∪ [Δ, ∞)`. The s588→s604 arc built every piece of the
