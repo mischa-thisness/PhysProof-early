@@ -1,0 +1,137 @@
+/-
+Copyright (c) 2026 PhysProof. Released under Apache 2.0.
+
+# The adjoint and self-adjointness of the abstract diagonal operator (s607)
+
+s606 (`DiagonalSpectrumOnHilbertBasis.lean`) computed the spectrum of the bounded
+diagonal operator `mulLp c` / `diagOnBasis b c` as the closure of the symbol range.
+This module adds the **adjoint** and the **self-adjointness criterion**:
+
+* `mulLp_adjoint` — `(mulLp c)† = mulLp (star ∘ c)`: the Hilbert-space adjoint of a
+  bounded multiplication operator multiplies by the *conjugate* symbol. The defining
+  identity `⟪mulLp c x, y⟫ = ⟪x, mulLp (star c) y⟫` is the coordinatewise
+  `inner_smul_left/right` collapse summed over the basis (`inner_eq_tsum`).
+* `mulLp_isSelfAdjoint` / `diagOnBasis_isSelfAdjoint` — when the symbol `c` is
+  **real-valued** (`star (c i) = c i`), the diagonal operator is self-adjoint. For
+  `diagOnBasis` this is the s606 transport-by-isometry again: `IsSelfAdjoint.adjoint_conj`
+  carries self-adjointness across the unitary `b.repr` (whose CLM adjoint is its
+  inverse, `repr_toContinuousLinearMap_adjoint`).
+* `diagOnBasis_spectrum_real` — the spectral hallmark: a real-symbol diagonal operator
+  has *real spectrum* (`σ ⊆ ℝ ⊂ ℂ`), read straight off `diagOnBasis_spectrum`.
+
+Charter Layer 1 (bounded-operator spectral theory). No axiom, no sorry.
+
+## References
+* Reed-Simon, *Methods of Modern Mathematical Physics I*, VII.3 (multiplication
+  operators; `Mφ` self-adjoint ⟺ `φ` real a.e.).
+-/
+import PhysProof.Analysis.UnboundedOperator.DiagonalSpectrumOnHilbertBasis
+import Mathlib.Analysis.InnerProductSpace.Adjoint
+import Mathlib.Util.AssertNoSorry
+
+open scoped ComplexConjugate
+
+namespace PhysProof
+
+namespace UnboundedOperator
+
+variable {ι : Type*} [Nonempty ι]
+
+/-- Abbreviation: the `ℓ²` Hilbert sum over the constant `ℂ` family. -/
+local notation "ℂℓ²" => lp (fun _ : ι => ℂ) 2
+
+/-! ### The adjoint of the bounded multiplication operator -/
+
+/-- **The adjoint of `mulLp c` multiplies by the conjugate symbol** —
+`(mulLp c)† = mulLp (star ∘ c)`. Both `⟪mulLp c x, y⟫` and `⟪x, mulLp (star c) y⟫`
+collapse coordinatewise to `∑' i, c i · ⟪xᵢ, yᵢ⟫` (`inner_smul_left/right`, `star_star`),
+summed over the basis by `lp.inner_eq_tsum`. -/
+theorem mulLp_adjoint (c : ι → ℂ) (M : ℝ) (hM : ∀ i, ‖c i‖ ≤ M) :
+    (mulLp (E := fun _ : ι => ℂ) c M hM).adjoint
+      = mulLp (E := fun _ : ι => ℂ) (fun i => star (c i)) M
+          (fun i => by rw [norm_star]; exact hM i) := by
+  symm
+  rw [ContinuousLinearMap.eq_adjoint_iff]
+  intro x y
+  rw [lp.inner_eq_tsum, lp.inner_eq_tsum]
+  refine tsum_congr (fun i => ?_)
+  simp only [mulLp_apply, inner_smul_left, inner_smul_right, starRingEnd_apply, star_star]
+
+/-- **A real-symbol multiplication operator is self-adjoint.** When `star (c i) = c i`
+for every `i` (the symbol is real-valued), `(mulLp c)† = mulLp c`. -/
+theorem mulLp_isSelfAdjoint (c : ι → ℂ) (M : ℝ) (hM : ∀ i, ‖c i‖ ≤ M)
+    (hreal : ∀ i, star (c i) = c i) : IsSelfAdjoint (mulLp (E := fun _ : ι => ℂ) c M hM) := by
+  rw [ContinuousLinearMap.isSelfAdjoint_iff', mulLp_adjoint]
+  apply ContinuousLinearMap.ext; intro x
+  apply lp.ext; funext i
+  simp only [mulLp_apply, hreal i]
+
+/-! ### Transport to the abstract diagonal operator -/
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+
+omit [Nonempty ι] in
+/-- **The adjoint of an isometric isomorphism's operator is its inverse.**
+`(b.repr.toCLM)† = b.repr.symm.toCLM`: a `HilbertBasis.repr` is unitary, so its adjoint
+is the inverse map. Proved from `inner_map_map` (the isometry preserves inner products). -/
+theorem repr_toContinuousLinearMap_adjoint (b : HilbertBasis ι ℂ H) :
+    (b.repr.toContinuousLinearEquiv : H →L[ℂ] ℂℓ²).adjoint
+      = (b.repr.toContinuousLinearEquiv.symm : ℂℓ² →L[ℂ] H) := by
+  symm
+  rw [ContinuousLinearMap.eq_adjoint_iff]
+  intro x y
+  simp only [ContinuousLinearEquiv.coe_coe, LinearIsometryEquiv.coe_toContinuousLinearEquiv,
+    LinearIsometryEquiv.coe_symm_toContinuousLinearEquiv]
+  rw [← b.repr.inner_map_map (b.repr.symm x) y, LinearIsometryEquiv.apply_symm_apply]
+
+/-- **A real-symbol abstract diagonal operator is self-adjoint.** Self-adjointness of
+`mulLp c` is carried across the unitary `b.repr` by `IsSelfAdjoint.adjoint_conj` — the
+same transport-by-isometry that moved the spectrum in s606. -/
+theorem diagOnBasis_isSelfAdjoint (b : HilbertBasis ι ℂ H) (c : ι → ℂ) (M : ℝ)
+    (hM : ∀ i, ‖c i‖ ≤ M) (hreal : ∀ i, star (c i) = c i) :
+    IsSelfAdjoint (diagOnBasis b c M hM) := by
+  have hconj : diagOnBasis b c M hM
+      = (b.repr.toContinuousLinearEquiv : H →L[ℂ] ℂℓ²).adjoint
+          ∘L (mulLp (E := fun _ : ι => ℂ) c M hM)
+          ∘L (b.repr.toContinuousLinearEquiv : H →L[ℂ] ℂℓ²) := by
+    rw [repr_toContinuousLinearMap_adjoint]
+    apply ContinuousLinearMap.ext; intro x
+    rw [diagOnBasis_apply]
+    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
+      LinearIsometryEquiv.coe_toContinuousLinearEquiv,
+      LinearIsometryEquiv.coe_symm_toContinuousLinearEquiv]
+  rw [hconj]
+  exact (mulLp_isSelfAdjoint c M hM hreal).adjoint_conj _
+
+/-! ### The spectral hallmark: real symbol ⇒ real spectrum -/
+
+omit [CompleteSpace H] in
+/-- **A real-symbol diagonal operator has real spectrum** — `σ(diagOnBasis b c) ⊆ ℝ ⊂ ℂ`.
+Read straight off `diagOnBasis_spectrum`: the spectrum is `closure (range c)`, and if
+every `c i` is real the range lies in the closed real line, so its closure does too.
+The spectral signature of self-adjointness (`diagOnBasis_isSelfAdjoint`). -/
+theorem diagOnBasis_spectrum_real (b : HilbertBasis ι ℂ H) (c : ι → ℂ) (M : ℝ)
+    (hM : ∀ i, ‖c i‖ ≤ M) (hreal : ∀ i, star (c i) = c i) :
+    spectrum ℂ (diagOnBasis b c M hM) ⊆ {z : ℂ | z.im = 0} := by
+  rw [diagOnBasis_spectrum]
+  refine closure_minimal ?_ (isClosed_eq Complex.continuous_im continuous_const)
+  rintro _ ⟨i, rfl⟩
+  exact Complex.conj_eq_iff_im.mp (hreal i)
+
+#check @mulLp_adjoint
+#check @diagOnBasis_isSelfAdjoint
+
+end UnboundedOperator
+
+end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (s607): adjoint + self-adjointness are entirely sorry-free.
+namespace PhysProof
+assert_no_sorry UnboundedOperator.mulLp_adjoint
+assert_no_sorry UnboundedOperator.mulLp_isSelfAdjoint
+assert_no_sorry UnboundedOperator.repr_toContinuousLinearMap_adjoint
+assert_no_sorry UnboundedOperator.diagOnBasis_isSelfAdjoint
+assert_no_sorry UnboundedOperator.diagOnBasis_spectrum_real
+end PhysProof
+-- ============================================================
