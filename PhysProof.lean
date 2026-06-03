@@ -243,6 +243,16 @@ import PhysProof.Foundations.Metatheory.RevElephantTaxonomy
 import PhysProof.Foundations.Metatheory.AwarenessRevElephantBridge
 import PhysProof.Foundations.Metatheory.SheafOfSorries
 
+-- Foundations: Wheeler — "The Universe as a Computer" (Phase 10 — 48 metaphors)
+import PhysProof.Wheeler.Basic
+import PhysProof.Wheeler.Architecture
+import PhysProof.Wheeler.InformationReduction
+import PhysProof.Wheeler.Discreteness
+import PhysProof.Wheeler.Reversibility
+import PhysProof.Wheeler.Thermodynamics
+import PhysProof.Wheeler.Simulation
+import PhysProof.Wheeler.Catalogue
+
 -- Physics: Quantum — Information Bounds
 import PhysProof.Physics.Quantum.BekensteinBound
 import PhysProof.Physics.Quantum.JacobsonDerivation

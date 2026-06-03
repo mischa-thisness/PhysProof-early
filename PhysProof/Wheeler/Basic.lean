@@ -1,0 +1,127 @@
+/- @dashboard
+id: wheeler_basic
+label: Wheeler — Catalogue Scaffolding
+phase: 10
+difficulty: easy
+blocks: wheeler_catalogue
+blockedBy:
+desc: Shared scaffolding for the Wheeler "Universe as a Computer" subtree — the FormalStatus honesty-bucket enum, the reading-cluster enum, the 48-entry metaphor index, and the MetaphorEntry carrier. No physics here; this is the spine the per-cluster files and the Catalogue omnibus hang on.
+relevance: John Wheeler's c.1980 list "The Universe as a Computer: Possible Meanings of the Metaphor" enumerates 48 readings of the metaphor. This subtree formalizes the mathematical kernel behind each metaphor that has one, and honestly records (per the project's honest-count discipline) which metaphors have a genuine theorem, which reuse an existing one, which are only structural, and which are philosophical with no tractable formal core.
+ref: Wheeler (c.1980), "The Universe as a Computer: Possible Meanings of the Metaphor"
+links:
+  - It from Bit / Information, Physics, Quantum (Wheeler 1989) | https://en.wikipedia.org/wiki/John_Archibald_Wheeler | wiki
+  - Digital physics (Wikipedia) | https://en.wikipedia.org/wiki/Digital_physics | wiki
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-06-02
+-/
+
+import Mathlib.Data.Fin.Basic
+import Mathlib.Data.Fintype.Card
+import Mathlib.Logic.Function.Basic
+
+/-!
+# Wheeler's "Universe as a Computer" — scaffolding
+
+John Archibald Wheeler's c.1980 list *"The Universe as a Computer: Possible
+Meanings of the Metaphor"* enumerates 48 distinct readings of the slogan, from
+sober computer-science models (serial/parallel/network machines) through
+thermodynamics of computation (Landauer, Margolus–Levitin), discreteness
+(cellular automata, lattices), to frankly philosophical provocations
+("the universe is half-mental").
+
+This file is the **scaffolding** for the `PhysProof.Wheeler` subtree. It carries
+no physics. It defines:
+
+* `FormalStatus` — the honesty bucket each metaphor lands in (genuine new
+  theorem / reuse of an existing theorem / structural-only definition /
+  philosophical with no tractable core);
+* `Cluster` — the seven reading-clusters the essay groups the 48 entries into;
+* `MetaphorId` — the index type `Fin 48` (entry *k* is `⟨k-1, _⟩`);
+* `MetaphorEntry` — the carrier `(number, cluster, status)` the `Catalogue`
+  omnibus tabulates.
+
+**Honesty note.** Assigning a metaphor a `FormalStatus` is a *curatorial*
+judgment, not a theorem. The load-bearing content lives in the per-cluster files
+(the actual theorems) and in their docstrings' FORMALIZATION GAP lines, never in
+the classification map itself. See `PhysProof/Wheeler/Catalogue.lean`.
+-/
+
+set_option autoImplicit false
+set_option linter.style.longLine false
+
+namespace PhysProof.Wheeler
+
+/-- The honest status PhysProof assigns to a Wheeler metaphor's *formalizable
+core*. This is the project's honest-count discipline applied to a list of
+metaphors rather than to a list of `sorry`s.
+
+* `hasKernel` — a **new, sorry-free** theorem in this subtree captures a genuine
+  mathematical kernel of the metaphor (e.g. finitism ⇒ eventual periodicity).
+* `reuseCited` — an **existing sorry-free** PhysProof theorem already captures
+  the kernel; this subtree cites it rather than duplicating it (e.g. the Fredkin
+  gate's bijectivity for reversibility).
+* `structuralOnly` — the informal notion is captured by a **labeled
+  `def`/`structure`** with no theorem attached; honest, because there is content
+  to *define* but no nonvacuous claim to *prove* (e.g. a self-model carrier).
+* `philosophical` — there is **no tractable formal core**; the metaphor is
+  addressed in prose only. Manufacturing a theorem here would be dishonest. -/
+inductive FormalStatus
+  | hasKernel
+  | reuseCited
+  | structuralOnly
+  | philosophical
+  deriving DecidableEq, Repr, Inhabited
+
+/-- The seven reading-clusters the essay groups Wheeler's 48 metaphors into.
+Each maps to one Lean file in this subtree. -/
+inductive Cluster
+  /-- 1–7, 13: serial / parallel / network / finite / infinite / homogeneous. -/
+  | architecture
+  /-- 8–9, 24–25, 34: reduction to information / Boolean logic / mathematics. -/
+  | infoLogicMath
+  /-- 14–15, 28, 30, 46: digital vs analogue, cellular automata, lattice, finitism. -/
+  | discreteness
+  /-- 16, 22, 35, 36: mechanism / determinism / clock / (a)synchrony / reversibility. -/
+  | mechanism
+  /-- 7-refutation, 23, 47: thermodynamic & holographic limits on computation. -/
+  | thermoHolography
+  /-- 10, 12, 17, 18, 19, 20, 26, 29, 38, 39, 43: programmability / simulation /
+      self-model / mind / illusion. -/
+  | simulationMind
+  /-- 21, 27, 31–33, 37, 40–42, 44–45, 48: memory / recursion / lifelike /
+      cognition / administration / process. -/
+  | memoryProcessLife
+  deriving DecidableEq, Repr, Inhabited
+
+/-- Wheeler's list has exactly 48 numbered entries; a metaphor is indexed by
+`Fin 48` (the human-facing number *k* is `(i : MetaphorId).val + 1`). -/
+abbrev MetaphorId := Fin 48
+
+/-- A single catalogue row: the metaphor's index, the cluster it primarily
+belongs to, and the honest formal status of its kernel. The human-readable
+title and the cited Lean anchor live in `Catalogue.lean`'s per-entry
+docstrings, not in this carrier (titles are prose, not data to compute on). -/
+structure MetaphorEntry where
+  id : MetaphorId
+  cluster : Cluster
+  status : FormalStatus
+  deriving DecidableEq, Repr
+
+/-- Convenience constructor from a 1-based metaphor number. -/
+def entry (k : MetaphorId) (c : Cluster) (s : FormalStatus) : MetaphorEntry :=
+  ⟨k, c, s⟩
+
+/-- There really are 48 metaphor indices — a sanity check that `MetaphorId`
+counts Wheeler's list, proved by `Fintype` cardinality (not by `rfl` on a
+literal, which would say nothing). -/
+theorem card_metaphorId : Fintype.card MetaphorId = 48 := by
+  simp [MetaphorId]
+
+#check (FormalStatus.hasKernel)
+#check (Cluster.architecture)
+#check @entry
+#check card_metaphorId
+
+end PhysProof.Wheeler

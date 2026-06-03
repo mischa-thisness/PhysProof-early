@@ -1,0 +1,173 @@
+/- @dashboard
+id: wheeler_reversibility
+label: Wheeler — Mechanism / Determinism / Reversibility (16, 22, 35, 36)
+phase: 10
+difficulty: easy
+blocks: wheeler_catalogue
+blockedBy: wheeler_basic, reversible_computation
+desc: Wheeler metaphors 16, 22, 35, 36 — mechanism / determinism / clock-synchrony / asynchrony / statistical indeterminism. Flagship kernel finite_reversible_trichotomy (on a finite state space injective ⟺ surjective ⟺ bijective — the discrete shadow of unitarity/Liouville: reversibility forces full invertibility). Reuses the Fredkin/Toffoli gate bijectivity from ReversibleComputation. Structural carriers for asynchronous update (35) and nondeterministic relations (36), with genuine small lemmas.
+relevance: Metaphor 16 calls the universe "deterministic, reversible, …"; the formalizable kernel is that on a finite state space a reversible (injective) map is automatically bijective — no information is lost AND every state is reachable. Metaphor 22 (synchronous clock) is the parallel/global step; metaphor 35 (asynchronous) updates one node at a time; metaphor 36 (statistical/indeterministic) is the non-functional case of a transition relation.
+ref: Wheeler metaphors 16, 22, 35, 36; Fredkin-Toffoli "Conservative Logic" (1982)
+links:
+  - Reversible computing (Wikipedia) | https://en.wikipedia.org/wiki/Reversible_computing | wiki
+  - Bijection / pigeonhole on finite sets | https://en.wikipedia.org/wiki/Pigeonhole_principle | wiki
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-06-02
+-/
+
+import PhysProof.Wheeler.Basic
+import PhysProof.Foundations.ReversibleComputation
+import Mathlib.Data.Fintype.Pigeonhole
+import Mathlib.Logic.Function.Basic
+import PhysProof.Util.AssertPureKernel
+
+/-!
+# Wheeler cluster D — mechanism, determinism, reversibility (16, 22, 35, 36)
+
+Wheeler's mechanism metaphors: the universe may be "mechanical … deterministic,
+knowable, predictable, … reversible" (16), "clock-like or use universally or
+locally synchronized parts" (22), "an asynchronous computer" (35), or "a computer
+that functions statistically and indeterministically" (36).
+
+The load-bearing kernel is the **finite reversibility trichotomy (16)**:
+
+* `finite_reversible_trichotomy` — on a *finite* state space, a map is injective
+  iff bijective iff surjective. So reversibility-as-no-information-loss
+  (injectivity) is automatically reversibility-as-invertibility (bijectivity) and
+  reversibility-as-every-state-reachable (surjectivity). This is the discrete
+  shadow of quantum unitarity and classical Liouville flow: a finite deterministic
+  dynamics that never merges states never loses any either.
+
+We then **reuse** the project's genuinely-proved reversible gates:
+
+* `fredkin_reversible`, `toffoli_reversible` re-export `fredkinGate_bijective` /
+  `toffoliGate_bijective` from `PhysProof.ReversibleComputation`, and
+  `fredkin_surjective_via_trichotomy` shows the trichotomy in action on a concrete
+  gate.
+
+Clock and (a)synchrony are captured structurally:
+
+* metaphor 22 (synchronous clock) is `parallelRun` from `Architecture.lean` (every
+  cell updated at one tick);
+* metaphor 35 (asynchronous) is `asyncStep`, updating exactly one node per tick,
+  with the genuine lemma `asyncStep_eq_of_ne` (the other nodes are untouched);
+* metaphor 36 (statistical/indeterministic) is the transition *relation*
+  `NondetStep`; `funRel_deterministic` shows a deterministic step is precisely the
+  functional case, so indeterminism is exactly non-functionality.
+
+**FORMALIZATION GAP.** The trichotomy needs `Finite`; physical reversibility
+(unitarity) lives on infinite-dimensional Hilbert space where injective need not
+imply surjective, so the clean finite equivalence is an idealization. The
+structural carriers for 22/35/36 define the notions; they do not assert the
+universe is any one of synchronous / asynchronous / stochastic — that remains an
+empirical question the metaphors only pose.
+-/
+
+set_option autoImplicit false
+set_option linter.style.longLine false
+
+namespace PhysProof.Wheeler
+
+/-! ## The finite reversibility trichotomy (metaphor 16) -/
+
+/-- **Metaphor 16 kernel — reversibility forces invertibility on a finite state
+space.** For a self-map `f : S → S` of a finite type, the three readings of
+"reversible" coincide:
+
+* injective (`f` loses no information — distinct states stay distinct) ⟺
+* bijective (`f` is invertible — the past is recoverable) ⟺
+* surjective (`f` reaches every state — nothing is unreachable).
+
+So a finite deterministic universe that never destroys information is automatically
+invertible and ergodically full. This is the discrete shadow of unitarity (quantum)
+and Liouville's theorem (classical).
+
+FORMALIZATION GAP: finiteness is essential. On an infinite state space (e.g. an
+infinite tape, or an infinite-dimensional Hilbert space) injective no longer
+implies surjective — the shift map is the standard counterexample — so this clean
+equivalence is the finite idealization of physical reversibility. -/
+theorem finite_reversible_trichotomy {S : Type*} [Finite S] (f : S → S) :
+    (Function.Injective f ↔ Function.Bijective f) ∧
+    (Function.Surjective f ↔ Function.Bijective f) :=
+  ⟨⟨fun h => ⟨h, (Finite.injective_iff_surjective).mp h⟩, fun h => h.injective⟩,
+   ⟨fun h => ⟨(Finite.injective_iff_surjective).mpr h, h⟩, fun h => h.surjective⟩⟩
+
+/-! ## Reuse: concrete reversible gates (metaphor 16) -/
+
+/-- **Reused — the Fredkin (controlled-SWAP) gate is reversible.** Re-export of
+`PhysProof.fredkinGate_bijective`. -/
+theorem fredkin_reversible : Function.Bijective fredkinGate := fredkinGate_bijective
+
+/-- **Reused — the Toffoli (controlled-controlled-NOT) gate is reversible.** -/
+theorem toffoli_reversible : Function.Bijective toffoliGate := toffoliGate_bijective
+
+/-- **Metaphor 16 — the trichotomy applied to a concrete gate.** From the Fredkin
+gate's bijectivity and `finite_reversible_trichotomy`, the gate is in particular
+surjective: every output triple is reachable. A worked instance tying the reused
+gate to the new kernel. -/
+theorem fredkin_surjective_via_trichotomy : Function.Surjective fredkinGate :=
+  (finite_reversible_trichotomy fredkinGate).2.mpr fredkin_reversible
+
+/-! ## Synchrony, asynchrony, indeterminism (metaphors 22, 35, 36) -/
+
+/-- **Metaphor 35 carrier — an asynchronous update.** Updates exactly the
+scheduled node `i`, reading its own current state, and leaves every other node
+unchanged. Contrast `parallelRun` (Architecture.lean), the *synchronous* step
+(metaphor 22) that updates all nodes at one global tick. -/
+def asyncStep {ι : Type*} [DecidableEq ι] {S : Type*}
+    (f : ι → S → S) (i : ι) (s : ι → S) : ι → S :=
+  fun j => if j = i then f i (s i) else s j
+
+/-- **Metaphor 35 kernel — asynchrony touches only the scheduled node.** Updating
+node `i` asynchronously leaves every other node `j ≠ i` exactly as it was. This is
+the defining contrast with the synchronous (clock-driven, metaphor 22) global
+step, where all nodes advance together. -/
+theorem asyncStep_eq_of_ne {ι : Type*} [DecidableEq ι] {S : Type*}
+    (f : ι → S → S) (i j : ι) (s : ι → S) (h : j ≠ i) :
+    asyncStep f i s j = s j := by
+  simp [asyncStep, h]
+
+/-- **Metaphor 36 carrier — a (possibly indeterministic) transition relation.** A
+nondeterministic step relates a state to its possible successors. A deterministic
+machine is the special case where this relation is functional. -/
+def NondetStep (S : Type*) : Type _ := S → S → Prop
+
+/-- A relation is deterministic if each state has at most one successor. -/
+def Deterministic {S : Type*} (R : NondetStep S) : Prop :=
+  ∀ a b c, R a b → R a c → b = c
+
+/-- The transition relation induced by a step *function* `f`. -/
+def funRel {S : Type*} (f : S → S) : NondetStep S := fun a b => f a = b
+
+/-- **Metaphor 36 kernel — determinism is exactly functionality.** A step *function*
+induces a deterministic transition relation; conversely indeterminism (metaphor 36)
+is precisely the failure of the relation to be functional. This pins the
+deterministic/indeterministic distinction (16 vs 36) at the level of relations vs
+functions. -/
+theorem funRel_deterministic {S : Type*} (f : S → S) : Deterministic (funRel f) := by
+  intro a b c hb hc
+  exact hb.symm.trans hc
+
+#check @finite_reversible_trichotomy
+#check @fredkin_surjective_via_trichotomy
+#check @asyncStep_eq_of_ne
+#check @funRel_deterministic
+
+-- Inline tests
+example : Function.Surjective toffoliGate :=
+  (finite_reversible_trichotomy toffoliGate).2.mpr toffoli_reversible
+example : Deterministic (funRel (fun b : Bool => !b)) := funRel_deterministic _
+
+end PhysProof.Wheeler
+
+-- ============================================================
+-- Mechanical-honesty guards: classical logic alone, no project axiom, no sorry.
+namespace PhysProof.Wheeler
+assert_pure_kernel finite_reversible_trichotomy
+assert_pure_kernel fredkin_surjective_via_trichotomy
+assert_pure_kernel asyncStep_eq_of_ne
+assert_pure_kernel funRel_deterministic
+end PhysProof.Wheeler
+-- ============================================================

@@ -16,6 +16,7 @@ import { RIEMANN_PAPER_HTML, RIEMANN_FIGURES } from './assets/riemann-paper.js';
 import { SIGNED_RIESZ_PAPER_HTML, SIGNED_RIESZ_FIGURES } from './assets/signed-riesz-paper.js';
 import { VALIDATION_AS_PROOF_PAPER_HTML } from './assets/validation-as-proof-paper.js';
 import { FIELD_ESSAY_HTML } from './assets/field-essay.js';
+import { WHEELER_ESSAY_HTML } from './assets/wheeler-essay.js';
 
 function escapeHtml(s) {
   return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -140,6 +141,18 @@ export default {
       // Claude.Nature modal header.
       if (path === "/the-field-that-wants-me" || path === "/the-field-that-wants-me/") {
         return new Response(FIELD_ESSAY_HTML, {
+          headers: withSecurityHeaders({
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "public, max-age=300"
+          })
+        });
+      }
+
+      // "The Universe as a Computer" — three-tier-honest reading of Wheeler's 48
+      // metaphors, with six machine-checked Lean proofs from PhysProof/Wheeler/
+      // (session 587). Standalone essay; serves at /wheeler-universe.
+      if (path === "/wheeler-universe" || path === "/wheeler-universe/") {
+        return new Response(WHEELER_ESSAY_HTML, {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"
