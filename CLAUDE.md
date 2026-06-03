@@ -282,7 +282,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-03T09:22:39-06:00 -->
+<!-- Last updated: 2026-06-03T09:37:30-06:00 -->
 
 ## Current Project State
 
@@ -312,11 +312,13 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       601 sessions
+       602 sessions
 
 ### Next Priority
-- **The resolvent + `σ(D_max) ⊆ closure{λₖ}`**: `R z := mulℓ2 (1/(λₖ − z))
-  (1/infDist …) …`; show `(D_max − z) ∘ R z = id` and `R z ∘ (D_max − z) = id` (the
-  latter on the maximal domain), hence `z ∈ resolventSet(D_max)`, hence
-  `σ(D_max) ⊆ closure{λₖ}`. With s600's lower bound, `σ(D_max) = closure{λₖ}` and
-  `σ(N_max) = ℕ` — the full spectrum, completing the s588→ arc.
+- **Promote `closure ℕ = ℕ`** (the naturals are closed in `ℂ`) to sharpen
+  `σ(N_max) = closure ℕ` into `σ(N_max) = ℕ` exactly — a discrete-set-closedness
+  lemma, the last cosmetic polish.
+- **Transport to `BoseFockSpace`** once the `Sym[ℂ]^n` sector norms land — the
+  physically-anchored Fock number operator with this exact spectral theory.
+- **Generalize** `mulℓ2` and the resolvent to an arbitrary Hilbert-basis
+  multiplication operator (the carry-forward #6 abstraction).

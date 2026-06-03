@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-03T09:22:15.387047",
+  "generated": "2026-06-03T09:37:05.932385",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -18589,6 +18589,35 @@
       "session": 601,
       "heading": "Proof patterns discovered",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked \u2014 the recon-built foundation paid off completely.** The resolvent finish",
+      "session": 602,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't (three small fixes):** `infDist_pos_iff` was stated `notMem \u2194 pos`",
+      "session": 602,
+      "heading": "What worked",
+      "sorry_refs": [
+        "infDist_pos_iff",
+        "notMem \u2194 pos"
+      ]
+    },
+    {
+      "description": "**The resolvent of a diagonal operator is `mul\u21132(1/(\u03bb\u2096 \u2212 z))`.** Multiplication by",
+      "session": 602,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "mul\u21132(1/(\u03bb\u2096 \u2212 z))"
+      ]
+    },
+    {
+      "description": "**The spectrum can be axiom-free even when self-adjointness isn't.** The spectrum",
+      "session": 602,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -21213,6 +21242,11 @@
       "type": "strategy",
       "context": "session_601",
       "description": "session 601: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_602",
+      "description": "session 602: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -25614,10 +25648,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2625,
+    "journal_insights": 2629,
     "successful_attempts": 305,
     "failed_attempts": 34,
-    "activity_events": 49,
+    "activity_events": 50,
     "effectiveness_scored": 292
   },
   "by_module": {
