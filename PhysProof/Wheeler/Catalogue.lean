@@ -193,6 +193,48 @@ example : classifyMetaphor ⟨45, by norm_num⟩ = FormalStatus.hasKernel := rfl
 not manufacture a theorem for it. -/
 example : classifyMetaphor ⟨25, by norm_num⟩ = FormalStatus.philosophical := rfl
 
+/-! ### The honest-count tally is itself a theorem (s590)
+
+`classifyMetaphor_uses_all_buckets` proves only that each bucket is *non-empty*.
+The lemmas below go further: they pin the *exact* cardinality of every bucket by
+kernel computation, so the prose tally "17 / 9 / 11 / 11" is machine-checked, not
+asserted. This is the strongest form of the honest-count discipline applied to the
+classifier itself — any future reclassification that contradicts the stated counts
+fails to compile here. (It also certifies the s589 promotion of metaphor 5 from
+`structuralOnly` to `hasKernel`: the counts moved 16/12 → 17/11, and these
+theorems hold at the new values.) -/
+
+/-- Exactly **17** metaphors carry a genuine new kernel. -/
+theorem count_hasKernel :
+    (Finset.univ.filter (fun m => classifyMetaphor m = FormalStatus.hasKernel)).card = 17 := by
+  decide
+
+/-- Exactly **9** metaphors reuse an existing PhysProof theorem. -/
+theorem count_reuseCited :
+    (Finset.univ.filter (fun m => classifyMetaphor m = FormalStatus.reuseCited)).card = 9 := by
+  decide
+
+/-- Exactly **11** metaphors are honest structural carriers. -/
+theorem count_structuralOnly :
+    (Finset.univ.filter (fun m => classifyMetaphor m = FormalStatus.structuralOnly)).card = 11 := by
+  decide
+
+/-- Exactly **11** metaphors are frankly philosophical (no tractable formal core). -/
+theorem count_philosophical :
+    (Finset.univ.filter (fun m => classifyMetaphor m = FormalStatus.philosophical)).card = 11 := by
+  decide
+
+/-- The four buckets **partition** all 48 metaphors: their cardinalities sum to the
+full list, so every metaphor is counted exactly once — no gaps, no double-counting.
+With the four exact counts above, the entire tally is machine-checked. -/
+theorem counts_partition :
+    (Finset.univ.filter (fun m => classifyMetaphor m = FormalStatus.hasKernel)).card
+      + (Finset.univ.filter (fun m => classifyMetaphor m = FormalStatus.reuseCited)).card
+      + (Finset.univ.filter (fun m => classifyMetaphor m = FormalStatus.structuralOnly)).card
+      + (Finset.univ.filter (fun m => classifyMetaphor m = FormalStatus.philosophical)).card
+      = Fintype.card MetaphorId := by
+  rw [card_metaphorId]; decide
+
 #check @classifyMetaphor
 #check @classifyMetaphor_uses_all_buckets
 #check @recursive_iteration_semigroup
@@ -206,5 +248,10 @@ end PhysProof.Wheeler
 namespace PhysProof.Wheeler
 assert_pure_kernel recursive_iteration_semigroup
 assert_pure_kernel classifyMetaphor_uses_all_buckets
+assert_pure_kernel count_hasKernel
+assert_pure_kernel count_reuseCited
+assert_pure_kernel count_structuralOnly
+assert_pure_kernel count_philosophical
+assert_pure_kernel counts_partition
 end PhysProof.Wheeler
 -- ============================================================
