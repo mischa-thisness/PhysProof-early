@@ -282,7 +282,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-03T08:03:13-06:00 -->
+<!-- Last updated: 2026-06-03T08:17:27-06:00 -->
 
 ## Current Project State
 
@@ -312,13 +312,11 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       594 sessions
+       595 sessions
 
 ### Next Priority
-- **Axiom-free closability of `diagOp`** (coordinate-convergence on the diagonal
-  graph) — would lift the Nelson dependency off the point-spectrum transport.
-- **`D̄`'s maximal domain** `{x : Σλₖ²|xₖ|² < ∞}` and **the bounded resolvent**
-  `(D̄ − z)⁻¹` for `z ∉ closure{λₖ}` — the remaining half of the full spectrum.
-- **Uniqueness of the self-adjoint extension** — once adjoint-antitone
-  (`A ⊆ B ⇒ B* ⊆ A*`) is built, `IsEssSelfAdjoint ⇒ unique self-adjoint extension`
-  follows from s592/s593's 
+- **`D̄`'s maximal domain** `{x : Σ λₖ²|xₖ|² < ∞}` and its explicit action
+  `D̄ x = (λₖ xₖ)` — via the same sequential-closure argument (now warmed up), this
+  time computing the *whole* closed graph, not just ruling out vertical pairs.
+- **The bounded resolvent** `(D̄ − z)⁻¹ = diag(1/(λₖ − z))` for `z ∉ closure{λₖ}`,
+  bounded by `1/dist(z, {λₖ})`, then `σ(D̄) = closure{λₖ}` — the full spectrum.

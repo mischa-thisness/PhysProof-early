@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-03T08:02:49.413592",
+  "generated": "2026-06-03T08:17:03.201383",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -18408,6 +18408,34 @@
       "sorry_refs": [
         "(x, \u03bbx)"
       ]
+    },
+    {
+      "description": "**Worked:** the recon pinned every lemma \u2014 `mem_closure_iff_seq_limit`,",
+      "session": 595,
+      "heading": "What worked",
+      "sorry_refs": [
+        "mem_closure_iff_seq_limit"
+      ]
+    },
+    {
+      "description": "**Didn't (one fix):** `rw [tendsto_iff_norm_sub_tendsto_zero] at hfg` rewrote only",
+      "session": 595,
+      "heading": "What worked",
+      "sorry_refs": [
+        "rw [tendsto_iff_norm_sub_tendsto_zero] at hfg"
+      ]
+    },
+    {
+      "description": "**Closability of a multiplication operator is a coordinate squeeze.** For a",
+      "session": 595,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Lighten the footprint before strengthening the theorem.** When a result borrows",
+      "session": 595,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -20992,6 +21020,16 @@
       "type": "strategy",
       "context": "session_594",
       "description": "session 594: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_595",
+      "description": "session 595: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "595",
+      "description": "Honesty win: \u03bb\u2096\u2208\u03c3\u209a(D\u0304) went from Nelson-dependent to AXIOM-FREE this iteration \u2014 not by changing the theorem, but by proving closability elementarily instead of borrowing it from essential self-adjointness. Same conclusion, cleaner footprint. The Nelson toll was never actually needed for the SPECTRU"
     }
   ],
   "effectiveness": [
@@ -25393,10 +25431,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2600,
+    "journal_insights": 2604,
     "successful_attempts": 305,
     "failed_attempts": 34,
-    "activity_events": 41,
+    "activity_events": 43,
     "effectiveness_scored": 292
   },
   "by_module": {
