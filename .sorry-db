@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-03T07:08:48.505746",
+  "generated": "2026-06-03T07:24:58.414515",
   "stats": {
     "total": 11,
     "total_sorry_tokens": 11,
@@ -13536,9 +13536,9 @@
         "revelephant_taxonomy"
       ],
       "blocks": [],
-      "attempts": 0,
-      "last_attempt": "2026-04-24T15:15:08.850238+00:00",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-06-03T07:24:25.300356",
+      "last_attempt_notes": "[success] direct:operator-closure via Mathlib Submodule.toLinearPMap + ofLinearPMap bridge (recon found the lever): closure T\u0304 constructed for closable T; closure_graph/isClosed/isExtension proved; IsClosable = toLinearPMap single-valuedness; axiom-clean",
       "tags": [
         "conditional-form",
         "reduction-lemma",
@@ -13554,7 +13554,16 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "specified"
+      "proof_kind": "specified",
+      "attempt_history": [
+        {
+          "session": 591,
+          "strategy": "direct:operator-closure via Mathlib Submodule.toLinearPMap + ofLinearPMap bridge (recon found the lever)",
+          "result": "success",
+          "reason": "closure T\u0304 constructed for closable T; closure_graph/isClosed/isExtension proved; IsClosable = toLinearPMap single-valuedness; axiom-clean",
+          "timestamp": "2026-06-03T07:24:25.300356"
+        }
+      ]
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",

@@ -336,6 +336,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-06-03-001",
+      "created_at": "2026-06-03T13:25:23Z",
+      "expires_at": "2026-07-03T13:25:23Z",
+      "session": 591,
+      "level": 2,
+      "title": "Address critical drift detected by meta-review 2026-06-03",
+      "rationale": "Meta-review flagged critical drift. FAIL: vacuous count non-zero: 1 (should always be 0); 5 vocabulary-ban violations \u2014 add concrete referents. WARN: per-session avg over 20: manual=10.4/15 \u00b7 thinking=0.0/3 \u00b7 svg=4.7/1; 1093 non-standard stop reasons: {'budget_pct': 8, 'budget_exhausted': 1, 'regime_error': 4, 'regime_land': 9, 'svg_overlap': 1088, 'regime_land_informational': 24}. See META/review-2026-06-03.md for full detail. Auto-drafted by meta-review.py.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }
