@@ -282,7 +282,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-03T07:37:24-06:00 -->
+<!-- Last updated: 2026-06-03T07:47:50-06:00 -->
 
 ## Current Project State
 
@@ -312,13 +312,13 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       592 sessions
+       593 sessions
 
 ### Next Priority
-- **The self-adjointness of `D̄`** (`closure D` for the diagonal operator):
-  combine `diagOp_isEssSelfAdjoint` (s585) with a uniqueness argument to identify
-  the abstract `T_bar` of s585 with the concrete `closure D`, yielding
-  `(closure D).IsSelfAdjoint`. Then the full spectrum `σ(D̄) = closure{λₖ}` via the
-  bounded resolvent is the headline result this whole arc has been building toward.
-- **`closure` minimality at the operator level** (not just graphs): upgrade
-  `closure_idempotent_graph
+- **The full spectrum** `σ(D̄) = closure{λₖ}`: build the bounded resolvent
+  `(D̄ − z)⁻¹` (diagonal `1/(λₖ − z)`, norm `≤ 1/dist(z, {λₖ})`) for
+  `z ∉ closure{λₖ}`, and combine with `σₚ(D) = {λₖ}` (s588). This is the headline
+  the whole arc has been approaching.
+- **Uniqueness of the self-adjoint extension**: `IsEssSelfAdjoint` ⇒ the
+  self-adjoint extension is unique (a corollary of the minimality identity proved
+  here).

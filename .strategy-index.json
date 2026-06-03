@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-03T07:37:00.934481",
+  "generated": "2026-06-03T07:47:26.212566",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -18345,6 +18345,35 @@
       "sorry_refs": [
         "closure_minimal"
       ]
+    },
+    {
+      "description": "**Worked \u2014 mutual minimality is the whole proof.** `IsEssSelfAdjoint` bundles a",
+      "session": 593,
+      "heading": "What worked",
+      "sorry_refs": [
+        "IsEssSelfAdjoint"
+      ]
+    },
+    {
+      "description": "**Worked \u2014 the abstract existential became a concrete identity.** s585 produced",
+      "session": 593,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Clean import wiring.** `DiagonalOperatorSpectrum` gained a `Closure` import (no",
+      "session": 593,
+      "heading": "What worked",
+      "sorry_refs": [
+        "DiagonalOperatorSpectrum",
+        "Closure"
+      ]
+    },
+    {
+      "description": "**Two minimality clauses collapse an existential to an identity.** When a",
+      "session": 593,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -20914,6 +20943,16 @@
       "type": "strategy",
       "context": "session_592",
       "description": "session 592: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_593",
+      "description": "session 593: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "593",
+      "description": "Honest footprint split confirmed: the iff + forward direction are axiom-free [propext,choice,Quot.sound]; only the CONCRETE numberOperator_closure_isSelfAdjoint carries nelson_axiom (inherited from the operator's ess-self-adjointness). The general theory is clean; the specific physics invokes the on"
     }
   ],
   "effectiveness": [
@@ -25315,10 +25354,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2592,
+    "journal_insights": 2596,
     "successful_attempts": 305,
     "failed_attempts": 34,
-    "activity_events": 38,
+    "activity_events": 40,
     "effectiveness_scored": 292
   },
   "by_module": {
