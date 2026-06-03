@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-03T09:10:35.885380",
+  "generated": "2026-06-03T09:22:15.387047",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -18566,6 +18566,29 @@
       "session": 600,
       "heading": "Proof patterns discovered",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked:** the bound is the same `lp.norm_mono`-against-a-scalar-multiple lever",
+      "session": 601,
+      "heading": "What worked",
+      "sorry_refs": [
+        "lp.norm_mono"
+      ]
+    },
+    {
+      "description": "**Didn't (one fix):** `(2 : \u211d\u22650\u221e)` \u2014 this file lacks `open scoped ENNReal`, so the",
+      "session": 601,
+      "heading": "What worked",
+      "sorry_refs": [
+        "(2 : \u211d\u22650\u221e)",
+        "open scoped ENNReal"
+      ]
+    },
+    {
+      "description": "**One inequality, membership and norm.** For a multiplication operator by a",
+      "session": 601,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -21185,6 +21208,11 @@
       "type": "strategy",
       "context": "session_600",
       "description": "session 600: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_601",
+      "description": "session 601: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -25586,10 +25614,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2622,
+    "journal_insights": 2625,
     "successful_attempts": 305,
     "failed_attempts": 34,
-    "activity_events": 48,
+    "activity_events": 49,
     "effectiveness_scored": 292
   },
   "by_module": {

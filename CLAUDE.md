@@ -282,7 +282,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-03T09:10:59-06:00 -->
+<!-- Last updated: 2026-06-03T09:22:39-06:00 -->
 
 ## Current Project State
 
@@ -312,12 +312,11 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       600 sessions
+       601 sessions
 
 ### Next Priority
-- **The bounded resolvent** → `σ(D_max) ⊆ closure{λₖ}`, completing `σ(D_max) =
-  closure{λₖ}` and `σ(N_max) = ℕ`. A focused 1–2 iteration build: (i) the bounded
-  multiplication operator `mulℓ²(c)` for bounded `c` (a `ContinuousLinearMap`, norm
-  `≤ sup‖c‖`, via `lp.norm_mono`); (ii) instantiate at `c = 1/(λₖ − z)`
-  (bound `1/infDist(z, closure{λₖ})`, positive by `infDist_pos_iff_notMem_closure`);
-  (iii) verify it inverts `D_max − z` and package `z ∈ resolventSet`.
+- **The resolvent + `σ(D_max) ⊆ closure{λₖ}`**: `R z := mulℓ2 (1/(λₖ − z))
+  (1/infDist …) …`; show `(D_max − z) ∘ R z = id` and `R z ∘ (D_max − z) = id` (the
+  latter on the maximal domain), hence `z ∈ resolventSet(D_max)`, hence
+  `σ(D_max) ⊆ closure{λₖ}`. With s600's lower bound, `σ(D_max) = closure{λₖ}` and
+  `σ(N_max) = ℕ` — the full spectrum, completing the s588→ arc.
