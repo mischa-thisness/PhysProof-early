@@ -465,6 +465,55 @@ theorem numberOperatorMax_spectral_gap {z : ℂ} (hz : z ∈ numberOperatorMax.p
     rw [Complex.natCast_re]
     exact_mod_cast h
 
+/-! ### Bounded multiplication operator on `ℓ²` (the resolvent's vehicle) -/
+
+/-- Pointwise multiplication of an `ℓ²` vector by a sequence bounded by `M` stays
+in `ℓ²` — dominated by the scalar multiple `M·y`. -/
+lemma mulℓ2_memℓp (c : ℕ → ℂ) (M : ℝ) (hM : ∀ k, ‖c k‖ ≤ M) (y : DiagH) :
+    Memℓp (fun k => c k * (y : DiagH) k) 2 := by
+  have hM0 : 0 ≤ M := le_trans (norm_nonneg _) (hM 0)
+  refine Memℓp.mono' (g := fun k => (M : ℂ) * (y : DiagH) k) ?_ ?_
+  · have h : (fun k => (M : ℂ) * (y : DiagH) k) = (M : ℂ) • (y : ℕ → ℂ) := by
+      funext k; simp [smul_eq_mul]
+    rw [h]; exact (lp.memℓp y).const_smul (M : ℂ)
+  · intro k
+    rw [norm_mul, norm_mul]
+    refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg _)
+    rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hM0]
+    exact hM k
+
+/-- **Multiplication by a bounded coefficient sequence is a bounded operator on
+`ℓ²`** — `(mulℓ2 c M hM y)ₖ = cₖ yₖ`, with operator norm `≤ M`. The vehicle for the
+resolvent `diag(1/(λₖ − z))`. -/
+noncomputable def mulℓ2 (c : ℕ → ℂ) (M : ℝ) (hM : ∀ k, ‖c k‖ ≤ M) : DiagH →L[ℂ] DiagH :=
+  LinearMap.mkContinuous
+    { toFun := fun y => ⟨fun k => c k * (y : DiagH) k, mulℓ2_memℓp c M hM y⟩
+      map_add' := fun x y => by
+        apply lp.ext; funext k
+        simp only [lp.coeFn_add, Pi.add_apply]; ring
+      map_smul' := fun a x => by
+        apply lp.ext; funext k
+        simp only [lp.coeFn_smul, Pi.smul_apply, smul_eq_mul, RingHom.id_apply]; ring }
+    M (by
+      have hM0 : 0 ≤ M := le_trans (norm_nonneg _) (hM 0)
+      intro y
+      calc ‖(⟨fun k => c k * (y : DiagH) k, mulℓ2_memℓp c M hM y⟩ : DiagH)‖
+          ≤ ‖(M : ℂ) • y‖ := by
+            apply lp.norm_mono (by norm_num : (2 : ENNReal) ≠ 0)
+            intro k
+            rw [lp.coeFn_smul, Pi.smul_apply, smul_eq_mul]
+            show ‖c k * (y : DiagH) k‖ ≤ ‖(M : ℂ) * (y : DiagH) k‖
+            rw [norm_mul, norm_mul]
+            refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg _)
+            rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hM0]
+            exact hM k
+        _ = M * ‖y‖ := by
+            rw [lp.norm_const_smul (by norm_num : (2 : ENNReal) ≠ 0), Complex.norm_real,
+              Real.norm_eq_abs, abs_of_nonneg hM0])
+
+@[simp] lemma mulℓ2_apply (c : ℕ → ℂ) (M : ℝ) (hM : ∀ k, ‖c k‖ ≤ M) (y : DiagH) (k : ℕ) :
+    ((mulℓ2 c M hM y) : DiagH) k = c k * (y : DiagH) k := rfl
+
 end UnboundedOperator
 
 end PhysProof
@@ -495,6 +544,8 @@ assert_no_sorry UnboundedOperator.diagOpMax_lam_mem_pointSpectrum
 assert_no_sorry UnboundedOperator.diagOpMax_pointSpectrum_subset_range
 assert_no_sorry UnboundedOperator.diagOpMax_pointSpectrum
 assert_no_sorry UnboundedOperator.diagOpMax_closure_range_subset_spectrum
+assert_no_sorry UnboundedOperator.mulℓ2_memℓp
+assert_no_sorry UnboundedOperator.mulℓ2
 assert_no_sorry UnboundedOperator.numberOperatorMax
 assert_no_sorry UnboundedOperator.numberOperatorMax_isSelfAdjoint
 assert_no_sorry UnboundedOperator.numberOperatorMax_pointSpectrum
