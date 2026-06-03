@@ -337,6 +337,7 @@ import PhysProof.Analysis.UnboundedOperator.DiagonalOperatorSpectrum
 import PhysProof.Analysis.UnboundedOperator.Closure
 import PhysProof.Analysis.UnboundedOperator.DiagonalOperatorMaximal
 import PhysProof.Analysis.UnboundedOperator.BoundedMultiplication
+import PhysProof.Analysis.UnboundedOperator.DiagonalOnHilbertBasis
 import PhysProof.Interactive.Explore
 
 -- Run PhysProof linters across all imported modules.

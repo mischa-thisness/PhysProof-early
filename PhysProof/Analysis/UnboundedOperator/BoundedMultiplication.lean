@@ -28,6 +28,7 @@ Charter Layer 1. No axiom, no sorry.
 -/
 import Mathlib.Analysis.Normed.Lp.lpSpace
 import Mathlib.Analysis.Normed.Module.Basic
+import Mathlib.Analysis.Normed.Operator.Basic
 import Mathlib.Util.AssertNoSorry
 
 open scoped ENNReal
@@ -88,6 +89,14 @@ noncomputable def mulLp (c : ι → ℂ) (M : ℝ) (hM : ∀ i, ‖c i‖ ≤ M)
 @[simp] lemma mulLp_apply (c : ι → ℂ) (M : ℝ) (hM : ∀ i, ‖c i‖ ≤ M) (x : lp E 2) (i : ι) :
     ((mulLp c M hM x) : ∀ i, E i) i = c i • (x : ∀ i, E i) i := rfl
 
+/-- The operator norm of `mulLp c M hM` is bounded by the sequence bound `M`.
+Direct consequence of the `LinearMap.mkContinuous` packaging — the same bound that
+witnesses continuity caps the operator norm. -/
+lemma mulLp_norm_le (c : ι → ℂ) (M : ℝ) (hM : ∀ i, ‖c i‖ ≤ M) :
+    ‖mulLp (E := E) c M hM‖ ≤ M := by
+  have hM0 : 0 ≤ M := le_trans (norm_nonneg _) (hM (Classical.arbitrary ι))
+  exact LinearMap.mkContinuous_norm_le _ hM0 _
+
 end UnboundedOperator
 
 end PhysProof
@@ -98,5 +107,6 @@ end PhysProof
 namespace PhysProof
 assert_no_sorry UnboundedOperator.mulLp_memℓp
 assert_no_sorry UnboundedOperator.mulLp
+assert_no_sorry UnboundedOperator.mulLp_norm_le
 end PhysProof
 -- ============================================================
