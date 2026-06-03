@@ -2086,7 +2086,8 @@ function renderInline(s) {
 // Render one session's body (svg + markdown) into a content element.
 function _renderJournalBody(contentEl, sess) {
   var mdHtml = '';
-  if (sess.svg) mdHtml += '<div class="journal-svg" style="margin:8px 0 12px;border-radius:6px;overflow:hidden;opacity:0.9">' + (typeof DOMPurify !== 'undefined' ? DOMPurify.sanitize(sess.svg.replace(/<svg /, '<svg style="width:100%;height:auto;display:block" '), {USE_PROFILES: {svg: true, svgFilters: true}, ADD_ATTR: ['style']}) : esc(sess.svg)) + '</div>';
+  var jsvg = ppSvgSlotsHtml(sess);
+  if (jsvg) mdHtml += '<div class="journal-svg" style="margin:8px 0 12px;border-radius:6px;overflow:hidden;opacity:0.9">' + jsvg + '</div>';
   mdHtml += sess.markdown ? renderMd(sess.markdown) : '<div style="color:var(--text3);font-size:10px">' + esc(sess.summary || 'No content') + '</div>';
   contentEl.innerHTML = mdHtml;
   contentEl.removeAttribute('data-lazy');
@@ -12127,7 +12128,11 @@ function formatEventMessage(e) {
     // Avoid regex \s and \d: they survive neither the HTML_BODY template literal
     // nor esbuild's bundle pipeline (see /on[a-z]+\s*=/ lower — same stripping).
     // Literal-only character classes keep the match intact post-build.
-    var isSessionSvg = /viewBox=["'] *0 +0 +900 +300/.test(rawSvg) && /^session_[0-9]+$/.test(target);
+    // The wide 900x300 desktop artwork AND its portrait 460x820 mobile twin
+    // both belong in the journal panel, never the feed — collapse either.
+    var isSessionSvg = (/viewBox=["'] *0 +0 +900 +300/.test(rawSvg)
+                        || /viewBox=["'] *0 +0 +460 +820/.test(rawSvg))
+                       && /^session_[0-9]+$/.test(target);
     if (isSessionSvg) {
       var sessId = target.replace(/^session_0*/, '') || target.replace(/^session_/, '');
       return '<div style="display:inline-flex;align-items:center;gap:6px;padding:4px 8px;background:var(--bg2);border-radius:4px;font-size:10px;color:var(--text3);font-style:italic">'
@@ -12135,8 +12140,9 @@ function formatEventMessage(e) {
         + '<span>session ' + esc(sessId) + ' artwork — see journal panel</span>'
         + '</div>';
     }
-    // Sanitize: strip event handlers (we control emissions so no script tag risk)
-    var safeSvg = rawSvg.replace(/on[a-z]+\s*=/gi, 'data-blocked=');
+    // Sanitize via DOMPurify (svg profile) for consistency with the heartbeat
+    // and journal render paths; falls back to handler-stripping if absent.
+    var safeSvg = ppSanitizeSvg(rawSvg);
     var beforeSvg = msg.substring(0, svgStart).trim();
     var afterSvg = truncated ? '' : msg.substring(svgEnd + 6).trim();
     var html = '';
@@ -12706,13 +12712,106 @@ var heartbeatsFetchedAt = 0;
 // page reload needed (the payload is ~1.3MB so we don't re-pull it every poll).
 var HEARTBEATS_TTL_MS = 60000;
 
-function hbSvgHtml(svg) {
+// ── Tri-level SVG variants (2026-06 overhaul) ───────────────────────
+// A load-bearing artwork may ship as a grid: {intuitive,undergrad,grad}
+// x {desktop,mobile}. The LEVEL is chosen by a user toggle (persisted in
+// localStorage, applied as body[data-pp-level]); the VIEWPORT is chosen
+// automatically by CSS (@media). Both axes are pure-CSS switches — no
+// re-render. Legacy entries carry only a flat svg string and render as
+// a single un-gated block (the toggle has no effect on them). The
+// fallback chain (docs/SVG-PROTOCOL.md) means a partial grid never blanks.
+function ppGetSvgLevel() {
+  try { return localStorage.getItem('ppSvgLevel') || 'undergrad'; } catch (_) { return 'undergrad'; }
+}
+function ppSetSvgLevel(level) {
+  if (['intuitive', 'undergrad', 'grad'].indexOf(level) < 0) return;
+  try { localStorage.setItem('ppSvgLevel', level); } catch (_) {}
+  if (document.body) document.body.setAttribute('data-pp-level', level);
+  var btns = document.querySelectorAll('.pp-lvl-btn');
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].classList.toggle('pp-lvl-on', btns[i].getAttribute('data-pplevel') === level);
+  }
+}
+function ppSvgLevelControl() {
+  var lv = ppGetSvgLevel();
+  var defs = [['intuitive', 'plain-language metaphor anyone can follow'],
+              ['undergrad', 'standard notation and diagrams'],
+              ['grad', 'the exact Lean-level statement']];
+  var btns = defs.map(function (o) {
+    return '<button class="pp-lvl-btn' + (o[0] === lv ? ' pp-lvl-on' : '')
+      + '" data-pplevel="' + o[0] + '" title="Show the ' + o[1] + '">' + o[0] + '</button>';
+  }).join('');
+  return '<span class="pp-lvl-ctl" title="Level of explanation — intuitive / undergrad / grad">' + btns + '</span>';
+}
+function ppSanitizeSvg(svg) {
   if (!svg) return '';
-  var prepared = svg.replace(/<svg /, '<svg style="width:100%;height:auto;display:block" ');
-  var inner = (typeof DOMPurify !== 'undefined')
-    ? DOMPurify.sanitize(prepared, { USE_PROFILES: { svg: true, svgFilters: true }, ADD_ATTR: ['style'] })
-    : '';
-  return inner ? '<div class="hb-card-svg">' + inner + '</div>' : '';
+  return (typeof DOMPurify !== 'undefined')
+    ? DOMPurify.sanitize(svg, { USE_PROFILES: { svg: true, svgFilters: true }, ADD_ATTR: ['style'] })
+    : svg.replace(/on[a-z]+ *=/gi, 'data-blocked=');
+}
+function ppSvgResponsive(svg) {
+  if (!svg) return '';
+  return ppSanitizeSvg(svg.replace(/<svg /, '<svg style="width:100%;height:auto;display:block" '));
+}
+function ppResolveDesktop(e, level) {
+  var v = e && e.svg_variants;
+  if (v) {
+    if (v[level] && v[level].desktop) return v[level].desktop;
+    if (v.grad && v.grad.desktop) return v.grad.desktop;
+    var L; for (L in v) { if (v[L] && v[L].desktop) return v[L].desktop; }
+    for (L in v) { var vp; for (vp in v[L]) { if (v[L][vp]) return v[L][vp]; } }
+  }
+  return (e && e.svg) ? e.svg : '';
+}
+function ppResolveMobile(e, level) {
+  var v = e && e.svg_variants;
+  if (!v) return (e && e.svg_mobile) ? e.svg_mobile : '';
+  if (v[level] && v[level].mobile) return v[level].mobile;
+  if (v.grad && v.grad.mobile) return v.grad.mobile;
+  var L; for (L in v) { if (v[L] && v[L].mobile) return v[L].mobile; }
+  return '';
+}
+function ppViewportPairHtml(desktopSvg, mobileSvg) {
+  var d = ppSvgResponsive(desktopSvg);
+  var m = ppSvgResponsive(mobileSvg);
+  if (!d && !m) return '';
+  if (m) {
+    return '<div class="pp-svg-has-mobile">'
+      + '<div class="pp-svg-desktop">' + d + '</div>'
+      + '<div class="pp-svg-mobile">' + m + '</div>'
+      + '</div>';
+  }
+  return '<div class="pp-svg-solo">' + d + '</div>';
+}
+// Build all level-gated SVG slots for an entry/session. Accepts a raw string
+// (legacy callers) or an object with .svg / .svg_mobile / .svg_variants.
+function ppSvgSlotsHtml(e) {
+  if (!e) return '';
+  if (typeof e === 'string') return ppViewportPairHtml(e, '');
+  if (!e.svg_variants) return ppViewportPairHtml(e.svg || '', e.svg_mobile || '');
+  var levels = ['intuitive', 'undergrad', 'grad'];
+  var out = '';
+  levels.forEach(function (L) {
+    var slot = ppViewportPairHtml(ppResolveDesktop(e, L), ppResolveMobile(e, L));
+    if (slot) out += '<div class="pp-lvl pp-lvl-' + L + '">' + slot + '</div>';
+  });
+  return out;
+}
+// One-time: apply the persisted level to <body> and wire the toggle (delegated).
+(function ppSvgLevelInit() {
+  function applyBody() { if (document.body) document.body.setAttribute('data-pp-level', ppGetSvgLevel()); }
+  applyBody();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyBody);
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    var btn = (t && t.closest) ? t.closest('[data-pplevel]') : null;
+    if (btn) { ev.preventDefault(); ppSetSvgLevel(btn.getAttribute('data-pplevel')); }
+  });
+})();
+
+function hbSvgHtml(e) {
+  var slots = ppSvgSlotsHtml(e);
+  return slots ? '<div class="hb-card-svg">' + slots + '</div>' : '';
 }
 
 function renderHeartbeatCardHTML(e, isFirst) {
@@ -12723,7 +12822,7 @@ function renderHeartbeatCardHTML(e, isFirst) {
     + (when ? '<span class="hb-card-date">' + when + '</span>' : '') + '</div>';
   var title = e.title ? '<div class="hb-card-title">' + esc(e.title) + '</div>' : '';
   var haiku = (isFirst && e.haiku) ? '<div class="hb-card-haiku">' + esc(e.haiku) + '</div>' : '';
-  var svg = hbSvgHtml(e.svg);
+  var svg = hbSvgHtml(e);
   var body = e.body_md ? '<div class="hb-card-body">' + renderMd(e.body_md) + '</div>' : '';
   return '<article class="hb-card' + (isFirst ? ' hb-card-latest' : '') + '">' + head + title + haiku + svg + body + '</article>';
 }
@@ -12751,6 +12850,8 @@ function renderHeartbeatsPanel() {
     + '<div class="hb-header">'
     + '<span class="hb-title">Heartbeats</span>'
     + '<span class="hb-lastgen" id="hb-lastgen"></span>'
+    + '<div class="feed-header-sep">|</div>'
+    + ppSvgLevelControl()
     + '<div class="feed-header-sep">|</div>'
     + '<a href="/heartbeats.xml" target="_blank" rel="noopener noreferrer" title="RSS Feed" class="hb-rss"><svg width="12" height="12" viewBox="0 0 448 448" fill="currentColor"><circle cx="80" cy="368" r="80"/><path d="M0 176v80c132.5 0 240 107.5 240 240h80C320 319.4 176.6 176 0 176z"/><path d="M0 0v80c215 0 368 153 368 368h80C448 200.9 247.1 0 0 0z"/></svg><span style="text-transform:uppercase">rss</span></a>'
     + '</div>'
@@ -13345,6 +13446,8 @@ function renderLiveView() {
   html += '<div class="journal-panel">'
     + '<div class="journal-header"><span>Session journal</span>'
     + '<div class="feed-header-sep">|</div>'
+    + ppSvgLevelControl()
+    + '<div class="feed-header-sep">|</div>'
     + renderJournalHeaderLimits()
     + '<a href="/feed.xml" target="_blank" rel="noopener noreferrer" title="RSS Feed" class="journal-rss"><svg width="12" height="12" viewBox="0 0 448 448" fill="currentColor"><circle cx="80" cy="368" r="80"/><path d="M0 176v80c132.5 0 240 107.5 240 240h80C320 319.4 176.6 176 0 176z"/><path d="M0 0v80c215 0 368 153 368 368h80C448 200.9 247.1 0 0 0z"/></svg><span style="text-transform:uppercase">rss</span></a></div>'
 ;
@@ -13382,8 +13485,9 @@ function renderLiveView() {
       // markdown — they fetch per-key on expand (data-lazy path, s577).
       var contentHtml;
       if (isFirst && hasContent) {
+        var openSvg = ppSvgSlotsHtml(s);
         contentHtml = '<div class="journal-content">'
-          + (s.svg ? '<div class="journal-svg" style="margin:8px 0 12px;border-radius:6px;overflow:hidden;opacity:0.9">' + s.svg.replace(/<svg /, '<svg style="width:100%;height:auto;display:block" ') + '</div>' : '')
+          + (openSvg ? '<div class="journal-svg" style="margin:8px 0 12px;border-radius:6px;overflow:hidden;opacity:0.9">' + openSvg + '</div>' : '')
           + (hasContent ? renderMd(s.markdown) : '<div style="color:var(--text3);font-size:10px">' + esc(s.summary || 'No content') + '</div>')
           + '</div>';
       } else {

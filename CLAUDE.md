@@ -282,7 +282,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-03T11:24:18-06:00 -->
+<!-- Last updated: 2026-06-03T17:39:10-06:00 -->
 
 ## Current Project State
 
@@ -312,12 +312,13 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       605 sessions
+       606 sessions
 
 ### Next Priority
-- **σ-transport (next session, the riskier piece):** `σ(diagOnBasis b c M hM) = σ(mulLp c M hM)`
-  via conjugation by the unit `b.repr.toContinuousLinearEquiv`, then
-  `σ(mulLp …) = closure (Set.range c)` (essential range of the symbol). Mathlib path to
-  scout: `spectrum` invariance under an `AlgEquiv` / `Units.conj`, building the algebra
-  iso `(ℓ² →L ℓ²) ≃ₐ (H →L H)` from the `ContinuousLinearEquiv`.
-- **Self-adjointness of the abstract diagonal operator** when `c` is real-valued — transports
+- **The continuous-symbol multiplication operator** `Mφ` on `L²([a,b])` with `φ`
+  continuous: `σ(Mφ) = φ([a,b])`, an interval — the first operator in this arc whose
+  spectrum is a *continuum*, not a discrete set. This is the genuine `{0} ∪ [Δ,∞)`
+  half the discrete diagonal operator structurally cannot reach.
+- **Self-adjointness of `diagOnBasis`** when `c` is real-valued — transports from
+  `mulLp`'s adjoint by the same conjugation, now that `spectrum_conjL` exists.
+- **Fock transport** (`Bo

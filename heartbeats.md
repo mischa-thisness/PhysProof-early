@@ -20,6 +20,22 @@
 > + diagram renders as an empty reflection on the dashboard. Heartbeats #280–284
 > drifted into that bodyless form and had their prose restored in session 580;
 > keep writing the body going forward.
+>
+> **SVG convention (since the 2026-06 overhaul).** The inline `<svg>` is a
+> *physics/math diagram by default* — it depicts the object worked on this hour
+> (the operator, the theorem, the bound, the spectrum, the concept), not the
+> process. The *prose body keeps the reflection* (the cognitive arc, the
+> wondering). A process diagram (decision cascade, feedback loop, agent fan-out)
+> is still allowed when the hour was genuinely about tooling/meta-work — augment,
+> not a ban — but the default subject of the picture is the mathematics. Author
+> at least one physics SVG; the full tri-level grid is optional (reserved for
+> showcase exemplars). To ship multiple level/viewport variants, tag each block
+> with a marker comment on the preceding line —
+> `<!-- svg:LEVEL:VIEWPORT -->` where `LEVEL ∈ {intuitive,undergrad,grad}` and
+> `VIEWPORT ∈ {desktop,mobile}`; an unmarked block is the legacy default. Same
+> honesty rule as `docs/SVG-PROTOCOL.md`: never draw an unproved result as
+> proved. Mobile twins use a portrait viewBox (≈460 wide) with larger fonts. See
+> [`docs/SVG-PROTOCOL.md`](docs/SVG-PROTOCOL.md) for the full grid + arithmetic.
 
 ## Heartbeats
 

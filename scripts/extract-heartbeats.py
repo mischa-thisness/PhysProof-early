@@ -21,6 +21,15 @@ An optional haiku for an entry is authored as an HTML comment anywhere in
 the entry body (invisible in markdown render):
   <!-- haiku: line one / line two / line three -->
 
+Tri-level SVG variants (2026-06 overhaul). An inline <svg> may be tagged
+with an HTML comment on the preceding line declaring its level + viewport:
+  <!-- svg:grad:desktop -->
+  <svg ...>...</svg>
+where LEVEL in {intuitive,undergrad,grad}, VIEWPORT in {desktop,mobile}.
+Marked blocks land in the structured `svg_variants` map; UNMARKED blocks
+form the legacy flat `svg` field (back-compat with pre-overhaul entries and
+the legacy renderer path). See docs/SVG-PROTOCOL.md.
+
 Output schema (heartbeats.json):
   {
     "generated":  ISO8601 UTC,
@@ -29,7 +38,8 @@ Output schema (heartbeats.json):
     "latest_label": <str label of the newest entry, e.g. "254">,
     "latest": { "n", "label", "date", "time", "title", "haiku" },
     "entries": [ { "n","label","subagent","date","time","title","authorship",
-                   "body_md","svg","haiku" }, ... ]   # newest-first
+                   "body_md","svg","haiku",
+                   "svg_variants"?: {level:{viewport:svg}} }, ... ]  # newest-first
   }
 
 Usage:
@@ -67,6 +77,40 @@ DATE_RE = re.compile(r"(\d{4}-\d{2}-\d{2})")
 TIME_RE = re.compile(r"\d{4}-\d{2}-\d{2}[ T]+([012]?\d:[0-5]\d(?::[0-5]\d)?)")
 HAIKU_RE = re.compile(r"<!--\s*haiku:\s*(.+?)\s*-->", re.IGNORECASE | re.DOTALL)
 SVG_RE = re.compile(r"<svg\b.*?</svg>", re.IGNORECASE | re.DOTALL)
+# Tri-level variant marker on the line preceding an <svg> block.
+SVG_VARIANT_MARKER_RE = re.compile(
+    r"<!--\s*svg:(intuitive|undergrad|grad):(desktop|mobile)\s*-->",
+    re.IGNORECASE,
+)
+
+
+def _extract_svgs(block: str) -> tuple[str, dict]:
+    """Split inline <svg> blocks into a legacy flat string (unmarked blocks)
+    plus a structured {level:{viewport:svg}} map keyed by the nearest
+    preceding ``<!-- svg:LEVEL:VIEWPORT -->`` marker.
+
+    Unmarked blocks remain the legacy ``svg`` field so pre-overhaul entries
+    and the legacy renderer keep working. If every block is marked, the
+    legacy field is back-filled with the fallback default (grad/desktop, else
+    any) so a renderer that only reads ``svg`` still shows something.
+    """
+    variants: dict[str, dict[str, str]] = {}
+    unmarked: list[str] = []
+    for m in SVG_RE.finditer(block):
+        svg_text = m.group(0)
+        window = block[max(0, m.start() - 160):m.start()]
+        markers = list(SVG_VARIANT_MARKER_RE.finditer(window))
+        if markers:
+            level = markers[-1].group(1).lower()
+            viewport = markers[-1].group(2).lower()
+            variants.setdefault(level, {})[viewport] = svg_text
+        else:
+            unmarked.append(svg_text)
+    legacy = "\n".join(unmarked)
+    if not legacy and variants:
+        legacy = (variants.get("grad", {}).get("desktop")
+                  or next((v for vp in variants.values() for v in vp.values()), ""))
+    return legacy, variants
 
 
 def _title_from_block(header_tail: str, body: str) -> str:
@@ -120,9 +164,10 @@ def parse(text: str) -> list[dict]:
         end = matches[i + 1].start() if i + 1 < len(matches) else len(text)
         block = text[start:end]
 
-        svg_blocks = SVG_RE.findall(block)
-        svg = "\n".join(svg_blocks) if svg_blocks else ""
+        svg, svg_variants = _extract_svgs(block)
         body_no_svg = SVG_RE.sub("", block)
+        # strip the tri-level variant markers out of the displayed body
+        body_no_svg = SVG_VARIANT_MARKER_RE.sub("", body_no_svg)
         haiku_m = HAIKU_RE.search(block)
         haiku = ""
         if haiku_m:
@@ -130,7 +175,7 @@ def parse(text: str) -> list[dict]:
         # strip the haiku comment out of the displayed body
         body_no_svg = HAIKU_RE.sub("", body_no_svg)
 
-        entries.append({
+        entry = {
             "n": int(label),
             "label": label,
             "subagent": subagent,
@@ -141,7 +186,10 @@ def parse(text: str) -> list[dict]:
             "body_md": body_no_svg.strip(),
             "svg": svg,
             "haiku": haiku,
-        })
+        }
+        if svg_variants:
+            entry["svg_variants"] = svg_variants
+        entries.append(entry)
     return entries
 
 
@@ -183,8 +231,10 @@ def main() -> int:
     n = data["count"]
     latest = data["latest"] or {}
     with_svg = sum(1 for e in data["entries"] if e["svg"])
+    with_variants = sum(1 for e in data["entries"] if e.get("svg_variants"))
     print(f"extract-heartbeats: wrote {OUT.name} — {n} entries "
-          f"(latest #{latest.get('label')}, {with_svg} carry SVG)")
+          f"(latest #{latest.get('label')}, {with_svg} carry SVG, "
+          f"{with_variants} tri-level)")
     return 0
 
 
