@@ -637,6 +637,29 @@ theorem numberOperatorMax_spectrum_eq :
     numberOperatorMax.spectrum = Set.range (fun n : ℕ => (n : ℂ)) := by
   rw [numberOperatorMax_spectrum, isClosed_range_natCast_complex.closure_eq]
 
+/-- **The ground state `0` is in the full spectrum of `N_max`.** -/
+theorem numberOperatorMax_zero_mem_spectrum : (0 : ℂ) ∈ numberOperatorMax.spectrum := by
+  rw [numberOperatorMax_spectrum_eq]
+  exact ⟨0, by norm_num⟩
+
+/-- **The spectral gap of `N_max`, on the full spectrum.** Every value in the
+*complete* spectrum (not merely the eigenvalues) is either the ground-state value `0`
+or real with real part `≥ 1`. With `numberOperatorMax_zero_mem_spectrum` (`0` is in
+the spectrum) and `numberOperatorMax_firstExcited_mem` (`1` is), this is a
+mass-gap-shaped fact: a self-adjoint operator with `0` in its spectrum and the open
+strip `0 < Re z < 1` entirely free of spectrum — a spectral gap of exactly `1` above
+the ground state. -/
+theorem numberOperatorMax_spectrum_gap {z : ℂ} (hz : z ∈ numberOperatorMax.spectrum) :
+    z = 0 ∨ (z.im = 0 ∧ 1 ≤ z.re) := by
+  rw [numberOperatorMax_spectrum_eq] at hz
+  obtain ⟨n, rfl⟩ := hz
+  rcases Nat.eq_zero_or_pos n with h | h
+  · subst h; left; norm_num
+  · right
+    refine ⟨Complex.natCast_im n, ?_⟩
+    rw [Complex.natCast_re]
+    exact_mod_cast h
+
 end UnboundedOperator
 
 end PhysProof
@@ -686,5 +709,7 @@ assert_no_sorry UnboundedOperator.diagOp_closure_lam_mem_pointSpectrum
 assert_no_sorry UnboundedOperator.numberOperator_closure_n_mem_pointSpectrum
 assert_no_sorry UnboundedOperator.isClosed_range_natCast_complex
 assert_no_sorry UnboundedOperator.numberOperatorMax_spectrum_eq
+assert_no_sorry UnboundedOperator.numberOperatorMax_zero_mem_spectrum
+assert_no_sorry UnboundedOperator.numberOperatorMax_spectrum_gap
 end PhysProof
 -- ============================================================
