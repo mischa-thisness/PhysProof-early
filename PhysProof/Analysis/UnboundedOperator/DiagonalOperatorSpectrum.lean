@@ -403,6 +403,22 @@ theorem diagOpMax_pointSpectrum (lam : ℕ → ℝ) :
   rintro z ⟨k, rfl⟩
   exact diagOpMax_lam_mem_pointSpectrum lam k
 
+/-! ### The spectrum contains the eigenvalue closure (the easy half of `σ = closure{λₖ}`) -/
+
+/-- **`closure{λₖ} ⊆ σ(D_max)`** — the eigenvalue closure is contained in the
+spectrum. Each `λₖ` is in the point spectrum, hence (for the *closed* operator
+`D_max`, `spectrum_eq_union`) in the spectrum; and the spectrum is closed
+(complement of the open resolvent set), so it contains the closure of `{λₖ}`. This
+is the lower bound for the full spectrum; the matching upper bound
+`σ(D_max) ⊆ closure{λₖ}` is the (deferred) bounded-resolvent construction. -/
+theorem diagOpMax_closure_range_subset_spectrum (lam : ℕ → ℝ) :
+    _root_.closure (Set.range (fun k => (lam k : ℂ))) ⊆ (diagOpMax lam).spectrum := by
+  apply closure_minimal
+  · rw [← diagOpMax_pointSpectrum, spectrum_eq_union (diagOpMax lam) (diagOpMax_isClosed lam)]
+    intro z hz
+    exact Or.inl (Or.inl hz)
+  · exact isClosed_compl_iff.mpr resolventSet_isOpen
+
 /-! ### The genuine self-adjoint number operator `N_max` -/
 
 /-- **The number operator on its maximal domain** — the genuine *self-adjoint*
@@ -478,6 +494,7 @@ assert_no_sorry UnboundedOperator.diagOpMax_isSelfAdjoint
 assert_no_sorry UnboundedOperator.diagOpMax_lam_mem_pointSpectrum
 assert_no_sorry UnboundedOperator.diagOpMax_pointSpectrum_subset_range
 assert_no_sorry UnboundedOperator.diagOpMax_pointSpectrum
+assert_no_sorry UnboundedOperator.diagOpMax_closure_range_subset_spectrum
 assert_no_sorry UnboundedOperator.numberOperatorMax
 assert_no_sorry UnboundedOperator.numberOperatorMax_isSelfAdjoint
 assert_no_sorry UnboundedOperator.numberOperatorMax_pointSpectrum
