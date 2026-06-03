@@ -363,6 +363,46 @@ theorem numberOperator_closure_n_mem_pointSpectrum (n : ℕ) :
   have h := diagOp_closure_lam_mem_pointSpectrum (fun m => (m : ℝ)) n
   rwa [Complex.ofReal_natCast] at h
 
+/-! ### The exact point spectrum of the self-adjoint operator `D_max` -/
+
+/-- **Each `λₖ` is an eigenvalue of `D_max`** — free, since `D_max = D̄` and `λₖ`
+is an eigenvalue of `D̄` (s594). -/
+theorem diagOpMax_lam_mem_pointSpectrum (lam : ℕ → ℝ) (k : ℕ) :
+    (lam k : ℂ) ∈ (diagOpMax lam).pointSpectrum := by
+  rw [← closure_diagOp_eq_diagOpMax]
+  exact diagOp_closure_lam_mem_pointSpectrum lam k
+
+/-- **No new eigenvalues appear on the maximal domain:** `σₚ(D_max) ⊆ {λₖ}`. The
+same coordinate argument as the core (s588) — a nonzero eigenvector has some
+`xₖ ≠ 0`, and the diagonal kernel condition `(λₖ − z) xₖ = 0` forces `z = λₖ`. -/
+theorem diagOpMax_pointSpectrum_subset_range (lam : ℕ → ℝ) :
+    (diagOpMax lam).pointSpectrum ⊆ Set.range (fun k => (lam k : ℂ)) := by
+  rintro z ⟨x, hx0, hxeq⟩
+  have hxne : (↑x : DiagH) ≠ 0 := fun h => hx0 (Submodule.coe_eq_zero.mp h)
+  obtain ⟨k, hk⟩ : ∃ k, (↑x : DiagH) k ≠ 0 := by
+    by_contra hcon
+    rw [not_exists] at hcon
+    exact hxne (lp.eq_zero_iff_coeFn_eq_zero.mpr (by funext j; exact not_not.mp (hcon j)))
+  refine ⟨k, ?_⟩
+  have hsub0 : (diagOpMax lam).toFun x - z • (↑x : DiagH) = 0 := hxeq
+  have hk_eq : (lam k : ℂ) * (↑x : DiagH) k - z * (↑x : DiagH) k = 0 := by
+    have h2 : ((diagOpMax lam).toFun x - z • (↑x : DiagH)) k = (0 : DiagH) k := by rw [hsub0]
+    rwa [lp.coeFn_sub, Pi.sub_apply, diagOpMax_toFun_apply, lp.coeFn_smul, Pi.smul_apply,
+      smul_eq_mul, lp.coeFn_zero, Pi.zero_apply] at h2
+  have hfac : ((lam k : ℂ) - z) * (↑x : DiagH) k = 0 := by rw [sub_mul]; exact hk_eq
+  rcases mul_eq_zero.mp hfac with h | h
+  · exact sub_eq_zero.mp h
+  · exact absurd h hk
+
+/-- **The point spectrum of the self-adjoint maximal multiplication operator is
+exactly its eigenvalue set:** `σₚ(D_max) = { λₖ }`. The eigenvalues do not change
+on passage from the core to the closure `D̄ = D_max`. -/
+theorem diagOpMax_pointSpectrum (lam : ℕ → ℝ) :
+    (diagOpMax lam).pointSpectrum = Set.range (fun k => (lam k : ℂ)) := by
+  apply Set.Subset.antisymm (diagOpMax_pointSpectrum_subset_range lam)
+  rintro z ⟨k, rfl⟩
+  exact diagOpMax_lam_mem_pointSpectrum lam k
+
 end UnboundedOperator
 
 end PhysProof
@@ -389,6 +429,9 @@ assert_no_sorry UnboundedOperator.diagOp_isClosable
 assert_no_sorry UnboundedOperator.diagOpMax_le_closure
 assert_no_sorry UnboundedOperator.closure_diagOp_eq_diagOpMax
 assert_no_sorry UnboundedOperator.diagOpMax_isSelfAdjoint
+assert_no_sorry UnboundedOperator.diagOpMax_lam_mem_pointSpectrum
+assert_no_sorry UnboundedOperator.diagOpMax_pointSpectrum_subset_range
+assert_no_sorry UnboundedOperator.diagOpMax_pointSpectrum
 assert_no_sorry UnboundedOperator.diagOp_closure_lam_mem_pointSpectrum
 assert_no_sorry UnboundedOperator.numberOperator_closure_n_mem_pointSpectrum
 end PhysProof
