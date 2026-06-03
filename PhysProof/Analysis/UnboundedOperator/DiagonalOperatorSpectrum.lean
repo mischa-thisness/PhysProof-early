@@ -61,6 +61,7 @@ Charter Layer 1. No axiom, no sorry.
 import PhysProof.Analysis.UnboundedOperator.DiagonalOperator
 import PhysProof.Analysis.UnboundedOperator.Spectrum
 import PhysProof.Analysis.UnboundedOperator.Closure
+import PhysProof.Analysis.UnboundedOperator.DiagonalOperatorMaximal
 import Mathlib.Topology.Sequences
 
 namespace PhysProof
@@ -283,6 +284,50 @@ theorem diagOp_isClosable (lam : ℕ → ℝ) : (diagOp lam).IsClosable := by
     exact hm
   exact tendsto_nhds_unique hc2 hlim
 
+/-! ### The closure is the maximal multiplication operator: `D̄ = D_max` -/
+
+open Filter Topology in
+/-- **`D_max ⊆ D̄`** — the reverse of `closure_diagOp_le_diagOpMax` (s596). Every
+maximal-domain graph point `(x, D_max x)` is the limit of its finite truncations
+`(xₙ, D_max xₙ)`, each a graph point of the core `diagOp`: writing both coordinates
+as `lp` sums of basis vectors (`lp.hasSum_single`), the partial-sum pairs lie in the
+(submodule) graph of `diagOp`, and converge to `(x, D_max x)`, which is therefore in
+`closure Γ(diagOp) = Γ(D̄)`. The s584 density argument, run on the graph. -/
+theorem diagOpMax_le_closure (lam : ℕ → ℝ) :
+    (UnboundedOperator.closure (diagOp lam)).IsExtensionOf (diagOpMax lam) := by
+  rw [UnboundedOperator.IsExtensionOf, closure_graph (diagOp_isClosable lam)]
+  rintro p ⟨x, rfl⟩
+  have hsum : HasSum
+      (fun k => ((lp.single 2 k ((x : DiagH) k) : DiagH),
+                 (lp.single 2 k (((diagOpMax lam).toFun x : DiagH) k) : DiagH)))
+      ((x : DiagH), ((diagOpMax lam).toFun x : DiagH)) :=
+    (lp.hasSum_single (by norm_num) (x : DiagH)).prodMk
+      (lp.hasSum_single (by norm_num) ((diagOpMax lam).toFun x))
+  refine mem_closure_of_tendsto hsum ?_
+  filter_upwards with s
+  rw [SetLike.mem_coe]
+  refine Submodule.sum_mem _ (fun k _ => ?_)
+  refine ⟨⟨lp.single 2 k ((x : DiagH) k), single_mem_finiteSupp k _⟩, ?_⟩
+  apply Prod.ext
+  · rfl
+  · rw [diagOp_apply_single, diagOpMax_toFun_apply, ← lp.single_smul, smul_eq_mul]
+
+/-- **`D̄ = D_max`** — the abstract closure of the core diagonal operator *is* the
+explicit maximal multiplication operator. By antisymmetry of `D̄ ⊆ D_max` (s596) and
+`D_max ⊆ D̄` (above), the graphs coincide, hence (by `ext`) the operators. -/
+theorem closure_diagOp_eq_diagOpMax (lam : ℕ → ℝ) :
+    UnboundedOperator.closure (diagOp lam) = diagOpMax lam :=
+  UnboundedOperator.ext
+    (Set.Subset.antisymm (closure_diagOp_le_diagOpMax lam) (diagOpMax_le_closure lam))
+
+/-- **The maximal multiplication operator is self-adjoint.** `D_max = D̄`
+(`closure_diagOp_eq_diagOpMax`) and `D̄` is self-adjoint (`diagOp_closure_isSelfAdjoint`,
+s593). The explicit unbounded self-adjoint operator `(D_max x)ₖ = λₖ xₖ` on
+`{Σ λₖ²|xₖ|² < ∞}`. Inherits the Nelson dependency of `D̄`'s self-adjointness. -/
+theorem diagOpMax_isSelfAdjoint (lam : ℕ → ℝ) : (diagOpMax lam).IsSelfAdjoint := by
+  rw [← closure_diagOp_eq_diagOpMax]
+  exact diagOp_closure_isSelfAdjoint lam
+
 /-! ### The point spectrum survives passage to the closure -/
 
 /-- **Each eigenvalue `λₖ` is still an eigenvalue of the self-adjoint closure `D̄`.**
@@ -341,6 +386,9 @@ assert_no_sorry UnboundedOperator.numberOperator_spectral_gap
 assert_no_sorry UnboundedOperator.diagOp_closure_isSelfAdjoint
 assert_no_sorry UnboundedOperator.numberOperator_closure_isSelfAdjoint
 assert_no_sorry UnboundedOperator.diagOp_isClosable
+assert_no_sorry UnboundedOperator.diagOpMax_le_closure
+assert_no_sorry UnboundedOperator.closure_diagOp_eq_diagOpMax
+assert_no_sorry UnboundedOperator.diagOpMax_isSelfAdjoint
 assert_no_sorry UnboundedOperator.diagOp_closure_lam_mem_pointSpectrum
 assert_no_sorry UnboundedOperator.numberOperator_closure_n_mem_pointSpectrum
 end PhysProof
