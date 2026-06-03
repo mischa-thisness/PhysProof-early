@@ -282,7 +282,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-03T08:17:27-06:00 -->
+<!-- Last updated: 2026-06-03T08:29:15-06:00 -->
 
 ## Current Project State
 
@@ -312,11 +312,13 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       595 sessions
+       596 sessions
 
 ### Next Priority
-- **`D̄`'s maximal domain** `{x : Σ λₖ²|xₖ|² < ∞}` and its explicit action
-  `D̄ x = (λₖ xₖ)` — via the same sequential-closure argument (now warmed up), this
-  time computing the *whole* closed graph, not just ruling out vertical pairs.
-- **The bounded resolvent** `(D̄ − z)⁻¹ = diag(1/(λₖ − z))` for `z ∉ closure{λₖ}`,
-  bounded by `1/dist(z, {λₖ})`, then `σ(D̄) = closure{λₖ}` — the full spectrum.
+- **`D_max ⊆ D̄`** via truncation convergence: for `x ∈ maxDomain`, the finite
+  truncations `xₙ` satisfy `(xₙ, D_max xₙ) → (x, D_max x)` in `ℓ² × ℓ²` (both
+  coordinates converge by dominated convergence on `Σ|xₖ|²` and `Σ λₖ²|xₖ|²`), so the
+  graph point is a limit of core points, i.e. in `Γ(D̄)`. With this session's `⊆`,
+  that gives `D̄ = D_max`.
+- Then **`D_max` self-adjoint** (`= D̄`, and `D̄` self-adjoint by s593) and the
+  **bounded resolvent** → `σ(D̄) = closure{λₖ}`.

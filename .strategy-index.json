@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-03T08:17:03.201383",
+  "generated": "2026-06-03T08:28:51.276551",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -18436,6 +18436,43 @@
       "session": 595,
       "heading": "Proof patterns discovered",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked:** the s595 coordinate-squeeze generalized exactly as predicted. s595",
+      "session": 596,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked:** `Mem\u2113p.add` / `Mem\u2113p.const_smul` made the `maxDomain` submodule",
+      "session": 596,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Mem\u2113p.add",
+        "Mem\u2113p.const_smul",
+        "maxDomain"
+      ]
+    },
+    {
+      "description": "**Didn't (one fix):** `finiteSupp_le_maxDomain` had a stray `SetLike.mem_coe` \u2014",
+      "session": 596,
+      "heading": "What worked",
+      "sorry_refs": [
+        "finiteSupp_le_maxDomain",
+        "SetLike.mem_coe"
+      ]
+    },
+    {
+      "description": "**Closed = \"the limit graph relation holds coordinatewise.\"** For a diagonal /",
+      "session": 596,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Minimality turns \"closed extension\" into \"above the closure\" for free.** Once",
+      "session": 596,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -21030,6 +21067,11 @@
       "type": "discovery",
       "context": "595",
       "description": "Honesty win: \u03bb\u2096\u2208\u03c3\u209a(D\u0304) went from Nelson-dependent to AXIOM-FREE this iteration \u2014 not by changing the theorem, but by proving closability elementarily instead of borrowing it from essential self-adjointness. Same conclusion, cleaner footprint. The Nelson toll was never actually needed for the SPECTRU"
+    },
+    {
+      "type": "strategy",
+      "context": "session_596",
+      "description": "session 596: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -25431,10 +25473,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2604,
+    "journal_insights": 2609,
     "successful_attempts": 305,
     "failed_attempts": 34,
-    "activity_events": 43,
+    "activity_events": 44,
     "effectiveness_scored": 292
   },
   "by_module": {
