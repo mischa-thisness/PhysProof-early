@@ -322,6 +322,7 @@ import PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness
 import PhysProof.Foundations.ComputableAnalysis.CybenkoLemma1
 import PhysProof.Physics.QFT.Axioms.CPTTheorem
 import PhysProof.Analysis.UnboundedOperator.AnalyticVector
+import PhysProof.Analysis.UnboundedOperator.DiagonalOperator
 import PhysProof.Interactive.Explore
 
 -- Run PhysProof linters across all imported modules.

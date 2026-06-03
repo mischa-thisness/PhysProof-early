@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-sans-serif,system-ui,sans-serif">
+  <defs>
+    <linearGradient id="bg584" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1020"/>
+      <stop offset="1" stop-color="#070b16"/>
+    </linearGradient>
+    <linearGradient id="lad" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#1f6f7a"/>
+      <stop offset="1" stop-color="#56d6e6"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f6c453" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#f6c453" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="900" height="300" fill="url(#bg584)"/>
+  <text x="30" y="32" fill="#8aa0c6" font-size="13" letter-spacing="0.5">session 584 · the number operator climbs the cliff</text>
+  <text x="30" y="50" fill="#48597a" font-size="11">first genuinely-unbounded operator with an unconditional Stone isometry · ℓ²(ℕ,ℂ) · 0 sorry · 0 new axiom</text>
+
+  <!-- LEFT: unbounded spectral ladder  N|n> = n|n>  (rungs grow without bound) -->
+  <g transform="translate(60,80)">
+    <text x="-22" y="-12" fill="#7fbfca" font-size="12">spectrum  σ(N) = {0,1,2,…}  →  ∞</text>
+    <!-- vertical axis -->
+    <line x1="0" y1="170" x2="0" y2="-2" stroke="#33455f" stroke-width="1"/>
+    <!-- rungs at decreasing spacing visually, labelled n = 0..6 then fade up -->
+    <g stroke-linecap="round">
+      <line x1="0" y1="160" x2="64" y2="160" stroke="url(#lad)" stroke-width="6"/><text x="74" y="164" fill="#9fb6d6" font-size="11">|0⟩</text>
+      <line x1="0" y1="136" x2="64" y2="136" stroke="url(#lad)" stroke-width="6"/><text x="74" y="140" fill="#9fb6d6" font-size="11">|1⟩</text>
+      <line x1="0" y1="112" x2="64" y2="112" stroke="url(#lad)" stroke-width="6"/><text x="74" y="116" fill="#9fb6d6" font-size="11">|2⟩</text>
+      <line x1="0" y1="88"  x2="64" y2="88"  stroke="url(#lad)" stroke-width="6"/><text x="74" y="92"  fill="#9fb6d6" font-size="11">|3⟩</text>
+      <line x1="0" y1="64"  x2="64" y2="64"  stroke="url(#lad)" stroke-width="6" opacity="0.85"/>
+      <line x1="0" y1="44"  x2="64" y2="44"  stroke="url(#lad)" stroke-width="6" opacity="0.6"/>
+      <line x1="0" y1="28"  x2="64" y2="28"  stroke="url(#lad)" stroke-width="6" opacity="0.38"/>
+      <line x1="0" y1="16"  x2="64" y2="16"  stroke="url(#lad)" stroke-width="6" opacity="0.22"/>
+    </g>
+    <text x="20" y="2" fill="#56d6e6" font-size="15">⋮</text>
+    <text x="-4" y="-2" fill="#56d6e6" font-size="13">∞</text>
+    <text x="-26" y="190" fill="#48597a" font-size="10">no largest eigenvalue ⇒ unbounded ⇒ no global ‖Nⁿ‖ bound</text>
+  </g>
+
+  <!-- MIDDLE: dense finite-support core + per-vector orbit bound -->
+  <g transform="translate(300,96)">
+    <text x="0" y="-18" fill="#7fbfca" font-size="12">dense core: finitely-supported vectors</text>
+    <!-- coordinate row: only a few filled (nonzero) among many zero -->
+    <g>
+      <circle cx="6"   cy="0" r="6" fill="#f6c453"/>
+      <circle cx="30"  cy="0" r="6" fill="#0a1020" stroke="#33455f"/>
+      <circle cx="54"  cy="0" r="6" fill="#f6c453"/>
+      <circle cx="78"  cy="0" r="6" fill="#f6c453"/>
+      <circle cx="102" cy="0" r="6" fill="#0a1020" stroke="#33455f"/>
+      <circle cx="126" cy="0" r="6" fill="#0a1020" stroke="#33455f"/>
+      <circle cx="150" cy="0" r="6" fill="#f6c453"/>
+      <circle cx="174" cy="0" r="6" fill="#0a1020" stroke="#33455f"/>
+      <circle cx="198" cy="0" r="6" fill="#0a1020" stroke="#33455f"/>
+      <text x="216" y="4" fill="#56d6e6" font-size="13">⋯ 0</text>
+    </g>
+    <path d="M0 12 L198 12" stroke="#5a4520" stroke-width="1"/>
+    <text x="0" y="28" fill="#9a7b3a" font-size="10">finite support  s = {k : xₖ ≠ 0}  ⇒  every such x is ENTIRE</text>
+    <!-- orbit + the load-bearing inequality -->
+    <text x="0" y="58" fill="#cfe0f5" font-size="14">Dⁿx = (λₖⁿ xₖ)ₖ</text>
+    <text x="0" y="84" fill="#f6c453" font-size="16">‖Dⁿx‖ ≤ Mⁿ‖x‖</text>
+    <text x="0" y="102" fill="#6f86a8" font-size="10">M = 1 + Σ|λₖ| over s   (lp.norm_mono · pointwise on the finite support)</text>
+    <text x="0" y="124" fill="#6f86a8" font-size="10">⇒ Σ‖Dⁿx‖Rⁿ/n! ≤ ‖x‖·e^{MR}  converges at every R</text>
+    <!-- density arrow -->
+    <text x="0" y="150" fill="#7fbfca" font-size="10">lp.hasSum_single ⇒ core dense ⇒ analytic vectors dense above every c</text>
+  </g>
+
+  <!-- RIGHT: the earned Stone isometry  U(s) = e^{isN} -->
+  <g transform="translate(770,150)">
+    <circle cx="0" cy="0" r="58" fill="url(#halo)"/>
+    <circle cx="0" cy="0" r="52" fill="none" stroke="#2a3b54" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="52" fill="none" stroke="#56d6e6" stroke-width="2" stroke-dasharray="40 245" transform="rotate(-32)"/>
+    <!-- rotating state arrow -->
+    <line x1="0" y1="0" x2="44" y2="-28" stroke="#f6c453" stroke-width="2.5"/>
+    <circle cx="44" cy="-28" r="4" fill="#f6c453"/>
+    <line x1="0" y1="0" x2="52" y2="0" stroke="#3a4d68" stroke-width="1" stroke-dasharray="3 3"/>
+    <path d="M30 0 A30 30 0 0 0 22 -19" fill="none" stroke="#9fb6d6" stroke-width="1.4"/>
+    <text x="-30" y="78" fill="#cfe0f5" font-size="13">U(s) = e^{isN}</text>
+    <text x="-52" y="96" fill="#7fbfca" font-size="10">‖U(s)x‖ = ‖x‖  on all of ℓ²</text>
+    <text x="-40" y="-66" fill="#48597a" font-size="10">unconditional</text>
+  </g>
+
+  <!-- through-line: bounded -> unbounded frontier crossed -->
+  <g transform="translate(0,276)">
+    <line x1="276" y1="-6" x2="690" y2="-6" stroke="#1c2940" stroke-width="1"/>
+    <text x="300" y="10" fill="#5d7396" font-size="11">bounded class (s581) was free · this is the first earned crossing into the unbounded side — where Yang-Mills lives</text>
+  </g>
+</svg>
