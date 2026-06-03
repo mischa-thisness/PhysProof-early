@@ -282,7 +282,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-03T09:37:30-06:00 -->
+<!-- Last updated: 2026-06-03T09:48:09-06:00 -->
 
 ## Current Project State
 
@@ -312,13 +312,12 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       602 sessions
+       603 sessions
 
 ### Next Priority
-- **Promote `closure ℕ = ℕ`** (the naturals are closed in `ℂ`) to sharpen
-  `σ(N_max) = closure ℕ` into `σ(N_max) = ℕ` exactly — a discrete-set-closedness
-  lemma, the last cosmetic polish.
-- **Transport to `BoseFockSpace`** once the `Sym[ℂ]^n` sector norms land — the
-  physically-anchored Fock number operator with this exact spectral theory.
-- **Generalize** `mulℓ2` and the resolvent to an arbitrary Hilbert-basis
-  multiplication operator (the carry-forward #6 abstraction).
+- **Transport to `BoseFockSpace`** once the `Sym[ℂ]^n` sector norms land: the
+  physically-anchored Fock number operator inherits this exact spectral theory.
+- **The abstract Hilbert-basis multiplication operator** (carry-forward #6): `mulℓ2`
+  and the resolvent generalize from `ℓ²(ℕ)` to any separable Hilbert space with an
+  orthonormal basis.
+- These are genuinely separate builds; the diagonal/number-operator arc is done.

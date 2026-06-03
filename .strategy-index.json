@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-03T09:37:05.932385",
+  "generated": "2026-06-03T09:47:45.253151",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -18618,6 +18618,38 @@
       "session": 602,
       "heading": "Proof patterns discovered",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked:** the closed-embedding composition (`IsClosedEmbedding.comp` +",
+      "session": 603,
+      "heading": "What worked",
+      "sorry_refs": [
+        "IsClosedEmbedding.comp"
+      ]
+    },
+    {
+      "description": "**Didn't (two fixes):** (1) `IsClosed` in the statement resolved to the",
+      "session": 603,
+      "heading": "What worked",
+      "sorry_refs": [
+        "IsClosed"
+      ]
+    },
+    {
+      "description": "*operator* `UnboundedOperator.IsClosed` (namespace collision, fourth time this",
+      "session": 603,
+      "heading": "What worked",
+      "sorry_refs": [
+        "UnboundedOperator.IsClosed"
+      ]
+    },
+    {
+      "description": "**Discrete-set closedness via a chain of closed embeddings.** `\u2115 \u2282 \u2102` closed",
+      "session": 603,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "\u2115 \u2282 \u2102"
+      ]
     }
   ],
   "successful_strategies": [
@@ -21247,6 +21279,11 @@
       "type": "strategy",
       "context": "session_602",
       "description": "session 602: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_603",
+      "description": "session 603: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -25648,10 +25685,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2629,
+    "journal_insights": 2633,
     "successful_attempts": 305,
     "failed_attempts": 34,
-    "activity_events": 50,
+    "activity_events": 51,
     "effectiveness_scored": 292
   },
   "by_module": {
