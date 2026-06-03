@@ -101,7 +101,30 @@ export const ANIMATION_CSS = `
 .itfrombit-tooltip h3 { color: var(--amber); font-size: 13px; margin: 0 0 8px; }
 .itfrombit-tooltip .ifb-section { margin: 10px 0; padding: 8px 12px; border-left: 2px solid var(--border3); background: color-mix(in srgb, var(--bg2) 50%, transparent); border-radius: 0 6px 6px 0; }
 .itfrombit-tooltip .ifb-section strong { color: var(--heading-color); }
-.itfrombit-tooltip svg { display: block; margin: 12px auto; }
+.itfrombit-tooltip svg { display: block; margin: 8px auto; }
+/* Honesty-tagged living-proof panel (session 589 rebuild) */
+.itfrombit-tooltip .ifb-epigraph { font-style: italic; color: var(--text2); font-size: 11px; line-height: 1.6; border-left: 2px solid var(--amber); padding: 6px 10px; margin: 6px 0 10px; background: color-mix(in srgb, var(--bg2) 40%, transparent); border-radius: 0 6px 6px 0; }
+.itfrombit-tooltip .ifb-epigraph .ifb-cite { display: block; font-style: normal; color: var(--text3); font-size: 10px; margin-top: 4px; }
+.itfrombit-tooltip .ifb-headline { font-size: 11px; line-height: 1.6; margin: 8px 0; }
+.itfrombit-tooltip .ifb-claim { margin: 11px 0; padding: 8px 12px; border-left: 2px solid var(--border3); background: color-mix(in srgb, var(--bg2) 50%, transparent); border-radius: 0 6px 6px 0; }
+.itfrombit-tooltip .ifb-claim-h { font-weight: 700; color: var(--heading-color); font-size: 11.5px; margin-bottom: 6px; }
+.itfrombit-tooltip .ifb-line { margin: 5px 0; font-size: 11px; line-height: 1.55; }
+.itfrombit-tooltip .ifb-tag { display: inline-block; font-size: 8.5px; font-weight: 700; letter-spacing: 0.4px; padding: 1px 5px; border-radius: 3px; margin-right: 5px; vertical-align: 1px; white-space: nowrap; }
+.itfrombit-tooltip .ifb-lit  { background: color-mix(in srgb, var(--green) 20%, transparent); color: var(--green); border: 1px solid var(--green); }
+.itfrombit-tooltip .ifb-ana  { background: color-mix(in srgb, var(--amber) 18%, transparent); color: var(--amber); border: 1px solid var(--amber); }
+.itfrombit-tooltip .ifb-open { background: color-mix(in srgb, var(--red) 16%, transparent); color: var(--red); border: 1px solid var(--red); }
+.itfrombit-tooltip .ifb-live { background: color-mix(in srgb, var(--cyan) 16%, transparent); color: var(--cyan); border: 1px solid var(--cyan); }
+.itfrombit-tooltip .ifb-legend { display: flex; flex-wrap: wrap; gap: 3px 14px; font-size: 9.5px; color: var(--text3); margin: 2px 0 10px; }
+.itfrombit-tooltip .ifb-legend .ifb-dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; }
+.itfrombit-tooltip .ifb-d-lit { background: var(--green); }
+.itfrombit-tooltip .ifb-d-ana { background: var(--amber); }
+.itfrombit-tooltip .ifb-d-open { background: var(--red); }
+.itfrombit-tooltip .ifb-cliff { border-left-color: var(--cyan); }
+.itfrombit-tooltip .ifb-foot { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 10.5px; color: var(--text2); }
+.itfrombit-tooltip .ifb-foot > div { margin: 5px 0; }
+.itfrombit-tooltip .ifb-updated { color: var(--text3); font-size: 9.5px; margin-top: 6px; }
+.itfrombit-tooltip code { font-size: 10px; }
+.itfrombit-tooltip a { color: var(--accent); }
 @media (max-width: 599px) {
   .itfrombit-tooltip { width: calc(100vw - 24px) !important; left: 12px !important; top: 60px !important; max-height: calc(100vh - 130px); font-size: 11px; }
 }

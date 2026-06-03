@@ -2763,6 +2763,122 @@ function recentProofTrend() {
   return { arrow: arrow, delta: delta, window: k, color: color, last: last, prev: prev };
 }
 
+// "It from Bit" living-proof tooltip (rebuilt session 589): a data-driven,
+// honesty-tagged panel. Every line carries an epistemic tag — LITERAL (a Lean
+// theorem, stated as what it ACTUALLY proves), ANALOGY (interpretive, not a
+// result), OPEN (stated, not proved: axiom / stub / open target), or LIVE (a
+// real number the dashboard computes and serves at /api/universe-metrics).
+// Built fresh on each open so the live numbers are current. See CLAUDE.md
+// core principle 5: never let metaphor masquerade as a machine-checked theorem.
+function buildItFromBitContent() {
+  var um = (typeof appData !== 'undefined' && appData && appData.universeMetrics) ? appData.universeMetrics : {};
+  var sp = um.spectral || {};
+  var en = um.energy || {};
+  var pk = (typeof intelData !== 'undefined' && intelData && intelData.proof_kind) ? intelData.proof_kind : null;
+  var stats = (typeof appData !== 'undefined' && appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.stats) ? appData.state.sorry_db.stats : {};
+  var dash = '&mdash;';
+
+  var kjp = (en.est_joules_per_proof != null)
+    ? (en.est_joules_per_proof > 1000 ? Math.round(en.est_joules_per_proof / 1000) + '&thinsp;kJ' : Math.round(en.est_joules_per_proof) + '&thinsp;J')
+    : dash;
+  var logR = (en.landauer_ratio != null && en.landauer_ratio > 0) ? Math.round(Math.log10(en.landauer_ratio)) : null;
+  var ratioTxt = (logR != null) ? ('10<sup>' + logR + '</sup>&times;') : dash;
+  var floorTxt = en.landauer_per_proof_sci ? (en.landauer_per_proof_sci + '&thinsp;J')
+    : ((en.landauer_per_proof != null) ? (Number(en.landauer_per_proof).toExponential(2) + '&thinsp;J') : dash);
+  var gapTxt = (sp.spectral_gap != null) ? Number(sp.spectral_gap).toFixed(3) : dash;
+  var svnTxt = (sp.von_neumann_entropy != null) ? Number(sp.von_neumann_entropy).toFixed(2) : dash;
+  var svnMaxTxt = (sp.von_neumann_max != null) ? Number(sp.von_neumann_max).toFixed(2) : dash;
+  var ppsTxt = (en.proofs_per_session != null) ? Number(en.proofs_per_session).toFixed(2) : dash;
+  var genuine = (pk && pk.counts && pk.counts.genuine != null) ? pk.counts.genuine : null;
+  var doneN = (pk && pk.headline_done != null) ? pk.headline_done : ((stats.done != null) ? stats.done : null);
+  var hub = (sp.top_hubs && sp.top_hubs.length) ? sp.top_hubs[0] : null;
+  var umUpd = (um.computed_at && typeof relTime === 'function') ? relTime(um.computed_at) : '';
+
+  var genuineLine = (genuine != null && doneN != null)
+    ? ('<b>' + genuine + '</b> genuine machine-checked theorems (of ' + doneN + ' &ldquo;done&rdquo;; the rest are axiom-discharged, conditional, or vacuous &mdash; the classifier keeps them apart)')
+    : ((doneN != null) ? ('<b>' + doneN + '</b> proved declarations &mdash; some axiom-discharged or conditional; the honest classifier separates them') : 'a live honest proof count');
+
+  var h = '';
+  h += '<h3>The Living Proof: It from Bit, honestly compiled</h3>';
+
+  h += '<div class="ifb-epigraph">&ldquo;Every <em>it</em> &mdash; every particle, every field of force, even the spacetime continuum itself &mdash; derives its very existence &hellip; from apparatus-elicited answers to yes-or-no questions, binary choices, <strong>bits</strong>.&rdquo;'
+    +  '<span class="ifb-cite">&mdash; J. A. Wheeler, <em>Information, Physics, Quantum</em> (1990)</span></div>';
+
+  h += '<div class="ifb-headline"><span class="ifb-tag ifb-lit">LITERAL</span> In one finite toy model, Wheeler&rsquo;s metaphor becomes a theorem: <em>a finite energy spectrum has a gap if and only if a 102-instruction Brainfuck program, fed the spectrum&rsquo;s unary encoding, outputs the byte</em> <code>1</code> (<code>it_from_bit</code>). No direct sorry &mdash; though <code>#print&nbsp;axioms</code> still shows one transitive <code>sorryAx</code> from the bitmap <code>native_decide</code> correctness chain, so it is machine-checked <em>modulo one disclosed computational gap</em>, not flatly axiom-free.</div>';
+
+  h += '<svg viewBox="0 0 480 300" width="100%" height="262" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" style="font-family:inherit;display:block;margin:8px auto">'
+    + '<defs><marker id="ifb-arrow2" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--text3)"/></marker></defs>'
+    + '<circle cx="240" cy="140" r="100" fill="none" stroke="var(--border3)" stroke-width="1" stroke-dasharray="4 3" opacity="0.5"/>'
+    + '<circle cx="240" cy="140" r="65" fill="none" stroke="var(--border3)" stroke-width="1" stroke-dasharray="3 4" opacity="0.4"/>'
+    + '<circle cx="240" cy="140" r="30" fill="none" stroke="var(--green)" stroke-width="1.5" opacity="0.55"/>'
+    + '<text x="240" y="26" text-anchor="middle" fill="var(--text3)" font-size="8" font-weight="600" letter-spacing="0.5">LAYER 3 &middot; PHYSICS</text>'
+    + '<text x="240" y="66" text-anchor="middle" fill="var(--text3)" font-size="8" font-weight="600" letter-spacing="0.5">LAYER 2 &middot; INFORMATION</text>'
+    + '<text x="240" y="132" text-anchor="middle" fill="var(--green)" font-size="9" font-weight="700">LAYER 1</text>'
+    + '<text x="240" y="144" text-anchor="middle" fill="var(--green)" font-size="8">COMPUTATION</text>'
+    + '<path d="M158,108 Q240,80 322,100" fill="none" stroke="var(--text3)" stroke-width="1.1" marker-end="url(#ifb-arrow2)" opacity="0.55"/>'
+    + '<path d="M340,118 Q310,200 258,242" fill="none" stroke="var(--text3)" stroke-width="1.1" marker-end="url(#ifb-arrow2)" opacity="0.55"/>'
+    + '<path d="M222,242 Q170,200 140,118" fill="none" stroke="var(--text3)" stroke-width="1.1" marker-end="url(#ifb-arrow2)" opacity="0.55"/>'
+    + '<text x="240" y="86" text-anchor="middle" fill="var(--red)" font-size="6.5">mass gap &#x394;&gt;0 (OPEN)</text>'
+    + '<text x="322" y="188" text-anchor="middle" fill="var(--amber)" font-size="6.5" transform="rotate(60,322,188)">spectral thm (axiom-cond.)</text>'
+    + '<text x="160" y="188" text-anchor="middle" fill="var(--green)" font-size="6.5" transform="rotate(-60,160,188)">Turing-complete</text>'
+    + '<circle cx="140" cy="100" r="18" fill="color-mix(in srgb, var(--bg2) 90%, transparent)" stroke="var(--red)" stroke-width="1.5"/>'
+    + '<text x="140" y="97" text-anchor="middle" fill="var(--red)" font-size="7" font-weight="600">Yang</text>'
+    + '<text x="140" y="107" text-anchor="middle" fill="var(--red)" font-size="7" font-weight="600">Mills</text>'
+    + '<text x="140" y="128" text-anchor="middle" fill="var(--red)" font-size="6">axiom &middot; open</text>'
+    + '<circle cx="340" cy="100" r="18" fill="color-mix(in srgb, var(--bg2) 90%, transparent)" stroke="var(--amber)" stroke-width="1.5"/>'
+    + '<text x="340" y="97" text-anchor="middle" fill="var(--amber)" font-size="7" font-weight="600">Spectral</text>'
+    + '<text x="340" y="107" text-anchor="middle" fill="var(--amber)" font-size="7" font-weight="600">Bridge</text>'
+    + '<text x="340" y="128" text-anchor="middle" fill="var(--amber)" font-size="6">axiom-cond.</text>'
+    + '<circle cx="240" cy="248" r="18" fill="color-mix(in srgb, var(--bg2) 90%, transparent)" stroke="var(--green)" stroke-width="1.5"/>'
+    + '<text x="240" y="245" text-anchor="middle" fill="var(--green)" font-size="7" font-weight="600">BF Gap</text>'
+    + '<text x="240" y="255" text-anchor="middle" fill="var(--green)" font-size="7" font-weight="600">Detector</text>'
+    + '<text x="240" y="276" text-anchor="middle" fill="var(--green)" font-size="6">kernel-checked*</text>'
+    + '<text x="240" y="162" text-anchor="middle" fill="var(--green)" font-size="16" opacity="0.5">&#x221E;</text>'
+    + '</svg>';
+
+  h += '<div class="ifb-legend">'
+    + '<span><span class="ifb-dot ifb-d-lit"></span>LITERAL &mdash; a theorem, as what it <em>actually</em> proves</span>'
+    + '<span><span class="ifb-dot ifb-d-ana"></span>ANALOGY &mdash; our way of talking, not a result</span>'
+    + '<span><span class="ifb-dot ifb-d-open"></span>OPEN &mdash; stated, not proved (axiom / stub / target)</span>'
+    + '</div>';
+
+  h += '<div class="ifb-claim"><div class="ifb-claim-h">1 &middot; Every session as a measurement</div>'
+    + '<div class="ifb-line"><span class="ifb-tag ifb-ana">ANALOGY</span> We picture the open sorry-db as a space of possibilities and a proved sorry as one outcome made definite. Evocative framing &mdash; there is no Lean object modelling the orchestrator as a quantum observer.</div>'
+    + '<div class="ifb-line"><span class="ifb-tag ifb-lit">LITERAL</span> The five Lean kernel reductions {&beta;,&delta;,&iota;,&zeta;,&eta;} each carry a named physical role (<code>reductionPhysicsCorrespondence</code>); <code>all_reductions_are_physical</code> proves only that each label is non-empty &mdash; a <em>stated</em> correspondence (String-valued), not a structural one.</div>'
+    + '<div class="ifb-line"><span class="ifb-tag ifb-live">LIVE</span> ' + genuineLine + ' &mdash; <a onclick="showStatTip(&apos;proof-kind&apos;)" style="cursor:pointer">see the honest count &#8599;</a></div>'
+    + '</div>';
+
+  h += '<div class="ifb-claim"><div class="ifb-claim-h">2 &middot; The spectral gap narrows</div>'
+    + '<div class="ifb-line"><span class="ifb-tag ifb-live">LIVE</span> The dashboard computes, live from its own dependency graph, the algebraic connectivity <b>&lambda;&#8322; = ' + gapTxt + '</b> (Fiedler value of L = D &minus; A) and von Neumann entropy <b>S = ' + svnTxt + '</b> of ' + svnMaxTxt + ' bits &mdash; recomputed every session. <a onclick="showStatTip(&apos;spectral&apos;)" style="cursor:pointer">the &lambda;&#8322; report &#8599;</a></div>'
+    + '<div class="ifb-line"><span class="ifb-tag ifb-ana">ANALOGY</span> We borrow the phase-transition picture for how closing one blocker can unblock a cascade. But &lambda;&#8322; is <em>graph connectivity</em>, not a physical Hamiltonian gap, and nothing proves it narrows monotonically &mdash; proof velocity is ~' + ppsTxt + '/session, tracked, not theorized to accelerate.</div>'
+    + '</div>';
+
+  h += '<div class="ifb-claim"><div class="ifb-claim-h">3 &middot; The bootstrap tightens toward Yang&ndash;Mills</div>'
+    + '<div class="ifb-line"><span class="ifb-tag ifb-lit">LITERAL</span> <code>brainfuck_simulates_register_machine_from_zero</code> proves Brainfuck is Turing-complete (from the zero state); <code>it_from_bit</code> closes the loop between a finite-spectrum gap and the detector&rsquo;s output bit.</div>'
+    + '<div class="ifb-line"><span class="ifb-tag ifb-open">OPEN</span> The chain does <em>not</em> yet reach Yang&ndash;Mills. <code>kernel_simulable_by_bf</code> realises only a constant 2-instruction program (a stub, not real kernel simulation); the operator&harr;finite-gap bridge is conditional on a spectral-measure hypothesis; and &ldquo;Yang&ndash;Mills has a mass gap&rdquo; is held entirely by the named axiom <code>constructive_yang_mills_existence_axiom</code> &mdash; the open Clay Millennium target, not a proved endpoint.</div>'
+    + (hub ? ('<div class="ifb-line"><span class="ifb-tag ifb-live">LIVE</span> The most-depended-on node in the live graph is <code>' + esc(hub.id) + '</code> (degree ' + hub.degree + ') &mdash; the It-from-Bit capstone is the project&rsquo;s structural hub.</div>') : '')
+    + '<div class="ifb-line"><span class="ifb-tag ifb-ana">ANALOGY</span> &ldquo;The project <em>is</em> the computation it describes&rdquo; is a self-referential reading, not a separate result.</div>'
+    + '</div>';
+
+  h += '<div class="ifb-claim"><div class="ifb-claim-h">4 &middot; The Landauer cost is real</div>'
+    + '<div class="ifb-line"><span class="ifb-tag ifb-lit">LITERAL</span> <code>landauer_bridge</code> proves exactly <code>0 &lt; n&middot;T&middot;ln&nbsp;2</code>: the Landauer floor of an n-step computation is strictly positive. That is all it proves &mdash; positivity of a linear cost. <code>landauer_bekenstein_dual</code> adds that the Bekenstein bound 2&pi;RE at that energy is also positive (two positivities).</div>'
+    + '<div class="ifb-line"><span class="ifb-tag ifb-open">OPEN</span> No theorem says build-energy &le; Bekenstein. That relation is the <em>unproved</em> predicate <code>landauerBekensteinConsistent</code>, never instantiated for PhysProof. Landauer&rsquo;s law itself is physics-standard (an axiom), confirmed experimentally to ~1% (Jun et&nbsp;al. 2014).</div>'
+    + '<div class="ifb-line"><span class="ifb-tag ifb-live">LIVE</span> The dashboard estimates <b>~' + kjp + '</b> of real electricity per proof &mdash; about <b>' + ratioTxt + '</b> above the ' + floorTxt + ' Landauer floor. <a onclick="showStatTip(&apos;energy&apos;)" style="cursor:pointer">the energy report &#8599;</a></div>'
+    + '</div>';
+
+  h += '<div class="ifb-claim ifb-cliff"><div class="ifb-claim-h">Why this is hard &mdash; the decidability cliff</div>'
+    + '<div class="ifb-line">The <em>same</em> question &mdash; does this spectrum have a gap? &mdash; is a short Lean theorem for a finite spectrum, and <strong>provably undecidable</strong> (no algorithm can ever exist) for infinite 2-D lattices (Cubitt&ndash;P&eacute;rez-Garc&iacute;a&ndash;Wolf, <em>Nature</em> 2015, 146&nbsp;pp.). Both sides live in PhysProof: computability runs right up to a cliff edge, and physics sits on it.</div></div>';
+
+  h += '<div class="ifb-foot">'
+    + '<div><span class="ifb-tag ifb-ana">NOT</span> a hidden-variable claim: Bell&rsquo;s theorem (CHSH S &le; 2 classical vs 2&radic;2 quantum, proved sorry-free) rules out the deterministic-substrate reading &mdash; the bit is an outcome <em>created</em> by measurement, not read off a hidden register. <a href="/chsh" target="_blank" rel="noopener">try the inequality &#8599;</a></div>'
+    + '<div><span class="ifb-tag ifb-ana">NOT</span> awareness or consciousness: this self-reference is syntactic expressibility inside a type theory. <a href="/awareness" target="_blank" rel="noopener">the separate AWARENESS predicate &#8599;</a></div>'
+    + '<div class="ifb-links">Read the rigorous treatments: <a href="/bootstrap" target="_blank" rel="noopener">Digital Physics Bootstrap &#8599;</a> &middot; <a href="/wheeler-universe" target="_blank" rel="noopener">Universe as a Computer &#8599;</a> &middot; <a href="/glossary#it-from-bit" target="_blank" rel="noopener">glossary &#8599;</a></div>'
+    + '<div class="ifb-updated">* live numbers from <code>/api/universe-metrics</code>' + (umUpd ? (' &middot; updated ' + umUpd) : '') + '</div>'
+    + '</div>';
+
+  return h;
+}
+
 function showStatTip(which) {
   // THE WORK (session 577): the former effort / unblocked / stuck chips are three
   // lenses on one set of open targets — route all three to the unified modal,
@@ -5820,6 +5936,17 @@ function initTooltips() {
       ifbVisible = !ifbVisible;
       ifbTip.classList.toggle('visible');
       if (ifbVisible) {
+        var ifbC = document.getElementById('itfrombit-content');
+        if (ifbC) ifbC.innerHTML = buildItFromBitContent();
+        // The honest genuine-count (intelData.proof_kind) is lazy-loaded; once it
+        // arrives, re-render so claim 1 shows genuine-vs-done instead of the fallback.
+        if (typeof loadIntelData === 'function') {
+          loadIntelData().then(function() {
+            if (!ifbVisible) return;
+            var ifbC2 = document.getElementById('itfrombit-content');
+            if (ifbC2) ifbC2.innerHTML = buildItFromBitContent();
+          }).catch(function() {});
+        }
         var rect = ifbTrigger.getBoundingClientRect();
         ifbTip.style.top = (rect.bottom + 10) + 'px';
         ifbTip.style.left = Math.max(8, Math.min(rect.left - 100, window.innerWidth - 580)) + 'px';
