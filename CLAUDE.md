@@ -282,7 +282,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-03T08:38:20-06:00 -->
+<!-- Last updated: 2026-06-03T08:48:42-06:00 -->
 
 ## Current Project State
 
@@ -312,13 +312,12 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       597 sessions
+       598 sessions
 
 ### Next Priority
-- **The bounded resolvent** `(D_max − z)⁻¹ = diag(1/(λₖ − z))` for
-  `z ∉ closure{λₖ}`: define it as a `ContinuousLinearMap` (bounded by
-  `1/dist(z, {λₖ})`), check it inverts `D_max − z` on the maximal domain, conclude
-  `z ∈ ρ(D_max)`. With `σₚ(D_max) = {λₖ}` (transported via `D̄ = D_max` from s588),
-  this gives `σ(D_max) = closure{λₖ}` — the full spectrum.
-- Transport `σₚ(N̄) = ℕ`, ground state, gap to `D_max`/`N_max` now that `D̄ = D_max`
-  (the s594 transport already gives `⊆`; equality is
+- **The bounded resolvent** → `σ(D_max) = closure{λₖ}` (the full spectrum). The one
+  new estimate is the inf-distance positivity `0 < dist(z, closure{λₖ})` for `z`
+  outside, then the coordinatewise `|1/(λₖ − z)| ≤ 1/dist` + `lp.norm_mono` bound —
+  the same lever as the s584 orbit bound. A focused multi-iteration build.
+- The number-operator specialization (`σₚ(N_max) = ℕ`, ground state, gap) is now a
+  one-liner from `diagOpMax_pointSpectrum` at `λ n = n` (deferred trivially).
