@@ -514,6 +514,112 @@ noncomputable def mulℓ2 (c : ℕ → ℂ) (M : ℝ) (hM : ∀ k, ‖c k‖ ≤
 @[simp] lemma mulℓ2_apply (c : ℕ → ℂ) (M : ℝ) (hM : ∀ k, ‖c k‖ ≤ M) (y : DiagH) (k : ℕ) :
     ((mulℓ2 c M hM y) : DiagH) k = c k * (y : DiagH) k := rfl
 
+/-! ### The resolvent of `D_max`, and the full spectrum -/
+
+/-- **The resolvent of `D_max`:** for `z` outside the eigenvalue closure, the
+bounded operator multiplying coordinatewise by `1/(λₖ − z)` (bounded by
+`1/infDist(z, {λₖ})`, positive since `z` is outside a closed set). -/
+noncomputable def diagResolvent (lam : ℕ → ℝ) (z : ℂ)
+    (hz : z ∉ _root_.closure (Set.range (fun k => (lam k : ℂ)))) : DiagH →L[ℂ] DiagH :=
+  mulℓ2 (fun k => 1 / ((lam k : ℂ) - z))
+    (1 / Metric.infDist z (Set.range (fun k => (lam k : ℂ))))
+    (by
+      have hc : 0 < Metric.infDist z (Set.range (fun k => (lam k : ℂ))) :=
+        (Metric.infDist_pos_iff_notMem_closure (Set.range_nonempty _)).mp hz
+      intro k
+      have hle : Metric.infDist z (Set.range (fun k => (lam k : ℂ))) ≤ ‖(lam k : ℂ) - z‖ := by
+        rw [norm_sub_rev, ← dist_eq_norm]
+        exact Metric.infDist_le_dist_of_mem ⟨k, rfl⟩
+      rw [norm_div, norm_one]
+      exact one_div_le_one_div_of_le hc hle)
+
+/-- The eigenvalue gap `λₖ − z ≠ 0` for `z` outside the eigenvalue closure. -/
+lemma diagResolvent_sub_ne (lam : ℕ → ℝ) {z : ℂ}
+    (hz : z ∉ _root_.closure (Set.range (fun k => (lam k : ℂ)))) (k : ℕ) :
+    (lam k : ℂ) - z ≠ 0 := by
+  intro h
+  rw [sub_eq_zero] at h
+  exact hz (subset_closure ⟨k, h⟩)
+
+/-- **The resolvent lands in the maximal domain.** `R z y` solves
+`(λₖ − z) xₖ = yₖ`, so `λₖ xₖ = yₖ + z xₖ ∈ ℓ²` — the multiplied vector is the sum
+of two `ℓ²` vectors, hence `x ∈ maxDomain`. -/
+lemma diagResolvent_mem (lam : ℕ → ℝ) {z : ℂ}
+    (hz : z ∉ _root_.closure (Set.range (fun k => (lam k : ℂ)))) (y : DiagH) :
+    (diagResolvent lam z hz y : DiagH) ∈ maxDomain lam := by
+  rw [mem_maxDomain]
+  have hid : (fun k => (lam k : ℂ) * (diagResolvent lam z hz y : DiagH) k)
+      = ⇑(y : DiagH) + z • ⇑(diagResolvent lam z hz y : DiagH) := by
+    funext k
+    simp only [diagResolvent, mulℓ2_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    field_simp [diagResolvent_sub_ne lam hz k]
+    ring
+  rw [hid]
+  exact (lp.memℓp y).add ((lp.memℓp _).const_smul z)
+
+/-- **The resolvent inverts `D_max − z`:** `(D_max − z)(R z y) = y`. -/
+lemma diagResolvent_shiftByScalar (lam : ℕ → ℝ) {z : ℂ}
+    (hz : z ∉ _root_.closure (Set.range (fun k => (lam k : ℂ)))) (y : DiagH) :
+    (diagOpMax lam).shiftByScalar z ⟨diagResolvent lam z hz y, diagResolvent_mem lam hz y⟩ = y := by
+  apply lp.ext
+  funext k
+  change ((diagOpMax lam).toFun ⟨diagResolvent lam z hz y, diagResolvent_mem lam hz y⟩
+      - z • (diagResolvent lam z hz y : DiagH)) k = (y : DiagH) k
+  rw [lp.coeFn_sub, Pi.sub_apply, diagOpMax_toFun_apply, lp.coeFn_smul, Pi.smul_apply, smul_eq_mul]
+  simp only [diagResolvent, mulℓ2_apply]
+  field_simp [diagResolvent_sub_ne lam hz k]
+
+/-- **Every `z` outside the eigenvalue closure is in the resolvent set of `D_max`.**
+`D_max − z` is injective (`(λₖ − z) xₖ = 0 ⇒ xₖ = 0`) and surjective (inverted by
+the bounded resolvent), with the bounded inverse `diagResolvent`. -/
+theorem diagOpMax_mem_resolventSet (lam : ℕ → ℝ) {z : ℂ}
+    (hz : z ∉ _root_.closure (Set.range (fun k => (lam k : ℂ)))) :
+    z ∈ (diagOpMax lam).resolventSet := by
+  have hsurj : Function.Surjective ((diagOpMax lam).shiftByScalar z) := fun w =>
+    ⟨⟨diagResolvent lam z hz w, diagResolvent_mem lam hz w⟩, diagResolvent_shiftByScalar lam hz w⟩
+  have hinj : Function.Injective ((diagOpMax lam).shiftByScalar z) := by
+    rw [injective_iff_map_eq_zero]
+    intro x hx
+    rw [← Submodule.coe_eq_zero]
+    apply lp.eq_zero_iff_coeFn_eq_zero.mpr
+    funext k
+    have hk : ((diagOpMax lam).toFun x - z • (↑x : DiagH)) k = 0 := by
+      have h0 : (diagOpMax lam).toFun x - z • (↑x : DiagH) = 0 := hx
+      rw [h0]; rfl
+    rw [lp.coeFn_sub, Pi.sub_apply, diagOpMax_toFun_apply, lp.coeFn_smul, Pi.smul_apply,
+      smul_eq_mul] at hk
+    have hfac : ((lam k : ℂ) - z) * (↑x : DiagH) k = 0 := by rw [sub_mul]; exact hk
+    rcases mul_eq_zero.mp hfac with h | h
+    · exact absurd h (diagResolvent_sub_ne lam hz k)
+    · exact h
+  exact ⟨⟨hinj, hsurj⟩, diagResolvent lam z hz, fun y =>
+    ⟨⟨diagResolvent lam z hz y, diagResolvent_mem lam hz y⟩,
+      diagResolvent_shiftByScalar lam hz y, rfl⟩⟩
+
+/-- **`σ(D_max) ⊆ closure{λₖ}`** — the spectrum's upper bound: anything outside the
+eigenvalue closure is in the resolvent set, hence not in the spectrum. -/
+theorem diagOpMax_spectrum_subset (lam : ℕ → ℝ) :
+    (diagOpMax lam).spectrum ⊆ _root_.closure (Set.range (fun k => (lam k : ℂ))) := by
+  intro z hz
+  by_contra hznot
+  exact hz (diagOpMax_mem_resolventSet lam hznot)
+
+/-- **The full spectrum of `D_max`:** `σ(D_max) = closure{λₖ}`. The upper bound (the
+bounded resolvent) meets the lower bound (s600); the spectrum of the diagonal
+operator's self-adjoint realisation is exactly the closure of its eigenvalue set. -/
+theorem diagOpMax_spectrum (lam : ℕ → ℝ) :
+    (diagOpMax lam).spectrum = _root_.closure (Set.range (fun k => (lam k : ℂ))) :=
+  Set.Subset.antisymm (diagOpMax_spectrum_subset lam)
+    (diagOpMax_closure_range_subset_spectrum lam)
+
+/-- **The full spectrum of the self-adjoint number operator** `σ(N_max) = closure ℕ`
+(the closure of the occupation numbers in `ℂ`). Axiom-free. -/
+theorem numberOperatorMax_spectrum :
+    numberOperatorMax.spectrum = _root_.closure (Set.range (fun n : ℕ => (n : ℂ))) := by
+  have h : numberOperatorMax.spectrum = (diagOpMax (fun n => (n : ℝ))).spectrum := rfl
+  rw [h, diagOpMax_spectrum]
+  simp only [Complex.ofReal_natCast]
+
 end UnboundedOperator
 
 end PhysProof
@@ -546,6 +652,13 @@ assert_no_sorry UnboundedOperator.diagOpMax_pointSpectrum
 assert_no_sorry UnboundedOperator.diagOpMax_closure_range_subset_spectrum
 assert_no_sorry UnboundedOperator.mulℓ2_memℓp
 assert_no_sorry UnboundedOperator.mulℓ2
+assert_no_sorry UnboundedOperator.diagResolvent
+assert_no_sorry UnboundedOperator.diagResolvent_mem
+assert_no_sorry UnboundedOperator.diagResolvent_shiftByScalar
+assert_no_sorry UnboundedOperator.diagOpMax_mem_resolventSet
+assert_no_sorry UnboundedOperator.diagOpMax_spectrum_subset
+assert_no_sorry UnboundedOperator.diagOpMax_spectrum
+assert_no_sorry UnboundedOperator.numberOperatorMax_spectrum
 assert_no_sorry UnboundedOperator.numberOperatorMax
 assert_no_sorry UnboundedOperator.numberOperatorMax_isSelfAdjoint
 assert_no_sorry UnboundedOperator.numberOperatorMax_pointSpectrum
