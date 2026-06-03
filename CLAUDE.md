@@ -282,7 +282,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-03T09:48:09-06:00 -->
+<!-- Last updated: 2026-06-03T09:57:02-06:00 -->
 
 ## Current Project State
 
@@ -312,12 +312,13 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       603 sessions
+       604 sessions
 
 ### Next Priority
-- **Transport to `BoseFockSpace`** once the `Sym[ℂ]^n` sector norms land: the
-  physically-anchored Fock number operator inherits this exact spectral theory.
-- **The abstract Hilbert-basis multiplication operator** (carry-forward #6): `mulℓ2`
-  and the resolvent generalize from `ℓ²(ℕ)` to any separable Hilbert space with an
-  orthonormal basis.
-- These are genuinely separate builds; the diagonal/number-operator arc is done.
+- **The abstract Hilbert-basis multiplication operator** (carry-forward #6): lift
+  `diagOp`/`D_max`/`mulℓ2`/the resolvent from `ℓ²(ℕ)` to any separable Hilbert space
+  with an orthonormal basis — the form a general gapped self-adjoint operator takes.
+- **Transport to `BoseFockSpace`** once the `Sym[ℂ]^n` sector norms land.
+- These are fresh, separate builds; the diagonal/number-operator arc (s588→s604) is
+  complete: a worked self-adjoint operator with a proved spectral gap, the
+  mass-gap shap
