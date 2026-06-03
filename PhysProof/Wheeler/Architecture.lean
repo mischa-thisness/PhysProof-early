@@ -143,9 +143,9 @@ the independence of `parallelRun_iterate` provably breaks, and the structural
 home of the "no global clock" / asynchronous picture (cf. metaphor 35, treated in
 `Reversibility.lean`).
 
-This is `structuralOnly`: it *defines* the network notion. The nonvacuous
-theorems about it (e.g. confluence under commuting local updates) are genuine
-research, not asserted here. -/
+This structure *defines* the network notion; the genuine content — confluence
+under commuting local updates — is proved in `asyncStep_comm` below (s589), which
+is why metaphor 5 is classified `hasKernel`, not `structuralOnly`. -/
 structure NetworkMachine {ι : Type*} (S : ι → Type*) where
   /-- The adjacency relation between nodes. -/
   adj : ι → ι → Prop
@@ -168,6 +168,71 @@ def NetworkMachine.ofParallel {ι : Type*} {S : ι → Type*}
 theorem ofParallel_globalStep {ι : Type*} {S : ι → Type*} (f : ∀ i, S i → S i) :
     (NetworkMachine.ofParallel f).globalStep = parallelRun f := rfl
 
+/-! ### Confluence of a network machine under local updates (metaphor 5)
+
+The `NetworkMachine` docstring above promised "confluence under commuting local
+updates" as *genuine research, not asserted here*. The following lemmas deliver
+it: a local network computer is schedule-independent (deterministic) despite
+having no global clock. -/
+
+/-- One **asynchronous** single-node step: update only node `i`, leaving every
+other node fixed. The no-global-clock counterpart of `globalStep`, which fires
+all nodes at once. -/
+def NetworkMachine.asyncStep {ι : Type*} {S : ι → Type*} [DecidableEq ι]
+    (M : NetworkMachine S) (i : ι) : (∀ j, S j) → (∀ j, S j) :=
+  fun s => Function.update s i (M.update i s)
+
+/-- A network has **local updates** if each node's update reads only that node's
+own state — `M.update i` depends on the configuration only through coordinate
+`i`. This is the structural condition under which asynchrony introduces no
+nondeterminism. -/
+def NetworkMachine.LocalUpdates {ι : Type*} {S : ι → Type*}
+    (M : NetworkMachine S) : Prop :=
+  ∀ (i : ι) (s t : ∀ j, S j), s i = t i → M.update i s = M.update i t
+
+/-- The independent-parallel network has local updates — so the `LocalUpdates`
+hypothesis of `asyncStep_comm` is genuinely inhabited, not vacuous. -/
+theorem NetworkMachine.ofParallel_localUpdates {ι : Type*} {S : ι → Type*}
+    (f : ∀ i, S i → S i) : (NetworkMachine.ofParallel f).LocalUpdates := by
+  intro i s t hst
+  change f i (s i) = f i (t i)
+  rw [hst]
+
+/-- **Local confluence of a network machine (metaphor 5) — the diamond property.**
+When the updates are local (`LocalUpdates`), the asynchronous single-node steps
+at any two *distinct* nodes **commute**:
+
+    asyncStep i ∘ asyncStep j  =  asyncStep j ∘ asyncStep i      (i ≠ j).
+
+The result of an asynchronous local network is therefore independent of the order
+in which non-coincident nodes fire — the precise, non-vacuous sense in which a
+*local* network computer is deterministic despite having "no global clock." This
+is the genuine theorem the `NetworkMachine` docstring promised. Locality is
+essential: a node reading a neighbour could otherwise see whether that neighbour
+had already fired, and the order would matter. -/
+theorem NetworkMachine.asyncStep_comm {ι : Type*} {S : ι → Type*} [DecidableEq ι]
+    (M : NetworkMachine S) (hM : M.LocalUpdates) {i j : ι} (hij : i ≠ j)
+    (s : ∀ k, S k) :
+    M.asyncStep i (M.asyncStep j s) = M.asyncStep j (M.asyncStep i s) := by
+  simp only [NetworkMachine.asyncStep]
+  -- i's update is blind to j's freshly-written value (locality + i ≠ j), and vice versa
+  have hi : M.update i (Function.update s j (M.update j s)) = M.update i s :=
+    hM i _ s (Function.update_of_ne hij (M.update j s) s)
+  have hj : M.update j (Function.update s i (M.update i s)) = M.update j s :=
+    hM j _ s (Function.update_of_ne hij.symm (M.update i s) s)
+  rw [hi, hj]
+  exact (Function.update_comm hij (M.update i s) (M.update j s) s).symm
+
+/-- **Corollary — independent-parallel networks are unconditionally confluent.**
+For `ofParallel f`, every pair of distinct nodes' async steps commute with no
+side condition (independence is automatic). The hypothesis-free witness that
+`asyncStep_comm` is non-vacuous. -/
+theorem NetworkMachine.ofParallel_asyncStep_comm {ι : Type*} {S : ι → Type*}
+    [DecidableEq ι] (f : ∀ i, S i → S i) {i j : ι} (hij : i ≠ j) (s : ∀ k, S k) :
+    (NetworkMachine.ofParallel f).asyncStep i ((NetworkMachine.ofParallel f).asyncStep j s)
+      = (NetworkMachine.ofParallel f).asyncStep j ((NetworkMachine.ofParallel f).asyncStep i s) :=
+  NetworkMachine.asyncStep_comm _ (NetworkMachine.ofParallel_localUpdates f) hij s
+
 #check @serialRun_add
 #check @parallelRun_iterate
 #check @homogeneous_array_card
@@ -179,6 +244,15 @@ example : serialRun (fun n : ℕ => n + 1) 3 0 = 3 := by decide
 example (n : ℕ) : Fintype.card (Fin n → Bool) = 2 ^ n := by
   simpa using homogeneous_array_card (S := Bool) n
 
+-- A concrete independent 2-node toggle network is confluent: the two nodes'
+-- asynchronous flips commute for every starting configuration.
+example (s : Fin 2 → Bool) :
+    (NetworkMachine.ofParallel (fun _ : Fin 2 => (! ·))).asyncStep 0
+        ((NetworkMachine.ofParallel (fun _ : Fin 2 => (! ·))).asyncStep 1 s)
+      = (NetworkMachine.ofParallel (fun _ : Fin 2 => (! ·))).asyncStep 1
+        ((NetworkMachine.ofParallel (fun _ : Fin 2 => (! ·))).asyncStep 0 s) :=
+  NetworkMachine.ofParallel_asyncStep_comm _ (by decide) s
+
 end PhysProof.Wheeler
 
 -- ============================================================
@@ -189,5 +263,8 @@ assert_pure_kernel serialRun_add
 assert_pure_kernel parallelRun_iterate
 assert_pure_kernel homogeneous_array_card
 assert_pure_kernel heterogeneous_array_card
+assert_pure_kernel NetworkMachine.ofParallel_localUpdates
+assert_pure_kernel NetworkMachine.asyncStep_comm
+assert_pure_kernel NetworkMachine.ofParallel_asyncStep_comm
 end PhysProof.Wheeler
 -- ============================================================

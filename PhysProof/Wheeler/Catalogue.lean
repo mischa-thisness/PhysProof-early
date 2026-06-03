@@ -6,7 +6,7 @@ difficulty: medium
 blocks:
 blockedBy: wheeler_basic, wheeler_architecture, wheeler_inforeduction, wheeler_discreteness, wheeler_reversibility, wheeler_thermodynamics, wheeler_simulation
 desc: The capstone of the Wheeler subtree. classifyMetaphor assigns every one of Wheeler's 48 metaphors an honest FormalStatus (hasKernel / reuseCited / structuralOnly / philosophical), and classifyMetaphor_uses_all_buckets proves the classification is surjective — all four honesty buckets are genuinely non-empty across the 48, so the subtree is neither all-theorem triumphalism nor all-prose hand-waving. Also carries the reused recursion semigroup (metaphors 32/33) and structural Memory / AdminHierarchy carriers (27/41/44/45). Mirrors the RevElephantTaxonomy "tautology of construction" honesty framing.
-relevance: This file is where the honest-count discipline meets Wheeler's list. The classification is a curatorial judgment, not a theorem; its load-bearing content is the per-metaphor anchors. The omnibus proves the non-degeneracy claim that actually matters: across 48 metaphors we found genuine kernels (16), reusable existing theorems (9), honest structural carriers (12), and frankly philosophical entries with no tractable formal core (11) — and we did not pretend any was something it is not.
+relevance: This file is where the honest-count discipline meets Wheeler's list. The classification is a curatorial judgment, not a theorem; its load-bearing content is the per-metaphor anchors. The omnibus proves the non-degeneracy claim that actually matters: across 48 metaphors we found genuine kernels (17), reusable existing theorems (9), honest structural carriers (11), and frankly philosophical entries with no tractable formal core (11) — and we did not pretend any was something it is not.
 ref: Wheeler (c.1980) all 48 metaphors; session-247 honest-count framework; RevElephantTaxonomy pattern
 links:
   - Honest-count framework (witness depth) | docs/WITNESS-DEPTH.md | doc
@@ -34,12 +34,13 @@ This capstone does two things.
 **(1) It classifies every metaphor.** `classifyMetaphor : MetaphorId → FormalStatus`
 assigns each of Wheeler's 48 entries one of four honest statuses:
 
-* `hasKernel` (16 metaphors) — a genuine new sorry-free theorem in this subtree
+* `hasKernel` (17 metaphors) — a genuine new sorry-free theorem in this subtree
   (e.g. 46 → `finitism_eventual_periodicity`, 16 → `finite_reversible_trichotomy`,
+  5 → `NetworkMachine.asyncStep_comm`,
   7 → `wheeler_finite_energy_bounds_orthogonalization_time`);
 * `reuseCited` (9) — an existing sorry-free PhysProof theorem captures it (e.g. 28 →
   `reversible_CA_information_conservation`, 23/47 → Landauer/Bekenstein);
-* `structuralOnly` (12) — an honest carrier `def`/`structure`, no theorem (e.g. 18 →
+* `structuralOnly` (11) — an honest carrier `def`/`structure`, no theorem (e.g. 18 →
   `SelfModel`, 44/45 → `AdminHierarchy`);
 * `philosophical` (11) — no tractable formal core; prose only (e.g. 26, 43 mind;
   39, 48 process).
@@ -119,7 +120,7 @@ def classifyMetaphor (i : MetaphorId) : FormalStatus :=
   | 1  => .hasKernel       -- 2  parallel array             → parallelRun_iterate
   | 2  => .reuseCited      -- 3  completely parallel        → parallelRun
   | 3  => .structuralOnly  -- 4  hybrid serial+parallel     → (carrier)
-  | 4  => .structuralOnly  -- 5  hierarchy / network        → NetworkMachine
+  | 4  => .hasKernel       -- 5  hierarchy / network        → NetworkMachine.asyncStep_comm
   | 5  => .hasKernel       -- 6  finite/infinite set        → homogeneous_array_card
   | 6  => .hasKernel       -- 7  infinite power (refuted)   → wheeler_finite_energy_bounds…
   -- Cluster B — reduction to info / logic / math
