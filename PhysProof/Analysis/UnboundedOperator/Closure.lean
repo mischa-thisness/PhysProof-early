@@ -30,6 +30,7 @@ closure of `T`'s graph), `closure_isClosed` (`T̄` is a closed operator), and
   closable operators, the closure `T̄`).
 -/
 import PhysProof.Analysis.UnboundedOperator.Basic
+import PhysProof.Analysis.UnboundedOperator.Adjoint
 import Mathlib.LinearAlgebra.LinearPMap
 import Mathlib.Topology.Algebra.Module.Basic
 
@@ -127,6 +128,53 @@ lemma closure_isExtension {T : UnboundedOperator H} (hT : T.IsClosable) :
   rw [UnboundedOperator.IsExtensionOf, closure_graph hT]
   exact subset_closure
 
+/-! ### Minimality, closability-from-extension, idempotence, and the link to
+essential self-adjointness -/
+
+/-- A graph contains no nonzero vertical pair over the origin: `(0, y)` in a graph
+forces `y = 0` (graphs are single-valued and linear). -/
+lemma graph_zero_snd {S : UnboundedOperator H} {y : H}
+    (h : ((0 : H), y) ∈ S.graph) : y = 0 := by
+  obtain ⟨x, hx⟩ := h
+  have hx1 : (↑x : H) = 0 := congrArg Prod.fst hx
+  have hx2 : S.toFun x = y := congrArg Prod.snd hx
+  rw [← hx2, Submodule.coe_eq_zero.mp hx1, map_zero]
+
+/-- **A closed extension certifies closability.** If a *closed* operator `S`
+extends `T`, then `T` is closable — its closed graph is single-valued because it
+sits inside the (single-valued) graph of `S`. -/
+lemma isClosable_of_closed_extension {T S : UnboundedOperator H}
+    (hSc : S.IsClosed) (hSe : S.IsExtensionOf T) : T.IsClosable := by
+  intro y hy
+  have hmem : ((0 : H), y) ∈ (S.graph : Set (H × H)) := closure_minimal hSe hSc hy
+  exact graph_zero_snd (SetLike.mem_coe.mp hmem)
+
+/-- **The closure is the smallest closed extension.** Any closed operator `S` that
+extends `T` also extends `T̄` — `T̄` is the minimal closed extension. -/
+lemma closure_isMinimal {T S : UnboundedOperator H}
+    (hSc : S.IsClosed) (hSe : S.IsExtensionOf T) : S.IsExtensionOf (closure T) := by
+  rw [UnboundedOperator.IsExtensionOf,
+    closure_graph (isClosable_of_closed_extension hSc hSe)]
+  exact closure_minimal hSe hSc
+
+/-- **The closure is idempotent (at the level of graphs).** A closed operator is
+its own closure, so closing twice is closing once. -/
+lemma closure_idempotent_graph {T : UnboundedOperator H} (hT : T.IsClosable) :
+    ((closure (closure T)).graph : Set (H × H)) = ((closure T).graph : Set (H × H)) := by
+  rw [closure_graph (closure_isClosed hT).isClosable]
+  exact (closure_isClosed hT).closure_eq
+
+/-- **If the closure is self-adjoint, `T` is essentially self-adjoint** — the
+practically useful direction (one builds `T` on a convenient symmetric core and
+shows `T̄` is self-adjoint). The concrete `closure T` of s591 serves as the
+witness `T_bar` in the abstract `IsEssSelfAdjoint` definition: it is closed
+(`closure_isClosed`), extends `T` (`closure_isExtension`), is the minimal such
+(`closure_isMinimal`), and — by hypothesis — self-adjoint. -/
+theorem isEssSelfAdjoint_of_closure_isSelfAdjoint {T : UnboundedOperator H}
+    (hT : T.IsClosable) (hsa : (closure T).IsSelfAdjoint) : T.IsEssSelfAdjoint :=
+  ⟨closure T, closure_isClosed hT, closure_isExtension hT,
+    fun _ hSc hSe => closure_isMinimal hSc hSe, hsa⟩
+
 end UnboundedOperator
 
 end PhysProof
@@ -143,5 +191,10 @@ assert_no_sorry UnboundedOperator.closure
 assert_no_sorry UnboundedOperator.closure_graph
 assert_no_sorry UnboundedOperator.closure_isClosed
 assert_no_sorry UnboundedOperator.closure_isExtension
+assert_no_sorry UnboundedOperator.graph_zero_snd
+assert_no_sorry UnboundedOperator.isClosable_of_closed_extension
+assert_no_sorry UnboundedOperator.closure_isMinimal
+assert_no_sorry UnboundedOperator.closure_idempotent_graph
+assert_no_sorry UnboundedOperator.isEssSelfAdjoint_of_closure_isSelfAdjoint
 end PhysProof
 -- ============================================================
