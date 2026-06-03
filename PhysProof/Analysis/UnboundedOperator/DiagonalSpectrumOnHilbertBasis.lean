@@ -169,6 +169,94 @@ theorem mulLp_spectrum (c : ι → ℂ) (M : ℝ) (hM : ∀ i, ‖c i‖ ≤ M) 
 -- Inline tests (CLAUDE.md §Test inline).
 #check @mulLp_spectrum
 
+/-! ### Transport to the abstract diagonal operator via conjugation by `b.repr` -/
+
+section Conjugation
+
+variable {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X]
+  [NormedAddCommGroup Y] [NormedSpace ℂ Y]
+
+/-- **Conjugation by a continuous linear equiv preserves units (one direction).** If
+`B : Y →L Y` is a unit, so is its conjugate `e.symm ∘ B ∘ e : X →L X` — the conjugate of
+the inverse is the inverse of the conjugate. -/
+lemma isUnit_conj_of (e : X ≃L[ℂ] Y) {B : Y →L[ℂ] Y} (h : IsUnit B) :
+    IsUnit ((e.symm : Y →L[ℂ] X).comp (B.comp (e : X →L[ℂ] Y))) := by
+  obtain ⟨u, rfl⟩ := h
+  refine ⟨⟨(e.symm : Y →L[ℂ] X).comp (((u : (Y →L[ℂ] Y)ˣ) : Y →L[ℂ] Y).comp (e : X →L[ℂ] Y)),
+           (e.symm : Y →L[ℂ] X).comp
+             (((u⁻¹ : (Y →L[ℂ] Y)ˣ) : Y →L[ℂ] Y).comp (e : X →L[ℂ] Y)), ?_, ?_⟩, rfl⟩
+  · apply ContinuousLinearMap.ext; intro x
+    simp only [ContinuousLinearMap.mul_apply, ContinuousLinearMap.comp_apply,
+      ContinuousLinearMap.one_apply, ContinuousLinearEquiv.coe_coe,
+      ContinuousLinearEquiv.apply_symm_apply]
+    rw [← ContinuousLinearMap.mul_apply, Units.mul_inv, ContinuousLinearMap.one_apply,
+      ContinuousLinearEquiv.symm_apply_apply]
+  · apply ContinuousLinearMap.ext; intro x
+    simp only [ContinuousLinearMap.mul_apply, ContinuousLinearMap.comp_apply,
+      ContinuousLinearMap.one_apply, ContinuousLinearEquiv.coe_coe,
+      ContinuousLinearEquiv.apply_symm_apply]
+    rw [← ContinuousLinearMap.mul_apply, Units.inv_mul, ContinuousLinearMap.one_apply,
+      ContinuousLinearEquiv.symm_apply_apply]
+
+/-- Conjugating back by `e` recovers `B` from `e.symm ∘ B ∘ e`. -/
+lemma comp_conj_comp_symm (e : X ≃L[ℂ] Y) (B : Y →L[ℂ] Y) :
+    (e : X →L[ℂ] Y).comp
+      (((e.symm : Y →L[ℂ] X).comp (B.comp (e : X →L[ℂ] Y))).comp (e.symm : Y →L[ℂ] X)) = B := by
+  apply ContinuousLinearMap.ext; intro y
+  simp only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
+    ContinuousLinearEquiv.apply_symm_apply]
+
+/-- **Conjugation by a continuous linear equiv preserves units (iff).** -/
+lemma isUnit_conjL (e : X ≃L[ℂ] Y) (B : Y →L[ℂ] Y) :
+    IsUnit ((e.symm : Y →L[ℂ] X).comp (B.comp (e : X →L[ℂ] Y))) ↔ IsUnit B := by
+  refine ⟨fun h => ?_, isUnit_conj_of e⟩
+  simpa only [ContinuousLinearEquiv.symm_symm, comp_conj_comp_symm]
+    using isUnit_conj_of e.symm h
+
+/-- The shift conjugates: `z·1 - (e.symm ∘ A ∘ e) = e.symm ∘ (z·1 - A) ∘ e`, because the
+scalar `z·1` is fixed by conjugation (`e.symm ∘ (z·1) ∘ e = z·1`). -/
+lemma algebraMap_sub_conj (e : X ≃L[ℂ] Y) (A : Y →L[ℂ] Y) (z : ℂ) :
+    algebraMap ℂ (X →L[ℂ] X) z - (e.symm : Y →L[ℂ] X).comp (A.comp (e : X →L[ℂ] Y))
+      = (e.symm : Y →L[ℂ] X).comp
+          ((algebraMap ℂ (Y →L[ℂ] Y) z - A).comp (e : X →L[ℂ] Y)) := by
+  apply ContinuousLinearMap.ext; intro x
+  simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.comp_apply,
+    ContinuousLinearMap.algebraMap_apply, ContinuousLinearEquiv.coe_coe, map_sub, map_smul,
+    ContinuousLinearEquiv.symm_apply_apply]
+
+/-- **Spectrum is invariant under conjugation by a continuous linear equiv.**
+`σ(e.symm ∘ A ∘ e) = σ(A)`. Mathlib carries `LinearEquiv.conj` only on bare `Module.End`;
+this is the (elementary) `ContinuousLinearMap`-algebra version, the lever the abstract
+diagonal operator's spectrum transport needs. -/
+theorem spectrum_conjL (e : X ≃L[ℂ] Y) (A : Y →L[ℂ] Y) :
+    spectrum ℂ ((e.symm : Y →L[ℂ] X).comp (A.comp (e : X →L[ℂ] Y))) = spectrum ℂ A := by
+  ext z
+  simp only [spectrum.mem_iff]
+  rw [algebraMap_sub_conj e A z, not_iff_not]
+  exact isUnit_conjL e (algebraMap ℂ (Y →L[ℂ] Y) z - A)
+
+end Conjugation
+
+/-- **The spectrum of the abstract diagonal operator** `σ(diagOnBasis b c M hM) = closure
+(Set.range c)`. Transports `mulLp_spectrum` across the isometric isomorphism `b.repr` by
+conjugation — the coordinate-free statement of a bounded diagonal operator's spectrum on
+any Hilbert space with an orthonormal basis. Closes the s605 deferral. Axiom-clean. -/
+theorem diagOnBasis_spectrum {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    (b : HilbertBasis ι ℂ H) (c : ι → ℂ) (M : ℝ) (hM : ∀ i, ‖c i‖ ≤ M) :
+    spectrum ℂ (diagOnBasis b c M hM) = closure (Set.range c) := by
+  have hconj : diagOnBasis b c M hM
+      = (b.repr.toContinuousLinearEquiv.symm : (lp (fun _ : ι => ℂ) 2) →L[ℂ] H).comp
+          ((mulLp (E := fun _ : ι => ℂ) c M hM).comp
+            (b.repr.toContinuousLinearEquiv : H →L[ℂ] (lp (fun _ : ι => ℂ) 2))) := by
+    apply ContinuousLinearMap.ext; intro x
+    rw [diagOnBasis_apply]
+    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
+      LinearIsometryEquiv.coe_toContinuousLinearEquiv,
+      LinearIsometryEquiv.coe_symm_toContinuousLinearEquiv]
+  rw [hconj, spectrum_conjL, mulLp_spectrum]
+
+#check @diagOnBasis_spectrum
+
 end UnboundedOperator
 
 end PhysProof
@@ -183,5 +271,9 @@ assert_no_sorry UnboundedOperator.mulLp_symbol_mem_spectrum
 assert_no_sorry UnboundedOperator.mulLp_closure_range_subset_spectrum
 assert_no_sorry UnboundedOperator.mulLp_spectrum_subset
 assert_no_sorry UnboundedOperator.mulLp_spectrum
+assert_no_sorry UnboundedOperator.isUnit_conj_of
+assert_no_sorry UnboundedOperator.isUnit_conjL
+assert_no_sorry UnboundedOperator.spectrum_conjL
+assert_no_sorry UnboundedOperator.diagOnBasis_spectrum
 end PhysProof
 -- ============================================================
