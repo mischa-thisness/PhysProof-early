@@ -334,6 +334,7 @@ import PhysProof.Physics.QFT.Axioms.CPTTheorem
 import PhysProof.Analysis.UnboundedOperator.AnalyticVector
 import PhysProof.Analysis.UnboundedOperator.DiagonalOperator
 import PhysProof.Analysis.UnboundedOperator.DiagonalOperatorSpectrum
+import PhysProof.Analysis.UnboundedOperator.Closure
 import PhysProof.Interactive.Explore
 
 -- Run PhysProof linters across all imported modules.
