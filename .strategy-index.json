@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-03T08:58:33.566460",
+  "generated": "2026-06-03T09:10:35.885380",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -18536,6 +18536,36 @@
       "session": 599,
       "heading": "Proof patterns discovered",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked:** the project's `Spectrum.lean` already had every piece \u2014",
+      "session": 600,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Spectrum.lean"
+      ]
+    },
+    {
+      "description": "**Didn't (two fixes, both name/elaboration):** (1) the recurring `closure`",
+      "session": 600,
+      "heading": "What worked",
+      "sorry_refs": [
+        "closure"
+      ]
+    },
+    {
+      "description": "**The spectrum's lower bound is point-spectrum + closedness.** `\u03c3\u209a \u2286 \u03c3` (from the",
+      "session": 600,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "\u03c3\u209a \u2286 \u03c3"
+      ]
+    },
+    {
+      "description": "*upper* bound is where the resolvent does its work.",
+      "session": 600,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -21150,6 +21180,11 @@
       "type": "strategy",
       "context": "session_599",
       "description": "session 599: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_600",
+      "description": "session 600: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -25551,10 +25586,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2618,
+    "journal_insights": 2622,
     "successful_attempts": 305,
     "failed_attempts": 34,
-    "activity_events": 47,
+    "activity_events": 48,
     "effectiveness_scored": 292
   },
   "by_module": {

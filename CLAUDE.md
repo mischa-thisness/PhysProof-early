@@ -282,7 +282,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-03T08:58:57-06:00 -->
+<!-- Last updated: 2026-06-03T09:10:59-06:00 -->
 
 ## Current Project State
 
@@ -312,13 +312,12 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       599 sessions
+       600 sessions
 
 ### Next Priority
-- **The continuous spectrum / full spectrum** `σ(N_max) = ℕ` (closed, so `= ℕ`): the
-  bounded resolvent `(N_max − z)⁻¹ = diag(1/(n − z))` for `z ∉ ℕ`, the one remaining
-  multi-iteration build. The surjectivity is clean (`n xₙ = yₙ + z xₙ ∈ ℓ²`); the
-  vehicle is a bounded multiplication operator on `ℓ²` by the bounded sequence
-  `1/(n − z)` (bound `1/dist(z, ℕ)`, positive by `infDist_pos_iff_notMem_closure`).
-- The Fock-space number operator (`BoseFockSpace`) once the `Sym[ℂ]^n` sector norms
- 
+- **The bounded resolvent** → `σ(D_max) ⊆ closure{λₖ}`, completing `σ(D_max) =
+  closure{λₖ}` and `σ(N_max) = ℕ`. A focused 1–2 iteration build: (i) the bounded
+  multiplication operator `mulℓ²(c)` for bounded `c` (a `ContinuousLinearMap`, norm
+  `≤ sup‖c‖`, via `lp.norm_mono`); (ii) instantiate at `c = 1/(λₖ − z)`
+  (bound `1/infDist(z, closure{λₖ})`, positive by `infDist_pos_iff_notMem_closure`);
+  (iii) verify it inverts `D_max − z` and package `z ∈ resolventSet`.
