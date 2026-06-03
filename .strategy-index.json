@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-02T21:42:50.351757",
+  "generated": "2026-06-03T06:33:23.610408",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -18137,6 +18137,63 @@
       "session": 587,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked:** recon-before-build, again. A 3-agent read-only recon fan-out",
+      "session": 588,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked:** the recon's gap-statement strengthening \u2014 adding `z.im = 0`",
+      "session": 588,
+      "heading": "What worked",
+      "sorry_refs": [
+        "z.im = 0"
+      ]
+    },
+    {
+      "description": "**Didn't (first pass):** three build errors, all mechanical \u2014 (a) a `show`",
+      "session": 588,
+      "heading": "What worked",
+      "sorry_refs": [
+        "show"
+      ]
+    },
+    {
+      "description": "**Point spectrum on a core vs. full spectrum on the closure.** For an",
+      "session": 588,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The coercion-reduction `have`.** When `\u2191\u27e8v, h\u27e9 : H` (a subtype element",
+      "session": 588,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "have",
+        "\u2191\u27e8v, h\u27e9 : H"
+      ]
+    },
+    {
+      "description": "**Unfold a `def` by `rfl`-equality, not `rw`.** `rw [someDef]` fails on a",
+      "session": 588,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "def",
+        "rfl",
+        "rw",
+        "rw [someDef]"
+      ]
+    },
+    {
+      "description": "*empty* for the un-closed `diagOp`, because `shiftByScalar z` on the",
+      "session": 588,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "diagOp",
+        "shiftByScalar z"
+      ]
     }
   ],
   "successful_strategies": [
@@ -20689,6 +20746,21 @@
       "type": "discovery",
       "context": "48_list_provenance",
       "description": "Provenance bombshell: the famous 'Wheeler 48-list' is NOT a Wheeler paper \u2014 it's an unpublished APS note catalogued to Patrick Gunkel (ideonomy). Real Wheeler anchor: 'The Computer and the Universe' (1982)"
+    },
+    {
+      "type": "strategy",
+      "context": "588",
+      "description": "Objective: continue the unbounded-operator charter arc. Target build: the spectrum of the diagonal/number operator \u2014 eigenvalue equation D\u00b7e_k = \u03bb_k\u00b7e_k (the N|n\u27e9=n|n\u27e9 that the module asserts but never proves), point spectrum, ground state, spectral gap=1. Genuine, axiom-free, directly from diagonal"
+    },
+    {
+      "type": "strategy",
+      "context": "588",
+      "description": "Recon fan-out (3 read-only agents): (1) adversarial statement-verify of \u03c3_p(D)=range(\u03bb), (2) Mathlib lemma scout for lp.single/smul/ext + subtype-nonzero, (3) PhysProof.lean wiring + TestablePrediction scaffold. Then build solo under the lake-build flock."
+    },
+    {
+      "type": "pattern",
+      "context": "588",
+      "description": "Pattern (unbounded-operator spectrum): the point spectrum is well-posed on the OPERATOR CORE (eigenvectors are core elements), but the full spectrum/resolvent requires the operator CLOSURE \u2014 (D\u2212z) on a finite-support core is never surjective. So 'spectrum off the diagonal' = point spectrum; full \u03c3 n"
     }
   ],
   "effectiveness": [
@@ -25075,10 +25147,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2565,
+    "journal_insights": 2572,
     "successful_attempts": 304,
     "failed_attempts": 34,
-    "activity_events": 36,
+    "activity_events": 39,
     "effectiveness_scored": 291
   },
   "by_module": {

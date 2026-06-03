@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-02T20:28:17.486882",
+  "generated": "2026-06-03T06:01:06.954080",
   "stats": {
     "total": 11,
     "total_sorry_tokens": 11,
@@ -47952,6 +47952,286 @@
           "title": "Margolus & Levitin 1998: The maximum speed of dynamical evolution",
           "url": "https://arxiv.org/abs/quant-ph/9710043",
           "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Wheeler/Architecture.lean",
+      "id": "wheeler_architecture",
+      "label": "Wheeler \u2014 Architecture of Computation (1\u20137, 13)",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [
+        "wheeler_catalogue"
+      ],
+      "blockedBy": [
+        "wheeler_basic"
+      ],
+      "desc": "Wheeler metaphors 1\u20137 and 13 \u2014 what KIND of computer. Serial = iterated step function; parallel array = componentwise iteration (independent sub-computers); homogeneous/heterogeneous finite arrays have exact, finite state-counts. Genuine kernels \u2014 serialRun_add, parallelRun_iterate, homogeneous_array_card, heterogeneous_array_card \u2014 plus structural NetworkMachine for the no-global-clock case.",
+      "relevance": "The first cluster of Wheeler's list asks what sort of computer the universe might be \u2014 serial (Turing-tape), parallel array, network, finite or infinite, homogeneous or heterogeneous. The formalizable kernels are the composition/iteration laws of step functions and the cardinality of finite machine arrays. The \"infinite power\" of metaphor 7 is answered not here but in Thermodynamics (finite energy \u21d2 finite operation rate).",
+      "ref": "Wheeler (c.1980) metaphors 1\u20137, 13; von Neumann vs dataflow architectures",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-06-02",
+      "links": [
+        {
+          "title": "Turing machine (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Turing_machine",
+          "type": "wiki"
+        },
+        {
+          "title": "Parallel computing (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Parallel_computing",
+          "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Wheeler/Basic.lean",
+      "id": "wheeler_basic",
+      "label": "Wheeler \u2014 Catalogue Scaffolding",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [
+        "wheeler_catalogue"
+      ],
+      "blockedBy": [],
+      "desc": "Shared scaffolding for the Wheeler \"Universe as a Computer\" subtree \u2014 the FormalStatus honesty-bucket enum, the reading-cluster enum, the 48-entry metaphor index, and the MetaphorEntry carrier. No physics here; this is the spine the per-cluster files and the Catalogue omnibus hang on.",
+      "relevance": "John Wheeler's c.1980 list \"The Universe as a Computer: Possible Meanings of the Metaphor\" enumerates 48 readings of the metaphor. This subtree formalizes the mathematical kernel behind each metaphor that has one, and honestly records (per the project's honest-count discipline) which metaphors have a genuine theorem, which reuse an existing one, which are only structural, and which are philosophical with no tractable formal core.",
+      "ref": "Wheeler (c.1980), \"The Universe as a Computer: Possible Meanings of the Metaphor\"",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-06-02",
+      "links": [
+        {
+          "title": "It from Bit / Information, Physics, Quantum (Wheeler 1989)",
+          "url": "https://en.wikipedia.org/wiki/John_Archibald_Wheeler",
+          "type": "wiki"
+        },
+        {
+          "title": "Digital physics (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Digital_physics",
+          "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Wheeler/Catalogue.lean",
+      "id": "wheeler_catalogue",
+      "label": "Wheeler \u2014 Catalogue & Honest-Count Omnibus (all 48)",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "wheeler_basic",
+        "wheeler_architecture",
+        "wheeler_inforeduction",
+        "wheeler_discreteness",
+        "wheeler_reversibility",
+        "wheeler_thermodynamics",
+        "wheeler_simulation"
+      ],
+      "desc": "The capstone of the Wheeler subtree. classifyMetaphor assigns every one of Wheeler's 48 metaphors an honest FormalStatus (hasKernel / reuseCited / structuralOnly / philosophical), and classifyMetaphor_uses_all_buckets proves the classification is surjective \u2014 all four honesty buckets are genuinely non-empty across the 48, so the subtree is neither all-theorem triumphalism nor all-prose hand-waving. Also carries the reused recursion semigroup (metaphors 32/33) and structural Memory / AdminHierarchy carriers (27/41/44/45). Mirrors the RevElephantTaxonomy \"tautology of construction\" honesty framing.",
+      "relevance": "This file is where the honest-count discipline meets Wheeler's list. The classification is a curatorial judgment, not a theorem; its load-bearing content is the per-metaphor anchors. The omnibus proves the non-degeneracy claim that actually matters: across 48 metaphors we found genuine kernels (16), reusable existing theorems (9), honest structural carriers (12), and frankly philosophical entries with no tractable formal core (11) \u2014 and we did not pretend any was something it is not.",
+      "ref": "Wheeler (c.1980) all 48 metaphors; session-247 honest-count framework; RevElephantTaxonomy pattern",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-06-02",
+      "links": [
+        {
+          "title": "Honest-count framework (witness depth)",
+          "url": "docs/WITNESS-DEPTH.md",
+          "type": "doc"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Wheeler/Discreteness.lean",
+      "id": "wheeler_discreteness",
+      "label": "Wheeler \u2014 Lattice / Cellular Automata / Finitism (14\u201315, 28, 30, 46)",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [
+        "wheeler_catalogue"
+      ],
+      "blockedBy": [
+        "wheeler_basic",
+        "cellular_automata"
+      ],
+      "desc": "Wheeler metaphors 14\u201315, 28, 30, 46 \u2014 digital vs analogue, cellular automata, lattice, \"totally finitistic\". Flagship kernels \u2014 finitism_eventual_periodicity (any map on a finite state space has an eventually-periodic orbit, by pigeonhole; the real content of metaphor 46), finitism_periodic_of_bijective (a reversible finite universe recurs \u2014 discrete Poincar\u00e9 recurrence), digital_approximates_analogue (rationals dense \u21d2 \u03b5-approximation of any analogue value). Reuses CellularAutomata's reversible_CA_information_conservation and replaces the vacuous CA_deterministic with the genuine evolution-structure lemma ca_evolve_globalRule_comm.",
+      "relevance": "Metaphor 46 (\"totally finitistic \u2014 finite everywhere and in every way\") has a precise kernel: a deterministic map on a finite state space cannot avoid revisiting a state \u2014 its orbit is eventually periodic \u2014 and if the dynamics is reversible the orbit is purely periodic (the discrete analogue of Poincar\u00e9 recurrence). Metaphor 28/30 (cellular automaton / lattice) reuse the existing CA module; metaphor 15 (analogue self-similarity) is met by digital approximation density.",
+      "ref": "Wheeler metaphors 14\u201315, 28, 30, 46; Zuse \"Rechnender Raum\"; Poincar\u00e9 recurrence",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-06-02",
+      "links": [
+        {
+          "title": "Cellular automaton (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Cellular_automaton",
+          "type": "wiki"
+        },
+        {
+          "title": "Poincar\u00e9 recurrence theorem (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Poincar%C3%A9_recurrence_theorem",
+          "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Wheeler/InformationReduction.lean",
+      "id": "wheeler_inforeduction",
+      "label": "Wheeler \u2014 Reduction to Information / Logic / Math (8\u20139, 24\u201325, 34)",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [
+        "wheeler_catalogue"
+      ],
+      "blockedBy": [
+        "wheeler_basic"
+      ],
+      "desc": "Wheeler metaphors 8\u20139, 24\u201325, 34 \u2014 \"it from bit\", physics as Boolean logic, information \u21d4 computation. Genuine kernels \u2014 nand_functional_completeness (NAND alone generates NOT/AND/OR, by decide) and infoComputationEquiv (n bits \u2243 one of 2^n computational selections, an explicit bijection). The honest finite shadow of \"reduce everything to logic / to information\".",
+      "relevance": "Metaphor 25 says the universe may reduce to Boolean logic; the formalizable kernel is functional completeness \u2014 one connective (NAND) suffices to express every Boolean function. Metaphor 34 says information and computation may be \"fundamentally indistinguishable\"; the honest finite kernel is a bijection between bit-strings (information) and computational selectors (Fin 2^n). Neither establishes the physical reduction.",
+      "ref": "Wheeler \"It from Bit\" (1990); Sheffer 1913 (NAND completeness); metaphors 8\u20139, 24\u201325, 34",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-06-02",
+      "links": [
+        {
+          "title": "Sheffer stroke / NAND (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Sheffer_stroke",
+          "type": "wiki"
+        },
+        {
+          "title": "Functional completeness (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Functional_completeness",
+          "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Wheeler/Reversibility.lean",
+      "id": "wheeler_reversibility",
+      "label": "Wheeler \u2014 Mechanism / Determinism / Reversibility (16, 22, 35, 36)",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [
+        "wheeler_catalogue"
+      ],
+      "blockedBy": [
+        "wheeler_basic",
+        "reversible_computation"
+      ],
+      "desc": "Wheeler metaphors 16, 22, 35, 36 \u2014 mechanism / determinism / clock-synchrony / asynchrony / statistical indeterminism. Flagship kernel finite_reversible_trichotomy (on a finite state space injective \u27fa surjective \u27fa bijective \u2014 the discrete shadow of unitarity/Liouville: reversibility forces full invertibility). Reuses the Fredkin/Toffoli gate bijectivity from ReversibleComputation. Structural carriers for asynchronous update (35) and nondeterministic relations (36), with genuine small lemmas.",
+      "relevance": "Metaphor 16 calls the universe \"deterministic, reversible, \u2026\"; the formalizable kernel is that on a finite state space a reversible (injective) map is automatically bijective \u2014 no information is lost AND every state is reachable. Metaphor 22 (synchronous clock) is the parallel/global step; metaphor 35 (asynchronous) updates one node at a time; metaphor 36 (statistical/indeterministic) is the non-functional case of a transition relation.",
+      "ref": "Wheeler metaphors 16, 22, 35, 36; Fredkin-Toffoli \"Conservative Logic\" (1982)",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-06-02",
+      "links": [
+        {
+          "title": "Reversible computing (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Reversible_computing",
+          "type": "wiki"
+        },
+        {
+          "title": "Bijection / pigeonhole on finite sets",
+          "url": "https://en.wikipedia.org/wiki/Pigeonhole_principle",
+          "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Wheeler/Simulation.lean",
+      "id": "wheeler_simulation",
+      "label": "Wheeler \u2014 Programmability / Simulation / Self-Model / Mind (10,12,17\u201320,26,29,38,39,43)",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [
+        "wheeler_catalogue"
+      ],
+      "blockedBy": [
+        "wheeler_basic"
+      ],
+      "desc": "Wheeler metaphors 10,12,17,18,19,20,26,29,38,39,43 \u2014 programmability, simulation, self-models, illusion, mind. Genuine kernels \u2014 simulation_preserves_orbits (a one-step semiconjugacy commutes with all steps, so a faithful simulation reproduces the whole dynamics) and simulation_exists_injective_encoding (any countable / finitely-describable system has a faithful state encoding). The frankly philosophical entries (self-model 18, illusion 20/29, participatory/mind 26/43, total reliance 38/39) get honest structural carriers and prose \u2014 NO fabricated theorems.",
+      "relevance": "Metaphor 19 says the universe \"may be simulated by a computer with arbitrarily great accuracy\"; the honest kernel is that a simulation which commutes with one dynamical step commutes with every step (semiconjugacy of iterates), and that countable systems admit faithful encodings. The participatory/mind metaphors (26,43) and self-model (18) have no tractable formal core; we define carriers and cross-reference the AWARENESS predicate rather than manufacture theorems.",
+      "ref": "Wheeler metaphors 10,12,17,18,19,20,26,29,38,39,43; Deutsch 1985 (Church-Turing-Deutsch); Bostrom 2003",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-06-02",
+      "links": [
+        {
+          "title": "Church-Turing-Deutsch principle (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Church%E2%80%93Turing%E2%80%93Deutsch_principle",
+          "type": "wiki"
+        },
+        {
+          "title": "Simulation hypothesis (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Simulation_hypothesis",
+          "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Wheeler/Thermodynamics.lean",
+      "id": "wheeler_thermodynamics",
+      "label": "Wheeler \u2014 Thermodynamic & Holographic Limits (7-refutation, 23, 47)",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [
+        "wheeler_catalogue"
+      ],
+      "blockedBy": [
+        "wheeler_basic",
+        "margolus_levitin_foundations"
+      ],
+      "desc": "Wheeler metaphor 7's \"infinite power / sophistication\" refuted by physics. Genuine kernel wheeler_finite_energy_bounds_orthogonalization_time \u2014 derived from the project's Margolus-Levitin bound, a finite-energy system needs time \u2265 \u03c0\u210f/(2\u27e8E\u27e9) to reach an orthogonal (distinguishable) state, so its operation rate is finite. Honestly carries margolus_levitin_action_lower_bound_axiom (axiom-discharged, not sorry). Landauer's erasure cost (metaphor 23 hierarchy of cost) and the Bekenstein/holographic memory bound (metaphor 47 centralized/bounded) are reuse-cited from ThermoTriangle and BekensteinBousso.",
+      "relevance": "Metaphor 7 imagines a computer of \"infinite \u2026 power, \u2026 sophistication\". Physics says no: the Margolus-Levitin theorem caps the rate of distinct-state transitions at 2\u27e8E\u27e9/(\u03c0\u210f) for finite mean energy, Landauer caps the efficiency of erasure at kT ln 2 per bit, and the Bekenstein/holographic bound caps the memory of a bounded region by its area. The universe-as-computer has finite, calculable resources \u2014 the quantitative core of Lloyd's \"computational capacity of the universe\".",
+      "ref": "Wheeler metaphor 7; Margolus-Levitin (1998); Landauer (1961); Bekenstein (1981); Lloyd (2000, 2002)",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-06-02",
+      "links": [
+        {
+          "title": "Margolus-Levitin theorem (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Margolus%E2%80%93Levitin_theorem",
+          "type": "wiki"
+        },
+        {
+          "title": "Limits of computation (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Limits_of_computation",
+          "type": "wiki"
         }
       ],
       "axiom_count": 0,

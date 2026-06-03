@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-02T20:28:18.535025",
+  "generated": "2026-06-03T06:01:08.127458",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,10 +7,10 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 247,
+    "files_audited": 255,
     "files_with_findings": 8,
-    "files_clean": 239,
-    "integrity_avg": 94
+    "files_clean": 247,
+    "integrity_avg": 95
   },
   "findings": [
     {
@@ -1786,7 +1786,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-06-02"
+      "auditDate": "2026-06-03"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -1890,7 +1890,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-06-02"
+      "auditDate": "2026-06-03"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
@@ -2473,6 +2473,86 @@
       "integrity": 100,
       "findings": 0,
       "contagion": 0
+    },
+    {
+      "file": "PhysProof/Wheeler/Architecture.lean",
+      "id": "wheeler_architecture",
+      "label": "Wheeler \u2014 Architecture of Computation (1\u20137, 13)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-06-02"
+    },
+    {
+      "file": "PhysProof/Wheeler/Basic.lean",
+      "id": "wheeler_basic",
+      "label": "Wheeler \u2014 Catalogue Scaffolding",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-06-02"
+    },
+    {
+      "file": "PhysProof/Wheeler/Catalogue.lean",
+      "id": "wheeler_catalogue",
+      "label": "Wheeler \u2014 Catalogue & Honest-Count Omnibus (all 48)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-06-02"
+    },
+    {
+      "file": "PhysProof/Wheeler/Discreteness.lean",
+      "id": "wheeler_discreteness",
+      "label": "Wheeler \u2014 Lattice / Cellular Automata / Finitism (14\u201315, 28, 30, 46)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-06-02"
+    },
+    {
+      "file": "PhysProof/Wheeler/InformationReduction.lean",
+      "id": "wheeler_inforeduction",
+      "label": "Wheeler \u2014 Reduction to Information / Logic / Math (8\u20139, 24\u201325, 34)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-06-02"
+    },
+    {
+      "file": "PhysProof/Wheeler/Reversibility.lean",
+      "id": "wheeler_reversibility",
+      "label": "Wheeler \u2014 Mechanism / Determinism / Reversibility (16, 22, 35, 36)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-06-02"
+    },
+    {
+      "file": "PhysProof/Wheeler/Simulation.lean",
+      "id": "wheeler_simulation",
+      "label": "Wheeler \u2014 Programmability / Simulation / Self-Model / Mind (10,12,17\u201320,26,29,38,39,43)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-06-02"
+    },
+    {
+      "file": "PhysProof/Wheeler/Thermodynamics.lean",
+      "id": "wheeler_thermodynamics",
+      "label": "Wheeler \u2014 Thermodynamic & Holographic Limits (7-refutation, 23, 47)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-06-02"
     }
   ]
 }

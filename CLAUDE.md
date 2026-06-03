@@ -282,7 +282,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-02T21:43:14-06:00 -->
+<!-- Last updated: 2026-06-03T06:33:47-06:00 -->
 
 ## Current Project State
 
@@ -312,13 +312,13 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       587 sessions
+       588 sessions
 
 ### Next Priority
-- Publish the essay to `/wheeler-universe` (after user confirm); the existing
-  dashboard 48-list modal now links to it and flags the Gunkel provenance.
-- Consider promoting two structural carriers to genuine theorems: `composeAll_append`
-  for the anastomotic-network metaphor (42), and a confluence lemma for `NetworkMachine`
-  under commuting local updates (5).
-- The `OrthogonalizingEvolution` ML axiom is *used* here at a new site (the operation-rate
-  refutation) without being retired — anothe
+- **The Fock number operator** (carry-forward #6): build `N` on `BoseFockSpace`
+  as `n · id` on the `n`-particle sector, then transport these spectrum results
+  (`σₚ(N) = ℕ`, ground state, gap) onto the physically-anchored Fock space. More
+  glue (sector bookkeeping) than the abstract `ℓ²` instance.
+- **The full spectrum via the closure.** Construct `D̄` (self-adjoint via
+  `diagOp_isEssSelfAdjoint`) and the bounded resolvent `(D̄ − z)⁻¹` =
+  diagonal `1/(λₖ − z)` for `z ∉ closure {λₖ}`, yieldi
