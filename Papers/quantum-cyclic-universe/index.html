@@ -48,7 +48,7 @@
   h3::before { content: counter(sec) "." counter(subsec) "  "; color: var(--ink-dim); font-weight: 400; font-style: normal; }
   h3.nonum::before { content: ""; }
   body { counter-reset: sec subsec thm defn prop fig; }
-  h2 { counter-reset: subsec; }
+  h2 { counter-reset: subsec thm defn prop; }
   p { margin: 0 0 14px; text-align: justify; hyphens: auto; orphans: 2; widows: 2; }
   p.first { margin-top: 0; }
   p.drop::first-letter { font-size: 3.2em; float: left; line-height: 0.85; padding: 6px 8px 0 0; font-weight: 500; color: var(--accent); }
@@ -107,7 +107,7 @@
   <h1 class="subtitle">Formalising the quantum cyclic universe: what is proved, what is measured, and what is still a guess</h1>
   <div class="byline">Mischa &nbsp;·&nbsp; <span style="color:var(--ink-dim)">with co-authorship by</span> Claude Opus 4.8 <span style="color:var(--ink-dim)">per</span> <code>Claude.Nature.md</code></div>
   <div class="affil">PhysProof: Physics, Computation, and Information — Formalised. An open-source Lean&nbsp;4 library.</div>
-  <div class="dateline">Version 1 · 2026-06-03 · A reply to Carroll, Diachenko &amp; Dulani, <span style="font-variant:small-caps">arXiv:2605.30405v1</span> · Lean anchors in <code>PhysProof/Physics/Cosmology/CyclicUniverse/</code></div>
+  <div class="dateline">Version 2 · 2026-06-03 · A reply to Carroll, Diachenko &amp; Dulani, <span style="font-variant:small-caps">arXiv:2605.30405v1</span> · v2 adds §4, the attack on the three open problems · Lean anchors in <code>PhysProof/Physics/Cosmology/CyclicUniverse/</code></div>
   <div class="disclaimer">
     <strong>Stance.</strong> This is a <em>balanced, honest</em> companion — not a takedown and not a cheerleader. We machine-check the rigorous mathematical core of the Carroll–Diachenko–Dulani proposal (the periodicity theorem, the exact recurrence of the entropy excursion, the Boltzmann-Brain window) in the Lean&nbsp;4 kernel, with zero <code>sorry</code> and zero custom axioms. We ground the model's cosmological input scales in real measurements. And we are equally explicit about what the paper does <em>not</em> establish — the spacetime interpretation and the origin of commensurability — preserving those as open, exactly as the authors themselves do. Every claim below is tagged <span class="tag proved">proved</span>, <span class="tag measured">measured</span>, or <span class="tag open">open</span>.
   </div>
@@ -115,7 +115,7 @@
 
 <div class="abstract">
   <span class="hdr">Abstract</span>
-  Carroll, Diachenko &amp; Dulani (2026) propose that the universe is a state vector in a <em>finite</em>-dimensional Hilbert space evolving unitarily under a Hamiltonian fixed entirely by its spectrum. Such evolution is recurrent but, generically, never returns exactly. Their central observation: if the energy eigenvalues are <em>commensurable</em> — all integer multiples of one fiducial scale $\omega$ — the evolution becomes <em>exactly periodic</em> with period $T_* = 2\pi/\omega$, and a low-entropy initial condition produces one enormous, regularly-repeating entropy excursion (a crunch/bounce/bang) per cycle, defeating the Boltzmann-Brain problem on a timescale far shorter than the recurrence time. We formalise the rigorous core of this argument in the PhysProof Lean&nbsp;4 library as six modules (1 capstone + 5 supporting), comprising the evolved state, the commensurability predicate, the <strong>periodicity theorem and its converse necessity</strong>, the quantum Boltzmann entropy with its Born normalisation and <strong>exact excursion-recurrence</strong>, the bounce time-symmetry, and the Boltzmann-Brain-avoidance window — all sorry-free and depending only on the three standard logical axioms. We observe that the paper's Hamiltonian is exactly the bounded diagonal operator PhysProof had already built across sessions 588–609 (<code>diagOnBasis</code>), so the proposal slots onto existing scaffolding rather than requiring new machinery. We empirically anchor the model's three input scales — the de Sitter entropy ($\log_{10}S_{\mathrm{dS}}\approx122$), the de Sitter temperature ($\approx10^{-33}$ eV), and the observable-universe entropy ($\log_{10}S\approx104$) — to Planck&nbsp;2018, Gibbons–Hawking, and Egan–Lineweaver, and prove the order hierarchy $S_{\mathrm{dS}}\gg S_{\mathrm{universe}}$ that places the model in its intended regime. We then mark, without softening, the two things the paper leaves open — the de Sitter spacetime map and the unexplained origin of commensurability — which the authors candidly admit ("we have no idea"). The result is a worked example of the PhysProof method: separate the kernel-checkable from the measured from the conjectural, and never let the three blur.
+  Carroll, Diachenko &amp; Dulani (2026) propose that the universe is a state vector in a <em>finite</em>-dimensional Hilbert space evolving unitarily under a Hamiltonian fixed entirely by its spectrum. Such evolution is recurrent but, generically, never returns exactly. Their central observation: if the energy eigenvalues are <em>commensurable</em> — all integer multiples of one fiducial scale $\omega$ — the evolution becomes <em>exactly periodic</em> with period $T_* = 2\pi/\omega$, and a low-entropy initial condition produces one enormous, regularly-repeating entropy excursion (a crunch/bounce/bang) per cycle, defeating the Boltzmann-Brain problem on a timescale far shorter than the recurrence time. We formalise the rigorous core of this argument in the PhysProof Lean&nbsp;4 library as six modules (1 capstone + 5 supporting), comprising the evolved state, the commensurability predicate, the <strong>periodicity theorem and its converse necessity</strong>, the quantum Boltzmann entropy with its Born normalisation and <strong>exact excursion-recurrence</strong>, the bounce time-symmetry, and the Boltzmann-Brain-avoidance window — all sorry-free and depending only on the three standard logical axioms. We observe that the paper's Hamiltonian is exactly the bounded diagonal operator PhysProof had already built across sessions 588–609 (<code>diagOnBasis</code>), so the proposal slots onto existing scaffolding rather than requiring new machinery. We empirically anchor the model's three input scales — the de Sitter entropy ($\log_{10}S_{\mathrm{dS}}\approx122$), the de Sitter temperature ($\approx10^{-33}$ eV), and the observable-universe entropy ($\log_{10}S\approx104$) — to Planck&nbsp;2018, Gibbons–Hawking, and Egan–Lineweaver, and prove the order hierarchy $S_{\mathrm{dS}}\gg S_{\mathrm{universe}}$ that places the model in its intended regime. We then mark, without softening, the two things the paper leaves open — the de Sitter spacetime map and the unexplained origin of commensurability — which the authors candidly admit ("we have no idea"). The result is a worked example of the PhysProof method: separate the kernel-checkable from the measured from the conjectural, and never let the three blur. <strong>Version 2</strong> then mounts a direct attack on the three open problems (§4): commensurable spectra are proved <em>dense</em> (so the commensurability requirement is an artifact of exact equality, not a physical fine-tuning), the Gibbons–Hawking thermodynamic constraints any de Sitter spacetime map must reproduce are formalized (tying the Hilbert dimension to the measured Λ), and the low-entropy initial condition is shown to be the global entropy minimum — the standard Past Hypothesis, not an extra tuning. None of the three irreducible cores is claimed solved; each is reframed from "we have no idea" to a named open core surrounded by kernel-checked structure.
 </div>
 
 <nav class="toc" aria-label="Table of contents">
@@ -124,10 +124,11 @@
     <li><span class="n">1</span><a href="#sec1">The argument, charitably</a></li>
     <li><span class="n">2</span><a href="#sec2">What PhysProof proves</a></li>
     <li><span class="n">3</span><a href="#sec3">What PhysProof qualifies</a></li>
-    <li><span class="n">4</span><a href="#sec4">The diagonal-operator connection</a></li>
-    <li><span class="n">5</span><a href="#sec5">Empirical grounding</a></li>
-    <li><span class="n">6</span><a href="#sec6">The honesty map</a></li>
-    <li><span class="n">7</span><a href="#sec7">Lean anchors</a></li>
+    <li><span class="n">4</span><a href="#sec-attack">Attacking the open problems</a></li>
+    <li><span class="n">5</span><a href="#sec4">The diagonal-operator connection</a></li>
+    <li><span class="n">6</span><a href="#sec5">Empirical grounding</a></li>
+    <li><span class="n">7</span><a href="#sec6">The honesty map</a></li>
+    <li><span class="n">·</span><a href="#sec-anchors">Lean anchors</a></li>
     <li><span class="n">R</span><a href="#refs">References</a></li>
   </ul>
 </nav>
@@ -229,6 +230,38 @@ $$(\psi\,\alpha\,E\,t)_k \;=\; \alpha_k\, e^{-iE_k t},$$
 
 <p>That sentence is the honest centre of the paper, and we neither paper over it nor weaponise it. A formalisation cannot supply a missing idea. It can only make sure that the ideas which <em>are</em> present are exactly as strong as claimed — no stronger.</p>
 
+<h2 id="sec-attack">Attacking the open problems</h2>
+
+<p class="first">The three items in §3 are genuinely open, and the authors are right not to claim otherwise. But "open" is not "untouchable." For each, PhysProof now carries kernel-checked partial progress — results that constrain or reframe the problem without pretending to solve it. Every theorem here is sorry-free and depends only on the three standard logical axioms.</p>
+
+<h3>Commensurability is dense — the fine-tuning is an artifact of exact equality</h3>
+<p>The necessity theorem (Theorem 2.2) shows exact periodicity demands exact rational ratios — a measure-zero condition. But exactness is the whole story: <em>commensurable spectra are dense</em>.</p>
+<div class="thm"><span class="name">Density of commensurable spectra.</span> For any finite spectrum $E$ and any tolerance $\varepsilon > 0$, there is a commensurable spectrum $E'$ (fiducial scale $\omega = \varepsilon$) with $|E_k - E'_k| < \varepsilon$ for every mode. Round each $E_k$ to the nearest integer multiple of $\varepsilon$; the error is at most $\varepsilon/2$.
+  <span class="lean"><code>commensurable_dense</code>, <code>commensurable_approx_error</code> — <a href="#sec-anchors">CommensurabilityOrigin.lean</a> · via Mathlib's <code>abs_sub_round</code></span>
+</div>
+<p>At any finite energy resolution — and every measurement has one — every spectrum already <em>is</em> commensurable to within that resolution. The fine-tuning lives entirely in the demand for <em>exact</em> rational ratios, which no experiment could certify or refute. Figure 5 shows this numerically: a generic spectrum and its nearest commensurable approximation track each other closely over a bounded horizon, and the approximation recurs exactly while the original returns only approximately (the curves do drift apart over many periods — the tracking is finite-horizon, not eternal). What remains open is a <em>dynamical</em> derivation of commensurability from deeper principles; density softens the puzzle, it does not dissolve it.</p>
+
+<figure>
+  <img src="figures/fig5-density-approximation.svg" alt="A generic incommensurable spectrum's quantum Boltzmann entropy tracked closely by a nearby commensurable spectrum that recurs exactly.">
+  <figcaption>Numerical evidence for the density theorem. The quantum Boltzmann entropy of a generic (incommensurable) spectrum (ink) and of its nearest commensurable approximation at $\omega = 0.5$ (gold), for $D = 60$. The spectral approximation error is $0.248 \le \varepsilon/2 = 0.25$, exactly as the theorem guarantees. The commensurable approximation returns to its start <em>exactly</em> each period (recurrence residual $\sim 10^{-14}$) while the generic spectrum never does (residual $\approx 1.4$). <em>Honest caveat:</em> the two curves track closely only over a <em>bounded</em> horizon (the shaded band) — the relative phase $(E_k - E'_k)\,t$ grows with time, so over many periods they decorrelate. Approximate commensurability buys exact recurrence of a nearby system, and close tracking of the true one on a finite horizon — not forever.</figcaption>
+</figure>
+
+<h3>The de Sitter map's boundary data — constrained, even without the map</h3>
+<p>We cannot derive the state→spacetime map, and we do not. But any successful map must reproduce de Sitter thermodynamics, and that we can pin down: the Gibbons–Hawking relations $S = A/4 = \pi/(GH^2) = 3\pi/(G\Lambda)$ and $T = H/(2\pi)$, the product $S \cdot T = 1/(2GH)$, and the Banks–Fischler dimension $D = e^{S}$.</p>
+<div class="thm"><span class="name">The cosmological constant fixes the dimension.</span> de Sitter entropy is strictly decreasing in $\Lambda$, so the observed tiny cosmological constant forces $S_{\mathrm{dS}} \sim 10^{122}$; and the Hilbert dimension $D = e^{3\pi/(G\Lambda)}$ is a <em>determined function</em> of $(G, \Lambda)$, not a free parameter.
+  <span class="lean"><code>dS_entropy_strictAnti</code>, <code>dimension_determined_by_Lambda</code>, <code>entropy_temperature_product</code> — <a href="#sec-anchors">DeSitterConstraints.lean</a></span>
+</div>
+<p>This recasts the model's single structural input — its finite dimensionality — as Banks–Fischler's question "why is $\dim\mathcal H$ what it is?", now tied to the measured $\Lambda$. The map itself remains open; its target is no longer a free sketch.</p>
+
+<h3>The initial condition is the standard Past Hypothesis, not extra</h3>
+<p>The low-entropy initial condition ($S_{\mathrm{QB}} = 0$) is, precisely, the global entropy minimum.</p>
+<div class="thm"><span class="name">The Past Hypothesis is the entropy minimum.</span> $S_{\mathrm{QB}} \ge 0$ for every admissible state, with equality for a state concentrated in a one-dimensional macrostate. So the model's low-entropy initial condition is the same Past Hypothesis standard cosmology already assumes — not an independent fine-tuning. And the Boltzmann-Brain count $N_{\mathrm{BB}} = \Gamma T V$ is strictly increasing in the period, with any period below $N_{\mathrm{OO}}/(\Gamma V) \sim e^{10^{66}}$ guaranteeing ordinary observers win.
+  <span class="lean"><code>past_hypothesis_is_entropy_minimum</code>, <code>bbCount_strictMono</code>, <code>bb_safe_of_period_lt</code>, <code>bb_threshold_via_entropy</code> — <a href="#sec-anchors">FineTuning.lean</a></span>
+</div>
+<p>Taken with density, the model's residual fine-tuning reduces to the standard Past Hypothesis. Why the universe starts at its entropy minimum remains exactly as open as in conventional cosmology — no more, no less.</p>
+
+<p>None of this closes the three problems. It changes their status from "we have no idea" to "here is precisely what we can say, and here is the irreducible core that remains." That reframing — open core named, surrounding structure kernel-checked — is the honest unit of progress.</p>
+
 <h2 id="sec4">The diagonal-operator connection</h2>
 
 <p>There is a pleasing structural coincidence. The paper's Hamiltonian is, by construction, diagonal in the energy eigenbasis: $\hat H|k\rangle = E_k|k\rangle$. Across sessions&nbsp;588–609, independently of this paper, PhysProof had already built the spectral theory of exactly this object — the bounded diagonal operator <code>diagOnBasis</code> on an abstract Hilbert basis, with its spectrum (the closure of the essential range), its eigenstates, its adjoint and self-adjointness, and — for the Yang–Mills programme — its <em>mass-gap shape</em>: a symbol valued in $\{0\}\cup\{|z|\ge\Delta\}$ produces a spectrum that avoids the punctured disk $0<|z|<\Delta$.</p>
@@ -263,11 +296,11 @@ $$(\psi\,\alpha\,E\,t)_k \;=\; \alpha_k\, e^{-iE_k t},$$
   <figcaption>What PhysProof certifies. <strong>Kernel-checked</strong> (green): the periodicity dichotomy, Born normalisation, exact entropy recurrence, bounce time-symmetry, and the Boltzmann-Brain window — Lean theorems, zero <code>sorry</code>, zero custom axioms. <strong>Empirically grounded</strong> (gold): the de Sitter and universe-entropy scales, tied to measurements. <strong>Conjectural / open</strong> (dashed amber): the origin of commensurability, the de Sitter spacetime map, and the fine-tuned initial condition — preserved as open, never claimed.</figcaption>
 </figure>
 
-<p>This is the PhysProof method in miniature. A proposal arrives as prose; we sort it into the proved, the measured, and the guessed; we make the proved part machine-checkable so that it cannot quietly absorb the guessed part; and we leave the guessed part visibly guessed. The Carroll–Diachenko–Dulani paper is an unusually good subject for the exercise precisely because its authors had already done much of the sorting themselves. Their clock strikes once per cycle. We have checked that it keeps time — and marked, in plain sight, the parts of the mechanism that are still drawn rather than built.</p>
+<p>This is the PhysProof method in miniature. A proposal arrives as prose; we sort it into the proved, the measured, and the guessed; we make the proved part machine-checkable so that it cannot quietly absorb the guessed part; and we leave the guessed part visibly guessed. The Carroll–Diachenko–Dulani paper is an unusually good subject for the exercise precisely because its authors had already done much of the sorting themselves. Their clock strikes once per cycle. We have checked that it keeps time — and marked, in plain sight, the parts of the mechanism that are still drawn rather than built. Version 2 (§4) narrows what is merely drawn: density moves commensurability toward the kernel-checked tier as an approximation theorem, the de Sitter relations pin the boundary data the spacetime map must reproduce, and the open tier shrinks to its three irreducible cores — a <em>dynamical</em> origin of commensurability, the <em>actual</em> state→spacetime map, and the entropy-minimum boundary condition that cosmology has always assumed.</p>
 
 <hr class="ornament">
 
-<h2 id="sec7" class="nonum">Lean anchors</h2>
+<h2 id="sec-anchors" class="nonum">Lean anchors</h2>
 
 <p>All modules are in <code>PhysProof/Physics/Cosmology/CyclicUniverse/</code> (validation in <code>PhysProof/Validation/CosmologyGravity/</code>), wired into the root build, registered as dashboard nodes, and reachable from the node graph at <a href="https://physproof.thisness.us/">physproof.thisness.us</a>.</p>
 
@@ -279,6 +312,9 @@ $$(\psi\,\alpha\,E\,t)_k \;=\; \alpha_k\, e^{-iE_k t},$$
     <tr><td><code>BoltzmannEntropy.lean</code><br><span class="tag proved">cyclic_universe_entropy</span></td><td><code>Coarsegraining</code>, <code>qform</code>, <code>pa</code>, <code>SQB</code>, <code>pa_sum</code>, <code>qform_isReal</code>, <code>SQB_periodic</code>, <code>SQB_nonneg</code>, <code>SQB_zero_of_minimal</code></td></tr>
     <tr><td><code>TimeSymmetry.lean</code><br><span class="tag proved">cyclic_universe_time_symmetry</span></td><td><code>psi_neg</code>, <code>qform_conj</code>, <code>pa_even</code>, <code>SQB_even</code></td></tr>
     <tr><td><code>BoltzmannBrainBound.lean</code><br><span class="tag proved">cyclic_universe_bb_bound</span></td><td><code>bb_window_nonempty</code>, <code>quantum_cyclic_universe_periodic_and_BB_safe</code></td></tr>
+    <tr><td><code>CommensurabilityOrigin.lean</code><br><span class="tag proved">cyclic_universe_commensurability_origin</span></td><td><code>commensurable_dense</code>, <code>commensurable_approx_error</code>, <code>commensurable_imp_rational_ratios</code>, <code>commensurable_iff_hoSubset</code></td></tr>
+    <tr><td><code>DeSitterConstraints.lean</code><br><span class="tag proved">cyclic_universe_desitter_constraints</span></td><td><code>entropy_eq</code>, <code>entropy_eq_via_Lambda</code>, <code>entropy_temperature_product</code>, <code>dS_entropy_strictAnti</code>, <code>dimension_determined_by_Lambda</code></td></tr>
+    <tr><td><code>FineTuning.lean</code><br><span class="tag proved">cyclic_universe_fine_tuning</span></td><td><code>past_hypothesis_is_entropy_minimum</code>, <code>bbCount_strictMono</code>, <code>bb_safe_of_period_lt</code>, <code>bb_threshold_via_entropy</code></td></tr>
     <tr><td><code>CyclicUniverseTest.lean</code><br><span class="tag measured">cyclic_universe_test</span></td><td><code>de_sitter_entropy_log10</code>, <code>de_sitter_temperature_log10_eV</code>, <code>observable_universe_entropy_log10</code>, <code>hilbert_dimension_dwarfs_universe</code>, <code>cyclic_universe_window_and_de_sitter_scale</code></td></tr>
   </tbody>
 </table>

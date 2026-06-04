@@ -155,6 +155,9 @@ import PhysProof.Physics.Cosmology.CyclicUniverse.Periodicity
 import PhysProof.Physics.Cosmology.CyclicUniverse.BoltzmannEntropy
 import PhysProof.Physics.Cosmology.CyclicUniverse.TimeSymmetry
 import PhysProof.Physics.Cosmology.CyclicUniverse.BoltzmannBrainBound
+import PhysProof.Physics.Cosmology.CyclicUniverse.CommensurabilityOrigin
+import PhysProof.Physics.Cosmology.CyclicUniverse.DeSitterConstraints
+import PhysProof.Physics.Cosmology.CyclicUniverse.FineTuning
 
 -- Physics: Condensed Matter (Applications of QM)
 import PhysProof.Physics.CondensedMatter.CrystalLattice
