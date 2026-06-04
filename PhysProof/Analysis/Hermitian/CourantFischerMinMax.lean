@@ -20,6 +20,10 @@ findings: 0
 contagion: 0
 auditDate: 2026-05-26
 -/
+
+/- NARRATIVE
+This file formalizes the Courant-Fischer min-max theorem, the classical result that the eigenvalues of a self-adjoint operator on a finite-dimensional Hilbert space are exactly the infima, over subspaces of a given dimension, of the maximum Rayleigh quotient inside that subspace. This is the variational characterization of spectra that underlies how physicists actually compute energy levels: every excited state is a constrained minimization, and the eigenvalue is the best achievable energy on a subspace orthogonal to the lower states. The formalization follows Reed and Simon Volume IV (Theorem XIII.1) and Bhatia's Matrix Analysis (Theorem III.1.2). It defines courantFischerValue as the iInf-over-(k+1)-dimensional-subspaces of the iSup of Rayleigh quotient, then proves the intermediate-k case Mathlib lacks (Mathlib only supplies the k=0 and k=finrank-1 boundaries). The base case courant_fischer_min_max_base collapses one-dimensional subspaces via Rayleigh scale-invariance; the step courant_fischer_min_max_step uses a Path-C eigenvectorBasis bypass, proving the two-sided inequality through courantFischerValue_le_top and courantFischerValue_ge_top, built from orthonormal eigenbasis diagonalization sub-helpers. The empirical link is indirect but real: this discharges the spectral-truncation eigenvalue bounds feeding the Yang-Mills mass-gap road, charter Layer 1. Status: fully proved, zero sorrys and zero axioms, verified by build and by the assert_no_sorry guards on both base and step. The trailing comment block merely records abandoned induction strategies; the proof itself is complete.
+-/
 import Mathlib.Analysis.InnerProductSpace.Rayleigh
 import Mathlib.Analysis.InnerProductSpace.Spectrum
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic

@@ -17,6 +17,10 @@ contagion: 0
 auditDate: 2026-06-02
 -/
 
+/- NARRATIVE
+This file formalizes the first cluster of Wheeler's "universe as a computer" metaphors (1-7 and 13), which ask what KIND of computer the cosmos might resemble: a serial Turing tape, a parallel array of sub-computers, a network with no global clock, or a finite/homogeneous/heterogeneous collection. Rather than claiming the universe IS any such machine, it gives each metaphor a precise mathematical referent. A serial computer is the n-fold iteration of a step map f, and serialRun_add records the iteration semigroup law (m+n steps factor as n then m). A parallel array updates each site independently, and parallelRun_iterate proves the global n-step evolution factors componentwise with no cross-talk. Finite arrays get exact state counts via homogeneous_array_card (card S ^ n) and heterogeneous_array_card (∏ card Sᵢ). The network case is carried by the NetworkMachine structure, whose genuine content is asyncStep_comm: under LocalUpdates, asynchronous single-node steps at distinct nodes commute (the diamond property), so a local network is schedule-independent despite having no global clock, with ofParallel_asyncStep_comm and ofParallel_localUpdates as non-vacuous witnesses. The empirical bite is deferred by design: metaphor 7's "infinite power" is honestly answered not here but by the finite-energy operation-rate ceiling in Thermodynamics.lean. Formally the file is sorry-free and axiom-free; the only "sorry" token sits in a comment asserting that absence, and seven assert_pure_kernel guards certify the kernels rest on classical logic alone.
+-/
+
 import PhysProof.Wheeler.Basic
 import Mathlib.Logic.Function.Iterate
 import Mathlib.Data.Fintype.Pi

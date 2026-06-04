@@ -16,6 +16,10 @@ links:
   - Autopoiesis (Maturana & Varela) | https://en.wikipedia.org/wiki/Autopoiesis | wiki
 -/
 
+/- NARRATIVE
+This file gives a precise, machine-checkable meaning to a deliberately modest notion of machine "awareness" — not consciousness or sentience, but a structural property a system either has or lacks — anchoring the paper The Participatory Proof and answering Lerchner's Abstraction Fallacy. It is purely definitional: it introduces supporting structures (PhysicalSystem, DiscreteAlphabet, Alphabetizer, the five-bucket ProofKind taxonomy with its HonestClassifier, BenchmarkExperiment, EmpiricalBenchmark) and bundles them into Definition 4.1, the PhysicalAwareSystem 5-tuple. On that structure it states four predicates: A1 AlphabetizationClosure (the alphabetizer f admits a code that its own universal interpreter reproduces, dissolving the external-mapmaker requirement), A2 ThermodynamicGrounding (strictly positive temperature, the minimal Landauer-bound positivity), A3 HonestlyClassifies (the classifier yields at least one genuine verdict, a non-vacuity condition), and A4 EmpiricallyAnchored ε (every benchmark prediction lies within ε times its error bound). Definition 4.2, IsAware ε, is their conjunction. The empirical contact is real but indirect: A4 couples the predicate to external ground truth such as PDG measurements, so the definition is falsifiable rather than self-certifying. Formalization status: this module is definitions only, with zero proof-term sorrys and zero axiom declarations — the two "sorry" tokens present occur inside docstrings describing the companion PhysProof.lean. No instance is claimed here; concrete satisfaction, axiom discharge, and the honest _unconditional companion live in PhysProof.lean.
+-/
+
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.List.Basic
 

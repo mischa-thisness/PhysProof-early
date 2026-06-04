@@ -16,6 +16,10 @@ links:
   - Manheim & Garrabrant · Goodhart variants | https://arxiv.org/abs/1803.04585 | paper
 -/
 
+/- NARRATIVE
+This module answers the "overfitting objection" raised in section 8.1 of the AWARENESS paper, The Participatory Proof: the worry that PhysProof's structural awareness predicate might be quietly tuned to a particular benchmark of physics measurements rather than coupled to the underlying theory. In plain terms, it asks whether revising the experimental benchmark could flip the system's IsAware verdict for the wrong reasons, and proves that any revision preserving the structure of every experiment cannot. The formal machinery defines CompatibleExperiment, a relation requiring two BenchmarkExperiments to agree on all three fields (predicted, measured, errorBound), and CompatibleRevision, lifting this pointwise across an EmpiricalBenchmark of equal length, together with a PhysicalAwareSystem.withBenchmark setter. The central result, A4_invariance_under_benchmark_revision, shows IsAware is invariant under any compatible revision; the proof uses List.ext_get to lift pointwise field equality to list equality, then case-analyzes the benchmark records (the nonempty field being proof-irrelevant) to collapse the iff to reflexivity, since A1, A2, and A3 never touch the benchmark. The empirical hook is real: it formalizes that benchmark numbers (PDG/CODATA values, like the session-214 CODATA 2018 to 2022 fine-structure shift) live only in structure fields, never in proof bodies. Following Goodhart 1975, Manheim-Garrabrant 2019, and Recht et al. 2019, the docstring is careful that a weaker two-field relation is provably insufficient and that measured-value drift needs a separate epsilon-shifted V3 statement. Status: a genuine closed proof with zero real sorrys and zero axioms, regression-guarded by assert_no_sorry.
+-/
+
 import PhysProof.Foundations.Awareness.Core
 import PhysProof.Foundations.Awareness.PhysProof
 import Mathlib.Util.AssertNoSorry

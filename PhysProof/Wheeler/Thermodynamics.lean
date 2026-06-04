@@ -17,6 +17,10 @@ contagion: 0
 auditDate: 2026-06-02
 -/
 
+/- NARRATIVE
+This file formalizes the physical refutation of Wheeler's metaphor 7 — the picture of the universe as a computer of "infinite power and sophistication" — by showing that any finite-energy quantum system has a hard, finite ceiling on how fast it can compute. The accessible point is simple: to take a distinguishable computational "next step," a system must evolve into a state orthogonal to its starting one, and quantum mechanics charges a minimum time for that. The genuine new kernel, theorem wheeler_finite_energy_bounds_orthogonalization_time, states that for any OrthogonalizingEvolution the duration is at least piHbarHalfJouleSeconds divided by the mean energy, i.e. the Margolus–Levitin bound τ ≥ πℏ/(2⟨E⟩); a companion, wheeler_orthogonalization_time_pos, records that this minimum time is strictly positive, so the operation rate 2⟨E⟩/(πℏ) is finite. The proof is a short derivation (div_le_iff₀ plus linarith) from the project's margolus_levitin_action_lower_bound, following Margolus–Levitin (1998), Landauer (1961), Bekenstein (1981), and Lloyd's computational-capacity work. The empirical thread is real: Landauer's kT ln 2 erasure floor (confirmed by Bérut 2012, Jun 2014) and the Bekenstein/holographic memory bound are reuse-cited from ThermoTriangle and BekensteinBousso rather than re-proved here. On status, the file contains zero sorrys and zero local axiom declarations; both theorems are honestly proved but inherit the named physical axiom margolus_levitin_action_lower_bound_axiom (axiom-discharged, not sorry'd, and guarded by assert_no_sorry), which marks the Stone's-theorem/spectral-calculus gap for unbounded Hamiltonians. The stated formalization gap is that it presumes rather than derives Margolus–Levitin and bounds only orthogonalizing steps.
+-/
+
 import PhysProof.Wheeler.Basic
 import PhysProof.Foundations.InformationThermodynamics.MargolusLevitin
 import Mathlib.Util.AssertNoSorry

@@ -23,6 +23,10 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- NARRATIVE
+This file gives a type-level name to a recurring shape the project kept stumbling on: across four corners of physics, three different measurements turn out to converge on one shared number, like three roads meeting at a single town. It abstracts that "Triangle" pattern into a Lean record, TriangleFamily, carrying three vertex types, a shared Role type, three projection functions, and a unity predicate forcing all three canonical witnesses to project to the same value. Following the cospan idiom of Mac Lane's Categories for the Working Mathematician and the project's TRIANGLE-PATTERN memo, it derives commonRole and the projection lemmas rho1/2/3_eq_commonRole, bundled as all_projections_eq_commonRole. Three concrete instances tie the scaffold to real physics: infoThermoFamilyAbstract pins the Landauer/Szilard fixed point Real.log 2, holographicFamilyAbstract pins the Bekenstein-Bousso entropy constant 1/4, and pregeometricFamilyAbstractAtMin pins the minimum quantum 1; infoThermo_holographic_pregeometric_throughlines_distinct proves these three through-lines are genuinely separate reals using Mathlib's Real.log_two_gt_d9/lt_d9 bounds. The file is fully proved with zero real sorrys and zero axioms — the five textual "sorry" mentions all describe a vacuous placeholder that session 573 deliberately removed, replacing it with the honestly statable triangleFamily_sameRole_commonRole_heq. The stronger uniqueness-up-to-permutation claim is openly declared an OPEN prose research question, not a Lean theorem, because it is not cleanly statable without category-theoretic cospan machinery the structure does not yet carry.
+-/
 /-!
 # Triangle Pattern — Meta-theoretic Abstraction
 

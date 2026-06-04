@@ -20,6 +20,10 @@ contagion: 0
 auditDate: 2026-04-23
 -/
 
+/- NARRATIVE
+This module records, in machine-checkable form, three limits that the companion paper "The In-Verse Elephant, Compiled" (§8) openly admits the PhysProof awareness scaffolding does not and cannot close — a rare case where the deliberate absence of a proof is itself the point. It imports the AWARENESS Core predicate and states each admitted gap as a theorem whose body is left open. The first, is_implies_ought_gap, says empirical anchoring (the A4 condition, EmpiricallyAnchored) never yields a non-question-begging moral-judgment benchmark, echoing Hume's is-ought problem. The second, predicate_extension_gap, encodes Williamson's Vagueness (1994) claim that an intensional predicate over an alphabet does not uniquely fix its classical Boolean extension. The third, vagueness_ontological_gap, follows Whitehead (via Segall) in denying that every benchmark experiment admits a crisp real-valued measured quantity, leaving A4's tolerance condition undefined for ontologically fuzzy phenomena. The empirical touchpoint is real but negative: these gaps mark exactly where laboratory benchmarks like the PDG/CODATA anchoring cannot reach. Crucially, the file uses typed sorry rather than axiom by design, so the missing proofs stay visible in the dashboard rather than being silently postulated. Verified status: zero axioms and three sorrys, on is_implies_ought_gap, predicate_extension_gap, and vagueness_ontological_gap. The module's stated policy is DO NOT DISCHARGE — these are permanent by design; closing one would falsify the paper's admission. A small acknowledgedGaps list and an rfl example guard that all three remain on record.
+-/
+
 import PhysProof.Foundations.Awareness.Core
 
 /-!

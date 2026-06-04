@@ -53,6 +53,10 @@ external citations and the `assert_no_sorry` regression guards.
 - `PhysProof/Mathlib/HilbertTensorProduct.lean` (the wrapper).
 -/
 
+/- NARRATIVE
+This file is the continuity harness for bosonic Fock space, the Hilbert-space arena where free quantum fields live: creation and annihilation operators add or remove a particle, and to make the free-field theory rigorous one must show these operators are bounded continuous linear maps so they extend cleanly from the algebraic symmetric tensor algebra to its Hilbert completion. The formalization follows Reed and Simon's Methods of Modern Mathematical Physics Vol. II, Ch. X.7, with the standard square-root-of-(n+1) growth bound on the bosonic creation operator, and uses Mathlib's UniformSpace.Completion infrastructure together with the project's in-house HilbertTensorProduct wrapper. Crucially, this is a legacy compatibility shim: as the @dashboard block and session-329 docstring record, the actual content (creationComponent_bounded, annihilationComponent_bounded, the continuous-linear-map upgrades creationComponentL and annihilationComponentL, the equivalence lemmas creation_bounded_of_annihilation_bounded and annihilation_bounded_of_creation_bounded, and the new Hilbert-completion lifts creationH and annihilationH) was inlined into FockSpace.lean to break a circular dependency, and this file now re-exports those names. Empirically, these bounds underwrite the second-quantized free field that anchors every measurable QFT prediction downstream. As to status, the file contains zero proof-term sorrys and zero axiom declarations; its body is only typed example/#check sanity tests against the migrated definitions plus two assert_no_sorry regression guards. The word "sorry" appears solely inside prose and the guard tactic names, never as an admitted proof.
+-/
+
 import Mathlib
 import PhysProof.Mathlib.HilbertTensorProduct
 import PhysProof.Physics.QFT.FreeField.FockSpace

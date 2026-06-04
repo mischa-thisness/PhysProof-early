@@ -20,6 +20,10 @@ contagion: 0
 auditDate: 2026-04-23
 -/
 
+/- NARRATIVE
+This module compiles the central thesis of the companion paper "The In-Verse Elephant, Compiled" into kernel-checkable Lean: it states that the five honest-count proof-kind buckets PhysProof uses to grade its own work line up one-for-one with the four phenomena Curt Jaimungal named in his Reverse Elephant plenary, plus a fifth (Phantom) the paper adds in reply. Concretely it defines an inductive Phenomenon (anamorphosis, blocked, cornucopia, diagonalisation, phantom) and a function classifyPhenomenon : ProofKind to Phenomenon mapping genuine to anamorphosis, specified to blocked, axiomDischarged to cornucopia, vacuous to diagonalisation, and unclassified to phantom. Five rfl theorems (anamorphosis_exhibit through phantom_exhibit) and the omnibus five_to_four_correspondence prove the map is surjective, injective, and Phantom-extended. The module is candid that this is a tautology of construction: classifyPhenomenon is defined to make the bijection hold, so the bijection carries no surprise; the genuine content lives in the exhibit docstrings, which cite concrete witnesses like spectral_gap_implies_exponential_decay, yang_mills_existence_and_mass_gap, the GUT embeddings, and the Searle-boundary axiom honest_count_pipeline_live_axiom. The empirical touch is indirect, through those cited physics theorems rather than this scaffolding. As to status, I verified the file is genuinely sorry-free and axiom-free: every "sorry" occurrence sits inside a comment or docstring, no axiom declarations exist, and the only nontrivial proof closes honestly by case analysis.
+-/
+
 import PhysProof.Foundations.Awareness.Core
 
 /-!

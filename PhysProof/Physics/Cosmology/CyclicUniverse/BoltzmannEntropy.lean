@@ -17,6 +17,10 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- NARRATIVE
+This file formalizes the quantum Boltzmann entropy of a cyclic universe and the striking fact that its low-entropy excursion — the crunch, bounce, and bang — repeats exactly once per cosmic period, following section III of Carroll, Diachenko, and Dulani's 2026 paper (arXiv:2605.30405). Coarse-graining splits Hilbert space into macrostate subspaces; the formalization records each orthogonal projector's energy-basis matrix in a Coarsegraining structure carrying Hermiticity (herm) and the completeness relation sum of projectors equals identity (complete). It defines the macrostate quadratic form qform, the Born probability pa as its real part on the evolving state psi, and the entropy SQB as the sum of p_a times log d_a. The central theorem qform_complete collapses the macrostate sum via completeness to the squared norm, yielding pa_sum, Born normalisation that probabilities total the conserved energy-basis populations. qform_isReal gives reality from Hermiticity; SQB_nonneg gives nonnegativity via log_dim_nonneg; SQB_zero_of_minimal encodes the Quantum Past Hypothesis where a one-dimensional macrostate carries all probability. The cosmological heart, pa_periodic and SQB_periodic, derives exact period-T_* recurrence directly from psi_periodic on a commensurable spectrum, for general non-energy-aligned macrostates. The empirical hook is the paper's Figure 1: one enormous entropy excursion per cycle as a phenomenological model of cosmic history. Every theorem is genuinely proved with zero sorrys and zero axioms, guarded by seven assert_no_sorry regression checks.
+-/
 /-
 Copyright (c) 2026 PhysProof contributors. All rights reserved.
 Released under the Apache 2.0 license.
@@ -60,6 +64,9 @@ import PhysProof.Physics.Cosmology.CyclicUniverse.Periodicity
 import Mathlib.Data.Matrix.Basic
 import Mathlib.Data.Matrix.Mul
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+-- The @dashboard block carries long prose (desc/relevance) by design.
+set_option linter.style.longLine false
 
 namespace PhysProof
 namespace CyclicUniverse

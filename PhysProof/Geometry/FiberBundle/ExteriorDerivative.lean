@@ -65,6 +65,10 @@ the multi-session smooth-manifold layer.
   (charter Layer 7: exterior derivative on 𝔤-valued forms).
 -/
 
+/- NARRATIVE
+Yang-Mills theory describes how the forces binding quarks and nuclei arise from a "curvature" of an internal gauge space, and that curvature splits into two pieces: an exterior-derivative term dA encoding how the gauge potential varies across spacetime, plus a self-interaction bracket term [A, A] that makes the theory non-abelian. This module builds the first honest, in-house version of the dA half, the missing companion to the bracket term already carried by Curvature.lean, as charter Layer 7 of the Yang-Mills construction. Rather than wait on Mathlib's smooth-manifold machinery, it takes a deliberate discrete-index route: spacetime is Fin 4, the gauge algebra is coordinate tuples Fin n to the reals, and partial derivatives are abstracted by a "shift map" dop. The key definitions are Form1, Form2, isAntisym2, the discrete exterior derivative dAt, and the full structure-equation curvature Fcurv = dAt + bracketSC gellMann, following Kobayashi-Nomizu Vol. I Ch. II and Nakahara section 10.3. Four theorems are proved: dAt_antisym, Fcurv_antisym (combining dAt_antisym with bracketSC_skew), Fcurv_zero_shift_eq_bracket, and a concrete su(3) witness Fcurv_constant_isospin_example yielding the [T1, T2] = T3 Gell-Mann commutator e2, the first non-zero curvature reachable in PhysProof. This touches real physics only through that su(3) isospin structure constant. The module is fully proved with zero sorrys and zero axioms, all four theorems wrapped in assert_no_sorry regression guards; it is honest type-fixing scaffolding for the eventual smooth-manifold version, not new mathematics.
+-/
+
 import Mathlib
 import PhysProof.Geometry.FiberBundle.Curvature
 import Mathlib.Util.AssertNoSorry

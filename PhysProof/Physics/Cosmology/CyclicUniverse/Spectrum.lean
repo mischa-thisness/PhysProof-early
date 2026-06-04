@@ -17,6 +17,10 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- NARRATIVE
+This file formalizes the kinematic core of a 2026 proposal by Carroll, Diachenko, and Dulani for a quantum cyclic universe — the idea that the entire cosmos can be modeled as a single abstract vector in a finite-dimensional Hilbert space evolving unitarily, so that under the right spectral condition its history repeats exactly rather than merely recurring approximately. Following arXiv:2605.30405v1 §II, the universe's Hamiltonian is diagonal in its energy eigenbasis, and the Schrodinger solution becomes a superposition of energy eigenstates with linearly advancing phases. The formalization works in energy-eigenbasis coordinates: the noncomputable definition psi assigns to amplitudes α and energies E the time-evolved coordinate vector whose k-th component is α_k times exp(-i E_k t), reusing the diagonal-operator picture built across sessions 588-609 where the Hamiltonian is diagOnBasis. It also defines period ω = 2π/ω and the Commensurable predicate, the non-generic assumption (all energies integer multiples of one fiducial scale) that upgrades Poincare recurrence to exact periodicity. The central proved result, norm_psi, shows energy-eigenbasis populations are time-independent (each component's modulus equals ‖α_k‖, via Complex.norm_exp_ofReal_mul_I), which honestly captures the paper's remark that nontrivial coarse-grained entropy dynamics require macrostates not diagonal in the energy basis. Supporting lemmas psi_zero and period_pos round it out. The module is fully proved with zero sorrys and zero axioms, guarded by three assert_no_sorry regression checks.
+-/
 /-
 Copyright (c) 2026 PhysProof contributors. All rights reserved.
 Released under the Apache 2.0 license.
@@ -63,6 +67,9 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.Complex.Trigonometric
 import Mathlib.Util.AssertNoSorry
+
+-- The @dashboard block carries long prose (desc/relevance) by design.
+set_option linter.style.longLine false
 
 namespace PhysProof
 namespace CyclicUniverse

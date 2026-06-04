@@ -16,6 +16,10 @@ links:
   - Yanofsky · Universal approach to self-referential paradoxes | https://arxiv.org/abs/math/0305282 | paper
 -/
 
+/- NARRATIVE
+This module pins down a slippery phrase from The Participatory Proof: the claim that PhysProof's "alphabetizer" is a fixed point of its own action. Version 1 of the paper used that phrase loosely, and a V1.2 audit noticed it conflates two genuinely different classical results. Representability (the s-m-n theorem / admissible numbering of Kleene 1938) says the alphabetizer has a code in its own alphabet, which AlphabetizationClosure in Core.lean already formalizes; Kleene's Second Recursion Theorem says every computable operator on codes has a fixed code. To keep these honestly distinct, the file defines a new predicate HasKleeneFixedPoint S, stating that for every operator F on code-lists there exists a code c whose interpreter behaviour matches that of F c, separate from the A1 representability claim. Two theorems then establish it for physproofSystem: physproof_alphabetizer_has_kleene_fixed_point_unconditional, proved by taking c = [] and rfl, and physproof_alphabetizer_has_kleene_fixed_point, which simply reuses it. This is pure metatheoretic scaffolding with no direct experimental coupling. Critically, the proof holds only at the DECLARED witness level, where the stub interpreter returns [] for all inputs; the INTENDED level (the real Brainfuck gap-detector routed through Mathlib's Nat.Partrec.Code.fixed_point₂ via the ItFromBit bridge) remains open future work. The file contains zero proof-term sorrys and zero axioms; the former physproof_alphabetizer_kleene_srt_axiom was retired in session 314, and assert_pure_kernel plus assert_no_sorry guard both theorems.
+-/
+
 import PhysProof.Foundations.Awareness.Core
 import PhysProof.Foundations.Awareness.PhysProof
 import Mathlib.Util.AssertNoSorry

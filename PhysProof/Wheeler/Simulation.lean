@@ -17,6 +17,10 @@ contagion: 0
 auditDate: 2026-06-02
 -/
 
+/- NARRATIVE
+This file formalizes a cluster of John Wheeler's "universe as a computer" metaphors — programmability, simulation, self-models, and mind — and asks an honest question: of these evocative ideas, which actually have a provable mathematical kernel, and which are only philosophy? The two genuine theorems both concern simulation. simulation_preserves_orbits proves that if a map h intertwines a single step of two dynamical systems (a semiconjugacy, captured by the definition Simulates: h (f a) = g (h a)), then by induction it intertwines every number of steps, h (f^[n] a) = g^[n] (h a) — so a faithful one-step simulation reproduces the entire trajectory, the precise reading of Wheeler's metaphor 19 ("simulated with arbitrarily great accuracy"). simulation_exists_injective_encoding shows any Countable state space injects into ℕ, the existence half of the Church-Turing-Deutsch reading (following Deutsch 1985 and Bostrom 2003 per the @dashboard metadata). The empirical reach is deliberately limited: as the docstrings' explicit FORMALIZATION GAP notes state, neither theorem constructs a simulation map for physical law nor asserts physics is computable — that remains the Church-Turing-Deutsch conjecture, not a result here. The mind-involving metaphors (18, 20, 26, 29, 43) get only honest structural carriers — SelfModel, ProgrammaticProjection, Programmable — which define notions without claiming our world instantiates them, cross-referencing AWARENESS condition A1 rather than fabricating theorems. The file is fully proved with zero open sorrys and zero axioms; both theorems pass assert_pure_kernel guards, confirming they rest on classical logic alone with no project axiom.
+-/
+
 import PhysProof.Wheeler.Basic
 import Mathlib.Logic.Function.Iterate
 import Mathlib.Logic.Function.Basic

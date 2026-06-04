@@ -17,6 +17,10 @@ contagion: 0
 auditDate: 2026-06-02
 -/
 
+/- NARRATIVE
+This module gives mathematical teeth to John Wheeler's speculation that the universe might be "totally finitistic — finite everywhere and in every way," a digital computer, a cellular automaton, or a lattice. The load-bearing result, finitism_eventual_periodicity, proves that any deterministic step map g on a finite state space has an eventually-periodic orbit from every start: by Mathlib's pigeonhole (Finite.exists_ne_map_eq_of_infinite over the iterate sequence), the system must revisit a state and then cycle forever. Its companion finitism_periodic_of_bijective strengthens this for reversible (injective) dynamics to purely periodic orbits with no transient tail — the discrete shadow of the Poincaré recurrence theorem, proved by cancelling the injective iterate. The module also proves digital_approximates_analogue (every real sits within any epsilon of a rational, via exists_rat_near, the honest core of metaphor 15), re-exports the CellularAutomata module's reversible_CA_information_conservation as ca_reversible_conserves_information, and adds ca_evolve_globalRule_comm by induction — deliberately replacing that module's vacuous synTaut-flagged CA_deterministic with a lemma that actually says one evolution step equals one global-rule application. The empirical connection is honestly bounded: the docstrings flag that finiteness of physical state space is metaphor 46 itself (assumed, not settled), that approximability is not identity, and that the abstract lattice carries no Lorentz-invariant-spacetime commitment. Verified status: zero real sorrys (the only "sorry" token sits in a comment), zero axioms, all five theorems genuinely proved, with four assert_pure_kernel guards confirming classical-logic-only kernels.
+-/
+
 import PhysProof.Wheeler.Basic
 import PhysProof.Foundations.CellularAutomata
 import Mathlib.Logic.Function.Iterate

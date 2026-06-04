@@ -17,6 +17,10 @@ contagion: 0
 auditDate: 2026-06-02
 -/
 
+/- NARRATIVE
+This file is the structural spine for PhysProof's formalization of John Wheeler's c.1980 list "The Universe as a Computer: Possible Meanings of the Metaphor," which enumerates forty-eight readings of the slogan that physical reality is computational, ranging from sober serial/parallel/network machine models through Landauer thermodynamics and cellular-automaton discreteness to frankly philosophical provocations. Rather than encode any physics, the module supplies the carriers the per-cluster theorem files and the Catalogue omnibus hang on, and it does so as an explicit instance of the project's honest-count discipline: the inductive FormalStatus enum sorts each metaphor into hasKernel (a new sorry-free theorem captures a genuine kernel), reuseCited (an existing sorry-free PhysProof theorem already does), structuralOnly (a labeled definition with no nonvacuous claim), or philosophical (no tractable formal core, addressed in prose only). It defines the seven-way Cluster enum, the index type MetaphorId as Fin 48, the MetaphorEntry structure bundling id, cluster, and status, and the entry constructor. The single proposition, card_metaphorId, proves Fintype.card MetaphorId = 48 by simp — deliberately a Fintype cardinality check rather than a vacuous rfl on a literal. There is no experimental content here; the empirical and physical theorems live downstream, and the docstrings stress that assigning a status is a curatorial judgment, not a theorem. Formalization status: zero sorrys and zero axioms; the three "sorry" tokens grep finds are all docstring prose. The file is honestly complete as scaffolding.
+-/
+
 import Mathlib.Data.Fin.Basic
 import Mathlib.Data.Fintype.Card
 import Mathlib.Logic.Function.Basic

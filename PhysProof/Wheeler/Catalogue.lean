@@ -16,6 +16,10 @@ contagion: 0
 auditDate: 2026-06-02
 -/
 
+/- NARRATIVE
+John Wheeler's "It from Bit" speculation came with a list of forty-eight metaphors casting the universe as a computer, and the honest question is how many of these admit real mathematics versus pure poetry. This capstone of the Wheeler subtree answers that with an auditable verdict rather than a slogan. The central definition, classifyMetaphor : MetaphorId -> FormalStatus, assigns each of the forty-eight entries one of four honest statuses: hasKernel for genuine new sorry-free theorems (e.g. metaphor 5 to NetworkMachine.asyncStep_comm, 46 to finitism_eventual_periodicity), reuseCited for existing PhysProof theorems (28 to reversible_CA_information_conservation, 47 to the Bekenstein bound), structuralOnly for carrier defs like Memory and AdminHierarchy, and philosophical for entries with no tractable formal core. Following the RevElephantTaxonomy "tautology of construction" framing, the map is a curatorial judgment compiled to Lean; the load-bearing content is the per-metaphor anchors, not the keyword theorem. classifyMetaphor_uses_all_buckets proves the classification is surjective (every bucket non-empty), and count_hasKernel, count_reuseCited, count_structuralOnly, count_philosophical plus counts_partition pin the exact 17/9/11/11 tally by kernel decide, machine-checking the prose. The empirical reach is indirect, through cited physics theorems (Landauer, Bekenstein, Lloyd). The file is fully proved with zero open sorrys and zero axioms; the three textual "sorry" matches are prose, and assert_pure_kernel guards certify classical-logic-only, project-axiom-free proofs.
+-/
+
 import PhysProof.Wheeler.Basic
 import PhysProof.Wheeler.Architecture
 import PhysProof.Wheeler.InformationReduction

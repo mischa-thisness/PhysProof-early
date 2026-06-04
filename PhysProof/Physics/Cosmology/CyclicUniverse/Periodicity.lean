@@ -17,6 +17,10 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- NARRATIVE
+This file formalizes when a quantum universe truly comes back to exactly where it started — the mathematical heart of Carroll, Diachenko, and Dulani's 2026 cyclic-cosmology paper (arXiv:2605.30405, §II, eqs. 6-7). A finite-dimensional unitary evolution always recurs arbitrarily close to its initial state, but generically never returns exactly, since its phases fill a torus densely; the paper's single non-generic assumption is that the energies are commensurable, all integer multiples of one fiducial scale ω, which collapses that dense torus to a closed loop with fundamental period T_* = 2π/ω. The module proves both halves of the resulting dichotomy. The forward direction, psi_periodic and its Function.Periodic repackaging psi_periodic', shows commensurability implies exact periodicity, resting on phase_one_iff (a real-valued repackaging of Complex.exp_eq_one_iff) so each per-mode phase factor e^{-iE_k T_*} equals one; psi_period_eq_initial specializes this to recover the initial state. The converse necessity, period_forces_rational_ratio and no_period_of_irrational, extracts integer winding numbers via phase_one_of_period and reconstructs a rational energy ratio between any two populated modes, so a single irrational ratio forbids any nonzero period. The empirical link is cosmological: exact recurrence of a quantum cyclic universe demands this commensurate-spectrum condition, not a decorative assumption. The formalization is complete and honest — zero sorrys, zero axioms, with assert_no_sorry guards on all seven theorems confirming both directions are genuinely closed.
+-/
 /-
 Copyright (c) 2026 PhysProof contributors. All rights reserved.
 Released under the Apache 2.0 license.
@@ -53,6 +57,9 @@ Charter Layer: Physics/Cosmology. No axiom, no sorry.
 import PhysProof.Physics.Cosmology.CyclicUniverse.Spectrum
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.NumberTheory.Real.Irrational
+
+-- The @dashboard block carries long prose (desc/relevance) by design.
+set_option linter.style.longLine false
 
 namespace PhysProof
 namespace CyclicUniverse

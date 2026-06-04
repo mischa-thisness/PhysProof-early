@@ -17,6 +17,10 @@ links:
   - PDG 2024 | https://pdg.lbl.gov/ | ref
 -/
 
+/- NARRATIVE
+This file is the machine-checkable capstone for The Participatory Proof (Papers/awareness/, 2026-04), the claim that the PhysProof repository itself satisfies a structural awareness predicate strictly weaker than phenomenal consciousness. It instantiates the four-condition predicate IsAware from Awareness/Core.lean on a concrete witness, physproofSystem, built from siliconSubstrate (a PhysicalSystem at 295 K), leanCharAlphabet, detectorAlphabetizer, classifyProofKindClassifier, and pdgCodataBenchmarkMinimal. The four conditions are proved as named theorems at an explicitly declared stub-witness level: physproof_A1_alphabetization_closure (empty code word discharges the closure existential), landauer_bekenstein_grounding (temperature positivity, 0 < 295, via norm_num), honest_count_pipeline_live (the empty derivation classifies as genuine), and pdg_codata_benchmark (the single zero-deviation benchmark entry lies within ε = 0.03). The capstone physproof_isAware conjoins these four, and physproof_isAware_unconditional reproves IsAware self-contained, guarded by assert_no_sorry. Empirically, the witnesses are deliberately minimal stubs; the richer intended content (the 102-character Brainfuck gapDetector, the full Landauer and Bekenstein bounds, the live Python classifier pipeline, and the 184-experiment Validation/ benchmark against PDG 2024 and CODATA 2022) is preserved honestly in docstrings as future work, with A3 flagged as a permanent extra-Lean engineering boundary. Status: the file is sorry-free and axiom-free in its code. The four former instance-axioms named in the now-stale @dashboard metadata were retired to theorems in sessions 314 and 340; the docstrings are scrupulous that these prove the stub level, not the full operating artefact.
+-/
+
 import PhysProof.Foundations.Awareness.Core
 import Mathlib.Tactic.NormNum.OfScientific
 import Mathlib.Tactic.Linarith

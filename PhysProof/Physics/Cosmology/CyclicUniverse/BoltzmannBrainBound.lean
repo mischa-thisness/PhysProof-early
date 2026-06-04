@@ -17,6 +17,10 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- NARRATIVE
+This module formalizes the punchline of Carroll, Diachenko, and Dulani's 2026 quantum cyclic-universe proposal (arXiv:2605.30405, §IV): the argument that such a recurrent cosmology need not be dominated by Boltzmann Brains, the thermal-fluctuation observers that plague ergodic eternal universes. The physical loophole is that a commensurable energy spectrum makes the wavefunction exactly periodic on a short timescale T_* = 2π/ω, so ordinary observers — one batch per low-entropy bang — vastly outnumber Boltzmann Brains as long as the period is not absurdly long. Comparing the BB production rate Γ_BB ~ e^(-10^66) against ordinary observers yields the admissible window 10^10 yr ≤ T_* ≤ e^(10^66). The first theorem, bb_window_nonempty, proves this window is non-degenerate, that 10^10 < e^(10^66), by invoking Real.add_one_lt_exp at x = 10^66 together with a power-monotonicity step. The capstone, quantum_cyclic_universe_periodic_and_BB_safe, assumes only the paper's single fine-tuning premise Commensurable E ω and derives a four-way conjunction: exact periodicity of psi, exact recurrence of the quantum-Boltzmann entropy SQB each period, a positive finite period via period_pos, and the non-empty avoidance window. Each conjunct is genuinely derived from the periodicity lemmas in the imported BoltzmannEntropy module, not repackaged as a hypothesis. The file is fully proved with zero real sorrys and zero axioms — the two "sorry" tokens appear only in prose — and assert_no_sorry guards both theorems. The origin of commensurability and the de Sitter map remain open, exactly as in the paper.
+-/
 /-
 Copyright (c) 2026 PhysProof contributors. All rights reserved.
 Released under the Apache 2.0 license.
@@ -62,6 +66,9 @@ Charter Layer: Physics/Cosmology. No axiom, no sorry.
 -/
 
 import PhysProof.Physics.Cosmology.CyclicUniverse.BoltzmannEntropy
+
+-- The @dashboard block carries long prose (desc/relevance) by design.
+set_option linter.style.longLine false
 
 namespace PhysProof
 namespace CyclicUniverse

@@ -17,6 +17,10 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- NARRATIVE
+This file formalizes a striking idea from modern cosmology: that a quantum universe can pass through a bounce — a crunch that becomes a bang — with its entropy curve perfectly mirror-symmetric about the moment of minimum entropy, so observers on either side see an arrow of time pointing away from the bounce. It captures the sufficiency half of the bounce symmetry in section IV of Carroll, Diachenko, and Dulani (arXiv:2605.30405, 2026), eqs. (21)-(25). The strategy works in the paper's natural real gauge, where amplitudes are chosen real by absorbing phases and macrostate projectors have real entries. Three short lemmas carry it: psi_neg shows time reversal conjugates the state, psi(-t) = conj psi(t), since reversing time flips every phase; qform_conj shows a real-entry projector's quadratic form conjugates with its argument; and pa_even then gives p_a(-t) = p_a(t), feeding the capstone SQB_even, which proves S_QB(-t) = S_QB(t). The mechanics are Mathlib-standard: map_mul, Complex.conj_ofReal, conj_I, map_sum, and Complex.conj_re. The empirical hook is real: S_QB models the quantum Boltzmann entropy whose low-entropy minimum is read as the physical bounce. The file is fully proved with zero sorrys and zero axioms, guarded by four assert_no_sorry checks. The general necessity direction, requiring Fourier-mode independence per eq. (25), is honestly left as documented physics and deliberately not claimed here.
+-/
 /-
 Copyright (c) 2026 PhysProof contributors. All rights reserved.
 Released under the Apache 2.0 license.
@@ -52,6 +56,9 @@ Charter Layer: Physics/Cosmology. No axiom, no sorry.
 -/
 
 import PhysProof.Physics.Cosmology.CyclicUniverse.BoltzmannEntropy
+
+-- The @dashboard block carries long prose (desc/relevance) by design.
+set_option linter.style.longLine false
 
 namespace PhysProof
 namespace CyclicUniverse

@@ -17,6 +17,10 @@ contagion: 0
 auditDate: 2026-06-02
 -/
 
+/- NARRATIVE
+This file formalizes the honest finite shadow of Wheeler's most reductionist "it from bit" metaphors — the conjectures that the universe might collapse to pure Boolean logic, to a single great computation, or that information and computation are fundamentally indistinguishable — by isolating exactly what mathematics can certify and refusing to overclaim the rest. For metaphor 25 (reduce to logic), nand_functional_completeness proves by exhaustive decide over Bool that the single NAND connective (Sheffer 1913) defines NOT, AND, and OR, so one rule generates all Boolean logic. For metaphor 34 (information equals computation), def infoComputationEquiv builds an explicit bijection between bit-strings Fin n to Bool and computational selectors Fin (2^n), composing Equiv.arrowCongr with finTwoEquiv and finFunctionFinEquiv, the standard binary encoding; infoComputation_bijective certifies it is a bijection and info_computation_card shows n bits index exactly 2^n states, reusing homogeneous_array_card from Architecture.lean. It cites the project's existing sorry-free KolmogorovComplexity.invariance_theorem for metaphors 8–9 rather than duplicating it. There is no direct experimental coupling — this is structural meta-physics, and the docstrings are scrupulous that functional completeness is a fact about the two-element Boolean algebra, not physical law, and that equinumerosity of encodings is necessary but nowhere near sufficient for Wheeler's ontological identity claim. The status is fully proved: zero sorrys, zero axioms, with three assert_pure_kernel guards verifying classical logic alone and no project axiom dependency.
+-/
+
 import PhysProof.Wheeler.Basic
 import PhysProof.Wheeler.Architecture
 import Mathlib.Data.Bool.Basic

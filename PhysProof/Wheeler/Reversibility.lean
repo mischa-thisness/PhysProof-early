@@ -17,6 +17,10 @@ contagion: 0
 auditDate: 2026-06-02
 -/
 
+/- NARRATIVE
+This module formalizes four of Wheeler's "universe as computer" metaphors — mechanism/determinism/reversibility (16), the synchronous clock (22), asynchronous update (35), and statistical indeterminism (36) — turning loose physical slogans into checkable mathematics. Its load-bearing kernel is finite_reversible_trichotomy: on a finite state space a self-map f is injective iff bijective iff surjective, proved cleanly via Mathlib's Finite.injective_iff_surjective. This is the discrete shadow of quantum unitarity and classical Liouville flow — a finite deterministic dynamics that never merges states never loses any either, so reversibility-as-no-information-loss automatically equals reversibility-as-invertibility and reversibility-as-full-reachability. The file then reuses genuinely proved gates from ReversibleComputation: fredkin_reversible and toffoli_reversible re-export fredkinGate_bijective/toffoliGate_bijective, and fredkin_surjective_via_trichotomy ties the gate to the new kernel. Metaphors 22/35/36 are captured structurally — asyncStep with its lemma asyncStep_eq_of_ne (only the scheduled node changes), and the transition relation NondetStep with funRel_deterministic showing determinism is exactly functionality, following Fredkin–Toffoli's "Conservative Logic" (1982). The empirical touchpoint is honest and bounded: the trichotomy needs Finite, whereas physical reversibility (unitarity) lives on infinite-dimensional Hilbert space where injective need not imply surjective (the shift map counterexample), so this is an explicitly flagged idealization, and the 22/35/36 carriers define notions without asserting which one the universe is. Status: the file is fully proved — zero real sorrys, zero axioms — with four assert_pure_kernel guards confirming the kernels rest on classical logic alone with no project axioms.
+-/
+
 import PhysProof.Wheeler.Basic
 import PhysProof.Foundations.ReversibleComputation
 import Mathlib.Data.Fintype.Pigeonhole
