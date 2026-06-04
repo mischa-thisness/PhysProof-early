@@ -109,22 +109,7 @@ charter §3 priority order.
 -/
 
 /- NARRATIVE
-This file is the principled tracker for Mathlib infrastructure gaps that block
-PhysProof downstream. Unlike sorry-ed theorems, which are local placeholders,
-Mathlib debts are named axioms that make the upstream dependency explicit and
-auditable via #print axioms. Two gaps are currently tracked: the absence of
-InnerProductSpace instances on SymmetricPower and ExteriorPower of a
-Hilbert space, which block boson and fermion n-particle sector reasoning in
-FockSpace.lean. Both are standard textbook facts (Reed-Simon Vol. II Ch. X.7)
-whose Lean formalization is estimated at hundreds of lines of upstream tensor
-algebra work. The file also separates a closely-related but distinct issue,
-instCompleteSpace for the algebraic tensor powers: session 251 verified these
-are NOT completed by the IPS gap and require a PhysProof-side UniformSpace.Completion
-refactor -- an architectural move towards "Fock space as Hilbert completion of
-algebraic symmetric tensor algebra" in the sense of Reed-Simon, not a Mathlib
-upstream blocker. The file contains zero sorrys by design; its purpose is to
-make the epistemic boundary between "proved", "axiom-discharged", and
-"upstream-pending" a first-class, machine-checkable object in the project.
+This module is PhysProof's honest ledger of mathematical infrastructure the project still owes itself — renamed in session 397 from the "Mathlib-Debt Tracker" to the "In-House Build Queue" under the Yang-Mills construction charter, which commits PhysProof to building every layer of constructive 4-D QFT mathematics in-house rather than waiting on upstream Mathlib. It makes the epistemic boundary between proved, axiom-discharged, and not-yet-built a first-class, machine-checkable object readable by #print axioms. The bulk of the file is two registries of string identifiers with charter-tagged retirement plans: mathlibDebtItems (queue entries like the SymmetricPower/ExteriorPower inner-product gap, Stone's-theorem bijection, OS reconstruction, the headline constructive_yang_mills_existence_axiom Clay-Prize integration point, Berry-Keating, Cubitt-Perez-Wolf, and Nelson's analytic-vector self-adjointness, each naming a target file, LOC estimate, and charter layer) and frontierResearchItems (deliberately deferred physics statements like Barrett-Crane, Benincasa-Dowker, Malament, Connes' trace formula). References span Reed-Simon Vol. II Ch. X.7, Bourbaki Algebra, and Margolus-Levitin 1998. As to current status: the file is essentially proved, not pending. It contains exactly one live axiom declaration, margolus_levitin_action_lower_bound_axiom (the E·τ ≥ πℏ/2 quantum-speed-limit inequality), and zero sorry proof-terms — every "sorry" in the text is descriptive prose. Five theorems are genuinely proved, including symMap_descent_injective, elemMap_injective, antiExtLift_injective, exterior_gramDet_quadForm_definite, and stepFun_tendsto_continuous_of_finite_borel_measure, the last carrying a full ε-N dyadic-convergence argument; the former three are honest retirements of older axioms (sessions 333).
 -/
 
 /- REFERENCES

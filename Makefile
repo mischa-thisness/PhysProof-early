@@ -692,6 +692,16 @@ heartbeat:
 heartbeat-lint:
 	@python3 scripts/heartbeat-lint.py $(if $(STRICT),--strict,)
 
+# Narrative health (s611): coverage (every node has a narrative) + DRIFT (a
+# narrative's status claim — "zero sorrys", "5-axiom skeleton" — checked against
+# the file's actual counts). A narrative is a photograph; this catches the ones
+# that have gone false as proofs closed underneath them. Standalone (not in
+# INTEGRITY_CHECKS; see memory project_doc_count_traps). STRICT=1 fails on a
+# coverage gap or an OVERCLAIM (a narrative hiding real sorrys/axioms).
+.PHONY: narrative-audit
+narrative-audit:
+	@python3 scripts/narrative-audit.py $(if $(STRICT),--strict,)
+
 # Session 311 (O3): parallel-dispatch outcomes matrix.
 # Shows which strategies land / stall per target; identifies hot targets
 # (≥ 2 fails, 0 successes). Writes .parallel-outcomes.json for briefing

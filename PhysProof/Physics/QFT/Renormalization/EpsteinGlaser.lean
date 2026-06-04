@@ -110,28 +110,7 @@ PAPER: [Scharf, Finite QED, Ch. 3](https://scholar.google.com/scholar?q=Scharf%2
 -/
 
 /- NARRATIVE
-This file formalizes the Epstein-Glaser approach to renormalization, which reframes the
-notorious problem of infinities in quantum field theory not as a defect requiring ad hoc
-subtraction but as a well-posed mathematical question about extending distributions to
-singular points. Following the original 1973 paper by Epstein and Glaser and the textbook
-treatment in Scharf's "Finite Quantum Electrodynamics," the formalization defines the key
-geometric predicates of causal ordering and spacelike separation on Minkowski spacetime
-(Fin 4 -> R), introduces the Steinmann scaling degree that quantifies singularity
-strength via the limit behavior of lambda^omega * T(lambda x) as lambda -> 0+, and states
-the distribution extension theorem that any distribution on R^4 \ {0} admits an extension
-to all of R^4. In actual particle physics, this framework underpins the rigorous
-construction of perturbative QED and QCD: the finite renormalization ambiguity
-parameterized by the scaling degree corresponds precisely to the physical coupling
-constants and masses that experiments measure, explaining why renormalization "works"
-despite its historically suspect reputation. The extension theorem is formally closed,
-but with an important caveat noted in the code: because distributions are currently
-modeled as pointwise functions rather than continuous linear functionals on Schwartz
-space, the proof is trivially T itself — the genuine analytic content of Hormander's
-extension theorem will require a distributional refactoring. The inductive Bogoliubov
-construction of time-ordered products, which builds n-point functions from lower-order
-ones via causal factorization, remains the sole open sorry and constitutes the hardest
-component, estimated at weeks of work even after the distributional infrastructure is in
-place.
+This file formalizes the Epstein-Glaser approach to renormalization, which recasts the notorious infinities of perturbative quantum field theory not as a defect requiring ad hoc subtraction but as a well-posed problem of extending distributions across singular points. Following Epstein and Glaser (Ann. Inst. Henri Poincare A 19, 1973) and Scharf's Finite Quantum Electrodynamics, it defines the geometric predicates causallyPrecedes and spacelikeSeparated on Minkowski spacetime (Fin 4 to R), the Steinmann scalingDegree quantifying singularity strength via the vanishing of t^omega T(t x) as t goes to 0+, the extension theorem distribution_extension_exists, and the inductive Bogoliubov timeOrderedProduct. In actual particle physics this framework underpins rigorous perturbative QED and QCD: the finite renormalization ambiguity controlled by the scaling degree corresponds to the physical coupling constants and masses experiments measure. On formalization status the file is now fully sorry-free and axiom-free, with four assert_no_sorry regression guards confirming it. Crucially, the closures are honest but witness-shallow: distribution_extension_exists is trivially T extending itself because distributions are modeled as pointwise functions, timeOrderedProduct is the zero stub, and the two _unconditional companions (distribution_extension_exists_unconditional, timeOrderedProduct_causal_factorization_unconditional) close by rfl/point-evaluation rather than genuine analysis. Inline s469 statement-verification findings document that recovering the real Hormander 1971 extension content and the inductive Bogoliubov construction requires strengthening these statements to tempered distributions on the subspace of test functions vanishing near the origin.
 -/
 
 import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv

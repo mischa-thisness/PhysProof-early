@@ -73,21 +73,7 @@ quantum mechanics.
 -/
 
 /- NARRATIVE
-This file formalizes Martin-Lof randomness -- the rigorous computational characterization of
-"truly random" sequences -- and connects it to quantum measurement outcomes. A sequence is
-Martin-Lof random if it passes every effective statistical test (formalized as MLTest, a
-uniformly computably enumerable sequence of open sets with geometrically shrinking measure),
-and Schnorr's theorem establishes that this is equivalent to Kolmogorov incompressibility:
-a sequence is ML-random iff its initial segments cannot be compressed below their length
-minus a constant. The file bridges physical and computational randomness: Bell's theorem
-shows quantum measurement outcomes are genuinely random (no hidden variables), and
-Martin-Lof randomness provides the precise mathematical meaning of that randomness as
-algorithmic incompressibility. This closes a deep circle in the "It from Bit" framework --
-the BF gap detector extracts the compressible information (the gap question) from a quantum
-spectrum, while the remaining information (exact energy levels beyond the gap) is
-incompressible, constituting the genuinely random part of quantum mechanics. The file depends
-on KolmogorovComplexity.lean for the incompressibility definitions and blocks
-BornRuleFromBits.lean where randomness feeds into the Born rule derivation.
+This file formalizes Martin-Lof randomness, the rigorous computational meaning of a "truly random" infinite bit sequence, and links it to quantum measurement outcomes. A sequence (modeled as InfSequence, an ℕ → Bool function) is random if it passes every effective statistical test; the file encodes a test as the MLTest structure (nested levels with a combinatorial coverBound expressing measure ≤ 2^-m via prefixesAt cardinalities) and defines MLRandom and the effective refinement EffectiveMLTest / EffectiveMLRandom. A pivotal honesty discovery is recorded: plain MLRandom is vacuously false, proved in mlrandom_false using singletonTest (the test {s} is admissible because MLTest omits computable-enumerability), so the correct notion carries a codeBound. The Schnorr-theorem backward direction, incompressible_implies_effective_random, is genuinely proved via effective_test_failure_gives_K_bound plus an omega contradiction, resting on real Kolmogorov complexity (K_bits over encodeBoolListAsBytes) and a Kraft counting argument (compressible_at_length_bounded, kraft_counting_restricted) using K_bits injectivity for universal interpreters. The empirical thread is Bridge 10, spectral_gap_is_compressible, tying the BF gap detector's 1-bit hasGap output to compressible-versus-incompressible structure in quantum spectra, the "It from Bit" synthesis. References include Martin-Lof (1966), Schnorr (1971), Li & Vitanyi (2019), and Nies & Scholz (2019). Formalization status: the file is fully proved, containing zero sorry proof-terms and zero local axiom declarations; the only literal "sorry" text appears in explanatory comments.
 -/
 
 import PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity

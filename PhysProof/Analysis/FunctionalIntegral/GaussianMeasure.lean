@@ -137,29 +137,7 @@ PAPER: [Bogachev, Gaussian Measures, Thm 2.6.1](https://bookstore.ams.org/surv-6
 -/
 
 /- NARRATIVE
-This file formalizes Gaussian measures on infinite-dimensional Hilbert spaces and the
-Cameron-Martin theorem, which together provide the mathematical foundation for making
-sense of the "path integrals" that pervade modern quantum field theory. Following
-Bogachev's treatment of Gaussian measures (AMS Surveys, 1998) and the original
-Cameron-Martin paper (1944), the formalization defines a Gaussian measure as a structure
-carrying a mean vector, a positive self-adjoint covariance operator, the underlying
-probability measure, and a moment generating function identity E[exp(k,x)] = exp(k,m +
-1/2 k,Ck) that encodes the measure's full statistical content. The Cameron-Martin space
--- the range of the covariance operator -- is shown to be a linear subspace, and the
-Cameron-Martin density exp(k,x - k,m - 1/2 k,Ck) is proved measurable and normalized to
-integrate to 1, with the normalization proof factoring the density into a constant times
-the MGF integrand and then canceling via the MGF identity. In Euclidean quantum field
-theory, the free-field path integral is precisely a Gaussian measure with covariance C =
-(-Delta + m^2)^{-1}, and the Cameron-Martin theorem governs which field translations
-preserve the measure -- physically, which external source insertions yield well-defined
-expectations. Of the five declarations involving sorry, four are fully proved: the
-subspace properties, measurability of the density, and its normalization; the
-cameron_martin absolute continuity theorem itself reduces cleanly to the one remaining
-open sorry, cameron_martin_withDensity, which requires establishing the full
-measure-level identity mu(. + Ck) = mu.withDensity(rho_k) -- a "very hard" result that
-depends either on upgrading the currently placeholder characteristic function field from
-True to the actual Fourier identity or on a finite-dimensional approximation argument via
-Kolmogorov extension.
+This file formalizes Gaussian measures on real Hilbert spaces and the Cameron-Martin theorem, the mathematical bedrock for making sense of the path integrals of quantum field theory, where the free-field Euclidean measure is a Gaussian with covariance C = (-Delta + m^2)^{-1}. Following Bogachev's Gaussian Measures (AMS 1998) and the original Cameron-Martin paper (1944), the structure GaussianMeasure bundles a mean, a positive self-adjoint covariance operator, an underlying probability measure, a concrete characteristic-function field charFunction (the predicate GaussianCharFunctionHolds, asserting Mathlib's charFun equals exp(i⟪ξ,m⟫ - ⟪ξ,Cξ⟫/2)), and an mgf identity. That predicate is genuinely discharged in two regimes: dirac_zero_covariance for the degenerate Dirac case and, notably, GaussianCharFunctionHolds.placeholder_unconditional, which on finite-dimensional H constructs an honest witness by pulling Mathlib's multivariateGaussian back along an orthonormal basis (covarianceMatrix, its isHermitian/posSemidef lemmas, gaussianMeasureOnH, charFun_multivariateGaussian). The Cameron-Martin space (Set.range covariance) is proved a subspace; cameronMartinDensity is proved measurable and proved to integrate to 1 via the MGF. Physically this density governs how external source insertions translate the field measure. Formalization status: the file has zero sorry proof-terms; every theorem carries a real proof. The single open ingredient — the measure-level identity μ(·+Ck) = μ.withDensity(ρ_k) — is isolated as one named private axiom, cameron_martin_withDensity_axiom, which cameron_martin_withDensity and the corollary cameron_martin invoke; its docstring documents the Mathlib gap and citations.
 -/
 
 noncomputable section

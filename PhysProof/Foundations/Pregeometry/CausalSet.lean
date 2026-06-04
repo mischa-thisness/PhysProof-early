@@ -19,15 +19,7 @@ links:
   - Mathlib LocallyFiniteOrder | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Finset/Defs.html | mathlib
 -/
 /- NARRATIVE
-Causal set theory is the most minimal pregeometric proposal: spacetime is nothing more
-than a locally finite partial order. The order relation encodes causality, and local
-finiteness encodes Planck-scale discreteness. By the Hawking-King-McCarthy and Malament
-theorems, the causal order of a spacetime determines its conformal geometry, and adding
-the volume information from element counting (one element per Planck volume) determines
-the full Lorentzian metric. This file provides the foundational definitions -- CausalSet,
-causal intervals, chains, antichains, and volume counting -- on which all other
-pregeometry modules depend. The connection to Wheeler's It from Bit is direct: each
-causal relation x <= y is a single bit, and the totality of these bits IS the spacetime.
+Causal set theory is the most minimal pregeometric proposal for quantum gravity: spacetime is nothing more than a locally finite partial order, where the order relation encodes causality and local finiteness encodes Planck-scale discreteness. This matters because, by the Hawking-King-McCarthy and Malament (1977) theorems, the causal order alone fixes a spacetime's conformal geometry, and adding element-counting volume recovers the full Lorentzian metric. The file defines the class CausalSet (a Countable, LocallyFiniteOrder PartialOrder built on Mathlib's Finset.Icc), plus causalInterval, causalVolume, IsLink, IsChain, IsAntichain, causalPast, and causalFuture, following Bombelli-Lee-Meyer-Sorkin (1987) and Surya's 2019 review. The empirical hook is sharp: the Bekenstein bound becomes the statement that causal sets are locally finite, witnessed concretely by bekenstein_constrains_causet_size, and the It-from-Bit reading is that each relation x ≤ y is one bit whose totality is the spacetime. On status: the file is sorry-free. Every theorem is genuinely proved, including causalVolume_mono, causalVolume_self, isChain_singleton, isAntichain_singleton, the causalInterval membership lemmas, and the past/future monotonicity lemmas. One honest local axiom remains, order_plus_number_eq_geometry, asserting the opaque placeholder Prop CausalSetDeterminesGeometry (the Malament-plus-counting credo); it is deliberately opaque rather than defeq to True so the audit flags it as Mathlib-debt, to be discharged once Lorentzian differential geometry lands in Mathlib.
 -/
 /- REFERENCES
 PAPER: Bombelli, Lee, Meyer, Sorkin, "Space-time as a causal set", Phys. Rev. Lett. 59 (1987) 521-524

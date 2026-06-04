@@ -26,19 +26,7 @@ standard axioms.
 -/
 
 /- NARRATIVE
-The mechanical-honesty ladder, strongest rung. `assert_no_sorry` forbids
-`sorryAx`. `assert_not_axiom X uses AX` forbids one named axiom. This command
-forbids *every* axiom except Lean's irreducible three — `propext`,
-`Classical.choice`, `Quot.sound` — which are the logical bedrock every Mathlib
-proof stands on. A declaration that passes `assert_pure_kernel` rests on
-classical logic alone: no PhysProof axiom, no Mathlib-debt axiom, no `sorry`.
-
-This is the right guard for a "pure-kernel property surface": a family of
-lemmas deliberately proved from a hypothesis (e.g. a transfer-matrix
-square-root *property*) rather than from an axiomatized theorem, so that a
-future honest discharge of that axiom preserves them unchanged. Locking the
-surface with `assert_pure_kernel` makes "this does not secretly depend on the
-spectral theorem" a compile-time invariant instead of a docstring.
+This module supplies the strongest rung of PhysProof's mechanical-honesty ladder: a compile-time guarantee that a declaration rests on nothing but classical logic, with no project debt and no admitted gap. Where assert_no_sorry forbids sorryAx and assert_not_axiom rules out a single named axiom, the command defined here, assert_pure_kernel, rules out every axiom at once except Lean's three irreducible standard ones — propext, Classical.choice, and Quot.sound — the logical bedrock under all of Mathlib. A declaration that passes therefore depends on no PhysProof axiom, no Mathlib-debt axiom, and no sorry. The implementation is a Lean elaboration command (elab "assert_pure_kernel " n:ident : command) that resolves the named constant via realizeGlobalConstNoOverloadWithInfo, walks its transitive axiom set with Lean.collectAxioms, filters out the three permitted standard axioms, and throwErrors listing any offenders if the remainder is nonempty. Its intended use is locking a "pure-kernel property surface" — a family of lemmas proved from a hypothesis (for instance a transfer-matrix square-root property) rather than from an axiomatized theorem — so a future honest discharge leaves them untouched and "does not secretly depend on the spectral theorem" becomes a build invariant rather than a docstring. References: de Moura and Ullrich's Lean 4 CADE 28 paper and the companion AssertNotAxiom.lean. Formalization status: the file is fully implemented and complete — it contains zero sorry proof-terms and zero local axiom declarations, defining only the metaprogramming command itself, with nothing left open or admitted.
 -/
 
 import Lean.Elab.Command

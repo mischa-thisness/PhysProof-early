@@ -158,29 +158,7 @@ PAPER: George et al. (2026), Appendix E
 -/
 
 /- NARRATIVE
-This file formalizes the idea that neural networks can serve as certified detectors of
-spectral gaps in quantum Hamiltonians, bridging the discrete gap detection of Brainfuck
-programs (from the It-from-Bit module) to continuous finite-dimensional spectral analysis
-with machine-checked error bounds. The approach follows George, Cruden, Zhong, Zhang and
-Anandkumar's TorchLean framework (2026) for its SSA/DAG computation graph semantics and
-Interval Bound Propagation, combined with the classical Universal Approximation Theorem
-of Cybenko (1989) and Hornik (1991): since the spectral gap of a Hermitian matrix is a
-continuous function of its entries (by Weyl perturbation theory), a single-hidden-layer
-ReLU network can approximate it to arbitrary precision on any compact domain of bounded
-Hamiltonians. The formalization constructs ReLU MLPs as explicit weight-bias
-compositions, proves their continuity and monotonicity, establishes IBP soundness for
-ReLU and affine-ReLU layers, and defines the spectral gap via Mathlib's Hermitian
-eigenvalue API. This pipeline has direct physical meaning: lattice Yang-Mills
-Hamiltonians are finite-dimensional Hermitian operators whose spectral gaps correspond to
-the mass gap, so a neural network with IBP-certified output bounds exceeding zero
-constitutes formally verified numerical evidence for a mass gap on finite lattices,
-though the continuum limit remains the open mathematical problem. Of the four
-sorry-carrying declarations, the spectral gap non-negativity proof and the IBP soundness
-results are fully proved, while three sorrys remain open: the Universal Approximation
-Theorem itself (hard, requiring piecewise-linear approximation and ReLU decomposition as
-in TorchLean Appendix E), eigenvalue continuity for the spectral gap function (medium,
-requiring Weyl's inequality from perturbation theory), and the composite neural gap
-detection theorem that depends on both.
+This module bridges PhysProof's discrete It-from-Bit gap detector to the continuum, formalizing the idea that verified neural networks can serve as certified detectors of spectral gaps in finite-dimensional quantum Hamiltonians, with the lattice Yang-Mills mass gap as the motivating target. It follows George et al.'s TorchLean framework (arXiv:2602.22631, 2026) for SSA/DAG computation-graph semantics (OpKind, GraphNode, ComputationGraph) and Interval Bound Propagation, combined with the classical Universal Approximation Theorem of Cybenko (1989) and Hornik (1991). Its centerpiece, universal_approximation_scalar_unconditional, is a genuine, fully honest proof: it constructs an explicit ReLU MLP (via cybenkoMLP and the explicit weight matrices cybenkoW₁/cybenkoB₁/cybenkoW₂/cybenkoB₂) realizing a piecewise-linear interpolant and proves uniform ε-approximation on any compact interval from uniform continuity, with no axiom dependency. Supporting results include reluMLP_continuous, ibp_relu_sound, ibp_affine_relu_sound, spectralGapMatrix_nonneg, and flattenMatrix_continuous, all proved outright. Contrary to the now-stale narrative claiming four sorry-carrying declarations with three open, the file currently contains zero sorry proof-terms and zero local axiom declarations; the four key results are guarded by assert_no_sorry. Honestly, several capstones remain conditional-form: spectralGapMatrix_continuous(_split) take eigenvalue continuity as hypotheses (pending a Mathlib Weyl-perturbation API), and neural_extends_bf_gap_detection, neural_simulation_thesis, and neural_yangmills_gap_bound repackage supplied witnesses or premises. The unconditional gap-detection extension lives downstream in NeuralGapDetection.lean, where it depends on Mathlib-debt axioms.
 -/
 
 set_option autoImplicit false

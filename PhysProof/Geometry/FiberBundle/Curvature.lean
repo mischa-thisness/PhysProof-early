@@ -135,28 +135,7 @@ PAPER: [Atiyah-Hitchin-Singer 1978, or Donaldson-Kronheimer Ch. 2](https://schol
 -/
 
 /- NARRATIVE
-This file formalizes the curvature of a gauge connection -- the mathematical object
-physicists call the field strength tensor -- which is the central quantity in Yang-Mills
-theory and the starting point for the Millennium Prize mass gap problem. Following
-Kobayashi and Nomizu's structure equation F = dw + [w,w], the file builds the curvature
-2-form on a principal G-bundle, proves it is horizontal and G-equivariant, establishes
-the Bianchi identity D_A F = 0 (the topological Yang-Mills equation), defines the
-Yang-Mills action S[A] = (1/2) integral Tr(F wedge *F), and shows that self-dual
-instantons automatically satisfy the dynamical Yang-Mills equation D_A *F = 0 via
-Bianchi. The Bogomolny bound S >= 8 pi^2 |k|, following Atiyah-Hitchin-Singer and
-Donaldson-Kronheimer, is stated with the second Chern number as topological charge. In
-physics, the curvature specializes to the electromagnetic field tensor for U(1) gauge
-theory and to the gluon field strength for SU(3) QCD, where the non-abelian bracket term
-[A,A] encodes the gluon self-interaction responsible for confinement. All 16 declarations
-are sorry-free and verified by assert_no_sorry guards, but this comes with a significant
-caveat: the current infrastructure uses placeholder types where the Lie bracket returns
-zero (abelian approximation), the Hodge star is the identity, and the action and Chern
-number evaluate to zero, so the proofs reduce to trivial algebraic identities. The type
-signatures faithfully capture the real mathematical architecture -- antisymmetric
-g-valued 2-forms, equivariance under gauge transformations, the self-duality
-decomposition -- and will carry genuine content once the exterior derivative on g-valued
-forms, a non-trivial Lie bracket with structure constants, and integration on Riemannian
-manifolds are implemented upstream.
+This file formalizes the curvature of a gauge connection, the object physicists call the field strength, which is the central quantity of Yang-Mills theory and the entry point to the Clay mass-gap problem. Following Kobayashi-Nomizu's structure equation F equals dw plus the bracket of w with w, it builds the Lie-algebra-valued 2-form CurvatureForm on a principal G-bundle, proves CurvatureForm.is_horizontal and CurvatureForm.equivariant, states the Bianchi identity bianchi_identity_bundle, defines yangMillsActionBundle and IsYangMillsBundle, and derives selfDual_is_yangMills, antiSelfDual_is_yangMills, yangMillsAction_nonneg, and the Bogomolny bound yangMills_topological_bound via secondChernNumber, citing Atiyah-Hitchin-Singer 1978, Donaldson-Kronheimer, Nakahara, and Milnor-Stasheff. The physics specializes to U(1) Maxwell and SU(3) QCD. A large GaugeLieAlgebra section (sessions 453-458) supplies genuine, non-placeholder content: the structure-constant bracket bracketSC with proven bilinearity, alternation (bracketSC_self), skew-symmetry, and a generic Jacobi capstone (bracketSC_jacobi_of_satisfiesJacobi); the su(2) Levi-Civita algebra with su2_jacobi, su2Bracket_ne_zero, and Su2 as a Mathlib LieRing/LieAlgebra; the su(3) Gell-Mann table (gellMann) in a rational rescaled basis with Cartan, isospin, U/V-spin, and matrix-commutator bridge theorems; and the non-abelian fieldStrengthBracket. Formalization status: the file is sorry-free; every declaration typechecks and is guarded by assert_no_sorry. It carries exactly one local axiom, LieAlgValued2FormIsSmooth.placeholder, with its opaque smoothness Prop, pending in-house smooth-manifold infrastructure. The bundle-curvature layer still uses placeholder types (zero bracket, identity Hodge star, zero action and Chern number), so those proofs reduce to trivial identities, whereas the GaugeLieAlgebra brackets are genuinely non-zero, kernel-checked Lie algebras.
 -/
 
 namespace PhysProof

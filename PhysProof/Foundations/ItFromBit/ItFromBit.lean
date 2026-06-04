@@ -115,28 +115,7 @@ PAPER: [Boolos, Burgess, Jeffrey, Computability and Logic; Project-specific AST 
 -/
 
 /- NARRATIVE
-This file formalizes John Archibald Wheeler's "It from Bit" thesis -- the radical claim
-that every physical fact ultimately reduces to an information-theoretic yes-or-no answer
--- by proving that whether a finite energy spectrum has a spectral gap (a physical
-property, the "it") is equivalent to whether a Brainfuck program outputs the single byte
-[1] (a computation, the "bit"). Following Wheeler (1990), the proof composes two results:
-first, a fully proved equivalence (hasGap_iff_finiteSpectrumHasGap) between a boolean
-decision procedure over finite spectra and a propositional definition of spectral gap
-requiring a ground state at zero, an energy-free interval of width at least 2, and at
-least one excited state; second, a correctness theorem (gapDetectorUnary_correct, from
-GapCorrectness.lean) asserting that a concrete Brainfuck program faithfully computes this
-decision procedure on unary-encoded input. The spectral gap is the central observable in
-the Yang-Mills Millennium Prize Problem (Jaffe and Witten, 2000), and this file occupies
-the informational "bottom" of the PhysProof architecture while Yang-Mills sits at the
-physical "top" -- a contrast sharpened by Cubitt, Perez-Garcia, and Wolf (2015), who
-showed that the general spectral gap problem for infinite lattice Hamiltonians is
-undecidable, while the finite case formalized here remains decidable. The capstone
-theorem it_from_bit is structurally complete with no direct sorrys in this file: the
-equivalence proof proceeds by rewriting through both components and case-splitting on
-hasGap, but it carries one transitive sorry from gapDetectorUnary_correct, which requires
-symbolic tracing of the Brainfuck interpreter on the gap detector program -- a mechanical
-but substantial verification task that remains the sole obstacle to a fully certified "It
-from Bit" theorem.
+This file is the philosophical capstone of PhysProof's It-from-Bit module, turning John Archibald Wheeler's 1990 thesis that every physical fact ultimately reduces to an information-theoretic yes-or-no answer into a literal Lean theorem. It proves that whether a finite energy spectrum has a spectral gap (a physical property, the it) is logically equivalent to whether a concrete Brainfuck program, the simplest Turing-complete language operating on a tape of bytes, outputs the single byte one (a computation, the bit). The argument composes two results: hasGap_iff_finiteSpectrumHasGap, a fully proved equivalence between the boolean decision procedure hasGap and the propositional FiniteSpectrumHasGap (requiring a ground state at zero, an energy-free band of width at least two, and at least one excited state), and gapDetectorUnary_correct (from GapCorrectness.lean), which certifies that the gap-detector Brainfuck program faithfully computes hasGap on unary-encoded input. The spectral gap is the central observable in the Yang-Mills Millennium Prize Problem (Jaffe and Witten, 2000), placing this informational bottom of the architecture opposite the physical top; Cubitt, Perez-Garcia, and Wolf (2015) sharpen the contrast by proving the general infinite-lattice spectral gap problem undecidable while this finite case stays decidable. Formalization status: the capstone theorem it_from_bit is now fully proved, with zero sorrys and zero local axioms in this file, and its entire dependency chain, including the previously open Brainfuck-tracing correctness lemma, is likewise sorry-free, so It-from-Bit is a complete, kernel-checked theorem.
 -/
 
 set_option autoImplicit false

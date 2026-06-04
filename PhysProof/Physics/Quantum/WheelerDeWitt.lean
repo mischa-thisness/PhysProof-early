@@ -17,17 +17,7 @@ links:
   - Hartle-Hawking no-boundary proposal (1983) | https://doi.org/10.1103/PhysRevD.28.2960 | paper
 -/
 /- NARRATIVE
-The Wheeler-DeWitt equation H*Psi = 0 is the Schrodinger equation of the universe -- but
-with the Hamiltonian constraint H = 0, there is no external time parameter. This is the
-deepest "It from Bit" challenge for cosmology: time itself must emerge from within the
-wave function rather than being imposed from outside. This file formalizes the
-minisuperspace reduction to FLRW cosmology, where the WDW equation becomes the ODE
-(-d^2/da^2 + U(a))*Psi(a) = 0 with potential U depending on the cosmological constant
-and spatial curvature. The WheelerDeWittEquation structure carries actual mathematical
-content: differentiability, the potential equation pointwise, and normalizability. Key
-results include the de Sitter turning point theorem (proved sorry-free) and statements
-of the Page-Wootters mechanism (time from entanglement) and the Hartle-Hawking
-no-boundary proposal.
+The Wheeler-DeWitt equation HΨ = 0 is the Schrodinger equation of the universe, but the Hamiltonian constraint H = 0 means there is no external time parameter, posing the deepest "It from Bit" challenge for cosmology: time must emerge from within the wave function rather than being imposed from outside. This file formalizes the minisuperspace reduction to FLRW cosmology, where the WDW equation becomes the ODE (-d²/da² + U(a))Ψ(a) = 0. The MinisuperspaceWDW structure carries the cosmological constant and spatial curvature, with MinisuperspaceWDW.potential defining U(a) = k·a² − (Λ/3)·a⁴; the WheelerDeWittEquation structure binds real mathematical content — differentiability via hamiltonianConstraint, the pointwise iteratedDeriv 2 condition via potential_equation, and IntegrableOn-based normalizability. References include DeWitt (1967), Hartle-Hawking (1983), Page-Wootters (1983), and Isham (1992). On formalization status: there are zero sorry proof-terms. Three minisuperspace lemmas are genuinely proved — flat_potential_eq, potential_at_zero, and deSitter_turning_point (the de Sitter turning point at a² = 3/Λ). The three deeper conceptual bridges — wdw_vs_stone, page_wootters_mechanism, and hartle_hawking_no_boundary — are stated as opaque Props (WdwVsStoneHolds, PageWoottersMechanismHolds, HartleHawkingNoBoundaryHolds) and discharged honestly through three named local axioms, not sorrys, so they surface visibly under #print axioms. Four assert_no_sorry regression guards confirm the sorry-free status.
 -/
 /- REFERENCES
 PAPER: DeWitt, "Quantum Theory of Gravity. I. The Canonical Theory", Phys. Rev. 160 (1967) 1113-1148

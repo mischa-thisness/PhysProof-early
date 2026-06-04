@@ -59,17 +59,7 @@ they formalize what "grand unified proof" means.
 -/
 
 /- NARRATIVE
-This is the capstone file of PhysProof, bringing together three levels of unification
-into a single coherent mathematical framework. Physical unification embeds the
-Standard Model gauge group into compact simple groups (SU(5), Spin(10)) with anomaly
-cancellation and symmetry breaking. Methodological unification quantifies the mass
-gap theorem over ALL compact simple Lie groups G, so proving it for any G proves it
-for every GUT group simultaneously. Philosophical unification closes the bootstrap:
-the Lean kernel verifying this proof is itself a computation bounded by Bekenstein
-(Layer 2), whose energy spectrum is physical (Layer 3), and whose correctness is
-the content of the proof (Layer 1). Most theorems are sorry'd -- they depend on the
-Millennium Prize Problem -- but the type signatures precisely formalize what "grand
-unified proof" means as a mathematical statement.
+This is the capstone file of PhysProof, asserting that the Yang-Mills mass gap, grand unification, and information-theoretic self-reference cohere as one mathematical framework across three levels: physical unification embeds the Standard Model group into compact simple groups SU(5) and Spin(10); methodological unification quantifies the gap over every CompactSimpleLieGroup G; philosophical unification closes the bootstrap where the verifying Lean kernel is itself a Bekenstein-bounded physical computation. The conditional-form headlines grand_unified_proof_su5, grand_unified_proof_spin10, mass_gap_universality, and grand_unified_bootstrap take the Clay Millennium mass gap as a hypothesis and assemble it with proved facts (anomaly_cancels_su5, the Baez-Huerta commutative diagram, su5_dim, spinor_dim_formula). A bridge suEquiv/suHomeomorph transfers the in-house CompactSimpleLieGroup instance to Mathlib's specialUnitaryGroup, fully proving all fields including noSmallSubgroups and yielding instCompactSimpleSU3/SU5. References: Jaffe & Witten (2000), Georgi & Glashow (1974), Baez & Huerta (2010), Wheeler (1990). Empirically, conjuncts pin down testable structure (anomaly cancellation, the 24 SU(5) gauge bosons, the right-handed-neutrino-filling 16). Status, current: the file is entirely sorry-free. Every theorem, including the four honest _unconditional companions (su5, spin10, mass_gap_universality, bootstrap), closes with a real proof term, discharging the mass-gap conjuncts through yang_mills_existence_and_mass_gap_unconditional. Exactly one local axiom remains, BekensteinVerificationBoundHolds.placeholder, an opaque stand-in for an unformalized Bekenstein verification bound; six declarations carry assert_no_sorry regression guards.
 -/
 
 /- REFERENCES

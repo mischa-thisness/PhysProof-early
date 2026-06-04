@@ -146,26 +146,7 @@ PAPER: [Pazy, Theorem 1.4.3](https://scholar.google.com/scholar?q=Pazy%2C%20Theo
 -/
 
 /- NARRATIVE
-This file formalizes strongly continuous one-parameter semigroups (C₀-semigroups) of
-bounded operators on Hilbert spaces, the mathematical framework that governs how
-dissipative physical systems evolve irreversibly in time -- from heat diffusion to the
-decay of excited quantum states. The formalization follows Pazy (1983, Theorems 1.2.4 and
-1.4.3) and Engel and Nagel (2000, Chapter II), defining the C₀-semigroup structure
-(initial condition T(0) = I, semigroup law T(s+t) = T(s)T(t), strong continuity), its
-infinitesimal generator as the right derivative of the orbit map, and three central
-results: that the generator domain is dense (via approximate identities t^{-1}
-integral_0^t T(s)x ds that converge to x), the integral identity T(t)x - x = integral_0^t
-T(s)(Ax) ds connecting semigroup and generator, and that the generator is a closed
-operator (proved by passing to the limit under the integral using Banach-Steinhaus for
-uniform operator norm bounds on compact intervals). In Euclidean quantum field theory,
-Wick rotation sends the unitary group e^{-iHt} to the contraction semigroup e^{-tH}, and
-a mass gap Delta > 0 manifests as exponential decay e^{-Delta t} on the vacuum's
-orthogonal complement -- making this semigroup machinery essential for the
-Osterwalder-Schrader reconstruction pathway to Yang-Mills. Since Mathlib has no
-C₀-semigroup infrastructure, all definitions and proofs are built from scratch atop
-Mathlib's interval integral and Banach space APIs. All 14 declarations that previously
-carried sorry are now fully proved, with assert_no_sorry regression guards, making this
-module completely verified.
+This file formalizes strongly continuous one-parameter semigroups (C0-semigroups) of bounded operators on a complex Hilbert space, the framework governing irreversible time evolution of dissipative physical systems, from heat diffusion to the decay of excited quantum states. Following Pazy (1983, Theorems 1.2.4 and 1.4.3) and Engel and Nagel (2000, Chapter II), the structure C0Semigroup packages the initial condition map_zero (T(0)=I), the semigroup law map_add (T(s+t)=T(s)T(t) for nonnegative times), and strong_continuity of each orbit map. It defines IsContraction and growthBound, the extension TExtend for interval-integral machinery, and the infinitesimal generator as an UnboundedOperator whose domain is the set of x where the right difference quotient converges. Three central theorems are proved in full: domain_dense (the time average from approximate identities converges to x), semigroup_integral_identity (T(t)x - x = integral of TExtend s (Ax)), and generator_isClosed, the last established by passing to the limit under the integral via banach_steinhaus for uniform operator-norm bounds on compact intervals; the reusable approx_ident_in_generator_domain extracts the averaging fact. Physically, Wick rotation sends e^{-iHt} to the contraction semigroup e^{-tH}, where a mass gap Delta manifests as decay e^{-Delta t} on the vacuum's orthogonal complement, central to the Osterwalder-Schrader pathway to Yang-Mills. Since Mathlib has no C0-semigroup theory, everything is built in-house. The module is completely verified: zero proof-term sorrys and zero local axioms, with assert_no_sorry guards on generator, generator_isClosed, and semigroup_integral_identity.
 -/
 
 noncomputable section

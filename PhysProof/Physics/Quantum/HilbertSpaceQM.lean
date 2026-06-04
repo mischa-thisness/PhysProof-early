@@ -99,27 +99,7 @@ PAPER: [Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https
 -/
 
 /- NARRATIVE
-This file formalizes the mathematical backbone of quantum mechanics -- the rules that
-govern how physical states evolve and how measurements yield probabilities --
-establishing the Hilbert space framework that every quantum field theory builds upon.
-Following von Neumann's operator-algebraic formulation, with the rigorous
-functional-analytic foundations of Reed and Simon, it defines quantum states as unit
-vectors in a complex Hilbert space, observables as bounded self-adjoint operators, and
-proves three central results: the Robertson uncertainty principle (ΔA·ΔB ≥ ½|⟨[A,B]⟩|),
-unitarity of time evolution U(t) = exp(-iHt), and Ehrenfest's theorem relating
-expectation-value dynamics to the commutator with the Hamiltonian. The uncertainty
-principle proof proceeds geometrically, re-expressing standard deviations as norms of
-mean-shifted operator images, then chaining the triangle inequality on z - conj(z) with
-Cauchy-Schwarz; unitarity follows from Mathlib's lemma that exponentiation of
-skew-adjoint operators lands in the unitary group. These results underpin all of
-experimental quantum physics: the uncertainty principle constrains every simultaneous
-measurement from electron orbitals to quantum computing gate fidelities, while
-Ehrenfest's theorem recovers classical equations of motion for expectation values,
-bridging the quantum-classical correspondence. The file is fully sorry-free, with all
-theorems machine-checked, though the restriction to bounded operators means physically
-important unbounded Hamiltonians (such as the harmonic oscillator or hydrogen atom)
-require the separate UnboundedOperator module where Stone's theorem provides the general
-construction.
+This file formalizes the mathematical backbone of quantum mechanics — how states live, how observables are measured, and how time evolves them — establishing the Hilbert space framework on which every quantum field theory is built. Following von Neumann's operator formulation with the functional-analytic rigor of Reed and Simon, it defines QuantumState as a unit vector in a complex Hilbert space, Observable as a bounded self-adjoint operator, and derives expectationValue, variance, stdDev, the commutator, and the Born-rule scaffolding. The headline results are all proved: Observable.spectrum_real (the spectrum of a self-adjoint operator is real), expectationValue_real (⟨ψ,Aψ⟩ has vanishing imaginary part), the Robertson uncertainty_principle (ΔA·ΔB ≥ ½|⟨[A,B]⟩|), timeEvolution_unitary (U(t)=exp(-iHt) is unitary via skew-adjointness and exp_mem_unitary_of_mem_skewAdjoint), and ehrenfest, linking expectation-value dynamics to the commutator with the Hamiltonian. The uncertainty proof is geometric: private lemmas norm_sq_shifted and stdDev_eq_norm_shifted recast standard deviations as norms of mean-shifted operator images, then commutator_inner_eq plus a triangle-inequality bound on z−conj(z) and Cauchy-Schwarz close it. These underpin experimental physics, from measurement limits in quantum computing to the classical limit Ehrenfest recovers. As to formalization status, the file is fully sorry-free and declares no local axioms; three theorems carry assert_no_sorry regression guards. The restriction to bounded operators means unbounded Hamiltonians live in the separate UnboundedOperator module where Stone's theorem applies.
 -/
 
 import Mathlib

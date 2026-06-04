@@ -240,29 +240,7 @@ PAPER: Streater & Wightman, PCT, Ch. 3; Glimm & Jaffe Ch. 6
 -/
 
 /- NARRATIVE
-This file formalizes the Wightman axioms, the mathematical foundation that defines what
-it means for a quantum field theory to be rigorous, and whose satisfaction for Yang-Mills
-gauge theory is precisely what the Clay Millennium Prize demands. Following Streater and
-Wightman's classic formulation in "PCT, Spin and Statistics, and All That," the file
-encodes all seven axioms (W0-W7) as fields of a single Lean 4 structure -- separable
-Hilbert space, unique Poincare-invariant vacuum, unitary representation of the Poincare
-cover SL(2,C) semidirect R^4 (to accommodate half-integer spin), the spectral condition
-requiring energy-momentum in the forward light cone, fields as operator-valued tempered
-distributions on Schwartz space, a common dense invariant domain, covariance under the
-spin representation, and bosonic microcausality -- together with definitions of mass gap,
-nontriviality, non-Gaussianity, and the Schwinger-Dyson condition linking quantum
-correlators to classical field equations. The empirical motivation traces to the Lamb
-shift (Lamb and Retherford, 1947), whose precision confirmation of QED loop corrections
-exposed the need for mathematically rigorous QFT beyond formal perturbation theory, while
-the mass gap definition targets the ~1.5 GeV lightest glueball predicted by lattice QCD
-simulations. The WightmanTheory structure itself is sorry-free; of six declarations with
-sorry, three are fully proved -- including a corrected theorem
-(isNonGaussian_implies_field_nonzero) that emerged after the formalization revealed the
-originally stated implication to be false when fields act as nonzero scalars on a
-one-dimensional vacuum sector. The three remaining sorrys are the Poincare covariance
-axiom (requiring domain invariance infrastructure), the pointwise Wightman distribution
-kernel (blocked on the Schwartz nuclear theorem), and the original false statement
-(preserved with detailed documentation of the counterexample and correct fix).
+This file formalizes the Wightman axioms, the mathematical definition of what it means for a relativistic quantum field theory to be rigorous on Minkowski spacetime, whose satisfaction for SU(3) Yang-Mills with a spectral gap is precisely what the Clay Millennium Prize demands. Following Streater and Wightman's "PCT, Spin and Statistics, and All That," the central structure WightmanTheory packages all seven axioms W0-W7 as fields: a separable Hilbert space, a unique Poincare-invariant normalized vacuum, a strongly continuous unitary representation of the cover PoincareCover = R^4 semidirect SL(2,C), the spectral condition placing the joint energy-momentum spectrum in forwardLightCone, fields as operator-valued tempered distributions on SchwartzSpace4 over a dense invariant commonDomain, spin-representation covariance built on poincareActTestFn, and bosonic microcausality. It defines hasMassGap (delegating to HasMassGap), isNontrivial, isNonGaussian, schwingerDysonCondition, hasClassicalLimit, applyFieldOps, and smearedWightmanFunction. The empirical motivation traces to the Lamb shift (Lamb-Retherford 1947); the mass-gap target is the ~1.5 GeV lightest glueball from lattice QCD, with fourthHaarMoment_SUN encoding the non-abelian C_4(N)=2 witness. As to status: the file is entirely sorry-free and declares no axioms. The proved theorems include smearedWightmanFunction_nil, applyFieldOps_nil/cons, fourthHaarMoment_pos/ne_zero, haarKurtosis_ne_gaussian, and the corrected isNonGaussian_implies_field_nonzero, which replaced the originally false isNonGaussian_implies_isNontrivial (counterexample: scalar field on one-dimensional H). The earlier covariance default sorry and the dead wightmanFunction kernel were removed; four assert_no_sorry guards lock in the result.
 -/
 
 import Mathlib
