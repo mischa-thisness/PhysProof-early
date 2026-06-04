@@ -9,6 +9,7 @@ import { FONTS } from './fonts/fonts.js';
 import { MASCOT_SVG } from './assets/mascot.js';
 import { AWARENESS_PAPER_HTML, AWARENESS_FIGURES } from './assets/awareness-paper.js';
 import { IN_VERSE_PAPER_HTML, IN_VERSE_FIGURES } from './assets/in-verse-paper.js';
+import { CYCLIC_UNIVERSE_PAPER_HTML, CYCLIC_UNIVERSE_FIGURES } from './assets/cyclic-universe-paper.js';
 import { YANG_MILLS_PAPER_HTML, YANG_MILLS_FIGURES } from './assets/yang-mills-paper.js';
 import { BOOTSTRAP_PAPER_HTML, BOOTSTRAP_FIGURES } from './assets/bootstrap-paper.js';
 import { GUP_PAPER_HTML, GUP_FIGURES } from './assets/gup-paper.js';
@@ -322,6 +323,31 @@ export default {
         var srFigSvg = SIGNED_RIESZ_FIGURES[srFigName];
         if (!srFigSvg) return new Response("Figure not found", { status: 404 });
         return new Response(srFigSvg, {
+          headers: withSecurityHeaders({
+            "Content-Type": "image/svg+xml; charset=utf-8",
+            "Cache-Control": "public, max-age=3600"
+          })
+        });
+      }
+
+      // Quantum Cyclic Universe paper — "The Clock That Strikes Once" (Papers/quantum-cyclic-universe/)
+      // A balanced/honest companion to Carroll-Diachenko-Dulani 2026 (arXiv:2605.30405).
+      if (path === "/cyclic-universe" || path === "/cyclic-universe/") {
+        return new Response(CYCLIC_UNIVERSE_PAPER_HTML, {
+          headers: withSecurityHeaders({
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "public, max-age=300"
+          })
+        });
+      }
+      if (path.startsWith("/cyclic-universe/figures/") && path.endsWith(".svg")) {
+        var cuFigName = path.slice("/cyclic-universe/figures/".length);
+        if (!/^[a-zA-Z0-9_.\-]+\.svg$/.test(cuFigName)) {
+          return new Response("Invalid figure name", { status: 400 });
+        }
+        var cuFigSvg = CYCLIC_UNIVERSE_FIGURES[cuFigName];
+        if (!cuFigSvg) return new Response("Figure not found", { status: 404 });
+        return new Response(cuFigSvg, {
           headers: withSecurityHeaders({
             "Content-Type": "image/svg+xml; charset=utf-8",
             "Cache-Control": "public, max-age=3600"

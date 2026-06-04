@@ -1,0 +1,132 @@
+/- @dashboard
+id: cyclic_universe_time_symmetry
+label: Quantum Cyclic Universe — Bounce Time-Symmetry
+domain: cosmology_gravity
+phase: 10
+difficulty: easy
+blocks:
+blockedBy: cyclic_universe_entropy
+desc: The bounce symmetry of Carroll-Diachenko-Dulani (2026) §IV — in the natural real gauge (real amplitudes, real-symmetric macrostate projectors) the quantum Boltzmann entropy is an exactly even function of time about the bounce, S_QB(-t)=S_QB(t).
+relevance: The low-entropy minimum of S_QB is read as a crunch/bounce/bang. The paper derives the exact Fourier condition (eq. 25) for the entropy curve to be symmetric about that minimum, and notes the amplitudes can be chosen real by absorbing phases. This node proves the sufficiency half honestly: under a real symbol time reversal conjugates the state (ψ(-t)=conj ψ(t)), a real-entry projector's quadratic form conjugates with its argument, and hence p_a(-t)=p_a(t) and S_QB(-t)=S_QB(t). The general necessity direction needs Fourier-mode independence and is left as documented physics, not over-claimed.
+diffRationale: Easy. Three short lemmas (phase conjugation under time reversal, quadratic-form conjugation, even-ness) via map_mul / conj_I / conj_ofReal and Complex.conj_re. Zero axioms, zero sorrys.
+ref: Carroll, Diachenko, Dulani, arXiv:2605.30405 (2026), §IV eqs. (21)-(25)
+url: https://arxiv.org/abs/2605.30405
+links:
+  - Carroll, Diachenko, Dulani 2026: Toward a Phenomenologically Acceptable Quantum Cyclic Universe | https://arxiv.org/abs/2605.30405 | paper
+integrity: 100
+findings: 0
+contagion: 0
+-/
+/-
+Copyright (c) 2026 PhysProof contributors. All rights reserved.
+Released under the Apache 2.0 license.
+
+# The quantum cyclic universe: time symmetry about the bounce
+
+Formalizes the bounce symmetry of §IV of **arXiv:2605.30405v1**
+(Carroll-Diachenko-Dulani 2026), eqs. (21)-(25).
+
+The low-entropy minimum of `S_QB` is interpreted as a crunch/bounce/bang. The paper asks
+when the entropy curve is *symmetric* about that minimum, `S_QB(t) = S_QB(-t)`, and derives
+the exact Fourier condition (eq. 25):
+
+  `Im( Σ_{E_k - E_k' = ω} conj(α_k) α_k' M_{kk'}^{(a)} ) = 0`   for all `ω, a`.
+
+The paper notes immediately after eq. (25) that "we can choose the `α_k`'s to be real by
+absorbing phases into the definitions of the energy eigenstates." In that natural gauge —
+real amplitudes and real-symmetric macrostate projectors — the condition is satisfied
+identically, and the entropy is *exactly even* about the bounce. That is what we prove here:
+
+* `psi_neg` — under a real symbol, time reversal conjugates the state: `ψ(-t) = conj ψ(t)`.
+* `qform_conj` — a real-entry projector's quadratic form conjugates with its argument.
+* `pa_even`, `SQB_even` — **`p_a(-t) = p_a(t)` and `S_QB(-t) = S_QB(t)`**: the entropy is an
+  even function of time about the bounce, in the real gauge.
+
+This is the honest sufficiency half of the paper's eq. (25); the general necessity direction
+requires Fourier-mode independence and is left as documented physics, not over-claimed here.
+
+Charter Layer: Physics/Cosmology. No axiom, no sorry.
+
+## References
+* S. M. Carroll, N. Diachenko, S. Dulani, arXiv:2605.30405v1 [gr-qc] (2026), §IV, eqs. (21)-(25).
+-/
+
+import PhysProof.Physics.Cosmology.CyclicUniverse.BoltzmannEntropy
+
+namespace PhysProof
+namespace CyclicUniverse
+
+open Complex Real Matrix
+
+variable {D m : ℕ}
+
+/-- **Time reversal conjugates the state** when the symbol `α` is real:
+    `ψ(-t)_i = conj(ψ(t)_i)`. Reversing time flips every phase, which is exactly complex
+    conjugation once the amplitudes are real. -/
+theorem psi_neg (α : Fin D → ℂ) (E : Fin D → ℝ) (t : ℝ) (i : Fin D)
+    (hα : ∀ i, (starRingEnd ℂ) (α i) = α i) :
+    psi α E (-t) i = (starRingEnd ℂ) (psi α E t i) := by
+  unfold psi
+  rw [map_mul, hα]
+  congr 1
+  rw [← Complex.exp_conj]
+  congr 1
+  rw [map_mul, Complex.conj_ofReal, Complex.conj_I]
+  push_cast; ring
+
+/-- **A real-entry projector's quadratic form conjugates with its argument**:
+    `qform M (conj v) = conj (qform M v)` when `M` has real entries. -/
+theorem qform_conj (M : Matrix (Fin D) (Fin D) ℂ) (v : Fin D → ℂ)
+    (hM : ∀ i j, (starRingEnd ℂ) (M i j) = M i j) :
+    qform M (fun i => (starRingEnd ℂ) (v i)) = (starRingEnd ℂ) (qform M v) := by
+  unfold qform
+  rw [map_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [map_sum]
+  apply Finset.sum_congr rfl
+  intro j _
+  rw [map_mul, map_mul, hM]
+
+/-- **The Born probability is even about the bounce** in the real gauge: `p_a(-t) = p_a(t)`,
+    for a real symbol `α` and a real-entry (hence real-symmetric, by Hermiticity) macrostate
+    projector. (Paper eqs. 21-25 sufficiency.) -/
+theorem pa_even (C : Coarsegraining D m) (α : Fin D → ℂ) (E : Fin D → ℝ) (a : Fin m) (t : ℝ)
+    (hα : ∀ i, (starRingEnd ℂ) (α i) = α i)
+    (hM : ∀ i j, (starRingEnd ℂ) (C.M a i j) = C.M a i j) :
+    pa C α E a (-t) = pa C α E a t := by
+  unfold pa
+  have hψ : psi α E (-t) = (fun i => (starRingEnd ℂ) (psi α E t i)) := by
+    funext i; exact psi_neg α E t i hα
+  rw [hψ, qform_conj (C.M a) (psi α E t) hM, Complex.conj_re]
+
+/-- **The quantum Boltzmann entropy is even about the bounce** in the real gauge:
+    `S_QB(-t) = S_QB(t)`. The crunch/bounce/bang excursion is symmetric in time; observers on
+    either side experience an arrow of time pointing away from the bounce. (Paper §IV.) -/
+theorem SQB_even (C : Coarsegraining D m) (α : Fin D → ℂ) (E : Fin D → ℝ) (t : ℝ)
+    (hα : ∀ i, (starRingEnd ℂ) (α i) = α i)
+    (hM : ∀ a i j, (starRingEnd ℂ) (C.M a i j) = C.M a i j) :
+    SQB C α E (-t) = SQB C α E t := by
+  unfold SQB
+  apply Finset.sum_congr rfl
+  intro a _
+  rw [pa_even C α E a t hα (hM a)]
+
+/-! ## Type checks -/
+
+#check @psi_neg
+#check @pa_even
+#check @SQB_even
+
+end CyclicUniverse
+end PhysProof
+
+-- ============================================================
+-- Sorry/axiom regression guards (s611): bounce time-symmetry is clean.
+namespace PhysProof
+assert_no_sorry CyclicUniverse.psi_neg
+assert_no_sorry CyclicUniverse.qform_conj
+assert_no_sorry CyclicUniverse.pa_even
+assert_no_sorry CyclicUniverse.SQB_even
+end PhysProof
+-- ============================================================

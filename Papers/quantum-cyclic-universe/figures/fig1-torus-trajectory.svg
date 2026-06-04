@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" width="900" height="460" role="img" aria-labelledby="figTitle figDesc">
+  <title id="figTitle">Why commensurability gives exact periodicity, not mere recurrence</title>
+  <desc id="figDesc">Two 2-torus phase-space panels. Left: an irrational-slope Schroedinger trajectory densely fills the square (mere recurrence). Right: a rational-slope trajectory closes into a finite loop with exact period T* = 2 pi / omega.</desc>
+
+  <defs>
+    <!-- edge-identification arrow markers -->
+    <marker id="idArrowInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9" fill="none" stroke="#6a6a6a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="idArrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9" fill="none" stroke="#8b6914" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <!-- axis tick arrowheads -->
+    <marker id="axisHead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#6a6a6a"/>
+    </marker>
+    <!-- clip regions: keep each trajectory inside its torus square -->
+    <clipPath id="clipLeft"><rect x="90" y="120" width="240" height="240"/></clipPath>
+    <clipPath id="clipRight"><rect x="570" y="120" width="240" height="240"/></clipPath>
+  </defs>
+
+  <!-- full-bleed paper background -->
+  <rect x="0" y="0" width="900" height="460" fill="#fbf9f3"/>
+
+  <!-- ===================== TITLE ===================== -->
+  <text x="450" y="42" text-anchor="middle" font-family="'Crimson Pro','EB Garamond',Georgia,serif" font-size="23" font-weight="600" fill="#1a1a1a">Why commensurability gives exact periodicity, not mere recurrence</text>
+  <line x1="250" y1="58" x2="650" y2="58" stroke="#c8c0aa" stroke-width="1"/>
+
+  <!-- ===================== LEFT PANEL ===================== -->
+  <!-- panel card -->
+  <rect x="48" y="78" width="372" height="332" rx="4" fill="#fefdf8" stroke="#f2efe4" stroke-width="1.4"/>
+  <text x="234" y="104" text-anchor="middle" font-family="'Crimson Pro','EB Garamond',Georgia,serif" font-size="17" font-weight="600" fill="#1a1a1a">Incommensurable spectrum</text>
+
+  <!-- torus square -->
+  <rect x="90" y="120" width="240" height="240" fill="#fbf9f3" stroke="#1a1a1a" stroke-width="1.4"/>
+
+  <!-- axis labels -->
+  <text x="84" y="370" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="11" fill="#6a6a6a">0</text>
+  <text x="84" y="126" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="11" fill="#6a6a6a">2&#960;</text>
+  <text x="330" y="378" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="11" fill="#6a6a6a">2&#960;</text>
+  <text x="210" y="404" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="12" font-style="italic" fill="#3a3a3a">&#952;&#8321;</text>
+  <text x="60" y="244" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="12" font-style="italic" fill="#3a3a3a" transform="rotate(-90 60 244)">&#952;&#8322;</text>
+
+  <!-- edge identifications: horizontal pair (left/right edges identified, single arrow) -->
+  <line x1="90"  y1="240" x2="90"  y2="220" stroke="#6a6a6a" stroke-width="1.4" marker-end="url(#idArrowInk)"/>
+  <line x1="330" y1="240" x2="330" y2="220" stroke="#6a6a6a" stroke-width="1.4" marker-end="url(#idArrowInk)"/>
+  <!-- edge identifications: vertical pair (top/bottom edges identified, double arrow) -->
+  <line x1="200" y1="360" x2="220" y2="360" stroke="#6a6a6a" stroke-width="1.4" marker-end="url(#idArrowInk)"/>
+  <line x1="200" y1="357" x2="220" y2="357" stroke="#6a6a6a" stroke-width="1.4" marker-end="url(#idArrowInk)"/>
+  <line x1="200" y1="120" x2="220" y2="120" stroke="#6a6a6a" stroke-width="1.4" marker-end="url(#idArrowInk)"/>
+  <line x1="200" y1="117" x2="220" y2="117" stroke="#6a6a6a" stroke-width="1.4" marker-end="url(#idArrowInk)"/>
+
+  <!-- DENSE irrational trajectory (golden-ratio slope), wrapped into many segments -->
+  <!-- square: x in [90,330], y in [120,360]; y up = 360 -> 120. ~16 wrap segments, thin ink. -->
+  <g clip-path="url(#clipLeft)" stroke="#1a1a1a" stroke-width="0.9" fill="none" opacity="0.82" stroke-linecap="round">
+    <path d="M90,360 L330,211.6"/>
+    <path d="M90,211.6 L330,63.2"/>
+    <path d="M90,403.2 L330,254.8"/>
+    <path d="M90,254.8 L330,106.4"/>
+    <path d="M90,106.4 L330,-42.0"/>
+    <path d="M90,298.0 L330,149.6"/>
+    <path d="M90,149.6 L330,1.2"/>
+    <path d="M90,341.2 L330,192.8"/>
+    <path d="M90,192.8 L330,44.4"/>
+    <path d="M90,384.4 L330,236.0"/>
+    <path d="M90,236.0 L330,87.6"/>
+    <path d="M90,87.6 L330,-60.8"/>
+    <path d="M90,279.2 L330,130.8"/>
+    <path d="M90,130.8 L330,-17.6"/>
+    <path d="M90,322.4 L330,174.0"/>
+    <path d="M90,174.0 L330,25.6"/>
+    <path d="M90,365.6 L330,217.2"/>
+    <path d="M90,217.2 L330,68.8"/>
+  </g>
+
+  <!-- start dot (no closure: orbit never exactly returns) -->
+  <circle cx="90" cy="360" r="3.2" fill="#1a1a1a"/>
+
+  <!-- caption left -->
+  <text x="234" y="430" text-anchor="middle" font-family="'Crimson Pro','EB Garamond',Georgia,serif" font-size="12.5" fill="#3a3a3a">ratio E<tspan baseline-shift="sub" font-size="9">k</tspan>/E<tspan baseline-shift="sub" font-size="9">j</tspan> irrational &#8212; orbit dense, returns only</text>
+  <text x="234" y="447" text-anchor="middle" font-family="'Crimson Pro','EB Garamond',Georgia,serif" font-size="12.5" font-style="italic" fill="#6a6a6a">approximately (mere recurrence)</text>
+
+  <!-- ===================== RIGHT PANEL ===================== -->
+  <rect x="480" y="78" width="372" height="332" rx="4" fill="#fefdf8" stroke="#f2efe4" stroke-width="1.4"/>
+  <text x="666" y="104" text-anchor="middle" font-family="'Crimson Pro','EB Garamond',Georgia,serif" font-size="17" font-weight="600" fill="#1a1a1a">Commensurable spectrum</text>
+
+  <!-- torus square -->
+  <rect x="570" y="120" width="240" height="240" fill="#fbf9f3" stroke="#1a1a1a" stroke-width="1.4"/>
+
+  <!-- axis labels -->
+  <text x="564" y="370" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="11" fill="#6a6a6a">0</text>
+  <text x="564" y="126" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="11" fill="#6a6a6a">2&#960;</text>
+  <text x="810" y="378" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="11" fill="#6a6a6a">2&#960;</text>
+  <text x="690" y="404" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="12" font-style="italic" fill="#3a3a3a">&#952;&#8321;</text>
+  <text x="540" y="244" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="12" font-style="italic" fill="#3a3a3a" transform="rotate(-90 540 244)">&#952;&#8322;</text>
+
+  <!-- edge identifications (matching gold to signal the 'good' panel) -->
+  <line x1="570" y1="240" x2="570" y2="220" stroke="#8b6914" stroke-width="1.4" marker-end="url(#idArrowGold)"/>
+  <line x1="810" y1="240" x2="810" y2="220" stroke="#8b6914" stroke-width="1.4" marker-end="url(#idArrowGold)"/>
+  <line x1="680" y1="360" x2="700" y2="360" stroke="#8b6914" stroke-width="1.4" marker-end="url(#idArrowGold)"/>
+  <line x1="680" y1="357" x2="700" y2="357" stroke="#8b6914" stroke-width="1.4" marker-end="url(#idArrowGold)"/>
+  <line x1="680" y1="120" x2="700" y2="120" stroke="#8b6914" stroke-width="1.4" marker-end="url(#idArrowGold)"/>
+  <line x1="680" y1="117" x2="700" y2="117" stroke="#8b6914" stroke-width="1.4" marker-end="url(#idArrowGold)"/>
+
+  <!-- CLOSED rational trajectory: slope 2/3.
+       Square x in [570,810] (width 240), y in [120,360] (y up = 360 -> 120).
+       theta1 advances by full 2pi each segment (delta x = 240).
+       theta2 advances by (2/3)*2pi each segment (delta y = 160 up).
+       After 3 segments theta1 -> 3 full turns, theta2 -> 2 full turns => CLOSED. -->
+  <g clip-path="url(#clipRight)" stroke="#8b6914" stroke-width="1.6" fill="none" stroke-linecap="round">
+    <!-- segment 1: start (570,360) -> (810,200) -->
+    <path d="M570,360 L810,200"/>
+    <!-- wrap top edge to bottom (theta2: 200 ~ 1.333pi). continue (570,200) -> (810,40) -->
+    <path d="M570,200 L810,40"/>
+    <!-- 40 is above-top wrap; re-enter bottom at y=280 -->
+    <path d="M570,360 L690,280"/>
+    <path d="M690,360 L810,280"/>
+    <!-- third advance closing back to start: (570,280) -> (810,120) then -> wraps to (570,360) start -->
+    <path d="M570,280 L810,120"/>
+  </g>
+
+  <!-- closure marker: filled gold dot at start = end (lower-left corner = upper-left corner via identification) -->
+  <circle cx="570" cy="360" r="4.4" fill="#8b6914"/>
+  <circle cx="810" cy="120" r="4.4" fill="none" stroke="#8b6914" stroke-width="1.4"/>
+  <text x="666" y="150" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10.5" fill="#8b6914">T<tspan baseline-shift="sub" font-size="8">&#8727;</tspan> = 2&#960;/&#969;</text>
+
+  <!-- caption right -->
+  <text x="666" y="430" text-anchor="middle" font-family="'Crimson Pro','EB Garamond',Georgia,serif" font-size="12.5" fill="#3a3a3a">ratio E<tspan baseline-shift="sub" font-size="9">k</tspan>/E<tspan baseline-shift="sub" font-size="9">j</tspan> = p<tspan baseline-shift="sub" font-size="9">k</tspan>/p<tspan baseline-shift="sub" font-size="9">j</tspan> rational &#8212; orbit is a closed loop,</text>
+  <text x="666" y="447" text-anchor="middle" font-family="'Crimson Pro','EB Garamond',Georgia,serif" font-size="12.5" fill="#6a6a6a">returns <tspan font-style="italic" font-weight="600" fill="#1f6e43">EXACTLY</tspan> with period T<tspan baseline-shift="sub" font-size="9">&#8727;</tspan> = 2&#960; / &#969;</text>
+
+  <!-- center divider hairline -->
+  <line x1="450" y1="118" x2="450" y2="370" stroke="#c8c0aa" stroke-width="0.8" stroke-dasharray="2 4"/>
+</svg>

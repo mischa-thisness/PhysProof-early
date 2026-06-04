@@ -15,6 +15,8 @@ authoritative ledger.
 
 - **`in-verse-elephant/`** — *The In-Verse Elephant, Compiled* (V1.2, 2026-05-24, EW-3). A reply to Curt Jaimungal's *Reverse Elephant* plenary. Compiles five phenomena (Anamorphosis / Blocked / Cornucopia / Diagonalisation / Phantom) into a machine-checkable correspondence with the five-bucket honest-count classifier. Lean anchors in [`PhysProof/Foundations/Metatheory/`](../PhysProof/Foundations/Metatheory/). Published at [physproof.thisness.us/in-verse-elephant](https://physproof.thisness.us/in-verse-elephant). Status: **LIVE · V1.2**.
 
+- **`quantum-cyclic-universe/`** — *Quantum Cyclic Universe* (V1, 2026-06-03). A balanced, honest companion to [arXiv:2605.30405](https://arxiv.org/abs/2605.30405) (Carroll-Diachenko-Dulani 2026). Kernel-checks the periodicity/entropy core of the quantum cyclic cosmology (wavefunction periodicity, irrational-period impossibility, second-quantized-Boltzmann periodicity, and a non-empty Big-Bounce safe window) while preserving the paper's conjectural spacetime-emergence map as a named open gap rather than asserting it. Lean anchors in [`PhysProof/Physics/Cosmology/CyclicUniverse/`](../PhysProof/Physics/Cosmology/CyclicUniverse/) (5 files) + [`PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean`](../PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean). Status: **LIVE · V1**.
+
 ### Pillar papers (5-pillar attack strategy, see `docs/STRATEGY.md`)
 
 - **`yang-mills/`** — *Yang-Mills Mass Gap — A Constructive Approach* (s447, 296 KB self-contained HTML, 13 sections, 109-node Figure 1, 38 bib entries). The first pillar paper. Status: **LIVE · V1 · published at [physproof.thisness.us/yang-mills](https://physproof.thisness.us/yang-mills)**.
@@ -37,6 +39,7 @@ authoritative ledger.
 |-------|----------------|------|--------------|--------|
 | awareness | V2.1 | 2026-05-24 | `Foundations/Awareness/` (2 files) | LIVE |
 | in-verse-elephant | V1.2 | 2026-05-24 | `Foundations/Metatheory/` (4 files) | LIVE |
+| quantum-cyclic-universe | V1 | 2026-06-03 | `Physics/Cosmology/CyclicUniverse/` (5 files) + `Validation/CosmologyGravity/CyclicUniverseTest.lean` | LIVE |
 | yang-mills | V1 | 2026-05-10 | 109 YM-scope nodes, dashboard-wired | LIVE |
 | bootstrap | predraft | 2026-05-11 | (audits done, drafting deferred) | not yet |
 | gup | predraft | 2026-05-11 | (audits done, §11 reframe required) | not yet |

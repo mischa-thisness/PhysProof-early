@@ -217,6 +217,35 @@
       ],
       "exit_criterion": "zeta + functional equation + Berry-Keating either present or named-blocked; mathlib-contribution-tracker.py shows residue-theorem campaign progress",
       "estimated_sessions": "40-70 (gated on Mathlib residue theorem)"
+    },
+    "quantum-cyclic-universe": {
+      "name": "Companion - Quantum Cyclic Universe (Carroll-Diachenko-Dulani 2026)",
+      "scope_paths": [
+        "PhysProof/Physics/Cosmology/CyclicUniverse/",
+        "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean"
+      ],
+      "headline_theorems": [
+        "psi_periodic",
+        "no_period_of_irrational",
+        "SQB_periodic",
+        "quantum_cyclic_universe_periodic_and_BB_safe",
+        "bb_window_nonempty"
+      ],
+      "scope_axioms_inferred_by_path": true,
+      "blockers": [
+        {
+          "kind": "infrastructure",
+          "name": "conjectural_spacetime_map",
+          "action": "preserve the conjectural spacetime-emergence map as a named open gap; do not discharge without a corresponding paper revision",
+          "estimated_sessions": "varies",
+          "named_referent": "arXiv:2605.30405 (Carroll-Diachenko-Dulani 2026) conjectural spacetime map"
+        }
+      ],
+      "out_of_scope": [
+        "Spacetime-from-Hilbert-space emergence (the paper's conjectural map; named open by design)"
+      ],
+      "exit_criterion": "periodicity/entropy core kernel-checked (psi_periodic + SQB_periodic + bb_window_nonempty status=done); conjectural spacetime map preserved as named open",
+      "estimated_sessions": "2-4"
     }
   },
   "cross_cutting": {

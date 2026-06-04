@@ -67,6 +67,7 @@ import PhysProof.Validation.QuantumCloningTest
 import PhysProof.Validation.HeisenbergMetrologyTest
 import PhysProof.Validation.QuantumInfo.SuperDenseCodingTest
 import PhysProof.Validation.CosmologyGravity.BlackHoleShadowTest
+import PhysProof.Validation.CosmologyGravity.CyclicUniverseTest
 import PhysProof.Validation.CondensedMatter.FQHEFractionalChargeTest
 import PhysProof.Validation.CondensedMatter.CondensedMatterClassicsTest
 import PhysProof.Validation.QuantumInfo.HBTCoherenceTest
@@ -147,6 +148,13 @@ import PhysProof.Physics.Quantum.HilbertSpaceQM
 import PhysProof.Physics.Quantum.SchrodingerEquation
 import PhysProof.Physics.Quantum.HarmonicOscillator
 import PhysProof.Physics.Quantum.BellTheorem
+
+-- Physics: Cosmology — Quantum Cyclic Universe (Carroll-Diachenko-Dulani 2026, arXiv:2605.30405)
+import PhysProof.Physics.Cosmology.CyclicUniverse.Spectrum
+import PhysProof.Physics.Cosmology.CyclicUniverse.Periodicity
+import PhysProof.Physics.Cosmology.CyclicUniverse.BoltzmannEntropy
+import PhysProof.Physics.Cosmology.CyclicUniverse.TimeSymmetry
+import PhysProof.Physics.Cosmology.CyclicUniverse.BoltzmannBrainBound
 
 -- Physics: Condensed Matter (Applications of QM)
 import PhysProof.Physics.CondensedMatter.CrystalLattice
