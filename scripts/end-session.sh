@@ -726,24 +726,31 @@ fi
 JOURNAL_QUALITY_OUT=$(cat "$TMPDIR_END/journal-quality" 2>/dev/null || echo "")
 if [ -n "$JOURNAL_QUALITY_OUT" ]; then
     echo "  $JOURNAL_QUALITY_OUT"
-    # Surface FAIR / POOR scores as loud warnings — the journal is below
-    # standard and should be enriched before next cycle. Threshold 60: GOOD
-    # is ≥ 60 per scripts/journal-quality.py.
+    # Surface below-floor scores as loud, ACTIONABLE warnings. Floor 95: the
+    # honest target is 100 via real content (calibration in `rated X, actually
+    # Y` form, all canonical headers, ≥5 dash-bullet strategies). A rare,
+    # genuinely-thin session may land in the 80s honestly — that is acceptable;
+    # NEVER fabricate calibration/pattern entries to clear the floor. This gate
+    # diagnoses and warns; it does NOT block (the loop must not deadlock —
+    # feedback_loop_never_stop_early.md).
+    JQ_FLOOR=95
     JQ_SCORE=$(echo "$JOURNAL_QUALITY_OUT" | grep -oE '[0-9]+/100' | head -1 \
                | grep -oE '^[0-9]+' || echo 100)
-    if [ "$JQ_SCORE" -lt 60 ] 2>/dev/null; then
+    if [ "$JQ_SCORE" -lt "$JQ_FLOOR" ] 2>/dev/null; then
         LATEST_J=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1)
+        # Live, per-dimension gap report — replaces the old static guess.
+        JQ_DIAGNOSIS=$(python3 scripts/journal-quality.py --diagnose "$LATEST_J" 2>/dev/null || echo "")
         echo "  ╭─────────────────────────────────────────────────────────────╮"
-        echo "  │  ⚠ JOURNAL BELOW STANDARD ($JQ_SCORE/100)"
-        echo "  │  Missing standard sections — likely Literature, Difficulty"
-        echo "  │  calibration, Open questions, or Session audit."
-        echo "  │  Run: python3 scripts/journal-quality.py $LATEST_J"
-        echo "  │  Reference exemplar: JOURNAL/session-380.md (70/100, GOOD)"
-        echo "  │  Enrich before the next loop cycle reaches the dashboard."
+        echo "  │  ⚠ JOURNAL BELOW FLOOR ($JQ_SCORE/100; honest target ≥$JQ_FLOOR)"
+        echo "  │  Fix the dimensions below with REAL content (no fabrication),"
+        echo "  │  then re-check: make journal-lint FILE=$LATEST_J"
         echo "  ╰─────────────────────────────────────────────────────────────╯"
+        if [ -n "$JQ_DIAGNOSIS" ]; then
+            echo "$JQ_DIAGNOSIS"
+        fi
         # Emit to live feed so the warning stays visible even after end output rolls
         ./scripts/emit.sh stuck journal_quality \
-            "JOURNAL BELOW STANDARD ($JQ_SCORE/100). Missing standard sections in $LATEST_J. Threshold 60 = GOOD; FAIR/POOR is enrichment debt." \
+            "JOURNAL BELOW FLOOR ($JQ_SCORE/100, target ≥$JQ_FLOOR) in $LATEST_J. Run 'make journal-lint' for the per-dimension gap list; enrich with real content (no fabrication)." \
             2>/dev/null || true
     fi
 fi

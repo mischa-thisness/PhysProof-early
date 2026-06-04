@@ -57,13 +57,35 @@ PLACEHOLDER_PATTERNS = [
     r'no progress toward mass gap',
 ]
 
-# Required sections (12)
-REQUIRED_SECTIONS = [
-    'Goal', 'What we proved', 'What we advanced',
-    'What worked', 'Proof patterns', 'Difficulty calibration',
-    'Literature', 'Formalization insights', 'How this connects',
-    'What should happen next', 'Sorry status changes', 'Session audit',
+# Required coverage slots. Each slot is a list of acceptable header
+# substrings; a slot counts as satisfied when ANY of its substrings appears
+# in some `##` header. 'What we proved' and 'What we advanced' share ONE slot
+# (de-gaming, plan D): a session that only advanced work without closing a new
+# proof should not be pushed to invent a "proved" section to score — counting
+# the pair once removes that artificial pressure against the honest floor.
+REQUIRED_SLOTS = [
+    ['Goal'],
+    ['What we proved', 'What we advanced'],
+    ['What worked'],
+    ['Proof patterns'],
+    ['Difficulty calibration'],
+    ['Literature'],
+    ['Formalization insights'],
+    ['How this connects'],
+    ['What should happen next'],
+    ['Sorry status changes'],
+    ['Session audit'],
 ]
+
+# Back-compat alias for any external reference (first substring per slot).
+REQUIRED_SECTIONS = [slot[0] for slot in REQUIRED_SLOTS]
+
+# Human-readable label per slot for the --diagnose "missing headers" hint.
+SLOT_LABELS = {
+    'What we proved': 'What we proved / What we advanced',
+    'Proof patterns': 'Proof patterns discovered',
+    'How this connects': 'How this connects to the mass gap',
+}
 
 
 def extract_sections(content):
@@ -133,7 +155,9 @@ def score_journal(filepath):
                     'originality': {'score': 0, 'max': 15, 'placeholder_pct': 0},
                     'coverage': {'score': 0, 'max': 15,
                                  'sections_found': 0,
-                                 'sections_required': len(REQUIRED_SECTIONS)},
+                                 'sections_required': len(REQUIRED_SLOTS),
+                                 'missing': [SLOT_LABELS.get(s[0], s[0])
+                                             for s in REQUIRED_SLOTS]},
                 },
             }
 
@@ -187,10 +211,21 @@ def score_journal(filepath):
             break
 
     # ── Dimension 5: Calibration data (0-10 pts) ──
+    # De-gamed (plan D): the old third branch `[→→]\s*\w+` matched ANY
+    # "→ word", so sprinkling arrows scored points with no real calibration.
+    # A pattern now requires a genuine predicted-vs-actual comparison: either a
+    # verb form ("rated/predicted/expected X ... actual...") or a difficulty
+    # token connected by an arrow to another difficulty token
+    # ("MEDIUM → HARD", "EASY -> actually HARD"). The verb form still matches
+    # every honest `rated X, actually Y` bullet (no exemplar regresses).
+    _DIFF = (r'(?:trivial|easy|medium|hard|very[\s-]*hard|stuck|false|'
+             r'placeholder|impossible|unknown)')
+    cal_re = (r'(?:rated|predicted|expected)\s+\w+.*actual'
+              r'|' + _DIFF + r'\b.*?(?:→|-+>)\s*(?:actually\s+)?' + _DIFF)
     cal_score = 0
     for name, text in sections.items():
         if 'calibration' in name.lower() or 'difficulty' in name.lower():
-            cal_patterns = re.findall(r'rated\s+\w+.*actual|expected\s+\w+.*actual|[→→]\s*\w+', text, re.IGNORECASE)
+            cal_patterns = re.findall(cal_re, text, re.IGNORECASE)
             if cal_patterns:
                 cal_score = min(10, len(cal_patterns) * 3)
             break
@@ -214,13 +249,21 @@ def score_journal(filepath):
     originality_score = int(15 * originality)
 
     # ── Dimension 7: Section coverage (0-15 pts) ──
+    # Slot-based: a slot is satisfied if ANY of its acceptable substrings
+    # appears in some header. Missing slots are recorded for --diagnose.
     found_sections = 0
-    for req in REQUIRED_SECTIONS:
-        for name in sections:
-            if req.lower() in name.lower():
-                found_sections += 1
-                break
-    coverage_score = min(15, int(15 * found_sections / len(REQUIRED_SECTIONS)))
+    missing_slots = []
+    for slot in REQUIRED_SLOTS:
+        satisfied = any(
+            sub.lower() in name.lower()
+            for sub in slot
+            for name in sections
+        )
+        if satisfied:
+            found_sections += 1
+        else:
+            missing_slots.append(SLOT_LABELS.get(slot[0], slot[0]))
+    coverage_score = min(15, int(15 * found_sections / len(REQUIRED_SLOTS)))
 
     # ── Total ──
     total_score = (density_score + specificity_score + strategy_score +
@@ -250,7 +293,7 @@ def score_journal(filepath):
             'literature': {'score': lit_score, 'max': 10},
             'calibration': {'score': cal_score, 'max': 10},
             'originality': {'score': originality_score, 'max': 15, 'placeholder_pct': round((1 - originality) * 100, 1)},
-            'coverage': {'score': coverage_score, 'max': 15, 'sections_found': found_sections, 'sections_required': len(REQUIRED_SECTIONS)},
+            'coverage': {'score': coverage_score, 'max': 15, 'sections_found': found_sections, 'sections_required': len(REQUIRED_SLOTS), 'missing': missing_slots},
         },
     }
 
@@ -274,6 +317,78 @@ def format_score(result):
     return '\n'.join(lines)
 
 
+def diagnose(result):
+    """Return a list of actionable gap+fix-hint strings, one per dimension
+    below its max. Empty list means a perfect 100/100. Reuses the existing
+    score_journal() dict — no new scoring logic."""
+    if result.get('excluded'):
+        return [f"EXCLUDED — banner-marked stub ({result.get('marker', '').strip('*')}); "
+                f"not scored against the standard."]
+    d = result['dimensions']
+    gaps = []
+
+    cov = d['coverage']
+    if cov['score'] < cov['max']:
+        missing = ', '.join(cov.get('missing', [])) or '(unknown)'
+        gaps.append(f"coverage {cov['score']}/{cov['max']} "
+                    f"({cov['sections_found']}/{cov['sections_required']} slots) "
+                    f"→ add missing `##` headers: {missing}")
+
+    cal = d['calibration']
+    if cal['score'] < cal['max']:
+        gaps.append(f"calibration {cal['score']}/{cal['max']} → write Difficulty "
+                    f"calibration as `` - `decl`: rated X, actually Y — reason `` "
+                    f"(~3 genuine entries; one per decl whose difficulty you predicted)")
+
+    strat = d['strategy_depth']
+    if strat['score'] < strat['max']:
+        gaps.append(f"strategy {strat['score']}/{strat['max']} "
+                    f"({strat['strategy_items']} bullets) → add `-` dash bullets "
+                    f">60 chars in 'What worked' / 'Proof patterns discovered' / "
+                    f"'What we proved' (need 5; numbered '1.' lists do not count)")
+
+    lit = d['literature']
+    if lit['score'] < lit['max']:
+        if lit['score'] == 0:
+            gaps.append(f"literature {lit['score']}/{lit['max']} → add a Literature "
+                        f"section with ≥1 citation (a 4-digit year / DOI / arXiv / URL)")
+        else:
+            gaps.append(f"literature {lit['score']}/{lit['max']} → add a citation "
+                        f"marker (year / DOI / arXiv / URL) to the Literature section")
+
+    dens = d['density']
+    if dens['score'] < dens['max']:
+        gaps.append(f"density {dens['score']}/{dens['max']} "
+                    f"({dens['dense_sections']} sections >100 bytes) → expand thin "
+                    f"sections; 10 dense sections max the dimension")
+
+    spec = d['specificity']
+    if spec['score'] < spec['max']:
+        gaps.append(f"specificity {spec['score']}/{spec['max']} "
+                    f"({spec['backtick_pct']}% backtick) → quote more decl / lemma / "
+                    f"tactic names in `backticks` (target ~5%)")
+
+    orig = d['originality']
+    if orig['score'] < orig['max']:
+        gaps.append(f"originality {orig['score']}/{orig['max']} "
+                    f"({orig['placeholder_pct']}% placeholder) → replace remaining "
+                    f"template placeholder text with real session content")
+
+    return gaps
+
+
+def format_diagnosis(result):
+    """Format the --diagnose output for a single journal."""
+    name = Path(result['file']).name
+    gaps = diagnose(result)
+    if not gaps:
+        return f"  {name}: {result.get('total_score', 0)}/100 — clean, no gaps. ✓"
+    lines = [f"  {name}: {result['total_score']}/100 ({result['grade']}) — "
+             f"{len(gaps)} dimension(s) short of max:"]
+    lines += [f"    • {g}" for g in gaps]
+    return '\n'.join(lines)
+
+
 def main():
     parser = argparse.ArgumentParser(description='Journal quality scorer')
     parser.add_argument('file', nargs='?', help='Journal file to score')
@@ -281,10 +396,27 @@ def main():
     parser.add_argument('--summary', action='store_true', help='One-line latest journal')
     parser.add_argument('--top', type=int, default=0, help='Show top N exemplars')
     parser.add_argument('--json', action='store_true', help='JSON output')
+    parser.add_argument('--diagnose', action='store_true',
+                        help='Print actionable per-dimension gaps + fix hints')
     parser.add_argument('--threshold', type=int, default=40, help='Warn below this score')
     args = parser.parse_args()
 
     journal_dir = PROJECT_ROOT / "JOURNAL"
+
+    # --diagnose: actionable gap report. With a file, diagnose that file;
+    # without, diagnose the most-recent non-excluded journal.
+    if args.diagnose:
+        if args.file:
+            print(format_diagnosis(score_journal(args.file)))
+            return
+        journals = sorted(journal_dir.glob('session-*.md'))
+        for j in reversed(journals):
+            r = score_journal(j)
+            if not r.get('excluded'):
+                print(format_diagnosis(r))
+                return
+        print("  No non-excluded journals found")
+        return
 
     if args.all or args.top > 0:
         journals = sorted(journal_dir.glob('session-*.md'))

@@ -2,7 +2,7 @@
 #
 # Usage: make help
 
-.PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic doc-freshness paradigm-data knowledge query-history reclassify strategies metrics loop loop-start loop-end compliance freshness analytics analytics-audit journal-quality retro knowledge-query auto-calibrate axiom-matrix conditional-form
+.PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic doc-freshness paradigm-data knowledge query-history reclassify strategies metrics loop loop-start loop-end compliance freshness analytics analytics-audit journal-quality journal-lint retro knowledge-query auto-calibrate axiom-matrix conditional-form
 # Aliases (backward compat)
 .PHONY: sorry-list sorry-ready scan-references narratives papers diagrams vacuous-update audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable monitor validate-statements mathlib-gaps nolint-audit triage sketches priority obligations axiom-debt prove watch benchmark module-graph module-graph-md orphan-check build-queue papers-coverage papers-render-check papers-audit
 # Session 247 honest-count tooling
@@ -73,6 +73,7 @@ help:
 	@echo "  make freshness         Freshness watchdog (REPAIR=1 to auto-fix)"
 	@echo "  make analytics         Emission analytics (trends, anomalies)"
 	@echo "  make journal-quality   Score journal quality (ALL=1 for all)"
+	@echo "  make journal-lint      Actionable per-dimension gap report (FILE=...)"
 	@echo "  make retro             Retrospective learning loop"
 	@echo ""
 	@echo "  Autonomous governance (session 310+)"
@@ -510,6 +511,13 @@ ifdef ALL
 else
 	@python3 scripts/journal-quality.py --summary
 endif
+
+# journal-lint: actionable per-dimension gap report for the latest journal
+# (or FILE=JOURNAL/session-NNN.md). Run before `make end` / cycling — it names
+# exactly which dimensions are short and how to fix them, honestly, toward the
+# ≥95 floor. No fabrication: only add entries that correspond to real work.
+journal-lint:
+	@python3 scripts/journal-quality.py --diagnose $(FILE)
 
 retro:
 	@python3 scripts/retrospective.py

@@ -1,3 +1,17 @@
+<!--
+  CANONICAL HEADERS — do NOT merge or drop. The quality scorer
+  (scripts/journal-quality.py) reads coverage, strategy, and calibration off
+  these exact headers; the honest target is ≥95 (100 is reachable on a normal
+  proof session). The three recurring drift points that cost points:
+    1. Merging `## What we proved` into `## What we advanced` (keep both).
+    2. Dropping `## Proof patterns discovered` (always include it, with `-`
+       dash bullets >60 chars — it feeds BOTH coverage and strategy).
+    3. Writing `## Difficulty calibration` as a prose verdict instead of
+       `- `decl`: rated X, actually Y — reason` bullets (the scored form).
+  Reflection ("what I noticed / what I'm wondering") belongs in heartbeats.md,
+  NOT here — the journal is the concrete technical record. Run
+  `make journal-lint` before cycling. NEVER fabricate entries to clear the floor.
+-->
 # Session NNN — YYYY-MM-DD (one-line flavor: "the Fock space diamond falls", "Lagrangian goes sorry-free")
 
 ## Goal
