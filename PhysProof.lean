@@ -340,6 +340,7 @@ import PhysProof.Analysis.UnboundedOperator.BoundedMultiplication
 import PhysProof.Analysis.UnboundedOperator.DiagonalOnHilbertBasis
 import PhysProof.Analysis.UnboundedOperator.DiagonalSpectrumOnHilbertBasis
 import PhysProof.Analysis.UnboundedOperator.DiagonalAdjointOnHilbertBasis
+import PhysProof.Analysis.UnboundedOperator.DiagonalEigenstatesOnHilbertBasis
 import PhysProof.Interactive.Explore
 
 -- Run PhysProof linters across all imported modules.
