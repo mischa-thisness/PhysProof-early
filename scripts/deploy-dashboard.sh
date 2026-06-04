@@ -56,6 +56,23 @@ if ! node "$PROJECT_DIR/scripts/validate-dashboard-js.js" "$WORKER_FILE"; then
     exit 1
 fi
 
+# Layer 1.5 (s611): narrative-overclaim gate. A node narrative that asserts
+# something is proved when the file still carries open sorrys/axioms would
+# publish a FALSE proof-status claim to the live dashboard. Block it the way
+# bound-widening blocks a commit. Only genuine OVERCLAIMS are fatal here —
+# coverage gaps and pessimistic/stale underclaims are non-blocking. The audit
+# fails open if .sorry-db is absent, so it never blocks a clean repo spuriously.
+if [ "${SKIP_NARRATIVE_GATE:-}" = "1" ]; then
+    echo "-> Pre-deploy narrative gate SKIPPED (SKIP_NARRATIVE_GATE=1)"
+elif command -v python3 >/dev/null 2>&1; then
+    echo "-> Pre-deploy narrative-overclaim gate..."
+    if ! python3 "$PROJECT_DIR/scripts/narrative-audit.py" --gate; then
+        echo "  ❌ Narrative OVERCLAIM — a node's narrative hides real sorrys/axioms."
+        echo "  Fix it (make narrative-audit), or override with SKIP_NARRATIVE_GATE=1 make deploy"
+        exit 1
+    fi
+fi
+
 echo "-> Pre-deploy Worker startup test..."
 
 SMOKE_PORT=8788

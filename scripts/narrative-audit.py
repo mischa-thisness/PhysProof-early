@@ -258,6 +258,9 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="terse one-line summary")
     ap.add_argument("--strict", action="store_true", help="exit 1 on coverage gap or OVERCLAIM")
+    ap.add_argument("--gate", action="store_true",
+                    help="deploy gate: exit 1 on OVERCLAIM only (coverage gaps + "
+                         "stale underclaims are non-blocking)")
     ap.add_argument("--drift-only", action="store_true", help="skip the coverage section")
     args = ap.parse_args()
 
@@ -265,6 +268,24 @@ def main() -> int:
         print("narrative-audit: .sorry-db not found", file=sys.stderr)
         return 0
     a = audit()
+
+    # Deploy gate: only a genuine OVERCLAIM (a narrative asserting fewer
+    # sorrys/axioms than the file actually has — a false claim about to be
+    # published) blocks. A missing narrative or a pessimistic stale one does not.
+    if args.gate:
+        oc = a["overclaims"]
+        if oc:
+            print(f"narrative-audit GATE: {len(oc)} OVERCLAIM(s) — a node narrative "
+                  f"would publish a false proof-status claim:")
+            for d in oc:
+                print(f"  ⚠ {d['file']}: narrative says {d['claimed']} {d['kind']}(s), "
+                      f"file has {d['actual']}")
+            return 1
+        cov, und = len(a["coverage_gaps"]), len(a["drift"])
+        notes = [f"{n} {label}" for n, label in ((cov, "coverage gap(s)"), (und, "stale underclaim(s)")) if n]
+        extra = f"  (non-blocking: {', '.join(notes)})" if notes else ""
+        print(f"narrative-audit GATE: no overclaims ✓{extra}")
+        return 0
 
     if args.check:
         cov = "full" if not a["coverage_gaps"] else f"{len(a['coverage_gaps'])} gap"
