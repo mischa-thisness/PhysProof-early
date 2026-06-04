@@ -8,7 +8,7 @@ the three items left open** — (1) why the spectrum should be commensurable, (2
 state→spacetime map, (3) the fine-tuned low-entropy initial condition — and supply *evidential
 validation*, while preserving the irreducible cores as honestly open.
 
-## What we advanced
+## What we proved
 
 Three new axiom-clean modules under `PhysProof/Physics/Cosmology/CyclicUniverse/` (36 new
 declarations net; full build 0 errors / 6553 decls):
@@ -44,7 +44,7 @@ representative/measured values, an independent simulation
   horizon* — the relative phase `(E_k−E'_k)t` drifts over many periods. The figure caption and
   §4 prose were corrected to state the finite-horizon limitation explicitly.
 
-## Formalization insights
+## Proof patterns discovered
 
 - The honest "attack" pattern: when a problem is open, formalize the *surrounding structure*
   (necessary conditions, approximation density, boundary data) rather than the missing core.
@@ -57,13 +57,25 @@ representative/measured values, an independent simulation
 - The `@dashboard` prose lines trip `linter.style.longLine`; `set_option linter.style.longLine
   false` after imports is the sanctioned suppression (now on all 8 cyclic modules).
 
+## Formalization insights
+
+- `noncomputable` is required for every `Real`-division def (horizon radius / area / entropy /
+  temperature); the error names `instDivInvMonoid`. Mark substrate defs noncomputable up front.
+- Bundling the positivity hypotheses into a `structure` (`DeSitterPatch` with `H_pos`, `G_pos`)
+  keeps `field_simp` fed without re-deriving `≠ 0` at every theorem.
+- Stating the de Sitter quantities as standalone `(G, Λ)`-functions (`dS_entropy`,
+  `dS_dimension`) made the monotonicity and `exp`-monotone theorems clean, decoupled from the
+  bundled patch — the right granularity for the antitonicity result.
+
 ## Difficulty calibration
 
-- Predicted medium for `CommensurabilityOrigin`; **actually medium** — the density proof was
-  quick but the rational-ratio cast bookkeeping took a couple of iterations.
-- Predicted medium for `DeSitterConstraints`; **actually easy-medium** — pure real-arithmetic
-  identities, no surprises once `noncomputable` was applied to the `Real`-division defs.
-- Predicted easy for `FineTuning`; **actually easy** — monotonicity + one threshold rewrite.
+- `commensurable_dense`: rated medium, actually medium — the density proof was quick (one
+  `abs_sub_round` + `field_simp`/`linarith`), but the rational-ratio cast bookkeeping in the
+  companion lemma took two iterations.
+- `dS_entropy_strictAnti`: rated medium, actually easy — `div_lt_div_of_pos_left` plus
+  `mul_lt_mul_of_pos_left`; the only friction was applying `noncomputable` to the divisions.
+- `bb_safe_of_period_lt`: rated easy, actually easy — `mul_lt_mul_of_pos_left` then
+  `field_simp`, exactly as predicted.
 
 ## Literature
 
@@ -82,13 +94,18 @@ representative/measured values, an independent simulation
 - Notably, a related work surfaced: "Conditional Cosmological Recurrence in Finite Hilbert
   Spaces" (inspirehep 9107785) — adjacent territory worth a future read.
 
-## How this connects to the broader project
+## How this connects to the mass gap
 
-The de Sitter constraints reuse the same horizon-entropy `S = A/4` constant that the
-`Foundations/Holography/BekensteinBousso` triangle witnesses; the cyclic-universe Hamiltonian
-remains the `diagOnBasis` of the s588–609 spectral arc. The "named open core + kernel-checked
-scaffold" pattern is the same honesty discipline as the AWARENESS `_unconditional` companions
-and the In-Verse Elephant §8 permanent gaps.
+The cyclic-universe Hamiltonian is the `diagOnBasis` bounded diagonal operator built across
+s588–609 — the same spectral-theory tower assembled for the Yang–Mills mass-gap road (spectrum
+= closure of the essential range; the `{0} ∪ [Δ,∞)` gap shape). A commensurable spectrum is a
+sub-lattice of that operator's integer (harmonic-oscillator) spectrum, so this session's
+`commensurable_iff_hoSubset` and density results sit directly on the mass-gap operator stack.
+The de Sitter constraints reuse the horizon-entropy `S = A/4` constant the
+`Foundations/Holography/BekensteinBousso` triangle witnesses; and the "named open core +
+kernel-checked scaffold" discipline mirrors the AWARENESS `_unconditional` companions and the
+In-Verse Elephant §8 permanent gaps — the same honesty machinery the mass-gap program uses to
+separate the proved from the assumed.
 
 ## What should happen next
 
