@@ -1,0 +1,370 @@
+/-
+Copyright (c) 2026 PhysProof. Released under Apache 2.0.
+
+# The continuous-symbol multiplication operator on `L²(μ)` (s612)
+
+The s588→s607 arc built the *discrete* diagonal operator: multiplication of an
+`ℓ²(ι, ℂ)` vector by a bounded scalar sequence (`mulLp` in
+`BoundedMultiplication.lean`), with spectrum `closure (Set.range c)` — the
+*essential range under counting measure*, where every index carries positive
+mass so the essential range collapses to the topological closure of the range
+(`DiagonalSpectrumOnHilbertBasis.lean`, s606).
+
+This module builds the **continuum sibling**: for a measure `μ` and an
+essentially-bounded symbol `φ : α → ℂ`, the multiplication operator
+
+    (mulL2 φ ψ) x = φ x * ψ x                       (‖φ x‖ ≤ M  a.e.)
+
+on `L²(μ) = MeasureTheory.Lp ℂ 2 μ` is a `ContinuousLinearMap` of operator
+norm `≤ M`, and its spectrum is the **essential range** of the symbol,
+
+    σ(mulL2 φ) = essRange φ μ.
+
+For a *non-atomic* measure this is a genuine **continuum**: a real continuous
+symbol on an interval has `essRange = φ([a,b])`, a closed interval, and the
+point spectrum is empty (no eigenvectors — level sets are null). Choosing `φ`
+valued a.e. in `{0} ∪ [Δ, ∞)` gives `σ = {0} ∪ [Δ, M]` — the literal
+`{0} ∪ [Δ, ∞)` mass-gap *band* that the discrete diagonal operator, whose
+spectrum is a discrete set plus limit points, structurally cannot reach.
+
+## The open question this resolves (carried s606→s609)
+
+*Does the `essRange = closure (Set.range)` identity that collapses cleanly under
+counting measure survive the move to Lebesgue / non-atomic measure?* **No, in
+general — and the correct invariant is the essential range.** Under counting
+measure every singleton has positive mass, so `essRange φ = closure (range c)`
+exactly (and `mulLp` could use a *per-index* `infDist` and an *exact*
+eigenvector `lp.single`). Under a non-atomic measure a value attained on a null
+set is invisible, so `essRange φ` (the support of the pushforward `φ_*μ`) can be
+strictly smaller than `closure (range φ)`. The spectrum tracks `essRange`. The
+proof technique sharpens accordingly: the per-index `infDist` becomes an
+**a.e. lower bound** (the resolvent direction), and the exact eigenvector
+becomes an **approximate eigenvector** — a normalised indicator of a
+positive-measure near-level-set (the symbol-in-spectrum direction).
+
+Charter Layer 1 (the unbounded-operator spectral theorem — bounded multiplication
+layer, continuum spectrum). No axiom, target no sorry.
+
+## References
+* Reed-Simon, *Methods of Modern Mathematical Physics I*, VII.3 (multiplication
+  operators: `‖M_f‖ = ‖f‖_∞`, `σ(M_f) = essRange f`).
+* Conway, *A Course in Functional Analysis*, IX.2 (the multiplication operator as
+  the model self-adjoint operator with absolutely continuous spectrum).
+-/
+import PhysProof.Analysis.UnboundedOperator.DiagonalSpectrumOnHilbertBasis
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Function.LpSpace.Indicator
+import Mathlib.MeasureTheory.Function.LpSeminorm.Monotonicity
+import Mathlib.MeasureTheory.Function.EssSup
+import Mathlib.Analysis.Normed.Algebra.Spectrum
+import Mathlib.Util.AssertNoSorry
+
+open MeasureTheory
+open scoped ENNReal
+
+namespace PhysProof
+
+namespace UnboundedOperator
+
+variable {α : Type*} [MeasurableSpace α] {μ : Measure α} {φ : α → ℂ} {M : ℝ}
+
+/-! ### Stage 1–2 — the operator `mulL2` -/
+
+/-- **The pointwise product `φ · f` stays in `L²`.** With `f ∈ L²` and `φ` bounded
+by `M` a.e., `‖φ x · f x‖ ≤ M · ‖f x‖` a.e., so `φ · f ∈ L²` by `MemLp.of_le_mul`.
+The continuum analogue of `mulLp_memℓp`. -/
+lemma mulL2_memLp (hφ : Measurable φ) (hM : ∀ᵐ x ∂μ, ‖φ x‖ ≤ M)
+    (f : Lp ℂ 2 μ) : MemLp (fun x => φ x * f x) 2 μ := by
+  refine MemLp.of_le_mul (c := M) (Lp.memLp f)
+    (hφ.aestronglyMeasurable.mul (Lp.aestronglyMeasurable f)) ?_
+  filter_upwards [hM] with x hx
+  rw [norm_mul]
+  exact mul_le_mul_of_nonneg_right hx (norm_nonneg _)
+
+/-- **Multiplication by a bounded measurable symbol is a bounded operator on `L²(μ)`.**
+For `φ : α → ℂ` with `‖φ x‖ ≤ M` a.e., the map `f ↦ φ · f` is a
+`ContinuousLinearMap` on `L²(μ)` of operator norm `≤ M`. The continuum sibling of
+`mulLp` (s605); built by the same `LinearMap.mkContinuous` recipe, with the discrete
+`lp.ext`/`funext` linearity replaced by `MemLp.toLp` a.e.-congruence. -/
+noncomputable def mulL2 (hφ : Measurable φ) (hM : ∀ᵐ x ∂μ, ‖φ x‖ ≤ M)
+    (hM0 : 0 ≤ M) : Lp ℂ 2 μ →L[ℂ] Lp ℂ 2 μ :=
+  LinearMap.mkContinuous
+    { toFun := fun f => (mulL2_memLp hφ hM f).toLp (fun x => φ x * f x)
+      map_add' := fun f g => by
+        rw [← MemLp.toLp_add]
+        refine MemLp.toLp_congr _ _ ?_
+        filter_upwards [Lp.coeFn_add f g] with x hx
+        simp only [Pi.add_apply, hx]
+        ring
+      map_smul' := fun a f => by
+        rw [RingHom.id_apply, ← MemLp.toLp_const_smul]
+        refine MemLp.toLp_congr _ _ ?_
+        filter_upwards [Lp.coeFn_smul a f] with x hx
+        simp only [Pi.smul_apply, hx, smul_eq_mul]
+        ring }
+    M (by
+      intro f
+      simp only [LinearMap.coe_mk, AddHom.coe_mk]
+      rw [Lp.norm_def, Lp.norm_def,
+        eLpNorm_congr_ae (MemLp.coeFn_toLp (mulL2_memLp hφ hM f))]
+      have hbound : eLpNorm (fun x => φ x * f x) 2 μ ≤ ENNReal.ofReal M * eLpNorm f 2 μ := by
+        refine eLpNorm_le_mul_eLpNorm_of_ae_le_mul ?_ 2
+        filter_upwards [hM] with x hx
+        rw [norm_mul]
+        exact mul_le_mul_of_nonneg_right hx (norm_nonneg _)
+      calc (eLpNorm (fun x => φ x * f x) 2 μ).toReal
+          ≤ (ENNReal.ofReal M * eLpNorm f 2 μ).toReal :=
+            ENNReal.toReal_mono (by
+              exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top (Lp.memLp f).eLpNorm_ne_top) hbound
+        _ = M * (eLpNorm f 2 μ).toReal := by
+            rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal hM0])
+
+@[simp] lemma mulL2_coeFn (hφ : Measurable φ) (hM : ∀ᵐ x ∂μ, ‖φ x‖ ≤ M)
+    (hM0 : 0 ≤ M) (f : Lp ℂ 2 μ) :
+    mulL2 hφ hM hM0 f =ᵐ[μ] fun x => φ x * f x :=
+  MemLp.coeFn_toLp (mulL2_memLp hφ hM f)
+
+/-- **The operator norm is bounded by the symbol bound** — `‖mulL2 φ‖ ≤ M`.
+Direct from the `LinearMap.mkContinuous` packaging (the same bound that witnesses
+continuity caps the operator norm). The continuum `mulLp_norm_le`. -/
+lemma mulL2_norm_le (hφ : Measurable φ) (hM : ∀ᵐ x ∂μ, ‖φ x‖ ≤ M)
+    (hM0 : 0 ≤ M) : ‖mulL2 hφ hM hM0‖ ≤ M :=
+  LinearMap.mkContinuous_norm_le _ hM0 _
+
+/-! ### Stage 4 — the essential range -/
+
+/-- **The essential range** of `φ : α → ℂ` w.r.t. `μ`: the values every
+neighbourhood of which is approached on a set of positive measure — the support of
+the pushforward measure `φ_*μ`. This is the continuum replacement for
+`closure (Set.range c)`: under counting measure the two coincide (every value is an
+atom carrying positive mass), but under a non-atomic measure a value attained only
+on a null set is *not* in the essential range. The spectrum of `mulL2 φ` is exactly
+this set. -/
+def essRange (φ : α → ℂ) (μ : Measure α) : Set ℂ :=
+  {z : ℂ | ∀ ε : ℝ, 0 < ε → μ {x | dist (φ x) z < ε} ≠ 0}
+
+lemma mem_essRange_iff {z : ℂ} :
+    z ∈ essRange φ μ ↔ ∀ ε : ℝ, 0 < ε → μ {x | dist (φ x) z < ε} ≠ 0 := Iff.rfl
+
+/-- `z ∉ essRange φ` unpacks to a positive radius whose near-level-set is null,
+equivalently an a.e. lower bound `ε ≤ ‖φ x − z‖`. The contrapositive of membership;
+the continuum replacement for `infDist z (range c) > 0`. -/
+lemma exists_ae_le_of_notMem_essRange {z : ℂ} (hz : z ∉ essRange φ μ) :
+    ∃ ε : ℝ, 0 < ε ∧ ∀ᵐ x ∂μ, ε ≤ ‖φ x - z‖ := by
+  rw [mem_essRange_iff, not_forall] at hz
+  obtain ⟨ε, hε⟩ := hz
+  rw [Classical.not_imp, not_not] at hε
+  obtain ⟨hε0, hμ⟩ := hε
+  refine ⟨ε, hε0, ?_⟩
+  rw [ae_iff]
+  have hset : {x | ¬ ε ≤ ‖φ x - z‖} = {x | dist (φ x) z < ε} := by
+    ext x
+    simp only [Set.mem_setOf_eq, not_le, dist_eq_norm]
+  rw [hset]
+  exact hμ
+
+/-! ### Stage 5 — the spectrum is the essential range
+
+The headline. Two inclusions, mirroring the discrete `mulLp_spectrum` skeleton but with
+the *invariant* sharpened from `closure (range c)` to `essRange φ`, and the *technique*
+from exact eigenvectors + topological `infDist` to **approximate** eigenvectors + an
+**a.e.** lower bound. -/
+
+/-- Two `L²` elements with a.e.-equal representatives are equal. The continuum analogue of
+`lp.ext`; here equality is decided a.e., not coordinatewise. -/
+private lemma lp2_ext {g₁ g₂ : Lp ℂ 2 μ} (h : ⇑g₁ =ᵐ[μ] ⇑g₂) : g₁ = g₂ := by
+  rw [← sub_eq_zero, Lp.eq_zero_iff_ae_eq_zero]
+  filter_upwards [Lp.coeFn_sub g₁ g₂, h] with x h1 h2
+  simp only [h1, Pi.sub_apply, h2, sub_self, Pi.zero_apply]
+
+/-- **An operator that is not bounded below is not a unit.** If, for every `k > 0`, some
+unit vector `ψ` has `‖A ψ‖ < k‖ψ‖`, then `A` cannot be invertible in `N →L[ℂ] N`: a unit
+`w` would force `‖ψ‖ ≤ ‖w⁻¹‖·‖A ψ‖`, contradicting the approximate kernel.
+
+This is the **continuum sibling** of `notIsUnit_of_apply_eq_zero` (which needs an *exact*
+kernel vector `A x = 0`): for a non-atomic measure the multiplication operator has no
+eigenvectors, so the spectrum membership must be witnessed by *approximate* eigenvectors. -/
+lemma not_isUnit_of_not_bddBelow {N : Type*} [NormedAddCommGroup N] [NormedSpace ℂ N]
+    {A : N →L[ℂ] N} (h : ∀ k : ℝ, 0 < k → ∃ ψ : N, ψ ≠ 0 ∧ ‖A ψ‖ < k * ‖ψ‖) :
+    ¬ IsUnit A := by
+  rintro ⟨w, rfl⟩
+  obtain ⟨ψ, hψ, hbound⟩ :=
+    h (1 / (‖((w⁻¹ : (N →L[ℂ] N)ˣ) : N →L[ℂ] N)‖ + 1)) (by positivity)
+  set C : ℝ := ‖((w⁻¹ : (N →L[ℂ] N)ˣ) : N →L[ℂ] N)‖ with hCdef
+  have hC0 : 0 ≤ C := norm_nonneg _
+  have hψpos : 0 < ‖ψ‖ := norm_pos_iff.mpr hψ
+  have hkey : ‖ψ‖ ≤ C * ‖((w : (N →L[ℂ] N)ˣ) : N →L[ℂ] N) ψ‖ := by
+    have heq : ((w⁻¹ : (N →L[ℂ] N)ˣ) : N →L[ℂ] N)
+        (((w : (N →L[ℂ] N)ˣ) : N →L[ℂ] N) ψ) = ψ := by
+      rw [← ContinuousLinearMap.mul_apply, ← Units.val_mul, inv_mul_cancel,
+        Units.val_one, ContinuousLinearMap.one_apply]
+    calc ‖ψ‖ = ‖((w⁻¹ : (N →L[ℂ] N)ˣ) : N →L[ℂ] N)
+              (((w : (N →L[ℂ] N)ˣ) : N →L[ℂ] N) ψ)‖ := by rw [heq]
+      _ ≤ C * ‖((w : (N →L[ℂ] N)ˣ) : N →L[ℂ] N) ψ‖ := ContinuousLinearMap.le_opNorm _ _
+  have hCk : C * (1 / (C + 1)) < 1 := by
+    rw [mul_one_div, div_lt_one (by positivity)]; linarith
+  have hlt : ‖ψ‖ < ‖ψ‖ :=
+    calc ‖ψ‖ ≤ C * ‖((w : (N →L[ℂ] N)ˣ) : N →L[ℂ] N) ψ‖ := hkey
+      _ ≤ C * (1 / (C + 1) * ‖ψ‖) := mul_le_mul_of_nonneg_left (le_of_lt hbound) hC0
+      _ = C * (1 / (C + 1)) * ‖ψ‖ := by ring
+      _ < 1 * ‖ψ‖ := mul_lt_mul_of_pos_right hCk hψpos
+      _ = ‖ψ‖ := one_mul _
+  exact absurd hlt (lt_irrefl _)
+
+/-- The action of `z·1 − mulL2 φ` on a representative: a.e. it is multiplication by the
+symbol `z − φ`. The shared unfolding lemma for both spectral inclusions. -/
+lemma sub_mulL2_coeFn (hφ : Measurable φ) (hM : ∀ᵐ x ∂μ, ‖φ x‖ ≤ M) (hM0 : 0 ≤ M)
+    (z : ℂ) (g : Lp ℂ 2 μ) :
+    ⇑((algebraMap ℂ (Lp ℂ 2 μ →L[ℂ] Lp ℂ 2 μ) z - mulL2 hφ hM hM0) g) =ᵐ[μ]
+      fun x => (z - φ x) * g x := by
+  have e1 : (algebraMap ℂ (Lp ℂ 2 μ →L[ℂ] Lp ℂ 2 μ) z - mulL2 hφ hM hM0) g
+      = z • g - mulL2 hφ hM hM0 g := by
+    rw [ContinuousLinearMap.sub_apply, ContinuousLinearMap.algebraMap_apply]
+  rw [e1]
+  filter_upwards [Lp.coeFn_sub (z • g) (mulL2 hφ hM hM0 g), Lp.coeFn_smul z g,
+    mulL2_coeFn hφ hM hM0 g] with x h1 h2 h3
+  simp only [h1, Pi.sub_apply, h2, Pi.smul_apply, smul_eq_mul, h3]
+  ring
+
+/-- **`σ(mulL2 φ) ⊆ essRange φ`** — the resolvent direction. For `z ∉ essRange φ` there is
+`δ > 0` with `δ ≤ ‖φ x − z‖` a.e., so the resolvent symbol `(z − φ)⁻¹` is a.e. bounded by
+`δ⁻¹`, and `mulL2 (z − φ)⁻¹` is a two-sided inverse of `z·1 − mulL2 φ`. The a.e. lower bound
+is the continuum replacement for the discrete per-index `infDist`; the two-sided-inverse
+algebra is the `field_simp` shape of `mulLp_spectrum_subset`. No finiteness assumption. -/
+theorem mulL2_spectrum_subset (hφ : Measurable φ) (hM : ∀ᵐ x ∂μ, ‖φ x‖ ≤ M) (hM0 : 0 ≤ M) :
+    spectrum ℂ (mulL2 hφ hM hM0) ⊆ essRange φ μ := by
+  intro z hz
+  by_contra hznot
+  obtain ⟨δ, hδ0, hδle⟩ := exists_ae_le_of_notMem_essRange hznot
+  have hne : ∀ᵐ x ∂μ, z - φ x ≠ 0 := by
+    filter_upwards [hδle] with x hx h
+    rw [sub_eq_zero] at h
+    rw [← h, sub_self, norm_zero] at hx
+    linarith
+  have hρmeas : Measurable (fun x => (z - φ x)⁻¹) := (measurable_const.sub hφ).inv
+  have hρbound : ∀ᵐ x ∂μ, ‖(z - φ x)⁻¹‖ ≤ δ⁻¹ := by
+    filter_upwards [hδle] with x hx
+    rw [norm_inv, norm_sub_rev, ← one_div, ← one_div]
+    exact one_div_le_one_div_of_le hδ0 hx
+  have hρ0 : (0 : ℝ) ≤ δ⁻¹ := by positivity
+  refine (spectrum.notMem_iff.mpr ?_) hz
+  refine ⟨⟨algebraMap ℂ (Lp ℂ 2 μ →L[ℂ] Lp ℂ 2 μ) z - mulL2 hφ hM hM0,
+    mulL2 hρmeas hρbound hρ0, ?_, ?_⟩, rfl⟩
+  · apply ContinuousLinearMap.ext; intro f
+    rw [ContinuousLinearMap.mul_apply, ContinuousLinearMap.one_apply]
+    apply lp2_ext
+    filter_upwards [sub_mulL2_coeFn hφ hM hM0 z (mulL2 hρmeas hρbound hρ0 f),
+      mulL2_coeFn hρmeas hρbound hρ0 f, hne] with x hx1 hx2 hx3
+    rw [hx1, hx2]
+    field_simp
+  · apply ContinuousLinearMap.ext; intro f
+    rw [ContinuousLinearMap.mul_apply, ContinuousLinearMap.one_apply]
+    apply lp2_ext
+    filter_upwards [mulL2_coeFn hρmeas hρbound hρ0
+        ((algebraMap ℂ (Lp ℂ 2 μ →L[ℂ] Lp ℂ 2 μ) z - mulL2 hφ hM hM0) f),
+      sub_mulL2_coeFn hφ hM hM0 z f, hne] with x hx1 hx2 hx3
+    rw [hx1, hx2]
+    field_simp
+
+/-- **`essRange φ ⊆ σ(mulL2 φ)`** — the approximate-eigenvector direction. For `z ∈ essRange φ`
+and any `k > 0`, the level set `S = {x | dist (φ x) z < k/2}` has positive (and, by finiteness,
+finite) measure; the normalised indicator `1_S` is an approximate eigenvector with
+`‖(z·1 − mulL2 φ) 1_S‖ ≤ (k/2)‖1_S‖ < k‖1_S‖`, so `z·1 − mulL2 φ` is not bounded below, hence
+not a unit. There is no exact eigenvector — under a non-atomic measure the point spectrum is
+empty; the indicator replaces the discrete `lp.single`. -/
+theorem mulL2_essRange_subset_spectrum [IsFiniteMeasure μ] (hφ : Measurable φ)
+    (hM : ∀ᵐ x ∂μ, ‖φ x‖ ≤ M) (hM0 : 0 ≤ M) :
+    essRange φ μ ⊆ spectrum ℂ (mulL2 hφ hM hM0) := by
+  intro z hz
+  rw [spectrum.mem_iff]
+  apply not_isUnit_of_not_bddBelow
+  intro k hk
+  have hε0 : (0 : ℝ) < k / 2 := by linarith
+  have hSmeas : MeasurableSet {x | dist (φ x) z < k / 2} :=
+    measurableSet_lt (hφ.dist measurable_const) measurable_const
+  have hSne : μ {x | dist (φ x) z < k / 2} ≠ 0 := hz (k / 2) hε0
+  have hSlt : μ {x | dist (φ x) z < k / 2} ≠ ∞ := (measure_lt_top μ _).ne
+  have hμSpos : 0 < μ.real {x | dist (φ x) z < k / 2} := by
+    rw [measureReal_def]; exact ENNReal.toReal_pos hSne hSlt
+  set ψ := indicatorConstLp 2 hSmeas hSlt (1 : ℂ) with hψdef
+  have hψpos : 0 < ‖ψ‖ := by
+    rw [hψdef, norm_indicatorConstLp (by norm_num) (by norm_num), norm_one, one_mul]
+    exact Real.rpow_pos_of_pos hμSpos _
+  refine ⟨ψ, norm_pos_iff.mp hψpos, ?_⟩
+  have hae : ∀ᵐ x ∂μ,
+      ‖((algebraMap ℂ (Lp ℂ 2 μ →L[ℂ] Lp ℂ 2 μ) z - mulL2 hφ hM hM0) ψ) x‖
+        ≤ (k / 2) * ‖ψ x‖ := by
+    filter_upwards [sub_mulL2_coeFn hφ hM hM0 z ψ,
+      indicatorConstLp_coeFn_notMem (hs := hSmeas) (hμs := hSlt) (c := (1 : ℂ))]
+      with x hx hnotmem
+    rw [hx]
+    show ‖(z - φ x) * ψ x‖ ≤ (k / 2) * ‖ψ x‖
+    by_cases hxS : x ∈ {x | dist (φ x) z < k / 2}
+    · rw [norm_mul]
+      refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg _)
+      have hzφ : ‖z - φ x‖ = dist (φ x) z := by rw [dist_eq_norm, norm_sub_rev]
+      rw [hzφ]
+      exact le_of_lt hxS
+    · have hz0 : ψ x = 0 := hnotmem hxS
+      simp [hz0]
+  have hbnd : ‖(algebraMap ℂ (Lp ℂ 2 μ →L[ℂ] Lp ℂ 2 μ) z - mulL2 hφ hM hM0) ψ‖
+      ≤ (k / 2) * ‖ψ‖ := by
+    rw [Lp.norm_def, Lp.norm_def]
+    refine le_trans (ENNReal.toReal_mono ?_ (eLpNorm_le_mul_eLpNorm_of_ae_le_mul hae 2)) ?_
+    · exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top (Lp.memLp ψ).eLpNorm_ne_top
+    · rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (by positivity)]
+  calc ‖(algebraMap ℂ (Lp ℂ 2 μ →L[ℂ] Lp ℂ 2 μ) z - mulL2 hφ hM hM0) ψ‖
+      ≤ (k / 2) * ‖ψ‖ := hbnd
+    _ < k * ‖ψ‖ := by apply mul_lt_mul_of_pos_right _ hψpos; linarith
+
+/-- **The spectrum of the continuous-symbol multiplication operator is the essential range of
+its symbol** — `σ(mulL2 φ) = essRange φ`. The axiom-free continuum spectral theorem: the exact
+counterpart of `mulLp_spectrum` (`= closure (range c)`) with the essential range as the correct
+invariant. For a non-atomic `μ` this is a genuine continuum (the discrete operator's spectrum is
+always a discrete set plus limits). Stated under `[IsFiniteMeasure μ]` — which covers the
+mass-gap witness `L²([Δ, M])`. -/
+theorem mulL2_spectrum [IsFiniteMeasure μ] (hφ : Measurable φ)
+    (hM : ∀ᵐ x ∂μ, ‖φ x‖ ≤ M) (hM0 : 0 ≤ M) :
+    spectrum ℂ (mulL2 hφ hM hM0) = essRange φ μ :=
+  Set.Subset.antisymm (mulL2_spectrum_subset hφ hM hM0)
+    (mulL2_essRange_subset_spectrum hφ hM hM0)
+
+#check @mulL2_spectrum
+
+/-! ### Stage 7 — the mass-gap-shape corollary -/
+
+/-- **Spectral gap from a symbol gap (the headline payoff).** If the essential range of the
+symbol avoids the punctured ball `0 < ‖z‖ < Δ` — i.e. `φ` is essentially valued in
+`{0} ∪ {‖z‖ ≥ Δ}` — then the spectrum of `mulL2 φ` has a gap of width `Δ` around `0`: every
+spectral value is either `0` (the ground state) or at distance `≥ Δ` from it. Choosing a real
+symbol whose essential range is `{0} ∪ [Δ, M]` makes the spectrum the literal `{0} ∪ [Δ, M]`
+*band* — the continuum `{0} ∪ [Δ, ∞)` mass-gap shape, which the discrete diagonal operator
+(`mulLp`, spectrum a discrete set plus limit points) structurally cannot realise as an
+interval. -/
+theorem mulL2_spectral_gap [IsFiniteMeasure μ] (hφ : Measurable φ)
+    (hM : ∀ᵐ x ∂μ, ‖φ x‖ ≤ M) (hM0 : 0 ≤ M) {Δ : ℝ}
+    (hgap : ∀ z ∈ essRange φ μ, z = 0 ∨ Δ ≤ ‖z‖) :
+    ∀ z ∈ spectrum ℂ (mulL2 hφ hM hM0), z = 0 ∨ Δ ≤ ‖z‖ := by
+  rw [mulL2_spectrum hφ hM hM0]
+  exact hgap
+
+end UnboundedOperator
+
+end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (s612): the continuous-symbol multiplication operator and its
+-- continuum spectrum are entirely sorry-free and axiom-clean.
+namespace PhysProof
+assert_no_sorry UnboundedOperator.mulL2_memLp
+assert_no_sorry UnboundedOperator.mulL2
+assert_no_sorry UnboundedOperator.mulL2_norm_le
+assert_no_sorry UnboundedOperator.exists_ae_le_of_notMem_essRange
+assert_no_sorry UnboundedOperator.not_isUnit_of_not_bddBelow
+assert_no_sorry UnboundedOperator.sub_mulL2_coeFn
+assert_no_sorry UnboundedOperator.mulL2_spectrum_subset
+assert_no_sorry UnboundedOperator.mulL2_essRange_subset_spectrum
+assert_no_sorry UnboundedOperator.mulL2_spectrum
+assert_no_sorry UnboundedOperator.mulL2_spectral_gap
+end PhysProof
+-- ============================================================

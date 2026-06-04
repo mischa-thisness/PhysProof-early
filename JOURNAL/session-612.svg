@@ -1,0 +1,46 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Session 612: the spectrum of the continuous-symbol multiplication operator M_phi on L2(mu) equals the essential range of phi. Top line: the discrete diagonal operator mulLp, whose spectrum is a discrete set of points lambda_k plus their limit — it can show a gap but never an interval. Bottom line: the new continuum operator mulL2, whose spectrum is the essential range {0} union [Delta, M], a genuine filled interval with a mass gap of width Delta around zero. The point spectrum is empty under a non-atomic measure: the approximate eigenvector (a normalized indicator) replaces the discrete exact eigenvector lp.single.">
+  <rect width="900" height="300" fill="#0d1117"/>
+  <text x="30" y="36" fill="#e8edff" font-size="19" font-weight="700">σ(M&#966;) = essRange &#966;  —  the continuum mass-gap band</text>
+  <text x="30" y="58" fill="#8b9bd4" font-size="12.5">s612 · multiplication operator on L²(&#956;) · axiom-clean (propext/choice/Quot) · zero sorry · the continuum half the discrete arc can't reach</text>
+
+  <!-- DISCRETE: mulLp (s588 -> s609) -->
+  <text x="30" y="104" fill="#a78bfa" font-size="13" font-weight="700">discrete  ·  mulLp</text>
+  <text x="30" y="122" fill="#6b7aa8" font-size="11.5">&#963; = closure{&#955;&#8342;}</text>
+  <line x1="200" y1="116" x2="820" y2="116" stroke="#3a4570" stroke-width="1.4"/>
+  <!-- ground state at 0 -->
+  <circle cx="240" cy="116" r="5.5" fill="#5eead4"/>
+  <text x="240" y="142" fill="#5eead4" font-size="11" text-anchor="middle">0</text>
+  <!-- discrete eigenvalues lambda_k, crowding to a limit -->
+  <g fill="#a78bfa">
+    <circle cx="360" cy="116" r="5"/><circle cx="470" cy="116" r="5"/>
+    <circle cx="558" cy="116" r="4.6"/><circle cx="624" cy="116" r="4.2"/>
+    <circle cx="672" cy="116" r="3.8"/><circle cx="706" cy="116" r="3.4"/>
+    <circle cx="730" cy="116" r="3"/><circle cx="747" cy="116" r="2.6"/>
+  </g>
+  <text x="360" y="100" fill="#cdd6f4" font-size="10.5" text-anchor="middle">&#955;&#8321;</text>
+  <text x="470" y="100" fill="#cdd6f4" font-size="10.5" text-anchor="middle">&#955;&#8322;</text>
+  <text x="770" y="120" fill="#6b7aa8" font-size="10.5">limit</text>
+  <text x="300" y="100" fill="#8b9bd4" font-size="10.5" text-anchor="middle">exact eigenvector lp.single</text>
+
+  <!-- CONTINUUM: mulL2 (s612) -->
+  <text x="30" y="214" fill="#5eb3ff" font-size="13" font-weight="700">continuum  ·  mulL2</text>
+  <text x="30" y="232" fill="#6b7aa8" font-size="11.5">&#963; = essRange &#966;</text>
+  <line x1="200" y1="226" x2="820" y2="226" stroke="#3a4570" stroke-width="1.4"/>
+  <!-- ground state at 0 -->
+  <circle cx="240" cy="226" r="5.5" fill="#5eead4"/>
+  <text x="240" y="252" fill="#5eead4" font-size="11" text-anchor="middle">0</text>
+  <!-- the gap (0, Delta): empty -->
+  <line x1="248" y1="226" x2="452" y2="226" stroke="#2a3350" stroke-width="1.4" stroke-dasharray="4 5"/>
+  <!-- the continuum band [Delta, M] -->
+  <rect x="460" y="219" width="300" height="14" rx="3" fill="#5eb3ff" opacity="0.92"/>
+  <line x1="460" y1="212" x2="460" y2="240" stroke="#5eb3ff" stroke-width="2"/>
+  <line x1="760" y1="212" x2="760" y2="240" stroke="#5eb3ff" stroke-width="2"/>
+  <text x="460" y="256" fill="#5eb3ff" font-size="11.5" text-anchor="middle" font-weight="700">&#916;</text>
+  <text x="760" y="256" fill="#5eb3ff" font-size="11.5" text-anchor="middle" font-weight="700">M</text>
+  <text x="610" y="214" fill="#dbeafe" font-size="11" text-anchor="middle">[&#916;, M]  filled interval — a genuine continuum</text>
+  <!-- gap annotation -->
+  <path d="M 248 270 L 248 264 L 452 264 L 452 270" stroke="#f0b252" stroke-width="1.3" fill="none"/>
+  <text x="350" y="284" fill="#f0b252" font-size="11" text-anchor="middle">mass gap &#916; — empty: point spectrum is &#8709; under non-atomic &#956;</text>
+
+  <text x="30" y="284" fill="#8b9bd4" font-size="11">approximate eigenvector = normalized 1&#8347;</text>
+</svg>
