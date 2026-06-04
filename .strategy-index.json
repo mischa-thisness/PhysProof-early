@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-03T21:47:17.716150",
+  "generated": "2026-06-04T15:35:49.580451",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -18872,6 +18872,72 @@
       "sorry_refs": []
     },
     {
+      "description": "**Worked:** the paper's Hamiltonian is literally the project's `diagOnBasis`, so the whole",
+      "session": 610,
+      "heading": "What worked",
+      "sorry_refs": [
+        "diagOnBasis"
+      ]
+    },
+    {
+      "description": "**Didn't (by design):** no attempt at the \u00a7V spacetime map. Rendering its metric ansatz as a",
+      "session": 610,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Function-of-the-state inheritance:** any quantity defined as `F(psi \u03b1 E t)` inherits exact",
+      "session": 610,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "F(psi \u03b1 E t)"
+      ]
+    },
+    {
+      "description": "**Completeness collapse:** `\u2211_a \u27e8v|\u03a0_a|v\u27e9 = \u27e8v|v\u27e9` reduces to `Finset.sum_comm` twice +",
+      "session": 610,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "\u2211_a \u27e8v|\u03a0_a|v\u27e9 = \u27e8v|v\u27e9",
+        "Finset.sum_comm"
+      ]
+    },
+    {
+      "description": "**`@dashboard` is a nested Lean comment:** the header block must terminate with `---` (not",
+      "session": 610,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "@dashboard",
+        "---"
+      ]
+    },
+    {
+      "description": "`Complex.norm_exp_ofReal_mul_I` (= 1) is the clean tool for the static-population lemma; write",
+      "session": 610,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Complex.norm_exp_ofReal_mul_I"
+      ]
+    },
+    {
+      "description": "`Complex.normSq_eq_norm_sq` bridges `normSq` \u2194 `\u2016\u00b7\u2016\u00b2` (the abs/norm naming churn otherwise",
+      "session": 610,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Complex.normSq_eq_norm_sq",
+        "normSq",
+        "\u2016\u00b7\u2016\u00b2"
+      ]
+    },
+    {
+      "description": "The bespoke companion paper is served by the Worker: bundle `Papers/<slug>/index.html` +",
+      "session": 610,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Papers/<slug>/index.html"
+      ]
+    },
+    {
       "description": "**Worked:** the rounding construction for `commensurable_dense` reduced to one Mathlib",
       "session": 611,
       "heading": "What worked",
@@ -18894,13 +18960,13 @@
     {
       "description": "The honest \"attack\" pattern: when a problem is open, formalize the *surrounding structure*",
       "session": 611,
-      "heading": "Formalization insights",
+      "heading": "Proof patterns discovered",
       "sorry_refs": []
     },
     {
       "description": "`commensurable_dense` is a uniform-\u03c9 rounding bound; the deeper Dirichlet simultaneous-",
       "session": 611,
-      "heading": "Formalization insights",
+      "heading": "Proof patterns discovered",
       "sorry_refs": [
         "commensurable_dense"
       ]
@@ -18908,7 +18974,7 @@
     {
       "description": "`field_simp` frequently *closes* equational goals outright; trailing `ring` then errors with",
       "session": 611,
-      "heading": "Formalization insights",
+      "heading": "Proof patterns discovered",
       "sorry_refs": [
         "field_simp",
         "ring"
@@ -18917,10 +18983,39 @@
     {
       "description": "The `@dashboard` prose lines trip `linter.style.longLine`; `set_option linter.style.longLine",
       "session": 611,
-      "heading": "Formalization insights",
+      "heading": "Proof patterns discovered",
       "sorry_refs": [
         "@dashboard",
         "linter.style.longLine"
+      ]
+    },
+    {
+      "description": "`noncomputable` is required for every `Real`-division def (horizon radius / area / entropy /",
+      "session": 611,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "noncomputable",
+        "Real"
+      ]
+    },
+    {
+      "description": "Bundling the positivity hypotheses into a `structure` (`DeSitterPatch` with `H_pos`, `G_pos`)",
+      "session": 611,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "structure",
+        "DeSitterPatch",
+        "H_pos",
+        "G_pos"
+      ]
+    },
+    {
+      "description": "Stating the de Sitter quantities as standalone `(G, \u039b)`-functions (`dS_entropy`,",
+      "session": 611,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "(G, \u039b)",
+        "dS_entropy"
       ]
     }
   ],
@@ -21645,6 +21740,26 @@
       "type": "strategy",
       "context": "session_611",
       "description": "session 611: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_612",
+      "description": "session 612: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "mulL2_spectrum",
+      "description": "s612 plan: build the continuous-symbol L2(mu) multiplication operator M_phi (psi)=phi*psi on MeasureTheory.Lp C 2 mu \u2014 the literal {0} union [Delta,infty) continuum the discrete diagonal arc cannot reach. Mirror the mulLp/DiagonalSpectrum skeleton; the correct spectral invariant is the ESSENTIAL RAN"
+    },
+    {
+      "type": "discovery",
+      "context": "essRange",
+      "description": "Mathlib has NO essential-range notion (0 files) and NO multiplication-operator spectrum theorem \u2014 confirmed by parallel scouts + my own grep. So essRange and sigma(M_phi)=essRange are genuinely new in-house mathematics, built on Mathlib's Holder L-infty.L2 product (eLpNorm_smul_le_eLpNorm_top_mul_eL"
+    },
+    {
+      "type": "pattern",
+      "context": "not_isUnit_of_not_bddBelow",
+      "description": "New reusable lever: an operator not bounded below is not a unit (a unit w forces \u2016psi\u2016 <= \u2016w-inv\u2016\u00b7\u2016A psi\u2016). Continuum sibling of notIsUnit_of_apply_eq_zero \u2014 needed because the multiplication operator has no exact eigenvectors. Generic over any normed C-space."
     }
   ],
   "effectiveness": [
@@ -26062,10 +26177,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2670,
+    "journal_insights": 2681,
     "successful_attempts": 305,
     "failed_attempts": 36,
-    "activity_events": 66,
+    "activity_events": 70,
     "effectiveness_scored": 293
   },
   "by_module": {

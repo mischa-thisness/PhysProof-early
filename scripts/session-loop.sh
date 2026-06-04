@@ -413,6 +413,22 @@ PROTOCOL
         SVG_GATE_LATEST_J=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
         if [ -n "$SVG_GATE_LATEST_J" ]; then
             SVG_GATE_LATEST_SVG="${SVG_GATE_LATEST_J%.md}.svg"
+            # s613 audit: sessions 610-611 cycled with no paired SVG because
+            # this gate only validated EXISTING files (the `[ -f ]` below had
+            # no else branch). A missing SVG now blocks the loop the same way
+            # an overlapping one does — hand-compose before resuming.
+            if [ ! -f "$SVG_GATE_LATEST_SVG" ] && [ "${ALLOW_MISSING_SVG:-0}" != "1" ]; then
+                echo ""
+                echo "  ╭─────────────────────────────────────────────────────────────╮"
+                echo "  │  ⚠ LOOP BLOCKED — MISSING SESSION SVG"
+                echo "  │  $(basename "$SVG_GATE_LATEST_SVG") was never authored."
+                echo "  │  Compose it (viewBox 0 0 900 300) with the Write tool from"
+                echo "  │  this iteration's journal before resuming. See docs/SVG-PROTOCOL.md."
+                echo "  ╰─────────────────────────────────────────────────────────────╯"
+                log_stop_reason "svg_missing" "latest session has no paired SVG"
+                bash scripts/emit.sh stuck "svg_smoke" "loop paused: $(basename "$SVG_GATE_LATEST_SVG") missing" 2>/dev/null || true
+                exit 1
+            fi
             if [ -f "$SVG_GATE_LATEST_SVG" ]; then
                 if ! python3 scripts/smoke-session-svg.py --strict "$SVG_GATE_LATEST_SVG" >/dev/null 2>&1; then
                     echo ""

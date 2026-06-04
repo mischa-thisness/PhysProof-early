@@ -792,6 +792,7 @@ fi
 
 # 10c. Check session SVG exists (Claude hand-authors — no template fallback)
 LATEST_J=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
+SVG_MISSING=0
 if [ -n "$LATEST_J" ]; then
     LATEST_SVG="${LATEST_J%.md}.svg"
     # Self-test the scripted strip generators (briefing/celebration) — they pipe
@@ -825,6 +826,12 @@ if [ -n "$LATEST_J" ]; then
         echo "    Embed physics/computation/information concepts into the art."
         echo "    No template. Each SVG unique. See CLAUDE.md > Three SVG moments."
         echo ""
+        # s613 audit: a missing SVG is no longer warn-only. Sessions 610-611
+        # silently shipped journals with no paired SVG because this branch
+        # only echoed. Flag it; the Phase D missing-SVG guard below blocks
+        # commit+push (override ALLOW_MISSING_SVG=1) so the artifact record
+        # stays paired — one journal ⇒ one hand-authored SVG.
+        SVG_MISSING=1
     fi
 
     # Title-extraction guardrail: confirm the dashboard will surface a title.
@@ -1193,12 +1200,44 @@ if [ "${PHANTOM_DETECTED:-0}" -eq 0 ] && [ "${ALLOW_VACUOUS_COMMIT:-0}" != "1" ]
     fi
 fi
 
+# ── Missing-SVG guard (s613 audit) ──────────────────────────────────
+# Sessions 610-611 committed journals with no paired session-NNN.svg
+# because the Phase B SVG check only warned. Each real session ships its
+# hand-authored SVG; block commit+push when it is missing and the cycle
+# is otherwise substantive, so journal + SVG land in the same commit.
+# Defers to phantom/vacuous guards (they already skip Phase D). The loop's
+# own pre-resume gate (session-loop.sh) catches this first in autonomous
+# runs; this is the backstop for a manual `make end`.
+# Opt out with ALLOW_MISSING_SVG=1.
+SVG_MISSING_BLOCK=0
+if [ "${SVG_MISSING:-0}" -eq 1 ] \
+   && [ "${PHANTOM_DETECTED:-0}" -eq 0 ] \
+   && [ "${VACUOUS_DETECTED:-0}" -eq 0 ] \
+   && [ "${ALLOW_MISSING_SVG:-0}" != "1" ]; then
+    echo ""
+    echo "  ╔══════════════════════════════════════════════════════════╗"
+    echo "  ║  ⚠  MISSING SESSION SVG — skipping commit+push          ║"
+    echo "  ║  $(basename "${LATEST_SVG:-session-?.svg}") was never authored.            "
+    echo "  ║  Each session ships one hand-composed SVG (0 0 900 300). ║"
+    echo "  ║  Compose it with the Write tool, then re-run make end.   ║"
+    echo "  ║  (override with ALLOW_MISSING_SVG=1)                     ║"
+    echo "  ╚══════════════════════════════════════════════════════════╝"
+    echo ""
+    SVG_MISSING_BLOCK=1
+    bash scripts/emit.sh pipeline_step "svg_missing_guard" "missing session SVG — commit+push skipped" 2>/dev/null || true
+fi
+
 # Phantom-guard: skip commit entirely if PHANTOM_DETECTED was set above.
 if [ "${PHANTOM_DETECTED:-0}" -eq 1 ]; then
     echo "  Phantom session — Phase D SKIPPED (no commit, no push)"
     echo "  (Next start-session.sh will reuse session number; run session-loop.sh resume to continue)"
     COMMIT_OK=0
     # Cleanup loop-state sentinel so next resume re-enters at same session
+    rm -f .session-loop-yield 2>/dev/null || true
+elif [ "${SVG_MISSING_BLOCK:-0}" -eq 1 ]; then
+    echo "  Missing SVG — Phase D SKIPPED (no commit, no push)"
+    echo "  (Work staged; compose JOURNAL/session-NNN.svg, then re-run make end)"
+    COMMIT_OK=0
     rm -f .session-loop-yield 2>/dev/null || true
 elif [ "${VACUOUS_DETECTED:-0}" -eq 1 ]; then
     echo "  Vacuous cycle — Phase D SKIPPED (no commit, no push)"

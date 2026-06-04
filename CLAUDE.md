@@ -282,7 +282,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-03T21:47:42-06:00 -->
+<!-- Last updated: 2026-06-04T15:36:14-06:00 -->
 
 ## Current Project State
 
@@ -312,12 +312,7 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       611 sessions
+       612 sessions
 
 ### Next Priority
-- (Optional) Formalize the full Dirichlet simultaneous-approximation version: a *single* `q`
-  giving a *single* near-period for the whole spectrum (stronger than per-mode rounding).
-- (Optional) An approximate-recurrence theorem: bound `‖ψ_E(t) − ψ_{E'}(t)‖ ≤ (Σ‖α_k‖)·ε·|t|`
-  to make the "bounded-horizon tracking" of fig5 a Lean theorem (needs `‖e^{iθ}−1‖ ≤ |θ|`).
-- Leave the three irreducible cores open; do **not** add `sorry`-companions for them (they are
-  not project-intended placeholders 
+(check latest journal)

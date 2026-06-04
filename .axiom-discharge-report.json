@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-04T03:47:37.753578+00:00",
+  "generated": "2026-06-04T21:36:10.196394+00:00",
   "total_axioms": 166,
   "total_findings": 67,
   "findings": [
@@ -22,9 +22,9 @@
     {
       "theorem": "cameron_martin_withDensity",
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 801,
+      "line": 779,
       "axiom": "cameron_martin_withDensity_axiom",
-      "axiom_location": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:783",
+      "axiom_location": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:761",
       "proof_preview": "cameron_martin_withDensity_axiom \u03bc k"
     },
     {
@@ -72,7 +72,7 @@
       "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
       "line": 175,
       "axiom": "margolus_levitin_action_lower_bound_axiom",
-      "axiom_location": "PhysProof/Axioms/MathLibDebt.lean:1296",
+      "axiom_location": "PhysProof/Axioms/MathLibDebt.lean:1281",
       "proof_preview": "margolus_levitin_action_lower_bound_axiom e"
     },
     {
@@ -406,25 +406,25 @@
     {
       "theorem": "wdw_vs_stone",
       "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
-      "line": 194,
+      "line": 184,
       "axiom": "WdwVsStoneHolds.placeholder",
-      "axiom_location": "PhysProof/Physics/Quantum/WheelerDeWitt.lean:192",
+      "axiom_location": "PhysProof/Physics/Quantum/WheelerDeWitt.lean:182",
       "proof_preview": "WdwVsStoneHolds.placeholder                                                                           opaque PageWoottersMechanismHolds : Pr"
     },
     {
       "theorem": "page_wootters_mechanism",
       "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
-      "line": 214,
+      "line": 204,
       "axiom": "PageWoottersMechanismHolds.placeholder",
-      "axiom_location": "PhysProof/Physics/Quantum/WheelerDeWitt.lean:202",
+      "axiom_location": "PhysProof/Physics/Quantum/WheelerDeWitt.lean:192",
       "proof_preview": "PageWoottersMechanismHolds.placeholder                                                                                                      "
     },
     {
       "theorem": "hartle_hawking_no_boundary",
       "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
-      "line": 237,
+      "line": 227,
       "axiom": "HartleHawkingNoBoundaryHolds.placeholder",
-      "axiom_location": "PhysProof/Physics/Quantum/WheelerDeWitt.lean:235",
+      "axiom_location": "PhysProof/Physics/Quantum/WheelerDeWitt.lean:225",
       "proof_preview": "HartleHawkingNoBoundaryHolds.placeholder"
     },
     {
