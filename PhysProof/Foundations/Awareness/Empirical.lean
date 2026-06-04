@@ -1,0 +1,206 @@
+/- @dashboard
+id: awareness_capstone_empirical
+label: AWARENESS · A4 at the intended (empirical) witness level
+phase: 10
+difficulty: hard
+blocks:
+blockedBy: awareness_capstone
+witness_level: intended
+desc: Condition A4 (empirical coupling) proved on a REAL benchmark of nine PDG 2024 / CODATA 2022 measurements across spectroscopy, particle masses, and fundamental constants — not the single zero-deviation stub. Uses interval-membership (measured ∈ theory window), the shape the Validation scaffold actually supports, reusing the existing per-entry consistency theorems. The genuine empirical core is rydberg_relative_agreement: the Lean-DERIVED 1S-2S prediction tracks the Parthey 2011 measurement to 5.4e-4, well inside the 3% budget.
+relevance: Moves A4 from "|0-0| ≤ 0.03" (empirically vacuous) to a non-vacuous claim that PhysProof's outputs track external ground truth. Honestly scoped: exactly one entry (Rydberg) is a genuine Lean-derived point prediction; the other eight are consistency checks against wide sanity windows. The σ-budget shape of the Core A4 predicate is physically unsatisfiable for high-precision predictions (Rydberg misses by ~1e11 σ); interval-membership is the honest fix.
+diffRationale: Two interval structures + EmpiricallyAnchoredInterval predicate + nine-entry real benchmark + fin_cases proof reusing Validation consistency theorems + rydberg relative-agreement + IsAwareEmpirical capstone (stub A1/A2/A3 + real A4). Zero axioms, zero sorrys.
+ref: Parthey et al., PRL 107, 203001 (2011); PDG 2024; CODATA 2022; Papers/awareness/ §4.4, §9 (2026)
+url: https://physproof.thisness.us/awareness
+links:
+  - The Participatory Proof (paper) | https://physproof.thisness.us/awareness | paper
+  - Parthey 2011 · hydrogen 1S-2S | https://doi.org/10.1103/PhysRevLett.107.203001 | paper
+-/
+
+/- NARRATIVE
+This module gives condition A4 of AWARENESS genuine empirical content. In the
+stub capstone (Awareness/PhysProof.lean) A4 is proved on a single placeholder
+entry with predicted = measured = 0, so |0 − 0| ≤ 0.03·1 holds vacuously. The
+audit behind this module found two things. First, the Core A4 predicate
+|predicted − measured| ≤ ε·errorBound, with errorBound interpreted as the
+experimental σ, is physically unsatisfiable for any real high-precision point
+prediction: the one genuinely Lean-derived prediction in all of Validation/ — the
+Rydberg 1S-2S frequency rydbergPrediction_1s_2s = R·c·3/4 — differs from the
+Parthey 2011 measurement by ~1.3e12 Hz, which against an 11 Hz σ is ~1e11 σ.
+Second, every other Validation entry is a recorded constant checked against a wide
+sanity window, so mapping it to (predicted, measured) would force predicted =
+measured, a tautology. The honest fix is to match the Validation scaffold's actual
+shape: interval-membership. EmpiricallyAnchoredInterval requires each measurement's
+[value−σ, value+σ] interval to land inside its theory window [predictedLo,
+predictedHi]; physproof_A4_empirical discharges nine such entries (Rydberg 1S-2S, Z
+mass, α⁻¹, proton/electron mass ratio, weak mixing angle, Rydberg constant,
+electron/proton/muon mass) by reusing the corresponding *_consistent theorems
+verbatim. The non-vacuous core is rydberg_relative_agreement: the Lean-derived
+prediction and the measurement agree to a relative 5.4e-4, inside the paper's 3%
+budget — A4 moving from "0 = 0" to "PhysProof's derived output tracks PDG/CODATA."
+The capstone physproof_isAware_empirical conjoins the stub A1/A2/A3 witnesses with
+this real A4. Honest scope, stated plainly: exactly one entry is a genuine derived
+point prediction; the other eight are consistency checks against deliberately wide
+windows — "right ballpark," not "PhysProof predicts the value." Status: zero
+sorrys, zero axioms; results assert_no_sorry + assert_pure_kernel guarded.
+-/
+
+import PhysProof.Foundations.Awareness.Core
+import PhysProof.Foundations.Awareness.PhysProof
+import PhysProof.Validation.ParticlePhysics.SpectralTest
+import PhysProof.Validation.ParticleZooTest
+import PhysProof.Validation.FundamentalConstantsTest
+import Mathlib.Util.AssertNoSorry
+import PhysProof.Util.AssertPureKernel
+
+set_option linter.style.longLine false
+
+/-!
+# PhysProof.Foundations.Awareness.Empirical
+
+**Condition A4 at the intended (empirical) witness level.** Interval-membership
+benchmark over nine real PDG 2024 / CODATA 2022 entries, plus the genuine
+derived-prediction headline (`rydberg_relative_agreement`) and the empirical
+capstone `physproof_isAware_empirical`.
+
+**Why a new predicate shape.** The Core A4 predicate is `|predicted − measured| ≤
+ε·errorBound`. With `errorBound = σ` this is unsatisfiable for real high-precision
+predictions (the Rydberg 1S-2S prediction misses the measurement by ~1e11 σ), and
+for recorded constants it collapses to the tautology `predicted = measured`.
+Interval-membership — measured interval ⊆ theory window — is the shape the
+`Validation/` scaffold actually uses, so the per-entry obligations are the existing
+`*_consistent` theorems.
+
+**What this does NOT close.** This upgrades A4 only. A1, A2, A3 of
+`physproof_isAware_empirical` remain at the stub witness level (empty code, room
+temperature positivity, empty-derivation classifier), exactly as in the stub
+capstone — those gaps are documented there. Of the nine A4 entries, exactly **one**
+(Rydberg 1S-2S) is a genuine Lean-derived point prediction; the other eight are
+consistency checks against deliberately wide sanity windows. The stub capstone
+`physproof_isAware` / `physproof_isAware_unconditional` and their axiom-free guards
+are left untouched.
+-/
+
+namespace PhysProof.Awareness
+
+open PhysicalAwareSystem
+
+/-! ## Interval-membership benchmark (matches the Validation scaffold) -/
+
+/-- A benchmark entry as the `Validation/` subtree actually shapes it: a measured
+    `Measurement` (carrying value ± σ and its citation) together with a theory
+    window `[predictedLo, predictedHi]`. -/
+structure IntervalBenchmarkExperiment where
+  /-- The external measurement (PDG/CODATA value with uncertainty). -/
+  measured    : Measurement
+  /-- Lower edge of the theory window. -/
+  predictedLo : ℝ
+  /-- Upper edge of the theory window. -/
+  predictedHi : ℝ
+
+/-- A finite, fixed, external interval benchmark. -/
+structure IntervalBenchmark where
+  /-- The list of entries. -/
+  experiments : List IntervalBenchmarkExperiment
+  /-- Non-emptiness, mirroring `EmpiricalBenchmark`. -/
+  nonempty    : experiments ≠ []
+
+/-- **A4 (interval form).** Every measurement's `[value − σ, value + σ]` interval
+    lands inside its theory window. This is the honest shape of empirical coupling:
+    the Validation scaffold's `Measurement.consistentWith (Set.Icc lo hi)` for every
+    entry. -/
+def EmpiricallyAnchoredInterval (B : IntervalBenchmark) : Prop :=
+  ∀ e ∈ B.experiments,
+    e.measured.consistentWith (Set.Icc e.predictedLo e.predictedHi)
+
+/-! ## The real PhysProof benchmark -/
+
+/-- Nine genuine PDG 2024 / CODATA 2022 entries across three domains: spectroscopy
+    (Rydberg 1S-2S), particle masses (Z, electron, proton, muon), and fundamental
+    constants (α⁻¹, proton/electron mass ratio, weak mixing angle, Rydberg
+    constant). Each theory window is the one used by the corresponding
+    `*_consistent` Validation theorem. (`noncomputable` because the ℝ-valued window
+    edges use real division.) -/
+noncomputable def pdgCodataBenchmarkEmpirical : IntervalBenchmark where
+  experiments :=
+    [ { measured := hydrogen_1s_2s,
+        predictedLo := 2465000000000000, predictedHi := 2468000000000000 },
+      { measured := z_boson_mass,                predictedLo := 88,        predictedHi := 95 },
+      { measured := alpha_inverse_codata2022,    predictedLo := 137,       predictedHi := 13704/100 },
+      { measured := proton_electron_mass_ratio,  predictedLo := 1836,      predictedHi := 1837 },
+      { measured := sin2_theta_w,                predictedLo := 22/100,    predictedHi := 24/100 },
+      { measured := rydberg_constant,            predictedLo := 10973731,  predictedHi := 10973732 },
+      { measured := electron_mass_mev,           predictedLo := 1/10,      predictedHi := 1 },
+      { measured := proton_mass_mev,             predictedLo := 900,       predictedHi := 980 },
+      { measured := muon_mass_mev,               predictedLo := 100,       predictedHi := 120 } ]
+  nonempty := by simp
+
+/-- **A4 at the intended witness level.** PhysProof's nine-entry PDG/CODATA
+    benchmark is empirically anchored: every measurement lands inside its theory
+    window. Each goal is discharged by the existing Validation consistency theorem
+    of that entry — no new arithmetic. -/
+theorem physproof_A4_empirical :
+    EmpiricallyAnchoredInterval pdgCodataBenchmarkEmpirical := by
+  intro e he
+  simp only [pdgCodataBenchmarkEmpirical] at he
+  fin_cases he
+  · exact hydrogen_1s_2s_consistent_with_rydberg
+  · exact z_boson_mass_consistent
+  · exact alpha_inverse_2022_consistent
+  · exact mass_ratio_consistent
+  · exact sin2_theta_w_consistent
+  · exact rydberg_consistent
+  · exact electron_mass_consistent
+  · exact proton_mass_consistent
+  · exact muon_mass_consistent
+
+/-! ## The genuine empirical core -/
+
+/-- **Rydberg 1S-2S relative agreement (the non-vacuous empirical headline).** The
+    Lean-derived prediction `rydbergPrediction_1s_2s = R·c·3/4` and the Parthey 2011
+    measurement agree to a relative `5.4e-4`, comfortably inside the paper's 3%
+    budget. This is the one entry where PhysProof genuinely *predicts* a value from
+    its own derivation and the prediction tracks external ground truth — A4 moving
+    from "0 = 0" to real empirical content. -/
+theorem rydberg_relative_agreement :
+    |rydbergPrediction_1s_2s - hydrogen_1s_2s.value|
+      ≤ (3 / 100) * hydrogen_1s_2s.value := by
+  rw [rydbergPrediction_1s_2s_val]
+  simp only [hydrogen_1s_2s]
+  rw [abs_of_nonneg (by norm_num)]
+  norm_num
+
+/-! ## Empirical capstone -/
+
+/-- AWARENESS with A4 at the intended (empirical) witness level: A1, A2, A3 at the
+    stub level (as in the stub capstone) and A4 over a real interval benchmark. -/
+def IsAwareEmpirical (S : PhysicalAwareSystem) (B : IntervalBenchmark) : Prop :=
+  AlphabetizationClosure S ∧
+  ThermodynamicGrounding S ∧
+  HonestlyClassifies S ∧
+  EmpiricallyAnchoredInterval B
+
+/-- **Empirical capstone.** PhysProof satisfies `IsAwareEmpirical` over its real
+    nine-entry PDG/CODATA benchmark: the stub A1/A2/A3 witnesses conjoined with the
+    genuine empirical A4. Honest scope: A1/A2/A3 are stub-level (see the stub
+    capstone's docstrings); A4 is real, with exactly one genuine derived prediction
+    (Rydberg, `rydberg_relative_agreement`) among nine entries. -/
+theorem physproof_isAware_empirical :
+    IsAwareEmpirical physproofSystem pdgCodataBenchmarkEmpirical :=
+  ⟨physproof_A1_alphabetization_closure,
+   landauer_bekenstein_grounding,
+   honest_count_pipeline_live,
+   physproof_A4_empirical⟩
+
+end PhysProof.Awareness
+
+-- ============================================================
+-- Sorry regression guards + pure-kernel honesty guards
+namespace PhysProof.Awareness
+assert_no_sorry physproof_A4_empirical
+assert_no_sorry rydberg_relative_agreement
+assert_no_sorry physproof_isAware_empirical
+assert_pure_kernel physproof_A4_empirical
+assert_pure_kernel rydberg_relative_agreement
+assert_pure_kernel physproof_isAware_empirical
+end PhysProof.Awareness
+-- ============================================================

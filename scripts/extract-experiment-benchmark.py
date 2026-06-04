@@ -290,6 +290,10 @@ def extract_benchmark():
                 normalized['dashboard_id'] = dashboard['id']
             if dashboard.get('phase') is not None:
                 normalized['phase'] = dashboard['phase']
+            # Witness-depth flag (session 612): 'stub' = proved on placeholder
+            # witnesses, 'intended' = proved on the real operating artefact.
+            # Defaults to 'stub' when absent so legacy nodes read honestly.
+            normalized['witness_level'] = dashboard.get('witness_level', 'stub')
 
             # Repo-relative path (e.g. PhysProof/Validation/ParticlePhysics/BellTest.lean)
             # so the dashboard can deep-link each experiment into the Lean source

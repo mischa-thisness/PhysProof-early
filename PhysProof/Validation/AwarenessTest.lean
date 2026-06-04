@@ -4,6 +4,7 @@ label: AWARENESS Witness — Self-Measurements
 domain: information_theory
 phase: 10
 difficulty: easy
+witness_level: stub
 blocks:
 blockedBy: awareness_capstone, testable_prediction
 desc: Computable self-measurements of the AWARENESS witness (physproofSystem) exercising each of the four conditions A1-A4.
@@ -222,7 +223,15 @@ def awareness_A3_classifier_buckets : Measurement where
     The single-entry benchmark has predicted = measured = 0, so the
     deviation is 0 ≤ 0.03 · 1. Recorded as a measurement of 3 percent
     with 0 uncertainty (the budget is a design commitment, not a
-    statistical estimate). -/
+    statistical estimate).
+
+    **Witness level: stub.** This is the budget on the placeholder
+    benchmark, not an empirical measurement. The intended-witness A4 — a
+    real nine-entry PDG 2024 / CODATA 2022 interval benchmark, with the
+    Lean-derived Rydberg 1S-2S prediction tracking the Parthey 2011
+    measurement to a relative 5.4e-4 — is proved in
+    `PhysProof.Foundations.Awareness.Empirical` (`physproof_A4_empirical`,
+    `rydberg_relative_agreement`). -/
 
 /-- A4 self-measurement: the empirical-coupling error budget ε is 3% by
     declaration in `physproof_isAware`. -/

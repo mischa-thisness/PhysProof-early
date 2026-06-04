@@ -3,6 +3,7 @@ id: awareness_capstone
 label: AWARENESS capstone · PhysProof is AWARE
 phase: 10
 difficulty: hard
+witness_level: stub
 blocks:
 blockedBy: awareness_core
 desc: Conditional capstone — PhysProof at commit ba817cd4 satisfies PhysicalAwareSystem.IsAware at ε = 0.03, discharged against four named axioms (Landauer, Bekenstein, pipeline invariant, benchmark). Paired with an honest _unconditional companion whose body is sorry.

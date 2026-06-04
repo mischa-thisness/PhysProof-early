@@ -247,6 +247,9 @@ import PhysProof.Foundations.Awareness.Core
 import PhysProof.Foundations.Awareness.PhysProof
 import PhysProof.Foundations.Awareness.FixedPoint
 import PhysProof.Foundations.Awareness.A4Invariance
+import PhysProof.Foundations.Awareness.Independence
+import PhysProof.Foundations.Awareness.Separation
+import PhysProof.Foundations.Awareness.Empirical
 
 -- Foundations: Metatheory (Phase 10 — The In-Verse Elephant, Papers/in-verse-elephant/)
 import PhysProof.Foundations.Metatheory.HonestGaps

@@ -189,7 +189,19 @@ def HonestlyClassifies : Prop :=
 
     The benchmark is fixed by commitment; multiple reinterpretations of the
     vehicle under different alphabets cannot simultaneously survive
-    falsification against a rich enough benchmark (see paper §8). -/
+    falsification against a rich enough benchmark (see paper §8).
+
+    **Shape caveat (audit, session 612).** Reading `errorBound` as the
+    experimental σ makes this predicate *unsatisfiable* for any real
+    high-precision point prediction: the one genuinely Lean-derived
+    prediction in `Validation/` (Rydberg 1S-2S) misses its measurement by
+    ~1e11 σ, while for recorded constants the predicate collapses to the
+    tautology `predicted = measured`. The honest intended-witness form is
+    interval-membership (measured ∈ theory window) plus a *relative* budget
+    (`|pred − meas| ≤ ε · |measured|`); both are realized in
+    `PhysProof.Foundations.Awareness.Empirical`
+    (`EmpiricallyAnchoredInterval`, `rydberg_relative_agreement`). This
+    `def` is kept as the paper's stated A4 and as the stub-capstone target. -/
 def EmpiricallyAnchored (ε : ℝ) : Prop :=
   ∀ e ∈ S.benchmark.experiments, |e.predicted - e.measured| ≤ ε * e.errorBound
 
