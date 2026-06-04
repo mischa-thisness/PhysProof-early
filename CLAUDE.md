@@ -282,7 +282,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-03T19:07:40-06:00 -->
+<!-- Last updated: 2026-06-03T19:18:19-06:00 -->
 
 ## Current Project State
 
@@ -312,13 +312,13 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       608 sessions
+       609 sessions
 
 ### Next Priority
-- **The continuous-symbol multiplication operator** `Mφ` on `L²([a,b])`, `φ` real
-  continuous: `σ(Mφ) = φ([a,b])` an interval, with *empty* point spectrum — the literal
-  `{0} ∪ [Δ,∞)` continuum. The open question (carried from s606–s607): does the
-  essential-range/closure identity, and any of the eigenstate machinery, survive the move
-  from counting to Lebesgue measure?
+- **The continuous-symbol multiplication operator** `Mφ` on `L²([a,b])` — the literal
+  continuum `{0} ∪ [Δ,∞)` rather than the discrete-closure version here. This is the
+  genuine next frontier; it is a fresh ~200-LOC `AEEqFun`/`MemLp`/`essSup` build (the
+  operator is not Mathlib-prebuilt), best started with full focus.
 - **The unbounded abstract diagonal operator** (basis-free `D_max`) — the s588→s604
-  unbounded `ℓ²(ℕ)` arc lifted onto a g
+  unbounded `ℓ²(ℕ)` arc lifted onto a general `HilbertBasis`, reusing s607's bounded
+  adjoi
