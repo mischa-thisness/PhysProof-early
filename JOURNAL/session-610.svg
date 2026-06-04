@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace,Menlo,Consolas,monospace">
+  <!-- LEVEL grad · VIEWPORT desktop · session 610 · backfilled s613
+       Physics: commensurable spectrum E_k = n_k·ω makes every phase
+       e^{-iE_k t} return to 1 at T★ = 2π/ω, so the state is exactly periodic.
+       Layout (abs_x, abs_y, est_w, fs, content) — no two rows overlap:
+        (28,30,449,17 title) (28,48,424,11 sub)
+        left art: (96,74,150,11) (60,246,250,11) (84,266,165,10)
+        right col x=448: (448,92 hdr) 118/140/162/184/206 fs12 ; 240/260 fs11
+        attribution (28,292,9.5) -->
+  <defs>
+    <radialGradient id="bg610" cx="32%" cy="42%" r="95%">
+      <stop offset="0%" stop-color="#101a2f"/><stop offset="100%" stop-color="#070a14"/>
+    </radialGradient>
+    <filter id="glow610" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="ph610" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#a78bfa"/>
+    </marker>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg610)"/>
+
+  <text x="28" y="30" fill="#e2e8f0" font-size="17" font-weight="700">ψ(t + T★) = ψ(t)  —  the clock that strikes once</text>
+  <text x="28" y="48" fill="#64748b" font-size="11">session 610 · a commensurable spectrum makes the quantum universe exactly periodic</text>
+
+  <!-- LEFT: the phase circle. each mode winds at E_k; at T★ they realign at 1. -->
+  <text x="96" y="74" fill="#94a3b8" font-size="11">phase circle:  e^(-i E_k t)</text>
+  <g>
+    <circle cx="210" cy="148" r="72" fill="none" stroke="#1e293b" stroke-width="1.4"/>
+    <line x1="138" y1="148" x2="282" y2="148" stroke="#243049" stroke-width="1"/>
+    <line x1="210" y1="76" x2="210" y2="220" stroke="#243049" stroke-width="1"/>
+    <!-- scattered phasors at a generic t -->
+    <g stroke="#a78bfa" stroke-width="1.6" marker-end="url(#ph610)" opacity="0.9">
+      <line x1="210" y1="148" x2="266" y2="109"/>
+      <line x1="210" y1="148" x2="222" y2="79"/>
+      <line x1="210" y1="148" x2="151" y2="113"/>
+      <line x1="210" y1="148" x2="153" y2="187"/>
+      <line x1="210" y1="148" x2="244" y2="207"/>
+    </g>
+    <!-- the realigned return direction at T★ -->
+    <line x1="210" y1="148" x2="279" y2="148" stroke="#34d399" stroke-width="2.4" marker-end="url(#ph610)" filter="url(#glow610)">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="3.2s" repeatCount="indefinite"/>
+    </line>
+    <circle cx="210" cy="148" r="3" fill="#cbd5e1"/>
+    <text x="286" y="151" fill="#34d399" font-size="10">→ 1</text>
+  </g>
+  <text x="60" y="246" fill="#cbd5e1" font-size="11">E_k = n_k·ω  ⟹  e^(-i E_k T★) = e^(-2πi n_k) = 1</text>
+  <text x="84" y="266" fill="#64748b" font-size="10">all winding phases realign at T★ = 2π/ω</text>
+
+  <!-- RIGHT: the exact statement -->
+  <text x="448" y="92" fill="#94a3b8" font-size="11" letter-spacing="1">WHAT IS PROVED  (axiom-clean)</text>
+  <g font-size="12">
+    <text x="448" y="118" fill="#cbd5e1">commensurable spectrum  { E_k = n_k·ω }</text>
+    <text x="448" y="140" fill="#cbd5e1">⟹  ψ(t + T★) = ψ(t),   T★ = 2π/ω</text>
+    <text x="448" y="162" fill="#cbd5e1">⟹  S_QB(t + T★) = S_QB(t)   (entropy recurs)</text>
+    <text x="448" y="184" fill="#cbd5e1">⟹  S_QB = 0 at the bounce  (Past Hypothesis)</text>
+    <text x="448" y="206" fill="#5eead4">⟹  Boltzmann-Brain window non-empty</text>
+  </g>
+  <line x1="448" y1="217" x2="872" y2="217" stroke="#1e293b" stroke-width="1"/>
+  <text x="448" y="240" fill="#e2e8f0" font-size="11">Ĥ|k⟩ = E_k|k⟩  is  diagOnBasis — the s588–609 mass-gap operator</text>
+  <text x="448" y="260" fill="#34d399" font-size="11">6 modules · 0 sorry · 0 axiom · full build 6517 decls</text>
+
+  <text x="28" y="292" fill="#475569" font-size="9.5" font-style="italic">session 610 · Carroll–Diachenko–Dulani 2026 · CyclicUniverse/ · genuine, axiom-clean · grad/Lean</text>
+</svg>

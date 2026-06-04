@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="820" viewBox="0 0 460 820" font-family="ui-monospace,Menlo,Consolas,monospace">
+  <!-- LEVEL grad · VIEWPORT mobile · session 610 · portrait twin of session-610.svg
+       scale 360/460 ≈ 0.78 → body ≥14, fine ≥12. Vertical stack:
+       title → phase-circle motif → proved statements → through-line → footer -->
+  <defs>
+    <linearGradient id="mbg610" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c1426"/><stop offset="1" stop-color="#131d36"/></linearGradient>
+    <linearGradient id="macc610" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+    <marker id="mph610" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#a78bfa"/></marker>
+  </defs>
+  <rect width="460" height="820" fill="url(#mbg610)"/>
+  <rect x="0" y="0" width="460" height="5" fill="url(#macc610)"/>
+
+  <text x="28" y="58" fill="#e8edff" font-size="22" font-weight="700">ψ(t + T★) = ψ(t)</text>
+  <text x="28" y="86" fill="#9fb0d6" font-size="15">the clock that strikes once</text>
+  <text x="28" y="110" fill="#7c8aa5" font-size="14">a commensurable spectrum ⟹ exactly periodic</text>
+
+  <!-- phase circle: modes wind at E_k, realign at T★ -->
+  <g>
+    <circle cx="230" cy="252" r="98" fill="none" stroke="#1e2a47" stroke-width="1.6"/>
+    <line x1="132" y1="252" x2="328" y2="252" stroke="#243049" stroke-width="1"/>
+    <line x1="230" y1="154" x2="230" y2="350" stroke="#243049" stroke-width="1"/>
+    <g stroke="#a78bfa" stroke-width="1.8" marker-end="url(#mph610)" opacity="0.9">
+      <line x1="230" y1="252" x2="306" y2="200"/>
+      <line x1="230" y1="252" x2="245" y2="160"/>
+      <line x1="230" y1="252" x2="150" y2="208"/>
+      <line x1="230" y1="252" x2="160" y2="306"/>
+    </g>
+    <line x1="230" y1="252" x2="324" y2="252" stroke="#34d399" stroke-width="3" marker-end="url(#mph610)">
+      <animate attributeName="opacity" values="0.4;1;0.4" dur="3.2s" repeatCount="indefinite"/>
+    </line>
+    <circle cx="230" cy="252" r="4" fill="#cbd5e1"/>
+  </g>
+  <text x="28" y="392" fill="#9fb0d6" font-size="14">each mode winds at e^(-i E_k t);</text>
+  <text x="28" y="414" fill="#e8edff" font-size="15">at T★ = 2π/ω all phases meet at 1</text>
+
+  <text x="28" y="466" fill="#8b9bd4" font-size="13" letter-spacing="1">PROVED  ·  AXIOM-CLEAN</text>
+  <text x="28" y="500" fill="#e8edff" font-size="16">ψ(t + T★) = ψ(t)</text>
+  <text x="28" y="532" fill="#e8edff" font-size="16">S_QB(t + T★) = S_QB(t)</text>
+  <text x="28" y="556" fill="#7c8aa5" font-size="14">the entropy excursion recurs each cycle</text>
+  <text x="28" y="592" fill="#e8edff" font-size="16">S_QB = 0 at the bounce</text>
+  <text x="28" y="616" fill="#7c8aa5" font-size="14">= the Quantum Past Hypothesis</text>
+  <text x="28" y="652" fill="#5eead4" font-size="16">Boltzmann-Brain window non-empty</text>
+
+  <line x1="28" y1="684" x2="432" y2="684" stroke="#1e293b" stroke-width="1"/>
+  <text x="28" y="712" fill="#cbd5e1" font-size="14">Ĥ = diagOnBasis — the mass-gap operator</text>
+  <text x="28" y="738" fill="#34d399" font-size="14">6 modules · 0 sorry · 0 axiom · 6517 decls</text>
+  <text x="28" y="764" fill="#7c8aa5" font-size="14">next: continuum-symbol L²(μ) operator</text>
+
+  <text x="28" y="800" fill="#5b6577" font-size="12" font-style="italic">session 610 · Carroll–Diachenko–Dulani 2026 · grad / Lean</text>
+</svg>

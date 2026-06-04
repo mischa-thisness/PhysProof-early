@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-sans-serif,system-ui,sans-serif">
+  <!-- LEVEL intuitive · VIEWPORT desktop · session 610 · backfilled s613
+       Metaphor: a clock whose hand sweeps once and returns exactly; the
+       entropy of the universe rises and falls and replays the identical bar
+       each cycle. Honest seam: WHY the energies are in tune is still open.
+       Text rows (no overlap): title 30/sub 48; clock labels 264/278-avoid use 276;
+       dashed open-note 166/180/194; curve caption 250/270; footer 292. -->
+  <defs>
+    <radialGradient id="ibg610" cx="30%" cy="40%" r="100%">
+      <stop offset="0%" stop-color="#121d34"/><stop offset="100%" stop-color="#080b16"/>
+    </radialGradient>
+    <marker id="sweep610" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+  <rect width="900" height="300" fill="url(#ibg610)"/>
+
+  <text x="28" y="31" fill="#f1f5f9" font-size="18" font-weight="700">The clock that strikes once</text>
+  <text x="28" y="49" fill="#7c8aa5" font-size="11">session 610 · if the energies are in tune, the cosmos replays the same bar — forever</text>
+
+  <!-- the clock -->
+  <g>
+    <circle cx="195" cy="158" r="86" fill="#0d1426" stroke="#334155" stroke-width="2"/>
+    <g stroke="#475569" stroke-width="2">
+      <line x1="195" y1="76" x2="195" y2="88"/><line x1="195" y1="228" x2="195" y2="240"/>
+      <line x1="113" y1="158" x2="125" y2="158"/><line x1="265" y1="158" x2="277" y2="158"/>
+      <line x1="137" y1="100" x2="145" y2="108"/><line x1="245" y1="208" x2="253" y2="216"/>
+      <line x1="253" y1="100" x2="245" y2="108"/><line x1="145" y1="208" x2="137" y2="216"/>
+    </g>
+    <!-- sweep arrow: one full turn, returning to the top -->
+    <path d="M 195 92 A 66 66 0 1 1 130 168" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-dasharray="4 5" marker-end="url(#sweep610)" opacity="0.85"/>
+    <!-- the hand, returned to 12 o'clock -->
+    <line x1="195" y1="158" x2="195" y2="92" stroke="#34d399" stroke-width="3.4" stroke-linecap="round">
+      <animate attributeName="opacity" values="0.45;1;0.45" dur="3.4s" repeatCount="indefinite"/>
+    </line>
+    <circle cx="195" cy="158" r="5" fill="#cbd5e1"/>
+    <text x="195" y="74" fill="#34d399" font-size="11" text-anchor="middle">start = return</text>
+  </g>
+  <text x="112" y="262" fill="#cbd5e1" font-size="11">one sweep = one period T★</text>
+  <text x="118" y="276" fill="#7c8aa5" font-size="10">…then exactly back to the start</text>
+
+  <!-- honest open seam -->
+  <rect x="296" y="150" width="104" height="48" rx="6" fill="none" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="305" y="167" fill="#fbbf24" font-size="10">open question:</text>
+  <text x="305" y="181" fill="#94a3b8" font-size="9.5">why in tune?</text>
+  <text x="305" y="195" fill="#94a3b8" font-size="9.5">→ attacked s611</text>
+
+  <!-- the entropy excursion, repeating -->
+  <line x1="405" y1="110" x2="405" y2="217" stroke="#243049" stroke-width="1"/>
+  <line x1="405" y1="215" x2="868" y2="215" stroke="#243049" stroke-width="1"/>
+  <path d="M 410 215 C 466 118 579 118 635 215 C 691 118 804 118 860 215" fill="none" stroke="#60a5fa" stroke-width="2.6"/>
+  <g fill="#f87171">
+    <path d="M 410 215 l 5 -7 l 5 7 l -5 7 z"/>
+    <path d="M 630 215 l 5 -7 l 5 7 l -5 7 z"/>
+    <path d="M 855 215 l 5 -7 l 5 7 l -5 7 z"/>
+  </g>
+  <text x="372" y="116" fill="#60a5fa" font-size="11">S_QB</text>
+  <text x="828" y="238" fill="#7c8aa5" font-size="10">time →</text>
+  <text x="430" y="250" fill="#e2e8f0" font-size="11">the same entropy excursion repeats every period</text>
+  <text x="430" y="270" fill="#7c8aa5" font-size="10">each dip to 0 (♦) is a bounce — the Quantum Past Hypothesis</text>
+
+  <text x="28" y="293" fill="#475569" font-size="9.5" font-style="italic">session 610 · commensurable ⟹ exactly periodic · intuitive</text>
+</svg>
