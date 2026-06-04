@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-04T01:18:16.331035+00:00",
+  "generated": "2026-06-04T03:47:38.744665+00:00",
   "stats": {
     "companions_total": 66,
     "by_classification": {
@@ -65,7 +65,7 @@
       "unconditional": {
         "name": "H0_global_sections_unconditional",
         "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-        "line": 165,
+        "line": 169,
         "status": "open",
         "tags": [
           "honest-unconditional"
@@ -96,7 +96,7 @@
       "unconditional": {
         "name": "H1_cech_blocked_unconditional",
         "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-        "line": 214,
+        "line": 218,
         "status": "open",
         "tags": [
           "honest-unconditional"
@@ -127,7 +127,7 @@
       "unconditional": {
         "name": "H2_cech_cornucopia_unconditional",
         "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-        "line": 256,
+        "line": 260,
         "status": "open",
         "tags": [
           "honest-unconditional"
@@ -628,7 +628,7 @@
       "unconditional": {
         "name": "correspondence_falsifier_axiom_discharged_to_H2_unconditional",
         "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-        "line": 342,
+        "line": 346,
         "status": "open",
         "tags": [
           "honest-unconditional"
@@ -660,7 +660,7 @@
       "unconditional": {
         "name": "correspondence_falsifier_specified_to_H1_unconditional",
         "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-        "line": 301,
+        "line": 305,
         "status": "open",
         "tags": [
           "honest-unconditional"
@@ -906,7 +906,7 @@
       "conditional": {
         "name": "grand_unified_bootstrap",
         "file": "PhysProof/Targets/GrandUnification.lean",
-        "line": 509,
+        "line": 510,
         "kind": "?",
         "hypotheses": [
           "G",
@@ -920,7 +920,7 @@
       "unconditional": {
         "name": "grand_unified_bootstrap_unconditional",
         "file": "PhysProof/Targets/GrandUnification.lean",
-        "line": 707,
+        "line": 708,
         "status": "done",
         "tags": [
           "honest-unconditional"
@@ -963,7 +963,6 @@
         "line": 387,
         "kind": "genuine",
         "hypotheses": [
-          "A_16",
           "H_space",
           "hym",
           "\u2203"
@@ -973,13 +972,12 @@
       "unconditional": {
         "name": "grand_unified_proof_spin10_unconditional",
         "file": "PhysProof/Targets/GrandUnification.lean",
-        "line": 616,
+        "line": 617,
         "status": "done",
         "tags": [
           "honest-unconditional"
         ],
         "hypotheses": [
-          "A_16",
           "H_space",
           "\u2203"
         ],
@@ -990,7 +988,6 @@
           "hym"
         ],
         "shared_hypotheses": [
-          "A_16",
           "H_space",
           "\u2203"
         ],
@@ -1025,7 +1022,7 @@
       "unconditional": {
         "name": "grand_unified_proof_su5_unconditional",
         "file": "PhysProof/Targets/GrandUnification.lean",
-        "line": 572,
+        "line": 573,
         "status": "done",
         "tags": [
           "honest-unconditional"
@@ -1459,7 +1456,7 @@
       "conditional": {
         "name": "mass_gap_universality",
         "file": "PhysProof/Targets/GrandUnification.lean",
-        "line": 437,
+        "line": 438,
         "kind": "?",
         "hypotheses": [
           "G",
@@ -1474,7 +1471,7 @@
       "unconditional": {
         "name": "mass_gap_universality_unconditional",
         "file": "PhysProof/Targets/GrandUnification.lean",
-        "line": 654,
+        "line": 655,
         "status": "done",
         "tags": [
           "honest-unconditional"
@@ -1682,7 +1679,7 @@
       "conditional": {
         "name": "physproof_alphabetizer_has_kleene_fixed_point",
         "file": "PhysProof/Foundations/Awareness/FixedPoint.lean",
-        "line": 126,
+        "line": 130,
         "kind": "genuine",
         "hypotheses": [],
         "conclusion_preview": "HasKleeneFixedPoint physproofSystem"
@@ -1690,7 +1687,7 @@
       "unconditional": {
         "name": "physproof_alphabetizer_has_kleene_fixed_point_unconditional",
         "file": "PhysProof/Foundations/Awareness/FixedPoint.lean",
-        "line": 102,
+        "line": 106,
         "status": "source-only",
         "tags": [],
         "hypotheses": [],
@@ -1710,7 +1707,7 @@
       "conditional": {
         "name": "physproof_isAware",
         "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-        "line": 349,
+        "line": 353,
         "kind": "?",
         "hypotheses": [],
         "conclusion_preview": "PhysicalAwareSystem.IsAware physproofSystem 0.03"
@@ -1718,7 +1715,7 @@
       "unconditional": {
         "name": "physproof_isAware_unconditional",
         "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-        "line": 384,
+        "line": 388,
         "status": "done",
         "tags": [],
         "hypotheses": [],
@@ -2064,7 +2061,7 @@
       "conditional": {
         "name": "state_to_measurement_closure_via_A2_A3",
         "file": "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean",
-        "line": 207,
+        "line": 211,
         "kind": "specified",
         "hypotheses": [
           "S",
@@ -2078,7 +2075,7 @@
       "unconditional": {
         "name": "state_to_measurement_closure_via_A2_A3_unconditional",
         "file": "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean",
-        "line": 229,
+        "line": 233,
         "status": "source-only",
         "tags": [],
         "hypotheses": [

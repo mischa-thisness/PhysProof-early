@@ -282,7 +282,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-03T19:18:19-06:00 -->
+<!-- Last updated: 2026-06-03T21:47:42-06:00 -->
 
 ## Current Project State
 
@@ -312,13 +312,12 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       609 sessions
+       611 sessions
 
 ### Next Priority
-- **The continuous-symbol multiplication operator** `Mφ` on `L²([a,b])` — the literal
-  continuum `{0} ∪ [Δ,∞)` rather than the discrete-closure version here. This is the
-  genuine next frontier; it is a fresh ~200-LOC `AEEqFun`/`MemLp`/`essSup` build (the
-  operator is not Mathlib-prebuilt), best started with full focus.
-- **The unbounded abstract diagonal operator** (basis-free `D_max`) — the s588→s604
-  unbounded `ℓ²(ℕ)` arc lifted onto a general `HilbertBasis`, reusing s607's bounded
-  adjoi
+- (Optional) Formalize the full Dirichlet simultaneous-approximation version: a *single* `q`
+  giving a *single* near-period for the whole spectrum (stronger than per-mode rounding).
+- (Optional) An approximate-recurrence theorem: bound `‖ψ_E(t) − ψ_{E'}(t)‖ ≤ (Σ‖α_k‖)·ε·|t|`
+  to make the "bounded-horizon tracking" of fig5 a Lean theorem (needs `‖e^{iθ}−1‖ ≤ |θ|`).
+- Leave the three irreducible cores open; do **not** add `sorry`-companions for them (they are
+  not project-intended placeholders 

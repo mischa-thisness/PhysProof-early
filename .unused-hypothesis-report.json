@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-04T01:18:14.549970+00:00",
+  "generated": "2026-06-04T03:47:36.950823+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -187,6 +187,17 @@
       "total_hypotheses": 6,
       "confidence": "high",
       "proof_preview": "by   obtain \u27e8\u0394, hgap, _\u27e9 := h_continuum   exact \u27e8\u0394, hgap\u27e9"
+    },
+    {
+      "name": "past_hypothesis_is_entropy_minimum",
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/FineTuning.lean",
+      "line": 72,
+      "unused": [
+        "hpa"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "high",
+      "proof_preview": "\u27e8SQB_zero_of_minimal C \u03b1 E t hdim, fun \u03b2 s h\u03b2 => SQB_nonneg C \u03b2 E s h\u03b2\u27e9"
     },
     {
       "name": "polyEvalBound_pointwise",
@@ -383,7 +394,7 @@
     {
       "name": "eigenvalues_in_top_range_ge_bottom",
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 1181,
+      "line": 1185,
       "unused": [
         "hm",
         "hm_pos"
@@ -608,7 +619,7 @@
     {
       "name": "bottom_eigenspace_is_T_invariant",
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 525,
+      "line": 529,
       "unused": [
         "hk"
       ],
@@ -674,7 +685,7 @@
     {
       "name": "courantFischerValue_ge_top",
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 1310,
+      "line": 1314,
       "unused": [
         "hk"
       ],
@@ -685,7 +696,7 @@
     {
       "name": "courantFischerValue_le_top",
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 1067,
+      "line": 1071,
       "unused": [
         "hk"
       ],
@@ -762,7 +773,7 @@
     {
       "name": "eigenvalues_in_bottom_range_le_top",
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 485,
+      "line": 489,
       "unused": [
         "hk"
       ],
@@ -795,7 +806,7 @@
     {
       "name": "finrank_span_bottom_eigenvectors",
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 429,
+      "line": 433,
       "unused": [
         "hk"
       ],
@@ -806,7 +817,7 @@
     {
       "name": "finrank_span_top_eigenvectors",
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 1142,
+      "line": 1146,
       "unused": [
         "hm"
       ],
@@ -1022,6 +1033,17 @@
       "total_hypotheses": 7,
       "confidence": "low",
       "proof_preview": "by      have huv_null : isNull (u + v) := by     unfold isNull SymBilinForm.eval at hu hv \u22a2     rw [minkowskiMetric.add_left u v (u + v), minkowskiMetric.add_ri"
+    },
+    {
+      "name": "period_pos",
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/Spectrum.lean",
+      "line": 123,
+      "unused": [
+        "h\u03c9"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "proof_preview": "by   unfold period   positivity"
     },
     {
       "name": "petzRecoveryBound_antitone",
@@ -1289,10 +1311,10 @@
     }
   ],
   "stats": {
-    "total_findings": 114,
+    "total_findings": 116,
     "findings_with_3plus": 7,
-    "high_confidence": 21,
-    "low_confidence": 93,
+    "high_confidence": 22,
+    "low_confidence": 94,
     "high_confidence_3plus": 3
   }
 }

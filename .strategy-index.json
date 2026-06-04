@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-03T19:17:55.539869",
+  "generated": "2026-06-03T21:47:17.716150",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -18870,6 +18870,58 @@
       "session": 609,
       "heading": "Formalization insights",
       "sorry_refs": []
+    },
+    {
+      "description": "**Worked:** the rounding construction for `commensurable_dense` reduced to one Mathlib",
+      "session": 611,
+      "heading": "What worked",
+      "sorry_refs": [
+        "commensurable_dense"
+      ]
+    },
+    {
+      "description": "**Didn't (and shouldn't have):** I did **not** attempt to derive the state\u2192spacetime map or",
+      "session": 611,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Caught a near-overclaim:** the density-demonstration agent found that a commensurable",
+      "session": 611,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "The honest \"attack\" pattern: when a problem is open, formalize the *surrounding structure*",
+      "session": 611,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "`commensurable_dense` is a uniform-\u03c9 rounding bound; the deeper Dirichlet simultaneous-",
+      "session": 611,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "commensurable_dense"
+      ]
+    },
+    {
+      "description": "`field_simp` frequently *closes* equational goals outright; trailing `ring` then errors with",
+      "session": 611,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "field_simp",
+        "ring"
+      ]
+    },
+    {
+      "description": "The `@dashboard` prose lines trip `linter.style.longLine`; `set_option linter.style.longLine",
+      "session": 611,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "@dashboard",
+        "linter.style.longLine"
+      ]
     }
   ],
   "successful_strategies": [
@@ -21588,6 +21640,11 @@
       "type": "strategy",
       "context": "session_609",
       "description": "session 609: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "session_611",
+      "description": "session 611: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -26005,10 +26062,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2663,
+    "journal_insights": 2670,
     "successful_attempts": 305,
     "failed_attempts": 36,
-    "activity_events": 65,
+    "activity_events": 66,
     "effectiveness_scored": 293
   },
   "by_module": {

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-03T16:57:06.525859",
+  "generated": "2026-06-03T21:47:15.672368",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -2285,224 +2285,224 @@
     },
     "courantFischerValue": {
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 99,
+      "line": 103,
       "kind": "def",
       "signature": "noncomputable def courantFischerValue (T : H \u2192L[\u2102] H) (k : \u2115) : \u211d",
       "hash": "8c943adae00e2fde"
     },
     "rayleighQuotient_iSup_on_span_singleton": {
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 111,
+      "line": 115,
       "kind": "theorem",
       "signature": "theorem rayleighQuotient_iSup_on_span_singleton (T : H \u2192L[\u2102] H) (v : H) (hv : v \u2260 0) : \u2a06 x : { x : (Submodule.span \u2102 ({v} : Set H)) // (x : H) \u2260 0 }, T.rayleighQuotient (x : H) = T.rayleighQuotient v",
       "hash": "12e99d9e17fee35e"
     },
     "courant_fischer_min_max_base": {
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 154,
+      "line": 158,
       "kind": "theorem",
       "signature": "theorem courant_fischer_min_max_base (T : H \u2192L[\u2102] H) (hsa : IsSelfAdjoint T) (hpos : 0 < Module.finrank \u2102 H) : Module.End.HasEigenvalue (T : H \u2192\u2097[\u2102] H) ((courantFischerValue T 0 : \u211d) : \u2102)",
       "hash": "971d2b1592ecc2fc"
     },
     "selfAdjoint_invariant_orthogonalComplement_of_eigenvector": {
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 257,
+      "line": 261,
       "kind": "theorem",
       "signature": "theorem selfAdjoint_invariant_orthogonalComplement_of_eigenvector (T : H \u2192L[\u2102] H) (hsa : IsSelfAdjoint T) {v\u2080 : H} {\u03bc : \u2102} (hev : T v\u2080 = \u03bc \u2022 v\u2080) {x : H} (hx : x \u2208 (Submodule.span \u2102 ({v\u2080} : Set H))\u15ee) : T x \u2208 (Submodule.span \u2102 ({v\u2080} : Set H))\u15ee",
       "hash": "163f5d9b5623a316"
     },
     "finrank_orthogonal_span_singleton": {
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 278,
+      "line": 282,
       "kind": "theorem",
       "signature": "theorem finrank_orthogonal_span_singleton {v\u2080 : H} (hv\u2080 : v\u2080 \u2260 0) : Module.finrank \u2102 ((Submodule.span \u2102 ({v\u2080} : Set H))\u15ee) = Module.finrank \u2102 H - 1",
       "hash": "cbd4a45f6ea415d0"
     },
     "isSymmetric_restrict_orthogonalComplement_of_eigenvector": {
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 298,
+      "line": 302,
       "kind": "theorem",
       "signature": "theorem isSymmetric_restrict_orthogonalComplement_of_eigenvector (T : H \u2192L[\u2102] H) (hsa : IsSelfAdjoint T) {v\u2080 : H} {\u03bc : \u2102} (hev : T v\u2080 = \u03bc \u2022 v\u2080) : LinearMap.IsSymmetric ((T : H \u2192\u2097[\u2102] H).restrict (p",
       "hash": "48f83797907c104a"
     },
     "hasEigenvalue_of_restrict_invariant": {
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 316,
+      "line": 320,
       "kind": "theorem",
       "signature": "theorem hasEigenvalue_of_restrict_invariant {T : H \u2192\u2097[\u2102] H} {V : Submodule \u2102 H} (hV : \u2200 v \u2208 V, T v \u2208 V) {\u03bc : \u2102} (h\u03bc : Module.End.HasEigenvalue (T.restrict hV) \u03bc) : Module.End.HasEigenvalue T \u03bc",
       "hash": "77ef8872952e4f3b"
     },
     "restrictedOperator": {
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 346,
+      "line": 350,
       "kind": "def",
       "signature": "noncomputable def restrictedOperator (T : H \u2192L[\u2102] H) (hsa : IsSelfAdjoint T) {v\u2080 : H} {\u03bc : \u2102} (hev : T v\u2080 = \u03bc \u2022 v\u2080) : ((Submodule.span \u2102 ({v\u2080} : Set H))\u15ee) \u2192L[\u2102] ((Submodule.span \u2102 ({v\u2080} : Set H))\u15ee)",
       "hash": "6cf0e66508c84cdf"
     },
     "restrictedOperator_coe": {
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 362,
+      "line": 366,
       "kind": "theorem",
       "signature": "theorem restrictedOperator_coe (T : H \u2192L[\u2102] H) (hsa : IsSelfAdjoint T) {v\u2080 : H} {\u03bc : \u2102} (hev : T v\u2080 = \u03bc \u2022 v\u2080) : ((restrictedOperator T hsa hev : _ \u2192L[\u2102] _) : _ \u2192\u2097[\u2102] _) = ((T : H \u2192\u2097[\u2102] H).restrict (p",
       "hash": "e52fee274847dab7"
     },
     "exists_eigenvector_of_selfAdjoint": {
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 382,
+      "line": 386,
       "kind": "theorem",
       "signature": "theorem exists_eigenvector_of_selfAdjoint (T : H \u2192L[\u2102] H) (hsa : IsSelfAdjoint T) (hpos : 0 < Module.finrank \u2102 H) : \u2203 (v\u2080 : H) (\u03bc : \u2102), T v\u2080 = \u03bc \u2022 v\u2080 \u2227 v\u2080 \u2260 0",
       "hash": "c9132cd01076ea22"
     },
     "finrank_span_bottom_eigenvectors": {
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 429,
+      "line": 433,
       "kind": "theorem",
       "signature": "theorem finrank_span_bottom_eigenvectors (T : H \u2192L[\u2102] H) (hsa : IsSelfAdjoint T) (k : \u2115) (hk : k + 1 \u2264 Module.finrank \u2102 H) : Module.finrank \u2102 (Submodule.span \u2102 (Set.range fun (j : Fin (k + 1)) => hsa.isSymmetric.eigenvectorBasis (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) \u27e8Module.finrank \u2102 H - 1 - j, by omega\u27e9)) = k + 1",
       "hash": "95c38c378be7c280"
     },
     "eigenvalues_in_bottom_range_le_top": {
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 485,
+      "line": 489,
       "kind": "theorem",
       "signature": "theorem eigenvalues_in_bottom_range_le_top (T : H \u2192L[\u2102] H) (hsa : IsSelfAdjoint T) (k : \u2115) (hk : k + 1 \u2264 Module.finrank \u2102 H) (j : Fin (k + 1)) : hsa.isSymmetric.eigenvalues (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) \u27e8Module.finrank \u2102 H - 1 - j, by omega\u27e9 \u2264 hsa.isSymmetric.eigenvalues (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) \u27e8Module.finrank \u2102 H - 1 - k, by omega\u27e9",
       "hash": "84766f7f6c951ba0"
     },
     "bottom_eigenspace_is_T_invariant": {
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 525,
+      "line": 529,
       "kind": "theorem",
       "signature": "theorem bottom_eigenspace_is_T_invariant (T : H \u2192L[\u2102] H) (hsa : IsSelfAdjoint T) (k : \u2115) (hk : k + 1 \u2264 Module.finrank \u2102 H) {x : H} (hx : x \u2208 Submodule.span \u2102 (Set.range fun (j : Fin (k + 1)) => hsa.isSymmetric.eigenvectorBasis (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) \u27e8Module.finrank \u2102 H - 1 - j, by omega\u27e9)) : T x \u2208 Submodule.span \u2102 (Set.range fun (j : Fin (k + 1)) => hsa.isSymmetric.eigenvectorBasis (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) \u27e8Module.finrank \u2102 H - 1 - j, by omega\u27e9)",
       "hash": "73ba74c922d40594"
     },
     "rayleighQuotient_eigenvectorBasis": {
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 599,
+      "line": 603,
       "kind": "theorem",
       "signature": "theorem rayleighQuotient_eigenvectorBasis (T : H \u2192L[\u2102] H) (hsa : IsSelfAdjoint T) (hn : Module.finrank \u2102 H = Module.finrank \u2102 H) (i : Fin (Module.finrank \u2102 H)) : T.rayleighQuotient (hsa.isSymmetric.eigenvectorBasis hn i) = hsa.isSymmetric.eigenvalues hn i",
       "hash": "e2bf6f61ce95fc1b"
     },
     "rayleighQuotient_at_generator_le_top": {
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 643,
+      "line": 647,
       "kind": "theorem",
       "signature": "theorem rayleighQuotient_at_generator_le_top (T : H \u2192L[\u2102] H) (hsa : IsSelfAdjoint T) (k : \u2115) (hk : k + 1 \u2264 Module.finrank \u2102 H) (j : Fin (k + 1)) : T.rayleighQuotient (hsa.isSymmetric.eigenvectorBasis (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) \u27e8Module.finrank \u2102 H - 1 - j, by omega\u27e9) \u2264 hsa.isSymmetric.eigenvalues (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) \u27e8Module.finrank \u2102 H - 1 - k, by omega\u27e9",
       "hash": "5e1c789442f4323b"
     },
     "T_sum_eigenvectorBasis_smul": {
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 680,
+      "line": 684,
       "kind": "theorem",
       "signature": "theorem T_sum_eigenvectorBasis_smul (T : H \u2192L[\u2102] H) (hsa : IsSelfAdjoint T) {\u03b9 : Type*} (s : Finset \u03b9) (idx : \u03b9 \u2192 Fin (Module.finrank \u2102 H)) (c : \u03b9 \u2192 \u2102) : T (\u2211 i \u2208 s, c i \u2022 hsa.isSymmetric.eigenvectorBasis (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) (idx i)) = \u2211 i \u2208 s, c i \u2022 ((hsa.isSymmetric.eigenvalues (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) (idx i) : \u211d) : \u2102) \u2022 hsa.isSymmetric.eigenvectorBasis (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) (idx i)",
       "hash": "a718bc07f02499b3"
     },
     "inner_sum_eigenvectorBasis_self": {
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 731,
+      "line": 735,
       "kind": "theorem",
       "signature": "theorem inner_sum_eigenvectorBasis_self (T : H \u2192L[\u2102] H) (hsa : IsSelfAdjoint T) {\u03b9 : Type*} (s : Finset \u03b9) (idx : \u03b9 \u2192 Fin (Module.finrank \u2102 H)) (h_inj : Function.Injective idx) (c : \u03b9 \u2192 \u2102) : (inner \u2102 (\u2211 i \u2208 s, c i \u2022 hsa.isSymmetric.eigenvectorBasis (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) (idx i)) (\u2211 i \u2208 s, c i \u2022 hsa.isSymmetric.eigenvectorBasis (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) (idx i))) = \u2211 i \u2208 s, (starRingEnd \u2102) (c i) * c i",
       "hash": "4d711b48decc4ce1"
     },
     "inner_T_sum_eigenvectorBasis_self": {
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 770,
+      "line": 774,
       "kind": "theorem",
       "signature": "theorem inner_T_sum_eigenvectorBasis_self (T : H \u2192L[\u2102] H) (hsa : IsSelfAdjoint T) {\u03b9 : Type*} (s : Finset \u03b9) (idx : \u03b9 \u2192 Fin (Module.finrank \u2102 H)) (h_inj : Function.Injective idx) (c : \u03b9 \u2192 \u2102) : (inner \u2102 (T (\u2211 i \u2208 s, c i \u2022 hsa.isSymmetric.eigenvectorBasis (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) (idx i))) (\u2211 i \u2208 s, c i \u2022 hsa.isSymmetric.eigenvectorBasis (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) (idx i))) = \u2211 i \u2208 s, (starRingEnd \u2102) (c i * ((hsa.isSymmetric.eigenvalues (rfl : Module.fin",
       "hash": "6fb94edbf778734f"
     },
     "norm_sq_sum_eigenvectorBasis": {
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 819,
+      "line": 823,
       "kind": "theorem",
       "signature": "theorem norm_sq_sum_eigenvectorBasis (T : H \u2192L[\u2102] H) (hsa : IsSelfAdjoint T) {\u03b9 : Type*} (s : Finset \u03b9) (idx : \u03b9 \u2192 Fin (Module.finrank \u2102 H)) (h_inj : Function.Injective idx) (c : \u03b9 \u2192 \u2102) : \u2016\u2211 i \u2208 s, c i \u2022 hsa.isSymmetric.eigenvectorBasis (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) (idx i)\u2016 ^ 2 = \u2211 i \u2208 s, \u2016c i\u2016 ^ 2",
       "hash": "d5d55d353a777f71"
     },
     "re_inner_T_sum_eigenvectorBasis_self": {
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 860,
+      "line": 864,
       "kind": "theorem",
       "signature": "theorem re_inner_T_sum_eigenvectorBasis_self (T : H \u2192L[\u2102] H) (hsa : IsSelfAdjoint T) {\u03b9 : Type*} (s : Finset \u03b9) (idx : \u03b9 \u2192 Fin (Module.finrank \u2102 H)) (h_inj : Function.Injective idx) (c : \u03b9 \u2192 \u2102) : RCLike.re (inner \u2102 (T (\u2211 i \u2208 s, c i \u2022 hsa.isSymmetric.eigenvectorBasis (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) (idx i))) (\u2211 i \u2208 s, c i \u2022 hsa.isSymmetric.eigenvectorBasis (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) (idx i))) = \u2211 i \u2208 s, hsa.isSymmetric.eigenvalues (rfl : Module.finrank \u2102 H = M",
       "hash": "0692d926af98694a"
     },
     "weighted_average_le_max": {
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 898,
+      "line": 902,
       "kind": "lemma",
       "signature": "private lemma weighted_average_le_max {\u03b9 : Type*} (s : Finset \u03b9) (a w : \u03b9 \u2192 \u211d) (M : \u211d) (h_a : \u2200 i \u2208 s, a i \u2264 M) (h_w : \u2200 i \u2208 s, 0 \u2264 w i) (h_pos : 0 < \u2211 i \u2208 s, w i) : (\u2211 i \u2208 s, a i * w i) / (\u2211 i \u2208 s, w i) \u2264 M",
       "hash": "4112be838dc080ee"
     },
     "weighted_average_ge_min": {
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 922,
+      "line": 926,
       "kind": "lemma",
       "signature": "private lemma weighted_average_ge_min {\u03b9 : Type*} (s : Finset \u03b9) (a w : \u03b9 \u2192 \u211d) (m : \u211d) (h_a : \u2200 i \u2208 s, m \u2264 a i) (h_w : \u2200 i \u2208 s, 0 \u2264 w i) (h_pos : 0 < \u2211 i \u2208 s, w i) : m \u2264 (\u2211 i \u2208 s, a i * w i) / (\u2211 i \u2208 s, w i)",
       "hash": "96fe3cb3fbba9bc0"
     },
     "rayleighQuotient_bottom_witness_le_top": {
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 958,
+      "line": 962,
       "kind": "theorem",
       "signature": "theorem rayleighQuotient_bottom_witness_le_top (T : H \u2192L[\u2102] H) (hsa : IsSelfAdjoint T) (k : \u2115) (hk : k + 1 \u2264 Module.finrank \u2102 H) (c : Fin (k + 1) \u2192 \u2102) (hx_ne : (\u2211 j : Fin (k + 1), c j \u2022 hsa.isSymmetric.eigenvectorBasis (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) \u27e8Module.finrank \u2102 H - 1 - j, by omega\u27e9) \u2260 0) : T.rayleighQuotient (\u2211 j : Fin (k + 1), c j \u2022 hsa.isSymmetric.eigenvectorBasis (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) \u27e8Module.finrank \u2102 H - 1 - j, by omega\u27e9) \u2264 hsa.isSymmetric.ei",
       "hash": "aa3b25fb3d12eeb3"
     },
     "rayleighQuotient_le_top_on_bottom_eigenspan": {
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 1027,
+      "line": 1031,
       "kind": "theorem",
       "signature": "theorem rayleighQuotient_le_top_on_bottom_eigenspan (T : H \u2192L[\u2102] H) (hsa : IsSelfAdjoint T) (k : \u2115) (hk : k + 1 \u2264 Module.finrank \u2102 H) {x : H} (hx_mem : x \u2208 Submodule.span \u2102 (Set.range fun (j : Fin (k + 1)) => hsa.isSymmetric.eigenvectorBasis (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) \u27e8Module.finrank \u2102 H - 1 - j, by omega\u27e9)) (hx_ne : x \u2260 0) : T.rayleighQuotient x \u2264 hsa.isSymmetric.eigenvalues (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) \u27e8Module.finrank \u2102 H - 1 - k, by omega\u27e9",
       "hash": "41c6e8a6961e90b4"
     },
     "courantFischerValue_le_top": {
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 1067,
+      "line": 1071,
       "kind": "theorem",
       "signature": "theorem courantFischerValue_le_top (T : H \u2192L[\u2102] H) (hsa : IsSelfAdjoint T) (k : \u2115) (hk : k + 1 < Module.finrank \u2102 H) : courantFischerValue T (k + 1) \u2264 hsa.isSymmetric.eigenvalues (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) \u27e8Module.finrank \u2102 H - 1 - (k + 1), by omega\u27e9",
       "hash": "edd4e03b7b701478"
     },
     "finrank_span_top_eigenvectors": {
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 1142,
+      "line": 1146,
       "kind": "theorem",
       "signature": "theorem finrank_span_top_eigenvectors (T : H \u2192L[\u2102] H) (hsa : IsSelfAdjoint T) (m : \u2115) (hm : m \u2264 Module.finrank \u2102 H) : Module.finrank \u2102 (Submodule.span \u2102 (Set.range fun (j : Fin m) => hsa.isSymmetric.eigenvectorBasis (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) \u27e8j, by omega\u27e9)) = m",
       "hash": "a06aeaad31317c69"
     },
     "eigenvalues_in_top_range_ge_bottom": {
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 1181,
+      "line": 1185,
       "kind": "theorem",
       "signature": "theorem eigenvalues_in_top_range_ge_bottom (T : H \u2192L[\u2102] H) (hsa : IsSelfAdjoint T) (m : \u2115) (hm : m \u2264 Module.finrank \u2102 H) (hm_pos : 0 < m) (j : Fin m) : hsa.isSymmetric.eigenvalues (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) \u27e8m - 1, by omega\u27e9 \u2264 hsa.isSymmetric.eigenvalues (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) \u27e8j, by omega\u27e9",
       "hash": "a329d3c63262bc6d"
     },
     "rayleighQuotient_top_witness_ge_bottom": {
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 1218,
+      "line": 1222,
       "kind": "theorem",
       "signature": "theorem rayleighQuotient_top_witness_ge_bottom (T : H \u2192L[\u2102] H) (hsa : IsSelfAdjoint T) (m : \u2115) (hm : m \u2264 Module.finrank \u2102 H) (hm_pos : 0 < m) (c : Fin m \u2192 \u2102) (hx_ne : (\u2211 j : Fin m, c j \u2022 hsa.isSymmetric.eigenvectorBasis (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) \u27e8j, by omega\u27e9) \u2260 0) : hsa.isSymmetric.eigenvalues (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) \u27e8m - 1, by omega\u27e9 \u2264 T.rayleighQuotient (\u2211 j : Fin m, c j \u2022 hsa.isSymmetric.eigenvectorBasis (rfl : Module.finrank \u2102 H = Module.finrank",
       "hash": "60002a6602ba8a8a"
     },
     "rayleighQuotient_ge_bottom_on_top_eigenspan": {
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 1274,
+      "line": 1278,
       "kind": "theorem",
       "signature": "theorem rayleighQuotient_ge_bottom_on_top_eigenspan (T : H \u2192L[\u2102] H) (hsa : IsSelfAdjoint T) (m : \u2115) (hm : m \u2264 Module.finrank \u2102 H) (hm_pos : 0 < m) {x : H} (hx_mem : x \u2208 Submodule.span \u2102 (Set.range fun (j : Fin m) => hsa.isSymmetric.eigenvectorBasis (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) \u27e8j, by omega\u27e9)) (hx_ne : x \u2260 0) : hsa.isSymmetric.eigenvalues (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) \u27e8m - 1, by omega\u27e9 \u2264 T.rayleighQuotient x",
       "hash": "9e13f3419b88a1fe"
     },
     "courantFischerValue_ge_top": {
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 1310,
+      "line": 1314,
       "kind": "theorem",
       "signature": "theorem courantFischerValue_ge_top (T : H \u2192L[\u2102] H) (hsa : IsSelfAdjoint T) (k : \u2115) (hk : k + 1 < Module.finrank \u2102 H) : hsa.isSymmetric.eigenvalues (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) \u27e8Module.finrank \u2102 H - 1 - (k + 1), by omega\u27e9 \u2264 courantFischerValue T (k + 1)",
       "hash": "3f88a6ece67eb0d9"
     },
     "courant_fischer_min_max_step": {
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 1399,
+      "line": 1403,
       "kind": "theorem",
       "signature": "theorem courant_fischer_min_max_step (T : H \u2192L[\u2102] H) (hsa : IsSelfAdjoint T) (k : \u2115) (hk : k + 1 < Module.finrank \u2102 H) : Module.End.HasEigenvalue (T : H \u2192\u2097[\u2102] H) ((courantFischerValue T (k + 1) : \u211d) : \u2102)",
       "hash": "e4cb814e68253b6c"
     },
     "courant_fischer_min_max": {
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 1492,
+      "line": 1496,
       "kind": "theorem",
       "signature": "theorem courant_fischer_min_max (T : H \u2192L[\u2102] H) (hsa : IsSelfAdjoint T) (k : \u2115) (hk : k < Module.finrank \u2102 H) : Module.End.HasEigenvalue (T : H \u2192\u2097[\u2102] H) ((courantFischerValue T k : \u211d) : \u2102)",
       "hash": "73394e37ed2fc87e"
@@ -5580,6 +5580,97 @@
       "signature": "theorem isEssSelfAdjoint_iff_closure_isSelfAdjoint {T : UnboundedOperator H} (hT : T.IsClosable) : T.IsEssSelfAdjoint \u2194 (closure T).IsSelfAdjoint",
       "hash": "4d232923f3c300cd"
     },
+    "mulLp_adjoint": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalAdjointOnHilbertBasis.lean",
+      "line": 49,
+      "kind": "theorem",
+      "signature": "theorem mulLp_adjoint (c : \u03b9 \u2192 \u2102) (M : \u211d) (hM : \u2200 i, \u2016c i\u2016 \u2264 M) : (mulLp (E",
+      "hash": "c4f50feb3f8cb05d"
+    },
+    "mulLp_isSelfAdjoint": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalAdjointOnHilbertBasis.lean",
+      "line": 62,
+      "kind": "theorem",
+      "signature": "theorem mulLp_isSelfAdjoint (c : \u03b9 \u2192 \u2102) (M : \u211d) (hM : \u2200 i, \u2016c i\u2016 \u2264 M) (hreal : \u2200 i, star (c i) = c i) : IsSelfAdjoint (mulLp (E",
+      "hash": "31e47a995ffff696"
+    },
+    "repr_toContinuousLinearMap_adjoint": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalAdjointOnHilbertBasis.lean",
+      "line": 77,
+      "kind": "theorem",
+      "signature": "theorem repr_toContinuousLinearMap_adjoint (b : HilbertBasis \u03b9 \u2102 H) : (b.repr.toContinuousLinearEquiv : H \u2192L[\u2102] \u2102\u2113\u00b2).adjoint = (b.repr.toContinuousLinearEquiv.symm : \u2102\u2113\u00b2 \u2192L[\u2102] H)",
+      "hash": "5d5f512b1c4a25ba"
+    },
+    "diagOnBasis_isSelfAdjoint": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalAdjointOnHilbertBasis.lean",
+      "line": 90,
+      "kind": "theorem",
+      "signature": "theorem diagOnBasis_isSelfAdjoint (b : HilbertBasis \u03b9 \u2102 H) (c : \u03b9 \u2192 \u2102) (M : \u211d) (hM : \u2200 i, \u2016c i\u2016 \u2264 M) (hreal : \u2200 i, star (c i) = c i) : IsSelfAdjoint (diagOnBasis b c M hM)",
+      "hash": "4971063d075e0a4f"
+    },
+    "diagOnBasis_spectrum_real": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalAdjointOnHilbertBasis.lean",
+      "line": 113,
+      "kind": "theorem",
+      "signature": "theorem diagOnBasis_spectrum_real (b : HilbertBasis \u03b9 \u2102 H) (c : \u03b9 \u2192 \u2102) (M : \u211d) (hM : \u2200 i, \u2016c i\u2016 \u2264 M) (hreal : \u2200 i, star (c i) = c i) : spectrum \u2102 (diagOnBasis b c M hM) \u2286 {z : \u2102 | z.im = 0}",
+      "hash": "ee71a81021aa63e1"
+    },
+    "mulLp_hasEigenvalue": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalEigenstatesOnHilbertBasis.lean",
+      "line": 47,
+      "kind": "theorem",
+      "signature": "theorem mulLp_hasEigenvalue (c : \u03b9 \u2192 \u2102) (M : \u211d) (hM : \u2200 i, \u2016c i\u2016 \u2264 M) (i : \u03b9) : Module.End.HasEigenvalue ((mulLp (E",
+      "hash": "ec3e10fc7530f386"
+    },
+    "mulLp_hasEigenvalue_iff": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalEigenstatesOnHilbertBasis.lean",
+      "line": 56,
+      "kind": "theorem",
+      "signature": "theorem mulLp_hasEigenvalue_iff (c : \u03b9 \u2192 \u2102) (M : \u211d) (hM : \u2200 i, \u2016c i\u2016 \u2264 M) (z : \u2102) : Module.End.HasEigenvalue ((mulLp (E",
+      "hash": "cd9ccb84e92adba0"
+    },
+    "diagOnBasis_apply_basis": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalEigenstatesOnHilbertBasis.lean",
+      "line": 96,
+      "kind": "theorem",
+      "signature": "theorem diagOnBasis_apply_basis (b : HilbertBasis \u03b9 \u2102 H) (c : \u03b9 \u2192 \u2102) (M : \u211d) (hM : \u2200 i, \u2016c i\u2016 \u2264 M) (i : \u03b9) : diagOnBasis b c M hM (b i) = c i \u2022 b i",
+      "hash": "b04e13ac12fcfe19"
+    },
+    "diagOnBasis_hasEigenvalue": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalEigenstatesOnHilbertBasis.lean",
+      "line": 103,
+      "kind": "theorem",
+      "signature": "theorem diagOnBasis_hasEigenvalue (b : HilbertBasis \u03b9 \u2102 H) (c : \u03b9 \u2192 \u2102) (M : \u211d) (hM : \u2200 i, \u2016c i\u2016 \u2264 M) (i : \u03b9) : Module.End.HasEigenvalue ((diagOnBasis b c M hM : H \u2192L[\u2102] H) : Module.End \u2102 H) (c i)",
+      "hash": "e2acb4229c001bd8"
+    },
+    "isClosed_gap_set": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalGapOnHilbertBasis.lean",
+      "line": 38,
+      "kind": "theorem",
+      "signature": "theorem isClosed_gap_set (\u0394 : \u211d) : IsClosed {z : \u2102 | z = 0 \u2228 \u0394 \u2264 \u2016z\u2016} := by rw [Set.setOf_or] exact (isClosed_eq continuous_id continuous_const).union (isClosed_le continuous_const continuous_norm) /",
+      "hash": "811566935e3bd44a"
+    },
+    "mulLp_spectral_gap": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalGapOnHilbertBasis.lean",
+      "line": 46,
+      "kind": "theorem",
+      "signature": "theorem mulLp_spectral_gap (c : \u03b9 \u2192 \u2102) (M : \u211d) (hM : \u2200 i, \u2016c i\u2016 \u2264 M) (\u0394 : \u211d) (hgap : \u2200 i, c i = 0 \u2228 \u0394 \u2264 \u2016c i\u2016) {z : \u2102} (hz : z \u2208 spectrum \u2102 (mulLp (E",
+      "hash": "10371546d84d735c"
+    },
+    "diagOnBasis_spectral_gap": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalGapOnHilbertBasis.lean",
+      "line": 58,
+      "kind": "theorem",
+      "signature": "theorem diagOnBasis_spectral_gap (b : HilbertBasis \u03b9 \u2102 H) (c : \u03b9 \u2192 \u2102) (M : \u211d) (hM : \u2200 i, \u2016c i\u2016 \u2264 M) (\u0394 : \u211d) (hgap : \u2200 i, c i = 0 \u2228 \u0394 \u2264 \u2016c i\u2016) {z : \u2102} (hz : z \u2208 spectrum \u2102 (diagOnBasis b c M hM)) : z = 0 \u2228 \u0394 \u2264 \u2016z\u2016",
+      "hash": "c092da1937781478"
+    },
+    "diagOnBasis_spectrum_subset_gap": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalGapOnHilbertBasis.lean",
+      "line": 66,
+      "kind": "theorem",
+      "signature": "theorem diagOnBasis_spectrum_subset_gap (b : HilbertBasis \u03b9 \u2102 H) (c : \u03b9 \u2192 \u2102) (M : \u211d) (hM : \u2200 i, \u2016c i\u2016 \u2264 M) (\u0394 : \u211d) (hgap : \u2200 i, c i = 0 \u2228 \u0394 \u2264 \u2016c i\u2016) : spectrum \u2102 (diagOnBasis b c M hM) \u2286 {z : \u2102 | z = 0 \u2228 \u0394 \u2264 \u2016z\u2016}",
+      "hash": "8b0fe27120e5497e"
+    },
     "diagOnBasis": {
       "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean",
       "line": 53,
@@ -6153,6 +6244,97 @@
       "kind": "theorem",
       "signature": "theorem numberOperatorMax_spectrum_gap {z : \u2102} (hz : z \u2208 numberOperatorMax.spectrum) : z = 0 \u2228 (z.im = 0 \u2227 1 \u2264 z.re)",
       "hash": "333b30f9fa0d935a"
+    },
+    "notIsUnit_of_apply_eq_zero": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean",
+      "line": 56,
+      "kind": "lemma",
+      "signature": "lemma notIsUnit_of_apply_eq_zero {M : Type*} [NormedAddCommGroup M] [NormedSpace \u2102 M] {u : M \u2192L[\u2102] M} {x : M} (hx : x \u2260 0) (hux : u x = 0) : \u00ac IsUnit u",
+      "hash": "e60fde1f635b627a"
+    },
+    "mulLp_single": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean",
+      "line": 79,
+      "kind": "lemma",
+      "signature": "lemma mulLp_single (c : \u03b9 \u2192 \u2102) (M : \u211d) (hM : \u2200 i, \u2016c i\u2016 \u2264 M) (i : \u03b9) : mulLp (E",
+      "hash": "ec50ebe26513f540"
+    },
+    "single_one_ne_zero'": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean",
+      "line": 92,
+      "kind": "lemma",
+      "signature": "lemma single_one_ne_zero' (i : \u03b9) : (lp.single (E := fun _ : \u03b9 => \u2102) 2 i (1 : \u2102)) \u2260 0 := by intro h have h1 : (lp.single (E",
+      "hash": "41b3393b18ef74e0"
+    },
+    "mulLp_symbol_mem_spectrum": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean",
+      "line": 102,
+      "kind": "lemma",
+      "signature": "lemma mulLp_symbol_mem_spectrum (c : \u03b9 \u2192 \u2102) (M : \u211d) (hM : \u2200 i, \u2016c i\u2016 \u2264 M) (i : \u03b9) : c i \u2208 spectrum \u2102 (mulLp (E",
+      "hash": "13225584bf418d26"
+    },
+    "mulLp_closure_range_subset_spectrum": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean",
+      "line": 111,
+      "kind": "theorem",
+      "signature": "theorem mulLp_closure_range_subset_spectrum (c : \u03b9 \u2192 \u2102) (M : \u211d) (hM : \u2200 i, \u2016c i\u2016 \u2264 M) : closure (Set.range c) \u2286 spectrum \u2102 (mulLp (E",
+      "hash": "67d45568c1b5c20b"
+    },
+    "mulLp_spectrum_subset": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean",
+      "line": 121,
+      "kind": "theorem",
+      "signature": "theorem mulLp_spectrum_subset (c : \u03b9 \u2192 \u2102) (M : \u211d) (hM : \u2200 i, \u2016c i\u2016 \u2264 M) : spectrum \u2102 (mulLp (E",
+      "hash": "2e45d48ffecc01c2"
+    },
+    "mulLp_spectrum": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean",
+      "line": 165,
+      "kind": "theorem",
+      "signature": "theorem mulLp_spectrum (c : \u03b9 \u2192 \u2102) (M : \u211d) (hM : \u2200 i, \u2016c i\u2016 \u2264 M) : spectrum \u2102 (mulLp (E",
+      "hash": "4a47443e0998dee5"
+    },
+    "isUnit_conj_of": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean",
+      "line": 182,
+      "kind": "lemma",
+      "signature": "lemma isUnit_conj_of (e : X \u2243L[\u2102] Y) {B : Y \u2192L[\u2102] Y} (h : IsUnit B) : IsUnit ((e.symm : Y \u2192L[\u2102] X).comp (B.comp (e : X \u2192L[\u2102] Y)))",
+      "hash": "5d29285caaabfe4a"
+    },
+    "comp_conj_comp_symm": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean",
+      "line": 202,
+      "kind": "lemma",
+      "signature": "lemma comp_conj_comp_symm (e : X \u2243L[\u2102] Y) (B : Y \u2192L[\u2102] Y) : (e : X \u2192L[\u2102] Y).comp (((e.symm : Y \u2192L[\u2102] X).comp (B.comp (e : X \u2192L[\u2102] Y))).comp (e.symm : Y \u2192L[\u2102] X)) = B",
+      "hash": "ab16aacd22d51a60"
+    },
+    "isUnit_conjL": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean",
+      "line": 210,
+      "kind": "lemma",
+      "signature": "lemma isUnit_conjL (e : X \u2243L[\u2102] Y) (B : Y \u2192L[\u2102] Y) : IsUnit ((e.symm : Y \u2192L[\u2102] X).comp (B.comp (e : X \u2192L[\u2102] Y))) \u2194 IsUnit B",
+      "hash": "ee3715d1f469d6dd"
+    },
+    "algebraMap_sub_conj": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean",
+      "line": 218,
+      "kind": "lemma",
+      "signature": "lemma algebraMap_sub_conj (e : X \u2243L[\u2102] Y) (A : Y \u2192L[\u2102] Y) (z : \u2102) : algebraMap \u2102 (X \u2192L[\u2102] X) z - (e.symm : Y \u2192L[\u2102] X).comp (A.comp (e : X \u2192L[\u2102] Y)) = (e.symm : Y \u2192L[\u2102] X).comp ((algebraMap \u2102 (Y \u2192L[\u2102] Y) z - A).comp (e : X \u2192L[\u2102] Y))",
+      "hash": "26ec1cdf88b0ece1"
+    },
+    "spectrum_conjL": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean",
+      "line": 231,
+      "kind": "theorem",
+      "signature": "theorem spectrum_conjL (e : X \u2243L[\u2102] Y) (A : Y \u2192L[\u2102] Y) : spectrum \u2102 ((e.symm : Y \u2192L[\u2102] X).comp (A.comp (e : X \u2192L[\u2102] Y))) = spectrum \u2102 A",
+      "hash": "c6b0775c4c2cf039"
+    },
+    "diagOnBasis_spectrum": {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean",
+      "line": 244,
+      "kind": "theorem",
+      "signature": "theorem diagOnBasis_spectrum {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] (b : HilbertBasis \u03b9 \u2102 H) (c : \u03b9 \u2192 \u2102) (M : \u211d) (hM : \u2200 i, \u2016c i\u2016 \u2264 M) : spectrum \u2102 (diagOnBasis b c M hM) = closure (Set.range c)",
+      "hash": "c7d5c4dc9315630a"
     },
     "hille_yosida_forward": {
       "file": "PhysProof/Analysis/UnboundedOperator/HilleYosida.lean",
@@ -8928,217 +9110,217 @@
     },
     "CompatibleExperiment": {
       "file": "PhysProof/Foundations/Awareness/A4Invariance.lean",
-      "line": 92,
+      "line": 96,
       "kind": "structure",
       "signature": "structure CompatibleExperiment (e\u2081 e\u2082 : BenchmarkExperiment) : Prop where /",
       "hash": "d9e17ea56908da06"
     },
     "CompatibleRevision": {
       "file": "PhysProof/Foundations/Awareness/A4Invariance.lean",
-      "line": 102,
+      "line": 106,
       "kind": "def",
       "signature": "def CompatibleRevision (B\u2081 B\u2082 : EmpiricalBenchmark) : Prop := B\u2081.experiments.length = B\u2082.experiments.length \u2227 \u2200 i : Fin B\u2081.experiments.length, \u2203 h : i.val < B\u2082.experiments.length, CompatibleExperiment (B\u2081.experiments.get i) (B\u2082.experiments.get \u27e8i.val, h\u27e9) /",
       "hash": "fe04fc08d4b300b3"
     },
     "PhysicalAwareSystem.withBenchmark": {
       "file": "PhysProof/Foundations/Awareness/A4Invariance.lean",
-      "line": 113,
+      "line": 117,
       "kind": "def",
       "signature": "def PhysicalAwareSystem.withBenchmark (S : PhysicalAwareSystem) (B : EmpiricalBenchmark) : PhysicalAwareSystem where P",
       "hash": "23e1e39de335cde3"
     },
     "A4_invariance_under_benchmark_revision": {
       "file": "PhysProof/Foundations/Awareness/A4Invariance.lean",
-      "line": 152,
+      "line": 156,
       "kind": "theorem",
       "signature": "theorem A4_invariance_under_benchmark_revision (S : PhysicalAwareSystem) (\u03b5 : \u211d) (B\u2081 B\u2082 : EmpiricalBenchmark) (h : CompatibleRevision B\u2081 B\u2082) : PhysicalAwareSystem.IsAware (S.withBenchmark B\u2081) \u03b5 \u2194 PhysicalAwareSystem.IsAware (S.withBenchmark B\u2082) \u03b5",
       "hash": "c4edba67464beeab"
     },
     "PhysicalSystem": {
       "file": "PhysProof/Foundations/Awareness/Core.lean",
-      "line": 50,
+      "line": 54,
       "kind": "structure",
       "signature": "structure PhysicalSystem where /",
       "hash": "cb45a10e98e73ea8"
     },
     "DiscreteAlphabet": {
       "file": "PhysProof/Foundations/Awareness/Core.lean",
-      "line": 59,
+      "line": 63,
       "kind": "structure",
       "signature": "structure DiscreteAlphabet where /",
       "hash": "f2e5a88b7c59ea69"
     },
     "Alphabetizer": {
       "file": "PhysProof/Foundations/Awareness/Core.lean",
-      "line": 74,
+      "line": 78,
       "kind": "structure",
       "signature": "structure Alphabetizer (P : PhysicalSystem) (A : DiscreteAlphabet) where /",
       "hash": "87183381f1bfcbf2"
     },
     "HonestClassifier": {
       "file": "PhysProof/Foundations/Awareness/Core.lean",
-      "line": 100,
+      "line": 104,
       "kind": "structure",
       "signature": "structure HonestClassifier (A : DiscreteAlphabet) where /",
       "hash": "ac8bb7461f5a73d2"
     },
     "BenchmarkExperiment": {
       "file": "PhysProof/Foundations/Awareness/Core.lean",
-      "line": 108,
+      "line": 112,
       "kind": "structure",
       "signature": "structure BenchmarkExperiment where /",
       "hash": "ab9956e9817f1e4a"
     },
     "EmpiricalBenchmark": {
       "file": "PhysProof/Foundations/Awareness/Core.lean",
-      "line": 118,
+      "line": 122,
       "kind": "structure",
       "signature": "structure EmpiricalBenchmark where experiments : List BenchmarkExperiment nonempty : experiments \u2260 [] /",
       "hash": "44601681522111bf"
     },
     "PhysicalAwareSystem": {
       "file": "PhysProof/Foundations/Awareness/Core.lean",
-      "line": 125,
+      "line": 129,
       "kind": "structure",
       "signature": "structure PhysicalAwareSystem where P : PhysicalSystem A : DiscreteAlphabet f : Alphabetizer P A",
       "hash": "77fcb073602c7523"
     },
     "AlphabetizationClosure": {
       "file": "PhysProof/Foundations/Awareness/Core.lean",
-      "line": 146,
+      "line": 150,
       "kind": "def",
       "signature": "def AlphabetizationClosure : Prop := \u2203 code : List S.A.sym, \u2200 p : S.P.state, S.f.interp code (S.f.enc p) = S.f.f p /",
       "hash": "a9754a4678fd493d"
     },
     "ThermodynamicGrounding": {
       "file": "PhysProof/Foundations/Awareness/Core.lean",
-      "line": 161,
+      "line": 165,
       "kind": "def",
       "signature": "def ThermodynamicGrounding : Prop := 0 < S.P.temperature /",
       "hash": "04f3cfae0accfad2"
     },
     "HonestlyClassifies": {
       "file": "PhysProof/Foundations/Awareness/Core.lean",
-      "line": 177,
+      "line": 181,
       "kind": "def",
       "signature": "def HonestlyClassifies : Prop := \u2203 d : List S.A.sym, S.classifier.classify d = ProofKind.genuine /",
       "hash": "3449f73b3f0aa99f"
     },
     "EmpiricallyAnchored": {
       "file": "PhysProof/Foundations/Awareness/Core.lean",
-      "line": 189,
+      "line": 193,
       "kind": "def",
       "signature": "def EmpiricallyAnchored (\u03b5 : \u211d) : Prop := \u2200 e \u2208 S.benchmark.experiments, |e.predicted - e.measured| \u2264 \u03b5 * e.errorBound /",
       "hash": "2c72ab96116c6957"
     },
     "IsAware": {
       "file": "PhysProof/Foundations/Awareness/Core.lean",
-      "line": 199,
+      "line": 203,
       "kind": "def",
       "signature": "def IsAware (\u03b5 : \u211d) : Prop := AlphabetizationClosure S \u2227 ThermodynamicGrounding S \u2227 HonestlyClassifies S \u2227 EmpiricallyAnchored S \u03b5",
       "hash": "14380af87467163b"
     },
     "HasKleeneFixedPoint": {
       "file": "PhysProof/Foundations/Awareness/FixedPoint.lean",
-      "line": 76,
+      "line": 80,
       "kind": "def",
       "signature": "def HasKleeneFixedPoint (S : PhysicalAwareSystem) : Prop := \u2200 F : List S.A.sym \u2192 List S.A.sym, \u2203 c : List S.A.sym, \u2200 input : List S.A.sym, S.f.interp c input = S.f.interp (F c) input /-! ## Capstone theorems -/ /",
       "hash": "d077b26f80970c1f"
     },
     "physproof_alphabetizer_has_kleene_fixed_point_unconditional": {
       "file": "PhysProof/Foundations/Awareness/FixedPoint.lean",
-      "line": 102,
+      "line": 106,
       "kind": "theorem",
       "signature": "theorem physproof_alphabetizer_has_kleene_fixed_point_unconditional : HasKleeneFixedPoint physproofSystem",
       "hash": "8ab0c5e09c45d3f3"
     },
     "physproof_alphabetizer_has_kleene_fixed_point": {
       "file": "PhysProof/Foundations/Awareness/FixedPoint.lean",
-      "line": 126,
+      "line": 130,
       "kind": "theorem",
       "signature": "theorem physproof_alphabetizer_has_kleene_fixed_point : HasKleeneFixedPoint physproofSystem",
       "hash": "8849cab2c5c97fb6"
     },
     "siliconSubstrate": {
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 59,
+      "line": 63,
       "kind": "def",
       "signature": "def siliconSubstrate : PhysicalSystem where state",
       "hash": "e523353161cbcc82"
     },
     "leanCharAlphabet": {
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 68,
+      "line": 72,
       "kind": "def",
       "signature": "def leanCharAlphabet : DiscreteAlphabet where sym",
       "hash": "4b59f15c2baae009"
     },
     "detectorAlphabetizer": {
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 76,
+      "line": 80,
       "kind": "def",
       "signature": "def detectorAlphabetizer : Alphabetizer siliconSubstrate leanCharAlphabet where interp",
       "hash": "d9232afad7064e20"
     },
     "classifyProofKindClassifier": {
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 91,
+      "line": 95,
       "kind": "def",
       "signature": "def classifyProofKindClassifier : HonestClassifier leanCharAlphabet where classify",
       "hash": "84fc320777824dcf"
     },
     "pdgCodataBenchmarkMinimal": {
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 102,
+      "line": 106,
       "kind": "def",
       "signature": "def pdgCodataBenchmarkMinimal : EmpiricalBenchmark where experiments",
       "hash": "68897a4408d00674"
     },
     "physproofSystem": {
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 108,
+      "line": 112,
       "kind": "def",
       "signature": "def physproofSystem : PhysicalAwareSystem where P",
       "hash": "1e8d3636124eb823"
     },
     "physproof_A1_alphabetization_closure": {
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 184,
+      "line": 188,
       "kind": "theorem",
       "signature": "theorem physproof_A1_alphabetization_closure : PhysicalAwareSystem.AlphabetizationClosure physproofSystem",
       "hash": "ad14de7d9f629722"
     },
     "landauer_bekenstein_grounding": {
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 229,
+      "line": 233,
       "kind": "theorem",
       "signature": "theorem landauer_bekenstein_grounding : PhysicalAwareSystem.ThermodynamicGrounding physproofSystem",
       "hash": "8412ee6e90c8f0ba"
     },
     "honest_count_pipeline_live": {
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 276,
+      "line": 280,
       "kind": "theorem",
       "signature": "theorem honest_count_pipeline_live : PhysicalAwareSystem.HonestlyClassifies physproofSystem",
       "hash": "4acfe6351ab7b1d3"
     },
     "pdg_codata_benchmark": {
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 319,
+      "line": 323,
       "kind": "theorem",
       "signature": "theorem pdg_codata_benchmark : PhysicalAwareSystem.EmpiricallyAnchored physproofSystem 0.03",
       "hash": "5cbd3a85429d7d69"
     },
     "physproof_isAware": {
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 349,
+      "line": 353,
       "kind": "theorem",
       "signature": "theorem physproof_isAware : PhysicalAwareSystem.IsAware physproofSystem 0.03",
       "hash": "72ccc2f98a2232da"
     },
     "physproof_isAware_unconditional": {
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 384,
+      "line": 388,
       "kind": "theorem",
       "signature": "theorem physproof_isAware_unconditional : PhysicalAwareSystem.IsAware physproofSystem 0.03",
       "hash": "c6566574aac2f3b0"
@@ -14654,84 +14836,84 @@
     },
     "formula_to_is_closure_via_A4": {
       "file": "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean",
-      "line": 137,
+      "line": 141,
       "kind": "theorem",
       "signature": "theorem formula_to_is_closure_via_A4 (S : PhysicalAwareSystem) (\u03b5 : \u211d) (hA4 : EmpiricallyAnchored S \u03b5) : \u2200 e \u2208 S.benchmark.experiments, |e.predicted - e.measured| \u2264 \u03b5 * e.errorBound",
       "hash": "16738ae3127a533e"
     },
     "syntax_to_semantics_closure_via_A1": {
       "file": "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean",
-      "line": 156,
+      "line": 160,
       "kind": "theorem",
       "signature": "theorem syntax_to_semantics_closure_via_A1 (S : PhysicalAwareSystem) (hA1 : AlphabetizationClosure S) : \u2203 code : List S.A.sym, \u2200 p : S.P.state, S.f.interp code (S.f.enc p) = S.f.f p",
       "hash": "cda54c382d7d7606"
     },
     "P_to_Q_partial_closure_via_awareness": {
       "file": "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean",
-      "line": 180,
+      "line": 184,
       "kind": "theorem",
       "signature": "theorem P_to_Q_partial_closure_via_awareness (S : PhysicalAwareSystem) (\u03b5 : \u211d) : IsAware S \u03b5 \u2194 AlphabetizationClosure S \u2227 ThermodynamicGrounding S \u2227 HonestlyClassifies S \u2227 EmpiricallyAnchored S \u03b5",
       "hash": "06c69990446d4bac"
     },
     "state_to_measurement_closure_via_A2_A3": {
       "file": "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean",
-      "line": 207,
+      "line": 211,
       "kind": "theorem",
       "signature": "theorem state_to_measurement_closure_via_A2_A3 (S : PhysicalAwareSystem) (hA2 : ThermodynamicGrounding S) (hA3 : HonestlyClassifies S) : (0 < S.P.temperature) \u2227 (\u2203 d : List S.A.sym, S.classifier.classify d = ProofKind.genuine)",
       "hash": "b3e4e32f31654892"
     },
     "state_to_measurement_closure_via_A2_A3_unconditional": {
       "file": "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean",
-      "line": 229,
+      "line": 233,
       "kind": "theorem",
       "signature": "theorem state_to_measurement_closure_via_A2_A3_unconditional : \u2203 (S : PhysicalAwareSystem), (0 < S.P.temperature) \u2227 (\u2203 d : List S.A.sym, S.classifier.classify d = ProofKind.genuine)",
       "hash": "6c4b0471006e0ef1"
     },
     "closureWitness": {
       "file": "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean",
-      "line": 264,
+      "line": 268,
       "kind": "def",
       "signature": "def closureWitness : RevElephantGap \u2192 Type 1 | .formula_to_is => \u2200 (S : PhysicalAwareSystem) (\u03b5 : \u211d), EmpiricallyAnchored S \u03b5 \u2192 Unit | .syntax_to_semantics => \u2200 (S : PhysicalAwareSystem), AlphabetizationClosure S \u2192 Unit | .physical_to_qualia => \u2200 (S : PhysicalAwareSystem) (\u03b5 : \u211d), IsAware S \u03b5 \u2192 Unit | .state_to_measurement => \u2200 (S : PhysicalAwareSystem), ThermodynamicGrounding S \u2192 HonestlyClassifies S \u2192 Unit",
       "hash": "3ca3a8e5dfd0e458"
     },
     "closedGaps": {
       "file": "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean",
-      "line": 286,
+      "line": 290,
       "kind": "def",
       "signature": "def closedGaps : List RevElephantGap := [ .formula_to_is, .syntax_to_semantics , .physical_to_qualia, .state_to_measurement ] /",
       "hash": "1fd38a0c197b6655"
     },
     "admittedGaps": {
       "file": "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean",
-      "line": 291,
+      "line": 295,
       "kind": "def",
       "signature": "def admittedGaps : List RevElephantGap := [ .is_to_ought, .predicate_to_extension, .fitness_to_warranted ] /",
       "hash": "6e631b4738212f51"
     },
     "is_implies_ought_gap": {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
-      "line": 88,
+      "line": 92,
       "kind": "theorem",
       "signature": "theorem is_implies_ought_gap : \u2200 (S : PhysicalAwareSystem) (\u03b5 : \u211d), PhysicalAwareSystem.EmpiricallyAnchored S \u03b5 \u2192",
       "hash": "a7df8cc58dbd66c6"
     },
     "predicate_extension_gap": {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
-      "line": 119,
+      "line": 123,
       "kind": "theorem",
       "signature": "theorem predicate_extension_gap : \u2200 (A : DiscreteAlphabet) (pred : List A.sym \u2192 Prop),",
       "hash": "93167d7508bbaf95"
     },
     "vagueness_ontological_gap": {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
-      "line": 150,
+      "line": 154,
       "kind": "theorem",
       "signature": "theorem vagueness_ontological_gap : \u2200 (bench : EmpiricalBenchmark),",
       "hash": "ee515fdb7c80c2e9"
     },
     "acknowledgedGaps": {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
-      "line": 164,
+      "line": 168,
       "kind": "def",
       "signature": "def acknowledgedGaps : List String := [ \"is_implies_ought_gap\"",
       "hash": "847e274d5959093a"
@@ -14780,133 +14962,133 @@
     },
     "classifyPhenomenon": {
       "file": "PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean",
-      "line": 141,
+      "line": 145,
       "kind": "def",
       "signature": "def classifyPhenomenon : ProofKind \u2192 Phenomenon | .genuine => .anamorphosis | .specified => .blocked | .axiomDischarged => .cornucopia | .vacuous => .diagonalisation | .unclassified => .phantom /",
       "hash": "042d216c8bb1e273"
     },
     "anamorphosis_exhibit": {
       "file": "PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean",
-      "line": 155,
+      "line": 159,
       "kind": "theorem",
       "signature": "theorem anamorphosis_exhibit : classifyPhenomenon ProofKind.genuine = Phenomenon.anamorphosis",
       "hash": "61ea57dbaa4acbc6"
     },
     "blocked_exhibit": {
       "file": "PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean",
-      "line": 165,
+      "line": 169,
       "kind": "theorem",
       "signature": "theorem blocked_exhibit : classifyPhenomenon ProofKind.specified = Phenomenon.blocked",
       "hash": "5e4e1ddd12a2909e"
     },
     "cornucopia_exhibit": {
       "file": "PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean",
-      "line": 176,
+      "line": 180,
       "kind": "theorem",
       "signature": "theorem cornucopia_exhibit : classifyPhenomenon ProofKind.axiomDischarged = Phenomenon.cornucopia",
       "hash": "cac6b9df896b6701"
     },
     "diagonalisation_exhibit": {
       "file": "PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean",
-      "line": 190,
+      "line": 194,
       "kind": "theorem",
       "signature": "theorem diagonalisation_exhibit : classifyPhenomenon ProofKind.vacuous = Phenomenon.diagonalisation",
       "hash": "aedbbd956f722d1a"
     },
     "phantom_exhibit": {
       "file": "PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean",
-      "line": 204,
+      "line": 208,
       "kind": "theorem",
       "signature": "theorem phantom_exhibit : classifyPhenomenon ProofKind.unclassified = Phenomenon.phantom",
       "hash": "e451c8a6d443c079"
     },
     "five_to_four_correspondence": {
       "file": "PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean",
-      "line": 239,
+      "line": 243,
       "kind": "theorem",
       "signature": "theorem five_to_four_correspondence : Function.Surjective classifyPhenomenon \u2227 Function.Injective classifyPhenomenon \u2227 \u2203 k : ProofKind, classifyPhenomenon k = Phenomenon.phantom",
       "hash": "da6675d1b7b22188"
     },
     "Module": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 91,
+      "line": 95,
       "kind": "def",
       "signature": "def Module : Type := String instance : DecidableEq Module",
       "hash": "6449078fc07b6248"
     },
     "ModuleDAG": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 102,
+      "line": 106,
       "kind": "structure",
       "signature": "structure ModuleDAG where /",
       "hash": "9b0d8d613727cdd9"
     },
     "ImportLE": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 113,
+      "line": 117,
       "kind": "def",
       "signature": "def ImportLE (G : ModuleDAG) (m\u2081 m\u2082 : Module) : Prop := Relation.ReflTransGen G.imports m\u2082 m\u2081 /",
       "hash": "7679fa4edc87d058"
     },
     "ClassifierRestriction": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 120,
+      "line": 124,
       "kind": "abbrev",
       "signature": "abbrev ClassifierRestriction := Module \u2192 List (String \u00d7 ProofKind)",
       "hash": "e7c7319a164c58a6"
     },
     "H0_global_sections_unconditional": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 165,
+      "line": 169,
       "kind": "theorem",
       "signature": "theorem H0_global_sections_unconditional (G : ModuleDAG) (classify : ClassifierRestriction) : Nonempty (H0_global_sections_axiom G classify)",
       "hash": "c51ea199925df218"
     },
     "H1_cech_blocked_unconditional": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 214,
+      "line": 218,
       "kind": "theorem",
       "signature": "theorem H1_cech_blocked_unconditional (G : ModuleDAG) (classify : ClassifierRestriction) : Nonempty (H1_cech_blocked_axiom G classify)",
       "hash": "92c622c1f01bea25"
     },
     "H2_cech_cornucopia_unconditional": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 256,
+      "line": 260,
       "kind": "theorem",
       "signature": "theorem H2_cech_cornucopia_unconditional (G : ModuleDAG) (classify : ClassifierRestriction) : Nonempty (H2_cech_cornucopia_axiom G classify)",
       "hash": "81fa6d4616df302f"
     },
     "correspondence_falsifier_specified_to_H1_unconditional": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 301,
+      "line": 305,
       "kind": "theorem",
       "signature": "theorem correspondence_falsifier_specified_to_H1_unconditional (G : ModuleDAG) (classify : ClassifierRestriction) (h_specified_nonempty : \u2203 m : Module, \u2203 thm : String \u00d7 ProofKind, thm \u2208 classify m \u2227 thm.2 = ProofKind.specified) : Nonempty (correspondence_falsifier_specified_to_H1 G classify h_specified_nonempty)",
       "hash": "d1be2e5e7c14455a"
     },
     "correspondence_falsifier_axiom_discharged_to_H2_unconditional": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 342,
+      "line": 346,
       "kind": "theorem",
       "signature": "theorem correspondence_falsifier_axiom_discharged_to_H2_unconditional (G : ModuleDAG) (classify : ClassifierRestriction) (h_axdis_nonempty : \u2203 m : Module, \u2203 thm : String \u00d7 ProofKind, thm \u2208 classify m \u2227 thm.2 = ProofKind.axiomDischarged) : Nonempty (correspondence_falsifier_axiom_discharged_to_H2 G classify h_axdis_nonempty)",
       "hash": "e1dc71a6b5c0a6aa"
     },
     "SheafOfSorriesAgenda": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 372,
+      "line": 376,
       "kind": "structure",
       "signature": "structure SheafOfSorriesAgenda where /",
       "hash": "53110347d876bb4a"
     },
     "registeredClaims": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 385,
+      "line": 389,
       "kind": "def",
       "signature": "def registeredClaims : List String := [ \"H0_global_sections_axiom\" , \"H1_cech_blocked_axiom\" , \"H2_cech_cornucopia_axiom\" , \"correspondence_falsifier_specified_to_H1\" , \"correspondence_falsifier_axiom_discharged_to_H2\" ] example : registeredClaims.length = 5",
       "hash": "b49a43657fa0d53a"
     },
     "registeredUnconditionalCompanions": {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 401,
+      "line": 405,
       "kind": "def",
       "signature": "def registeredUnconditionalCompanions : List String := [ \"H0_global_sections_unconditional\" , \"H1_cech_blocked_unconditional\" , \"H2_cech_cornucopia_unconditional\" , \"correspondence_falsifier_specified_to_H1_unconditional\" , \"correspondence_falsifier_axiom_discharged_to_H2_unconditional\" ] example : registeredUnconditionalCompanions.length = 5",
       "hash": "bf63b989e5956047"
@@ -17251,105 +17433,105 @@
     },
     "TriangleFamily": {
       "file": "PhysProof/Foundations/TrianglePattern.lean",
-      "line": 99,
+      "line": 103,
       "kind": "structure",
       "signature": "structure TriangleFamily where /",
       "hash": "0dc78c156ef9f74e"
     },
     "commonRole": {
       "file": "PhysProof/Foundations/TrianglePattern.lean",
-      "line": 131,
+      "line": 135,
       "kind": "def",
       "signature": "def commonRole : T.Role := T.\u03c1\u2081 T.v\u2081 /",
       "hash": "26b030509f3ab729"
     },
     "rho1_eq_commonRole": {
       "file": "PhysProof/Foundations/TrianglePattern.lean",
-      "line": 135,
+      "line": 139,
       "kind": "theorem",
       "signature": "theorem rho1_eq_commonRole : T.\u03c1\u2081 T.v\u2081 = T.commonRole := rfl /",
       "hash": "b88c96a0df1ba04a"
     },
     "rho2_eq_commonRole": {
       "file": "PhysProof/Foundations/TrianglePattern.lean",
-      "line": 139,
+      "line": 143,
       "kind": "theorem",
       "signature": "theorem rho2_eq_commonRole : T.\u03c1\u2082 T.v\u2082 = T.commonRole := T.unity.1.symm /",
       "hash": "876401e6b2556547"
     },
     "rho3_eq_commonRole": {
       "file": "PhysProof/Foundations/TrianglePattern.lean",
-      "line": 143,
+      "line": 147,
       "kind": "theorem",
       "signature": "theorem rho3_eq_commonRole : T.\u03c1\u2083 T.v\u2083 = T.commonRole := by show T.\u03c1\u2083 T.v\u2083 = T.\u03c1\u2081 T.v\u2081 rw [T.unity.1, T.unity.2] /",
       "hash": "2baec443505e6e66"
     },
     "all_projections_eq_commonRole": {
       "file": "PhysProof/Foundations/TrianglePattern.lean",
-      "line": 151,
+      "line": 155,
       "kind": "theorem",
       "signature": "theorem all_projections_eq_commonRole : T.\u03c1\u2081 T.v\u2081 = T.commonRole \u2227 T.\u03c1\u2082 T.v\u2082 = T.commonRole \u2227 T.\u03c1\u2083 T.v\u2083 = T.commonRole",
       "hash": "68f59162cc47bfe3"
     },
     "exampleSumTriangle": {
       "file": "PhysProof/Foundations/TrianglePattern.lean",
-      "line": 166,
+      "line": 170,
       "kind": "def",
       "signature": "def exampleSumTriangle : TriangleFamily.{0, 0, 0, 0} where V\u2081",
       "hash": "5442c87b202ae39f"
     },
     "infoThermoFamilyAbstract": {
       "file": "PhysProof/Foundations/TrianglePattern.lean",
-      "line": 211,
+      "line": 215,
       "kind": "def",
       "signature": "noncomputable def infoThermoFamilyAbstract : TriangleFamily.{0, 0, 0, 0} where V\u2081",
       "hash": "8bd67e1ce3b37f65"
     },
     "infoThermoFamilyAbstract_commonRole": {
       "file": "PhysProof/Foundations/TrianglePattern.lean",
-      "line": 225,
+      "line": 229,
       "kind": "theorem",
       "signature": "theorem infoThermoFamilyAbstract_commonRole : infoThermoFamilyAbstract.commonRole = Real.log 2",
       "hash": "176df3b280008408"
     },
     "holographicFamilyAbstract": {
       "file": "PhysProof/Foundations/TrianglePattern.lean",
-      "line": 253,
+      "line": 257,
       "kind": "def",
       "signature": "noncomputable def holographicFamilyAbstract : TriangleFamily.{0, 0, 0, 0} where V\u2081",
       "hash": "eb1d9f9c5100692a"
     },
     "holographicFamilyAbstract_commonRole": {
       "file": "PhysProof/Foundations/TrianglePattern.lean",
-      "line": 267,
+      "line": 271,
       "kind": "theorem",
       "signature": "theorem holographicFamilyAbstract_commonRole : holographicFamilyAbstract.commonRole = (1 : \u211d) / 4",
       "hash": "b8bd68f0b5d9ec87"
     },
     "pregeometricFamilyAbstractAtMin": {
       "file": "PhysProof/Foundations/TrianglePattern.lean",
-      "line": 298,
+      "line": 302,
       "kind": "def",
       "signature": "def pregeometricFamilyAbstractAtMin : TriangleFamily.{0, 0, 0, 0} where V\u2081",
       "hash": "a30e7fcdab45b502"
     },
     "pregeometricFamilyAbstractAtMin_commonRole": {
       "file": "PhysProof/Foundations/TrianglePattern.lean",
-      "line": 312,
+      "line": 316,
       "kind": "theorem",
       "signature": "theorem pregeometricFamilyAbstractAtMin_commonRole : pregeometricFamilyAbstractAtMin.commonRole = (1 : \u211d)",
       "hash": "53d4170ac86e7ada"
     },
     "infoThermo_holographic_pregeometric_throughlines_distinct": {
       "file": "PhysProof/Foundations/TrianglePattern.lean",
-      "line": 331,
+      "line": 335,
       "kind": "theorem",
       "signature": "theorem infoThermo_holographic_pregeometric_throughlines_distinct : infoThermoFamilyAbstract.commonRole \u2260 holographicFamilyAbstract.commonRole \u2227 infoThermoFamilyAbstract.commonRole \u2260 pregeometricFamilyAbstractAtMin.commonRole \u2227 holographicFamilyAbstract.commonRole \u2260 pregeometricFamilyAbstractAtMin.commonRole",
       "hash": "84260716784073d1"
     },
     "triangleFamily_sameRole_commonRole_heq": {
       "file": "PhysProof/Foundations/TrianglePattern.lean",
-      "line": 380,
+      "line": 384,
       "kind": "theorem",
       "signature": "theorem triangleFamily_sameRole_commonRole_heq (R : Type u\u2084) (target : R) (T\u2081 T\u2082 : TriangleFamily.{u\u2081, u\u2082, u\u2083, u\u2084}) (_hR\u2081 : T\u2081.Role = R) (_hR\u2082 : T\u2082.Role = R) (ht\u2081 : HEq T\u2081.commonRole target) (ht\u2082 : HEq T\u2082.commonRole target) : HEq T\u2081.commonRole T\u2082.commonRole",
       "hash": "f30e12c16c9bfe13"
@@ -19435,63 +19617,63 @@
     },
     "Form1": {
       "file": "PhysProof/Geometry/FiberBundle/ExteriorDerivative.lean",
-      "line": 86,
+      "line": 90,
       "kind": "abbrev",
       "signature": "abbrev Form1 (n : \u2115) : Type := Fin 4 \u2192 (Fin n \u2192 \u211d) /",
       "hash": "c0cb11bba7e40377"
     },
     "Form2": {
       "file": "PhysProof/Geometry/FiberBundle/ExteriorDerivative.lean",
-      "line": 93,
+      "line": 97,
       "kind": "abbrev",
       "signature": "abbrev Form2 (n : \u2115) : Type := Fin 4 \u2192 Fin 4 \u2192 (Fin n \u2192 \u211d) /",
       "hash": "e4654efb73182c0e"
     },
     "isAntisym2": {
       "file": "PhysProof/Geometry/FiberBundle/ExteriorDerivative.lean",
-      "line": 101,
+      "line": 105,
       "kind": "def",
       "signature": "def isAntisym2 {n : \u2115} (F : Form2 n) : Prop := \u2200 \u03bc \u03bd, F \u03bc \u03bd = -F \u03bd \u03bc /-! ### Discrete exterior derivative `dA` -/ /",
       "hash": "320d4c69da28be0a"
     },
     "dAt": {
       "file": "PhysProof/Geometry/FiberBundle/ExteriorDerivative.lean",
-      "line": 116,
+      "line": 120,
       "kind": "def",
       "signature": "def dAt {n : \u2115} (dop : Fin 4 \u2192 (Fin n \u2192 \u211d) \u2192 (Fin n \u2192 \u211d)) (A : Form1 n) : Form2 n",
       "hash": "0e0ebad1bd882386"
     },
     "dAt_antisym": {
       "file": "PhysProof/Geometry/FiberBundle/ExteriorDerivative.lean",
-      "line": 126,
+      "line": 130,
       "kind": "theorem",
       "signature": "theorem dAt_antisym {n : \u2115} (dop : Fin 4 \u2192 (Fin n \u2192 \u211d) \u2192 (Fin n \u2192 \u211d)) (A : Form1 n) : isAntisym2 (dAt dop A)",
       "hash": "89cab02cae0af22f"
     },
     "Fcurv": {
       "file": "PhysProof/Geometry/FiberBundle/ExteriorDerivative.lean",
-      "line": 149,
+      "line": 153,
       "kind": "def",
       "signature": "noncomputable def Fcurv (dop : Fin 4 \u2192 (Fin 8 \u2192 \u211d) \u2192 (Fin 8 \u2192 \u211d)) (A : Form1 8) : Form2 8",
       "hash": "1d22f4057bc1ba9c"
     },
     "Fcurv_antisym": {
       "file": "PhysProof/Geometry/FiberBundle/ExteriorDerivative.lean",
-      "line": 161,
+      "line": 165,
       "kind": "theorem",
       "signature": "theorem Fcurv_antisym (dop : Fin 4 \u2192 (Fin 8 \u2192 \u211d) \u2192 (Fin 8 \u2192 \u211d)) (A : Form1 8) : isAntisym2 (Fcurv dop A)",
       "hash": "0844249714025070"
     },
     "Fcurv_zero_shift_eq_bracket": {
       "file": "PhysProof/Geometry/FiberBundle/ExteriorDerivative.lean",
-      "line": 181,
+      "line": 185,
       "kind": "theorem",
       "signature": "theorem Fcurv_zero_shift_eq_bracket (A : Form1 8) (\u03bc \u03bd : Fin 4) : Fcurv (fun _ _ => 0) A \u03bc \u03bd = bracketSC gellMann (A \u03bc) (A \u03bd)",
       "hash": "cce1452609ed9094"
     },
     "Fcurv_constant_isospin_example": {
       "file": "PhysProof/Geometry/FiberBundle/ExteriorDerivative.lean",
-      "line": 199,
+      "line": 203,
       "kind": "theorem",
       "signature": "theorem Fcurv_constant_isospin_example : Fcurv (fun _ _ => 0) (fun \u03bc : Fin 4 => if \u03bc = 0 then e8 0 else if \u03bc = 1 then e8 1 else fun _ => 0) 0 1 = e8 2",
       "hash": "775e01e2b18ba28a"
@@ -19981,70 +20163,70 @@
     },
     "HilbertSymmetricPower": {
       "file": "PhysProof/Mathlib/HilbertTensorProduct.lean",
-      "line": 128,
+      "line": 132,
       "kind": "def",
       "signature": "def HilbertSymmetricPower (S : Type u) [UniformSpace S] : Type u := UniformSpace.Completion S",
       "hash": "214ba626c830196c"
     },
     "HilbertSymmetricPower.instUniformSpace": {
       "file": "PhysProof/Mathlib/HilbertTensorProduct.lean",
-      "line": 131,
+      "line": 135,
       "kind": "instance",
       "signature": "instance HilbertSymmetricPower.instUniformSpace (S : Type u) [UniformSpace S] : UniformSpace (HilbertSymmetricPower S)",
       "hash": "780b7c26c1024997"
     },
     "HilbertSymmetricPower.instCompleteSpace": {
       "file": "PhysProof/Mathlib/HilbertTensorProduct.lean",
-      "line": 140,
+      "line": 144,
       "kind": "instance",
       "signature": "instance HilbertSymmetricPower.instCompleteSpace (S : Type u) [UniformSpace S] : CompleteSpace (HilbertSymmetricPower S)",
       "hash": "488a561f9a5edec9"
     },
     "HilbertSymmetricPower.instNormedAddCommGroup": {
       "file": "PhysProof/Mathlib/HilbertTensorProduct.lean",
-      "line": 150,
+      "line": 154,
       "kind": "instance",
       "signature": "instance HilbertSymmetricPower.instNormedAddCommGroup (S : Type u) [SeminormedAddCommGroup S] : NormedAddCommGroup (HilbertSymmetricPower S)",
       "hash": "7d7084a615c8ccaa"
     },
     "HilbertSymmetricPower.instInnerProductSpace": {
       "file": "PhysProof/Mathlib/HilbertTensorProduct.lean",
-      "line": 160,
+      "line": 164,
       "kind": "instance",
       "signature": "instance HilbertSymmetricPower.instInnerProductSpace (S : Type u) [SeminormedAddCommGroup S] [InnerProductSpace \u2102 S] : InnerProductSpace \u2102 (HilbertSymmetricPower S)",
       "hash": "461c7c4b267ee7a8"
     },
     "HilbertExteriorPower": {
       "file": "PhysProof/Mathlib/HilbertTensorProduct.lean",
-      "line": 176,
+      "line": 180,
       "kind": "def",
       "signature": "def HilbertExteriorPower (E : Type u) [UniformSpace E] : Type u := UniformSpace.Completion E",
       "hash": "651a7657ae4df48f"
     },
     "HilbertExteriorPower.instUniformSpace": {
       "file": "PhysProof/Mathlib/HilbertTensorProduct.lean",
-      "line": 179,
+      "line": 183,
       "kind": "instance",
       "signature": "instance HilbertExteriorPower.instUniformSpace (E : Type u) [UniformSpace E] : UniformSpace (HilbertExteriorPower E)",
       "hash": "dfc44310389f8e39"
     },
     "HilbertExteriorPower.instCompleteSpace": {
       "file": "PhysProof/Mathlib/HilbertTensorProduct.lean",
-      "line": 187,
+      "line": 191,
       "kind": "instance",
       "signature": "instance HilbertExteriorPower.instCompleteSpace (E : Type u) [UniformSpace E] : CompleteSpace (HilbertExteriorPower E)",
       "hash": "2c121a8550e9bfb2"
     },
     "HilbertExteriorPower.instNormedAddCommGroup": {
       "file": "PhysProof/Mathlib/HilbertTensorProduct.lean",
-      "line": 192,
+      "line": 196,
       "kind": "instance",
       "signature": "instance HilbertExteriorPower.instNormedAddCommGroup (E : Type u) [SeminormedAddCommGroup E] : NormedAddCommGroup (HilbertExteriorPower E)",
       "hash": "78938ddf8a9553a1"
     },
     "HilbertExteriorPower.instInnerProductSpace": {
       "file": "PhysProof/Mathlib/HilbertTensorProduct.lean",
-      "line": 197,
+      "line": 201,
       "kind": "instance",
       "signature": "instance HilbertExteriorPower.instInnerProductSpace (E : Type u) [SeminormedAddCommGroup E] [InnerProductSpace \u2102 E] : InnerProductSpace \u2102 (HilbertExteriorPower E)",
       "hash": "1cb15c49c2e98dfb"
@@ -21595,6 +21777,433 @@
       "kind": "theorem",
       "signature": "theorem TightBindingHamiltonian.spectrum_eq_eigenvalues {N : \u2115} (H : TightBindingHamiltonian N) [Fact (0 < N)] : H.toUnboundedOperator.spectrum = { z : \u2102 | \u2203 (v : EuclideanSpace \u2102 (Fin N)), v \u2260 0 \u2227 H.toCLM v = z \u2022 v }",
       "hash": "950f1c59539c080b"
+    },
+    "bb_window_nonempty": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannBrainBound.lean",
+      "line": 85,
+      "kind": "theorem",
+      "signature": "theorem bb_window_nonempty : (10 : \u211d) ^ 10 < Real.exp ((10 : \u211d) ^ 66) := by have hx : ((10 : \u211d) ^ 66) \u2260 0",
+      "hash": "2805bc726d6a9688"
+    },
+    "quantum_cyclic_universe_periodic_and_BB_safe": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannBrainBound.lean",
+      "line": 105,
+      "kind": "theorem",
+      "signature": "theorem quantum_cyclic_universe_periodic_and_BB_safe (C : Coarsegraining D m) (\u03b1 : Fin D \u2192 \u2102) {E : Fin D \u2192 \u211d} {\u03c9 : \u211d} (hcomm : Commensurable E \u03c9) : (\u2200 t, psi \u03b1 E (t + period \u03c9) = psi \u03b1 E t) \u2227 (\u2200 t, SQB C \u03b1 E (t + period \u03c9) = SQB C \u03b1 E t) \u2227 (0 < period \u03c9) \u2227 ((10 : \u211d) ^ 10 < Real.exp ((10 : \u211d) ^ 66))",
+      "hash": "de9d84dab8a2d700"
+    },
+    "Coarsegraining": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean",
+      "line": 82,
+      "kind": "structure",
+      "signature": "structure Coarsegraining (D m : \u2115) where /",
+      "hash": "42ca83ccf3ee8d82"
+    },
+    "qform": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean",
+      "line": 94,
+      "kind": "def",
+      "signature": "noncomputable def qform (M : Matrix (Fin D) (Fin D) \u2102) (v : Fin D \u2192 \u2102) : \u2102 := \u2211 i, \u2211 j, (starRingEnd \u2102) (v i) * M i j * v j /",
+      "hash": "ac7f3baafde3c2ce"
+    },
+    "pa": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean",
+      "line": 99,
+      "kind": "def",
+      "signature": "noncomputable def pa (C : Coarsegraining D m) (\u03b1 : Fin D \u2192 \u2102) (E : Fin D \u2192 \u211d) (a : Fin m) (t : \u211d) : \u211d",
+      "hash": "98f8e84ed4c8c9da"
+    },
+    "SQB": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean",
+      "line": 104,
+      "kind": "def",
+      "signature": "noncomputable def SQB (C : Coarsegraining D m) (\u03b1 : Fin D \u2192 \u2102) (E : Fin D \u2192 \u211d) (t : \u211d) : \u211d",
+      "hash": "acb0c1c2ec6f444e"
+    },
+    "qform_complete": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean",
+      "line": 112,
+      "kind": "theorem",
+      "signature": "theorem qform_complete (C : Coarsegraining D m) (v : Fin D \u2192 \u2102) : \u2211 a, qform (C.M a) v = \u2211 i, (starRingEnd \u2102) (v i) * v i",
+      "hash": "214cc2e187bd85ef"
+    },
+    "pa_sum": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean",
+      "line": 136,
+      "kind": "theorem",
+      "signature": "theorem pa_sum (C : Coarsegraining D m) (\u03b1 : Fin D \u2192 \u2102) (E : Fin D \u2192 \u211d) (t : \u211d) : \u2211 a, pa C \u03b1 E a t = \u2211 i, \u2016\u03b1 i\u2016 ^ 2",
+      "hash": "d8b2cf342e0b8c6b"
+    },
+    "qform_isReal": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean",
+      "line": 149,
+      "kind": "theorem",
+      "signature": "theorem qform_isReal (C : Coarsegraining D m) (a : Fin m) (v : Fin D \u2192 \u2102) : (starRingEnd \u2102) (qform (C.M a) v) = qform (C.M a) v",
+      "hash": "56c2d5971086a3ef"
+    },
+    "pa_periodic": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean",
+      "line": 166,
+      "kind": "theorem",
+      "signature": "theorem pa_periodic (C : Coarsegraining D m) (\u03b1 : Fin D \u2192 \u2102) {E : Fin D \u2192 \u211d} {\u03c9 : \u211d} (h : Commensurable E \u03c9) (a : Fin m) (t : \u211d) : pa C \u03b1 E a (t + period \u03c9) = pa C \u03b1 E a t",
+      "hash": "d16325a11ca59b8d"
+    },
+    "SQB_periodic": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean",
+      "line": 175,
+      "kind": "theorem",
+      "signature": "theorem SQB_periodic (C : Coarsegraining D m) (\u03b1 : Fin D \u2192 \u2102) {E : Fin D \u2192 \u211d} {\u03c9 : \u211d} (h : Commensurable E \u03c9) (t : \u211d) : SQB C \u03b1 E (t + period \u03c9) = SQB C \u03b1 E t",
+      "hash": "d20c7b2245ef84b2"
+    },
+    "log_dim_nonneg": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean",
+      "line": 187,
+      "kind": "theorem",
+      "signature": "theorem log_dim_nonneg (C : Coarsegraining D m) (a : Fin m) : 0 \u2264 Real.log (C.dim a)",
+      "hash": "035d514201d6bcf8"
+    },
+    "SQB_nonneg": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean",
+      "line": 195,
+      "kind": "theorem",
+      "signature": "theorem SQB_nonneg (C : Coarsegraining D m) (\u03b1 : Fin D \u2192 \u2102) (E : Fin D \u2192 \u211d) (t : \u211d) (hpa : \u2200 a, 0 \u2264 pa C \u03b1 E a t) : 0 \u2264 SQB C \u03b1 E t",
+      "hash": "e65608c85c7f611a"
+    },
+    "SQB_zero_of_minimal": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean",
+      "line": 210,
+      "kind": "theorem",
+      "signature": "theorem SQB_zero_of_minimal (C : Coarsegraining D m) (\u03b1 : Fin D \u2192 \u2102) (E : Fin D \u2192 \u211d) (t : \u211d) (hdim : \u2200 a, C.dim a = 1) : SQB C \u03b1 E t = 0",
+      "hash": "8eb12a5078eb2e00"
+    },
+    "IsHOSubset": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/CommensurabilityOrigin.lean",
+      "line": 78,
+      "kind": "def",
+      "signature": "def IsHOSubset (E : Fin D \u2192 \u211d) (\u03c9 : \u211d) : Prop := \u2200 k, \u2203 n : \u2124, E k = (n : \u211d) * \u03c9 /",
+      "hash": "e3f6bac286c91097"
+    },
+    "commensurable_iff_hoSubset": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/CommensurabilityOrigin.lean",
+      "line": 82,
+      "kind": "theorem",
+      "signature": "theorem commensurable_iff_hoSubset (E : Fin D \u2192 \u211d) (\u03c9 : \u211d) : Commensurable E \u03c9 \u2194 (0 < \u03c9 \u2227 IsHOSubset E \u03c9)",
+      "hash": "0826933e86192cd8"
+    },
+    "commensurable_imp_rational_ratios": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/CommensurabilityOrigin.lean",
+      "line": 90,
+      "kind": "theorem",
+      "signature": "theorem commensurable_imp_rational_ratios {E : Fin D \u2192 \u211d} {\u03c9 : \u211d} (h : Commensurable E \u03c9) (j k : Fin D) (hEj : E j \u2260 0) : \u2203 q : \u211a, E k / E j = (q : \u211d)",
+      "hash": "ba08c309497811ad"
+    },
+    "commensurable_dense": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/CommensurabilityOrigin.lean",
+      "line": 116,
+      "kind": "theorem",
+      "signature": "theorem commensurable_dense (E : Fin D \u2192 \u211d) {\u03b5 : \u211d} (h\u03b5 : 0 < \u03b5) : \u2203 (E' : Fin D \u2192 \u211d) (\u03c9 : \u211d), Commensurable E' \u03c9 \u2227 \u2200 k, |E k - E' k| < \u03b5",
+      "hash": "6c661e18197c218a"
+    },
+    "commensurable_approx_error": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/CommensurabilityOrigin.lean",
+      "line": 131,
+      "kind": "theorem",
+      "signature": "theorem commensurable_approx_error (E : Fin D \u2192 \u211d) {\u03b5 : \u211d} (h\u03b5 : 0 < \u03b5) (k : Fin D) : |E k - (round (E k / \u03b5) : \u211d) * \u03b5| \u2264 \u03b5 / 2",
+      "hash": "db46a47e0da45869"
+    },
+    "DeSitterPatch": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean",
+      "line": 72,
+      "kind": "structure",
+      "signature": "structure DeSitterPatch where /",
+      "hash": "e72e4ed36de26222"
+    },
+    "horizonRadius": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean",
+      "line": 85,
+      "kind": "def",
+      "signature": "noncomputable def horizonRadius : \u211d := 1 / P.H /",
+      "hash": "1c1b98433bb4f6f8"
+    },
+    "horizonArea": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean",
+      "line": 87,
+      "kind": "def",
+      "signature": "noncomputable def horizonArea : \u211d := 4 * Real.pi / P.H ^ 2 /",
+      "hash": "a154070b49456bd9"
+    },
+    "entropy": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean",
+      "line": 89,
+      "kind": "def",
+      "signature": "noncomputable def entropy : \u211d := P.horizonArea / (4 * P.G) /",
+      "hash": "593314962eb7eccd"
+    },
+    "temperature": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean",
+      "line": 91,
+      "kind": "def",
+      "signature": "noncomputable def temperature : \u211d := P.H / (2 * Real.pi) /",
+      "hash": "c42aff104de8149c"
+    },
+    "cosmologicalConstant": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean",
+      "line": 93,
+      "kind": "def",
+      "signature": "noncomputable def cosmologicalConstant : \u211d := 3 * P.H ^ 2 /",
+      "hash": "02ee25a75c2797ae"
+    },
+    "hilbertDim": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean",
+      "line": 95,
+      "kind": "def",
+      "signature": "noncomputable def hilbertDim : \u211d := Real.exp P.entropy /",
+      "hash": "ca3574fb8db8f04b"
+    },
+    "entropy_eq_area_div_four": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean",
+      "line": 98,
+      "kind": "theorem",
+      "signature": "theorem entropy_eq_area_div_four : P.entropy = P.horizonArea / (4 * P.G) := rfl /",
+      "hash": "7b6b427efba76cea"
+    },
+    "entropy_eq": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean",
+      "line": 101,
+      "kind": "theorem",
+      "signature": "theorem entropy_eq : P.entropy = Real.pi / (P.G * P.H ^ 2) := by unfold entropy horizonArea have hH : P.H ^ 2 \u2260 0",
+      "hash": "76e7b5e3151c93c6"
+    },
+    "entropy_eq_via_Lambda": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean",
+      "line": 108,
+      "kind": "theorem",
+      "signature": "theorem entropy_eq_via_Lambda : P.entropy = 3 * Real.pi / (P.G * P.cosmologicalConstant) := by rw [entropy_eq] unfold cosmologicalConstant have hH : P.H ^ 2 \u2260 0",
+      "hash": "48b67b668f53a160"
+    },
+    "temperature_eq": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean",
+      "line": 116,
+      "kind": "theorem",
+      "signature": "theorem temperature_eq : P.temperature = P.H / (2 * Real.pi) := rfl /",
+      "hash": "cd990361d202c776"
+    },
+    "entropy_pos": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean",
+      "line": 119,
+      "kind": "theorem",
+      "signature": "theorem entropy_pos : 0 < P.entropy := by rw [entropy_eq] have hG",
+      "hash": "e8c25a73a3d0225b"
+    },
+    "temperature_pos": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean",
+      "line": 126,
+      "kind": "theorem",
+      "signature": "theorem temperature_pos : 0 < P.temperature := by rw [temperature_eq]; have",
+      "hash": "221a61c70df53c79"
+    },
+    "entropy_temperature_product": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean",
+      "line": 130,
+      "kind": "theorem",
+      "signature": "theorem entropy_temperature_product : P.entropy * P.temperature = 1 / (2 * P.G * P.H)",
+      "hash": "f93932d3ccc033ee"
+    },
+    "dS_entropy": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean",
+      "line": 143,
+      "kind": "def",
+      "signature": "noncomputable def dS_entropy (G \u039b : \u211d) : \u211d := 3 * Real.pi / (G * \u039b) /",
+      "hash": "2c94201acef88043"
+    },
+    "dS_dimension": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean",
+      "line": 146,
+      "kind": "def",
+      "signature": "noncomputable def dS_dimension (G \u039b : \u211d) : \u211d := Real.exp (dS_entropy G \u039b) /",
+      "hash": "d2591feff430602b"
+    },
+    "dS_entropy_strictAnti": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean",
+      "line": 151,
+      "kind": "theorem",
+      "signature": "theorem dS_entropy_strictAnti {G \u039b\u2081 \u039b\u2082 : \u211d} (hG : 0 < G) (h\u039b\u2081 : 0 < \u039b\u2081) (hlt : \u039b\u2081 < \u039b\u2082) : dS_entropy G \u039b\u2082 < dS_entropy G \u039b\u2081",
+      "hash": "517f673550ec734a"
+    },
+    "dS_dimension_strictAnti": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean",
+      "line": 161,
+      "kind": "theorem",
+      "signature": "theorem dS_dimension_strictAnti {G \u039b\u2081 \u039b\u2082 : \u211d} (hG : 0 < G) (h\u039b\u2081 : 0 < \u039b\u2081) (hlt : \u039b\u2081 < \u039b\u2082) : dS_dimension G \u039b\u2082 < dS_dimension G \u039b\u2081",
+      "hash": "f33150e3bf429477"
+    },
+    "dimension_determined_by_Lambda": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean",
+      "line": 170,
+      "kind": "theorem",
+      "signature": "theorem dimension_determined_by_Lambda (G \u039b : \u211d) : dS_dimension G \u039b = Real.exp (3 * Real.pi / (G * \u039b))",
+      "hash": "7d810ef698dded2c"
+    },
+    "dS_dimension_pos": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean",
+      "line": 174,
+      "kind": "theorem",
+      "signature": "theorem dS_dimension_pos (G \u039b : \u211d) : 0 < dS_dimension G \u039b := Real.exp_pos _ /-! ## Type checks -/",
+      "hash": "3e49b1bc6f3d6945"
+    },
+    "past_hypothesis_is_entropy_minimum": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/FineTuning.lean",
+      "line": 72,
+      "kind": "theorem",
+      "signature": "theorem past_hypothesis_is_entropy_minimum (C : Coarsegraining D m) (\u03b1 : Fin D \u2192 \u2102) (E : Fin D \u2192 \u211d) (t : \u211d) (hpa : \u2200 a, 0 \u2264 pa C \u03b1 E a t) (hdim : \u2200 a, C.dim a = 1) : SQB C \u03b1 E t = 0 \u2227 \u2200 (\u03b2 : Fin D \u2192 \u2102) (s : \u211d), (\u2200 a, 0 \u2264 pa C \u03b2 E a s) \u2192 0 \u2264 SQB C \u03b2 E s",
+      "hash": "e54c47636ffc323c"
+    },
+    "bbCount": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/FineTuning.lean",
+      "line": 83,
+      "kind": "def",
+      "signature": "def bbCount (\u0393 T V : \u211d) : \u211d := \u0393 * T * V /",
+      "hash": "65d675e447880373"
+    },
+    "bbCount_strictMono": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/FineTuning.lean",
+      "line": 87,
+      "kind": "theorem",
+      "signature": "theorem bbCount_strictMono {\u0393 V : \u211d} (h\u0393 : 0 < \u0393) (hV : 0 < V) : StrictMono (fun T => bbCount \u0393 T V)",
+      "hash": "38d6a5f767b4b537"
+    },
+    "bb_safe_of_period_lt": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/FineTuning.lean",
+      "line": 99,
+      "kind": "theorem",
+      "signature": "theorem bb_safe_of_period_lt {\u0393 V Noo T : \u211d} (h\u0393 : 0 < \u0393) (hV : 0 < V) (h : T < Noo / (\u0393 * V)) : bbCount \u0393 T V < Noo",
+      "hash": "f514d4489f5b1abb"
+    },
+    "bb_threshold_via_entropy": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/FineTuning.lean",
+      "line": 111,
+      "kind": "theorem",
+      "signature": "theorem bb_threshold_via_entropy {S V Noo : \u211d} (hV : 0 < V) : Noo / (Real.exp (-S) * V) = Noo * Real.exp S / V",
+      "hash": "53211c6ef3539dfd"
+    },
+    "phase_one_iff": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/Periodicity.lean",
+      "line": 75,
+      "kind": "theorem",
+      "signature": "theorem phase_one_iff {\u03b8 : \u211d} : Complex.exp ((\u2191\u03b8 : \u2102) * Complex.I) = 1 \u2194 \u2203 n : \u2124, \u03b8 = (n : \u211d) * (2 * Real.pi)",
+      "hash": "4fc172cb10a294d0"
+    },
+    "psi_periodic": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/Periodicity.lean",
+      "line": 93,
+      "kind": "theorem",
+      "signature": "theorem psi_periodic (\u03b1 : Fin D \u2192 \u2102) {E : Fin D \u2192 \u211d} {\u03c9 : \u211d} (h : Commensurable E \u03c9) (t : \u211d) : psi \u03b1 E (t + period \u03c9) = psi \u03b1 E t",
+      "hash": "471a84e45f7bb9e7"
+    },
+    "psi_periodic'": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/Periodicity.lean",
+      "line": 115,
+      "kind": "theorem",
+      "signature": "theorem psi_periodic' (\u03b1 : Fin D \u2192 \u2102) {E : Fin D \u2192 \u211d} {\u03c9 : \u211d} (h : Commensurable E \u03c9) : Function.Periodic (psi \u03b1 E) (period \u03c9)",
+      "hash": "fc491db5e776aed9"
+    },
+    "psi_period_eq_initial": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/Periodicity.lean",
+      "line": 121,
+      "kind": "theorem",
+      "signature": "theorem psi_period_eq_initial (\u03b1 : Fin D \u2192 \u2102) {E : Fin D \u2192 \u211d} {\u03c9 : \u211d} (h : Commensurable E \u03c9) : psi \u03b1 E (period \u03c9) = \u03b1",
+      "hash": "322e4bfbf08d2130"
+    },
+    "phase_one_of_period": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/Periodicity.lean",
+      "line": 131,
+      "kind": "theorem",
+      "signature": "theorem phase_one_of_period (\u03b1 : Fin D \u2192 \u2102) (E : Fin D \u2192 \u211d) (i : Fin D) (hi : \u03b1 i \u2260 0) {T : \u211d} (hper : psi \u03b1 E T = psi \u03b1 E 0) : Complex.exp ((\u2191(-(E i) * T) : \u2102) * Complex.I) = 1",
+      "hash": "78cb0739f4c61e23"
+    },
+    "period_forces_rational_ratio": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/Periodicity.lean",
+      "line": 145,
+      "kind": "theorem",
+      "signature": "theorem period_forces_rational_ratio (\u03b1 : Fin D \u2192 \u2102) (E : Fin D \u2192 \u211d) (j k : Fin D) (hj : \u03b1 j \u2260 0) (hk : \u03b1 k \u2260 0) (hEj : E j \u2260 0) {T : \u211d} (hT : T \u2260 0) (hper : psi \u03b1 E T = psi \u03b1 E 0) : \u2203 q : \u211a, E k / E j = (q : \u211d)",
+      "hash": "aea2f80e087065d7"
+    },
+    "no_period_of_irrational": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/Periodicity.lean",
+      "line": 177,
+      "kind": "theorem",
+      "signature": "theorem no_period_of_irrational (\u03b1 : Fin D \u2192 \u2102) (E : Fin D \u2192 \u211d) (j k : Fin D) (hj : \u03b1 j \u2260 0) (hk : \u03b1 k \u2260 0) (hEj : E j \u2260 0) (hirr : Irrational (E k / E j)) {T : \u211d} (hT : T \u2260 0) (hper : psi \u03b1 E T = psi \u03b1 E 0) : False",
+      "hash": "b6b7832a777096b4"
+    },
+    "psi": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/Spectrum.lean",
+      "line": 87,
+      "kind": "def",
+      "signature": "noncomputable def psi (\u03b1 : Fin D \u2192 \u2102) (E : Fin D \u2192 \u211d) (t : \u211d) : Fin D \u2192 \u2102 := fun k => \u03b1 k * Complex.exp ((\u2191(-(E k) * t) : \u2102) * Complex.I) /",
+      "hash": "100cca90c205f63a"
+    },
+    "period": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/Spectrum.lean",
+      "line": 92,
+      "kind": "def",
+      "signature": "noncomputable def period (\u03c9 : \u211d) : \u211d := 2 * Real.pi / \u03c9 /",
+      "hash": "7e433433f81cf5d5"
+    },
+    "Commensurable": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/Spectrum.lean",
+      "line": 98,
+      "kind": "def",
+      "signature": "def Commensurable (E : Fin D \u2192 \u211d) (\u03c9 : \u211d) : Prop := 0 < \u03c9 \u2227 \u2200 k, \u2203 p : \u2124, E k = (p : \u211d) * \u03c9 /-! ## Basic kinematics -/ /",
+      "hash": "02403a711f26d75a"
+    },
+    "norm_psi": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/Spectrum.lean",
+      "line": 110,
+      "kind": "theorem",
+      "signature": "theorem norm_psi (\u03b1 : Fin D \u2192 \u2102) (E : Fin D \u2192 \u211d) (t : \u211d) (k : Fin D) : \u2016psi \u03b1 E t k\u2016 = \u2016\u03b1 k\u2016",
+      "hash": "165856b6c1c18b46"
+    },
+    "psi_zero": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/Spectrum.lean",
+      "line": 116,
+      "kind": "theorem",
+      "signature": "@[simp] theorem psi_zero (\u03b1 : Fin D \u2192 \u2102) (E : Fin D \u2192 \u211d) : psi \u03b1 E 0 = \u03b1",
+      "hash": "cc680753af81198b"
+    },
+    "period_pos": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/Spectrum.lean",
+      "line": 123,
+      "kind": "theorem",
+      "signature": "theorem period_pos {\u03c9 : \u211d} (h\u03c9 : 0 < \u03c9) : 0 < period \u03c9 := by unfold period positivity /-! ## Type checks -/",
+      "hash": "4d29e4e3f71a0b44"
+    },
+    "psi_neg": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/TimeSymmetry.lean",
+      "line": 73,
+      "kind": "theorem",
+      "signature": "theorem psi_neg (\u03b1 : Fin D \u2192 \u2102) (E : Fin D \u2192 \u211d) (t : \u211d) (i : Fin D) (h\u03b1 : \u2200 i, (starRingEnd \u2102) (\u03b1 i) = \u03b1 i) : psi \u03b1 E (-t) i = (starRingEnd \u2102) (psi \u03b1 E t i)",
+      "hash": "ddd4a81f438b416e"
+    },
+    "qform_conj": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/TimeSymmetry.lean",
+      "line": 86,
+      "kind": "theorem",
+      "signature": "theorem qform_conj (M : Matrix (Fin D) (Fin D) \u2102) (v : Fin D \u2192 \u2102) (hM : \u2200 i j, (starRingEnd \u2102) (M i j) = M i j) : qform M (fun i => (starRingEnd \u2102) (v i)) = (starRingEnd \u2102) (qform M v)",
+      "hash": "553936e5653f8617"
+    },
+    "pa_even": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/TimeSymmetry.lean",
+      "line": 101,
+      "kind": "theorem",
+      "signature": "theorem pa_even (C : Coarsegraining D m) (\u03b1 : Fin D \u2192 \u2102) (E : Fin D \u2192 \u211d) (a : Fin m) (t : \u211d) (h\u03b1 : \u2200 i, (starRingEnd \u2102) (\u03b1 i) = \u03b1 i) (hM : \u2200 i j, (starRingEnd \u2102) (C.M a i j) = C.M a i j) : pa C \u03b1 E a (-t) = pa C \u03b1 E a t",
+      "hash": "15ee38d679a2765f"
+    },
+    "SQB_even": {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/TimeSymmetry.lean",
+      "line": 113,
+      "kind": "theorem",
+      "signature": "theorem SQB_even (C : Coarsegraining D m) (\u03b1 : Fin D \u2192 \u2102) (E : Fin D \u2192 \u211d) (t : \u211d) (h\u03b1 : \u2200 i, (starRingEnd \u2102) (\u03b1 i) = \u03b1 i) (hM : \u2200 a i j, (starRingEnd \u2102) (C.M a i j) = C.M a i j) : SQB C \u03b1 E (-t) = SQB C \u03b1 E t",
+      "hash": "23c877e150de4952"
     },
     "AnomalyCoefficient": {
       "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
@@ -28643,46 +29252,46 @@
       "line": 387,
       "kind": "theorem",
       "signature": "theorem grand_unified_proof_spin10 /- Millennium input: the Yang-Mills mass gap for Spin(10) (conjunct 4). -/ (hym : \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent Spin10) H_space), qft.isNontrivial \u2227 \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft.hasMassGap \u0394) : /- 1. Baez-Huerta commutative diagram -/ (inclSU5_Spin10.comp inclSM = inclPS_Spin10.comp inclSM_PS) \u2227 /- 2. Spinor dimension -/ (2 ^ (10 / 2 - 1) = 1",
-      "hash": "20e09ca06f6bb045"
+      "hash": "a8a006081af6a699"
     },
     "mass_gap_universality": {
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 437,
+      "line": 438,
       "kind": "theorem",
       "signature": "theorem mass_gap_universality : (\u2200 G : Type, \u2200 [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G], \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space), qft.isNontrivial \u2227 \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft.hasMassGap \u0394) \u2192 /- Then all of these hold: -/ /- QCD mass gap -/ (\u2203 (H3 : Type) (_ : NormedAddCommGroup H3) (_ : InnerProductSpace \u2102 H3) (_ : CompleteSpace H3) (qft3 : WightmanTheory ",
       "hash": "082bd11ebc8e4ee6"
     },
     "grand_unified_bootstrap": {
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 509,
+      "line": 510,
       "kind": "theorem",
       "signature": "theorem grand_unified_bootstrap : /- If the mass gap exists for all compact simple G... -/ (\u2200 G : Type, \u2200 [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G], \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space), qft.isNontrivial \u2227 \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft.hasMassGap \u0394) \u2192 /- ...then the grand unified framework holds -/ /- 1. QCD confinement (the Lean kernel's chip is made of had",
       "hash": "d654b8107c75f966"
     },
     "grand_unified_proof_su5_unconditional": {
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 572,
+      "line": 573,
       "kind": "theorem",
       "signature": "theorem grand_unified_proof_su5_unconditional (v : \u211d) (hv : v \u2260 0) (f : StandardModelGaugeGroup \u2243* (vevStabilizer v hv)) : /- 1. Embedding -/ (\u2203 (\u03b9 : StandardModelGroup \u2192* SU5) (hker : SMKernel \u2264 \u03b9.ker), Function.Injective (QuotientGroup.lift SMKernel \u03b9 hker)) \u2227 /- 2. Anomaly cancellation -/ (anomaly_antifundamental.value + (anomaly_antisymmetric 5).value = 0) \u2227 /- 3. Mass gap (Clay Millennium Prize) -/ (\u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : C",
       "hash": "b5106bb5dc112966"
     },
     "grand_unified_proof_spin10_unconditional": {
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 616,
+      "line": 617,
       "kind": "theorem",
-      "signature": "theorem grand_unified_proof_spin10_unconditional : /- 1. Baez-Huerta commutative diagram -/ (inclSU5_Spin10.comp inclSM = inclPS_Spin10.comp inclSM_PS) \u2227 /- 2. Spinor dimension -/ (2 ^ (10 / 2 - 1) = 16) \u2227 /- 3. Anomaly cancellation -/ (\u2203 (A_16 : \u2124), A_16 = 0) \u2227 /- 4. Mass gap (Clay Millennium Prize) -/ (\u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent Spin10) H_space), qft.isNontrivial ",
-      "hash": "3bc5ce87c65f338c"
+      "signature": "theorem grand_unified_proof_spin10_unconditional : /- 1. Baez-Huerta commutative diagram -/ (inclSU5_Spin10.comp inclSM = inclPS_Spin10.comp inclSM_PS) \u2227 /- 2. Spinor dimension -/ (2 ^ (10 / 2 - 1) = 16) \u2227 /- 3. Anomaly cancellation -/ (anomaly_spin10_spinor16.value = 0) \u2227 /- 4. Mass gap (Clay Millennium Prize) -/ (\u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent Spin10) H_space), qft.is",
+      "hash": "a942a6284c972f3c"
     },
     "mass_gap_universality_unconditional": {
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 654,
+      "line": 655,
       "kind": "theorem",
       "signature": "theorem mass_gap_universality_unconditional : /- QCD mass gap -/ (\u2203 (H3 : Type) (_ : NormedAddCommGroup H3) (_ : InnerProductSpace \u2102 H3) (_ : CompleteSpace H3) (qft3 : WightmanTheory (yangMillsFieldContent (Matrix.specialUnitaryGroup (Fin 3) \u2102)) H3), qft3.isNontrivial \u2227 \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft3.hasMassGap \u0394) \u2227 /- SU(5) GUT mass gap -/ (\u2203 (H5 : Type) (_ : NormedAddCommGroup H5) (_ : InnerProductSpace \u2102 H5) (_ : CompleteSpace H5) (qft5 : WightmanTheory (yangMillsFieldContent SU5) H5), qft5.isNontrivi",
       "hash": "f65115b7934bd4eb"
     },
     "grand_unified_bootstrap_unconditional": {
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 707,
+      "line": 708,
       "kind": "theorem",
       "signature": "theorem grand_unified_bootstrap_unconditional : /- 1. QCD confinement gap -/ (\u2203 \u0394_qcd : \u211d, 0 < \u0394_qcd) \u2227 /- 2. GUT unification (anomaly cancellation) -/ (anomaly_antifundamental.value + (anomaly_antisymmetric 5).value = 0) \u2227 /- 3. BF gap detector exists at length 95 -/ (\u2203 (n : \u2115), n = 95) \u2227 /- 4. The verification is bounded \u2014 a substantive Bekenstein bound replacing the opaque axiom: there exist positive radius and energy such that the entropy-area inequality holds. -/ (\u2203 (R E S A G : \u211d), 0 < R \u2227",
       "hash": "5e508c3d2b202d43"
@@ -31549,6 +32158,97 @@
       "kind": "theorem",
       "signature": "theorem classical_and_pta_long_chain_cross_era_bundle : TestablePrediction.isConsistent (alpha",
       "hash": "c80b9b1b4738b78b"
+    },
+    "de_sitter_entropy_log10": {
+      "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
+      "line": 129,
+      "kind": "def",
+      "signature": "def de_sitter_entropy_log10 : Measurement where experimentName",
+      "hash": "69a47176825c296d"
+    },
+    "de_sitter_temperature_log10_eV": {
+      "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
+      "line": 142,
+      "kind": "def",
+      "signature": "def de_sitter_temperature_log10_eV : Measurement where experimentName",
+      "hash": "96941f00b822a6f3"
+    },
+    "observable_universe_entropy_log10": {
+      "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
+      "line": 154,
+      "kind": "def",
+      "signature": "def observable_universe_entropy_log10 : Measurement where experimentName",
+      "hash": "e0d59f5d01420a35"
+    },
+    "de_sitter_entropy_huge": {
+      "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
+      "line": 167,
+      "kind": "theorem",
+      "signature": "theorem de_sitter_entropy_huge : (100 : \u211d) < (de_sitter_entropy_log10.value : \u211d)",
+      "hash": "cb7407c2955057f8"
+    },
+    "de_sitter_temperature_subeV": {
+      "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
+      "line": 172,
+      "kind": "theorem",
+      "signature": "theorem de_sitter_temperature_subeV : (de_sitter_temperature_log10_eV.value : \u211d) < 0",
+      "hash": "9d4dfa708024693d"
+    },
+    "hilbert_dimension_dwarfs_universe": {
+      "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
+      "line": 180,
+      "kind": "theorem",
+      "signature": "theorem hilbert_dimension_dwarfs_universe : (observable_universe_entropy_log10.value : \u211d) < de_sitter_entropy_log10.value",
+      "hash": "f42776850f052422"
+    },
+    "cyclic_universe_window_and_de_sitter_scale": {
+      "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
+      "line": 193,
+      "kind": "theorem",
+      "signature": "theorem cyclic_universe_window_and_de_sitter_scale : ((10 : \u211d) ^ 10 < Real.exp ((10 : \u211d) ^ 66)) \u2227 (observable_universe_entropy_log10.value : \u211d) < de_sitter_entropy_log10.value",
+      "hash": "39b5a6da88321ecb"
+    },
+    "deSitterEntropyTest_consistent": {
+      "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
+      "line": 207,
+      "kind": "theorem",
+      "signature": "theorem deSitterEntropyTest_consistent : TestablePrediction.isConsistent (alpha",
+      "hash": "4ec21f19984b6064"
+    },
+    "deSitterTemperatureTest_consistent": {
+      "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
+      "line": 221,
+      "kind": "theorem",
+      "signature": "theorem deSitterTemperatureTest_consistent : TestablePrediction.isConsistent (alpha",
+      "hash": "c6d229f2814e4a56"
+    },
+    "universeEntropyTest_consistent": {
+      "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
+      "line": 235,
+      "kind": "theorem",
+      "signature": "theorem universeEntropyTest_consistent : TestablePrediction.isConsistent (alpha",
+      "hash": "409867ac3a31d9e0"
+    },
+    "desitter_entropy_grows_as_Lambda_shrinks": {
+      "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
+      "line": 265,
+      "kind": "theorem",
+      "signature": "theorem desitter_entropy_grows_as_Lambda_shrinks : dS_entropy 1 2 < dS_entropy 1 1",
+      "hash": "6ab7dd785601b56e"
+    },
+    "generic_spectrum_is_approximately_commensurable": {
+      "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
+      "line": 273,
+      "kind": "theorem",
+      "signature": "theorem generic_spectrum_is_approximately_commensurable : \u2203 (E' : Fin 3 \u2192 \u211d) (\u03c9 : \u211d), Commensurable E' \u03c9 \u2227 \u2200 k, |(![Real.sqrt 2, Real.pi, Real.sqrt 3] : Fin 3 \u2192 \u211d) k - E' k| < (1 / 100 : \u211d)",
+      "hash": "8f8372e0bd24b668"
+    },
+    "bb_threshold_is_exponential": {
+      "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
+      "line": 283,
+      "kind": "theorem",
+      "signature": "theorem bb_threshold_is_exponential (Noo : \u211d) : Noo / (Real.exp (-(10 : \u211d) ^ 66) * 1) = Noo * Real.exp ((10 : \u211d) ^ 66) / 1",
+      "hash": "53724c1ce146cc6b"
     },
     "gw150914_final_mass": {
       "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
@@ -35836,406 +36536,406 @@
     },
     "serialRun": {
       "file": "PhysProof/Wheeler/Architecture.lean",
-      "line": 71,
+      "line": 75,
       "kind": "def",
       "signature": "def serialRun {S : Type*} (f : S \u2192 S) (n : \u2115) : S \u2192 S := f^[n] /",
       "hash": "b929d8d656ccc2c1"
     },
     "serialRun_add": {
       "file": "PhysProof/Wheeler/Architecture.lean",
-      "line": 80,
+      "line": 84,
       "kind": "theorem",
       "signature": "theorem serialRun_add {S : Type*} (f : S \u2192 S) (m n : \u2115) (x : S) : serialRun f (m + n) x = serialRun f m (serialRun f n x)",
       "hash": "83a4780bf8a10991"
     },
     "parallelRun": {
       "file": "PhysProof/Wheeler/Architecture.lean",
-      "line": 90,
+      "line": 94,
       "kind": "def",
       "signature": "def parallelRun {\u03b9 : Type*} {S : \u03b9 \u2192 Type*} (f : \u2200 i, S i \u2192 S i) : (\u2200 i, S i) \u2192 (\u2200 i, S i)",
       "hash": "4fe0f98903d2732b"
     },
     "parallelRun_iterate": {
       "file": "PhysProof/Wheeler/Architecture.lean",
-      "line": 104,
+      "line": 108,
       "kind": "theorem",
       "signature": "theorem parallelRun_iterate {\u03b9 : Type*} {S : \u03b9 \u2192 Type*} (f : \u2200 i, S i \u2192 S i) (n : \u2115) (s : \u2200 i, S i) (i : \u03b9) : (parallelRun f)^[n] s i = (f i)^[n] (s i)",
       "hash": "ded25a9cdc11f9f4"
     },
     "homogeneous_array_card": {
       "file": "PhysProof/Wheeler/Architecture.lean",
-      "line": 125,
+      "line": 129,
       "kind": "theorem",
       "signature": "theorem homogeneous_array_card {S : Type*} [Fintype S] (n : \u2115) : Fintype.card (Fin n \u2192 S) = Fintype.card S ^ n",
       "hash": "b8aea9f09ac7e02c"
     },
     "heterogeneous_array_card": {
       "file": "PhysProof/Wheeler/Architecture.lean",
-      "line": 132,
+      "line": 136,
       "kind": "theorem",
       "signature": "theorem heterogeneous_array_card {n : \u2115} (S : Fin n \u2192 Type*) [\u2200 i, Fintype (S i)] : Fintype.card (\u2200 i, S i) = \u220f i, Fintype.card (S i)",
       "hash": "b511dc3714bfd0a1"
     },
     "NetworkMachine": {
       "file": "PhysProof/Wheeler/Architecture.lean",
-      "line": 149,
+      "line": 153,
       "kind": "structure",
       "signature": "structure NetworkMachine {\u03b9 : Type*} (S : \u03b9 \u2192 Type*) where /",
       "hash": "9605f5d3a303d13b"
     },
     "NetworkMachine.globalStep": {
       "file": "PhysProof/Wheeler/Architecture.lean",
-      "line": 156,
+      "line": 160,
       "kind": "def",
       "signature": "def NetworkMachine.globalStep {\u03b9 : Type*} {S : \u03b9 \u2192 Type*} (M : NetworkMachine S) : (\u2200 i, S i) \u2192 (\u2200 i, S i)",
       "hash": "a5eec994a285a269"
     },
     "NetworkMachine.ofParallel": {
       "file": "PhysProof/Wheeler/Architecture.lean",
-      "line": 163,
+      "line": 167,
       "kind": "def",
       "signature": "def NetworkMachine.ofParallel {\u03b9 : Type*} {S : \u03b9 \u2192 Type*} (f : \u2200 i, S i \u2192 S i) : NetworkMachine S",
       "hash": "f4b4a67d8fb07432"
     },
     "ofParallel_globalStep": {
       "file": "PhysProof/Wheeler/Architecture.lean",
-      "line": 168,
+      "line": 172,
       "kind": "theorem",
       "signature": "theorem ofParallel_globalStep {\u03b9 : Type*} {S : \u03b9 \u2192 Type*} (f : \u2200 i, S i \u2192 S i) : (NetworkMachine.ofParallel f).globalStep = parallelRun f",
       "hash": "e78a275814b449d6"
     },
     "NetworkMachine.asyncStep": {
       "file": "PhysProof/Wheeler/Architecture.lean",
-      "line": 181,
+      "line": 185,
       "kind": "def",
       "signature": "def NetworkMachine.asyncStep {\u03b9 : Type*} {S : \u03b9 \u2192 Type*} [DecidableEq \u03b9] (M : NetworkMachine S) (i : \u03b9) : (\u2200 j, S j) \u2192 (\u2200 j, S j)",
       "hash": "291c9873dc00ffce"
     },
     "NetworkMachine.LocalUpdates": {
       "file": "PhysProof/Wheeler/Architecture.lean",
-      "line": 189,
+      "line": 193,
       "kind": "def",
       "signature": "def NetworkMachine.LocalUpdates {\u03b9 : Type*} {S : \u03b9 \u2192 Type*} (M : NetworkMachine S) : Prop",
       "hash": "d512895c7a38f4ba"
     },
     "NetworkMachine.ofParallel_localUpdates": {
       "file": "PhysProof/Wheeler/Architecture.lean",
-      "line": 195,
+      "line": 199,
       "kind": "theorem",
       "signature": "theorem NetworkMachine.ofParallel_localUpdates {\u03b9 : Type*} {S : \u03b9 \u2192 Type*} (f : \u2200 i, S i \u2192 S i) : (NetworkMachine.ofParallel f).LocalUpdates",
       "hash": "945d0f247e7cd1d3"
     },
     "NetworkMachine.asyncStep_comm": {
       "file": "PhysProof/Wheeler/Architecture.lean",
-      "line": 213,
+      "line": 217,
       "kind": "theorem",
       "signature": "theorem NetworkMachine.asyncStep_comm {\u03b9 : Type*} {S : \u03b9 \u2192 Type*} [DecidableEq \u03b9] (M : NetworkMachine S) (hM : M.LocalUpdates) {i j : \u03b9} (hij : i \u2260 j) (s : \u2200 k, S k) : M.asyncStep i (M.asyncStep j s) = M.asyncStep j (M.asyncStep i s)",
       "hash": "3656f3179266fa79"
     },
     "NetworkMachine.ofParallel_asyncStep_comm": {
       "file": "PhysProof/Wheeler/Architecture.lean",
-      "line": 230,
+      "line": 234,
       "kind": "theorem",
       "signature": "theorem NetworkMachine.ofParallel_asyncStep_comm {\u03b9 : Type*} {S : \u03b9 \u2192 Type*} [DecidableEq \u03b9] (f : \u2200 i, S i \u2192 S i) {i j : \u03b9} (hij : i \u2260 j) (s : \u2200 k, S k) : (NetworkMachine.ofParallel f).asyncStep i ((NetworkMachine.ofParallel f).asyncStep j s) = (NetworkMachine.ofParallel f).asyncStep j ((NetworkMachine.ofParallel f).asyncStep i s)",
       "hash": "e86699bd9ff4337a"
     },
     "MetaphorId": {
       "file": "PhysProof/Wheeler/Basic.lean",
-      "line": 100,
+      "line": 104,
       "kind": "abbrev",
       "signature": "abbrev MetaphorId := Fin 48 /",
       "hash": "65b9f6a423d15ee6"
     },
     "MetaphorEntry": {
       "file": "PhysProof/Wheeler/Basic.lean",
-      "line": 106,
+      "line": 110,
       "kind": "structure",
       "signature": "structure MetaphorEntry where id : MetaphorId cluster : Cluster status : FormalStatus deriving DecidableEq, Repr /",
       "hash": "11768726ef97eadb"
     },
     "entry": {
       "file": "PhysProof/Wheeler/Basic.lean",
-      "line": 113,
+      "line": 117,
       "kind": "def",
       "signature": "def entry (k : MetaphorId) (c : Cluster) (s : FormalStatus) : MetaphorEntry := \u27e8k, c, s\u27e9 /",
       "hash": "3352a7853e5f8cec"
     },
     "card_metaphorId": {
       "file": "PhysProof/Wheeler/Basic.lean",
-      "line": 119,
+      "line": 123,
       "kind": "theorem",
       "signature": "theorem card_metaphorId : Fintype.card MetaphorId = 48 := by simp [MetaphorId]",
       "hash": "fb7590ec7264f6ef"
     },
     "recursive_iteration_semigroup": {
       "file": "PhysProof/Wheeler/Catalogue.lean",
-      "line": 87,
+      "line": 91,
       "kind": "theorem",
       "signature": "theorem recursive_iteration_semigroup {S : Type*} (f : S \u2192 S) (m n : \u2115) (x : S) : serialRun f (m + n) x = serialRun f m (serialRun f n x)",
       "hash": "b28ea4f646911ed6"
     },
     "Memory": {
       "file": "PhysProof/Wheeler/Catalogue.lean",
-      "line": 97,
+      "line": 101,
       "kind": "structure",
       "signature": "structure Memory (S A : Type*) where /",
       "hash": "b6056e74d92d8451"
     },
     "AdminHierarchy": {
       "file": "PhysProof/Wheeler/Catalogue.lean",
-      "line": 106,
+      "line": 110,
       "kind": "structure",
       "signature": "structure AdminHierarchy (\u03b9 : Type*) where /",
       "hash": "d6d74dc4347a16dc"
     },
     "classifyMetaphor": {
       "file": "PhysProof/Wheeler/Catalogue.lean",
-      "line": 116,
+      "line": 120,
       "kind": "def",
       "signature": "def classifyMetaphor (i : MetaphorId) : FormalStatus := match i.val with",
       "hash": "b25048133b674684"
     },
     "classifyMetaphor_uses_all_buckets": {
       "file": "PhysProof/Wheeler/Catalogue.lean",
-      "line": 180,
+      "line": 184,
       "kind": "theorem",
       "signature": "theorem classifyMetaphor_uses_all_buckets : Function.Surjective classifyMetaphor := by intro s cases s with | hasKernel => exact \u27e8\u27e80, by norm_num\u27e9, rfl\u27e9",
       "hash": "fa41c176b29fbc8d"
     },
     "count_hasKernel": {
       "file": "PhysProof/Wheeler/Catalogue.lean",
-      "line": 208,
+      "line": 212,
       "kind": "theorem",
       "signature": "theorem count_hasKernel : (Finset.univ.filter (fun m => classifyMetaphor m = FormalStatus.hasKernel)).card = 17",
       "hash": "9598080923310fff"
     },
     "count_reuseCited": {
       "file": "PhysProof/Wheeler/Catalogue.lean",
-      "line": 213,
+      "line": 217,
       "kind": "theorem",
       "signature": "theorem count_reuseCited : (Finset.univ.filter (fun m => classifyMetaphor m = FormalStatus.reuseCited)).card = 9",
       "hash": "5e8d6d66a3c09661"
     },
     "count_structuralOnly": {
       "file": "PhysProof/Wheeler/Catalogue.lean",
-      "line": 218,
+      "line": 222,
       "kind": "theorem",
       "signature": "theorem count_structuralOnly : (Finset.univ.filter (fun m => classifyMetaphor m = FormalStatus.structuralOnly)).card = 11",
       "hash": "7c8bfff8326afa83"
     },
     "count_philosophical": {
       "file": "PhysProof/Wheeler/Catalogue.lean",
-      "line": 223,
+      "line": 227,
       "kind": "theorem",
       "signature": "theorem count_philosophical : (Finset.univ.filter (fun m => classifyMetaphor m = FormalStatus.philosophical)).card = 11",
       "hash": "41d6688adfa503ca"
     },
     "counts_partition": {
       "file": "PhysProof/Wheeler/Catalogue.lean",
-      "line": 230,
+      "line": 234,
       "kind": "theorem",
       "signature": "theorem counts_partition : (Finset.univ.filter (fun m => classifyMetaphor m = FormalStatus.hasKernel)).card + (Finset.univ.filter (fun m => classifyMetaphor m = FormalStatus.reuseCited)).card + (Finset.univ.filter (fun m => classifyMetaphor m = FormalStatus.structuralOnly)).card + (Finset.univ.filter (fun m => classifyMetaphor m = FormalStatus.philosophical)).card = Fintype.card MetaphorId",
       "hash": "52ddca4f4229ef91"
     },
     "finitism_eventual_periodicity": {
       "file": "PhysProof/Wheeler/Discreteness.lean",
-      "line": 98,
+      "line": 102,
       "kind": "theorem",
       "signature": "theorem finitism_eventual_periodicity {S : Type*} [Finite S] (g : S \u2192 S) (x : S) : \u2203 m p : \u2115, 0 < p \u2227 g^[m + p] x = g^[m] x",
       "hash": "262740aa265d4e04"
     },
     "finitism_periodic_of_bijective": {
       "file": "PhysProof/Wheeler/Discreteness.lean",
-      "line": 123,
+      "line": 127,
       "kind": "theorem",
       "signature": "theorem finitism_periodic_of_bijective {S : Type*} [Finite S] (g : S \u2192 S) (hg : Function.Injective g) (x : S) : \u2203 p : \u2115, 0 < p \u2227 g^[p] x = x",
       "hash": "20aeb5b3c7a43da5"
     },
     "digital_approximates_analogue": {
       "file": "PhysProof/Wheeler/Discreteness.lean",
-      "line": 145,
+      "line": 149,
       "kind": "theorem",
       "signature": "theorem digital_approximates_analogue (x : \u211d) (\u03b5 : \u211d) (h\u03b5 : 0 < \u03b5) : \u2203 q : \u211a, |x - (q : \u211d)| < \u03b5",
       "hash": "4fa806d1c3d20f2a"
     },
     "ca_reversible_conserves_information": {
       "file": "PhysProof/Wheeler/Discreteness.lean",
-      "line": 160,
+      "line": 164,
       "kind": "theorem",
       "signature": "theorem ca_reversible_conserves_information {S : Type*} [Fintype S] [DecidableEq S] (ca : CellularAutomaton S) (hrev : ca.IsReversible) (n : \u2115) : Function.Injective (ca.evolve \u00b7 n)",
       "hash": "0926c1010f5a35ee"
     },
     "ca_evolve_globalRule_comm": {
       "file": "PhysProof/Wheeler/Discreteness.lean",
-      "line": 177,
+      "line": 181,
       "kind": "theorem",
       "signature": "theorem ca_evolve_globalRule_comm {S : Type*} [Fintype S] [DecidableEq S] (ca : CellularAutomaton S) (config : Configuration S) (n : \u2115) : ca.evolve config (n + 1) = ca.globalRule (ca.evolve config n)",
       "hash": "246f2b2bd08db617"
     },
     "nand": {
       "file": "PhysProof/Wheeler/InformationReduction.lean",
-      "line": 73,
+      "line": 77,
       "kind": "def",
       "signature": "def nand (a b : Bool) : Bool := !(a && b) /",
       "hash": "80bb8b7b7c8a0ccb"
     },
     "nand_functional_completeness": {
       "file": "PhysProof/Wheeler/InformationReduction.lean",
-      "line": 89,
+      "line": 93,
       "kind": "theorem",
       "signature": "theorem nand_functional_completeness : \u2200 a b : Bool, (!a = nand a a) \u2227 ((a && b) = nand (nand a b) (nand a b)) \u2227 ((a || b) = nand (nand a a) (nand b b))",
       "hash": "9d96c5d5c0fac47d"
     },
     "infoComputationEquiv": {
       "file": "PhysProof/Wheeler/InformationReduction.lean",
-      "line": 103,
+      "line": 107,
       "kind": "def",
       "signature": "def infoComputationEquiv (n : \u2115) : (Fin n \u2192 Bool) \u2243 Fin (2 ^ n) := (Equiv.arrowCongr (Equiv.refl (Fin n)) finTwoEquiv.symm).trans finFunctionFinEquiv /",
       "hash": "1a81231a6c0290fa"
     },
     "infoComputation_bijective": {
       "file": "PhysProof/Wheeler/InformationReduction.lean",
-      "line": 116,
+      "line": 120,
       "kind": "theorem",
       "signature": "theorem infoComputation_bijective (n : \u2115) : Function.Bijective (infoComputationEquiv n)",
       "hash": "4909554ae44fb3a3"
     },
     "info_computation_card": {
       "file": "PhysProof/Wheeler/InformationReduction.lean",
-      "line": 124,
+      "line": 128,
       "kind": "theorem",
       "signature": "theorem info_computation_card (n : \u2115) : Fintype.card (Fin n \u2192 Bool) = 2 ^ n",
       "hash": "d92dce5c52a5e418"
     },
     "finite_reversible_trichotomy": {
       "file": "PhysProof/Wheeler/Reversibility.lean",
-      "line": 91,
+      "line": 95,
       "kind": "theorem",
       "signature": "theorem finite_reversible_trichotomy {S : Type*} [Finite S] (f : S \u2192 S) : (Function.Injective f \u2194 Function.Bijective f) \u2227 (Function.Surjective f \u2194 Function.Bijective f)",
       "hash": "8f67276de20479ca"
     },
     "fredkin_reversible": {
       "file": "PhysProof/Wheeler/Reversibility.lean",
-      "line": 101,
+      "line": 105,
       "kind": "theorem",
       "signature": "theorem fredkin_reversible : Function.Bijective fredkinGate := fredkinGate_bijective /",
       "hash": "7a797f2af5e87f68"
     },
     "toffoli_reversible": {
       "file": "PhysProof/Wheeler/Reversibility.lean",
-      "line": 104,
+      "line": 108,
       "kind": "theorem",
       "signature": "theorem toffoli_reversible : Function.Bijective toffoliGate := toffoliGate_bijective /",
       "hash": "bf1eaf07f8261fe0"
     },
     "fredkin_surjective_via_trichotomy": {
       "file": "PhysProof/Wheeler/Reversibility.lean",
-      "line": 110,
+      "line": 114,
       "kind": "theorem",
       "signature": "theorem fredkin_surjective_via_trichotomy : Function.Surjective fredkinGate := (finite_reversible_trichotomy fredkinGate).2.mpr fredkin_reversible /-! ## Synchrony, asynchrony, indeterminism (metaphors 22, 35, 36) -/ /",
       "hash": "fe5918dd2df25cb9"
     },
     "asyncStep": {
       "file": "PhysProof/Wheeler/Reversibility.lean",
-      "line": 119,
+      "line": 123,
       "kind": "def",
       "signature": "def asyncStep {\u03b9 : Type*} [DecidableEq \u03b9] {S : Type*} (f : \u03b9 \u2192 S \u2192 S) (i : \u03b9) (s : \u03b9 \u2192 S) : \u03b9 \u2192 S",
       "hash": "12ed85c04137642f"
     },
     "asyncStep_eq_of_ne": {
       "file": "PhysProof/Wheeler/Reversibility.lean",
-      "line": 127,
+      "line": 131,
       "kind": "theorem",
       "signature": "theorem asyncStep_eq_of_ne {\u03b9 : Type*} [DecidableEq \u03b9] {S : Type*} (f : \u03b9 \u2192 S \u2192 S) (i j : \u03b9) (s : \u03b9 \u2192 S) (h : j \u2260 i) : asyncStep f i s j = s j",
       "hash": "d3cfa6d1a110b50a"
     },
     "NondetStep": {
       "file": "PhysProof/Wheeler/Reversibility.lean",
-      "line": 135,
+      "line": 139,
       "kind": "def",
       "signature": "def NondetStep (S : Type*) : Type _ := S \u2192 S \u2192 Prop /",
       "hash": "7b82813dc82f874d"
     },
     "Deterministic": {
       "file": "PhysProof/Wheeler/Reversibility.lean",
-      "line": 138,
+      "line": 142,
       "kind": "def",
       "signature": "def Deterministic {S : Type*} (R : NondetStep S) : Prop := \u2200 a b c, R a b \u2192 R a c \u2192 b = c /",
       "hash": "1edd8abbbb58a052"
     },
     "funRel": {
       "file": "PhysProof/Wheeler/Reversibility.lean",
-      "line": 142,
+      "line": 146,
       "kind": "def",
       "signature": "def funRel {S : Type*} (f : S \u2192 S) : NondetStep S := fun a b => f a = b /",
       "hash": "273e323875500d05"
     },
     "funRel_deterministic": {
       "file": "PhysProof/Wheeler/Reversibility.lean",
-      "line": 149,
+      "line": 153,
       "kind": "theorem",
       "signature": "theorem funRel_deterministic {S : Type*} (f : S \u2192 S) : Deterministic (funRel f) := by intro a b c hb hc exact hb.symm.trans hc",
       "hash": "9f5835384c728e2d"
     },
     "Simulates": {
       "file": "PhysProof/Wheeler/Simulation.lean",
-      "line": 82,
+      "line": 86,
       "kind": "def",
       "signature": "def Simulates {A B : Type*} (h : A \u2192 B) (f : A \u2192 A) (g : B \u2192 B) : Prop := \u2200 a, h (f a) = g (h a) /",
       "hash": "b33a5c6a085b1189"
     },
     "simulation_preserves_orbits": {
       "file": "PhysProof/Wheeler/Simulation.lean",
-      "line": 95,
+      "line": 99,
       "kind": "theorem",
       "signature": "theorem simulation_preserves_orbits {A B : Type*} (h : A \u2192 B) (f : A \u2192 A) (g : B \u2192 B) (hsim : Simulates h f g) (n : \u2115) (a : A) : h (f^[n] a) = g^[n] (h a)",
       "hash": "3225e3457927d166"
     },
     "simulation_exists_injective_encoding": {
       "file": "PhysProof/Wheeler/Simulation.lean",
-      "line": 112,
+      "line": 116,
       "kind": "theorem",
       "signature": "theorem simulation_exists_injective_encoding {A : Type*} [Countable A] : \u2203 enc : A \u2192 \u2115, Function.Injective enc",
       "hash": "cfed987f588cfd59"
     },
     "SelfModel": {
       "file": "PhysProof/Wheeler/Simulation.lean",
-      "line": 126,
+      "line": 130,
       "kind": "structure",
       "signature": "structure SelfModel (S : Type*) where /",
       "hash": "5913128551adaacc"
     },
     "ProgrammaticProjection": {
       "file": "PhysProof/Wheeler/Simulation.lean",
-      "line": 134,
+      "line": 138,
       "kind": "structure",
       "signature": "structure ProgrammaticProjection (Real Apparent : Type*) where /",
       "hash": "d11b368283bbab2f"
     },
     "Programmable": {
       "file": "PhysProof/Wheeler/Simulation.lean",
-      "line": 142,
+      "line": 146,
       "kind": "structure",
       "signature": "structure Programmable (S I : Type*) where /",
       "hash": "96eabe8c39e082a9"
     },
     "SelfModel.trivial": {
       "file": "PhysProof/Wheeler/Simulation.lean",
-      "line": 149,
+      "line": 153,
       "kind": "def",
       "signature": "def SelfModel.trivial (S : Type*) : SelfModel S := \u27e8id\u27e9",
       "hash": "822069572a9948f3"
     },
     "wheeler_finite_energy_bounds_orthogonalization_time": {
       "file": "PhysProof/Wheeler/Thermodynamics.lean",
-      "line": 93,
+      "line": 97,
       "kind": "theorem",
       "signature": "theorem wheeler_finite_energy_bounds_orthogonalization_time (e : OrthogonalizingEvolution) : piHbarHalfJouleSeconds / e.meanEnergyJoules \u2264 e.durationSeconds",
       "hash": "7d2a9ba6ecbc69a6"
     },
     "wheeler_orthogonalization_time_pos": {
       "file": "PhysProof/Wheeler/Thermodynamics.lean",
-      "line": 104,
+      "line": 108,
       "kind": "theorem",
       "signature": "theorem wheeler_orthogonalization_time_pos (e : OrthogonalizingEvolution) : 0 < piHbarHalfJouleSeconds / e.meanEnergyJoules",
       "hash": "489e24654503f3be"

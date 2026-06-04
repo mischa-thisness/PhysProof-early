@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-03T16:57:07.290063",
+  "generated": "2026-06-03T21:12:44.890499",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 260,
+    "files_audited": 270,
     "files_with_findings": 8,
-    "files_clean": 252,
+    "files_clean": 262,
     "integrity_avg": 95
   },
   "findings": [
@@ -66,28 +66,28 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 540,
+      "line": 541,
       "declaration": "grand_unified_bootstrap"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 542,
+      "line": 543,
       "declaration": "grand_unified_bootstrap"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice",
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 544,
+      "line": 545,
       "declaration": "grand_unified_bootstrap"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice",
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 546,
+      "line": 547,
       "declaration": "grand_unified_bootstrap"
     },
     {
@@ -1354,6 +1354,51 @@
       "auditDate": "2026-03-17"
     },
     {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannBrainBound.lean",
+      "id": "cyclic_universe_bb_bound",
+      "label": "Quantum Cyclic Universe \u2014 BB Window & Capstone",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean",
+      "id": "cyclic_universe_entropy",
+      "label": "Quantum Cyclic Universe \u2014 Boltzmann Entropy",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/Periodicity.lean",
+      "id": "cyclic_universe_periodicity",
+      "label": "Quantum Cyclic Universe \u2014 Exact Periodicity",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/Spectrum.lean",
+      "id": "cyclic_universe_spectrum",
+      "label": "Quantum Cyclic Universe \u2014 Spectrum & State",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/TimeSymmetry.lean",
+      "id": "cyclic_universe_time_symmetry",
+      "label": "Quantum Cyclic Universe \u2014 Bounce Time-Symmetry",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
       "id": "gut_anomaly",
       "label": "Anomaly Cancellation",
@@ -2041,6 +2086,15 @@
       "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
       "id": "classical_and_pta_test",
       "label": "Classical GR + Pulsar Timing Array Tests",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
+      "id": "cyclic_universe_test",
+      "label": "Quantum Cyclic Universe Validation",
       "phase": 10,
       "integrity": 100,
       "findings": 0,

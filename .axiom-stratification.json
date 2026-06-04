@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-04T01:18:03.421501+00:00",
+  "generated": "2026-06-04T03:47:25.679911+00:00",
   "axioms": [
     {
       "name": "IsDefEq",
@@ -452,7 +452,7 @@
     {
       "name": "BekensteinVerificationBoundHolds.placeholder",
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 506,
+      "line": 507,
       "level": 4,
       "level_name": "Physics Extended",
       "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
@@ -620,7 +620,7 @@
     {
       "name": "H0_global_sections_axiom",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 141,
+      "line": 145,
       "level": 4,
       "level_name": "Physics Extended",
       "reason": "Unclassified axiom (default level 4)"
@@ -628,7 +628,7 @@
     {
       "name": "H1_cech_blocked_axiom",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 191,
+      "line": 195,
       "level": 4,
       "level_name": "Physics Extended",
       "reason": "Unclassified axiom (default level 4)"
@@ -636,7 +636,7 @@
     {
       "name": "H2_cech_cornucopia_axiom",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 234,
+      "line": 238,
       "level": 4,
       "level_name": "Physics Extended",
       "reason": "Unclassified axiom (default level 4)"
@@ -932,7 +932,7 @@
     {
       "name": "correspondence_falsifier_axiom_discharged_to_H2",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 317,
+      "line": 321,
       "level": 4,
       "level_name": "Physics Extended",
       "reason": "Unclassified axiom (default level 4)"
@@ -940,7 +940,7 @@
     {
       "name": "correspondence_falsifier_specified_to_H1",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 277,
+      "line": 281,
       "level": 4,
       "level_name": "Physics Extended",
       "reason": "Unclassified axiom (default level 4)"
@@ -1873,6 +1873,87 @@
         "wightman_reconstruction_antiunitary_axiom",
         "adjointFieldMap_exists_axiom",
         "stones_theorem_bijection_nontrivial_axiom"
+      ]
+    },
+    {
+      "node_id": "cyclic_universe_bb_bound",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "stones_theorem_bijection_nontrivial_axiom",
+        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+      ]
+    },
+    {
+      "node_id": "cyclic_universe_commensurability_origin",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "stones_theorem_bijection_nontrivial_axiom",
+        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+      ]
+    },
+    {
+      "node_id": "cyclic_universe_desitter_constraints",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "stones_theorem_bijection_nontrivial_axiom",
+        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+      ]
+    },
+    {
+      "node_id": "cyclic_universe_entropy",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "stones_theorem_bijection_nontrivial_axiom",
+        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+      ]
+    },
+    {
+      "node_id": "cyclic_universe_fine_tuning",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "stones_theorem_bijection_nontrivial_axiom",
+        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+      ]
+    },
+    {
+      "node_id": "cyclic_universe_periodicity",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "stones_theorem_bijection_nontrivial_axiom",
+        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+      ]
+    },
+    {
+      "node_id": "cyclic_universe_spectrum",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "stones_theorem_bijection_nontrivial_axiom",
+        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+      ]
+    },
+    {
+      "node_id": "cyclic_universe_test",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "stones_theorem_bijection_nontrivial_axiom",
+        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
+      ]
+    },
+    {
+      "node_id": "cyclic_universe_time_symmetry",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "stones_theorem_bijection_nontrivial_axiom",
+        "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
       ]
     },
     {
@@ -3216,9 +3297,9 @@
       "3": 24,
       "4": 68
     },
-    "avg_trust_level": 2.1,
-    "nodes_total": 261,
+    "avg_trust_level": 2.13,
+    "nodes_total": 270,
     "nodes_at_level_0_1": 160,
-    "nodes_at_level_3_plus": 85
+    "nodes_at_level_3_plus": 94
   }
 }
