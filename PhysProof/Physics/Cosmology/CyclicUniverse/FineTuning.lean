@@ -17,6 +17,10 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- NARRATIVE
+This module confronts one of the three open problems flagged in Carroll, Diachenko, and Dulani's quantum cyclic universe (arXiv:2605.30405, sections III-IV): the dramatically low-entropy initial condition the model demands looks like an awkward fine-tuning. Rather than eliminate the puzzle, the file makes it precise and shows it is not an extra free parameter. The first result, past_hypothesis_is_entropy_minimum, packages two facts about the quantum Boltzmann entropy SQB of a coarse-grained state: it is nonnegative for every admissible state (via SQB_nonneg) and vanishes exactly for a state concentrated in a one-dimensional macrostate (via SQB_zero_of_minimal), so the required low-entropy start is just the global entropy minimum, the same Past Hypothesis conventional cosmology already assumes. The second strand quantifies the Boltzmann-Brain margin in a de Sitter Hubble volume: bbCount defines N_BB = Gamma*T*V (paper eq. 26), bbCount_strictMono proves it is strictly increasing in the period T, bb_safe_of_period_lt shows any period below the threshold N_OO/(Gamma*V) lets ordinary observers strictly outnumber Boltzmann Brains, and bb_threshold_via_entropy rewrites that threshold using Gamma = exp(-S_BB) into N_OO*exp(S_BB)/V, recovering the paper's roughly exp(10^66) window (eqs. 27-28) tied to the cosmological-constant-driven de Sitter fluctuation rate. The deeper why-the-minimum question is left openly unsolved, as in standard cosmology. Formalization status: all four theorems are fully proved with no sorry and no axiom, each backed by an assert_no_sorry regression guard.
+-/
 /-
 Copyright (c) 2026 PhysProof contributors. All rights reserved.
 Released under the Apache 2.0 license.

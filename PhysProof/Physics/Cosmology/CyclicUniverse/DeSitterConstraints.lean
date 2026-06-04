@@ -18,6 +18,10 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- NARRATIVE
+Our universe appears to be hurtling toward an empty de Sitter state whose tiny cosmological constant is one of physics' deepest puzzles, and this module asks what any quantum theory of such a universe must reproduce thermodynamically. It attacks the open "spacetime map" problem of Carroll, Diachenko and Dulani (arXiv:2605.30405, §V), who sketch a conjectural de Sitter interpretation of their cyclic universe but admit they have no map from the Hilbert-space state to a semiclassical spacetime. Rather than supply that map, the file fixes the boundary data the map must hit. In natural units a DeSitterPatch carries Hubble rate H and Newton constant G; entropy_eq_area_div_four and entropy_eq establish the Gibbons-Hawking (1977) horizon law S = A/4 = π/(GH²), entropy_eq_via_Lambda rewrites it as S = 3π/(GΛ), and temperature_eq plus entropy_temperature_product give T = H/2π and S·T = 1/(2GH). Two genuine consequences follow: dS_entropy_strictAnti and dS_dimension_strictAnti prove entropy and the Banks-Fischler Hilbert dimension D = e^S are strictly decreasing in Λ, so the measured Λ ~ 10⁻¹²² forces S_dS ~ 10¹²² and an astronomically large D; dimension_determined_by_Lambda pins D = e^{3π/(GΛ)} as a function of (G, Λ), recasting the cosmological-constant problem. Status: the module is fully proved with zero sorrys and zero axioms, every theorem closed by rfl, field_simp, or monotonicity lemmas, with assert_no_sorry guards; the underlying state-to-spacetime map remains honestly open and is not claimed here.
+-/
 /-
 Copyright (c) 2026 PhysProof contributors. All rights reserved.
 Released under the Apache 2.0 license.

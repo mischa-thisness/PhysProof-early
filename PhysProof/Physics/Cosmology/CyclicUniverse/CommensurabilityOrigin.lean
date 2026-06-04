@@ -17,6 +17,10 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- NARRATIVE
+Carroll, Diachenko, and Dulani's quantum cyclic universe (arXiv:2605.30405) recurs exactly only when its energy spectrum is commensurable, and the authors candidly confess they have no derivation of why nature should oblige — a puzzle that smells of cosmological fine-tuning, kin to the apparent specialness of a small positive de Sitter cosmological constant. This module argues, rigorously, that the smell is misleading: it does not derive commensurability, but shows the requirement is far softer than it looks. The centerpiece theorem commensurable_dense proves that for any finite spectrum E and any tolerance ε greater than zero, rounding each E_k to the nearest integer multiple of the fiducial scale ω equal to ε yields a genuinely commensurable spectrum within ε of E, the error bounded by ε/2 via Mathlib's abs_sub_round (made explicit in commensurable_approx_error). Two companions frame the dichotomy: commensurable_iff_hoSubset restates commensurability as being a subset of a simple-harmonic-oscillator spectrum (Iff.rfl on the definition), and commensurable_imp_rational_ratios reads rational energy ratios off the definition, complementing the necessity result no_period_of_irrational. Empirically, the upshot is that at any finite measurement resolution every spectrum already counts as commensurable; the fine-tuning lives only in the measure-zero, unfalsifiable demand for exact rational ratios, much as no observation could certify an exactly tuned constant. The file is fully proved: zero sorry proof-terms and zero axiom declarations, with all four theorems guarded by assert_no_sorry. The irreducible open part — a dynamical derivation of commensurability — is explicitly disclaimed, not closed.
+-/
 /-
 Copyright (c) 2026 PhysProof contributors. All rights reserved.
 Released under the Apache 2.0 license.
