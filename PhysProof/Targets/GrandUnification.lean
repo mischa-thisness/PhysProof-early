@@ -398,7 +398,7 @@ theorem grand_unified_proof_spin10
     /- 2. Spinor dimension -/
     (2 ^ (10 / 2 - 1) = 16) ∧
     /- 3. Anomaly cancellation (automatic for Spin(10) spinor) -/
-    (∃ (A_16 : ℤ), A_16 = 0) ∧
+    (anomaly_spin10_spinor16.value = 0) ∧
     /- 4. Mass gap (Millennium Prize Problem for Spin(10)) -/
     (∃ (H_space : Type)
        (_ : NormedAddCommGroup H_space)
@@ -409,7 +409,8 @@ theorem grand_unified_proof_spin10
        ∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ) ∧
     /- 5. Right-handed neutrino prediction -/
     (10 + 5 + 1 = 16) :=
-  ⟨baez_huerta_commutative, spinor_dim_formula, ⟨0, rfl⟩, hym, spinor_su5_decomposition⟩
+  ⟨baez_huerta_commutative, spinor_dim_formula, anomaly_cancels_spin10_spinor, hym,
+    spinor_su5_decomposition⟩
   -- SORRY STATUS: conditional form — Millennium YM mass gap is a hypothesis.
   --   REFERENCE: Jaffe & Witten (2000).
 
@@ -619,7 +620,7 @@ theorem grand_unified_proof_spin10_unconditional :
     /- 2. Spinor dimension -/
     (2 ^ (10 / 2 - 1) = 16) ∧
     /- 3. Anomaly cancellation -/
-    (∃ (A_16 : ℤ), A_16 = 0) ∧
+    (anomaly_spin10_spinor16.value = 0) ∧
     /- 4. Mass gap (Clay Millennium Prize) -/
     (∃ (H_space : Type)
        (_ : NormedAddCommGroup H_space)
@@ -637,7 +638,7 @@ theorem grand_unified_proof_spin10_unconditional :
   exact
     ⟨baez_huerta_commutative,
      spinor_dim_formula,
-     ⟨0, rfl⟩,
+     anomaly_cancels_spin10_spinor,
      ⟨H, hnag, hips, hcs, qft, hnt, Δ, hΔ, hgap⟩,
      spinor_su5_decomposition⟩
   -- NOTE: honest companion added s439, closed s440. Mass-gap conjunct
