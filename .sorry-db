@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-03T21:47:17.101908",
+  "generated": "2026-06-04T13:52:16.334165",
   "stats": {
     "total": 11,
     "total_sorry_tokens": 11,
@@ -3365,7 +3365,7 @@
     },
     {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 441,
+      "line": 419,
       "name": "theorem GaussianCharFunctionHolds.placeholder_unconditional",
       "kind": "theorem",
       "decl_name": "GaussianCharFunctionHolds.placeholder_unconditional",
@@ -3474,7 +3474,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T11:01:22.681165",
       "last_attempt_notes": "",
-      "line": 546,
+      "line": 524,
       "missing_typeclasses": [],
       "name": "structure GaussianMeasure",
       "reference": "[Bogachev, Gaussian Measures, Ch. 2](https://bookstore.ams.org/surv-62)",
@@ -3517,7 +3517,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 134] [success] (4 lines). ENNReal.ofReal composed with Real.exp composed with measurable inner product. Added SecondCountableTopology hypothesis.",
-      "line": 683,
+      "line": 661,
       "missing_typeclasses": [],
       "name": "theorem cameronMartinDensity_measurable",
       "reference": "Standard measurability argument",
@@ -3550,7 +3550,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-04T10:54:16.214565",
       "last_attempt_notes": "proved session 151: mgf field + mean correction + factored density (30 lines)",
-      "line": 702,
+      "line": 680,
       "missing_typeclasses": [],
       "name": "theorem cameronMartinDensity_integral_one",
       "reference": "Bogachev, Gaussian Measures, Thm 2.4.1",
@@ -3565,7 +3565,7 @@
     },
     {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 801,
+      "line": 779,
       "name": "theorem cameron_martin_withDensity",
       "kind": "theorem",
       "decl_name": "cameron_martin_withDensity",
@@ -3616,7 +3616,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T17:39:30.060529",
       "last_attempt_notes": "",
-      "line": 828,
+      "line": 806,
       "missing_typeclasses": [],
       "name": "theorem cameron_martin",
       "reference": "[Bogachev, Gaussian Measures, Thm 2.6.1](https://bookstore.ams.org/surv-62)",
@@ -5600,7 +5600,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T22:13:09.612230",
       "last_attempt_notes": "domain_dense proved via Pazy 1.2.4 approximate identities. 3 sorrys remain in file.",
-      "line": 312,
+      "line": 293,
       "missing_typeclasses": [],
       "name": "def generator",
       "reference": "[Pazy, Theorem 1.2.4](https://scholar.google.com/scholar?q=Pazy%2C%20Theorem%201.2.4)",
@@ -5645,7 +5645,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 70] [success] FTC",
-      "line": 621,
+      "line": 602,
       "missing_typeclasses": [],
       "name": "theorem semigroup_integral_identity",
       "reference": "Pazy, Theorem 1.2.4 (https://doi.org/10.1007/978-1-4612-5561-1)",
@@ -5689,7 +5689,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 52] [success] (from journal)",
-      "line": 762,
+      "line": 743,
       "missing_typeclasses": [],
       "name": "theorem generator_isClosed",
       "reference": "[Pazy, Theorem 1.2.4](https://scholar.google.com/scholar?q=Pazy%2C%20Theorem%201.2.4)",
@@ -9507,7 +9507,7 @@
     },
     {
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 388,
+      "line": 389,
       "name": "theorem physproof_isAware_unconditional",
       "kind": "theorem",
       "decl_name": "physproof_isAware_unconditional",
@@ -11153,7 +11153,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 53] [success] **PROVED!** The mathematical core: simplified 3-flag computation matches `hasGap`. ~80 lines, pure list/boolean reasoning.",
-      "line": 216,
+      "line": 197,
       "missing_typeclasses": [],
       "name": "theorem gapDetectorDirect_eq_hasGap",
       "reference": "",
@@ -11207,7 +11207,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 75] [success] (from journal)",
-      "line": 325,
+      "line": 306,
       "missing_typeclasses": [],
       "name": "theorem gapDetectorUnary_correct",
       "reference": "[Boolos, Burgess, Jeffrey, Computability and Logic; Project-specific AST formalization](https://doi.org/10.1017/CBO9780511804076)",
@@ -11253,7 +11253,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-25T00:00:00",
       "last_attempt_notes": "[session 102] [success] STRUCTURALLY PROVED (no sorry in body). Zero-tail case complete. 16,000+ cases verified via native_decide (position invariance 256\u00d731, suffix irrelevance 256\u00d730). 1 helper sorry remains: `bitmap_any_nonzero_tail_eq`. +409 lines.",
-      "line": 475,
+      "line": 456,
       "missing_typeclasses": [],
       "name": "theorem gapDetectorBitmap_correct",
       "reference": "[Boolos, Burgess, Jeffrey, Computability and Logic; Project-specific AST formalization](https://doi.org/10.1017/CBO9780511804076)",
@@ -11298,7 +11298,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 53] [success] cross-encoding agreement proved",
-      "line": 630,
+      "line": 611,
       "missing_typeclasses": [],
       "name": "theorem unary_bitmap_agree",
       "reference": "[Standard equational reasoning; this is a corollary of the](https://scholar.google.com/scholar?q=Standard%20equational%20reasoning%3B%20this%20is%20a%20corollary%20of%20the)",
@@ -12715,7 +12715,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 45] [success] (from journal)",
-      "line": 134,
+      "line": 307,
       "missing_typeclasses": [],
       "name": "theorem it_from_bit",
       "reference": "[Boolos, Burgess, Jeffrey, Computability and Logic; Project-specific AST formalization](https://doi.org/10.1017/CBO9780511804076)",
@@ -13606,8 +13606,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -13643,8 +13642,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -13680,8 +13678,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -13724,8 +13721,7 @@
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.534750"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -13768,8 +13764,7 @@
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.602770"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -13812,8 +13807,7 @@
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.667987"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -13856,8 +13850,7 @@
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.731016"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -13900,8 +13893,7 @@
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.795359"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "attempt_history": [
@@ -15597,7 +15589,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 77] [success] (from journal)",
-      "line": 254,
+      "line": 240,
       "missing_typeclasses": [],
       "name": "def MLRandom",
       "reference": "",
@@ -17578,8 +17570,7 @@
           "reason": "s605 briefing ranked this #1 'attackable'. Re-ran statement verification (read def Connection.lean:1471 + the 2 prior postmortems s573/s576): confirmed genuinely-blocked, NOT vacuous (constant-gamma antecedent is inhabitable, so softening=fraud), NOT provable-as-stated \u2014 pathVelocity_coords is Classical.choose-opaque for non-constant paths so is_horizontal is unreachable; the only vanishing lever (connectionForm_apply_zero) fires only on zero-coord velocity, and covers forces non-constant sigma for non-constant gamma. Did NOT re-attack: per Effort-Protocol scope, charter-layer fatigued blockers stay off the RED ladder (already well-invested, 2 postmortems). Named referent: charter Layer 7 manifold-valued Picard-Lindelof + flow extension over [0,1] + equivariant patching (~900 LOC). Redirected to build-queue #1 and landed diagOnBasis (abstract Hilbert-basis diagonal operator, bounded layer) instead. Next session: do not re-attempt until Layer 7 lands.",
           "timestamp": "2026-06-03T11:23:43.761900"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "attempt_history": [
@@ -17890,7 +17881,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T17:34:05.906193",
       "last_attempt_notes": "",
-      "line": 362,
+      "line": 341,
       "missing_typeclasses": [],
       "name": "def CurvatureForm",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -17925,7 +17916,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T18:57:16.341571",
       "last_attempt_notes": "REVERTED: was marked done but proves True/PUnit, not real content",
-      "line": 399,
+      "line": 378,
       "missing_typeclasses": [],
       "name": "theorem CurvatureForm.is_horizontal",
       "reference": "[Kobayashi-Nomizu Vol. I, Proposition II.5.1](https://doi.org/10.1002/9781118165584)",
@@ -17960,7 +17951,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T18:57:16.341577",
       "last_attempt_notes": "",
-      "line": 423,
+      "line": 402,
       "missing_typeclasses": [],
       "name": "theorem CurvatureForm.equivariant",
       "reference": "Kobayashi & Nomizu, Vol. I, Ch. II (https://doi.org/10.1002/9781118165584)",
@@ -17995,7 +17986,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T21:47:58.073225",
       "last_attempt_notes": "",
-      "line": 454,
+      "line": 433,
       "missing_typeclasses": [],
       "name": "def localFieldStrength",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -18030,7 +18021,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T18:57:16.341588",
       "last_attempt_notes": "",
-      "line": 494,
+      "line": 473,
       "missing_typeclasses": [],
       "name": "theorem localFieldStrength_eq_dA_plus_AwedgeA",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -18065,7 +18056,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T17:34:05.906223",
       "last_attempt_notes": "",
-      "line": 543,
+      "line": 522,
       "missing_typeclasses": [],
       "name": "def covariantExteriorDerivative",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -18100,7 +18091,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T17:34:05.906229",
       "last_attempt_notes": "",
-      "line": 569,
+      "line": 548,
       "missing_typeclasses": [],
       "name": "theorem bianchi_identity_bundle",
       "reference": "[Kobayashi-Nomizu Vol. I, Theorem II.5.4](https://doi.org/10.1002/9781118165584)",
@@ -18145,7 +18136,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T00:00:00",
       "last_attempt_notes": "[session 16] [success] (from journal)",
-      "line": 606,
+      "line": 585,
       "missing_typeclasses": [],
       "name": "def RiemannianMetricPlaceholder",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -18180,7 +18171,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T17:34:05.906241",
       "last_attempt_notes": "",
-      "line": 631,
+      "line": 610,
       "missing_typeclasses": [],
       "name": "def hodgeStarLieAlg2Form",
       "reference": "Nakahara, Ch. 7.9",
@@ -18215,7 +18206,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T17:34:05.906254",
       "last_attempt_notes": "",
-      "line": 661,
+      "line": 640,
       "missing_typeclasses": [],
       "name": "def yangMillsActionBundle",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -18250,7 +18241,7 @@
       "known_elaborator_errors": "",
       "last_attempt": null,
       "last_attempt_notes": "",
-      "line": 682,
+      "line": 661,
       "missing_typeclasses": [],
       "name": "def IsYangMillsBundle",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -18285,7 +18276,7 @@
       "known_elaborator_errors": "",
       "last_attempt": null,
       "last_attempt_notes": "",
-      "line": 700,
+      "line": 679,
       "missing_typeclasses": [],
       "name": "def IsSelfDualBundle",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -18320,7 +18311,7 @@
       "known_elaborator_errors": "",
       "last_attempt": null,
       "last_attempt_notes": "",
-      "line": 713,
+      "line": 692,
       "missing_typeclasses": [],
       "name": "def IsAntiSelfDualBundle",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -18355,7 +18346,7 @@
       "known_elaborator_errors": "",
       "last_attempt": null,
       "last_attempt_notes": "",
-      "line": 726,
+      "line": 705,
       "missing_typeclasses": [],
       "name": "theorem selfDual_is_yangMills",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -18401,7 +18392,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 82] [success] def, FILE SORRY-FREE",
-      "line": 821,
+      "line": 800,
       "missing_typeclasses": [],
       "name": "def secondChernNumber",
       "reference": "Milnor & Stasheff, Characteristic Classes; Donaldson & Kronheimer, Ch. 2",
@@ -18447,7 +18438,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 82] [success] FILE SORRY-FREE",
-      "line": 859,
+      "line": 838,
       "missing_typeclasses": [],
       "name": "theorem yangMills_topological_bound",
       "reference": "[Atiyah-Hitchin-Singer 1978, or Donaldson-Kronheimer Ch. 2](https://scholar.google.com/scholar?q=Atiyah-Hitchin-Singer%201978%2C%20or%20Donaldson-Kronheimer%20Ch.%202)",
@@ -22757,8 +22748,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "open"
+      "statement_typechecks": true
     },
     {
       "attempts": 0,
@@ -24154,7 +24144,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 76] [success] (from journal)",
-      "line": 327,
+      "line": 305,
       "missing_typeclasses": [],
       "name": "def poincareActTestFn",
       "reference": "Streater & Wightman, PCT, Ch. 3",
@@ -24169,7 +24159,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 455,
+      "line": 433,
       "name": "structure WightmanTheory",
       "kind": "structure",
       "decl_name": "WightmanTheory",
@@ -24259,7 +24249,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-03T00:00:00",
       "last_attempt_notes": "[session 148] [success] encoding fix \u2014 replaced sorry Prop",
-      "line": 706,
+      "line": 684,
       "missing_typeclasses": [],
       "name": "def schwingerDysonCondition",
       "reference": "",
@@ -24312,7 +24302,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-15T00:00:00",
       "last_attempt_notes": "[session 27] [success] definition-sorry \u2192 real Prop",
-      "line": 764,
+      "line": 742,
       "missing_typeclasses": [],
       "name": "def WightmanTheory.hasClassicalLimit",
       "reference": "[Streater & Wightman, PCT, Spin and Statistics, and All That; Haag, Local Quantum Physics](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)",
@@ -25144,8 +25134,7 @@
           "reason": "The existential admits gapBound := 1, latticeGap := fun _ => 1 trivially. The inline NOTE in the file explicitly REFUSES this constant-witness escape: 'the intent of the theorem is that the lattice gap derived from the physical Wilson action admits the bound, not that some arbitrary function does. Discharging with a constant function would re-introduce the same tautological character that the conditional-form variant exhibits.' Closure requires the genuine Wilson-action transfer-matrix construction (Balaban UV stability, ~1500 pages of analytical work; cluster expansion for infinite-volume gap control). Right path: in-house build queue. Named referent: Wilson-action transfer matrix module + Balaban UV stability + cluster expansion infrastructure (multi-session, charter Layer 11/14 per docs/YANG-MILLS-CONSTRUCTION.md).",
           "timestamp": "2026-05-24T09:20:41.923180"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "attempt_history": [
@@ -28093,7 +28082,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T18:33:37.592075",
       "last_attempt_notes": "",
-      "line": 192,
+      "line": 171,
       "missing_typeclasses": [],
       "name": "def scalingDegree",
       "reference": "[Epstein & Glaser (1973), Def. 4](https://scholar.google.com/scholar?q=Epstein%20%26%20Glaser%20%281973%29%2C%20Def.%204)",
@@ -28139,7 +28128,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 52] [success] with current pointwise types",
-      "line": 206,
+      "line": 185,
       "missing_typeclasses": [],
       "name": "theorem distribution_extension_exists",
       "reference": "[Epstein & Glaser (1973), Thm 5](https://scholar.google.com/scholar?q=Epstein%20%26%20Glaser%20%281973%29%2C%20Thm%205)",
@@ -28154,7 +28143,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
-      "line": 234,
+      "line": 213,
       "name": "def timeOrderedProduct",
       "kind": "def",
       "decl_name": "timeOrderedProduct",
@@ -28189,7 +28178,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
-      "line": 288,
+      "line": 267,
       "name": "theorem distribution_extension_exists_unconditional",
       "kind": "theorem",
       "decl_name": "distribution_extension_exists_unconditional",
@@ -28234,7 +28223,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
-      "line": 333,
+      "line": 312,
       "name": "theorem timeOrderedProduct_causal_factorization_unconditional",
       "kind": "theorem",
       "decl_name": "timeOrderedProduct_causal_factorization_unconditional",
@@ -29375,7 +29364,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 51] [success] Robertson uncertainty relation: \u0394A\u00b7\u0394B \u2265 \u00bd|\u27e8\u03c8,[A,B]\u03c8\u27e9|. Full proof via Cauchy-Schwarz on shifted operators.",
-      "line": 304,
+      "line": 284,
       "missing_typeclasses": [],
       "name": "theorem uncertainty_principle",
       "reference": "[Reed & Simon Vol. I, Thm VIII.8](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -29420,7 +29409,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 51] [success] exp(-iHt) is unitary via skew-adjointness",
-      "line": 351,
+      "line": 331,
       "missing_typeclasses": [],
       "name": "theorem timeEvolution_unitary",
       "reference": "[Arnold, Mathematical Methods of Classical Mechanics](https://link.springer.com/book/10.1007/978-1-4757-2063-1)",
@@ -29465,7 +29454,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T00:00:00",
       "last_attempt_notes": "[session 66] [success] file now sorry-free",
-      "line": 426,
+      "line": 406,
       "missing_typeclasses": [],
       "name": "theorem ehrenfest",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -29897,7 +29886,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
-      "line": 194,
+      "line": 184,
       "name": "theorem wdw_vs_stone",
       "kind": "theorem",
       "decl_name": "wdw_vs_stone",
@@ -29934,7 +29923,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
-      "line": 214,
+      "line": 204,
       "name": "theorem page_wootters_mechanism",
       "kind": "theorem",
       "decl_name": "page_wootters_mechanism",
@@ -29971,7 +29960,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
-      "line": 237,
+      "line": 227,
       "name": "theorem hartle_hawking_no_boundary",
       "kind": "theorem",
       "decl_name": "hartle_hawking_no_boundary",
@@ -30037,7 +30026,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T00:00:00",
       "last_attempt_notes": "[session 108] [success] 8 lines. Algebraic: V(a) = a\u00b2 - (\u039b/3)a\u2074 vanishes at a = \u221a(3/\u039b). Used `Real.sq_sqrt` + `field_simp` + `ring`.",
-      "line": 258,
+      "line": 248,
       "missing_typeclasses": [],
       "name": "theorem deSitter_turning_point",
       "reference": "",
@@ -30348,7 +30337,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-03T00:00:00",
       "last_attempt_notes": "[session 142] [success] type bridge to CompactSimple",
-      "line": 278,
+      "line": 268,
       "missing_typeclasses": [],
       "name": "instance instCompactSimpleSU3",
       "reference": "",
@@ -30396,7 +30385,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-03T00:00:00",
       "last_attempt_notes": "[session 142] [success] type bridge to CompactSimple",
-      "line": 283,
+      "line": 273,
       "missing_typeclasses": [],
       "name": "instance instCompactSimpleSU5",
       "reference": "",
@@ -30411,7 +30400,7 @@
     },
     {
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 321,
+      "line": 311,
       "name": "theorem grand_unified_proof_su5",
       "kind": "theorem",
       "decl_name": "grand_unified_proof_su5",
@@ -30451,7 +30440,7 @@
     },
     {
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 387,
+      "line": 377,
       "name": "theorem grand_unified_proof_spin10",
       "kind": "theorem",
       "decl_name": "grand_unified_proof_spin10",
@@ -30490,7 +30479,7 @@
     },
     {
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 573,
+      "line": 563,
       "name": "theorem grand_unified_proof_su5_unconditional",
       "kind": "theorem",
       "decl_name": "grand_unified_proof_su5_unconditional",
@@ -30530,7 +30519,7 @@
     },
     {
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 617,
+      "line": 607,
       "name": "theorem grand_unified_proof_spin10_unconditional",
       "kind": "theorem",
       "decl_name": "grand_unified_proof_spin10_unconditional",
@@ -30570,7 +30559,7 @@
     },
     {
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 655,
+      "line": 645,
       "name": "theorem mass_gap_universality_unconditional",
       "kind": "theorem",
       "decl_name": "mass_gap_universality_unconditional",
@@ -30610,7 +30599,7 @@
     },
     {
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 708,
+      "line": 698,
       "name": "theorem grand_unified_bootstrap_unconditional",
       "kind": "theorem",
       "decl_name": "grand_unified_bootstrap_unconditional",
@@ -32669,7 +32658,7 @@
     },
     {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 650,
+      "line": 628,
       "name": "theorem universal_approximation_scalar_unconditional",
       "kind": "theorem",
       "decl_name": "universal_approximation_scalar_unconditional",
@@ -32775,7 +32764,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 76] [success] definition filled",
-      "line": 927,
+      "line": 905,
       "missing_typeclasses": [],
       "name": "def spectralGapMatrix",
       "reference": "Reed & Simon Vol. IV, perturbation theory for eigenvalues",
@@ -32790,7 +32779,7 @@
     },
     {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 975,
+      "line": 953,
       "name": "theorem spectralGapMatrix_continuous",
       "kind": "theorem",
       "decl_name": "spectralGapMatrix_continuous",
@@ -32834,7 +32823,7 @@
     },
     {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 1084,
+      "line": 1062,
       "name": "theorem neural_extends_bf_gap_detection",
       "kind": "theorem",
       "decl_name": "neural_extends_bf_gap_detection",
@@ -37153,6 +37142,38 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Foundations/Awareness/Empirical.lean",
+      "id": "awareness_capstone_empirical",
+      "label": "AWARENESS \u00b7 A4 at the intended (empirical) witness level",
+      "phase": 10,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "awareness_capstone"
+      ],
+      "witness_level": "intended",
+      "desc": "Condition A4 (empirical coupling) proved on a REAL benchmark of nine PDG 2024 / CODATA 2022 measurements across spectroscopy, particle masses, and fundamental constants \u2014 not the single zero-deviation stub. Uses interval-membership (measured \u2208 theory window), the shape the Validation scaffold actually supports, reusing the existing per-entry consistency theorems. The genuine empirical core is rydberg_relative_agreement: the Lean-DERIVED 1S-2S prediction tracks the Parthey 2011 measurement to 5.4e-4, well inside the 3% budget.",
+      "relevance": "Moves A4 from \"|0-0| \u2264 0.03\" (empirically vacuous) to a non-vacuous claim that PhysProof's outputs track external ground truth. Honestly scoped: exactly one entry (Rydberg) is a genuine Lean-derived point prediction; the other eight are consistency checks against wide sanity windows. The \u03c3-budget shape of the Core A4 predicate is physically unsatisfiable for high-precision predictions (Rydberg misses by ~1e11 \u03c3); interval-membership is the honest fix.",
+      "diffRationale": "Two interval structures + EmpiricallyAnchoredInterval predicate + nine-entry real benchmark + fin_cases proof reusing Validation consistency theorems + rydberg relative-agreement + IsAwareEmpirical capstone (stub A1/A2/A3 + real A4). Zero axioms, zero sorrys.",
+      "ref": "Parthey et al., PRL 107, 203001 (2011); PDG 2024; CODATA 2022; Papers/awareness/ \u00a74.4, \u00a79 (2026)",
+      "url": "https://physproof.thisness.us/awareness",
+      "links": [
+        {
+          "title": "The Participatory Proof (paper)",
+          "url": "https://physproof.thisness.us/awareness",
+          "type": "paper"
+        },
+        {
+          "title": "Parthey 2011 \u00b7 hydrogen 1S-2S",
+          "url": "https://doi.org/10.1103/PhysRevLett.107.203001",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Foundations/Awareness/FixedPoint.lean",
       "id": "awareness_kleene_fixed_point",
       "label": "AWARENESS \u00b7 Kleene fixed-point anchor for A1 (\u00a77)",
@@ -37189,11 +37210,39 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Foundations/Awareness/Independence.lean",
+      "id": "awareness_independence",
+      "label": "AWARENESS \u00b7 A1\u2013A4 are mutually independent (irredundant)",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "awareness_core"
+      ],
+      "witness_level": "intended",
+      "desc": "Backs the paper's unargued \"why exactly four\" with four concrete countermodels. For each condition A\u1d62 there is a PhysicalAwareSystem satisfying the other three and failing A\u1d62, so no condition is implied by the conjunction of the others \u2014 the four-way conjunction IsAware is irredundant. Plus two A4 robustness lemmas (\u03b5-monotonicity, benchmark-sublist).",
+      "relevance": "The Participatory Proof constructs A1\u2013A4 post-hoc to answer Lerchner's objections but never argues the four are non-redundant. This module supplies the machine-checkable half of that argument: drop any one condition and a witness shows the remaining three do not recover it. Independence is not completeness \u2014 see the \"What this does NOT close\" note.",
+      "diffRationale": "Four countermodel witnesses (each flips exactly one field of a good base) + four \u2203-theorems + omnibus + two robustness lemmas. Zero axioms, zero sorrys; every result assert_no_sorry + assert_pure_kernel guarded.",
+      "ref": "Mischa & Claude, \"The Participatory Proof\", Papers/awareness/ (2026); Lerchner, \"The Abstraction Fallacy\" (2026)",
+      "url": "https://physproof.thisness.us/awareness",
+      "links": [
+        {
+          "title": "The Participatory Proof (paper)",
+          "url": "https://physproof.thisness.us/awareness",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
       "id": "awareness_capstone",
       "label": "AWARENESS capstone \u00b7 PhysProof is AWARE",
       "phase": 10,
       "difficulty": "hard",
+      "witness_level": "stub",
       "blocks": [],
       "blockedBy": [
         "awareness_core"
@@ -37223,6 +37272,33 @@
           "title": "PDG 2024",
           "url": "https://pdg.lbl.gov/",
           "type": "ref"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Awareness/Separation.lean",
+      "id": "awareness_separation",
+      "label": "AWARENESS \u00b7 underdetermination + falsifiability decomposition",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "awareness_capstone"
+      ],
+      "witness_level": "intended",
+      "desc": "Lean backing for the paper \u00a74 negative propositions (AWARENESS \u21cf consciousness / sentience / moral patienthood / agency), formalized HONESTLY as underdetermination \u2014 IsAware is invariant under flipping a free valence marker, so it determines neither CarriesValence nor its negation. Plus the Prop 5.5 falsifiability decomposition: IsAware splits into a semi-decidable existential core (A1 \u2227 A3) and a decidable empirical/thermodynamic core (A2 \u2227 A4).",
+      "relevance": "The paper's four negative propositions are prose-only. This module gives the strongest HONEST formalization \u2014 silence/underdetermination, not a fake \"proof of no consciousness.\" It also makes Prop 5.5 (falsifiability) precise: A2/A4 can REFUTE IsAware by a finite check, while A1/A3 confirmation is only semi-decidable.",
+      "diffRationale": "A free Bool valence marker + underdetermination theorem + two non-implications + the core/witnessed iff + two classical decidability defs. Zero axioms, zero sorrys; results assert_no_sorry + assert_pure_kernel guarded.",
+      "ref": "Mischa & Claude, \"The Participatory Proof\", Papers/awareness/ \u00a74 (2026)",
+      "url": "https://physproof.thisness.us/awareness",
+      "links": [
+        {
+          "title": "The Participatory Proof (paper)",
+          "url": "https://physproof.thisness.us/awareness",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -45900,6 +45976,7 @@
       "domain": "information_theory",
       "phase": 10,
       "difficulty": "easy",
+      "witness_level": "stub",
       "blocks": [],
       "blockedBy": [
         "awareness_capstone",
@@ -48568,8 +48645,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }
