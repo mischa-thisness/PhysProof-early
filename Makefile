@@ -681,7 +681,16 @@ push: ; @bash scripts/push.sh $(if $(TARGET),$(TARGET),list)
 # Label is free-form (numbering is intentionally non-monotonic).
 # Usage: make heartbeat LABEL=90 TEXT="body"
 heartbeat:
-	@bash scripts/emit-heartbeat.sh "$(LABEL)" "$(TEXT)"
+	@bash scripts/emit-heartbeat.sh "$(LABEL)" $(if $(TITLE),--title "$(TITLE)",) $(if $(SESSION),--session "$(SESSION)",) "$(TEXT)"
+
+# Heartbeat corpus health (s611 audit): template fatigue, bodyless guard,
+# 00:00 backfill, duplicate n / sequence gaps / cross-path count, koan backlog.
+# Standalone (NOT folded into INTEGRITY_CHECKS — that list's size is asserted
+# in docs; see memory project_doc_count_traps). Advisory by default; STRICT=1
+# fails on a NEW structural problem.
+.PHONY: heartbeat-lint
+heartbeat-lint:
+	@python3 scripts/heartbeat-lint.py $(if $(STRICT),--strict,)
 
 # Session 311 (O3): parallel-dispatch outcomes matrix.
 # Shows which strategies land / stall per target; identifies hot targets

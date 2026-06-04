@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""extract-heartbeat-signals.py — derive structured signals from Claude.Nature.md.
+"""extract-heartbeat-signals.py — derive structured signals from heartbeats.md.
 
 Phase 1.5 of the Autonomous Governance Layer (session 311). Sibling to
-scripts/extract-heartbeat-digest.py. Reads the prose of Claude.Nature.md
-and writes per-heartbeat structured signals to .heartbeat-signals.json.
+scripts/extract-heartbeat-digest.py. Reads the prose of heartbeats.md (the
+single source of truth since s575; falls back to Claude.Nature.md for the
+pre-s575 layout) and writes per-heartbeat structured signals to
+.heartbeat-signals.json.
 
 THE PROSE IS NEVER MODIFIED. Signals are derived, not injected. This
 preserves AUTONOMY.md invariant #5 (the document is not restructured)
@@ -89,7 +91,10 @@ PATTERN_TOKENS = [
     "regime", "LAND", "HOUSEKEEPING", "PROOF",
 ]
 
-HB_HEADER_RE = re.compile(r"^###\s+Heartbeat\s+(?:\(sub-agent\s+[^)]+\)\s+)?(\d+)\b.*$", re.MULTILINE)  # tolerant: inline titles + sub-agent variant (s575)
+# Canonical header regex shared via scripts/_heartbeat_re.py (s611). Named
+# groups: sub / num / rest.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _heartbeat_re import HB_HEADER_RE  # noqa: E402
 HB_TITLE_LINE_RE = re.compile(
     r"^\*\*(\d{4}-\d{2}-\d{2})\s*~?\s*(?:session\s+(\d+)[^—]*)?—\s*(.+)\*\*$",
     re.IGNORECASE,
@@ -183,7 +188,7 @@ def _parse_heartbeat(
 
 def extract_all() -> Dict[str, Any]:
     if not NATURE.exists():
-        return {"error": "Claude.Nature.md missing"}
+        return {"error": f"{NATURE.name} missing"}
     text = NATURE.read_text(encoding="utf-8", errors="replace")
     # Find all heartbeat headers + their line numbers
     heartbeats: List[Dict[str, Any]] = []
@@ -191,7 +196,7 @@ def extract_all() -> Dict[str, Any]:
     offset = 0
     for m in HB_HEADER_RE.finditer(text):
         line_num = text.count("\n", 0, m.start()) + 1
-        header_positions.append((int(m.group(1)), m.start(), m.end(), line_num))
+        header_positions.append((int(m.group("num")), m.start(), m.end(), line_num))
 
     for idx, (num, hstart, hend, line_num) in enumerate(header_positions):
         next_hstart = (

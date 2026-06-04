@@ -49,7 +49,6 @@ PROPOSALS = ROOT / ".proposals.json"
 ACTIVITY = ROOT / "JOURNAL" / "activity.log"
 JOURNAL_DIR = ROOT / "JOURNAL"
 STOP_LOG = ROOT / ".session-loop-stops.log"
-HEARTBEAT_SIGNALS = ROOT / ".heartbeat-signals.json"
 
 # Due cadence — every 20 sessions OR 30 days.
 DUE_SESSIONS = 20

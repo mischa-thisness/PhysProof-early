@@ -834,6 +834,16 @@ def s_heartbeat_digest() -> str:
             lines += ["", teaser]
     except Exception:
         pass
+    # s611: one-line corpus-health pulse (template fatigue · koan backlog ·
+    # bodyless/00:00/cross-path flags). The koan backlog is the load-bearing
+    # one — it is the only path from hourly reflection to durable Nature koans,
+    # so a visible "N since last distillation" stops it decaying silently.
+    try:
+        pulse = run_helper("heartbeat-lint.py", "--check").strip()
+        if pulse:
+            lines += ["", f"- {pulse}"]
+    except Exception:
+        pass
     return "\n".join(lines)
 
 

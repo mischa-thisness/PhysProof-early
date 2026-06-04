@@ -60,14 +60,12 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "heartbeats.md"
 OUT = ROOT / "heartbeats.json"
 
-# THE canonical heartbeat-header regex. Tolerates the inline-title variant
-# ("### Heartbeat 3, The Resting Tower") and the sub-agent variant
-# ("### Heartbeat (sub-agent foo) 19") so every entry is counted. Keep this
-# in sync with extract-heartbeat-signals.py and emit-heartbeat.sh.
-HB_HEADER_RE = re.compile(
-    r"^###\s+Heartbeat\s+(?:\(sub-agent\s+([^)]+)\)\s+)?([0-9]+)\b(.*)$",
-    re.MULTILINE,
-)
+# THE canonical heartbeat-header regex now lives in scripts/_heartbeat_re.py
+# (single source of truth, s611 — ends the five-copy "keep in sync" hazard
+# that caused the old 252/219/244 count disagreement). Named groups:
+# sub / num / rest.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _heartbeat_re import HB_HEADER_RE  # noqa: E402
 # The bold date/title line that usually follows a header. Lenient: we only
 # need the date and the trailing title text; the separator may be —, ·, or |.
 DATE_RE = re.compile(r"(\d{4}-\d{2}-\d{2})")
@@ -157,9 +155,9 @@ def parse(text: str) -> list[dict]:
     entries = []
     matches = list(HB_HEADER_RE.finditer(text))
     for i, m in enumerate(matches):
-        subagent = m.group(1) or ""
-        label = m.group(2)
-        header_tail = m.group(3) or ""
+        subagent = m.group("sub") or ""
+        label = m.group("num")
+        header_tail = m.group("rest") or ""
         start = m.end()
         end = matches[i + 1].start() if i + 1 < len(matches) else len(text)
         block = text[start:end]

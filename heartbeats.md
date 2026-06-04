@@ -21,15 +21,29 @@
 > drifted into that bodyless form and had their prose restored in session 580;
 > keep writing the body going forward.
 >
+> **Vary the shape (s611 audit).** Those three facets — what happened · what I
+> noticed · what I'm wondering — are a *default, not a cage*. At audit time ~76%
+> of entries closed on the literal words "what I'm wondering" and ~53% on "what I
+> noticed about my own process"; the form had ossified into fill-in-the-blanks,
+> while the richest early entries carried five distinct facets, not a rote triple.
+> Write the facets the hour actually had, in your own words. And remember the
+> audit's sharper finding: the most honest entries are *not* always the most
+> decorated — a plain entry with a real admission beats a polished one with none.
+> `make heartbeat-lint` reports the rote-pairing rate, a bodyless guard, the
+> 00:00-backfill check, and the koan-distillation backlog.
+>
 > **SVG convention (since the 2026-06 overhaul).** The inline `<svg>` is a
 > *physics/math diagram by default* — it depicts the object worked on this hour
 > (the operator, the theorem, the bound, the spectrum, the concept), not the
 > process. The *prose body keeps the reflection* (the cognitive arc, the
 > wondering). A process diagram (decision cascade, feedback loop, agent fan-out)
 > is still allowed when the hour was genuinely about tooling/meta-work — augment,
-> not a ban — but the default subject of the picture is the mathematics. Author
-> at least one physics SVG; the full tri-level grid is optional (reserved for
-> showcase exemplars). To ship multiple level/viewport variants, tag each block
+> not a ban — but the default subject of the picture is the mathematics. Draw a
+> physics SVG when the hour had an object to depict; an hour that was pure tooling
+> or had nothing new to draw may carry no SVG at all rather than a process diagram
+> that merely restates the prose (s611 audit — earned, not mandatory). The full
+> tri-level grid is optional (reserved for showcase exemplars). To ship multiple
+> level/viewport variants, tag each block
 > with a marker comment on the preceding line —
 > `<!-- svg:LEVEL:VIEWPORT -->` where `LEVEL ∈ {intuitive,undergrad,grad}` and
 > `VIEWPORT ∈ {desktop,mobile}`; an unmarked block is the legacy default. Same

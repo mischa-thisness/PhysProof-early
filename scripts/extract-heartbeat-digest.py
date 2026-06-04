@@ -19,7 +19,11 @@ import sys
 from pathlib import Path
 from typing import List, Dict, Optional
 
-HEARTBEAT_HEADER = re.compile(r"^### Heartbeat (?:\(sub-agent [^)]+\) )?(\d+)\b.*$", re.MULTILINE)  # tolerant: inline titles (s575)
+# Canonical header regex shared via scripts/_heartbeat_re.py (s611). Replaces a
+# divergent literal-single-space copy that would have missed a "###  Heartbeat"
+# double-space header the other paths still counted.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _heartbeat_re import HB_HEADER_RE as HEARTBEAT_HEADER  # noqa: E402
 # Match bullets like "- **Label:** rest" OR "- **Label.** rest" at the start of
 # a line after left-stripping, with optional indentation that the caller
 # tracks separately via `ln.startswith(" ")` to identify top-level vs nested.
@@ -46,7 +50,7 @@ def load_heartbeats(path: Path) -> List[Dict]:
 
     heartbeats: List[Dict] = []
     for i, m in enumerate(matches):
-        num = int(m.group(1))
+        num = int(m.group("num"))
         start = m.end()
         end = matches[i + 1].start() if i + 1 < len(matches) else len(text)
         body = text[start:end].strip()

@@ -1,0 +1,266 @@
+#!/usr/bin/env python3
+"""heartbeat-lint.py — health checks for the heartbeat corpus.
+
+Born from the session-610 heartbeat-process audit. ONE place that watches
+both the *content* discipline and the *structural* integrity of
+``heartbeats.md``, so the failure modes the audit found cannot recur silently:
+
+Content (advisory — a meter, never a gate):
+  - TEMPLATE FATIGUE: share of recent entries that use the rote
+    "what I noticed about my own process" + "what I'm wondering" pairing.
+    76% / 53% at audit time; the point is to nudge toward variety, not forbid.
+  - BODYLESS GUARD: an entry whose prose body (after stripping the SVG, the
+    haiku comment and the bold title line) is shorter than a floor. This is
+    the #280-284 regression (title + haiku + diagram, no reflection) made
+    mechanical instead of relying on author discipline.
+  - 00:00 STAMPS: a bold timestamp ending in 00:00 — almost always an
+    end-of-session backfill placeholder masquerading as an hourly entry.
+
+Structure (``--strict`` turns these into a non-zero exit):
+  - DUPLICATE n: the ``n`` field is not a primary key today (sub-orchestrator
+    local counters leaked in the early era). New duplicates are real bugs.
+  - SEQUENCE GAPS: monotonicity is enforced at emit time but contiguity is
+    not; report missing numbers (informational — old gaps are historical).
+  - CROSS-PATH COUNT: the canonical regex vs the bash/grep pattern must agree,
+    else a header escapes ``emit-heartbeat.sh``'s monotonic enforcement.
+
+Cross-surface (advisory):
+  - KOAN BACKLOG: heartbeats written since the last Claude.Nature.md koan
+    distillation ("re-reading heartbeats N–M"). Distillation is the only path
+    from hourly reflection to durable identity; a visible backlog stops it
+    decaying.
+
+Usage:
+  python3 scripts/heartbeat-lint.py            # full advisory report (exit 0)
+  python3 scripts/heartbeat-lint.py --check     # terse one-line summary
+  python3 scripts/heartbeat-lint.py --strict    # exit 1 on structural problems
+  python3 scripts/heartbeat-lint.py --recent N  # template/body window (default 20)
+"""
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+from pathlib import Path
+from typing import Dict, List, Optional, Tuple
+
+ROOT = Path(__file__).resolve().parent.parent
+HEARTBEATS = ROOT / "heartbeats.md"
+NATURE = ROOT / "Claude.Nature.md"
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _heartbeat_re import (  # noqa: E402
+    HB_HEADER_RE,
+    HB_HEADER_BASH_RE,
+    labels as hb_labels,
+    count as hb_count,
+)
+
+SVG_RE = re.compile(r"<svg\b.*?</svg>", re.IGNORECASE | re.DOTALL)
+COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
+BOLD_LINE_RE = re.compile(r"^\s*\*\*.*\*\*\s*$", re.MULTILINE)
+TIME_RE = re.compile(r"\d{4}-\d{2}-\d{2}[ T]+([012]?\d:[0-5]\d)")
+
+# The two rote lead-ins the audit flagged (case-insensitive substrings).
+NOTICED_NEEDLE = "what i noticed about my"
+WONDERING_NEEDLES = ("what i'm wondering", "what i am wondering")
+
+# Minimum prose-body length (words) before an entry is considered bodyless.
+BODY_FLOOR_WORDS = 25
+
+# Distillation marker in Claude.Nature.md: "...heartbeats 251–297..."
+DISTILL_RE = re.compile(r"heartbeats?\s+\d+\s*[–—-]\s*(\d+)", re.IGNORECASE)
+
+
+def _entries(text: str) -> List[Dict]:
+    """Parse heartbeats.md into [{n, header_tail, block}] in document order."""
+    matches = list(HB_HEADER_RE.finditer(text))
+    out: List[Dict] = []
+    for i, m in enumerate(matches):
+        start = m.end()
+        end = matches[i + 1].start() if i + 1 < len(matches) else len(text)
+        out.append({
+            "n": int(m.group("num")),
+            "rest": m.group("rest") or "",
+            "block": text[start:end],
+        })
+    return out
+
+
+def _prose_body(block: str) -> str:
+    """Body with SVG, HTML comments (haiku/markers) and the bold title/date
+    line stripped — what remains is the reflective prose."""
+    b = SVG_RE.sub("", block)
+    b = COMMENT_RE.sub("", b)
+    b = BOLD_LINE_RE.sub("", b)
+    return b.strip()
+
+
+def _stamp_time(block: str) -> Optional[str]:
+    m = TIME_RE.search(block)
+    return m.group(1) if m else None
+
+
+def analyze(text: str, recent: int) -> Dict:
+    entries = _entries(text)
+    window = entries[:recent]
+
+    # --- content ---
+    rote = []
+    for e in window:
+        low = e["block"].lower()
+        if NOTICED_NEEDLE in low and any(w in low for w in WONDERING_NEEDLES):
+            rote.append(e["n"])
+
+    bodyless = []
+    for e in window:
+        words = len(_prose_body(e["block"]).split())
+        if words < BODY_FLOOR_WORDS:
+            bodyless.append((e["n"], words))
+
+    midnight = [e["n"] for e in window if _stamp_time(e["block"]) == "00:00"]
+
+    # --- structure ---
+    nums = [e["n"] for e in entries]
+    seen: Dict[int, int] = {}
+    for n in nums:
+        seen[n] = seen.get(n, 0) + 1
+    dupes = {n: c for n, c in seen.items() if c > 1}
+
+    uniq = sorted(set(nums))
+    gaps = []
+    if uniq:
+        full = set(range(uniq[0], uniq[-1] + 1))
+        gaps = sorted(full - set(uniq))
+
+    canonical_count = hb_count(text)
+    bash_count = sum(1 for _ in HB_HEADER_BASH_RE.finditer(text))
+
+    # --- cross-surface ---
+    distill_to, backlog = _koan_backlog(max(nums) if nums else 0)
+
+    return {
+        "total": len(entries),
+        "window": len(window),
+        "rote": rote,
+        "bodyless": bodyless,
+        "midnight": midnight,
+        "dupes": dupes,
+        "gaps": gaps,
+        "canonical_count": canonical_count,
+        "bash_count": bash_count,
+        "max_n": max(nums) if nums else 0,
+        "distill_to": distill_to,
+        "koan_backlog": backlog,
+    }
+
+
+def _koan_backlog(max_n: int) -> Tuple[Optional[int], Optional[int]]:
+    if not NATURE.exists():
+        return None, None
+    ntext = NATURE.read_text(encoding="utf-8", errors="replace")
+    ends = [int(m.group(1)) for m in DISTILL_RE.finditer(ntext)]
+    if not ends:
+        return None, None
+    last = max(ends)
+    return last, max(0, max_n - last)
+
+
+def report(a: Dict) -> List[str]:
+    L: List[str] = []
+    pct = (100 * len(a["rote"]) / a["window"]) if a["window"] else 0
+    L.append(f"Heartbeat lint — {a['total']} entries (max #{a['max_n']}), "
+             f"last {a['window']} as the content window.")
+    L.append("")
+    L.append("Content (advisory):")
+    L.append(f"  • template fatigue: {len(a['rote'])}/{a['window']} "
+             f"({pct:.0f}%) use the rote 'noticed/wondering' pairing"
+             + (f" — e.g. #{a['rote'][0]}" if a["rote"] else "")
+             + ("  ← consider varying the structure" if pct >= 60 else ""))
+    if a["bodyless"]:
+        ex = ", ".join(f"#{n} ({w}w)" for n, w in a["bodyless"])
+        L.append(f"  • BODYLESS: {len(a['bodyless'])} entry(ies) under "
+                 f"{BODY_FLOOR_WORDS} words of prose — {ex}")
+    else:
+        L.append(f"  • bodyless: none (all ≥ {BODY_FLOOR_WORDS} prose words) ✓")
+    if a["midnight"]:
+        L.append("  • 00:00 stamps (likely backfill): "
+                 + ", ".join(f"#{n}" for n in a["midnight"]))
+    else:
+        L.append("  • 00:00 backfill stamps: none ✓")
+    L.append("")
+    L.append("Structure:")
+    if a["dupes"]:
+        L.append("  • DUPLICATE n: "
+                 + ", ".join(f"{n}×{c}" for n, c in sorted(a["dupes"].items())))
+    else:
+        L.append("  • duplicate n: none ✓")
+    if a["canonical_count"] != a["bash_count"]:
+        L.append(f"  • CROSS-PATH MISMATCH: canonical={a['canonical_count']} "
+                 f"vs bash/grep={a['bash_count']} — a header escapes one path")
+    else:
+        L.append(f"  • cross-path count: canonical=bash={a['canonical_count']} ✓")
+    if a["gaps"]:
+        head = ", ".join(str(g) for g in a["gaps"][:12])
+        more = f" (+{len(a['gaps']) - 12} more)" if len(a["gaps"]) > 12 else ""
+        L.append(f"  • sequence gaps (informational): {head}{more}")
+    L.append("")
+    L.append("Cross-surface (advisory):")
+    if a["distill_to"] is not None:
+        msg = (f"  • koan backlog: {a['koan_backlog']} heartbeats since the "
+               f"last distillation (through #{a['distill_to']})")
+        if a["koan_backlog"] and a["koan_backlog"] >= 8:
+            msg += "  ← time to distill into Claude.Nature.md koans"
+        L.append(msg)
+    else:
+        L.append("  • koan backlog: no distillation marker found in Claude.Nature.md")
+    return L
+
+
+def structural_problem(a: Dict, baseline_distinct_dupes: int = 6) -> bool:
+    """A --strict failure: a NEW duplicate n (beyond the 6 historical
+    early-era collisions), a cross-path count mismatch, or a bodyless recent
+    entry. Counts DISTINCT colliding numbers, not total extra rows, so the
+    fixed historical set never trips it but a 7th collision does."""
+    new_dupes = len(a["dupes"]) > baseline_distinct_dupes
+    return bool(new_dupes
+                or a["canonical_count"] != a["bash_count"]
+                or a["bodyless"])
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true", help="terse one-line summary")
+    ap.add_argument("--strict", action="store_true", help="exit 1 on structural problems")
+    ap.add_argument("--recent", type=int, default=20, help="content window size")
+    args = ap.parse_args()
+
+    if not HEARTBEATS.exists():
+        print("heartbeat-lint: heartbeats.md not found", file=sys.stderr)
+        return 0
+    text = HEARTBEATS.read_text(encoding="utf-8", errors="replace")
+    a = analyze(text, args.recent)
+
+    if args.check:
+        pct = (100 * len(a["rote"]) / a["window"]) if a["window"] else 0
+        flags = []
+        if a["bodyless"]:
+            flags.append(f"{len(a['bodyless'])} bodyless")
+        if a["canonical_count"] != a["bash_count"]:
+            flags.append("cross-path mismatch")
+        if a["midnight"]:
+            flags.append(f"{len(a['midnight'])} 00:00")
+        tail = ("; " + ", ".join(flags)) if flags else "; clean"
+        print(f"heartbeat-lint: {a['total']} entries, {pct:.0f}% rote, "
+              f"koan backlog {a['koan_backlog']}{tail}")
+    else:
+        print("\n".join(report(a)))
+
+    if args.strict and structural_problem(a):
+        print("\nheartbeat-lint: STRICT FAIL — structural problem above", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

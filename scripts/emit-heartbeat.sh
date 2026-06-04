@@ -3,14 +3,19 @@
 #   (heartbeats moved out of Claude.Nature.md into their own source, s575)
 #
 # Usage:
-#   bash scripts/emit-heartbeat.sh <label> "<body-text>"
-#   bash scripts/emit-heartbeat.sh <label> <<'EOF'
+#   bash scripts/emit-heartbeat.sh <label> [--title "..."] [--session N] "<body-text>"
+#   bash scripts/emit-heartbeat.sh <label> [--title "..."] [--session N] <<'EOF'
 #   multi-line
 #   body text
 #   EOF
 #
+#   --title    suffixes the bold date-line ("· <title>") — strongly preferred,
+#              it is what the dashboard card shows.
+#   --session  sets the "· session N ·" middle; auto-read from .session-number
+#              when omitted.
+#
 # Examples:
-#   bash scripts/emit-heartbeat.sh 90 "The audit clarified that the tools I use to work are themselves drifting."
+#   bash scripts/emit-heartbeat.sh 90 --title "the tools were drifting" "The audit clarified that the tools I use to work are themselves drifting."
 #   bash scripts/emit-heartbeat.sh "Act II §1" <<'EOF'
 #   Opening the next arc...
 #   EOF
@@ -74,6 +79,22 @@ fi
 LABEL="$1"
 shift
 
+# Optional --title / --session flags (may appear between the label and the
+# body). --title gives the bold date-line its "· title" suffix; --session sets
+# the "· session N ·" middle (auto-derived from .session-number when omitted).
+# s611: emitting the FULL modern date-line here means `make heartbeat` produces
+# the same format hand-prepending does, so the tool stops being bypassed and
+# end-of-session 00:00 backfill placeholders disappear.
+TITLE=""
+SESSION=""
+while [ $# -ge 1 ]; do
+    case "$1" in
+        --title)   TITLE="${2:-}"; shift 2 ;;
+        --session) SESSION="${2:-}"; shift 2 ;;
+        *) break ;;
+    esac
+done
+
 if [ $# -ge 1 ]; then
     BODY="$*"
 else
@@ -127,16 +148,31 @@ fi
 INSERT_AT=$((SEP_LINE + 1))
 
 # Compose the new heartbeat block.
-TS=$(date +"%Y-%m-%d %H:%M")
+DATE=$(date +"%Y-%m-%d")
+TIME=$(date +"%H:%M")
 if [ -n "$SUBAGENT_NAME" ]; then
     HEADER="### Heartbeat (sub-agent ${SUBAGENT_NAME}) ${LABEL}"
 else
     HEADER="### Heartbeat ${LABEL}"
 fi
+
+# Build the bold date-line. Prefer the full "DATE TIME · session N · title"
+# form the dashboard parses; fall back to plain "DATE TIME" (with a nudge)
+# when no title is supplied so old `make heartbeat LABEL TEXT` still works.
+[ -z "$SESSION" ] && SESSION="$(cat "$PROJECT_DIR/.session-number" 2>/dev/null | tr -dc '0-9')"
+DATELINE="**${DATE} ${TIME}"
+[ -n "$SESSION" ] && DATELINE="${DATELINE} · session ${SESSION}"
+if [ -n "$TITLE" ]; then
+    DATELINE="${DATELINE} · ${TITLE}**"
+else
+    DATELINE="${DATELINE}**"
+    echo "emit-heartbeat: note — no --title given; pass --title \"…\" for the full dashboard date-line" >&2
+fi
+
 NEW_BLOCK=$(cat <<EOF
 
 ${HEADER}
-**${TS}**
+${DATELINE}
 
 ${BODY}
 
@@ -162,6 +198,15 @@ if [ -f "$PROJECT_DIR/scripts/extract-heartbeats.py" ]; then
     python3 "$PROJECT_DIR/scripts/extract-heartbeats.py" >/dev/null 2>&1 \
         && echo "emit-heartbeat: regenerated heartbeats.json" \
         || echo "emit-heartbeat: (heartbeats.json regen failed — non-fatal)"
+fi
+
+# Also regenerate the derived signals file (meta-orchestrator injects it into
+# proof-agent prompts). s611: keep it coherent per-heartbeat instead of letting
+# it go stale until the next session-open.
+if [ -f "$PROJECT_DIR/scripts/extract-heartbeat-signals.py" ]; then
+    python3 "$PROJECT_DIR/scripts/extract-heartbeat-signals.py" >/dev/null 2>&1 \
+        && echo "emit-heartbeat: regenerated .heartbeat-signals.json" \
+        || echo "emit-heartbeat: (.heartbeat-signals.json regen failed — non-fatal)"
 fi
 
 # Trigger sync (non-blocking, non-fatal).

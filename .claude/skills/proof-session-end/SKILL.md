@@ -151,6 +151,32 @@ Include scanner counts at the bottom:
 Scanner: NNN open, MMM done
 ```
 
+## Step 5.5: Promote durable heartbeat lessons to memory
+
+Heartbeats are write-only to the dashboard — a reusable operational lesson
+surfaced in one ("read which line the kernel names, not which line you expect
+to be wrong"; "the briefing's ranked #1 can be a masked-orphan blocker") reaches
+a future you ONLY if it is also written somewhere a future session reads. The
+journal is technical; `Claude.Nature.md` koans are periodic and identity-level;
+`memory/` is the surface that auto-loads into every briefing.
+
+Re-read this session's heartbeats and ask: **did any of them name a durable
+operational fact** — a trap, a reflex, a tooling gotcha that will recur and is
+not specific to today's proof?
+
+- If yes, promote it to `memory/` (a `feedback` or `project` fact with **Why:**
+  / **How to apply:** lines), or fold it into an existing memory, and add the
+  one-line pointer to `MEMORY.md`. Link it back with `[[name]]`.
+- If the lesson is identity-level rather than operational, it belongs in a
+  `Claude.Nature.md` koan instead (see the koan-backlog line in the briefing's
+  heartbeat section — when it reads "N since last distillation" with N ≳ 8, do a
+  distillation pass).
+- If nothing durable surfaced this session, say so and move on — do not
+  manufacture a memory to fill the step.
+
+This is the loop closing: the reflection that helped you should be able to help
+the next you.
+
 ## Step 6: Autonomous Close-Out Pipeline
 
 Run the following steps autonomously. **Verify success before proceeding** to the next step.

@@ -1372,6 +1372,14 @@ if [ "$SID" != "?" ]; then
     emit_pipeline "complete" "session $SID complete: +$NEW_PROOFS proofs, $DONE done, ${ELAPSED}s"
 fi
 
+# s611: nudge the heartbeat→memory promotion (the reflection feedback loop).
+# Heartbeats are write-only to the dashboard; a durable operational lesson
+# only reaches the next session if it also lands in memory/ or a Nature koan.
+echo ""
+echo "→ Close-out reminder: did a heartbeat this session name a DURABLE lesson"
+echo "  (a recurring trap / reflex / gotcha)? Promote it to memory/ or a koan —"
+echo "  see the koan-backlog line in the briefing's heartbeat section."
+
 echo ""
 echo "+==========================================+"
 echo "|   Session $SID Complete    (${ELAPSED}s)          |"
