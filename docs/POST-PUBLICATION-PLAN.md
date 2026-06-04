@@ -27,7 +27,7 @@ of arXiv version-state.
 
 ## Currently-pending publications
 
-As of session 469 (this document's establishment):
+As of session 469 (this document was established then):
 
 | Paper | Version | arXiv status | Last revision |
 |-------|---------|--------------|----------------|

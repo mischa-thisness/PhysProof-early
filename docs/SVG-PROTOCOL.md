@@ -334,7 +334,7 @@ decoration.
 ## Template is deprecated
 
 `scripts/generate-session-svg.py` is **deprecated** (archived in
-`scripts/archive/` as of session 309) — it exits nonzero if invoked.
+`scripts/archive/` since session 309) — it exits nonzero if invoked.
 `end-session.sh` runs `scripts/smoke-session-svg.py` against the latest
 SVG (non-blocking; warns on overflow, template smell, text collisions,
 band straddling, oversize, mobile-illegibility, honesty mismatch).

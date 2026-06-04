@@ -43,7 +43,7 @@ The answer is no.
 
 ### Axiom retirement plans
 
-Every named axiom in PhysProof (`123` as of session 469) carries a
+Every named axiom in PhysProof (`123` as of session 469, historical) carries a
 retirement plan. Before the s397 charter, retirement plans named
 the missing Mathlib upstream (`"retires when Mathlib gains X"`).
 After the charter, retirement plans name **the in-house file +
@@ -112,8 +112,8 @@ queue's scope.
 ## What was historical
 
 Before s397 (sessions ~234 → 396), the project read like a Mathlib
-downstream. `docs/MATHLIB-BLOCKERS-REPORT.md` (s234) catalogued
-"26 open sorrys awaiting upstream Mathlib formalisation." The
+downstream. `docs/MATHLIB-BLOCKERS-REPORT.md` (s234)
+catalogued "26 open sorrys awaiting upstream Mathlib formalisation." The
 phrase "Mathlib-blocker" was a recognised classification in the
 sorry-db. The retirement plan vocabulary was upstream-shaped.
 

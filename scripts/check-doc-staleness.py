@@ -69,7 +69,7 @@ PAST_TENSE_HINTS = re.compile(
     r"\b(?:added|proved|retired|landed|found|closed|saw|was|were|fixed|"
     r"shipped|opened|wrote|merged|deprecated|archived|resolved|introduced|"
     r"since|prior|historical|legacy|previous|before|retrospective|"
-    r"established|promoted|reformulated|refactored|retired|renamed|"
+    r"established|migrated|catalogued|cataloged|promoted|reformulated|refactored|retired|renamed|"
     r"replaced|began|started|completed|ran|built|created|dropped|"
     r"scaled|observed|detected|exposed|discovered|unblocked|blocked|"
     r"added in|from session|through session|across sessions|pre-arc|mid-arc|"
@@ -91,7 +91,7 @@ CURRENT_STATE_PREFIXES = re.compile(
 AUTO_STATE_OPEN = re.compile(r"<!-- AUTO-STATE:[A-Za-z0-9:_-]+ -->")
 AUTO_STATE_CLOSE = re.compile(r"<!-- /AUTO-STATE:[A-Za-z0-9:_-]+ -->")
 
-EXCLUDED_DIRS = ("docs/audit-archive/", "docs/milestones/")
+EXCLUDED_DIRS = ("docs/audit-archive/", "docs/archive/", "docs/milestones/")
 
 # Files whose first page self-declares as a historical / last-generated
 # snapshot. They have a "Generated:" header, an explicit update banner,
@@ -99,6 +99,7 @@ EXCLUDED_DIRS = ("docs/audit-archive/", "docs/milestones/")
 # appropriate per-file mechanism when we need fresh numbers.
 SELF_DECLARED_HISTORICAL = (
     "docs/MATHLIB-BLOCKERS-REPORT.md",  # has "Generated: session 234" banner
+    "docs/ARC-289-299-RETROSPECTIVE.md",  # whole-file retrospective ("Metrics at arc-close")
 )
 
 
