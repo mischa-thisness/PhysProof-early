@@ -282,7 +282,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-03T17:57:10-06:00 -->
+<!-- Last updated: 2026-06-03T19:07:40-06:00 -->
 
 ## Current Project State
 
@@ -312,13 +312,13 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       607 sessions
+       608 sessions
 
 ### Next Priority
-- **The continuous-symbol multiplication operator** `Mφ` on `L²([a,b])`, `φ` real and
-  continuous: self-adjoint, `σ(Mφ) = φ([a,b])` a real *interval* — the literal
-  `{0} ∪ [Δ,∞)` continuum the discrete diagonal operator cannot reach. The adjoint and
-  self-adjointness proved here transfer to that setting with the measure changed from
-  counting to Lebesgue.
+- **The continuous-symbol multiplication operator** `Mφ` on `L²([a,b])`, `φ` real
+  continuous: `σ(Mφ) = φ([a,b])` an interval, with *empty* point spectrum — the literal
+  `{0} ∪ [Δ,∞)` continuum. The open question (carried from s606–s607): does the
+  essential-range/closure identity, and any of the eigenstate machinery, survive the move
+  from counting to Lebesgue measure?
 - **The unbounded abstract diagonal operator** (basis-free `D_max`) — the s588→s604
-  unbounded arc, lifted off `ℓ²(ℕ)` onto a general `Hi
+  unbounded `ℓ²(ℕ)` arc lifted onto a g

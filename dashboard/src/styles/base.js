@@ -507,7 +507,7 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .left-col { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow: hidden; }
 .left-col > .journal-panel { flex: 1.4 1 0; }
 .heartbeats-panel { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; background: var(--bg1); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
-.hb-header { padding: 10px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: baseline; gap: 10px; position: sticky; top: 0; background: var(--bg1); z-index: 1; flex-shrink: 0; }
+.hb-header { padding: 10px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: baseline; gap: 10px; row-gap: 6px; flex-wrap: wrap; position: sticky; top: 0; background: var(--bg1); z-index: 1; flex-shrink: 0; }
 .hb-title { font-size: 10px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: .06em; }
 .hb-lastgen { font-size: 9px; color: var(--text3); margin-left: auto; white-space: nowrap; }
 .hb-rss { display: flex; align-items: center; align-self: center; gap: 4px; color: var(--text3); text-decoration: none; font-size: 9px; font-weight: 600; letter-spacing: .04em; transition: color .15s; flex-shrink: 0; }
@@ -547,7 +547,7 @@ body:not([data-pp-level]) .pp-lvl-undergrad { display: block; }  /* safety net i
 
 /* Level toggle control (heartbeats + journal headers) */
 .pp-lvl-ctl { display: inline-flex; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; vertical-align: middle; }
-.pp-lvl-btn { background: var(--bg2); color: var(--text3); border: none; border-right: 1px solid var(--border); font: inherit; font-size: 8.5px; letter-spacing: .02em; text-transform: lowercase; padding: 2px 6px; cursor: pointer; line-height: 1.4; }
+.pp-lvl-btn { background: var(--bg2); color: var(--text3); border: none; border-right: 1px solid var(--border); font: inherit; font-size: 9px; letter-spacing: .02em; text-transform: lowercase; padding: 2px 6px; cursor: pointer; line-height: 1.4; }
 .pp-lvl-btn:last-child { border-right: none; }
 .pp-lvl-btn:hover { color: var(--text); background: var(--bg3); }
 .pp-lvl-btn.pp-lvl-on { background: var(--accent); color: #000; font-weight: 700; }

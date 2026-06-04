@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-03T17:56:45.566444",
+  "generated": "2026-06-03T19:07:15.878427",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -18803,6 +18803,49 @@
         "star (c i) = c i",
         "mulLp_adjoint"
       ]
+    },
+    {
+      "description": "**The eigenstate equation was a clean five-rewrite chain.** `diagOnBasis_apply`,",
+      "session": 608,
+      "heading": "What worked",
+      "sorry_refs": [
+        "diagOnBasis_apply"
+      ]
+    },
+    {
+      "description": "**`Module.End.HasEigenvalue` slots in via `hasEigenvalue_of_hasEigenvector`.** The",
+      "session": 608,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Module.End.HasEigenvalue",
+        "hasEigenvalue_of_hasEigenvector"
+      ]
+    },
+    {
+      "description": "**The non-bug that cost four cycles.** The converse's coordinate extraction compiled",
+      "session": 608,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*which* declaration the kernel names, not which one I expect to be at fault.",
+      "session": 608,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**The point spectrum is the right home for \"eigenvalues,\" not the CLM spectrum.**",
+      "session": 608,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`\u03c3\u209a \u228a \u03c3` is the structural seam to the continuum.** Under counting measure the gap",
+      "session": 608,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "\u03c3\u209a \u228a \u03c3"
+      ]
     }
   ],
   "successful_strategies": [
@@ -21511,6 +21554,11 @@
       "type": "strategy",
       "context": "607",
       "description": "Objective: build mulLp adjoint = mulLp(star\u2218c) + diagOnBasis self-adjoint \u27fa c real, transported via the s606 conjugation machinery. Carry-forward next-build #2."
+    },
+    {
+      "type": "strategy",
+      "context": "session_608",
+      "description": "session 608: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -25928,10 +25976,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2653,
+    "journal_insights": 2659,
     "successful_attempts": 305,
     "failed_attempts": 36,
-    "activity_events": 63,
+    "activity_events": 64,
     "effectiveness_scored": 293
   },
   "by_module": {

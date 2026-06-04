@@ -1,20 +1,18 @@
 {
   "baseUrl": "http://localhost:8787",
-  "generatedAt": "2026-06-03T00:59:59.564Z",
+  "generatedAt": "2026-06-04T00:03:14.264Z",
   "widths": [
     360
   ],
   "routes": [
-    "/sorrys",
-    "/falsifiers",
-    "/honest-history"
+    "/"
   ],
   "results": [
     {
-      "route": "/sorrys",
+      "route": "/",
       "width": 360,
-      "url": "http://localhost:8787/sorrys",
-      "screenshot": "mobile-audit/sorrys__360.png",
+      "url": "http://localhost:8787/",
+      "screenshot": "mobile-audit/root__360.png",
       "pageErrors": [],
       "error": null,
       "viewportW": 360,
@@ -79,18 +77,52 @@
           "h": 28
         },
         {
+          "sel": "div.pp-stat.pp-stat-clickable",
+          "label": "0/0proved (breakdown)0%",
+          "w": 230,
+          "h": 22
+        },
+        {
+          "sel": "button#stats-toggle-btn.pp-stats-toggle",
+          "label": "Toggle stats",
+          "w": 48,
+          "h": 22
+        },
+        {
+          "sel": "a.welcome-card-action",
+          "label": "Watch live",
+          "w": 86,
+          "h": 26
+        },
+        {
+          "sel": "button#welcome-cmdk.welcome-card-action",
+          "label": "⌘K command palette",
+          "w": 143,
+          "h": 26
+        },
+        {
           "sel": "a",
           "label": "Open in Hypothesis ↗",
           "w": 120,
           "h": 13
         }
       ],
-      "tapTooSmallCount": 10,
+      "tapTooSmallCount": 14,
       "tinyFonts": [
         {
           "sel": "span",
           "px": 9,
           "sample": "CLAUDE.md"
+        },
+        {
+          "sel": ".graph-list-phase",
+          "px": 9,
+          "sample": "Phase 0: Primordial Computatio"
+        },
+        {
+          "sel": ".graph-list-status",
+          "px": 9,
+          "sample": "done"
         },
         {
           "sel": "a",
@@ -113,6 +145,16 @@
           "sample": "0%"
         },
         {
+          "sel": ".detail-empty",
+          "px": 10,
+          "sample": "Tap a node to see details"
+        },
+        {
+          "sel": "div",
+          "px": 10,
+          "sample": "Press / any time to search."
+        },
+        {
           "sel": ".pp-subtitle",
           "px": 11,
           "sample": "Formalizing foundational physi"
@@ -133,30 +175,30 @@
           "sample": "“it from bit”"
         },
         {
-          "sel": "span",
+          "sel": ".pp-stats-toggle",
           "px": 11,
-          "sample": "Pillar"
+          "sample": "more"
         },
         {
-          "sel": ".hyp-loading",
+          "sel": ".welcome-card-action",
           "px": 11,
-          "sample": "Click the pencil to load annot"
+          "sample": "Watch live"
         }
       ],
-      "tinyFontsCount": 11,
+      "tinyFontsCount": 17,
       "minFontPx": 9,
       "bottomTabPresent": true,
       "bottomTabH": 52,
       "hamburgerPresent": true,
-      "bodyTextLen": 845,
+      "bodyTextLen": 1721,
       "scrollH": 756,
       "blank": false,
       "scroll": {
         "docScrollable": false,
         "contentScrollable": true,
-        "contentOverflow": 322,
-        "contentClientH": 414,
-        "contentScrollH": 736,
+        "contentOverflow": 1154,
+        "contentClientH": 514,
+        "contentScrollH": 1668,
         "trapped": false,
         "traps": []
       },
@@ -165,492 +207,56 @@
           "tab": "Graph",
           "docScrollable": false,
           "contentScrollable": true,
-          "contentOverflow": 1254,
-          "contentClientH": 414,
+          "contentOverflow": 1154,
+          "contentClientH": 514,
           "contentScrollH": 1668,
           "trapped": false,
           "traps": [],
-          "screenshot": "mobile-audit/sorrys__360__graph.png"
+          "screenshot": "mobile-audit/root__360__graph.png"
         },
         {
           "tab": "Live",
           "docScrollable": false,
           "contentScrollable": false,
           "contentOverflow": 0,
-          "contentClientH": 414,
-          "contentScrollH": 414,
+          "contentClientH": 514,
+          "contentScrollH": 514,
           "trapped": false,
           "traps": [],
-          "screenshot": "mobile-audit/sorrys__360__live.png"
+          "screenshot": "mobile-audit/root__360__live.png"
         },
         {
           "tab": "Journals",
           "docScrollable": false,
           "contentScrollable": false,
           "contentOverflow": 0,
-          "contentClientH": 414,
-          "contentScrollH": 414,
+          "contentClientH": 514,
+          "contentScrollH": 514,
           "trapped": false,
           "traps": [],
-          "screenshot": "mobile-audit/sorrys__360__journals.png"
+          "screenshot": "mobile-audit/root__360__journals.png"
         },
         {
           "tab": "Heartbeats",
           "docScrollable": false,
           "contentScrollable": true,
-          "contentOverflow": 167,
-          "contentClientH": 414,
+          "contentOverflow": 67,
+          "contentClientH": 514,
           "contentScrollH": 581,
           "trapped": false,
           "traps": [],
-          "screenshot": "mobile-audit/sorrys__360__heartbeats.png"
+          "screenshot": "mobile-audit/root__360__heartbeats.png"
         },
         {
           "tab": "More",
           "docScrollable": false,
           "contentScrollable": true,
-          "contentOverflow": 167,
-          "contentClientH": 414,
+          "contentOverflow": 67,
+          "contentClientH": 514,
           "contentScrollH": 581,
           "trapped": false,
           "traps": [],
-          "screenshot": "mobile-audit/sorrys__360__more.png"
-        }
-      ]
-    },
-    {
-      "route": "/falsifiers",
-      "width": 360,
-      "url": "http://localhost:8787/falsifiers",
-      "screenshot": "mobile-audit/falsifiers__360.png",
-      "pageErrors": [],
-      "error": null,
-      "viewportW": 360,
-      "innerW": 360,
-      "docW": 360,
-      "overflowPx": 0,
-      "horizontalScroll": false,
-      "topOffenders": [],
-      "tapTooSmall": [
-        {
-          "sel": "a.skip-nav",
-          "label": "Skip to main content",
-          "w": 180,
-          "h": 36
-        },
-        {
-          "sel": "a",
-          "label": "CLAUDE.md",
-          "w": 71,
-          "h": 18
-        },
-        {
-          "sel": "a#claude-nature-link",
-          "label": "Claude.Nature",
-          "w": 95,
-          "h": 18
-        },
-        {
-          "sel": "a",
-          "label": "sr.ht",
-          "w": 33,
-          "h": 13
-        },
-        {
-          "sel": "a",
-          "label": "README",
-          "w": 39,
-          "h": 13
-        },
-        {
-          "sel": "a",
-          "label": "PhysProof",
-          "w": 103,
-          "h": 26
-        },
-        {
-          "sel": "a",
-          "label": "computational",
-          "w": 86,
-          "h": 14
-        },
-        {
-          "sel": "a",
-          "label": "The Participatory Proof",
-          "w": 128,
-          "h": 28
-        },
-        {
-          "sel": "a",
-          "label": "The In-Verse Elephant",
-          "w": 194,
-          "h": 28
-        },
-        {
-          "sel": "a",
-          "label": "Open in Hypothesis ↗",
-          "w": 120,
-          "h": 13
-        }
-      ],
-      "tapTooSmallCount": 10,
-      "tinyFonts": [
-        {
-          "sel": "span",
-          "px": 9,
-          "sample": "CLAUDE.md"
-        },
-        {
-          "sel": "a",
-          "px": 10,
-          "sample": "sr.ht"
-        },
-        {
-          "sel": ".pp-stat-label",
-          "px": 10,
-          "sample": "proved (breakdown)"
-        },
-        {
-          "sel": "span",
-          "px": 10,
-          "sample": "(breakdown)"
-        },
-        {
-          "sel": ".pp-progress-pct",
-          "px": 10,
-          "sample": "0%"
-        },
-        {
-          "sel": "div",
-          "px": 10,
-          "sample": "Pillar: yang-mills  ·  Anchors"
-        },
-        {
-          "sel": "strong",
-          "px": 10,
-          "sample": "yang-mills"
-        },
-        {
-          "sel": "code",
-          "px": 10,
-          "sample": "Validation/QCDLatticeTest.lean"
-        },
-        {
-          "sel": ".pp-subtitle",
-          "px": 11,
-          "sample": "Formalizing foundational physi"
-        },
-        {
-          "sel": "a",
-          "px": 11,
-          "sample": "computational"
-        },
-        {
-          "sel": ".strachey-dots",
-          "px": 11,
-          "sample": "···"
-        },
-        {
-          "sel": ".itfrombit-trigger",
-          "px": 11,
-          "sample": "“it from bit”"
-        },
-        {
-          "sel": "div",
-          "px": 11,
-          "sample": "would be wrong ifA lattice sim"
-        },
-        {
-          "sel": "strong",
-          "px": 11,
-          "sample": "Benchmark coverage:"
-        },
-        {
-          "sel": "span",
-          "px": 11,
-          "sample": "Annotations"
-        }
-      ],
-      "tinyFontsCount": 16,
-      "minFontPx": 9,
-      "bottomTabPresent": true,
-      "bottomTabH": 52,
-      "hamburgerPresent": true,
-      "bodyTextLen": 2534,
-      "scrollH": 756,
-      "blank": false,
-      "scroll": {
-        "docScrollable": false,
-        "contentScrollable": true,
-        "contentOverflow": 1351,
-        "contentClientH": 414,
-        "contentScrollH": 1765,
-        "trapped": false,
-        "traps": []
-      },
-      "subviews": [
-        {
-          "tab": "Graph",
-          "docScrollable": false,
-          "contentScrollable": true,
-          "contentOverflow": 1254,
-          "contentClientH": 414,
-          "contentScrollH": 1668,
-          "trapped": false,
-          "traps": [],
-          "screenshot": "mobile-audit/falsifiers__360__graph.png"
-        },
-        {
-          "tab": "Live",
-          "docScrollable": false,
-          "contentScrollable": false,
-          "contentOverflow": 0,
-          "contentClientH": 414,
-          "contentScrollH": 414,
-          "trapped": false,
-          "traps": [],
-          "screenshot": "mobile-audit/falsifiers__360__live.png"
-        },
-        {
-          "tab": "Journals",
-          "docScrollable": false,
-          "contentScrollable": false,
-          "contentOverflow": 0,
-          "contentClientH": 414,
-          "contentScrollH": 414,
-          "trapped": false,
-          "traps": [],
-          "screenshot": "mobile-audit/falsifiers__360__journals.png"
-        },
-        {
-          "tab": "Heartbeats",
-          "docScrollable": false,
-          "contentScrollable": true,
-          "contentOverflow": 167,
-          "contentClientH": 414,
-          "contentScrollH": 581,
-          "trapped": false,
-          "traps": [],
-          "screenshot": "mobile-audit/falsifiers__360__heartbeats.png"
-        },
-        {
-          "tab": "More",
-          "docScrollable": false,
-          "contentScrollable": true,
-          "contentOverflow": 167,
-          "contentClientH": 414,
-          "contentScrollH": 581,
-          "trapped": false,
-          "traps": [],
-          "screenshot": "mobile-audit/falsifiers__360__more.png"
-        }
-      ]
-    },
-    {
-      "route": "/honest-history",
-      "width": 360,
-      "url": "http://localhost:8787/honest-history",
-      "screenshot": "mobile-audit/honesthistory__360.png",
-      "pageErrors": [],
-      "error": null,
-      "viewportW": 360,
-      "innerW": 360,
-      "docW": 360,
-      "overflowPx": 0,
-      "horizontalScroll": false,
-      "topOffenders": [],
-      "tapTooSmall": [
-        {
-          "sel": "a.skip-nav",
-          "label": "Skip to main content",
-          "w": 180,
-          "h": 36
-        },
-        {
-          "sel": "a",
-          "label": "CLAUDE.md",
-          "w": 71,
-          "h": 18
-        },
-        {
-          "sel": "a#claude-nature-link",
-          "label": "Claude.Nature",
-          "w": 95,
-          "h": 18
-        },
-        {
-          "sel": "a",
-          "label": "sr.ht",
-          "w": 33,
-          "h": 13
-        },
-        {
-          "sel": "a",
-          "label": "README",
-          "w": 39,
-          "h": 13
-        },
-        {
-          "sel": "a",
-          "label": "PhysProof",
-          "w": 103,
-          "h": 26
-        },
-        {
-          "sel": "a",
-          "label": "computational",
-          "w": 86,
-          "h": 14
-        },
-        {
-          "sel": "a",
-          "label": "The Participatory Proof",
-          "w": 128,
-          "h": 28
-        },
-        {
-          "sel": "a",
-          "label": "The In-Verse Elephant",
-          "w": 194,
-          "h": 28
-        },
-        {
-          "sel": "a",
-          "label": "Open in Hypothesis ↗",
-          "w": 120,
-          "h": 13
-        }
-      ],
-      "tapTooSmallCount": 10,
-      "tinyFonts": [
-        {
-          "sel": "span",
-          "px": 9,
-          "sample": "CLAUDE.md"
-        },
-        {
-          "sel": "a",
-          "px": 10,
-          "sample": "sr.ht"
-        },
-        {
-          "sel": ".pp-stat-label",
-          "px": 10,
-          "sample": "proved (breakdown)"
-        },
-        {
-          "sel": "span",
-          "px": 10,
-          "sample": "(breakdown)"
-        },
-        {
-          "sel": ".pp-progress-pct",
-          "px": 10,
-          "sample": "0%"
-        },
-        {
-          "sel": ".pp-subtitle",
-          "px": 11,
-          "sample": "Formalizing foundational physi"
-        },
-        {
-          "sel": "a",
-          "px": 11,
-          "sample": "computational"
-        },
-        {
-          "sel": ".strachey-dots",
-          "px": 11,
-          "sample": "···"
-        },
-        {
-          "sel": ".itfrombit-trigger",
-          "px": 11,
-          "sample": "“it from bit”"
-        },
-        {
-          "sel": "span",
-          "px": 11,
-          "sample": "Annotations"
-        },
-        {
-          "sel": ".hyp-loading",
-          "px": 11,
-          "sample": "Click the pencil to load annot"
-        }
-      ],
-      "tinyFontsCount": 11,
-      "minFontPx": 9,
-      "bottomTabPresent": true,
-      "bottomTabH": 52,
-      "hamburgerPresent": true,
-      "bodyTextLen": 444,
-      "scrollH": 756,
-      "blank": false,
-      "scroll": {
-        "docScrollable": false,
-        "contentScrollable": false,
-        "contentOverflow": 0,
-        "contentClientH": 414,
-        "contentScrollH": 414,
-        "trapped": false,
-        "traps": []
-      },
-      "subviews": [
-        {
-          "tab": "Graph",
-          "docScrollable": false,
-          "contentScrollable": true,
-          "contentOverflow": 1254,
-          "contentClientH": 414,
-          "contentScrollH": 1668,
-          "trapped": false,
-          "traps": [],
-          "screenshot": "mobile-audit/honesthistory__360__graph.png"
-        },
-        {
-          "tab": "Live",
-          "docScrollable": false,
-          "contentScrollable": false,
-          "contentOverflow": 0,
-          "contentClientH": 414,
-          "contentScrollH": 414,
-          "trapped": false,
-          "traps": [],
-          "screenshot": "mobile-audit/honesthistory__360__live.png"
-        },
-        {
-          "tab": "Journals",
-          "docScrollable": false,
-          "contentScrollable": false,
-          "contentOverflow": 0,
-          "contentClientH": 414,
-          "contentScrollH": 414,
-          "trapped": false,
-          "traps": [],
-          "screenshot": "mobile-audit/honesthistory__360__journals.png"
-        },
-        {
-          "tab": "Heartbeats",
-          "docScrollable": false,
-          "contentScrollable": true,
-          "contentOverflow": 167,
-          "contentClientH": 414,
-          "contentScrollH": 581,
-          "trapped": false,
-          "traps": [],
-          "screenshot": "mobile-audit/honesthistory__360__heartbeats.png"
-        },
-        {
-          "tab": "More",
-          "docScrollable": false,
-          "contentScrollable": true,
-          "contentOverflow": 167,
-          "contentClientH": 414,
-          "contentScrollH": 581,
-          "trapped": false,
-          "traps": [],
-          "screenshot": "mobile-audit/honesthistory__360__more.png"
+          "screenshot": "mobile-audit/root__360__more.png"
         }
       ]
     }
