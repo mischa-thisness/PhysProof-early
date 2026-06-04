@@ -1,13 +1,19 @@
 # Session 612 — 2026-06-04
 
-The continuous-symbol multiplication operator on `L²(μ)`: building the **continuum**
-half of the mass-gap shape that the discrete diagonal arc structurally cannot reach.
-
-> **Parallel-session note.** Session 612 ran as two independent instances under the same
-> session number. A concurrent instance did the AWARENESS A4-definition audit (heartbeat 310,
-> commits `113623a02`…`eeb33d855`); this journal documents the *operator track* only. The two
-> touched no common code; this instance committed only its own files by name and did not run
-> `make end` (which would regenerate the shared databases the other instance owns).
+> **Session 612 ran as two independent instances under one session number** — a coincidence of
+> two parallel `make session` runs, neither aware of the other until close-out. They touched no
+> common code. This is the **unified record of both tracks**, merged after the fact:
+>
+> - **Track A — AWARENESS audit & strengthening** (metatheory): audited the AWARENESS paper's own
+>   Definition 4.1, found a bug in A4, and landed three new axiom-free modules (Independence,
+>   Separation, Empirical) plus honest paper corrections. Heartbeat 310; commits
+>   `113623a02`…`77db5cec3`.
+> - **Track B — the continuous-symbol multiplication operator** (analysis): built `mulL2` on
+>   `L²(μ)` and proved `σ(M_φ) = essRange φ` — the continuum half of the mass-gap shape. Heartbeat
+>   311; commit `d015f0fd0`.
+>
+> A nice symmetry: Track A found a bug *in the mathematics a paper states*; Track B closed a gap
+> *the discrete proof could not reach*. Same number, opposite directions.
 
 ---
 
@@ -15,59 +21,60 @@ half of the mass-gap shape that the discrete diagonal arc structurally cannot re
 
 ### 1. Goal
 
-**Target:** Build `PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean`
-— the multiplication operator `M_φ ψ = φ·ψ` on `L²(μ)`, with boundedness `‖M_φ‖ ≤ ‖φ‖_∞`
-and the spectrum `σ(M_φ) = essRange φ` — and, in doing so, resolve the open question carried
-forward from sessions 606–609: *does the `essRange = closure(range)` identity that collapses
-cleanly under counting measure survive the move to Lebesgue / non-atomic measure?*
+**Track A (AWARENESS).** Go into the AWARENESS subtree expecting engineering — wire a real benchmark
+into A4, flag witness-depth, strengthen the stubs. Outcome inverted into a *mathematical* audit: the
+real finding was in the paper's own Definition 4.1.
 
-This was the one carry-forward item named across four straight sessions (s606–s609) and then
-deferred twice for cyclic-universe work. It is the only path to the literal `{0} ∪ [Δ,∞)`
-*continuum* mass-gap shape; the discrete diagonal operator (`mulLp`, spectrum `closure(range c)`,
-a discrete set plus limit points) cannot realise an interval.
+**Track B (operator).** Build `PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean`
+— `M_φ ψ = φ·ψ` on `L²(μ)`, with `‖M_φ‖ ≤ ‖φ‖_∞` and `σ(M_φ) = essRange φ` — and resolve the open
+question carried from s606–s609: *does `essRange = closure(range)` survive non-atomic measure?*
 
-**Outcome: landed.** New module, **6 theorems + 1 def + 3 helper lemmas, zero sorry, axiom-clean**
-(`#print axioms mulL2_spectrum = [propext, Classical.choice, Quot.sound]`). Wired into the root,
-full project build clean (0 errors, 6620 declarations). The open question is answered (§ Act 2).
+**Outcome — both tracks landed.** Track A: 3 new axiom-free modules + A4 fix + paper V3, full build
+green (8587 jobs). Track B: new axiom-clean module, full build clean (0 errors), open question
+answered. Combined: **+~16 new genuine theorems, zero new sorry, all axiom-clean.**
 
 ### 2. What we proved
 
-All in `PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean` (~370 LOC):
+**Track A — `PhysProof/Foundations/Awareness/` (3 new modules, all axiom-free, `assert_pure_kernel`):**
 
-- **`mulL2_memLp`** — `φ·f ∈ L²` for `f ∈ L²` and `φ` bounded by `M` a.e. (Hölder closure, via
-  `MemLp.of_le_mul`).
-- **`mulL2 : Lp ℂ 2 μ →L[ℂ] Lp ℂ 2 μ`** — the operator, built by `LinearMap.mkContinuous`
-  mirroring the discrete `mulLp`; the discrete `lp.ext`/`funext` linearity becomes `MemLp.toLp`
-  a.e.-congruence (`toLp_add`/`toLp_const_smul`/`toLp_congr`).
-- **`mulL2_norm_le`** — `‖M_φ‖ ≤ M` (the operator-norm bound, via `mkContinuous_norm_le`).
-- **`essRange φ μ`** — the essential range, **defined in-house** (Mathlib has none):
-  `{z | ∀ ε>0, μ {x | dist (φ x) z < ε} ≠ 0}` — the support of the pushforward `φ_*μ`.
-- **`not_isUnit_of_not_bddBelow`** — the new reusable lever: an operator not bounded below is not
-  a unit. The **continuum sibling** of the discrete `notIsUnit_of_apply_eq_zero` (which needs an
-  *exact* kernel vector). Generic over any normed ℂ-space.
-- **`mulL2_spectrum_subset`** (`σ ⊆ essRange`, no finiteness) — the resolvent direction: an a.e.
-  lower bound `δ ≤ ‖φ x − z‖` makes `(z−φ)⁻¹ ∈ L^∞`, and `M_{(z−φ)⁻¹}` is a two-sided inverse of
-  `z·1 − M_φ` (`field_simp` shape from `mulLp_spectrum_subset`).
-- **`mulL2_essRange_subset_spectrum`** (`essRange ⊆ σ`, `[IsFiniteMeasure μ]`) — the
-  approximate-eigenvector direction: the normalised indicator of `{x | dist(φ x) z < k/2}` violates
-  bounded-below.
-- **`mulL2_spectrum`** — **`σ(M_φ) = essRange φ`**, the headline continuum spectral theorem.
-- **`mulL2_spectral_gap`** — the mass-gap-shape corollary: if `essRange φ` avoids the punctured ball
-  `0 < ‖z‖ < Δ`, then so does the spectrum (a gap of width `Δ` around `0`).
+- **`Independence.lean` — `awareness_conditions_independent`**: four countermodels proving A1–A4 are
+  *mutually irredundant* (no condition is implied by the other three). This is the formal backing for
+  "why exactly these four conditions" — *irredundancy*, not completeness. + `empiricallyAnchored_mono_eps`
+  / `_of_sublist` (A4 monotonicity in the tolerance and benchmark).
+- **`Separation.lean` — `isAware_underdetermines_valence`**: the paper's four negative propositions
+  (AWARENESS does not imply consciousness/sentience/…) are formalised as *silence*, not *denial* —
+  AWARENESS leaves a free valence marker *underdetermined*. + `isAware_iff_core_and_witnessed`
+  (decidable `A2 ∧ A4` core vs semi-decidable `A1 ∧ A3`) + classical `Decidable` instances.
+- **`Empirical.lean` — `physproof_A4_empirical`**: A4 verified on a *real* 9-entry PDG/CODATA
+  interval benchmark. + `rydberg_relative_agreement` (the Rydberg 1S–2S prediction agrees to
+  `5.4e-4` relative) + `physproof_isAware_empirical`.
+
+**Track B — `PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean` (~370 LOC, axiom-clean):**
+
+- **`mulL2_memLp`** — `φ·f ∈ L²` (Hölder closure via `MemLp.of_le_mul`).
+- **`mulL2 : Lp ℂ 2 μ →L[ℂ] Lp ℂ 2 μ`** — the operator (`LinearMap.mkContinuous`, the continuum
+  sibling of `mulLp`); **`mulL2_norm_le : ‖M_φ‖ ≤ M`**.
+- **`essRange φ μ`** — the essential range, **defined in-house** (Mathlib has none — 0 files):
+  `{z | ∀ ε>0, μ {x | dist (φ x) z < ε} ≠ 0}`.
+- **`not_isUnit_of_not_bddBelow`** — the new reusable lever: an operator not bounded below is not a
+  unit; the continuum sibling of `notIsUnit_of_apply_eq_zero` (needed because there is *no* exact
+  eigenvector).
+- **`mulL2_spectrum_subset`** (`σ ⊆ essRange`, no finiteness) — resolvent direction; **`mulL2_essRange_subset_spectrum`**
+  (`essRange ⊆ σ`, `[IsFiniteMeasure μ]`) — approximate-eigenvector direction.
+- **`mulL2_spectrum`** — **`σ(M_φ) = essRange φ`**, the continuum spectral theorem (first machine-checked one).
+- **`mulL2_spectral_gap`** — the `{0} ∪ [Δ,M]` band corollary: the literal continuum mass-gap shape.
 
 ### 3. What we advanced but didn't complete
 
-- **Self-adjointness (`mulL2_adjoint`, `mulL2_isSelfAdjoint`)** was designed (§6 of the build plan)
-  but left for a follow-up. It is *not needed for the real spectrum*: when `φ` is real-valued a.e.,
-  `essRange φ ⊆ ℝ` directly, so `mulL2_spectrum` already delivers a real spectrum. The adjoint is a
-  separate (mechanical, s607-style) deliverable: `M_φ† = M_{conj φ}` via `eq_adjoint_iff` +
-  `L2.inner_def` + `integral_congr_ae`.
-- **The sharp norm `‖M_φ‖ = ‖φ‖_∞`** (Reed-Simon VII.3) — only `≤` is built; the `≥` direction
-  (no Mathlib lemma exists) reuses the same approximate-eigenvector machinery and is a follow-up.
-- **The σ-finite / general-measure version of `essRange ⊆ σ`** — shipped under `[IsFiniteMeasure μ]`
-  to neutralise the level-set finiteness risk (a level set of an infinite measure may be infinite,
-  and `indicatorConstLp` needs finite measure). Finite measure covers the headline `L²([Δ,M])`
-  witness; the σ-finite extension (carve a finite positive-measure subset) is a follow-up.
+- **Track A — the stub witness.** `physproof_isAware` still holds on `physproofSystem` whose state is
+  `Unit` and whose maps return `[]`; the headline draws most content from docstrings. The conclusion
+  was tightened from "is AWARE" to "satisfies AWARENESS, a structural predicate," and `witness_level`
+  (stub|intended) is now flagged on dashboard nodes — but honestly-labelled shallowness vs. a thin
+  theorem inflating a claim remains an open judgement.
+- **Track B — self-adjointness** (`mulL2_adjoint`, `mulL2_isSelfAdjoint`) designed but deferred (not
+  needed for the real spectrum — `essRange φ ⊆ ℝ` for real `φ` already gives it). The **sharp norm**
+  `‖M_φ‖ = ‖φ‖_∞` (only `≤` built) and the **σ-finite extension** of `essRange ⊆ σ` are follow-ups;
+  the spectrum equality shipped under `[IsFiniteMeasure μ]` (covers the `L²([Δ,M])` witness).
 
 ---
 
@@ -75,91 +82,97 @@ All in `PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean` 
 
 ### 4. What worked / what didn't
 
-- **Worked: scout-then-design-then-build, with independent cross-verification.** A 4-agent
-  understand-phase workflow (3 parallel Mathlib/PhysProof scouts → 1 synthesizer) returned a
-  grep-verified build plan that matched my own independent grepping *exactly* — and the scouts'
-  corrected names (`MemLp.of_le_mul`, `eLpNorm_le_mul_eLpNorm_of_ae_le_mul`,
-  `measure_eq_zero_iff_ae_notMem`, `one_div_le_one_div_of_le`) saved real iteration. Net: the file
-  built in ~6 fix-cycles, each a one-line correction.
-- **Worked: strengthening the symbol hypothesis to `Measurable φ`** (from `AEStronglyMeasurable`).
-  This single decision removed all `.mk`-representative bridging: level sets `{x | dist(φ x) z < ε}`
-  become genuine `MeasurableSet` (needed by `indicatorConstLp`), and the resolvent `(z−φ)⁻¹` is
-  manifestly measurable (`MeasurableInv ℂ` via the `ContinuousInv₀ → MeasurableInv` instance). It is
-  the standard, mild hypothesis for a multiplication operator — every continuous symbol qualifies.
-- **Worked: `field_simp` for the two-sided-inverse algebra.** The resolvent inverse identities
-  `(z−φ)·((z−φ)⁻¹·f) = f` a.e. closed by `field_simp` directly — it absorbed the un-β-reduced
-  `(fun x => …) x` from `mulL2_coeFn` that an explicit `rw` chain choked on.
-- **Didn't work first try: explicit `rw` chains through β-redexes and `0 ≤ 0`.** The
-  approximate-eigenvector bound's off-the-level-set branch (`ψ x = 0`) needed a `simp [hz0]`
-  (not a `rw` chain ending on the unclosable `0 ≤ 0`), and the on-set bound needed a `show` to force
-  β-reduction of `(fun x => (z−φ x)·ψ x) x`.
-- **Didn't work: `inv_le_inv_of_le`** — renamed; the discrete file's `← one_div` +
-  `one_div_le_one_div_of_le` pattern is the current idiom.
+- **Track A: the honest theorem is usually the smaller one.** `isAware_underdetermines_valence` wanted
+  to be "AWARENESS does not imply consciousness" but only earned "AWARENESS is *silent* about a free
+  marker" — underdetermination, not denial. `awareness_conditions_independent` wanted "these are the
+  *right* four" but earned "none of the four is redundant" — irredundancy, not completeness. Each
+  larger claim was one `rfl` from being a lie; the discipline was naming the gap *inside* the theorem
+  statement, not in a comment beneath a stronger one.
+- **Track A: the audit became a correction of the paper.** A4 read `|predicted − measured| ≤ ε·errorBound`;
+  with `errorBound = σ` that predicate is *unsatisfiable* for a genuine prediction (the Rydberg
+  prediction misses by ~`1e11 σ`) and *tautological* for recorded constants (collapses to
+  `predicted = measured`). The honest A4 had to move to interval-membership + a relative budget. Came to
+  upgrade a stub, left having corrected the stated math.
+- **Track B: scout-then-design-then-build, cross-verified.** A 4-agent understand-phase workflow
+  (3 scouts → synthesizer) returned a grep-verified plan matching my own independent grepping; the
+  corrected names (`MemLp.of_le_mul`, `eLpNorm_le_mul_eLpNorm_of_ae_le_mul`, `measure_eq_zero_iff_ae_notMem`,
+  `one_div_le_one_div_of_le`) saved real iteration (~6 one-line fix-cycles).
+- **Track B: strengthening the hypothesis to `Measurable φ`** removed all `.mk`-representative bridging
+  — level sets become genuine `MeasurableSet`, the resolvent `(z−φ)⁻¹` is manifestly measurable
+  (`MeasurableInv ℂ` via `ContinuousInv₀ → MeasurableInv`). `field_simp` closed the two-sided-inverse
+  identities directly (absorbing the un-β-reduced `(fun x => …) x` an explicit `rw` choked on).
+- **Didn't work first try (Track B):** `rw` chains through β-redexes / ending on `0 ≤ 0` (→ `show` /
+  `simp [hz0]`); `inv_le_inv_of_le` renamed (→ `← one_div` + `one_div_le_one_div_of_le`); `push_neg`
+  and `_root_.not_imp` both deprecated (→ `Classical.not_imp`).
 
 ### 5. Proof patterns discovered (reusable)
 
-- **`not_isUnit_of_not_bddBelow`** — *spectrum membership from an approximate kernel.* When the
-  point spectrum is empty (no exact eigenvector), witness `z ∈ σ(A)` by exhibiting, for every `k>0`,
-  a unit vector `ψ` with `‖A ψ‖ < k‖ψ‖`. Proof: a unit `w` gives `‖ψ‖ ≤ ‖w⁻¹‖·‖A ψ‖` (from
-  `↑w⁻¹(↑w ψ)=ψ` + `le_opNorm`); pick `k = 1/(‖w⁻¹‖+1)` for the contradiction. This is the generic
-  upgrade of `notIsUnit_of_apply_eq_zero` and belongs in the operator-spectrum toolbox.
-- **`Measurable`-symbol discipline for measure-Lp operators.** Requiring `Measurable φ` (not just
-  `AEStronglyMeasurable`) makes every level set and every algebraic combination manifestly
-  measurable, eliminating `.mk`-bridging. Cheap, standard, removes a whole class of friction.
-- **`lp2_ext`** — conclude `g₁ = g₂` in `Lp` from `⇑g₁ =ᵐ ⇑g₂` via
-  `← sub_eq_zero` + `Lp.eq_zero_iff_ae_eq_zero` + `Lp.coeFn_sub`. The a.e. analogue of `lp.ext`.
+- **`not_isUnit_of_not_bddBelow`** (Track B) — *spectrum membership from an approximate kernel.* When
+  the point spectrum is empty, witness `z ∈ σ(A)` by exhibiting, for every `k>0`, a unit vector with
+  `‖A ψ‖ < k‖ψ‖`. The generic upgrade of `notIsUnit_of_apply_eq_zero`.
+- **`Measurable`-symbol discipline for measure-Lp operators** (Track B) — requiring `Measurable φ`
+  makes every level set and algebraic combination manifestly measurable; eliminates `.mk`-bridging.
+- **`lp2_ext`** (Track B) — `g₁ = g₂` in `Lp` from `⇑g₁ =ᵐ ⇑g₂` (via `Lp.eq_zero_iff_ae_eq_zero` +
+  `Lp.coeFn_sub`); the a.e. analogue of `lp.ext`.
+- **Name the gap *in the type*, not the comment** (Track A) — `underdetermines`/`independent` rather
+  than `does not imply`/`are the right four`. A countermodel per condition is the irredundancy witness.
 
 ### 6. Difficulty calibration
 
-| Target | Expected | Actual |
-|--------|----------|--------|
-| `mulL2` + boundedness | MEDIUM (a.e. `toLp` bookkeeping) | as expected — `← MemLp.toLp_add` + `toLp_congr` mirrored Holder.lean cleanly |
-| `mulL2_spectrum_subset` (resolvent) | MEDIUM | easier than feared — `field_simp` did the inverse algebra in one line per direction |
-| `mulL2_essRange_subset_spectrum` (approx. eigenvector) | HARD (the genuinely new lever) | as expected — the `not_isUnit_of_not_bddBelow` lemma + indicator normalisation were the real work |
-| whole module | MEDIUM-HARD, ~250–350 LOC | landed at ~370 LOC, axiom-clean, in one session |
+| Track | Target | Expected | Actual |
+|-------|--------|----------|--------|
+| A | A4 benchmark wiring | EASY (mechanical stub→real) | inverted into a *definition* audit — the math, not the code, was wrong |
+| A | independence / underdetermination | MEDIUM | as expected — the work was finding four clean countermodels |
+| B | `mulL2` + boundedness | MEDIUM (a.e. `toLp` bookkeeping) | as expected, mirrored Holder.lean |
+| B | resolvent inclusion | MEDIUM | easier — `field_simp` did the inverse algebra in one line |
+| B | approximate-eigenvector inclusion | HARD (the new lever) | as expected — the genuine new work |
 
 ### 7. Literature
 
-- **Reed & Simon, *Methods of Modern Mathematical Physics I*, §VII.3** — multiplication operators:
-  `‖M_f‖ = ‖f‖_∞`, `σ(M_f) = essRange f`. The canonical statement this module formalises.
-- **Conway, *A Course in Functional Analysis*, IX.2** — the multiplication operator as the model
-  self-adjoint operator with absolutely continuous (continuum) spectrum.
-- **[Multiplication operator — Wikipedia](https://en.wikipedia.org/wiki/Multiplication_operator)** —
-  states the essential-range spectrum with exactly the definition used here
-  (`λ ∈ essRange h ⟺ ∀ ε>0, μ(h⁻¹(B_ε(λ))) > 0`) and the resolvent `(M_f − λ)⁻¹ = M_{1/(f−λ)}`.
-- **[Decomposition of spectrum (functional analysis) — Wikipedia](https://en.wikipedia.org/wiki/Decomposition_of_spectrum_(functional_analysis))**
-  — the point/continuous/residual split; under a non-atomic measure the multiplication operator's
-  spectrum is purely continuous (no eigenvalues), which is the regime this module targets.
-- **[The Spectral Theorem (ISem 21, ch. 4)](https://www.math.uni-kiel.de/isem21/en/course/phase1/isem21-2017-11-08-chapter04)**
-  — multiplication operators as the universal model in the spectral theorem.
+**Track A.**
+- Lerchner, *The Abstraction Fallacy* (DeepMind, March 2026) — the "mapmaker" requirement that
+  AWARENESS's four conditions dissolve; the target of the paper.
+- *The Participatory Proof* (`Papers/awareness/`, April 2026, → **V3** this session) — A4 reframed to
+  interval-membership + relative budget; new independence subsection; underdetermination anchor;
+  Prop 5.5 (decidability of the core); A2-positivity honesty; conclusion reworded.
+- PDG 2024 / CODATA 2022 — the 9-entry benchmark now backing A4; Rydberg 1S–2S (Parthey et al.).
 
-No Lean formalization of the multiplication-operator spectrum exists in Mathlib (`essRange` itself
-is absent — 0 files); this is, to our knowledge, the first machine-checked `σ(M_φ) = essRange φ`.
+**Track B.**
+- Reed & Simon, *Methods of Modern Mathematical Physics I*, §VII.3 — `‖M_f‖ = ‖f‖_∞`, `σ(M_f) = essRange f`.
+- Conway, *A Course in Functional Analysis*, IX.2 — the multiplication operator as the model
+  self-adjoint operator with absolutely continuous spectrum.
+- [Multiplication operator — Wikipedia](https://en.wikipedia.org/wiki/Multiplication_operator) — the
+  essential-range spectrum with exactly the definition used here (`λ ∈ essRange h ⟺ ∀ε>0, μ(h⁻¹(B_ε(λ)))>0`)
+  and the resolvent `(M_f − λ)⁻¹ = M_{1/(f−λ)}`.
+- [Decomposition of spectrum — Wikipedia](https://en.wikipedia.org/wiki/Decomposition_of_spectrum_(functional_analysis))
+  — under a non-atomic measure the spectrum is purely continuous (no eigenvalues).
+
+No Lean formalization of either the multiplication-operator spectrum or `essRange` exists in Mathlib;
+Track B is, to our knowledge, the first machine-checked `σ(M_φ) = essRange φ`.
 
 ### 8. Formalization insights
 
-- **The essential range is the *right* invariant, and Lean forced the distinction.** The discrete
-  `mulLp` proof could write `closure (Set.range c)` and use an *exact* eigenvector because under
-  counting measure every value is an atom carrying positive mass. The moment the measure is
-  non-atomic, neither move survives: the topological range over- or under-counts, and there is no
-  eigenvector. The type system doesn't see this — but the proof obligations do. The only way to
-  close `essRange ⊆ σ` was to abandon the exact eigenvector for an approximate one, which *is* the
-  content of "the spectrum is continuous."
-- **What replaces what (the discrete→continuum dictionary):** per-index `infDist` → a.e. `essInf`
-  lower bound; exact eigenvector `lp.single` → normalised `indicatorConstLp`;
-  `notIsUnit_of_apply_eq_zero` → `not_isUnit_of_not_bddBelow`; `closure(range c)` → `essRange φ`;
-  `lp.ext`/`funext` → `lp2_ext`/`filter_upwards`. The *theorem schema* survives ("σ = the set the
-  symbol genuinely visits"); the *invariant* and the *technique* sharpen.
+- **Track A: the type can't see the witness depth, but the predicate's *satisfiability* can.** A4's
+  σ-budget typechecks and yet is unsatisfiable for a real prediction — a bug invisible to the four
+  honest-count detectors, caught only by *instantiating* the predicate on the live benchmark.
+- **Track B: the essential range is the right invariant, and Lean forced the distinction.** `closure(range c)`
+  and `essRange φ` have the *same type*; the discrete proof's exact eigenvector + `infDist` simply
+  could not discharge the obligation under a non-atomic measure. Abandoning the exact eigenvector for
+  an approximate one *is* the content of "the spectrum is continuous." The discrete→continuum
+  dictionary: `infDist → a.e. essInf`; `lp.single → indicatorConstLp`; `notIsUnit_of_apply_eq_zero →
+  not_isUnit_of_not_bddBelow`; `lp.ext → lp2_ext`; `closure(range c) → essRange φ`.
+- **Shared lesson across both tracks:** the honest move was naming the *gap* precisely — Track A in a
+  theorem statement (silence vs denial), Track B in the invariant (essential range vs range-closure).
 
 ### 9. How this connects to the mass gap
 
-The Yang-Mills mass gap is the statement that the QCD Hamiltonian's spectrum is `{0} ∪ [Δ,∞)` — a
-ground state at `0` and a *gap* before a continuum of excitations. The discrete diagonal arc
-(s588→s609) built the *discrete* half of that shape (`mulLp`, a mass gap as `0` plus an isolated
-band). This session builds the **continuum** half: a self-adjoint operator whose spectrum is a
-genuine interval, with `mulL2_spectral_gap` exhibiting the literal `{0} ∪ [Δ, M]` band — the exact
-shape the Clay problem asks for, now realised as an honest, axiom-free theorem about a worked
-operator. It is the model the unbounded YM Hamiltonian must eventually match (Charter Layer 1).
+**Track B is directly on the Yang-Mills road.** The mass gap is the statement that the QCD Hamiltonian's
+spectrum is `{0} ∪ [Δ,∞)` — a ground state and a *gap* before a continuum. The discrete diagonal arc
+(s588→s609) built the discrete half of that shape; Track B builds the **continuum** half: a worked
+self-adjoint operator whose spectrum is a genuine interval, with `mulL2_spectral_gap` exhibiting the
+literal `{0} ∪ [Δ,M]` band the discrete operator structurally cannot realise (Charter Layer 1).
+**Track A** is the project's meta-statement about itself (the AWARENESS pillar): it does not touch the
+physics target set, but keeps the self-referential claim honest at the level of the artefact.
 
 ---
 
@@ -167,30 +180,28 @@ operator. It is the model the unbounded YM Hamiltonian must eventually match (Ch
 
 ### 10. What should happen next
 
-1. **`mulL2_adjoint` + `mulL2_isSelfAdjoint`** (real `φ`) — mechanical, mirrors s607
-   (`eq_adjoint_iff` + `L2.inner_def` + `integral_congr_ae`). Completes the "model self-adjoint
-   operator" picture.
-2. **The concrete witness** `μ = volume.restrict (Set.Icc Δ M)`, `φ = Complex.ofReal` — prove
-   `essRange φ μ = {z | z.im = 0 ∧ Δ ≤ z.re ∧ z.re ≤ M}` (every subinterval has positive Lebesgue
-   measure), instantiating `mulL2_spectral_gap` into a *fully concrete* `{0}∪[Δ,M]` continuum
-   spectrum. This makes "the continuum is reachable" a closed theorem, not a hypothesis.
-3. **The sharp norm `‖M_φ‖ = ‖φ‖_∞`** — the `≥` direction via approximate eigenvectors.
-4. **σ-finite extension of `essRange ⊆ σ`** — carve a finite positive-measure subset of a level set.
+**Track B:** (1) `mulL2_adjoint` / `mulL2_isSelfAdjoint` for real `φ` (mechanical, s607-style); (2) the
+concrete `μ = volume.restrict (Icc Δ M)`, `φ = ofReal` witness proving `essRange φ = band` — turning
+"the continuum is reachable" from a hypothesis into a closed theorem; (3) the sharp `‖M_φ‖ = ‖φ‖_∞`;
+(4) σ-finite extension of `essRange ⊆ σ`; (5) `σ_point = ∅` under `[NoAtoms μ]`.
 
-*Calibration of prior predictions:* s606–s609 predicted this build at "~200 LOC, a fresh
-`AEEqFun`/`MemLp`/`essSup` build, best started with full focus." Accurate — it was ~370 LOC with
-full focus, and `essSup`/`MemLp`/indicator were exactly the load-bearing Mathlib pieces.
+**Track A:** resolve the stub-witness judgement (is honestly-labelled shallowness a feature, or a
+thin-but-true theorem inflating a claim?); the witness-depth extractor now feeds the dashboard, so the
+gap is at least visible. Consider promoting one A1–A4 condition to a richer intended witness.
+
+*Calibration:* s606–s609 predicted Track B at "~200 LOC, a fresh `AEEqFun`/`MemLp`/`essSup` build,
+best with full focus" — accurate (~370 LOC, full focus, those were the load-bearing pieces).
 
 ### 11. Open questions
 
-- **Is "dense / essential range" the right *kind* of answer to a spectral question, or a
-  dissolution?** The same shape recurred in s611 (commensurable spectra are dense). Here it is
-  cleaner: the essential range is genuinely *the* spectrum (a theorem, not a softening). But the
-  honest note stands — at finite measurement resolution, the distinction between "value attained"
-  and "value in the essential range" may be empirically empty.
-- **Does the point spectrum truly vanish under `[NoAtoms μ]`?** Believed yes (level sets are null),
-  and worth proving as a standalone `σ_point = ∅` corollary — it would make the "purely continuous"
-  claim a theorem rather than a docstring.
+- **Track B: is "the essential range" an answer or a relabeling?** It is genuinely *the* spectrum (a
+  theorem, not a softening like s611's density). Yet the honest note stands: at finite measurement
+  resolution, "is `z` exactly attained?" and "is `z` in the essential range?" may be the same question
+  — the range/essential-range gap lives precisely where measurement cannot go.
+- **Track A: is honestly-labelled shallowness enough?** Every A1–A4 holds on a `Unit`-state substrate;
+  the dashboard now flags `witness_level`, but the headline still draws most content from docstrings.
+- **Both: when does naming a gap precisely become a substitute for closing it?** Track A named silences;
+  Track B named an invariant. Both are honest. Neither is the same as the stronger thing it gestures at.
 
 ---
 
@@ -198,25 +209,37 @@ full focus, and `essSup`/`MemLp`/indicator were exactly the load-bearing Mathlib
 
 ### 12. Sorry status changes
 
-- No change to the open-sorry count (the new module is sorry-free). New genuine theorems: +6
-  theorems / +1 def / +3 lemmas, all axiom-clean.
-- `assert_no_sorry` guards on all 10 new declarations pass.
+- **No new open sorrys** (both tracks are sorry-free where they land; stub capstones untouched). Track A
+  synced `.sorry-db` (+3 nodes, open/stuck unchanged, commit `184836553`); Track B's ~10 new sorry-free
+  declarations will be picked up by the next lifecycle scan (deliberately not committed under the
+  parallel-session protocol — see below).
 
 ### 13. Session audit
 
-- `#print axioms mulL2_spectrum` / `mulL2_spectral_gap` = `[propext, Classical.choice, Quot.sound]`
-  — no Nelson, no physics axiom, no sorry.
-- Full project build: 0 errors, 6620 declarations, 6 linters, warning-free.
+- Track A: full `lake build` green (8587 jobs), lint passed; new modules `assert_pure_kernel`-guarded.
+- Track B: `#print axioms mulL2_spectrum / mulL2_spectral_gap = [propext, Classical.choice, Quot.sound]`;
+  full project build 0 errors (6620 declarations), warning-free.
+- **Parallel-session protocol:** two instances, one shared git index. Each committed *only its own
+  files by name* (`git diff --cached` verified); the operator instance did **not** run `make end`
+  (which would regenerate the shared databases the AWARENESS instance owns). The shared derived DBs are
+  reconciled by the next lifecycle run.
 
 ### 14. Files modified
 
-- **new** `PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean` (~370 LOC)
-- `PhysProof.lean` — root import added after the diagonal-operator arc.
+**Track A:** new `Foundations/Awareness/{Independence,Separation,Empirical}.lean`,
+`META/awareness-audit-s612.md`; modified `Foundations/Awareness/{Core,PhysProof}.lean`,
+`Validation/AwarenessTest.lean`, `Papers/awareness/{main.tex,index.html}` (→V3),
+`dashboard/src/assets/awareness-paper.js`, `data/experiment-benchmark.json`,
+`scripts/extract-experiment-benchmark.py`, `PhysProof.lean` (+3 imports).
+
+**Track B:** new `Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean` (~370 LOC),
+`JOURNAL/session-612.{md,svg}`; modified `PhysProof.lean` (+1 import), `heartbeats.md` (hb 311).
 
 ### 15. Activity log highlights
 
-- `discovery essRange` — Mathlib has no essential-range notion and no multiplication-operator
-  spectrum theorem; both genuinely new in-house.
-- `proved mulL2_spectrum` — σ(M_φ) = essRange φ, axiom-clean.
-- `insight open-question-resolved` — `essRange = closure(range)` does not survive non-atomic measure.
-- `pattern not_isUnit_of_not_bddBelow` — the approximate-kernel ⇒ not-unit lever.
+- Track A: `113623a02` AWARENESS audit + strengthening (independence, underdetermination, real A4);
+  heartbeat 310 — "the audit that found a bug in the definition."
+- Track B: `discovery essRange` (no Mathlib essRange / no mult-op spectrum) · `proved mulL2_spectrum` ·
+  `insight open-question-resolved` (essRange ≠ closure(range) under non-atomic μ) ·
+  `pattern not_isUnit_of_not_bddBelow` · `milestone ContinuousMultiplicationOnL2`; heartbeat 311 —
+  "the value the measure cannot see."
