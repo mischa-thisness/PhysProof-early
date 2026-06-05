@@ -178,6 +178,50 @@ theorem eLpNorm_indicator_normGt_tendsto_zero {φ : α → ℂ} (hφ : Measurabl
     (ENNReal.continuous_rpow_const.tendsto 0).comp hlin
   rwa [ENNReal.zero_rpow_of_pos (by norm_num)] at hcomp
 
+open Filter Topology in
+/-- **The domain of the unbounded multiplication operator is dense in `L²(μ)`.** The headline of
+charter Layer 1's domain stage: `D_φ` is dense, so `f ↦ φ · f` is densely defined. Witnessed by the
+bounded-symbol truncations `f · 1_{‖φ‖≤n}` — each in `D_φ` (`mem_unbdMulDomain_of_ae_le_mul`) and
+converging to `f` in `L²` (`eLpNorm_indicator_normGt_tendsto_zero`: the complement tail vanishes).
+The truncation `Lp` witnesses are taken *opaquely* (`choose`) so the heavy `MemLp.indicator…toLp`
+term is never unified — dodging the elaborator `whnf` cost. -/
+theorem unbdMulDomain_dense {φ : α → ℂ} (hφ : Measurable φ) :
+    Dense (↑(unbdMulDomain (μ := μ) φ) : Set (Lp ℂ 2 μ)) := by
+  intro f
+  rw [mem_closure_iff_seq_limit]
+  have hex : ∀ n : ℕ, ∃ g : Lp ℂ 2 μ,
+      (g : α → ℂ) =ᵐ[μ] {x | ‖φ x‖ ≤ (n : ℝ)}.indicator (f : α → ℂ) := fun n =>
+    ⟨(MemLp.indicator (measurableSet_normLe hφ (n : ℝ)) (Lp.memLp f)).toLp
+        ({x | ‖φ x‖ ≤ (n : ℝ)}.indicator (f : α → ℂ)), MemLp.coeFn_toLp _⟩
+  choose g hgcoe using hex
+  have hgmem : ∀ n, g n ∈ unbdMulDomain (μ := μ) φ := by
+    intro n
+    refine mem_unbdMulDomain_of_ae_le_mul (C := (n : ℝ)) hφ (g n) ?_
+    filter_upwards [hgcoe n] with x hx
+    rw [hx]
+    by_cases hxS : x ∈ {x | ‖φ x‖ ≤ (n : ℝ)}
+    · rw [Set.indicator_of_mem hxS, norm_mul]
+      exact mul_le_mul_of_nonneg_right hxS (norm_nonneg _)
+    · rw [Set.indicator_of_notMem hxS, mul_zero, norm_zero, mul_zero]
+  refine ⟨g, fun n => hgmem n, ?_⟩
+  rw [Lp.tendsto_Lp_iff_tendsto_eLpNorm' g f]
+  have hcongr : (fun n : ℕ => eLpNorm (⇑(g n) - ⇑f) 2 μ)
+      = fun n : ℕ => eLpNorm ({x | (n : ℝ) < ‖φ x‖}.indicator (f : α → ℂ)) 2 μ := by
+    funext n
+    have hae : (⇑(g n) - ⇑f) =ᵐ[μ] -({x | (n : ℝ) < ‖φ x‖}.indicator (f : α → ℂ)) := by
+      filter_upwards [hgcoe n] with x hx
+      simp only [Pi.sub_apply, Pi.neg_apply, hx]
+      by_cases hxS : x ∈ {x | ‖φ x‖ ≤ (n : ℝ)}
+      · rw [Set.indicator_of_mem hxS,
+          Set.indicator_of_notMem (by simp only [Set.mem_setOf_eq, not_lt]; exact hxS)]
+        ring
+      · rw [Set.indicator_of_notMem hxS,
+          Set.indicator_of_mem (by simp only [Set.mem_setOf_eq]; exact not_le.mp hxS)]
+        ring
+    rw [eLpNorm_congr_ae hae, eLpNorm_neg]
+  rw [hcongr]
+  exact eLpNorm_indicator_normGt_tendsto_zero hφ (Lp.memLp f)
+
 #check @unbdMulDomain
 #check @mem_unbdMulDomain
 #check @unbdMulDomain_eq_top_of_aebdd
@@ -186,6 +230,7 @@ theorem eLpNorm_indicator_normGt_tendsto_zero {φ : α → ℂ} (hφ : Measurabl
 #check @measurableSet_normLe
 #check @truncIndicator_tendsto
 #check @eLpNorm_indicator_normGt_tendsto_zero
+#check @unbdMulDomain_dense
 
 end UnboundedOperator
 
@@ -202,5 +247,6 @@ assert_no_sorry UnboundedOperator.mem_unbdMulDomain_of_ae_le_mul
 assert_no_sorry UnboundedOperator.measurableSet_normLe
 assert_no_sorry UnboundedOperator.truncIndicator_tendsto
 assert_no_sorry UnboundedOperator.eLpNorm_indicator_normGt_tendsto_zero
+assert_no_sorry UnboundedOperator.unbdMulDomain_dense
 end PhysProof
 -- ============================================================

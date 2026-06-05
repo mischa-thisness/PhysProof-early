@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace,Menlo,monospace">
+  <defs>
+    <linearGradient id="bg625" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a0e16"/><stop offset="1" stop-color="#0d1322"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg625)"/>
+  <text x="30" y="34" fill="#e5e7eb" font-size="17" font-weight="bold">The tail vanishes — D_&#966; density's hard half, committed and landed</text>
+  <text x="30" y="68" fill="#64748b" font-size="12">session 625 · T&#8345; = {n &lt; ‖&#966;‖} &#8595; &#8709; &#8658; eLpNorm(T&#8345;&#183;1 g) &#8594; 0 in L&#178; · the convergence half of "D_&#966; is dense"</text>
+
+  <!-- convergence plot: eLpNorm(Tₙ.indicator g) descending to 0 -->
+  <line x1="70" y1="210" x2="330" y2="210" stroke="#334155" stroke-width="1"/>
+  <line x1="70" y1="96" x2="70" y2="210" stroke="#334155" stroke-width="1"/>
+  <text x="40" y="104" fill="#475569" font-size="9">‖&#183;‖</text>
+  <text x="318" y="222" fill="#475569" font-size="9">n</text>
+  <!-- dominating level ‖g‖ -->
+  <line x1="70" y1="112" x2="330" y2="112" stroke="#f472b6" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="276" y="108" fill="#f472b6" font-size="9">‖g‖_L&#178; (dom.)</text>
+  <!-- descending tail values to 0 -->
+  <circle cx="92" cy="120" r="3.5" fill="#2dd4bf"/>
+  <circle cx="128" cy="142" r="3.5" fill="#2dd4bf"/>
+  <circle cx="168" cy="166" r="3.5" fill="#2dd4bf"/>
+  <circle cx="212" cy="186" r="3.5" fill="#2dd4bf"/>
+  <circle cx="260" cy="200" r="3.5" fill="#2dd4bf"/>
+  <circle cx="308" cy="207" r="3.5" fill="#2dd4bf"/>
+  <path d="M92,120 Q160,150 212,186 T308,207" fill="none" stroke="#2dd4bf" stroke-width="1.4" opacity="0.7"/>
+  <text x="180" y="206" fill="#5eead4" font-size="9">&#8594; 0</text>
+  <!-- shrinking tails inset -->
+  <text x="92" y="252" fill="#94a3b8" font-size="9">T&#8321; &#8839; T&#8322; &#8839; T&#8323; &#8230; , &#8898; T&#8345; = &#8709;</text>
+
+  <!-- proof pipeline (text, no boxes) -->
+  <text x="430" y="104" fill="#94a3b8" font-size="11">the proof chain (in &#8477;&#8805;0&#8734;)</text>
+  <text x="436" y="130" fill="#cbd5e1" font-size="11">&#9312; eLpNorm = (&#8747;&#8315; ‖&#183;‖&#8337;&#178;)^&#189;</text>
+  <text x="436" y="156" fill="#cbd5e1" font-size="11">&#9313; &#8595; dominated convergence (DCT)</text>
+  <text x="436" y="182" fill="#93c5fd" font-size="11">&#9314; x &#8614; x^&#189; cont. at 0 &#8658; &#8594; 0</text>
+
+  <!-- status -->
+  <text x="676" y="104" fill="#94a3b8" font-size="11">D_&#966; dense</text>
+  <text x="682" y="128" fill="#a7f3d0" font-size="10">&#10003; membership (s622)</text>
+  <text x="682" y="148" fill="#a7f3d0" font-size="10">&#10003; ptwise conv. (s623)</text>
+  <text x="682" y="168" fill="#a7f3d0" font-size="10">&#10003; L&#178; conv. (s625)</text>
+  <text x="682" y="188" fill="#64748b" font-size="10">&#9633; witness assembly</text>
+
+  <text x="30" y="294" fill="#475569" font-size="11">Heartbeat 321 warned against always taking the reachable lemma; this hour took the one that mattered — the hard analytic core — and it closed.</text>
+</svg>
