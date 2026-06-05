@@ -59,6 +59,7 @@ import PhysProof.Validation.QuantumGravity.GravitonDispersionTest
 import PhysProof.Validation.ParticlePhysics.CHSHLoopholeFreeTest
 import PhysProof.Validation.CosmologyGravity.PrecisionGRTest
 import PhysProof.Validation.CosmologyGravity.ClassicalAndPTATest
+import PhysProof.Validation.CosmologyGravity.NeutronInterferometryTest
 import PhysProof.Validation.CondensedMatter.CondensedMatterBenchmarksTest
 import PhysProof.Validation.CondensedMatter.GrapheneQHETest
 import PhysProof.Validation.InformationTheoryBenchmarksTest

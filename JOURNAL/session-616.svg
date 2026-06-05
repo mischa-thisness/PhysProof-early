@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace,Menlo,monospace">
+  <defs>
+    <linearGradient id="bg616" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a0e16"/><stop offset="1" stop-color="#0d1322"/>
+    </linearGradient>
+    <linearGradient id="band616" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg616)"/>
+  <text x="30" y="34" fill="#e5e7eb" font-size="17" font-weight="bold">Two spectra, one theory — the continuum operator, completed</text>
+  <text x="30" y="68" fill="#64748b" font-size="12">session 616 · ‖M_&#966;‖ = ‖&#966;‖_&#8734; assembled · M_&#966; on L&#178;(&#956;) now a fully-characterised bounded self-adjoint observable</text>
+
+  <!-- discrete ladder (s607) -->
+  <text x="70" y="100" fill="#94a3b8" font-size="11">discrete (s607)</text>
+  <line x1="92" y1="118" x2="92" y2="210" stroke="#334155" stroke-width="1"/>
+  <circle cx="92" cy="206" r="5" fill="#fbbf24"/>
+  <line x1="80" y1="186" x2="104" y2="186" stroke="#7dd3fc" stroke-width="2.5"/>
+  <line x1="80" y1="168" x2="104" y2="168" stroke="#7dd3fc" stroke-width="2.5"/>
+  <line x1="80" y1="152" x2="104" y2="152" stroke="#7dd3fc" stroke-width="2.5"/>
+  <line x1="80" y1="138" x2="104" y2="138" stroke="#7dd3fc" stroke-width="2.5"/>
+  <line x1="80" y1="128" x2="104" y2="128" stroke="#7dd3fc" stroke-width="2.5"/>
+  <text x="60" y="222" fill="#64748b" font-size="9">&#963; = closure(range c)</text>
+
+  <!-- bridge -->
+  <path d="M118,170 C150,170 150,170 182,170" fill="none" stroke="#475569" stroke-width="1" stroke-dasharray="3 3"/>
+  <polygon points="184,170 176,166 176,174" fill="#475569"/>
+  <text x="120" y="160" fill="#475569" font-size="9">counting &#8594; &#956;</text>
+
+  <!-- continuum band (s614-616) -->
+  <text x="200" y="100" fill="#94a3b8" font-size="11">continuum (s614&#8211;616)</text>
+  <line x1="200" y1="206" x2="430" y2="206" stroke="#334155" stroke-width="1"/>
+  <circle cx="208" cy="206" r="6" fill="#fbbf24"/>
+  <line x1="214" y1="206" x2="280" y2="206" stroke="#7f1d1d" stroke-width="2" stroke-dasharray="2 4"/>
+  <rect x="280" y="198" width="150" height="16" rx="3" fill="url(#band616)"/>
+  <text x="232" y="186" fill="#ef4444" font-size="9">gap &#916;</text>
+  <text x="276" y="222" fill="#2dd4bf" font-size="9">&#916;</text>
+  <text x="422" y="222" fill="#3b82f6" font-size="9">M = ‖M_&#966;‖</text>
+  <text x="210" y="124" fill="#93c5fd" font-size="9">&#963; = essRange &#966;  ({0} &#8746; [&#916;,M])</text>
+
+  <!-- the seven locked properties -->
+  <text x="560" y="98" fill="#94a3b8" font-size="11">M_&#966; — fully characterised</text>
+  <text x="566" y="118" fill="#cbd5e1" font-size="11">&#10003; bounded operator  ‖·‖ &#8804; M</text>
+  <text x="566" y="136" fill="#cbd5e1" font-size="11">&#10003; sharp norm  ‖M_&#966;‖ = ‖&#966;‖_&#8734;</text>
+  <text x="566" y="154" fill="#cbd5e1" font-size="11">&#10003; spectrum  &#963; = essRange &#966;</text>
+  <text x="566" y="172" fill="#cbd5e1" font-size="11">&#10003; mass-gap band  {0} &#8746; [&#916;, M]</text>
+  <text x="566" y="190" fill="#cbd5e1" font-size="11">&#10003; adjoint  (M_&#966;)&#8224; = M_&#966;&#772;</text>
+  <text x="566" y="208" fill="#cbd5e1" font-size="11">&#10003; self-adjoint &amp; real &#963;  (real &#966;)</text>
+
+  <text x="30" y="294" fill="#475569" font-size="11">The discrete energy ladder and the continuous band are now the same theory under one measure — a bit-indexed Hamiltonian and its continuum limit, both proved self-adjoint, axiom-clean.</text>
+</svg>

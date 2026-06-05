@@ -2,28 +2,28 @@
   "$schema": "PhysProof Experiment Benchmark v1.0",
   "description": "Formalized experimental physics measurements for proof assistant validation. Each experiment is encoded as a Lean 4 definition with full citation metadata (DOI, reference, lab). Extracted from PhysProof's Validation/ directory.",
   "project": "PhysProof (https://git.sr.ht/~thisness/PhysProof)",
-  "generated": "2026-06-05T02:31:15.069919+00:00",
+  "generated": "2026-06-05T05:29:45.479172+00:00",
   "stats": {
-    "total_experiments": 211,
-    "total_files": 60,
+    "total_experiments": 212,
+    "total_files": 61,
     "domains": {
       "condensed_matter": 27,
-      "cosmology_gravity": 28,
+      "cosmology_gravity": 29,
       "information_theory": 31,
       "other": 2,
       "particle_physics": 66,
       "quantum_gravity": 34,
       "quantum_info": 23
     },
-    "pass_count": 209,
+    "pass_count": 210,
     "fail_count": 2,
-    "pass_rate": 0.9905,
-    "sorry_free_files": 60,
-    "sorry_free_experiments": 211,
+    "pass_rate": 0.9906,
+    "sorry_free_files": 61,
+    "sorry_free_experiments": 212,
     "sorry_free_rate": 1.0,
-    "with_doi": 204,
-    "doi_rate": 0.9668,
-    "unique_labs": 125,
+    "with_doi": 205,
+    "doi_rate": 0.967,
+    "unique_labs": 126,
     "top_labs": [
       {
         "lab": "PDG",
@@ -68,7 +68,7 @@
         "count": 5
       }
     ],
-    "avg_per_file": 3.52,
+    "avg_per_file": 3.48,
     "year_min": 1929,
     "year_max": 2026,
     "year_span": 97,
@@ -79,14 +79,14 @@
       "1960": 8,
       "1970": 8,
       "1980": 13,
-      "1990": 11,
+      "1990": 12,
       "2000": 32,
       "2010": 57,
       "2020": 78
     },
     "phases": {
       "1": 7,
-      "10": 134,
+      "10": 135,
       "3": 24,
       "4": 46
     }
@@ -1301,6 +1301,28 @@
       "phase": 3,
       "witness_level": "stub",
       "source_path": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean"
+    },
+    {
+      "name": "cow_neutron_gravitational_phase_ratio",
+      "display_name": "COW neutron gravitational phase: measured/predicted (Littrell 1997)",
+      "lean_def": "cow_neutron_phase_ratio",
+      "value": 0.992,
+      "uncertainty": 0.001,
+      "unit": "dimensionless (measured / EP-predicted phase)",
+      "theory_bound": "[0.98, 1.02]",
+      "theory_bound_name": "weak equivalence principle (ratio = 1) at the ~1% systematic level",
+      "pass": true,
+      "reference": "Littrell, Allman, Werner, Phys. Rev. A 56, 1767 (1997)",
+      "doi": "10.1103/PhysRevA.56.1767",
+      "year": 1997,
+      "lab": "University of Missouri neutron interferometer (COW geometry)",
+      "source_file": "NeutronInterferometryTest.lean",
+      "domain": "cosmology_gravity",
+      "sorry_free": true,
+      "dashboard_id": "neutron_interferometry_test",
+      "phase": 10,
+      "witness_level": "stub",
+      "source_path": "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean"
     },
     {
       "name": "ppn_gamma",

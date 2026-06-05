@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-04T23:07:41.755383",
+  "generated": "2026-06-04T23:30:17.240069",
   "stats": {
     "total": 13,
     "total_sorry_tokens": 13,
@@ -46672,6 +46672,43 @@
         {
           "title": "Abbott et al. (LIGO/Virgo) 2017: GW170817 \u2014 observation of gravitational waves from a binary neutron star inspiral",
           "url": "https://doi.org/10.1103/PhysRevLett.119.161101",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean",
+      "id": "neutron_interferometry_test",
+      "label": "Neutron Interferometry \u2014 Gravitational Quantum Phase (COW)",
+      "domain": "cosmology_gravity",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "measurement",
+        "consistency",
+        "testable_prediction"
+      ],
+      "desc": "The Colella-Overhauser-Werner (COW) experiment measures the gravitationally induced quantum-mechanical phase shift of a neutron split across two paths at different heights in Earth's field \u2014 a weak-equivalence-principle test in the quantum regime. The precise Littrell-Allman-Werner (1997) two-wavelength measurement pins the measured/calculated phase ratio to ~1 part in 1000.",
+      "relevance": "COW (1975) was the first laboratory demonstration that gravity acts on the quantum phase of a massive particle: the neutron wavefunction accrues a phase \u0394\u03c6 = 2\u03c0 m\u00b2gA \u03bb sin\u03b8 / h\u00b2 over the interferometer's enclosed area A, the only standard observable in which Newton's constant G (via g) and Planck's constant h appear together. It tests that the inertial mass in the kinetic term and the gravitational mass in the potential are equal (the weak equivalence principle) for a quantum object. The Littrell et al. (1997) precision measurement found measured and dynamical-diffraction-corrected theory agree to ~0.8%, a long-standing residual now attributed to slight crystal misalignments rather than any equivalence-principle violation. Domain cosmology_gravity gains 1 benchmark.",
+      "diffRationale": "One Measurement structure (the dimensionless measured/predicted phase ratio) + one TestablePrediction instance + one consistency theorem (closed by consistentWith_Icc_iff + norm_num) + one falsifier theorem ruling out a \u22655% equivalence-principle deficit. No sorrys, no axiom dependencies beyond the kernel.",
+      "ref": "Colella, Overhauser, Werner (1975); Littrell, Allman, Werner (1997)",
+      "url": "https://doi.org/10.1103/PhysRevA.56.1767",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Colella, Overhauser, Werner 1975: Observation of Gravitationally Induced Quantum Interference",
+          "url": "https://doi.org/10.1103/PhysRevLett.34.1472",
+          "type": "paper"
+        },
+        {
+          "title": "Littrell, Allman, Werner 1997: Two-wavelength-difference measurement of gravitationally induced quantum interference phases",
+          "url": "https://doi.org/10.1103/PhysRevA.56.1767",
           "type": "paper"
         }
       ],
