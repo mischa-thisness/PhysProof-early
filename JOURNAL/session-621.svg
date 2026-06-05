@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace,Menlo,monospace">
+  <defs>
+    <linearGradient id="bg621" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a0e16"/><stop offset="1" stop-color="#0d1322"/>
+    </linearGradient>
+    <linearGradient id="dom621" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#155e54"/><stop offset="1" stop-color="#1e3a8a"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg621)"/>
+  <text x="30" y="34" fill="#e5e7eb" font-size="17" font-weight="bold">Where an unbounded operator lives — the domain D_&#966;</text>
+  <text x="30" y="68" fill="#64748b" font-size="12">session 621 · D_&#966; = {f | &#966;&#183;f &#8712; L&#178;} is a subspace of L&#178;(&#956;); = &#8868; iff &#966; bounded · charter-#1 begun (unbounded M_&#966;)</text>
+
+  <!-- L²(μ) as the whole space, D_φ a dense proper subspace inside -->
+  <rect x="58" y="96" width="250" height="116" rx="10" fill="none" stroke="#334155" stroke-width="1.4"/>
+  <text x="64" y="110" fill="#64748b" font-size="10">L&#178;(&#956;)</text>
+  <rect x="84" y="126" width="150" height="74" rx="8" fill="url(#dom621)" opacity="0.45" stroke="#5eead4" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <text x="118" y="166" fill="#a7f3d0" font-size="11">D_&#966;  (dense)</text>
+  <!-- f in D_φ → φ·f stays; f outside → escapes -->
+  <circle cx="150" cy="186" r="3" fill="#7dd3fc"/><text x="118" y="195" fill="#7dd3fc" font-size="8">f &#8712; D_&#966; &#8658; &#966;f &#8712; L&#178;</text>
+  <circle cx="276" cy="180" r="3" fill="#f472b6"/><text x="246" y="172" fill="#f472b6" font-size="8">&#966;f escapes L&#178;</text>
+
+  <!-- unbounded symbol φ growing -->
+  <text x="340" y="110" fill="#94a3b8" font-size="10">&#966; unbounded</text>
+  <line x1="350" y1="205" x2="350" y2="120" stroke="#334155" stroke-width="1"/>
+  <line x1="350" y1="205" x2="455" y2="205" stroke="#334155" stroke-width="1"/>
+  <path d="M352,200 Q420,200 448,124" fill="none" stroke="#fbbf24" stroke-width="2"/>
+  <text x="396" y="150" fill="#fbbf24" font-size="9">‖&#966;‖ &#8594; &#8734;</text>
+  <text x="346" y="225" fill="#475569" font-size="8">bounded &#966; &#8658; D_&#966; = &#8868;</text>
+
+  <!-- construction ladder -->
+  <text x="520" y="100" fill="#94a3b8" font-size="11">the unbounded spectral theorem (charter-#1)</text>
+  <text x="528" y="124" fill="#a7f3d0" font-size="11">&#10003; domain D_&#966; is a subspace   (s621)</text>
+  <text x="528" y="146" fill="#64748b" font-size="11">&#9633; density   (truncation f&#183;1_{‖&#966;‖&#8804;n})</text>
+  <text x="528" y="168" fill="#64748b" font-size="11">&#9633; closability</text>
+  <text x="528" y="190" fill="#64748b" font-size="11">&#9633; self-adjoint (real &#966;)</text>
+  <text x="528" y="212" fill="#64748b" font-size="11">&#9633; spectrum</text>
+
+  <text x="30" y="294" fill="#475569" font-size="11">An unbounded operator's first formal object is not the map but the subspace it can act on — and proving D_&#966; recovers all of L&#178; exactly when &#966; is bounded certifies the unbounded definition against the bounded one.</text>
+</svg>

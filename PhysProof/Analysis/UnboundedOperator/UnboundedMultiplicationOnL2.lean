@@ -75,9 +75,32 @@ theorem unbdMulDomain_eq_top_of_aebdd {φ : α → ℂ} (hφ : Measurable φ)
   intro f _
   exact mulL2_memLp hφ hM f
 
+/-- **The domain depends only on the a.e. class of the symbol** — `φ =ᵐ ψ ⇒ D_φ = D_ψ`. The
+unbounded multiplication operator is, like its bounded sibling, a function of the `L^∞`-class of
+`φ`, not the pointwise representative; this is the well-definedness the eventual operator needs. -/
+theorem unbdMulDomain_congr {φ ψ : α → ℂ} (hφψ : φ =ᵐ[μ] ψ) :
+    unbdMulDomain (μ := μ) φ = unbdMulDomain (μ := μ) ψ := by
+  ext f
+  simp only [mem_unbdMulDomain]
+  apply memLp_congr_ae
+  filter_upwards [hφψ] with x hx
+  rw [hx]
+
+/-- **Membership criterion** — `g ∈ D_φ` whenever the product `φ · g` is a.e. dominated by a
+multiple of `g` (`‖φ·g‖ ≤ C‖g‖`). The workhorse for the density argument: a truncation `g` on
+which `‖φ x‖ ≤ C` (so `‖φ·g‖ ≤ C‖g‖` everywhere, since off `g`'s support both sides vanish) lands
+in the domain automatically. The membership half of "`D_φ` is dense" (charter Layer 1). -/
+theorem mem_unbdMulDomain_of_ae_le_mul {φ : α → ℂ} (hφ : Measurable φ) (g : Lp ℂ 2 μ) {C : ℝ}
+    (h : ∀ᵐ x ∂μ, ‖φ x * (g : α → ℂ) x‖ ≤ C * ‖(g : α → ℂ) x‖) :
+    g ∈ unbdMulDomain (μ := μ) φ := by
+  rw [mem_unbdMulDomain]
+  exact MemLp.of_le_mul (Lp.memLp g) (hφ.aestronglyMeasurable.mul (Lp.aestronglyMeasurable g)) h
+
 #check @unbdMulDomain
 #check @mem_unbdMulDomain
 #check @unbdMulDomain_eq_top_of_aebdd
+#check @unbdMulDomain_congr
+#check @mem_unbdMulDomain_of_ae_le_mul
 
 end UnboundedOperator
 
@@ -89,5 +112,7 @@ end PhysProof
 namespace PhysProof
 assert_no_sorry UnboundedOperator.unbdMulDomain
 assert_no_sorry UnboundedOperator.unbdMulDomain_eq_top_of_aebdd
+assert_no_sorry UnboundedOperator.unbdMulDomain_congr
+assert_no_sorry UnboundedOperator.mem_unbdMulDomain_of_ae_le_mul
 end PhysProof
 -- ============================================================
