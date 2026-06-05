@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace,Menlo,monospace">
+  <defs>
+    <linearGradient id="bg620" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a0e16"/><stop offset="1" stop-color="#0d1322"/>
+    </linearGradient>
+    <radialGradient id="ess620" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#155e54"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg620)"/>
+  <text x="30" y="34" fill="#e5e7eb" font-size="17" font-weight="bold">The spectrum is closed — and the closedness lives in the symbol</text>
+  <text x="30" y="68" fill="#64748b" font-size="12">session 620 · essRange &#966; is closed (any &#966;, any &#956;) &#8658; &#963;(M_&#966;) closed · complement open by shrinking the null ball</text>
+
+  <!-- complex plane with essRange (closed) and the openness argument -->
+  <text x="60" y="100" fill="#94a3b8" font-size="11">&#8450;:  z &#8713; essRange &#8658; a whole &#949;/2-ball misses it</text>
+  <line x1="70" y1="170" x2="330" y2="170" stroke="#334155" stroke-width="1"/>
+  <line x1="150" y1="110" x2="150" y2="215" stroke="#334155" stroke-width="1"/>
+  <!-- essRange closed region -->
+  <ellipse cx="150" cy="172" rx="62" ry="22" fill="url(#ess620)" stroke="#5eead4" stroke-width="1.5"/>
+  <text x="120" y="176" fill="#0a1f1c" font-size="10" font-weight="bold">essRange</text>
+  <!-- z outside, with epsilon-ball (null) -->
+  <circle cx="290" cy="128" r="38" fill="none" stroke="#f472b6" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <circle cx="290" cy="128" r="3" fill="#f472b6"/><text x="296" y="124" fill="#f472b6" font-size="10">z</text>
+  <text x="332" y="132" fill="#f472b6" font-size="9">&#956;{‖&#966;&#8722;z‖&lt;&#949;}=0</text>
+  <!-- z' within eps/2, smaller ball still null -->
+  <circle cx="278" cy="140" r="19" fill="none" stroke="#a78bfa" stroke-width="1.1" stroke-dasharray="3 3"/>
+  <circle cx="278" cy="140" r="3" fill="#a78bfa"/><text x="262" y="158" fill="#a78bfa" font-size="10">z'</text>
+  <text x="120" y="208" fill="#a78bfa" font-size="9">z' within &#949;/2 &#8658; &#949;/2-ball &#8838; &#949;-ball &#8658; null &#8658; z' &#8713; essRange</text>
+
+  <!-- the mass-gap set: closed, with an open hole -->
+  <text x="470" y="100" fill="#94a3b8" font-size="11">a gap is an open hole in a closed set</text>
+  <line x1="470" y1="170" x2="760" y2="170" stroke="#334155" stroke-width="1"/>
+  <!-- ground state 0 (closed point) -->
+  <circle cx="486" cy="170" r="5.5" fill="#fbbf24"/>
+  <text x="480" y="192" fill="#fbbf24" font-size="10">0</text>
+  <!-- open gap (0, Δ) -->
+  <line x1="494" y1="170" x2="566" y2="170" stroke="#7f1d1d" stroke-width="2" stroke-dasharray="2 4"/>
+  <text x="506" y="160" fill="#ef4444" font-size="9">open gap (0,&#916;)</text>
+  <!-- closed band [Δ, M] -->
+  <rect x="566" y="164" width="186" height="12" rx="3" fill="url(#ess620)"/>
+  <circle cx="566" cy="170" r="3.5" fill="#5eead4"/><circle cx="752" cy="170" r="3.5" fill="#3b82f6"/>
+  <text x="560" y="192" fill="#5eead4" font-size="9">&#916;</text>
+  <text x="744" y="192" fill="#3b82f6" font-size="9">M</text>
+  <text x="566" y="146" fill="#93c5fd" font-size="9">closed band [&#916;, M]</text>
+  <text x="470" y="210" fill="#64748b" font-size="9">&#963; = {0} &#8746; [&#916;,M] is closed; the gap is the open hole</text>
+
+  <text x="30" y="294" fill="#475569" font-size="11">A mass gap is a gap cut from a closed spectrum — so closedness is the precondition for the shape to be well-posed, and for M_&#966; it was a fact about the measure all along, before any operator.</text>
+</svg>
