@@ -163,6 +163,48 @@ check_regime() {
     return 0
 }
 
+# ── Loop publish ─────────────────────────────────────────────────────
+# Directive (2026-06-04, s615): the loop ALWAYS commits + pushes + deploys
+# after a session iteration, so every iteration's work is durable on the
+# git remote AND visible on the live dashboard. end-session.sh already
+# commits and runs `git push origin main` + a dashboard *data* sync — but
+# (1) when the loop runs on a non-`main` branch its hardcoded `push origin
+# main` is a no-op that leaves the iteration's real commits unpushed, and
+# (2) it never runs `make deploy`, so dashboard *code* + the full journal
+# push never go live (the directive-drift audit logged "0 deploys"). This
+# helper closes both gaps: it pushes the CURRENT branch and deploys.
+#
+# Resilient by design: a push or deploy failure logs loudly and emits a
+# pipeline event, but NEVER halts the loop (the next iteration retries).
+# Loop-stop signals remain budget/regime/SVG/user only (s397 charter).
+# Skip with LOOP_SKIP_PUBLISH=1 (e.g. offline / no creds).
+loop_publish() {
+    if [ "${LOOP_SKIP_PUBLISH:-0}" = "1" ]; then
+        echo "-> Loop publish SKIPPED (LOOP_SKIP_PUBLISH=1)"
+        return 0
+    fi
+    local cur_branch
+    cur_branch=$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo main)
+    echo "-> Loop publish: push '$cur_branch' + deploy (s615 directive)..."
+    if git push origin HEAD 2>&1 | sed 's/^/   /'; then
+        echo "   ✓ pushed $cur_branch to origin"
+    else
+        echo "   !! push failed for $cur_branch — will retry next iteration"
+        bash scripts/emit.sh pipeline_step "loop_push_fail" \
+            "git push of $cur_branch failed after the iteration" 2>/dev/null || true
+    fi
+    # make deploy = code + data + full journal push + post-deploy verify.
+    # PHYSPROOF_DASH_URL is required by the downstream data sync.
+    if PHYSPROOF_DASH_URL="${PHYSPROOF_DASH_URL:-https://physproof.thisness.us}" \
+        bash scripts/deploy-dashboard.sh 2>&1 | tail -12 | sed 's/^/   /'; then
+        echo "   ✓ deployed to live dashboard"
+    else
+        echo "   !! deploy failed — will retry next iteration (investigate if persistent)"
+        bash scripts/emit.sh pipeline_step "loop_deploy_fail" \
+            "make deploy failed after the iteration" 2>/dev/null || true
+    fi
+}
+
 case "$ACTION" in
     start)
         # Cold start: first iteration of a loop
@@ -448,6 +490,11 @@ PROTOCOL
         # End current session (warm = skip redundant integrity checks)
         bash scripts/end-session.sh --warm "$MSG"
 
+        # s615 directive: always commit + push + deploy after a session
+        # iteration. end-session.sh committed; loop_publish pushes the
+        # CURRENT branch and deploys code+journals to the live dashboard.
+        loop_publish
+
         # Session 269: inter-iteration calibration emit. Every resume emits
         # a `calibration` event comparing plan vs. outcome for the iteration
         # that just closed. Gives the live feed visible "thinking out loud"
@@ -563,6 +610,10 @@ PROTOCOL
 
         # Full end (cold = all integrity checks)
         bash scripts/end-session.sh "$MSG"
+
+        # s615 directive: always commit + push + deploy after an iteration —
+        # applies to the final end too (push current branch + deploy live).
+        loop_publish
 
         # Clean up loop state
         rm -f .session-loop-state.json .session-loop-yield .session-start-sorry-db

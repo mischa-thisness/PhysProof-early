@@ -72,6 +72,20 @@ Last updated: 2026-05-31 s579 (audit pass: Superseded-section text reconciled wi
 
 ### Session lifecycle
 
+- [2026-06-04 s615] **The loop always commits + pushes + deploys after every
+  session iteration.** No iteration's work may sit local/invisible: each
+  `session-loop.sh resume` (and the final `end`) runs `loop_publish` —
+  `git push origin HEAD` (the CURRENT branch, not a hardcoded `main`) plus
+  `make deploy` (code + data + full journal push + post-deploy verify) — right
+  after `end-session.sh` commits. **Why:** s614 ran on a feature branch, and
+  end-session.sh's hardcoded `git push origin main` is a no-op there, so the
+  journal + heartbeat never reached the remote or the dashboard until pushed by
+  hand; the directive-drift audit had also logged "0 deploys" across recent
+  dashboard commits. **How to apply:** the helper is resilient (a push/deploy
+  failure logs + emits a `loop_*_fail` event but never halts the loop — next
+  iteration retries); skip only with `LOOP_SKIP_PUBLISH=1` (offline / no creds).
+  Supersedes the gap where the cycle synced dashboard *data* but never deployed
+  *code* or pushed the branch.
 - [pre-s310] Auto-deploy on smoke pass: commit + push + `make deploy` to the live dashboard.
 - [pre-s310] Code changes need `make deploy`; reserve `push-dashboard.sh` for data-only sync.
 - [pre-s310] Write real journal content BEFORE `session-loop resume` or `make end` — stubs get published.
