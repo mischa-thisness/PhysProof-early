@@ -5255,6 +5255,14 @@ function renderHeader() {
     if (_psCountEl && _psLinks) _psCountEl.textContent = '(' + _psLinks + ')';
   } catch (e) {}
 
+  // Same for the Papers pill — count the popover links so the label can never
+  // drift from how many collaborative papers are actually listed.
+  try {
+    var _papLinks = document.querySelectorAll('#papers-popover .proof-story-link').length;
+    var _papCountEl = document.getElementById('papers-count');
+    if (_papCountEl && _papLinks) _papCountEl.textContent = '(' + _papLinks + ')';
+  } catch (e) {}
+
   // Restore Claude.Nature badge state after innerHTML wipe
   if (claudeNatureMeta) { try { updateClaudeNatureBadge(); } catch(e) {} }
 
@@ -5325,6 +5333,7 @@ function renderHeader() {
         { href: '/awareness/live', label: 'AWARENESS live (A1-A4)' },
         { href: '/falsifiers', label: 'How would PhysProof be wrong?' },
         { href: '/in-verse', label: 'In-Verse Elephant' },
+        { href: '/chiang-reply', label: 'The Deepfake Medium' },
         { href: '/cyclic-universe', label: 'The Clock That Strikes Once' },
         { href: '/lessons', label: 'Lessons learned' },
         { href: '/honest-history', label: 'Honest-count history' },
@@ -5619,8 +5628,13 @@ function initMobileMenu() {
 // Anchor the fixed-position popover just below the pill, clamped to the
 // viewport so it never spills off the right/bottom edge (s584). Fixed
 // positioning is what lets the menu escape the header's overflow:hidden clip.
-function positionProofStories(pill) {
-  var pop = document.getElementById('proof-stories-popover');
+// One fixed-position popover engine shared by the header dropdown pills
+// (Proof Stories + Papers, session 613) so a second pill is configuration, not
+// a code fork. Each pill is keyed by its popover/pill element IDs plus a state
+// slot on window that holds the live dismiss/esc/resize handlers; opening one
+// pill auto-dismisses the other (the outside-click handler fires), and listeners
+// exist only while a popover is open so nothing leaks per render.
+function positionHeaderPill(pill, pop) {
   if (!pop || !pill) return;
   var r = pill.getBoundingClientRect();
   var menuW = pop.offsetWidth || 190;
@@ -5635,24 +5649,22 @@ function positionProofStories(pill) {
   pop.style.top = top + 'px';
 }
 
-function toggleProofStories(pill) {
-  var pop = document.getElementById('proof-stories-popover');
+function toggleHeaderPill(pill, popId, stateKey) {
+  var pop = document.getElementById(popId);
   if (!pop) return;
-  if (pop.classList.contains('open')) { closeProofStories(); return; }
+  if (pop.classList.contains('open')) { closeHeaderPill(popId, pill, stateKey); return; }
   pop.classList.add('open');
   if (pill) pill.setAttribute('aria-expanded', 'true');
-  positionProofStories(pill);
+  positionHeaderPill(pill, pop);
   function dismiss(ev) {
     // The pill's own onclick handles toggling; ignore clicks on it here so we
     // don't immediately re-close what the pill just opened.
     if (ev && pill && pill.contains(ev.target)) return;
-    closeProofStories();
+    closeHeaderPill(popId, pill, stateKey);
   }
-  function escDismiss(ev) { if (ev.key === 'Escape') closeProofStories(); }
-  function reposition() { positionProofStories(pill); }
-  window._psDismiss = dismiss;
-  window._psEsc = escDismiss;
-  window._psReposition = reposition;
+  function escDismiss(ev) { if (ev.key === 'Escape') closeHeaderPill(popId, pill, stateKey); }
+  function reposition() { positionHeaderPill(pill, pop); }
+  window[stateKey] = { dismiss: dismiss, esc: escDismiss, reposition: reposition };
   // Defer so the opening click doesn't trip the dismiss handler.
   setTimeout(function() {
     document.addEventListener('click', dismiss);
@@ -5661,15 +5673,27 @@ function toggleProofStories(pill) {
   }, 0);
 }
 
-function closeProofStories() {
-  var pop = document.getElementById('proof-stories-popover');
-  var pill = document.getElementById('proof-stories-pill');
+function closeHeaderPill(popId, pill, stateKey) {
+  var pop = document.getElementById(popId);
+  if (typeof pill === 'string') pill = document.getElementById(pill);
   if (pop) pop.classList.remove('open');
   if (pill) pill.setAttribute('aria-expanded', 'false');
-  if (window._psDismiss) { document.removeEventListener('click', window._psDismiss); window._psDismiss = null; }
-  if (window._psEsc) { document.removeEventListener('keydown', window._psEsc); window._psEsc = null; }
-  if (window._psReposition) { window.removeEventListener('resize', window._psReposition); window._psReposition = null; }
+  var st = window[stateKey];
+  if (st) {
+    document.removeEventListener('click', st.dismiss);
+    document.removeEventListener('keydown', st.esc);
+    window.removeEventListener('resize', st.reposition);
+    window[stateKey] = null;
+  }
 }
+
+// Public wrappers — keep the existing onclick="toggleProofStories(this)" /
+// closeProofStories() call sites working, and add the parallel Papers pair.
+function positionProofStories(pill) { positionHeaderPill(pill, document.getElementById('proof-stories-popover')); }
+function toggleProofStories(pill) { toggleHeaderPill(pill, 'proof-stories-popover', '_psState'); }
+function closeProofStories() { closeHeaderPill('proof-stories-popover', 'proof-stories-pill', '_psState'); }
+function togglePapers(pill) { toggleHeaderPill(pill, 'papers-popover', '_papersState'); }
+function closePapers() { closeHeaderPill('papers-popover', 'papers-pill', '_papersState'); }
 
 function renderHeaderHtml(navHtml) {
   return '<div class="pp-header">'
@@ -5689,8 +5713,8 @@ function renderHeaderHtml(navHtml) {
     + '<a href="#" onclick="loadReadme();openModal(&apos;readme-modal&apos;,this);return false" title="View project README" style="position:absolute;top:2px;left:132px;text-decoration:none;font-size:9px;font-weight:600;letter-spacing:0.5px;color:var(--text4);white-space:nowrap">README</a>'
     + '</div>'
     + '<div class="pp-header-title" style="margin-top:22px;margin-left:-12px;display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;min-width:0;flex:1 1 0">'
-    + '<h1 style="display:flex;align-items:flex-start;gap:2px"><a href="#" onclick="openLeanFile(&apos;PhysProof.lean&apos;);return false" title="View root import file" style="color:inherit;text-decoration:none">PhysProof</a><span class="alffa-wrap" id="alffa-wrap" style="margin-top:-2px">${ALFFA_SVG}</span> <span class="proof-stories-wrap"><button type="button" class="proof-stories-pill" id="proof-stories-pill" aria-haspopup="true" aria-expanded="false" onclick="toggleProofStories(this);return false" title="Milestone essays \u2014 the project told in 100-proof eras">\ud83d\udcd6 Proof Stories <span id="proof-stories-count">(8)</span> <span class="ps-caret">\u25be</span></button><div class="proof-stories-popover" id="proof-stories-popover" role="menu"><a href="#" class="proof-story-link" role="menuitem" onclick="loadBuilding800();openModal(&apos;building800-modal&apos;,this);closeProofStories();return false" title="First 800 proofs completed">Building\u2011800\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadLucid700();openModal(&apos;lucid700-modal&apos;,this);closeProofStories();return false" title="First 700 proofs completed">Lucid\u2011700\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadPatient600();openModal(&apos;patient600-modal&apos;,this);closeProofStories();return false" title="First 600 proofs completed">Patient\u2011600\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadHonest500();openModal(&apos;honest500-modal&apos;,this);closeProofStories();return false" title="First 500 proofs completed">Honest\u2011500\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadDeep400();openModal(&apos;deep400-modal&apos;,this);closeProofStories();return false" title="First 400 proofs completed">Deep\u2011400\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadCurious300();openModal(&apos;curious300-modal&apos;,this);closeProofStories();return false" title="First 300 proofs completed">Curious\u2011300\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadCrazy200();openModal(&apos;crazy200-modal&apos;,this);closeProofStories();return false" title="First 200 proofs completed">Crazy\u2011200\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadFun100();openModal(&apos;fun100-modal&apos;,this);closeProofStories();return false" title="First 100 proofs completed">Fun\u2011100\u2011Done</a></div></span></h1>'
-    + '<div class="pp-subtitle">Formalizing foundational physics in <a href="#" onclick="openModal(&apos;wheeler-essay-modal&apos;,this);return false" title="Wheeler&apos;s \\u0022It from Bit\\u0022 and computational type theory" style="color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--text3)">computational</a> type theory <span class="strachey-wrap" id="strachey-wrap"><span class="strachey-dots">&middot;&middot;&middot;</span><div class="strachey-tooltip" id="strachey-tooltip"><button class="tooltip-close" id="strachey-tooltip-close" aria-label="Close">&times;</button>&ldquo;It has long been my personal view that the separation of practical and theoretical work is artificial and injurious. Much of the practical work done in computing, both in software and in hardware design, is unsound and clumsy because the people who do it have not any clear understanding of the fundamental design principles of their work. Most of the abstract mathematical and theoretical work is sterile because it has no point of contact with real computing. One of the central aims of the Programming Research Group as a teaching and research group has been to set up an atmosphere in which this separation cannot happen.&rdquo;<div class="strachey-attr">&mdash; <a href="https://www.cs.ox.ac.uk/activities/concurrency/courses/stracheys.html" target="_blank" rel="noopener noreferrer">Christopher Strachey</a></div></div></span> toward a tractable, constructive <span class="itfrombit-trigger" id="itfrombit-trigger" style="cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--amber)" title="The Living Proof: click to see how this project demonstrates It from Bit">\\u201cit from bit\\u201d</span><span style="color:var(--text-muted);margin:0 8px">|</span><a href="/awareness" target="_blank" rel="noopener" title="The Participatory Proof — a formal scaffolding for digital machine awareness (paper, April 2026)" style="color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--text3)">The Participatory Proof</a><span style="color:var(--text-muted);margin:0 8px">|</span><a href="/in-verse" target="_blank" rel="noopener" title="The In-Verse Elephant, Compiled — local-to-global failure as a machine-checkable taxonomy, in reply to Curt Jaimungal (paper, April 2026)" style="color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--text3)">The In-Verse Elephant</a><span style="color:var(--text-muted);margin:0 8px">|</span><a href="/cyclic-universe" target="_blank" rel="noopener" title="The Clock That Strikes Once — formalising the quantum cyclic universe, a balanced and honest companion to Carroll-Diachenko-Dulani 2026 (paper, June 2026)" style="color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--text3)">The Clock That Strikes Once</a></div>'
+    + '<h1 style="display:flex;align-items:flex-start;gap:2px"><a href="#" onclick="openLeanFile(&apos;PhysProof.lean&apos;);return false" title="View root import file" style="color:inherit;text-decoration:none">PhysProof</a><span class="alffa-wrap" id="alffa-wrap" style="margin-top:-2px">${ALFFA_SVG}</span> <span class="proof-stories-wrap"><button type="button" class="proof-stories-pill" id="proof-stories-pill" aria-haspopup="true" aria-expanded="false" onclick="toggleProofStories(this);return false" title="Milestone essays \u2014 the project told in 100-proof eras">\ud83d\udcd6 Proof Stories <span id="proof-stories-count">(8)</span> <span class="ps-caret">\u25be</span></button><div class="proof-stories-popover" id="proof-stories-popover" role="menu"><a href="#" class="proof-story-link" role="menuitem" onclick="loadBuilding800();openModal(&apos;building800-modal&apos;,this);closeProofStories();return false" title="First 800 proofs completed">Building\u2011800\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadLucid700();openModal(&apos;lucid700-modal&apos;,this);closeProofStories();return false" title="First 700 proofs completed">Lucid\u2011700\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadPatient600();openModal(&apos;patient600-modal&apos;,this);closeProofStories();return false" title="First 600 proofs completed">Patient\u2011600\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadHonest500();openModal(&apos;honest500-modal&apos;,this);closeProofStories();return false" title="First 500 proofs completed">Honest\u2011500\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadDeep400();openModal(&apos;deep400-modal&apos;,this);closeProofStories();return false" title="First 400 proofs completed">Deep\u2011400\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadCurious300();openModal(&apos;curious300-modal&apos;,this);closeProofStories();return false" title="First 300 proofs completed">Curious\u2011300\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadCrazy200();openModal(&apos;crazy200-modal&apos;,this);closeProofStories();return false" title="First 200 proofs completed">Crazy\u2011200\u2011Done</a><a href="#" class="proof-story-link" role="menuitem" onclick="loadFun100();openModal(&apos;fun100-modal&apos;,this);closeProofStories();return false" title="First 100 proofs completed">Fun\u2011100\u2011Done</a></div></span><span class="proof-stories-wrap"><button type="button" class="proof-stories-pill" id="papers-pill" aria-haspopup="true" aria-expanded="false" onclick="togglePapers(this);return false" title="Our collaborative papers">\ud83d\udcc4 Papers <span id="papers-count">(4)</span> <span class="ps-caret">\u25be</span></button><div class="proof-stories-popover" id="papers-popover" role="menu"><a href="/awareness" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="The Participatory Proof \u2014 a formal scaffolding for digital machine awareness (paper, April 2026)">The Participatory Proof</a><a href="/in-verse" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="The In-Verse Elephant, Compiled \u2014 local-to-global failure as a machine-checkable taxonomy, in reply to Curt Jaimungal (paper, April 2026)">The In-Verse Elephant</a><a href="/chiang-reply" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="The Deepfake Medium, Compiled — Ted Chiang’s consciousness test as a machine-checkable audit of AWARENESS, in reply to Ted Chiang (paper, June 2026)">The Deepfake Medium</a><a href="/cyclic-universe" target="_blank" rel="noopener" class="proof-story-link" role="menuitem" onclick="closePapers()" title="The Clock That Strikes Once \u2014 formalising the quantum cyclic universe, a balanced and honest companion to Carroll-Diachenko-Dulani 2026 (paper, June 2026)">The Clock That Strikes Once</a></div></span></h1>'
+    + '<div class="pp-subtitle">Formalizing foundational physics in <a href="#" onclick="openModal(&apos;wheeler-essay-modal&apos;,this);return false" title="Wheeler&apos;s \\u0022It from Bit\\u0022 and computational type theory" style="color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--text3)">computational</a> type theory <span class="strachey-wrap" id="strachey-wrap"><span class="strachey-dots">&middot;&middot;&middot;</span><div class="strachey-tooltip" id="strachey-tooltip"><button class="tooltip-close" id="strachey-tooltip-close" aria-label="Close">&times;</button>&ldquo;It has long been my personal view that the separation of practical and theoretical work is artificial and injurious. Much of the practical work done in computing, both in software and in hardware design, is unsound and clumsy because the people who do it have not any clear understanding of the fundamental design principles of their work. Most of the abstract mathematical and theoretical work is sterile because it has no point of contact with real computing. One of the central aims of the Programming Research Group as a teaching and research group has been to set up an atmosphere in which this separation cannot happen.&rdquo;<div class="strachey-attr">&mdash; <a href="https://www.cs.ox.ac.uk/activities/concurrency/courses/stracheys.html" target="_blank" rel="noopener noreferrer">Christopher Strachey</a></div></div></span> toward a tractable, constructive <span class="itfrombit-trigger" id="itfrombit-trigger" style="cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--amber)" title="The Living Proof: click to see how this project demonstrates It from Bit">\\u201cit from bit\\u201d</span></div>'
     + '<div id="stats-inline" role="status" aria-live="polite" aria-atomic="false" aria-label="Project metrics"></div>'
     + '</div>'
     + '</div>'
@@ -10740,6 +10764,7 @@ function renderCommandPaletteResults(query) {
     { kind: 'route', label: 'AWARENESS live (A1–A4)', sub: 'Live evaluation of the four conditions', href: '/awareness/live' },
     { kind: 'route', label: 'How would PhysProof be wrong?', sub: 'Falsifiability page', href: '/falsifiers' },
     { kind: 'route', label: 'In-Verse Elephant', sub: 'Reply to the Reverse Elephant plenary', href: '/in-verse' },
+    { kind: 'route', label: 'The Deepfake Medium', sub: 'Reply to Ted Chiang (June 2026)', href: '/chiang-reply' },
     { kind: 'route', label: 'The Clock That Strikes Once', sub: 'Quantum cyclic universe (June 2026)', href: '/cyclic-universe' },
     { kind: 'route', label: 'Lessons learned', sub: 'Hard-won truths from 396+ sessions', href: '/lessons' },
     { kind: 'route', label: 'Glossary', sub: 'Terminology reference', href: '/glossary' },

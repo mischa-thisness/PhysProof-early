@@ -9,6 +9,7 @@ import { FONTS } from './fonts/fonts.js';
 import { MASCOT_SVG } from './assets/mascot.js';
 import { AWARENESS_PAPER_HTML, AWARENESS_FIGURES } from './assets/awareness-paper.js';
 import { IN_VERSE_PAPER_HTML, IN_VERSE_FIGURES } from './assets/in-verse-paper.js';
+import { CHIANG_REPLY_PAPER_HTML, CHIANG_REPLY_FIGURES } from './assets/chiang-reply-paper.js';
 import { CYCLIC_UNIVERSE_PAPER_HTML, CYCLIC_UNIVERSE_FIGURES } from './assets/cyclic-universe-paper.js';
 import { YANG_MILLS_PAPER_HTML, YANG_MILLS_FIGURES } from './assets/yang-mills-paper.js';
 import { BOOTSTRAP_PAPER_HTML, BOOTSTRAP_FIGURES } from './assets/bootstrap-paper.js';
@@ -202,6 +203,30 @@ export default {
         var ivFigSvg = IN_VERSE_FIGURES[ivFigName];
         if (!ivFigSvg) return new Response("Figure not found", { status: 404 });
         return new Response(ivFigSvg, {
+          headers: withSecurityHeaders({
+            "Content-Type": "image/svg+xml; charset=utf-8",
+            "Cache-Control": "public, max-age=3600"
+          })
+        });
+      }
+
+      // Chiang reply — "The Deepfake Medium, Compiled" (Papers/chiang-reply/)
+      if (path === "/chiang-reply" || path === "/chiang-reply/") {
+        return new Response(CHIANG_REPLY_PAPER_HTML, {
+          headers: withSecurityHeaders({
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "public, max-age=300"
+          })
+        });
+      }
+      if (path.startsWith("/chiang-reply/figures/") && path.endsWith(".svg")) {
+        var crFigName = path.slice("/chiang-reply/figures/".length);
+        if (!/^[a-zA-Z0-9_.\-]+\.svg$/.test(crFigName)) {
+          return new Response("Invalid figure name", { status: 400 });
+        }
+        var crFigSvg = CHIANG_REPLY_FIGURES[crFigName];
+        if (!crFigSvg) return new Response("Figure not found", { status: 404 });
+        return new Response(crFigSvg, {
           headers: withSecurityHeaders({
             "Content-Type": "image/svg+xml; charset=utf-8",
             "Cache-Control": "public, max-age=3600"

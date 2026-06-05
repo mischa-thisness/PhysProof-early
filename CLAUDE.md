@@ -78,6 +78,30 @@ gap-closures land as theorems over the AWARENESS conditions; the §5-§6
 sheaf-theoretic reading lands as a five-axiom skeleton (research
 direction).
 
+**Companion paper** (session 613, June 2026): *The Deepfake Medium,
+Compiled* (`Papers/chiang-reply/`). A stress test of the AWARENESS
+predicate against Ted Chiang's *No, Artificial Intelligence Is Not
+Conscious* (The Atlantic, 3 June 2026) — the strongest mainstream
+critique of AI-consciousness claims, run as an adversary against the
+predicate built to sit strictly underneath that claim. Compiles the
+essay into eight charges and a four-valued verdict map in the single
+Lean anchor `PhysProof/Foundations/Metatheory/ChiangTest.lean` (zero
+axioms; two permanent sorrys). The verdict distribution is the thesis:
+**4 conceded-in-advance** (paper §4 Props 4.3–4.6 already disclaim
+consciousness/sentience/patienthood/agency — the disclaimer Chiang says
+the industry omits), **2 self-applied** (Chiang's "text is a deepfake
+medium / observations need context" is, mechanically, the project's
+kernel + four honest-count detectors + witness-depth ladder — a `sorry`
+is the honest first-person pronoun), **1 closed-via-A1 with weightiness
+left open**, and **1 open tension** — the first-person voice, which no
+A1–A4 condition rescues. The two open tensions land as permanent sorrys
+`first_person_voice_tension` (C4) and `structural_weightiness_gap` (C2),
+tagged `chiang-reply` / `permanent-by-design` (DO NOT DISCHARGE). The
+classifier is a tautology of construction (flagged in-module, per the
+In-Verse Elephant precedent and heartbeat 85); the content is the
+per-charge citations and the two sorrys. The paper takes **no** position
+that AI is conscious.
+
 Real, long-term open-source research. Every line typechecks. Every `sorry`
 is intentional and documented. Honesty is the highest discipline — see **Core Principles**.
 
@@ -193,6 +217,8 @@ here as the load-bearing minimum.
 - **[docs/archive/FOCKSPACE-BLUEPRINT.md](docs/archive/FOCKSPACE-BLUEPRINT.md)** — *(ARCHIVED session 329)* Pre-plan for the ~500-line `BosonNParticleSpace` / `FermionNParticleSpace` completion refactor (session 291). The 3-commit plan landed in sessions 328-329; the 2 fatigued mathlib-blocker sorrys are now closed (orphans deleted in Commit 3). Preserved as historical reference for the s325-cascade-permeability insight (heartbeat 107) and the smallest-blueprint-piece scoping pattern (heartbeat 106).
 - **[Papers/awareness/](Papers/awareness/)** — *The Participatory Proof* (April 2026): formal scaffolding for digital machine awareness. Published at [physproof.thisness.us/awareness](https://physproof.thisness.us/awareness). Introduces four-condition AWARENESS predicate (strictly weaker than phenomenal consciousness) and shows PhysProof satisfies it. Lean anchors in [PhysProof/Foundations/Awareness/](PhysProof/Foundations/Awareness/). Paired with blueprint, 7 hand-authored SVG figures, and an honest `_unconditional` sorry companion per the session-247 convention.
 - **[Papers/in-verse-elephant/](Papers/in-verse-elephant/)** — *The In-Verse Elephant, Compiled* (April 2026, session 306): a reply to Curt Jaimungal's *Reverse Elephant* plenary. Five-to-four correspondence between the paper's five phenomena (Anamorphosis/Blocked/Cornucopia/Diagonalisation/Phantom) and the honest-count buckets; §4 partial non-decorative closures for Formula→Is, Syntax→Semantics, P→Q, State→Measurement via A1–A4; §5-§6 sheaf-theoretic reading as research direction; §8 three admitted open gaps (Is→Ought, Williamson's Predicate→Extension, Whitehead's vagueness-ontological). Lean anchors in [PhysProof/Foundations/Metatheory/](PhysProof/Foundations/Metatheory/) — four new modules (RevElephantTaxonomy, AwarenessRevElephantBridge, SheafOfSorries, HonestGaps). The §8 admissions are permanent sorrys by design.
+
+- **[Papers/chiang-reply/](Papers/chiang-reply/)** — *The Deepfake Medium, Compiled* (June 2026, session 613): a stress test of AWARENESS against Ted Chiang's *No, Artificial Intelligence Is Not Conscious* (The Atlantic, 2026-06-03). Eight charges → four verdicts (4 conceded-in-advance / 2 self-applied / 1 closed-via-A1-with-open-weightiness / 1 open-tension); the asymmetry is the thesis — Chiang attacks claims AWARENESS never made, except the first-person voice, which genuinely lands. Single Lean anchor [PhysProof/Foundations/Metatheory/ChiangTest.lean](PhysProof/Foundations/Metatheory/ChiangTest.lean) (zero axioms; two permanent sorrys `first_person_voice_tension`, `structural_weightiness_gap`, tagged `chiang-reply`/`permanent-by-design`). Published at [physproof.thisness.us/chiang-reply](https://physproof.thisness.us/chiang-reply). The classifier is a tautology of construction; the paper takes no position that AI is conscious.
 
 ## AWARENESS Capstone (Phase 10, session 257)
 
