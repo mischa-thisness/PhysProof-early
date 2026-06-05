@@ -26,6 +26,7 @@ import PhysProof.Analysis.UnboundedOperator.ContinuousMultiplicationOnL2
 import Mathlib.Util.AssertNoSorry
 
 open MeasureTheory
+open scoped ENNReal
 
 namespace PhysProof
 
@@ -124,6 +125,59 @@ theorem truncIndicator_tendsto (φ : α → ℂ) (g : α → ℂ) (x : α) :
       _ ≤ (n : ℝ) := by exact_mod_cast hn
   rw [Set.indicator_of_mem hx]
 
+open Filter Topology in
+/-- **The complement-truncation tends to `0` in `L²`** — the convergence half of `D_φ` density.
+For `g ∈ L²(μ)` and the tails `Tₙ = {x | n < ‖φ x‖}` (decreasing to the null set where `φ` is
+infinite — empty for `ℂ`-valued `φ`), `eLpNorm (Tₙ.indicator g) 2 μ → 0`. Proved by dominated
+convergence on `∫⁻ ‖Tₙ.indicator g‖ₑ²`: the integrands tend to `0` pointwise and are dominated by
+`‖g‖ₑ² ∈ L¹`. With `truncIndicator_tendsto` (`g·1_{‖φ‖≤n} → g`) and `mem_unbdMulDomain_of_ae_le_mul`
+this is `D_φ` dense. -/
+theorem eLpNorm_indicator_normGt_tendsto_zero {φ : α → ℂ} (hφ : Measurable φ)
+    {g : α → ℂ} (hg : MemLp g 2 μ) :
+    Tendsto (fun n : ℕ => eLpNorm ({x | (n : ℝ) < ‖φ x‖}.indicator g) 2 μ) atTop (𝓝 0) := by
+  have hrw : (fun n : ℕ => eLpNorm ({x | (n : ℝ) < ‖φ x‖}.indicator g) 2 μ)
+      = fun n : ℕ => (∫⁻ x, ({x | (n : ℝ) < ‖φ x‖}.indicator (fun y => ‖g y‖ₑ ^ (2 : ℝ))) x ∂μ)
+          ^ ((1 : ℝ) / 2) := by
+    funext n
+    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by norm_num)]
+    have h2 : (2 : ℝ≥0∞).toReal = 2 := by norm_num
+    rw [h2]
+    congr 1
+    refine lintegral_congr (fun x => ?_)
+    by_cases hx : x ∈ {x | (n : ℝ) < ‖φ x‖}
+    · simp only [Set.indicator_of_mem hx]
+    · rw [Set.indicator_of_notMem hx, Set.indicator_of_notMem hx, enorm_zero,
+        ENNReal.zero_rpow_of_pos (by norm_num : (0 : ℝ) < 2)]
+  rw [hrw]
+  have hbound_meas : AEMeasurable (fun y => ‖g y‖ₑ ^ (2 : ℝ)) μ :=
+    (hg.aestronglyMeasurable.enorm.pow_const (2 : ℝ))
+  have hlin : Tendsto (fun n : ℕ => ∫⁻ x,
+      ({x | (n : ℝ) < ‖φ x‖}.indicator (fun y => ‖g y‖ₑ ^ (2 : ℝ))) x ∂μ) atTop
+      (𝓝 (∫⁻ _x, (0 : ℝ≥0∞) ∂μ)) := by
+    refine tendsto_lintegral_of_dominated_convergence' (fun y => ‖g y‖ₑ ^ (2 : ℝ))
+      (fun n => hbound_meas.indicator (measurableSet_lt measurable_const hφ.norm)) ?_ ?_ ?_
+    · intro n
+      filter_upwards with x
+      by_cases hx : x ∈ {x | (n : ℝ) < ‖φ x‖}
+      · rw [Set.indicator_of_mem hx]
+      · rw [Set.indicator_of_notMem hx]; exact zero_le _
+    · exact (lintegral_rpow_enorm_lt_top_of_eLpNorm_lt_top (by norm_num) (by norm_num)
+        hg.eLpNorm_lt_top).ne
+    · filter_upwards with x
+      refine tendsto_atTop_of_eventually_const (i₀ := ⌈‖φ x‖⌉₊) ?_
+      intro n hn
+      have hxn : x ∉ {x | (n : ℝ) < ‖φ x‖} := by
+        simp only [Set.mem_setOf_eq, not_lt]
+        calc ‖φ x‖ ≤ (⌈‖φ x‖⌉₊ : ℝ) := Nat.le_ceil _
+          _ ≤ (n : ℝ) := by exact_mod_cast hn
+      rw [Set.indicator_of_notMem hxn]
+  rw [lintegral_zero] at hlin
+  have hcomp : Tendsto (fun n : ℕ => (∫⁻ x,
+      ({x | (n : ℝ) < ‖φ x‖}.indicator (fun y => ‖g y‖ₑ ^ (2 : ℝ))) x ∂μ) ^ ((1 : ℝ) / 2)) atTop
+      (𝓝 ((0 : ℝ≥0∞) ^ ((1 : ℝ) / 2))) :=
+    (ENNReal.continuous_rpow_const.tendsto 0).comp hlin
+  rwa [ENNReal.zero_rpow_of_pos (by norm_num)] at hcomp
+
 #check @unbdMulDomain
 #check @mem_unbdMulDomain
 #check @unbdMulDomain_eq_top_of_aebdd
@@ -131,6 +185,7 @@ theorem truncIndicator_tendsto (φ : α → ℂ) (g : α → ℂ) (x : α) :
 #check @mem_unbdMulDomain_of_ae_le_mul
 #check @measurableSet_normLe
 #check @truncIndicator_tendsto
+#check @eLpNorm_indicator_normGt_tendsto_zero
 
 end UnboundedOperator
 
@@ -146,5 +201,6 @@ assert_no_sorry UnboundedOperator.unbdMulDomain_congr
 assert_no_sorry UnboundedOperator.mem_unbdMulDomain_of_ae_le_mul
 assert_no_sorry UnboundedOperator.measurableSet_normLe
 assert_no_sorry UnboundedOperator.truncIndicator_tendsto
+assert_no_sorry UnboundedOperator.eLpNorm_indicator_normGt_tendsto_zero
 end PhysProof
 -- ============================================================
