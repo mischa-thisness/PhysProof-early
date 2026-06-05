@@ -489,10 +489,37 @@ theorem mulL2_opNorm_eq [IsFiniteMeasure μ] (hφ : Measurable φ)
   · push_neg at h
     linarith [norm_nonneg (mulL2 hφ hM hM0)]
 
+/-! ### Stage 8 — empty point spectrum (no exact eigenvectors) -/
+
+/-- **No eigenvector at a value the symbol attains only on a null set.** If `μ {x | φ x = z} = 0`
+then `z` is not an eigenvalue of `mulL2 φ`: no nonzero `ψ` satisfies `M_φ ψ = z • ψ`. The
+eigenvalue equation forces `(φ x − z) · ψ x = 0` a.e.; since `φ x ≠ z` a.e., `ψ = 0`. This is why
+the continuum multiplication operator has **empty point spectrum** under a non-atomic measure
+(where every level set is null) even though its full spectrum is the entire essential range — each
+spectral value is realised by *approximate* eigenvectors (`mulL2_essRange_subset_spectrum`), never
+an exact one. The companion to `mulL2_spectrum`: same operator, no point spectrum. -/
+theorem mulL2_no_eigenvector (hφ : Measurable φ) (hM : ∀ᵐ x ∂μ, ‖φ x‖ ≤ M) (hM0 : 0 ≤ M)
+    {z : ℂ} (hz : μ {x | φ x = z} = 0) {ψ : Lp ℂ 2 μ} (hψ : ψ ≠ 0) :
+    mulL2 hφ hM hM0 ψ ≠ z • ψ := by
+  intro heq
+  refine hψ (Lp.eq_zero_iff_ae_eq_zero.mpr ?_)
+  have hne : ∀ᵐ x ∂μ, φ x ≠ z := by
+    have h0 : μ {x | ¬ (φ x ≠ z)} = 0 := by simpa [not_ne_iff] using hz
+    rwa [ae_iff]
+  filter_upwards [mulL2_coeFn hφ hM hM0 ψ, Lp.coeFn_smul z ψ, Lp.ext_iff.mp heq, hne]
+    with x hmx hsx heqx hnex
+  rw [hmx] at heqx
+  rw [hsx, Pi.smul_apply, smul_eq_mul] at heqx
+  have hfac : (φ x - z) * (ψ : Lp ℂ 2 μ) x = 0 := by rw [sub_mul, heqx, sub_self]
+  rcases mul_eq_zero.mp hfac with h | h
+  · exact absurd (sub_eq_zero.mp h) hnex
+  · simpa using h
+
 #check @mulL2_adjoint
 #check @mulL2_isSelfAdjoint
 #check @mulL2_le_opNorm_of_lt
 #check @mulL2_opNorm_eq
+#check @mulL2_no_eigenvector
 
 end UnboundedOperator
 
@@ -517,5 +544,6 @@ assert_no_sorry UnboundedOperator.mulL2_isSelfAdjoint
 assert_no_sorry UnboundedOperator.mulL2_spectrum_real
 assert_no_sorry UnboundedOperator.mulL2_le_opNorm_of_lt
 assert_no_sorry UnboundedOperator.mulL2_opNorm_eq
+assert_no_sorry UnboundedOperator.mulL2_no_eigenvector
 end PhysProof
 -- ============================================================
