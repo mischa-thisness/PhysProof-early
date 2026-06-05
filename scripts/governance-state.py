@@ -58,6 +58,46 @@ def _iso(dt: datetime) -> str:
     return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+ACTIVITY_LOG = ROOT / "JOURNAL" / "activity.log"
+_LIMITS_RE = re.compile(r"5h:(\d+)/(\d+)/(\d+),7d:(\d+)/(\d+)/(\d+)")
+
+
+def _live_budget() -> dict[str, int] | None:
+    """Read the most recent `limits` event straight from activity.log.
+
+    Single source of truth, identical to budget-guard.py: the emit-sysmetrics
+    daemon refreshes this line every ~60s from the real API, whereas
+    .temporal-state.json is a cache regenerated only at session-open and can
+    drift stale during a long autonomous run. Returns the FRESH 5h window so
+    governance never reports a stale reset countdown.
+    """
+    if not ACTIVITY_LOG.exists():
+        return None
+    try:
+        with ACTIVITY_LOG.open("rb") as f:
+            f.seek(0, 2)
+            size = f.tell()
+            buf = b""
+            while size > 0:
+                read = min(65536, size)
+                size -= read
+                f.seek(size)
+                buf = f.read(read) + buf
+                for line in reversed(buf.split(b"\n")):
+                    s = line.decode("utf-8", errors="replace")
+                    if "] limits |" not in s:
+                        continue
+                    m = _LIMITS_RE.search(s)
+                    if not m:
+                        continue
+                    used, cap, secs = (int(x) for x in m.groups()[:3])
+                    pct = (used * 100 // cap) if cap else used
+                    return {"used_pct": pct, "secs_remaining": secs}
+        return None
+    except Exception:
+        return None
+
+
 def _count_directives() -> int:
     if not DIRECTIVES.exists():
         return 0
@@ -196,10 +236,14 @@ def build_state() -> dict[str, Any]:
             "gap_class": temporal.get("gap_class"),
             "session_number": current_session,
         },
-        "budget": {
-            "used_pct": temporal.get("budget_used_pct"),
-            "secs_remaining": temporal.get("budget_secs_remaining"),
-        },
+        # Prefer the LIVE limits line (60s daemon refresh) over the
+        # session-open temporal cache, which drifts stale during a long
+        # autonomous run. Fall back to the cache if no limits line exists.
+        "budget": (lambda live: {
+            "used_pct": live["used_pct"] if live else temporal.get("budget_used_pct"),
+            "secs_remaining": live["secs_remaining"] if live else temporal.get("budget_secs_remaining"),
+            "source": "live-activity-log" if live else "temporal-cache",
+        })(_live_budget()),
         "regime": {
             "kind": regime.get("regime"),
             "reason": regime.get("reason"),

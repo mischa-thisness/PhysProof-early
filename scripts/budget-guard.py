@@ -45,6 +45,34 @@ THRESH_7D_CRITICAL = 2   # % remaining below which → full pause
 _LIMITS_RE = re.compile(
     r"5h:(\d+)/(\d+)/(\d+),7d:(\d+)/(\d+)/(\d+)"
 )
+_TS_RE = re.compile(r"^\[(\d{2}):(\d{2}):(\d{2})\]")
+
+# A limits line older than this is treated as STALE: the emit-sysmetrics
+# daemon refreshes every ~60s, so anything beyond a few minutes means the
+# daemon has likely died and the budget numbers can no longer be trusted.
+STALE_AFTER_SECONDS = 600  # 10 minutes
+
+
+def _line_age_seconds(line: str) -> Optional[int]:
+    """Age in seconds of an activity.log line from its [HH:MM:SS] prefix.
+
+    activity.log stamps only wall-clock time (no date), so we assume the
+    line is from today and handle midnight wrap: a timestamp that lands more
+    than a minute in the future is read as yesterday's.
+    """
+    m = _TS_RE.match(line.strip())
+    if not m:
+        return None
+    try:
+        hh, mm, ss = (int(x) for x in m.groups())
+        now = datetime.now().astimezone()
+        stamp = now.replace(hour=hh, minute=mm, second=ss, microsecond=0)
+        age = (now - stamp).total_seconds()
+        if age < -60:  # stamp is in the "future" → it was yesterday
+            age += 86400
+        return int(max(0, age))
+    except Exception:
+        return None
 
 
 def find_latest_limits() -> Optional[Dict[str, Any]]:
@@ -75,6 +103,7 @@ def find_latest_limits() -> Optional[Dict[str, Any]]:
                     d7_used, d7_total, d7_reset = (int(x) for x in m.groups()[3:])
                     return {
                         "raw_line": s,
+                        "age_seconds": _line_age_seconds(s),
                         "5h_used_pct": h5_used,
                         "5h_total": h5_total,
                         "5h_reset_seconds": h5_reset,
@@ -151,8 +180,11 @@ def render_terminal(report: Dict[str, Any]) -> str:
     if report.get("limits") is None:
         return f"budget: UNKNOWN (no recent `limits` event in activity.log)"
     L = report["limits"]
+    stale_tag = ""
+    if report.get("stale"):
+        stale_tag = f"⚠ STALE ({report.get('data_age_seconds')}s old) · "
     return (
-        f"budget · 5h: {L['5h_remaining_pct']}% remaining "
+        f"{stale_tag}budget · 5h: {L['5h_remaining_pct']}% remaining "
         f"(reset in {L['5h_reset_seconds']//60}m{L['5h_reset_seconds']%60}s) · "
         f"7d: {L['7d_remaining_pct']}% remaining "
         f"(reset in {L['7d_reset_seconds']//3600}h) · "
@@ -164,14 +196,31 @@ def render_terminal(report: Dict[str, Any]) -> str:
 def main(argv: list[str]) -> int:
     limits = find_latest_limits()
     classification = classify_state(limits)
-    report = {"limits": limits, **classification, "timestamp": int(time.time())}
+    age = limits.get("age_seconds") if limits else None
+    stale = age is not None and age > STALE_AFTER_SECONDS
+    report = {
+        "limits": limits,
+        **classification,
+        "data_age_seconds": age,
+        "stale": stale,
+        "timestamp": int(time.time()),
+    }
+    if stale:
+        report["recommendation"] = (
+            f"STALE budget data ({age}s old > {STALE_AFTER_SECONDS}s) — "
+            f"emit-sysmetrics daemon may be dead; refresh with "
+            f"`scripts/emit.sh --stats` or restart the daemon. " + report["recommendation"]
+        )
 
     if "--state-only" in argv:
         print(report["state"])
         return 0
 
     if "--check-pause" in argv:
-        # exit 0 if work allowed; 1 if pause needed
+        # exit 0 if work allowed; 1 if pause needed. Staleness is a warning,
+        # not a pause trigger (stale ≠ exhausted) — surface it on stderr.
+        if stale:
+            print(f"WARN: {report['recommendation']}", file=sys.stderr)
         if report["state"] in ("window_wait", "critical"):
             print(f"PAUSE: {report['recommendation']}", file=sys.stderr)
             return 1
