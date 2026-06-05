@@ -424,8 +424,58 @@ theorem mulL2_spectrum_real [IsFiniteMeasure μ] (hφ : Measurable φ)
   have hnull : μ {x | (φ x).im ≠ 0} = 0 := by rw [ae_iff] at hreal; exact hreal
   exact hball (measure_mono_null hsub hnull)
 
+/-! ### Stage 7 — the sharp operator norm (reverse bound) -/
+
+/-- **The operator norm sees every essentially-attained magnitude** — if `a ≥ 0` and the symbol
+exceeds `a` on a set of positive measure, then `a ≤ ‖mulL2 φ‖`. This is the **reverse half** of
+the sharp norm `‖M_φ‖ = ‖φ‖_∞`; the file's `mulL2_norm_le` is the `≤` half. Witnessed by the
+normalised indicator of `{x | a < ‖φ x‖}` as an approximate eigenvector — the same
+positive-measure-level-set technique as `mulL2_essRange_subset_spectrum`, here measuring the
+operator norm rather than the spectrum. Requires `[IsFiniteMeasure μ]` (the indicator must be
+`L²`). -/
+theorem mulL2_le_opNorm_of_lt [IsFiniteMeasure μ] (hφ : Measurable φ)
+    (hM : ∀ᵐ x ∂μ, ‖φ x‖ ≤ M) (hM0 : 0 ≤ M) {a : ℝ} (ha : 0 ≤ a)
+    (hpos : μ {x | a < ‖φ x‖} ≠ 0) : a ≤ ‖mulL2 hφ hM hM0‖ := by
+  rcases ha.eq_or_lt with rfl | ha0
+  · exact norm_nonneg _
+  have hSmeas : MeasurableSet {x | a < ‖φ x‖} := measurableSet_lt measurable_const hφ.norm
+  have hSlt : μ {x | a < ‖φ x‖} ≠ ∞ := (measure_lt_top μ _).ne
+  have hμSpos : 0 < μ.real {x | a < ‖φ x‖} := by
+    rw [measureReal_def]; exact ENNReal.toReal_pos hpos hSlt
+  set ψ := indicatorConstLp 2 hSmeas hSlt (1 : ℂ) with hψdef
+  have hψpos : 0 < ‖ψ‖ := by
+    rw [hψdef, norm_indicatorConstLp (by norm_num) (by norm_num), norm_one, one_mul]
+    exact Real.rpow_pos_of_pos hμSpos _
+  -- a.e. `‖ψ x‖ ≤ a⁻¹ · ‖(M_φ ψ) x‖`: on the level set ψ = 1 and ‖φ‖ > a; off it ψ = 0.
+  have hae : ∀ᵐ x ∂μ, ‖(⇑ψ) x‖ ≤ a⁻¹ * ‖(⇑(mulL2 hφ hM hM0 ψ)) x‖ := by
+    filter_upwards [indicatorConstLp_coeFn (p := 2) (hs := hSmeas) (hμs := hSlt) (c := (1 : ℂ)),
+      mulL2_coeFn hφ hM hM0 ψ] with x hx hmx
+    rw [hmx, hx]
+    by_cases hxS : x ∈ {x | a < ‖φ x‖}
+    · have hax : a < ‖φ x‖ := hxS
+      simp only [Set.indicator_of_mem hxS, norm_one, mul_one, norm_mul]
+      calc (1 : ℝ) = a⁻¹ * a := by rw [inv_mul_cancel₀ (ne_of_gt ha0)]
+        _ ≤ a⁻¹ * ‖φ x‖ := mul_le_mul_of_nonneg_left hax.le (by positivity)
+    · simp [Set.indicator_of_notMem hxS]
+  have he : eLpNorm (⇑ψ) 2 μ ≤ ENNReal.ofReal a⁻¹ * eLpNorm (⇑(mulL2 hφ hM hM0 ψ)) 2 μ :=
+    eLpNorm_le_mul_eLpNorm_of_ae_le_mul hae 2
+  have hfin : eLpNorm (⇑(mulL2 hφ hM hM0 ψ)) 2 μ ≠ ∞ := (Lp.memLp _).eLpNorm_ne_top
+  have hnorm : ‖ψ‖ ≤ a⁻¹ * ‖mulL2 hφ hM hM0 ψ‖ := by
+    rw [Lp.norm_def, Lp.norm_def]
+    calc (eLpNorm (⇑ψ) 2 μ).toReal
+        ≤ (ENNReal.ofReal a⁻¹ * eLpNorm (⇑(mulL2 hφ hM hM0 ψ)) 2 μ).toReal :=
+          ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.ofReal_ne_top hfin) he
+      _ = a⁻¹ * (eLpNorm (⇑(mulL2 hφ hM hM0 ψ)) 2 μ).toReal := by
+          rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (by positivity)]
+  have hkey : a * ‖ψ‖ ≤ ‖mulL2 hφ hM hM0 ψ‖ := by
+    have h := mul_le_mul_of_nonneg_left hnorm ha0.le
+    rwa [← mul_assoc, mul_inv_cancel₀ (ne_of_gt ha0), one_mul] at h
+  have hle : ‖mulL2 hφ hM hM0 ψ‖ ≤ ‖mulL2 hφ hM hM0‖ * ‖ψ‖ := ContinuousLinearMap.le_opNorm _ _
+  exact le_of_mul_le_mul_right (le_trans hkey hle) hψpos
+
 #check @mulL2_adjoint
 #check @mulL2_isSelfAdjoint
+#check @mulL2_le_opNorm_of_lt
 
 end UnboundedOperator
 
@@ -448,5 +498,6 @@ assert_no_sorry UnboundedOperator.mulL2_spectral_gap
 assert_no_sorry UnboundedOperator.mulL2_adjoint
 assert_no_sorry UnboundedOperator.mulL2_isSelfAdjoint
 assert_no_sorry UnboundedOperator.mulL2_spectrum_real
+assert_no_sorry UnboundedOperator.mulL2_le_opNorm_of_lt
 end PhysProof
 -- ============================================================
