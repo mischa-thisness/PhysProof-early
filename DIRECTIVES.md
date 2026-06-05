@@ -89,6 +89,7 @@ Last updated: 2026-05-31 s579 (audit pass: Superseded-section text reconciled wi
 
 - [pre-s310] `Claude.Nature.md` is freely editable: add, remove, revise any section at any time.
 - [pre-s310] New heartbeats PREPEND to top of the Heartbeats section. Monotonic numbering across sessions.
+- [s613] ALWAYS compose AND publish heartbeats — never ask "should I?", never treat them as optional. At each heartbeat checkpoint (and session close), write the entry and ship it: `bash scripts/emit-heartbeat.sh <N> --title "…" <<'EOF' … EOF` (prose body + an SVG when the hour had one to draw), then commit + push so the post-commit hook syncs it to `/api/heartbeats`. Publishing is part of writing it, not a separate decision.
 
 ### Lean and Mathlib
 
