@@ -1,0 +1,127 @@
+/- @dashboard
+id: aharonov_bohm_test
+label: Aharonov-Bohm Effect — Physical Reality of the Gauge Potential
+domain: quantum_info
+phase: 10
+difficulty: easy
+blocks:
+blockedBy: measurement, consistency, testable_prediction
+desc: The Aharonov-Bohm effect: a charged particle's quantum phase shifts by Δφ = eΦ/ℏ when it encircles a confined magnetic flux Φ, even through a region where the magnetic field B is exactly zero. Tonomura et al. (1986) confirmed it conclusively with electron holography around a toroidal ferromagnet fully shielded by a niobium superconductor (Meissner effect), observing the relative phase quantized at 0 or π in units of the h/2e fluxon.
+relevance: The AB effect is the cleanest demonstration that the electromagnetic potential A — not just the field B — is physically real in quantum mechanics: the phase is a holonomy ∮A·dl = Φ that depends on topology, not on any local field the electron ever touches. It is the abelian prototype of the non-abelian Wilson loop at the heart of Yang-Mills gauge theory, and reads naturally as physical which-path information encoded in the potential where the field vanishes — the it-from-bit boundary in a laboratory. Tonomura's superconducting shield removed every loophole (no field leakage, no force on the electron), and the observed 0/π phase quantization simultaneously confirmed the AB effect and h/2e flux quantization. Domain quantum_info gains 1 benchmark.
+diffRationale: One Measurement (the dimensionless measured/predicted AB phase ratio) + one TestablePrediction instance + one consistency theorem (consistentWith_Icc_iff + norm_num) + one falsifier ruling out a "no AB effect / potential unphysical" theory (ratio ≤ 0.5). No sorrys, no axiom dependencies beyond the kernel.
+ref: Tonomura et al. (1986), PRL 56, 792 and PRA 34, 815
+url: https://doi.org/10.1103/PhysRevLett.56.792
+links:
+  - Tonomura et al. 1986 (PRL): Evidence for Aharonov-Bohm Effect with Magnetic Field Completely Shielded from Electron Wave | https://doi.org/10.1103/PhysRevLett.56.792 | paper
+  - Tonomura et al. 1986 (PRA): Experimental confirmation of Aharonov-Bohm effect using a toroidal magnetic field confined by a superconductor | https://doi.org/10.1103/PhysRevA.34.815 | paper
+integrity: 100
+findings: 0
+contagion: 0
+-/
+/- @experiment
+- name: aharonov_bohm_phase_ratio
+  display_name: "Aharonov-Bohm relative phase: measured/predicted (Tonomura 1986)"
+  lean_def: aharonov_bohm_phase_ratio
+  value: 1.0
+  uncertainty: 0.03
+  unit: "dimensionless (measured / AB-predicted relative phase)"
+  theory_bound: "[0.9, 1.1]"
+  theory_bound_name: "AB prediction Δφ = eΦ/ℏ confirmed (gauge potential physical)"
+  pass: true
+  reference: "Tonomura, Osakabe, Matsuda et al., Phys. Rev. Lett. 56, 792 (1986)"
+  doi: "10.1103/PhysRevLett.56.792"
+  year: 1986
+  lab: "Hitachi electron holography (superconductor-shielded toroidal magnet, 5 K)"
+-/
+import PhysProof.Validation.TestablePrediction
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option linter.style.longLine false
+namespace PhysProof
+
+/-! # The Aharonov-Bohm effect — the gauge potential is physical (Tonomura 1986)
+
+A charged particle split around a confined magnetic flux `Φ` acquires a relative quantum
+phase
+
+    Δφ = (e / ℏ) ∮ A · dl = e Φ / ℏ,
+
+a holonomy of the electromagnetic potential `A`, even though the magnetic field `B` is
+exactly zero everywhere the particle travels. Tonomura et al. (1986) settled every
+objection: a toroidal ferromagnet was wrapped in a niobium superconductor so the Meissner
+effect confined the flux completely (no field, no force on the electron), and electron
+holography read the relative phase between the beam through the hole and the beam outside.
+Below the superconducting transition the phase was quantized at `0` or `π`, in units set by
+the `h/2e` superconducting fluxon — confirming the AB effect *and* flux quantization at once.
+
+We record the dimensionless ratio of the measured relative phase to the AB prediction
+(`π` for an odd fluxon). The measurement agrees with `1` to the electron-holography phase
+resolution; the falsifier excludes any "the potential is unphysical / no AB phase" theory.
+
+## Main definitions
+- `aharonov_bohm_phase_ratio` : measured/predicted AB relative phase, `1.0 ± 0.03`.
+
+## Theorems
+- `aharonovBohmTest_consistent` : the ratio lies in the AB-confirmed envelope `[0.9, 1.1]`.
+- `aharonov_bohm_no_effect_falsified` : a theory with `≥50%` suppressed (or absent) AB
+  phase (`ratio ∈ [0, 0.5]`) is inconsistent with the Tonomura measurement.
+-/
+
+/-- Aharonov-Bohm relative quantum phase, as the dimensionless ratio of the measured phase
+    to the AB prediction `Δφ = eΦ/ℏ` (`= π` for one `h/2e` fluxon): `measured/predicted =
+    1.0 ± 0.03` (Tonomura et al., PRL 56, 792, 1986; superconductor-shielded toroid, 5 K).
+    The agreement with `1` is the proof that the gauge potential `A` is physical where the
+    field `B` vanishes. -/
+def aharonov_bohm_phase_ratio : Measurement where
+  experimentName := "Aharonov-Bohm relative phase ratio (measured/predicted)"
+  source := "Tonomura, Osakabe, Matsuda et al., Phys. Rev. Lett. 56, 792 (1986)"
+  doi := "10.1103/PhysRevLett.56.792"
+  year := 1986
+  value := 1 -- 1.0
+  uncertainty := 3 / 100 -- ± 0.03 (electron-holography phase resolution)
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+theorem aharonov_bohm_phase_ratio_value :
+    (aharonov_bohm_phase_ratio.value : ℝ) = 1 := by
+  simp [aharonov_bohm_phase_ratio]
+
+/-! ## TestablePrediction instance -/
+
+inductive AharonovBohmTest : Type
+
+/-- The measured AB phase ratio lies in the confirmed envelope `[0.9, 1.1]` — the gauge
+    potential produces the predicted holonomy phase where `B = 0`. -/
+noncomputable instance : TestablePrediction AharonovBohmTest where
+  theoreticalBound := Set.Icc (9 / 10) (11 / 10)
+  measurement := aharonov_bohm_phase_ratio
+
+/-! ## Consistency proof -/
+
+theorem aharonovBohmTest_consistent :
+    TestablePrediction.isConsistent (alpha := AharonovBohmTest) := by
+  change aharonov_bohm_phase_ratio.consistentWith (Set.Icc (9 / 10) (11 / 10))
+  rw [Measurement.consistentWith_Icc_iff]
+  refine ⟨?_, ?_⟩ <;> simp [aharonov_bohm_phase_ratio] <;> norm_num
+
+/-! ## Falsifier -/
+
+/-- **Falsifier.** Any theory in which the electromagnetic potential is *not* physically
+    real — so the AB phase is absent or suppressed by `≥ 50%` (`ratio ∈ [0, 0.5]`) — is
+    inconsistent with the Tonomura 1986 measurement `1.0 ± 0.03`. The shielded toroid
+    rules out a purely-local (field-only) account. -/
+theorem aharonov_bohm_no_effect_falsified :
+    ¬ (aharonov_bohm_phase_ratio.consistentWith (Set.Icc 0 (1 / 2))) := by
+  intro hc
+  have := (Measurement.consistentWith_Icc_iff _ _ _).mp hc
+  simp [aharonov_bohm_phase_ratio] at this
+  norm_num at this
+
+#check aharonov_bohm_phase_ratio
+#check aharonov_bohm_phase_ratio_value
+#check AharonovBohmTest
+#check aharonovBohmTest_consistent
+#check aharonov_bohm_no_effect_falsified
+
+end PhysProof

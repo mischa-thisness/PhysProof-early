@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-04T23:48:45.596996",
+  "generated": "2026-06-05T00:08:24.974018",
   "stats": {
     "total": 13,
     "total_sorry_tokens": 13,
@@ -48313,6 +48313,43 @@
         {
           "title": "Ashtekar-Lewandowski 1997: Quantum Theory of Gravity I -- Area Operators",
           "url": "https://arxiv.org/abs/gr-qc/9602046",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean",
+      "id": "aharonov_bohm_test",
+      "label": "Aharonov-Bohm Effect \u2014 Physical Reality of the Gauge Potential",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "measurement",
+        "consistency",
+        "testable_prediction"
+      ],
+      "desc": "The Aharonov-Bohm effect: a charged particle's quantum phase shifts by \u0394\u03c6 = e\u03a6/\u210f when it encircles a confined magnetic flux \u03a6, even through a region where the magnetic field B is exactly zero. Tonomura et al. (1986) confirmed it conclusively with electron holography around a toroidal ferromagnet fully shielded by a niobium superconductor (Meissner effect), observing the relative phase quantized at 0 or \u03c0 in units of the h/2e fluxon.",
+      "relevance": "The AB effect is the cleanest demonstration that the electromagnetic potential A \u2014 not just the field B \u2014 is physically real in quantum mechanics: the phase is a holonomy \u222eA\u00b7dl = \u03a6 that depends on topology, not on any local field the electron ever touches. It is the abelian prototype of the non-abelian Wilson loop at the heart of Yang-Mills gauge theory, and reads naturally as physical which-path information encoded in the potential where the field vanishes \u2014 the it-from-bit boundary in a laboratory. Tonomura's superconducting shield removed every loophole (no field leakage, no force on the electron), and the observed 0/\u03c0 phase quantization simultaneously confirmed the AB effect and h/2e flux quantization. Domain quantum_info gains 1 benchmark.",
+      "diffRationale": "One Measurement (the dimensionless measured/predicted AB phase ratio) + one TestablePrediction instance + one consistency theorem (consistentWith_Icc_iff + norm_num) + one falsifier ruling out a \"no AB effect / potential unphysical\" theory (ratio \u2264 0.5). No sorrys, no axiom dependencies beyond the kernel.",
+      "ref": "Tonomura et al. (1986), PRL 56, 792 and PRA 34, 815",
+      "url": "https://doi.org/10.1103/PhysRevLett.56.792",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Tonomura et al. 1986 (PRL): Evidence for Aharonov-Bohm Effect with Magnetic Field Completely Shielded from Electron Wave",
+          "url": "https://doi.org/10.1103/PhysRevLett.56.792",
+          "type": "paper"
+        },
+        {
+          "title": "Tonomura et al. 1986 (PRA): Experimental confirmation of Aharonov-Bohm effect using a toroidal magnetic field confined by a superconductor",
+          "url": "https://doi.org/10.1103/PhysRevA.34.815",
           "type": "paper"
         }
       ],
