@@ -26,9 +26,13 @@ Clausius relation on ALL null vectors forces R_mu_nu = 8*pi*G*T_mu_nu + f*g_mu_n
 file formalizes the argument in three layers: Lorentzian bilinear forms with the Minkowski
 metric, the polarization identity and null-determines-tensor lemma (if B vanishes on all
 null vectors then B = f*eta), and Jacobson's main theorem reducing the Einstein equations
-to thermodynamics. The null-orthogonal-vanish lemma is proved sorry-free; the full
-null-determines-tensor lemma and Jacobson's theorem are structurally complete pending the
-coordinate proof of the algebraic lemma.
+to thermodynamics. All three layers are proved sorry-free: the null-orthogonal-vanish
+lemma, the full null-determines-tensor lemma (a ~250-line coordinate proof using
+Pythagorean-triple null vectors, session 166), and Jacobson's main theorem
+jacobson_einstein_from_thermodynamics. Session 613 retired the GravityIsEquationOfStateHolds
+axiom by defining it as the genuine universally-quantified Jacobson statement and proving it
+from that theorem; the only remaining axiom is VerlindeEntropicGravityHolds (no in-house
+proven counterpart — it needs holographic-screen surface integrals absent from Mathlib).
 -/
 /- REFERENCES
 PAPER: Padmanabhan, Rep. Prog. Phys. 73 (2010) 046901, Section 3.2
@@ -680,14 +684,32 @@ The analogy:
 | Entropy            | Bekenstein horizon entropy |
 | First law (δQ=TδS) | Clausius relation          |
 
-Upgraded (session 244) to opaque `GravityIsEquationOfStateHolds`. -/
-opaque GravityIsEquationOfStateHolds : Prop
-axiom GravityIsEquationOfStateHolds.placeholder : GravityIsEquationOfStateHolds
+Session 244 made this an opaque `Prop` discharged by an `axiom` placeholder.
+Session 613 **retires that axiom**: `GravityIsEquationOfStateHolds` is now
+*defined* as the genuine, universally-quantified Jacobson statement — for every
+data configuration on which the Clausius relation holds across all local Rindler
+horizons, the Einstein field equations follow — and is proved from the already-
+genuine `jacobson_einstein_from_thermodynamics`. The proof body is a real
+theorem application, not a re-export of the axiom, so this is an honest
+axiom-discharge → genuine retirement (no smuggling; cf. docs/AXIOM-DISCHARGE-PROTOCOL.md). -/
+def GravityIsEquationOfStateHolds : Prop :=
+  ∀ data : JacobsonData, ClausiusOnAllHorizons data →
+    ∃ f : ℝ, ∀ u v : Fin 4 → ℝ,
+      data.ricci.toFun u v =
+        8 * Real.pi * data.G_newton * data.stressEnergy.toFun u v +
+        f * minkowskiMetric.toFun u v
 
 theorem gravity_is_equation_of_state : GravityIsEquationOfStateHolds :=
-  GravityIsEquationOfStateHolds.placeholder
+  fun data hClausius => jacobson_einstein_from_thermodynamics data hClausius
 
-/-- Opaque placeholder for Verlinde's entropic gravity. -/
+/-- Honest axiom for Verlinde's entropic gravity. Unlike
+`GravityIsEquationOfStateHolds` (retired to a genuine theorem in session 613),
+this proposition has **no in-house proven counterpart**: deriving Newton's
+`F = ma` from an entropic force requires the holographic-screen apparatus —
+equipartition of microstates on a closed screen, the screen's surface-gravity
+integral, and the Unruh-temperature/entropy-gradient identity — none of which
+exist in Mathlib or in PhysProof. Session 613 reviewed it and deliberately kept
+it as an honest axiom (the right idiom for "stated, not yet proved"). -/
 opaque VerlindeEntropicGravityHolds : Prop
 axiom VerlindeEntropicGravityHolds.placeholder : VerlindeEntropicGravityHolds
 
@@ -697,11 +719,14 @@ can be derived from entropic force on a holographic screen.
 This extends Jacobson's idea: not just Einstein equations, but
 even Newton's second law is thermodynamic in origin.
 
-Upgraded (session 244) to opaque `VerlindeEntropicGravityHolds`. -/
+Held as an honest axiom (see `VerlindeEntropicGravityHolds` above): the
+holographic-screen surface integral it needs is not yet built in-house. -/
 theorem verlinde_entropic_gravity : VerlindeEntropicGravityHolds :=
   VerlindeEntropicGravityHolds.placeholder
-  -- SORRY STATUS: Verlinde's entropic gravity argument
-  -- DIFFICULTY: Medium-hard (needs holographic screen framework)
+  -- AXIOM STATUS: honest axiom — body discharges the named axiom because the
+  -- holographic-screen derivation is genuinely not yet formalized (in-house
+  -- build-queue item, not a Mathlib blocker per the s397 charter).
+  -- DIFFICULTY: needs holographic-screen surface-integral apparatus
   -- REFERENCE: Verlinde, JHEP 1104 (2011) 029
 
 end PhysProof.Jacobson

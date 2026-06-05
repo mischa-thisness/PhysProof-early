@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-04T20:11:40.106041",
+  "generated": "2026-06-04T20:16:16.748971",
   "stats": {
     "total": 13,
     "total_sorry_tokens": 13,
@@ -29561,7 +29561,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-08T20:24:03.125850",
       "last_attempt_notes": "",
-      "line": 282,
+      "line": 286,
       "missing_typeclasses": [],
       "name": "theorem null_determines_tensor",
       "reference": "Padmanabhan, Rep. Prog. Phys. 73 (2010) 046901, Section 3.2",
@@ -29607,7 +29607,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 133] [success] ! Einstein equations from thermodynamics (Jacobson 1995). File completely restructured from vacuous 4-Prop axioms to genuine formalization: SymBilinForm on R^4, Minkowski metric eta=diag(-1,1,1,1), ClausiusOnAllHorizons = R(k,k) = 8piG*T(k,k) for all null k. Proof: D := R - 8piG*T, Clausius gives D(k,k) = 0 for null k, null_determines_tensor gives D = f*eta. 14 new proved declarations including polarization identity, null_orthogonal_vanish, vacuum corollary.",
-      "line": 596,
+      "line": 600,
       "missing_typeclasses": [],
       "name": "theorem jacobson_einstein_from_thermodynamics",
       "reference": "Jacobson, Phys. Rev. Lett. 75 (1995) 1260",
@@ -29622,7 +29622,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 687,
+      "line": 702,
       "name": "theorem gravity_is_equation_of_state",
       "kind": "theorem",
       "decl_name": "gravity_is_equation_of_state",
@@ -29660,7 +29660,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 701,
+      "line": 724,
       "name": "theorem verlinde_entropic_gravity",
       "kind": "theorem",
       "decl_name": "verlinde_entropic_gravity",
@@ -44805,7 +44805,7 @@
           "type": "wiki"
         }
       ],
-      "axiom_count": 2,
+      "axiom_count": 1,
       "status": "done",
       "sorry_count": 0
     },

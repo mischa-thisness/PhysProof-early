@@ -880,10 +880,11 @@ def frontierResearchItems : List String :=
       -- Van Raamsdonk 2010 "Building up spacetime with quantum
       -- entanglement." ER=EPR informal motivation; entanglement
       -- structure determines emergent geometry. arXiv:1005.3035.
-    "GravityIsEquationOfStateHolds.placeholder",
-      -- Jacobson 1995 "Thermodynamics of spacetime: the Einstein
-      -- equation of state." Einstein field equations derived from
-      -- local Clausius relation δQ = T·dS. arXiv:gr-qc/9504004.
+      -- GravityIsEquationOfStateHolds.placeholder RETIRED (session 613):
+      -- redefined as the genuine ∀-quantified Jacobson statement and proved
+      -- from jacobson_einstein_from_thermodynamics. Jacobson 1995
+      -- "Thermodynamics of spacetime: the Einstein equation of state",
+      -- arXiv:gr-qc/9504004 — now a theorem, no longer an axiom.
     "VerlindeEntropicGravityHolds.placeholder",
       -- Verlinde 2010 "On the origin of gravity and the laws of
       -- Newton." Gravity as an entropic force from holographic
