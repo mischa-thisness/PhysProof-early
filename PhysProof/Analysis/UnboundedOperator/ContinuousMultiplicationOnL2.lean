@@ -515,11 +515,50 @@ theorem mulL2_no_eigenvector (hφ : Measurable φ) (hM : ∀ᵐ x ∂μ, ‖φ x
   · exact absurd (sub_eq_zero.mp h) hnex
   · simpa using h
 
+/-! ### Stage 9 — the spectrum is closed -/
+
+/-- **The essential range is closed.** A value `z` outside `essRange φ` has a positive radius
+`ε` whose near-level-set is null; by the triangle inequality every `z'` within `ε/2` of `z`
+inherits a null near-level-set (radius `ε/2`), so the complement is open. This is the intrinsic
+topological fact behind "the spectrum is closed": it holds for *any* `φ` and *any* `μ`, with no
+operator or finiteness assumption. -/
+theorem essRange_isClosed : IsClosed (essRange φ μ) := by
+  rw [← isOpen_compl_iff, Metric.isOpen_iff]
+  intro z hz
+  rw [Set.mem_compl_iff, mem_essRange_iff, not_forall] at hz
+  obtain ⟨ε, hε⟩ := hz
+  rw [Classical.not_imp, not_not] at hε
+  obtain ⟨hε0, hμ⟩ := hε
+  refine ⟨ε / 2, by positivity, ?_⟩
+  intro z' hz'
+  rw [Metric.mem_ball] at hz'
+  rw [Set.mem_compl_iff, mem_essRange_iff, not_forall]
+  refine ⟨ε / 2, ?_⟩
+  rw [Classical.not_imp, not_not]
+  refine ⟨by positivity, ?_⟩
+  have hsub : {x | dist (φ x) z' < ε / 2} ⊆ {x | dist (φ x) z < ε} := by
+    intro x hx
+    simp only [Set.mem_setOf_eq] at hx ⊢
+    calc dist (φ x) z ≤ dist (φ x) z' + dist z' z := dist_triangle _ _ _
+      _ < ε / 2 + ε / 2 := by linarith
+      _ = ε := by ring
+  exact measure_mono_null hsub hμ
+
+/-- **The spectrum of `mulL2 φ` is closed** — read off `mulL2_spectrum` and `essRange_isClosed`.
+The standard property of a bounded operator's spectrum, here for the continuum multiplication
+operator. (The general `spectrum.isClosed` agrees; this routes through the essential range.) -/
+theorem mulL2_spectrum_isClosed [IsFiniteMeasure μ] (hφ : Measurable φ)
+    (hM : ∀ᵐ x ∂μ, ‖φ x‖ ≤ M) (hM0 : 0 ≤ M) :
+    IsClosed (spectrum ℂ (mulL2 hφ hM hM0)) := by
+  rw [mulL2_spectrum hφ hM hM0]; exact essRange_isClosed
+
 #check @mulL2_adjoint
 #check @mulL2_isSelfAdjoint
 #check @mulL2_le_opNorm_of_lt
 #check @mulL2_opNorm_eq
 #check @mulL2_no_eigenvector
+#check @essRange_isClosed
+#check @mulL2_spectrum_isClosed
 
 end UnboundedOperator
 
@@ -545,5 +584,7 @@ assert_no_sorry UnboundedOperator.mulL2_spectrum_real
 assert_no_sorry UnboundedOperator.mulL2_le_opNorm_of_lt
 assert_no_sorry UnboundedOperator.mulL2_opNorm_eq
 assert_no_sorry UnboundedOperator.mulL2_no_eigenvector
+assert_no_sorry UnboundedOperator.essRange_isClosed
+assert_no_sorry UnboundedOperator.mulL2_spectrum_isClosed
 end PhysProof
 -- ============================================================

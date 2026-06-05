@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace,Menlo,monospace">
+  <defs>
+    <linearGradient id="bg619" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a0e16"/><stop offset="1" stop-color="#0d1322"/>
+    </linearGradient>
+    <radialGradient id="flux619" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#7c4a03"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg619)"/>
+  <text x="30" y="34" fill="#e5e7eb" font-size="17" font-weight="bold">A phase from a field you never touch — the Aharonov-Bohm effect</text>
+  <text x="30" y="68" fill="#64748b" font-size="12">session 619 · &#8750;A&#183;dl = &#934;  &#8658;  &#916;&#966; = e&#934;/&#8463;  even where B = 0 · the gauge potential is physical (Tonomura 1986)</text>
+
+  <!-- AB setup: electron split around shielded flux -->
+  <text x="60" y="100" fill="#94a3b8" font-size="11">electron split around shielded flux</text>
+  <!-- source + detector -->
+  <circle cx="74" cy="160" r="4" fill="#e5e7eb"/><text x="56" y="178" fill="#64748b" font-size="9">source</text>
+  <circle cx="346" cy="160" r="4" fill="#e5e7eb"/><text x="330" y="178" fill="#64748b" font-size="9">detector</text>
+  <!-- two paths around the flux (B=0 on both) -->
+  <path d="M74,160 C140,108 260,108 346,160" fill="none" stroke="#7dd3fc" stroke-width="2.2"/>
+  <path d="M74,160 C140,212 260,212 346,160" fill="none" stroke="#a78bfa" stroke-width="2.2"/>
+  <!-- shielded flux region: B inside, zero outside -->
+  <circle cx="210" cy="160" r="24" fill="url(#flux619)"/>
+  <text x="198" y="164" fill="#1a1205" font-size="10" font-weight="bold">&#934;</text>
+  <text x="184" y="160" fill="#fbbf24" font-size="8"></text>
+  <text x="162" y="134" fill="#fbbf24" font-size="9">B&#8800;0 (shielded)</text>
+  <text x="120" y="200" fill="#475569" font-size="9">B = 0 on both paths</text>
+  <!-- circulating potential A -->
+  <path d="M210,120 A40,40 0 0 1 250,160" fill="none" stroke="#2dd4bf" stroke-width="1.2" opacity="0.8"/>
+  <polygon points="250,160 244,153 252,151" fill="#2dd4bf"/>
+  <text x="248" y="128" fill="#2dd4bf" font-size="9">A</text>
+
+  <!-- interference shift -->
+  <text x="400" y="100" fill="#94a3b8" font-size="11">interference: fringes shift by &#916;&#966;</text>
+  <line x1="400" y1="165" x2="600" y2="165" stroke="#334155" stroke-width="1"/>
+  <path d="M400,140 C412,120 424,120 436,140 C448,160 460,160 472,140 C484,120 496,120 508,140 C520,160 532,160 544,140 C556,120 568,120 580,140"
+        fill="none" stroke="#475569" stroke-width="1.4" opacity="0.6"/>
+  <path d="M412,140 C424,120 436,120 448,140 C460,160 472,160 484,140 C496,120 508,120 520,140 C532,160 544,160 556,140 C568,120 580,120 592,140"
+        fill="none" stroke="#2dd4bf" stroke-width="1.8"/>
+  <text x="404" y="200" fill="#2dd4bf" font-size="9">shifted: &#916;&#966; = e&#934;/&#8463;  &#8594; 0 or &#960; (h/2e)</text>
+
+  <!-- Wilson-loop bridge -->
+  <text x="640" y="100" fill="#94a3b8" font-size="11">abelian &#8594; non-abelian</text>
+  <text x="646" y="126" fill="#cbd5e1" font-size="11">&#8750;A&#183;dl = U(1) Wilson loop</text>
+  <text x="646" y="150" fill="#cbd5e1" font-size="11">gauge-invariant holonomy</text>
+  <text x="646" y="178" fill="#fbbf24" font-size="11">&#8594; Yang-Mills (non-abelian)</text>
+  <text x="646" y="200" fill="#64748b" font-size="9">the loop the mass gap lives on</text>
+
+  <text x="30" y="294" fill="#475569" font-size="11">Which-path information the electron carries is written in the potential where the field is zero — the it-from-bit boundary in a lab, and the abelian base case of the gauge loop Yang-Mills is built on.</text>
+</svg>
