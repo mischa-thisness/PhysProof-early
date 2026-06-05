@@ -790,6 +790,40 @@ body:not([data-pp-level]) .pp-lvl-undergrad { display: block; }  /* safety net i
 
 .ev-proved { background: color-mix(in srgb, var(--green) 3%, transparent); border-left: 2px solid var(--green); }
 .ev-milestone { background: color-mix(in srgb, var(--coral) 3%, transparent); border-left: 2px solid var(--coral); }
+
+/* === Session 614: cognition gets first-class card identity ===
+   High-signal reasoning types previously had only a tinted icon — visually
+   quieter than a routine proved/milestone. Give them the same left-border
+   ladder so the thinking stream is the most scannable thing in the feed. */
+.ev-insight { border-left: 2px solid #a28de8; }
+.ev-strategy { border-left: 2px solid var(--pink); }
+.ev-pattern { border-left: 2px solid var(--ev-pattern); }
+.ev-stuck { border-left: 2px solid var(--amber); }
+.ev-connection { border-left: 2px solid var(--ev-translation); }
+.ev-explain { border-left: 2px solid var(--cyan); }
+.ev-hypothesis { border-left: 2px solid var(--warning-text); }
+.ev-calibration { border-left: 2px solid var(--warning-text); }
+.ev-surprise { border-left: 2px solid var(--ev-surprise); background: color-mix(in srgb, var(--ev-surprise) 4%, transparent); }
+.ev-deadend { border-left: 2px solid var(--ev-deadend); background: color-mix(in srgb, var(--ev-deadend) 4%, transparent); }
+.ev-surprise .event-icon { background: color-mix(in srgb, var(--ev-surprise) 14%, transparent); color: var(--ev-surprise); }
+.ev-deadend .event-icon { background: color-mix(in srgb, var(--ev-deadend) 14%, transparent); color: var(--ev-deadend); }
+.ev-explain .event-icon { background: color-mix(in srgb, var(--cyan) 12%, transparent); color: var(--cyan); }
+.ev-connection .event-icon { background: color-mix(in srgb, var(--ev-translation) 12%, transparent); color: var(--ev-translation); }
+.ev-calibration .event-icon { background: color-mix(in srgb, var(--warning-text) 12%, transparent); color: var(--warning-text); }
+.ev-hypothesis .event-icon { background: color-mix(in srgb, var(--warning-text) 12%, transparent); color: var(--warning-text); }
+/* figure = decoration: muted, no left accent, so it never competes with cognition */
+.ev-figure .event-icon { background: color-mix(in srgb, var(--text3) 12%, transparent); color: var(--text3); }
+.ev-figure .event-type { opacity: 0.6; }
+/* lifecycle scaffolding reads as muted telemetry, not low-priority cognition */
+.ev-pipeline_step .event-icon, .ev-briefing .event-icon { background: color-mix(in srgb, var(--text3) 10%, transparent); color: var(--text3); }
+
+/* Feed lens toggle (Cognition / All / Build) — session 614 */
+.feed-lens { display: inline-flex; gap: 4px; align-items: center; margin-left: 6px; }
+.feed-lens-pill { font: inherit; font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text3); background: transparent; border: 1px solid color-mix(in srgb, var(--text3) 30%, transparent); border-radius: 999px; padding: 1px 8px; cursor: pointer; transition: color .12s, border-color .12s, background .12s; }
+.feed-lens-pill:hover { color: var(--text2); border-color: color-mix(in srgb, var(--text2) 50%, transparent); }
+.feed-lens-pill.active { color: var(--amber); border-color: var(--amber); background: color-mix(in srgb, var(--amber) 10%, transparent); }
+.event-proved-meta { display: flex; gap: 6px; flex-wrap: wrap; padding-left: 26px; margin-top: 3px; }
+.ev-meta-chip { font-size: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; border: 1px solid; border-radius: 3px; padding: 0 5px; opacity: 0.85; }
 .ev-error .event-message { color: var(--error-msg); }
 .ev-context .event-icon { background: color-mix(in srgb, var(--cyan) 12%, transparent); color: var(--cyan); }
 .ev-sysmetrics .event-icon { background: color-mix(in srgb, var(--text3) 12%, transparent); color: var(--text3); }

@@ -12289,7 +12289,8 @@ var ICONS = {
   dependency:'\\u2193', difficulty_revision:'\\u2195', axiom_alarm:'\\u26a0', pattern:'\\u2261',
   goal_state:'?', tactic_progress:'\\u25b8', eureka:'!', loogle_hit:'L', leansearch_hit:'S',
   struggle:'\\u2620', explain:'\\u2139', connection:'\\u2194',
-  wrong:'\\u2718', question:'\\u2753', calibration:'\\u2696'
+  wrong:'\\u2718', question:'\\u2753', calibration:'\\u2696',
+  surprise:'\\u26a1', deadend:'\\u26d4', figure:'\\u25a3', briefing:'\\u25a4', validation:'\\u25c8'
 };
 var TYPE_LABELS = {
   attempt:'attempt', error:'error', insight:'insight', proved:'proved',
@@ -12301,6 +12302,7 @@ var TYPE_LABELS = {
   goal_state:'goal', tactic_progress:'tactic', eureka:'eureka', loogle_hit:'loogle', leansearch_hit:'leansearch',
   struggle:'struggle', explain:'explain', connection:'connection',
   wrong:'wrong', question:'question', calibration:'calibration',
+  surprise:'surprise', deadend:'dead end', figure:'figure', briefing:'briefing', validation:'validation', reasoning:'reasoning', pipeline_step:'pipeline',
   // QW-13 (s469): live compliance event type. Emit via emit.sh compliance
   // (target) "(message)" to surface a per-event compliance signal alongside
   // the emission-analytics rolling-window trend. Distinct from note (used
@@ -12316,6 +12318,7 @@ var TYPE_COLORS = {
   pivot:'var(--ev-pivot)', discovery:'var(--ev-discovery)', translation:'var(--ev-translation)', counterexample:'var(--ev-counterexample)',
   dependency:'var(--ev-dependency)', difficulty_revision:'var(--warning-text)', axiom_alarm:'var(--ev-axiom-alarm)', pattern:'var(--ev-pattern)',
   reasoning:'var(--ev-discovery)',
+  surprise:'var(--ev-surprise)', deadend:'var(--ev-deadend)', figure:'var(--text3)', briefing:'var(--text3)', validation:'var(--ev-discovery)',
   goal_state:'var(--cyan)', tactic_progress:'var(--text2)', eureka:'#FFD700', loogle_hit:'var(--ev-discovery)', leansearch_hit:'var(--ev-discovery)',
   struggle:'var(--red)', explain:'var(--cyan)', connection:'var(--ev-translation)',
   wrong:'#ff4444', question:'var(--amber)', calibration:'var(--warning-text)',
@@ -12331,6 +12334,77 @@ var TYPE_COLORS = {
   code:'var(--blue)',                // "key change" events; same family as attempt
   compliance:'#fbbf77'               // QW-13: live compliance signal — amber/yellow for visibility
 };
+
+/* === Session 614: feed lens — foreground the cognitive stream ===
+   The audit (META/emission-audit-2026-06-04.md) found 66-70% of what
+   viewers see is lifecycle scaffolding (lakebuild-dominated), burying the
+   reasoning. The lens defaults to "cognition" so the thinking is the main
+   event; toggles to All (everything) or Build (compile activity). */
+var FEED_COGNITIVE_TYPES = {
+  strategy:1, discovery:1, pivot:1, stuck:1, surprise:1, deadend:1,
+  insight:1, pattern:1, counterexample:1, eureka:1, hypothesis:1,
+  explain:1, connection:1, milestone:1, proved:1, calibration:1, wrong:1, question:1
+};
+var FEED_BUILD_TYPES = { build:1, lakebuild:1, error:1, pipeline_step:1 };
+function feedLensOf() {
+  try { return window._feedLens || 'cognition'; } catch (e) { return 'cognition'; }
+}
+function eventPassesLens(e, lens) {
+  if (!e) return false;
+  if (lens === 'all') return true;
+  var t = e.type;
+  if (lens === 'build') return !!FEED_BUILD_TYPES[t];
+  return !!FEED_COGNITIVE_TYPES[t] || t === 'session_end' || t === 'session_start';
+}
+function ppFeedLensPills() {
+  var lens = feedLensOf();
+  var defs = [['cognition', 'Cognition'], ['all', 'All'], ['build', 'Build']];
+  var h = '<div class="feed-lens" title="Cognition = the thinking stream; All = everything; Build = compile activity">';
+  for (var i = 0; i < defs.length; i++) {
+    var active = defs[i][0] === lens ? ' active' : '';
+    h += '<button class="feed-lens-pill' + active + '" data-lens="' + defs[i][0] + '" onclick="setFeedLens(&#39;' + defs[i][0] + '&#39;)">' + defs[i][1] + '</button>';
+  }
+  return h + '</div>';
+}
+function setFeedLens(lens) {
+  try { window._feedLens = lens; } catch (e) {}
+  try { renderLiveView(); } catch (e) {}
+}
+
+/* Session 614: a freshly-proved theorem should read like a result with
+   stakes, not a one-line CI tick. Join sorry-db at render time to show
+   difficulty + prior-attempt count as chips (hard-won vs first-try). */
+function ppDiffColor(d) {
+  d = (d || '').toLowerCase();
+  if (d === 'trivial' || d === 'easy') return 'var(--green)';
+  if (d === 'medium') return 'var(--amber)';
+  if (d === 'hard' || d === 'very-hard') return 'var(--coral)';
+  if (d === 'research') return 'var(--purple)';
+  return 'var(--text3)';
+}
+function ppProvedMeta(target, sorrys) {
+  if (!target || !sorrys || !sorrys.length) return '';
+  var found = null;
+  for (var i = 0; i < sorrys.length; i++) {
+    var nm = sorrys[i].name || '';
+    if (nm === target || (nm.length > target.length && nm.slice(-(target.length + 1)) === '.' + target)) {
+      found = sorrys[i]; break;
+    }
+  }
+  if (!found) return '';
+  var chips = [];
+  var diff = (found.difficulty || '').toLowerCase();
+  if (diff && diff !== 'unknown') {
+    var dc = ppDiffColor(diff);
+    chips.push('<span class="ev-meta-chip" style="border-color:' + dc + ';color:' + dc + '">' + esc(diff) + '</span>');
+  }
+  var att = found.attempts || (found.attempt_history ? found.attempt_history.length : 0);
+  if (att && att > 0) {
+    chips.push('<span class="ev-meta-chip" style="border-color:var(--amber);color:var(--amber)">' + att + ' prior attempt' + (att === 1 ? '' : 's') + '</span>');
+  }
+  if (!chips.length) return '';
+  return '<div class="event-proved-meta">' + chips.join('') + '</div>';
+}
 
 function formatEventMessage(e) {
   var msg = e.message || '';
@@ -13644,6 +13718,7 @@ function renderLiveView() {
   // - pulse/autopilot events are telemetry noise, not feed-worthy.
   // - calibration loop_iter with 0-cognitive-event message is an empty-cycle
   //   stub; not feed-worthy.
+  var _lens = feedLensOf();
   var evts = events.filter(function(e) {
     if (!e) return false;
     var t = (e.type || '').toLowerCase();
@@ -13651,6 +13726,7 @@ function renderLiveView() {
     if (t === 'pulse' && tgt.indexOf('autopilot') !== -1) return false;
     if (t === 'calibration' && tgt.indexOf('loop_iter') === 0
         && e.message && e.message.indexOf('(0 manual cognitive events') !== -1) return false;
+    if (!eventPassesLens(e, _lens)) return false;
     return true;
   }).reverse();
   rebuildTargetFileMaps(sorrys);
@@ -13763,6 +13839,7 @@ function renderLiveView() {
   html += '<div class="feed">'
     + '<div class="feed-header">'
     + '<div class="feed-title-block" role="button" tabindex="0" title="Click to read the current session briefing" onclick="openBriefingModal(this)" onkeydown="if(event.key===&#39;Enter&#39;||event.key===&#39; &#39;){event.preventDefault();openBriefingModal(this);}"><span class="feed-title">Live proof activity</span></div>'
+    + ppFeedLensPills()
     + (function() {
         var v = appData && appData.sessionVitals;
         if (!v || !v.received_at) return '';
@@ -13817,6 +13894,7 @@ function renderLiveView() {
           + '<div class="event-time" title="' + absTime(e.timestamp) + '">' + relTime(e.timestamp) + '</div>'
           + '</div>'
           + (e.message && e.type !== 'code' && !isRawBuild ? '<div class="event-message">' + (isEureka ? '<em>' : '') + formatEventMessage(e) + (isEureka ? '</em>' : '') + '</div>' : '')
+          + (e.type === 'proved' ? ppProvedMeta(displayTarget, sorrys) : '')
           + (e.type === 'code' && e.message ? '<div class="event-code">' + esc(e.message) + '</div>' : '')
           + (isRawBuild && e.message ? '<details class="event-code-details"><summary style="cursor:pointer;font-size:9px;color:var(--text3);padding:4px 0 2px 26px">build output (' + e.message.split('\\n').length + ' lines)</summary><div class="event-code">' + esc(e.message) + '</div></details>' : '')
           + (e.branch ? '<div class="event-branch">&#9095; ' + esc(e.branch) + ' ' + esc(e.git_hash || '') + '</div>' : '')
@@ -17522,7 +17600,9 @@ async function fetchData(retries) {
           appData.lastActivity = newData.lastActivity;
           appData.sysmetrics = newSm || oldSm;
           var frag = document.createDocumentFragment();
+          var _lens = feedLensOf();
           newOnly.forEach(function(e) {
+            if (!eventPassesLens(e, _lens)) return;
             var isRawBuild = e.type === 'lakebuild' && e.target && e.target.indexOf('raw:') === 0;
             var displayTarget = isRawBuild ? e.target.slice(4) : e.target;
             var isEureka = e.type === 'eureka';

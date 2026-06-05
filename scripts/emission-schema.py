@@ -14,6 +14,7 @@ Usage:
 
 import argparse
 import json
+import re
 import sys
 
 # ── Schema definitions ──────────────────────────────────────────────
@@ -94,6 +95,40 @@ EVENT_SCHEMAS = {
     'counterexample': {
         'required': ['target', 'message'],
         'optional': ['depth'],
+        'constraints': {
+            'message': {'min_len': 10,
+                        'hint': 'State the concrete counterexample, not just "X is false"'},
+        },
+    },
+    # ── Session 614: capture currently-invisible cognition ──
+    # The audit (META/emission-audit-2026-06-04.md) found ZERO events across
+    # 226 cognitive emissions that named a surprise, a corrected prediction,
+    # or an abandoned approach. These two types exist to make that visible —
+    # a surprise is the purest evidence of a mind updating; a dead-end shows
+    # a proof was hard-won, not frictionless.
+    'surprise': {
+        'required': ['target', 'message'],
+        'optional': ['depth'],
+        'constraints': {
+            'message': {'min_len': 15,
+                        'hint': 'Template: "Expected X, got Y" — say what you predicted and what actually happened'},
+        },
+    },
+    'deadend': {
+        'required': ['target', 'message'],
+        'optional': ['depth'],
+        'constraints': {
+            'message': {'min_len': 15,
+                        'hint': 'Name the approach you abandoned, the concrete reason it failed, and the cost'},
+        },
+    },
+    # `figure` is the decoration channel: auto-celebration cards, briefing
+    # strips, and other SVG-only payloads route here so they stop diluting
+    # the cognitive `insight` stream (the audit found 79% of `insight`
+    # events were content-free SVG). Not counted as cognitive.
+    'figure': {
+        'required': ['message'],
+        'optional': ['target', 'depth'],
         'constraints': {},
     },
     'axiom_alarm': {
@@ -277,6 +312,21 @@ def validate_event(payload):
         val = payload.get(field, '')
         if not val and val != 0:
             errors.append(f"Missing required field '{field}' for type '{event_type}'")
+
+    # Session 614: an `insight` whose message is essentially just an <svg>
+    # payload (the auto-celebration pattern) carries no reasoning. Steer it
+    # to `figure` so the cognitive stream stays honest.
+    if event_type == 'insight':
+        msg = str(payload.get('message', ''))
+        svg_i = msg.find('<svg')
+        if svg_i >= 0:
+            prose = (msg[:svg_i] + msg.split('</svg>')[-1]).strip()
+            # strip an [EXPLAIN]...[/EXPLAIN] block — that's teaching, not the headline
+            prose = re.sub(r'\[EXPLAIN\].*?\[/EXPLAIN\]', '', prose, flags=re.S).strip()
+            if len(prose) < 40:
+                warnings.append(
+                    "insight is SVG-only — add a one-line finding the picture "
+                    "depicts, or emit as `figure` (decoration is not cognition)")
 
     # Check constraints
     for field, rules in schema.get('constraints', {}).items():

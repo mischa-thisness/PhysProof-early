@@ -55,6 +55,9 @@ MANUAL_ACTIVITY_PRIMARY = {
     'strategy', 'discovery', 'pivot', 'stuck', 'counterexample',
     'calibration', 'connection', 'insight', 'pattern', 'explain',
     'milestone', 'proved',
+    # Session 614: capture currently-invisible cognition (the audit found
+    # 0/226 events naming a surprise or an abandoned approach).
+    'surprise', 'deadend',
 }
 
 # Deprecated but still counted so existing analytics don't break.
@@ -71,12 +74,53 @@ MANUAL_ACTIVITY_TYPES = MANUAL_ACTIVITY_PRIMARY | MANUAL_ACTIVITY_DEPRECATED
 THINKING_TYPES = {
     'wrong', 'question', 'pivot', 'calibration', 'discovery',
     'counterexample', 'connection', 'insight',
+    # Session 614: surprise (a mind updating) and deadend (a search made
+    # visible) are the purest thinking signals — the ones the audit found
+    # entirely absent.
+    'surprise', 'deadend', 'stuck', 'strategy', 'pattern',
 }
 
 AUTO_TELEMETRY_TYPES = {
     'context', 'limits', 'sysmetrics', 'vitals', 'inverter',
     'pipeline_step', 'lakebuild',
 }
+
+# Session 614: decoration. Auto-celebration / briefing SVG strips route to
+# `figure` (see emit.sh). They are real feed content but NOT cognition —
+# excluded from the cognitive denominator and never counted as manual.
+DECORATION_TYPES = {'figure'}
+
+# Session 614: watchdog/backfill IMPOSTORS. The audit found the three
+# richest-SOUNDING cognitive types were 75–100% machine noise wearing a
+# cognitive type name: `stuck|session_gap_detector|missing journal numbers…`
+# (26/30 byte-identical), `calibration|loop_iter…|[auto] iteration N closed`
+# (21/21), and the `strategy|…|briefing ingested; specific strategy events
+# to follow` stub (21/28). These do NOT count toward manual cognition.
+WATCHDOG_TARGETS = {'session_gap_detector', 'journal_quality'}
+WATCHDOG_TARGET_PREFIXES = ('loop_iter', 'autopilot', 'pulse')
+WATCHDOG_MESSAGE_MARKERS = (
+    '[auto]',
+    'specific strategy events to follow',
+    'briefing ingested',
+)
+
+
+def is_watchdog(event_type, target, message):
+    """True if an event wears a cognitive type but is machine backfill/noise.
+
+    Keeps the cognitive stream honest: a viewer scanning for reasoning
+    should not hit the same 'missing journal numbers 499..506' 26 times,
+    and a session should not score its floor off auto-generated stubs.
+    """
+    t = (target or '').lower()
+    msg = (message or '').lower()
+    if t in WATCHDOG_TARGETS:
+        return True
+    if any(t.startswith(p) for p in WATCHDOG_TARGET_PREFIXES):
+        return True
+    if any(marker in msg for marker in WATCHDOG_MESSAGE_MARKERS):
+        return True
+    return False
 
 # Lifecycle events (session_start, session_end, briefing, build) are not
 # telemetry and not cognitive — they are the scaffolding. Excluded from
@@ -98,6 +142,16 @@ MIN_THINKING_EVENTS = 3
 MIN_SVG_EVENTS = 1
 # Session 310: cognitive ratio replaces the old 30% SNR threshold.
 MIN_COGNITIVE_RATIO = 0.40
+
+# Session 614 scoring saturations. The audit found the old curve saturated
+# at ~10 events (act=10/think=3/svg=1 → 86 EXCELLENT) with ZERO marginal
+# reward beyond — actively discouraging "emit more". The new curve makes
+# VOLUME the dominant term (full credit only at 15) and adds diversity +
+# richness so a thin-but-pure stream of stubs can't out-score a deep one.
+THINKING_SATURATION = 6      # thinking events for full thinking credit
+DIVERSITY_SATURATION = 5     # distinct cognitive types for full diversity credit
+RICHNESS_SATURATION = 5      # rich (>120 char) manual events for full richness credit
+RICH_MSG_CHARS = 120         # a "rich" message carries the reasoning, not just a name
 
 # Session 311 (Tier 5 of audit): hard floor below which the session is
 # flagged ⚠ in end-session.sh output. The 0.10 floor was calibrated from
@@ -121,7 +175,7 @@ def parse_session_events(activity_path, session_idx=None):
     current_events = []
     current_session_start = None
 
-    line_re = re.compile(r'^\[(\d{2}:\d{2}:\d{2})\]\s+(\S+)\s*\|\s*([^|]*)\s*\|')
+    line_re = re.compile(r'^\[(\d{2}:\d{2}:\d{2})\]\s+(\S+)\s*\|\s*([^|]*)\s*\|\s*(.*)$')
 
     with open(activity_path) as f:
         for line in f:
@@ -133,9 +187,11 @@ def parse_session_events(activity_path, session_idx=None):
                     continue
                 time_str, event_type = legacy.groups()
                 target = ''
+                message = ''
             else:
-                time_str, event_type, target = m.groups()
+                time_str, event_type, target, message = m.groups()
                 target = target.strip()
+                message = message.strip()
 
             has_svg = '<svg' in line.lower()
             is_retro = target.startswith(RETRO_TARGET_PREFIX)
@@ -153,8 +209,11 @@ def parse_session_events(activity_path, session_idx=None):
                 'time': time_str,
                 'type': event_type,
                 'target': target,
+                'message': message,
+                'msg_len': len(message),
                 'has_svg': has_svg,
                 'is_retro': is_retro,
+                'is_watchdog': is_watchdog(event_type, target, message),
             })
 
     # Don't forget the last session
@@ -201,47 +260,67 @@ def compute_compliance(events):
             'type_breakdown': {},
         }
 
+    # Session 614: a manual cognitive event is one that wears a cognitive
+    # type AND is neither retro-backfill NOR watchdog/auto noise.
     def is_manual(e):
-        return e['type'] in MANUAL_ACTIVITY_TYPES and not e.get('is_retro')
+        return (e['type'] in MANUAL_ACTIVITY_TYPES
+                and not e.get('is_retro')
+                and not e.get('is_watchdog'))
 
     manual = [e for e in events if is_manual(e)]
     manual_primary = [e for e in manual if e['type'] in MANUAL_ACTIVITY_PRIMARY]
     manual_deprecated = [e for e in manual if e['type'] in MANUAL_ACTIVITY_DEPRECATED]
     retro = [e for e in events if e.get('is_retro') and e['type'] in MANUAL_ACTIVITY_TYPES]
+    watchdog = [e for e in events
+                if e.get('is_watchdog') and not e.get('is_retro')
+                and e['type'] in MANUAL_ACTIVITY_TYPES]
     auto = [e for e in events if e['type'] in AUTO_TELEMETRY_TYPES]
     lifecycle = [e for e in events if e['type'] in LIFECYCLE_TYPES]
-    thinking = [e for e in events if e['type'] in THINKING_TYPES and not e.get('is_retro')]
+    decoration = [e for e in events if e['type'] in DECORATION_TYPES]
+    thinking = [e for e in events
+                if e['type'] in THINKING_TYPES
+                and not e.get('is_retro') and not e.get('is_watchdog')]
     svgs = [e for e in events if e.get('has_svg')]
     build_events = [e for e in events if e['type'] in ('build', 'error')]
     session_events = [e for e in events if e['type'] in ('session_start', 'session_end')]
 
     manual_count = len(manual)
     retro_count = len(retro)
+    watchdog_count = len(watchdog)
     auto_count = len(auto)
     lifecycle_count = len(lifecycle)
+    decoration_count = len(decoration)
     thinking_count = len(thinking)
     svg_count = len(svgs)
 
-    # Cognitive events = total − telemetry − lifecycle.
+    # Cognitive events = total − telemetry − lifecycle − decoration.
     # This is the denominator that matters: of the non-infrastructure
     # events, what fraction carry cognitive content?
-    cognitive_events = max(0, total - auto_count - lifecycle_count)
+    cognitive_events = max(0, total - auto_count - lifecycle_count - decoration_count)
     cognitive_ratio = (manual_count / cognitive_events) if cognitive_events > 0 else 0
 
     # Legacy SNR (kept for continuity with old dashboards + history DB)
     signal_to_noise = manual_count / total if total > 0 else 0
     thinking_ratio = thinking_count / manual_count if manual_count > 0 else 0
 
-    # Score: 0-100
-    # 40 points for activity count (linear up to MIN_ACTIVITY_EVENTS)
-    # 30 points for thinking events (linear up to MIN_THINKING_EVENTS)
-    # 20 points for cognitive ratio (was SNR — now much more achievable)
-    # 10 points for SVGs
-    activity_pts = min(40, int(40 * manual_count / MIN_ACTIVITY_EVENTS))
-    thinking_pts = min(30, int(30 * thinking_count / MIN_THINKING_EVENTS))
-    cognitive_pts = min(20, int(20 * cognitive_ratio / MIN_COGNITIVE_RATIO))
-    svg_pts = min(10, 10 if svg_count >= MIN_SVG_EVENTS else 0)
-    score = activity_pts + thinking_pts + cognitive_pts + svg_pts
+    # Session 614 richness signals: a feed of 15 one-word `note` stubs must
+    # not out-score 8 deep discoveries. Diversity and richness make that real.
+    distinct_cognitive_types = len({e['type'] for e in manual_primary})
+    rich_count = len([e for e in manual if e.get('msg_len', 0) > RICH_MSG_CHARS])
+
+    # Score: 0-100, rebalanced session 614 to reward VOLUME + RICHNESS +
+    # DIVERSITY rather than saturate at ~10 events.
+    #   45 — activity volume (linear up to 15; the dominant term)
+    #   25 — thinking events (linear up to THINKING_SATURATION = 6)
+    #   10 — type diversity (distinct primary cognitive types, up to 5)
+    #   10 — message richness (manual events > 120 chars, up to 5)
+    #   10 — at least one figure/SVG visualization
+    activity_pts = min(45, 45 * manual_count // MIN_ACTIVITY_EVENTS)
+    thinking_pts = min(25, 25 * thinking_count // THINKING_SATURATION)
+    diversity_pts = min(10, 10 * distinct_cognitive_types // DIVERSITY_SATURATION)
+    richness_pts = min(10, 10 * rich_count // RICHNESS_SATURATION)
+    svg_pts = 10 if svg_count >= MIN_SVG_EVENTS else 0
+    score = activity_pts + thinking_pts + diversity_pts + richness_pts + svg_pts
 
     if score >= 80:
         grade = 'EXCELLENT'
@@ -267,15 +346,23 @@ def compute_compliance(events):
         'manual_primary': len(manual_primary),
         'manual_deprecated': len(manual_deprecated),
         'retro_events': retro_count,
+        'watchdog_events': watchdog_count,
         'auto_telemetry': auto_count,
         'lifecycle_events': lifecycle_count,
+        'decoration_events': decoration_count,
         'thinking_events': thinking_count,
+        'distinct_cognitive_types': distinct_cognitive_types,
+        'rich_events': rich_count,
         'svg_count': svg_count,
         'build_events': len(build_events),
         'session_events': len(session_events),
         'cognitive_ratio': round(cognitive_ratio, 3),
         'signal_to_noise': round(signal_to_noise, 3),
         'thinking_ratio': round(thinking_ratio, 3),
+        'score_breakdown': {
+            'activity': activity_pts, 'thinking': thinking_pts,
+            'diversity': diversity_pts, 'richness': richness_pts, 'svg': svg_pts,
+        },
         'activity_score': score,
         'grade': grade,
         'type_breakdown': dict(sorted(type_counts.items(), key=lambda x: -x[1])),
@@ -333,11 +420,16 @@ def format_report(compliance, session_label="Current session"):
         f"",
         f"  Manual activity events: {c['manual_activity']}/{MIN_ACTIVITY_EVENTS} target"
         f" ({c.get('manual_primary',0)} primary, {c.get('manual_deprecated',0)} deprecated)",
-        f"  Thinking events:        {c['thinking_events']}/{MIN_THINKING_EVENTS} target  (pivot/discovery/calibration/counterexample/connection/insight)",
+        f"  Thinking events:        {c['thinking_events']}/{MIN_THINKING_EVENTS} target  (surprise/deadend/pivot/discovery/stuck/calibration/connection/...)",
+        f"  Type diversity:         {c.get('distinct_cognitive_types',0)}/{DIVERSITY_SATURATION}  distinct cognitive types this session",
+        f"  Message richness:       {c.get('rich_events',0)}/{RICHNESS_SATURATION}  events carrying the reasoning (>{RICH_MSG_CHARS} chars)",
         f"  SVG visualizations:     {c['svg_count']}/{MIN_SVG_EVENTS} target",
         f"  Cognitive ratio:        {c.get('cognitive_ratio',0):.1%} manual / {c.get('cognitive_events',0)} cognitive (target {MIN_COGNITIVE_RATIO:.0%})",
-        f"  Legacy signal-to-noise: {c['signal_to_noise']:.1%} manual / {c['total_events']} total"
-        f"  (telemetry={c.get('auto_telemetry',0)}, lifecycle={c.get('lifecycle_events',0)}, retro={c.get('retro_events',0)})",
+        f"  Legacy signal-to-noise: {c['signal_to_noise']:.1%} manual / {c['total_events']} total",
+        f"  Excluded as non-cognitive: telemetry={c.get('auto_telemetry',0)}, lifecycle={c.get('lifecycle_events',0)},"
+        f" decoration={c.get('decoration_events',0)}, retro={c.get('retro_events',0)}, watchdog={c.get('watchdog_events',0)}",
+        (lambda b: f"  Score breakdown:        activity={b.get('activity',0)} thinking={b.get('thinking',0)}"
+                   f" diversity={b.get('diversity',0)} richness={b.get('richness',0)} svg={b.get('svg',0)}")(c.get('score_breakdown', {})),
         f"",
     ]
 

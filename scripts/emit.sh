@@ -346,9 +346,28 @@ if [ -n "${PHYSPROOF_SUBAGENT:-}" ] && [ -n "$TARGET" ]; then
     esac
 fi
 
-# Channel routing: gauge events → metrics, everything else → activity
+# ── Session 614: low-friction cognitive aliases ──────────────────────
+# Short, intention-named verbs that lower the cost of externalizing the
+# highest-value moments. Friction is a real cause of under-emission; a
+# reflex `emit.sh hard …` is cheaper than recalling the canonical type.
+# See docs/DASHBOARD-GUIDE.md "Live Feed Emit Protocol".
+case "$EVENT_TYPE" in
+    hard)  EVENT_TYPE="stuck" ;;      # "this is hard / it surprised me"
+    aha)   EVENT_TYPE="discovery" ;;  # "found the key thing"
+    think) EVENT_TYPE="insight" ;;    # general reasoning note
+esac
+
+# Channel routing (session 614 split):
+#   metrics   — gauge telemetry, filtered to the gauges, never the feed
+#   lifecycle — CI/pipeline scaffolding (build, briefing, pipeline_step);
+#               real, but not cognition — the feed's Cognition lens hides it
+#   figure    — decoration (auto-celebration SVG strips); not cognition
+#   activity  — the human/cognitive stream (everything else)
 case "$EVENT_TYPE" in
     context|limits|sysmetrics|vitals|inverter) CHANNEL="metrics" ;;
+    lakebuild|pipeline_step|build|error|briefing|session_start|session_end|freshness|compliance|queue_flush|emit_queued|queue_rotate)
+        CHANNEL="lifecycle" ;;
+    figure) CHANNEL="figure" ;;
     *) CHANNEL="activity" ;;
 esac
 
@@ -448,6 +467,17 @@ if [ -z "$PAYLOAD" ]; then
     exit 0
 fi
 
+# ── Session 614: at-emit richness feedback (non-fatal) ───────────────
+# Pipe the payload through emission-schema.py so the author sees a hint
+# ("Include the key insight, not just the name"; "insight is SVG-only —
+# emit as figure") the MOMENT a thin message goes out — not in next
+# session's briefing. Activity channel only; telemetry/lifecycle/figure
+# are exempt. The event still emits regardless (schema is advisory).
+if [ "$CHANNEL" = "activity" ] && [ -f "$DIR/emission-schema.py" ]; then
+    SCHEMA_WARN=$(printf '%s' "$PAYLOAD" | timeout 3 python3 "$DIR/emission-schema.py" 2>&1 >/dev/null)
+    [ -n "$SCHEMA_WARN" ] && printf '%s\n' "$SCHEMA_WARN" >&2
+fi
+
 # Push with queue-on-failure
 if push_event "$PAYLOAD"; then
     # Success — try flushing any queued events
@@ -481,9 +511,13 @@ if [ "$EVENT_TYPE" = "proved" ] && [ -n "$TARGET" ]; then
         CELEB_SVG=$(python3 "$CELEB_GEN" "$TARGET" --explain \
             --db "$PROJECT_DIR/.sorry-db" 2>/dev/null)
         if [ -n "$CELEB_SVG" ]; then
-            # Recurse into emit.sh as insight — fire in background so the
-            # original `proved` event doesn't wait on the celebration.
-            "$0" insight "celebration_${TARGET}" "$CELEB_SVG" &
+            # Recurse into emit.sh as `figure` (NOT insight) — fire in the
+            # background so the original `proved` event doesn't wait on it.
+            # Session 614: the audit found 79% of `insight` events were these
+            # content-free celebration SVGs, drowning real reasoning. Routing
+            # them to `figure` keeps the cognitive stream honest; the feed
+            # still renders the strip, just outside the Cognition lens.
+            "$0" figure "celebration_${TARGET}" "$CELEB_SVG" &
         fi
     fi
 fi

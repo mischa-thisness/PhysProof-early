@@ -283,12 +283,55 @@ Cognitive events that expose reasoning. Fire at real moments — live cognition,
 | `pivot` | Strategy failed | `"Bounded transform fails for gramSqrt: switching to Cayley transform"` |
 | `stuck` | Hit hard blocker | `"character_orthogonality blocked: LieGroupRep.smooth is True placeholder"` |
 | `counterexample` | Wrong statement | `"Spectrum of unbounded op is NOT compact — only closed"` |
+| `surprise` | A prediction overturned — a mind updating (session 614) | `"Expected essRange = closure(range); under non-atomic μ it's strictly larger"` |
+| `deadend` | An approach abandoned, with the reason + cost (session 614) | `"Bounded-transform route dropped: Cayley image leaves the analytic core (~2h)"` |
 | `calibration` | Prediction vs reality (also subsumes retired `difficulty_revision` + `wrong`) | `"Predicted bitmap_nonzero_tail mechanical; fuel bookkeeping is the real blocker"` |
 | `connection` | Cross-domain link (also subsumes retired `translation` + `question`) | `"PVM integral convergence is structurally identical to bounded martingale convergence"` |
 | `insight` | Unexpected finding (carries SVG payloads) | `"STATEMENT BUG in hodgeStar_hodgeStar: FALSE for mixed-grade forms"` |
 | `pattern` | Reusable approach | `"Orthogonal complement trick: show X closed by rewriting as Y⊥"` |
 | `explain` | Educate viewers (depth=1) | `"Probability = |amplitude|². Gleason: the ONLY consistent assignment"` |
 | `milestone` | Module complete | `"Lagrangian.lean is SORRY-FREE! Full Euler-Lagrange chain proved"` |
+
+### Session 614 — emit more, richer (the audit response)
+
+The `META/emission-audit-2026-06-04.md` audit found the feed was ~9 %
+creative-intelligence and 56 % decoration/watchdog noise, with **no live
+mechanism** prompting cognition during work. Session 614 fixed the
+structure:
+
+- **Two new types capture currently-invisible cognition.** `surprise`
+  ("expected X, got Y") and `deadend` (an approach you abandoned + why).
+  Across 226 prior cognitive events, **zero** named a surprise or a
+  dead-end — the purest evidence of a mind working. Emit them.
+- **Low-friction aliases** lower the cost of the reflex: `emit.sh hard
+  <target> "<why>"` → `stuck`; `emit.sh aha <target> "<msg>"` →
+  `discovery`; `emit.sh think "<msg>"` → `insight`.
+- **At-emit richness feedback.** `emit.sh` now pipes every activity event
+  through `emission-schema.py` and prints a hint to stderr the moment a
+  message is thin ("Include the key insight, not just the name";
+  "insight is SVG-only — emit as `figure`"). The event still sends.
+- **A live nudge** (`.claude/hooks/cognitive-nudge.sh`, PostToolUse on
+  `*.lean`) injects one line into context when a proof file changes and
+  the feed has gone quiet for >12 min — the missing lever that converts
+  the voluntary-and-forgotten emit into a habit. Tunable via
+  `PHYSPROOF_NUDGE_SILENCE_MIN` / `PHYSPROOF_NUDGE_RATE_MIN`; disable with
+  `PHYSPROOF_COGNITIVE_NUDGE=0`.
+- **`figure`** is the new decoration channel. Auto-celebration SVG strips
+  (79 % of the old `insight` volume) now route here, so `insight` is
+  reserved for textual reasoning and stops inflating the cognitive count.
+- **Cognition lens.** `/live` defaults to a `[Cognition]` filter that
+  foregrounds the thinking stream; `[All]` and `[Build]` toggle the rest.
+  `proved` events render their sorry-db difficulty + prior-attempt count
+  as chips (hard-won vs first-try).
+
+**Content conventions.** A `connection` already stated (e.g. "this
+connects to Yang-Mills") should reference the prior event, not re-assert
+it — reserve fresh `connection` emits for genuinely new cross-domain
+links. And **emit the self-audit catches**: the feed's strongest events
+all catch the project's own dishonesty (vacuity traps, fabricated-citation
+refusals, masked-orphan triage). When `assert_not_vacuous`,
+`attempt-log.py --show`, or a citation-refusal moment surfaces something,
+that is the differentiated cognition worth emitting.
 
 ### Progress event — automatic enrichment
 
@@ -384,7 +427,7 @@ Example:
 - **Let `make end` emit `session_end` automatically** — the lifecycle handles it
 - Build events auto-emit via PostToolUse hook on `lake build` — the hook handles it for you
 - **Quality over quantity.** One genuine `wrong` event is worth ten decorative SVGs.
-- **Compliance monitoring.** `emission-compliance.py` tracks emission quality at session end. Target: 15+ manual activity events, 3+ thinking events, 1+ SVG per session. Check your score: `make compliance`. The intelligence summary in the session briefing shows last session's score and gaps.
+- **Compliance monitoring.** `emission-compliance.py` tracks emission quality at session end. As of session 614 the score rewards **volume** (45 pts, the dominant term — full credit needs 15 events, no more saturation at ~10), **thinking** events (25 pts, up to 6), **type diversity** (10 pts, distinct cognitive types), **message richness** (10 pts, events >120 chars carrying the reasoning), and a figure/SVG (10 pts). Watchdog/auto/decoration events no longer count as cognition. Check your score: `make compliance`. The intelligence summary in the session briefing shows last session's score and gaps.
 
 ## API Endpoints
 

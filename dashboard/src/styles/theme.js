@@ -135,6 +135,9 @@ export const THEME_CSS = `
   --ev-dependency-bg: light-dark(#506275, #64748B);
   --ev-axiom-alarm: light-dark(#cc3333, #EF4444);
   --ev-pattern: light-dark(#0f9488, #14B8A6);
+  /* Session 614: a mind updating (surprise) + a search made visible (deadend) */
+  --ev-surprise: light-dark(#a21caf, #D946EF);
+  --ev-deadend: light-dark(#7c6f64, #A8998A);
   --error-msg: light-dark(#9b1a1a, #b91c1c);
 
   /* Detail link badge colors */

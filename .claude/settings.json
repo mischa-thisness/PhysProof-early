@@ -44,6 +44,12 @@
             "command": "jq -r '.tool_input.file_path' | { read -r f; case \"$f\" in *.lean) lake env lean --version > /dev/null 2>&1 && echo 'Lean env OK' ;; esac; } 2>/dev/null || true",
             "timeout": 15,
             "statusMessage": "Checking Lean env..."
+          },
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/cognitive-nudge.sh",
+            "timeout": 10,
+            "statusMessage": "Live-feed cognition check..."
           }
         ]
       }

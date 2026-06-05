@@ -1,32 +1,34 @@
 #!/bin/bash
-# Stop hook: mid-session checkpoint — warn if no progress detected
+# Stop hook: mid-session checkpoint — surface a heads-up when the live feed
+# has gone cognitively quiet. (session 614 rewrite)
+#
+# The old version gated on 2h+ elapsed AND 0 commits AND short-circuited
+# whenever .emit-stats-done was fresher than the session briefing — which
+# the sysmetrics daemon defeats within ~60s by touching that file on every
+# emit. It was effectively dead code (META/emission-audit-2026-06-04.md).
+#
+# It now fires on COGNITIVE silence: minutes since a genuine reasoning event
+# last hit the feed. This is a `systemMessage` — user-facing by design (the
+# live in-context nudge to Claude is the PostToolUse cognitive-nudge.sh
+# hook; a Stop hook that injected context would force an unwanted
+# continuation). This is the human's heads-up that the stream went quiet.
 cd "$(git rev-parse --show-toplevel)" 2>/dev/null || exit 0
 
-# Check session age from .session-briefing.md mtime
-BRIEFING=".session-briefing.md"
-[ ! -f "$BRIEFING" ] && exit 0
+# Only meaningful during an active session.
+[ -f ".session-briefing.md" ] || exit 0
 
-now=$(date +%s)
-briefing_mtime=$(stat -c%Y "$BRIEFING" 2>/dev/null || echo "$now")
-session_age_hours=$(( (now - briefing_mtime) / 3600 ))
+SILENCE_MIN="${PHYSPROOF_CHECKPOINT_SILENCE_MIN:-25}"
 
-# Only check if session is 2+ hours old
-[ "$session_age_hours" -lt 2 ] && exit 0
+read -r sil last_type < <(python3 scripts/_cognitive_silence.py 2>/dev/null)
+case "${sil:-}" in (''|*[!0-9-]*) exit 0 ;; esac
+[ "$sil" -lt 0 ] && exit 0                  # no active session
+[ "$sil" -lt "$SILENCE_MIN" ] && exit 0     # feed is fresh enough
 
-# Count emitted events this session (proved events)
-proved_count=0
-if [ -f ".emit-stats-done" ]; then
-    emit_mtime=$(stat -c%Y ".emit-stats-done" 2>/dev/null || echo 0)
-    if [ "$emit_mtime" -gt "$briefing_mtime" ]; then
-        # Stats were emitted after session started — session has activity
-        exit 0
-    fi
+if [ "$sil" -ge 900 ]; then
+    msg="Live feed: no reasoning event yet this session. If real cognitive moments have happened, emit them (strategy / discovery / stuck / surprise / deadend) so the dashboard reflects the work."
+else
+    msg="Live feed: cognitively quiet for ${sil}m (last: ${last_type}). If a real moment happened, emit one line via ./scripts/emit.sh so the thinking is visible, not just the result."
 fi
 
-# Check git log for commits since session start
-commits_since=$(git log --since="$session_age_hours hours ago" --oneline 2>/dev/null | wc -l)
-
-if [ "$commits_since" -eq 0 ]; then
-    msg="Session checkpoint: ${session_age_hours}h elapsed, 0 commits, 0 emits. Consider pivoting strategy or targeting easier sorrys."
-    echo "{\"systemMessage\": \"$msg\"}"
-fi
+printf '{"systemMessage": %s}\n' "$(printf '%s' "$msg" | jq -Rs .)"
+exit 0

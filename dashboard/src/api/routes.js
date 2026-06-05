@@ -15,6 +15,22 @@ function hashString(s) {
   return h | 0;
 }
 
+// Session 614: derive an event's channel from its type when the stored event
+// predates channel tagging (mirrors scripts/emit.sh routing). Lets /api/events
+// ?channel=cognition return the thinking stream even for legacy events.
+var LIFECYCLE_EVENT_TYPES = new Set([
+  "lakebuild", "pipeline_step", "build", "error", "briefing",
+  "session_start", "session_end", "freshness", "compliance",
+  "queue_flush", "emit_queued", "queue_rotate",
+]);
+var METRIC_EVENT_TYPES = new Set(["context", "limits", "sysmetrics", "vitals", "inverter"]);
+function deriveEventChannel(type) {
+  if (METRIC_EVENT_TYPES.has(type)) return "metrics";
+  if (LIFECYCLE_EVENT_TYPES.has(type)) return "lifecycle";
+  if (type === "figure") return "figure";
+  return "activity";
+}
+
 var apiHeaders = { ...corsHeaders, "Cache-Control": "no-cache, no-store" };
 
 // Read-only data endpoints can be cached briefly. The dashboard polls every 5-30 s
@@ -137,8 +153,11 @@ export async function handleApiRequest(request, env, path, url) {
           event.message = event.message.slice(13).trimStart();
         }
         // Truncate fields to prevent oversized events (skip sysmetrics — it needs full JSON payload)
-        // SVG events get 4KB (they contain inline diagrams); others get 500 chars
-        const msgLimit = (event.message && event.message.includes("<svg")) ? 4000 : 500;
+        // SVG events get 4KB (they contain inline diagrams); others get 2000 chars
+        // (session 614: raised from 500 — a 500-char cap silently truncated
+        // rich strategy/insight/explain prose, penalizing the cognition the
+        // feed exists to show).
+        const msgLimit = (event.message && event.message.includes("<svg")) ? 4000 : 2000;
         if (event.type !== "sysmetrics" && event.type !== "vitals" && event.type !== "inverter" && event.message && event.message.length > msgLimit) event.message = event.message.slice(0, msgLimit) + "...";
         if (event.target && event.target.length > 120) event.target = event.target.slice(0, 120) + "...";
         // Gauge events: update KV directly, skip event list (shown as widgets instead)
@@ -214,11 +233,14 @@ export async function handleApiRequest(request, env, path, url) {
           return Response.json({ ok: true }, { headers: apiHeaders });
         }
         // Normal events: dedup via hash set (O(1) lookup instead of O(n) scan)
+        // Session 614: ring raised 500 → 1000 so the thinking-stream isn't
+        // aged out by lakebuild/pipeline_step volume (at the old 66% scaffold
+        // ratio a 500-event ring held only ~150 cognitive events).
         const events = await env.PHYSPROOF.get("events", "json") || [];
         const dedupKey = event.type + '|' + event.target + '|' + event.message;
         const recentKeys = new Set(events.slice(-500).map(e => e.type + '|' + e.target + '|' + e.message));
         if (!recentKeys.has(dedupKey)) events.push(event);
-        await env.PHYSPROOF.put("events", JSON.stringify(events.slice(-500)));
+        await env.PHYSPROOF.put("events", JSON.stringify(events.slice(-1000)));
         await env.PHYSPROOF.put("last-activity", event.received_at);
         return Response.json({ ok: true }, { headers: apiHeaders });
       }
@@ -226,7 +248,20 @@ export async function handleApiRequest(request, env, path, url) {
       if (path === "/api/events") {
         const events = await env.PHYSPROOF.get("events", "json") || [];
         const limit = parseInt(url.searchParams.get("limit") || "50");
-        return Response.json(events.slice(-limit), { headers: apiHeaders });
+        // Session 614: ?channel=cognition|activity|lifecycle|figure|all and
+        // ?type=a,b,c let consumers request just the thinking stream.
+        const chan = url.searchParams.get("channel");
+        const typeParam = url.searchParams.get("type");
+        let out = events;
+        if (chan && chan !== "all") {
+          const want = chan === "cognition" ? "activity" : chan;
+          out = out.filter(e => e && (e.channel || deriveEventChannel(e.type)) === want);
+        }
+        if (typeParam) {
+          const types = new Set(typeParam.split(","));
+          out = out.filter(e => e && types.has(e.type));
+        }
+        return Response.json(out.slice(-limit), { headers: apiHeaders });
       }
 
       if (path === "/api/references") {

@@ -129,6 +129,103 @@ def emit_event(event_type, target, message, dry_run=False):
         return False
 
 
+COGNITIVE_TYPES = (
+    'proved', 'strategy', 'discovery', 'pivot', 'stuck', 'insight',
+    'connection', 'calibration', 'pattern', 'surprise', 'deadend',
+    'counterexample', 'explain', 'milestone',
+)
+
+
+def _event_minutes(e):
+    try:
+        h, m, s = e['time'].split(':')
+        return int(h) * 60 + int(m) + int(s) / 60.0
+    except Exception:
+        return 0.0
+
+
+def _latest_build_error(events):
+    """Pull the most recent concrete build error text from the feed, if any."""
+    for e in reversed(events):
+        if e['type'] in ('error', 'build', 'lakebuild') and e.get('message'):
+            msg = e['message']
+            mm = re.search(r'([^\s/]+\.lean:\d+:\d+:\s*error[^\n]*)', msg)
+            if mm:
+                return mm.group(1)[:140]
+            if 'error' in msg.lower() and 'clean' not in msg.lower():
+                return msg[:140]
+    return ''
+
+
+def _sorry_prose(target):
+    """Pull difficulty + strategy prose for a target from sorry-db."""
+    db = load_sorry_db()
+    for s in db.get('sorrys', []):
+        dn = s.get('decl_name', '')
+        if dn == target or dn.endswith('.' + target):
+            bits = []
+            diff = s.get('difficulty', '')
+            strat = s.get('strategy', '')
+            if diff:
+                bits.append(f"rated {diff}")
+            if strat:
+                bits.append(strat[:120])
+            return '; '.join(bits)
+    return ''
+
+
+def _describe_blocker(events, target):
+    """Name the ACTUAL blocker — a build error or the sorry's own strategy
+    prose — instead of the content-free '[auto] N attempts' template the
+    audit flagged (META/emission-audit-2026-06-04.md)."""
+    err = _latest_build_error(events)
+    if err:
+        return f"build error: {err}"
+    prose = _sorry_prose(target)
+    if prose:
+        return prose
+    return ''
+
+
+def detect_idle_during_work(events, state):
+    """Emit a `stuck` when proof work is visibly flowing but cognition has
+    gone silent for > IDLE_MIN minutes.
+
+    Closes the long cognitive-silence windows the audit found (silences up
+    to 954 min while build/attempt activity continued). Carries the real
+    blocker, not a template.
+    """
+    emitted = set(state.get('emitted', []))
+    if not events:
+        return []
+
+    work = [e for e in events if e['type'] in ('attempt', 'lakebuild', 'build')]
+    if len(work) < 4:
+        return []
+    cog = [e for e in events
+           if e['type'] in COGNITIVE_TYPES and '[auto]' not in (e.get('message') or '')]
+
+    now = max(_event_minutes(e) for e in work)
+    last_cog = max((_event_minutes(e) for e in cog), default=-999.0)
+    idle = now - last_cog
+    IDLE_MIN = 10
+    if idle < IDLE_MIN:
+        return []
+
+    targets = [e['target'] for e in work if e.get('target')]
+    target = targets[-1] if targets else 'session'
+    # One emit per 10-min window per target.
+    key = f"idle:{int(now // 10)}:{target}"
+    if key in emitted:
+        return []
+
+    blocker = _describe_blocker(events, target)
+    msg = f"[auto] {int(idle)}m of build/attempt activity, no reasoning event on {target}"
+    if blocker:
+        msg += f" — {blocker}"
+    return [{'type': 'stuck', 'target': target, 'message': msg, 'key': key}]
+
+
 def detect_auto_pivots(events, state):
     """Detect pivot patterns: attempt X then attempt Y without proving X."""
     emitted = set(state.get('emitted', []))
@@ -183,10 +280,16 @@ def detect_auto_stuck(events, state):
             current_target = targets[-1]
             key = f"stuck:{current_target}:session"
             if key not in emitted:
+                # Session 614: name the ACTUAL blocker (build error / sorry
+                # strategy prose), not just the attempt count.
+                blocker = _describe_blocker(events, current_target)
+                msg = f"[auto] {len(attempts_since)} attempts on {current_target} without a proof"
+                if blocker:
+                    msg += f" — {blocker}"
                 new_events.append({
                     'type': 'stuck',
                     'target': current_target,
-                    'message': f"[auto] {len(attempts_since)} attempts since last proof, current target: {current_target}",
+                    'message': msg,
                     'key': key,
                 })
 
@@ -446,6 +549,7 @@ def main():
     # Always run these detections
     all_new.extend(detect_auto_pivots(events, state))
     all_new.extend(detect_auto_stuck(events, state))
+    all_new.extend(detect_idle_during_work(events, state))
     all_new.extend(detect_difficulty_revisions(events, state))
     all_new.extend(detect_discoveries(events, state))
     # Session 269 additions: counterexample / struggle / milestone detectors
