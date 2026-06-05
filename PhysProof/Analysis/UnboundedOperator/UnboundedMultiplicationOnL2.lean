@@ -96,11 +96,41 @@ theorem mem_unbdMulDomain_of_ae_le_mul {φ : α → ℂ} (hφ : Measurable φ) (
   rw [mem_unbdMulDomain]
   exact MemLp.of_le_mul (Lp.memLp g) (hφ.aestronglyMeasurable.mul (Lp.aestronglyMeasurable g)) h
 
+/-! ### Toward density — the bounded-symbol truncations -/
+
+/-- The level set `{x | ‖φ x‖ ≤ c}` where the symbol is bounded by `c` is measurable. The sets
+`{‖φ‖ ≤ n}` exhaust `α` and carry the truncations used in the density argument. -/
+theorem measurableSet_normLe {φ : α → ℂ} (hφ : Measurable φ) (c : ℝ) :
+    MeasurableSet {x | ‖φ x‖ ≤ c} :=
+  measurableSet_le hφ.norm measurable_const
+
+omit [MeasurableSpace α] in
+/-- **The bounded-symbol truncations converge pointwise.** For any `g` and the level sets
+`{x | ‖φ x‖ ≤ n}` (which exhaust `α`, since `‖φ x‖` is a finite real), the truncations
+`g · 1_{‖φ‖≤n}` converge to `g` at every point: once `n ≥ ‖φ x‖` the point `x` is inside the
+level set and the indicator equals `g x`. This is the **convergence input** for the `L²` density
+of `D_φ`; together with the membership criterion (`mem_unbdMulDomain_of_ae_le_mul`, which puts each
+truncation in `D_φ`) and a dominated-convergence assembly it gives "`D_φ` is dense". The
+truncations are also dominated by `g` pointwise (`norm_indicator_le_norm_self`), the second DCT
+input. -/
+theorem truncIndicator_tendsto (φ : α → ℂ) (g : α → ℂ) (x : α) :
+    Filter.Tendsto (fun n : ℕ => Set.indicator {y | ‖φ y‖ ≤ (n : ℝ)} g x) Filter.atTop
+      (nhds (g x)) := by
+  refine tendsto_atTop_of_eventually_const (i₀ := ⌈‖φ x‖⌉₊) ?_
+  intro n hn
+  have hx : x ∈ {y | ‖φ y‖ ≤ (n : ℝ)} := by
+    simp only [Set.mem_setOf_eq]
+    calc ‖φ x‖ ≤ (⌈‖φ x‖⌉₊ : ℝ) := Nat.le_ceil _
+      _ ≤ (n : ℝ) := by exact_mod_cast hn
+  rw [Set.indicator_of_mem hx]
+
 #check @unbdMulDomain
 #check @mem_unbdMulDomain
 #check @unbdMulDomain_eq_top_of_aebdd
 #check @unbdMulDomain_congr
 #check @mem_unbdMulDomain_of_ae_le_mul
+#check @measurableSet_normLe
+#check @truncIndicator_tendsto
 
 end UnboundedOperator
 
@@ -114,5 +144,7 @@ assert_no_sorry UnboundedOperator.unbdMulDomain
 assert_no_sorry UnboundedOperator.unbdMulDomain_eq_top_of_aebdd
 assert_no_sorry UnboundedOperator.unbdMulDomain_congr
 assert_no_sorry UnboundedOperator.mem_unbdMulDomain_of_ae_le_mul
+assert_no_sorry UnboundedOperator.measurableSet_normLe
+assert_no_sorry UnboundedOperator.truncIndicator_tendsto
 end PhysProof
 -- ============================================================

@@ -453,7 +453,7 @@ theorem mulL2_le_opNorm_of_lt [IsFiniteMeasure μ] (hφ : Measurable φ)
     rw [hmx, hx]
     by_cases hxS : x ∈ {x | a < ‖φ x‖}
     · have hax : a < ‖φ x‖ := hxS
-      simp only [Set.indicator_of_mem hxS, norm_one, mul_one, norm_mul]
+      simp only [Set.indicator_of_mem hxS, norm_one, mul_one]
       calc (1 : ℝ) = a⁻¹ * a := by rw [inv_mul_cancel₀ (ne_of_gt ha0)]
         _ ≤ a⁻¹ * ‖φ x‖ := mul_le_mul_of_nonneg_left hax.le (by positivity)
     · simp [Set.indicator_of_notMem hxS]
@@ -486,7 +486,7 @@ theorem mulL2_opNorm_eq [IsFiniteMeasure μ] (hφ : Measurable φ)
   by_cases h : 0 ≤ M - ε
   · have := mulL2_le_opNorm_of_lt hφ hM hM0 h (hattain ε hε)
     linarith
-  · push_neg at h
+  · rw [not_le] at h
     linarith [norm_nonneg (mulL2 hφ hM hM0)]
 
 /-! ### Stage 8 — empty point spectrum (no exact eigenvectors) -/

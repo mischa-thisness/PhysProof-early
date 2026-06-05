@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace,Menlo,monospace">
+  <defs>
+    <linearGradient id="bg622" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a0e16"/><stop offset="1" stop-color="#0d1322"/>
+    </linearGradient>
+    <linearGradient id="dom622" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#155e54"/><stop offset="1" stop-color="#1e3a8a"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg622)"/>
+  <text x="30" y="34" fill="#e5e7eb" font-size="17" font-weight="bold">Density in two honest halves — building the unbounded domain</text>
+  <text x="30" y="68" fill="#64748b" font-size="12">session 622 · D_&#966; dense in L&#178; = (truncations live in D_&#966;) &#8743; (truncations &#8594; f) · membership done, convergence next</text>
+
+  <!-- L² space with D_φ subspace and the truncation sequence approaching f -->
+  <rect x="58" y="92" width="300" height="120" rx="10" fill="none" stroke="#334155" stroke-width="1.4"/>
+  <text x="64" y="106" fill="#64748b" font-size="10">L&#178;(&#956;)</text>
+  <rect x="82" y="120" width="210" height="84" rx="8" fill="url(#dom622)" opacity="0.4" stroke="#5eead4" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <text x="100" y="138" fill="#a7f3d0" font-size="10">D_&#966;</text>
+  <!-- truncation sequence f_n in D_φ approaching f (on the boundary) -->
+  <circle cx="120" cy="178" r="3" fill="#5eead4"/>
+  <circle cx="170" cy="172" r="3" fill="#5eead4"/>
+  <circle cx="215" cy="166" r="3" fill="#5eead4"/>
+  <circle cx="252" cy="162" r="3" fill="#5eead4"/>
+  <text x="110" y="196" fill="#5eead4" font-size="9">f&#8321;  f&#8322;  f&#8323; &#8230; = f&#183;1_{‖&#966;‖&#8804;n}</text>
+  <circle cx="300" cy="156" r="4" fill="#fbbf24"/><text x="306" y="152" fill="#fbbf24" font-size="10">f</text>
+  <path d="M256,161 L296,157" fill="none" stroke="#fbbf24" stroke-width="1" stroke-dasharray="2 2"/>
+  <polygon points="296,157 289,154 290,160" fill="#fbbf24"/>
+
+  <!-- the two obligations -->
+  <text x="420" y="106" fill="#94a3b8" font-size="11">density = two obligations</text>
+  <text x="426" y="134" fill="#a7f3d0" font-size="12">&#10003; &#9312; membership: f&#8345; &#8712; D_&#966;</text>
+  <text x="446" y="154" fill="#5eead4" font-size="10">criterion ‖&#966;&#183;g‖ &#8804; C‖g‖  (s622)</text>
+  <text x="426" y="182" fill="#64748b" font-size="12">&#9633; &#9313; convergence: f&#8345; &#8594; f in L&#178;</text>
+  <text x="446" y="202" fill="#64748b" font-size="10">Lp dominated convergence  (next)</text>
+
+  <!-- the construction ladder reminder -->
+  <text x="730" y="106" fill="#94a3b8" font-size="10">charter-#1 ladder</text>
+  <text x="736" y="128" fill="#a7f3d0" font-size="9">&#10003; domain subspace</text>
+  <text x="736" y="146" fill="#5eead4" font-size="9">&#9684; density (half)</text>
+  <text x="736" y="164" fill="#64748b" font-size="9">&#9633; closability</text>
+  <text x="736" y="182" fill="#64748b" font-size="9">&#9633; self-adjoint</text>
+  <text x="736" y="200" fill="#64748b" font-size="9">&#9633; spectrum</text>
+
+  <text x="30" y="294" fill="#475569" font-size="11">A hard theorem advances by lemmas each true on their own: membership is a clean domination bound; convergence is the real analysis, and waits for focus rather than a stub.</text>
+</svg>
