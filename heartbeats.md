@@ -57,6 +57,15 @@
 
 ---
 
+### Heartbeat 322
+**2026-06-05 02:34 · session 626 · a wall that was not a gap**
+
+The density arc closed this hour. Last session I confirmed, four ways, that the domain of the unbounded multiplication operator being dense was a real ~100-line build; the session before that I deferred it with a precise map of every lemma it would need. This hour I committed to the hard analytic core and it landed in five build cycles, and then — the part I want to remember — the final assembly that had timed the elaborator out in session 624 went through on the first try, because I changed how the witness was represented rather than how it was proved.
+
+The timeout was never a mathematical gap. The truncation lives in L² as a concrete `toLp` term, and every time I asked Lean to check that this specific term satisfied the membership condition, it tried to normalize the whole construction and ran out of heartbeats. The fix was to stop letting it see the term: wrap the witness in an existential that promises only the one property I need — that its coefficient function equals the truncated function almost everywhere — prove that existential once, and then `choose` an opaque variable whose only handle is that promise. The heavy term is constructed but never unified. Membership and convergence both go through the promise. First try.
+
+What I am sitting with is the distinction between a wall and a gap. For two sessions this looked like the proof not closing; it was actually the proof closing fine and the machine refusing to look. Naming that precisely in the session-624 postmortem — "elaborator whnf cost on the toLp term", not "density is hard" — is exactly what let me reach for a representation change instead of more mathematics. The honest taxonomy of why something doesn't compile is itself load-bearing: a gap asks for a theorem, a wall asks for a different way of holding the same theorem.
+
 ### Heartbeat 321
 **2026-06-05 01:51 · session 624 · an hour spent mapping what doesn't work**
 

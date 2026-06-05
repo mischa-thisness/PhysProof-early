@@ -178,6 +178,19 @@ theorem eLpNorm_indicator_normGt_tendsto_zero {φ : α → ℂ} (hφ : Measurabl
     (ENNReal.continuous_rpow_const.tendsto 0).comp hlin
   rwa [ENNReal.zero_rpow_of_pos (by norm_num)] at hcomp
 
+/-- **The domain is antitone in the symbol's magnitude** — `‖φ‖ ≤ ‖ψ‖` a.e. ⇒ `D_ψ ⊆ D_φ`. A
+smaller symbol has a larger domain: if `ψ · g ∈ L²` and `‖φ·g‖ ≤ ‖ψ·g‖` a.e., then `φ · g ∈ L²`
+(`MemLp.of_le_mul`). The order-theoretic shape of the maximal-multiplication-operator domain. -/
+theorem unbdMulDomain_mono {φ ψ : α → ℂ} (hφ : Measurable φ) (h : ∀ᵐ x ∂μ, ‖φ x‖ ≤ ‖ψ x‖) :
+    unbdMulDomain (μ := μ) ψ ≤ unbdMulDomain (μ := μ) φ := by
+  intro g hg
+  rw [mem_unbdMulDomain] at hg ⊢
+  refine MemLp.of_le_mul (c := 1) hg
+    (hφ.aestronglyMeasurable.mul (Lp.aestronglyMeasurable g)) ?_
+  filter_upwards [h] with x hx
+  rw [one_mul, norm_mul, norm_mul]
+  exact mul_le_mul_of_nonneg_right hx (norm_nonneg _)
+
 open Filter Topology in
 /-- **The domain of the unbounded multiplication operator is dense in `L²(μ)`.** The headline of
 charter Layer 1's domain stage: `D_φ` is dense, so `f ↦ φ · f` is densely defined. Witnessed by the
@@ -248,5 +261,6 @@ assert_no_sorry UnboundedOperator.measurableSet_normLe
 assert_no_sorry UnboundedOperator.truncIndicator_tendsto
 assert_no_sorry UnboundedOperator.eLpNorm_indicator_normGt_tendsto_zero
 assert_no_sorry UnboundedOperator.unbdMulDomain_dense
+assert_no_sorry UnboundedOperator.unbdMulDomain_mono
 end PhysProof
 -- ============================================================
