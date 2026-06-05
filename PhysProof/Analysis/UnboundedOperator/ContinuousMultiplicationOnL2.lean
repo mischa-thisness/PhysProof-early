@@ -57,10 +57,11 @@ import Mathlib.MeasureTheory.Function.LpSpace.Indicator
 import Mathlib.MeasureTheory.Function.LpSeminorm.Monotonicity
 import Mathlib.MeasureTheory.Function.EssSup
 import Mathlib.Analysis.Normed.Algebra.Spectrum
+import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Util.AssertNoSorry
 
 open MeasureTheory
-open scoped ENNReal
+open scoped ENNReal ComplexConjugate
 
 namespace PhysProof
 
@@ -348,6 +349,84 @@ theorem mulL2_spectral_gap [IsFiniteMeasure μ] (hφ : Measurable φ)
   rw [mulL2_spectrum hφ hM hM0]
   exact hgap
 
+/-! ### Stage 6 — adjoint, self-adjointness, and real spectrum
+
+The continuum siblings of `DiagonalAdjointOnHilbertBasis.lean` (s607). The Hilbert-space
+adjoint of a multiplication operator multiplies by the **conjugate** symbol; a real symbol
+gives a self-adjoint operator with real spectrum — the multiplication operator as *the* model
+self-adjoint observable (Conway IX.2). The coordinatewise `inner_smul_left/right` collapse of
+the discrete `mulLp_adjoint` proof becomes an a.e. collapse under the integral `L2.inner_def`. -/
+
+/-- **The adjoint of `mulL2 φ` multiplies by the conjugate symbol** — `(mulL2 φ)† = mulL2 φ̄`.
+Via `eq_adjoint_iff`, both `⟪mulL2 φ̄ f, g⟫` and `⟪f, mulL2 φ g⟫` reduce a.e. to
+`φ · conj f · g` under `L2.inner_def`; the continuum analogue of `mulLp_adjoint`, with the
+basis `tsum_congr` replaced by an `integral_congr_ae`. -/
+theorem mulL2_adjoint (hφ : Measurable φ) (hM : ∀ᵐ x ∂μ, ‖φ x‖ ≤ M) (hM0 : 0 ≤ M) :
+    (mulL2 hφ hM hM0).adjoint
+      = mulL2 (φ := fun x => (starRingEnd ℂ) (φ x))
+          (Complex.continuous_conj.measurable.comp hφ)
+          (by filter_upwards [hM] with x hx; rwa [starRingEnd_apply, norm_star]) hM0 := by
+  symm
+  rw [ContinuousLinearMap.eq_adjoint_iff]
+  intro f g
+  rw [L2.inner_def, L2.inner_def]
+  refine integral_congr_ae ?_
+  filter_upwards
+    [mulL2_coeFn (φ := fun x => (starRingEnd ℂ) (φ x))
+        (Complex.continuous_conj.measurable.comp hφ)
+        (by filter_upwards [hM] with x hx; rwa [starRingEnd_apply, norm_star]) hM0 f,
+     mulL2_coeFn hφ hM hM0 g] with a h1 h2
+  rw [h1, h2]
+  simp only [← smul_eq_mul, inner_smul_left, inner_smul_right, starRingEnd_apply, star_star]
+
+/-- **A real-symbol multiplication operator is self-adjoint.** When `star (φ x) = φ x` a.e.
+(the symbol is real-valued), `(mulL2 φ)† = mulL2 φ`. Proved directly from `eq_adjoint_iff` and
+the a.e. reality, dodging the proof-irrelevance friction of rewriting `mulL2_adjoint`. The
+continuum `mulLp_isSelfAdjoint`. -/
+theorem mulL2_isSelfAdjoint (hφ : Measurable φ) (hM : ∀ᵐ x ∂μ, ‖φ x‖ ≤ M) (hM0 : 0 ≤ M)
+    (hreal : ∀ᵐ x ∂μ, star (φ x) = φ x) : IsSelfAdjoint (mulL2 hφ hM hM0) := by
+  rw [ContinuousLinearMap.isSelfAdjoint_iff']
+  symm
+  rw [ContinuousLinearMap.eq_adjoint_iff]
+  intro f g
+  rw [L2.inner_def, L2.inner_def]
+  refine integral_congr_ae ?_
+  filter_upwards [mulL2_coeFn hφ hM hM0 f, mulL2_coeFn hφ hM hM0 g, hreal] with a h1 h2 hr
+  rw [h1, h2]
+  simp only [← smul_eq_mul, inner_smul_left, inner_smul_right, starRingEnd_apply]
+  rw [hr]
+
+/-- **A real-symbol multiplication operator has real spectrum** — `σ(mulL2 φ) ⊆ ℝ ⊂ ℂ`.
+If `φ` is essentially real (`(φ x).im = 0` a.e.) then no `z` with `z.im ≠ 0` is in the
+essential range: the near-level-set `{x | dist (φ x) z < |z.im|}` meets `{x | (φ x).im = 0}`
+nowhere (a real point is at distance `≥ |z.im|` from `z`), so it sits inside the null set where
+`φ` is non-real. The spectral signature of self-adjointness, read off `mulL2_spectrum`; the
+continuum `diagOnBasis_spectrum_real`. -/
+theorem mulL2_spectrum_real [IsFiniteMeasure μ] (hφ : Measurable φ)
+    (hM : ∀ᵐ x ∂μ, ‖φ x‖ ≤ M) (hM0 : 0 ≤ M) (hreal : ∀ᵐ x ∂μ, (φ x).im = 0) :
+    spectrum ℂ (mulL2 hφ hM hM0) ⊆ {z : ℂ | z.im = 0} := by
+  rw [mulL2_spectrum hφ hM hM0]
+  intro z hz
+  rw [mem_essRange_iff] at hz
+  rw [Set.mem_setOf_eq]
+  by_contra hzim
+  have hε0 : 0 < |z.im| := abs_pos.mpr hzim
+  have hball : μ {x | dist (φ x) z < |z.im|} ≠ 0 := hz |z.im| hε0
+  have hsub : {x | dist (φ x) z < |z.im|} ⊆ {x | (φ x).im ≠ 0} := by
+    intro x hx
+    simp only [Set.mem_setOf_eq] at hx ⊢
+    intro himx
+    have hge : |z.im| ≤ dist (φ x) z := by
+      rw [dist_eq_norm]
+      calc |z.im| = |(φ x - z).im| := by rw [Complex.sub_im, himx, zero_sub, abs_neg]
+        _ ≤ ‖φ x - z‖ := Complex.abs_im_le_norm _
+    linarith
+  have hnull : μ {x | (φ x).im ≠ 0} = 0 := by rw [ae_iff] at hreal; exact hreal
+  exact hball (measure_mono_null hsub hnull)
+
+#check @mulL2_adjoint
+#check @mulL2_isSelfAdjoint
+
 end UnboundedOperator
 
 end PhysProof
@@ -366,5 +445,8 @@ assert_no_sorry UnboundedOperator.mulL2_spectrum_subset
 assert_no_sorry UnboundedOperator.mulL2_essRange_subset_spectrum
 assert_no_sorry UnboundedOperator.mulL2_spectrum
 assert_no_sorry UnboundedOperator.mulL2_spectral_gap
+assert_no_sorry UnboundedOperator.mulL2_adjoint
+assert_no_sorry UnboundedOperator.mulL2_isSelfAdjoint
+assert_no_sorry UnboundedOperator.mulL2_spectrum_real
 end PhysProof
 -- ============================================================
