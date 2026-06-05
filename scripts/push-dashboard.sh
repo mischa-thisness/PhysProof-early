@@ -77,6 +77,18 @@ if os.path.isfile('.sorry-db'):
     with open('.sorry-db') as f:
         sorry_db = json.load(f)
 
+# Inject the live session number into sorry_db so the client's Recency color
+# mode has a real "now" reference. It used to fall back to a hardcoded 253,
+# which (with the real session now in the 600s) clamped every node's age to 0
+# and painted the whole graph bright-green. The /api/sync whitelist round-trips
+# sorry_db verbatim, so nesting the field here is the reliable channel — a
+# top-level payload key would be silently dropped by the worker.
+try:
+    with open('.session-number') as _snf:
+        sorry_db['session'] = int(_snf.read().strip())
+except Exception:
+    pass
+
 audit_db = {}
 if os.path.isfile('.audit-db'):
     with open('.audit-db') as f:
@@ -616,6 +628,23 @@ if os.path.isfile('.module-import-graph.json'):
             'edges': _mg.get('edges', []),
             'roots': _mg.get('roots', []),
             'leaves': _mg.get('leaves', []),
+        }
+    except Exception:
+        pass
+
+# Transitive contagion heatmap (.contagion-heatmap.json) — real per-node
+# downstream-poison structure (poisons / poisoned_by / cascade) from
+# scripts/contagion-priority.py. Powers the graph's Contagion overlay with
+# genuine transitive edges instead of a shallow 1-hop curated walk. Tiny
+# (~11 nodes), ships whole. When the project is clean every cascade is 0, and
+# the overlay shows an honest "no active contamination" state.
+if os.path.isfile('.contagion-heatmap.json'):
+    try:
+        with open('.contagion-heatmap.json') as _chf:
+            _ch = json.load(_chf)
+        intelligence['contagion_heatmap'] = {
+            'generated': _ch.get('generated'),
+            'nodes': _ch.get('nodes', []),
         }
     except Exception:
         pass

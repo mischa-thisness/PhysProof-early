@@ -1758,7 +1758,14 @@ var NAMED_PATHWAYS = [
 // Lens = layout rule. Color = hue scheme. Overlay = additive edges/glow.
 var GRAPH_LENS = 'phase'; // phase | track | layer | pillar | frontier
 var GRAPH_COLOR_MODE = 'status'; // status | kind | trust | heat | recency
-var GRAPH_OVERLAYS = { sorryDeps: false, criticalPath: false, contagion: false, pathway: null };
+var GRAPH_OVERLAYS = { sorryDeps: false, criticalPath: false, contagion: false, imports: false, pathway: null };
+// Set by _renderGraphInner each render: how many contagion edges were actually
+// drawn. renderLegend reads it to show an honest "no active contamination"
+// state when the count is 0 (rather than silently rendering nothing).
+var _contagionActiveCount = 0;
+// Length of the computed critical path (longest real-import spine to a Target),
+// drawn under the Imports overlay. renderLegend gates its legend row on this.
+var _importCritLen = 0;
 var GRAPH_FILTERS = {}; // { phase: Set, track: Set, ... } — non-matching nodes fade
 // Session 308: free-text search that fades non-matching nodes.
 var GRAPH_SEARCH = '';
@@ -1773,6 +1780,7 @@ function _readGraphStateFromURL() {
     if (p.get('deps') === '1') GRAPH_OVERLAYS.sorryDeps = true;
     if (p.get('cpath') === '1') GRAPH_OVERLAYS.criticalPath = true;
     if (p.get('contagion') === '1') GRAPH_OVERLAYS.contagion = true;
+    if (p.get('imp') === '1') GRAPH_OVERLAYS.imports = true;
   } catch(_e) {}
 }
 function _writeGraphStateToURL() {
@@ -1785,6 +1793,7 @@ function _writeGraphStateToURL() {
     if (GRAPH_OVERLAYS.sorryDeps) url.searchParams.set('deps', '1'); else url.searchParams.delete('deps');
     if (GRAPH_OVERLAYS.criticalPath) url.searchParams.set('cpath', '1'); else url.searchParams.delete('cpath');
     if (GRAPH_OVERLAYS.contagion) url.searchParams.set('contagion', '1'); else url.searchParams.delete('contagion');
+    if (GRAPH_OVERLAYS.imports) url.searchParams.set('imp', '1'); else url.searchParams.delete('imp');
     history.replaceState(null, '', url.toString());
   } catch(_e) {}
 }
@@ -3099,7 +3108,7 @@ function showStatTip(which) {
         subtitle: 'S = &minus;tr(&rho; log &rho;) of the proof dependency graph&apos;s Laplacian, interpreted as a density matrix.',
         updatedLabel: umUpd
       },
-      hook: 'Pretend the <strong>proof dependency graph</strong> &mdash; every Lean module wired to the modules it leans on &mdash; is a quantum state, and ask how <em>mixed</em> it is. That single number is <strong>' + (svn != null ? svn : '?') + ' bits</strong> of <a href="/glossary#vn-entropy" target="_blank">von Neumann entropy</a>, against a ceiling of <strong>log<sub>2</sub> ' + (sp.node_count || '?') + ' = ' + (svnMax != null ? svnMax : '?') + ' bits</strong>. At <strong>' + svnSat.toFixed(1) + '% of maximum</strong>, PhysProof&apos;s ' + (sp.node_count || '?') + '-node graph is almost as structurally spread-out as a graph this size can be: the proofs are carried by many roughly-equal load-bearers, not funnelled through a handful of god-modules. The dashboard computes this with the exact operator &mdash; eigendecompose a Hermitian matrix, take &minus;tr(&rho; log &rho;) &mdash; that PhysProof itself formalizes in <code>DensityOperator.lean</code>. The instrument and the specimen are the same mathematics.',
+      hook: 'Pretend the <strong>proof dependency graph</strong> &mdash; the dashboard&apos;s curated node-adjacency graph of hand-authored conceptual edges &mdash; is a quantum state, and ask how <em>mixed</em> it is. That single number is <strong>' + (svn != null ? svn : '?') + ' bits</strong> of <a href="/glossary#vn-entropy" target="_blank">von Neumann entropy</a>, against a ceiling of <strong>log<sub>2</sub> ' + (sp.node_count || '?') + ' = ' + (svnMax != null ? svnMax : '?') + ' bits</strong>. At <strong>' + svnSat.toFixed(1) + '% of maximum</strong>, PhysProof&apos;s ' + (sp.node_count || '?') + '-node graph is almost as structurally spread-out as a graph this size can be: the proofs are carried by many roughly-equal load-bearers, not funnelled through a handful of god-modules. The dashboard computes this with the exact operator &mdash; eigendecompose a Hermitian matrix, take &minus;tr(&rho; log &rho;) &mdash; that PhysProof itself formalizes in <code>DensityOperator.lean</code>. The instrument and the specimen are the same mathematics.',
       glance: [
         { valueHtml: (svn != null ? svn : '?'), label: 'S<sub>vN</sub>', sub: 'bits', color: 'var(--purple)' },
         { valueHtml: (svnMax != null ? svnMax : '?'), label: 'Max log<sub>2</sub>(N)', sub: '= log<sub>2</sub> ' + (sp.node_count || '?'), color: 'var(--text2)' },
@@ -3182,7 +3191,7 @@ function showStatTip(which) {
         { valueHtml: (sp2.mean_degree != null ? sp2.mean_degree : '?'), label: 'Mean degree', sub: '&Sigma; d<sub>i</sub> / N = 2|E|/N', color: 'var(--purple)' },
         { valueHtml: (sp2.graph_energy != null ? sp2.graph_energy : '?'), label: 'Graph energy', sub: 'E(G)=&Sigma;|λ| of A (adjacency)', color: 'var(--amber)' }
       ],
-      definition: '<p>The <strong>Yang&ndash;Mills mass gap</strong> problem &mdash; this project&apos;s $1M Millennium target &mdash; asks whether the smallest nonzero eigenvalue of a quantum Hamiltonian is positive: <strong>&Delta; &gt; 0</strong>. We compute the <em>same kind of quantity</em> for our own proof graph. From <code>.sorry-db</code> we build the ' + (sp2.node_count || '?') + '&times;' + (sp2.node_count || '?') + ' symmetric adjacency matrix <strong>A</strong> (an edge wherever one declaration blocks or is blocked-by another), form the combinatorial <a href="/glossary#laplacian" target="_blank">Laplacian</a> <strong>L = D &minus; A</strong>, and diagonalize it with pure-Python Jacobi rotations.</p>'
+      definition: '<p>The <strong>Yang&ndash;Mills mass gap</strong> problem &mdash; this project&apos;s $1M Millennium target &mdash; asks whether the smallest nonzero eigenvalue of a quantum Hamiltonian is positive: <strong>&Delta; &gt; 0</strong>. We compute the <em>same kind of quantity</em> for our own proof graph. From <code>.sorry-db</code> we build the ' + (sp2.node_count || '?') + '&times;' + (sp2.node_count || '?') + ' symmetric adjacency matrix <strong>A</strong> (an edge wherever one declaration is tagged as blocking or blocked-by another in the curated dashboard graph &mdash; conceptual adjacencies, not extracted Lean imports), form the combinatorial <a href="/glossary#laplacian" target="_blank">Laplacian</a> <strong>L = D &minus; A</strong>, and diagonalize it with pure-Python Jacobi rotations.</p>'
         + '<p>The number of <strong>zero</strong> eigenvalues equals the number of connected components &mdash; here that is <strong>' + (comp != null ? comp : '?') + '</strong> (one giant component plus smaller and isolated declarations). λ₂ is the smallest eigenvalue <em>above</em> those zeros &mdash; the <strong>algebraic connectivity</strong> (Fiedler value), near ' + (gap != null ? gap : '?') + '. At the other end, the single largest Laplacian eigenvalue (&asymp;' + (topMu != null ? topMu : '?') + ') is roughly one plus the degree of the biggest hub (' + (sp2.max_degree != null ? sp2.max_degree : '?') + ') &mdash; the spectrum is dominated by that star. <em>(Note: λ₂ and S<sub>vN</sub> are Laplacian quantities; graph energy E(G) is the only adjacency-spectrum scalar here.)</em></p>',
       formula: {
         display: 'L = D &minus; A   ;   λ₂ = min { λ &isin; spec(L) : λ &gt; 0 }   ;   Cheeger (normalized): &frac12;λ₂ &le; h(G) &le; &radic;(2λ₂)',
@@ -6475,6 +6484,28 @@ function isValidationNode(node) {
   return node && node.file && node.file.indexOf('Validation/') >= 0;
 }
 
+// Live "current session" reference for the Recency color mode. Prefers the
+// real session number shipped in the payload (sorry_db.session, added s612);
+// falls back to the newest proved-session across all nodes so the mode still
+// discriminates (relative to the newest proof) even when the field is absent.
+// Cached per render — getNodeStyle runs once per node. The cache is reset at
+// the top of renderGraph(). Previously this was a hardcoded "253", which —
+// with the real session in the 600s — clamped every node's age to 0 and
+// painted the whole graph bright-green (a non-discriminating wash).
+var _recencyNowCache = null;
+function _recencyNow() {
+  if (_recencyNowCache !== null) return _recencyNowCache;
+  var live = (typeof appData !== 'undefined' && appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.session) || 0;
+  if (live) { _recencyNowCache = live; return live; }
+  var maxSess = 0;
+  (typeof NODES !== 'undefined' ? NODES : []).forEach(function(n) {
+    var s = n.last_proved_session || n.session_last || 0;
+    if (s > maxSess) maxSess = s;
+  });
+  _recencyNowCache = maxSess || 253;
+  return _recencyNowCache;
+}
+
 function getNodeStyle(node, isSelected) {
   var sc = STATUS_COLORS[node.status] || "var(--text-muted)";
   var isPlanned = node.status === "planned";
@@ -6540,8 +6571,8 @@ function getNodeStyle(node, isSelected) {
     var sess = node.last_proved_session || node.session_last;
     if (!sess) { overrideStroke = 'var(--text3)'; overrideFill = 'var(--bg2)'; }
     else {
-      // Assume current session ~ 253. More recent = brighter green.
-      var curr = (window && window.appData && window.appData.state && window.appData.state.session) || 253;
+      // "now" = real session from the payload, else the newest proof we know of.
+      var curr = _recencyNow();
       var age = Math.max(0, curr - sess);
       if (age < 3) { overrideStroke = 'var(--green)'; overrideFill = 'color-mix(in srgb, var(--green) 25%, var(--bg3))'; }
       else if (age < 10) { overrideStroke = 'var(--cyan)'; overrideFill = 'color-mix(in srgb, var(--cyan) 18%, var(--bg3))'; }
@@ -6917,6 +6948,7 @@ function initMascotInteractions(container) {
 function renderGraph() {
   var graphEl = document.getElementById("graph-svg");
   if (!graphEl) return;
+  _recencyNowCache = null; // recompute the Recency "now" reference once per render
   try {
     _renderGraphInner(graphEl);
     // Session 308: re-apply filter + search dimming after re-render (renderGraph
@@ -7638,25 +7670,118 @@ function _renderGraphInner(graphEl) {
   });
 
   // ── Contagion edges ──
-  // Draw dashed red edges from nodes with sorry'd instances to nodes they poison.
-  // Session 308: gated on GRAPH_OVERLAYS.contagion (was always-on, contradicting the URL flag).
-  if (GRAPH_OVERLAYS.contagion && appData && appData.state && appData.state.audit && appData.state.audit.nodes) {
-    var taintedNodeIds = {};
-    appData.state.audit.nodes.forEach(function(an) {
-      if (an.tainted && an.id) taintedNodeIds[an.id] = an;
+  // Prefer the REAL transitive contagion heatmap (intelData.contagion_heatmap:
+  // per-node poisons[] + cascade, from scripts/contagion-priority.py). Fall
+  // back to a 1-hop curated walk from audit-tainted nodes only when no real
+  // transitive data drew. When neither yields an edge — the clean state, 0
+  // tainted and all cascades 0 — the legend shows an explicit "no active
+  // contamination" note instead of silently drawing nothing.
+  _contagionActiveCount = 0;
+  if (GRAPH_OVERLAYS.contagion) {
+    var heatNodes = (intelData && intelData.contagion_heatmap && Array.isArray(intelData.contagion_heatmap.nodes)) ? intelData.contagion_heatmap.nodes : null;
+    var drewRealContagion = false;
+    if (heatNodes) {
+      heatNodes.forEach(function(hn) {
+        if (!hn.poisons || !hn.poisons.length || !NODE_MAP[hn.id]) return;
+        hn.poisons.forEach(function(tid) {
+          if (!NODE_MAP[tid] || tid === hn.id) return;
+          var d = edgePath({ from: hn.id, to: tid });
+          if (!d) return;
+          drewRealContagion = true;
+          _contagionActiveCount++;
+          var w = Math.min(3, 1 + (hn.cascade || 0) * 0.3);
+          svg += '<path d="'+d+'" fill="none" stroke-dasharray="3 5"'
+            + ' data-from="'+hn.id+'" data-to="'+tid+'"'
+            + ' style="stroke:var(--red);stroke-width:'+w+';opacity:0.5;animation:edgeFlow 2s linear infinite"/>';
+        });
+      });
+    }
+    if (!drewRealContagion && appData && appData.state && appData.state.audit && appData.state.audit.nodes) {
+      var taintedNodeIds = {};
+      appData.state.audit.nodes.forEach(function(an) {
+        if (an.tainted && an.id) taintedNodeIds[an.id] = an;
+      });
+      EDGES.forEach(function(e) {
+        if (!taintedNodeIds[e.from]) return;
+        var srcAudit = taintedNodeIds[e.from];
+        if (!srcAudit.instance_sorrys && !srcAudit.struct_fields) return;
+        var d = edgePath(e);
+        if (!d) return;
+        _contagionActiveCount++;
+        var dataAttr = ' data-from="'+e.from+'" data-to="'+e.to+'"';
+        svg += '<path d="'+d+'" fill="none" stroke-dasharray="3 5"'
+          + ' style="stroke:var(--red);stroke-width:1.5;opacity:0.45;animation:edgeFlow 2s linear infinite"'
+          + dataAttr+'/>';
+      });
+    }
+  }
+
+  // ── Real import edges (the genuine Lean import DAG) ──
+  // Unlike every other edge in this view (curated /- @dashboard -/ conceptual
+  // adjacencies), these are extracted from actual import statements in the
+  // .lean files (scripts/export-module-import-graph.py -> .module-import-graph.json,
+  // shipped in intelData.module_graph). Drawn SOLID cyan, no animation, low
+  // opacity, so they read as categorically distinct from the curated amber edges.
+  if (GRAPH_OVERLAYS.imports && intelData && intelData.module_graph && Array.isArray(intelData.module_graph.edges)) {
+    // Map module path (PhysProof.A.B.C) -> graph node id, via node.file.
+    var moduleToId = {};
+    NODES.forEach(function(n) {
+      if (!n.file) return;
+      var mod = n.file.replace(/\.lean$/, '').split('/').join('.');
+      moduleToId[mod] = n.id;
     });
-    // Draw contagion edges: from tainted source to nodes it blocks
-    EDGES.forEach(function(e) {
-      if (!taintedNodeIds[e.from]) return;
-      var srcAudit = taintedNodeIds[e.from];
-      if (!srcAudit.instance_sorrys && !srcAudit.struct_fields) return;
-      var d = edgePath(e);
-      if (!d) return;
-      var dataAttr = ' data-from="'+e.from+'" data-to="'+e.to+'"';
-      svg += '<path d="'+d+'" fill="none" stroke-dasharray="3 5"'
-        + ' style="stroke:var(--red);stroke-width:1.5;opacity:0.45;animation:edgeFlow 2s linear infinite"'
-        + dataAttr+'/>';
+    var impSeen = {};
+    intelData.module_graph.edges.forEach(function(me) {
+      var fromId = moduleToId[me.from];
+      var toId = moduleToId[me.to];
+      if (!fromId || !toId || fromId === toId) return;
+      var ikey = fromId + '>' + toId;
+      if (impSeen[ikey]) return;
+      impSeen[ikey] = true;
+      var di = edgePath({ from: fromId, to: toId });
+      if (!di) return;
+      var iSel = selectedNode && (selectedNode.id === fromId || selectedNode.id === toId);
+      svg += '<path d="'+di+'" fill="none"'
+        + ' class="import-edge" data-imp-from="'+fromId+'" data-imp-to="'+toId+'"'
+        + ' style="stroke:var(--cyan);stroke-width:'+(iSel?'1.6':'0.8')+';opacity:'+(iSel?'0.85':'0.18')+'"/>';
     });
+    // Computed critical path: the LONGEST real-import dependency spine beneath a
+    // headline Target (PhysProof.Targets.*). Unlike the curated "milestone"
+    // overlay, this is a genuine longest-path over the extracted import DAG
+    // (acyclic — Lean imports can't cycle). Drawn thick amber on top of the
+    // faint cyan import mesh. This is the honest answer to "what is the deepest
+    // real dependency chain under the $1M result?".
+    var impAdj = {};
+    intelData.module_graph.edges.forEach(function(me) { (impAdj[me.from] = impAdj[me.from] || []).push(me.to); });
+    var critMemo = {};
+    function _longestDown(m) {
+      if (critMemo[m]) return critMemo[m];
+      critMemo[m] = [m]; // guard against revisits while computing (DAG, but cheap safety)
+      var best = [m];
+      (impAdj[m] || []).forEach(function(c) {
+        var sub = _longestDown(c);
+        if (sub.length + 1 > best.length) best = [m].concat(sub);
+      });
+      critMemo[m] = best;
+      return best;
+    }
+    var critPath = [];
+    (intelData.module_graph.modules || []).forEach(function(m) {
+      if (m.indexOf('PhysProof.Targets.') !== 0) return;
+      var p = _longestDown(m);
+      if (p.length > critPath.length) critPath = p;
+    });
+    _importCritLen = critPath.length;
+    for (var cpi = 0; cpi < critPath.length - 1; cpi++) {
+      var aId = moduleToId[critPath[cpi]], bId = moduleToId[critPath[cpi + 1]];
+      if (!aId || !bId || aId === bId) continue;
+      var dcp = edgePath({ from: aId, to: bId });
+      if (!dcp) continue;
+      svg += '<path d="'+dcp+'" fill="none" class="import-critical"'
+        + ' style="stroke:var(--amber);stroke-width:2.4;opacity:0.9;filter:drop-shadow(0 0 2px var(--amber))"/>';
+    }
+  } else {
+    _importCritLen = 0;
   }
 
   // ── Sorry-level dependency edges ──
@@ -9505,7 +9630,7 @@ function renderDetail() {
   // 5. Dependencies + sorrys
   if (blockedByNodes.length > 0) {
     html += '<div class="detail-section">';
-    html += '<div class="detail-section-title" title="Nodes that must be proved before this one can be attempted">Blocked by</div>';
+    html += '<div class="detail-section-title" title="Curated conceptual prerequisites from /- @dashboard -/ tags (hand-authored, not extracted from Lean imports).">Blocked by <span style="font-weight:400;color:var(--text4)">(curated)</span></div>';
     blockedByNodes.forEach(function(bn) {
       html += '<div class="detail-dep">';
       html += '<span style="color:'+STATUS_COLORS[bn.status]+'">'+(STATUS_ICONS[bn.status]||"")+'</span>';
@@ -9517,7 +9642,7 @@ function renderDetail() {
 
   if (blocksNodes.length > 0) {
     html += '<div class="detail-section">';
-    html += '<div class="detail-section-title" title="Nodes that are waiting on this one \u2014 proving this unblocks them">Unblocks</div>';
+    html += '<div class="detail-section-title" title="Curated conceptual dependents from /- @dashboard -/ tags (hand-authored, not extracted from Lean imports).">Unblocks <span style="font-weight:400;color:var(--text4)">(curated)</span></div>';
     blocksNodes.forEach(function(bn) {
       html += '<div class="detail-dep">';
       html += '<span style="color:'+STATUS_COLORS[bn.status]+'">'+(STATUS_ICONS[bn.status]||"")+'</span>';
@@ -9525,6 +9650,51 @@ function renderDetail() {
       html += '</div>';
     });
     html += '</div>';
+  }
+
+  // 5b. Real Lean imports for this node's module (intelData.module_graph) \u2014 the
+  // genuine mechanical dependency structure, distinct from the curated
+  // "Blocked by" / "Unblocks" sections above (those come from hand-authored
+  // /- @dashboard -/ tags). Lazily loads /api/intelligence if not present.
+  if (n.file && intelData && intelData.module_graph && Array.isArray(intelData.module_graph.edges)) {
+    var _mod = n.file.replace(/\.lean$/, '').split('/').join('.');
+    if (_mod.indexOf('PhysProof.') !== 0) _mod = 'PhysProof.' + _mod;
+    var _m2id = {};
+    NODES.forEach(function(x) {
+      if (!x.file) return;
+      var mm = x.file.replace(/\.lean$/, '').split('/').join('.');
+      if (mm.indexOf('PhysProof.') !== 0) mm = 'PhysProof.' + mm;
+      _m2id[mm] = x.id;
+    });
+    var _imports = [], _importedBy = [];
+    intelData.module_graph.edges.forEach(function(me) {
+      if (me.from === _mod) _imports.push(me.to);
+      if (me.to === _mod) _importedBy.push(me.from);
+    });
+    function _modRef(m) {
+      var short = m.replace(/^PhysProof\./, '');
+      var nid = _m2id[m];
+      if (nid) return '<a href="#" class="dep-nav-link" data-node-id="' + esc(nid) + '" title="' + esc(m) + '">' + esc(short) + '</a>';
+      return '<span style="color:var(--text3)" title="' + esc(m) + ' (no graph node)">' + esc(short) + '</span>';
+    }
+    if (_imports.length > 0 || _importedBy.length > 0) {
+      html += '<div class="detail-section">';
+      html += '<div class="detail-section-title" title="Real Lean import dependencies extracted from actual import statements (.module-import-graph.json) \u2014 the genuine mechanical structure, NOT curated.">Lean imports <span style="font-weight:400;color:var(--cyan)">(real)</span></div>';
+      if (_imports.length > 0) {
+        html += '<div style="font-size:9px;color:var(--text4);margin:2px 0 1px">imports ' + _imports.length + ' &darr;</div>';
+        _imports.slice(0, 12).forEach(function(m) { html += '<div class="detail-dep">' + _modRef(m) + '</div>'; });
+        if (_imports.length > 12) html += '<div style="font-size:9px;color:var(--text4)">+' + (_imports.length - 12) + ' more</div>';
+      }
+      if (_importedBy.length > 0) {
+        html += '<div style="font-size:9px;color:var(--text4);margin:4px 0 1px">imported by ' + _importedBy.length + ' &uarr;</div>';
+        _importedBy.slice(0, 12).forEach(function(m) { html += '<div class="detail-dep">' + _modRef(m) + '</div>'; });
+        if (_importedBy.length > 12) html += '<div style="font-size:9px;color:var(--text4)">+' + (_importedBy.length - 12) + ' more</div>';
+      }
+      html += '</div>';
+    }
+  } else if (n.file && currentView === 'graph' && !intelData) {
+    // Trigger the fetch so a re-render fills in the real-imports section.
+    loadIntelData();
   }
 
   if (n.file && appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) {
@@ -11415,15 +11585,25 @@ function renderLegend() {
   }
   // Structural indicators, always shown.
   html += '<span style="display:inline-block;width:1px;height:14px;background:var(--border);margin:0 6px;vertical-align:middle"></span>';
-  html += '<div class="legend-item" title="Lies on a critical path."><span style="display:inline-block;width:14px;height:2px;background:var(--edge-critical);border-radius:1px;vertical-align:middle"></span> critical</div>';
+  html += '<div class="legend-item" title="On a curated milestone storyline (author-chosen narrative spine, not a computed critical path)."><span style="display:inline-block;width:14px;height:2px;background:var(--edge-critical);border-radius:1px;vertical-align:middle"></span> milestone</div>';
   html += '<div class="legend-item" title="Audit findings present."><span style="color:var(--warning-text);font-size:9px">\u26A0</span> tainted</div>';
   if (GRAPH_OVERLAYS.sorryDeps) {
     html += '<div class="legend-item" title="Sorry-level edges: 5+ downstream depend."><span style="display:inline-block;width:14px;height:0;border-top:1px dashed var(--red);vertical-align:middle"></span> high (5+)</div>';
     html += '<div class="legend-item" title="Sorry-level edges: 2-4 downstream depend."><span style="display:inline-block;width:14px;height:0;border-top:1px dashed var(--amber);vertical-align:middle"></span> med (2-4)</div>';
-    html += '<div class="legend-item" title="Sorry-level edges on a critical chain."><span style="display:inline-block;width:14px;height:0;border-top:2px dashed var(--purple);vertical-align:middle"></span> critical chain</div>';
+    html += '<div class="legend-item" title="Longest chain through the curated dashboard graph (conceptual adjacencies, not real imports). For the real critical path, see the Frontier surface."><span style="display:inline-block;width:14px;height:0;border-top:2px dashed var(--purple);vertical-align:middle"></span> curated chain (longest)</div>';
   }
   if (GRAPH_OVERLAYS.contagion) {
-    html += '<div class="legend-item" title="Contagion edge: source tainted, target silently unsound."><span style="display:inline-block;width:14px;height:0;border-top:1.5px dashed var(--red);vertical-align:middle"></span> contagion</div>';
+    if (_contagionActiveCount > 0) {
+      html += '<div class="legend-item" title="Contagion edge: a tainted node poisons a downstream node. Prefers the real transitive heatmap (poisons/cascade); falls back to a 1-hop curated walk."><span style="display:inline-block;width:14px;height:0;border-top:1.5px dashed var(--red);vertical-align:middle"></span> contagion (' + _contagionActiveCount + ')</div>';
+    } else {
+      html += '<div class="legend-item" title="No node is currently audit-tainted and every transitive cascade is 0 — the proof graph has no active contamination. The overlay is honestly empty, not broken."><span style="color:var(--green);font-size:10px">●</span> no active contamination</div>';
+    }
+  }
+  if (GRAPH_OVERLAYS.imports) {
+    html += '<div class="legend-item" title="Real Lean import edge — extracted from actual import statements (.module-import-graph.json), the genuine mechanical dependency structure. Solid line distinguishes it from the curated conceptual edges."><span style="display:inline-block;width:14px;height:0;border-top:1.5px solid var(--cyan);vertical-align:middle"></span> import (extracted)</div>';
+    if (_importCritLen > 1) {
+      html += '<div class="legend-item" title="Computed critical path: the longest real-import dependency spine (' + _importCritLen + ' modules) beneath a headline Target. A genuine longest-path over the extracted import DAG — not curated."><span style="display:inline-block;width:14px;height:0;border-top:2.4px solid var(--amber);vertical-align:middle"></span> critical path (' + _importCritLen + ', computed)</div>';
+    }
   }
   html += '</div>';
   legendEl.innerHTML = html;
@@ -11596,9 +11776,10 @@ function renderGraphControls() {
   // Session 308 redesign: Critical and Contagion are now real toggles (were dead URL flags).
   // They control persistent "always-on" overlays independent of node selection.
   var overlayChoices = [
-    {k:'criticalPath', label:'Critical',  color:'var(--edge-critical)', title:'Persistent highlight of the 3 critical paths (Yang-Mills spectral chain, Wheeler bootstrap loop, Riemann spectral bridge) even when no node is selected.'},
-    {k:'contagion',    label:'Contagion', color:'var(--red)',           title:'Red dashed edges from tainted / axiom-contaminated nodes to everything they poison downstream. Use to audit which proofs rest on shaky ground.'},
-    {k:'sorryDeps',    label:'Deps',      color:'var(--purple)',        title:'Sorry-level dependency edges: per-sorry "blocks" relationships, weighted by cascade count. Complements node-level edges; useful for spotting tight clusters of linked work.'}
+    {k:'criticalPath', label:'Critical',  color:'var(--edge-critical)', title:'Three CURATED milestone storylines (Yang-Mills spectral chain, Wheeler bootstrap loop, Riemann spectral bridge) — author-chosen narrative spines, not a computed critical path. Most nodes on them are already proved.'},
+    {k:'contagion',    label:'Contagion', color:'var(--red)',           title:'Red dashed edges from audit-tainted nodes to their DIRECT (one-hop) curated neighbours — not a transitive closure. Currently 0 nodes are tainted, so this overlay is empty; see the Audit panel for live findings.'},
+    {k:'sorryDeps',    label:'Deps',      color:'var(--purple)',        title:'Curated "blocks" tags from /- @dashboard -/ comment blocks (hand-authored conceptual adjacencies, not extracted import dependencies). For the real Lean import DAG, use the Imports overlay.'},
+    {k:'imports',      label:'Imports',   color:'var(--cyan)',          title:'The REAL Lean import DAG — solid cyan edges extracted from actual import statements in the .lean files (454 edges over 238 modules), distinct from the curated conceptual edges. This is the genuine mechanical dependency structure.'}
   ];
   html += '<div style="' + groupStyle + '" title="Additive overlays — toggle on to show extra edges or highlights"><span style="' + labelStyle + '">Overlay</span>';
   overlayChoices.forEach(function(c) {
@@ -11870,6 +12051,18 @@ function toggleCriticalPath() {
 function toggleContagion() {
   GRAPH_OVERLAYS.contagion = !GRAPH_OVERLAYS.contagion;
   _writeGraphStateToURL();
+  renderGraph();
+  renderLegend();
+}
+function toggleImports() {
+  GRAPH_OVERLAYS.imports = !GRAPH_OVERLAYS.imports;
+  _writeGraphStateToURL();
+  // The real import DAG lives in intelData.module_graph (/api/intelligence),
+  // not in appData.state. If it isn't loaded yet, fetch it — loadIntelData()
+  // re-renders the graph when it resolves (see line ~4485).
+  if (GRAPH_OVERLAYS.imports && !(intelData && intelData.module_graph)) {
+    loadIntelData();
+  }
   renderGraph();
   renderLegend();
 }

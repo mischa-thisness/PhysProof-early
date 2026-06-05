@@ -702,6 +702,17 @@ heartbeat-lint:
 narrative-audit:
 	@python3 scripts/narrative-audit.py $(if $(STRICT),--strict,)
 
+# Graph structural audit (s612): the dashboard graph view's *structure* —
+# hardcoded CRITICAL_PATH* ids still resolving, Recency "now" wired to a live
+# source (not the old stale 253), curated-vs-real edge provenance, empty-overlay
+# detection, and import-mapping coverage for the Imports overlay. Complements
+# narrative-audit (prose) + check-doc-freshness (counts). Standalone (not in
+# INTEGRITY_CHECKS; see memory project_doc_count_traps). STRICT=1 fails on a
+# coverage regression; errors (dangling milestone, regressed Recency) fail always.
+.PHONY: graph-audit
+graph-audit:
+	@python3 scripts/graph-audit.py $(if $(STRICT),--strict,)
+
 # Session 311 (O3): parallel-dispatch outcomes matrix.
 # Shows which strategies land / stall per target; identifies hot targets
 # (≥ 2 fails, 0 successes). Writes .parallel-outcomes.json for briefing
