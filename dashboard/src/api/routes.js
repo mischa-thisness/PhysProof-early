@@ -30,6 +30,16 @@ function deriveEventChannel(type) {
   if (type === "figure") return "figure";
   return "activity";
 }
+// Session 614: the cognition/build lenses are TYPE-based (mirroring the
+// /live client lens), NOT stored-channel based — legacy events carry a
+// stale channel:"activity" tag, so trusting it would leak lakebuild into
+// the cognition stream. Keep in sync with shell.js FEED_*_TYPES.
+var COGNITIVE_API_TYPES = new Set([
+  "strategy", "discovery", "pivot", "stuck", "surprise", "deadend",
+  "insight", "pattern", "counterexample", "eureka", "hypothesis",
+  "explain", "connection", "milestone", "proved", "calibration", "wrong", "question",
+]);
+var BUILD_API_TYPES = new Set(["build", "lakebuild", "error", "pipeline_step"]);
 
 var apiHeaders = { ...corsHeaders, "Cache-Control": "no-cache, no-store" };
 
@@ -253,9 +263,12 @@ export async function handleApiRequest(request, env, path, url) {
         const chan = url.searchParams.get("channel");
         const typeParam = url.searchParams.get("type");
         let out = events;
-        if (chan && chan !== "all") {
-          const want = chan === "cognition" ? "activity" : chan;
-          out = out.filter(e => e && (e.channel || deriveEventChannel(e.type)) === want);
+        if (chan === "cognition") {
+          out = out.filter(e => e && COGNITIVE_API_TYPES.has(e.type));
+        } else if (chan === "build") {
+          out = out.filter(e => e && BUILD_API_TYPES.has(e.type));
+        } else if (chan && chan !== "all") {
+          out = out.filter(e => e && (e.channel || deriveEventChannel(e.type)) === chan);
         }
         if (typeParam) {
           const types = new Set(typeParam.split(","));
