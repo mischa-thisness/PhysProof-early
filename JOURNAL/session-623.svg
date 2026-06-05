@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace,Menlo,monospace">
+  <defs>
+    <linearGradient id="bg623" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a0e16"/><stop offset="1" stop-color="#0d1322"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg623)"/>
+  <text x="30" y="34" fill="#e5e7eb" font-size="17" font-weight="bold">Density, ingredient-complete — three inputs, assembly pending</text>
+  <text x="30" y="68" fill="#64748b" font-size="12">session 623 · D_&#966; dense &#8592; (membership) &#8743; (pointwise convergence) &#8743; (domination), then dominated convergence in L&#178;</text>
+
+  <!-- three ingredient cards (all proved) -->
+  <rect x="56" y="92" width="300" height="34" rx="6" fill="#0f2a22" stroke="#2dd4bf" stroke-width="1"/>
+  <text x="68" y="113" fill="#a7f3d0" font-size="11">&#10003; &#9312; membership: ‖&#966;&#183;g‖&#8804;C‖g‖ &#8658; g &#8712; D_&#966;</text>
+  <rect x="56" y="132" width="300" height="34" rx="6" fill="#0f2a22" stroke="#2dd4bf" stroke-width="1"/>
+  <text x="68" y="153" fill="#a7f3d0" font-size="11">&#10003; &#9313; convergence: g&#183;1_{‖&#966;‖&#8804;n} &#8594; g  (ptwise)</text>
+  <rect x="56" y="172" width="300" height="34" rx="6" fill="#0f2a22" stroke="#2dd4bf" stroke-width="1"/>
+  <text x="68" y="193" fill="#a7f3d0" font-size="11">&#10003; &#9314; domination: ‖g&#183;1_S‖ &#8804; ‖g‖</text>
+
+  <!-- arrows converging to the assembly node -->
+  <path d="M360,109 C400,109 410,140 446,148" fill="none" stroke="#475569" stroke-width="1"/>
+  <path d="M360,149 L446,150" fill="none" stroke="#475569" stroke-width="1"/>
+  <path d="M360,189 C400,189 410,160 446,152" fill="none" stroke="#475569" stroke-width="1"/>
+  <polygon points="448,150 440,146 440,154" fill="#475569"/>
+
+  <!-- assembly node (pending) -->
+  <rect x="452" y="128" width="180" height="44" rx="8" fill="#1a1205" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <text x="466" y="148" fill="#fbbf24" font-size="11">&#9633; DCT assembly</text>
+  <text x="466" y="164" fill="#7c6f4a" font-size="9">tendsto_Lp_of_tendsto_ae</text>
+
+  <!-- output -->
+  <path d="M634,150 L678,150" fill="none" stroke="#475569" stroke-width="1"/>
+  <polygon points="680,150 672,146 672,154" fill="#475569"/>
+  <rect x="684" y="130" width="180" height="40" rx="8" fill="#11233f" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="704" y="155" fill="#93c5fd" font-size="12">D_&#966; dense in L&#178;</text>
+
+  <!-- honest deferral note -->
+  <text x="56" y="222" fill="#64748b" font-size="10">two walls deferred honestly: the DCT assembly (UI+tightness, no Mathlib one-liner) &#183; a Leggett-Garg value (uncitable &#8594; not fabricated)</text>
+
+  <text x="30" y="294" fill="#475569" font-size="11">A hard theorem reaches "ingredient-complete": each input proved and reusable, the remaining work named precisely as assembly, not new mathematics — and the gaps left open rather than papered over.</text>
+</svg>

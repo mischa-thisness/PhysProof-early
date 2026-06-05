@@ -552,6 +552,44 @@ theorem mulL2_spectrum_isClosed [IsFiniteMeasure μ] (hφ : Measurable φ)
     IsClosed (spectrum ℂ (mulL2 hφ hM hM0)) := by
   rw [mulL2_spectrum hφ hM hM0]; exact essRange_isClosed
 
+/-- **The essential range is bounded by the symbol bound** — if `‖φ x‖ ≤ M` a.e. then
+`essRange φ μ ⊆ closedBall 0 M`. A value `z` with `‖z‖ > M` has a positive radius `ε = ‖z‖ − M`
+whose near-level-set lies in the a.e.-null `{‖φ‖ > M}` (since `‖z‖ − ‖φ x‖ ≤ ‖φ x − z‖`), so `z`
+is not in the essential range. Answers the s620 open question. -/
+theorem essRange_subset_closedBall (hM : ∀ᵐ x ∂μ, ‖φ x‖ ≤ M) :
+    essRange φ μ ⊆ Metric.closedBall (0 : ℂ) M := by
+  intro z hz
+  rw [Metric.mem_closedBall, dist_zero_right]
+  by_contra hzM
+  rw [not_le] at hzM
+  rw [mem_essRange_iff] at hz
+  have hε0 : 0 < ‖z‖ - M := by linarith
+  have hball := hz (‖z‖ - M) hε0
+  have hsub : {x | dist (φ x) z < ‖z‖ - M} ⊆ {x | ¬ ‖φ x‖ ≤ M} := by
+    intro x hx
+    simp only [Set.mem_setOf_eq] at hx ⊢
+    rw [not_le]
+    have hzφ : ‖z‖ - ‖φ x‖ ≤ dist (φ x) z := by
+      rw [dist_eq_norm, norm_sub_rev]; exact norm_sub_norm_le z (φ x)
+    linarith
+  have hnull : μ {x | ¬ ‖φ x‖ ≤ M} = 0 := by rw [← ae_iff]; exact hM
+  exact hball (measure_mono_null hsub hnull)
+
+/-- **The essential range is compact** in the bounded case — closed (`essRange_isClosed`) and
+bounded (`essRange_subset_closedBall`), in the proper space `ℂ`. Hence the spectrum of the
+bounded multiplication operator is compact, the standard spectral fact. -/
+theorem essRange_isCompact (hM : ∀ᵐ x ∂μ, ‖φ x‖ ≤ M) : IsCompact (essRange φ μ) :=
+  (isCompact_closedBall (0 : ℂ) M).of_isClosed_subset essRange_isClosed
+    (essRange_subset_closedBall hM)
+
+/-- **The spectrum of the bounded multiplication operator is compact** — `σ(mulL2 φ)` is closed
+and bounded, the textbook property of a bounded operator's spectrum, here for the continuum
+multiplication operator (read off `mulL2_spectrum` + `essRange_isCompact`). -/
+theorem mulL2_spectrum_isCompact [IsFiniteMeasure μ] (hφ : Measurable φ)
+    (hM : ∀ᵐ x ∂μ, ‖φ x‖ ≤ M) (hM0 : 0 ≤ M) :
+    IsCompact (spectrum ℂ (mulL2 hφ hM hM0)) := by
+  rw [mulL2_spectrum hφ hM hM0]; exact essRange_isCompact hM
+
 #check @mulL2_adjoint
 #check @mulL2_isSelfAdjoint
 #check @mulL2_le_opNorm_of_lt
@@ -559,6 +597,9 @@ theorem mulL2_spectrum_isClosed [IsFiniteMeasure μ] (hφ : Measurable φ)
 #check @mulL2_no_eigenvector
 #check @essRange_isClosed
 #check @mulL2_spectrum_isClosed
+#check @essRange_subset_closedBall
+#check @essRange_isCompact
+#check @mulL2_spectrum_isCompact
 
 end UnboundedOperator
 
@@ -586,5 +627,8 @@ assert_no_sorry UnboundedOperator.mulL2_opNorm_eq
 assert_no_sorry UnboundedOperator.mulL2_no_eigenvector
 assert_no_sorry UnboundedOperator.essRange_isClosed
 assert_no_sorry UnboundedOperator.mulL2_spectrum_isClosed
+assert_no_sorry UnboundedOperator.essRange_subset_closedBall
+assert_no_sorry UnboundedOperator.essRange_isCompact
+assert_no_sorry UnboundedOperator.mulL2_spectrum_isCompact
 end PhysProof
 -- ============================================================
