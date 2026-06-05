@@ -1,13 +1,13 @@
 {
-  "generated": "2026-06-04T15:35:49.054750",
+  "generated": "2026-06-04T20:11:40.106041",
   "stats": {
-    "total": 11,
-    "total_sorry_tokens": 11,
+    "total": 13,
+    "total_sorry_tokens": 13,
     "done": 812,
     "vacuous": 1,
     "ready": 8,
     "blocked": 0,
-    "stuck": 3,
+    "stuck": 5,
     "in_progress": 0,
     "phases": {
       "0": {
@@ -71,9 +71,9 @@
         "done_tokens": 38
       },
       "10": {
-        "open": 3,
+        "open": 5,
         "done": 13,
-        "open_tokens": 3,
+        "open_tokens": 5,
         "done_tokens": 13
       },
       "11": {
@@ -13573,6 +13573,78 @@
       ]
     },
     {
+      "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+      "line": 389,
+      "name": "theorem first_person_voice_tension",
+      "kind": "theorem",
+      "decl_name": "first_person_voice_tension",
+      "status": "stuck",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "awareness_core"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": "2026-06-04T19:54:25.129123",
+      "last_attempt_notes": "HONEST_OPEN_GAP (chiang-reply C4): first-person voice not adjudicated by A1-A4. Permanent by design. DO NOT DISCHARGE.",
+      "tags": [
+        "honest-open-gap",
+        "chiang-reply",
+        "paper-admission",
+        "permanent-by-design"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+      "line": 419,
+      "name": "theorem structural_weightiness_gap",
+      "kind": "theorem",
+      "decl_name": "structural_weightiness_gap",
+      "status": "stuck",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "awareness_core"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": "2026-06-04T19:54:25.196595",
+      "last_attempt_notes": "HONEST_OPEN_GAP (chiang-reply C2 weightiness): A1-closure discriminates but weight is open (Prop 4.3). Permanent by design. DO NOT DISCHARGE.",
+      "tags": [
+        "honest-open-gap",
+        "chiang-reply",
+        "paper-admission",
+        "permanent-by-design"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
       "line": 92,
       "name": "theorem is_implies_ought_gap",
@@ -13606,8 +13678,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -13643,8 +13714,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -13680,8 +13750,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -13724,8 +13793,7 @@
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.534750"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -13768,8 +13836,7 @@
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.602770"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -13812,8 +13879,7 @@
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.667987"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -13856,8 +13922,7 @@
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.731016"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -13900,8 +13965,7 @@
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.795359"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "attempt_history": [
@@ -17578,8 +17642,7 @@
           "reason": "s605 briefing ranked this #1 'attackable'. Re-ran statement verification (read def Connection.lean:1471 + the 2 prior postmortems s573/s576): confirmed genuinely-blocked, NOT vacuous (constant-gamma antecedent is inhabitable, so softening=fraud), NOT provable-as-stated \u2014 pathVelocity_coords is Classical.choose-opaque for non-constant paths so is_horizontal is unreachable; the only vanishing lever (connectionForm_apply_zero) fires only on zero-coord velocity, and covers forces non-constant sigma for non-constant gamma. Did NOT re-attack: per Effort-Protocol scope, charter-layer fatigued blockers stay off the RED ladder (already well-invested, 2 postmortems). Named referent: charter Layer 7 manifold-valued Picard-Lindelof + flow extension over [0,1] + equivariant patching (~900 LOC). Redirected to build-queue #1 and landed diagOnBasis (abstract Hilbert-basis diagonal operator, bounded layer) instead. Next session: do not re-attempt until Layer 7 lands.",
           "timestamp": "2026-06-03T11:23:43.761900"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "attempt_history": [
@@ -22757,8 +22820,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "open"
+      "statement_typechecks": true
     },
     {
       "attempts": 0,
@@ -25144,8 +25206,7 @@
           "reason": "The existential admits gapBound := 1, latticeGap := fun _ => 1 trivially. The inline NOTE in the file explicitly REFUSES this constant-witness escape: 'the intent of the theorem is that the lattice gap derived from the physical Wilson action admits the bound, not that some arbitrary function does. Discharging with a constant function would re-introduce the same tautological character that the conditional-form variant exhibits.' Closure requires the genuine Wilson-action transfer-matrix construction (Balaban UV stability, ~1500 pages of analytical work; cluster expansion for infinite-volume gap control). Right path: in-house build queue. Named referent: Wilson-action transfer matrix module + Balaban UV stability + cluster expansion infrastructure (multi-session, charter Layer 11/14 per docs/YANG-MILLS-CONSTRUCTION.md).",
           "timestamp": "2026-05-24T09:20:41.923180"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "attempt_history": [
@@ -38814,6 +38875,48 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+      "id": "chiang_test",
+      "label": "Chiang Test (AWARENESS adversarial audit)",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "awareness_core",
+        "awareness_separation"
+      ],
+      "witness_level": "intended",
+      "desc": "Ted Chiang's Atlantic essay \"No, Artificial Intelligence Is Not Conscious\" (2026-06-03) compiled into a machine-checkable adversarial audit of AWARENESS. Eight charges classified into four verdicts (concededInAdvance / closedViaCondition / selfApplied / openTension). Six resolve as tautology-of-construction rfl-exhibits citing concrete anchors (\u00a74 Props 4.3-4.6, Separation.lean non-implications, A1 closure, the four detector scripts, Empirical.lean A4 fix); two are PERMANENT honest-gap sorrys (first-person voice, structural weightiness). Distribution 4 conceded \u00b7 2 self-applied \u00b7 1 closed-with-open-weightiness \u00b7 1 open-tension.",
+      "relevance": "Turns a hostile popular-press critique into kernel-checkable statements. Most charges attack a claim AWARENESS never made (\u00a74 disclaims consciousness/sentience/patienthood/agency) or name the project's own self-imposed honesty discipline (the kernel + four detectors + witness-depth = Chiang's demanded \"context\", mechanized). Candid (heartbeat 85, s307 reading-guide precedent) that the classifier is DEFINED to produce the verdicts; the only non-tautological content is two permanent sorrys naming genuinely open tensions.",
+      "diffRationale": "Inductive ChiangCharge (8) + ChiangVerdict (4) + classifier + 8 rfl-exhibits + 2 ladder structures + off-ladder theorem (reuses Separation.isAware_does_not_imply_valence) + witness-depth analogy def + omnibus distribution (by decide) + 2 permanent honest-gap sorrys. Zero axioms; two permanent sorrys by design.",
+      "ref": "Ted Chiang, \"No, Artificial Intelligence Is Not Conscious\", The Atlantic (2026-06-03); Mischa & Claude, \"The Participatory Proof\", Papers/awareness/ \u00a74",
+      "url": "https://physproof.thisness.us/chiang-reply",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-06-04",
+      "links": [
+        {
+          "title": "The Deepfake Medium, Compiled (paper)",
+          "url": "https://physproof.thisness.us/chiang-reply",
+          "type": "paper"
+        },
+        {
+          "title": "Chiang, No, AI Is Not Conscious (essay)",
+          "url": "https://www.theatlantic.com/philosophy/2026/06/no-artificial-intelligence-is-not-conscious/687378/",
+          "type": "essay"
+        },
+        {
+          "title": "The Participatory Proof (AWARENESS paper)",
+          "url": "https://physproof.thisness.us/awareness",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "stuck",
+      "sorry_count": 2
+    },
+    {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
       "id": "honest_gaps",
       "label": "Honest Open Gaps (In-Verse Elephant \u00a78)",
@@ -47874,6 +47977,81 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean",
+      "id": "grav_entanglement_test",
+      "label": "Gravitationally-Induced Entanglement (BMV) \u2014 proposed witness",
+      "domain": "quantum_gravity",
+      "phase": 10,
+      "difficulty": "easy",
+      "witness_level": "proposed",
+      "blocks": [],
+      "blockedBy": [
+        "testable_prediction"
+      ],
+      "desc": "The Bose-Marletto-Vedral (BMV) tabletop proposal \u2014 two ~10^-14 kg masses held in spatial superposition (Stern-Gerlach / nanodiamond interferometers) for ~2 s at ~250 \u00b5m separation accumulate a gravitationally-induced relative phase of order ~1 rad; if that phase entangles the two masses, gravity cannot be a classical (LOCC) channel. This file encodes the PROPOSAL design parameters as Measurements (NOT a performed experiment) plus the load-bearing honesty caveat: gravitationally-induced entanglement (GIE) is a CONTESTED witness. A 2025 Nature result (D\u00f6ner-Gro\u00dfardt / \"Classical theories of gravity produce entanglement\", Nature 2025, s41586-025-09595-7) exhibits semiclassical models that ALSO generate entanglement, breaking the LOCC premise the witness rests on. The contestation is encoded in the type signatures of two theorems, never hidden in prose: the naive \"GIE \u27f9 quantum gravity\" inference is refuted by a semiclassical counterexample, and the valid inference is shown to REQUIRE the (disputed) LOCC premise.",
+      "relevance": "BMV (Bose et al. PRL 119, 240401, 2017; Marletto-Vedral PRL 119, 240402, 2017) is the leading proposal for a laboratory test of the quantum nature of gravity. The argument: a local operation and classical communication (LOCC) channel cannot create entanglement between two systems; so if the Newtonian gravitational interaction entangles two masses each in spatial superposition, the gravitational field carried non-classical information and cannot be a classical mediator. The experiment is at the frontier of nanomechanical control and has NOT been performed. Critically, the LOCC-to-quantum inference is contested: the 2025 Nature result shows some semiclassical (classical-field) gravity models nonetheless produce entanglement, so observing GIE would not by itself prove gravity is quantized. This file states the proposal's detectable-phase regime honestly and pins the contestation in two type-level theorems \u2014 matching the project's \"name the gap inside the statement\" discipline.",
+      "ref": "Bose et al., PRL 119, 240401 (2017); Marletto & Vedral, PRL 119, 240402 (2017); \"Classical theories of gravity produce entanglement\", Nature (2025)",
+      "url": "https://doi.org/10.1103/PhysRevLett.119.240401",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Bose et al. 2017: Spin Entanglement Witness for Quantum Gravity",
+          "url": "https://doi.org/10.1103/PhysRevLett.119.240401",
+          "type": "paper"
+        },
+        {
+          "title": "Marletto & Vedral 2017: Gravitationally Induced Entanglement between Two Massive Particles is Sufficient Evidence of Quantum Effects in Gravity",
+          "url": "https://doi.org/10.1103/PhysRevLett.119.240402",
+          "type": "paper"
+        },
+        {
+          "title": "Classical theories of gravity produce entanglement (Nature 2025)",
+          "url": "https://doi.org/10.1038/s41586-025-09595-7",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
+      "id": "graviton_dispersion_test",
+      "label": "Graviton dispersion bound + analog Hawking radiation \u2014 QG channels",
+      "domain": "quantum_gravity",
+      "phase": 10,
+      "difficulty": "easy",
+      "witness_level": "constraint",
+      "blocks": [],
+      "blockedBy": [
+        "testable_prediction"
+      ],
+      "desc": "Two further laboratory/observational channels onto quantum gravity. (A) Massive-graviton GW dispersion \u2014 a massive graviton modifies the gravitational-wave dispersion to v(E)/c \u2248 1 - m_g^2/(2E^2); LIGO-Virgo's multi-event analysis caps the graviton mass at m_g \u2272 1.3\u00d710^-23 eV/c^2, consistent with the general-relativistic massless graviton. (B) Analog Hawking radiation \u2014 Steinhauer 2016 observed thermal Hawking-like radiation from a sonic horizon in a Bose-Einstein condensate, confirming the kinematic Hawking mechanism in a fluid analog. This file encodes the graviton-dispersion bound (subluminal velocity, GR massless limit, falsifier) and the analog-Hawking agreement, with the honesty caveat that the analog result validates the kinematic mechanism in a laboratory fluid, NOT radiation from a gravitational event horizon \u2014 the bridge to spacetime is an explicit, unestablished premise.",
+      "relevance": "A nonzero graviton mass is one of the cleanest deviations from general relativity; LIGO-Virgo constrains it through the frequency-dependent dispersion of gravitational waves accumulated over the source distance, currently bounding m_g \u2272 1.3\u00d710^-23 eV/c^2 (Compton wavelength \u2273 10^13 km). This complements the GW170817 speed-of-gravity bound (c_g = c) already in the library \u2014 together they pin the graviton's dispersion to the massless GR form. The analog-gravity channel is different in kind: it cannot probe Planck-scale gravity, but it tests the universality of the Hawking mechanism (thermal emission from a horizon is a kinematic consequence of the dispersion relation near the horizon, independent of the Einstein equations). Steinhauer's BEC sonic-horizon experiment is the leading realisation. This file states both honestly \u2014 the graviton bound as a real constraint, the analog result as an analog (with the spacetime bridge named as an unestablished premise).",
+      "ref": "Abbott et al. (LIGO-Virgo), PRD 103, 122002 (2021); Steinhauer, Nature Physics 12, 959 (2016)",
+      "url": "https://doi.org/10.1103/PhysRevD.103.122002",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Abbott et al. (LIGO-Virgo) 2021: Tests of General Relativity with GWTC-3 (graviton mass bound)",
+          "url": "https://doi.org/10.1103/PhysRevD.103.122002",
+          "type": "paper"
+        },
+        {
+          "title": "Steinhauer 2016: Observation of quantum Hawking radiation and its entanglement in an analogue black hole",
+          "url": "https://doi.org/10.1038/nphys3863",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean",
       "id": "immirzi_barbero_test",
       "label": "Immirzi-Barbero \u03b3 \u2014 LQG Derivation-Method Disagreement",
@@ -47942,6 +48120,41 @@
         {
           "title": "Ashtekar & Singh 2011: Loop quantum cosmology \u2014 a status report",
           "url": "https://doi.org/10.1088/0264-9381/28/21/213001",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+      "id": "lorentz_violation_grb_test",
+      "label": "Lorentz-Invariance Violation bound (GRB 221009A) \u2014 QG energy scale",
+      "domain": "quantum_gravity",
+      "phase": 10,
+      "difficulty": "easy",
+      "witness_level": "constraint",
+      "blocks": [],
+      "blockedBy": [
+        "testable_prediction"
+      ],
+      "desc": "Lorentz-invariance violation (LIV) is a generic low-energy signature of quantum gravity \u2014 many QG models modify the photon dispersion relation to v(E) = c(1 - E/E_QG), giving an energy-dependent arrival-time delay over cosmological distances. The exceptional gamma-ray burst GRB 221009A (redshift z = 0.151; LHAASO detected photons from ~0.2 to ~13 TeV, with a contested ~251 TeV / Carpet ~300 TeV event) shows no resolved energy-dependent time lag, placing a LOWER BOUND on the linear QG energy scale of order the Planck mass, E_QG \u2273 1.2\u00d710^19 GeV. This file encodes the modified dispersion relation, the subluminal-velocity bound, the Lorentz-invariance-recovery limit (E_QG \u2192 \u221e \u27f9 v \u2192 c), and the E_QG lower-bound Measurement as a CONSTRAINT \u2014 not a detection of LIV (any claimed LIV \"evidence\" from GRB photons is contested). A Popper falsifier targets the subluminal dispersion form: a measured superluminal time-advance beyond the bound would refute it.",
+      "relevance": "Lorentz invariance violation has long been recognized as one of the few experimentally accessible windows on Planck-scale physics. Modified dispersion v(E) = c(1 - (E/E_QG)^n) produces energy-dependent photon time-of-flight delays \u0394t \u2248 (E/E_QG)^n (L/c) accumulated over the source distance L; the non-observation of such delays in the highest-energy photons of distant transients (GRBs, AGN flares, pulsars) bounds E_QG from below. GRB 221009A \u2014 the \"brightest of all time\" (BOAT) \u2014 is the current frontier source: its high-redshift, high-energy photons give among the strongest astrophysical LIV constraints, of order the Planck scale for the linear (n=1) case. This file states that bound as a one-sided constraint with a literal-endpoint window (honest about the instrumental upper edge), tying the photon-sector Lorentz test to the gravity-sector test (GW170817 speed of gravity) as companion probes of the same causal structure.",
+      "ref": "LHAASO Collaboration, GRB 221009A observations (2023); Amelino-Camelia et al., Nature 393, 763 (1998); GRB 221009A LIV constraints (2023-2025)",
+      "url": "https://doi.org/10.1126/science.adg9328",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "LHAASO Collaboration 2023: A tera-electron-volt afterglow from a narrow jet in GRB 221009A (Science)",
+          "url": "https://doi.org/10.1126/science.adg9328",
+          "type": "paper"
+        },
+        {
+          "title": "Amelino-Camelia et al. 1998: Tests of quantum gravity from observations of gamma-ray bursts",
+          "url": "https://doi.org/10.1038/31647",
           "type": "paper"
         }
       ],
@@ -48656,8 +48869,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }

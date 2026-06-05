@@ -53,6 +53,9 @@ import PhysProof.Validation.QuantumGravity.SpinNetworkTest
 import PhysProof.Validation.QuantumGravity.ImmirziBarberoTest
 import PhysProof.Validation.QuantumGravity.MyrheimMeyerTest
 import PhysProof.Validation.QuantumGravity.MyrheimMeyerHighDimTest
+import PhysProof.Validation.QuantumGravity.GravEntanglementTest
+import PhysProof.Validation.QuantumGravity.LorentzViolationGRBTest
+import PhysProof.Validation.QuantumGravity.GravitonDispersionTest
 import PhysProof.Validation.ParticlePhysics.CHSHLoopholeFreeTest
 import PhysProof.Validation.CosmologyGravity.PrecisionGRTest
 import PhysProof.Validation.CosmologyGravity.ClassicalAndPTATest
@@ -256,6 +259,7 @@ import PhysProof.Foundations.Metatheory.HonestGaps
 import PhysProof.Foundations.Metatheory.RevElephantTaxonomy
 import PhysProof.Foundations.Metatheory.AwarenessRevElephantBridge
 import PhysProof.Foundations.Metatheory.SheafOfSorries
+import PhysProof.Foundations.Metatheory.ChiangTest
 
 -- Foundations: Wheeler — "The Universe as a Computer" (Phase 10 — 48 metaphors)
 import PhysProof.Wheeler.Basic
