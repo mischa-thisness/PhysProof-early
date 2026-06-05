@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-04T13:42:08.688889",
+  "generated": "2026-06-04T19:55:00.271413",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 276,
+    "files_audited": 278,
     "files_with_findings": 8,
-    "files_clean": 268,
+    "files_clean": 270,
     "integrity_avg": 95
   },
   "findings": [
@@ -836,6 +836,16 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-04-23"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+      "id": "chiang_test",
+      "label": "Chiang Test (AWARENESS adversarial audit)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-06-04"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",

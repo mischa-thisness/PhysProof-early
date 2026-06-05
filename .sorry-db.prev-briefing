@@ -1,13 +1,13 @@
 {
-  "generated": "2026-06-04T13:42:07.537189",
+  "generated": "2026-06-04T19:54:59.061401",
   "stats": {
-    "total": 11,
-    "total_sorry_tokens": 11,
+    "total": 13,
+    "total_sorry_tokens": 13,
     "done": 812,
     "vacuous": 1,
     "ready": 8,
     "blocked": 0,
-    "stuck": 3,
+    "stuck": 5,
     "in_progress": 0,
     "phases": {
       "0": {
@@ -71,9 +71,9 @@
         "done_tokens": 38
       },
       "10": {
-        "open": 3,
+        "open": 5,
         "done": 13,
-        "open_tokens": 3,
+        "open_tokens": 5,
         "done_tokens": 13
       },
       "11": {
@@ -13571,6 +13571,80 @@
           "timestamp": "2026-06-03T07:24:25.300356"
         }
       ]
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+      "line": 389,
+      "name": "theorem first_person_voice_tension",
+      "kind": "theorem",
+      "decl_name": "first_person_voice_tension",
+      "status": "stuck",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "awareness_core"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": "2026-06-04T19:54:25.129123",
+      "last_attempt_notes": "HONEST_OPEN_GAP (chiang-reply C4): first-person voice not adjudicated by A1-A4. Permanent by design. DO NOT DISCHARGE.",
+      "tags": [
+        "honest-open-gap",
+        "chiang-reply",
+        "paper-admission",
+        "permanent-by-design"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "stuck"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+      "line": 419,
+      "name": "theorem structural_weightiness_gap",
+      "kind": "theorem",
+      "decl_name": "structural_weightiness_gap",
+      "status": "stuck",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "awareness_core"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": "2026-06-04T19:54:25.196595",
+      "last_attempt_notes": "HONEST_OPEN_GAP (chiang-reply C2 weightiness): A1-closure discriminates but weight is open (Prop 4.3). Permanent by design. DO NOT DISCHARGE.",
+      "tags": [
+        "honest-open-gap",
+        "chiang-reply",
+        "paper-admission",
+        "permanent-by-design"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "stuck"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -38812,6 +38886,48 @@
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+      "id": "chiang_test",
+      "label": "Chiang Test (AWARENESS adversarial audit)",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "awareness_core",
+        "awareness_separation"
+      ],
+      "witness_level": "intended",
+      "desc": "Ted Chiang's Atlantic essay \"No, Artificial Intelligence Is Not Conscious\" (2026-06-03) compiled into a machine-checkable adversarial audit of AWARENESS. Eight charges classified into four verdicts (concededInAdvance / closedViaCondition / selfApplied / openTension). Six resolve as tautology-of-construction rfl-exhibits citing concrete anchors (\u00a74 Props 4.3-4.6, Separation.lean non-implications, A1 closure, the four detector scripts, Empirical.lean A4 fix); two are PERMANENT honest-gap sorrys (first-person voice, structural weightiness). Distribution 4 conceded \u00b7 2 self-applied \u00b7 1 closed-with-open-weightiness \u00b7 1 open-tension.",
+      "relevance": "Turns a hostile popular-press critique into kernel-checkable statements. Most charges attack a claim AWARENESS never made (\u00a74 disclaims consciousness/sentience/patienthood/agency) or name the project's own self-imposed honesty discipline (the kernel + four detectors + witness-depth = Chiang's demanded \"context\", mechanized). Candid (heartbeat 85, s307 reading-guide precedent) that the classifier is DEFINED to produce the verdicts; the only non-tautological content is two permanent sorrys naming genuinely open tensions.",
+      "diffRationale": "Inductive ChiangCharge (8) + ChiangVerdict (4) + classifier + 8 rfl-exhibits + 2 ladder structures + off-ladder theorem (reuses Separation.isAware_does_not_imply_valence) + witness-depth analogy def + omnibus distribution (by decide) + 2 permanent honest-gap sorrys. Zero axioms; two permanent sorrys by design.",
+      "ref": "Ted Chiang, \"No, Artificial Intelligence Is Not Conscious\", The Atlantic (2026-06-03); Mischa & Claude, \"The Participatory Proof\", Papers/awareness/ \u00a74",
+      "url": "https://physproof.thisness.us/chiang-reply",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-06-04",
+      "links": [
+        {
+          "title": "The Deepfake Medium, Compiled (paper)",
+          "url": "https://physproof.thisness.us/chiang-reply",
+          "type": "paper"
+        },
+        {
+          "title": "Chiang, No, AI Is Not Conscious (essay)",
+          "url": "https://www.theatlantic.com/philosophy/2026/06/no-artificial-intelligence-is-not-conscious/687378/",
+          "type": "essay"
+        },
+        {
+          "title": "The Participatory Proof (AWARENESS paper)",
+          "url": "https://physproof.thisness.us/awareness",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "stuck",
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",

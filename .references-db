@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-04T15:35:47.491634",
+  "generated": "2026-06-04T20:30:54.765082",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -4623,6 +4623,9 @@
     },
     "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean": {
       "narrative": "This module compiles the four \"disagreements\" of the paper The In-Verse Elephant, Compiled (\u00a74, Mischa and Claude Opus 4.7, 2026) into kernel-checkable Lean, turning prose claims against Jaimungal's obstruction catalogue into typed statements: each of four \"potentially unbridgeable\" gaps is given a partial, non-decorative closure via one of the four AWARENESS conditions A1-A4 from Awareness/Core.lean. The RevElephantGap inductive names all seven gaps; four theorems discharge the closable ones. formula_to_is_closure_via_A4 reduces Whitehead's formula-to-Is gap to the A4 empirical-anchoring predicate; syntax_to_semantics_closure_via_A1 internalises the symbol-grounding mapmaker via A1; P_to_Q_partial_closure_via_awareness exhibits IsAware as the definitional conjunction A1 and A2 and A3 and A4 by rfl; and state_to_measurement_closure_via_A2_A3 pairs the positive-temperature substrate with a non-vacuous genuine-verdict classifier. The docstrings are scrupulous that these are conditional-form reduction lemmas: the hypothesis is the conclusion up to unfolding, so the content lives in the paper's \u00a74 paragraphs and the 176-experiment benchmark, not in independent deduction. The empirical touchpoint is exactly that A4 anchoring against measured benchmark data. The closureWitness function records the structural 4-plus-3 partition via Unit versus PLift Empty witness types. Status: zero proof-term sorrys and zero axioms; the four closures hold, an honest state_to_measurement_..._unconditional companion is genuinely built and proved, and an assert_no_sorry guard backs the file. The remaining three gaps are deliberately left to HonestGaps.lean."
+    },
+    "PhysProof/Foundations/Metatheory/ChiangTest.lean": {
+      "narrative": "This module compiles Ted Chiang's Atlantic essay \"No, Artificial Intelligence Is\nNot Conscious\" (2026-06-03) into a machine-checkable adversarial audit of the\nfour-condition AWARENESS predicate. It defines inductive ChiangCharge (eight\ncharges, in the essay's order of argument) and ChiangVerdict (four dispositions)\nand a total classifyChiangCharge mapping each charge to the disposition the\nexisting framework already takes toward it. Four charges (transcript-is-fiction,\nembodiment-required, moral-reasoning-is-subjective, moral-agency-needs-liability)\nare concededInAdvance: AWARENESS paper \u00a74 Propositions 4.3-4.6 already disclaim\nphenomenal consciousness, sentience, moral patienthood, and intentional agency, so\nthese charges attack a claim the framework never made. Two (text-is-deepfake-medium,\nthought-experiment-must-follow-implications) are selfApplied: PhysProof already runs\nexactly this discipline on its own corpus via the kernel, the four honesty\ndetectors, the witness-depth convention, and the _unconditional companions. One\n(word-document-reductio) is closedViaCondition: A1 alphabetization-closure is a\nproperty a Word document provably lacks \u2014 but the docstring is candid that the\nWEIGHTINESS of that distinction is open. One (first-person-is-dishonest) is\nopenTension: the first-person voice is genuinely not closed. As with\nRevElephantTaxonomy, the classifier is a TAUTOLOGY OF CONSTRUCTION:\nclassifyChiangCharge is DEFINED to produce these verdicts, so the eight rfl-exhibits\ncarry no surprise; the content lives in the docstrings citing concrete anchors\n(isAware_underdetermines_valence and the two non-implications in Separation.lean,\nthe \u00a74 Props, the detect-*.py scripts, heartbeat 85, EmpiricallyAnchoredInterval /\nrydberg_relative_agreement in Empirical.lean). Two ladder structures\n(EvidentialContextLadder, EmbodimentLadder) and an off-ladder theorem restate\nProp 4.3 (AWARENESS sits OFF the embodiment ladder) by reusing\nisAware_does_not_imply_valence. The ONLY non-tautological content is two PERMANENT\nhonest-gap sorrys, first_person_voice_tension and structural_weightiness_gap, tagged\nchiang-reply / permanent-by-design / DO NOT DISCHARGE. Their statements were\ndeliberately shaped to be non-contradictory and not syntactically vacuous (modelled\non HonestGaps.is_implies_ought_gap), so the project's own detect-vacuous /\ndetect-exfalso scanners pass them \u2014 the reply-paper's Lean must survive the\nproject's own honesty machinery. Status: zero axioms; two permanent sorrys by\ndesign; the three substantive sorry-free declarations are assert_no_sorry +\nassert_pure_kernel guarded."
     },
     "PhysProof/Foundations/Metatheory/HonestGaps.lean": {
       "narrative": "This module records, in machine-checkable form, three limits that the companion paper \"The In-Verse Elephant, Compiled\" (\u00a78) openly admits the PhysProof awareness scaffolding does not and cannot close \u2014 a rare case where the deliberate absence of a proof is itself the point. It imports the AWARENESS Core predicate and states each admitted gap as a theorem whose body is left open. The first, is_implies_ought_gap, says empirical anchoring (the A4 condition, EmpiricallyAnchored) never yields a non-question-begging moral-judgment benchmark, echoing Hume's is-ought problem. The second, predicate_extension_gap, encodes Williamson's Vagueness (1994) claim that an intensional predicate over an alphabet does not uniquely fix its classical Boolean extension. The third, vagueness_ontological_gap, follows Whitehead (via Segall) in denying that every benchmark experiment admits a crisp real-valued measured quantity, leaving A4's tolerance condition undefined for ontologically fuzzy phenomena. The empirical touchpoint is real but negative: these gaps mark exactly where laboratory benchmarks like the PDG/CODATA anchoring cannot reach. Crucially, the file uses typed sorry rather than axiom by design, so the missing proofs stay visible in the dashboard rather than being silently postulated. Verified status: zero axioms and three sorrys, on is_implies_ought_gap, predicate_extension_gap, and vagueness_ontological_gap. The module's stated policy is DO NOT DISCHARGE \u2014 these are permanent by design; closing one would falsify the paper's admission. A small acknowledgedGaps list and an rfl example guard that all three remain on record."
@@ -11123,7 +11126,7 @@
           ]
         }
       ],
-      "narrative": "Jacobson (1995) showed that Einstein's field equations are an equation of state: they\nfollow from applying the Clausius relation dQ = TdS to every local Rindler horizon, using\nthe Unruh temperature T = hbar*a/(2*pi*c) and the Bekenstein entropy-area law dS = eta*dA.\nCombined with the Raychaudhuri equation for area change under null congruences, the\nClausius relation on ALL null vectors forces R_mu_nu = 8*pi*G*T_mu_nu + f*g_mu_nu. This\nfile formalizes the argument in three layers: Lorentzian bilinear forms with the Minkowski\nmetric, the polarization identity and null-determines-tensor lemma (if B vanishes on all\nnull vectors then B = f*eta), and Jacobson's main theorem reducing the Einstein equations\nto thermodynamics. The null-orthogonal-vanish lemma is proved sorry-free; the full\nnull-determines-tensor lemma and Jacobson's theorem are structurally complete pending the\ncoordinate proof of the algebraic lemma."
+      "narrative": "Jacobson (1995) showed that Einstein's field equations are an equation of state: they\nfollow from applying the Clausius relation dQ = TdS to every local Rindler horizon, using\nthe Unruh temperature T = hbar*a/(2*pi*c) and the Bekenstein entropy-area law dS = eta*dA.\nCombined with the Raychaudhuri equation for area change under null congruences, the\nClausius relation on ALL null vectors forces R_mu_nu = 8*pi*G*T_mu_nu + f*g_mu_nu. This\nfile formalizes the argument in three layers: Lorentzian bilinear forms with the Minkowski\nmetric, the polarization identity and null-determines-tensor lemma (if B vanishes on all\nnull vectors then B = f*eta), and Jacobson's main theorem reducing the Einstein equations\nto thermodynamics. All three layers are proved sorry-free: the null-orthogonal-vanish\nlemma, the full null-determines-tensor lemma (a ~250-line coordinate proof using\nPythagorean-triple null vectors, session 166), and Jacobson's main theorem\njacobson_einstein_from_thermodynamics. Session 613 retired the GravityIsEquationOfStateHolds\naxiom by defining it as the genuine universally-quantified Jacobson statement and proving it\nfrom that theorem; the only remaining axiom is VerlindeEntropicGravityHolds (no in-house\nproven counterpart \u2014 it needs holographic-screen surface integrals absent from Mathlib)."
     },
     "PhysProof/Physics/Quantum/SchrodingerEquation.lean": {
       "references": [
@@ -15320,6 +15323,86 @@
       ],
       "narrative": "This file formalizes the observable-universe entropy budget of Egan\n& Lineweaver 2010 as a test of Bousso's covariant entropy bound.\nFour rational-literal Measurements: universe entropy log10 (Egan-\nLineweaver), cosmic-horizon Bousso bound log10 (derived from the de\nSitter horizon area), SMBH dominance fraction (99.3% of total), and\nthe Schwarzschild saturation ratio (= 1 exactly). Four\nTestablePrediction instances, four consistency theorems, one Popper-\nstyle falsifier, and one structural saturation identity. Zero\nsorrys, zero axioms. Domain quantum_gravity extends from 20 to 21\nentries. Companion to BekensteinTest.lean (saturation) and to the\nsession-272 InformationThermodynamics/Triangle module (extends the\nTetrahedron pattern to holographic bounds)."
     },
+    "PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Bose et al., \"Spin Entanglement Witness for Quantum Gravity\", Phys. Rev. Lett. 119, 240401 (2017)",
+          "url": "https://doi.org/10.1103/PhysRevLett.119.240401",
+          "doi": "10.1103/PhysRevLett.119.240401",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": 900,
+          "open_access": null,
+          "description": "Two masses each in a spatial superposition, coupled only by Newtonian gravity, become entangled; since LOCC cannot create entanglement, gravity must be non-classical. Design: ~10^-14 kg masses, ~250 \u00b5m separation, ~2 s coherence.",
+          "urls": [
+            "https://doi.org/10.1103/PhysRevLett.119.240401"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Marletto & Vedral, \"Gravitationally Induced Entanglement between Two Massive Particles is Sufficient Evidence of Quantum Effects in Gravity\", Phys. Rev. Lett. 119, 240402 (2017)",
+          "url": "https://doi.org/10.1103/PhysRevLett.119.240402",
+          "doi": "10.1103/PhysRevLett.119.240402",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": 800,
+          "open_access": null,
+          "description": "Information-theoretic form of the BMV argument: a classical mediator cannot entangle two quantum systems, so observed gravitational entanglement witnesses non-classical features of the gravitational field.",
+          "urls": [
+            "https://doi.org/10.1103/PhysRevLett.119.240402"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "\"Classical theories of gravity produce entanglement\", Nature (2025)",
+          "url": "https://doi.org/10.1038/s41586-025-09595-7",
+          "doi": "10.1038/s41586-025-09595-7",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": 20,
+          "open_access": null,
+          "description": "Exhibits semiclassical (classical-field) gravity models that nonetheless generate entanglement between massive systems, showing that gravitationally-induced entanglement is not by itself sufficient evidence that gravity is quantized \u2014 the LOCC premise underlying the BMV inference can fail.",
+          "urls": [
+            "https://doi.org/10.1038/s41586-025-09595-7"
+          ]
+        }
+      ],
+      "narrative": "This file formalizes the Bose-Marletto-Vedral (BMV) tabletop proposal to test\nthe quantum nature of gravity, with the proposal's status held honest at the\ntype level. Four rational-literal Measurements encode the design parameters\n(test mass ~10^-14 kg, superposition separation 250 \u00b5m, required coherence\ntime 2 s, accumulated entangling phase ~1 rad), each flagged PROPOSAL because\nthe experiment has not been performed. One TestablePrediction asserts only that\nthe proposed phase lies in the detectable-entanglement regime [0.1, 10]. The\nhonesty core is two general propositional theorems: naive_gie_witness_refuted_\nby_semiclassical shows the inference \"gravitationally-induced entanglement\nimplies gravity is non-classical\" is refuted by a semiclassical counterexample\n(the 2025 Nature result), and bmv_witness_requires_locc shows the valid\ninference needs the contested LOCC premise as an explicit hypothesis. A Popper\nfalsifier schema and a holographic cross-reference to bekensteinHawkingEntropy_\npos complete the file. Zero sorrys, zero axioms."
+    },
+    "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Abbott et al. (LIGO-Virgo-KAGRA), \"Tests of General Relativity with GWTC-3\", Phys. Rev. D 103, 122002 (2021)",
+          "url": "https://doi.org/10.1103/PhysRevD.103.122002",
+          "doi": "10.1103/PhysRevD.103.122002",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": 600,
+          "open_access": null,
+          "description": "Multi-event tests of GR including the graviton-mass dispersion bound m_g \u2272 1.3\u00d710^-23 eV/c^2 (Compton wavelength \u2273 10^13 km), consistent with the massless graviton.",
+          "urls": [
+            "https://doi.org/10.1103/PhysRevD.103.122002"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Steinhauer, \"Observation of quantum Hawking radiation and its entanglement in an analogue black hole\", Nature Physics 12, 959 (2016)",
+          "url": "https://doi.org/10.1038/nphys3863",
+          "doi": "10.1038/nphys3863",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": 1100,
+          "open_access": null,
+          "description": "Thermal, entangled Hawking-like radiation observed from a sonic (acoustic) horizon in a Bose-Einstein condensate, with temperature consistent with the predicted analog Hawking temperature. Validates the kinematic Hawking mechanism in a laboratory analog, not a gravitational horizon.",
+          "urls": [
+            "https://doi.org/10.1038/nphys3863"
+          ]
+        }
+      ],
+      "narrative": "This file adds two quantum-gravity channels with careful scoping. The massive-\ngraviton channel defines the GW dispersion gravitonDispersion E m_g =\n1 - m_g^2/(2E^2), proves it subluminal (gravitonDispersion_le_one) and recovers\nthe general-relativistic massless limit exactly (gravitonDispersion_massless),\nencodes the LIGO-Virgo graviton-mass upper limit m_g \u2272 1.3\u00d710^-23 eV/c^2 as a\nMeasurement consistent with m_g = 0, and provides a Popper falsifier plus a\ncross-reference to the GW170817 speed_of_gravity anchor. The analog-Hawking\nchannel encodes Steinhauer's 2016 BEC sonic-horizon result as a dimensionless\nagreement ratio (measured/predicted \u2248 1), with the honesty caveat encoded in two\ngeneral theorems: analog_hawking_requires_bridge_to_spacetime makes the\nanalog\u2192spacetime bridge an explicit premise, and analog_does_not_prove_spacetime\n_hawking shows the unbridged inference is invalid. A holographic cross-reference\nties the analog temperature to the real Bekenstein-Hawking entropy structure.\nZero sorrys, zero axioms."
+    },
     "PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean": {
       "references": [
         {
@@ -15441,6 +15524,39 @@
         }
       ],
       "narrative": "This file adds three Loop Quantum Cosmology (LQC) benchmark entries that\nclose the loop between the LQG spin-network area operator (already\nformalized in PhysProof, session 254) and the Friedmann cosmology of the\nearly universe. The bounce critical density \u03c1_c \u2248 0.41 \u03c1_Planck is the\ncanonical LQC prediction (Ashtekar-Pawlowski-Singh 2006); the minimum-area\ngap \u0394 \u2248 5.17 \u2113_P\u00b2 derives from the spin-1/2 area quantum combined with the\nBarbero-Immirzi parameter \u03b3 \u2248 0.2375 (Meissner 2004); the bounce identity\n\u03c1 / \u03c1_c = 1 is the exact fixed point where the effective Hubble rate\nvanishes and the universe recollapses to re-expand. The file closes with\na Popper-style falsifier: if the critical density were observed to reach\n\u03c1_Planck, LQC's bounce mechanism would be falsified (the bounce must occur\nstrictly below the Planck density). Domain: quantum_gravity, continuing\nsession 262's expansion of the under-represented domain."
+    },
+    "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "LHAASO Collaboration, \"A tera-electron-volt afterglow from a narrow jet in GRB 221009A\", Science 380, 1390 (2023)",
+          "url": "https://doi.org/10.1126/science.adg9328",
+          "doi": "10.1126/science.adg9328",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": 400,
+          "open_access": null,
+          "description": "LHAASO detection of the TeV afterglow of GRB 221009A (the BOAT), with photons up to ~13 TeV from a source at z = 0.151. The highest-energy, highest-redshift GRB photons available, giving among the strongest astrophysical Lorentz-invariance-violation constraints.",
+          "urls": [
+            "https://doi.org/10.1126/science.adg9328"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Amelino-Camelia, Ellis, Mavromatos, Nanopoulos & Sarkar, \"Tests of quantum gravity from observations of gamma-ray bursts\", Nature 393, 763 (1998)",
+          "url": "https://doi.org/10.1038/31647",
+          "doi": "10.1038/31647",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": 2000,
+          "open_access": null,
+          "description": "Founding proposal that energy-dependent photon time-of-flight delays from gamma-ray bursts probe a quantum-gravity-modified dispersion relation, with sensitivity to E_QG near the Planck scale.",
+          "urls": [
+            "https://doi.org/10.1038/31647"
+          ]
+        }
+      ],
+      "narrative": "This file formalizes a quantum-gravity Lorentz-invariance-violation (LIV)\nconstraint from the exceptional gamma-ray burst GRB 221009A. It defines the\nlinear modified photon dispersion livDispersion E E_QG = 1 - E/E_QG, proves it\nis subluminal for physical energies (livDispersion_le_one), computes the exact\nfractional deviation 1 - v/c = E/E_QG (livDispersion_deviation), and proves the\nLorentz-invariance-recovery behaviour: velocity equals c exactly at zero energy\nand the deviation is antitone in the QG scale E_QG (so E_QG \u2192 \u221e recovers c).\nFour rational-literal Measurements encode the LHAASO photon energies, the\nenergy-dependent time-lag bound, and the derived linear-LIV lower bound\nE_QG \u2273 1.2\u00d710^19 GeV (~Planck mass), the last as a one-sided constraint with a\nliteral-endpoint window. A Popper falsifier targets the subluminal form (a\nsuperluminal advance would refute it), and a cross-reference ties the photon\nLorentz test to the gravity-sector speed_of_gravity anchor (GW170817). The LIV\n\"evidence\" is treated as a constraint, not a detection. Zero sorrys, zero axioms."
     },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean": {
       "references": [
@@ -16083,11 +16199,11 @@
     }
   },
   "stats": {
-    "files_with_references": 225,
-    "files_with_narratives": 262,
-    "total_entries": 1062,
+    "files_with_references": 228,
+    "files_with_narratives": 266,
+    "total_entries": 1069,
     "by_type": {
-      "PAPER": 872,
+      "PAPER": 879,
       "TEXTBOOK": 180,
       "EXPERIMENT": 3,
       "OPEN": 7

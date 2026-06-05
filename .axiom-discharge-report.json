@@ -1,7 +1,7 @@
 {
-  "generated": "2026-06-04T21:36:10.196394+00:00",
-  "total_axioms": 166,
-  "total_findings": 67,
+  "generated": "2026-06-05T02:31:17.481843+00:00",
+  "total_axioms": 165,
+  "total_findings": 66,
   "findings": [
     {
       "theorem": "simply_connected",
@@ -72,7 +72,7 @@
       "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
       "line": 175,
       "axiom": "margolus_levitin_action_lower_bound_axiom",
-      "axiom_location": "PhysProof/Axioms/MathLibDebt.lean:1281",
+      "axiom_location": "PhysProof/Axioms/MathLibDebt.lean:1282",
       "proof_preview": "margolus_levitin_action_lower_bound_axiom e"
     },
     {
@@ -388,19 +388,11 @@
       "proof_preview": "creation_adjoint_axiom h f \u03a6 \u03a8"
     },
     {
-      "theorem": "gravity_is_equation_of_state",
-      "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 687,
-      "axiom": "GravityIsEquationOfStateHolds.placeholder",
-      "axiom_location": "PhysProof/Physics/Quantum/JacobsonDerivation.lean:685",
-      "proof_preview": "GravityIsEquationOfStateHolds.placeholder                                                         opaque VerlindeEntropicGravityHolds : Prop"
-    },
-    {
       "theorem": "verlinde_entropic_gravity",
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 701,
+      "line": 724,
       "axiom": "VerlindeEntropicGravityHolds.placeholder",
-      "axiom_location": "PhysProof/Physics/Quantum/JacobsonDerivation.lean:692",
+      "axiom_location": "PhysProof/Physics/Quantum/JacobsonDerivation.lean:714",
       "proof_preview": "VerlindeEntropicGravityHolds.placeholder"
     },
     {

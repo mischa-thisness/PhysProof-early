@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-04T21:36:07.662302+00:00",
+  "generated": "2026-06-05T02:31:14.918833+00:00",
   "axioms": [
     {
       "name": "PhysProof.compact_simple_classification",
@@ -284,7 +284,7 @@
     {
       "name": "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1281,
+      "line": 1282,
       "level": 1,
       "level_label": "mathlib-debt",
       "experiments_depending": []
@@ -1229,17 +1229,9 @@
       "experiments_depending": []
     },
     {
-      "name": "PhysProof.Jacobson.GravityIsEquationOfStateHolds.placeholder",
-      "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 685,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
       "name": "PhysProof.Jacobson.VerlindeEntropicGravityHolds.placeholder",
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 692,
+      "line": 714,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -2905,7 +2897,6 @@
       "z_boson_width"
     ],
     "PhysProof.WickTwoPointCompatible.placeholder": [],
-    "PhysProof.Jacobson.GravityIsEquationOfStateHolds.placeholder": [],
     "PhysProof.Jacobson.VerlindeEntropicGravityHolds.placeholder": [],
     "PhysProof.WheelerDeWitt.WdwVsStoneHolds.placeholder": [],
     "PhysProof.WheelerDeWitt.PageWoottersMechanismHolds.placeholder": [],
@@ -2999,13 +2990,13 @@
     ]
   },
   "stats": {
-    "total_axioms": 122,
+    "total_axioms": 121,
     "total_experiments": 54,
     "axioms_with_experiment_coverage": 35,
-    "coverage_pct": 28.7,
+    "coverage_pct": 28.9,
     "axioms_with_any_usage": 62,
-    "reachable_coverage_pct": 50.8,
-    "dead_axioms": 60,
+    "reachable_coverage_pct": 51.2,
+    "dead_axioms": 59,
     "reserved_axioms": 27,
     "by_level": {
       "kernel": {
@@ -3017,7 +3008,7 @@
         "covered": 0
       },
       "physics": {
-        "count": 120,
+        "count": 119,
         "covered": 35
       },
       "placeholder": {

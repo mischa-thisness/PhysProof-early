@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-04T15:35:47.627583",
+  "generated": "2026-06-04T20:30:54.896066",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -8830,14 +8830,14 @@
     },
     "frontierResearchCount": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 934,
+      "line": 935,
       "kind": "def",
       "signature": "def frontierResearchCount : \u2115 := frontierResearchItems.length /-! ## Principled Mathlib Debt Axioms Standard algebraic facts in characteristic 0 that Mathlib has not yet formalized. Each axiom below should be replaced with a proof (or a Mathlib import) when the corresponding upstream infrastructure arrives. -/ universe u /",
       "hash": "be7f327901ce8a0c"
     },
     "symMap_descent_injective": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 963,
+      "line": 964,
       "kind": "theorem",
       "signature": "theorem symMap_descent_injective (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] (n : \u2115) (a : \u2a02[\u2102] (_ : Fin n), h) : PhysProof.symMap \u2102 h n a = 0 \u2192 ((addConGen (SymmetricPower.Rel \u2102 (Fin n) h)).mk' a : Sym[\u2102] (Fin n) h) = 0",
       "hash": "ac31185cf91660ba"
@@ -8851,35 +8851,35 @@
     },
     "antiExtLift_injective": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1052,
+      "line": 1053,
       "kind": "theorem",
       "signature": "theorem antiExtLift_injective (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] {n : \u2115} (x : \u22c0[\u2102]^n h) : PhysProof.antiExtLift \u2102 h n x = 0 \u2192 x = 0",
       "hash": "11b2685dfb3ca297"
     },
     "exterior_gramDet_quadForm_definite": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1087,
+      "line": 1088,
       "kind": "theorem",
       "signature": "theorem exterior_gramDet_quadForm_definite (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] {n : \u2115} {\u03b1 : Type*} [Fintype \u03b1] (f : \u03b1 \u2192 Fin n \u2192 h) (c : \u03b1 \u2192 \u2102) (hQ : (\u2211 i : \u03b1, \u2211 j : \u03b1, starRingEnd \u2102 (c i) * c j * Matrix.det (Matrix.of (fun p q : Fin n => @inner \u2102 h _ (f i p) (f j q)))) = 0) : \u2211 i : \u03b1, c i \u2022 exteriorPower.\u03b9Multi \u2102 n (f i) = 0",
       "hash": "47d429d382b60a6a"
     },
     "stepFun_tendsto_continuous_of_finite_borel_measure": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1177,
+      "line": 1178,
       "kind": "theorem",
       "signature": "theorem stepFun_tendsto_continuous_of_finite_borel_measure (\u03bc : MeasureTheory.Measure \u211d) [MeasureTheory.IsFiniteMeasure \u03bc] (f : \u211d \u2192 \u2102) (hf_cont : Continuous f) (_hf_bdd : \u2203 C : \u211d, \u2200 t, \u2016f t\u2016 \u2264 C) : \u2200\u1d50 t \u2202\u03bc, Filter.Tendsto (fun n : \u2115 => f ((\u230at * (2 : \u211d)^n\u230b : \u211d) / (2 : \u211d)^n)) Filter.atTop (nhds (f t))",
       "hash": "5e9d387c87f378c8"
     },
     "OrthogonalizingEvolution": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1240,
+      "line": 1241,
       "kind": "structure",
       "signature": "structure OrthogonalizingEvolution where /",
       "hash": "d0edc3dd24f14060"
     },
     "piHbarHalfJouleSeconds": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1258,
+      "line": 1259,
       "kind": "def",
       "signature": "noncomputable def piHbarHalfJouleSeconds : \u211d := (16566 / 10000) * (10 : \u211d) ^ (-34 : \u2124) /",
       "hash": "d4e317616b0fa576"
@@ -12197,7 +12197,7 @@
     },
     "minkowskiMetric": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 133,
+      "line": 137,
       "kind": "def",
       "signature": "noncomputable def minkowskiMetric : SymBilinForm where toFun u v",
       "hash": "7588eefea7353954"
@@ -15253,6 +15253,139 @@
       "kind": "def",
       "signature": "def admittedGaps : List RevElephantGap := [ .is_to_ought, .predicate_to_extension, .fitness_to_warranted ] /",
       "hash": "6e631b4738212f51"
+    },
+    "classifyChiangCharge": {
+      "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+      "line": 177,
+      "kind": "def",
+      "signature": "def classifyChiangCharge : ChiangCharge \u2192 ChiangVerdict | .transcriptIsFiction => .concededInAdvance | .wordDocumentReductio => .closedViaCondition | .textIsDeepfakeMedium => .selfApplied | .firstPersonIsDishonest => .openTension | .embodimentRequired => .concededInAdvance | .moralReasoningIsSubjective => .concededInAdvance | .moralAgencyNeedsLiability => .concededInAdvance | .thoughtExperimentMustFollowImplications => .selfApplied /-! ## The eight exhibits (one `rfl` per charge; content in the ",
+      "hash": "e1bff63c25518e47"
+    },
+    "transcriptIsFiction_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+      "line": 198,
+      "kind": "theorem",
+      "signature": "theorem transcriptIsFiction_verdict : classifyChiangCharge .transcriptIsFiction = .concededInAdvance",
+      "hash": "3822c2a3ee756ca0"
+    },
+    "wordDocumentReductio_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+      "line": 215,
+      "kind": "theorem",
+      "signature": "theorem wordDocumentReductio_verdict : classifyChiangCharge .wordDocumentReductio = .closedViaCondition",
+      "hash": "ec865c507bd20798"
+    },
+    "textIsDeepfakeMedium_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+      "line": 228,
+      "kind": "theorem",
+      "signature": "theorem textIsDeepfakeMedium_verdict : classifyChiangCharge .textIsDeepfakeMedium = .selfApplied",
+      "hash": "61dc47ad3aac3595"
+    },
+    "firstPersonIsDishonest_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+      "line": 239,
+      "kind": "theorem",
+      "signature": "theorem firstPersonIsDishonest_verdict : classifyChiangCharge .firstPersonIsDishonest = .openTension",
+      "hash": "5893f8e32bd87de4"
+    },
+    "embodimentRequired_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+      "line": 250,
+      "kind": "theorem",
+      "signature": "theorem embodimentRequired_verdict : classifyChiangCharge .embodimentRequired = .concededInAdvance",
+      "hash": "b56177d11fedbeb5"
+    },
+    "moralReasoningIsSubjective_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+      "line": 260,
+      "kind": "theorem",
+      "signature": "theorem moralReasoningIsSubjective_verdict : classifyChiangCharge .moralReasoningIsSubjective = .concededInAdvance",
+      "hash": "128ebc06ab59d64e"
+    },
+    "moralAgencyNeedsLiability_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+      "line": 268,
+      "kind": "theorem",
+      "signature": "theorem moralAgencyNeedsLiability_verdict : classifyChiangCharge .moralAgencyNeedsLiability = .concededInAdvance",
+      "hash": "893d3970e74bcd8a"
+    },
+    "thoughtExperimentMustFollowImplications_verdict": {
+      "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+      "line": 279,
+      "kind": "theorem",
+      "signature": "theorem thoughtExperimentMustFollowImplications_verdict : classifyChiangCharge .thoughtExperimentMustFollowImplications = .selfApplied",
+      "hash": "433b2680e74257af"
+    },
+    "EvidentialContextLadder": {
+      "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+      "line": 294,
+      "kind": "structure",
+      "signature": "structure EvidentialContextLadder where /",
+      "hash": "e150facb06890e0d"
+    },
+    "EmbodimentLadder": {
+      "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+      "line": 303,
+      "kind": "structure",
+      "signature": "structure EmbodimentLadder where /",
+      "hash": "f398961e8a4607af"
+    },
+    "chiangEmbodimentLadder": {
+      "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+      "line": 310,
+      "kind": "def",
+      "signature": "def chiangEmbodimentLadder : EmbodimentLadder where rungs",
+      "hash": "e9c3a8f60ab9716b"
+    },
+    "awareness_off_embodiment_ladder": {
+      "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+      "line": 326,
+      "kind": "theorem",
+      "signature": "theorem awareness_off_embodiment_ladder : \u00ac \u2200 D : DecoratedSystem, D.IsAware 0.03 \u2192 CarriesValence D",
+      "hash": "b96c568ecbdaa808"
+    },
+    "evidentialLadder_corresponds_witnessDepth": {
+      "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+      "line": 338,
+      "kind": "def",
+      "signature": "def evidentialLadder_corresponds_witnessDepth (L : EvidentialContextLadder) : List (String \u00d7 String)",
+      "hash": "5c9a293885181c53"
+    },
+    "allCharges": {
+      "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+      "line": 345,
+      "kind": "def",
+      "signature": "def allCharges : List ChiangCharge := [ .transcriptIsFiction, .wordDocumentReductio, .textIsDeepfakeMedium, .firstPersonIsDishonest, .embodimentRequired, .moralReasoningIsSubjective, .moralAgencyNeedsLiability, .thoughtExperimentMustFollowImplications ] /",
+      "hash": "faf8c23e5de66dfc"
+    },
+    "chiang_charges_audit": {
+      "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+      "line": 360,
+      "kind": "theorem",
+      "signature": "theorem chiang_charges_audit : (allCharges.filter (fun c => classifyChiangCharge c == .concededInAdvance)).length = 4 \u2227 (allCharges.filter (fun c => classifyChiangCharge c == .selfApplied)).length = 2 \u2227 (allCharges.filter (fun c => classifyChiangCharge c == .closedViaCondition)).length = 1 \u2227 (allCharges.filter (fun c => classifyChiangCharge c == .openTension)).length = 1",
+      "hash": "fcf58765029462ad"
+    },
+    "first_person_voice_tension": {
+      "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+      "line": 389,
+      "kind": "theorem",
+      "signature": "theorem first_person_voice_tension : \u2200 (S : PhysicalAwareSystem) (\u03b5 : \u211d), PhysicalAwareSystem.IsAware S \u03b5 \u2192",
+      "hash": "895971ecf781d92f"
+    },
+    "structural_weightiness_gap": {
+      "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+      "line": 419,
+      "kind": "theorem",
+      "signature": "theorem structural_weightiness_gap : \u2200 (S : PhysicalAwareSystem), AlphabetizationClosure S \u2192",
+      "hash": "7efafe566de7d1b9"
+    },
+    "chiangPermanentGaps": {
+      "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+      "line": 432,
+      "kind": "def",
+      "signature": "def chiangPermanentGaps : List String := [ \"first_person_voice_tension\"",
+      "hash": "092d58b5c6ddcdb0"
     },
     "is_implies_ought_gap": {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -28899,175 +29032,182 @@
     },
     "SymBilinForm": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 111,
+      "line": 115,
       "kind": "structure",
       "signature": "structure SymBilinForm where /",
       "hash": "1a244fa55c30d3a6"
     },
     "SymBilinForm.eval": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 125,
+      "line": 129,
       "kind": "def",
       "signature": "def SymBilinForm.eval (B : SymBilinForm) (v : Fin 4 \u2192 \u211d) : \u211d := B.toFun v v /",
       "hash": "f63c952a6a31a0c9"
     },
     "isNull": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 140,
+      "line": 144,
       "kind": "def",
       "signature": "def isNull (k : Fin 4 \u2192 \u211d) : Prop := minkowskiMetric.eval k = 0 /",
       "hash": "5f5e47825f36a985"
     },
     "SymBilinForm.smul": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 144,
+      "line": 148,
       "kind": "def",
       "signature": "noncomputable def SymBilinForm.smul (c : \u211d) (B : SymBilinForm) : SymBilinForm where toFun u v",
       "hash": "a93b574423218a0a"
     },
     "SymBilinForm.add": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 151,
+      "line": 155,
       "kind": "def",
       "signature": "noncomputable def SymBilinForm.add (B\u2081 B\u2082 : SymBilinForm) : SymBilinForm where toFun u v",
       "hash": "1d974a47eba269c2"
     },
     "SymBilinForm.sub": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 158,
+      "line": 162,
       "kind": "def",
       "signature": "noncomputable def SymBilinForm.sub (B\u2081 B\u2082 : SymBilinForm) : SymBilinForm where toFun u v",
       "hash": "eac94b606440e513"
     },
     "SymBilinForm.add_left": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 175,
+      "line": 179,
       "kind": "theorem",
       "signature": "theorem SymBilinForm.add_left (B : SymBilinForm) (u v w : Fin 4 \u2192 \u211d) : B.toFun (u + v) w = B.toFun u w + B.toFun v w",
       "hash": "920fc02c8601e55b"
     },
     "SymBilinForm.add_right": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 182,
+      "line": 186,
       "kind": "theorem",
       "signature": "theorem SymBilinForm.add_right (B : SymBilinForm) (u v w : Fin 4 \u2192 \u211d) : B.toFun u (v + w) = B.toFun u v + B.toFun u w",
       "hash": "bca6217be45ecc38"
     },
     "SymBilinForm.zero_left": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 189,
+      "line": 193,
       "kind": "theorem",
       "signature": "theorem SymBilinForm.zero_left (B : SymBilinForm) (w : Fin 4 \u2192 \u211d) : B.toFun 0 w = 0",
       "hash": "43e62d503032295b"
     },
     "SymBilinForm.zero_right": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 200,
+      "line": 204,
       "kind": "theorem",
       "signature": "theorem SymBilinForm.zero_right (B : SymBilinForm) (u : Fin 4 \u2192 \u211d) : B.toFun u 0 = 0",
       "hash": "f407947b101031a4"
     },
     "SymBilinForm.smul_left": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 205,
+      "line": 209,
       "kind": "theorem",
       "signature": "theorem SymBilinForm.smul_left (B : SymBilinForm) (a : \u211d) (u w : Fin 4 \u2192 \u211d) : B.toFun (a \u2022 u) w = a * B.toFun u w",
       "hash": "11f3f31ecbb5e7e4"
     },
     "SymBilinForm.smul_right": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 213,
+      "line": 217,
       "kind": "theorem",
       "signature": "theorem SymBilinForm.smul_right (B : SymBilinForm) (a : \u211d) (u v : Fin 4 \u2192 \u211d) : B.toFun u (a \u2022 v) = a * B.toFun u v",
       "hash": "4ec9624270f12708"
     },
     "SymBilinForm.sub_left": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 221,
+      "line": 225,
       "kind": "theorem",
       "signature": "theorem SymBilinForm.sub_left (B : SymBilinForm) (u v w : Fin 4 \u2192 \u211d) : B.toFun (u - v) w = B.toFun u w - B.toFun v w",
       "hash": "171f45af1f4a370d"
     },
     "SymBilinForm.sub_right": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 228,
+      "line": 232,
       "kind": "theorem",
       "signature": "theorem SymBilinForm.sub_right (B : SymBilinForm) (u v w : Fin 4 \u2192 \u211d) : B.toFun u (v - w) = B.toFun u v - B.toFun u w",
       "hash": "56bfe4801fb41d31"
     },
     "SymBilinForm.polarization": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 236,
+      "line": 240,
       "kind": "theorem",
       "signature": "theorem SymBilinForm.polarization (B : SymBilinForm) (u v : Fin 4 \u2192 \u211d) : 4 * B.toFun u v = B.eval (u + v) - B.eval (u - v)",
       "hash": "325f41125d91bb7f"
     },
     "null_orthogonal_vanish": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 247,
+      "line": 251,
       "kind": "theorem",
       "signature": "theorem null_orthogonal_vanish (B : SymBilinForm) (hB : \u2200 k : Fin 4 \u2192 \u211d, isNull k \u2192 B.eval k = 0) (u v : Fin 4 \u2192 \u211d) (hu : isNull u) (hv : isNull v) (horth : minkowskiMetric.toFun u v = 0) : B.toFun u v = 0",
       "hash": "d3de18697cfa2b72"
     },
     "null_determines_tensor": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 282,
+      "line": 286,
       "kind": "theorem",
       "signature": "theorem null_determines_tensor (B : SymBilinForm) (hB : \u2200 k : Fin 4 \u2192 \u211d, isNull k \u2192 B.eval k = 0) : \u2203 f : \u211d, \u2200 u v : Fin 4 \u2192 \u211d, B.toFun u v = f * minkowskiMetric.toFun u v",
       "hash": "dd3077569aac2b39"
     },
     "JacobsonData": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 542,
+      "line": 546,
       "kind": "structure",
       "signature": "structure JacobsonData where /",
       "hash": "821231e75a29e6df"
     },
     "ClausiusOnAllHorizons": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 564,
+      "line": 568,
       "kind": "def",
       "signature": "def ClausiusOnAllHorizons (data : JacobsonData) : Prop := \u2200 k : Fin 4 \u2192 \u211d, isNull k \u2192 data.ricci.eval k = 8 * Real.pi * data.G_newton * data.stressEnergy.eval k",
       "hash": "c165c7d04b16623e"
     },
     "jacobson_einstein_from_thermodynamics": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 596,
+      "line": 600,
       "kind": "theorem",
       "signature": "theorem jacobson_einstein_from_thermodynamics (data : JacobsonData) (hClausius : ClausiusOnAllHorizons data) : \u2203 f : \u211d, \u2200 u v : Fin 4 \u2192 \u211d, data.ricci.toFun u v = 8 * Real.pi * data.G_newton * data.stressEnergy.toFun u v + f * minkowskiMetric.toFun u v",
       "hash": "76693244d34da631"
     },
     "clausius_vacuum_implies_ricci_proportional": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 631,
+      "line": 635,
       "kind": "theorem",
       "signature": "theorem clausius_vacuum_implies_ricci_proportional (data : JacobsonData) (hVacuum : \u2200 u v, data.stressEnergy.toFun u v = 0) (hClausius : ClausiusOnAllHorizons data) : \u2203 f : \u211d, \u2200 u v : Fin 4 \u2192 \u211d, data.ricci.toFun u v = f * minkowskiMetric.toFun u v",
       "hash": "caf8fb1e77dcd558"
     },
     "minkowski_symmetric": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 644,
+      "line": 648,
       "kind": "theorem",
       "signature": "theorem minkowski_symmetric (u v : Fin 4 \u2192 \u211d) : minkowskiMetric.toFun u v = minkowskiMetric.toFun v u",
       "hash": "4a1ddb2d159ccb79"
     },
     "exists_null_vector": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 650,
+      "line": 654,
       "kind": "theorem",
       "signature": "theorem exists_null_vector : \u2203 k : Fin 4 \u2192 \u211d, isNull k \u2227 k \u2260 0",
       "hash": "25fa45d820a41583"
     },
+    "GravityIsEquationOfStateHolds": {
+      "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+      "line": 695,
+      "kind": "def",
+      "signature": "def GravityIsEquationOfStateHolds : Prop := \u2200 data : JacobsonData, ClausiusOnAllHorizons data \u2192 \u2203 f : \u211d, \u2200 u v : Fin 4 \u2192 \u211d, data.ricci.toFun u v = 8 * Real.pi * data.G_newton * data.stressEnergy.toFun u v + f * minkowskiMetric.toFun u v theorem gravity_is_equation_of_state : GravityIsEquationOfStateHolds",
+      "hash": "424e7cd752f074e6"
+    },
     "gravity_is_equation_of_state": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 687,
+      "line": 702,
       "kind": "theorem",
-      "signature": "theorem gravity_is_equation_of_state : GravityIsEquationOfStateHolds := GravityIsEquationOfStateHolds.placeholder /",
-      "hash": "694b8b5c4feff792"
+      "signature": "theorem gravity_is_equation_of_state : GravityIsEquationOfStateHolds := fun data hClausius => jacobson_einstein_from_thermodynamics data hClausius /",
+      "hash": "65deff57fee1b196"
     },
     "verlinde_entropic_gravity": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 701,
+      "line": 724,
       "kind": "theorem",
       "signature": "theorem verlinde_entropic_gravity : VerlindeEntropicGravityHolds := VerlindeEntropicGravityHolds.placeholder",
       "hash": "15197fc850fc95c3"
@@ -35743,6 +35883,174 @@
       "signature": "theorem bousso_long_chain_4_measurement_1sigma_witness : (universe_entropy_egan_lineweaver_log10.value : \u211d) + (universe_entropy_egan_lineweaver_log10.uncertainty : \u211d) < (cosmic_horizon_bousso_bound_log10.value : \u211d) - (cosmic_horizon_bousso_bound_log10.uncertainty : \u211d) \u2227 (smbh_entropy_dominance_fraction.value : \u211d) - (smbh_entropy_dominance_fraction.uncertainty : \u211d) > (98 / 100 : \u211d) \u2227 (schwarzschild_bousso_saturation_ratio.value : \u211d) = 1",
       "hash": "75a0a31b61629b34"
     },
+    "bmv_test_mass": {
+      "file": "PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean",
+      "line": 181,
+      "kind": "def",
+      "signature": "def bmv_test_mass : Measurement where experimentName",
+      "hash": "20d46b456cf7cb3c"
+    },
+    "bmv_superposition_separation": {
+      "file": "PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean",
+      "line": 193,
+      "kind": "def",
+      "signature": "def bmv_superposition_separation : Measurement where experimentName",
+      "hash": "c795224fdb21870b"
+    },
+    "bmv_required_coherence_time": {
+      "file": "PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean",
+      "line": 206,
+      "kind": "def",
+      "signature": "def bmv_required_coherence_time : Measurement where experimentName",
+      "hash": "c781bc5d37ab986f"
+    },
+    "bmv_accumulated_entangling_phase": {
+      "file": "PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean",
+      "line": 220,
+      "kind": "def",
+      "signature": "def bmv_accumulated_entangling_phase : Measurement where experimentName",
+      "hash": "b648c57f172661c9"
+    },
+    "bmv_accumulated_entangling_phase_value": {
+      "file": "PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean",
+      "line": 233,
+      "kind": "theorem",
+      "signature": "theorem bmv_accumulated_entangling_phase_value : (bmv_accumulated_entangling_phase.value : \u211d) = 1",
+      "hash": "689a5d48515e1d25"
+    },
+    "bmv_parameters_nonneg": {
+      "file": "PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean",
+      "line": 238,
+      "kind": "theorem",
+      "signature": "theorem bmv_parameters_nonneg : (0 : \u211d) \u2264 (bmv_test_mass.value : \u211d) \u2227 (0 : \u211d) \u2264 (bmv_superposition_separation.value : \u211d) \u2227 (0 : \u211d) \u2264 (bmv_required_coherence_time.value : \u211d) \u2227 (0 : \u211d) \u2264 (bmv_accumulated_entangling_phase.value : \u211d)",
+      "hash": "64052c2cf7b4b910"
+    },
+    "bmvDetectabilityTest_consistent": {
+      "file": "PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean",
+      "line": 263,
+      "kind": "theorem",
+      "signature": "theorem bmvDetectabilityTest_consistent : TestablePrediction.isConsistent (alpha",
+      "hash": "a1fe3c6ebcb4190b"
+    },
+    "naive_gie_witness_refuted_by_semiclassical": {
+      "file": "PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean",
+      "line": 286,
+      "kind": "theorem",
+      "signature": "theorem naive_gie_witness_refuted_by_semiclassical {GIE NonClassical : Prop} (hSemiclassicalCounterexample : GIE \u2227 \u00ac NonClassical) : \u00ac (GIE \u2192 NonClassical)",
+      "hash": "472e6ec626134c4b"
+    },
+    "bmv_witness_requires_locc": {
+      "file": "PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean",
+      "line": 303,
+      "kind": "theorem",
+      "signature": "theorem bmv_witness_requires_locc {GIE NonClassical LOCC : Prop} (hInference : LOCC \u2192 GIE \u2192 NonClassical) (hLOCC : LOCC) (hGIE : GIE) : NonClassical",
+      "hash": "2978b1d4eb84e762"
+    },
+    "bmv_falsifier_no_entanglement": {
+      "file": "PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean",
+      "line": 322,
+      "kind": "theorem",
+      "signature": "theorem bmv_falsifier_no_entanglement (T : Prop) (measuredPhase : \u211d) (hPredict : T \u2192 measuredPhase \u2265 (1 / 10)) (hNullResult : measuredPhase < (1 / 10)) : \u00ac T",
+      "hash": "c13647cb9213f6ed"
+    },
+    "bmv_finite_entropy_cross_reference": {
+      "file": "PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean",
+      "line": 335,
+      "kind": "theorem",
+      "signature": "theorem bmv_finite_entropy_cross_reference : 0 < bekensteinHawkingEntropy 1",
+      "hash": "c22e5495d7713abf"
+    },
+    "gravitonDispersion": {
+      "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
+      "line": 144,
+      "kind": "def",
+      "signature": "noncomputable def gravitonDispersion (E m_g : \u211d) : \u211d := 1 - m_g ^ 2 / (2 * E ^ 2) /",
+      "hash": "0431a277bf6b2798"
+    },
+    "gravitonDispersion_le_one": {
+      "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
+      "line": 148,
+      "kind": "theorem",
+      "signature": "theorem gravitonDispersion_le_one (E m_g : \u211d) (hE : 0 < E) : gravitonDispersion E m_g \u2264 1",
+      "hash": "93a4165dcb18f8d5"
+    },
+    "gravitonDispersion_massless": {
+      "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
+      "line": 157,
+      "kind": "theorem",
+      "signature": "theorem gravitonDispersion_massless (E : \u211d) : gravitonDispersion E 0 = 1",
+      "hash": "051156ae0b8a5638"
+    },
+    "graviton_mass_upper_limit": {
+      "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
+      "line": 166,
+      "kind": "def",
+      "signature": "def graviton_mass_upper_limit : Measurement where experimentName",
+      "hash": "8e7c967f90af6d8d"
+    },
+    "graviton_massless_consistent_with_bound": {
+      "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
+      "line": 178,
+      "kind": "theorem",
+      "signature": "theorem graviton_massless_consistent_with_bound : (0 : \u211d) \u2264 (graviton_mass_upper_limit.value : \u211d)",
+      "hash": "933b9d40eff8d119"
+    },
+    "gravitonMassTest_consistent": {
+      "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
+      "line": 192,
+      "kind": "theorem",
+      "signature": "theorem gravitonMassTest_consistent : TestablePrediction.isConsistent (alpha",
+      "hash": "29b0d150010e1efd"
+    },
+    "graviton_falsifier_superluminal": {
+      "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
+      "line": 204,
+      "kind": "theorem",
+      "signature": "theorem graviton_falsifier_superluminal (T : Prop) (E m_g : \u211d) (hE : 0 < E) (hT : T \u2192 gravitonDispersion E m_g > 1) : \u00ac T",
+      "hash": "3d29e1560ade82c0"
+    },
+    "graviton_massless_companion_to_speed_of_gravity": {
+      "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
+      "line": 216,
+      "kind": "theorem",
+      "signature": "theorem graviton_massless_companion_to_speed_of_gravity : (speed_of_gravity.value : \u211d) = 1",
+      "hash": "1b5852b0f5687fc8"
+    },
+    "bec_analog_hawking_agreement_ratio": {
+      "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
+      "line": 227,
+      "kind": "def",
+      "signature": "def bec_analog_hawking_agreement_ratio : Measurement where experimentName",
+      "hash": "2db3f856aa82391d"
+    },
+    "analogHawkingTest_consistent": {
+      "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
+      "line": 248,
+      "kind": "theorem",
+      "signature": "theorem analogHawkingTest_consistent : TestablePrediction.isConsistent (alpha",
+      "hash": "9aa6df2f7f85c106"
+    },
+    "analog_hawking_requires_bridge_to_spacetime": {
+      "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
+      "line": 264,
+      "kind": "theorem",
+      "signature": "theorem analog_hawking_requires_bridge_to_spacetime {AnalogThermal SpacetimeHawking AnalogModelsSpacetime : Prop} (hBridge : AnalogModelsSpacetime \u2192 AnalogThermal \u2192 SpacetimeHawking) (hAnalog : AnalogThermal) (hModels : AnalogModelsSpacetime) : SpacetimeHawking",
+      "hash": "5cac79e7222491db"
+    },
+    "analog_does_not_prove_spacetime_hawking": {
+      "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
+      "line": 276,
+      "kind": "theorem",
+      "signature": "theorem analog_does_not_prove_spacetime_hawking {AnalogThermal SpacetimeHawking : Prop} (hGap : AnalogThermal \u2227 \u00ac SpacetimeHawking) : \u00ac (AnalogThermal \u2192 SpacetimeHawking)",
+      "hash": "28dbbe1201723078"
+    },
+    "analog_hawking_cross_reference_real_bh_entropy": {
+      "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
+      "line": 286,
+      "kind": "theorem",
+      "signature": "theorem analog_hawking_cross_reference_real_bh_entropy : 0 < bekensteinHawkingEntropy 1",
+      "hash": "16cfb583f82117d9"
+    },
     "immirzi_dreyer_2003": {
       "file": "PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean",
       "line": 192,
@@ -35910,6 +36218,104 @@
       "kind": "theorem",
       "signature": "theorem lqc_critical_density_long_chain_robustly_subplanckian : (lqc_critical_density_ratio.value : \u211d) + (lqc_critical_density_ratio.uncertainty : \u211d) < (lqc_bounce_identity.value : \u211d) \u2227 (0 : \u211d) < (lqc_area_gap_over_planck_squared.value : \u211d)",
       "hash": "ad9ae9d79be81ffa"
+    },
+    "livDispersion": {
+      "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+      "line": 173,
+      "kind": "def",
+      "signature": "noncomputable def livDispersion (E E_QG : \u211d) : \u211d := 1 - E / E_QG /",
+      "hash": "d77090a9c60676af"
+    },
+    "livDispersion_le_one": {
+      "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+      "line": 177,
+      "kind": "theorem",
+      "signature": "theorem livDispersion_le_one (E E_QG : \u211d) (hE : 0 \u2264 E) (hQ : 0 < E_QG) : livDispersion E E_QG \u2264 1",
+      "hash": "bc7c791282dfa005"
+    },
+    "livDispersion_deviation": {
+      "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+      "line": 187,
+      "kind": "theorem",
+      "signature": "theorem livDispersion_deviation (E E_QG : \u211d) : 1 - livDispersion E E_QG = E / E_QG",
+      "hash": "8733ff61bfcbcccc"
+    },
+    "livDispersion_recovers_at_zero_energy": {
+      "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+      "line": 193,
+      "kind": "theorem",
+      "signature": "theorem livDispersion_recovers_at_zero_energy (E_QG : \u211d) : livDispersion 0 E_QG = 1",
+      "hash": "ff0ad3ecc040d787"
+    },
+    "livDispersion_deviation_antitone": {
+      "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+      "line": 201,
+      "kind": "theorem",
+      "signature": "theorem livDispersion_deviation_antitone (E E_QG1 E_QG2 : \u211d) (hE : 0 \u2264 E) (h1 : 0 < E_QG1) (h12 : E_QG1 \u2264 E_QG2) : 1 - livDispersion E E_QG2 \u2264 1 - livDispersion E E_QG1",
+      "hash": "9c4e8ed42ded5070"
+    },
+    "grb221009a_photon_energy": {
+      "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+      "line": 211,
+      "kind": "def",
+      "signature": "def grb221009a_photon_energy : Measurement where experimentName",
+      "hash": "99cba4ae6f316f68"
+    },
+    "grb221009a_photon_energy_high": {
+      "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+      "line": 225,
+      "kind": "def",
+      "signature": "def grb221009a_photon_energy_high : Measurement where experimentName",
+      "hash": "952339e23f5e2e80"
+    },
+    "grb221009a_time_lag_bound": {
+      "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+      "line": 238,
+      "kind": "def",
+      "signature": "def grb221009a_time_lag_bound : Measurement where experimentName",
+      "hash": "48c2e0ecb74eade8"
+    },
+    "eqg_lower_bound_linear": {
+      "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+      "line": 253,
+      "kind": "def",
+      "signature": "def eqg_lower_bound_linear : Measurement where experimentName",
+      "hash": "42b00d4f4e35b0ad"
+    },
+    "eqg_bound_at_planck_scale": {
+      "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+      "line": 267,
+      "kind": "theorem",
+      "signature": "theorem eqg_bound_at_planck_scale : (eqg_lower_bound_linear.value : \u211d) \u2265 10",
+      "hash": "9e21ef55c2a79d0d"
+    },
+    "grb_photon_energies_positive": {
+      "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+      "line": 272,
+      "kind": "theorem",
+      "signature": "theorem grb_photon_energies_positive : (0 : \u211d) < (grb221009a_photon_energy.value : \u211d) \u2227 (0 : \u211d) < (grb221009a_photon_energy_high.value : \u211d)",
+      "hash": "29fd3b45fe3d0c5c"
+    },
+    "eqgLowerBoundTest_consistent": {
+      "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+      "line": 292,
+      "kind": "theorem",
+      "signature": "theorem eqgLowerBoundTest_consistent : TestablePrediction.isConsistent (alpha",
+      "hash": "fecb504893af9306"
+    },
+    "liv_falsifier_superluminal": {
+      "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+      "line": 307,
+      "kind": "theorem",
+      "signature": "theorem liv_falsifier_superluminal (T : Prop) (E E_QG : \u211d) (hE : 0 \u2264 E) (hQ : 0 < E_QG) (hT : T \u2192 livDispersion E E_QG > 1) : \u00ac T",
+      "hash": "028d5cf4414786a2"
+    },
+    "liv_photon_sector_companion_to_gravity_sector": {
+      "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+      "line": 323,
+      "kind": "theorem",
+      "signature": "theorem liv_photon_sector_companion_to_gravity_sector : (speed_of_gravity.value : \u211d) = 1",
+      "hash": "27b6754e6fc251e9"
     },
     "mm_ratio_dim5": {
       "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",

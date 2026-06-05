@@ -308,7 +308,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-04T15:36:14-06:00 -->
+<!-- Last updated: 2026-06-04T20:31:21-06:00 -->
 
 ## Current Project State
 
@@ -316,12 +316,12 @@ distinction explicit. See heartbeat 85 for extended reflection.
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 11
+- Open: 13
 - Done: 812 (genuine proofs)
 - Vacuous: 1 (trivial/True — not real proofs)
 - Ready: 8
 - Blocked: 0
-- Stuck: 3
+- Stuck: 5
 
 ### Recently Proven
 - `AnalyticOrbit.norm_expOrbit_taylor_bound_at_t` — session 450
@@ -338,7 +338,13 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       612 sessions
+       613 sessions
 
 ### Next Priority
-(check latest journal)
+- The four "theorems needed" buckets are the real QG build queue: Lorentzian
+  differential geometry first (it unblocks the most — the full Jacobson chain,
+  AdS/CFT, the Bousso bound as a theorem). A charter-layer, multi-session build.
+- More frontier channels are cheap `Validation/` additions: pulsar-timing-array
+  stochastic background (NANOGrav 2023), CMB B-mode primordial GWs, and
+  neutron-interferometry equivalence-principle tests.
+- If the BMV experiment is ever performed, the `bmv_falsi

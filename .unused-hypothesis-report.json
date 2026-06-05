@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-04T21:36:09.392895+00:00",
+  "generated": "2026-06-05T02:31:16.663170+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -280,6 +280,19 @@
       "total_hypotheses": 7,
       "confidence": "low",
       "proof_preview": "by      obtain \u27e8_, \u27e8c, hc\u27e9\u27e9 := hfine         have hsum_c : c = 1 := by     have h1 : \u2211 i, prob i = \u2211 i, c * sd.coefficients i ^ 2 :=       Finset.sum_congr rfl "
+    },
+    {
+      "name": "livDispersion_deviation_antitone",
+      "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+      "line": 201,
+      "unused": [
+        "hE",
+        "h1",
+        "h12"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "proof_preview": "by   rw [livDispersion_deviation, livDispersion_deviation]   gcongr"
     },
     {
       "name": "phases14_phase6_gives_expected",
@@ -870,6 +883,17 @@
       "proof_preview": "by   induction n with   | zero => omega   | succ m ih =>     rw [pow_succ']     simp only [ContinuousLinearMap.mul_apply]               exact gramResolvent_maps"
     },
     {
+      "name": "gravitonDispersion_le_one",
+      "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
+      "line": 148,
+      "unused": [
+        "hE"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "proof_preview": "by   unfold gravitonDispersion   have hden : 0 < 2 * E ^ 2 := by positivity   have hfrac : 0 \u2264 m_g ^ 2 / (2 * E ^ 2) := div_nonneg (sq_nonneg m_g) (le_of_lt hde"
+    },
+    {
       "name": "hille_yosida_reverse",
       "file": "PhysProof/Analysis/UnboundedOperator/HilleYosida.lean",
       "line": 1515,
@@ -1026,7 +1050,7 @@
     {
       "name": "null_orthogonal_vanish",
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 247,
+      "line": 251,
       "unused": [
         "horth"
       ],
@@ -1311,10 +1335,10 @@
     }
   ],
   "stats": {
-    "total_findings": 116,
-    "findings_with_3plus": 7,
+    "total_findings": 118,
+    "findings_with_3plus": 8,
     "high_confidence": 22,
-    "low_confidence": 94,
+    "low_confidence": 96,
     "high_confidence_3plus": 3
   }
 }

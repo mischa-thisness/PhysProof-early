@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-04T21:35:57Z",
+  "generated_at": "2026-06-05T02:31:05Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -8,10 +8,10 @@
     "counterexample_attempts": 1
   },
   "counts": {
-    "total_open": 11,
+    "total_open": 13,
     "total_attackable": 8,
     "total_fatigued_blocker": 0,
-    "total_permanent": 3,
+    "total_permanent": 5,
     "red": 8,
     "yellow": 0,
     "green": 0,
@@ -365,6 +365,62 @@
       "postmortem_written": false,
       "ladder_max_step": 0,
       "family_counts": {},
+      "sessions_touched": [],
+      "unmet": []
+    },
+    {
+      "name": "theorem first_person_voice_tension",
+      "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+      "line": 389,
+      "status": "stuck",
+      "difficulty": "unknown",
+      "tags": [
+        "honest-open-gap",
+        "chiang-reply",
+        "paper-admission",
+        "permanent-by-design"
+      ],
+      "class": "permanent",
+      "verdict": "N/A",
+      "raw_verdict": "RED",
+      "attempts": 1,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {
+        "legacy": 1
+      },
+      "sessions_touched": [],
+      "unmet": []
+    },
+    {
+      "name": "theorem structural_weightiness_gap",
+      "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+      "line": 419,
+      "status": "stuck",
+      "difficulty": "unknown",
+      "tags": [
+        "honest-open-gap",
+        "chiang-reply",
+        "paper-admission",
+        "permanent-by-design"
+      ],
+      "class": "permanent",
+      "verdict": "N/A",
+      "raw_verdict": "RED",
+      "attempts": 1,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {
+        "legacy": 1
+      },
       "sessions_touched": [],
       "unmet": []
     }
