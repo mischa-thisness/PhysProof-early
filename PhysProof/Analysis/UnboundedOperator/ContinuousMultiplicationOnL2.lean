@@ -473,9 +473,26 @@ theorem mulL2_le_opNorm_of_lt [IsFiniteMeasure μ] (hφ : Measurable φ)
   have hle : ‖mulL2 hφ hM hM0 ψ‖ ≤ ‖mulL2 hφ hM hM0‖ * ‖ψ‖ := ContinuousLinearMap.le_opNorm _ _
   exact le_of_mul_le_mul_right (le_trans hkey hle) hψpos
 
+/-- **The sharp operator norm** — `‖mulL2 φ‖ = M` when `M` is both an a.e. upper bound for `‖φ‖`
+*and* essentially attained (every `M - ε` is exceeded on a positive-measure set). This is the
+multiplication-operator identity `‖M_φ‖ = ‖φ‖_∞` with `M = ‖φ‖_∞` pinned by the two hypotheses,
+assembled from `mulL2_norm_le` (the `≤` half) and `mulL2_le_opNorm_of_lt` (the `≥` half) via an
+`ε → 0` squeeze — no `essSup` API required. -/
+theorem mulL2_opNorm_eq [IsFiniteMeasure μ] (hφ : Measurable φ)
+    (hM : ∀ᵐ x ∂μ, ‖φ x‖ ≤ M) (hM0 : 0 ≤ M)
+    (hattain : ∀ ε : ℝ, 0 < ε → μ {x | M - ε < ‖φ x‖} ≠ 0) :
+    ‖mulL2 hφ hM hM0‖ = M := by
+  refine le_antisymm (mulL2_norm_le hφ hM hM0) (le_of_forall_pos_le_add (fun ε hε => ?_))
+  by_cases h : 0 ≤ M - ε
+  · have := mulL2_le_opNorm_of_lt hφ hM hM0 h (hattain ε hε)
+    linarith
+  · push_neg at h
+    linarith [norm_nonneg (mulL2 hφ hM hM0)]
+
 #check @mulL2_adjoint
 #check @mulL2_isSelfAdjoint
 #check @mulL2_le_opNorm_of_lt
+#check @mulL2_opNorm_eq
 
 end UnboundedOperator
 
@@ -499,5 +516,6 @@ assert_no_sorry UnboundedOperator.mulL2_adjoint
 assert_no_sorry UnboundedOperator.mulL2_isSelfAdjoint
 assert_no_sorry UnboundedOperator.mulL2_spectrum_real
 assert_no_sorry UnboundedOperator.mulL2_le_opNorm_of_lt
+assert_no_sorry UnboundedOperator.mulL2_opNorm_eq
 end PhysProof
 -- ============================================================
