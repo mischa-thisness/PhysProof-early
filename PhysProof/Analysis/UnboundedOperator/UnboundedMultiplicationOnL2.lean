@@ -238,6 +238,20 @@ theorem unbdMulDomain_dense {φ : α → ℂ} (hφ : Measurable φ) :
   rw [hcongr]
   exact eLpNorm_indicator_normGt_tendsto_zero hφ (Lp.memLp f)
 
+/-- **Conjugating the symbol preserves the domain** — `D_{φ̄} = D_φ`. Since `‖φ̄ x‖ = ‖φ x‖`
+pointwise, `φ̄·f ∈ L² ↔ φ·f ∈ L²`. Consequently `M_{φ̄}` acts on the *same* dense domain as `M_φ`;
+in particular for a real symbol (`φ̄ = φ`) the adjoint characterisation `M_φ† = M_{φ̄}` reads
+`M_φ† = M_φ` — self-adjointness. Proof: `unbdMulDomain_mono` both directions off the norm equality
+`Complex.norm_conj`. -/
+theorem unbdMulDomain_conj {φ : α → ℂ} (hφ : Measurable φ) :
+    unbdMulDomain (μ := μ) (fun x => (starRingEnd ℂ) (φ x)) = unbdMulDomain φ := by
+  have hconj : Measurable (fun x => (starRingEnd ℂ) (φ x)) :=
+    Complex.continuous_conj.measurable.comp hφ
+  have hnorm : ∀ x, ‖(starRingEnd ℂ) (φ x)‖ = ‖φ x‖ := fun x => Complex.norm_conj (φ x)
+  exact le_antisymm
+    (unbdMulDomain_mono hφ (Filter.Eventually.of_forall fun x => (hnorm x).ge))
+    (unbdMulDomain_mono hconj (Filter.Eventually.of_forall fun x => (hnorm x).le))
+
 /-! ### The operator as a densely-defined `LinearPMap` -/
 
 /-- **The maximal multiplication operator `M_φ`** on `L²(μ)`, packaged as a densely-defined
@@ -394,6 +408,7 @@ theorem unbdMulOp_conj_le_adjoint {φ : α → ℂ} (hφ : Measurable φ) :
 #check @truncIndicator_tendsto
 #check @eLpNorm_indicator_normGt_tendsto_zero
 #check @unbdMulDomain_dense
+#check @unbdMulDomain_conj
 #check @unbdMulOp
 #check @unbdMulOp_domain
 #check @unbdMulOp_coeFn
@@ -423,6 +438,7 @@ assert_no_sorry UnboundedOperator.truncIndicator_tendsto
 assert_no_sorry UnboundedOperator.eLpNorm_indicator_normGt_tendsto_zero
 assert_no_sorry UnboundedOperator.unbdMulDomain_dense
 assert_no_sorry UnboundedOperator.unbdMulDomain_mono
+assert_no_sorry UnboundedOperator.unbdMulDomain_conj
 assert_no_sorry UnboundedOperator.unbdMulOp
 assert_no_sorry UnboundedOperator.unbdMulOp_domain
 assert_no_sorry UnboundedOperator.unbdMulOp_coeFn
