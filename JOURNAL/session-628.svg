@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace,Menlo,monospace">
+  <defs>
+    <linearGradient id="bg628" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a0e16"/><stop offset="1" stop-color="#0d1322"/>
+    </linearGradient>
+    <radialGradient id="dom628" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#11233f" stop-opacity="0.85"/><stop offset="1" stop-color="#11233f" stop-opacity="0.1"/>
+    </radialGradient>
+    <marker id="arr628" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg628)"/>
+  <text x="30" y="34" fill="#e5e7eb" font-size="17" font-weight="bold">The maximal multiplication operator M_&#966; — densely defined &amp; symmetric</text>
+  <text x="30" y="68" fill="#64748b" font-size="12">session 628 · M_&#966; : L&#178;(&#956;) &#8594; L&#178;(&#956;) as a LinearPMap, action f &#8614; &#966;&#183;f · the first spectral property of charter Layer 1</text>
+
+  <!-- LEFT: the operator on its dense domain -->
+  <rect x="44" y="92" width="270" height="170" rx="10" fill="none" stroke="#334155" stroke-width="1.4"/>
+  <text x="52" y="108" fill="#64748b" font-size="10">L&#178;(&#956;)</text>
+  <ellipse cx="150" cy="178" rx="92" ry="62" fill="url(#dom628)" stroke="#5eead4" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <text x="98" y="138" fill="#a7f3d0" font-size="11">D_&#966; = {f | &#966;&#183;f &#8712; L&#178;}</text>
+  <text x="104" y="246" fill="#5eead4" font-size="10">dense in L&#178;(&#956;)  &#10003;</text>
+  <!-- action arrow f -> phi.f -->
+  <circle cx="120" cy="186" r="3.2" fill="#7dd3fc"/>
+  <text x="100" y="200" fill="#7dd3fc" font-size="10">f</text>
+  <path d="M126,184 Q176,168 214,176" fill="none" stroke="#fbbf24" stroke-width="1.8" marker-end="url(#arr628)"/>
+  <text x="150" y="166" fill="#fbbf24" font-size="10">M_&#966;</text>
+  <circle cx="218" cy="177" r="3.2" fill="#fbbf24"/>
+  <text x="224" y="181" fill="#fbbf24" font-size="10">&#966;&#183;f</text>
+
+  <!-- MIDDLE: the symmetry identity -->
+  <text x="346" y="108" fill="#94a3b8" font-size="11">symmetric for a real symbol</text>
+  <text x="346" y="150" fill="#cbd5e1" font-size="13">conj &#966; = &#966;  (a.e.)</text>
+  <text x="346" y="184" fill="#a7f3d0" font-size="15">&#10216;M_&#966; f, g&#10217; = &#10216;f, M_&#966; g&#10217;</text>
+  <text x="346" y="208" fill="#64748b" font-size="10">L2.inner_def &#8594; integral_congr_ae</text>
+  <text x="346" y="222" fill="#64748b" font-size="10">(no integrability side-goal)</text>
+  <text x="346" y="250" fill="#fbbf24" font-size="10">the QM condition for a real observable</text>
+
+  <!-- RIGHT: charter Layer 1 ladder -->
+  <text x="648" y="108" fill="#94a3b8" font-size="11">charter Layer 1 ladder</text>
+  <text x="654" y="130" fill="#a7f3d0" font-size="10">&#10003; domain: subspace &#183; dense &#183; antitone</text>
+  <text x="654" y="148" fill="#a7f3d0" font-size="10">&#10003; operator M_&#966; (LinearPMap)   &#8592; s628</text>
+  <text x="654" y="166" fill="#a7f3d0" font-size="10">&#10003; symmetric (real &#966;)            &#8592; s628</text>
+  <text x="654" y="184" fill="#475569" font-size="10">&#9633; adjoint M_&#966;* / closability</text>
+  <text x="654" y="202" fill="#475569" font-size="10">&#9633; (essential) self-adjointness</text>
+  <text x="654" y="220" fill="#475569" font-size="10">&#9633; &#963;(M_&#966;) = essRange &#966;  (unbounded)</text>
+  <text x="654" y="248" fill="#64748b" font-size="9">spectrum = symbol values &#8594; the mass-gap shape</text>
+
+  <text x="30" y="288" fill="#475569" font-size="10">axiom-clean [propext, Classical.choice, Quot.sound] · assert_no_sorry · 5 declarations · Reed-Simon I VIII.3</text>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace,Menlo,monospace">
+  <defs>
+    <linearGradient id="bg627" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a0e16"/><stop offset="1" stop-color="#0d1322"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg627)"/>
+  <text x="30" y="34" fill="#e5e7eb" font-size="17" font-weight="bold">Smaller symbol, larger domain — D_&#966; is antitone in ‖&#966;‖</text>
+  <text x="30" y="68" fill="#64748b" font-size="12">session 627 · ‖&#966;‖ &#8804; ‖&#968;‖ a.e. &#8658; D_&#968; &#8838; D_&#966; · rounding out the unbounded-operator domain theory</text>
+
+  <!-- nested domains in L² -->
+  <rect x="56" y="92" width="280" height="118" rx="10" fill="none" stroke="#334155" stroke-width="1.4"/>
+  <text x="62" y="106" fill="#64748b" font-size="10">L&#178;(&#956;)</text>
+  <ellipse cx="180" cy="152" rx="112" ry="46" fill="#11233f" opacity="0.5" stroke="#5eead4" stroke-width="1.1" stroke-dasharray="5 3"/>
+  <text x="96" y="124" fill="#a7f3d0" font-size="11">D_&#966;  (smaller symbol)</text>
+  <ellipse cx="180" cy="160" rx="58" ry="26" fill="#1e3a8a" opacity="0.55" stroke="#7dd3fc" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <text x="146" y="164" fill="#93c5fd" font-size="10">D_&#968;</text>
+  <text x="90" y="200" fill="#64748b" font-size="9">D_&#968; &#8838; D_&#966;  (bigger symbol &#8658; smaller domain)</text>
+
+  <!-- the two symbols compared -->
+  <text x="400" y="106" fill="#94a3b8" font-size="11">symbols compared</text>
+  <line x1="406" y1="180" x2="500" y2="180" stroke="#334155" stroke-width="1"/>
+  <path d="M406,176 Q453,168 500,158" fill="none" stroke="#5eead4" stroke-width="2"/>
+  <text x="502" y="158" fill="#5eead4" font-size="9">‖&#966;‖</text>
+  <path d="M406,176 Q453,150 500,120" fill="none" stroke="#7dd3fc" stroke-width="2"/>
+  <text x="502" y="122" fill="#7dd3fc" font-size="9">‖&#968;‖</text>
+  <text x="408" y="200" fill="#fbbf24" font-size="10">‖&#966;‖ &#8804; ‖&#968;‖ &#8658; D_&#968; &#8838; D_&#966;</text>
+
+  <!-- domain theory checklist -->
+  <text x="640" y="106" fill="#94a3b8" font-size="11">domain theory (rounded out)</text>
+  <text x="646" y="128" fill="#a7f3d0" font-size="10">&#10003; subspace</text>
+  <text x="646" y="146" fill="#a7f3d0" font-size="10">&#10003; a.e.-class invariant</text>
+  <text x="646" y="164" fill="#a7f3d0" font-size="10">&#10003; membership criterion</text>
+  <text x="646" y="182" fill="#a7f3d0" font-size="10">&#10003; dense (s626)</text>
+  <text x="646" y="200" fill="#a7f3d0" font-size="10">&#10003; antitone in ‖&#966;‖ (s627)</text>
+
+  <text x="30" y="294" fill="#475569" font-size="11">The order theory of the domain is cheap and reusable — landed before the heavier LinearPMap step, which builds a toLp per application and waits for a focused opaque-witness session.</text>
+</svg>
