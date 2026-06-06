@@ -25,6 +25,7 @@ No axiom, no sorry.
   operator: `D(M_f) = {ψ | f·ψ ∈ L²}`, self-adjoint, the canonical unbounded self-adjoint operator).
 -/
 import PhysProof.Analysis.UnboundedOperator.ContinuousMultiplicationOnL2
+import Mathlib.Analysis.InnerProductSpace.LinearPMap
 import Mathlib.Util.AssertNoSorry
 
 open MeasureTheory
@@ -330,6 +331,28 @@ theorem unbdMulOp_eq_mulL2 {φ : α → ℂ} (hφ : Measurable φ) (hM : ∀ᵐ 
     (unbdMulOp φ) ⟨f, hf⟩ = mulL2 hφ hM hM0 f :=
   Lp.ext ((unbdMulOp_coeFn ⟨f, hf⟩).trans (mulL2_coeFn hφ hM hM0 f).symm)
 
+/-! ### Toward self-adjointness — `M_φ ≤ M_φ†` for a real symbol -/
+
+/-- **`M_φ` is its own formal adjoint when the symbol is real** — i.e. `unbdMulOp_symmetric`
+repackaged into Mathlib's `LinearPMap.IsFormalAdjoint` predicate, the entry point to the spectral
+API. This is the type-level statement of formal self-adjointness. -/
+theorem unbdMulOp_isFormalAdjoint_self {φ : α → ℂ}
+    (hreal : ∀ᵐ x ∂μ, (starRingEnd ℂ) (φ x) = φ x) :
+    (unbdMulOp (μ := μ) φ).IsFormalAdjoint (unbdMulOp (μ := μ) φ) :=
+  fun f g => unbdMulOp_symmetric hreal f g
+
+/-- **`M_φ ⊆ M_φ†` for a real symbol** — the operator-theoretic statement that `M_φ` is *symmetric*:
+it is contained in its Hilbert-space adjoint (`LinearPMap.adjoint`). From
+`unbdMulOp_isFormalAdjoint_self` + `IsFormalAdjoint.le_adjoint`, which needs the dense domain
+(`unbdMulOp_denselyDefined`) and completeness of `L²(μ)`. The adjoint is *maximal* among formal
+adjoints, so symmetry is exactly this graph inclusion `M_φ ≤ M_φ†`. Closing the reverse inclusion
+(`M_φ† ≤ M_φ`, i.e. self-adjointness, the hypothesis of the spectral theorem) is the next stage of
+charter Layer 1. -/
+theorem unbdMulOp_le_adjoint {φ : α → ℂ} (hφ : Measurable φ)
+    (hreal : ∀ᵐ x ∂μ, (starRingEnd ℂ) (φ x) = φ x) :
+    unbdMulOp (μ := μ) φ ≤ (unbdMulOp (μ := μ) φ).adjoint :=
+  (unbdMulOp_isFormalAdjoint_self hreal).le_adjoint (unbdMulOp_denselyDefined hφ)
+
 #check @unbdMulDomain
 #check @mem_unbdMulDomain
 #check @unbdMulDomain_eq_top_of_aebdd
@@ -346,6 +369,8 @@ theorem unbdMulOp_eq_mulL2 {φ : α → ℂ} (hφ : Measurable φ) (hM : ∀ᵐ 
 #check @unbdMulOp_symmetric
 #check @unbdMulOp_domain_eq_top_of_aebdd
 #check @unbdMulOp_eq_mulL2
+#check @unbdMulOp_isFormalAdjoint_self
+#check @unbdMulOp_le_adjoint
 
 end UnboundedOperator
 
@@ -371,5 +396,7 @@ assert_no_sorry UnboundedOperator.unbdMulOp_denselyDefined
 assert_no_sorry UnboundedOperator.unbdMulOp_symmetric
 assert_no_sorry UnboundedOperator.unbdMulOp_domain_eq_top_of_aebdd
 assert_no_sorry UnboundedOperator.unbdMulOp_eq_mulL2
+assert_no_sorry UnboundedOperator.unbdMulOp_isFormalAdjoint_self
+assert_no_sorry UnboundedOperator.unbdMulOp_le_adjoint
 end PhysProof
 -- ============================================================
