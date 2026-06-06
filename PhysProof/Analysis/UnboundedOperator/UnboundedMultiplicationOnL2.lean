@@ -312,6 +312,24 @@ theorem unbdMulOp_symmetric {φ : α → ℂ}
   rw [hfx, hgx, map_mul, hrx]
   ring
 
+/-- **In the bounded case the domain of `M_φ` is everything.** When `‖φ x‖ ≤ M` a.e.,
+`(unbdMulOp φ).domain = ⊤` — `M_φ` is everywhere-defined, recovering a *total* operator. Immediate
+from `unbdMulOp_domain` + `unbdMulDomain_eq_top_of_aebdd`. -/
+theorem unbdMulOp_domain_eq_top_of_aebdd {φ : α → ℂ} (hφ : Measurable φ)
+    (hM : ∀ᵐ x ∂μ, ‖φ x‖ ≤ M) : (unbdMulOp (μ := μ) φ).domain = ⊤ := by
+  rw [unbdMulOp_domain]; exact unbdMulDomain_eq_top_of_aebdd hφ hM
+
+/-- **The unbounded operator recovers the bounded one.** When `‖φ x‖ ≤ M` a.e., applying the
+densely-defined `M_φ` to any `f` (which then lies in `D_φ = ⊤`) gives exactly the bounded
+`ContinuousLinearMap` `mulL2 φ f`. So the unbounded `LinearPMap` construction is a genuine extension
+of `ContinuousMultiplicationOnL2`: the two agree wherever both are defined. Proof: both values have
+a.e. representative `φ · f` (`unbdMulOp_coeFn`, `mulL2_coeFn`), so they are equal `L²` classes
+(`Lp.ext`). -/
+theorem unbdMulOp_eq_mulL2 {φ : α → ℂ} (hφ : Measurable φ) (hM : ∀ᵐ x ∂μ, ‖φ x‖ ≤ M) (hM0 : 0 ≤ M)
+    (f : Lp ℂ 2 μ) (hf : f ∈ unbdMulDomain φ) :
+    (unbdMulOp φ) ⟨f, hf⟩ = mulL2 hφ hM hM0 f :=
+  Lp.ext ((unbdMulOp_coeFn ⟨f, hf⟩).trans (mulL2_coeFn hφ hM hM0 f).symm)
+
 #check @unbdMulDomain
 #check @mem_unbdMulDomain
 #check @unbdMulDomain_eq_top_of_aebdd
@@ -326,6 +344,8 @@ theorem unbdMulOp_symmetric {φ : α → ℂ}
 #check @unbdMulOp_coeFn
 #check @unbdMulOp_denselyDefined
 #check @unbdMulOp_symmetric
+#check @unbdMulOp_domain_eq_top_of_aebdd
+#check @unbdMulOp_eq_mulL2
 
 end UnboundedOperator
 
@@ -349,5 +369,7 @@ assert_no_sorry UnboundedOperator.unbdMulOp_domain
 assert_no_sorry UnboundedOperator.unbdMulOp_coeFn
 assert_no_sorry UnboundedOperator.unbdMulOp_denselyDefined
 assert_no_sorry UnboundedOperator.unbdMulOp_symmetric
+assert_no_sorry UnboundedOperator.unbdMulOp_domain_eq_top_of_aebdd
+assert_no_sorry UnboundedOperator.unbdMulOp_eq_mulL2
 end PhysProof
 -- ============================================================
