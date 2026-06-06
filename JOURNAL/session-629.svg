@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace,Menlo,monospace">
+  <defs>
+    <linearGradient id="bg629" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a0e16"/><stop offset="1" stop-color="#0d1322"/>
+    </linearGradient>
+    <marker id="arr629" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg629)"/>
+  <text x="30" y="34" fill="#e5e7eb" font-size="17" font-weight="bold">M_&#966; extends the bounded operator — bounded symbol recovers mulL2</text>
+  <text x="30" y="68" fill="#64748b" font-size="12">session 629 · &#8214;&#966;&#8214; &#8804; M a.e. &#8658; D_&#966; = &#8868; and M_&#966;&#10216;f,_&#10217; = mulL2 f · the unbounded LinearPMap subsumes ContinuousMultiplicationOnL2</text>
+
+  <!-- LEFT: nested operators (extension) -->
+  <rect x="44" y="92" width="276" height="168" rx="10" fill="none" stroke="#334155" stroke-width="1.4"/>
+  <text x="52" y="108" fill="#64748b" font-size="10">operators on L&#178;(&#956;)</text>
+  <ellipse cx="182" cy="180" rx="118" ry="62" fill="#11233f" opacity="0.45" stroke="#5eead4" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <text x="92" y="130" fill="#a7f3d0" font-size="11">M_&#966;  (unbounded, dense D_&#966;)</text>
+  <ellipse cx="182" cy="192" rx="74" ry="34" fill="#1e3a8a" opacity="0.5" stroke="#7dd3fc" stroke-width="1.2"/>
+  <text x="138" y="196" fill="#93c5fd" font-size="10">mulL2 (bounded)</text>
+  <text x="86" y="246" fill="#fbbf24" font-size="10">bounded case: D_&#966; = &#8868;, the two coincide</text>
+
+  <!-- MIDDLE: the equality + proof -->
+  <text x="350" y="110" fill="#94a3b8" font-size="11">the coherence equality</text>
+  <text x="350" y="150" fill="#a7f3d0" font-size="14">M_&#966;&#10216;f, hf&#10217; = mulL2 f</text>
+  <text x="350" y="180" fill="#cbd5e1" font-size="11">both have a.e. rep  &#966;&#183;f</text>
+  <path d="M356,192 L470,192" stroke="#334155" stroke-width="1"/>
+  <text x="350" y="210" fill="#64748b" font-size="10">unbdMulOp_coeFn , mulL2_coeFn</text>
+  <text x="350" y="250" fill="#fbbf24" font-size="11">&#8658; equal L&#178; classes  (Lp.ext)</text>
+
+  <!-- RIGHT: charter Layer 1 ladder -->
+  <text x="648" y="110" fill="#94a3b8" font-size="11">charter Layer 1 ladder</text>
+  <text x="654" y="132" fill="#a7f3d0" font-size="10">&#10003; domain: dense &#183; antitone</text>
+  <text x="654" y="150" fill="#a7f3d0" font-size="10">&#10003; operator M_&#966; (LinearPMap)   s628</text>
+  <text x="654" y="168" fill="#a7f3d0" font-size="10">&#10003; symmetric (real &#966;)            s628</text>
+  <text x="654" y="186" fill="#a7f3d0" font-size="10">&#10003; bounded case = mulL2        s629</text>
+  <text x="654" y="204" fill="#475569" font-size="10">&#9633; adjoint M_&#966;* / closability</text>
+  <text x="654" y="222" fill="#475569" font-size="10">&#9633; self-adjoint &#183; &#963;(M_&#966;)=essRange &#966;</text>
+  <text x="654" y="250" fill="#64748b" font-size="9">unbounded spectral theory subsumes the bounded result</text>
+
+  <text x="30" y="288" fill="#475569" font-size="10">axiom-clean [propext, Classical.choice, Quot.sound] · assert_no_sorry · 2 theorems · extends ContinuousMultiplicationOnL2 (s606)</text>
+</svg>
