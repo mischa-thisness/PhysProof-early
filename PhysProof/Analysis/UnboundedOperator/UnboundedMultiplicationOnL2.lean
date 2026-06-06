@@ -353,6 +353,38 @@ theorem unbdMulOp_le_adjoint {φ : α → ℂ} (hφ : Measurable φ)
     unbdMulOp (μ := μ) φ ≤ (unbdMulOp (μ := μ) φ).adjoint :=
   (unbdMulOp_isFormalAdjoint_self hreal).le_adjoint (unbdMulOp_denselyDefined hφ)
 
+/-- **The formal adjoint of `M_φ` is `M_{φ̄}`** — for *any* symbol (no reality hypothesis):
+`⟪M_φ f, g⟫ = ⟪f, M_{φ̄} g⟫` for `f ∈ D_φ`, `g ∈ D_{φ̄}`. Generalises `unbdMulOp_isFormalAdjoint_self`
+(the `φ`-real specialisation, `φ̄ = φ`). Proof identical to the symmetry proof but with the
+conjugate symbol carried on the right instead of discharged by `conj φ = φ`: the pointwise identity
+`conj(φ·f̄)·ḡ-style` factors are equal by commutativity once `conj` is distributed (`map_mul`). -/
+theorem unbdMulOp_isFormalAdjoint_conj {φ : α → ℂ} :
+    (unbdMulOp (μ := μ) φ).IsFormalAdjoint
+      (unbdMulOp (μ := μ) (fun x => (starRingEnd ℂ) (φ x))) := by
+  intro f g
+  rw [L2.inner_def, L2.inner_def]
+  refine integral_congr_ae ?_
+  filter_upwards [unbdMulOp_coeFn f, unbdMulOp_coeFn g] with x hfx hgx
+  simp only [RCLike.inner_apply']
+  rw [hfx, hgx, map_mul]
+  ring
+
+/-- **`M_{φ̄} ⊆ M_φ†`** — the conjugate-symbol operator is contained in the Hilbert-space adjoint of
+`M_φ`, for any symbol. This is the *easy half* of the adjoint characterisation `M_φ† = M_{φ̄}`: by
+`unbdMulOp_isFormalAdjoint_conj` + `IsFormalAdjoint.le_adjoint` (consuming the dense domain
+`unbdMulOp_denselyDefined`).
+
+**The hard half — `M_φ† ≤ M_{φ̄}` — is the open charter step toward self-adjointness.** It is
+`D(M_φ†) ⊆ D_{φ̄}`, and Mathlib's `adjointDomain` unfolds it to: *every `g` for which
+`x ↦ ⟪g, φ·x⟫` is continuous on `D_φ` already has `φ̄·g ∈ L²`*. Closing it needs Riesz
+representation on the dense domain `D_φ` plus a bounded-truncation / monotone-convergence argument
+(test the continuous functional against `1_{‖φ‖≤n}·φ̄·g ∈ D_φ` and let `n → ∞`). With both
+inclusions, `M_φ† = M_{φ̄}`, hence `M_φ` is *self-adjoint* for real `φ` (`IsSelfAdjoint`, the spectral
+theorem's hypothesis) and the unbounded `σ(M_φ) = essRange φ` follows. -/
+theorem unbdMulOp_conj_le_adjoint {φ : α → ℂ} (hφ : Measurable φ) :
+    unbdMulOp (μ := μ) (fun x => (starRingEnd ℂ) (φ x)) ≤ (unbdMulOp (μ := μ) φ).adjoint :=
+  unbdMulOp_isFormalAdjoint_conj.le_adjoint (unbdMulOp_denselyDefined hφ)
+
 #check @unbdMulDomain
 #check @mem_unbdMulDomain
 #check @unbdMulDomain_eq_top_of_aebdd
@@ -371,6 +403,8 @@ theorem unbdMulOp_le_adjoint {φ : α → ℂ} (hφ : Measurable φ)
 #check @unbdMulOp_eq_mulL2
 #check @unbdMulOp_isFormalAdjoint_self
 #check @unbdMulOp_le_adjoint
+#check @unbdMulOp_isFormalAdjoint_conj
+#check @unbdMulOp_conj_le_adjoint
 
 end UnboundedOperator
 
@@ -398,5 +432,7 @@ assert_no_sorry UnboundedOperator.unbdMulOp_domain_eq_top_of_aebdd
 assert_no_sorry UnboundedOperator.unbdMulOp_eq_mulL2
 assert_no_sorry UnboundedOperator.unbdMulOp_isFormalAdjoint_self
 assert_no_sorry UnboundedOperator.unbdMulOp_le_adjoint
+assert_no_sorry UnboundedOperator.unbdMulOp_isFormalAdjoint_conj
+assert_no_sorry UnboundedOperator.unbdMulOp_conj_le_adjoint
 end PhysProof
 -- ============================================================
