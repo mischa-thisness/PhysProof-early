@@ -28,7 +28,7 @@ import PhysProof.Analysis.UnboundedOperator.ContinuousMultiplicationOnL2
 import Mathlib.Util.AssertNoSorry
 
 open MeasureTheory
-open scoped ENNReal
+open scoped ENNReal InnerProductSpace
 
 namespace PhysProof
 
@@ -290,6 +290,28 @@ theorem unbdMulOp_denselyDefined {φ : α → ℂ} (hφ : Measurable φ) :
     Dense (↑(unbdMulOp (μ := μ) φ).domain : Set (Lp ℂ 2 μ)) :=
   unbdMulDomain_dense hφ
 
+/-- **`M_φ` is symmetric when the symbol is real-valued a.e.** For `φ` with `conj φ = φ` a.e.,
+the maximal multiplication operator satisfies `⟪M_φ f, g⟫ = ⟪f, M_φ g⟫` for all `f, g ∈ D_φ` —
+the defining identity of a *symmetric* (formally self-adjoint) operator. Proof: unfold both `L²`
+inner products to integrals (`L2.inner_def`), rewrite each integrand by the a.e. action
+`unbdMulOp_coeFn`, and observe the two pointwise products agree once `conj(φ x) = φ x`
+(`integral_congr_ae`, no integrability side-goal). Real multiplication operators are the canonical
+self-adjoint observables of quantum mechanics — position, a real potential, a real energy symbol;
+for *unbounded* `φ` this symmetry is the first step toward (essential) self-adjointness
+(Reed-Simon I, VIII.3). No `Measurable` hypothesis is needed — the inner-product identity is
+purely a.e.-pointwise. -/
+theorem unbdMulOp_symmetric {φ : α → ℂ}
+    (hreal : ∀ᵐ x ∂μ, (starRingEnd ℂ) (φ x) = φ x)
+    (f g : (unbdMulOp (μ := μ) φ).domain) :
+    ⟪((unbdMulOp φ) f : Lp ℂ 2 μ), (g : Lp ℂ 2 μ)⟫_ℂ
+      = ⟪(f : Lp ℂ 2 μ), ((unbdMulOp φ) g : Lp ℂ 2 μ)⟫_ℂ := by
+  rw [L2.inner_def, L2.inner_def]
+  refine integral_congr_ae ?_
+  filter_upwards [unbdMulOp_coeFn f, unbdMulOp_coeFn g, hreal] with x hfx hgx hrx
+  simp only [RCLike.inner_apply']
+  rw [hfx, hgx, map_mul, hrx]
+  ring
+
 #check @unbdMulDomain
 #check @mem_unbdMulDomain
 #check @unbdMulDomain_eq_top_of_aebdd
@@ -303,6 +325,7 @@ theorem unbdMulOp_denselyDefined {φ : α → ℂ} (hφ : Measurable φ) :
 #check @unbdMulOp_domain
 #check @unbdMulOp_coeFn
 #check @unbdMulOp_denselyDefined
+#check @unbdMulOp_symmetric
 
 end UnboundedOperator
 
@@ -325,5 +348,6 @@ assert_no_sorry UnboundedOperator.unbdMulOp
 assert_no_sorry UnboundedOperator.unbdMulOp_domain
 assert_no_sorry UnboundedOperator.unbdMulOp_coeFn
 assert_no_sorry UnboundedOperator.unbdMulOp_denselyDefined
+assert_no_sorry UnboundedOperator.unbdMulOp_symmetric
 end PhysProof
 -- ============================================================
