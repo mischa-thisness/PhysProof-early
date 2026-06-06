@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 PhysProof. Released under Apache 2.0.
 
-# The unbounded multiplication operator on `L²(μ)` — domain (s621)
+# The unbounded multiplication operator on `L²(μ)` — domain + operator (s621, s628)
 
 The bounded multiplication operator (`ContinuousMultiplicationOnL2.lean`) requires an a.e.
 bound `‖φ x‖ ≤ M`. Charter Layer 1 ("finish the unbounded-operator spectral theorem") needs the
@@ -10,10 +10,12 @@ defined, on the domain
 
     D_φ = { f ∈ L²(μ) | φ · f ∈ L²(μ) }.
 
-This module begins that multi-session build with the foundational structural fact: `D_φ` is a
-`ℂ`-subspace of `L²(μ)`, and it is the *whole* space exactly in the bounded case (recovering
-`ContinuousMultiplicationOnL2`). Density, closability, self-adjointness, and the spectrum of the
-unbounded operator follow in later modules.
+This module carries that multi-session build through two stages. First (s621–s627) the
+foundational structure of the domain: `D_φ` is a `ℂ`-subspace of `L²(μ)`, the *whole* space exactly
+in the bounded case (recovering `ContinuousMultiplicationOnL2`), antitone in the symbol's magnitude,
+and — the headline — **dense**. Then (s628) the operator itself, `unbdMulOp φ`, packaged as a
+densely-defined `LinearPMap` with action `f ↦ φ · f`. Closability, self-adjointness (for real `φ`),
+and the spectrum of the unbounded operator follow in later modules.
 
 Charter Layer 1 (the unbounded-operator spectral theorem — unbounded multiplication layer).
 No axiom, no sorry.
@@ -235,6 +237,59 @@ theorem unbdMulDomain_dense {φ : α → ℂ} (hφ : Measurable φ) :
   rw [hcongr]
   exact eLpNorm_indicator_normGt_tendsto_zero hφ (Lp.memLp f)
 
+/-! ### The operator as a densely-defined `LinearPMap` -/
+
+/-- **The maximal multiplication operator `M_φ`** on `L²(μ)`, packaged as a densely-defined
+`LinearPMap`: domain `D_φ = unbdMulDomain φ` (dense by `unbdMulDomain_dense`), action `f ↦ φ · f`.
+On a member `f ∈ D_φ` the value is the `L²` class of `φ · f`, which lies in `L²` *by definition of
+membership* (`mem_unbdMulDomain`) — so, unlike the bounded `mulL2`, this construction needs no
+`Measurable`/a.e.-bounded hypothesis on `φ`: the domain itself carries the integrability witness
+`g.2`. Linearity reuses the `mulL2` recipe (`MemLp.toLp_add` / `MemLp.toLp_const_smul` + a.e.
+congruence), with the underlying `Lp` add/smul reached through `Submodule.coe_add` /
+`Submodule.coe_smul`.
+
+This is the operator whose closability, self-adjointness (for real `φ`), and spectrum
+(`σ(M_φ) = essRange φ`, now over the *unbounded* symbol) are the remaining stages of charter
+Layer 1.
+
+Charter Layer 1 — the unbounded-operator spectral theorem (the maximal multiplication operator,
+Reed-Simon I, VIII.3). No axiom, no sorry. -/
+noncomputable def unbdMulOp (φ : α → ℂ) : (Lp ℂ 2 μ) →ₗ.[ℂ] (Lp ℂ 2 μ) where
+  domain := unbdMulDomain φ
+  toFun :=
+    { toFun := fun g =>
+        (mem_unbdMulDomain.mp g.2).toLp (fun x => φ x * ((g : Lp ℂ 2 μ) : α → ℂ) x)
+      map_add' := fun g₁ g₂ => by
+        rw [← MemLp.toLp_add]
+        refine MemLp.toLp_congr _ _ ?_
+        filter_upwards [Lp.coeFn_add (g₁ : Lp ℂ 2 μ) (g₂ : Lp ℂ 2 μ)] with x hx
+        simp only [Submodule.coe_add, Pi.add_apply, hx]
+        ring
+      map_smul' := fun a g => by
+        rw [RingHom.id_apply, ← MemLp.toLp_const_smul]
+        refine MemLp.toLp_congr _ _ ?_
+        filter_upwards [Lp.coeFn_smul a (g : Lp ℂ 2 μ)] with x hx
+        simp only [Submodule.coe_smul, Pi.smul_apply, hx, smul_eq_mul]
+        ring }
+
+/-- **The domain of `M_φ` is `D_φ`** — definitional, recorded for rewriting. -/
+@[simp] lemma unbdMulOp_domain {φ : α → ℂ} :
+    (unbdMulOp (μ := μ) φ).domain = unbdMulDomain φ := rfl
+
+/-- **The action of `M_φ` on a representative** — a.e. it is pointwise multiplication by `φ`:
+`(M_φ g) =ᵐ φ · g`. The unbounded analogue of `mulL2_coeFn`; recovers the pointwise meaning of the
+operator from its `toLp` packaging. -/
+@[simp] lemma unbdMulOp_coeFn {φ : α → ℂ} (g : (unbdMulOp (μ := μ) φ).domain) :
+    (⇑((unbdMulOp φ) g) : α → ℂ) =ᵐ[μ] fun x => φ x * ((g : Lp ℂ 2 μ) : α → ℂ) x :=
+  MemLp.coeFn_toLp (mem_unbdMulDomain.mp g.2)
+
+/-- **`M_φ` is densely defined.** The headline of charter Layer 1's operator stage: the maximal
+multiplication operator has dense domain, so `f ↦ φ · f` is a *densely-defined* (in general
+unbounded) linear operator on `L²(μ)`. Immediate from `unbdMulDomain_dense`. -/
+theorem unbdMulOp_denselyDefined {φ : α → ℂ} (hφ : Measurable φ) :
+    Dense (↑(unbdMulOp (μ := μ) φ).domain : Set (Lp ℂ 2 μ)) :=
+  unbdMulDomain_dense hφ
+
 #check @unbdMulDomain
 #check @mem_unbdMulDomain
 #check @unbdMulDomain_eq_top_of_aebdd
@@ -244,6 +299,10 @@ theorem unbdMulDomain_dense {φ : α → ℂ} (hφ : Measurable φ) :
 #check @truncIndicator_tendsto
 #check @eLpNorm_indicator_normGt_tendsto_zero
 #check @unbdMulDomain_dense
+#check @unbdMulOp
+#check @unbdMulOp_domain
+#check @unbdMulOp_coeFn
+#check @unbdMulOp_denselyDefined
 
 end UnboundedOperator
 
@@ -262,5 +321,9 @@ assert_no_sorry UnboundedOperator.truncIndicator_tendsto
 assert_no_sorry UnboundedOperator.eLpNorm_indicator_normGt_tendsto_zero
 assert_no_sorry UnboundedOperator.unbdMulDomain_dense
 assert_no_sorry UnboundedOperator.unbdMulDomain_mono
+assert_no_sorry UnboundedOperator.unbdMulOp
+assert_no_sorry UnboundedOperator.unbdMulOp_domain
+assert_no_sorry UnboundedOperator.unbdMulOp_coeFn
+assert_no_sorry UnboundedOperator.unbdMulOp_denselyDefined
 end PhysProof
 -- ============================================================
