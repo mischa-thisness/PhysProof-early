@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace,Menlo,monospace">
+  <defs>
+    <linearGradient id="bg633" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a0e16"/><stop offset="1" stop-color="#0d1322"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg633)"/>
+  <text x="30" y="34" fill="#e5e7eb" font-size="17" font-weight="bold">Self-adjointness of M_&#966;: the reduction proven, the analytic core open</text>
+  <text x="30" y="68" fill="#64748b" font-size="12">session 633 (the hard half) · M_&#966; self-adjoint (real &#966;) reduced to ONE measure-theory lemma · Reed-Simon I VIII.3</text>
+
+  <!-- LEFT: the reduction chain -->
+  <text x="44" y="104" fill="#94a3b8" font-size="11">the reduction (proven)</text>
+  <text x="50" y="128" fill="#a7f3d0" font-size="11">IsSelfAdjoint M_&#966;  (real &#966;)</text>
+  <text x="60" y="146" fill="#475569" font-size="11">&#8657;</text>
+  <text x="50" y="164" fill="#a7f3d0" font-size="11">M_&#966;&#8224; = M_&#966;&#773;   (le_antisymm)</text>
+  <text x="60" y="182" fill="#475569" font-size="11">&#8657;</text>
+  <text x="50" y="200" fill="#a7f3d0" font-size="11">M_&#966;&#8224; &#8838; M_&#966;&#773;   (hard half)</text>
+  <text x="60" y="218" fill="#475569" font-size="11">&#8657;  action FREE from easy half</text>
+  <text x="50" y="238" fill="#fbbf24" font-size="11">D(M_&#966;&#8224;) &#8838; D_&#966;&#773;   (domain only)</text>
+  <text x="50" y="256" fill="#64748b" font-size="9">easy half M_&#966;&#773; &#8838; M_&#966;&#8224; : s631 &#10003;</text>
+
+  <!-- MIDDLE: the analytic crux (the truncation argument) -->
+  <text x="356" y="104" fill="#94a3b8" font-size="11">the analytic core (open)</text>
+  <text x="356" y="126" fill="#cbd5e1" font-size="10">g &#8712; D(M_&#966;&#8224;): &#8214;&#10216;g, M_&#966; x&#10217;&#8214; &#8804; C&#8214;x&#8214;</text>
+  <text x="356" y="150" fill="#cbd5e1" font-size="10">truncate  x_n = 1_&#123;&#8214;&#966;&#8214;&#8804;n&#125;&#183;&#966;&#773;&#183;g  &#8712; D_&#966;</text>
+  <text x="356" y="170" fill="#a7f3d0" font-size="10">&#8214;x_n&#8214;&#178; = &#10216;g, M_&#966; x_n&#10217; &#8804; C&#8214;x_n&#8214;</text>
+  <text x="356" y="188" fill="#a7f3d0" font-size="10">&#8658; &#8214;1_&#123;&#8214;&#966;&#8214;&#8804;n&#125;&#183;&#966;&#183;g&#8214; &#8804; C   (&#8704;n)</text>
+  <text x="356" y="206" fill="#fbbf24" font-size="10">&#8658; &#966;&#183;g &#8712; L&#178;   (MCT, n&#8594;&#8734;)</text>
+  <text x="356" y="222" fill="#64748b" font-size="9">drafted; pending &#8477;&#8805;0&#8734; rpow/MCT plumbing</text>
+  <text x="356" y="246" fill="#64748b" font-size="9">2 documented sorries (the grind, not the idea)</text>
+
+  <!-- RIGHT: status -->
+  <text x="660" y="104" fill="#94a3b8" font-size="11">status</text>
+  <text x="666" y="128" fill="#a7f3d0" font-size="10">&#10003; unbdMulOp_congr</text>
+  <text x="666" y="146" fill="#a7f3d0" font-size="10">&#10003; M_&#966;&#773; = M_&#966; (real &#966;)</text>
+  <text x="666" y="164" fill="#a7f3d0" font-size="10">&#10003; reduction &#8594; IsSelfAdjoint</text>
+  <text x="672" y="180" fill="#64748b" font-size="9">(conditional on the core)</text>
+  <text x="666" y="202" fill="#fbbf24" font-size="10">&#9633; MCT lemma (drafted)</text>
+  <text x="666" y="220" fill="#fbbf24" font-size="10">&#9633; bound-extraction crux</text>
+  <text x="666" y="248" fill="#64748b" font-size="9">open count 13 &#8594; 15 (honest)</text>
+
+  <text x="30" y="288" fill="#475569" font-size="10">reduction sorry-free + assert_no_sorry on the proven pieces · isSelfAdjoint CONDITIONAL on 2 analytic sorries · build-queue #1</text>
+</svg>
