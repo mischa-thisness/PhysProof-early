@@ -48,26 +48,52 @@ theorem eLpNorm_le_of_eLpNorm_indicator_le {f : α → ℂ} {S : ℕ → Set α}
     (hf : AEStronglyMeasurable f μ) {C : ℝ≥0∞}
     (hbound : ∀ n, eLpNorm ((S n).indicator f) 2 μ ≤ C) :
     eLpNorm f 2 μ ≤ C := by
-  sorry
-  -- DRAFTED PROOF (needs measurability-API fixes only — the maths is done):
-  -- have h2z : (2 : ℝ≥0∞) ≠ 0 := by norm_num
-  -- have h2t : (2 : ℝ≥0∞) ≠ ∞ := by norm_num
-  -- have htoReal : (2 : ℝ≥0∞).toReal = 2 := by norm_num
-  -- set h : α → ℝ≥0∞ := fun a => ‖f a‖ₑ ^ (2 : ℝ) with hh
-  -- have hh_meas : AEMeasurable h μ := <AEMeasurable (‖f·‖ₑ^(2:ℝ)) — rpow_const of hf.aemeasurable.enorm>
-  -- have hmono : Monotone fun n => (S n).indicator h :=
-  --   fun m n hmn => Set.indicator_le_indicator_of_subset (hSmono hmn) (fun a => by positivity)
-  -- have hsup : ⨆ n, (S n).indicator h = h := <iSup of indicators over univ-cover = h, pointwise>
-  -- have hI : (∫⁻ a, h a ∂μ) ≤ C ^ (2 : ℝ) := by
-  --   rw [← hsup, lintegral_iSup' (fun n => (hh_meas.indicator (hSmeas n)))
-  --        (ae_of_all μ fun a m n hmn => hmono hmn a)]
-  --   refine iSup_le fun n => ?_
-  --   -- ∫⁻ (S n).indicator h = (eLpNorm ((S n).indicator f) 2 μ)^(2:ℝ) ≤ C^2
-  --   ...   (eLpNorm_eq_lintegral_rpow_enorm_toReal + enorm_indicator_eq_indicator_enorm)
-  -- rw [eLpNorm_eq_lintegral_rpow_enorm_toReal h2z h2t, htoReal, ← hh]
-  -- calc (∫⁻ a, h a ∂μ) ^ (1 / 2 : ℝ)
-  --     ≤ (C ^ (2 : ℝ)) ^ (1 / 2 : ℝ) := ENNReal.rpow_le_rpow hI (by norm_num)
-  --   _ = C := by rw [← ENNReal.rpow_mul]; norm_num
+  have h2z : (2 : ℝ≥0∞) ≠ 0 := by norm_num
+  have h2t : (2 : ℝ≥0∞) ≠ ∞ := by norm_num
+  have htoReal : (2 : ℝ≥0∞).toReal = 2 := by norm_num
+  set h : α → ℝ≥0∞ := fun a => ‖f a‖ₑ ^ (2 : ℝ) with hh
+  have hh_meas : AEMeasurable h μ := hf.enorm.pow_const (2 : ℝ)
+  -- The truncated integrand `(S n).indicator h a` equals `‖(S n).indicator f a‖ₑ ^ 2` pointwise,
+  -- so its lintegral is `(eLpNorm ((S n).indicator f) 2 μ) ^ 2`.
+  have hindic : ∀ n, (∫⁻ a, (S n).indicator h a ∂μ)
+      = (eLpNorm ((S n).indicator f) 2 μ) ^ (2 : ℝ) := by
+    intro n
+    -- First identify the two integrands pointwise: `(S n).indicator h = ‖(S n).indicator f·‖ₑ^2`.
+    have hpt : (∫⁻ a, (S n).indicator h a ∂μ)
+        = ∫⁻ a, ‖(S n).indicator f a‖ₑ ^ (2 : ℝ) ∂μ := by
+      refine lintegral_congr (fun a => ?_)
+      by_cases ha : a ∈ S n
+      · rw [Set.indicator_of_mem ha, Set.indicator_of_mem ha, hh]
+      · rw [Set.indicator_of_notMem ha, Set.indicator_of_notMem ha, enorm_zero,
+          ENNReal.zero_rpow_of_pos (by norm_num : (0 : ℝ) < 2)]
+    rw [hpt, eLpNorm_eq_lintegral_rpow_enorm_toReal h2z h2t, htoReal]
+    rw [← ENNReal.rpow_mul]
+    norm_num
+  -- Bound each truncation integral by `C ^ 2`.
+  have hkey : ∀ n, (∫⁻ a, (S n).indicator h a ∂μ) ≤ C ^ (2 : ℝ) := fun n => by
+    rw [hindic n]; exact ENNReal.rpow_le_rpow (hbound n) (by norm_num)
+  -- The truncations increase monotonically and converge pointwise to `h`.
+  have hmono : ∀ a, Monotone fun n => (S n).indicator h a := fun a m n hmn =>
+    Set.indicator_le_indicator_of_subset (hSmono hmn) (fun _ => zero_le _) a
+  have hsup : ∀ a, ⨆ n, (S n).indicator h a = h a := by
+    intro a
+    refine le_antisymm (iSup_le fun k => ?_) ?_
+    · by_cases hk : a ∈ S k
+      · rw [Set.indicator_of_mem hk]
+      · rw [Set.indicator_of_notMem hk]; exact zero_le _
+    · obtain ⟨n, hn⟩ := Set.mem_iUnion.1 (hScover ▸ Set.mem_univ a)
+      exact le_iSup_of_le n (by rw [Set.indicator_of_mem hn])
+  -- Monotone convergence: `∫⁻ h ≤ C ^ 2`.
+  have hI : (∫⁻ a, h a ∂μ) ≤ C ^ (2 : ℝ) := by
+    have e1 : (∫⁻ a, h a ∂μ) = ∫⁻ a, ⨆ n, (S n).indicator h a ∂μ :=
+      lintegral_congr fun a => (hsup a).symm
+    rw [e1, lintegral_iSup' (fun n => hh_meas.indicator (hSmeas n))
+      (ae_of_all μ fun a => hmono a)]
+    exact iSup_le hkey
+  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal h2z h2t, htoReal, ← hh]
+  calc (∫⁻ a, h a ∂μ) ^ (1 / (2 : ℝ))
+      ≤ (C ^ (2 : ℝ)) ^ (1 / (2 : ℝ)) := ENNReal.rpow_le_rpow hI (by norm_num)
+    _ = C := by rw [← ENNReal.rpow_mul]; norm_num
 
 /-! ### The analytic core — `D(M_φ†) ⊆ D_{φ̄}` -/
 
@@ -92,7 +118,99 @@ measure-theory grind. -/
 theorem memLp_smul_of_mem_adjoint_domain {φ : α → ℂ} (hφ : Measurable φ)
     (g : Lp ℂ 2 μ) (hg : g ∈ (unbdMulOp (μ := μ) φ).adjoint.domain) :
     MemLp (fun a => φ a * (g : α → ℂ) a) 2 μ := by
-  sorry
+  -- Step 1: from `g ∈ D(M_φ†)` the functional `x ↦ ⟪g, M_φ x⟫` is continuous on `D_φ`, so it is
+  -- bounded: `‖⟪g, M_φ x⟫‖ ≤ C‖x‖` for some `C > 0` (a continuous linear functional is bounded).
+  rw [LinearPMap.mem_adjoint_domain_iff] at hg
+  obtain ⟨C, hC0, hCbound⟩ := SemilinearMapClass.bound_of_continuous
+    ((innerₛₗ ℂ (g : Lp ℂ 2 μ)).comp (unbdMulOp (μ := μ) φ).toFun) hg
+  set f : α → ℂ := fun a => φ a * (g : α → ℂ) a with hf
+  -- The increasing measurable cover `S n = {‖φ‖ ≤ n}` of `α`.
+  set S : ℕ → Set α := fun n => {a | ‖φ a‖ ≤ (n : ℝ)} with hSdef
+  have hSmeas : ∀ n, MeasurableSet (S n) := fun n => measurableSet_normLe hφ (n : ℝ)
+  have hSmono : Monotone S := by
+    intro m n hmn a ha
+    simp only [hSdef, Set.mem_setOf_eq] at ha ⊢
+    exact le_trans ha (by exact_mod_cast hmn)
+  have hScover : ⋃ n, S n = Set.univ := by
+    rw [Set.eq_univ_iff_forall]
+    intro a
+    obtain ⟨n, hn⟩ := exists_nat_ge ‖φ a‖
+    exact Set.mem_iUnion.2 ⟨n, hn⟩
+  have hfmeas : AEStronglyMeasurable f μ :=
+    hφ.aestronglyMeasurable.mul (Lp.aestronglyMeasurable g)
+  -- Step 2: the per-truncation eLpNorm bound `eLpNorm (1_{S n}·(φ·g)) 2 μ ≤ ENNReal.ofReal C`.
+  have hbound : ∀ n, eLpNorm ((S n).indicator f) 2 μ ≤ ENNReal.ofReal C := by
+    intro n
+    have hSnmeas : MeasurableSet (S n) := hSmeas n
+    -- The truncation `ψ = 1_{S n}·(φ̄·g)`, square-integrable since dominated by `n·|g|`.
+    set ψ : α → ℂ := (S n).indicator (fun a => (starRingEnd ℂ) (φ a) * (g : α → ℂ) a) with hψ
+    have hgmem : MemLp (fun a => (g : α → ℂ) a) 2 μ := Lp.memLp g
+    have hψmeas : AEStronglyMeasurable ψ μ :=
+      (AEStronglyMeasurable.indicator
+        (((Complex.continuous_conj.measurable.comp hφ).aestronglyMeasurable).mul
+          (Lp.aestronglyMeasurable g)) hSnmeas)
+    have hψmem : MemLp ψ 2 μ := by
+      refine MemLp.of_le_mul (c := (n : ℝ)) hgmem hψmeas ?_
+      filter_upwards with a
+      by_cases ha : a ∈ S n
+      · rw [hψ, Set.indicator_of_mem ha, norm_mul, Complex.norm_conj]
+        exact mul_le_mul_of_nonneg_right ha (norm_nonneg _)
+      · rw [hψ, Set.indicator_of_notMem ha, norm_zero]; positivity
+    -- Its `L²` class `x_n`.
+    set xn : Lp ℂ 2 μ := hψmem.toLp ψ with hxn
+    have hxn_coe : (xn : α → ℂ) =ᵐ[μ] ψ := hψmem.coeFn_toLp
+    have hn_le : (n : ℝ) ≤ (n : ℝ) ^ 2 := by
+      rcases Nat.eq_zero_or_pos n with h0 | h1
+      · simp [h0]
+      · have h1' : (1 : ℝ) ≤ (n : ℝ) := by exact_mod_cast h1
+        nlinarith [h1']
+    -- `x_n ∈ D_φ`: `‖φ·x_n‖ ≤ n²‖x_n‖` (on `S n`, `‖φ‖ ≤ n ≤ n²`; off it `x_n` vanishes).
+    have hxn_dom : xn ∈ unbdMulDomain (μ := μ) φ := by
+      refine mem_unbdMulDomain_of_ae_le_mul (C := (n : ℝ) ^ 2) hφ xn ?_
+      filter_upwards [hxn_coe] with a hca
+      rw [hca]
+      by_cases ha : a ∈ S n
+      · rw [hψ, Set.indicator_of_mem ha, norm_mul, norm_mul, Complex.norm_conj]
+        exact mul_le_mul_of_nonneg_right (le_trans ha hn_le) (by positivity)
+      · rw [hψ, Set.indicator_of_notMem ha, mul_zero, norm_zero, mul_zero]
+    -- The key identity: `⟪g, M_φ x_n⟫ = ⟪x_n, x_n⟫` (a.e. `conj(g)·φ·x_n = conj(x_n)·x_n`).
+    have hinner : ⟪(g : Lp ℂ 2 μ), ((unbdMulOp (μ := μ) φ) ⟨xn, hxn_dom⟩ : Lp ℂ 2 μ)⟫_ℂ
+        = ⟪xn, xn⟫_ℂ := by
+      rw [L2.inner_def, L2.inner_def]
+      refine integral_congr_ae ?_
+      filter_upwards [unbdMulOp_coeFn (φ := φ) ⟨xn, hxn_dom⟩, hxn_coe] with a hax hca
+      simp only [RCLike.inner_apply']
+      rw [hax, hca, hψ]
+      by_cases ha : a ∈ S n
+      · rw [Set.indicator_of_mem ha, map_mul, Complex.conj_conj]; ring
+      · rw [Set.indicator_of_notMem ha]; simp
+    -- The bound at `x_n`: `((innerₛₗ g).comp M_φ.toFun) x_n = ⟪g, M_φ x_n⟫`.
+    have hfun : ((innerₛₗ ℂ (g : Lp ℂ 2 μ)).comp (unbdMulOp (μ := μ) φ).toFun) ⟨xn, hxn_dom⟩
+        = ⟪(g : Lp ℂ 2 μ), ((unbdMulOp (μ := μ) φ) ⟨xn, hxn_dom⟩ : Lp ℂ 2 μ)⟫_ℂ := by
+      simp only [LinearMap.comp_apply, innerₛₗ_apply_apply, LinearPMap.toFun_eq_coe]
+    -- `‖x_n‖² = ‖⟪g, M_φ x_n⟫‖ ≤ C‖x_n‖`, so `‖x_n‖ ≤ C`.
+    have hnorm_le : ‖xn‖ ≤ C := by
+      have hb := hCbound ⟨xn, hxn_dom⟩
+      rw [hfun, hinner, inner_self_eq_norm_sq_to_K] at hb
+      rw [norm_pow, RCLike.norm_of_nonneg (norm_nonneg xn)] at hb
+      rw [Submodule.coe_norm] at hb
+      nlinarith [norm_nonneg xn, hC0.le, hb]
+    -- `eLpNorm (1_{S n}·(φ·g)) = eLpNorm x_n` (equal a.e. norms: `|φ·g| = |φ̄·g|`).
+    have heLp_eq : eLpNorm ((S n).indicator f) 2 μ = eLpNorm xn 2 μ := by
+      refine eLpNorm_congr_enorm_ae ?_
+      filter_upwards [hxn_coe] with a hca
+      rw [hca, hf, hψ]
+      by_cases ha : a ∈ S n
+      · rw [Set.indicator_of_mem ha, Set.indicator_of_mem ha,
+          enorm_mul, enorm_mul, RCLike.enorm_conj]
+      · rw [Set.indicator_of_notMem ha, Set.indicator_of_notMem ha]
+    have hxn_lt_top : eLpNorm xn 2 μ ≠ ∞ := (Lp.memLp xn).eLpNorm_lt_top.ne
+    rw [heLp_eq, ENNReal.le_ofReal_iff_toReal_le hxn_lt_top hC0.le, ← Lp.norm_def]
+    exact hnorm_le
+  -- Step 3: monotone convergence (`eLpNorm_le_of_eLpNorm_indicator_le`) gives `φ·g ∈ L²`.
+  exact ⟨hfmeas, lt_of_le_of_lt
+    (eLpNorm_le_of_eLpNorm_indicator_le hSmeas hSmono hScover hfmeas hbound)
+    ENNReal.ofReal_lt_top⟩
 
 /-! ### Assembly — `M_φ† = M_{φ̄}` and self-adjointness -/
 
@@ -162,11 +280,18 @@ end UnboundedOperator
 end PhysProof
 
 -- ============================================================
--- Sorry regression guards (s633): the structural reduction of self-adjointness is sorry-free.
--- The two analytic lemmas (eLpNorm_le_of_eLpNorm_indicator_le, memLp_smul_of_mem_adjoint_domain)
--- are documented sorries — the remaining measure-theory grind — so the downstream
--- adjoint_eq_conj / isSelfAdjoint are conditional on them (not asserted sorry-free).
+-- Sorry regression guards (s633): self-adjointness of the maximal multiplication operator is now
+-- FULLY sorry-free. The two analytic lemmas (the monotone-convergence helper
+-- `eLpNorm_le_of_eLpNorm_indicator_le` and the bound-extraction crux
+-- `memLp_smul_of_mem_adjoint_domain`) are closed, so the downstream `adjoint_le_conj`,
+-- `adjoint_eq_conj`, and `isSelfAdjoint` are now unconditional. All axiom-clean
+-- (`[propext, Classical.choice, Quot.sound]`).
 namespace PhysProof
+assert_no_sorry UnboundedOperator.eLpNorm_le_of_eLpNorm_indicator_le
+assert_no_sorry UnboundedOperator.memLp_smul_of_mem_adjoint_domain
+assert_no_sorry UnboundedOperator.unbdMulOp_adjoint_le_conj
+assert_no_sorry UnboundedOperator.unbdMulOp_adjoint_eq_conj
+assert_no_sorry UnboundedOperator.unbdMulOp_isSelfAdjoint
 assert_no_sorry UnboundedOperator.unbdMulOp_congr
 assert_no_sorry UnboundedOperator.unbdMulOp_conj_eq_self
 end PhysProof
