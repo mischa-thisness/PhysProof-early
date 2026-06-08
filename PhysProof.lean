@@ -366,6 +366,7 @@ import PhysProof.Analysis.UnboundedOperator.ContinuousMultiplicationOnL2
 import PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationOnL2
 import PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationSelfAdjoint
 import PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationSpectrum
+import PhysProof.Analysis.UnboundedOperator.PositionOperatorSpectrum
 import PhysProof.Interactive.Explore
 
 -- Run PhysProof linters across all imported modules.
