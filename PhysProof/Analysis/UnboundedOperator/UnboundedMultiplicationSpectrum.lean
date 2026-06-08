@@ -281,12 +281,29 @@ theorem unbdMulUO_spectrum [SigmaFinite μ] {φ : α → ℂ} (hφ : Measurable 
     (unbdMulUO (μ := μ) hφ).spectrum = essRange φ μ :=
   Set.Subset.antisymm (unbdMulUO_spectrum_subset hφ) (unbdMulUO_essRange_subset_spectrum hφ)
 
+/-! ### Closedness (real symbol) -/
+
+/-- **`M_φ` is a closed operator (real symbol).** For a real-valued symbol `M_φ` is self-adjoint
+(`unbdMulOp_isSelfAdjoint`), and every self-adjoint `LinearPMap` has a closed graph
+(`IsSelfAdjoint.isClosed`); the in-house `UnboundedOperator.IsClosed` is the same graph-closedness,
+transported through `ofLinearPMap_graph`. Closedness is the hypothesis the spectral decomposition
+(`spectrum_eq_union`) and the empty-residual-spectrum result need. -/
+theorem unbdMulUO_isClosed {φ : α → ℂ} (hφ : Measurable φ)
+    (hreal : ∀ᵐ x ∂μ, (starRingEnd ℂ) (φ x) = φ x) :
+    (unbdMulUO (μ := μ) hφ).IsClosed := by
+  have hcl : (unbdMulOp (μ := μ) φ).IsClosed := (unbdMulOp_isSelfAdjoint hφ hreal).isClosed
+  change _root_.IsClosed ((unbdMulUO (μ := μ) hφ).graph : Set (Lp ℂ 2 μ × Lp ℂ 2 μ))
+  rw [show (unbdMulUO (μ := μ) hφ) = ofLinearPMap (unbdMulOp φ) (unbdMulDomain_dense hφ) from rfl,
+    ofLinearPMap_graph]
+  exact hcl
+
 #check @unbdMulUO
 #check @unbdMulUO_shiftByScalar_coeFn
 #check @exists_measurableSet_subset_pos_lt_top
 #check @unbdMulUO_spectrum_subset
 #check @unbdMulUO_essRange_subset_spectrum
 #check @unbdMulUO_spectrum
+#check @unbdMulUO_isClosed
 
 end UnboundedOperator
 
@@ -305,5 +322,6 @@ assert_no_sorry UnboundedOperator.exists_measurableSet_subset_pos_lt_top
 assert_no_sorry UnboundedOperator.unbdMulUO_spectrum_subset
 assert_no_sorry UnboundedOperator.unbdMulUO_essRange_subset_spectrum
 assert_no_sorry UnboundedOperator.unbdMulUO_spectrum
+assert_no_sorry UnboundedOperator.unbdMulUO_isClosed
 end PhysProof
 -- ============================================================

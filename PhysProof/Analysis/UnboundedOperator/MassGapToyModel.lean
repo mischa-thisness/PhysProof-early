@@ -245,12 +245,19 @@ theorem gappedOperator_pointSpectrum (Δ : ℝ) :
   Set.Subset.antisymm (gappedOperator_pointSpectrum_subset_zero Δ)
     (Set.singleton_subset_iff.mpr (gappedOperator_zero_mem_pointSpectrum Δ))
 
+/-- **The gapped operator is closed.** Its symbol is real (`ofReal ∘ g`), so it is self-adjoint,
+hence closed (`unbdMulUO_isClosed`) — the hypothesis the spectral decomposition needs. -/
+theorem gappedOperator_isClosed (Δ : ℝ) : (gappedOperator Δ).IsClosed :=
+  unbdMulUO_isClosed (gapSymbol_measurable Δ)
+    (Filter.Eventually.of_forall (fun x => by simp [gapSymbol]))
+
 #check @essRange_gapSymbol
 #check @gappedOperator
 #check @gappedOperator_spectrum
 #check @gappedOperator_has_gap
 #check @gappedOperator_zero_mem_pointSpectrum
 #check @gappedOperator_pointSpectrum
+#check @gappedOperator_isClosed
 
 end UnboundedOperator
 
@@ -266,5 +273,6 @@ assert_no_sorry UnboundedOperator.gappedOperator_spectrum
 assert_no_sorry UnboundedOperator.gappedOperator_has_gap
 assert_no_sorry UnboundedOperator.gappedOperator_zero_mem_pointSpectrum
 assert_no_sorry UnboundedOperator.gappedOperator_pointSpectrum
+assert_no_sorry UnboundedOperator.gappedOperator_isClosed
 end PhysProof
 -- ============================================================

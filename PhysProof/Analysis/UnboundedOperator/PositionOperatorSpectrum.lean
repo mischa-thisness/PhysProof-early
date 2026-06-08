@@ -149,11 +149,17 @@ theorem positionOperator_pointSpectrum_empty :
       intro h; apply hzim; rw [← h]; simp
     rw [hset, measure_empty]
 
+/-- **The position operator is closed.** `Q` has a real symbol, hence is self-adjoint, hence closed
+(`unbdMulUO_isClosed`). Closedness is the hypothesis the spectral decomposition needs. -/
+theorem positionOperator_isClosed : positionOperator.IsClosed :=
+  unbdMulUO_isClosed Complex.measurable_ofReal (Filter.Eventually.of_forall (fun x => by simp))
+
 #check @essRange_ofReal_volume
 #check @positionOperator
 #check @positionOperator_spectrum
 #check @unbdMulUO_pointSpectrum_subset
 #check @positionOperator_pointSpectrum_empty
+#check @positionOperator_isClosed
 
 end UnboundedOperator
 
@@ -168,5 +174,6 @@ assert_no_sorry UnboundedOperator.essRange_ofReal_volume
 assert_no_sorry UnboundedOperator.positionOperator_spectrum
 assert_no_sorry UnboundedOperator.unbdMulUO_pointSpectrum_subset
 assert_no_sorry UnboundedOperator.positionOperator_pointSpectrum_empty
+assert_no_sorry UnboundedOperator.positionOperator_isClosed
 end PhysProof
 -- ============================================================
