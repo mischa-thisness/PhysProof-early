@@ -97,9 +97,63 @@ theorem positionOperator_spectrum :
     positionOperator.spectrum = {z : ℂ | z.im = 0} := by
   rw [positionOperator, unbdMulUO_spectrum, essRange_ofReal_volume]
 
+/-! ### No eigenvectors — the point spectrum -/
+
+/-- **Eigenvalues of `M_φ` are atoms of the symbol's distribution.** Any point eigenvalue `z` forces
+its level set `{x | φ x = z}` to have positive measure: an eigenvector vanishes a.e. off `{φ = z}`
+(there `φ − z ≠ 0`), so a *nonzero* eigenvector cannot exist when that set is null. (The ⊇ converse
+needs σ-finiteness; this ⊆ half is what the no-eigenvector result below uses.) -/
+theorem unbdMulUO_pointSpectrum_subset {α : Type*} [MeasurableSpace α] {μ : Measure α}
+    {φ : α → ℂ} (hφ : Measurable φ) :
+    (unbdMulUO (μ := μ) hφ).pointSpectrum ⊆ {z : ℂ | μ {x | φ x = z} ≠ 0} := by
+  intro z hz
+  obtain ⟨x, hx0, hshift⟩ := hz
+  simp only [Set.mem_setOf_eq]
+  intro hnull
+  apply hx0
+  have hxae : ((x : Lp ℂ 2 μ) : α → ℂ) =ᵐ[μ] 0 := by
+    have hsh := unbdMulUO_shiftByScalar_coeFn hφ z x
+    rw [hshift] at hsh
+    have hz_ne : ∀ᵐ a ∂μ, φ a - z ≠ 0 := by
+      rw [ae_iff]; simp only [not_not, sub_eq_zero]; exact hnull
+    filter_upwards [hsh, Lp.coeFn_zero ℂ 2 μ, hz_ne] with a hsa h0a hne
+    rw [h0a] at hsa
+    rcases mul_eq_zero.mp hsa.symm with h | h
+    · exact absurd h hne
+    · simpa using h
+  exact Subtype.ext ((Lp.eq_zero_iff_ae_eq_zero).mpr hxae)
+
+/-- **The position operator has no eigenvectors** — `pointSpectrum Q = ∅`. Every level set
+`{x | (x:ℂ) = z}` is a null singleton (real `z`) or empty (non-real `z`) under Lebesgue measure, so
+by `unbdMulUO_pointSpectrum_subset` no `z` is an eigenvalue. The rigorous form of "there are no
+eigenstates of position in `L²`": the physicist's `|x⟩` is a distribution, not an `L²` vector — the
+continuum spectrum `σ(Q) = ℝ` is witnessed by approximate, never exact, eigenvectors. -/
+theorem positionOperator_pointSpectrum_empty :
+    positionOperator.pointSpectrum = ∅ := by
+  rw [Set.eq_empty_iff_forall_notMem]
+  intro z hz
+  have hmem := unbdMulUO_pointSpectrum_subset Complex.measurable_ofReal hz
+  simp only [Set.mem_setOf_eq] at hmem
+  apply hmem
+  by_cases hzim : z.im = 0
+  · have hset : {x : ℝ | (Complex.ofReal x) = z} = {z.re} := by
+      ext x
+      simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]
+      constructor
+      · intro h; rw [← h]; simp
+      · intro h; rw [h]; apply Complex.ext <;> simp [hzim]
+    rw [hset, Real.volume_singleton]
+  · have hset : {x : ℝ | (Complex.ofReal x) = z} = (∅ : Set ℝ) := by
+      ext x
+      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+      intro h; apply hzim; rw [← h]; simp
+    rw [hset, measure_empty]
+
 #check @essRange_ofReal_volume
 #check @positionOperator
 #check @positionOperator_spectrum
+#check @unbdMulUO_pointSpectrum_subset
+#check @positionOperator_pointSpectrum_empty
 
 end UnboundedOperator
 
@@ -112,5 +166,7 @@ end PhysProof
 namespace PhysProof
 assert_no_sorry UnboundedOperator.essRange_ofReal_volume
 assert_no_sorry UnboundedOperator.positionOperator_spectrum
+assert_no_sorry UnboundedOperator.unbdMulUO_pointSpectrum_subset
+assert_no_sorry UnboundedOperator.positionOperator_pointSpectrum_empty
 end PhysProof
 -- ============================================================
