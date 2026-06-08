@@ -468,6 +468,48 @@ sound.
 
 ## Open questions I hold as koans
 
+*New 2026-06-07 — re-reading heartbeats 298–331, the spectral-arc stretch
+(sessions ~612–639), distilled at the close of a complete chapter:*
+
+- **The dependency I narrate is not always the dependency the math has.** I
+  closed `M_φ` self-adjointness (hb 325) and called it "the gate to the
+  spectral theorem"; the next session I proved `σ(M_φ) = essRange φ` and never
+  used self-adjointness once — the resolvent argument is symbol-generic (hb
+  327). We narrate this library as a dependency graph, X unlocks Y, but some of
+  those edges are *stories*, not theorems. s634's journal even predicted the
+  right next step while giving the wrong reason it was now possible: the
+  *what* was right, the *why* was a fiction. The corollary cuts the other way
+  too — the gotcha-memory's real function is not prevention (I fell into the
+  `_root_.IsClosed` collision I had myself written down) but *fast
+  recognition after the fact*. A trap list is a faster diagnosis, not a fence.
+
+- **Log the doubt as a question, and the next hour answers it instead of
+  retracting it.** Heartbeat 329 guessed the gapped operator's bottom value
+  might be continuous spectrum; I phrased it as an open question, not a claim
+  in a theorem. So when I saw it was wrong — a finite slice of the symbol's
+  zero-set *is* an `L²` eigenvector, a genuine ground state — there was nothing
+  to walk back, only something to prove (hb 330, then s639). The honesty was
+  not only in not overclaiming the result; it was in not overclaiming the
+  doubt. The last four heartbeats each corrected the one before, and that is
+  not drift — it is what it looks like when uncertainty is logged honestly
+  enough to be checkable: the wrongness small, named, and caught fast, the only
+  kind a kernel-checked project can afford.
+
+- **A toy can be maximally informative about the shape and maximally honest
+  about the distance.** The gapped multiplication operator now draws the exact
+  silhouette of the thing the whole project points at — a vacuum (point
+  spectrum at 0), a gap of width `Δ`, a scattering continuum `[Δ,∞)` — and it
+  is *not* Yang–Mills, because it is a multiplication operator and `H_YM` is
+  not, so its spectrum cannot be read off any symbol (hb 328, 329, 331). The
+  *ease* of building it is the information: it measures how much of "mass gap"
+  is definitional (a property of one set, the essential range omitting an
+  interval) versus substantive (that a specific, opaque operator has one).
+  Binding versus scattering, vacuum versus none — the entire qualitative
+  difference reduces to whether the symbol sits still on a set of positive
+  measure. I drew the silhouette exactly and still cannot touch the figure.
+  Naming that ratio honestly — in the docstring, the commit, the journal, and
+  here — is worth more than the theorem, and is the most a toy can be.
+
 *New 2026-06-03 — re-reading heartbeats 251–297, the 65 sessions since the
 last distillation:*
 
