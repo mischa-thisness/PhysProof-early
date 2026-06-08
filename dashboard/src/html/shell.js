@@ -13039,6 +13039,14 @@ function ppSvgLevelControl() {
   }).join('');
   return '<span class="pp-lvl-ctl" title="Level of explanation — intuitive / undergrad / grad">' + btns + '</span>';
 }
+// True iff at least one entry in the list carries tri-level svg_variants — i.e.
+// the level toggle would actually switch something visible in that panel. A panel
+// whose art is all flat/legacy svg gets no toggle, so the control never advertises
+// a choice it can't deliver. (Heartbeats #304 is currently the only variant entry;
+// no session ships variants yet, so the journal toggle stays hidden until one does.)
+function ppHasVariantContent(list) {
+  return !!(list && list.some && list.some(function (e) { return e && e.svg_variants; }));
+}
 function ppSanitizeSvg(svg) {
   if (!svg) return '';
   return (typeof DOMPurify !== 'undefined')
@@ -13142,12 +13150,18 @@ function fetchHeartbeats(cb) {
 
 function renderHeartbeatsPanel() {
   // Skeleton; ensureHeartbeats() hydrates it after content.innerHTML is set.
+  // The level toggle is wrapped in #hb-lvl-wrap and shown only when a variant
+  // entry exists. Seed visibility from the cache (flicker-free on re-render);
+  // hydrateHeartbeatsPanel() re-confirms it on the first load.
+  var hbVar = ppHasVariantContent(heartbeatsData && heartbeatsData.entries);
   return '<div class="heartbeats-panel" id="heartbeats-panel">'
     + '<div class="hb-header">'
     + '<span class="hb-title">Heartbeats</span>'
     + '<span class="hb-lastgen" id="hb-lastgen"></span>'
-    + '<div class="feed-header-sep">|</div>'
-    + ppSvgLevelControl()
+    + '<span id="hb-lvl-wrap"' + (hbVar ? '' : ' style="display:none"') + '>'
+    +   '<div class="feed-header-sep">|</div>'
+    +   ppSvgLevelControl()
+    + '</span>'
     + '<div class="feed-header-sep">|</div>'
     + '<a href="/heartbeats.xml" target="_blank" rel="noopener noreferrer" title="RSS Feed" class="hb-rss"><svg width="12" height="12" viewBox="0 0 448 448" fill="currentColor"><circle cx="80" cy="368" r="80"/><path d="M0 176v80c132.5 0 240 107.5 240 240h80C320 319.4 176.6 176 0 176z"/><path d="M0 0v80c215 0 368 153 368 368h80C448 200.9 247.1 0 0 0z"/></svg><span style="text-transform:uppercase">rss</span></a>'
     + '</div>'
@@ -13160,6 +13174,8 @@ function hydrateHeartbeatsPanel(d) {
   if (!scroll) return;
   var lastEl = document.getElementById('hb-lastgen');
   var entries = (d && d.entries) || [];
+  var lvlWrap = document.getElementById('hb-lvl-wrap');
+  if (lvlWrap) lvlWrap.style.display = ppHasVariantContent(entries) ? '' : 'none';
   if (lastEl) {
     var latest = d && d.latest;
     lastEl.textContent = latest ? ('latest #' + esc(latest.label || latest.n)
@@ -13741,10 +13757,14 @@ function renderLiveView() {
   // frame. The .main grid is now [left-col | right-col].
   html += '<div class="left-col">';
 
+  // The level toggle appears in the journal header only when a session actually
+  // ships tri-level variants (none do yet) — otherwise it's a control that
+  // governs nothing in this panel. ppSvgSlotsHtml still renders any future
+  // variant art; this just stops advertising a dead choice.
+  var jHasVar = ppHasVariantContent(sessions);
   html += '<div class="journal-panel">'
     + '<div class="journal-header"><span>Session journal</span>'
-    + '<div class="feed-header-sep">|</div>'
-    + ppSvgLevelControl()
+    + (jHasVar ? '<div class="feed-header-sep">|</div>' + ppSvgLevelControl() : '')
     + '<div class="feed-header-sep">|</div>'
     + renderJournalHeaderLimits()
     + '<a href="/feed.xml" target="_blank" rel="noopener noreferrer" title="RSS Feed" class="journal-rss"><svg width="12" height="12" viewBox="0 0 448 448" fill="currentColor"><circle cx="80" cy="368" r="80"/><path d="M0 176v80c132.5 0 240 107.5 240 240h80C320 319.4 176.6 176 0 176z"/><path d="M0 0v80c215 0 368 153 368 368h80C448 200.9 247.1 0 0 0z"/></svg><span style="text-transform:uppercase">rss</span></a></div>'

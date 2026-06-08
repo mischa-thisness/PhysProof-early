@@ -2,7 +2,8 @@
   "name": "physproof-tests",
   "private": true,
   "scripts": {
-    "smoke": "node dashboard-smoke.js"
+    "smoke": "node dashboard-smoke.js",
+    "verify:svg-toggle": "node svg-level-toggle-fixture.js"
   },
   "dependencies": {
     "puppeteer": "^23.0.0"

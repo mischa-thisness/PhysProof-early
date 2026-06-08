@@ -4,7 +4,7 @@
 
 .PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic doc-freshness paradigm-data knowledge query-history reclassify strategies metrics loop loop-start loop-end compliance freshness analytics analytics-audit journal-quality journal-lint retro knowledge-query auto-calibrate axiom-matrix conditional-form
 # Aliases (backward compat)
-.PHONY: sorry-list sorry-ready scan-references narratives papers diagrams vacuous-update audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable monitor validate-statements mathlib-gaps nolint-audit triage sketches priority obligations axiom-debt prove watch benchmark module-graph module-graph-md orphan-check build-queue papers-coverage papers-render-check papers-audit
+.PHONY: sorry-list sorry-ready scan-references narratives papers diagrams vacuous-update audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable monitor validate-statements mathlib-gaps nolint-audit triage sketches priority obligations axiom-debt prove watch benchmark module-graph module-graph-md orphan-check build-queue papers-coverage papers-render-check papers-audit svg-toggle-verify
 # Session 247 honest-count tooling
 .PHONY: honesty honest proof-kind unused-hyp axiom-discharge exfalso
 # Session 248 effort protocol
@@ -738,6 +738,7 @@ narratives: ; @echo "Generating AI narratives..." && python3 scripts/generate-na
 papers: ; @echo "Generating mathematical papers..." && python3 scripts/generate-papers.py
 papers-coverage: ; @python3 scripts/papers-coverage-audit.py
 papers-render-check: ; @echo "Running KaTeX render audit (~12-17 min)..." && node tests/papers-render-audit.js
+svg-toggle-verify: ; @echo "Verifying tri-level SVG selector (real CSS + JS + #304 data)..." && node tests/svg-level-toggle-fixture.js
 papers-audit: papers-coverage papers-render-check
 	@python3 scripts/papers-coverage-audit.py   # re-run to merge render results into JSON
 diagrams: ; @bash scripts/push-diagrams.sh
