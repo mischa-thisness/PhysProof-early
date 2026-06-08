@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace,Menlo,monospace">
+  <defs>
+    <linearGradient id="bg636" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a0e16"/><stop offset="1" stop-color="#0d1322"/>
+    </linearGradient>
+    <linearGradient id="line636" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0e7490" stop-opacity="0.15"/>
+      <stop offset="0.5" stop-color="#0891b2" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#0e7490" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg636)"/>
+
+  <text x="30" y="34" fill="#e5e7eb" font-size="17" font-weight="bold">&#963;(Q) = &#8477; &#8212; the position operator's spectrum is the whole real line</text>
+  <text x="30" y="58" fill="#64748b" font-size="11">session 636 &#183; Q = M_x on L&#178;(&#8477;) &#183; purely continuous, no eigenvectors &#183; instantiation of &#963;(M_&#966;) = essRange &#966;</text>
+
+  <!-- symbol inset: the coordinate map phi(x) = x -->
+  <text x="78" y="92" fill="#94a3b8" font-size="10">&#966;(x) = (x : &#8450;)</text>
+  <line x1="80" y1="170" x2="80" y2="104" stroke="#334155" stroke-width="1"/>
+  <line x1="80" y1="170" x2="170" y2="170" stroke="#334155" stroke-width="1"/>
+  <line x1="80" y1="170" x2="166" y2="108" stroke="#5eead4" stroke-width="1.6"/>
+
+  <!-- the real line, fully filled by the spectrum (gapless) -->
+  <rect x="230" y="139" width="600" height="14" rx="3" fill="url(#line636)"/>
+  <line x1="230" y1="146" x2="838" y2="146" stroke="#334155" stroke-width="1.4"/>
+  <polygon points="846,146 834,141 834,151" fill="#334155"/>
+  <polygon points="222,146 234,141 234,151" fill="#334155"/>
+  <text x="530" y="128" fill="#67e8f9" font-size="12" text-anchor="middle">&#963;(Q) = &#8477;   (every real value, attained on a positive-measure set)</text>
+  <text x="530" y="172" fill="#475569" font-size="10" text-anchor="middle">no gaps &#183; no eigenvectors</text>
+
+  <!-- the two essRange facts -->
+  <text x="30" y="208" fill="#a7f3d0" font-size="11">non-real z:  &#8214;(x:&#8450;) &#8722; z&#8214; &#8805; |Im z|  &#8658;  near-level-set empty  &#8658;  z &#8713; &#963;</text>
+  <text x="30" y="222" fill="#a7f3d0" font-size="11">real z:  {x | |x &#8722; z| &lt; &#949;} = (z&#8722;&#949;, z+&#949;),  length 2&#949; &gt; 0  &#8658;  z &#8712; &#963;</text>
+
+  <!-- capstone -->
+  <text x="30" y="270" fill="#fbbf24" font-size="15" font-weight="bold">&#963;(Q) = {z | z.im = 0} = &#8477;</text>
+  <text x="350" y="270" fill="#64748b" font-size="11">axiom-clean &#183; zero sorry &#183; the gapless extreme</text>
+</svg>
