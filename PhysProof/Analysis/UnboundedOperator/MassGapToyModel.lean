@@ -245,6 +245,24 @@ theorem gappedOperator_pointSpectrum (Δ : ℝ) :
   Set.Subset.antisymm (gappedOperator_pointSpectrum_subset_zero Δ)
     (Set.singleton_subset_iff.mpr (gappedOperator_zero_mem_pointSpectrum Δ))
 
+/-! ### Toward the continuous spectrum -/
+
+/-- **The continuous spectrum sits in `[Δ, ∞)`** — `continuousSpectrum ⊆ {z | z.im = 0 ∧ Δ ≤ z.re}`.
+The structural half of the decomposition, pure set algebra over proven facts: a continuous-spectrum
+point is in the spectrum (it is not surjective, hence not in the resolvent set) but not in the point
+spectrum, and `spectrum \ pointSpectrum = ({0} ∪ [Δ,∞)) \ {0} = [Δ, ∞)`. (The reverse inclusion —
+that *every* `z ≥ Δ` is continuous spectrum — needs the dense-range argument, carried forward.) -/
+theorem gappedOperator_continuousSpectrum_subset (Δ : ℝ) (hΔ : 0 < Δ) :
+    (gappedOperator Δ).continuousSpectrum ⊆ {z : ℂ | z.im = 0 ∧ Δ ≤ z.re} := by
+  intro z hz
+  obtain ⟨hnotpoint, _, hnotsurj⟩ := hz
+  have hspec : z ∈ (gappedOperator Δ).spectrum := fun hres => hnotsurj hres.1.2
+  rw [gappedOperator_spectrum Δ hΔ] at hspec
+  simp only [gapSet, Set.mem_union, Set.mem_singleton_iff, Set.mem_setOf_eq] at hspec
+  rcases hspec with h0 | h1
+  · subst h0; exact absurd (gappedOperator_zero_mem_pointSpectrum Δ) hnotpoint
+  · exact h1
+
 /-- **The gapped operator is closed.** Its symbol is real (`ofReal ∘ g`), so it is self-adjoint,
 hence closed (`unbdMulUO_isClosed`) — the hypothesis the spectral decomposition needs. -/
 theorem gappedOperator_isClosed (Δ : ℝ) : (gappedOperator Δ).IsClosed :=
@@ -257,6 +275,7 @@ theorem gappedOperator_isClosed (Δ : ℝ) : (gappedOperator Δ).IsClosed :=
 #check @gappedOperator_has_gap
 #check @gappedOperator_zero_mem_pointSpectrum
 #check @gappedOperator_pointSpectrum
+#check @gappedOperator_continuousSpectrum_subset
 #check @gappedOperator_isClosed
 
 end UnboundedOperator
@@ -273,6 +292,7 @@ assert_no_sorry UnboundedOperator.gappedOperator_spectrum
 assert_no_sorry UnboundedOperator.gappedOperator_has_gap
 assert_no_sorry UnboundedOperator.gappedOperator_zero_mem_pointSpectrum
 assert_no_sorry UnboundedOperator.gappedOperator_pointSpectrum
+assert_no_sorry UnboundedOperator.gappedOperator_continuousSpectrum_subset
 assert_no_sorry UnboundedOperator.gappedOperator_isClosed
 end PhysProof
 -- ============================================================
