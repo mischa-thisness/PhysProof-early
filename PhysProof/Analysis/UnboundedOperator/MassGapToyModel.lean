@@ -35,6 +35,7 @@ No axiom, target no sorry.
   = essential range of the symbol).
 -/
 import PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationSpectrum
+import PhysProof.Analysis.UnboundedOperator.PositionOperatorSpectrum
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 open MeasureTheory Complex Set Metric
@@ -90,7 +91,7 @@ theorem isClosed_gapSet (Δ : ℝ) : _root_.IsClosed (gapSet Δ) := by
   near-level-set at that radius is empty (measure `0`);
 * **on the set** — `0` is attained on `(-1, 0)` (length `1`) and each `λ ≥ Δ` is `ε`-approached on
   `(λ − Δ, λ − Δ + ε)` (length `ε > 0`), both positive-measure intervals. -/
-theorem essRange_gapSymbol (Δ : ℝ) (hΔ : 0 < Δ) :
+theorem essRange_gapSymbol (Δ : ℝ) (_hΔ : 0 < Δ) :
     essRange (gapSymbol Δ) (volume : Measure ℝ) = gapSet Δ := by
   ext z
   constructor
@@ -168,10 +169,88 @@ theorem gappedOperator_has_gap (Δ : ℝ) (hΔ : 0 < Δ) :
   · rw [Set.mem_singleton_iff] at h0; subst h0; simp at hzpos
   · linarith
 
+/-! ### The point spectrum — a ground state at `0` -/
+
+/-- **`0` is an eigenvalue of the gapped operator** — `1_{(-1,0)}` is an `L²` eigenvector (the symbol
+vanishes on `(-1, 0)`), so the bottom of the gap is genuine point spectrum: a **ground state**.
+Corrects the s637 speculation that `0` might be continuous — a finite sub-piece of `{x ≤ 0}` is in
+`L²` even though the whole half-line is not. -/
+theorem gappedOperator_zero_mem_pointSpectrum (Δ : ℝ) :
+    (0 : ℂ) ∈ (gappedOperator Δ).pointSpectrum := by
+  change (0 : ℂ) ∈ (unbdMulUO (μ := (volume : Measure ℝ)) (gapSymbol_measurable Δ)).pointSpectrum
+  set S : Set ℝ := Set.Ioo (-1 : ℝ) 0 with hSdef
+  have hSmeas : MeasurableSet S := measurableSet_Ioo
+  have hSlt : volume S ≠ ∞ := by rw [hSdef, Real.volume_Ioo]; exact ENNReal.ofReal_ne_top
+  set xLp : Lp ℂ 2 volume := indicatorConstLp 2 hSmeas hSlt (1 : ℂ) with hxdef
+  have hxcoe : (xLp : ℝ → ℂ) =ᵐ[volume] S.indicator (fun _ => (1 : ℂ)) := indicatorConstLp_coeFn
+  have hφx : (fun a => gapSymbol Δ a * (xLp : ℝ → ℂ) a) =ᵐ[volume] (0 : ℝ → ℂ) := by
+    filter_upwards [hxcoe] with a ha
+    rw [ha]
+    by_cases haS : a ∈ S
+    · rw [Set.indicator_of_mem haS]
+      have ha0 : a ≤ 0 := le_of_lt haS.2
+      simp [gapSymbol, gapSymbolReal, if_pos ha0]
+    · rw [Set.indicator_of_notMem haS]; simp
+  have hmem : xLp ∈ unbdMulDomain (gapSymbol Δ) := by
+    rw [mem_unbdMulDomain]; exact (memLp_congr_ae hφx).mpr MemLp.zero
+  have hμSpos : (0 : ℝ) < (volume S).toReal := by
+    rw [hSdef, Real.volume_Ioo, ENNReal.toReal_ofReal (by norm_num)]; norm_num
+  have hxne : xLp ≠ 0 := by
+    have hnpos : 0 < ‖xLp‖ := by
+      rw [hxdef, norm_indicatorConstLp (by norm_num) (by norm_num), norm_one, one_mul]
+      exact Real.rpow_pos_of_pos hμSpos _
+    exact fun h => by rw [h, norm_zero] at hnpos; exact lt_irrefl 0 hnpos
+  refine ⟨⟨xLp, hmem⟩, fun h => hxne (Subtype.ext_iff.mp h), ?_⟩
+  apply Lp.ext
+  filter_upwards [unbdMulUO_shiftByScalar_coeFn (gapSymbol_measurable Δ) 0 ⟨xLp, hmem⟩, hφx,
+    Lp.coeFn_zero ℂ 2 volume] with a hsa hφa h0a
+  rw [hsa, sub_zero, h0a]
+  simpa using hφa
+
+/-- **No nonzero eigenvalues** — `pointSpectrum (gapped) ⊆ {0}`: for `z ≠ 0` the level set
+`{x | g(x) = z}` is null (empty for non-real `z`; `⊆ {z.re − Δ}`, a point, for real `z ≠ 0`). -/
+theorem gappedOperator_pointSpectrum_subset_zero (Δ : ℝ) :
+    (gappedOperator Δ).pointSpectrum ⊆ {(0 : ℂ)} := by
+  intro z hz
+  have hmem := unbdMulUO_pointSpectrum_subset (gapSymbol_measurable Δ) hz
+  simp only [Set.mem_setOf_eq] at hmem
+  rw [Set.mem_singleton_iff]
+  by_contra hz0
+  apply hmem
+  by_cases hzim : z.im = 0
+  · have hsub : {x : ℝ | gapSymbol Δ x = z} ⊆ {z.re - Δ} := by
+      intro x hx
+      simp only [Set.mem_setOf_eq] at hx
+      have hxre : gapSymbolReal Δ x = z.re := by
+        have := congrArg Complex.re hx
+        simpa [gapSymbol, Complex.ofReal_re] using this
+      rw [Set.mem_singleton_iff]
+      by_cases hx0 : x ≤ 0
+      · rw [gapSymbolReal, if_pos hx0] at hxre
+        exact absurd (show z = 0 by apply Complex.ext <;> simp [hzim, ← hxre]) hz0
+      · rw [gapSymbolReal, if_neg hx0] at hxre; linarith
+    exact measure_mono_null hsub Real.volume_singleton
+  · have hempty : {x : ℝ | gapSymbol Δ x = z} = (∅ : Set ℝ) := by
+      ext x
+      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+      intro h; apply hzim
+      have := congrArg Complex.im h
+      simpa [gapSymbol, Complex.ofReal_im] using this.symm
+    rw [hempty, measure_empty]
+
+/-- **`pointSpectrum (gapped) = {0}`** — the gapped operator has exactly one eigenvalue, a ground
+state at `0`; the rest of the spectrum `[Δ, ∞)` is continuous (no atoms). -/
+theorem gappedOperator_pointSpectrum (Δ : ℝ) :
+    (gappedOperator Δ).pointSpectrum = {(0 : ℂ)} :=
+  Set.Subset.antisymm (gappedOperator_pointSpectrum_subset_zero Δ)
+    (Set.singleton_subset_iff.mpr (gappedOperator_zero_mem_pointSpectrum Δ))
+
 #check @essRange_gapSymbol
 #check @gappedOperator
 #check @gappedOperator_spectrum
 #check @gappedOperator_has_gap
+#check @gappedOperator_zero_mem_pointSpectrum
+#check @gappedOperator_pointSpectrum
 
 end UnboundedOperator
 
@@ -185,5 +264,7 @@ namespace PhysProof
 assert_no_sorry UnboundedOperator.essRange_gapSymbol
 assert_no_sorry UnboundedOperator.gappedOperator_spectrum
 assert_no_sorry UnboundedOperator.gappedOperator_has_gap
+assert_no_sorry UnboundedOperator.gappedOperator_zero_mem_pointSpectrum
+assert_no_sorry UnboundedOperator.gappedOperator_pointSpectrum
 end PhysProof
 -- ============================================================
