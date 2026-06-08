@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="ui-monospace,Menlo,monospace">
+  <defs>
+    <linearGradient id="bg640" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a0e16"/><stop offset="1" stop-color="#0d1322"/>
+    </linearGradient>
+    <linearGradient id="full640" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0e7490" stop-opacity="0.15"/>
+      <stop offset="0.5" stop-color="#0891b2" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#0e7490" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="ray640" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0891b2" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#0e7490" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg640)"/>
+
+  <text x="30" y="34" fill="#e5e7eb" font-size="16" font-weight="bold">The M_&#966; spectral chapter, complete (s635&#8211;639): one theorem, two extremes</text>
+  <text x="30" y="56" fill="#64748b" font-size="11">session 640 &#183; housekeeping &#183; 5 theorems, axiom-clean &#183; spectrum = essential range; everything else reads off the symbol</text>
+
+  <!-- the general theorem -->
+  <text x="450" y="86" fill="#67e8f9" font-size="13" text-anchor="middle">&#963;(M_&#966;) = essRange &#966;     (the general theorem, s635)</text>
+
+  <!-- Q: gapless, purely continuous -->
+  <text x="30" y="118" fill="#94a3b8" font-size="10">Q (position):</text>
+  <rect x="150" y="120" width="680" height="11" rx="3" fill="url(#full640)"/>
+  <line x1="150" y1="125.5" x2="830" y2="125.5" stroke="#334155" stroke-width="1.2"/>
+  <text x="30" y="150" fill="#a7f3d0" font-size="11">&#963;(Q) = &#8477;,   pointSpectrum = &#8709;   &#8212;   pure scattering, no eigenvectors (s636, s638)</text>
+
+  <!-- gapped: ground state + gap + continuum -->
+  <text x="30" y="186" fill="#94a3b8" font-size="10">gapped:</text>
+  <circle cx="180" cy="192" r="5" fill="#fbbf24"/>
+  <line x1="186" y1="192" x2="338" y2="192" stroke="#475569" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="344" y="186.5" width="486" height="11" rx="3" fill="url(#ray640)"/>
+  <text x="30" y="216" fill="#a7f3d0" font-size="11">&#963; = {0} &#8746; [&#916;,&#8734;),   pointSpectrum = {0}   &#8212;   ground state + gap &#916; + continuum (s637, s639)</text>
+
+  <!-- capstone -->
+  <text x="30" y="258" fill="#fbbf24" font-size="14" font-weight="bold">binding vs scattering = whether the symbol sits on a positive-measure set</text>
+  <text x="30" y="274" fill="#64748b" font-size="10">the gapped operator draws the vacuum+gap+continuum silhouette exactly &#183; and is honestly not H_YM</text>
+</svg>
