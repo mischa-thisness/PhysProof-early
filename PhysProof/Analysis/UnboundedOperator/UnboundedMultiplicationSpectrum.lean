@@ -297,6 +297,25 @@ theorem unbdMulUO_isClosed {φ : α → ℂ} (hφ : Measurable φ)
     ofLinearPMap_graph]
   exact hcl
 
+/-! ### Self-adjointness in the in-house `UnboundedOperator` sense (real symbol) -/
+
+/-- **`M_φ` is self-adjoint in the in-house `PhysProof.UnboundedOperator.IsSelfAdjoint` sense (real
+symbol).** The reusable bridge: `unbdMulOp_isSelfAdjoint` proves self-adjointness of the maximal
+multiplication operator *as a Mathlib `LinearPMap`* (`M_φ† = M_φ`); the generic
+`ofLinearPMap_isSelfAdjoint` (Closure.lean) transports it across the convention gap to the in-house
+predicate — domain set-equality between the Riesz-witness `adjointDomain` and Mathlib's
+continuity-based `f†.domain`, plus adjoint-action agreement, neither of which is `rfl`. This is the
+in-house self-adjointness `σ`-theory wants: it feeds `residualSpectrum_empty_of_isSelfAdjoint`,
+`spectrum_real`, and `spectrum_eq_union` (all of `Spectrum.lean`). The canonical unbounded
+self-adjoint operator, now packaged where the in-house spectral decomposition can consume it. -/
+theorem unbdMulUO_isSelfAdjoint {φ : α → ℂ} (hφ : Measurable φ)
+    (hreal : ∀ᵐ x ∂μ, (starRingEnd ℂ) (φ x) = φ x) :
+    (unbdMulUO (μ := μ) hφ).IsSelfAdjoint := by
+  have h := ofLinearPMap_isSelfAdjoint (f := unbdMulOp (μ := μ) φ)
+    (unbdMulDomain_dense hφ) (unbdMulOp_isSelfAdjoint hφ hreal)
+  exact h
+
+#check @unbdMulUO_isSelfAdjoint
 #check @unbdMulUO
 #check @unbdMulUO_shiftByScalar_coeFn
 #check @exists_measurableSet_subset_pos_lt_top
@@ -323,5 +342,6 @@ assert_no_sorry UnboundedOperator.unbdMulUO_spectrum_subset
 assert_no_sorry UnboundedOperator.unbdMulUO_essRange_subset_spectrum
 assert_no_sorry UnboundedOperator.unbdMulUO_spectrum
 assert_no_sorry UnboundedOperator.unbdMulUO_isClosed
+assert_no_sorry UnboundedOperator.unbdMulUO_isSelfAdjoint
 end PhysProof
 -- ============================================================

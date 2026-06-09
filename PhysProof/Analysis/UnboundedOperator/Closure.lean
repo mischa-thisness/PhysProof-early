@@ -32,6 +32,7 @@ closure of `T`'s graph), `closure_isClosed` (`T̄` is a closed operator), and
 import PhysProof.Analysis.UnboundedOperator.Basic
 import PhysProof.Analysis.UnboundedOperator.Adjoint
 import Mathlib.LinearAlgebra.LinearPMap
+import Mathlib.Analysis.InnerProductSpace.LinearPMap
 import Mathlib.Topology.Algebra.Module.Basic
 
 namespace PhysProof
@@ -66,6 +67,74 @@ lemma ofLinearPMap_graph (f : H →ₗ.[ℂ] H) (hd : Dense (f.domain : Set H)) 
     exact ⟨x, congrArg Prod.fst hx, congrArg Prod.snd hx⟩
   · rintro ⟨y, hy1, hy2⟩
     exact ⟨y, Prod.ext hy1 hy2⟩
+
+/-! ### Bridge: in-house self-adjointness from Mathlib `LinearPMap` self-adjointness -/
+
+/-- **The in-house adjoint domain of `ofLinearPMap f` is Mathlib's `f†.domain`.** The two
+characterisations agree as *sets* in `H`: the in-house `adjointDomain` (Riesz-witness form
+`∃ z, ∀ x, ⟪y, f x⟫ = ⟪z, x⟫`) and Mathlib's `f.adjoint.domain` (continuity of `x ↦ ⟪y, f x⟫`).
+
+The conventions match without a conjugation flip: the in-house witness `z` (with `⟪y, f x⟫ = ⟪z, x⟫`)
+is precisely the `w` of `LinearPMap.mem_adjoint_domain_of_exists`, and the formal-adjoint identity
+`⟪f† y, x⟫ = ⟪y, f x⟫` (`adjoint_isFormalAdjoint`) supplies the witness in the reverse direction. -/
+lemma ofLinearPMap_adjointDomain_eq (f : H →ₗ.[ℂ] H) (hd : Dense (f.domain : Set H)) :
+    ((ofLinearPMap f hd).adjointDomain : Set H) = (f.adjoint.domain : Set H) := by
+  ext y
+  simp only [SetLike.mem_coe]
+  constructor
+  · rintro ⟨z, hz⟩
+    exact LinearPMap.mem_adjoint_domain_of_exists y ⟨z, fun x => (hz x).symm⟩
+  · intro hy
+    exact ⟨f.adjoint ⟨y, hy⟩, fun x => (LinearPMap.adjoint_isFormalAdjoint hd ⟨y, hy⟩ x).symm⟩
+
+/-- **The in-house adjoint value of `ofLinearPMap f` agrees with Mathlib's `f† y`.** For
+`y ∈ D(f†)`, the `Classical.choose` witness of in-house adjoint-domain membership (the in-house
+adjoint action) equals `f.adjoint y`. Pinned by density (`domain_dense.eq_of_inner_left`) against
+the formal-adjoint identity. -/
+lemma ofLinearPMap_adjoint_choose_eq (f : H →ₗ.[ℂ] H) (hd : Dense (f.domain : Set H)) (y : H)
+    (hy : y ∈ (ofLinearPMap f hd).adjointDomain) (hy' : y ∈ f.adjoint.domain) :
+    (⟨y, hy⟩ : (ofLinearPMap f hd).adjointDomain).property.choose = f.adjoint ⟨y, hy'⟩ := by
+  apply hd.eq_of_inner_left ℂ
+  intro v hv
+  have hspec := (⟨y, hy⟩ : (ofLinearPMap f hd).adjointDomain).property.choose_spec
+    (⟨v, hv⟩ : (ofLinearPMap f hd).domain)
+  have hfa := LinearPMap.adjoint_isFormalAdjoint hd ⟨y, hy'⟩ ⟨v, hv⟩
+  rw [← hspec, hfa]
+  rfl
+
+/-- **Generic bridge: in-house self-adjointness from Mathlib `LinearPMap` self-adjointness.** If a
+densely-defined Mathlib `LinearPMap` `f` is self-adjoint in the star-algebra sense (`f† = f`), then
+the `UnboundedOperator` `ofLinearPMap f hd` is self-adjoint in the in-house
+`PhysProof.UnboundedOperator.IsSelfAdjoint` sense (domain set-equality + adjoint-action agreement).
+
+This is **not** a `rfl`: it re-derives the in-house Riesz-witness characterisation across the gap to
+Mathlib's continuity-based `adjointDomain`, via `ofLinearPMap_adjointDomain_eq` for the domains and
+the formal-adjoint identity for the action. The specialisation to the maximal multiplication operator
+(`unbdMulUO_isSelfAdjoint`) is the intended consumer; the lemma is stated generically for reuse by
+any in-house `UnboundedOperator` built through `ofLinearPMap`. -/
+theorem ofLinearPMap_isSelfAdjoint {f : H →ₗ.[ℂ] H} (hd : Dense (f.domain : Set H))
+    (hsa : _root_.IsSelfAdjoint f) : (ofLinearPMap f hd).IsSelfAdjoint := by
+  rw [LinearPMap.isSelfAdjoint_def] at hsa
+  have hdomeq : f.adjoint.domain = f.domain := congrArg LinearPMap.domain hsa
+  refine ⟨?_, ?_⟩
+  · -- Domain set-equality: D(ofLinearPMap f) = D(f†) = D(f) = D(ofLinearPMap f).
+    rw [ofLinearPMap_adjointDomain_eq f hd, hdomeq]
+    rfl
+  · -- Adjoint-action agreement: the in-house choose equals `f.toFun x`.
+    intro x hmem
+    apply hd.eq_of_inner_left ℂ
+    intro v hv
+    have hspec := (⟨↑x, hmem⟩ : (ofLinearPMap f hd).adjointDomain).property.choose_spec
+      (⟨v, hv⟩ : (ofLinearPMap f hd).domain)
+    have hxfd : (↑x : H) ∈ f.adjoint.domain := by rw [hdomeq]; exact x.property
+    have hfa := LinearPMap.adjoint_isFormalAdjoint hd ⟨↑x, hxfd⟩ ⟨v, hv⟩
+    have hval : f.adjoint ⟨↑x, hxfd⟩ = f.toFun x := by
+      rw [(LinearPMap.ext_iff.mp hsa).2 (x := (↑x : H)) (hf := hxfd) (hg := x.property),
+        LinearPMap.toFun_eq_coe]
+      congr
+    rw [← hspec]
+    show @inner ℂ H _ (↑x : H) (f.toFun ⟨v, hv⟩) = @inner ℂ H _ (f.toFun x) (↑v)
+    rw [LinearPMap.toFun_eq_coe, ← hfa, hval]
 
 /-! ### Single-valuedness of the closed graph, from closability -/
 
@@ -212,6 +281,10 @@ theorem isEssSelfAdjoint_iff_closure_isSelfAdjoint {T : UnboundedOperator H}
     (hT : T.IsClosable) : T.IsEssSelfAdjoint ↔ (closure T).IsSelfAdjoint :=
   ⟨isSelfAdjoint_closure_of_isEssSelfAdjoint, isEssSelfAdjoint_of_closure_isSelfAdjoint hT⟩
 
+#check @ofLinearPMap_adjointDomain_eq
+#check @ofLinearPMap_adjoint_choose_eq
+#check @ofLinearPMap_isSelfAdjoint
+
 end UnboundedOperator
 
 end PhysProof
@@ -222,6 +295,9 @@ end PhysProof
 namespace PhysProof
 assert_no_sorry UnboundedOperator.ofLinearPMap
 assert_no_sorry UnboundedOperator.ofLinearPMap_graph
+assert_no_sorry UnboundedOperator.ofLinearPMap_adjointDomain_eq
+assert_no_sorry UnboundedOperator.ofLinearPMap_adjoint_choose_eq
+assert_no_sorry UnboundedOperator.ofLinearPMap_isSelfAdjoint
 assert_no_sorry UnboundedOperator.isClosable_single_valued
 assert_no_sorry UnboundedOperator.closure_domain_dense
 assert_no_sorry UnboundedOperator.closure

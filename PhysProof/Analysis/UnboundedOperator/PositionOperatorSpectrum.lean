@@ -154,12 +154,42 @@ theorem positionOperator_pointSpectrum_empty :
 theorem positionOperator_isClosed : positionOperator.IsClosed :=
   unbdMulUO_isClosed Complex.measurable_ofReal (Filter.Eventually.of_forall (fun x => by simp))
 
+/-! ### Self-adjointness and the purely-continuous spectrum -/
+
+/-- **The position operator is self-adjoint** in the in-house
+`PhysProof.UnboundedOperator.IsSelfAdjoint` sense. The coordinate symbol `φ = Complex.ofReal` is
+real (`conj (x:ℂ) = (x:ℂ)` everywhere), so `unbdMulUO_isSelfAdjoint` applies. `Q = Q†`: the
+canonical unbounded self-adjoint observable. -/
+theorem positionOperator_isSelfAdjoint : positionOperator.IsSelfAdjoint :=
+  unbdMulUO_isSelfAdjoint Complex.measurable_ofReal
+    (Filter.Eventually.of_forall (fun x => by simp))
+
+/-- **The position operator has purely continuous spectrum, equal to all of ℝ** —
+`σ_c(Q) = {z | z.im = 0}`. The spectrum decomposes (`spectrum_eq_union`, on the closed `Q`) as
+`σ = σₚ ∪ σ_c ∪ σ_r`; the point spectrum is empty (`positionOperator_pointSpectrum_empty`, no
+eigenvectors under Lebesgue measure) and the residual spectrum is empty
+(`residualSpectrum_empty_of_isSelfAdjoint`, `Q` self-adjoint), so the *entire* spectrum
+`σ(Q) = ℝ` (`positionOperator_spectrum`) is continuous. This is the precise sense of "the position
+operator has continuous spectrum": every real number is a spectral value, witnessed by approximate
+(never exact) eigenvectors — the physicist's `|x⟩` lives in the continuous spectrum, not the point
+spectrum. -/
+theorem positionOperator_continuousSpectrum :
+    positionOperator.continuousSpectrum = {z : ℂ | z.im = 0} := by
+  have hres : positionOperator.residualSpectrum = ∅ :=
+    residualSpectrum_empty_of_isSelfAdjoint positionOperator_isSelfAdjoint
+  have hunion := spectrum_eq_union (T := positionOperator) positionOperator_isClosed
+  rw [positionOperator_pointSpectrum_empty, hres, positionOperator_spectrum] at hunion
+  simp only [Set.union_empty, Set.empty_union] at hunion
+  exact hunion.symm
+
 #check @essRange_ofReal_volume
 #check @positionOperator
 #check @positionOperator_spectrum
 #check @unbdMulUO_pointSpectrum_subset
 #check @positionOperator_pointSpectrum_empty
 #check @positionOperator_isClosed
+#check @positionOperator_isSelfAdjoint
+#check @positionOperator_continuousSpectrum
 
 end UnboundedOperator
 
@@ -175,5 +205,7 @@ assert_no_sorry UnboundedOperator.positionOperator_spectrum
 assert_no_sorry UnboundedOperator.unbdMulUO_pointSpectrum_subset
 assert_no_sorry UnboundedOperator.positionOperator_pointSpectrum_empty
 assert_no_sorry UnboundedOperator.positionOperator_isClosed
+assert_no_sorry UnboundedOperator.positionOperator_isSelfAdjoint
+assert_no_sorry UnboundedOperator.positionOperator_continuousSpectrum
 end PhysProof
 -- ============================================================
