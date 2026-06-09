@@ -1,11 +1,11 @@
 {
-  "generated": "2026-06-08T21:42:45.325400",
+  "generated": "2026-06-08T22:51:21.743047",
   "stats": {
-    "total": 13,
-    "total_sorry_tokens": 13,
+    "total": 16,
+    "total_sorry_tokens": 16,
     "done": 814,
     "vacuous": 1,
-    "ready": 8,
+    "ready": 11,
     "blocked": 0,
     "stuck": 5,
     "in_progress": 0,
@@ -71,9 +71,9 @@
         "done_tokens": 38
       },
       "10": {
-        "open": 5,
+        "open": 8,
         "done": 13,
-        "open_tokens": 5,
+        "open_tokens": 8,
         "done_tokens": 13
       },
       "11": {
@@ -13691,6 +13691,126 @@
       "tags": [
         "honest-open-gap",
         "chiang-reply",
+        "paper-admission",
+        "permanent-by-design"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+      "line": 335,
+      "name": "theorem compression_is_not_understanding",
+      "kind": "theorem",
+      "decl_name": "compression_is_not_understanding",
+      "status": "stuck",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "algorithmic_probability",
+        "cross_entropy_kl",
+        "kolmogorov_complexity",
+        "shannon_entropy",
+        "source_coding"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-open-gap",
+        "compression-intelligence",
+        "paper-admission",
+        "permanent-by-design"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+      "line": 354,
+      "name": "theorem optimal_compressor_unrealizable",
+      "kind": "theorem",
+      "decl_name": "optimal_compressor_unrealizable",
+      "status": "stuck",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "algorithmic_probability",
+        "cross_entropy_kl",
+        "kolmogorov_complexity",
+        "shannon_entropy",
+        "source_coding"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-open-gap",
+        "compression-intelligence",
+        "paper-admission",
+        "permanent-by-design"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+      "line": 373,
+      "name": "theorem loss_minimization_is_not_agency",
+      "kind": "theorem",
+      "decl_name": "loss_minimization_is_not_agency",
+      "status": "stuck",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "algorithmic_probability",
+        "cross_entropy_kl",
+        "kolmogorov_complexity",
+        "shannon_entropy",
+        "source_coding"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "honest-open-gap",
+        "compression-intelligence",
         "paper-admission",
         "permanent-by-design"
       ],
@@ -38176,6 +38296,151 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+      "id": "cross_entropy_kl",
+      "label": "Cross-Entropy & KL Divergence",
+      "phase": 9,
+      "difficulty": "medium",
+      "blocks": [
+        "source_coding"
+      ],
+      "blockedBy": [
+        "shannon_entropy"
+      ],
+      "domain": "information_theory",
+      "witness_level": "intended",
+      "desc": "Discrete cross-entropy H(p,q) and KL divergence D_KL(p\u2016q), with the Gibbs inequality D_KL \u2265 0 (hence H(p) \u2264 H(p,q)) proved from Real.log_le_sub_one_of_pos. Mathlib's KL is measure-theoretic only \u2014 this is the finite/Fintype layer, built fresh.",
+      "relevance": "The mathematical heart of \"the LLM pre-training loss is cross-entropy, and its floor is the true entropy.\" Gibbs (D_KL \u2265 0) is what makes cross-entropy \u2265 entropy, with equality iff the model matches the data. Anchors \u00a73 of the Compression-Is-Intelligence paper.",
+      "diffRationale": "Medium. The Gibbs core is the standard log x \u2264 x-1 argument summed over the alphabet (\u224825 lines), handling the p=0 support edge cleanly. Zero axioms, zero sorry.",
+      "ref": "Cover & Thomas, Elements of Information Theory (2006); Gibbs' inequality; 3Blue1Brown, \"Reinventing Entropy\" (2026)",
+      "url": "https://en.wikipedia.org/wiki/Gibbs%27_inequality",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-06-08",
+      "links": [
+        {
+          "title": "Gibbs' inequality (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Gibbs%27_inequality",
+          "type": "wiki"
+        },
+        {
+          "title": "Kullback\u2013Leibler divergence (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Kullback%E2%80%93Leibler_divergence",
+          "type": "wiki"
+        },
+        {
+          "title": "Compression Is Intelligence, Compiled (paper)",
+          "url": "https://physproof.thisness.us/compression-intelligence",
+          "type": "paper"
+        },
+        {
+          "title": "3Blue1Brown, Reinventing Entropy (video)",
+          "url": "https://www.youtube.com/watch?v=l6DKRf-fAAM",
+          "type": "video"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
+      "id": "shannon_entropy",
+      "label": "Shannon Entropy",
+      "phase": 9,
+      "difficulty": "medium",
+      "blocks": [
+        "cross_entropy_kl",
+        "source_coding"
+      ],
+      "blockedBy": [],
+      "domain": "information_theory",
+      "witness_level": "intended",
+      "desc": "Classical Shannon entropy H = -\u03a3 p log p as expected surprisal; bounds 0 \u2264 H \u2264 log n (uniform maximizes). In-house on Mathlib's Real.negMulLog (the project had only quantum entropy before).",
+      "relevance": "The classical-information layer the project lacked. Motivated by 3Blue1Brown's \"Reinventing Entropy\"; feeds the source-coding theorem and anchors the \"Compression Is Intelligence, Compiled\" paper.",
+      "diffRationale": "Medium. H_le_log_card is a genuine Jensen argument (concaveOn_negMulLog + le_map_sum, uniform weights). Zero axioms, zero sorry.",
+      "ref": "Shannon, Bell Syst. Tech. J. 27 (1948); 3Blue1Brown, \"Reinventing Entropy\" (2026)",
+      "url": "https://en.wikipedia.org/wiki/Entropy_(information_theory)",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-06-08",
+      "links": [
+        {
+          "title": "Entropy (information theory) (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Entropy_(information_theory)",
+          "type": "wiki"
+        },
+        {
+          "title": "Shannon 1948",
+          "url": "https://doi.org/10.1002/j.1538-7305.1948.tb01338.x",
+          "type": "paper"
+        },
+        {
+          "title": "Compression Is Intelligence, Compiled (paper)",
+          "url": "https://physproof.thisness.us/compression-intelligence",
+          "type": "paper"
+        },
+        {
+          "title": "3Blue1Brown, Reinventing Entropy (video)",
+          "url": "https://www.youtube.com/watch?v=l6DKRf-fAAM",
+          "type": "video"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
+      "id": "source_coding",
+      "label": "Noiseless Source-Coding Theorem",
+      "phase": 9,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "shannon_entropy",
+        "cross_entropy_kl"
+      ],
+      "domain": "information_theory",
+      "witness_level": "intended",
+      "desc": "Shannon's noiseless source-coding theorem in bits \u2014 H \u2264 L < H+1. The achievability half is genuine and constructive: the Shannon code \u2113\u1d62 = \u2308-log\u2082 p\u1d62\u2309 is Kraft-admissible and brackets the entropy. The general converse (no admissible code beats H) is proved from the in-house discrete Gibbs inequality.",
+      "relevance": "The keystone the 3Blue1Brown video builds to. \"Entropy is the minimum bits per symbol; no code beats it and you can get arbitrarily close.\" Reuses the project's Kraft inequality and the new Gibbs inequality. Anchors \u00a72 of the Compression-Is-Intelligence paper.",
+      "diffRationale": "Hard. The Shannon-code Kraft-admissibility needs rpow/ceil manipulation ((1/2)^\u2308-log\u2082 p\u2309 \u2264 p); the converse builds a sub-distribution from the code lengths and invokes klDivD_nonneg. Zero axioms, zero sorry.",
+      "ref": "Shannon, Bell Syst. Tech. J. 27 (1948), \u00a71.9 (noiseless coding theorem); 3Blue1Brown, \"Reinventing Entropy\" (2026)",
+      "url": "https://en.wikipedia.org/wiki/Shannon%27s_source_coding_theorem",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-06-08",
+      "links": [
+        {
+          "title": "Shannon's source coding theorem (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Shannon%27s_source_coding_theorem",
+          "type": "wiki"
+        },
+        {
+          "title": "Shannon\u2013Fano coding (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Shannon%E2%80%93Fano_coding",
+          "type": "wiki"
+        },
+        {
+          "title": "Compression Is Intelligence, Compiled (paper)",
+          "url": "https://physproof.thisness.us/compression-intelligence",
+          "type": "paper"
+        },
+        {
+          "title": "3Blue1Brown, Reinventing Entropy (video)",
+          "url": "https://www.youtube.com/watch?v=l6DKRf-fAAM",
+          "type": "video"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
       "id": "margolus_levitin_foundations",
       "label": "Margolus-Levitin Bound (Structural)",
@@ -38983,6 +39248,52 @@
       "axiom_count": 0,
       "status": "stuck",
       "sorry_count": 2
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+      "id": "compression_intelligence",
+      "label": "Compression Is Intelligence (entropy thesis audit)",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "shannon_entropy",
+        "cross_entropy_kl",
+        "source_coding",
+        "kolmogorov_complexity",
+        "algorithmic_probability"
+      ],
+      "witness_level": "intended",
+      "domain": "information_theory",
+      "desc": "3Blue1Brown's \"Reinventing Entropy | Compression & Intelligence\" compiled into a machine-checkable register-sort of eight claims into five dispositions. Four classical claims (entropy = expected surprisal, source-coding limit, Kraft\u2013McMillan, cross-entropy \u2265 entropy) are provenInHouse, citing the new InformationTheory/ theorems; the LLM-loss identity is a true-identity-with-modeling-claim; \"compression is intelligence\" is a statedCorrespondence (tautology of construction); scaling-to-the-entropy-floor is empiricallyCorrelated (Del\u00e9tang 2023, Huang 2024); the optimal-compressor ideal is a permanentGap citing K_not_computable. Three permanent honest-gap sorrys (compression\u2260understanding, optimal-compressor-unrealizable, loss-minimization\u21cfagency).",
+      "relevance": "Threads \"compression is intelligence\" into the It-from-Bit / algorithmic-probability arc. UNLIKE the Chiang reply (mostly concessions), this companion is high-proven-content: four of the video's load-bearing claims become genuine in-house theorems. The philosophical slogan is honestly sorted as correspondence-plus-gaps; the most honest part of the module is its three permanent sorrys, not its green theorems.",
+      "diffRationale": "Inductive EntropyClaim (8) + ClaimDisposition (5) + classifier + 8 rfl-exhibits citing genuine theorems + omnibus distribution (by decide) + 3 permanent honest-gap sorrys. Zero axioms; three permanent sorrys by design.",
+      "ref": "Shannon, Bell Syst. Tech. J. 27 (1948); Kraft (1949); McMillan (1956); Solomonoff (1964); Hutter, Universal AI (2005); Del\u00e9tang et al. (2023); Huang et al. (2024); 3Blue1Brown, \"Reinventing Entropy\" (2026)",
+      "url": "https://physproof.thisness.us/compression-intelligence",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-06-08",
+      "links": [
+        {
+          "title": "Compression Is Intelligence, Compiled (paper)",
+          "url": "https://physproof.thisness.us/compression-intelligence",
+          "type": "paper"
+        },
+        {
+          "title": "3Blue1Brown, Reinventing Entropy (video)",
+          "url": "https://www.youtube.com/watch?v=l6DKRf-fAAM",
+          "type": "video"
+        },
+        {
+          "title": "Algorithmic Probability (Solomonoff prior)",
+          "url": "https://physproof.thisness.us/",
+          "type": "node"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "ready",
+      "sorry_count": 3
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
