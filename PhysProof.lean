@@ -265,6 +265,7 @@ import PhysProof.Foundations.Metatheory.RevElephantTaxonomy
 import PhysProof.Foundations.Metatheory.AwarenessRevElephantBridge
 import PhysProof.Foundations.Metatheory.SheafOfSorries
 import PhysProof.Foundations.Metatheory.ChiangTest
+import PhysProof.Foundations.Metatheory.CompressionIntelligence
 
 -- Foundations: Wheeler — "The Universe as a Computer" (Phase 10 — 48 metaphors)
 import PhysProof.Wheeler.Basic
