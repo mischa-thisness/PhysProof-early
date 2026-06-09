@@ -1,0 +1,327 @@
+% Bibliography for "Compression Is Intelligence, Compiled"
+% A PhysProof companion paper replying to 3Blue1Brown's
+% "Reinventing Entropy | Compression & Intelligence".
+%
+% All DOIs / arXiv ids / page numbers below were verified against
+% Crossref, publisher pages, or arXiv abstracts during compilation
+% (2026-06-08). Fields that could not be verified are omitted rather
+% than guessed. See the accompanying provenance table for confidence
+% levels and the per-entry claim each reference grounds.
+
+% ======================================================================
+% CORE
+% ======================================================================
+
+% Claim: defines H = -sum p log p and the noiseless source-coding theorem
+% (entropy is the fundamental limit of lossless compression).
+@article{shannon1948,
+  author  = {Shannon, C. E.},
+  title   = {A Mathematical Theory of Communication},
+  journal = {The Bell System Technical Journal},
+  year    = {1948},
+  volume  = {27},
+  number  = {3},
+  pages   = {379--423},
+  doi     = {10.1002/j.1538-7305.1948.tb01338.x},
+  url     = {https://onlinelibrary.wiley.com/doi/10.1002/j.1538-7305.1948.tb01338.x},
+  note    = {Continued in vol.~27, no.~4, pp.~623--656 (October 1948).}
+}
+
+% Claim: H(p,q) = H(p) + D_KL(p||q) >= H(p) (Gibbs' inequality), with
+% equality iff p = q; cross-entropy is minimized at the true distribution.
+@book{coverThomas2006,
+  author    = {Cover, Thomas M. and Thomas, Joy A.},
+  title     = {Elements of Information Theory},
+  edition   = {2},
+  publisher = {Wiley-Interscience},
+  address   = {Hoboken, NJ},
+  year      = {2006},
+  isbn      = {978-0-471-24195-9},
+  doi       = {10.1002/047174882X},
+  url       = {https://onlinelibrary.wiley.com/doi/book/10.1002/047174882X}
+}
+
+% Claim: large-scale language-model pre-training minimizes the
+% cross-entropy / next-token negative log-likelihood of the data.
+@inproceedings{brown2020,
+  author    = {Brown, Tom B. and Mann, Benjamin and Ryder, Nick and
+               Subbiah, Melanie and Kaplan, Jared and Dhariwal, Prafulla and
+               Neelakantan, Arvind and Shyam, Pranav and Sastry, Girish and
+               Askell, Amanda and Agarwal, Sandhini and Herbert-Voss, Ariel and
+               Krueger, Gretchen and Henighan, Tom and Child, Rewon and
+               Ramesh, Aditya and Ziegler, Daniel M. and Wu, Jeffrey and
+               Winter, Clemens and Hesse, Christopher and Chen, Mark and
+               Sigler, Eric and Litwin, Mateusz and Gray, Scott and
+               Chess, Benjamin and Clark, Jack and Berner, Christopher and
+               McCandlish, Sam and Radford, Alec and Sutskever, Ilya and
+               Amodei, Dario},
+  title     = {Language Models are Few-Shot Learners},
+  booktitle = {Advances in Neural Information Processing Systems 33
+               (NeurIPS 2020)},
+  year      = {2020},
+  eprint    = {2005.14165},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url       = {https://arxiv.org/abs/2005.14165}
+}
+
+% Claim: optimal sequential prediction equals Solomonoff induction;
+% compression and intelligence are formally linked (the AIXI agent).
+@book{hutter2005uai,
+  author    = {Hutter, Marcus},
+  title     = {Universal Artificial Intelligence: Sequential Decisions
+               Based on Algorithmic Probability},
+  series    = {Texts in Theoretical Computer Science (EATCS Series)},
+  publisher = {Springer},
+  address   = {Berlin, Heidelberg},
+  year      = {2005},
+  isbn      = {978-3-540-22139-5},
+  doi       = {10.1007/b138233},
+  url       = {https://doi.org/10.1007/b138233}
+}
+
+% Claim: Kolmogorov complexity K is uncomputable (so the optimal
+% compressor is unrealizable); invariance theorem for K up to an additive
+% machine-dependent constant.
+@book{liVitanyi,
+  author    = {Li, Ming and Vit\'{a}nyi, Paul},
+  title     = {An Introduction to Kolmogorov Complexity and Its Applications},
+  edition   = {3},
+  series    = {Texts in Computer Science},
+  publisher = {Springer},
+  address   = {New York, NY},
+  year      = {2008},
+  isbn      = {978-0-387-33998-6},
+  doi       = {10.1007/978-0-387-49820-1},
+  url       = {https://doi.org/10.1007/978-0-387-49820-1}
+}
+
+% Claim: LLMs are general-purpose compressors; via arithmetic coding,
+% foundation models can beat domain-specific compressors on text, image,
+% and audio (e.g. Chinchilla 70B beats PNG on ImageNet patches and FLAC
+% on LibriSpeech).
+@inproceedings{deletang2023compression,
+  author    = {Del\'{e}tang, Gr\'{e}goire and Ruoss, Anian and
+               Duquenne, Paul-Ambroise and Catt, Elliot and
+               Genewein, Tim and Mattern, Christopher and
+               Grau-Moya, Jordi and Wenliang, Li Kevin and
+               Aitchison, Matthew and Orseau, Laurent and
+               Hutter, Marcus and Veness, Joel},
+  title     = {Language Modeling Is Compression},
+  booktitle = {The Twelfth International Conference on Learning
+               Representations (ICLR 2024)},
+  year      = {2024},
+  eprint    = {2309.10668},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url       = {https://arxiv.org/abs/2309.10668}
+}
+
+% Claim: model "intelligence" (average downstream benchmark score)
+% correlates almost linearly with compression efficiency
+% (bits-per-character) across many public LLMs.
+@inproceedings{huang2024compression,
+  author    = {Huang, Yuzhen and Zhang, Jinghan and Shan, Zifei and
+               He, Junxian},
+  title     = {Compression Represents Intelligence Linearly},
+  booktitle = {Conference on Language Modeling (COLM 2024)},
+  year      = {2024},
+  eprint    = {2404.09937},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url       = {https://arxiv.org/abs/2404.09937}
+}
+
+% ======================================================================
+% POLISH
+% ======================================================================
+
+% Claim: H is the unique function (up to choice of logarithm base)
+% satisfying continuity + monotonicity + the grouping/recursivity axiom;
+% a simplification of Khinchin's axiom system.
+@article{faddeev1956,
+  author  = {Faddeev, D. K.},
+  title   = {On the Concept of Entropy of a Finite Probabilistic Scheme
+             (Russian)},
+  journal = {Uspekhi Matematicheskikh Nauk},
+  year    = {1956},
+  volume  = {11},
+  number  = {1(67)},
+  pages   = {227--231},
+  url     = {https://www.mathnet.ru/eng/rm7903}
+}
+
+% Claim: axiomatic foundation of information theory; Khinchin's
+% uniqueness theorem for entropy (continuity, maximality, grouping).
+@book{khinchin1957,
+  author    = {Khinchin, A. I.},
+  title     = {Mathematical Foundations of Information Theory},
+  translator = {Silverman, R. A. and Friedman, M. D.},
+  publisher = {Dover Publications},
+  address   = {New York},
+  year      = {1957},
+  isbn      = {978-0-486-60434-3}
+}
+
+% Claim: the mixture of Shannon and Hartley entropies is characterized by
+% natural axioms (symmetry, expandability, additivity, subadditivity);
+% the Shannon and Hartley entropies are each individually characterized.
+@article{aczelForteNg1974,
+  author  = {Acz\'{e}l, J. and Forte, B. and Ng, C. T.},
+  title   = {Why the {Shannon} and {Hartley} Entropies are `Natural'},
+  journal = {Advances in Applied Probability},
+  year    = {1974},
+  volume  = {6},
+  number  = {1},
+  pages   = {131--146},
+  doi     = {10.2307/1426210},
+  url     = {https://doi.org/10.2307/1426210}
+}
+
+% Claim: existence side of the Kraft inequality --- prefix-free code word
+% lengths l_i satisfying sum 2^{-l_i} <= 1 are exactly the realizable ones.
+@mastersthesis{kraft1949,
+  author  = {Kraft, Leon G.},
+  title   = {A Device for Quantizing, Grouping, and Coding Amplitude-Modulated
+             Pulses},
+  school  = {Massachusetts Institute of Technology, Department of Electrical
+             Engineering},
+  year    = {1949},
+  type    = {{M.S.} thesis},
+  url     = {https://dspace.mit.edu/handle/1721.1/12390}
+}
+
+% Claim: sum 2^{-l_i} <= 1 holds for every uniquely decodable code (not
+% just prefix-free ones) --- the converse half of the Kraft--McMillan
+% inequality.
+@article{mcmillan1956,
+  author  = {McMillan, Brockway},
+  title   = {Two Inequalities Implied by Unique Decipherability},
+  journal = {IRE Transactions on Information Theory},
+  year    = {1956},
+  volume  = {2},
+  number  = {4},
+  pages   = {115--116},
+  doi     = {10.1109/TIT.1956.1056818},
+  url     = {https://doi.org/10.1109/TIT.1956.1056818}
+}
+
+% Claim: the universal prior / shortest-program induction --- assign each
+% hypothesis weight 2^{-(program length)} for a universal machine.
+@article{solomonoff1964a,
+  author  = {Solomonoff, R. J.},
+  title   = {A Formal Theory of Inductive Inference. Part {I}},
+  journal = {Information and Control},
+  year    = {1964},
+  volume  = {7},
+  number  = {1},
+  pages   = {1--22},
+  doi     = {10.1016/S0019-9958(64)90223-2},
+  url     = {https://doi.org/10.1016/S0019-9958(64)90223-2}
+}
+
+@article{solomonoff1964b,
+  author  = {Solomonoff, R. J.},
+  title   = {A Formal Theory of Inductive Inference. Part {II}},
+  journal = {Information and Control},
+  year    = {1964},
+  volume  = {7},
+  number  = {2},
+  pages   = {224--254},
+  doi     = {10.1016/S0019-9958(64)90131-7},
+  url     = {https://doi.org/10.1016/S0019-9958(64)90131-7}
+}
+
+% Claim: lossless text compression on a fixed corpus is an objective,
+% quantitative operational test for artificial intelligence.
+@inproceedings{mahoney1999,
+  author    = {Mahoney, Matthew V.},
+  title     = {Text Compression as a Test for Artificial Intelligence},
+  booktitle = {Proceedings of the Sixteenth National Conference on
+               Artificial Intelligence (AAAI-99)},
+  year      = {1999},
+  publisher = {AAAI Press},
+  isbn      = {978-0-262-51106-3},
+  url       = {https://aaai.org/papers/177-AAAI99-177-text-compression-as-a-test-for-artificial-intelligenc/}
+}
+
+% Claim: lossless compression of human knowledge (enwik8 / enwik9, the
+% first 10^8 / 10^9 bytes of English Wikipedia) used as an AI benchmark,
+% motivated by the thesis that compression and AI are equivalent problems.
+@misc{hutterprize,
+  author       = {Hutter, Marcus},
+  title        = {The {Hutter} {Prize} for Lossless Compression of Human
+                  Knowledge},
+  howpublished = {\url{http://prize.hutter1.net/}},
+  year         = {2006},
+  note         = {Dataset expanded from enwik8 (100\,MB) to enwik9 (1\,GB)
+                  on 2020-02-21. Accessed 2026-06-08.}
+}
+
+% Claim: language-model cross-entropy test loss follows a power law in
+% model size, dataset size, and compute, approaching an irreducible
+% entropy floor.
+@article{kaplan2020scaling,
+  author  = {Kaplan, Jared and McCandlish, Sam and Henighan, Tom and
+             Brown, Tom B. and Chess, Benjamin and Child, Rewon and
+             Gray, Scott and Radford, Alec and Wu, Jeffrey and
+             Amodei, Dario},
+  title   = {Scaling Laws for Neural Language Models},
+  journal = {arXiv preprint arXiv:2001.08361},
+  year    = {2020},
+  eprint  = {2001.08361},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url     = {https://arxiv.org/abs/2001.08361}
+}
+
+% Claim: model size and training tokens should be scaled equally for
+% compute-optimal training; refines the cross-entropy scaling law and
+% pins the irreducible-loss term (Chinchilla).
+@article{hoffmann2022chinchilla,
+  author  = {Hoffmann, Jordan and Borgeaud, Sebastian and Mensch, Arthur and
+             Buchatskaya, Elena and Cai, Trevor and Rutherford, Eliza and
+             de Las Casas, Diego and Hendricks, Lisa Anne and Welbl, Johannes and
+             Clark, Aidan and Hennigan, Tom and Noland, Eric and
+             Millican, Katie and van den Driessche, George and Damoc, Bogdan and
+             Guy, Aurelia and Osindero, Simon and Simonyan, Karen and
+             Elsen, Erich and Rae, Jack W. and Vinyals, Oriol and Sifre, Laurent},
+  title   = {Training Compute-Optimal Large Language Models},
+  journal = {arXiv preprint arXiv:2203.15556},
+  year    = {2022},
+  eprint  = {2203.15556},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url     = {https://arxiv.org/abs/2203.15556}
+}
+
+% Claim: human prediction of printed English gives an entropy estimate of
+% roughly 1 bit per character (the Shannon guessing-game experiment).
+@article{shannon1951english,
+  author  = {Shannon, C. E.},
+  title   = {Prediction and Entropy of Printed English},
+  journal = {The Bell System Technical Journal},
+  year    = {1951},
+  volume  = {30},
+  number  = {1},
+  pages   = {50--64},
+  doi     = {10.1002/j.1538-7305.1951.tb01366.x},
+  url     = {https://onlinelibrary.wiley.com/doi/10.1002/j.1538-7305.1951.tb01366.x}
+}
+
+% ----------------------------------------------------------------------
+% Optional supporting reference (the standard LLM pre-training NLL
+% objective predates GPT-3; kept available if the paper wants the
+% canonical neural-LM citation alongside brown2020).
+% Claim: trains a neural language model by maximizing next-word
+% log-likelihood (equivalently, minimizing cross-entropy).
+@article{bengio2003,
+  author  = {Bengio, Yoshua and Ducharme, R\'{e}jean and Vincent, Pascal and
+             Jauvin, Christian},
+  title   = {A Neural Probabilistic Language Model},
+  journal = {Journal of Machine Learning Research},
+  year    = {2003},
+  volume  = {3},
+  pages   = {1137--1155},
+  url     = {https://jmlr.org/papers/v3/bengio03a.html}
+}

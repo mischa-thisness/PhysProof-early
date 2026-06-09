@@ -218,6 +218,9 @@ import PhysProof.Foundations.TrianglePattern
 import PhysProof.Computable.HydrogenSpectrum
 import PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity
 import PhysProof.Foundations.AlgorithmicInfo.AlgorithmicProbability
+import PhysProof.Foundations.InformationTheory.ShannonEntropy
+import PhysProof.Foundations.InformationTheory.CrossEntropyKL
+import PhysProof.Foundations.InformationTheory.SourceCoding
 
 -- Foundations: Computable Analysis (Phase 6 — Computable Physics)
 import PhysProof.Foundations.ComputableAnalysis.ComputableReal

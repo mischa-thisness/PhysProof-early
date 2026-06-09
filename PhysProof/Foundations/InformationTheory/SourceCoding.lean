@@ -1,0 +1,224 @@
+/- @dashboard
+id: source_coding
+label: Noiseless Source-Coding Theorem
+phase: 9
+difficulty: hard
+blocks:
+blockedBy: shannon_entropy, cross_entropy_kl
+domain: information_theory
+witness_level: intended
+desc: Shannon's noiseless source-coding theorem in bits — H ≤ L < H+1. The achievability half is genuine and constructive: the Shannon code ℓᵢ = ⌈-log₂ pᵢ⌉ is Kraft-admissible and brackets the entropy. The general converse (no admissible code beats H) is proved from the in-house discrete Gibbs inequality.
+relevance: The keystone the 3Blue1Brown video builds to. "Entropy is the minimum bits per symbol; no code beats it and you can get arbitrarily close." Reuses the project's Kraft inequality and the new Gibbs inequality. Anchors §2 of the Compression-Is-Intelligence paper.
+diffRationale: Hard. The Shannon-code Kraft-admissibility needs rpow/ceil manipulation ((1/2)^⌈-log₂ p⌉ ≤ p); the converse builds a sub-distribution from the code lengths and invokes klDivD_nonneg. Zero axioms, zero sorry.
+ref: Shannon, Bell Syst. Tech. J. 27 (1948), §1.9 (noiseless coding theorem); 3Blue1Brown, "Reinventing Entropy" (2026)
+url: https://en.wikipedia.org/wiki/Shannon%27s_source_coding_theorem
+links:
+  - Shannon's source coding theorem (Wikipedia) | https://en.wikipedia.org/wiki/Shannon%27s_source_coding_theorem | wiki
+  - Shannon–Fano coding (Wikipedia) | https://en.wikipedia.org/wiki/Shannon%E2%80%93Fano_coding | wiki
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-06-08
+---/
+
+/-
+# Shannon's noiseless source-coding theorem (in-house, bits)
+
+The keystone of the 3Blue1Brown lesson: **entropy is the limit of
+compression**.  For a finite source `p`, the optimal expected code length
+(in bits) is bracketed by the entropy:
+
+`H_bits(p) ≤ L < H_bits(p) + 1`.
+
+## What is proved here (all genuine, sorry-free, axiom-free)
+* `L`, `kraftAdmissible`, `shannonCode` — expected length, the Kraft
+  budget `∑ 2^(-ℓᵢ) ≤ 1`, and the Shannon code `ℓᵢ = ⌈-log₂ pᵢ⌉`.
+* `shannonCode_kraft_admissible` — the Shannon code is a real prefix-code
+  budget (`(1/2)^⌈-log₂ pᵢ⌉ ≤ pᵢ`, so the lengths sum-bound to 1).
+* `shannon_length_ge`, `shannon_length_lt` — the witness brackets:
+  `H_bits ≤ L(shannonCode) < H_bits + 1`.
+* `source_coding_theorem` — **achievability**: a Kraft-admissible code
+  within one bit of the entropy exists (witness = the Shannon code).
+* `entropy_le_expected_length` — **the converse / limit**: *no*
+  Kraft-admissible code beats the entropy, via the discrete Gibbs
+  inequality (`CrossEntropyKL.klDivD_nonneg`) on the code's induced
+  sub-distribution.
+
+The connection to the project's existing Kraft inequality
+(`AlgorithmicInfo/AlgorithmicProbability.lean`, `KraftInequalityHolds`):
+`kraftAdmissible` is its `Fintype` specialization — both assert the budget
+`∑ 2^(-ℓ) ≤ 1` that a prefix-free code must respect.
+-/
+
+import PhysProof.Foundations.InformationTheory.ShannonEntropy
+import PhysProof.Foundations.InformationTheory.CrossEntropyKL
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Algebra.Order.Floor.Defs
+import Mathlib.Util.AssertNoSorry
+import PhysProof.Util.AssertPureKernel
+
+namespace PhysProof.InformationTheory
+
+open Real Finset
+open scoped BigOperators
+
+variable {α : Type*} [Fintype α]
+
+/-- Expected code length (in bits) of a length assignment `ℓ : α → ℕ`. -/
+noncomputable def L (d : FinDist α) (ℓ : α → ℕ) : ℝ := ∑ i, d.prob i * (ℓ i : ℝ)
+
+/-- A length assignment is **Kraft-admissible** if its codeword-space
+    budget does not overflow: `∑ (1/2)^(ℓ i) ≤ 1`.  (The `Fintype`
+    specialization of `KraftInequalityHolds`.) -/
+def kraftAdmissible (ℓ : α → ℕ) : Prop := (∑ i, (1 / 2 : ℝ) ^ (ℓ i)) ≤ 1
+
+/-- The **Shannon code**: assign symbol `i` a length `⌈-log₂ pᵢ⌉` bits. -/
+noncomputable def shannonCode (d : FinDist α) (i : α) : ℕ := ⌈- Real.logb 2 (d.prob i)⌉₊
+
+/-- Bits-entropy as an explicit weighted sum of `-log₂ pᵢ`. -/
+theorem Hb_eq_sum (d : FinDist α) :
+    Hb d = ∑ i, d.prob i * (- Real.logb 2 (d.prob i)) := by
+  unfold Hb H
+  rw [Finset.sum_div]
+  refine Finset.sum_congr rfl (fun i _ => ?_)
+  rw [Real.negMulLog, Real.logb]
+  ring
+
+/-- **The Shannon code is Kraft-admissible.**
+    Key step: `(1/2)^⌈-log₂ pᵢ⌉ ≤ pᵢ`, so the budget sums to `≤ ∑ pᵢ = 1`. -/
+theorem shannonCode_kraft_admissible (p : FinDist α) (hp : ∀ i, 0 < p.prob i) :
+    kraftAdmissible (shannonCode p) := by
+  unfold kraftAdmissible
+  have hterm : ∀ i, (1 / 2 : ℝ) ^ (shannonCode p i) ≤ p.prob i := by
+    intro i
+    have hhalf : (1 / 2 : ℝ) ^ (shannonCode p i) = (2 : ℝ) ^ (-(shannonCode p i : ℝ)) := by
+      rw [Real.rpow_neg (by norm_num : (0 : ℝ) ≤ 2), Real.rpow_natCast, one_div, inv_pow]
+    have hexp : (-(shannonCode p i : ℝ)) ≤ Real.logb 2 (p.prob i) := by
+      simp only [shannonCode]
+      linarith [Nat.le_ceil (-(Real.logb 2 (p.prob i)))]
+    calc (1 / 2 : ℝ) ^ (shannonCode p i)
+        = (2 : ℝ) ^ (-(shannonCode p i : ℝ)) := hhalf
+      _ ≤ (2 : ℝ) ^ Real.logb 2 (p.prob i) :=
+          Real.rpow_le_rpow_of_exponent_le (by norm_num) hexp
+      _ = p.prob i := Real.rpow_logb (by norm_num) (by norm_num) (hp i)
+  calc (∑ i, (1 / 2 : ℝ) ^ (shannonCode p i))
+      ≤ ∑ i, p.prob i := Finset.sum_le_sum (fun i _ => hterm i)
+    _ = 1 := p.sum_one
+
+/-- **Lower bracket: `H_bits ≤ L(shannonCode)`** — the Shannon code never
+    spends fewer than the entropy, since `⌈x⌉ ≥ x`. -/
+theorem shannon_length_ge (p : FinDist α) : Hb p ≤ L p (shannonCode p) := by
+  rw [Hb_eq_sum]
+  unfold L
+  refine Finset.sum_le_sum (fun i _ => ?_)
+  refine mul_le_mul_of_nonneg_left ?_ (p.nonneg i)
+  simp only [shannonCode]
+  exact Nat.le_ceil _
+
+/-- **Upper bracket: `L(shannonCode) < H_bits + 1`** — the Shannon code
+    spends fewer than one extra bit per symbol, since `⌈x⌉ < x + 1`. -/
+theorem shannon_length_lt (p : FinDist α) (hp : ∀ i, 0 < p.prob i) :
+    L p (shannonCode p) < Hb p + 1 := by
+  haveI : Nonempty α := Fintype.card_pos_iff.mp p.card_pos
+  have hne : (Finset.univ : Finset α).Nonempty := Finset.univ_nonempty
+  rw [Hb_eq_sum]
+  have hcombine : (∑ i, p.prob i * (- Real.logb 2 (p.prob i))) + 1
+      = ∑ i, p.prob i * ((- Real.logb 2 (p.prob i)) + 1) := by
+    have h : ∑ i, p.prob i * ((- Real.logb 2 (p.prob i)) + 1)
+        = (∑ i, p.prob i * (- Real.logb 2 (p.prob i))) + ∑ i, p.prob i := by
+      rw [← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl (fun i _ => by ring)
+    rw [h, p.sum_one]
+  rw [hcombine]
+  unfold L
+  refine Finset.sum_lt_sum_of_nonempty hne (fun i _ => ?_)
+  have hnn : (0 : ℝ) ≤ - Real.logb 2 (p.prob i) := by
+    have := Real.logb_nonpos (by norm_num : (1 : ℝ) < 2) (le_of_lt (hp i)) (p.prob_le_one i)
+    linarith
+  have hceil : ((shannonCode p i : ℕ) : ℝ) < (- Real.logb 2 (p.prob i)) + 1 := by
+    simp only [shannonCode]
+    exact Nat.ceil_lt_add_one hnn
+  exact mul_lt_mul_of_pos_left hceil (hp i)
+
+/-- **Shannon's noiseless source-coding theorem — achievability.**
+    A Kraft-admissible prefix code exists whose expected length is within
+    one bit of the source entropy; the witness is the explicit Shannon
+    code `ℓᵢ = ⌈-log₂ pᵢ⌉`.  (Non-vacuous: a concrete code, a genuine
+    numeric sandwich.) -/
+theorem source_coding_theorem (p : FinDist α) (hp : ∀ i, 0 < p.prob i) :
+    ∃ ℓ : α → ℕ, kraftAdmissible ℓ ∧ Hb p ≤ L p ℓ ∧ L p ℓ < Hb p + 1 :=
+  ⟨shannonCode p, shannonCode_kraft_admissible p hp,
+    shannon_length_ge p, shannon_length_lt p hp⟩
+
+/-- **The converse / compression limit: no Kraft-admissible code beats the
+    entropy.**  `H_bits(p) ≤ L` for every admissible `ℓ`.
+
+    Proof: the code lengths induce a sub-distribution `qᵢ = (1/2)^ℓᵢ / Z`
+    (`Z = ∑ 2^(-ℓⱼ) ≤ 1`).  Then `L·log 2 = crossEntropy(p,q) − log Z`,
+    and `crossEntropy(p,q) = H(p) + D_KL(p‖q)` with `D_KL ≥ 0` (the
+    in-house Gibbs inequality) and `log Z ≤ 0` (Kraft), so `L·log 2 ≥ H(p)`. -/
+theorem entropy_le_expected_length (p : FinDist α) (ℓ : α → ℕ)
+    (hadm : kraftAdmissible ℓ) : Hb p ≤ L p ℓ := by
+  haveI : Nonempty α := Fintype.card_pos_iff.mp p.card_pos
+  set Z : ℝ := ∑ j, (1 / 2 : ℝ) ^ (ℓ j) with hZdef
+  have hZpos : 0 < Z := Finset.sum_pos (fun j _ => by positivity) Finset.univ_nonempty
+  have hZne : Z ≠ 0 := hZpos.ne'
+  have hrpos : ∀ i, (0 : ℝ) < (1 / 2 : ℝ) ^ (ℓ i) := fun i => by positivity
+  let q : FinDist α :=
+    { prob := fun i => (1 / 2 : ℝ) ^ (ℓ i) / Z
+      nonneg := fun i => by positivity
+      sum_one := by rw [← Finset.sum_div]; exact div_self hZne }
+  have hqval : ∀ i, q.prob i = (1 / 2 : ℝ) ^ (ℓ i) / Z := fun _ => rfl
+  have hqpos : ∀ i, 0 < q.prob i := fun i => by rw [hqval]; positivity
+  have hlog2 : (0 : ℝ) < Real.log 2 := Real.log_pos (by norm_num)
+  -- Per-symbol identity assembling L·log2 = crossEntropy(p,q) − log Z.
+  have hper : ∀ i ∈ (Finset.univ : Finset α),
+      p.prob i * (ℓ i : ℝ) * Real.log 2
+        = - (p.prob i * Real.log (q.prob i)) - p.prob i * Real.log Z := by
+    intro i _
+    rcases (p.nonneg i).eq_or_lt with hpi | hpi
+    · rw [← hpi]; ring
+    · have hlogq : Real.log (q.prob i)
+          = Real.log ((1 / 2 : ℝ) ^ (ℓ i)) - Real.log Z := by
+        rw [hqval, Real.log_div (hrpos i).ne' hZne]
+      have hloghalf : Real.log ((1 / 2 : ℝ) ^ (ℓ i)) = -((ℓ i : ℝ) * Real.log 2) := by
+        rw [Real.log_pow, one_div, Real.log_inv]; ring
+      rw [hlogq, hloghalf]; ring
+  have hkey : L p ℓ * Real.log 2 = crossEntropy p q - Real.log Z := by
+    unfold L crossEntropy
+    rw [Finset.sum_mul, ← Finset.sum_neg_distrib]
+    have hlogZ_sum : Real.log Z = ∑ i, p.prob i * Real.log Z := by
+      rw [← Finset.sum_mul, p.sum_one, one_mul]
+    rw [hlogZ_sum, ← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl hper
+  -- Close with Gibbs (D_KL ≥ 0) and the Kraft bound (log Z ≤ 0).
+  rw [crossEntropy_eq_H_add_kl p q hqpos] at hkey
+  have hkl := klDivD_nonneg p q hqpos
+  have hlogZle : Real.log Z ≤ 0 := Real.log_nonpos hZpos.le (by rw [hZdef]; exact hadm)
+  show H p / Real.log 2 ≤ L p ℓ
+  rw [div_le_iff₀ hlog2, hkey]
+  linarith [hkl, hlogZle]
+
+/-! ### Inline tests (CLAUDE.md principle 6) -/
+
+example (p : FinDist α) (hp : ∀ i, 0 < p.prob i) :
+    ∃ ℓ : α → ℕ, Hb p ≤ L p ℓ ∧ L p ℓ < Hb p + 1 := by
+  obtain ⟨ℓ, _, h1, h2⟩ := source_coding_theorem p hp
+  exact ⟨ℓ, h1, h2⟩
+
+#check @source_coding_theorem
+#check @shannonCode_kraft_admissible
+
+/-! ### Honesty guards — genuine, sorry-free, axiom-free. -/
+
+assert_no_sorry shannonCode_kraft_admissible
+assert_no_sorry shannon_length_ge
+assert_no_sorry shannon_length_lt
+assert_no_sorry source_coding_theorem
+assert_no_sorry entropy_le_expected_length
+
+assert_pure_kernel shannonCode_kraft_admissible
+assert_pure_kernel source_coding_theorem
+assert_pure_kernel entropy_le_expected_length
+
+end PhysProof.InformationTheory

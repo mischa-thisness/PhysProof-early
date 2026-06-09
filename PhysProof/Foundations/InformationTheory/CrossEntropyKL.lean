@@ -1,0 +1,151 @@
+/- @dashboard
+id: cross_entropy_kl
+label: Cross-Entropy & KL Divergence
+phase: 9
+difficulty: medium
+blocks: source_coding
+blockedBy: shannon_entropy
+domain: information_theory
+witness_level: intended
+desc: Discrete cross-entropy H(p,q) and KL divergence D_KL(p‖q), with the Gibbs inequality D_KL ≥ 0 (hence H(p) ≤ H(p,q)) proved from Real.log_le_sub_one_of_pos. Mathlib's KL is measure-theoretic only — this is the finite/Fintype layer, built fresh.
+relevance: The mathematical heart of "the LLM pre-training loss is cross-entropy, and its floor is the true entropy." Gibbs (D_KL ≥ 0) is what makes cross-entropy ≥ entropy, with equality iff the model matches the data. Anchors §3 of the Compression-Is-Intelligence paper.
+diffRationale: Medium. The Gibbs core is the standard log x ≤ x-1 argument summed over the alphabet (≈25 lines), handling the p=0 support edge cleanly. Zero axioms, zero sorry.
+ref: Cover & Thomas, Elements of Information Theory (2006); Gibbs' inequality; 3Blue1Brown, "Reinventing Entropy" (2026)
+url: https://en.wikipedia.org/wiki/Gibbs%27_inequality
+links:
+  - Gibbs' inequality (Wikipedia) | https://en.wikipedia.org/wiki/Gibbs%27_inequality | wiki
+  - Kullback–Leibler divergence (Wikipedia) | https://en.wikipedia.org/wiki/Kullback%E2%80%93Leibler_divergence | wiki
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-06-08
+---/
+
+/-
+# Cross-entropy and KL divergence (in-house, discrete)
+
+Mathlib's `InformationTheory.KullbackLeibler` is measure-theoretic
+(`klDiv μ ν` via Radon–Nikodym derivatives); there is no finite
+`Fintype`-sum discrete KL and no discrete Gibbs inequality.  This module
+builds the finite layer fresh on the elementary inequality
+`Real.log x ≤ x - 1` (`Real.log_le_sub_one_of_pos`).
+
+* `crossEntropy p q = -∑ pᵢ log qᵢ` — the cost (nats) of coding source `p`
+  with a code optimal for `q`.
+* `klDivD p q = ∑ pᵢ log (pᵢ / qᵢ)` — the discrete Kullback–Leibler divergence.
+* `klDivD_nonneg` — **Gibbs' inequality** `0 ≤ D_KL(p‖q)`.
+* `crossEntropy_eq_H_add_kl` — `H(p,q) = H(p) + D_KL(p‖q)`.
+* `gibbs_inequality` — `H(p) ≤ H(p,q)`, equality morally iff `p = q`.
+
+All theorems take a genuine full-support hypothesis on `q`
+(`∀ i, 0 < q.prob i`) — without it `log qᵢ` is `log 0 = 0` junk and the
+identities are false.  This is an honest precondition, not a smuggled
+conclusion.
+-/
+
+import PhysProof.Foundations.InformationTheory.ShannonEntropy
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Util.AssertNoSorry
+import PhysProof.Util.AssertPureKernel
+
+namespace PhysProof.InformationTheory
+
+open Real Finset
+open scoped BigOperators
+
+variable {α : Type*} [Fintype α]
+
+/-- **Cross-entropy** (nats): `H(p,q) = -∑ pᵢ log qᵢ`. -/
+noncomputable def crossEntropy (p q : FinDist α) : ℝ :=
+  - ∑ i, p.prob i * Real.log (q.prob i)
+
+/-- **Discrete Kullback–Leibler divergence**: `D_KL(p‖q) = ∑ pᵢ log (pᵢ/qᵢ)`.
+    (In-house; distinct from Mathlib's measure-theoretic `klDiv`.) -/
+noncomputable def klDivD (p q : FinDist α) : ℝ :=
+  ∑ i, p.prob i * Real.log (p.prob i / q.prob i)
+
+/-- **Gibbs' inequality: `0 ≤ D_KL(p‖q)`** for a full-support `q`.
+
+    Per-symbol, `pᵢ - qᵢ ≤ pᵢ log (pᵢ/qᵢ)` (from `log x ≤ x - 1` applied to
+    `qᵢ/pᵢ`, flipped via `log (qᵢ/pᵢ) = -log (pᵢ/qᵢ)`); summing gives
+    `0 = ∑ (pᵢ - qᵢ) ≤ ∑ pᵢ log (pᵢ/qᵢ) = D_KL`. -/
+theorem klDivD_nonneg (p q : FinDist α) (hq : ∀ i, 0 < q.prob i) :
+    0 ≤ klDivD p q := by
+  have key : ∀ i ∈ (Finset.univ : Finset α),
+      p.prob i - q.prob i ≤ p.prob i * Real.log (p.prob i / q.prob i) := by
+    intro i _
+    rcases (p.nonneg i).eq_or_lt with hpi | hpi
+    · -- p.prob i = 0:  -qᵢ ≤ 0
+      rw [← hpi]; simp only [zero_sub, zero_mul]
+      linarith [(hq i).le]
+    · have hpne : p.prob i ≠ 0 := hpi.ne'
+      have hqne : q.prob i ≠ 0 := (hq i).ne'
+      have hlog := Real.log_le_sub_one_of_pos (div_pos (hq i) hpi)
+      have hflip : Real.log (q.prob i / p.prob i)
+          = - Real.log (p.prob i / q.prob i) := by
+        rw [Real.log_div hqne hpne, Real.log_div hpne hqne]; ring
+      have hcancel : p.prob i * (q.prob i / p.prob i) = q.prob i := by
+        rw [← mul_div_assoc, mul_div_cancel_left₀ _ hpne]
+      rw [hflip] at hlog
+      have hmul := mul_le_mul_of_nonneg_left hlog hpi.le
+      nlinarith [hmul, hcancel]
+  calc (0 : ℝ) = ∑ i, (p.prob i - q.prob i) := by
+              rw [Finset.sum_sub_distrib, p.sum_one, q.sum_one]; norm_num
+    _ ≤ ∑ i, p.prob i * Real.log (p.prob i / q.prob i) := Finset.sum_le_sum key
+    _ = klDivD p q := rfl
+
+/-- **`H(p,q) = H(p) + D_KL(p‖q)`** — cross-entropy decomposes into the
+    source entropy plus the divergence of the model from the source. -/
+theorem crossEntropy_eq_H_add_kl (p q : FinDist α) (hq : ∀ i, 0 < q.prob i) :
+    crossEntropy p q = H p + klDivD p q := by
+  have hterm : ∀ i ∈ (Finset.univ : Finset α),
+      - (p.prob i * Real.log (q.prob i))
+        = Real.negMulLog (p.prob i) + p.prob i * Real.log (p.prob i / q.prob i) := by
+    intro i _
+    rcases (p.nonneg i).eq_or_lt with hpi | hpi
+    · rw [← hpi]; simp [Real.negMulLog]
+    · have hpne : p.prob i ≠ 0 := hpi.ne'
+      have hqne : q.prob i ≠ 0 := (hq i).ne'
+      rw [Real.negMulLog, Real.log_div hpne hqne]; ring
+  unfold crossEntropy H klDivD
+  rw [← Finset.sum_add_distrib, ← Finset.sum_neg_distrib]
+  exact Finset.sum_congr rfl hterm
+
+/-- **Gibbs' inequality, entropy form: `H(p) ≤ H(p,q)`.**
+    Coding the source `p` with any model `q` costs at least the source's
+    own entropy; the slack is exactly `D_KL(p‖q) ≥ 0`. -/
+theorem gibbs_inequality (p q : FinDist α) (hq : ∀ i, 0 < q.prob i) :
+    H p ≤ crossEntropy p q := by
+  rw [crossEntropy_eq_H_add_kl p q hq]
+  linarith [klDivD_nonneg p q hq]
+
+/-- **Self cross-entropy is entropy**: `H(p,p) = H(p)` (full-support `p`). -/
+theorem crossEntropy_self (p : FinDist α) (hp : ∀ i, 0 < p.prob i) :
+    crossEntropy p p = H p := by
+  rw [crossEntropy_eq_H_add_kl p p hp]
+  have : klDivD p p = 0 := by
+    unfold klDivD
+    refine Finset.sum_eq_zero (fun i _ => ?_)
+    rw [div_self (hp i).ne', Real.log_one, mul_zero]
+  rw [this, add_zero]
+
+/-! ### Inline tests (CLAUDE.md principle 6) -/
+
+example (p q : FinDist α) (hq : ∀ i, 0 < q.prob i) : H p ≤ crossEntropy p q :=
+  gibbs_inequality p q hq
+
+#check @klDivD_nonneg
+#check @crossEntropy_eq_H_add_kl
+
+/-! ### Honesty guards — genuine, sorry-free, axiom-free core. -/
+
+assert_no_sorry klDivD_nonneg
+assert_no_sorry crossEntropy_eq_H_add_kl
+assert_no_sorry gibbs_inequality
+assert_no_sorry crossEntropy_self
+
+assert_pure_kernel klDivD_nonneg
+assert_pure_kernel crossEntropy_eq_H_add_kl
+assert_pure_kernel gibbs_inequality
+
+end PhysProof.InformationTheory
