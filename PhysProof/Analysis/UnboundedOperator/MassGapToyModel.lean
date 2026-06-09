@@ -37,9 +37,11 @@ No axiom, target no sorry.
 import PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationSpectrum
 import PhysProof.Analysis.UnboundedOperator.PositionOperatorSpectrum
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+import Mathlib.MeasureTheory.Function.AEEqOfIntegral
+import Mathlib.MeasureTheory.Function.L2Space
 
 open MeasureTheory Complex Set Metric
-open scoped ENNReal
+open scoped ENNReal InnerProductSpace ComplexConjugate
 
 namespace PhysProof
 
@@ -269,6 +271,219 @@ theorem gappedOperator_isClosed (Δ : ℝ) : (gappedOperator Δ).IsClosed :=
   unbdMulUO_isClosed (gapSymbol_measurable Δ)
     (Filter.Eventually.of_forall (fun x => by simp [gapSymbol]))
 
+/-! ### The continuous spectrum is exactly `[Δ, ∞)` -/
+
+/-- On the window `Icc (-n) n`, the gapped symbol is bounded by `n + Δ`: it is `0` for `x ≤ 0`
+and `x + Δ ≤ n + Δ` for `0 < x ≤ n`. The truncation bound that puts each window indicator into the
+operator's domain. -/
+private lemma norm_gapSymbol_le_on_Icc (Δ : ℝ) (hΔ : 0 < Δ) (n : ℕ) {x : ℝ}
+    (hx : x ∈ Set.Icc (-(n : ℝ)) n) : ‖gapSymbol Δ x‖ ≤ (n : ℝ) + Δ := by
+  simp only [gapSymbol, gapSymbolReal, Complex.norm_real, Real.norm_eq_abs]
+  by_cases hx0 : x ≤ 0
+  · rw [if_pos hx0]; simp only [abs_zero]; positivity
+  · rw [if_neg hx0]
+    have hxpos : 0 < x := not_le.mp hx0
+    rw [abs_of_pos (by linarith)]
+    have hxn : x ≤ (n : ℝ) := hx.2
+    linarith
+
+/-- **The orthogonal complement of the shifted range is trivial (real `z`).** If `y ⊥ Ran(M_φ − z)`
+for the gapped operator and `z` is real, then `y = 0`. This is the multiplication-specific input to
+the dense-range half of the continuous-spectrum computation: testing the orthogonality against
+window indicators `1_{S}` (with `S ⊆ Icc (-n) n` of finite measure, where the symbol is bounded so
+`1_S ∈ D_φ`) shows `∫_S conj(φ − z)·y = 0` for every such `S`; by
+`ae_eq_zero` the function `conj(φ − z)·y` vanishes a.e. on each window, hence a.e. (the windows
+exhaust `ℝ`); since `z` is real and `φ` is real-valued the level set `{φ = z}` is null, so `y = 0`
+a.e. -/
+private lemma gappedOperator_range_orthogonal_eq_zero (Δ : ℝ) (hΔ : 0 < Δ) (z : ℂ) (hzim : z.im = 0)
+    (hzne : z ≠ 0) (y : Lp ℂ 2 (volume : Measure ℝ))
+    (hy : ∀ v : (gappedOperator Δ).domain,
+      ⟪(gappedOperator Δ).shiftByScalar z v, y⟫_ℂ = (0 : ℂ)) :
+    y = 0 := by
+  -- The integrand `h x = conj(φ x − z) · y x`.
+  set h : ℝ → ℂ := fun x => (starRingEnd ℂ) (gapSymbol Δ x - z) * (y : ℝ → ℂ) x with hhdef
+  have hconj_meas : Measurable (fun x => (starRingEnd ℂ) (gapSymbol Δ x - z)) :=
+    RCLike.continuous_conj.measurable.comp ((gapSymbol_measurable Δ).sub measurable_const)
+  have hh_meas : AEMeasurable h (volume : Measure ℝ) :=
+    (hconj_meas.aemeasurable).mul (Lp.aestronglyMeasurable y).aemeasurable
+  -- Step A: for each window `Wₙ = Icc (-n) n`, the windowed `hₙ = Wₙ.indicator h` is `=ᵐ 0`.
+  have hwindow : ∀ n : ℕ,
+      (Set.Icc (-(n : ℝ)) n).indicator h =ᵐ[(volume : Measure ℝ)] 0 := by
+    intro n
+    set W : Set ℝ := Set.Icc (-(n : ℝ)) n with hWdef
+    have hWmeas : MeasurableSet W := measurableSet_Icc
+    have hWfin : (volume : Measure ℝ) W ≠ ∞ := by
+      rw [hWdef, Real.volume_Icc]; exact ENNReal.ofReal_ne_top
+    -- `hₙ` is integrable: bounded symbol `≤ n+Δ+‖z‖` on `W` times `y ∈ L²(W) ⊆ L¹(W)`.
+    have hyOnW : IntegrableOn (y : ℝ → ℂ) W (volume : Measure ℝ) :=
+      integrableOn_Lp_of_measure_ne_top y (by norm_num) hWfin
+    have hbddOnW : ∀ᵐ x ∂(volume.restrict W),
+        ‖(starRingEnd ℂ) (gapSymbol Δ x - z)‖ ≤ (n : ℝ) + Δ + ‖z‖ := by
+      rw [ae_restrict_iff' hWmeas]
+      filter_upwards with x hxW
+      rw [RCLike.norm_conj]
+      calc ‖gapSymbol Δ x - z‖ ≤ ‖gapSymbol Δ x‖ + ‖z‖ := norm_sub_le _ _
+        _ ≤ ((n : ℝ) + Δ) + ‖z‖ := by linarith [norm_gapSymbol_le_on_Icc Δ hΔ n hxW]
+    have hhIntW : IntegrableOn h W (volume : Measure ℝ) := by
+      rw [hhdef, IntegrableOn]
+      exact hyOnW.bdd_mul (hconj_meas.aestronglyMeasurable.restrict) hbddOnW
+    -- `hₙ` integrable globally (supported on `W`).
+    have hhInt : Integrable ((Set.Icc (-(n : ℝ)) n).indicator h) (volume : Measure ℝ) :=
+      hhIntW.integrable_indicator hWmeas
+    -- The per-subset integral is `0`: test against the window indicator.
+    have hzero : ∀ s : Set ℝ, MeasurableSet s → (volume : Measure ℝ) s < ∞ →
+        ∫ x in s, (Set.Icc (-(n : ℝ)) n).indicator h x ∂(volume : Measure ℝ) = 0 := by
+      intro s hs _
+      rw [setIntegral_indicator hWmeas]
+      set S : Set ℝ := s ∩ W with hSdef
+      have hSmeas : MeasurableSet S := hs.inter hWmeas
+      have hSfin : (volume : Measure ℝ) S ≠ ∞ :=
+        ne_top_of_le_ne_top hWfin (measure_mono Set.inter_subset_right)
+      -- `1_S ∈ D_φ` (symbol bounded by `n + Δ` on `S ⊆ W`).
+      set xS : Lp ℂ 2 (volume : Measure ℝ) := indicatorConstLp 2 hSmeas hSfin (1 : ℂ) with hxSdef
+      have hxScoe : (xS : ℝ → ℂ) =ᵐ[(volume : Measure ℝ)] S.indicator (fun _ => (1 : ℂ)) :=
+        indicatorConstLp_coeFn
+      have hxSdom : xS ∈ unbdMulDomain (gapSymbol Δ) := by
+        refine mem_unbdMulDomain_of_ae_le_mul (C := (n : ℝ) + Δ) (gapSymbol_measurable Δ) xS ?_
+        filter_upwards [hxScoe] with x hx
+        rw [hx]
+        by_cases hxS : x ∈ S
+        · rw [Set.indicator_of_mem hxS, norm_mul, norm_one, mul_one, mul_one]
+          exact norm_gapSymbol_le_on_Icc Δ hΔ n (Set.inter_subset_right hxS)
+        · rw [Set.indicator_of_notMem hxS]; simp
+      -- `∫_S h = ⟪shift z ⟨1_S,_⟩, y⟫ = 0`.
+      have hinner :
+          ⟪(unbdMulUO (μ := (volume : Measure ℝ)) (gapSymbol_measurable Δ)).shiftByScalar z
+              ⟨xS, hxSdom⟩, y⟫_ℂ = ∫ a, S.indicator h a ∂(volume : Measure ℝ) := by
+        rw [L2.inner_def]
+        refine integral_congr_ae ?_
+        filter_upwards [unbdMulUO_shiftByScalar_coeFn (gapSymbol_measurable Δ) z ⟨xS, hxSdom⟩,
+          hxScoe] with a hsa hxa
+        rw [hsa, RCLike.inner_apply']
+        by_cases haS : a ∈ S
+        · rw [Set.indicator_of_mem haS]
+          rw [show (xS : ℝ → ℂ) a = (1 : ℂ) by rw [hxa, Set.indicator_of_mem haS]]
+          rw [hhdef]; simp [map_sub]
+        · rw [Set.indicator_of_notMem haS]
+          rw [show (xS : ℝ → ℂ) a = (0 : ℂ) by rw [hxa, Set.indicator_of_notMem haS]]
+          simp
+      rw [integral_indicator hSmeas] at hinner
+      rw [← hinner]
+      exact hy ⟨xS, hxSdom⟩
+    -- Apply: `hₙ =ᵐ 0`.
+    exact Integrable.ae_eq_zero_of_forall_setIntegral_eq_zero hhInt hzero
+  -- Step B: union the windows. `⋃ n, Icc (-n) n = univ` ⇒ `h =ᵐ 0`.
+  have hcover : ⋃ n : ℕ, Set.Icc (-(n : ℝ)) (n : ℝ) = Set.univ := by
+    ext x
+    simp only [Set.mem_iUnion, Set.mem_Icc, Set.mem_univ, iff_true]
+    obtain ⟨n, hn⟩ := exists_nat_ge |x|
+    exact ⟨n, ⟨by linarith [neg_abs_le x], by linarith [le_abs_self x]⟩⟩
+  have hae : h =ᵐ[(volume : Measure ℝ)] 0 := by
+    have hrestrict : ∀ n : ℕ, h =ᵐ[volume.restrict (Set.Icc (-(n : ℝ)) n)] 0 := by
+      intro n
+      have h1 : (Set.Icc (-(n : ℝ)) n).indicator h
+          =ᵐ[volume.restrict (Set.Icc (-(n : ℝ)) n)] h :=
+        indicator_ae_eq_restrict measurableSet_Icc
+      have h2 : (Set.Icc (-(n : ℝ)) n).indicator h
+          =ᵐ[volume.restrict (Set.Icc (-(n : ℝ)) n)] 0 :=
+        ae_restrict_of_ae (hwindow n)
+      exact h1.symm.trans h2
+    have := (ae_eq_restrict_iUnion_iff (fun n : ℕ => Set.Icc (-(n : ℝ)) (n : ℝ)) h 0).mpr hrestrict
+    rwa [hcover, Measure.restrict_univ] at this
+  -- Step C: conclude `y = 0`. Off the null level set `{φ = z}`, `conj(φ−z) ≠ 0` forces `y = 0`.
+  rw [Lp.eq_zero_iff_ae_eq_zero]
+  -- The level set `{x | gapSymbol Δ x = z}` is null (real `z` ⇒ ⊆ a single point).
+  have hnull : (volume : Measure ℝ) {x : ℝ | gapSymbol Δ x = z} = 0 := by
+    have hsub : {x : ℝ | gapSymbol Δ x = z} ⊆ {z.re - Δ} := by
+      intro x hx
+      simp only [Set.mem_setOf_eq] at hx
+      have hxre : gapSymbolReal Δ x = z.re := by
+        have := congrArg Complex.re hx
+        simpa [gapSymbol, Complex.ofReal_re] using this
+      rw [Set.mem_singleton_iff]
+      by_cases hx0 : x ≤ 0
+      · -- `x ≤ 0` forces `z = 0` (symbol vanishes there), excluded by `hzne`. (Reuses the exact
+        -- argument of `gappedOperator_pointSpectrum_subset_zero`.)
+        rw [gapSymbolReal, if_pos hx0] at hxre
+        exact absurd (show z = 0 by apply Complex.ext <;> simp [hzim, ← hxre]) hzne
+      · rw [gapSymbolReal, if_neg hx0] at hxre; linarith
+    exact measure_mono_null hsub Real.volume_singleton
+  filter_upwards [hae, Lp.coeFn_zero ℂ 2 (volume : Measure ℝ),
+    (measure_eq_zero_iff_ae_notMem.mp hnull)] with x hx _hx0 hxnotlevel
+  -- `hx : h x = 0 x`; `hxnotlevel : φ x ≠ z` ⇒ `conj(φ x − z) ≠ 0` ⇒ `y x = 0`.
+  rw [hhdef] at hx
+  have hxz : (starRingEnd ℂ) (gapSymbol Δ x - z) * (y : ℝ → ℂ) x = 0 := hx
+  rw [Pi.zero_apply]
+  by_contra hyne
+  apply hxnotlevel
+  show gapSymbol Δ x = z
+  have hconj0 : (starRingEnd ℂ) (gapSymbol Δ x - z) = 0 := by
+    rcases mul_eq_zero.mp hxz with hc | hc
+    · exact hc
+    · exact absurd hc hyne
+  have hsub0 : gapSymbol Δ x - z = 0 := by
+    have := congrArg (starRingEnd ℂ) hconj0
+    simpa using this
+  exact sub_eq_zero.mp hsub0
+
+/-- **`continuousSpectrum (gapped) = [Δ, ∞)`** — the gapped operator's continuous spectrum is
+*exactly* the band above the gap. The structural inclusion `⊆` is
+`gappedOperator_continuousSpectrum_subset`; the reverse `⊇` is the substance: every real `z ≥ Δ` is
+in the continuous spectrum. Its three conjuncts: (1) `z ∉ pointSpectrum = {0}` since `z.re ≥ Δ > 0`
+so `z ≠ 0`; (2) the shifted range is dense — `Ran(M_φ − z)ᗮ = ⊥`
+(`gappedOperator_range_orthogonal_eq_zero`), via the orthogonal-complement scaffold of
+`residualSpectrum_empty_of_isSelfAdjoint`; (3) `(M_φ − z)` is not surjective —
+`z ∈ σ` (`gappedOperator_spectrum`), and a surjective injective closed operator would be in the
+resolvent set (`closed_bijective_boundedInverse` + `gappedOperator_isClosed`), a contradiction.
+Together with `gappedOperator_pointSpectrum = {0}` this completes the spectral decomposition
+`σ = {0} ⊔ [Δ, ∞)`: a point eigenvalue at the bottom, continuous spectrum above the gap. -/
+theorem gappedOperator_continuousSpectrum (Δ : ℝ) (hΔ : 0 < Δ) :
+    (gappedOperator Δ).continuousSpectrum = {z : ℂ | z.im = 0 ∧ Δ ≤ z.re} := by
+  refine Set.Subset.antisymm (gappedOperator_continuousSpectrum_subset Δ hΔ) ?_
+  rintro z ⟨hzim, hzre⟩
+  -- `z ≠ 0`: `z.re ≥ Δ > 0`.
+  have hzne : z ≠ 0 := by
+    intro h; rw [h] at hzre; simp at hzre; linarith
+  refine ⟨?_, ?_, ?_⟩
+  · -- Conjunct 1: `z ∉ pointSpectrum = {0}`.
+    rw [gappedOperator_pointSpectrum]
+    simp only [Set.mem_singleton_iff]
+    exact hzne
+  · -- Conjunct 2: dense range. Orthogonal complement is trivial.
+    rw [dense_iff_closure_eq]
+    set K := LinearMap.range ((gappedOperator Δ).shiftByScalar z)
+    have hK_orth : Kᗮ = ⊥ := by
+      rw [Submodule.eq_bot_iff]
+      intro yv hyv
+      refine gappedOperator_range_orthogonal_eq_zero Δ hΔ z hzim hzne yv (fun v => ?_)
+      exact (K.mem_orthogonal yv).mp hyv _ (LinearMap.mem_range.mpr ⟨v, rfl⟩)
+    have hcl_orth : K.topologicalClosureᗮ = ⊥ := by
+      rw [Submodule.orthogonal_closure]; exact hK_orth
+    haveI : CompleteSpace K.topologicalClosure := isClosed_closure.completeSpace_coe
+    have hcl_top : K.topologicalClosure = ⊤ := Submodule.orthogonal_eq_bot_iff.mp hcl_orth
+    have h := SetLike.ext'_iff.mp hcl_top
+    simp only [Submodule.topologicalClosure_coe, Submodule.top_coe] at h
+    exact h
+  · -- Conjunct 3: not surjective. `z ∈ σ`, but injective + surjective + closed ⇒ resolvent.
+    intro hsurj
+    -- Injectivity from `z ∉ pointSpectrum`.
+    have hinj : Function.Injective ((gappedOperator Δ).shiftByScalar z) := by
+      rw [injective_iff_map_eq_zero]
+      intro v hv
+      by_contra hvne
+      have : z ∈ (gappedOperator Δ).pointSpectrum := ⟨v, hvne, hv⟩
+      rw [gappedOperator_pointSpectrum, Set.mem_singleton_iff] at this
+      exact hzne this
+    -- `z ∈ resolventSet` from closed + bijective.
+    have hres : z ∈ (gappedOperator Δ).resolventSet :=
+      ⟨⟨hinj, hsurj⟩,
+        closed_bijective_boundedInverse (gappedOperator Δ) z (gappedOperator_isClosed Δ) hinj hsurj⟩
+    -- But `z ∈ σ = resolventSetᶜ`.
+    have hspec : z ∈ (gappedOperator Δ).spectrum := by
+      rw [gappedOperator_spectrum Δ hΔ]
+      exact Or.inr ⟨hzim, hzre⟩
+    exact hspec hres
+
 #check @essRange_gapSymbol
 #check @gappedOperator
 #check @gappedOperator_spectrum
@@ -277,6 +492,8 @@ theorem gappedOperator_isClosed (Δ : ℝ) : (gappedOperator Δ).IsClosed :=
 #check @gappedOperator_pointSpectrum
 #check @gappedOperator_continuousSpectrum_subset
 #check @gappedOperator_isClosed
+#check @gappedOperator_continuousSpectrum
+#print axioms gappedOperator_continuousSpectrum
 
 end UnboundedOperator
 
@@ -294,5 +511,6 @@ assert_no_sorry UnboundedOperator.gappedOperator_zero_mem_pointSpectrum
 assert_no_sorry UnboundedOperator.gappedOperator_pointSpectrum
 assert_no_sorry UnboundedOperator.gappedOperator_continuousSpectrum_subset
 assert_no_sorry UnboundedOperator.gappedOperator_isClosed
+assert_no_sorry UnboundedOperator.gappedOperator_continuousSpectrum
 end PhysProof
 -- ============================================================
