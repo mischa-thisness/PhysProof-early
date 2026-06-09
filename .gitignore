@@ -66,6 +66,10 @@ tests/node_modules/
 .audit-cache.json
 .paradigm-data.json
 
+# AXLE (Axiom Lean Engine) on-disk response cache — regenerated; never committed.
+# Sidecars .axle-audit.json / .axle-intel.json are dashboard data (commit when wired).
+.axle-cache/
+
 # Generated databases — TRACKED, uniformly with the other regenerated state
 # files (.audit-db, .proof-metrics-db, the *-report.json set, etc).
 # 2026-05-20 audit: the prior "Generated databases" ignore block listed

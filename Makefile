@@ -107,6 +107,13 @@ help:
 	@echo "  make prove             Parallel prove (TARGET=name or auto)"
 	@echo "  make watch F=...       File watcher + incremental build"
 	@echo ""
+	@echo "  AXLE (advisory 2nd oracle; local build is THE gate; fail-soft no key)"
+	@echo "  ─────────────────────────────────────────────────────────────"
+	@echo "  make axle              Selftest: live env probe + key status"
+	@echo "  make axle-env          List AXLE stock environments"
+	@echo "  make axle-smoke        Phase-0 smoke test (TARGET=file optional)"
+	@echo "  make axle-audit TARGET=f.lean [APPLY=1]  extract_decls audit → sidecars"
+	@echo ""
 	@echo "  Effort Protocol (session 248)"
 	@echo "  ─────────────────────────────────────────────────────────────"
 	@echo "  make effort            One-line effort summary (or per-target with TARGET=)"
@@ -612,6 +619,23 @@ stratification:
 
 build-queue:
 	@python3 scripts/build-queue.py $(ARGS)
+
+# AXLE (Axiom Lean Engine) — advisory second oracle; local build stays THE gate.
+# All fail-soft: no AXLE_API_KEY => clean skip, exit 0. See
+# META/axle-integration-proposal-2026-06-08.md.
+.PHONY: axle axle-env axle-smoke axle-audit
+axle:
+	@python3 scripts/axle.py selftest
+axle-env:
+	@python3 scripts/axle.py environments
+axle-smoke:
+	@bash scripts/axle-smoke.sh $(TARGET)
+axle-audit:
+ifndef TARGET
+	@echo "usage: make axle-audit TARGET=PhysProof/Path/To/File.lean [APPLY=1]"
+else
+	@python3 scripts/axle-audit.py $(TARGET) $(if $(APPLY),--apply,)
+endif
 
 prove:
 ifndef TARGET
