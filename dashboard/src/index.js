@@ -10,6 +10,7 @@ import { MASCOT_SVG } from './assets/mascot.js';
 import { AWARENESS_PAPER_HTML, AWARENESS_FIGURES } from './assets/awareness-paper.js';
 import { IN_VERSE_PAPER_HTML, IN_VERSE_FIGURES } from './assets/in-verse-paper.js';
 import { CHIANG_REPLY_PAPER_HTML, CHIANG_REPLY_FIGURES } from './assets/chiang-reply-paper.js';
+import { COMPRESSION_INTELLIGENCE_PAPER_HTML, COMPRESSION_INTELLIGENCE_FIGURES } from './assets/compression-intelligence-paper.js';
 import { CYCLIC_UNIVERSE_PAPER_HTML, CYCLIC_UNIVERSE_FIGURES } from './assets/cyclic-universe-paper.js';
 import { YANG_MILLS_PAPER_HTML, YANG_MILLS_FIGURES } from './assets/yang-mills-paper.js';
 import { BOOTSTRAP_PAPER_HTML, BOOTSTRAP_FIGURES } from './assets/bootstrap-paper.js';
@@ -227,6 +228,30 @@ export default {
         var crFigSvg = CHIANG_REPLY_FIGURES[crFigName];
         if (!crFigSvg) return new Response("Figure not found", { status: 404 });
         return new Response(crFigSvg, {
+          headers: withSecurityHeaders({
+            "Content-Type": "image/svg+xml; charset=utf-8",
+            "Cache-Control": "public, max-age=3600"
+          })
+        });
+      }
+
+      // Compression Is Intelligence, Compiled (Papers/compression-intelligence/)
+      if (path === "/compression-intelligence" || path === "/compression-intelligence/") {
+        return new Response(COMPRESSION_INTELLIGENCE_PAPER_HTML, {
+          headers: withSecurityHeaders({
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "public, max-age=300"
+          })
+        });
+      }
+      if (path.startsWith("/compression-intelligence/figures/") && path.endsWith(".svg")) {
+        var ciFigName = path.slice("/compression-intelligence/figures/".length);
+        if (!/^[a-zA-Z0-9_.\-]+\.svg$/.test(ciFigName)) {
+          return new Response("Invalid figure name", { status: 400 });
+        }
+        var ciFigSvg = COMPRESSION_INTELLIGENCE_FIGURES[ciFigName];
+        if (!ciFigSvg) return new Response("Figure not found", { status: 404 });
+        return new Response(ciFigSvg, {
           headers: withSecurityHeaders({
             "Content-Type": "image/svg+xml; charset=utf-8",
             "Cache-Control": "public, max-age=3600"

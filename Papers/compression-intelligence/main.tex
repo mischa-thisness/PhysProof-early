@@ -1,0 +1,179 @@
+\documentclass[11pt]{article}
+% Compression Is Intelligence, Compiled — LaTeX twin of index.html.
+% The live dashboard serves index.html, not this PDF. Build: ./build.sh
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+
+\title{\textbf{Compression Is Intelligence, Compiled}\\[4pt]
+\large\itshape 3Blue1Brown's entropy lesson as kernel-checkable information
+theory --- and what ``compression is intelligence'' can and cannot mean}
+\author{Mischa \quad\textit{with co-authorship by} Claude Opus 4.8\\
+\small PhysProof: Physics, Computation, and Information --- Formalised}
+\date{Version 1.0 \quad 2026-06-08}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+3Blue1Brown's \emph{Reinventing Entropy} derives, from the premise that a perfect
+compressor's output is indistinguishable from random noise, the information
+content $-\log p$, the entropy $H=-\sum p\log p$, and Shannon's noiseless coding
+theorem, and frames the whole as preparation for the claim that ``compression is
+intelligence.'' We observe that the video's classical-information content was
+exactly a hole in PhysProof, which had deep \emph{algorithmic} information theory
+and \emph{quantum} entropy but no classical Shannon entropy. So we built it: the
+new subtree \code{PhysProof/Foundations/InformationTheory/} proves, sorry-free and
+axiom-free, entropy with $0\le H\le\log n$; the discrete Gibbs inequality
+$\KL\ge 0$; and the complete noiseless source-coding theorem $H\le L<H+1$ ---
+achievability (the Shannon code $\lceil-\log_2 p\rceil$) and the converse (no
+Kraft-admissible code beats $H$). We then compile the video's eight claims into a
+five-valued register-sort: four proven in house, one a true identity with a
+modeling claim, one a stated correspondence (hedged by Grant himself), one
+empirically correlated, one a permanent gap (the Kolmogorov-optimal compressor is
+uncomputable). The only non-tautological content is three permanent \code{sorry}s,
+which is the paper's real claim: the mathematics behind ``compression is
+intelligence'' is the easy part, and the slogan's weight migrates entirely onto
+the three places the proof stops.
+\end{abstract}
+
+\section{Introduction: a hole shaped like a video}
+The video's premise is one move: a perfect compressor produces output
+indistinguishable from random noise, so a message a perfect scheme encodes in $n$
+bits had probability $2^{-n}$; taking $-\log_2$ gives the bits it deserves,
+$-\log_2 p$. The average is the entropy $H$, and ``no code beats $H$ while some
+code gets within one bit'' is the noiseless coding theorem. PhysProof had a
+Brainfuck gap-detector, a proof that Kolmogorov complexity is uncomputable, the
+Solomonoff prior, and an already-proven Kraft inequality --- but no classical
+Shannon entropy at all. The video named a hole in the library shaped like its own
+lesson; the bulk of this paper is the mathematics that fills it, and then an honest
+accounting of which of the video's \emph{claims} it settles.
+
+\section{What the video proves, proved in house}
+Everything here is a genuine theorem in
+\code{Foundations/InformationTheory/}, kernel-checked, sorry-free, and guarded by
+\code{assert\_pure\_kernel}.
+
+\begin{definition}[Finite distribution, information, entropy]
+A \code{FinDist} over a finite type has $\code{prob}\ge 0$ and $\sum\code{prob}=1$.
+Information content of $i$ is $-\log p_i$; entropy is
+$H(p)=\sum_i\operatorname{negMulLog}(p_i)=-\sum_i p_i\log p_i$. We use nats for $H$
+and bits ($H_b=H/\log 2$) for coding.
+\end{definition}
+
+\begin{theorem}[Entropy is expected surprisal]
+\code{H\_eq\_expected\_surprisal}: $H(p)=\sum_i p_i(-\log p_i)$;
+\code{H\_nonneg}: $0\le H$; \code{H\_le\_log\_card}: $H\le\log n$ (Jensen on the
+concave $\operatorname{negMulLog}$, uniform weights), with equality for the uniform
+distribution (\code{uniform\_maximizes\_entropy}).
+\end{theorem}
+
+\begin{theorem}[Kraft admissibility of the Shannon code]
+$\ell$ is \emph{Kraft-admissible} if $\sum_i 2^{-\ell_i}\le 1$. The Shannon code
+$\ell_i=\lceil-\log_2 p_i\rceil$ is admissible
+(\code{shannonCode\_kraft\_admissible}), since $2^{-\lceil-\log_2 p_i\rceil}\le p_i$.
+This specialises the project's existing \code{KraftInequalityHolds}.
+\end{theorem}
+
+\begin{theorem}[Noiseless source-coding theorem, $H\le L<H+1$]
+Let $L(p,\ell)=\sum_i p_i\ell_i$ (bits).
+\emph{Achievability} (\code{source\_coding\_theorem}): the Shannon code satisfies
+$H_b(p)\le L<H_b(p)+1$.
+\emph{Converse} (\code{entropy\_le\_expected\_length}): every Kraft-admissible code
+has $H_b(p)\le L$. The lengths induce $q_i=2^{-\ell_i}/Z$, $Z=\sum 2^{-\ell_i}\le 1$;
+then $L\log 2=H(p)+\KL(p\Vert q)-\log Z$, and $\KL\ge 0$ (Gibbs), $\log Z\le 0$
+(Kraft).
+\end{theorem}
+
+\section{Cross-entropy is the pre-training loss}
+\begin{definition}[Cross-entropy and discrete divergence]
+$H(p,q)=-\sum_i p_i\log q_i$; $\KL(p\Vert q)=\sum_i p_i\log(p_i/q_i)$. Mathlib's KL
+is measure-theoretic; the finite form here is built fresh on $\log x\le x-1$.
+\end{definition}
+\begin{theorem}[Gibbs and the decomposition]
+\code{klDivD\_nonneg}: $\KL\ge 0$. \code{crossEntropy\_eq\_H\_add\_kl}:
+$H(p,q)=H(p)+\KL(p\Vert q)$. \code{gibbs\_inequality}: $H(p)\le H(p,q)$, equality
+iff $q=p$.
+\end{theorem}
+A model minimising next-token cross-entropy is minimising $\KL(p\Vert q)$ with an
+irreducible floor at $H(p)$. The identity is a theorem; ``and that is how you build
+a mind'' is a modeling claim, classified \code{trueIdentityModelingClaim}, not
+proved.
+
+\section{``Compression is intelligence'': a taxonomy, not a theorem}
+Grant hedges the slogan himself (``the safer claim would be that the mathematical
+theory of compression is bizarrely relevant to artificial intelligence''). We make
+the hedge mechanical: \code{CompressionIntelligence.lean} sorts eight claims into
+five dispositions. The classifier is a \emph{tautology of construction}; the
+content is the citations, four of which are real theorems restated as examples.
+Distribution: \textbf{4 proven $\cdot$ 1 identity-plus-model $\cdot$ 1 stated
+correspondence $\cdot$ 1 empirical $\cdot$ 1 permanent gap}. The deepest honest
+statement underneath the slogan is Solomonoff dominance (already proven): the
+universal prior out-predicts every computable model --- the rigorous shadow of
+``the best compressor is the best predictor,'' but not the slogan.
+
+\section{The three things this does not prove}
+Three permanent \code{sorry}s (typed, not \code{axiom}; non-vacuous, surviving the
+project's own scanners). Each literal statement is a weak shadow of an intended
+claim naming ``understanding,'' ``the optimal-compression ideal,'' or ``agency'';
+the \code{sorry} marks the intended claim open.
+\begin{proposition}[Compression is not understanding]
+\code{compression\_is\_not\_understanding}. Low cross-entropy is predictive
+accuracy, not semantic grounding. \textbf{Do not discharge.}
+\end{proposition}
+\begin{proposition}[The optimal compressor is unrealizable]
+\code{optimal\_compressor\_unrealizable}. $K$ is uncomputable (\code{K\_not\_computable}),
+so ``intelligence = optimal compression'' names an unreachable ideal.
+\textbf{Do not discharge.}
+\end{proposition}
+\begin{proposition}[Loss-minimization is not agency]
+\code{loss\_minimization\_is\_not\_agency}. A number going down is not a
+goal-bearing, liability-bearing agent (cf.\ AWARENESS Prop.~4.6).
+\textbf{Do not discharge.}
+\end{proposition}
+
+\section{Modern footing: scaling and the entropy floor}
+Shannon estimated English at $\approx 1$ bit/char by interviewing human predictors
+\cite{shannon1951}. The modern move designs the predictor: LLMs are general-purpose
+compressors \cite{deletang2023}; benchmark intelligence tracks bits-per-character
+nearly linearly \cite{huang2024}; scaling laws \cite{kaplan2020,hoffmann2022}
+describe cross-entropy falling toward the irreducible floor $H(p)$ that \S3 proves
+it cannot cross. The lineage --- Solomonoff, Hutter's AIXI, the Hutter Prize,
+Mahoney's compression test --- is real, and is correlation, not the asserted
+identity.
+
+\section{Conclusion}
+Compiling the video filled the library's missing classical Shannon layer. The
+register-sort is the result: four theorems, one identity-plus-model, one hedged
+correspondence, one empirical correlation, one permanent gap. The mathematics is
+the easy part; the slogan's weight lands, cleanly, on three \code{sorry}s.
+
+\begin{thebibliography}{9}
+\bibitem{shannon1948} C.~E. Shannon (1948). A mathematical theory of communication.
+\emph{Bell Syst. Tech. J.} 27.
+\bibitem{shannon1951} C.~E. Shannon (1951). Prediction and entropy of printed
+English. \emph{Bell Syst. Tech. J.} 30(1).
+\bibitem{deletang2023} G.~Del\'etang et al. (2023). Language modeling is
+compression. arXiv:2309.10668.
+\bibitem{huang2024} Y.~Huang et al. (2024). Compression represents intelligence
+linearly. arXiv:2404.09937.
+\bibitem{kaplan2020} J.~Kaplan et al. (2020). Scaling laws for neural language
+models. arXiv:2001.08361.
+\bibitem{hoffmann2022} J.~Hoffmann et al. (2022). Training compute-optimal large
+language models. arXiv:2203.15556.
+\bibitem{hutter2005} M.~Hutter (2005). \emph{Universal Artificial Intelligence}.
+Springer.
+\bibitem{livitanyi} M.~Li, P.~Vit\'anyi (2008). \emph{An Introduction to Kolmogorov
+Complexity}. Springer.
+\bibitem{3b1b} 3Blue1Brown (2026). \emph{Reinventing Entropy}.
+\url{https://www.youtube.com/watch?v=l6DKRf-fAAM}.
+\end{thebibliography}
+\end{document}
