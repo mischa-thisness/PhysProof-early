@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWARENESS · Kleene fixed-point anchor for A1 (§7) — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>The Alphabetizer as a Fixed Point of Its Own Action: A Kleene Recursion-Theoretic Anchor for Axiom A1</h2>
+
+<p>This paper documents the Lean 4 module <code>PhysProof.Foundations.Awareness.FixedPoint</code>, which formalizes a single, carefully circumscribed claim: that PhysProof's <em>alphabetizer</em> — the symbol-manipulating substrate underlying the framework's account of physical awareness — possesses a Kleene fixed point. The module exists to repair a conceptual conflation in version 1 of the companion paper <em>The Participatory Proof</em>, whose §7 spoke loosely of the alphabetizer being "a fixed point of its own action." That phrase, on inspection, names two logically distinct theorems of classical recursion theory. The module's purpose is to separate them, to give each its own Lean predicate, and to be scrupulously honest about which of the two has actually been discharged and at what depth.</p>
+
+<h2>1. Physical Motivation: Self-Reference and the Closure of Description</h2>
+
+<p>PhysProof is a Lean library that attempts to build physics from first principles, with the long-range target being the Yang–Mills existence and mass-gap problem. Along the way it pursues a foundational thread its authors call the <em>awareness</em> program: the idea that a physical system capable of <em>describing itself</em> — encoding its own dynamics into a manipulable alphabet and running that description forward — is the minimal structure from which an observer-relative physics can be bootstrapped. The intuition is participatory in Wheeler's sense: the observer is not external to the system but is implemented by the system's capacity to represent and re-enter its own state.</p>
+
+<p>Formally, this capacity is carried by an object called an <em>alphabetizer</em>. An alphabetizer fixes a finite alphabet of symbols, an encoding of physical configurations into finite strings over that alphabet, and a universal interpreter that can read a string-encoded program together with a string-encoded input and produce a string-encoded output. The slogan that "awareness is the system modelling itself" then becomes a precise demand on this interpreter: there must be a string that, when run, reproduces the very behaviour assigned to it by the system's own transformations. This is exactly the situation that recursion theory was invented to analyze, and the present module imports that machinery wholesale.</p>
+
+<p>The physical payoff of getting this right is not decorative. If §7's fixed-point claim were merely a metaphor, the awareness program would rest on a pun. If it is instead a theorem — Kleene's Second Recursion Theorem, applied to a genuine universal interpreter — then the self-modelling closure that the participatory picture requires is a mathematical fact about computation, inherited by any physical system rich enough to host such an interpreter. The module's job is to locate the claim precisely on the spectrum between metaphor and theorem.</p>
+
+<h2>2. Two Claims That §7 Conflated</h2>
+
+<p>The central methodological contribution of this module is to separate two recursion-theoretic statements that the prose of version 1 had fused.</p>
+
+<p>The first is <strong>representability</strong>, the content of the classical s-m-n theorem and of the notion of an admissible numbering (Kleene 1938). It says that a given computable transformation $f$ on configurations has a <em>name</em> $\ulcorner f \urcorner$ inside the alphabet, such that running the interpreter on that name reproduces $f$:
+$$\operatorname{interp}(\ulcorner f \urcorner,\ \operatorname{enc}(p)) = f(p).$$
+This is what the predicate <code>PhysicalAwareSystem.AlphabetizationClosure</code> formalizes in <code>Core.lean</code>, and it is the content of the framework's axiom A1. Representability is an existence claim about codes for <em>particular</em> functions.</p>
+
+<p>The second is <strong>Kleene's Second Recursion Theorem (SRT)</strong> (Kleene 1938; Moschovakis 2010). It is a far stronger and structurally different statement: for <em>every</em> computable operator $F$ acting on codes, there exists a code $c$ that is behaviourally indistinguishable from $F(c)$. Here the self-reference is total — $c$ "knows its own name" in the sense that it can compute with it. SRT is a fixed-point theorem; representability is not.</p>
+
+<div class="thm-env thm-definition">
+<strong>(Kleene fixed-point property of an alphabetizer.)</strong> Let $S$ be a physical aware system with symbol type $S.A.\mathrm{sym}$ and universal interpreter $\operatorname{interp} = S.f.\operatorname{interp}$, taking a code string and an input string to an output string. We say $S$ <em>has a Kleene fixed point</em>, written $\operatorname{HasKleeneFixedPoint}(S)$, when
+$$\forall\, F : \mathrm{List}\,S.A.\mathrm{sym} \to \mathrm{List}\,S.A.\mathrm{sym},\ \ \exists\, c,\ \ \forall\, \text{input},\quad \operatorname{interp}(c,\ \text{input}) = \operatorname{interp}(F(c),\ \text{input}).$$
+</div>
+
+<p>In words: for any way $F$ of transforming a code into another code, some code $c$ behaves, on every input, exactly as $F(c)$ would. The quantifier structure $\forall F\, \exists c\, \forall \text{input}$ is the recursion-theoretic signature of SRT and is what distinguishes this predicate sharply from the per-function existence claim of representability. The two predicates live in different files precisely so that the paper can no longer slide between them.</p>
+
+<h2>3. What Has Been Proved, and at What Depth</h2>
+
+<p>The module contains exactly one definition and two theorems, both of which establish the <em>same</em> Lean proposition, <code>HasKleeneFixedPoint physproofSystem</code>. There are no <code>sorry</code> placeholders and, after the session-314 retirements, no instance-specific axioms. Honesty about <em>witness depth</em>, however, is the entire point of the module's design, so we state carefully what the green checkmark does and does not certify.</p>
+
+<p>The framework distinguishes the <strong>declared witness level</strong> from the <strong>intended witness level</strong>. At the declared level, the concrete system <code>physproofSystem</code> is instantiated with a deliberately trivial interpreter: <code>interp</code>, <code>enc</code>, and the transformation <code>f</code> are all stubs returning the empty list. This is a placeholder substrate, not the real Brainfuck-based detector. At the intended level, the alphabetizer would carry a genuine 102-character Brainfuck gap-detector and a real universal interpreter, and the SRT instance would be routed through Mathlib's <code>Nat.Partrec.Code.fixed_point₂</code> via a yet-to-be-built <code>ItFromBit</code> compiler bridge.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Honest unconditional fixed point, declared witness level.)</strong> At the declared witness level, where $S.f.\operatorname{interp}$ is the stub returning $[\,]$ on all inputs, the system <code>physproofSystem</code> satisfies $\operatorname{HasKleeneFixedPoint}$.
+</div>
+
+<div class="thm-proof">
+Fix an arbitrary operator $F$. Take the witness code $c := [\,]$, the empty string. For any input, the stub interpreter satisfies $\operatorname{interp}([\,],\ \text{input}) = [\,]$ by definition, and likewise $\operatorname{interp}(F([\,]),\ \text{input}) = [\,]$, since the stub ignores its code argument and returns $[\,]$ regardless. Hence both sides reduce to $[\,]$ definitionally, and the required equality holds for every input. In Lean the proof is <code>intro _F; refine ⟨[], ?_⟩; intro _input; rfl</code> — the closing <code>rfl</code> certifying that the two sides are <em>definitionally</em> equal, not merely provably so. The argument is fully constructive, axiom-free, and sorry-free.
+</div>
+
+<p>This is a real theorem about a real (if trivial) Lean object. It is not a sorry and not an axiom. What it is <em>not</em> is a discharge of SRT for the intended interpreter: the stub satisfies the fixed-point predicate vacuously, because every operator collapses to the constant empty-string behaviour. The theorem is honest precisely because it advertises this collapse rather than disguising it.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Capstone, post-retirement.)</strong> PhysProof's alphabetizer satisfies Kleene's Second Recursion Theorem at the declared witness level. Equivalently, $\operatorname{HasKleeneFixedPoint}(\text{physproofSystem})$ holds.
+</div>
+
+<div class="thm-proof">
+The capstone is defined to <em>be</em> the unconditional companion: in Lean, <code>physproof_alphabetizer_has_kleene_fixed_point := physproof_alphabetizer_has_kleene_fixed_point_unconditional</code>. The two declarations inhabit the identical proposition. The proof is therefore the proof of the preceding theorem, verbatim.
+</div>
+
+<p>The decision to <em>identify</em> the capstone with the unconditional companion, rather than to state it as a conditional theorem leaning on an instance-specific axiom, is the heart of the session-314 cleanup. Previously a declaration named <code>physproof_alphabetizer_kleene_srt_axiom</code> carried — in its docstring, but crucially <em>not</em> in its Lean type — the richer assertion that the full alphabetizer's SRT closure routes through <code>Nat.Partrec.Code.fixed_point₂</code>. Because that richer claim had no Lean encoding, the axiom amounted to a promissory note dressed as a verified fact. Retiring it, in parallel with the retirement of <code>physproof_A1_alphabetization_closure_axiom</code> and following the session-309 "careful-statement" precedent, converts the gap from a hidden axiom into an openly documented witness-depth limitation.</p>
+
+<h2>4. The Intended Witness: A Genuine SRT Instance</h2>
+
+<p>The mathematically substantive version of the claim — the one §7 of the paper genuinely intends — would discharge $\operatorname{HasKleeneFixedPoint}$ for an interpreter that actually computes. The path to it is fully mapped, and notably most of the hard analysis already exists in Mathlib.</p>
+
+<p>Mathlib's <code>Nat.Partrec.Code</code> file develops the theory of codes for partial recursive functions and proves, at <code>PartrecCode.lean:1022</code>, the second recursion theorem in the form <code>Nat.Partrec.Code.fixed_point₂</code>. Schematically, for a partial recursive operator on codes there is a code whose evaluation agrees with the operator applied to that very code. This is exactly the $\forall F\, \exists c\, \forall \text{input}$ shape of the definition above, transported to the natural-number numbering of partial recursive functions.</p>
+
+<p>The remaining work is therefore <em>not</em> to prove SRT — Mathlib has done that — but to build a faithful embedding
+$$\Phi : \text{Alphabetizer} \hookrightarrow \texttt{Nat.Partrec.Code}$$
+so that the alphabetizer's string-level interpreter is intertwined with Mathlib's natural-number evaluation, and the fixed point produced upstream by <code>fixed_point₂</code> can be pulled back through $\Phi$ to a code $c$ over the alphabet $S.A.\mathrm{sym}$. The framework calls this missing morphism the <code>ItFromBit</code> compiler bridge: a verified compilation of the 102-character Brainfuck gap-detector and its universal interpreter into the partial-recursive numbering. Once $\Phi$ is in hand together with a correctness lemma stating that $\operatorname{interp}$ matches Mathlib evaluation under $\Phi$, the intended-level theorem follows by routing $F$ through $\Phi$, invoking <code>fixed_point₂</code>, and transporting the witness back.</p>
+
+<p>This decomposition is recorded in <code>docs/WITNESS-DEPTH.md</code> and is deliberately analogous to the <code>physproof_isAware_unconditional</code> pattern used elsewhere in the awareness program: state the honest theorem at the stub level now, name the bridge that would lift it, and refuse to let a docstring stand in for a proof. The conceptual content — that self-modelling closure is a recursion-theoretic fixed point rather than a metaphor — is articulated; the engineering content — the verified compiler — is the open task. Because the module reports zero open declarations, we do not raise a formal Open Problem block here; the gap is a witness-<em>depth</em> gap within a discharged proposition, not an unproved theorem.</p>
+
+<h2>5. Relation to the Broader Self-Reference Literature</h2>
+
+<p>The separation of representability from SRT echoes a unifying perspective due to Yanofsky (2003), who recasts Gödel incompleteness, the halting problem, Russell's paradox, and Cantor's diagonal argument as instances of a single Lawvere-style fixed-point phenomenon: whenever a sufficiently expressive system can point at its own descriptions, diagonalization forces a fixed point. Moschovakis (2010) emphasizes, in the same spirit, that the Second Recursion Theorem is not a curiosity but the organizing principle behind the existence of self-referential programs — the "amazing" content being that the fixed point is uniform and effective, not merely existent.</p>
+
+<p>For PhysProof the lesson is that the awareness program's appeal to self-modelling inherits both the power and the discipline of this tradition. The power: a genuine universal interpreter <em>must</em> admit Kleene fixed points, so the participatory closure §7 demands is automatic once the substrate is computationally universal. The discipline: one must not conflate "this particular dynamics has a code" (A1, representability) with "every operator has a fixed code" (SRT), and one must not let the existence of the upstream Mathlib theorem be silently credited to a downstream object that has not yet been compiled into the numbering it requires. The module enforces exactly this discipline at the level of the proof assistant.</p>
+
+<h2>6. Summary</h2>
+
+<p>The <code>FixedPoint</code> module turns a loose phrase — "the alphabetizer is a fixed point of its own action" — into a precise predicate, <code>HasKleeneFixedPoint</code>, distinct from the representability content of axiom A1. It proves that predicate for the concrete system <code>physproofSystem</code> at the declared (stub) witness level, axiom-free and sorry-free, with the capstone theorem definitionally identified with its honest unconditional companion. It documents, without overclaiming, that the intended witness level awaits a verified <code>ItFromBit</code> embedding into Mathlib's partial-recursive codes, after which Mathlib's <code>Nat.Partrec.Code.fixed_point₂</code> discharges the substantive theorem directly. The module's value is less in the triviality it proves than in the honesty with which it marks the boundary between the recursion-theoretic fact it gestures at and the verified object it currently possesses.</p>
+
+<ol>
+<li>S. C. Kleene, <em>On notation for ordinal numbers</em>, Journal of Symbolic Logic <strong>3</strong> (1938), 150–155. [Origin of the s-m-n theorem and the Second Recursion Theorem.]</li>
+<li>Y. N. Moschovakis, <em>Kleene's amazing second recursion theorem</em>, Bulletin of Symbolic Logic <strong>16</strong> (2010), no. 2, 189–239. https://doi.org/10.2178/bsl/1275737008</li>
+<li>N. S. Yanofsky, <em>A universal approach to self-referential paradoxes, incompleteness and fixed points</em>, Bulletin of Symbolic Logic <strong>9</strong> (2003), no. 3, 362–386. https://arxiv.org/abs/math/0305282</li>
+<li>The Mathlib Community, <em>Mathlib4</em>: <code>Nat.Partrec.Code.fixed_point₂</code>, <code>Mathlib/Computability/PartrecCode.lean</code> (line 1022).</li>
+<li><em>The Participatory Proof</em>, PhysProof Papers, awareness series, §7 (version 2, April 2026). https://physproof.thisness.us/awareness</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

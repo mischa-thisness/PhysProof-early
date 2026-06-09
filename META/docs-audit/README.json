@@ -1,0 +1,170 @@
+{
+  "file": "README.md",
+  "current_bytes": 56414,
+  "health": "Structurally sound and mostly accurate, but carries one HIGH-severity public overclaim (the AWARENESS capstone is described as 'axiom-discharged against 4 instance-specific axioms' in two places, yet those 4 axioms were retired to theorems in sessions 314+340 and `physproof_isAware` is now a GENUINE conjunction of four A1-A4 theorems), plus three theorem-status drifts where README still labels now-PROVED theorems as 'sorry'd' (`born_rule_from_algorithmic_probability`, `bennett_reversibility`) and references a non-existent theorem name (`martin_lof_random_incompressible`). The remaining issues are stale counts: session 574->580, heartbeats 253->285, dashboard nodes 245->253, experiments 199->198 / 197pass->196pass, axiom coverage ~33%->28.7%, '23-dimension' integrity branding (now 22 dimensions / 24 standalone checks), and the domain breakdown summing to 199 not 198. All 48 local file-path links resolve. Lean v4.30.0-rc1, 246 source files, 170193 LOC, 161 axioms across 59 files (122 classified, levels 2/3/4 = 30/24/68) all verified correct.",
+  "findings": [
+    {
+      "kind": "stale-fact",
+      "severity": "high",
+      "anchor": "`physproof_isAware` (axiom-discharged capstone) + `physproof_isAware_unconditional`",
+      "issue": "README describes `physproof_isAware` as an axiom-discharged capstone resting on '4 instance-specific axioms'. Those four axioms (physproof_A1_alphabetization_closure_axiom, landauer_bekenstein_grounding_axiom, honest_count_pipeline_live_axiom, pdg_codata_benchmark_axiom) were retired to theorems in sessions 314+340. The current `physproof_isAware` is a GENUINE conjunction of four A1-A4 theorems, with no axiom dependency of that kind. This is a public overclaim/underclaim about the project's flagship capstone.",
+      "evidence": "PhysProof/Foundations/Awareness/PhysProof.lean line 34 docstring: '`physproof_isAware` \u2014 **genuine** (since session 340)'; body at line 349-354 is `\u27e8physproof_A1_alphabetization_closure, landauer_bekenstein_grounding, honest_count_pipeline_live, pdg_codata_benchmark\u27e9` (four theorems, not axioms); line 152 'What was retired. The previous `physproof_A1_alphabetization_closure_axiom`...'. Both `physproof_isAware` and `physproof_isAware_unconditional` are genuine/sorry-free.",
+      "correct_value": "physproof_isAware is genuine (conjunction of four A1-A4 theorems, since s340); physproof_isAware_unconditional is genuine sorry-free (s258). No '4 instance-specific axioms'.",
+      "proposed_fix": "[`PhysProof.lean`](PhysProof/Foundations/Awareness/PhysProof.lean) \u2014 `physproofSystem` instance + `physproof_isAware` (genuine: a conjunction of the four A1-A4 condition theorems, since the four instance-specific axioms were retired in sessions 314 and 340) + `physproof_isAware_unconditional` (genuine, sorry-free, session 258)."
+    },
+    {
+      "kind": "stale-theorem-status",
+      "severity": "high",
+      "anchor": "`physproof_isAware` axiom-discharged against 4 instance-specific axioms, `physproof_isAware_unconditional` honest sorry companion (session 257)",
+      "issue": "Tier-10 feasibility-table row repeats the retired-axiom framing AND mislabels the unconditional companion as an 'honest sorry companion'. It is now sorry-free (proved s258), and physproof_isAware is genuine, not axiom-discharged.",
+      "evidence": "PhysProof/Foundations/Awareness/PhysProof.lean: `physproof_isAware_unconditional` body is a full `refine \u27e8?_,?_,?_,?_\u27e9` proof (lines 384-411) closed by rfl/norm_num/exact with an `assert_no_sorry physproof_isAware_unconditional` guard at line 414. physproof_isAware body is the four-theorem conjunction.",
+      "correct_value": "physproof_isAware is genuine (four A1-A4 theorems); physproof_isAware_unconditional is sorry-free (proved s258); Core.lean zero sorrys / zero axioms.",
+      "proposed_fix": "| 10 | AWARENESS \u2014 *The Participatory Proof* (paper published April 2026) | Capstone proved -- four-condition predicate `IsAware \u03b5` (A1 alphabetization closure + A2 thermodynamic grounding + A3 honest self-accounting + A4 empirical coupling), `physproof_isAware` genuine (conjunction of four A1-A4 theorems; the four instance-specific axioms were retired sessions 314/340), `physproof_isAware_unconditional` sorry-free (proved session 258); `Core.lean` zero sorrys / zero axioms |"
+    },
+    {
+      "kind": "stale-theorem-status",
+      "severity": "high",
+      "anchor": "(sorry'd: `born_rule_from_algorithmic_probability`)",
+      "issue": "README labels `born_rule_from_algorithmic_probability` as sorry'd; it is now proved (sorry-free, with an assert_no_sorry guard). Public underclaim of a proved result.",
+      "evidence": "PhysProof/Foundations/Probability/BornRuleFromBits.lean line 266-276: theorem body is `intro n hn amplitudes hnorm; exact \u27e8fun i => Complex.normSq_nonneg _, hnorm\u27e9`; line 332 `assert_no_sorry born_rule_from_algorithmic_probability`.",
+      "correct_value": "born_rule_from_algorithmic_probability is proved (sorry-free) \u2014 though it proves the weaker 'Born probabilities are well-defined (nonneg and sum to 1)' statement, not a full derivation.",
+      "proposed_fix": "- The [Born rule](PhysProof/Foundations/Probability/BornRuleFromBits.lean) (p = |\u03c8|\u00b2) is consistent with algorithmic probability (proved: `born_rule_from_algorithmic_probability`)"
+    },
+    {
+      "kind": "stale-theorem-status",
+      "severity": "high",
+      "anchor": "Bennett's theorem: any computation can be made reversible (sorry'd: `bennett_reversibility`)",
+      "issue": "README labels `bennett_reversibility` as sorry'd; it is now proved (sorry-free, with an assert_no_sorry guard). The proof is deliberately weak (the existential is too broad to capture the computational content, per the source NOTE), but it is NOT sorry'd.",
+      "evidence": "PhysProof/Foundations/ReversibleComputation.lean line 282-302: body `intro f; exact \u27e8\u2115, f, id, fun _ => [], fun _ => List.forall_mem_nil _, fun _ => rfl\u27e9`; line 337 `assert_no_sorry bennett_reversibility`. (The in-file docstring at line 39 still says '(sorry'd)' but the proof is closed.)",
+      "correct_value": "bennett_reversibility is proved (sorry-free), as a weak existential witness; the strong computational version remains future work.",
+      "proposed_fix": "- Bennett's theorem: any computation can be made reversible (proved as a weak existential witness: `bennett_reversibility`)"
+    },
+    {
+      "kind": "broken-ref",
+      "severity": "medium",
+      "anchor": "Martin-Lof randomness = Kolmogorov incompressibility (forward direction proved: `martin_lof_random_incompressible`)",
+      "issue": "The named theorem `martin_lof_random_incompressible` does not exist in the source. It appears only in a docstring note stating the biconditional's backward direction 'was FALSE'. The actual forward-direction theorem is named `mlrandom_implies_incompressible`.",
+      "evidence": "grep finds no `theorem martin_lof_random_incompressible`; PhysProof/Foundations/Probability/MartinLofRandomness.lean line 714 only mentions the name in a comment ('backward direction was FALSE'). The real theorem is `mlrandom_implies_incompressible` (line 581, proved via `absurd hrand (mlrandom_false s)`).",
+      "correct_value": "Theorem name is `mlrandom_implies_incompressible` (forward direction; proved, though vacuously at this abstraction level since MLRandom is uninhabited).",
+      "proposed_fix": "- A sequence is [\"truly random\"](PhysProof/Foundations/Probability/MartinLofRandomness.lean) iff it is incompressible -- Martin-Lof randomness = Kolmogorov incompressibility (forward direction proved: `mlrandom_implies_incompressible`)"
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "medium",
+      "anchor": "| Development sessions | 580 |",
+      "issue": "The Project Status table session count (580) is current and correct, but the prose sections still cite 'session 574' as the as-of date in multiple places (lines 377, 439, 510). The headline counts have not moved since 574, but the date stamp and the experiment counts have.",
+      "evidence": ".session-number = 580. The table value 580 is correct; the prose 'As of session 574' / '574 sessions have been completed' / 'Counts as of session 574 (2026-05-28)' are one milestone behind.",
+      "correct_value": "Current session is 580. Update the as-of stamps in lines 377/439/510 to session 580 (the headline 811/723/20/67/1 counts are unchanged and remain correct).",
+      "proposed_fix": "Replace 'As of session 574' -> 'As of session 580', '574 sessions have been completed' -> '580 sessions have been completed', and 'Counts as of session 574 (2026-05-28)' -> 'Counts as of session 580 (2026-05-31)'."
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "medium",
+      "anchor": "| Heartbeats ([`heartbeats.md`](heartbeats.md)) | 253 |",
+      "issue": "Heartbeat count is stale.",
+      "evidence": "heartbeats.json `count` field = 285 (latest_label 286).",
+      "correct_value": "285",
+      "proposed_fix": "| Heartbeats ([`heartbeats.md`](heartbeats.md)) | 285 |"
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "medium",
+      "anchor": "| Dashboard nodes | 245 (across phases 0\u201311) |",
+      "issue": "Dashboard node count is stale.",
+      "evidence": ".sorry-db 'nodes' list length = 253; .axiom-stratification.json stats.nodes_total = 253.",
+      "correct_value": "253",
+      "proposed_fix": "| Dashboard nodes | 253 (across phases 0\u201311) |"
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "medium",
+      "anchor": "| Experiments | 199 across 61 Validation/ files (56 carry `@experiment` benchmarks; 197 pass / 2 fail; 7 domains",
+      "issue": "Experiment total and pass count are stale (off by one each).",
+      "evidence": "data/experiment-benchmark.json stats: total_experiments=198, total_files=56, pass_count=196, fail_count=2 (61 Validation/ source files total; 56 carry @experiment).",
+      "correct_value": "198 experiments across 61 Validation/ files (56 carry @experiment); 196 pass / 2 fail; 7 domains.",
+      "proposed_fix": "| Experiments | 198 across 61 Validation/ files (56 carry `@experiment` benchmarks; 196 pass / 2 fail; 7 domains \u2014 the \"PDG for proof assistants\") |"
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "medium",
+      "anchor": "197/199 experiments pass against PDG 2024 + CODATA 2022",
+      "issue": "A4 description has stale experiment pass/total figures.",
+      "evidence": "data/experiment-benchmark.json: 196 pass of 198 total.",
+      "correct_value": "196/198 experiments pass.",
+      "proposed_fix": "- **A4** empirical coupling \u2014 196/198 experiments pass against PDG 2024 + CODATA 2022"
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "medium",
+      "anchor": "199 experiments across 61 `Validation/` files (197 pass / 2 fail) ground the formal work",
+      "issue": "Selected-proven-results paragraph carries stale experiment counts (appears at line 377).",
+      "evidence": "data/experiment-benchmark.json: 198 total, 196 pass / 2 fail.",
+      "correct_value": "198 experiments, 196 pass / 2 fail.",
+      "proposed_fix": "198 experiments across 61 `Validation/` files (196 pass / 2 fail) ground the formal work against PDG 2024 / CODATA 2022 / EHT / dedicated experiments."
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "medium",
+      "anchor": "199 experiments across 61 `Validation/` files (197 pass / 2 fail) in 7 domains. **All five pillars + L5 audit SHAPED**",
+      "issue": "Feasibility paragraph (line 510) carries stale experiment counts.",
+      "evidence": "data/experiment-benchmark.json: 198 total, 196 pass / 2 fail.",
+      "correct_value": "198 experiments, 196 pass / 2 fail.",
+      "proposed_fix": "199 -> 198 and (197 pass / 2 fail) -> (196 pass / 2 fail) in the line-510 Feasibility sentence."
+    },
+    {
+      "kind": "drift",
+      "severity": "medium",
+      "anchor": "199 experiments across 61 `Validation/` files in 7 domains: particle_physics 67 \u00b7 information_theory 31 \u00b7 condensed_matter 27 \u00b7 cosmology_gravity 25 \u00b7 quantum_gravity 24 \u00b7 quantum_info 23 \u00b7 other 2",
+      "issue": "Empirical-grounding tier row: domain breakdown sums to 199 but actual total is 198; particle_physics is overstated by one (67 vs 66). Pass count also stale.",
+      "evidence": "data/experiment-benchmark.json domains: particle_physics=66, information_theory=31, condensed_matter=27, cosmology_gravity=25, quantum_gravity=24, quantum_info=23, other=2 (sum 198); pass=196 fail=2.",
+      "correct_value": "particle_physics 66 (total 198, 196 pass / 2 fail).",
+      "proposed_fix": "| \u22a5 | Empirical-grounding layer (cross-phase) | 198 experiments across 61 `Validation/` files in 7 domains: particle_physics 66 \u00b7 information_theory 31 \u00b7 condensed_matter 27 \u00b7 cosmology_gravity 25 \u00b7 quantum_gravity 24 \u00b7 quantum_info 23 \u00b7 other 2 (196 pass / 2 fail); PDG 2024 + CODATA 2022 + DOI-cited; ~29% of 161 axioms have experimental coverage via the dependency graph |"
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "medium",
+      "anchor": "~33% with experimental coverage",
+      "issue": "Axiom experimental-coverage percentage is stale in two places (Project Status table line 162 and empirical-grounding tier line 527).",
+      "evidence": ".axiom-dependency-matrix.json stats: axioms_with_experiment_coverage=35 of total_axioms=122, coverage_pct=28.7.",
+      "correct_value": "28.7% (35 of 122 classified axioms), i.e. ~29%.",
+      "proposed_fix": "Replace '~33% with experimental coverage' (line 162) and '~33% of 161 axioms have experimental coverage' (line 527) with '~29% with experimental coverage' / '~29% of axioms (35 of 122 classified) have experimental coverage'."
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "medium",
+      "anchor": "| Integrity checks | 23 dimensions (automated) |",
+      "issue": "'23-dimension' integrity branding is stale throughout. The integrity-summary classifier now has 22 dimensions (CHECKS list), and `make integrity` runs 24 standalone checks. Affects lines 167, 431, 443, 453 (x2), 499.",
+      "evidence": "scripts/integrity-summary.py CHECKS list = 22 entries; Makefile INTEGRITY_CHECKS = 24 targets; integrity target echoes 'Full integrity suite complete (24 standalone checks + axiom trace in session).'; docs/AUDIT-PROTOCOL.md table = 22 dimensions.",
+      "correct_value": "22 integrity dimensions (classifier); 24 standalone `make integrity` checks.",
+      "proposed_fix": "Table row -> '| Integrity checks | 22 dimensions (24 standalone `make integrity` targets) |'; line 453 -> 'PhysProof uses a 22-dimension automated integrity system (`make integrity`, run as 24 standalone checks).'; line 499 comment -> 'run all 24 standalone proof integrity checks'; line 443 -> 'full 22-dimension integrity audit'; line 431 -> 'runs 22 integrity checks in parallel waves'."
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "low",
+      "anchor": "Validation/                           Experimental physics verification (199 experiments, 61 files)",
+      "issue": "Source-tree comment carries stale experiment total.",
+      "evidence": "data/experiment-benchmark.json total_experiments=198.",
+      "correct_value": "198 experiments, 61 files.",
+      "proposed_fix": "  Validation/                           Experimental physics verification (198 experiments, 61 files)"
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "low",
+      "anchor": "lake build           # build everything (~8300 jobs)",
+      "issue": "Approximate build-job count is slightly low. Mild drift on an explicitly-approximate figure.",
+      "evidence": "Verified ground truth: ~8557 build jobs.",
+      "correct_value": "~8557 jobs (round to ~8500).",
+      "proposed_fix": "lake build           # build everything (~8500 jobs)"
+    }
+  ],
+  "must_preserve": [
+    "The three-anchors framing (Yang-Mills mass gap / It from Bit / AWARENESS) and the AWARENESS-section disclaimer that the property is structural and NOT a claim of consciousness/sentience/moral patienthood (lines 134-148).",
+    "Historical/provenance statements that name the session a feature landed (e.g. 'session 247 introduced the four honest-count kinds', 'Sessions 269-273 surfaced...', 'session 272 promoted...', 'session 419 closed the SignedRiesz arc', 'inclSU5_Spin10_injective axiom retired s336') \u2014 these are history, not current-state claims, and must stay.",
+    "The Yang-Mills theorem statement code block and its `sorry -- Millennium Prize Problem` (lines 23-31) \u2014 the open sorry IS the honest content.",
+    "The 'Firsts' table (first formalization claims: Wightman axioms, Yang-Mills mass gap statement, constructor theory, Bell's theorem in Lean 4, causal sets, LCQFT, Regge calculus, etc.).",
+    "The honest-count decomposition language (genuine / specified / axiom-discharged / vacuous) and the 811 = 723 + 20 + 67 + 1 breakdown (verified correct against .proof-kind-summary.json).",
+    "The 3 stuck / paper-\u00a78 permanent admissions 'do-not-discharge by policy' framing (HonestGaps.lean).",
+    "Verified-correct counts that must NOT be 'fixed': 246 Lean source files, 170193 LOC, 161 axioms across 59 files (122 classified, levels 2/3/4 = 30/24/68), 822 tracked declarations, 811 done / 8 open / 3 stuck, K(hasGap) <= 95 with a 102-instruction BF program, Lean v4.30.0-rc1.",
+    "All 48 local markdown file-path links (all currently resolve)."
+  ]
+}

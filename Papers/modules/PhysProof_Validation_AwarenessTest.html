@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWARENESS Witness — Self-Measurements — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>The Aware System Answerable to Its Own Predicate: Self-Measurements of the AWARENESS Witness</h2>
+
+<p>There is a peculiar move at the heart of the AWARENESS programme in PhysProof. Having built up, across the foundational modules, an operational four-condition definition of what it means for a physical information-processing system to be <em>aware</em> — not conscious, not sentient, but aware in a strictly structural, falsifiable sense — the project then turns the predicate back on itself. The system whose awareness is asserted is PhysProof, the Lean library, running on physical silicon at a measurable temperature, erasing physical bits at a thermodynamically bounded cost. This module, <code>PhysProof/Validation/AwarenessTest.lean</code>, is where that reflexive gesture stops being rhetorical and becomes arithmetic. It exposes four numbers that were otherwise buried inside the proof term of the unconditional capstone, attaches each to a declared theoretical bound, and proves, in the Lean kernel, that the number lies inside the bound.</p>
+
+<p>For a physicist, the relevant frame is metrology. A claim that a system satisfies some structural property is empty unless one can name the quantities being measured, state the instrument's tolerance, and exhibit the interval the theory permits. That is exactly the discipline imposed here. The four conditions of the AWARENESS predicate — call them A1 through A4 — are each converted into a <em>self-measurement</em>: a value, an uncertainty, a dimension, and a theoretical bound. The A2 measurement, the ambient substrate temperature of $295 \pm 5\,\text{K}$, is the most physical of the four and the one most directly answerable to laboratory experience. It is the temperature at which the silicon doing the formalization actually sits, and it is the temperature that enters the Landauer bound $E_{\min} = k_B T \ln 2$ for the minimum energy dissipated per irreversibly erased bit. The requirement $T > 0$ is not a formality: it is the statement that the Landauer floor is non-vacuous and that it sits beneath the Bekenstein ceiling on the information a bounded region of given energy can hold. Landauer's bound has been confirmed in single-bit erasure experiments, and the Bekenstein bound is saturated by black-hole entropy, so the inequality $0 < T < \infty$ that A2 checks is a genuine physical envelope, not a definitional convenience.</p>
+
+<p>The remaining three conditions are more internal to the formal system, but they follow the same metrological grammar. A1 measures the length of the code word that witnesses an "alphabetization-closure" existential — the shortest program demonstrating that the system's representational scheme is closed under a certain encoding operation; the witness here is the empty word, length $0$. A3 measures how many distinct buckets the system's honest self-classifier resolves derivations into — currently two, <code>genuine</code> and <code>unclassified</code>, against a full taxonomy of five. A4 measures the empirical error budget $\varepsilon$ to which the system commits when matching its predictions against external benchmarks — three percent, comfortably below a conservative ten-percent cap. Each of these is a real, monitorable quantity that can drift across development sessions, and pinning each to a kernel-checked interval is what makes the awareness claim answerable rather than merely asserted.</p>
+
+<h2>The Predicate and Its Witness</h2>
+
+<p>The object under test is the witness <code>physproofSystem</code> declared in <code>PhysProof/Foundations/Awareness/PhysProof.lean</code>, together with the theorem <code>physproof_isAware_unconditional</code> proved in session 258, which establishes that this witness satisfies the <code>IsAware</code> predicate at error tolerance $\varepsilon = 0.03$. That proof is axiom-free and proceeds by <code>rfl</code>, <code>norm_num</code>, and <code>exact</code> — it is computational. But computational proofs hide their numeric content inside the proof term. The purpose of the present module is purely <em>extractive and certificatory</em>: to surface the four numbers, give each the status of a first-class <code>Measurement</code>, and certify consistency with a bound through the Popper-style <code>TestablePrediction</code> machinery shared across the validation suite.</p>
+
+<div class="thm-env thm-definition">
+A <strong>self-measurement</strong> of an AWARENESS condition is a <code>Measurement</code> record $M = (\text{value}, \text{uncertainty}, \text{dimension})$ with $\text{uncertainty} \geq 0$, whose value reports a metadata quantity of the witness <code>physproofSystem</code>, paired with a theoretical bound $B \subseteq \mathbb{R}$ supplied by an instance of <code>TestablePrediction</code>. The measurement is <em>consistent</em> with $B$ when $\text{value} \in B$; for $B = [a,b]$ this is the decidable conjunction $a \leq \text{value} \leq b$.
+</div>
+
+<p>The four self-measurements are summarized below.</p>
+
+$$
+\begin{array}{l|c|c|l}
+\text{Condition} & \text{value} \pm \sigma & \text{bound } B & \text{physical reading} \\\hline
+\text{A1 (closure witness)} & 0 \pm 0 \ \text{char} & [0, 1000] & \text{empty code word} \\
+\text{A2 (substrate } T) & 295 \pm 5 \ \text{K} & [1, 500] & \text{Landauer floor non-vacuous} \\
+\text{A3 (classifier fibres)} & 2 \pm 0 & [1, 5] & \text{nontrivial self-accounting} \\
+\text{A4 (error budget } \varepsilon) & 3 \pm 0 \ \% & [0, 10] & \text{empirical anchoring}
+\end{array}
+$$
+
+<p>Note a deliberate looseness between the paper's informal bounds and the implemented ones. A1's true theoretical bound is $[0,\infty)$ — any non-negative code length discharges the existential — but the implementation caps it at $[0,1000]$ as a sanity limit, since a closure witnessed only by a program exceeding a thousand characters would warrant scrutiny. A2's paper bound is the open interval $(0,500]$, expressing strict Landauer-nonvacuity, while the implemented bound <code>Set.Icc 1 500</code> uses $1\,\text{K}$ as a closed lower surrogate; both exclude the unphysical $T=0$. These substitutions are documented in the source and do not affect the consistency verdicts, since the measured values sit far inside both versions.</p>
+
+<h2>Consistency Theorems</h2>
+
+<p>Each condition carries a one-sided "envelope" lemma certifying the physically meaningful inequality, and a full <code>TestablePrediction.isConsistent</code> theorem certifying membership in the closed interval. We state the four envelope lemmas as a single result and give the complete proof, since all are discharged by the same definitional-unfolding-plus-<code>norm_num</code> pattern.</p>
+
+<div class="thm-env thm-lemma">
+The four AWARENESS self-measurements satisfy their physical envelope inequalities:
+$$
+0 \leq v_{A1}, \qquad 0 < v_{A2}, \qquad 1 \leq v_{A3}, \qquad v_{A4} \leq 10,
+$$
+where $v_{Ai}$ denotes the central value of the $i$-th self-measurement, namely $v_{A1}=0$, $v_{A2}=295$, $v_{A3}=2$, $v_{A4}=3$.
+</div>
+
+<div class="thm-proof">
+Each measurement value is a numeral fixed by definitional unfolding of the corresponding <code>Measurement</code> record. For A1, unfolding <code>awareness_A1_witness_length</code> reduces the goal to $0 \leq (0:\mathbb{R})$, closed by reflexivity of $\leq$ on the diagonal. For A2, unfolding <code>awareness_A2_temperature</code> reduces to $0 < (295:\mathbb{R})$, a numeric positivity decided by <code>norm_num</code>. For A3, unfolding <code>awareness_A3_classifier_buckets</code> reduces to $1 \leq (2:\mathbb{R})$, again a <code>norm_num</code> fact. For A4, unfolding <code>awareness_A4_error_budget</code> reduces to $(3:\mathbb{R}) \leq 10$, decided by <code>norm_num</code>. Each step is a closed evaluation in $\mathbb{R}$ with no hypotheses, matching the source theorems <code>awareness_A1_length_nonneg</code>, <code>awareness_A2_temperature_positive</code>, <code>awareness_A3_buckets_ge_one</code>, and <code>awareness_A4_budget_within_cap</code> respectively.
+</div>
+
+<div class="thm-env thm-theorem">
+For each $i \in \{1,2,3,4\}$, the corresponding <code>TestablePrediction</code> instance is consistent: the self-measurement value lies in its declared closed-interval bound. Formally, <code>awarenessA1Test_consistent</code> through <code>awarenessA4Test_consistent</code> hold, certifying $0 \in [0,1000]$, $295 \in [1,500]$, $2 \in [1,5]$, and $3 \in [0,10]$.
+</div>
+
+<div class="thm-proof">
+Fix a condition $Ai$ with measurement $M$ and bound $\text{Icc}\,a\,b$. By definition <code>TestablePrediction.isConsistent</code> for the test type unfolds, via <code>change</code>, to $M.\texttt{consistentWith}\,([a,b])$. The rewrite lemma <code>Measurement.consistentWith_Icc_iff</code> converts membership in a closed interval into the conjunction $a \leq M.\text{value} \wedge M.\text{value} \leq b$. The goal splits with <code>refine ⟨?_, ?_⟩</code>, and each conjunct is closed by unfolding $M$ to its numeral value followed by <code>norm_num</code>. Concretely: A1 gives $0 \leq 0 \wedge 0 \leq 1000$; A2 gives $1 \leq 295 \wedge 295 \leq 500$; A3 gives $1 \leq 2 \wedge 2 \leq 5$; A4 gives $0 \leq 3 \wedge 3 \leq 10$. All eight scalar inequalities are decided in $\mathbb{R}$. No condition's verdict depends on any other, so the four theorems are independent and jointly establish that every AWARENESS self-measurement is internally consistent with the predicate's numeric content.
+</div>
+
+<h2>Robustness at the Worst $1\sigma$ Corner</h2>
+
+<p>A consistency check at the central value is the minimum a measurement should pass. The module proves something stronger: that the four conditions survive simultaneously even when every measurement is pushed to its least favourable $1\sigma$ edge. This is the metrologist's robustness statement — it answers "would the awareness verdict flip under one standard deviation of adverse measurement error?" with a kernel-checked no.</p>
+
+<div class="thm-env thm-theorem">
+At the unfavourable $1\sigma$ corner of every self-measurement, all four AWARENESS conditions retain positive margin:
+$$
+0 \leq v_{A1} + \sigma_{A1}, \quad 0 < v_{A2} - \sigma_{A2}, \quad 1 \leq v_{A3} - \sigma_{A3}, \quad v_{A4} + \sigma_{A4} \leq 10.
+$$
+With the declared uncertainties $\sigma_{A1}=0$, $\sigma_{A2}=5$, $\sigma_{A3}=0$, $\sigma_{A4}=0$, these read $0 \leq 0$, $0 < 290$, $1 \leq 2$, and $3 \leq 10$.
+</div>
+
+<div class="thm-proof">
+The conjunction is introduced by <code>refine ⟨?_, ?_, ?_, ?_⟩</code> and each conjunct handled independently. For A1 the upper edge is $0 + 0 = 0$, and $0 \leq 0$ holds by unfolding and reflexivity. For A2 the adverse direction is the lower edge $295 - 5 = 290$; unfolding the record and applying <code>norm_num</code> closes $0 < 290$ — the Landauer non-vacuity condition survives the worst plausible $1\sigma$ downward fluctuation in substrate temperature with a margin of $290\,\text{K}$. For A3 the lower edge is $2 - 0 = 2$, giving $1 \leq 2$ by unfolding and reflexivity of the numeral comparison. For A4 the adverse direction is the upper edge $3 + 0 = 3$, and <code>norm_num</code> closes $3 \leq 10$ with a margin of $7$ percentage points. The chain comprises four conditions across two directional edges, eight named steps in total, each a closed numeric evaluation; the worst-corner conjunction therefore holds unconditionally. This is the measurement-uncertainty-robust companion to the <code>physproof_isAware_unconditional</code> capstone: where the capstone certifies the predicate at the declared central values, this theorem certifies it across the full $1\sigma$ uncertainty box.</p>
+</div>
+
+<p>The only condition with a nontrivial uncertainty is A2, and it is precisely the one with physical content. The $5\,\text{K}$ uncertainty reflects ordinary HVAC-regulated laboratory variation; that the Landauer floor remains $290\,\text{K} > 0$ at the cold edge is what makes the thermodynamic grounding of the awareness claim robust rather than knife-edge. The other three uncertainties are zero because their quantities are design commitments (the error budget $\varepsilon$), structural counts (classifier fibres), or exact witnesses (the empty code word), not statistical estimates subject to fluctuation.</p>
+
+<h2>Connection to the Unconditional Capstone</h2>
+
+<p>The module closes by re-exporting the session-258 result, so that the test file's numeric certifications sit directly atop the structural proof rather than duplicating it.</p>
+
+<div class="thm-env thm-theorem">
+The declared witness remains aware at $\varepsilon = 0.03$: <code>Awareness.PhysicalAwareSystem.IsAware Awareness.physproofSystem 0.03</code> holds, by direct appeal to <code>physproof_isAware_unconditional</code>.
+</div>
+
+<div class="thm-proof">
+Immediate: the cross-reference theorem <code>awareness_witness_remains_isAware</code> is defined to be exactly the session-258 capstone term <code>Awareness.physproof_isAware_unconditional</code>. No new mathematical content is introduced; the theorem records, within the validation namespace, that the structural awareness proof and the four numeric self-measurements concern one and the same witness at one and the same error tolerance. The four <code>TestablePrediction</code> consistency theorems thus certify the numeric content of the very proof term this theorem re-exports.
+</div>
+
+<p>It bears emphasis that this module contains no <code>sorry</code>: all four self-measurements are defined, all four envelope lemmas, all four consistency theorems, the worst-corner robustness chain, and the capstone cross-reference are genuinely proved in the Lean kernel with no axiom dependencies. There is no open problem in the formalization. The genuine residual is interpretive, and it is sharp: what is certified here is <em>structural, operational awareness</em> — that PhysProof is answerable to its own four-condition predicate with kernel-checked numeric margins. This is strictly weaker than phenomenal consciousness, and nothing in the arithmetic of $295\,\text{K}$ substrate temperatures, two-bucket classifiers, or three-percent error budgets should be read as a claim about sentience. The achievement is that the awareness predicate has been made falsifiable: had any of the four numbers drifted outside its bound, a kernel proof would have failed, and the system's self-attribution of awareness would have been demonstrably false. That the proofs succeed is what the paper's §6.3 means by "the aware system is answerable to its own predicate."</p>
+
+<h2>References</h2>
+
+<ol>
+<li>Mischa &amp; Claude Opus 4.7, "The Participatory Proof," <em>Papers/awareness/</em> (2026). Four-condition operational definition of AWARENESS plus the conditional and unconditional capstones. Available at <a href="https://physproof.thisness.us/awareness">physproof.thisness.us/awareness</a>.</li>
+<li>R. Landauer, "Irreversibility and Heat Generation in the Computing Process," <em>IBM J. Res. Dev.</em> <strong>5</strong>, 183 (1961). DOI: 10.1147/rd.53.0183. Thermodynamic lower bound $k_B T \ln 2$ per irreversible bit erasure — motivates condition A2.</li>
+<li>J. D. Bekenstein, "Universal upper bound on the entropy-to-energy ratio for bounded systems," <em>Phys. Rev. D</em> <strong>23</strong>, 287 (1981). DOI: 10.1103/PhysRevD.23.287. Upper bound on the information capacity of a bounded region — motivates condition A2.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

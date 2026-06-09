@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Courant-Fischer min-max — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>The Courant–Fischer Min-Max Theorem for Intermediate Eigenvalues</h2>
+
+<p>This module formalizes one of the central variational principles of linear functional analysis: the Courant–Fischer characterization of the eigenvalues of a self-adjoint operator on a finite-dimensional Hilbert space. The theorem expresses every eigenvalue — not merely the smallest or the largest — as the solution of a coupled minimization and maximization problem over the lattice of subspaces. In the language of physics, it says that the $(k+1)$-th energy level of a quantum-mechanical Hamiltonian is the lowest energy attainable when one is forced to work within an optimally chosen $(k+1)$-dimensional space of trial states, after that space has been chosen to be as favorable as possible.</p>
+
+<p>For PhysProof the result has a precise structural purpose. It is the named in-house build target that retires the axiom <code>courant_fischer_intermediate_k_axiom</code> in <code>Foundations/ComputableAnalysis/FiniteDimSpectral.lean</code>, and through that axiom it discharges <code>truncation_eigenvalue_upper_bound_unconditional</code>, a load-bearing estimate in the spectral truncation pipeline that feeds the Yang–Mills mass-gap construction. Mathlib (v4.30) supplies only the two boundary cases — the smallest eigenvalue as an infimum of the Rayleigh quotient, and the largest as a supremum. The intermediate-$k$ statement, requiring genuine interplay between subspace dimension and spectral ordering, is built here from first principles.</p>
+
+<h2>Physical motivation: variational principles and the mass gap</h2>
+
+<p>In quantum mechanics an observable is a self-adjoint operator $T$ on a Hilbert space $\mathcal{H}$, and its measurable values are the points of its spectrum $\sigma(T)$. When $T$ is a Hamiltonian, the eigenvalues are energy levels and the eigenvectors are stationary states. The smallest eigenvalue $\lambda_0$ is the ground-state energy, and the difference $\lambda_1 - \lambda_0$ between the first two levels is the <em>mass gap</em>: the energy required to excite the system out of its vacuum. Establishing the existence of such a gap, uniformly in the volume cutoff, is the analytic heart of the Yang–Mills problem.</p>
+
+<p>The Rayleigh quotient
+$$ R(x) \;=\; \frac{\langle T x, x\rangle}{\|x\|^2}, \qquad x \neq 0, $$
+is the expected value of the energy in the (unnormalized) state $x$. The Rayleigh–Ritz principle states that the ground-state energy is $\lambda_0 = \inf_{x\neq 0} R(x)$. The Courant–Fischer theorem is the systematic generalization to excited states: rather than minimizing over all of $\mathcal{H}$, one minimizes over the supremum of $R$ within a subspace, and then takes the most economical subspace of a prescribed dimension. The reason both an infimum and a supremum appear is that one cannot directly minimize $R$ over the orthogonal complement of the lower eigenstates without already knowing those eigenstates; the min-max formula circumvents this by quantifying over <em>all</em> subspaces of the right dimension, the unfavorable directions being absorbed into the inner supremum.</p>
+
+<p>The variational form is what makes eigenvalue bounds tractable in formalized mathematics: to bound $\lambda_k$ from above it suffices to exhibit a single $(k+1)$-dimensional trial subspace, while a lower bound follows from a dimension-counting (Cauchy interlacing) argument. Both directions appear explicitly in the proof below.</p>
+
+<h2>The min-max functional</h2>
+
+<p>Throughout, $H$ is a finite-dimensional complex Hilbert space and $T : H \to_{L[\mathbb{C}]} H$ is a continuous linear operator. We write $\operatorname{finrank}_{\mathbb{C}} H = n$. The inner product is linear in its second argument, following the Mathlib convention.</p>
+
+<div class="thm-env thm-definition">
+The <strong>Courant–Fischer value</strong> of $T$ at level $k$ is
+$$ \operatorname{cf}_k(T) \;=\; \inf_{\substack{V \subseteq H \\ \dim V = k+1}} \;\; \sup_{\substack{x \in V \\ x \neq 0}} R(x), $$
+where $R(x) = \langle T x, x\rangle_{\mathbb{R}} / \|x\|^2$ is the (real part of the) Rayleigh quotient. In Lean this is <code>courantFischerValue T k</code>, an indexed infimum over the subtype of submodules $V$ with $\operatorname{finrank}_{\mathbb{C}} V = k+1$ of an indexed supremum over the nonzero vectors of $V$.
+</div>
+
+<p>The principal theorem asserts that $\operatorname{cf}_k(T)$ is exactly the $(k+1)$-th smallest eigenvalue of a self-adjoint $T$. Two conventions must be reconciled. PhysProof orders eigenvalues ascending, so level $k$ is the $(k+1)$-th smallest. Mathlib's <code>LinearMap.IsSymmetric.eigenvalues</code> are sorted <em>descending</em> and indexed by $\mathrm{Fin}\,n$, so the $(k+1)$-th smallest sits at index $n-1-k$. This accounts for the recurring index expression $\langle n-1-k,\,\cdot\rangle$ in the formalization.</p>
+
+<h2>Boundary case: the smallest eigenvalue</h2>
+
+<p>The base case $k=0$ collapses the min-max to the pure Rayleigh–Ritz minimum, which Mathlib already identifies as an eigenvalue. The only genuine work is to show that the two-level $\inf\sup$ degenerates correctly. The mechanism is the scale-invariance of the Rayleigh quotient.</p>
+
+<div class="thm-env thm-lemma">
+Let $v \in H$ with $v \neq 0$. Then the supremum of $R$ over the nonzero vectors of the line $\operatorname{span}_{\mathbb{C}}\{v\}$ equals $R(v)$:
+$$ \sup_{\substack{x \in \operatorname{span}\{v\} \\ x \neq 0}} R(x) \;=\; R(v). $$
+</div>
+
+<div class="thm-proof">
+Every nonzero $x \in \operatorname{span}\{v\}$ is of the form $x = c\,v$ with $c \neq 0$, by <code>Submodule.mem_span_singleton</code>; the coefficient is nonzero precisely because $x \neq 0$. The Rayleigh quotient is invariant under nonzero scaling — <code>ContinuousLinearMap.rayleigh_smul</code> gives $R(c\,v) = R(v)$ for $c \neq 0$ — so every member of the indexed family equals $R(v)$, whence $\sup \le R(v)$ by <code>ciSup_le</code>. The reverse inequality holds because $v$ itself is a nonzero member of the line, and the family is bounded above: <code>T.bddAbove_rayleighQuotient</code> furnishes $M$ with $|R(x)| \le M$ for all $x$, and restricting this bound to the subtype gives the required <code>BddAbove</code> witness so that <code>le_ciSup_of_le</code> applies. Hence $R(v) \le \sup$, and the two are equal. $\square$
+</div>
+
+<div class="thm-env thm-theorem">
+Let $T : H \to_{L[\mathbb{C}]} H$ be self-adjoint and $\operatorname{finrank}_{\mathbb{C}} H > 0$. Then $\operatorname{cf}_0(T)$, viewed as a complex number, is an eigenvalue of $T$:
+$$ \operatorname{HasEigenvalue}\big(T,\; (\operatorname{cf}_0(T))_{\mathbb{C}}\big). $$
+</div>
+
+<div class="thm-proof">
+Since $\operatorname{finrank}_{\mathbb{C}} H > 0$, the space $H$ is nontrivial and admits a nonzero vector $v_0$; this inhabits both the nonzero-vector subtype and, via $\operatorname{span}\{v_0\}$ (a one-dimensional subspace by <code>finrank_span_singleton</code>), the one-dimensional-subspace subtype, supplying the <code>Nonempty</code> instances the conditional infima require.
+
+The crux is the identity
+$$ \operatorname{cf}_0(T) \;=\; \inf_{x \neq 0} R(x). $$
+We prove it by antisymmetry. For the inequality $\le$, fix a nonzero $v$ and use $V = \operatorname{span}\{v\}$ as a witness for the outer infimum; by the lemma the inner supremum at this $V$ equals $R(v)$, and <code>ciInf_le_of_le</code> yields $\operatorname{cf}_0(T) \le R(v)$ for every $v$, hence $\operatorname{cf}_0(T) \le \inf_{x\neq 0} R(x)$. For $\ge$, fix any one-dimensional $V$; it is nontrivial, so it has a nonzero generator $v$, and
+$$ \inf_{x\neq0} R(x) \;\le\; R(v) \;\le\; \sup_{\substack{x\in V\\ x\neq0}} R(x), $$
+the first step by <code>ciInf_le</code> and the second by <code>le_ciSup_of_le</code>; taking the infimum over $V$ closes the bound. Both conditional infima are well-posed because <code>T.bddAbove_rayleighQuotient</code> gives $|R| \le M$, and from $-M \le R$ everywhere one extracts the <code>BddBelow</code> witnesses $-M$ for the inner-sup family and for the Rayleigh family.
+
+With the identity established, Mathlib's <code>hasEigenvalue_iInf_of_finiteDimensional</code> states exactly that $\inf_{x\neq0} R(x)$ is an eigenvalue (cast through the real-to-complex coercion), and <code>convert hMathlib using 2</code> consumes the identity by unification, the alignment being definitional since $R(x) = \operatorname{re}\langle Tx, x\rangle / \|x\|^2$. $\square$
+</div>
+
+<h2>The inductive step: orthogonal-complement restriction and interlacing</h2>
+
+<p>The passage from $k$ to $k+1$ rests on a single geometric idea due to Courant: peel off an eigenvector for the smallest eigenvalue, restrict $T$ to its orthogonal complement, and recurse on a space of dimension one lower. The formalization decomposes this into a chain of self-contained sub-helpers, all fully proved.</p>
+
+<h3>Invariance of the orthogonal complement</h3>
+
+<div class="thm-env thm-lemma">
+If $T$ is self-adjoint and $T v_0 = \mu\, v_0$ for some $\mu \in \mathbb{C}$, then $T$ leaves the orthogonal complement $(\operatorname{span}\{v_0\})^{\perp}$ invariant.
+</div>
+
+<div class="thm-proof">
+By <code>Submodule.mem_orthogonal_singleton_iff_inner_right</code>, membership in the complement is the single condition $\langle v_0, x\rangle = 0$. For such $x$ we compute, moving $T$ across the inner product via the adjoint and using $T^* = T$,
+$$ \langle v_0,\, T x\rangle \;=\; \langle T v_0,\, x\rangle \;=\; \langle \mu\, v_0,\, x\rangle \;=\; \overline{\mu}\,\langle v_0, x\rangle \;=\; 0. $$
+Hence $T x \in (\operatorname{span}\{v_0\})^{\perp}$. The adjoint bridge is <code>T.adjoint_inner_right</code> combined with <code>hsa.adjoint_eq</code>, kept at the level of the continuous-linear-map application to avoid spurious coercions. $\square$
+</div>
+
+<p>Because the restriction $T|_{(\operatorname{span}\,v_0)^{\perp}}$ is again symmetric (<code>LinearMap.IsSymmetric.restrict_invariant</code>) and acts on a space of dimension $n-1$ (by <code>finrank_add_finrank_orthogonal</code> together with $\operatorname{finrank}(\operatorname{span}\,v_0)=1$), the induction hypothesis applies to it. Eigenvalues of the restriction lift back to $H$: from a restricted eigenvector $w$ at eigenvalue $\mu$, the inclusion $w \hookrightarrow H$ is an eigenvector of $T$ at the same $\mu$, since <code>LinearMap.restrict</code> commutes with the inclusion. The continuous-linear-map packaging of the restriction is provided by <code>restrictedOperator</code>, with the definitional unfolding <code>restrictedOperator_coe</code> exposing it to the spectral machinery. The seed eigenvector itself comes from Mathlib's <code>eigenvectorBasis</code> at index $0$.</p>
+
+<h3>The eigenbasis calculation</h3>
+
+<p>The quantitative content of both inequalities is that, on a span of eigenvectors, the Rayleigh quotient is a weighted average of the corresponding eigenvalues, with weights equal to the squared coordinate moduli. This diagonalization is assembled lemma by lemma.</p>
+
+<div class="thm-env thm-lemma">
+For each index $i \in \mathrm{Fin}\,n$, the Rayleigh quotient of the $i$-th eigenvector equals the $i$-th eigenvalue: $R(e_i) = \lambda_i$.
+</div>
+
+<div class="thm-proof">
+The eigenbasis is orthonormal, so $\|e_i\| = 1$ and the denominator of $R$ is $1$. The numerator is $\operatorname{re}\langle T e_i, e_i\rangle$; substituting $T e_i = (\lambda_i)_{\mathbb{C}}\, e_i$ from <code>apply_eigenvectorBasis</code> and using <code>inner_smul_left</code> gives $\operatorname{re}\big(\overline{(\lambda_i)_{\mathbb{C}}}\,\langle e_i, e_i\rangle\big)$. Since $\lambda_i$ is real its complex conjugate is itself (<code>RCLike.conj_ofReal</code>), and $\langle e_i, e_i\rangle = \|e_i\|^2 = 1$, leaving $\operatorname{re}((\lambda_i)_{\mathbb{C}}) = \lambda_i$. $\square$
+</div>
+
+<p>Lifting to a finite linear combination $x = \sum_j c_j\, e_{\,\iota(j)}$ over an injective index map $\iota$, three identities (proved by <code>Finset</code> induction and Parseval, i.e. <code>Orthonormal.inner_sum</code>) give the diagonal form:</p>
+
+$$ T x = \sum_j c_j\,(\lambda_{\iota(j)})_{\mathbb{C}}\, e_{\,\iota(j)}, \qquad \|x\|^2 = \sum_j |c_j|^2, \qquad \operatorname{re}\langle T x, x\rangle = \sum_j \lambda_{\iota(j)}\, |c_j|^2. $$
+
+<p>The norm identity follows from $\|x\|^2 = \operatorname{re}\langle x,x\rangle$ and $\overline{c_j}\,c_j = |c_j|^2$; the quadratic form identity from the distribution of $T$ combined with <code>Orthonormal.inner_sum</code> and the reality of the eigenvalues. Consequently
+$$ R(x) \;=\; \frac{\sum_j \lambda_{\iota(j)}\,|c_j|^2}{\sum_j |c_j|^2}, $$
+a genuine weighted average whenever $x \neq 0$ (so that the denominator is positive, via <code>norm_pos_iff</code>).</p>
+
+<div class="thm-env thm-lemma">
+(Weighted-average bounds.) If $w_i \ge 0$, $\sum_i w_i > 0$, and $a_i \le M$ for all $i$, then $\big(\sum_i a_i w_i\big)/\big(\sum_i w_i\big) \le M$; symmetrically, if $m \le a_i$ for all $i$, then $m \le \big(\sum_i a_i w_i\big)/\big(\sum_i w_i\big)$.
+</div>
+
+<div class="thm-proof">
+Clearing the positive denominator with <code>div_le_iff₀</code> (resp. <code>le_div_iff₀</code>), the claim becomes $\sum_i a_i w_i \le M \sum_i w_i = \sum_i M w_i$, which is <code>Finset.sum_le_sum</code> applied to the pointwise inequality $a_i w_i \le M w_i$ (valid since $w_i \ge 0$). The lower bound is the mirror image. $\square$
+</div>
+
+<h3>The two directions</h3>
+
+<p>For the upper bound, the witness is the span of the bottom $k+1$ eigenvectors, i.e. those at descending indices $n-1-k$ through $n-1$. This span has dimension exactly $k+1$ (<code>finrank_span_bottom_eigenvectors</code>: orthonormality composed with the injective tail-index map gives linear independence, and <code>finrank_span_eq_card</code> reads off the cardinality). Every eigenvalue in this range is at most the topmost one $\lambda_{n-1-k}$, by antitonicity of the descending eigenvalues (<code>eigenvalues_antitone</code>). Feeding these into the weighted-average upper bound shows $R(x) \le \lambda_{n-1-k}$ for every nonzero $x$ in the span. The membership-form generalization (<code>Submodule.mem_span_range_iff_exists_fun</code> rewrites any span element as $\sum_j c_j e_{\,\iota(j)}$) then yields, via <code>ciInf_le</code> on the witness followed by <code>ciSup_le</code> on the inner supremum:</p>
+
+<div class="thm-env thm-theorem">
+For self-adjoint $T$ and $k+1 < n$,
+$$ \operatorname{cf}_{k+1}(T) \;\le\; \lambda_{\,n-1-(k+1)} . $$
+</div>
+
+<p>For the lower bound, the argument is Cauchy interlacing realized through dimension counting. Let $V$ be any $(k+2)$-dimensional subspace and let $U$ be the span of the <em>top</em> $m = n-k-1$ eigenvectors (those at indices $0$ through $m-1$), of dimension exactly $m$ by <code>finrank_span_top_eigenvectors</code>. Then
+$$ \dim V + \dim U = (k+2) + (n-k-1) = n+1 > n, $$
+so $V \cap U \neq \{0\}$ and there is a nonzero $x \in V \cap U$. On $U$ every eigenvalue is at least the smallest in the range, $\lambda_{m-1} = \lambda_{\,n-1-(k+1)}$ (by <code>eigenvalues_in_top_range_ge_bottom</code>), so the weighted-average lower bound gives $R(x) \ge \lambda_{\,n-1-(k+1)}$. Since $x \in V$, the inner supremum over $V$ is at least this value; as $V$ was arbitrary, the infimum over all $(k+2)$-dimensional subspaces is bounded below by the same eigenvalue. Combining the two directions, $\operatorname{cf}_{k+1}(T) = \lambda_{\,n-1-(k+1)}$, which is the inductive step.</p>
+
+<h2>Status and consequences</h2>
+
+<p>Both named declarations — <code>courant_fischer_min_max_base</code> and <code>courant_fischer_min_max_step</code> — are fully proved, with no remaining <code>sorry</code>. The recursion <code>courant_fischer_min_max</code> composes them by <code>Nat.rec</code>, establishing the intermediate-$k$ min-max identity for every level $0 \le k < n$. This closes the path to retire <code>courant_fischer_intermediate_k_axiom</code> in <code>FiniteDimSpectral.lean</code> and to prune its entry from the Mathlib-debt ledger, removing an external assumption from the spectral-truncation argument that underpins the uniform eigenvalue bounds in the Yang–Mills construction. The proof is wholly elementary in its ingredients — orthonormal eigenbases, Parseval's identity, the antitonicity of sorted eigenvalues, and a single dimension count — yet it delivers the full variational characterization that the boundary cases in Mathlib leave incomplete.</p>
+
+<h2>References</h2>
+<ol>
+<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics, Vol. IV: Analysis of Operators</em>, Theorem XIII.1, Academic Press. <a href="https://doi.org/10.1016/B978-0-12-585004-9.X5001-6">doi:10.1016/B978-0-12-585004-9.X5001-6</a>.</li>
+<li>R. Bhatia, <em>Matrix Analysis</em>, Theorem III.1.2, Graduate Texts in Mathematics 169, Springer. <a href="https://doi.org/10.1007/978-1-4612-0653-8">doi:10.1007/978-1-4612-0653-8</a>.</li>
+<li>"Min-max theorem", Wikipedia. <a href="https://en.wikipedia.org/wiki/Min-max_theorem">https://en.wikipedia.org/wiki/Min-max_theorem</a>.</li>
+<li>The mathlib Community, <em>Mathlib4: Analysis.InnerProductSpace.Rayleigh</em>. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Rayleigh.html">mathlib4 documentation</a>.</li>
+<li>The mathlib Community, <em>Mathlib4: Analysis.InnerProductSpace.Spectrum</em>. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Spectrum.html">mathlib4 documentation</a>.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

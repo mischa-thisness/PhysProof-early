@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margolus-Levitin Bound (Structural) — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>The Margolus–Levitin Bound: A Structural Formalization of the Quantum Speed Limit</h2>
+
+<p>How fast can anything happen? Not how fast can a signal travel — that ceiling, the speed of light, governs the propagation of influence through space. The question here is subtler and, in a sense, more fundamental: given a physical system holding a fixed amount of energy, how quickly can its internal state actually <em>become something else</em>? A clock can only tick if its state changes; a computer can only compute if its registers flip; a chemical reaction proceeds only as fast as its quantum amplitudes can rearrange. The Margolus–Levitin theorem of 1998 supplies the universal answer, and it is startling in its economy: the minimum time for a quantum system to evolve into a state perfectly distinguishable from where it began is set by the system's mean energy alone, through the inequality</p>
+
+$$\tau \;\geq\; \frac{\pi \hbar}{2 \langle E \rangle}.$$
+
+<p>Equivalently, the <em>action</em> accumulated during one such transition — the product of mean energy and elapsed time — can never fall below a fixed quantum of $\pi\hbar/2$. This module formalizes that statement at the foundational level of PhysProof, promoting a result that had previously lived in the library only as a dimensionless numerical coefficient into a structural inequality quantified over an abstract carrier of orthogonalizing quantum evolutions.</p>
+
+<p>The physical stakes are best appreciated through Seth Lloyd's 2000 reformulation. If every elementary logical operation — every irreversible flip from one orthogonal state to another — costs at least $\pi\hbar/2$ of action, then a system with average energy $\langle E\rangle$ can perform at most $2\langle E\rangle/(\pi\hbar)$ operations per second. Feeding in a one-kilogram mass and Einstein's $E = mc^2$ as the total available energy yields the celebrated "ultimate laptop" figure: roughly $5.43 \times 10^{50}$ operations per second. This is not an engineering estimate but a theorem of physics, and it places the Margolus–Levitin bound squarely among PhysProof's information-thermodynamic landmarks, alongside the Landauer limit $kT\ln 2$ on the energy cost of erasing a bit. Where Landauer prices a single bit of forgetting, Margolus–Levitin prices a single tick of becoming.</p>
+
+<h2>Physical and Mathematical Setting</h2>
+
+<p>Consider a quantum system with Hamiltonian $H$ on a Hilbert space $\mathcal{H}$, prepared in a normalized state $\psi_0$. Its evolution is the one-parameter unitary group generated by $H$,</p>
+
+$$\psi(t) \;=\; U(t)\,\psi_0, \qquad U(t) \;=\; \exp\!\left(-\tfrac{i}{\hbar} H t\right),$$
+
+<p>whose existence and self-adjoint generator are guaranteed by Stone's theorem (Reed &amp; Simon §VIII.8). The central object is the <em>survival amplitude</em>, the overlap of the evolved state with its initial value,</p>
+
+$$S(t) \;=\; \langle \psi_0, \psi(t)\rangle \;=\; \langle \psi_0, e^{-iHt/\hbar}\,\psi_0\rangle.$$
+
+<p>Orthogonalization is the event $S(\tau) = 0$: at time $\tau$ the state has become perfectly distinguishable from its origin. The Margolus–Levitin theorem bounds the first such $\tau$ from below in terms of the mean energy above the ground state, $\langle E\rangle = \langle \psi_0, H \psi_0\rangle$, with the ground-state energy normalized to zero.</p>
+
+<p>In the Lean formalization, this analytic content is encapsulated in an abstract structure rather than reconstructed from the spectral theorem. The carrier <code>OrthogonalizingEvolution</code> (declared in <code>Axioms.MathLibDebt</code>) records the two physically meaningful scalars — a strictly positive mean energy <code>meanEnergyJoules</code> and a strictly positive orthogonalization time <code>durationSeconds</code> — together with the structural invariants <code>meanEnergyJoules_pos</code> and <code>durationSeconds_pos</code>. The threshold $\pi\hbar/2$ is stored as the rational-valued physical constant <code>piHbarHalfJouleSeconds</code> $\approx 1.6566 \times 10^{-34}$ J·s.</p>
+
+<div class="thm-env thm-definition">
+An <strong>orthogonalizing evolution</strong> is a witness $e$ carrying a mean energy $\langle E\rangle_e &gt; 0$ (in joules) and an orthogonalization time $\tau_e &gt; 0$ (in seconds), abstracting the data of a unitary trajectory $\psi(t) = e^{-iHt/\hbar}\psi_0$ for which $\langle\psi_0, \psi(\tau_e)\rangle = 0$. The structure abstracts <em>that such a trajectory exists with these parameters</em>; it does not carry the Hilbert space or the operator $H$ explicitly.
+</div>
+
+<h2>The Structural Inequality</h2>
+
+<p>The principal result of the module states the bound in its dimensionally honest, action-product form.</p>
+
+<div class="thm-env thm-theorem">
+(Margolus–Levitin action bound.) For every orthogonalizing evolution $e$,
+$$\langle E\rangle_e \cdot \tau_e \;\geq\; \frac{\pi\hbar}{2}.$$
+</div>
+
+<p>In Lean this is <code>margolus_levitin_action_lower_bound</code>, whose statement reads <code>e.meanEnergyJoules * e.durationSeconds ≥ piHbarHalfJouleSeconds</code>. It is proved — there are no open sorrys in this file — by discharging directly against the principled axiom <code>margolus_levitin_action_lower_bound_axiom</code> declared in <code>MathLibDebt.lean</code>. The proof is therefore one line, and the entire mathematical weight of the theorem rests on that named axiom. Honesty about this structure is essential: the inequality is a <em>theorem of the module</em>, but its grounding in operator theory is <em>deferred</em>, not supplied. The remainder of this paper explains both the mathematical argument the axiom encodes and why it currently stands as an axiom rather than a derived lemma.</p>
+
+<h3>The argument behind the axiom</h3>
+
+<p>The Margolus–Levitin derivation (their §2) is an elegant piece of real analysis applied to the survival amplitude. Without loss of generality shift the spectrum so that $H \geq 0$. Expand $\psi_0$ in the spectral resolution of $H$; writing the spectral measure as $\mathrm{d}\mu(E) = \mathrm{d}\langle \psi_0, E(\cdot)\psi_0\rangle$, the survival amplitude becomes the characteristic-function-like integral</p>
+
+$$S(t) \;=\; \int_0^\infty e^{-iEt/\hbar}\,\mathrm{d}\mu(E).$$
+
+<p>The decisive estimate bounds the real part of $S(t)$ from below using a single elementary trigonometric inequality valid for all real $x$:</p>
+
+$$\cos x \;\geq\; 1 - \frac{2}{\pi}\!\left(x + \sin x\right), \qquad x \geq 0.$$
+
+<p>Applying this pointwise inside the integral with $x = Et/\hbar$, and using $\int \mathrm{d}\mu = 1$ (normalization), $\int E\,\mathrm{d}\mu = \langle E\rangle$ (mean energy), and the fact that $\int \sin(Et/\hbar)\,\mathrm{d}\mu = -\,\mathrm{Im}\,S(t)$, one obtains</p>
+
+$$\mathrm{Re}\,S(t) \;\geq\; 1 - \frac{2}{\pi}\!\left(\frac{\langle E\rangle\, t}{\hbar} + \mathrm{Im}\,S(t)\right).$$
+
+<p>At the orthogonalization time $S(\tau) = 0$, so both $\mathrm{Re}\,S(\tau)$ and $\mathrm{Im}\,S(\tau)$ vanish, and the inequality collapses to</p>
+
+$$0 \;\geq\; 1 - \frac{2}{\pi}\cdot\frac{\langle E\rangle\,\tau}{\hbar} \qquad\Longleftrightarrow\qquad \frac{\langle E\rangle\,\tau}{\hbar} \;\geq\; \frac{\pi}{2},$$
+
+<p>which is exactly the claimed bound. The role of Stone's theorem is to guarantee that $U(t)$ is generated by a genuine self-adjoint $H$ with a well-defined projection-valued spectral measure $E(\cdot)$, so that the spectral integral representation of $S(t)$ is legitimate even when $H$ is unbounded — the generic situation in quantum field theory and the case relevant to the Yang–Mills programme.</p>
+
+<div class="thm-open-problem" data-difficulty="hard"><span class="difficulty-badge">hard</span>
+<p><strong>Native discharge of <code>margolus_levitin_action_lower_bound_axiom</code>.</strong> The axiom asserts $\langle E\rangle_e \cdot \tau_e \geq \pi\hbar/2$ for any orthogonalizing evolution. To retire it natively requires constructing, inside Mathlib, the following infrastructure that does not yet exist in the form needed:</p>
+<ol>
+<li><strong>Stone's theorem for unbounded generators</strong> — the bijection between strongly continuous one-parameter unitary groups on a complex Hilbert space and (possibly unbounded) self-adjoint operators, with the spectral functional calculus $f(H) = \int f(E)\,\mathrm{d}E(\cdot)$ available for Borel $f$.</li>
+<li><strong>The spectral integral representation</strong> of $S(t) = \langle\psi_0, e^{-iHt/\hbar}\psi_0\rangle = \int e^{-iEt/\hbar}\,\mathrm{d}\mu(E)$ as a Lebesgue–Stieltjes integral against the scalar spectral measure $\mu$.</li>
+<li><strong>The trigonometric estimate</strong> $\cos x \geq 1 - \tfrac{2}{\pi}(x + \sin x)$ integrated against $\mu$, combined with the normalization and mean-energy moment conditions.</li>
+</ol>
+<p><strong>Difficulty.</strong> Items (2) and (3) are routine once (1) is in place; the estimated retirement cost is 50–80 lines following Margolus–Levitin §2. The genuine obstruction is (1): Mathlib's spectral theory for unbounded self-adjoint operators on infinite-dimensional Hilbert spaces is still under construction. The axiom is thus a <em>documented in-house build-queue item</em>, naming a precise functional-analytic dependency (Reed &amp; Simon §VIII.8) rather than papering over a gap in the physical argument. It blocks on the shared <code>mathlib_debt</code> node that the broader operator-theoretic layer of PhysProof is already building toward.</p>
+</div>
+
+<h2>Positivity and Non-Degeneracy</h2>
+
+<p>Two short results certify that the bound is meaningful rather than vacuous. First, the threshold itself is strictly positive.</p>
+
+<div class="thm-env thm-lemma">
+The Margolus–Levitin threshold is strictly positive: $\pi\hbar/2 &gt; 0$.
+</div>
+
+<div class="thm-proof">
+The constant <code>piHbarHalfJouleSeconds</code> is a product of the rational truncations of $\pi/2$ and of $\hbar$, both manifestly positive. In Lean (<code>piHbarHalfJouleSeconds_pos</code>) the proof unfolds the definition and discharges by <code>positivity</code>. Numerically $\pi\hbar/2 \approx 1.6566\times 10^{-34}$ J·s.
+</div>
+
+<div class="thm-env thm-lemma">
+For every orthogonalizing evolution $e$, the action product is strictly positive: $\langle E\rangle_e \cdot \tau_e &gt; 0$.
+</div>
+
+<div class="thm-proof">
+Both factors are strictly positive by the structure invariants <code>meanEnergyJoules_pos</code> and <code>durationSeconds_pos</code>; their product is positive by <code>mul_pos</code>. This is <code>orthogonalizingEvolution_action_pos</code>.
+</div>
+
+<p>Chaining these with the main bound gives the canonicalized statement <code>orthogonalizingEvolution_action_pos_threshold</code>: every orthogonalizing evolution has an action product that is both strictly positive and at least the strictly positive threshold $\pi\hbar/2$. A further consistency check, <code>margolus_levitin_threshold_above_one</code>, confirms that the stored threshold exceeds the bare reduced Planck scale $1\times 10^{-34}$ J·s — since $\pi\hbar/2 \approx 1.6566\times 10^{-34}$ J·s sits above $1.0545\times 10^{-34}$ J·s ($\hbar$ itself) — anchoring the rational coefficient $16566/10000 &gt; 1$ that distinguishes the threshold from $\hbar$.</p>
+
+<h2>The Dimensionless Form and the Validation Handshake</h2>
+
+<p>Dividing the action bound through by $\hbar$ produces the scale-free statement</p>
+
+$$\frac{\langle E\rangle_e \cdot \tau_e}{\hbar} \;\geq\; \frac{\pi}{2} \;\approx\; 1.5708.$$
+
+<p>This is the bridge to the empirical layer of PhysProof. The validation file <code>QuantumSpeedLimitTest.lean</code> (session 271) anchors the saturation coefficient as the rational <code>15708/10000</code>, stored as a <code>Measurement</code>. The present module shows that this same numeral is precisely the <em>lower bound</em> on the dimensionless action ratio: the abstract inequality proved here and the rational coefficient stored there agree to five significant digits, modulo the truncation of $\pi/2$. The handshake is exact by design — $\pi\hbar/2$ divided by $\hbar$ leaves $\pi/2$, whose five-digit rational rendering is $1.5708$ byte-for-byte.</p>
+
+<h2>Deriving the Lloyd Operations Ceiling</h2>
+
+<p>Lloyd's 2000 reformulation reads the bound as a budget: each orthogonalizing operation costs at least $\pi/2$ units of dimensionless action, so the number of operations per unit action cannot exceed the reciprocal,</p>
+
+$$\frac{\text{ops}}{\langle E\rangle\,\tau/\hbar} \;\leq\; \frac{1}{\pi/2} \;=\; \frac{2}{\pi} \;\approx\; 0.6366.$$
+
+<p>This inverse relationship is the mathematical content of the "ultimate laptop" ceiling $2\langle E\rangle/(\pi\hbar)$ operations per second. At the level of the project's rational truncations, the module verifies the defining reciprocal identity $(\pi/2)\times(2/\pi) = 1$ in the truncated arithmetic.</p>
+
+<div class="thm-env thm-theorem">
+(Lloyd ceiling, rational form.) The product of the truncated Margolus–Levitin coefficient and the truncated Lloyd coefficient lies in the band
+$$\left(\frac{15708}{10000}\right)\!\left(\frac{6366}{10000}\right) \;\in\; \left[\frac{998}{1000},\; \frac{1002}{1000}\right].$$
+</div>
+
+<div class="thm-proof">
+Direct computation: $15708 \times 6366 = 99{,}997{,}128$, so the product equals $99{,}997{,}128 / 10^8 = 0.99997128$, which rounds to $1.000$ at three decimal places and lies comfortably within the stated band. In Lean (<code>lloyd_ceiling_from_margolus_levitin_rational</code>) both endpoints are discharged by <code>norm_num</code>. The width of the band absorbs the rational truncation error incurred by representing $\pi/2$ and $2/\pi$ to five and four significant digits respectively; the exact product $(\pi/2)(2/\pi)=1$ is recovered in the limit of exact arithmetic.
+</div>
+
+<p>This closes the structural–numeric–empirical loop on Lloyd 2000 within PhysProof: the structural inequality lives here, the numeric coefficient is verified against the validation anchor, and the operations ceiling that powers the ultimate-laptop synthesis in <code>UltimateLaptop.lean</code> (session 391) descends from the same single axiom by elementary rearrangement.</p>
+
+<h2>Saturation and Relation to Mandelstam–Tamm</h2>
+
+<p>The bound is not merely an inequality of theoretical interest; it is tight. Margolus and Levitin (§3) exhibit the saturating system explicitly: a two-level Hamiltonian $H = E_0\,|E_0\rangle\langle E_0| + E_1\,|E_1\rangle\langle E_1|$ acting on the equal superposition $|+\rangle = \tfrac{1}{\sqrt 2}(|E_0\rangle + |E_1\rangle)$. The relative phase between the two energy eigenstates accumulates at rate $(E_1-E_0)/\hbar$, and the state reaches the orthogonal partner $|-\rangle = \tfrac{1}{\sqrt 2}(|E_0\rangle - |E_1\rangle)$ at time $\tau = \pi\hbar/(E_1 - E_0)$. The mean energy above ground is $\langle E\rangle = (E_1-E_0)/2$, whence $\langle E\rangle\,\tau = \pi\hbar/2$ exactly — the optimal binary-decision quantum gate. This is why the speed limit is precisely the right currency for counting elementary computational steps.</p>
+
+<p>Historically, Margolus–Levitin sharpens the older Mandelstam–Tamm relation $\tau \geq \pi\hbar/(2\,\Delta E)$, which bounds the orthogonalization time by the energy <em>variance</em> $\Delta E$ rather than the mean. For states whose energy spread is comparable to their mean energy the two bounds are similar, but for low-energy states with large fluctuations the mean-energy bound is the stronger and more physically appropriate constraint — a point developed at length in the Deffner–Campbell review. In the unified picture, the genuine quantum speed limit is the maximum of the Mandelstam–Tamm and Margolus–Levitin bounds, and this module formalizes the latter, mean-energy, branch.</p>
+
+<h2>Summary</h2>
+
+<p>This Foundations module discharges the Margolus–Levitin action bound $\langle E\rangle\,\tau \geq \pi\hbar/2$ as a proved theorem over the abstract <code>OrthogonalizingEvolution</code> carrier, with no open sorrys. The single physical inequality is grounded in the named principled axiom <code>margolus_levitin_action_lower_bound_axiom</code>, whose retirement awaits Mathlib's unbounded spectral functional calculus and Stone's theorem — a documented build-queue dependency, not a hole in the physics. Around this core the module assembles positivity certificates, a five-digit numerical handshake with the validation coefficient, and the rational derivation of Lloyd's $2/\pi$ operations ceiling, providing the structural home from which the ultimate-laptop synthesis quotes the Margolus–Levitin theorem.</p>
+
+<ol>
+<li>Margolus, N. &amp; Levitin, L. B. (1998). "The maximum speed of dynamical evolution." <em>Physica D</em> <strong>120</strong>, 188–195. DOI: 10.1016/S0167-2789(98)00054-2. arXiv:quant-ph/9710043.</li>
+<li>Lloyd, S. (2000). "Ultimate physical limits to computation." <em>Nature</em> <strong>406</strong>, 1047–1054. DOI: 10.1038/35023282. arXiv:quant-ph/9908043.</li>
+<li>Reed, M. &amp; Simon, B. (1980). <em>Methods of Modern Mathematical Physics I: Functional Analysis</em>, rev. ed. Academic Press. §VIII.8 (Stone's theorem; spectral theorem for unbounded self-adjoint operators).</li>
+<li>Deffner, S. &amp; Campbell, S. (2017). "Quantum speed limits: review." <em>J. Phys. A</em> <strong>50</strong>, 453001. DOI: 10.1088/1751-8121/aa86c6. arXiv:1705.08023.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

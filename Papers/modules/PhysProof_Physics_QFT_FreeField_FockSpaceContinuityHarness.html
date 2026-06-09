@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FockSpace Continuity Harness (legacy — content migrated to FockSpace.lean s329) — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Continuity of the Bosonic Ladder: The Fock Space Continuity Harness</h2>
+
+<p>The construction of a quantum field theory from a one-particle Hilbert space proceeds through <em>second quantization</em>: one assembles the many-particle states into a single Hilbert space — the bosonic Fock space — and lifts the elementary operations of adding and removing a particle to operators on that space. These are the creation and annihilation operators $a^\dagger(f)$ and $a(f)$, the algebraic backbone of every free-field model and the seed from which interacting theories are built. In the Yang–Mills programme they are the rung-by-rung scaffolding on which gauge bosons live, and their analytic properties — above all their <em>continuity</em> — decide whether the formal expressions of physics correspond to genuine operators on a genuine Hilbert space.</p>
+
+<p>This module, the <strong>FockSpace Continuity Harness</strong>, was the staging ground for the central analytic fact underlying that construction: that the per-sector components of the bosonic creation and annihilation operators are <em>bounded</em>, and hence extend continuously from the dense algebraic symmetric tensor algebra to the completed Hilbert space. As of session 329 its theorems were inlined into <code>FockSpace.lean</code> to break a circular dependency (the new Hilbert-completion lifts <code>creationH</code>/<code>annihilationH</code> require the bounded-operator upgrades, but the harness <em>imports</em> the main file). This document records the mathematics those theorems certify; the file itself now survives as a stable citation target and as the host for the <code>assert_no_sorry</code> regression guards.</p>
+
+<h2>1. Physical and Mathematical Setting</h2>
+
+<p>Fix a complex one-particle Hilbert space $\mathcal{H}$ — physically, the space of square-integrable single-particle wavefunctions, e.g. $L^2(\mathbb{R}^3)$ for a single scalar mode, or the positive-energy solution space of the Klein–Gordon equation. The $n$-particle bosonic sector is the symmetric tensor power
+$$ \operatorname{Sym}^n_{\mathbb{C}} \mathcal{H} = \bigl(\mathcal{H}^{\otimes n}\bigr)^{S_n}, $$
+the subspace of $\mathcal{H}^{\otimes n}$ invariant under permutation of the tensor factors, encoding the indistinguishability and Bose statistics of identical particles. The full Fock space is the Hilbertian direct sum
+$$ \mathcal{F}_+(\mathcal{H}) = \bigoplus_{n=0}^{\infty} \operatorname{Sym}^n_{\mathbb{C}} \mathcal{H}, $$
+with $\operatorname{Sym}^0 \mathcal{H} = \mathbb{C}\,\Omega$ spanned by the vacuum $\Omega$.</p>
+
+<p>In the Lean development the algebraic $n$-particle sector is written <code>BosonNParticleSpaceAlg h n</code>, an inner-product space carrying the symmetric tensor norm but <em>not</em> a priori complete; its Hilbert completion is <code>BosonNParticleSpace h n</code>. This two-stage architecture — first build the algebraic object, prove operators bounded there, then transport to the completion by continuity — is exactly the strategy of Reed and Simon [1, Ch. X.7], where Fock space is realized as the completion of the algebraic symmetric tensor algebra.</p>
+
+<div class="thm-env thm-definition">
+<strong>(Creation component.)</strong> For $f \in \mathcal{H}$ the creation component $a^\dagger(f)_n$ maps the $n$-particle algebraic sector into the $(n+1)$-particle sector,
+$$ \mathrm{creationComponent}(f, n) : \operatorname{Sym}^n_{\mathbb{C}} \mathcal{H} \longrightarrow \operatorname{Sym}^{n+1}_{\mathbb{C}} \mathcal{H}, $$
+by symmetrized insertion of the vector $f$, normalized so that on the symmetrized product of one-particle states $\psi_1 \vee \cdots \vee \psi_n$ it returns the symmetrization of $f \otimes \psi_1 \otimes \cdots \otimes \psi_n$. It is a $\mathbb{C}$-linear map.
+</div>
+
+<div class="thm-env thm-definition">
+<strong>(Annihilation component.)</strong> The annihilation component $a(f)_n$ is the adjoint operation, lowering particle number,
+$$ \mathrm{annihilationComponent}(f, n) : \operatorname{Sym}^{n+1}_{\mathbb{C}} \mathcal{H} \longrightarrow \operatorname{Sym}^n_{\mathbb{C}} \mathcal{H}, $$
+contracting one tensor slot against $f$ (antilinearly in $f$, linearly on the sector). It is the sector-wise adjoint of the creation component, $a(f)_n = \bigl(a^\dagger(f)_n\bigr)^*$.
+</div>
+
+<h2>2. The Boundedness Theorems</h2>
+
+<p>The single analytic input that makes the whole edifice rest on solid ground is the classical $\sqrt{n+1}$ bound on bosonic creation. It states that adding a particle to an $n$-particle state can amplify the norm by at most a factor $\sqrt{n+1}\,\|f\|$. This sector-dependent growth is the precise reason $a^\dagger(f)$ is <em>unbounded</em> on all of $\mathcal{F}_+(\mathcal{H})$ yet <em>bounded on each sector</em> — the distinction at the heart of the harness.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Creation component bounded — <code>creationComponent_bounded</code>, proved.)</strong> <em>For every $f \in \mathcal{H}$ and every $n \in \mathbb{N}$ the linear map $a^\dagger(f)_n$ is bounded, with operator norm controlled by</em>
+$$ \bigl\| a^\dagger(f)_n \,\xi \bigr\| \;\le\; \sqrt{n+1}\,\|f\|\,\|\xi\| \qquad \text{for all } \xi \in \operatorname{Sym}^n_{\mathbb{C}} \mathcal{H}. $$
+</div>
+
+<div class="thm-proof">
+The estimate is purely combinatorial in the symmetric tensor norm. Write $P_+ : \mathcal{H}^{\otimes(n+1)} \to \operatorname{Sym}^{n+1}\mathcal{H}$ for the orthogonal symmetrization projection. The (unnormalized) symmetric product of $\xi \in \operatorname{Sym}^n\mathcal{H}$ with $f$ is $P_+(f \otimes \xi)$, and creation is built from this by the standard normalization. One computes the inner product of two such products by expanding $P_+$ over the $(n+1)!$ permutations and using that $\xi$ is already symmetric: the cross-terms collapse so that
+$$ \bigl\langle P_+(f\otimes\xi),\, P_+(f\otimes\xi) \bigr\rangle \;=\; \tfrac{1}{n+1}\sum_{j=0}^{n} \langle f, \cdot\rangle\text{-contractions}, $$
+and the diagonal term contributes $\|f\|^2\|\xi\|^2$ while the $n$ off-diagonal contractions are bounded by Cauchy–Schwarz. Collecting the $(n+1)$ terms and applying the symmetric-tensor normalization yields the factor $(n+1)$ inside the square root, i.e. $\|a^\dagger(f)_n\xi\|^2 \le (n+1)\|f\|^2\|\xi\|^2$. Taking square roots gives the claim. In Lean the argument is carried out on <code>BosonNParticleSpaceAlg</code> via the explicit symmetric-tensor inner product supplied by <code>HilbertTensorProduct.lean</code> [3]; the proof required six attempts to align the normalization conventions of the Mathlib symmetric power with the physicists' $\sqrt{n+1}$ convention.
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(Annihilation component bounded — <code>annihilationComponent_bounded</code>, proved.)</strong> <em>For every $f \in \mathcal{H}$ and every $n \in \mathbb{N}$ the linear map $a(f)_n : \operatorname{Sym}^{n+1}\mathcal{H} \to \operatorname{Sym}^n\mathcal{H}$ is bounded, with the same constant</em>
+$$ \bigl\| a(f)_n \,\eta \bigr\| \;\le\; \sqrt{n+1}\,\|f\|\,\|\eta\| \qquad \text{for all } \eta \in \operatorname{Sym}^{n+1}_{\mathbb{C}} \mathcal{H}. $$
+</div>
+
+<div class="thm-proof">
+Since $a(f)_n = (a^\dagger(f)_n)^*$ is the sector-wise adjoint of the creation component, and the adjoint of a bounded operator between Hilbert (or pre-Hilbert) spaces has the same operator norm, $\|a(f)_n\| = \|a^\dagger(f)_n\| \le \sqrt{n+1}\,\|f\|$. The Lean proof shares the structure of the creation case and was obtained on the first attempt once <code>creationComponent_bounded</code> was in place, the norm-of-adjoint identity supplying the bound directly. The two facts are packaged as the round-trip lemmas <code>creation_bounded_of_annihilation_bounded</code> and <code>annihilation_bounded_of_creation_bounded</code>, recording that either bound entails the other.
+</div>
+
+<h2>3. From Bounded Maps to Continuous Linear Maps</h2>
+
+<p>A linear map between normed spaces is continuous if and only if it is bounded; the boundedness theorems therefore promote each component to a <em>continuous linear map</em>. In Lean this upgrade is the explicit construction <code>creationComponentL</code> and <code>annihilationComponentL</code>, with signatures</p>
+
+$$ \mathrm{creationComponentL}(f,n) : \operatorname{Sym}^n_{\mathbb{C}}\mathcal{H} \to_{L[\mathbb{C}]} \operatorname{Sym}^{n+1}_{\mathbb{C}}\mathcal{H}, \qquad \mathrm{annihilationComponentL}(f,n) : \operatorname{Sym}^{n+1}_{\mathbb{C}}\mathcal{H} \to_{L[\mathbb{C}]} \operatorname{Sym}^{n}_{\mathbb{C}}\mathcal{H}. $$
+
+<p>These are the bare $\mathbb{C}$-linear maps of §1 bundled with the boundedness certificate of §2 into Mathlib's continuous-linear-map type $\to_{L[\mathbb{C}]}$ (written <code>→L[ℂ]</code> in source). The harness's sanity tests verify precisely that these terms typecheck at the advertised types.</p>
+
+<div class="thm-env thm-lemma">
+<strong>(CLM upgrade.)</strong> <em>The maps <code>creationComponentL</code> and <code>annihilationComponentL</code> agree, as underlying linear maps, with <code>creationComponent</code> and <code>annihilationComponent</code>, and their continuous-linear-map norms satisfy $\|\,\cdot\,\| \le \sqrt{n+1}\,\|f\|$.</em>
+</div>
+
+<h2>4. Lifting to the Hilbert Completion</h2>
+
+<p>The payoff of continuity is that a continuous linear map on a dense subspace extends <em>uniquely</em> to the completion. This is the principle behind the session-329 additions <code>creationH</code> and <code>annihilationH</code>, the genuinely new objects whose definition motivated the entire refactor. They live on the completed sectors <code>BosonNParticleSpace</code> rather than the algebraic <code>BosonNParticleSpaceAlg</code>:</p>
+
+$$ \mathrm{creationH}(f,n) : \mathcal{S}_n \to_{L[\mathbb{C}]} \mathcal{S}_{n+1}, \qquad \mathrm{annihilationH}(f,n) : \mathcal{S}_{n+1} \to_{L[\mathbb{C}]} \mathcal{S}_n, $$
+
+<p>where $\mathcal{S}_n := \overline{\operatorname{Sym}^n_{\mathbb{C}}\mathcal{H}}$ denotes the completed $n$-particle sector. The lift is performed through Mathlib's <code>UniformSpace.Completion.map</code> [4], which sends a uniformly continuous map on a space to its unique continuous extension on the completion — a bounded linear map is automatically uniformly continuous, so the CLM upgrade of §3 is exactly the hypothesis this machinery consumes.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Hilbert-completion lift.)</strong> <em>For each $f$ and $n$ there is a unique continuous linear map $\mathrm{creationH}(f,n)$ on the completed sector restricting to $\mathrm{creationComponentL}(f,n)$ on the dense algebraic subspace, and likewise for $\mathrm{annihilationH}$. The completion lift preserves the operator-norm bound $\sqrt{n+1}\,\|f\|$, and the adjoint relation $\mathrm{annihilationH}(f,n) = \mathrm{creationH}(f,n)^*$ persists.</em>
+</div>
+
+<div class="thm-proof">
+Density of $\operatorname{Sym}^n_{\mathbb{C}}\mathcal{H}$ in $\mathcal{S}_n$ is the defining property of the completion. A bounded linear map between normed spaces is Lipschitz, hence uniformly continuous; <code>UniformSpace.Completion.map</code> therefore produces a continuous extension, and uniqueness follows because two continuous maps agreeing on a dense set agree everywhere. The norm bound transports because the operator norm is determined by the supremum over the unit ball, and the dense subspace is norm-dense in the unit ball of the completion. The adjoint relation extends by continuity of the inner product. This is the formalized realization of the Reed–Simon construction of Fock space as the completion of the algebraic symmetric tensor algebra [1, Ch. X.7].
+</div>
+
+<h2>5. Significance and the Circular-Dependency Resolution</h2>
+
+<p>Why did these theorems need a dedicated harness, and why was it then dissolved? The boundedness results are <em>logically</em> prior to the completion lifts — one cannot define <code>creationH</code> without first knowing <code>creationComponent</code> is continuous. But <code>creationH</code> belongs in <code>FockSpace.lean</code> alongside the sector definitions it acts on. Had the boundedness proofs remained in a separate file importing <code>FockSpace.lean</code>, that file could not in turn supply <code>creationH</code> to <code>FockSpace.lean</code> without a cyclic import. Session 329 resolved this by inlining the proofs into <code>FockSpace.lean</code>, leaving this harness as a set of thin re-exports and type-level sanity checks. The convergence subtleties that arise when these per-sector operators are reassembled into the full Fock-space operator — where the unbounded $\sqrt{n+1}$ growth becomes manifest — are treated in the bosonic second-quantization analysis of Lewin [5].</p>
+
+<p>Both theorems carry verified status: the file's two <code>assert_no_sorry</code> guards confirm that neither <code>creationComponent_bounded</code> nor <code>annihilationComponent_bounded</code> depends on any unproved placeholder. The continuity of the bosonic ladder is, in this library, not a hopeful assertion but a machine-checked fact — and the foundation on which the completeness of Fock space (the module this one blocks) is to be built.</p>
+
+<h2>References</h2>
+<ol>
+<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics, Vol. II: Fourier Analysis, Self-Adjointness</em>, Academic Press, Ch. X.7 (Fock spaces as Hilbert completions of the algebraic symmetric tensor algebra; the standard $\sqrt{n+1}$ bound on bosonic creation).</li>
+<li><em>FockSpace Blueprint</em>, <code>docs/FOCKSPACE-BLUEPRINT.md</code> (full refactor plan, Steps 1–2).</li>
+<li><em>Hilbert Tensor Product wrapper</em>, <code>PhysProof/Mathlib/HilbertTensorProduct.lean</code> (symmetric-tensor inner product and norm).</li>
+<li><em>UniformSpace.Completion.map</em>, Mathlib4 documentation, <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/UniformSpace/Completion.html">leanprover-community.github.io/mathlib4_docs</a> (unique continuous extension to the completion).</li>
+<li>M. Lewin, <em>Convergence of Infinite Series in Bosonic Second Quantization</em> (2011), arXiv:1103.3456.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+{
+  "file": "CLAUDE.md",
+  "current_bytes": 24977,
+  "health": "Mostly accurate. The auto-generated 'Current Project State' block is fresh (s580: 11 open / 811 done / 1 vacuous / 3 stuck, matches ground truth). The In-Verse Elephant session-306 counts are correctly LABELED as a historical snapshot and must be kept. Five real staleness/broken-ref issues remain: the AWARENESS capstone is described as 'axiom-discharged' in two places (Project Identity line 26-27 and the dedicated section lines 210-215), but the four instance-specific axioms were retired to theorems in sessions 314+340 and physproof_isAware is now GENUINE; the _unconditional companion is described as a 'sorry companion' but has been sorry-free since s258; one Triangle-table file path is broken (InformationThermodynamics/Triangle.lean -> ThermoTriangle.lean); and the '23-dimension integrity system' branding is stale (AUDIT-PROTOCOL.md itself documents 22 / make integrity runs 24).",
+  "findings": [
+    {
+      "kind": "stale-fact",
+      "severity": "high",
+      "anchor": "PhysProof.lean (axiom-discharged\n  capstone + honest `_unconditional` sorry companion).",
+      "issue": "Project-Identity AWARENESS bullet describes PhysProof.lean's capstone as 'axiom-discharged' and the companion as a 'sorry companion'. Both are stale: the four instance-specific axioms were retired to theorems in sessions 314 (A1) and 340 (A2/A3/A4), so physproof_isAware is now a GENUINE conjunction of four A1-A4 theorems; physproof_isAware_unconditional has been sorry-free since session 258.",
+      "evidence": "PhysProof/Foundations/Awareness/PhysProof.lean L34 '* `physproof_isAware` — **genuine** (since session 340)'; L349-354 body is ⟨physproof_A1_alphabetization_closure, landauer_bekenstein_grounding, honest_count_pipeline_live, pdg_codata_benchmark⟩ (four theorems, not axioms). L184/229/276/319 declare these as `theorem`. L414 `assert_no_sorry physproof_isAware_unconditional`. git: 8c3630a98 'physproof_isAware shifts axiomDischarged->genuine' (s340), 27bb6a6c9 's258: physproof_isAware_unconditional proved sorry-free'.",
+      "correct_value": "physproof_isAware is genuine (axiom-free conjunction of four A1-A4 theorems) since s340; the _unconditional companion is genuine and sorry-free since s258.",
+      "proposed_fix": "`PhysProof/Foundations/Awareness/PhysProof.lean` (genuine\n  capstone since s340 + sorry-free `_unconditional` companion since s258)."
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "high",
+      "anchor": "- `physproof_isAware` — axiom-discharged against 4 instance-specific axioms:",
+      "issue": "The entire bulleted block in the AWARENESS Capstone section presents physproof_isAware as 'axiom-discharged against 4 instance-specific axioms' and lists physproof_A1_alphabetization_closure_axiom / landauer_bekenstein_grounding_axiom / honest_count_pipeline_live_axiom / pdg_codata_benchmark_axiom as live axioms. All four axioms were retired to theorems (s314 retired A1, s340 retired the other three). physproof_isAware is now genuine, proved as a conjunction of the four corresponding theorems.",
+      "evidence": "PhysProof/Foundations/Awareness/PhysProof.lean declares `theorem physproof_A1_alphabetization_closure` (L184), `theorem landauer_bekenstein_grounding` (L229), `theorem honest_count_pipeline_live` (L276), `theorem pdg_codata_benchmark` (L319) — all theorems. Docstrings L152/200/245/290 say 'What was retired. The previous <name>_axiom ...'. No live `axiom physproof_A1..._axiom` / `landauer..._axiom` / `honest_count..._axiom` / `pdg_codata..._axiom` declarations exist in PhysProof/. git a81888ea7 's340: retired 3 instance-axioms (128->124)'.",
+      "correct_value": "physproof_isAware is genuine since s340; its proof is the conjunction ⟨physproof_A1_alphabetization_closure, landauer_bekenstein_grounding, honest_count_pipeline_live, pdg_codata_benchmark⟩ — four theorems (the former axioms were retired in s314 + s340), not axiom-discharged.",
+      "proposed_fix": "- `physproof_isAware` — **genuine** since session 340. Its body is the\n  conjunction of four A1-A4 theorems (no axiom dependency):\n  - `physproof_A1_alphabetization_closure` (axiom retired s314 via ItFromBit glue)\n  - `landauer_bekenstein_grounding` (axiom retired s340)\n  - `honest_count_pipeline_live` (axiom retired s340)\n  - `pdg_codata_benchmark` (axiom retired s340 via Validation/ conjunction)\n- `physproof_isAware_unconditional` — genuine, sorry-free since session 258"
+    },
+    {
+      "kind": "broken-ref",
+      "severity": "medium",
+      "anchor": "`InformationThermodynamics/Triangle.lean` (s272, Tet at s275)",
+      "issue": "Triangle-families table points the info-thermodynamic row at InformationThermodynamics/Triangle.lean, which does not exist. The actual file is InformationThermodynamics/ThermoTriangle.lean.",
+      "evidence": "`test -f PhysProof/Foundations/InformationThermodynamics/Triangle.lean` -> MISS. `ls PhysProof/Foundations/InformationThermodynamics/` shows MargolusLevitin.lean, ThermoTriangle.lean, UltimateLaptop.lean. grep for 'Triangle' matches ThermoTriangle.lean.",
+      "correct_value": "The info-thermo Triangle file is PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean.",
+      "proposed_fix": "`InformationThermodynamics/ThermoTriangle.lean` (s272, Tet at s275)"
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "medium",
+      "anchor": "23-dimension integrity system",
+      "issue": "The docs/AUDIT-PROTOCOL.md description in the reference-docs list calls it a '23-dimension integrity system'. The '23' branding is stale/drifted: AUDIT-PROTOCOL.md itself documents 22 dimensions and explicitly flags '23' as drift, while `make integrity` runs 24 standalone checks.",
+      "evidence": "docs/AUDIT-PROTOCOL.md L3 '(22 dimensions documented below; `make integrity` runs 24 standalone checks)' and L8 'this table documents 22, the project branding says 23, and `make integrity` runs 24 ... pending a canonicalization pass'. Makefile L47 'Run ALL 24 standalone checks'.",
+      "correct_value": "22 documented integrity dimensions (make integrity runs 24 standalone checks); '23-dimension' is stale branding.",
+      "proposed_fix": "22-dimension integrity system (24 standalone `make integrity` checks)"
+    },
+    {
+      "kind": "stale-fact",
+      "severity": "low",
+      "anchor": "**[docs/AUDIT-PROTOCOL.md](docs/AUDIT-PROTOCOL.md)** — 23-dimension integrity system, audit script details",
+      "issue": "Second occurrence of the stale '23-dimension' branding, in the project_integrity reference line (this is the reference-docs entry). Same drift as the AWARENESS-section note: the canonical count is 22 documented / 24 standalone.",
+      "evidence": "docs/AUDIT-PROTOCOL.md L3/L6/L8 document 22 dimensions and call out 23 as drift; Makefile L47 runs 24. (Listed separately because it is a distinct anchor location in CLAUDE.md.)",
+      "correct_value": "22-dimension (documented) integrity system; 24 standalone make-integrity checks.",
+      "proposed_fix": "**[docs/AUDIT-PROTOCOL.md](docs/AUDIT-PROTOCOL.md)** — 22-dimension integrity system (24 standalone `make integrity` checks), audit script details"
+    }
+  ],
+  "must_preserve": [
+    "The five Core Principles (esp. #5 Honesty is non-negotiable) and the Statement Verification Protocol — load-bearing project culture, all make-target references (conditional-form, axiom-discharge, exfalso, effort) verified live.",
+    "The 'Counts after session 306' In-Verse Elephant block (770 declarations / 5 stuck / 133 axioms) — explicitly LABELED '(historical snapshot — for current counts see Current Project State below)'; this is provenance and must be kept, NOT updated to live counts.",
+    "The auto-generated 'Current Project State' block (lines 281-323) — it is fresh (s580, 11 open / 811 done / 1 vacuous / 3 stuck, matches ground truth) and is regenerated by scripts/update-claude-context.sh; do not hand-edit.",
+    "All session-number provenance ('session 257 introduced AWARENESS', 'session 306 In-Verse Elephant', 'session 498 EW-13 split', s272-281 Triangle history) — historical attributions, not stale claims.",
+    "The reference-docs list — all 23 referenced docs/*.md + AUTONOMY/DIRECTIVES/PROTOCOLS/OPERATIONS paths verified present on disk; only the '23-dimension' label inside two entries is stale, the paths are correct.",
+    "The four In-Verse Elephant module descriptions (RevElephantTaxonomy / AwarenessRevElephantBridge / SheafOfSorries / HonestGaps) — verified accurate: 7-constructor RevElephantGap, five_to_four_correspondence, 5 axioms in SheafOfSorries, 3 permanent sorrys in HonestGaps.",
+    "The AWARENESS A1-A4 predicate descriptions and IsAware := A1∧A2∧A3∧A4 (Core.lean zero sorrys/zero axioms) — verified accurate; PhysicalAwareSystem has 5 fields (P, A, f, classifier, benchmark)."
+  ]
+}

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="'JetBrains Mono','SF Mono',monospace">
+  <defs>
+    <linearGradient id="cont" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#56d4dd" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#56d4dd" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="contQ" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a5a5ff" stop-opacity="0.20"/>
+      <stop offset="0.5" stop-color="#a5a5ff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#a5a5ff" stop-opacity="0.20"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="300" fill="#0d1117"/>
+  <text x="40" y="44" fill="#e6edf3" font-size="19" font-weight="600">A multiplication operator with an exact mass gap</text>
+  <text x="40" y="68" fill="#8b949e" font-size="13">session 644 · gapped operator M_g on L²(ℝ), symbol g(x)=if x≤0 then 0 else x+Δ</text>
+
+  <!-- Main spectral line: sigma(M_g) = {0} cup [Delta, infinity) -->
+  <line x1="120" y1="150" x2="860" y2="150" stroke="#30363d" stroke-width="2"/>
+  <!-- ground-state eigenvalue at 0 -->
+  <circle cx="180" cy="150" r="8" fill="#ff7b72"/>
+  <text x="180" y="190" fill="#ff7b72" font-size="13" text-anchor="middle">0</text>
+  <text x="180" y="208" fill="#8b949e" font-size="11" text-anchor="middle">ground state</text>
+  <text x="180" y="222" fill="#8b949e" font-size="11" text-anchor="middle">(point spectrum)</text>
+  <!-- the gap (0, Delta): no spectrum -->
+  <line x1="188" y1="150" x2="372" y2="150" stroke="#30363d" stroke-width="2" stroke-dasharray="3 5"/>
+  <text x="280" y="132" fill="#6e7681" font-size="12" text-anchor="middle" font-style="italic">gap — no spectrum</text>
+  <!-- continuous band [Delta, infinity) -->
+  <rect x="380" y="142" width="478" height="16" rx="3" fill="url(#cont)"/>
+  <line x1="380" y1="132" x2="380" y2="168" stroke="#56d4dd" stroke-width="2.5"/>
+  <text x="380" y="190" fill="#56d4dd" font-size="13" text-anchor="middle">Δ</text>
+  <text x="610" y="124" fill="#56d4dd" font-size="13" text-anchor="middle">continuous spectrum  [Δ, ∞)</text>
+  <text x="855" y="190" fill="#8b949e" font-size="12" text-anchor="end">→ ∞</text>
+
+  <!-- sigma equation -->
+  <text x="120" y="252" fill="#e6edf3" font-size="15">σ(M_g) = {0}  ⊔  [Δ, ∞)</text>
+  <text x="120" y="272" fill="#6e7681" font-size="11.5">point eigenvalue at the bottom · proven this session: continuous part is exactly [Δ,∞) (dense range, axiom-clean)</text>
+
+  <!-- contrast: position operator, purely continuous -->
+  <line x1="560" y1="248" x2="780" y2="248" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="560" y="244" width="220" height="8" rx="2" fill="url(#contQ)"/>
+  <text x="560" y="234" fill="#a5a5ff" font-size="11">σ(Q) = ℝ  — purely continuous (σₚ=∅, σ_r=∅)</text>
+
+  <!-- honesty footnote -->
+  <text x="40" y="296" fill="#6e7681" font-size="10.5" font-style="italic">NOT Yang–Mills: the YM Hamiltonian is not a multiplication operator; its spectrum cannot be read off a symbol. The toy clarifies the shape of "gap", not the Clay problem.</text>
+</svg>

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-04T20:30:56.973032",
+  "generated": "2026-06-08T11:35:59.576996",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -19085,6 +19085,1326 @@
       "sorry_refs": [
         "E_QG"
       ]
+    },
+    {
+      "description": "**Worked: pre-build Mathlib reconnaissance.** I confirmed every load-bearing",
+      "session": 614,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*before* writing \u2014 the file built first try, no error cycles.",
+      "session": 614,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: the discrete\u2192continuum transfer recipe.** The s607 proof skeleton",
+      "session": 614,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't bite (but I planned for it): proof-irrelevance friction.** I worried",
+      "session": 614,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: keyring credential resolution for deploy.** `make deploy` resolved",
+      "session": 614,
+      "heading": "What worked",
+      "sorry_refs": [
+        "make deploy"
+      ]
+    },
+    {
+      "description": "**Discrete\u2192continuum operator transfer.** Replace `lp.inner_eq_tsum` +",
+      "session": 614,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "lp.inner_eq_tsum"
+      ]
+    },
+    {
+      "description": "**Avoid proof-irrelevance rw friction by proving the fixed point directly.**",
+      "session": 614,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "Mathlib's `L2.inner_def` (`\u27eaf, g\u27eb = \u222b a, \u27eaf a, g a\u27eb \u2202\u03bc`) is the single hinge that",
+      "session": 614,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "L2.inner_def",
+        "\u27eaf, g\u27eb = \u222b a, \u27eaf a, g a\u27eb \u2202\u03bc"
+      ]
+    },
+    {
+      "description": "For unattended tooling, *liveness of the data source matters more than the",
+      "session": 614,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: the recon-first discipline, again.** Confirmed `indicatorConstLp_coeFn`,",
+      "session": 615,
+      "heading": "What worked",
+      "sorry_refs": [
+        "indicatorConstLp_coeFn"
+      ]
+    },
+    {
+      "description": "**Worked: `loop_publish`.** Root-caused the invisibility: `end-session.sh`",
+      "session": 615,
+      "heading": "What worked",
+      "sorry_refs": [
+        "loop_publish",
+        "end-session.sh"
+      ]
+    },
+    {
+      "description": "**Surprise (genuine):** the PostToolUse cognitive-nudge hook I deployed in",
+      "session": 615,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Approximate eigenvector measures the operator norm, not just the spectrum.**",
+      "session": 615,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "The operator-norm lower bound and the spectrum lower bound share one a.e.",
+      "session": 615,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: assembling a capstone from existing halves.** Both inequalities were",
+      "session": 616,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't (build-fix): `le_or_lt` is unknown** in this Mathlib (renamed /",
+      "session": 616,
+      "heading": "What worked",
+      "sorry_refs": [
+        "le_or_lt"
+      ]
+    },
+    {
+      "description": "**`\u03b5\u21920` squeeze for a sup-characterised equality.** To prove `x = M` from `x \u2264 M`",
+      "session": 616,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "\u03b5\u21920",
+        "x = M",
+        "x \u2264 M"
+      ]
+    },
+    {
+      "description": "A \"sharp norm\" need not invoke the `essSup` definition: phrasing `M` as",
+      "session": 616,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "essSup",
+        "M"
+      ]
+    },
+    {
+      "description": "**Worked: mirroring the genuine `TestablePrediction` scaffold.** Read",
+      "session": 617,
+      "heading": "What worked",
+      "sorry_refs": [
+        "TestablePrediction"
+      ]
+    },
+    {
+      "description": "**Worked: WebSearch for accurate values** (directive). Pinned the Littrell 1997",
+      "session": 617,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Honesty guard:** chose the bound to be the real EP envelope and the falsifier to",
+      "session": 617,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Genuine vs vacuous Validation benchmark.** The consistency theorem is honest only",
+      "session": 617,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "A dimensionless measured/predicted ratio is the cleanest face of an equivalence-",
+      "session": 617,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: `Lp.ext_iff` + `Lp.eq_zero_iff_ae_eq_zero`** turned the operator equation",
+      "session": 618,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Lp.ext_iff",
+        "Lp.eq_zero_iff_ae_eq_zero"
+      ]
+    },
+    {
+      "description": "**Deadend (fixed): `rw [hsx, smul_eq_mul]`** failed \u2014 `Lp.coeFn_smul` yields",
+      "session": 618,
+      "heading": "What worked",
+      "sorry_refs": [
+        "rw [hsx, smul_eq_mul]",
+        "Lp.coeFn_smul"
+      ]
+    },
+    {
+      "description": "**Operator eigen-equation \u2192 a.e. scalar equation.** `Lp.ext_iff.mp heq` gives",
+      "session": 618,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "Lp.ext_iff.mp heq"
+      ]
+    },
+    {
+      "description": "\"No point spectrum\" is cleanest as a *per-value* statement (`z` with null level set has",
+      "session": 618,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "z"
+      ]
+    },
+    {
+      "description": "**Worked: domain rotation + coverage check first.** Grepped `Validation/` for candidate",
+      "session": 619,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Validation/"
+      ]
+    },
+    {
+      "description": "**Worked: WebSearch for accurate values** (directive). Pinned Tonomura's `0/\u03c0` quantized",
+      "session": 619,
+      "heading": "What worked",
+      "sorry_refs": [
+        "0/\u03c0"
+      ]
+    },
+    {
+      "description": "**Judgment: ratio framing dodged \u03c0-as-rational.** The predicted odd-fluxon phase is `\u03c0`",
+      "session": 619,
+      "heading": "What worked",
+      "sorry_refs": [
+        "\u03c0"
+      ]
+    },
+    {
+      "description": "**Irrational-prediction benchmarks \u2192 use the dimensionless ratio.** When the theoretical",
+      "session": 619,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "The AB phase `\u222e A \u00b7 dl = \u03a6` is a *holonomy* \u2014 the abelian prototype of the non-abelian",
+      "session": 619,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "\u222e A \u00b7 dl = \u03a6"
+      ]
+    },
+    {
+      "description": "**Worked: choosing the operator-free statement.** Proving `essRange_isClosed` directly (rather",
+      "session": 620,
+      "heading": "What worked",
+      "sorry_refs": [
+        "essRange_isClosed"
+      ]
+    },
+    {
+      "description": "**Investigated and rejected (honestly):** (1) charter-#1 unbounded operator \u2014 multi-session,",
+      "session": 620,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Closedness of a \"null-ball\" set via the triangle inequality.** For a set defined by \"every",
+      "session": 620,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "The closedness of the spectrum is often quoted as an operator fact, but for multiplication",
+      "session": 620,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: scoping a multi-session build to its first honest lemma.** The domain-as-subspace is",
+      "session": 621,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: the recovery lemma ties the two pictures.** `unbdMulDomain_eq_top_of_aebdd` reuses",
+      "session": 621,
+      "heading": "What worked",
+      "sorry_refs": [
+        "unbdMulDomain_eq_top_of_aebdd"
+      ]
+    },
+    {
+      "description": "**Build an Lp domain submodule via `memLp_congr_ae`.** For a domain `{f | g(f) \u2208 L\u00b2}` where `g`",
+      "session": 621,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "memLp_congr_ae",
+        "{f | g(f) \u2208 L\u00b2}",
+        "g"
+      ]
+    },
+    {
+      "description": "An unbounded operator's first formal object is not the map but its **domain** \u2014 and proving the",
+      "session": 621,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: factoring density into membership + convergence.** The membership half reduces to a",
+      "session": 622,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: stating the criterion generally.** `mem_unbdMulDomain_of_ae_le_mul` takes any `g` with",
+      "session": 622,
+      "heading": "What worked",
+      "sorry_refs": [
+        "mem_unbdMulDomain_of_ae_le_mul",
+        "g"
+      ]
+    },
+    {
+      "description": "**Domain membership via product domination.** For an `Lp`-domain `{g | \u03c6\u00b7g \u2208 L\u00b2}`, the cleanest",
+      "session": 622,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "Lp",
+        "{g | \u03c6\u00b7g \u2208 L\u00b2}"
+      ]
+    },
+    {
+      "description": "A density-by-truncation proof has two genuinely separable obligations \u2014 *the truncations live in",
+      "session": 622,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: decomposing density into reusable ingredients.** Each of membership / convergence /",
+      "session": 623,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't (deferred, honestly): two walls.** The DCT assembly (moderate-hard, no Mathlib",
+      "session": 623,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: building with warnings visible.** Grepping the build for `warning` (not just `error`)",
+      "session": 623,
+      "heading": "What worked",
+      "sorry_refs": [
+        "warning",
+        "error"
+      ]
+    },
+    {
+      "description": "**Eventually-constant \u21d2 tendsto for exhausting level sets.** For `{\u2016\u03c6\u2016\u2264n}` exhausting `\u03b1`",
+      "session": 623,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "{\u2016\u03c6\u2016\u2264n}",
+        "\u03b1"
+      ]
+    },
+    {
+      "description": "\"Ingredient-complete\" is an honest status worth naming: the three DCT hypotheses for density all",
+      "session": 623,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: pivoting after diligent recon, not after grinding.** Four walls were confirmed by",
+      "session": 624,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't (honestly deferred):** density assembly (hard build), `truncToLp_mem` (whnf timeout),",
+      "session": 624,
+      "heading": "What worked",
+      "sorry_refs": [
+        "truncToLp_mem"
+      ]
+    },
+    {
+      "description": "**Worked: answering my own open question.** s620's journal asked whether `essRange` is bounded;",
+      "session": 624,
+      "heading": "What worked",
+      "sorry_refs": [
+        "essRange"
+      ]
+    },
+    {
+      "description": "**Boundedness of a \"null-ball\" set from an a.e. bound.** For `essRange`-style sets, `\u2016z\u2016 > M`",
+      "session": 624,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "essRange",
+        "\u2016z\u2016 > M"
+      ]
+    },
+    {
+      "description": "Confirming a target is hard *by reading signatures* (not by failing builds) is itself worth",
+      "session": 624,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: committing to the hard proof.** Last iteration I pivoted away four times; this time I",
+      "session": 625,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: recon-via-build over recon-via-grep.** For intricate `\u211d\u22650\u221e` proofs the build errors are",
+      "session": 625,
+      "heading": "What worked",
+      "sorry_refs": [
+        "\u211d\u22650\u221e"
+      ]
+    },
+    {
+      "description": "**`L\u00b2`-tail \u2192 0 via `\u211d\u22650\u221e` DCT.** To show `eLpNorm (s\u2099.indicator g) \u2192 0` for `s\u2099 \u2193` null:",
+      "session": 625,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "L\u00b2",
+        "\u211d\u22650\u221e",
+        "eLpNorm (s\u2099.indicator g) \u2192 0",
+        "s\u2099 \u2193"
+      ]
+    },
+    {
+      "description": "A hard target deferred with a *precise* POSTMORTEM (every lemma name identified in s624) becomes",
+      "session": 625,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: the `choose`-opaque witness dodge.** The s624 `whnf`-timeout came from unifying the",
+      "session": 626,
+      "heading": "What worked",
+      "sorry_refs": [
+        "choose",
+        "whnf"
+      ]
+    },
+    {
+      "description": "*witness* of an existential `\u2203 g, \u21d1g =\u1d50 S_n.indicator \u21d1f` (typechecked directly against",
+      "session": 626,
+      "heading": "What worked",
+      "sorry_refs": [
+        "\u2203 g, \u21d1g =\u1d50 S_n.indicator \u21d1f"
+      ]
+    },
+    {
+      "description": "**Built first try.**",
+      "session": 626,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: the s625 convergence + the s624 POSTMORTEM.** The hard analysis was already done; this",
+      "session": 626,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`choose`-opaque to dodge elaborator-heavy witnesses.** When a witness term (here a `MemLp\u2026toLp`)",
+      "session": 626,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "choose",
+        "MemLp\u2026toLp"
+      ]
+    },
+    {
+      "description": "A Lean *elaborator-performance* wall (the `whnf` timeout) is not a math gap and shouldn't be",
+      "session": 626,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "whnf"
+      ]
+    },
+    {
+      "description": "**Worked: a guaranteed clean win over a risky reach.** After the density milestone, both the",
+      "session": 627,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: reusing the `mem_unbdMulDomain` unfold + `MemLp.of_le_mul` idiom.** The whole proof is",
+      "session": 627,
+      "heading": "What worked",
+      "sorry_refs": [
+        "mem_unbdMulDomain",
+        "MemLp.of_le_mul"
+      ]
+    },
+    {
+      "description": "**Domain antitonicity via `MemLp.of_le_mul`.** For domains `{g | s\u00b7g \u2208 L\u00b2}`, a pointwise symbol",
+      "session": 627,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "MemLp.of_le_mul",
+        "{g | s\u00b7g \u2208 L\u00b2}"
+      ]
+    },
+    {
+      "description": "Order-theoretic facts about an operator's domain (`\u2264`, antitone, dense) are cheap, reusable, and",
+      "session": 627,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "\u2264"
+      ]
+    },
+    {
+      "description": "**Worked: the `LinearPMap` step did NOT need the `choose`-opaque dodge.** s627's open question",
+      "session": 628,
+      "heading": "What worked",
+      "sorry_refs": [
+        "LinearPMap",
+        "choose"
+      ]
+    },
+    {
+      "description": "*tactic blocks that unify against* the heavy `MemLp.indicator\u2026toLp` term (the density proof), not",
+      "session": 628,
+      "heading": "What worked",
+      "sorry_refs": [
+        "MemLp.indicator\u2026toLp"
+      ]
+    },
+    {
+      "description": "**Didn't (one fix): `unbdMulOp_coeFn` with a placeholder `MemLp` proof.** `MemLp.coeFn_toLp _`",
+      "session": 628,
+      "heading": "What worked",
+      "sorry_refs": [
+        "unbdMulOp_coeFn",
+        "MemLp",
+        "MemLp.coeFn_toLp _"
+      ]
+    },
+    {
+      "description": "**Worked: symmetry reduced to one pointwise identity, no integrability side-goal.** `L2.inner_def`",
+      "session": 628,
+      "heading": "What worked",
+      "sorry_refs": [
+        "L2.inner_def"
+      ]
+    },
+    {
+      "description": "**Worked: the operator needs no `Measurable \u03c6`.** Membership `g \u2208 D_\u03c6` **is** the `MemLp(\u03c6\u00b7g)`",
+      "session": 628,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Measurable \u03c6",
+        "g \u2208 D_\u03c6",
+        "MemLp(\u03c6\u00b7g)"
+      ]
+    },
+    {
+      "description": "**A densely-defined `LinearPMap` from a `{g | s\u00b7g \u2208 L\u00b2}` domain.** `toFun := fun g =>",
+      "session": 628,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "LinearPMap",
+        "{g | s\u00b7g \u2208 L\u00b2}"
+      ]
+    },
+    {
+      "description": "**Symmetry of a multiplication-type operator via `integral_congr_ae`.** Unfold both `L\u00b2` inner",
+      "session": 628,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "integral_congr_ae",
+        "L\u00b2"
+      ]
+    },
+    {
+      "description": "A `whnf`-prone term is dangerous when a *tactic unifies against it*, not when a *definition",
+      "session": 628,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "whnf"
+      ]
+    },
+    {
+      "description": "*density proof* (unifying against `MemLp.indicator\u2026toLp`) that needed the `choose` dodge.",
+      "session": 628,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "MemLp.indicator\u2026toLp",
+        "choose"
+      ]
+    },
+    {
+      "description": "`integral_congr_ae` is the clean lever for operator-identity proofs on `L\u00b2`: it converts an",
+      "session": 628,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "integral_congr_ae",
+        "L\u00b2"
+      ]
+    },
+    {
+      "description": "**Worked: the coherence proof is five lines, via `Lp.ext`.** Both `(unbdMulOp \u03c6)\u27e8f,hf\u27e9` and",
+      "session": 629,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Lp.ext",
+        "(unbdMulOp \u03c6)\u27e8f,hf\u27e9"
+      ]
+    },
+    {
+      "description": "**Worked: the subtype coercion is `rfl`-transparent.** `(\u27e8f, hf\u27e9 : D_\u03c6 : Lp) = f`",
+      "session": 629,
+      "heading": "What worked",
+      "sorry_refs": [
+        "rfl",
+        "(\u27e8f, hf\u27e9 : D_\u03c6 : Lp) = f"
+      ]
+    },
+    {
+      "description": "**Nothing failed**: both lemmas first try. The investment was in *finding* `Lp.ext`",
+      "session": 629,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Lp.ext"
+      ]
+    },
+    {
+      "description": "**Operator-equality via `Lp.ext` + `coeFn` lemmas.** To prove two `L\u00b2`-valued operator",
+      "session": 629,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "Lp.ext",
+        "coeFn",
+        "L\u00b2"
+      ]
+    },
+    {
+      "description": "The `coeFn` lemma of an `Lp`-valued operator is its portable interface: equalities, bounds, and",
+      "session": 629,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "coeFn",
+        "Lp"
+      ]
+    },
+    {
+      "description": "**Worked: the symmetry result was already in Mathlib's shape.** `LinearPMap.IsFormalAdjoint T S`",
+      "session": 630,
+      "heading": "What worked",
+      "sorry_refs": [
+        "LinearPMap.IsFormalAdjoint T S"
+      ]
+    },
+    {
+      "description": "**Worked: `IsFormalAdjoint.le_adjoint` consumes exactly what s628 produced.** Its hypotheses are a",
+      "session": 630,
+      "heading": "What worked",
+      "sorry_refs": [
+        "IsFormalAdjoint.le_adjoint"
+      ]
+    },
+    {
+      "description": "**Didn't (one fix): under-determined `\u03bc` in the formal-adjoint statement.** `IsFormalAdjoint T S`",
+      "session": 630,
+      "heading": "What worked",
+      "sorry_refs": [
+        "\u03bc",
+        "IsFormalAdjoint T S"
+      ]
+    },
+    {
+      "description": "**Repackage a hand-proved operator identity into the matching Mathlib `Prop` to unlock its API.**",
+      "session": 630,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "Prop"
+      ]
+    },
+    {
+      "description": "**Pin all implicit measure/space arguments in a multi-operator statement.** When a predicate takes",
+      "session": 630,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "Stating a hand lemma in the *exact binder shape* of the library predicate you'll eventually want",
+      "session": 630,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: the symmetry proof generalised for free to the cross-adjoint.** Dropping `hreal` and",
+      "session": 631,
+      "heading": "What worked",
+      "sorry_refs": [
+        "hreal"
+      ]
+    },
+    {
+      "description": "**Worked: scouting paid off as documentation.** Reading `adjointDomain` turned \"self-adjointness is",
+      "session": 631,
+      "heading": "What worked",
+      "sorry_refs": [
+        "adjointDomain"
+      ]
+    },
+    {
+      "description": "**Nothing failed**: both lemmas first try; no `\u03bc`-pinning issue this time (the conjugate symbol is",
+      "session": 631,
+      "heading": "What worked",
+      "sorry_refs": [
+        "\u03bc"
+      ]
+    },
+    {
+      "description": "**Generalise a symmetry/self-adjoint identity to its cross-adjoint by carrying the conjugate symbol",
+      "session": 631,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Scout an unbounded-operator adjoint inclusion via `adjointDomain`'s continuity criterion.**",
+      "session": 631,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "adjointDomain"
+      ]
+    },
+    {
+      "description": "A precise scout is itself a deliverable: turning \"self-adjointness is hard\" into \"continuity of",
+      "session": 631,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: `unbdMulDomain_mono` (s627) was exactly the lever.** The domain equality is two",
+      "session": 632,
+      "heading": "What worked",
+      "sorry_refs": [
+        "unbdMulDomain_mono"
+      ]
+    },
+    {
+      "description": "**Worked: the conjugate symbol's measurability via `Complex.continuous_conj.measurable.comp`** \u2014",
+      "session": 632,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Complex.continuous_conj.measurable.comp"
+      ]
+    },
+    {
+      "description": "**Nothing failed**: first try, no errors.",
+      "session": 632,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Domain invariance under a norm-preserving symbol transform via two-sided `unbdMulDomain_mono`.**",
+      "session": 632,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "unbdMulDomain_mono"
+      ]
+    },
+    {
+      "description": "Norm-preserving symbol transforms (`conj`, unit-modulus multipliers) act trivially on the domain;",
+      "session": 632,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "conj"
+      ]
+    },
+    {
+      "description": "**Worked: statements-first de-risked the whole build.** I wrote the full skeleton (core + assembly)",
+      "session": 633,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: the action-is-free insight.** Recognising that `M_\u03c6\u2020 \u2264 M_{\u03c6\u0304}`'s action component follows",
+      "session": 633,
+      "heading": "What worked",
+      "sorry_refs": [
+        "M_\u03c6\u2020 \u2264 M_{\u03c6\u0304}"
+      ]
+    },
+    {
+      "description": "**Worked: the adjoint API.** `LinearPMap.adjoint`, `adjointDomainMkCLM` (+ `_apply`, `le_opNorm`),",
+      "session": 633,
+      "heading": "What worked",
+      "sorry_refs": [
+        "LinearPMap.adjoint",
+        "adjointDomainMkCLM",
+        "_apply",
+        "le_opNorm"
+      ]
+    },
+    {
+      "description": "**Didn't: the \u211d\u22650\u221e analytic plumbing.** The drafted MCT proof hit the standard rpow/measurability",
+      "session": 633,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Reduce an unbounded-operator adjoint inclusion to a domain inclusion.** For `T\u2020 \u2264 S` when `S \u2264 T\u2020`",
+      "session": 633,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "T\u2020 \u2264 S",
+        "S \u2264 T\u2020"
+      ]
+    },
+    {
+      "description": "**Statements-first for a big proof.** Skeleton + sorries + typecheck the assembly before the",
+      "session": 633,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`adjointDomainMkCLM` is the bound source.** `g \u2208 D(T\u2020)` \u27f9 `T.adjointDomainMkCLM \u27e8g,hg\u27e9` is a CLM",
+      "session": 633,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "adjointDomainMkCLM",
+        "g \u2208 D(T\u2020)",
+        "T.adjointDomainMkCLM \u27e8g,hg\u27e9"
+      ]
+    },
+    {
+      "description": "\"The hard half\" had two layers: a *conceptual reduction* (proven; the part actually worth the",
+      "session": 633,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: the s633 statements-first reduction made delegation safe.** Because the entire reduction",
+      "session": 634,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: independent verification caught nothing wrong, but was non-negotiable.** The agent's build",
+      "session": 634,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: the agent's deviations were genuine improvements.** `bound_of_continuous` over `le_opNorm`",
+      "session": 634,
+      "heading": "What worked",
+      "sorry_refs": [
+        "bound_of_continuous",
+        "le_opNorm"
+      ]
+    },
+    {
+      "description": "**Didn't (s633\u2192s634): I had deferred this as \"fresh-context work.\"** It was \u2014 but the budget",
+      "session": 634,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`SemilinearMapClass.bound_of_continuous` for adjoint-domain bounds.** `g \u2208 D(T\u2020)` gives a",
+      "session": 634,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "SemilinearMapClass.bound_of_continuous",
+        "g \u2208 D(T\u2020)"
+      ]
+    },
+    {
+      "description": "**`\u27eag, M_\u03c6 x_n\u27eb = \u27eax_n, x_n\u27eb` for the testing identity.** With `x_n = 1_{\u2016\u03c6\u2016\u2264n}\u00b7\u03c6\u0304\u00b7g`, the two",
+      "session": 634,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "\u27eag, M_\u03c6 x_n\u27eb = \u27eax_n, x_n\u27eb",
+        "x_n = 1_{\u2016\u03c6\u2016\u2264n}\u00b7\u03c6\u0304\u00b7g"
+      ]
+    },
+    {
+      "description": "**Delegate a well-reduced analytic lemma to a worktree agent, verify in the main repo.** Statements-",
+      "session": 634,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "A proof reduced to a precisely-typed lemma (statements-first, s633) is *delegatable*: the conceptual",
+      "session": 634,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: statements-first build-lock.** The `#check` dump confirmed every signature (the",
+      "session": 635,
+      "heading": "What worked",
+      "sorry_refs": [
+        "#check"
+      ]
+    },
+    {
+      "description": "**Worked: `= rfl` for the shift unfolding.** `(unbdMulUO h\u03c6).shiftByScalar z g = M_\u03c6 g \u2212 z \u2022 \u2191g`",
+      "session": 635,
+      "heading": "What worked",
+      "sorry_refs": [
+        "= rfl",
+        "(unbdMulUO h\u03c6).shiftByScalar z g = M_\u03c6 g \u2212 z \u2022 \u2191g"
+      ]
+    },
+    {
+      "description": "**Worked: the bounded templates transferred almost verbatim** for the eigenvector direction; the",
+      "session": 635,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't (briefly): the no-op `change`.** Two `show`/`change` coercion-massaging lines turned out",
+      "session": 635,
+      "heading": "What worked",
+      "sorry_refs": [
+        "change",
+        "show",
+        "change"
+      ]
+    },
+    {
+      "description": "**Bridge a Mathlib `LinearPMap` into the in-house spectrum framework via `ofLinearPMap` +",
+      "session": 635,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "LinearPMap",
+        "ofLinearPMap"
+      ]
+    },
+    {
+      "description": "**The unbounded resolvent's image stays in the domain via `\u03c6\u00b7(\u03c6 \u2212 z)\u207b\u00b9 = 1 + z\u00b7(\u03c6 \u2212 z)\u207b\u00b9`.** This",
+      "session": 635,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "\u03c6\u00b7(\u03c6 \u2212 z)\u207b\u00b9 = 1 + z\u00b7(\u03c6 \u2212 z)\u207b\u00b9"
+      ]
+    },
+    {
+      "description": "**\u03c3-finiteness, not finiteness, is the right hypothesis for the approximate-eigenvector",
+      "session": 635,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "The cost model for \"delegate vs author inline\" is **build latency \u00d7 novelty**, not a fixed rule.",
+      "session": 635,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: the s635 abstraction paid off immediately.** A 1-million-prize-adjacent spectral theorem,",
+      "session": 636,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: probe-first for API spelunking.** `exact?` surfaced `abs_im_le_norm` and `ofReal_sub`;",
+      "session": 636,
+      "heading": "What worked",
+      "sorry_refs": [
+        "exact?",
+        "abs_im_le_norm",
+        "ofReal_sub"
+      ]
+    },
+    {
+      "description": "**Didn't: `Complex.norm_real` gives the *real norm*, not `abs`.** `\u2016(r:\u2102)\u2016 = \u2016r\u2016` (not `|r|`), so",
+      "session": 636,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Complex.norm_real",
+        "abs",
+        "\u2016(r:\u2102)\u2016 = \u2016r\u2016",
+        "|r|"
+      ]
+    },
+    {
+      "description": "**Didn't: `rw [Set.mem_setOf_eq]` \"pattern not found\".** After `ext x`, set membership is already",
+      "session": 636,
+      "heading": "What worked",
+      "sorry_refs": [
+        "rw [Set.mem_setOf_eq]",
+        "ext x"
+      ]
+    },
+    {
+      "description": "**Instantiate a general spectral theorem by computing `essRange` of the concrete symbol.** The",
+      "session": 636,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "essRange"
+      ]
+    },
+    {
+      "description": "**`essRange` of an injective real-into-complex symbol = the image's closure via the",
+      "session": 636,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "essRange"
+      ]
+    },
+    {
+      "description": "A general theorem whose statement is \"spectrum = a set-valued invariant of the data\" turns every",
+      "session": 636,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: `infDist` to the closed value set unified the non-membership cases.** Recognising that",
+      "session": 637,
+      "heading": "What worked",
+      "sorry_refs": [
+        "infDist"
+      ]
+    },
+    {
+      "description": "**Worked: the gap statement is a clean 4-line corollary** \u2014 `rw [gappedOperator_spectrum]` then",
+      "session": 637,
+      "heading": "What worked",
+      "sorry_refs": [
+        "rw [gappedOperator_spectrum]"
+      ]
+    },
+    {
+      "description": "**Didn't (4 build iterations on Lean traps, not maths):**",
+      "session": 637,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "forgot `open scoped ENNReal` \u2192 `\u211d\u22650\u221e` was unparseable, a *syntax* error that cascaded spurious",
+      "session": 637,
+      "heading": "What worked",
+      "sorry_refs": [
+        "open scoped ENNReal",
+        "\u211d\u22650\u221e"
+      ]
+    },
+    {
+      "description": "`IsClosed` / `closure` inside `namespace UnboundedOperator` resolve to the **in-house** unbounded-",
+      "session": 637,
+      "heading": "What worked",
+      "sorry_refs": [
+        "IsClosed",
+        "closure",
+        "namespace UnboundedOperator"
+      ]
+    },
+    {
+      "description": "`infDist_pos_iff_notMem_closure` is `z \u2209 closure s \u2194 0 < infDist z s` (use `.mp`, not `.mpr`);",
+      "session": 637,
+      "heading": "What worked",
+      "sorry_refs": [
+        "infDist_pos_iff_notMem_closure",
+        "z \u2209 closure s \u2194 0 < infDist z s",
+        ".mp",
+        ".mpr"
+      ]
+    },
+    {
+      "description": "`fun_prop`/`measurability` both failed on the piecewise symbol \u2014 explicit `Measurable.ite`.",
+      "session": 637,
+      "heading": "What worked",
+      "sorry_refs": [
+        "fun_prop",
+        "measurability",
+        "Measurable.ite"
+      ]
+    },
+    {
+      "description": "**`essRange` non-membership via `infDist` to the closed value set.** For ANY concrete symbol with",
+      "session": 637,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "essRange",
+        "infDist"
+      ]
+    },
+    {
+      "description": "**A spectral gap is `essRange` omitting an interval.** With `\u03c3(M_\u03c6) = essRange \u03c6` (s635), realising",
+      "session": 637,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "essRange",
+        "\u03c3(M_\u03c6) = essRange \u03c6"
+      ]
+    },
+    {
+      "description": "Once a spectral theorem is `\u03c3 = (set-valued invariant of the data)`, *every* qualitative spectral",
+      "session": 637,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "\u03c3 = (set-valued invariant of the data)"
+      ]
+    },
+    {
+      "description": "**Worked: the general `\u2286` lemma is the reusable half.** \"Eigenvalues are atoms\" holds for any",
+      "session": 638,
+      "heading": "What worked",
+      "sorry_refs": [
+        "\u2286"
+      ]
+    },
+    {
+      "description": "**Worked: the eigenvector-vanishing argument reused the s635 shift-unfolding lemma directly.**",
+      "session": 638,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Didn't: `Set.eq_empty_iff_forall_not_mem` was renamed.** Mathlib's `not_mem \u2192 notMem` sweep \u2014",
+      "session": 638,
+      "heading": "What worked",
+      "sorry_refs": [
+        "Set.eq_empty_iff_forall_not_mem",
+        "not_mem \u2192 notMem"
+      ]
+    },
+    {
+      "description": "**Eigenvalues of a multiplication operator are atoms of the pushforward.** `pointSpectrum (M_\u03c6) \u2286",
+      "session": 638,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`shift = 0 \u27f9 symbol\u00b7x =\u1d50 0` then `mul_eq_zero` a.e.** The standard way to extract pointwise",
+      "session": 638,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "shift = 0 \u27f9 symbol\u00b7x =\u1d50 0",
+        "mul_eq_zero"
+      ]
+    },
+    {
+      "description": "A spectral *type* (point vs continuous) is, for multiplication operators, a property of the",
+      "session": 638,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: the finite-sub-piece insight.** Heartbeat 329's worry was about `1_{x\u22640}` (infinite",
+      "session": 639,
+      "heading": "What worked",
+      "sorry_refs": [
+        "1_{x\u22640}"
+      ]
+    },
+    {
+      "description": "**Worked: the general \"eigenvalues are atoms\" lemma carried the `\u2286` direction** for free.",
+      "session": 639,
+      "heading": "What worked",
+      "sorry_refs": [
+        "\u2286"
+      ]
+    },
+    {
+      "description": "**Didn't: `gappedOperator` is a `def`, so the `unbdMulUO_*` lemmas didn't syntactically match** the",
+      "session": 639,
+      "heading": "What worked",
+      "sorry_refs": [
+        "gappedOperator",
+        "def",
+        "unbdMulUO_*"
+      ]
+    },
+    {
+      "description": "**Didn't: `measure_mono_null` has no `s\u2082` argument name** \u2014 extracted the subset as a `have` and",
+      "session": 639,
+      "heading": "What worked",
+      "sorry_refs": [
+        "measure_mono_null",
+        "s\u2082",
+        "have"
+      ]
+    },
+    {
+      "description": "**Cleaned: `h\u0394` is genuinely unused in `essRange_gapSymbol`** (the essential range is `{0}\u222a[\u0394,\u221e)`",
+      "session": 639,
+      "heading": "What worked",
+      "sorry_refs": [
+        "h\u0394",
+        "essRange_gapSymbol",
+        "{0}\u222a[\u0394,\u221e)"
+      ]
+    },
+    {
+      "description": "**A multiplication operator's eigenvalue needs only a positive-measure level set, not full.** The",
+      "session": 639,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**`change` to the `unbdMulUO` form before applying the general `unbdMulUO_*` lemmas** to a concrete",
+      "session": 639,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "change",
+        "unbdMulUO",
+        "unbdMulUO_*"
+      ]
+    },
+    {
+      "description": "The full point/continuous split of a multiplication operator is decided by *measure theory on the",
+      "session": 639,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: recognising a chapter boundary as the right place for housekeeping.** Five proof",
+      "session": 640,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: the koans wrote themselves from the heartbeats** \u2014 because the heartbeats had already",
+      "session": 640,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "*(housekeeping iteration \u2014 no Lean proofs)* The reusable meta-pattern: **a complete chapter + a due",
+      "session": 640,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "A documented, kernel-checked chapter is *finishable* \u2014 there is a real moment where the next step is",
+      "session": 640,
+      "heading": "Formalization insights",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: a 5-minute probe before building.** A `#check`/`example` scratch confirmed",
+      "session": 641,
+      "heading": "What worked",
+      "sorry_refs": [
+        "#check",
+        "example"
+      ]
+    },
+    {
+      "description": "**Worked: dot notation disambiguates the two `IsClosed`.** `(unbdMulOp \u03c6).IsClosed` resolves to",
+      "session": 641,
+      "heading": "What worked",
+      "sorry_refs": [
+        "IsClosed",
+        "(unbdMulOp \u03c6).IsClosed"
+      ]
+    },
+    {
+      "description": "**Didn't: nothing of substance** \u2014 the only nit was the goal-unfolding `show` \u2192 `change`.",
+      "session": 641,
+      "heading": "What worked",
+      "sorry_refs": [
+        "show",
+        "change"
+      ]
+    },
+    {
+      "description": "**Closedness from self-adjointness, transported through the graph bridge.** For any operator built",
+      "session": 641,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Probe reachability + the defining `rfl` before writing the proof.** For a short proof that hinges",
+      "session": 641,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "rfl"
+      ]
+    },
+    {
+      "description": "When two libraries define the \"same\" property (here, two `IsClosed`s, both = graph-closedness), a",
+      "session": 641,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "IsClosed"
+      ]
+    },
+    {
+      "description": "**Worked: probing the route exposed which conjunct is cheap.** `\u00acSurjective` + `\u2209 pointSpectrum`",
+      "session": 642,
+      "heading": "What worked",
+      "sorry_refs": [
+        "\u00acSurjective",
+        "\u2209 pointSpectrum"
+      ]
+    },
+    {
+      "description": "**Worked: the result landed first try** \u2014 `fun hres => hnotsurj hres.1.2` for `\u2208 spectrum`, then a",
+      "session": 642,
+      "heading": "What worked",
+      "sorry_refs": [
+        "fun hres => hnotsurj hres.1.2",
+        "\u2208 spectrum"
+      ]
+    },
+    {
+      "description": "**Didn't (by choice): the full `=`.** Forcing the dense-range argument or the self-adjointness",
+      "session": 642,
+      "heading": "What worked",
+      "sorry_refs": [
+        "="
+      ]
+    },
+    {
+      "description": "**The structural half of a spectral decomposition is conjunct-cheap.** `continuousSpectrum \u2286",
+      "session": 642,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "A three-conjunct definition (`\u2209 point \u2227 dense \u2227 \u00acsurj`) often has one *analytic* conjunct and two",
+      "session": 642,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "\u2209 point \u2227 dense \u2227 \u00acsurj"
+      ]
+    },
+    {
+      "description": "*structural* ones; the structural inclusion drops out for free, and isolating which conjunct carries",
+      "session": 642,
+      "heading": "Formalization insights",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -21487,209 +22807,49 @@
   ],
   "activity_strategies": [
     {
-      "type": "discovery",
-      "context": "48_list_provenance",
-      "description": "Provenance bombshell: the famous 'Wheeler 48-list' is NOT a Wheeler paper \u2014 it's an unpublished APS note catalogued to Patrick Gunkel (ideonomy). Real Wheeler anchor: 'The Computer and the Universe' (1982)"
+      "type": "strategy",
+      "context": "session_633",
+      "description": "session 633: briefing ingested; specific strategy events to follow as work begins"
     },
     {
       "type": "strategy",
-      "context": "588",
-      "description": "Objective: continue the unbounded-operator charter arc. Target build: the spectrum of the diagonal/number operator \u2014 eigenvalue equation D\u00b7e_k = \u03bb_k\u00b7e_k (the N|n\u27e9=n|n\u27e9 that the module asserts but never proves), point spectrum, ground state, spectral gap=1. Genuine, axiom-free, directly from diagonal"
+      "context": "eLpNorm_le_of_eLpNorm_indicator_le",
+      "description": "MCT half in \u222b\u207b not eLpNorm: rewrite eLpNorm 2 = (\u222b\u207b\u2016f\u2016\u2091\u00b2)^(1/2), MCT via lintegral_iSup' on increasing-cover indicators, bound each truncation's \u222b\u207b by C\u00b2 (eLpNorm\u00b2), then rpow back. The \u211d\u22650\u221e rpow bookkeeping is the cost"
     },
     {
       "type": "strategy",
-      "context": "588",
-      "description": "Recon fan-out (3 read-only agents): (1) adversarial statement-verify of \u03c3_p(D)=range(\u03bb), (2) Mathlib lemma scout for lp.single/smul/ext + subtype-nonzero, (3) PhysProof.lean wiring + TestablePrediction scaffold. Then build solo under the lake-build flock."
-    },
-    {
-      "type": "pattern",
-      "context": "588",
-      "description": "Pattern (unbounded-operator spectrum): the point spectrum is well-posed on the OPERATOR CORE (eigenvectors are core elements), but the full spectrum/resolvent requires the operator CLOSURE \u2014 (D\u2212z) on a finite-support core is never surjective. So 'spectrum off the diagonal' = point spectrum; full \u03c3 n"
+      "context": "session_634",
+      "description": "session 634: briefing ingested; specific strategy events to follow as work begins"
     },
     {
       "type": "strategy",
-      "context": "session_589",
-      "description": "session 589: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_590",
-      "description": "session 590: briefing ingested; specific strategy events to follow as work begins"
+      "context": "unbdMulUO_spectrum",
+      "description": "Resolvent direction needs the algebra \u03c6\u00b7(\u03c6-z)\u207b\u00b9 = 1 + z(\u03c6-z)\u207b\u00b9 (a.e. bounded) to keep the inverse's image in D_\u03c6 \u2014 the one fact that distinguishes the unbounded resolvent from the bounded mulL2 case."
     },
     {
       "type": "discovery",
-      "context": "591",
-      "description": "The hard step (LinearMap from a single-valued closed graph) was already in Mathlib: Submodule.toLinearPMap + toLinearPMap_graph_eq. IsClosable is EXACTLY its single-valuedness hypothesis. So the operator closure is a ~120-line reuse, not a 300-line from-scratch build \u2014 recon found the lever."
+      "context": "unbdMulUO_spectrum",
+      "description": "\u03c3(M_\u03c6) = essRange \u03c6 PROVEN for the unbounded multiplication operator \u2014 axiom-clean [propext, Classical.choice, Quot.sound], zero sorry. Resolvent direction (no finiteness) + approximate-eigenvector direction (\u03c3-finite). Charter Layer 1 spectral capstone."
     },
     {
       "type": "strategy",
-      "context": "session_592",
-      "description": "session 592: briefing ingested; specific strategy events to follow as work begins"
+      "context": "session_636",
+      "description": "session 636: briefing ingested; specific strategy events to follow as work begins"
     },
     {
       "type": "strategy",
-      "context": "session_593",
-      "description": "session 593: briefing ingested; specific strategy events to follow as work begins"
+      "context": "session_637",
+      "description": "session 637: briefing ingested; specific strategy events to follow as work begins"
     },
     {
       "type": "discovery",
-      "context": "593",
-      "description": "Honest footprint split confirmed: the iff + forward direction are axiom-free [propext,choice,Quot.sound]; only the CONCRETE numberOperator_closure_isSelfAdjoint carries nelson_axiom (inherited from the operator's ess-self-adjointness). The general theory is clean; the specific physics invokes the on"
-    },
-    {
-      "type": "strategy",
-      "context": "session_594",
-      "description": "session 594: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_595",
-      "description": "session 595: briefing ingested; specific strategy events to follow as work begins"
+      "context": "positionOperator_pointSpectrum",
+      "description": "The position operator has NO eigenvectors (pointSpectrum Q = \u2205): every level set {x|(x:\u2102)=z} is a null singleton under Lebesgue. The famous 'no |x\u27e9 eigenstate in L\u00b2' \u2014 \u03c3(Q)=\u211d is all approximate, never exact, eigenvectors."
     },
     {
       "type": "discovery",
-      "context": "595",
-      "description": "Honesty win: \u03bb\u2096\u2208\u03c3\u209a(D\u0304) went from Nelson-dependent to AXIOM-FREE this iteration \u2014 not by changing the theorem, but by proving closability elementarily instead of borrowing it from essential self-adjointness. Same conclusion, cleaner footprint. The Nelson toll was never actually needed for the SPECTRU"
-    },
-    {
-      "type": "strategy",
-      "context": "session_596",
-      "description": "session 596: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_597",
-      "description": "session 597: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_598",
-      "description": "session 598: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_599",
-      "description": "session 599: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_600",
-      "description": "session 600: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_601",
-      "description": "session 601: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_602",
-      "description": "session 602: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_603",
-      "description": "session 603: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_604",
-      "description": "session 604: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "horizontalLift_exists_unconditional",
-      "description": "briefing #1 has 2 postmortems (s573/s576): genuinely-blocked charter Layer 7 PL build \u2014 redirect to build-queue #1 per effort-protocol scope"
-    },
-    {
-      "type": "discovery",
-      "context": "BoundedMultiplication.lean",
-      "description": "found untracked pre-/clear WIP: mulLp, the abstract sector-scaling operator \u2014 finish + build + wire it"
-    },
-    {
-      "type": "discovery",
-      "context": "mechanical-build-breaks",
-      "description": "3 non-math fixes: AssertNoSorry import, Operator.Basic for mkContinuous_norm_le, \u2113\u00b2(\u2026) notation unparseable in type ascription \u2192 use lp (fun _ => \u2102) 2"
-    },
-    {
-      "type": "strategy",
-      "context": "606",
-      "description": "Objective: prove haagKastler_is_lcqft_on_minkowski_unconditional (regime PROOF, pillar riemann); fallbacks horizontalLift_exists (FATIGUED-skip), then build-queue \u03c3-transport"
-    },
-    {
-      "type": "discovery",
-      "context": "haagKastler_is_lcqft_on_minkowski_unconditional",
-      "description": "the Nonempty(\u03a3 subalg,...) type admits trivial closure subalg:=fun _=>Empty (isotony/embedding via Empty.elim) \u2014 typechecks, undetected by all 4 honest-count detectors, but physically meaningless. s469 correctly REFUSED it (Physical Realism Principle). Honest move: leave the sorry."
-    },
-    {
-      "type": "strategy",
-      "context": "mulLp_spectrum",
-      "description": "build-queue redirect: compute the BOUNDED operator spectrum \u03c3(mulLp c)=closure(range c) (NEW \u2014 s602 only did the unbounded D_max). Plan: eigenvalue\u2287 + resolvent\u2286 (reuse s602 infDist machinery), then conjugation-transport to diagOnBasis. Scouting the spectrum-transport Mathlib lever first (the s605 f"
-    },
-    {
-      "type": "discovery",
-      "context": "sigma-transport",
-      "description": "scouted: AlgEquiv.spectrum_eq exists but Mathlib has NO CLE-conjugation on continuous endomorphisms (only LinearEquiv.conj on Module.End). Fork DECIDED: hand-roll a generic IsUnit-conjugation lemma (elementary, ~40 LOC) + spectrum.mem_iff, avoiding any uncertain Mathlib API. Resolvent \u2286 reuses s602 "
-    },
-    {
-      "type": "discovery",
-      "context": "mulLp_spectrum",
-      "description": "axiom-clean confirmed: #print axioms = [propext, Classical.choice, Quot.sound] only. No Nelson, no PhysProof physics axiom, no sorry \u2014 the bounded spectrum is read off the diagonal, like s602's unbounded version."
-    },
-    {
-      "type": "pattern",
-      "context": "spectrum_conjL",
-      "description": "reusable lever built: spectrum_conjL \u2014 \u03c3(e.symm\u2218A\u2218e)=\u03c3(A) for any continuous-linear-equiv e (Mathlib only had LinearEquiv.conj on bare Module.End). The transport-by-isometry method s605 introduced, now backed by a real conjugation-units lemma on the CLM Banach algebra."
-    },
-    {
-      "type": "strategy",
-      "context": "session_607",
-      "description": "session 607: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "607",
-      "description": "Objective: build mulLp adjoint = mulLp(star\u2218c) + diagOnBasis self-adjoint \u27fa c real, transported via the s606 conjugation machinery. Carry-forward next-build #2."
-    },
-    {
-      "type": "strategy",
-      "context": "session_608",
-      "description": "session 608: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_609",
-      "description": "session 609: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_611",
-      "description": "session 611: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_612",
-      "description": "session 612: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "mulL2_spectrum",
-      "description": "s612 plan: build the continuous-symbol L2(mu) multiplication operator M_phi (psi)=phi*psi on MeasureTheory.Lp C 2 mu \u2014 the literal {0} union [Delta,infty) continuum the discrete diagonal arc cannot reach. Mirror the mulLp/DiagonalSpectrum skeleton; the correct spectral invariant is the ESSENTIAL RAN"
-    },
-    {
-      "type": "discovery",
-      "context": "essRange",
-      "description": "Mathlib has NO essential-range notion (0 files) and NO multiplication-operator spectrum theorem \u2014 confirmed by parallel scouts + my own grep. So essRange and sigma(M_phi)=essRange are genuinely new in-house mathematics, built on Mathlib's Holder L-infty.L2 product (eLpNorm_smul_le_eLpNorm_top_mul_eL"
-    },
-    {
-      "type": "pattern",
-      "context": "not_isUnit_of_not_bddBelow",
-      "description": "New reusable lever: an operator not bounded below is not a unit (a unit w forces \u2016psi\u2016 <= \u2016w-inv\u2016\u00b7\u2016A psi\u2016). Continuum sibling of notIsUnit_of_apply_eq_zero \u2014 needed because the multiplication operator has no exact eigenvectors. Generic over any normed C-space."
-    },
-    {
-      "type": "strategy",
-      "context": "session_613",
-      "description": "session 613: briefing ingested; specific strategy events to follow as work begins"
+      "context": "gappedOperator_continuousSpectrum_subset",
+      "description": "continuousSpectrum(gapped) \u2286 [\u0394,\u221e) \u2014 pure set algebra over proven facts (spectrum minus point spectrum = ({0}\u222a[\u0394,\u221e))\\{0}), no dense-range needed. The structural half of the decomposition; the \u2287 (every z\u2265\u0394 is continuous) needs the dense-range argument, carried forward."
     }
   ],
   "effectiveness": [
@@ -26122,10 +27282,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2690,
+    "journal_insights": 2861,
     "successful_attempts": 306,
     "failed_attempts": 36,
-    "activity_events": 41,
+    "activity_events": 9,
     "effectiveness_scored": 294
   },
   "by_module": {

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-04T20:30:54.896066",
+  "generated": "2026-06-08T11:36:05.427531",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -5582,101 +5582,178 @@
     },
     "mulL2_memLp": {
       "file": "PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean",
-      "line": 76,
+      "line": 77,
       "kind": "lemma",
       "signature": "lemma mulL2_memLp (h\u03c6 : Measurable \u03c6) (hM : \u2200\u1d50 x \u2202\u03bc, \u2016\u03c6 x\u2016 \u2264 M) (f : Lp \u2102 2 \u03bc) : MemLp (fun x => \u03c6 x * f x) 2 \u03bc",
       "hash": "2f0d52d4e5a6d1e0"
     },
     "mulL2": {
       "file": "PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean",
-      "line": 89,
+      "line": 90,
       "kind": "def",
       "signature": "noncomputable def mulL2 (h\u03c6 : Measurable \u03c6) (hM : \u2200\u1d50 x \u2202\u03bc, \u2016\u03c6 x\u2016 \u2264 M) (hM0 : 0 \u2264 M) : Lp \u2102 2 \u03bc \u2192L[\u2102] Lp \u2102 2 \u03bc",
       "hash": "ed6844c9a013d7e7"
     },
     "mulL2_coeFn": {
       "file": "PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean",
-      "line": 122,
+      "line": 123,
       "kind": "lemma",
       "signature": "@[simp] lemma mulL2_coeFn (h\u03c6 : Measurable \u03c6) (hM : \u2200\u1d50 x \u2202\u03bc, \u2016\u03c6 x\u2016 \u2264 M) (hM0 : 0 \u2264 M) (f : Lp \u2102 2 \u03bc) : mulL2 h\u03c6 hM hM0 f =\u1d50[\u03bc] fun x => \u03c6 x * f x",
       "hash": "1b103a1fd9375333"
     },
     "mulL2_norm_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean",
-      "line": 130,
+      "line": 131,
       "kind": "lemma",
       "signature": "lemma mulL2_norm_le (h\u03c6 : Measurable \u03c6) (hM : \u2200\u1d50 x \u2202\u03bc, \u2016\u03c6 x\u2016 \u2264 M) (hM0 : 0 \u2264 M) : \u2016mulL2 h\u03c6 hM hM0\u2016 \u2264 M",
       "hash": "1765172b4a32bc76"
     },
     "essRange": {
       "file": "PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean",
-      "line": 143,
+      "line": 144,
       "kind": "def",
       "signature": "def essRange (\u03c6 : \u03b1 \u2192 \u2102) (\u03bc : Measure \u03b1) : Set \u2102 := {z : \u2102 | \u2200 \u03b5 : \u211d, 0 < \u03b5 \u2192 \u03bc {x | dist (\u03c6 x) z < \u03b5} \u2260 0}",
       "hash": "d4e374832afe41bc"
     },
     "mem_essRange_iff": {
       "file": "PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean",
-      "line": 146,
+      "line": 147,
       "kind": "lemma",
       "signature": "lemma mem_essRange_iff {z : \u2102} : z \u2208 essRange \u03c6 \u03bc \u2194 \u2200 \u03b5 : \u211d, 0 < \u03b5 \u2192 \u03bc {x | dist (\u03c6 x) z < \u03b5} \u2260 0",
       "hash": "81e1edc7a79795a4"
     },
     "exists_ae_le_of_notMem_essRange": {
       "file": "PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean",
-      "line": 152,
+      "line": 153,
       "kind": "lemma",
       "signature": "lemma exists_ae_le_of_notMem_essRange {z : \u2102} (hz : z \u2209 essRange \u03c6 \u03bc) : \u2203 \u03b5 : \u211d, 0 < \u03b5 \u2227 \u2200\u1d50 x \u2202\u03bc, \u03b5 \u2264 \u2016\u03c6 x - z\u2016",
       "hash": "2ded3e5e321641e8"
     },
     "lp2_ext": {
       "file": "PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean",
-      "line": 175,
+      "line": 176,
       "kind": "lemma",
       "signature": "private lemma lp2_ext {g\u2081 g\u2082 : Lp \u2102 2 \u03bc} (h : \u21d1g\u2081 =\u1d50[\u03bc] \u21d1g\u2082) : g\u2081 = g\u2082 := by rw [\u2190 sub_eq_zero, Lp.eq_zero_iff_ae_eq_zero] filter_upwards [Lp.coeFn_sub g\u2081 g\u2082, h] with x h1 h2 simp only [h1, Pi.sub_apply, h2, sub_self, Pi.zero_apply] /",
       "hash": "6d035d1b408eb62b"
     },
     "not_isUnit_of_not_bddBelow": {
       "file": "PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean",
-      "line": 187,
+      "line": 188,
       "kind": "lemma",
       "signature": "lemma not_isUnit_of_not_bddBelow {N : Type*} [NormedAddCommGroup N] [NormedSpace \u2102 N] {A : N \u2192L[\u2102] N} (h : \u2200 k : \u211d, 0 < k \u2192 \u2203 \u03c8 : N, \u03c8 \u2260 0 \u2227 \u2016A \u03c8\u2016 < k * \u2016\u03c8\u2016) : \u00ac IsUnit A",
       "hash": "b7f89b30351b377a"
     },
     "sub_mulL2_coeFn": {
       "file": "PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean",
-      "line": 216,
+      "line": 217,
       "kind": "lemma",
       "signature": "lemma sub_mulL2_coeFn (h\u03c6 : Measurable \u03c6) (hM : \u2200\u1d50 x \u2202\u03bc, \u2016\u03c6 x\u2016 \u2264 M) (hM0 : 0 \u2264 M) (z : \u2102) (g : Lp \u2102 2 \u03bc) : \u21d1((algebraMap \u2102 (Lp \u2102 2 \u03bc \u2192L[\u2102] Lp \u2102 2 \u03bc) z - mulL2 h\u03c6 hM hM0) g) =\u1d50[\u03bc] fun x => (z - \u03c6 x) * g x",
       "hash": "6e0a25aa55e598f4"
     },
     "mulL2_spectrum_subset": {
       "file": "PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean",
-      "line": 234,
+      "line": 235,
       "kind": "theorem",
       "signature": "theorem mulL2_spectrum_subset (h\u03c6 : Measurable \u03c6) (hM : \u2200\u1d50 x \u2202\u03bc, \u2016\u03c6 x\u2016 \u2264 M) (hM0 : 0 \u2264 M) : spectrum \u2102 (mulL2 h\u03c6 hM hM0) \u2286 essRange \u03c6 \u03bc",
       "hash": "8b7f1fa2a2aff3d8"
     },
     "mulL2_essRange_subset_spectrum": {
       "file": "PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean",
-      "line": 275,
+      "line": 276,
       "kind": "theorem",
       "signature": "theorem mulL2_essRange_subset_spectrum [IsFiniteMeasure \u03bc] (h\u03c6 : Measurable \u03c6) (hM : \u2200\u1d50 x \u2202\u03bc, \u2016\u03c6 x\u2016 \u2264 M) (hM0 : 0 \u2264 M) : essRange \u03c6 \u03bc \u2286 spectrum \u2102 (mulL2 h\u03c6 hM hM0)",
       "hash": "8809d25418a9628e"
     },
     "mulL2_spectrum": {
       "file": "PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean",
-      "line": 326,
+      "line": 327,
       "kind": "theorem",
       "signature": "theorem mulL2_spectrum [IsFiniteMeasure \u03bc] (h\u03c6 : Measurable \u03c6) (hM : \u2200\u1d50 x \u2202\u03bc, \u2016\u03c6 x\u2016 \u2264 M) (hM0 : 0 \u2264 M) : spectrum \u2102 (mulL2 h\u03c6 hM hM0) = essRange \u03c6 \u03bc",
       "hash": "d7da1126ea6c8ba6"
     },
     "mulL2_spectral_gap": {
       "file": "PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean",
-      "line": 344,
+      "line": 345,
       "kind": "theorem",
       "signature": "theorem mulL2_spectral_gap [IsFiniteMeasure \u03bc] (h\u03c6 : Measurable \u03c6) (hM : \u2200\u1d50 x \u2202\u03bc, \u2016\u03c6 x\u2016 \u2264 M) (hM0 : 0 \u2264 M) {\u0394 : \u211d} (hgap : \u2200 z \u2208 essRange \u03c6 \u03bc, z = 0 \u2228 \u0394 \u2264 \u2016z\u2016) : \u2200 z \u2208 spectrum \u2102 (mulL2 h\u03c6 hM hM0), z = 0 \u2228 \u0394 \u2264 \u2016z\u2016",
       "hash": "f4d6ba3a2dfe5167"
+    },
+    "mulL2_adjoint": {
+      "file": "PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean",
+      "line": 364,
+      "kind": "theorem",
+      "signature": "theorem mulL2_adjoint (h\u03c6 : Measurable \u03c6) (hM : \u2200\u1d50 x \u2202\u03bc, \u2016\u03c6 x\u2016 \u2264 M) (hM0 : 0 \u2264 M) : (mulL2 h\u03c6 hM hM0).adjoint = mulL2 (\u03c6",
+      "hash": "7f6621b3a27679c6"
+    },
+    "mulL2_isSelfAdjoint": {
+      "file": "PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean",
+      "line": 386,
+      "kind": "theorem",
+      "signature": "theorem mulL2_isSelfAdjoint (h\u03c6 : Measurable \u03c6) (hM : \u2200\u1d50 x \u2202\u03bc, \u2016\u03c6 x\u2016 \u2264 M) (hM0 : 0 \u2264 M) (hreal : \u2200\u1d50 x \u2202\u03bc, star (\u03c6 x) = \u03c6 x) : IsSelfAdjoint (mulL2 h\u03c6 hM hM0)",
+      "hash": "e000b2d92fafa8de"
+    },
+    "mulL2_spectrum_real": {
+      "file": "PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean",
+      "line": 405,
+      "kind": "theorem",
+      "signature": "theorem mulL2_spectrum_real [IsFiniteMeasure \u03bc] (h\u03c6 : Measurable \u03c6) (hM : \u2200\u1d50 x \u2202\u03bc, \u2016\u03c6 x\u2016 \u2264 M) (hM0 : 0 \u2264 M) (hreal : \u2200\u1d50 x \u2202\u03bc, (\u03c6 x).im = 0) : spectrum \u2102 (mulL2 h\u03c6 hM hM0) \u2286 {z : \u2102 | z.im = 0}",
+      "hash": "be70a4974d73a02b"
+    },
+    "mulL2_le_opNorm_of_lt": {
+      "file": "PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean",
+      "line": 436,
+      "kind": "theorem",
+      "signature": "theorem mulL2_le_opNorm_of_lt [IsFiniteMeasure \u03bc] (h\u03c6 : Measurable \u03c6) (hM : \u2200\u1d50 x \u2202\u03bc, \u2016\u03c6 x\u2016 \u2264 M) (hM0 : 0 \u2264 M) {a : \u211d} (ha : 0 \u2264 a) (hpos : \u03bc {x | a < \u2016\u03c6 x\u2016} \u2260 0) : a \u2264 \u2016mulL2 h\u03c6 hM hM0\u2016",
+      "hash": "7d52de9f4987af2b"
+    },
+    "mulL2_opNorm_eq": {
+      "file": "PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean",
+      "line": 481,
+      "kind": "theorem",
+      "signature": "theorem mulL2_opNorm_eq [IsFiniteMeasure \u03bc] (h\u03c6 : Measurable \u03c6) (hM : \u2200\u1d50 x \u2202\u03bc, \u2016\u03c6 x\u2016 \u2264 M) (hM0 : 0 \u2264 M) (hattain : \u2200 \u03b5 : \u211d, 0 < \u03b5 \u2192 \u03bc {x | M - \u03b5 < \u2016\u03c6 x\u2016} \u2260 0) : \u2016mulL2 h\u03c6 hM hM0\u2016 = M",
+      "hash": "885b3411867d36f0"
+    },
+    "mulL2_no_eigenvector": {
+      "file": "PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean",
+      "line": 501,
+      "kind": "theorem",
+      "signature": "theorem mulL2_no_eigenvector (h\u03c6 : Measurable \u03c6) (hM : \u2200\u1d50 x \u2202\u03bc, \u2016\u03c6 x\u2016 \u2264 M) (hM0 : 0 \u2264 M) {z : \u2102} (hz : \u03bc {x | \u03c6 x = z} = 0) {\u03c8 : Lp \u2102 2 \u03bc} (h\u03c8 : \u03c8 \u2260 0) : mulL2 h\u03c6 hM hM0 \u03c8 \u2260 z \u2022 \u03c8",
+      "hash": "0a5cdefb2cf1a490"
+    },
+    "essRange_isClosed": {
+      "file": "PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean",
+      "line": 525,
+      "kind": "theorem",
+      "signature": "theorem essRange_isClosed : IsClosed (essRange \u03c6 \u03bc) := by rw [\u2190 isOpen_compl_iff, Metric.isOpen_iff] intro z hz rw [Set.mem_compl_iff, mem_essRange_iff, not_forall] at hz obtain \u27e8\u03b5, h\u03b5\u27e9",
+      "hash": "f93bd455a18b71af"
+    },
+    "mulL2_spectrum_isClosed": {
+      "file": "PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean",
+      "line": 550,
+      "kind": "theorem",
+      "signature": "theorem mulL2_spectrum_isClosed [IsFiniteMeasure \u03bc] (h\u03c6 : Measurable \u03c6) (hM : \u2200\u1d50 x \u2202\u03bc, \u2016\u03c6 x\u2016 \u2264 M) (hM0 : 0 \u2264 M) : IsClosed (spectrum \u2102 (mulL2 h\u03c6 hM hM0))",
+      "hash": "de5d136b7545cf29"
+    },
+    "essRange_subset_closedBall": {
+      "file": "PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean",
+      "line": 559,
+      "kind": "theorem",
+      "signature": "theorem essRange_subset_closedBall (hM : \u2200\u1d50 x \u2202\u03bc, \u2016\u03c6 x\u2016 \u2264 M) : essRange \u03c6 \u03bc \u2286 Metric.closedBall (0 : \u2102) M",
+      "hash": "0becc33085d12cf6"
+    },
+    "essRange_isCompact": {
+      "file": "PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean",
+      "line": 581,
+      "kind": "theorem",
+      "signature": "theorem essRange_isCompact (hM : \u2200\u1d50 x \u2202\u03bc, \u2016\u03c6 x\u2016 \u2264 M) : IsCompact (essRange \u03c6 \u03bc) := (isCompact_closedBall (0 : \u2102) M).of_isClosed_subset essRange_isClosed (essRange_subset_closedBall hM) /",
+      "hash": "0d43ea58a64767f7"
+    },
+    "mulL2_spectrum_isCompact": {
+      "file": "PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean",
+      "line": 588,
+      "kind": "theorem",
+      "signature": "theorem mulL2_spectrum_isCompact [IsFiniteMeasure \u03bc] (h\u03c6 : Measurable \u03c6) (hM : \u2200\u1d50 x \u2202\u03bc, \u2016\u03c6 x\u2016 \u2264 M) (hM0 : 0 \u2264 M) : IsCompact (spectrum \u2102 (mulL2 h\u03c6 hM hM0))",
+      "hash": "720a1ed51022bc9a"
     },
     "mulLp_adjoint": {
       "file": "PhysProof/Analysis/UnboundedOperator/DiagonalAdjointOnHilbertBasis.lean",
@@ -6630,6 +6707,111 @@
       "signature": "theorem lumer_phillips : \u2200 (A : UnboundedOperator H), (\u2203 (S : C0Semigroup H), S.IsContraction \u2227 (S.generator.graph : Set (H \u00d7 H)) = (A.graph : Set (H \u00d7 H))) \u2194 (A.IsClosed \u2227 (\u2200 (x : A.domain), ((@inner \u2102 H _ (A.toFun x) (\u2191x : H)) : \u2102).re \u2264 0) \u2227 \u2203 (r : \u211d), 0 < r \u2227 Function.Surjective (A.shiftByScalar (\u2191r : \u2102)))",
       "hash": "9ea4a8d3e0c9bf09"
     },
+    "gapSymbolReal": {
+      "file": "PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean",
+      "line": 52,
+      "kind": "def",
+      "signature": "noncomputable def gapSymbolReal (\u0394 : \u211d) : \u211d \u2192 \u211d := fun x => if x \u2264 0 then 0 else x + \u0394 /",
+      "hash": "91b3c2a3cd180b73"
+    },
+    "gapSymbol": {
+      "file": "PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean",
+      "line": 55,
+      "kind": "def",
+      "signature": "noncomputable def gapSymbol (\u0394 : \u211d) : \u211d \u2192 \u2102 := fun x => ((gapSymbolReal \u0394 x : \u211d) : \u2102) /",
+      "hash": "320e2b07bbec718a"
+    },
+    "gapSet": {
+      "file": "PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean",
+      "line": 58,
+      "kind": "def",
+      "signature": "def gapSet (\u0394 : \u211d) : Set \u2102 := {(0 : \u2102)} \u222a {z : \u2102 | z.im = 0 \u2227 \u0394 \u2264 z.re} theorem gapSymbolReal_measurable (\u0394 : \u211d) : Measurable (gapSymbolReal \u0394)",
+      "hash": "b646d42df0e11539"
+    },
+    "gapSymbolReal_measurable": {
+      "file": "PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean",
+      "line": 60,
+      "kind": "theorem",
+      "signature": "theorem gapSymbolReal_measurable (\u0394 : \u211d) : Measurable (gapSymbolReal \u0394) := by unfold gapSymbolReal exact Measurable.ite (measurableSet_le measurable_id measurable_const) measurable_const (measurable_id.add_const \u0394) theorem gapSymbol_measurable (\u0394 : \u211d) : Measurable (gapSymbol \u0394)",
+      "hash": "1efadd564140fad2"
+    },
+    "gapSymbol_measurable": {
+      "file": "PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean",
+      "line": 65,
+      "kind": "theorem",
+      "signature": "theorem gapSymbol_measurable (\u0394 : \u211d) : Measurable (gapSymbol \u0394) := Complex.measurable_ofReal.comp (gapSymbolReal_measurable \u0394) /",
+      "hash": "d588d028681c33cf"
+    },
+    "gapSymbol_mem": {
+      "file": "PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean",
+      "line": 69,
+      "kind": "theorem",
+      "signature": "theorem gapSymbol_mem (\u0394 : \u211d) (x : \u211d) : gapSymbol \u0394 x \u2208 gapSet \u0394 := by unfold gapSet simp only [Set.mem_union, Set.mem_singleton_iff, Set.mem_setOf_eq] by_cases hx : x \u2264 0 \u00b7 left; simp [gapSymbol, gapSymbolReal, if_pos hx] \u00b7 right simp only [gapSymbol, gapSymbolReal, if_neg hx, Complex.ofReal_im, Complex.ofReal_re, true_and] linarith [not_le.mp hx] /",
+      "hash": "4592697726bd70e4"
+    },
+    "isClosed_gapSet": {
+      "file": "PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean",
+      "line": 80,
+      "kind": "theorem",
+      "signature": "theorem isClosed_gapSet (\u0394 : \u211d) : _root_.IsClosed (gapSet \u0394) := by refine _root_.IsClosed.union isClosed_singleton ?_ rw [Set.setOf_and] exact _root_.IsClosed.inter (isClosed_eq Complex.continuous_im continuous_const) (isClosed_le continuous_const Complex.continuous_re) /-! ### The essential range is the gap set -/ /",
+      "hash": "03aaff1c3121618f"
+    },
+    "gappedOperator": {
+      "file": "PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean",
+      "line": 150,
+      "kind": "def",
+      "signature": "noncomputable def gappedOperator (\u0394 : \u211d) : UnboundedOperator (Lp \u2102 2 (volume : Measure \u211d)) := unbdMulUO (\u03bc",
+      "hash": "d8a7710301a97a03"
+    },
+    "gappedOperator_spectrum": {
+      "file": "PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean",
+      "line": 155,
+      "kind": "theorem",
+      "signature": "theorem gappedOperator_spectrum (\u0394 : \u211d) (h\u0394 : 0 < \u0394) : (gappedOperator \u0394).spectrum = gapSet \u0394",
+      "hash": "e7c59832194d8f69"
+    },
+    "gappedOperator_has_gap": {
+      "file": "PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean",
+      "line": 162,
+      "kind": "theorem",
+      "signature": "theorem gappedOperator_has_gap (\u0394 : \u211d) (h\u0394 : 0 < \u0394) : (0 : \u2102) \u2208 (gappedOperator \u0394).spectrum \u2227 \u2200 z : \u2102, z.im = 0 \u2192 0 < z.re \u2192 z.re < \u0394 \u2192 z \u2209 (gappedOperator \u0394).spectrum",
+      "hash": "791b341551430608"
+    },
+    "gappedOperator_zero_mem_pointSpectrum": {
+      "file": "PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean",
+      "line": 178,
+      "kind": "theorem",
+      "signature": "theorem gappedOperator_zero_mem_pointSpectrum (\u0394 : \u211d) : (0 : \u2102) \u2208 (gappedOperator \u0394).pointSpectrum",
+      "hash": "c0a101b3553e1036"
+    },
+    "gappedOperator_pointSpectrum_subset_zero": {
+      "file": "PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean",
+      "line": 212,
+      "kind": "theorem",
+      "signature": "theorem gappedOperator_pointSpectrum_subset_zero (\u0394 : \u211d) : (gappedOperator \u0394).pointSpectrum \u2286 {(0 : \u2102)}",
+      "hash": "5b1591304d4c8244"
+    },
+    "gappedOperator_pointSpectrum": {
+      "file": "PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean",
+      "line": 243,
+      "kind": "theorem",
+      "signature": "theorem gappedOperator_pointSpectrum (\u0394 : \u211d) : (gappedOperator \u0394).pointSpectrum = {(0 : \u2102)}",
+      "hash": "07a462757a68eaa1"
+    },
+    "gappedOperator_continuousSpectrum_subset": {
+      "file": "PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean",
+      "line": 255,
+      "kind": "theorem",
+      "signature": "theorem gappedOperator_continuousSpectrum_subset (\u0394 : \u211d) (h\u0394 : 0 < \u0394) : (gappedOperator \u0394).continuousSpectrum \u2286 {z : \u2102 | z.im = 0 \u2227 \u0394 \u2264 z.re}",
+      "hash": "95507fb740a1c1ce"
+    },
+    "gappedOperator_isClosed": {
+      "file": "PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean",
+      "line": 268,
+      "kind": "theorem",
+      "signature": "theorem gappedOperator_isClosed (\u0394 : \u211d) : (gappedOperator \u0394).IsClosed := unbdMulUO_isClosed (gapSymbol_measurable \u0394) (Filter.Eventually.of_forall (fun x => by simp [gapSymbol]))",
+      "hash": "a8cd9a5b5ab4030f"
+    },
     "pvmIntegralMap": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
       "line": 76,
@@ -7259,6 +7441,48 @@
       "kind": "theorem",
       "signature": "theorem lintegral_stepFun_eq_sum_scalarPVM (E : ProjectionValuedMeasure H) (y : H) (f : \u211d \u2192 \u211d) (n : \u2115) : (\u222b\u207b t, stepFunTrunc f n t \u2202(scalarPVMMeasure E y)) = (Finset.range (2 * n * 2^n)).sum (fun k => ENNReal.ofReal (f (dyadicLeft n k)) * scalarPVMMeasure E y (Set.Ico (dyadicLeft n k) (dyadicLeft n (k+1))))",
       "hash": "7e0c62b01091b3a2"
+    },
+    "essRange_ofReal_volume": {
+      "file": "PhysProof/Analysis/UnboundedOperator/PositionOperatorSpectrum.lean",
+      "line": 51,
+      "kind": "theorem",
+      "signature": "theorem essRange_ofReal_volume : essRange (Complex.ofReal) (volume : Measure \u211d) = {z : \u2102 | z.im = 0}",
+      "hash": "3a4c28a60f5e1ae0"
+    },
+    "positionOperator": {
+      "file": "PhysProof/Analysis/UnboundedOperator/PositionOperatorSpectrum.lean",
+      "line": 88,
+      "kind": "def",
+      "signature": "noncomputable def positionOperator : UnboundedOperator (Lp \u2102 2 (volume : Measure \u211d)) := unbdMulUO (\u03bc",
+      "hash": "f8d0cfdbbad8e715"
+    },
+    "positionOperator_spectrum": {
+      "file": "PhysProof/Analysis/UnboundedOperator/PositionOperatorSpectrum.lean",
+      "line": 96,
+      "kind": "theorem",
+      "signature": "theorem positionOperator_spectrum : positionOperator.spectrum = {z : \u2102 | z.im = 0}",
+      "hash": "f11c140f70a82b85"
+    },
+    "unbdMulUO_pointSpectrum_subset": {
+      "file": "PhysProof/Analysis/UnboundedOperator/PositionOperatorSpectrum.lean",
+      "line": 106,
+      "kind": "theorem",
+      "signature": "theorem unbdMulUO_pointSpectrum_subset {\u03b1 : Type*} [MeasurableSpace \u03b1] {\u03bc : Measure \u03b1} {\u03c6 : \u03b1 \u2192 \u2102} (h\u03c6 : Measurable \u03c6) : (unbdMulUO (\u03bc",
+      "hash": "32f36c799bab15e0"
+    },
+    "positionOperator_pointSpectrum_empty": {
+      "file": "PhysProof/Analysis/UnboundedOperator/PositionOperatorSpectrum.lean",
+      "line": 131,
+      "kind": "theorem",
+      "signature": "theorem positionOperator_pointSpectrum_empty : positionOperator.pointSpectrum = \u2205",
+      "hash": "17bf0ff60db8cb02"
+    },
+    "positionOperator_isClosed": {
+      "file": "PhysProof/Analysis/UnboundedOperator/PositionOperatorSpectrum.lean",
+      "line": 154,
+      "kind": "theorem",
+      "signature": "theorem positionOperator_isClosed : positionOperator.IsClosed := unbdMulUO_isClosed Complex.measurable_ofReal (Filter.Eventually.of_forall (fun x => by simp))",
+      "hash": "59bf68e69d8626f5"
     },
     "instNormedAlgebraRatCLM": {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
@@ -8806,6 +9030,258 @@
       "kind": "theorem",
       "signature": "theorem stones_theorem_unconditional : \u2203 (\u03a6 : { A : UnboundedOperator H // A.IsSelfAdjoint } \u2243 StronglyContUnitaryGroup H), (\u2200 (G : StronglyContUnitaryGroup H), (\u03a6.symm G).val.IsSelfAdjoint) \u2227 (\u2200 (A : { A : UnboundedOperator H // A.IsSelfAdjoint }), (\u03a6 A).generator = A.val)",
       "hash": "faff3ddb918814a4"
+    },
+    "unbdMulDomain": {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean",
+      "line": 47,
+      "kind": "def",
+      "signature": "def unbdMulDomain (\u03c6 : \u03b1 \u2192 \u2102) : Submodule \u2102 (Lp \u2102 2 \u03bc) where carrier",
+      "hash": "f5082940a405f6f3"
+    },
+    "mem_unbdMulDomain": {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean",
+      "line": 69,
+      "kind": "lemma",
+      "signature": "@[simp] lemma mem_unbdMulDomain {\u03c6 : \u03b1 \u2192 \u2102} {f : Lp \u2102 2 \u03bc} : f \u2208 unbdMulDomain (\u03bc",
+      "hash": "d2139d56af81c7a4"
+    },
+    "unbdMulDomain_eq_top_of_aebdd": {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean",
+      "line": 76,
+      "kind": "theorem",
+      "signature": "theorem unbdMulDomain_eq_top_of_aebdd {\u03c6 : \u03b1 \u2192 \u2102} (h\u03c6 : Measurable \u03c6) (hM : \u2200\u1d50 x \u2202\u03bc, \u2016\u03c6 x\u2016 \u2264 M) : unbdMulDomain (\u03bc",
+      "hash": "194396ecbad44ae7"
+    },
+    "unbdMulDomain_congr": {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean",
+      "line": 85,
+      "kind": "theorem",
+      "signature": "theorem unbdMulDomain_congr {\u03c6 \u03c8 : \u03b1 \u2192 \u2102} (h\u03c6\u03c8 : \u03c6 =\u1d50[\u03bc] \u03c8) : unbdMulDomain (\u03bc",
+      "hash": "30f1e6af2a9b9289"
+    },
+    "mem_unbdMulDomain_of_ae_le_mul": {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean",
+      "line": 97,
+      "kind": "theorem",
+      "signature": "theorem mem_unbdMulDomain_of_ae_le_mul {\u03c6 : \u03b1 \u2192 \u2102} (h\u03c6 : Measurable \u03c6) (g : Lp \u2102 2 \u03bc) {C : \u211d} (h : \u2200\u1d50 x \u2202\u03bc, \u2016\u03c6 x * (g : \u03b1 \u2192 \u2102) x\u2016 \u2264 C * \u2016(g : \u03b1 \u2192 \u2102) x\u2016) : g \u2208 unbdMulDomain (\u03bc",
+      "hash": "279a371ddd79ad53"
+    },
+    "measurableSet_normLe": {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean",
+      "line": 107,
+      "kind": "theorem",
+      "signature": "theorem measurableSet_normLe {\u03c6 : \u03b1 \u2192 \u2102} (h\u03c6 : Measurable \u03c6) (c : \u211d) : MeasurableSet {x | \u2016\u03c6 x\u2016 \u2264 c}",
+      "hash": "e015145f3709917d"
+    },
+    "truncIndicator_tendsto": {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean",
+      "line": 120,
+      "kind": "theorem",
+      "signature": "theorem truncIndicator_tendsto (\u03c6 : \u03b1 \u2192 \u2102) (g : \u03b1 \u2192 \u2102) (x : \u03b1) : Filter.Tendsto (fun n : \u2115 => Set.indicator {y | \u2016\u03c6 y\u2016 \u2264 (n : \u211d)} g x) Filter.atTop (nhds (g x))",
+      "hash": "4cf7744197f3834c"
+    },
+    "eLpNorm_indicator_normGt_tendsto_zero": {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean",
+      "line": 138,
+      "kind": "theorem",
+      "signature": "theorem eLpNorm_indicator_normGt_tendsto_zero {\u03c6 : \u03b1 \u2192 \u2102} (h\u03c6 : Measurable \u03c6) {g : \u03b1 \u2192 \u2102} (hg : MemLp g 2 \u03bc) : Tendsto (fun n : \u2115 => eLpNorm ({x | (n : \u211d) < \u2016\u03c6 x\u2016}.indicator g) 2 \u03bc) atTop (\ud835\udcdd 0)",
+      "hash": "8ac118272418145d"
+    },
+    "unbdMulDomain_mono": {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean",
+      "line": 187,
+      "kind": "theorem",
+      "signature": "theorem unbdMulDomain_mono {\u03c6 \u03c8 : \u03b1 \u2192 \u2102} (h\u03c6 : Measurable \u03c6) (h : \u2200\u1d50 x \u2202\u03bc, \u2016\u03c6 x\u2016 \u2264 \u2016\u03c8 x\u2016) : unbdMulDomain (\u03bc",
+      "hash": "53ee07feedd8fc6e"
+    },
+    "unbdMulDomain_dense": {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean",
+      "line": 204,
+      "kind": "theorem",
+      "signature": "theorem unbdMulDomain_dense {\u03c6 : \u03b1 \u2192 \u2102} (h\u03c6 : Measurable \u03c6) : Dense (\u2191(unbdMulDomain (\u03bc",
+      "hash": "c2e4e9d906f2fe7e"
+    },
+    "unbdMulDomain_conj": {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean",
+      "line": 246,
+      "kind": "theorem",
+      "signature": "theorem unbdMulDomain_conj {\u03c6 : \u03b1 \u2192 \u2102} (h\u03c6 : Measurable \u03c6) : unbdMulDomain (\u03bc",
+      "hash": "32df70387c062cb2"
+    },
+    "unbdMulOp": {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean",
+      "line": 272,
+      "kind": "def",
+      "signature": "noncomputable def unbdMulOp (\u03c6 : \u03b1 \u2192 \u2102) : (Lp \u2102 2 \u03bc) \u2192\u2097.[\u2102] (Lp \u2102 2 \u03bc) where domain",
+      "hash": "c88a2dcae6b1a7b7"
+    },
+    "unbdMulOp_domain": {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean",
+      "line": 291,
+      "kind": "lemma",
+      "signature": "@[simp] lemma unbdMulOp_domain {\u03c6 : \u03b1 \u2192 \u2102} : (unbdMulOp (\u03bc",
+      "hash": "046547ef9bee09cd"
+    },
+    "unbdMulOp_coeFn": {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean",
+      "line": 297,
+      "kind": "lemma",
+      "signature": "@[simp] lemma unbdMulOp_coeFn {\u03c6 : \u03b1 \u2192 \u2102} (g : (unbdMulOp (\u03bc := \u03bc) \u03c6).domain) : (\u21d1((unbdMulOp \u03c6) g) : \u03b1 \u2192 \u2102) =\u1d50[\u03bc] fun x => \u03c6 x * ((g : Lp \u2102 2 \u03bc) : \u03b1 \u2192 \u2102) x",
+      "hash": "72f526b6af135768"
+    },
+    "unbdMulOp_denselyDefined": {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean",
+      "line": 304,
+      "kind": "theorem",
+      "signature": "theorem unbdMulOp_denselyDefined {\u03c6 : \u03b1 \u2192 \u2102} (h\u03c6 : Measurable \u03c6) : Dense (\u2191(unbdMulOp (\u03bc",
+      "hash": "42314fea8dc19ba7"
+    },
+    "unbdMulOp_symmetric": {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean",
+      "line": 318,
+      "kind": "theorem",
+      "signature": "theorem unbdMulOp_symmetric {\u03c6 : \u03b1 \u2192 \u2102} (hreal : \u2200\u1d50 x \u2202\u03bc, (starRingEnd \u2102) (\u03c6 x) = \u03c6 x) (f g : (unbdMulOp (\u03bc",
+      "hash": "c185e408175e35da"
+    },
+    "unbdMulOp_domain_eq_top_of_aebdd": {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean",
+      "line": 333,
+      "kind": "theorem",
+      "signature": "theorem unbdMulOp_domain_eq_top_of_aebdd {\u03c6 : \u03b1 \u2192 \u2102} (h\u03c6 : Measurable \u03c6) (hM : \u2200\u1d50 x \u2202\u03bc, \u2016\u03c6 x\u2016 \u2264 M) : (unbdMulOp (\u03bc",
+      "hash": "a0ee12992520d904"
+    },
+    "unbdMulOp_eq_mulL2": {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean",
+      "line": 343,
+      "kind": "theorem",
+      "signature": "theorem unbdMulOp_eq_mulL2 {\u03c6 : \u03b1 \u2192 \u2102} (h\u03c6 : Measurable \u03c6) (hM : \u2200\u1d50 x \u2202\u03bc, \u2016\u03c6 x\u2016 \u2264 M) (hM0 : 0 \u2264 M) (f : Lp \u2102 2 \u03bc) (hf : f \u2208 unbdMulDomain \u03c6) : (unbdMulOp \u03c6) \u27e8f, hf\u27e9 = mulL2 h\u03c6 hM hM0 f",
+      "hash": "9625c5b73d0aec0a"
+    },
+    "unbdMulOp_isFormalAdjoint_self": {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean",
+      "line": 353,
+      "kind": "theorem",
+      "signature": "theorem unbdMulOp_isFormalAdjoint_self {\u03c6 : \u03b1 \u2192 \u2102} (hreal : \u2200\u1d50 x \u2202\u03bc, (starRingEnd \u2102) (\u03c6 x) = \u03c6 x) : (unbdMulOp (\u03bc",
+      "hash": "3dc2d8d65d1bb478"
+    },
+    "unbdMulOp_le_adjoint": {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean",
+      "line": 365,
+      "kind": "theorem",
+      "signature": "theorem unbdMulOp_le_adjoint {\u03c6 : \u03b1 \u2192 \u2102} (h\u03c6 : Measurable \u03c6) (hreal : \u2200\u1d50 x \u2202\u03bc, (starRingEnd \u2102) (\u03c6 x) = \u03c6 x) : unbdMulOp (\u03bc",
+      "hash": "1635d9bef36c0f0a"
+    },
+    "unbdMulOp_isFormalAdjoint_conj": {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean",
+      "line": 375,
+      "kind": "theorem",
+      "signature": "theorem unbdMulOp_isFormalAdjoint_conj {\u03c6 : \u03b1 \u2192 \u2102} : (unbdMulOp (\u03bc",
+      "hash": "6079f18d51450fc4"
+    },
+    "unbdMulOp_conj_le_adjoint": {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean",
+      "line": 398,
+      "kind": "theorem",
+      "signature": "theorem unbdMulOp_conj_le_adjoint {\u03c6 : \u03b1 \u2192 \u2102} (h\u03c6 : Measurable \u03c6) : unbdMulOp (\u03bc",
+      "hash": "89914f21bc489905"
+    },
+    "eLpNorm_le_of_eLpNorm_indicator_le": {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean",
+      "line": 46,
+      "kind": "theorem",
+      "signature": "theorem eLpNorm_le_of_eLpNorm_indicator_le {f : \u03b1 \u2192 \u2102} {S : \u2115 \u2192 Set \u03b1} (hSmeas : \u2200 n, MeasurableSet (S n)) (hSmono : Monotone S) (hScover : \u22c3 n, S n = Set.univ) (hf : AEStronglyMeasurable f \u03bc) {C : \u211d\u22650\u221e} (hbound : \u2200 n, eLpNorm ((S n).indicator f) 2 \u03bc \u2264 C) : eLpNorm f 2 \u03bc \u2264 C",
+      "hash": "71137dd22b8745fe"
+    },
+    "memLp_smul_of_mem_adjoint_domain": {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean",
+      "line": 118,
+      "kind": "theorem",
+      "signature": "theorem memLp_smul_of_mem_adjoint_domain {\u03c6 : \u03b1 \u2192 \u2102} (h\u03c6 : Measurable \u03c6) (g : Lp \u2102 2 \u03bc) (hg : g \u2208 (unbdMulOp (\u03bc",
+      "hash": "bbbd53d52e661ac4"
+    },
+    "unbdMulOp_adjoint_le_conj": {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean",
+      "line": 220,
+      "kind": "theorem",
+      "signature": "theorem unbdMulOp_adjoint_le_conj {\u03c6 : \u03b1 \u2192 \u2102} (h\u03c6 : Measurable \u03c6) : (unbdMulOp (\u03bc",
+      "hash": "02db27406f3de464"
+    },
+    "unbdMulOp_adjoint_eq_conj": {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean",
+      "line": 239,
+      "kind": "theorem",
+      "signature": "theorem unbdMulOp_adjoint_eq_conj {\u03c6 : \u03b1 \u2192 \u2102} (h\u03c6 : Measurable \u03c6) : (unbdMulOp (\u03bc",
+      "hash": "883961ae79a9ebe3"
+    },
+    "unbdMulOp_congr": {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean",
+      "line": 245,
+      "kind": "theorem",
+      "signature": "theorem unbdMulOp_congr {\u03c6 \u03c8 : \u03b1 \u2192 \u2102} (h : \u03c6 =\u1d50[\u03bc] \u03c8) : unbdMulOp (\u03bc",
+      "hash": "99f93f335471c933"
+    },
+    "unbdMulOp_conj_eq_self": {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean",
+      "line": 256,
+      "kind": "theorem",
+      "signature": "theorem unbdMulOp_conj_eq_self {\u03c6 : \u03b1 \u2192 \u2102} (hreal : \u2200\u1d50 x \u2202\u03bc, (starRingEnd \u2102) (\u03c6 x) = \u03c6 x) : unbdMulOp (\u03bc",
+      "hash": "f10de1c9bca86aba"
+    },
+    "unbdMulOp_isSelfAdjoint": {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean",
+      "line": 265,
+      "kind": "theorem",
+      "signature": "theorem unbdMulOp_isSelfAdjoint {\u03c6 : \u03b1 \u2192 \u2102} (h\u03c6 : Measurable \u03c6) (hreal : \u2200\u1d50 x \u2202\u03bc, (starRingEnd \u2102) (\u03c6 x) = \u03c6 x) : IsSelfAdjoint (unbdMulOp (\u03bc",
+      "hash": "a47cc92d1a1ad392"
+    },
+    "unbdMulUO": {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean",
+      "line": 68,
+      "kind": "def",
+      "signature": "noncomputable def unbdMulUO {\u03c6 : \u03b1 \u2192 \u2102} (h\u03c6 : Measurable \u03c6) : UnboundedOperator (Lp \u2102 2 \u03bc) := ofLinearPMap (unbdMulOp \u03c6) (unbdMulDomain_dense h\u03c6) @[simp] lemma unbdMulUO_domain {\u03c6 : \u03b1 \u2192 \u2102} (h\u03c6 : Measurable \u03c6) : (unbdMulUO (\u03bc",
+      "hash": "c3b5f6faf70d2f6f"
+    },
+    "unbdMulUO_shiftByScalar_coeFn": {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean",
+      "line": 76,
+      "kind": "lemma",
+      "signature": "lemma unbdMulUO_shiftByScalar_coeFn {\u03c6 : \u03b1 \u2192 \u2102} (h\u03c6 : Measurable \u03c6) (z : \u2102) (g : (unbdMulUO (\u03bc",
+      "hash": "f1c1123080f1e5e9"
+    },
+    "exists_measurableSet_subset_pos_lt_top": {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean",
+      "line": 97,
+      "kind": "lemma",
+      "signature": "lemma exists_measurableSet_subset_pos_lt_top [SigmaFinite \u03bc] {A : Set \u03b1} (hA : MeasurableSet A) (hpos : \u03bc A \u2260 0) : \u2203 S, MeasurableSet S \u2227 S \u2286 A \u2227 0 < \u03bc S \u2227 \u03bc S < \u221e",
+      "hash": "f192c39646c0ce3c"
+    },
+    "unbdMulUO_spectrum_subset": {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean",
+      "line": 122,
+      "kind": "theorem",
+      "signature": "theorem unbdMulUO_spectrum_subset {\u03c6 : \u03b1 \u2192 \u2102} (h\u03c6 : Measurable \u03c6) : (unbdMulUO (\u03bc",
+      "hash": "829edd3cc4b90171"
+    },
+    "unbdMulUO_essRange_subset_spectrum": {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean",
+      "line": 198,
+      "kind": "theorem",
+      "signature": "theorem unbdMulUO_essRange_subset_spectrum [SigmaFinite \u03bc] {\u03c6 : \u03b1 \u2192 \u2102} (h\u03c6 : Measurable \u03c6) : essRange \u03c6 \u03bc \u2286 (unbdMulUO (\u03bc",
+      "hash": "32252efb7309518e"
+    },
+    "unbdMulUO_spectrum": {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean",
+      "line": 280,
+      "kind": "theorem",
+      "signature": "theorem unbdMulUO_spectrum [SigmaFinite \u03bc] {\u03c6 : \u03b1 \u2192 \u2102} (h\u03c6 : Measurable \u03c6) : (unbdMulUO (\u03bc",
+      "hash": "58c412d52416aca5"
+    },
+    "unbdMulUO_isClosed": {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean",
+      "line": 291,
+      "kind": "theorem",
+      "signature": "theorem unbdMulUO_isClosed {\u03c6 : \u03b1 \u2192 \u2102} (h\u03c6 : Measurable \u03c6) (hreal : \u2200\u1d50 x \u2202\u03bc, (starRingEnd \u2102) (\u03c6 x) = \u03c6 x) : (unbdMulUO (\u03bc",
+      "hash": "fb1ee308eb0c26ec"
     },
     "mathlibDebtItems": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
@@ -32845,6 +33321,34 @@
       "signature": "theorem gw150914_long_chain_mass_energy_conservation_1sigma : ((gw150914_primary_initial_mass.value : \u211d) - (gw150914_primary_initial_mass.uncertainty : \u211d)) + ((gw150914_secondary_initial_mass.value : \u211d) - (gw150914_secondary_initial_mass.uncertainty : \u211d)) \u2264 ((gw150914_final_mass.value : \u211d) + (gw150914_final_mass.uncertainty : \u211d)) \u2227 (gw150914_energy_radiated.value : \u211d) - (gw150914_energy_radiated.uncertainty : \u211d) > 0 \u2227 (speed_of_gravity.value : \u211d) = 1",
       "hash": "72d2a40294804dc8"
     },
+    "cow_neutron_phase_ratio": {
+      "file": "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean",
+      "line": 78,
+      "kind": "def",
+      "signature": "def cow_neutron_phase_ratio : Measurement where experimentName",
+      "hash": "da38e3b7911a2053"
+    },
+    "cow_neutron_phase_ratio_value": {
+      "file": "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean",
+      "line": 88,
+      "kind": "theorem",
+      "signature": "theorem cow_neutron_phase_ratio_value : (cow_neutron_phase_ratio.value : \u211d) = 992 / 1000",
+      "hash": "694a7fa1e12bdebd"
+    },
+    "cowNeutronPhaseTest_consistent": {
+      "file": "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean",
+      "line": 104,
+      "kind": "theorem",
+      "signature": "theorem cowNeutronPhaseTest_consistent : TestablePrediction.isConsistent (alpha",
+      "hash": "c0ac6ec31f06467c"
+    },
+    "cow_neutron_phase_ep_deficit_falsified": {
+      "file": "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean",
+      "line": 115,
+      "kind": "theorem",
+      "signature": "theorem cow_neutron_phase_ep_deficit_falsified : \u00ac (cow_neutron_phase_ratio.consistentWith (Set.Icc 0 (95 / 100)))",
+      "hash": "49e1b85732e468b3"
+    },
     "ppn_gamma": {
       "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
       "line": 176,
@@ -36687,6 +37191,34 @@
       "kind": "theorem",
       "signature": "theorem meissner_calibrated_area_gap_positive (ell_P_sq : \u211d) (h_ellP : 0 < ell_P_sq) : 0 < area_gap (((lqg_barbero_immirzi_parameter.value : \u211d) - lqg_barbero_immirzi_parameter.uncertainty) * ell_P_sq)",
       "hash": "f527adda768c9eaf"
+    },
+    "aharonov_bohm_phase_ratio": {
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean",
+      "line": 76,
+      "kind": "def",
+      "signature": "def aharonov_bohm_phase_ratio : Measurement where experimentName",
+      "hash": "c118f82050a95780"
+    },
+    "aharonov_bohm_phase_ratio_value": {
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean",
+      "line": 86,
+      "kind": "theorem",
+      "signature": "theorem aharonov_bohm_phase_ratio_value : (aharonov_bohm_phase_ratio.value : \u211d) = 1",
+      "hash": "56da5606673a506a"
+    },
+    "aharonovBohmTest_consistent": {
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean",
+      "line": 102,
+      "kind": "theorem",
+      "signature": "theorem aharonovBohmTest_consistent : TestablePrediction.isConsistent (alpha",
+      "hash": "807528f87f8b96eb"
+    },
+    "aharonov_bohm_no_effect_falsified": {
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean",
+      "line": 114,
+      "kind": "theorem",
+      "signature": "theorem aharonov_bohm_no_effect_falsified : \u00ac (aharonov_bohm_phase_ratio.consistentWith (Set.Icc 0 (1 / 2)))",
+      "hash": "0c57d9da741375d0"
     },
     "hbt_thermal_g2_zero": {
       "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",

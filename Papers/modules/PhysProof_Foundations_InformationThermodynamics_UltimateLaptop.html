@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ultimate Laptop — Lloyd 2000 Computational Capacity Synthesis — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>The Ultimate Laptop: Lloyd's Computational-Capacity Synthesis</h2>
+
+<p>How fast can a kilogram of matter possibly compute? Not "with next year's transistors," but ever — pushing against the bare physics of energy, entropy, and the speed of light? In a 2000 <em>Nature</em> paper that has since become a touchstone of physical information theory, Seth Lloyd answered with a single, startling number. A one-kilogram computer occupying one liter, with every joule of its rest energy made available for logic, can perform at most about $5.43 \times 10^{50}$ logical operations per second. No clever architecture, no future material, no quantum trick can exceed this; it is a ceiling written into the constants $\hbar$, $c$, and $k_B$ themselves.</p>
+
+<p>The achievement of Lloyd's paper was not a new bound but a <em>synthesis</em>. Three results that had lived in separate corners of physics — the Margolus–Levitin quantum speed limit, the Bekenstein entropy bound, and Landauer's principle of erasure cost — turn out to be three faces of one statement about computation: <em>energy limits speed, entropy limits memory, and erasure ties the two together through temperature.</em> This module is the Foundations-level promotion of that synthesis inside PhysProof. It takes the dimensionless coefficients already validated elsewhere in the library and reassembles them into a single <code>UltimateLaptop</code> structure carrying mass, volume, an operations-per-second ceiling, and a bit-capacity ceiling, instantiated for both the canonical liter laptop and its extreme cousin, the black-hole computer.</p>
+
+<p>The expository payoff is that these are not idle abstractions. The Margolus–Levitin limit governs the orthogonalization time of any real quantum state; the Bekenstein bound controls the entropy of any bounded physical object; and Lloyd's 2002 cosmological companion paper applies the very same arithmetic to the observable universe, concluding that the cosmos has performed at most $\sim 10^{120}$ operations on $\sim 10^{90}$ bits since the Big Bang. The ultimate laptop is therefore a rung on a ladder that runs from a single qubit to the universe itself.</p>
+
+<h2>The three bounds in one envelope</h2>
+
+<p>Lloyd's argument composes three independently derived inequalities. We state each in the form used by the module, then explain how they combine.</p>
+
+<div class="thm-env thm-definition">
+<strong>The Margolus–Levitin speed limit.</strong> For a quantum system with mean energy $\langle E \rangle$ above its ground state, the minimum time to evolve into an orthogonal (hence reliably distinguishable) state satisfies
+$$\tau_\perp \;\ge\; \frac{\pi \hbar}{2 \langle E \rangle}.$$
+Equivalently, the maximum rate of mutually distinguishable logical operations is
+$$\nu_{\mathrm{ops}} \;\le\; \frac{2 \langle E \rangle}{\pi \hbar}.$$
+</div>
+
+<p>The Margolus–Levitin (ML) bound is the mean-energy sibling of the older Mandelstam–Tamm (MT) relation $\tau_\perp \ge \pi\hbar/(2\,\Delta E)$, which controls evolution through the energy <em>variance</em> $\Delta E$. For low-energy states ML is the sharper of the two, and it is ML's prefactor $2/\pi$ that supplies the operational ceiling. Both saturation coefficients — $\pi/2$ for the MT/ML time and $2/\pi$ for the Lloyd rate — are anchored at PhysProof's Validation layer in <code>QuantumSpeedLimitTest.lean</code>, and this module inherits them as inputs rather than reproving them.</p>
+
+<div class="thm-env thm-definition">
+<strong>The Bekenstein bound.</strong> A physical system of effective radius $R$ and total energy $E$ has entropy bounded by
+$$S \;\le\; \frac{2\pi R E}{\hbar c}.$$
+Dividing by $k_B \ln 2$ converts entropy into the number of bits the system can store:
+$$N_{\mathrm{bits}} \;=\; \frac{S}{k_B \ln 2} \;\le\; \frac{2\pi R E}{\hbar c \, k_B \ln 2}.$$
+</div>
+
+<div class="thm-env thm-definition">
+<strong>Landauer's principle.</strong> The erasure of one bit of information in contact with a thermal reservoir at temperature $T$ dissipates at least
+$$\Delta E_{\mathrm{erase}} \;\ge\; k_B T \ln 2$$
+of energy as heat. This couples memory (a count of bits) to energy through the operating temperature, completing the triangle.
+</div>
+
+<p>The synthesis is now immediate. The ML bound says how fast bits can flip; Bekenstein says how many bits there are; Landauer says what each flip costs. For a fixed pool of energy $E = mc^2$, the operation rate $2mc^2/(\pi\hbar)$ is independent of how the mass is packaged, while the bit capacity depends on the geometry through $R$ — extended systems hold more bits, compressed ones hold fewer. The ultimate laptop sits at one extreme of this trade-off; the black-hole computer sits at the other.</p>
+
+<h2>The canonical numbers</h2>
+
+<p>Putting in $m = 1\ \mathrm{kg}$, the rest energy is $E = mc^2 \approx 8.9874 \times 10^{16}\ \mathrm{J}$. With $\hbar \approx 1.0546 \times 10^{-34}\ \mathrm{J\,s}$,</p>
+
+$$\nu_{\mathrm{ops}} \;\le\; \frac{2 m c^2}{\pi \hbar} \;=\; \frac{2 \cdot 8.9874 \times 10^{16}}{\pi \cdot 1.0546 \times 10^{-34}} \;\approx\; 5.4258 \times 10^{50}\ \text{ops/s}.$$
+
+<p>This is the headline number, and it is precisely the value stored in the <code>liter_laptop</code> instance as the rational $54258 \times 10^{46}$. The bit capacity is more delicate, because it depends on the matter's equation of state; Lloyd estimates the canonical-ensemble entropy of a liter of energy-saturated matter (treated as a photon gas) and finds an operating temperature of roughly $5.87 \times 10^8\ \mathrm{K}$ and a memory of order $\sim 2.13 \times 10^{31}$ bits. The module records this as $213 \times 10^{29}$. Dividing the operation rate by the bit count gives the suggestive figure of $\sim 10^{19}$ operations per bit per second — the laptop is overwhelmingly fast relative to its memory, the signature of a maximally parallel device.</p>
+
+<p>All four fields of the canonical instance are stored as exact rationals. This is the project's standard scheme: physical constants are irrational, but every <em>bound</em> stated here is a rational truncation, so that numeric facts close under <code>norm_num</code> with no appeal to real-analysis machinery.</p>
+
+<div class="thm-env thm-theorem">
+The 1 kg / 1 L ultimate laptop saturates the Lloyd ceiling at $\nu_{\mathrm{ops}} = 5.4258 \times 10^{50}$ operations per second. Formally, <code>liter_laptop.ops_per_second_ceiling = 54258 × 10⁴⁶</code>.
+</div>
+
+<div class="thm-proof">
+The value is fixed definitionally in the <code>liter_laptop</code> instance, so the statement holds by <code>rfl</code>. The physical content is not in the equality — which is a bookkeeping identity — but in the construction of the field: it is the product $(2/\pi) \cdot mc^2/\hbar$, with the dimensionless coefficient $2/\pi$ imported from the validated Margolus–Levitin analysis and $mc^2/\hbar$ supplied by the canonical-constants table. The structural claim being formalized is that the Lloyd ceiling factors exactly as <em>coefficient</em> $\times$ <em>energy</em> $\times$ <em>inverse action</em>, and that the liter laptop realizes the coefficient at its physical maximum.
+</div>
+
+<h2>The black-hole computer and the serial limit</h2>
+
+<p>Now compress the same kilogram to its Schwarzschild radius, $R_S = 2Gm/c^2 \approx 1.485 \times 10^{-27}\ \mathrm{m}$. Two things happen, and their contrast is the conceptual core of Lloyd's paper.</p>
+
+<p>First, the operation rate <em>does not change</em>. The ML bound depends only on the energy, and the rest energy is still $mc^2$; the black-hole computer runs at the same $5.4258 \times 10^{50}$ ops/s as the liter laptop. Speed is a function of energy alone, blind to geometry.</p>
+
+<div class="thm-env thm-theorem">
+Both canonical instances share the same operation-rate ceiling:
+<code>liter_laptop.ops_per_second_ceiling = black_hole_computer.ops_per_second_ceiling</code>.
+</div>
+
+<div class="thm-proof">
+Each instance fixes the field to the identical rational literal $54258 \times 10^{46}$, so the equality is definitional and closes by <code>rfl</code>. Physically this encodes Lloyd's observation that the Margolus–Levitin rate $2\langle E\rangle/(\pi\hbar)$ contains no length scale: confining volume, parallelization, and error throughput all change under compression, but the rate at which a fixed energy budget can orthogonalize states is invariant. The two instances are the endpoints of a one-parameter family in which only the geometry varies.
+</div>
+
+<p>Second, the memory <em>collapses</em>. The Bekenstein bound, saturated at the horizon, gives the Bekenstein–Hawking entropy</p>
+
+$$S_{\mathrm{BH}} = \frac{4\pi G m^2 k_B}{\hbar c}, \qquad N_{\mathrm{bits}} = \frac{4\pi m^2}{\ln 2 \; m_P^2} \approx 3.827 \times 10^{16}\ \text{bits},$$
+
+<p>where $m_P = \sqrt{\hbar c/G}$ is the Planck mass. The black-hole computer stores only $\sim 3.83 \times 10^{16}$ bits — about fifteen orders of magnitude fewer than the liter laptop, at exactly the same energy. Compression buys speed-per-bit at the catastrophic price of total memory.</p>
+
+<div class="thm-env thm-theorem">
+The black-hole computer's bit capacity is strictly less than the liter laptop's:
+<code>black_hole_computer.bit_capacity_ceiling < liter_laptop.bit_capacity_ceiling</code>, i.e. $3827 \times 10^{13} < 213 \times 10^{29}$.
+</div>
+
+<div class="thm-proof">
+After unfolding both instances the claim reduces to the rational inequality $3.827 \times 10^{16} < 2.13 \times 10^{31}$, decided by <code>norm_num</code>. The physical interpretation is Lloyd's headline asymmetry: at fixed energy, an extended canonical-ensemble device stores vastly more information than a horizon-saturated one. Memory scales with the available phase-space volume, which the liter laptop spreads over a macroscopic region and the black hole confines to a Planckian shell.
+</div>
+
+<p>What makes the black-hole computer the <em>extreme</em> case is that its computation becomes <strong>fully serial</strong>. Define the bit-flip time $t_{\mathrm{flip}} = 1/\nu_{\mathrm{ops}}$ and the communication time $t_{\mathrm{com}} = R_S/c$ needed for a signal to cross the device. For an ordinary parallel computer $t_{\mathrm{com}} \gg t_{\mathrm{flip}}$: many bits flip before any of them can talk. At the Schwarzschild radius these times become equal up to a fixed dimensionless factor,</p>
+
+$$\frac{t_{\mathrm{com}}}{t_{\mathrm{flip}}} = \frac{\ln 2}{\pi},$$
+
+<p>meaning that in the time it takes to flip a single bit, a signal crosses the entire machine exactly once. Every bit communicates with every other bit during one logical operation; the device computes as a single serial thread. This is precisely the regime in which the Bekenstein bound is saturated, $k_B R E / (\hbar c\, S) = 1/(2\pi)$ — the black-hole computer is the unique instance that sits on the Bekenstein boundary rather than inside it.</p>
+
+<h2>The dimensionless coefficient and its validation handshake</h2>
+
+<p>Beneath all the powers of ten lies a single pure number, $2/\pi \approx 0.6366$, the Margolus–Levitin prefactor. The module isolates it as <code>lloyd_rational_ceiling := 6366/10000</code>, a rational satisfying $6366/10000 < 2/\pi < 6367/10000$, and proves two facts about it.</p>
+
+<div class="thm-env thm-lemma">
+The Lloyd coefficient lies strictly below one: <code>lloyd_rational_ceiling < 1</code>.
+</div>
+
+<div class="thm-proof">
+Unfolding the definition gives $6366/10000 < 1$, immediate by <code>norm_num</code>. Though arithmetically trivial, the inequality carries content: it states that orthogonalization is never free. Since the rate ceiling is $2/\pi$ in units of $E\tau/\hbar = 1$, every distinguishable operation costs at least $\pi/2 \approx 1.5708$ units of action per unit energy — the reciprocal of the coefficient — so a finite-energy system can perform only finitely many operations per second. The bound is non-trivial precisely because the coefficient is bounded away from infinity.
+</div>
+
+<div class="thm-env thm-lemma">
+The Lloyd rational coefficient agrees with the Validation-layer value:
+<code>lloyd_rational_ceiling = lloyd_computation_ceiling_coefficient.value</code>.
+</div>
+
+<div class="thm-proof">
+Both reduce to the literal $6366/10000$ after unfolding, closed by <code>simp</code>. This is the deliberate Foundations/Validation handshake: the coefficient appearing in the operational ultimate-laptop ceiling is <em>the same number</em> already certified in <code>QuantumSpeedLimitTest.lean</code> as the Lloyd computation-ceiling coefficient. The synthesis introduces no new physical constant; it re-expresses an existing, separately validated quantity in the dimensional form "operations per second per kilogram of rest energy."
+</div>
+
+<p>The same coefficient is also a face of the project's <code>canonicalTetrahedron</code>, the four-vertex information-thermodynamic structure whose sides anchor the Landauer (1929 Szilárd / 1961 Landauer), Mandelstam–Tamm (1945), Margolus–Levitin, and Moreva-operational (2014) results. The module records that the speed-limit side carries the Mandelstam–Tamm year 1945 and that the operational vertex carries Moreva's 2014, witnessing that every face of the tetrahedron has a published anchor. The ultimate laptop is thus not a free-standing construction but a dimensional projection of an already-assembled geometric object.</p>
+
+<h2>The synthesis theorem</h2>
+
+<p>The module's capstone packages the entire argument into one statement, mirroring the four clauses of Lloyd's abstract.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Lloyd 2000 ultimate-laptop synthesis.)</strong> The liter laptop and black-hole computer jointly satisfy:
+<ol>
+<li>equal operation-rate ceilings (speed depends only on energy);</li>
+<li>strictly smaller black-hole bit capacity (memory depends on geometry, and compression saturates Bekenstein);</li>
+<li>a strictly positive liter-laptop rate (the bound is non-degenerate);</li>
+<li>a Lloyd coefficient below one (the universal prefactor is finite).</li>
+</ol>
+</div>
+
+<div class="thm-proof">
+The conjunction is discharged componentwise. Clause (1) is <code>liter_and_black_hole_share_ops_ceiling</code>, true by <code>rfl</code> since both instances fix the identical rate literal. Clause (2) is <code>black_hole_below_liter_bit_capacity</code>, the rational inequality $3.827\times10^{16} < 2.13\times10^{31}$ closed by <code>norm_num</code>. Clause (3) is the first projection of <code>liter_laptop_ceilings_positive</code>, established by <code>positivity</code> on the positive rational literal. Clause (4) is <code>lloyd_rational_ceiling_lt_one</code>. Taken together they reproduce Lloyd's qualitative summary — <em>energy limits speed, entropy limits memory, the universal coefficient is finite, and the bounds are non-trivial</em> — as a single proved proposition with zero <code>sorry</code> and zero new axioms. The positivity checks for both instances are recorded separately (<code>liter_laptop_ceilings_positive</code>, <code>black_hole_computer_ceilings_positive</code>), each a pair of <code>positivity</code> goals on the stored literals.
+</div>
+
+<p>The status of this module deserves a plain statement. Every one of its declarations is fully proved: the <code>UltimateLaptop</code> structure with its positivity invariants, the two canonical instances, the rate-equality and bit-hierarchy theorems, the positivity checks, the tetrahedron-connection theorems, and the dimensionless-coefficient identities. No theorem is parked behind a placeholder. What the module deliberately does <em>not</em> do is reprove the Margolus–Levitin theorem from first principles — that derivation, which rests on Stone's theorem applied to the unitary evolution group together with a Cauchy–Schwarz estimate on the autocorrelation $\langle\psi(0)|\psi(t)\rangle$, lives in the dedicated <code>MargolusLevitin.lean</code> foundations module. Here the coefficient $2/\pi$ enters as a validated input, and the contribution is the assembly: the reorganization of three certified bounds into one operational envelope, with explicit numerical witnesses and an explicit handshake to the rest of the library.</p>
+
+<h2>Significance and connections</h2>
+
+<p>Two threads of the wider project are strengthened by this synthesis. First, the AWARENESS A2 ThermodynamicGrounding result currently witnesses the <em>energy</em> side of the Landauer-below-Bekenstein boundary through PhysProof's silicon-substrate temperature. The ultimate laptop adds the <em>rate</em> side: the Margolus–Levitin ceiling is the maximum speed at which any awareness-bearing system can update its bits, now visible at the type level. Second, the It-from-Bit anchor, formalizing Wheeler's slogan that the universe is fundamentally a bit-processor, gains a quantitative ceiling — any region of total energy $E$ processes at most $2E/(\pi\hbar)$ operations per second, every bit-flip costing at least $\pi\hbar/(2E)$ of action. Lloyd's 2002 follow-up carries the identical arithmetic to cosmological scales, bounding the universe's history at $\sim 10^{120}$ operations on $\sim 10^{90}$ bits and so tying this Foundations module to an empirically anchored statement about the observable cosmos.</p>
+
+<p>The deeper lesson is one of unification through composition. Lloyd did not discover a new law of physics; he recognized that three laws already in hand describe a single object when read as constraints on computation. Formalizing the synthesis in Lean makes that recognition machine-checkable: the same $2/\pi$ that bounds a single qubit's orthogonalization, suitably dressed in $mc^2$ and $\hbar$, is the same $2/\pi$ that bounds a kilogram, a black hole, and the universe. The ultimate laptop is the place where quantum mechanics, gravity, and thermodynamics agree on a single finite number.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>Lloyd, S. (2000). "Ultimate physical limits to computation." <em>Nature</em> <strong>406</strong>, 1047–1054. arXiv:quant-ph/9908043. doi:10.1038/35023282.</li>
+<li>Margolus, N. &amp; Levitin, L. B. (1998). "The maximum speed of dynamical evolution." <em>Physica D</em> <strong>120</strong>, 188–195. arXiv:quant-ph/9710043. doi:10.1016/S0167-2789(98)00054-2.</li>
+<li>Bekenstein, J. D. (1981). "Universal upper bound on the entropy-to-energy ratio for bounded systems." <em>Phys. Rev. D</em> <strong>23</strong>, 287–298. doi:10.1103/PhysRevD.23.287.</li>
+<li>Lloyd, S. (2002). "Computational capacity of the universe." <em>Phys. Rev. Lett.</em> <strong>88</strong>, 237901. arXiv:quant-ph/0110141. doi:10.1103/PhysRevLett.88.237901.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

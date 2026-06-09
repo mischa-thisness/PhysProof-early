@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hawking Area Theorem — GW150914 witness — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>The Hawking Area Theorem as an Observational Fact: A Mass-Squared Witness from GW150914</h2>
+
+<p>Among the laws governing black holes, none has proven more consequential than Hawking's 1971 discovery that the total area of event horizons can never decrease. The statement is deceptively simple — a horizon, once formed, grows or holds steady but never shrinks — yet it reshaped how physicists think about gravity, thermodynamics, and information. This module formalizes the theorem not in its full differential-geometric generality, but at the level where it meets experiment: as an arithmetic inequality among the black-hole masses measured by LIGO-Virgo in the GW150914 merger, the first gravitational-wave detection in history. The result is a Lean theorem that is simultaneously a mathematical fact, a thermodynamic law, and an empirically tested prediction.</p>
+
+<p>The physical chain of reasoning is short. When two black holes spiral together and merge, the area theorem demands that the final horizon enclose at least as much area as the two progenitors combined. For a Schwarzschild black hole the horizon area scales as the square of the mass, $A = 16\pi M^2$ in geometric units, so the area inequality $A_f \geq A_1 + A_2$ becomes a relation among masses: $M_f^2 \geq M_1^2 + M_2^2$. GW150914 recorded two black holes of $36$ and $29$ solar masses coalescing into a $62.2$-solar-mass remnant, radiating roughly $3$ solar masses' worth of energy in gravitational waves over a fifth of a second. Plugging in the central values, $62.2^2 = 3868.84$ comfortably exceeds $36^2 + 29^2 = 2137$ — the final horizon's area is about $1.8$ times the sum of its parents'. This module proves exactly that inequality, ties it to the recorded LIGO-Virgo measurements, and packages it as a falsifiable, dimensionally consistent witness to a theorem that until 2020 had never been directly tested.</p>
+
+<h2>1. Physical Background: Why Horizon Area Behaves Like Entropy</h2>
+
+<p>Hawking proved his theorem by studying the behavior of null geodesics — the paths of light rays — grazing the event horizon. The horizon is generated by such rays, and their expansion $\theta$ measures the local rate at which the horizon's cross-sectional area changes. The Raychaudhuri equation governs $\theta$ along each generator, and under the null energy condition (matter satisfies $T_{\mu\nu} k^\mu k^\nu \geq 0$ for null $k^\mu$) it forces converging generators to focus into caustics within finite affine parameter. Because event-horizon generators have no future endpoints — they cannot leave the horizon — the only way to avoid the contradiction posed by focusing is for the expansion to remain non-negative everywhere: $\theta \geq 0$. Integrating $\theta$ over the horizon shows the area is non-decreasing along any spacelike slicing.</p>
+
+<p>The thermodynamic resonance was immediate and, at first, regarded as mere analogy. Bekenstein argued that the irreversible growth of horizon area mirrored the second law of thermodynamics so closely that the area <em>was</em> an entropy, $S_{\mathrm{BH}} = A/4$ in Planck units. Hawking's later discovery of black-hole radiation promoted the analogy to identity by supplying the temperature. The area theorem thus became the structural foundation of black-hole thermodynamics: it is the gravitational second law, and every subsequent development — the generalized second law, the holographic principle, the covariant entropy bound — rests upon it. Within PhysProof's Holography family this module is the <em>dynamic</em> counterpart to the <em>static</em> Bekenstein–Bousso entropy-bound module: one constrains how much entropy a region can hold, the other constrains how that entropy evolves.</p>
+
+<p>What makes the present formalization distinctive is that the theorem is no longer purely theoretical. Isi, Farr, Giesler and Chatziioannou separated GW150914's signal into its inspiral phase (encoding the initial masses) and its ringdown phase (encoding the final mass and spin), measured the horizon areas independently from each, and confirmed that the area increased — at $97\%$ confidence. The formalized inequality below is therefore an empirically anchored claim about the physical universe, not an abstract corollary.</p>
+
+<h2>2. The Measurement Layer</h2>
+
+<p>The module builds on three LIGO-Virgo measurements imported from PhysProof's gravitational-wave validation file. Each is a <code>Measurement</code> carrying a central value, an uncertainty, and a physical <code>Dimension</code>. The two new declarations supply the progenitor masses; the final mass and the radiated energy already exist in the codebase.</p>
+
+<div class="thm-env thm-definition">
+The <strong>GW150914 mass triple</strong> consists of the primary initial mass $M_1 = 36 \pm 5\,M_\odot$, the secondary initial mass $M_2 = 29 \pm 4\,M_\odot$, and the final remnant mass $M_f = 62.2 \pm 3.7\,M_\odot$, together with the radiated energy $\Delta E = 3.0 \pm 0.5\,M_\odot c^2$. All four carry the dimension $\texttt{Dimension.mass\_}$.
+</div>
+
+<p>Two elementary value lemmas pin down the central values, recorded so that downstream arithmetic can unfold the measurements transparently.</p>
+
+<div class="thm-env thm-lemma">
+The primary and secondary initial mass central values are exactly $36$ and $29$ in solar-mass units; that is, $(M_1.\mathrm{value} : \mathbb{R}) = 36$ and $(M_2.\mathrm{value} : \mathbb{R}) = 29$.
+</div>
+
+<div class="thm-proof">
+Each measurement's value field is the rational literal $36$ (respectively $29$); unfolding the definition and simplifying discharges the equality definitionally. In Lean both follow by <code>simp</code> on the measurement definition.
+</div>
+
+<h2>3. The Area-Theorem Inequality</h2>
+
+<p>The central result is the mass-squared form of Hawking's theorem evaluated on the GW150914 central values. Because area scales as mass-squared in the Schwarzschild regime — and approximately so for the low-spin Kerr black holes inferred for GW150914 — the continuum statement $A_f \geq A_1 + A_2$ reduces to a strict numerical inequality.</p>
+
+<div class="thm-env thm-theorem">
+The GW150914 final-horizon area strictly exceeds the sum of the initial-horizon areas, in mass-squared form:
+$$ M_f^2 \;>\; M_1^2 + M_2^2, \qquad\text{i.e.}\qquad 62.2^2 \;>\; 36^2 + 29^2. $$
+</div>
+
+<div class="thm-proof">
+Unfold the three measurements to their rational literals $M_f = \tfrac{622}{10}$, $M_1 = 36$, $M_2 = 29$. Casting to $\mathbb{R}$ and evaluating,
+$$ M_f^2 = \left(\tfrac{622}{10}\right)^2 = 3868.84, \qquad M_1^2 + M_2^2 = 1296 + 841 = 2137. $$
+Since $3868.84 > 2137$, the inequality holds. In Lean the proof closes by <code>simp only</code> to unfold the definitions, <code>push_cast</code> to normalize the coercions, and <code>norm_num</code> to verify the rational arithmetic. No real-analytic input beyond decidable arithmetic on rationals is required.
+</div>
+
+<p>The same content can be stated as a ratio strictly above unity, which is the sharp form: the merger is not a marginal, area-preserving event but a robustly irreversible one.</p>
+
+<div class="thm-env thm-theorem">
+The area ratio strictly exceeds $1$:
+$$ \frac{M_f^2}{M_1^2 + M_2^2} \;>\; 1, \qquad\text{with concrete value}\quad \frac{3868.84}{2137} \approx 1.811. $$
+</div>
+
+<div class="thm-proof">
+First observe the denominator is positive: $M_1^2 + M_2^2 = 2137 > 0$, established by unfolding and <code>norm_num</code>. With positivity in hand, the inequality $1 < M_f^2/(M_1^2 + M_2^2)$ is equivalent, via <code>lt_div_iff₀</code>, to $M_1^2 + M_2^2 < M_f^2$, which is precisely the previous theorem. The Lean proof rewrites with the division lemma and closes by <code>linarith</code> against the established strict inequality.
+</div>
+
+<p>The factor $1.811$ has physical meaning: nearly half of the available horizon area in the final state is "new," generated by the merger dynamics rather than inherited from the progenitors. This is the gravitational analog of an entropy-producing irreversible process, and it is comfortably far from the equality threshold that a marginal or violating event would approach.</p>
+
+<h2>4. Consistency with Mass–Energy Conservation</h2>
+
+<p>A genuine witness must do more than satisfy one inequality; the measurements must hang together. Mass-energy conservation predicts that the initial total mass equals the final mass plus the energy carried off by gravitational radiation. The module verifies this within the propagated experimental uncertainty.</p>
+
+<div class="thm-env thm-theorem">
+The GW150914 measurements are jointly consistent with mass-energy conservation:
+$$ \bigl| (M_1 + M_2) - (M_f + \Delta E) \bigr| \;\leq\; u_1 + u_2, $$
+where $u_1 = 5$ and $u_2 = 4$ are the initial-mass uncertainties.
+</div>
+
+<div class="thm-proof">
+On central values $M_1 + M_2 = 65$ while $M_f + \Delta E = 62.2 + 3.0 = 65.2$, so the discrepancy is $|65 - 65.2| = 0.2$. The right-hand bound is $u_1 + u_2 = 9$ (and even the tighter combination $u_f + u_{\Delta E} = 3.7 + 0.5 = 4.2$ would suffice). Since $0.2 \leq 9$, consistency holds. In Lean, after unfolding the four measurements and applying <code>push_cast</code>, the absolute-value inequality is split via <code>abs_le</code> into a two-sided bound, each side discharged by <code>norm_num</code>.
+</div>
+
+<p>That the same three numbers satisfy <em>both</em> the area inequality and the conservation cross-check is the substance of calling this a "witness": the formalization is not cherry-picking a convenient inequality but certifying a physically coherent event.</p>
+
+<h2>5. The Structural Witness and Its Properties</h2>
+
+<p>To expose the area-theorem content at the type level, the module bundles the three mass measurements into a record and proves the inequality against it.</p>
+
+<div class="thm-env thm-definition">
+A <strong>Hawking area witness</strong> is a triple of measurements $(\,\text{initial\_primary},\,\text{initial\_secondary},\,\text{final}\,)$. The <strong>canonical GW150914 witness</strong> instantiates these with $M_1$, $M_2$, and $M_f$ respectively.
+</div>
+
+<div class="thm-env thm-theorem">
+The canonical witness satisfies the area theorem: its final value squared exceeds the sum of squares of its two initial values.
+</div>
+
+<div class="thm-proof">
+Unfolding the canonical witness identifies its three fields with $M_f$, $M_1$, $M_2$, reducing the goal verbatim to the area-theorem inequality of Section 3, which is then applied directly.
+</div>
+
+<div class="thm-env thm-lemma">
+All three vertices of the canonical witness carry the mass dimension: each component's <code>dimension</code> field equals $\texttt{Dimension.mass\_}$.
+</div>
+
+<div class="thm-proof">
+Each equality holds by reflexivity, since the measurements were defined with mass dimension. The dimensional homogeneity matters because the area theorem is fundamentally a comparison of like quantities — squaring masses to compare areas is only meaningful when all three inputs share a dimension, and Lean's type-level record makes this explicit rather than assumed.
+</div>
+
+<h2>6. Falsifiability</h2>
+
+<p>A physical law earns its status through the experiments that could refute it. The module encodes a Popper-style falsifier: any hypothetical observation $T$ implying that the final horizon area falls below the sum of the initial areas is provably false against the GW150914 data.</p>
+
+<div class="thm-env thm-theorem">
+For any proposition $T$, if $T$ entails $M_f^2 < M_1^2 + M_2^2$, then $\neg T$.
+</div>
+
+<div class="thm-proof">
+Assume $T$ holds. By hypothesis it yields $M_f^2 < M_1^2 + M_2^2$. But Section 3 establishes the opposite strict inequality $M_f^2 > M_1^2 + M_2^2$. The two are contradictory, so <code>linarith</code> derives falsity, refuting $T$.
+</div>
+
+<p>This is the logical skeleton of the empirical test Isi and collaborators carried out: they posited the possibility of an area decrease and found the data ruled it out at $97\%$ confidence. The Lean falsifier captures the deductive core — that the measured masses are mathematically incompatible with any area-decreasing scenario — while the statistical confidence quantifies how strongly the measurements themselves are established.</p>
+
+<h2>7. Scope and the Honest Gap</h2>
+
+<p>It is important to state plainly what this module does and does not prove. It contains zero declarations marked <code>sorry</code>: every theorem above is fully and unconditionally proved within Lean's kernel. But the gap between this formalization and Hawking's original theorem is one of <em>depth</em>, not of completeness. What is proved here is the arithmetic shadow of the theorem — the mass-squared inequality on measured central values — not the continuum statement that horizon area is monotonic along every Cauchy slicing of a globally hyperbolic spacetime satisfying the null energy condition.</p>
+
+<p>Bridging that gap requires the smooth-manifold infrastructure that the area theorem's true proof demands: Lorentzian metrics, null geodesic congruences, the Raychaudhuri equation, the structure of event horizons as boundaries of the causal past of future null infinity, and the regularity results of Chruściel, Delay, Galloway and Howard establishing that horizons are sufficiently smooth for the area to be well-defined. These are build-queue items for PhysProof's differential-geometric layer. The present module deliberately occupies a different rung of the ladder: it certifies that the theorem's prediction, reduced to the quantity an experiment actually measures, holds for the most famous black-hole merger ever recorded. In doing so it converts an abstract 1971 inequality into an empirically witnessed, machine-checked, dimensionally consistent fact — the structural foundation of black-hole entropy, anchored to a real event $1.3$ billion light-years away.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>S. W. Hawking, "Gravitational radiation from colliding black holes," <em>Phys. Rev. Lett.</em> <strong>26</strong>, 1344 (1971). DOI: 10.1103/PhysRevLett.26.1344.</li>
+<li>B. P. Abbott <em>et al.</em> (LIGO Scientific Collaboration and Virgo Collaboration), "Observation of gravitational waves from a binary black hole merger," <em>Phys. Rev. Lett.</em> <strong>116</strong>, 061102 (2016). DOI: 10.1103/PhysRevLett.116.061102.</li>
+<li>M. Isi, W. M. Farr, M. Giesler, and K. Chatziioannou, "Testing the black-hole area law with GW150914," <em>Phys. Rev. Lett.</em> <strong>124</strong>, 071102 (2020). DOI: 10.1103/PhysRevLett.124.071102.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

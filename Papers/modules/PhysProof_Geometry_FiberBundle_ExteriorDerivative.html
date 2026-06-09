@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dω Exterior Derivative (discrete-index prototype) — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>The Discrete Exterior Derivative: A Type-Faithful Prototype for $\mathfrak{g}$-Valued Forms and the Yang–Mills Structure Equation</h2>
+
+<p>In the geometric formulation of gauge theory, the dynamical field is not a number or a wavefunction but a <em>connection</em> on a principal fibre bundle. The physical content of that connection — its observable field strength — is captured by its <em>curvature</em>, and the curvature is built from two quite different operations. The first is the exterior derivative $d$, which measures how a form varies from point to point in spacetime; the second is the Lie bracket $[\,\cdot\,,\cdot\,]$, which measures the non-commutativity of the gauge group. The celebrated Maurer–Cartan structure equation $F = d\omega + \tfrac{1}{2}[\omega,\omega]$ — or, in the physicist's index notation, $F^a_{\mu\nu} = \partial_\mu A^a_\nu - \partial_\nu A^a_\mu + f^{abc}A^b_\mu A^c_\nu$ — fuses these two operations into the single object whose square the Yang–Mills action integrates.</p>
+
+<p>This paper documents the PhysProof module <code>ExteriorDerivative.lean</code>, the first concrete instalment of Layer 7 of the project's construction charter: an in-house exterior derivative on Lie-algebra–valued forms. A fully smooth exterior derivative over a genuine manifold requires the heavy machinery of Mathlib's <code>ContMDiff</code> and <code>SmoothManifoldWithCorners</code>, together with a working tangent bundle — a multi-session undertaking. Rather than block all downstream curvature work on that infrastructure, this module takes a deliberately economical route: it discretises spacetime to the four index directions $\{t,x,y,z\}$, replaces partial differentiation by an abstract "shift map," and asks whether the <em>structural</em> identities of the exterior calculus — antisymmetry, the collapse to a pure bracket when the derivative term vanishes, and a concrete non-abelian curvature witness — discharge cleanly at the level of types.</p>
+
+<p>The pay-off is twofold. First, the module fixes the type signatures that the eventual smooth $d\omega$ must honour, so that the later refactor is a substitution of implementations rather than a redesign of interfaces. Second, and more pointedly for the physics, it produces the <em>first</em> place in the PhysProof corpus where the curvature carries <strong>both</strong> terms of the structure equation. The companion module <code>Curvature.lean</code> models a connection over a continuous principal bundle but implements only the bracket contribution, leaving the $d\omega$ term as a placeholder zero. Here that placeholder is filled in explicitly, and the two halves are combined — using the genuine non-abelian $\mathfrak{su}(3)$ bracket <code>bracketSC gellMann</code> imported from <code>Curvature.lean</code> — into a single worked example with non-vanishing field strength.</p>
+
+<h2>1. Discrete $\mathfrak{g}$-valued forms</h2>
+
+<p>We work over a discretised Minkowski spacetime whose only structure is its four directions, encoded as the finite type $\mathrm{Fin}\,4$. The gauge algebra is presented in coordinates as $\mathrm{Fin}\,n \to \mathbb{R}$, the tuple representation consumed by the structure-constant bracket <code>bracketSC</code> in <code>Curvature.lean</code>. A $\mathfrak{g}$-valued $p$-form is then a $p$-fold indexed family of such tuples.</p>
+
+<div class="thm-env thm-definition">
+<p><strong>(Discrete $\mathfrak{g}$-valued 1- and 2-forms.)</strong> Fix $n \in \mathbb{N}$. A <em>discrete $\mathfrak{g}$-valued 1-form</em> is a map
+$$\textsf{Form1}(n) \;:=\; \mathrm{Fin}\,4 \to (\mathrm{Fin}\,n \to \mathbb{R}),$$
+assigning to each spacetime direction $\mu$ a Lie-algebra coordinate tuple $A_\mu \in \mathfrak{g}$. This is the discrete-index stand-in for the local gauge potential $A \in \Omega^1(M;\mathfrak{g})$. A <em>discrete $\mathfrak{g}$-valued 2-form</em> is a map
+$$\textsf{Form2}(n) \;:=\; \mathrm{Fin}\,4 \to \mathrm{Fin}\,4 \to (\mathrm{Fin}\,n \to \mathbb{R}),$$
+the analogue of $F \in \Omega^2(M;\mathfrak{g}) \cong \Lambda^2(T^*M)\otimes\mathfrak{g}$.</p>
+</div>
+
+<p>A pedagogically important choice is that antisymmetry is <em>not</em> wired into the type $\textsf{Form2}(n)$. A 2-form ought to satisfy $F_{\mu\nu} = -F_{\nu\mu}$, but we leave this as a derivable property rather than a type-level constraint. This lets us define the candidate objects $\textsf{dAt}$ and $\textsf{Fcurv}$ freely and then <em>prove</em> their antisymmetry as theorems — a discipline that matches how the smooth version will have to earn the same identity from the genuine $\partial_\mu A_\nu - \partial_\nu A_\mu$ shape.</p>
+
+<div class="thm-env thm-definition">
+<p><strong>(Antisymmetry predicate.)</strong> For $F : \textsf{Form2}(n)$ we say $F$ is antisymmetric, written $\textsf{isAntisym2}(F)$, when
+$$\forall\, \mu,\nu \in \mathrm{Fin}\,4,\qquad F_{\mu\nu} = -\,F_{\nu\mu}.$$</p>
+</div>
+
+<h2>2. The discrete exterior derivative</h2>
+
+<p>The heart of the module is the abstraction of the partial derivative. On a smooth manifold the exterior derivative of a 1-form reads, in coordinates, $(dA)_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu$. The four operators $\partial_\mu$ are the only analytic ingredient; everything else is bookkeeping. We therefore package them into a single <em>shift map</em>
+$$\textsf{dop} : \mathrm{Fin}\,4 \to (\mathrm{Fin}\,n \to \mathbb{R}) \to (\mathrm{Fin}\,n \to \mathbb{R}),$$
+where $\textsf{dop}\,\mu$ plays the role of $\partial_\mu$ acting on a $\mathfrak{g}$-valued field. No linearity, Leibniz rule, or continuity is imposed: the prototype's purpose is structural, and the identities we want hold for <em>any</em> shift map. The smooth version will instantiate $\textsf{dop}\,\mu = \partial_\mu$ and inherit, in addition, the analytic identities $d^2 = 0$ and the Bianchi identity, which the discrete prototype does not attempt.</p>
+
+<div class="thm-env thm-definition">
+<p><strong>(Discrete exterior derivative.)</strong> Given a shift map $\textsf{dop}$ and a 1-form $A : \textsf{Form1}(n)$, the discrete exterior derivative is the 2-form
+$$(\textsf{dAt}\,\textsf{dop}\,A)_{\mu\nu} \;:=\; \textsf{dop}\,\mu\,(A_\nu)\;-\;\textsf{dop}\,\nu\,(A_\mu),$$
+the term-by-term realisation of $\partial_\mu A_\nu - \partial_\nu A_\mu$.</p>
+</div>
+
+<p>The antisymmetry of $\textsf{dAt}$ is the first structural identity, and it is built into the definition's shape: swapping $\mu \leftrightarrow \nu$ negates the difference of the two shift terms.</p>
+
+<div class="thm-env thm-theorem">
+<p><strong>(Antisymmetry of the discrete exterior derivative.)</strong> For every shift map $\textsf{dop}$ and every 1-form $A : \textsf{Form1}(n)$, the 2-form $\textsf{dAt}\,\textsf{dop}\,A$ is antisymmetric:
+$$(\textsf{dAt}\,\textsf{dop}\,A)_{\mu\nu} = -\,(\textsf{dAt}\,\textsf{dop}\,A)_{\nu\mu}.$$</p>
+</div>
+
+<div class="thm-proof">
+<p>Fix indices $\mu,\nu \in \mathrm{Fin}\,4$. The two sides are functions $\mathrm{Fin}\,n \to \mathbb{R}$, so by function extensionality it suffices to check the equality componentwise at each $a \in \mathrm{Fin}\,n$. Unfolding the definition of $\textsf{dAt}$, the left-hand component is $\textsf{dop}\,\mu\,(A_\nu)(a) - \textsf{dop}\,\nu\,(A_\mu)(a)$, while the right-hand side is the negation of $\textsf{dop}\,\nu\,(A_\mu)(a) - \textsf{dop}\,\mu\,(A_\nu)(a)$. In the ordered field $\mathbb{R}$ one has $x - y = -(y - x)$ identically, so the two coincide. In Lean this is precisely <code>intro μ ν; funext a; simp [dAt]</code>; the simplifier already normalises $a - b$ against $-(b-a)$, so no appeal to <code>ring</code> is required.</p>
+</div>
+
+<h2>3. Curvature as $F = dA + [A,A]$</h2>
+
+<p>We now assemble the full structure equation. Specialising to $\mathfrak{su}(3)$ — the gauge algebra of the strong interaction, with $\dim \mathfrak{su}(3) = 8$, so $n = 8$ — the curvature combines the discrete exterior derivative with the genuine non-abelian bracket. The bracket is <code>bracketSC gellMann</code>, the structure-constant Lie bracket over the Gell-Mann basis, imported unchanged from <code>Curvature.lean</code>; here $\textsf{bracketSC}$ contracts two coordinate tuples against the structure constants $f^{abc}$ encoded in $\textsf{gellMann}$.</p>
+
+<div class="thm-env thm-definition">
+<p><strong>(Discrete Yang–Mills curvature, $\mathfrak{su}(3)$.)</strong> For a shift map $\textsf{dop}$ on $\mathrm{Fin}\,8$-tuples and a gauge potential $A : \textsf{Form1}(8)$,
+$$F_{\mu\nu} \;:=\; (\textsf{Fcurv}\,\textsf{dop}\,A)_{\mu\nu} \;=\; (\textsf{dAt}\,\textsf{dop}\,A)_{\mu\nu} \;+\; [\,A_\mu, A_\nu\,]_{\textsf{gellMann}}.$$
+This is the discrete realisation of $F^a_{\mu\nu} = \partial_\mu A^a_\nu - \partial_\nu A^a_\mu + f^{abc}A^b_\mu A^c_\nu$. The definition is <code>noncomputable</code> because $\textsf{gellMann}$ is given by a piecewise-rational table over the $\mathrm{Fin}\,8$ structure constants.</p>
+</div>
+
+<p>This is the conceptual centrepiece. Until now PhysProof's curvature carried only the bracket term; $\textsf{Fcurv}$ is the first object in the library to display both contributions of the Maurer–Cartan equation simultaneously. Its antisymmetry must now be assembled from <em>two</em> genuine premises, rather than read off a single placeholder.</p>
+
+<div class="thm-env thm-theorem">
+<p><strong>(Antisymmetry of the curvature.)</strong> For every shift map $\textsf{dop}$ and every $A : \textsf{Form1}(8)$, the curvature $\textsf{Fcurv}\,\textsf{dop}\,A$ is antisymmetric.</p>
+</div>
+
+<div class="thm-proof">
+<p>Fix $\mu,\nu$ and work componentwise at $a \in \mathrm{Fin}\,8$. The curvature is a sum of two contributions, and each is separately skew under $\mu \leftrightarrow \nu$.</p>
+<p>For the derivative term, the previous theorem gives $(\textsf{dAt}\,\textsf{dop}\,A)_{\mu\nu} = -(\textsf{dAt}\,\textsf{dop}\,A)_{\nu\mu}$ (established by a local <code>funext</code> and <code>simp [dAt]</code>).</p>
+<p>For the bracket term, the skew-symmetry of the structure-constant bracket — <code>bracketSC_skew</code> applied to the antisymmetry hypothesis <code>gellMann_isAntisym</code> on the Gell-Mann constants $f^{abc} = -f^{bac}$ — yields
+$$[\,A_\mu, A_\nu\,]_{\textsf{gellMann}} = -\,[\,A_\nu, A_\mu\,]_{\textsf{gellMann}}.$$</p>
+<p>Adding the two identities, $F_{\mu\nu} = -(\textsf{dAt})_{\nu\mu} - [A_\nu,A_\mu] = -\big((\textsf{dAt})_{\nu\mu} + [A_\nu,A_\mu]\big) = -F_{\nu\mu}$. The final algebraic regrouping is exactly the <code>simp [Fcurv, hd, hb]; ring</code> step. Note that the curvature inherits antisymmetry from <em>genuine</em> premises — the bracket no longer returns zero by fiat, so this is a strictly stronger result than the <code>CurvatureForm.antisymm</code> placeholder field in <code>Curvature.lean</code>.</p>
+</div>
+
+<p>The next theorem records the consistency of the prototype with its predecessor: switching off the derivative recovers the bracket-only behaviour of <code>Curvature.lean</code>.</p>
+
+<div class="thm-env thm-theorem">
+<p><strong>(Zero-shift collapse.)</strong> With the trivial shift map $\textsf{dop} = (\lambda\,\_\,\_.\,0)$ — every partial derivative vanishes, the "constant-$A$ on Minkowski space" limit — the curvature reduces to the pure bracket:
+$$\textsf{Fcurv}\,(\lambda\,\_\,\_.\,0)\,A\;\mu\,\nu \;=\; [\,A_\mu, A_\nu\,]_{\textsf{gellMann}}.$$</p>
+</div>
+
+<div class="thm-proof">
+<p>Unfolding $\textsf{Fcurv}$ and $\textsf{dAt}$ with the trivial shift, the derivative term is $0 - 0 = 0$ in every component, leaving $F_{\mu\nu} = 0 + [A_\mu,A_\nu] = [A_\mu,A_\nu]$. The single tactic <code>simp [Fcurv, dAt]</code> performs the reduction. Physically this is the regime in which the field is "abelian on the derivative, non-abelian on the bracket": all of the curvature is generated by the gauge group's failure to commute, none by spatial variation of the potential.</p>
+</div>
+
+<h2>4. A concrete non-abelian witness</h2>
+
+<p>The structural results above hold vacuously for the zero connection; their value would be hollow without a witness that the curvature is genuinely capable of being non-zero. We exhibit one, drawn from the $\mathfrak{su}(3)$ isospin commutator $[T_1,T_2]=T_3$, which in the Gell-Mann coordinate basis $\{e_0,\dots,e_7\}$ reads $[\,e_0,e_1\,] = e_2$ (the lemma <code>gellMann_bracket_e0_e1</code>).</p>
+
+<div class="thm-env thm-theorem">
+<p><strong>(Worked example — the isospin commutator.)</strong> Let the gauge potential be the constant configuration
+$$A_\mu \;=\; \begin{cases} e_0, & \mu = 0,\\ e_1, & \mu = 1,\\ 0, & \mu \in \{2,3\},\end{cases}$$
+and take the zero shift map. Then the $(0,1)$ component of the curvature is
+$$\textsf{Fcurv}\,(\lambda\,\_\,\_.\,0)\,A\;0\,1 \;=\; e_2.$$</p>
+</div>
+
+<div class="thm-proof">
+<p>By the zero-shift collapse the derivative term vanishes and $F_{01} = [A_0, A_1]_{\textsf{gellMann}} = [e_0, e_1]_{\textsf{gellMann}}$. The case split in the definition of $A$ resolves $A_0 = e_0$ and $A_1 = e_1$, after which the value is exactly the Gell-Mann commutator lemma <code>gellMann_bracket_e0_e1</code> asserting $[e_0,e_1] = e_2$. In Lean: <code>simp [Fcurv, dAt]; exact gellMann_bracket_e0_e1</code>.</p>
+</div>
+
+<p>This is the discrete-index certificate that <strong>non-vanishing Yang–Mills curvature is reachable inside PhysProof</strong>. In its present placeholder framework the <code>CurvatureForm</code> of <code>Curvature.lean</code> returns zero on every input; the present theorem is the first instance in the library where a type-correct curvature object evaluates to a non-trivial Lie-algebra element, and it does so via the same authentic $\mathfrak{su}(3)$ structure constants that the eventual smooth theory will use.</p>
+
+<h2>5. Relationship to <code>Curvature.lean</code> and the road to smoothness</h2>
+
+<p>The two modules are complementary rather than competing. <code>Curvature.lean</code> carries <code>LieAlgValued2Form</code> over a continuous principal bundle but implements only the bracket term, with the $d\omega$ contribution stubbed to zero. <code>ExteriorDerivative.lean</code> carries the $d\omega$ term explicitly over discrete spacetime and combines it with the genuine bracket to deliver, in one place, the full decomposition $F = dA + [A,A]$. The two curvature objects live over deliberately disjoint type families — $\textsf{Fcurv}$ over the prototype types $\textsf{Form1}/\textsf{Form2}$, <code>CurvatureForm</code> over <code>PrincipalBundle</code>/<code>ConnectionForm</code> — and neither file imports the other's curvature definition.</p>
+
+<p>The honesty guards <code>assert_no_sorry</code> certify that all four theorems are fully proved with no placeholders; this module contributes no open problems to the project ledger. What remains for the smooth-manifold layer is genuinely new mathematics rather than re-engineering: instantiating $\textsf{dop}\,\mu$ as the true directional derivative $\partial_\mu$ via Mathlib's <code>ContMDiff</code>, replacing $\mathrm{Fin}\,4$ by the tangent bundle of a four-manifold, and — crucially — proving the two analytic identities the prototype deliberately omits, namely $d \circ d = 0$ and the Bianchi identity $dF + [A,F] = 0$. By fixing the antisymmetry pattern, the curvature signature, and the bracket interface now, this prototype guarantees that the smooth refactor inherits a stable target to honour.</p>
+
+<h2>References</h2>
+<ol>
+<li>S. Kobayashi and K. Nomizu, <em>Foundations of Differential Geometry</em>, Vol. I, Interscience, New York, 1963; Ch. II §5 (the structure equation $F = d\omega + [\omega,\omega]$).</li>
+<li>M. Nakahara, <em>Geometry, Topology and Physics</em>, 2nd ed., Institute of Physics Publishing, Bristol, 2003; §10.3 (local field strength $F^a_{\mu\nu} = \partial_\mu A^a_\nu - \partial_\nu A^a_\mu + f^{abc}A^b_\mu A^c_\nu$).</li>
+<li>PhysProof Yang–Mills Construction Charter, <code>docs/YANG-MILLS-CONSTRUCTION.md</code>, Layer 7 (exterior derivative on $\mathfrak{g}$-valued forms).</li>
+<li>Wikipedia, <em>Exterior derivative</em>, https://en.wikipedia.org/wiki/Exterior_derivative.</li>
+<li>Wikipedia, <em>Yang–Mills theory</em>, https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_theory.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

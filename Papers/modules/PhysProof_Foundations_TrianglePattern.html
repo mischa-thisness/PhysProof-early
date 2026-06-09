@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triangle Pattern — meta-theoretic abstraction (TriangleFamily) — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>The Triangle Pattern: A Meta-Theoretic Abstraction of Convergent Through-Lines in the PhysProof Foundations</h2>
+
+<p>One of the quiet pleasures of building a large formal library is watching the same shape appear in places that were never designed to resemble one another. In the <code>Foundations/</code> subdirectory of PhysProof, four entirely separate formalization efforts — undertaken across sessions 272, 276, 280, and 469, on subjects ranging from Landauer's principle to the holographic entropy bound to constructor-theoretic no-go theorems — each settled, independently, into the same geometric figure: three distinct objects, each carrying its own physical content, all projecting onto a single shared value. We came to call this the <em>Triangle</em>. This paper documents the module <code>PhysProof/Foundations/TrianglePattern.lean</code>, which lifts that recurring figure out of its four incarnations and names it as a first-class mathematical object: the <code>TriangleFamily</code>.</p>
+
+<p>The motivation is at once aesthetic and practical. A physicist reading the four files sees the same diagram drawn four times in four dialects; a Lean engineer sees roughly twelve hundred lines of code that compress, mentally, into one picture. The purpose of <code>TrianglePattern.lean</code> is to make that compression real — to give the picture a type — so that a fifth or sixth Triangle, when it is discovered, can instantiate a structure and inherit a uniform suite of "through-line" theorems instead of re-deriving them by hand. This is meta-theory in the working sense: not philosophy about the library, but a reusable abstraction extracted from it.</p>
+
+<h2>1. What the four families have in common</h2>
+
+<p>It is worth pausing on the four concrete Triangles, because the abstraction is only as honest as its instances. In each case there are three "vertices" — three physically distinct statements or measurements — and one "role," a target value or category that all three vertices share.</p>
+
+<p>The first Triangle (session 272, in <code>InformationThermodynamics/Triangle.lean</code>) is the original coincidence. Landauer's erasure bound, the Szilard engine's extractable work, and the Mandelstam–Tamm quantum speed limit were each formalized as <em>Measurement</em> objects, and all three, after unit conversion, land on the value $k_{\mathrm B} T \ln 2$. In natural units $k_{\mathrm B} = T = 1$ the through-line collapses to $\log 2 \approx 0.693$. That three such different physical quantities should pin the same number looked, at first, like numerology; it became a template.</p>
+
+<p>The second (session 276, <code>Holography/BekensteinBousso.lean</code>) collects three holographic statements — the weak-gravity Bekenstein bound, the covariant Bousso bound, and the Bekenstein–Hawking horizon-saturation ratio — all of which normalize to the dimensionless entropy-per-unit-area constant $1/4$. The third (session 280, <code>Pregeometry/Triangle.lean</code>) gathers three quantum-gravity minimum-quanta: a causal-set element per Planck volume, a spin-network quantum of area, and the loop-quantum-cosmology bounce minimum, all bounded below by $1$ in their natural units. The fourth (session 469, <code>ConstructorTheory/ImpossibilityTriangle.lean</code>) is the odd one out: three constructor-theoretic no-go theorems whose shared "role" is not a number at all but membership in an enumerated type <code>FundamentalImpossibility</code>.</p>
+
+<p>The first three families pin a <em>positive numerical value</em>; the fourth pins <em>type membership</em>. The design achievement of <code>TriangleFamily</code> is that both variants fit a single shape — provided we let the shared role be an arbitrary type rather than committing it to $\mathbb{R}$.</p>
+
+<h2>2. The structure</h2>
+
+<p>The core definition is a universe-polymorphic record. The three vertex types are allowed to live in three <em>independent</em> universes, which — as we shall see — is exactly what makes the deepest question about the structure hard to even state.</p>
+
+<div class="thm-env thm-definition">
+A <strong>Triangle family</strong> consists of three vertex types $V_1 : \mathrm{Type}\,u_1$, $V_2 : \mathrm{Type}\,u_2$, $V_3 : \mathrm{Type}\,u_3$, a role type $R : \mathrm{Type}\,u_4$, three projection functions $\rho_i : V_i \to R$, three canonical witnesses $v_i : V_i$, and a <em>unity</em> proof that the projections of the witnesses coincide:
+$$\rho_1(v_1) = \rho_2(v_2) \quad\wedge\quad \rho_2(v_2) = \rho_3(v_3).$$
+</div>
+
+<p>The diagram this draws is a <em>cospan</em> in the categorical sense: three objects mapping into a common codomain. Where an ordinary cospan in <code>CategoryTheory</code> would be a diagram indexed by a shape category, the <code>TriangleFamily</code> packages a three-legged cospan together with a chosen point in each leg and a proof that the three chosen points agree downstream. The agreement value — the apex of the cospan, in our usage — is what we call the <em>through-line</em>.</p>
+
+<p>Because <code>unity</code> is stated as a transitive chain ($\rho_1 v_1 = \rho_2 v_2$ and $\rho_2 v_2 = \rho_3 v_3$) rather than as three separate equalities, the structure is minimal: two conjuncts suffice to force all three projections together. From them the module extracts a single canonical value.</p>
+
+<div class="thm-env thm-definition">
+The <strong>common role</strong> of a Triangle family $T$ is $\operatorname{commonRole}(T) := \rho_1(v_1)$, the projection of the first witness.
+</div>
+
+<p>The choice of $\rho_1 v_1$ as <em>the</em> representative is arbitrary up to <code>unity</code>, and the module immediately discharges the three reconciling lemmas that make the choice harmless.</p>
+
+<div class="thm-env thm-lemma">
+For every Triangle family $T$, all three projections agree with the common role:
+$$\rho_1(v_1) = \operatorname{commonRole}(T),\quad \rho_2(v_2) = \operatorname{commonRole}(T),\quad \rho_3(v_3) = \operatorname{commonRole}(T).$$
+</div>
+
+<div class="thm-proof">
+The first equality is definitional, since $\operatorname{commonRole}(T)$ is <em>defined</em> to be $\rho_1(v_1)$; in Lean it is <code>rfl</code>. The second is the symmetric form of the first conjunct of <code>unity</code>, $\rho_2 v_2 = \rho_1 v_1$. The third unfolds $\operatorname{commonRole}$ back to $\rho_1 v_1$ and rewrites along both conjuncts of <code>unity</code>: $\rho_3 v_3 = \rho_2 v_2 = \rho_1 v_1$. The three are bundled into the single proposition <code>all_projections_eq_commonRole</code>, so that one case-split on the through-line yields all three equalities at once.
+</div>
+
+<p>All three lemmas are tagged <code>@[simp]</code>, which is the practical point of the abstraction: any downstream proof working with a <code>TriangleFamily</code> can rewrite a projection to the common value automatically, without re-proving the through-line in that family's native vocabulary.</p>
+
+<h2>3. The instances, and an honest discipline about them</h2>
+
+<p>The module ships a pedagogical instance and three physics-flavored ones. The pedagogical example, <code>exampleSumTriangle</code>, takes all three vertex types to be $\mathbb{N}\times\mathbb{N}$, all three projections to be addition, and the three witnesses $(1,5)$, $(2,4)$, $(3,3)$, whose components all sum to $6$. Its common role is therefore $6$, verified by <code>rfl</code>. It introduces no cross-file dependency and exists purely to exhibit the shape.</p>
+
+<p>The three physics instances — <code>infoThermoFamilyAbstract</code>, <code>holographicFamilyAbstract</code>, and <code>pregeometricFamilyAbstractAtMin</code> — deserve a careful word, because the way they are built encodes a methodological decision that is easy to get wrong.</p>
+
+<p>Each of these takes all three vertex types to be <code>Unit</code>, the role to be $\mathbb{R}$, and the three projections to be constant functions returning, respectively, $\log 2$, $1/4$, and $1$. They are deliberately <em>not</em> built by importing the real Triangle files. The reason is a dependency-direction argument. The genuine session-272 information-thermodynamic Triangle carries <code>Measurement</code> fields whose projection into $\mathbb{R}$ runs through the Validation file's full apparatus — units, error bars, rational normalization against $k_{\mathrm B}T\ln 2$. To import all of that into <code>TrianglePattern.lean</code> would invert the intended dependency graph: the meta-structure would become <em>downstream</em> of the four families it is supposed to sit <em>upstream</em> of. That inversion defeats the entire purpose of having a standalone abstraction.</p>
+
+<p>So the abstract instances capture the <em>bare structural claim</em> each real Triangle makes — "there exist three vertices projecting into $\mathbb{R}$ at this value" — as a self-contained witness, leaving the Validation-anchored renderings to a future <code>TrianglePatternInstances.lean</code> that may import the four families. This is the right division of labor: the abstraction states the shape; the instance file, when written, certifies that the real physics realizes it.</p>
+
+<p>Two honesty caveats are recorded in the source and should be repeated here. First, the pregeometric Triangle's real through-line is an <em>inequality</em>, $\rho_i(v_i) \ge 1$, but <code>unity</code> demands <em>equality</em>; so <code>pregeometricFamilyAbstractAtMin</code> captures only the degenerate equality-at-the-lower-bound case $\rho_i(v_i) = 1$. The full inequality variant would require generalizing <code>unity</code> from a single target value to a predicate $R \to \mathrm{Prop}$, which remains open structural work. Second, the constructor-impossibility Triangle's type-membership through-line cannot be expressed with $R = \mathbb{R}$ at all and is out of scope for the present instances. Naming these gaps explicitly is what keeps the abstraction trustworthy: it admits exactly what it does not yet cover.</p>
+
+<h2>4. The abstraction discriminates: distinct through-lines</h2>
+
+<p>An abstraction that collapsed every family to the same object would be useless. The module proves that the three numerical instances are genuinely distinguished by their through-lines, even though they share the role type $\mathbb{R}$ and even though all three have identical vertex types (<code>Unit</code>).</p>
+
+<div class="thm-env thm-theorem">
+The three abstract through-lines are pairwise distinct:
+$$\log 2 \ne \tfrac14,\qquad \log 2 \ne 1,\qquad \tfrac14 \ne 1.$$
+</div>
+
+<div class="thm-proof">
+The third inequality, $1/4 \ne 1$, is settled by <code>norm_num</code>. For the first two we invoke the Mathlib bounds on $\log 2$ from <code>Analysis.Complex.ExponentialBounds</code>. The bound <code>Real.log_two_gt_d9</code> gives $0.6931471803 < \log 2$; assuming $\log 2 = 1/4 = 0.25$ contradicts this by <code>linarith</code>, establishing $\log 2 \ne 1/4$. The bound <code>Real.log_two_lt_d9</code> gives $\log 2 < 0.6931471808$; assuming $\log 2 = 1$ contradicts it, again by <code>linarith</code>, establishing $\log 2 \ne 1$.
+</div>
+
+<p>The conceptual payoff is that <code>TriangleFamily</code> separates families by their <em>through-line value at a fixed role type</em>, not merely by their vertex types — which here are identical and therefore carry no distinguishing information. The discriminating power lives in the apex of the cospan, exactly where physics put it.</p>
+
+<h2>5. The uniqueness question, and a correction made in earnest</h2>
+
+<p>The aspiration that gave this module its dashboard label (ST-B5 of the OTS H1 horizon) was a uniqueness statement: <em>given a fixed role type $R$ and a fixed target value, the Triangle families realizing that target are unique up to permutation of the three vertex indices.</em> This is the categorical content one wants — that the four families are not four unrelated coincidences but four presentations of one universal cospan.</p>
+
+<p>The history of this slot is instructive, and the module is candid about it. Through session 498 the file carried a theorem named <code>triangleFamily_isomorphic_via_role_unconditional</code> whose conclusion was $\exists\,\sigma : \mathrm{Equiv}(\mathrm{Fin}\,3,\mathrm{Fin}\,3),\ \mathrm{True}$, with a <code>sorry</code> standing in for the proof. That conclusion is <em>vacuous</em>: the pair $\langle \mathrm{Equiv.refl},\ \mathrm{trivial}\rangle$ inhabits it immediately. The <code>sorry</code> was therefore masking a statement with no content — and worse, any later "closure" of that <code>sorry</code> would have been recorded by the library's bookkeeping as a genuine theorem while in fact proving nothing. Under the project's core principle forbidding $\exists x,\ \mathrm{True}$ weakenings, session 573 removed the vacuous placeholder entirely and replaced it with the strongest fact that <em>is</em> honestly statable over the structure as it stands.</p>
+
+<div class="thm-env thm-theorem">
+Let $R$ be a role type and $\mathrm{target} : R$. If two Triangle families $T_1, T_2$ each have role type $R$ and each pin the through-line value $\mathrm{target}$ — that is, $\operatorname{commonRole}(T_1)$ and $\operatorname{commonRole}(T_2)$ are each heterogeneously equal to $\mathrm{target}$ — then their common roles agree:
+$$\operatorname{commonRole}(T_1) \;\overset{\mathrm{HEq}}{=}\; \operatorname{commonRole}(T_2).$$
+</div>
+
+<div class="thm-proof">
+This is transitivity of heterogeneous equality. From the hypotheses $\operatorname{commonRole}(T_1) \overset{\mathrm{HEq}}{=} \mathrm{target}$ and $\operatorname{commonRole}(T_2) \overset{\mathrm{HEq}}{=} \mathrm{target}$, compose the first with the symmetric form of the second: <code>ht₁.trans ht₂.symm</code>. The heterogeneity is essential — each $\operatorname{commonRole}(T_i)$ lives in its own field type $T_i.\mathrm{Role}$ before the identification $T_i.\mathrm{Role} = R$ is used, so the equality cannot be stated homogeneously without first transporting along that identification.
+</div>
+
+<p>This is exactly the value-level content of "two families agree on their shared role." It is modest, but it is true, and stating it cost nothing in honesty — which is the whole point of the correction.</p>
+
+<p>Why does the full uniqueness statement resist formalization here? The obstruction is structural and worth stating precisely, because it tells us what infrastructure a future proof needs.</p>
+
+<div class="thm-open-problem" data-difficulty="hard"><span class="difficulty-badge">hard</span>
+<p><strong>Open Problem (vertex-permutation uniqueness of Triangle families).</strong> Formulate and prove, over a category-theoretic refinement of <code>TriangleFamily</code>, the statement: two Triangle families with the same role type $R$ and the same through-line value are isomorphic up to a permutation $\sigma \in \mathrm{Sym}(3)$ of the vertex indices.</p>
+<p><strong>Why it is not cleanly statable as written.</strong> Two independent obstructions block a faithful Lean statement over the current universe-polymorphic record. First, the three vertex types $V_1 : \mathrm{Type}\,u_1$, $V_2 : \mathrm{Type}\,u_2$, $V_3 : \mathrm{Type}\,u_3$ inhabit three <em>independent</em> universes, so one cannot form a $\mathrm{Fin}\,3$-indexed vector of vertex types to permute — there is no common universe in which "the $i$-th vertex type" is a well-typed function of $i$. Second, <code>unity</code> collapses the three projection <em>values</em> to a single <code>commonRole</code>, which makes any permutation of the vertices <em>value-level decorative</em>: the data that a permutation would act on has already been quotiented away by the through-line.</p>
+<p><strong>Known approach.</strong> The natural home for the statement is the theory of cospans, <code>CategoryTheory.Limits</code> — a <code>TriangleFamily</code> is a pointed three-legged cospan, and "uniqueness up to permutation" is a claim about the symmetry group acting on the diagram category. Embedding the four families as objects of a cospan category, with morphisms induced by the projections, would let the permutation act on a genuine indexing object rather than on three universe-disjoint types. None of the four current families depend on <code>CategoryTheory</code>, so this is deferred infrastructure rather than a missing lemma. See <code>docs/TRIANGLE-PATTERN.md</code> §"Open questions" #4.</p>
+<p><strong>Difficulty.</strong> Hard — not because the mathematics is deep, but because a faithful statement requires re-founding the abstraction on categorical machinery, after which the proof itself is expected to be routine. The hard part is getting the definitions right.</p>
+</div>
+
+<h2>6. Significance</h2>
+
+<p>What does a meta-structure buy a physics library? Three things. It makes a recurring informal pattern <em>type-explicit</em>, so the recognition "this is another Triangle" becomes the act of writing an instance rather than a marginal note. It supplies a <em>uniform theorem suite</em> — the three <code>commonRole</code> reconciliation lemmas and the distinctness theorem — that every instance inherits for free, sparing each new family the re-derivation of its through-line bookkeeping. And, through the disciplined history of its central slot, it stands as a small case study in formal honesty: a vacuous existential masking a <code>sorry</code> was caught, named for what it was, and replaced by a true value-level fact, with the genuinely hard uniqueness question demoted from a fake theorem to an honest open problem. The Triangle began life as a suspected coincidence at $k_{\mathrm B}T\ln 2$; it has become a template whose shape — three legs into one apex — is now, in Lean, a thing one can hold.</p>
+
+<h2>References</h2>
+<ol>
+<li>S. Mac Lane, <em>Categories for the Working Mathematician</em>, Springer, Ch. III (cospans and limits). <a href="https://link.springer.com/book/10.1007/978-1-4757-4721-8">link.springer.com/book/10.1007/978-1-4757-4721-8</a></li>
+<li>D. Deutsch, <em>Constructor Theory</em>, 2013. <a href="https://arxiv.org/abs/1210.7439">arXiv:1210.7439</a></li>
+<li><em>Cospan</em> (categorical preliminaries), Wikipedia. <a href="https://en.wikipedia.org/wiki/Cospan">en.wikipedia.org/wiki/Cospan</a></li>
+<li><code>docs/TRIANGLE-PATTERN.md</code>, PhysProof project memo (session 469); CLAUDE.md §"Emerging shape — three Triangle families across the Foundations subdirectory."</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

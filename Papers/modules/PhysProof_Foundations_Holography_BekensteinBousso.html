@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bekenstein-Bousso Holographic Triangle — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>The Bekenstein–Bousso Holographic Triangle: Three Regimes of the Entropy Bound as a Single Type-Level Structure</h2>
+
+<p>Of all the surprises that quantum gravity has produced, none is more disorienting to ordinary physical intuition than the holographic principle. We are accustomed to thinking that the amount of stuff — energy, particles, information — that can be packed into a region grows with its volume. Double the linear size of a box and you expect roughly eight times the capacity. The holographic entropy bounds say this is false at the deepest level. The maximum entropy, and therefore the maximum number of distinguishable quantum states, that can be supported inside a region is controlled not by the volume but by the <em>area</em> of the region's boundary, measured in units of the Planck area $\ell_P^2 = G\hbar/c^3$. A black hole — the densest object that gravity permits — is the extremal witness of this fact: its entropy lives on its horizon, scaling as $A/4$ in natural units, and any attempt to cram more entropy into the same region would force gravitational collapse to a larger horizon.</p>
+
+<p>This module does not attempt to derive the holographic principle from a microscopic theory of quantum gravity — that remains one of the great open problems of theoretical physics, far beyond the present scaffolding. Instead it does something more modest and entirely honest: it organizes three historically distinct, empirically anchored formulations of the bound into a single Lean structure, making visible the geometric constant $1/4$ that runs through all of them. The three formulations are Bekenstein's 1973 weak-gravity bound $S \le 2\pi R E$, the Bekenstein–Hawking exact horizon entropy $S_{\mathrm{BH}} = A/4$, and Bousso's 1999 covariant light-sheet bound $S(L) \le A(B)/(4G\hbar)$. A fourth, dynamical vertex — the GW150914 black-hole merger — promotes the triangle to a tetrahedron. Each vertex is a real measurement carried in PhysProof's validation files; the structural theorems below check that those measurements are mutually consistent and that they share the constant they are supposed to share.</p>
+
+<h2>The Three Static Regimes</h2>
+
+<p>The historical arc of the holographic bound is a story of progressive generalization, each step extending the domain of validity while preserving the same numerical heart.</p>
+
+<p><strong>Bekenstein (1973), weak gravity.</strong> Bekenstein's original argument was a thought experiment in thermodynamics. Lower a body of energy $E$ and radius $R$ into a black hole. If the body carried entropy $S$, that entropy disappears from the exterior universe; the generalized second law can only be saved if the black hole's own entropy rises by at least as much. Tracking the horizon-area increase as the body crosses the horizon yields the inequality</p>
+
+$$ S \le 2\pi R E \qquad (\hbar = c = k_B = 1), $$
+
+<p>valid for weakly self-gravitating systems in asymptotically flat spacetime. For a Schwarzschild black hole itself, where $R = 2M$ and $E = M$, the right-hand side becomes $2\pi(2M)(M) = 4\pi M^2$, exactly the Bekenstein–Hawking entropy — the bound is saturated. This is why an astrophysical black-hole mass measurement is a legitimate witness of the Bekenstein vertex: the Event Horizon Telescope masses for Sgr A* ($4.15\times10^6\,M_\odot$) and M87* ($6.5\times10^9\,M_\odot$) pin down horizons that sit precisely on the bound.</p>
+
+<p><strong>Horizon saturation (Bekenstein–Hawking, 1975).</strong> Bekenstein's proposal that a black hole carries entropy proportional to its area was conjectural until Hawking's calculation of particle creation in a black-hole background fixed the constant of proportionality. Hawking showed that a black hole radiates thermally at temperature $T = \kappa/2\pi$, where $\kappa$ is the surface gravity, and the first law of black-hole mechanics then forces</p>
+
+$$ S_{\mathrm{BH}} = \frac{A}{4G\hbar}. $$
+
+<p>This is the unique configuration where the inequality becomes an exact equality. In the formalization, the witness is the dimensionless saturation ratio $S_{\mathrm{BH}}/(A/4) = 1$, which serves as the pivot connecting the weak-gravity and covariant vertices: it is the point at which all regimes agree numerically.</p>
+
+<p><strong>Bousso (1999), covariant.</strong> The Bekenstein bound, and its naive "spacelike" cousin $S \le A/4$ for the entropy contained in a region, both fail in dynamical and cosmological settings — for instance inside a collapsing star, or across a cosmological horizon, where one can construct regions whose enclosed entropy exceeds the boundary area. Bousso's covariant entropy conjecture repairs this by replacing the spatial region with a <em>light-sheet</em>: a null hypersurface $L$ generated by light rays emanating orthogonally from a codimension-two surface $B$ of area $A(B)$, in a direction of non-positive expansion (the rays are converging, not diverging). The conjecture states</p>
+
+$$ S(L) \le \frac{A(B)}{4G\hbar}, $$
+
+<p>where $S(L)$ is the entropy crossing the light-sheet. The non-positive-expansion condition is exactly what fails for the naive spacelike bound in expanding cosmologies, and selecting light-sheets rather than spatial slices is what makes the bound covariant and universally applicable. Flanagan, Marolf, and Wald (2000) proved the conjecture under the null energy condition together with a phenomenological entropy-flux bound. The empirical witness here is striking in scale: Egan and Lineweaver's 2010 entropy census of the observable universe gives $S \approx 3.1\times10^{104}\,k_B$, dominated by supermassive black holes, sitting some eighteen orders of magnitude below the cosmic-event-horizon Bousso ceiling of $\approx 2.6\times10^{122}\,k_B$.</p>
+
+<h2>Formalization as a Type-Level Triangle</h2>
+
+<p>The design choice of this module is to refuse to overclaim. The three regimes are <em>not</em> reducible to a single theorem — they are distinct physical statements with different domains of validity. What they share is a constant, and constants are exactly the kind of thing one can witness structurally in a dependently typed proof assistant. The pattern deliberately mirrors the earlier <code>InformationThermodynamicsTriangle</code>, which witnessed the Landauer quantity $kT\ln 2$ as the fixed point shared by the Landauer, Szilard, and Margolus–Levitin bounds.</p>
+
+<div class="thm-env thm-definition">
+<strong>Bekenstein–Bousso triangle.</strong> The structure <code>BekensteinBoussoTriangle</code> carries three fields, each of type <code>Measurement</code>, drawn from existing validation files: <code>bekenstein_side</code> (a weak-gravity witness), <code>bousso_side</code> (a covariant witness), and <code>saturation_side</code> (a horizon-saturation witness). The canonical instance binds these to the M87* EHT mass, the Egan–Lineweaver universe-entropy $\log_{10}$, and the Schwarzschild Bousso saturation ratio respectively.
+</div>
+
+<p>The accessor lemmas — <code>canonicalBekensteinBoussoTriangle_bekenstein</code> and its two siblings — are proved by <code>rfl</code>, recording that the canonical triangle's projections are definitionally the intended measurements. These are not deep, but they are the contract that downstream files rely on: any theorem proved about <code>m87_mass</code> applies verbatim to the Bekenstein side of the canonical triangle.</p>
+
+<p>The substantive structural content is the consistency of the three vertices.</p>
+
+<div class="thm-env thm-theorem">
+<strong>Saturation identity.</strong> The saturation side of the canonical triangle has value exactly $1$:
+$$ \big(\texttt{canonicalBekensteinBoussoTriangle.saturation\_side.value}\big) = 1. $$
+This is the Lean rendering of $S_{\mathrm{BH}}/(A/4) = 1$ — the horizon configuration in which the weak-gravity bound and the covariant bound coincide on the same geometric constant.
+</div>
+
+<div class="thm-proof">
+By definition unfolding. Reducing <code>canonicalBekensteinBoussoTriangle</code> to its <code>saturation_side</code> field exposes <code>schwarzschild_bousso_saturation_ratio</code>, whose stored value is the rational $1$; <code>simp</code> closes the goal. The proof is a one-line <code>simp</code> precisely because the physical content — that the Schwarzschild horizon saturates the bound exactly — was established upstream in the derivation of the saturation ratio, not re-litigated here.
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>Bousso consistency.</strong> The universe-entropy witness sits strictly below the cosmic-horizon Bousso bound even after accounting for uncertainties:
+$$ v_{\mathrm{Bousso}} + \delta_{\mathrm{Bousso}} \;<\; v_{\mathrm{bound}} - \delta_{\mathrm{bound}}, $$
+where $v,\delta$ denote the value and uncertainty of the respective $\log_{10}$ measurements.
+</div>
+
+<div class="thm-proof">
+After unfolding <code>universe_entropy_egan_lineweaver_log10</code> and <code>cosmic_horizon_bousso_bound_log10</code>, the inequality reduces to a comparison of explicit rationals: roughly $104.5 + \delta < 122.4 - \delta$, an enormous eighteen-decade margin. <code>norm_num</code> discharges the arithmetic. This is the formal counterpart of the physical statement that the actual entropy budget of the cosmos is checked against, and comfortably respects, the holographic ceiling.
+</div>
+
+<p>Two further sanity theorems — <code>canonicalTriangle_bekenstein_positive</code> and <code>bekenstein_bousso_triangle_all_nonneg</code> — record that the witnesses are non-degenerate (black-hole masses, entropy logarithms, and saturation ratios are all non-negative, and the Bekenstein side is strictly positive). These guard against a triangle that is "technically valid" but witnessed by a vacuous or zero measurement.</p>
+
+<p>An unusually candid theorem in this module is the dimensional-types witness.</p>
+
+<div class="thm-env thm-theorem">
+<strong>Dimensional types of the three sides.</strong> The Bekenstein side carries <code>Dimension.mass_</code>; the Bousso and saturation sides are both <code>Dimension.dimensionless</code>.
+</div>
+
+<p>This is recorded rather than forced. Unlike the information-thermodynamic triangle, whose three sides were all dimensionless, the holographic triangle genuinely mixes a dimensional quantity (a black-hole mass, in units of $10^9\,M_\odot$) with two dimensionless quantities (a $\log_{10}$ entropy and a ratio). The honest thing to do in a formal library is to certify the heterogeneity as a fact, not to launder it through a normalization that pretends the sides are of the same type. The theorem's proof is three <code>rfl</code>s.</p>
+
+<h2>From Triangle to Tetrahedron: the Dynamical Vertex</h2>
+
+<p>Every vertex above describes a <em>static</em> configuration: each inequality holds on a fixed spacetime with no time evolution. This leaves a physically distinct question untouched — does the bound survive when a black hole is <em>formed</em> through a violent, fully dynamical process rather than written down as an idealized stationary solution? The first direct observational answer came from the GW150914 gravitational-wave event (LIGO–Virgo, 2016): two black holes of $36\,M_\odot$ and $29\,M_\odot$ merged into a single $62.2\,M_\odot$ remnant, whose final horizon is fixed by the merger dynamics and nonetheless obeys $S_{\mathrm{BH}} = A/4$.</p>
+
+<div class="thm-env thm-definition">
+<strong>Bekenstein–Bousso tetrahedron.</strong> The structure <code>BekensteinBoussoTetrahedron</code> extends <code>BekensteinBoussoTriangle</code> with a fourth field <code>dynamic_formation_side : Measurement</code>, canonically bound to <code>gw150914_final_mass</code>. The three inherited vertices cover the static regimes; the new vertex covers black-hole formation through matter dynamics. The constant $1/4$ remains the through-line on all four.
+</div>
+
+<p>Because the tetrahedron <em>extends</em> the triangle, Lean's structure-inheritance gives a projection <code>toBekensteinBoussoTriangle</code> for free, and the theorem <code>canonicalTetrahedron_toTriangle</code> certifies (by <code>rfl</code>) that dropping the dynamical vertex from the canonical tetrahedron returns exactly the canonical triangle. This is the structural meaning of "the tetrahedron contains the triangle": every static-regime theorem lifts automatically to the static face.</p>
+
+<p>The dynamical vertex is then subjected to the same non-degeneracy discipline. <code>canonicalTetrahedron_dynamic_positive</code> certifies the remnant has positive mass; <code>canonicalTetrahedron_dynamic_exceeds_secondary</code> and <code>canonicalTetrahedron_dynamic_exceeds_primary</code> certify $62.2 > 29$ and $62.2 > 36$ respectively.</p>
+
+<div class="thm-env thm-lemma">
+<strong>Final horizon exceeds either progenitor.</strong> The GW150914 remnant mass strictly exceeds both initial black-hole masses.
+</div>
+
+<div class="thm-proof">
+Unfolding the canonical tetrahedron's <code>dynamic_formation_side</code> to <code>gw150914_final_mass</code> and comparing against <code>gw150914_secondary_initial_mass</code> and <code>gw150914_primary_initial_mass</code>, the goals become $62.2 > 29$ and $62.2 > 36$, both closed by <code>norm_num</code>. Physically this is a minimal, observationally grounded instance of Hawking's area theorem — the total horizon area cannot decrease in a classical merger, so the final horizon is larger than either initial horizon. The full area theorem is formalized separately at <code>Foundations/Holography/AreaTheorem.lean</code>; here only the merger-product inequality is asserted, exactly as much as the data supports.
+</div>
+
+<p>The aggregate theorem <code>bekenstein_bousso_tetrahedron_all_positive</code> bundles strict positivity of all four vertices, and the module closes by enumerating the four triangular faces of the tetrahedron as explicit <code>BekensteinBoussoTriangle</code> instances: the original static face, plus three faces each pairing the dynamical vertex with two of the static regimes (<code>face_bekenstein_saturation_dynamic</code>, <code>face_bekenstein_bousso_dynamic</code>, <code>face_saturation_bousso_dynamic</code>). The theorem <code>face_static_triangle_eq</code> confirms by <code>rfl</code> that Face 1 is the canonical static triangle.</p>
+
+<h2>Status and Honest Scope</h2>
+
+<p>The module's formalization status is clean: zero <code>sorry</code> placeholders and zero open declarations. There is nothing to render as an Open Problem here, and that cleanliness is itself a statement about what the file does and does not claim. The content is <em>structural</em> rather than a hard analytic theorem. Every proof is a <code>rfl</code>, a one-line <code>simp</code>, or a <code>norm_num</code> arithmetic check, because the heavy physical lifting — Bekenstein's thermodynamic argument, Hawking's particle-creation calculation, Bousso's light-sheet construction, the Flanagan–Marolf–Wald proof, and the LIGO parameter estimation — happened in the literature and, where formalized, in the upstream validation and area-theorem files.</p>
+
+<p>What this paper certifies, then, is precisely this: that PhysProof's three (now four) independent measurements of holographic-bound phenomena are mutually consistent, non-degenerate, and organized around the single geometric constant $1/4$, and that the cosmic entropy budget genuinely respects the Bousso ceiling with eighteen decades to spare. What it does not do — and does not pretend to do — is derive the holographic principle from a microscopic quantum-gravitational counting of states. That derivation, which for special black holes is supplied by string-theoretic state counting and in general remains conjectural, is the true frontier toward which the broader project, including its eventual contact with the Yang–Mills mass gap, is aimed. This module establishes <code>Foundations/Holography</code> as the home directory for that arc and fixes the structural template — triangle, tetrahedron, face decomposition — that future holographic modules (Casini–Huerta, Ryu–Takayanagi, Holevo) will follow.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>Bekenstein, J. D. "Black holes and entropy." <em>Phys. Rev. D</em> <strong>7</strong>, 2333–2346 (1973). doi:10.1103/PhysRevD.7.2333.</li>
+<li>Hawking, S. W. "Particle creation by black holes." <em>Comm. Math. Phys.</em> <strong>43</strong>, 199–220 (1975). doi:10.1007/BF02345020.</li>
+<li>Bousso, R. "A covariant entropy conjecture." <em>JHEP</em> <strong>9907</strong>, 004 (1999). arXiv:hep-th/9905177. doi:10.1088/1126-6708/1999/07/004.</li>
+<li>Egan, C. A. &amp; Lineweaver, C. H. "A larger estimate of the entropy of the universe." <em>ApJ</em> <strong>710</strong>, 1825–1834 (2010). arXiv:0909.3983. doi:10.1088/0004-637X/710/2/1825.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hawking Area Theorem — GW250114 witness (LIGO 2025) — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>The Hawking Area Theorem as Measured Arithmetic: A Machine-Checked GW250114 Witness</h2>
+
+<p>On the morning of January 14, 2025, the twin LIGO interferometers at Hanford and Livingston recorded the cleanest gravitational-wave signal in the history of the field. The event, catalogued GW250114, arrived with a network matched-filter signal-to-noise ratio near $80$ — more than double the loudest previous binary-black-hole detection and roughly seven times the SNR of GW150914, the 2015 discovery that opened the gravitational-wave era. At such fidelity the waveform ceases to be a faint statistical excess buried in detector noise and becomes, in a meaningful sense, a recording: one can watch two black holes spiral together, merge into a single distorted remnant, and ring down to a quiescent Kerr black hole, reading the physics off the strain almost as one reads a seismogram. This module formalizes one specific, fifty-year-old prediction that GW250114 confirmed with unprecedented directness — that the total area of black-hole event horizons can never decrease.</p>
+
+<p>The prediction is Hawking's 1971 area theorem. In its physical content it asserts that the surface area swept out by all event horizons in a classical spacetime obeying the null energy condition is a non-decreasing function of time. The theorem is a global, topological statement about the causal structure of spacetime, proved by an argument about the focusing of null geodesic congruences via the Raychaudhuri equation: if any patch of horizon area were ever to shrink, the generators of the horizon would have to converge and cross, contradicting the very definition of the event horizon as the boundary of the causal past of future null infinity. The most dramatic corollary is the one tested here. When two black holes of horizon areas $A_1$ and $A_2$ coalesce into a single remnant of area $A_f$, the theorem forbids the merger from destroying horizon area:</p>
+
+$$ A_f \;\ge\; A_1 + A_2 \;=:\; A_{\text{initial}}. $$
+
+<p>Because the Bekenstein–Hawking entropy of a black hole is $S_{\text{BH}} = A / (4\,\ell_P^2)$, with $\ell_P$ the Planck length, the area theorem is also the classical, general-relativistic seed of the generalized second law of thermodynamics and of the holographic principle: horizon area is entropy, and entropy does not spontaneously decrease. A measured floor on $A_f / A_{\text{initial}}$ is therefore simultaneously a measured floor on the holographic entropy bound. Within PhysProof this places the GW250114 witness directly upstream of the holographic Triangle family, supplying a second empirical vertex grounded in measured astrophysics rather than in derivation alone.</p>
+
+<p>What makes GW250114 unusually well suited to this test is the <em>directness</em> of its reduction. The LIGO–Virgo–KAGRA collaboration was able, for the first time at high credibility, to extract horizon areas before and after the merger — not masses to be squared and combined, but the areas themselves — from the inspiral and ringdown portions of the signal. The pre-merger total horizon area came out near $240{,}000\ \mathrm{km}^2$ (about the land area of Oregon); the post-merger remnant horizon area near $400{,}000\ \mathrm{km}^2$ (about the area of California). The increase of roughly $67\%$ is exactly the monotonicity Hawking proved, now read off a recording. In the same event the collaboration performed the first confident black-hole spectroscopy, isolating two independent quasinormal-mode frequencies in the ringdown, both consistent with the Kerr $(\text{mass}, \text{spin})$ prediction — an independent confirmation that the remnant is the Kerr black hole the area theorem assumes.</p>
+
+<h2>What this module does — and does not — certify</h2>
+
+<p>It is essential to be precise about the epistemic content of the formalization, because the file is honest about its own depth. This module does <em>not</em> derive the area theorem from the Einstein equations, the Raychaudhuri equation, or the null energy condition. None of the underlying differential geometry — null geodesic congruences, expansion scalars, the global causal-structure machinery of Hawking and Ellis — appears here. Instead, following the holographic-witness pattern already established for GW150914 in <code>Foundations/Holography/AreaTheorem.lean</code>, the module treats the area theorem as an <em>empirically anchored arithmetic claim</em>. It records the two measured areas as <code>Measurement</code> values and certifies, by machine-checked proof, that those particular numbers obey the theorem's directional bound.</p>
+
+<p>This is a genuine and useful thing to formalize. It is the formal analogue of a consistency check: given that the area theorem predicts $A_f \ge A_{\text{initial}}$, and given that GW250114 measured $A_{\text{initial}} \approx 240{,}000\ \mathrm{km}^2$ and $A_f \approx 400{,}000\ \mathrm{km}^2$, the data are in the region the theorem allows, with substantial margin. The module carries <strong>zero</strong> <code>sorry</code> placeholders and introduces zero new axioms: every declaration is fully proved. The honest gap is therefore one of depth, not of soundness. What is certified is a verified consistency between measured areas and a directional bound — not a reconstruction of why that bound must hold. We flag this explicitly rather than overstating the result, in keeping with the distinction the file itself draws between its operational content and the deeper geometric theorem.</p>
+
+<h2>The measured inputs</h2>
+
+<p>The two empirical quantities enter through <code>Measurement</code> records housed in the canonical home of LIGO–Virgo data, <code>Validation/CosmologyGravity/GravitationalWaveTest.lean</code>, and imported here. Each carries a central value, an uncertainty, and a physical dimension.</p>
+
+<div class="thm-env thm-definition">
+The GW250114 horizon-area measurements are the pair of <code>Measurement</code> records
+$$ A_{\text{initial}} = 240{,}000 \pm 12{,}000\ \mathrm{km}^2, \qquad A_f = 400{,}000 \pm 20{,}000\ \mathrm{km}^2, $$
+both assigned <code>Dimension.area</code> (physical dimension length$^2$), recording respectively the pre-merger total event-horizon area and the post-merger remnant event-horizon area extracted from GW250114 (LIGO–Virgo–KAGRA, arXiv:2509.08054).
+</div>
+
+<p>Two elementary value theorems pin down the central values for use downstream. They unfold the <code>Measurement</code> records and read off the literal:</p>
+
+<div class="thm-env thm-lemma">
+The central values satisfy $A_{\text{initial}}.\text{value} = 240000$ and $A_f.\text{value} = 400000$ as real numbers.
+</div>
+
+<div class="thm-proof">
+Each statement is the definitional unfolding of the corresponding <code>Measurement</code> record's <code>value</code> field. In Lean both close by <code>simp</code> on the definition (<code>gw250114_initial_total_area</code>, respectively <code>gw250114_final_area</code>), which reduces the projection to its stored rational literal and casts it into $\mathbb{R}$.
+</div>
+
+<h2>The area-theorem inequality</h2>
+
+<p>The central result of the module is the directional bound itself. In the GW150914 witness the comparison was made in mass-squared form — the remnant mass squared $62.2^2 = 3868.84$ against the sum of progenitor masses squared $36^2 + 29^2 = 2137$ — because the horizon area of a Kerr black hole scales with $M^2$ and the 2015 reduction reported masses, not areas. GW250114's improved sensitivity allowed a more direct reduction, so the witness here compares areas directly.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Hawking area theorem, GW250114 central-value witness.)</strong> The measured post-merger remnant horizon area strictly exceeds the measured pre-merger total horizon area:
+$$ A_{\text{initial}}.\text{value} \;<\; A_f.\text{value}, \qquad \text{i.e.} \qquad 240{,}000\ \mathrm{km}^2 \;<\; 400{,}000\ \mathrm{km}^2. $$
+</div>
+
+<div class="thm-proof">
+After unfolding both <code>Measurement</code> records by <code>simp only</code> and casting the stored rational literals into $\mathbb{R}$ with <code>push_cast</code>, the goal is the numerical inequality $240000 < 400000$, which <code>norm_num</code> discharges by direct evaluation. No appeal to the geometry of the merger is made; the proof certifies only that the two recorded numbers stand in the order the theorem requires.
+</div>
+
+<p>The same content can be sharpened into the dimensionless ratio form, which is the way the area theorem is most naturally stated as a monotonicity statement and the form in which the empirical headline — a $67\%$ increase — is most legible.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Area ratio strictly above unity.)</strong> The ratio of the measured areas exceeds one:
+$$ 1 \;<\; \frac{A_f.\text{value}}{A_{\text{initial}}.\text{value}} \;=\; \frac{400000}{240000} \;=\; \frac{5}{3} \;\approx\; 1.667. $$
+</div>
+
+<div class="thm-proof">
+First establish strict positivity of the denominator: unfolding $A_{\text{initial}}$, <code>push_cast</code> and <code>norm_num</code> give $0 < 240000$. With the denominator positive, the inequality $1 < A_f.\text{value} / A_{\text{initial}}.\text{value}$ is equivalent, by <code>lt_div_iff₀</code>, to $A_{\text{initial}}.\text{value} < A_f.\text{value} \cdot 1$, which is exactly the previous theorem after the trivial multiplication; <code>linarith</code> closes it using the established strict inequality. The witness value $5/3$ records that the data sit comfortably above the equality threshold rather than marginally so.
+</div>
+
+<h2>The structural witness</h2>
+
+<p>To expose the area-theorem content at the level of Lean's type system — so that downstream modules can refer to "the GW250114 witness" as a single object rather than to two loose measurements — the module bundles the inputs into a small record and proves that the canonical instance satisfies the theorem.</p>
+
+<div class="thm-env thm-definition">
+A <code>HawkingAreaWitnessGW250114</code> is a two-<code>Measurement</code> tuple with fields <code>initial</code> and <code>final</code>. The canonical instance <code>canonicalHawkingAreaWitnessGW250114</code> sets <code>initial := </code>$A_{\text{initial}}$ and <code>final := </code>$A_f$.
+</div>
+
+<div class="thm-env thm-lemma">
+<strong>(Canonical witness verified.)</strong> The canonical witness satisfies the area theorem: $\text{initial.value} < \text{final.value}$.
+</div>
+
+<div class="thm-proof">
+Unfolding the canonical instance by <code>simp only</code> replaces the structure projections with the two underlying measurements, reducing the goal to the central-value theorem above, which is then applied directly (<code>exact gw250114_final_area_exceeds_initial</code>).
+</div>
+
+<div class="thm-env thm-lemma">
+<strong>(Dimensional consistency.)</strong> Both vertices of the canonical witness carry <code>Dimension.area</code>.
+</div>
+
+<div class="thm-proof">
+Each conjunct is true by reflexivity (<code>rfl</code>): the dimension fields of the two stored measurements are definitionally <code>Dimension.area</code>. This is a meaningful check unique to the GW250114 reduction — in the GW150914 mass-squared form the compared quantities carry mass dimension and must be squared before they acquire area dimension, whereas here both recorded quantities are genuine areas, so the comparison is dimensionally homogeneous as it stands.
+</div>
+
+<h2>Falsifiability</h2>
+
+<p>In the Popperian spirit that runs through PhysProof, the module records the empirical content of the theorem as a falsifier: it names exactly the observation that would refute the area law and proves that GW250114 is not that observation.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Popper falsifier for the area theorem at GW250114.)</strong> Let $T$ be any proposition entailing that the GW250114 remnant area is strictly less than the pre-merger total area, $T \to (A_f.\text{value} < A_{\text{initial}}.\text{value})$. Then $\lnot T$.
+</div>
+
+<div class="thm-proof">
+Suppose $T$ held. Then by hypothesis $A_f.\text{value} < A_{\text{initial}}.\text{value}$. But the central-value theorem gives the opposite strict inequality $A_{\text{initial}}.\text{value} < A_f.\text{value}$. The two are contradictory, and <code>linarith</code> derives falsehood, so $\lnot T$.
+</div>
+
+<p>Physically: any genuine, classical-limit black-hole merger in which the remnant horizon was smaller than the combined progenitor horizons would falsify Hawking's theorem. GW250114 is far from such a falsification — the measured ratio of $\approx 1.667$ sits well above the equality threshold, and the network SNR near $80$ rules out an instrument-noise explanation for the measured area increase. The falsifier cross-references its GW150914 counterpart in <code>Foundations/Holography/AreaTheorem.lean</code>, so that the two events together form a small ledger of independent area-theorem confirmations.</p>
+
+<h2>Significance and the two-witness ledger</h2>
+
+<p>The pairing with GW150914 is the point. The two witnesses are independent along three axes: <em>epoch</em> (2015 versus 2025), <em>signal-to-noise</em> (SNR $\approx 24$ versus $\approx 80$), and <em>reduction technique</em> (mass-squared comparison versus direct horizon-area measurement). That a single theorem survives confrontation with two such different empirical realizations is precisely the kind of robustness one wants from a formalized physical law. The mass-squared form encodes the area theorem through the Kerr area–mass relation and is one inferential step removed from the geometric content; the direct-area form of GW250114 is as close to Hawking's literal statement as observation currently reaches.</p>
+
+<p>It bears repeating where the formalization stops. These theorems certify that the GW250114 numbers obey the area law's directional bound; they do not derive the area law from the Einstein equations within the library. The deep result — that the null energy condition plus the global structure of an asymptotically flat spacetime forces horizon-area monotonicity via geodesic focusing — remains, in PhysProof, an empirically anchored claim awaiting a first-principles derivation. The contribution of this module is to make the empirical anchoring exact, machine-checked, and dimensionally honest, and to extend the holographic Triangle family's observational footing from one event to two. Both the entropy interpretation $S_{\text{BH}} = A/(4\ell_P^2)$ and the holographic entropy bound inherit the certified monotonicity, so the same arithmetic that confirms Hawking's 1971 theorem also furnishes a measured floor for the holographic principle.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>S. W. Hawking, "Gravitational radiation from colliding black holes," <em>Phys. Rev. Lett.</em> <strong>26</strong>, 1344 (1971). DOI: 10.1103/PhysRevLett.26.1344.</li>
+<li>LIGO–Virgo–KAGRA Collaborations, "GW250114: Testing Hawking's Area Law and the Kerr Nature of Black Holes," <em>Phys. Rev. Lett.</em> (2025), arXiv:2509.08054. DOI: 10.1103/PhysRevLett.kw5g-d732.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

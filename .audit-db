@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-04T19:55:00.271413",
+  "generated": "2026-06-08T11:36:06.263452",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 278,
+    "files_audited": 288,
     "files_with_findings": 8,
-    "files_clean": 270,
+    "files_clean": 280,
     "integrity_avg": 95
   },
   "findings": [
@@ -1892,7 +1892,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-06-04"
+      "auditDate": "2026-06-08"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -1996,7 +1996,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-06-04"
+      "auditDate": "2026-06-08"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
@@ -2166,6 +2166,15 @@
       "id": "gravitational_wave_test",
       "label": "Gravitational Wave Validation",
       "phase": 3,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean",
+      "id": "neutron_interferometry_test",
+      "label": "Neutron Interferometry \u2014 Gravitational Quantum Phase (COW)",
+      "phase": 10,
       "integrity": 100,
       "findings": 0,
       "contagion": 0
@@ -2473,6 +2482,24 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean",
+      "id": "grav_entanglement_test",
+      "label": "Gravitationally-Induced Entanglement (BMV) \u2014 proposed witness",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
+      "id": "graviton_dispersion_test",
+      "label": "Graviton dispersion bound + analog Hawking radiation \u2014 QG channels",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean",
       "id": "immirzi_barbero_test",
       "label": "Immirzi-Barbero \u03b3 \u2014 LQG Derivation-Method Disagreement",
@@ -2485,6 +2512,15 @@
       "file": "PhysProof/Validation/QuantumGravity/LoopQuantumCosmologyBounceTest.lean",
       "id": "loop_quantum_cosmology_bounce_test",
       "label": "Loop Quantum Cosmology \u2014 Bounce Critical Density & Area Gap",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+      "id": "lorentz_violation_grb_test",
+      "label": "Lorentz-Invariance Violation bound (GRB 221009A) \u2014 QG energy scale",
       "phase": 10,
       "integrity": 100,
       "findings": 0,
@@ -2512,6 +2548,15 @@
       "file": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean",
       "id": "spin_network_test",
       "label": "LQG Spin Network \u2014 Area Quantization Self-Measurement",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean",
+      "id": "aharonov_bohm_test",
+      "label": "Aharonov-Bohm Effect \u2014 Physical Reality of the Gauge Potential",
       "phase": 10,
       "integrity": 100,
       "findings": 0,

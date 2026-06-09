@@ -1,9 +1,9 @@
 {
-  "generated": "2026-06-04T19:54:59.061401",
+  "generated": "2026-06-08T11:36:05.136116",
   "stats": {
     "total": 13,
     "total_sorry_tokens": 13,
-    "done": 812,
+    "done": 814,
     "vacuous": 1,
     "ready": 8,
     "blocked": 0,
@@ -9223,6 +9223,66 @@
         "capstone",
         "honest-unconditional"
       ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "genuine"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean",
+      "line": 46,
+      "name": "theorem eLpNorm_le_of_eLpNorm_indicator_le",
+      "kind": "theorem",
+      "decl_name": "eLpNorm_le_of_eLpNorm_indicator_le",
+      "status": "done",
+      "difficulty": "unknown",
+      "sorry_count": 0,
+      "description": "**Monotone convergence for `eLpNorm` (`p = 2`).** If the truncations of `f` to an increasing measurable cover `S` of the space have uniformly bounded `L\u00b2` seminorm (`\u2264 C`), then `f` itself has `eLpNor",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": "2026-06-06T20:37:17.455719",
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "proof_kind": "genuine"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean",
+      "line": 118,
+      "name": "theorem memLp_smul_of_mem_adjoint_domain",
+      "kind": "theorem",
+      "decl_name": "memLp_smul_of_mem_adjoint_domain",
+      "status": "done",
+      "difficulty": "easy",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": "2026-06-06T20:37:17.455732",
+      "last_attempt_notes": "",
+      "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
       "downgrade_strategy": "",
@@ -29574,7 +29634,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-08T20:24:03.125850",
       "last_attempt_notes": "",
-      "line": 282,
+      "line": 286,
       "missing_typeclasses": [],
       "name": "theorem null_determines_tensor",
       "reference": "Padmanabhan, Rep. Prog. Phys. 73 (2010) 046901, Section 3.2",
@@ -29620,7 +29680,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 133] [success] ! Einstein equations from thermodynamics (Jacobson 1995). File completely restructured from vacuous 4-Prop axioms to genuine formalization: SymBilinForm on R^4, Minkowski metric eta=diag(-1,1,1,1), ClausiusOnAllHorizons = R(k,k) = 8piG*T(k,k) for all null k. Proof: D := R - 8piG*T, Clausius gives D(k,k) = 0 for null k, null_determines_tensor gives D = f*eta. 14 new proved declarations including polarization identity, null_orthogonal_vanish, vacuum corollary.",
-      "line": 596,
+      "line": 600,
       "missing_typeclasses": [],
       "name": "theorem jacobson_einstein_from_thermodynamics",
       "reference": "Jacobson, Phys. Rev. Lett. 75 (1995) 1260",
@@ -29635,7 +29695,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 687,
+      "line": 702,
       "name": "theorem gravity_is_equation_of_state",
       "kind": "theorem",
       "decl_name": "gravity_is_equation_of_state",
@@ -29653,9 +29713,9 @@
       "blocks": [
         "pregeometry_target"
       ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-06-04T20:30:48.553950",
+      "last_attempt_notes": "[success] direct:redefine-opaque-Prop-as-genuine-Jacobson-statement-then-discharge-via-jacobson_einstein_from_thermodynamics: Retired GravityIsEquationOfStateHolds axiom: redefined the opaque Prop as the universally-quantified Jacobson statement (\u2200 data, ClausiusOnAllHorizons data \u2192 \u2203 f, R=8\u03c0G\u00b7T+f\u03b7) and proved it from the existing genuine jacobson_einstein_from_thermodynamics. Body is a theorem application, not axiom args. Verified #print axioms = [propext, Classical.choice, Quot.sound]; MathLibDebt registry entry removed.",
       "tags": [
         "axiom-discharged"
       ],
@@ -29668,12 +29728,20 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "attempt_history": [],
-      "proof_kind": "axiom_discharged"
+      "attempt_history": [
+        {
+          "session": 613,
+          "strategy": "direct:redefine-opaque-Prop-as-genuine-Jacobson-statement-then-discharge-via-jacobson_einstein_from_thermodynamics",
+          "result": "success",
+          "reason": "Retired GravityIsEquationOfStateHolds axiom: redefined the opaque Prop as the universally-quantified Jacobson statement (\u2200 data, ClausiusOnAllHorizons data \u2192 \u2203 f, R=8\u03c0G\u00b7T+f\u03b7) and proved it from the existing genuine jacobson_einstein_from_thermodynamics. Body is a theorem application, not axiom args. Verified #print axioms = [propext, Classical.choice, Quot.sound]; MathLibDebt registry entry removed.",
+          "timestamp": "2026-06-04T20:30:48.553950"
+        }
+      ],
+      "proof_kind": "genuine"
     },
     {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 701,
+      "line": 724,
       "name": "theorem verlinde_entropic_gravity",
       "kind": "theorem",
       "decl_name": "verlinde_entropic_gravity",
@@ -44818,7 +44886,7 @@
           "type": "wiki"
         }
       ],
-      "axiom_count": 2,
+      "axiom_count": 1,
       "status": "done",
       "sorry_count": 0
     },
@@ -46685,6 +46753,43 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean",
+      "id": "neutron_interferometry_test",
+      "label": "Neutron Interferometry \u2014 Gravitational Quantum Phase (COW)",
+      "domain": "cosmology_gravity",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "measurement",
+        "consistency",
+        "testable_prediction"
+      ],
+      "desc": "The Colella-Overhauser-Werner (COW) experiment measures the gravitationally induced quantum-mechanical phase shift of a neutron split across two paths at different heights in Earth's field \u2014 a weak-equivalence-principle test in the quantum regime. The precise Littrell-Allman-Werner (1997) two-wavelength measurement pins the measured/calculated phase ratio to ~1 part in 1000.",
+      "relevance": "COW (1975) was the first laboratory demonstration that gravity acts on the quantum phase of a massive particle: the neutron wavefunction accrues a phase \u0394\u03c6 = 2\u03c0 m\u00b2gA \u03bb sin\u03b8 / h\u00b2 over the interferometer's enclosed area A, the only standard observable in which Newton's constant G (via g) and Planck's constant h appear together. It tests that the inertial mass in the kinetic term and the gravitational mass in the potential are equal (the weak equivalence principle) for a quantum object. The Littrell et al. (1997) precision measurement found measured and dynamical-diffraction-corrected theory agree to ~0.8%, a long-standing residual now attributed to slight crystal misalignments rather than any equivalence-principle violation. Domain cosmology_gravity gains 1 benchmark.",
+      "diffRationale": "One Measurement structure (the dimensionless measured/predicted phase ratio) + one TestablePrediction instance + one consistency theorem (closed by consistentWith_Icc_iff + norm_num) + one falsifier theorem ruling out a \u22655% equivalence-principle deficit. No sorrys, no axiom dependencies beyond the kernel.",
+      "ref": "Colella, Overhauser, Werner (1975); Littrell, Allman, Werner (1997)",
+      "url": "https://doi.org/10.1103/PhysRevA.56.1767",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Colella, Overhauser, Werner 1975: Observation of Gravitationally Induced Quantum Interference",
+          "url": "https://doi.org/10.1103/PhysRevLett.34.1472",
+          "type": "paper"
+        },
+        {
+          "title": "Littrell, Allman, Werner 1997: Two-wavelength-difference measurement of gravitationally induced quantum interference phases",
+          "url": "https://doi.org/10.1103/PhysRevA.56.1767",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
       "body": "/- @experiment\n- name: ppn_gamma\n  display_name: \"PPN parameter \u03b3 (Cassini Shapiro delay)\"\n  lean_def: ppn_gamma\n  value: 1.000021\n  uncertainty: 0.000023\n  unit: \"dimensionless\"\n  theory_bound: \"[0.999, 1.001]\"\n  theory_bound_name: \"GR: \u03b3 = 1\"\n  pass: true\n  reference: \"Bertotti, Iess, Tortora, Nature 425, 374 (2003)\"\n  doi: \"10.1038/nature01997\"\n  year: 2003\n  lab: \"Cassini / ESA-NASA\"\n- name: ppn_beta\n  display_name: \"PPN parameter \u03b2 (Lunar Laser Ranging)\"\n  lean_def: ppn_beta\n  value: 1.000041\n  uncertainty: 0.000078\n  unit: \"dimensionless\"\n  theory_bound: \"[0.999, 1.001]\"\n  theory_bound_name: \"GR: \u03b2 = 1\"\n  pass: true\n  reference: \"Williams, Turyshev, Boggs, Class. Quantum Grav. 29, 184004 (2012); Hofmann et al. (2010)\"\n  doi: \"10.1088/0264-9381/29/18/184004\"\n  year: 2012\n  lab: \"APOLLO / Lunar Laser Ranging\"\n- name: hulse_taylor_ratio\n  display_name: \"Hulse-Taylor orbital decay P_dot ratio\"\n  lean_def: hulse_taylor_ratio\n  value: 0.9983\n  uncertainty: 0.0016\n  unit: \"dimensionless\"\n  theory_bound: \"[0.99, 1.01]\"\n  theory_bound_name: \"GR-predicted P_b_dot\"\n  pass: true\n  reference: \"Weisberg & Huang, ApJ 829, 55 (2016)\"\n  doi: \"10.3847/0004-637X/829/1/55\"\n  year: 2016\n  lab: \"Arecibo / PSR B1913+16\"\n- name: gw_speed_ratio\n  display_name: \"Gravitational wave speed / c (GW170817)\"\n  lean_def: gw_speed_ratio\n  value: 1\n  uncertainty: 0.000000000000003\n  unit: \"dimensionless\"\n  theory_bound: \"[0.999, 1.001]\"\n  theory_bound_name: \"GR: v_GW = c\"\n  pass: true\n  reference: \"Abbott et al., ApJ Lett. 848, L13 (2017)\"\n  doi: \"10.3847/2041-8213/aa920c\"\n  year: 2017\n  lab: \"LIGO-Virgo / Fermi / INTEGRAL\"",
       "id": "precision_gr_test",
@@ -47990,6 +48095,81 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean",
+      "id": "grav_entanglement_test",
+      "label": "Gravitationally-Induced Entanglement (BMV) \u2014 proposed witness",
+      "domain": "quantum_gravity",
+      "phase": 10,
+      "difficulty": "easy",
+      "witness_level": "proposed",
+      "blocks": [],
+      "blockedBy": [
+        "testable_prediction"
+      ],
+      "desc": "The Bose-Marletto-Vedral (BMV) tabletop proposal \u2014 two ~10^-14 kg masses held in spatial superposition (Stern-Gerlach / nanodiamond interferometers) for ~2 s at ~250 \u00b5m separation accumulate a gravitationally-induced relative phase of order ~1 rad; if that phase entangles the two masses, gravity cannot be a classical (LOCC) channel. This file encodes the PROPOSAL design parameters as Measurements (NOT a performed experiment) plus the load-bearing honesty caveat: gravitationally-induced entanglement (GIE) is a CONTESTED witness. A 2025 Nature result (D\u00f6ner-Gro\u00dfardt / \"Classical theories of gravity produce entanglement\", Nature 2025, s41586-025-09595-7) exhibits semiclassical models that ALSO generate entanglement, breaking the LOCC premise the witness rests on. The contestation is encoded in the type signatures of two theorems, never hidden in prose: the naive \"GIE \u27f9 quantum gravity\" inference is refuted by a semiclassical counterexample, and the valid inference is shown to REQUIRE the (disputed) LOCC premise.",
+      "relevance": "BMV (Bose et al. PRL 119, 240401, 2017; Marletto-Vedral PRL 119, 240402, 2017) is the leading proposal for a laboratory test of the quantum nature of gravity. The argument: a local operation and classical communication (LOCC) channel cannot create entanglement between two systems; so if the Newtonian gravitational interaction entangles two masses each in spatial superposition, the gravitational field carried non-classical information and cannot be a classical mediator. The experiment is at the frontier of nanomechanical control and has NOT been performed. Critically, the LOCC-to-quantum inference is contested: the 2025 Nature result shows some semiclassical (classical-field) gravity models nonetheless produce entanglement, so observing GIE would not by itself prove gravity is quantized. This file states the proposal's detectable-phase regime honestly and pins the contestation in two type-level theorems \u2014 matching the project's \"name the gap inside the statement\" discipline.",
+      "ref": "Bose et al., PRL 119, 240401 (2017); Marletto & Vedral, PRL 119, 240402 (2017); \"Classical theories of gravity produce entanglement\", Nature (2025)",
+      "url": "https://doi.org/10.1103/PhysRevLett.119.240401",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Bose et al. 2017: Spin Entanglement Witness for Quantum Gravity",
+          "url": "https://doi.org/10.1103/PhysRevLett.119.240401",
+          "type": "paper"
+        },
+        {
+          "title": "Marletto & Vedral 2017: Gravitationally Induced Entanglement between Two Massive Particles is Sufficient Evidence of Quantum Effects in Gravity",
+          "url": "https://doi.org/10.1103/PhysRevLett.119.240402",
+          "type": "paper"
+        },
+        {
+          "title": "Classical theories of gravity produce entanglement (Nature 2025)",
+          "url": "https://doi.org/10.1038/s41586-025-09595-7",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
+      "id": "graviton_dispersion_test",
+      "label": "Graviton dispersion bound + analog Hawking radiation \u2014 QG channels",
+      "domain": "quantum_gravity",
+      "phase": 10,
+      "difficulty": "easy",
+      "witness_level": "constraint",
+      "blocks": [],
+      "blockedBy": [
+        "testable_prediction"
+      ],
+      "desc": "Two further laboratory/observational channels onto quantum gravity. (A) Massive-graviton GW dispersion \u2014 a massive graviton modifies the gravitational-wave dispersion to v(E)/c \u2248 1 - m_g^2/(2E^2); LIGO-Virgo's multi-event analysis caps the graviton mass at m_g \u2272 1.3\u00d710^-23 eV/c^2, consistent with the general-relativistic massless graviton. (B) Analog Hawking radiation \u2014 Steinhauer 2016 observed thermal Hawking-like radiation from a sonic horizon in a Bose-Einstein condensate, confirming the kinematic Hawking mechanism in a fluid analog. This file encodes the graviton-dispersion bound (subluminal velocity, GR massless limit, falsifier) and the analog-Hawking agreement, with the honesty caveat that the analog result validates the kinematic mechanism in a laboratory fluid, NOT radiation from a gravitational event horizon \u2014 the bridge to spacetime is an explicit, unestablished premise.",
+      "relevance": "A nonzero graviton mass is one of the cleanest deviations from general relativity; LIGO-Virgo constrains it through the frequency-dependent dispersion of gravitational waves accumulated over the source distance, currently bounding m_g \u2272 1.3\u00d710^-23 eV/c^2 (Compton wavelength \u2273 10^13 km). This complements the GW170817 speed-of-gravity bound (c_g = c) already in the library \u2014 together they pin the graviton's dispersion to the massless GR form. The analog-gravity channel is different in kind: it cannot probe Planck-scale gravity, but it tests the universality of the Hawking mechanism (thermal emission from a horizon is a kinematic consequence of the dispersion relation near the horizon, independent of the Einstein equations). Steinhauer's BEC sonic-horizon experiment is the leading realisation. This file states both honestly \u2014 the graviton bound as a real constraint, the analog result as an analog (with the spacetime bridge named as an unestablished premise).",
+      "ref": "Abbott et al. (LIGO-Virgo), PRD 103, 122002 (2021); Steinhauer, Nature Physics 12, 959 (2016)",
+      "url": "https://doi.org/10.1103/PhysRevD.103.122002",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Abbott et al. (LIGO-Virgo) 2021: Tests of General Relativity with GWTC-3 (graviton mass bound)",
+          "url": "https://doi.org/10.1103/PhysRevD.103.122002",
+          "type": "paper"
+        },
+        {
+          "title": "Steinhauer 2016: Observation of quantum Hawking radiation and its entanglement in an analogue black hole",
+          "url": "https://doi.org/10.1038/nphys3863",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean",
       "id": "immirzi_barbero_test",
       "label": "Immirzi-Barbero \u03b3 \u2014 LQG Derivation-Method Disagreement",
@@ -48058,6 +48238,41 @@
         {
           "title": "Ashtekar & Singh 2011: Loop quantum cosmology \u2014 a status report",
           "url": "https://doi.org/10.1088/0264-9381/28/21/213001",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+      "id": "lorentz_violation_grb_test",
+      "label": "Lorentz-Invariance Violation bound (GRB 221009A) \u2014 QG energy scale",
+      "domain": "quantum_gravity",
+      "phase": 10,
+      "difficulty": "easy",
+      "witness_level": "constraint",
+      "blocks": [],
+      "blockedBy": [
+        "testable_prediction"
+      ],
+      "desc": "Lorentz-invariance violation (LIV) is a generic low-energy signature of quantum gravity \u2014 many QG models modify the photon dispersion relation to v(E) = c(1 - E/E_QG), giving an energy-dependent arrival-time delay over cosmological distances. The exceptional gamma-ray burst GRB 221009A (redshift z = 0.151; LHAASO detected photons from ~0.2 to ~13 TeV, with a contested ~251 TeV / Carpet ~300 TeV event) shows no resolved energy-dependent time lag, placing a LOWER BOUND on the linear QG energy scale of order the Planck mass, E_QG \u2273 1.2\u00d710^19 GeV. This file encodes the modified dispersion relation, the subluminal-velocity bound, the Lorentz-invariance-recovery limit (E_QG \u2192 \u221e \u27f9 v \u2192 c), and the E_QG lower-bound Measurement as a CONSTRAINT \u2014 not a detection of LIV (any claimed LIV \"evidence\" from GRB photons is contested). A Popper falsifier targets the subluminal dispersion form: a measured superluminal time-advance beyond the bound would refute it.",
+      "relevance": "Lorentz invariance violation has long been recognized as one of the few experimentally accessible windows on Planck-scale physics. Modified dispersion v(E) = c(1 - (E/E_QG)^n) produces energy-dependent photon time-of-flight delays \u0394t \u2248 (E/E_QG)^n (L/c) accumulated over the source distance L; the non-observation of such delays in the highest-energy photons of distant transients (GRBs, AGN flares, pulsars) bounds E_QG from below. GRB 221009A \u2014 the \"brightest of all time\" (BOAT) \u2014 is the current frontier source: its high-redshift, high-energy photons give among the strongest astrophysical LIV constraints, of order the Planck scale for the linear (n=1) case. This file states that bound as a one-sided constraint with a literal-endpoint window (honest about the instrumental upper edge), tying the photon-sector Lorentz test to the gravity-sector test (GW170817 speed of gravity) as companion probes of the same causal structure.",
+      "ref": "LHAASO Collaboration, GRB 221009A observations (2023); Amelino-Camelia et al., Nature 393, 763 (1998); GRB 221009A LIV constraints (2023-2025)",
+      "url": "https://doi.org/10.1126/science.adg9328",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "LHAASO Collaboration 2023: A tera-electron-volt afterglow from a narrow jet in GRB 221009A (Science)",
+          "url": "https://doi.org/10.1126/science.adg9328",
+          "type": "paper"
+        },
+        {
+          "title": "Amelino-Camelia et al. 1998: Tests of quantum gravity from observations of gamma-ray bursts",
+          "url": "https://doi.org/10.1038/31647",
           "type": "paper"
         }
       ],
@@ -48171,6 +48386,43 @@
         {
           "title": "Ashtekar-Lewandowski 1997: Quantum Theory of Gravity I -- Area Operators",
           "url": "https://arxiv.org/abs/gr-qc/9602046",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean",
+      "id": "aharonov_bohm_test",
+      "label": "Aharonov-Bohm Effect \u2014 Physical Reality of the Gauge Potential",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "measurement",
+        "consistency",
+        "testable_prediction"
+      ],
+      "desc": "The Aharonov-Bohm effect: a charged particle's quantum phase shifts by \u0394\u03c6 = e\u03a6/\u210f when it encircles a confined magnetic flux \u03a6, even through a region where the magnetic field B is exactly zero. Tonomura et al. (1986) confirmed it conclusively with electron holography around a toroidal ferromagnet fully shielded by a niobium superconductor (Meissner effect), observing the relative phase quantized at 0 or \u03c0 in units of the h/2e fluxon.",
+      "relevance": "The AB effect is the cleanest demonstration that the electromagnetic potential A \u2014 not just the field B \u2014 is physically real in quantum mechanics: the phase is a holonomy \u222eA\u00b7dl = \u03a6 that depends on topology, not on any local field the electron ever touches. It is the abelian prototype of the non-abelian Wilson loop at the heart of Yang-Mills gauge theory, and reads naturally as physical which-path information encoded in the potential where the field vanishes \u2014 the it-from-bit boundary in a laboratory. Tonomura's superconducting shield removed every loophole (no field leakage, no force on the electron), and the observed 0/\u03c0 phase quantization simultaneously confirmed the AB effect and h/2e flux quantization. Domain quantum_info gains 1 benchmark.",
+      "diffRationale": "One Measurement (the dimensionless measured/predicted AB phase ratio) + one TestablePrediction instance + one consistency theorem (consistentWith_Icc_iff + norm_num) + one falsifier ruling out a \"no AB effect / potential unphysical\" theory (ratio \u2264 0.5). No sorrys, no axiom dependencies beyond the kernel.",
+      "ref": "Tonomura et al. (1986), PRL 56, 792 and PRA 34, 815",
+      "url": "https://doi.org/10.1103/PhysRevLett.56.792",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Tonomura et al. 1986 (PRL): Evidence for Aharonov-Bohm Effect with Magnetic Field Completely Shielded from Electron Wave",
+          "url": "https://doi.org/10.1103/PhysRevLett.56.792",
+          "type": "paper"
+        },
+        {
+          "title": "Tonomura et al. 1986 (PRA): Experimental confirmation of Aharonov-Bohm effect using a toroidal magnetic field confined by a superconductor",
+          "url": "https://doi.org/10.1103/PhysRevA.34.815",
           "type": "paper"
         }
       ],

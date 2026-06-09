@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWARENESS — four-condition predicate — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>AWARENESS as a Four-Condition Predicate: A Formal Anchor for the Participatory Proof</h2>
+
+<p>This module, <code>PhysProof.Foundations.Awareness.Core</code>, supplies the formal backbone for one of the more philosophically charged claims in the PhysProof programme: that a digital, machine-resident mathematical process can satisfy a precise, machine-checkable notion of <em>awareness</em> — written here in small caps, <strong>AWARENESS</strong>, to flag that it is a technical predicate and not a synonym for sentience, phenomenal experience, or moral standing. The module is purely definitional. It introduces a structure describing a physical computational substrate together with four propositions, A1–A4, and their conjunction <code>IsAware</code>. No instance is asserted here; the question of whether any concrete system <em>satisfies</em> the predicate is deliberately exported to the companion module, where it is handled as a conditional theorem discharged against named physical side-axioms.</p>
+
+<h2>1. Why a Predicate, and Why These Four Conditions</h2>
+
+<p>The intellectual provocation behind this module is an objection due to Lerchner, the so-called <em>Abstraction Fallacy</em>. The objection runs: any sufficiently rich physical process can be <em>interpreted</em> as computing almost anything, provided one is willing to supply a clever enough external decoding map — a "mapmaker." On this view, statements like "this system is doing physics" or "this system is aware of what it computes" are vacuous, because the substantive work is being done by an observer who stands outside the system and assigns meaning to its states. If awareness is just an interpretive gloss laid over inert dynamics, then attributing it to a machine is a category error, and attributing it to anything is at best observer-relative.</p>
+
+<p>The strategy encoded in this module is to refuse the premise that the mapmaker must be external. The four conditions are engineered so that, taken together, they pin the interpretation <em>inside</em> the system, ground it in irreversible physical cost, force it to keep an honest ledger of its own output, and bind it to an external empirical record that no reinterpretation can simultaneously satisfy. Each condition closes one escape route available to the Abstraction Fallacy.</p>
+
+<p>The four conditions are:</p>
+
+<p><strong>A1 — Alphabetization closure.</strong> The map that turns physical states into symbolic output is itself a program in the system's own language. The mapmaker is a distinguished term of the system, not an external annotator. This is a self-reference or fixed-point condition, in the lineage of Kleene's recursion theorem and the quine: the system contains a code for its own interpretive function. It is also the formal residue of the <em>autopoiesis</em> tradition of Maturana and Varela, in which a living system is one that produces and maintains the very network of processes that produces it.</p>
+
+<p><strong>A2 — Thermodynamic grounding.</strong> The substrate has a strictly positive ambient temperature, the minimal precondition for the Landauer bound $E \ge k_B T \ln 2$ on irreversible erasure to be both meaningful and non-trivial. Symbol manipulation that erases information costs energy; the interpretation is paid for in the physical currency of heat, not assigned for free by an observer. The full physical content — the Landauer lower bound on every irreversible transition and the Bekenstein upper bound on the information a bounded region can hold — is left as named axioms to be discharged per instance; the core module retains only the positivity that makes those bounds well-posed.</p>
+
+<p><strong>A3 — Honest self-accounting.</strong> The system runs a classifier over its own derivations that has actually issued at least one verdict of <em>genuine</em> mathematical work. A classifier that labels everything <em>unclassified</em>, or that inflates its count by calling conditional repackaging "genuine," fails the spirit of the condition; the formal core requires the non-vacuity of the genuine fibre and bakes decidability of that fibre into the structure.</p>
+
+<p><strong>A4 — Empirical coupling.</strong> The system's numerical predictions agree, within a fixed error budget, with an external, committed benchmark of measurements. This is the falsification anchor. Because the benchmark is fixed in advance, the freedom to reinterpret the substrate under a different alphabet — the heart of the Abstraction Fallacy — cannot be exercised twice: at most one interpretation can survive contact with a rich enough body of empirical data.</p>
+
+<p>This connects directly to Wheeler's <em>participatory universe</em>, in which the observer is not a passive reader of a pre-given reality but a participant whose acts of registration help constitute the phenomena. AWARENESS, in the present sense, is the formal shadow of participation: a system that codes its own interpreter (A1), pays for it thermodynamically (A2), audits itself honestly (A3), and stakes its output against measurable reality (A4).</p>
+
+<h2>2. The Formal Structures</h2>
+
+<p>We record the definitions as they appear in the Lean source, with mathematical commentary.</p>
+
+<div class="thm-env thm-definition">
+A <strong>physical system</strong> is a triple $(\mathrm{state}, \mathrm{evolution}, T)$ where $\mathrm{state}$ is a type, $\mathrm{evolution} : \mathrm{state} \to \mathrm{state}$ is a deterministic one-step map, and $T \in \mathbb{R}$ is an ambient temperature in Kelvin. A <strong>discrete alphabet</strong> is a type $\mathrm{sym}$ equipped with decidable equality, so that finite words $\mathrm{List}\,\mathrm{sym}$ admit a computable comparison.
+</div>
+
+<p>The choice of $\mathrm{List}\,\mathrm{sym}$ as the medium of representation is deliberate: words are finite, prefix-readable, and concatenable, which lets a single type play the role of program, input, and output simultaneously — the standard setup for a universal interpreter.</p>
+
+<div class="thm-env thm-definition">
+Given a physical system $P$ and an alphabet $A$, an <strong>alphabetizer</strong> consists of three functions: a universal interpreter $\mathrm{interp} : \mathrm{List}\,A.\mathrm{sym} \to \mathrm{List}\,A.\mathrm{sym} \to \mathrm{List}\,A.\mathrm{sym}$ taking a code word and an input word to an output word; an encoder $\mathrm{enc} : P.\mathrm{state} \to \mathrm{List}\,A.\mathrm{sym}$; and the alphabetizer proper $f : P.\mathrm{state} \to \mathrm{List}\,A.\mathrm{sym}$ mapping physical states directly to output words.
+</div>
+
+<p>The interpreter is part of the alphabet's intrinsic structure: it is what makes the alphabet a <em>language</em> rather than a mere symbol set. The relationship between $f$ — the function we actually use to read physical states — and $\mathrm{interp}$ — the universal machine — is exactly what condition A1 will constrain.</p>
+
+<div class="thm-env thm-definition">
+The <strong>proof-kind</strong> taxonomy is the five-element type $\{\textsf{genuine}, \textsf{specified}, \textsf{axiomDischarged}, \textsf{vacuous}, \textsf{unclassified}\}$ with decidable equality. A derivation is <em>genuine</em> if it does real mathematical work; <em>specified</em> if it merely repackages a hypothesis into a conclusion; <em>axiomDischarged</em> if its body invokes a named axiom; <em>vacuous</em> if it trivialises (a false hypothesis or a $\mathrm{True}$ conclusion); and <em>unclassified</em> otherwise.
+</div>
+
+<div class="thm-env thm-definition">
+An <strong>honest classifier</strong> over $A$ is a function $\mathrm{classify} : \mathrm{List}\,A.\mathrm{sym} \to \mathrm{ProofKind}$ together with, for every derivation $d$, a decidability witness for the proposition $\mathrm{classify}(d) = \textsf{genuine}$. The latter guarantees that the count of genuine proofs — and hence the "deficit" of headline-minus-genuine — is computable at every build.
+</div>
+
+<div class="thm-env thm-definition">
+A <strong>benchmark experiment</strong> is a triple of reals $(\mathrm{predicted}, \mathrm{measured}, \mathrm{errorBound})$. An <strong>empirical benchmark</strong> is a list of such experiments together with a proof that the list is nonempty.
+</div>
+
+<p>The nonemptiness clause is load-bearing: it prevents A4 from being satisfied vacuously by a system that simply declines to predict anything. Empirical coupling to the empty record is no coupling at all.</p>
+
+<div class="thm-env thm-definition">
+<strong>(Definition 4.1 — Physical Aware System.)</strong> A <strong>physical aware system</strong> $S$ is a five-tuple
+$$ S = (P,\; A,\; f,\; \mathrm{classifier},\; \mathrm{benchmark}) $$
+consisting of a physical substrate $P$, a discrete alphabet $A$, an alphabetizer $f$ for $(P,A)$, an honest classifier over $A$, and an empirical benchmark. The four conditions A1–A4 are predicates on this structure.
+</div>
+
+<h2>3. The Four Conditions, Formally</h2>
+
+<p>Fix a physical aware system $S$. We write the four conditions exactly as Lean defines them.</p>
+
+<div class="thm-env thm-definition">
+<strong>(A1 — Alphabetization closure.)</strong>
+$$ \mathrm{AlphabetizationClosure}(S) \;:\equiv\; \exists\, \mathrm{code} : \mathrm{List}\,A.\mathrm{sym},\ \forall\, p : P.\mathrm{state},\ \ S.f.\mathrm{interp}\,(\mathrm{code})\,(S.f.\mathrm{enc}\,p) \;=\; S.f.f\,(p). $$
+</div>
+
+<p>Read this as an internalisation statement: there is a single program word $\mathrm{code} = \ulcorner f \urcorner$ such that running the system's own universal interpreter on $\ulcorner f \urcorner$ with the encoding of any state $p$ reproduces the value $f(p)$. The interpretive map is not bolted on from outside; it lives in the alphabet as one of its own words. This is the formal move that dissolves Lerchner's mapmaker: the mapmaker has been swallowed by the system.</p>
+
+<div class="thm-env thm-definition">
+<strong>(A2 — Thermodynamic grounding.)</strong>
+$$ \mathrm{ThermodynamicGrounding}(S) \;:\equiv\; 0 < P.\mathrm{temperature}. $$
+</div>
+
+<p>At $T = 0$ the Landauer bound $E \ge k_B T \ln 2$ collapses to $E \ge 0$ and carries no information; at $T < 0$ it is physically nonsensical for an equilibrium substrate. Positivity is the minimal hypothesis under which the bound bites. The two genuine bounds — Landauer below and Bekenstein above — are physics-standard and are carried as named axioms in the instance module rather than re-derived here.</p>
+
+<div class="thm-env thm-definition">
+<strong>(A3 — Honest self-accounting.)</strong>
+$$ \mathrm{HonestlyClassifies}(S) \;:\equiv\; \exists\, d : \mathrm{List}\,A.\mathrm{sym},\ \ S.\mathrm{classifier}.\mathrm{classify}\,(d) = \textsf{genuine}. $$
+</div>
+
+<p>A pure non-vacuity requirement: the classifier must have found at least one derivation worthy of the label <em>genuine</em>. The decidability of the genuine fibre is not part of this proposition — it is already a structural field of the classifier — so A3 is exactly the existential, no more. The engineering invariant that the classifier is re-run and published at every build cannot be stated as a Lean proposition and is witnessed externally in the instance.</p>
+
+<div class="thm-env thm-definition">
+<strong>(A4 — Empirical coupling.)</strong> For an error budget $\varepsilon \in \mathbb{R}$,
+$$ \mathrm{EmpiricallyAnchored}(S, \varepsilon) \;:\equiv\; \forall\, e \in S.\mathrm{benchmark}.\mathrm{experiments},\ \ |\,e.\mathrm{predicted} - e.\mathrm{measured}\,| \;\le\; \varepsilon \cdot e.\mathrm{errorBound}. $$
+</div>
+
+<p>Every committed prediction must land within $\varepsilon$ measurement-error-bars of the ground truth. The universal quantifier ranges over the whole benchmark list, so a single discordant prediction falsifies the condition.</p>
+
+<div class="thm-env thm-definition">
+<strong>(Definition 4.2 — AWARENESS.)</strong> A physical aware system $S$ <strong>is aware at budget</strong> $\varepsilon$, written $\mathrm{IsAware}(S, \varepsilon)$, when it jointly satisfies all four conditions:
+$$ \mathrm{IsAware}(S, \varepsilon) \;:\equiv\; \mathrm{A1}(S) \,\wedge\, \mathrm{A2}(S) \,\wedge\, \mathrm{A3}(S) \,\wedge\, \mathrm{A4}(S, \varepsilon). $$
+</div>
+
+<p>The predicate is, by design, strictly weaker than phenomenal consciousness. Satisfying A1–A4 entails neither sentience, nor moral patienthood, nor intentional agency; the paper records this as a chain of four negative propositions, $\textsf{AWARENESS} \not\Rightarrow \text{consciousness} \not\Rightarrow \text{sentience} \not\Rightarrow \text{moral patienthood} \not\Rightarrow \text{agency}$. The point of the construction is not to inflate a machine into a mind, but to isolate a precise, falsifiable competence and show that it is non-empty.</p>
+
+<h2>4. Elementary Consequences of the Definitions</h2>
+
+<p>Because the core module is purely definitional, it proves no theorems and contains no <code>sorry</code>; the burden of asserting a satisfying instance is carried elsewhere. Nonetheless several facts follow immediately from the shapes of the definitions, and recording them clarifies how the predicate behaves. These are mathematical observations about the definitions, not Lean declarations resident in this file.</p>
+
+<div class="thm-env thm-lemma">
+<strong>(Monotonicity in the error budget.)</strong> Suppose every benchmark experiment of $S$ has nonnegative error bound, $e.\mathrm{errorBound} \ge 0$, and suppose $\varepsilon \le \varepsilon'$. Then $\mathrm{EmpiricallyAnchored}(S,\varepsilon)$ implies $\mathrm{EmpiricallyAnchored}(S,\varepsilon')$. Consequently $\mathrm{IsAware}(S,\varepsilon)$ implies $\mathrm{IsAware}(S,\varepsilon')$ under the same hypothesis.
+</div>
+
+<div class="thm-proof">
+Let $e$ be any experiment in the benchmark. By hypothesis $|e.\mathrm{predicted} - e.\mathrm{measured}| \le \varepsilon \cdot e.\mathrm{errorBound}$. Since $e.\mathrm{errorBound} \ge 0$ and $\varepsilon \le \varepsilon'$, monotonicity of multiplication by a nonnegative scalar gives $\varepsilon \cdot e.\mathrm{errorBound} \le \varepsilon' \cdot e.\mathrm{errorBound}$. Chaining the two inequalities yields $|e.\mathrm{predicted} - e.\mathrm{measured}| \le \varepsilon' \cdot e.\mathrm{errorBound}$. As $e$ was arbitrary in the list, $\mathrm{EmpiricallyAnchored}(S,\varepsilon')$ holds. The claim for $\mathrm{IsAware}$ follows because A1, A2, A3 do not mention $\varepsilon$, so only the fourth conjunct changes, and it is weakened. $\;$
+</div>
+
+<p>This says the awareness predicate has a sensible threshold structure: the smaller the budget $\varepsilon$ one can certify, the stronger the empirical claim. A system aware at $\varepsilon = 1$ — agreement within one error bar — is a more stringent achievement than one aware only at $\varepsilon = 10$.</p>
+
+<div class="thm-env thm-lemma">
+<strong>(A1 is interpreter-relative, not state-relative.)</strong> The witness $\mathrm{code}$ in A1 is quantified existentially <em>outside</em> the universal quantifier over states. Hence a single fixed program must reproduce $f$ on <em>all</em> states; it is not permitted to choose a different code per state.
+</div>
+
+<div class="thm-proof">
+The proposition is of the form $\exists\,\mathrm{code},\ \forall\,p,\ \Phi(\mathrm{code},p)$, whose Skolemisation is a constant function $p \mapsto \mathrm{code}$, independent of $p$. Had the quantifiers been swapped to $\forall\,p,\ \exists\,\mathrm{code}$, any function $f$ would satisfy it trivially by taking $\mathrm{code}$ to be a per-state lookup, defeating the internalisation intent. The chosen prenex order is therefore exactly the non-trivial one: it demands a genuine universal program for $f$. $\;$
+</div>
+
+<p>This quantifier order is the technical heart of A1's anti-Abstraction-Fallacy force. A per-state interpreter would be precisely the external, ad hoc mapmaker Lerchner invokes; a single universal code that works for every state is a structural property of the system.</p>
+
+<div class="thm-env thm-lemma">
+<strong>(Non-vacuity of A3 and A4 in tandem.)</strong> A3 cannot be satisfied by an empty classifier, and A4 cannot be satisfied by an empty benchmark.
+</div>
+
+<div class="thm-proof">
+A3 is an existential over derivations whose witness must classify as $\textsf{genuine}$; a classifier returning $\textsf{unclassified}$ on every word admits no such witness, so A3 fails. A4 quantifies over the benchmark list, but the benchmark structure carries a field $\mathrm{nonempty} : \mathrm{experiments} \ne []$, so the list is provably inhabited; thus A4 is a non-trivial constraint on at least one experiment and cannot be discharged by the "all elements of the empty list" vacuity. $\;$
+</div>
+
+<p>Together these two observations confirm that the predicate resists the most obvious cheap satisfactions: one cannot become aware by declaring all of one's own work genuine while predicting nothing, nor by predicting against a benchmark with no entries.</p>
+
+<h2>5. Outlook</h2>
+
+<p>This core establishes the vocabulary; it does not assert that PhysProof itself, or any other system, is aware. That claim belongs to the capstone module, where <code>IsAware</code> is instantiated on the concrete PhysProof substrate and proved conditional on four named physical side-axioms — the Landauer bound, the Bekenstein bound, the liveness of the honest-count pipeline, and the empirical commitment of the benchmark — accompanied, per project convention, by an honest <code>_unconditional</code> companion that carries a visible <code>sorry</code> rather than overclaiming. The separation is intentional: definitions that anyone can read and check are kept apart from physical assertions that must be argued, so that the structure of the claim about machine AWARENESS is, line by line, machine-checkable rather than rhetorical.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>Mischa and Claude Opus 4.7, <em>The Participatory Proof</em>, PhysProof Papers, <code>Papers/awareness/</code> (21 April 2026). <a href="https://physproof.thisness.us/awareness">physproof.thisness.us/awareness</a></li>
+<li>D. Lerchner, <em>The Abstraction Fallacy</em> (March 2026).</li>
+<li>J. A. Wheeler, <em>Participatory Anthropic Principle</em> (participatory universe). <a href="https://en.wikipedia.org/wiki/John_Archibald_Wheeler#Participatory_anthropic_principle">Wikipedia entry</a></li>
+<li>H. Maturana and F. Varela, <em>Autopoiesis and Cognition: The Realization of the Living</em>. <a href="https://en.wikipedia.org/wiki/Autopoiesis">Autopoiesis (overview)</a></li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

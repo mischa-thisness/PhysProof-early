@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pregeometry Triangle — Discrete-Minimum Discretizations — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>The Pregeometric Triangle: Three Discretizations of Spacetime and Their Shared Minimum Quantum</h2>
+
+<p>One of the recurring intuitions in quantum gravity is that spacetime, at the smallest scales, is not the infinitely divisible continuum of Riemannian geometry. Below some threshold — set by the Planck length $\ell_P \approx 1.6 \times 10^{-35}\,\text{m}$ — the notion of "a smaller region" is expected to lose operational meaning. Different research programmes encode this intuition in radically different mathematics, yet they converge on a common structural claim: there exists a <em>smallest quantum</em> of geometry, and once one fixes the natural units of each theory, that quantum is bounded below by one.</p>
+
+<p>This module formalizes that convergence. It does not re-derive the spectra of any of the three theories it touches; instead, it imports three independently formalized <em>Validation measurements</em> from the PhysProof library and witnesses their shared structure at the Lean type level. The three measurements are: the Benincasa–Dowker scalar-curvature action of a causal set, evaluated on the smallest non-trivial causal configuration; the minimum non-zero spin label of a loop-quantum-gravity spin network; and the area gap of loop quantum cosmology in Planck units. Each is a single real number — $6$, $1$, and $5.17$ respectively — and the central theorem of the file is the modest but conceptually loaded statement that all three are $\geq 1$.</p>
+
+<p>The point is structural, not dynamical. PhysProof has by now established a recurring design pattern it calls a <em>Triangle</em>: three existing measurements that witness the same physical principle from three different angles, collected into a single Lean structure so that their unity becomes a checkable type-level fact rather than a sentence in a review article. The information-thermodynamic Triangle (Landauer / Szilard / Mandelstam–Tamm) shares the $kT\ln 2$ fixed point; the holographic Triangle (Bekenstein / Bekenstein–Hawking / Bousso) shares the geometric constant $\tfrac{1}{4}$. This file establishes the third such family — the <em>pregeometric</em> Triangle — whose shared through-line is the existence of a minimum discrete quantum of spacetime. With three families in hand, the Triangle ceases to be a coincidence of the first two and becomes a genuine template for future foundations work.</p>
+
+<h2>The three discretization schemes</h2>
+
+<p>The three vertices differ profoundly in <em>what</em> they discretize, and it is worth being precise about each before stating the formal correspondence.</p>
+
+<p><strong>Causal sets.</strong> A causal set is a locally finite partially ordered set $(C, \preceq)$, where the order $x \preceq y$ encodes "$x$ is in the causal past of $y$" and local finiteness ($|\{z : x \preceq z \preceq y\}| < \infty$) supplies the discreteness. Benincasa and Dowker constructed a discrete analogue of the Einstein–Hilbert action — a difference operator built from counting short causal chains — whose continuum limit reproduces the Ricci scalar. On the smallest non-trivial configuration, a $2$-chain (two causally related elements $x \prec y$), the two-dimensional Benincasa–Dowker action evaluates to exactly $6$. This number is the causal-set vertex.</p>
+
+<p><strong>Spin networks.</strong> In loop quantum gravity the geometry of space is encoded in a spin network: a graph whose edges carry irreducible representations of $SU(2)$ and whose vertices carry intertwiners. The area operator associated with a surface pierced by an edge of spin $j$ has eigenvalue proportional to $\sqrt{j(j+1)}$. Because the trivial representation $j=0$ carries no area, the smallest geometry-bearing representation is $j = \tfrac{1}{2}$. PhysProof records this as the minimum non-zero spin label $2j = 1$ — the integer "twice-spin" label that is the genuinely smallest non-trivial datum a spin network edge can carry. This $1$ is the spin-network vertex.</p>
+
+<p><strong>Loop quantum cosmology.</strong> Applying loop-quantization techniques to a symmetry-reduced cosmological model, Bojowald showed that the Big Bang singularity is replaced by a <em>bounce</em>: the universe contracts to a finite minimum volume at a critical energy density and re-expands, with the singular evolution of classical general relativity excised. The minimum scale here is anchored by the LQG area gap, the smallest non-zero eigenvalue of the area operator, $\Delta = 4\sqrt{3}\,\pi\gamma\,\ell_P^2 \approx 5.17\,\ell_P^2$, with Barbero–Immirzi parameter $\gamma \approx 0.2375$. In Planck units this number, $5.17$, is the LQC-bounce vertex.</p>
+
+<div class="thm-env thm-definition">
+The <strong>pregeometric Triangle</strong> is the Lean structure carrying three fields of type <code>Measurement</code> — <code>causal_set_side</code>, <code>spin_network_side</code>, and <code>lqc_bounce_side</code> — together with the canonical instance assigning them, respectively, the Benincasa–Dowker $2$-chain action $\mathtt{bd\_2d\_chain\_action}$, the minimum non-zero spin label $\mathtt{lqg\_min\_nonzero\_spin\_label}$, and the area gap $\mathtt{lqc\_area\_gap\_over\_planck\_squared}$.
+</div>
+
+<p>Each field points to an existing, separately validated measurement; the Triangle adds no new physics, only the assertion that these three objects belong together. The accessor lemmas <code>canonicalTriangle_causal_set</code>, <code>canonicalTriangle_spin_network</code>, and <code>canonicalTriangle_lqc_bounce</code> each close by <code>rfl</code>, confirming that the canonical instance projects to the intended representatives definitionally.</p>
+
+<h2>Value identities</h2>
+
+<p>The three numerical anchors are pinned down by explicit value identities. These are not derivations of the spectra — those live in the imported Validation files — but confirmations that the canonical Triangle exposes the expected real numbers.</p>
+
+<div class="thm-env thm-lemma">
+The three sides of the canonical Triangle carry the values
+$$\text{causal\_set\_side.value} = 6, \qquad \text{spin\_network\_side.value} = 1, \qquad \text{lqc\_bounce\_side.value} = \tfrac{517}{100}.$$
+</div>
+
+<div class="thm-proof">
+Each identity unfolds the canonical instance and the corresponding imported measurement and then computes. In Lean, <code>causal_set_value_eq_six</code> is discharged by <code>simp [canonicalTriangle, bd_2d_chain_action]</code>; <code>spin_network_value_eq_one</code> by <code>simp [canonicalTriangle, lqg_min_nonzero_spin_label]</code>; and <code>lqc_bounce_value_eq_five_seventeen</code> by <code>simp [canonicalTriangle, lqc_area_gap_over_planck_squared]</code>, which rewrites the stored decimal $5.17$ as the rational $517/100$. The value $5.17$ is the experimentally cited central value of the area gap with $\gamma \approx 0.2375$; the simp normal form is exact in $\mathbb{Q} \hookrightarrow \mathbb{R}$.
+</div>
+
+<h2>The shared lower bound</h2>
+
+<p>The conceptual heart of the file is a single theorem asserting that all three minimum quanta are at least one in their natural units. It is the pregeometric analogue of the info-thermodynamic Triangle's $kT\ln 2$ agreement and the holographic Triangle's saturation-equals-one statement.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Minimum-quantum witness.)</strong> Each side of the canonical pregeometric Triangle has value at least $1$:
+$$\text{causal\_set\_side.value} \geq 1, \qquad \text{spin\_network\_side.value} \geq 1, \qquad \text{lqc\_bounce\_side.value} \geq 1.$$
+</div>
+
+<div class="thm-proof">
+The statement is the conjunction of three inequalities, proved component-wise after unfolding. For the causal-set side, <code>simp only [canonicalTriangle, bd_2d_chain_action]</code> reduces the goal to $6 \geq 1$, closed by <code>norm_num</code>. For the spin-network side, unfolding leaves $1 \geq 1$, again closed by <code>norm_num</code>. For the LQC-bounce side, unfolding leaves $\tfrac{517}{100} \geq 1$, i.e. $5.17 \geq 1$, closed by <code>norm_num</code>. The three sub-goals are assembled by <code>refine ⟨?_, ?_, ?_⟩</code>.
+</div>
+
+<p>What does this lower bound <em>mean</em>? In each theory the relevant quantity is measured in units of the theory's own smallest admissible quantum, and "$\geq 1$" is precisely the statement that nothing smaller than one quantum exists. The spin-network side saturates the bound exactly — its minimum label <em>is</em> $1$, the irreducible floor of the $SU(2)$ representation lattice — while the causal-set ($6$) and LQC ($5.17$) sides exceed it because their natural quanta are composite: the Benincasa–Dowker action accumulates contributions from the discrete d'Alembertian's stencil, and the area gap carries the $4\sqrt{3}\,\pi\gamma$ prefactor of the $\sqrt{j(j+1)}$ spectrum. The unity therefore lies in the floor, not in the precise height of each value. A companion non-degeneracy theorem, <code>triangle_all_positive</code>, records the weaker but logically prior fact that all three values are strictly positive, by the same component-wise <code>norm_num</code> strategy.</p>
+
+<h2>Dimensional consistency</h2>
+
+<p>For the Triangle correspondence to be more than a numerical coincidence, the three sides must be commensurable. They are: each measurement is a pure number or a ratio in natural units, carrying the dimensionless dimension tag.</p>
+
+<div class="thm-env thm-lemma">
+All three sides of the canonical Triangle are dimensionless:
+$$\text{causal\_set\_side.dimension} = \text{spin\_network\_side.dimension} = \text{lqc\_bounce\_side.dimension} = \mathtt{Dimension.dimensionless}.$$
+</div>
+
+<div class="thm-proof">
+Each equality holds by <code>rfl</code>: the dimension field of each imported measurement is set to <code>Dimension.dimensionless</code> in its defining Validation file, so the projection through the canonical instance reduces definitionally. The Benincasa–Dowker action is a pure count, the spin label is an integer representation index, and the area gap is expressed as a ratio $\Delta/\ell_P^2$ — all dimensionless. This uniform signature distinguishes the pregeometric Triangle from the holographic one, which mixes a mass dimension with two dimensionless slots, and aligns it with the fully dimensionless info-thermodynamic Triangle.
+</div>
+
+<h2>From Triangle to Tetrahedron: the operational fourth vertex</h2>
+
+<p>The three Triangle vertices are all <em>theoretical</em> minimum quanta — each is internal to a discretization scheme. A structurally distinct fourth datum promotes the Triangle to a Tetrahedron: the <em>operational</em> parameter that calibrates the discretization against experiment. In loop quantum gravity this is the Barbero–Immirzi parameter $\gamma \approx 0.2375$, fixed by demanding that the microscopic state-counting of horizon spin networks reproduce the Bekenstein–Hawking entropy $S_{\mathrm{BH}} = A/(4G\hbar)$ on a Schwarzschild horizon. This mirrors the operational fourth vertices added to the other two families — Moreva's 2014 measurement for info-thermodynamics, the GW150914 dynamical formation for holography.</p>
+
+<div class="thm-env thm-definition">
+The <strong>pregeometric Tetrahedron</strong> extends the <code>Triangle</code> structure with a fourth field <code>operational_calibration_side : Measurement</code>. Its canonical instance reuses the three Triangle representatives and assigns the new field the Barbero–Immirzi parameter $\mathtt{lqg\_barbero\_immirzi\_parameter}$, $\gamma \approx 0.2375$.
+</div>
+
+<p>Because <code>Tetrahedron</code> is declared as <code>extends Triangle</code>, it inherits a <code>toTriangle</code> projection. The theorem <code>canonicalTetrahedron_toTriangle</code> confirms by <code>rfl</code> that forgetting the operational vertex recovers exactly the canonical Triangle, and <code>canonicalTetrahedron_operational</code> confirms, also by <code>rfl</code>, that the fourth field is the Barbero–Immirzi measurement.</p>
+
+<p>The defining structural feature of the fourth vertex is that it does <em>not</em> obey the minimum-quantum unity — and the file proves this explicitly.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(The operational vertex is a calibration, not a quantum.)</strong> The Barbero–Immirzi vertex is strictly positive yet strictly below the minimum-quantum threshold of $1$:
+$$0 < \text{operational\_calibration\_side.value} < 1, \qquad \text{operational\_calibration\_side.value} \approx 0.2375.$$
+</div>
+
+<div class="thm-proof">
+Both bounds unfold the canonical Tetrahedron and the imported Barbero–Immirzi measurement via <code>simp only [canonicalTetrahedron, lqg_barbero_immirzi_parameter]</code>, reducing to numerical goals on the stored value $0.2375$. Positivity (<code>canonicalTetrahedron_operational_positive</code>) becomes $0 < 0.2375$ and the sub-unit bound (<code>operational_below_minimum_quantum_threshold</code>) becomes $0.2375 < 1$, each closed by <code>norm_num</code>. The strict inequality $\gamma < 1$ is the formal witness that the operational vertex plays a different role from the three minimum quanta: it is a dimensionless calibration tying the discrete area spectrum to classical black-hole thermodynamics, and there is no reason for such a calibration to respect the $\geq 1$ floor. The full four-way positivity statement <code>tetrahedron_all_positive</code> bundles the three Triangle positivities with this one, again by component-wise <code>norm_num</code>.
+</div>
+
+<p>The contrast $\gamma < 1$ against the three quanta $\geq 1$ is exactly what justifies the fourth vertex as <em>distinct</em> rather than redundant: were $\gamma$ another minimum quantum it would respect the same bound; that it does not is the type-level signature of its operational character.</p>
+
+<h2>What the module does and does not establish</h2>
+
+<p>It is worth restating the honest scope of this formalization. The module proves that three independently established minimum quanta of discretized spacetime — drawn from causal-set theory, loop quantum gravity, and loop quantum cosmology — share a common floor, and it organizes them, together with the Barbero–Immirzi calibration, into a four-vertex structure whose projections and bounds are mechanically checked. It does <em>not</em> derive any of the underlying spectra: the Benincasa–Dowker action value, the $SU(2)$ representation floor, the area gap, and the Barbero–Immirzi value are all imported from their respective Validation measurements. The content is the structural correspondence, not a new spectral derivation; the Triangle proves the three theories share a floor, not why each floor sits where it does.</p>
+
+<p>The file is fully discharged — zero declarations carry <code>sorry</code>, zero proofs are open, and zero axioms beyond Lean's foundations are invoked. Every theorem closes by <code>rfl</code>, <code>simp</code>, or <code>norm_num</code>. With this third family complete, PhysProof's Triangle pattern stands proven across information thermodynamics, holography, and pregeometry, establishing it as a reusable template: whenever three existing measurements witness one physical principle, the Triangle is the type-level instrument that makes the unity visible and checkable.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>D. M. T. Benincasa and F. Dowker, "The scalar curvature of a causal set," <em>Phys. Rev. Lett.</em> <strong>104</strong>, 181301 (2010). doi:10.1103/PhysRevLett.104.181301.</li>
+<li>C. Rovelli and L. Smolin, "Discreteness of area and volume in quantum gravity," <em>Phys. Rev. D</em> <strong>52</strong>, 5743–5759 (1995). doi:10.1103/PhysRevD.52.5743.</li>
+<li>A. Ashtekar and J. Lewandowski, "Background independent quantum gravity: a status report," <em>Class. Quantum Grav.</em> <strong>21</strong>, R53–R152 (2004). doi:10.1088/0264-9381/21/15/R01.</li>
+<li>M. Bojowald, "Absence of a singularity in loop quantum cosmology," <em>Phys. Rev. Lett.</em> <strong>86</strong>, 5227–5230 (2001). doi:10.1103/PhysRevLett.86.5227.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

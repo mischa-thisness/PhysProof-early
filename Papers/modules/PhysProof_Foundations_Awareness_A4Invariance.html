@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWARENESS · A4 invariance under benchmark revision (§8.1) — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Structural Invariance of Awareness Under Benchmark Revision: A Formal Anchor for the §8.1 Overfitting Response</h2>
+
+<p>One of the oldest objections to any quantitative program that grades itself against empirical data is the objection from <em>overfitting</em>, or in its sociological form, <em>Goodhart's law</em>: when a measure becomes a target, it ceases to be a good measure. PhysProof's <code>IsAware</code> predicate scores a physical-awareness system in part against an empirical benchmark — a list of experiments, each carrying a predicted value, a measured value, and an error bound. The natural worry is that PhysProof has merely been tuned until it agrees with the Particle Data Group tables, so that its agreement carries no epistemic content beyond the curve-fitting that produced it. This module formalizes the precise sense in which that worry does not apply. It proves that the awareness predicate is <em>invariant</em> under any benchmark revision that preserves the structural content of every experiment: changing which numbers the benchmark records, so long as the records remain structurally identical, cannot change whether a system counts as aware.</p>
+
+<p>The point is subtle, and the module is honest about what it does and does not establish. It does not prove that PhysProof is right about physics, nor that the fine-structure constant is what PhysProof says it is. It proves something narrower and, for the overfitting objection, exactly to the point: that the dependence of <code>IsAware</code> on the benchmark factors entirely through the three-field structure of each <code>BenchmarkExperiment</code>, and never through a numerical constant buried inside a proof body. A system that had been fitted to a benchmark would have theorems whose proofs reference the target numbers directly; such proofs would break, or change truth value, when the benchmark were revised. The invariance theorem certifies that PhysProof is not such a system. This is the machine-checkable half of the V2 §8.1 argument that A4 — the empirical-adequacy clause of the awareness predicate — is distinguished from benchmark fitting by structural derivation rather than by post-hoc tuning.</p>
+
+<h2>Physical and Methodological Background</h2>
+
+<p>The awareness framework of PhysProof formalizes a four-clause predicate, A1–A4, on a <code>PhysicalAwareSystem</code>: a system carries internal physical degrees of freedom $P$, an awareness state space $A$, a coupling map $f$, a classifier, and an empirical benchmark. Clauses A1–A3 govern the internal structure — the representability of physical states, the well-posedness of the coupling, and the consistency of the classifier — and make no reference to empirical data. Clause A4 is the empirical-adequacy clause: it asks that the system's predictions agree with measured values to within a tolerance $\varepsilon$, judged against the benchmark.</p>
+
+<p>This is exactly where the Goodhart-style critique bites. The methodological literature distinguishes several failure modes. Recht et al. (2019) demonstrated empirically that models tuned against a fixed image-classification benchmark generalize worse than their headline numbers suggest, precisely because the benchmark has been implicitly optimized against. Manheim and Garrabrant (2019) gave a taxonomy of Goodhart variants — regressional, extremal, causal, adversarial — clarifying that "the measure becomes a target" is not one phenomenon but several. In high-energy physics the analogous concern is the look-elsewhere effect formalized by Gross and Vitells (2010): apparent significance inflates when the search is implicitly conducted over many hypotheses. And underlying all of this is the Lakatosian (1970) observation that a research program can protect its hard core indefinitely by absorbing anomalies into auxiliary hypotheses — fitting the protective belt to the data after the fact.</p>
+
+<p>PhysProof's V2 §8.1 response to these concerns has three components: <em>structural derivation</em> (physical constants emerge from the formalism's structure, not from fitting), <em>temporal separation</em> (the benchmark is pre-registered, so the next PDG/CODATA release is a held-out test set), and <em>interval geometry</em> (agreement is judged against published error bounds, not chosen tolerances). The present module formalizes the first of these. The temporal-separation component remains, deliberately, a pre-registration commitment: the next CODATA release is a genuine held-out test, and the corresponding theorem is tagged <code>pre-registered-test-set</code> in the project's sorry database so that the commitment cannot be silently abandoned. The interval-geometry component is the subject of a separate, complementary formulation discussed at the end of this paper.</p>
+
+<h2>The Compatibility Relation, Carefully Stated</h2>
+
+<p>The mathematical heart of the module is the choice of compatibility relation between benchmarks. This choice is not cosmetic: it determines whether the invariance theorem is true, and a weaker choice made in the V2 scope document was provably insufficient. We begin with the experiment-level relation.</p>
+
+<div class="thm-env thm-definition">
+A <code>BenchmarkExperiment</code> $e$ carries three structural fields: a predicted value $e.\mathrm{predicted}$, a measured value $e.\mathrm{measured}$, and an error bound $e.\mathrm{errorBound}$, all real-valued. Two experiments $e_1, e_2$ are <strong>compatible revisions</strong>, written $\mathrm{CompatibleExperiment}(e_1, e_2)$, when all three fields agree:
+$$ e_1.\mathrm{predicted} = e_2.\mathrm{predicted}, \qquad e_1.\mathrm{measured} = e_2.\mathrm{measured}, \qquad e_1.\mathrm{errorBound} = e_2.\mathrm{errorBound}. $$
+</div>
+
+<p>The decision to require equality on all three fields — and in particular on the measured value — is the "careful statement" promised in the V2 scope document, §iv. The earlier V2 formulation required only equality of predictions and error bounds, omitting the measured value on the intuition that a "structural" revision should be allowed to update the recorded measurement. That intuition is wrong for the iff, and the module records the counterexample explicitly.</p>
+
+<div class="thm-env thm-lemma">
+The two-field compatibility relation (predictions and error bounds equal, measured values free) does not support the invariance iff. There exist a system $S$, a tolerance $\varepsilon$, and two-field-compatible benchmarks $B_1, B_2$ with $\mathrm{IsAware}(S.\mathrm{withBenchmark}\,B_1,\varepsilon)$ true and $\mathrm{IsAware}(S.\mathrm{withBenchmark}\,B_2,\varepsilon)$ false.
+</div>
+
+<div class="thm-proof">
+Take a single-experiment benchmark and the pair
+$$ e_1 = \langle p=1,\ m=1,\ \mathrm{eb}=0.1\rangle, \qquad e_2 = \langle p=1,\ m=10,\ \mathrm{eb}=0.1\rangle, $$
+with $\varepsilon = 1$. The predictions ($p=1$) and error bounds ($\mathrm{eb}=0.1$) agree, so the two-field relation holds. But A4 compares prediction to measurement against the tolerance: with $m=1$ the residual $|p-m|=0$ passes, whereas with $m=10$ the residual $|p-m|=9$ fails for any reasonable $\varepsilon$. Hence the awareness verdict flips, and the iff fails under the two-field relation.
+</div>
+
+<p>This is precisely the regressional-Goodhart trap in miniature: a relation that ignores the measured value would let one substitute the benchmark's empirical content while claiming "structural" equivalence. Requiring measured-value equality closes the gap, and the resulting relation is exactly <em>equality of benchmarks up to list order</em>. That is the honest statement of what §8.1 commits to. The benchmark-level relation lifts the experiment-level one pointwise.</p>
+
+<div class="thm-env thm-definition">
+Two empirical benchmarks $B_1, B_2$ are <strong>compatible revisions</strong>, $\mathrm{CompatibleRevision}(B_1, B_2)$, when their experiment lists have equal length and are pointwise compatible:
+$$ |B_1.\mathrm{experiments}| = |B_2.\mathrm{experiments}| \ \wedge\ \forall\, i,\ \mathrm{CompatibleExperiment}\big(B_1.\mathrm{experiments}[i],\ B_2.\mathrm{experiments}[i]\big). $$
+In Lean the universal quantifier ranges over $i : \mathrm{Fin}\,|B_1.\mathrm{experiments}|$, with an explicit witness $h : i < |B_2.\mathrm{experiments}|$ supplied so that the right-hand index typechecks.
+</div>
+
+<p>One further piece of machinery is needed: a setter that swaps a system's benchmark while leaving every other field fixed.</p>
+
+<div class="thm-env thm-definition">
+For a system $S$ and benchmark $B$, the system $S.\mathrm{withBenchmark}\,B$ agrees with $S$ on $P$, $A$, $f$, and the classifier, and carries $B$ as its benchmark. The non-emptiness invariant on <code>EmpiricalBenchmark</code> guarantees that the result is again a well-formed <code>PhysicalAwareSystem</code>.
+</div>
+
+<h2>The Invariance Theorem</h2>
+
+<div class="thm-env thm-theorem">
+Let $S$ be a physical-aware system, $\varepsilon \in \mathbb{R}$ a tolerance, and $B_1, B_2$ benchmarks with $\mathrm{CompatibleRevision}(B_1, B_2)$. Then
+$$ \mathrm{IsAware}(S.\mathrm{withBenchmark}\,B_1,\ \varepsilon) \ \longleftrightarrow\ \mathrm{IsAware}(S.\mathrm{withBenchmark}\,B_2,\ \varepsilon). $$
+</div>
+
+<p>This is the closed theorem <code>A4_invariance_under_benchmark_revision</code>. It was planted as an open <code>sorry</code> in session 309's V2 scope and closed in the same session by the careful-statement move — strengthening the compatibility relation from two fields to three. The module carries an <code>assert_no_sorry</code> guard, so the proof is genuinely complete and axiom-free at the module level. The full argument follows.</p>
+
+<div class="thm-proof">
+The proof proceeds in three steps: lift pointwise field equality to list equality, lift list equality to benchmark equality, then collapse the iff by reflexivity.
+
+<p><strong>Step 1 (field equalities $\Rightarrow$ list equality).</strong> We show $B_1.\mathrm{experiments} = B_2.\mathrm{experiments}$ by list extensionality (<code>List.ext_get</code>), whose hypotheses are equal length — supplied by the first conjunct of $\mathrm{CompatibleRevision}$ — and pointwise equality of entries. Fix an index $n$ with proofs $h_1 : n < |B_1.\mathrm{experiments}|$ and $h_2 : n < |B_2.\mathrm{experiments}|$. The second conjunct of the hypothesis yields a witness and a compatibility record $\mathrm{compat}$ at index $\langle n, h_1\rangle$, giving the three field equalities
+$$ \mathrm{hp} : p_1 = p_2, \qquad \mathrm{hm} : m_1 = m_2, \qquad \mathrm{heb} : \mathrm{eb}_1 = \mathrm{eb}_2 $$
+for the predicted, measured, and error-bound fields at that position. Destructuring both entries into their triples $\langle p_1, m_1, \mathrm{eb}_1\rangle$ and $\langle p_2, m_2, \mathrm{eb}_2\rangle$ and rewriting, the structural equality of the two entries follows because a <code>BenchmarkExperiment</code> is a record with exactly these three fields; <code>simp_all</code> rebuilds the entry equality from the three component equalities. By extensionality the experiment lists are equal.</p>
+
+<p><strong>Step 2 (list equality $\Rightarrow$ benchmark equality).</strong> An <code>EmpiricalBenchmark</code> consists of an experiments list together with a <code>Prop</code>-valued non-emptiness invariant. Because the invariant lives in <code>Prop</code>, it is proof-irrelevant: any two proofs of it are definitionally equal. Hence agreement on the experiments field forces agreement on the entire record. Destructuring both benchmarks and discharging the residual proof-irrelevant field with <code>simp_all</code> yields $B_1 = B_2$.</p>
+
+<p><strong>Step 3 (reflexivity).</strong> Rewriting by $B_1 = B_2$ identifies $S.\mathrm{withBenchmark}\,B_1$ with $S.\mathrm{withBenchmark}\,B_2$ syntactically. The goal becomes an iff between identical propositions, closed by reflexivity. Crucially, no expansion of <code>IsAware</code> is needed: clauses A1, A2, A3 never reference the benchmark field, and A4 — the only clause that does — is now comparing identical data on both sides. The benchmark-dependence of <code>IsAware</code> has been shown to factor entirely through the benchmark record itself.
+</div>
+
+<p>The structural significance of the proof is worth emphasizing over its brevity. The argument never unfolds the awareness predicate or inspects any numerical constant. It works at any witness level, regardless of how many experiments the benchmark contains or what values they record, because it relies only on positional structural identity. A system that had been fitted to a benchmark — one whose proofs cited the target numbers — could not admit this proof, because the rewrite in Step 3 would not close: the cited constants would survive the benchmark swap and obstruct reflexivity. The theorem is thus a certificate that PhysProof's numerical content lives in <code>BenchmarkExperiment</code> structure fields and nowhere in its proof bodies. Session 214's earlier result — that the CODATA 2018→2022 fine-structure-constant $3.1\sigma$ shift is itself a theorem — is the concrete instance that this invariance generalizes.</p>
+
+<h2>What the Theorem Does Not Establish</h2>
+
+<p>The module is careful to delimit its scope, and so should this paper. The invariance proved here is an <em>iff</em> precisely because the compatibility relation is equality up to list order. The moment one admits genuine measured-value drift — a non-trivial tolerance envelope $|m_1 - m_2| \le \delta \cdot \mathrm{errorBound}$ — the iff is false, by the same counterexample logic as the two-field lemma above. What survives drift is at most a one-directional, $\varepsilon$-shifted implication:
+$$ \mathrm{IsAware}(S.\mathrm{withBenchmark}\,B_1,\ \varepsilon) \ \longrightarrow\ \mathrm{IsAware}(S.\mathrm{withBenchmark}\,B_2,\ \varepsilon + \delta). $$
+This is genuine content for a future V3 formulation and is logically separable from the structural invariance proved here. The two statements are complementary halves of the §8.1 pre-registration commitment: the structural theorem is about <em>structure</em> (where do the numbers live?), while the future-PDG-release theorem is about <em>behaviour</em> (how does the verdict respond to real empirical drift?). Neither entails the other, and both are needed for the full anti-Goodhart argument. The module makes this division formal, which is itself part of the methodological honesty the §8.1 response demands: it resists the Lakatosian temptation to let one theorem quietly stand in for a claim it does not support.</p>
+
+<h2>Conclusion</h2>
+
+<p>The overfitting objection asks whether PhysProof's empirical agreement is earned by structural derivation or manufactured by tuning. This module answers the structural half of that question with a closed, axiom-free theorem: the awareness verdict is invariant under any benchmark revision that preserves the structural content of every experiment, because the benchmark-dependence of <code>IsAware</code> factors entirely through the <code>BenchmarkExperiment</code> record and never through a proof body. The careful statement of the compatibility relation — equality on all three fields, not two — is what makes the iff true, and the rejected two-field relation is preserved as a documented counterexample so the strengthening cannot be mistaken for a weakening. What remains open is the behavioural complement: invariance under genuine measured-value drift, captured by an $\varepsilon$-shifted forward implication and tied to the held-out PDG/CODATA test set. That commitment is pre-registered, tagged in the sorry database, and deliberately not collapsed into the present result.</p>
+
+<ol>
+<li>Goodhart, C. A. E. (1975). <em>Problems of Monetary Management: The U.K. Experience.</em> Papers in Monetary Economics, Reserve Bank of Australia.</li>
+<li>Lakatos, I. (1970). Falsification and the Methodology of Scientific Research Programmes. In <em>Criticism and the Growth of Knowledge</em>, Cambridge University Press, 91–196.</li>
+<li>Gross, E. and Vitells, O. (2010). Trial factors for the look elsewhere effect in high energy physics. <em>The European Physical Journal C</em>, 70, 525–530.</li>
+<li>Manheim, D. and Garrabrant, S. (2019). Categorizing Variants of Goodhart's Law. arXiv:1803.04585.</li>
+<li>Recht, B., Roelofs, R., Schmidt, L., and Shankar, V. (2019). Do ImageNet Classifiers Generalize to ImageNet? <em>Proceedings of the 36th International Conference on Machine Learning</em>; arXiv:1902.10811.</li>
+<li>The Participatory Proof — PhysProof Awareness papers, §8.1 (V2, April 2026). https://physproof.thisness.us/awareness</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

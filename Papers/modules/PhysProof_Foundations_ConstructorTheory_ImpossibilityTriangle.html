@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constructor Impossibility Triangle — No-Cloning / No-Signaling / Mass Gap — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>The Constructor Impossibility Triangle: No-Cloning, No-Signaling, and the Mass Gap as a Single Negative Law</h2>
+
+<p>Most of physics is written in the grammar of <em>evolution</em>: given a state now, the equations of motion tell us the state later. Constructor theory, introduced by Deutsch in 2013 and developed into a theory of information by Marletto and Deutsch in 2015, proposes a different grammar. Instead of asking how a system moves through its state space, it asks a prior and more austere question: <em>which transformations are possible at all, and which are forbidden?</em> A "task" is an abstract specification of an input-output transformation, and a "constructor" is whatever object can perform that task repeatably without itself being used up. The fundamental claims of constructor theory are not differential equations but impossibility statements — declarations that for certain tasks, no constructor can exist. The slogan is that the laws of physics are best expressed as a catalogue of which tasks are possible and which are impossible.</p>
+
+<p>This module formalizes a small but load-bearing piece of that catalogue. It collects three impossibility statements — three of the canonical no-go theorems that every introduction to constructor theory names — and certifies, inside the Lean 4 proof assistant, that they share a single structural role. The three are quantum no-cloning, relativistic no-signaling, and the Yang–Mills mass gap. They live in three very different corners of physics: the first in quantum information theory, the second in special relativity, the third in quantum field theory. Yet each says the same kind of thing. Each picks out a class of tasks and asserts that the universe contains no constructor for it. The file makes that shared form visible <em>at the type level</em>, so that a machine can check the three impossibilities really do hang together as instances of one pattern.</p>
+
+<p>Why does this matter to a physicist? Because the empirical anchor is not a curiosity. No-cloning is the linearity-enforced fact that underpins the security of quantum key distribution: an eavesdropper cannot copy an unknown quantum state without disturbing it, so secret keys distributed over quantum channels are protected by a law of nature rather than by computational hardness. No-signaling is what reconciles the nonlocal correlations of entangled pairs with relativistic causality — Bell correlations are real and measured, but they carry no usable signal. And the mass gap is the heart of the Clay Millennium Prize problem on Yang–Mills theory: the conjecture that the quantum theory of a non-abelian gauge field has a strictly positive lowest excitation energy $\Delta > 0$ above its vacuum. Restated constructor-theoretically, this last is the claim that <em>no constructor can excite the vacuum to an energy in the open interval $(0, \Delta)$</em>. The whole purpose of the PhysProof project is to climb, formalization by formalization, toward that existence-and-mass-gap statement, and the constructor-theoretic framing supplies a substrate-independent language for exactly the kind of existence claim the Clay problem demands.</p>
+
+<p>This is the fourth in a family of "Triangle" modules in the PhysProof foundations. The earlier three each tied three physical statements to a shared <em>positive</em> numerical fixed point: the $kT \ln 2$ Landauer bound in the information-thermodynamic Triangle, the geometric factor $1/4$ in the holographic Bekenstein–Bousso Triangle, and a minimum discrete quantum in the pregeometric Triangle. This Triangle is novel in that its through-line is a <em>negative</em> structural property — task impossibility — rather than a number. It is Wheeler's "It from Bit" rendered in operational form: physical reality emerges not merely from the yes/no answers an apparatus elicits, but from the structure of <em>possible-versus-impossible</em> answers to "can this task be performed?" The three sides of the Triangle are three of the most consequential "no" answers the universe gives.</p>
+
+<h2>The constructor-theoretic setting</h2>
+
+<p>We recall the minimal vocabulary the formalization rests on. The development takes "task" and "constructor" as primitive structured objects and builds an impossibility predicate on top of them.</p>
+
+<div class="thm-env thm-definition">
+A <strong>task</strong> $T$ is a specification of a transformation from a set of legitimate input attributes to a set of legitimate output attributes. A <strong>constructor</strong> for $T$ is an object that, presented with a substrate bearing an input attribute of $T$, deterministically delivers a substrate bearing the corresponding output attribute, and is left in a state able to perform $T$ again. A task $T$ is <strong>possible</strong>, written $\neg\,T.\mathrm{IsImpossible}$, when a constructor for $T$ exists (or can be approximated to arbitrary accuracy); it is <strong>impossible</strong>, written $T.\mathrm{IsImpossible}$, when the laws of physics permit no such constructor.
+</div>
+
+<p>The substantive physics of constructor theory lives in the predicate $\mathrm{IsImpossible}$. A law of physics, in this idiom, is precisely a true statement of the form $T.\mathrm{IsImpossible}$ for some task $T$. The present module organizes three such laws using an enumeration that names the three canonical impossibilities directly.</p>
+
+<div class="thm-env thm-definition">
+The inductive type $\mathsf{FundamentalImpossibility}$ (declared in <code>MassGapAsImpossibility.lean</code>) has exactly three constructors,
+$$\mathsf{noCloning}, \quad \mathsf{noSignaling}, \quad \mathsf{massGap},$$
+each a type-level token standing for one constructor-theoretic no-go theorem. The type carries decidable equality, so distinctness of any two tokens is mechanically checkable.
+</div>
+
+<p>The three tokens are not interchangeable labels: they are the three impossibilities Deutsch (2013) and Marletto–Deutsch (2015) repeatedly cite as paradigmatic — one drawn from information theory, one from relativity, one from quantum field theory. The Triangle structure assembles them.</p>
+
+<div class="thm-env thm-definition">
+An <strong>Impossibility Triangle</strong> is a structure with three fields,
+$$\langle\, \mathrm{no\_cloning\_side},\ \mathrm{no\_signaling\_side},\ \mathrm{mass\_gap\_side}\,\rangle,$$
+each of type $\mathsf{FundamentalImpossibility}$. The <strong>canonical Impossibility Triangle</strong> is the instance
+$$\mathcal{T} := \langle\, \mathsf{noCloning},\ \mathsf{noSignaling},\ \mathsf{massGap}\,\rangle.$$
+</div>
+
+<h2>The three sides as physics</h2>
+
+<p>Before turning to the formal coherence theorems, we restate each side in its native physical language, because the content of the Triangle lives in <em>what the three tokens denote</em>, not in the bookkeeping that ties them together.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(No-cloning, Wootters–Zurek 1982.)</strong> There is no constructor performing the universal cloning task: there exists no unitary $U$ and fixed blank state $\lvert b\rangle$ such that $U(\lvert\psi\rangle\otimes\lvert b\rangle) = \lvert\psi\rangle\otimes\lvert\psi\rangle$ for every $\lvert\psi\rangle\in\mathcal{H}$. Hence the cloning task is impossible: $\mathrm{Clone}.\mathrm{IsImpossible}$.
+</div>
+
+<div class="thm-proof">
+Suppose such a $U$ existed and let $\lvert\psi\rangle, \lvert\phi\rangle$ be two non-orthogonal states. Then
+$$U(\lvert\psi\rangle\otimes\lvert b\rangle) = \lvert\psi\rangle\otimes\lvert\psi\rangle, \qquad U(\lvert\phi\rangle\otimes\lvert b\rangle) = \lvert\phi\rangle\otimes\lvert\phi\rangle.$$
+Taking the inner product of the two left-hand sides and the two right-hand sides, and using unitarity (which preserves inner products), gives
+$$\langle\psi,\phi\rangle = \langle\psi,\phi\rangle^2.$$
+The equation $z = z^2$ over $\mathbb{C}$ forces $z\in\{0,1\}$, so $\langle\psi,\phi\rangle\in\{0,1\}$: the two states are either orthogonal or identical. This contradicts the assumption that $\lvert\psi\rangle$ and $\lvert\phi\rangle$ are an arbitrary non-orthogonal pair. The obstruction is exactly the <em>linearity</em> of quantum evolution, which is why constructor theory classifies the copyability of information as the dividing line between classical and quantum: classical information is the kind that <em>can</em> be cloned. The constructor-theoretic witness is the theorem <code>quantum_no_cloning_from_constructors</code> imported from <code>InformationMedium.lean</code>; this module forces a reference to it so that any future rename surfaces here as a compile error.
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(No-signaling.)</strong> There is no constructor that, acting on one half of a shared entangled pair, transmits a classical message to a distant holder of the other half faster than light. Equivalently, the local marginal statistics on one wing are independent of the choice of measurement setting on the other wing.
+</div>
+
+<div class="thm-proof">
+Let $\rho_{AB}$ be a bipartite state and let $\{M^x_a\}_a$ be a POVM applied at wing $A$ under setting $x$. The reduced state seen at wing $B$, conditioned only on the fact that some measurement was made at $A$ (and before any classical communication of $A$'s outcome), is
+$$\rho_B = \operatorname{tr}_A\!\Big(\sum_a (M^x_a \otimes \mathbb{1})\,\rho_{AB}\,(M^x_a \otimes \mathbb{1})^\dagger\Big) = \operatorname{tr}_A\!\big((\textstyle\sum_a M^{x\dagger}_a M^x_a \otimes \mathbb{1})\,\rho_{AB}\big) = \operatorname{tr}_A(\rho_{AB}),$$
+where the last equality uses the POVM completeness relation $\sum_a M^{x\dagger}_a M^x_a = \mathbb{1}$. The result is manifestly independent of the setting $x$. Therefore no information about $x$ — and hence no signal — propagates to $B$. Bell correlations survive (the <em>joint</em> statistics depend on both settings), but they cannot be used to communicate. In this file the no-signaling side is represented at the type-symbol level by the token $\mathsf{noSignaling}$; a full Task-level formalization is deferred to a follow-up together with the operational fourth vertex discussed below. The structural argument is nonetheless exact at the abstraction layer the module targets.
+</div>
+
+<div class="thm-open-problem" data-difficulty="hard"><span class="difficulty-badge">hard</span>
+<strong>(Mass gap, Yang–Mills / Jaffe–Witten 2000.)</strong> For a non-abelian gauge group such as $SU(N)$, there exists a non-trivial quantum Yang–Mills theory on $\mathbb{R}^4$ whose Hamiltonian $H$ has a spectral gap: a constant $\Delta > 0$ such that $\sigma(H) \subseteq \{0\}\cup[\Delta,\infty)$, with the vacuum the unique state of energy $0$. Constructor-theoretically: <em>the task of exciting the vacuum to any energy in the open interval $(0,\Delta)$ is impossible.</em>
+<p><strong>Status in this module.</strong> The constructor-theoretic <em>restatement</em> — that sub-$\Delta$ vacuum excitation is an impossible task — is formalized and carries the witness <code>mass_gap_as_impossible_task</code> from <code>MassGapAsImpossibility.lean</code>, referenced here so renames surface as compile errors. What remains open is the underlying physics: a from-first-principles construction of the quantum Yang–Mills theory and a proof that $\Delta > 0$. This is the Clay Millennium Prize problem itself.</p>
+<p><strong>Known approaches.</strong> Constructive quantum field theory (Glimm–Jaffe program) controls super-renormalizable models in lower dimensions but stalls at four-dimensional non-abelian gauge theory; lattice gauge theory provides strong numerical evidence for $\Delta>0$ but no continuum-limit existence proof; reflection-positivity and Osterwalder–Schrader reconstruction supply the bridge from Euclidean correlators to a Hamiltonian with the required spectral properties, contingent on building the measure. The PhysProof program treats the impossibility framing as a target the rest of the library climbs toward.</p>
+<p><strong>Difficulty.</strong> One of the seven Clay Millennium Problems; no accepted solution exists.</p>
+</div>
+
+<h2>Coherence of the Triangle</h2>
+
+<p>The module's own theorems do not attempt any of the three physics results from scratch — those are imported as witnesses or, in the mass-gap case, named as the open problem they are. What the module <em>proves</em>, fully and with zero sorrys, is that the three tokens cohere as a Triangle: that the canonical instance has the expected sides, that the three sides are genuinely distinct, and that they share a single type-level role. We give these proofs in full, since they are all complete.</p>
+
+<div class="thm-env thm-lemma">
+<strong>(Accessors.)</strong> The canonical Triangle $\mathcal{T}$ satisfies $\mathcal{T}.\mathrm{no\_cloning\_side} = \mathsf{noCloning}$, $\mathcal{T}.\mathrm{no\_signaling\_side} = \mathsf{noSignaling}$, and $\mathcal{T}.\mathrm{mass\_gap\_side} = \mathsf{massGap}$.
+</div>
+
+<div class="thm-proof">
+Each equation holds by $\mathsf{rfl}$. The canonical Triangle is <em>defined</em> field-by-field as $\langle \mathsf{noCloning}, \mathsf{noSignaling}, \mathsf{massGap}\rangle$, so projecting out a field returns the corresponding token definitionally; the two sides of each equation are the same normal form. These are the lemmas <code>canonicalImpossibilityTriangle_no_cloning</code>, <code>_no_signaling</code>, and <code>_mass_gap</code>.
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(Pairwise distinctness.)</strong> The three sides of $\mathcal{T}$ are pairwise distinct:
+$$\mathsf{noCloning}\neq\mathsf{noSignaling}, \quad \mathsf{noSignaling}\neq\mathsf{massGap}, \quad \mathsf{noCloning}\neq\mathsf{massGap}.$$
+</div>
+
+<div class="thm-proof">
+$\mathsf{FundamentalImpossibility}$ is an inductive type with three distinct nullary constructors, so it carries a $\mathsf{DecidableEq}$ instance. Each inequality is decided by reducing the equality test to its Boolean witness, which evaluates to $\mathsf{false}$; the $\mathsf{decide}$ tactic closes each goal. Constructors of an inductive type are injective and mutually disjoint (the "no confusion" principle), so distinct constructor names denote distinct values — this is what makes the type-level distinction <em>sharp</em>. Each substrate (quantum information, relativistic causality, the gauge-field vacuum) gets its own token, and the proof certifies they are not silently identified. These are <code>no_cloning_ne_no_signaling</code>, <code>no_signaling_ne_mass_gap</code>, <code>no_cloning_ne_mass_gap</code>, bundled together as the conjunction <code>triangle_sides_pairwise_distinct</code>, which is discharged by $\langle ?, ?, ?\rangle$ followed by $\mathsf{decide}$ on each conjunct.
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(Structural unity — the negative through-line.)</strong> All three sides of $\mathcal{T}$ are values of the one type $\mathsf{FundamentalImpossibility}$: each is, respectively, the $\mathsf{noCloning}$, $\mathsf{noSignaling}$, and $\mathsf{massGap}$ token.
+</div>
+
+<div class="thm-proof">
+The formal statement <code>triangle_sides_share_impossibility_type</code> is a triple conjunction of existentials, each asserting the corresponding side equals its token; it is discharged by exhibiting the obvious witnesses and closing each equality by $\mathsf{rfl}$. As a proposition it is trivially true — the fields are <em>declared</em> with that type, so they could not fail to be values of it. The mathematical content is not in the logical strength of the statement but in <em>which</em> three tokens are bundled: the theorem records, in machine-checkable form, that the no-cloning theorem, the no-signaling theorem, and the mass gap are being asserted to play <em>the same structural role</em> — they are all instances of $\mathrm{IsImpossible}$, differing only in substrate. This is the negative-form analogue of the earlier Triangles' numerical fixed points: where the information-thermodynamic Triangle agrees on the value $kT\ln 2$ and the holographic Triangle on the factor $1/4$, this Triangle agrees on a <em>property</em> — task impossibility — shared as type membership rather than as a number.
+</div>
+
+<p>Finally, the module includes two compile-time link checks, written as <code>example : True</code> goals that force a reference to <code>quantum_no_cloning_from_constructors</code> and <code>mass_gap_as_impossible_task</code> before closing by <code>trivial</code>. These do no mathematical work; they ensure that if either witness theorem is renamed in its home file, this Triangle fails to compile, keeping the documentation links honest. The file is closed by <code>assert_no_sorry</code> on all eight theorems, certifying machine-level that nothing rests on a placeholder.</p>
+
+<h2>Status, honest caveats, and the deferred vertex</h2>
+
+<p>It must be stated plainly what this module does and does not establish. It does <em>not</em> derive no-cloning, no-signaling, or the mass gap from Hilbert-space first principles inside this file. The no-cloning and mass-gap sides point to witness theorems in adjacent modules; the no-signaling side is represented only at the type-symbol level, with a Task-level formalization deferred; and the mass gap, restated as an impossible task, remains the unsolved Clay problem at its physical core. What this module <em>does</em> establish, completely and without sorrys, is the structural claim: that these three impossibilities are coherently bundled as instances of one constructor-theoretic pattern, that the bundling is sharp (the sides are distinct), and that the shared role is exactly type membership in $\mathsf{FundamentalImpossibility}$. The honest caveat is one of depth, not of gaps — the certification is of the structural argument, at the constructor-theoretic abstraction layer.</p>
+
+<p>Each of the three prior Triangle families later acquired an <em>operational</em> fourth vertex — an experimentally measured quantity making the family's fixed point or minimum observable, extending the Triangle to a Tetrahedron. For this family the natural fourth vertex is a <em>Bell-test no-signaling-rate bound</em>: the measured upper bound on any signaling rate carried through shared entangled pairs, certifying experimentally that the three impossibilities are <em>enforced</em> by the universe and not merely modelled. Tied to the Tsirelson bound on quantum correlations and to CHSH measurement campaigns, this operational vertex is reserved for a follow-up. Its role is structurally distinct from the three theoretical sides: the sides say the tasks are impossible, while the vertex says nature has been checked, repeatedly, to obey that impossibility. Together they would complete the "It from Bit in operational form" reading — physical reality as the structure of which tasks the universe permits and which it forbids.</p>
+
+<h2>References</h2>
+<ol>
+<li>Deutsch, D. (2013). "Constructor Theory." <em>Synthese</em> <strong>190</strong>, 4331–4359. doi:10.1007/s11229-013-0279-z. arXiv:1210.7439.</li>
+<li>Marletto, C. &amp; Deutsch, D. (2015). "Constructor Theory of Information." <em>Proc. R. Soc. A</em> <strong>471</strong>, 20150883. doi:10.1098/rspa.2015.0883. arXiv:1405.5563.</li>
+<li>Wootters, W. K. &amp; Zurek, W. H. (1982). "A Single Quantum Cannot Be Cloned." <em>Nature</em> <strong>299</strong>, 802–803. doi:10.1038/299802a0.</li>
+<li>Jaffe, A. &amp; Witten, E. (2000). "Quantum Yang–Mills Theory." Clay Mathematics Institute Millennium Prize Problem description.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

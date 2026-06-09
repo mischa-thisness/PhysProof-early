@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Information-Thermodynamic Triangle — Landauer / Szilard / Mandelstam-Tamm — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>The Information-Thermodynamic Triangle: Landauer, Szilard, and Mandelstam–Tamm at a Single Fixed Point</h2>
+
+<p>There is a number that keeps appearing wherever information meets physics. Write it as $k_B T \ln 2$ — the product of Boltzmann's constant, an absolute temperature, and the natural logarithm of two — and it surfaces in three apparently unrelated corners of physics. It is the minimum heat a computer must dump into its environment to erase one bit of memory. It is the maximum work a Maxwell demon can squeeze from a heat bath by knowing the answer to one yes/no question. And, in a closely related guise involving Planck's constant rather than Boltzmann's, $\pi\hbar/(2\Delta E)$ is the least time a quantum system needs to evolve into a state that is reliably distinguishable from where it started. The <code>ThermoTriangle</code> module of PhysProof takes seriously the suggestion — old folklore, sharpened by the modern thermodynamics-of-information program — that these three bounds are three views of one constant, and it makes that suggestion into a typechecked Lean object.</p>
+
+<p>The physical content is the claim that <em>information is physical</em>: that to know, to forget, or to compute carries a thermodynamic price denominated in joules, and that the same price tag governs the rate at which a quantum state can carry distinguishable information forward in time. Landauer (1961) established the erasure side; Szilard (1929), three decades earlier, had already established the extraction side through his single-molecule engine; Mandelstam and Tamm (1945) supplied the temporal analog through the energy–time uncertainty relation. The synthesis reviewed by Parrondo, Horowitz, and Sagawa (2015) recognizes the first two as two faces of one Maxwell-demon ledger — the demon's erasure debt of $k_B T \ln 2$ per bit exactly cancels the work credit of $k_B T \ln 2$ per bit it extracts, so that no net work emerges and the Second Law is preserved. PhysProof's contribution here is neither a new physical result nor a derivation of these bounds from microphysics. It is a formal <em>witness</em>: a Lean structure whose three fields point at three DOI-backed benchmark measurements, together with machine-checked arithmetic showing that, once normalized, the experimental Landauer saturation and the theoretical Szilard ceiling coincide within experimental error, while the temporal vertex sits on a dimensionally distinct footing.</p>
+
+<p>It is worth stating the scope honestly at the outset, because the module itself is scrupulous about it. The <code>Triangle</code> is a <em>structural correspondence</em>, not a unification theorem. It does not assert that Landauer's principle, Szilard's bound, and the Mandelstam–Tamm limit are logically reducible to one statement — they are genuinely distinct physical principles with distinct domains of validity. What the module proves, unconditionally and with zero <code>sorry</code> placeholders, is that the three benchmarks meet numerically at a shared constant and obey the consistency relations one would expect if they did share that constant. The file carries no open gaps; everything below is a complete, verified proof.</p>
+
+<h2>The three bounds in physical units</h2>
+
+<p>Before turning to the formalization, we record the three inequalities in the form a physicist would write them. Let $k_B$ be Boltzmann's constant, $T$ the temperature of a heat bath, $\hbar$ the reduced Planck constant, and $\Delta E$ the energy uncertainty (standard deviation of the Hamiltonian) of a quantum state.</p>
+
+<div class="thm-env thm-definition">
+<p><strong>The three vertices.</strong></p>
+<ol>
+<li><em>Landauer (energy per bit).</em> The heat $Q$ dissipated in the logically irreversible erasure of one bit satisfies
+$$ Q \;\ge\; k_B T \ln 2. $$
+</li>
+<li><em>Szilard (work per bit).</em> The work $W_{\mathrm{ext}}$ extractable from a heat bath using one bit of acquired information satisfies
+$$ W_{\mathrm{ext}} \;\le\; k_B T \ln 2. $$
+</li>
+<li><em>Mandelstam–Tamm (time per bit).</em> The time $\tau_\perp$ for a state to evolve to an orthogonal (perfectly distinguishable) state satisfies
+$$ \tau_\perp \;\ge\; \frac{\pi \hbar}{2\,\Delta E}. $$
+</li>
+</ol>
+</div>
+
+<p>Setting $k_B = \hbar = 1$, the first two bounds collapse onto the single dimensionless number $\ln 2 \approx 0.693$, while the third becomes the dimensionless action coefficient $\tau_\perp \,\Delta E \ge \pi/2 \approx 1.5708$. The module's organizing observation is that side 1 and side 2 share the constant $\ln 2$ exactly — they are the energy and work readings of the same bit — whereas side 3 lives in action units and requires the auxiliary identification $\Delta E \sim k_B T$ before any numerical comparison is even meaningful. This distinction is not glossed over; it is promoted to a theorem.</p>
+
+<h2>The triangle as a type-level object</h2>
+
+<p>The formalization encodes each vertex not as a re-derivation but as a pointer to an already-validated <code>Measurement</code> — a rational-literal datum carrying a central value, an uncertainty, and a physical <code>Dimension</code>, drawn from three existing PhysProof benchmark files: <code>LandauerTest.lean</code> (Bérut <em>et al.</em> 2012; Jun <em>et al.</em> 2014), <code>InformationEngineTest.lean</code> (Szilard 1929 ceiling; Toyabe 2010; Koski 2014), and <code>QuantumSpeedLimitTest.lean</code> (Mandelstam–Tamm 1945).</p>
+
+<div class="thm-env thm-definition">
+<p><strong>The triangle structure.</strong> The Lean structure <code>Triangle</code> has three fields, each a <code>Measurement</code>:
+$$\texttt{Triangle} \;=\; \big\langle\, \texttt{landauer\_side},\ \texttt{szilard\_side},\ \texttt{speed\_limit\_side} \,\big\rangle.$$
+The <em>canonical triangle</em> instantiates these with the Jun 2014 Landauer measurement, the Szilard 1929 theoretical ceiling, and the Mandelstam–Tamm $\pi/2$ saturation coefficient respectively. Making the three sides fields of one type renders the shared $k_B T \ln 2$ constant a type-level artifact rather than docstring prose.</p>
+</div>
+
+<p>The three accessor lemmas <code>canonicalTriangle_landauer</code>, <code>canonicalTriangle_szilard</code>, and <code>canonicalTriangle_speed_limit</code> are definitional unfoldings, each proved by <code>rfl</code>. They serve a documentary purpose: they pin the abstract field names to their concrete benchmark witnesses, so that downstream facts about, say, the Jun 2014 datum transport directly to statements about the triangle's Landauer side.</p>
+
+<h2>The numeric-parity theorem</h2>
+
+<p>The arithmetic heart of the module is the claim that the experimentally near-saturating Landauer erasure and the theoretical Szilard ceiling agree once placed in common units. The Szilard ceiling, normalized to $k_B T \ln 2$ units, is exactly $1$; the Jun 2014 erasure measured $0.99 \pm 0.04$ in the same units. Since $|0.99 - 1| = 0.01 \le 0.04$, the value $1$ lies inside the experimental band $[0.95, 1.03]$.</p>
+
+<div class="thm-env thm-theorem">
+<p>(Landauer–Szilard numeric parity.) In units of $k_B T \ln 2$, the Jun 2014 Landauer central value lies within its own uncertainty of the normalized Szilard ceiling:
+$$\big|\, v_{\mathrm{Jun}} - 1 \,\big| \;\le\; \delta_{\mathrm{Jun}},$$
+where $v_{\mathrm{Jun}} = 0.99$ is the Jun 2014 central value and $\delta_{\mathrm{Jun}} = 0.04$ its uncertainty.</p>
+</div>
+
+<div class="thm-proof">
+<p>Unfold the <code>landauer_erasure_jun</code> measurement to expose its rational literals $v_{\mathrm{Jun}} = 99/100$ and $\delta_{\mathrm{Jun}} = 4/100$. The inequality $|v_{\mathrm{Jun}} - 1| \le \delta_{\mathrm{Jun}}$ is equivalent, by <code>abs_le</code>, to the conjunction
+$$ -\tfrac{4}{100} \;\le\; \tfrac{99}{100} - 1 \qquad\text{and}\qquad \tfrac{99}{100} - 1 \;\le\; \tfrac{4}{100}. $$
+The middle quantity is $-1/100$, and both $-4/100 \le -1/100$ and $-1/100 \le 4/100$ hold over $\mathbb{R}$. After casting the rational literals to $\mathbb{R}$ via <code>push_cast</code>, <code>norm_num</code> discharges both branches. This is the Lean proof <code>landauer_jun_szilard_normalized_agree</code> verbatim. $\qquad$</p>
+</div>
+
+<p>The parity statement is paired with two companion facts that make the experimental arc legible. The Bérut 2012 erasure, run under a quasi-static protocol, reached only $0.71$ in $k_B T \ln 2$ units and so falls strictly below the bound — the "sub-Landauer" regime in which the bound is approached but not saturated (<code>landauer_berut_sub_saturation</code>, proved by <code>norm_num</code> after unfolding to $71/100 < 1$). And the Szilard ceiling, stored in $k_B T$ units as the literal $693/1000$, returns exactly $1$ when divided by $\ln 2 \approx 0.693$ (<code>szilard_ceiling_in_kt_ln2_units</code>: $\tfrac{693/1000}{693/1000} = 1$). Together these witness the Bérut $\to$ Jun improvement: a real erasure climbing from $0.71$ toward the ceiling at $1$.</p>
+
+<h2>The dimensional-distinctness theorem</h2>
+
+<p>A naive reading of "triangle" might suggest the three sides are interchangeable. They are not, and the module records this as a theorem about the <code>Dimension</code> tag each benchmark carries.</p>
+
+<div class="thm-env thm-theorem">
+<p>(Sides carry distinct dimensional types.) The canonical triangle satisfies
+$$\texttt{landauer\_side.dimension} = \texttt{energy},$$
+$$\texttt{szilard\_side.dimension} = \texttt{dimensionless}, \quad \texttt{speed\_limit\_side.dimension} = \texttt{dimensionless}.$$</p>
+</div>
+
+<div class="thm-proof">
+<p>Each conjunct is true by definition of the corresponding benchmark <code>Measurement</code> and closes by <code>rfl</code>. The asymmetry is a design observation rather than a physical law: the Landauer benchmark preserves the underlying <code>energy</code> dimension even though it normalizes numerically to $k_B T \ln 2$, whereas the Szilard and speed-limit benchmarks were authored to store pre-normalized dimensionless ratios ($W/k_B T$ and $\tau\,\Delta E/\hbar$). The theorem makes the differing normalization conventions of the three source files explicit and machine-checkable. $\qquad$</p>
+</div>
+
+<p>This is the formal counterpart of the physical caveat that side 3 cannot be compared to sides 1 and 2 without the extra identification $\Delta E \sim k_B T$. The module deliberately declines to attempt the side-3 numerical comparison and instead preserves the distinction structurally.</p>
+
+<h2>Cross-side consistency and the numeric hierarchy</h2>
+
+<p>What can be compared across all three sides is the bare ordering of the stored coefficients. The Mandelstam–Tamm coefficient $\pi/2 \approx 1.5708$ exceeds both Landauer readings.</p>
+
+<div class="thm-env thm-theorem">
+<p>(Triangle numeric hierarchy.) The three central values are strictly ordered,
+$$ 0.71 \;<\; 0.99 \;<\; 1.5708, $$
+i.e. $v_{\mathrm{B\acute{e}rut}} < v_{\mathrm{Jun}} < v_{\mathrm{MT}}$.</p>
+</div>
+
+<div class="thm-proof">
+<p>Unfold the three benchmarks to the rational literals $71/100$, $99/100$, and $15708/10000$. Both strict inequalities are decided by <code>norm_num</code> over $\mathbb{R}$. The ordering is structurally expected: although the values are normalized against different physical constants, the hierarchy $k_B T \ln 2 < \pi\hbar/(2\Delta E)$ at thermal $\Delta E$ reproduces precisely the rational ordering $0.71 < 0.99 < 1.5708$. $\qquad$</p>
+</div>
+
+<h2>The operational fourth vertex: Page–Wootters and Moreva 2014</h2>
+
+<p>The three triangle vertices are all <em>theoretical</em> bounds — each is an inequality derived from a principle. The module then introduces a genuinely different kind of datum, drawn from <code>PageWoottersTimeEmergenceTest.lean</code>: an <em>operational</em> characterization of time. In the Page–Wootters mechanism, time is not a background parameter but emerges from entanglement between a "clock" subsystem and the rest; Moreva <em>et al.</em> (2014) realized this with two photons and measured the external-observer fringe visibility $V_{\mathrm{ext}} = 0.85 \pm 0.10$, against a quantum-mechanical ceiling of $V_{\mathrm{ext}} = 1$.</p>
+
+<div class="thm-env thm-theorem">
+<p>(Page–Wootters ceiling below the MT coefficient.) The QM visibility ceiling lies strictly below the Mandelstam–Tamm coefficient:
+$$ 1 \;<\; 1.5708. $$</p>
+</div>
+
+<div class="thm-proof">
+<p>Unfold <code>page_wootters_qm_ceiling</code> (value $1$) and <code>mandelstam_tamm_saturation_coefficient</code> (value $15708/10000$); <code>norm_num</code> closes $1 < 1.5708$. Physically, the two are not competing estimates of one quantity: the PW ceiling is a <em>visibility</em>-normalized upper bound on "amount of time-evolution visible per clock reading," while the MT coefficient is an <em>action</em>-normalized lower bound on $\tau\,\Delta E/\hbar$. That the tighter visibility bound sits below the looser action bound is the consistency the theorem records. $\qquad$</p>
+</div>
+
+<p>The Moreva measurement itself lands strictly below <em>both</em> side-3 coefficients (<code>moreva_below_both_side_3_coefficients</code>: $0.85 < 1$ and $0.85 < 1.5708$, each by <code>norm_num</code>), the expected signature of experimental imperfection — no realization saturates an ideal theoretical bound exactly.</p>
+
+<h2>From triangle to tetrahedron</h2>
+
+<p>Because the operational vertex is dimensionally and conceptually independent of the three theoretical ones, the natural geometric promotion is from a triangle to a tetrahedron: four vertices, four triangular faces.</p>
+
+<div class="thm-env thm-definition">
+<p><strong>The tetrahedron.</strong> The Lean structure <code>Tetrahedron</code> <em>extends</em> <code>Triangle</code> with one additional field, <code>operational_time_side</code>, instantiated in <code>canonicalTetrahedron</code> by the Moreva 2014 external-visibility measurement. The inherited <code>toTriangle</code> projection recovers the theoretical face exactly.</p>
+</div>
+
+<div class="thm-env thm-lemma">
+<p>(Projection.) $\texttt{canonicalTetrahedron.toTriangle} = \texttt{canonicalTriangle}$.</p>
+</div>
+
+<div class="thm-proof">
+<p>By <code>rfl</code>: the tetrahedron's first three fields are definitionally the canonical triangle's fields. Consequently every theorem proved about <code>canonicalTriangle</code> — parity, hierarchy, dimensional distinctness — lifts automatically to the triangle sub-structure of the tetrahedron, with no re-proof. The companion lemma <code>canonicalTetrahedron_operational</code> identifies the fourth field with the Moreva datum, also by <code>rfl</code>. $\qquad$</p>
+</div>
+
+<p>The four faces are then named explicitly. Face 1 is the original theoretical triangle (recovered via <code>toTriangle</code>, and verified equal to <code>canonicalTriangle</code> by <code>rfl</code> in <code>face_theoretical_triangle_eq</code>). Faces 2–4 each replace one theoretical vertex with the operational one — Landauer–Szilard–Operational, Landauer–MT–Operational, and Szilard–MT–Operational — giving the cross-domain combinations in which the operational time-visibility is paired against energy, work, and the theoretical time bound.</p>
+
+<div class="thm-env thm-theorem">
+<p>(Full four-vertex hierarchy.) The four central values admit the strict chain
+$$ \underbrace{0.71}_{\text{Bérut}} \;<\; \underbrace{0.85}_{\text{Moreva}} \;<\; \underbrace{0.99}_{\text{Jun}} \;<\; \underbrace{1.5708}_{\text{MT}}. $$</p>
+</div>
+
+<div class="thm-proof">
+<p>The statement is the conjunction of three strict inequalities. Unfolding <code>canonicalTetrahedron</code> together with the four benchmark literals $71/100$, $85/100$, $99/100$, $15708/10000$, each inequality is decided by <code>norm_num</code> over $\mathbb{R}$, as in the Lean proof <code>tetrahedron_four_vertex_hierarchy</code>. The ordering exposes a structural regularity: the operational visibility (Moreva, $0.85$) is sandwiched between Landauer pre-saturation (Bérut, $0.71$) and Landauer near-saturation (Jun, $0.99$), with the theoretical MT coefficient strictly above all three experimental values. $\qquad$</p>
+</div>
+
+<p>Two further fourth-face inequalities and a positivity check complete the picture. The operational vertex lies below the theoretical MT coefficient (<code>operational_below_mt_theoretical</code>, $0.85 < 1.5708$) and below the PW ceiling (<code>operational_below_pw_ceiling</code>, $0.85 < 1$), each a witness that operational visibility and theoretical action-per-orthogonalization are distinct observables on the time vertex. Finally, <code>tetrahedron_all_vertices_positive</code> verifies that all four values — $0.99$, $0.693$, $1.5708$, $0.85$ — are strictly positive, the basic non-degeneracy check that no vertex collapses to the origin. All close by <code>norm_num</code> after definitional unfolding.</p>
+
+<h2>Discussion and outlook</h2>
+
+<p>What has been established, and what has not, deserves a final restatement. The module proves, with no <code>sorry</code> and no new axioms, a small constellation of arithmetic and definitional facts: that the Jun 2014 Landauer erasure agrees with the normalized Szilard ceiling within experimental error; that the Bérut measurement falls short of saturation; that the three (and four) benchmark coefficients obey a clean numeric ordering; that the sides carry the dimensional tags their source files assigned; and that the tetrahedral extension projects cleanly onto its triangular faces. These are honest, verified statements about catalogued benchmark data, and the geometric language of triangle and tetrahedron is a bookkeeping device for the relationships among them.</p>
+
+<p>What the module does <em>not</em> claim — and is careful never to claim — is that Landauer's principle, Szilard's bound, and the Mandelstam–Tamm limit are a single theorem. They are three distinct physical principles, derived from distinct premises, governing distinct observables. The shared appearance of $k_B T \ln 2$ (and its action analog $\pi\hbar/2$) is a structural fixed point witnessed here, not a unification derived here. The genuine derivation of these bounds from deeper microphysics — the Maxwell-demon ledger in which erasure debt cancels extraction credit, and the geometric origin of the quantum speed limit in the Fubini–Study metric — remains future work for the surrounding <code>InformationThermodynamics</code> subdirectory. The module's stated ambition is to provide the first cross-validation Foundations module and a reusable template; the natural next instance it suggests is a holographic triangle binding the Bekenstein bound, the Bousso covariant entropy bound, and the Holevo information bound at the gravitational scale.</p>
+
+<h2>References</h2>
+<ol>
+<li>Landauer, R. (1961). "Irreversibility and heat generation in the computing process." <em>IBM J. Res. Dev.</em> <strong>5</strong>, 183–191. <a href="https://doi.org/10.1147/rd.53.0183">doi:10.1147/rd.53.0183</a>.</li>
+<li>Szilard, L. (1929). "Über die Entropieverminderung in einem thermodynamischen System bei Eingriffen intelligenter Wesen." <em>Z. Phys.</em> <strong>53</strong>, 840–856. <a href="https://doi.org/10.1007/BF01341281">doi:10.1007/BF01341281</a>.</li>
+<li>Mandelstam, L. & Tamm, I. (1945). "The uncertainty relation between energy and time in non-relativistic quantum mechanics." <em>Izv. Akad. Nauk SSSR Ser. Fiz.</em> <strong>9</strong>, 122–128. <a href="https://doi.org/10.1007/978-3-642-74626-0_8">doi:10.1007/978-3-642-74626-0_8</a>.</li>
+<li>Parrondo, J. M. R., Horowitz, J. M. & Sagawa, T. (2015). "Thermodynamics of information." <em>Nat. Phys.</em> <strong>11</strong>, 131–139. <a href="https://doi.org/10.1038/nphys3230">doi:10.1038/nphys3230</a>.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
