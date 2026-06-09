@@ -15,11 +15,31 @@ url: https://en.wikipedia.org/wiki/Shannon%27s_source_coding_theorem
 links:
   - Shannon's source coding theorem (Wikipedia) | https://en.wikipedia.org/wiki/Shannon%27s_source_coding_theorem | wiki
   - Shannon–Fano coding (Wikipedia) | https://en.wikipedia.org/wiki/Shannon%E2%80%93Fano_coding | wiki
+  - Compression Is Intelligence, Compiled (paper) | https://physproof.thisness.us/compression-intelligence | paper
+  - 3Blue1Brown, Reinventing Entropy (video) | https://www.youtube.com/watch?v=l6DKRf-fAAM | video
 integrity: 100
 findings: 0
 contagion: 0
 auditDate: 2026-06-08
----/
+-/
+
+/- NARRATIVE
+The keystone of the 3Blue1Brown lesson, proved in full: entropy is the limit of
+compression. For a finite source p, the optimal expected code length in bits is
+bracketed by the entropy, H ≤ L < H+1, and this module proves BOTH halves. The
+achievability half (source_coding_theorem) is constructive: the Shannon code
+ℓᵢ = ⌈-log₂ pᵢ⌉ is Kraft-admissible (∑ 2^(-ℓᵢ) ≤ 1, because (1/2)^⌈-log₂ p⌉ ≤ p)
+and always lands within one bit of the entropy. The converse half
+(entropy_le_expected_length) is the deeper "no encoding can beat this limit"
+direction: the code lengths induce a sub-distribution qᵢ = 2^(-ℓᵢ)/Z, and then
+L·log 2 = H(p) + D_KL(p‖q) - log Z, where both correction terms have the right sign
+(D_KL ≥ 0 by the in-house Gibbs inequality, log Z ≤ 0 by Kraft). The proof reuses
+the project's existing Kraft inequality (KraftInequalityHolds) and the new discrete
+Gibbs (CrossEntropyKL.klDivD_nonneg) — the classical-Shannon middle threading
+It-from-Bit and the Solomonoff/Born-rule arc. It anchors §2 of "Compression Is
+Intelligence, Compiled". Genuine, sorry-free, axiom-clean; the headline theorems
+are assert_pure_kernel guarded.
+-/
 
 /-
 # Shannon's noiseless source-coding theorem (in-house, bits)

@@ -15,11 +15,33 @@ url: https://en.wikipedia.org/wiki/Entropy_(information_theory)
 links:
   - Entropy (information theory) (Wikipedia) | https://en.wikipedia.org/wiki/Entropy_(information_theory) | wiki
   - Shannon 1948 | https://doi.org/10.1002/j.1538-7305.1948.tb01338.x | paper
+  - Compression Is Intelligence, Compiled (paper) | https://physproof.thisness.us/compression-intelligence | paper
+  - 3Blue1Brown, Reinventing Entropy (video) | https://www.youtube.com/watch?v=l6DKRf-fAAM | video
 integrity: 100
 findings: 0
 contagion: 0
 auditDate: 2026-06-08
----/
+-/
+
+/- NARRATIVE
+The classical-information foundation the library lacked. PhysProof had deep
+algorithmic information theory (Kolmogorov complexity, the Solomonoff prior, an
+already-proven Kraft inequality) and quantum entropy (von Neumann, Boltzmann), but
+no classical Shannon entropy at all — no H = -Σ pᵢ log pᵢ over a finite
+distribution, no information content -log p. This module builds it, motivated by
+3Blue1Brown's "Reinventing Entropy", on Mathlib's Real.negMulLog. The headline
+theorems are genuine, sorry-free, and axiom-clean: H_eq_expected_surprisal
+(entropy is the average per-symbol surprisal -log p — the video's first
+definition), H_nonneg, and H_le_log_card (the maximum-entropy bound 0 ≤ H ≤ log n,
+proved by Jensen's inequality on the concave negMulLog with uniform weights), with
+uniform_maximizes_entropy as the corollary the video's "sloshing" intuition builds
+toward. A bits companion Hb = H/log 2 feeds the source-coding theorem downstream.
+This is §2's anchor in the companion paper "Compression Is Intelligence, Compiled":
+the video's claim that entropy is the average information per symbol, made
+kernel-checkable. Every headline declaration is assert_pure_kernel guarded — it
+rests on nothing beyond Lean's classical-logic kernel (propext, Classical.choice,
+Quot.sound), with zero project axioms.
+-/
 
 /-
 # Classical Shannon entropy (in-house)

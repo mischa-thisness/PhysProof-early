@@ -15,11 +15,32 @@ url: https://en.wikipedia.org/wiki/Gibbs%27_inequality
 links:
   - Gibbs' inequality (Wikipedia) | https://en.wikipedia.org/wiki/Gibbs%27_inequality | wiki
   - Kullback–Leibler divergence (Wikipedia) | https://en.wikipedia.org/wiki/Kullback%E2%80%93Leibler_divergence | wiki
+  - Compression Is Intelligence, Compiled (paper) | https://physproof.thisness.us/compression-intelligence | paper
+  - 3Blue1Brown, Reinventing Entropy (video) | https://www.youtube.com/watch?v=l6DKRf-fAAM | video
 integrity: 100
 findings: 0
 contagion: 0
 auditDate: 2026-06-08
----/
+-/
+
+/- NARRATIVE
+The mathematical heart of "the LLM pre-training loss is cross-entropy, and its
+floor is the true entropy." This module defines discrete cross-entropy
+H(p,q) = -Σ pᵢ log qᵢ and the Kullback–Leibler divergence D_KL(p‖q) = Σ pᵢ log(pᵢ/qᵢ)
+over finite distributions, and proves the Gibbs inequality D_KL ≥ 0. A notable
+build choice: Mathlib's KullbackLeibler is measure-theoretic only (klDiv via
+Radon–Nikodym derivatives), with no discrete Fintype sum and no discrete Gibbs —
+so the finite layer is built fresh on the elementary bound log x ≤ x - 1
+(Real.log_le_sub_one_of_pos), applied pointwise and summed over the alphabet,
+handling the zero-probability support edge cleanly. The consequences are the
+decomposition H(p,q) = H(p) + D_KL(p‖q) and gibbs_inequality H(p) ≤ H(p,q), with
+equality exactly when the model matches the source. This is what makes
+cross-entropy bottom out at the entropy: a model minimising next-token
+cross-entropy is driving D_KL toward zero against an irreducible floor H(p). It
+anchors §3 of "Compression Is Intelligence, Compiled". The genuine theorems are
+assert_pure_kernel guarded; the honest precondition (q has full support) is a real
+hypothesis, not a smuggled conclusion.
+-/
 
 /-
 # Cross-entropy and KL divergence (in-house, discrete)
