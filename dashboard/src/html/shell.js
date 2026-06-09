@@ -4493,6 +4493,10 @@ function loadIntelData() {
       _mergeIntelFrontierIntoNodes();
       if (currentView === 'graph') {
         try { renderGraph(); renderDetail(); renderLegend(); } catch (_) {}
+      } else if (currentView === 'live') {
+        // Item 15: re-render so the pinned "What's hard right now" card upgrades
+        // from the local difficulty/attempt heuristic to real priority scores.
+        try { renderLiveView(); } catch (_) {}
       }
       return data;
     }
@@ -12406,6 +12410,212 @@ function ppProvedMeta(target, sorrys) {
   return '<div class="event-proved-meta">' + chips.join('') + '</div>';
 }
 
+/* === Item 16 (audit Tier 3): de-dup repeated connection events ===
+   connection events re-assert the same cross-domain link across sessions
+   (the audit flagged them as noisy via repeated re-emits). Build a stable
+   key from the normalized (target, message) pair so the render path can
+   collapse repeats into the newest card with a "×N" badge instead of
+   showing N near-identical rows. Normalize aggressively (lowercase, strip
+   non-alphanumerics, cap length) so trivially-reworded re-emits still
+   collapse. Render-only — the API still stores every event. */
+function ppConnectionKey(e) {
+  if (!e || e.type !== 'connection') return null;
+  var raw = ((e.target || '') + ' ' + (e.message || '')).toLowerCase();
+  // Literal char class only — \w / \s do not survive the HTML_BODY template
+  // literal + esbuild pipeline (same stripping noted at formatEventMessage).
+  var norm = raw.replace(/[^a-z0-9]+/g, ' ').trim();
+  return norm.slice(0, 160);
+}
+
+/* === Item 14 (audit Tier 3): depth-aware teaching card for explain ===
+   explain events carry an optional numeric depth (1 general / 2 math-literate
+   / 3 Lean-specific — the same tri-level convention the SVG system uses:
+   intuitive / undergrad / grad). Render them as a teaching card that names
+   the level. If the message carries pipe-separated (||) layers we treat them
+   as a progressive intuitive→undergrad→grad ladder and show each with its own
+   marker; otherwise we render a single clear teaching layout badged with the
+   event's declared level. The [EXPLAIN]narrative||math[/EXPLAIN] SVG-tag path
+   in formatEventMessage is unaffected (that fires only inside <svg> messages,
+   which this card never receives). Render-only. */
+var PP_EXPLAIN_LEVELS = [
+  null,
+  { key: 'intuitive', label: 'Intuitive', color: 'var(--green)' },
+  { key: 'undergrad', label: 'Undergrad', color: 'var(--cyan)' },
+  { key: 'grad',      label: 'Grad',      color: 'var(--purple)' }
+];
+function ppExplainLevel(depth) {
+  var d = parseInt(depth, 10);
+  if (!(d >= 1 && d <= 3)) d = 1;  // explain defaults to general audience (depth 1)
+  return PP_EXPLAIN_LEVELS[d];
+}
+function ppExplainCard(e) {
+  var msg = (e && e.message) || '';
+  // SVG-bearing explain messages go through the normal SVG render path; the
+  // teaching card is for prose. Detect and defer.
+  if (msg.indexOf('<svg') >= 0) return null;
+  var startLevel = parseInt(e.depth, 10);
+  if (!(startLevel >= 1 && startLevel <= 3)) startLevel = 1;
+  // pipe-separated (||) layers read as a progressive depth ladder, anchored at
+  // the event declared depth (so a depth-2 explain ladders undergrad→grad).
+  var segs = msg.split('||').map(function(s) { return s.trim(); }).filter(function(s) { return s.length; });
+  var html = '<div class="explain-card">';
+  if (segs.length > 1) {
+    for (var i = 0; i < segs.length && i < 3; i++) {
+      var lvl = ppExplainLevel(Math.min(startLevel + i, 3));
+      html += '<div class="explain-layer" style="border-color:' + lvl.color + '">'
+        + '<span class="explain-level-tag" style="color:' + lvl.color + ';border-color:' + lvl.color + '">' + lvl.label + '</span>'
+        + '<span class="explain-layer-body">' + esc(segs[i]) + '</span>'
+        + '</div>';
+    }
+  } else {
+    var single = ppExplainLevel(startLevel);
+    html += '<div class="explain-layer" style="border-color:' + single.color + '">'
+      + '<span class="explain-level-tag" style="color:' + single.color + ';border-color:' + single.color + '">' + single.label + '</span>'
+      + '<span class="explain-layer-body">' + esc(msg) + '</span>'
+      + '</div>';
+  }
+  html += '</div>';
+  return html;
+}
+
+/* === Item 15 (audit Tier 3): pinned "What's hard right now" card ===
+   Surface the current hard proof targets at the top of /live so a viewer
+   lands on what the project is actually wrestling with, not the latest
+   build tick. Data source: the sorry-db sorrys already shipped in
+   /api/state (difficulty / attempts / status / tags) — no API change —
+   opportunistically enriched with /api/intelligence priority scores +
+   cascade counts when that lazy payload has loaded (intelData.priority,
+   keyed by sorry name). Permanent-by-design gaps (HonestGaps / Chiang
+   sorrys, difficulty "permanent") are excluded: they are not "hard right
+   now", they are deliberately open. */
+function ppHardName(s) {
+  // sorry-db rows carry both name (short decl) and decl_name (qualified).
+  return s.name || s.decl_name || '';
+}
+function ppHardAttempts(s) {
+  if (typeof s.attempts === 'number') return s.attempts;
+  if (Array.isArray(s.attempt_history)) return s.attempt_history.length;
+  return 0;
+}
+function ppHardTargets(sorrys, limit) {
+  if (!sorrys || !sorrys.length) return [];
+  var prio = (typeof intelData !== 'undefined' && intelData && intelData.priority) ? intelData.priority : null;
+  var cands = [];
+  for (var i = 0; i < sorrys.length; i++) {
+    var s = sorrys[i];
+    var st = (s.status || '').toLowerCase();
+    if (st !== 'open' && st !== 'stuck') continue;
+    var diff = (s.difficulty || '').toLowerCase();
+    // "permanent" difficulty = deliberately-open admission, not a hard target.
+    if (diff === 'permanent') continue;
+    var tags = (s.tags || []).map(function(t) { return (t || '').toLowerCase(); });
+    if (tags.indexOf('permanent-by-design') !== -1 || tags.indexOf('honest-open-gap') !== -1) continue;
+    var nm = ppHardName(s);
+    var p = prio && nm ? prio[nm] : null;
+    // Score: prefer the intelligence priority score when present; otherwise a
+    // local heuristic (difficulty weight + attempt count). Higher = harder.
+    var diffWeight = ({ 'research': 5, 'very-hard': 4, 'hard': 3, 'medium': 2, 'easy': 1, 'trivial': 0, 'unknown': 1.5 })[diff];
+    if (diffWeight === undefined) diffWeight = 1.5;
+    var att = ppHardAttempts(s);
+    var localScore = diffWeight * 2 + Math.min(att, 8);
+    if (st === 'stuck') localScore += 1;  // a named blocker reads as hard
+    var score = (p && typeof p.score === 'number') ? p.score : localScore;
+    cands.push({
+      name: nm, file: s.file || '', difficulty: diff, status: st,
+      attempts: att, score: score,
+      cascade: p && typeof p.cascade_count === 'number' ? p.cascade_count : 0,
+      sketch: p && typeof p.sketch_pct === 'number' ? p.sketch_pct : 0,
+      triage: p && p.triage_verdict ? p.triage_verdict : '',
+      hasPrio: !!p
+    });
+  }
+  cands.sort(function(a, b) {
+    if (b.score !== a.score) return b.score - a.score;
+    if (b.attempts !== a.attempts) return b.attempts - a.attempts;
+    return (a.name || '').localeCompare(b.name || '');
+  });
+  return cands.slice(0, limit || 5);
+}
+function ppHardNowCard(sorrys) {
+  var targets = ppHardTargets(sorrys, 5);
+  if (!targets.length) return '';
+  var rows = targets.map(function(t) {
+    var dc = ppDiffColor(t.difficulty);
+    var nameHtml;
+    var tf = resolveTargetFile(t.name);
+    if (tf) {
+      var fp = 'PhysProof/' + tf;
+      nameHtml = '<a href="#" onclick="openLeanFile(&apos;' + fp + '&apos;);return false" title="View Lean source file" style="color:var(--text);text-decoration:none">' + esc(t.name) + '</a>';
+    } else {
+      nameHtml = '<span style="color:var(--text)">' + esc(t.name) + '</span>';
+    }
+    var chips = '';
+    if (t.difficulty && t.difficulty !== 'unknown') {
+      chips += '<span class="hardnow-chip" style="border-color:' + dc + ';color:' + dc + '">' + esc(t.difficulty) + '</span>';
+    }
+    if (t.status === 'stuck') {
+      chips += '<span class="hardnow-chip" style="border-color:var(--amber);color:var(--amber)">stuck</span>';
+    }
+    if (t.attempts > 0) {
+      chips += '<span class="hardnow-chip" style="border-color:var(--text3);color:var(--text3)">' + t.attempts + ' attempt' + (t.attempts === 1 ? '' : 's') + '</span>';
+    }
+    if (t.cascade > 0) {
+      chips += '<span class="hardnow-chip" style="border-color:var(--ev-discovery);color:var(--ev-discovery)" title="Proving this unblocks ' + t.cascade + ' downstream sorrys">unblocks ' + t.cascade + '</span>';
+    }
+    if (t.sketch > 0) {
+      chips += '<span class="hardnow-chip" style="border-color:var(--cyan);color:var(--cyan)" title="Proof sketch completion">sketch ' + t.sketch + '%</span>';
+    }
+    return '<div class="hardnow-row">'
+      + '<span class="hardnow-name">' + nameHtml + '</span>'
+      + '<span class="hardnow-chips">' + chips + '</span>'
+      + '</div>';
+  }).join('');
+  var note = (targets[0] && targets[0].hasPrio)
+    ? 'Ranked by priority score (' + esc('.priority-ranking.json') + ' + ' + esc('.sorry-db') + ').'
+    : 'Ranked by difficulty + attempt count (' + esc('.sorry-db') + '; priority data loading…).';
+  return '<div class="hardnow-card" id="hardnow-card">'
+    + '<div class="hardnow-head">'
+    + '<span class="hardnow-title">What' + "'" + 's hard right now</span>'
+    + '<span class="hardnow-count">' + targets.length + ' open target' + (targets.length === 1 ? '' : 's') + '</span>'
+    + '</div>'
+    + '<div class="hardnow-rows">' + rows + '</div>'
+    + '<div class="hardnow-note">' + note + '</div>'
+    + '</div>';
+}
+
+/* === Item 15 (cont.): per-target reasoning-thread grouping ===
+   Consecutive cognitive events that share a target are the same line of
+   reasoning unfolding (strategy → stuck → pivot → proved on one theorem).
+   Group such runs into a collapsible thread so the feed reads as threads of
+   thought rather than a flat scroll. Modelled on the data-driven render of
+   ppProvedMeta. A run only becomes a thread at length >= 2; singletons render
+   normally. The grouping is over the already-lens-filtered, newest-first
+   evts array; lifecycle/session boundary events break a run. */
+var PP_THREAD_BREAK_TYPES = { session_end: 1, session_start: 1 };
+function ppThreadKey(e) {
+  if (!e) return null;
+  if (PP_THREAD_BREAK_TYPES[e.type]) return null;
+  // Only cognitive events with a real proof target thread together.
+  if (!FEED_COGNITIVE_TYPES[e.type]) return null;
+  var t = (e.target || '').toLowerCase();
+  if (!t) return null;
+  // Strip the retro: prefix so backfill and live events on one target group.
+  t = t.replace(/^retro:/, '');
+  // raw build target prefix
+  t = t.replace(/^raw:/, '');
+  if (!t || t.indexOf('loop_iter') === 0 || t.indexOf('session_') === 0) return null;
+  return t;
+}
+function ppToggleThread(id) {
+  try {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var open = el.classList.toggle('open');
+    var chev = el.querySelector('.thread-chevron');
+    if (chev) chev.innerHTML = open ? '&#9660;' : '&#9654;';
+  } catch (_) {}
+}
+
 function formatEventMessage(e) {
   var msg = e.message || '';
   // Render inline SVG: if message contains <svg...>, render it as a graphic
@@ -13747,6 +13957,124 @@ function renderLiveView() {
   }).reverse();
   rebuildTargetFileMaps(sorrys);
 
+  // Item 16: connection de-dup pre-pass. evts is newest-first, so the first
+  // occurrence of a connection key is the one we keep + badge; later (older)
+  // repeats are suppressed. _connRepeat counts how many were folded in.
+  var _connSeen = {};
+  var _connRepeat = {};
+  var _connSuppress = {};
+  (function() {
+    var sliceN = evts.slice(0, 1000);
+    for (var i = 0; i < sliceN.length; i++) {
+      var k = ppConnectionKey(sliceN[i]);
+      if (!k) continue;
+      if (_connSeen[k] === undefined) {
+        _connSeen[k] = i;        // index of the kept (newest) card
+        _connRepeat[k] = 0;
+      } else {
+        _connRepeat[_connSeen[k]] = (_connRepeat[_connSeen[k]] || 0) + 1;
+        _connSuppress[i] = 1;    // suppress this older repeat
+      }
+    }
+  })();
+
+  // Per-event renderer (extracted so flat rows and threaded rows share one
+  // code path). Returns '' for suppressed connection repeats (Item 16).
+  function ppRenderOneEvent(e, idx) {
+    if (_connSuppress[idx]) return '';
+    var isRawBuild = e.type === 'lakebuild' && e.target && e.target.indexOf('raw:') === 0;
+    var separator = '';
+    if (e.type === 'session_end' && idx > 0) {
+      var sessLabel = e.target ? e.target : '';
+      separator = '<div class="event-session-sep" style="text-align:center;padding:6px 0;font-size:8px;color:var(--text3);letter-spacing:.08em;border-bottom:1px solid var(--border);opacity:0.6">── ' + esc(sessLabel || 'session') + ' ──</div>';
+    }
+    var displayTarget = isRawBuild ? e.target.slice(4) : e.target;
+    var isEureka = e.type === 'eureka';
+    // Item 16: "×N" badge on the kept connection card when repeats were folded.
+    var connKey = ppConnectionKey(e);
+    var dupBadge = '';
+    if (connKey && _connRepeat[idx] > 0) {
+      dupBadge = '<span class="ev-dup-badge" title="' + _connRepeat[idx] + ' earlier re-emission' + (_connRepeat[idx] === 1 ? '' : 's') + ' of this same connection collapsed">&times;' + (_connRepeat[idx] + 1) + '</span>';
+    }
+    // Item 14: explain events render through the depth-aware teaching card.
+    var explainHtml = (e.type === 'explain') ? ppExplainCard(e) : null;
+    return separator + '<div class="event ev-' + esc(e.type) + (isRawBuild ? ' ev-lakebuild-raw' : '') + (isEureka ? ' ev-eureka-card' : '') + '">'
+      + '<div class="event-top">'
+      + '<div class="event-icon">' + (ICONS[e.type] || '\\u00b7') + '</div>'
+      + '<div class="event-type" style="color:' + (TYPE_COLORS[e.type] || 'var(--text3)') + '">' + esc(TYPE_LABELS[e.type] || e.type) + (isRawBuild ? ' <span style="opacity:0.5;font-weight:400">raw</span>' : '') + '</div>'
+      + (displayTarget ? (function() {
+          var tf = resolveTargetFile(displayTarget);
+          if (tf) {
+            var fp = 'PhysProof/' + tf;
+            return '<div class="event-target"><a href="#" onclick="openLeanFile(&apos;' + fp + '&apos;);return false" title="View Lean source file" style="color:var(--amber);text-decoration:underline;cursor:pointer">' + esc(displayTarget) + '</a></div>';
+          }
+          return '<div class="event-target">' + esc(displayTarget) + '</div>';
+        })() : '')
+      + dupBadge
+      + '<div class="event-time" title="' + absTime(e.timestamp) + '">' + relTime(e.timestamp) + '</div>'
+      + '</div>'
+      + (explainHtml !== null ? '<div class="event-message">' + explainHtml + '</div>'
+          : (e.message && e.type !== 'code' && !isRawBuild ? '<div class="event-message">' + (isEureka ? '<em>' : '') + formatEventMessage(e) + (isEureka ? '</em>' : '') + '</div>' : ''))
+      + (e.type === 'proved' ? ppProvedMeta(displayTarget, sorrys) : '')
+      + (e.type === 'code' && e.message ? '<div class="event-code">' + esc(e.message) + '</div>' : '')
+      + (isRawBuild && e.message ? '<details class="event-code-details"><summary style="cursor:pointer;font-size:9px;color:var(--text3);padding:4px 0 2px 26px">build output (' + e.message.split('\\n').length + ' lines)</summary><div class="event-code">' + esc(e.message) + '</div></details>' : '')
+      + (e.branch ? '<div class="event-branch">&#9095; ' + esc(e.branch) + ' ' + esc(e.git_hash || '') + '</div>' : '')
+      + '</div>';
+  }
+
+  // Item 15: group consecutive same-target cognitive events into a collapsible
+  // reasoning thread. Walk the newest-first slice; a run of >= 2 events sharing
+  // ppThreadKey becomes one thread (newest event shown as the head, the rest
+  // tucked into a collapsible body). Suppressed connection repeats are skipped
+  // so they never pad a thread.
+  function ppRenderEventStream(list) {
+    var out = [];
+    var i = 0;
+    var threadSeq = 0;
+    while (i < list.length) {
+      var e = list[i];
+      var key = ppThreadKey(e);
+      if (!key) { out.push(ppRenderOneEvent(e, i)); i++; continue; }
+      // gather the maximal run sharing this key (skipping suppressed repeats)
+      var run = [{ e: e, idx: i }];
+      var j = i + 1;
+      while (j < list.length && ppThreadKey(list[j]) === key) {
+        run.push({ e: list[j], idx: j });
+        j++;
+      }
+      // Count rows that actually render (suppressed connection repeats vanish).
+      var visible = run.filter(function(r) { return !_connSuppress[r.idx]; });
+      if (visible.length < 2) {
+        // Not a thread — render the visible singleton(s) flat.
+        for (var v = 0; v < run.length; v++) out.push(ppRenderOneEvent(run[v].e, run[v].idx));
+      } else {
+        threadSeq++;
+        var tid = 'thread-' + threadSeq;
+        var head = ppRenderOneEvent(visible[0].e, visible[0].idx);
+        var rest = '';
+        for (var r = 1; r < visible.length; r++) rest += ppRenderOneEvent(visible[r].e, visible[r].idx);
+        var label = visible[0].e.target ? visible[0].e.target.replace(/^retro:/, '').replace(/^raw:/, '') : key;
+        out.push('<div class="thread" id="' + tid + '">'
+          + '<div class="thread-bar" title="Reasoning thread on ' + esc(label) + ' — click to expand the ' + (visible.length - 1) + ' earlier step' + (visible.length - 1 === 1 ? '' : 's') + '" onclick="ppToggleThread(&#39;' + tid + '&#39;)">'
+          + '<span class="thread-chevron">&#9654;</span>'
+          + '<span class="thread-label">' + esc(label) + '</span>'
+          + '<span class="thread-count">' + visible.length + ' steps</span>'
+          + '</div>'
+          + '<div class="thread-head">' + head + '</div>'
+          + '<div class="thread-rest">' + rest + '</div>'
+          + '</div>');
+      }
+      i = j;
+    }
+    return out.join('');
+  }
+
+  // Item 15: warm the intelligence payload so the hard-targets card can upgrade
+  // from the local heuristic to real priority scores. loadIntelData re-renders
+  // /live exactly once when the fetch resolves (intelData then caches, so this
+  // is a no-op on subsequent renders — no loop).
+  try { if (typeof intelData === 'undefined' || !intelData) loadIntelData(); } catch (_) {}
+
   var content = document.getElementById('content');
   var html = '<div class="live-container">';
 
@@ -13887,39 +14215,10 @@ function renderLiveView() {
     + renderInverterWidget()
     + renderSysmetricsWidget()
     + '<div id="new-events-badge" style="display:none;position:sticky;top:0;z-index:2;text-align:center;padding:4px;cursor:pointer;font-size:9px;font-weight:600;color:var(--green);background:color-mix(in srgb, var(--green) 8%, var(--bg1));border-bottom:1px solid var(--green)" onclick="document.getElementById(&#39;event-list&#39;).scrollTop=0;this.style.display=&#39;none&#39;"></div>'
+    + ppHardNowCard(sorrys)
     + '<div id="event-list">'
     + (evts.length === 0 ? '<div class="empty">No activity yet. Start a Claude Code session and use <code>emit.sh</code> to push events.</div>' : '')
-    + evts.slice(0, 1000).map(function(e, idx) {
-        var isRawBuild = e.type === 'lakebuild' && e.target && e.target.indexOf('raw:') === 0;
-        // Session separator: insert a divider before session_end events (they mark the boundary)
-        var separator = '';
-        if (e.type === 'session_end' && idx > 0) {
-          var sessLabel = e.target ? e.target : '';
-          separator = '<div class="event-session-sep" style="text-align:center;padding:6px 0;font-size:8px;color:var(--text3);letter-spacing:.08em;border-bottom:1px solid var(--border);opacity:0.6">\u2500\u2500 ' + esc(sessLabel || 'session') + ' \u2500\u2500</div>';
-        }
-        var displayTarget = isRawBuild ? e.target.slice(4) : e.target;
-        var isEureka = e.type === 'eureka';
-        return separator + '<div class="event ev-' + esc(e.type) + (isRawBuild ? ' ev-lakebuild-raw' : '') + (isEureka ? ' ev-eureka-card' : '') + '">'
-          + '<div class="event-top">'
-          + '<div class="event-icon">' + (ICONS[e.type] || '\\u00b7') + '</div>'
-          + '<div class="event-type" style="color:' + (TYPE_COLORS[e.type] || 'var(--text3)') + '">' + esc(TYPE_LABELS[e.type] || e.type) + (isRawBuild ? ' <span style="opacity:0.5;font-weight:400">raw</span>' : '') + '</div>'
-          + (displayTarget ? (function() {
-              var tf = resolveTargetFile(displayTarget);
-              if (tf) {
-                var fp = 'PhysProof/' + tf;
-                return '<div class="event-target"><a href="#" onclick="openLeanFile(&apos;' + fp + '&apos;);return false" title="View Lean source file" style="color:var(--amber);text-decoration:underline;cursor:pointer">' + esc(displayTarget) + '</a></div>';
-              }
-              return '<div class="event-target">' + esc(displayTarget) + '</div>';
-            })() : '')
-          + '<div class="event-time" title="' + absTime(e.timestamp) + '">' + relTime(e.timestamp) + '</div>'
-          + '</div>'
-          + (e.message && e.type !== 'code' && !isRawBuild ? '<div class="event-message">' + (isEureka ? '<em>' : '') + formatEventMessage(e) + (isEureka ? '</em>' : '') + '</div>' : '')
-          + (e.type === 'proved' ? ppProvedMeta(displayTarget, sorrys) : '')
-          + (e.type === 'code' && e.message ? '<div class="event-code">' + esc(e.message) + '</div>' : '')
-          + (isRawBuild && e.message ? '<details class="event-code-details"><summary style="cursor:pointer;font-size:9px;color:var(--text3);padding:4px 0 2px 26px">build output (' + e.message.split('\\n').length + ' lines)</summary><div class="event-code">' + esc(e.message) + '</div></details>' : '')
-          + (e.branch ? '<div class="event-branch">&#9095; ' + esc(e.branch) + ' ' + esc(e.git_hash || '') + '</div>' : '')
-          + '</div>';
-      }).join('')
+    + ppRenderEventStream(evts.slice(0, 1000))
     + '</div>'
     + '</div>';
 

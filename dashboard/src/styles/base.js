@@ -838,6 +838,37 @@ body:not([data-pp-level]) .pp-lvl-undergrad { display: block; }  /* safety net i
 .ev-goal_state { border-left: 2px solid var(--cyan); }
 .hypothesis-badge { display: inline-block; background: color-mix(in srgb, var(--warning-text) 13%, transparent); color: var(--warning-text); border: 1px solid color-mix(in srgb, var(--warning-text) 27%, transparent); border-radius: 3px; padding: 0 5px; font-size: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin: 0 6px 2px 0; vertical-align: middle; }
 
+/* === Tier-3 render polish (audit items 14/15/16) === */
+/* Item 14: depth-aware teaching card for explain events */
+.explain-card { display: flex; flex-direction: column; gap: 5px; }
+.explain-layer { display: flex; align-items: baseline; gap: 8px; padding: 4px 8px 4px 9px; border-left: 2px solid var(--cyan); border-radius: 0 4px 4px 0; background: color-mix(in srgb, var(--bg2) 55%, transparent); }
+.explain-level-tag { flex: 0 0 auto; font-size: 7.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; border: 1px solid; border-radius: 3px; padding: 0 5px; opacity: 0.9; }
+.explain-layer-body { font-size: 11px; color: var(--text2); line-height: 1.5; }
+/* Item 16: collapsed-connection "×N" badge */
+.ev-dup-badge { font-size: 8px; font-weight: 700; color: var(--ev-translation); border: 1px solid color-mix(in srgb, var(--ev-translation) 45%, transparent); background: color-mix(in srgb, var(--ev-translation) 10%, transparent); border-radius: 3px; padding: 0 5px; margin-left: 6px; white-space: nowrap; }
+/* Item 15: pinned "What's hard right now" card */
+.hardnow-card { margin: 0 0 8px; padding: 8px 10px 7px; background: color-mix(in srgb, var(--coral) 5%, var(--bg1)); border: 1px solid color-mix(in srgb, var(--coral) 30%, var(--border)); border-left: 3px solid var(--coral); border-radius: 0 6px 6px 0; }
+.hardnow-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+.hardnow-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--coral); }
+.hardnow-count { font-size: 8px; color: var(--text3); white-space: nowrap; }
+.hardnow-rows { display: flex; flex-direction: column; gap: 3px; }
+.hardnow-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.hardnow-name { font-size: 10.5px; font-family: JetBrainsMono, monospace; color: var(--text); overflow: hidden; text-overflow: ellipsis; }
+.hardnow-name a:hover { text-decoration: underline; }
+.hardnow-chips { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.hardnow-chip { font-size: 7.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; border: 1px solid; border-radius: 3px; padding: 0 5px; opacity: 0.88; white-space: nowrap; }
+.hardnow-note { font-size: 8px; color: var(--text3); margin-top: 6px; opacity: 0.8; }
+/* Item 15: per-target reasoning threads */
+.thread { border-left: 2px solid color-mix(in srgb, var(--ev-pivot) 45%, transparent); border-radius: 0 4px 4px 0; background: color-mix(in srgb, var(--bg2) 35%, transparent); margin: 2px 0; }
+.thread-bar { display: flex; align-items: center; gap: 7px; padding: 4px 8px; cursor: pointer; user-select: none; }
+.thread-bar:hover { background: color-mix(in srgb, var(--ev-pivot) 7%, transparent); }
+.thread-chevron { font-size: 8px; color: var(--ev-pivot); flex: 0 0 auto; }
+.thread-label { font-size: 9.5px; font-family: JetBrainsMono, monospace; color: var(--text2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.thread-count { font-size: 8px; color: var(--text3); margin-left: auto; white-space: nowrap; }
+.thread-head .event { border-left: none; }
+.thread-rest { display: none; }
+.thread.open .thread-rest { display: block; }
+
 /* === Gauge Shared === */
 .gauge-group { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .gauge-group-bar { flex: 1 1 0; min-width: 80px; }
