@@ -600,6 +600,7 @@ If the entry is `LIKELY_BUG` or matches a vacuity / circularity pattern, STOP:
   `bash scripts/emit.sh stuck "false_statement_<NAME>" "validation verdict: LIKELY_BUG — skipping per session-311 protocol"`
 Record the skip in your final JSON with status=`skipped` and reason=`false_statement_gate`.
 Spend effort on statements that can hold (CLAUDE.md: 12 % historic false-statement rate; the validation gate filters them out).
+**AXLE pre-flight (advisory, if enabled).** If AXLE is active and the statement is elaborable in the active env (Mathlib-only leaves under stock; any decl under a baked custom env), counterexample-probe it: `python3 scripts/axle.py disprove <file> --names <NAME> --emit`. A non-empty `disproved_theorems` is a hard statement bug — emit `counterexample`, skip with reason=`false_statement_gate`. Fail-soft; NEVER the gate (META/axle-integration-proposal-2026-06-08.md).
 
 ### Stage 1 — Mathlib lookup  (ladder step 1)
 - `grep -rE "theorem.*<key-symbol>" .lake/packages/mathlib/Mathlib/`
@@ -613,6 +614,7 @@ Spend effort on statements that can hold (CLAUDE.md: 12 % historic false-stateme
 ### Stage 3 — Decomposition  (ladder step 3)
 - Break the goal into 2–4 sub-lemmas via `have`
 - Prove what you can, leave sub-sorrys with `-- NOTE:` comments
+- **AXLE atomize (advisory, if enabled):** `python3 scripts/axle.py sorry2lemma <file> --emit` lifts the open goal into named leaf lemmas (Track-B: Mathlib-only leaves work today; emits `strategy`). Re-verify locally — AXLE output is "compiles", not "correct".
 - **LOG**: `parallel:decomposition:<how-split>`
 
 ### Stage 4 — Alternative strategy  (ladder step 4)

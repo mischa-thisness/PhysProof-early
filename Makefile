@@ -113,6 +113,7 @@ help:
 	@echo "  make axle-env          List AXLE stock environments"
 	@echo "  make axle-smoke        Phase-0 smoke test (TARGET=file optional)"
 	@echo "  make axle-audit TARGET=f.lean [APPLY=1]  extract_decls audit → sidecars"
+	@echo "  make axle-disprove FILE=f.lean [NAMES=a,b]  statement pre-flight → live feed"
 	@echo ""
 	@echo "  Effort Protocol (session 248)"
 	@echo "  ─────────────────────────────────────────────────────────────"
@@ -623,7 +624,7 @@ build-queue:
 # AXLE (Axiom Lean Engine) — advisory second oracle; local build stays THE gate.
 # All fail-soft: no AXLE_API_KEY => clean skip, exit 0. See
 # META/axle-integration-proposal-2026-06-08.md.
-.PHONY: axle axle-env axle-smoke axle-audit
+.PHONY: axle axle-env axle-smoke axle-audit axle-disprove
 axle:
 	@python3 scripts/axle.py selftest
 axle-env:
@@ -635,6 +636,13 @@ ifndef TARGET
 	@echo "usage: make axle-audit TARGET=PhysProof/Path/To/File.lean [APPLY=1]"
 else
 	@python3 scripts/axle-audit.py $(TARGET) $(if $(APPLY),--apply,)
+endif
+# Statement pre-flight that emits to the live feed (counterexample on a hit).
+axle-disprove:
+ifndef FILE
+	@echo "usage: make axle-disprove FILE=x.lean [NAMES=a,b]"
+else
+	@python3 scripts/axle.py disprove $(FILE) $(if $(NAMES),--names $(NAMES),) --emit
 endif
 
 prove:

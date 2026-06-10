@@ -215,6 +215,11 @@ case "$ACTION" in
         # Emit immediately — dashboard shows loop is alive before anything else runs
         bash scripts/emit.sh pipeline_step "loop" "autonomous proof loop starting (cold start, iteration 1)" 1 2>/dev/null &
 
+        # AXLE readiness pulse — advisory 2nd oracle availability on the live feed
+        if python3 -c "import sys; sys.path.insert(0,'scripts'); import axle; sys.exit(0 if axle.is_enabled() else 1)" 2>/dev/null; then
+            bash scripts/emit.sh pipeline_step "axle:loop" "AXLE advisory oracle active for this loop — disprove pre-flight + sorry2lemma available" 1 2>/dev/null &
+        fi
+
         # Snapshot sorry-db for auto-journal diffing
         cp .sorry-db .session-start-sorry-db 2>/dev/null || true
 
@@ -297,14 +302,16 @@ Priority order:
 - EMIT what you see: file structure, dependencies, what's needed
 - EMIT your approach before writing any code
 - If the statement looks wrong (vacuous, circular, false), EMIT that finding
+- **AXLE pre-flight (advisory, if enabled).** If AXLE is active (the loop emitted an `axle:loop` pulse at start), and the target statement is elaborable in the active env (Mathlib-only leaves under the stock env; any decl once a custom env is baked — see META/axle-integration-proposal-2026-06-08.md), counterexample-probe it: `python3 scripts/axle.py disprove <file> --names <NAME> --emit`. A non-empty `disproved_theorems` is a statement BUG — it auto-emits `counterexample` and you skip the target. Fail-soft and NEVER the gate (most PhysProof statements need the Track-A custom env to elaborate).
 
 ### 4. Prove + Emit (under the Effort Protocol)
 - Edit the file, try the approach
 - Use `lake build PhysProof.Module.Name` for fast iteration (NOT full `lake build`)
 - EMIT after each build attempt: what happened, what you learned
 - **Log every attempt** to `.sorry-db`: `python3 scripts/attempt-log.py <name> --session $SESSION_ID --strategy '<prefix>:<what>' --result <fail|partial|success> --reason '<why>'`
-  - Strategy prefixes (the attempt ladder): `mathlib-lookup:`, `direct:`, `decomposition:`, `alt:`, `parallel:`, `verification:`, `probe:`, `POSTMORTEM`
+  - Strategy prefixes (the attempt ladder): `mathlib-lookup:`, `direct:`, `decomposition:`, `alt:`, `parallel:`, `verification:`, `probe:`, `axle:`, `POSTMORTEM`
 - On success: `emit.sh proved TARGET "method"` + `python3 scripts/update-sorry.py TARGET --status done`
+- **AXLE atomize (advisory, if enabled, on stuck).** `python3 scripts/axle.py sorry2lemma <file> --emit` lifts the open goal/sorry into named leaf lemmas you can attack separately (Track-B: works today on Mathlib-only leaves; emits `strategy`). Advisory — re-verify every leaf locally; AXLE output is "compiles", not "correct".
 - On stuck: BEFORE pivoting, check effort verdict: `make effort TARGET=<name>`
   - **RED verdict = KEEP TRYING**, regardless of how blocked it feels. Climb the next ladder step.
   - YELLOW = most thresholds met, pivot is acceptable
@@ -368,7 +375,7 @@ Run: `bash scripts/session-loop.sh resume "N proved, M attempted: [names]"`
 - **Write honest proofs.** `sorry` is always the right answer when the work doesn't yet close — preserve every type signature.
 - **Speak as you work.** If you're thinking, emit what you're thinking; the live feed is the externally-visible reasoning trace.
 - **Tokens are abundant.** The 5h window's "remaining minutes" is a reset countdown — when it elapses, the allowance refreshes. Per-target effort minimums are governed by `docs/EFFORT-PROTOCOL.md`; window time stays informational. Before any `sorry` fallback: run `make effort TARGET=<name>`. RED verdict means KEEP TRYING.
-- **Log every attempt** with `scripts/attempt-log.py` using the strategy-prefix convention (mathlib-lookup / direct / decomposition / alt / parallel / verification / probe / POSTMORTEM). Logged attempts are earned attempts.
+- **Log every attempt** with `scripts/attempt-log.py` using the strategy-prefix convention (mathlib-lookup / direct / decomposition / alt / parallel / verification / probe / axle / POSTMORTEM). Logged attempts are earned attempts.
 - **Vocabulary ban.** "Mathlib-blocked" / "needs infrastructure" / "circular" / "false" / "too hard" / "stuck" each require a concrete named referent (specific missing lemma, exact Lean error, concrete counterexample). For "Mathlib-blocked" specifically: also name the in-house build target file + LOC per docs/YANG-MILLS-CONSTRUCTION.md §3 — Mathlib upstream is not the retirement plan. The named referent is the warrant.
 - **Pivot fast between strategies, persist long on the target.** Same strategy failing twice → escalate to the next ladder step rather than tactic-tuning. 3 strategies exhausted → `make prove TARGET=<name>` for 3 parallel agents.
 - Trust the target ranking — it accounts for impact, difficulty, dependencies.

@@ -39,6 +39,7 @@ import argparse
 import hashlib
 import json
 import os
+import subprocess
 import sys
 import time
 import urllib.error
@@ -48,6 +49,7 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 ENV_PATH = PROJECT_ROOT / ".env"
 CACHE_DIR = PROJECT_ROOT / ".axle-cache"
+EMIT_SH = PROJECT_ROOT / "scripts" / "emit.sh"
 
 DEFAULT_URL = "https://axle.axiommath.ai"
 DEFAULT_ENV = "lean-4.29.0"  # newest stock toolchain (Mathlib-only) as of 2026-06-08
@@ -84,6 +86,25 @@ def default_env() -> str:
 
 def is_enabled() -> bool:
     return bool(api_key())
+
+
+def axle_emit(verb: str, decl: str, etype: str, message: str, depth: int = 3) -> None:
+    """Best-effort: surface an AXLE result on the live proof-activity feed via emit.sh.
+
+    The target is namespaced `axle:<verb>/<decl>` so AXLE work is FEED-VISIBLE but
+    COMPLIANCE-NEUTRAL: emission-compliance.py and _cognitive_silence.py exclude the
+    `axle:` prefix from Claude's MANUAL-cognition count (AXLE is machine activity, not
+    Claude's reasoning). Off via PHYSPROOF_AXLE_EMIT=0. Never raises.
+    """
+    if os.environ.get("PHYSPROOF_AXLE_EMIT", "1") == "0" or not EMIT_SH.exists():
+        return
+    target = ("axle:%s/%s" % (verb, decl)) if decl else ("axle:%s" % verb)
+    try:
+        subprocess.run(["bash", str(EMIT_SH), etype, target[:120], message[:1900], str(depth)],
+                       cwd=str(PROJECT_ROOT), timeout=8,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except Exception:
+        pass
 
 
 def _cache_path(kind: str, payload: dict) -> Path:
@@ -264,6 +285,8 @@ def main(argv=None):
     common.add_argument("--json", action="store_true", help="print raw JSON response")
     common.add_argument("--no-cache", action="store_true", help="bypass the on-disk cache")
     common.add_argument("--env", default="", help="override environment (default AXLE_ENV / lean-4.29.0)")
+    common.add_argument("--emit", action="store_true",
+                        help="surface meaningful results on the live feed (axle:<verb>/<decl> target)")
     # NOTE: common is added to subparsers only (not the main parser) — adding it to both
     # makes a pre-subcommand `--json` get reset to the subparser default. So flags go
     # AFTER the subcommand: `axle.py extract-decls FILE --json`.
@@ -309,18 +332,34 @@ def main(argv=None):
         return 0
 
     if a.cmd == "check":
-        _emit(check(_read(a.file), use_cache=uc, **envkw), a.json)
+        r = check(_read(a.file), use_cache=uc, **envkw); _emit(r, a.json)
+        if a.emit and r.get("ok") and r.get("okay") is False:
+            axle_emit("check", Path(a.file).stem, "stuck",
+                      "AXLE check did not elaborate: %s" % str(r.get("failed_declarations") or "errors")[:160])
     elif a.cmd == "disprove":
         names = [x for x in a.names.split(",") if x]
-        _emit(disprove(_read(a.file), names=names or None, use_cache=uc, **envkw), a.json)
+        r = disprove(_read(a.file), names=names or None, use_cache=uc, **envkw); _emit(r, a.json)
+        if a.emit and r.get("ok"):
+            dt = r.get("disproved_theorems") or []
+            if dt:
+                axle_emit("disprove", ",".join(dt)[:60], "counterexample",
+                          "AXLE disprove: %s is FALSE — Plausible found a counterexample (statement bug; skip per protocol)" % ", ".join(dt))
     elif a.cmd == "verify-proof":
         ps = [x for x in a.permitted_sorries.split(",") if x]
-        _emit(verify_proof(_read(a.statement), _read(a.proof), permitted_sorries=ps or None,
-                           use_cache=uc, **envkw), a.json)
+        r = verify_proof(_read(a.statement), _read(a.proof), permitted_sorries=ps or None,
+                         use_cache=uc, **envkw); _emit(r, a.json)
+        if a.emit and r.get("ok"):
+            axle_emit("verify", Path(a.statement).stem, "calibration",
+                      "AXLE verify_proof okay=%s for %s (advisory 2nd oracle; local build is the gate)" % (r.get("okay"), Path(a.statement).stem))
     elif a.cmd == "extract-decls":
         _emit(extract_decls(_read(a.file), use_cache=uc, **envkw), a.json)
     elif a.cmd == "sorry2lemma":
-        _emit(sorry2lemma(_read(a.file), use_cache=uc, **envkw), a.json)
+        r = sorry2lemma(_read(a.file), use_cache=uc, **envkw); _emit(r, a.json)
+        if a.emit and r.get("ok"):
+            ln = r.get("lemma_names") or []
+            if ln:
+                axle_emit("sorry2lemma", Path(a.file).stem, "strategy",
+                          "AXLE sorry2lemma atomized into %d leaf lemma(s): %s" % (len(ln), ", ".join(ln[:6])))
     return 0
 
 

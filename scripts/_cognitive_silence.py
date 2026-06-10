@@ -41,7 +41,7 @@ COGNITIVE_TYPES = {
 }
 
 WATCHDOG_TARGETS = {'session_gap_detector', 'journal_quality'}
-WATCHDOG_PREFIXES = ('loop_iter', 'autopilot', 'pulse', 'retro:')
+WATCHDOG_PREFIXES = ('loop_iter', 'autopilot', 'pulse', 'retro:', 'axle:')
 WATCHDOG_MARKERS = ('[auto]', 'specific strategy events to follow', 'briefing ingested')
 
 LINE_RE = re.compile(r'^\[(\d{2}):(\d{2}):(\d{2})\]\s+(\S+)\s*\|\s*([^|]*)\s*\|\s*(.*)$')

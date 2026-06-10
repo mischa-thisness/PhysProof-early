@@ -136,6 +136,12 @@ LIFECYCLE_TYPES = {
 # toward manual compliance.
 RETRO_TARGET_PREFIX = 'retro:'
 
+# AXLE (Axiom Lean Engine) advisory-oracle events use the `axle:<verb>/<decl>`
+# target. They are FEED-VISIBLE (real proof activity) but excluded from the
+# MANUAL-cognition count — AXLE is machine activity, not Claude's reasoning, so
+# it must not inflate the live-cognition score (mirrors the retro: exclusion).
+AXLE_TARGET_PREFIX = 'axle:'
+
 # Minimum thresholds
 MIN_ACTIVITY_EVENTS = 15
 MIN_THINKING_EVENTS = 3
@@ -195,6 +201,7 @@ def parse_session_events(activity_path, session_idx=None):
 
             has_svg = '<svg' in line.lower()
             is_retro = target.startswith(RETRO_TARGET_PREFIX)
+            is_axle = target.startswith(AXLE_TARGET_PREFIX)
 
             if event_type == 'session_start':
                 if current_events:
@@ -213,6 +220,7 @@ def parse_session_events(activity_path, session_idx=None):
                 'msg_len': len(message),
                 'has_svg': has_svg,
                 'is_retro': is_retro,
+                'is_axle': is_axle,
                 'is_watchdog': is_watchdog(event_type, target, message),
             })
 
@@ -265,6 +273,7 @@ def compute_compliance(events):
     def is_manual(e):
         return (e['type'] in MANUAL_ACTIVITY_TYPES
                 and not e.get('is_retro')
+                and not e.get('is_axle')
                 and not e.get('is_watchdog'))
 
     manual = [e for e in events if is_manual(e)]

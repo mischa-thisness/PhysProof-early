@@ -124,6 +124,14 @@ printf '%s\n' "$SESSION_NUM" > .session-number
 # actual session start.
 bash scripts/emit.sh session_start "session_${SESSION_NUM}" "session ${SESSION_ID} starting" 2>/dev/null || true
 
+# AXLE (Axiom Lean Engine) readiness pulse — surface on the live feed whether the
+# advisory 2nd oracle is available this session (lifecycle/Build lens; real AXLE
+# proof-results emit later as cognitive events). Fail-soft; never gates startup.
+if python3 -c "import sys; sys.path.insert(0,'scripts'); import axle; sys.exit(0 if axle.is_enabled() else 1)" 2>/dev/null; then
+    bash scripts/emit.sh pipeline_step "axle:session/${SESSION_NUM}" \
+        "AXLE advisory oracle ACTIVE — disprove pre-flight + sorry2lemma available (local build stays the gate)" 2>/dev/null || true
+fi
+
 echo "+==========================================+"
 echo "|   PhysProof Session $SESSION_ID                 |"
 echo "+==========================================+"
