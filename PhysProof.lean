@@ -372,6 +372,8 @@ import PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationSelfAdjoint
 import PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationSpectrum
 import PhysProof.Analysis.UnboundedOperator.PositionOperatorSpectrum
 import PhysProof.Analysis.UnboundedOperator.MassGapToyModel
+import PhysProof.Analysis.UnboundedOperator.UnitaryConjugation
+import PhysProof.Analysis.UnboundedOperator.MomentumOperatorSpectrum
 import PhysProof.Interactive.Explore
 
 -- Run PhysProof linters across all imported modules.
