@@ -645,14 +645,18 @@ PID_GUARDS=$!
 PID_CLAUDE=$!
 
 # 8a. Refill AUTO-STATE markers in docs/, then flag any remaining drift.
-# Added session 310 (Tier 4 of audit). Pair of scripts:
+# Added session 310 (Tier 4 of audit). Trio of scripts (third added s646):
 #   update-doc-state.py — self-healing fill of <!-- AUTO-STATE:KEY --> regions
 #   check-doc-staleness.py — complain about hardcoded values outside AUTO-STATE
-# Neither blocks the session end; both are informational.
+#   check-doc-freshness.py — numeric + session-count drift in always-loaded docs
+# None blocks the session end; all are informational (the pre-commit
+# doc-freshness guard is the blocking layer).
 (
-    python3 scripts/update-doc-state.py 2>&1 || echo "(doc-state update failed)"
+    python3 scripts/update-doc-state.py CLAUDE.md README.md docs/*.md 2>&1 || echo "(doc-state update failed)"
     echo ""
     python3 scripts/check-doc-staleness.py --summary 2>&1 || true
+    echo ""
+    python3 scripts/check-doc-freshness.py 2>&1 | grep -v ": fresh$" || true
 ) > "$TMPDIR_END/doc-state" &
 PID_DOC_STATE=$!
 
@@ -715,11 +719,14 @@ wait $PID_PARADIGM  || echo "  (paradigm data extraction failed)"
 wait $PID_JOURNAL_QUALITY || echo "  (journal quality scoring failed)"
 wait $PID_COMPLIANCE || echo "  (compliance recording failed)"
 
-# Surface any doc-staleness drift (informational, non-blocking)
+# Surface any doc-staleness / doc-freshness drift (informational, non-blocking)
 DOC_STATE_OUT=$(cat "$TMPDIR_END/doc-state" 2>/dev/null || echo "")
-if echo "$DOC_STATE_OUT" | grep -q "drift finding"; then
-    DRIFT_LINE=$(echo "$DOC_STATE_OUT" | grep "drift finding" | head -1)
+if echo "$DOC_STATE_OUT" | grep -qE "Doc staleness: [1-9]"; then
+    DRIFT_LINE=$(echo "$DOC_STATE_OUT" | grep "Doc staleness:" | head -1)
     echo "  ⚠ $DRIFT_LINE — run 'make doc-stale' for detail"
+fi
+if echo "$DOC_STATE_OUT" | grep -q "numeric-drift finding"; then
+    echo "  ⚠ $(echo "$DOC_STATE_OUT" | grep "numeric-drift finding" | head -1) — always-loaded docs carry stale counts"
 fi
 
 # Report intelligence results
@@ -887,7 +894,11 @@ CLAUDE_OUTPUT=$(cat "$TMPDIR_END/claude-update" 2>/dev/null || echo "")
 if echo "$CLAUDE_OUTPUT" | grep -q "updated"; then
     echo "  CLAUDE.md + README.md: updated"
 else
-    echo "  CLAUDE.md: $(echo "$CLAUDE_OUTPUT" | head -1)"
+    # s646: a silent generator failure here is how the s614-645 staleness
+    # would re-enter through the front door — make it unmissable.
+    echo "  ⚠ CLAUDE.md regeneration FAILED — always-loaded docs may now be stale"
+    echo "    first output line: $(echo "$CLAUDE_OUTPUT" | head -1)"
+    echo "    fix: BUILD_STATUS=clean bash scripts/update-claude-context.sh"
 fi
 
 JOURNAL_CHECK=$(cat "$TMPDIR_END/journal-check" 2>/dev/null || echo "")

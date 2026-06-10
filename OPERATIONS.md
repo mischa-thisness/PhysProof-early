@@ -206,6 +206,44 @@ Manual aggregators: `make governance-full` (all 6 governance scripts),
 `make integrity` (all 23 standalone integrity checks). Neither needs to
 be invoked by hand in the normal flow — `make end` now reaches them.
 
+### Doc-freshness enforcement (session 646)
+
+The s646 audit found CLAUDE.md 33 sessions stale because sessions
+614–645 closed out with hand-crafted commits that bypassed
+`end-session.sh` Phase B. Four layers now keep the always-loaded docs
+(CLAUDE.md, README, manuals, key docs/) accurate at every lifecycle
+boundary:
+
+- **Session/loop start** (`start-session.sh` Step 0c, runs on cold AND
+  warm/loop iterations): `update-doc-state.py` self-heals `AUTO-STATE`
+  regions, `check-doc-freshness.py` counts drift; on drift, CLAUDE.md +
+  README are regenerated right after the build (once `BUILD_STATUS` is
+  known). Every session *begins* accurate.
+- **Session/loop end** (`end-session.sh` Phase B + `superend-session.sh`):
+  `update-claude-context.sh` + `update-doc-state.py` + a post-heal
+  `check-doc-freshness.py` whose findings are surfaced with ⚠ in the
+  close-out report. A failed CLAUDE.md regeneration is now loud, with
+  the fix command printed.
+- **Pre-commit backstop** (`scripts/doc-freshness-guard.sh`, wired into
+  `.git/hooks/pre-commit`): triggers when a `JOURNAL/session-NNN.md` is
+  staged (the close-out signature), self-heals `AUTO-STATE`, attempts a
+  cached-clean CLAUDE.md regeneration, and **blocks the commit** if the
+  docs remain stale. This is the layer that catches lifecycle bypasses.
+  Bypass: `SKIP_DOC_FRESHNESS=1`. Note: `.git/hooks/` is untracked — on
+  a fresh clone, re-add the guard stanza to `pre-commit` (the tracked
+  guard script documents the wiring in its header).
+- **Detection**: `check-doc-freshness.py` (in `INTEGRITY_CHECKS`, so
+  `make integrity` runs it) compares numeric literals AND the
+  "Sessions Completed" / "Development sessions" values against
+  `.session-number` (lag ≤ 2 allowed — the completed count naturally
+  trails the running session by 1).
+
+Self-healing surface: README/STRATEGY status prose is wrapped in
+`<!-- AUTO-STATE:KEY -->` regions (12 renderer keys as of s646 — counts,
+session, axioms, experiments, pass/fail, domains, headline breakdown,
+open/stuck). Prefer extending `update-doc-state.py` RENDERERS over
+hand-writing a live count into any always-loaded doc.
+
 ## Briefing Audit Tooling (Session 308)
 
 Session 308 audited the briefing system and landed five tools — full detail in **[docs/BRIEFING-SYSTEM.md § Session 308 audit](docs/BRIEFING-SYSTEM.md)**:

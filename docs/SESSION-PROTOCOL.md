@@ -377,6 +377,16 @@ Sections are organized in three acts plus a reference appendix. The validator ch
 | `PreToolUse` (Bash) | `sorry-db-guard.sh` | Block `update-sorry.py --status done` if no recent `lake build` (>10m) |
 | `Stop` | `mid-session-checkpoint.sh` | Warn if 2+ hours elapsed with 0 commits/0 emits |
 
+### Git hooks (`.git/hooks/pre-commit`, untracked — guard scripts are tracked)
+
+| Guard | Trigger | Behaviour |
+|-------|---------|-----------|
+| gitleaks | every commit | block on secrets |
+| `check-bound-widening.py` | every commit | block if a `Validation/` bound is widened (`SKIP_BOUND_CHECK=1` bypass) |
+| `sorry-db-guard.sh` | staged `.lean` | warn (BLOCK with `STRICT=1`) if `.sorry-db` would go stale |
+| `check-dashboard-build.sh` | staged `dashboard/src/` | really build the bundle; block on failure (`SKIP_DASHBOARD_CHECK=1`) |
+| `doc-freshness-guard.sh` (s646) | staged `JOURNAL/session-NNN.md` | self-heal `AUTO-STATE` + regenerate CLAUDE.md/README from the build-clean stamp, then **block** if always-loaded docs are still stale (`SKIP_DOC_FRESHNESS=1`) — catches close-out commits that bypass `make end` (the s614–645 33-session drift) |
+
 ### Quick Commands
 
 - **`make status`** — 2-second project overview

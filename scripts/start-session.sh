@@ -168,6 +168,18 @@ echo "-> [0/10] Freshness check..."
 FRESHNESS_OUT=$(python3 scripts/freshness-watchdog.py --repair 2>/dev/null | tail -15 || echo "(freshness check unavailable)")
 echo "   $(python3 scripts/freshness-watchdog.py --summary 2>/dev/null || echo '(unavailable)')"
 
+# ── Step 0c: Doc self-heal + drift detection (s646 audit) ──
+# Refill <!-- AUTO-STATE --> regions from live data, then count remaining
+# numeric / session-count drift in the always-loaded docs. Non-blocking
+# here; if drift is found, CLAUDE.md + README are regenerated right after
+# the build below (once BUILD_STATUS is known), so every session BEGINS
+# with an accurate self-description even when the previous close-out
+# bypassed end-session.sh.
+python3 scripts/update-doc-state.py CLAUDE.md README.md docs/*.md 2>/dev/null | sed -n 's/^updated /   AUTO-STATE healed: /p' || true
+DOC_DRIFT=$(python3 scripts/check-doc-freshness.py 2>/dev/null | grep -c "claimed " || true)
+DOC_DRIFT=${DOC_DRIFT:-0}
+echo "   Doc freshness: $([ "$DOC_DRIFT" -eq 0 ] && echo "fresh" || echo "${DOC_DRIFT} drift finding(s) — will self-heal after build")"
+
 echo "-> [1/10] Building project..."
 
 # Warm start: skip build if loop state says last build was clean and no .lean changes
@@ -205,6 +217,18 @@ else
 fi
 echo "   Build: $([ "$ERRORS" -eq 0 ] && echo "clean" || echo "$ERRORS errors")"
 emit_pipeline "build" "session $SESSION_ID: $([ "$ERRORS" -eq 0 ] && echo 'build clean' || echo "$ERRORS build errors")"
+
+# s646: if step 0c found drift in the always-loaded docs (a prior close-out
+# bypassed end-session.sh), regenerate CLAUDE.md + README now that the build
+# status is known — the session begins with accurate docs, not just a flag.
+if [ "${DOC_DRIFT:-0}" -gt 0 ]; then
+    if BUILD_STATUS="$([ "$ERRORS" -eq 0 ] && echo clean || echo "$ERRORS build errors")" \
+        bash scripts/update-claude-context.sh >/dev/null 2>&1; then
+        echo "   Doc freshness: CLAUDE.md + README regenerated (start-of-session self-heal)"
+    else
+        echo "   ⚠ Doc freshness: regeneration FAILED — run 'make doc-freshness' for detail"
+    fi
+fi
 
 # ══════════════════════════════════════════════════════════════════════
 # STEP 2: SORRY SCAN (fast, needed for stats + targets)
