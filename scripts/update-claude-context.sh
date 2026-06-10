@@ -101,7 +101,19 @@ if files:
     ]:
         m = re.search(pattern, content, re.DOTALL)
         if m:
-            print(m.group(1).strip()[:500])
+            text = m.group(1).strip()
+            # Truncate at whole-line boundaries (a hard char slice cut
+            # mid-word: 'bmv_falsi', sessions 613-646)
+            if len(text) > 600:
+                kept, total = [], 0
+                for line in text.split('\n'):
+                    if total + len(line) > 600 and kept:
+                        kept.append('- …(truncated — see latest journal)')
+                        break
+                    kept.append(line)
+                    total += len(line) + 1
+                text = '\n'.join(kept)
+            print(text)
             break
     else:
         print('(check latest journal)')

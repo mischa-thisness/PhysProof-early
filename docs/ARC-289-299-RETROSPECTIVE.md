@@ -1,6 +1,7 @@
 # The 289–299 Arc: an autonomous-loop retrospective
 
-> **Session 300 retrospective doc.** Eleven iterations of an autonomous
+> **Session 300 retrospective doc — historical record, not maintained.**
+> Eleven iterations of an autonomous
 > proof loop, roughly one clock hour of work, seventeen atomic commits,
 > all under 35% of a single 5-hour budget. This document captures what
 > the arc did, the patterns that emerged, and the template for future

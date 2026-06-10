@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="820" viewBox="0 0 460 820" font-family="ui-sans-serif,system-ui,sans-serif">
+  <rect width="460" height="820" fill="#0d1117"/>
+  <text x="22" y="40" fill="#c9d4e3" font-size="20" font-weight="700">s646 · the momentum operator</text>
+  <text x="22" y="66" fill="#8aa0bf" font-size="14">σ(P) = ℝ, by unitary transport</text>
+  <text x="22" y="88" fill="#8aa0bf" font-size="13">P := F⁻¹QF · axiom-clean · 2 sorry-free modules</text>
+
+  <!-- ===== position picture ===== -->
+  <rect x="22" y="110" width="416" height="190" rx="12" fill="#111a26" stroke="#4a9eff" stroke-width="2"/>
+  <text x="230" y="140" text-anchor="middle" fill="#4a9eff" font-size="16" font-weight="700">position · (Qψ)(x) = x·ψ(x)</text>
+  <path d="M 50 240 C 80 240 95 225 115 207 C 135 189 145 165 162 165 C 179 165 190 189 210 207 C 230 225 245 240 275 240 C 320 240 360 240 415 240"
+        stroke="#4a9eff" stroke-width="3" fill="none"/>
+  <line x1="45" y1="240" x2="415" y2="240" stroke="#3a4a63" stroke-width="1.5"/>
+  <text x="162" y="158" text-anchor="middle" fill="#8aa0bf" font-size="13">ψ — localized in x</text>
+  <text x="230" y="280" text-anchor="middle" fill="#7ee787" font-size="13">σ(Q) = ℝ · no eigenvectors ✓ s636–s644</text>
+
+  <!-- ===== Fourier bridge ===== -->
+  <path d="M 230 312 V 388" stroke="#f2a649" stroke-width="3" marker-end="url(#arrm)"/>
+  <path d="M 200 388 V 312" stroke="#f2a649" stroke-width="3" marker-end="url(#arrm)" opacity="0.7"/>
+  <defs>
+    <marker id="arrm" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#f2a649"/>
+    </marker>
+  </defs>
+  <text x="252" y="346" fill="#f2a649" font-size="16" font-weight="700">F · Plancherel unitary</text>
+  <text x="252" y="368" fill="#f2a649" font-size="13">⟪Fψ, Fφ⟫ = ⟪ψ, φ⟫</text>
+
+  <!-- ===== momentum picture ===== -->
+  <rect x="22" y="400" width="416" height="190" rx="12" fill="#111a26" stroke="#7ee787" stroke-width="2"/>
+  <text x="230" y="430" text-anchor="middle" fill="#7ee787" font-size="16" font-weight="700">momentum · multiply by ξ, after F</text>
+  <path d="M 50 500 q 12 -30 24 0 q 12 30 24 0 q 12 -30 24 0 q 12 30 24 0 q 12 -30 24 0 q 12 30 24 0 q 12 -30 24 0 q 12 30 24 0 q 12 -30 24 0 q 12 30 24 0 q 12 -30 24 0 q 12 30 24 0 q 12 -30 24 0 q 12 30 24 0 q 12 -30 24 0"
+        stroke="#7ee787" stroke-width="2.5" fill="none" opacity="0.9"/>
+  <text x="230" y="545" text-anchor="middle" fill="#8aa0bf" font-size="13">sharp momentum = pure oscillation,</text>
+  <text x="230" y="563" text-anchor="middle" fill="#8aa0bf" font-size="13">never exactly in L²</text>
+  <text x="230" y="583" text-anchor="middle" fill="#7ee787" font-size="13">σ(P) = ℝ · no eigenvectors ✓ s646 NEW</text>
+
+  <!-- ===== shared spectrum ===== -->
+  <line x1="50" y1="660" x2="410" y2="660" stroke="#c9d4e3" stroke-width="4"/>
+  <text x="230" y="640" text-anchor="middle" fill="#c9d4e3" font-size="15" font-weight="700">σ(P) = σ(Q) = ℝ</text>
+  <text x="230" y="690" text-anchor="middle" fill="#c9d4e3" font-size="13">purely continuous — every real value,</text>
+  <text x="230" y="708" text-anchor="middle" fill="#c9d4e3" font-size="13">witnessed only by approximate eigenvectors</text>
+  <text x="424" y="665" fill="#8aa0bf" font-size="13">ℝ</text>
+
+  <!-- honesty note -->
+  <text x="230" y="760" text-anchor="middle" fill="#8aa0bf" font-size="12">honest boundary: spectral P only —</text>
+  <text x="230" y="778" text-anchor="middle" fill="#8aa0bf" font-size="12">P = (2πi)⁻¹ d/dx on H¹ is future work, not claimed</text>
+  <text x="230" y="804" text-anchor="middle" fill="#3a4a63" font-size="11">PhysProof · session 646 · kernel-checked</text>
+</svg>

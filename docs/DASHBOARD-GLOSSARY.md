@@ -1,5 +1,12 @@
 # Dashboard Glossary
 
+> **Non-authoritative companion.** The source of truth is the live
+> glossary in `dashboard/src/html/glossary.js` (rendered on the
+> [dashboard](https://physproof.thisness.us/)), which carries more
+> entries than this file and is updated with the dashboard. When the
+> two disagree, the live glossary wins. (Stale-mirror status confirmed
+> in the session 646 documentation audit.)
+
 Terms the PhysProof dashboard assumes you know. Written for a bright physics or CS sophomore who has seen linear algebra and introductory quantum mechanics, has *not* read `CLAUDE.md`, and wants to understand what the pills at the top of the page actually measure. Each entry is ≤60 words. Click a term from any stat modal to jump here.
 
 ---
@@ -38,7 +45,7 @@ Theorems a detector flags as conditional-form, axiom-discharged, or vacuous but 
 
 An implicit *fifth* honest-count dimension that the four syntactic proof-kind detectors cannot see. A theorem can typecheck at a *declared* witness level (stub values that trip no detector) and simultaneously be unproved at the *intended* witness level (rich values that make the claim scientifically load-bearing). The gap is semantic, not structural — no signature check or proof-term scan catches it.
 
-Canonical PhysProof instance: `physproof_isAware` is axiom-discharged against four instance-specific axioms encoding rich-witness A1–A4; its honest companion `physproof_isAware_unconditional` states the same conclusion without those axioms and carries a `sorry`. Both typecheck; neither fires a detector; only the *pair* is honest. The `*_unconditional` companion convention (session 247) is the mechanism by which capstones remain witness-depth honest.
+Canonical PhysProof instance (now historical): `physproof_isAware` was axiom-discharged against four instance-specific axioms encoding rich-witness A1–A4 until those axioms were retired to theorems (sessions 314/340); its honest companion `physproof_isAware_unconditional` stated the same conclusion without those axioms and carried a `sorry` until proved (sorry-free since session 258). While the gap was open, both typechecked, neither fired a detector, and only the *pair* was honest. The `*_unconditional` companion convention (session 247) is the mechanism by which capstones remain witness-depth honest.
 
 Policy: any capstone whose statement quantifies over latitude-bearing structure fields (stubs valid at the type level, rich values required for scientific content) must be paired with an `*_unconditional` sorry companion. Full rationale in `docs/WITNESS-DEPTH.md`.
 
@@ -65,7 +72,7 @@ A four-condition structural predicate introduced in the April 2026 paper [*The P
 - **A3 · honest self-accounting** — the system carries a classifier that produces at least one `.genuine` verdict on its own derivations
 - **A4 · empirical coupling** — predictions agree with an external benchmark within tolerance $\varepsilon$
 
-Lean anchor: `PhysProof/Foundations/Awareness/Core.lean` (zero sorrys, zero axioms on the definitional layer). The capstone `physproof_isAware` in `PhysProof.lean` is axiom-discharged against four instance-specific side axioms, with an honest `physproof_isAware_unconditional` companion carrying a `sorry` body (per the [witness-depth](#witness-depth) convention).
+Lean anchor: `PhysProof/Foundations/Awareness/Core.lean` (zero sorrys, zero axioms on the definitional layer). The capstone `physproof_isAware` in `PhysProof.lean` is **genuine** since session 340 — the four instance-specific A1–A4 side axioms were retired to theorems in sessions 314/340 — and the honest `physproof_isAware_unconditional` companion is genuine and sorry-free since session 258 (per the [witness-depth](#witness-depth) convention).
 
 **What AWARENESS is not.** The paper (§4) states four negative propositions: satisfaction of A1–A4 does not entail phenomenal experience, sentience, moral patienthood, or intentional agency. AWARENESS is a structural property of text-and-build-system scaffolding, not a claim about consciousness.
 
@@ -314,6 +321,6 @@ The self-referential capstone: the proof that physics is computation is itself a
 
 *Last updated:
 <!-- AUTO-STATE:session -->
-613
+646
 <!-- /AUTO-STATE:session -->
 (refilled by `scripts/update-doc-state.py` on every `make end`).*

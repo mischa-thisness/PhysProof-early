@@ -25,6 +25,17 @@ Supported keys:
 - `counts:stuck`     — just the stuck count
 - `counts:total`     — total declarations
 - `axioms`           — total axiom count from stratification (if present)
+- `experiments`      — benchmark experiment count (data/experiment-benchmark.json)
+- `validation-files` — benchmark Validation/ file count (same source)
+- `experiments-passfail` — "211 pass / 2 fail" from the benchmark stats
+- `experiments-domains`  — per-domain breakdown, descending by count
+- `counts:headline`  — "814 = 726 genuine + 20 specified + 67 axiom-discharged
+                        + 1 vacuous" breakdown
+- `counts:open`      — non-stuck open count (the attackable pool)
+
+Markers whose current inner content is single-line are refilled inline
+(no newline padding), so they can sit mid-sentence in prose; markers
+with multi-line content keep the original block style.
 
 Add a new key by extending `RENDERERS` at the bottom of this file.
 
@@ -123,13 +134,73 @@ def render_axioms() -> str:
     return f"{total} axioms"
 
 
+def load_benchmark() -> dict:
+    path = PROJECT_DIR / "data" / "experiment-benchmark.json"
+    if not path.exists():
+        return {}
+    try:
+        return json.loads(path.read_text())
+    except (json.JSONDecodeError, IOError):
+        return {}
+
+
+def render_experiments() -> str:
+    return str(load_benchmark().get("stats", {}).get("total_experiments", "?"))
+
+
+def render_validation_files() -> str:
+    return str(load_benchmark().get("stats", {}).get("total_files", "?"))
+
+
+def render_experiments_passfail() -> str:
+    s = load_benchmark().get("stats", {})
+    p, f = s.get("pass_count"), s.get("fail_count")
+    if p is None or f is None:
+        return "(pass/fail unavailable)"
+    return f"{p} pass / {f} fail"
+
+
+def render_experiments_domains() -> str:
+    domains = load_benchmark().get("stats", {}).get("by_domain") or {}
+    if not domains:
+        return "(domain breakdown unavailable)"
+    ordered = sorted(domains.items(), key=lambda kv: (-kv[1], kv[0]))
+    return " · ".join(f"{name} {n}" for name, n in ordered)
+
+
+def render_counts_headline() -> str:
+    c = load_counts()
+    if not c:
+        return "(counts unavailable)"
+    counts = c.get("counts", {})
+    genuine = counts.get("genuine", 0)
+    specified = counts.get("specified", 0)
+    axd = counts.get("axiom_discharged", 0)
+    vac = counts.get("vacuous", 0)
+    headline = c.get("headline_done", genuine + specified + axd + vac)
+    return (
+        f"{headline} = {genuine} genuine + {specified} specified + "
+        f"{axd} axiom-discharged + {vac} vacuous"
+    )
+
+
+def render_counts_open() -> str:
+    return str(load_counts().get("counts", {}).get("open", "?"))
+
+
 RENDERERS = {
     "session": render_session,
     "counts": render_counts,
     "counts:genuine": render_counts_genuine,
     "counts:stuck": render_counts_stuck,
     "counts:total": render_counts_total,
+    "counts:headline": render_counts_headline,
+    "counts:open": render_counts_open,
     "axioms": render_axioms,
+    "experiments": render_experiments,
+    "validation-files": render_validation_files,
+    "experiments-passfail": render_experiments_passfail,
+    "experiments-domains": render_experiments_domains,
 }
 
 
@@ -145,7 +216,12 @@ def process_file(path: Path, dry_run: bool) -> tuple[int, list[str]]:
         if key not in RENDERERS:
             unknown.append(key)
             return m.group(0)
-        new_inner = "\n" + RENDERERS[key]() + "\n"
+        # Inline markers (single-line inner content) stay inline so they
+        # can sit mid-sentence; block markers keep their newline padding.
+        if "\n" in inner:
+            new_inner = "\n" + RENDERERS[key]() + "\n"
+        else:
+            new_inner = RENDERERS[key]()
         if new_inner != inner:
             updates.append((key, inner.strip(), new_inner.strip()))
         return f"<!-- AUTO-STATE:{key} -->{new_inner}<!-- /AUTO-STATE:{key} -->"

@@ -88,6 +88,14 @@ def live_sorry_stat(key: str) -> int | None:
     return data.get("stats", {}).get(key)
 
 
+def live_session_number() -> int | None:
+    """Current session from .session-number (single int, source of truth)."""
+    try:
+        return int(Path(".session-number").read_text().strip())
+    except (FileNotFoundError, ValueError):
+        return None
+
+
 def live_proof_kind(key: str) -> int | None:
     data = _load_json(".proof-kind-summary.json")
     if key == "headline_done":
@@ -204,6 +212,24 @@ CHECKS: list[
         lambda: live_proof_kind("headline_done"),
         None,
     ),
+    # Session 646: session-count staleness. Sessions 614-645 closed out
+    # with hand-crafted commits, bypassing end-session.sh Phase B — the
+    # CLAUDE.md/README generator went dormant for 33 sessions and nothing
+    # flagged it. The "Sessions Completed" count naturally trails
+    # .session-number by 1 (the running session has no journal yet), so
+    # tolerance 2.5 allows lag ≤ 2 and flags ≥ 3.
+    (
+        re.compile(r"### Sessions Completed\s+(\d{1,4})\s+sessions"),
+        "sessions completed (CLAUDE.md auto-gen vs .session-number)",
+        live_session_number,
+        2.5,
+    ),
+    (
+        re.compile(r"\|\s*Development sessions\s*\|\s*(\d{1,4})\s*\|"),
+        "development sessions (README table vs .session-number)",
+        live_session_number,
+        2.5,
+    ),
 ]
 
 
@@ -317,6 +343,19 @@ SELF_TEST_FIXTURES = [
         # CLAUDE.md uses ≈2.35 while live may report 2.34 — within
         # tolerance, should NOT flag
         f"Average trust level **≈{_live_or(0.0, live_axiom_trust_avg) + 0.01:.2f}**.",
+        lambda ns: ns == 0,
+    ),
+    # Session 646: session-count fixtures.
+    (
+        "sessions-completed-stale",
+        "### Sessions Completed\n       613 sessions",
+        # 613 vs any plausible current value (≥646) is far outside lag 2
+        lambda ns: ns >= 1,
+    ),
+    (
+        "sessions-completed-fresh-lag1",
+        f"### Sessions Completed\n       "
+        f"{_live_or(2, live_session_number) - 1} sessions",
         lambda ns: ns == 0,
     ),
 ]

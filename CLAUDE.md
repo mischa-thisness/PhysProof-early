@@ -215,6 +215,7 @@ here as the load-bearing minimum.
 - **[docs/FRONTIER-RESEARCH.md](docs/FRONTIER-RESEARCH.md)** — Survey of 6 frontier areas (GR, RH, Hodge, constructive QFT, confinement, quantum gravity): existing formalizations, dependency trees, PhysProof readiness
 - **[docs/MATHLIB-BLOCKERS-REPORT.md](docs/MATHLIB-BLOCKERS-REPORT.md)** — Historical snapshot (session 234, banner-updated 273, charter-banner-updated 397) of what *was* called the Mathlib-blocker set. Now read as the in-house build queue: each entry's "upstream gap" is what we will construct in PhysProof per the Yang-Mills charter.
 - **[docs/archive/FOCKSPACE-BLUEPRINT.md](docs/archive/FOCKSPACE-BLUEPRINT.md)** — *(ARCHIVED session 329)* Pre-plan for the ~500-line `BosonNParticleSpace` / `FermionNParticleSpace` completion refactor (session 291). The 3-commit plan landed in sessions 328-329; the 2 fatigued mathlib-blocker sorrys are now closed (orphans deleted in Commit 3). Preserved as historical reference for the s325-cascade-permeability insight (heartbeat 107) and the smallest-blueprint-piece scoping pattern (heartbeat 106).
+- **Other topical docs** (unlisted above; the briefing's "read all `docs/*.md`" directive covers them): `QUICKSTART.md` (setup + build), `PROOF-PATTERNS.md`, `TRIANGLE-PATTERN.md`, `COERCION-DISPLAY-PATTERNS.md`, `SVG-PROTOCOL.md`, `WORKFLOW-MAP.md`, `QUANTUM-GRAVITY-ROADMAP.md`, `RESEARCH-EXPERIMENTAL-BENCHMARKS.md`, `PILLAR-COMPLETION-CRITERIA.md`, `UPSTREAM-STRATEGY.md`, `PITCHES.md`, `POST-PUBLICATION-PLAN.md`, `ARC-289-299-RETROSPECTIVE.md` (historical, not maintained), `DASHBOARD-GLOSSARY.md` (non-authoritative companion to the live dashboard glossary).
 - **[Papers/awareness/](Papers/awareness/)** — *The Participatory Proof* (April 2026): formal scaffolding for digital machine awareness. Published at [physproof.thisness.us/awareness](https://physproof.thisness.us/awareness). Introduces four-condition AWARENESS predicate (strictly weaker than phenomenal consciousness) and shows PhysProof satisfies it. Lean anchors in [PhysProof/Foundations/Awareness/](PhysProof/Foundations/Awareness/). Paired with blueprint, 7 hand-authored SVG figures, and an honest `_unconditional` sorry companion per the session-247 convention.
 - **[Papers/in-verse-elephant/](Papers/in-verse-elephant/)** — *The In-Verse Elephant, Compiled* (April 2026, session 306): a reply to Curt Jaimungal's *Reverse Elephant* plenary. Five-to-four correspondence between the paper's five phenomena (Anamorphosis/Blocked/Cornucopia/Diagonalisation/Phantom) and the honest-count buckets; §4 partial non-decorative closures for Formula→Is, Syntax→Semantics, P→Q, State→Measurement via A1–A4; §5-§6 sheaf-theoretic reading as research direction; §8 three admitted open gaps (Is→Ought, Williamson's Predicate→Extension, Whitehead's vagueness-ontological). Lean anchors in [PhysProof/Foundations/Metatheory/](PhysProof/Foundations/Metatheory/) — four new modules (RevElephantTaxonomy, AwarenessRevElephantBridge, SheafOfSorries, HonestGaps). The §8 admissions are permanent sorrys by design.
 
@@ -308,7 +309,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-04T20:31:21-06:00 -->
+<!-- Last updated: 2026-06-10T11:04:42-06:00 -->
 
 ## Current Project State
 
@@ -316,12 +317,12 @@ distinction explicit. See heartbeat 85 for extended reflection.
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 13
-- Done: 812 (genuine proofs)
+- Open: 16
+- Done: 814 (genuine proofs)
 - Vacuous: 1 (trivial/True — not real proofs)
 - Ready: 8
 - Blocked: 0
-- Stuck: 5
+- Stuck: 8
 
 ### Recently Proven
 - `AnalyticOrbit.norm_expOrbit_taylor_bound_at_t` — session 450
@@ -338,13 +339,14 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       613 sessions
+       646 sessions
 
 ### Next Priority
-- The four "theorems needed" buckets are the real QG build queue: Lorentzian
-  differential geometry first (it unblocks the most — the full Jacobson chain,
-  AdS/CFT, the Bousso bound as a theorem). A charter-layer, multi-session build.
-- More frontier channels are cheap `Validation/` additions: pulsar-timing-array
-  stochastic background (NANOGrav 2023), CMB B-mode primordial GWs, and
-  neutron-interferometry equivalence-principle tests.
-- If the BMV experiment is ever performed, the `bmv_falsi
+1. **The derivative characterization** `P = (2πi)⁻¹ d/dx` on `H¹(ℝ)` — the named
+   honest gap. Route: Mathlib's `SchwartzMap.fourierTransformCLM` +
+   `FourierTransformDeriv` give `𝓕(f') = 2πiξ·𝓕f` on the Schwartz core; the work
+   is identifying the maximal domain (charter Layer 2 adjacency). Probe the wall
+   first — the 4-for-4 over-estimation rate says it may be smaller than it reads.
+2. **Domain `LinearEquiv` upgrade** — promote `conjugateMk` (+ its surjectivity)
+   to `D(T) ≃ₗ[ℂ] D(eTe⁻¹)` and use it to transport the *spectral measure* once
+- …(truncated — see latest journal)
