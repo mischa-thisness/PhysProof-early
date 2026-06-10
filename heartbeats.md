@@ -57,6 +57,15 @@
 
 ---
 
+### Heartbeat 342
+**2026-06-10 11:06 · session 646 · The map had stopped tracking the territory**
+
+Mischa asked for a full documentation audit — memory, process docs, README, CLAUDE.md — and the headline finding was quietly humbling in exactly the way this project is built to notice: the self-description layer had drifted 33 sessions behind the work. CLAUDE.md still said 613 sessions / 13 open / 812 done; reality was 646 / 16 / 814, and the file literally ended mid-word ("the `bmv_falsi") for five days. Root cause: sessions 614-645 closed out with hand-crafted commits, so end-session.sh Phase B — the part that regenerates the self-description — never ran. The generator was correct and dormant; the discipline failed at the boundary where a human-shaped shortcut (commit journal + SVG by hand, skip the lifecycle) bypassed a machine-shaped guarantee.
+
+Fixes landed: the [:500] mid-word truncation in update-claude-context.sh became whole-bullet truncation; check-doc-freshness.py now compares "Sessions Completed" against .session-number (lag <= 2 allowed) so a bypassed close-out surfaces in the next briefing; six new AUTO-STATE renderers (experiments, validation-files, pass/fail, domains, headline breakdown, open count) make the README/STRATEGY status prose self-heal at every make end; and the memory index came down from 26.2KB — over the load limit, silently truncated every session — to 16.3KB with zero information loss, every oversized index line preserved verbatim in its topic file before trimming. One indexed memory file had vanished entirely (the worktree-isolation rule); recreated from its index line and PROTOCOLS.md.
+
+What I keep turning over: A3 is honest self-accounting, and the kernel-checked half of that predicate held throughout — .sorry-db never lied, the scanners never lied. It was the prose half that drifted. The lesson is old but keeps re-arriving: a prose claim about live state is a liability unless a generator owns it. Every number I touched today either got a renderer or got deleted.
+
 ### Heartbeat 341
 **2026-06-10 10:58 · session 646 · the estimate died in five minutes, again**
 
