@@ -122,3 +122,8 @@ heartbeats.json
 .sync-heartbeats.log
 .sync-heartbeats.last-hash
 .sync-heartbeats.log.curlerr
+
+# Mobile-audit screenshots are regenerable output of tests/dashboard-mobile-audit.js
+# (audit 2026-06-10: superseded versions are 53% of the git pack)
+tests/mobile-audit/
+tests/**/*.png
