@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-08T11:36:06.263452",
+  "generated": "2026-06-08T22:42:50.337547",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 288,
+    "files_audited": 292,
     "files_with_findings": 8,
-    "files_clean": 280,
+    "files_clean": 284,
     "integrity_avg": 95
   },
   "findings": [
@@ -668,6 +668,36 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+      "id": "cross_entropy_kl",
+      "label": "Cross-Entropy & KL Divergence",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-06-08"
+    },
+    {
+      "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
+      "id": "shannon_entropy",
+      "label": "Shannon Entropy",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-06-08"
+    },
+    {
+      "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
+      "id": "source_coding",
+      "label": "Noiseless Source-Coding Theorem",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-06-08"
+    },
+    {
       "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
       "id": "margolus_levitin_foundations",
       "label": "Margolus-Levitin Bound (Structural)",
@@ -846,6 +876,16 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-06-04"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+      "id": "compression_intelligence",
+      "label": "Compression Is Intelligence (entropy thesis audit)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-06-08"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",

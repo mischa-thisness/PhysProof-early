@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-08T11:36:05.427531",
+  "generated": "2026-06-08T22:42:49.526419",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -5449,133 +5449,154 @@
     },
     "ofLinearPMap": {
       "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
-      "line": 47,
+      "line": 48,
       "kind": "def",
       "signature": "def ofLinearPMap (f : H \u2192\u2097.[\u2102] H) (hd : Dense (f.domain : Set H)) : UnboundedOperator H where domain",
       "hash": "5da5e1eb4b85eaa5"
     },
     "ofLinearPMap_domain": {
       "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
-      "line": 52,
+      "line": 53,
       "kind": "lemma",
       "signature": "@[simp] lemma ofLinearPMap_domain (f : H \u2192\u2097.[\u2102] H) (hd : Dense (f.domain : Set H)) : (ofLinearPMap f hd).domain = f.domain",
       "hash": "3c0522f2e60a1b22"
     },
     "ofLinearPMap_toFun": {
       "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
-      "line": 55,
+      "line": 56,
       "kind": "lemma",
       "signature": "@[simp] lemma ofLinearPMap_toFun (f : H \u2192\u2097.[\u2102] H) (hd : Dense (f.domain : Set H)) : (ofLinearPMap f hd).toFun = f.toFun",
       "hash": "0ce4c134d7f52fee"
     },
     "ofLinearPMap_graph": {
       "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
-      "line": 60,
+      "line": 61,
       "kind": "lemma",
       "signature": "lemma ofLinearPMap_graph (f : H \u2192\u2097.[\u2102] H) (hd : Dense (f.domain : Set H)) : ((ofLinearPMap f hd).graph : Set (H \u00d7 H)) = (f.graph : Set (H \u00d7 H))",
       "hash": "8b0ba9e384234233"
     },
+    "ofLinearPMap_adjointDomain_eq": {
+      "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
+      "line": 80,
+      "kind": "lemma",
+      "signature": "lemma ofLinearPMap_adjointDomain_eq (f : H \u2192\u2097.[\u2102] H) (hd : Dense (f.domain : Set H)) : ((ofLinearPMap f hd).adjointDomain : Set H) = (f.adjoint.domain : Set H)",
+      "hash": "8384bdb9f5ca3e6e"
+    },
+    "ofLinearPMap_adjoint_choose_eq": {
+      "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
+      "line": 94,
+      "kind": "lemma",
+      "signature": "lemma ofLinearPMap_adjoint_choose_eq (f : H \u2192\u2097.[\u2102] H) (hd : Dense (f.domain : Set H)) (y : H) (hy : y \u2208 (ofLinearPMap f hd).adjointDomain) (hy' : y \u2208 f.adjoint.domain) : (\u27e8y, hy\u27e9 : (ofLinearPMap f hd).adjointDomain).property.choose = f.adjoint \u27e8y, hy'\u27e9",
+      "hash": "38969c445c5f5f58"
+    },
+    "ofLinearPMap_isSelfAdjoint": {
+      "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
+      "line": 115,
+      "kind": "theorem",
+      "signature": "theorem ofLinearPMap_isSelfAdjoint {f : H \u2192\u2097.[\u2102] H} (hd : Dense (f.domain : Set H)) (hsa : _root_.IsSelfAdjoint f) : (ofLinearPMap f hd).IsSelfAdjoint",
+      "hash": "58d303b504eeff0b"
+    },
     "isClosable_single_valued": {
       "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
-      "line": 75,
+      "line": 144,
       "kind": "lemma",
       "signature": "lemma isClosable_single_valued {T : UnboundedOperator H} (hT : T.IsClosable) (x : H \u00d7 H) (hx : x \u2208 T.graph.topologicalClosure) (hx1 : x.fst = 0) : x.snd = 0",
       "hash": "c3c50dc7944af674"
     },
     "closure_domain_dense": {
       "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
-      "line": 88,
+      "line": 157,
       "kind": "lemma",
       "signature": "lemma closure_domain_dense (T : UnboundedOperator H) : Dense ((T.graph.topologicalClosure.toLinearPMap).domain : Set H)",
       "hash": "aebb93a609878978"
     },
     "closure": {
       "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
-      "line": 107,
+      "line": 176,
       "kind": "def",
       "signature": "noncomputable def closure (T : UnboundedOperator H) : UnboundedOperator H := ofLinearPMap (T.graph.topologicalClosure).toLinearPMap (closure_domain_dense T) /",
       "hash": "3890b40f9fac95bb"
     },
     "closure_graph": {
       "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
-      "line": 113,
+      "line": 182,
       "kind": "lemma",
       "signature": "lemma closure_graph {T : UnboundedOperator H} (hT : T.IsClosable) : ((closure T).graph : Set (H \u00d7 H)) = _root_.closure (T.graph : Set (H \u00d7 H))",
       "hash": "f677b341bdb507ff"
     },
     "closure_isClosed": {
       "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
-      "line": 120,
+      "line": 189,
       "kind": "lemma",
       "signature": "lemma closure_isClosed {T : UnboundedOperator H} (hT : T.IsClosable) : (closure T).IsClosed",
       "hash": "2abc75e3eafc203e"
     },
     "closure_isExtension": {
       "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
-      "line": 126,
+      "line": 195,
       "kind": "lemma",
       "signature": "lemma closure_isExtension {T : UnboundedOperator H} (hT : T.IsClosable) : (closure T).IsExtensionOf T",
       "hash": "851c06276c590b36"
     },
     "graph_zero_snd": {
       "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
-      "line": 136,
+      "line": 205,
       "kind": "lemma",
       "signature": "lemma graph_zero_snd {S : UnboundedOperator H} {y : H} (h : ((0 : H), y) \u2208 S.graph) : y = 0",
       "hash": "eafcb58b935eef4e"
     },
     "isClosable_of_closed_extension": {
       "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
-      "line": 146,
+      "line": 215,
       "kind": "lemma",
       "signature": "lemma isClosable_of_closed_extension {T S : UnboundedOperator H} (hSc : S.IsClosed) (hSe : S.IsExtensionOf T) : T.IsClosable",
       "hash": "7ccfe44dbc443867"
     },
     "closure_isMinimal": {
       "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
-      "line": 154,
+      "line": 223,
       "kind": "lemma",
       "signature": "lemma closure_isMinimal {T S : UnboundedOperator H} (hSc : S.IsClosed) (hSe : S.IsExtensionOf T) : S.IsExtensionOf (closure T)",
       "hash": "cd201a65243c075b"
     },
     "closure_idempotent_graph": {
       "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
-      "line": 162,
+      "line": 231,
       "kind": "lemma",
       "signature": "lemma closure_idempotent_graph {T : UnboundedOperator H} (hT : T.IsClosable) : ((closure (closure T)).graph : Set (H \u00d7 H)) = ((closure T).graph : Set (H \u00d7 H))",
       "hash": "4600ac195d0d1be0"
     },
     "closure_closure_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
-      "line": 169,
+      "line": 238,
       "kind": "lemma",
       "signature": "lemma closure_closure_eq {T : UnboundedOperator H} (hT : T.IsClosable) : closure (closure T) = closure T",
       "hash": "b53bcd74c4860834"
     },
     "closure_eq_self": {
       "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
-      "line": 174,
+      "line": 243,
       "kind": "lemma",
       "signature": "lemma closure_eq_self {T : UnboundedOperator H} (hT : T.IsClosed) : closure T = T",
       "hash": "9c441d2c5d18acaf"
     },
     "isEssSelfAdjoint_of_closure_isSelfAdjoint": {
       "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
-      "line": 184,
+      "line": 253,
       "kind": "theorem",
       "signature": "theorem isEssSelfAdjoint_of_closure_isSelfAdjoint {T : UnboundedOperator H} (hT : T.IsClosable) (hsa : (closure T).IsSelfAdjoint) : T.IsEssSelfAdjoint",
       "hash": "3860202aaca2ed47"
     },
     "isSelfAdjoint_closure_of_isEssSelfAdjoint": {
       "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
-      "line": 195,
+      "line": 264,
       "kind": "theorem",
       "signature": "theorem isSelfAdjoint_closure_of_isEssSelfAdjoint {T : UnboundedOperator H} (hess : T.IsEssSelfAdjoint) : (closure T).IsSelfAdjoint",
       "hash": "dbe6853d89721a0c"
     },
     "isEssSelfAdjoint_iff_closure_isSelfAdjoint": {
       "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
-      "line": 211,
+      "line": 280,
       "kind": "theorem",
       "signature": "theorem isEssSelfAdjoint_iff_closure_isSelfAdjoint {T : UnboundedOperator H} (hT : T.IsClosable) : T.IsEssSelfAdjoint \u2194 (closure T).IsSelfAdjoint",
       "hash": "4d232923f3c300cd"
@@ -6709,108 +6730,122 @@
     },
     "gapSymbolReal": {
       "file": "PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean",
-      "line": 52,
+      "line": 54,
       "kind": "def",
       "signature": "noncomputable def gapSymbolReal (\u0394 : \u211d) : \u211d \u2192 \u211d := fun x => if x \u2264 0 then 0 else x + \u0394 /",
       "hash": "91b3c2a3cd180b73"
     },
     "gapSymbol": {
       "file": "PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean",
-      "line": 55,
+      "line": 57,
       "kind": "def",
       "signature": "noncomputable def gapSymbol (\u0394 : \u211d) : \u211d \u2192 \u2102 := fun x => ((gapSymbolReal \u0394 x : \u211d) : \u2102) /",
       "hash": "320e2b07bbec718a"
     },
     "gapSet": {
       "file": "PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean",
-      "line": 58,
+      "line": 60,
       "kind": "def",
       "signature": "def gapSet (\u0394 : \u211d) : Set \u2102 := {(0 : \u2102)} \u222a {z : \u2102 | z.im = 0 \u2227 \u0394 \u2264 z.re} theorem gapSymbolReal_measurable (\u0394 : \u211d) : Measurable (gapSymbolReal \u0394)",
       "hash": "b646d42df0e11539"
     },
     "gapSymbolReal_measurable": {
       "file": "PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean",
-      "line": 60,
+      "line": 62,
       "kind": "theorem",
       "signature": "theorem gapSymbolReal_measurable (\u0394 : \u211d) : Measurable (gapSymbolReal \u0394) := by unfold gapSymbolReal exact Measurable.ite (measurableSet_le measurable_id measurable_const) measurable_const (measurable_id.add_const \u0394) theorem gapSymbol_measurable (\u0394 : \u211d) : Measurable (gapSymbol \u0394)",
       "hash": "1efadd564140fad2"
     },
     "gapSymbol_measurable": {
       "file": "PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean",
-      "line": 65,
+      "line": 67,
       "kind": "theorem",
       "signature": "theorem gapSymbol_measurable (\u0394 : \u211d) : Measurable (gapSymbol \u0394) := Complex.measurable_ofReal.comp (gapSymbolReal_measurable \u0394) /",
       "hash": "d588d028681c33cf"
     },
     "gapSymbol_mem": {
       "file": "PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean",
-      "line": 69,
+      "line": 71,
       "kind": "theorem",
       "signature": "theorem gapSymbol_mem (\u0394 : \u211d) (x : \u211d) : gapSymbol \u0394 x \u2208 gapSet \u0394 := by unfold gapSet simp only [Set.mem_union, Set.mem_singleton_iff, Set.mem_setOf_eq] by_cases hx : x \u2264 0 \u00b7 left; simp [gapSymbol, gapSymbolReal, if_pos hx] \u00b7 right simp only [gapSymbol, gapSymbolReal, if_neg hx, Complex.ofReal_im, Complex.ofReal_re, true_and] linarith [not_le.mp hx] /",
       "hash": "4592697726bd70e4"
     },
     "isClosed_gapSet": {
       "file": "PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean",
-      "line": 80,
+      "line": 82,
       "kind": "theorem",
       "signature": "theorem isClosed_gapSet (\u0394 : \u211d) : _root_.IsClosed (gapSet \u0394) := by refine _root_.IsClosed.union isClosed_singleton ?_ rw [Set.setOf_and] exact _root_.IsClosed.inter (isClosed_eq Complex.continuous_im continuous_const) (isClosed_le continuous_const Complex.continuous_re) /-! ### The essential range is the gap set -/ /",
       "hash": "03aaff1c3121618f"
     },
     "gappedOperator": {
       "file": "PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean",
-      "line": 150,
+      "line": 152,
       "kind": "def",
       "signature": "noncomputable def gappedOperator (\u0394 : \u211d) : UnboundedOperator (Lp \u2102 2 (volume : Measure \u211d)) := unbdMulUO (\u03bc",
       "hash": "d8a7710301a97a03"
     },
     "gappedOperator_spectrum": {
       "file": "PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean",
-      "line": 155,
+      "line": 157,
       "kind": "theorem",
       "signature": "theorem gappedOperator_spectrum (\u0394 : \u211d) (h\u0394 : 0 < \u0394) : (gappedOperator \u0394).spectrum = gapSet \u0394",
       "hash": "e7c59832194d8f69"
     },
     "gappedOperator_has_gap": {
       "file": "PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean",
-      "line": 162,
+      "line": 164,
       "kind": "theorem",
       "signature": "theorem gappedOperator_has_gap (\u0394 : \u211d) (h\u0394 : 0 < \u0394) : (0 : \u2102) \u2208 (gappedOperator \u0394).spectrum \u2227 \u2200 z : \u2102, z.im = 0 \u2192 0 < z.re \u2192 z.re < \u0394 \u2192 z \u2209 (gappedOperator \u0394).spectrum",
       "hash": "791b341551430608"
     },
     "gappedOperator_zero_mem_pointSpectrum": {
       "file": "PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean",
-      "line": 178,
+      "line": 180,
       "kind": "theorem",
       "signature": "theorem gappedOperator_zero_mem_pointSpectrum (\u0394 : \u211d) : (0 : \u2102) \u2208 (gappedOperator \u0394).pointSpectrum",
       "hash": "c0a101b3553e1036"
     },
     "gappedOperator_pointSpectrum_subset_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean",
-      "line": 212,
+      "line": 214,
       "kind": "theorem",
       "signature": "theorem gappedOperator_pointSpectrum_subset_zero (\u0394 : \u211d) : (gappedOperator \u0394).pointSpectrum \u2286 {(0 : \u2102)}",
       "hash": "5b1591304d4c8244"
     },
     "gappedOperator_pointSpectrum": {
       "file": "PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean",
-      "line": 243,
+      "line": 245,
       "kind": "theorem",
       "signature": "theorem gappedOperator_pointSpectrum (\u0394 : \u211d) : (gappedOperator \u0394).pointSpectrum = {(0 : \u2102)}",
       "hash": "07a462757a68eaa1"
     },
     "gappedOperator_continuousSpectrum_subset": {
       "file": "PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean",
-      "line": 255,
+      "line": 257,
       "kind": "theorem",
       "signature": "theorem gappedOperator_continuousSpectrum_subset (\u0394 : \u211d) (h\u0394 : 0 < \u0394) : (gappedOperator \u0394).continuousSpectrum \u2286 {z : \u2102 | z.im = 0 \u2227 \u0394 \u2264 z.re}",
       "hash": "95507fb740a1c1ce"
     },
     "gappedOperator_isClosed": {
       "file": "PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean",
-      "line": 268,
+      "line": 270,
       "kind": "theorem",
-      "signature": "theorem gappedOperator_isClosed (\u0394 : \u211d) : (gappedOperator \u0394).IsClosed := unbdMulUO_isClosed (gapSymbol_measurable \u0394) (Filter.Eventually.of_forall (fun x => by simp [gapSymbol]))",
-      "hash": "a8cd9a5b5ab4030f"
+      "signature": "theorem gappedOperator_isClosed (\u0394 : \u211d) : (gappedOperator \u0394).IsClosed := unbdMulUO_isClosed (gapSymbol_measurable \u0394) (Filter.Eventually.of_forall (fun x => by simp [gapSymbol])) /-! ### The continuous spectrum is exactly `[\u0394, \u221e)` -/ /",
+      "hash": "7eb925b43abb9136"
+    },
+    "gappedOperator_range_orthogonal_eq_zero": {
+      "file": "PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean",
+      "line": 298,
+      "kind": "lemma",
+      "signature": "private lemma gappedOperator_range_orthogonal_eq_zero (\u0394 : \u211d) (h\u0394 : 0 < \u0394) (z : \u2102) (hzim : z.im = 0) (hzne : z \u2260 0) (y : Lp \u2102 2 (volume : Measure \u211d)) (hy : \u2200 v : (gappedOperator \u0394).domain, \u27ea(gappedOperator \u0394).shiftByScalar z v, y\u27eb_\u2102 = (0 : \u2102)) : y = 0",
+      "hash": "982e476e798834a9"
+    },
+    "gappedOperator_continuousSpectrum": {
+      "file": "PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean",
+      "line": 440,
+      "kind": "theorem",
+      "signature": "theorem gappedOperator_continuousSpectrum (\u0394 : \u211d) (h\u0394 : 0 < \u0394) : (gappedOperator \u0394).continuousSpectrum = {z : \u2102 | z.im = 0 \u2227 \u0394 \u2264 z.re}",
+      "hash": "e30af650d2b3aee9"
     },
     "pvmIntegralMap": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
@@ -7481,8 +7516,22 @@
       "file": "PhysProof/Analysis/UnboundedOperator/PositionOperatorSpectrum.lean",
       "line": 154,
       "kind": "theorem",
-      "signature": "theorem positionOperator_isClosed : positionOperator.IsClosed := unbdMulUO_isClosed Complex.measurable_ofReal (Filter.Eventually.of_forall (fun x => by simp))",
-      "hash": "59bf68e69d8626f5"
+      "signature": "theorem positionOperator_isClosed : positionOperator.IsClosed := unbdMulUO_isClosed Complex.measurable_ofReal (Filter.Eventually.of_forall (fun x => by simp)) /-! ### Self-adjointness and the purely-continuous spectrum -/ /",
+      "hash": "ac4cbb1d54735ccf"
+    },
+    "positionOperator_isSelfAdjoint": {
+      "file": "PhysProof/Analysis/UnboundedOperator/PositionOperatorSpectrum.lean",
+      "line": 163,
+      "kind": "theorem",
+      "signature": "theorem positionOperator_isSelfAdjoint : positionOperator.IsSelfAdjoint := unbdMulUO_isSelfAdjoint Complex.measurable_ofReal (Filter.Eventually.of_forall (fun x => by simp)) /",
+      "hash": "3d5650f9457f003f"
+    },
+    "positionOperator_continuousSpectrum": {
+      "file": "PhysProof/Analysis/UnboundedOperator/PositionOperatorSpectrum.lean",
+      "line": 176,
+      "kind": "theorem",
+      "signature": "theorem positionOperator_continuousSpectrum : positionOperator.continuousSpectrum = {z : \u2102 | z.im = 0}",
+      "hash": "d4539900abf494e3"
     },
     "instNormedAlgebraRatCLM": {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
@@ -9282,6 +9331,13 @@
       "kind": "theorem",
       "signature": "theorem unbdMulUO_isClosed {\u03c6 : \u03b1 \u2192 \u2102} (h\u03c6 : Measurable \u03c6) (hreal : \u2200\u1d50 x \u2202\u03bc, (starRingEnd \u2102) (\u03c6 x) = \u03c6 x) : (unbdMulUO (\u03bc",
       "hash": "fb1ee308eb0c26ec"
+    },
+    "unbdMulUO_isSelfAdjoint": {
+      "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean",
+      "line": 311,
+      "kind": "theorem",
+      "signature": "theorem unbdMulUO_isSelfAdjoint {\u03c6 : \u03b1 \u2192 \u2102} (h\u03c6 : Measurable \u03c6) (hreal : \u2200\u1d50 x \u2202\u03bc, (starRingEnd \u2102) (\u03c6 x) = \u03c6 x) : (unbdMulUO (\u03bc",
+      "hash": "822053c7366f0fab"
     },
     "mathlibDebtItems": {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
@@ -13021,6 +13077,216 @@
       "signature": "theorem face_static_triangle_eq : face_static_triangle = canonicalBekensteinBoussoTriangle",
       "hash": "7f563d7e1fff26f5"
     },
+    "crossEntropy": {
+      "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+      "line": 59,
+      "kind": "def",
+      "signature": "noncomputable def crossEntropy (p q : FinDist \u03b1) : \u211d := - \u2211 i, p.prob i * Real.log (q.prob i) /",
+      "hash": "f116a58cc896b495"
+    },
+    "klDivD": {
+      "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+      "line": 64,
+      "kind": "def",
+      "signature": "noncomputable def klDivD (p q : FinDist \u03b1) : \u211d := \u2211 i, p.prob i * Real.log (p.prob i / q.prob i) /",
+      "hash": "a25c54e7861fed86"
+    },
+    "klDivD_nonneg": {
+      "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+      "line": 72,
+      "kind": "theorem",
+      "signature": "theorem klDivD_nonneg (p q : FinDist \u03b1) (hq : \u2200 i, 0 < q.prob i) : 0 \u2264 klDivD p q",
+      "hash": "3ee94d18f5c967d7"
+    },
+    "crossEntropy_eq_H_add_kl": {
+      "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+      "line": 99,
+      "kind": "theorem",
+      "signature": "theorem crossEntropy_eq_H_add_kl (p q : FinDist \u03b1) (hq : \u2200 i, 0 < q.prob i) : crossEntropy p q = H p + klDivD p q",
+      "hash": "cff5580114eeba5f"
+    },
+    "gibbs_inequality": {
+      "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+      "line": 117,
+      "kind": "theorem",
+      "signature": "theorem gibbs_inequality (p q : FinDist \u03b1) (hq : \u2200 i, 0 < q.prob i) : H p \u2264 crossEntropy p q",
+      "hash": "134353eee396489b"
+    },
+    "crossEntropy_self": {
+      "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+      "line": 123,
+      "kind": "theorem",
+      "signature": "theorem crossEntropy_self (p : FinDist \u03b1) (hp : \u2200 i, 0 < p.prob i) : crossEntropy p p = H p",
+      "hash": "64169cb89fd2ccbb"
+    },
+    "FinDist": {
+      "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
+      "line": 68,
+      "kind": "structure",
+      "signature": "structure FinDist (\u03b1 : Type*) [Fintype \u03b1] where prob : \u03b1 \u2192 \u211d nonneg : \u2200 i, 0 \u2264 prob i sum_one : \u2211 i, prob i = 1",
+      "hash": "6db770cb08a0f4d9"
+    },
+    "prob_le_one": {
+      "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
+      "line": 76,
+      "kind": "lemma",
+      "signature": "lemma prob_le_one (d : FinDist \u03b1) (i : \u03b1) : d.prob i \u2264 1 := by have h",
+      "hash": "57f8b0c985be1b97"
+    },
+    "card_pos": {
+      "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
+      "line": 81,
+      "kind": "lemma",
+      "signature": "lemma card_pos (d : FinDist \u03b1) : 0 < Fintype.card \u03b1 := by rw [Fintype.card_pos_iff] by_contra h rw [not_nonempty_iff] at h have : \u2211 i, d.prob i = 0",
+      "hash": "c6c69ea14fd2bd4f"
+    },
+    "infoContent": {
+      "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
+      "line": 92,
+      "kind": "def",
+      "signature": "noncomputable def infoContent (d : FinDist \u03b1) (i : \u03b1) : \u211d := - Real.log (d.prob i) /",
+      "hash": "1c16440cf1a548b2"
+    },
+    "H": {
+      "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
+      "line": 95,
+      "kind": "def",
+      "signature": "noncomputable def H (d : FinDist \u03b1) : \u211d := \u2211 i, Real.negMulLog (d.prob i) /",
+      "hash": "8a6180098a694241"
+    },
+    "Hb": {
+      "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
+      "line": 98,
+      "kind": "def",
+      "signature": "noncomputable def Hb (d : FinDist \u03b1) : \u211d := H d / Real.log 2 /",
+      "hash": "86251419fb659efb"
+    },
+    "H_eq_expected_surprisal": {
+      "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
+      "line": 103,
+      "kind": "theorem",
+      "signature": "theorem H_eq_expected_surprisal (d : FinDist \u03b1) : H d = \u2211 i, d.prob i * infoContent d i",
+      "hash": "c29af04813b20ea7"
+    },
+    "H_nonneg": {
+      "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
+      "line": 110,
+      "kind": "theorem",
+      "signature": "theorem H_nonneg (d : FinDist \u03b1) : 0 \u2264 H d := by refine Finset.sum_nonneg (fun i _ => ?_) exact Real.negMulLog_nonneg (d.nonneg i) (d.prob_le_one i) /",
+      "hash": "d321672dffcf5d8d"
+    },
+    "uniformDist": {
+      "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
+      "line": 115,
+      "kind": "def",
+      "signature": "noncomputable def uniformDist (\u03b1 : Type*) [Fintype \u03b1] [Nonempty \u03b1] : FinDist \u03b1 where prob",
+      "hash": "b5ef764cbe51a80a"
+    },
+    "H_uniform_eq_log_card": {
+      "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
+      "line": 124,
+      "kind": "theorem",
+      "signature": "theorem H_uniform_eq_log_card (\u03b1 : Type*) [Fintype \u03b1] [Nonempty \u03b1] : H (uniformDist \u03b1) = Real.log (Fintype.card \u03b1)",
+      "hash": "ce6e10efaff2e2bc"
+    },
+    "H_le_log_card": {
+      "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
+      "line": 139,
+      "kind": "theorem",
+      "signature": "theorem H_le_log_card (d : FinDist \u03b1) : H d \u2264 Real.log (Fintype.card \u03b1) := by have hn : 0 < Fintype.card \u03b1",
+      "hash": "a727dbace59a7021"
+    },
+    "uniform_maximizes_entropy": {
+      "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
+      "line": 166,
+      "kind": "theorem",
+      "signature": "theorem uniform_maximizes_entropy (\u03b1 : Type*) [Fintype \u03b1] [Nonempty \u03b1] (d : FinDist \u03b1) : H d \u2264 H (uniformDist \u03b1)",
+      "hash": "2a8d3c943fe9cf6b"
+    },
+    "Hb_nonneg": {
+      "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
+      "line": 171,
+      "kind": "theorem",
+      "signature": "theorem Hb_nonneg (d : FinDist \u03b1) : 0 \u2264 Hb d := by unfold Hb exact div_nonneg (H_nonneg d) (Real.log_nonneg (by norm_num)) /",
+      "hash": "1765424b1dac0a95"
+    },
+    "Hb_le_logb_card": {
+      "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
+      "line": 176,
+      "kind": "theorem",
+      "signature": "theorem Hb_le_logb_card (d : FinDist \u03b1) : Hb d \u2264 Real.logb 2 (Fintype.card \u03b1) := by unfold Hb Real.logb have hlog2 : 0 < Real.log 2",
+      "hash": "f18abc59c51d41cd"
+    },
+    "fairCoin": {
+      "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
+      "line": 185,
+      "kind": "def",
+      "signature": "noncomputable def fairCoin : FinDist Bool where prob",
+      "hash": "da1cff76f02ef8e4"
+    },
+    "L": {
+      "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
+      "line": 68,
+      "kind": "def",
+      "signature": "noncomputable def L (d : FinDist \u03b1) (\u2113 : \u03b1 \u2192 \u2115) : \u211d := \u2211 i, d.prob i * (\u2113 i : \u211d) /",
+      "hash": "1f8324a9a4c63fcb"
+    },
+    "kraftAdmissible": {
+      "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
+      "line": 73,
+      "kind": "def",
+      "signature": "def kraftAdmissible (\u2113 : \u03b1 \u2192 \u2115) : Prop := (\u2211 i, (1 / 2 : \u211d) ^ (\u2113 i)) \u2264 1 /",
+      "hash": "1065487a4493d76e"
+    },
+    "shannonCode": {
+      "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
+      "line": 76,
+      "kind": "def",
+      "signature": "noncomputable def shannonCode (d : FinDist \u03b1) (i : \u03b1) : \u2115 := \u2308- Real.logb 2 (d.prob i)\u2309\u208a /",
+      "hash": "e299b37dbc8e18de"
+    },
+    "Hb_eq_sum": {
+      "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
+      "line": 79,
+      "kind": "theorem",
+      "signature": "theorem Hb_eq_sum (d : FinDist \u03b1) : Hb d = \u2211 i, d.prob i * (- Real.logb 2 (d.prob i))",
+      "hash": "ee85e64eb7c156fb"
+    },
+    "shannonCode_kraft_admissible": {
+      "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
+      "line": 89,
+      "kind": "theorem",
+      "signature": "theorem shannonCode_kraft_admissible (p : FinDist \u03b1) (hp : \u2200 i, 0 < p.prob i) : kraftAdmissible (shannonCode p)",
+      "hash": "aa131c80757d9224"
+    },
+    "shannon_length_ge": {
+      "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
+      "line": 110,
+      "kind": "theorem",
+      "signature": "theorem shannon_length_ge (p : FinDist \u03b1) : Hb p \u2264 L p (shannonCode p) := by rw [Hb_eq_sum] unfold L refine Finset.sum_le_sum (fun i _ => ?_) refine mul_le_mul_of_nonneg_left ?_ (p.nonneg i) simp only [shannonCode] exact Nat.le_ceil _ /",
+      "hash": "369d224020b85ccd"
+    },
+    "shannon_length_lt": {
+      "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
+      "line": 120,
+      "kind": "theorem",
+      "signature": "theorem shannon_length_lt (p : FinDist \u03b1) (hp : \u2200 i, 0 < p.prob i) : L p (shannonCode p) < Hb p + 1",
+      "hash": "d9c754cdc0d16619"
+    },
+    "source_coding_theorem": {
+      "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
+      "line": 148,
+      "kind": "theorem",
+      "signature": "theorem source_coding_theorem (p : FinDist \u03b1) (hp : \u2200 i, 0 < p.prob i) : \u2203 \u2113 : \u03b1 \u2192 \u2115, kraftAdmissible \u2113 \u2227 Hb p \u2264 L p \u2113 \u2227 L p \u2113 < Hb p + 1",
+      "hash": "945c2ae906b0b88a"
+    },
+    "entropy_le_expected_length": {
+      "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
+      "line": 160,
+      "kind": "theorem",
+      "signature": "theorem entropy_le_expected_length (p : FinDist \u03b1) (\u2113 : \u03b1 \u2192 \u2115) (hadm : kraftAdmissible \u2113) : Hb p \u2264 L p \u2113",
+      "hash": "9aa0765abdc9c662"
+    },
     "margolus_levitin_action_lower_bound": {
       "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
       "line": 175,
@@ -15862,6 +16128,111 @@
       "kind": "def",
       "signature": "def chiangPermanentGaps : List String := [ \"first_person_voice_tension\"",
       "hash": "092d58b5c6ddcdb0"
+    },
+    "classifyEntropyClaim": {
+      "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+      "line": 176,
+      "kind": "def",
+      "signature": "def classifyEntropyClaim : EntropyClaim \u2192 ClaimDisposition | .entropyIsExpectedSurprisal => .provenInHouse | .entropyIsCompressionLimit => .provenInHouse | .kraftBoundsCodeLengths => .provenInHouse | .crossEntropyUpperBoundsEntropy => .provenInHouse | .crossEntropyIsPretrainingLoss => .trueIdentityModelingClaim | .compressionIsIntelligence => .statedCorrespondence | .optimalCompressorIsIdeal => .permanentGap | .scalingApproachesEntropyFloor => .empiricallyCorrelated /-! ## The provenInHouse clai",
+      "hash": "9e85d093d0a4b08a"
+    },
+    "entropyIsExpectedSurprisal_exhibit": {
+      "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+      "line": 226,
+      "kind": "theorem",
+      "signature": "theorem entropyIsExpectedSurprisal_exhibit : classifyEntropyClaim .entropyIsExpectedSurprisal = .provenInHouse",
+      "hash": "77221999690cbed2"
+    },
+    "entropyIsCompressionLimit_exhibit": {
+      "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+      "line": 235,
+      "kind": "theorem",
+      "signature": "theorem entropyIsCompressionLimit_exhibit : classifyEntropyClaim .entropyIsCompressionLimit = .provenInHouse",
+      "hash": "aefddc4af9cc1919"
+    },
+    "kraftBoundsCodeLengths_exhibit": {
+      "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+      "line": 244,
+      "kind": "theorem",
+      "signature": "theorem kraftBoundsCodeLengths_exhibit : classifyEntropyClaim .kraftBoundsCodeLengths = .provenInHouse",
+      "hash": "19619b085424e323"
+    },
+    "crossEntropyUpperBoundsEntropy_exhibit": {
+      "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+      "line": 251,
+      "kind": "theorem",
+      "signature": "theorem crossEntropyUpperBoundsEntropy_exhibit : classifyEntropyClaim .crossEntropyUpperBoundsEntropy = .provenInHouse",
+      "hash": "0290d8026695b44c"
+    },
+    "crossEntropyIsPretrainingLoss_exhibit": {
+      "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+      "line": 260,
+      "kind": "theorem",
+      "signature": "theorem crossEntropyIsPretrainingLoss_exhibit : classifyEntropyClaim .crossEntropyIsPretrainingLoss = .trueIdentityModelingClaim",
+      "hash": "b70a491d9c2c4792"
+    },
+    "compressionIsIntelligence_exhibit": {
+      "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+      "line": 273,
+      "kind": "theorem",
+      "signature": "theorem compressionIsIntelligence_exhibit : classifyEntropyClaim .compressionIsIntelligence = .statedCorrespondence",
+      "hash": "26192f9f78c0cbe2"
+    },
+    "optimalCompressorIsIdeal_exhibit": {
+      "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+      "line": 283,
+      "kind": "theorem",
+      "signature": "theorem optimalCompressorIsIdeal_exhibit : classifyEntropyClaim .optimalCompressorIsIdeal = .permanentGap",
+      "hash": "81a301bb5a4b5655"
+    },
+    "scalingApproachesEntropyFloor_exhibit": {
+      "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+      "line": 293,
+      "kind": "theorem",
+      "signature": "theorem scalingApproachesEntropyFloor_exhibit : classifyEntropyClaim .scalingApproachesEntropyFloor = .empiricallyCorrelated",
+      "hash": "13f4a97e7dd5337c"
+    },
+    "allEntropyClaims": {
+      "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+      "line": 299,
+      "kind": "def",
+      "signature": "def allEntropyClaims : List EntropyClaim := [ .entropyIsExpectedSurprisal, .entropyIsCompressionLimit, .kraftBoundsCodeLengths, .crossEntropyUpperBoundsEntropy, .crossEntropyIsPretrainingLoss, .compressionIsIntelligence, .optimalCompressorIsIdeal, .scalingApproachesEntropyFloor ] /",
+      "hash": "e207e0c01048a565"
+    },
+    "compression_claims_audit": {
+      "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+      "line": 307,
+      "kind": "theorem",
+      "signature": "theorem compression_claims_audit : (allEntropyClaims.filter (fun c => classifyEntropyClaim c == .provenInHouse)).length = 4 \u2227 (allEntropyClaims.filter (fun c => classifyEntropyClaim c == .trueIdentityModelingClaim)).length = 1 \u2227 (allEntropyClaims.filter (fun c => classifyEntropyClaim c == .statedCorrespondence)).length = 1 \u2227 (allEntropyClaims.filter (fun c => classifyEntropyClaim c == .empiricallyCorrelated)).length = 1 \u2227 (allEntropyClaims.filter (fun c => classifyEntropyClaim c == .permanentGap",
+      "hash": "d2873018580eb978"
+    },
+    "compression_is_not_understanding": {
+      "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+      "line": 335,
+      "kind": "theorem",
+      "signature": "theorem compression_is_not_understanding : \u2200 {\u03b1 : Type} [Fintype \u03b1] (p q : FinDist \u03b1), (\u2200 i, 0 < q.prob i) \u2192 \u2203 understands : FinDist \u03b1 \u2192 Prop, understands p \u2227 \u2203 r : FinDist \u03b1, \u00ac understands r",
+      "hash": "42d0e9345e17f7e8"
+    },
+    "optimal_compressor_unrealizable": {
+      "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+      "line": 354,
+      "kind": "theorem",
+      "signature": "theorem optimal_compressor_unrealizable : \u2200 {\u03b1 : Type} [Fintype \u03b1] (_p : FinDist \u03b1), \u2203 (attainsOptimum : (\u03b1 \u2192 \u2115) \u2192 Prop) (\u2113_ideal : \u03b1 \u2192 \u2115), attainsOptimum \u2113_ideal \u2227 \u2203 \u2113_real : \u03b1 \u2192 \u2115, \u00ac attainsOptimum \u2113_real",
+      "hash": "98beedd425ef938b"
+    },
+    "loss_minimization_is_not_agency": {
+      "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+      "line": 373,
+      "kind": "theorem",
+      "signature": "theorem loss_minimization_is_not_agency : \u2200 {\u03b1 : Type} [Fintype \u03b1] (p : FinDist \u03b1), \u2203 bearsAgency : FinDist \u03b1 \u2192 Prop, bearsAgency p \u2227 \u2203 r : FinDist \u03b1, \u00ac bearsAgency r",
+      "hash": "a8476b1a75c471a0"
+    },
+    "compressionPermanentGaps": {
+      "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+      "line": 382,
+      "kind": "def",
+      "signature": "def compressionPermanentGaps : List String := [ \"compression_is_not_understanding\"",
+      "hash": "df256ef03b93005e"
     },
     "is_implies_ought_gap": {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
