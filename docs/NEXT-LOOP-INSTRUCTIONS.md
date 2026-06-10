@@ -53,6 +53,19 @@ These don't change between sessions; they are the loop contract.
 - **Effort protocol** — meet the per-target attempt minimums in
   `docs/EFFORT-PROTOCOL.md` before any `sorry` fallback (logged in
   `.sorry-db`; `make effort TARGET=X` reports the verdict).
+- **AXLE advisory pre-flight (optional, fail-soft)** — when the AXLE
+  oracle is active (`make axle` confirms the key; the loop emits an
+  `axle:loop` pulse), a Mathlib-only-elaborable statement may be
+  counterexample-probed with `python3 scripts/axle.py disprove <file>
+  --names <N> --emit` before proof effort, and a stuck goal atomized
+  with `scripts/axle.py sorry2lemma <file> --emit`. This is ADVISORY:
+  the local `lake build` + `assert_pure_kernel` remains THE gate; AXLE
+  never blocks, and `verify_proof` permitted_sorries come only from
+  `_sorry_classify.is_permanent`. The integration's open carry-forward
+  (Track A custom env — the real unlock) lives in
+  `META/axle-next-session-prompt.md`,
+  `META/axle-integration-proposal-2026-06-08.md`, and memory
+  `project_axle_integration` — not as a target list here.
 
 ### After proving a sorry
 
