@@ -475,11 +475,11 @@ export async function handleApiRequest(request, env, path, url) {
             result: item.result || "",
             markdown: item.markdown || "",
             svg: item.svg || (existing ? existing.svg || "" : ""),
-            // Tri-level SVG grid (2026-06 overhaul). Without this the worker
-            // would silently drop the field and the journal's level toggle /
-            // mobile twins would never render. undefined serialises away, so
-            // single-artwork sessions stay lean.
-            svg_variants: item.svg_variants || (existing ? existing.svg_variants : undefined),
+            // Portrait mobile twin. Without this the worker would silently
+            // drop the field and the journal's mobile twins would never
+            // render. undefined serialises away, so single-artwork sessions
+            // stay lean.
+            svg_mobile: item.svg_mobile || (existing ? existing.svg_mobile : undefined),
             sorrys_proved: item.sorrys_proved || 0,
             timestamp: existing ? existing.timestamp : new Date().toISOString(),
             pushed_at: new Date().toISOString(),

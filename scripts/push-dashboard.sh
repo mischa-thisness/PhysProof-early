@@ -959,13 +959,11 @@ for path in files:
     # Deduplicate: if both sections count the same proofs, use max
     if proved == 0 and 'proved' in content.lower():
         proved = 1  # At least 1 if the word 'proved' appears
-    # Companion SVG(s). The canonical desktop artwork is session-NNN.svg (grad
-    # level). The 2026-06 overhaul also recognises a tri-level x viewport grid
-    # (docs/SVG-PROTOCOL.md): session-NNN.{intuitive,undergrad}.svg desktop
-    # variants and a .mobile.svg portrait twin per level. The bare file stays in
-    # `svg` (legacy); extra variants go in `svg_variants` (the journal renderer's
-    # fallback chain consumes it). Only emit svg_variants when extras exist, so
-    # the hundreds of single-artwork sessions stay lean.
+    # Companion SVG(s). The canonical desktop artwork is session-NNN.svg
+    # (docs/SVG-PROTOCOL.md); an optional re-composed portrait twin lives in
+    # session-NNN.mobile.svg and ships as `svg_mobile`. Only emit svg_mobile
+    # when the twin exists, so the hundreds of single-artwork sessions stay
+    # lean.
     base = re.sub(r'\.md$', '', path)
 
     def _read_svg(p):
@@ -976,20 +974,7 @@ for path in files:
             return ''
 
     svg_content = _read_svg(base + '.svg')
-    svg_variants = {}
-    for _lvl in ('intuitive', 'undergrad', 'grad'):
-        _pre = base if _lvl == 'grad' else base + '.' + _lvl
-        _d = svg_content if _lvl == 'grad' else _read_svg(_pre + '.svg')
-        _m = _read_svg(_pre + '.mobile.svg')
-        _vp = {}
-        if _d:
-            _vp['desktop'] = _d
-        if _m:
-            _vp['mobile'] = _m
-        if _vp:
-            svg_variants[_lvl] = _vp
-    _has_extra = (any(l in svg_variants for l in ('intuitive', 'undergrad'))
-                  or 'mobile' in svg_variants.get('grad', {}))
+    svg_mobile = _read_svg(base + '.mobile.svg')
     entry = {
         'session_id': sid,
         'goal': goal,
@@ -997,8 +982,8 @@ for path in files:
         'sorrys_proved': proved,
         'svg': svg_content,
     }
-    if _has_extra:
-        entry['svg_variants'] = svg_variants
+    if svg_mobile:
+        entry['svg_mobile'] = svg_mobile
     entries.append(entry)
 
 entries.sort(key=lambda e: e['session_id'])

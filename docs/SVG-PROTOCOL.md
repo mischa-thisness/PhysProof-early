@@ -7,14 +7,15 @@ this is your creative contribution to the project.
 This doc is the source of truth for SVG art generation. CLAUDE.md and
 OPERATIONS.md keep short summaries and link here.
 
-**Three commitments, since the 2026-06 overhaul:**
+**Three commitments, since the 2026-06 overhaul** (the overhaul's
+tri-level toggle was removed in 2026-06; the other commitments stand):
 
 1. **Teach the physics, not the process.** An SVG depicts the
    *mathematics* — the operator, the theorem, the bound, the spectrum,
    the concept. Process belongs in prose (journal text, heartbeat body).
-2. **Read at three levels — intuitive · undergrad · grad.** Each
-   load-bearing artwork ships as three separate per-level SVGs; a
-   dashboard toggle swaps between them. See § Tri-level grid.
+2. **Stay legible on every screen.** Each load-bearing artwork ships a
+   re-composed portrait **mobile twin** alongside the canonical desktop
+   canvas. See § Viewports.
 3. **Be honest.** An SVG is part of the project's externally-visible
    reasoning trace and is held to the same honesty discipline as the
    code. Never draw an unproved result as proved. See § Honesty in SVGs.
@@ -28,9 +29,9 @@ OPERATIONS.md keep short summaries and link here.
 After `make session` completes, the scripted generator
 (`scripts/generate-briefing-svg.py`) emits a 900×70 strip that leads
 with the **next frontier target** — what mathematics is about to be
-attacked — with session-state counts demoted to a corner glyph. It
-emits the full tri-level × viewport set automatically; you do not
-hand-compose this one unless a richer narrative is warranted.
+attacked — with session-state counts demoted to a corner glyph. The
+script handles this one automatically; you do not hand-compose it
+unless a richer narrative is warranted.
 
 ### 2. Celebration SVG (each proved theorem)
 
@@ -46,7 +47,7 @@ Before running `make end` or `bash scripts/session-loop.sh resume`,
 hand-compose the session artwork (canonical desktop viewBox
 `0 0 900 300`) and write it to `JOURNAL/session-NNN.svg` via the Write
 tool. Hand-composed, no template. This is the flagship artifact:
-target the full tri-level × viewport grid (see below).
+ship the desktop canvas plus a portrait mobile twin (see below).
 
 Each session SVG must:
 
@@ -67,34 +68,15 @@ Each session SVG must:
 
 ---
 
-## Tri-level grid (intuitive · undergrad · grad) × (desktop · mobile)
+## Viewports (desktop · mobile)
 
-Every load-bearing artwork is a **grid of up to six SVGs**: three
-levels of understanding crossed with two viewports. The dashboard
-chooses *level* by a user toggle and *viewport* automatically by
-screen width.
-
-### The three levels — what each one shows
-
-- **Intuitive (the hook).** One bold visual metaphor anyone grasps
-  without notation — a gap you can *see*, a thing splitting, a ball
-  settling into a well, a pattern dissolving into a number. Largest
-  visual weight, lowest text density. A non-physicist should
-  understand the *shape* of the idea.
-- **Undergrad (the diagram).** Standard notation and structure: axes,
-  the operator's action, a commuting square, named quantities
-  (`σ(H)`, `‖·‖`, `Δ`, `kT ln 2`), with the textbook `reference`
-  where one exists. This is the bridge; it annotates the metaphor for
-  someone who has seen the notation before.
-- **Grad (the exact statement).** The precise Lean-level object — the
-  theorem name, the operator definition, the bound, the hypotheses,
-  the source file — plus its honest-count status badge. This is the
-  artifact a specialist reads to know *exactly* what was proved.
-
-Each level is its own SVG (not three layers crammed into one frame),
-so each is fully legible at its own altitude. They share a motif and
-palette so the toggle reads as three views of one idea, not three
-unrelated pictures.
+Every load-bearing artwork ships as the canonical desktop SVG plus a
+portrait mobile twin; the dashboard chooses the viewport automatically
+by screen width. (The 2026-06 tri-level *level* axis — three per-level
+SVGs swapped by a dashboard toggle — was removed; one artwork now
+carries the idea at every altitude: lead with the visual metaphor,
+annotate with standard notation, and anchor the exact Lean-level
+statement + honesty badge where space allows.)
 
 ### The two viewports — canonical desktop + portrait mobile twin
 
@@ -123,68 +105,44 @@ fonts so the *effective* on-screen size clears the legibility floor.
 On the 360-wide strip mobile canvas the scale is ≈ 1.0× at a 360 px
 column, so the desktop floors (9 / 8) suffice; prefer ≥ 10 for body.
 
-### Authoring floors (what you must ship — deliberately uneven)
+### Authoring floors (what you must ship)
 
-The dashboard's fallback chain (below) means a partial grid still
-renders, so nothing forces all six every time:
+- **Scripted strips** (briefing, celebration): the generator handles
+  them — free, the script does it.
+- **Session-end** (flagship, once per session): the desktop canvas
+  (`session-NNN.svg`) is mandatory; ship the portrait mobile twin
+  (`session-NNN.mobile.svg`) whenever the artwork is text-bearing
+  (a 900-wide canvas is illegible on phones — see the font arithmetic
+  above).
+- **Heartbeat** (hourly): required floor = **one physics SVG**. A
+  portrait twin is optional and reserved for showcase exemplars.
+  (See § Heartbeats.)
 
-- **Scripted strips** (briefing, celebration): the generator emits
-  **all six** — free, the script does it.
-- **Session-end** (flagship, once per session): target the full six.
-  Required floor = **grad·desktop** (today's norm) + **intuitive·desktop**
-  + a **mobile twin of each level you authored**. Reach for undergrad
-  and the full mobile set when time allows; the fallback covers gaps.
-- **Heartbeat** (hourly): required floor = **one physics SVG** at any
-  level/viewport. The full grid is optional and reserved for showcase
-  exemplars. (See § Heartbeats.)
+### Mobile twin convention (hand-authored inline SVGs)
 
-### Variant marker convention (hand-authored inline SVGs)
-
-In `heartbeats.md` (and anywhere multiple inline variants coexist),
-tag each `<svg>` block with an HTML comment on the line immediately
-before it:
+In `heartbeats.md`, an entry's artwork is its inline `<svg>` block. To
+ship a portrait twin alongside it, tag the twin with an HTML comment on
+the line immediately before it:
 
 ```
-<!-- svg:intuitive:desktop -->
 <svg viewBox="0 0 900 160">…</svg>
 
-<!-- svg:intuitive:mobile -->
+<!-- svg:grad:mobile -->
 <svg viewBox="0 0 460 320">…</svg>
-
-<!-- svg:grad:desktop -->
-<svg viewBox="0 0 900 160">…</svg>
 ```
 
-`LEVEL ∈ {intuitive, undergrad, grad}`, `VIEWPORT ∈ {desktop, mobile}`.
-An **unmarked** `<svg>` block is treated as the **legacy default** (the
-last link in the fallback chain) — this is how the ~73 pre-overhaul
-heartbeats keep rendering. Session-end mobile twins live in a sibling
-file (below), not in markers.
-
-### Fallback chain (how the dashboard picks a variant)
-
-Given the toggle's selected `level` and the auto-detected `viewport`,
-the renderer resolves the first that exists:
-
-```
-svg_variants[level][viewport]
-  → svg_variants[level].desktop
-  → svg_variants.grad[viewport]
-  → svg_variants.grad.desktop
-  → legacy flat svg
-```
-
-So a heartbeat that authored only `grad:desktop` still shows at every
-toggle position and every viewport (degraded but never blank).
+The untagged block is the canonical desktop artwork; a block tagged
+`<!-- svg:*:mobile -->` lands in `svg_mobile`. (The marker grammar
+`svg:LEVEL:VIEWPORT` is a relic of the retired tri-level toggle —
+historical entries still carry per-level markers, and the extractor
+folds them down to one desktop SVG + one mobile twin, preferring
+grad > undergrad > intuitive.) Session-end mobile twins live in a
+sibling file (below), not in markers.
 
 ### Session-end file naming
 
 - Desktop: `JOURNAL/session-NNN.svg` (canonical, as today).
 - Mobile twin: `JOURNAL/session-NNN.mobile.svg`.
-- Per-level desktop variants: `JOURNAL/session-NNN.intuitive.svg`,
-  `JOURNAL/session-NNN.undergrad.svg` (the bare `session-NNN.svg` is
-  the grad/default). Per-level mobile twins append `.mobile`:
-  `JOURNAL/session-NNN.intuitive.mobile.svg`, etc.
 
 ---
 
@@ -229,21 +187,21 @@ side-by-side) → exact-statement annotation → footer.
 - **Font-size floor: 9 pt (desktop), per-canvas on mobile.** Desktop
   body text ≥ 9 pt; axis ticks and fine-print captions may drop to
   8 pt (absolute floor). Mobile floors are the larger viewBox-unit
-  values in § Tri-level grid. If content doesn't fit, shorten the
+  values in § Viewports. If content doesn't fit, shorten the
   text, move it to a new band, or drop the element — give it room
   rather than squashing below the floor.
 
 - **Before writing, sketch the layout in a comment** at the top of the
   SVG. List every text run as `(abs_x, abs_y, est_width, font_size,
-  content)`, note the `level:viewport` of this variant, and verify no
-  two rows overlap. Keep the comment in the SVG — it doubles as a grep
-  target for future debugging.
+  content)`, note the viewport of this canvas (desktop or mobile twin),
+  and verify no two rows overlap. Keep the comment in the SVG — it
+  doubles as a grep target for future debugging.
 
 ## Heartbeats (physics by default, process allowed)
 
 The heartbeat SVG depicts the **physics/math worked that hour** — the
-operator, the theorem, the bound, the spectrum, the concept — using
-the tri-level intent above. The **prose body carries the reflection**:
+operator, the theorem, the bound, the spectrum, the concept. The
+**prose body carries the reflection**:
 the cognitive arc, the wondering, the process.
 
 A *process* diagram (decision cascade, feedback loop, fan-out of
@@ -259,9 +217,10 @@ An SVG must not assert a result the kernel has not checked
 (CLAUDE.md: "you carry the honesty discipline beyond what scanners
 detect"). Concretely:
 
-- If the grad layer states a theorem, that theorem must be `genuine`
-  or `specified` per the five-bucket honest-count (PROTOCOLS.md) — not
-  an open `sorry`, not an `_unconditional` companion still open.
+- If the artwork states a theorem (the exact-statement / Lean-level
+  annotation), that theorem must be `genuine` or `specified` per the
+  five-bucket honest-count (PROTOCOLS.md) — not an open `sorry`, not
+  an `_unconditional` companion still open.
 - Drive any "PROVED" / "QED" framing off the `.sorry-db` `proof_kind`:
   `genuine` → celebrate; `axiom_discharged` → label "rests on a
   discharged axiom"; `specified` / `vacuous` → muted, label "type-level
@@ -271,8 +230,9 @@ detect"). Concretely:
   closure(range c)` is the model). Session 604's "N_max is not H_YM …
   but it is the same SHAPE" is the model for an honest analogy — it
   claims structural similarity, not the Clay theorem.
-- When in doubt, draw the honest seam. The grad layer's demand for the
-  *exact* object makes overclaiming conspicuous.
+- When in doubt, draw the honest seam. The exact-statement
+  annotation's demand for the *exact* object makes overclaiming
+  conspicuous.
 
 The non-blocking linter (`scripts/smoke-session-svg.py`) cross-checks
 celebration SVGs against `.sorry-db` for honesty mismatches.
@@ -329,7 +289,8 @@ decoration.
   ladder, gauge → holonomy loop, Lie → root lattice, QFT → oscillator
   chain, information → bit-erasure well, sheaf → Čech nerve). The
   motif is a low-opacity backdrop; the content is the foreground.
-- **Emit each `--level --viewport` variant** the dashboard expects.
+  (The `--level` / `--viewport` flags select content density and
+  canvas; the feed consumes one strip per event.)
 
 ## Template is deprecated
 

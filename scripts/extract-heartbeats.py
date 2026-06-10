@@ -21,14 +21,16 @@ An optional haiku for an entry is authored as an HTML comment anywhere in
 the entry body (invisible in markdown render):
   <!-- haiku: line one / line two / line three -->
 
-Tri-level SVG variants (2026-06 overhaul). An inline <svg> may be tagged
-with an HTML comment on the preceding line declaring its level + viewport:
+Viewport markers (historical). The retired 2026-06 tri-level overhaul
+tagged inline <svg> blocks with HTML comments like
   <!-- svg:grad:desktop -->
   <svg ...>...</svg>
-where LEVEL in {intuitive,undergrad,grad}, VIEWPORT in {desktop,mobile}.
-Marked blocks land in the structured `svg_variants` map; UNMARKED blocks
-form the legacy flat `svg` field (back-compat with pre-overhaul entries and
-the legacy renderer path). See docs/SVG-PROTOCOL.md.
+(LEVEL in {intuitive,undergrad,grad}, VIEWPORT in {desktop,mobile}).
+The level toggle is gone; the markers in old entries are now inert.
+Extraction folds them down to ONE canonical desktop SVG (`svg`: unmarked
+block, else grad > undergrad > intuitive desktop) plus an optional
+portrait twin (`svg_mobile`, same preference order), and strips the
+marker comments from the displayed body. See docs/SVG-PROTOCOL.md.
 
 Output schema (heartbeats.json):
   {
@@ -39,7 +41,7 @@ Output schema (heartbeats.json):
     "latest": { "n", "label", "date", "time", "title", "haiku" },
     "entries": [ { "n","label","subagent","date","time","title","authorship",
                    "body_md","svg","haiku",
-                   "svg_variants"?: {level:{viewport:svg}} }, ... ]  # newest-first
+                   "svg_mobile"?: <portrait twin> }, ... ]  # newest-first
   }
 
 Usage:
@@ -75,22 +77,23 @@ DATE_RE = re.compile(r"(\d{4}-\d{2}-\d{2})")
 TIME_RE = re.compile(r"\d{4}-\d{2}-\d{2}[ T]+([012]?\d:[0-5]\d(?::[0-5]\d)?)")
 HAIKU_RE = re.compile(r"<!--\s*haiku:\s*(.+?)\s*-->", re.IGNORECASE | re.DOTALL)
 SVG_RE = re.compile(r"<svg\b.*?</svg>", re.IGNORECASE | re.DOTALL)
-# Tri-level variant marker on the line preceding an <svg> block.
+# Historical tri-level variant marker on the line preceding an <svg> block
+# (the toggle is retired; markers in old entries are inert and folded down).
 SVG_VARIANT_MARKER_RE = re.compile(
     r"<!--\s*svg:(intuitive|undergrad|grad):(desktop|mobile)\s*-->",
     re.IGNORECASE,
 )
+_LEVEL_PREF = ("grad", "undergrad", "intuitive")
 
 
-def _extract_svgs(block: str) -> tuple[str, dict]:
-    """Split inline <svg> blocks into a legacy flat string (unmarked blocks)
-    plus a structured {level:{viewport:svg}} map keyed by the nearest
-    preceding ``<!-- svg:LEVEL:VIEWPORT -->`` marker.
+def _extract_svgs(block: str) -> tuple[str, str]:
+    """Fold inline <svg> blocks down to (desktop_svg, mobile_svg).
 
-    Unmarked blocks remain the legacy ``svg`` field so pre-overhaul entries
-    and the legacy renderer keep working. If every block is marked, the
-    legacy field is back-filled with the fallback default (grad/desktop, else
-    any) so a renderer that only reads ``svg`` still shows something.
+    Unmarked blocks form the canonical ``svg`` field. Blocks tagged with a
+    historical ``<!-- svg:LEVEL:VIEWPORT -->`` marker are folded: if no
+    unmarked block exists, the desktop SVG is the marked desktop variant in
+    grad > undergrad > intuitive preference (else any marked block); the
+    mobile twin follows the same preference order.
     """
     variants: dict[str, dict[str, str]] = {}
     unmarked: list[str] = []
@@ -104,11 +107,14 @@ def _extract_svgs(block: str) -> tuple[str, dict]:
             variants.setdefault(level, {})[viewport] = svg_text
         else:
             unmarked.append(svg_text)
-    legacy = "\n".join(unmarked)
-    if not legacy and variants:
-        legacy = (variants.get("grad", {}).get("desktop")
-                  or next((v for vp in variants.values() for v in vp.values()), ""))
-    return legacy, variants
+    desktop = "\n".join(unmarked)
+    if not desktop and variants:
+        desktop = (next((variants[lv]["desktop"] for lv in _LEVEL_PREF
+                         if lv in variants and "desktop" in variants[lv]), "")
+                   or next((v for vp in variants.values() for v in vp.values()), ""))
+    mobile = next((variants[lv]["mobile"] for lv in _LEVEL_PREF
+                   if lv in variants and "mobile" in variants[lv]), "")
+    return desktop, mobile
 
 
 def _title_from_block(header_tail: str, body: str) -> str:
@@ -162,9 +168,9 @@ def parse(text: str) -> list[dict]:
         end = matches[i + 1].start() if i + 1 < len(matches) else len(text)
         block = text[start:end]
 
-        svg, svg_variants = _extract_svgs(block)
+        svg, svg_mobile = _extract_svgs(block)
         body_no_svg = SVG_RE.sub("", block)
-        # strip the tri-level variant markers out of the displayed body
+        # strip the historical variant markers out of the displayed body
         body_no_svg = SVG_VARIANT_MARKER_RE.sub("", body_no_svg)
         haiku_m = HAIKU_RE.search(block)
         haiku = ""
@@ -185,8 +191,8 @@ def parse(text: str) -> list[dict]:
             "svg": svg,
             "haiku": haiku,
         }
-        if svg_variants:
-            entry["svg_variants"] = svg_variants
+        if svg_mobile:
+            entry["svg_mobile"] = svg_mobile
         entries.append(entry)
     return entries
 
@@ -229,10 +235,10 @@ def main() -> int:
     n = data["count"]
     latest = data["latest"] or {}
     with_svg = sum(1 for e in data["entries"] if e["svg"])
-    with_variants = sum(1 for e in data["entries"] if e.get("svg_variants"))
+    with_mobile = sum(1 for e in data["entries"] if e.get("svg_mobile"))
     print(f"extract-heartbeats: wrote {OUT.name} — {n} entries "
           f"(latest #{latest.get('label')}, {with_svg} carry SVG, "
-          f"{with_variants} tri-level)")
+          f"{with_mobile} with mobile twin)")
     return 0
 
 

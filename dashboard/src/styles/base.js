@@ -532,25 +532,11 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .hb-card-body p { margin: 4px 0; }
 .hb-card-body pre { font-size: 9.5px; overflow-x: auto; }
 .hb-card-body h2, .hb-card-body h3 { font-size: 10.5px; color: var(--text2); margin: 6px 0 2px; }
-/* ── Tri-level + viewport SVG switching (2026-06 overhaul) ──
-   LEVEL is chosen by the toggle (body[data-pp-level]); VIEWPORT auto via @media.
-   A legacy single artwork renders as .pp-svg-solo (un-gated by level). A
-   re-composed artwork renders three .pp-lvl slots, each holding either a
-   .pp-svg-solo (no mobile twin) or a .pp-svg-has-mobile pair (desktop + portrait
-   twin). The fallback chain (docs/SVG-PROTOCOL.md) keeps every slot non-blank. */
-.pp-lvl { display: none; }
-body[data-pp-level="intuitive"] .pp-lvl-intuitive { display: block; }
-body[data-pp-level="undergrad"] .pp-lvl-undergrad { display: block; }
-body[data-pp-level="grad"] .pp-lvl-grad { display: block; }
-body:not([data-pp-level]) .pp-lvl-undergrad { display: block; }  /* safety net if JS hasn't run */
+/* ── Viewport SVG switching ──
+   An artwork renders as a .pp-svg-solo (no mobile twin) or a
+   .pp-svg-has-mobile pair (desktop + portrait twin); the viewport is
+   chosen automatically via @media. */
 .pp-svg-mobile { display: none; }   /* portrait twin hidden on wide screens */
-
-/* Level toggle control (heartbeats + journal headers) */
-.pp-lvl-ctl { display: inline-flex; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; vertical-align: middle; }
-.pp-lvl-btn { background: var(--bg2); color: var(--text3); border: none; border-right: 1px solid var(--border); font: inherit; font-size: 9px; letter-spacing: .02em; text-transform: lowercase; padding: 2px 6px; cursor: pointer; line-height: 1.4; }
-.pp-lvl-btn:last-child { border-right: none; }
-.pp-lvl-btn:hover { color: var(--text); background: var(--bg3); }
-.pp-lvl-btn.pp-lvl-on { background: var(--accent); color: #000; font-weight: 700; }
 
 /* Heartbeat art was historically authored at 900-wide and is illegible when the
    panel narrows; below 1023px keep hiding *solo* wide heartbeat art (rely on the

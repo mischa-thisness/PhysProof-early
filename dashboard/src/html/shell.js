@@ -12429,8 +12429,8 @@ function ppConnectionKey(e) {
 
 /* === Item 14 (audit Tier 3): depth-aware teaching card for explain ===
    explain events carry an optional numeric depth (1 general / 2 math-literate
-   / 3 Lean-specific — the same tri-level convention the SVG system uses:
-   intuitive / undergrad / grad). Render them as a teaching card that names
+   / 3 Lean-specific — the tri-level vocabulary the retired 2026-06 SVG toggle
+   used: intuitive / undergrad / grad). Render them as a teaching card that names
    the level. If the message carries pipe-separated (||) layers we treat them
    as a progressive intuitive→undergrad→grad ladder and show each with its own
    marker; otherwise we render a single clear teaching layout badged with the
@@ -13218,45 +13218,12 @@ var heartbeatsFetchedAt = 0;
 // page reload needed (the payload is ~1.3MB so we don't re-pull it every poll).
 var HEARTBEATS_TTL_MS = 60000;
 
-// ── Tri-level SVG variants (2026-06 overhaul) ───────────────────────
-// A load-bearing artwork may ship as a grid: {intuitive,undergrad,grad}
-// x {desktop,mobile}. The LEVEL is chosen by a user toggle (persisted in
-// localStorage, applied as body[data-pp-level]); the VIEWPORT is chosen
-// automatically by CSS (@media). Both axes are pure-CSS switches — no
-// re-render. Legacy entries carry only a flat svg string and render as
-// a single un-gated block (the toggle has no effect on them). The
-// fallback chain (docs/SVG-PROTOCOL.md) means a partial grid never blanks.
-function ppGetSvgLevel() {
-  try { return localStorage.getItem('ppSvgLevel') || 'undergrad'; } catch (_) { return 'undergrad'; }
-}
-function ppSetSvgLevel(level) {
-  if (['intuitive', 'undergrad', 'grad'].indexOf(level) < 0) return;
-  try { localStorage.setItem('ppSvgLevel', level); } catch (_) {}
-  if (document.body) document.body.setAttribute('data-pp-level', level);
-  var btns = document.querySelectorAll('.pp-lvl-btn');
-  for (var i = 0; i < btns.length; i++) {
-    btns[i].classList.toggle('pp-lvl-on', btns[i].getAttribute('data-pplevel') === level);
-  }
-}
-function ppSvgLevelControl() {
-  var lv = ppGetSvgLevel();
-  var defs = [['intuitive', 'plain-language metaphor anyone can follow'],
-              ['undergrad', 'standard notation and diagrams'],
-              ['grad', 'the exact Lean-level statement']];
-  var btns = defs.map(function (o) {
-    return '<button class="pp-lvl-btn' + (o[0] === lv ? ' pp-lvl-on' : '')
-      + '" data-pplevel="' + o[0] + '" title="Show the ' + o[1] + '">' + o[0] + '</button>';
-  }).join('');
-  return '<span class="pp-lvl-ctl" title="Level of explanation — intuitive / undergrad / grad">' + btns + '</span>';
-}
-// True iff at least one entry in the list carries tri-level svg_variants — i.e.
-// the level toggle would actually switch something visible in that panel. A panel
-// whose art is all flat/legacy svg gets no toggle, so the control never advertises
-// a choice it can't deliver. (Heartbeats #304 is currently the only variant entry;
-// no session ships variants yet, so the journal toggle stays hidden until one does.)
-function ppHasVariantContent(list) {
-  return !!(list && list.some && list.some(function (e) { return e && e.svg_variants; }));
-}
+// ── SVG rendering: one artwork per entry, desktop + portrait twin ────
+// An entry carries a flat svg string and optionally a re-composed
+// portrait svg_mobile twin; the VIEWPORT is chosen automatically by
+// CSS (@media) — no re-render. (The 2026-06 tri-level toggle was
+// removed; entries still carrying a legacy svg_variants map render
+// their canonical variant via the fallback in ppResolveDesktop/Mobile.)
 function ppSanitizeSvg(svg) {
   if (!svg) return '';
   return (typeof DOMPurify !== 'undefined')
@@ -13267,22 +13234,24 @@ function ppSvgResponsive(svg) {
   if (!svg) return '';
   return ppSanitizeSvg(svg.replace(/<svg /, '<svg style="width:100%;height:auto;display:block" '));
 }
-function ppResolveDesktop(e, level) {
+function ppResolveDesktop(e) {
+  if (e && e.svg) return e.svg;
+  // Legacy tri-level entries (pre-removal KV data): pick the canonical variant.
   var v = e && e.svg_variants;
   if (v) {
-    if (v[level] && v[level].desktop) return v[level].desktop;
     if (v.grad && v.grad.desktop) return v.grad.desktop;
     var L; for (L in v) { if (v[L] && v[L].desktop) return v[L].desktop; }
     for (L in v) { var vp; for (vp in v[L]) { if (v[L][vp]) return v[L][vp]; } }
   }
-  return (e && e.svg) ? e.svg : '';
+  return '';
 }
-function ppResolveMobile(e, level) {
+function ppResolveMobile(e) {
+  if (e && e.svg_mobile) return e.svg_mobile;
   var v = e && e.svg_variants;
-  if (!v) return (e && e.svg_mobile) ? e.svg_mobile : '';
-  if (v[level] && v[level].mobile) return v[level].mobile;
-  if (v.grad && v.grad.mobile) return v.grad.mobile;
-  var L; for (L in v) { if (v[L] && v[L].mobile) return v[L].mobile; }
+  if (v) {
+    if (v.grad && v.grad.mobile) return v.grad.mobile;
+    var L; for (L in v) { if (v[L] && v[L].mobile) return v[L].mobile; }
+  }
   return '';
 }
 function ppViewportPairHtml(desktopSvg, mobileSvg) {
@@ -13297,31 +13266,13 @@ function ppViewportPairHtml(desktopSvg, mobileSvg) {
   }
   return '<div class="pp-svg-solo">' + d + '</div>';
 }
-// Build all level-gated SVG slots for an entry/session. Accepts a raw string
-// (legacy callers) or an object with .svg / .svg_mobile / .svg_variants.
+// Build the SVG block for an entry/session. Accepts a raw string
+// (legacy callers) or an object with .svg / .svg_mobile (or legacy .svg_variants).
 function ppSvgSlotsHtml(e) {
   if (!e) return '';
   if (typeof e === 'string') return ppViewportPairHtml(e, '');
-  if (!e.svg_variants) return ppViewportPairHtml(e.svg || '', e.svg_mobile || '');
-  var levels = ['intuitive', 'undergrad', 'grad'];
-  var out = '';
-  levels.forEach(function (L) {
-    var slot = ppViewportPairHtml(ppResolveDesktop(e, L), ppResolveMobile(e, L));
-    if (slot) out += '<div class="pp-lvl pp-lvl-' + L + '">' + slot + '</div>';
-  });
-  return out;
+  return ppViewportPairHtml(ppResolveDesktop(e), ppResolveMobile(e));
 }
-// One-time: apply the persisted level to <body> and wire the toggle (delegated).
-(function ppSvgLevelInit() {
-  function applyBody() { if (document.body) document.body.setAttribute('data-pp-level', ppGetSvgLevel()); }
-  applyBody();
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyBody);
-  document.addEventListener('click', function (ev) {
-    var t = ev.target;
-    var btn = (t && t.closest) ? t.closest('[data-pplevel]') : null;
-    if (btn) { ev.preventDefault(); ppSetSvgLevel(btn.getAttribute('data-pplevel')); }
-  });
-})();
 
 function hbSvgHtml(e) {
   var slots = ppSvgSlotsHtml(e);
@@ -13360,18 +13311,10 @@ function fetchHeartbeats(cb) {
 
 function renderHeartbeatsPanel() {
   // Skeleton; ensureHeartbeats() hydrates it after content.innerHTML is set.
-  // The level toggle is wrapped in #hb-lvl-wrap and shown only when a variant
-  // entry exists. Seed visibility from the cache (flicker-free on re-render);
-  // hydrateHeartbeatsPanel() re-confirms it on the first load.
-  var hbVar = ppHasVariantContent(heartbeatsData && heartbeatsData.entries);
   return '<div class="heartbeats-panel" id="heartbeats-panel">'
     + '<div class="hb-header">'
     + '<span class="hb-title">Heartbeats</span>'
     + '<span class="hb-lastgen" id="hb-lastgen"></span>'
-    + '<span id="hb-lvl-wrap"' + (hbVar ? '' : ' style="display:none"') + '>'
-    +   '<div class="feed-header-sep">|</div>'
-    +   ppSvgLevelControl()
-    + '</span>'
     + '<div class="feed-header-sep">|</div>'
     + '<a href="/heartbeats.xml" target="_blank" rel="noopener noreferrer" title="RSS Feed" class="hb-rss"><svg width="12" height="12" viewBox="0 0 448 448" fill="currentColor"><circle cx="80" cy="368" r="80"/><path d="M0 176v80c132.5 0 240 107.5 240 240h80C320 319.4 176.6 176 0 176z"/><path d="M0 0v80c215 0 368 153 368 368h80C448 200.9 247.1 0 0 0z"/></svg><span style="text-transform:uppercase">rss</span></a>'
     + '</div>'
@@ -13384,8 +13327,6 @@ function hydrateHeartbeatsPanel(d) {
   if (!scroll) return;
   var lastEl = document.getElementById('hb-lastgen');
   var entries = (d && d.entries) || [];
-  var lvlWrap = document.getElementById('hb-lvl-wrap');
-  if (lvlWrap) lvlWrap.style.display = ppHasVariantContent(entries) ? '' : 'none';
   if (lastEl) {
     var latest = d && d.latest;
     lastEl.textContent = latest ? ('latest #' + esc(latest.label || latest.n)
@@ -14085,14 +14026,8 @@ function renderLiveView() {
   // frame. The .main grid is now [left-col | right-col].
   html += '<div class="left-col">';
 
-  // The level toggle appears in the journal header only when a session actually
-  // ships tri-level variants (none do yet) — otherwise it's a control that
-  // governs nothing in this panel. ppSvgSlotsHtml still renders any future
-  // variant art; this just stops advertising a dead choice.
-  var jHasVar = ppHasVariantContent(sessions);
   html += '<div class="journal-panel">'
     + '<div class="journal-header"><span>Session journal</span>'
-    + (jHasVar ? '<div class="feed-header-sep">|</div>' + ppSvgLevelControl() : '')
     + '<div class="feed-header-sep">|</div>'
     + renderJournalHeaderLimits()
     + '<a href="/feed.xml" target="_blank" rel="noopener noreferrer" title="RSS Feed" class="journal-rss"><svg width="12" height="12" viewBox="0 0 448 448" fill="currentColor"><circle cx="80" cy="368" r="80"/><path d="M0 176v80c132.5 0 240 107.5 240 240h80C320 319.4 176.6 176 0 176z"/><path d="M0 0v80c215 0 368 153 368 368h80C448 200.9 247.1 0 0 0z"/></svg><span style="text-transform:uppercase">rss</span></a></div>'

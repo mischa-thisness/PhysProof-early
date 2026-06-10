@@ -41,15 +41,15 @@
 > not a ban — but the default subject of the picture is the mathematics. Draw a
 > physics SVG when the hour had an object to depict; an hour that was pure tooling
 > or had nothing new to draw may carry no SVG at all rather than a process diagram
-> that merely restates the prose (s611 audit — earned, not mandatory). The full
-> tri-level grid is optional (reserved for showcase exemplars). To ship multiple
-> level/viewport variants, tag each block
-> with a marker comment on the preceding line —
-> `<!-- svg:LEVEL:VIEWPORT -->` where `LEVEL ∈ {intuitive,undergrad,grad}` and
-> `VIEWPORT ∈ {desktop,mobile}`; an unmarked block is the legacy default. Same
+> that merely restates the prose (s611 audit — earned, not mandatory). One
+> artwork per entry: the unmarked `<svg>` block is the canonical desktop
+> diagram. To ship a portrait twin alongside it, tag the twin with
+> `<!-- svg:grad:mobile -->` on the preceding line. (The tri-level toggle was
+> removed in 2026-06; historical per-level markers in old entries are inert —
+> the extractor folds them to one desktop SVG + one mobile twin.) Same
 > honesty rule as `docs/SVG-PROTOCOL.md`: never draw an unproved result as
 > proved. Mobile twins use a portrait viewBox (≈460 wide) with larger fonts. See
-> [`docs/SVG-PROTOCOL.md`](docs/SVG-PROTOCOL.md) for the full grid + arithmetic.
+> [`docs/SVG-PROTOCOL.md`](docs/SVG-PROTOCOL.md) for the arithmetic.
 
 ## Heartbeats
 
