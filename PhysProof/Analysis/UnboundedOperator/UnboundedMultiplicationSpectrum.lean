@@ -49,6 +49,8 @@ import PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationSelfAdjoint
 import PhysProof.Analysis.UnboundedOperator.ContinuousMultiplicationOnL2
 import PhysProof.Analysis.UnboundedOperator.Closure
 import PhysProof.Analysis.UnboundedOperator.Spectrum
+import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+import Mathlib.Topology.Sequences
 
 open MeasureTheory
 open scoped ENNReal InnerProductSpace
@@ -315,6 +317,73 @@ theorem unbdMulUO_isSelfAdjoint {φ : α → ℂ} (hφ : Measurable φ)
     (unbdMulDomain_dense hφ) (unbdMulOp_isSelfAdjoint hφ hreal)
   exact h
 
+/-- **`M_φ` is a closed operator for ANY measurable symbol `φ` — no reality hypothesis.**
+
+For a general complex measurable symbol, the maximal multiplication operator `M_φ` is *not*
+self-adjoint (only normal: `M_φ† = M_{φ̄}`), so the `unbdMulUO_isClosed` route through
+`IsSelfAdjoint.isClosed` is unavailable. Closedness holds regardless, by the classical
+closed-graph argument: if `(fₙ, M_φ fₙ) → (f, g)` in `L² × L²`, pass to a common subsequence on
+which `fₙ → f` and `M_φ fₙ → g` *almost everywhere* (`L²`-convergence ⇒ convergence in measure ⇒
+an a.e.-convergent subsequence); then `φ · fₙ → φ · f` a.e. (multiplication by the fixed value
+`φ x` is continuous) while `M_φ fₙ =ᵐ φ · fₙ → g`, so `g =ᵐ φ · f` by uniqueness of limits; hence
+`φ · f ∈ L²` (i.e. `f ∈ D_φ`) and `M_φ f = g`. This is Reed-Simon I, VIII.3: the maximal
+multiplication operator is closed for *every* measurable symbol. It strengthens
+`unbdMulUO_isClosed` (which assumed `φ` real and routed through self-adjointness): the
+real-symbol closedness also follows from this theorem, the reality hypothesis dropped. -/
+theorem unbdMulUO_isClosed_of_measurable {φ : α → ℂ} (hφ : Measurable φ) :
+    (unbdMulUO (μ := μ) hφ).IsClosed := by
+  change _root_.IsClosed ((unbdMulUO (μ := μ) hφ).graph : Set (Lp ℂ 2 μ × Lp ℂ 2 μ))
+  rw [show (unbdMulUO (μ := μ) hφ) = ofLinearPMap (unbdMulOp φ) (unbdMulDomain_dense hφ) from rfl,
+    ofLinearPMap_graph]
+  apply IsSeqClosed.isClosed
+  intro p q hmem hpq
+  -- componentwise `L²` limits
+  have hfL : Filter.Tendsto (fun n => (p n).1) Filter.atTop (nhds q.1) :=
+    (continuous_fst.tendsto q).comp hpq
+  have hgL : Filter.Tendsto (fun n => (p n).2) Filter.atTop (nhds q.2) :=
+    (continuous_snd.tendsto q).comp hpq
+  -- each graph point gives `(p n).2 =ᵐ φ · (p n).1`
+  have hrel : ∀ n, (⇑((p n).2) : α → ℂ) =ᵐ[μ] (fun x => φ x * ((p n).1 : α → ℂ) x) := by
+    intro n
+    obtain ⟨y, hy1, hy2⟩ := (LinearPMap.mem_graph_iff _).1 (hmem n)
+    rw [← hy2, ← hy1]
+    exact unbdMulOp_coeFn y
+  -- an a.e.-convergent subsequence for `f`
+  have hfm := MeasureTheory.tendstoInMeasure_of_tendsto_Lp hfL
+  obtain ⟨a, ha_mono, ha_ae⟩ := hfm.exists_seq_tendsto_ae
+  -- a further a.e.-convergent subsequence for `g`, taken along `a`
+  have hgL_a : Filter.Tendsto (fun k => (p (a k)).2) Filter.atTop (nhds q.2) :=
+    hgL.comp ha_mono.tendsto_atTop
+  have hgm := MeasureTheory.tendstoInMeasure_of_tendsto_Lp hgL_a
+  obtain ⟨b, hb_mono, hb_ae⟩ := hgm.exists_seq_tendsto_ae
+  -- the common subsequence `c = a ∘ b`, on which both `f` and `g` converge a.e.
+  set c : ℕ → ℕ := fun k => a (b k) with hc
+  have hf_ae : ∀ᵐ x ∂μ, Filter.Tendsto (fun k => (⇑((p (c k)).1) : α → ℂ) x) Filter.atTop
+      (nhds ((⇑q.1 : α → ℂ) x)) := by
+    filter_upwards [ha_ae] with x hx
+    exact hx.comp hb_mono.tendsto_atTop
+  have hg_ae : ∀ᵐ x ∂μ, Filter.Tendsto (fun k => (⇑((p (c k)).2) : α → ℂ) x) Filter.atTop
+      (nhds ((⇑q.2 : α → ℂ) x)) := hb_ae
+  -- the relation holds simultaneously a.e. along `c`
+  have hrel_c : ∀ᵐ x ∂μ, ∀ k,
+      (⇑((p (c k)).2) : α → ℂ) x = φ x * (⇑((p (c k)).1) : α → ℂ) x := by
+    rw [MeasureTheory.ae_all_iff]; intro k; exact hrel (c k)
+  -- conclude `g =ᵐ φ · f` by uniqueness of limits at each good point
+  have hgf : (⇑q.2 : α → ℂ) =ᵐ[μ] (fun x => φ x * (⇑q.1 : α → ℂ) x) := by
+    filter_upwards [hf_ae, hg_ae, hrel_c] with x hxf hxg hxrel
+    have hmul : Filter.Tendsto (fun k => φ x * (⇑((p (c k)).1) : α → ℂ) x) Filter.atTop
+        (nhds (φ x * (⇑q.1 : α → ℂ) x)) := hxf.const_mul (φ x)
+    have hxg' : Filter.Tendsto (fun k => φ x * (⇑((p (c k)).1) : α → ℂ) x) Filter.atTop
+        (nhds ((⇑q.2 : α → ℂ) x)) := hxg.congr (fun k => hxrel k)
+    exact tendsto_nhds_unique hxg' hmul
+  -- `f ∈ D_φ` and `M_φ f = g`, i.e. `q` is in the graph
+  have hmemf : q.1 ∈ unbdMulDomain (μ := μ) φ := by
+    rw [mem_unbdMulDomain]
+    exact (MeasureTheory.memLp_congr_ae hgf).1 (Lp.memLp q.2)
+  exact (LinearPMap.mem_graph_iff _).2
+    ⟨⟨q.1, hmemf⟩, rfl, Lp.ext ((unbdMulOp_coeFn ⟨q.1, hmemf⟩).trans hgf.symm)⟩
+
+#check @unbdMulUO_isClosed_of_measurable
 #check @unbdMulUO_isSelfAdjoint
 #check @unbdMulUO
 #check @unbdMulUO_shiftByScalar_coeFn
@@ -342,6 +411,7 @@ assert_no_sorry UnboundedOperator.unbdMulUO_spectrum_subset
 assert_no_sorry UnboundedOperator.unbdMulUO_essRange_subset_spectrum
 assert_no_sorry UnboundedOperator.unbdMulUO_spectrum
 assert_no_sorry UnboundedOperator.unbdMulUO_isClosed
+assert_no_sorry UnboundedOperator.unbdMulUO_isClosed_of_measurable
 assert_no_sorry UnboundedOperator.unbdMulUO_isSelfAdjoint
 end PhysProof
 -- ============================================================
