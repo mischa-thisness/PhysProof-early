@@ -71,7 +71,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node /home/mischa/projects/PhysProof/.hyperresearch/hook.js"
+            "command": "node \"$(git rev-parse --show-toplevel)/.hyperresearch/hook.js\""
           }
         ]
       }
