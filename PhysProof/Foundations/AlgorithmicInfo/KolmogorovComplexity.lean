@@ -5,9 +5,9 @@ phase: 9
 difficulty: medium
 blocks: algorithmic_probability, martin_lof_randomness
 blockedBy: bf_it_from_bit, bf_turing_complete
-desc: Kolmogorov complexity K(x) — the shortest description length, its incomputability, and the invariance theorem
+desc: Kolmogorov complexity K(x) — the shortest description length, its non-dependence on string length (weak incomputability; full incomputability unformalized), and the invariance theorem
 relevance: The BF gap detector is 95 characters — a concrete upper bound on K(hasGap). Connects "It from Bit" to information theory: the spectral gap has low descriptive complexity.
-diffRationale: Medium. K(x) definition is clean. Incomputability proof uses halting problem (available in Mathlib). Invariance theorem is a standard result. The K_hasGap_bounded theorem is concrete (the BF program IS the witness).
+diffRationale: Medium. K(x) definition is clean. Full incomputability would need a halting reduction (not yet formalized); the in-file K_not_computable proves length-independence. Invariance theorem is a standard result. The K_hasGap_bounded theorem is concrete (the BF program IS the witness).
 ref: Kolmogorov (1965), Chaitin (1966), Li & Vitanyi (2019)
 url: https://en.wikipedia.org/wiki/Kolmogorov_complexity
 links:
@@ -37,7 +37,7 @@ foundation of algorithmic information theory.
 
 * `kolmogorovComplexity` — K_U(x) relative to a universal interpreter U
 * `K_hasGap_bounded` — K(hasGap) ≤ 95 (the BF program is the witness)
-* `K_not_computable` — K is not computable (reduction from halting)
+* `K_not_computable` — K is not a function of string length alone (full halting-reduction uncomputability not yet formalized; see Note above the theorem)
 * `invariance_theorem` — K is machine-independent up to a constant
 
 ## Connection to "It from Bit"
@@ -101,8 +101,8 @@ PAPER: Li & Vitanyi (2019), Theorem 2.1.1
 /- NARRATIVE
 This file formalizes Kolmogorov complexity — the idea that the complexity of any object
 can be measured by the length of the shortest program that produces it — and proves that
-this measure is both uncomputable and essentially independent of the programming language
-used, results that underpin all of algorithmic information theory. Following the
+this measure is not determined by string length alone and is essentially independent of the
+programming language used, results that underpin all of algorithmic information theory. Following the
 definitions and proof strategies of Li and Vitanyi (2019, Definitions 2.1.1-2.1.2,
 Theorem 2.1.1), the formalization defines K_U(x) as a noncomputable function via Nat.find
 over program descriptions, then establishes three core results: that K is not a function
@@ -151,8 +151,10 @@ K_U(x) = min { |p| : U(p) = x }, where |p| is the "length" of the
 program p (here: the natural number p itself, which corresponds to
 description length via standard encoding).
 
-We use `Nat.find` with a computability caveat: K is NOT computable
-(Theorem `K_not_computable` below), so this definition is noncomputable.
+We use `Nat.find` with a computability caveat: K is classically
+uncomputable, and this Lean definition is noncomputable; the in-file
+theorem `K_not_computable` below proves the weaker fact that K is not
+even a function of string length.
 
 Reference: Li & Vitanyi (2019), Definition 2.1.2. -/
 noncomputable def kolmogorovComplexity (U : UniversalInterpreter)

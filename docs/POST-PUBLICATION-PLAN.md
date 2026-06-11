@@ -27,14 +27,18 @@ of arXiv version-state.
 
 ## Currently-pending publications
 
-As of session 469 (this document was established then):
+Established session 469; table last refreshed session 646 (2026-06-10):
 
 | Paper | Version | arXiv status | Last revision |
 |-------|---------|--------------|----------------|
-| awareness | V2.1 (metadata refresh) | not yet deposited | 2026-05-24 (EW-2) |
-| in-verse-elephant | V1.2 (metadata refresh) | not yet deposited | 2026-05-24 (EW-3) |
+| awareness | V3.1 | not yet deposited; LIVE at /awareness | 2026-06-04 (s613; V3 audit-strengthening s612, V3.1 adds the Chiang §3.5 objection) |
+| in-verse-elephant | V1.2.1 | not yet deposited; LIVE at /in-verse | 2026-06-10 (s646 erratum pass; no stats re-run) |
 | yang-mills | V1 | LIVE at /yang-mills | 2026-05-10 (s447) |
 | bootstrap / gup / riemann | predraft | none | 2026-05-11 (s447) |
+| chiang-reply | V1.1 | not yet deposited; LIVE at /chiang-reply | 2026-06-04 (s613) |
+| quantum-cyclic-universe | V2 | HTML-only (no LaTeX source); LIVE at /cyclic-universe | 2026-06-03 (s611) |
+| compression-intelligence | V1.0 | not yet deposited; LIVE at /compression-intelligence | 2026-06-08 (s614) |
+| validation-as-proof | unversioned HTML methodology paper | LIVE at /validation-as-proof | 2026-06-04 (s613 figures refresh; first published 2026-05-20 — predates this doc, omitted at establishment) |
 
 The arXiv deposits (EW-14, EW-15) are blocked on `requires_mischa_approval=true`
 per AUTONOMY.md. This plan documents what happens *after* those
@@ -68,7 +72,10 @@ which we've classified as <category> per docs/EFFORT-PROTOCOL.md.
 ```
 
 **Mischa's outreach list** (Curt Jaimungal for the in-verse-elephant
-reply, Alexander Lerchner for the awareness paper, others by topic).
+reply, Alexander Lerchner for the awareness paper, Ted Chiang for the
+chiang-reply paper, Grant Sanderson (3Blue1Brown) for the
+compression-intelligence paper, Carroll–Diachenko–Dulani for the
+quantum-cyclic-universe paper, others by topic).
 The outreach list is private; templates live in
 `Papers/<paper>/announce-template.txt`.
 
@@ -174,7 +181,9 @@ established).
 ## See also
 
 - `AUTONOMY.md` — level-4 actions, Mischa-approval gating.
-- `Papers/awareness/`, `Papers/in-verse-elephant/` — paper sources.
+- `Papers/awareness/`, `Papers/in-verse-elephant/`, `Papers/chiang-reply/`,
+  `Papers/quantum-cyclic-universe/`, `Papers/compression-intelligence/`,
+  `Papers/validation-as-proof/` — paper sources.
 - `docs/UPSTREAM-STRATEGY.md` (EW-8, s469) — how PhysProof
   publications relate to Mathlib publications (different timelines,
   different processes).

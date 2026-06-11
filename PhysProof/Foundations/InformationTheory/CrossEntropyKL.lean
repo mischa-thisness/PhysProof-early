@@ -8,7 +8,7 @@ blockedBy: shannon_entropy
 domain: information_theory
 witness_level: intended
 desc: Discrete cross-entropy H(p,q) and KL divergence D_KL(p‖q), with the Gibbs inequality D_KL ≥ 0 (hence H(p) ≤ H(p,q)) proved from Real.log_le_sub_one_of_pos. Mathlib's KL is measure-theoretic only — this is the finite/Fintype layer, built fresh.
-relevance: The mathematical heart of "the LLM pre-training loss is cross-entropy, and its floor is the true entropy." Gibbs (D_KL ≥ 0) is what makes cross-entropy ≥ entropy, with equality iff the model matches the data. Anchors §3 of the Compression-Is-Intelligence paper.
+relevance: The mathematical heart of "the LLM pre-training loss is cross-entropy, and its floor is the true entropy." Gibbs (D_KL ≥ 0) is what makes cross-entropy ≥ entropy, with equality when the model matches the data (crossEntropy_self; converse classical). Anchors §3 of the Compression-Is-Intelligence paper.
 diffRationale: Medium. The Gibbs core is the standard log x ≤ x-1 argument summed over the alphabet (≈25 lines), handling the p=0 support edge cleanly. Zero axioms, zero sorry.
 ref: Cover & Thomas, Elements of Information Theory (2006); Gibbs' inequality; 3Blue1Brown, "Reinventing Entropy" (2026)
 url: https://en.wikipedia.org/wiki/Gibbs%27_inequality
@@ -34,7 +34,8 @@ so the finite layer is built fresh on the elementary bound log x ≤ x - 1
 (Real.log_le_sub_one_of_pos), applied pointwise and summed over the alphabet,
 handling the zero-probability support edge cleanly. The consequences are the
 decomposition H(p,q) = H(p) + D_KL(p‖q) and gibbs_inequality H(p) ≤ H(p,q), with
-equality exactly when the model matches the source. This is what makes
+equality when the model matches the source (the converse is classical, not
+formalized). This is what makes
 cross-entropy bottom out at the entropy: a model minimising next-token
 cross-entropy is driving D_KL toward zero against an irreducible floor H(p). It
 anchors §3 of "Compression Is Intelligence, Compiled". The genuine theorems are

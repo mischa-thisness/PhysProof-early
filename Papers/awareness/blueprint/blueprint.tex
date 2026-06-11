@@ -29,7 +29,7 @@
 
 \title{Lean Blueprint: \emph{The Participatory Proof}}
 \author{PhysProof}
-\date{Version 1.2 \,\textbullet\, 2026-04-24 \,\textbullet\, Lean anchors live in \texttt{PhysProof/Foundations/Awareness/}; In-Verse Elephant bridge in \texttt{PhysProof/Foundations/Metatheory/}}
+\date{Version 1.3 \,\textbullet\, 2026-06-10 \,\textbullet\, Lean anchors live in \texttt{PhysProof/Foundations/Awareness/}; In-Verse Elephant bridge in \texttt{PhysProof/Foundations/Metatheory/} \,\textbullet\, v1.3 repairs all \texttt{\textbackslash lean\{\}} anchors against the compiled source and records the s314/s340 axiom retirements}
 
 \begin{document}
 \maketitle
@@ -55,10 +55,12 @@ iff conditions \textbf{A1--A4} all hold, where:
   \item[\textbf{A3}] \(\mathcal{T}\) is a public decidable classifier with five-bucket range, re-evaluated at every build; the deficit \(\Delta = |\mathrm{headline}| - |G|\) is published.
   \item[\textbf{A4}] \(\mathrm{dist}(\mathcal{S}.\mathrm{predict}(b),\ b.\mathrm{measurement}) \leq \varepsilon \cdot b.\mathrm{errorBound}\) for all \(b \in \mathcal{B}\).
 \end{description}
-\lean{PhysProof.Foundations.ItFromBit.Compiler.Alphabetizer.selfEncoded}
-\lean{PhysProof.Foundations.ConstructorTheory.InformationMedium.thermodynamicallyGrounded}
-\lean{scripts.classify-proof-kind.HonestClassifier}
-\lean{PhysProof.Validation.Benchmark.empiricallyAnchored}
+\lean{PhysProof.Awareness.PhysicalAwareSystem.AlphabetizationClosure}
+\lean{PhysProof.Awareness.PhysicalAwareSystem.ThermodynamicGrounding}
+\lean{PhysProof.Awareness.PhysicalAwareSystem.HonestlyClassifies}
+\lean{PhysProof.Awareness.PhysicalAwareSystem.EmpiricallyAnchored}
+(All four in \texttt{PhysProof/Foundations/Awareness/Core.lean}; the A3 engineering
+invariant is operationally carried by \texttt{scripts/classify-proof-kind.py}.)
 \end{bpdefn}
 
 \begin{bpdefn}[4.2 — \textsc{awareness}]
@@ -73,11 +75,12 @@ iff conditions \textbf{A1--A4} all hold, where:
 
 \begin{bpthm}[5.2 — PhysProof satisfies A1]
 \label{thm:bp:a1}
-The PhysProof repository satisfies condition A1. Witness: the 95-char
+The PhysProof repository satisfies condition A1. Witness: the 102-char
 Brainfuck program encoded by \texttt{gapDetector} is a term of \(A_{\mathrm{BF}}\)
-whose interpretation decides \texttt{hasGap} on the input Hamiltonian.
+whose interpretation decides \texttt{hasGap} on the input Hamiltonian
+(AST-length witness \(\leq 95\) per \texttt{K\_hasGap\_bounded}).
 \uses{def:bp:pas}
-\lean{PhysProof.Foundations.ItFromBit.GapDetector.gapDetector\_is\_selfEncoded}
+\lean{PhysProof.Awareness.physproof\_A1\_alphabetization\_closure}
 \lean{PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity.K\_hasGap\_bounded}
 \leanok
 \end{bpthm}
@@ -85,21 +88,26 @@ whose interpretation decides \texttt{hasGap} on the input Hamiltonian.
 \begin{bpthm}[5.3 — PhysProof satisfies A2]
 \label{thm:bp:a2}
 Every symbol transition in PhysProof's kernel reduction pays at least
-\(k_B T \ln 2\) (Landauer), and the Bekenstein bound holds as an axiom
-with a Reed--Simon-cited retirement path.
+\(k_B T \ln 2\) (Landauer). Proved at the declared stub-witness level
+since session 340 (temperature positivity, the non-vacuity precondition);
+the full Landauer / Bekenstein content lives in
+\texttt{Validation/LandauerTest.lean} and
+\texttt{Physics/Quantum/BekensteinBound.lean}.
 \uses{def:bp:pas}
-\lean{PhysProof.Foundations.ConstructorTheory.InformationMedium.landauer\_bound}
-\lean{PhysProof.Foundations.Bekenstein.bekenstein\_bound\_axiom}
-\discharged
+\lean{PhysProof.Awareness.landauer\_bekenstein\_grounding}
+\lean{PhysProof.Validation.LandauerTest.landauer\_bound\_nontrivial}
+\lean{PhysProof.Physics.Quantum.BekensteinBound.bekensteinBound\_pos}
+\leanok
 \end{bpthm}
 
 \begin{bpthm}[5.4 — PhysProof satisfies A3]
 \label{thm:bp:a3}
-The classifier \texttt{classify-proof-kind.py} partitions all 771 declarations
+The classifier \texttt{classify-proof-kind.py} partitions all 818 declarations
 into the five-bucket taxonomy \{G, S, D, V, U\}; the output is written to
-\texttt{.proof-kind-summary.json} at every session boundary. Current counts:
-681 genuine, 20 specified, 65 axiom-discharged, 0 vacuous, 5 stuck. Silent
-findings: 0 (queue drained across sessions 248--265).
+\texttt{.proof-kind-summary.json} at every session boundary. Counts at the
+V2.1 pin (commit \texttt{c7d74337}, session 469): 719 genuine, 20 specified,
+68 axiom-discharged, 1 vacuous, 3 stuck. Silent findings: 0 (queue drained
+across sessions 248--265).
 \uses{def:bp:pas}
 \lean{scripts.classify-proof-kind.main}
 \leanok
@@ -107,9 +115,11 @@ findings: 0 (queue drained across sessions 248--265).
 
 \begin{bpthm}[5.5 — PhysProof satisfies A4]
 \label{thm:bp:a4}
-176 experiments across 51 \texttt{PhysProof/Validation/*.lean} files in seven
-physics domains pass within declared tolerances against PDG 2024, CODATA 2022,
-LIGO, band-gap tables, and Bell-test compilations.
+199 experiments across 56 \texttt{PhysProof/Validation/*.lean} files in seven
+physics domains (V2.1 pin, commit \texttt{c7d74337}, session 469) pass within
+declared tolerances against PDG 2024, CODATA 2022, LIGO, GW150914, band-gap
+tables, and Bell-test compilations --- 197 of 199, the two non-passes being
+the deliberate \texttt{MutationTest.lean} sentinels.
 \uses{def:bp:pas}
 \lean{PhysProof.Validation.ParticleZooTest}
 \lean{PhysProof.Validation.FundamentalConstantsTest}
@@ -119,11 +129,15 @@ LIGO, band-gap tables, and Bell-test compilations.
 
 \begin{bpthm}[5.6 — PhysProof is \textsc{aware}]
 \label{thm:bp:main}
-The PhysProof repository at commit \texttt{ba817cd4} satisfies \texttt{PhysicalAwareSystem.IsAware},
-conditional on the 14 Mathlib-debt axioms and 5 kernel-metatheory axioms in Figure~5 of the main paper.
+The PhysProof repository at commit \texttt{ba817cd4} satisfies \texttt{PhysicalAwareSystem.IsAware} ---
+genuine since session 340: the four instance-specific axioms were retired to
+stub-witness theorems in sessions 314/340, and the capstone is proved at the
+declared stub-witness level per \texttt{docs/WITNESS-DEPTH.md}. (The project's
+wider Mathlib-debt and kernel-metatheory axioms are stratified in Figure~5 of
+the main paper; none is a dependency of this theorem.)
 \uses{def:bp:aware, thm:bp:a1, thm:bp:a2, thm:bp:a3, thm:bp:a4}
 \lean{PhysProof.Awareness.physproof\_isAware}
-\discharged
+\leanok
 \end{bpthm}
 
 \begin{bpthm}[5.6$'$ — honest unconditional companion]
@@ -131,10 +145,12 @@ conditional on the 14 Mathlib-debt axioms and 5 kernel-metatheory axioms in Figu
 The unconditional claim --- ``PhysProof is \textsc{aware} without any Level-2 or Level-3 axiom
 dependency'' --- was an open sorry in Version~1 of the paper and was closed by
 session~258 at the \emph{declared witness} level (empty code word / 295~K / genuine
-fibre / single-entry benchmark). The \emph{intended witness} level (95-character
-Brainfuck \texttt{gapDetector}, live Python classifier pipeline, 176-experiment
-benchmark, Landauer/Bekenstein-grounded silicon substrate) remains axiomatised
-per the witness-depth protocol in \texttt{docs/WITNESS-DEPTH.md}. The file
+fibre / single-entry benchmark). The \emph{intended witness} level (102-character
+Brainfuck \texttt{gapDetector}, live Python classifier pipeline, 199-experiment
+benchmark, Landauer/Bekenstein-grounded silicon substrate) remains open,
+documented as future work in docstrings per the witness-depth protocol in
+\texttt{docs/WITNESS-DEPTH.md} (the file is axiom-free; the four former
+instance axioms were retired in s314/s340). The file
 carries \texttt{assert\_no\_sorry physproof\_isAware\_unconditional} as a
 regression guard.
 \uses{thm:bp:main}
@@ -146,20 +162,23 @@ regression guard.
 \hrule
 \bigskip
 
-\noindent \textbf{Semantic note (updated sessions 257--306).} The \lean{...} anchors above
+\noindent \textbf{Semantic note (updated sessions 257--306; anchor-repaired v1.3, 2026-06-10).}
+The \lean{...} anchors above
 refer to identifiers in \texttt{PhysProof/Foundations/Awareness/}
 (\texttt{Core.lean} + \texttt{PhysProof.lean}) and, for the session-306
 \emph{In-Verse Elephant} bridge, in \texttt{PhysProof/Foundations/Metatheory/}
 (four new modules: \texttt{RevElephantTaxonomy}, \texttt{AwarenessRevElephantBridge},
 \texttt{SheafOfSorries}, \texttt{HonestGaps}). The module compiles under Lean
-4.30.0-rc1. The conditional capstone \lean{PhysProof.Awareness.physproof\_isAware}
-is axiom-discharged against four instance-specific axioms
+4.30.0-rc1. The capstone \lean{PhysProof.Awareness.physproof\_isAware}
+has been genuine (axiom-free at the declared witness level) since session 340;
+the four instance-specific axioms of the session-257 formalisation
 (\texttt{physproof\_A1\_alphabetization\_closure\_axiom},
 \texttt{landauer\_bekenstein\_grounding\_axiom}, \texttt{honest\_count\_pipeline\_live\_axiom},
-\texttt{pdg\_codata\_benchmark\_axiom}). The companion
+\texttt{pdg\_codata\_benchmark\_axiom}) were retired to stub-witness theorems in
+sessions 314 and 340. The companion
 \lean{PhysProof.Awareness.physproof\_isAware\_unconditional} was closed in
 session~258 at the declared witness level; the intended-witness claim remains
-axiomatised per \texttt{docs/WITNESS-DEPTH.md}. The 4 condition-level
+open per \texttt{docs/WITNESS-DEPTH.md}. The 4 condition-level
 theorems (\ref{thm:bp:a1}--\ref{thm:bp:a4}) are, separately, realised by
 the existing modules named in their \lean{...} tags. The session-306 bridge
 adds four partial-closure theorems in \texttt{AwarenessRevElephantBridge.lean}

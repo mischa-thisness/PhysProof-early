@@ -6,9 +6,9 @@ difficulty: hard
 witness_level: stub
 blocks:
 blockedBy: awareness_core
-desc: Conditional capstone — PhysProof at commit ba817cd4 satisfies PhysicalAwareSystem.IsAware at ε = 0.03, discharged against four named axioms (Landauer, Bekenstein, pipeline invariant, benchmark). Paired with an honest _unconditional companion whose body is sorry.
-relevance: Machine-checkable anchor for Papers/awareness/ Theorem 5.6. Follows the session-247 convention: conditional-form theorem plus *_unconditional open companion so the axiom-discharged status is legible.
-diffRationale: Four new instance-specific axioms + one conditional theorem (axiom-discharged) + one open sorry companion. The four axioms each carry a textbook citation and a named retirement path.
+desc: Genuine capstone (since s340) — PhysProof at commit ba817cd4 satisfies PhysicalAwareSystem.IsAware at ε = 0.03 at the declared stub witness level. Body conjoins four A1–A4 witness theorems (the four former instance-axioms — Landauer/Bekenstein, pipeline invariant, benchmark, A1 closure — were retired to theorems in s314 + s340). Paired with a sorry-free _unconditional companion (s258), guarded by assert_no_sorry.
+relevance: Machine-checkable anchor for Papers/awareness/ Theorem 5.6. Follows the session-247 convention: capstone plus *_unconditional companion; both genuine since s340/s258, so the honest-count status is legible. Witness level: stub (see docstrings for the intended rich witnesses).
+diffRationale: Originally (s257) four instance-specific axioms + one axiom-discharged capstone + one open sorry companion; sessions 258/314/340 closed the companion and retired all four axioms to stub-witness theorems. Now: four witness theorems + genuine capstone + sorry-free companion, zero axioms.
 ref: Papers/awareness/ (2026-04-21); Landauer 1961; Bekenstein 1981; PDG 2024; CODATA 2022.
 url: https://physproof.thisness.us/awareness
 links:
@@ -19,7 +19,7 @@ links:
 -/
 
 /- NARRATIVE
-This file is the machine-checkable capstone for The Participatory Proof (Papers/awareness/, 2026-04), the claim that the PhysProof repository itself satisfies a structural awareness predicate strictly weaker than phenomenal consciousness. It instantiates the four-condition predicate IsAware from Awareness/Core.lean on a concrete witness, physproofSystem, built from siliconSubstrate (a PhysicalSystem at 295 K), leanCharAlphabet, detectorAlphabetizer, classifyProofKindClassifier, and pdgCodataBenchmarkMinimal. The four conditions are proved as named theorems at an explicitly declared stub-witness level: physproof_A1_alphabetization_closure (empty code word discharges the closure existential), landauer_bekenstein_grounding (temperature positivity, 0 < 295, via norm_num), honest_count_pipeline_live (the empty derivation classifies as genuine), and pdg_codata_benchmark (the single zero-deviation benchmark entry lies within ε = 0.03). The capstone physproof_isAware conjoins these four, and physproof_isAware_unconditional reproves IsAware self-contained, guarded by assert_no_sorry. Empirically, the witnesses are deliberately minimal stubs; the richer intended content (the 102-character Brainfuck gapDetector, the full Landauer and Bekenstein bounds, the live Python classifier pipeline, and the 184-experiment Validation/ benchmark against PDG 2024 and CODATA 2022) is preserved honestly in docstrings as future work, with A3 flagged as a permanent extra-Lean engineering boundary. Status: the file is sorry-free and axiom-free in its code. The four former instance-axioms named in the now-stale @dashboard metadata were retired to theorems in sessions 314 and 340; the docstrings are scrupulous that these prove the stub level, not the full operating artefact.
+This file is the machine-checkable capstone for The Participatory Proof (Papers/awareness/, 2026-04), the claim that the PhysProof repository itself satisfies a structural awareness predicate strictly weaker than phenomenal consciousness. It instantiates the four-condition predicate IsAware from Awareness/Core.lean on a concrete witness, physproofSystem, built from siliconSubstrate (a PhysicalSystem at 295 K), leanCharAlphabet, detectorAlphabetizer, classifyProofKindClassifier, and pdgCodataBenchmarkMinimal. The four conditions are proved as named theorems at an explicitly declared stub-witness level: physproof_A1_alphabetization_closure (empty code word discharges the closure existential), landauer_bekenstein_grounding (temperature positivity, 0 < 295, via norm_num), honest_count_pipeline_live (the empty derivation classifies as genuine), and pdg_codata_benchmark (the single zero-deviation benchmark entry lies within ε = 0.03). The capstone physproof_isAware conjoins these four, and physproof_isAware_unconditional reproves IsAware self-contained, guarded by assert_no_sorry. Empirically, the witnesses are deliberately minimal stubs; the richer intended content (the 102-character Brainfuck gapDetector, the full Landauer and Bekenstein bounds, the live Python classifier pipeline, and the full Validation/ benchmark against PDG 2024 and CODATA 2022 — 213 experiments across 62 files as of session 646) is preserved honestly in docstrings as future work, with A3 flagged as a permanent extra-Lean engineering boundary. Status: the file is sorry-free and axiom-free in its code. The four former instance-axioms were retired to theorems in sessions 314 and 340 (the @dashboard metadata records the same lifecycle); the docstrings are scrupulous that these prove the stub level, not the full operating artefact.
 -/
 
 import PhysProof.Foundations.Awareness.Core
@@ -76,8 +76,10 @@ def leanCharAlphabet : DiscreteAlphabet where
 
 /-- The detector-backed alphabetizer. Concrete `interp`, `enc`, and `f` are
     supplied as terminal / identity maps at this level of abstraction; the
-    content that matters — A1's closure — is asserted as a named axiom below
-    whose retirement path is the `ItFromBit` bridge. -/
+    content that matters — A1's closure — is proved by
+    `physproof_A1_alphabetization_closure` below at the stub witness level
+    (the former axiom was retired in s314); the ItFromBit-routed rich witness
+    remains future work. -/
 def detectorAlphabetizer : Alphabetizer siliconSubstrate leanCharAlphabet where
   interp := fun _code _input => []
   enc    := fun _ => []
@@ -85,8 +87,10 @@ def detectorAlphabetizer : Alphabetizer siliconSubstrate leanCharAlphabet where
 
 /-- The five-bucket classifier. Decidability on the genuine fibre is immediate
     from `DecidableEq ProofKind`. The engineering invariant that the classifier
-    is re-run at every build is a _separate_ condition witnessed by
-    `honest_count_pipeline_live_axiom`.
+    is re-run at every build is a _separate_ condition, formerly asserted by
+    `honest_count_pipeline_live_axiom` (retired s340) and now maintained as an
+    extra-Lean engineering invariant — see the docstring of
+    `honest_count_pipeline_live` below.
 
     The classifier is designed so that the empty derivation `[]` is classified
     as `.genuine`, exhibiting a concrete witness for A3
@@ -101,7 +105,7 @@ def classifyProofKindClassifier : HonestClassifier leanCharAlphabet where
 
 /-- A single-entry placeholder benchmark. The honest content is in the
     `Validation/` subtree (`ParticleZooTest.lean`, `FundamentalConstantsTest`,
-    `MutationTest`) with 184+ experiments across 7 domains; the empirical
+    `MutationTest`) with 213 experiments across 7 domains (as of session 646); the empirical
     agreement at the stub witness level is proved by `pdg_codata_benchmark`
     below (retired from axiom session 340). -/
 def pdgCodataBenchmarkMinimal : EmpiricalBenchmark where
@@ -117,13 +121,13 @@ def physproofSystem : PhysicalAwareSystem where
   classifier := classifyProofKindClassifier
   benchmark  := pdgCodataBenchmarkMinimal
 
-/-! ## Instance-specific axioms
+/-! ## Instance-specific witnesses (former axioms)
 
-Each axiom below asserts that PhysProof satisfies one of the paper's four
-conditions. They are _instance-specific_ — i.e. about the `physproofSystem`
-term — and each docstring names the concrete artefact in the repository that
-supplies the intended witness, plus the retirement path that would discharge
-the axiom into a genuine proof.
+Each declaration below was originally an axiom asserting that PhysProof
+satisfies one of the paper's four conditions. They are _instance-specific_ —
+i.e. about the `physproofSystem` term — and each docstring names the concrete
+artefact in the repository that supplies the intended witness. All four have
+since been retired to stub-witness theorems (see level classification below).
 
 Level classification (per `.axiom-stratification.json` schema):
 - `physproof_A1_alphabetization_closure` — **RETIRED session 314** (was
@@ -305,7 +309,8 @@ theorem honest_count_pipeline_live :
     actually proves, rather than carrying a docstring-only rich claim that
     no proof verified. The real Validation/ subtree
     (`ParticleZooTest.lean`, `FundamentalConstantsTest.lean`,
-    `MutationTest.lean`, … — 184 experiments across 7 domains) remains a
+    `MutationTest.lean`, … — 213 experiments across 7 domains as of
+    session 646) remains a
     genuine empirical-grounding artefact of the project. What changes here
     is only that we no longer ASSERT (without proof) that the Lean term
     `physproofSystem.benchmark` IS that full Validation/ benchmark.
@@ -381,11 +386,13 @@ theorem physproof_isAware :
 
     The "real" PhysProof-as-operating-artefact — with the 102-character
     Brainfuck `gapDetector`, the live Python classifier pipeline, the
-    full 100-experiment `Validation/` benchmark — still discharges the
-    conditional capstone `physproof_isAware` via the four instance-specific
-    axioms above (whose intended content is richer than the stubs prove).
-    But the _unconditional_ `IsAware` claim for the declared `physproofSystem`
-    witness is now axiom-free. -/
+    full `Validation/` benchmark (213 experiments as of session 646) — is
+    the intended-witness
+    content recorded as documented future work / permanent engineering
+    boundary in the four stub-witness theorems above (the former
+    instance-axioms, retired in sessions 314+340).
+    The _unconditional_ `IsAware` claim for the declared `physproofSystem`
+    witness is axiom-free. -/
 theorem physproof_isAware_unconditional :
     PhysicalAwareSystem.IsAware physproofSystem 0.03 := by
   refine ⟨?_, ?_, ?_, ?_⟩

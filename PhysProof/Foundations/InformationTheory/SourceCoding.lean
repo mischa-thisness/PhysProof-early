@@ -8,7 +8,7 @@ blockedBy: shannon_entropy, cross_entropy_kl
 domain: information_theory
 witness_level: intended
 desc: Shannon's noiseless source-coding theorem in bits — H ≤ L < H+1. The achievability half is genuine and constructive: the Shannon code ℓᵢ = ⌈-log₂ pᵢ⌉ is Kraft-admissible and brackets the entropy. The general converse (no admissible code beats H) is proved from the in-house discrete Gibbs inequality.
-relevance: The keystone the 3Blue1Brown video builds to. "Entropy is the minimum bits per symbol; no code beats it and you can get arbitrarily close." Reuses the project's Kraft inequality and the new Gibbs inequality. Anchors §2 of the Compression-Is-Intelligence paper.
+relevance: The keystone the 3Blue1Brown video builds to. "Entropy is the minimum bits per symbol; no code beats it and you can get arbitrarily close." Reuses the project's new Gibbs inequality; the Kraft budget (kraftAdmissible) is the finite-alphabet form of the existing KraftInequalityHolds, defined and proved fresh here. Anchors §2 of the Compression-Is-Intelligence paper.
 diffRationale: Hard. The Shannon-code Kraft-admissibility needs rpow/ceil manipulation ((1/2)^⌈-log₂ p⌉ ≤ p); the converse builds a sub-distribution from the code lengths and invokes klDivD_nonneg. Zero axioms, zero sorry.
 ref: Shannon, Bell Syst. Tech. J. 27 (1948), §1.9 (noiseless coding theorem); 3Blue1Brown, "Reinventing Entropy" (2026)
 url: https://en.wikipedia.org/wiki/Shannon%27s_source_coding_theorem
@@ -34,8 +34,10 @@ and always lands within one bit of the entropy. The converse half
 direction: the code lengths induce a sub-distribution qᵢ = 2^(-ℓᵢ)/Z, and then
 L·log 2 = H(p) + D_KL(p‖q) - log Z, where both correction terms have the right sign
 (D_KL ≥ 0 by the in-house Gibbs inequality, log Z ≤ 0 by Kraft). The proof reuses
-the project's existing Kraft inequality (KraftInequalityHolds) and the new discrete
-Gibbs (CrossEntropyKL.klDivD_nonneg) — the classical-Shannon middle threading
+the new discrete Gibbs (CrossEntropyKL.klDivD_nonneg); the Kraft budget
+(kraftAdmissible) restates, for finite alphabets, the same ∑2^(-ℓ) ≤ 1 condition
+as the project's existing KraftInequalityHolds (AlgorithmicProbability.lean) —
+defined fresh here, no code shared — the classical-Shannon middle threading
 It-from-Bit and the Solomonoff/Born-rule arc. It anchors §2 of "Compression Is
 Intelligence, Compiled". Genuine, sorry-free, axiom-clean; the headline theorems
 are assert_pure_kernel guarded.

@@ -44,10 +44,11 @@ solomonoff_dominance (the universal prior out-predicts every computable model),
 cited but not claimed as the slogan's proof. Grant himself hedges the slogan
 ("the safer claim is that the mathematics of compression is bizarrely relevant to
 AI"), and so do we. Scaling-approaches-the-entropy-floor is empiricallyCorrelated:
-Shannon's ~1 bit/char estimate (1950) and the modern empirics (Delétang 2023,
+Shannon's ~1 bit/char estimate (1951) and the modern empirics (Delétang 2023,
 Huang 2024), evidence not theorem. The optimal-compressor-is-ideal claim is a
-permanentGap, because the Kolmogorov-optimal compressor is uncomputable
-(K_not_computable). The ONLY non-tautological content is three PERMANENT honest-gap
+permanentGap, because the Kolmogorov-optimal compressor is classically
+uncomputable (in-house anchor K_not_computable proves the weaker fact that K is
+not a function of string length). The ONLY non-tautological content is three PERMANENT honest-gap
 sorrys — compression_is_not_understanding, optimal_compressor_unrealizable,
 loss_minimization_is_not_agency — tagged compression-intelligence /
 permanent-by-design / DO NOT DISCHARGE. Following the HonestGaps/ChiangTest idiom
@@ -138,8 +139,9 @@ inductive EntropyClaim
   /-- A prefix-free code of length `ℓᵢ` consumes `2^(-ℓᵢ)` of the code space; the
       allocations cannot overflow — Kraft–McMillan (video 08:03–09:59). -/
   | kraftBoundsCodeLengths
-  /-- Cross-entropy upper-bounds entropy, equality iff the model matches the
-      source — Gibbs (video 30:51 teaser; Part 2 substance). -/
+  /-- Cross-entropy upper-bounds entropy, with equality when the model matches
+      the source (converse classical, not formalized) — Gibbs (video 30:51
+      teaser; Part 2 substance). -/
   | crossEntropyUpperBoundsEntropy
   /-- The LLM pre-training objective IS cross-entropy / next-token NLL between the
       data distribution and the model (video 00:50–01:38). -/
@@ -268,28 +270,35 @@ theorem crossEntropyIsPretrainingLoss_exhibit :
     bizarrely relevant to artificial intelligence"). The closest GENUINE content
     behind the slogan is `solomonoff_dominance` (`AlgorithmicProbability.lean`): the
     universal prior out-predicts every computable model — the rigorous shadow of
-    "the best compressor is the best predictor". That theorem is cited, not claimed
-    as the slogan's proof. -/
+    "the best compressor is the best predictor". (Witness-depth note: in-house,
+    the dominance bound is the defining computability field `dominated_by_prior`
+    of `ComputableMeasure`, and `solomonoff_dominance` extracts it with the
+    explicit constant 2^{-k}; the lower-semicomputability hard part is
+    unformalized — see the field's docstring in `AlgorithmicProbability.lean`.)
+    That theorem is cited, not claimed as the slogan's proof. -/
 theorem compressionIsIntelligence_exhibit :
     classifyEntropyClaim .compressionIsIntelligence = .statedCorrespondence := rfl
 
 /-- **Claim 7 — the optimal compressor is the ideal → permanent gap.**
     Prediction and compression are equivalent, so "intelligence = optimal
     compression" names the Kolmogorov-optimal compressor. But that compressor is
-    UNCOMPUTABLE: `K_not_computable` (`KolmogorovComplexity.lean`) is the proven
-    math half. The gap is the thesis-level leap from "uncomputable optimum" to
+    classically UNCOMPUTABLE; the proven in-house math half, `K_not_computable`
+    (`KolmogorovComplexity.lean`), is the weaker fact that K is not even a
+    function of string length (full halting-reduction uncomputability
+    unformalized). The gap is the thesis-level leap from "uncomputable optimum" to
     "intelligence is approaching it" — recorded as the permanent sorry
     `optimal_compressor_unrealizable` below. -/
 theorem optimalCompressorIsIdeal_exhibit :
     classifyEntropyClaim .optimalCompressorIsIdeal = .permanentGap := rfl
 
 /-- **Claim 8 — scaling approaches the entropy floor → empirically correlated.**
-    Shannon estimated English at ~1 bit/char (1950, the Betty-guessing experiment);
+    Shannon estimated English at ~1 bit/char (1951, the Betty-guessing experiment);
     modern work shows LLMs are general-purpose compressors (Delétang et al. 2023,
     *Language Modeling Is Compression*) and that benchmark "intelligence" is roughly
     linear in compression ratio (Huang et al. 2024). This is evidence, sorted as
-    `empiricallyCorrelated` and pointed at a Validation Measurement, not asserted as
-    a theorem. -/
+    `empiricallyCorrelated`, not asserted as a theorem. A `Validation/` Measurement
+    comparing measured LLM bits-per-character against Shannon's ~1 bit/char entropy
+    estimate is a candidate future artifact — not yet built. -/
 theorem scalingApproachesEntropyFloor_exhibit :
     classifyEntropyClaim .scalingApproachesEntropyFloor = .empiricallyCorrelated := rfl
 
@@ -344,9 +353,11 @@ theorem compression_is_not_understanding :
 
     The shape: closure would exhibit an `attainsOptimum` predicate marking a
     "Kolmogorov-optimal" length assignment as realized by some ideal code while
-    failing of realizable ones. The proven math half is `K_not_computable`
-    (`KolmogorovComplexity.lean`): the Kolmogorov-optimal compressor is uncomputable,
-    so "intelligence = optimal compression" names an unreachable ideal. The sorry is
+    failing of realizable ones. The Kolmogorov-optimal compressor is classically
+    uncomputable; the proven in-house half, `K_not_computable`
+    (`KolmogorovComplexity.lean`), is the weaker fact that K is not a function of
+    string length. Either way,
+    "intelligence = optimal compression" names an unreachable ideal. The sorry is
     the thesis-level admission that the ideal is not attained by any realizable
     system, only approached.
 
@@ -357,7 +368,7 @@ theorem optimal_compressor_unrealizable :
         attainsOptimum ℓ_ideal ∧ ∃ ℓ_real : α → ℕ, ¬ attainsOptimum ℓ_real := by
   sorry
   -- HONEST_OPEN_GAP (compression-intelligence). Permanent sorry. Do not discharge.
-  -- K is uncomputable (K_not_computable); the optimal compressor is an unreachable ideal.
+  -- K is classically uncomputable (in-house: K_not_computable = not a function of length); the optimal compressor is an unreachable ideal.
 
 /-- **Gap 3 — loss minimization is not agency. PERMANENT honest-gap sorry.**
 
@@ -381,7 +392,7 @@ theorem loss_minimization_is_not_agency :
 /-- Aggregate: the three permanent admissions of this module, on record. -/
 def compressionPermanentGaps : List String :=
   [ "compression_is_not_understanding"   -- low cross-entropy ⇏ understanding
-  , "optimal_compressor_unrealizable"    -- K uncomputable ⇒ ideal unreachable
+  , "optimal_compressor_unrealizable"    -- K classically uncomputable ⇒ ideal unreachable
   , "loss_minimization_is_not_agency" ]  -- minimizing loss ⇏ agency
 
 /-! ## Inline tests (CLAUDE.md principle 6) -/

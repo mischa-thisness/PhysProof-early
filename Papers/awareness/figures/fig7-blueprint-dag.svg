@@ -20,16 +20,14 @@
   <rect width="900" height="520" fill="#fbf9f3"/>
 
   <text x="450" y="34" text-anchor="middle" class="ttl">Figure 7 &#160;·&#160; Blueprint Dependency Graph</text>
-  <text x="450" y="54" text-anchor="middle" class="sub">Numbered results of the paper. Colour: green = genuine Lean proof; gold = axiom-discharged; red-dashed = honest open sorry.</text>
+  <text x="450" y="54" text-anchor="middle" class="sub">Numbered results of the paper (v1.3, 2026-06-10). Colour: green = genuine Lean proof; red-dashed = open by design (intended witness).</text>
 
   <!-- Legend -->
   <g transform="translate(620,78)">
     <rect class="genuine" x="0" y="0" width="14" height="14" rx="2"/>
     <text x="20" y="12" class="nlbl">genuine</text>
-    <rect class="axdisch" x="80" y="0" width="14" height="14" rx="2"/>
-    <text x="100" y="12" class="nlbl">axiom-discharged</text>
-    <rect class="opensorry" x="200" y="0" width="14" height="14" rx="2"/>
-    <text x="220" y="12" class="nlbl">honest open</text>
+    <rect class="opensorry" x="80" y="0" width="14" height="14" rx="2"/>
+    <text x="100" y="12" class="nlbl">open by design</text>
   </g>
 
   <!-- Layer 1: Atomic conditions -->
@@ -59,15 +57,15 @@
   <text x="450" y="276" text-anchor="middle" class="nlbl">A1 ∧ A2 ∧ A3 ∧ A4</text>
 
   <!-- Layer 3: Satisfiability theorems -->
-  <rect class="axdisch" x="60" y="340" width="200" height="60" rx="4"/>
+  <rect class="genuine" x="60" y="340" width="200" height="60" rx="4"/>
   <text x="160" y="360" text-anchor="middle" class="nm">Thm. 5.2</text>
   <text x="160" y="376" text-anchor="middle" class="nlbl">PhysProof ⊨ A1 &#160;(It-from-Bit)</text>
-  <text x="160" y="390" text-anchor="middle" class="nlbl">ItFromBit.Compiler</text>
+  <text x="160" y="390" text-anchor="middle" class="nlbl">axiom retired s314</text>
 
-  <rect class="axdisch" x="280" y="340" width="200" height="60" rx="4"/>
+  <rect class="genuine" x="280" y="340" width="200" height="60" rx="4"/>
   <text x="380" y="360" text-anchor="middle" class="nm">Thm. 5.3</text>
   <text x="380" y="376" text-anchor="middle" class="nlbl">PhysProof ⊨ A2 &#160;(Landauer/Bekenstein)</text>
-  <text x="380" y="390" text-anchor="middle" class="nlbl">ConstructorTheory / Bekenstein</text>
+  <text x="380" y="390" text-anchor="middle" class="nlbl">axiom retired s340</text>
 
   <rect class="genuine" x="500" y="340" width="180" height="60" rx="4"/>
   <text x="590" y="360" text-anchor="middle" class="nm">Thm. 5.4</text>
@@ -77,13 +75,20 @@
   <rect class="genuine" x="700" y="340" width="160" height="60" rx="4"/>
   <text x="780" y="360" text-anchor="middle" class="nm">Thm. 5.5</text>
   <text x="780" y="376" text-anchor="middle" class="nlbl">PhysProof ⊨ A4</text>
-  <text x="780" y="390" text-anchor="middle" class="nlbl">98/100 validations</text>
+  <text x="780" y="390" text-anchor="middle" class="nlbl">197/199 validations (V2.1 pin)</text>
 
   <!-- Layer 4: Main result -->
-  <rect class="opensorry" x="270" y="430" width="360" height="58" rx="4"/>
+  <rect class="genuine" x="270" y="430" width="360" height="58" rx="4"/>
   <text x="450" y="450" text-anchor="middle" class="nm">Thm. 5.6 &#160;·&#160; PhysProof is AWARE</text>
-  <text x="450" y="468" text-anchor="middle" class="nlbl">conditional on Level-2 and Level-3 axiom retirements</text>
-  <text x="450" y="482" text-anchor="middle" class="nlbl">(honest_unconditional companion: Thm. 5.6′ — open)</text>
+  <text x="450" y="468" text-anchor="middle" class="nlbl">genuine since s340 (stub witness level)</text>
+  <text x="450" y="482" text-anchor="middle" class="nlbl">(5.6′ closed s258 at declared witness)</text>
+
+  <!-- Intended-witness gap (open by design) -->
+  <rect class="opensorry" x="652" y="430" width="218" height="58" rx="4"/>
+  <text x="761" y="450" text-anchor="middle" class="nm">intended-witness 5.6′</text>
+  <text x="761" y="468" text-anchor="middle" class="nlbl">open by design — future work</text>
+  <text x="761" y="482" text-anchor="middle" class="nlbl">docs/WITNESS-DEPTH.md</text>
+  <path class="edge" d="M 630 459 L 650 459" stroke-dasharray="3 2" marker-end="url(#ar7)"/>
 
   <!-- Edges: conditions to Def 4.2 -->
   <path class="edge" d="M 115 190 C 130 210 280 230 350 238" marker-end="url(#ar7)"/>

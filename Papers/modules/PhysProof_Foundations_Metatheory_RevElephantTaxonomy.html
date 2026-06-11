@@ -121,7 +121,7 @@ This is the function <code>classifyPhenomenon</code> of the Lean source.</div>
 
 <div class="thm-env thm-theorem">(Diagonalisation exhibit.) $\Phi(\mathtt{vacuous}) = \mathtt{diagonalisation}.$</div>
 
-<div class="thm-proof">By definition. The canonical exhibit is <code>honest_count_pipeline_live_axiom</code> in <code>Foundations/Awareness/PhysProof.lean</code>, the Searle-boundary axiom asserting that the classifier within which the axiom is a member is itself running. The axiom is self-referential in the Lawvere–Gödel sense: it cannot be retired without encoding the Python detector pipeline's operational semantics into the Lean kernel build, which would shift but not eliminate the diagonal. The $\mathtt{vacuous}$ bucket also covers exfalso-from-$\bot$ and $\top$-conclusion patterns; these are not Diagonalisation in the strict sense but are listed alongside the Searle boundary in the paper's §5 table as the same row.</div>
+<div class="thm-proof">By definition. The canonical exhibit is the Searle boundary documented on <code>honest_count_pipeline_live</code> in <code>Foundations/Awareness/PhysProof.lean</code> — formerly the axiom <code>honest_count_pipeline_live_axiom</code>, retired in session 340 to a stub-witness theorem. The engineering invariant asserts that the classifier within which the declaration is graded is itself running, and is self-referential in the Lawvere–Gödel sense: it survives as a permanent extra-Lean boundary — encoding the Python detector pipeline's operational semantics into the Lean kernel build would shift but not eliminate the diagonal. The $\mathtt{vacuous}$ bucket also covers exfalso-from-$\bot$ and $\top$-conclusion patterns; these are not Diagonalisation in the strict sense but are listed alongside the Searle boundary in the paper's §5 table as the same row.</div>
 
 <div class="thm-env thm-theorem">(Phantom exhibit.) $\Phi(\mathtt{unclassified}) = \mathtt{phantom}.$</div>
 
@@ -196,7 +196,7 @@ Since $\Phi$ is a surjective and injective map between finite types of the same 
 <li>S. Jaimungal, <em>The Reverse Elephant</em>, plenary lecture, 2026. Video: <code>https://www.youtube.com/watch?v=q2Zgp2EhSk8</code>.</li>
 <li>PhysProof project, <em>Session 247 honest-count framework</em>, <code>docs/WITNESS-DEPTH.md</code>.</li>
 <li>PhysProof project, <em>Session 270 scanner regression</em>, commit <code>d82afa12</code>, axiom-experiment coverage matrix audit.</li>
-<li>PhysProof project, <code>Foundations/Awareness/PhysProof.lean</code>, the Searle-boundary axiom <code>honest_count_pipeline_live_axiom</code>.</li>
+<li>PhysProof project, <code>Foundations/Awareness/PhysProof.lean</code>, the Searle boundary on <code>honest_count_pipeline_live</code> (former axiom <code>honest_count_pipeline_live_axiom</code>, retired s340).</li>
 <li>PhysProof project, <code>Analysis/SpectralGap/CorrelationDecay.lean</code>, the theorem <code>spectral_gap_implies_exponential_decay</code>.</li>
 <li>PhysProof project, <code>Targets/YangMillsMassGap.lean</code>, the conditional and unconditional Yang–Mills mass gap statements.</li>
 <li>PhysProof project, <code>Targets/GrandUnification.lean</code> and <code>Physics/GUT/*</code>, the SU(5), Spin(10), and Pati–Salam embedding capstones.</li>

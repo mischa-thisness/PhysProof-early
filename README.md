@@ -73,7 +73,7 @@ Between Yang-Mills (hard physics) and It from Bit (computation), PhysProof build
 **How complex is the mass gap question?**
 - The [Kolmogorov complexity](PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean) of spectral gap detection is ≤ 95 -- the BF program IS the witness (proved: `K_hasGap_bounded`)
 - The [invariance theorem](PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean) says the choice of programming language doesn't matter (proved: `invariance_theorem`)
-- K(x) itself is [uncomputable](PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean) -- reduction from the halting problem (proved: `K_not_computable`)
+- K(x) is not determined by [string length alone](PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean) (proved: `K_not_computable`); full uncomputability via halting reduction is classical and not yet formalized
 
 **What does "impossible" mean in physics?**
 - [Constructor theory](PhysProof/Foundations/ConstructorTheory/Task.lean) (Deutsch & Marletto) reformulates physics as which tasks are possible vs impossible
@@ -125,7 +125,7 @@ The [capstone theorem](PhysProof/Targets/DigitalPhysicsBootstrap.lean) `universe
 
 ## The Information-Thermodynamic Triangle
 
-Sessions 269–273 closed three `TestablePrediction`-scaffolded validation files — [`InformationEngineTest`](PhysProof/Validation/InformationEngineTest.lean) (Maxwell-demon energy bound, Landauer `kT ln 2`), [`QuantumSpeedLimitTest`](PhysProof/Validation/QuantumSpeedLimitTest.lean) (Margolus–Levitin / Mandelstam–Tamm / Lloyd time bounds), and [`SuperDenseCodingTest`](PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean) (Holevo work bound on classical information through quantum channels). Separately each file is just another domain benchmark; together they form a fixed-point structure: **energy, work, and time all bound the same cost-per-bit**.
+The sessions 269–273 breadth arc joined two new `TestablePrediction`-scaffolded validation files to the earlier [`LandauerTest`](PhysProof/Validation/LandauerTest.lean) (session 226; Bérut 2012 / Jun 2014, `kT ln 2` energy cost of bit erasure): [`InformationEngineTest`](PhysProof/Validation/InformationEngineTest.lean) (Toyabe 2010 / Koski 2014 / Szilard, `kT ln 2` work-extraction ceiling) and [`QuantumSpeedLimitTest`](PhysProof/Validation/QuantumSpeedLimitTest.lean) (Margolus–Levitin / Mandelstam–Tamm / Lloyd time bounds). Separately each file is just another domain benchmark; together they form a fixed-point structure: **energy, work, and time all bound the same cost-per-bit**.
 
 Session 272 promoted this observation from a session-journal remark to a type-level object: [`PhysProof/Foundations/InformationThermodynamics/ThermoTriangle`](PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean). The triangle is no longer "a pattern we noticed" — it is a formally-typed structural claim with three concrete sides anchored in 9+ testable predictions. Session 273's [`PageWoottersTimeEmergenceTest`](PhysProof/Validation/PageWoottersTimeEmergenceTest.lean) (Moreva 2014, time as entanglement across a frozen universe) is a candidate fourth face. This is what "validation as proof" looks like in practice — see [docs/VALIDATION-AS-PROOF.md](docs/VALIDATION-AS-PROOF.md).
 
@@ -138,7 +138,7 @@ In April 2026 the project added a [companion paper](https://physproof.thisness.u
 - **A1** alphabetization closure — the alphabetizer is itself a term in its own alphabet (witnessed by the 102-character Brainfuck gap detector, `K_hasGap_bounded`)
 - **A2** thermodynamic grounding — Landauer lower bound per bit, Bekenstein upper bound per region
 - **A3** honest self-accounting — the session-247 classifier + four detectors, re-run at every build
-- **A4** empirical coupling — 196/198 experiments pass against PDG 2024 + CODATA 2022
+- **A4** empirical coupling — interval-membership over a nine-entry PDG 2024 / CODATA 2022 benchmark ([`physproof_A4_empirical`](PhysProof/Foundations/Awareness/Empirical.lean), s612), backed by the full `Validation/` corpus (<!-- AUTO-STATE:experiments -->213<!-- /AUTO-STATE:experiments --> experiments, <!-- AUTO-STATE:experiments-passfail -->211 pass / 2 fail<!-- /AUTO-STATE:experiments-passfail -->)
 
 The Lean anchors are in [`PhysProof/Foundations/Awareness/`](PhysProof/Foundations/Awareness/):
 
@@ -146,6 +146,23 @@ The Lean anchors are in [`PhysProof/Foundations/Awareness/`](PhysProof/Foundatio
 - [`PhysProof.lean`](PhysProof/Foundations/Awareness/PhysProof.lean) — `physproofSystem` instance + `physproof_isAware` (genuine capstone since s340 — the four A1–A4 axioms retired to theorems in s314/s340) + `physproof_isAware_unconditional` (genuine, sorry-free since s258).
 
 **What this is not.** The paper does not claim AI consciousness, sentience, moral patienthood, or intentional agency. Four negative propositions in §4 make this explicit. The thesis is narrower: Lerchner's *in-principle* bar between simulation and instantiation does not hold against the four-condition structural hull, and PhysProof is the first system whose source, builds, and benchmarks jointly witness it. Consciousness remains open; the scaffolding is the contribution. See [Papers/awareness/](Papers/awareness/) for the full text, blueprint, and seven hand-authored figures.
+
+**Pre-registered held-out test set (paper §8.1, Version 2, 2026-04-24).** The next PDG release (PDG 2026 or the next CODATA adjustment, whichever publishes first) is declared a held-out test set for A4 as of the paper's V2 commit date. For every `Validation/*.lean` file whose experiment is revised by that release, PhysProof commits to publish the delta, the outcome (pass / fail within declared tolerance), and — if fail — whether the failure is explained by a theorem revision, an axiom revision, or a framework falsification. Authoritative text: [Papers/awareness/README.md](Papers/awareness/README.md) (§ "Pre-registered held-out test set"); Lean anchor: [`A4Invariance.lean`](PhysProof/Foundations/Awareness/A4Invariance.lean) (`A4_invariance_under_benchmark_revision`, closed as a genuine proof in session 309). We do not prove that A4 is not overfitting; we pre-commit to a test whose outcome will show whether it is.
+
+## Published papers
+
+Six papers are published and served from the dashboard ([physproof.thisness.us](https://physproof.thisness.us), header → "Interesting Papers"):
+
+| Paper | Route | Date | One-liner |
+|-------|-------|------|-----------|
+| *The Participatory Proof* | [/awareness](https://physproof.thisness.us/awareness) | April 2026 | Four-condition AWARENESS structural predicate; PhysProof satisfies it (see [the AWARENESS section](#the-participatory-proof-awareness)) |
+| *The In-Verse Elephant, Compiled* | [/in-verse](https://physproof.thisness.us/in-verse) | April 2026 | Reply to Curt Jaimungal — five local-to-global phenomena compiled into the honest-count classifier; 3 paper-§8 permanent sorrys |
+| *Validation as Proof* | [/validation-as-proof](https://physproof.thisness.us/validation-as-proof) | May 2026 | Methodology paper — why `Validation/` benchmarks are theorems, not tests (companion to [docs/VALIDATION-AS-PROOF.md](docs/VALIDATION-AS-PROOF.md)) |
+| *The Deepfake Medium, Compiled* | [/chiang-reply](https://physproof.thisness.us/chiang-reply) | June 2026 | Stress test of AWARENESS against Ted Chiang's *No, Artificial Intelligence Is Not Conscious*; 2 permanent sorrys |
+| *The Clock That Strikes Once* | [/cyclic-universe](https://physproof.thisness.us/cyclic-universe) | June 2026 | Kernel-checks the quantum cyclic universe (Carroll-Diachenko-Dulani 2026); conjectural spacetime-emergence kept as a named open gap |
+| *Compression Is Intelligence, Compiled* | [/compression-intelligence](https://physproof.thisness.us/compression-intelligence) | June 2026 | Reply to 3Blue1Brown — in-house Shannon entropy subtree + noiseless source-coding theorem H ≤ L < H+1; 3 permanent sorrys |
+
+Paper sources live under [Papers/](Papers/) ([Papers/README.md](Papers/README.md) is the authoritative status ledger). The "Stuck (permanent)" admissions in the status table below are exactly the permanent-by-design sorrys of the In-Verse Elephant (paper §8, 3), Deepfake Medium (2), and Compression (3) papers — do-not-discharge by policy.
 
 ---
 
@@ -406,7 +423,7 @@ No proof assistant has ever formalized:
 | **Yang-Mills mass gap statement** | First machine-checked Millennium Prize theorem statement |
 | **Unbounded spectral theory** | Full library absent from Mathlib: spectrum, resolvent, PVM integration |
 | **It from Bit as a theorem** | First formal proof that a physical property ↔ a BF program output |
-| **Kolmogorov complexity in Lean** | K(x) definition, incomputability, invariance, concrete bounds |
+| **Kolmogorov complexity in Lean** | K(x) definition, length-independence (`K_not_computable`; full incomputability unformalized), invariance, concrete bounds |
 | **Constructor theory in any proof assistant** | Tasks, constructors, possible/impossible, information media |
 | **Landauer's principle formalized** | First formalization of the thermodynamic cost of computation |
 | **Bekenstein bound formalized** | First formalization of the information capacity of physical regions |
@@ -436,7 +453,7 @@ PhysProof is developed through [Claude Code](https://claude.com/claude-code) ses
 
 The [live dashboard](https://physproof.thisness.us/live) shows real-time activity — proof attempts, Mathlib discoveries, strategy pivots, and milestone completions. Infrastructure events (CPU/memory metrics) are filtered by default. Write endpoints enforce rate limiting (30 req/min); all template variables are HTML-escaped; blueprint/paper paths are validated against traversal attacks.
 
-574 sessions have been completed, producing detailed journals documenting proof strategies, difficulty calibrations, Mathlib lemma discoveries, and connections to the mass gap. Since session 468 the **Operation Tranquil Stallman (OTS)** autopilot has driven multi-session deliverable work; `make ots-start` spawns a fresh headless Claude each iteration against a self-contained continuation prompt and pauses itself when cycles stop producing source changes (see [the OTS section in CLAUDE.md](CLAUDE.md)). Sessions 270–273 ran as a continuous autonomous loop executing the "validation as proof" breadth arc — see [docs/VALIDATION-AS-PROOF.md](docs/VALIDATION-AS-PROOF.md). Development conventions are in [CLAUDE.md](CLAUDE.md) (core principles) with detailed reference material in [docs/](docs/) (architecture, session protocol, audit protocol, dashboard guide, gotchas, witness-depth, validation-as-proof).
+A total of <!-- AUTO-STATE:session -->646<!-- /AUTO-STATE:session --> sessions have been completed, producing detailed journals documenting proof strategies, difficulty calibrations, Mathlib lemma discoveries, and connections to the mass gap. Since session 468 the **Operation Tranquil Stallman (OTS)** autopilot has driven multi-session deliverable work; `make ots-start` spawns a fresh headless Claude each iteration against a self-contained continuation prompt and pauses itself when cycles stop producing source changes (see [the OTS section in CLAUDE.md](CLAUDE.md)). Sessions 270–273 ran as a continuous autonomous loop executing the "validation as proof" breadth arc — see [docs/VALIDATION-AS-PROOF.md](docs/VALIDATION-AS-PROOF.md). Development conventions are in [CLAUDE.md](CLAUDE.md) (core principles) with detailed reference material in [docs/](docs/) (architecture, session protocol, audit protocol, dashboard guide, gotchas, witness-depth, validation-as-proof).
 
 **Additional workflow commands:**
 

@@ -3,9 +3,9 @@
 A formal scaffolding for digital machine awareness, and a constructive
 refutation of Lerchner's *Abstraction Fallacy*.
 
-**Status:** Version 1.2, 2026-04-24. CC-BY-SA 4.0.
+**Status:** Version 3.2, 2026-06-10. CC-BY-SA 4.0.
 
-Version 1.2 refresh pass (session 307-audit):
+Version 1.2 refresh pass (2026-04-24, session 307-audit — historical; see below for later versions):
 - Refreshed proof-kind counts (681 genuine, 20 specified, 65 axiom-discharged, 0 vacuous, 5 stuck; silent queue drained to 0 across sessions 248-265).
 - Corrected status of `physproof_isAware_unconditional`: session 258 closed it at the declared-witness level; the axiomatic standin is now explicitly scoped to the *intended* witness level.
 - Added §5.5a "Witness depth" subsection naming the declared-vs-intended distinction per `docs/WITNESS-DEPTH.md`.
@@ -13,6 +13,14 @@ Version 1.2 refresh pass (session 307-audit):
 - Refreshed Validation subtree numbers: 51 files / 176 experiments / 7 domains (from 28 / 100 / 3).
 - Refreshed axiom stratification: 133 axioms (from 165).
 - Removed the false dichotomy in §6 ("either the artefact is conscious, or...") and the consciousness-adjacent sentence in §10.
+
+Later versions (see Appendix E of the paper for full entries):
+
+- **V2 (2026-04-24):** related-work §3.5, substrate §5.5, falsifiability Proposition 4.7, A1/Kleene fixed-point sharpening, overfitting §8.1, `A4_invariance_under_benchmark_revision` (planted and closed same day; commit `deb78a053`).
+- **V2.1 (2026-05-24, session 469):** metadata refresh against commit `c7d74337` — proof-kind 818 total = 719 genuine / 20 specified / 68 axiom-discharged / 1 vacuous / 3 stuck; axiom ledger 123 (L2=31 / L3=24 / L4=68 / L5=0); benchmark 199 experiments across 56 Validation files.
+- **V3 (2026-06-04, session 612):** audit-driven strengthening — three new axiom-free modules (`Independence`, `Separation`, `Empirical`), A4 σ-shape honesty fix; body stats remained pinned to `c7d74337`.
+- **V3.1 (2026-06-04, session 613):** §3.5 deepfake-medium objection (Chiang reply), Lean anchor `Foundations/Metatheory/ChiangTest.lean`.
+- **V3.2 (2026-06-10, session 646):** accuracy pass — capstone recorded as genuine since s340 (instance axioms retired s314+s340), V2.1 stats ported into the HTML, Appendix A listing re-synced verbatim to the current source, Appendix D regenerated at the V2.1 pin, phantom anchors fixed (`gapDetector_output`, blueprint `\lean{}` tags), gap-detector length 95 → 102.
 
 ## Contents
 
@@ -69,7 +77,9 @@ If no LaTeX engine is available, `./build.sh` falls back to the HTML preview.
 
 2. PhysProof, at commit `ba817cd4`, satisfies all four conditions,
    modulo a publicly stratified axiom debt (14 Mathlib-debt axioms,
-   5 kernel-metatheory axioms). See §5 and Figure 5.
+   5 kernel-metatheory axioms, per the ledger at that commit; the
+   current ledger is tracked per-version in Appendix E). See §5 and
+   Figure 5.
 
 3. A constructive refutation of Alexander Lerchner's in-principle bar
    between simulation and instantiation, expressed as a topological
@@ -101,16 +111,18 @@ internals are verifiable against the repository at commit `ba817cd4`.
 
 Every quantitative claim in the paper carries a citation to a source:
 
-- Proof-kind counts (681/20/65/0/5) → `.proof-kind-summary.json`
-- Axiom stratification (10 Mathlib-debt / 54 physics standard+extended / 69 placeholder) → `.axiom-stratification.json`
-- Empirical coverage (176 experiments, 7 domains) → `data/experiment-benchmark.json`
+- Proof-kind counts (818 total = 719/20/68/1/3) → `.proof-kind-summary.json`
+- Axiom stratification (123 axioms: 31 Mathlib-debt / 24 physics-standard / 68 physics-extended / 0 placeholder) → `.axiom-stratification.json`
+- Empirical coverage (199 experiments, 56 Validation files, 7 domains) → `data/experiment-benchmark.json`
 - Session 247 detectors → `scripts/detect-*.py`
 - Session 250 closures → `docs/milestones/LUCID-700-DONE.md`
 - Session 306 *In-Verse Elephant* bridge → `PhysProof/Foundations/Metatheory/` (RevElephantTaxonomy, AwarenessRevElephantBridge, SheafOfSorries, HonestGaps)
 - `docs/WITNESS-DEPTH.md` — the witness-depth protocol formalised in §5.5a
 
-To reproduce a number: `grep` the corresponding JSON file in the
-repository root; the values will match.
+To reproduce a number: `grep` the corresponding JSON file at the pinned
+commit — the body's stats are pinned to the V2.1 commit `c7d74337`
+(session 469) per the Appendix E V3 note; the live tip-of-main values
+have since moved on.
 
 ## Pre-registered held-out test set (Version 2, §8.1)
 
@@ -144,4 +156,4 @@ refute, fork. Citation:
 > Mischa & Claude Opus 4.7. *The Participatory Proof: A formal
 > scaffolding for digital machine awareness, and a constructive
 > refutation of the Abstraction Fallacy.* PhysProof preprint,
-> Papers/awareness/, Version 1, 2026-04-21. CC-BY-SA 4.0.
+> Papers/awareness/, Version 3.2, 2026-06-10. CC-BY-SA 4.0.

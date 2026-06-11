@@ -19,7 +19,7 @@
   <rect width="900" height="560" fill="#fbf9f3"/>
 
   <text x="450" y="34" text-anchor="middle" class="ttl">Figure 5 &#160;·&#160; The Axiom Stratification</text>
-  <text x="450" y="54" text-anchor="middle" class="sub">133 project axioms classified by epistemic level; each level names a different kind of trust.</text>
+  <text x="450" y="54" text-anchor="middle" class="sub">123 project axioms (V2.1 pin, session 469) classified by epistemic level; each level names a different kind of trust.</text>
 
   <!-- Level 0 Kernel -->
   <rect x="60" y="86" width="780" height="76" fill="url(#lv0)" stroke="#1a1a1a" stroke-width="1" rx="3"/>
@@ -37,23 +37,23 @@
 
   <!-- Level 2 Mathlib Debt -->
   <rect x="60" y="258" width="780" height="124" fill="url(#lv2)" stroke="#1a1a1a" stroke-width="1" rx="3"/>
-  <text x="80" y="280" class="lvlTtl">Level 2 &#160;·&#160; Mathlib Debt</text>
-  <text x="80" y="298" class="sub" fill="#f5ecd1" font-size="11">Named theorems in the literature; retire when Mathlib adds the infrastructure.</text>
+  <text x="80" y="280" class="lvlTtl">Level 2 &#160;·&#160; Mathlib Debt / In-House Build Queue</text>
+  <text x="80" y="298" class="sub" fill="#f5ecd1" font-size="11">Named theorems in the literature; built in-house per the s397 Yang-Mills construction charter.</text>
   <text x="80" y="320" class="mono" fill="#f5ecd1">hermitian_eigenvalues₀_continuous &#160;(Weyl perturbation)</text>
   <text x="80" y="336" class="mono" fill="#f5ecd1">stones_theorem_bijection_nontrivial_axiom &#160;(Stone 1932)</text>
   <text x="80" y="352" class="mono" fill="#f5ecd1">SymmetricPower_innerProductSpace &#160;(unblocks ~30 FockSpace sorrys)</text>
   <text x="80" y="368" class="mono" fill="#f5ecd1">weighted_stepFun_L2_convergence &#160;(Lebesgue DCT over PVM; Reed-Simon VIII.2)</text>
-  <text x="810" y="310" text-anchor="end" class="lvlCt">10</text>
+  <text x="810" y="310" text-anchor="end" class="lvlCt">31</text>
 
   <!-- Level 3 Physics Standard -->
   <rect x="60" y="392" width="780" height="118" fill="url(#lv3)" stroke="#1a1a1a" stroke-width="1" rx="3"/>
   <text x="80" y="414" class="lvlTtl">Level 3 &#160;·&#160; Physics Standard (Wightman, OS, Glimm-Jaffe, Cubitt-PG-W, Berry-Keating, …)</text>
-  <text x="80" y="432" class="sub" fill="#fff0ea" font-size="11">Each cites the specific physics-literature theorem it stands in for.</text>
+  <text x="80" y="432" class="sub" fill="#fff0ea" font-size="11">Each cites the specific physics-literature theorem it stands in for (24 physics-standard + 68 physics-extended at the V2.1 pin).</text>
   <text x="80" y="452" class="mono" fill="#fff0ea">constructive_yang_mills_existence_axiom &#160;(Glimm-Jaffe / Balaban / MRS) &#160;— the Clay Millennium itself.</text>
   <text x="80" y="468" class="mono" fill="#fff0ea">os_reconstruction_with_mass_gap_axiom &#160;(Osterwalder-Schrader 1975)</text>
   <text x="80" y="484" class="mono" fill="#fff0ea">jost_cpt_theorem &#160;(Bargmann-Hall-Wightman; Jost 1957)</text>
   <text x="80" y="500" class="mono" fill="#fff0ea">berry_keating_operator_existence_axiom &#160;(Berry-Keating 1999)</text>
-  <text x="810" y="444" text-anchor="end" class="lvlCt">~120</text>
+  <text x="810" y="444" text-anchor="end" class="lvlCt">92</text>
 
   <!-- Footer -->
   <text x="450" y="534" text-anchor="middle" class="caption">Each axiom carries a docstring citation and a named retirement path. The axiom inventory is a debt schedule, not a hole.</text>

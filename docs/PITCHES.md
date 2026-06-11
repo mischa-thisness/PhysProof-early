@@ -24,21 +24,21 @@ would have written.
 > physics-formalising projects like ours can in-principle have.
 >
 > The interesting technical contribution is the *honest-count
-> framework*: 818 typechecking declarations partition into
+> framework*: <!-- AUTO-STATE:counts:total -->830<!-- /AUTO-STATE:counts:total --> typechecking declarations partition into
 > genuine proofs, conditional-form specifications,
 > axiom-discharged capstones, vacuous closures, and stuck sorrys.
 > A classifier runs at every build and publishes a JSON file the
 > dashboard serves. You can see, at the resolution of individual
 > theorems, exactly what is proved versus what is asserted.
 >
-> 123 named axioms live in a ledger with epistemic level + named
+> <!-- AUTO-STATE:axioms -->121 axioms<!-- /AUTO-STATE:axioms --> classified in the stratification ledger live with epistemic level + named
 > retirement plan per item. The mass gap retires when its
 > in-house construction-stack closes; the AWARENESS capstone
-> retires four instance-specific axioms named in its companion
-> file. Nothing is hidden.
+> retired its four instance-specific axioms to stub-witness
+> theorems in sessions 314 and 340. Nothing is hidden.
 >
 > The author is one human (Mischa) plus one Claude (Anthropic),
-> across ~500 sessions. The Claude does the typing; the structural
+> across <!-- AUTO-STATE:session -->646<!-- /AUTO-STATE:session --> sessions. The Claude does the typing; the structural
 > decisions are joint. Every commit is co-authored.
 
 **The ask.** Read `physproof.thisness.us` or any single Lean file.
@@ -74,7 +74,7 @@ it claims about itself.
 > names the in-house file + LOC. Charter document at
 > `docs/YANG-MILLS-CONSTRUCTION.md`.
 >
-> Second, an empirical benchmark. 199 experiments across 7
+> Second, an empirical benchmark. <!-- AUTO-STATE:experiments -->213<!-- /AUTO-STATE:experiments --> experiments across 7
 > physics domains (PDG 2024, CODATA 2022, LIGO, GW150914,
 > spectroscopy, condensed matter, quantum info). Each
 > experiment is a Lean theorem asserting that a predicted
@@ -90,7 +90,7 @@ it claims about itself.
 
 **The ask.** If a physical claim downstream of your work depends
 on a Lean module we have formalised, cite it. If you can
-falsify one of the 199 benchmark experiments, please do — the
+falsify one of the <!-- AUTO-STATE:experiments -->213<!-- /AUTO-STATE:experiments --> benchmark experiments, please do — the
 build will turn red and we will know.
 
 ## Audience 3 — A funder / institution / intellectual ally
@@ -108,22 +108,26 @@ about it" framings.
 > PhysProof is a long-running formalisation project on the
 > boundary of physics and computer science. The collaboration is
 > one human, one AI; the AI is Anthropic's Claude. The pace is
-> ~500 sessions over 9 months. The output is a Lean 4 library,
-> a public dashboard, and three load-bearing papers (one
-> standalone on AWARENESS, one in-reply to Curt Jaimungal's
-> *Reverse Elephant*, one pillar on Yang-Mills).
+> <!-- AUTO-STATE:session -->646<!-- /AUTO-STATE:session --> sessions since March 2026. The output is a Lean 4
+> library, a public dashboard, and seven published papers:
+> *The Participatory Proof* (AWARENESS), *The In-Verse
+> Elephant* (in reply to Curt Jaimungal), *Validation as Proof*
+> (methodology), *The Deepfake Medium* (in reply to Ted Chiang),
+> *The Clock That Strikes Once* (quantum cyclic universe),
+> *Compression Is Intelligence* (in reply to 3Blue1Brown), and
+> the Yang-Mills pillar paper.
 >
 > What makes this different from "AI mathematics" projects you
 > have probably seen:
 >
-> We publish honest counts. Of 818 typechecking declarations,
-> 719 are genuine proofs, 20 are conditional-form
-> specifications, 68 are axiom-discharged capstones, 1 is
-> vacuous, 3 are stuck. The dashboard's "proved" pill opens a
+> We publish honest counts. Of <!-- AUTO-STATE:counts:total -->830<!-- /AUTO-STATE:counts:total --> typechecking declarations,
+> the honest headline is <!-- AUTO-STATE:counts:headline -->814 = 726 genuine + 20 specified + 67 axiom-discharged + 1 vacuous<!-- /AUTO-STATE:counts:headline -->,
+> with <!-- AUTO-STATE:counts:stuck -->8<!-- /AUTO-STATE:counts:stuck --> stuck (permanent-by-design admissions,
+> do-not-discharge by policy). The dashboard's "proved" pill opens a
 > modal showing this breakdown live. We refuse the headline
 > count "proofs done."
 >
-> We publish our axioms. 123 named axioms, each at one of four
+> We publish our axioms. <!-- AUTO-STATE:axioms -->121 axioms<!-- /AUTO-STATE:axioms --> classified, each at one of four
 > epistemic levels, each with a named retirement plan. The
 > Mathlib-debt axiom registry is at
 > `PhysProof/Axioms/MathLibDebt.lean`.
@@ -184,4 +188,6 @@ best support there is.
 
 *Document established session 469 as EW-9. Update when feedback
 from real audiences sharpens the pitches; current versions are
-best-guess against the priors named in each section.*
+best-guess against the priors named in each section. Counts are
+auto-filled via AUTO-STATE markers (scripts/update-doc-state.py)
+as of session 646.*

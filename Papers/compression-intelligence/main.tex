@@ -51,7 +51,8 @@ indistinguishable from random noise, so a message a perfect scheme encodes in $n
 bits had probability $2^{-n}$; taking $-\log_2$ gives the bits it deserves,
 $-\log_2 p$. The average is the entropy $H$, and ``no code beats $H$ while some
 code gets within one bit'' is the noiseless coding theorem. PhysProof had a
-Brainfuck gap-detector, a proof that Kolmogorov complexity is uncomputable, the
+Brainfuck gap-detector, a proof that Kolmogorov complexity is not a function of
+string length (full uncomputability is classical, not yet formalized), the
 Solomonoff prior, and an already-proven Kraft inequality --- but no classical
 Shannon entropy at all. The video named a hole in the library shaped like its own
 lesson; the bulk of this paper is the mathematics that fills it, and then an honest
@@ -100,8 +101,9 @@ is measure-theoretic; the finite form here is built fresh on $\log x\le x-1$.
 \end{definition}
 \begin{theorem}[Gibbs and the decomposition]
 \code{klDivD\_nonneg}: $\KL\ge 0$. \code{crossEntropy\_eq\_H\_add\_kl}:
-$H(p,q)=H(p)+\KL(p\Vert q)$. \code{gibbs\_inequality}: $H(p)\le H(p,q)$, equality
-iff $q=p$.
+$H(p,q)=H(p)+\KL(p\Vert q)$. \code{gibbs\_inequality}: $H(p)\le H(p,q)$, with equality when $q=p$
+(\code{crossEntropy\_self}); the converse direction is classical, not formalized
+in-house.
 \end{theorem}
 A model minimising next-token cross-entropy is minimising $\KL(p\Vert q)$ with an
 irreducible floor at $H(p)$. The identity is a theorem; ``and that is how you build
@@ -116,9 +118,13 @@ five dispositions. The classifier is a \emph{tautology of construction}; the
 content is the citations, four of which are real theorems restated as examples.
 Distribution: \textbf{4 proven $\cdot$ 1 identity-plus-model $\cdot$ 1 stated
 correspondence $\cdot$ 1 empirical $\cdot$ 1 permanent gap}. The deepest honest
-statement underneath the slogan is Solomonoff dominance (already proven): the
-universal prior out-predicts every computable model --- the rigorous shadow of
-``the best compressor is the best predictor,'' but not the slogan.
+statement underneath the slogan is Solomonoff dominance (proven in house at its
+declared witness level: \code{ComputableMeasure} \emph{defines} computability by
+the \code{dominated\_by\_prior} field, and \code{solomonoff\_dominance} extracts
+it with the explicit constant $c=2^{-|p_\mu|}$; the lower-semicomputability hard
+part is unformalized, as the field's docstring states): the universal prior
+out-predicts every computable model --- the rigorous shadow of ``the best
+compressor is the best predictor,'' but not the slogan.
 
 \section{The three things this does not prove}
 Three permanent \code{sorry}s (typed, not \code{axiom}; non-vacuous, surviving the
@@ -130,8 +136,10 @@ the \code{sorry} marks the intended claim open.
 accuracy, not semantic grounding. \textbf{Do not discharge.}
 \end{proposition}
 \begin{proposition}[The optimal compressor is unrealizable]
-\code{optimal\_compressor\_unrealizable}. $K$ is uncomputable (\code{K\_not\_computable}),
-so ``intelligence = optimal compression'' names an unreachable ideal.
+\code{optimal\_compressor\_unrealizable}. $K$ is classically uncomputable; the
+in-house anchor \code{K\_not\_computable} proves the weaker fact that $K$ is not a
+function of string length. Either way, ``intelligence = optimal compression''
+names an unreachable ideal.
 \textbf{Do not discharge.}
 \end{proposition}
 \begin{proposition}[Loss-minimization is not agency]

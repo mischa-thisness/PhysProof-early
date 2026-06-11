@@ -4,11 +4,17 @@ A technical reply to Curt Jaimungal's *The Reverse Elephant* plenary (Mind at
 Large, 15 April 2026), reading his four-phenomenon taxonomy of local-to-global
 failure against PhysProof's session-247 honest-count framework.
 
-**Status:** Version 1.1, 2026-04-24. CC-BY-SA 4.0.
-Version 1.1 delta: Lean anchors for §4–§6 and §8 landed in
-`PhysProof/Foundations/Metatheory/` (four new modules); counts
-regenerated against current tip of `main` (771 declarations,
-681 / 20 / 65 / 0 / 5; 133 axiom ledger).
+**Status:** Version 1.2, 2026-05-24. CC-BY-SA 4.0.
+Version 1.2 delta: stats refreshed against PhysProof tip-of-`main`
+(`c7d74337`, session 469): 818 declarations, 719 / 20 / 68 / 1 / 3;
+123 axiom ledger; 199 benchmark experiments. The two Mathlib-blocked
+`FockSpace.lean` stuck entries flagged in V1.1 closed at sessions
+328–329; all three remaining stuck entries are the paper's own §8
+admissions. (V1.1, 2026-04-24, landed the four Lean-anchor modules
+under `PhysProof/Foundations/Metatheory/`.) A V1.2.1 erratum pass
+(2026-06-10, session 646) corrected residual stale citations on both
+editions — see the Revision history (Appendix E) in `main.tex` /
+`index.html`.
 
 ## Contents
 
@@ -18,6 +24,9 @@ regenerated against current tip of `main` (771 declarations,
 | `refs.bib` | BibTeX database. |
 | `Makefile` | Build orchestration. |
 | `build.sh` | One-shot builder with engine auto-detection. |
+| `index.html` | Published HTML surface (served at physproof.thisness.us/in-verse). |
+| `figures/` | Two hand-authored SVG figures (fig1 correspondence, fig2 closures; EW-4). |
+| `REVIEW-gemini-2026-05-26.md` | External review notes (2026-05-26). |
 
 ## Reading the paper
 
@@ -76,15 +85,18 @@ at the commit tip of `main` at publication.
 
 Every quantitative claim in the paper carries a citation. Examples:
 
-- Bucket counts (681/20/65/0/5) → `.proof-kind-summary.json`
-- Benchmark agreement rate (174/176) → `data/experiment-benchmark.json`
-- Axiom ledger (133 entries across 4 levels) → `.axiom-stratification.json`
+- Bucket counts (V1.2: 719/20/68/1/3) → `.proof-kind-summary.json`
+- Benchmark count (V1.2: 199 experiments) → `data/experiment-benchmark.json`
+- Axiom ledger (V1.2: 123 entries across 4 levels) → `.axiom-stratification.json`
 - Session-270 scanner fix (71.1% → 33.6%; current 32.3%) → commit `d82afa12` and `.axiom-dependency-matrix.json`
 - Silent-findings count (60 → 0) → sessions 247–265 journal arc
 - Version 1.1 Lean anchors → `PhysProof/Foundations/Metatheory/{RevElephantTaxonomy,AwarenessRevElephantBridge,SheafOfSorries,HonestGaps}.lean`
 
-To reproduce a number: `grep` the corresponding JSON file in the
-repository root; the values will match.
+To reproduce a number: check out the commit pinned for the relevant
+version in the Revision history (Appendix E of `main.tex` — V1.2 is
+pinned to `c7d74337`) and `grep` the corresponding JSON file in the
+repository root. Values at the current tip of `main` will have moved
+forward (the counts grow every session).
 
 ## License
 
@@ -94,4 +106,4 @@ fork. Citation:
 > Mischa & Claude Opus 4.7. *The In-Verse Elephant, Compiled:
 > Local-to-global failure as a machine-checkable taxonomy, read through a
 > Lean library of physics.* PhysProof preprint, Papers/in-verse-elephant/,
-> Version 1.1, 2026-04-24. CC-BY-SA 4.0.
+> Version 1.2, 2026-05-24. CC-BY-SA 4.0.

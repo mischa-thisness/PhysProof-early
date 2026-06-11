@@ -7,7 +7,7 @@ blocks: awareness_capstone
 blockedBy:
 desc: Four-condition operational definition of AWARENESS (Papers/awareness/, §4). Strictly weaker than phenomenal consciousness. A1 alphabetization closure · A2 thermodynamic grounding · A3 honest self-accounting · A4 empirical coupling.
 relevance: Formal anchor for "The Participatory Proof" (paper April 2026). Gives Lean signatures for the paper's numbered definitions 4.1 and 4.2, so claims about AWARENESS are machine-checkable rather than prose-only.
-diffRationale: Structure + four Prop predicates + conjunction. Zero sorrys on the definitional layer. Instances and axiom-discharged capstones live in PhysProof.lean.
+diffRationale: Structure + four Prop predicates + conjunction. Zero sorrys on the definitional layer. Instances and the genuine capstone (instance-axioms retired s314+s340) live in PhysProof.lean.
 ref: Mischa & Claude Opus 4.7, "The Participatory Proof", Papers/awareness/ (2026-04-21); Lerchner, "The Abstraction Fallacy" (March 2026)
 url: https://physproof.thisness.us/awareness
 links:
@@ -17,7 +17,7 @@ links:
 -/
 
 /- NARRATIVE
-This file gives a precise, machine-checkable meaning to a deliberately modest notion of machine "awareness" — not consciousness or sentience, but a structural property a system either has or lacks — anchoring the paper The Participatory Proof and answering Lerchner's Abstraction Fallacy. It is purely definitional: it introduces supporting structures (PhysicalSystem, DiscreteAlphabet, Alphabetizer, the five-bucket ProofKind taxonomy with its HonestClassifier, BenchmarkExperiment, EmpiricalBenchmark) and bundles them into Definition 4.1, the PhysicalAwareSystem 5-tuple. On that structure it states four predicates: A1 AlphabetizationClosure (the alphabetizer f admits a code that its own universal interpreter reproduces, dissolving the external-mapmaker requirement), A2 ThermodynamicGrounding (strictly positive temperature, the minimal Landauer-bound positivity), A3 HonestlyClassifies (the classifier yields at least one genuine verdict, a non-vacuity condition), and A4 EmpiricallyAnchored ε (every benchmark prediction lies within ε times its error bound). Definition 4.2, IsAware ε, is their conjunction. The empirical contact is real but indirect: A4 couples the predicate to external ground truth such as PDG measurements, so the definition is falsifiable rather than self-certifying. Formalization status: this module is definitions only, with zero proof-term sorrys and zero axiom declarations — the two "sorry" tokens present occur inside docstrings describing the companion PhysProof.lean. No instance is claimed here; concrete satisfaction, axiom discharge, and the honest _unconditional companion live in PhysProof.lean.
+This file gives a precise, machine-checkable meaning to a deliberately modest notion of machine "awareness" — not consciousness or sentience, but a structural property a system either has or lacks — anchoring the paper The Participatory Proof and answering Lerchner's Abstraction Fallacy. It is purely definitional: it introduces supporting structures (PhysicalSystem, DiscreteAlphabet, Alphabetizer, the five-bucket ProofKind taxonomy with its HonestClassifier, BenchmarkExperiment, EmpiricalBenchmark) and bundles them into Definition 4.1, the PhysicalAwareSystem 5-tuple. On that structure it states four predicates: A1 AlphabetizationClosure (the alphabetizer f admits a code that its own universal interpreter reproduces, dissolving the external-mapmaker requirement), A2 ThermodynamicGrounding (strictly positive temperature, the minimal Landauer-bound positivity), A3 HonestlyClassifies (the classifier yields at least one genuine verdict, a non-vacuity condition), and A4 EmpiricallyAnchored ε (every benchmark prediction lies within ε times its error bound). Definition 4.2, IsAware ε, is their conjunction. The empirical contact is real but indirect: A4 couples the predicate to external ground truth such as PDG measurements, so the definition is falsifiable rather than self-certifying. Formalization status: this module is definitions only, with zero proof-term sorrys and zero axiom declarations — any "sorry" tokens present occur only inside prose, not proof terms. No instance is claimed here; concrete satisfaction and the honest _unconditional companion live in PhysProof.lean (genuine capstone since s340).
 -/
 
 import Mathlib.Data.Real.Basic
@@ -36,9 +36,9 @@ structure, four propositions `A1–A4`, and their conjunction `IsAware`.
 
 **What this module does _not_ provide.** Any claim that a concrete system
 satisfies the predicate. That lives in the companion module `PhysProof.lean`
-and is — per project convention — expressed as a conditional theorem
-(axiom-discharged against four named side-axioms) plus an honest
-`*_unconditional` companion with a `sorry` body.
+and is — since sessions 314/340 — expressed as four stub-witness theorems
+(the former side-axioms, retired) conjoined into a genuine capstone, plus a
+sorry-free `*_unconditional` companion (closed session 258).
 
 **AWARENESS is not consciousness.** The structure is deliberately weaker
 than phenomenal experience: satisfaction of A1–A4 does not entail sentience,
@@ -160,8 +160,10 @@ def AlphabetizationClosure : Prop :=
     lower bound on every irreversible symbol transition, and (ii) the
     Bekenstein upper bound on the information capacity of any bounded
     region. Both are physics-standard axioms; we encode the minimal
-    positivity requirement here and leave the two bounds as named axioms
-    to be discharged per instance. See `PhysProof.lean` for the instance. -/
+    positivity requirement here; the instance witness is the theorem
+    `landauer_bekenstein_grounding` in `PhysProof.lean` (former axiom,
+    retired s340), with the full bounds preserved in
+    `Physics/Quantum/BekensteinBound.lean` and `Validation/LandauerTest.lean`. -/
 def ThermodynamicGrounding : Prop :=
   0 < S.P.temperature
 
@@ -176,8 +178,11 @@ def ThermodynamicGrounding : Prop :=
     The decidability-on-the-`.genuine`-fibre property is already structural
     (it is a field of `HonestClassifier`). The engineering invariant —
     that the classifier is re-run and published at every build — cannot be
-    encoded as a Lean predicate and is witnessed externally by
-    `honest_count_pipeline_live_axiom` in the concrete PhysProof instance. -/
+    encoded as a Lean predicate and was asserted by
+    `honest_count_pipeline_live_axiom` in the concrete PhysProof instance
+    until its session-340 retirement to the stub-witness theorem
+    `honest_count_pipeline_live`; it survives as an extra-Lean engineering
+    invariant. -/
 def HonestlyClassifies : Prop :=
   ∃ d : List S.A.sym, S.classifier.classify d = ProofKind.genuine
 

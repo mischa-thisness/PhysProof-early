@@ -32,7 +32,7 @@ against 4 instance-axioms (1 retired session 314).
 
 **Open work — 3 axioms**:
 - `landauer_bekenstein_grounding_axiom` — retire via Mathlib physics + `Validation/BekensteinBound.lean` wrapper. Bekenstein 1981 + `Mathlib.Analysis.SpecialFunctions.Log`. **3 sessions.**
-- `honest_count_pipeline_live_axiom` — Searle-style boundary; classify `permanent-by-design` with paper §6 addendum. **1 session.**
+- `honest_count_pipeline_live_axiom` — **RETIRED s340** (stub-witness theorem `honest_count_pipeline_live`; Searle boundary documented, not axiomatized).
 - `pdg_codata_benchmark_axiom` — discharge mechanically via `Validation/ParticleZooTest.lean` + `Validation/FundamentalConstantsTest.lean`. **3 sessions.**
 
 **Exit criterion**: all 3 in-scope axioms either retired (level ≤4 with named referent) or tagged `permanent-by-design`.

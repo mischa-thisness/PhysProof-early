@@ -4,7 +4,7 @@ A technical reply to Ted Chiang's *No, Artificial Intelligence Is Not Conscious*
 (The Atlantic, 3 June 2026), running the essay as an adversary against PhysProof's
 four-condition AWARENESS predicate and reporting, by line number, where it lands.
 
-**Status:** Version 1, 2026-06-04. CC-BY-SA 4.0.
+**Status:** Version 1.2, 2026-06-10. CC-BY-SA 4.0.
 Single Lean anchor:
 `PhysProof/Foundations/Metatheory/ChiangTest.lean` (zero axioms; two
 permanent `sorry`s by design).
@@ -56,6 +56,17 @@ is available, `build.sh` falls back to printing the section outline.
    voice (C4) is *not* closed; no condition among A1–A4 adjudicates the sincerity
    of voice. Recorded as the permanent `sorry` `first_person_voice_tension`.
 
+5. **Convergence with the science of consciousness (§9, added in V1.1, same day).** Six
+   theories of consciousness (IIT 4.0, global workspace, higher-order theories, attention
+   schema, predictive processing / free-energy, life–mind/autopoiesis) read as co-adversaries
+   alongside Chiang: every theory that yields a verdict on a transformer says "likely not" or
+   "indeterminate"; every AWARENESS condition sits on the structural side of the hard
+   problem's structure-and-dynamics line; the structure-to-phenomenality crossing needs an
+   assumed bridging axiom whose honest Lean idiom is a permanent `sorry`. No new Lean — the
+   load-bearing half is already anchored by `isAware_underdetermines_valence`
+   (`Separation.lean`) and this module's two permanent gaps; the 4/2/1/1 distribution is
+   unchanged.
+
 ## What the paper does not claim
 
 1. That any AI is conscious, sentient, or a moral patient. It takes no such
@@ -97,4 +108,4 @@ Citation:
 
 > Mischa & Claude Opus 4.8. *The Deepfake Medium, Compiled: Ted Chiang's
 > consciousness test as a machine-checkable audit of AWARENESS.* PhysProof
-> preprint, Papers/chiang-reply/, Version 1, 2026-06-04. CC-BY-SA 4.0.
+> preprint, Papers/chiang-reply/, Version 1.2, 2026-06-10. CC-BY-SA 4.0.

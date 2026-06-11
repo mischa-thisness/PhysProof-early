@@ -20,7 +20,7 @@ auditDate: 2026-04-23
 -/
 
 /- NARRATIVE
-This module compiles the four "disagreements" of the paper The In-Verse Elephant, Compiled (§4, Mischa and Claude Opus 4.7, 2026) into kernel-checkable Lean, turning prose claims against Jaimungal's obstruction catalogue into typed statements: each of four "potentially unbridgeable" gaps is given a partial, non-decorative closure via one of the four AWARENESS conditions A1-A4 from Awareness/Core.lean. The RevElephantGap inductive names all seven gaps; four theorems discharge the closable ones. formula_to_is_closure_via_A4 reduces Whitehead's formula-to-Is gap to the A4 empirical-anchoring predicate; syntax_to_semantics_closure_via_A1 internalises the symbol-grounding mapmaker via A1; P_to_Q_partial_closure_via_awareness exhibits IsAware as the definitional conjunction A1 and A2 and A3 and A4 by rfl; and state_to_measurement_closure_via_A2_A3 pairs the positive-temperature substrate with a non-vacuous genuine-verdict classifier. The docstrings are scrupulous that these are conditional-form reduction lemmas: the hypothesis is the conclusion up to unfolding, so the content lives in the paper's §4 paragraphs and the 176-experiment benchmark, not in independent deduction. The empirical touchpoint is exactly that A4 anchoring against measured benchmark data. The closureWitness function records the structural 4-plus-3 partition via Unit versus PLift Empty witness types. Status: zero proof-term sorrys and zero axioms; the four closures hold, an honest state_to_measurement_..._unconditional companion is genuinely built and proved, and an assert_no_sorry guard backs the file. The remaining three gaps are deliberately left to HonestGaps.lean.
+This module compiles the four "disagreements" of the paper The In-Verse Elephant, Compiled (§4, Mischa and Claude Opus 4.7, 2026) into kernel-checkable Lean, turning prose claims against Jaimungal's obstruction catalogue into typed statements: each of four "potentially unbridgeable" gaps is given a partial, non-decorative closure via one of the four AWARENESS conditions A1-A4 from Awareness/Core.lean. The RevElephantGap inductive names all seven gaps; four theorems discharge the closable ones. formula_to_is_closure_via_A4 reduces Whitehead's formula-to-Is gap to the A4 empirical-anchoring predicate; syntax_to_semantics_closure_via_A1 internalises the symbol-grounding mapmaker via A1; P_to_Q_partial_closure_via_awareness exhibits IsAware as the definitional conjunction A1 and A2 and A3 and A4 by rfl; and state_to_measurement_closure_via_A2_A3 pairs the positive-temperature substrate with a non-vacuous genuine-verdict classifier. The docstrings are scrupulous that these are conditional-form reduction lemmas: the hypothesis is the conclusion up to unfolding, so the content lives in the paper's §4 paragraphs and the 176-experiment benchmark, not in independent deduction. The empirical touchpoint is exactly that A4 anchoring against measured benchmark data. The closureWitness function records the structural 4-plus-3 partition via Unit versus PLift Empty witness types. Status: zero proof-term sorrys and zero axioms; the four closures hold, an honest state_to_measurement_..._unconditional companion is genuinely built and proved, and an assert_no_sorry guard backs the file. Of the remaining three catalogue gaps, two are deliberately left to HonestGaps.lean as permanent admissions; the third, Plantinga's fitness-to-warranted, is outside the framework's scope and carries no Lean admission.
 -/
 
 import PhysProof.Foundations.Awareness.Core
@@ -65,9 +65,14 @@ renders the gap tractable. The closure is:
   reduced; the gap between state-space existence and
   honest-measurement existence is closed.
 
-The three gaps NOT closed by this module (Is→Ought,
-Predicate→Extension, Vagueness-ontological) are admitted in
-`HonestGaps.lean` as permanent sorrys per paper §8. The type-level
+The three catalogue gaps NOT closed by this module are Is→Ought,
+Predicate→Extension, and Fitness→Warranted (Plantinga). The first two
+are admitted in `HonestGaps.lean` as permanent sorrys per paper §8
+(`is_implies_ought_gap`, `predicate_extension_gap`); the third has no
+Lean admission — the framework simply does not address it.
+`HonestGaps.lean`'s third admission, `vagueness_ontological_gap`
+(Whitehead via Segall, post-talk Q&A), sits outside Jaimungal's §2
+catalogue and therefore outside this inductive. The type-level
 `closureWitness` partition below encodes the 4+3 split structurally:
 four gaps have `Unit`-valued witness types (trivially inhabited when
 the corresponding A_i holds), three have `Empty`.
@@ -105,8 +110,10 @@ open PhysicalAwareSystem
 
 /-- The obstruction catalogue from paper §2 "The obstruction catalogue"
     (Jaimungal 2026, ~27:09 in the plenary transcript). Seven gaps; four
-    admit partial closures via A1–A4 (this module); three are admitted
-    open in `HonestGaps.lean`. -/
+    admit partial closures via A1–A4 (this module); three remain
+    unclosed — two admitted open in `HonestGaps.lean` (Is→Ought,
+    Predicate→Extension), one (Fitness→Warranted) unaddressed, with no
+    Lean admission. -/
 inductive RevElephantGap
   /-- Whitehead's fallacy of misplaced concreteness — closed here by A4. -/
   | formula_to_is
@@ -120,7 +127,9 @@ inductive RevElephantGap
   | is_to_ought
   /-- Williamson's intensional-extensional gap — ADMITTED OPEN. -/
   | predicate_to_extension
-  /-- Plantinga's evolutionary argument — ADMITTED OPEN. -/
+  /-- Plantinga's evolutionary argument — NOT closed here and NOT
+      admitted in HonestGaps.lean; outside the framework's current scope
+      (no Lean admission). -/
   | fitness_to_warranted
   deriving DecidableEq, Inhabited, Repr
 
@@ -257,7 +266,7 @@ theorem state_to_measurement_closure_via_A2_A3_unconditional :
 
 /-- Type-level partition. Four of the seven gaps have closure-witness
     types inhabited by `Unit` (when the corresponding A_i holds); the
-    three admitted-open gaps have witness type `Empty`.
+    three unclosed gaps have witness type `Empty`.
 
     The `Unit` vs `Empty` split is the structural content: a typed
     admission that the framework closes some gaps and not others.
@@ -279,8 +288,9 @@ def closureWitness : RevElephantGap → Type 1
       ∀ (S : PhysicalAwareSystem),
         ThermodynamicGrounding S →
         HonestlyClassifies S → Unit
-  -- The three admitted-open gaps (HonestGaps.lean) have NO closure
-  -- witness type. This is the point.
+  -- The three unclosed gaps (two admitted in HonestGaps.lean; one,
+  -- fitness_to_warranted, unaddressed) have NO closure witness type.
+  -- This is the point.
   | .is_to_ought            => PLift Empty
   | .predicate_to_extension => PLift Empty
   | .fitness_to_warranted   => PLift Empty
@@ -291,7 +301,9 @@ def closedGaps : List RevElephantGap :=
   [ .formula_to_is, .syntax_to_semantics
   , .physical_to_qualia, .state_to_measurement ]
 
-/-- Aggregate: the three gaps admitted open in `HonestGaps.lean`. -/
+/-- Aggregate: the three catalogue gaps left unclosed by this module.
+    Two are admitted open in `HonestGaps.lean`; `fitness_to_warranted`
+    has no Lean admission. (Name kept for API stability.) -/
 def admittedGaps : List RevElephantGap :=
   [ .is_to_ought, .predicate_to_extension, .fitness_to_warranted ]
 

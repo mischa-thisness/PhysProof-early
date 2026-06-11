@@ -21,7 +21,7 @@ auditDate: 2026-04-23
 -/
 
 /- NARRATIVE
-This module compiles the central thesis of the companion paper "The In-Verse Elephant, Compiled" into kernel-checkable Lean: it states that the five honest-count proof-kind buckets PhysProof uses to grade its own work line up one-for-one with the four phenomena Curt Jaimungal named in his Reverse Elephant plenary, plus a fifth (Phantom) the paper adds in reply. Concretely it defines an inductive Phenomenon (anamorphosis, blocked, cornucopia, diagonalisation, phantom) and a function classifyPhenomenon : ProofKind to Phenomenon mapping genuine to anamorphosis, specified to blocked, axiomDischarged to cornucopia, vacuous to diagonalisation, and unclassified to phantom. Five rfl theorems (anamorphosis_exhibit through phantom_exhibit) and the omnibus five_to_four_correspondence prove the map is surjective, injective, and Phantom-extended. The module is candid that this is a tautology of construction: classifyPhenomenon is defined to make the bijection hold, so the bijection carries no surprise; the genuine content lives in the exhibit docstrings, which cite concrete witnesses like spectral_gap_implies_exponential_decay, yang_mills_existence_and_mass_gap, the GUT embeddings, and the Searle-boundary axiom honest_count_pipeline_live_axiom. The empirical touch is indirect, through those cited physics theorems rather than this scaffolding. As to status, I verified the file is genuinely sorry-free and axiom-free: every "sorry" occurrence sits inside a comment or docstring, no axiom declarations exist, and the only nontrivial proof closes honestly by case analysis.
+This module compiles the central thesis of the companion paper "The In-Verse Elephant, Compiled" into kernel-checkable Lean: it states that the five honest-count proof-kind buckets PhysProof uses to grade its own work line up one-for-one with the four phenomena Curt Jaimungal named in his Reverse Elephant plenary, plus a fifth (Phantom) the paper adds in reply. Concretely it defines an inductive Phenomenon (anamorphosis, blocked, cornucopia, diagonalisation, phantom) and a function classifyPhenomenon : ProofKind to Phenomenon mapping genuine to anamorphosis, specified to blocked, axiomDischarged to cornucopia, vacuous to diagonalisation, and unclassified to phantom. Five rfl theorems (anamorphosis_exhibit through phantom_exhibit) and the omnibus five_to_four_correspondence prove the map is surjective, injective, and Phantom-extended. The module is candid that this is a tautology of construction: classifyPhenomenon is defined to make the bijection hold, so the bijection carries no surprise; the genuine content lives in the exhibit docstrings, which cite concrete witnesses like spectral_gap_implies_exponential_decay, yang_mills_existence_and_mass_gap, the GUT embeddings, and the Searle boundary documented on the theorem honest_count_pipeline_live (formerly the axiom honest_count_pipeline_live_axiom, retired session 340; the extra-Lean engineering boundary is preserved in its docstring). The empirical touch is indirect, through those cited physics theorems rather than this scaffolding. As to status, I verified the file is genuinely sorry-free and axiom-free: every "sorry" occurrence sits inside a comment or docstring, no axiom declarations exist, and the only nontrivial proof closes honestly by case analysis.
 -/
 
 import PhysProof.Foundations.Awareness.Core
@@ -41,7 +41,7 @@ Jaimungal 2026's four phenomena plus a fifth (Phantom) the paper adds.
 | `.genuine`           | Anamorphosis           | `spectral_gap_implies_exponential_decay` (Analysis/SpectralGap/CorrelationDecay.lean) |
 | `.specified`         | Blocked                | `yang_mills_existence_and_mass_gap` + `_unconditional` (Targets/YangMillsMassGap.lean) |
 | `.axiomDischarged`   | Cornucopia             | GUT embeddings: SU(5), Spin(10), Pati-Salam (Targets/GrandUnification.lean, Physics/GUT/*) |
-| `.vacuous`           | Diagonalisation        | `honest_count_pipeline_live_axiom` (Awareness/PhysProof.lean) — Searle boundary |
+| `.vacuous`           | Diagonalisation        | Searle boundary on `honest_count_pipeline_live` (Awareness/PhysProof.lean; former axiom, retired s340 to a stub-witness theorem) |
 | `.unclassified`      | Phantom                | Session-270 scanner fix (commit d82afa12): 51 phantom edges, coverage 71.1%→33.6% |
 
 ## What this module does
@@ -65,11 +65,15 @@ Jaimungal 2026's four phenomena plus a fifth (Phantom) the paper adds.
   cohomological reading in `SheafOfSorries.lean` (which is a
   *research direction*, not a theorem).
 
-- It does not touch the Searle-boundary axiom
-  `honest_count_pipeline_live_axiom`. That axiom is Diagonalisation's
-  canonical instance and is PERMANENT by design (retiring it would
-  require encoding the Python detector pipeline's semantics into the
-  Lean build itself).
+- It does not re-litigate the Searle boundary documented on
+  `honest_count_pipeline_live` (Awareness/PhysProof.lean). The former
+  `honest_count_pipeline_live_axiom` — Diagonalisation's canonical
+  instance at paper time (April 2026) — was retired in session 340 to a
+  stub-witness theorem via the careful-statement move. The boundary
+  itself remains PERMANENT by design as an extra-Lean engineering
+  invariant: encoding the Python detector pipeline's semantics into the
+  Lean build is out of scope (see that theorem's "What was retired"
+  docstring and docs/WITNESS-DEPTH.md).
 
 ## Reading guide — what "theorem" means here
 
@@ -85,7 +89,8 @@ could happen once the function is defined that way) but the *exhibit
 citations* in each `*_exhibit` theorem's docstring. Those citations
 point at concrete PhysProof declarations — `spectral_gap_implies_exponential_decay`,
 `yang_mills_existence_and_mass_gap`, the GUT embeddings,
-`honest_count_pipeline_live_axiom`, the session-270 scanner fix — and
+the Searle boundary on `honest_count_pipeline_live` (former axiom,
+retired s340), the session-270 scanner fix — and
 the paper's §5 claim only cashes out insofar as each of those
 exhibit targets is itself a real witness of its bucket.
 
@@ -181,11 +186,15 @@ theorem cornucopia_exhibit :
     classifyPhenomenon ProofKind.axiomDischarged = Phenomenon.cornucopia := rfl
 
 /-- **§5 exhibit D — Diagonalisation.** The canonical PhysProof exhibit
-    is the Searle-boundary axiom `honest_count_pipeline_live_axiom` in
-    `Foundations/Awareness/PhysProof.lean`, which cannot be retired
-    without encoding the Python detector pipeline's semantics into the
-    Lean build itself. The axiom is self-referential: it asserts that
-    the classifier-the-axiom-is-a-member-of is running.
+    WAS the Searle-boundary axiom `honest_count_pipeline_live_axiom` in
+    `Foundations/Awareness/PhysProof.lean` (paper V1, April 2026).
+    Session 340 retired it to the stub-witness theorem
+    `honest_count_pipeline_live`; the Searle boundary itself — that the
+    live Python detector pipeline's semantics cannot be encoded into the
+    Lean build — survives as the declared stub-vs-operating-artefact
+    witness gap documented in that theorem's docstring. The
+    self-referential shape is unchanged: the engineering invariant
+    asserts that the classifier-the-declaration-is-graded-by is running.
 
     Note: the `.vacuous` bucket also covers exfalso-from-False and
     True-conclusion patterns; those are not Diagonalisation per se but

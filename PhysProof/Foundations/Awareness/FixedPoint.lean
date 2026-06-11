@@ -5,9 +5,9 @@ phase: 10
 difficulty: medium
 blocks:
 blockedBy: awareness_capstone
-desc: Paper §7 "fixed point of its own action" compiled as a distinct Lean predicate (Kleene's Second Recursion Theorem applied to the alphabetizer's universal interpreter), separate from A1's representability claim in Core. Conditional theorem axiom-discharged; honest unconditional companion closed at the declared witness level.
-relevance: Closes the §7 metaphor-vs-math gap identified in the V1.2 audit. A1 formalises representability (s-m-n / admissible numbering); HasKleeneFixedPoint formalises the distinct SRT fixed-point claim. The axiom retires via Mathlib's Nat.Partrec.Code.fixed_point₂ plus the ItFromBit compiler bridge.
-diffRationale: One new definition + one instance-specific axiom + one conditional theorem (axiom-discharged) + one honest unconditional companion closed at declared witness by rfl. Zero sorrys. Session-247 convention respected.
+desc: Paper §7 "fixed point of its own action" compiled as a distinct Lean predicate (Kleene's Second Recursion Theorem applied to the alphabetizer's universal interpreter), separate from A1's representability claim in Core. Both theorems proved axiom-free at the declared (stub) witness level since s314; honest unconditional companion closed by rfl, guarded by assert_no_sorry + assert_pure_kernel.
+relevance: Closes the §7 metaphor-vs-math gap identified in the V1.2 audit. A1 formalises representability (s-m-n / admissible numbering); HasKleeneFixedPoint formalises the distinct SRT fixed-point claim. The former physproof_alphabetizer_kleene_srt_axiom was retired in s314; the INTENDED rich witness (Mathlib's Nat.Partrec.Code.fixed_point₂ plus the ItFromBit compiler bridge) remains future work.
+diffRationale: One definition + two theorems (the s314 retirement removed the original instance-specific axiom); both closed at the declared witness level by rfl. Zero sorrys, zero axioms. Session-247 convention respected.
 ref: Papers/awareness/ §7 (V2, April 2026); Kleene 1938; Moschovakis 2010; Yanofsky 2003; Mathlib Nat.Partrec.Code.fixed_point₂ (PartrecCode.lean:1022).
 url: https://physproof.thisness.us/awareness
 links:

@@ -66,9 +66,13 @@ If you believe one of the three admits closure, the correct path is:
    admission. The admission records the state of the framework
    when the paper was written.
 
-The `.sorry-db` entries for these are flagged `is_permanent: true`
-and `HONEST_OPEN_GAP` in their description. The sorry-scanner
-recognises this flag and excludes them from "unexamined" tallies.
+The `.sorry-db` entries for these carry `status: stuck`,
+`difficulty: permanent`, and the tags `honest-open-gap`,
+`in-verse-elephant-§8`, `paper-admission`, `permanent-by-design`;
+the `HONEST_OPEN_GAP` marker lives in the source comment beside each
+`sorry` below. The scanner's `is_permanent` classifier
+(`scripts/_sorry_classify.py`, `PERMANENT_TAGS`) recognises these
+tags and excludes them from "unexamined" tallies.
 -/
 
 namespace PhysProof.Metatheory.HonestGaps

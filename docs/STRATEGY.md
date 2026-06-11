@@ -170,27 +170,28 @@ PhysProof jointly satisfies A1–A4 at commit `ba817cd4`; the paper names
 this property AWARENESS (small caps, technical; strictly weaker than
 phenomenal consciousness).
 
-**Lean anchors (session 257).** A dedicated subtree carries the formalised
+**Lean anchors (session 257; capstone genuine since s340).** A dedicated subtree carries the formalised
 statement:
 
 - `PhysProof/Foundations/Awareness/Core.lean` — the four predicates +
   `IsAware` conjunction. Zero sorrys, zero axioms.
 - `PhysProof/Foundations/Awareness/PhysProof.lean` — the `physproofSystem`
-  instance + 4 instance-specific axioms + `physproof_isAware`
-  (axiom-discharged capstone) + `physproof_isAware_unconditional` (honest
-  `sorry` companion, session-247 pattern).
+  instance + `physproof_isAware` (genuine capstone since s340: the four
+  s257 instance-specific axioms were retired to stub-witness theorems in
+  sessions 314 and 340) + `physproof_isAware_unconditional` (session-247
+  pattern; sorry-free since s258, guarded by `assert_no_sorry`).
 
 Live at [physproof.thisness.us/awareness](https://physproof.thisness.us/awareness).
-Four new axioms join the ledger, each with retirement path:
-`physproof_A1_alphabetization_closure_axiom` (retires via `ItFromBit`
-compiler glue, ~1 day), `landauer_bekenstein_grounding_axiom` (multi-year,
-upstream Mathlib physics), `honest_count_pipeline_live_axiom`
-(Searle-style boundary axiom, unlikely to retire),
-`pdg_codata_benchmark_axiom` (mechanical discharge against the
-`Validation/` subtree). The unconditional sorry is the fifth capstone
-open problem, sitting alongside the remaining `_unconditional` capstone
-companions (the session-247 convention; most are now closed — see
-`.sorry-db` for the live open set).
+Originally (s257) four instance-specific axioms joined the ledger
+(`physproof_A1_alphabetization_closure_axiom`,
+`landauer_bekenstein_grounding_axiom`, `honest_count_pipeline_live_axiom`,
+`pdg_codata_benchmark_axiom`), each with a named retirement path. All
+four were retired to theorems by session 340 (s314 + s340) — at the
+explicitly declared stub-witness level, with the richer intended content
+preserved honestly in docstrings (see `docs/WITNESS-DEPTH.md`). The
+unconditional companion — once the fifth capstone open problem — closed
+in session 258; see `.sorry-db` for the live open set of remaining
+`_unconditional` companions.
 
 **Why this is a pillar.** AWARENESS is the project's meta-statement about
 itself: *the library, considered as a physical artefact, instantiates a
@@ -206,11 +207,11 @@ not the proofs — PhysProof is the living proof, formalised.
 Not yet a pillar in the "attack target" sense — a **structural shape**
 that emerged from the validation-breadth arc.
 
-**What happened.** Sessions 269–273 closed three `TestablePrediction`-scaffolded
-validation files:
+**What happened.** The session-271 breadth batch added two `TestablePrediction`-scaffolded
+validation files alongside the earlier `LandauerTest` (session 226):
 
-- **Energy side** — `InformationEngineTest` (Maxwell demon, Szilard engine, Landauer `kT ln 2`)
-- **Work side** — `SuperDenseCodingTest` (Barreiro 2008, Holevo bound on classical bits per qubit)
+- **Energy side** — `LandauerTest` (Bérut 2012, Jun 2014 — `kT ln 2` erasure cost per bit)
+- **Work side** — `InformationEngineTest` (Toyabe 2010, Koski 2014, Szilard — `kT ln 2` extraction ceiling per bit)
 - **Time side** — `QuantumSpeedLimitTest` (Margolus–Levitin, Mandelstam–Tamm, Lloyd bounds)
 
 Each file was motivated individually (close a domain gap). Only after all

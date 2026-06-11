@@ -44,10 +44,11 @@ inputs to it.
 
 The information-thermodynamic triangle (sessions 269–273) is the
 existence proof. Three separately-motivated validation files
-(`InformationEngineTest`, `QuantumSpeedLimitTest`,
-`SuperDenseCodingTest`) each closed a domain gap. Only after all three
-were proved did the shared geometry become visible: energy, work, and
-time bounding the same `kT ln 2` cost-per-bit. Session 272 promoted this
+(`LandauerTest` from session 226, plus `InformationEngineTest` and
+`QuantumSpeedLimitTest` from the session-271 batch) were each written
+on independent motivation. Only after all three were proved did the
+shared geometry become visible: energy, work, and time bounding the
+same `kT ln 2` cost-per-bit. Session 272 promoted this
 to a type-level object in
 `PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean`
 (the `Triangle` structure lives in that file). The triangle
@@ -60,8 +61,11 @@ Every validation file carries the same five-part structure. After the
 session-271/272 breadth arc the per-file time dropped from ~90 min to
 ~30 min once the template stabilized.
 
-1. **Measurement** — `Measurement.lean` structure: `value : ℝ`,
-   `uncertainty : ℝ`, citation (DOI/arXiv/journal), revision history.
+1. **Measurement** — `Measurement.lean` structure: `value : ℚ`,
+   `uncertainty : ℚ` (rational — all instruments have finite precision;
+   the rational-literal embedding is the paper's kernel-checked
+   Tarski-validity step), citation (`experimentName` / `source` / `doi` /
+   `year`), an `uncertainty_nonneg` proof, and a physical `dimension`.
 2. **Theoretical bound** — the closed-form or computable prediction
    from the governing theory. Usually a ratio, a commutation relation,
    or a Landauer-type inequality.
@@ -216,10 +220,12 @@ The triangle (sessions 269–273) is the canonical example. Watch for:
 - **Multiple benchmarks from different experiments resolving the same
   ratio.** (EHT M87* and Sgr A* both measure `D × c² / (GM)` in
   `BlackHoleShadowTest`.)
-- **A conceptual frame that wasn't in any single file.** Write it up as
-  a new paper in `Papers/` and, if it admits a type, promote it to a
-  Lean module. The triangle went `Papers/` → `Foundations/` in three
-  sessions.
+- **A conceptual frame that wasn't in any single file.** If it admits a
+  type, promote it to a Lean module, and write it up in `Papers/` when
+  the frame is large enough to carry a paper. The triangle went journal
+  observation + `pattern` emission (session 271) → `Foundations/` module
+  (session 272); its `Papers/` write-up (`Papers/validation-as-proof/`,
+  May 2026) followed the formalization rather than preceding it.
 
 When this happens, record it in the heartbeat (`Claude.Nature.md`) and
 consider adding an `insight` emission to the live feed.
