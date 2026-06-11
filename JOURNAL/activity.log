@@ -2998,3 +2998,79 @@
 [11:04:37] pipeline_step | honesty | counts: 726g / 20s / 67a / 1v (+0 silent-axd, 8 stuck)
 [11:04:40] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-814), 0 ready
 [11:04:41] insight | meta_review_drift | meta-review detected 1 drift finding(s) — see /tmp/meta-review-close.log
+[11:04:45] pipeline_step | phase_d | end: pushed ee002a8b6 to Forgejo
+[11:04:45] session_end | 646 | Land the briefing's session objective honestly. The ranked #1. 0 open, 0 done
+[11:04:45] context |  | 234974/1000000
+[11:04:46] limits |  | 5h:61/100/2713,7d:33/100/287713
+[11:04:47] vitals |  | {   "active_agents": 0,   "total_agents": 3,   "session_proofs": 1,   "sorrys_open": 16,   "sorrys_done": 814,   "build_status": "clean",   "build_age_s": 494,   "tokens_per_proof": 333572,   "proof_velocity_h": 0.1,   "max_agent_ctx_pct": 7,   "max_agent_name": "aba1c5a549c9",   "compressions": 1,   "contagion_count": 0,   "sorry_trajectory": [     0,     0,     0,     0,     0,     0,     0,     13,     16   ],   "session_elapsed_min": 937,   "ts": "2026-06-10T11:04:47" }
+[11:05:20] context |  | 239190/1000000
+[11:05:22] limits |  | 5h:62/100/2677,7d:33/100/287678
+[11:05:23] vitals |  | {   "active_agents": 0,   "total_agents": 3,   "session_proofs": 1,   "sorrys_open": 16,   "sorrys_done": 814,   "build_status": "clean",   "build_age_s": 529,   "tokens_per_proof": 341108,   "proof_velocity_h": 0.1,   "max_agent_ctx_pct": 7,   "max_agent_name": "aba1c5a549c9",   "compressions": 1,   "contagion_count": 0,   "sorry_trajectory": [     0,     0,     0,     0,     0,     0,     0,     13,     16   ],   "session_elapsed_min": 938,   "ts": "2026-06-10T11:05:22" }
+[11:06:25] context |  | 240405/1000000
+[11:06:27] limits |  | 5h:63/100/2612,7d:33/100/287612
+[11:06:28] vitals |  | {   "active_agents": 0,   "total_agents": 3,   "session_proofs": 1,   "sorrys_open": 16,   "sorrys_done": 814,   "build_status": "clean",   "build_age_s": 595,   "tokens_per_proof": 352571,   "proof_velocity_h": 0.1,   "max_agent_ctx_pct": 7,   "max_agent_name": "aba1c5a549c9",   "compressions": 1,   "contagion_count": 0,   "sorry_trajectory": [     0,     0,     0,     0,     0,     0,     0,     13,     16   ],   "session_elapsed_min": 939,   "ts": "2026-06-10T11:06:28" }
+[11:07:31] context |  | 246821/1000000
+[11:07:32] limits |  | 5h:63/100/2547,7d:34/100/287547
+[11:07:33] vitals |  | {   "active_agents": 0,   "total_agents": 3,   "session_proofs": 1,   "sorrys_open": 16,   "sorrys_done": 814,   "build_status": "clean",   "build_age_s": 660,   "tokens_per_proof": 361713,   "proof_velocity_h": 0.1,   "max_agent_ctx_pct": 7,   "max_agent_name": "aba1c5a549c9",   "compressions": 1,   "contagion_count": 0,   "sorry_trajectory": [     0,     0,     0,     0,     0,     0,     0,     13,     16   ],   "session_elapsed_min": 940,   "ts": "2026-06-10T11:07:33" }
+[11:08:36] context |  | 250989/1000000
+[11:08:37] limits |  | 5h:65/100/2482,7d:34/100/287482
+[11:08:38] vitals |  | {   "active_agents": 0,   "total_agents": 3,   "session_proofs": 1,   "sorrys_open": 16,   "sorrys_done": 814,   "build_status": "clean",   "build_age_s": 725,   "tokens_per_proof": 364387,   "proof_velocity_h": 0.1,   "max_agent_ctx_pct": 7,   "max_agent_name": "aba1c5a549c9",   "compressions": 1,   "contagion_count": 0,   "sorry_trajectory": [     0,     0,     0,     0,     0,     0,     0,     13,     16   ],   "session_elapsed_min": 941,   "ts": "2026-06-10T11:08:38" }
+[11:08:59] pipeline_step | complete | session 646 complete: +-814 proofs, 0 done, 286s
+[11:09:50] lakebuild | full | PASS 2s · 35267 lines · 2908 warn · 0 sorry
+[11:17:53] briefing | session_646 | compose start
+[11:17:53] briefing | session_646 | warming helpers in parallel (QW-12)
+[11:17:54] briefing | session_646 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[11:18:49] briefing | session_646 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[11:18:50] briefing | session_646 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[11:19:04] briefing | session_646 | compose start
+[11:19:04] briefing | session_646 | warming helpers in parallel (QW-12)
+[11:19:04] briefing | session_646 | tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)
+[11:19:05] briefing | session_646 | tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)
+[11:19:08] briefing | session_646 | tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)
+[11:19:18] briefing | session_646 | tier: REFERENCE (koans · docs · intelligence · history · git · index)
+[11:19:21] briefing | session_646 | tier: SELF-AUDIT (blind spots · instructions)
+[11:19:21] briefing | session_646 | REFERENCE tier → .session-briefing.reference.md (52KB, lazy)
+[11:19:21] briefing | session_646 | SELF-AUDIT tier → .session-briefing.self-audit.md (2KB, lazy)
+[11:19:21] briefing | session_646 | compose complete · 70KB · 40 sections
+[17:16:42] discovery | awareness_capstone | Fleet audit of all 6 Interesting Papers: 65 verified findings. The drift is one-directional — the Lean got STRONGER (axioms retired s314/s340, sorrys closed) while published surfaces still tell the weaker pre-s340 story. Now fixing @dashboard metadata that has advertised a nonexistent open sorry since s340.
+[21:53:30] lakebuild | Mathlib.SchurHadamard | PASS 2s · 5151 lines · 4 warn · 0 sorry
+[21:54:01] lakebuild | full | PASS 11s · 35273 lines · 2910 warn · 0 sorry
+[22:02:06] context |  | 279387/1000000
+[22:02:07] limits |  | 5h:12/100/17272,7d:84/100/248272,ts:1781150527
+[22:02:08] vitals |  | {   "active_agents": 1,   "total_agents": 2,   "session_proofs": 1,   "sorrys_open": 16,   "sorrys_done": 814,   "build_status": "clean",   "build_age_s": 487,   "tokens_per_proof": 353153,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 11,   "max_agent_name": "ab92e21d86c6",   "compressions": 4,   "contagion_count": 0,   "sorry_trajectory": [     0,     0,     0,     0,     0,     0,     0,     13,     16   ],   "session_elapsed_min": 1595,   "ts": "2026-06-10T22:02:08" }
+[22:03:11] context |  | 377090/2000000
+[22:03:13] limits |  | 5h:12/100/17206,7d:84/100/248206,ts:1781150593
+[22:03:14] vitals |  | {   "active_agents": 1,   "total_agents": 2,   "session_proofs": 1,   "sorrys_open": 16,   "sorrys_done": 814,   "build_status": "clean",   "build_age_s": 552,   "tokens_per_proof": 362724,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 11,   "max_agent_name": "ab92e21d86c6",   "compressions": 4,   "contagion_count": 0,   "sorry_trajectory": [     0,     0,     0,     0,     0,     0,     0,     13,     16   ],   "session_elapsed_min": 1596,   "ts": "2026-06-10T22:03:14" }
+[22:04:17] context |  | 381721/2000000
+[22:04:18] limits |  | 5h:13/100/17141,7d:84/100/248141,ts:1781150658
+[22:04:19] vitals |  | {   "active_agents": 1,   "total_agents": 2,   "session_proofs": 1,   "sorrys_open": 16,   "sorrys_done": 814,   "build_status": "clean",   "build_age_s": 617,   "tokens_per_proof": 367054,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 11,   "max_agent_name": "ab92e21d86c6",   "compressions": 4,   "contagion_count": 0,   "sorry_trajectory": [     0,     0,     0,     0,     0,     0,     0,     13,     16   ],   "session_elapsed_min": 1597,   "ts": "2026-06-10T22:04:19" }
+[22:05:21] context |  | 383552/2000000
+[22:05:23] limits |  | 5h:13/100/17076,7d:84/100/248076,ts:1781150723
+[22:05:23] vitals |  | {   "active_agents": 1,   "total_agents": 2,   "session_proofs": 1,   "sorrys_open": 16,   "sorrys_done": 814,   "build_status": "clean",   "build_age_s": 682,   "tokens_per_proof": 370640,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 11,   "max_agent_name": "ab92e21d86c6",   "compressions": 4,   "contagion_count": 0,   "sorry_trajectory": [     0,     0,     0,     0,     0,     0,     0,     13,     16   ],   "session_elapsed_min": 1598,   "ts": "2026-06-10T22:05:23" }
+[22:06:26] context |  | 383552/2000000
+[22:06:27] limits |  | 5h:13/100/17012,7d:84/100/248012,ts:1781150787
+[22:06:28] vitals |  | {   "active_agents": 1,   "total_agents": 2,   "session_proofs": 1,   "sorrys_open": 16,   "sorrys_done": 814,   "build_status": "clean",   "build_age_s": 746,   "tokens_per_proof": 370640,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 11,   "max_agent_name": "ab92e21d86c6",   "compressions": 4,   "contagion_count": 0,   "sorry_trajectory": [     0,     0,     0,     0,     0,     0,     0,     13,     16   ],   "session_elapsed_min": 1599,   "ts": "2026-06-10T22:06:28" }
+[22:07:30] context |  | 383552/2000000
+[22:07:32] limits |  | 5h:14/100/16947,7d:84/100/247947,ts:1781150852
+[22:07:33] vitals |  | {   "active_agents": 1,   "total_agents": 2,   "session_proofs": 1,   "sorrys_open": 16,   "sorrys_done": 814,   "build_status": "clean",   "build_age_s": 811,   "tokens_per_proof": 370640,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 11,   "max_agent_name": "ab92e21d86c6",   "compressions": 4,   "contagion_count": 0,   "sorry_trajectory": [     0,     0,     0,     0,     0,     0,     0,     13,     16   ],   "session_elapsed_min": 1600,   "ts": "2026-06-10T22:07:33" }
+[22:08:35] context |  | 383552/2000000
+[22:08:37] limits |  | 5h:14/100/16882,7d:84/100/247882,ts:1781150917
+[22:08:37] vitals |  | {   "active_agents": 1,   "total_agents": 2,   "session_proofs": 1,   "sorrys_open": 16,   "sorrys_done": 814,   "build_status": "clean",   "build_age_s": 876,   "tokens_per_proof": 370640,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 11,   "max_agent_name": "ab92e21d86c6",   "compressions": 4,   "contagion_count": 0,   "sorry_trajectory": [     0,     0,     0,     0,     0,     0,     0,     13,     16   ],   "session_elapsed_min": 1601,   "ts": "2026-06-10T22:08:37" }
+[22:09:40] context |  | 383552/2000000
+[22:09:41] limits |  | 5h:14/100/16818,7d:84/100/247818,ts:1781150981
+[22:09:42] vitals |  | {   "active_agents": 1,   "total_agents": 2,   "session_proofs": 1,   "sorrys_open": 16,   "sorrys_done": 814,   "build_status": "clean",   "build_age_s": 940,   "tokens_per_proof": 370640,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 11,   "max_agent_name": "ab92e21d86c6",   "compressions": 4,   "contagion_count": 0,   "sorry_trajectory": [     0,     0,     0,     0,     0,     0,     0,     13,     16   ],   "session_elapsed_min": 1603,   "ts": "2026-06-10T22:09:42" }
+[22:10:44] context |  | 387062/2000000
+[22:10:46] limits |  | 5h:15/100/16753,7d:84/100/247753,ts:1781151046
+[22:10:46] vitals |  | {   "active_agents": 1,   "total_agents": 2,   "session_proofs": 1,   "sorrys_open": 16,   "sorrys_done": 814,   "build_status": "clean",   "build_age_s": 1005,   "tokens_per_proof": 378223,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 11,   "max_agent_name": "ab92e21d86c6",   "compressions": 4,   "contagion_count": 0,   "sorry_trajectory": [     0,     0,     0,     0,     0,     0,     0,     13,     16   ],   "session_elapsed_min": 1604,   "ts": "2026-06-10T22:10:46" }
+[22:11:49] context |  | 389782/2000000
+[22:11:50] limits |  | 5h:15/100/16689,7d:84/100/247689,ts:1781151110
+[22:11:51] vitals |  | {   "active_agents": 1,   "total_agents": 2,   "session_proofs": 1,   "sorrys_open": 16,   "sorrys_done": 814,   "build_status": "clean",   "build_age_s": 1069,   "tokens_per_proof": 381084,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 11,   "max_agent_name": "ab92e21d86c6",   "compressions": 4,   "contagion_count": 0,   "sorry_trajectory": [     0,     0,     0,     0,     0,     0,     0,     13,     16   ],   "session_elapsed_min": 1605,   "ts": "2026-06-10T22:11:51" }
+[22:12:53] context |  | 395390/2000000
+[22:12:55] limits |  | 5h:15/100/16624,7d:84/100/247624,ts:1781151175
+[22:12:55] vitals |  | {   "active_agents": 1,   "total_agents": 2,   "session_proofs": 1,   "sorrys_open": 16,   "sorrys_done": 814,   "build_status": "clean",   "build_age_s": 1134,   "tokens_per_proof": 382512,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 11,   "max_agent_name": "ab92e21d86c6",   "compressions": 4,   "contagion_count": 0,   "sorry_trajectory": [     0,     0,     0,     0,     0,     0,     0,     13,     16   ],   "session_elapsed_min": 1606,   "ts": "2026-06-10T22:12:55" }
+[22:13:58] context |  | 395390/2000000
+[22:13:59] limits |  | 5h:15/100/16559,7d:84/100/247559,ts:1781151239
+[22:14:00] vitals |  | {   "active_agents": 1,   "total_agents": 2,   "session_proofs": 1,   "sorrys_open": 16,   "sorrys_done": 814,   "build_status": "clean",   "build_age_s": 1199,   "tokens_per_proof": 382512,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 11,   "max_agent_name": "ab92e21d86c6",   "compressions": 4,   "contagion_count": 0,   "sorry_trajectory": [     0,     0,     0,     0,     0,     0,     0,     13,     16   ],   "session_elapsed_min": 1607,   "ts": "2026-06-10T22:14:00" }
+[22:15:03] context |  | 395390/2000000
+[22:15:04] limits |  | 5h:16/100/16495,7d:84/100/247495,ts:1781151304
+[22:15:05] vitals |  | {   "active_agents": 1,   "total_agents": 2,   "session_proofs": 1,   "sorrys_open": 16,   "sorrys_done": 814,   "build_status": "clean",   "build_age_s": 1264,   "tokens_per_proof": 382512,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 11,   "max_agent_name": "ab92e21d86c6",   "compressions": 4,   "contagion_count": 0,   "sorry_trajectory": [     0,     0,     0,     0,     0,     0,     0,     13,     16   ],   "session_elapsed_min": 1608,   "ts": "2026-06-10T22:15:05" }

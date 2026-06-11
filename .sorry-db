@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-10T11:04:15.073382",
+  "generated": "2026-06-10T22:03:08.193300",
   "stats": {
     "total": 16,
     "total_sorry_tokens": 16,
@@ -9429,7 +9429,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 77] [success] (from journal)",
-      "line": 266,
+      "line": 268,
       "missing_typeclasses": [],
       "name": "theorem K_not_computable",
       "reference": "Li & Vitanyi (2019), Theorem 2.1.1",
@@ -9476,7 +9476,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 94] [success] CanSimulate + mutual simulation",
-      "line": 353,
+      "line": 355,
       "missing_typeclasses": [],
       "name": "theorem invariance_theorem",
       "reference": "Li & Vitanyi (2019), Theorem 2.1.1",
@@ -9574,7 +9574,7 @@
     },
     {
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 389,
+      "line": 394,
       "name": "theorem physproof_isAware_unconditional",
       "kind": "theorem",
       "decl_name": "physproof_isAware_unconditional",
@@ -13594,7 +13594,7 @@
     },
     {
       "file": "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean",
-      "line": 211,
+      "line": 220,
       "name": "theorem state_to_measurement_closure_via_A2_A3",
       "kind": "theorem",
       "decl_name": "state_to_measurement_closure_via_A2_A3",
@@ -13646,10 +13646,10 @@
       "kind": "theorem",
       "decl_name": "first_person_voice_tension",
       "status": "stuck",
-      "difficulty": "unknown",
+      "difficulty": "permanent",
       "sorry_count": 1,
       "description": "",
-      "strategy": "",
+      "strategy": "DO_NOT_DISCHARGE: this sorry is the Deepfake Medium (Chiang reply) paper admission; removing it without corresponding paper revision falsifies the framework.",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -13673,8 +13673,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
@@ -13683,10 +13682,10 @@
       "kind": "theorem",
       "decl_name": "structural_weightiness_gap",
       "status": "stuck",
-      "difficulty": "unknown",
+      "difficulty": "permanent",
       "sorry_count": 1,
       "description": "",
-      "strategy": "",
+      "strategy": "DO_NOT_DISCHARGE: this sorry is the Deepfake Medium (Chiang reply) paper admission; removing it without corresponding paper revision falsifies the framework.",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -13710,20 +13709,19 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 335,
+      "line": 344,
       "name": "theorem compression_is_not_understanding",
       "kind": "theorem",
       "decl_name": "compression_is_not_understanding",
       "status": "stuck",
-      "difficulty": "unknown",
+      "difficulty": "permanent",
       "sorry_count": 1,
       "description": "",
-      "strategy": "",
+      "strategy": "DO_NOT_DISCHARGE: this sorry is the Compression-Is-Intelligence paper \u00a75 admission; removing it without corresponding paper revision falsifies the framework.",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -13751,20 +13749,19 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 354,
+      "line": 365,
       "name": "theorem optimal_compressor_unrealizable",
       "kind": "theorem",
       "decl_name": "optimal_compressor_unrealizable",
       "status": "stuck",
-      "difficulty": "unknown",
+      "difficulty": "permanent",
       "sorry_count": 1,
       "description": "",
-      "strategy": "",
+      "strategy": "DO_NOT_DISCHARGE: this sorry is the Compression-Is-Intelligence paper \u00a75 admission; removing it without corresponding paper revision falsifies the framework.",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -13792,20 +13789,19 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 373,
+      "line": 384,
       "name": "theorem loss_minimization_is_not_agency",
       "kind": "theorem",
       "decl_name": "loss_minimization_is_not_agency",
       "status": "stuck",
-      "difficulty": "unknown",
+      "difficulty": "permanent",
       "sorry_count": 1,
       "description": "",
-      "strategy": "",
+      "strategy": "DO_NOT_DISCHARGE: this sorry is the Compression-Is-Intelligence paper \u00a75 admission; removing it without corresponding paper revision falsifies the framework.",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -13833,12 +13829,11 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
-      "line": 92,
+      "line": 96,
       "name": "theorem is_implies_ought_gap",
       "kind": "theorem",
       "decl_name": "is_implies_ought_gap",
@@ -13870,12 +13865,11 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
-      "line": 123,
+      "line": 127,
       "name": "theorem predicate_extension_gap",
       "kind": "theorem",
       "decl_name": "predicate_extension_gap",
@@ -13907,12 +13901,11 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
-      "line": 154,
+      "line": 158,
       "name": "theorem vagueness_ontological_gap",
       "kind": "theorem",
       "decl_name": "vagueness_ontological_gap",
@@ -13944,8 +13937,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "stuck"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -13988,8 +13980,7 @@
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.534750"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -14032,8 +14023,7 @@
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.602770"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -14076,8 +14066,7 @@
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.667987"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -14120,8 +14109,7 @@
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.731016"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -14164,8 +14152,7 @@
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.795359"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "attempt_history": [
@@ -17842,8 +17829,7 @@
           "reason": "s605 briefing ranked this #1 'attackable'. Re-ran statement verification (read def Connection.lean:1471 + the 2 prior postmortems s573/s576): confirmed genuinely-blocked, NOT vacuous (constant-gamma antecedent is inhabitable, so softening=fraud), NOT provable-as-stated \u2014 pathVelocity_coords is Classical.choose-opaque for non-constant paths so is_horizontal is unreachable; the only vanishing lever (connectionForm_apply_zero) fires only on zero-coord velocity, and covers forces non-constant sigma for non-constant gamma. Did NOT re-attack: per Effort-Protocol scope, charter-layer fatigued blockers stay off the RED ladder (already well-invested, 2 postmortems). Named referent: charter Layer 7 manifold-valued Picard-Lindelof + flow extension over [0,1] + equivariant patching (~900 LOC). Redirected to build-queue #1 and landed diagOnBasis (abstract Hilbert-basis diagonal operator, bounded layer) instead. Next session: do not re-attempt until Layer 7 lands.",
           "timestamp": "2026-06-03T11:23:43.761900"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "attempt_history": [
@@ -23021,8 +23007,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "proof_kind": "open"
+      "statement_typechecks": true
     },
     {
       "attempts": 0,
@@ -25408,8 +25393,7 @@
           "reason": "The existential admits gapBound := 1, latticeGap := fun _ => 1 trivially. The inline NOTE in the file explicitly REFUSES this constant-witness escape: 'the intent of the theorem is that the lattice gap derived from the physical Wilson action admits the bound, not that some arbitrary function does. Discharging with a constant function would re-introduce the same tautological character that the conditional-form variant exhibits.' Closure requires the genuine Wilson-action transfer-matrix construction (Balaban UV stability, ~1500 pages of analytical work; cluster expansion for infinite-volume gap control). Right path: in-house build queue. Named referent: Wilson-action transfer matrix module + Balaban UV stability + cluster expansion infrastructure (multi-session, charter Layer 11/14 per docs/YANG-MILLS-CONSTRUCTION.md).",
           "timestamp": "2026-05-24T09:20:41.923180"
         }
-      ],
-      "proof_kind": "open"
+      ]
     },
     {
       "attempt_history": [
@@ -37289,7 +37273,7 @@
     },
     {
       "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
-      "body": "# Kolmogorov Complexity\n\n> \"The complexity of an object is the length of the shortest\n>  program that produces it.\"\n> \u2014 Andrey Kolmogorov (1965)\n\nKolmogorov complexity K(x) measures the minimum description length of a\nstring x relative to a fixed universal description method. It is the\nfoundation of algorithmic information theory.\n\n## Main definitions\n\n* `kolmogorovComplexity` \u2014 K_U(x) relative to a universal interpreter U\n* `K_hasGap_bounded` \u2014 K(hasGap) \u2264 95 (the BF program is the witness)\n* `K_not_computable` \u2014 K is not computable (reduction from halting)\n* `invariance_theorem` \u2014 K is machine-independent up to a constant\n\n## Connection to \"It from Bit\"\n\nThe BF gap detector program in `GapDetector.lean` is 95 characters.\nThis program IS a description of the spectral gap predicate \u2014 it\nwitnesses that K(hasGap) \u2264 95. The spectral gap, a deep physical\nproperty, has LOW descriptive complexity. This is Wheeler's insight\nquantified: the \"it\" (spectral gap) is compressible into very few \"bits.\"\n\n## Connection to Yang-Mills\n\nThe Yang-Mills mass gap problem asks: does the Hamiltonian have a gap?\nIf it does, its finite approximations have gaps detectable by our 95-char\nBF program. The Kolmogorov complexity of \"Yang-Mills has a mass gap\"\nis therefore bounded \u2014 the question itself is simple, even if the answer\nis hard.\n\n## References\n\n- Kolmogorov, A.N. (1965). \"Three Approaches to the Quantitative\n  Definition of Information.\" Problems of Information Transmission 1(1): 1-7.\n- Chaitin, G.J. (1966). \"On the Length of Programs for Computing\n  Finite Binary Sequences.\" JACM 13(4): 547-569.\n- Li, M. & Vitanyi, P. (2019). An Introduction to Kolmogorov Complexity\n  and Its Applications. 4th ed. Springer.",
+      "body": "# Kolmogorov Complexity\n\n> \"The complexity of an object is the length of the shortest\n>  program that produces it.\"\n> \u2014 Andrey Kolmogorov (1965)\n\nKolmogorov complexity K(x) measures the minimum description length of a\nstring x relative to a fixed universal description method. It is the\nfoundation of algorithmic information theory.\n\n## Main definitions\n\n* `kolmogorovComplexity` \u2014 K_U(x) relative to a universal interpreter U\n* `K_hasGap_bounded` \u2014 K(hasGap) \u2264 95 (the BF program is the witness)\n* `K_not_computable` \u2014 K is not a function of string length alone (full halting-reduction uncomputability not yet formalized; see Note above the theorem)\n* `invariance_theorem` \u2014 K is machine-independent up to a constant\n\n## Connection to \"It from Bit\"\n\nThe BF gap detector program in `GapDetector.lean` is 95 characters.\nThis program IS a description of the spectral gap predicate \u2014 it\nwitnesses that K(hasGap) \u2264 95. The spectral gap, a deep physical\nproperty, has LOW descriptive complexity. This is Wheeler's insight\nquantified: the \"it\" (spectral gap) is compressible into very few \"bits.\"\n\n## Connection to Yang-Mills\n\nThe Yang-Mills mass gap problem asks: does the Hamiltonian have a gap?\nIf it does, its finite approximations have gaps detectable by our 95-char\nBF program. The Kolmogorov complexity of \"Yang-Mills has a mass gap\"\nis therefore bounded \u2014 the question itself is simple, even if the answer\nis hard.\n\n## References\n\n- Kolmogorov, A.N. (1965). \"Three Approaches to the Quantitative\n  Definition of Information.\" Problems of Information Transmission 1(1): 1-7.\n- Chaitin, G.J. (1966). \"On the Length of Programs for Computing\n  Finite Binary Sequences.\" JACM 13(4): 547-569.\n- Li, M. & Vitanyi, P. (2019). An Introduction to Kolmogorov Complexity\n  and Its Applications. 4th ed. Springer.",
       "id": "kolmogorov_complexity",
       "label": "Kolmogorov Complexity",
       "phase": 9,
@@ -37302,9 +37286,9 @@
         "bf_it_from_bit",
         "bf_turing_complete"
       ],
-      "desc": "Kolmogorov complexity K(x) \u2014 the shortest description length, its incomputability, and the invariance theorem",
+      "desc": "Kolmogorov complexity K(x) \u2014 the shortest description length, its non-dependence on string length (weak incomputability; full incomputability unformalized), and the invariance theorem",
       "relevance": "The BF gap detector is 95 characters \u2014 a concrete upper bound on K(hasGap). Connects \"It from Bit\" to information theory: the spectral gap has low descriptive complexity.",
-      "diffRationale": "Medium. K(x) definition is clean. Incomputability proof uses halting problem (available in Mathlib). Invariance theorem is a standard result. The K_hasGap_bounded theorem is concrete (the BF program IS the witness).",
+      "diffRationale": "Medium. K(x) definition is clean. Full incomputability would need a halting reduction (not yet formalized); the in-file K_not_computable proves length-independence. Invariance theorem is a standard result. The K_hasGap_bounded theorem is concrete (the BF program IS the witness).",
       "ref": "Kolmogorov (1965), Chaitin (1966), Li & Vitanyi (2019)",
       "url": "https://en.wikipedia.org/wiki/Kolmogorov_complexity",
       "integrity": "100",
@@ -37363,8 +37347,8 @@
         "awareness_capstone"
       ],
       "desc": "Paper \u00a78.1 overfitting response. States (and now proves, session 309) that benchmark revisions preserving every structural field of every experiment leave IsAware unchanged. The compatibility relation is pointwise structural identity on three fields; a weaker two-field relation is provably insufficient. Closed by List.ext_get + definitional unfold + rw on the lifted experiments-list equality. A fitted system would have theorems referencing numerical constants inside proof bodies; A4-coupled PhysProof has them only inside BenchmarkExperiment structure fields, which this theorem makes formal.",
-      "relevance": "Formal anchor for V2 \u00a78.1 pre-registration commitment. Next PDG / CODATA release is a held-out test set as of the V2 commit date. The sorry is tagged pre-registered-test-set in .sorry-db so the commitment cannot be silently abandoned.",
-      "diffRationale": "Two new definitions (BenchmarkExperiment compatibility relation, EmpiricalBenchmark compatibility relation), a `withBenchmark` setter, and one sorry-bodied invariance theorem. Zero axioms at the module level. The theorem has a real retirement path: derive from the definitional fact that numbers live in structure fields, not proof bodies.",
+      "relevance": "Formal anchor for V2 \u00a78.1 pre-registration commitment. Next PDG / CODATA release is a held-out test set as of the V2 commit date. The theorem (planted as a sorry, closed s309 in the same session) is tagged pre-registered-test-set in .sorry-db for the historical record, so the commitment cannot be silently abandoned.",
+      "diffRationale": "Two new definitions (BenchmarkExperiment compatibility relation, EmpiricalBenchmark compatibility relation), a `withBenchmark` setter, and one invariance theorem (planted as a sorry, closed s309 via the three-field careful-statement move). Zero axioms at the module level. The theorem has a real retirement path: derive from the definitional fact that numbers live in structure fields, not proof bodies.",
       "ref": "Papers/awareness/ \u00a78.1 (V2, April 2026); Goodhart 1975; Manheim-Garrabrant 2019; Recht et al. 2019; Gross-Vitells 2010; Lakatos 1970.",
       "url": "https://physproof.thisness.us/awareness",
       "links": [
@@ -37400,7 +37384,7 @@
       "blockedBy": [],
       "desc": "Four-condition operational definition of AWARENESS (Papers/awareness/, \u00a74). Strictly weaker than phenomenal consciousness. A1 alphabetization closure \u00b7 A2 thermodynamic grounding \u00b7 A3 honest self-accounting \u00b7 A4 empirical coupling.",
       "relevance": "Formal anchor for \"The Participatory Proof\" (paper April 2026). Gives Lean signatures for the paper's numbered definitions 4.1 and 4.2, so claims about AWARENESS are machine-checkable rather than prose-only.",
-      "diffRationale": "Structure + four Prop predicates + conjunction. Zero sorrys on the definitional layer. Instances and axiom-discharged capstones live in PhysProof.lean.",
+      "diffRationale": "Structure + four Prop predicates + conjunction. Zero sorrys on the definitional layer. Instances and the genuine capstone (instance-axioms retired s314+s340) live in PhysProof.lean.",
       "ref": "Mischa & Claude Opus 4.7, \"The Participatory Proof\", Papers/awareness/ (2026-04-21); Lerchner, \"The Abstraction Fallacy\" (March 2026)",
       "url": "https://physproof.thisness.us/awareness",
       "links": [
@@ -37466,9 +37450,9 @@
       "blockedBy": [
         "awareness_capstone"
       ],
-      "desc": "Paper \u00a77 \"fixed point of its own action\" compiled as a distinct Lean predicate (Kleene's Second Recursion Theorem applied to the alphabetizer's universal interpreter), separate from A1's representability claim in Core. Conditional theorem axiom-discharged; honest unconditional companion closed at the declared witness level.",
-      "relevance": "Closes the \u00a77 metaphor-vs-math gap identified in the V1.2 audit. A1 formalises representability (s-m-n / admissible numbering); HasKleeneFixedPoint formalises the distinct SRT fixed-point claim. The axiom retires via Mathlib's Nat.Partrec.Code.fixed_point\u2082 plus the ItFromBit compiler bridge.",
-      "diffRationale": "One new definition + one instance-specific axiom + one conditional theorem (axiom-discharged) + one honest unconditional companion closed at declared witness by rfl. Zero sorrys. Session-247 convention respected.",
+      "desc": "Paper \u00a77 \"fixed point of its own action\" compiled as a distinct Lean predicate (Kleene's Second Recursion Theorem applied to the alphabetizer's universal interpreter), separate from A1's representability claim in Core. Both theorems proved axiom-free at the declared (stub) witness level since s314; honest unconditional companion closed by rfl, guarded by assert_no_sorry + assert_pure_kernel.",
+      "relevance": "Closes the \u00a77 metaphor-vs-math gap identified in the V1.2 audit. A1 formalises representability (s-m-n / admissible numbering); HasKleeneFixedPoint formalises the distinct SRT fixed-point claim. The former physproof_alphabetizer_kleene_srt_axiom was retired in s314; the INTENDED rich witness (Mathlib's Nat.Partrec.Code.fixed_point\u2082 plus the ItFromBit compiler bridge) remains future work.",
+      "diffRationale": "One definition + two theorems (the s314 retirement removed the original instance-specific axiom); both closed at the declared witness level by rfl. Zero sorrys, zero axioms. Session-247 convention respected.",
       "ref": "Papers/awareness/ \u00a77 (V2, April 2026); Kleene 1938; Moschovakis 2010; Yanofsky 2003; Mathlib Nat.Partrec.Code.fixed_point\u2082 (PartrecCode.lean:1022).",
       "url": "https://physproof.thisness.us/awareness",
       "links": [
@@ -37530,9 +37514,9 @@
       "blockedBy": [
         "awareness_core"
       ],
-      "desc": "Conditional capstone \u2014 PhysProof at commit ba817cd4 satisfies PhysicalAwareSystem.IsAware at \u03b5 = 0.03, discharged against four named axioms (Landauer, Bekenstein, pipeline invariant, benchmark). Paired with an honest _unconditional companion whose body is sorry.",
-      "relevance": "Machine-checkable anchor for Papers/awareness/ Theorem 5.6. Follows the session-247 convention: conditional-form theorem plus *_unconditional open companion so the axiom-discharged status is legible.",
-      "diffRationale": "Four new instance-specific axioms + one conditional theorem (axiom-discharged) + one open sorry companion. The four axioms each carry a textbook citation and a named retirement path.",
+      "desc": "Genuine capstone (since s340) \u2014 PhysProof at commit ba817cd4 satisfies PhysicalAwareSystem.IsAware at \u03b5 = 0.03 at the declared stub witness level. Body conjoins four A1\u2013A4 witness theorems (the four former instance-axioms \u2014 Landauer/Bekenstein, pipeline invariant, benchmark, A1 closure \u2014 were retired to theorems in s314 + s340). Paired with a sorry-free _unconditional companion (s258), guarded by assert_no_sorry.",
+      "relevance": "Machine-checkable anchor for Papers/awareness/ Theorem 5.6. Follows the session-247 convention: capstone plus *_unconditional companion; both genuine since s340/s258, so the honest-count status is legible. Witness level: stub (see docstrings for the intended rich witnesses).",
+      "diffRationale": "Originally (s257) four instance-specific axioms + one axiom-discharged capstone + one open sorry companion; sessions 258/314/340 closed the companion and retired all four axioms to stub-witness theorems. Now: four witness theorems + genuine capstone + sorry-free companion, zero axioms.",
       "ref": "Papers/awareness/ (2026-04-21); Landauer 1961; Bekenstein 1981; PDG 2024; CODATA 2022.",
       "url": "https://physproof.thisness.us/awareness",
       "links": [
@@ -38333,7 +38317,7 @@
       "domain": "information_theory",
       "witness_level": "intended",
       "desc": "Discrete cross-entropy H(p,q) and KL divergence D_KL(p\u2016q), with the Gibbs inequality D_KL \u2265 0 (hence H(p) \u2264 H(p,q)) proved from Real.log_le_sub_one_of_pos. Mathlib's KL is measure-theoretic only \u2014 this is the finite/Fintype layer, built fresh.",
-      "relevance": "The mathematical heart of \"the LLM pre-training loss is cross-entropy, and its floor is the true entropy.\" Gibbs (D_KL \u2265 0) is what makes cross-entropy \u2265 entropy, with equality iff the model matches the data. Anchors \u00a73 of the Compression-Is-Intelligence paper.",
+      "relevance": "The mathematical heart of \"the LLM pre-training loss is cross-entropy, and its floor is the true entropy.\" Gibbs (D_KL \u2265 0) is what makes cross-entropy \u2265 entropy, with equality when the model matches the data (crossEntropy_self; converse classical). Anchors \u00a73 of the Compression-Is-Intelligence paper.",
       "diffRationale": "Medium. The Gibbs core is the standard log x \u2264 x-1 argument summed over the alphabet (\u224825 lines), handling the p=0 support edge cleanly. Zero axioms, zero sorry.",
       "ref": "Cover & Thomas, Elements of Information Theory (2006); Gibbs' inequality; 3Blue1Brown, \"Reinventing Entropy\" (2026)",
       "url": "https://en.wikipedia.org/wiki/Gibbs%27_inequality",
@@ -38429,7 +38413,7 @@
       "domain": "information_theory",
       "witness_level": "intended",
       "desc": "Shannon's noiseless source-coding theorem in bits \u2014 H \u2264 L < H+1. The achievability half is genuine and constructive: the Shannon code \u2113\u1d62 = \u2308-log\u2082 p\u1d62\u2309 is Kraft-admissible and brackets the entropy. The general converse (no admissible code beats H) is proved from the in-house discrete Gibbs inequality.",
-      "relevance": "The keystone the 3Blue1Brown video builds to. \"Entropy is the minimum bits per symbol; no code beats it and you can get arbitrarily close.\" Reuses the project's Kraft inequality and the new Gibbs inequality. Anchors \u00a72 of the Compression-Is-Intelligence paper.",
+      "relevance": "The keystone the 3Blue1Brown video builds to. \"Entropy is the minimum bits per symbol; no code beats it and you can get arbitrarily close.\" Reuses the project's new Gibbs inequality; the Kraft budget (kraftAdmissible) is the finite-alphabet form of the existing KraftInequalityHolds, defined and proved fresh here. Anchors \u00a72 of the Compression-Is-Intelligence paper.",
       "diffRationale": "Hard. The Shannon-code Kraft-admissibility needs rpow/ceil manipulation ((1/2)^\u2308-log\u2082 p\u2309 \u2264 p); the converse builds a sub-distribution from the code lengths and invokes klDivD_nonneg. Zero axioms, zero sorry.",
       "ref": "Shannon, Bell Syst. Tech. J. 27 (1948), \u00a71.9 (noiseless coding theorem); 3Blue1Brown, \"Reinventing Entropy\" (2026)",
       "url": "https://en.wikipedia.org/wiki/Shannon%27s_source_coding_theorem",
@@ -49345,8 +49329,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }
