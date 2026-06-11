@@ -20,6 +20,15 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 WORKER_FILE="$PROJECT_DIR/dashboard/dist/index.js"
 
+# The credential-resolution help below has always offered ".env" as option 3,
+# but nothing loaded it — the variables only worked when exported in the
+# calling shell. Load it here so option 3 is real on every machine.
+if [ -f "$PROJECT_DIR/.env" ]; then
+    set -a
+    . "$PROJECT_DIR/.env"
+    set +a
+fi
+
 ACCOUNT_ID="${CF_ACCOUNT_ID:-0e9177e2217d7e43ef702b28ef906314}"
 KV_NAMESPACE_ID="${CF_KV_NAMESPACE_ID:-3997ceb3dec04d4b87bfbaaa20262a23}"
 WORKER_NAME="physproof-dash"
@@ -231,15 +240,19 @@ if [ -z "$CF_ANALYTICS_TOKEN" ] && command -v secret-tool >/dev/null 2>&1; then
 fi
 
 # Layer 3: 1Password (interactive — requires prior `op signin`)
+# OP_CF_ITEM defaults to legion's item ID; satellite clones whose 1Password
+# account holds the credential under a different item set OP_CF_ITEM in .env
+# (the Mac item is poebkecmsdn4ynw7mdrzfyp5tq — same field labels).
+OP_CF_ITEM="${OP_CF_ITEM:-buzlgp6tlch7m26crxckb6kjcq}"
 if [ -z "$CRED_SOURCE" ]; then
     echo "-> Fetching Cloudflare credentials from 1Password..."
     # Scoped token first ("Deploy API Token" field on the Cloudflare item);
     # absent field falls through silently to the legacy Global API Key.
-    CF_API_TOKEN=$(op item get buzlgp6tlch7m26crxckb6kjcq --fields label="Deploy API Token" --reveal 2>/dev/null || echo "")
+    CF_API_TOKEN=$(op item get "$OP_CF_ITEM" --fields label="Deploy API Token" --reveal 2>/dev/null || echo "")
     if [ -n "$CF_API_TOKEN" ]; then
         CRED_SOURCE="1password (scoped token)"
     else
-        CF_API_KEY=$(op item get buzlgp6tlch7m26crxckb6kjcq --fields label="Global API Key" --reveal 2>/dev/null || echo "")
+        CF_API_KEY=$(op item get "$OP_CF_ITEM" --fields label="Global API Key" --reveal 2>/dev/null || echo "")
         if [ -n "$CF_API_KEY" ]; then
             CRED_SOURCE="1password (global key)"
         fi
@@ -257,7 +270,7 @@ if [ -z "$CRED_SOURCE" ]; then
         echo "  keyring and future deploys will not prompt again."
         exit 1
     fi
-    CF_ANALYTICS_TOKEN=$(op item get buzlgp6tlch7m26crxckb6kjcq --fields label="Analytics API Token" --reveal 2>/dev/null || echo "")
+    CF_ANALYTICS_TOKEN=$(op item get "$OP_CF_ITEM" --fields label="Analytics API Token" --reveal 2>/dev/null || echo "")
 
     # Opportunistically cache to keyring so next deploy skips op entirely.
     # Cache failure is loud but non-fatal (set -e would otherwise abort the
