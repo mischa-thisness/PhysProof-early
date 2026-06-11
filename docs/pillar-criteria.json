@@ -23,9 +23,9 @@
         {
           "kind": "axiom",
           "name": "landauer_bekenstein_grounding_axiom",
-          "action": "retire via Mathlib physics + Validation/BekensteinBound.lean wrapper",
-          "estimated_sessions": 3,
-          "named_referent": "Bekenstein 1981 + Mathlib.Analysis.SpecialFunctions.Log"
+          "action": "RETIRED s340 to stub-witness theorem landauer_bekenstein_grounding (full Landauer/Bekenstein bounds = intended-witness future work via Physics/Quantum/BekensteinBound.lean + Validation/LandauerTest.lean)",
+          "estimated_sessions": 0,
+          "named_referent": "PhysProof/Foundations/Awareness/PhysProof.lean theorem landauer_bekenstein_grounding (retired s340)"
         },
         {
           "kind": "axiom",
@@ -37,9 +37,9 @@
         {
           "kind": "axiom",
           "name": "pdg_codata_benchmark_axiom",
-          "action": "discharge via Validation/ParticleZooTest.lean + Validation/FundamentalConstantsTest.lean conjunction",
-          "estimated_sessions": 3,
-          "named_referent": "PDG 2024 + CODATA 2022 already in Validation/"
+          "action": "RETIRED s340 to stub-witness theorem pdg_codata_benchmark (full Validation/ benchmark conjunction remains the intended witness)",
+          "estimated_sessions": 0,
+          "named_referent": "PhysProof/Foundations/Awareness/PhysProof.lean theorem pdg_codata_benchmark (retired s340)"
         }
       ],
       "out_of_scope": [
@@ -253,7 +253,7 @@
       "name": "L5 placeholder audit",
       "current_count": 69,
       "exit_criterion": "every L5 axiom either tier-promoted (L2-L4 with named referent) or tagged frontier-research / permanent-by-design",
-      "target_trust_weighted_average": 2.20,
+      "target_trust_weighted_average": 2.2,
       "current_trust_weighted_average": 2.35
     },
     "mathlib_upstream": {

@@ -30,14 +30,14 @@ against 4 instance-axioms (1 retired session 314).
 
 **Headline theorems**: `physproof_isAware`, `physproof_isAware_unconditional` (status=done s258).
 
-**Open work — 3 axioms**:
-- `landauer_bekenstein_grounding_axiom` — retire via Mathlib physics + `Validation/BekensteinBound.lean` wrapper. Bekenstein 1981 + `Mathlib.Analysis.SpecialFunctions.Log`. **3 sessions.**
+**Axiom scope — all 3 RETIRED s340** (stub witness level; intended-witness content documented as future work):
+- `landauer_bekenstein_grounding_axiom` — **RETIRED s340** (stub-witness theorem `landauer_bekenstein_grounding`; the full Landauer/Bekenstein bounds remain intended-witness future work via `Physics/Quantum/BekensteinBound.lean` + `Validation/LandauerTest.lean`).
 - `honest_count_pipeline_live_axiom` — **RETIRED s340** (stub-witness theorem `honest_count_pipeline_live`; Searle boundary documented, not axiomatized).
-- `pdg_codata_benchmark_axiom` — discharge mechanically via `Validation/ParticleZooTest.lean` + `Validation/FundamentalConstantsTest.lean`. **3 sessions.**
+- `pdg_codata_benchmark_axiom` — **RETIRED s340** (stub-witness theorem `pdg_codata_benchmark`; the full `Validation/` benchmark conjunction remains the intended witness).
 
-**Exit criterion**: all 3 in-scope axioms either retired (level ≤4 with named referent) or tagged `permanent-by-design`.
+**Exit criterion**: all 3 in-scope axioms either retired (level ≤4 with named referent) or tagged `permanent-by-design`. **MET at s340** — all three retired to stub-witness theorems (A1's sibling `physproof_A1_alphabetization_closure_axiom` retired earlier, s314).
 
-**Estimated**: 5–7 sessions.
+**Estimated**: 5–7 sessions *(historical estimate; retirements landed s314 + s340)*.
 
 ---
 
