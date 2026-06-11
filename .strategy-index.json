@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-10T11:04:15.718279",
+  "generated": "2026-06-11T07:46:44.357732",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -20623,6 +20623,24 @@
         "unusedSectionVars",
         "dense_image_iff"
       ]
+    },
+    {
+      "description": "**Reusing the field essay's pipeline verbatim** \u2014 root HTML \u2192",
+      "session": 647,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Validating before deploying.** All 5 SVGs checked well-formed XML",
+      "session": 647,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Choosing the title as part of the piece.** Rejected the offered \"The",
+      "session": 647,
+      "heading": "What worked",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -23033,51 +23051,6 @@
   "activity_strategies": [
     {
       "type": "strategy",
-      "context": "session_633",
-      "description": "session 633: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "eLpNorm_le_of_eLpNorm_indicator_le",
-      "description": "MCT half in \u222b\u207b not eLpNorm: rewrite eLpNorm 2 = (\u222b\u207b\u2016f\u2016\u2091\u00b2)^(1/2), MCT via lintegral_iSup' on increasing-cover indicators, bound each truncation's \u222b\u207b by C\u00b2 (eLpNorm\u00b2), then rpow back. The \u211d\u22650\u221e rpow bookkeeping is the cost"
-    },
-    {
-      "type": "strategy",
-      "context": "session_634",
-      "description": "session 634: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "unbdMulUO_spectrum",
-      "description": "Resolvent direction needs the algebra \u03c6\u00b7(\u03c6-z)\u207b\u00b9 = 1 + z(\u03c6-z)\u207b\u00b9 (a.e. bounded) to keep the inverse's image in D_\u03c6 \u2014 the one fact that distinguishes the unbounded resolvent from the bounded mulL2 case."
-    },
-    {
-      "type": "discovery",
-      "context": "unbdMulUO_spectrum",
-      "description": "\u03c3(M_\u03c6) = essRange \u03c6 PROVEN for the unbounded multiplication operator \u2014 axiom-clean [propext, Classical.choice, Quot.sound], zero sorry. Resolvent direction (no finiteness) + approximate-eigenvector direction (\u03c3-finite). Charter Layer 1 spectral capstone."
-    },
-    {
-      "type": "strategy",
-      "context": "session_636",
-      "description": "session 636: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "session_637",
-      "description": "session 637: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "discovery",
-      "context": "positionOperator_pointSpectrum",
-      "description": "The position operator has NO eigenvectors (pointSpectrum Q = \u2205): every level set {x|(x:\u2102)=z} is a null singleton under Lebesgue. The famous 'no |x\u27e9 eigenstate in L\u00b2' \u2014 \u03c3(Q)=\u211d is all approximate, never exact, eigenvectors."
-    },
-    {
-      "type": "discovery",
-      "context": "gappedOperator_continuousSpectrum_subset",
-      "description": "continuousSpectrum(gapped) \u2286 [\u0394,\u221e) \u2014 pure set algebra over proven facts (spectrum minus point spectrum = ({0}\u222a[\u0394,\u221e))\\{0}), no dense-range needed. The structural half of the decomposition; the \u2287 (every z\u2265\u0394 is continuous) needs the dense-range argument, carried forward."
-    },
-    {
-      "type": "strategy",
       "context": "s644-dual-track",
       "description": "Two parallel tracks: (1) LOCK gappedOperator continuousSpectrum=[\u0394,\u221e) via direct dense-range \u2014 orthogonal-complement K\u15ee=\u22a5 tested against bounded-window indicators, no self-adjointness; then BUILD the reusable in-house IsSelfAdjoint(unbdMulUO) bridge + position-operator continuous spectrum. (2) Land "
     },
@@ -23120,6 +23093,11 @@
       "type": "discovery",
       "context": "momentumOperator",
       "description": "All 3 probes pass FIRST TRY. The carry-forward priced this as 'a larger build' for 4+ sessions; the actual gap is one conjugation module: Mathlib already holds the Fourier unitary at the exact space, the comap-domain trick makes e\u2218T\u2218e\u207b\u00b9 definitional, and the three transport levers (dense_image / isC"
+    },
+    {
+      "type": "discovery",
+      "context": "awareness_capstone",
+      "description": "Fleet audit of all 6 Interesting Papers: 65 verified findings. The drift is one-directional \u2014 the Lean got STRONGER (axioms retired s314/s340, sorrys closed) while published surfaces still tell the weaker pre-s340 story. Now fixing @dashboard metadata that has advertised a nonexistent open sorry sin"
     }
   ],
   "effectiveness": [
@@ -27565,10 +27543,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2891,
+    "journal_insights": 2894,
     "successful_attempts": 306,
     "failed_attempts": 37,
-    "activity_events": 18,
+    "activity_events": 10,
     "effectiveness_scored": 295
   },
   "by_module": {

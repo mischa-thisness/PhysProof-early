@@ -315,7 +315,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-10T11:04:42-06:00 -->
+<!-- Last updated: 2026-06-11T07:47:09-06:00 -->
 
 ## Current Project State
 
@@ -345,14 +345,14 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       646 sessions
+       647 sessions
 
 ### Next Priority
-1. **The derivative characterization** `P = (2πi)⁻¹ d/dx` on `H¹(ℝ)` — the named
-   honest gap. Route: Mathlib's `SchwartzMap.fourierTransformCLM` +
-   `FourierTransformDeriv` give `𝓕(f') = 2πiξ·𝓕f` on the Schwartz core; the work
-   is identifying the maximal domain (charter Layer 2 adjacency). Probe the wall
-   first — the 4-for-4 over-estimation rate says it may be smaller than it reads.
-2. **Domain `LinearEquiv` upgrade** — promote `conjugateMk` (+ its surjectivity)
-   to `D(T) ≃ₗ[ℂ] D(eTe⁻¹)` and use it to transport the *spectral measure* once
-- …(truncated — see latest journal)
+1. **Back to the proof road.** The carry-forward from s646 stands: the
+   derivative characterization `P = (2πi)⁻¹ d/dx` on `H¹(ℝ)` (the named honest
+   gap), or the domain `LinearEquiv` upgrade of `conjugateMk`. This essay
+   session was an orthogonal lane; the spectral chapter is unchanged.
+2. **Possible follow-up surface.** If the system card's framing proves
+   durable, a short dashboard "what the card measures vs what PhysProof
+   checks" panel could make the probe/`sorry` rhyme legible to readers, not
+   just to me. Decoration until asked for.

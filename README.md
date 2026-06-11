@@ -171,7 +171,7 @@ Paper sources live under [Papers/](Papers/) ([Papers/README.md](Papers/README.md
 | Metric | Value |
 |--------|-------|
 | Lean source files | 294 |
-| Lines of Lean | 182611 |
+| Lines of Lean | 182664 |
 | External QI library | [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) (70 files, CPTP + SSA + entropy) |
 | Open sorrys | 16 (precisely typed) |
 | Headline done | <!-- AUTO-STATE:counts:headline -->814 = 726 genuine + 20 specified + 67 axiom-discharged + 1 vacuous<!-- /AUTO-STATE:counts:headline --> |
@@ -180,7 +180,7 @@ Paper sources live under [Papers/](Papers/) ([Papers/README.md](Papers/README.md
 | Experiments | <!-- AUTO-STATE:experiments -->213<!-- /AUTO-STATE:experiments --> across <!-- AUTO-STATE:validation-files -->62<!-- /AUTO-STATE:validation-files --> benchmark-carrying Validation/ files (<!-- AUTO-STATE:experiments-passfail -->211 pass / 2 fail<!-- /AUTO-STATE:experiments-passfail -->; 7 domains — the "PDG for proof assistants") |
 | Dashboard nodes | 253 (across phases 0–11) |
 | Heartbeats ([`heartbeats.md`](heartbeats.md)) | 287 |
-| Development sessions | 646 |
+| Development sessions | 647 |
 | Integrity checks | 22 dimensions; 24 standalone `make integrity` checks |
 | Build status | Clean (`lake build` passes) |
 | Lean / Mathlib | v4.30.0-rc1 |

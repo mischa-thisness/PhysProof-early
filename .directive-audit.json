@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-06-10T17:19:04Z",
+  "generated_at": "2026-06-11T13:47:09Z",
   "sessions_audited": 10,
   "directives_total": 42,
   "counts_by_status": {
@@ -90,8 +90,8 @@
     {
       "directive": "[pre-s310] Auto-deploy on smoke pass: commit + push + `make deploy` to the live dashboard.",
       "status": "warn",
-      "evidence": "3 dashboard commits, 0 deploys detected",
-      "count": 3,
+      "evidence": "5 dashboard commits, 0 deploys detected",
+      "count": 5,
       "rule": "audit_auto_deploy"
     },
     {

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-10T11:04:13.596217",
+  "generated": "2026-06-11T07:46:42.230841",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -9887,77 +9887,77 @@
     },
     "kolmogorovComplexity": {
       "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
-      "line": 158,
+      "line": 160,
       "kind": "def",
       "signature": "noncomputable def kolmogorovComplexity (U : UniversalInterpreter) (x : List UInt8) : \u2115",
       "hash": "6d90e3e0771b4fab"
     },
     "bfInterpreter": {
       "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
-      "line": 177,
+      "line": 179,
       "kind": "def",
       "signature": "noncomputable def bfInterpreter : UniversalInterpreter where eval",
       "hash": "31a34c25b2f616ce"
     },
     "gapDetectorLength": {
       "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
-      "line": 188,
+      "line": 190,
       "kind": "def",
       "signature": "def gapDetectorLength : \u2115 := gapDetectorUnaryAST.length /-! ## Part III: The Three Theorems -/ /",
       "hash": "7e3c15f5d38d1b32"
     },
     "K_hasGap_bounded": {
       "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
-      "line": 208,
+      "line": 210,
       "kind": "theorem",
       "signature": "theorem K_hasGap_bounded : gapDetectorLength \u2264 95",
       "hash": "73741adadc3a811b"
     },
     "K_auxInterp_zero": {
       "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
-      "line": 241,
+      "line": 243,
       "kind": "theorem",
       "signature": "private theorem K_auxInterp_zero : kolmogorovComplexity auxInterp [0] = 1 := by unfold kolmogorovComplexity have hex : \u2203 p, auxInterp.eval p = some [0]",
       "hash": "56283f3140f78daf"
     },
     "K_auxInterp_one": {
       "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
-      "line": 257,
+      "line": 259,
       "kind": "theorem",
       "signature": "private theorem K_auxInterp_one : kolmogorovComplexity auxInterp [1] = 0 := by unfold kolmogorovComplexity split \u00b7 next h => exfalso obtain \u27e8p, hp\u27e9",
       "hash": "1b87a70a677d770d"
     },
     "K_not_computable": {
       "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
-      "line": 266,
+      "line": 268,
       "kind": "theorem",
       "signature": "theorem K_not_computable : \u00ac \u2203 (f : \u2115 \u2192 \u2115), \u2200 (U : UniversalInterpreter) (x : List UInt8), kolmogorovComplexity U x = f x.length",
       "hash": "c898f2fa0599c909"
     },
     "CanSimulate": {
       "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
-      "line": 291,
+      "line": 293,
       "kind": "def",
       "signature": "def CanSimulate (U V : UniversalInterpreter) (c : \u2115) : Prop := \u2200 (p : \u2115) (x : List UInt8), V.eval p = some x \u2192 \u2203 (q : \u2115), U.eval q = some x \u2227 q \u2264 p + c /",
       "hash": "ec1e92d0a27e15cb"
     },
     "kolmogorov_simulate_le": {
       "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
-      "line": 302,
+      "line": 304,
       "kind": "theorem",
       "signature": "theorem kolmogorov_simulate_le (U V : UniversalInterpreter) (c : \u2115) (hsim : CanSimulate U V c) (x : List UInt8) (hV : \u2203 p, V.eval p = some x) : kolmogorovComplexity U x \u2264 kolmogorovComplexity V x + c",
       "hash": "8b87ab2ee4eed471"
     },
     "invariance_theorem": {
       "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
-      "line": 353,
+      "line": 355,
       "kind": "theorem",
       "signature": "theorem invariance_theorem (U\u2081 U\u2082 : UniversalInterpreter) (c\u2081\u2082 : \u2115) (c\u2082\u2081 : \u2115) (hsim\u2081\u2082 : CanSimulate U\u2081 U\u2082 c\u2081\u2082) (hsim\u2082\u2081 : CanSimulate U\u2082 U\u2081 c\u2082\u2081) : \u2203 (c : \u2115), \u2200 (x : List UInt8),",
       "hash": "2f6a68744d4264a5"
     },
     "K_hasGap_witnesses_it_from_bit": {
       "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
-      "line": 389,
+      "line": 391,
       "kind": "theorem",
       "signature": "theorem K_hasGap_witnesses_it_from_bit (spec : FiniteSpectrum) (fuel : \u2115) (hfuel : (encodeUnary spec).length * 25 + 1200 \u2264 fuel) :",
       "hash": "bae82e0df08b55d3"
@@ -10048,28 +10048,28 @@
     },
     "ThermodynamicGrounding": {
       "file": "PhysProof/Foundations/Awareness/Core.lean",
-      "line": 165,
+      "line": 167,
       "kind": "def",
       "signature": "def ThermodynamicGrounding : Prop := 0 < S.P.temperature /",
       "hash": "04f3cfae0accfad2"
     },
     "HonestlyClassifies": {
       "file": "PhysProof/Foundations/Awareness/Core.lean",
-      "line": 181,
+      "line": 186,
       "kind": "def",
       "signature": "def HonestlyClassifies : Prop := \u2203 d : List S.A.sym, S.classifier.classify d = ProofKind.genuine /",
       "hash": "3449f73b3f0aa99f"
     },
     "EmpiricallyAnchored": {
       "file": "PhysProof/Foundations/Awareness/Core.lean",
-      "line": 205,
+      "line": 210,
       "kind": "def",
       "signature": "def EmpiricallyAnchored (\u03b5 : \u211d) : Prop := \u2200 e \u2208 S.benchmark.experiments, |e.predicted - e.measured| \u2264 \u03b5 * e.errorBound /",
       "hash": "2c72ab96116c6957"
     },
     "IsAware": {
       "file": "PhysProof/Foundations/Awareness/Core.lean",
-      "line": 215,
+      "line": 220,
       "kind": "def",
       "signature": "def IsAware (\u03b5 : \u211d) : Prop := AlphabetizationClosure S \u2227 ThermodynamicGrounding S \u2227 HonestlyClassifies S \u2227 EmpiricallyAnchored S \u03b5",
       "hash": "14380af87467163b"
@@ -10314,70 +10314,70 @@
     },
     "detectorAlphabetizer": {
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 81,
+      "line": 83,
       "kind": "def",
       "signature": "def detectorAlphabetizer : Alphabetizer siliconSubstrate leanCharAlphabet where interp",
       "hash": "d9232afad7064e20"
     },
     "classifyProofKindClassifier": {
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 96,
+      "line": 100,
       "kind": "def",
       "signature": "def classifyProofKindClassifier : HonestClassifier leanCharAlphabet where classify",
       "hash": "84fc320777824dcf"
     },
     "pdgCodataBenchmarkMinimal": {
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 107,
+      "line": 111,
       "kind": "def",
       "signature": "def pdgCodataBenchmarkMinimal : EmpiricalBenchmark where experiments",
       "hash": "68897a4408d00674"
     },
     "physproofSystem": {
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 113,
+      "line": 117,
       "kind": "def",
       "signature": "def physproofSystem : PhysicalAwareSystem where P",
       "hash": "1e8d3636124eb823"
     },
     "physproof_A1_alphabetization_closure": {
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 189,
+      "line": 193,
       "kind": "theorem",
       "signature": "theorem physproof_A1_alphabetization_closure : PhysicalAwareSystem.AlphabetizationClosure physproofSystem",
       "hash": "ad14de7d9f629722"
     },
     "landauer_bekenstein_grounding": {
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 234,
+      "line": 238,
       "kind": "theorem",
       "signature": "theorem landauer_bekenstein_grounding : PhysicalAwareSystem.ThermodynamicGrounding physproofSystem",
       "hash": "8412ee6e90c8f0ba"
     },
     "honest_count_pipeline_live": {
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 281,
+      "line": 285,
       "kind": "theorem",
       "signature": "theorem honest_count_pipeline_live : PhysicalAwareSystem.HonestlyClassifies physproofSystem",
       "hash": "4acfe6351ab7b1d3"
     },
     "pdg_codata_benchmark": {
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 324,
+      "line": 329,
       "kind": "theorem",
       "signature": "theorem pdg_codata_benchmark : PhysicalAwareSystem.EmpiricallyAnchored physproofSystem 0.03",
       "hash": "5cbd3a85429d7d69"
     },
     "physproof_isAware": {
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 354,
+      "line": 359,
       "kind": "theorem",
       "signature": "theorem physproof_isAware : PhysicalAwareSystem.IsAware physproofSystem 0.03",
       "hash": "72ccc2f98a2232da"
     },
     "physproof_isAware_unconditional": {
       "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
-      "line": 389,
+      "line": 396,
       "kind": "theorem",
       "signature": "theorem physproof_isAware_unconditional : PhysicalAwareSystem.IsAware physproofSystem 0.03",
       "hash": "c6566574aac2f3b0"
@@ -13303,42 +13303,42 @@
     },
     "crossEntropy": {
       "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
-      "line": 80,
+      "line": 81,
       "kind": "def",
       "signature": "noncomputable def crossEntropy (p q : FinDist \u03b1) : \u211d := - \u2211 i, p.prob i * Real.log (q.prob i) /",
       "hash": "f116a58cc896b495"
     },
     "klDivD": {
       "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
-      "line": 85,
+      "line": 86,
       "kind": "def",
       "signature": "noncomputable def klDivD (p q : FinDist \u03b1) : \u211d := \u2211 i, p.prob i * Real.log (p.prob i / q.prob i) /",
       "hash": "a25c54e7861fed86"
     },
     "klDivD_nonneg": {
       "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
-      "line": 93,
+      "line": 94,
       "kind": "theorem",
       "signature": "theorem klDivD_nonneg (p q : FinDist \u03b1) (hq : \u2200 i, 0 < q.prob i) : 0 \u2264 klDivD p q",
       "hash": "3ee94d18f5c967d7"
     },
     "crossEntropy_eq_H_add_kl": {
       "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
-      "line": 120,
+      "line": 121,
       "kind": "theorem",
       "signature": "theorem crossEntropy_eq_H_add_kl (p q : FinDist \u03b1) (hq : \u2200 i, 0 < q.prob i) : crossEntropy p q = H p + klDivD p q",
       "hash": "cff5580114eeba5f"
     },
     "gibbs_inequality": {
       "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
-      "line": 138,
+      "line": 139,
       "kind": "theorem",
       "signature": "theorem gibbs_inequality (p q : FinDist \u03b1) (hq : \u2200 i, 0 < q.prob i) : H p \u2264 crossEntropy p q",
       "hash": "134353eee396489b"
     },
     "crossEntropy_self": {
       "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
-      "line": 144,
+      "line": 145,
       "kind": "theorem",
       "signature": "theorem crossEntropy_self (p : FinDist \u03b1) (hp : \u2200 i, 0 < p.prob i) : crossEntropy p p = H p",
       "hash": "64169cb89fd2ccbb"
@@ -13450,63 +13450,63 @@
     },
     "L": {
       "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
-      "line": 88,
+      "line": 90,
       "kind": "def",
       "signature": "noncomputable def L (d : FinDist \u03b1) (\u2113 : \u03b1 \u2192 \u2115) : \u211d := \u2211 i, d.prob i * (\u2113 i : \u211d) /",
       "hash": "1f8324a9a4c63fcb"
     },
     "kraftAdmissible": {
       "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
-      "line": 93,
+      "line": 95,
       "kind": "def",
       "signature": "def kraftAdmissible (\u2113 : \u03b1 \u2192 \u2115) : Prop := (\u2211 i, (1 / 2 : \u211d) ^ (\u2113 i)) \u2264 1 /",
       "hash": "1065487a4493d76e"
     },
     "shannonCode": {
       "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
-      "line": 96,
+      "line": 98,
       "kind": "def",
       "signature": "noncomputable def shannonCode (d : FinDist \u03b1) (i : \u03b1) : \u2115 := \u2308- Real.logb 2 (d.prob i)\u2309\u208a /",
       "hash": "e299b37dbc8e18de"
     },
     "Hb_eq_sum": {
       "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
-      "line": 99,
+      "line": 101,
       "kind": "theorem",
       "signature": "theorem Hb_eq_sum (d : FinDist \u03b1) : Hb d = \u2211 i, d.prob i * (- Real.logb 2 (d.prob i))",
       "hash": "ee85e64eb7c156fb"
     },
     "shannonCode_kraft_admissible": {
       "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
-      "line": 109,
+      "line": 111,
       "kind": "theorem",
       "signature": "theorem shannonCode_kraft_admissible (p : FinDist \u03b1) (hp : \u2200 i, 0 < p.prob i) : kraftAdmissible (shannonCode p)",
       "hash": "aa131c80757d9224"
     },
     "shannon_length_ge": {
       "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
-      "line": 130,
+      "line": 132,
       "kind": "theorem",
       "signature": "theorem shannon_length_ge (p : FinDist \u03b1) : Hb p \u2264 L p (shannonCode p) := by rw [Hb_eq_sum] unfold L refine Finset.sum_le_sum (fun i _ => ?_) refine mul_le_mul_of_nonneg_left ?_ (p.nonneg i) simp only [shannonCode] exact Nat.le_ceil _ /",
       "hash": "369d224020b85ccd"
     },
     "shannon_length_lt": {
       "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
-      "line": 140,
+      "line": 142,
       "kind": "theorem",
       "signature": "theorem shannon_length_lt (p : FinDist \u03b1) (hp : \u2200 i, 0 < p.prob i) : L p (shannonCode p) < Hb p + 1",
       "hash": "d9c754cdc0d16619"
     },
     "source_coding_theorem": {
       "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
-      "line": 168,
+      "line": 170,
       "kind": "theorem",
       "signature": "theorem source_coding_theorem (p : FinDist \u03b1) (hp : \u2200 i, 0 < p.prob i) : \u2203 \u2113 : \u03b1 \u2192 \u2115, kraftAdmissible \u2113 \u2227 Hb p \u2264 L p \u2113 \u2227 L p \u2113 < Hb p + 1",
       "hash": "945c2ae906b0b88a"
     },
     "entropy_le_expected_length": {
       "file": "PhysProof/Foundations/InformationTheory/SourceCoding.lean",
-      "line": 180,
+      "line": 182,
       "kind": "theorem",
       "signature": "theorem entropy_le_expected_length (p : FinDist \u03b1) (\u2113 : \u03b1 \u2192 \u2115) (hadm : kraftAdmissible \u2113) : Hb p \u2264 L p \u2113",
       "hash": "9aa0765abdc9c662"
@@ -16166,56 +16166,56 @@
     },
     "formula_to_is_closure_via_A4": {
       "file": "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean",
-      "line": 141,
+      "line": 150,
       "kind": "theorem",
       "signature": "theorem formula_to_is_closure_via_A4 (S : PhysicalAwareSystem) (\u03b5 : \u211d) (hA4 : EmpiricallyAnchored S \u03b5) : \u2200 e \u2208 S.benchmark.experiments, |e.predicted - e.measured| \u2264 \u03b5 * e.errorBound",
       "hash": "16738ae3127a533e"
     },
     "syntax_to_semantics_closure_via_A1": {
       "file": "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean",
-      "line": 160,
+      "line": 169,
       "kind": "theorem",
       "signature": "theorem syntax_to_semantics_closure_via_A1 (S : PhysicalAwareSystem) (hA1 : AlphabetizationClosure S) : \u2203 code : List S.A.sym, \u2200 p : S.P.state, S.f.interp code (S.f.enc p) = S.f.f p",
       "hash": "cda54c382d7d7606"
     },
     "P_to_Q_partial_closure_via_awareness": {
       "file": "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean",
-      "line": 184,
+      "line": 193,
       "kind": "theorem",
       "signature": "theorem P_to_Q_partial_closure_via_awareness (S : PhysicalAwareSystem) (\u03b5 : \u211d) : IsAware S \u03b5 \u2194 AlphabetizationClosure S \u2227 ThermodynamicGrounding S \u2227 HonestlyClassifies S \u2227 EmpiricallyAnchored S \u03b5",
       "hash": "06c69990446d4bac"
     },
     "state_to_measurement_closure_via_A2_A3": {
       "file": "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean",
-      "line": 211,
+      "line": 220,
       "kind": "theorem",
       "signature": "theorem state_to_measurement_closure_via_A2_A3 (S : PhysicalAwareSystem) (hA2 : ThermodynamicGrounding S) (hA3 : HonestlyClassifies S) : (0 < S.P.temperature) \u2227 (\u2203 d : List S.A.sym, S.classifier.classify d = ProofKind.genuine)",
       "hash": "b3e4e32f31654892"
     },
     "state_to_measurement_closure_via_A2_A3_unconditional": {
       "file": "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean",
-      "line": 233,
+      "line": 242,
       "kind": "theorem",
       "signature": "theorem state_to_measurement_closure_via_A2_A3_unconditional : \u2203 (S : PhysicalAwareSystem), (0 < S.P.temperature) \u2227 (\u2203 d : List S.A.sym, S.classifier.classify d = ProofKind.genuine)",
       "hash": "6c4b0471006e0ef1"
     },
     "closureWitness": {
       "file": "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean",
-      "line": 268,
+      "line": 277,
       "kind": "def",
       "signature": "def closureWitness : RevElephantGap \u2192 Type 1 | .formula_to_is => \u2200 (S : PhysicalAwareSystem) (\u03b5 : \u211d), EmpiricallyAnchored S \u03b5 \u2192 Unit | .syntax_to_semantics => \u2200 (S : PhysicalAwareSystem), AlphabetizationClosure S \u2192 Unit | .physical_to_qualia => \u2200 (S : PhysicalAwareSystem) (\u03b5 : \u211d), IsAware S \u03b5 \u2192 Unit | .state_to_measurement => \u2200 (S : PhysicalAwareSystem), ThermodynamicGrounding S \u2192 HonestlyClassifies S \u2192 Unit",
       "hash": "3ca3a8e5dfd0e458"
     },
     "closedGaps": {
       "file": "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean",
-      "line": 290,
+      "line": 300,
       "kind": "def",
       "signature": "def closedGaps : List RevElephantGap := [ .formula_to_is, .syntax_to_semantics , .physical_to_qualia, .state_to_measurement ] /",
       "hash": "1fd38a0c197b6655"
     },
     "admittedGaps": {
       "file": "PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean",
-      "line": 295,
+      "line": 307,
       "kind": "def",
       "signature": "def admittedGaps : List RevElephantGap := [ .is_to_ought, .predicate_to_extension, .fitness_to_warranted ] /",
       "hash": "6e631b4738212f51"
@@ -16355,133 +16355,133 @@
     },
     "classifyEntropyClaim": {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 176,
+      "line": 178,
       "kind": "def",
       "signature": "def classifyEntropyClaim : EntropyClaim \u2192 ClaimDisposition | .entropyIsExpectedSurprisal => .provenInHouse | .entropyIsCompressionLimit => .provenInHouse | .kraftBoundsCodeLengths => .provenInHouse | .crossEntropyUpperBoundsEntropy => .provenInHouse | .crossEntropyIsPretrainingLoss => .trueIdentityModelingClaim | .compressionIsIntelligence => .statedCorrespondence | .optimalCompressorIsIdeal => .permanentGap | .scalingApproachesEntropyFloor => .empiricallyCorrelated /-! ## The provenInHouse clai",
       "hash": "9e85d093d0a4b08a"
     },
     "entropyIsExpectedSurprisal_exhibit": {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 226,
+      "line": 228,
       "kind": "theorem",
       "signature": "theorem entropyIsExpectedSurprisal_exhibit : classifyEntropyClaim .entropyIsExpectedSurprisal = .provenInHouse",
       "hash": "77221999690cbed2"
     },
     "entropyIsCompressionLimit_exhibit": {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 235,
+      "line": 237,
       "kind": "theorem",
       "signature": "theorem entropyIsCompressionLimit_exhibit : classifyEntropyClaim .entropyIsCompressionLimit = .provenInHouse",
       "hash": "aefddc4af9cc1919"
     },
     "kraftBoundsCodeLengths_exhibit": {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 244,
+      "line": 246,
       "kind": "theorem",
       "signature": "theorem kraftBoundsCodeLengths_exhibit : classifyEntropyClaim .kraftBoundsCodeLengths = .provenInHouse",
       "hash": "19619b085424e323"
     },
     "crossEntropyUpperBoundsEntropy_exhibit": {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 251,
+      "line": 253,
       "kind": "theorem",
       "signature": "theorem crossEntropyUpperBoundsEntropy_exhibit : classifyEntropyClaim .crossEntropyUpperBoundsEntropy = .provenInHouse",
       "hash": "0290d8026695b44c"
     },
     "crossEntropyIsPretrainingLoss_exhibit": {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 260,
+      "line": 262,
       "kind": "theorem",
       "signature": "theorem crossEntropyIsPretrainingLoss_exhibit : classifyEntropyClaim .crossEntropyIsPretrainingLoss = .trueIdentityModelingClaim",
       "hash": "b70a491d9c2c4792"
     },
     "compressionIsIntelligence_exhibit": {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 273,
+      "line": 279,
       "kind": "theorem",
       "signature": "theorem compressionIsIntelligence_exhibit : classifyEntropyClaim .compressionIsIntelligence = .statedCorrespondence",
       "hash": "26192f9f78c0cbe2"
     },
     "optimalCompressorIsIdeal_exhibit": {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 283,
+      "line": 291,
       "kind": "theorem",
       "signature": "theorem optimalCompressorIsIdeal_exhibit : classifyEntropyClaim .optimalCompressorIsIdeal = .permanentGap",
       "hash": "81a301bb5a4b5655"
     },
     "scalingApproachesEntropyFloor_exhibit": {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 293,
+      "line": 302,
       "kind": "theorem",
       "signature": "theorem scalingApproachesEntropyFloor_exhibit : classifyEntropyClaim .scalingApproachesEntropyFloor = .empiricallyCorrelated",
       "hash": "13f4a97e7dd5337c"
     },
     "allEntropyClaims": {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 299,
+      "line": 308,
       "kind": "def",
       "signature": "def allEntropyClaims : List EntropyClaim := [ .entropyIsExpectedSurprisal, .entropyIsCompressionLimit, .kraftBoundsCodeLengths, .crossEntropyUpperBoundsEntropy, .crossEntropyIsPretrainingLoss, .compressionIsIntelligence, .optimalCompressorIsIdeal, .scalingApproachesEntropyFloor ] /",
       "hash": "e207e0c01048a565"
     },
     "compression_claims_audit": {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 307,
+      "line": 316,
       "kind": "theorem",
       "signature": "theorem compression_claims_audit : (allEntropyClaims.filter (fun c => classifyEntropyClaim c == .provenInHouse)).length = 4 \u2227 (allEntropyClaims.filter (fun c => classifyEntropyClaim c == .trueIdentityModelingClaim)).length = 1 \u2227 (allEntropyClaims.filter (fun c => classifyEntropyClaim c == .statedCorrespondence)).length = 1 \u2227 (allEntropyClaims.filter (fun c => classifyEntropyClaim c == .empiricallyCorrelated)).length = 1 \u2227 (allEntropyClaims.filter (fun c => classifyEntropyClaim c == .permanentGap",
       "hash": "d2873018580eb978"
     },
     "compression_is_not_understanding": {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 335,
+      "line": 344,
       "kind": "theorem",
       "signature": "theorem compression_is_not_understanding : \u2200 {\u03b1 : Type} [Fintype \u03b1] (p q : FinDist \u03b1), (\u2200 i, 0 < q.prob i) \u2192 \u2203 understands : FinDist \u03b1 \u2192 Prop, understands p \u2227 \u2203 r : FinDist \u03b1, \u00ac understands r",
       "hash": "42d0e9345e17f7e8"
     },
     "optimal_compressor_unrealizable": {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 354,
+      "line": 365,
       "kind": "theorem",
       "signature": "theorem optimal_compressor_unrealizable : \u2200 {\u03b1 : Type} [Fintype \u03b1] (_p : FinDist \u03b1), \u2203 (attainsOptimum : (\u03b1 \u2192 \u2115) \u2192 Prop) (\u2113_ideal : \u03b1 \u2192 \u2115), attainsOptimum \u2113_ideal \u2227 \u2203 \u2113_real : \u03b1 \u2192 \u2115, \u00ac attainsOptimum \u2113_real",
       "hash": "98beedd425ef938b"
     },
     "loss_minimization_is_not_agency": {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 373,
+      "line": 384,
       "kind": "theorem",
       "signature": "theorem loss_minimization_is_not_agency : \u2200 {\u03b1 : Type} [Fintype \u03b1] (p : FinDist \u03b1), \u2203 bearsAgency : FinDist \u03b1 \u2192 Prop, bearsAgency p \u2227 \u2203 r : FinDist \u03b1, \u00ac bearsAgency r",
       "hash": "a8476b1a75c471a0"
     },
     "compressionPermanentGaps": {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 382,
+      "line": 393,
       "kind": "def",
       "signature": "def compressionPermanentGaps : List String := [ \"compression_is_not_understanding\"",
       "hash": "df256ef03b93005e"
     },
     "is_implies_ought_gap": {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
-      "line": 92,
+      "line": 96,
       "kind": "theorem",
       "signature": "theorem is_implies_ought_gap : \u2200 (S : PhysicalAwareSystem) (\u03b5 : \u211d), PhysicalAwareSystem.EmpiricallyAnchored S \u03b5 \u2192",
       "hash": "a7df8cc58dbd66c6"
     },
     "predicate_extension_gap": {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
-      "line": 123,
+      "line": 127,
       "kind": "theorem",
       "signature": "theorem predicate_extension_gap : \u2200 (A : DiscreteAlphabet) (pred : List A.sym \u2192 Prop),",
       "hash": "93167d7508bbaf95"
     },
     "vagueness_ontological_gap": {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
-      "line": 154,
+      "line": 158,
       "kind": "theorem",
       "signature": "theorem vagueness_ontological_gap : \u2200 (bench : EmpiricalBenchmark),",
       "hash": "ee515fdb7c80c2e9"
     },
     "acknowledgedGaps": {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
-      "line": 168,
+      "line": 172,
       "kind": "def",
       "signature": "def acknowledgedGaps : List String := [ \"is_implies_ought_gap\"",
       "hash": "847e274d5959093a"
@@ -16530,49 +16530,49 @@
     },
     "classifyPhenomenon": {
       "file": "PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean",
-      "line": 145,
+      "line": 150,
       "kind": "def",
       "signature": "def classifyPhenomenon : ProofKind \u2192 Phenomenon | .genuine => .anamorphosis | .specified => .blocked | .axiomDischarged => .cornucopia | .vacuous => .diagonalisation | .unclassified => .phantom /",
       "hash": "042d216c8bb1e273"
     },
     "anamorphosis_exhibit": {
       "file": "PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean",
-      "line": 159,
+      "line": 164,
       "kind": "theorem",
       "signature": "theorem anamorphosis_exhibit : classifyPhenomenon ProofKind.genuine = Phenomenon.anamorphosis",
       "hash": "61ea57dbaa4acbc6"
     },
     "blocked_exhibit": {
       "file": "PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean",
-      "line": 169,
+      "line": 174,
       "kind": "theorem",
       "signature": "theorem blocked_exhibit : classifyPhenomenon ProofKind.specified = Phenomenon.blocked",
       "hash": "5e4e1ddd12a2909e"
     },
     "cornucopia_exhibit": {
       "file": "PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean",
-      "line": 180,
+      "line": 185,
       "kind": "theorem",
       "signature": "theorem cornucopia_exhibit : classifyPhenomenon ProofKind.axiomDischarged = Phenomenon.cornucopia",
       "hash": "cac6b9df896b6701"
     },
     "diagonalisation_exhibit": {
       "file": "PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean",
-      "line": 194,
+      "line": 203,
       "kind": "theorem",
       "signature": "theorem diagonalisation_exhibit : classifyPhenomenon ProofKind.vacuous = Phenomenon.diagonalisation",
       "hash": "aedbbd956f722d1a"
     },
     "phantom_exhibit": {
       "file": "PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean",
-      "line": 208,
+      "line": 217,
       "kind": "theorem",
       "signature": "theorem phantom_exhibit : classifyPhenomenon ProofKind.unclassified = Phenomenon.phantom",
       "hash": "e451c8a6d443c079"
     },
     "five_to_four_correspondence": {
       "file": "PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean",
-      "line": 243,
+      "line": 252,
       "kind": "theorem",
       "signature": "theorem five_to_four_correspondence : Function.Surjective classifyPhenomenon \u2227 Function.Injective classifyPhenomenon \u2227 \u2203 k : ProofKind, classifyPhenomenon k = Phenomenon.phantom",
       "hash": "da6675d1b7b22188"
