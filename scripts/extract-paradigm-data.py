@@ -88,9 +88,11 @@ def load_sources(verbose=False):
         if verbose:
             print("  .audit-db not found, using empty defaults", file=sys.stderr)
 
-    # Validation files
+    # Validation files — recursive: Validation/ gained 5 subdirectories in commit
+    # e328d871 (2026-04-24); a flat glob silently drops them (incl. the Bell pillar)
     sources['validation_files'] = sorted(
-        glob.glob(os.path.join(PROJECT_DIR, 'PhysProof', 'Validation', '*.lean'))
+        glob.glob(os.path.join(PROJECT_DIR, 'PhysProof', 'Validation', '**', '*.lean'),
+                  recursive=True)
     )
     if verbose:
         print(f"  Found {len(sources['validation_files'])} validation files", file=sys.stderr)

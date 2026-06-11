@@ -33,6 +33,10 @@ from typing import Any, Dict, Optional
 
 ROOT = Path(__file__).resolve().parents[1]
 ACTIVITY_LOG = ROOT / "JOURNAL" / "activity.log"
+# Touched by `emit.sh --stats` right after it writes the limits line —
+# its mtime cross-checks the wall-clock age heuristic for old-format
+# (no ts: field) limits lines.
+EMIT_STATS_STAMP = ROOT / ".emit-stats-done"
 
 # Budget thresholds (hardcoded defaults).
 THRESH_5H_WARN = 20      # % remaining below which → warn-mode
@@ -46,6 +50,9 @@ _LIMITS_RE = re.compile(
     r"5h:(\d+)/(\d+)/(\d+),7d:(\d+)/(\d+)/(\d+)"
 )
 _TS_RE = re.compile(r"^\[(\d{2}):(\d{2}):(\d{2})\]")
+# Epoch-seconds field emit.sh appends to limits lines (s615):
+#   ... 5h:U/T/R,7d:U/T/R,ts:EPOCH
+_TS_EPOCH_RE = re.compile(r",ts:(\d+)\b")
 
 # A limits line older than this is treated as STALE: the emit-sysmetrics
 # daemon refreshes every ~60s, so anything beyond a few minutes means the
@@ -54,12 +61,25 @@ STALE_AFTER_SECONDS = 600  # 10 minutes
 
 
 def _line_age_seconds(line: str) -> Optional[int]:
-    """Age in seconds of an activity.log line from its [HH:MM:SS] prefix.
+    """Age in seconds of an activity.log limits line.
 
-    activity.log stamps only wall-clock time (no date), so we assume the
-    line is from today and handle midnight wrap: a timestamp that lands more
-    than a minute in the future is read as yesterday's.
+    Preferred: the `ts:EPOCH` field emit.sh appends to limits lines
+    (s615) — exact and date-aware.
+
+    Fallback for old-format lines: the [HH:MM:SS] prefix. It carries no
+    date, so we assume the line is from today and handle midnight wrap
+    (a stamp more than a minute in the future is read as yesterday's).
+    That heuristic ALIASES at 24h multiples — a day-old line written
+    shortly before the current wall time reads as fresh — so it is
+    cross-checked against the .emit-stats-done mtime, which the same
+    `emit.sh --stats` run touches seconds after writing the limits line.
     """
+    m = _TS_EPOCH_RE.search(line)
+    if m:
+        try:
+            return int(max(0, time.time() - int(m.group(1))))
+        except Exception:
+            pass
     m = _TS_RE.match(line.strip())
     if not m:
         return None
@@ -70,9 +90,20 @@ def _line_age_seconds(line: str) -> Optional[int]:
         age = (now - stamp).total_seconds()
         if age < -60:  # stamp is in the "future" → it was yesterday
             age += 86400
-        return int(max(0, age))
+        age = int(max(0, age))
     except Exception:
         return None
+    # Aliasing cross-check: a limits line cannot be meaningfully fresher
+    # than the last stats emit. If the stamp is much older than the
+    # wall-clock heuristic claims, the line predates today — trust the
+    # stamp's age. (120s slack covers the stats-run write→touch gap.)
+    try:
+        stamp_age = int(time.time() - EMIT_STATS_STAMP.stat().st_mtime)
+        if stamp_age > age + 120:
+            age = stamp_age
+    except OSError:
+        pass
+    return age
 
 
 def find_latest_limits() -> Optional[Dict[str, Any]]:

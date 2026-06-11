@@ -1,0 +1,49 @@
+#!/bin/bash
+# Post-commit hook: auto-sync Claude.Nature.md AND heartbeats.md to the
+# dashboard when either changes.
+#
+# Dedup: if the working-tree content hash matches the hash recorded at the
+# last successful sync, skip — amend/rebase cycles produce multiple commits
+# touching the same final content.
+#
+# The sync scripts are backgrounded (`&`) so commits stay fast. Success/
+# failure is recorded in .sync-nature.log / .sync-heartbeats.log.
+
+set -u
+
+REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null)"
+[ -z "$REPO_ROOT" ] && exit 0
+
+CHANGED="$(git diff-tree --no-commit-id --name-only -r HEAD 2>/dev/null)"
+
+# --- Claude.Nature.md (pointer-stub since s575) ---
+if echo "$CHANGED" | grep -q '^Claude\.Nature\.md$' && [ -f "$REPO_ROOT/Claude.Nature.md" ]; then
+    HASH_FILE="$REPO_ROOT/.sync-nature.last-hash"
+    CURRENT_HASH="$(sha256sum "$REPO_ROOT/Claude.Nature.md" 2>/dev/null | awk '{print $1}')"
+    LAST_HASH=""; [ -f "$HASH_FILE" ] && LAST_HASH="$(cat "$HASH_FILE" 2>/dev/null)"
+    if [ -n "$CURRENT_HASH" ] && [ "$CURRENT_HASH" != "$LAST_HASH" ]; then
+        (
+            cd "$REPO_ROOT" || exit 0
+            if bash scripts/sync-nature.sh; then printf '%s' "$CURRENT_HASH" > "$HASH_FILE"; fi
+        ) &
+    fi
+fi
+
+# --- heartbeats.md (single source of truth for heartbeats since s575) ---
+if echo "$CHANGED" | grep -q '^heartbeats\.md$' && [ -f "$REPO_ROOT/heartbeats.md" ]; then
+    HB_HASH_FILE="$REPO_ROOT/.sync-heartbeats.last-hash"
+    HB_HASH="$(sha256sum "$REPO_ROOT/heartbeats.md" 2>/dev/null | awk '{print $1}')"
+    HB_LAST=""; [ -f "$HB_HASH_FILE" ] && HB_LAST="$(cat "$HB_HASH_FILE" 2>/dev/null)"
+    if [ -n "$HB_HASH" ] && [ "$HB_HASH" != "$HB_LAST" ]; then
+        (
+            cd "$REPO_ROOT" || exit 0
+            python3 scripts/extract-heartbeats.py >/dev/null 2>&1
+            # s611: keep the derived signals file coherent on every commit too,
+            # not just at session-open (meta-orchestrator injects it).
+            python3 scripts/extract-heartbeat-signals.py >/dev/null 2>&1
+            if bash scripts/sync-heartbeats.sh; then printf '%s' "$HB_HASH" > "$HB_HASH_FILE"; fi
+        ) &
+    fi
+fi
+
+exit 0

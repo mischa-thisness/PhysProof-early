@@ -2,6 +2,9 @@
 # sorry-scan.sh — Scans all .lean files and generates/updates .sorry-db
 # Groups sorrys by parent declaration (theorem/def/lemma/etc.)
 # Writes with backup + post-write JSON validation (restores .sorry-db.bak on corruption)
+# Refuses to run on an unparseable .sorry-db, and refuses any write that would
+# shed done-entry provenance (count-floor guard; SORRY_SCAN_ALLOW_DONE_DROP=1
+# overrides). Entries whose file disappeared flip to 'orphaned', never 'done'.
 # Usage: ./scripts/sorry-scan.sh
 
 set -euo pipefail
@@ -13,6 +16,18 @@ if [ ! -d "$LEAN_DIR" ]; then
     done
 fi
 [ ! -d "$LEAN_DIR" ] && echo "ERROR: Cannot find Lean source directory." && exit 1
+
+# Serialize the whole read-modify-write under flock (same pattern as
+# lake-build.sh). The pre-commit hook and the session loop both run scans;
+# unserialized writers race on .sorry-db. SORRY_SCAN_NO_LOCK=1 skips.
+LOCK_FILE=".sorry-db.lock"
+if [ "${SORRY_SCAN_NO_LOCK:-}" != "1" ]; then
+    exec 9>"$LOCK_FILE"
+    if ! flock -w 120 9; then
+        echo "ERROR: sorry-scan: could not acquire $LOCK_FILE within 120s — another .sorry-db writer is running." >&2
+        exit 1
+    fi
+fi
 
 echo "Scanning $LEAN_DIR/ for sorry's..."
 
@@ -102,17 +117,27 @@ DECL_RE = re.compile(
 # Load old db for preserving annotations
 old_db = {}
 old_db_by_decl = {}  # secondary index by (file, decl_name) for cross-kind matching
+old_db_parsed_ok = False  # gates the .bak refresh below
+old_done_count = 0        # floor for the done-count guard below
 if os.path.exists(db_file):
     try:
         with open(db_file) as f:
             for s in json.load(f).get("sorrys", []):
                 key = (s.get("file", ""), s.get("name", ""))
                 old_db[key] = s
+                if s.get("status") == "done":
+                    old_done_count += 1
                 decl_name = s.get("decl_name", "")
                 if decl_name:
                     old_db_by_decl[(s.get("file", ""), decl_name)] = s
-    except (json.JSONDecodeError, KeyError):
-        pass
+        old_db_parsed_ok = True
+    except (json.JSONDecodeError, KeyError, AttributeError, TypeError, ValueError) as e:
+        # An unparseable db must never degrade to an empty old_db: the rewrite
+        # below would silently drop every done entry (the proof-provenance
+        # record). Refuse instead.
+        print(f"ERROR: existing {db_file} cannot be parsed: {e}", file=sys.stderr)
+        print(f"ERROR: refusing to scan — restore {db_file} from {db_file}.bak or git, then re-run.", file=sys.stderr)
+        sys.exit(1)
 
 entries = []  # grouped by (file, declaration)
 all_nodes = []  # @dashboard nodes extracted from source files
@@ -392,13 +417,20 @@ for filepath in sorted(glob.glob(os.path.join(lean_dir, '**/*.lean'), recursive=
                           'statement_typechecks']:
                 if field in old and old[field]:
                     entry[field] = old[field]
-            # Entry was just scanned with sorry — never inherit "done" status
-            if entry['status'] == 'done':
+            # Entry was just scanned with sorry — never inherit "done" status,
+            # nor "orphaned" (a restored file with a live sorry is open again)
+            if entry['status'] in ('done', 'orphaned'):
                 entry['status'] = 'open'
 
         entries.append(entry)
 
-# Mark old entries that disappeared as done, and preserve already-done entries
+# Mark old entries that disappeared as done, and preserve already-done entries.
+# A disappeared entry only counts as done when its FILE still exists — a
+# deleted/renamed file takes its open sorrys with it, so those flip to
+# 'orphaned', never 'done' (deletion-driven done-inflation, audit 2026-06-10).
+orphaned_now = 0       # entries newly orphaned by this scan
+orphaned_total = 0     # all not-done entries whose file is missing
+done_missing_file = 0  # historical 'done' entries whose file is missing (report only)
 for (old_file, old_name), old_entry in old_db.items():
     # Skip phantom entries from previous scans (no real declaration)
     decl_name = old_entry.get('decl_name', '')
@@ -415,10 +447,23 @@ for (old_file, old_name), old_entry in old_db.items():
     )
     if already_in_scan:
         continue
-    if old_entry.get('status') != 'done':
+    file_exists = bool(old_file) and os.path.exists(old_file)
+    if old_entry.get('status') == 'done':
+        # Never rewrite historical statuses — report missing files for audit
+        if not file_exists:
+            done_missing_file += 1
+        old_entry['sorry_count'] = 0  # no remaining sorrys for done entries
+    elif file_exists:
         old_entry['status'] = 'done'
         old_entry['last_attempt'] = datetime.now().isoformat()
-    old_entry['sorry_count'] = 0  # no remaining sorrys for done entries
+        old_entry['sorry_count'] = 0  # no remaining sorrys for done entries
+    else:
+        # File gone with sorrys still open: orphaned. Keeps its sorry_count.
+        if old_entry.get('status') != 'orphaned':
+            old_entry['status'] = 'orphaned'
+            old_entry['last_attempt'] = datetime.now().isoformat()
+            orphaned_now += 1
+        orphaned_total += 1
     entries.append(old_entry)
 
 # Re-derive line numbers for done entries from current source files
@@ -642,17 +687,35 @@ db = {
     'nodes': all_nodes
 }
 
-tmp_file = db_file + '.tmp'
 backup_file = db_file + '.bak'
 
-# Create backup of current db before writing
-if os.path.exists(db_file):
+# Count-floor guard: legitimate scans only ever grow the done set (open→done
+# flips). A drop beyond a small manual-correction allowance means a damaged
+# old db or a parsing regression — refuse the install before touching disk.
+new_done_count = len(done_entries)
+if new_done_count < old_done_count - 5 and os.environ.get('SORRY_SCAN_ALLOW_DONE_DROP') != '1':
+    print(f"ERROR: done-count would drop {old_done_count} -> {new_done_count}; refusing to write {db_file}.", file=sys.stderr)
+    print(f"ERROR: if this drop is intentional, re-run with SORRY_SCAN_ALLOW_DONE_DROP=1.", file=sys.stderr)
+    sys.exit(1)
+
+# Refresh the backup only from a db that parsed cleanly this run — never
+# propagate a damaged file over the last good backup
+if os.path.exists(db_file) and old_db_parsed_ok:
     import shutil
     shutil.copy2(db_file, backup_file)
 
-with open(tmp_file, 'w') as f:
-    json.dump(db, f, indent=2)
-os.replace(tmp_file, db_file)
+# Unique temp name (same idiom as update-sorry.py) — a fixed '.tmp' path lets
+# two concurrent scans interleave writes on the same inode
+import tempfile
+fd, tmp_file = tempfile.mkstemp(dir='.', suffix='.sorry-db.tmp')
+try:
+    with os.fdopen(fd, 'w') as f:
+        json.dump(db, f, indent=2)
+    os.replace(tmp_file, db_file)
+except BaseException:
+    if os.path.exists(tmp_file):
+        os.unlink(tmp_file)
+    raise
 
 # Post-write validation: verify the committed file is parseable JSON
 try:
@@ -669,6 +732,10 @@ except (json.JSONDecodeError, ValueError) as e:
     sys.exit(1)
 
 print(f"Sorry database updated: {len(open_entries)} open, {total_sorry_tokens} sorry tokens, {len(genuine_done_entries)} done, {len(vacuous_entries)} vacuous, {len(all_nodes)} dashboard nodes")
+if orphaned_total:
+    print(f"  !! {orphaned_total} entries orphaned — file deleted/renamed with open sorrys ({orphaned_now} newly this scan); NOT counted as done")
+if done_missing_file:
+    print(f"  !! WARNING: {done_missing_file} 'done' entries reference files that no longer exist — historical record kept as-is, audit manually")
 if done_entries:
     new_done = [s for s in done_entries if (s.get('last_attempt') or '').startswith(datetime.now().strftime('%Y-%m-%d'))]
     if new_done:

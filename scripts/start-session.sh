@@ -28,6 +28,14 @@ fi
 
 mkdir -p JOURNAL
 
+# ── Tracked git hooks (audit 2026-06-10 #20) ──────────────────────────
+# Re-assert core.hooksPath so the gitleaks/bound-widening/sorry-db guards
+# survive re-clones — the hook bodies live in tracked .githooks/, not
+# untracked .git/hooks. Idempotent; relative path also covers worktrees.
+if [ -d .githooks ] && [ "$(git config core.hooksPath 2>/dev/null || true)" != ".githooks" ]; then
+    git config core.hooksPath .githooks
+fi
+
 # ── Temp file cleanup ─────────────────────────────────────────────────
 TMPDIR_SESSION=$(umask 077 && mktemp -d /tmp/physproof-session-XXXXXX)
 trap 'rm -rf "$TMPDIR_SESSION"' EXIT

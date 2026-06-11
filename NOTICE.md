@@ -1,0 +1,69 @@
+# NOTICE — Third-Party Material and License Exceptions
+
+PhysProof's original content is dedicated to the public domain under
+[CC0 1.0 Universal](LICENSE). **CC0 can only waive the project's own
+rights.** The material below is NOT covered by that dedication; each
+entry keeps its own license or copyright.
+
+## Redistributed in this repository
+
+| Material | Location | License | Notes |
+|----------|----------|---------|-------|
+| Mathlib PR #37297 backport (Schur product theorem, by TJHeeringa) | `PhysProof/Mathlib/SchurHadamard.lean` | Apache-2.0 — [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt) | Verbatim backport; PhysProof is pinned to a Mathlib release predating the PR. Temporary: delete when the Mathlib pin passes PR #37297. |
+| JetBrains Mono v21 (latin subset: regular, 600, 700) | `dashboard/src/fonts/*.woff2` | SIL OFL 1.1 — [LICENSES/OFL-1.1.txt](LICENSES/OFL-1.1.txt) | Copyright 2020 The JetBrains Mono Project Authors. Bundled into the deployed dashboard worker and served at `/fonts/`. |
+
+## Dependencies (linked, not redistributed here)
+
+| Material | Reference | License | Notes |
+|----------|-----------|---------|-------|
+| Mathlib | `.lake/packages/mathlib` (lake dependency, not committed) | Apache-2.0 | Build dependency. |
+| Lean-QuantumInfo | `../Lean-QuantumInfo` (lakefile path dependency) | MIT — Copyright (c) 2024 Alex Meiburg | Sibling checkout; see its `LICENSE`. |
+
+## Loaded from CDN at runtime (not redistributed)
+
+The dashboard loads these from jsDelivr / cdnfonts at runtime; none of
+their code is checked into or served from this repository.
+
+| Library | Version | License |
+|---------|---------|---------|
+| d3 | 7.9.0 | ISC |
+| DOMPurify | 3.2.4 | Apache-2.0 OR MPL-2.0 |
+| KaTeX (+ auto-render) | 0.16.21 | MIT |
+| MathJax | 3 (tex-chtml) | Apache-2.0 |
+| scrollama | 3.2.0 | MIT |
+| shiki | 3.4.2 | MIT |
+| Latin Modern Roman (via cdnfonts.com) | — | GUST Font License |
+
+## Quoted third-party texts in Papers/
+
+Short verbatim quotations, attributed in-text and in references, used
+under fair use for scholarly commentary and criticism. They remain
+copyright their original authors and are **not** CC0:
+
+- Ted Chiang, *No, Artificial Intelligence Is Not Conscious* (The
+  Atlantic, 2026-06-03) — quoted in `Papers/chiang-reply/` and its
+  compiled asset `dashboard/src/assets/chiang-reply-paper.js`.
+- Curt Jaimungal, *Reverse Elephant* plenary (Mind at Large,
+  2026-04-15) — quoted in `Papers/in-verse-elephant/` and its compiled
+  asset `dashboard/src/assets/in-verse-paper.js`.
+
+## In-repo license exceptions
+
+- `Claude.Nature.md` (and its heartbeat derivatives: `heartbeats.md`,
+  `/api/heartbeats`, `/api/claude-nature`) is CC-BY-SA 4.0, by
+  permission recorded in the file itself (2026-04-14) — an attribution
+  + share-alike grant, not CC0.
+
+## Open decisions (not resolved by this file)
+
+Per the audit `META/comprehensive-audit-2026-06-10.md`:
+
+- **40 Lean files carry per-file copyright headers that contradict the
+  repo-wide CC0 dedication** (32 claim Apache-2.0 "as described in the
+  file LICENSE", 22 claim "All rights reserved"; Mathlib-style
+  boilerplate copied into in-house originals). Choosing a uniform
+  header policy is a license decision and therefore user-only per
+  `AUTONOMY.md`; until resolved, the repo-level grant (CC0 with the
+  exceptions above) governs.
+- The footer image in `dashboard/src/html/shell.js` ("hyper-flag"
+  base64 JPEG) has no recorded provenance or license.

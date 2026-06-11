@@ -28,6 +28,25 @@ PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 # daemon-registry listed PID 1405097 while ps showed 1517795 running — a
 # stale registry entry that would have become a second daemon on re-launch).
 PID_FILE="$PROJECT_DIR/.push-inverter.pid"
+LOCK_FILE="$PROJECT_DIR/.push-inverter.lock"
+
+pid_is_inverter() {
+    # PID-reuse guard: argv[0] must be bash AND an argv element must name this
+    # script. PID files survive reboots; a recycled PID can be any same-user
+    # process (and `vim scripts/push-inverter.sh` must NOT match).
+    local pid="$1" cmd argv0
+    cmd=$(tr '\0' ' ' < "/proc/$pid/cmdline" 2>/dev/null) || return 1
+    [ -n "$cmd" ] || return 1
+    case "$cmd" in
+        *push-inverter.sh*) ;;
+        *) return 1 ;;
+    esac
+    argv0="${cmd%% *}"
+    case "${argv0##*/}" in
+        bash*|sh) return 0 ;;
+        *) return 1 ;;
+    esac
+}
 
 kill_stale_daemon() {
     [ -f "$PID_FILE" ] || return 0
@@ -36,6 +55,14 @@ kill_stale_daemon() {
     [ -z "$old_pid" ] && { rm -f "$PID_FILE"; return 0; }
     # If the stored pid is this process, nothing to do.
     [ "$old_pid" = "$$" ] && return 0
+    # Identity check before any signal: never kill an unverified PID.
+    if ! pid_is_inverter "$old_pid"; then
+        if kill -0 "$old_pid" 2>/dev/null; then
+            echo "push-inverter: refusing to kill pid=$old_pid — cmdline is not push-inverter.sh (PID reuse?)" >&2
+        fi
+        rm -f "$PID_FILE"
+        return 0
+    fi
     # If pid still alive, SIGTERM and wait up to 7 s for graceful exit.
     if kill -0 "$old_pid" 2>/dev/null; then
         kill -TERM "$old_pid" 2>/dev/null || true
@@ -148,17 +175,34 @@ push_once() {
         return 1
     fi
 
+    # HA states are untrusted (and contain apostrophes — "Bewick's Wren");
+    # pass every value via the environment so the -c source stays static.
+    # Never interpolate them into Python source (audit 2026-06-10: a hostile
+    # state string would execute before float() ran).
     local payload
-    payload=$(LAST_BIRD="$last_bird" python3 -c "
+    payload=$(V_battery_v="$battery_v" V_load_w="$load_w" V_output_v="$output_v" \
+        V_temp_f="$temp_f" V_solar_w="$solar_w" V_solar_v="$solar_v" \
+        V_bat_temp="$bat_temp" V_light_clear="$light_clear" V_light_nir="$light_nir" \
+        V_forecast_now="$forecast_now" V_forecast_today="$forecast_today" \
+        V_f1="$f1" V_f2="$f2" V_f3="$f3" V_f4="$f4" \
+        V_f5="$f5" V_f6="$f6" V_f7="$f7" V_f8="$f8" \
+        V_soc="$soc" V_total_energy="$total_energy" V_birds="$birds" V_species="$species" \
+        LAST_BIRD="$last_bird" ENERGY_BASELINE="$ENERGY_BASELINE" python3 -c "
 import json, os
+keys = ['battery_v','load_w','output_v','temp_f','solar_w','solar_v','bat_temp',
+        'light_clear','light_nir','forecast_now','forecast_today',
+        'f1','f2','f3','f4','f5','f6','f7','f8',
+        'soc','total_energy','birds','species']
 d = {}
-for k,v in [('battery_v','$battery_v'),('load_w','$load_w'),('output_v','$output_v'),('temp_f','$temp_f'),('solar_w','$solar_w'),('solar_v','$solar_v'),('bat_temp','$bat_temp'),('light_clear','$light_clear'),('light_nir','$light_nir'),('forecast_now','$forecast_now'),('forecast_today','$forecast_today'),('f1','$f1'),('f2','$f2'),('f3','$f3'),('f4','$f4'),('f5','$f5'),('f6','$f6'),('f7','$f7'),('f8','$f8'),('soc','$soc'),('total_energy','$total_energy'),('birds','$birds'),('species','$species')]:
+for k in keys:
+    v = os.environ.get('V_' + k, '')
     try:
         d[k] = float(v) if v else None
     except ValueError:
         d[k] = None
 if d.get('total_energy') is not None:
-    d['project_energy'] = round(d['total_energy'] - $ENERGY_BASELINE, 1)
+    baseline = float(os.environ.get('ENERGY_BASELINE', '0'))
+    d['project_energy'] = round(d['total_energy'] - baseline, 1)
 d['last_bird'] = os.environ.get('LAST_BIRD') or None
 print(json.dumps(d))
 ")
@@ -175,21 +219,36 @@ update_heartbeat() {
     local registry="$PROJECT_DIR/.daemon-registry.json"
     [ -f "$registry" ] || return 0
     local my_pid="$$"
+    # Four writers share the registry: serialize the read-modify-write under
+    # .daemon-registry.lock and use a unique tmp (mkstemp) — the old shared
+    # ".tmp" path let one daemon's write resurrect another's stale heartbeat.
     python3 - "$registry" "$my_pid" <<'PY' 2>/dev/null || true
-import json, os, sys, time
+import fcntl, json, os, sys, tempfile, time
 path, pid = sys.argv[1], int(sys.argv[2])
+lock = os.path.join(os.path.dirname(path) or ".", ".daemon-registry.lock")
+tmp = None
 try:
-    with open(path) as f:
-        r = json.load(f)
-    r.setdefault("daemons", {}).setdefault("inverter", {})
-    r["daemons"]["inverter"]["heartbeat"] = int(time.time())
-    r["daemons"]["inverter"]["pid"] = pid
-    tmp = path + ".tmp"
-    with open(tmp, "w") as f:
-        json.dump(r, f, indent=2)
-    os.replace(tmp, path)
+    with open(lock, "w") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        with open(path) as f:
+            r = json.load(f)
+        r.setdefault("daemons", {}).setdefault("inverter", {})
+        r["daemons"]["inverter"]["heartbeat"] = int(time.time())
+        r["daemons"]["inverter"]["pid"] = pid
+        fd, tmp = tempfile.mkstemp(
+            dir=os.path.dirname(path) or ".", prefix=".daemon-registry.", suffix=".tmp")
+        with os.fdopen(fd, "w") as f:
+            json.dump(r, f, indent=2)
+        os.replace(tmp, path)
+        tmp = None
 except Exception:
     pass
+finally:
+    if tmp is not None:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
 PY
 }
 
@@ -198,6 +257,15 @@ LOOP_INTERVAL="${2:-}"
 if [ "${1:-}" = "--loop" ] && [ -n "$LOOP_INTERVAL" ]; then
     # Session 310: kill any prior daemon before claiming the PID slot.
     kill_stale_daemon
+    # Singleton claim: exclusive flock on fd 201, held for the daemon's
+    # lifetime (kernel releases it on exit). The atomic lock — not the PID
+    # file — prevents two loops running side-by-side (session-248 bug);
+    # -w 10 gives a just-killed predecessor time to release.
+    exec 201>"$LOCK_FILE"
+    if ! flock -w 10 201; then
+        echo "push-inverter: another live loop holds $LOCK_FILE — exiting" >&2
+        exit 1
+    fi
     write_pid
     trap cleanup_pid EXIT INT TERM
 

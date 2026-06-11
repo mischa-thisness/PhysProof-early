@@ -51,6 +51,49 @@ function withFramableSecurityHeaders(headers) {
   };
 }
 
+// SPA shell memo: the ~1.5 MB body is constant per deploy except the og
+// description, so cache assembled body + ETag per ogDescription string.
+// Bounded so a pathological ogDesc churn can't grow worker memory unbounded.
+const SPA_SHELL_CACHE = new Map();
+const SPA_SHELL_CACHE_MAX = 16;
+
+// FNV-1a over UTF-16 code units — sync and deterministic (crypto.subtle is
+// async). Combined with body length in the ETag; collision risk is acceptable
+// for a validator scoped to a single resource.
+function fnv1aHex(s) {
+  var h = 0x811c9dc5;
+  for (var i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return (h >>> 0).toString(16);
+}
+
+function getSpaShell(ogDesc) {
+  var entry = SPA_SHELL_CACHE.get(ogDesc);
+  if (!entry) {
+    var body = buildSpaHtml({ ogDescription: ogDesc });
+    entry = { body, etag: '"' + body.length.toString(16) + '-' + fnv1aHex(body) + '"' };
+    if (SPA_SHELL_CACHE.size >= SPA_SHELL_CACHE_MAX) {
+      SPA_SHELL_CACHE.delete(SPA_SHELL_CACHE.keys().next().value);
+    }
+    SPA_SHELL_CACHE.set(ogDesc, entry);
+  }
+  return entry;
+}
+
+// If-None-Match is a comma-separated list of entity tags, or "*".
+// Weak comparison: a W/ prefix on either side still matches (RFC 9110 §8.8.3).
+function etagMatches(ifNoneMatch, etag) {
+  if (!ifNoneMatch) return false;
+  if (ifNoneMatch.trim() === '*') return true;
+  return ifNoneMatch.split(',').some(function (t) {
+    t = t.trim();
+    if (t.startsWith('W/')) t = t.slice(2);
+    return t === etag;
+  });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -434,12 +477,18 @@ export default {
             ogDesc = done + ' proofs done, ' + open + ' open \u2014 Formalizing Yang-Mills from first principles.';
           }
         } catch (e) { /* Use default description if KV read fails */ }
-        return new Response(buildSpaHtml({ ogDescription: ogDesc }), {
-          headers: withSecurityHeaders({
-            "Content-Type": "text/html; charset=utf-8",
-            "Cache-Control": "no-cache"
-          })
+        var shell = getSpaShell(ogDesc);
+        // Shell changes only at deploy; the og description drifts with state —
+        // 300 s of og-tag staleness is acceptable for a ~572 KB gz body.
+        var spaHeaders = withSecurityHeaders({
+          "Content-Type": "text/html; charset=utf-8",
+          "Cache-Control": "public, max-age=300, stale-while-revalidate=3600",
+          "ETag": shell.etag
         });
+        if (etagMatches(request.headers.get("If-None-Match"), shell.etag)) {
+          return new Response(null, { status: 304, headers: spaHeaders });
+        }
+        return new Response(shell.body, { headers: spaHeaders });
       }
 
       return new Response("Not found", { status: 404, headers: corsHeaders });

@@ -1,9 +1,15 @@
 #!/bin/bash
 # deploy-dashboard.sh — Deploy the dashboard worker to Cloudflare
 #
-# Uses the Cloudflare Global API Key (from 1Password) to deploy to the
-# thisness.us zone account where physproof.thisness.us is routed.
-# API key is passed via temp file (not CLI args) to avoid exposure in `ps aux`.
+# Auth (audit 2026-06-10): prefers a SCOPED API token (CF_API_TOKEN →
+# Authorization: Bearer; needs only Workers Scripts:Edit + Workers KV
+# Storage:Edit on this account). Falls back to the legacy Global API Key
+# (X-Auth-Email/X-Auth-Key) with a deprecation warning.
+# Credentials are passed via temp file (not CLI args) to avoid `ps aux` exposure.
+#
+# Exit codes: 0 = deployed + verified; 1 = pre-deploy gate / deploy failure;
+#             2 = deployed but post-deploy verification FAILED (site may be
+#                 broken — callers like retry_cmd / loop_publish must see this).
 #
 # Usage: ./scripts/deploy-dashboard.sh
 #        make deploy
@@ -27,6 +33,24 @@ if grep -q '^\s*minify.*false' "$PROJECT_DIR/dashboard/esbuild.config.mjs" 2>/de
     echo "  Fix: set minify: true, then re-run: make deploy"
     exit 1
 fi
+
+# ── Regenerate paper bundles ──
+# dashboard/src/index.js imports 13 build-time paper/essay assets that only
+# scripts/bundle-*.js regenerate; `npm run build` bundles whatever stale
+# src/assets/*.js exist (recurring s612/s613 gotcha — Papers/ edits shipped
+# stale unless the author remembered the matching bundler). Each bundler is
+# idempotent ("Safe to re-run"), so regenerating on every deploy is free.
+echo "-> Regenerating paper bundles..."
+BUNDLE_COUNT=0
+for bundler in "$PROJECT_DIR"/scripts/bundle-*.js; do
+    [ -e "$bundler" ] || continue  # glob may match nothing
+    if ! node "$bundler"; then
+        echo "  ❌ Paper bundler FAILED: scripts/$(basename "$bundler") — aborting deploy"
+        exit 1
+    fi
+    BUNDLE_COUNT=$((BUNDLE_COUNT + 1))
+done
+echo "   $BUNDLE_COUNT paper bundles regenerated"
 
 # ── Build ──
 echo "-> Building dashboard..."
@@ -153,62 +177,101 @@ fi
 
 # ── Resolve Cloudflare credentials ──
 #
-# Three-layer lookup so the happy path (after first signin) never prompts again:
+# Preferred credential: a SCOPED API token (CF_API_TOKEN) — Workers
+# Scripts:Edit + Workers KV Storage:Edit limited to this account — used as
+# `Authorization: Bearer`. Legacy fallback: the Global API Key (CF_API_KEY)
+# via X-Auth-Email/X-Auth-Key, DEPRECATED per the 2026-06-10 audit (full
+# account control, non-scopable, cached in an auto-unlocked keyring).
 #
-#   1. CF_API_KEY env var (set in .env or current shell)
+# Three-layer lookup per credential so the happy path never prompts again:
+#
+#   1. env var (set in .env or current shell)
 #   2. System keyring via `secret-tool` (libsecret / kwallet / gnome-keyring)
 #   3. 1Password `op` CLI — REQUIRES prior `op signin` (interactive)
 #
-# On a successful `op` fetch we automatically cache into the keyring, so the
+# Each layer checks the scoped token first, then the legacy key. On a
+# successful `op` fetch we automatically cache into the keyring, so the
 # next deploy uses layer 2 (zero friction, keyring auto-unlocks with desktop
-# login). If the key is ever rotated, the keyring copy goes stale, the API call
-# fails at layer 4, and the script falls back to `op` to recache.
+# login). If the credential is ever rotated, the keyring copy goes stale, the
+# API call fails, and the script falls back to `op` to recache.
 #
 # To wipe the cache manually:
+#   secret-tool clear service physproof-deploy key cf_api_token
 #   secret-tool clear service physproof-deploy key cf_api_key
 #   secret-tool clear service physproof-deploy key cf_analytics_token
+CF_API_TOKEN="${CF_API_TOKEN:-}"
 CF_API_KEY="${CF_API_KEY:-}"
 CF_ANALYTICS_TOKEN="${CF_ANALYTICS_TOKEN:-}"
 CRED_SOURCE=""
 
 # Layer 1: env var (set in .env or shell)
-if [ -n "$CF_API_KEY" ]; then
-    CRED_SOURCE="env"
+if [ -n "$CF_API_TOKEN" ]; then
+    CRED_SOURCE="env (scoped token)"
+elif [ -n "$CF_API_KEY" ]; then
+    CRED_SOURCE="env (global key)"
 fi
 
-# Layer 2: system keyring (libsecret)
-if [ -z "$CF_API_KEY" ] && command -v secret-tool >/dev/null 2>&1; then
-    KEYRING_API_KEY=$(secret-tool lookup service physproof-deploy key cf_api_key 2>/dev/null || true)
-    if [ -n "$KEYRING_API_KEY" ]; then
-        CF_API_KEY="$KEYRING_API_KEY"
-        CF_ANALYTICS_TOKEN="${CF_ANALYTICS_TOKEN:-$(secret-tool lookup service physproof-deploy key cf_analytics_token 2>/dev/null || true)}"
-        CRED_SOURCE="keyring"
+# Layer 2: system keyring (libsecret) — scoped token first
+if [ -z "$CRED_SOURCE" ] && command -v secret-tool >/dev/null 2>&1; then
+    CF_API_TOKEN=$(secret-tool lookup service physproof-deploy key cf_api_token 2>/dev/null || true)
+    if [ -n "$CF_API_TOKEN" ]; then
+        CRED_SOURCE="keyring (scoped token)"
+    else
+        KEYRING_API_KEY=$(secret-tool lookup service physproof-deploy key cf_api_key 2>/dev/null || true)
+        if [ -n "$KEYRING_API_KEY" ]; then
+            CF_API_KEY="$KEYRING_API_KEY"
+            CRED_SOURCE="keyring (global key)"
+        fi
     fi
+fi
+
+# Analytics token rides along from the keyring whenever it isn't set yet
+if [ -z "$CF_ANALYTICS_TOKEN" ] && command -v secret-tool >/dev/null 2>&1; then
+    CF_ANALYTICS_TOKEN=$(secret-tool lookup service physproof-deploy key cf_analytics_token 2>/dev/null || true)
 fi
 
 # Layer 3: 1Password (interactive — requires prior `op signin`)
-if [ -z "$CF_API_KEY" ]; then
+if [ -z "$CRED_SOURCE" ]; then
     echo "-> Fetching Cloudflare credentials from 1Password..."
-    CF_API_KEY=$(op item get buzlgp6tlch7m26crxckb6kjcq --fields label="Global API Key" --reveal 2>/dev/null || echo "")
-    if [ -z "$CF_API_KEY" ]; then
-        echo "  ❌ Could not read Cloudflare API key."
+    # Scoped token first ("Deploy API Token" field on the Cloudflare item);
+    # absent field falls through silently to the legacy Global API Key.
+    CF_API_TOKEN=$(op item get buzlgp6tlch7m26crxckb6kjcq --fields label="Deploy API Token" --reveal 2>/dev/null || echo "")
+    if [ -n "$CF_API_TOKEN" ]; then
+        CRED_SOURCE="1password (scoped token)"
+    else
+        CF_API_KEY=$(op item get buzlgp6tlch7m26crxckb6kjcq --fields label="Global API Key" --reveal 2>/dev/null || echo "")
+        if [ -n "$CF_API_KEY" ]; then
+            CRED_SOURCE="1password (global key)"
+        fi
+    fi
+    if [ -z "$CRED_SOURCE" ]; then
+        echo "  ❌ Could not read a Cloudflare credential."
         echo ""
         echo "  Your options (any one):"
         echo "    1. Sign in to 1Password:         op signin  (then re-run: make deploy)"
-        echo "    2. Cache into system keyring:    echo 'API_KEY' | secret-tool store --label='PhysProof CF API Key' service physproof-deploy key cf_api_key"
-        echo "    3. Set in .env:                  CF_API_KEY=<key>  CF_ANALYTICS_TOKEN=<token>"
+        echo "    2. Cache into system keyring:    echo 'TOKEN' | secret-tool store --label='PhysProof CF Deploy Token' service physproof-deploy key cf_api_token"
+        echo "    3. Set in .env:                  CF_API_TOKEN=<scoped token>  CF_ANALYTICS_TOKEN=<token>"
+        echo "       (legacy: CF_API_KEY=<global key>, deprecated)"
         echo ""
-        echo "  After option 1 succeeds, the key is auto-cached to the keyring"
-        echo "  and future deploys will not prompt again."
+        echo "  After option 1 succeeds, the credential is auto-cached to the"
+        echo "  keyring and future deploys will not prompt again."
         exit 1
     fi
     CF_ANALYTICS_TOKEN=$(op item get buzlgp6tlch7m26crxckb6kjcq --fields label="Analytics API Token" --reveal 2>/dev/null || echo "")
-    CRED_SOURCE="1password"
 
-    # Opportunistically cache to keyring so next deploy skips op entirely
+    # Opportunistically cache to keyring so next deploy skips op entirely.
+    # Cache failure is loud but non-fatal (set -e would otherwise abort the
+    # deploy over a keyring hiccup — the credential itself is already in hand).
     if command -v secret-tool >/dev/null 2>&1; then
-        printf '%s' "$CF_API_KEY" | secret-tool store --label='PhysProof CF API Key' service physproof-deploy key cf_api_key 2>/dev/null \
-            && echo "  cached API key to system keyring (future deploys will skip op)"
+        if [ -n "$CF_API_TOKEN" ]; then
+            printf '%s' "$CF_API_TOKEN" | secret-tool store --label='PhysProof CF Deploy Token' service physproof-deploy key cf_api_token 2>/dev/null \
+                && echo "  cached scoped token to system keyring (future deploys will skip op)" \
+                || echo "  ⚠ keyring cache failed — next deploy will refetch from op"
+        else
+            printf '%s' "$CF_API_KEY" | secret-tool store --label='PhysProof CF API Key' service physproof-deploy key cf_api_key 2>/dev/null \
+                && echo "  cached API key to system keyring (future deploys will skip op)" \
+                || echo "  ⚠ keyring cache failed — next deploy will refetch from op"
+        fi
         if [ -n "$CF_ANALYTICS_TOKEN" ]; then
             printf '%s' "$CF_ANALYTICS_TOKEN" | secret-tool store --label='PhysProof CF Analytics Token' service physproof-deploy key cf_analytics_token 2>/dev/null || true
         fi
@@ -223,11 +286,16 @@ fi
 # ── Deploy worker ──
 echo "-> Deploying $WORKER_NAME to account $ACCOUNT_ID..."
 
-# Write auth headers to temp file to avoid exposing API key in ps aux
+# Write auth headers to temp file to avoid exposing the credential in ps aux
 # Create with restrictive permissions from the start (no race window)
 CF_HEADERS_FILE=$(umask 077 && mktemp /tmp/cf-headers-XXXXXX)
 trap 'rm -f "$CF_HEADERS_FILE"' EXIT
-printf 'X-Auth-Email: %s\nX-Auth-Key: %s\n' "$CF_EMAIL" "$CF_API_KEY" > "$CF_HEADERS_FILE"
+if [ -n "$CF_API_TOKEN" ]; then
+    printf 'Authorization: Bearer %s\n' "$CF_API_TOKEN" > "$CF_HEADERS_FILE"
+else
+    echo "  ⚠ DEPRECATED: authenticating with the legacy Global API Key — create a scoped token (Workers Scripts:Edit + Workers KV Storage:Edit) and provide it as CF_API_TOKEN"
+    printf 'X-Auth-Email: %s\nX-Auth-Key: %s\n' "$CF_EMAIL" "$CF_API_KEY" > "$CF_HEADERS_FILE"
+fi
 
 DEPLOY_RESPONSE=$(curl -sf -X PUT \
     "https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/workers/scripts/${WORKER_NAME}" \
@@ -327,13 +395,18 @@ else
     echo "   (no .papers-db found)"
 fi
 
-# ── Post-deploy verification (3 layers) ──
+# ── Post-deploy verification (4 layers) ──
 #
-# Layer 1: curl — HTML structure (fast, catches total failures)
+# Layer 1: curl — HTML structure (fast, catches total failures; non-blocking)
 # Layer 2: JS syntax — extract inline JS from live page, run through V8
 # Layer 3: Puppeteer — full headless browser render (catches runtime JS crashes)
+# Layer 4: API route probes — runs after the data sync below (so
+#          /api/session/<latest> sees fresh data)
 #
-# All 3 must pass. If Puppeteer isn't available, Layers 1+2 still gate.
+# Layers 2–4 gate PROD_OK, and PROD_OK gates the EXIT CODE (audit 2026-06-10:
+# pre-fix the script exited 0 on a broken site, so retry_cmd in superend and
+# loop_publish in session-loop recorded success and never retried).
+# If Puppeteer isn't available, the other layers still gate.
 
 echo "-> Post-deploy verification..."
 sleep 5  # Pause for Cloudflare edge propagation (2s was too short, caused false failures)
@@ -442,14 +515,67 @@ else
     echo "  ⚠ Layer 3 (Puppeteer): skipped (puppeteer not installed in tests/)"
 fi
 
+# Sync sorry-db + audit data BEFORE Layer 4 so the API probes validate fresh
+# data, and so the data push completes even when verification will fail the
+# deploy below. push-dashboard stays fail-soft by design (data-only sync).
+echo "-> Syncing to dashboard..."
+SKIP_BUILD=1 bash "$PROJECT_DIR/scripts/push-dashboard.sh" 2>&1 || echo "   (push-dashboard failed)"
+
+# Layer 4: API route probes. Layers 1–3 only exercise the HTML shell — the
+# Puppeteer smoke short-circuits /api/* with empty JSON — so a routes.js
+# regression (e.g. the s576 allowlist gotcha: handler exists, dispatch 404s)
+# passed every gate. Probe the key data routes directly: HTTP 200, non-empty
+# body, JSON/XML shape. Two attempts per route to ride out edge flakes.
+LAYER4_OK=true
+PROBE_BODY=$(umask 077 && mktemp /tmp/deploy-api-probe-XXXXXX)
+trap 'rm -f "$CF_HEADERS_FILE" "$PROBE_BODY"' EXIT
+
+probe_route() {
+    # $1 = path, $2 = json|xml
+    local route="$1" kind="$2" attempt code
+    for attempt in 1 2; do
+        : > "$PROBE_BODY"  # truncate so a failed curl can't pass on stale bytes
+        # `|| code=000` (reassignment, not `|| echo`) — curl emits the -w 000
+        # itself on failure, and an appended echo would yield $'000\n000'
+        code=$(curl -s --max-time 15 -o "$PROBE_BODY" -w '%{http_code}' "https://${DOMAIN}${route}" 2>/dev/null) || code="000"
+        if [ "$code" = "200" ] && [ -s "$PROBE_BODY" ]; then
+            case "$kind" in
+                json) python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$PROBE_BODY" 2>/dev/null && return 0 ;;
+                xml)  [ "$(head -c 5 "$PROBE_BODY")" = "<?xml" ] && return 0 ;;
+            esac
+        fi
+        [ "$attempt" = 1 ] && sleep 3
+    done
+    echo "  ❌ Layer 4 (API): ${route} → HTTP ${code}, $(wc -c < "$PROBE_BODY") bytes, or body failed ${kind} parse (2 attempts)"
+    return 1
+}
+
+PROBE_COUNT=0
+for spec in "/api/state?include=:json" "/api/heartbeats:json" "/heartbeats.xml:xml"; do
+    probe_route "${spec%:*}" "${spec##*:}" || LAYER4_OK=false
+    PROBE_COUNT=$((PROBE_COUNT + 1))
+done
+# Latest session route — skipped (not silently passed) if .session-number is unreadable
+LATEST_SESSION=$(tr -cd '0-9' < "$PROJECT_DIR/.session-number" 2>/dev/null || true)
+if [ -n "$LATEST_SESSION" ]; then
+    probe_route "/api/session/${LATEST_SESSION}" "json" || LAYER4_OK=false
+    PROBE_COUNT=$((PROBE_COUNT + 1))
+else
+    echo "  ⚠ Layer 4 (API): .session-number unreadable — skipping /api/session/<latest> probe"
+fi
+
+if [ "$LAYER4_OK" = true ]; then
+    echo "  ✅ Layer 4 (API routes): $PROBE_COUNT routes OK"
+else
+    PROD_OK=false
+fi
+
+# ── Final verdict — gates the exit code ──
 if [ "$PROD_OK" = true ]; then
     echo "-> ✅ Dashboard verified and live at https://${DOMAIN}/"
 else
-    echo "-> ⚠ POST-DEPLOY ISSUES DETECTED"
+    echo "-> ❌ POST-DEPLOY VERIFICATION FAILED"
     echo "   The site may be broken. Check https://${DOMAIN}/ immediately."
     echo "   To rollback: git stash dashboard changes, rebuild, redeploy."
+    exit 2
 fi
-
-# Sync sorry-db + audit data
-echo "-> Syncing to dashboard..."
-SKIP_BUILD=1 bash "$PROJECT_DIR/scripts/push-dashboard.sh" 2>&1 || echo "   (push-dashboard failed)"

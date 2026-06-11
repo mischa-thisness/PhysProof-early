@@ -118,6 +118,12 @@ If you're spawning agents to work on multiple files:
 
 ---
 
+## License
+
+By contributing you dedicate your contribution to the public domain under [CC0 1.0 Universal](LICENSE), the repo's license — subject to the third-party exceptions enumerated in [NOTICE.md](NOTICE.md). Don't submit material you don't have the rights to dedicate.
+
+---
+
 ## Where to look next
 
 - [`docs/QUICKSTART.md`](docs/QUICKSTART.md) — 10-minute orientation to the whole project.

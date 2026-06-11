@@ -149,14 +149,20 @@ class TestParadigmDataIntegrity(unittest.TestCase):
                            f"done ({ah['done_count']}) should exceed open ({ah['sorry_count']})")
 
     def test_trust_level_counts_plausible(self):
-        """Test 7: Sum of L2-L5 counts is within range of sorry-db total sorrys (637)."""
+        """Test 7: Sum of L2-L5 counts is within range of sorry-db sorrys[] size.
+
+        The corpus grows monotonically (done entries stay listed): 831 as of
+        2026-06-10. Lower bound catches truncation/corruption of .sorry-db;
+        upper bound catches runaway duplication. Re-baseline when it drifts.
+        """
         levels = self.data['trust_hierarchy']['levels']
         total_l2_l5 = sum(lvl['count'] for lvl in levels[2:])
-        # The total sorry-db entries is 637; allow 20% margin
-        self.assertGreater(total_l2_l5, 500,
-                           f"L2-L5 sum {total_l2_l5} too low (expected ~637)")
-        self.assertLess(total_l2_l5, 800,
-                        f"L2-L5 sum {total_l2_l5} too high (expected ~637)")
+        self.assertGreater(total_l2_l5, 700,
+                           f"L2-L5 sum {total_l2_l5} too low (expected ~831; "
+                           f"possible .sorry-db truncation)")
+        self.assertLess(total_l2_l5, 1200,
+                        f"L2-L5 sum {total_l2_l5} too high (expected ~831; "
+                        f"possible entry duplication)")
 
     def test_validation_results_is_list(self):
         """Test 13: validation_results is a list (empty OK for now, Plan 02 fills it)."""
@@ -175,9 +181,13 @@ class TestParadigmDataIntegrity(unittest.TestCase):
         ec = self.data['empirical_coverage']
         self.assertIn('coverage_pct', ec)
 
-    def test_contagion_chains_positive(self):
-        """contagion_chains should be > 0 (we know there are contagion issues)."""
-        self.assertGreater(self.data['axiom_health']['contagion_chains'], 0)
+    def test_contagion_chains_non_negative(self):
+        """contagion_chains is a non-negative int. Zero is the current healthy
+        state (.contagion-db reports 0 sorry_definitions as of 2026-06-10);
+        the schema invariant is field presence + type, not positivity."""
+        cc = self.data['axiom_health']['contagion_chains']
+        self.assertIsInstance(cc, int)
+        self.assertGreaterEqual(cc, 0)
 
     def test_l0_has_axioms_list(self):
         """L0 level includes an axioms list."""
@@ -289,10 +299,16 @@ class TestParadigmDataPlan02(unittest.TestCase):
         cls.data = _load_paradigm_data()
 
     def test_validation_results_non_empty(self):
-        """validation_results has >= 15 file entries."""
+        """validation_results has >= 40 file entries.
+
+        62 actual as of 2026-06-10. A flat (non-recursive) Validation/ glob
+        regresses to 13 — the bound must exceed the 18 top-level files so a
+        recurrence of the subdirectory drop fails here.
+        """
         vr = self.data['validation_results']
-        self.assertGreaterEqual(len(vr), 15,
-                                f"Expected >= 15 validation file entries, got {len(vr)}")
+        self.assertGreaterEqual(len(vr), 40,
+                                f"Expected >= 40 validation file entries, got {len(vr)} "
+                                f"(13-18 means Validation/ subdirectories were dropped)")
 
     def test_validation_results_have_experiments(self):
         """Each validation result has experiments list with required keys."""
@@ -308,10 +324,11 @@ class TestParadigmDataPlan02(unittest.TestCase):
                 self.assertIn('pass', exp, f"Missing 'pass' in {exp.get('name', '?')}")
 
     def test_validation_total_experiments(self):
-        """Total experiments across all files >= 40."""
+        """Total experiments across all files >= 120 (213 actual as of 2026-06-10;
+        the flat-glob regressed state was 54, so the bound must sit above it)."""
         total = sum(len(v['experiments']) for v in self.data['validation_results'])
-        self.assertGreaterEqual(total, 40,
-                                f"Expected >= 40 total experiments, got {total}")
+        self.assertGreaterEqual(total, 120,
+                                f"Expected >= 120 total experiments, got {total}")
 
     def test_bell_test_has_4_experiments(self):
         """BellTest.lean result has 4 experiments."""
@@ -372,10 +389,12 @@ class TestParadigmDataPlan02(unittest.TestCase):
         self.assertIsInstance(cov['directly_validated'], list)
 
     def test_total_json_size(self):
-        """JSON file size < 300KB (increased after adding declarations for all levels)."""
+        """JSON file size < 800KB (~541KB actual after the recursive Validation
+        glob recovered 49 subdirectory files, 2026-06-10; cap leaves ~48% headroom
+        to keep the /api/paradigm payload sane)."""
         size = os.path.getsize(PARADIGM_DATA_PATH)
-        self.assertLess(size, 300_000,
-                        f"JSON too large: {size} bytes (limit 300KB)")
+        self.assertLess(size, 800_000,
+                        f"JSON too large: {size} bytes (limit 800KB)")
 
 
 if __name__ == '__main__':

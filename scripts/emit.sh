@@ -49,6 +49,23 @@ case "$PROJECT_DIR" in
 esac
 
 QUEUE_FILE="$PROJECT_DIR/.emit-queue"
+ACTIVITY_LOG="$PROJECT_DIR/JOURNAL/activity.log"
+ACTIVITY_LOCK="$PROJECT_DIR/.activity-log.lock"
+
+# Append one line to activity.log under the shared .activity-log.lock
+# sidecar. rotate-activity-log.sh holds the same lock across its
+# snapshot→mv window; an unserialized append landing inside that window
+# is silently lost with the snapshot. On lock timeout we append anyway —
+# losing serialization for one line beats dropping the event — with a
+# stderr note so a wedged lock-holder is visible.
+log_activity() {
+    mkdir -p "$PROJECT_DIR/JOURNAL"
+    {
+        flock -w 5 9 2>/dev/null \
+            || echo "emit.sh: WARN — .activity-log.lock busy/unavailable >5s; appending unserialized" >&2
+        printf '%s\n' "$1" >> "$ACTIVITY_LOG"
+    } 9>>"$ACTIVITY_LOCK"
+}
 
 # ── Load env ─────────────────────────────────────────────────────────
 if [ -f "$PROJECT_DIR/.env" ]; then
@@ -119,36 +136,68 @@ queue_event() {
             local archive_count=$((lines - keep))
             head -n "$archive_count" "$QUEUE_FILE" >> "$QUEUE_ARCHIVE" 2>/dev/null || true
             local tmp
-            tmp=$(mktemp)
+            # Temp next to the queue → atomic same-fs rename (a /tmp
+            # mktemp would make the mv a non-atomic cross-fs copy).
+            tmp=$(mktemp "$QUEUE_FILE.XXXXXX") || return 0
             tail -n "$keep" "$QUEUE_FILE" > "$tmp" 2>/dev/null
+            chmod 644 "$tmp"
             mv "$tmp" "$QUEUE_FILE"
-            printf '[%s] queue_rotate | archived %d old events (queue was %d lines, kept latest %d)\n' \
-                "$(date '+%H:%M:%S')" "$archive_count" "$lines" "$keep" \
-                >> "$PROJECT_DIR/JOURNAL/activity.log"
+            log_activity "$(printf '[%s] queue_rotate | archived %d old events (queue was %d lines, kept latest %d)' \
+                "$(date '+%H:%M:%S')" "$archive_count" "$lines" "$keep")"
         fi
     fi
 }
 
 flush_queue() {
-    [ -f "$QUEUE_FILE" ] || return 0
-    [ -s "$QUEUE_FILE" ] || { rm -f "$QUEUE_FILE"; return 0; }
-    local TEMP
-    TEMP=$(mktemp)
-    local flushed=0 failed=0
-    while IFS= read -r line; do
-        if [ -n "$line" ] && push_event "$line"; then
-            flushed=$((flushed + 1))
-        elif [ -n "$line" ]; then
-            echo "$line" >> "$TEMP"
-            failed=$((failed + 1))
+    local snapshots=() leftover
+
+    # Reclaim snapshots left behind by crashed flushes. A live flush
+    # deletes its snapshot within seconds of finishing, so one older
+    # than 10 minutes is abandoned — process its events ahead of the
+    # current batch. A PID-private rename keeps a concurrent flush from
+    # double-processing the same reclaim. (Unmatched globs stay literal;
+    # the -f test skips them.)
+    for leftover in "$QUEUE_FILE".flushing "$QUEUE_FILE".flushing.*; do
+        [ -f "$leftover" ] || continue
+        local fl_age=$(( $(date +%s) - $(stat -c %Y "$leftover" 2>/dev/null || echo 0) ))
+        if [ "$fl_age" -ge 600 ] && mv "$leftover" "$leftover.r$$" 2>/dev/null; then
+            snapshots+=("$leftover.r$$")
         fi
-    done < "$QUEUE_FILE"
-    if [ -s "$TEMP" ]; then
-        mv "$TEMP" "$QUEUE_FILE"
-    else
-        rm -f "$TEMP" "$QUEUE_FILE"
+    done
+
+    # Rename the live queue aside before flushing: events queued during
+    # the (network-bound, multi-second) push loop land in a fresh
+    # $QUEUE_FILE instead of being deleted with the snapshot at the end.
+    # The snapshot name is PID-unique so concurrent flushes can never
+    # clobber each other's (or a fresh crashed) snapshot.
+    if [ -s "$QUEUE_FILE" ]; then
+        mv "$QUEUE_FILE" "$QUEUE_FILE.flushing.$$" 2>/dev/null \
+            && snapshots+=("$QUEUE_FILE.flushing.$$")
     fi
-    [ $flushed -gt 0 ] && printf '[%s] queue_flush | %d sent, %d remain\n' "$(date '+%H:%M:%S')" "$flushed" "$failed" >> "$PROJECT_DIR/JOURNAL/activity.log"
+    # NOTE: an empty $QUEUE_FILE is deliberately left in place. The old
+    # `rm -f` of an empty queue raced concurrent queue_event appends —
+    # an event landing between the [-s] test and the rm was silently
+    # deleted (the exact drop class this audit fix targets). A zero-byte
+    # queue file is harmless to every consumer (--health, flush, append).
+
+    [ "${#snapshots[@]}" -gt 0 ] || return 0
+
+    local flushed=0 failed=0 snap line
+    for snap in "${snapshots[@]}"; do
+        while IFS= read -r line; do
+            if [ -n "$line" ] && push_event "$line"; then
+                flushed=$((flushed + 1))
+            elif [ -n "$line" ]; then
+                # Failed push — requeue into the LIVE queue, which may
+                # already hold events that arrived during this flush.
+                echo "$line" >> "$QUEUE_FILE"
+                failed=$((failed + 1))
+            fi
+        done < "$snap"
+        rm -f "$snap"
+    done
+    [ $flushed -gt 0 ] && log_activity "$(printf '[%s] queue_flush | %d sent, %d remain' "$(date '+%H:%M:%S')" "$flushed" "$failed")"
+    return 0
 }
 
 # ── Subcommand dispatch ──────────────────────────────────────────────
@@ -244,7 +293,11 @@ print(f'{colony_ctx}/{colony_max}')
     H5_U="${1:-0}"; H5_T="${2:-0}"; H5_R="${3:-0}"
     D7_U="${4:-0}"; D7_T="${5:-0}"; D7_R="${6:-0}"
     [ "$H5_T" -eq 0 ] 2>/dev/null && [ "$D7_T" -eq 0 ] 2>/dev/null && exit 0
-    exec "$0" limits "" "5h:${H5_U}/${H5_T}/${H5_R},7d:${D7_U}/${D7_T}/${D7_R}"
+    # ts:EPOCH is APPENDED (never reordered) so budget-guard.py gets an
+    # exact, date-aware line age — the [HH:MM:SS] log prefix aliases at
+    # 24h. Existing parsers regex/split on the 5h:/7d: fields and ignore
+    # trailing parts; the dashboard's split(",") skips the 2-field ts part.
+    exec "$0" limits "" "5h:${H5_U}/${H5_T}/${H5_R},7d:${D7_U}/${D7_T}/${D7_R},ts:$(date +%s)"
     ;;
 
 # ── --vitals: emit session vitals ────────────────────────────────────
@@ -433,10 +486,9 @@ fi
 # tally, analytics, dashboard log parsers). Collapse newlines/CRs to spaces
 # for the LOCAL LOG LINE only; the structured $MESSAGE is preserved verbatim
 # for the dashboard payload built below. (s574 fix — META/ots-forensic-audit-2026-05-27.md T2.1)
-mkdir -p "$PROJECT_DIR/JOURNAL"
 LOG_MESSAGE="${MESSAGE//$'\n'/ }"
 LOG_MESSAGE="${LOG_MESSAGE//$'\r'/ }"
-printf '[%s] %s | %s | %s\n' "$(date '+%H:%M:%S')" "$EVENT_TYPE" "$TARGET" "$LOG_MESSAGE" >> "$PROJECT_DIR/JOURNAL/activity.log"
+log_activity "$(printf '[%s] %s | %s | %s' "$(date '+%H:%M:%S')" "$EVENT_TYPE" "$TARGET" "$LOG_MESSAGE")"
 
 # ── Build payload and push ───────────────────────────────────────────
 if [ -z "$DASH_URL" ] || [ -z "$SYNC_KEY" ]; then
@@ -485,7 +537,7 @@ if push_event "$PAYLOAD"; then
 else
     # Failed — queue for later
     queue_event "$PAYLOAD"
-    printf '[%s] emit_queued | %s | dashboard unreachable\n' "$(date '+%H:%M:%S')" "$EVENT_TYPE" >> "$PROJECT_DIR/JOURNAL/activity.log"
+    log_activity "$(printf '[%s] emit_queued | %s | dashboard unreachable' "$(date '+%H:%M:%S')" "$EVENT_TYPE")"
 fi
 
 # ── Auto-emit cascade event if proved unlocked 3+ sorrys ────────────

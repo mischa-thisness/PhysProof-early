@@ -33,18 +33,21 @@ Exit codes:
 from __future__ import annotations
 
 import argparse
+import fcntl
 import json
 import os
 import signal
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Callable, Dict, List, Optional, Tuple
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 PROJECT_DIR = SCRIPT_DIR.parent
 REGISTRY_PATH = PROJECT_DIR / ".daemon-registry.json"
+REGISTRY_LOCK_PATH = PROJECT_DIR / ".daemon-registry.lock"
 
 # Known daemons. `legacy_pid` is the deprecated .NAME.pid file (compat: we
 # still check it when the registry entry is missing). `start_hook` is the
@@ -55,12 +58,14 @@ DAEMONS: Dict[str, Dict[str, object]] = {
         "interval": 30,
         "start_hook": ["bash", str(SCRIPT_DIR / "start-daemons.sh")],
         "process_pattern": "emit-sysmetrics.py",
+        "interpreter": "python",
     },
     "inverter": {
         "legacy_pid": ".push-inverter.pid",
         "interval": 60,
         "start_hook": ["bash", str(SCRIPT_DIR / "start-daemons.sh")],
         "process_pattern": "push-inverter.sh",
+        "interpreter": "bash",
     },
 }
 
@@ -77,10 +82,28 @@ def load_registry() -> dict:
         return {"daemons": {}}
 
 
-def save_registry(reg: dict) -> None:
-    tmp = REGISTRY_PATH.with_suffix(".json.tmp")
-    tmp.write_text(json.dumps(reg, indent=2))
-    os.replace(tmp, REGISTRY_PATH)
+def locked_registry_update(mutate: Callable[[dict], None]) -> None:
+    """Read-modify-write the registry under .daemon-registry.lock.
+
+    Four writers share the registry (emit-sysmetrics.py, push-inverter.sh,
+    start-daemons.sh, this supervisor): the flock serializes the RMW and the
+    mkstemp tmp is unique per writer — the old shared ".json.tmp" path let
+    concurrent writers clobber each other's pending rename.
+    """
+    with open(REGISTRY_LOCK_PATH, "w") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        reg = load_registry()
+        mutate(reg)
+        fd, tmp = tempfile.mkstemp(
+            dir=str(PROJECT_DIR), prefix=".daemon-registry.", suffix=".tmp")
+        try:
+            with os.fdopen(fd, "w") as f:
+                f.write(json.dumps(reg, indent=2))
+            os.replace(tmp, REGISTRY_PATH)
+            tmp = None
+        finally:
+            if tmp is not None:
+                os.unlink(tmp)
 
 
 # ── PID resolution + liveness ──────────────────────────────────────────────
@@ -113,6 +136,31 @@ def pid_alive(pid: int) -> bool:
         return False
 
 
+def pid_matches_daemon(pid: int, name: str) -> bool:
+    """PID-reuse guard: /proc/<pid>/cmdline must be the daemon's interpreter
+    running the daemon's script.
+
+    Registry + PID files persist across reboots, so a recycled PID can belong
+    to any same-user process. Requiring interpreter + script name means an
+    editor with the filename in argv (vim scripts/emit-sysmetrics.py) does
+    NOT match.
+    """
+    cfg = DAEMONS.get(name, {})
+    pattern = str(cfg.get("process_pattern", ""))
+    interp = str(cfg.get("interpreter", ""))
+    if not pattern:
+        return False
+    try:
+        argv = Path(f"/proc/{pid}/cmdline").read_bytes().split(b"\0")
+    except OSError:
+        return False
+    if not argv or not argv[0]:
+        return False
+    argv0 = os.path.basename(argv[0]).decode("utf-8", "replace")
+    cmd = " ".join(a.decode("utf-8", "replace") for a in argv)
+    return argv0.startswith(interp) and pattern in cmd
+
+
 # ── Status reporting ───────────────────────────────────────────────────────
 
 
@@ -134,7 +182,8 @@ def daemon_status(name: str) -> dict:
         return {"name": name, "status": "missing", "pid": None, "source": source,
                 "interval": interval, "uptime_s": None, "heartbeat_age_s": None}
 
-    alive = pid_alive(pid)
+    # Identity-checked: a recycled PID (post-reboot) must not read as alive.
+    alive = pid_alive(pid) and pid_matches_daemon(pid, name)
     uptime = (now - int(started)) if started else None
     hb_age = (now - int(heartbeat)) if heartbeat else None
 
@@ -199,6 +248,12 @@ def stop_daemon(name: str, signal_grace_s: float = 2.0) -> Tuple[bool, str]:
         # Clean up registry + legacy sentinel so subsequent status is clean.
         _clear_sentinels(name)
         return True, f"{name}: already dead (cleaned registry)"
+    if not pid_matches_daemon(pid, name):
+        # Live PID that is not our daemon (PID reuse): the record is provably
+        # stale — clear it, but never signal the unrelated process.
+        _clear_sentinels(name)
+        return True, (f"{name}: PID {pid} is alive but is not a {name} daemon "
+                      "(PID reuse?) — cleared stale record, nothing killed")
     try:
         os.kill(pid, signal.SIGTERM)
     except (OSError, ProcessLookupError) as e:
@@ -221,10 +276,7 @@ def stop_daemon(name: str, signal_grace_s: float = 2.0) -> Tuple[bool, str]:
 
 def _clear_sentinels(name: str) -> None:
     """Remove the daemon's entry from registry + delete its legacy .pid file."""
-    reg = load_registry()
-    if name in reg.get("daemons", {}):
-        reg["daemons"].pop(name, None)
-        save_registry(reg)
+    locked_registry_update(lambda reg: reg.get("daemons", {}).pop(name, None))
     legacy = DAEMONS.get(name, {}).get("legacy_pid")
     if legacy:
         legacy_path = PROJECT_DIR / legacy

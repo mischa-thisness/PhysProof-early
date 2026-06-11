@@ -11,7 +11,9 @@
 # construction queue is always non-empty. "No attackable sorry"
 # (regime=LAND) is therefore informational — the loop continues on
 # charter build-queue work rather than halting. The only programmatic
-# stops are: regime_error (fail-closed), SVG smoke gate, or user end.
+# stops are: regime_error (fail-closed), SVG smoke gate, a lifecycle
+# step failing (end-session.sh / start-session.sh non-zero, fail-closed
+# since the 2026-06-10 audit), or user end.
 #
 # NOTE: The 5-hour rate-limit window's "remaining minutes" is a *reset
 # countdown*, NOT a measure of remaining work capacity. When the window
@@ -50,6 +52,7 @@ MSG="${2:-"loop session"}"
 # to a full reset = MORE tokens available shortly, not fewer.
 #
 # Loop stop signals are: regime_error (fail-closed), SVG smoke gate,
+# a failed lifecycle step (end/start-session non-zero, fail-closed),
 # user `make loop-end`. Rate-limit hits (429/529) are handled by the
 # calling agent (retry/wait or pivot activity). Per the s397 charter,
 # regime=LAND is informational only — charter build-queue work is
@@ -203,6 +206,16 @@ loop_publish() {
         bash scripts/emit.sh pipeline_step "loop_deploy_fail" \
             "make deploy failed after the iteration" 2>/dev/null || true
     fi
+    # Offsite light backup (memory + plans, audit 2026-06-10 H-4) after each
+    # publish. Fail-soft by design: a failed backup never halts the loop, but
+    # must be visible on the feed — not only in this console log.
+    if bash scripts/backup-offsite.sh --light 2>&1 | sed 's/^/   /'; then
+        echo "   ✓ offsite light backup (memory + plans)"
+    else
+        echo "   !! offsite light backup FAILED — will retry next iteration"
+        bash scripts/emit.sh pipeline_step "loop_backup_fail" \
+            "backup-offsite.sh --light failed after the iteration" 2>/dev/null || true
+    fi
 }
 
 case "$ACTION" in
@@ -320,11 +333,14 @@ Priority order:
 - **No silent sorry fallback.** Before any `sorry`, log POSTMORTEM: `attempt-log.py <name> --strategy POSTMORTEM --result fail --reason '<4-part: tried / errored / would-unblock / next-session>'`
 - **Time is not the bail trigger.** Tokens-as-quota: per-target floors TRIVIAL 10–30k, EASY 50–100k, MEDIUM 100–300k, HARD 300k–1M. If under the floor and thinking of bailing, keep going.
 
-### 5. Budget check
+### 5. Budget check (informational telemetry)
 Run: `bash scripts/session-loop.sh budget`
 - EMIT the result
-- If OK and you have energy for another target: go back to step 2
-- If >= 85% used: proceed to step 6 (the script stops the loop at 85%)
+- Budget output is telemetry only — the script never stops the loop on it.
+  The only loop stops are: regime_error (fail-closed), the SVG smoke gate,
+  a failed end/start lifecycle step (fail-closed), a genuine rate-limit hit
+  (429/529), or user `make loop-end`.
+- If you have energy for another target: go back to step 2
 - There is NO time-based cutoff — the 5h window resets automatically
 
 ### 5.5. Compose session SVG — MANDATORY before cycling
@@ -363,8 +379,9 @@ Run: `bash scripts/session-loop.sh resume "N proved, M attempted: [names]"`
   (informational), warm-starts.
 - **Charter policy (s397):** the loop runs until the 5h token budget
   genuinely exhausts (rate-limit hit, handled by retry/pivot), the SVG
-  smoke gate fails, regime-detect.py fails (fail-closed), or the user
-  runs `make loop-end`. Regime=LAND is informational — when no
+  smoke gate fails, regime-detect.py fails (fail-closed), an end/start
+  lifecycle step fails (fail-closed), or the user runs `make loop-end`.
+  Regime=LAND is informational — when no
   attackable sorrys / no housekeeping signals remain, the iteration
   picks from `make build-queue` (in-house construction queue per
   docs/YANG-MILLS-CONSTRUCTION.md). The 5h window-remaining is a
@@ -494,8 +511,23 @@ PROTOCOL
             fi
         fi
 
-        # End current session (warm = skip redundant integrity checks)
-        bash scripts/end-session.sh --warm "$MSG"
+        # End current session (warm = skip redundant integrity checks).
+        # Fail-closed (audit 2026-06-10): end-session.sh exits 1 on a core
+        # integrity failure or a failed commit. Swallowing that let the loop
+        # advance the iteration, publish a stale HEAD, and yield as if the
+        # cycle were clean. Mirror the SVG-gate stop shape: loud banner,
+        # log_stop_reason, exit 1, loop state preserved so a fixed `resume`
+        # re-enters cleanly (regime_error-style teardown would orphan the
+        # still-open session).
+        if ! bash scripts/end-session.sh --warm "$MSG"; then
+            echo ""
+            echo "  !! LOOP STOPPED — end-session.sh --warm exited non-zero (fail-closed)."
+            echo "     The session did NOT close cleanly; nothing was published."
+            echo "     Investigate (core integrity step / commit failure), then re-run:"
+            echo "     bash scripts/session-loop.sh resume \"$MSG\""
+            log_stop_reason "end_session_failed" "end-session.sh --warm exited non-zero, loop stopping (fail-closed)"
+            exit 1
+        fi
 
         # s615 directive: always commit + push + deploy after a session
         # iteration. end-session.sh committed; loop_publish pushes the
@@ -559,8 +591,19 @@ PROTOCOL
         # Snapshot sorry-db for next session's auto-journal
         cp .sorry-db .session-start-sorry-db 2>/dev/null || true
 
-        # Start next session (warm = skip build/integrity if unchanged)
-        bash scripts/start-session.sh --warm
+        # Start next session (warm = skip build/integrity if unchanged).
+        # Fail-closed (audit 2026-06-10): a failed warm-start means the next
+        # iteration would work from a stale briefing. Stop loudly instead of
+        # yielding; the previous session already ended + published cleanly.
+        if ! bash scripts/start-session.sh --warm; then
+            echo ""
+            echo "  !! LOOP STOPPED — start-session.sh --warm exited non-zero (fail-closed)."
+            echo "     The previous session ended + published cleanly, but no fresh"
+            echo "     briefing exists. Fix the start failure, then re-enter with:"
+            echo "     bash scripts/session-loop.sh start"
+            log_stop_reason "start_session_failed" "start-session.sh --warm exited non-zero, loop stopping (fail-closed)"
+            exit 1
+        fi
         bash scripts/start-daemons.sh 2>/dev/null || true
 
         # Update loop state.
@@ -615,8 +658,18 @@ PROTOCOL
             echo "-> Journal exists: $EXPECTED_JOURNAL"
         fi
 
-        # Full end (cold = all integrity checks)
-        bash scripts/end-session.sh "$MSG"
+        # Full end (cold = all integrity checks).
+        # Fail-closed (audit 2026-06-10): same exit-code capture as the
+        # resume branch — a failed final end must not publish or tear down
+        # loop state as if the session had closed cleanly.
+        if ! bash scripts/end-session.sh "$MSG"; then
+            echo ""
+            echo "  !! FINAL END ABORTED — end-session.sh exited non-zero (fail-closed)."
+            echo "     Loop state preserved; investigate, then re-run:"
+            echo "     bash scripts/session-loop.sh end \"$MSG\""
+            log_stop_reason "end_session_failed" "end-session.sh (final end) exited non-zero, teardown aborted (fail-closed)"
+            exit 1
+        fi
 
         # s615 directive: always commit + push + deploy after an iteration —
         # applies to the final end too (push current branch + deploy live).
@@ -640,7 +693,7 @@ PROTOCOL
         echo "Usage: session-loop.sh [start|resume|end|budget] [message]"
         echo ""
         echo "  start          Cold start first session, yield for proof work"
-        echo "  resume MSG     Warm end→start, yield (auto-stops only on regime_error, SVG-gate, or rate-limit)"
+        echo "  resume MSG     Warm end→start, yield (auto-stops only on regime_error, SVG-gate, lifecycle failure, or rate-limit)"
         echo "  end MSG        Final end, teardown loop state"
         echo "  budget         Report the 5h reset countdown (informational; never gates work)"
         exit 1

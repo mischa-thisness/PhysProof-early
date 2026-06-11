@@ -11,6 +11,9 @@
 # this script waits for it to finish and reuses its exit code + log output,
 # avoiding redundant CPU/RAM usage from duplicate compilations.
 # Target-aware caching: cached output is only reused if the build target matches.
+# If the lock is still held after LAKE_LOCK_WAIT seconds, the script exits 75
+# (EX_TEMPFAIL) — it never runs an unlocked concurrent build (the stampede
+# from sessions 187/251/253 is exactly what the lock exists to prevent).
 #
 # Usage:
 #   bash scripts/lake-build.sh                          # full project build
@@ -22,6 +25,8 @@
 #   LAKE_QUIET=1       — suppress verbose flag (still saves log)
 #   LAKE_NO_EMIT=1     — skip dashboard emission (useful for nested calls)
 #   LAKE_NO_LOCK=1     — skip lockfile (for nested calls that already hold the lock)
+#   LAKE_LOCK_WAIT     — seconds to wait for the build lock (default: 600).
+#                        On timeout the script exits 75 instead of building.
 #   LAKE_BUILD_REASON  — short "why this build" hint, appended to the live-feed
 #                        event in [brackets]. Example:
 #                          LAKE_BUILD_REASON="bosonSectorInner_le ladder step 3" \
@@ -49,18 +54,25 @@ BUILD_START=$(date +%s)
 # output if the build artifacts are fresh enough.
 
 if [ "${LAKE_NO_LOCK:-}" != "1" ]; then
+    LOCK_WAIT="${LAKE_LOCK_WAIT:-600}"
+    if ! [[ "$LOCK_WAIT" =~ ^[0-9]+$ ]]; then
+        echo "lake-build.sh: LAKE_LOCK_WAIT must be a non-negative integer (got '$LOCK_WAIT')." >&2
+        exit 64
+    fi
+
     exec 9>"$LOCK_FILE"
 
     if ! flock -n 9 2>/dev/null; then
-        # Another build is running — find its PID and wait
-        OTHER_PID=$(flock -n 9 echo "free" 2>/dev/null || lsof -t "$LOCK_FILE" 2>/dev/null | head -1 || echo "?")
-        echo "lake-build.sh: another build is running (lock held). Waiting..." >&2
+        echo "lake-build.sh: another build is running (lock held). Waiting up to ${LOCK_WAIT}s..." >&2
 
-        # Wait for the lock with a timeout (10 minutes max, matching lake's typical build time)
         WAIT_START=$(date +%s)
-        if ! flock -w 600 9 2>/dev/null; then
-            echo "lake-build.sh: timed out waiting for lock after 600s. Proceeding anyway." >&2
-            # Fall through — run the build even without the lock
+        if ! flock -w "$LOCK_WAIT" 9 2>/dev/null; then
+            # Never build unlocked: two concurrent lake builds in the same
+            # .lake tree are the RAM/CPU stampede this lock exists to prevent.
+            HOLDER=$(lsof -t "$LOCK_FILE" 2>/dev/null | head -1 || true)
+            echo "lake-build.sh: lock still held after ${LOCK_WAIT}s (holder PID: ${HOLDER:-unknown})." >&2
+            echo "lake-build.sh: another build is running; re-run later or raise LAKE_LOCK_WAIT." >&2
+            exit 75  # EX_TEMPFAIL — distinguishable from a real build failure
         else
             # Lock acquired — the other build finished
             WAIT_ELAPSED=$(( $(date +%s) - WAIT_START ))
@@ -79,11 +91,19 @@ if [ "${LAKE_NO_LOCK:-}" != "1" ]; then
                 if [ "$LOG_AGE" -lt 30 ] && [ "$CURRENT_TARGET" = "$PREV_TARGET" ]; then
                     echo "lake-build.sh: reusing output from build that just finished (${LOG_AGE}s ago, target='${CURRENT_TARGET:-full}')." >&2
                     cat "$LOG_FILE"
-                    # Infer exit code from log content
-                    if grep -q "error:" "$LOG_FILE" 2>/dev/null; then
-                        BUILD_EXIT=1
-                    else
-                        BUILD_EXIT=0
+                    # Prefer the real exit code the lock-holder persisted to
+                    # ${LOG_FILE}.exit (written under the lock, after the build).
+                    # Fall back to the grep heuristic only when the sidecar is
+                    # missing — logs from runs predating it, or a holder that
+                    # died before writing it (the heuristic can misread a
+                    # killed build's truncated log as PASS).
+                    BUILD_EXIT=$(cat "${LOG_FILE}.exit" 2>/dev/null || true)
+                    if ! [[ "${BUILD_EXIT:-}" =~ ^[0-9]+$ ]]; then
+                        if grep -q "error:" "$LOG_FILE" 2>/dev/null; then
+                            BUILD_EXIT=1
+                        else
+                            BUILD_EXIT=0
+                        fi
                     fi
                     # Mark this invocation as a cache reuse so the summary event distinguishes it.
                     CACHED=1
@@ -102,10 +122,17 @@ fi
 
 # Run lake build (unless we're reusing a previous result)
 if [ "${SKIP_BUILD:-}" != "true" ]; then
-    # Record the target argument so cached output can be matched
+    # Record the target argument so cached output can be matched; clear any
+    # stale exit sidecar so a crash mid-build can't be misread as the
+    # previous build's result.
     printf '%s' "$*" > "${LOG_FILE}.target"
+    rm -f "${LOG_FILE}.exit"
     lake build ${VERBOSE_FLAG:+"$VERBOSE_FLAG"} "$@" 2>&1 | tee "$LOG_FILE"
     BUILD_EXIT=${PIPESTATUS[0]}
+
+    # Persist the real exit code for lock-waiters, before releasing the lock
+    # so a reuser never sees the finished log without it.
+    printf '%s' "$BUILD_EXIT" > "${LOG_FILE}.exit"
 
     # Release lock
     [ "${LAKE_NO_LOCK:-}" != "1" ] && exec 9>&- || true

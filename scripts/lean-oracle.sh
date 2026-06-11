@@ -25,10 +25,15 @@ else
     OUTPUT=$(LAKE_BUILD_LOG=.last-build-output bash "$SCRIPT_DIR/lake-build.sh" 2>&1) || BUILD_EXIT=$?
 fi
 
-# Count issues
-ERRORS=$(echo "$OUTPUT" | grep -c "error:" 2>/dev/null || echo 0)
-WARNINGS=$(echo "$OUTPUT" | grep -c "warning:" 2>/dev/null || echo 0)
-SORRY_WARNS=$(echo "$OUTPUT" | grep -c "uses 'sorry'" 2>/dev/null || echo 0)
+# Count issues. `grep -c` exits 1 on zero matches; plain `|| echo 0` would
+# append a second "0" to the already-printed "0", breaking `[ -eq 0 ]` with
+# "integer expression expected" (same fix as lake-build.sh lines ~131-138).
+ERRORS=$(echo "$OUTPUT" | grep -c "error:" 2>/dev/null || true)
+WARNINGS=$(echo "$OUTPUT" | grep -c "warning:" 2>/dev/null || true)
+SORRY_WARNS=$(echo "$OUTPUT" | grep -c "uses 'sorry'" 2>/dev/null || true)
+ERRORS=${ERRORS:-0}
+WARNINGS=${WARNINGS:-0}
+SORRY_WARNS=${SORRY_WARNS:-0}
 
 echo ""
 if [ "$ERRORS" -eq 0 ] && [ "$BUILD_EXIT" -eq 0 ]; then
@@ -60,12 +65,16 @@ if [ -n "$UK" ]; then
         lnum=$(echo "$line" | cut -d: -f2)
         echo "   $ident  ($file:$lnum)"
     done | head -8
-    echo "   Fix: Check imports. Search Mathlib: grep -r '$ident' \$(lake env printPaths)"
+    # Loop body runs in a pipeline subshell, so its `ident` never reaches this
+    # scope (set -u would abort here). Extract the first identifier directly.
+    FIRST_IDENT=$(echo "$UK" | head -1 | sed -n "s/.*unknown identifier '\\([^']*\\)'.*/\\1/p")
+    echo "   Fix: Check imports. Search Mathlib: grep -r '${FIRST_IDENT:-<ident>}' \$(lake env printPaths)"
     echo ""
 fi
 
 # 2. Type mismatches
-TM=$(echo "$OUTPUT" | grep -c "type mismatch" 2>/dev/null || echo 0)
+TM=$(echo "$OUTPUT" | grep -c "type mismatch" 2>/dev/null || true)
+TM=${TM:-0}
 if [ "$TM" -gt 0 ]; then
     echo "🔀 TYPE MISMATCHES ($TM)"
     echo "$OUTPUT" | grep -B1 -A4 "type mismatch" | head -25 | sed 's/^/   /'
@@ -89,7 +98,8 @@ if [ -n "$FS" ]; then
 fi
 
 # 4. Application type mismatch
-AT=$(echo "$OUTPUT" | grep -c "application type mismatch" 2>/dev/null || echo 0)
+AT=$(echo "$OUTPUT" | grep -c "application type mismatch" 2>/dev/null || true)
+AT=${AT:-0}
 if [ "$AT" -gt 0 ]; then
     echo "📎 APPLICATION TYPE MISMATCH ($AT)"
     echo "$OUTPUT" | grep -A6 "application type mismatch" | head -20 | sed 's/^/   /'
@@ -97,7 +107,8 @@ if [ "$AT" -gt 0 ]; then
 fi
 
 # 5. Universe issues
-UV=$(echo "$OUTPUT" | grep -ci "universe" 2>/dev/null || echo 0)
+UV=$(echo "$OUTPUT" | grep -ci "universe" 2>/dev/null || true)
+UV=${UV:-0}
 if [ "$UV" -gt 0 ]; then
     echo "🌌 UNIVERSE ISSUES ($UV)"
     echo "$OUTPUT" | grep -i "universe" | head -5 | sed 's/^/   /'
@@ -115,3 +126,10 @@ if [ -n "$OTHER" ]; then
 fi
 
 echo "------ Full error log: cat .last-build-output ------"
+
+# Propagate the real failure to callers (make build / make check). If lake
+# exited 0 but error lines were detected anyway, still fail loudly.
+if [ "$BUILD_EXIT" -ne 0 ]; then
+    exit "$BUILD_EXIT"
+fi
+exit 1

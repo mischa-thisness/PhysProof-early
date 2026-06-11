@@ -29,6 +29,18 @@ MAX_LINES="${ACTIVITY_LOG_MAX:-10000}"
 
 [ -f "$LOG" ] || exit 0
 
+# Serialize against concurrent appenders. emit.sh (and the 30-60s daemons
+# that call it) append under the same .activity-log.lock sidecar; holding
+# the lock from the line count through the final mv means no event line
+# can land between the tail-snapshot and the rename and be silently lost.
+# Diagnostics go to stdout — the start-session.sh caller discards stderr.
+LOCK="$PROJECT_DIR/.activity-log.lock"
+exec 9>>"$LOCK"
+if ! flock -w 10 9 2>/dev/null; then
+    echo "  activity.log rotate: .activity-log.lock busy >10s — skipping rotation (log left unrotated)"
+    exit 0
+fi
+
 LINES=$(wc -l < "$LOG" 2>/dev/null || echo 0)
 [ "$LINES" -le "$MAX_LINES" ] && exit 0
 
@@ -62,9 +74,23 @@ ARCHIVE_N=$((CUT_LINE - 1))
 KEEP_N=$((LINES - ARCHIVE_N))
 
 # Archive the head [1 .. CUT_LINE-1], keep the tail [CUT_LINE .. end].
-head -n "$ARCHIVE_N" "$LOG" >> "$ARCHIVE_FILE" 2>/dev/null
-TMP=$(mktemp)
-tail -n "+$CUT_LINE" "$LOG" > "$TMP" 2>/dev/null
+# Failures here must abort BEFORE the mv below — a partial snapshot
+# renamed over the live log is data loss, not rotation.
+if ! head -n "$ARCHIVE_N" "$LOG" >> "$ARCHIVE_FILE" 2>/dev/null; then
+    echo "  activity.log rotate: archiving to $ARCHIVE_FILE failed — keeping log unrotated"
+    exit 1
+fi
+# Temp file next to the destination: the final mv is then an atomic
+# same-filesystem rename (mktemp's default /tmp is a different fs).
+TMP=$(mktemp "$LOG.XXXXXX") || {
+    echo "  activity.log rotate: mktemp failed next to $LOG — keeping log unrotated"
+    exit 1
+}
+trap 'rm -f "$TMP" "$TMP.with-anchor"' EXIT
+if ! tail -n "+$CUT_LINE" "$LOG" > "$TMP" 2>/dev/null; then
+    echo "  activity.log rotate: tail snapshot failed — keeping log unrotated"
+    exit 1
+fi
 
 # F2.1 — also preserve an anchor tail of the last 500 event-opener
 # lines (and their continuations) from the archive so consumers
@@ -99,7 +125,11 @@ if [ "$KEEP_N" -lt "$ANCHOR_K" ] 2>/dev/null && [ -f "$ARCHIVE_FILE" ]; then
     rm -f "$ANCHOR_TMP"
 fi
 
+# mktemp creates 0600; restore the log's intended mode before the rename
+# so it doesn't leak onto activity.log.
+chmod 644 "$TMP"
 mv "$TMP" "$LOG"
+trap - EXIT
 
 echo "  activity.log rotated: kept $KEEP_N lines (event-aligned at line $CUT_LINE), archived $ARCHIVE_N to $ARCHIVE_FILE"
 printf '[%s] log_rotate | archived %d lines, kept %d (event-aligned)\n' "$(date '+%H:%M:%S')" "$ARCHIVE_N" "$KEEP_N" >> "$LOG"

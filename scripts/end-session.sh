@@ -35,9 +35,10 @@
 #    15. Emit rich session recap (achievements, proofs, narrative)
 #    16. Emit usage limits
 #
-# Core integrity steps (1-5) track failures via PHASE_FAILURES counter.
+# Core integrity steps (1-5, plus the paradigm extract+regression test in
+# step 10d) track failures via PHASE_FAILURES counter.
 # If any core step fails, the script exits 1 after completing all phases.
-# Non-critical steps (6-10) log warnings but don't block.
+# Other steps (6-10) log warnings but don't block.
 #
 # Usage: make end MSG="session 010: prove spectrum_real"
 #        bash scripts/end-session.sh "session 010: prove spectrum_real"
@@ -703,9 +704,14 @@ PID_COMPLIANCE=$!
 # 10c. Sync @[nolint] registry (auto-snapshot so make end doesn't warn on next session)
 bash scripts/nolint-audit.sh --snapshot 2>/dev/null || true
 
-# 10b. Extract paradigm page data (feeds into push-dashboard.sh in Phase E)
+# 10d. Extract paradigm page data (feeds into push-dashboard.sh in Phase E),
+# then run its regression suite against the fresh JSON. The suite was orphaned
+# for ~7 weeks while a non-recursive glob silently dropped every Validation/
+# subdirectory from /api/paradigm (audit 2026-06-10 H-5). A failure here is a
+# CORE failure — the wait below feeds PHASE_FAILURES, so the script exits 1.
 (
-    python3 scripts/extract-paradigm-data.py 2>&1
+    python3 scripts/extract-paradigm-data.py 2>&1 \
+        && python3 -B tests/test_paradigm_data.py 2>&1
 ) > "$TMPDIR_END/paradigm-extract" &
 PID_PARADIGM=$!
 
@@ -715,7 +721,7 @@ wait $PID_CLAUDE    || echo "  (CLAUDE.md update failed)"
 wait $PID_DOC_STATE || echo "  (doc-state refill failed)"
 wait $PID_JOURNAL   || echo "  (journal check failed)"
 wait $PID_SORRY_DOCS || echo "  (sorry docs failed)"
-wait $PID_PARADIGM  || echo "  (paradigm data extraction failed)"
+wait $PID_PARADIGM  || { PHASE_FAILURES=$((PHASE_FAILURES + 1)); echo "  WARN: paradigm extract/regression test failed:"; tail -25 "$TMPDIR_END/paradigm-extract" 2>/dev/null | sed 's/^/    /'; }
 wait $PID_JOURNAL_QUALITY || echo "  (journal quality scoring failed)"
 wait $PID_COMPLIANCE || echo "  (compliance recording failed)"
 
@@ -1164,6 +1170,17 @@ fi
 # ══════════════════════════════════════════════════════════════════════
 echo "-> Phase D: Committing + pushing..."
 
+# ── Staged-index snapshot (s575 guard) ──────────────────────────────
+# s575 incident + 2026-06-10 audit recurrence: a concurrent session/loop
+# shares this git index. Anything staged BEFORE end-session runs is foreign
+# to this pipeline, and a bare `git commit` after git_add_tracked would
+# sweep it (once: a 17-file deletion) into an unrelated commit. Snapshot
+# the index here — before the first git_add_tracked call below — so the
+# commit step can unstage exactly the foreign entries. Pre-staged work
+# that is genuinely this session's (e.g. new Papers/ or META/ files staged
+# per feedback_git_add_new_files) needs ALLOW_PRESTAGED_COMMIT=1.
+PRE_STAGED=$(git diff --cached --name-only 2>/dev/null || true)
+
 # ── Vacuous-cycle guard ─────────────────────────────────────────────
 # Heartbeat 214 (s468, 2026-05-24): when a session-loop.sh resume runs
 # without real work happening, the cycle's diff is purely state-file
@@ -1260,6 +1277,33 @@ elif [ "${VACUOUS_DETECTED:-0}" -eq 1 ]; then
     rm -f .session-loop-yield 2>/dev/null || true
 else
     git_add_tracked
+    # ── Staged-index (foreign work) guard — see PRE_STAGED snapshot above ──
+    # Answers the s575 incident and its 2026-06-10 recurrence: never sweep
+    # another process's staged work into this session's commit.
+    if [ -n "$PRE_STAGED" ] && [ "${ALLOW_PRESTAGED_COMMIT:-0}" != "1" ]; then
+        echo ""
+        echo "  ╔══════════════════════════════════════════════════════════╗"
+        echo "  ║  ⚠  FOREIGN STAGED ENTRIES — excluded from this commit  ║"
+        echo "  ║  The index held entries staged before end-session ran    ║"
+        echo "  ║  (s575: concurrent session sharing this git index).      ║"
+        echo "  ║  Unstaging them so the commit holds only this session's  ║"
+        echo "  ║  staging. If they were YOURS, re-add them and re-run     ║"
+        echo "  ║  with ALLOW_PRESTAGED_COMMIT=1.                          ║"
+        echo "  ╚══════════════════════════════════════════════════════════╝"
+        printf '%s\n' "$PRE_STAGED" | sed 's/^/    foreign: /'
+        bash scripts/emit.sh pipeline_step "staged_index_guard" \
+            "foreign pre-staged entries excluded from session commit: $(printf '%s' "$PRE_STAGED" | tr '\n' ' ' | head -c 300)" 2>/dev/null || true
+        UNSTAGE_FAILED=0
+        while IFS= read -r p; do
+            [ -n "$p" ] || continue
+            git restore --staged -- "$p" 2>/dev/null || UNSTAGE_FAILED=1
+        done <<< "$PRE_STAGED"
+        if [ "$UNSTAGE_FAILED" -eq 1 ]; then
+            echo "  !! Could not unstage foreign entries — ABORTING commit"
+            echo "     (refusing to sweep another session's staged work; resolve the index manually)"
+            exit 1
+        fi
+    fi
     COMMIT_OK=0
     COMMIT_OUTPUT=$(git commit -m "$MSG" 2>&1) && { echo "  Committed"; COMMIT_OK=1; } || {
         if echo "$COMMIT_OUTPUT" | grep -q "nothing to commit"; then
@@ -1400,6 +1444,21 @@ echo "  Live feed: $SESSION_RECAP"
 sysmetrics_stop
 
 fi  # end COMMIT_OK gate for Phase E
+
+# ── Off-site backup (audit 2026-06-10 H-3/H-4) ──────────────────────
+# Light tier: memory + plans corpus → private rclone remote. Runs outside
+# the COMMIT_OK gate — memory files change even on skipped-commit cycles.
+# Non-core by design: warn LOUDLY on failure but never block session end.
+# Full repo bundles: backup-offsite.sh --auto/--full (docs/DISASTER-RECOVERY.md).
+if OFFSITE_OUT=$(timeout 180 bash scripts/backup-offsite.sh --light 2>&1); then
+    echo "  Off-site: $(echo "$OFFSITE_OUT" | tail -1)"
+else
+    echo "  ⚠ OFF-SITE BACKUP FAILED (non-blocking) — memory/plans have no fresh off-machine copy"
+    echo "$OFFSITE_OUT" | tail -3 | sed 's/^/    /'
+    echo "    Re-run manually: bash scripts/backup-offsite.sh --light"
+    bash scripts/emit.sh pipeline_step "offsite_backup" \
+        "off-site light backup FAILED at session end — run scripts/backup-offsite.sh --light" 2>/dev/null || true
+fi
 
 # ══════════════════════════════════════════════════════════════════════
 # SUMMARY

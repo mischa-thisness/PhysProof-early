@@ -180,14 +180,27 @@ EOF
 )
 
 # Insert via awk (portable; no sed -i quirks with multi-line).
-TMP=$(mktemp)
-trap "rm -f $TMP" EXIT
+# Temp file lives NEXT TO the destination so the final mv is an atomic
+# same-filesystem rename — mktemp's default /tmp is tmpfs here, and a
+# cross-filesystem mv is copy+unlink: a crash mid-copy truncates
+# heartbeats.md (the source of truth for /api/heartbeats).
+TMP=$(mktemp "$NATURE.XXXXXX") || {
+    echo "emit-heartbeat: mktemp failed next to $NATURE — aborting" >&2
+    exit 8
+}
+trap 'rm -f "$TMP"' EXIT
 
-awk -v at="$INSERT_AT" -v block="$NEW_BLOCK" '
+if ! awk -v at="$INSERT_AT" -v block="$NEW_BLOCK" '
     NR == at { print block }
     { print }
-' "$NATURE" > "$TMP"
+' "$NATURE" > "$TMP"; then
+    echo "emit-heartbeat: rewrite failed (disk full?) — $NATURE left untouched" >&2
+    exit 8
+fi
 
+# mktemp creates 0600; restore the intended mode so it doesn't leak
+# onto the target through the rename.
+chmod 644 "$TMP"
 mv "$TMP" "$NATURE"
 trap - EXIT
 

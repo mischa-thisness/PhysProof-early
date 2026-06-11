@@ -15,6 +15,8 @@
 .PHONY: governance governance-full proposals directive-audit meta-review heartbeat-signals
 # Validation bound-widening guard (validation-as-proof methodology)
 .PHONY: check-bounds
+# Audit 2026-06-10 wiring: test umbrella + gate self-tests + hooks installer
+.PHONY: test test-paradigm-data test-bound-widening honesty-self-test install-hooks
 
 help:
 	@echo "PhysProof Commands"
@@ -44,7 +46,10 @@ help:
 	@echo ""
 	@echo "  Integrity"
 	@echo "  ─────────────────────────────────────────────────────────────"
-	@echo "  make integrity         Run ALL 24 standalone checks"
+	@echo "  make integrity         Run ALL 26 standalone checks"
+	@echo "  make test              Fail-fast test umbrella: paradigm-data schema +"
+	@echo "                         bound-widening gate + honesty-detector self-test"
+	@echo "  make install-hooks     git config core.hooksPath .githooks (once per clone)"
 	@echo "  make check-bounds      Fail if a validation bound widened across a commit"
 	@echo "  make vacuous           Detect vacuous declarations (UPDATE=1 to tag DB)"
 	@echo "  make lint              Run env_linters + compile custom linter"
@@ -191,12 +196,13 @@ loop-start:
 	@echo ""
 	@echo "BEGIN NOW: Read .session-loop-protocol.md, then .session-briefing.md,"
 	@echo "then execute the protocol. Pick the top-ranked target, prove it,"
-	@echo "emit events throughout (15-25 per iteration), check budget with"
-	@echo "'bash scripts/session-loop.sh budget', and when done or stuck cycle"
-	@echo "with 'bash scripts/session-loop.sh resume \"summary of work\"'."
-	@echo "The loop auto-stops when the 5h budget is exhausted."
-	@echo "If budget check shows >85% used or <10m remaining, run"
-	@echo "'bash scripts/session-loop.sh end \"final summary\"' instead."
+	@echo "emit events throughout (15-25 per iteration), and when done or stuck"
+	@echo "cycle with 'bash scripts/session-loop.sh resume \"summary of work\"'."
+	@echo "'bash scripts/session-loop.sh budget' is TELEMETRY ONLY — it never"
+	@echo "stops the loop. The only stops are: the regime gate (regime_error,"
+	@echo "fail-closed), the SVG smoke gate, a failed lifecycle step, a genuine"
+	@echo "rate-limit, or the user running 'make loop-end'. Keep working until"
+	@echo "one of those fires (s397 charter: never stop early on budget %)."
 	@echo ""
 	@echo "Key rules: NEVER fake a proof. Emit often. Trust the target ranking."
 	@echo "When stuck, classify why and move to the next target."
@@ -213,7 +219,7 @@ supersession:
 	@echo "Phase 1/5: Difficulty calibration from journals..."
 	@python3 scripts/calibrate-difficulty.py --apply 2>&1 | sed 's/^/  /'
 	@echo ""
-	@echo "Phase 2/5: Core session (build + scan + 21 integrity + briefing)..."
+	@echo "Phase 2/5: Core session (build + scan + integrity waves + briefing)..."
 	@bash scripts/start-session.sh
 	@echo ""
 	@echo "Phase 3/5: Guards + deadend analysis..."
@@ -239,7 +245,7 @@ supersession:
 	@echo ""
 	@echo "╔══════════════════════════════════════════════════════════════╗"
 	@echo "║  SUPER SESSION READY                                       ║"
-	@echo "║  Ran: build, scan, 21 integrity checks, calibration,       ║"
+	@echo "║  Ran: build, scan, integrity waves, calibration,           ║"
 	@echo "║       guards, references, narratives, papers,              ║"
 	@echo "║       universe metrics, diagrams, dashboard sync           ║"
 	@echo "╚══════════════════════════════════════════════════════════════╝"
@@ -316,12 +322,12 @@ endif
 
 # ── Integrity ────────────────────────────────────────────────
 
-INTEGRITY_CHECKS := audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic doc-freshness nolint-audit check-bounds
+INTEGRITY_CHECKS := audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic doc-freshness nolint-audit check-bounds honesty-self-test test-bound-widening
 
 integrity:
 	@$(MAKE) -j8 $(INTEGRITY_CHECKS) --no-print-directory 2>&1
 	@echo ""
-	@echo "Full integrity suite complete (24 standalone checks + axiom trace in session)."
+	@echo "Full integrity suite complete (26 standalone checks + axiom trace in session)."
 
 nolint-audit:
 	@bash scripts/nolint-audit.sh --check
@@ -331,6 +337,24 @@ nolint-audit:
 # Compares HEAD against the staged index; also wired into .git/hooks/pre-commit.
 check-bounds:
 	@python3 scripts/check-bound-widening.py
+
+# Regression tests for the gates themselves (wired audit 2026-06-10).
+# Both are fast and isolated (bound-widening builds its fixture repo under
+# mktemp; the honesty self-test runs against tests/honesty-fraud-corpus/),
+# so they sit inside INTEGRITY_CHECKS. No `|| true` — these are gates:
+# a red self-test must fail the suite, not scroll past in -j8 output.
+test-bound-widening:
+	@bash scripts/test-bound-widening.sh
+
+test-paradigm-data:
+	@python3 -B tests/test_paradigm_data.py
+
+# Fail-fast umbrella: the single fail-able entry point for the wired test
+# corpus (audit 2026-06-10 found 12/15 tests/ files orphaned). Stops at
+# the first red test; honesty-self-test is defined under Honest-count.
+test: test-paradigm-data test-bound-widening honesty-self-test
+	@echo ""
+	@echo "Test umbrella green (3 gates: paradigm-data, bound-widening, honesty self-test)."
 
 vacuous:
 ifdef UPDATE
@@ -688,6 +712,15 @@ effort-audit:
 clean:
 	@lake clean 2>/dev/null || true
 	@rm -f .last-build-output .sorry-db.tmp .session-briefing.md
+
+# Point git at the tracked hooks dir (.githooks/: gitleaks secret gate,
+# bound-widening blocker, sorry-db guard). .git/hooks is untracked, so a
+# re-clone or fresh machine silently drops every pre-commit guard until
+# this runs. Worktrees inherit core.hooksPath from the shared repo config.
+install-hooks:
+	@git config core.hooksPath .githooks
+	@echo "core.hooksPath -> .githooks (tracked pre-commit guards active)."
+	@echo "Run once per clone; existing worktrees pick it up automatically."
 
 # Find scripts with no callers anywhere in the project.
 # Multi-source checker: scans *.py *.sh *.md *.json *.js *.ts *.toml

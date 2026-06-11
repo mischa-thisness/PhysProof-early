@@ -10,11 +10,13 @@ Usage:
     python3 scripts/emit-sysmetrics.py --once    # single sample, then exit
 """
 
+import fcntl
 import json
 import os
 import signal
 import subprocess
 import sys
+import tempfile
 import time
 
 # Ensure psutil is available
@@ -29,6 +31,12 @@ PROJECT_DIR = os.path.dirname(SCRIPT_DIR)
 EMIT_SH = os.path.join(SCRIPT_DIR, "emit.sh")
 PID_FILE = os.path.join(PROJECT_DIR, ".sysmetrics.pid")
 REGISTRY_FILE = os.path.join(PROJECT_DIR, ".daemon-registry.json")
+REGISTRY_LOCK = os.path.join(PROJECT_DIR, ".daemon-registry.lock")
+SINGLETON_LOCK = os.path.join(PROJECT_DIR, ".sysmetrics.lock")
+
+# Held open for the daemon's lifetime — the kernel releases the flock on exit,
+# so the lock doubles as liveness. Module-level so the fd is never GC'd.
+_singleton_fh = None
 
 
 def update_heartbeat():
@@ -37,23 +45,37 @@ def update_heartbeat():
     Called at the top of each loop iteration so the freshness watchdog
     reflects actual daemon health — not the frozen spawn timestamp.
     Best-effort: fails silently if registry is missing or malformed.
+
+    The registry has four writers (this, push-inverter.sh, start-daemons.sh,
+    daemon-supervisor.py): the read-modify-write is serialized under
+    .daemon-registry.lock and the tmp file is unique per writer (mkstemp).
     """
+    tmp = None
     try:
         if not os.path.exists(REGISTRY_FILE):
             return
-        with open(REGISTRY_FILE) as f:
-            r = json.load(f)
-        daemons = r.setdefault("daemons", {})
-        entry = daemons.setdefault("sysmetrics", {})
-        entry["heartbeat"] = int(time.time())
-        entry["pid"] = os.getpid()
-        # Atomic write
-        tmp = REGISTRY_FILE + ".tmp"
-        with open(tmp, "w") as f:
-            json.dump(r, f, indent=2)
-        os.replace(tmp, REGISTRY_FILE)
+        with open(REGISTRY_LOCK, "w") as lk:
+            fcntl.flock(lk, fcntl.LOCK_EX)
+            with open(REGISTRY_FILE) as f:
+                r = json.load(f)
+            daemons = r.setdefault("daemons", {})
+            entry = daemons.setdefault("sysmetrics", {})
+            entry["heartbeat"] = int(time.time())
+            entry["pid"] = os.getpid()
+            fd, tmp = tempfile.mkstemp(
+                dir=PROJECT_DIR, prefix=".daemon-registry.", suffix=".tmp")
+            with os.fdopen(fd, "w") as f:
+                json.dump(r, f, indent=2)
+            os.replace(tmp, REGISTRY_FILE)
+            tmp = None
     except Exception:
         pass
+    finally:
+        if tmp is not None:
+            try:
+                os.unlink(tmp)
+            except OSError:
+                pass
 
 # Disk I/O rate tracking (need previous sample to compute delta)
 _prev_disk = None
@@ -89,14 +111,49 @@ def cleanup_pid():
         pass
 
 
+def pid_is_our_daemon(pid):
+    """PID-reuse guard: argv must be a python interpreter running this script.
+
+    PID files survive reboots, so a recycled PID can belong to any same-user
+    process. Requiring interpreter + script name means an editor with the
+    filename in argv (e.g. `vim scripts/emit-sysmetrics.py`) does NOT match.
+    """
+    try:
+        with open(f"/proc/{pid}/cmdline", "rb") as f:
+            argv = f.read().split(b"\0")
+    except OSError:
+        return False
+    if not argv or not argv[0]:
+        return False
+    interp = os.path.basename(argv[0]).decode("utf-8", "replace")
+    return interp.startswith("python") and any(
+        a.decode("utf-8", "replace").endswith("emit-sysmetrics.py") for a in argv)
+
+
 def kill_stale_daemon():
-    """Kill any existing sysmetrics daemon via PID file."""
+    """Kill any existing sysmetrics daemon via PID file.
+
+    Never kills an unverified PID: identity is checked against
+    /proc/<pid>/cmdline first (see pid_is_our_daemon).
+    """
     if not os.path.exists(PID_FILE):
         return
     try:
         with open(PID_FILE) as f:
             old_pid = int(f.read().strip())
         if old_pid == os.getpid():
+            return
+        if not pid_is_our_daemon(old_pid):
+            # Dead PID or PID reuse — either way the file is stale; if the
+            # PID is alive it belongs to someone else, so refuse to signal it.
+            try:
+                os.kill(old_pid, 0)
+                print(f"emit-sysmetrics: refusing to kill pid={old_pid} — "
+                      "cmdline is not emit-sysmetrics.py (PID reuse?)",
+                      file=sys.stderr)
+            except OSError:
+                pass
+            os.unlink(PID_FILE)
             return
         os.kill(old_pid, signal.SIGTERM)
         # Wait up to 7s for graceful shutdown (0.5s cpu_percent + 5s curl + margin)
@@ -401,8 +458,28 @@ def main():
     inverter_script = os.path.join(SCRIPT_DIR, "push-inverter.sh")
     thinking_script = os.path.join(SCRIPT_DIR, "auto-emit-thinking.py")
 
-    # PID file lifecycle: kill stale daemon, write ours, clean up on exit
+    # Singleton claim: kill the (identity-verified) predecessor, then take an
+    # exclusive flock held for our lifetime. The atomic lock — not the PID
+    # file — is what prevents two daemons running side-by-side (the old
+    # check-then-write race produced the session-248 duplicate daemons).
     kill_stale_daemon()
+    global _singleton_fh
+    _singleton_fh = open(SINGLETON_LOCK, "w")
+    deadline = time.time() + 10  # predecessor's flock releases when it dies
+    while True:
+        try:
+            fcntl.flock(_singleton_fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            break
+        except OSError:
+            if time.time() > deadline:
+                print("emit-sysmetrics: another live daemon holds "
+                      f"{SINGLETON_LOCK} — exiting", file=sys.stderr)
+                sys.exit(1)
+            time.sleep(0.5)
+    _singleton_fh.write(str(os.getpid()))
+    _singleton_fh.flush()
+
+    # PID file kept for status surfaces (supervisor/session-lib read it)
     write_pid()
     import atexit
     atexit.register(cleanup_pid)

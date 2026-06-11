@@ -77,13 +77,30 @@ export async function handleApiRequest(request, env, path, url) {
         const wantSessions = include.includes("sessions");
         const wantEvents = include.includes("events");
         const wantSysmetrics = include.includes("sysmetrics");
+        // ETag inputs: last-sync changes on push-dashboard.sh sync; last-activity
+        // is bumped by every event POST except pure-telemetry sysmetrics ticks
+        // (see the /api/event handler) — context/limits arrive at ~60 s cadence
+        // from the stats daemon while a session runs, so the ETag rotates on
+        // activity, not constantly, and 304s fire in the gaps. include= params
+        // are folded in so different selections don't collide on cache.
+        // Read ONLY these two keys before the If-None-Match check (audit
+        // 2026-06-10): a 304 must not pay the other ~12 KV gets for a ~3 MB
+        // body it never builds.
+        const [lastSync, lastActivity] = await Promise.all([
+          env.PHYSPROOF.get("last-sync"),
+          env.PHYSPROOF.get("last-activity"),
+        ]);
+        const etagBase = String(lastSync || '') + '|' + String(lastActivity || '') + '|' + include;
+        const etag = '"s' + (etagBase.length) + '-' + Math.abs(hashString(etagBase)).toString(16) + '"';
+        const ifNoneMatch = request.headers.get('If-None-Match');
+        if (ifNoneMatch && ifNoneMatch === etag) {
+          return new Response(null, { status: 304, headers: { ...cachedHeaders, "ETag": etag } });
+        }
         const fetches = [
           env.PHYSPROOF.get("current-state", "json"),
           wantSessions ? env.PHYSPROOF.get("sessions", "json") : Promise.resolve(null),
           env.PHYSPROOF.get("history", "json"),
           wantEvents ? env.PHYSPROOF.get("events", "json") : Promise.resolve(null),
-          env.PHYSPROOF.get("last-sync"),
-          env.PHYSPROOF.get("last-activity"),
           env.PHYSPROOF.get("context-usage", "json"),
           env.PHYSPROOF.get("usage-limits", "json"),
           wantSysmetrics ? env.PHYSPROOF.get("sysmetrics", "json") : Promise.resolve(null),
@@ -93,20 +110,10 @@ export async function handleApiRequest(request, env, path, url) {
           env.PHYSPROOF.get("inverter-state", "json"),
           env.PHYSPROOF.get("lean-file-index", "json"),
         ];
-        const [state, sessions, history, events, lastSync, lastActivity, contextUsage, usageLimits, sysmetrics, universeMetrics, sessionVitals, mathlibImports, inverterState, leanFileIndex] = await Promise.all(fetches);
+        const [state, sessions, history, events, contextUsage, usageLimits, sysmetrics, universeMetrics, sessionVitals, mathlibImports, inverterState, leanFileIndex] = await Promise.all(fetches);
         const safeSessions = sessions || [];
         const safeHistory = history || [];
         const safeEvents = events || [];
-        // ETag derived from the latest of lastSync and lastActivity — both
-        // change at most once per session/event, so the hash is stable across
-        // polls. include= params are folded in so different selections don't
-        // collide on cache.
-        const etagBase = String(lastSync || '') + '|' + String(lastActivity || '') + '|' + include;
-        const etag = '"s' + (etagBase.length) + '-' + Math.abs(hashString(etagBase)).toString(16) + '"';
-        const ifNoneMatch = request.headers.get('If-None-Match');
-        if (ifNoneMatch && ifNoneMatch === etag) {
-          return new Response(null, { status: 304, headers: { ...cachedHeaders, "ETag": etag } });
-        }
         return Response.json({
           state: state || defaultState(),
           sessions: safeSessions.slice(-30),
@@ -211,7 +218,11 @@ export async function handleApiRequest(request, env, path, url) {
         }
         // System metrics: store as ring buffer (last 60 samples ≈ 5 min at 5s intervals)
         if (event.type === "sysmetrics" && event.message) {
-          await env.PHYSPROOF.put("last-activity", event.received_at);
+          // Pure machine telemetry — deliberately NO last-activity bump (audit
+          // 2026-06-10): a 30 s CPU/RAM tick isn't project activity, and the
+          // bump rotated the /api/state ETag so 304s never fired. The stats
+          // daemon's context/limits events (60 s) keep last-activity fresh,
+          // bounding sysmetrics-widget staleness behind a 304 to ~60 s.
           try {
             const sample = typeof event.message === "string" ? JSON.parse(event.message) : event.message;
             sample.received_at = event.received_at;
@@ -320,8 +331,25 @@ export async function handleApiRequest(request, env, path, url) {
       }
 
       if (path === "/api/heartbeats") {
-        const hb = await env.PHYSPROOF.get("heartbeats", "json") || { entries: [], count: 0, latest: null, latest_label: null, generated: "" };
-        return Response.json(hb, { headers: apiHeaders });
+        // Heartbeats change ~hourly, so real caching is safe (audit 2026-06-10:
+        // no-cache,no-store re-shipped ~540 KB gz on every fetch). Serve the
+        // stored text verbatim — skips the worker's ~1.6 MB parse/re-stringify
+        // — with a content-derived ETag; max-age 300 s + the client's own 60 s
+        // TTL keeps a fresh heartbeat visible well inside its hourly cadence.
+        const hbText = await env.PHYSPROOF.get("heartbeats", "text");
+        const hbBody = hbText || JSON.stringify({ entries: [], count: 0, latest: null, latest_label: null, generated: "" });
+        const hbEtag = '"hb' + hbBody.length + '-' + Math.abs(hashString(hbBody)).toString(16) + '"';
+        const hbHeaders = {
+          ...corsHeaders,
+          "Cache-Control": "public, max-age=300, stale-while-revalidate=3600",
+          "Vary": "Accept-Encoding",
+          "ETag": hbEtag,
+          "Content-Type": "application/json",
+        };
+        if (request.headers.get('If-None-Match') === hbEtag) {
+          return new Response(null, { status: 304, headers: hbHeaders });
+        }
+        return new Response(hbBody, { headers: hbHeaders });
       }
 
       if (path === "/api/annotations" && request.method === "POST") {
@@ -464,8 +492,13 @@ export async function handleApiRequest(request, env, path, url) {
         // Support bulk: { sessions: [...] } or single: { session_id, ... }
         const entries = Array.isArray(body.sessions) ? body.sessions : [body];
         const sessions = await env.PHYSPROOF.get("sessions", "json") || [];
+        // Dedup-normalized ids touched by THIS post — limits the per-session
+        // key re-puts below to entries that could actually have changed.
+        const numNorm = function (sid) { return /^\d+$/.test(sid) ? String(parseInt(sid, 10)) : sid; };
+        const incomingIds = new Set();
         for (const item of entries) {
           const sid = String(item.session_id || item.id || sessions.length + 1);
+          incomingIds.add(numNorm(sid));
           const idx = sessions.findIndex(s => String(s.id) === sid || String(s.session_id) === sid);
           const existing = idx >= 0 ? sessions[idx] : null;
           const entry = {
@@ -514,9 +547,14 @@ export async function handleApiRequest(request, env, path, url) {
         // /api/sessions (index from list metadata) and /api/session/:id (full
         // entry). Distinct keys => no shared-key write contention, and no -100
         // cap. We rebuild the entry from the deduped/sorted list so per-key and
-        // blob agree. KV list metadata stays < 1KB (goal truncated) so the index
-        // can be served without value reads.
-        await Promise.all(deduped.map(function (s) {
+        // blob agree — but re-put ONLY keys whose id arrived in this POST
+        // (audit 2026-06-10): the other ~99 deduped values are byte-identical,
+        // and rewriting them turned a 39-chunk journal push into ~4,300 KV
+        // writes brushing the 1-write/sec/key limit. KV list metadata stays
+        // < 1KB (goal truncated) so the index can be served without value reads.
+        await Promise.all(deduped.filter(function (s) {
+          return incomingIds.has(numNorm(String(s.id)));
+        }).map(function (s) {
           var meta = {
             id: String(s.id),
             goal: (s.goal || "").slice(0, 180),

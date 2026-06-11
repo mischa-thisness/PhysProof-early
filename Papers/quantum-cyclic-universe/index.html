@@ -13,7 +13,7 @@
     chtml: { scale: 1.05 }
   };
 </script>
-<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" integrity="sha384-AHAnt9ZhGeHIrydA1Kp1L7FN+2UosbF7RQg6C+9Is/a7kDpQ1684C2iH2VWil6r4" crossorigin="anonymous"></script>
 <style>
   :root {
     --paper: #fbf9f3;
@@ -115,7 +115,7 @@
 
 <div class="abstract">
   <span class="hdr">Abstract</span>
-  Carroll, Diachenko &amp; Dulani (2026) propose that the universe is a state vector in a <em>finite</em>-dimensional Hilbert space evolving unitarily under a Hamiltonian fixed entirely by its spectrum. Such evolution is recurrent but, generically, never returns exactly. Their central observation: if the energy eigenvalues are <em>commensurable</em> — all integer multiples of one fiducial scale $\omega$ — the evolution becomes <em>exactly periodic</em> with period $T_* = 2\pi/\omega$, and a low-entropy initial condition produces one enormous, regularly-repeating entropy excursion (a crunch/bounce/bang) per cycle, defeating the Boltzmann-Brain problem on a timescale far shorter than the recurrence time. We formalise the rigorous core of this argument in the PhysProof Lean&nbsp;4 library as six modules (1 capstone + 5 supporting), comprising the evolved state, the commensurability predicate, the <strong>periodicity theorem and its converse necessity</strong>, the quantum Boltzmann entropy with its Born normalisation and <strong>exact excursion-recurrence</strong>, the bounce time-symmetry, and the Boltzmann-Brain-avoidance window — all sorry-free and depending only on the three standard logical axioms. We observe that the paper's Hamiltonian is exactly the bounded diagonal operator PhysProof had already built across sessions 588–609 (<code>diagOnBasis</code>), so the proposal slots onto existing scaffolding rather than requiring new machinery. We empirically anchor the model's three input scales — the de Sitter entropy ($\log_{10}S_{\mathrm{dS}}\approx122$), the de Sitter temperature ($\approx10^{-33}$ eV), and the observable-universe entropy ($\log_{10}S\approx104$) — to Planck&nbsp;2018, Gibbons–Hawking, and Egan–Lineweaver, and prove the order hierarchy $S_{\mathrm{dS}}\gg S_{\mathrm{universe}}$ that places the model in its intended regime. We then mark, without softening, the two things the paper leaves open — the de Sitter spacetime map and the unexplained origin of commensurability — which the authors candidly admit ("we have no idea"). The result is a worked example of the PhysProof method: separate the kernel-checkable from the measured from the conjectural, and never let the three blur. <strong>Version 2</strong> then mounts a direct attack on the three open problems (§4): commensurable spectra are proved <em>dense</em> (so the commensurability requirement is an artifact of exact equality, not a physical fine-tuning), the Gibbons–Hawking thermodynamic constraints any de Sitter spacetime map must reproduce are formalized (tying the Hilbert dimension to the measured Λ), and the low-entropy initial condition is shown to be the global entropy minimum — the standard Past Hypothesis, not an extra tuning. None of the three irreducible cores is claimed solved; each is reframed from "we have no idea" to a named open core surrounded by kernel-checked structure.
+  Carroll, Diachenko &amp; Dulani (2026) propose that the universe is a state vector in a <em>finite</em>-dimensional Hilbert space evolving unitarily under a Hamiltonian fixed entirely by its spectrum. Such evolution is recurrent but, generically, never returns exactly. Their central observation: if the energy eigenvalues are <em>commensurable</em> — all integer multiples of one fiducial scale $\omega$ — the evolution becomes <em>exactly periodic</em> with period $T_* = 2\pi/\omega$, and a low-entropy initial condition produces one enormous, regularly-repeating entropy excursion (a crunch/bounce/bang) per cycle, defeating the Boltzmann-Brain problem on a timescale far shorter than the recurrence time. We formalise the rigorous core of this argument in the PhysProof Lean&nbsp;4 library as six modules (1 capstone + 5 supporting), comprising the evolved state, the commensurability predicate, the <strong>periodicity theorem and its converse necessity</strong>, the quantum Boltzmann entropy with its Born normalisation and <strong>exact excursion-recurrence</strong>, the bounce time-symmetry, and the Boltzmann-Brain-avoidance window — all sorry-free and depending only on the three standard logical axioms. We observe that the paper's Hamiltonian is exactly the bounded diagonal operator PhysProof had already built across sessions 588–609 (<code>diagOnBasis</code>), so the proposal slots onto existing scaffolding rather than requiring new machinery. We empirically anchor the model's three input scales — the de Sitter entropy ($\log_{10}S_{\mathrm{dS}}\approx122$), the de Sitter temperature ($\approx10^{-33}$ eV), and the observable-universe entropy ($\log_{10}S\approx104$) — to Planck&nbsp;2018, Gibbons–Hawking, and Egan–Lineweaver, and prove the order hierarchy $S_{\mathrm{dS}}\gg S_{\mathrm{universe}}$ that places the model in its intended regime. We then mark, without softening, the two things the paper leaves open — the de Sitter spacetime map and the unexplained origin of commensurability — which the authors candidly admit ("we have no idea"). The result is a worked example of the PhysProof method: separate the kernel-checkable from the measured from the conjectural, and never let the three blur. <strong>Version 2</strong> then mounts a direct attack on the three open problems in three further modules — nine in all (§4): commensurable spectra are proved <em>dense</em> (so the commensurability requirement is an artifact of exact equality, not a physical fine-tuning), the Gibbons–Hawking thermodynamic constraints any de Sitter spacetime map must reproduce are formalized (tying the Hilbert dimension to the measured Λ), and the low-entropy initial condition is shown to be the global entropy minimum — the standard Past Hypothesis, not an extra tuning. None of the three irreducible cores is claimed solved; each is reframed from "we have no idea" to a named open core surrounded by kernel-checked structure.
 </div>
 
 <nav class="toc" aria-label="Table of contents">
@@ -161,35 +161,35 @@ $$(\psi\,\alpha\,E\,t)_k \;=\; \alpha_k\, e^{-iE_k t},$$
 <p>and the spectrum is <em>commensurable</em> when there is a scale $\omega>0$ with every $E_k$ an integer multiple of $\omega$. The fundamental period is $T_* = 2\pi/\omega$. The first fact is a sanity check that also encodes a subtlety the paper flags: in the energy basis the populations never move.</p>
 
 <div class="prop"><span class="name">Energy-basis populations are static.</span> For all $t$ and $k$, $\;\lVert(\psi\,\alpha\,E\,t)_k\rVert = \lVert\alpha_k\rVert$. Consequently a coarse-graining diagonal in the energy basis yields a <em>time-independent</em> entropy; non-trivial entropy dynamics require macrostates that mix energy eigenstates.
-  <span class="lean"><code>norm_psi</code> — <a href="#sec7">Spectrum.lean</a></span>
+  <span class="lean"><code>norm_psi</code> — <a href="#sec-anchors">Spectrum.lean</a></span>
 </div>
 
 <p>The heart of the paper is the periodicity dichotomy. We prove both directions, so that commensurability is shown to be <em>necessary</em>, not a decorative hypothesis.</p>
 
 <div class="thm"><span class="name">Exact periodicity.</span> If the spectrum is commensurable with fiducial scale $\omega$, then $\psi\,\alpha\,E\,(t + T_*) = \psi\,\alpha\,E\,t$ for all $t$; equivalently the evolution is $\mathrm{Periodic}$ with period $T_* = 2\pi/\omega$. The proof is one line of mathematics: over a period each phase factor is $e^{-iE_k T_*} = e^{-2\pi i\,p_k} = 1$.
-  <span class="lean"><code>psi_periodic</code>, <code>psi_periodic'</code> — <a href="#sec7">Periodicity.lean</a> · via Mathlib's <code>Complex.exp_int_mul_two_pi_mul_I</code></span>
+  <span class="lean"><code>psi_periodic</code>, <code>psi_periodic'</code> — <a href="#sec-anchors">Periodicity.lean</a> · via Mathlib's <code>Complex.exp_int_mul_two_pi_mul_I</code></span>
 </div>
 
 <div class="thm"><span class="name">Necessity of commensurability.</span> Conversely, if the evolution returns exactly at some nonzero time $T$ and two modes $j,k$ are populated ($\alpha_j,\alpha_k\neq0$, $E_j\neq0$), then the energy ratio $E_k/E_j$ is <em>rational</em>. An irrational ratio between any two populated modes therefore forbids all exact periods — generic spectra give recurrence, never exact return.
-  <span class="lean"><code>period_forces_rational_ratio</code>, <code>no_period_of_irrational</code> — <a href="#sec7">Periodicity.lean</a></span>
+  <span class="lean"><code>period_forces_rational_ratio</code>, <code>no_period_of_irrational</code> — <a href="#sec-anchors">Periodicity.lean</a></span>
 </div>
 
 <p>Coarse-graining partitions Hilbert space into macrostate subspaces $\mathcal H = \bigoplus_a \mathcal H_a$ with orthogonal projectors $\Pi_a$; we record each projector by its energy-basis matrix $M_{ij}^{(a)} = \langle i|\Pi_a|j\rangle$ and its dimension $d_a$. The Born probability is $p_a(t)=\langle\psi(t)|\Pi_a|\psi(t)\rangle$ and the quantum Boltzmann entropy is $S_{\mathrm{QB}}(t) = \sum_a p_a(t)\,\log d_a$. Two structural facts make this well-posed.</p>
 
 <div class="thm"><span class="name">Born normalisation.</span> $\sum_a p_a(t) = \sum_i \lVert\alpha_i\rVert^2$ (which is $1$ for a unit state). The completeness relation $\sum_a \Pi_a = \mathbb 1$ is exactly what makes the macrostate probabilities sum correctly; and since the energy-basis populations are static, total probability is conserved exactly. The macrostate quadratic form is also real, by Hermiticity of $\Pi_a$.
-  <span class="lean"><code>pa_sum</code>, <code>qform_isReal</code> — <a href="#sec7">BoltzmannEntropy.lean</a></span>
+  <span class="lean"><code>pa_sum</code>, <code>qform_isReal</code> — <a href="#sec-anchors">BoltzmannEntropy.lean</a></span>
 </div>
 
 <p>And the cosmological headline — the claim that the figure below is exactly periodic, not merely quasi-periodic:</p>
 
 <div class="thm"><span class="name">The entropy excursion recurs exactly.</span> On a commensurable spectrum, $p_a(t+T_*) = p_a(t)$ and $S_{\mathrm{QB}}(t+T_*) = S_{\mathrm{QB}}(t)$ for every macrostate coarse-graining — including macrostates that are <em>not</em> aligned with the energy basis. One and the same low-entropy excursion (the crunch/bounce/bang) recurs identically every cycle.
-  <span class="lean"><code>SQB_periodic</code> — <a href="#sec7">BoltzmannEntropy.lean</a></span>
+  <span class="lean"><code>SQB_periodic</code> — <a href="#sec-anchors">BoltzmannEntropy.lean</a></span>
 </div>
 
 <p>The minimal-entropy boundary condition — the paper's "Quantum Past Hypothesis" — and the bounce symmetry round out the picture.</p>
 
 <div class="prop"><span class="name">Minimal-entropy bounce and time-symmetry.</span> A state concentrated in a one-dimensional macrostate has $S_{\mathrm{QB}}=0$ (the bounce). And in the natural real gauge — real amplitudes and real-entry projectors, which the paper notes one may always choose — the entropy is an exactly <em>even</em> function of time about the bounce: $S_{\mathrm{QB}}(-t)=S_{\mathrm{QB}}(t)$. Observers on either side experience an arrow of time pointing away from the bounce.
-  <span class="lean"><code>SQB_zero_of_minimal</code>, <code>SQB_even</code> — <a href="#sec7">BoltzmannEntropy.lean, TimeSymmetry.lean</a></span>
+  <span class="lean"><code>SQB_zero_of_minimal</code>, <code>SQB_even</code> — <a href="#sec-anchors">BoltzmannEntropy.lean, TimeSymmetry.lean</a></span>
 </div>
 
 <figure>
@@ -200,10 +200,10 @@ $$(\psi\,\alpha\,E\,t)_k \;=\; \alpha_k\, e^{-iE_k t},$$
 <p>Finally, the synthesis. The Boltzmann-Brain criterion compares the period against the equilibrium fluctuation rate $\Gamma_{\mathrm{BB}}\sim e^{-S_{\mathrm{BB}}}\sim e^{-10^{66}}$, yielding the admissible window $10^{10}\,\text{yr} \le T_* \le e^{10^{66}}$.</p>
 
 <div class="thm"><span class="name">Capstone.</span> The Boltzmann-Brain-avoidance window is non-degenerate ($10^{10} < e^{10^{66}}$, proved from $e^x > x+1$ at $x=10^{66}$); and from the single premise of a commensurable spectrum, the model is (i)&nbsp;exactly periodic, (ii)&nbsp;its entropy excursion recurs exactly, (iii)&nbsp;with a positive finite period, and (iv)&nbsp;a Boltzmann-Brain-safe period exists. Every conjunct is <em>derived</em>; the only input is the paper's fine-tuning assumption.
-  <span class="lean"><code>bb_window_nonempty</code>, <code>quantum_cyclic_universe_periodic_and_BB_safe</code> — <a href="#sec7">BoltzmannBrainBound.lean</a></span>
+  <span class="lean"><code>bb_window_nonempty</code>, <code>quantum_cyclic_universe_periodic_and_BB_safe</code> — <a href="#sec-anchors">BoltzmannBrainBound.lean</a></span>
 </div>
 
-<p>All six modules build under <code>lake build</code> with zero <code>sorry</code>, and <code>#print axioms</code> reports that every theorem above depends only on the three standard logical axioms <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code> — no project axioms, no <code>sorryAx</code>. The honesty detectors (<code>make conditional-form</code>, <code>make axiom-discharge</code>, <code>make vacuous</code>) flag none of them: in particular the capstone genuinely derives its consequences rather than repackaging its hypothesis.</p>
+<p>All nine modules — the six of the core formalisation and the three added by Version 2's §4 — build under <code>lake build</code> with zero <code>sorry</code>, and <code>#print axioms</code> reports that every theorem above depends only on the three standard logical axioms <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code> — no project axioms, no <code>sorryAx</code>. The honesty detectors (<code>make conditional-form</code>, <code>make axiom-discharge</code>, <code>make vacuous</code>) flag none of them: in particular the capstone genuinely derives its consequences rather than repackaging its hypothesis.</p>
 
 <h2 id="sec3">What PhysProof qualifies</h2>
 
@@ -282,10 +282,10 @@ $$(\psi\,\alpha\,E\,t)_k \;=\; \alpha_k\, e^{-iE_k t},$$
 </table>
 
 <div class="thm"><span class="name">The Hilbert space dwarfs the observable universe.</span> The de Sitter entropy exponent ($\approx122$) strictly exceeds the observable-universe entropy exponent ($\approx104$): the Hilbert dimension $D\sim e^{S_{\mathrm{dS}}}$ is larger than the entropy of everything we can see by some eighteen orders of magnitude. Together with the kernel-checked Boltzmann-Brain window, the model sits in the regime its authors intend — empirically grounded and formally certified at once.
-  <span class="lean"><code>hilbert_dimension_dwarfs_universe</code>, <code>cyclic_universe_window_and_de_sitter_scale</code> — <a href="#sec7">CyclicUniverseTest.lean</a></span>
+  <span class="lean"><code>hilbert_dimension_dwarfs_universe</code>, <code>cyclic_universe_window_and_de_sitter_scale</code> — <a href="#sec-anchors">CyclicUniverseTest.lean</a></span>
 </div>
 
-<p>Each scale is also wrapped as a <code>TestablePrediction</code> with a falsifiable theoretical bound, in the same scaffold PhysProof uses for its 198-experiment PDG / CODATA / LIGO benchmark. The de Sitter temperature, notably, reappears as the natural upper bound on the model's fiducial scale: $\omega_* \sim 10^{-33}$ eV gives $T_* \sim 10^{10}$ yr — a future Big Crunch "relatively soon, cosmologically speaking," and the lower edge of the admissible window.</p>
+<p>Each scale is also wrapped as a <code>TestablePrediction</code> with a falsifiable theoretical bound, in the same scaffold PhysProof uses for its PDG / CODATA / LIGO benchmark (198 experiments at the time of writing; the live count is tracked on the dashboard). The de Sitter temperature, notably, reappears as the natural upper bound on the model's fiducial scale: $\omega_* \sim 10^{-33}$ eV gives $T_* \sim 10^{10}$ yr — a future Big Crunch "relatively soon, cosmologically speaking," and the lower edge of the admissible window.</p>
 
 <h2 id="sec6">The honesty map</h2>
 
@@ -329,7 +329,7 @@ $$(\psi\,\alpha\,E\,t)_k \;=\; \alpha_k\, e^{-iE_k t},$$
   <p>L. Dyson, M. Kleban, L. Susskind. <em>Disturbing Implications of a Cosmological Constant.</em> JHEP <strong>0210</strong>, 011 (2002). <span class="cite"><a href="https://arxiv.org/abs/hep-th/0208013">arXiv:hep-th/0208013</a></span></p>
 </div>
 
-<div class="meta-bar">PhysProof · The Clock That Strikes Once · v1 · 2026-06-03 · <a href="https://physproof.thisness.us/">physproof.thisness.us</a></div>
+<div class="meta-bar">PhysProof · The Clock That Strikes Once · v2 · 2026-06-03 · <a href="https://physproof.thisness.us/">physproof.thisness.us</a></div>
 
 </body>
 </html>

@@ -20,34 +20,60 @@ REGISTRY="$PROJECT_DIR/.daemon-registry.json"
 # ── Registry helpers ──────────────────────────────────────────────
 update_registry() {
     local name="$1" pid="$2" interval="$3"
-    local now
-    now=$(date +%s)
-
-    # Read existing or create new
-    if [ -f "$REGISTRY" ]; then
-        local tmp
-        tmp=$(python3 -c "
-import json, sys
-r = json.load(open('$REGISTRY'))
-r.setdefault('daemons', {})['$name'] = {
-    'pid': $pid, 'interval': $interval,
-    'started': $now, 'heartbeat': $now
+    # Four writers share the registry (this, both daemons' heartbeats,
+    # daemon-supervisor.py): serialize under .daemon-registry.lock, write to
+    # a unique tmp (mkstemp) and rename — replaces the non-atomic
+    # `echo > $REGISTRY` that could leave a truncated file mid-write.
+    flock "$PROJECT_DIR/.daemon-registry.lock" \
+        python3 - "$REGISTRY" "$name" "$pid" "$interval" <<'PY'
+import json, os, sys, tempfile, time
+path, name, pid, interval = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
+r = {"daemons": {}}
+if os.path.exists(path):
+    try:
+        with open(path) as f:
+            r = json.load(f)
+    except Exception:
+        pass  # corrupt registry: rebuild with fresh state rather than drop the entry
+now = int(time.time())
+r.setdefault("daemons", {})[name] = {
+    "pid": pid, "interval": interval, "started": now, "heartbeat": now}
+fd, tmp = tempfile.mkstemp(
+    dir=os.path.dirname(path) or ".", prefix=".daemon-registry.", suffix=".tmp")
+try:
+    with os.fdopen(fd, "w") as f:
+        json.dump(r, f, indent=2)
+    os.replace(tmp, path)
+    tmp = None
+finally:
+    if tmp is not None:
+        os.unlink(tmp)
+PY
 }
-json.dump(r, sys.stdout, indent=2)
-" 2>/dev/null)
-        if [ -n "$tmp" ]; then
-            echo "$tmp" > "$REGISTRY"
-        fi
-    else
-        python3 -c "
-import json, sys
-r = {'daemons': {'$name': {
-    'pid': $pid, 'interval': $interval,
-    'started': $now, 'heartbeat': $now
-}}}
-json.dump(r, sys.stdout, indent=2)
-" > "$REGISTRY"
-    fi
+
+pid_matches() {
+    # PID-reuse guard: before trusting (or killing) a registry/pidfile PID,
+    # argv[0] must be the daemon's interpreter AND an argv element must name
+    # its script. Rejects e.g. `vim scripts/emit-sysmetrics.py` after reboot
+    # PID recycling — registry + PID files persist across reboots.
+    local pid="$1" name="$2" interp="" script=""
+    case "$name" in
+        sysmetrics) interp="python" script="emit-sysmetrics.py" ;;
+        inverter)   interp="bash"   script="push-inverter.sh" ;;
+        *) return 1 ;;
+    esac
+    local cmd argv0
+    cmd=$(tr '\0' ' ' < "/proc/$pid/cmdline" 2>/dev/null) || return 1
+    [ -n "$cmd" ] || return 1
+    case "$cmd" in
+        *"$script"*) ;;
+        *) return 1 ;;
+    esac
+    argv0="${cmd%% *}"
+    case "${argv0##*/}" in
+        "$interp"*) return 0 ;;
+        *) return 1 ;;
+    esac
 }
 
 check_daemon_alive() {
@@ -69,6 +95,12 @@ print(d.get('pid', 0))
     fi
 
     if kill -0 "$pid" 2>/dev/null; then
+        # Identity check: a recycled PID (editor, lake build, Claude session)
+        # must be neither trusted as our daemon nor killed below.
+        if ! pid_matches "$pid" "$name"; then
+            echo "   $name: registry PID $pid is alive but is not a $name daemon (PID reuse?) — ignoring"
+            return 1
+        fi
         # Check heartbeat freshness
         local stale
         stale=$(python3 -c "
@@ -96,7 +128,8 @@ print('stale' if stale else 'fresh')
 kill_daemon() {
     local name="$1"
 
-    # 1. Try registry first (cheap, accurate when registry is fresh)
+    # 1. Try registry first (cheap, accurate when registry is fresh).
+    #    Identity-verified: never signal a recycled PID.
     if [ -f "$REGISTRY" ]; then
         local pid
         pid=$(python3 -c "
@@ -105,17 +138,25 @@ r = json.load(open('$REGISTRY'))
 print(r.get('daemons', {}).get('$name', {}).get('pid', 0))
 " 2>/dev/null)
         if [ -n "$pid" ] && [ "$pid" != "0" ] && kill -0 "$pid" 2>/dev/null; then
-            kill "$pid" 2>/dev/null
+            if pid_matches "$pid" "$name"; then
+                kill "$pid" 2>/dev/null
+            else
+                echo "   $name: skipping kill of registry PID $pid — not a $name daemon (PID reuse?)"
+            fi
         fi
     fi
 
-    # 2. Try legacy PID file
+    # 2. Try legacy PID file (same identity guard)
     local pid_file="$PROJECT_DIR/.${name}.pid"
     if [ -f "$pid_file" ]; then
         local pid
         pid=$(cat "$pid_file" 2>/dev/null)
         if [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null; then
-            kill "$pid" 2>/dev/null
+            if pid_matches "$pid" "$name"; then
+                kill "$pid" 2>/dev/null
+            else
+                echo "   $name: skipping kill of pidfile PID $pid — not a $name daemon (PID reuse?)"
+            fi
         fi
         rm -f "$pid_file"
     fi

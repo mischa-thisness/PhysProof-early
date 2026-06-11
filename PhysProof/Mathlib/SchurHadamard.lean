@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 PhysProof contributors. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: PhysProof (backport of Mathlib PR #37297 by TJHeeringa)
+Copyright (c) 2026 TJHeeringa. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSES/Apache-2.0.txt.
+Authors: TJHeeringa (Mathlib PR #37297; backported verbatim into PhysProof)
 -/
 
 /- @dashboard

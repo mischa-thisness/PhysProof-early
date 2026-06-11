@@ -127,3 +127,15 @@ heartbeats.json
 # (audit 2026-06-10: superseded versions are 53% of the git pack)
 tests/mobile-audit/
 tests/**/*.png
+
+# Lock/sidecar files from audit-2026-06-10 hardening (flock serialization + exit-code sidecars)
+.sorry-db.lock
+*.sorry-db.tmp
+.last-build-output.exit
+.activity-log.lock
+.daemon-registry.lock
+.emit-queue.flushing*
+.emit-queue.??????
+JOURNAL/activity.log.flushing*
+JOURNAL/activity.log.??????
+heartbeats.md.??????
