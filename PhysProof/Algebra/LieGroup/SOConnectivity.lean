@@ -3153,7 +3153,11 @@ private axiom son_simple_axiom (n : ℕ) (_hn : 5 ≤ n) :
       IsClosed (N : Set (SpecialOrthogonalGroup n)) →
       ConnectedSpace N → N = ⊥ ∨ N = ⊤
 
-/-- SO(n) simplicity for n ≥ 5 via block embedding of SO(3). -/
+/-- SO(n) simplicity for n ≥ 5, discharged against the Mathlib-debt axiom
+    `son_simple_axiom` above (Gap 6 per `docs/MATHLIB-BLOCKERS-REPORT.md`;
+    Hall, *Lie Groups*, Cor. 3.47). The docstring previously claimed
+    "via block embedding of SO(3)", misdescribing the axiom-discharge
+    body — corrected s649 (axiom-discharge review). -/
 private lemma son_simple (n : ℕ) (hn : 5 ≤ n) :
     ∀ (N : Subgroup (SpecialOrthogonalGroup n)), N.Normal →
       IsClosed (N : Set (SpecialOrthogonalGroup n)) →
