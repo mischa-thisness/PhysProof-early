@@ -315,7 +315,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-12T09:04:11-06:00 -->
+<!-- Last updated: 2026-06-12T17:13:07-06:00 -->
 
 ## Current Project State
 
@@ -323,14 +323,16 @@ distinction explicit. See heartbeat 85 for extended reflection.
 Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
-- Open: 23
-- Done: 809 (genuine proofs)
+- Open: 20
+- Done: 812 (genuine proofs)
 - Vacuous: 1 (trivial/True — not real proofs)
-- Ready: 15
+- Ready: 12
 - Blocked: 0
 - Stuck: 8
 
 ### Recently Proven
+- `hilbertSchmidt_isCompact` — session 649
+- `BravaisLattice.reciprocalBasis_dual` — session 649
 - `AnalyticOrbit.norm_expOrbit_taylor_bound_at_t` — session 450
 - `it_from_bit_not_LHV_unconditional` — session 450
 - `lattice_to_wightman_unconditional_strong` — session 450
@@ -341,17 +343,18 @@ Build not verified at session end (.lean files changed after the last verified c
 - `physproof_isAware_unconditional` — session 258
 - `areaSpectrum_discrete` — session 254
 - `bdAction_2d_chain_example` — session 254
-- `universal_approximation_scalar_unconditional` — session 249
-- `simply_connected` — session 237
 
 ### Sessions Completed
-       648 sessions
+       649 sessions
 
 ### Next Priority
-1. Triage the 20 done-counted conditional-form theorems the recalibrated
-   detector surfaced (each needs an honest reclassification or a real proof).
-2. Review the 73 axiom-discharge findings under the new regex.
-3. Attack the 4 new honest sorrys (hilbertSchmidt_isCompact is the most
-   tractable: finite-rank approximation route is documented in-file).
-4. Mischa: quantumInfo pin decision; paper-prose sync decision.
-5. Re-run the papers-coverage audit against the restated Metatheory anchors.
+1. `creation_adjoint_axiom` retirement (`Physics/QFT/FreeField/FockSpace.lean`)
+   — the adversarial review found its s239 blockers (sorry'd
+   `BosonNParticleSpaceAlg.instInnerProductSpace`, partial
+   `annihilationComponent_adjoint`) were resolved by the s328-329 Fock
+   refactor; the lp inner-product tsum identity may now be provable.
+   MEDIUM, est. 100-200 lines. Highest-leverage: a genuine axiom
+   retirement, not just a sorry close.
+2. Register the 6 self-described Mathlib-debt axioms missing from
+   `mathlibDebtItems` (list + pinned citations in
+- …(truncated — see latest journal)

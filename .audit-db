@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-09T19:32:02.538693",
+  "generated": "2026-06-12T16:31:26.665317",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 292,
+    "files_audited": 294,
     "files_with_findings": 8,
-    "files_clean": 284,
+    "files_clean": 286,
     "integrity_avg": 95
   },
   "findings": [
@@ -17,7 +17,7 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2922,
+      "line": 2924,
       "declaration": "functionalCalculus_polynomial"
     },
     {
@@ -66,70 +66,70 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 531,
+      "line": 563,
       "declaration": "grand_unified_bootstrap"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 533,
+      "line": 565,
       "declaration": "grand_unified_bootstrap"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice",
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 535,
+      "line": 567,
       "declaration": "grand_unified_bootstrap"
     },
     {
       "type": "axiom-trace",
-      "axioms": "propext,Quot.sound,Classical.choice",
+      "axioms": "propext,Quot.sound,Classical.choice,BekensteinVerificationBoundHolds.placeholder",
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 537,
+      "line": 569,
       "declaration": "grand_unified_bootstrap"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1511,
+      "line": 1508,
       "declaration": "lattice_to_wightman_unconditional"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 671,
+      "line": 677,
       "declaration": "ym_wightman_from_os"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 654,
+      "line": 673,
       "declaration": "yang_mills_it_from_bit"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 656,
+      "line": 675,
       "declaration": "yang_mills_it_from_bit"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 658,
+      "line": 677,
       "declaration": "yang_mills_it_from_bit"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 660,
+      "line": 679,
       "declaration": "yang_mills_it_from_bit"
     }
   ],
@@ -1932,7 +1932,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-06-09"
+      "auditDate": "2026-06-12"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -2036,7 +2036,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-06-09"
+      "auditDate": "2026-06-12"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",

@@ -39,11 +39,20 @@ process.stdin.on('end', () => {
     }
 
     const projectRoot = process.env.PWD || process.cwd();
-    const briefingFlag = path.join(projectRoot, '.briefing-ingested');
+    // QW-5 (s469): the stamp writer (scripts/mark-briefing-ingested.sh) relocated
+    // the flag to .state/stamps/briefing-ingested, with the legacy root location
+    // (.briefing-ingested) as a fallback only when .state/ is absent. Probe the
+    // canonical new path FIRST, then fall back — mirrors the writer + the other
+    // readers (_session_active.py, scope-creep-detect.py). Before this fix (s649)
+    // the hook read only the legacy path, so the gate was unsatisfiable via the
+    // canonical script and silently blocked every agent launch.
+    const briefingFlagNew = path.join(projectRoot, '.state', 'stamps', 'briefing-ingested');
+    const briefingFlagLegacy = path.join(projectRoot, '.briefing-ingested');
+    const briefingIngested = fs.existsSync(briefingFlagNew) || fs.existsSync(briefingFlagLegacy);
     const statsFlag = path.join(projectRoot, '.emit-stats-done');
 
     // Check if briefing was ingested
-    if (!fs.existsSync(briefingFlag)) {
+    if (!briefingIngested) {
       console.log(JSON.stringify({
         decision: "block",
         reason: "BLOCKED: You must fully ingest .session-briefing.md before launching agents.\n" +

@@ -1,11 +1,10 @@
 {
-  "generated": "2026-06-12T09:03:37.728044",
-  "total_triaged": 23,
+  "generated": "2026-06-12T17:12:32.255850",
+  "total_triaged": 20,
   "verdicts": {
     "POISONED": 1,
     "FATIGUED": 1,
-    "SUSPICIOUS": 1,
-    "UNKNOWN": 20
+    "UNKNOWN": 18
   },
   "results": [
     {
@@ -14,7 +13,7 @@
       "line": 545,
       "status": "open",
       "difficulty": "trivial",
-      "attempts": 0,
+      "attempts": 1,
       "verdict": "POISONED",
       "findings": [
         {
@@ -43,56 +42,6 @@
       ],
       "good_patterns": [],
       "blocks_count": 3
-    },
-    {
-      "name": "logSobolev_implies_spectral_gap",
-      "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 1416,
-      "status": "open",
-      "difficulty": "medium",
-      "attempts": 1,
-      "verdict": "SUSPICIOUS",
-      "findings": [
-        {
-          "check": "false_pattern",
-          "verdict": "SUSPICIOUS",
-          "reason": "Unbounded operator theorem may need domain condition"
-        }
-      ],
-      "good_patterns": [
-        "has self-adjoint condition",
-        "has boundedness condition",
-        "has completeness condition"
-      ],
-      "blocks_count": 2
-    },
-    {
-      "name": "BravaisLattice.reciprocalBasis_dual",
-      "file": "PhysProof/Physics/CondensedMatter/CrystalLattice.lean",
-      "line": 228,
-      "status": "open",
-      "difficulty": "unknown",
-      "attempts": 0,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [
-        "has boundedness condition"
-      ],
-      "blocks_count": 3
-    },
-    {
-      "name": "hilbertSchmidt_isCompact",
-      "file": "PhysProof/Analysis/HilbertSchmidt.lean",
-      "line": 235,
-      "status": "open",
-      "difficulty": "medium",
-      "attempts": 1,
-      "verdict": "UNKNOWN",
-      "findings": [],
-      "good_patterns": [
-        "has boundedness condition"
-      ],
-      "blocks_count": 2
     },
     {
       "name": "haagKastler_is_lcqft_on_minkowski_unconditional",

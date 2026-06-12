@@ -1,8 +1,8 @@
 {
-  "generated": "2026-06-09T19:32:01.768214",
+  "generated": "2026-06-12T16:31:25.908005",
   "stats": {
-    "active_gaps": 6,
-    "total_file_mentions": 15,
+    "active_gaps": 5,
+    "total_file_mentions": 14,
     "total_blocked_sorrys": 1
   },
   "gaps": {
@@ -13,7 +13,7 @@
       "file_mentions": [
         {
           "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-          "line": 1983,
+          "line": 2008,
           "comment": "-- Mathlib gap. Stale guard introduced by auto session-update, re-added by"
         },
         {
@@ -39,23 +39,6 @@
       ],
       "blocked_sorrys": [],
       "pr_references": [],
-      "workaround": null
-    },
-    "compact_operator_spectral": {
-      "id": "compact_operator_spectral",
-      "description": "Spectral theorem for compact operators (eigenvalues/eigenvectors)",
-      "mathlib_area": "Mathlib.Analysis.Normed.Operator.Compact",
-      "file_mentions": [
-        {
-          "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-          "line": 11,
-          "comment": "diffRationale: 3 sorrys (spectralPVM, bounded_spectral_theorem, boundedTransform). 500-1500 lines estimated. Must build PVM infrastructure from scratch (no Mathlib support), then connect to CFC. PR #3"
-        }
-      ],
-      "blocked_sorrys": [],
-      "pr_references": [
-        "PR #36520"
-      ],
       "workaround": null
     },
     "lorentzian_geometry": {
@@ -100,22 +83,22 @@
       "file_mentions": [
         {
           "file": "PhysProof/Axioms/MathLibDebt.lean",
-          "line": 288,
+          "line": 289,
           "comment": "-- Ingredient D's Mathlib gap; iter-7's def captures the"
         },
         {
           "file": "PhysProof/Axioms/MathLibDebt.lean",
-          "line": 295,
+          "line": 296,
           "comment": "-- witness for -I in LorentzGroupC. Mathlib gap on SO(4, \u2102)"
         },
         {
           "file": "PhysProof/Axioms/MathLibDebt.lean",
-          "line": 639,
+          "line": 640,
           "comment": "-- Mathlib gap: no notion of analytic vector for an unbounded"
         },
         {
           "file": "PhysProof/Axioms/MathLibDebt.lean",
-          "line": 751,
+          "line": 801,
           "comment": "-- LCQFT framework not yet in Mathlib)"
         },
         {
@@ -130,7 +113,7 @@
         },
         {
           "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-          "line": 498,
+          "line": 501,
           "comment": "--     The Mathlib gap: distribution-valued holomorphy is not yet"
         },
         {

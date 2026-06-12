@@ -1438,16 +1438,46 @@ theorem logSobolev_implies_spectral_gap
       ∀ (S : Set ℝ), S ⊆ Set.Ioo 0 (α / 2) →
         E.pvm.proj S = OrthogonalProjection.zero) :
     HasMassGap Ham hsa E (α / 2) := by
-  -- NOTE: reopened 2026-06-11 (audit restatement; the former sorry-free body
-  -- was pure hypothesis repackaging and survives as
-  -- hasMassGap_of_dirichletFormLink). What remains here is believed
-  -- elementary: for f in the domain with ⟨Ω, f⟩ = 0, the chain
-  -- hvar f, hLSI.lsi_bound f, hform f hf gives
-  -- ‖f‖² ≤ (2/α) · Re⟨f, Ham f⟩, and multiplying by α/2 > 0
-  -- (hLSI.constant_pos) yields the antecedent of hcalc; then assemble
-  -- ⟨half-pos, hcalc applied, hexcited⟩. Left open pending a build-checked
-  -- session; no statement-level infrastructure is missing.
-  sorry
+  -- The LSI constant is positive (field of the structure).
+  have hα : 0 < α := hLSI.constant_pos
+  -- STEP 1: earn the antecedent of hcalc from the load-bearing LSI chain.
+  -- For f in the domain with ⟨Ω, f⟩ = 0, the chain
+  --   hvar f       :  ‖f‖² - ‖⟨Ω,f⟩‖² ≤ entropy f,  with ⟨Ω,f⟩ = 0 ⇒ ‖f‖² ≤ entropy f
+  --   lsi_bound f  :  entropy f ≤ (2/α)·dirichlet f
+  --   hform f hf   :  dirichlet f ≤ Re⟨f, Ham f⟩
+  -- composes to ‖f‖² ≤ (2/α)·Re⟨f, Ham f⟩; multiplying by α/2 > 0 and
+  -- using (α/2)·(2/α) = 1 yields (α/2)·‖f‖² ≤ Re⟨f, Ham f⟩.
+  have A : ∀ f : H, ∀ hf : f ∈ Ham.domain, @inner ℂ H _ Omega f = 0 →
+      α / 2 * ‖f‖ ^ 2 ≤ (@inner ℂ H _ f (Ham.toFun ⟨f, hf⟩)).re := by
+    intro f hf hOf
+    -- ‖f‖² ≤ entropy f, from hvar and ⟨Ω,f⟩ = 0.
+    have hvarf : ‖f‖ ^ 2 ≤ hLSI.entropy f := by
+      have h := hvar f
+      rw [hOf, norm_zero] at h
+      simpa using h
+    -- entropy f ≤ (2/α)·dirichlet f.
+    have hlsi : hLSI.entropy f ≤ 2 / α * hLSI.dirichlet f := hLSI.lsi_bound f
+    -- dirichlet f ≤ Re⟨f, Ham f⟩.
+    have hd : hLSI.dirichlet f ≤ (@inner ℂ H _ f (Ham.toFun ⟨f, hf⟩)).re := hform f hf
+    -- Chain to ‖f‖² ≤ (2/α)·Re⟨f, Ham f⟩.
+    have hchain : ‖f‖ ^ 2 ≤ 2 / α * (@inner ℂ H _ f (Ham.toFun ⟨f, hf⟩)).re := by
+      calc ‖f‖ ^ 2 ≤ hLSI.entropy f := hvarf
+        _ ≤ 2 / α * hLSI.dirichlet f := hlsi
+        _ ≤ 2 / α * (@inner ℂ H _ f (Ham.toFun ⟨f, hf⟩)).re := by
+            apply mul_le_mul_of_nonneg_left hd
+            positivity
+    -- Multiply by α/2 > 0; (α/2)·(2/α) = 1.
+    have hkey : α / 2 * (2 / α) = 1 := by field_simp
+    calc α / 2 * ‖f‖ ^ 2
+        ≤ α / 2 * (2 / α * (@inner ℂ H _ f (Ham.toFun ⟨f, hf⟩)).re) :=
+          mul_le_mul_of_nonneg_left hchain (by positivity)
+      _ = (@inner ℂ H _ f (Ham.toFun ⟨f, hf⟩)).re := by
+          rw [← mul_assoc, hkey, one_mul]
+  -- STEP 2: feed the earned antecedent to hcalc.
+  have B : ∀ (S : Set ℝ), S ⊆ Set.Ioo 0 (α / 2) →
+      E.pvm.proj S = OrthogonalProjection.zero := hcalc A
+  -- STEP 3: assemble HasMassGap (= 0 < α/2 ∧ proj-vanishing-on-(0,α/2) ∧ excited).
+  exact ⟨half_pos hα, B, hexcited⟩
 
 end PhysProof
 

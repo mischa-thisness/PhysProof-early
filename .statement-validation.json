@@ -1,33 +1,13 @@
 {
-  "generated": "2026-06-12T09:04:10.790742",
+  "generated": "2026-06-12T17:13:06.791488",
   "stats": {
-    "total": 15,
+    "total": 12,
     "likely_bug": 0,
     "suspicious": 0,
-    "valid": 15,
+    "valid": 12,
     "duplicate_sets": 0
   },
   "results": [
-    {
-      "name": "hilbertSchmidt_isCompact",
-      "file": "PhysProof/Analysis/HilbertSchmidt.lean",
-      "line": 235,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "theorem hilbertSchmidt_isCompact (T : H \u2192L[\u2102] H) (hhs : IsHilbertSchmidt T) : IsCompactOperator T := by",
-      "goal_state": null
-    },
-    {
-      "name": "logSobolev_implies_spectral_gap",
-      "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 1416,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "theorem logSobolev_implies_spectral_gap {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (Ham : UnboundedOperator H) (hsa : Ham.IsSelfAdjoint) (E : SpectralMeasure Ham hsa) (\u03b1 : \u211d) (hLSI : LogSobInequality H \u03b1) (Omega : H) (_hOmega : Ham.IsGroundState Omega) -- Nontriviality: excited states exist at or above \u03b1/2 (cf. the same -- hypothesis in `exponential_decay_implies_spectral_gap`). (hexcited : E.pvm.proj (Set.Ici (\u03b1 / 2)) \u2260 OrthogonalProjection.zero) -- Rothaus lin",
-      "goal_state": null
-    },
     {
       "name": "H0_global_sections_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -96,16 +76,6 @@
       "verdict": "VALID",
       "findings": [],
       "extracted_signature": "theorem horizontalLift_exists_unconditional {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) (p\u2080 : P) (hp\u2080 : PB.proj p\u2080 = \u03b3 \u27e80, by norm_num\u27e9) : \u2203 (hp : HorizontalPath \u03c9 \u03b3), hp.lift \u27e80, by norm_num\u27e9 = p\u2080 := by",
-      "goal_state": null
-    },
-    {
-      "name": "BravaisLattice.reciprocalBasis_dual",
-      "file": "PhysProof/Physics/CondensedMatter/CrystalLattice.lean",
-      "line": 228,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "theorem BravaisLattice.reciprocalBasis_dual {d : \u2115} (L : BravaisLattice d) (i j : Fin d) : @inner \u211d _ _ (L.reciprocalBasis i) (L.basis j) = 2 * Real.pi * (if i = j then 1 else 0) := by",
       "goal_state": null
     },
     {

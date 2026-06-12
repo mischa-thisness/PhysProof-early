@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-12T15:04:05.804172+00:00",
+  "generated": "2026-06-12T23:13:00.532790+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -101,7 +101,7 @@
     {
       "name": "compactSelfAdjoint_spectralDecomp",
       "file": "PhysProof/Analysis/HilbertSchmidt.lean",
-      "line": 285,
+      "line": 406,
       "unused": [
         "hcompact"
       ],
@@ -132,17 +132,6 @@
       "proof_preview": "perm_invariant_is_constant sd.coefficients h_coeff_inv"
     },
     {
-      "name": "hilbertSchmidt_isCompact",
-      "file": "PhysProof/Analysis/HilbertSchmidt.lean",
-      "line": 235,
-      "unused": [
-        "hhs"
-      ],
-      "total_hypotheses": 1,
-      "confidence": "high",
-      "proof_preview": "by                     sorry"
-    },
-    {
       "name": "killingForm_negative_definite",
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
       "line": 1312,
@@ -152,17 +141,6 @@
       "total_hypotheses": 2,
       "confidence": "high",
       "proof_preview": "by   intro X hX   unfold killingForm            have hskew : X.val.conjTranspose = -X.val := X.prop.1            have hX_eq : X.val = -X.val.conjTranspose := by"
-    },
-    {
-      "name": "logSobolev_implies_spectral_gap",
-      "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 1416,
-      "unused": [
-        "hvar"
-      ],
-      "total_hypotheses": 7,
-      "confidence": "high",
-      "proof_preview": "by                              sorry"
     },
     {
       "name": "mem_gaugeOrbit_iff",
@@ -200,7 +178,7 @@
     {
       "name": "positiveSelfAdjoint_sqrtExists",
       "file": "PhysProof/Analysis/HilbertSchmidt.lean",
-      "line": 322,
+      "line": 443,
       "unused": [
         "hcompact"
       ],
@@ -1343,9 +1321,9 @@
     }
   ],
   "stats": {
-    "total_findings": 119,
+    "total_findings": 117,
     "findings_with_3plus": 7,
-    "high_confidence": 21,
+    "high_confidence": 19,
     "low_confidence": 98,
     "high_confidence_3plus": 3
   }
