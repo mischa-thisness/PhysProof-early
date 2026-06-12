@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-12T08:35:17.658697",
+  "generated": "2026-06-12T08:43:55.727586",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -27379,7 +27379,7 @@
     },
     "PhysProof/Physics/GUT/AnomalyCancellation.lean::AnomalyCoefficient": {
       "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
-      "line": 155,
+      "line": 156,
       "name": "AnomalyCoefficient",
       "kind": "structure",
       "signature": "structure AnomalyCoefficient where /",
@@ -27387,7 +27387,7 @@
     },
     "PhysProof/Physics/GUT/AnomalyCancellation.lean::anomaly_fundamental": {
       "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
-      "line": 160,
+      "line": 161,
       "name": "anomaly_fundamental",
       "kind": "def",
       "signature": "def anomaly_fundamental : AnomalyCoefficient := \u27e81\u27e9 /",
@@ -27395,7 +27395,7 @@
     },
     "PhysProof/Physics/GUT/AnomalyCancellation.lean::anomaly_antifundamental": {
       "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
-      "line": 166,
+      "line": 167,
       "name": "anomaly_antifundamental",
       "kind": "def",
       "signature": "def anomaly_antifundamental : AnomalyCoefficient := \u27e8-1\u27e9 /",
@@ -27403,7 +27403,7 @@
     },
     "PhysProof/Physics/GUT/AnomalyCancellation.lean::anomaly_antisymmetric": {
       "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
-      "line": 173,
+      "line": 174,
       "name": "anomaly_antisymmetric",
       "kind": "def",
       "signature": "def anomaly_antisymmetric (N : \u2115) : AnomalyCoefficient := \u27e8(N : \u2124) - 4\u27e9 /",
@@ -27411,7 +27411,7 @@
     },
     "PhysProof/Physics/GUT/AnomalyCancellation.lean::anomaly_adjoint": {
       "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
-      "line": 187,
+      "line": 188,
       "name": "anomaly_adjoint",
       "kind": "def",
       "signature": "def anomaly_adjoint (_N : \u2115) : AnomalyCoefficient := \u27e80\u27e9 /-!",
@@ -27419,7 +27419,7 @@
     },
     "PhysProof/Physics/GUT/AnomalyCancellation.lean::anomaly_cancels_su5": {
       "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
-      "line": 208,
+      "line": 209,
       "name": "anomaly_cancels_su5",
       "kind": "theorem",
       "signature": "theorem anomaly_cancels_su5 : anomaly_antifundamental.value + (anomaly_antisymmetric 5).value = 0",
@@ -27427,7 +27427,7 @@
     },
     "PhysProof/Physics/GUT/AnomalyCancellation.lean::anomaly_cancels_su5'": {
       "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
-      "line": 219,
+      "line": 220,
       "name": "anomaly_cancels_su5'",
       "kind": "theorem",
       "signature": "theorem anomaly_cancels_su5' : anomaly_antifundamental.value = -1 \u2227 (anomaly_antisymmetric 5).value = 1 \u2227 anomaly_antifundamental.value + (anomaly_antisymmetric 5).value = 0",
@@ -27435,7 +27435,7 @@
     },
     "PhysProof/Physics/GUT/AnomalyCancellation.lean::gravitational_anomaly_cancels": {
       "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
-      "line": 253,
+      "line": 254,
       "name": "gravitational_anomaly_cancels",
       "kind": "theorem",
       "signature": "theorem gravitational_anomaly_cancels : (3 * 2 * (1 : \u211a) / 6) + (3 * 1 * (2 : \u211a) / 3) + (3 * 1 * (-(1 : \u211a) / 3)) + (1 * 2 * (-(1 : \u211a) / 2)) + (1 * 1 * (-(1 : \u211a))) + (1 * 1 * (0 : \u211a)) = 0",
@@ -27443,7 +27443,7 @@
     },
     "PhysProof/Physics/GUT/AnomalyCancellation.lean::gravitational_anomaly_cancels'": {
       "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
-      "line": 264,
+      "line": 265,
       "name": "gravitational_anomaly_cancels'",
       "kind": "theorem",
       "signature": "theorem gravitational_anomaly_cancels' : (\u2191(colorDim .quarkDoubletL) * \u2191(weakIsospinDim .quarkDoubletL) * hypercharge .quarkDoubletL) + (\u2191(colorDim .upQuarkR) * \u2191(weakIsospinDim .upQuarkR) * hypercharge .upQuarkR) + (\u2191(colorDim .downQuarkR) * \u2191(weakIsospinDim .downQuarkR) * hypercharge .downQuarkR) + (\u2191(colorDim .leptonDoubletL) * \u2191(weakIsospinDim .leptonDoubletL) * hypercharge .leptonDoubletL) + (\u2191(colorDim .electronR) * \u2191(weakIsospinDim .electronR) * hypercharge .electronR) + (\u2191(colorDim .neut",
@@ -27451,7 +27451,7 @@
     },
     "PhysProof/Physics/GUT/AnomalyCancellation.lean::anomaly_spin10_spinor16": {
       "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
-      "line": 305,
+      "line": 306,
       "name": "anomaly_spin10_spinor16",
       "kind": "def",
       "signature": "def anomaly_spin10_spinor16 : AnomalyCoefficient := \u27e80\u27e9 /",
@@ -27459,7 +27459,7 @@
     },
     "PhysProof/Physics/GUT/AnomalyCancellation.lean::anomaly_cancels_spin10_spinor": {
       "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
-      "line": 340,
+      "line": 341,
       "name": "anomaly_cancels_spin10_spinor",
       "kind": "theorem",
       "signature": "theorem anomaly_cancels_spin10_spinor : Spin10SpinorAnomalyFreeHolds := Spin10SpinorAnomalyFreeHolds.placeholder",
@@ -27467,7 +27467,7 @@
     },
     "PhysProof/Physics/GUT/AnomalyCancellation.lean::three_gen_fermion_count": {
       "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
-      "line": 354,
+      "line": 355,
       "name": "three_gen_fermion_count",
       "kind": "theorem",
       "signature": "theorem three_gen_fermion_count : 3 * 16 = 48 := by norm_num",

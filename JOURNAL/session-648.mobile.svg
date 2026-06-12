@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="JetBrains Mono, monospace">
+  <defs>
+    <linearGradient id="bg648" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#101830"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="300" fill="url(#bg648)"/>
+  <text x="30" y="38" fill="#e8ecf8" font-size="19" font-weight="700">s648 — the audit, executed</text>
+  <text x="30" y="58" fill="#8e9ab8" font-size="11">227 findings · 24 agents · 4 waves · 8605 build jobs · 2 errors · 0 remaining</text>
+
+  <!-- left: the inconsistent axiom, drawn as a collapsed spectrum -->
+  <g transform="translate(30,85)">
+    <text x="0" y="0" fill="#ff7b72" font-size="12" font-weight="700">before: spectralPVM_exists_axiom</text>
+    <text x="0" y="16" fill="#8e9ab8" font-size="10">E(univ) = I  ⟹  ⟨x,Ty⟩ = ⟨x,y⟩  ⟹  T = I  ⟹  False</text>
+    <!-- every operator's spectrum collapsed to the single point 1 -->
+    <line x1="0" y1="50" x2="360" y2="50" stroke="#3a4566" stroke-width="1"/>
+    <text x="365" y="54" fill="#5a6688" font-size="9">σ(T)</text>
+    <circle cx="240" cy="50" r="5" fill="#ff7b72"/>
+    <text x="240" y="38" fill="#ff7b72" font-size="9" text-anchor="middle">{1} — every T</text>
+    <text x="0" y="80" fill="#5a6688" font-size="9">unflagged: the census regex could not read `private axiom`</text>
+
+    <text x="0" y="118" fill="#7ee787" font-size="12" font-weight="700">after: ⟨x,Ty⟩ = ∫ λ d⟨x,E(λ)y⟩</text>
+    <!-- a real spread spectrum -->
+    <line x1="0" y1="150" x2="360" y2="150" stroke="#3a4566" stroke-width="1"/>
+    <g fill="#7ee787">
+      <circle cx="40" cy="150" r="3"/><circle cx="95" cy="150" r="3"/>
+      <circle cx="135" cy="150" r="3"/><rect x="190" y="147" width="150" height="6" rx="3" opacity="0.7"/>
+    </g>
+    <text x="265" y="138" fill="#7ee787" font-size="9" text-anchor="middle">σ(T) — its own again</text>
+  </g>
+
+  <!-- right: the detector blind spot as an eye-chart -->
+  <g transform="translate(480,85)">
+    <text x="0" y="0" fill="#e8ecf8" font-size="12" font-weight="700">the instruments, recalibrated</text>
+    <text x="0" y="16" fill="#8e9ab8" font-size="10">one regex, four detectors, ~840 declarations restored to sight</text>
+    <g font-size="10">
+      <text x="0" y="44" fill="#7ee787">theorem foo</text>
+      <text x="200" y="44" fill="#5a6688">seen since day one</text>
+      <text x="0" y="64" fill="#ff7b72" opacity="0.45">private theorem foo</text>
+      <text x="200" y="64" fill="#5a6688">invisible until s648</text>
+      <text x="0" y="84" fill="#ff7b72" opacity="0.45">@[simp] lemma foo</text>
+      <text x="200" y="84" fill="#5a6688">invisible until s648</text>
+      <text x="0" y="104" fill="#ff7b72" opacity="0.45">private axiom foo</text>
+      <text x="200" y="104" fill="#5a6688">hid the False above</text>
+    </g>
+    <text x="0" y="136" fill="#d2a8ff" font-size="10">axioms counted: 121 → 165 · conditional-form done-counted: +20</text>
+    <text x="0" y="156" fill="#8e9ab8" font-size="10">new honest sorrys: 4 · done-count moved down, on purpose</text>
+  </g>
+
+  <text x="30" y="282" fill="#5a6688" font-size="10">the project now measures itself with instruments it just recalibrated — the only kind of measuring there is</text>
+</svg>
