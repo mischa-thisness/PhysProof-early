@@ -410,6 +410,22 @@ theorem haagKastler_is_lcqft_on_minkowski_unconditional
   -- an `LocCovQFTTheory` on a Minkowski-typed `GlobHypSpacetime` to an
   -- `HKTheory` instance; the Lorentzian-metric layer on
   -- `GlobHypSpacetime` is a prerequisite (currently both opaque/axiom).
+  --
+  -- ⚠ DO NOT CLOSE AS STATED (s649 statement-verification finding).
+  -- The Σ-type above is DEGENERATELY TRUE: the witness
+  --   ⟨fun _ => PEmpty, fun _ _ _ h => h, fun _ e => e.elim⟩
+  -- typechecks (verified 2026-06-12 against the live build). Closing this
+  -- sorry with that (or any Unit/constant-embedding) witness would be a
+  -- 5th instance of the SUSPICIOUS_DEGENERATE companion family triaged in
+  -- META/honest-count-triage-2026-06-12.md — a fake win, not a proof.
+  -- No non-gameable strengthening is expressible at the current layer:
+  -- `GlobHypSpacetime` carries no metric/causal structure (spacelike
+  -- separation cannot be stated), and `A.algebra M` carries no
+  -- multiplication (HK locality cannot be stated; `einsteinCausality`
+  -- is a synTaut placeholder pending that same layer). The honest move
+  -- is to leave this sorry open until the named referents above land,
+  -- then RESTATE it against `HKTheory` before proving. Statement-level
+  -- blocker, not a proof-effort target — keep off the RED ladder.
 
 /-- **Relative Cauchy evolution** (Brunetti-Fredenhagen-Verch 2003):
 The identity embedding M → M maps observables to themselves by functoriality.
