@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-12T08:43:57.853801",
+  "generated": "2026-06-12T09:03:37.667119",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -23257,6 +23257,11 @@
       "type": "discovery",
       "context": "NeuralVerification",
       "description": "Build break root-cause: this Mathlib pins add_le_add_right to the c+a<=c+b convention and renamed le_or_lt to le_or_gt \u2014 the worktree fix agents (no lake access) couldn't see either; add_le_add h le_rfl sidesteps the convention entirely"
+    },
+    {
+      "type": "discovery",
+      "context": "detect-vacuous",
+      "description": "The recalibrated vacuity scanner's first 6 catches: 5 are the assert_not_vacuous negative-test fixtures (vacuous BY DESIGN \u2014 the scanner is now sharp enough to flag its own sibling's test vectors) and 1 is real: a private bfRun_deterministic proving x = x by rfl, invisible for months behind the 'pri"
     }
   ],
   "effectiveness": [
@@ -27705,7 +27710,7 @@
     "journal_insights": 2905,
     "successful_attempts": 306,
     "failed_attempts": 37,
-    "activity_events": 24,
+    "activity_events": 25,
     "effectiveness_scored": 295
   },
   "by_module": {

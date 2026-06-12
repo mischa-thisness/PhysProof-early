@@ -7,7 +7,7 @@ blocks: tight_binding, bloch_theory
 blockedBy:
 desc: Bravais lattice, reciprocal lattice, Brillouin zone, periodic potential
 relevance: Foundation for all solid-state physics -- periodic structures that produce band gaps
-diffRationale: Definitions (position, reciprocalBasis, BrillouinZone) are proved and guard-protected. One open typed sorry (s647): reciprocalBasis_dual, the duality spec b_i·a_j = 2π δ_ij — needs the linearIndependent → basisMatrix-invertibility bridge plus a PiLp inner-product expansion.
+diffRationale: Definitions (position, reciprocalBasis, BrillouinZone) are proved and guard-protected. The duality spec reciprocalBasis_dual (b_i·a_j = 2π δ_ij) was proved s649 via the linearIndependent → basisMatrix-invertibility bridge plus a PiLp inner-product expansion; the file is now sorry-free.
 ref: Ashcroft & Mermin, Solid State Physics, Ch. 4-5
 url: https://en.wikipedia.org/wiki/Bravais_lattice
 links:
@@ -112,11 +112,11 @@ BlochTheory, where band gaps are shown to be instances of the same HasMassGap pr
 used for Yang-Mills — making the condensed-matter spectral gap a concrete, physically
 validated case of the abstract mass gap concept. All three declarations that previously
 carried sorry's — position, reciprocalBasis, and BrillouinZone — are fully proved and
-protected by assert_no_sorry regression guards. One honest gap remains open (s647 audit):
+protected by assert_no_sorry regression guards. The honest gap opened by the s647 audit —
 reciprocalBasis_dual, the duality spec b_i·a_j = 2π δ_ij that the reciprocal-basis
-construction is intended to satisfy, is stated as a typed sorry — the construction uses
-Mathlib's total-function matrix inverse, and the bridge from the structure's
-linearIndependent field to invertibility of the basis matrix is not yet formalized.
+construction is intended to satisfy — was proved s649: the bridge from the structure's
+linearIndependent field to invertibility of the basis matrix is now formalized (via
+Matrix.linearIndependent_rows_iff_isUnit), so the file is sorry-free.
 -/
 
 import Mathlib.Analysis.InnerProductSpace.Basic
@@ -183,7 +183,7 @@ label the same physical state.
 any d-tuple of vectors inhabits it; the orthogonality relation above is
 NOT enforced by the type. The duality property of the concrete
 construction `BravaisLattice.reciprocalBasis` is stated separately as
-`reciprocalBasis_dual` (currently an open typed sorry).
+`reciprocalBasis_dual` (proved s649).
 
 The Fourier transform of a lattice-periodic function has support only on
 reciprocal lattice vectors, which is why the reciprocal lattice governs
@@ -206,13 +206,13 @@ The reciprocal basis vectors are the rows of 2π (Aᵀ)⁻¹ where A is the
 matrix of basis vectors. Equivalently, b_i = 2π (A⁻¹)ᵀ e_i, the i-th
 column of 2π (A⁻¹)ᵀ.
 
-**Honesty note (s647 audit).** `A⁻¹` here is Mathlib's total-function
-matrix inverse, which silently returns the junk value `0` for
-non-invertible matrices; the bridge from the structure's
-`linearIndependent` field to invertibility of `basisMatrix` is not yet
-formalized, and the duality relation itself is stated (not yet proved)
-as `reciprocalBasis_dual` below. Until that spec is discharged, the
-duality is a docstring claim about the construction, not a theorem. -/
+**Honesty note (s647 audit; discharged s649).** `A⁻¹` here is Mathlib's
+total-function matrix inverse, which silently returns the junk value `0`
+for non-invertible matrices. The bridge from the structure's
+`linearIndependent` field to invertibility of `basisMatrix` is now
+formalized (s649, via `Matrix.linearIndependent_rows_iff_isUnit`), and
+the duality relation `b_i · a_j = 2π δ_{ij}` is proved as the theorem
+`reciprocalBasis_dual` below — no longer merely a docstring claim. -/
 noncomputable def BravaisLattice.reciprocalBasis {d : ℕ}
     (_L : BravaisLattice d) : ReciprocalLattice d _L :=
   let A := _L.basisMatrix
@@ -229,16 +229,72 @@ theorem BravaisLattice.reciprocalBasis_dual {d : ℕ} (L : BravaisLattice d)
     (i j : Fin d) :
     @inner ℝ _ _ (L.reciprocalBasis i) (L.basis j) =
       2 * Real.pi * (if i = j then 1 else 0) := by
-  -- NOTE: open since s647 (audit finding: the duality was claimed in the
-  -- docstring but never proved). Proof path: (1) `L.basisMatrix` is
-  -- invertible — transport `L.linearIndependent` across the continuous
-  -- linear equivalence `EuclideanSpace.equiv` to get linear independence
-  -- of the rows of `basisMatrix`, then use the rows-linear-independent ↔
-  -- IsUnit bridge for square matrices over a field; (2) expand the inner
-  -- product via `PiLp.inner_apply` so the LHS becomes
-  -- `2π · ∑ k, A⁻¹ k i * A j k = 2π · (A * A⁻¹) j i`; (3) close with
+  -- Proved s649. Path: (1) `L.basisMatrix` is invertible — transport
+  -- `L.linearIndependent` across the continuous linear equivalence
+  -- `EuclideanSpace.equiv` to linear independence of the rows of
+  -- `basisMatrix`, then use `Matrix.linearIndependent_rows_iff_isUnit`;
+  -- (2) expand the inner product via `PiLp.inner_apply` so the LHS becomes
+  -- `2π +- ∑ k, (A⁻¹) k i +- A j k = 2π +- (A * A⁻¹) j i`; (3) close with
   -- `Matrix.mul_nonsing_inv` and `Matrix.one_apply`.
-  sorry
+  classical
+  -- Abbreviation for the basis matrix A (kept as `L.basisMatrix` in the term,
+  -- not a `set`, so the `reciprocalBasis`/`basisMatrix` unfolding in Step 2
+  -- stays consistent on both sides of each component equality).
+  -- Step 1: the basis matrix is a unit.
+  have hrows : LinearIndependent ℝ (L.basisMatrix).row := by
+    have hmap : LinearIndependent ℝ
+        ((EuclideanSpace.equiv (Fin d) ℝ).toLinearEquiv.toLinearMap ∘ L.basis) :=
+      L.linearIndependent.map' (EuclideanSpace.equiv (Fin d) ℝ).toLinearEquiv.toLinearMap
+        (LinearMap.ker_eq_bot.mpr (EuclideanSpace.equiv (Fin d) ℝ).toLinearEquiv.injective)
+    -- `A.row i = fun k => e (L.basis i) k = e (L.basis i)` (eta).
+    have hrow_eq : (L.basisMatrix).row =
+        (EuclideanSpace.equiv (Fin d) ℝ).toLinearEquiv.toLinearMap ∘ L.basis := by
+      funext i k
+      simp only [Matrix.row_def, BravaisLattice.basisMatrix, Matrix.of_apply,
+        Function.comp_apply, LinearEquiv.coe_coe,
+        ContinuousLinearEquiv.coe_toLinearEquiv]
+    rw [hrow_eq]
+    exact hmap
+  have hunit : IsUnit L.basisMatrix := Matrix.linearIndependent_rows_iff_isUnit.mp hrows
+  have hdet : IsUnit L.basisMatrix.det := (Matrix.isUnit_iff_isUnit_det _).mp hunit
+  have hAAinv : L.basisMatrix * (L.basisMatrix)⁻¹ = 1 :=
+    Matrix.mul_nonsing_inv L.basisMatrix hdet
+  -- Step 2: expand the inner product into a coordinate sum.
+  rw [PiLp.inner_apply]
+  -- each term: ⟪(reciprocalBasis i) k, (basis j) k⟫_ℝ
+  --          = (basis j) k * (reciprocalBasis i) k
+  --          = A j k * (2π * A⁻¹ k i)
+  --          = 2π * (A⁻¹ k i * A j k).
+  have hterm : ∀ k : Fin d,
+      (inner ℝ ((L.reciprocalBasis i).ofLp k) ((L.basis j).ofLp k)) =
+        (2 * Real.pi) * ((L.basisMatrix)⁻¹ k i * L.basisMatrix j k) := by
+    intro k
+    -- Component values. `reciprocalBasis i = toLp ((2π) • A⁻ᵀ row i)`, so its
+    -- k-th coordinate is `(2π) • A⁻ᵀ i k = 2π * A⁻¹ k i`; `basis j`'s k-th
+    -- coordinate is `A j k` by definition of `basisMatrix`.
+    have hrec : (L.reciprocalBasis i).ofLp k
+        = (2 * Real.pi) * (L.basisMatrix)⁻¹ k i := by
+      simp only [BravaisLattice.reciprocalBasis, WithLp.ofLp_toLp,
+        EuclideanSpace.equiv, PiLp.continuousLinearEquiv_symm_apply,
+        Matrix.smul_apply, smul_eq_mul, Matrix.transpose_apply]
+    have hbas : (L.basis j).ofLp k = L.basisMatrix j k := rfl
+    rw [hrec, hbas]
+    -- `⟪a, b⟫_ℝ = conj a * b = a * b` (star on ℝ is the identity).
+    rw [show (inner ℝ (2 * Real.pi * L.basisMatrix⁻¹ k i) (L.basisMatrix j k) : ℝ)
+        = (2 * Real.pi * L.basisMatrix⁻¹ k i) * L.basisMatrix j k from
+        RCLike.inner_apply' (𝕜 := ℝ) _ _ |>.trans (by rw [conj_trivial])]
+    ring
+  rw [Finset.sum_congr rfl (fun k _ => hterm k), ← Finset.mul_sum]
+  -- ∑ k, A⁻¹ k i * A j k = (A * A⁻¹) j i
+  have hsum : (∑ k : Fin d, (L.basisMatrix)⁻¹ k i * L.basisMatrix j k)
+      = (L.basisMatrix * (L.basisMatrix)⁻¹) j i := by
+    rw [Matrix.mul_apply]
+    exact Finset.sum_congr rfl (fun k _ => by ring)
+  rw [hsum, hAAinv, Matrix.one_apply]
+  -- (if j = i then 1 else 0) vs (if i = j then 1 else 0)
+  by_cases h : i = j
+  · simp [h]
+  · rw [if_neg (fun hji => h hji.symm), if_neg h]
 
 /-- A reciprocal lattice vector G = sum_i n_i b_i for integer coordinates n.
 
@@ -288,6 +344,7 @@ end PhysProof
 namespace PhysProof
 assert_no_sorry BravaisLattice.position
 assert_no_sorry BravaisLattice.reciprocalBasis
+assert_no_sorry BravaisLattice.reciprocalBasis_dual
 assert_no_sorry BrillouinZone
 end PhysProof
 -- ============================================================

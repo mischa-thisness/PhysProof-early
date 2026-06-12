@@ -171,7 +171,7 @@ Paper sources live under [Papers/](Papers/) ([Papers/README.md](Papers/README.md
 | Metric | Value |
 |--------|-------|
 | Lean source files | 294 |
-| Lines of Lean | 184809 |
+| Lines of Lean | 184815 |
 | External QI library | [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) (70 files, CPTP + SSA + entropy) |
 | Open sorrys | 23 (precisely typed) |
 | Headline done | <!-- AUTO-STATE:counts:headline -->809 = 711 genuine + 20 specified + 77 axiom-discharged + 1 vacuous<!-- /AUTO-STATE:counts:headline --> |

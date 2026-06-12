@@ -3328,3 +3328,13 @@
 [08:40:33] pipeline_step | complete | session 648 complete: +-809 proofs, 0 done, 316s
 [08:44:28] pipeline_step | honesty | counts: 711g / 20s / 77a / 1v (+0 silent-axd, 8 stuck)
 [08:44:31] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-809), 0 ready
+[08:44:37] pipeline_step | phase_d | end: pushed 8f2538d2c to Forgejo
+[08:44:37] session_end | 648 | Execute every finding of the full source-code audit (META/source-audit-2026-06-11.md):. 0 open, 0 done
+[08:44:38] context |  | 289200/1000000
+[08:44:39] limits |  | 5h:54/100/10520,7d:33/100/458120,ts:1781275479
+[08:44:40] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 1,   "sorrys_open": 23,   "sorrys_done": 809,   "build_status": "clean",   "build_age_s": 1616,   "tokens_per_proof": 406698,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 5,   "contagion_count": 1,   "sorry_trajectory": [     0,     0,     0,     0,     0,     13,     16,     16   ],   "session_elapsed_min": 3676,   "ts": "2026-06-12T08:44:40" }
+[08:48:51] pipeline_step | complete | session 648 complete: +-809 proofs, 0 done, 296s
+[08:53:08] discovery | detect-vacuous | The recalibrated vacuity scanner's first 6 catches: 5 are the assert_not_vacuous negative-test fixtures (vacuous BY DESIGN — the scanner is now sharp enough to flag its own sibling's test vectors) and 1 is real: a private bfRun_deterministic proving x = x by rfl, invisible for months behind the 'private' keyword
+[09:03:16] lakebuild | full | PASS 601s · 35247 lines · 2885 warn · 0 sorry
+[09:04:07] pipeline_step | honesty | counts: 711g / 20s / 77a / 1v (+0 silent-axd, 8 stuck)
+[09:04:10] pipeline_step | phase_a | end: scan complete — 0 open, 0 done (+-809), 0 ready

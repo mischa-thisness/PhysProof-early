@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-12T08:43:55.727586",
+  "generated": "2026-06-12T09:03:35.539087",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -17192,14 +17192,6 @@
       "kind": "theorem",
       "signature": "theorem cell10AfterScan_nonzero (c10 : UInt8) (tail : List UInt8) (htany : tail.any (\u00b7 != 0) = true) : cell10AfterScan c10 tail = 1",
       "hash": "134ba71261aa5351"
-    },
-    "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean::bfRun_deterministic": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean",
-      "line": 612,
-      "name": "bfRun_deterministic",
-      "kind": "theorem",
-      "signature": "private theorem bfRun_deterministic (prog : List BFInstruction) (s : BFState) (fuel : Nat) : bfRun prog s fuel = bfRun prog s fuel",
-      "hash": "32cdef261cd77ffb"
     },
     "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean::bitmapPhases24": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean",
@@ -37227,7 +37219,7 @@
     },
     "PhysProof/Util/AssertNotVacuous.lean::_anv_vacuous_exists": {
       "file": "PhysProof/Util/AssertNotVacuous.lean",
-      "line": 161,
+      "line": 162,
       "name": "_anv_vacuous_exists",
       "kind": "theorem",
       "signature": "private theorem _anv_vacuous_exists : \u2203 _ : Nat, True := \u27e80, trivial\u27e9 /",
@@ -37235,7 +37227,7 @@
     },
     "PhysProof/Util/AssertNotVacuous.lean::_anv_vacuous_true": {
       "file": "PhysProof/Util/AssertNotVacuous.lean",
-      "line": 163,
+      "line": 165,
       "name": "_anv_vacuous_true",
       "kind": "theorem",
       "signature": "private theorem _anv_vacuous_true (n : Nat) : True := trivial /",
@@ -37243,7 +37235,7 @@
     },
     "PhysProof/Util/AssertNotVacuous.lean::_anv_vacuous_nested": {
       "file": "PhysProof/Util/AssertNotVacuous.lean",
-      "line": 165,
+      "line": 168,
       "name": "_anv_vacuous_nested",
       "kind": "theorem",
       "signature": "private theorem _anv_vacuous_nested : \u2203 _ : Nat, \u2203 _ : Nat, True := \u27e80, 0, trivial\u27e9 /",
@@ -37251,7 +37243,7 @@
     },
     "PhysProof/Util/AssertNotVacuous.lean::_anv_refl_eq": {
       "file": "PhysProof/Util/AssertNotVacuous.lean",
-      "line": 167,
+      "line": 171,
       "name": "_anv_refl_eq",
       "kind": "theorem",
       "signature": "private theorem _anv_refl_eq (n : Nat) : n = n := rfl /",
@@ -37259,7 +37251,7 @@
     },
     "PhysProof/Util/AssertNotVacuous.lean::_anv_refl_le": {
       "file": "PhysProof/Util/AssertNotVacuous.lean",
-      "line": 170,
+      "line": 175,
       "name": "_anv_refl_le",
       "kind": "theorem",
       "signature": "private theorem _anv_refl_le (n : Nat) : n \u2264 n := Nat.le_refl n /",
@@ -37267,7 +37259,7 @@
     },
     "PhysProof/Util/AssertNotVacuous.lean::_anv_trivial_witness": {
       "file": "PhysProof/Util/AssertNotVacuous.lean",
-      "line": 172,
+      "line": 178,
       "name": "_anv_trivial_witness",
       "kind": "theorem",
       "signature": "private theorem _anv_trivial_witness : \u2203 x : Nat, x = 5 := \u27e85, rfl\u27e9 /",
@@ -37275,7 +37267,7 @@
     },
     "PhysProof/Util/AssertNotVacuous.lean::_anv_real": {
       "file": "PhysProof/Util/AssertNotVacuous.lean",
-      "line": 174,
+      "line": 180,
       "name": "_anv_real",
       "kind": "theorem",
       "signature": "private theorem _anv_real : \u2203 n : Nat, 0 < n := \u27e81, Nat.zero_lt_one\u27e9 /",
@@ -37283,7 +37275,7 @@
     },
     "PhysProof/Util/AssertNotVacuous.lean::_anv_real_eq": {
       "file": "PhysProof/Util/AssertNotVacuous.lean",
-      "line": 177,
+      "line": 183,
       "name": "_anv_real_eq",
       "kind": "theorem",
       "signature": "private theorem _anv_real_eq : 1 + 1 = 2 := rfl /",
@@ -37291,7 +37283,7 @@
     },
     "PhysProof/Util/AssertNotVacuous.lean::_anv_real_le": {
       "file": "PhysProof/Util/AssertNotVacuous.lean",
-      "line": 180,
+      "line": 186,
       "name": "_anv_real_le",
       "kind": "theorem",
       "signature": "private theorem _anv_real_le (n : Nat) : n \u2264 n + 1 := Nat.le_succ n /",
@@ -37299,7 +37291,7 @@
     },
     "PhysProof/Util/AssertNotVacuous.lean::_anv_real_exists": {
       "file": "PhysProof/Util/AssertNotVacuous.lean",
-      "line": 183,
+      "line": 189,
       "name": "_anv_real_exists",
       "kind": "theorem",
       "signature": "private theorem _anv_real_exists : \u2203 n : Nat, n + 1 = 1 + n := \u27e80, rfl\u27e9",
