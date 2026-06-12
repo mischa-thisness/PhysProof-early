@@ -1,0 +1,62 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, 'Times New Roman', serif">
+<!-- LAYOUT (desktop 900x300, bands per docs/SVG-PROTOCOL.md)
+  Text runs (abs_x, abs_y, est_width, font_size, content):
+  (450, 24, ~470, 14i, title centered)            band: title 0-50
+  (450, 46, ~500, 11,  subtitle centered)         gap 22 > 1.5*14=21 OK
+  (40,  78, ~190, 10,  left header)               band: art 60-225
+  (470, 78, ~200, 10,  right header)
+  (50, 222, ~235, 9,   left caption)  ends x~285
+  (480,222, ~320, 9,   right caption) starts 480 — disjoint, gap >8 OK
+  (450,252, ~510, 11,  footer line 1 centered)    band: metrics 235-278
+  (450,271, ~430, 10,  footer line 2 centered)    gap 19 > 1.5*11=16.5 OK
+  (450,295, ~570, 9i,  attribution centered)      band: attribution 285-300
+  Art: left = energy grid 16x8 dots x:55..295 y:95..207, head block rect 47..143 / 87..167
+       right = tail decay curve x:480..840 y:100..205, axis y=210
+-->
+  <rect width="900" height="300" fill="#0d1117"/>
+
+  <!-- title band -->
+  <text x="450" y="24" text-anchor="middle" font-size="14" font-style="italic" fill="#e6edf3">The vacuity refund, repaid: Hilbert–Schmidt ⟹ compact</text>
+  <text x="450" y="46" text-anchor="middle" font-size="11" fill="#8b949e">a genuine infinite-dimensional proof replaces the retired finite-dimensional shortcut · Reed &amp; Simon VI.22</text>
+
+  <!-- left panel: the operator as an energy grid -->
+  <text x="40" y="78" font-size="10" fill="#4a9eff" letter-spacing="1">THE OPERATOR AS AN ENERGY GRID</text>
+  <!-- columns n: energy ‖T eₙ‖² fades summably; rows m: components ⟪e_m, T eₙ⟫ -->
+  <g>
+    <!-- generated dot grid: 16 cols (n), 8 rows (m); opacity ~ e^{-n/4}e^{-m/6} -->
+    <g fill="#50fa7b">
+      <circle cx="55" cy="95" r="3.4" opacity="0.95"/><circle cx="71" cy="95" r="3.4" opacity="0.74"/><circle cx="87" cy="95" r="3.4" opacity="0.58"/><circle cx="103" cy="95" r="3.4" opacity="0.45"/><circle cx="119" cy="95" r="3.4" opacity="0.35"/><circle cx="135" cy="95" r="3.4" opacity="0.27"/><circle cx="151" cy="95" r="3.4" opacity="0.21"/><circle cx="167" cy="95" r="3.4" opacity="0.17"/><circle cx="183" cy="95" r="3.4" opacity="0.13"/><circle cx="199" cy="95" r="3.4" opacity="0.10"/><circle cx="215" cy="95" r="3.4" opacity="0.08"/><circle cx="231" cy="95" r="3.4" opacity="0.06"/><circle cx="247" cy="95" r="3.4" opacity="0.05"/><circle cx="263" cy="95" r="3.4" opacity="0.04"/><circle cx="279" cy="95" r="3.4" opacity="0.03"/><circle cx="295" cy="95" r="3.4" opacity="0.02"/>
+      <circle cx="55" cy="111" r="3.4" opacity="0.80"/><circle cx="71" cy="111" r="3.4" opacity="0.63"/><circle cx="87" cy="111" r="3.4" opacity="0.49"/><circle cx="103" cy="111" r="3.4" opacity="0.38"/><circle cx="119" cy="111" r="3.4" opacity="0.30"/><circle cx="135" cy="111" r="3.4" opacity="0.23"/><circle cx="151" cy="111" r="3.4" opacity="0.18"/><circle cx="167" cy="111" r="3.4" opacity="0.14"/><circle cx="183" cy="111" r="3.4" opacity="0.11"/><circle cx="199" cy="111" r="3.4" opacity="0.09"/><circle cx="215" cy="111" r="3.4" opacity="0.07"/><circle cx="231" cy="111" r="3.4" opacity="0.05"/><circle cx="247" cy="111" r="3.4" opacity="0.04"/><circle cx="263" cy="111" r="3.4" opacity="0.03"/><circle cx="279" cy="111" r="3.4" opacity="0.025"/><circle cx="295" cy="111" r="3.4" opacity="0.02"/>
+      <circle cx="55" cy="127" r="3.4" opacity="0.68"/><circle cx="71" cy="127" r="3.4" opacity="0.53"/><circle cx="87" cy="127" r="3.4" opacity="0.41"/><circle cx="103" cy="127" r="3.4" opacity="0.32"/><circle cx="119" cy="127" r="3.4" opacity="0.25"/><circle cx="135" cy="127" r="3.4" opacity="0.20"/><circle cx="151" cy="127" r="3.4" opacity="0.15"/><circle cx="167" cy="127" r="3.4" opacity="0.12"/><circle cx="183" cy="127" r="3.4" opacity="0.09"/><circle cx="199" cy="127" r="3.4" opacity="0.07"/><circle cx="215" cy="127" r="3.4" opacity="0.06"/><circle cx="231" cy="127" r="3.4" opacity="0.045"/><circle cx="247" cy="127" r="3.4" opacity="0.035"/><circle cx="263" cy="127" r="3.4" opacity="0.027"/><circle cx="279" cy="127" r="3.4" opacity="0.021"/><circle cx="295" cy="127" r="3.4" opacity="0.016"/>
+      <circle cx="55" cy="143" r="3.4" opacity="0.57"/><circle cx="71" cy="143" r="3.4" opacity="0.45"/><circle cx="87" cy="143" r="3.4" opacity="0.35"/><circle cx="103" cy="143" r="3.4" opacity="0.27"/><circle cx="119" cy="143" r="3.4" opacity="0.21"/><circle cx="135" cy="143" r="3.4" opacity="0.17"/><circle cx="151" cy="143" r="3.4" opacity="0.13"/><circle cx="167" cy="143" r="3.4" opacity="0.10"/><circle cx="183" cy="143" r="3.4" opacity="0.08"/><circle cx="199" cy="143" r="3.4" opacity="0.06"/><circle cx="215" cy="143" r="3.4" opacity="0.05"/><circle cx="231" cy="143" r="3.4" opacity="0.04"/><circle cx="247" cy="143" r="3.4" opacity="0.03"/><circle cx="263" cy="143" r="3.4" opacity="0.023"/><circle cx="279" cy="143" r="3.4" opacity="0.018"/><circle cx="295" cy="143" r="3.4" opacity="0.014"/>
+      <circle cx="55" cy="159" r="3.4" opacity="0.48"/><circle cx="71" cy="159" r="3.4" opacity="0.38"/><circle cx="87" cy="159" r="3.4" opacity="0.30"/><circle cx="103" cy="159" r="3.4" opacity="0.23"/><circle cx="119" cy="159" r="3.4" opacity="0.18"/><circle cx="135" cy="159" r="3.4" opacity="0.14"/><circle cx="151" cy="159" r="3.4" opacity="0.11"/><circle cx="167" cy="159" r="3.4" opacity="0.085"/><circle cx="183" cy="159" r="3.4" opacity="0.066"/><circle cx="199" cy="159" r="3.4" opacity="0.052"/><circle cx="215" cy="159" r="3.4" opacity="0.04"/><circle cx="231" cy="159" r="3.4" opacity="0.032"/><circle cx="247" cy="159" r="3.4" opacity="0.025"/><circle cx="263" cy="159" r="3.4" opacity="0.019"/><circle cx="279" cy="159" r="3.4" opacity="0.015"/><circle cx="295" cy="159" r="3.4" opacity="0.012"/>
+      <circle cx="55" cy="175" r="3.4" opacity="0.41"/><circle cx="71" cy="175" r="3.4" opacity="0.32"/><circle cx="87" cy="175" r="3.4" opacity="0.25"/><circle cx="103" cy="175" r="3.4" opacity="0.20"/><circle cx="119" cy="175" r="3.4" opacity="0.15"/><circle cx="135" cy="175" r="3.4" opacity="0.12"/><circle cx="151" cy="175" r="3.4" opacity="0.094"/><circle cx="167" cy="175" r="3.4" opacity="0.073"/><circle cx="183" cy="175" r="3.4" opacity="0.057"/><circle cx="199" cy="175" r="3.4" opacity="0.044"/><circle cx="215" cy="175" r="3.4" opacity="0.034"/><circle cx="231" cy="175" r="3.4" opacity="0.027"/><circle cx="247" cy="175" r="3.4" opacity="0.021"/><circle cx="263" cy="175" r="3.4" opacity="0.016"/><circle cx="279" cy="175" r="3.4" opacity="0.013"/><circle cx="295" cy="175" r="3.4" opacity="0.010"/>
+      <circle cx="55" cy="191" r="3.4" opacity="0.34"/><circle cx="71" cy="191" r="3.4" opacity="0.27"/><circle cx="87" cy="191" r="3.4" opacity="0.21"/><circle cx="103" cy="191" r="3.4" opacity="0.17"/><circle cx="119" cy="191" r="3.4" opacity="0.13"/><circle cx="135" cy="191" r="3.4" opacity="0.10"/><circle cx="151" cy="191" r="3.4" opacity="0.079"/><circle cx="167" cy="191" r="3.4" opacity="0.062"/><circle cx="183" cy="191" r="3.4" opacity="0.048"/><circle cx="199" cy="191" r="3.4" opacity="0.037"/><circle cx="215" cy="191" r="3.4" opacity="0.029"/><circle cx="231" cy="191" r="3.4" opacity="0.023"/><circle cx="247" cy="191" r="3.4" opacity="0.018"/><circle cx="263" cy="191" r="3.4" opacity="0.014"/><circle cx="279" cy="191" r="3.4" opacity="0.011"/><circle cx="295" cy="191" r="3.4" opacity="0.009"/>
+      <circle cx="55" cy="207" r="3.4" opacity="0.29"/><circle cx="71" cy="207" r="3.4" opacity="0.23"/><circle cx="87" cy="207" r="3.4" opacity="0.18"/><circle cx="103" cy="207" r="3.4" opacity="0.14"/><circle cx="119" cy="207" r="3.4" opacity="0.11"/><circle cx="135" cy="207" r="3.4" opacity="0.086"/><circle cx="151" cy="207" r="3.4" opacity="0.067"/><circle cx="167" cy="207" r="3.4" opacity="0.052"/><circle cx="183" cy="207" r="3.4" opacity="0.041"/><circle cx="199" cy="207" r="3.4" opacity="0.032"/><circle cx="215" cy="207" r="3.4" opacity="0.025"/><circle cx="231" cy="207" r="3.4" opacity="0.019"/><circle cx="247" cy="207" r="3.4" opacity="0.015"/><circle cx="263" cy="207" r="3.4" opacity="0.012"/><circle cx="279" cy="207" r="3.4" opacity="0.009"/><circle cx="295" cy="207" r="3.4" opacity="0.007"/>
+    </g>
+    <!-- finite-rank head F_s -->
+    <rect x="46" y="86" width="98" height="98" fill="none" stroke="#50fa7b" stroke-width="1.5" stroke-dasharray="5,3" rx="4"/>
+  </g>
+  <text x="50" y="222" font-size="9" fill="#8b949e">F_s = finite-rank head — compact: each rank-one factors through ℂ</text>
+
+  <!-- right panel: tail decay -->
+  <text x="470" y="78" font-size="10" fill="#4a9eff" letter-spacing="1">THE TAIL VANISHES ALONG atTop (Finset ι)</text>
+  <g>
+    <line x1="480" y1="210" x2="845" y2="210" stroke="#30363d" stroke-width="1"/>
+    <polyline points="480,100 530,128 580,150 630,167 680,181 730,192 780,200 840,206" fill="none" stroke="#f1fa8c" stroke-width="2"/>
+    <circle cx="480" cy="100" r="3.5" fill="#f1fa8c"/>
+    <circle cx="630" cy="167" r="3.5" fill="#f1fa8c"/>
+    <circle cx="840" cy="206" r="3.5" fill="#f1fa8c"/>
+    <text x="492" y="100" font-size="8" fill="#8b949e">s = ∅</text>
+    <text x="642" y="165" font-size="8" fill="#8b949e">s grows</text>
+    <text x="800" y="196" font-size="8" fill="#8b949e">→ 0</text>
+  </g>
+  <text x="480" y="222" font-size="9" fill="#e6edf3">‖T − F_s‖ ≤ √(Σ_{n∉s}‖T eₙ‖²) → 0, so T is compact (norm-closed limit)</text>
+
+  <!-- metrics footer: one physics-result line -->
+  <text x="450" y="252" text-anchor="middle" font-size="11" fill="#50fa7b">Mathlib carries no Hilbert–Schmidt theory — this is in-house charter Layer 1, axiom-clean [propext, choice, quot]</text>
+  <text x="450" y="271" text-anchor="middle" font-size="10" fill="#8b949e">bonus lemma: Cauchy–Schwarz for infinite sums (tsum_mul_le_sqrt_mul_sqrt), absent upstream</text>
+
+  <!-- attribution -->
+  <text x="450" y="295" text-anchor="middle" font-size="9" font-style="italic" fill="#6e7681">session 649 · 2026-06-12 · hilbertSchmidt_isCompact proved · haagKastler companion flagged degenerately-closable · 73/73 discharges verified principled</text>
+</svg>
