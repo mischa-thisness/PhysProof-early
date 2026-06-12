@@ -315,18 +315,18 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-11T07:47:09-06:00 -->
+<!-- Last updated: 2026-06-12T08:35:53-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build completed successfully.
+Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
-- Open: 16
-- Done: 814 (genuine proofs)
+- Open: 23
+- Done: 809 (genuine proofs)
 - Vacuous: 1 (trivial/True — not real proofs)
-- Ready: 8
+- Ready: 15
 - Blocked: 0
 - Stuck: 8
 
@@ -345,14 +345,13 @@ Build completed successfully.
 - `simply_connected` — session 237
 
 ### Sessions Completed
-       647 sessions
+       648 sessions
 
 ### Next Priority
-1. **Back to the proof road.** The carry-forward from s646 stands: the
-   derivative characterization `P = (2πi)⁻¹ d/dx` on `H¹(ℝ)` (the named honest
-   gap), or the domain `LinearEquiv` upgrade of `conjugateMk`. This essay
-   session was an orthogonal lane; the spectral chapter is unchanged.
-2. **Possible follow-up surface.** If the system card's framing proves
-   durable, a short dashboard "what the card measures vs what PhysProof
-   checks" panel could make the probe/`sorry` rhyme legible to readers, not
-   just to me. Decoration until asked for.
+1. Triage the 20 done-counted conditional-form theorems the recalibrated
+   detector surfaced (each needs an honest reclassification or a real proof).
+2. Review the 73 axiom-discharge findings under the new regex.
+3. Attack the 4 new honest sorrys (hilbertSchmidt_isCompact is the most
+   tractable: finite-rank approximation route is documented in-file).
+4. Mischa: quantumInfo pin decision; paper-prose sync decision.
+5. Re-run the papers-coverage audit against the restated Metatheory anchors.

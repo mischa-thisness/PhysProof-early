@@ -2,7 +2,7 @@
   "$schema": "PhysProof Experiment Benchmark v1.0",
   "description": "Formalized experimental physics measurements for proof assistant validation. Each experiment is encoded as a Lean 4 definition with full citation metadata (DOI, reference, lab). Extracted from PhysProof's Validation/ directory.",
   "project": "PhysProof (https://git.sr.ht/~thisness/PhysProof)",
-  "generated": "2026-06-11T13:47:02.643823+00:00",
+  "generated": "2026-06-12T14:35:46.347919+00:00",
   "stats": {
     "total_experiments": 213,
     "total_files": 62,
@@ -1263,7 +1263,7 @@
       "display_name": "GW250114 pre-merger total horizon area (LIGO 2025)",
       "lean_def": "gw250114_initial_total_area",
       "value": 240000.0,
-      "uncertainty": 12000.0,
+      "uncertainty": 24000.0,
       "unit": "km^2",
       "theory_bound": "[100000, 500000]",
       "theory_bound_name": "Stellar-mass BBH inspiral horizon-area range",
@@ -1285,7 +1285,7 @@
       "display_name": "GW250114 remnant horizon area (LIGO 2025)",
       "lean_def": "gw250114_final_area",
       "value": 400000.0,
-      "uncertainty": 20000.0,
+      "uncertainty": 40000.0,
       "unit": "km^2",
       "theory_bound": "[200000, 800000]",
       "theory_bound_name": "Hawking 1971 area-theorem floor: A_final >= A_initial",
@@ -1418,7 +1418,7 @@
       "lean_def": "planck_length_codata",
       "value": 1616255.0,
       "uncertainty": 18.0,
-      "unit": "1e-40 m",
+      "unit": "1e-41 m",
       "theory_bound": "[1600000, 1700000]",
       "theory_bound_name": "Planck scale",
       "pass": true,
@@ -1442,7 +1442,7 @@
       "uncertainty": 1.0,
       "unit": "dimensionless",
       "theory_bound": "[-1, 1]",
-      "theory_bound_name": "Holographic noise sensitivity",
+      "theory_bound_name": "Holographic noise sensitivity (bound equals the normalized measurement interval by construction)",
       "pass": true,
       "reference": "Chou et al., Phys. Rev. Lett. 117, 111102 (2016)",
       "doi": "10.1103/PhysRevLett.117.111102",
@@ -1453,7 +1453,7 @@
       "sorry_free": true,
       "dashboard_id": "digital_test",
       "phase": 10,
-      "witness_level": "stub",
+      "witness_level": "definitional",
       "source_path": "PhysProof/Validation/DigitalTest.lean"
     },
     {
@@ -1834,11 +1834,11 @@
       "name": "landauer_erasure_berut",
       "display_name": "Landauer erasure heat (Berut 2012)",
       "lean_def": "landauer_erasure_berut",
-      "value": 0.71,
-      "uncertainty": 0.05,
+      "value": 1.02,
+      "uncertainty": 0.07,
       "unit": "kT ln 2",
-      "theory_bound": "[0, 2]",
-      "theory_bound_name": "Landauer principle",
+      "theory_bound": "[0.93, 2]",
+      "theory_bound_name": "Landauer principle Q >= kT ln 2 (1-sigma allowance below the limit)",
       "pass": true,
       "reference": "Berut et al., Nature 483, 187-189 (2012)",
       "doi": "10.1038/nature10872",
@@ -1859,13 +1859,13 @@
       "value": 0.99,
       "uncertainty": 0.04,
       "unit": "kT ln 2",
-      "theory_bound": "[0, 2]",
-      "theory_bound_name": "Landauer principle",
+      "theory_bound": "[0.93, 2]",
+      "theory_bound_name": "Landauer principle Q >= kT ln 2 (1-sigma allowance below the limit)",
       "pass": true,
       "reference": "Jun et al., PRL 113, 190601 (2014)",
       "doi": "10.1103/PhysRevLett.113.190601",
       "year": 2014,
-      "lab": "Maryland",
+      "lab": "Simon Fraser",
       "source_file": "LandauerTest.lean",
       "domain": "information_theory",
       "sorry_free": true,
@@ -1981,7 +1981,7 @@
       "sorry_free": true,
       "dashboard_id": "page_wootters_time_emergence_test",
       "phase": 10,
-      "witness_level": "stub",
+      "witness_level": "definitional",
       "source_path": "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean"
     },
     {
@@ -3132,14 +3132,14 @@
       "name": "z_boson_mass_pdg",
       "display_name": "Z boson mass (PDG 2024)",
       "lean_def": "z_boson_mass_pdg",
-      "value": 91.1876,
-      "uncertainty": 0.0021,
+      "value": 91.188,
+      "uncertainty": 0.002,
       "unit": "GeV",
       "theory_bound": "[91.0, 91.3]",
       "theory_bound_name": "LEP precision",
       "pass": true,
-      "reference": "PDG 2024, Workman et al. (PTEP 2022, 083C01)",
-      "doi": "10.1093/ptep/ptac097",
+      "reference": "S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)",
+      "doi": "10.1103/PhysRevD.110.030001",
       "year": 2024,
       "lab": "LEP/PDG",
       "source_file": "WBosonTest.lean",
@@ -3763,7 +3763,7 @@
       "sorry_free": true,
       "dashboard_id": "bousso_bound_test",
       "phase": 10,
-      "witness_level": "stub",
+      "witness_level": "definitional",
       "source_path": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean"
     },
     {
@@ -3858,9 +3858,9 @@
       "name": "graviton_mass_upper_limit",
       "display_name": "Graviton mass 90% CL upper limit (LIGO-Virgo)",
       "lean_def": "graviton_mass_upper_limit",
-      "value": 1.3,
-      "uncertainty": 0.0,
-      "unit": "10^-23 eV/c^2 (upper limit)",
+      "value": 0.65,
+      "uncertainty": 0.65,
+      "unit": "10^-23 eV/c^2 (one-sided limit encoded as interval [0, 1.3])",
       "theory_bound": "[0, 2]",
       "theory_bound_name": "GR predicts m_g = 0; LIGO-Virgo caps m_g \u2264 1.3\u00d710^-23 eV/c^2",
       "pass": true,
@@ -4005,7 +4005,7 @@
       "sorry_free": true,
       "dashboard_id": "loop_quantum_cosmology_bounce_test",
       "phase": 10,
-      "witness_level": "stub",
+      "witness_level": "definitional",
       "source_path": "PhysProof/Validation/QuantumGravity/LoopQuantumCosmologyBounceTest.lean"
     },
     {
@@ -4247,7 +4247,7 @@
       "sorry_free": true,
       "dashboard_id": "spin_network_test",
       "phase": 10,
-      "witness_level": "stub",
+      "witness_level": "definitional",
       "source_path": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean"
     },
     {
@@ -4335,7 +4335,7 @@
       "sorry_free": true,
       "dashboard_id": "hbt_coherence_test",
       "phase": 10,
-      "witness_level": "stub",
+      "witness_level": "definitional",
       "source_path": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean"
     },
     {
@@ -4357,7 +4357,7 @@
       "sorry_free": true,
       "dashboard_id": "hbt_coherence_test",
       "phase": 10,
-      "witness_level": "stub",
+      "witness_level": "definitional",
       "source_path": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean"
     },
     {
@@ -4467,7 +4467,7 @@
       "sorry_free": true,
       "dashboard_id": "quantum_algorithm_benchmarks_test",
       "phase": 10,
-      "witness_level": "stub",
+      "witness_level": "definitional",
       "source_path": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean"
     },
     {
@@ -4500,7 +4500,7 @@
       "uncertainty": 0.01,
       "unit": "dimensionless (Uhlmann fidelity)",
       "theory_bound": "[0.8585, 1.0]",
-      "theory_bound_name": "Bravyi-Kitaev: F > 1 - 2 cos(3 pi / 14) approx 0.8585 for 15-to-1",
+      "theory_bound_name": "Bravyi-Kitaev: F > F_thr approx 0.8585 for 15-to-1 (error-rate threshold approx 0.1415)",
       "pass": true,
       "reference": "Ye et al., Nature 616, 56-60 (2023); Bravyi-Kitaev PRA 71, 022316 (2005)",
       "doi": "10.1038/s41586-023-05740-2",
@@ -4555,7 +4555,7 @@
       "sorry_free": true,
       "dashboard_id": "super_dense_coding_test",
       "phase": 10,
-      "witness_level": "stub",
+      "witness_level": "definitional",
       "source_path": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean"
     },
     {
@@ -4577,7 +4577,7 @@
       "sorry_free": true,
       "dashboard_id": "super_dense_coding_test",
       "phase": 10,
-      "witness_level": "stub",
+      "witness_level": "definitional",
       "source_path": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean"
     },
     {

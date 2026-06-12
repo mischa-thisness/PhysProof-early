@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-11T13:47:04.278411+00:00",
+  "generated": "2026-06-12T14:35:47.986265+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -43,7 +43,7 @@
     {
       "name": "bekenstein_bounds_finiteSpectrum",
       "file": "PhysProof/Physics/Quantum/BekensteinBound.lean",
-      "line": 295,
+      "line": 306,
       "unused": [
         "hR",
         "hE"
@@ -55,7 +55,7 @@
     {
       "name": "bekenstein_constrains_spectrum",
       "file": "PhysProof/Physics/Quantum/BekensteinBound.lean",
-      "line": 249,
+      "line": 260,
       "unused": [
         "hR",
         "hE"
@@ -67,7 +67,7 @@
     {
       "name": "exponential_decay_implies_spectral_gap",
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 947,
+      "line": 964,
       "unused": [
         "hxi",
         "hOmega"
@@ -75,30 +75,6 @@
       "total_hypotheses": 7,
       "confidence": "high",
       "proof_preview": "by"
-    },
-    {
-      "name": "ibp_affine_relu_sound",
-      "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 866,
-      "unused": [
-        "hbounds",
-        "hx"
-      ],
-      "total_hypotheses": 7,
-      "confidence": "high",
-      "proof_preview": "by               exact \u27e80, relu (\u2211 i, w i * x i + b), relu_nonneg _,     relu_nonneg _, le_refl _\u27e9"
-    },
-    {
-      "name": "wheeler_bit_not_hidden_variable",
-      "file": "PhysProof/Foundations/QuantumDarwinism/NonlocalRealism.lean",
-      "line": 115,
-      "unused": [
-        "qbs\u2081",
-        "qbs\u2082"
-      ],
-      "total_hypotheses": 2,
-      "confidence": "high",
-      "proof_preview": "bells_theorem h"
     },
     {
       "name": "AnalyticOrbit.summable_unitary_smul",
@@ -114,7 +90,7 @@
     {
       "name": "born_probability_consistent_with_QM",
       "file": "PhysProof/Foundations/Probability/BornRuleFromBits.lean",
-      "line": 289,
+      "line": 310,
       "unused": [
         "h\u03c6"
       ],
@@ -125,7 +101,7 @@
     {
       "name": "compactSelfAdjoint_spectralDecomp",
       "file": "PhysProof/Analysis/HilbertSchmidt.lean",
-      "line": 255,
+      "line": 285,
       "unused": [
         "hcompact"
       ],
@@ -136,7 +112,7 @@
     {
       "name": "cpt_translation_inner_product",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1687,
+      "line": 1690,
       "unused": [
         "hv"
       ],
@@ -156,6 +132,17 @@
       "proof_preview": "perm_invariant_is_constant sd.coefficients h_coeff_inv"
     },
     {
+      "name": "hilbertSchmidt_isCompact",
+      "file": "PhysProof/Analysis/HilbertSchmidt.lean",
+      "line": 235,
+      "unused": [
+        "hhs"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "high",
+      "proof_preview": "by                     sorry"
+    },
+    {
       "name": "killingForm_negative_definite",
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
       "line": 1312,
@@ -167,9 +154,20 @@
       "proof_preview": "by   intro X hX   unfold killingForm            have hskew : X.val.conjTranspose = -X.val := X.prop.1            have hX_eq : X.val = -X.val.conjTranspose := by"
     },
     {
+      "name": "logSobolev_implies_spectral_gap",
+      "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
+      "line": 1416,
+      "unused": [
+        "hvar"
+      ],
+      "total_hypotheses": 7,
+      "confidence": "high",
+      "proof_preview": "by                              sorry"
+    },
+    {
       "name": "mem_gaugeOrbit_iff",
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-      "line": 572,
+      "line": 575,
       "unused": [
         "\u03c9'"
       ],
@@ -180,24 +178,13 @@
     {
       "name": "neural_yangmills_gap_bound",
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 1209,
+      "line": 1233,
       "unused": [
         "h\u03b4"
       ],
       "total_hypotheses": 6,
       "confidence": "high",
       "proof_preview": "by   obtain \u27e8\u0394, hgap, _\u27e9 := h_continuum   exact \u27e8\u0394, hgap\u27e9"
-    },
-    {
-      "name": "past_hypothesis_is_entropy_minimum",
-      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/FineTuning.lean",
-      "line": 76,
-      "unused": [
-        "hpa"
-      ],
-      "total_hypotheses": 6,
-      "confidence": "high",
-      "proof_preview": "\u27e8SQB_zero_of_minimal C \u03b1 E t hdim, fun \u03b2 s h\u03b2 => SQB_nonneg C \u03b2 E s h\u03b2\u27e9"
     },
     {
       "name": "polyEvalBound_pointwise",
@@ -213,7 +200,7 @@
     {
       "name": "positiveSelfAdjoint_sqrtExists",
       "file": "PhysProof/Analysis/HilbertSchmidt.lean",
-      "line": 288,
+      "line": 322,
       "unused": [
         "hcompact"
       ],
@@ -224,7 +211,7 @@
     {
       "name": "spectralGenerator_extends",
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1332,
+      "line": 1336,
       "unused": [
         "hG"
       ],
@@ -246,7 +233,7 @@
     {
       "name": "yangMills_constant_on_orbit",
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-      "line": 543,
+      "line": 546,
       "unused": [
         "\u03c9'"
       ],
@@ -308,19 +295,6 @@
       "proof_preview": "by   have hcheck := phases14_c8c9_expected_verified   unfold phases14_c8c9_expected_check at hcheck   rw [List.all_eq_true] at hcheck   have hbyte0_mem : byte0."
     },
     {
-      "name": "redundancy_scales_linearly",
-      "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
-      "line": 295,
-      "unused": [
-        "h\u03b4",
-        "h\u03b41",
-        "h\u03b7_pos"
-      ],
-      "total_hypotheses": 9,
-      "confidence": "low",
-      "proof_preview": "by   have hN_pos : (0 : \u211d) < (N : \u211d) := Nat.cast_pos.mpr hN   have hN_ne : (N : \u211d) \u2260 0 := ne_of_gt hN_pos                  have huniv_threshold : fragmentMutual"
-    },
-    {
       "name": "Measurement.addValues_interval_contains",
       "file": "PhysProof/Validation/Measurement.lean",
       "line": 198,
@@ -347,7 +321,7 @@
     {
       "name": "bekensteinBound_pos",
       "file": "PhysProof/Physics/Quantum/BekensteinBound.lean",
-      "line": 188,
+      "line": 189,
       "unused": [
         "hR",
         "hE"
@@ -371,7 +345,7 @@
     {
       "name": "bfExecOne_preserves_noInput",
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean",
-      "line": 459,
+      "line": 460,
       "unused": [
         "p'",
         "s'"
@@ -427,6 +401,18 @@
       "total_hypotheses": 4,
       "confidence": "low",
       "proof_preview": "by      have h_approx := _cert.approx_bound x (Set.mem_univ x) 0      have h_lower : gap_fn x 0 \u2265 reluMLP _cert.W\u2081 _cert.b\u2081 _cert.W\u2082 _cert.b\u2082 x 0 - _cert.\u03b5 := b"
+    },
+    {
+      "name": "redundancy_scales_linearly",
+      "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
+      "line": 312,
+      "unused": [
+        "h\u03b4",
+        "h\u03b41"
+      ],
+      "total_hypotheses": 9,
+      "confidence": "low",
+      "proof_preview": "by   have hN_pos : (0 : \u211d) < (N : \u211d) := Nat.cast_pos.mpr hN         obtain \u27e8x, hx_def\u27e9 : \u2203 x : \u211d, x = (1 - \u03b4) * setup.system_entropy / \u03b7 :=     \u27e8_, rfl\u27e9   have "
     },
     {
       "name": "rt_subadditivity",
@@ -511,7 +497,7 @@
     {
       "name": "InformationMassGap.correlationBound_decreasing",
       "file": "PhysProof/Bridge/QuantumInfoBridge.lean",
-      "line": 194,
+      "line": 209,
       "unused": [
         "hr"
       ],
@@ -588,7 +574,7 @@
     {
       "name": "bfRun_succ_exec",
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean",
-      "line": 519,
+      "line": 520,
       "unused": [
         "s'"
       ],
@@ -852,7 +838,7 @@
     {
       "name": "generic_quantum_darwinism",
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
-      "line": 420,
+      "line": 479,
       "unused": [
         "hsys"
       ],
@@ -874,7 +860,7 @@
     {
       "name": "gramResolvent_pow_maps_to_domain",
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 819,
+      "line": 860,
       "unused": [
         "hn"
       ],
@@ -885,13 +871,24 @@
     {
       "name": "gravitonDispersion_le_one",
       "file": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
-      "line": 148,
+      "line": 150,
       "unused": [
         "hE"
       ],
       "total_hypotheses": 3,
       "confidence": "low",
       "proof_preview": "by   unfold gravitonDispersion   have hden : 0 < 2 * E ^ 2 := by positivity   have hfrac : 0 \u2264 m_g ^ 2 / (2 * E ^ 2) := div_nonneg (sq_nonneg m_g) (le_of_lt hde"
+    },
+    {
+      "name": "hasMassGap_of_dirichletFormLink",
+      "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
+      "line": 1368,
+      "unused": [
+        "h\u03b1"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "proof_preview": "\u27e8by linarith, hlink.1, hlink.2\u27e9"
     },
     {
       "name": "hille_yosida_reverse",
@@ -929,7 +926,7 @@
     {
       "name": "landauerBound_pos",
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 436,
+      "line": 452,
       "unused": [
         "hn"
       ],
@@ -1072,7 +1069,7 @@
     {
       "name": "petzRecoveryBound_antitone",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 1150,
+      "line": 1163,
       "unused": [
         "hm"
       ],
@@ -1193,7 +1190,7 @@
     {
       "name": "schwinger_two_point_decay",
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 256,
+      "line": 273,
       "unused": [
         "h\u0394"
       ],
@@ -1312,6 +1309,17 @@
       "proof_preview": "by   rw [uniformPLApprox_zero_eq]         have hMne : M \u2260 0 := ne_of_gt hM   have h_simp : M ^ 2 * (|x| / M) = M * |x| := by     field_simp   rw [h_simp]       "
     },
     {
+      "name": "weinbergAngle_at_GUT",
+      "file": "PhysProof/Physics/GUT/CouplingUnification.lean",
+      "line": 269,
+      "unused": [
+        "h\u03b1"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "proof_preview": "by   have hden : (5 : \u211d) * \u03b1_inv + 3 * \u03b1_inv \u2260 0 := by positivity   unfold weinbergAngle_running   rw [div_eq_div_iff hden (by norm_num : (8 : \u211d) \u2260 0)]   ring  "
+    },
+    {
       "name": "wilsonAction_trivialConfig",
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
       "line": 441,
@@ -1335,10 +1343,10 @@
     }
   ],
   "stats": {
-    "total_findings": 118,
-    "findings_with_3plus": 8,
-    "high_confidence": 22,
-    "low_confidence": 96,
+    "total_findings": 119,
+    "findings_with_3plus": 7,
+    "high_confidence": 21,
+    "low_confidence": 98,
     "high_confidence_3plus": 3
   }
 }

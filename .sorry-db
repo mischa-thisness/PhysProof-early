@@ -1,9 +1,9 @@
 {
-  "generated": "2026-06-12T08:20:24.040152",
+  "generated": "2026-06-12T08:35:19.137273",
   "stats": {
     "total": 23,
     "total_sorry_tokens": 23,
-    "done": 808,
+    "done": 809,
     "vacuous": 1,
     "ready": 15,
     "blocked": 0,
@@ -60,9 +60,9 @@
       },
       "8": {
         "open": 0,
-        "done": 30,
+        "done": 31,
         "open_tokens": 0,
-        "done_tokens": 30
+        "done_tokens": 31
       },
       "9": {
         "open": 1,
@@ -270,7 +270,7 @@
       "strategy": "Construct B via Tr(ad X . ad Y), prove negative definiteness",
       "tags": [],
       "universe_polymorphism": [],
-      "proof_kind": "genuine"
+      "proof_kind": "axiom_discharged"
     },
     {
       "attempt_history": [
@@ -1013,7 +1013,7 @@
         "mathlib-blocker"
       ],
       "universe_polymorphism": [],
-      "proof_kind": "genuine"
+      "proof_kind": "axiom_discharged"
     },
     {
       "attempts": 0,
@@ -1144,7 +1144,7 @@
         "mathlib-blocker"
       ],
       "universe_polymorphism": [],
-      "proof_kind": "genuine"
+      "proof_kind": "axiom_discharged"
     },
     {
       "attempt_history": [
@@ -1825,7 +1825,7 @@
       "strategy": "Use the Lie group-Lie algebra correspondence. For representations, apply Schur's Lemma and Weyl's character formula.",
       "tags": [],
       "universe_polymorphism": [],
-      "proof_kind": "genuine"
+      "proof_kind": "axiom_discharged"
     },
     {
       "attempts": 0,
@@ -2816,7 +2816,7 @@
       ],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "genuine"
+      "proof_kind": "axiom_discharged"
     },
     {
       "attempt_history": [
@@ -2899,7 +2899,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "genuine"
+      "proof_kind": "axiom_discharged"
     },
     {
       "attempt_history": [
@@ -3980,7 +3980,8 @@
           "strategy": "7 lines. Fintype ONB \u2192 finite-dim \u2192 LocallyCompact \u2192 compact operator",
           "timestamp": "2026-03-21T00:00:00"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "attempts": 0,
@@ -4554,7 +4555,8 @@
           "strategy": "DirichletFormLink bridge",
           "timestamp": "2026-04-04T00:00:00"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -4669,7 +4671,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "genuine"
+      "proof_kind": "axiom_discharged"
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
@@ -7786,7 +7788,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "genuine"
+      "proof_kind": "axiom_discharged"
     },
     {
       "attempts": 0,
@@ -8462,7 +8464,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "genuine"
+      "proof_kind": "axiom_discharged"
     },
     {
       "attempts": 0,
@@ -13634,7 +13636,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "stuck"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
@@ -13670,7 +13673,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "stuck"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
@@ -13710,7 +13714,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "stuck"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
@@ -13750,7 +13755,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "stuck"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
@@ -13790,7 +13796,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "stuck"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -13826,7 +13833,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "stuck"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -13862,7 +13870,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "stuck"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
@@ -13898,7 +13907,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "stuck"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -13941,7 +13951,8 @@
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.534750"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -13984,7 +13995,8 @@
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.602770"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -14027,7 +14039,8 @@
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.667987"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -14070,7 +14083,8 @@
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.731016"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -14113,7 +14127,8 @@
           "reason": "The parent declaration is `axiom <name> (G classify) : Prop` \u2014 a Prop-valued schema with no body. The companion asks for `Nonempty (parent G classify)`, which requires a witness of an opaque Prop. Unprovable in a single session via tactical effort: no amount of `exact`/`apply`/`decide` cracks an opaque Prop. Closure requires either (a) restructuring the parent axiom from `Prop` to `Type` with a canonical inhabitant from the named in-house build target (`PhysProof/CategoryTheory/CechSetCohomology.lean` ~1200 LOC or `PhysProof/CategoryTheory/AlexandrovSheaf.lean` ~800 LOC per docs/YANG-MILLS-CONSTRUCTION.md \u00a71), or (b) adding a meta-axiom that discharges the Nonempty claim \u2014 the latter is axiom-discharge and defeats the purpose of the unconditional companion. Right path: in-house build queue. Named referent: CechSetCohomology.lean / AlexandrovSheaf.lean.",
           "timestamp": "2026-05-24T09:20:41.795359"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -14284,7 +14299,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -17824,7 +17840,8 @@
           "reason": "s605 briefing ranked this #1 'attackable'. Re-ran statement verification (read def Connection.lean:1471 + the 2 prior postmortems s573/s576): confirmed genuinely-blocked, NOT vacuous (constant-gamma antecedent is inhabitable, so softening=fraud), NOT provable-as-stated \u2014 pathVelocity_coords is Classical.choose-opaque for non-constant paths so is_horizontal is unreachable; the only vanishing lever (connectionForm_apply_zero) fires only on zero-coord velocity, and covers forces non-constant sigma for non-constant gamma. Did NOT re-attack: per Effort-Protocol scope, charter-layer fatigued blockers stay off the RED ladder (already well-invested, 2 postmortems). Named referent: charter Layer 7 manifold-valued Picard-Lindelof + flow extension over [0,1] + equivariant patching (~900 LOC). Redirected to build-queue #1 and landed diagOnBasis (abstract Hilbert-basis diagonal operator, bounded layer) instead. Next session: do not re-attempt until Layer 7 lands.",
           "timestamp": "2026-06-03T11:23:43.761900"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -20800,7 +20817,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -21115,6 +21133,45 @@
       "tags": [],
       "universe_polymorphism": [],
       "proof_kind": "genuine"
+    },
+    {
+      "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "line": 340,
+      "name": "theorem anomaly_cancels_spin10_spinor",
+      "kind": "theorem",
+      "decl_name": "anomaly_cancels_spin10_spinor",
+      "status": "done",
+      "difficulty": "hard",
+      "sorry_count": 0,
+      "description": "Named placeholder axiom for `Spin10SpinorAnomalyFreeHolds`. Registered in `PhysProof.Axioms.MathLibDebt.frontierResearchItems` (Level 4 physics-extended), alongside its GUT siblings `ElitzurTheoremHol",
+      "strategy": "",
+      "reference": "Georgi (1982) Ch. 29; Bilal arXiv:0802.0634 \u00a75",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "gut_georgi_glashow",
+        "representations",
+        "sm_gauge_group"
+      ],
+      "blocks": [
+        "grand_unification"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [
+        "axiom-discharged"
+      ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "placeholder axiom: Spin10SpinorAnomalyFreeHolds.placeholder",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "attempt_history": [],
+      "proof_kind": "axiom_discharged"
     },
     {
       "attempts": 0,
@@ -22506,7 +22563,7 @@
       "downgrade_strategy": "",
       "universe_polymorphism": [],
       "missing_typeclasses": [],
-      "known_elaborator_errors": "",
+      "known_elaborator_errors": "session 136: - The `cpt_preserves_mass_gap` tautology is now explicitly annotated \u2014 it's definitionally true by design, not a mathematical gap.",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
@@ -22519,7 +22576,8 @@
           "strategy": "(from journal)",
           "timestamp": "2026-04-03T00:00:00"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -23034,7 +23092,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "open"
     },
     {
       "attempts": 0,
@@ -24214,7 +24273,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
@@ -25419,7 +25479,8 @@
           "reason": "The existential admits gapBound := 1, latticeGap := fun _ => 1 trivially. The inline NOTE in the file explicitly REFUSES this constant-witness escape: 'the intent of the theorem is that the lattice gap derived from the physical Wilson action admits the bound, not that some arbitrary function does. Discharging with a constant function would re-introduce the same tautological character that the conditional-form variant exhibits.' Closure requires the genuine Wilson-action transfer-matrix construction (Balaban UV stability, ~1500 pages of analytical work; cluster expansion for infinite-volume gap control). Right path: in-house build queue. Named referent: Wilson-action transfer matrix module + Balaban UV stability + cluster expansion infrastructure (multi-session, charter Layer 11/14 per docs/YANG-MILLS-CONSTRUCTION.md).",
           "timestamp": "2026-05-24T09:20:41.923180"
         }
-      ]
+      ],
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -25487,9 +25548,9 @@
       "blocks": [
         "continuum"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-04-15T06:35:24.003615",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-06-12T08:35:17.378116",
+      "last_attempt_notes": "[partial] restate:reopen-gaming-witness-as-honest-sorry: audit s648: sorry-free closure used a gaming witness (BalabanStructuralPackage fields trivially-true Props); statement restated with load-bearing hypotheses and reopened as honest sorry \u2014 genuine Balaban UV-stability proof remains open",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -25499,7 +25560,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 648,
+          "strategy": "restate:reopen-gaming-witness-as-honest-sorry",
+          "result": "partial",
+          "reason": "audit s648: sorry-free closure used a gaming witness (BalabanStructuralPackage fields trivially-true Props); statement restated with load-bearing hypotheses and reopened as honest sorry \u2014 genuine Balaban UV-stability proof remains open",
+          "timestamp": "2026-06-12T08:35:17.378116"
+        }
+      ],
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
@@ -49354,5 +49425,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 0
+  }
 }

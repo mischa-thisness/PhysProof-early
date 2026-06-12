@@ -1,17 +1,37 @@
 {
-  "generated": "2026-06-11T07:47:08.945596",
+  "generated": "2026-06-12T08:35:52.796833",
   "stats": {
-    "total": 8,
+    "total": 15,
     "likely_bug": 0,
     "suspicious": 0,
-    "valid": 8,
+    "valid": 15,
     "duplicate_sets": 0
   },
   "results": [
     {
+      "name": "hilbertSchmidt_isCompact",
+      "file": "PhysProof/Analysis/HilbertSchmidt.lean",
+      "line": 235,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem hilbertSchmidt_isCompact (T : H \u2192L[\u2102] H) (hhs : IsHilbertSchmidt T) : IsCompactOperator T := by",
+      "goal_state": null
+    },
+    {
+      "name": "logSobolev_implies_spectral_gap",
+      "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
+      "line": 1416,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem logSobolev_implies_spectral_gap {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (Ham : UnboundedOperator H) (hsa : Ham.IsSelfAdjoint) (E : SpectralMeasure Ham hsa) (\u03b1 : \u211d) (hLSI : LogSobInequality H \u03b1) (Omega : H) (_hOmega : Ham.IsGroundState Omega) -- Nontriviality: excited states exist at or above \u03b1/2 (cf. the same -- hypothesis in `exponential_decay_implies_spectral_gap`). (hexcited : E.pvm.proj (Set.Ici (\u03b1 / 2)) \u2260 OrthogonalProjection.zero) -- Rothaus lin",
+      "goal_state": null
+    },
+    {
       "name": "H0_global_sections_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 169,
+      "line": 172,
       "status": "open",
       "verdict": "VALID",
       "findings": [],
@@ -21,7 +41,7 @@
     {
       "name": "H1_cech_blocked_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 218,
+      "line": 216,
       "status": "open",
       "verdict": "VALID",
       "findings": [],
@@ -31,7 +51,7 @@
     {
       "name": "H2_cech_cornucopia_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 260,
+      "line": 251,
       "status": "open",
       "verdict": "VALID",
       "findings": [],
@@ -41,7 +61,7 @@
     {
       "name": "correspondence_falsifier_specified_to_H1_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 305,
+      "line": 300,
       "status": "open",
       "verdict": "VALID",
       "findings": [],
@@ -51,11 +71,21 @@
     {
       "name": "correspondence_falsifier_axiom_discharged_to_H2_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 346,
+      "line": 338,
       "status": "open",
       "verdict": "VALID",
       "findings": [],
       "extracted_signature": "theorem correspondence_falsifier_axiom_discharged_to_H2_unconditional (G : ModuleDAG) (classify : ClassifierRestriction) (h_axdis_nonempty : \u2203 m : Module, \u2203 thm : String \u00d7 ProofKind, thm \u2208 classify m \u2227 thm.2 = ProofKind.axiomDischarged) : Nonempty (correspondence_falsifier_axiom_discharged_to_H2 G classify h_axdis_nonempty) := by",
+      "goal_state": null
+    },
+    {
+      "name": "self_verification_chain",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 545,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem self_verification_chain -- Link 1: Lean4Lean's typeCheck is sound (h_sound : \u2200 (env : VEnv) (decl : VConstant) (fuel : Nat), typeCheck env decl fuel = .accepted \u2192 \u2203 u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u)) -- Link 2: The typechecker is BF-simulable (h_bf : \u2200 (env : VEnv) (decl : VConstant) (fuel : Nat), \u2203 (prog : List BFInstruction) (inp : List UInt8) (bfFuel : Nat) (output : List UInt8), bfRunOnInput prog inp bfFuel = some output) -- Link 3: BF computes spectral g",
       "goal_state": null
     },
     {
@@ -69,6 +99,26 @@
       "goal_state": null
     },
     {
+      "name": "BravaisLattice.reciprocalBasis_dual",
+      "file": "PhysProof/Physics/CondensedMatter/CrystalLattice.lean",
+      "line": 228,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem BravaisLattice.reciprocalBasis_dual {d : \u2115} (L : BravaisLattice d) (i j : Fin d) : @inner \u211d _ _ (L.reciprocalBasis i) (L.basis j) = 2 * Real.pi * (if i = j then 1 else 0) := by",
+      "goal_state": null
+    },
+    {
+      "name": "cpt_preserves_mass_gap",
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 1808,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem cpt_preserves_mass_gap {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (\u0394 : \u211d) (_hgap : qft.hasMassGap \u0394) (\u0398 : CPTOperator H) /- CPT intertwines translations (from cpt_implies_equal_masses); the load-bearing input of the pending spectral-commutation proof -/ (_h\u0398_intertwines : \u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun (qft.poincareRep (a",
+      "goal_state": null
+    },
+    {
       "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
       "line": 393,
@@ -79,6 +129,16 @@
       "goal_state": null
     },
     {
+      "name": "Wightman_massGap_implies_OS_massGap",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1904,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem Wightman_massGap_implies_OS_massGap {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (_qft : WightmanTheory FI H) (\u0394 : \u211d) (_h\u0394 : 0 < \u0394) (_hqft : _qft.hasMassGap \u0394) : \u2203 os : OSTheory, os.hasMassGap \u0394 := by",
+      "goal_state": null
+    },
+    {
       "name": "latticeGapSurvivesContinuumLimit_unconditional",
       "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
       "line": 156,
@@ -86,6 +146,16 @@
       "verdict": "VALID",
       "findings": [],
       "extracted_signature": "theorem latticeGapSurvivesContinuumLimit_unconditional (_G : Type*) [Group _G] [TopologicalSpace _G] [CompactSpace _G] : \u2203 (gapBound : \u211d), 0 < gapBound \u2227 \u2203 (latticeGap : \u211d \u2192 \u211d), (\u2200 (a : \u211d), 0 < a \u2192 gapBound \u2264 latticeGap a) \u2227 (\u2200 (a : \u211d), 0 < a \u2192 0 < latticeGap a) := by",
+      "goal_state": null
+    },
+    {
+      "name": "uv_stability",
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "line": 383,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem uv_stability (N : \u2115) (_hN : 2 \u2264 N) (_bsp : BalabanStructuralPackage 4 N) : \u2203 (g\u2080 : \u211d), 0 < g\u2080 \u2227 \u2200 (g : \u211d), 0 < g \u2192 g < g\u2080 \u2192 \u2203 (rg_steps : \u2115 \u2192 RGStep 4), (rg_steps 0).coupling_in = g \u2227 (\u2200 k, (rg_steps (k + 1)).coupling_in = (rg_steps k).coupling_out) \u2227 \u2200 k, (rg_steps k).coupling_out < (rg_steps k).coupling_in := by",
       "goal_state": null
     }
   ],

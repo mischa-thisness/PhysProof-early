@@ -1,14 +1,27 @@
 {
-  "generated": "2026-06-11T07:46:42.569637",
+  "generated": "2026-06-12T08:35:18.024470",
   "stats": {
-    "sorry_definitions": 0,
-    "total_downstream_poisoned": 0,
+    "sorry_definitions": 1,
+    "total_downstream_poisoned": 1,
     "critical": 0,
     "high": 0,
-    "medium": 0,
+    "medium": 1,
     "low": 0
   },
-  "chains": [],
+  "chains": [
+    {
+      "name": "verdictByte",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 493,
+      "kind": "def",
+      "direct_users": 1,
+      "downstream_poisoned": 1,
+      "severity": "medium",
+      "direct_user_names": [
+        "self_verification_chain"
+      ]
+    }
+  ],
   "milestones": [
     {
       "milestone": "yang_mills_existence_and_mass_gap",

@@ -1,13 +1,13 @@
 {
-  "generated": "2026-06-11T13:47:06.154273+00:00",
-  "raw_headline_done": 814,
-  "trust_weighted_done": 761.3,
-  "trust_ratio": 0.9353,
+  "generated": "2026-06-12T14:35:50.071327+00:00",
+  "raw_headline_done": 809,
+  "trust_weighted_done": 749.5,
+  "trust_ratio": 0.9265,
   "per_bucket": {
     "genuine": {
-      "count": 726,
+      "count": 711,
       "weight": 1.0,
-      "contribution": 726.0
+      "contribution": 711.0
     },
     "specified": {
       "count": 20,
@@ -20,35 +20,35 @@
       "contribution": 0.0
     },
     "axiom_discharged": {
-      "count": 67,
+      "count": 77,
       "by_level": {
-        "-1": {
-          "count": 10,
-          "weight": 0.4,
-          "contribution": 4.0,
-          "level_name": "Unknown (defaulted to L4)"
-        },
         "2": {
-          "count": 6,
+          "count": 7,
           "weight": 0.85,
-          "contribution": 5.1,
+          "contribution": 5.95,
           "level_name": "Mathlib Debt"
         },
         "3": {
-          "count": 1,
+          "count": 2,
           "weight": 0.6,
-          "contribution": 0.6,
+          "contribution": 1.2,
           "level_name": "Physics Standard"
         },
         "4": {
-          "count": 49,
+          "count": 63,
           "weight": 0.4,
-          "contribution": 19.6,
+          "contribution": 25.2,
           "level_name": "Physics Extended"
+        },
+        "5": {
+          "count": 1,
+          "weight": 0.15,
+          "contribution": 0.15,
+          "level_name": "Placeholder"
         }
       },
-      "total_contribution": 29.3,
-      "discharge_findings_total": 66
+      "total_contribution": 32.5,
+      "discharge_findings_total": 73
     }
   },
   "weights_used": {
@@ -65,48 +65,7 @@
       "5": 0.15
     }
   },
-  "unknown_axioms_for_discharge": [
-    {
-      "theorem": "simply_connected",
-      "axiom": "su_n_simply_connected_axiom"
-    },
-    {
-      "theorem": "cameron_martin_withDensity",
-      "axiom": "cameron_martin_withDensity_axiom"
-    },
-    {
-      "theorem": "integralBounded_indicatorBdd_tendsto",
-      "axiom": "integralBounded_indicatorBdd_tendsto_axiom"
-    },
-    {
-      "theorem": "spectral_theorem",
-      "axiom": "spectral_theorem_axiom"
-    },
-    {
-      "theorem": "bisectLimit_is_eigenvalue",
-      "axiom": "bisectLimit_is_eigenvalue_axiom"
-    },
-    {
-      "theorem": "bisectNth_converges_to_ith",
-      "axiom": "bisectNth_converges_to_ith_axiom"
-    },
-    {
-      "theorem": "gribov_no_global_gauge",
-      "axiom": "gribov_no_global_gauge_axiom"
-    },
-    {
-      "theorem": "baez_huerta_commutative",
-      "axiom": "baez_huerta_commutative_axiom"
-    },
-    {
-      "theorem": "creation_adjoint",
-      "axiom": "creation_adjoint_axiom"
-    },
-    {
-      "theorem": "finite_lattice_gap_decidable",
-      "axiom": "finite_lattice_gap_decidable_axiom"
-    }
-  ],
-  "unknown_axioms_count": 10,
+  "unknown_axioms_for_discharge": [],
+  "unknown_axioms_count": 0,
   "methodology": "Weights are applied per-bucket using `.proof-kind-summary.json` for genuine/specified/vacuous and per-axiom-level using `.axiom-stratification.json` for axiom-discharged. The total is the sum of contributions: count \u00d7 weight per bucket. The trust ratio is trust_weighted_done / raw_headline_done \u2014 a value below 1 indicates the kernel-honest count overstates trust because some 'done' entries lean on placeholder or extended physics axioms whose epistemological status is weaker than a Mathlib lemma."
 }

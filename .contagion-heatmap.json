@@ -1,6 +1,26 @@
 {
   "nodes": [
     {
+      "id": "BravaisLattice.reciprocalBasis_dual",
+      "file": "PhysProof/Physics/CondensedMatter/CrystalLattice.lean",
+      "heat": 0.34,
+      "score": 18,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "hilbertSchmidt_isCompact",
+      "file": "PhysProof/Analysis/HilbertSchmidt.lean",
+      "heat": 0.295,
+      "score": 9,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
       "id": "haagKastler_is_lcqft_on_minkowski_unconditional",
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
       "heat": 0.29,
@@ -11,10 +31,40 @@
       "poisons": []
     },
     {
+      "id": "Wightman_massGap_implies_OS_massGap",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "heat": 0.275,
+      "score": 5,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
       "id": "horizontalLift_exists_unconditional",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
       "heat": 0.26,
       "score": 2,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "cpt_preserves_mass_gap",
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "heat": 0.245,
+      "score": -1,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "uv_stability",
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "heat": 0.23,
+      "score": -4,
       "is_frontier": false,
       "cascade": 0,
       "poisoned_by": [],
@@ -159,7 +209,29 @@
       "cascade": 0,
       "poisoned_by": [],
       "poisons": []
+    },
+    {
+      "id": "logSobolev_implies_spectral_gap",
+      "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
+      "heat": 0.17,
+      "score": -16,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [],
+      "poisons": []
+    },
+    {
+      "id": "self_verification_chain",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "heat": 0.11,
+      "score": -28,
+      "is_frontier": false,
+      "cascade": 0,
+      "poisoned_by": [
+        "verdictByte"
+      ],
+      "poisons": []
     }
   ],
-  "generated": "2026-06-11T07:46:44.733301"
+  "generated": "2026-06-12T08:35:20.157124"
 }

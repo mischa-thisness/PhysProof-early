@@ -1,8 +1,48 @@
 {
-  "generated": "2026-06-11T07:46:44.732689",
-  "total_scored": 16,
+  "generated": "2026-06-12T08:35:20.156395",
+  "total_scored": 23,
   "frontier_count": 0,
   "targets": [
+    {
+      "name": "BravaisLattice.reciprocalBasis_dual",
+      "file": "PhysProof/Physics/CondensedMatter/CrystalLattice.lean",
+      "line": 228,
+      "kind": "theorem",
+      "difficulty": "unknown",
+      "score": 18,
+      "components": {
+        "base": 18,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 0,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "UNKNOWN"
+    },
+    {
+      "name": "hilbertSchmidt_isCompact",
+      "file": "PhysProof/Analysis/HilbertSchmidt.lean",
+      "line": 235,
+      "kind": "theorem",
+      "difficulty": "medium",
+      "score": 9,
+      "components": {
+        "base": 9,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 0,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "UNKNOWN"
+    },
     {
       "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
@@ -12,6 +52,26 @@
       "score": 8,
       "components": {
         "base": 8,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 0,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "UNKNOWN"
+    },
+    {
+      "name": "Wightman_massGap_implies_OS_massGap",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1904,
+      "kind": "theorem",
+      "difficulty": "hard",
+      "score": 5,
+      "components": {
+        "base": 5,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -44,9 +104,49 @@
       "triage_verdict": "FATIGUED"
     },
     {
+      "name": "cpt_preserves_mass_gap",
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 1808,
+      "kind": "theorem",
+      "difficulty": "medium",
+      "score": -1,
+      "components": {
+        "base": -1,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 0,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "UNKNOWN"
+    },
+    {
+      "name": "uv_stability",
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "line": 383,
+      "kind": "theorem",
+      "difficulty": "unknown",
+      "score": -4,
+      "components": {
+        "base": -4,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 0,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "UNKNOWN"
+    },
+    {
       "name": "H0_global_sections_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 169,
+      "line": 172,
       "kind": "theorem",
       "difficulty": "trivial",
       "score": -5,
@@ -66,7 +166,7 @@
     {
       "name": "H1_cech_blocked_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 218,
+      "line": 216,
       "kind": "theorem",
       "difficulty": "trivial",
       "score": -5,
@@ -86,7 +186,7 @@
     {
       "name": "correspondence_falsifier_specified_to_H1_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 305,
+      "line": 300,
       "kind": "theorem",
       "difficulty": "trivial",
       "score": -5,
@@ -126,7 +226,7 @@
     {
       "name": "first_person_voice_tension",
       "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
-      "line": 389,
+      "line": 414,
       "kind": "theorem",
       "difficulty": "permanent",
       "score": -12,
@@ -146,7 +246,7 @@
     {
       "name": "structural_weightiness_gap",
       "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
-      "line": 419,
+      "line": 456,
       "kind": "theorem",
       "difficulty": "permanent",
       "score": -12,
@@ -166,7 +266,7 @@
     {
       "name": "compression_is_not_understanding",
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 344,
+      "line": 371,
       "kind": "theorem",
       "difficulty": "permanent",
       "score": -12,
@@ -186,7 +286,7 @@
     {
       "name": "optimal_compressor_unrealizable",
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 365,
+      "line": 407,
       "kind": "theorem",
       "difficulty": "permanent",
       "score": -12,
@@ -206,7 +306,7 @@
     {
       "name": "loss_minimization_is_not_agency",
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 384,
+      "line": 441,
       "kind": "theorem",
       "difficulty": "permanent",
       "score": -12,
@@ -226,7 +326,7 @@
     {
       "name": "is_implies_ought_gap",
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
-      "line": 96,
+      "line": 122,
       "kind": "theorem",
       "difficulty": "permanent",
       "score": -12,
@@ -246,7 +346,7 @@
     {
       "name": "predicate_extension_gap",
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
-      "line": 127,
+      "line": 166,
       "kind": "theorem",
       "difficulty": "permanent",
       "score": -12,
@@ -266,7 +366,7 @@
     {
       "name": "vagueness_ontological_gap",
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
-      "line": 158,
+      "line": 216,
       "kind": "theorem",
       "difficulty": "permanent",
       "score": -12,
@@ -286,7 +386,7 @@
     {
       "name": "H2_cech_cornucopia_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 260,
+      "line": 251,
       "kind": "theorem",
       "difficulty": "unknown",
       "score": -14,
@@ -306,7 +406,7 @@
     {
       "name": "correspondence_falsifier_axiom_discharged_to_H2_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 346,
+      "line": 338,
       "kind": "theorem",
       "difficulty": "unknown",
       "score": -14,
@@ -322,6 +422,46 @@
       "cascade_count": 0,
       "sketch_pct": 0,
       "triage_verdict": "UNKNOWN"
+    },
+    {
+      "name": "logSobolev_implies_spectral_gap",
+      "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
+      "line": 1416,
+      "kind": "theorem",
+      "difficulty": "medium",
+      "score": -16,
+      "components": {
+        "base": 9,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": -25,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "SUSPICIOUS"
+    },
+    {
+      "name": "self_verification_chain",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 545,
+      "kind": "theorem",
+      "difficulty": "trivial",
+      "score": -28,
+      "components": {
+        "base": 7,
+        "contagion_frontier": 0,
+        "poison_penalty": -20,
+        "sketch_progress": 0,
+        "triage_adjustment": -15,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "POISONED"
     }
   ]
 }

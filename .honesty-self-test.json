@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-11T13:47:05.422940+00:00",
+  "generated": "2026-06-12T14:35:49.338284+00:00",
   "corpus_dir": "tests/honesty-fraud-corpus",
   "detectors_total": 5,
   "detectors_passed": 5,
@@ -11,7 +11,9 @@
       "script": "detect-conditional-form.py",
       "expected_positive": [
         "fraud_qft_existence",
-        "fraud_four_tuple_existence"
+        "fraud_four_tuple_existence",
+        "fraud_private_conditional",
+        "fraud_lemma_conditional"
       ],
       "expected_negative": [
         "clean_constant_witness",
@@ -20,7 +22,7 @@
       "missing_positive": [],
       "false_positive": [],
       "passed": true,
-      "flagged_count": 2
+      "flagged_count": 4
     },
     {
       "detector": "axiom-discharge",
@@ -29,7 +31,8 @@
         "fraud_term_mode",
         "fraud_term_with_args",
         "fraud_tactic_exact",
-        "fraud_tactic_apply"
+        "fraud_tactic_apply",
+        "fraud_private_discharge"
       ],
       "expected_negative": [
         "clean_decide",
@@ -38,7 +41,7 @@
       "missing_positive": [],
       "false_positive": [],
       "passed": true,
-      "flagged_count": 4
+      "flagged_count": 5
     },
     {
       "detector": "exfalso-vacuous",
@@ -46,7 +49,8 @@
       "expected_positive": [
         "fraud_exfalso_high",
         "fraud_exfalso_low",
-        "fraud_absurd_entry"
+        "fraud_absurd_entry",
+        "fraud_private_exfalso"
       ],
       "expected_negative": [
         "clean_direct_proof",
@@ -55,7 +59,7 @@
       "missing_positive": [],
       "false_positive": [],
       "passed": true,
-      "flagged_count": 3
+      "flagged_count": 4
     },
     {
       "detector": "vacuous",
@@ -64,7 +68,9 @@
         "fraud_conclusion_true",
         "fraud_exists_true",
         "fraud_exists_unique_true",
-        "vacuous_field"
+        "vacuous_field",
+        "fraud_private_conclusion_true",
+        "fraud_attr_exists_true"
       ],
       "expected_negative": [
         "clean_real_exists",
@@ -73,7 +79,7 @@
       "missing_positive": [],
       "false_positive": [],
       "passed": true,
-      "flagged_count": 5
+      "flagged_count": 7
     },
     {
       "detector": "unused-hypothesis",

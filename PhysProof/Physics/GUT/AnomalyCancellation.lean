@@ -121,6 +121,7 @@ import PhysProof.Physics.GUT.StandardModelGroup
 import PhysProof.Physics.GUT.GeorgiGlashow
 import PhysProof.Algebra.LieGroup.Representations
 import PhysProof.Linter
+import Mathlib.Util.AssertNoSorry
 
 noncomputable section
 
@@ -361,3 +362,10 @@ theorem three_gen_fermion_count : 3 * 16 = 48 := by norm_num
 #check anomaly_cancels_spin10_spinor
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry anomaly_cancels_spin10_spinor
+end PhysProof
+-- ============================================================

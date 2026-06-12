@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-11T07:46:44.357732",
+  "generated": "2026-06-12T08:35:19.776118",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -20641,6 +20641,95 @@
       "session": 647,
       "heading": "What worked",
       "sorry_refs": []
+    },
+    {
+      "description": "Bucketing 227 findings into 24 file-disjoint agent scopes meant zero same-file collisions among direct editors; the only conflicts were the 4 cross-bucket files flagged in advance (`BekensteinBound.le",
+      "session": 648,
+      "heading": "What worked",
+      "sorry_refs": [
+        "BekensteinBound.lean",
+        "GrandUnification.lean",
+        "MathLibDebt.lean",
+        "DigitalPhysicsBootstrap.lean"
+      ]
+    },
+    {
+      "description": "Forbidding `lake` in worktrees and running one central `scripts/lake-build.sh` afterwards converted a 24-agent build stampede risk into exactly one flock-serialized verification pass.",
+      "session": 648,
+      "heading": "What worked",
+      "sorry_refs": [
+        "lake",
+        "scripts/lake-build.sh"
+      ]
+    },
+    {
+      "description": "Harvesting dead agents' worktree diffs as salvage patches preserved ~3,400 lines of statement surgery across two rate-limit wipeouts without ever trusting an unverified partial edit.",
+      "session": 648,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "The new `--gate` fail-closed semantics were validated the cheap way: bogus root \u2192 exit 2, fraud corpus \u2192 exit 1, default invocations unchanged for every caller in `Makefile` and the session scripts.",
+      "session": 648,
+      "heading": "What worked",
+      "sorry_refs": [
+        "--gate",
+        "Makefile"
+      ]
+    },
+    {
+      "description": "**Worktree statement-surgery scales, builds don't.** 15 Lean agents in",
+      "session": 648,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**OrthonormalBasis is Fintype-only in Mathlib.** The infinite-dimensional",
+      "session": 648,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Salvage-patch resumption.** When a rate-limit kills a fix wave mid-flight,",
+      "session": 648,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Cross-bucket file ownership.** When two buckets must touch one file, the",
+      "session": 648,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "A `private axiom` is invisible to a `^axiom` census but fully load-bearing in `#print axioms` \u2014 the most dangerous declaration form in the repo until `scripts/_lean_decl_re.py`.",
+      "session": 648,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "private axiom",
+        "^axiom",
+        "#print axioms",
+        "scripts/_lean_decl_re.py"
+      ]
+    },
+    {
+      "description": "An opaque `Prop` + named axiom (`Spin10SpinorAnomalyFreeHolds.placeholder`) is strictly more honest than a true-by-construction table equality: the kernel now shows the debt instead of silently certif",
+      "session": 648,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "Prop",
+        "Spin10SpinorAnomalyFreeHolds.placeholder"
+      ]
+    },
+    {
+      "description": "Statement-level vacuity hides in conclusion types, not proof bodies: `\u2203 r : \u211d, e.measured = r` is provable by `\u27e8e.measured, rfl\u27e9` no matter how solemn the docstring, and `FinDist (Fin 1)` being a subs",
+      "session": 648,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "\u2203 r : \u211d, e.measured = r",
+        "\u27e8e.measured, rfl\u27e9",
+        "FinDist (Fin 1)"
+      ]
     }
   ],
   "successful_strategies": [
@@ -23098,6 +23187,76 @@
       "type": "discovery",
       "context": "awareness_capstone",
       "description": "Fleet audit of all 6 Interesting Papers: 65 verified findings. The drift is one-directional \u2014 the Lean got STRONGER (axioms retired s314/s340, sorrys closed) while published surfaces still tell the weaker pre-s340 story. Now fixing @dashboard metadata that has advertised a nonexistent open sorry sin"
+    },
+    {
+      "type": "discovery",
+      "context": "massGap_implies_clustering_implies_recovery",
+      "description": "Audit confirmed: the 'mass gap -> clustering -> recovery' chain theorem was x<=x by definition (petzRecoveryBound IS C*exp(-2mr)), closed by change+le_refl with all three physics hypotheses underscored. Restating so the clustering hypothesis is load-bearing: C*eta(r)^2 <= petzRecoveryBound m C r."
+    },
+    {
+      "type": "strategy",
+      "context": "uv_stability",
+      "description": "Audit fix: BalabanStructuralPackage fields were bare positive-real existentials \u2014 the whole 'conditional but honest' package was constructible as \u27e81,one_pos\u27e9-triples. Restated all three as opaque Props per the WickTwoPointCompatible idiom; next, uv_stability itself reopens as sorry per the LatticeLi"
+    },
+    {
+      "type": "discovery",
+      "context": "cpt_preserves_mass_gap",
+      "description": "Audit finding 37 confirmed: the theorem named 'CPT preserves mass gap' proved only domain+norm preservation (hypothesis application + structure lemma), with the gap, vacuum, and intertwining hypotheses all unused. Strengthened the conclusion to the actual spectral-window claim E([Delta,Delta+eps]) T"
+    },
+    {
+      "type": "discovery",
+      "context": "honest_gaps",
+      "description": "Audit s646 confirmed: all three HonestGaps 'permanent admission' Props are provable (vagueness closes by rfl-witness; predicate_extension provably forced uniqueness \u2014 the OPPOSITE of the documented Williamson reading). Fixing: restate Williamson to borderline-underdetermination, disclose degenerate "
+    },
+    {
+      "type": "discovery",
+      "context": "HasKleeneFixedPoint",
+      "description": "s646 audit confirmed: HasKleeneFixedPoint quantified over ALL operators F, but SRT needs computable F \u2014 classically the unrestricted predicate forces a behaviourally code-constant interpreter. Fix: in-system ComputedByCode hypothesis (\u2203 cF, interp cF c = F c), making the Nat.Partrec.Code.fixed_point"
+    },
+    {
+      "type": "discovery",
+      "context": "CouplingUnification",
+      "description": "Audit confirmed: weinbergAngle_running encoded (3/8)*(alpha2_inv/alpha1_inv) which gives 0.188 at M_Z, not the docstring's 0.231 \u2014 correct form 3*a2inv/(5*a1inv+3*a2inv) hits 0.2314; the 3/8 GUT value was baked into a prefactor, now derived"
+    },
+    {
+      "type": "strategy",
+      "context": "MassGapAsImpossibility",
+      "description": "Audit fix: rebuilding the HasMassGap->constructor bridge over a genuine spectralSupport (read off the PVM) instead of the Delta-defined spectralEnergies, so the gap hypothesis finally does work"
+    },
+    {
+      "type": "discovery",
+      "context": "maxwell",
+      "description": "s646 audit confirmed: isMaxwellSolution summed plain lower-index derivatives with no metric contraction \u2014 the Euclidean analogue, not Maxwell. Inserting eta=diag(-1,1,1,1) as explicit contraction d^mu F_{nu mu} = J_nu and re-deriving the 3+1 split."
+    },
+    {
+      "type": "strategy",
+      "context": "digital_physics_bootstrap",
+      "description": "P->Q->Q identity reopened honestly: conclusion now carries the gap-iff-output biconditional, making the It-from-Bit hypothesis load-bearing instead of decorative"
+    },
+    {
+      "type": "discovery",
+      "context": "spectral_gap_is_compressible",
+      "description": "The vacuous 'answer is true or false' bridge restates cleanly as a REAL bound: K_bits U [hasGap spec] <= max(K[true],K[false]) -- one constant for every spectrum, which is exactly what 'compresses to 1 bit' meant"
+    },
+    {
+      "type": "discovery",
+      "context": "HasKleeneFixedPoint",
+      "description": "s646 audit fix landed: HasKleeneFixedPoint now quantifies only over ComputedByCode operators \u2014 the unrestricted version was classically FALSE for any interpreter with two behaviourally distinct codes (F c := if B c = B c0 then c1 else c0 has no fixed point), so the documented Nat.Partrec.Code.fixed_"
+    },
+    {
+      "type": "discovery",
+      "context": "LandauerTest",
+      "description": "Audit-confirmed: Berut 2012 was encoded 0.71 'kT ln 2' but the paper's slowest-cycle heat is 0.71 kT = 1.02 kT ln 2 \u2014 the value sat 5-sigma BELOW the bound the file validates; re-encoding + tightening theory_bound [0,2]->[0.93,2]"
+    },
+    {
+      "type": "strategy",
+      "context": "GravitationalWaveTest",
+      "description": "GW150914 'mass-energy conservation' theorem proved only one corner (M1_lo+M2_lo <= M_f_hi, no E_rad) \u2014 satisfied even by a final hole HEAVIER than the pair; restated as both interval corners including E_rad + the central-value mass deficit 62.2 < 65"
+    },
+    {
+      "type": "discovery",
+      "context": "NeuralVerification",
+      "description": "Build break root-cause: this Mathlib pins add_le_add_right to the c+a<=c+b convention and renamed le_or_lt to le_or_gt \u2014 the worktree fix agents (no lake access) couldn't see either; add_le_add h le_rfl sidesteps the convention entirely"
     }
   ],
   "effectiveness": [
@@ -27543,10 +27702,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2894,
+    "journal_insights": 2905,
     "successful_attempts": 306,
     "failed_attempts": 37,
-    "activity_events": 10,
+    "activity_events": 24,
     "effectiveness_scored": 295
   },
   "by_module": {

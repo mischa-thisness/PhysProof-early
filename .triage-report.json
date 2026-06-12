@@ -1,11 +1,31 @@
 {
-  "generated": "2026-06-11T07:46:44.417367",
-  "total_triaged": 16,
+  "generated": "2026-06-12T08:35:19.835875",
+  "total_triaged": 23,
   "verdicts": {
+    "POISONED": 1,
     "FATIGUED": 1,
-    "UNKNOWN": 15
+    "SUSPICIOUS": 1,
+    "UNKNOWN": 20
   },
   "results": [
+    {
+      "name": "self_verification_chain",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 545,
+      "status": "open",
+      "difficulty": "trivial",
+      "attempts": 0,
+      "verdict": "POISONED",
+      "findings": [
+        {
+          "check": "contagion",
+          "verdict": "POISONED",
+          "reason": "Transitively poisoned by sorry'd def 'verdictByte' (medium severity)"
+        }
+      ],
+      "good_patterns": [],
+      "blocks_count": 1
+    },
     {
       "name": "horizontalLift_exists_unconditional",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
@@ -25,6 +45,56 @@
       "blocks_count": 3
     },
     {
+      "name": "logSobolev_implies_spectral_gap",
+      "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
+      "line": 1416,
+      "status": "open",
+      "difficulty": "medium",
+      "attempts": 1,
+      "verdict": "SUSPICIOUS",
+      "findings": [
+        {
+          "check": "false_pattern",
+          "verdict": "SUSPICIOUS",
+          "reason": "Unbounded operator theorem may need domain condition"
+        }
+      ],
+      "good_patterns": [
+        "has self-adjoint condition",
+        "has boundedness condition",
+        "has completeness condition"
+      ],
+      "blocks_count": 2
+    },
+    {
+      "name": "BravaisLattice.reciprocalBasis_dual",
+      "file": "PhysProof/Physics/CondensedMatter/CrystalLattice.lean",
+      "line": 228,
+      "status": "open",
+      "difficulty": "unknown",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has boundedness condition"
+      ],
+      "blocks_count": 3
+    },
+    {
+      "name": "hilbertSchmidt_isCompact",
+      "file": "PhysProof/Analysis/HilbertSchmidt.lean",
+      "line": 235,
+      "status": "open",
+      "difficulty": "medium",
+      "attempts": 1,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has boundedness condition"
+      ],
+      "blocks_count": 2
+    },
+    {
       "name": "haagKastler_is_lcqft_on_minkowski_unconditional",
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
       "line": 393,
@@ -35,6 +105,34 @@
       "findings": [],
       "good_patterns": [],
       "blocks_count": 2
+    },
+    {
+      "name": "Wightman_massGap_implies_OS_massGap",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1904,
+      "status": "open",
+      "difficulty": "hard",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has completeness condition"
+      ],
+      "blocks_count": 2
+    },
+    {
+      "name": "cpt_preserves_mass_gap",
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 1808,
+      "status": "open",
+      "difficulty": "medium",
+      "attempts": 1,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [
+        "has completeness condition"
+      ],
+      "blocks_count": 1
     },
     {
       "name": "latticeGapSurvivesContinuumLimit_unconditional",
@@ -49,9 +147,21 @@
       "blocks_count": 1
     },
     {
+      "name": "uv_stability",
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "line": 383,
+      "status": "open",
+      "difficulty": "unknown",
+      "attempts": 1,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 1
+    },
+    {
       "name": "first_person_voice_tension",
       "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
-      "line": 389,
+      "line": 414,
       "status": "stuck",
       "difficulty": "permanent",
       "attempts": 0,
@@ -63,7 +173,7 @@
     {
       "name": "structural_weightiness_gap",
       "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
-      "line": 419,
+      "line": 456,
       "status": "stuck",
       "difficulty": "permanent",
       "attempts": 0,
@@ -75,7 +185,7 @@
     {
       "name": "compression_is_not_understanding",
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 344,
+      "line": 371,
       "status": "stuck",
       "difficulty": "permanent",
       "attempts": 0,
@@ -87,7 +197,7 @@
     {
       "name": "optimal_compressor_unrealizable",
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 365,
+      "line": 407,
       "status": "stuck",
       "difficulty": "permanent",
       "attempts": 0,
@@ -99,7 +209,7 @@
     {
       "name": "loss_minimization_is_not_agency",
       "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
-      "line": 384,
+      "line": 441,
       "status": "stuck",
       "difficulty": "permanent",
       "attempts": 0,
@@ -111,7 +221,7 @@
     {
       "name": "is_implies_ought_gap",
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
-      "line": 96,
+      "line": 122,
       "status": "stuck",
       "difficulty": "permanent",
       "attempts": 0,
@@ -123,7 +233,7 @@
     {
       "name": "predicate_extension_gap",
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
-      "line": 127,
+      "line": 166,
       "status": "stuck",
       "difficulty": "permanent",
       "attempts": 0,
@@ -135,7 +245,7 @@
     {
       "name": "vagueness_ontological_gap",
       "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
-      "line": 158,
+      "line": 216,
       "status": "stuck",
       "difficulty": "permanent",
       "attempts": 0,
@@ -147,7 +257,7 @@
     {
       "name": "H0_global_sections_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 169,
+      "line": 172,
       "status": "open",
       "difficulty": "trivial",
       "attempts": 1,
@@ -159,7 +269,7 @@
     {
       "name": "H1_cech_blocked_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 218,
+      "line": 216,
       "status": "open",
       "difficulty": "trivial",
       "attempts": 1,
@@ -171,7 +281,7 @@
     {
       "name": "H2_cech_cornucopia_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 260,
+      "line": 251,
       "status": "open",
       "difficulty": "unknown",
       "attempts": 1,
@@ -183,7 +293,7 @@
     {
       "name": "correspondence_falsifier_specified_to_H1_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 305,
+      "line": 300,
       "status": "open",
       "difficulty": "trivial",
       "attempts": 1,
@@ -195,7 +305,7 @@
     {
       "name": "correspondence_falsifier_axiom_discharged_to_H2_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-      "line": 346,
+      "line": 338,
       "status": "open",
       "difficulty": "unknown",
       "attempts": 1,

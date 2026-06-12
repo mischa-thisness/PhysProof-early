@@ -1,12 +1,12 @@
 {
-  "generated": "2026-06-11T13:47:06.122282+00:00",
+  "generated": "2026-06-12T14:35:50.040312+00:00",
   "stats": {
     "companions_total": 66,
     "by_classification": {
-      "axiom-shim": 27,
-      "smuggle-only": 9,
+      "axiom-shim": 29,
+      "smuggle-only": 8,
       "type-equivalent": 5,
-      "specification": 12,
+      "specification": 11,
       "no-conditional": 13
     },
     "orphan_specified_count": 1
@@ -65,7 +65,7 @@
       "unconditional": {
         "name": "H0_global_sections_unconditional",
         "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-        "line": 169,
+        "line": 172,
         "status": "open",
         "tags": [
           "honest-unconditional"
@@ -96,7 +96,7 @@
       "unconditional": {
         "name": "H1_cech_blocked_unconditional",
         "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-        "line": 218,
+        "line": 216,
         "status": "open",
         "tags": [
           "honest-unconditional"
@@ -127,7 +127,7 @@
       "unconditional": {
         "name": "H2_cech_cornucopia_unconditional",
         "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-        "line": 260,
+        "line": 251,
         "status": "open",
         "tags": [
           "honest-unconditional"
@@ -205,7 +205,7 @@
       "unconditional": {
         "name": "OS_massGap_implies_Wightman_massGap_unconditional",
         "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-        "line": 1854,
+        "line": 1857,
         "status": "done",
         "tags": [
           "capstone",
@@ -412,7 +412,7 @@
       "unconditional": {
         "name": "bits_to_geometry_unconditional",
         "file": "PhysProof/Targets/PregeometryTarget.lean",
-        "line": 272,
+        "line": 279,
         "status": "done",
         "tags": [
           "honest-unconditional"
@@ -628,7 +628,7 @@
       "unconditional": {
         "name": "correspondence_falsifier_axiom_discharged_to_H2_unconditional",
         "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-        "line": 346,
+        "line": 338,
         "status": "open",
         "tags": [
           "honest-unconditional"
@@ -660,7 +660,7 @@
       "unconditional": {
         "name": "correspondence_falsifier_specified_to_H1_unconditional",
         "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
-        "line": 305,
+        "line": 300,
         "status": "open",
         "tags": [
           "honest-unconditional"
@@ -686,7 +686,7 @@
       "conditional": {
         "name": "cpt_implies_equal_masses",
         "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-        "line": 1622,
+        "line": 1625,
         "kind": "specified",
         "hypotheses": [
           "-a",
@@ -701,7 +701,7 @@
       "unconditional": {
         "name": "cpt_implies_equal_masses_unconditional",
         "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-        "line": 1656,
+        "line": 1659,
         "status": "done",
         "tags": [
           "honest-unconditional"
@@ -737,7 +737,7 @@
       "conditional": {
         "name": "cpt_theorem",
         "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-        "line": 333,
+        "line": 336,
         "kind": "specified",
         "hypotheses": [
           "a",
@@ -754,7 +754,7 @@
       "unconditional": {
         "name": "cpt_theorem_unconditional",
         "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-        "line": 1536,
+        "line": 1539,
         "status": "done",
         "tags": [
           "capstone",
@@ -880,7 +880,7 @@
       "unconditional": {
         "name": "geometry_to_gravity_unconditional",
         "file": "PhysProof/Targets/PregeometryTarget.lean",
-        "line": 318,
+        "line": 331,
         "status": "done",
         "tags": [
           "honest-unconditional"
@@ -906,48 +906,61 @@
       "conditional": {
         "name": "grand_unified_bootstrap",
         "file": "PhysProof/Targets/GrandUnification.lean",
-        "line": 500,
+        "line": 516,
         "kind": "?",
         "hypotheses": [
+          "95",
           "G",
-          "n",
-          "\u0394_qcd",
+          "H_space",
+          "gapDetectorUnaryAST.length",
+          "spec",
           "\u2200",
-          "\u2203"
+          "\u2203",
+          "\u2227",
+          "\u2264"
         ],
-        "conclusion_preview": "/- If the mass gap exists for all compact simple G... -/\n    (\u2200 G : Type, \u2200 [TopologicalSpace G] [Group G] [CompactSimpl"
+        "conclusion_preview": "the concrete\n       \u2264 95-instruction Brainfuck gap detector decides the spectral-gap\n       predicate on every unary-enc"
       },
       "unconditional": {
         "name": "grand_unified_bootstrap_unconditional",
         "file": "PhysProof/Targets/GrandUnification.lean",
-        "line": 698,
+        "line": 761,
         "status": "done",
         "tags": [
           "honest-unconditional"
         ],
         "hypotheses": [
+          "95",
           "A",
           "E",
           "G",
+          "H_space",
           "R",
           "S",
-          "n",
-          "\u0394_qcd",
-          "\u2203"
+          "gapDetectorUnaryAST.length",
+          "spec",
+          "\u2200",
+          "\u2203",
+          "\u2227",
+          "\u2264"
         ],
-        "conclusion_preview": "there exist positive radius and\n          energy such that the entropy-area inequality holds. -/\n    (\u2203 (R E S A G : \u211d),"
+        "conclusion_preview": "the concrete\n       \u2264 95-instruction Brainfuck gap detector decides the spectral-gap\n       predicate on every unary-enc"
       },
       "depth_gap": {
-        "smuggled_hypotheses": [
-          "\u2200"
-        ],
+        "smuggled_hypotheses": [],
         "shared_hypotheses": [
+          "95",
           "G",
-          "n",
-          "\u0394_qcd",
-          "\u2203"
+          "H_space",
+          "gapDetectorUnaryAST.length",
+          "spec",
+          "\u2200",
+          "\u2203",
+          "\u2227",
+          "\u2264"
         ],
         "witness_axioms": [
+          "constructive_yang_mills_existence_axiom",
           "placeholder"
         ],
         "is_specified_conditional": false,
@@ -960,11 +973,25 @@
       "conditional": {
         "name": "grand_unified_proof_spin10",
         "file": "PhysProof/Targets/GrandUnification.lean",
-        "line": 377,
+        "line": 379,
         "kind": "genuine",
         "hypotheses": [
           "H_space",
+          "Spin10",
+          "`Spin10SpinorAnomalyFreeHolds.placeholder`",
+          "audit",
+          "automatic",
+          "axiom",
+          "build-queue",
+          "by",
+          "for",
+          "held",
           "hym",
+          "named",
+          "s647",
+          "spinor;",
+          "the",
+          "\u2014",
           "\u2203"
         ],
         "conclusion_preview": "/- 1. Baez-Huerta commutative diagram -/\n    (inclSU5_Spin10.comp inclSM = inclPS_Spin10.comp inclSM_PS) \u2227\n    /- 2. Spi"
@@ -972,7 +999,7 @@
       "unconditional": {
         "name": "grand_unified_proof_spin10_unconditional",
         "file": "PhysProof/Targets/GrandUnification.lean",
-        "line": 607,
+        "line": 645,
         "status": "done",
         "tags": [
           "honest-unconditional"
@@ -985,7 +1012,21 @@
       },
       "depth_gap": {
         "smuggled_hypotheses": [
-          "hym"
+          "Spin10",
+          "`Spin10SpinorAnomalyFreeHolds.placeholder`",
+          "audit",
+          "automatic",
+          "axiom",
+          "build-queue",
+          "by",
+          "for",
+          "held",
+          "hym",
+          "named",
+          "s647",
+          "spinor;",
+          "the",
+          "\u2014"
         ],
         "shared_hypotheses": [
           "H_space",
@@ -1022,7 +1063,7 @@
       "unconditional": {
         "name": "grand_unified_proof_su5_unconditional",
         "file": "PhysProof/Targets/GrandUnification.lean",
-        "line": 563,
+        "line": 597,
         "status": "done",
         "tags": [
           "honest-unconditional"
@@ -1053,9 +1094,11 @@
           "\u03b9",
           "\u2203"
         ],
-        "witness_axioms": [],
+        "witness_axioms": [
+          "placeholder"
+        ],
         "is_specified_conditional": false,
-        "classification": "smuggle-only"
+        "classification": "axiom-shim"
       },
       "discovery_source": "sorry-db-tag"
     },
@@ -1072,7 +1115,7 @@
       "unconditional": {
         "name": "gravity_to_matter_unconditional",
         "file": "PhysProof/Targets/PregeometryTarget.lean",
-        "line": 355,
+        "line": 375,
         "status": "done",
         "tags": [
           "honest-unconditional"
@@ -1261,9 +1304,12 @@
           "H_hilb",
           "T"
         ],
-        "witness_axioms": [],
+        "witness_axioms": [
+          "freeScalarField_energyMomentumOp_axiom",
+          "freeScalarField_momentum_selfAdjoint_axiom"
+        ],
         "is_specified_conditional": true,
-        "classification": "specification"
+        "classification": "axiom-shim"
       },
       "discovery_source": "sorry-db-tag"
     },
@@ -1272,7 +1318,7 @@
       "conditional": {
         "name": "it_from_bit_not_LHV",
         "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-        "line": 699,
+        "line": 752,
         "kind": "?",
         "hypotheses": [
           "h_bell",
@@ -1287,7 +1333,7 @@
       "unconditional": {
         "name": "it_from_bit_not_LHV_unconditional",
         "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-        "line": 761,
+        "line": 814,
         "status": "done",
         "tags": [],
         "hypotheses": [
@@ -1370,7 +1416,7 @@
       "conditional": {
         "name": "lattice_to_wightman",
         "file": "PhysProof/Targets/MassGapFromLattice.lean",
-        "line": 1392,
+        "line": 1389,
         "kind": "specified",
         "hypotheses": [
           "H_space",
@@ -1385,7 +1431,7 @@
       "unconditional": {
         "name": "lattice_to_wightman_unconditional",
         "file": "PhysProof/Targets/MassGapFromLattice.lean",
-        "line": 1460,
+        "line": 1457,
         "status": "done",
         "tags": [
           "millennium-prize",
@@ -1429,7 +1475,7 @@
       "unconditional": {
         "name": "lattice_to_wightman_unconditional_strong",
         "file": "PhysProof/Targets/MassGapFromLattice.lean",
-        "line": 1542,
+        "line": 1539,
         "status": "done",
         "tags": [
           "honest-unconditional"
@@ -1456,7 +1502,7 @@
       "conditional": {
         "name": "mass_gap_universality",
         "file": "PhysProof/Targets/GrandUnification.lean",
-        "line": 428,
+        "line": 433,
         "kind": "?",
         "hypotheses": [
           "G",
@@ -1471,7 +1517,7 @@
       "unconditional": {
         "name": "mass_gap_universality_unconditional",
         "file": "PhysProof/Targets/GrandUnification.lean",
-        "line": 645,
+        "line": 688,
         "status": "done",
         "tags": [
           "honest-unconditional"
@@ -1557,7 +1603,7 @@
       "conditional": {
         "name": "neural_extends_bf_gap_detection",
         "file": "PhysProof/Targets/NeuralVerification.lean",
-        "line": 1062,
+        "line": 1086,
         "kind": "specified",
         "hypotheses": [
           "H",
@@ -1625,7 +1671,7 @@
       "conditional": {
         "name": "os_reconstruction_with_mass_gap",
         "file": "PhysProof/Targets/MassGapFromOS.lean",
-        "line": 530,
+        "line": 536,
         "kind": "specified",
         "hypotheses": [
           "H_space",
@@ -1640,7 +1686,7 @@
       "unconditional": {
         "name": "os_reconstruction_with_mass_gap_unconditional",
         "file": "PhysProof/Targets/MassGapFromOS.lean",
-        "line": 576,
+        "line": 582,
         "status": "done",
         "tags": [
           "capstone",
@@ -1679,7 +1725,7 @@
       "conditional": {
         "name": "physproof_alphabetizer_has_kleene_fixed_point",
         "file": "PhysProof/Foundations/Awareness/FixedPoint.lean",
-        "line": 130,
+        "line": 173,
         "kind": "genuine",
         "hypotheses": [],
         "conclusion_preview": "HasKleeneFixedPoint physproofSystem"
@@ -1687,7 +1733,7 @@
       "unconditional": {
         "name": "physproof_alphabetizer_has_kleene_fixed_point_unconditional",
         "file": "PhysProof/Foundations/Awareness/FixedPoint.lean",
-        "line": 106,
+        "line": 149,
         "status": "source-only",
         "tags": [],
         "hypotheses": [],
@@ -1743,17 +1789,20 @@
       "unconditional": {
         "name": "pregeometry_thesis_unconditional",
         "file": "PhysProof/Targets/PregeometryTarget.lean",
-        "line": 433,
+        "line": 475,
         "status": "done",
         "tags": [
           "honest-unconditional"
         ],
         "hypotheses": [
+          "C",
           "M",
+          "data",
           "kT_ln2",
+          "\u2200",
           "\u2203"
         ],
-        "conclusion_preview": "(\u2203 (M : PhysProof.Pregeometry.LorentzianManifold), 0 < M.dim) \u2227\n    (\u2203 (kT_ln2 : \u211d), 0 < kT_ln2)"
+        "conclusion_preview": "a positive Landauer floor exists -/\n    (\u2203 (kT_ln2 : \u211d), 0 < kT_ln2)"
       },
       "depth_gap": {
         "smuggled_hypotheses": [],
@@ -1817,7 +1866,7 @@
       "conditional": {
         "name": "spectralGapMatrix_continuous",
         "file": "PhysProof/Targets/NeuralVerification.lean",
-        "line": 953,
+        "line": 977,
         "kind": "genuine",
         "hypotheses": [
           "fun",
@@ -1949,7 +1998,7 @@
       "conditional": {
         "name": "spectral_gap_halting_reduction",
         "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-        "line": 605,
+        "line": 614,
         "kind": "specified",
         "hypotheses": [
           "c",
@@ -1962,7 +2011,7 @@
       "unconditional": {
         "name": "spectral_gap_halting_reduction_unconditional",
         "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-        "line": 927,
+        "line": 943,
         "status": "done",
         "tags": [
           "capstone",
@@ -2106,7 +2155,7 @@
       "conditional": {
         "name": "stones_theorem",
         "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-        "line": 2020,
+        "line": 2024,
         "kind": "specified",
         "hypotheses": [
           "A",
@@ -2122,7 +2171,7 @@
       "unconditional": {
         "name": "stones_theorem_unconditional",
         "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-        "line": 2589,
+        "line": 2593,
         "status": "done",
         "tags": [
           "capstone",
@@ -2169,7 +2218,7 @@
       "unconditional": {
         "name": "the_bootstrap_unconditional",
         "file": "PhysProof/Targets/PregeometryTarget.lean",
-        "line": 389,
+        "line": 415,
         "status": "done",
         "tags": [
           "honest-unconditional"
@@ -2617,7 +2666,7 @@
       "unconditional": {
         "name": "universe_bit_count_bound_unconditional",
         "file": "PhysProof/Targets/PregeometryTarget.lean",
-        "line": 410,
+        "line": 442,
         "status": "done",
         "tags": [
           "honest-unconditional"
@@ -2647,7 +2696,7 @@
       "conditional": {
         "name": "wightman_to_haagKastler",
         "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-        "line": 607,
+        "line": 611,
         "kind": "specified",
         "hypotheses": [
           "h_gap",
@@ -2659,7 +2708,7 @@
       "unconditional": {
         "name": "wightman_to_haagKastler_unconditional",
         "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-        "line": 865,
+        "line": 869,
         "status": "done",
         "tags": [
           "capstone",
@@ -2689,7 +2738,7 @@
       "conditional": {
         "name": "yang_mills_3d_mass_gap",
         "file": "PhysProof/Targets/YangMillsMassGap.lean",
-        "line": 502,
+        "line": 506,
         "kind": "specified",
         "hypotheses": [
           "G",
@@ -2705,7 +2754,7 @@
       "unconditional": {
         "name": "yang_mills_3d_mass_gap_unconditional",
         "file": "PhysProof/Targets/YangMillsMassGap.lean",
-        "line": 532,
+        "line": 536,
         "status": "done",
         "tags": [
           "capstone",
@@ -2779,7 +2828,7 @@
       "conditional": {
         "name": "yang_mills_existence_and_mass_gap",
         "file": "PhysProof/Targets/YangMillsMassGap.lean",
-        "line": 244,
+        "line": 249,
         "kind": "specified",
         "hypotheses": [
           "G",
@@ -2799,7 +2848,7 @@
       "unconditional": {
         "name": "yang_mills_existence_and_mass_gap_unconditional",
         "file": "PhysProof/Targets/YangMillsMassGap.lean",
-        "line": 390,
+        "line": 395,
         "status": "done",
         "tags": [
           "millennium-prize",
