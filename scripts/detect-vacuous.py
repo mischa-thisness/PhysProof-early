@@ -26,6 +26,9 @@ import argparse
 import tempfile
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _lean_decl_re import decl_re  # noqa: E402
+
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEAN_DIR = os.path.join(PROJECT_DIR, "PhysProof")
 SORRY_DB_PATH = os.path.join(PROJECT_DIR, ".sorry-db")
@@ -87,11 +90,12 @@ VACUOUS_PATTERNS = {
 # Lean file scanner
 # ============================================================
 
-# Regex for declaration headers
-DECL_RE = re.compile(
-    r"^(\s*)(noncomputable\s+)?"
-    r"(theorem|lemma|def|abbrev|instance|structure|class)\s+"
-    r"(\S+)"
+# Regex for declaration headers — canonical regex from _lean_decl_re
+# (handles private/protected/noncomputable/… modifiers and same-line @[…]
+# attributes; the old in-file copy missed every `private theorem` —
+# e.g. the in-tree fixture `private theorem _anv_vacuous_true`).
+DECL_RE = decl_re(
+    "theorem", "lemma", "def", "abbrev", "instance", "structure", "class"
 )
 
 # Regex for structure field with True type
@@ -239,9 +243,13 @@ def scan_file(filepath):
     """
     results = []
     try:
-        with open(filepath, "r") as f:
+        # errors="replace" so a stray non-UTF8 byte cannot drop a whole
+        # file from the scan; OSError is warned, not silently swallowed.
+        with open(filepath, "r", encoding="utf-8", errors="replace") as f:
             content = f.read()
-    except (OSError, UnicodeDecodeError):
+    except OSError as e:
+        rel = os.path.relpath(filepath, PROJECT_DIR)
+        print(f"WARNING: skipped unreadable file {rel}: {e}", file=sys.stderr)
         return results
 
     lines = content.split("\n")
@@ -269,8 +277,8 @@ def scan_file(filepath):
         if not dm:
             continue
 
-        kind = dm.group(3)
-        name = dm.group(4)
+        kind = dm.group("kind")
+        name = dm.group("name")
 
         sig_text, _body_start = extract_decl_type_region(lines, i)
         findings = classify_vacuous(sig_text, kind)

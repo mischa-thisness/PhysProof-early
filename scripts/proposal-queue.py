@@ -37,6 +37,9 @@ QUEUE_PATH = ROOT / ".proposals.json"
 EXPIRY_DAYS = 30
 VALID_STATUSES = {"open", "approved", "rejected", "expired", "withdrawn"}
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _atomic_json import write_json  # noqa: E402
+
 
 def _load() -> dict[str, Any]:
     if not QUEUE_PATH.exists():
@@ -51,9 +54,9 @@ def _load() -> dict[str, Any]:
 
 
 def _save(data: dict[str, Any]) -> None:
-    with QUEUE_PATH.open("w") as f:
-        json.dump(data, f, indent=2, sort_keys=False)
-        f.write("\n")
+    # tmp + os.replace: the queue is the governance audit trail — a crash or
+    # concurrent reader mid-write must never observe a truncated file.
+    write_json(QUEUE_PATH, data, indent=2, sort_keys=False, trailing_newline=True)
 
 
 def _now() -> datetime:

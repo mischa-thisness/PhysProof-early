@@ -31,6 +31,10 @@ PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEAN_DIR = os.path.join(PROJECT_DIR, "PhysProof")
 SORRY_DB_PATH = os.path.join(PROJECT_DIR, ".sorry-db")
 
+# Files the scanner could not read — surfaced in every output mode so an
+# unreadable file is never indistinguishable from a clean one.
+FILES_SKIPPED = []
+
 # ============================================================
 # Detection patterns
 # ============================================================
@@ -79,9 +83,14 @@ def scan_file(filepath):
     """
     results = []
     try:
-        with open(filepath, "r") as f:
+        # errors="replace" so a stray non-UTF8 byte cannot drop a whole
+        # file from the audit; OSError is warned, not silently swallowed.
+        with open(filepath, "r", encoding="utf-8", errors="replace") as f:
             content = f.read()
-    except (OSError, UnicodeDecodeError):
+    except OSError as e:
+        rel = os.path.relpath(filepath, PROJECT_DIR)
+        FILES_SKIPPED.append(rel)
+        print(f"WARNING: skipped unreadable file {rel}: {e}", file=sys.stderr)
         return results
 
     lines = content.split("\n")
@@ -244,7 +253,8 @@ def print_summary(results):
 
     print(f"Structure fields: {len(results)} True placeholders "
           f"({', '.join(parts)})"
-          + (f", {tainted_count} tainted done" if tainted_count else ""))
+          + (f", {tainted_count} tainted done" if tainted_count else "")
+          + (f", {len(FILES_SKIPPED)} files skipped" if FILES_SKIPPED else ""))
 
 
 def print_json(results):
@@ -254,6 +264,7 @@ def print_json(results):
         "total": len(results),
         "by_severity": {},
         "tainted_done_count": tainted_count,
+        "files_skipped": FILES_SKIPPED,
         "findings": results,
     }
     for r in results:

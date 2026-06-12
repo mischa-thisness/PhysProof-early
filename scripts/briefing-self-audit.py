@@ -24,6 +24,12 @@ import sys
 from pathlib import Path
 from typing import List
 
+# Canonical heartbeat-header regex shared via scripts/_heartbeat_re.py (s611)
+# — tolerates the sub-agent form `### Heartbeat (sub-agent foo) 19` and
+# double spaces, which the old ad-hoc copy here silently missed.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _heartbeat_re import HB_HEADER_RE  # noqa: E402
+
 
 def age_seconds(p: Path) -> int:
     try:
@@ -96,13 +102,19 @@ def main() -> int:
 
     # Heartbeat freshness — semantic check: does the latest heartbeat body reference
     # a session number within 5 of the latest journal?
-    nature = pd / "Claude.Nature.md"
+    # Heartbeat entries moved from Claude.Nature.md to heartbeats.md in s575
+    # (the source of truth); keep the old path as a fallback for old layouts.
+    nature = pd / "heartbeats.md"
+    if not nature.exists():
+        nature = pd / "Claude.Nature.md"
     if nature.exists():
         text = nature.read_text(encoding="utf-8", errors="replace")
-        m = re.search(r"### Heartbeat (\d+).*?(?=### Heartbeat |\Z)", text, flags=re.DOTALL)
-        if m:
-            latest_hb = int(m.group(1))
-            hb_body = m.group(0)
+        headers = list(HB_HEADER_RE.finditer(text))
+        if headers:
+            head = headers[0]  # entries are stored newest-first
+            latest_hb = int(head.group("num"))
+            body_end = headers[1].start() if len(headers) > 1 else len(text)
+            hb_body = text[head.start():body_end]
             sess_refs = [int(x) for x in re.findall(r"session[s]?\s+(\d+)", hb_body, re.I)]
             hb_latest_session = max(sess_refs) if sess_refs else 0
             # Fallback: parse the title line (first bolded line after the
@@ -110,9 +122,10 @@ def main() -> int:
             # prose.  Title convention is `**YYYY-MM-DD ~ session N[, ...]...`
             # and has been stable since ~HB20.
             if hb_latest_session == 0:
+                after_header = text[head.end():body_end].lstrip("\n")
                 tm = re.search(
-                    r"### Heartbeat \d+\s*\n\*\*[^~\n]*~\s*session[s]?\s+~?(\d+)",
-                    hb_body,
+                    r"^\*\*[^~\n]*~\s*session[s]?\s+~?(\d+)",
+                    after_header,
                     re.I,
                 )
                 if tm:
@@ -141,8 +154,9 @@ def main() -> int:
                 if "Auto-generated: yes" in f.read_text(encoding="utf-8", errors="replace"):
                     concerns.append(f"- **AUTO-STUB:** `JOURNAL/{f.name}` — auto-generated, "
                                     f"not hand-written")
-            except Exception:
-                pass
+            except Exception as e:
+                concerns.append(f"- **CHECK ERRORED:** auto-stub probe on "
+                                f"`JOURNAL/{f.name}` — {e}")
 
     # ── Session 308 plausibility checks ──────────────────────────────
     # Policy consistency: permanent-by-design sorrys must NOT appear RED in
@@ -162,8 +176,9 @@ def main() -> int:
                     f"MUST NOT appear in the under-invested list — regression in "
                     f"`scripts/_sorry_classify.py` or `scripts/effort-check.py`."
                 )
-        except Exception:
-            pass
+        except Exception as e:
+            concerns.append(f"- **CHECK ERRORED:** effort policy-violation probe "
+                            f"(`.effort-summary.json`) — {e}")
 
     # Stale-cache-not-used: if LLM narrative is failing consistently AND a fresh
     # cache exists, the briefing should be falling forward to the cache. Flag
@@ -203,8 +218,9 @@ def main() -> int:
                         f"render hard-fail fallback; investigate `.llm-narrative.error.log` "
                         f"before next session."
                     )
-        except Exception:
-            pass
+        except Exception as e:
+            concerns.append(f"- **CHECK ERRORED:** LLM-narrative degradation probe "
+                            f"(`.llm-narrative.stats.json`) — {e}")
 
     # Carryforward race: if extract-carryforward would run in the middle of a
     # journal write, it can return empty while journals DO contain directives.
@@ -244,8 +260,9 @@ def main() -> int:
             if d.get("total_scored", 0) == 0:
                 concerns.append("- **EMPTY:** `.priority-ranking.json` has zero scored targets — "
                                 "ranking was run but produced no output")
-        except Exception:
-            pass
+        except Exception as e:
+            concerns.append(f"- **CHECK ERRORED:** priority-ranking emptiness probe "
+                            f"(`.priority-ranking.json`) — {e}")
 
     # Build staleness
     stamp = pd / ".build-clean-stamp"
@@ -287,8 +304,9 @@ def main() -> int:
                         f"manifest + doc count, then refresh the prose in "
                         f"`docs/BRIEFING-SYSTEM.md`."
                     )
-            except Exception:
-                pass
+            except Exception as e:
+                concerns.append(f"- **CHECK ERRORED:** section-drift probe "
+                                f"(`sync-briefing-doc.py --check`) — {e}")
 
             # Window-size drift: spot-check the cross-session digest window.
             cs_code = re.search(
@@ -309,8 +327,9 @@ def main() -> int:
                         f"doc says `last {cs_doc.group(1)} sessions, top {cs_doc.group(2)}`. "
                         f"Update BRIEFING-SYSTEM.md."
                     )
-        except Exception:
-            pass
+        except Exception as e:
+            concerns.append(f"- **CHECK ERRORED:** doc-drift probe "
+                            f"(compose-briefing.py vs BRIEFING-SYSTEM.md) — {e}")
 
     if not concerns:
         print("*No known blind spots — all upstream data sources are fresh and valid.*")

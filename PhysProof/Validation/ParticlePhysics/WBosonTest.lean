@@ -36,14 +36,14 @@ contagion: 0
 - name: z_boson_mass_pdg
   display_name: "Z boson mass (PDG 2024)"
   lean_def: z_boson_mass_pdg
-  value: 91.1876
-  uncertainty: 0.0021
+  value: 91.1880
+  uncertainty: 0.0020
   unit: "GeV"
   theory_bound: "[91.0, 91.3]"
   theory_bound_name: "LEP precision"
   pass: true
-  reference: "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
-  doi: "10.1093/ptep/ptac097"
+  reference: "S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)"
+  doi: "10.1103/PhysRevD.110.030001"
   year: 2024
   lab: "LEP/PDG"
 -/
@@ -54,18 +54,18 @@ CMS precision measurement of the W boson mass, validating the electroweak sector
 ## Main definitions
 
 - `w_boson_mass_cms` : m_W = 80.3602 ± 0.0099 GeV (CMS 2024)
-- `z_boson_mass_pdg` : m_Z = 91.1876 ± 0.0021 GeV (PDG 2024)
+- `z_boson_mass_pdg` : m_Z = 91.1880 ± 0.0020 GeV (PDG 2024)
 
 ## References
 
 - CMS Collaboration, arXiv:2412.13872 (2024)
-- PDG 2024: Workman et al., PTEP 2022, 083C01
+- PDG 2024: S. Navas et al., Phys. Rev. D 110, 030001 (2024)
 -/
 
 /- NARRATIVE
 This file validates the electroweak sector of the Standard Model by encoding the CMS W
-boson mass m_W = 80.3602 +- 0.0099 GeV (2024) and the LEP Z boson mass m_Z = 91.1876
-+- 0.0021 GeV (PDG 2024). The W-Z mass ratio m_W/m_Z is proved to lie in [0.87, 0.89],
+boson mass m_W = 80.3602 +- 0.0099 GeV (2024) and the LEP Z boson mass m_Z = 91.1880
++- 0.0020 GeV (PDG 2024, Navas et al.). The W-Z mass ratio m_W/m_Z is proved to lie in [0.87, 0.89],
 consistent with the Weinberg angle prediction cos(theta_W) ~ 0.877 from
 sin^2(theta_W) = 0.23121. The W and Z mass intervals are proved disjoint (gap = 10.8
 GeV), confirming they are genuinely distinct particles with the mass splitting predicted
@@ -83,11 +83,11 @@ PAPER: CMS Collaboration, "High-precision measurement of the W boson mass with t
   cited_by: 35
   "CMS W mass: m_W = 80.3602 +- 0.0099 GeV, resolving CDF anomaly"
 
-PAPER: PDG 2024, Workman et al., "Review of Particle Physics", PTEP 2022, 083C01
+PAPER: PDG 2024, S. Navas et al., "Review of Particle Physics", Phys. Rev. D 110, 030001 (2024)
   url: https://pdg.lbl.gov/
-  doi: 10.1093/ptep/ptac097
+  doi: 10.1103/PhysRevD.110.030001
   cited_by: 8000
-  "Z boson mass world average: m_Z = 91.1876 +- 0.0021 GeV from LEP"
+  "Z boson mass world average: m_Z = 91.1880 +- 0.0020 GeV from LEP"
 
 PAPER: CDF Collaboration, "High-precision measurement of the W boson mass", Science 376, 170 (2022)
   url: https://doi.org/10.1126/science.abk1781
@@ -121,15 +121,18 @@ def w_boson_mass_cms : Measurement where
   dimension := Dimension.energy
 
 /-- Z boson mass (PDG 2024 world average).
-    The most precisely measured heavy particle.
-    Reference: PDG 2024. -/
+    The most precisely measured heavy particle. Matches the canonical
+    value in `ParticleZooTest.z_boson_mass` (session 647 sync: a prior
+    encoding stored the PDG 2022 value 91.1876 ± 0.0021 under a
+    "PDG 2024" label with a Workman/PTEP-2022 citation).
+    Reference: S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024). -/
 def z_boson_mass_pdg : Measurement where
   experimentName := "Z boson mass (PDG 2024)"
-  source := "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
-  doi := "10.1093/ptep/ptac097"
+  source := "S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)"
+  doi := "10.1103/PhysRevD.110.030001"
   year := 2024
-  value := 911876 / 10000 -- 91.1876 GeV
-  uncertainty := 21 / 10000 -- ± 0.0021 GeV
+  value := 911880 / 10000 -- 91.1880 GeV
+  uncertainty := 20 / 10000 -- ± 0.0020 GeV
   uncertainty_nonneg := by norm_num
   dimension := Dimension.energy
 
@@ -173,7 +176,7 @@ theorem wBosonMassTest_consistent :
 /-! ## Interval disjointness: W and Z are distinct particles -/
 
 /-- The W and Z boson mass intervals are disjoint.
-    W upper: 80.3701 GeV, Z lower: 91.1855 GeV. Gap = 10.815 GeV.
+    W upper: 80.3701 GeV, Z lower: 91.1860 GeV. Gap ≈ 10.816 GeV.
     This proves they are genuinely distinct particles, not measurement noise. -/
 theorem w_z_mass_disjoint :
     w_boson_mass_cms.disjointFrom z_boson_mass_pdg := by

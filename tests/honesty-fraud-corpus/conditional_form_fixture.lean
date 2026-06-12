@@ -29,6 +29,20 @@ theorem fraud_four_tuple_existence -- CORPUS-conditional_form
     ∃ x : WightmanTheory, ∃ y : ℝ, hasMassGap x y ∧ hasMassGap x y :=
   ⟨a, b, h1, h2⟩
 
+/-- Conditional-form hidden behind `private` — the s647 regression class.
+    The old detector regex skipped every `private theorem`. -/
+private theorem fraud_private_conditional -- CORPUS-conditional_form
+    (qft : WightmanTheory) (Δ : ℝ) (hgap : hasMassGap qft Δ) :
+    ∃ q : WightmanTheory, ∃ d : ℝ, hasMassGap q d :=
+  ⟨qft, Δ, hgap⟩
+
+/-- Conditional-form declared as `lemma` — the old detector regex only
+    matched `theorem`, so every lemma was invisible. -/
+lemma fraud_lemma_conditional -- CORPUS-conditional_form
+    (a : WightmanTheory) (b : ℝ) (h1 : hasMassGap a b) :
+    ∃ x : WightmanTheory, ∃ y : ℝ, hasMassGap x y :=
+  ⟨a, b, h1⟩
+
 /-- Negative control: real proof, anonymous constructor uses a NEW value
     not present in the hypotheses (`Real.pi`). Detector must NOT flag. -/
 theorem clean_constant_witness -- CORPUS-CLEAN

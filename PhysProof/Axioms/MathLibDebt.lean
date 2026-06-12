@@ -668,6 +668,55 @@ def mathlibDebtItems : List String :=
       --   pattern in `Foundations/ComputableAnalysis/CybenkoLemma1.lean`
       --   (named axiom + retirement plan + sanity checks; future-session
       --   discharge to a theorem).
+    -- Session 647 audit additions: three axioms whose own docstrings
+    -- declare them Mathlib debt but which were missing from this ledger
+    -- (s646 source audit, consistency finding).
+    "transferMatrix_contraction_axiom",
+      -- Session 239 (docstring-declared Mathlib debt; ledgered s647).
+      -- L² contraction of the Wilson transfer matrix: the integral
+      -- operator with kernel exp(−β·S_temporal) on L²(G^{3N³}, μ_Haar)
+      -- satisfies ‖Tψ‖ ≤ ‖ψ‖. Reed-Simon Vol. I Prop. VI.1;
+      -- Osterwalder-Seiler 1978 §3. `private axiom` in
+      -- PhysProof/Targets/MassGapFromLattice.lean (~line 1046).
+      -- Charter (in-house) retirement plan:
+      --   * PhysProof/Analysis/Measure/IntegralOperatorContraction.lean
+      --     (NEW, ~150 LOC, charter Layer 3): Schur-test / L²
+      --     integral-operator norm bound for kernels bounded by 1
+      --     against a probability measure, plus the compact-group
+      --     Haar-probability instance. The ~120-line consumer-side
+      --     proof in MassGapFromLattice.lean then closes via
+      --     Cauchy-Schwarz on the product measure (consumer: charter
+      --     Layer 10 lattice gauge theory).
+    "finite_lattice_gap_decidable_axiom",
+      -- Session 239 (docstring-declared Mathlib debt; ledgered s647).
+      -- Decidability of the FINITE-volume spectral gap: for fixed
+      -- lattice size L > 0, `desc.finiteVolumeHasGap L` is a
+      -- ComputablePred (counterpoint to Cubitt-Perez-Garcia-Wolf
+      -- thermodynamic-limit undecidability). Yap *Algorithmic Algebra*
+      -- Ch. 6 (Sturm sequences). `private axiom` in
+      -- PhysProof/Targets/SpectralGapUndecidability.lean (~line 1140).
+      -- Charter (in-house) retirement plan:
+      --   * PhysProof/Foundations/ComputableAnalysis/SturmSequences.lean
+      --     (NEW, ~800 LOC, charter Layer 12 + Layer 4 bridge):
+      --     computable ℚ-polynomial arithmetic (Primcodable instances,
+      --     computable GCD), Sturm-sequence sign-change root counting,
+      --     and a computable characteristic-polynomial path for
+      --     rational Hamiltonian descriptions. Five upstream gaps are
+      --     itemized in the axiom docstring.
+    "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
+      -- Session 258 (name-declared Mathlib debt; ledgered s647).
+      -- The "supp(E) ⊆ σ(T)" half of the spectral theorem for unbounded
+      -- self-adjoint operators: if (a, b) ∩ σ(T) = ∅ then the PVM
+      -- projector vanishes on every S ⊆ (a, b). Reed-Simon Vol. I
+      -- Thm VII.2. Axiom in PhysProof/Targets/ItFromBitBridge.lean
+      -- (~line 359); dual of the `hE_support` hypothesis of
+      -- `it_from_bit_bridge`.
+      -- Charter (in-house) retirement plan:
+      --   * PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean
+      --     (EXTEND, +~200 LOC, charter Layer 1): derive the
+      --     off-spectrum vanishing from the in-house resolvent /
+      --     spectral-measure construction (the s635-644 unbounded
+      --     spectrum chapter provides the resolvent machinery).
   ]
 
 /-- Number of outstanding Mathlib debt items. -/
@@ -849,6 +898,15 @@ def frontierResearchItems : List String :=
     "PatiSalamSpinIsomorphismHolds.placeholder",
       -- Pati-Salam 1974 SU(4)×SU(2)×SU(2) → SO(10) embedding via
       -- the Pati-Salam spin-isomorphism. doi:10.1103/PhysRevD.10.275.
+    "Spin10SpinorAnomalyFreeHolds.placeholder",
+      -- Anomaly safety of the Spin(10) chiral spinor: A(16) = 0 because
+      -- so(10) admits no totally symmetric cubic invariant d^{abc}
+      -- (SO(N) anomaly-safe for N ≠ 6). Georgi 1982 Ch. 29; Bilal
+      -- arXiv:0802.0634 §5. Added s647 (audit): replaces the
+      -- by-construction-true conjunct anomaly_spin10_spinor16.value = 0
+      -- in the Spin(10) capstones. Retirement: in-house Spin(2n)
+      -- representation theory (chiral spinor weights + no cubic
+      -- symmetric invariant), Physics/GUT/AnomalyCancellation.lean.
     "BekensteinVerificationBoundHolds.placeholder",
       -- Verification context for the Bekenstein bound in the GUP scope
       -- (information-capacity bound on bounded regions). Bekenstein

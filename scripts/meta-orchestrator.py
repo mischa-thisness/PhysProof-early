@@ -24,7 +24,9 @@ import json
 import sys
 import os
 import argparse
+import fcntl
 import subprocess
+import tempfile
 from datetime import datetime
 from collections import defaultdict
 from pathlib import Path
@@ -886,8 +888,23 @@ After all merges:
 
 # ── Claims file I/O ──────────────────────────────────────────────────
 
+def save_claims(claims):
+    """Atomic write of .proof-claims.json (tmp + os.replace).
+
+    Same pattern as extract-session-errors.py's save_db: a crash
+    mid-dump must not leave a truncated claims file for the
+    integrate/journal phases to choke on.
+    """
+    with tempfile.NamedTemporaryFile('w', dir='.',
+                                     suffix='.proof-claims.tmp',
+                                     delete=False) as tmp:
+        json.dump(claims, tmp, indent=2)
+        tmp_path = tmp.name
+    os.replace(tmp_path, '.proof-claims.json')
+
+
 def write_claims(agents, skipped):
-    """Write .proof-claims.json lock file."""
+    """Write .proof-claims.json claims file."""
     claims = {
         'generated': datetime.now().isoformat(),
         'status': 'planned',
@@ -923,14 +940,30 @@ def write_claims(agents, skipped):
             'build_ok': None,
         }
 
-    with open('.proof-claims.json', 'w') as f:
-        json.dump(claims, f, indent=2)
+    save_claims(claims)
     return claims
 
 
 def update_claims_agent(agent_id, branch=None, results=None,
                         dispatched=False, completed=False):
-    """Update a single agent's entry in .proof-claims.json."""
+    """Update a single agent's entry in .proof-claims.json.
+
+    Per-agent `update` calls arrive concurrently as parallel agents
+    complete, so the read-modify-write is serialized under
+    .proof-claims.lock — without it, one agent's results/branch/
+    completed_at are silently overwritten by another's stale in-memory
+    copy.
+    """
+    with open('.proof-claims.lock', 'w') as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        return _update_claims_agent_locked(
+            agent_id, branch=branch, results=results,
+            dispatched=dispatched, completed=completed,
+        )
+
+
+def _update_claims_agent_locked(agent_id, branch=None, results=None,
+                                dispatched=False, completed=False):
     claims = load_claims()
     if not claims:
         print("ERROR: .proof-claims.json not found", file=sys.stderr)
@@ -968,8 +1001,7 @@ def update_claims_agent(agent_id, branch=None, results=None,
     if all_done and claims['status'] == 'dispatched':
         claims['status'] = 'agents_complete'
 
-    with open('.proof-claims.json', 'w') as f:
-        json.dump(claims, f, indent=2)
+    save_claims(claims)
     return claims
 
 
@@ -978,12 +1010,15 @@ def update_claims_agent(agent_id, branch=None, results=None,
 def print_plan(agents, skipped, targetable):
     """Print the assignment plan as a formatted table."""
     total_targets = sum(len(a['targets']) for a in agents.values())
+    # Every open sorry lands in exactly one of targetable/skipped
+    # (see filter_targetable), so their sum IS the open count.
+    open_count = len(targetable) + len(skipped)
 
     print("=" * 72)
     print("  META-ORCHESTRATOR: PARALLEL PROOF ASSIGNMENT PLAN")
     print("=" * 72)
     print()
-    print(f"  Open sorrys:        35")
+    print(f"  Open sorrys:        {open_count}")
     print(f"  Targetable:         {len(targetable)}")
     print(f"  Skipped:            {len(skipped)}")
     print(f"  Agents:             {len(agents)}")
@@ -1030,33 +1065,44 @@ def generate_journal():
                  f"**Targets:** {claims['total_targets']} | "
                  f"**Skipped (pre-filter):** {claims['skipped_count']}")
     lines.append("")
-    lines.append("| Agent | Targets | Proved | Skipped | Build | Files |")
-    lines.append("|-------|---------|--------|---------|-------|-------|")
+    lines.append("| Agent | Targets | Proved | Counterexamples | Skipped | Build | Files |")
+    lines.append("|-------|---------|--------|-----------------|---------|-------|-------|")
 
     total_proved = 0
+    total_counterexamples = 0
     total_skipped_agent = 0
     proved_names = []
+    counterexample_names = []
     skip_details = []
 
     for agent_id, info in sorted(claims['agents'].items()):
         n_targets = len(info['targets'])
         proved = sum(1 for t in info['targets']
                      if t.get('result_status') == 'proved')
-        skipped = n_targets - proved
+        # Counterexamples are landings ("a proof of progress, not a
+        # failure" per the agent contract), not skips.
+        counterexamples = sum(1 for t in info['targets']
+                              if t.get('result_status') == 'counterexample')
+        skipped = n_targets - proved - counterexamples
         build = 'OK' if info.get('build_ok', True) else 'FAIL'
         files = ', '.join(os.path.basename(f) for f in info['files'])
 
         lines.append(
-            f"| {agent_id} | {n_targets} | {proved} | {skipped} "
-            f"| {build} | {files} |"
+            f"| {agent_id} | {n_targets} | {proved} | {counterexamples} "
+            f"| {skipped} | {build} | {files} |"
         )
         total_proved += proved
+        total_counterexamples += counterexamples
         total_skipped_agent += skipped
 
         for t in info['targets']:
             if t.get('result_status') == 'proved':
                 proved_names.append(
                     (t['name'], t.get('result_strategy', ''))
+                )
+            elif t.get('result_status') == 'counterexample':
+                counterexample_names.append(
+                    (t['name'], t.get('result_reason', ''))
                 )
             elif t.get('result_reason'):
                 skip_details.append(
@@ -1065,6 +1111,7 @@ def generate_journal():
 
     lines.append("")
     lines.append(f"**Totals: {total_proved} proved, "
+                 f"{total_counterexamples} counterexamples, "
                  f"{total_skipped_agent} skipped**")
     lines.append("")
 
@@ -1072,6 +1119,12 @@ def generate_journal():
         lines.append("#### Proved")
         for name, strategy in proved_names:
             lines.append(f"- `{name}` — {strategy}")
+        lines.append("")
+
+    if counterexample_names:
+        lines.append("#### Counterexamples (statement bugs found)")
+        for name, reason in counterexample_names:
+            lines.append(f"- `{name}` — {reason}")
         lines.append("")
 
     if skip_details:

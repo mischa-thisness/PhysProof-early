@@ -338,6 +338,56 @@ def load_sorry_db():
         return json.load(f)
 
 
+def check_contagion_freshness():
+    """HARD ERROR if .contagion-db is older than .sorry-db (module contract).
+
+    Runs in ALL modes (insert, --prune, --check, --audit), not just --audit:
+    with a stale skip set, decls poisoned since the last contagion run get
+    guards inserted (build failure — the guard-ripple this script exists to
+    prevent), and decls that became clean stay silently unguarded.
+
+    A missing/unreadable .contagion-db stays a soft warning (handled by
+    load_contagion_skip_set) — only provable staleness hard-errors here.
+    """
+    if not os.path.isfile(CONTAGION_DB):
+        return
+    try:
+        with open(CONTAGION_DB) as f:
+            cdb = json.load(f)
+        db = load_sorry_db()
+    except (json.JSONDecodeError, OSError):
+        return
+    contagion_time = cdb.get("generated", "")
+    sorry_time = db.get("generated", "")
+    if contagion_time and sorry_time and contagion_time < sorry_time:
+        # Timestamp-stale — but a sorry re-scan with no .lean changes
+        # (end-session's SKIP_REDUNDANT path always re-runs sorry-scan
+        # while skipping contagion) refreshes .sorry-db's timestamp
+        # without changing contagion's actual inputs. Only hard-error
+        # when a .lean file really changed after contagion ran.
+        try:
+            contagion_mtime = os.path.getmtime(CONTAGION_DB)
+        except OSError:
+            contagion_mtime = 0.0
+        newest_lean = 0.0
+        for path in globmod.glob(
+                os.path.join(PROJECT_DIR, "PhysProof/**/*.lean"),
+                recursive=True):
+            try:
+                newest_lean = max(newest_lean, os.path.getmtime(path))
+            except OSError:
+                pass
+        if newest_lean <= contagion_mtime:
+            print(f"  NOTE: .contagion-db ({contagion_time}) predates "
+                  f".sorry-db ({sorry_time}) but no .lean file changed "
+                  "since contagion ran — proceeding", file=sys.stderr)
+            return
+        print(f"ERROR: .contagion-db ({contagion_time}) is older than "
+              f".sorry-db ({sorry_time}) — run `make contagion` first",
+              file=sys.stderr)
+        sys.exit(1)
+
+
 def get_done_decl_names():
     """Return set of all decl_names with status:done in sorry-db."""
     db = load_sorry_db()
@@ -663,9 +713,16 @@ def prune_guards(dry_run=False, disable_kernel=False,
     poisoned set, the guard is commented out regardless of what contagion
     thinks.
 
+    Only a TRUE revert (the decl appears in sorry-db with a non-done
+    status) removes a guard. A guard whose decl is unknown to sorry-db —
+    hand-written for a theorem proved directly, or orphaned by a rescan
+    rename — is kept and reported as a warning, mirroring audit()'s
+    'Guard for unknown decl' classification.
+
     Returns (files_modified, guards_removed, guards_uncommented).
     """
     done_names = get_done_decl_names()
+    open_names = get_open_decl_names()
     skip_set, kernel_full_set = load_skip_set(
         force_kernel_refresh=force_kernel_refresh,
         disable_kernel=disable_kernel,
@@ -688,6 +745,7 @@ def prune_guards(dry_run=False, disable_kernel=False,
         changed = False
         removed_in_file = []
         uncommented_in_file = []
+        unknown_in_file = []
 
         # Track if we're inside the guard section
         in_guard_section = False
@@ -717,12 +775,20 @@ def prune_guards(dry_run=False, disable_kernel=False,
                 last_comp = guard_name.rsplit(".", 1)[-1] if "." in guard_name else guard_name
                 in_skip = (last_comp in skip_set or guard_name in skip_set
                            or _is_kernel_poisoned(guard_name, idx))
+                in_done = last_comp in done_names or guard_name in done_names
+                in_open = last_comp in open_names or guard_name in open_names
 
-                if last_comp not in done_names and guard_name not in done_names:
-                    # Declaration reverted — remove the guard entirely
+                if not in_done and in_open:
+                    # Declaration reverted (done → open) — remove the guard
                     removed_in_file.append(guard_name)
                     changed = True
                     continue
+                elif not in_done and not in_skip:
+                    # Unknown to sorry-db — hand-written guard or renamed
+                    # entry. Keep it (it protects a genuine proof); warn.
+                    unknown_in_file.append(guard_name)
+                    if in_guard_section:
+                        guard_section_empty = False
                 elif in_skip:
                     # Transitively poisoned — comment it out
                     new_lines.append(
@@ -742,6 +808,7 @@ def prune_guards(dry_run=False, disable_kernel=False,
                 guard_name = cm.group(1)
                 last_comp = guard_name.rsplit(".", 1)[-1] if "." in guard_name else guard_name
                 in_done = last_comp in done_names or guard_name in done_names
+                in_open = last_comp in open_names or guard_name in open_names
                 in_skip = (last_comp in skip_set or guard_name in skip_set
                            or _is_kernel_poisoned(guard_name, idx))
 
@@ -753,16 +820,27 @@ def prune_guards(dry_run=False, disable_kernel=False,
                     if in_guard_section:
                         guard_section_empty = False
                     continue
-                elif not in_done:
-                    # Not done anymore — remove entirely
+                elif not in_done and in_open:
+                    # Reverted (done → open) — remove entirely
                     removed_in_file.append(guard_name)
                     changed = True
                     continue
+                elif not in_done:
+                    # Unknown to sorry-db — keep the commented guard; warn.
+                    unknown_in_file.append(guard_name)
+                    if in_guard_section:
+                        guard_section_empty = False
                 else:
                     if in_guard_section:
                         guard_section_empty = False
 
             new_lines.append(line)
+
+        if unknown_in_file:
+            rel = os.path.relpath(lean_file, PROJECT_DIR)
+            for name in unknown_in_file:
+                print(f"  WARNING: guard for decl unknown to sorry-db kept: "
+                      f"{name} in {rel}", file=sys.stderr)
 
         if changed:
             rel = os.path.relpath(lean_file, PROJECT_DIR)
@@ -956,17 +1034,8 @@ def audit(disable_kernel=False, force_kernel_refresh=False):
                     issues.append(("MISSING", f"No guard for done theorem: {decl_name} "
                                               f"in {rel_path}"))
 
-    # 5. Contagion-db staleness check
-    if os.path.isfile(CONTAGION_DB):
-        with open(CONTAGION_DB) as f:
-            cdb = json.load(f)
-        contagion_time = cdb.get("generated", "")
-        db = load_sorry_db()
-        sorry_time = db.get("generated", "")
-        if contagion_time and sorry_time and contagion_time < sorry_time:
-            print(f"ERROR: .contagion-db ({contagion_time}) is older than "
-                  f".sorry-db ({sorry_time}) — run `make contagion` first")
-            sys.exit(1)
+    # 5. Contagion-db staleness check (shared with all modes via main())
+    check_contagion_freshness()
 
     # Print report
     severity_order = {"CRITICAL": 0, "MISSING": 1, "WARNING": 2, "INFO": 3}
@@ -1057,6 +1126,11 @@ def main():
              "Use when the build is stale and you need a quick pass.",
     )
     args = parser.parse_args()
+
+    # HARD ERROR on contagion staleness in every mode (docstring contract):
+    # inserting or pruning guards against a stale skip set is exactly the
+    # guard-ripple failure this script exists to prevent.
+    check_contagion_freshness()
 
     # Load skip sets: contagion short-name set (backward-compat) + kernel
     # full-name set (authoritative via collectAxioms).

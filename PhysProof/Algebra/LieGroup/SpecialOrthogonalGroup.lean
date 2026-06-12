@@ -2168,12 +2168,23 @@ Combined with our metric ⟨X,Y⟩ = -2tr(XY), this gives:
 By the Bakry-Émery criterion, this yields a log-Sobolev inequality for
 the Haar measure with optimal constant ρ = N/4.
 
+**Honesty note (session 647 audit):** none of the analytic chain above —
+the bi-invariant metric, the Ricci tensor, Haar measure, the Dirichlet
+form, the entropy inequality, or the Bakry-Émery criterion itself — is
+formalized in this file. The definitions below record the *literature
+values* of the constants only; the theorems about them are arithmetic
+(positivity, specializations, and one definitional unfolding). Nothing
+here proves that Haar measure on SU(N) satisfies a log-Sobolev
+inequality.
+
 Reference: Bakry & Émery, Diffusions hypercontractives (1985);
 Ledoux, Concentration of measure (2001);
 Eriksson, Infrastructure layer audit, Section 14.1. -/
 
-/-- The Bakry-Émery curvature constant for SU(N).
-Ric_{SU(N)} = ρ · g where ρ = N/4 and g is the bi-invariant metric. -/
+/-- The Bakry-Émery curvature constant for SU(N): the literature value ρ
+in Ric_{SU(N)} = ρ · g, where ρ = N/4 and g is the bi-invariant metric.
+(Named constant only — the Ricci computation is not formalized here; see
+the section-header honesty note.) -/
 def bakryEmeryCurvature_SUN (N : ℕ) : ℝ := N / 4
 
 /-- The Bakry-Émery curvature constant is positive for N ≥ 1. -/
@@ -2182,11 +2193,23 @@ theorem bakryEmeryCurvature_SUN_pos (N : ℕ) (hN : 1 ≤ N) :
   unfold bakryEmeryCurvature_SUN
   exact div_pos (Nat.cast_pos.mpr hN) (by norm_num)
 
-/-- The log-Sobolev inequality constant for Haar measure on SU(N).
-By the Bakry-Émery criterion, ρ_LSI(Haar) = Ric_min = N/4. -/
+/-- The literature value of the log-Sobolev constant for Haar measure on
+SU(N): by the Bakry-Émery criterion, ρ_LSI(Haar) = Ric_min = N/4.
+
+**Honesty note (session 647 audit):** this is a *named real constant*,
+defined as `bakryEmeryCurvature_SUN N`. The log-Sobolev inequality itself
+— and the Bakry-Émery criterion (Ricci lower bound ⇒ LSI) that justifies
+the value — is NOT formalized: no measure, Dirichlet form, or entropy
+inequality appears anywhere in this development. Nothing here proves that
+Haar measure on SU(N) satisfies an LSI with this (or any) constant. -/
 def logSobolevConstant_SUN (N : ℕ) : ℝ := bakryEmeryCurvature_SUN N
 
-/-- The log-Sobolev constant equals the curvature constant (Bakry-Émery). -/
+/-- Definitional unfolding: `logSobolevConstant_SUN` is *defined* as the
+curvature constant, so this is `rfl` — bookkeeping, NOT the Bakry-Émery
+theorem. The genuine Bakry-Émery statement (Ric ≥ ρ·g ⇒ Haar measure
+satisfies a log-Sobolev inequality with constant ρ) is a deep analytic
+result that is not formalized anywhere in this development (session 647
+audit; see the docstring on `logSobolevConstant_SUN`). -/
 theorem logSobolevConstant_eq_curvature (N : ℕ) :
     logSobolevConstant_SUN N = bakryEmeryCurvature_SUN N := rfl
 

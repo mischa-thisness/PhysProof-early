@@ -150,20 +150,30 @@ else
 fi
 
 # 1. Sorry scan
+# Propagate the scanner's status out of the subshell (audit 2026-06-10):
+# the old `|| true` meant the subshell's exit code came from the follow-up
+# python reading the OLD .sorry-db, which succeeds — so the core-failure
+# wait below could never fire and a stale sorry database shipped silently.
 (
-    bash scripts/sorry-scan.sh 2>"$TMPDIR_END/sorry-scan-errors" || true
+    SCAN_OK=1
+    bash scripts/sorry-scan.sh 2>"$TMPDIR_END/sorry-scan-errors" || SCAN_OK=0
     python3 -c "
 import json
 with open('.sorry-db') as f:
     s = json.load(f).get('stats', {})
 print(f\"{s.get('total',0)}|{s.get('done',0)}|{s.get('ready',0)}\")
 " 2>/dev/null || echo "0|0|0"
+    [ "$SCAN_OK" -eq 1 ]
 ) > "$TMPDIR_END/sorry-stats" &
 PID_SORRY=$!
 
-# 2. Reference scan
+# 2. Reference scan (scanner failure exits the subshell non-zero so the
+# core wait below counts it — audit 2026-06-10)
 (
-    python3 scripts/scan-references.py 2>/dev/null && python3 -c "
+    REFS_OK=1
+    python3 scripts/scan-references.py 2>/dev/null || REFS_OK=0
+    if [ "$REFS_OK" -eq 1 ]; then
+        python3 -c "
 import json
 try:
     with open('.references-db') as f:
@@ -171,6 +181,10 @@ try:
     print(f\"{s.get('files_with_references',0)} files, {s.get('total_entries',0)} entries\")
 except: print('unknown')
 " 2>/dev/null || echo "(reference scan skipped)"
+    else
+        echo "(reference scan skipped)"
+    fi
+    [ "$REFS_OK" -eq 1 ]
 ) > "$TMPDIR_END/ref-stats" &
 PID_REFS=$!
 
@@ -180,11 +194,19 @@ if $SKIP_REDUNDANT; then
     PID_VACUOUS=$!
 else
 (
-    python3 scripts/detect-vacuous.py --json 2>/dev/null | python3 -c "
+    # Split the pipeline so a detector failure is attributable (pipefail
+    # plus the consumer's own try/except previously masked it — audit
+    # 2026-06-10). Fallback count still printed; subshell exits 1.
+    if python3 scripts/detect-vacuous.py --json > "$TMPDIR_END/vacuous-raw" 2>/dev/null; then
+        python3 -c "
 import json, sys
 try: print(json.load(sys.stdin).get('total', 0))
 except: print(0)
-" 2>/dev/null || echo "0"
+" < "$TMPDIR_END/vacuous-raw" 2>/dev/null || echo "0"
+    else
+        echo "0"
+        exit 1
+    fi
 ) > "$TMPDIR_END/vacuous-count" &
 PID_VACUOUS=$!
 fi
@@ -195,7 +217,9 @@ if $SKIP_REDUNDANT; then
     PID_SIG_DRIFT=$!
 else
 (
-    python3 scripts/signature-registry.py --summary 2>/dev/null || echo "(signature check failed)"
+    # exit 1 on failure so the core wait counts it (audit 2026-06-10);
+    # the fallback string alone read as "Signatures: stable" downstream.
+    python3 scripts/signature-registry.py --summary 2>/dev/null || { echo "(signature check failed)"; exit 1; }
 ) > "$TMPDIR_END/sig-drift" &
 PID_SIG_DRIFT=$!
 fi
@@ -206,7 +230,8 @@ if $SKIP_REDUNDANT; then
     PID_CONTAGION=$!
 else
 (
-    python3 scripts/axiom-contagion.py --summary 2>/dev/null || echo "(contagion check failed)"
+    # exit 1 on failure so the core wait counts it (audit 2026-06-10)
+    python3 scripts/axiom-contagion.py --summary 2>/dev/null || { echo "(contagion check failed)"; exit 1; }
 ) > "$TMPDIR_END/contagion" &
 PID_CONTAGION=$!
 fi
@@ -290,7 +315,7 @@ PID_NOLINT=$!
 fi
 
 # Wait for Phase A — core integrity steps count failures; non-critical steps just warn
-wait $PID_SORRY      || { PHASE_FAILURES=$((PHASE_FAILURES + 1)); echo "  WARN: sorry scan failed"; }
+wait $PID_SORRY      || { PHASE_FAILURES=$((PHASE_FAILURES + 1)); echo "  WARN: sorry scan failed"; head -3 "$TMPDIR_END/sorry-scan-errors" 2>/dev/null | sed 's/^/    /' || true; }
 wait $PID_REFS       || { PHASE_FAILURES=$((PHASE_FAILURES + 1)); echo "  WARN: reference scan failed"; }
 wait $PID_VACUOUS    || { PHASE_FAILURES=$((PHASE_FAILURES + 1)); echo "  WARN: vacuous check failed"; }
 wait $PID_SIG_DRIFT  || { PHASE_FAILURES=$((PHASE_FAILURES + 1)); echo "  WARN: signature drift failed"; }
@@ -432,21 +457,24 @@ echo "  References: $REF_STATS"
 # cross-surface glossary drift, and doc numeric staleness — all already in
 # the make-integrity set but previously not invoked from end-session.sh.
 # Run in parallel; capture counts for regression alerting.
+# Logs land in the per-run $TMPDIR_END, not fixed /tmp names (audit
+# 2026-06-10): concurrent close-outs sharing /tmp/*-end.log read each
+# other's half-written logs and mis-attribute or mask violations.
 echo "  Truth audit:"
 (
-    python3 scripts/validate-statements.py > /tmp/validate-statements-end.log 2>&1 || true
+    python3 scripts/validate-statements.py > "$TMPDIR_END/validate-statements-end.log" 2>&1 || true
 ) > "$TMPDIR_END/truth-vs" &
 PID_TRUTH_VS=$!
 (
-    python3 scripts/mathlib-gaps.py --summary > /tmp/mathlib-gaps-end.log 2>&1 || true
+    python3 scripts/mathlib-gaps.py --summary > "$TMPDIR_END/mathlib-gaps-end.log" 2>&1 || true
 ) > "$TMPDIR_END/truth-mg" &
 PID_TRUTH_MG=$!
 (
-    python3 scripts/check-glossary-semantic.py > /tmp/glossary-semantic-end.log 2>&1 || true
+    python3 scripts/check-glossary-semantic.py > "$TMPDIR_END/glossary-semantic-end.log" 2>&1 || true
 ) > "$TMPDIR_END/truth-gs" &
 PID_TRUTH_GS=$!
 (
-    python3 scripts/check-doc-freshness.py > /tmp/doc-freshness-end.log 2>&1 || true
+    python3 scripts/check-doc-freshness.py > "$TMPDIR_END/doc-freshness-end.log" 2>&1 || true
 ) > "$TMPDIR_END/truth-df" &
 PID_TRUTH_DF=$!
 wait $PID_TRUTH_VS $PID_TRUTH_MG $PID_TRUTH_GS $PID_TRUTH_DF 2>/dev/null || true
@@ -454,7 +482,10 @@ wait $PID_TRUTH_VS $PID_TRUTH_MG $PID_TRUTH_GS $PID_TRUTH_DF 2>/dev/null || true
 # report double-counts the literal header lines `SUSPICIOUS:` and `LIKELY_BUG:`
 # which fire even when the audit found 0 of either (regression source for the
 # 30-session-recurring `false_statement_detected` event, fixed session 331).
-VS_JSON=/home/mischa/projects/PhysProof/.statement-validation.json
+# Relative path — the script cd's to the repo toplevel at the top; a
+# hardcoded /home/mischa path silently zeroed the counts from worktrees
+# or clones (audit 2026-06-10).
+VS_JSON=.statement-validation.json
 if [ -f "$VS_JSON" ]; then
     VS_SUSPICIOUS=$(python3 -c "import json; d=json.load(open('$VS_JSON')); print(d.get('stats',{}).get('suspicious',0))" 2>/dev/null || echo 0)
     VS_LIKELY_BUG=$(python3 -c "import json; d=json.load(open('$VS_JSON')); print(d.get('stats',{}).get('likely_bug',0))" 2>/dev/null || echo 0)
@@ -464,18 +495,26 @@ else
 fi
 VS_SUSPICIOUS=${VS_SUSPICIOUS:-0}
 VS_LIKELY_BUG=${VS_LIKELY_BUG:-0}
-GS_FAIL=$(grep -cE 'FAIL|drift' /tmp/glossary-semantic-end.log 2>/dev/null || true); GS_FAIL=${GS_FAIL:-0}
-DF_STALE=$(grep -cE 'stale|drift' /tmp/doc-freshness-end.log 2>/dev/null || true); DF_STALE=${DF_STALE:-0}
+GS_FAIL=$(grep -cE 'FAIL|drift' "$TMPDIR_END/glossary-semantic-end.log" 2>/dev/null || true); GS_FAIL=${GS_FAIL:-0}
+DF_STALE=$(grep -cE 'stale|drift' "$TMPDIR_END/doc-freshness-end.log" 2>/dev/null || true); DF_STALE=${DF_STALE:-0}
 echo "    Statement validation: $VS_SUSPICIOUS suspicious, $VS_LIKELY_BUG likely-bug"
-echo "    Build queue: $(tail -1 /tmp/mathlib-gaps-end.log 2>/dev/null | head -c 80)"
+echo "    Build queue: $(tail -1 "$TMPDIR_END/mathlib-gaps-end.log" 2>/dev/null | head -c 80)"
 echo "    Glossary semantic: $([ "$GS_FAIL" -eq 0 ] && echo 'clean' || echo "$GS_FAIL drift finding(s)")"
 echo "    Doc freshness: $([ "$DF_STALE" -eq 0 ] && echo 'clean' || echo "$DF_STALE stale doc(s)")"
 if [ "${VS_LIKELY_BUG:-0}" -gt 0 ] 2>/dev/null; then
     bash scripts/emit.sh stuck "false_statement_detected" "validate-statements flagged $VS_LIKELY_BUG likely-bug statement(s) — see .statement-validation.json" 2>/dev/null || true
 fi
 
-# ── Integrity gate: halt on CRITICAL regressions ──
+# ── Integrity gate ───────────────────────────────────────────────────
+# Two tiers (audit 2026-06-10 — the old "halt on CRITICAL regressions"
+# comment promised an enforcement the code never performed):
+#   * truth-critical findings (FALSE-DONE tautologies, true/trivial-
+#     injection signature drift) set INTEGRITY_CRITICAL, which skips
+#     commit+push in Phase D (override: ALLOW_INTEGRITY_REGRESSION=1);
+#   * everything else (vacuous regression, new contagion chains, new
+#     @[nolint] suppressions) stays warn-only via INTEGRITY_WARNINGS.
 INTEGRITY_WARNINGS=0
+INTEGRITY_CRITICAL=0
 
 # Vacuous regression
 if [ "$BEFORE_VACUOUS" = "-1" ]; then
@@ -490,13 +529,16 @@ else
     echo "  Vacuous: $AFTER_VACUOUS (unchanged)"
 fi
 
-# Signature drift — any drift is a warning
+# Signature drift — CRITICAL / true-injection drift is truth-critical
 if echo "$SIG_DRIFT_OUT" | grep -qi "CRITICAL\|true_injection\|trivial_injection"; then
     echo "  !! SIGNATURE DRIFT DETECTED:"
     echo "$SIG_DRIFT_OUT" | grep -iE "CRITICAL|true_injection|trivial_injection|condition_removed" | head -5 | sed 's/^/     /'
     INTEGRITY_WARNINGS=$((INTEGRITY_WARNINGS + 1))
+    INTEGRITY_CRITICAL=$((INTEGRITY_CRITICAL + 1))
 elif echo "$SIG_DRIFT_OUT" | grep -qi "drift\|changed\|weakened"; then
     echo "  Signatures: $(echo "$SIG_DRIFT_OUT" | head -1)"
+elif echo "$SIG_DRIFT_OUT" | grep -q "(signature check failed)"; then
+    echo "  Signatures: check FAILED (counted in core failures — NOT verified stable)"
 else
     echo "  Signatures: stable"
 fi
@@ -525,10 +567,11 @@ if [ "$VACUOUS_AXIOMS_COUNT" -gt 0 ] 2>/dev/null; then
     echo "  Vacuous axioms: $VACUOUS_AXIOMS_COUNT bare Prop fields"
 fi
 
-# Tautology / false-done regression
+# Tautology / false-done regression — truth-critical
 if [ "$FALSE_DONE_COUNT" -gt 0 ] 2>/dev/null; then
     echo "  !! FALSE-DONE: $FALSE_DONE_COUNT tautological proofs marked 'done' in sorry-db"
     INTEGRITY_WARNINGS=$((INTEGRITY_WARNINGS + 1))
+    INTEGRITY_CRITICAL=$((INTEGRITY_CRITICAL + 1))
 else
     echo "  Tautologies: $TAUTOLOGY_COUNT (0 false-done)"
 fi
@@ -545,6 +588,10 @@ fi
 if [ "$INTEGRITY_WARNINGS" -gt 0 ]; then
     echo ""
     echo "  *** $INTEGRITY_WARNINGS INTEGRITY WARNING(S) — review before next session ***"
+    if [ "$INTEGRITY_CRITICAL" -gt 0 ]; then
+        echo "  *** $INTEGRITY_CRITICAL truth-critical — Phase D commit+push will be BLOCKED ***"
+        echo "  *** (override: ALLOW_INTEGRITY_REGRESSION=1)                              ***"
+    fi
     echo ""
 fi
 
@@ -587,29 +634,35 @@ fi
 #   * meta-review.py      — drift detection (self-gates on cadence)
 # Run in parallel; captured to logs for inspection. Non-fatal.
 echo "  Governance closing:"
+# Per-run logs in $TMPDIR_END (audit 2026-06-10: fixed /tmp names let
+# concurrent close-outs clobber each other's gate inputs). Stable copies
+# of the two operator-facing logs land under .state/cache/ — TMPDIR_END
+# is removed on exit, so the emit messages must point somewhere durable.
 (
-    python3 scripts/governance-state.py > /tmp/governance-state-close.log 2>&1 || true
+    python3 scripts/governance-state.py > "$TMPDIR_END/governance-state-close.log" 2>&1 || true
 ) > "$TMPDIR_END/gov-state" &
 PID_GOV_STATE=$!
 (
-    python3 scripts/directive-audit.py > /tmp/directive-audit-close.log 2>&1 || true
+    python3 scripts/directive-audit.py > "$TMPDIR_END/directive-audit-close.log" 2>&1 || true
 ) > "$TMPDIR_END/gov-directive" &
 PID_GOV_DIR=$!
 (
-    python3 scripts/meta-review.py > /tmp/meta-review-close.log 2>&1 || true
+    python3 scripts/meta-review.py > "$TMPDIR_END/meta-review-close.log" 2>&1 || true
 ) > "$TMPDIR_END/gov-meta" &
 PID_GOV_META=$!
 wait $PID_GOV_STATE $PID_GOV_DIR $PID_GOV_META 2>/dev/null || true
-DIR_VIOL=$(grep -cE 'VIOLAT|violation|_NOT_ HONOURED' /tmp/directive-audit-close.log 2>/dev/null || true); DIR_VIOL=${DIR_VIOL:-0}
-META_DUE=$(grep -cE 'DRIFT|drift detected|CRITICAL' /tmp/meta-review-close.log 2>/dev/null || true); META_DUE=${META_DUE:-0}
-echo "    State snapshot: $(grep -m1 'Honest-count' /tmp/governance-state-close.log 2>/dev/null || echo '(unavailable)')"
+mkdir -p .state/cache 2>/dev/null || true
+cp "$TMPDIR_END/directive-audit-close.log" "$TMPDIR_END/meta-review-close.log" .state/cache/ 2>/dev/null || true
+DIR_VIOL=$(grep -cE 'VIOLAT|violation|_NOT_ HONOURED' "$TMPDIR_END/directive-audit-close.log" 2>/dev/null || true); DIR_VIOL=${DIR_VIOL:-0}
+META_DUE=$(grep -cE 'DRIFT|drift detected|CRITICAL' "$TMPDIR_END/meta-review-close.log" 2>/dev/null || true); META_DUE=${META_DUE:-0}
+echo "    State snapshot: $(grep -m1 'Honest-count' "$TMPDIR_END/governance-state-close.log" 2>/dev/null || echo '(unavailable)')"
 echo "    Directive audit: $([ "$DIR_VIOL" -eq 0 ] && echo 'clean' || echo "$DIR_VIOL violation(s)")"
 echo "    Meta-review: $([ "$META_DUE" -eq 0 ] && echo 'no drift' || echo "$META_DUE drift finding(s)")"
 if [ "${DIR_VIOL:-0}" -gt 0 ] 2>/dev/null; then
-    bash scripts/emit.sh stuck "directive_violation" "directive-audit flagged $DIR_VIOL violation(s) — see /tmp/directive-audit-close.log" 2>/dev/null || true
+    bash scripts/emit.sh stuck "directive_violation" "directive-audit flagged $DIR_VIOL violation(s) — see .state/cache/directive-audit-close.log" 2>/dev/null || true
 fi
 if [ "${META_DUE:-0}" -gt 0 ] 2>/dev/null; then
-    bash scripts/emit.sh insight "meta_review_drift" "meta-review detected $META_DUE drift finding(s) — see /tmp/meta-review-close.log" 2>/dev/null || true
+    bash scripts/emit.sh insight "meta_review_drift" "meta-review detected $META_DUE drift finding(s) — see .state/cache/meta-review-close.log" 2>/dev/null || true
 fi
 
 # Store vacuous count in .sorry-db for next session's baseline
@@ -633,6 +686,28 @@ except: pass
 # ══════════════════════════════════════════════════════════════════════
 echo "-> Phase B: Documentation + artifacts..."
 
+# Derive the build status instead of asserting it (audit 2026-06-10):
+# make end never runs lake, so BUILD_STATUS=clean was a fabrication that
+# landed verbatim in CLAUDE.md ("Build completed successfully") and on
+# the live dashboard. "clean" is only honest when .build-clean-stamp
+# (touched by start-session.sh after a verified clean build) is still
+# fresh relative to every .lean/lakefile/toolchain file; otherwise the
+# status is genuinely unknown and both surfaces should say so.
+derive_build_status() {
+    if check_lean_changes .build-clean-stamp; then
+        echo unknown
+    else
+        echo clean
+    fi
+}
+DERIVED_BUILD_STATUS=$(derive_build_status)
+if [ "$DERIVED_BUILD_STATUS" = "clean" ]; then
+    CLAUDE_BUILD_STATUS=clean
+else
+    CLAUDE_BUILD_STATUS="Build not verified at session end (.lean files changed after the last verified clean build — run \`lake build\`)."
+fi
+echo "  Build status (derived from .build-clean-stamp): $DERIVED_BUILD_STATUS"
+
 # 7. Sorry regression guards
 (
     python3 scripts/generate-guards.py 2>&1
@@ -641,7 +716,7 @@ PID_GUARDS=$!
 
 # 8. Update CLAUDE.md + README.md
 (
-    BUILD_STATUS=clean bash scripts/update-claude-context.sh 2>&1
+    BUILD_STATUS="$CLAUDE_BUILD_STATUS" bash scripts/update-claude-context.sh 2>&1
 ) > "$TMPDIR_END/claude-update" &
 PID_CLAUDE=$!
 
@@ -904,7 +979,7 @@ else
     # would re-enter through the front door — make it unmissable.
     echo "  ⚠ CLAUDE.md regeneration FAILED — always-loaded docs may now be stale"
     echo "    first output line: $(echo "$CLAUDE_OUTPUT" | head -1)"
-    echo "    fix: BUILD_STATUS=clean bash scripts/update-claude-context.sh"
+    echo "    fix: bash scripts/update-claude-context.sh   (no BUILD_STATUS env — it runs lake build and derives the real status)"
 fi
 
 JOURNAL_CHECK=$(cat "$TMPDIR_END/journal-check" 2>/dev/null || echo "")
@@ -1255,6 +1330,32 @@ if [ "${SVG_MISSING:-0}" -eq 1 ] \
     bash scripts/emit.sh pipeline_step "svg_missing_guard" "missing session SVG — commit+push skipped" 2>/dev/null || true
 fi
 
+# ── Integrity-regression guard (audit 2026-06-10) ───────────────────
+# Makes the Phase A integrity gate real for the truth-critical subset:
+# FALSE-DONE tautologies or true/trivial-injection signature drift skip
+# commit+push instead of riding through on a warning banner. Defers to
+# the phantom/vacuous/SVG guards (they already skip Phase D).
+# Opt out with ALLOW_INTEGRITY_REGRESSION=1.
+INTEGRITY_BLOCK=0
+if [ "${INTEGRITY_CRITICAL:-0}" -gt 0 ] \
+   && [ "${PHANTOM_DETECTED:-0}" -eq 0 ] \
+   && [ "${VACUOUS_DETECTED:-0}" -eq 0 ] \
+   && [ "${SVG_MISSING_BLOCK:-0}" -eq 0 ] \
+   && [ "${ALLOW_INTEGRITY_REGRESSION:-0}" != "1" ]; then
+    echo ""
+    echo "  ╔══════════════════════════════════════════════════════════╗"
+    echo "  ║  ⚠  TRUTH-CRITICAL INTEGRITY REGRESSION — skipping       ║"
+    echo "  ║  commit+push. $INTEGRITY_CRITICAL finding(s): FALSE-DONE tautologies     "
+    echo "  ║  and/or true/trivial-injection signature drift (see the  ║"
+    echo "  ║  integrity gate output above). Fix the regression, then  ║"
+    echo "  ║  re-run make end.                                        ║"
+    echo "  ║  (override with ALLOW_INTEGRITY_REGRESSION=1)            ║"
+    echo "  ╚══════════════════════════════════════════════════════════╝"
+    echo ""
+    INTEGRITY_BLOCK=1
+    bash scripts/emit.sh pipeline_step "integrity_guard" "truth-critical integrity regression ($INTEGRITY_CRITICAL finding(s)) — commit+push skipped" 2>/dev/null || true
+fi
+
 # Phantom-guard: skip commit entirely if PHANTOM_DETECTED was set above.
 if [ "${PHANTOM_DETECTED:-0}" -eq 1 ]; then
     echo "  Phantom session — Phase D SKIPPED (no commit, no push)"
@@ -1265,6 +1366,11 @@ if [ "${PHANTOM_DETECTED:-0}" -eq 1 ]; then
 elif [ "${SVG_MISSING_BLOCK:-0}" -eq 1 ]; then
     echo "  Missing SVG — Phase D SKIPPED (no commit, no push)"
     echo "  (Work staged; compose JOURNAL/session-NNN.svg, then re-run make end)"
+    COMMIT_OK=0
+    rm -f .session-loop-yield 2>/dev/null || true
+elif [ "${INTEGRITY_BLOCK:-0}" -eq 1 ]; then
+    echo "  Truth-critical integrity regression — Phase D SKIPPED (no commit, no push)"
+    echo "  (Fix the regression, or re-run with ALLOW_INTEGRITY_REGRESSION=1)"
     COMMIT_OK=0
     rm -f .session-loop-yield 2>/dev/null || true
 elif [ "${VACUOUS_DETECTED:-0}" -eq 1 ]; then
@@ -1351,8 +1457,11 @@ SESSION_RECAP=$(python3 scripts/session_helpers.py session-recap \
     --new-proofs "$NEW_PROOFS" --done "$DONE" --total "$TOTAL" 2>/dev/null || echo "$MSG")
 
 # Parallel: dashboard sync, SourceHut sync, session recap emit, usage stats
+# BUILD_STATUS is re-derived here (not asserted "clean" — audit 2026-06-10):
+# Phase B's generate-guards.py may have touched .lean files since the
+# Phase B derivation, so check the stamp again right before publishing.
 (
-    SKIP_BUILD=1 SKIP_BRIDGE=1 BUILD_STATUS=clean bash scripts/push-dashboard.sh 2>&1  # SKIP_BRIDGE: already bridged in Phase A
+    SKIP_BUILD=1 SKIP_BRIDGE=1 BUILD_STATUS="$(derive_build_status)" bash scripts/push-dashboard.sh 2>&1  # SKIP_BRIDGE: already bridged in Phase A
 ) > "$TMPDIR_END/dashboard-sync" &
 PID_DASH=$!
 

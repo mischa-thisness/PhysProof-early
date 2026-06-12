@@ -22,21 +22,42 @@ set -euo pipefail
 PROJECT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$PROJECT_DIR"
 
-MODULE="${1:-}"
+MODULE=""
 ONCE=false
 HEARTBEAT_WARN=400000
 BUILD_TIMES=()
 MAX_TRACKED=10
 
-for arg in "$@"; do
-    case "$arg" in
-        --once) ONCE=true ;;
+# Parse flags with a while/case/shift loop. The old `for arg in "$@"` with a
+# `shift` inside only worked when --heartbeat-warn happened to be $2; anywhere
+# else HEARTBEAT_WARN ended up holding the flag string itself and the integer
+# comparison against it later threw an error.
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --once)
+            ONCE=true
+            ;;
         --heartbeat-warn)
-            shift
-            HEARTBEAT_WARN="${2:-400000}"
+            if [ $# -ge 2 ]; then
+                HEARTBEAT_WARN="$2"
+                shift
+            else
+                HEARTBEAT_WARN=400000
+            fi
+            ;;
+        *)
+            if [ -z "$MODULE" ]; then
+                MODULE="$1"
+            fi
             ;;
     esac
+    shift
 done
+
+if ! [[ "$HEARTBEAT_WARN" =~ ^[0-9]+$ ]]; then
+    echo "ERROR: --heartbeat-warn requires a numeric value (got '$HEARTBEAT_WARN')"
+    exit 64
+fi
 
 if [ -z "$MODULE" ]; then
     echo "Usage: bash scripts/watch-build.sh <Module.Path>"
@@ -153,11 +174,22 @@ do_build() {
     local start_time=$(date +%s)
     echo "  [$(date +%H:%M:%S)] Building $FULL_MODULE..."
 
-    local output
-    output=$(lake build "$FULL_MODULE" 2>&1) || true
+    # Route through the flock wrapper so a watcher rebuild can never stampede
+    # against a concurrent session/agent build (feedback_lake_build_wrapper —
+    # every lake build goes through scripts/lake-build.sh). LAKE_NO_EMIT=1
+    # because this script emits its own structured event below.
+    local output rc=0
+    output=$(LAKE_NO_EMIT=1 bash "$PROJECT_DIR/scripts/lake-build.sh" "$FULL_MODULE" 2>&1) || rc=$?
 
     local end_time=$(date +%s)
     local duration=$((end_time - start_time))
+
+    if [ "$rc" -eq 75 ]; then
+        # EX_TEMPFAIL from the wrapper: build lock held elsewhere and the wait
+        # timed out — not a compile failure, and not a success either.
+        echo "  [$(date +%H:%M:%S)] Skipped: build lock held by another build (wrapper exit 75 after ${duration}s)"
+        return 1
+    fi
 
     echo "  [$(date +%H:%M:%S)] Build completed in ${duration}s"
 
@@ -166,8 +198,13 @@ do_build() {
 
     track_build_time "$duration"
 
-    # Count sorrys in the file
-    local sorry_count=$(grep -c '\bsorry\b' "$FILE_PATH" 2>/dev/null || echo 0)
+    # Count sorrys in the file. `grep -c` prints "0" AND exits 1 on zero
+    # matches, so `|| echo 0` appended a second line ("0\n0") that corrupted
+    # the emitted message — swallow the exit code and default instead
+    # (same fix lake-build.sh documents for its own counters).
+    local sorry_count
+    sorry_count=$(grep -c '\bsorry\b' "$FILE_PATH" 2>/dev/null || true)
+    sorry_count=${sorry_count:-0}
     echo "  Sorry count in file: $sorry_count"
 
     # Emit build event

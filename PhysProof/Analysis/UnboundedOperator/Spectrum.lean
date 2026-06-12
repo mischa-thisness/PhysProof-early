@@ -7,7 +7,7 @@ blocks: pvm_bridge
 blockedBy: adjoint
 desc: Resolvent set and spectral decomposition for unbounded operators
 relevance: The mass gap is defined spectrally: Δ > 0 means the Hamiltonian's spectrum is {0} ∪ [Δ, ∞). The resolvent set, spectral decomposition into point/continuous/residual spectrum, and reality of the spectrum for self-adjoint operators are all prerequisites for the millennium problem statement.
-diffRationale: Mathlib already has spectrum and resolventSet for Banach algebras with key results (resolvent set is open, spectrum is nonempty). Extending to unbounded operators requires defining the resolvent via (T - λ)⁻¹ as a bounded operator, which is moderate since the algebraic framework exists. 1 sorry remains (bounded inverse construction in spectrum_eq_union).
+diffRationale: 0 sorrys — fully proved (the former bounded-inverse sorry in spectrum_eq_union was closed via closed_bijective_boundedInverse). Mathlib already has spectrum and resolventSet for Banach algebras with key results (resolvent set is open, spectrum is nonempty); extending to unbounded operators required defining the resolvent via (T - λ)⁻¹ as a bounded operator.
 ref: Reed & Simon Vol. I, Thm VII.11
 url: https://en.wikipedia.org/wiki/Spectrum_(functional_analysis)
 links:
@@ -303,7 +303,8 @@ theorem spectrum_eq_union (hclosed : T.IsClosed) :
         · -- ¬Surjective: if surjective + injective → bijective → resolvent set
           -- For a general unbounded operator, bijectivity alone doesn't give
           -- bounded inverse. For closed operators, the closed graph theorem
-          -- fills this gap. We leave this narrow case as sorry.
+          -- fills this gap — closed here via closed_bijective_boundedInverse
+          -- (the former sorry in this narrow case; stale comment fixed 2026-06-11).
           intro hsurj
           exact hz_not_res ⟨⟨hinj, hsurj⟩,
             closed_bijective_boundedInverse T z hclosed hinj hsurj⟩

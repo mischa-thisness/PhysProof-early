@@ -46,6 +46,12 @@ WATCHDOG_MARKERS = ('[auto]', 'specific strategy events to follow', 'briefing in
 
 LINE_RE = re.compile(r'^\[(\d{2}):(\d{2}):(\d{2})\]\s+(\S+)\s*\|\s*([^|]*)\s*\|\s*(.*)$')
 
+# Date-aware epoch field emit.sh appends to `limits` lines (s615; the
+# budget-guard.py precedent). Used to re-anchor the HH:MM:SS-only timeline
+# in sessions that span midnights — a 24h budget-paced loop would otherwise
+# alias a 25h silence down to 1h and the nudge hooks would never fire.
+_TS_EPOCH_RE = re.compile(r",ts:(\d+)\b")
+
 
 def _to_min(h, m, s):
     return h * 60 + m + s / 60.0
@@ -81,19 +87,41 @@ def analyze():
     if not session:
         return (-1, 'none', False)
 
-    last_ts = None          # newest timestamp seen (proxy for "now")
+    last_ts = None          # newest absolute timestamp seen (proxy for "now")
     last_cog_ts = None
     last_cog_type = 'none'
+    day_offset = 0.0        # minutes accumulated across midnight crossings
+    prev_raw = None         # previous line's raw HH:MM:SS minutes
+    epoch_origin = None     # epoch_min - abs_min at the last ts:EPOCH anchor
     for line in session:
         m = LINE_RE.match(line.rstrip())
         if not m:
             continue
         h, mm, s = int(m.group(1)), int(m.group(2)), int(m.group(3))
         etype, target, message = m.group(4), m.group(5).strip(), m.group(6).strip()
-        ts = _to_min(h, mm, s)
-        last_ts = ts
+        raw = _to_min(h, mm, s)
+        # Day rollover: HH:MM:SS carries no date, so a backward jump in the
+        # (chronological) log means we crossed midnight. 5 min of tolerance
+        # absorbs writer jitter without swallowing a real crossing.
+        if prev_raw is not None and raw < prev_raw - 5:
+            day_offset += 24 * 60
+        prev_raw = raw
+        abs_min = day_offset + raw
+        # Re-anchor on ts:EPOCH (limits lines): catches midnights the
+        # rollover scan misses when the log is silent for a full day.
+        em = _TS_EPOCH_RE.search(message)
+        if em:
+            epoch_min = int(em.group(1)) / 60.0
+            if epoch_origin is None:
+                epoch_origin = epoch_min - abs_min
+            else:
+                missed_days = round(((epoch_min - epoch_origin) - abs_min) / (24 * 60))
+                if missed_days > 0:
+                    day_offset += missed_days * 24 * 60
+                    abs_min = day_offset + raw
+        last_ts = abs_min
         if is_genuine_cognitive(etype, target, message):
-            last_cog_ts = ts
+            last_cog_ts = abs_min
             last_cog_type = etype
 
     if last_ts is None:
@@ -101,9 +129,7 @@ def analyze():
     if last_cog_ts is None:
         return (999, 'none', True)
 
-    silence = last_ts - last_cog_ts
-    if silence < 0:          # crossed midnight
-        silence += 24 * 60
+    silence = max(0.0, last_ts - last_cog_ts)
     return (int(round(silence)), last_cog_type, True)
 
 

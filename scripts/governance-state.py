@@ -24,6 +24,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -59,17 +60,63 @@ def _iso(dt: datetime) -> str:
 
 
 ACTIVITY_LOG = ROOT / "JOURNAL" / "activity.log"
+EMIT_STATS_STAMP = ROOT / ".emit-stats-done"
 _LIMITS_RE = re.compile(r"5h:(\d+)/(\d+)/(\d+),7d:(\d+)/(\d+)/(\d+)")
+_TS_EPOCH_RE = re.compile(r"\bts:(\d{9,})")
+_TS_PREFIX_RE = re.compile(r"^\[(\d\d):(\d\d):(\d\d)\]")
+STALE_AFTER_SECONDS = 600  # mirror budget-guard.py (s614 hardening)
 
 
-def _live_budget() -> dict[str, int] | None:
+def _limits_line_age(s: str) -> int | None:
+    """Age in seconds of a limits line — mirrors budget-guard.py.
+
+    Preferred: the exact `ts:EPOCH` field emit.sh appends (s615).
+    Fallback: the dateless [HH:MM:SS] prefix with midnight wrap, cross-
+    checked against the .emit-stats-done mtime (the same `emit.sh --stats`
+    run touches it seconds after writing the limits line) so a day-old
+    line can't alias as fresh.
+    """
+    m = _TS_EPOCH_RE.search(s)
+    if m:
+        try:
+            return int(max(0, time.time() - int(m.group(1))))
+        except Exception:
+            pass
+    m = _TS_PREFIX_RE.match(s.strip())
+    if not m:
+        return None
+    try:
+        hh, mm, ss = (int(x) for x in m.groups())
+        now = datetime.now().astimezone()
+        stamp = now.replace(hour=hh, minute=mm, second=ss, microsecond=0)
+        age = (now - stamp).total_seconds()
+        if age < -60:  # stamp in the "future" → it was yesterday
+            age += 86400
+        age = int(max(0, age))
+    except Exception:
+        return None
+    try:
+        stamp_age = int(time.time() - EMIT_STATS_STAMP.stat().st_mtime)
+        if stamp_age > age + 120:
+            age = stamp_age
+    except OSError:
+        pass
+    return age
+
+
+def _live_budget() -> dict[str, Any] | None:
     """Read the most recent `limits` event straight from activity.log.
 
     Single source of truth, identical to budget-guard.py: the emit-sysmetrics
     daemon refreshes this line every ~60s from the real API, whereas
     .temporal-state.json is a cache regenerated only at session-open and can
-    drift stale during a long autonomous run. Returns the FRESH 5h window so
-    governance never reports a stale reset countdown.
+    drift stale during a long autonomous run.
+
+    The daemons die between sessions, so the newest limits line can itself
+    be hours old: the result carries `stale` (line older than 600s, same
+    rule as budget-guard.py) and `age_seconds` so build_state can label the
+    source `stale-activity-log` instead of presenting a dead daemon's
+    countdown as live telemetry.
     """
     if not ACTIVITY_LOG.exists():
         return None
@@ -92,7 +139,13 @@ def _live_budget() -> dict[str, int] | None:
                         continue
                     used, cap, secs = (int(x) for x in m.groups()[:3])
                     pct = (used * 100 // cap) if cap else used
-                    return {"used_pct": pct, "secs_remaining": secs}
+                    age = _limits_line_age(s)
+                    return {
+                        "used_pct": pct,
+                        "secs_remaining": secs,
+                        "age_seconds": age,
+                        "stale": age is not None and age > STALE_AFTER_SECONDS,
+                    }
         return None
     except Exception:
         return None
@@ -239,10 +292,15 @@ def build_state() -> dict[str, Any]:
         # Prefer the LIVE limits line (60s daemon refresh) over the
         # session-open temporal cache, which drifts stale during a long
         # autonomous run. Fall back to the cache if no limits line exists.
+        # A limits line older than 600s (dead daemon) is still used but
+        # labeled stale-activity-log so consumers can tell.
         "budget": (lambda live: {
             "used_pct": live["used_pct"] if live else temporal.get("budget_used_pct"),
             "secs_remaining": live["secs_remaining"] if live else temporal.get("budget_secs_remaining"),
-            "source": "live-activity-log" if live else "temporal-cache",
+            "source": (("stale-activity-log" if live.get("stale")
+                        else "live-activity-log")
+                       if live else "temporal-cache"),
+            "data_age_seconds": live.get("age_seconds") if live else None,
         })(_live_budget()),
         "regime": {
             "kind": regime.get("regime"),
@@ -271,7 +329,11 @@ def render(state: dict[str, Any]) -> str:
     bud = state["budget"]
     if bud.get("used_pct") is not None:
         mins = (bud.get("secs_remaining") or 0) // 60
-        lines.append(f"Reset countdown:     {mins}m until refresh ({bud['used_pct']}% of 5h window elapsed)")
+        stale_tag = ""
+        if bud.get("source") == "stale-activity-log":
+            age_m = (bud.get("data_age_seconds") or 0) // 60
+            stale_tag = f"  [STALE — limits line {age_m}m old, daemon likely dead]"
+        lines.append(f"Reset countdown:     {mins}m until refresh ({bud['used_pct']}% of 5h window elapsed){stale_tag}")
     else:
         lines.append("Reset countdown:     unknown")
 

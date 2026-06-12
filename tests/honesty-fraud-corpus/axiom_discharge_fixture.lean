@@ -36,6 +36,16 @@ theorem fraud_tactic_apply -- CORPUS-axiom_discharge
     (n : ℕ) : SpecialProp n := by
   apply fraud_special_axiom
 
+/-- A private axiom — the census must see it (s647: 43 `private axiom`
+    declarations were invisible to the `^axiom` regex). -/
+private axiom fraud_private_axiom : SomeProp
+
+/-- Axiom-discharged AND hidden behind `private` — the s647 regression
+    class (SpectralTheorem.lean's private wrapper theorems). -/
+private theorem fraud_private_discharge -- CORPUS-axiom_discharge
+    : SomeProp :=
+  fraud_private_axiom
+
 /-- Negative control: actual proof using `decide`/`rfl`. -/
 theorem clean_decide -- CORPUS-CLEAN
     : 1 + 1 = 2 := by decide

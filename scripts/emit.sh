@@ -68,9 +68,13 @@ log_activity() {
 }
 
 # ── Load env ─────────────────────────────────────────────────────────
+# Anchored lookups (audit 2026-06-10): an unanchored grep also matched
+# commented-out lines (# PHYSPROOF_DASH_URL=old), yielding a multi-line
+# value that failed the https:// guard and silently queued every event.
+# Mirrors the anchored form in sync-nature.sh / sync-heartbeats.sh.
 if [ -f "$PROJECT_DIR/.env" ]; then
-    PHYSPROOF_DASH_URL="${PHYSPROOF_DASH_URL:-$(grep PHYSPROOF_DASH_URL "$PROJECT_DIR/.env" 2>/dev/null | cut -d= -f2-)}"
-    PHYSPROOF_SYNC_KEY="${PHYSPROOF_SYNC_KEY:-$(grep PHYSPROOF_SYNC_KEY "$PROJECT_DIR/.env" 2>/dev/null | cut -d= -f2-)}"
+    PHYSPROOF_DASH_URL="${PHYSPROOF_DASH_URL:-$(grep -E '^PHYSPROOF_DASH_URL=' "$PROJECT_DIR/.env" 2>/dev/null | head -1 | cut -d= -f2-)}"
+    PHYSPROOF_SYNC_KEY="${PHYSPROOF_SYNC_KEY:-$(grep -E '^PHYSPROOF_SYNC_KEY=' "$PROJECT_DIR/.env" 2>/dev/null | head -1 | cut -d= -f2-)}"
 fi
 
 DASH_URL="${PHYSPROOF_DASH_URL:-}"

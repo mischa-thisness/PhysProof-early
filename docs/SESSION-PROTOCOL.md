@@ -371,10 +371,10 @@ Sections are organized in three acts plus a reference appendix. The validator ch
 | Event | Hook | What it does |
 |-------|------|-------------|
 | `SessionStart` | `prune-worktrees.sh` | Remove worktrees >24h old, clean orphan branches |
-| `SessionStart` | `enforce-briefing-ingestion.js` | Verify session briefing was read |
-| `PostToolUse` (Write\|Edit) | HTML validator | Validate `.html` files aren't corrupted |
+| `PreToolUse` (Task\|Agent) | `enforce-briefing-ingestion.js` | Block subagent launches until briefing ingested + stats emitted |
+| `PostToolUse` (Write\|Edit) | HTML readability check | Verify `.html` files are readable UTF-8 (no syntax validation) |
 | `PostToolUse` (Write\|Edit) | Lean env check | Verify Lean toolchain is accessible after `.lean` edits |
-| `PreToolUse` (Bash) | `sorry-db-guard.sh` | Block `update-sorry.py --status done` if no recent `lake build` (>10m) |
+| `PreToolUse` (Bash) | `sorry-db-guard.sh` | Block `update-sorry.py --status done` unless last `scripts/lake-build.sh` run succeeded recently (≤10m) |
 | `Stop` | `mid-session-checkpoint.sh` | Warn if 2+ hours elapsed with 0 commits/0 emits |
 
 ### Git hooks (`.git/hooks/pre-commit`, untracked — guard scripts are tracked)

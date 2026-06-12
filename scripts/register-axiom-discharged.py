@@ -40,6 +40,9 @@ PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SORRY_DB = os.path.join(PROJECT_DIR, ".sorry-db")
 REPORT = os.path.join(PROJECT_DIR, ".axiom-discharge-report.json")
 
+sys.path.insert(0, os.path.join(PROJECT_DIR, "scripts"))
+from _sorry_stats import recount_stats  # noqa: E402
+
 DIFFICULTY_MARKER_RE = re.compile(r"DIFFICULTY:\s*(.+)", re.IGNORECASE)
 # Longest-match-first so "very hard" beats "hard", "medium-hard" beats "hard"
 DIFFICULTY_TOKENS = [
@@ -209,9 +212,11 @@ def main():
     sorrys.sort(key=lambda s: (s.get("file", ""), s.get("line", 0)))
     db["sorrys"] = sorrys
 
-    stats = db.setdefault("stats", {})
-    stats["total"] = len(sorrys)
-    stats["done"] = sum(1 for s in sorrys if s.get("status") == "done")
+    # Canonical recount (shared with update-sorry.py / sorry-scan.sh semantics):
+    # total = OPEN entries, done = genuine done excluding vacuous. Recounting
+    # inline with total=len(all entries) corrupted the honest-count headline
+    # the briefing composer reads from .sorry-db['stats'] (s647 audit).
+    stats = recount_stats(db)
     stats["last_register_axiom_discharged"] = datetime.now(timezone.utc).isoformat()
 
     # Atomic write with JSON validation

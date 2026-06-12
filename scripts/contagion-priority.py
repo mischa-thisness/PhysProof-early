@@ -21,6 +21,7 @@ import json
 import os
 import sys
 import argparse
+import tempfile
 from datetime import datetime
 from collections import defaultdict
 
@@ -46,6 +47,19 @@ def load_json(path):
             return json.load(f)
     except Exception:
         return {}
+
+
+def atomic_write_json(path, obj):
+    """Atomic JSON write (tmp + os.replace). The briefing composer and the
+    loop's target ranking read these files while daemons run concurrently —
+    a mid-write interrupt must not leave truncated JSON. Same pattern as
+    detect-vacuous.py's save_sorry_db."""
+    with tempfile.NamedTemporaryFile('w', dir=os.path.dirname(path) or '.',
+                                     suffix=os.path.basename(path) + '.tmp',
+                                     delete=False) as tmp:
+        json.dump(obj, tmp, indent=2)
+        tmp_path = tmp.name
+    os.replace(tmp_path, path)
 
 
 def build_poison_graph(contagion_db):
@@ -243,13 +257,11 @@ def main():
         'frontier_count': sum(1 for s in scored if s['is_frontier']),
         'targets': scored,
     }
-    with open(OUTPUT_PATH, 'w') as f:
-        json.dump(ranking, f, indent=2)
+    atomic_write_json(OUTPUT_PATH, ranking)
 
     if args.heatmap:
         heatmap = generate_heatmap(scored, poison_sources, poisoned_targets)
-        with open(HEATMAP_PATH, 'w') as f:
-            json.dump({'nodes': heatmap, 'generated': datetime.now().isoformat()}, f, indent=2)
+        atomic_write_json(HEATMAP_PATH, {'nodes': heatmap, 'generated': datetime.now().isoformat()})
         if args.json:
             print(json.dumps({'nodes': heatmap}, indent=2))
         else:

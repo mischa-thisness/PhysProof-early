@@ -13,6 +13,7 @@ Usage:
 """
 
 import argparse
+import fcntl
 import json
 import os
 import re
@@ -194,73 +195,93 @@ def check_compliance_db():
     return 'GREEN', 'Emission compliance DB exists', None
 
 
+def _run_fixer(cmd, timeout):
+    """Run a repair subprocess; True only on exit 0.
+
+    A fixer that runs but fails (non-zero returncode) used to be reported
+    as a completed repair; now the failure and its stderr tail surface.
+    """
+    try:
+        result = subprocess.run(
+            cmd, capture_output=True, text=True,
+            timeout=timeout, cwd=str(PROJECT_ROOT)
+        )
+    except Exception as e:
+        print(f"    Failed: {e}")
+        return False
+    if result.returncode != 0:
+        tail = (result.stderr or result.stdout or '').strip().splitlines()[-3:]
+        detail = f" — {' | '.join(tail)}" if tail else ""
+        print(f"    Failed: exit {result.returncode}{detail}")
+        return False
+    return True
+
+
 def run_repair(check_name, repair_action):
     """Execute auto-repair for a check."""
     if repair_action == 'rebuild' and check_name == 'strategy_index':
         print(f"  Repairing: rebuilding strategy index...")
-        try:
-            subprocess.run(
-                ['python3', 'scripts/strategy-index.py', '--rebuild'],
-                capture_output=True, timeout=60, cwd=str(PROJECT_ROOT)
-            )
-            return True
-        except Exception as e:
-            print(f"    Failed: {e}")
-            return False
+        return _run_fixer(
+            ['python3', 'scripts/strategy-index.py', '--rebuild'], timeout=60)
 
     elif repair_action == 'rebuild' and check_name == 'contagion_db':
         print(f"  Repairing: rebuilding contagion DB...")
-        try:
-            subprocess.run(
-                ['python3', 'scripts/axiom-contagion.py'],
-                capture_output=True, timeout=120, cwd=str(PROJECT_ROOT)
-            )
-            return True
-        except Exception as e:
-            print(f"    Failed: {e}")
-            return False
+        return _run_fixer(
+            ['python3', 'scripts/axiom-contagion.py'], timeout=120)
 
     elif repair_action == 'restart':
         print(f"  Repairing: restarting daemons...")
-        try:
-            subprocess.run(
-                ['bash', 'scripts/start-daemons.sh'],
-                capture_output=True, timeout=30, cwd=str(PROJECT_ROOT)
-            )
-            return True
-        except Exception as e:
-            print(f"    Failed: {e}")
-            return False
+        return _run_fixer(
+            ['bash', 'scripts/start-daemons.sh'], timeout=30)
 
     elif repair_action == 'archive':
         print(f"  Repairing: archiving activity log...")
         log_path = PROJECT_ROOT / 'JOURNAL' / 'activity.log'
         archive_path = PROJECT_ROOT / 'JOURNAL' / f'activity-{datetime.now().strftime("%Y%m%d")}.log.bak'
+        lock_path = PROJECT_ROOT / '.activity-log.lock'
         try:
-            # Keep last 2000 lines, archive the rest
-            lines = log_path.read_text().splitlines()
-            if len(lines) > 2000:
-                archive_lines = lines[:-2000]
-                keep_lines = lines[-2000:]
-                archive_path.write_text('\n'.join(archive_lines) + '\n')
-                log_path.write_text('\n'.join(keep_lines) + '\n')
-                print(f"    Archived {len(archive_lines)} lines to {archive_path.name}")
-                return True
+            # Serialize against concurrent appenders: emit.sh (and the
+            # ~60s daemons that call it) append under the same
+            # .activity-log.lock sidecar that rotate-activity-log.sh uses.
+            # Without the lock, any line appended between read and rewrite
+            # is silently dropped.
+            with open(lock_path, 'a') as lock_f:
+                acquired = False
+                for _ in range(10):
+                    try:
+                        fcntl.flock(lock_f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                        acquired = True
+                        break
+                    except OSError:
+                        time.sleep(1)
+                if not acquired:
+                    print("    Skipped: .activity-log.lock busy >10s "
+                          "— log left unarchived")
+                    return False
+                # Keep last 2000 lines, archive the rest
+                lines = log_path.read_text().splitlines()
+                if len(lines) > 2000:
+                    archive_lines = lines[:-2000]
+                    keep_lines = lines[-2000:]
+                    # APPEND, never overwrite: a second same-day archival
+                    # must not destroy the first run's archived lines
+                    # (they were already removed from the live log).
+                    with open(archive_path, 'a') as af:
+                        af.write('\n'.join(archive_lines) + '\n')
+                    # Atomic replace of the live log — no torn write.
+                    tmp_path = log_path.with_name(log_path.name + '.tmp')
+                    tmp_path.write_text('\n'.join(keep_lines) + '\n')
+                    os.replace(tmp_path, log_path)
+                    print(f"    Archived {len(archive_lines)} lines to {archive_path.name}")
+                    return True
         except Exception as e:
             print(f"    Failed: {e}")
             return False
 
     elif repair_action == 'rebuild-analytics':
         print(f"  Repairing: rebuilding analytics DB...")
-        try:
-            subprocess.run(
-                ['python3', 'scripts/emission-analytics.py', '--json'],
-                capture_output=True, timeout=120, cwd=str(PROJECT_ROOT)
-            )
-            return True
-        except Exception as e:
-            print(f"    Failed: {e}")
-            return False
+        return _run_fixer(
+            ['python3', 'scripts/emission-analytics.py', '--json'], timeout=120)
 
     return False
 

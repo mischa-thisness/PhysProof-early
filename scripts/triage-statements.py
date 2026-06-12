@@ -34,6 +34,9 @@ SORRY_DB = os.path.join(PROJECT_DIR, ".sorry-db")
 CONTAGION_DB = os.path.join(PROJECT_DIR, ".contagion-db")
 OUTPUT_PATH = os.path.join(PROJECT_DIR, ".triage-report.json")
 
+sys.path.insert(0, os.path.join(PROJECT_DIR, "scripts"))
+from _atomic_json import write_json  # noqa: E402
+
 # Known false patterns from PhysProof sessions 148-153
 FALSE_PATTERNS = [
     # Vacuous quantifiers over empty types
@@ -301,8 +304,7 @@ def main():
         report["verdicts"][r["verdict"]] += 1
     report["verdicts"] = dict(report["verdicts"])
 
-    with open(OUTPUT_PATH, 'w') as f:
-        json.dump(report, f, indent=2)
+    write_json(OUTPUT_PATH, report, indent=2)
 
     if args.json:
         print(json.dumps(report, indent=2))

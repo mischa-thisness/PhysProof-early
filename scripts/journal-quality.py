@@ -88,6 +88,17 @@ SLOT_LABELS = {
 }
 
 
+def _session_key(p):
+    """Numeric sort key for session-NNN.md paths.
+
+    Lexicographic sort breaks at session 1000 ('session-1000.md' sorts
+    before 'session-613.md'), so 'latest journal' selection must sort by
+    the embedded session number.
+    """
+    m = re.search(r'session-(\d+)', p.name)
+    return (int(m.group(1)) if m else -1, p.name)
+
+
 def extract_sections(content):
     """Extract sections from journal markdown."""
     sections = {}
@@ -185,18 +196,23 @@ def score_journal(filepath):
     specificity_score = min(15, int(15 * specificity / 0.05))
 
     # ── Dimension 3: Strategy depth (0-15 pts) ──
-    # Strategy descriptions >50 chars in analysis sections
-    strategy_sections = ['What worked', 'Proof patterns discovered',
-                         'Proof patterns', 'What we proved']
+    # Strategy descriptions >50 chars in analysis sections.
+    # Each section counts at most ONCE: the old list carried both
+    # 'Proof patterns discovered' and 'Proof patterns', and the
+    # substring matcher counted every bullet under that one header
+    # twice — inflating the dimension (3 bullets maxed the 5-bullet
+    # cap), which let the honest ≥95 floor pass on journals that fell
+    # short. 'Proof patterns' alone matches the longer header too.
+    strategy_sections = ['What worked', 'Proof patterns', 'What we proved']
     strategy_count = 0
-    for sec_name in strategy_sections:
-        for name, text in sections.items():
-            if any(s.lower() in name.lower() for s in [sec_name]):
-                # Count substantive bullet points
-                for line in text.split('\n'):
-                    line = line.strip()
-                    if line.startswith('-') and len(line) > 60:
-                        strategy_count += 1
+    for name, text in sections.items():
+        if not any(s.lower() in name.lower() for s in strategy_sections):
+            continue
+        # Count substantive bullet points
+        for line in text.split('\n'):
+            line = line.strip()
+            if line.startswith('-') and len(line) > 60:
+                strategy_count += 1
     strategy_score = min(15, int(15 * strategy_count / 5))
 
     # ── Dimension 4: Literature fill (0-10 pts) ──
@@ -409,7 +425,7 @@ def main():
         if args.file:
             print(format_diagnosis(score_journal(args.file)))
             return
-        journals = sorted(journal_dir.glob('session-*.md'))
+        journals = sorted(journal_dir.glob('session-*.md'), key=_session_key)
         for j in reversed(journals):
             r = score_journal(j)
             if not r.get('excluded'):
@@ -419,7 +435,7 @@ def main():
         return
 
     if args.all or args.top > 0:
-        journals = sorted(journal_dir.glob('session-*.md'))
+        journals = sorted(journal_dir.glob('session-*.md'), key=_session_key)
         results = []
         for j in journals:
             try:
@@ -458,7 +474,7 @@ def main():
         return
 
     if args.summary:
-        journals = sorted(journal_dir.glob('session-*.md'))
+        journals = sorted(journal_dir.glob('session-*.md'), key=_session_key)
         if journals:
             # Walk back from the newest to find the most-recent NON-EXCLUDED
             # journal — banner-marked stubs would otherwise dominate the

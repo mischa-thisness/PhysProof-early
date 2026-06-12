@@ -7,7 +7,7 @@ blocks: os_axioms
 blockedBy: gaussian
 desc: Euclidean time reflection symmetry ensuring unitarity of the reconstructed theory
 relevance: Reflection positivity is the key OS axiom enabling reconstruction of a unitary Minkowski QFT from Euclidean correlators. For Yang-Mills, the constructive approach works in Euclidean space and needs reflection positivity to recover a physical Hilbert space.
-diffRationale: 1 sorry (OSHamiltonian). OSHilbertSpace is now a concrete type (completion of separation quotient). No proof assistant has formalized reflection positivity. It requires Gaussian measures on function spaces, a time-reflection operator, and a GNS-like Hilbert space construction.
+diffRationale: 0 sorrys; 1 axiom (OSHamiltonian_axiom, promoted from a sorry in s197 — a content-free function-type marker, see its honesty note). OSHilbertSpace is now a concrete type (completion of separation quotient). No proof assistant has formalized reflection positivity. It requires Gaussian measures on function spaces, a time-reflection operator, and a GNS-like Hilbert space construction.
 ref: Osterwalder & Schrader (1973)
 url: https://en.wikipedia.org/wiki/Schwinger_function
 links:
@@ -36,7 +36,9 @@ Hilbert space with a self-adjoint Hamiltonian.
 * `PhysProof.ReflPos.euclideanTimeReflection` -- the reflection theta : (tau, x) -> (-tau, x)
 * `PhysProof.ReflPos.ReflectionPositive` -- the OS positivity condition
 * `PhysProof.ReflPos.OSHilbertSpace` -- Hilbert space from reflection positivity
-* `PhysProof.ReflPos.OSHamiltonian` -- Hamiltonian as generator of Euclidean time translations
+* `PhysProof.ReflPos.OSHamiltonian` -- axiom-backed MARKER for the generator of
+  Euclidean time translations (bare function type; carries no operator properties
+  -- see the honesty note on `OSHamiltonian_axiom`)
 
 ## Connection to Yang-Mills
 
@@ -405,13 +407,14 @@ def timeTranslateTestFn (t : ℝ) (f : EuclideanSpace ℝ (Fin 4) → ℝ) :
     EuclideanSpace ℝ (Fin 4) → ℝ :=
   fun x => f (euclideanTimeTranslation (-t) x)
 
-/-- **Axiomatic: there exists a Hamiltonian operator on the OS Hilbert
-    space** (generator of Euclidean time translations).
+/-- **Axiomatic MARKER for the OS Hamiltonian** (generator of Euclidean
+    time translations) — see the honesty note below for what the type
+    does and does not carry.
 
-    Given the physical Hilbert space constructed from reflection
-    positivity, Euclidean time translation by `t > 0` defines a
-    contraction semigroup on the OS Hilbert space. The Hamiltonian
-    `H ≥ 0` is its generator: `U(t) = e^{-tH}`. The construction:
+    Intended mathematics: given the physical Hilbert space constructed
+    from reflection positivity, Euclidean time translation by `t > 0`
+    defines a contraction semigroup on the OS Hilbert space. The
+    Hamiltonian `H ≥ 0` is its generator: `U(t) = e^{-tH}`. The construction:
     1. Time translation `T_t` acts on test functions: `(T_t f)(τ, x) = f(τ+t, x)`
     2. For `t > 0`, `T_t` preserves positive-time support
     3. `T_t` is a contraction w.r.t. the OS seminorm (reflection positivity)
@@ -419,21 +422,35 @@ def timeTranslateTestFn (t : ℝ) (f : EuclideanSpace ℝ (Fin 4) → ℝ) :
     5. `{T_t}_{t ≥ 0}` is a strongly continuous contraction semigroup
     6. `H = -d/dt T_t|_{t=0}` is the generator — non-negative self-adjoint.
 
+    **Honesty note (2026-06-11 audit).** The TYPE of this axiom is the bare
+    function type `OSHilbertSpace rp → OSHilbertSpace rp`, which is
+    inhabited by `id` — it states NONE of the properties above: no
+    linearity, no self-adjointness, no positivity, no semigroup-generator
+    relation. As an inhabited-type axiom it is logically conservative
+    (zero soundness impact); its only operational content is the visible
+    `#print axioms` marker on downstream OS constructions, which is the
+    deliberate session-197 design (tracked at level 3 in the axiom
+    stratification). The genuine Hille-Yosida debt — a generator WITH the
+    listed properties — is NOT discharged by this axiom and remains a
+    build-queue item; do not read `OSHamiltonian` below as carrying
+    operator-theoretic content.
+
     Session 197: promoted from `def ... := by sorry` to an explicit
     axiom so the transitive-sorry contagion on downstream OS
-    constructions stops. The correct proof requires full
+    constructions stops. The correct construction requires full
     semigroup-generator theory on `OSHilbertSpace rp` (Hille-Yosida
     applied to the τ-translation contraction semigroup), which needs
     `Semigroup.lean` machinery that PhysProof does not yet formalize.
-    Promoting to an axiom makes the dependency honest: downstream code
-    trusts that a generator exists (mathematically true by Hille-Yosida)
-    without committing to a specific construction.
 
     Reference: Glimm & Jaffe, *Quantum Physics*, Ch. 6.1 Thm 6.1.2
     https://doi.org/10.1007/978-1-4612-4728-9 -/
 axiom OSHamiltonian_axiom (rp : ReflectionPositive) :
     OSHilbertSpace rp → OSHilbertSpace rp
 
+/-- The OS Hamiltonian as a bare function, routed through
+    `OSHamiltonian_axiom`. Per the honesty note on the axiom: this is a
+    dependency MARKER, not an operator — the type carries no linearity,
+    positivity, or generator property. -/
 noncomputable def OSHamiltonian (rp : ReflectionPositive) :
     OSHilbertSpace rp → OSHilbertSpace rp :=
   OSHamiltonian_axiom rp

@@ -15,6 +15,16 @@ function hashString(s) {
   return h | 0;
 }
 
+// NaN-safe integer query-param parsing with clamping. parseInt of an
+// attacker-controlled query string yields NaN for non-numeric input, which
+// silently bypasses Math.min caps (Array.slice(NaN) → slice(0)) or throws
+// deep in a handler (new Date(NaN).toISOString() → RangeError → 500).
+function clampInt(value, fallback, min, max) {
+  var n = parseInt(value, 10);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.min(Math.max(n, min), max);
+}
+
 // Session 614: derive an event's channel from its type when the stored event
 // predates channel tagging (mirrors scripts/emit.sh routing). Lets /api/events
 // ?channel=cognition return the thinking stream even for legacy events.
@@ -56,6 +66,13 @@ var cachedHeaders = {
 // Simple in-memory rate limiter: 120 requests per minute per endpoint.
 // Raised from 30 to handle parallel sessions (6 agents * sysmetrics + manual emits).
 // Uses a Map of endpoint -> { timestamps[] }. Entries older than 60s are pruned on each check.
+// NOTE: the Map is module-level state in a Cloudflare Worker, so the limit is
+// PER ISOLATE — each PoP (and each isolate under load) keeps its own buckets,
+// and they reset on isolate eviction. The effective global cap is therefore
+// 120/min × (number of live isolates); this is accepted as a best-effort
+// brake on accidental client loops, not a hard quota — KV write limits are
+// the real backstop. A strict global limit would need a Durable Object or a
+// KV timestamp (see api/data.js checkRateLimit).
 var _rateBuckets = new Map();
 function checkRateLimit(endpoint) {
   var now = Date.now();
@@ -81,7 +98,10 @@ export async function handleApiRequest(request, env, path, url) {
         // is bumped by every event POST except pure-telemetry sysmetrics ticks
         // (see the /api/event handler) — context/limits arrive at ~60 s cadence
         // from the stats daemon while a session runs, so the ETag rotates on
-        // activity, not constantly, and 304s fire in the gaps. include= params
+        // activity, not constantly, and 304s fire in the gaps. Every OTHER
+        // write handler whose key is served here (universe-metrics, session
+        // POST/DELETE) must also bump last-activity, or conditional requests
+        // keep 304ing on stale data (audit 2026-06-10). include= params
         // are folded in so different selections don't collide on cache.
         // Read ONLY these two keys before the If-None-Match check (audit
         // 2026-06-10): a 304 must not pay the other ~12 KV gets for a ~3 MB
@@ -118,7 +138,6 @@ export async function handleApiRequest(request, env, path, url) {
           state: state || defaultState(),
           sessions: safeSessions.slice(-30),
           sessionCount: safeSessions.length,
-          totalSessionProven: 0,
           history: safeHistory.slice(-100),
           events: safeEvents.slice(-1000),
           lastSync,
@@ -145,6 +164,10 @@ export async function handleApiRequest(request, env, path, url) {
         const body = await request.text();
         if (body.length > 512 * 1024) return new Response("Too large", { status: 413 });
         await env.PHYSPROOF.put("universe-metrics", body);
+        // universe-metrics is served by /api/state, whose ETag derives from
+        // last-sync + last-activity — bump it so conditional requests don't
+        // keep 304ing on the stale value (audit 2026-06-10).
+        await env.PHYSPROOF.put("last-activity", new Date().toISOString());
         return Response.json({ ok: true }, { headers: apiHeaders });
       }
 
@@ -167,7 +190,10 @@ export async function handleApiRequest(request, env, path, url) {
         // Promote [hypothesis]-prefixed insights to their own type
         if (event.type === 'insight' && event.message && event.message.startsWith('[hypothesis]')) {
           event.type = 'hypothesis';
-          event.message = event.message.slice(13).trimStart();
+          // '[hypothesis]' is 12 chars; slicing at its length (a hardcoded 13
+          // used to eat the first message character when no space followed
+          // the tag). trimStart handles the optional space.
+          event.message = event.message.slice('[hypothesis]'.length).trimStart();
         }
         // Truncate fields to prevent oversized events (skip sysmetrics — it needs full JSON payload)
         // SVG events get 4KB (they contain inline diagrams); others get 2000 chars
@@ -257,6 +283,18 @@ export async function handleApiRequest(request, env, path, url) {
         // Session 614: ring raised 500 → 1000 so the thinking-stream isn't
         // aged out by lakebuild/pipeline_step volume (at the old 66% scaffold
         // ratio a 500-event ring held only ~150 cognitive events).
+        //
+        // KNOWN LIMITATION (audit 2026-06-10): this get → push → put on a
+        // shared KV key is a non-atomic read-modify-write. Workers KV has no
+        // transactions and is last-write-wins, so two emits landing inside
+        // the same window each read the same ring and one overwrites the
+        // other's append — under exactly the parallel-session load the
+        // 120/min budget was raised for, feed events can be silently lost.
+        // The same lost-update class affects the "sysmetrics" ring above and
+        // the /api/sync "history" append below. A real fix means serializing
+        // appends in a Durable Object (or per-event keys + a list-based
+        // reader); until then treat the feed as best-effort and prefer
+        // batching client-side emits.
         const events = await env.PHYSPROOF.get("events", "json") || [];
         const dedupKey = event.type + '|' + event.target + '|' + event.message;
         const recentKeys = new Set(events.slice(-500).map(e => e.type + '|' + e.target + '|' + e.message));
@@ -268,7 +306,9 @@ export async function handleApiRequest(request, env, path, url) {
 
       if (path === "/api/events") {
         const events = await env.PHYSPROOF.get("events", "json") || [];
-        const limit = parseInt(url.searchParams.get("limit") || "50");
+        // clampInt: a non-numeric limit used to yield slice(NaN) → slice(0),
+        // returning the ENTIRE ring instead of the default 50.
+        const limit = clampInt(url.searchParams.get("limit"), 50, 1, 1000);
         // Session 614: ?channel=cognition|activity|lifecycle|figure|all and
         // ?type=a,b,c let consumers request just the thinking stream.
         const chan = url.searchParams.get("channel");
@@ -357,7 +397,18 @@ export async function handleApiRequest(request, env, path, url) {
         if (authErr) return authErr;
         const limited = checkRateLimit("/api/annotations:POST");
         if (limited) return limited;
-        const body = await request.json().catch(() => null);
+        // Size cap (audit 2026-06-10): like the sibling write routes, reject
+        // oversized pushes with a clear 413 instead of buffering the whole
+        // body and failing deep in the KV put (25 MB value limit) as a 500.
+        var annRawBody;
+        try { annRawBody = await request.text(); } catch (e) {
+          return Response.json({ error: "Failed to read request body" }, { status: 400, headers: apiHeaders });
+        }
+        if (annRawBody.length > 2 * 1024 * 1024) {
+          return new Response("Too large", { status: 413, headers: apiHeaders });
+        }
+        var body;
+        try { body = JSON.parse(annRawBody); } catch (e) { body = null; }
         if (!body || !Array.isArray(body.annotations)) {
           return new Response(JSON.stringify({ error: "Expected { annotations: [...] }" }),
                               { status: 400, headers: apiHeaders });
@@ -563,6 +614,10 @@ export async function handleApiRequest(request, env, path, url) {
           };
           return env.PHYSPROOF.put("session:" + String(s.id), JSON.stringify(s), { metadata: meta });
         }));
+        // sessions are served by /api/state, whose ETag derives from last-sync
+        // + last-activity — bump it so conditional requests see the new
+        // journal instead of 304ing on stale data (audit 2026-06-10).
+        await env.PHYSPROOF.put("last-activity", new Date().toISOString());
         return Response.json({ ok: true, count: entries.length }, { headers: apiHeaders });
       }
 
@@ -572,12 +627,19 @@ export async function handleApiRequest(request, env, path, url) {
         // Uncapped index (s577): list `session:*` keys and read their metadata
         // (id/goal/sorrys_proved) WITHOUT fetching values. Falls back to the
         // legacy blob if per-key storage hasn't been populated yet (zero-downtime
-        // before the first re-push). KV list returns up to 1000 keys/call; the
-        // project has ~500 sessions, so a single page suffices for now.
-        const listed = await env.PHYSPROOF.list({ prefix: "session:" });
+        // before the first re-push). KV list returns up to 1000 keys/call, so
+        // follow the cursor until list_complete — the session count is past
+        // 600 and growing; a single page would silently truncate at 1000
+        // (audit 2026-06-10).
+        let listed = await env.PHYSPROOF.list({ prefix: "session:" });
+        const listedKeys = (listed && listed.keys) ? listed.keys.slice() : [];
+        while (listed && !listed.list_complete && listed.cursor) {
+          listed = await env.PHYSPROOF.list({ prefix: "session:", cursor: listed.cursor });
+          if (listed && listed.keys) listedKeys.push(...listed.keys);
+        }
         let summary;
-        if (listed && listed.keys && listed.keys.length > 0) {
-          summary = listed.keys.map(function(k) {
+        if (listedKeys.length > 0) {
+          summary = listedKeys.map(function(k) {
             const m = k.metadata || {};
             return { id: m.id || k.name.replace("session:", ""), goal: m.goal || "", sorrys_proved: m.sorrys_proved || 0 };
           });
@@ -633,13 +695,23 @@ export async function handleApiRequest(request, env, path, url) {
           return !(String(s.id) === sid || String(parseInt(s.id, 10)) === sid);
         });
         if (filtered.length === before) {
-          // Not in the blob, but it may still exist as a per-key entry — delete
-          // that too before reporting 404 (s577).
+          // Not in the blob, but it may still exist as a per-key entry (s577).
+          // Read it first: blindly deleting and then returning 404 made a
+          // successful per-key delete look like a failure to cleanup scripts
+          // checking the status code (audit 2026-06-10). 404 only when
+          // NEITHER store contained the id.
+          const perKey = await env.PHYSPROOF.get("session:" + sid);
+          if (perKey === null) {
+            return new Response(JSON.stringify({ ok: false, error: "Session not found" }), { status: 404, headers: apiHeaders });
+          }
           await env.PHYSPROOF.delete("session:" + sid);
-          return new Response(JSON.stringify({ ok: false, error: "Session not found" }), { status: 404, headers: apiHeaders });
+          await env.PHYSPROOF.put("last-activity", new Date().toISOString());
+          return Response.json({ ok: true, id: sid, removed: 1 }, { headers: apiHeaders });
         }
         await env.PHYSPROOF.put("sessions", JSON.stringify(filtered));
         await env.PHYSPROOF.delete("session:" + sid);  // s577: drop the per-key copy too
+        // sessions feed /api/state — rotate its ETag (audit 2026-06-10).
+        await env.PHYSPROOF.put("last-activity", new Date().toISOString());
         return Response.json({ ok: true, id: sid, removed: before - filtered.length }, { headers: apiHeaders });
       }
 
@@ -791,7 +863,10 @@ export async function handleApiRequest(request, env, path, url) {
       // === Analytics ===
 
       if (path === "/api/analytics") {
-        const days = Math.min(parseInt(url.searchParams.get("days") || "7"), 90);
+        // clampInt: a non-numeric or negative days param used to survive the
+        // Math.min as NaN, making new Date(NaN).toISOString() throw a
+        // RangeError → unauthenticated 500 (and poisoned the NaN cache key).
+        const days = clampInt(url.searchParams.get("days"), 7, 1, 90);
         const includeBots = url.searchParams.get("bots") === "1";
         const cacheKey = `analytics-cache-${days}d${includeBots ? "-bots" : ""}`;
         const cached = await env.PHYSPROOF.get(cacheKey, "json");
@@ -852,7 +927,18 @@ export async function handleApiRequest(request, env, path, url) {
           headers: { "Authorization": `Bearer ${env.CF_ANALYTICS_TOKEN}`, "Content-Type": "application/json" },
           body: JSON.stringify({ query: gql, variables })
         });
-        const cfData = await cfResp.json();
+        if (!cfResp.ok) {
+          // Without this check an HTML 5xx error page fell through to
+          // .json(), whose SyntaxError the index.js global catch mapped to a
+          // client 400 "Invalid JSON" — mislabeling an upstream outage.
+          return Response.json({ error: "CF analytics upstream " + cfResp.status }, { status: 502, headers: apiHeaders });
+        }
+        let cfData;
+        try {
+          cfData = await cfResp.json();
+        } catch (e) {
+          return Response.json({ error: "CF analytics upstream returned non-JSON" }, { status: 502, headers: apiHeaders });
+        }
         if (cfData.errors && cfData.errors.length) {
           return Response.json({ error: cfData.errors[0].message }, { status: 502, headers: apiHeaders });
         }
@@ -1006,6 +1092,11 @@ ${items}
         try { reportsRawBody = await request.text(); } catch (e) {
           return Response.json({ error: "Failed to read request body" }, { status: 400, headers: apiHeaders });
         }
+        // Size cap (audit 2026-06-10): mirror the sibling write routes — a
+        // clear 413 beats failing deep in the per-report KV puts as a 500.
+        if (reportsRawBody.length > 8 * 1024 * 1024) {
+          return new Response("Too large", { status: 413, headers: apiHeaders });
+        }
         var body;
         try { body = JSON.parse(reportsRawBody); } catch (e) {
           return Response.json({ error: "Invalid JSON" }, { status: 400, headers: apiHeaders });
@@ -1067,6 +1158,10 @@ ${items}
         try { diagramsRawBody = await request.text(); } catch (e) {
           return Response.json({ error: "Failed to read request body" }, { status: 400, headers: apiHeaders });
         }
+        // Size cap (audit 2026-06-10): mirror the sibling write routes.
+        if (diagramsRawBody.length > 4 * 1024 * 1024) {
+          return new Response("Too large", { status: 413, headers: apiHeaders });
+        }
         var body;
         try { body = JSON.parse(diagramsRawBody); } catch (e) {
           return Response.json({ error: "Invalid JSON" }, { status: 400, headers: apiHeaders });
@@ -1126,7 +1221,9 @@ ${items}
 
       if (path === "/api/search") {
         var q = (url.searchParams.get("q") || "").trim().toLowerCase();
-        var limit = Math.min(parseInt(url.searchParams.get("limit") || "15"), 50);
+        // clampInt: a non-numeric limit used to yield Math.min(NaN, 50) = NaN
+        // → slice(0, NaN) → always-empty results.
+        var limit = clampInt(url.searchParams.get("limit"), 15, 1, 50);
         if (!q) return Response.json({ results: [], message: "Empty query" }, { headers: apiHeaders });
         var index = await env.PHYSPROOF.get("search-index", "json");
         if (!index || !index.length) {

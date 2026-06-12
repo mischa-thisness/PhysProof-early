@@ -181,14 +181,17 @@ intertwining from a separate derivation into the existential conclusion where it
 as part of Jost's construction. The CPLEAR experiment's measurement that the neutral kaon
 mass difference satisfies |m(K0) - m(K0bar)|/m(K0) < 6e-19 is encoded as a concrete
 bound, representing one of the most precise null tests in physics. The module
-contains zero real sorry terms: `cpt_theorem` and `cpt_implies_equal_masses` are
+carries one honest sorry: `cpt_preserves_mass_gap`, whose conclusion was
+strengthened in session 647 (audit finding 37) to the spectral-window stability
+its name always claimed -- the antiunitary-PVM commutation it needs is a
+build-queue item. `cpt_theorem` and `cpt_implies_equal_masses` are
 stated in conditional (specified) form, each paired with a genuine premise-free
 companion (`cpt_theorem_unconditional`, `cpt_implies_equal_masses_unconditional`)
 that discharges through `jost_cpt_theorem` and the two named Wightman Mathlib-debt
-axioms (forward-tube analyticity, Wightman reconstruction). The downstream results
--- including norm preservation, bijectivity, translation inner product identities,
-mass expectation invariance, and the equal-masses corollary -- are all fully proved
-and regression-guarded by assert_no_sorry.
+axioms (forward-tube analyticity, Wightman reconstruction). The other downstream
+results -- including norm preservation, bijectivity, translation inner product
+identities, mass expectation invariance, and the equal-masses corollary -- are
+fully proved and regression-guarded by assert_no_sorry.
 -/
 
 set_option autoImplicit false
@@ -1768,22 +1771,38 @@ theorem cplear_mass_test_bound_pos : 0 < cplear_mass_test_bound := by
 
 /-! ### Connection to other PhysProof modules -/
 
-/-- **The lowest mass eigenstate is CPT-invariant.**
+/-- **CPT stability of the mass-gap spectral window (one-particle subspace).**
 
-    For a Wightman theory with mass gap Δ and CPT operator Θ, any vector v
-    in the one-particle space (energy between Δ and Δ + ε for any ε > 0)
-    has CPT-image Θv with the same norm. Combined with `cpt_implies_equal_masses`
-    (Θ intertwines translations), this means Θ maps the one-particle space
-    to itself — the lightest particle IS its own CPT conjugate (or is degenerate
-    with its CPT partner at the same mass).
+    For a Wightman theory with mass gap Δ and CPT operator Θ: any vector v
+    of the common domain that lies in the spectral window [Δ, Δ+ε] of the
+    Hamiltonian P₀ (i.e. is fixed by the spectral projection E([Δ, Δ+ε]))
+    is mapped by Θ to a vector that again lies in the common domain, has
+    the same norm, and again lies in the window [Δ, Δ+ε]. Physically:
+    Θ maps the one-particle space to itself isometrically — the lightest
+    particle IS its own CPT conjugate (or is degenerate with its CPT
+    partner at the same mass).
 
     For pure SU(3) Yang-Mills: the lightest glueball (0⁺⁺) is C-even and
     self-conjugate under CPT. The mass gap Δ appears only once.
 
-    The proof uses: CPT preserves norms (`CPTOperator.preserves_norm`, proved)
-    and CPT intertwines translations (`cpt_implies_equal_masses`, proved as
-    extraction from `cpt_theorem`). Together these show that if v is in the
-    spectral subspace [Δ, Δ+ε] of P₀, then Θv is also in [Δ, Δ+ε].
+    PROVED conjuncts: domain preservation (hypothesis `hΘ_domain`, extracted
+    from `cpt_theorem` property 2) and norm preservation
+    (`CPTOperator.preserves_norm`). OPEN conjunct (honest sorry): the
+    spectral-window stability itself, which needs Θ to commute with the
+    spectral projections of P₀ — derived from the translation intertwining
+    hypothesis via Stone's theorem (e^{itP₀} ↔ E) plus antiunitarity
+    (indicator functions are real, so conjugation by the antiunitary Θ
+    fixes them). That antiunitary-PVM conjugation layer is not yet built;
+    it is a build-queue item on the Stone/PVM road.
+
+    History: before session 647 this theorem concluded only the two PROVED
+    conjuncts while its name and docstring claimed the spectral statement
+    (audit finding 37: Δ, the gap, the vacuum-fixing and intertwining
+    hypotheses were all unused). The conclusion was strengthened to carry
+    the intended content and reopened as an honest sorry. The mass-gap
+    hypothesis `_hgap` is interpretation-bearing (hence underscored): it
+    identifies [Δ, Δ+ε] as the one-particle window; the pending commutation
+    argument itself works for every Borel window.
 
     **Reference:** Streater & Wightman, *PCT, Spin and Statistics*, Thm 4-4 -/
 theorem cpt_preserves_mass_gap {FieldIndex : Type*} [Fintype FieldIndex]
@@ -1792,19 +1811,31 @@ theorem cpt_preserves_mass_gap {FieldIndex : Type*} [Fintype FieldIndex]
     (qft : WightmanTheory FieldIndex H)
     (Δ : ℝ) (_hgap : qft.hasMassGap Δ)
     (Θ : CPTOperator H)
-    (_hΘ_vacuum : Θ.toFun qft.vacuum = qft.vacuum)
-    /- CPT intertwines translations (from cpt_implies_equal_masses) -/
+    /- CPT intertwines translations (from cpt_implies_equal_masses); the
+       load-bearing input of the pending spectral-commutation proof -/
     (_hΘ_intertwines : ∀ (a : MinkowskiSpace) (v : H), v ∈ qft.commonDomain →
       Θ.toFun (qft.poincareRep (a, 1) v) =
       qft.poincareRep ((-a : MinkowskiSpace), 1) (Θ.toFun v))
     /- CPT preserves the common domain (from cpt_theorem, property 2) -/
     (hΘ_domain : ∀ (w : H), w ∈ qft.commonDomain → Θ.toFun w ∈ qft.commonDomain)
-    (v : H) (hv : v ∈ qft.commonDomain) :
+    (ε : ℝ) (_hε : 0 < ε)
+    (v : H) (hv : v ∈ qft.commonDomain)
+    /- v lies in the spectral window [Δ, Δ+ε] of P₀: fixed by E([Δ, Δ+ε]) -/
+    (_hv_spec : (qft.spectralMeasureH.pvm.proj (Set.Icc Δ (Δ + ε))).toClm v = v) :
     /- Θ maps the common domain to itself (domain preservation) -/
     Θ.toFun v ∈ qft.commonDomain ∧
     /- Θ preserves the norm (already proved) -/
-    ‖Θ.toFun v‖ = ‖v‖ :=
-  ⟨hΘ_domain v hv, Θ.preserves_norm v⟩
+    ‖Θ.toFun v‖ = ‖v‖ ∧
+    /- Θ maps the spectral window to itself: Θv is again fixed by E([Δ, Δ+ε]) -/
+    (qft.spectralMeasureH.pvm.proj (Set.Icc Δ (Δ + ε))).toClm (Θ.toFun v) =
+      Θ.toFun v := by
+  refine ⟨hΘ_domain v hv, Θ.preserves_norm v, ?_⟩
+  -- NOTE: needs the commutation Θ ∘ E(S) = E(S) ∘ Θ for Borel S ⊆ ℝ,
+  -- derived from `_hΘ_intertwines` via Stone's theorem and antiunitary
+  -- conjugation of the PVM (indicator functions are real). That layer is
+  -- not yet built — build-queue item on the Stone/PVM road (reopened
+  -- honestly in session 647, audit finding 37).
+  sorry
 
 /-! ### Type checks -/
 
@@ -1915,7 +1946,11 @@ assert_no_sorry CPTOperator.involutive_toFun
 assert_no_sorry CPTOperator.bijective
 assert_no_sorry CPTOperator.injective
 assert_no_sorry CPTOperator.surjective
-assert_no_sorry cpt_preserves_mass_gap
+-- assert_no_sorry cpt_preserves_mass_gap
+-- skip (session 647, audit finding 37): the conclusion was strengthened to the
+-- intended spectral-window stability E([Δ, Δ+ε])Θv = Θv and the theorem was
+-- reopened as an honest sorry — the previous sorry-free close proved only
+-- domain + norm preservation while the name claimed the spectral statement.
 assert_no_sorry cpt_translation_inner_product
 assert_no_sorry cpt_mass_expectation_invariant
 assert_no_sorry cplear_mass_test_bound_pos

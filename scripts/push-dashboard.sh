@@ -246,12 +246,22 @@ for node in audit_db['nodes']:
 import subprocess
 weak_axiom_count = 0
 try:
+    # The bracket MUST be escaped: an unescaped '@[nolint...' is an invalid
+    # pattern ("Unmatched ["), grep exits 2 with empty stdout, and the
+    # detector silently reported 0 weak axioms forever. Exit 2 (error) is
+    # loud now; exit 1 just means zero matches. Anchored to line start so a
+    # prose mention of the syntax (Linter.lean's docstring) doesn't count as
+    # a real suppression.
     result = subprocess.run(
-        ['grep', '-rc', '@[nolint.*barePropField', 'PhysProof/', '--include=*.lean'],
+        ['grep', '-rcE', r'^[[:space:]]*@\[nolint.*barePropField',
+         'PhysProof/', '--include=*.lean'],
         capture_output=True, text=True)
+    if result.returncode > 1:
+        print(f"  WARNING: weak_axioms grep failed (rc={result.returncode}): "
+              f"{result.stderr.strip()[:200]}", file=sys.stderr)
     weak_axiom_count = sum(int(l.split(':')[1]) for l in result.stdout.strip().split('\n') if ':' in l and not l.endswith(':0'))
-except Exception:
-    pass
+except Exception as e:
+    print(f"  WARNING: weak_axioms check failed: {e}", file=sys.stderr)
 
 audit_db['auto_checks'] = {
     'struct_fields': sf.get('total', 0),
@@ -839,10 +849,13 @@ if [ "$PAYLOAD_SIZE" -gt 8388608 ]; then
     exit 1
 fi
 
-# Push to worker
-RESPONSE=$(curl -s -w "\n%{http_code}" -X POST "${DASH_URL}/api/sync" \
+# Push to worker. The sync key goes via stdin (`-H @-`), never as a literal
+# -H argument — a CLI arg is readable in /proc/*/cmdline for the duration of
+# the request (same pattern as emit.sh; deploy-dashboard.sh uses a 0600
+# header file for the same reason).
+RESPONSE=$(printf 'X-Sync-Key: %s\n' "$SYNC_KEY" | curl -s -w "\n%{http_code}" -X POST "${DASH_URL}/api/sync" \
     -H "Content-Type: application/json" \
-    -H "X-Sync-Key: ${SYNC_KEY}" \
+    -H @- \
     -d "@${PAYLOAD_FILE}" 2>/dev/null || echo -e "\n000")
 
 HTTP_CODE=$(echo "$RESPONSE" | tail -1)
@@ -1026,10 +1039,13 @@ def _push_one_chunk(ci_chunk):
                '-X', 'POST',
                dash_url + '/api/session',
                '-H', 'Content-Type: application/json',
-               '-H', 'X-Sync-Key: ' + sync_key,
+               # sync key fed via stdin (-H @-), never in argv — the curl
+               # process's command line is readable in /proc/*/cmdline
+               '-H', '@-',
                '-d', '@' + payload_file.name]
         try:
-            r = subprocess.run(cmd, capture_output=True, timeout=30, text=True)
+            r = subprocess.run(cmd, capture_output=True, timeout=30, text=True,
+                               input='X-Sync-Key: ' + sync_key + '\n')
             lines = r.stdout.strip().split('\n')
             code = lines[-1] if lines else '?'
             if code == '200':
@@ -1066,8 +1082,8 @@ python3 "$PUSH_SCRIPT" || echo "  Session journal push failed"
 # Verify: check that the latest session journal made it to the dashboard
 LATEST_SESSION=$(ls -1 JOURNAL/session-*.md 2>/dev/null | sort -V | tail -1 | grep -oP 'session-\K\d+')
 if [ -n "$LATEST_SESSION" ]; then
-    VERIFY=$(curl -s -w "\n%{http_code}" "${DASH_URL}/api/session/${LATEST_SESSION}" \
-        -H "X-Sync-Key: ${SYNC_KEY}" 2>/dev/null || echo -e "\n000")
+    VERIFY=$(printf 'X-Sync-Key: %s\n' "$SYNC_KEY" | curl -s -w "\n%{http_code}" "${DASH_URL}/api/session/${LATEST_SESSION}" \
+        -H @- 2>/dev/null || echo -e "\n000")
     VERIFY_CODE=$(echo "$VERIFY" | tail -1)
     if [ "$VERIFY_CODE" = "200" ]; then
         echo "  ✅ Verified: session $LATEST_SESSION present on dashboard"
@@ -1075,8 +1091,8 @@ if [ -n "$LATEST_SESSION" ]; then
         echo "  ⚠ Verification failed for session $LATEST_SESSION (HTTP $VERIFY_CODE) — retrying..."
         # Single retry
         sleep 2
-        VERIFY2=$(curl -s -w "\n%{http_code}" "${DASH_URL}/api/session/${LATEST_SESSION}" \
-            -H "X-Sync-Key: ${SYNC_KEY}" 2>/dev/null || echo -e "\n000")
+        VERIFY2=$(printf 'X-Sync-Key: %s\n' "$SYNC_KEY" | curl -s -w "\n%{http_code}" "${DASH_URL}/api/session/${LATEST_SESSION}" \
+            -H @- 2>/dev/null || echo -e "\n000")
         VERIFY2_CODE=$(echo "$VERIFY2" | tail -1)
         if [ "$VERIFY2_CODE" = "200" ]; then
             echo "  ✅ Verified on retry: session $LATEST_SESSION present on dashboard"

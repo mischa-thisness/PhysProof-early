@@ -38,7 +38,8 @@ Both are instances of `HasMassGap` applied to different Hamiltonians.
 
 * `PhysProof.HasBandGap` -- definitionally equal to `HasMassGap`
 * `PhysProof.ssh_has_band_gap` -- the [SSH model](https://en.wikipedia.org/wiki/Su%E2%80%93Schrieffer%E2%80%93Heeger_model) has a band gap (N ≥ 2)
-* `PhysProof.silicon_has_band_gap` -- silicon has a band gap
+* `PhysProof.silicon_has_band_gap` -- a band gap from silicon-motivated parameters
+  (the witness is a generic 2-site chain, not the diamond lattice — see its docstring)
 * `PhysProof.band_gap_it_from_bit` -- band gap detected by BF program (no sorry!)
 
 ## The nested hierarchy
@@ -890,12 +891,24 @@ structure SiliconParams where
   /-- Hopping is positive -/
   hopping_pos : 0 < hopping
 
-/-- Silicon has a band gap in the tight-binding model.
+/-- A tight-binding Hamiltonian with silicon-motivated parameters has a band gap.
 
-With standard sp3 parameters, the tight-binding model for silicon's
-diamond lattice produces a band gap of approximately 1.1 eV between
-the valence and conduction bands. This is the gap that makes
-transistors possible. -/
+**Witness depth (read before citing).** The statement is a bare
+existential and the witness is `sshModel 1 params.hopping 0` — a generic
+2-site chain whose gap equals the hopping parameter. No diamond-lattice
+geometry, no sp3 hybridisation, and no 1.1 eV value is formalized;
+`SiliconParams.orbitalSplitting` is not used by the proof. What is
+genuinely proved: *some* tight-binding Hamiltonian built from the given
+positive hopping has a spectral gap in the `HasBandGap = HasMassGap`
+sense. The silicon framing is the physical motivation only.
+
+*Physics context (not proved content):* with standard sp3 parameters,
+the tight-binding model for silicon's actual diamond lattice produces a
+band gap of approximately 1.1 eV between the valence and conduction
+bands — the gap that makes transistors possible. Formalizing that model
+(8 orbitals per 2-atom basis on the diamond lattice) is an open target;
+the theorem name is kept for reference stability across papers and
+milestone docs. -/
 theorem silicon_has_band_gap (params : SiliconParams) :
     -- There exists a tight-binding Hamiltonian for silicon with a band gap
     ∃ (N : ℕ),

@@ -44,18 +44,24 @@ import sys
 import argparse
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _lean_decl_re import decl_re  # noqa: E402
+
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEAN_DIR = os.path.join(PROJECT_DIR, "PhysProof")
 SORRY_DB_PATH = os.path.join(PROJECT_DIR, ".sorry-db")
+
+# Files the scanner could not read — surfaced in every output mode so an
+# unreadable file is never indistinguishable from a clean one.
+FILES_SKIPPED = []
 
 # ============================================================
 # Detection patterns
 # ============================================================
 
-# Structure/class declaration
-STRUCT_RE = re.compile(
-    r"^\s*(structure|class)\s+(\S+)",
-)
+# Structure/class declaration — canonical regex from _lean_decl_re
+# (handles private/… modifiers and same-line @[…] attributes).
+STRUCT_RE = decl_re("structure", "class")
 
 # Field that is just `Prop` — the primary target
 # Matches: `  fieldname : Prop`
@@ -79,9 +85,13 @@ SPECIFIC_PROP_RE = re.compile(
 # `where` keyword starting field block
 WHERE_RE = re.compile(r"^\s+where\s*$")
 
-# End of structure (next top-level decl or blank line after fields)
+# End of structure (next top-level decl or blank line after fields).
+# Word-boundary alternatives — the old embedded-space variants ("def ",
+# "open ") followed by \s required a DOUBLE space, so the field scan ran
+# past top-level defs/opens and miscounted their indented lines as fields.
 END_STRUCT_RE = re.compile(
-    r"^(?:section|namespace|end|theorem|lemma|def |noncomputable|instance|structure|class|variable|open )\s"
+    r"^(?:section|namespace|end|theorem|lemma|def|abbrev|noncomputable|"
+    r"instance|structure|class|variable|open)\b"
 )
 
 # Nolint annotation for this check
@@ -98,9 +108,14 @@ def scan_file(filepath):
     Returns list of findings: {file, struct_name, struct_line, fields, severity, pattern}.
     """
     try:
-        with open(filepath, 'r', encoding='utf-8') as f:
+        # errors="replace" so a stray non-UTF8 byte cannot drop a whole
+        # file from the audit; OSError is warned, not silently swallowed.
+        with open(filepath, 'r', encoding='utf-8', errors='replace') as f:
             content = f.read()
-    except (UnicodeDecodeError, FileNotFoundError):
+    except OSError as e:
+        rel = os.path.relpath(filepath, PROJECT_DIR)
+        FILES_SKIPPED.append(rel)
+        print(f"WARNING: skipped unreadable file {rel}: {e}", file=sys.stderr)
         return []
 
     lines = content.split('\n')
@@ -121,8 +136,8 @@ def scan_file(filepath):
             i += 1
             continue
 
-        struct_kind = m.group(1)  # structure or class
-        struct_name = m.group(2)
+        struct_kind = m.group("kind")  # structure or class
+        struct_name = m.group("name")
         struct_line = i + 1  # 1-indexed
 
         # Scan fields until end of structure
@@ -271,9 +286,15 @@ def main():
                 'forall_prop_fields': total_forall,
                 'by_severity': by_severity,
                 'tainted_done': tainted_done,
+                'files_skipped': FILES_SKIPPED,
             }
         }
         print(json.dumps(output, indent=2))
+        # Same severity gate as --summary and the full report: a harness
+        # consuming the machine-readable mode must not see exit 0 on
+        # critical/high findings.
+        if by_severity.get('critical', 0) > 0 or by_severity.get('high', 0) > 0:
+            sys.exit(1)
         return
 
     if args.summary:
@@ -281,7 +302,8 @@ def main():
                             key=lambda x: ['critical','high','medium','low'].index(x[0])
                             if x[0] in ['critical','high','medium','low'] else 99))
         print(f"Vacuous axioms: {len(all_findings)} structures with {total_bare} bare Prop fields "
-              f"({sev_str}), {tainted_done} tainted done")
+              f"({sev_str}), {tainted_done} tainted done"
+              + (f", {len(FILES_SKIPPED)} files skipped" if FILES_SKIPPED else ""))
         # Exit with error if critical or high
         if by_severity.get('critical', 0) > 0 or by_severity.get('high', 0) > 0:
             sys.exit(1)
@@ -311,6 +333,9 @@ def main():
     print(f"  Total: {len(all_findings)} structures, {total_bare} bare Prop + {total_forall} forall Prop fields")
     print(f"  Severity: {', '.join(f'{v} {k}' for k, v in sorted(by_severity.items()))}")
     print(f"  Tainted done: {tainted_done} proofs in affected files")
+    if FILES_SKIPPED:
+        print(f"  WARNING: {len(FILES_SKIPPED)} unreadable files skipped "
+              f"(unscanned territory)")
     print("=" * 60)
 
     if by_severity.get('critical', 0) > 0 or by_severity.get('high', 0) > 0:

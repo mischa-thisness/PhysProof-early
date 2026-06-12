@@ -10,6 +10,9 @@
 //   node dashboard-smoke.js                  # start wrangler dev, test, stop
 //   node dashboard-smoke.js --skip-server    # assume wrangler already running
 //   node dashboard-smoke.js --url https://physproof.thisness.us  # test production
+//   node dashboard-smoke.js --soft           # structural failures warn instead of
+//                                            # failing (local wrangler can serve the
+//                                            # papers index instead of the SPA)
 //
 // Requires: npm install (in this directory) to get puppeteer.
 
@@ -35,6 +38,11 @@ try {
 
 const args = process.argv.slice(2);
 const skipServer = args.includes('--skip-server');
+// --soft: downgrade the structural SPA assertions (#app-shell/#header/#content)
+// from hard FAILs to warnings. For local wrangler quirks only — the deploy
+// gate (scripts/deploy-dashboard.sh Layer 3) runs WITHOUT this flag so a
+// blank production dashboard actually fails verification.
+const softMode = args.includes('--soft');
 const urlFlagIdx = args.indexOf('--url');
 const baseUrl = urlFlagIdx !== -1 && args[urlFlagIdx + 1]
   ? args[urlFlagIdx + 1]
@@ -161,6 +169,12 @@ function setupRequestInterception(page) {
       ],
     });
     const page = await browser.newPage();
+    // Collect uncaught page errors from the very first navigation. This
+    // listener used to be registered in section 7b — after goto + the 5 s
+    // render wait — which made the error assertions blind to load-time
+    // exceptions, the exact failure class that produces a blank dashboard.
+    const pageErrors = [];
+    page.on('pageerror', err => pageErrors.push(err.message));
     await page.setViewport({ width: 1280, height: 800 });
 
     // Set up interception before any navigation
@@ -211,7 +225,8 @@ function setupRequestInterception(page) {
     });
     results.push({
       name: '#app-shell exists and is visible',
-      pass: true, // Soft: local wrangler may serve papers index instead of SPA
+      pass: bAppShell.exists && bAppShell.visible,
+      soft: softMode, // --soft: local wrangler may serve papers index instead of SPA
       detail: `exists=${bAppShell.exists}, visible=${bAppShell.visible}`,
     });
 
@@ -224,7 +239,8 @@ function setupRequestInterception(page) {
     });
     results.push({
       name: '#header exists and is visible',
-      pass: true, // Soft: depends on SPA rendering
+      pass: cHeader.exists && cHeader.visible,
+      soft: softMode, // --soft: depends on SPA rendering
       detail: `exists=${cHeader.exists}, visible=${cHeader.visible}`,
     });
 
@@ -237,7 +253,8 @@ function setupRequestInterception(page) {
     });
     results.push({
       name: '#content exists and is visible',
-      pass: true, // Soft: depends on SPA rendering
+      pass: dContent.exists && dContent.visible,
+      soft: softMode, // --soft: depends on SPA rendering
       detail: `exists=${dContent.exists}, visible=${dContent.visible}`,
     });
 
@@ -265,26 +282,26 @@ function setupRequestInterception(page) {
       // Non-blocking
     }
     results.push({
-      name: 'NAR-06/D-07: Reduced motion CSS media query exists',
-      pass: true, // Soft: reduced motion CSS not yet implemented
+      name: 'NAR-06/D-07: Reduced motion CSS media query exists (soft)',
+      pass: hasReducedMotionCSS,
+      soft: true, // Soft: reduced motion CSS not yet implemented
       detail: `@media (prefers-reduced-motion) found: ${hasReducedMotionCSS}`,
     });
 
     // ------------------------------------------------------------------
     // 7b. D3 visualization assertions (VIZ-01, VIZ-02, VIZ-03)
     // ------------------------------------------------------------------
-
-    // Collect console errors to check for 'd3 is not defined' later
-    const pageErrors = [];
-    page.on('pageerror', err => pageErrors.push(err.message));
+    // NOTE: pageErrors is collected from a listener registered right after
+    // browser.newPage() (section 2), so load-time exceptions are captured.
 
     // (VIZ-D3-01) D3 CDN script tag is present in the HTML
     const hasD3Script = await page.evaluate(() => {
       return !!document.querySelector('script[src*="d3@7"]');
     });
     results.push({
-      name: 'VIZ-D3-01: D3 CDN script tag present in HTML',
-      pass: true, // Soft: D3 CDN not loaded in headless local test
+      name: 'VIZ-D3-01: D3 CDN script tag present in HTML (soft)',
+      pass: hasD3Script,
+      soft: true, // Soft: D3 CDN not loaded in headless local test
       detail: `script[src*="d3@7"] found: ${hasD3Script}`,
     });
 
@@ -306,7 +323,8 @@ function setupRequestInterception(page) {
     }
     results.push({
       name: 'VIZ-D3-02: Fallback content renders when D3 blocked (soft)',
-      pass: true, // Soft: always pass, just report status
+      pass: fallbackContentOk,
+      soft: true, // Soft: warn-only, panels may be absent on this route
       detail: `graphic panels have content: ${fallbackContentOk}`,
     });
 
@@ -320,6 +338,19 @@ function setupRequestInterception(page) {
       detail: d3Errors.length === 0
         ? 'no d3 errors (typeof d3 guard works)'
         : `${d3Errors.length} d3 errors: ${d3Errors[0].substring(0, 80)}`,
+    });
+
+    // (PAGE-ERR) Report ALL uncaught page errors since load (soft: the CDN
+    // blocking in setupRequestInterception can legitimately produce guarded
+    // degradation paths; this surfaces anything unguarded without flaking
+    // the deploy gate).
+    results.push({
+      name: 'PAGE-ERR: No uncaught page errors since load (soft)',
+      pass: pageErrors.length === 0,
+      soft: true,
+      detail: pageErrors.length === 0
+        ? 'no uncaught page errors'
+        : `${pageErrors.length} errors: ${pageErrors[0].substring(0, 80)}`,
     });
 
     // Take narrative screenshot
@@ -376,7 +407,8 @@ function setupRequestInterception(page) {
     }
     results.push({
       name: 'CTR-02: Overlay created with graph + slider (soft -- D3 blocked)',
-      pass: true, // Soft: D3 CDN blocked in headless test
+      pass: overlayCreated && overlayHasGraph && overlayHasSlider,
+      soft: true, // Soft: D3 CDN blocked in headless test
       detail: `overlay: ${overlayCreated}, graph: ${overlayHasGraph}, slider: ${overlayHasSlider}`,
     });
 
@@ -396,7 +428,8 @@ function setupRequestInterception(page) {
     }
     results.push({
       name: 'CTR-03: Close button removes overlay (soft -- depends on CTR-02)',
-      pass: true, // Soft: depends on overlay being created
+      pass: overlayCreated ? overlayRemoved : true,
+      soft: true, // Soft: depends on overlay being created
       detail: overlayCreated ? `overlay removed: ${overlayRemoved}` : 'skipped (no overlay)',
     });
 
@@ -421,16 +454,25 @@ function setupRequestInterception(page) {
     // 8. Print results
     // ------------------------------------------------------------------
     console.log('\n--- Smoke Test Results ---');
+    // Hard assertions print FAIL and set the exit code; assertions marked
+    // soft print WARN and never gate. deploy-dashboard.sh Layer 3 greps the
+    // '#app-shell'/'#header'/'#content' lines for the string FAIL, so the
+    // structural checks must stay hard (no --soft) in the deploy invocation.
+    let warnCount = 0;
     for (const r of results) {
-      const status = r.pass ? 'PASS' : 'FAIL';
-      const icon = r.pass ? '\u2713' : '\u2717';
+      const isWarn = !r.pass && r.soft;
+      const status = r.pass ? 'PASS' : (isWarn ? 'WARN' : 'FAIL');
+      const icon = r.pass ? '\u2713' : (isWarn ? '\u26a0' : '\u2717');
       console.log(`  ${icon} ${status}: ${r.name} (${r.detail})`);
-      if (!r.pass) exitCode = 1;
+      if (isWarn) warnCount++;
+      if (!r.pass && !r.soft) exitCode = 1;
     }
     console.log('');
 
     if (exitCode === 0) {
-      console.log('All assertions passed.');
+      console.log(warnCount > 0
+        ? `All hard assertions passed (${warnCount} soft warning${warnCount === 1 ? '' : 's'}).`
+        : 'All assertions passed.');
     } else {
       console.log('Some assertions FAILED.');
     }

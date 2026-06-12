@@ -288,13 +288,30 @@ deferred Mathlib infrastructure. -/
 
 /-! # Part 4: What's Still Open?
 
-The sorry frontier -- 34 open sorries as of session 214.
-Each represents a precise mathematical claim waiting for proof. -/
+The sorry frontier -- 16 open sorry tokens as of session 647 (814
+closed). Live numbers: `.sorry-db` / `make sorry-stats`; the dashboard
+at physproof.thisness.us tracks the frontier in real time. -/
 
--- These are the hardest open problems in the project:
--- 1. Spectral theorem cluster (7 sorries) -- entangled PVM construction
--- 2. Fock space instances (6 sorries) -- Mathlib-blocked (no InnerProductSpace on SymmetricPower)
--- 3. Lie group classification (3 sorries) -- topology infrastructure missing
+-- The frontier splits into two very different halves:
+-- 1. 8 permanent admissions (status: stuck, tagged permanent-by-design):
+--    the In-Verse Elephant §8 gaps (HonestGaps.lean), the Chiang-reply
+--    open tensions (ChiangTest.lean), and the compression-intelligence
+--    dispositions (CompressionIntelligence.lean). For these the sorry
+--    IS the content of the admission — they are not backlog and are
+--    never to be discharged without a paper revision.
+-- 2. 8 attackable `_unconditional` companions: five SheafOfSorries
+--    cohomology statements plus haagKastler_is_lcqft_on_minkowski,
+--    horizontalLift_exists, and latticeGapSurvivesContinuumLimit.
+--    Each is a precise mathematical claim waiting on in-house
+--    infrastructure per the Yang-Mills construction charter
+--    (docs/YANG-MILLS-CONSTRUCTION.md): these are build-queue items,
+--    not "Mathlib blockers".
+--
+-- Historical note: this section once read "34 open sorries as of
+-- session 214" and called the Fock-space instances "Mathlib-blocked".
+-- Both aged out — the Fock-space blocker was closed IN-HOUSE in
+-- s328-329 via Hilbert completion, and the s397 charter retired the
+-- Mathlib-blocked framing project-wide.
 
 /-! # Part 5: Try It Yourself
 

@@ -28,6 +28,7 @@ import re
 import sys
 import argparse
 import glob
+import tempfile
 from collections import defaultdict
 
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -35,6 +36,19 @@ LEAN_DIR = os.path.join(PROJECT_DIR, "PhysProof")
 SORRY_DB = os.path.join(PROJECT_DIR, ".sorry-db")
 CONTAGION_DB = os.path.join(PROJECT_DIR, ".contagion-db")
 KERNEL_SORRY_DB = os.path.join(PROJECT_DIR, ".kernel-sorry-db")
+
+
+def atomic_write_json(path, obj):
+    """Atomic JSON write (tmp + os.replace). The briefing composer and the
+    loop's target ranking read this file while daemons run concurrently —
+    a mid-write interrupt must not leave truncated JSON. Same pattern as
+    detect-vacuous.py's save_sorry_db."""
+    with tempfile.NamedTemporaryFile('w', dir=os.path.dirname(path) or '.',
+                                     suffix=os.path.basename(path) + '.tmp',
+                                     delete=False) as tmp:
+        json.dump(obj, tmp, indent=2)
+        tmp_path = tmp.name
+    os.replace(tmp_path, path)
 
 # Milestone theorems we track contagion to
 MILESTONES = [
@@ -348,9 +362,9 @@ def main():
         'milestones': milestone_results,
     }
 
-    # Write .contagion-db
-    with open(CONTAGION_DB, 'w') as f:
-        json.dump(result, f, indent=2)
+    # Write .contagion-db (atomically — concurrent readers must never see a
+    # truncated file)
+    atomic_write_json(CONTAGION_DB, result)
 
     if args.json:
         json.dump(result, sys.stdout, indent=2)

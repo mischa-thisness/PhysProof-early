@@ -49,8 +49,9 @@ We have built, bottom-up:
    the simplest Turing-complete language, operating on a tape of bytes.
 2. A **gap detector** -- a concrete BF program that reads a spectrum
    encoded on the tape and outputs 1 or 0: gap or no gap.
-3. A **correctness proof** (sorry'd) -- asserting that the BF program
-   faithfully computes the mathematical predicate `hasGap`.
+3. A **correctness proof** (proved) -- `gapDetectorUnary_correct`, showing
+   that the BF program faithfully computes the mathematical predicate
+   `hasGap`.
 
 Now we close the loop: we connect the mathematical predicate (`hasGap`)
 to a propositional statement (`FiniteSpectrumHasGap`) and state the
@@ -322,8 +323,10 @@ theorem it_from_bit (spec : FiniteSpectrum) (fuel : Nat)
     -- hasGap spec = true: LHS is true, RHS is some [1] = some [1] which is true
     simp
 
--- Axiom audit: it_from_bit should depend only on sorryAx (from gapDetectorUnary_correct)
--- plus Lean's standard axioms. No physics axioms should appear here.
+-- Axiom audit: it_from_bit is sorry-free (gapDetectorUnary_correct is fully
+-- proved; the assert_no_sorry guard below enforces this). It should depend
+-- only on Lean's standard axioms (plus Lean.ofReduceBool where native_decide
+-- lemmas sit in the cone). No physics axioms and no sorryAx should appear.
 #print axioms it_from_bit
 
 end PhysProof

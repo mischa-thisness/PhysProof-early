@@ -167,24 +167,51 @@ def check_type_mismatch_hints(sig, goal_state):
     return None
 
 
+# Declaration-header prefix (kind + name) — stripped before comparing extracted
+# signatures, so two declarations with DIFFERENT names but the SAME type can
+# collide on the dedup key.
+_DECL_PREFIX_RE = re.compile(
+    r'^\s*(?:@\[[^\]]*\]\s*)*(?:noncomputable\s+)?(?:private\s+)?(?:protected\s+)?'
+    r'(?:theorem|lemma|def|instance|abbrev|structure)\s+\S+\s*')
+
+
+def _dedup_key(s):
+    """Dedup key for an entry: goal_state when present, else the type
+    signature extracted from the Lean source (the same extract_statement
+    output the other checks use). goal_state has been empty in every
+    .sorry-db entry since the schema drifted, so the source signature is
+    the key that actually fires."""
+    gs = (s.get('goal_state') or '').strip()
+    if gs:
+        return re.sub(r'\s+', ' ', gs)
+    name = s.get('decl_name', s.get('name', ''))
+    filepath = os.path.join(PROJECT_DIR, s.get('file', ''))
+    sig = extract_statement(filepath, s.get('line', 0), name)
+    if not sig:
+        return ''
+    sig = _DECL_PREFIX_RE.sub('', sig)
+    sig = re.sub(r'\s+', ' ', sig.strip())
+    # Guard against degenerate extractions (e.g. a bare ':' remnant)
+    # producing mass collisions of empty-ish keys.
+    return sig if len(sig) >= 10 else ''
+
+
 def check_duplicate_statements(sorrys_data):
     """Find sorrys with identical or near-identical type signatures."""
     sig_map = defaultdict(list)
     for s in sorrys_data:
-        gs = s.get('goal_state', '')
-        if gs:
-            # Normalize: strip whitespace, newlines
-            normalized = re.sub(r'\s+', ' ', gs.strip())
-            sig_map[normalized].append(s)
+        key = _dedup_key(s)
+        if key:
+            sig_map[key].append(s)
 
     duplicates = {}
     for sig, entries in sig_map.items():
         if len(entries) > 1:
-            names = [e['decl_name'] for e in entries]
-            files = [e['file'] for e in entries]
+            names = [e.get('decl_name', e.get('name', '')) for e in entries]
+            files = [e.get('file', '') for e in entries]
             # Only flag if they're in different files
             if len(set(files)) > 1:
-                key = entries[0]['decl_name']
+                key = names[0]
                 duplicates[key] = {
                     "names": names,
                     "files": files,

@@ -16,6 +16,20 @@ This script:
      - Status flip (sorry'd → "done" with simpler signature)
   4. Reports diffs for review
 
+Registry keys are `file::name` compounds: the codebase has real cross-file
+duplicate declaration names (canonicalTetrahedron_toTriangle ×3 across the
+Triangle-family files, instance names, ...), so a bare-name key would let
+later files silently clobber earlier entries and mask drift in the shadowed
+declaration. A same-name declaration moving files is treated as a move, not
+as a removal.
+
+Findings are persisted to `.signature-drift.json` BEFORE the snapshot is
+refreshed, so a drift report survives the baseline overwrite (it used to be
+visible exactly once in terminal scrollback). Exit code is 1 when critical/
+high findings exist in report or --json mode (`make sig-drift` inside `make
+integrity` is therefore a real gate); --summary stays informational (exit 0 —
+start/end/superend-session call it with their own fallbacks).
+
 Usage:
   python3 scripts/signature-registry.py               # compare + report
   python3 scripts/signature-registry.py --snapshot     # save current state (no compare)
@@ -35,6 +49,10 @@ from collections import defaultdict
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEAN_DIR = os.path.join(PROJECT_DIR, "PhysProof")
 REGISTRY_FILE = os.path.join(PROJECT_DIR, ".signature-registry")
+DRIFT_FILE = os.path.join(PROJECT_DIR, ".signature-drift.json")
+
+sys.path.insert(0, os.path.join(PROJECT_DIR, "scripts"))
+from _atomic_json import write_json  # noqa: E402
 
 # ============================================================
 # Signature extraction
@@ -50,8 +68,13 @@ def normalize_sig(sig):
 
 
 def extract_signatures(lean_dir):
-    """Extract type signatures from all .lean files."""
-    sigs = {}  # name -> {file, line, signature, kind, hash}
+    """Extract type signatures from all .lean files.
+
+    Keyed by `file::name` (NOT bare name): cross-file duplicate names are
+    real in this codebase, and a bare-name key lets later files overwrite
+    earlier entries — drift in the shadowed declaration becomes invisible
+    and old-file-A-vs-new-file-B comparisons produce phantom drift."""
+    sigs = {}  # "file::name" -> {file, line, name, signature, kind, hash}
 
     # Match theorem/lemma/def declarations
     decl_re = re.compile(
@@ -144,9 +167,10 @@ def extract_signatures(lean_dir):
             sig = normalize_sig(raw_sig)
             sig_hash = hashlib.sha256(sig.encode()).hexdigest()[:16]
 
-            sigs[name] = {
+            sigs[f"{rel}::{name}"] = {
                 'file': rel,
                 'line': line_num,
+                'name': name,
                 'kind': kind,
                 'signature': sig[:500],  # truncate very long sigs
                 'hash': sig_hash,
@@ -207,15 +231,40 @@ WEAKENING_PATTERNS = [
 ]
 
 
+def _bare_name(key, entry):
+    """Declaration name for a registry entry (compound or legacy bare key)."""
+    return entry.get('name') or key.rsplit('::', 1)[-1]
+
+
+def upgrade_legacy_keys(sigs):
+    """Migrate a pre-compound-key registry (bare-name keys) to `file::name`.
+
+    Old snapshots were keyed by bare declaration name; without migration the
+    first comparison after the key change would report every old entry as
+    removed. Entries already in compound form pass through unchanged."""
+    out = {}
+    for key, entry in sigs.items():
+        if '::' in key:
+            out[key] = entry
+        else:
+            out[f"{entry.get('file', '?')}::{key}"] = {**entry, 'name': key}
+    return out
+
+
 def detect_drift(old_sigs, new_sigs):
     """Compare old and new signatures, detect weakening."""
     findings = []
 
-    for name, new in new_sigs.items():
-        if name not in old_sigs:
-            continue  # new declaration — not drift
+    # bare name -> present anywhere in the new snapshot (for move detection)
+    new_names = set()
+    for key, entry in new_sigs.items():
+        new_names.add(_bare_name(key, entry))
 
-        old = old_sigs[name]
+    for key, new in new_sigs.items():
+        if key not in old_sigs:
+            continue  # new declaration (or moved file) — not drift
+
+        old = old_sigs[key]
 
         # Skip if signature unchanged
         if old['hash'] == new['hash']:
@@ -233,7 +282,7 @@ def detect_drift(old_sigs, new_sigs):
                         'pattern': pattern['name'],
                         'severity': pattern['severity'],
                         'description': pattern['description'],
-                        'name': name,
+                        'name': _bare_name(key, new),
                         'file': new['file'],
                         'line': new['line'],
                         'old_sig': old_sig[:200],
@@ -242,20 +291,25 @@ def detect_drift(old_sigs, new_sigs):
             except Exception:
                 continue
 
-    # Also detect removed declarations
-    for name, old in old_sigs.items():
-        if name not in new_sigs:
-            findings.append({
-                'type': 'declaration_removed',
-                'pattern': 'removed',
-                'severity': 'medium',
-                'description': f'Declaration {name} was removed',
-                'name': name,
-                'file': old['file'],
-                'line': old['line'],
-                'old_sig': old['signature'][:200],
-                'new_sig': '(removed)',
-            })
+    # Also detect removed declarations. A same-name declaration that still
+    # exists in another file is a move/rename, not a removal.
+    for key, old in old_sigs.items():
+        if key in new_sigs:
+            continue
+        name = _bare_name(key, old)
+        if name in new_names:
+            continue  # moved to another file — not drift
+        findings.append({
+            'type': 'declaration_removed',
+            'pattern': 'removed',
+            'severity': 'medium',
+            'description': f'Declaration {name} was removed',
+            'name': name,
+            'file': old['file'],
+            'line': old['line'],
+            'old_sig': old['signature'][:200],
+            'new_sig': '(removed)',
+        })
 
     return findings
 
@@ -274,13 +328,12 @@ def main():
     current_sigs = extract_signatures(LEAN_DIR)
 
     if args.snapshot:
-        with open(REGISTRY_FILE, 'w') as f:
-            json.dump({
-                'generated': __import__('datetime').datetime.now().isoformat(),
-                'signatures': current_sigs,
-            }, f, indent=2)
+        write_json(REGISTRY_FILE, {
+            'generated': __import__('datetime').datetime.now().isoformat(),
+            'signatures': current_sigs,
+        }, indent=2)
         print(f"Saved {len(current_sigs)} signatures to {REGISTRY_FILE}")
-        return
+        return 0
 
     # Load previous snapshot
     findings = []
@@ -289,24 +342,40 @@ def main():
     if has_previous:
         with open(REGISTRY_FILE) as f:
             prev_data = json.load(f)
-        prev_sigs = prev_data.get('signatures', {})
+        prev_sigs = upgrade_legacy_keys(prev_data.get('signatures', {}))
         prev_time = prev_data.get('generated', '?')
         findings = detect_drift(prev_sigs, current_sigs)
     else:
         prev_sigs = {}
         prev_time = '(no previous snapshot)'
 
-    # Save current snapshot for next session
-    with open(REGISTRY_FILE, 'w') as f:
-        json.dump({
-            'generated': __import__('datetime').datetime.now().isoformat(),
-            'signatures': current_sigs,
-        }, f, indent=2)
-
     # Count by severity
     sev = defaultdict(int)
     for f in findings:
         sev[f.get('severity', 'unknown')] += 1
+
+    # Persist findings BEFORE the snapshot overwrite, so a drift report
+    # survives the baseline refresh instead of being visible exactly once
+    # in terminal scrollback (it used to self-erase its own evidence).
+    if has_previous:
+        write_json(DRIFT_FILE, {
+            'generated': __import__('datetime').datetime.now().isoformat(),
+            'previous_snapshot': prev_time,
+            'total_findings': len(findings),
+            'by_severity': dict(sev),
+            'findings': findings,
+        }, indent=2)
+
+    # Save current snapshot for next session
+    write_json(REGISTRY_FILE, {
+        'generated': __import__('datetime').datetime.now().isoformat(),
+        'signatures': current_sigs,
+    }, indent=2)
+
+    # Gate verdict: critical/high findings fail report + --json modes.
+    # --summary stays informational (session lifecycle scripts treat its
+    # non-zero exit as "the check itself crashed").
+    gate_fail = (sev.get('critical', 0) + sev.get('high', 0)) > 0
 
     if args.json:
         json.dump({
@@ -317,7 +386,7 @@ def main():
             'by_severity': dict(sev),
             'findings': findings,
         }, sys.stdout, indent=2)
-        return
+        return 1 if gate_fail else 0
 
     if args.summary:
         if not has_previous:
@@ -329,8 +398,8 @@ def main():
             high = sev.get('high', 0)
             alert = " ALERT:" if critical > 0 else ""
             print(f"Signatures:{alert} {len(findings)} drifted ({critical} critical, {high} high) "
-                  f"since {prev_time}")
-        return
+                  f"since {prev_time} — details in {os.path.basename(DRIFT_FILE)}")
+        return 0
 
     # Full report
     print(f"{'=' * 60}")
@@ -341,11 +410,11 @@ def main():
 
     if not has_previous:
         print("  First snapshot saved. Run again after changes to detect drift.\n")
-        return
+        return 0
 
     if not findings:
         print("  No signature drift detected. All signatures stable.\n")
-        return
+        return 0
 
     # Critical findings first
     for severity in ['critical', 'high', 'medium', 'low']:
@@ -363,8 +432,13 @@ def main():
                 print(f"     New: {f['new_sig'][:100]}")
             print()
 
+    print(f"  Findings persisted to {os.path.basename(DRIFT_FILE)}")
     print()
+    if gate_fail:
+        print("  GATE FAIL: critical/high signature drift above — review before proceeding.")
+        return 1
+    return 0
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

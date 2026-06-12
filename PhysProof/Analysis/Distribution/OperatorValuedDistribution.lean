@@ -7,7 +7,7 @@ blocks: wightman
 blockedBy: stones_thm, tempered_dist
 desc: Maps from test functions to operators on Hilbert space; quantum fields are these
 relevance: Quantum fields ARE operator-valued distributions: for each test function f in S(R^4), the quantum field phi(f) is an unbounded operator on Hilbert space. This is Wightman Axiom W3 and is the mathematical object the entire Yang-Mills problem is about.
-diffRationale: 2 sorrys (wightmanFunction, adjoint). Requires combining three independently hard formalizations: tempered distributions, unbounded operators, and strong operator topology on unbounded operators. No proof assistant has formalized OVDs.
+diffRationale: 0 sorrys; 1 axiom (adjointFieldMap_exists_axiom, promoted from a sorry in s197 — the Riesz-representation boundedness debt). Requires combining three independently hard formalizations: tempered distributions, unbounded operators, and strong operator topology on unbounded operators. No proof assistant has formalized OVDs.
 ref: Streater & Wightman, Ch. 3
 url: https://en.wikipedia.org/wiki/Wightman_axioms
 links:
@@ -127,10 +127,12 @@ moment of the electron — ultimately computes n-point Wightman functions W_n(f_
 = the inner product of the vacuum with phi(f_1)...phi(f_n) applied to the vacuum, which
 this file defines via the iterated applyFields construction. Of five declarations, four
 are fully proved including the complete adjoint OVD and its double-adjoint domain
-invariance; one sorry remains at adjointFieldMap_exists, which requires showing that the
-functional x maps to the inner product of phi(f)x with y extends from the dense domain to
-a bounded functional on all of H — a Riesz representation argument that depends on
-upstream boundedness infrastructure not yet available.
+invariance; the file carries no open sorry — the remaining debt is the named axiom
+adjointFieldMap_exists_axiom (a sorry promoted to an explicit axiom in session 197,
+stopping the transitive contagion), which records that the functional x maps to the
+inner product of phi(f)x with y extends from the dense domain to a bounded functional
+on all of H — a Riesz representation argument that depends on upstream boundedness
+infrastructure not yet available.
 -/
 
 namespace PhysProof

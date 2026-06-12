@@ -59,8 +59,11 @@ Euclidean formulation is how lattice QCD computations extract masses.
 
 * `WickRotation` — structure connecting Minkowski and Euclidean formulations
 * `wick_rotation_wightman_to_schwinger` — W_n → S_n via t → -iτ
+  (transitively sorry'd: delegates to an honest sorry upstream)
 * `massGap_equivalence` — Minkowski gap Δ ↔ Euclidean decay rate Δ
+  (forward transitively sorry'd; reverse conditional-form)
 * `schwinger_two_point_decay` — S₂ decays exponentially with rate = mass gap
+  (genuine, passes assert_no_sorry)
 
 ## References
 
@@ -100,26 +103,27 @@ PAPER: Glimm & Jaffe, Quantum Physics, Prop. 6.1.4
 
 /- NARRATIVE
 This file formalizes the Wick rotation, the analytic continuation between real-time and
-imaginary-time quantum field theory, establishing that the mass of the lightest particle
-in a theory can be read off equivalently from spectral data in Minkowski spacetime or
-from exponential decay rates in Euclidean spacetime. Following Osterwalder and Schrader
-(1973, 1975) and Glimm and Jaffe's textbook treatment, the formalization proves three
-theorems: that a Wightman theory with spectral gap Delta yields an OS theory with the
-same gap, that the Schwinger two-point function decays as exp(-Delta tau) when the mass
-gap is Delta, and a bidirectional equivalence stating that a mass gap in either
-formulation implies the existence of a corresponding theory in the other with the same
-gap. The proof of schwinger_two_point_decay is particularly concrete, constructing
-explicit spacetime points with prescribed Euclidean time separation and threading the
-decay bound through a calc chain with careful handling of Lean 4's WithLp equivalences
-for EuclideanSpace4. This Euclidean decay estimate is precisely how lattice QCD
-computations extract hadron masses in practice: Monte Carlo sampling produces numerical
-Schwinger functions whose exponential falloff directly encodes particle masses, making
-the formalized bound a machine-checked statement of the theoretical basis for real
-experimental measurements. All three declarations are locally sorry-free, and
-schwinger_two_point_decay passes assert_no_sorry; however,
-wick_rotation_wightman_to_schwinger and massGap_equivalence depend transitively on
-sorry'd reconstruction lemmas in Reconstruction.lean, so their regression guards remain
-commented out until that upstream infrastructure is completed.
+imaginary-time quantum field theory, targeting the statement that the mass of the
+lightest particle can be read off equivalently from spectral data in Minkowski spacetime
+or from exponential decay rates in Euclidean spacetime. Following Osterwalder and
+Schrader (1973, 1975) and Glimm and Jaffe's textbook treatment, the file states three
+theorems and genuinely proves one of them: schwinger_two_point_decay, showing the
+Schwinger two-point function decays as exp(-Delta tau) when the mass gap is Delta. That
+proof is concrete, constructing explicit spacetime points with prescribed Euclidean time
+separation and threading the decay bound through a calc chain with careful handling of
+Lean 4's WithLp equivalences for EuclideanSpace4. This Euclidean decay estimate is
+precisely how lattice QCD computations extract hadron masses in practice: Monte Carlo
+sampling produces numerical Schwinger functions whose exponential falloff directly
+encodes particle masses, making the formalized bound a machine-checked statement of the
+theoretical basis for real experimental measurements. The other two theorems are
+honestly incomplete: wick_rotation_wightman_to_schwinger delegates to
+Wightman_massGap_implies_OS_massGap in Reconstruction.lean, which is an honest sorry
+(its earlier sorry-free close used an input-independent trivial witness and was reverted
+in the 2026-06-11 audit as a vacuous close), and massGap_equivalence combines that
+sorry'd forward direction with a conditional-form reverse direction that repackages its
+hypothesis tuple. Only schwinger_two_point_decay passes assert_no_sorry; the other two
+regression guards remain commented out until the genuine Wick-rotation construction
+lands upstream.
 -/
 
 import Mathlib
@@ -210,6 +214,14 @@ spectral gap is [Δ,∞). Wick-rotating t → -iτ gives
 S₂(τ,x) = ∫_{Δ}^∞ e^{-Eτ} ρ(E,x) dE, which decays as e^{-Δτ} — exactly
 the OS mass gap condition.
 
+**Status (audit 2026-06-11).** The Lean proof delegates entirely to
+`Wightman_massGap_implies_OS_massGap` in `Reconstruction.lean`, which is
+an honest `sorry`: the Wick-rotation construction described above is NOT
+yet formalized (an earlier sorry-free close used the input-independent
+`trivialOSTheory` witness and was reverted as a vacuous close). This
+theorem is locally sorry-free but transitively sorry'd; its regression
+guard below stays commented out.
+
 Reference: Osterwalder & Schrader, Commun. Math. Phys. 42 (1975), Thm 3.1;
 Glimm & Jaffe, Quantum Physics, Ch. 6. -/
 theorem wick_rotation_wightman_to_schwinger
@@ -220,10 +232,15 @@ theorem wick_rotation_wightman_to_schwinger
     ∃ (os : OSTheory), ∃ Δ : ℝ, 0 < Δ ∧ os.hasMassGap Δ := by
   -- Extract the mass gap Δ and its positivity from the hypothesis.
   obtain ⟨Δ, hΔpos, hΔgap⟩ := hgap
-  -- Apply the Wightman → OS mass gap transfer theorem from Reconstruction.lean.
-  -- This constructs an OS theory via Wick rotation (t → -iτ) and transfers
-  -- the spectral gap: the Hamiltonian's spectral gap Δ becomes the exponential
-  -- decay rate of the Schwinger 2-point function.
+  -- Delegate to `Wightman_massGap_implies_OS_massGap` (Reconstruction.lean).
+  -- HONESTY (comment corrected 2026-06-11 audit): this delegation does NOT
+  -- construct an OS theory via Wick rotation. The upstream theorem is an
+  -- honest `sorry` — its earlier sorry-free close used the input-independent
+  -- `trivialOSTheory` witness (no rotation, no transfer; the conclusion
+  -- followed from `0 < Δ` alone) and was reverted per the LatticeLimit s573
+  -- forbidden-vacuous-close ruling. This theorem therefore depends
+  -- transitively on `sorryAx` until the genuine Wick-rotation construction
+  -- (t → -iτ, spectral gap → Euclidean decay rate) lands upstream.
   obtain ⟨os, hos⟩ := Wightman_massGap_implies_OS_massGap wightman Δ hΔpos hΔgap
   exact ⟨os, Δ, hΔpos, hos⟩
 
@@ -321,6 +338,20 @@ without a hypothesis linking the two theories. The correct statement is
 existential: a mass gap in one formulation guarantees the EXISTENCE of
 a corresponding theory in the other formulation with the same gap.
 
+**Status (audit 2026-06-11) — what the Lean proof actually delivers.**
+Neither direction performs a Wick rotation or a reconstruction here.
+The forward half delegates to `Wightman_massGap_implies_OS_massGap`
+(Reconstruction.lean), which is an honest `sorry` — its earlier
+sorry-free close used the input-independent `trivialOSTheory` witness
+and was reverted as a vacuous close. The reverse half delegates to the
+conditional-form `OS_massGap_implies_Wightman_massGap`, which simply
+repackages the hypothesis tuple `(H', qft', hgap')` supplied as binders
+above — sorry-free, but a specification rather than a reconstruction.
+The "equivalence" in the name is therefore the *target statement*, not
+an established result: this theorem is transitively sorry'd (forward)
+and conditional-form (reverse), and its regression guard below stays
+commented out.
+
 Reference: Osterwalder & Schrader, Commun. Math. Phys. 42 (1975), Thm 3.1;
 Glimm & Jaffe, Quantum Physics, Ch. 6. -/
 theorem massGap_equivalence
@@ -357,14 +388,22 @@ end PhysProof
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
 assert_no_sorry schwinger_two_point_decay
--- NOTE: wick_rotation_wightman_to_schwinger is proved but depends transitively on
--- Wightman_massGap_implies_OS_massGap (sorry'd in Reconstruction.lean), so
--- assert_no_sorry would fail. Guard can be added once Reconstruction is complete.
+-- NOTE (history corrected 2026-06-11 audit): wick_rotation_wightman_to_schwinger
+-- is locally proved but depends transitively on Wightman_massGap_implies_OS_massGap
+-- (Reconstruction.lean). That upstream theorem was briefly "closed" via the
+-- input-independent trivialOSTheory stub — a vacuous close that would have let
+-- this guard be enabled while blessing a hollow chain — and was reopened as an
+-- honest sorry in the 2026-06-11 audit. Guard stays commented out until the
+-- genuine Wick-rotation construction lands.
 -- assert_no_sorry wick_rotation_wightman_to_schwinger
 -- ↑ transitively sorry'd via Reconstruction.lean
--- NOTE: massGap_equivalence is proved locally but depends transitively on
--- Wightman_massGap_implies_OS_massGap and OS_massGap_implies_Wightman_massGap
--- (both sorry'd in Reconstruction.lean). Guard can be added once Reconstruction is complete.
+-- NOTE (corrected 2026-06-11 audit): massGap_equivalence is locally proved.
+-- Forward half depends transitively on Wightman_massGap_implies_OS_massGap
+-- (honest sorry in Reconstruction.lean, see above). Reverse half delegates to
+-- the conditional-form OS_massGap_implies_Wightman_massGap, which is sorry-free
+-- but merely repackages its hypothesis tuple (a specification, not a
+-- reconstruction). Guard stays commented out until the upstream construction
+-- is genuine.
 -- assert_no_sorry massGap_equivalence
 end PhysProof
 -- ============================================================

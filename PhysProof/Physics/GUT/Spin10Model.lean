@@ -176,7 +176,13 @@ theorem spinor_dim_formula : 2 ^ (10 / 2 - 1) = 16 := by norm_num
     - The 10 and 5̄ are the same SU(5) representations as in Georgi-Glashow
     - The 1 is the right-handed neutrino (absent in minimal SU(5))
 
-    dim: 10 + 5 + 1 = 16 ✓ -/
+    dim: 10 + 5 + 1 = 16 ✓
+
+    NOTE (s647 audit): dimension bookkeeping only — the kernel checks the
+    arithmetic 10 + 5 + 1 = 16, not the branching rule 16 → 10 ⊕ 5̄ ⊕ 1
+    itself (no formal Spin(10)/SU(5) representation objects exist yet).
+    Kept as a named theorem because the Spin(10) capstones in
+    `Targets/GrandUnification.lean` cite it as conjunct 5. -/
 theorem spinor_su5_decomposition : 10 + 5 + 1 = 16 := by norm_num
 
 /-- The 16 decomposes under Pati-Salam as (4,2,1) ⊕ (4̄,1,2).

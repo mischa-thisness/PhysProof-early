@@ -44,7 +44,7 @@ if grep -q '^\s*minify.*false' "$PROJECT_DIR/dashboard/esbuild.config.mjs" 2>/de
 fi
 
 # ── Regenerate paper bundles ──
-# dashboard/src/index.js imports 13 build-time paper/essay assets that only
+# dashboard/src/index.js imports the build-time paper/essay assets that only
 # scripts/bundle-*.js regenerate; `npm run build` bundles whatever stale
 # src/assets/*.js exist (recurring s612/s613 gotcha — Papers/ edits shipped
 # stale unless the author remembered the matching bundler). Each bundler is
@@ -354,27 +354,36 @@ kv_put_file() {
         --data-binary "@${file}" >/dev/null 2>&1
 }
 
-# Sync CLAUDE.md + reference docs
-echo "-> Syncing CLAUDE.md + reference docs to KV..."
+# Per-file KV put failures are warned + counted, never fatal: the worker is
+# already deployed at this point, and a single transient Cloudflare 5xx must
+# not abort the rest of the sync and the post-deploy verification below —
+# under `set -e` a bare kv_put_file would kill the whole script with its
+# diagnostics already discarded (curl output goes to /dev/null).
+KV_FAIL=0
+kv_put() {
+    kv_put_file "$1" "$2" || { echo "  ⚠ KV put failed: $1"; KV_FAIL=$((KV_FAIL + 1)); }
+}
+
+# Sync CLAUDE.md (the worker reads the "claude-md" key for /api/claude-md).
+# Reference docs are deliberately NOT synced here: the worker's /api/doc
+# handler reads "doc-<name>" keys (routes.js), which push-dashboard.sh —
+# invoked below before Layer 4 — writes via /api/sync. The old deploy-time
+# loop wrote orphaned "doc:<NAME>" keys the worker never reads.
+echo "-> Syncing CLAUDE.md to KV..."
 if [ -f "$PROJECT_DIR/CLAUDE.md" ]; then
-    kv_put_file "claude-md" "$PROJECT_DIR/CLAUDE.md"
+    kv_put "claude-md" "$PROJECT_DIR/CLAUDE.md"
     echo "   CLAUDE.md synced"
 fi
-for doc in ARCHITECTURE SESSION-PROTOCOL PARALLEL-SESSIONS AUDIT-PROTOCOL DASHBOARD-GUIDE GOTCHAS; do
-    if [ -f "$PROJECT_DIR/docs/${doc}.md" ]; then
-        kv_put_file "doc:${doc}" "$PROJECT_DIR/docs/${doc}.md"
-    fi
-done
-echo "   Reference docs synced"
 
-# Sync Lean files
+# Sync Lean files. Process substitution (not `find | while`) keeps the loop
+# in the main shell so the KV_FAIL increments survive.
 echo "-> Syncing Lean files to KV..."
 LEAN_COUNT=$(find "$PROJECT_DIR/PhysProof" -name '*.lean' -type f | wc -l)
-find "$PROJECT_DIR/PhysProof" -name "*.lean" -type f | while read -r f; do
+while IFS= read -r f; do
     rel="${f#$PROJECT_DIR/}"
     key="lean-file:${rel}"
-    kv_put_file "$key" "$f"
-done
+    kv_put "$key" "$f"
+done < <(find "$PROJECT_DIR/PhysProof" -name "*.lean" -type f)
 echo "   $LEAN_COUNT Lean files synced"
 
 # Sync papers from .papers-db to KV (paper:<path> keys)
@@ -383,29 +392,39 @@ PAPERS_DB="$PROJECT_DIR/.papers-db"
 if [ -f "$PAPERS_DB" ]; then
     PAPER_COUNT=0
     while IFS= read -r paper_path; do
-        # Extract HTML content for this file and write to temp file
+        # Extract HTML content for this file and write to temp file.
+        # Paths go in as argv — never interpolated into the -c source (a
+        # quote in a .papers-db key would break the script or execute
+        # arbitrary Python; same remediation as push-inverter.sh, audit
+        # 2026-06-10). `|| true`: an unreadable/corrupt db must degrade to
+        # the empty-file skip below, not kill the deploy under set -e.
         paper_tmp=$(mktemp /tmp/paper-sync-XXXXXX)
         python3 -c "
 import json, sys
-db = json.load(open('$PAPERS_DB'))
-html = db.get('files',{}).get('$paper_path',{}).get('paper','')
+db = json.load(open(sys.argv[1]))
+html = db.get('files',{}).get(sys.argv[2],{}).get('paper','')
 sys.stdout.write(html)
-" > "$paper_tmp" 2>/dev/null
+" "$PAPERS_DB" "$paper_path" > "$paper_tmp" 2>/dev/null || true
         if [ -s "$paper_tmp" ]; then
-            kv_put_file "paper:${paper_path}" "$paper_tmp"
+            kv_put "paper:${paper_path}" "$paper_tmp"
             PAPER_COUNT=$((PAPER_COUNT + 1))
         fi
         rm -f "$paper_tmp"
     done < <(python3 -c "
-import json
-db = json.load(open('$PAPERS_DB'))
+import json, sys
+db = json.load(open(sys.argv[1]))
 for f in sorted(db.get('files',{})):
     if db['files'][f].get('paper'):
         print(f)
-" 2>/dev/null)
+" "$PAPERS_DB" 2>/dev/null)
     echo "   $PAPER_COUNT papers synced"
 else
     echo "   (no .papers-db found)"
+fi
+
+if [ "$KV_FAIL" -gt 0 ]; then
+    echo "  ⚠ $KV_FAIL KV put(s) failed — those keys are stale on the live site;"
+    echo "    re-run 'make deploy' (or scripts/push-dashboard.sh for data) to retry."
 fi
 
 # ── Post-deploy verification (4 layers) ──
@@ -440,8 +459,11 @@ if [ "$PROD_LEN" -lt 1000 ]; then
     echo "  \u26A0 WARN: Production response is small ($PROD_LEN bytes) — edge may still be propagating"
     LAYER1_OK=false
 fi
+# Bash glob match, not `echo | grep -q` — same rationale as the pre-deploy
+# SMOKE_HTML checks above: grep -q on the ~1.3 MB body closes stdin on match,
+# SIGPIPEs echo, and pipefail flips a successful match into the warn branch.
 for marker in "app-shell" "id=\"header\"" "id=\"content\""; do
-    if ! echo "$PROD_HTML" | grep -q "$marker"; then
+    if [[ "$PROD_HTML" != *"$marker"* ]]; then
         echo "  \u26A0 WARN: Production missing '$marker' — edge may still be propagating"
         LAYER1_OK=false
     fi
@@ -456,6 +478,11 @@ fi
 # Layer 2: Extract and validate client-side JS from live page
 LAYER2_OK=true
 JS_TMP=$(mktemp /tmp/deploy-js-check-XXXXXX.js)
+# Capture the exit status with `|| RC=$?`: under set -e a bare invocation
+# aborts the whole script when the extractor sys.exit(1)s (e.g. PROD_HTML
+# empty after a transient edge failure), making the graceful LAYER2_OK=false
+# branch below dead code — and a plain `$?` check after it never runs.
+JS_EXTRACT_RC=0
 python3 -c "
 import re, sys
 with open('/dev/stdin') as f:
@@ -467,9 +494,9 @@ if len(main) < 1000:
     print('ERROR: No substantial inline script found', file=sys.stderr)
     sys.exit(1)
 sys.stdout.write(main)
-" <<< "$PROD_HTML" > "$JS_TMP" 2>/dev/null
+" <<< "$PROD_HTML" > "$JS_TMP" 2>/dev/null || JS_EXTRACT_RC=$?
 
-if [ $? -ne 0 ] || [ ! -s "$JS_TMP" ]; then
+if [ "$JS_EXTRACT_RC" -ne 0 ] || [ ! -s "$JS_TMP" ]; then
     echo "  ⚠ Layer 2 (JS syntax): Could not extract client JS"
     LAYER2_OK=false
 else
@@ -501,17 +528,28 @@ LAYER3_OK=true
 SMOKE_TEST="$PROJECT_DIR/tests/dashboard-smoke.js"
 if [ -f "$SMOKE_TEST" ] && node -e "require('$PROJECT_DIR/tests/node_modules/puppeteer')" 2>/dev/null; then
     echo "  Running Puppeteer smoke test against production..."
-    PUPPETEER_OUTPUT=$(node "$SMOKE_TEST" --url "https://${DOMAIN}" --skip-server 2>&1)
-    PUPPETEER_EXIT=$?
+    # `|| PUPPETEER_EXIT=$?`: dashboard-smoke.js exits 1 on ANY failed
+    # assertion, so under set -e a bare assignment aborts the whole script
+    # right here — post-deploy! — making the core-vs-non-core tolerance
+    # logic below dead code, skipping the data sync + Layer 4 probes, and
+    # exiting 1 (documented: pre-deploy failure) instead of 2.
+    PUPPETEER_EXIT=0
+    PUPPETEER_OUTPUT=$(node "$SMOKE_TEST" --url "https://${DOMAIN}" --skip-server 2>&1) || PUPPETEER_EXIT=$?
 
-    # Count passes and failures
+    # Count passes and failures (grep -c exits 1 on zero matches → empty var)
     PASS_COUNT=$(echo "$PUPPETEER_OUTPUT" | grep -c '✓ PASS' || true)
     FAIL_COUNT=$(echo "$PUPPETEER_OUTPUT" | grep -c '✗ FAIL' || true)
+    PASS_COUNT=${PASS_COUNT:-0}
+    FAIL_COUNT=${FAIL_COUNT:-0}
 
-    # Core checks that MUST pass (page renders, SPA shell exists)
+    # Core checks that MUST pass (page renders, SPA shell exists).
+    # Grep into a variable, then glob-match: the old `grep | grep -q FAIL`
+    # chain could SIGPIPE the first grep under pipefail and silently treat
+    # a GENUINE core-check FAIL as a pass.
     CORE_PASS=true
     for core_check in "app-shell" "#header" "#content"; do
-        if echo "$PUPPETEER_OUTPUT" | grep "$core_check" | grep -q "FAIL"; then
+        CORE_LINES=$(echo "$PUPPETEER_OUTPUT" | grep -- "$core_check" || true)
+        if [[ "$CORE_LINES" == *"FAIL"* ]]; then
             CORE_PASS=false
         fi
     done
@@ -520,7 +558,7 @@ if [ -f "$SMOKE_TEST" ] && node -e "require('$PROJECT_DIR/tests/node_modules/pup
         echo "  ✅ Layer 3 (Puppeteer): $PASS_COUNT passed, $FAIL_COUNT failed (core checks OK)"
     else
         echo "  ❌ Layer 3 (Puppeteer): CORE CHECKS FAILED ($PASS_COUNT passed, $FAIL_COUNT failed)"
-        echo "$PUPPETEER_OUTPUT" | grep '✗ FAIL' | head -5
+        echo "$PUPPETEER_OUTPUT" | grep '✗ FAIL' | head -5 || true
         LAYER3_OK=false
         PROD_OK=false
     fi

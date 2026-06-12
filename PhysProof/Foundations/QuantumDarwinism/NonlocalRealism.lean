@@ -34,10 +34,15 @@ variables. Envariance (Envariance.lean) derives the Born rule from entanglement 
 rather than postulating it. This file synthesizes all three: the QuantumBitSource structure
 generates classical bits from quantum measurements via the Born rule (not hidden variables),
 and the QuantumToClassicalChain connects the full pipeline from quantum state to classical
-reality. The capstone wheeler_bit_not_hidden_variable proves that Wheeler's "bit" cannot be
-simulated by any LocalHiddenVariableModel, cleanly distinguishing Wheeler's information-
-theoretic "It from Bit" from Zuse/Wolfram/Fredkin naive digital physics (which posits
-reality IS a deterministic computation -- a claim killed by Bell).
+reality. The Bell obstruction itself is carried by bells_theorem and restated here as
+wheeler_bit_not_hidden_variable (a corollary alias — the 2026-06-11 audit dropped two
+decorative QuantumBitSource binders that the type never used) and wheeler_survives_bell;
+quantum_classical_without_LHV is an accessor unpacking the decoherence and no-LHV fields
+of a QuantumToClassicalChain hypothesis. Together these cleanly distinguish Wheeler's
+information-theoretic "It from Bit" from Zuse/Wolfram/Fredkin naive digital physics
+(which posits reality IS a deterministic computation -- a claim killed by Bell); the
+formal link from a QuantumBitSource's born_rule statistics to LHV correlations is not
+yet stated and remains an honest strengthening target.
 -/
 
 /- REFERENCES
@@ -74,8 +79,11 @@ are selected by *decoherence*, not by pre-existing hidden values.
 
 ## Main results
 
-- `wheeler_bit_not_hidden_variable` : Wheeler's "bit" cannot be simulated by LHV
-- `quantum_classical_without_LHV` : classical reality emerges without hidden variables
+- `wheeler_bit_not_hidden_variable` : the Bell obstruction at the CHSH singlet
+  settings, under the Wheeler reading (a corollary alias of `bells_theorem`)
+- `quantum_classical_without_LHV` : accessor unpacking the decoherence and
+  no-LHV fields of a `QuantumToClassicalChain`
+- `wheeler_survives_bell` : no LHV model reproduces the singlet correlations
 
 ## Physics context
 
@@ -105,15 +113,28 @@ structure QuantumBitSource where
   /-- Born rule is non-negative -/
   born_nonneg : ∀ φ ψ, 0 ≤ born_rule φ ψ
 
-/-- **Theorem: Wheeler's "bit" is not a hidden variable.**
+/-- **Wheeler's "bit" is not a hidden variable: the Bell obstruction
+at the CHSH singlet settings.**
 
-A QuantumBitSource (measurement-produced classical data) cannot in general
-be simulated by any LocalHiddenVariableModel, because Bell's theorem shows
-no LHV model reproduces all quantum correlations. Therefore the "bit" in
-"It from Bit" is a genuine quantum measurement outcome, not a pre-existing
-classical value. -/
+No LocalHiddenVariableModel reproduces the four singlet correlations
+at the CHSH angles. This is `bells_theorem` restated under the Wheeler
+reading: the classical data produced by quantum measurement cannot be
+a readout of pre-existing local values, so the "bit" in "It from Bit"
+is a genuine measurement outcome.
+
+**Honesty note (audit 2026-06-11).** An earlier version took two
+`QuantumBitSource` binders that appeared in neither the hypothesis nor
+the conclusion — the bit-source framing was purely decorative, so the
+dead binders were dropped. The type now states exactly what is proved:
+the Bell obstruction itself (this theorem is a corollary alias of
+`bells_theorem`, kept under this name for the Wheeler reading and for
+cross-reference stability). A statement genuinely connecting a
+`QuantumBitSource`'s `born_rule` statistics to an LHV model's
+correlations awaits a formalized measurement-statistics map from bit
+sources to correlation functions; until that exists, the
+"bit-source-cannot-be-simulated" reading lives in this docstring, not
+in the type. -/
 theorem wheeler_bit_not_hidden_variable
-    (qbs₁ qbs₂ : QuantumBitSource)
     (h : ∃ (model : LocalHiddenVariableModel),
         model.correlation 0 0 = quantumCorrelation_singlet 0 (π / 4) ∧
         model.correlation 0 1 = quantumCorrelation_singlet 0 (-(π / 4)) ∧
@@ -163,14 +184,25 @@ structure QuantumToClassicalChain (d : ℕ) (H_S H_E : Type*)
       model.correlation 1 0 = quantumCorrelation_singlet (π / 2) (π / 4) ∧
       model.correlation 1 1 = quantumCorrelation_singlet (π / 2) (-(π / 4))
 
-/-- The quantum-to-classical transition is self-consistent WITHOUT
-hidden variables. This is the formal statement that Wheeler was right
-and Zuse/Wolfram/Fredkin were wrong about the mechanism.
+/-- The two load-bearing components of the quantum-to-classical chain,
+unpacked: decoherence is real AND no LHV model reproduces the singlet
+correlations.
 
-The chain provides:
-1. A decoherence model with genuine pointer states
-2. An envariance axiom for Born rule derivation
-3. A proof that no LHV model reproduces quantum correlations -/
+**Honesty note (audit 2026-06-11).** The body is the two-field
+projection `⟨chain.has_decoherence, chain.no_hidden_variables⟩` — an
+accessor on the `QuantumToClassicalChain` hypothesis, not an
+independent result. It records what any instance of the chain must
+already prove; the conjunction is not derived here. What keeps the
+projection from being empty content is the provability of the fields:
+`no_hidden_variables` is discharged by `bells_theorem` (proved in
+BellTheorem.lean), and the decoherence/envariance fields are the
+PureDecoherenceModel / SchmidtDecomposition / EnvarianceAxiom
+structures from Einselection.lean and Envariance.lean. The "Wheeler
+was right and Zuse/Wolfram/Fredkin were wrong" reading is carried by
+those structures and by `wheeler_survives_bell` below, not by this
+projection. Exhibiting a concrete `QuantumToClassicalChain` instance
+(turning this accessor into a genuine existence result) is the honest
+strengthening target. -/
 theorem quantum_classical_without_LHV
     {d : ℕ} {H_S H_E : Type*}
     [NormedAddCommGroup H_S] [InnerProductSpace ℂ H_S] [FiniteDimensional ℂ H_S]

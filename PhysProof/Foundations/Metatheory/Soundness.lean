@@ -10,9 +10,11 @@ desc: Metatheorems of Lean's type theory (type uniqueness, soundness, \
 relevance: Type uniqueness validates our signature drift detector. Soundness \
   means the verified typechecker's accept/reject is trustworthy. The \
   kernel-BF bridge closes the self-referential loop in the bootstrap.
-diffRationale: Hard. The metatheorems are stated with sorry referencing \
+diffRationale: Hard. The metatheorems are stated as axioms referencing \
   Lean4Lean proofs. The kernel-BF bridge requires encoding the typechecker \
-  as a register machine — the key unsolved step.
+  as a register machine — the key unsolved step; self_verification_chain \
+  carries it as an honest sorry since s647 (its prior sorry-free form was \
+  a trivially-witnessed halting existential).
 ref: Carneiro (2024), arXiv:2403.14064, Sections 2.3-4
 url: https://arxiv.org/abs/2403.14064
 links:
@@ -70,18 +72,12 @@ import Mathlib.Util.AssertNoSorry
 /- REFERENCES
 PAPER: Carneiro 2024
   url: https://arxiv.org/abs/2403.14064
-  doi: 10.29327/5416256
-  arxiv: 2407.07171v3
-  abstract: The costly and time-consuming annotation process to produce large training sets for modelling semantic LiDAR segmentation methods has motivated the development of semi-supervised learning (SSL) methods. However, such SSL approaches often concentra...
-  open_access: https://arxiv.org/pdf/2407.07171v3
+  arxiv: 2403.14064
+  open_access: https://arxiv.org/pdf/2403.14064
   "Lean4Lean: Verifying a Typechecker for Lean, in Lean. \"
 
 TEXTBOOK: Church 1936
   url: https://doi.org/10.2307/2371045
-  doi: 10.1163/9789004252448.cua-1_269_541
-  arxiv: 1209.5036v8
-  abstract: We prove that if our calculating capability is that of a universal Turing machine with a finite tape, then Church's thesis is true. This way we accomplish Post (1936) program.
-  open_access: https://doi.org/10.6084/m9.figshare.4955501.v4
   "An Unsolvable Problem of Elementary Number Theory. The Church-Turing \"
 
 PAPER: Cutland, "Computability" (1980), Chapter 4
@@ -89,6 +85,14 @@ PAPER: Cutland, "Computability" (1980), Chapter 4
   doi: 10.1017/cbo9781139171496
   cited_by: 174
 -/
+-- s647 enrichment scrub: the auto-enricher had attached metadata from
+-- UNRELATED papers to the two entries above (a LiDAR semantic-segmentation
+-- abstract + DOI to Carneiro 2024; a Brill DOI + a 2012 finite-tape-Turing
+-- abstract to Church 1936). Those doi/arxiv/abstract/open_access fields were
+-- removed; the urls (the correct citations) were kept, and the correct
+-- arXiv id was restored for Carneiro 2024. If enrich-references.py re-runs
+-- on this file, reject any Crossref/S2 match whose title does not
+-- fuzzy-match the citation line.
 
 /- NARRATIVE
 This file formalizes the metatheory of Lean 4's own type system and uses it to construct
@@ -103,14 +107,19 @@ every term in Lean's type theory a unique natural number representation, followi
 encoding tradition originating in Church (1936). The empirical anchor is PhysProof's own
 build pipeline: the lean4checker tool that runs during `make envcheck` IS Lean4Lean's
 executable frontend, so the axiomatized soundness theorem directly describes the tool
-that validates every .olean file in the project. The file is sorry-free, but this
-requires a caveat: the two simulability theorems (`typeCheck_rm_simulable` and
-`verified_typeCheck_bf_simulable`) are proved only in a weak sense -- they witness that
-SOME register machine or BF program halts on all inputs, not that it computes the same
-result as `typeCheck`. The strong simulation-correctness statements, which would close
-the self-verification chain for real, require restricting VEnv to finite environments and
-composing with the BF-simulates-register-machine theorem from TuringComplete.lean -- both
-documented as future architectural work.
+that validates every .olean file in the project. Formalization status, honestly: the two
+simulability theorems (`typeCheck_rm_simulable` and `verified_typeCheck_bf_simulable`) are
+proved only in a weak sense -- they witness that SOME register machine or BF program halts
+on all inputs, not that it computes the same result as `typeCheck` (their names overstate
+their types; both docstrings carry an explicit naming caveat since session 647) -- and the
+flagship `self_verification_chain` carries the file's one real proof-term sorry, reopened
+in session 647: its previous conclusion was the bare halting existential (already carried
+by the empty-program witness, with two of its three link hypotheses unused), so it
+verified nothing about the chain; it now states the strong claim that a single BF program
+outputs the typechecker's verdict byte. Closing it for real requires restricting VEnv to
+finite environments and composing RM simulation correctness with the
+BF-simulates-register-machine theorem from TuringComplete.lean -- documented future
+architectural work.
 -/
 
 set_option autoImplicit false
@@ -255,15 +264,25 @@ axiom IsDefEq.uniq (env : VEnv) (n : Nat) (ctx : VCtx)
     (e α β : VExpr) :
     HasType env n ctx e α →
     HasType env n ctx e β →
-    IsDefEq env n ctx α β (VExpr.sort (.param 0))
-    -- Note: the universe level in the conclusion is a placeholder.
-    -- The actual statement says α ≡ β at their common sort, which requires
-    -- IsDefEq.isType to extract.
+    ∃ u : VLevel,
+      HasType env n ctx α (VExpr.sort u) ∧
+      HasType env n ctx β (VExpr.sort u) ∧
+      IsDefEq env n ctx α β (VExpr.sort u)
+    -- s647 restatement: the pre-s647 conclusion fixed the universe to the
+    -- placeholder `VExpr.sort (.param 0)` — a statement KNOWN not to match
+    -- the upstream theorem (its own comment said so), hence never
+    -- dischargeable by the named adapter route, and wrong in environments
+    -- with zero universe parameters (where `.param 0` is out of scope).
+    -- The conclusion now says what the metatheory licenses: α ≡ β at their
+    -- common sort u, with u extracted via IsDefEq.isType. This matches
+    -- Lean4Lean's IsDefEq.uniq (which concludes defeq at SOME type,
+    -- `IsDefEqU`) composed with isType.
   -- SORRY STATUS: proved in Lean4Lean master; PhysProof discharge blocked on
   --   (i) no v4.30 Lean4Lean branch yet, (ii) VCtx adapter layer ready locally.
   -- DIFFICULTY: feasible once Lean4Lean ships v4.30 branch (see session 253)
   -- REFERENCE: arXiv:2403.14064, Conjecture 2.7, Section 2.4
-  -- DISCHARGE PATH: Lean4LeanAdapter.uniq_through_adapter
+  -- DISCHARGE PATH: Lean4LeanAdapter.uniq_through_adapter (restated s647 to
+  --   the matching existential-common-sort form)
 
 /-- **Soundness of the verified typechecker.**
 
@@ -356,6 +375,13 @@ def godelEncode : VExpr → Nat
 
 /-- **There exists a register machine that halts for all typechecker inputs.**
 
+**NAMING CAVEAT (s647 audit).** Despite the name, the TYPE below never
+mentions `typeCheck`: the (env, decl, fuel) binders are unused and the
+conclusion is constant in them. The name is kept because it is cited
+across the bootstrap paper, dashboard, and session records; read it as
+"the halting-existence placeholder on the typeCheck→RM road", not as a
+simulation result.
+
 This is a WEAK statement: it asserts only that some RM halts for all
 (env, decl, fuel) triples, NOT that the RM computes the same result as
 `typeCheck`. The proof uses a trivial halt-only RM.
@@ -366,6 +392,16 @@ A stronger simulation correctness statement would require:
 3. Proving `decodeResult finalState = typeCheck env decl fuel`
 
 This architectural change is documented but not yet implemented.
+
+**Why no `*_unconditional` companion (s647).** Per the s579
+companion-refusal boundary, a strong-simulation companion is
+deliberately NOT added here: while the local `typeCheck` is the
+constant `.outOfFuel` stub and `VEnv` has no finite input encoding,
+every extensional statement about the RM's outputs vs `typeCheck`'s
+outputs is degenerately satisfiable (a constant machine matches a
+constant checker), so the companion would be fake intent. The single
+honest open marker for the strong chain is the reopened
+`self_verification_chain` sorry below.
 
 Reference: Church-Turing thesis, Cutland "Computability" Ch. 4 -/
 theorem typeCheck_rm_simulable :
@@ -393,6 +429,16 @@ theorem typeCheck_rm_simulable :
   exact ⟨⟨0, fun _ => 0⟩, 1, ⟨0, fun _ => 0⟩, rfl⟩
 
 /-- **There exists a BF program that halts for all typechecker inputs.**
+
+**NAMING CAVEAT (s647 audit).** Despite the name, the TYPE below never
+mentions `typeCheck`: the (env, decl, fuel) binders are unused and the
+conclusion is constant in them (witnessed by the empty program). The
+name is kept because it is cited across the bootstrap paper, dashboard,
+and session records; read it as "the halting-existence placeholder on
+the typeCheck→BF road", not as a simulation result. Per the s579
+companion-refusal boundary no `*_unconditional` companion is added (see
+`typeCheck_rm_simulable`); the honest open marker for the strong chain
+is the reopened `self_verification_chain` sorry below.
 
 This is a WEAK statement: it asserts only that some BF program halts
 for all (env, decl, fuel) triples, NOT that the BF program computes
@@ -438,6 +484,17 @@ The deepest consequence: Lean4Lean verifies the Lean kernel, which
 verifies PhysProof, which proves BF computes spectral gaps, which
 (via the bridge above) can simulate the kernel that verified it. -/
 
+/-- Concrete one-byte encoding of a `TypeCheckResult` as BF output:
+    `accepted ↦ 1`, `rejected ↦ 0`, `outOfFuel ↦ 2`. The `1`/`0` cases
+    match the gap detector's `[1]`/`[0]` output convention in
+    `GapDetector.lean`; `2` marks fuel exhaustion. Introduced s647 so the
+    self-verification chain can state simulation CORRECTNESS (output =
+    verdict byte) rather than bare halting. -/
+def verdictByte : TypeCheckResult → UInt8
+  | .accepted   => 1
+  | .rejected _ => 0
+  | .outOfFuel  => 2
+
 /-- **The self-verification chain.**
 
 Lean4Lean establishes a chain of verified trust:
@@ -458,8 +515,33 @@ The loop closes: PhysProof proves that BF can simulate the very
 typechecker that verifies PhysProof. This is not circular reasoning —
 it is a CONSISTENCY CHECK. If any link were wrong, the loop would fail.
 
-The `sorry` here is the conjunction of all the sorry'd links in the chain.
-When all links are proved, this becomes a genuine self-consistency theorem. -/
+**Reopened honestly, session 647.** The pre-s647 version of this theorem
+concluded only `∃ prog inp bfFuel output, bfRunOnInput … = some output` —
+a statement already proved outright by `verified_typeCheck_bf_simulable`'s
+empty-program witness `⟨[], [], 0, [], rfl⟩`, insensitive to every link:
+`h_sound` and `h_itfrombit` were never used, and `h_bf` literally
+contained the conclusion (the conditional-form pattern). Its docstring
+claimed "The sorry here is the conjunction of all the sorry'd links",
+but the body had no sorry. That closed the marquee self-reference claim
+sorry-free while verifying nothing about the chain. The conclusion now
+states the simulation-CORRECTNESS content the chain promises: a single
+BF program whose output is the typechecker's verdict byte (via the
+concrete `verdictByte` encoding), and the body is an honest `sorry`.
+
+**Degeneracy boundary, stated plainly (do not "close" this cheaply).**
+While `typeCheck` is the constant `.outOfFuel` stub, the literal Prop
+below is satisfiable by a constant-output BF program; and because `inp`
+is existentially quantified inside the `∀`, an input-echoing program
+would suffice even against the real checker. Neither is a proof of the
+chain — the sorry stands for the intended composite proof:
+Gödel-encode the inputs (`godelEncode`), prove RM simulation
+correctness (the strong form of `typeCheck_rm_simulable`), compile
+RM → BF (`TuringComplete.lean`), with `inp` pinned to a concrete
+encoding of `(env, decl, fuel)` once finite-`VEnv` environments land.
+At that point the statement itself is to be strengthened to remove the
+`∃ inp` slack. The three link hypotheses are retained as the chain's
+named statement shape (the bootstrap paper cites them as Links 1–3);
+the intended proof routes through the strengthened Link 2. -/
 theorem self_verification_chain
     -- Link 1: Lean4Lean's typeCheck is sound
     (h_sound : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
@@ -475,18 +557,21 @@ theorem self_verification_chain
         (hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel),
       bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
         some [if hasGap spec then 1 else 0]) :
-    -- THEN: the self-verification chain is consistent.
-    -- There exists a BF program that can simulate the type-checking
-    -- of the It-from-Bit proof itself.
-    ∃ (prog : List BFInstruction) (inp : List UInt8)
-      (bfFuel : Nat) (output : List UInt8),
-      bfRunOnInput prog inp bfFuel = some output := by
-  -- The proof witnesses the chain: pick any environment + declaration,
-  -- use h_bf to get the BF simulation
-  obtain ⟨prog, inp, bfFuel, output, hrun⟩ :=
-    h_bf { constants := fun _ => none, defeqs := fun _ => False }
-      default 0
-  exact ⟨prog, inp, bfFuel, output, hrun⟩
+    -- THEN: a single BF program computes the typechecker's verdict —
+    -- its output is the verdict byte of `typeCheck`, not merely SOME output.
+    ∃ prog : List BFInstruction,
+      ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+        ∃ (inp : List UInt8) (bfFuel : Nat),
+          bfRunOnInput prog inp bfFuel =
+            some [verdictByte (typeCheck env decl fuel)] := by
+  sorry
+  -- NOTE: reopened s647 (audit: prior conclusion was the trivially-witnessed
+  -- halting existential; h_sound/h_itfrombit unused; docstring claimed a
+  -- sorry that did not exist). The literal Prop is degenerately satisfiable
+  -- while `typeCheck` is the constant stub (constant-output program) and via
+  -- the `∃ inp` slack (echo program) — DO NOT close it that way; the honest
+  -- closure is RM simulation-correctness + RM→BF compilation with a pinned
+  -- input encoding, blocked on finite-VEnv environments. See docstring.
 
 end PhysProof.Metatheory
 

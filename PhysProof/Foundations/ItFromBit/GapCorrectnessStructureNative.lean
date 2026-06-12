@@ -53,8 +53,9 @@ the ~47 native_decide proofs (~25 min build time).
 
 - **Position matching** (`native_decide`): all 31 single-nonzero-byte positions
 - **Monotone flag property** (`native_decide`): adding nonzero bytes is idempotent
-- **Generalized pair check**: all pairs (sorry — `native_decide` limit)
-- **Suffix independence**: worst-case suffixes (sorry — `native_decide` limit)
+- **Generalized pair check**: all pairs (SUPERSEDED — see the section below;
+  the general `bitmap_nonzero_any_tail` theorem made these checks unnecessary)
+- **Suffix independence**: worst-case suffixes (SUPERSEDED — same)
 - **BF input-insensitivity**: `agreeModInput`, `noInput`, `bfRun_agreeModInput_noInput`
 - **Program decomposition**: `gapDetectorBitmapAST_full_decomp`, phases14 fuel check
 - **Cell 10 model**: `cell10Update`, `cell10AfterScan`, `cell10AfterScan_nonzero`

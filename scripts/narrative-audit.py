@@ -52,6 +52,9 @@ SORRY_DB = ROOT / ".sorry-db"
 NARRATIVES_DB = ROOT / ".narratives-db"
 REFERENCES_DB = ROOT / ".references-db"
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _lean_comments import strip_comments_and_strings  # noqa: E402
+
 NUM_WORDS = {
     "zero": 0, "no": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
     "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12,
@@ -72,15 +75,15 @@ _FULLY_PROVED = re.compile(r"\b(fully|completely)\s+(proved|proven|formali[sz]ed
 
 
 def strip_comments(txt: str) -> str:
-    """Remove /- ... -/ block comments (→ newline, to keep line starts),
-    -- line comments, AND string literals, so only real code tokens remain. The
-    string strip matters: ProofStatus display labels like \"sorry'd\" and the
-    `sorryD` constructor would otherwise be miscounted as real proof-term sorrys
+    """Remove /- ... -/ block comments, -- line comments, AND string literals,
+    so only real code tokens remain — via the shared nested-aware scanner in
+    `_lean_comments` (Lean block comments NEST; the old `/-.*?-/` regex stripped
+    only to the first `-/`, and stripping comments before strings let a string
+    containing `/-` open a phantom comment). The string strip matters:
+    ProofStatus display labels like \"sorry'd\" and the `sorryD` constructor
+    would otherwise be miscounted as real proof-term sorrys
     (ConstructiveProofChain tripped exactly this)."""
-    txt = re.sub(r"/-.*?-/", "\n", txt, flags=re.DOTALL)
-    txt = re.sub(r"--[^\n]*", "", txt)
-    txt = re.sub(r'"[^"\n]*"', "", txt)
-    return txt
+    return strip_comments_and_strings(txt)
 
 
 def actual_counts(path: Path) -> Tuple[int, int]:
@@ -266,6 +269,12 @@ def main() -> int:
 
     if not SORRY_DB.exists():
         print("narrative-audit: .sorry-db not found", file=sys.stderr)
+        if args.gate or args.strict:
+            # Fail CLOSED: a gate that cannot read its data source must block,
+            # not wave the deploy through with zero narrative verification.
+            print("narrative-audit: GATE FAIL — cannot verify narratives without "
+                  ".sorry-db (run `make scan` first)", file=sys.stderr)
+            return 2
         return 0
     a = audit()
 

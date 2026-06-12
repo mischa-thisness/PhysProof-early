@@ -31,9 +31,16 @@ import sys
 import argparse
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _lean_decl_re import decl_re  # noqa: E402
+
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEAN_DIR = os.path.join(PROJECT_DIR, "PhysProof")
 SORRY_DB_PATH = os.path.join(PROJECT_DIR, ".sorry-db")
+
+# Files the scanner could not read — surfaced in every output mode so an
+# unreadable file is never indistinguishable from a clean one.
+FILES_SKIPPED = []
 
 # ============================================================
 # Detection patterns
@@ -56,10 +63,14 @@ TRIVIAL_FIELD_RE = re.compile(
     r",\s*trivial⟩"
 )
 
-# Declaration header
-DECL_RE = re.compile(
-    r"^\s*(noncomputable\s+)?(theorem|lemma)\s+(\S+)"
-)
+# Declaration header — canonical regex from _lean_decl_re (handles
+# private/protected/noncomputable/… modifiers and same-line @[…] attributes;
+# the old in-file copy missed ~840 private/protected/attributed decls).
+DECL_RE = decl_re("theorem", "lemma")
+
+# Stop condition for proof-body extraction: ANY declaration kind ends the
+# previous proof body (so bodies don't bleed across skipped declarations).
+STOP_RE = decl_re()
 
 
 def extract_proof_body(lines, start_idx):
@@ -92,7 +103,7 @@ def extract_proof_body(lines, start_idx):
                 in_proof = True
         else:
             # Stop at next top-level declaration or empty section marker
-            if DECL_RE.match(stripped) or stripped.startswith("/-!"):
+            if STOP_RE.match(stripped) or stripped.startswith("/-!"):
                 break
             if stripped.startswith("section ") or stripped.startswith("end "):
                 break
@@ -198,9 +209,15 @@ def scan_file(filepath):
     """
     results = []
     try:
-        with open(filepath, "r") as f:
+        # errors="replace" so a stray non-UTF8 byte cannot drop a whole file
+        # from the fraud scan; OSError (permissions etc.) is warned, not
+        # silently swallowed.
+        with open(filepath, "r", encoding="utf-8", errors="replace") as f:
             content = f.read()
-    except (OSError, UnicodeDecodeError):
+    except OSError as e:
+        rel = os.path.relpath(filepath, PROJECT_DIR)
+        FILES_SKIPPED.append(rel)
+        print(f"WARNING: skipped unreadable file {rel}: {e}", file=sys.stderr)
         return results
 
     # Strip block comments so prose in docstrings isn't parsed as
@@ -215,8 +232,8 @@ def scan_file(filepath):
         if not dm:
             continue
 
-        kind = dm.group(2)
-        name = dm.group(3)
+        kind = dm.group("kind")
+        name = dm.group("name")
 
         # Only check theorems/lemmas
         if kind not in ("theorem", "lemma"):
@@ -427,6 +444,9 @@ def print_report(results):
         print(f"  False-done in sorry-db: {len(false_done)}")
     if tracked:
         print(f"  Tracked-vacuous in sorry-db: {len(tracked)}")
+    if FILES_SKIPPED:
+        print(f"  WARNING: {len(FILES_SKIPPED)} unreadable files skipped "
+              f"(unscanned territory)")
     print(f"{'='*70}\n")
 
 
@@ -445,7 +465,8 @@ def print_summary(results):
 
     print(f"Tautologies: {len(results)} "
           f"({', '.join(parts)})"
-          + (f", {len(false_done)} false-done" if false_done else ""))
+          + (f", {len(false_done)} false-done" if false_done else "")
+          + (f", {len(FILES_SKIPPED)} files skipped" if FILES_SKIPPED else ""))
 
 
 def print_json(results):
@@ -457,6 +478,7 @@ def print_json(results):
         "by_pattern": {},
         "false_done": false_done,
         "tracked_vacuous": tracked,
+        "files_skipped": FILES_SKIPPED,
         "findings": results,
     }
     for r in results:

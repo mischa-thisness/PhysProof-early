@@ -119,10 +119,12 @@ information is independently encoded. Entropy oracles axiomatize the von Neumann
 entropies of reduced states, sidestepping the need for indexed tensor products and
 partial traces that lack Mathlib infrastructure, while preserving the algebraic structure
 needed for the key results. The redundancy scaling theorem (Blume-Kohout and Zurek 2006)
-is proved in full: under the pure decoherence model where each fragment independently
-contributes at least eta bits, R_delta grows linearly with N, and the proof proceeds by
-bounding the infimum of the sufficient-fragment set using the emptiness exclusion and a
-1/N lower bound. The complementary redundancy identity I(S:F) + I(S:F-bar) = 2S(rho_S)
+is proved in full with an explicit N-independent constant: under the pure decoherence
+model where each fragment independently contributes at least eta bits, R_delta is at
+least N*eta/((1-delta)*S+eta), and the proof proceeds by exhibiting a fragment of
+ceil((1-delta)*S/eta) subsystems that meets the information threshold, then bounding the
+infimum of the sufficient-fragment set from above by that fragment and from below by the
+emptiness exclusion and a 1/N lower bound. The complementary redundancy identity I(S:F) + I(S:F-bar) = 2S(rho_S)
 for pure global states is also fully proved via Schmidt complement symmetry in three
 lines. These results connect directly to experiments: the mutual information plateau has
 been confirmed in photonic systems and, as recently as 2025, in superconducting circuits.
@@ -279,11 +281,26 @@ def HasQuantumDarwinism {N : ℕ}
 In the pure decoherence model with d pointer states, if each fragment
 gains at least η distinguishability:
   |⟨eᵢᵏ|eⱼᵏ⟩|² ≤ 1 - η for i ≠ j and all k,
-then R_δ ≥ N / C(δ, d, η).
+then R_δ ≥ N / C(δ, d, η) with C independent of N.
 
 This means: as the environment grows (more fragments = more photons,
 air molecules, etc.), the redundancy grows proportionally. The
 information about the system is encoded in MORE and MORE copies.
+
+The conclusion carries the N-independent constant explicitly:
+
+  R_δ ≥ N · η / ((1-δ) · S(ρ_S) + η),
+
+i.e. C(δ, η, S) = ((1-δ)·S + η)/η, which does not depend on N. (An
+earlier version existentially quantified C *after* N — making the
+statement equivalent to mere positivity of the redundancy; the
+2026-06-11 source audit flagged the quantifier-order bug and the
+concrete constant was inlined in its place.)
+
+Proof idea: by the linear-growth hypothesis `hη`, any fragment with
+⌈(1-δ)·S/η⌉ subsystems already meets the (1-δ)-information threshold,
+so the minimum sufficient fraction is at most ⌈(1-δ)·S/η⌉/N, and the
+redundancy R_δ = 1/f_δ is at least N/⌈(1-δ)·S/η⌉ ≥ N·η/((1-δ)·S+η).
 
 The key hypothesis `hη` formalizes the independent-fragment property of the
 pure decoherence model: the mutual information between the system and any
@@ -315,14 +332,43 @@ theorem redundancy_scales_linearly
     -- Physically: observing nothing tells you nothing about the system.
     -- I(S:∅) = S + S_frag(∅) - S_sys_frag(∅) = S + 0 - S = 0.
     (hI_empty : fragmentMutualInfo setup ∅ = 0) :
-    ∃ (C : ℝ), 0 < C ∧ redundancy setup δ ≥ N / C := by
+    redundancy setup δ ≥
+      (N : ℝ) * η / ((1 - δ) * setup.system_entropy + η) := by
   have hN_pos : (0 : ℝ) < (N : ℝ) := Nat.cast_pos.mpr hN
-  have hN_ne : (N : ℝ) ≠ 0 := ne_of_gt hN_pos
-  -- The threshold set from minSufficientFraction: match its exact desugaring.
-  -- minSufficientFraction = sInf { (F.card : ℝ) / N | F, h }
-  -- which desugars to sInf {x | ∃ F, ∃ (_ : I(S:F) ≥ (1-δ)·S), F.card/N = x}
-  -- We abbreviate this set as T.
-  -- Step 1: Finset.univ satisfies the threshold
+  -- The N-independent sufficient fragment count: x = (1-δ)·S/η, so that
+  -- any fragment with ⌈x⌉ subsystems meets the (1-δ)-threshold via hη.
+  obtain ⟨x, hx_def⟩ : ∃ x : ℝ, x = (1 - δ) * setup.system_entropy / η :=
+    ⟨_, rfl⟩
+  have hx_pos : 0 < x := by
+    rw [hx_def]
+    exact div_pos (mul_pos (by linarith) hsys) hη_pos
+  have hxη : x * η = (1 - δ) * setup.system_entropy := by
+    rw [hx_def]
+    exact div_mul_cancel₀ _ (ne_of_gt hη_pos)
+  have hk_posR : (0 : ℝ) < (⌈x⌉₊ : ℝ) :=
+    Nat.cast_pos.mpr (Nat.ceil_pos.mpr hx_pos)
+  -- ⌈x⌉ ≤ N: enough fragments exist, since N·η ≥ S ≥ (1-δ)·S.
+  have hx_le_N : x ≤ (N : ℝ) := by
+    rw [hx_def, div_le_iff₀ hη_pos]
+    calc (1 - δ) * setup.system_entropy
+        ≤ 1 * setup.system_entropy := by
+          apply mul_le_mul_of_nonneg_right (by linarith) (le_of_lt hsys)
+      _ = setup.system_entropy := one_mul _
+      _ ≤ (N : ℝ) * η := hNη
+  have hk_le_N : ⌈x⌉₊ ≤ N := Nat.ceil_le.mpr hx_le_N
+  -- A fragment F with exactly ⌈x⌉ subsystems exists inside Fin N ...
+  obtain ⟨F, -, hFcard⟩ := Finset.exists_subset_card_eq
+    (show ⌈x⌉₊ ≤ (Finset.univ : Finset (Fin N)).card by
+      simpa [Finset.card_univ, Fintype.card_fin] using hk_le_N)
+  -- ... and it meets the threshold: I(S:F) ≥ ⌈x⌉·η ≥ x·η = (1-δ)·S.
+  have hF_threshold : fragmentMutualInfo setup F ≥
+      (1 - δ) * setup.system_entropy := by
+    have h1 := hη F
+    rw [hFcard] at h1
+    have hxk : x * η ≤ (⌈x⌉₊ : ℝ) * η :=
+      mul_le_mul_of_nonneg_right (Nat.le_ceil x) (le_of_lt hη_pos)
+    linarith
+  -- Finset.univ also meets the threshold (for sInf nonemptiness below).
   have huniv_threshold : fragmentMutualInfo setup Finset.univ ≥
       (1 - δ) * setup.system_entropy := by
     have h1 := hη Finset.univ
@@ -333,26 +379,23 @@ theorem redundancy_scales_linearly
       _ = setup.system_entropy := one_mul _
       _ ≤ (N : ℝ) * η := hNη
       _ ≤ fragmentMutualInfo setup Finset.univ := h1
-  -- Step 2: ∅ does NOT meet the threshold
+  -- ∅ does NOT meet the threshold.
   have hempty_not : ¬(fragmentMutualInfo setup ∅ ≥
       (1 - δ) * setup.system_entropy) := by
     rw [hI_empty]; push_neg; exact mul_pos (by linarith) hsys
-  -- Step 3: Bound minSufficientFraction from above and below
-  -- The sInf is over {F.card/N | I(S:F) ≥ (1-δ)·S}.
-  -- Upper bound: Finset.univ gives N/N = 1, so msf ≤ 1.
-  -- Lower bound: all F in the set have F ≠ ∅, so F.card ≥ 1, giving F.card/N ≥ 1/N > 0.
-  have hmsf_le : minSufficientFraction setup δ ≤ 1 := by
+  -- Upper bound: minSufficientFraction ≤ ⌈x⌉/N (via the witness F).
+  have hmsf_le : minSufficientFraction setup δ ≤ (⌈x⌉₊ : ℝ) / N := by
     unfold minSufficientFraction
     apply csInf_le
     · -- BddBelow
-      use 0; intro x ⟨F, _, hxeq⟩; rw [← hxeq]
+      use 0; intro y ⟨G, _, hyeq⟩; rw [← hyeq]
       exact div_nonneg (by positivity) (le_of_lt hN_pos)
-    · -- 1 ∈ set (via Finset.univ)
-      refine ⟨Finset.univ, huniv_threshold, ?_⟩
-      simp [Finset.card_univ, Fintype.card_fin, div_self hN_ne]
+    · -- ⌈x⌉/N ∈ set (via the ⌈x⌉-element fragment F)
+      exact ⟨F, hF_threshold, by rw [hFcard]⟩
+  -- Lower bound: minSufficientFraction > 0 (∅ is excluded).
   have hmsf_pos : 0 < minSufficientFraction setup δ := by
-    -- All elements of the threshold set have F.card ≥ 1 (since ∅ doesn't meet
-    -- the threshold), so F.card/N ≥ 1/N > 0. Hence sInf ≥ 1/N > 0.
+    -- All elements of the threshold set have G.card ≥ 1 (since ∅ doesn't meet
+    -- the threshold), so G.card/N ≥ 1/N > 0. Hence sInf ≥ 1/N > 0.
     suffices h : 1 / (N : ℝ) ≤ minSufficientFraction setup δ from
       lt_of_lt_of_le (div_pos one_pos hN_pos) h
     unfold minSufficientFraction
@@ -360,24 +403,40 @@ theorem redundancy_scales_linearly
     · -- Nonempty: Finset.univ is in the set
       exact ⟨(Finset.univ.card : ℝ) / N, Finset.univ, huniv_threshold, rfl⟩
     · -- Lower bound: every element ≥ 1/N
-      intro x hx
-      obtain ⟨F, hF_thresh, hxeq⟩ := hx
-      rw [← hxeq]
-      -- Goal: 1 / N ≤ F.card / N
+      intro y hy
+      obtain ⟨G, hG_thresh, hyeq⟩ := hy
+      rw [← hyeq]
+      -- Goal: 1 / N ≤ G.card / N
       apply div_le_div_of_nonneg_right _ hN_pos.le
-      -- Goal: (1 : ℝ) ≤ (F.card : ℝ), i.e., F is nonempty
+      -- Goal: (1 : ℝ) ≤ (G.card : ℝ), i.e., G is nonempty
       rw [Nat.one_le_cast, Nat.one_le_iff_ne_zero, Finset.card_ne_zero]
-      -- F must be nonempty: if F = ∅, it wouldn't meet the threshold
+      -- G must be nonempty: if G = ∅, it wouldn't meet the threshold
       rw [Finset.nonempty_iff_ne_empty]
-      intro hempty
-      rw [hempty] at hF_thresh
-      exact hempty_not hF_thresh
-  -- Step 4: Conclude
-  refine ⟨(N : ℝ), hN_pos, ?_⟩
-  rw [div_self hN_ne]
-  show redundancy setup δ ≥ 1
-  unfold redundancy
-  exact one_le_one_div hmsf_pos hmsf_le
+      intro hGempty
+      rw [hGempty] at hG_thresh
+      exact hempty_not hG_thresh
+  -- Conclude: R_δ = 1/msf ≥ N/⌈x⌉ ≥ N·η/((1-δ)·S + η).
+  have hred_k : (N : ℝ) / (⌈x⌉₊ : ℝ) ≤ redundancy setup δ := by
+    unfold redundancy
+    have h := one_div_le_one_div_of_le hmsf_pos hmsf_le
+    rwa [one_div_div] at h
+  have hD_pos : 0 < (1 - δ) * setup.system_entropy + η :=
+    add_pos (mul_pos (by linarith) hsys) hη_pos
+  have hbound : (N : ℝ) * η / ((1 - δ) * setup.system_entropy + η)
+      ≤ (N : ℝ) / (⌈x⌉₊ : ℝ) := by
+    rw [div_le_div_iff₀ hD_pos hk_posR]
+    have hceil : (⌈x⌉₊ : ℝ) < x + 1 := Nat.ceil_lt_add_one (le_of_lt hx_pos)
+    have hkη_le : (⌈x⌉₊ : ℝ) * η ≤ (1 - δ) * setup.system_entropy + η := by
+      calc (⌈x⌉₊ : ℝ) * η
+          ≤ (x + 1) * η :=
+            mul_le_mul_of_nonneg_right (le_of_lt hceil) (le_of_lt hη_pos)
+        _ = x * η + η := by ring
+        _ = (1 - δ) * setup.system_entropy + η := by rw [hxη]
+    calc (N : ℝ) * η * (⌈x⌉₊ : ℝ)
+        = (N : ℝ) * ((⌈x⌉₊ : ℝ) * η) := by ring
+      _ ≤ (N : ℝ) * ((1 - δ) * setup.system_entropy + η) :=
+          mul_le_mul_of_nonneg_left hkη_le (le_of_lt hN_pos)
+  exact le_trans hbound hred_k
 
 /-- **Generic emergence of quantum Darwinism** (conditional form).
 

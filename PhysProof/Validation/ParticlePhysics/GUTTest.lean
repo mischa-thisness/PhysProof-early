@@ -71,8 +71,10 @@ one of the earliest and most clear-cut falsifications in particle physics. The w
 mixing angle sin^2(theta_W) = 0.23121 +- 0.00004 at the Z pole (PDG 2024) constrains
 the electroweak unification pattern and is consistent with SUSY SU(5) and SO(10) models
 that survived the proton decay exclusion. The file proves the minimal SU(5) falsification
-algebraically and provides TestablePrediction instances for proton stability, connecting
-to the GUT formalization in StandardModelGroup.lean and AnomalyCancellation.lean.
+algebraically and provides TestablePrediction instances with kernel-checked consistency
+theorems for both the proton-stability window [1e34, inf) and the electroweak-fit window
+[0.22, 0.24], connecting to the GUT formalization in StandardModelGroup.lean and
+AnomalyCancellation.lean.
 -/
 
 /- REFERENCES
@@ -109,16 +111,22 @@ namespace PhysProof
 
 /-- Proton lifetime limit (p → e⁺π⁰).
     Reference: Super-Kamiokande, Phys. Rev. D 102, 112011 (2020).
-    Lower bound: > 2.4 × 10³⁴ years. -/
+    Lower bound: > 2.4 × 10³⁴ years (90% CL).
+
+    **One-sided-limit encoding caveat** (cf. the same disclaimer in
+    `LorentzViolationGRBTest.lean`): this is a 90% CL LOWER limit, not
+    a central value — the physical statement is τ_p ≥ 2.4 × 10³⁴ yr,
+    and the singleton interval {2.4e34} stands for the edge of the
+    allowed region, not for "the proton lifetime IS 2.4e34 yr". -/
 def proton_lifetime_limit : Measurement where
   experimentName := "Proton lifetime p -> e+ pi0 (Super-K)"
   source := "Takenaka et al., Phys. Rev. D 102, 112011 (2020)"
   doi := "10.1103/PhysRevD.102.112011"
   year := 2020
-  value := 24 * 10^33 -- 2.4 × 10³⁴
+  value := 24 * 10^33 -- 2.4 × 10³⁴ years
   uncertainty := 0 -- This is a lower bound, not a central value
   uncertainty_nonneg := le_refl 0
-  dimension := Dimension.dimensionless
+  dimension := Dimension.time_
 
 /-- Weak mixing angle (sin²θ_W) at the Z mass.
     Reference: PDG 2024. -/
@@ -145,12 +153,53 @@ theorem su5_minimal_falsified :
   simp [proton_lifetime_limit]
   norm_num
 
-/-- TestablePrediction: any valid GUT must predict τ_p > experimental bound. -/
+/-- TestablePrediction: any valid GUT must predict τ_p above the
+    canonical 10³⁴-year GUT-scale floor. The bound `[10³⁴, ∞)` is the
+    INDEPENDENT theory window declared in the `@experiment` YAML — not
+    the measurement's own value, so the consistency theorem below is
+    falsifiable (a Super-K limit of, say, 5 × 10³³ yr would fail it).
+    Session 647 audit: a prior version set the bound to
+    `Set.Ici proton_lifetime_limit.value`, which made any future
+    consistency proof true by `le_refl` and contradicted the YAML. -/
 inductive ProtonStabilityTest : Type
 
 noncomputable instance : TestablePrediction ProtonStabilityTest where
-  theoreticalBound := Set.Ici (proton_lifetime_limit.value : ℝ)
+  theoreticalBound := Set.Ici (10 ^ 34 : ℝ)
   measurement := proton_lifetime_limit
+
+/-- Consistency: the Super-K limit interval {2.4 × 10³⁴} lies inside the
+    GUT proton-stability window [10³⁴, ∞). -/
+theorem protonStabilityTest_consistent :
+    TestablePrediction.isConsistent (alpha := ProtonStabilityTest) := by
+  change Set.Icc ((proton_lifetime_limit.value : ℝ) - proton_lifetime_limit.uncertainty)
+      ((proton_lifetime_limit.value : ℝ) + proton_lifetime_limit.uncertainty) ⊆
+      Set.Ici (10 ^ 34 : ℝ)
+  rw [Set.Icc_subset_Ici_iff proton_lifetime_limit.interval_nonempty]
+  norm_num [proton_lifetime_limit]
+
+/-- TestablePrediction: the weak mixing angle must land in the SM
+    electroweak-fit window [0.22, 0.24] (the YAML `theory_bound`). -/
+inductive WeakMixingAngleTest : Type
+
+noncomputable instance : TestablePrediction WeakMixingAngleTest where
+  theoreticalBound := Set.Icc (22/100) (24/100)
+  measurement := weak_mixing_angle_pdg
+
+/-- Consistency: sin²θ_W = 0.23121 ± 0.00004 lies inside [0.22, 0.24]. -/
+theorem weakMixingAngleTest_consistent :
+    TestablePrediction.isConsistent (alpha := WeakMixingAngleTest) := by
+  change weak_mixing_angle_pdg.consistentWith (Set.Icc (22/100) (24/100))
+  apply Measurement.consistentWith_Icc
+  · norm_num [weak_mixing_angle_pdg]
+  · norm_num [weak_mixing_angle_pdg]
+
+#check proton_lifetime_limit
+#check weak_mixing_angle_pdg
+#check su5_minimal_falsified
+#check ProtonStabilityTest
+#check protonStabilityTest_consistent
+#check WeakMixingAngleTest
+#check weakMixingAngleTest_consistent
 
 end PhysProof
 

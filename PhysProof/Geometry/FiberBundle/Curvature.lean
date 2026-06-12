@@ -63,6 +63,19 @@ where f^{abc} are the SU(3) structure constants.
 
 The Yang-Mills action S[A] = (1/4g^2) int F_mu_nu^a F^{mu nu,a} d^4x is the starting point
 for the millennium problem.
+
+## Placeholder-trivial theorems (machine-greppable tag)
+
+The bundle-curvature layer uses placeholder infrastructure (zero Lie bracket,
+identity Hodge star, `yangMillsActionBundle := 0`, `secondChernNumber := 0`,
+`covariantExteriorDerivative ≡ 0`). Four theorems in this file therefore hold
+for ANY connection and carry no Yang-Mills content yet:
+`selfDual_is_yangMills`, `antiSelfDual_is_yangMills`, `yangMillsAction_nonneg`,
+`yangMills_topological_bound`. Each is marked with a `PLACEHOLDER_TRIVIAL`
+comment tag directly above its declaration so that honest-count tooling can
+distinguish them from genuine theorems (`rg "PLACEHOLDER_TRIVIAL" PhysProof/`).
+They become contentful only when the placeholder layer is replaced per
+`docs/YANG-MILLS-CONSTRUCTION.md`. (Tag added in the session 646 honesty audit.)
 -/
 
 import Mathlib
@@ -697,11 +710,21 @@ def IsAntiSelfDualBundle
     (g_metric : RiemannianMetricPlaceholder M) : Prop :=
   hodgeStarLieAlg2Form PB g_metric (CurvatureForm PB ω) = -(CurvatureForm PB ω)
 
+-- PLACEHOLDER_TRIVIAL: trivially true for ANY connection under the placeholder
+-- framework (covariantExteriorDerivative ≡ 0); the self-duality hypothesis is
+-- unused. Machine-greppable tag — see the module docstring. (session 646 audit)
 /-- **Instantons are Yang-Mills connections.**
 
     If ⋆F = F (self-duality), then D_A ⋆F = D_A F = 0 by the Bianchi identity.
     This is the fundamental reason why instantons are important: they are
-    automatic solutions of the Yang-Mills equations in each topological sector. -/
+    automatic solutions of the Yang-Mills equations in each topological sector.
+
+    **Placeholder status (PLACEHOLDER_TRIVIAL).** In the current placeholder
+    framework `covariantExteriorDerivative` is identically zero, so
+    `IsYangMillsBundle` holds for ANY connection and the self-duality
+    hypothesis `_hsd` is unused. This is NOT yet a genuine instanton theorem;
+    it becomes contentful only when the placeholder layer (bracket, Hodge
+    star, covariant derivative) is replaced per the YM construction charter. -/
 theorem selfDual_is_yangMills
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
@@ -719,12 +742,20 @@ theorem selfDual_is_yangMills
   unfold IsYangMillsBundle
   exact bianchi_identity_bundle PB ω
 
+-- PLACEHOLDER_TRIVIAL: trivially true for ANY connection under the placeholder
+-- framework (covariantExteriorDerivative ≡ 0); the anti-self-duality hypothesis
+-- is unused, and the body is identical to selfDual_is_yangMills. (session 646 audit)
 /-- **Anti-instantons are Yang-Mills connections.**
 
     If ⋆F = -F (anti-self-duality), then D_A ⋆F = D_A(-F) = -D_A F = 0
     by the Bianchi identity. Anti-self-dual connections are absolute minima
     of the Yang-Mills action in topological sectors with negative instanton
-    number (k < 0). -/
+    number (k < 0).
+
+    **Placeholder status (PLACEHOLDER_TRIVIAL).** Like `selfDual_is_yangMills`
+    (whose proof body this theorem shares verbatim), this holds for ANY
+    connection in the placeholder framework — `_hasd` is unused. NOT yet a
+    genuine anti-instanton theorem. -/
 theorem antiSelfDual_is_yangMills
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
@@ -743,14 +774,18 @@ theorem antiSelfDual_is_yangMills
   unfold IsYangMillsBundle
   exact bianchi_identity_bundle PB ω
 
+-- PLACEHOLDER_TRIVIAL: yangMillsActionBundle := 0, so the conclusion is 0 ≤ 0
+-- (closed by le_refl). No positivity content yet. (session 646 audit)
 /-- The Yang-Mills action is non-negative: S_YM[A] >= 0.
 
     This follows from the fact that the integrand Tr(F /\ *F) is a sum of squares
     (when using the negative-definite Killing form, -Tr gives a positive-definite
     inner product on su(N)).
 
-    In the placeholder framework, yangMillsActionBundle returns 0, so this is trivial.
-    The full proof requires positivity of the Killing form pairing on compact groups. -/
+    **Placeholder status (PLACEHOLDER_TRIVIAL).** In the placeholder framework
+    `yangMillsActionBundle` returns 0, so this theorem is the triviality 0 ≤ 0
+    and carries no positivity content. The genuine proof requires positivity
+    of the Killing form pairing on compact groups plus integration on M. -/
 theorem yangMillsAction_nonneg
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
@@ -815,6 +850,8 @@ def secondChernNumber
   -- REFERENCE: Milnor & Stasheff, Characteristic Classes; Donaldson & Kronheimer, Ch. 2
   0
 
+-- PLACEHOLDER_TRIVIAL: secondChernNumber := 0 and yangMillsActionBundle := 0,
+-- so the bound reduces to 0 ≤ 0. No Chern-Weil content yet. (session 646 audit)
 /-- **The topological lower bound (Bogomolny bound):**
     S_YM[A] >= 8π²|c₂(P)|.
 
@@ -833,6 +870,12 @@ def secondChernNumber
     - This is why instantons (F = ⋆F) are absolute minima in each topological sector
     - The bound is saturated by (anti-)self-dual connections
     - For SU(2) on S⁴: the BPST instanton has k=1, S = 8π²
+
+    **Placeholder status (PLACEHOLDER_TRIVIAL).** In the placeholder framework
+    `secondChernNumber := 0` and `yangMillsActionBundle := 0`, so the bound
+    reduces to 0 ≤ 0 and is closed by `simp`. No Chern-Weil or Hodge
+    decomposition content yet — the proof sketch above describes the future
+    genuine proof, not the current one.
 
     REFERENCE: Atiyah-Hitchin-Singer 1978; Donaldson & Kronheimer, Ch. 2 -/
 theorem yangMills_topological_bound

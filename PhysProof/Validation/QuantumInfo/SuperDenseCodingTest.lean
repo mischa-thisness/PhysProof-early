@@ -40,6 +40,7 @@ contagion: 0
   unit: "bits per transmitted qubit"
   theory_bound: "[1.584, 1.586]"
   theory_bound_name: "Lütkenhaus-Calsamiglia-Suominen 1999: linear-optics BSM distinguishes at most 3 of 4 Bell states"
+  witness_level: definitional
   pass: true
   reference: "Lütkenhaus, Calsamiglia & Suominen, PRA 59, 3295 (1999); Vaidman & Yoran PRA 59, 116 (1999)"
   doi: "10.1103/PhysRevA.59.3295"
@@ -53,6 +54,7 @@ contagion: 0
   unit: "bits per transmitted qubit"
   theory_bound: "[2, 2]"
   theory_bound_name: "Bennett-Wiesner: perfect 4-outcome Bell-state measurement saturates 2 bits/qubit"
+  witness_level: definitional
   pass: true
   reference: "Bennett & Wiesner, PRL 69, 2881 (1992)"
   doi: "10.1103/PhysRevLett.69.2881"

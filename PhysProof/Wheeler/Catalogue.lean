@@ -122,7 +122,7 @@ def classifyMetaphor (i : MetaphorId) : FormalStatus :=
   -- Cluster A — architecture
   | 0  => .hasKernel       -- 1  serial computer            → serialRun_add
   | 1  => .hasKernel       -- 2  parallel array             → parallelRun_iterate
-  | 2  => .reuseCited      -- 3  completely parallel        → parallelRun
+  | 2  => .reuseCited      -- 3  completely parallel        → parallelRun_iterate (metaphor 2's theorem; cited, not duplicated)
   | 3  => .structuralOnly  -- 4  hybrid serial+parallel     → (carrier)
   | 4  => .hasKernel       -- 5  hierarchy / network        → NetworkMachine.asyncStep_comm
   | 5  => .hasKernel       -- 6  finite/infinite set        → homogeneous_array_card
@@ -142,7 +142,7 @@ def classifyMetaphor (i : MetaphorId) : FormalStatus :=
   | 18 => .hasKernel       -- 19 simulated accurately       → simulation_preserves_orbits
   | 19 => .structuralOnly  -- 20 projection/illusion        → ProgrammaticProjection
   | 20 => .philosophical   -- 21 all phenomena are computers
-  | 21 => .reuseCited      -- 22 clock-like/synchronized    → parallelRun (synchronous)
+  | 21 => .reuseCited      -- 22 clock-like/synchronized    → parallelRun_iterate (synchronous lockstep)
   | 22 => .structuralOnly  -- 23 hierarchy of laws          → AdminHierarchy
   | 23 => .reuseCited      -- 24 reducible to computation   → Lloyd computational capacity
   | 24 => .hasKernel       -- 25 reduce to Boolean logic    → nand_functional_completeness

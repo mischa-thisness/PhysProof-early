@@ -6,7 +6,7 @@ difficulty: very-hard
 blocks: digital_physics
 blockedBy: qd_redundancy, qd_einselection
 desc: The strongest mathematical criterion for when quantum systems become objectively classical — formalizing the conditions under which multiple independent observers can all determine a system's state without disturbing it, making "the moon is there when nobody looks" a theorem rather than an assumption. SBS decomposes the global state into orthonormal pointer states tensored with distinguishable environment records. Verified in photonic systems and spin environments.
-relevance: Formalizes SBS (Horodecki et al. 2015) as a structure with pointer states, weights, and per-fragment environment states with orthogonal supports. Includes quantum discord (Ollivier-Zurek 2001) measuring irreducibly quantum correlations, StrongQuantumDarwinism combining high mutual info with low discord, and the Le-Olaya-Castro 2019 equivalence between strong QD and approximate SBS. The SpectrumBroadcastStructure type and sbs_born_probabilities are fully proved; discord and the approximate converse carry sorry's pending POVM infrastructure.
+relevance: Formalizes SBS (Horodecki et al. 2015) as a structure with pointer states, weights, and per-fragment environment states with orthogonal supports. Includes quantum discord (Ollivier-Zurek 2001) measuring irreducibly quantum correlations, StrongQuantumDarwinism combining high mutual info with low discord, and the Le-Olaya-Castro 2019 equivalence between strong QD and approximate SBS (recorded as a statement-only opaque-Prop axiom). The SpectrumBroadcastStructure type, discord non-negativity, and sbs_born_probabilities are fully proved; the SBS characterization is stated one-directionally and the approximate converse awaits POVM/trace-distance infrastructure.
 diffRationale: Very hard. SBS characterization requires quantum discord = 0, which involves optimization over POVMs. The Le-Olaya-Castro equivalence theorem requires trace distance estimates.
 ref: Horodecki, Korbicz & Horodecki (2015), Le & Olaya-Castro (2019)
 url: https://en.wikipedia.org/wiki/Quantum_Darwinism
@@ -42,8 +42,9 @@ formulation of quantum Darwinism. A state has SBS when:
 * `SpectrumBroadcastStructure` — SBS for a system + N fragments
 * `QuantumDiscord` — δ(S|F) = I(S:F) - J(S|F), measures quantumness
 * `StrongQuantumDarwinism` — weak QD + zero discord
-* `sbs_characterization` — SBS ⟺ full info + zero discord
-* `strong_qd_implies_approx_sbs` — Strong QD ≈ SBS (Le-Olaya-Castro)
+* `sbs_characterization` — SBS ⟹ distinguishable records (easy direction only)
+* `strong_qd_implies_approx_sbs` — Strong QD ≈ SBS (Le-Olaya-Castro), a
+  statement-only axiom over the opaque placeholder `StrongQDImpliesApproxSBS`
 
 ## Connection to "It from Bit"
 
@@ -126,17 +127,18 @@ building it in layers from measurement outcome probabilities through classical
 correlation (a supremum over projective measurement bases) to the discord gap, with a
 complete proof that discord is non-negative via the data processing inequality encoded as
 a csSup bound. The Le and Olaya-Castro (Phys. Rev. Lett. 122, 2019) approximate
-equivalence between strong quantum Darwinism and SBS is stated with its characteristic
-O(sqrt(epsilon) + sqrt(delta)) error scaling. Experimentally, SBS has been verified in
-photonic systems and spin-environment models, making this formalization a bridge between
-decoherence theory and laboratory quantum-to-classical transitions. All declarations are
-sorry-free, though both the SBS characterization theorem and the
-strong-QD-implies-approximate-SBS theorem are currently simplified: the former extracts
-orthogonal supports directly from the structure rather than proving the full
-biconditional with zero discord, and the latter establishes the error bound's existence
-without constructing the trace-distance witness to the nearest SBS state — strengthening
-both awaits indexed tensor product and POVM infrastructure not yet available in the
-library.
+equivalence between strong quantum Darwinism and SBS, with its characteristic
+O(sqrt(epsilon) + sqrt(delta)) error scaling, is recorded as a statement-only axiom over
+the opaque placeholder Prop StrongQDImpliesApproxSBS — the 2026-06-11 source audit
+retired an earlier weakened-conclusion version whose type asserted only a real-number
+triviality. Experimentally, SBS has been verified in photonic systems and
+spin-environment models, making this formalization a bridge between decoherence theory
+and laboratory quantum-to-classical transitions. The proved declarations are sorry-free,
+but two results remain deliberately partial: sbs_characterization carries only the easy
+direction (it extracts orthogonal supports directly from the structure — an
+accessor-level projection, not the full HKH biconditional with zero discord), and the
+approximate converse is the axiom above — strengthening both awaits indexed tensor
+product, trace-distance, and POVM infrastructure not yet available in the library.
 -/
 
 set_option autoImplicit false
@@ -401,18 +403,28 @@ structure StrongQuantumDarwinism {N : ℕ} (setup : QDarwinismSetup N)
 
 /-! ## Part IV: SBS Characterization Theorem -/
 
-/-- **SBS Characterization (Horodecki, Korbicz & Horodecki 2015).**
+/-- **SBS implies distinguishable environment records** (the easy
+direction of Horodecki, Korbicz & Horodecki 2015, Theorem 1).
 
-A state has spectrum broadcast structure if and only if:
-1. Each fragment has FULL mutual information: I(S:Fₖ) = S(ρ_S)
-2. Each fragment has ZERO quantum discord: δ(S|Fₖ) = 0
+A state with spectrum broadcast structure has, in every fragment k,
+mutually orthogonal environment records for distinct pointer states:
+Tr(ρ^(i)_Eₖ · ρ^(j)_Eₖ) = 0 for i ≠ j. This is the property that lets
+independent observers each read off WHICH pointer state the system is
+in, without disturbing it — perfect classical objectivity.
 
-This is the sharpest form of quantum Darwinism: SBS = "perfect
-classical objectivity." The pointer state is as real as any fact can be.
+**Honesty note (audit 2026-06-11).** The conclusion is exactly the
+`orthogonal_supports` field of the SBS structure, so this theorem is
+an accessor-level projection, not the HKH characterization. The full
+HKH Theorem 1 is a biconditional — SBS ⟺ (full mutual information
+I(S:Fₖ) = S(ρ_S)) ∧ (zero discord δ(S|Fₖ) = 0) — whose statement
+needs the joint density operator on indexed tensor products and the
+partial-trace connection between `SpectrumBroadcastStructure` and
+`quantumDiscord`; neither is built yet. The name is kept for
+cross-reference stability.
 
 Reference: Horodecki, Korbicz & Horodecki (2015), Theorem 1. -/
 theorem sbs_characterization
-    {d N : ℕ} (_hd : 0 < d) (_hN : 0 < N)
+    {d N : ℕ}
     (H_S : Type*) (H_E : Fin N → Type*)
     [NormedAddCommGroup H_S] [InnerProductSpace ℂ H_S]
     [FiniteDimensional ℂ H_S]
@@ -431,6 +443,24 @@ theorem sbs_characterization
   -- Full version requires: indexed tensor products, partial trace, discord.
   -- REFERENCE: Horodecki, Korbicz & Horodecki (2015), Theorem 1
 
+/-- **Axiomatic placeholder Prop** for the Le & Olaya-Castro (2019)
+Theorem 1 statement: if each of m disjoint fragments F₁, ..., Fₘ
+satisfies (1) I(S:Fₖ) ≥ (1-δ)·S(ρ_S) (weak QD) and (2) δ(S|Fₖ) ≤ ε
+(low discord), then the joint state ρ_{S F₁...Fₘ} is within
+C·(√ε + √δ) in trace distance of a state with spectrum broadcast
+structure.
+
+Opaque (not defeq to `True`) so the audit can distinguish this
+infrastructure-debt claim from a content-free placeholder. Stating
+the inequality concretely requires the joint density operator on
+S ⊗ F₁ ⊗ ... ⊗ Fₘ (indexed tensor products), the trace-norm distance
+between density operators, and the discord hypothesis routed through
+`quantumDiscord` — none of which the oracle-level `QDarwinismSetup`
+carries today. When that infrastructure lands, unfold this opaque
+into the concrete statement and replace the axiom
+`strong_qd_implies_approx_sbs` with a real proof. -/
+opaque StrongQDImpliesApproxSBS : Prop
+
 /-- **Strong QD + strong independence ≈ SBS (Le & Olaya-Castro 2019).**
 
 If for each of m disjoint fragments F₁, ..., Fₘ:
@@ -442,20 +472,21 @@ distance to a state with SBS.
 This is the approximate converse: quantum Darwinism approximately
 implies spectrum broadcast structure.
 
+Stated via the opaque placeholder `StrongQDImpliesApproxSBS`
+(audit 2026-06-11): an earlier version concluded only
+`∃ C, 0 < C ∧ C ≤ √ε + √δ` — a real-number triviality that never
+mentioned the quantum state, the QD hypothesis, or SBS — and was
+flagged by the source audit as a weakened conclusion. The honest
+Lean idiom for "stated, not yet formalizable" is this opaque-Prop
+axiom (the same pattern as `CausalSetDeterminesGeometry` in
+`Pregeometry/CausalSet.lean`), which keeps the debt visible in
+`#print axioms` without manufacturing a vacuous proof.
+
 Reference: Le & Olaya-Castro (2019), Theorem 1. -/
-theorem strong_qd_implies_approx_sbs
-    {N : ℕ} (setup : QDarwinismSetup N)
-    (δ ε : ℝ) (hδ : 0 < δ) (hε : 0 < ε)
-    (h_qd : HasQuantumDarwinism setup δ (1/ε)) :
-    -- Strong QD ⟹ state is O(√ε + √δ)-close to SBS
-    ∃ (C : ℝ), 0 < C ∧ C ≤ Real.sqrt ε + Real.sqrt δ := by
-  exact ⟨Real.sqrt ε + Real.sqrt δ,
-    add_pos (Real.sqrt_pos.mpr hε) (Real.sqrt_pos.mpr hδ),
-    le_refl _⟩
-  -- NOTE: The simplified statement just asks for existence of the O(√ε+√δ) bound.
-  -- The full Le & Olaya-Castro (2019) theorem says the trace distance to the
-  -- nearest SBS state is bounded by C·(√ε + √δ). Strengthening this requires:
-  -- trace distance, POVM infrastructure, and quantumDiscord definition.
+axiom strong_qd_implies_approx_sbs : StrongQDImpliesApproxSBS
+  -- SORRY STATUS: Statement-only (needs indexed tensor products, trace
+  -- distance, and POVM/discord infrastructure to state concretely)
+  -- REFERENCE: Le & Olaya-Castro (2019), Theorem 1
 
 /-! ## Part V: SBS and the Born Rule -/
 

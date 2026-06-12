@@ -240,7 +240,7 @@ PAPER: Streater & Wightman, PCT, Ch. 3; Glimm & Jaffe Ch. 6
 -/
 
 /- NARRATIVE
-This file formalizes the Wightman axioms, the mathematical definition of what it means for a relativistic quantum field theory to be rigorous on Minkowski spacetime, whose satisfaction for SU(3) Yang-Mills with a spectral gap is precisely what the Clay Millennium Prize demands. Following Streater and Wightman's "PCT, Spin and Statistics, and All That," the central structure WightmanTheory packages all seven axioms W0-W7 as fields: a separable Hilbert space, a unique Poincare-invariant normalized vacuum, a strongly continuous unitary representation of the cover PoincareCover = R^4 semidirect SL(2,C), the spectral condition placing the joint energy-momentum spectrum in forwardLightCone, fields as operator-valued tempered distributions on SchwartzSpace4 over a dense invariant commonDomain, spin-representation covariance built on poincareActTestFn, and bosonic microcausality. It defines hasMassGap (delegating to HasMassGap), isNontrivial, isNonGaussian, schwingerDysonCondition, hasClassicalLimit, applyFieldOps, and smearedWightmanFunction. The empirical motivation traces to the Lamb shift (Lamb-Retherford 1947); the mass-gap target is the ~1.5 GeV lightest glueball from lattice QCD, with fourthHaarMoment_SUN encoding the non-abelian C_4(N)=2 witness. As to status: the file is entirely sorry-free and declares no axioms. The proved theorems include smearedWightmanFunction_nil, applyFieldOps_nil/cons, fourthHaarMoment_pos/ne_zero, haarKurtosis_ne_gaussian, and the corrected isNonGaussian_implies_field_nonzero, which replaced the originally false isNonGaussian_implies_isNontrivial (counterexample: scalar field on one-dimensional H). The earlier covariance default sorry and the dead wightmanFunction kernel were removed; four assert_no_sorry guards lock in the result.
+This file formalizes the Wightman axioms, the mathematical definition of what it means for a relativistic quantum field theory to be rigorous on Minkowski spacetime, whose satisfaction for SU(3) Yang-Mills with a spectral gap is precisely what the Clay Millennium Prize demands. Following Streater and Wightman's "PCT, Spin and Statistics, and All That," the central structure WightmanTheory packages all seven axioms W0-W7 as fields: a separable Hilbert space, a unique Poincare-invariant normalized vacuum, a strongly continuous unitary representation of the cover PoincareCover = R^4 semidirect SL(2,C), the spectral condition placing the joint energy-momentum spectrum in forwardLightCone, fields as operator-valued tempered distributions on SchwartzSpace4 over a dense invariant commonDomain, spin-representation covariance built on poincareActTestFn, and bosonic microcausality. It defines hasMassGap (delegating to HasMassGap), isNontrivial, isNonGaussian, schwingerDysonCondition, hasClassicalLimit, applyFieldOps, and smearedWightmanFunction. The empirical motivation traces to the Lamb shift (Lamb-Retherford 1947); the mass-gap target is the ~1.5 GeV lightest glueball from lattice QCD, with fourthHaarMoment_SUN recording the non-abelian C_4(N)=2 Weingarten literature value as a hard-coded constant (no Haar measure is formalized; the kurtosis theorem haarKurtosis_ne_gaussian is arithmetic over that constant). As to status: the file is entirely sorry-free and declares no axioms. The proved theorems include smearedWightmanFunction_nil, applyFieldOps_nil/cons, fourthHaarMoment_pos/ne_zero, haarKurtosis_ne_gaussian (value-level), and the corrected isNonGaussian_implies_field_nonzero, which replaced the originally false isNonGaussian_implies_isNontrivial (counterexample: scalar field on one-dimensional H). The earlier covariance default sorry and the dead wightmanFunction kernel were removed; four assert_no_sorry guards lock in the result.
 -/
 
 import Mathlib
@@ -1000,16 +1000,21 @@ theorem WightmanTheory.isNonGaussian_implies_field_nonzero
 
 /-! #### Fourth Haar moment (group-theoretic non-Gaussianity witness) -/
 
-/-- The fourth Haar moment constant C_4(N) for SU(N).
+/-- The fourth Haar moment constant C_4(N) for SU(N) — VALUE-LEVEL BOOKKEEPING.
 
-    C_4(N) = <|tr U|^4>_Haar where the average is over Haar measure on SU(N).
-    This is strictly positive for all N >= 2 (non-abelian groups).
+    This def records the literature value of <|tr U|^4>_Haar over SU(N),
+    which Weingarten calculus gives as exactly 2 for every N >= 2 (the 4th
+    moment of |tr U| decomposes into permutation sums over S_2 x S_2).
 
-    For SU(2): C_4 = 2 (exact, by Weingarten calculus)
-    For SU(3): C_4 = 2 (exact)
-    For general SU(N) with N >= 2: C_4 = 2 (exact, follows from Weingarten
-    calculus: the 4th moment of |tr U| decomposes into permutation sums
-    over S_2 x S_2, yielding exactly 2 for all N >= 2).
+    What this is NOT (audited session 647): a Haar integral. No Haar measure
+    on SU(N) is formalized here; the def is the literal constant 2 and
+    ignores its argument (in particular it also returns 2 for N = 0, 1,
+    where the Weingarten statement does not apply). The downstream theorems
+    (`fourthHaarMoment_pos`, `fourthHaarMoment_ne_zero`,
+    `haarKurtosis_ne_gaussian`) are arithmetic over this recorded constant,
+    not proved Haar-integral statements. Restating them against an actual
+    Haar-moment integral awaits in-house SU(N) Haar integration
+    (build-queue item).
 
     The non-vanishing of C_4 is a group-theoretic fact independent of
     the field theory. It enters the mass gap proof through the tree-level
@@ -1018,7 +1023,7 @@ theorem WightmanTheory.isNonGaussian_implies_field_nonzero
     Reference: Collins, Moments and cumulants of polynomial random variables
     on unitary groups, Internat. Math. Res. Notices 2003 (17);
     Eriksson, Paper 86, Thm 8.7. -/
-def fourthHaarMoment_SUN (_N : ℕ) : ℝ := 2  -- Exact for all N >= 2
+def fourthHaarMoment_SUN (_N : ℕ) : ℝ := 2  -- literature value, exact for all N >= 2
 
 /-- The fourth Haar moment C_4(N) is strictly positive for N >= 2. -/
 theorem fourthHaarMoment_pos (N : ℕ) (_hN : 2 ≤ N) :
@@ -1030,16 +1035,25 @@ theorem fourthHaarMoment_ne_zero (N : ℕ) (_hN : 2 ≤ N) :
     fourthHaarMoment_SUN N ≠ 0 :=
   ne_of_gt (fourthHaarMoment_pos N _hN)
 
-/-- The kurtosis of |tr U| under Haar measure on SU(N) is NOT 3
-    for any N >= 2. This means the distribution is non-Gaussian.
+/-- The recorded kurtosis of |tr U| on SU(N) differs from the Gaussian
+    value 3 — ARITHMETIC OVER BOOKKEEPING CONSTANTS, not a proved
+    Haar-integral statement.
 
     For a Gaussian random variable X, kurtosis = E[X^4]/(E[X^2])^2 = 3.
-    For |tr U| on SU(N), E[|tr U|^2] = 1 (second Haar moment) and
-    E[|tr U|^4] = 2, giving kurtosis = 2 /= 3.
-
-    This group-theoretic fact is the ultimate reason Yang-Mills theory
-    cannot be Gaussian: the gauge group forces non-Gaussian statistics
+    The Weingarten-calculus literature values for |tr U| on SU(N), N >= 2,
+    are E[|tr U|^2] = 1 and E[|tr U|^4] = 2, giving kurtosis 2 /= 3 — the
+    group-theoretic reason the gauge group forces non-Gaussian statistics
     on the field observables.
+
+    What is proved here (audited session 647) is exactly the arithmetic
+    2 / 1^2 /= 3 over hard-coded constants: `fourthHaarMoment_SUN` is the
+    literal 2 (it ignores N) and the second moment appears as the literal
+    (1 : ℝ)^2, not as a formalized Haar moment — no Haar measure occurs in
+    the statement. The hypothesis `_hN : 2 <= N` records the regime where
+    the literature values apply; it is unused, so the arithmetic also
+    holds for N = 0, 1, where the physics claim is different. A genuine
+    Haar-integral restatement awaits in-house SU(N) Haar integration
+    (build-queue item).
 
     Reference: Eriksson, Paper 86, Thm 8.7 -/
 theorem haarKurtosis_ne_gaussian (N : ℕ) (_hN : 2 ≤ N) :

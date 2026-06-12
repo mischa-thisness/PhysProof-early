@@ -19,7 +19,7 @@ contagion: 0
 -/
 
 /- NARRATIVE
-This file formalizes the quantum Boltzmann entropy of a cyclic universe and the striking fact that its low-entropy excursion — the crunch, bounce, and bang — repeats exactly once per cosmic period, following section III of Carroll, Diachenko, and Dulani's 2026 paper (arXiv:2605.30405). Coarse-graining splits Hilbert space into macrostate subspaces; the formalization records each orthogonal projector's energy-basis matrix in a Coarsegraining structure carrying Hermiticity (herm) and the completeness relation sum of projectors equals identity (complete). It defines the macrostate quadratic form qform, the Born probability pa as its real part on the evolving state psi, and the entropy SQB as the sum of p_a times log d_a. The central theorem qform_complete collapses the macrostate sum via completeness to the squared norm, yielding pa_sum, Born normalisation that probabilities total the conserved energy-basis populations. qform_isReal gives reality from Hermiticity; SQB_nonneg gives nonnegativity via log_dim_nonneg; SQB_zero_of_minimal encodes the Quantum Past Hypothesis where a one-dimensional macrostate carries all probability. The cosmological heart, pa_periodic and SQB_periodic, derives exact period-T_* recurrence directly from psi_periodic on a commensurable spectrum, for general non-energy-aligned macrostates. The empirical hook is the paper's Figure 1: one enormous entropy excursion per cycle as a phenomenological model of cosmic history. Every theorem is genuinely proved with zero sorrys and zero axioms, guarded by seven assert_no_sorry regression checks.
+This file formalizes the quantum Boltzmann entropy of a cyclic universe and the striking fact that its low-entropy excursion — the crunch, bounce, and bang — repeats exactly once per cosmic period, following section III of Carroll, Diachenko, and Dulani's 2026 paper (arXiv:2605.30405). Coarse-graining splits Hilbert space into macrostate subspaces; the formalization records each orthogonal projector's energy-basis matrix in a Coarsegraining structure carrying Hermiticity (herm) and the completeness relation sum of projectors equals identity (complete). It defines the macrostate quadratic form qform, the Born probability pa as its real part on the evolving state psi, and the entropy SQB as the sum of p_a times log d_a. The central theorem qform_complete collapses the macrostate sum via completeness to the squared norm, yielding pa_sum, Born normalisation that probabilities total the conserved energy-basis populations. qform_isReal gives reality from Hermiticity; SQB_nonneg gives nonnegativity via log_dim_nonneg; SQB_zero_of_concentrated encodes the Quantum Past Hypothesis — a state concentrated in a single one-dimensional macrostate has zero entropy, with the other macrostates free to have dimension greater than one — while SQB_zero_of_minimal records the degenerate fully-fine-grained limit where the entropy functional vanishes identically for every state. The cosmological heart, pa_periodic and SQB_periodic, derives exact period-T_* recurrence directly from psi_periodic on a commensurable spectrum, for general non-energy-aligned macrostates. The empirical hook is the paper's Figure 1: one enormous entropy excursion per cycle as a phenomenological model of cosmic history. Every theorem is genuinely proved with zero sorrys and zero axioms, guarded by eight assert_no_sorry regression checks.
 -/
 /-
 Copyright (c) 2026 PhysProof contributors. All rights reserved.
@@ -53,6 +53,10 @@ quantum Boltzmann entropy is `S_QB = ∑_a p_a log d_a` (paper eq. 12).
   from the exact periodicity of the state (`psi_periodic`), and holds for *general*,
   non-energy-aligned macrostates.
 * `SQB_nonneg` — `S_QB ≥ 0`, given each `p_a ≥ 0` (true for orthogonal projectors).
+* `SQB_zero_of_concentrated` — the **Quantum Past Hypothesis** bounce condition: a state
+  concentrated in a single one-dimensional macrostate has `S_QB = 0`, with the other
+  macrostates free to have dimension `> 1`. (`SQB_zero_of_minimal` is the degenerate
+  fully-fine-grained limit, where the entropy functional vanishes identically.)
 
 Charter Layer: Physics/Cosmology. No axiom, no sorry.
 
@@ -202,11 +206,13 @@ theorem SQB_nonneg (C : Coarsegraining D m) (α : Fin D → ℂ) (E : Fin D → 
 
 /-! ## The Quantum Past Hypothesis: a minimal-entropy initial condition -/
 
-/-- A state that lives entirely in a one-dimensional macrostate has **zero** quantum
-    Boltzmann entropy. This is the paper's "Quantum Past Hypothesis" boundary condition
-    `S_QB = 0` (paper §III): the bounce sits at the entropy minimum. Stated for the clean
-    case where the chosen macrostate has dimension `1` (so `log d = 0`) and carries all the
-    probability. -/
+/-- Degenerate limiting case: if **every** macrostate is one-dimensional — the fully
+    fine-grained coarse-graining, where each macrostate is a single ray — then every
+    `log d_a` vanishes and the entropy functional is **identically zero**: `S_QB = 0` for
+    every state `α` and every time `t` (neither plays any role in the proof). This is a
+    property of the coarse-graining alone, not of a special low-entropy state. For the
+    Quantum-Past-Hypothesis reading — a state *concentrated* in one one-dimensional
+    macrostate of an otherwise coarse partition — see `SQB_zero_of_concentrated` below. -/
 theorem SQB_zero_of_minimal (C : Coarsegraining D m) (α : Fin D → ℂ) (E : Fin D → ℝ) (t : ℝ)
     (hdim : ∀ a, C.dim a = 1) :
     SQB C α E t = 0 := by
@@ -216,12 +222,32 @@ theorem SQB_zero_of_minimal (C : Coarsegraining D m) (α : Fin D → ℂ) (E : F
   rw [hdim a]
   simp
 
+/-- **The Quantum Past Hypothesis state has zero entropy** (paper §III): a state whose
+    Born probability is concentrated in a single one-dimensional macrostate `a₀`
+    (`p_a = 0` for every other macrostate) has `S_QB = 0` — the bounce sits at the
+    entropy floor. Unlike `SQB_zero_of_minimal` above, the hypothesis here is about the
+    *state*, not the coarse-graining: macrostates other than `a₀` may have dimension
+    `> 1`, so the entropy functional is not identically zero and the vanishing is a
+    genuine property of the concentrated state. -/
+theorem SQB_zero_of_concentrated (C : Coarsegraining D m) (α : Fin D → ℂ) (E : Fin D → ℝ)
+    (t : ℝ) (a₀ : Fin m) (hdim : C.dim a₀ = 1)
+    (hconc : ∀ a, a ≠ a₀ → pa C α E a t = 0) :
+    SQB C α E t = 0 := by
+  unfold SQB
+  apply Finset.sum_eq_zero
+  intro a _
+  by_cases h : a = a₀
+  · rw [h, hdim]
+    simp
+  · rw [hconc a h, zero_mul]
+
 /-! ## Type checks -/
 
 #check @pa_sum
 #check @SQB_periodic
 #check @qform_isReal
 #check @SQB_nonneg
+#check @SQB_zero_of_concentrated
 
 end CyclicUniverse
 end PhysProof
@@ -236,5 +262,6 @@ assert_no_sorry CyclicUniverse.pa_periodic
 assert_no_sorry CyclicUniverse.SQB_periodic
 assert_no_sorry CyclicUniverse.SQB_nonneg
 assert_no_sorry CyclicUniverse.SQB_zero_of_minimal
+assert_no_sorry CyclicUniverse.SQB_zero_of_concentrated
 end PhysProof
 -- ============================================================

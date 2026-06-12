@@ -5,7 +5,7 @@ phase: 1
 difficulty: hard
 blocks: lattice_gap, transfer_positive
 blockedBy: hilbert_schmidt
-desc: Perron-Frobenius theory for positivity-improving operators — unique ground state and spectral gap
+desc: Perron-Frobenius theory for compact positive self-adjoint operators — ‖T‖ is an eigenvalue (proved); strict gap proved with simplicity of λ₀ assumed, not derived from positivity-improvement
 relevance: The transfer matrix of lattice gauge theory has a strictly positive kernel (exp(-βS) > 0), making it positivity-improving. Perron-Frobenius guarantees the largest eigenvalue λ₀ is simple (non-degenerate ground state) and strictly dominates λ₁ (spectral gap exists). Without this, lattice_massGap_pos cannot be proved — the gap might vanish due to eigenvalue degeneracy.
 diffRationale: Requires positive cone theory, Krein-Rutman theorem, and connection to compact operator spectral decomposition. ~300 lines.
 integrity: 0
@@ -39,10 +39,17 @@ Perron-Frobenius then guarantees:
 
 ## Main definitions
 
-* `IsPositivityImproving` — T maps non-negative nonzero functions to strictly positive
-* `perronFrobenius_simpleLargestEigenvalue` — ‖T‖ is an eigenvalue (existence)
-* `perronFrobenius_gap` — λ₀ > λ₁ (strict spectral gap)
-* `perronFrobenius_positiveEigenvector` — eigenvector for λ₀ is strictly positive
+* `IsPositivityImproving` — T maps non-negative nonzero functions to strictly
+  positive (defined here, but not yet connected to any operator in the repo)
+* `perronFrobenius_simpleLargestEigenvalue` — ‖T‖ is an eigenvalue (existence; proved)
+* `perronFrobenius_gap` — λ₁ < λ₀ given SIMPLICITY of λ₀ as a hypothesis
+  (the derivation of simplicity from positivity-improvement is not yet formalized)
+* `transferKernel_pos` — the transfer kernel exp(-βS) is pointwise positive
+  (kernel-level only; the positivity-improving property of the integral
+  operator is not yet formalized)
+
+Strict positivity of the Perron eigenvector (`perronFrobenius_positiveEigenvector`
+in Reed & Simon's development) is NOT formalized here.
 
 ## References
 
@@ -56,11 +63,16 @@ Perron-Frobenius theory guarantees that a compact positive operator with a stric
 positive kernel has a unique largest eigenvalue (the Perron root), which is simple
 and has a strictly positive eigenvector. In lattice gauge theory, the transfer matrix
 kernel exp(-beta S(U,V)) is strictly positive because the Wilson action is real-valued
-and the exponential is everywhere positive. This makes the transfer matrix
-"positivity-improving," and Perron-Frobenius then delivers three crucial facts: the
-vacuum eigenvalue is non-degenerate (unique ground state), the vacuum eigenvector is
-strictly positive (probabilistic interpretation), and the spectral gap lambda_0 > lambda_1
-is strict (the mass gap exists on a finite lattice).
+and the exponential is everywhere positive. What this file actually proves is the
+eigenvalue-existence half of that story: for a compact positive self-adjoint operator,
+the operator norm is an eigenvalue with a unit eigenvector
+(perronFrobenius_simpleLargestEigenvalue), and GIVEN simplicity of that top eigenvalue
+as a hypothesis, every other eigenvalue is strictly smaller (perronFrobenius_gap). The
+remaining Perron-Frobenius content -- deriving simplicity and strict positivity of the
+eigenvector from the positivity-improving property, and connecting the
+IsPositivityImproving predicate to the transfer-matrix integral operator at all -- is
+not yet formalized; transferKernel_pos records only the pointwise positivity of the
+kernel.
 -/
 
 /- REFERENCES
@@ -103,20 +115,25 @@ def IsPositivityImproving
     ¬(f = 0) →
     ∀ᵐ x ∂μ, (T f : X → ℝ) x > 0
 
-/-- The transfer matrix kernel exp(-β S(U,V)) defines a positivity-improving operator.
+/-- The transfer matrix kernel exp(-β S(U,V)) is pointwise strictly positive.
 
-Since exp(-βS) > 0 for all U, V (the exponential of a real number is always positive),
-any non-negative nonzero integrand ψ(V) ≥ 0, ψ ≢ 0 gives:
-  (Tψ)(U) = ∫ exp(-βS(U,V)) ψ(V) dμ(V) > 0
-because the integrand is non-negative, strictly positive on a set of positive measure,
-and the kernel is bounded below by a positive constant on compact G^N.
+**Honesty note (2026-06-11 audit; formerly named
+`transferKernel_positivityImproving`).** This theorem states ONLY the
+pointwise positivity of the kernel — `Real.exp` is positive on all of ℝ, for
+any β and any action S, so the proof is one application of `Real.exp_pos`
+(the former group/compactness/continuity hypotheses were unused
+window-dressing and have been dropped). It does NOT prove that the integral
+operator with this kernel `IsPositivityImproving`: that operator-theoretic
+claim — pointwise-positive kernel plus a positive-measure support argument
+implies (Tψ)(U) = ∫ exp(-βS(U,V)) ψ(V) dμ(V) > 0 — requires the integral-
+operator construction on L²(G^N), which is not yet formalized; no
+declaration in this repository currently connects `IsPositivityImproving`
+to any operator.
 
-Reference: Glimm & Jaffe, Quantum Physics, Prop. 3.4.1. -/
-theorem transferKernel_positivityImproving
-    {G : Type*} [Group G] [TopologicalSpace G] [CompactSpace G]
-    [MeasurableSpace G]
-    (β : ℝ) (_hβ : 0 < β)
-    (S : G → G → ℝ) (_hS_cont : Continuous (fun p : G × G => S p.1 p.2)) :
+Reference: Glimm & Jaffe, Quantum Physics, Prop. 3.4.1 (for the intended
+operator statement). -/
+theorem transferKernel_pos
+    {G : Type*} (β : ℝ) (S : G → G → ℝ) :
     ∀ (U V : G), (0 : ℝ) < Real.exp (-β * S U V) := by
   intro U V
   exact Real.exp_pos _
@@ -450,8 +467,9 @@ a different eigenspace or a different component of the same eigenspace), then
 λ₁ < ‖T‖.
 
 The simplicity hypothesis `hsimple` says: if w is any eigenvector for ‖T‖,
-then w is a scalar multiple of v₀. This follows from `IsPositivityImproving`
-via Perron-Frobenius theory.
+then w is a scalar multiple of v₀. Mathematically this follows from
+`IsPositivityImproving` via Perron-Frobenius theory, but that derivation is
+NOT formalized here — simplicity is assumed, not proved.
 
 This is the mathematical foundation of the mass gap on a finite lattice:
 the transfer matrix eigenvalues satisfy λ₀ > λ₁, hence the lattice mass gap

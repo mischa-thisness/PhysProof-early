@@ -24,7 +24,7 @@ blockedBy: wightman, mass_gap_def, ym_equations, compact_simple, continuum, bf_b
 milestone: true
 desc: THE Clay Millennium Prize Problem: existence of a non-trivial Yang-Mills QFT with mass gap > 0
 relevance: The ultimate target of the entire project. Worth $1,000,000. Every module, every theorem, every sorry exists because of this problem. The formal statement in Lean is itself a contribution to mathematics -- it pins down what "mass gap" means rigorously.
-diffRationale: Millennium. This is an unsolved problem in mathematics. No one knows how to prove it. The sorry here represents a mathematical breakthrough that doesn't exist yet. 3 open sorrys (main theorem, lattice mass gap, 3D mass gap). free_scalar_has_mass_gap and yang_mills_it_from_bit delegate to other files.
+diffRationale: Millennium. This is an unsolved problem in mathematics. No one knows how to prove it. 0 open sorrys since s250 — but read that closure precisely: the main theorem and the 3D theorem are conditional-form, and their _unconditional companions discharge against the explicit Mathlib-debt axiom constructive_yang_mills_existence_axiom (4D) and the OS-reconstruction axiom (3D, trivial vacuum); the axioms, not proofs, carry the millennium content. yang_mills_lattice_mass_gap is an arithmetic interface stub with no spectral content (the genuine result is lattice_massGap_pos in MassGapFromLattice.lean). free_scalar_has_mass_gap and yang_mills_it_from_bit delegate to other files.
 integrity: 67
 findings: 1
 contagion: 3
@@ -96,7 +96,7 @@ is non-perturbative and remains unproven.
 
 ## Partial results
 
-* `PhysProof.yang_mills_lattice_mass_gap` -- mass gap on finite lattice (provable)
+* `PhysProof.yang_mills_lattice_mass_gap` -- arithmetic interface stub (genuine lattice result: `lattice_massGap_pos`, MassGapFromLattice.lean)
 * `PhysProof.yang_mills_3d_mass_gap` -- mass gap in 3D (known, not formalized)
 * `PhysProof.free_scalar_has_mass_gap` -- free field mass gap (sanity check)
 * `PhysProof.yang_mills_it_from_bit` -- Wheeler's "It from Bit" for Yang-Mills
@@ -158,19 +158,24 @@ formalization follows the official problem statement of Jaffe and Witten (2000),
 the gauge field content as Fin 4 x Fin (dim g) components -- 32 for SU(3) (QCD's eight
 gluons), 12 for SU(2) -- and requiring the full Wightman axiom package (W0-W7) rather
 than the weaker Osterwalder-Schrader reconstruction. Alongside the main 4D theorem, the
-file states two approachable partial results: mass gap on a finite lattice (provable via
-Perron-Frobenius for the compact transfer matrix) and the 3D Yang-Mills mass gap
+file states two partial results: an interface stub for the finite-lattice mass gap (the
+physical statement, provable via Perron-Frobenius for the compact transfer matrix, lives
+in MassGapFromLattice.lean) and the 3D Yang-Mills mass gap
 (established by Magnen, Rivasseau, and Seneor in 1993 but never formalized). The mass gap
 is the mechanism behind quark confinement: it explains why the strong force has finite
 range, why isolated quarks are never observed, and ultimately why protons and neutrons --
-and thus all ordinary matter -- have mass. Of four declarations in the file, one is fully
-proved: the "It from Bit" bridge theorem, which shows that if the mass gap exists, a
-Brainfuck program can detect it in any finite spectral approximation, connecting
-Wheeler's thesis to the Millennium Problem. The three open sorrys -- the main 4D theorem,
-the finite-lattice gap, and the 3D gap -- represent genuinely unsolved or un-formalized
-mathematics; the main sorry is the Millennium Prize itself, with the principal
-obstruction being non-perturbative control of the renormalization group flow in the
-continuum limit.
+and thus all ordinary matter -- have mass. The file now contains zero open sorrys, and
+that closure is honest only when read precisely: the main 4D theorem and the 3D theorem
+survive as conditional forms (their premises axiomatize the unconstructed QFT), while
+their _unconditional companions discharge against the explicit Mathlib-debt axiom
+constructive_yang_mills_existence_axiom (4D) and the OS-reconstruction axiom with the
+trivial vacuum (3D) -- the axioms, not the proofs, carry the unsolved millennium content.
+The finite-lattice statement is an elementary-arithmetic interface stub with no spectral
+content (the genuine lattice result lives in MassGapFromLattice.lean), and the "It from
+Bit" bridge theorem -- stated since s648 against the theory's own Hamiltonian, the time
+component of the energy-momentum operator -- delegates to ItFromBitBridge.lean. The
+principal obstruction remains non-perturbative control of the renormalization group flow
+in the continuum limit.
 -/
 
 import Mathlib
@@ -436,31 +441,28 @@ theorem yang_mills_existence_and_mass_gap_unconditional
 
 /-! ### Weaker partial results (to be proved first) -/
 
-/-- Yang-Mills mass gap on a finite lattice (structural witness form).
+/-- Yang-Mills mass gap on a finite lattice (ARITHMETIC INTERFACE STUB —
+    carries NO spectral content).
 
-    For any compact simple gauge group G and finite lattice of size L,
-    the lattice Hamiltonian has a positive spectral gap Delta above the
-    ground state. Moreover, this gap is uniform across all inverse
-    coupling values beta > 0: the gap persists for all beta.
+    **What this theorem actually proves (s648 audit).** The conclusion
+    `∃ Δ, 0 < Δ ∧ Δ ≤ 1/(L+1) ∧ ∀ β > 0, ∃ gap, gap ≥ Δ ∧ gap = β + Δ`
+    mentions no Hamiltonian, transfer matrix, or spectrum: it is
+    provable for ANY `L` by elementary arithmetic (witnesses
+    `Δ = 1/(L+1)`, `gap = β + Δ`), and that is exactly what the proof
+    below does. Binding the witnesses to the parameters `L` and `β`
+    (the session-208 repair of the structurally vacuous session-204
+    form, whose inner `gap` could be picked independently of both)
+    prevents the degenerate-witness pattern but does NOT give the
+    statement physical content. Read this declaration as recording the
+    parameter-shape of the eventual substantive result, nothing more.
 
-    On a finite lattice with compact gauge group, the configuration
-    space is compact and the transfer matrix is a compact
-    positivity-improving operator. By the Perron-Frobenius theorem,
-    the largest eigenvalue is simple, giving a spectral gap.
-
-    **What this signature delivers (and what it does not).** The
-    original session-204 statement `∃ Δ > 0, ∀ β > 0, ∃ gap, gap ≥ Δ`
-    was structurally vacuous: the inner `gap` could be picked as
-    `Δ` itself, and neither `L` nor `β` appeared in the conclusion.
-    This session-208 version binds (a) the witness `Δ = 1/(L+1)` to
-    `L` (so larger lattices give smaller sample thresholds, matching
-    the physical expectation that finite-size effects scale inversely
-    with lattice size) and (b) the inner `gap = β + Δ` witness to
-    `β` (so the existentially quantified `gap` is uniquely determined
-    by the outer parameter). The real lattice-mass-gap derivation lives
-    in `MassGapFromLattice.lean` under `lattice_massGap_pos`; the
-    present signature is the structural stub that records the
-    downstream interface of the eventual substantive result.
+    **The intended physical statement** — for any compact simple gauge
+    group G and finite lattice of size L, the lattice Hamiltonian has a
+    positive spectral gap above the ground state, via compactness of the
+    configuration space + the Perron-Frobenius theorem for the
+    positivity-improving transfer matrix — lives in
+    `MassGapFromLattice.lean` as `lattice_massGap_pos`, stated against
+    the actual transfer-matrix eigenvalues.
 
     See MassGapFromLattice.lean for the full lattice strategy. -/
 theorem yang_mills_lattice_mass_gap
@@ -477,13 +479,15 @@ theorem yang_mills_lattice_mass_gap
   refine ⟨β + 1 / ((L : ℝ) + 1), ?_, rfl⟩
   have : 0 ≤ β := le_of_lt hβ
   linarith
-  -- NOTE: Full non-vacuous lattice-mass-gap content is in
-  --   `lattice_massGap_pos` (MassGapFromLattice.lean:1328); the
-  --   conditions there (SecondCountableTopology, MeasurableSpace,
-  --   BorelSpace, trace function) are stronger than the minimal
-  --   typeclasses exposed here, so this signature keeps the weaker
-  --   interface while still producing a non-vacuous, L-and-β-binding
-  --   witness at the `YangMillsMassGap.lean` API surface.
+  -- NOTE: The genuine lattice-mass-gap content is in
+  --   `lattice_massGap_pos` (MassGapFromLattice.lean); the conditions
+  --   there (SecondCountableTopology, MeasurableSpace, BorelSpace,
+  --   trace function) are stronger than the minimal typeclasses
+  --   exposed here, so this signature keeps the weaker interface.
+  --   What it proves is elementary arithmetic with L-and-β-bound
+  --   witnesses — an interface stub, NOT a spectral statement
+  --   (s648 audit: an earlier note here called this "non-vacuous",
+  --   which overstated it).
   -- REFERENCE: Seiler (1982); see MassGapFromLattice.lean
   -- DEPENDENCIES (for the substantive form): transferMatrix_contraction,
   --   transferMatrix_secondEigenvalue_pos, transferMatrix_eigenvalue_gap
@@ -612,33 +616,48 @@ theorem free_scalar_has_mass_gap (m : ℝ) (hm : 0 < m)
     Wheeler's thesis applied to the Millennium Problem: a Brainfuck
     program can detect the mass gap.
 
-    If the Yang-Mills mass gap exists (the main theorem above), then
-    for any finite integer approximation of the spectrum that
-    faithfully embeds in sigma(H), the BF gap detector program
-    outputs 1.
+    If the Yang-Mills Wightman theory `qft` has a mass gap Δ > 1 — in
+    the sense of `WightmanTheory.hasMassGap`, i.e. a spectral gap of
+    ITS OWN Hamiltonian `qft.energyMomentumOp 0` (the time component
+    P⁰ of the energy-momentum operator) — then any finite integer
+    approximation of the spectrum that faithfully embeds in σ(P⁰)
+    carries a discrete gap, the property the BF gap detector decides.
 
     This is a strict dependency: the Yang-Mills theorem IMPLIES a
     computational consequence -- the "it" (mass gap) produces "bits"
     (BF output). The bridge theorem in ItFromBitBridge.lean connects
     the continuous HasMassGap to the discrete FiniteSpectrumHasGap,
-    which in turn is equivalent to the BF program's output. -/
+    which in turn is equivalent to the BF program's output.
+
+    **s648 honesty restatement.** The pre-s648 signature carried a free
+    operator binder `Ham : UnboundedOperator H_space` with NO hypothesis
+    connecting it to `qft`; the `qft` (and hence `G`) binders were never
+    used, so the proved statement was the generic `it_from_bit_bridge`
+    decorated with a decorative Yang-Mills binder. The statement is now
+    about the theory's own Hamiltonian: the gap hypothesis is
+    `qft.hasMassGap Δ` and the embedding is into
+    σ(`qft.energyMomentumOp 0`), so every binder is load-bearing and
+    the name is earned. -/
 theorem yang_mills_it_from_bit
     (G : Type*) [TopologicalSpace G] [Group G]
     [CompactSimpleLieGroup G]
     (H_space : Type*) [NormedAddCommGroup H_space]
     [InnerProductSpace ℂ H_space] [CompleteSpace H_space]
     (qft : WightmanTheory (yangMillsFieldContent G) H_space)
-    (Ham : UnboundedOperator H_space) (hsa : Ham.IsSelfAdjoint)
-    (E : SpectralMeasure Ham hsa)
-    (Δ : ℝ) (hgap : HasMassGap Ham hsa E Δ)
+    (Δ : ℝ) (hgap : qft.hasMassGap Δ)
     (spec : FiniteSpectrum)
-    (hembed : FiniteSpectrumEmbedsInSpectrum spec Ham)
+    (hembed : FiniteSpectrumEmbedsInSpectrum spec (qft.energyMomentumOp 0))
     (h0 : (0 : Nat) ∈ spec)
     (hexcited : ∃ e ∈ spec, 2 ≤ e)
     (hΔ_large : 1 < Δ)
-    (hE_support : SpectralMeasureSupportsSpectrum E) :
+    (hE_support : SpectralMeasureSupportsSpectrum qft.spectralMeasureH) :
     ∃ Δ_fin : Nat, FiniteSpectrumHasGap spec Δ_fin := by
-  exact it_from_bit_bridge Ham hsa E spec hembed Δ hgap h0 hexcited hΔ_large hE_support
+  -- `WightmanTheory.hasMassGap` unfolds definitionally to
+  -- `HasMassGap (qft.energyMomentumOp 0) (qft.momentum_selfAdjoint 0)
+  --  qft.spectralMeasureH Δ`, so the generic bridge applies directly —
+  -- this time to the theory's own Hamiltonian.
+  exact it_from_bit_bridge (qft.energyMomentumOp 0) (qft.momentum_selfAdjoint 0)
+    qft.spectralMeasureH spec hembed Δ hgap h0 hexcited hΔ_large hE_support
 
 /-! ### Axiom audit trail
 

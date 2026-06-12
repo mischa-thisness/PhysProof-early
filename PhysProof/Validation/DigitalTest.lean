@@ -21,7 +21,7 @@ links:
   lean_def: planck_length_codata
   value: 1616255
   uncertainty: 18
-  unit: "1e-40 m"
+  unit: "1e-41 m"
   theory_bound: "[1600000, 1700000]"
   theory_bound_name: "Planck scale"
   pass: true
@@ -36,7 +36,8 @@ links:
   uncertainty: 1
   unit: "dimensionless"
   theory_bound: "[-1, 1]"
-  theory_bound_name: "Holographic noise sensitivity"
+  theory_bound_name: "Holographic noise sensitivity (bound equals the normalized measurement interval by construction)"
+  witness_level: definitional
   pass: true
   reference: "Chou et al., Phys. Rev. Lett. 117, 111102 (2016)"
   doi: "10.1103/PhysRevLett.117.111102"
@@ -104,15 +105,18 @@ set_option linter.style.longLine false
 namespace PhysProof
 
 /-- Planck length.
-    Reference: CODATA 2018. Value: 1.616255 × 10⁻³⁵ m.
-    We store this in units of 10⁻⁴⁰ m to keep rational arithmetic clean. -/
+    Reference: CODATA 2018. Value: 1.616255(18) × 10⁻³⁵ m.
+    We store this in units of 10⁻⁴¹ m to keep rational arithmetic clean:
+    1.616255 × 10⁻³⁵ m = 1616255 × 10⁻⁴¹ m. (Session 647 audit: the unit
+    was previously annotated 10⁻⁴⁰ m, a factor-of-10 label error — the
+    stored digits were always the CODATA value in 10⁻⁴¹ m units.) -/
 def planck_length_codata : Measurement where
   experimentName := "Planck length l_p"
   source := "CODATA 2018, Tiesinga et al."
   doi := "10.1103/RevModPhys.93.025010"
   year := 2018
-  value := 1616255 -- in units of 10⁻⁴⁰ m
-  uncertainty := 18 -- in units of 10⁻⁴⁰ m
+  value := 1616255 -- in units of 10⁻⁴¹ m
+  uncertainty := 18 -- in units of 10⁻⁴¹ m
   uncertainty_nonneg := by norm_num
   dimension := Dimension.dimensionless
 
@@ -136,8 +140,34 @@ theorem planck_length_positive :
     (0 : ℝ) < (planck_length_codata.value : ℝ) := by
   simp [planck_length_codata]
 
+/-- TestablePrediction: the CODATA Planck length must land in the
+    Planck-scale window [1600000, 1700000] (in 10⁻⁴¹ m units), i.e.
+    [1.6, 1.7] × 10⁻³⁵ m — the YAML `theory_bound`, independent of the
+    measurement's own interval. -/
+inductive PlanckLengthTest : Type
+
+noncomputable instance : TestablePrediction PlanckLengthTest where
+  theoreticalBound := Set.Icc (1600000 : ℝ) 1700000
+  measurement := planck_length_codata
+
+/-- Consistency: l_P = 1616255 ± 18 (in 10⁻⁴¹ m) lies inside
+    [1600000, 1700000]. Backs the `pass: true` in the `@experiment`
+    YAML, which previously had no kernel-checked counterpart. -/
+theorem planckLengthTest_consistent :
+    TestablePrediction.isConsistent (alpha := PlanckLengthTest) := by
+  change planck_length_codata.consistentWith (Set.Icc (1600000 : ℝ) 1700000)
+  apply Measurement.consistentWith_Icc
+  · norm_num [planck_length_codata]
+  · norm_num [planck_length_codata]
+
 /-- TestablePrediction: a digital spacetime model must predict noise consistent
-    with the Holometer null result (noise ≈ 0 within experimental sensitivity). -/
+    with the Holometer null result (noise ≈ 0 within experimental sensitivity).
+
+    **Definitional-identity caveat** (session 647): the bound [-1, 1] equals
+    the normalized measurement interval by construction (the sensitivity is
+    the normalization), so `holometer_consistency` is true by construction
+    and is a calibration witness, not an independent theory-vs-experiment
+    test. The `@experiment` row is flagged `witness_level: definitional`. -/
 inductive HolographicNoiseTest : Type
 
 noncomputable instance : TestablePrediction HolographicNoiseTest where
@@ -145,11 +175,20 @@ noncomputable instance : TestablePrediction HolographicNoiseTest where
   measurement := holometer_null_result
 
 /-- Consistency: the Holometer null result (value 0, uncertainty 1) is consistent
-    with the theoretical bound [-1, 1]. The interval [-1, 1] ⊆ [-1, 1]. -/
+    with the theoretical bound [-1, 1]. The interval [-1, 1] ⊆ [-1, 1] —
+    an identity by construction; see the caveat on `HolographicNoiseTest`. -/
 theorem holometer_consistency :
     TestablePrediction.isConsistent (alpha := HolographicNoiseTest) := by
   change holometer_null_result.consistentWith (Set.Icc (-1 : ℝ) 1)
   rw [Measurement.consistentWith_Icc_iff]
   constructor <;> simp [holometer_null_result]
+
+#check planck_length_codata
+#check holometer_null_result
+#check planck_length_positive
+#check PlanckLengthTest
+#check planckLengthTest_consistent
+#check HolographicNoiseTest
+#check holometer_consistency
 
 end PhysProof

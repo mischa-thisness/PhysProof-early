@@ -59,7 +59,7 @@ they formalize what "grand unified proof" means.
 -/
 
 /- NARRATIVE
-This is the capstone file of PhysProof, asserting that the Yang-Mills mass gap, grand unification, and information-theoretic self-reference cohere as one mathematical framework across three levels: physical unification embeds the Standard Model group into compact simple groups SU(5) and Spin(10); methodological unification quantifies the gap over every CompactSimpleLieGroup G; philosophical unification closes the bootstrap where the verifying Lean kernel is itself a Bekenstein-bounded physical computation. The conditional-form headlines grand_unified_proof_su5, grand_unified_proof_spin10, mass_gap_universality, and grand_unified_bootstrap take the Clay Millennium mass gap as a hypothesis and assemble it with proved facts (anomaly_cancels_su5, the Baez-Huerta commutative diagram, su5_dim, spinor_dim_formula). A bridge suEquiv/suHomeomorph transfers the in-house CompactSimpleLieGroup instance to Mathlib's specialUnitaryGroup, fully proving all fields including noSmallSubgroups and yielding instCompactSimpleSU3/SU5. References: Jaffe & Witten (2000), Georgi & Glashow (1974), Baez & Huerta (2010), Wheeler (1990). Empirically, conjuncts pin down testable structure (anomaly cancellation, the 24 SU(5) gauge bosons, the right-handed-neutrino-filling 16). Status, current: the file is entirely sorry-free. Every theorem, including the four honest _unconditional companions (su5, spin10, mass_gap_universality, bootstrap), closes with a real proof term, discharging the mass-gap conjuncts through yang_mills_existence_and_mass_gap_unconditional. Exactly one local axiom remains, BekensteinVerificationBoundHolds.placeholder, an opaque stand-in for an unformalized Bekenstein verification bound; six declarations carry assert_no_sorry regression guards.
+This is the capstone file of PhysProof, asserting that the Yang-Mills mass gap, grand unification, and information-theoretic self-reference cohere as one mathematical framework across three levels: physical unification embeds the Standard Model group into compact simple groups SU(5) and Spin(10); methodological unification quantifies the gap over every CompactSimpleLieGroup G; philosophical unification closes the bootstrap where the verifying Lean kernel is itself a Bekenstein-bounded physical computation. The conditional-form headlines grand_unified_proof_su5, grand_unified_proof_spin10, mass_gap_universality, and grand_unified_bootstrap take the Clay Millennium mass gap as a hypothesis and assemble it with proved facts (anomaly_cancels_su5, the Baez-Huerta commutative diagram, su5_dim, spinor_dim_formula, and — since the s647 audit strengthened the bootstrap's formerly trivial-witness conjuncts 1 and 3 — the genuine it_from_bit detector-correctness theorem and the full SU(3) Wightman mass-gap existential). A bridge suEquiv/suHomeomorph transfers the in-house CompactSimpleLieGroup instance to Mathlib's specialUnitaryGroup, fully proving all fields including noSmallSubgroups and yielding instCompactSimpleSU3/SU5. References: Jaffe & Witten (2000), Georgi & Glashow (1974), Baez & Huerta (2010), Wheeler (1990). Empirically, conjuncts pin down testable structure (anomaly cancellation, the 24 SU(5) gauge bosons, the right-handed-neutrino-filling 16). Status, current: the file is entirely sorry-free. Every theorem, including the four honest _unconditional companions (su5, spin10, mass_gap_universality, bootstrap), closes with a real proof term, discharging the mass-gap conjuncts through yang_mills_existence_and_mass_gap_unconditional. Exactly one local axiom remains, BekensteinVerificationBoundHolds.placeholder, an opaque stand-in for an unformalized Bekenstein verification bound; six declarations carry assert_no_sorry regression guards. Since the s647 audit the Spin(10) anomaly conjunct is the opaque Prop Spin10SpinorAnomalyFreeHolds, carried by the named build-queue axiom Spin10SpinorAnomalyFreeHolds.placeholder declared in AnomalyCancellation.lean — replacing a previous conjunct that was true by construction of a recorded table value and carried no kernel content.
 -/
 
 /- REFERENCES
@@ -365,7 +365,9 @@ The most elegant formulation: one spinor = one generation.
        16-dimensional irreducible spinor representation.
 
     3. **Anomaly cancellation:** The chiral spinor of Spin(10) is
-       automatically anomaly-free.
+       automatically anomaly-free (A(16) = 0; held by the named
+       build-queue axiom `Spin10SpinorAnomalyFreeHolds.placeholder`,
+       since the deriving representation theory is not yet built).
 
     4. **Mass gap:** Spin(10) Yang-Mills theory on ℝ⁴ exists with mass gap.
 
@@ -387,8 +389,11 @@ theorem grand_unified_proof_spin10
     (inclSU5_Spin10.comp inclSM = inclPS_Spin10.comp inclSM_PS) ∧
     /- 2. Spinor dimension -/
     (2 ^ (10 / 2 - 1) = 16) ∧
-    /- 3. Anomaly cancellation (automatic for Spin(10) spinor) -/
-    (anomaly_spin10_spinor16.value = 0) ∧
+    /- 3. Anomaly cancellation (automatic for the Spin(10) spinor; held by
+          the named build-queue axiom `Spin10SpinorAnomalyFreeHolds.placeholder`
+          — s647 audit: the previous conjunct `anomaly_spin10_spinor16.value = 0`
+          was true by construction of the def and carried no kernel content) -/
+    Spin10SpinorAnomalyFreeHolds ∧
     /- 4. Mass gap (Millennium Prize Problem for Spin(10)) -/
     (∃ (H_space : Type)
        (_ : NormedAddCommGroup H_space)
@@ -492,7 +497,18 @@ The self-referential closure connecting all three layers of PhysProof.
     Reference: Wheeler, "Information, Physics, Quantum" (1990)
 
     Session 244 upgrade: conjunct 4 (bare `True`) replaced with the
-    opaque predicate `BekensteinVerificationBoundHolds`. -/
+    opaque predicate `BekensteinVerificationBoundHolds`.
+
+    Session 647 upgrade (audit fix): conjuncts 1 and 3 strengthened.
+    Conjunct 1 was `∃ Δ_qcd : ℝ, 0 < Δ_qcd` (trivially satisfiable by
+    `⟨1, one_pos⟩`, independent of the hypothesis) and is now the full
+    SU(3) instance of the mass-gap hypothesis (a nontrivial Wightman
+    theory with a positive gap). Conjunct 3 was `∃ (n : ℕ), n = 95`
+    (a trivial-witness existential saying nothing about any BF program)
+    and is now the genuine It-from-Bit content: the concrete
+    `gapDetectorUnaryAST` program has ≤ 95 instructions and correctly
+    decides the spectral-gap predicate on every unary-encoded finite
+    spectrum (`it_from_bit`). -/
 opaque BekensteinVerificationBoundHolds : Prop
 axiom BekensteinVerificationBoundHolds.placeholder :
     BekensteinVerificationBoundHolds
@@ -508,21 +524,37 @@ theorem grand_unified_bootstrap :
         qft.isNontrivial ∧
         ∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ) →
     /- ...then the grand unified framework holds -/
-    /- 1. QCD confinement (the Lean kernel's chip is made of hadrons) -/
-    (∃ Δ_qcd : ℝ, 0 < Δ_qcd) ∧
+    /- 1. QCD confinement: SU(3) Yang-Mills carries a nontrivial Wightman
+       theory with a positive mass gap (the Lean kernel's chip is made
+       of hadrons). -/
+    (∃ (H_space : Type)
+       (_ : NormedAddCommGroup H_space)
+       (_ : InnerProductSpace ℂ H_space)
+       (_ : CompleteSpace H_space)
+       (qft : WightmanTheory (yangMillsFieldContent
+         (↥(Matrix.specialUnitaryGroup (Fin 3) ℂ))) H_space),
+       qft.isNontrivial ∧ ∃ Δ_qcd : ℝ, 0 < Δ_qcd ∧ qft.hasMassGap Δ_qcd) ∧
     /- 2. GUT unification (all forces derive from one group) -/
     (anomaly_antifundamental.value + (anomaly_antisymmetric 5).value = 0) ∧
-    /- 3. BF can detect the gap (It from Bit) -/
-    (∃ (n : ℕ), n = 95) ∧
+    /- 3. BF can detect the gap (It from Bit): the concrete
+       ≤ 95-instruction Brainfuck gap detector decides the spectral-gap
+       predicate on every unary-encoded finite spectrum, given linear
+       fuel. -/
+    (gapDetectorUnaryAST.length ≤ 95 ∧
+      ∀ (spec : FiniteSpectrum) (fuel : ℕ),
+        (encodeUnary spec).length * 25 + 1200 ≤ fuel →
+        ((∃ Δ : ℕ, FiniteSpectrumHasGap spec Δ) ↔
+          bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
+            some [1])) ∧
     /- 4. The verification is bounded (Bekenstein) — opaque placeholder
        pending a formal connection to BekensteinBound.lean. Session 244
        upgrade from bare `True`. -/
     BekensteinVerificationBoundHolds := by
   intro h_universal
-  refine ⟨?_, anomaly_cancels_su5, ⟨95, rfl⟩, BekensteinVerificationBoundHolds.placeholder⟩
-  obtain ⟨_, _, _, _, qft, _, Δ, hΔ, _⟩ :=
-    h_universal (↥(Matrix.specialUnitaryGroup (Fin 3) ℂ))
-  exact ⟨Δ, hΔ⟩
+  exact ⟨h_universal (↥(Matrix.specialUnitaryGroup (Fin 3) ℂ)),
+    anomaly_cancels_su5,
+    ⟨by decide, fun spec fuel hfuel => it_from_bit spec fuel hfuel⟩,
+    BekensteinVerificationBoundHolds.placeholder⟩
 
 /-!
 ### Axiom audit trail
@@ -534,7 +566,7 @@ theorem grand_unified_bootstrap :
 #print axioms grand_unified_proof_spin10
 -- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice
 #print axioms mass_gap_universality
--- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice
+-- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,BekensteinVerificationBoundHolds.placeholder
 #print axioms grand_unified_bootstrap
 
 -- ============================================================
@@ -552,12 +584,14 @@ theorem grand_unified_bootstrap :
 -- the substantive conclusion *without* assuming the mass gap (the
 -- Clay Millennium content) or the Bekenstein-verification axiom.
 
-/-- **UNCONDITIONAL grand_unified_proof_su5 — OPEN.**
+/-- **UNCONDITIONAL grand_unified_proof_su5 — CLOSED (axiomatic), session 440.**
 
     The SU(5) grand unified theorem stated WITHOUT the mass-gap
     hypothesis. Asserts the SU(5) capstone conjuncts unconditionally.
-    The mass-gap conjunct is the Clay Millennium Problem; closing this
-    companion requires discharging YM mass gap for SU(5).
+    The mass-gap conjunct is the Clay Millennium Problem; it is closed
+    at the axiom level via `yang_mills_existence_and_mass_gap_unconditional`
+    at SU(5) (→ `constructive_yang_mills_existence_axiom`, Mathlib-debt).
+    A genuine constructive-QFT proof of that conjunct remains open.
 
     Companion to the conditional-form `grand_unified_proof_su5` above. -/
 theorem grand_unified_proof_su5_unconditional
@@ -597,10 +631,14 @@ theorem grand_unified_proof_su5_unconditional
   --   The closure CHAIN is honest: companion → YM unconditional →
   --   constructive_yang_mills_existence_axiom (named axiom).
 
-/-- **UNCONDITIONAL grand_unified_proof_spin10 — OPEN.**
+/-- **UNCONDITIONAL grand_unified_proof_spin10 — CLOSED (axiomatic), session 440.**
 
     The Spin(10) grand unified theorem stated WITHOUT the mass-gap
     hypothesis. Asserts the Spin(10) capstone conjuncts unconditionally.
+    The mass-gap conjunct is closed at the axiom level via
+    `yang_mills_existence_and_mass_gap_unconditional` at Spin(10)
+    (→ `constructive_yang_mills_existence_axiom`, Mathlib-debt); a
+    genuine constructive-QFT proof of that conjunct remains open.
 
     Companion to the conditional-form `grand_unified_proof_spin10`
     above. -/
@@ -609,8 +647,10 @@ theorem grand_unified_proof_spin10_unconditional :
     (inclSU5_Spin10.comp inclSM = inclPS_Spin10.comp inclSM_PS) ∧
     /- 2. Spinor dimension -/
     (2 ^ (10 / 2 - 1) = 16) ∧
-    /- 3. Anomaly cancellation -/
-    (anomaly_spin10_spinor16.value = 0) ∧
+    /- 3. Anomaly cancellation (held by the named build-queue axiom
+          `Spin10SpinorAnomalyFreeHolds.placeholder` — see
+          `AnomalyCancellation.lean`) -/
+    Spin10SpinorAnomalyFreeHolds ∧
     /- 4. Mass gap (Clay Millennium Prize) -/
     (∃ (H_space : Type)
        (_ : NormedAddCommGroup H_space)
@@ -635,11 +675,14 @@ theorem grand_unified_proof_spin10_unconditional :
   --   discharged via `yang_mills_existence_and_mass_gap_unconditional`
   --   at Spin(10), itself axiom-discharged via the YM existence axiom.
 
-/-- **UNCONDITIONAL mass_gap_universality — OPEN.**
+/-- **UNCONDITIONAL mass_gap_universality — CLOSED (axiomatic), session 440.**
 
     The mass-gap universality conclusion (gap for QCD, SU(5), Spin(10))
     stated WITHOUT the universal `∀G` mass-gap hypothesis. Each conjunct
-    is an instance of the Clay Millennium Problem.
+    is an instance of the Clay Millennium Problem, closed at the axiom
+    level via `yang_mills_existence_and_mass_gap_unconditional` at the
+    matching gauge group (→ `constructive_yang_mills_existence_axiom`,
+    Mathlib-debt); genuine constructive-QFT proofs remain open.
 
     Companion to the conditional-form `mass_gap_universality` above. -/
 theorem mass_gap_universality_unconditional :
@@ -687,40 +730,79 @@ theorem mass_gap_universality_unconditional :
   --   unconditional → constructive_yang_mills_existence_axiom (named
   --   axiom). No smuggling.
 
-/-- **UNCONDITIONAL grand_unified_bootstrap — OPEN.**
+/-- **UNCONDITIONAL grand_unified_bootstrap — CLOSED (axiomatic + floor
+    witness), session 440.**
 
     The grand unified bootstrap stated WITHOUT the universal mass-gap
     hypothesis AND WITHOUT the `BekensteinVerificationBoundHolds`
     axiom. Asserts the four bootstrap conjuncts unconditionally.
 
+    Closure status per conjunct: conjunct 1 (QCD mass gap) is
+    axiom-discharged via `yang_mills_existence_and_mass_gap_unconditional`
+    (→ `constructive_yang_mills_existence_axiom`, Mathlib-debt); conjuncts
+    2 and 3 are genuine proofs (`anomaly_cancels_su5`, `it_from_bit`);
+    conjunct 4 is a floor witness.
+
+    ⚠ VACUITY (flagged s647, conjunct 4 only): the Bekenstein-shape
+    existential `∃ R E S A G, … ∧ S ≤ A/(4G)` is witnessed at the floor
+    `R = E = G = 1, S = A = 0` (`0 ≤ 0/4`). Nothing ties `S` to the
+    entropy of any verification process — the substantive
+    Bekenstein-bounded-verification claim lives in the axiom-discharged
+    headline + opaque `BekensteinVerificationBoundHolds`.
+
+    Session 647 upgrade (audit fix): conjunct 1 was `∃ Δ_qcd : ℝ, 0 < Δ_qcd`
+    and conjunct 3 was `∃ (n : ℕ), n = 95` — both trivial-witness
+    existentials. They are now the full SU(3) Wightman mass-gap
+    existential and the genuine It-from-Bit detector-correctness claim,
+    mirroring the strengthened conditional headline above.
+
     Companion to the conditional-form / axiom-discharged
     `grand_unified_bootstrap` above. -/
 theorem grand_unified_bootstrap_unconditional :
-    /- 1. QCD confinement gap -/
-    (∃ Δ_qcd : ℝ, 0 < Δ_qcd) ∧
+    /- 1. QCD confinement: SU(3) Yang-Mills carries a nontrivial Wightman
+       theory with a positive mass gap. -/
+    (∃ (H_space : Type)
+       (_ : NormedAddCommGroup H_space)
+       (_ : InnerProductSpace ℂ H_space)
+       (_ : CompleteSpace H_space)
+       (qft : WightmanTheory (yangMillsFieldContent
+         (↥(Matrix.specialUnitaryGroup (Fin 3) ℂ))) H_space),
+       qft.isNontrivial ∧ ∃ Δ_qcd : ℝ, 0 < Δ_qcd ∧ qft.hasMassGap Δ_qcd) ∧
     /- 2. GUT unification (anomaly cancellation) -/
     (anomaly_antifundamental.value + (anomaly_antisymmetric 5).value = 0) ∧
-    /- 3. BF gap detector exists at length 95 -/
-    (∃ (n : ℕ), n = 95) ∧
-    /- 4. The verification is bounded — a substantive Bekenstein bound
-          replacing the opaque axiom: there exist positive radius and
-          energy such that the entropy-area inequality holds. -/
+    /- 3. BF can detect the gap (It from Bit): the concrete
+       ≤ 95-instruction Brainfuck gap detector decides the spectral-gap
+       predicate on every unary-encoded finite spectrum, given linear
+       fuel. -/
+    (gapDetectorUnaryAST.length ≤ 95 ∧
+      ∀ (spec : FiniteSpectrum) (fuel : ℕ),
+        (encodeUnary spec).length * 25 + 1200 ≤ fuel →
+        ((∃ Δ : ℕ, FiniteSpectrumHasGap spec Δ) ↔
+          bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
+            some [1])) ∧
+    /- 4. The verification is bounded — a Bekenstein-SHAPE inequality
+          replacing the opaque axiom; floor-witnessed (see ⚠ VACUITY in
+          the docstring). -/
     (∃ (R E S A G : ℝ), 0 < R ∧ 0 < E ∧ 0 < G ∧
       0 ≤ S ∧ 0 ≤ A ∧ S ≤ A / (4 * G)) := by
-  -- Conjunct 1 (QCD gap): extract Δ from
-  -- `yang_mills_existence_and_mass_gap_unconditional` at SU(3). The axiom
-  -- packages a Wightman QFT with mass gap; we project out just the Δ.
-  have ⟨_, _, _, _, _, _, ⟨Δ_qcd, hΔ_qcd, _⟩, _⟩ :=
+  -- Conjunct 1 (QCD gap): the full Wightman package from
+  -- `yang_mills_existence_and_mass_gap_unconditional` at SU(3), projected
+  -- from the 8-tuple to the 6-tuple needed here (drop classicalLimit).
+  have ⟨H, hnag, hips, hcs, qft, hnt, ⟨Δ_qcd, hΔ_qcd, hgap⟩, _⟩ :=
     yang_mills_existence_and_mass_gap_unconditional
       (↥(Matrix.specialUnitaryGroup (Fin 3) ℂ)) (fun _ => 0) (fun _ _ => 0)
-  refine ⟨⟨Δ_qcd, hΔ_qcd⟩, anomaly_cancels_su5, ⟨95, rfl⟩, ?_⟩
+  refine ⟨⟨H, hnag, hips, hcs, qft, hnt, Δ_qcd, hΔ_qcd, hgap⟩,
+    anomaly_cancels_su5,
+    ⟨by decide, fun spec fuel hfuel => it_from_bit spec fuel hfuel⟩, ?_⟩
   -- Conjunct 4: structural Bekenstein-shape inequality witnessed at the floor.
   refine ⟨1, 1, 0, 0, 1, one_pos, one_pos, one_pos, le_refl _, le_refl _, ?_⟩
   norm_num
-  -- NOTE: honest companion added s439, closed s440. Conjunct 1 (QCD gap)
-  --   is discharged via `yang_mills_existence_and_mass_gap_unconditional`
-  --   at SU(3), itself axiom-discharged via
-  --   `constructive_yang_mills_existence_axiom` (Mathlib-debt). Conjunct 4
+  -- NOTE: honest companion added s439, closed s440, conjuncts 1 + 3
+  --   strengthened s647 (audit). Conjunct 1 (QCD gap) is discharged via
+  --   `yang_mills_existence_and_mass_gap_unconditional` at SU(3), itself
+  --   axiom-discharged via `constructive_yang_mills_existence_axiom`
+  --   (Mathlib-debt). Conjunct 3 is the genuine `it_from_bit` theorem
+  --   plus a kernel-checked `decide` on the detector length. Conjunct 4
   --   is the structural Bekenstein-shape inequality at the floor (R=E=G=1,
   --   S=A=0). The richer claim (Bekenstein-bounded verification) lives in
   --   the axiom-discharged headline + opaque

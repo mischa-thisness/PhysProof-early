@@ -42,10 +42,18 @@ import os
 import re
 import sys
 from datetime import datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _lean_decl_re import DECL_PREFIX, decl_re  # noqa: E402
 
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEAN_DIR = os.path.join(PROJECT_DIR, "PhysProof")
 REPORT_PATH = os.path.join(PROJECT_DIR, ".exfalso-vacuous-report.json")
+
+# Proof-bearing declaration headers — canonical regex from _lean_decl_re
+# (covers private/protected/… modifiers and same-line @[…] attributes).
+THEOREM_DECL_RE = decl_re("theorem", "lemma")
 
 # Phrases in comments that self-indict an exfalso-vacuous proof.
 SELF_INDICT_PATTERNS = [
@@ -76,11 +84,11 @@ def extract_theorems_with_context(filepath):
 
     i = 0
     while i < len(lines):
-        m = re.match(r"^\s*(?:protected\s+)?(theorem|lemma)\s+(\S+)", lines[i])
+        m = THEOREM_DECL_RE.match(lines[i])
         if not m:
             i += 1
             continue
-        name = m.group(2)
+        name = m.group("name")
         thm_line = i + 1
         # Capture preceding docstring / comments
         preceding = []
@@ -111,7 +119,8 @@ def extract_theorems_with_context(filepath):
         while k2 < len(lines) and k2 < j + 500:
             stripped = lines[k2].strip()
             if re.match(
-                r"^(theorem|lemma|def|noncomputable|instance|class|structure|namespace|end\s|open\s|assert_no_sorry|#check|#eval|#print|axiom\b|private\s+axiom\b)",
+                DECL_PREFIX +
+                r"(theorem|lemma|def|noncomputable|instance|class|structure|namespace|end\s|open\s|assert_no_sorry|#check|#eval|#print|axiom\b)",
                 stripped,
             ):
                 break
@@ -164,6 +173,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--summary", action="store_true")
+    ap.add_argument("--gate", action="store_true",
+                    help="Exit 1 when high-severity (self-indicted) "
+                         "exfalso-vacuous findings exist (CI/gate mode; "
+                         "fails closed with exit 2 when nothing was scanned)")
     ap.add_argument("--root", type=str, default=None,
                     help="Override Lean source root (skips writing the "
                          "production report file; use for adversarial "
@@ -172,8 +185,9 @@ def main():
 
     scan_root = args.root if args.root else LEAN_DIR
     skip_report_write = args.root is not None
+    lean_files = find_lean_files(scan_root)
     findings = []
-    for fp in find_lean_files(scan_root):
+    for fp in lean_files:
         for thm in extract_theorems_with_context(fp):
             proof = thm["proof_clean"]
             if is_exfalso_proof(proof):
@@ -200,12 +214,23 @@ def main():
         with open(REPORT_PATH, "w") as fh:
             json.dump(report, fh, indent=2)
 
+    # Gate mode: nonzero exit on high-severity findings; fail CLOSED when
+    # the scan saw nothing (a missing/unreadable tree must not pass a gate).
+    gate_exit = 0
+    if args.gate:
+        if not lean_files:
+            print("GATE FAIL (closed): no Lean files scanned — missing or "
+                  "unreadable source tree", file=sys.stderr)
+            gate_exit = 2
+        elif report["high_severity"] > 0:
+            gate_exit = 1
+
     if args.json:
         print(json.dumps(report, indent=2))
-        return
+        return gate_exit
     if args.summary:
         print(f"Exfalso-vacuous findings: {len(findings)} (high severity: {report['high_severity']})")
-        return
+        return gate_exit
 
     print("=" * 70)
     print(f"EXFALSO-VACUOUS SCANNER — {len(findings)} theorems (high: {report['high_severity']})")
@@ -231,7 +256,8 @@ def main():
         print(f"  ... and {low_count - 20} more")
     print()
     print("=" * 70)
+    return gate_exit
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

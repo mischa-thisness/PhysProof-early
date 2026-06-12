@@ -16,6 +16,16 @@ name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.30.0-rc1"
 
+# AUDIT 2026-06 (decision deferred): quantumInfo is an UNPINNED PATH
+# dependency on a sibling working tree — the only require without an exact
+# rev, so the typecheck is only reproducible on a machine that has
+# https://github.com/Timeroot/Lean-QuantumInfo cloned at ../Lean-QuantumInfo
+# (the local checkout carries uncommitted changes, which is why it is not yet
+# pinned to a pushed git rev). Fresh clones / CI / AXLE custom-envs fail at
+# `lake build` with "path does not exist" until that sibling checkout exists;
+# that error means this documented gap, not a broken lakefile. Pinning to a
+# pushed revision (or vendoring per docs/YANG-MILLS-CONSTRUCTION.md) is a
+# user decision.
 [[require]]
 name = "quantumInfo"
 path = "../Lean-QuantumInfo"

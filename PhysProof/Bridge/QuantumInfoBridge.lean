@@ -5,8 +5,8 @@ phase: 1
 difficulty: medium
 blocks:
 blockedBy: spectral_measure
-desc: Cross-project bridge connecting PhysProof spectral measures (PVM) to quantum information (POVM), with information-theoretic mass gap bounds
-relevance: Bridges PhysProof unique spectral theory to quantum info frameworks. InformationMassGap connects Yang-Mills gap to entanglement area laws via exponential correlation decay.
+desc: Interface scaffold toward the Lean-QuantumInfo library — PhysProof-side PVM and mass-gap structures shaped for a future POVM bridge (no QuantumInfo term is referenced in code yet)
+relevance: Prepares PhysProof spectral theory for quantum info frameworks. InformationMassGap connects Yang-Mills gap to entanglement area laws via exponential correlation decay. The actual QuantumInfo import/theorem is future work.
 diffRationale: Structures and basic theorems. correlationBound_pos and correlationBound_decreasing fully proved. 0 open sorrys.
 ref: Reed & Simon Vol. I; Petz (2003)
 url: https://en.wikipedia.org/wiki/POVM
@@ -19,12 +19,16 @@ links:
   - Beneduci 2015: Positive operator valued measures and Feller Markov kernels | https://arxiv.org/abs/1510.02655 | paper
   - Heinosaari-Jivulescu-Nechita 2019: Random positive operator valued measures | https://arxiv.org/abs/1902.04751 | paper
 ---
-# PVM-POVM Bridge
+# PVM-POVM Bridge (interface scaffold)
 
-Cross-project exchange module connecting PhysProof spectral measures
-to quantum information measurement theory.
+PhysProof-side scaffold for a future cross-project exchange with the
+Lean-QuantumInfo library. **Honesty note (s647 audit):** despite the
+historical "bridge" name, this file imports and references NOTHING from
+QuantumInfo — the structures below are shaped to match QuantumInfo's
+POVM interface, but no theorem relating them to a QuantumInfo type
+exists yet. The lakefile dependency makes that future import possible.
 
-## Bridge Points
+## Bridge Points (intended)
 
 1. **PVM to POVM:** Projection-valued measures as special case of POVMs
    where all operators are orthogonal projections
@@ -38,10 +42,12 @@ to quantum information measurement theory.
 -/
 
 /-
-  # PhysProof-QuantumInfo Bridge
+  # PhysProof-QuantumInfo Bridge (interface scaffold)
 
-  This module provides interoperability between PhysProof's physics formalization
-  and the Lean-QuantumInfo library's quantum information theory.
+  This module is a PhysProof-side SCAFFOLD toward interoperability with
+  the Lean-QuantumInfo library's quantum information theory. As of the
+  s647 audit it does not yet import or reference any QuantumInfo type;
+  the lists below describe the intended exchange, not implemented glue.
 
   ## What PhysProof Provides (Unique)
   - Unbounded operator spectral theory (no other proof assistant has this)
@@ -56,7 +62,7 @@ to quantum information measurement theory.
   - POVM measurements (finite-dimensional)
   - Quantum state spaces (MState)
 
-  ## Bridge Points
+  ## Bridge Points (intended — none implemented in code yet)
   1. PhysProof's PVM → QuantumInfo's POVM (projection-valued is special case)
   2. PhysProof's spectral measure → QuantumInfo's quantum measurement
   3. PhysProof's Fock space creation/annihilation → QuantumInfo's channel formalism
@@ -64,22 +70,26 @@ to quantum information measurement theory.
 -/
 
 /- NARRATIVE
-This file is the interoperability surface between PhysProof's unbounded-operator
-spectral theory and the Lean-QuantumInfo library's finite-dimensional quantum
-information calculus. PhysProof owns infrastructure that no other proof
-assistant currently has -- a full projection-valued measure theory, Wightman
-axioms, functional calculus for unbounded self-adjoint operators, and a
-first-class mass gap definition -- while QuantumInfo brings CPTP maps, von
-Neumann and relative entropies, POVM measurements, and quantum channels. The
-bridge exposes two structures: a reduction from PVMs to POVMs that identifies
-orthogonal projections as the "sharp measurement" limit of positive operators,
-and an InformationMassGap object that turns a Yang-Mills mass gap Delta into an
-exponential upper bound on connected correlators -- the formal analogue of the
-physics folklore that a gap implies an area law for entanglement entropy, in
-the sense of Hastings 2007 and the Brandao-Horodecki decay-of-correlations
-theorem. Both correlationBound_pos and correlationBound_decreasing are
-fully proved, making this one of the few 0-sorry cross-project bridges that
-lets quantum-information-theoretic tools act on the Clay-class mass gap target.
+This file is a PhysProof-side interface scaffold toward the Lean-QuantumInfo
+library's finite-dimensional quantum information calculus -- honestly: as of
+the s647 audit it imports and references nothing from QuantumInfo, so the
+"bridge" exists as shaped types and intent, not as implemented glue. PhysProof
+owns infrastructure that no other proof assistant currently has -- a full
+projection-valued measure theory, Wightman axioms, functional calculus for
+unbounded self-adjoint operators, and a first-class mass gap definition --
+while QuantumInfo brings CPTP maps, von Neumann and relative entropies, POVM
+measurements, and quantum channels; the lakefile already declares the
+dependency for the future import. The scaffold exposes two in-house
+structures: PVMFiniteOutcome, a finite-outcome PVM shaped to match
+QuantumInfo's POVM interface (projections as the "sharp measurement" limit of
+positive operators), and an InformationMassGap object that turns a Yang-Mills
+mass gap Delta into an exponential upper bound on connected correlators --
+the formal analogue of the physics folklore that a gap implies an area law
+for entanglement entropy, in the sense of Hastings 2007 and the
+Brandao-Horodecki decay-of-correlations theorem. Both correlationBound_pos
+and correlationBound_decreasing are fully proved and the file carries zero
+sorrys; the first genuine cross-project theorem (PVMFiniteOutcome → a
+QuantumInfo POVM term) is the named next step.
 -/
 
 /- REFERENCES
@@ -115,7 +125,9 @@ PAPER: Calabrese & Cardy, "Entanglement entropy and quantum field theory", J. St
 
 
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
--- Note: QuantumInfo imports are available through lakefile dependency
+-- Note: the lakefile declares the QuantumInfo dependency, but this file
+-- deliberately does NOT import it yet — no QuantumInfo type is referenced
+-- in code (s647 audit; see the scaffold disclaimer in the module header).
 
 namespace PhysProof.Bridge
 
@@ -125,13 +137,16 @@ A projection-valued measure (PVM) on a finite-dimensional Hilbert space
 can be viewed as a special case of a POVM (positive operator-valued measure)
 where all operators are orthogonal projections.
 
-This bridge allows PhysProof's spectral theory to interface with
-QuantumInfo's measurement framework.
+This in-house structure is SHAPED so PhysProof's spectral theory can
+interface with QuantumInfo's measurement framework; the theorem actually
+relating it to a QuantumInfo POVM term does not exist yet (s647 audit).
 -/
 
 /-- A PVM on a finite set of outcomes induces a finitely-additive projection
-    measure. This is the bridge point where PhysProof's spectral measures
-    connect to QuantumInfo's POVM framework.
+    measure. This is the intended bridge point where PhysProof's spectral
+    measures would connect to QuantumInfo's POVM framework — note that no
+    QuantumInfo type is referenced here yet; this is an in-house mirror of
+    that interface (s647 audit).
 
     In QuantumInfo, a POVM is `{E_i}` with `E_i ≥ 0` and `∑ E_i = 1`.
     A PVM satisfies the stronger condition `E_i² = E_i` (projections). -/

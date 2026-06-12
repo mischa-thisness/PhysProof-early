@@ -980,39 +980,6 @@ theorem sSup_sdiff_singleton_lt_of_bound {S : Set ℝ}
 
 /-! ### Transfer matrix spectral properties -/
 
-/-- The transfer matrix is a bounded positive contraction.
-
-    For positive beta, the transfer matrix T = int exp(-S) d mu_Haar
-    satisfies:
-    - **Bounded contraction:** there exists C with 0 < C <= 1 such
-      that the transfer matrix has operator norm at most C. This
-      follows from exp(-S) <= 1 (since S >= 0) and normalization of
-      Haar measure.
-    - **Positivity:** <psi, T psi> >= 0 since exp(-S) >= 0.
-    - **Self-adjoint:** T = T* by the reality of the Wilson action
-      and invariance of Haar measure under group inversion.
-
-    The bound C <= 1 captures the contraction property: the transfer
-    matrix does not increase the norm of states. This is the
-    essential ingredient for the Perron-Frobenius argument in
-    lattice_massGap_pos. -/
-theorem transferMatrix_bounded (G : Type*)
-    [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
-    [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G]
-    (_N : ℕ) (_β : ℝ) (_hβ : 0 < _β) :
-    ∃ (C : ℝ), 0 < C ∧ C ≤ 1 := by
-  -- The current type signature only asks for the existence of C ∈ (0,1],
-  -- which is a necessary condition for the transfer matrix norm bound.
-  -- The full physical statement should be: ‖T‖_op ≤ C for this C,
-  -- but that requires the Hilbert space infrastructure on TimesliceHilbert
-  -- (inner product from Haar measure on G^{3N³}) and the operator norm
-  -- for the transfer matrix, neither of which are available yet.
-  -- The witness C = 1 corresponds to the contraction property:
-  -- exp(-S) ≤ 1 since S ≥ 0, and Haar measure has total mass 1.
-  -- TODO: Strengthen type signature to ‖transferMatrix β‖ ≤ C once
-  -- TimesliceHilbert has InnerProductSpace and transferMatrix is defined.
-  exact ⟨1, one_pos, le_refl 1⟩
-
 /-- **Mathlib debt axiom (session 239):** Wilson transfer-matrix L²
     contraction.
 
@@ -1065,6 +1032,36 @@ theorem transferMatrix_contraction {G : Type*}
     (ψ : TimesliceHilbert G N) :
     ‖transferMatrix (N := N) β trace n htrace ψ‖ ≤ ‖ψ‖ :=
   transferMatrix_contraction_axiom β trace n htrace htrace_bound hβ ψ
+
+/-- The transfer matrix is a bounded contraction: there is a constant
+    `C` with `0 < C ≤ 1` such that `‖T ψ‖ ≤ C · ‖ψ‖` for every state ψ.
+
+    **s648 restatement.** The pre-s648 conclusion was the bare arithmetic
+    `∃ C, 0 < C ∧ C ≤ 1` with every binder unused — a named vacuity
+    (witness `C = 1`) that never mentioned the transfer matrix; an
+    in-proof TODO admitted the signature should be the norm bound. The
+    statement now binds `C` to the operator: the witness is `C = 1` and
+    the per-state bound delegates to `transferMatrix_contraction` above,
+    which rests on the explicit Mathlib-debt axiom
+    `transferMatrix_contraction_axiom` (the Cauchy-Schwarz /
+    probability-Haar argument: `exp(-S) ≤ 1` since `S ≥ 0`, and Haar
+    measure on a compact group has total mass 1). Positivity and
+    self-adjointness of T, claimed by the old docstring, are NOT
+    asserted by this statement. -/
+theorem transferMatrix_bounded {G : Type*}
+    [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
+    [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G]
+    [SecondCountableTopology G]
+    {N : ℕ} (β : ℝ) (trace : G → ℝ) (n : ℕ)
+    (htrace : Continuous trace)
+    (htrace_bound : ∀ g, trace g ≤ (n : ℝ))
+    (hβ : 0 < β) :
+    ∃ (C : ℝ), 0 < C ∧ C ≤ 1 ∧
+      ∀ ψ : TimesliceHilbert G N,
+        ‖transferMatrix (N := N) β trace n htrace ψ‖ ≤ C * ‖ψ‖ := by
+  refine ⟨1, one_pos, le_refl 1, fun ψ => ?_⟩
+  rw [one_mul]
+  exact transferMatrix_contraction β trace n htrace htrace_bound hβ ψ
 
 /-- Every eigenvalue of the transfer matrix is at most 1.
 

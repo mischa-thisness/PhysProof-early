@@ -1,6 +1,11 @@
 #!/usr/bin/env node
 /**
- * PreToolUse hook: blocks Agent tool calls until .briefing-ingested exists.
+ * PreToolUse hook: blocks subagent (Task/Agent) tool calls until
+ * .briefing-ingested exists. Registered in .claude/settings.json under
+ * PreToolUse with matcher "Task|Agent" — the subagent dispatch tool is
+ * named "Task" in current Claude Code ("Agent" in older versions).
+ * (Audit 2026-06: this was previously wired under SessionStart, where the
+ * input JSON carries no tool_name, so the gate was a silent no-op.)
  *
  * After `make session`, Claude must fully ingest the session briefing before
  * launching any agents. This hook enforces that by checking for a flag file.
@@ -8,8 +13,9 @@
  * The flag file is created by `scripts/mark-briefing-ingested.sh` which Claude
  * must call after confirming full briefing ingestion.
  *
- * Also blocks if emit-stats hasn't been called (checks .emit-stats-done flag,
- * which is auto-created by emit-stats.sh — no manual step needed).
+ * Also blocks if usage stats haven't been emitted (checks .emit-stats-done
+ * flag, which is auto-created by `scripts/emit.sh --stats` — no manual step
+ * needed).
  */
 
 const fs = require('fs');
@@ -24,8 +30,9 @@ process.stdin.on('end', () => {
     const data = JSON.parse(input);
     const toolName = data.tool_name || '';
 
-    // Only gate Agent tool calls
-    if (toolName !== 'Agent') {
+    // Only gate subagent dispatch calls ("Task" in current Claude Code,
+    // "Agent" in older versions)
+    if (toolName !== 'Task' && toolName !== 'Agent') {
       // Allow all other tools
       console.log(JSON.stringify({ decision: "approve" }));
       return;
@@ -49,13 +56,13 @@ process.stdin.on('end', () => {
       return;
     }
 
-    // Check if emit-stats was called (flag auto-created by emit-stats.sh)
+    // Check if stats were emitted (flag auto-created by emit.sh --stats)
     if (!fs.existsSync(statsFlag)) {
       console.log(JSON.stringify({
         decision: "block",
         reason: "BLOCKED: You must emit usage stats before launching agents.\n" +
-          "Run: ./scripts/emit-stats.sh\n" +
-          "(Flag .emit-stats-done is created automatically by emit-stats.sh)"
+          "Run: bash scripts/emit.sh --stats\n" +
+          "(Flag .emit-stats-done is created automatically by emit.sh --stats)"
       }));
       return;
     }

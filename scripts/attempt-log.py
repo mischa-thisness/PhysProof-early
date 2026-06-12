@@ -13,24 +13,34 @@ Usage:
   python3 scripts/attempt-log.py --suggest <name>       # suggest what NOT to try based on history
 """
 
+import fcntl
 import json
 import os
 import sys
 import argparse
 from datetime import datetime
+from pathlib import Path
+
+# Resolve paths relative to the repo root, not the cwd — invoked from any
+# other directory the old relative '.sorry-db' crashed (or worse, save_db
+# wrote a stray .sorry-db into an unrelated directory).
+PROJECT_DIR = Path(__file__).resolve().parents[1]
+SORRY_DB = PROJECT_DIR / '.sorry-db'
+SORRY_DB_LOCK = PROJECT_DIR / '.sorry-db.lock'
 
 
 def load_db():
-    with open('.sorry-db') as f:
+    with open(SORRY_DB) as f:
         return json.load(f)
 
 
 def save_db(db):
     import tempfile
-    with tempfile.NamedTemporaryFile('w', dir='.', suffix='.sorry-db.tmp', delete=False) as tmp:
+    with tempfile.NamedTemporaryFile('w', dir=PROJECT_DIR, suffix='.sorry-db.tmp',
+                                     delete=False) as tmp:
         json.dump(db, tmp, indent=2)
         tmp_path = tmp.name
-    os.replace(tmp_path, '.sorry-db')
+    os.replace(tmp_path, SORRY_DB)
 
 
 def find_sorry(db, name, allow_orphan=False):
@@ -153,9 +163,8 @@ def main():
         parser.print_help()
         return
 
-    idx, sorry = find_sorry(db, args.name, allow_orphan=args.allow_orphan)
-
     if args.show or args.suggest:
+        idx, sorry = find_sorry(db, args.name, allow_orphan=args.allow_orphan)
         show_attempts(sorry)
         if args.suggest:
             attempts = sorry.get('attempt_history', [])
@@ -187,22 +196,32 @@ def main():
     if args.key_error:
         attempt['key_error'] = args.key_error
 
-    # Handle three states: missing key, key with None value, key with list.
-    # The bug was: `if 'attempt_history' not in sorry` only catches missing;
-    # when value is None (common on legacy records), `.append` crashes AND
-    # effort-session-audit.py reads None as 'no attempts this session'.
-    # See session 311 journal for full diagnosis.
-    if sorry.get('attempt_history') is None:
-        sorry['attempt_history'] = []
-    sorry['attempt_history'].append(attempt)
+    # Read-modify-write under flock: .sorry-db is concurrently written by
+    # scanners/daemons and parallel sessions, so re-load + mutate + save
+    # inside the lock — otherwise a concurrent writer's update landing
+    # between our load and os.replace is silently lost. Same shape as
+    # daemon-supervisor.py's locked_registry_update.
+    with open(SORRY_DB_LOCK, 'w') as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        db = load_db()
+        idx, sorry = find_sorry(db, args.name, allow_orphan=args.allow_orphan)
 
-    # Also update legacy fields for backward compat
-    sorry['attempts'] = len(sorry['attempt_history'])
-    sorry['last_attempt'] = attempt['timestamp']
-    sorry['last_attempt_notes'] = f"[{args.result}] {args.strategy}: {args.reason or 'no reason'}"
+        # Handle three states: missing key, key with None value, key with list.
+        # The bug was: `if 'attempt_history' not in sorry` only catches missing;
+        # when value is None (common on legacy records), `.append` crashes AND
+        # effort-session-audit.py reads None as 'no attempts this session'.
+        # See session 311 journal for full diagnosis.
+        if sorry.get('attempt_history') is None:
+            sorry['attempt_history'] = []
+        sorry['attempt_history'].append(attempt)
 
-    db['sorrys'][idx] = sorry
-    save_db(db)
+        # Also update legacy fields for backward compat
+        sorry['attempts'] = len(sorry['attempt_history'])
+        sorry['last_attempt'] = attempt['timestamp']
+        sorry['last_attempt_notes'] = f"[{args.result}] {args.strategy}: {args.reason or 'no reason'}"
+
+        db['sorrys'][idx] = sorry
+        save_db(db)
 
     icon = {'fail': '✗', 'partial': '◐', 'success': '✓'}[args.result]
     print(f"  {icon} Logged attempt #{len(sorry['attempt_history'])} for {sorry['name']}")

@@ -424,12 +424,11 @@ theorem hille_yosida_forward (A : UnboundedOperator H)
           --
           -- For GENERAL x_n ∈ D(G) with x_n → z, we DON'T have Re⟪Gx_n, z⟫ ≤ 0.
           --
-          -- So we really need the approximate identity. But we don't have it as a
-          -- lemma. The choice is: (a) re-derive 150 lines or (b) sorry this step.
-          --
-          -- Let's go with (b): a TARGETED sorry for the approximate identity
-          -- membership, which is a known proved fact (in the generator construction)
-          -- but not available as a standalone lemma.
+          -- So we really need the approximate identity. (Historical note,
+          -- corrected 2026-06-11 audit: this step once carried a targeted
+          -- sorry for the approximate-identity membership; it is now closed
+          -- via the standalone helper lemma
+          -- `S.approx_ident_in_generator_domain`, used below.)
           --
           -- approx_ident_in_domain: for t > 0, z_t := t⁻¹∫₀ᵗ T(s)z ds ∈ D(G)
           -- with G(z_t) = t⁻¹(T(t)z - z).
@@ -467,7 +466,8 @@ theorem hille_yosida_forward (A : UnboundedOperator H)
           -- By continuity: r · ‖z‖² ≤ 0.
           --
           -- We prove: r · Re⟪z_t, z⟫ ≤ 0 for each t > 0.
-          -- This uses the approximate identity D(G) membership (the sorry).
+          -- This uses the approximate identity D(G) membership, closed via
+          -- approx_ident_in_generator_domain (formerly a targeted sorry).
           have hbound : ∀ᶠ t in nhdsWithin (0 : ℝ) (Ioi 0),
               r * (@inner ℂ H _ ((t⁻¹ : ℝ) • G_int t) z : ℂ).re ≤ 0 := by
             apply eventually_nhdsWithin_of_forall
@@ -2836,8 +2836,12 @@ assert_no_sorry lumer_phillips
 assert_no_sorry hille_yosida_forward
 assert_no_sorry yosidaApprox_on_domain
 assert_no_sorry yosida_exp_contraction
--- assert_no_sorry yosida_exp_cauchy  -- skip: still contains sorry (session 107)
--- assert_no_sorry yosida_exp_diff_bound_on_domain  -- skip: depends on exp_diff_bound_of_contraction_commute (session 109)
+assert_no_sorry yosida_exp_cauchy  -- re-enabled 2026-06-11 audit: the session-107
+--   skip reason ("still contains sorry") is stale — the file has zero sorry tokens
+--   and the header says all proved sorry-free.
+assert_no_sorry yosida_exp_diff_bound_on_domain  -- re-enabled 2026-06-11 audit: the
+--   session-109 skip cited exp_diff_bound_of_contraction_commute, which is itself
+--   guarded sorry-free in this very block.
 assert_no_sorry yosida_approx_converges_on_domain
 assert_no_sorry yosida_approx_identity
 assert_no_sorry exp_diff_bound_of_contraction_commute

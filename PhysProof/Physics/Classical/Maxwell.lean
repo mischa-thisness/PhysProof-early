@@ -38,15 +38,17 @@ F_{mu nu} = d_mu A_nu - d_nu A_mu (the standard electromagnetic tensor).
 - `ElectromagneticPotential` : smooth R-valued 1-form A_mu on R^4
 - `electromagneticTensor`    : F_{mu nu} = d_mu A_nu - d_nu A_mu
 - `maxwellAction`            : S[A] = -(1/4) integral F^{mu nu} F_{mu nu}
-- `isMaxwellSolution`        : d^mu F_{mu nu} = J_nu (Maxwell's equations)
+- `isMaxwellSolution`        : d^mu F_{nu mu} = J_nu (Maxwell's equations,
+  metric contraction explicit; see the definition's docstring for conventions)
 - `maxwellBianchi`           : d_{[mu} F_{nu rho]} = 0 (Bianchi / homogeneous Maxwell)
 - `isU1YangMills`            : Maxwell is U(1) Yang-Mills (isomorphism)
 
 ## Sorry status
 
-All proofs are `sorry`-filled except `maxwellBianchi` (fully proven via
-Schwarz symmetry of mixed partials) and `maxwell_gauge_invariance` (fully
-proven via Schwarz symmetry and linearity of fderiv).
+Fully proved — no `sorry` anywhere in this file. All five major
+declarations (`maxwellAction`, `maxwellAction_eq_yangMills`,
+`maxwellBianchi`, `maxwell_3plus1`, `maxwell_gauge_invariance`) are
+locked by `assert_no_sorry` regression guards at the end of the file.
 
 ## Connection to Yang-Mills
 
@@ -273,20 +275,39 @@ def FourCurrent :=
   (Fin 4 → ℝ) → (Fin 4 → ℝ)
 
 /-- A gauge potential A solves Maxwell's equations with source J if the
-covariant divergence of the field strength equals the current:
-d^mu F_{mu nu} = J_nu for all spacetime points x and Lorentz indices nu.
+covariant divergence of the field strength equals the (index-lowered)
+current: `∂^μ F_{νμ} = J_ν`, written out with the metric contraction
+explicit as `∑_{μ,α} η^{μα} ∂_μ F_{να} = ∑_β η_{νβ} J^β`, for all
+spacetime points x and Lorentz indices ν.
 
 This is the Lorentz-covariant form of Maxwell's equations, combining
-Gauss's law (nu = 0) and the Ampere-Maxwell law (nu = 1,2,3) into
-a single equation. The sum over mu raises the first index using the
-Minkowski metric.
+Gauss's law (ν = 0) and the Ampère-Maxwell law (ν = 1,2,3) into a
+single equation; see `maxwell_3plus1` for the split.
 
-Reference: Jackson, Classical Electrodynamics, Ch. 6. -/
+**Conventions.** The metric is `η = diag(−1,+1,+1,+1)` (`minkowskiMetric`,
+its own inverse); the field tensor carries two lower indices with
+`F_{i0} = E_i` and `F_{23} = B_1` (cyclic); the current `J` carries plain
+*contravariant* components `J^μ = (ρ, J¹, J², J³)`, so the right-hand
+side lowers the index: `J_ν = η_{νβ} J^β = (−ρ, J¹, J², J³)`. In the
+(−,+,+,+) signature this equation is `∂^a F_{ba} = j_b`, equivalently
+Wald's `∂^a F_{ab} = −j_b` (General Relativity, eq. 4.3.12), in
+Heaviside-Lorentz units with c = 1.
+
+The metric factor is load-bearing: it flips the time term relative to
+the space terms, which is what makes the equation hyperbolic (wave
+propagation) rather than elliptic. A previous version of this
+definition (corrected in the s647 audit) summed plain lower-index
+derivatives with no metric contraction — the Euclidean analogue of
+Maxwell's equations, not Maxwell.
+
+Reference: Jackson, Classical Electrodynamics, Ch. 6; Wald, General
+Relativity, §4.3. -/
 def isMaxwellSolution (A : ElectromagneticPotential)
     (J : FourCurrent) : Prop :=
   ∀ x : Fin 4 → ℝ, ∀ ν : Fin 4,
-    ∑ μ : Fin 4, fderiv ℝ (fun y => electromagneticTensor A y μ ν) x (Pi.single μ 1) =
-    J x ν
+    ∑ μ : Fin 4, ∑ α : Fin 4, minkowskiMetric μ α *
+      fderiv ℝ (fun y => electromagneticTensor A y ν α) x (Pi.single μ 1) =
+    ∑ β : Fin 4, minkowskiMetric ν β * J x β
 
 /-- The homogeneous Maxwell equations (Bianchi identity):
     ∂_μ F_νρ + ∂_ν F_ρμ + ∂_ρ F_μν = 0.
@@ -371,34 +392,43 @@ noncomputable def magneticField (A : ElectromagneticPotential)
     | _ => electromagneticTensor A x 1 2
 
 /-- Gauss's law: ∇·E = ρ.  The divergence of the electric field equals the
-    charge density J₀.  Written in components:
-      ∑_{i : Fin 3} ∂_{i+1} E_i(x) = J₀(x).
+    charge density ρ = J⁰.  Written in components:
+      ∑_{i : Fin 3} ∂_{i+1} E_i(x) = J⁰(x).
     This is the ν = 0 (time) component of the covariant Maxwell equation
-    ∂_μ F^{μν} = J^ν after 3+1 decomposition. -/
+    `∂^μ F_{νμ} = J_ν` after 3+1 decomposition (both sides of that
+    component carry a factor η₀₀ = −1, which cancels). -/
 def gaussLaw (A : ElectromagneticPotential) (J : FourCurrent)
     (x : Fin 4 → ℝ) : Prop :=
   ∑ i : Fin 3, fderiv ℝ (fun y => electricField A y i) x
     (Pi.single (Fin.succ i) 1) = J x 0
 
-/-- Ampère-Maxwell law: ∑_μ ∂_μ F_{μ,k+1} = J_{k+1} for each spatial
-    component k : Fin 3.  This encodes the three components of
-    ∇×B − ∂E/∂t = J (the spatial part of the covariant Maxwell equation).
+/-- Ampère-Maxwell law: (∇×B)_k − ∂_t E_k = J^k for each spatial
+    component k : Fin 3 (the spatial part of the covariant Maxwell
+    equation `∂^μ F_{νμ} = J_ν` at ν = k+1, where η_{(k+1)(k+1)} = +1).
 
-    The μ = 0 term gives −∂_t E_k (since F_{0,k+1} = −E_k),
-    and the spatial sum gives (∇×B)_k. -/
+    In components of the lower-index field tensor:
+      ∑_{i : Fin 3} ∂_{i+1} F_{k+1,i+1} − ∂_0 F_{k+1,0} = J^{k+1}.
+    The spatial sum is (∇×B)_k — e.g. for k+1 = 1 it is
+    ∂_2 F_{12} + ∂_3 F_{13} = ∂_2 B_3 − ∂_3 B_2 — and F_{k+1,0} = E_k,
+    so the subtracted time term is ∂_t E_k. -/
 def ampereLaw (A : ElectromagneticPotential) (J : FourCurrent)
     (x : Fin 4 → ℝ) (k : Fin 3) : Prop :=
-  ∑ μ : Fin 4, fderiv ℝ (fun y => electromagneticTensor A y μ (Fin.succ k)) x
-    (Pi.single μ 1) = J x (Fin.succ k)
+  (∑ i : Fin 3, fderiv ℝ
+      (fun y => electromagneticTensor A y (Fin.succ k) (Fin.succ i)) x
+      (Pi.single (Fin.succ i) 1)) -
+    fderiv ℝ (fun y => electromagneticTensor A y (Fin.succ k) 0) x
+      (Pi.single 0 1) =
+  J x (Fin.succ k)
 
 /-- **3+1 decomposition of Maxwell's equations.**
 
-    The covariant Maxwell equation ∂_μ F_{μν} = J_ν (summed over μ) is
-    equivalent to the conjunction of:
+    The covariant Maxwell equation ∂^μ F_{νμ} = J_ν (metric contraction
+    over μ, current index lowered) is equivalent to the conjunction of:
     1. **Gauss's law** (ν = 0): ∇·E = ρ, i.e.,
-       ∑_{i : Fin 3} ∂_{i+1} E_i = J₀.
+       ∑_{i : Fin 3} ∂_{i+1} E_i = J⁰.
     2. **Ampère-Maxwell law** (ν = k+1 for each k : Fin 3): the spatial
-       components ∑_μ ∂_μ F_{μ, k+1} = J_{k+1}, encoding ∇×B − ∂E/∂t = J.
+       components ∑_i ∂_{i+1} F_{k+1,i+1} − ∂_0 F_{k+1,0} = J^{k+1},
+       encoding ∇×B − ∂E/∂t = J.
 
     This is the standard 3+1 split where the single Lorentz-covariant equation
     splits into one scalar equation (Gauss) and one 3-vector equation (Ampère-Maxwell).
@@ -410,39 +440,80 @@ def ampereLaw (A : ElectromagneticPotential) (J : FourCurrent)
 theorem maxwell_3plus1 (A : ElectromagneticPotential) (J : FourCurrent) :
     isMaxwellSolution A J ↔
       (∀ x, gaussLaw A J x) ∧ (∀ x, ∀ k : Fin 3, ampereLaw A J x k) := by
-  -- The key observation: F_{0,0} = 0 (antisymmetry), so the μ=0 term
-  -- in the Fin 4 sum vanishes when ν = 0, recovering Gauss's law.
-  -- For ν = k+1, the full sum is exactly the Ampère-Maxwell law.
-  -- Key fact: F_{0,0}(y) = 0 for all y (antisymmetry of electromagnetic tensor)
+  -- Key facts. (1) F_{0,0}(y) = 0 (antisymmetry), so its derivative is 0.
   have hF00 : (fun y => electromagneticTensor A y 0 0) = 0 := by
     ext y; simp [electromagneticTensor, sub_self]
-  -- Consequence: ∂_0 F_{0,0} = 0 (derivative of zero function)
   have hderiv_F00 : ∀ x v,
       fderiv ℝ (fun y => electromagneticTensor A y 0 0) x v = 0 := by
     intro x v; rw [hF00]; simp
+  -- (2) Antisymmetry F_{0b} = −F_{b0}, at the level of directional derivatives.
+  have hanti0 : ∀ (b : Fin 4) (x v : Fin 4 → ℝ),
+      fderiv ℝ (fun y => electromagneticTensor A y 0 b) x v =
+      -fderiv ℝ (fun y => electromagneticTensor A y b 0) x v := by
+    intro b x v
+    have hfun : (fun y => electromagneticTensor A y 0 b) =
+        (fun y => -electromagneticTensor A y b 0) := by
+      funext y
+      simp only [electromagneticTensor]
+      ring
+    rw [hfun]
+    -- `fderiv_fun_neg` and `ContinuousLinearMap.neg_apply` are simp lemmas
+    simp
+  -- (3) The Minkowski metric is diagonal: contraction against it collapses
+  -- to the single diagonal term.
+  have hcontract : ∀ (g : Fin 4 → ℝ) (μ : Fin 4),
+      ∑ α : Fin 4, minkowskiMetric μ α * g α = minkowskiMetric μ μ * g μ := by
+    intro g μ
+    refine Finset.sum_eq_single μ (fun β _ hβ => ?_)
+      (fun h => absurd (Finset.mem_univ μ) h)
+    have hzero : minkowskiMetric μ β = 0 := by
+      simp only [minkowskiMetric]
+      exact Matrix.diagonal_apply_ne _ (Ne.symm hβ)
+    rw [hzero, zero_mul]
+  -- (4) The diagonal metric values.
+  have h00 : minkowskiMetric 0 0 = -1 := minkowskiMetric_signature.1
+  have hii : ∀ i : Fin 3, minkowskiMetric i.succ i.succ = 1 :=
+    minkowskiMetric_signature.2
   constructor
   · -- Forward: isMaxwellSolution → Gauss ∧ Ampère
     intro hMax
-    exact ⟨fun x => by
-      -- Gauss's law: the ν = 0 component of isMaxwellSolution
-      unfold gaussLaw electricField
+    refine ⟨fun x => ?_, fun x k => ?_⟩
+    · -- Gauss's law: the ν = 0 component of isMaxwellSolution.
       have h0 := hMax x 0
-      -- Split the Fin 4 sum: μ=0 term + sum over Fin 3
+      simp only [hcontract] at h0
       rw [Fin.sum_univ_succ] at h0
-      -- The μ=0 term involves F_{0,0} whose derivative is 0
-      rwa [hderiv_F00, zero_add] at h0,
-    fun x k => hMax x (Fin.succ k)⟩
+      rw [hderiv_F00] at h0
+      simp only [h00, hii, one_mul, mul_zero, zero_add, neg_one_mul] at h0
+      simp only [hanti0] at h0
+      rw [Finset.sum_neg_distrib] at h0
+      unfold gaussLaw electricField
+      linarith
+    · -- Ampère-Maxwell: the ν = k+1 component of isMaxwellSolution.
+      have hk := hMax x (Fin.succ k)
+      simp only [hcontract] at hk
+      rw [Fin.sum_univ_succ] at hk
+      simp only [h00, hii, one_mul, neg_one_mul] at hk
+      unfold ampereLaw
+      linarith
   · -- Backward: Gauss ∧ Ampère → isMaxwellSolution
     intro ⟨hGauss, hAmpere⟩ x ν
+    simp only [hcontract]
+    rw [Fin.sum_univ_succ]
     -- Decompose ν : Fin 4 into 0 or succ k
     refine Fin.cases ?_ (fun k => ?_) ν
-    · -- ν = 0: reconstruct from Gauss's law
+    · -- ν = 0: reconstruct from Gauss's law.
       have hG := hGauss x
       unfold gaussLaw electricField at hG
-      rw [Fin.sum_univ_succ, hderiv_F00, zero_add]
-      exact hG
-    · -- ν = Fin.succ k: directly from Ampère-Maxwell
-      exact hAmpere x k
+      rw [hderiv_F00]
+      simp only [h00, hii, one_mul, mul_zero, zero_add, neg_one_mul]
+      simp only [hanti0]
+      rw [Finset.sum_neg_distrib]
+      linarith
+    · -- ν = Fin.succ k: directly from the Ampère-Maxwell law.
+      have hA' := hAmpere x k
+      unfold ampereLaw at hA'
+      simp only [h00, hii, one_mul, neg_one_mul]
+      linarith
 
 /-- Gauge invariance of Maxwell theory: A_μ → A_μ + ∂_μ χ leaves F_μν unchanged. -/
 theorem maxwell_gauge_invariance (A : ElectromagneticPotential)

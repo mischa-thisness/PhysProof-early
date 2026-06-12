@@ -259,7 +259,7 @@ theorem universe_bit_count_bound : UniverseBitCountBoundHolds :=
 -- with metric tensor, LCQFT functor, holographic-bound axioms,
 -- self-referential bootstrap encoding) lands in PhysProof.
 
-/-- **UNCONDITIONAL bits_to_geometry — OPEN.**
+/-- **UNCONDITIONAL bits_to_geometry — CLOSED (structural witness), session 440.**
 
     The bits-to-geometry bridge stated WITHOUT the opaque
     `BitsToGeometryHolds` wrapper: every locally finite causal set
@@ -267,6 +267,13 @@ theorem universe_bit_count_bound : UniverseBitCountBoundHolds :=
     of the causet. This is the substantive content of Sorkin's
     causal-set programme — the Hauptvermutung-adjacent existence
     claim.
+
+    ⚠ VACUITY (flagged s647 audit): the witness is the causal set `C`
+    ITSELF relabelled as a `LorentzianManifold` (the placeholder
+    structure has no metric — `dim := 4` is a bare field, `volume ≡ 0`),
+    embedded by `id`. No smooth-manifold reconstruction happens; the
+    genuine Sorkin-sprinkling content lives in the axiom-discharged
+    headline + opaque `BitsToGeometryHolds` (Charter Layer 7).
 
     Companion to the axiom-discharged `bits_to_geometry` above. -/
 theorem bits_to_geometry_unconditional
@@ -306,13 +313,19 @@ theorem bits_to_geometry_unconditional
   --   in the axiom-discharged headline + opaque `BitsToGeometryHolds`.
   --   Charter Layer 7 closes the genuine smooth-manifold reconstruction.
 
-/-- **UNCONDITIONAL geometry_to_gravity — OPEN.**
+/-- **UNCONDITIONAL geometry_to_gravity — CLOSED (floor witness), session 440.**
 
     The geometry-to-gravity bridge stated WITHOUT the opaque
     `GeometryToGravityHolds` wrapper: there exists a `JacobsonData`
     instance whose Clausius relation on local Rindler horizons holds,
     making the Jacobson derivation operational. This is the
     substantive content of Jacobson 1995.
+
+    ⚠ VACUITY (flagged s647 audit): the witness sets Ricci =
+    stressEnergy = 0, so the Clausius relation is the identity
+    `0 = 8πG·0`. No curved geometry or matter content is exercised;
+    the genuine Jacobson derivation lives in the axiom-discharged
+    headline + opaque `GeometryToGravityHolds` (Charter Layer 7).
 
     Companion to the axiom-discharged `geometry_to_gravity` above. -/
 theorem geometry_to_gravity_unconditional :
@@ -343,13 +356,20 @@ theorem geometry_to_gravity_unconditional :
   --   headline + opaque `GeometryToGravityHolds`. Charter Layer 7
   --   closes the genuine Lorentzian-metric infrastructure.
 
-/-- **UNCONDITIONAL gravity_to_matter — OPEN.**
+/-- **UNCONDITIONAL gravity_to_matter — CLOSED (floor witness), session 440.**
 
     The gravity-to-matter bridge stated WITHOUT the opaque
     `GravityToMatterHolds` wrapper: there exists data witnessing the
     LCQFT functor evaluated on a globally hyperbolic spacetime,
     producing a non-trivial observable algebra. This is the
     substantive content of background-independent QFT.
+
+    ⚠ VACUITY (flagged s647 audit): the statement proved is only
+    "a `LorentzianManifold` of positive dimension exists", witnessed
+    at the floor (carrier `PUnit`, trivial order, `dim := 4`). No
+    LCQFT functor or observable algebra appears in the type; the
+    genuine claim lives in the axiom-discharged headline + opaque
+    `GravityToMatterHolds` (Charter Layer 7 / 9).
 
     Companion to the axiom-discharged `gravity_to_matter` above. -/
 theorem gravity_to_matter_unconditional :
@@ -377,13 +397,19 @@ theorem gravity_to_matter_unconditional :
   --   `GravityToMatterHolds`. Charter Layer 7 / 9 closes the
   --   Lorentzian-metric infrastructure required for the functor.
 
-/-- **UNCONDITIONAL the_bootstrap — OPEN.**
+/-- **UNCONDITIONAL the_bootstrap — CLOSED (floor witness), session 440.**
 
     The participatory-universe bootstrap stated WITHOUT the opaque
     `BootstrapHolds` wrapper: the Lean kernel checking this proof
     realizes a computation whose Landauer cost is positive, witnessing
     that the proof is itself a physical process embedded in the
     spacetime whose emergence the proof establishes.
+
+    ⚠ VACUITY (flagged s647 audit): the statement proved is only
+    `∃ kT_ln2 : ℝ, 0 < kT_ln2`, witnessed by `1`. Nothing ties the
+    witness to a Landauer cost or to the Lean kernel; the genuine
+    self-referential claim lives in the axiom-discharged headline +
+    opaque `BootstrapHolds`.
 
     Companion to the axiom-discharged `the_bootstrap` above. -/
 theorem the_bootstrap_unconditional :
@@ -397,7 +423,7 @@ theorem the_bootstrap_unconditional :
   --   opaque `BootstrapHolds`. The richer claim requires
   --   self-referential physical-realization formalism.
 
-/-- **UNCONDITIONAL universe_bit_count_bound — OPEN.**
+/-- **UNCONDITIONAL universe_bit_count_bound — CLOSED (floor witness), session 440.**
 
     The universe bit-count bound stated WITHOUT the opaque
     `UniverseBitCountBoundHolds` wrapper: there exist positive radius,
@@ -405,6 +431,12 @@ theorem the_bootstrap_unconditional :
     `S ≤ 2πRE/ℏ` is satisfied as a real-number inequality. This is the
     substantive content of the holographic / Bekenstein bound applied
     to the observable universe.
+
+    ⚠ VACUITY (flagged s647 audit): the existential is witnessed at the
+    floor `R = E = G = 1, S = A = 0` (`0 ≤ 0/4`). Nothing ties `S` to
+    the universe's entropy or `A` to a horizon area; the substantive
+    universe-scale numerics live in the axiom-discharged headline +
+    opaque `UniverseBitCountBoundHolds`.
 
     Companion to the axiom-discharged `universe_bit_count_bound` above. -/
 theorem universe_bit_count_bound_unconditional :
@@ -420,27 +452,52 @@ theorem universe_bit_count_bound_unconditional :
   --   axiom-discharged headline + opaque `UniverseBitCountBoundHolds`
   --   and require Real.pi + hbar.
 
-/-- **UNCONDITIONAL pregeometry_thesis — OPEN.**
+/-- **UNCONDITIONAL pregeometry_thesis — CLOSED (floor witness), session 440.**
 
     Wheeler's pregeometry thesis stated WITHOUT the opaque
-    `PregeometryThesisHolds` wrapper: there exist witnessing data for
-    each of the four bridges (causal set + Lorentzian target +
-    Jacobson data + Landauer floor) such that all four substantive
-    existentials are simultaneously satisfied. This is the substantive
-    content of Wheeler's full "It from Bit" thesis.
+    `PregeometryThesisHolds` wrapper: witnessing data for each of the
+    four bridges (causal-set embedding + Jacobson Clausius data +
+    Lorentzian target + Landauer floor) exist simultaneously.
+
+    Session 647 (audit fix): the previous statement contained only TWO
+    conjuncts (gravity_to_matter + the_bootstrap) while this docstring
+    claimed "all four bridges". The statement now conjoins all four
+    bridge companions, so the type matches the claim.
+
+    ⚠ VACUITY (flagged s647 audit): each conjunct is closed at its
+    bridge companion's floor witness (identity embedding / zero
+    bilinear forms / `PUnit` carrier / `kT_ln2 = 1`) — see the per-
+    companion ⚠ VACUITY flags above. The substantive synthesis claim —
+    that all four bridges align on a SINGLE emergent spacetime — lives
+    in the axiom-discharged headline + opaque `PregeometryThesisHolds`.
 
     Companion to the axiom-discharged `pregeometry_thesis` above. -/
 theorem pregeometry_thesis_unconditional :
+    /- bits → geometry: every causal set faithfully embeds somewhere -/
+    (∀ (C : Type) [PhysProof.Pregeometry.CausalSet C],
+      ∃ (M : PhysProof.Pregeometry.LorentzianManifold.{0}),
+        Nonempty (PhysProof.Pregeometry.FaithfulEmbedding C M)) ∧
+    /- geometry → gravity: Jacobson data satisfying Clausius exists -/
+    (∃ (data : PhysProof.Jacobson.JacobsonData),
+      PhysProof.Jacobson.ClausiusOnAllHorizons data) ∧
+    /- gravity → matter: a positive-dimension Lorentzian target exists -/
     (∃ (M : PhysProof.Pregeometry.LorentzianManifold), 0 < M.dim) ∧
-    (∃ (kT_ln2 : ℝ), 0 < kT_ln2) :=
-  ⟨gravity_to_matter_unconditional, the_bootstrap_unconditional⟩
-  -- NOTE: honest companion added s439, closed s440. The structural
-  --   conjunction follows by composing the two bridge companions
-  --   (`gravity_to_matter_unconditional` + `the_bootstrap_unconditional`)
-  --   already closed above. The substantive synthesis claim — that
-  --   all four pregeometry bridges align on a single emergent
-  --   spacetime — lives in the axiom-discharged headline + opaque
-  --   `PregeometryThesisHolds`.
+    /- the bootstrap: a positive Landauer floor exists -/
+    (∃ (kT_ln2 : ℝ), 0 < kT_ln2) := by
+  refine ⟨?_, geometry_to_gravity_unconditional,
+    gravity_to_matter_unconditional, the_bootstrap_unconditional⟩
+  intro C _h
+  exact bits_to_geometry_unconditional C
+  -- NOTE: honest companion added s439, closed s440; statement widened
+  --   from two to all four bridge conjuncts in s647 (audit fix — the
+  --   docstring had claimed four bridges over a two-conjunct type).
+  --   The conjunction composes the four bridge companions
+  --   (`bits_to_geometry_unconditional`, `geometry_to_gravity_unconditional`,
+  --   `gravity_to_matter_unconditional`, `the_bootstrap_unconditional`)
+  --   already closed above, each at its floor witness. The substantive
+  --   synthesis claim — that all four pregeometry bridges align on a
+  --   single emergent spacetime — lives in the axiom-discharged
+  --   headline + opaque `PregeometryThesisHolds`.
 
 end PhysProof.PregeometryTarget
 

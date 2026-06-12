@@ -337,10 +337,12 @@ had blocked FockSpace for 60 sessions. `BosonNParticleSpace` and
 `FermionNParticleSpace` are now Hilbert-completion types via
 `HilbertSymmetricPower` / `HilbertExteriorPower`. `BoseFockSpace` /
 `FermiFockSpace` are `lp` over the completed sectors. `creationH` /
-`annihilationH` are continuous linear extensions. Two new axioms
-(`fermionicCreationComponent_bounded_axiom`,
-`fermionicAnnihilationComponent_bounded_axiom`) are the Tier-2 build
-queue for this layer.
+`annihilationH` are continuous linear extensions. The two former Tier-2
+build-queue axioms (`fermionicCreationComponent_bounded_axiom`,
+`fermionicAnnihilationComponent_bounded_axiom`) were retired in session
+333 — proved as the theorems `fermionicCreationComponent_bounded` /
+`fermionicAnnihilationComponent_bounded` with the sharp `‖f‖` bound (no
+factorial loss); this layer's Tier-2 queue is clear.
 
 **What we will build.**
 

@@ -471,7 +471,13 @@ the Weinberg angle sin²θ_W = 3/8 at the unification scale.
     Reference: Georgi & Glashow, PRL 32 (1974) -/
 def weinbergAngle_GUT : ℚ := 3 / 8
 
-/-- The tree-level Weinberg angle is 3/8 at the GUT scale. -/
+/-- The tree-level Weinberg angle is 3/8 at the GUT scale.
+
+    NOTE (s647 audit): this is a definitional unfolding (`rfl` on the
+    literal), already tracked by `scripts/tautology-audit.py`. The derived
+    counterpart is `weinbergAngle_at_GUT` / `weinbergAngle_running_eq_GUT`
+    in `CouplingUnification.lean`, which obtain 3/8 from the running
+    formula at equal couplings rather than from the definition. -/
 theorem weinbergAngle_GUT_value : weinbergAngle_GUT = 3 / 8 := rfl
 
 #check StandardModelGroup

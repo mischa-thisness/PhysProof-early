@@ -51,8 +51,16 @@ LOG_LINE = re.compile(r"^\[(\d\d:\d\d:\d\d)\]\s+(\w+)\s*\|\s*([^|]*?)\s*\|\s*(.*
 
 
 def current_session_num(sorry_db_path: str = ".sorry-db") -> int | None:
-    """Guess the current session number from the latest journal."""
-    journals = sorted(Path("JOURNAL").glob("session-*.md"))
+    """Guess the current session number from the latest journal.
+
+    Sorts numerically: lexicographic sort would pick session-999 over
+    session-1000 once 4-digit sessions exist.
+    """
+    def _key(p: Path) -> tuple[int, str]:
+        m = re.match(r"session-0*(\d+)\.md$", p.name)
+        return (int(m.group(1)) if m else -1, p.name)
+
+    journals = sorted(Path("JOURNAL").glob("session-*.md"), key=_key)
     for j in reversed(journals):
         m = re.match(r"session-0*(\d+)\.md$", j.name)
         if m:
@@ -80,9 +88,20 @@ def load_activity_log(path: str = "JOURNAL/activity.log") -> list[dict]:
     return events
 
 
-def find_session_boundary(events: list[dict], session_num: int) -> int:
-    """Return the index of the first event that belongs to the given session.
-    Falls back to "last 1000 events" if no explicit boundary is found."""
+def find_session_boundary(events: list[dict], session_num: int) -> tuple[int, str]:
+    """Return (index, how) for the first event that belongs to the session.
+
+    `how` is one of:
+      'matched'                  — explicit boundary for this session number
+      'fallback-session-start'   — no match; scoped from the LAST
+                                   session_start of ANY session number
+      'fallback-last-1000'       — no session_start at all; fixed-count guess
+
+    The fallbacks are reported (result['boundary'] + a print_report warning)
+    so a guessed boundary can't silently mis-scope the make-end effort gate:
+    with telemetry flooding at ~60s cadence, a fixed 1000 events can span
+    far more or far less than the actual session.
+    """
     sid = f"{session_num:03d}"
     # Look for session_start event with matching session id in target or message
     for i, ev in enumerate(events):
@@ -90,11 +109,17 @@ def find_session_boundary(events: list[dict], session_num: int) -> int:
             sid in ev["target"] or sid in ev["msg"]
             or str(session_num) == ev["target"]
         ):
-            return i
+            return i, "matched"
         if ev["event"] == "pipeline_step" and "session " + sid in ev["msg"].lower():
-            return i
-    # Fallback: last ~1000 events (roughly one session's worth of emissions)
-    return max(0, len(events) - 1000)
+            return i, "matched"
+    # Prefer the most recent session boundary of any session number over a
+    # fixed count — emit-format drift on the number shouldn't pull in
+    # touches from previous sessions.
+    for i in range(len(events) - 1, -1, -1):
+        if events[i]["event"] == "session_start":
+            return i, "fallback-session-start"
+    # Last resort: last ~1000 events (roughly one session's worth)
+    return max(0, len(events) - 1000), "fallback-last-1000"
 
 
 def extract_touched_targets(
@@ -166,6 +191,7 @@ def audit(session_num: int, activity_path: str = "JOURNAL/activity.log",
         "unlogged_targets": [],
         "logged_targets": [],
         "touched_but_not_in_db": [],
+        "boundary": None,
         "error": None,
     }
 
@@ -176,7 +202,8 @@ def audit(session_num: int, activity_path: str = "JOURNAL/activity.log",
         result["error"] = "no .sorry-db found"
         return result
 
-    start_idx = find_session_boundary(events, session_num)
+    start_idx, boundary = find_session_boundary(events, session_num)
+    result["boundary"] = boundary
     touched = extract_touched_targets(events, start_idx)
     sorrys = db.get("sorrys", [])
 
@@ -228,6 +255,11 @@ def print_report(result: dict) -> None:
         return
 
     print(f"Effort audit — session {sid}")
+    boundary = result.get("boundary")
+    if boundary and boundary != "matched":
+        print(f"  WARNING: no session-{sid} boundary event found in "
+              f"activity.log — session scope GUESSED ({boundary}); "
+              f"touched/unlogged lists may be mis-scoped")
     print(f"  Targets touched in .sorry-db: {len(touched)}")
     print(f"    logged: {len(logged)}")
     print(f"    NOT logged: {len(unlogged)}")

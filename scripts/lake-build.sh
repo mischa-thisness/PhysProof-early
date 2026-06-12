@@ -21,7 +21,7 @@
 #   bash scripts/lake-build.sh PhysProof.Module.Name :olean  # specific facet
 #
 # Environment:
-#   LAKE_BUILD_LOG     — override log path (default: .last-build-output)
+#   LAKE_BUILD_LOG     — override log path (default: <project root>/.last-build-output)
 #   LAKE_QUIET=1       — suppress verbose flag (still saves log)
 #   LAKE_NO_EMIT=1     — skip dashboard emission (useful for nested calls)
 #   LAKE_NO_LOCK=1     — skip lockfile (for nested calls that already hold the lock)
@@ -36,7 +36,11 @@ set -uo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
-LOG_FILE="${LAKE_BUILD_LOG:-.last-build-output}"
+# Default the log (and its .target/.exit sidecars) to the PROJECT ROOT, not
+# the caller's cwd: the lock is project-wide, so two invocations from different
+# directories must share one log or the lock-waiter cache-reuse path below
+# reads a stale/missing log and exit sidecar. LAKE_BUILD_LOG still overrides.
+LOG_FILE="${LAKE_BUILD_LOG:-$PROJECT_ROOT/.last-build-output}"
 LOCK_FILE="$PROJECT_ROOT/.lake-build.lock"
 
 VERBOSE_FLAG="-v"
@@ -88,23 +92,21 @@ if [ "${LAKE_NO_LOCK:-}" != "1" ]; then
                 LOG_AGE=$(( $(date +%s) - $(stat -c %Y "$LOG_FILE" 2>/dev/null || echo 0) ))
                 PREV_TARGET=""
                 [ -f "$TARGET_FILE" ] && PREV_TARGET=$(cat "$TARGET_FILE" 2>/dev/null || echo "")
-                if [ "$LOG_AGE" -lt 30 ] && [ "$CURRENT_TARGET" = "$PREV_TARGET" ]; then
+                # Reuse requires the REAL exit code the lock-holder persisted
+                # to ${LOG_FILE}.exit (written under the lock, after the
+                # build). When the sidecar is missing or junk — a log
+                # predating it, or a holder that died mid-build — REBUILD
+                # instead of inferring PASS/FAIL from a grep on the log:
+                # gating callers (superend Phase 0) consume this exit code,
+                # and the grep heuristic misreads a killed build's truncated
+                # log as PASS (and a quoted "error:" in a passing log as
+                # FAIL). A redundant rebuild is cheap (lake is incremental).
+                PREV_EXIT=$(cat "${LOG_FILE}.exit" 2>/dev/null || true)
+                if [ "$LOG_AGE" -lt 30 ] && [ "$CURRENT_TARGET" = "$PREV_TARGET" ] \
+                    && [[ "${PREV_EXIT:-}" =~ ^[0-9]+$ ]]; then
                     echo "lake-build.sh: reusing output from build that just finished (${LOG_AGE}s ago, target='${CURRENT_TARGET:-full}')." >&2
                     cat "$LOG_FILE"
-                    # Prefer the real exit code the lock-holder persisted to
-                    # ${LOG_FILE}.exit (written under the lock, after the build).
-                    # Fall back to the grep heuristic only when the sidecar is
-                    # missing — logs from runs predating it, or a holder that
-                    # died before writing it (the heuristic can misread a
-                    # killed build's truncated log as PASS).
-                    BUILD_EXIT=$(cat "${LOG_FILE}.exit" 2>/dev/null || true)
-                    if ! [[ "${BUILD_EXIT:-}" =~ ^[0-9]+$ ]]; then
-                        if grep -q "error:" "$LOG_FILE" 2>/dev/null; then
-                            BUILD_EXIT=1
-                        else
-                            BUILD_EXIT=0
-                        fi
-                    fi
+                    BUILD_EXIT="$PREV_EXIT"
                     # Mark this invocation as a cache reuse so the summary event distinguishes it.
                     CACHED=1
                     CACHE_AGE=$LOG_AGE
@@ -112,6 +114,8 @@ if [ "${LAKE_NO_LOCK:-}" != "1" ]; then
                     exec 9>&-
                     # Jump past the build step
                     SKIP_BUILD=true
+                elif [ "$LOG_AGE" -lt 30 ] && [ "$CURRENT_TARGET" = "$PREV_TARGET" ]; then
+                    echo "lake-build.sh: exit-code sidecar missing for the just-finished build — rebuilding instead of guessing from the log." >&2
                 elif [ "$LOG_AGE" -lt 30 ]; then
                     echo "lake-build.sh: previous build was for '${PREV_TARGET:-full}', current target is '${CURRENT_TARGET:-full}' — rebuilding." >&2
                 fi
@@ -144,7 +148,7 @@ if [ "${LAKE_NO_EMIT:-}" = "1" ]; then
 fi
 
 EMIT="$SCRIPT_DIR/emit.sh"
-if [ ! -f "$EMIT" ] || [ ! -f .env ]; then
+if [ ! -f "$EMIT" ] || [ ! -f "$PROJECT_ROOT/.env" ]; then
     exit $BUILD_EXIT
 fi
 

@@ -46,7 +46,8 @@ We provide two encodings:
 - **Unary encoding**: cell `i` holds 2 if energy level `i` is present,
   1 if absent. A concrete BF program detects the gap.
 - **Bitmap encoding**: 256 energy levels packed into 32 bytes as a
-  bitmask. The BF program is more complex (sorry'd).
+  bitmask. The BF program is more complex (its correctness theorem
+  `gapDetectorBitmap_correct` is fully proved in GapCorrectness.lean).
 
 ## Main definitions
 

@@ -28,6 +28,7 @@ contagion: 0
   unit: "dimensionless (normalized correlation at zero delay)"
   theory_bound: "[2, 2]"
   theory_bound_name: "Glauber 1963: chaotic / thermal light g²(0) = 2 (photon bunching — definitional for incoherent sources)"
+  witness_level: definitional
   pass: true
   reference: "Glauber, Phys. Rev. 130, 2529 (1963); Hanbury Brown & Twiss, Nature 177, 27 (1956)"
   doi: "10.1103/PhysRev.130.2529"
@@ -41,6 +42,7 @@ contagion: 0
   unit: "dimensionless (normalized correlation at zero delay)"
   theory_bound: "[1, 1]"
   theory_bound_name: "Glauber 1963: laser / coherent state g²(0) = 1 (Poisson photon statistics)"
+  witness_level: definitional
   pass: true
   reference: "Glauber, Phys. Rev. 130, 2529 (1963); Arecchi PRL 15, 912 (1965)"
   doi: "10.1103/PhysRevLett.15.912"

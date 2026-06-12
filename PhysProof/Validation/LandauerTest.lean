@@ -25,11 +25,11 @@ contagion: 0
 - name: landauer_erasure_berut
   display_name: "Landauer erasure heat (Berut 2012)"
   lean_def: landauer_erasure_berut
-  value: 0.71
-  uncertainty: 0.05
+  value: 1.02
+  uncertainty: 0.07
   unit: "kT ln 2"
-  theory_bound: "[0, 2]"
-  theory_bound_name: "Landauer principle"
+  theory_bound: "[0.93, 2]"
+  theory_bound_name: "Landauer principle Q >= kT ln 2 (1-sigma allowance below the limit)"
   pass: true
   reference: "Berut et al., Nature 483, 187-189 (2012)"
   doi: "10.1038/nature10872"
@@ -41,13 +41,13 @@ contagion: 0
   value: 0.99
   uncertainty: 0.04
   unit: "kT ln 2"
-  theory_bound: "[0, 2]"
-  theory_bound_name: "Landauer principle"
+  theory_bound: "[0.93, 2]"
+  theory_bound_name: "Landauer principle Q >= kT ln 2 (1-sigma allowance below the limit)"
   pass: true
   reference: "Jun et al., PRL 113, 190601 (2014)"
   doi: "10.1103/PhysRevLett.113.190601"
   year: 2014
-  lab: "Maryland"
+  lab: "Simon Fraser"
 -/
 # Landauer Erasure Experimental Validation
 
@@ -56,7 +56,8 @@ validating the bit-energy bridge that connects computation to physics.
 
 ## Main definitions
 
-- `landauer_erasure_berut` : measured erasure heat Q = (0.71 ± 0.05) kT ln 2
+- `landauer_erasure_berut` : measured erasure heat Q = (1.02 ± 0.07) kT ln 2
+  [the paper reports (0.71 ± 0.05) kT; dividing by ln 2 ≈ 0.693 converts]
 - `landauer_erasure_jun`   : refined measurement Q = (0.99 ± 0.04) kT ln 2
 
 ## Physics context
@@ -65,7 +66,10 @@ Landauer's principle (1961): erasing 1 bit of information generates at
 least kT ln 2 of heat. This is NOT just thermodynamics — it's the
 fundamental connection between information and physics. The experimental
 confirmation by Bérut et al. (2012) using a colloidal particle in a
-double-well potential was the first direct measurement.
+double-well potential was the first direct measurement: the mean
+dissipated heat approaches the Landauer bound FROM ABOVE as the erasure
+cycle slows (quasi-static complete erasure cannot undershoot kT ln 2;
+only incomplete erasure can dip below the full-erasure bound).
 
 ## References
 
@@ -81,12 +85,14 @@ double-well potential was the first direct measurement.
 This file validates the fundamental bridge between information and physics: Landauer's
 principle, which states that erasing one bit of information generates at least kT*ln(2)
 of heat. Berut et al. (Nature 2012) performed the first direct measurement using a
-colloidal particle in a double-well potential, finding Q = (0.71 +- 0.05)*kT*ln(2) --
-below the theoretical limit due to their quasi-static protocol. Jun et al. (PRL 2014)
-refined the measurement to Q = (0.99 +- 0.04)*kT*ln(2), approaching the Landauer limit
+colloidal particle in a double-well potential, finding Q = (0.71 +- 0.05)*kT for the
+slowest erasure cycles, i.e. (1.02 +- 0.07)*kT*ln(2) -- approaching the Landauer limit
+FROM ABOVE, as the principle requires for complete erasure. Jun et al. (PRL 2014)
+refined the measurement to Q = (0.99 +- 0.04)*kT*ln(2), bracketing the Landauer limit
 with improved feedback control. The file proves that erasure costs energy (Q > 0), that
-Jun's measurement is closer to the theoretical limit than Berut's, and establishes a
-TestablePrediction instance. This validates the information-thermodynamics connection
+both 1-sigma bands reach the limit, that Jun's central value is closer to the limit than
+Berut's, and establishes TestablePrediction instances whose bound [0.93, 2] excludes
+most of the sub-Landauer region (lower edge = 1 minus the larger 1-sigma). This validates the information-thermodynamics connection
 formalized in ReversibleComputation.lean, which is central to Wheeler's "It from Bit"
 thesis: bits are physical, and computation has an irreducible thermodynamic cost.
 -/
@@ -96,9 +102,9 @@ PAPER: Berut et al., "Experimental verification of Landauer's principle linking 
   url: https://doi.org/10.1038/nature10872
   doi: 10.1038/nature10872
   cited_by: 1100
-  "First direct measurement of Landauer erasure cost: Q = (0.71 +- 0.05)*kT*ln(2)"
+  "First direct measurement of Landauer erasure cost: slowest-cycle mean heat Q = (0.71 +- 0.05)*kT = (1.02 +- 0.07)*kT*ln(2), saturating the bound from above"
 
-PAPER: Jun, Gavrilov & Bhatt, "High-Precision Test of Landauer's Principle in a Feedback Trap", PRL 113, 190601 (2014)
+PAPER: Jun, Gavrilov & Bechhoefer, "High-Precision Test of Landauer's Principle in a Feedback Trap", PRL 113, 190601 (2014)
   url: https://doi.org/10.1103/PhysRevLett.113.190601
   doi: 10.1103/PhysRevLett.113.190601
   cited_by: 280
@@ -123,18 +129,28 @@ set_option linter.style.longLine false
 namespace PhysProof
 
 /-- Bérut et al. (2012) measurement of Landauer erasure cost.
-    Measured heat dissipation: Q = (0.71 ± 0.05) kT ln 2 at 300K
-    (below the Landauer limit due to quasi-static protocol).
-    In faster erasure cycles, Q approaches and exceeds kT ln 2.
+    The paper's slowest erasure cycles dissipate a mean heat of
+    Q = (0.71 ± 0.05) kT, i.e. (1.02 ± 0.07) in units of kT ln 2
+    (divide by ln 2 ≈ 0.693). The mean dissipated heat saturates at
+    the Landauer bound FROM ABOVE in the limit of long cycles —
+    complete erasure cannot undershoot kT ln 2 on average; only
+    incomplete erasure (success rate r < 1) admits a lower
+    generalized bound kT[ln 2 + r ln r + (1−r) ln(1−r)].
+    Session 647 audit: an earlier encoding stored 0.71 directly in
+    kT ln 2 units (a kT vs kT ln 2 slip), which placed the value
+    ~5σ below the bound this file exists to validate.
     Reference: Nature 483, 187-189 (2012). -/
 def landauer_erasure_berut : Measurement where
   experimentName := "Landauer erasure heat (Bérut 2012)"
   source := "Bérut et al., Nature 483, 187-189 (2012)"
   doi := "10.1038/nature10872"
   year := 2012
-  value := 71 / 100 -- 0.71 (in units of kT ln 2)
-  uncertainty := 5 / 100 -- ± 0.05
+  value := 102 / 100 -- 1.02 (in units of kT ln 2; = 0.71 kT)
+  uncertainty := 7 / 100 -- ± 0.07 (= 0.05 kT)
   uncertainty_nonneg := by norm_num
+  -- Dimension.energy records the underlying physical quantity (heat);
+  -- the stored number is its dimensionless ratio to kT ln 2, per the
+  -- ThermoTriangle convention (see triangle_sides_dimensional_types).
   dimension := Dimension.energy
 
 /-- Jun et al. (2014) precision measurement of Landauer erasure cost.
@@ -158,35 +174,65 @@ theorem erasure_costs_energy :
     (0 : ℝ) < (landauer_erasure_berut.value : ℝ) - landauer_erasure_berut.uncertainty := by
   simp [landauer_erasure_berut]; norm_num
 
-/-- The Jun measurement is closer to the theoretical limit than Bérut's.
-    As protocols become more quasi-static, Q → kT ln 2. -/
+/-- The Jun measurement is closer to the theoretical limit than Bérut's:
+    |0.99 − 1| = 0.01 < |1.02 − 1| = 0.02 (in units of kT ln 2).
+    As protocols become more quasi-static, Q → kT ln 2 from above. -/
 theorem jun_closer_to_limit :
     |((landauer_erasure_jun.value : ℝ)) - 1| < |((landauer_erasure_berut.value : ℝ)) - 1| := by
   simp [landauer_erasure_jun, landauer_erasure_berut]
   norm_num
 
-/-- The Landauer limit is a lower bound: Q ≥ kT ln 2 for fast erasure.
-    Both measurements show Q > 0 (the bound is non-trivial). -/
+/-- **The Landauer bound is non-trivially probed.** Landauer's principle
+    bounds complete-erasure heat from below: Q ≥ kT ln 2 (= 1 in the
+    file's units). Both measurements reach the limit within 1σ — their
+    1σ upper edges lie at or above 1 — and the Jun central value is
+    strictly positive, so the data probe the bound itself rather than
+    merely confirming Q > 0. (The full Q ≥ kT ln 2 inequality is a
+    statement about ideal complete erasure, not about any single finite
+    measurement; what an experiment can witness is 1σ-compatibility,
+    which is what this theorem states.) -/
 theorem landauer_bound_nontrivial :
-    (0 : ℝ) < (landauer_erasure_jun.value : ℝ) := by
-  simp [landauer_erasure_jun]
+    (0 : ℝ) < (landauer_erasure_jun.value : ℝ) ∧
+    (1 : ℝ) ≤ (landauer_erasure_jun.value : ℝ) + (landauer_erasure_jun.uncertainty : ℝ) ∧
+    (1 : ℝ) ≤ (landauer_erasure_berut.value : ℝ) + (landauer_erasure_berut.uncertainty : ℝ) := by
+  refine ⟨?_, ?_, ?_⟩
+  · norm_num [landauer_erasure_jun]
+  · norm_num [landauer_erasure_jun]
+  · norm_num [landauer_erasure_berut]
 
-/-! ## TestablePrediction instance -/
+/-! ## TestablePrediction instances -/
 
 inductive LandauerTest : Type
+inductive LandauerBerutTest : Type
 
-/-- Test: erasure heat should be at least 0 and at most ~2 kT ln 2.
-    The theoretical bound is [0, 2] (in units of kT ln 2). -/
+/-- Test: erasure heat must respect Landauer's bound Q ≥ kT ln 2 up to
+    the experimental resolution. The theoretical bound is [0.93, 2] in
+    units of kT ln 2: the lower edge is 1 − 0.07 (one Bérut σ below the
+    limit — the larger of the two measurement σs), so a genuinely
+    sub-Landauer measurement (e.g. 0.5 ± 0.05) would now FAIL this
+    test, while a measurement saturating the bound passes. -/
 noncomputable instance : TestablePrediction LandauerTest where
-  theoreticalBound := Set.Icc 0 2
+  theoreticalBound := Set.Icc (93/100) 2
   measurement := landauer_erasure_jun
+
+/-- Same Landauer window for the Bérut 2012 measurement. -/
+noncomputable instance : TestablePrediction LandauerBerutTest where
+  theoreticalBound := Set.Icc (93/100) 2
+  measurement := landauer_erasure_berut
 
 theorem landauerTest_consistent :
     TestablePrediction.isConsistent (alpha := LandauerTest) := by
-  change landauer_erasure_jun.consistentWith (Set.Icc 0 2)
+  change landauer_erasure_jun.consistentWith (Set.Icc (93/100) 2)
   apply Measurement.consistentWith_Icc
-  · simp [landauer_erasure_jun]; norm_num
-  · simp [landauer_erasure_jun]; norm_num
+  · norm_num [landauer_erasure_jun]
+  · norm_num [landauer_erasure_jun]
+
+theorem landauerBerutTest_consistent :
+    TestablePrediction.isConsistent (alpha := LandauerBerutTest) := by
+  change landauer_erasure_berut.consistentWith (Set.Icc (93/100) 2)
+  apply Measurement.consistentWith_Icc
+  · norm_num [landauer_erasure_berut]
+  · norm_num [landauer_erasure_berut]
 
 #check landauer_erasure_berut
 #check landauer_erasure_jun
@@ -194,9 +240,11 @@ theorem landauerTest_consistent :
 #check jun_closer_to_limit
 #check landauer_bound_nontrivial
 #check LandauerTest
+#check LandauerBerutTest
 #check landauerTest_consistent
+#check landauerBerutTest_consistent
 
-/-! ## Long-chain reasoning: Jun brackets the Landauer limit; Bérut undersaturates -/
+/-! ## Long-chain reasoning: both measurements bracket the Landauer limit -/
 
 /-- **Long-chain reasoning theorem** composing the Bérut 2012 and Jun 2014
     Landauer measurements with the theoretical limit `kT ln 2`.
@@ -208,43 +256,53 @@ theorem landauerTest_consistent :
        limit is `1` exactly.
 
     2. **Bérut 2012 measurement** (`landauer_erasure_berut`):
-       `Q/(kT ln 2) = 0.71 ± 0.05`. 1σ band `[0.66, 0.76]`.
+       `Q/(kT ln 2) = 1.02 ± 0.07` (= `0.71 ± 0.05 kT`).
+       1σ band `[0.95, 1.09]`.
 
     3. **Jun 2014 measurement** (`landauer_erasure_jun`):
        `Q/(kT ln 2) = 0.99 ± 0.04`. 1σ band `[0.95, 1.03]`.
 
     4. **Composition (this theorem)**:
        - Jun's 1σ band *contains* the Landauer limit: `0.95 ≤ 1 ≤ 1.03`.
-       - Bérut's 1σ upper edge stays *strictly below* the limit: `0.76 < 1`.
-
-       So Jun "approached" the Landauer limit while Bérut undersaturated.
+       - Bérut's 1σ band *contains* the Landauer limit: `0.95 ≤ 1 ≤ 1.09`.
+       - Bérut's central value sits *strictly above* the limit:
+         `1 < 1.02` — the from-above approach the principle requires
+         for complete erasure.
 
     ### Why the long chain matters
 
     `jun_closer_to_limit` already states `|Jun − 1| < |Bérut − 1|` at
     central values. This theorem strengthens to a *1σ-band-containment*
-    statement: Jun reaches the Landauer limit within experimental
-    uncertainty, while Bérut remains sub-Landauer even at its worst
-    upper edge. The qualitative narrative (quasi-static slow erasure
-    undersaturates; faster erasure approaches the limit) is now a
-    quantified 1σ-corner claim.
+    statement: both experiments reach the Landauer limit within
+    experimental uncertainty, and the earlier, coarser measurement
+    approaches it from above — exactly the quasi-static saturation
+    behaviour Bérut et al. report (their Fig. 3c). A prior version of
+    this theorem certified "Bérut undersaturates" (0.76 < 1); that was
+    an artifact of a kT vs kT ln 2 unit slip, corrected in session 647.
 
     Chain depth: 5 named steps. -/
-theorem landauer_long_chain_jun_brackets_limit_berut_undersaturates :
+theorem landauer_long_chain_jun_and_berut_bracket_limit :
     ((landauer_erasure_jun.value : ℝ) -
        (landauer_erasure_jun.uncertainty : ℝ)) ≤ 1 ∧
     (1 : ℝ) ≤ ((landauer_erasure_jun.value : ℝ) +
        (landauer_erasure_jun.uncertainty : ℝ)) ∧
-    ((landauer_erasure_berut.value : ℝ) +
-       (landauer_erasure_berut.uncertainty : ℝ)) < 1 := by
-  refine ⟨?_, ?_, ?_⟩
+    ((landauer_erasure_berut.value : ℝ) -
+       (landauer_erasure_berut.uncertainty : ℝ)) ≤ 1 ∧
+    (1 : ℝ) ≤ ((landauer_erasure_berut.value : ℝ) +
+       (landauer_erasure_berut.uncertainty : ℝ)) ∧
+    (1 : ℝ) < (landauer_erasure_berut.value : ℝ) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · -- Jun lower edge: 0.99 − 0.04 = 0.95 ≤ 1
-    simp [landauer_erasure_jun]; norm_num
+    norm_num [landauer_erasure_jun]
   · -- Jun upper edge: 1 ≤ 0.99 + 0.04 = 1.03
-    simp [landauer_erasure_jun]; norm_num
-  · -- Bérut upper edge: 0.71 + 0.05 = 0.76 < 1 (strictly sub-Landauer)
-    simp [landauer_erasure_berut]; norm_num
+    norm_num [landauer_erasure_jun]
+  · -- Bérut lower edge: 1.02 − 0.07 = 0.95 ≤ 1
+    norm_num [landauer_erasure_berut]
+  · -- Bérut upper edge: 1 ≤ 1.02 + 0.07 = 1.09
+    norm_num [landauer_erasure_berut]
+  · -- Bérut central value: 1 < 1.02 (approach from above)
+    norm_num [landauer_erasure_berut]
 
-#check landauer_long_chain_jun_brackets_limit_berut_undersaturates
+#check landauer_long_chain_jun_and_berut_bracket_limit
 
 end PhysProof

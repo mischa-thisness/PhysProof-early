@@ -23,7 +23,7 @@ links:
 
 The three Standard Model gauge couplings run according to:
 
-    d(1/αᵢ)/d(ln μ) = -bᵢ/(2π)
+    d(1/αᵢ)/d(ln μ) = bᵢ/(2π)     (equivalently dαᵢ/d(ln μ) = -(bᵢ/2π)·αᵢ²)
 
 where the one-loop β-function coefficients for the SM (with N_gen = 3
 generations and N_H = 1 Higgs doublet) are:
@@ -204,7 +204,9 @@ Starting from the measured values at μ₀ = M_Z ≈ 91.2 GeV:
 
     1/α(μ) = 1/α(μ₀) + b/(2π) · ln(μ/μ₀)
 
-    This is the exact solution of d(1/α)/d(ln μ) = -b/(2π). -/
+    This is the exact solution of d(1/α)/d(ln μ) = b/(2π), equivalently
+    dα/d(ln μ) = -(b/2π)·α². With this sign convention b > 0 means 1/α grows
+    (α shrinks) as μ increases — asymptotic freedom, matching b₃ = 7 for SU(3). -/
 def runningCouplingInverse (α_inv_0 : ℝ) (b : ℝ) (μ μ₀ : ℝ) : ℝ :=
   α_inv_0 + b / (2 * Real.pi) * Real.log (μ / μ₀)
 
@@ -246,21 +248,45 @@ def unification_condition (betas : BetaCoefficients) (mc : MeasuredCouplings) (M
 
 /-- The running Weinberg angle as a function of energy scale.
 
-    sin²θ_W(μ) = α₁(μ) / (α₁(μ) + α₂(μ))
-               = (1/α₂(μ)) / (1/α₁(μ) + 1/α₂(μ))... actually
-    sin²θ_W(μ) = (3/8) · α₁(μ) / α₂(μ)   (with GUT normalization)
+    sin²θ_W(μ) = g'²/(g² + g'²) = α'(μ) / (α'(μ) + α₂(μ)).
 
-    At the GUT scale: α₁ = α₂, so sin²θ_W = 3/8.
-    At M_Z: sin²θ_W ≈ 0.231 (measured). -/
+    With the GUT normalization α₁ = (5/3)·α' this becomes
+        sin²θ_W(μ) = 3·α₁(μ) / (3·α₁(μ) + 5·α₂(μ)),
+    or, in the inverse-coupling variables used throughout this file,
+        sin²θ_W(μ) = 3·α₂⁻¹(μ) / (5·α₁⁻¹(μ) + 3·α₂⁻¹(μ)).
+
+    At the GUT scale: α₁ = α₂, so sin²θ_W = 3/8 (see `weinbergAngle_at_GUT` —
+    derived from this formula, not baked into a prefactor).
+    At M_Z (α₁⁻¹ ≈ 59.0, α₂⁻¹ ≈ 29.6): sin²θ_W ≈ 0.2314, matching the
+    measured 0.2312 (PDG 2024). Corrected in the s647 audit: the previous
+    body `(3/8)·(α₂⁻¹/α₁⁻¹)` gave 0.188 at M_Z and agreed with this formula
+    only at the unification point. -/
 def weinbergAngle_running (α1_inv α2_inv : ℝ) : ℝ :=
-  (3 / 8) * (α2_inv / α1_inv)
+  3 * α2_inv / (5 * α1_inv + 3 * α2_inv)
 
-/-- At the GUT scale (where α₁ = α₂), the Weinberg angle is exactly 3/8. -/
+/-- At the GUT scale (where α₁ = α₂), the Weinberg angle is exactly 3/8:
+    3·α⁻¹ / (5·α⁻¹ + 3·α⁻¹) = 3/8 for any α⁻¹ > 0. -/
 theorem weinbergAngle_at_GUT (α_inv : ℝ) (hα : α_inv > 0) :
     weinbergAngle_running α_inv α_inv = 3 / 8 := by
+  have hden : (5 : ℝ) * α_inv + 3 * α_inv ≠ 0 := by positivity
   unfold weinbergAngle_running
-  rw [div_self (ne_of_gt hα)]
+  rw [div_eq_div_iff hden (by norm_num : (8 : ℝ) ≠ 0)]
   ring
+
+/-- Verification at the measured M_Z couplings (α₁⁻¹ = 59.0, α₂⁻¹ = 29.6):
+    the running Weinberg angle lands within 0.001 of the measured
+    sin²θ_W(M_Z) = 0.2312 (the formula gives 88.8/383.8 ≈ 0.2314). -/
+example : 0.231 < weinbergAngle_running 59.0 29.6 ∧
+    weinbergAngle_running 59.0 29.6 < 0.232 := by
+  norm_num [weinbergAngle_running]
+
+/-- Consistency with the static tree-level prediction `weinbergAngle_GUT`
+    (defined as 3/8 : ℚ in `StandardModelGroup.lean`): at equal couplings the
+    running formula reproduces it, connecting the two declarations. -/
+theorem weinbergAngle_running_eq_GUT (α_inv : ℝ) (hα : α_inv > 0) :
+    weinbergAngle_running α_inv α_inv = (weinbergAngle_GUT : ℝ) := by
+  rw [weinbergAngle_at_GUT α_inv hα]
+  norm_num [weinbergAngle_GUT]
 
 /-!
 ### The unification scale

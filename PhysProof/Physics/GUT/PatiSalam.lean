@@ -650,8 +650,13 @@ theorem patiSalam_fermion_dim : 4 * 2 * 1 + 4 * 1 * 2 = 16 := by norm_num
 
     Compared to SM (12 gauge bosons), PS predicts 9 new gauge bosons:
     - 6 leptoquarks from SU(4)/SU(3) (similar to X,Y in SU(5))
-    - 3 W_R bosons from SU(2)_R (right-handed weak force) -/
-theorem patiSalam_new_bosons : 21 - 12 = 9 := by norm_num
+    - 3 W_R bosons from SU(2)_R (right-handed weak force)
+
+    NOTE (s647 audit): demoted from a named theorem (`patiSalam_new_bosons`)
+    to an `example` — the statement is the bare numeral identity 21 - 12 = 9
+    against no formal group object; the boson-counting physics lives in this
+    comment, not in the kernel. -/
+example : 21 - 12 = 9 := by norm_num
 
 #check PatiSalamGroup
 #check inclSM_PS

@@ -40,12 +40,21 @@ import os
 import re
 import sys
 from datetime import datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _lean_decl_re import AXIOM_LINE_RE, DECL_PREFIX, decl_re  # noqa: E402
 
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEAN_DIR = os.path.join(PROJECT_DIR, "PhysProof")
 REPORT_PATH = os.path.join(PROJECT_DIR, ".axiom-discharge-report.json")
 
 IDENT_RE = re.compile(r"[A-Za-z_Ͱ-Ͽἀ-῿][\w.Ͱ-Ͽἀ-῿']*")
+
+# Proof-bearing declaration headers — canonical regex from _lean_decl_re
+# (covers `private theorem` wrappers like SpectralTheorem.lean's
+# tendsto_product_tfc, which the old in-file copy skipped).
+THEOREM_DECL_RE = decl_re("theorem", "lemma")
 
 
 def find_lean_files(root):
@@ -95,9 +104,9 @@ def collect_axioms(files):
             continue
         clean = strip_comments(content)
         for i, line in enumerate(clean.split("\n"), 1):
-            m = re.match(r"^\s*(?:private\s+)?axiom\s+(\S+)", line)
+            m = AXIOM_LINE_RE.match(line)
             if m:
-                name = m.group(1)
+                name = m.group("name")
                 axioms.setdefault(name, []).append(
                     f"{os.path.relpath(fp, PROJECT_DIR)}:{i}"
                 )
@@ -116,11 +125,11 @@ def extract_theorem_proofs(filepath):
 
     i = 0
     while i < len(lines):
-        m = re.match(r"^\s*(?:protected\s+)?(theorem|lemma)\s+(\S+)", lines[i])
+        m = THEOREM_DECL_RE.match(lines[i])
         if not m:
             i += 1
             continue
-        name = m.group(2)
+        name = m.group("name")
         thm_line = i + 1
 
         sig_parts = [lines[i]]
@@ -139,7 +148,8 @@ def extract_theorem_proofs(filepath):
         while k < len(lines) and k < j + 300:
             stripped = lines[k].strip()
             if re.match(
-                r"^(theorem|lemma|def|noncomputable|instance|class|structure|namespace|end\s|open\s|assert_no_sorry|#check|#eval|#print|axiom\b|private\s+axiom\b)",
+                DECL_PREFIX +
+                r"(theorem|lemma|def|noncomputable|instance|class|structure|namespace|end\s|open\s|assert_no_sorry|#check|#eval|#print|axiom\b)",
                 stripped,
             ):
                 break
@@ -205,6 +215,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--summary", action="store_true")
+    ap.add_argument("--gate", action="store_true",
+                    help="Exit 1 when axiom-discharged theorems exist "
+                         "(CI/gate mode; fails closed with exit 2 when "
+                         "nothing was scanned)")
     ap.add_argument("--root", type=str, default=None,
                     help="Override Lean source root (skips writing the "
                          "production report file; use for adversarial "
@@ -251,12 +265,23 @@ def main():
         with open(REPORT_PATH, "w") as fh:
             json.dump(report, fh, indent=2)
 
+    # Gate mode: nonzero exit on findings; fail CLOSED when the scan saw
+    # nothing (a missing/unreadable tree must not pass a gate).
+    gate_exit = 0
+    if args.gate:
+        if not files:
+            print("GATE FAIL (closed): no Lean files scanned — missing or "
+                  "unreadable source tree", file=sys.stderr)
+            gate_exit = 2
+        elif findings:
+            gate_exit = 1
+
     if args.json:
         print(json.dumps(report, indent=2))
-        return
+        return gate_exit
     if args.summary:
         print(f"Axiom-discharged theorems: {len(findings)} / axioms in project: {len(axiom_names)}")
-        return
+        return gate_exit
 
     print("=" * 70)
     print(f"AXIOM-DISCHARGE SCANNER — {len(findings)} theorems flagged")
@@ -270,7 +295,8 @@ def main():
         print(f"  ... and {len(findings) - 80} more (see {os.path.relpath(REPORT_PATH, PROJECT_DIR)})")
     print()
     print("=" * 70)
+    return gate_exit
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

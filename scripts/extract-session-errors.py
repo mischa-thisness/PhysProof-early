@@ -20,6 +20,7 @@ Usage:
 """
 
 import argparse
+import fcntl
 import glob
 import json
 import os
@@ -366,12 +367,24 @@ def main():
         print("No .sorry-db found.", file=sys.stderr)
         sys.exit(1)
 
-    db = load_db()
-
     build_errors = parse_build_errors(args.build_log)
     journal_blockers = mine_journals_for_blockers() if args.from_journals else {}
 
-    changes = apply_updates(db, build_errors, journal_blockers, dry_run=not args.apply)
+    if args.apply:
+        # Serialize the whole load-modify-save span against concurrent
+        # .sorry-db writers (attempt-log.py, sorry-scan.sh, the session
+        # loop) under the shared .sorry-db.lock — same pattern as
+        # attempt-log.py. Parsing above stays outside the lock so the
+        # hold time is just the read-modify-write itself.
+        with open('.sorry-db.lock', 'w') as lk:
+            fcntl.flock(lk, fcntl.LOCK_EX)
+            db = load_db()
+            changes = apply_updates(db, build_errors, journal_blockers,
+                                    dry_run=False)
+    else:
+        db = load_db()
+        changes = apply_updates(db, build_errors, journal_blockers,
+                                dry_run=True)
 
     if args.summary:
         build_count = sum(len(v) for v in build_errors.values())

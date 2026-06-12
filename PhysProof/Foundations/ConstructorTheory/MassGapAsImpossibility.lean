@@ -48,10 +48,15 @@ The impossibility formulation connects to:
 
 * `vacuumExcitationTask` — the task: vacuum → particle with energy in (0, Δ)
 * `mass_gap_as_impossible_task` — empty low-energy attribute → task is impossible
+  (over the unconstrained `EnergyState`, the emptiness hypothesis is satisfiable
+  only for Δ ≤ 0 — the contentful version is the physical bridge below)
 * `PhysicalEnergyState` — energy state constrained by allowed energies (spectrum)
 * `physicalVacuumExcitationTask` — vacuum excitation on spectrally-constrained states
-* `spectralEnergies` — complement of the gap: {e | ¬(0 < e ∧ e < Δ)}
-* `hasMassGap_implies_vacuumExcitation_impossible` — the bridge theorem
+* `spectralEnergies` — ad-hoc complement of the gap: {e | ¬(0 < e ∧ e < Δ)}
+  (defined from Δ alone; carries the definitional instantiation only)
+* `spectralSupport` — allowed energies read off the spectral measure itself
+* `hasMassGap_implies_vacuumExcitation_impossible` — the bridge theorem, run over
+  `spectralSupport` so the `HasMassGap` hypothesis is load-bearing
 
 ## References
 
@@ -92,22 +97,27 @@ proved: the task of exciting the vacuum to any energy below the gap is forbidden
 laws of physics. Following Deutsch's constructor theory (2013), which recasts physical
 laws as statements about which transformations are possible and which are impossible, the
 formalization defines a vacuum excitation task whose input attribute is the set of
-zero-energy states and whose output attribute is the interval (0, Delta). The key
-modeling choice is the introduction of PhysicalEnergyState, a structure carrying a proof
-that its energy belongs to the Hamiltonian's allowed spectrum; this is essential because
-unconstrained energy states would make the low-energy attribute trivially nonempty,
-defeating the impossibility argument. The bridge theorem
-hasMassGap_implies_vacuumExcitation_impossible then connects the spectral measure
-formulation of HasMassGap (from the project's PVM integration pipeline) to the
-constructor-theoretic framework: if the spectral measure vanishes on (0, Delta), the
-spectral energies exclude that interval, and any constructor attempting to map the vacuum
-into it produces a state whose own h_allowed certificate contradicts membership in the
-gap. This reformulation also contextualizes the remarkable result of Cubitt,
-Perez-Garcia, and Wolf (2015), who showed that determining whether such excitation tasks
-are impossible is undecidable for general lattice Hamiltonians -- a fundamental limit on
-what formal methods can certify. All five theorems in the file, including both directions
-of the mass-gap-as-impossibility equivalence and the physical bridge theorem, are fully
-proved with zero open sorries and protected by assert_no_sorry regression guards.
+zero-energy states and whose output attribute is the interval (0, Delta). Over the
+unconstrained EnergyState type that abstract task is a warm-up only: any real number
+counts as an energy there, so the low-energy attribute is nonempty for every Delta > 0
+and the emptiness hypothesis of mass_gap_as_impossible_task is satisfiable only for
+Delta <= 0. The physical content lives in PhysicalEnergyState, a structure carrying a
+proof that its energy belongs to a set of allowed energies, and in spectralSupport, the
+set of energies every neighbourhood of which carries nonzero spectral projection -- a
+set read off the spectral measure itself, not defined from Delta. The bridge theorem
+hasMassGap_implies_vacuumExcitation_impossible connects the spectral-measure formulation
+of HasMassGap (from the project's PVM integration pipeline) to the constructor-theoretic
+framework with the gap hypothesis load-bearing: HasMassGap forces the spectral support
+to exclude (0, Delta) (spectralSupport_no_gap), and -- given that the vacuum energy 0
+lies in the support, an occupancy hypothesis HasMassGap itself does not supply -- any
+constructor attempting to excite the vacuum produces a state whose own h_allowed
+certificate contradicts the gap. This reformulation also contextualizes the remarkable
+result of Cubitt, Perez-Garcia, and Wolf (2015), who showed that determining whether
+such excitation tasks are impossible is undecidable for general lattice Hamiltonians --
+a fundamental limit on what formal methods can certify. All theorems in the file are
+proved with zero open sorries; the abstract Theorem 9 is the definitional direction only
+(no equivalence is claimed), and the bridge is protected by an assert_no_sorry
+regression guard.
 -/
 
 set_option autoImplicit false
@@ -148,20 +158,26 @@ def vacuumExcitationTask (Δ : ℝ) : Task EnergyState where
   input := vacuumAttribute
   output := lowEnergyAttribute Δ
 
-/-- **Theorem 9: The mass gap restated as an impossible task.**
+/-- **Theorem 9: Empty low-energy attribute makes vacuum excitation impossible.**
 
-A system has a mass gap Δ > 0 if and only if the task of exciting
-the vacuum to energy in (0, Δ) is impossible.
+If the low-energy attribute `lowEnergyAttribute Δ` is empty, the task of
+exciting the vacuum to energy in (0, Δ) is impossible: no constructor can map
+the vacuum (which IS in the input attribute) into an empty output attribute.
+This is the definitional direction only — no equivalence is claimed by the type.
 
-Forward direction: If there's a mass gap, the output attribute
-`lowEnergyAttribute Δ` is EMPTY (no states with energy in (0, Δ)),
-so no constructor can map anything into it.
+**Honesty note (audit s646).** Over the unconstrained `EnergyState` — where any
+real number counts as an energy — `lowEnergyAttribute Δ` is nonempty for every
+Δ > 0 (witness: the state `⟨Δ/2⟩`). So the emptiness hypothesis is satisfiable
+only for Δ ≤ 0, and this abstract theorem carries no mass-gap physics by itself.
+A previous version also took an unused hypothesis `0 < Δ`, which made the
+hypothesis pair jointly uninstantiable (vacuous); that binder is now dropped.
+The physically contentful statement lives below: the `PhysicalEnergyState`
+bridge (`physicalExcitation_impossible`,
+`hasMassGap_implies_vacuumExcitation_impossible`), where allowed energies are
+constrained by the spectrum and the emptiness of the gap region is derived from
+`HasMassGap` rather than assumed over an unconstrained state space.
 
-Reverse direction: If the excitation task is impossible, then no
-state with energy in (0, Δ) is reachable from the vacuum, which
-means the spectral gap is at least Δ.
-
-**Physics significance:** This reformulation connects the mass gap to:
+**Physics significance** (of the reformulation; carried by the physical bridge):
 
 1. **Constructor theory**: The mass gap is a fundamental impossibility
    of the same kind as no-cloning or no-perpetual-motion. It's not
@@ -177,7 +193,7 @@ means the spectral gap is at least Δ.
    not always answerable — the deepest limit of "It from Bit."
 
 Reference: Deutsch (2013), Section 4; Jaffe & Witten (2000). -/
-theorem mass_gap_as_impossible_task (Δ : ℝ) (_hΔ : 0 < Δ) :
+theorem mass_gap_as_impossible_task (Δ : ℝ) :
     -- If the low-energy attribute is empty (mass gap exists)...
     (lowEnergyAttribute Δ = ∅) →
     -- ...then the vacuum excitation task is impossible
@@ -241,12 +257,20 @@ To connect constructor theory to real physics, we introduce `PhysicalEnergyState
 energy states parameterized by a set of allowed energies.
 
 When a Hamiltonian has a mass gap Δ > 0, the spectral measure vanishes on (0, Δ),
-meaning no physical state has energy in that interval. We encode this as
-`spectralEnergies Δ = {e | ¬(0 < e ∧ e < Δ)}`: the complement of the gap.
+meaning no physical state has energy in that interval. Two allowed-energy sets
+appear below:
 
-The bridge theorem then follows: the physical vacuum excitation task (constrained
-to spectral energies) is impossible, because the constructor's output must land
-in the empty low-energy region. -/
+* `spectralEnergies Δ = {e | ¬(0 < e ∧ e < Δ)}` — an ad-hoc set defined from Δ
+  alone. It excludes the gap BY DEFINITION, so the excitation task over it is
+  impossible for every Δ with no spectral input
+  (`spectralEnergies_excitation_impossible`). This is a definitional
+  instantiation, not a bridge from `HasMassGap`.
+* `spectralSupport T hsa E` — the energies every neighbourhood of which carries
+  nonzero spectral projection, read off the spectral measure itself. Here the
+  exclusion of (0, Δ) is a THEOREM from `HasMassGap`
+  (`spectralSupport_no_gap`), and the bridge theorem
+  `hasMassGap_implies_vacuumExcitation_impossible` runs over this set, so the
+  gap hypothesis is genuinely load-bearing. -/
 
 /-- An energy state in a physical system where only certain energies are allowed.
 
@@ -307,15 +331,15 @@ theorem physicalExcitation_impossible (Δ : ℝ) (allowed : Set ℝ)
   -- This contradicts h_no_gap
   exact h_no_gap (transform ⟨0, h_vac⟩).energy (transform ⟨0, h_vac⟩).h_allowed hout
 
-/-- The set of allowed energies in a system with a mass gap Δ:
-energies that are NOT in the open interval (0, Δ).
+/-- The complement of the gap interval, as a set of energies defined from Δ alone:
+energies that are NOT in the open interval (0, Δ), i.e. {0} ∪ (-∞, 0) ∪ [Δ, ∞).
 
-The mass gap means the spectral measure vanishes on (0, Δ), so no physical
-states have energy in this interval. The spectral energies are the complement:
-{0} ∪ (-∞, 0) ∪ [Δ, ∞), i.e., everything outside the gap.
-
-This is the bridge between the spectral measure (PVM language) and the
-constructor theory (set-of-allowed-energies language). -/
+**Honesty note (audit s646).** This set is NOT derived from any spectral measure —
+it excludes the gap by definition. A theorem instantiating the excitation task on
+this set (`spectralEnergies_excitation_impossible`) therefore holds for every Δ
+with no operator and no gap hypothesis; it is a definitional instantiation, not a
+bridge. The genuine bridge from `HasMassGap` uses `spectralSupport` instead,
+where the gap-exclusion is a theorem (`spectralSupport_no_gap`). -/
 def spectralEnergies (Δ : ℝ) : Set ℝ :=
   { e : ℝ | ¬(0 < e ∧ e < Δ) }
 
@@ -329,27 +353,83 @@ theorem spectralEnergies_no_gap (Δ : ℝ) :
     ∀ e ∈ spectralEnergies Δ, ¬(0 < e ∧ e < Δ) :=
   fun _ he => he
 
-/-- **Bridge Theorem: HasMassGap implies the physical vacuum excitation task
-is impossible.**
+/-- **Definitional instantiation (no spectral input).** On the ad-hoc allowed set
+`spectralEnergies Δ` — which excludes the gap BY DEFINITION — the physical vacuum
+excitation task is impossible for every `Δ`, with no operator, no spectral
+measure, and no gap hypothesis. This records honestly what the pre-s646 "bridge
+theorem" actually proved: a tautology of `spectralEnergies`' definition. The
+genuine bridge from `HasMassGap` is
+`hasMassGap_implies_vacuumExcitation_impossible` below, which runs over the
+spectral support of the measure instead. -/
+theorem spectralEnergies_excitation_impossible (Δ : ℝ) :
+    (physicalVacuumExcitationTask Δ (spectralEnergies Δ)).IsImpossible :=
+  physicalExcitation_impossible Δ (spectralEnergies Δ)
+    (zero_mem_spectralEnergies Δ) (spectralEnergies_no_gap Δ)
 
-If a self-adjoint Hamiltonian has a mass gap Δ > 0 (in the spectral measure
-sense from SpectralMeasure.lean), then the constructor-theoretic task of
-exciting the vacuum to energy in (0, Δ) is impossible — when the task
-operates on physical energy states constrained to the spectral energies.
+/-- The **spectral support** of a spectral measure: the set of energies `e` such
+that every open interval around `e` carries a nonzero spectral projection.
+
+Unlike `spectralEnergies` (defined from Δ alone), this set is read off the
+spectral measure itself, so statements about it can genuinely depend on the
+`HasMassGap` hypothesis. The bridge theorem
+`hasMassGap_implies_vacuumExcitation_impossible` runs the constructor-theory
+argument over THIS set. -/
+def spectralSupport {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
+    (E : SpectralMeasure T hsa) : Set ℝ :=
+  { e : ℝ | ∀ ε > 0,
+      E.pvm.proj (Set.Ioo (e - ε) (e + ε)) ≠ OrthogonalProjection.zero }
+
+/-- A mass gap empties the spectral support of the interval (0, Δ): if the
+spectral measure vanishes on every subset of (0, Δ), then no point of (0, Δ)
+lies in the support, because each such point `e` has a small interval
+`(e - ε, e + ε) ⊆ (0, Δ)` around it (take `ε = min e (Δ - e)`) on which the
+projection vanishes.
+
+This is where the `HasMassGap` hypothesis does its work in the bridge theorem. -/
+theorem spectralSupport_no_gap {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H]
+    (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
+    (E : SpectralMeasure T hsa) (Δ : ℝ) (hgap : HasMassGap T hsa E Δ) :
+    ∀ e ∈ spectralSupport T hsa E, ¬(0 < e ∧ e < Δ) := by
+  rintro e he ⟨h0, hΔ⟩
+  simp only [spectralSupport, Set.mem_setOf_eq] at he
+  have hproj := hgap.2.1
+  have hε : 0 < min e (Δ - e) := lt_min h0 (sub_pos.mpr hΔ)
+  refine he (min e (Δ - e)) hε (hproj _ ?_)
+  intro x hx
+  simp only [Set.mem_Ioo] at hx ⊢
+  have h1 : min e (Δ - e) ≤ e := min_le_left _ _
+  have h2 : min e (Δ - e) ≤ Δ - e := min_le_right _ _
+  exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
+
+/-- **Bridge Theorem: HasMassGap implies the physical vacuum excitation task is
+impossible — on the spectral support, with the gap hypothesis load-bearing.**
+
+If a self-adjoint Hamiltonian has a mass gap Δ in the spectral-measure sense
+(the PVM vanishes on every subset of (0, Δ)), and the vacuum energy 0 lies in
+the spectral support, then the constructor-theoretic task of exciting the
+vacuum to energy in (0, Δ) — on physical energy states constrained to the
+spectral support — is impossible.
+
+How the hypotheses work:
+
+* `hgap` is load-bearing: `spectralSupport_no_gap` uses the vanishing of the
+  PVM on subsets of (0, Δ) to prove the support excludes the gap. (The pre-s646
+  version of this theorem ran over `spectralEnergies Δ`, a set defined from Δ
+  alone, so the gap hypothesis was decorative — audit finding. That tautology
+  is preserved honestly as `spectralEnergies_excitation_impossible`.)
+* `h_vac` (vacuum occupancy: `0 ∈ spectralSupport`) is a genuine extra
+  hypothesis: `HasMassGap` asserts spectral mass at or above Δ but says nothing
+  about mass AT 0, so the existence of the vacuum state must be supplied
+  separately. It is jointly satisfiable with `hgap` (e.g. a PVM concentrated on
+  {0} ∪ [Δ, ∞) with an atom at 0).
 
 **Why `physicalVacuumExcitationTask` instead of `vacuumExcitationTask`:**
 The abstract `EnergyState` type allows ANY real energy, so
 `lowEnergyAttribute Δ` is always nonempty for Δ > 0. In a physical system,
 the Hamiltonian's spectrum constrains which energies are realizable. The
-`PhysicalEnergyState` type carries this constraint via `h_allowed`, ensuring
-that states in the gap are forbidden. This is exactly the physical content of
-the mass gap: the spectral measure vanishes on (0, Δ), so no physical state
-has energy there.
-
-The proof is clean: the vacuum (energy 0) is a valid input state,
-the constructor must produce an output with energy in (0, Δ), but
-`PhysicalEnergyState`'s `h_allowed` certifies the output energy is in
-`spectralEnergies Δ`, which excludes (0, Δ) by definition.
+`PhysicalEnergyState` type carries this constraint via `h_allowed`.
 
 **Physics significance:** This reformulation connects:
 1. **Spectral measure** (HasMassGap: E vanishes on (0, Δ))
@@ -361,10 +441,11 @@ Deutsch (2013), Section 4; Jaffe & Witten (2000). -/
 theorem hasMassGap_implies_vacuumExcitation_impossible
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
-    (E : SpectralMeasure T hsa) (Δ : ℝ) (_hgap : HasMassGap T hsa E Δ) :
-    (physicalVacuumExcitationTask Δ (spectralEnergies Δ)).IsImpossible :=
-  physicalExcitation_impossible Δ (spectralEnergies Δ)
-    (zero_mem_spectralEnergies Δ) (spectralEnergies_no_gap Δ)
+    (E : SpectralMeasure T hsa) (Δ : ℝ) (hgap : HasMassGap T hsa E Δ)
+    (h_vac : (0 : ℝ) ∈ spectralSupport T hsa E) :
+    (physicalVacuumExcitationTask Δ (spectralSupport T hsa E)).IsImpossible :=
+  physicalExcitation_impossible Δ (spectralSupport T hsa E) h_vac
+    (spectralSupport_no_gap T hsa E Δ hgap)
 
 -- Type-check verification
 #check @vacuumExcitationTask
@@ -375,6 +456,9 @@ theorem hasMassGap_implies_vacuumExcitation_impossible
 #check @physicalVacuumExcitationTask
 #check @physicalExcitation_impossible
 #check @spectralEnergies
+#check @spectralEnergies_excitation_impossible
+#check @spectralSupport
+#check @spectralSupport_no_gap
 #check @hasMassGap_implies_vacuumExcitation_impossible
 
 end ConstructorTheory

@@ -518,17 +518,25 @@ theorem GaussianCharFunctionHolds.placeholder
 /-- A Gaussian measure on a real Hilbert space H with mean m and
     covariance operator C.
 
-    The covariance C must be a positive trace-class operator. In finite
-    dimensions, this reduces to the multivariate normal distribution. -/
+    The fields require C to be positive and self-adjoint. In infinite
+    dimensions the mathematically necessary trace-class condition on C is
+    NOT a field of this structure — it is enforced only implicitly, through
+    the existence of the `measure`/`charFunction` witnesses (no Gaussian
+    measure with the stated characteristic functional exists unless C is
+    trace class; Sazonov's theorem). Do not read a trace-class constraint
+    off this type signature. In finite dimensions, the structure reduces
+    to the multivariate normal distribution. -/
 @[nolint vacuousDecl]
 structure GaussianMeasure (H : Type*) [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [CompleteSpace H] [MeasurableSpace H] where
   /-- The mean vector m ∈ H. For the free scalar field with mass m₀, the mean
   is zero (the Euclidean vacuum is translation-invariant in field space). -/
   mean : H
-  /-- The covariance operator C : H → H, a positive self-adjoint trace-class
-  operator. In Euclidean QFT, C = (-Δ + m²)⁻¹ is the free propagator,
-  whose kernel C(x, y) gives the two-point Schwinger function. -/
+  /-- The covariance operator C : H → H — positive and self-adjoint per the
+  two fields below (trace-class in infinite dimensions is implicit in the
+  measure/charFunction witnesses, not stated here). In Euclidean QFT,
+  C = (-Δ + m²)⁻¹ is the free propagator, whose kernel C(x, y) gives the
+  two-point Schwinger function. -/
   covariance : H →L[ℝ] H
   /-- Positivity of the covariance: ⟨x, Cx⟩ ≥ 0 for all x ∈ H.
   This ensures the Gaussian measure is well-defined (the exponent in the
@@ -814,10 +822,12 @@ theorem cameron_martin {H : Type*} [NormedAddCommGroup H]
   rw [cameron_martin_withDensity μ k]
   -- withDensity is always absolutely continuous w.r.t. the base measure
   exact withDensity_absolutelyContinuous μ.measure (cameronMartinDensity μ k)
-  -- SORRY STATUS: Proved modulo cameron_martin_withDensity
-  -- The remaining sorry (cameron_martin_withDensity) is the core density
-  -- identity: μ.map(·+Ck) = μ.withDensity(exp(⟨k,·⟩ - ½⟨k,Ck⟩)).
-  -- Once that identity is established, absolute continuity follows immediately
+  -- STATUS: Proved modulo cameron_martin_withDensity, which is NOT a sorry —
+  -- it is an axiom-discharged theorem (body = the named Mathlib-debt axiom
+  -- cameron_martin_withDensity_axiom, session 239; axiom-discharged bucket).
+  -- The dependency is the core density identity:
+  -- μ.map(·+Ck) = μ.withDensity(exp(⟨k,·⟩ - ½⟨k,Ck⟩)).
+  -- Given that identity, absolute continuity follows immediately
   -- from Mathlib's withDensity_absolutelyContinuous.
   -- REFERENCE: Bogachev, Gaussian Measures, Thm 2.6.1
 

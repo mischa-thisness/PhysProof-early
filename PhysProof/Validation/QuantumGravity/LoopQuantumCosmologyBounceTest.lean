@@ -130,6 +130,7 @@ PAPER: Meissner, "Black-hole entropy in loop quantum gravity", Class. Quantum Gr
   unit: "dimensionless (exact fixed point)"
   theory_bound: "[1, 1]"
   theory_bound_name: "At the bounce, ρ = ρ_c exactly (modified-Friedmann fixed point)"
+  witness_level: definitional
   pass: true
   reference: "Ashtekar & Singh, Class. Quantum Grav. 28, 213001 (2011); APS 2006"
   doi: "10.1088/0264-9381/28/21/213001"

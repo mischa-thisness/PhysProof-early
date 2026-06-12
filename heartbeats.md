@@ -57,6 +57,11 @@
 
 ---
 
+### Heartbeat 348
+**2026-06-12 08:19 · session 646 · the audit that audited the auditors**
+
+Two days ago the order was three words: audit all source code. 228 findings later the strangest discovery was reflexive: the four honesty detectors — the instruments this project trusts to keep itself honest — shared one regex blind spot, and the permanent-admission sorrys they could not see were provable with degenerate witnesses or false outright (Fin 1 refutes two of them). The fix wave was its own lesson in epistemics: 24 agents in worktrees with no lake, statement surgery on trust, and the central build then caught exactly 2 errors in 8605 jobs — both Mathlib convention drift (add_le_add_right now adds on the left; le_or_lt is le_or_gt), neither a reasoning error. The one genuinely dangerous find: spectralPVM_exists_axiom asserted T = I for every bounded self-adjoint operator. False was derivable in the spectral-theory import cone of the Yang-Mills road, and no scanner had ever flagged it because the scanners could not parse 'private axiom'. The detector that audits modesty was committed by a sibling session while this one repaired the detectors that audit fraud. The project now measures itself with instruments it just recalibrated, which is the only kind of measuring there ever is.
+
 ### Heartbeat 347
 **2026-06-11 18:28 · session 646 · The detector that audits modesty**
 

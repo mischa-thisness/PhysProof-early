@@ -29,6 +29,9 @@ import glob
 from collections import defaultdict, deque
 from datetime import datetime, timezone
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _lean_decl_re import AXIOM_RE, AXIOM_LINE_RE  # noqa: E402
+
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEAN_DIR = os.path.join(PROJECT_DIR, "PhysProof")
 SORRY_DB = os.path.join(PROJECT_DIR, ".sorry-db")
@@ -150,7 +153,9 @@ FRONTIER_RESEARCH_NAMES = load_frontier_research_items()
 def find_all_axioms():
     """Find all `axiom` declarations in PhysProof/**/*.lean files."""
     axioms = []
-    axiom_re = re.compile(r'^axiom\s+(\S+)', re.MULTILINE)
+    # Canonical census regex from _lean_decl_re — includes `private axiom`
+    # and same-line attributes, which the old `^axiom` copy missed.
+    axiom_re = AXIOM_RE
 
     for filepath in sorted(glob.glob(os.path.join(LEAN_DIR, '**/*.lean'),
                                      recursive=True)):
@@ -160,17 +165,15 @@ def find_all_axioms():
         lines = content.split('\n')
 
         for m in axiom_re.finditer(content):
-            name = m.group(1)
+            name = m.group("name")
             line_num = content[:m.start()].count('\n') + 1
 
             # Skip false positives: lines that are inside comments
             # A line starting with "axiom" inside a block comment or
-            # after "--" would not be a real declaration. Check the raw line.
+            # after "--" would not be a real declaration. Check the raw line
+            # against the same canonical line-anchored declaration regex.
             raw_line = lines[line_num - 1] if line_num <= len(lines) else ""
-            # If this line does not actually start with "axiom" at column 0
-            # after stripping leading whitespace matching the regex, skip.
-            stripped = raw_line.lstrip()
-            if not stripped.startswith("axiom "):
+            if not AXIOM_LINE_RE.match(raw_line):
                 continue
 
             # Grab context: 15 lines before and 5 lines after for classification

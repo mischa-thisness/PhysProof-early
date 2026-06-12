@@ -56,19 +56,19 @@ const outDir = path.join(__dirname, 'mobile-audit');
 const WIDTHS = flag('--widths', '320,360,390,768').split(',').map(Number);
 
 // SPA routes (client-side router) + key standalone paper routes.
+// Keep in sync with SPA_ROUTES in dashboard/src/index.js — routes retired
+// from the Worker allowlist 404 and would only produce guaranteed-BLANK
+// noise here (/paradigm, /learn, /text were retired in s579).
 const DEFAULT_ROUTES = [
   '/',                 // Graph (the home view, heaviest chrome)
   '/live',             // Live feed
   '/sorrys',           // Wall of open sorrys (masonry grid)
-  '/paradigm',         // Trust pyramid / validation / coverage
-  '/learn',            // Diagrams + educational content
   '/awareness',        // The Participatory Proof paper (standalone HTML)
   '/awareness/live',   // AWARENESS Live (4 panels)
   '/falsifiers',       // Falsifiers list
   '/lessons',          // Lessons learned
   '/honest-history',   // Honest-count trajectory (SVG chart)
   '/axiom-simulator',  // Axiom-discharge simulator
-  '/text',             // Plain-text mode
 ];
 const ROUTES = flag('--routes', DEFAULT_ROUTES.join(',')).split(',');
 

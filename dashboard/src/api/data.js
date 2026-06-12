@@ -89,9 +89,17 @@ export async function handleDataRequest(request, env, path, url) {
       );
     }
 
+    // Record the refresh timestamp BEFORE the upstream fetch (write-then-
+    // fetch). Recording it after resolveData left a multi-second TOCTOU
+    // window (fetchPDG alone serializes 6 requests with 600ms delays) in
+    // which concurrent unauthenticated POSTs all passed checkRateLimit and
+    // each fired a full upstream fetch burst at pdgapi.lbl.gov / NIST. A
+    // failed refresh now costs at most a 1-minute lockout (the key has a
+    // 120s TTL anyway), which is the safer trade.
+    await recordRefresh(env, dataset);
+
     try {
       var result = await resolveData(env, dataset, true);
-      await recordRefresh(env, dataset);
       return Response.json(result, { headers: apiHeaders });
     } catch (err) {
       return Response.json(

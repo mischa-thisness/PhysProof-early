@@ -32,6 +32,9 @@ import yaml
 from collections import defaultdict
 from datetime import datetime, timezone
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _lean_decl_re import AXIOM_RE, MODIFIERS  # noqa: E402
+
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MATHLIBDEBT_FILE = "PhysProof/Axioms/MathLibDebt.lean"
 
@@ -211,8 +214,11 @@ def find_axiom_declarations(verbose=False):
     axioms = []
     seen = set()
 
-    # Regex: `axiom <name>` at start of line, possibly with attributes before
-    axiom_re = re.compile(r'^axiom\s+(\S+)', re.MULTILINE)
+    # Canonical census regex from _lean_decl_re: `axiom <name>` at start of
+    # line, with same-line attributes and modifiers — crucially including
+    # `private axiom`, which the old `^axiom` copy missed entirely (43
+    # private axioms across 13 files were invisible to the matrix).
+    axiom_re = AXIOM_RE
 
     for filepath in sorted(glob.glob(os.path.join(lean_dir, "**", "*.lean"), recursive=True)):
         relpath = os.path.relpath(filepath, PROJECT_DIR)
@@ -222,7 +228,7 @@ def find_axiom_declarations(verbose=False):
             continue
 
         for m in axiom_re.finditer(content):
-            name = m.group(1)
+            name = m.group("name")
             # Skip if this is inside a comment block -- check for the
             # pattern "axiom" appearing inside /- ... -/ or after --
             line_start = content.rfind('\n', 0, m.start()) + 1
@@ -602,9 +608,10 @@ def _find_axiom_decl_regions(content):
     Skips matches inside block or line comments.
     """
     regions = []
-    axiom_re = re.compile(r'^axiom\s+(\S+)', re.MULTILINE)
+    axiom_re = AXIOM_RE  # canonical census regex — includes `private axiom`
     terminator_re = re.compile(
-        r'\n\n|\n(?:axiom|theorem|def|lemma|instance|class|structure|'
+        r'\n\n|\n' + MODIFIERS +
+        r'(?:axiom|theorem|def|lemma|instance|class|structure|'
         r'namespace|section|end|opaque|abbrev)\s'
     )
     for m in axiom_re.finditer(content):
@@ -622,7 +629,7 @@ def _find_axiom_decl_regions(content):
             end_line = content[:end_pos].count('\n') + 1
         else:
             end_line = content.count('\n') + 1
-        regions.append((start_line, end_line, m.group(1)))
+        regions.append((start_line, end_line, m.group("name")))
     return regions
 
 

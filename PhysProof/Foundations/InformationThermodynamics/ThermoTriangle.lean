@@ -48,8 +48,9 @@ appropriate bounds.
 
 The Szilard theoretical ceiling is `W_ext / kT ≤ ln 2 ≈ 0.693`. The
 Landauer measurements are normalized to `Q / (kT ln 2)`: Bérut 2012
-saturated at `0.71 ± 0.05` (below bound due to quasi-static protocol),
-Jun 2014 reached `0.99 ± 0.04` (essentially saturating the bound).
+measured `1.02 ± 0.07` (= `0.71 ± 0.05 kT` — saturating the bound from
+above in the quasi-static limit), Jun 2014 reached `0.99 ± 0.04`
+(bracketing the bound).
 
 In units of `kT ln 2`, the Szilard ceiling is `1` exactly by
 normalization, and the Jun 2014 Landauer measurement is `0.99 ± 0.04`,
@@ -216,13 +217,18 @@ theorem landauer_jun_szilard_normalized_agree :
   rw [abs_le]
   refine ⟨?_, ?_⟩ <;> push_cast <;> norm_num
 
-/-- **Bérut 2012 approached but did not saturate.** The Bérut
-    central value `0.71` in kT ln 2 units is strictly less than
-    `1`, witnessing the sub-Landauer regime of quasi-static
-    erasure. This is the "incomplete saturation" half of the
-    Bérut→Jun improvement arc. -/
-theorem landauer_berut_sub_saturation :
-    (landauer_erasure_berut.value : ℝ) < 1 := by
+/-- **Bérut 2012 approached the limit from above.** The Bérut
+    central value `1.02` in kT ln 2 units (= `0.71 kT`) is strictly
+    greater than `1`, witnessing the from-above saturation that
+    Landauer's principle requires of complete erasure: quasi-static
+    protocols approach `kT ln 2` but cannot undershoot it on
+    average. The Bérut→Jun improvement arc is one of precision
+    (σ 0.07 → 0.04) and distance to the limit (0.02 → 0.01).
+    (Session 647: a prior version of this theorem certified the
+    opposite inequality, `0.71 < 1` — an artifact of a kT vs
+    kT ln 2 unit slip in `landauer_erasure_berut`, since fixed.) -/
+theorem landauer_berut_above_saturation :
+    1 < (landauer_erasure_berut.value : ℝ) := by
   simp only [landauer_erasure_berut]; norm_num
 
 /-- **Szilard ceiling normalized to kT ln 2 units equals 1.**
@@ -259,20 +265,22 @@ theorem triangle_sides_dimensional_types :
 
 /-! ## Consistency cross-check across sides -/
 
-/-- **Cross-side consistency.** Both Bérut (0.71) and Jun (0.99) sit
+/-- **Cross-side consistency.** Both Jun (0.99) and Bérut (1.02) sit
     strictly below the Mandelstam-Tamm coefficient (1.5708), which
     is structurally expected since they are normalized to different
     physical constants but the numerical hierarchy kT ln 2 < πℏ/(2ΔE)
     at thermal ΔE reproduces the rational ordering
-    `0.71 < 0.99 < 1.5708`. -/
+    `0.99 < 1.02 < 1.5708`. (Jun sits below Bérut: the later,
+    tighter experiment lands closer to the limit from below the
+    Bérut central value, both bracketing 1 within 1σ.) -/
 theorem triangle_numeric_hierarchy :
-    (landauer_erasure_berut.value : ℝ) <
-      (landauer_erasure_jun.value : ℝ) ∧
     (landauer_erasure_jun.value : ℝ) <
+      (landauer_erasure_berut.value : ℝ) ∧
+    (landauer_erasure_berut.value : ℝ) <
       (mandelstam_tamm_saturation_coefficient.value : ℝ) := by
   refine ⟨?_, ?_⟩
   · simp only [landauer_erasure_berut, landauer_erasure_jun]; norm_num
-  · simp only [landauer_erasure_jun,
+  · simp only [landauer_erasure_berut,
                mandelstam_tamm_saturation_coefficient]
     norm_num
 
@@ -423,34 +431,36 @@ theorem operational_below_pw_ceiling :
 /-! ## Four-vertex numeric hierarchy -/
 
 /-- **Full four-vertex ordering.** All four vertices of the
-    tetrahedron admit a strict numeric ordering:
+    tetrahedron (plus the Bérut alternate Landauer witness) admit a
+    strict numeric ordering:
 
-        Bérut (0.71) < operational (0.85) < Jun (0.99) < MT (π/2 ≈ 1.5708)
+        operational (0.85) < Jun (0.99) < Bérut (1.02) < MT (π/2 ≈ 1.5708)
 
     This is the "closed tetrahedron" witness: every pair of vertices
     has a well-defined numerical relationship, and the ordering
     reveals a structural regularity — experimental visibility
-    (Moreva 0.85) sits between Landauer pre-saturation (Bérut 0.71)
-    and Landauer near-saturation (Jun 0.99), with the theoretical MT
-    coefficient strictly above all three experimental values. -/
+    (Moreva 0.85) sits below the two Landauer saturations, which
+    bracket the kT ln 2 fixed point (= 1) from below (Jun 0.99) and
+    above (Bérut 1.02), with the theoretical MT coefficient strictly
+    above all three experimental values. -/
 theorem tetrahedron_four_vertex_hierarchy :
-    (landauer_erasure_berut.value : ℝ) <
-      (canonicalTetrahedron.operational_time_side.value : ℝ) ∧
     (canonicalTetrahedron.operational_time_side.value : ℝ) <
       (canonicalTetrahedron.landauer_side.value : ℝ) ∧
     (canonicalTetrahedron.landauer_side.value : ℝ) <
+      (landauer_erasure_berut.value : ℝ) ∧
+    (landauer_erasure_berut.value : ℝ) <
       (canonicalTetrahedron.speed_limit_side.value : ℝ) := by
   refine ⟨?_, ?_, ?_⟩
-  · simp only [canonicalTetrahedron,
-               landauer_erasure_berut,
-               moreva_2014_external_visibility]
-    norm_num
   · simp only [canonicalTetrahedron,
                moreva_2014_external_visibility,
                landauer_erasure_jun]
     norm_num
   · simp only [canonicalTetrahedron,
                landauer_erasure_jun,
+               landauer_erasure_berut]
+    norm_num
+  · simp only [canonicalTetrahedron,
+               landauer_erasure_berut,
                mandelstam_tamm_saturation_coefficient]
     norm_num
 
@@ -520,7 +530,7 @@ theorem tetrahedron_all_vertices_positive :
 #check canonicalTriangle_szilard
 #check canonicalTriangle_speed_limit
 #check landauer_jun_szilard_normalized_agree
-#check landauer_berut_sub_saturation
+#check landauer_berut_above_saturation
 #check szilard_ceiling_in_kt_ln2_units
 #check triangle_sides_dimensional_types
 #check triangle_numeric_hierarchy

@@ -270,16 +270,23 @@ def constructiveProofChain : List ProofStep := [
       "Kinetic + potential. T = A^dag A." },
   -- Step 2: Cluster Expansion
   -- Brydges-KP polymer expansion: exponential decay
+  -- s648 audit: downgraded .proved → .partiallyDone. The keyResult
+  -- `cluster_expansion_convergence` proves only the pointwise bound
+  -- `pressure ≤ ∑ |z(γ)| exp(a(γ))` over a Finset, via exp(a) ≥ 1 —
+  -- and `pressure` is itself defined as the finite upper-bound
+  -- surrogate ∑ |z(γ)|, not log Z. No infinite cluster sums, no KP
+  -- convergence, no decay rate m. The old output text overclaimed
+  -- all three.
   { name := "Cluster Expansion"
     modulePath :=
       "Physics.QFT.Constructive.ClusterExpansion"
-    status := .proved
+    status := .partiallyDone
     dependsOn := [0]
     keyResult := "cluster_expansion_convergence"
-    output := "Convergent polymer expansion, " ++
-      "exponential decay with rate m > 0"
-    physicsContent := "KP criterion. log Z = sum " ++
-      "clusters. Implies gap >= m." },
+    output := "Finite pressure-surrogate bound; " ++
+      "KP convergence + rate m OPEN"
+    physicsContent := "KP criterion stated. Full " ++
+      "cluster sums + gap >= m not yet proved." },
   -- Step 3: Thermodynamic Limit
   -- L -> infinity: Schwinger functions converge
   { name := "Thermodynamic Limit"
@@ -483,9 +490,19 @@ theorem chain_has_ten_steps :
     constructiveProofChain.length = 10 := by
   rfl
 
-/-- Three steps are fully proved (lattice, cluster expansion,
-non-triviality). -/
-theorem three_steps_proved : provedStepCount = 3 := by
+/-- Two steps of the main chain are fully proved (lattice gauge theory,
+non-triviality).
+
+NOTE (s648 audit): step 2 (cluster expansion) was downgraded from
+`.proved` to `.partiallyDone` — its key result
+`cluster_expansion_convergence` establishes only the pointwise bound
+`pressure ≤ ∑ |z(γ)| exp(a(γ))` over a `Finset` (where `pressure` is
+itself the finite surrogate `∑ |z(γ)|`, not log Z), not the convergent
+infinite cluster expansion with decay rate m > 0 that the step's
+output text promised. The declaration name `three_steps_proved`
+is retained for cross-reference stability (journals, generated module
+pages); the authoritative claim is the statement: `provedStepCount = 2`. -/
+theorem three_steps_proved : provedStepCount = 2 := by
   rfl
 
 /-- Three steps are sorry'd or millennium
@@ -493,9 +510,14 @@ theorem three_steps_proved : provedStepCount = 3 := by
 theorem three_steps_sorry : sorryStepCount = 3 := by
   rfl
 
-/-- Four steps are partial
-(transfer matrix, RG, Wick rotation, OS reconstruction). -/
-theorem four_steps_partial : partialStepCount = 4 := by
+/-- Five steps are partial (transfer matrix, cluster expansion, RG,
+Wick rotation, OS reconstruction).
+
+NOTE (s648 audit): was four before the cluster-expansion downgrade
+(see `three_steps_proved`); the declaration name is retained for
+cross-reference stability. The authoritative claim is the statement:
+`partialStepCount = 5`. -/
+theorem four_steps_partial : partialStepCount = 5 := by
   rfl
 
 /-- All step dependencies reference valid indices
@@ -591,8 +613,11 @@ def fullChain : List ProofStep :=
 def totalProved : ℕ :=
   (fullChain.filter (·.status == .proved)).length
 
-/-- Total proved is 6 (3 main + 3 auxiliary). -/
-theorem total_proved_count : totalProved = 6 := by
+/-- Total proved is 5 (2 main + 3 auxiliary).
+
+NOTE (s648 audit): was 6 before the cluster-expansion downgrade
+(see `three_steps_proved`). -/
+theorem total_proved_count : totalProved = 5 := by
   rfl
 
 /-! ## Type-checking verification -/

@@ -67,6 +67,7 @@ contagion: 0
   unit: "dimensionless (saturation ratio; = 1 at Bekenstein-Hawking equality)"
   theory_bound: "[1, 1]"
   theory_bound_name: "Exact saturation: Schwarzschild BH horizon is a Bousso-saturating light-sheet"
+  witness_level: definitional
   pass: true
   reference: "Bekenstein Phys Rev D 7 (1973); Hawking CMP 43 (1975); Bousso JHEP 9907 (1999)"
   doi: "10.1103/PhysRevD.7.2333"

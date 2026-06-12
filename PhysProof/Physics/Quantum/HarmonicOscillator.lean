@@ -2065,7 +2065,14 @@ private theorem hermiteFunction_inner_deriv_integrableOn_Ioi (n : ℕ) (x : ℝ)
     Cauchy-Schwarz) → `integral_mul_norm_le_Lp_mul_Lq` with
     `Real.HolderConjugate.two_two` (L² Hölder) → bridge the complex-valued
     L² integrals from `hermiteFunction_orthonormal` and
-    `hermiteFunction_deriv_L2_sq` to real form via `integral_ofReal`. -/
+    `hermiteFunction_deriv_L2_sq` to real form via `integral_ofReal`.
+
+    **Naming note.** The `_axiom` suffix is historical — it is the
+    session-197 promotion name, retained because journals, milestone
+    docs, and the attempt log reference it. This is a fully proved
+    theorem (since session 253, commit af406a4d), not an axiom; the
+    active `assert_no_sorry` guard on its consumer
+    `hermiteFunction_agmon_squared` keeps the cluster sorry-free. -/
 theorem hermiteFunction_integral_g'_lower_bound_axiom (n : ℕ) (x : ℝ) :
     -(∫ t in Set.Ioi x,
         2 * @inner ℝ _ _ (hermiteFunction n t) (deriv (hermiteFunction n) t)) ≤
@@ -2411,7 +2418,7 @@ private theorem hermiteFunction_agmon_squared (n : ℕ) (x : ℝ) :
   -- Step 2: Tendsto (‖φ ·‖²) atTop (nhds 0) — extracted helper.
   have h_g_tendsto : Filter.Tendsto (fun t => ‖φ t‖^2) Filter.atTop (nhds 0) :=
     hermiteFunction_norm_sq_tendsto_atTop_zero n
-  -- Step 3: Integrability of g'(t) on Ioi x — extracted helper (sorry'd).
+  -- Step 3: Integrability of g'(t) on Ioi x — extracted helper (proved, session 198).
   have h_g'_integrable : MeasureTheory.IntegrableOn
       (fun t => 2 * @inner ℝ _ _ (φ t) (deriv φ t)) (Set.Ioi x) :=
     hermiteFunction_inner_deriv_integrableOn_Ioi n x
@@ -2422,9 +2429,10 @@ private theorem hermiteFunction_agmon_squared (n : ℕ) (x : ℝ) :
     have h := MeasureTheory.integral_Ioi_of_hasDerivAt_of_tendsto h_cont
       (fun t _ => h_g_deriv t) h_g'_integrable h_g_tendsto
     linarith [h]
-  -- Step 5-7: triangle bound + L² Cauchy-Schwarz + substitute. Axiomatized.
-  -- See `hermiteFunction_integral_g'_lower_bound_axiom` for the statement
-  -- of what remains; combined with h_ftc it closes the theorem.
+  -- Step 5-7: triangle bound + L² Cauchy-Schwarz + substitute. Proved in
+  -- session 253 as `hermiteFunction_integral_g'_lower_bound_axiom` (the
+  -- `_axiom` suffix is historical; see its docstring). Combined with
+  -- h_ftc it closes the theorem with no custom axiom dependency.
   have h_cs : -(∫ t in Set.Ioi x, 2 * @inner ℝ _ _ (φ t) (deriv φ t)) ≤
       2 * Real.sqrt ((2 * ↑n + 1) / 2) :=
     hermiteFunction_integral_g'_lower_bound_axiom n x
@@ -3002,9 +3010,10 @@ assert_no_sorry hermiteFunction_pointwise_bound
 assert_no_sorry hermiteFunction_deriv_pointwise_bound
 -- Session 197: agmon_squared sorry promoted to named axioms. Session 198
 -- closed Step 3 as a real proof (hermiteFunction_inner_deriv_integrable),
--- leaving hermiteFunction_integral_g'_lower_bound_axiom (Steps 5-7) as
--- the only remaining axiom. Guards pass because assert_no_sorry only
--- chases sorryAx, not named axioms.
+-- and session 253 closed Steps 5-7 as a real proof
+-- (hermiteFunction_integral_g'_lower_bound_axiom — the `_axiom` suffix is
+-- historical; it is a theorem now). Both of the session-197 promotion
+-- axioms are therefore retired to theorems.
 assert_no_sorry hermiteFunction_agmon_squared
 end PhysProof
 -- ============================================================

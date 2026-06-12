@@ -50,7 +50,13 @@ from typing import Dict, List, Optional, Tuple
 # Environment + helpers
 # ──────────────────────────────────────────────────────────────────────────────
 
-PROJECT_DIR = Path(os.environ.get("PROJECT_DIR", os.getcwd()))
+# Script-relative default (env override kept for worktree use). A cwd
+# fallback meant that, invoked from outside the repo root without the env
+# var, every source-of-truth read (.sorry-db, .session-number, scripts/)
+# silently missed and the briefing rendered sentinel fallbacks — the env-
+# trust class the s576 self-sufficiency directive was written against.
+PROJECT_DIR = Path(os.environ.get("PROJECT_DIR")
+                   or Path(__file__).resolve().parents[1])
 TMPDIR_SESSION = Path(os.environ.get("TMPDIR_SESSION", "/tmp/physproof-session"))
 
 

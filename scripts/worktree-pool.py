@@ -19,21 +19,36 @@ Usage:
     python3 scripts/worktree-pool.py release AGENT_ID
     python3 scripts/worktree-pool.py reset
 
+Concurrency: claim/release/reset are read-modify-write, and the whole point
+of the pool is parallel dispatchers — so each mutation holds an exclusive
+fcntl.flock on a sidecar lockfile (same idiom as lake-build.sh), and saves
+go through tmp+os.replace. Without the lock, two concurrent claims both
+read the same state and both receive hot-1 — the session-187 "two agents in
+one worktree" build-stampede class.
+
 Exit codes:
     0 — operation succeeded
     1 — pool exhausted (claim) or AGENT_ID not found (release)
     2 — bad invocation
+    3 — registry unparseable (fail-loud; inspect, then `reset` deliberately)
 """
 from __future__ import annotations
 
 import argparse
+import copy
+import fcntl
 import json
 import sys
 import time
+from contextlib import contextmanager
 from pathlib import Path
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 POOL_FILE = PROJECT_DIR / ".worktree-pool.json"
+LOCK_FILE = PROJECT_DIR / ".worktree-pool.json.lock"
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _atomic_json import write_json  # noqa: E402
 
 DEFAULT_POOL = [
     {"path": ".worktrees/hot-1", "state": "free", "claimant": None, "claimed_at": None},
@@ -43,19 +58,37 @@ DEFAULT_POOL = [
 ]
 
 
+@contextmanager
+def pool_lock():
+    """Exclusive flock guarding every pool read-modify-write."""
+    with open(LOCK_FILE, "w") as fh:
+        fcntl.flock(fh.fileno(), fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+
+
 def load_pool() -> list:
     if not POOL_FILE.exists():
-        return DEFAULT_POOL.copy()
+        return copy.deepcopy(DEFAULT_POOL)
     try:
         data = json.loads(POOL_FILE.read_text())
-        pool = data.get("pool", DEFAULT_POOL)
-        return pool
-    except Exception:
-        return DEFAULT_POOL.copy()
+    except Exception as exc:
+        # Fail LOUD instead of silently resetting to all-free defaults —
+        # a reset here would erase live claims and hand the same worktree
+        # to a second agent.
+        print(f"  !! {POOL_FILE.name} is unparseable ({exc}) — refusing to "
+              f"reset live claims.", file=sys.stderr)
+        print("     Inspect the file, then run `worktree-pool.py reset` to "
+              "rebuild it deliberately.", file=sys.stderr)
+        sys.exit(3)
+    pool = data.get("pool")
+    return pool if pool else copy.deepcopy(DEFAULT_POOL)
 
 
 def save_pool(pool: list) -> None:
-    POOL_FILE.write_text(json.dumps({"pool": pool, "updated_at": int(time.time())}, indent=2))
+    write_json(POOL_FILE, {"pool": pool, "updated_at": int(time.time())}, indent=2)
 
 
 def cmd_status(_args) -> int:
@@ -69,29 +102,31 @@ def cmd_status(_args) -> int:
 
 
 def cmd_claim(args) -> int:
-    pool = load_pool()
-    for slot in pool:
-        if slot["state"] == "free":
-            slot["state"] = "claimed"
-            slot["claimant"] = args.agent_id
-            slot["claimed_at"] = int(time.time())
-            save_pool(pool)
-            print(slot["path"])  # stdout = the claimed path (consumer-friendly)
-            return 0
+    with pool_lock():
+        pool = load_pool()
+        for slot in pool:
+            if slot["state"] == "free":
+                slot["state"] = "claimed"
+                slot["claimant"] = args.agent_id
+                slot["claimed_at"] = int(time.time())
+                save_pool(pool)
+                print(slot["path"])  # stdout = the claimed path (consumer-friendly)
+                return 0
     print("  pool exhausted; no free slots", file=sys.stderr)
     return 1
 
 
 def cmd_release(args) -> int:
-    pool = load_pool()
-    found = False
-    for slot in pool:
-        if slot["claimant"] == args.agent_id:
-            slot["state"] = "free"
-            slot["claimant"] = None
-            slot["claimed_at"] = None
-            found = True
-    save_pool(pool)
+    with pool_lock():
+        pool = load_pool()
+        found = False
+        for slot in pool:
+            if slot["claimant"] == args.agent_id:
+                slot["state"] = "free"
+                slot["claimant"] = None
+                slot["claimed_at"] = None
+                found = True
+        save_pool(pool)
     if not found:
         print(f"  no slot claimed by {args.agent_id}", file=sys.stderr)
         return 1
@@ -100,7 +135,8 @@ def cmd_release(args) -> int:
 
 
 def cmd_reset(_args) -> int:
-    save_pool(DEFAULT_POOL.copy())
+    with pool_lock():
+        save_pool(copy.deepcopy(DEFAULT_POOL))
     print("  worktree pool reset to defaults (4 hot-N free slots)")
     return 0
 

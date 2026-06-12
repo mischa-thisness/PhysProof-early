@@ -110,9 +110,13 @@ We prove four theorems:
    substrate corresponds to a system with energy spectrum bounded by
    N · kT ln 2 (the Landauer bound).
 
-3. **`digital_physics_bootstrap`**: The self-referential fixed point — the
-   kernel's acceptance of the It-from-Bit proof is itself a bit computable
-   by BF, whose correctness is established by the very proof being checked.
+3. **`digital_physics_bootstrap`** (restated s648): from the It-from-Bit
+   correctness statement (the proved `it_from_bit`), every finite spectral
+   approximation of a physical process admits a BF detector whose output
+   `[1]` holds iff the approximation has a gap. The self-referential
+   reading — instantiating the approximation at the kernel's own
+   verification run — remains prose; the theorem's docstring records
+   exactly what is and is not formalized.
 
 4. **`universe_is_typechecker`**: The capstone — under the Digital Physics
    Axioms (computation is physical, physics is computable), the universe
@@ -207,13 +211,21 @@ composing the five-element enumeration of kernel reductions, their physical
 correspondences, and the previously proved it_from_bit theorem, while the Landauer bridge
 and verified bootstrap via Lean4Lean strengthen the argument from the unverified C++
 kernel to a machine-checked trust chain. Landauer's principle has been experimentally
-confirmed to within 5% (Berut et al., Nature 2012), and the file explicitly defends
+confirmed at the few-percent level (Berut et al., Nature 2012; Jun et al., PRL 2014), and the file explicitly defends
 against the objection that digital physics is a hidden variable theory by invoking Bell's
-theorem — Wheeler's "bits" are measurement outcomes, not pre-existing values. The single
-remaining sorry, kernel_simulable_by_bf, requires Godel-encoding the Lean kernel's
-expression AST and compiling through the register-machine-to-BF pipeline; proving it
-would complete the formal chain from verified typechecker to Brainfuck simulation, making
-every link in the self-referential loop machine-checked.
+theorem — Wheeler's "bits" are measurement outcomes, not pre-existing values. The file
+now contains no open sorrys, and two honesty qualifications (s648 audit) govern how that
+should be read. First, kernel_simulable_by_bf is proved, but its two native_decide
+closures — like the It-from-Bit chain's imported BF-execution lemmas — place
+Lean.ofReduceBool (trust in the Lean compiler) in the axiom trace, a strictly larger
+trust base than Lean's three standard axioms; the axiom-trail comment in Part VI
+discloses this. Second, digital_physics_bootstrap was restated so its It-from-Bit
+hypothesis is load-bearing: it now concludes a detector-output-iff-gap biconditional for
+every finite spectral approximation, instead of repackaging its own hypothesis as the
+old P -> Q -> Q form did. Instantiating the approximation at the kernel's own
+verification run, and the four-way equivalence the old docstring advertised, remain
+prose rather than Lean; the theorem's docstring records exactly what is and is not
+formalized.
 -/
 
 set_option autoImplicit false
@@ -382,7 +394,11 @@ can inherit.
    agrees with the C++ kernel's
 
 Reference: Church-Turing thesis; TuringComplete.lean; Carneiro,
-arXiv:2403.14064 -/
+arXiv:2403.14064
+
+Trust base (s648 disclosure): the two `native_decide` closures below
+place `Lean.ofReduceBool` (compiler trust) in this theorem's axiom
+trace — see the axiom-trail comment in Part VI. -/
 theorem kernel_simulable_by_bf
     (decision : KernelDecision)
     (computation : KernelComputation) :
@@ -427,9 +443,9 @@ In natural units where `kB = 1` (which PhysProof uses via `NaturalUnits`),
 this simplifies to `n * T * ln 2`.
 
 The `sorry` is physical: this is an empirical law, not a mathematical
-theorem. It has been experimentally verified to within 5% (Bérut et al.,
-Nature 483, 187-189, 2012). We axiomatize it as a bridge between
-computation and physics. -/
+theorem. It has been experimentally verified at the few-percent level
+(Bérut et al., Nature 483, 187-189, 2012; Jun et al., PRL 113, 190601,
+2014). We axiomatize it as a bridge between computation and physics. -/
 noncomputable def landauerBound (n : ℕ) (T : ℝ) (hT : 0 < T) : ℝ :=
   n * T * Real.log 2
 
@@ -509,53 +525,70 @@ The mathematical structure is:
     │                              ▼
     └──────────establishes────> BF correctness (It-from-Bit) -/
 
-/-- **The Digital Physics Bootstrap Theorem.**
+/-- **The Digital Physics Bootstrap Theorem** (restated, s648 audit).
 
-Under the Digital Physics Axioms, the following are equivalent:
+If the It-from-Bit correctness statement holds — for every finite
+spectrum and adequate fuel, the BF gap detector outputs `[1]` IFF the
+spectrum has a gap; this hypothesis is exactly the statement of the
+proved theorem `it_from_bit` (ItFromBit.lean) — then for EVERY finite
+spectral approximation `spec` of a physical process (including, in
+prose, the physical process of the kernel verifying this very theorem)
+there exist a BF detector, an encoding, and a fuel bound such that the
+detector outputs `[1]` IFF `spec` has a gap.
 
-(a) The Lean kernel accepts the It-from-Bit proof
-    (i.e., `it_from_bit` type-checks)
+**s648 honesty restatement.** The pre-s648 statement was a `P → Q → Q`
+identity: its conclusion (`∃ detector encoding fuel, bfRunOnInput
+detector encoding fuel = some [1]`) was its own second hypothesis with
+the binders renamed, the It-from-Bit hypothesis was bound as
+`_h_itfrombit` and never used, and the conclusion was independently
+satisfiable by any BF program that prints 1 — while this docstring
+claimed a four-way equivalence (a)↔(b)↔(c)↔(d) absent from the type.
+The restated conclusion ties the detector's output to the gap property
+(`FiniteSpectrumHasGap`) by an `↔`, so the It-from-Bit hypothesis is
+now load-bearing.
 
-(b) There exists a BF program that computes whether (a) holds
-    (i.e., the kernel's decision is BF-simulable)
+**What is formalized, and what is not.** Of the prose loop
+(a) the kernel accepts the It-from-Bit proof → (b) the kernel's
+decision is BF-simulable → (c) the gap of the verification process is
+BF-decidable → (d) the correctness of (c) is established by (a):
 
-(c) The BF program in (b) is a physical process with a computable
-    spectral gap (i.e., the gap of its execution is BF-decidable)
+- (a) is the hypothesis below, discharged in this codebase by
+  `it_from_bit`;
+- (b) is proved separately as `kernel_simulable_by_bf` (Part II) and is
+  no longer a hypothesis here — the old binder contributed nothing to
+  the conclusion;
+- (c) is the conclusion, at the level of an ARBITRARY finite spectral
+  approximation: PhysProof has no formal notion of "the spectrum of a
+  kernel run", so instantiating `spec` at the verification process
+  itself remains prose, not Lean;
+- (d) and the four-way equivalence are NOT formalized.
 
-(d) The correctness of (c) is established by the proof in (a)
-    (i.e., It-from-Bit proves BF gap detection works)
-
-The self-referential loop (a) → (b) → (c) → (d) → (a) is consistent.
-
-This is the mathematical content of "the universe is a computer and
-the Lean kernel is the simulation's machine code": the kernel's
-reduction rules (β,δ,ι,ζ,η) are the elementary operations of a
-physical system that verifies its own physical laws. -/
+This is the honest formal residue of "the universe is a computer and
+the Lean kernel is the simulation's machine code". -/
 theorem digital_physics_bootstrap :
-    -- The It-from-Bit theorem has a correct type signature
-    -- (this is verified by the kernel right now, as you read this)
+    -- The It-from-Bit theorem (the statement of `it_from_bit`):
+    -- detector output [1] is EQUIVALENT to the spectrum having a gap
     (∀ (spec : FiniteSpectrum) (fuel : ℕ)
         (hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel),
       (∃ Δ : ℕ, FiniteSpectrumHasGap spec Δ) ↔
         bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel = some [1])
     →
-    -- AND the kernel's type-checking is BF-simulable
-    (∃ (prog : List BFInstruction) (inp : List UInt8) (fuel : ℕ),
-      bfRunOnInput prog inp fuel = some [1])
-    →
-    -- THEN the Digital Physics loop is self-consistent:
-    -- there exists a BF program that detects the spectral gap of
-    -- the physical process of verifying this very theorem.
-    ∃ (detector : List BFInstruction) (encoding : List UInt8) (fuel : ℕ),
-      -- The detector outputs [1] iff the verification process has a gap
-      bfRunOnInput detector encoding fuel = some [1] := by
-  -- The proof is constructive: given the BF program simulating the kernel
-  -- (second hypothesis), that program IS the detector. The encoding of
-  -- the verification process IS the input. The self-referential loop
-  -- closes because BF programs are physical processes, physical processes
-  -- have spectra, and this spectrum is itself BF-computable.
-  intro _h_itfrombit ⟨prog, inp, fuel, hrun⟩
-  exact ⟨prog, inp, fuel, hrun⟩
+    -- THEN every finite spectral approximation of a physical process —
+    -- in particular any spectral approximation of the verification
+    -- process itself — admits a BF detector whose output [1] holds
+    -- IFF the approximation has a gap.
+    ∀ (spec : FiniteSpectrum),
+      ∃ (detector : List BFInstruction) (encoding : List UInt8) (fuel : ℕ),
+        ((∃ Δ : ℕ, FiniteSpectrumHasGap spec Δ) ↔
+          bfRunOnInput detector encoding fuel = some [1]) := by
+  -- The detector is the 102-instruction unary gap detector itself, the
+  -- encoding is the unary encoding of `spec`, and the fuel is the
+  -- explicit bound from the It-from-Bit theorem. The hypothesis supplies
+  -- the biconditional — it is load-bearing, not decoration.
+  intro h_itfrombit spec
+  exact ⟨gapDetectorUnaryAST, encodeUnary spec,
+    (encodeUnary spec).length * 25 + 1200,
+    h_itfrombit spec ((encodeUnary spec).length * 25 + 1200) le_rfl⟩
 
 /-! ## Part VI: The Universe Is a Type Checker
 
@@ -578,7 +611,11 @@ def reductionPhysicsCorrespondence : KernelReduction → String
 /-- Every kernel reduction rule has a physical correspondence. -/
 theorem all_reductions_are_physical (r : KernelReduction) :
     (reductionPhysicsCorrespondence r).length > 0 := by
-  cases r <;> native_decide
+  -- s648: `decide` (kernel-checked) replaces `native_decide` here so this
+  -- lemma does not pull `Lean.ofReduceBool` (compiler trust) into the
+  -- trace via THIS path; the goals are five string-length checks the
+  -- kernel evaluates directly.
+  cases r <;> decide
 
 /-- **Theorem: The Universe Is a Type Checker.**
 
@@ -614,9 +651,10 @@ The millennium problem, restated: PROVE that non-abelian ι-reduction
 has a nonzero Landauer cost.
 
 This theorem is stated as an existence claim: there exist structures
-satisfying the digital physics framework. The `sorry` encodes the
-empirical content — we cannot prove physics from mathematics alone.
-The type signature IS the theorem. -/
+satisfying the digital physics framework. It is sorry-free, but the
+"physical law" conjunct is only the string-level correspondence table
+above — we cannot prove physics from mathematics alone, and the
+empirical content lives in the prose, not the type. -/
 theorem universe_is_typechecker :
     -- There exist 5 reduction rules...
     ∃ (rules : Finset KernelReduction),
@@ -667,8 +705,21 @@ theorem universe_is_typechecker :
 -- propext, Quot.sound, Classical.choice (standard Lean axioms);
 -- the sorry was the GAP between mathematics and physics. That particular
 -- sorry has since closed (gapDetectorUnary_correct proved), removing its
--- sorryAx contribution. The axioms are the KERNEL of reality; the #print
--- below shows the live trace at every build.
+-- sorryAx contribution.
+--
+-- s648 DISCLOSURE: the closure of gapDetectorUnary_correct
+-- (GapCorrectness.lean) runs through the imported BF-execution lemmas of
+-- GapCorrectnessComputation.lean / GapCorrectnessStructureNative.lean,
+-- whose ~50 `native_decide` closures evaluate the BF interpreter via its
+-- compiled `implemented_by` fast path (Interpreter.lean). The live trace
+-- of `universe_is_typechecker` therefore ALSO contains `Lean.ofReduceBool`
+-- — trust in the Lean compiler, a strictly larger trust base than the
+-- three standard axioms. The same applies to `kernel_simulable_by_bf`
+-- above (two `native_decide` closures in its own proof). An earlier
+-- version of this comment omitted the compiler dependency;
+-- `assert_pure_kernel` (which allows only
+-- propext/Classical.choice/Quot.sound) would reject these declarations.
+-- The #print below shows the live trace at every build.
 #print axioms universe_is_typechecker
 
 /-! ## Part VII: The Defense Against Hidden Variables

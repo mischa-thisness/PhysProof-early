@@ -54,6 +54,7 @@ contagion: 0
   unit: "dimensionless (perfect-coherence visibility)"
   theory_bound: "[1, 1]"
   theory_bound_name: "QM upper bound: perfect-coherence Page-Wootters gives V_ext = 1 exactly"
+  witness_level: definitional
   pass: true
   reference: "Page & Wootters, Phys. Rev. D 27, 2885 (1983)"
   doi: "10.1103/PhysRevD.27.2885"

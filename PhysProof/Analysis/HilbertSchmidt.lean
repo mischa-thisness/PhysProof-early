@@ -7,7 +7,7 @@ blocks: transfer_positive, perron_frobenius
 blockedBy: spectral_thm
 desc: Hilbert-Schmidt and trace class operators — compact operator spectral infrastructure
 relevance: Hilbert-Schmidt operators have ∑‖Te_n‖² < ∞ for any ONB. They form a two-sided ideal in B(H), are always compact, and their composition is trace class. The transfer matrix T for lattice gauge theory is Hilbert-Schmidt (continuous kernel on compact domain), so its spectral decomposition T = Σ λ_n |e_n⟩⟨e_n| follows. Without this, transferMatrix_positive (T = A†A) cannot be proved.
-diffRationale: Requires defining the HS norm, proving basis-independence, establishing compactness, and connecting to Mathlib's IsCompactOperator and LinearMap.trace. ~400 lines.
+diffRationale: 1 open sorry (hilbertSchmidt_isCompact, reopened 2026-06-11 when IsHilbertSchmidt was strengthened from the vacuous Fintype form to the genuine Summable form). Requires defining the HS norm, proving basis-independence, establishing compactness via finite-rank approximation, and connecting to Mathlib's IsCompactOperator and LinearMap.trace.
 integrity: 0
 findings: 0
 contagion: 0
@@ -42,12 +42,16 @@ For the PhysProof project, HS operators are essential because:
 
 ## Main definitions
 
-* `IsHilbertSchmidt` — T is Hilbert-Schmidt: ∑ ‖Te_n‖² < ∞
-* `hilbertSchmidtNorm` — ‖T‖_HS = (∑ ‖Te_n‖²)^{1/2}
-* `IsTraceClass` — T is trace class: ∑ s_n(T) < ∞ (singular values)
-* `hilbertSchmidt_isCompact` — HS operators are compact
-* `hilbertSchmidt_spectralDecomp` — spectral decomposition for compact self-adjoint
-* `hilbertSchmidt_sqrtExists` — positive compact HS ⟹ ∃ A, T = A†A
+* `IsHilbertSchmidt` — T is Hilbert-Schmidt: `Summable (fun n => ‖T (b n)‖²)`
+  for some ONB b (genuine infinite-dimensional form since 2026-06-11; the
+  former Fintype form was equivalent to finite-dimensionality of H)
+* `hilbertSchmidtNormSq` — ‖T‖²_HS = ∑ ‖Te_n‖² (Fintype-indexed ONB)
+* `IsTraceClass` — T is trace class: T = AB with A, B Hilbert-Schmidt
+* `hilbertSchmidt_isCompact` — HS operators are compact (OPEN sorry since the
+  2026-06-11 strengthening; needs finite-rank approximation)
+* `compactSelfAdjoint_spectralDecomp` — spectral decomposition for self-adjoint
+  operators on a finite-dimensional space
+* `positiveSelfAdjoint_sqrtExists` — positive self-adjoint ⟹ ∃ A, T = A²
 
 ## References
 
@@ -62,10 +66,17 @@ the finiteness condition sum_n ||Te_n||^2 < infinity for any orthonormal basis.
 They form a two-sided *-ideal in B(H), are always compact, and their composition
 is trace class. For the PhysProof constructive QFT pipeline, the transfer matrix
 of lattice gauge theory has a continuous kernel on a compact domain, making it
-Hilbert-Schmidt. This guarantees compactness and hence a spectral decomposition
-T = sum lambda_n |e_n><e_n|, which is the starting point for extracting the mass
-gap as -log(lambda_1/lambda_0). The positive square root factorization T = A^dagger A
-proved here enables the Osterwalder-Schrader reconstruction of the physical Hilbert space.
+Hilbert-Schmidt, and compactness then yields a spectral decomposition
+T = sum lambda_n |e_n><e_n|, the starting point for extracting the mass gap as
+-log(lambda_1/lambda_0). Status after the 2026-06-11 audit: the IsHilbertSchmidt
+predicate was strengthened from a vacuous Fintype form (which was equivalent to
+finite-dimensionality of H and discriminated nothing about T) to the genuine
+Summable condition; as a consequence hilbertSchmidt_isCompact is reopened as one
+honest open sorry awaiting the finite-rank approximation argument. The spectral
+decomposition (finite-dimensional setting) and the positive square root
+factorization T = A^2 via continuous functional calculus remain genuinely proved;
+the square root enables the Osterwalder-Schrader reconstruction of the physical
+Hilbert space.
 -/
 
 /- REFERENCES
@@ -117,7 +128,8 @@ namespace PhysProof.Analysis
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
 /-- A bounded linear operator T : H → H is Hilbert-Schmidt if ∑_n ‖T(e_n)‖² < ∞
-for some (equivalently, every) orthonormal basis {e_n} of H.
+for some (equivalently, every) orthonormal basis {e_n} of H, expressed here as
+summability of the family `fun n => ‖T (b n)‖ ^ 2`.
 
 The key insight is basis-independence: the sum ∑ ‖Te_n‖² = ∑_{m,n} |⟨Te_n, e_m⟩|²
 is the squared Frobenius norm of the matrix representation, which by Parseval's
@@ -127,13 +139,21 @@ In physics, HS operators correspond to quantum states with finite purity
 Tr(ρ²) < ∞, and to integral operators with square-integrable kernels.
 
 -- gemini-suggest: generalize `IsHilbertSchmidt` to infinite-dimensional Hilbert spaces by replacing `Fintype ι` with a general index type and requiring the sum `∑' n, ‖T (b n)‖ ^ 2` to be summable.
--- STATUS: DEFERRED — current Fintype-based approach works for condensed matter; infinite-dim needs more infrastructure.
+-- STATUS: ACCEPTED — implemented 2026-06-11 (audit). The previous Fintype form
+-- was VACUOUS as a predicate on T: with a `Fintype` ONB the sum is finite and
+-- `C` could be taken to be the sum itself, so every operator on a
+-- finite-dimensional H (and no operator on an infinite-dimensional H,
+-- including genuine HS operators) satisfied it — the predicate encoded only
+-- finite-dimensionality of H. The Summable form below is the genuine
+-- Hilbert-Schmidt condition. Cost of the fix: `hilbertSchmidt_isCompact` no
+-- longer follows from the finite-dimensionality shortcut and is reopened as an
+-- honest sorry.
 
 Reference: Reed & Simon, Methods of Modern Math. Physics I, Def. VI.22;
 Simon, Trace Ideals, Def. 2.1. -/
 def IsHilbertSchmidt (T : H →L[ℂ] H) : Prop :=
-  ∃ (ι : Type) (_ : Fintype ι) (b : OrthonormalBasis ι ℂ H) (C : ℝ),
-    ∑ n, ‖T (b n)‖ ^ 2 ≤ C
+  ∃ (ι : Type) (b : HilbertBasis ι ℂ H),
+    Summable (fun n => ‖T (b n)‖ ^ 2)
 
 /-- The Hilbert-Schmidt norm squared ‖T‖²_HS = ∑_n ‖T(e_n)‖².
 
@@ -162,15 +182,18 @@ def IsTraceClass (T : H →L[ℂ] H) : Prop :=
 
 /-- The Hilbert-Schmidt norm is independent of the choice of orthonormal basis.
 
-If {e_n} and {f_m} are two ONBs and ∑_n ‖Te_n‖² < ∞, then ∑_m ‖Tf_m‖² < ∞
-and the two sums are equal. This follows from Parseval's identity:
+For Fintype-indexed ONBs (the setting of `hilbertSchmidtNormSq`) the two
+finite sums are equal. This follows from Parseval's identity:
 ∑_n ‖Te_n‖² = ∑_{n,m} |⟨Te_n, e_m⟩|² = ∑_{m,n} |⟨Te_n, e_m⟩|² = ∑_m ‖T*f_m‖².
+
+(2026-06-11 audit: the former hypothesis `hsum : ∃ C, ∑ n, ‖T (b₁ n)‖² ≤ C`
+was dropped — it was never used by the proof and is trivially satisfiable
+for a finite sum, so it only narrowed the stated generality.)
 
 Reference: Reed & Simon, Vol I, Thm VI.22. -/
 theorem hilbertSchmidtNormSq_basis_independent (T : H →L[ℂ] H)
     {ι₁ ι₂ : Type*} [Fintype ι₁] [Fintype ι₂]
-    (b₁ : OrthonormalBasis ι₁ ℂ H) (b₂ : OrthonormalBasis ι₂ ℂ H)
-    (hsum : ∃ C : ℝ, ∑ n, ‖T (b₁ n)‖ ^ 2 ≤ C) :
+    (b₁ : OrthonormalBasis ι₁ ℂ H) (b₂ : OrthonormalBasis ι₂ ℂ H) :
     hilbertSchmidtNormSq T b₁ = hilbertSchmidtNormSq T b₂ := by
   -- Both bases are Fintype-indexed, so H is finite-dimensional.
   -- Strategy: ∑_n ‖T(eₙ)‖² = re(Tr(T†T)), and Tr is basis-independent.
@@ -201,18 +224,23 @@ T_N has rank ≤ N, and ‖T - T_N‖ ≤ (∑_{n>N} ‖Te_n‖²)^{1/2} → 0 b
 Since finite-rank operators are compact and compact operators are norm-closed,
 T is compact.
 
+**Reopened 2026-06-11 (audit).** The previous sorry-free proof exploited the
+vacuity of the old `Fintype`-based `IsHilbertSchmidt` (it discarded the bound
+and proved compactness from finite-dimensionality alone). With the genuine
+Summable definition, the finite-rank approximation argument above must
+actually be carried out.
+
 Reference: Reed & Simon, Vol I, Thm VI.22;
 Conway, A Course in Functional Analysis, Thm II.4.6. -/
 theorem hilbertSchmidt_isCompact (T : H →L[ℂ] H) (hhs : IsHilbertSchmidt T) :
     IsCompactOperator T := by
-  -- IsHilbertSchmidt requires a Fintype-indexed ONB, which makes H finite-dimensional.
-  -- In a finite-dimensional complete space, every bounded operator is compact.
-  obtain ⟨ι, hfin, b, _, _⟩ := hhs
-  haveI : Module.Finite ℂ H := Module.Finite.of_basis b.toBasis
-  haveI : FiniteDimensional ℂ H := inferInstance
-  haveI : LocallyCompactSpace H :=
-    LocallyCompactSpace.of_finiteDimensional_of_complete ℂ H
-  exact isCompactOperator_of_locallyCompactSpace_rng T
+  -- NOTE: reopened 2026-06-11 when IsHilbertSchmidt was strengthened from the
+  -- vacuous Fintype form (equivalent to FiniteDimensional ℂ H) to the genuine
+  -- Summable form. Needs the finite-rank approximation argument: truncate along
+  -- the ONB from hhs, bound the tail by the summable remainder, and use that
+  -- compact operators are closed in operator norm
+  -- (Mathlib: isCompactOperator_of_tendsto / finite-rank operators are compact).
+  sorry
 
 /-- Spectral decomposition for a self-adjoint operator on a finite-dimensional Hilbert space.
 
@@ -224,8 +252,10 @@ where T(eᵢ) = λᵢ eᵢ and {eᵢ} is an ONB.
 The eigenvalues are real (self-adjointness) and sorted in decreasing order.
 This is the spectral theorem for compact operators in finite dimensions, which is
 much simpler than the full spectral theorem for unbounded operators (SpectralTheorem.lean).
-It suffices for the transfer matrix because Hilbert-Schmidt operators make H finite-dimensional
-(in the current `IsHilbertSchmidt` formulation with `Fintype`-indexed ONB).
+(2026-06-11 audit note: until the audit, `IsHilbertSchmidt` was `Fintype`-indexed and
+forced H to be finite-dimensional, so this decomposition "sufficed for the transfer
+matrix" only via that vacuity. With the genuine Summable form, the finite-dimensional
+scope here is carried honestly by the explicit `[FiniteDimensional ℂ H]` instance.)
 
 Note: The original structure indexed by ℕ with orthonormality ⟨eᵢ,eⱼ⟩ = δᵢⱼ for ALL i,j ∈ ℕ
 is unfillable in finite dimensions (only finrank-many orthonormal vectors exist). This version
@@ -282,6 +312,10 @@ Then A² = Σ_n λ_n |e_n⟩⟨e_n| = T.
 This is the key factorization needed for:
 - OS reconstruction: T = A†A proves reflection positivity
 - Transfer matrix: T_lattice = A²_lattice gives the OS Hilbert space
+
+The compact operator hypothesis is included for downstream compatibility
+(HS ⟹ compact) but the CFC.sqrt proof only needs self-adjointness +
+positivity — `hcompact` is not consumed.
 
 Reference: Reed & Simon, Vol I, Thm VI.9;
 Osterwalder & Seiler, Ann. Physics 110 (1978), Thm 2.1. -/
@@ -365,7 +399,10 @@ end PhysProof.Analysis
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof.Analysis
 assert_no_sorry continuousKernel_hilbertSchmidtNorm_finite
-assert_no_sorry hilbertSchmidt_isCompact
+-- assert_no_sorry hilbertSchmidt_isCompact -- disabled 2026-06-11: reopened as an
+--   honest sorry when IsHilbertSchmidt was strengthened from the vacuous Fintype
+--   form to the genuine Summable form (the old proof used finite-dimensionality,
+--   not the HS bound).
 assert_no_sorry hilbertSchmidtNormSq_basis_independent
 assert_no_sorry positiveSelfAdjoint_sqrtExists
 assert_no_sorry compactSelfAdjoint_spectralDecomp

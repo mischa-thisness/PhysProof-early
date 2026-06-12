@@ -9,14 +9,16 @@ Content (advisory — a meter, never a gate):
   - TEMPLATE FATIGUE: share of recent entries that use the rote
     "what I noticed about my own process" + "what I'm wondering" pairing.
     76% / 53% at audit time; the point is to nudge toward variety, not forbid.
-  - BODYLESS GUARD: an entry whose prose body (after stripping the SVG, the
-    haiku comment and the bold title line) is shorter than a floor. This is
-    the #280-284 regression (title + haiku + diagram, no reflection) made
-    mechanical instead of relying on author discipline.
   - 00:00 STAMPS: a bold timestamp ending in 00:00 — almost always an
     end-of-session backfill placeholder masquerading as an hourly entry.
 
 Structure (``--strict`` turns these into a non-zero exit):
+  - BODYLESS GUARD: an entry whose prose body (after stripping the SVG, the
+    haiku comment and the bold title line) is shorter than a floor. This is
+    the #280-284 regression (title + haiku + diagram, no reflection) made
+    mechanical instead of relying on author discipline — a content-shaped
+    check deliberately promoted into the strict gate so it cannot recur
+    silently.
   - DUPLICATE n: the ``n`` field is not a primary key today (sub-orchestrator
     local counters leaked in the early era). New duplicates are real bugs.
   - SEQUENCE GAPS: monotonicity is enforced at emit time but contiguity is
@@ -177,12 +179,6 @@ def report(a: Dict) -> List[str]:
              f"({pct:.0f}%) use the rote 'noticed/wondering' pairing"
              + (f" — e.g. #{a['rote'][0]}" if a["rote"] else "")
              + ("  ← consider varying the structure" if pct >= 60 else ""))
-    if a["bodyless"]:
-        ex = ", ".join(f"#{n} ({w}w)" for n, w in a["bodyless"])
-        L.append(f"  • BODYLESS: {len(a['bodyless'])} entry(ies) under "
-                 f"{BODY_FLOOR_WORDS} words of prose — {ex}")
-    else:
-        L.append(f"  • bodyless: none (all ≥ {BODY_FLOOR_WORDS} prose words) ✓")
     if a["midnight"]:
         L.append("  • 00:00 stamps (likely backfill): "
                  + ", ".join(f"#{n}" for n in a["midnight"]))
@@ -190,6 +186,12 @@ def report(a: Dict) -> List[str]:
         L.append("  • 00:00 backfill stamps: none ✓")
     L.append("")
     L.append("Structure:")
+    if a["bodyless"]:
+        ex = ", ".join(f"#{n} ({w}w)" for n, w in a["bodyless"])
+        L.append(f"  • BODYLESS: {len(a['bodyless'])} entry(ies) under "
+                 f"{BODY_FLOOR_WORDS} words of prose — {ex}")
+    else:
+        L.append(f"  • bodyless: none (all ≥ {BODY_FLOOR_WORDS} prose words) ✓")
     if a["dupes"]:
         L.append("  • DUPLICATE n: "
                  + ", ".join(f"{n}×{c}" for n, c in sorted(a["dupes"].items())))

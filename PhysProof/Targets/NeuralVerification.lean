@@ -158,7 +158,7 @@ PAPER: George et al. (2026), Appendix E
 -/
 
 /- NARRATIVE
-This module bridges PhysProof's discrete It-from-Bit gap detector to the continuum, formalizing the idea that verified neural networks can serve as certified detectors of spectral gaps in finite-dimensional quantum Hamiltonians, with the lattice Yang-Mills mass gap as the motivating target. It follows George et al.'s TorchLean framework (arXiv:2602.22631, 2026) for SSA/DAG computation-graph semantics (OpKind, GraphNode, ComputationGraph) and Interval Bound Propagation, combined with the classical Universal Approximation Theorem of Cybenko (1989) and Hornik (1991). Its centerpiece, universal_approximation_scalar_unconditional, is a genuine, fully honest proof: it constructs an explicit ReLU MLP (via cybenkoMLP and the explicit weight matrices cybenkoW₁/cybenkoB₁/cybenkoW₂/cybenkoB₂) realizing a piecewise-linear interpolant and proves uniform ε-approximation on any compact interval from uniform continuity, with no axiom dependency. Supporting results include reluMLP_continuous, ibp_relu_sound, ibp_affine_relu_sound, spectralGapMatrix_nonneg, and flattenMatrix_continuous, all proved outright. Contrary to the now-stale narrative claiming four sorry-carrying declarations with three open, the file currently contains zero sorry proof-terms and zero local axiom declarations; the four key results are guarded by assert_no_sorry. Honestly, several capstones remain conditional-form: spectralGapMatrix_continuous(_split) take eigenvalue continuity as hypotheses (pending a Mathlib Weyl-perturbation API), and neural_extends_bf_gap_detection, neural_simulation_thesis, and neural_yangmills_gap_bound repackage supplied witnesses or premises. The unconditional gap-detection extension lives downstream in NeuralGapDetection.lean, where it depends on Mathlib-debt axioms.
+This module bridges PhysProof's discrete It-from-Bit gap detector to the continuum, formalizing the idea that verified neural networks can serve as certified detectors of spectral gaps in finite-dimensional quantum Hamiltonians, with the lattice Yang-Mills mass gap as the motivating target. It follows George et al.'s TorchLean framework (arXiv:2602.22631, 2026) for SSA/DAG computation-graph semantics (OpKind, GraphNode, ComputationGraph) and Interval Bound Propagation, combined with the classical Universal Approximation Theorem of Cybenko (1989) and Hornik (1991). Its centerpiece, universal_approximation_scalar_unconditional, is a genuine, fully honest proof: it constructs an explicit ReLU MLP (via cybenkoMLP and the explicit weight matrices cybenkoW₁/cybenkoB₁/cybenkoW₂/cybenkoB₂) realizing a piecewise-linear interpolant and proves uniform ε-approximation on any compact interval from uniform continuity, with no axiom dependency. Supporting results include reluMLP_continuous, ibp_relu_sound, ibp_affine_relu_sound, spectralGapMatrix_nonneg, and flattenMatrix_continuous, all proved outright (ibp_affine_relu_sound since s647 — the audit found its previous conclusion was a vacuous existential satisfied by the output value itself, with the input intervals unused; it now proves the concrete propagated IBP endpoints). Contrary to the now-stale narrative claiming four sorry-carrying declarations with three open, the file currently contains zero sorry proof-terms and zero local axiom declarations; the four key results are guarded by assert_no_sorry. Honestly, several capstones remain conditional-form: spectralGapMatrix_continuous(_split) take eigenvalue continuity as hypotheses (pending a Mathlib Weyl-perturbation API), and neural_extends_bf_gap_detection, neural_simulation_thesis, and neural_yangmills_gap_bound repackage supplied witnesses or premises. The unconditional gap-detection extension lives downstream in NeuralGapDetection.lean, where it depends on Mathlib-debt axioms.
 -/
 
 set_option autoImplicit false
@@ -854,28 +854,52 @@ theorem ibp_relu_sound (I : Interval) (x : ℝ) (hx : I.contains x) :
 
 /-- **IBP Soundness for a single-layer affine map + ReLU.**
 
-If all inputs xⱼ ∈ [lⱼ, uⱼ], then the output of relu(Σ wⱼxⱼ + b)
-is contained in a computable interval.
+If all inputs xⱼ ∈ [lⱼ, uⱼ], then the output relu(Σ wⱼxⱼ + b) lies in
+the COMPUTED interval
+
+  `[ relu(Σⱼ min(wⱼlⱼ, wⱼuⱼ) + b) , relu(Σⱼ max(wⱼlⱼ, wⱼuⱼ) + b) ]`,
+
+the exact interval the IBP affine transfer rule propagates: each
+coordinate contributes its worst-case endpoint (which endpoint depends
+on the sign of wⱼ), the endpoints are summed and shifted by the bias,
+and the monotone ReLU rule of `ibp_relu_sound` is applied on top.
 
 This is a simplified version of TorchLean's end-to-end graph theorem
 (Theorem D.2: `evalGraphRec` soundness) restricted to a single
 affine + ReLU layer.
 
+Session 647 (audit fix): the previous statement concluded only
+`∃ L U, L ≤ U ∧ L ≤ relu(...) ∧ relu(...) ≤ U`, which holds for ANY
+real value (take L = U = the value itself) — the input-interval
+hypotheses were unused and the theorem carried no IBP content. The
+bounds are now the concrete propagated endpoints, so the input
+intervals are load-bearing. (The redundant `hbounds : ∀ i, lo i ≤ hi i`
+hypothesis was dropped; it follows pointwise from `hx`.)
+
 Reference: George et al. (2026), Section 2.4, Theorems D.1-D.2;
 Gowal et al. (2018) for the original IBP algorithm -/
 theorem ibp_affine_relu_sound
     {n : ℕ} (w : Fin n → ℝ) (b : ℝ)
-    (lo hi : Fin n → ℝ) (hbounds : ∀ i, lo i ≤ hi i)
+    (lo hi : Fin n → ℝ)
     (x : Fin n → ℝ) (hx : ∀ i, lo i ≤ x i ∧ x i ≤ hi i) :
-    ∃ (L U : ℝ), L ≤ U ∧
-      L ≤ relu (∑ i, w i * x i + b) ∧
-      relu (∑ i, w i * x i + b) ≤ U := by
-  -- The output relu(Σ wᵢxᵢ + b) is bounded by:
-  -- L = relu(Σ min(wᵢlᵢ, wᵢuᵢ) + b)  (worst-case lower bound)
-  -- U = relu(Σ max(wᵢlᵢ, wᵢuᵢ) + b)  (worst-case upper bound)
-  -- For now, we use the trivial bound [0, ∞) since relu ≥ 0.
-  exact ⟨0, relu (∑ i, w i * x i + b), relu_nonneg _,
-    relu_nonneg _, le_refl _⟩
+    relu (∑ i, min (w i * lo i) (w i * hi i) + b)
+        ≤ relu (∑ i, w i * x i + b) ∧
+    relu (∑ i, w i * x i + b)
+        ≤ relu (∑ i, max (w i * lo i) (w i * hi i) + b) := by
+  -- Per-coordinate worst-case bounds: w i * x i lies between
+  -- w i * lo i and w i * hi i (in one order or the other, depending
+  -- on the sign of w i), hence between their min and max.
+  have hlow : ∀ i, min (w i * lo i) (w i * hi i) ≤ w i * x i := fun i => by
+    rcases le_or_gt 0 (w i) with hw | hw
+    · exact le_trans (min_le_left _ _) (mul_le_mul_of_nonneg_left (hx i).1 hw)
+    · exact le_trans (min_le_right _ _) (mul_le_mul_of_nonpos_left (hx i).2 hw.le)
+  have hhigh : ∀ i, w i * x i ≤ max (w i * lo i) (w i * hi i) := fun i => by
+    rcases le_or_gt 0 (w i) with hw | hw
+    · exact le_trans (mul_le_mul_of_nonneg_left (hx i).2 hw) (le_max_right _ _)
+    · exact le_trans (mul_le_mul_of_nonpos_left (hx i).1 hw.le) (le_max_left _ _)
+  -- Sum the per-coordinate bounds, shift by the bias, apply ReLU monotonicity.
+  exact ⟨relu_mono (add_le_add (Finset.sum_le_sum fun i _ => hlow i) le_rfl),
+    relu_mono (add_le_add (Finset.sum_le_sum fun i _ => hhigh i) le_rfl)⟩
 
 /-! ## Part V: Neural Spectral Gap Detection
 

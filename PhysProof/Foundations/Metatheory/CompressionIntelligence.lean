@@ -48,16 +48,23 @@ Shannon's ~1 bit/char estimate (1951) and the modern empirics (Delétang 2023,
 Huang 2024), evidence not theorem. The optimal-compressor-is-ideal claim is a
 permanentGap, because the Kolmogorov-optimal compressor is classically
 uncomputable (in-house anchor K_not_computable proves the weaker fact that K is
-not a function of string length). The ONLY non-tautological content is three PERMANENT honest-gap
+not a function of string length). The three PERMANENT honest-gap
 sorrys — compression_is_not_understanding, optimal_compressor_unrealizable,
-loss_minimization_is_not_agency — tagged compression-intelligence /
-permanent-by-design / DO NOT DISCHARGE. Following the HonestGaps/ChiangTest idiom
-their statements are non-contradictory and not syntactically vacuous (discriminating
-existentials, no True/reflexive conclusion) so the project's own detect-vacuous /
-detect-exfalso scanners pass them; CANDID NOTE: the literal Lean statements are
-deliberately weak non-vacuous shadows of the intended semantic claims (which name
-"understanding", "the optimal-compression ideal", and "agency" — none formalizable
-here), and the sorry marks the intended claim as open, not the literal one. Status:
+loss_minimization_is_not_agency — are tagged compression-intelligence /
+permanent-by-design / DO NOT DISCHARGE, following the HonestGaps/ChiangTest idiom.
+CANDID NOTE (corrected by source audit 2026-06-11, s646): the audit found the
+original ∀-forms of gaps 1 and 3 were FALSE — refutable at any subsingleton α,
+since FinDist (Fin 1) has exactly one element, making "understands p ∧ ∃ r,
+¬ understands r" unsatisfiable while the hypotheses held — so both now carry an
+explicit non-degeneracy hypothesis (∃ r₀, r₀ ≠ p). With that fix all three literal
+Props are TRUE but provable with degenerate witnesses (understands := (· = p);
+attainsOptimum := (· = const 0), const 0 ≠ const 1 on the FinDist-forced-nonempty
+α; bearsAgency := (· = p)) — disclosed per-theorem. The intended semantic claims —
+"understanding", "the optimal-compression ideal", "agency" — are not formalizable
+here; they live in this prose and the docstrings, and each sorry marks the
+intended claim as open, not the literal one (the s573 vacuous-existential-sorry
+trap, named in-module). The statements remain syntactically non-vacuous, so the
+syntactic detect-vacuous / detect-exfalso scanners pass them. Status:
 zero axioms; three permanent sorrys by design; the substantive sorry-free
 declarations are assert_no_sorry + assert_pure_kernel guarded.
 -/
@@ -106,19 +113,28 @@ as `RevElephantTaxonomy`/`ChiangTest` — see **heartbeat 85**.
 
 What is NOT a tautology: the four `provenInHouse` claims are backed by GENUINE
 theorems in the `InformationTheory/` subtree, restated as typechecking `example`s
-below; and the three **permanent honest-gap sorrys** are the only non-tautological
-statements. A reader who stops at a green `theorem` keyword will over-read the
-classifier and under-read the gaps.
+below. The three **permanent honest-gap sorrys** mark the open gaps, but their
+literal Props are provable with degenerate witnesses (audit 2026-06-11 — see the
+Policy section below), so the gap content lives in their docstrings and prose. A
+reader who stops at a green `theorem` keyword will over-read the classifier and
+under-read the gaps.
 
 ## Policy: the three sorrys are PERMANENT (HonestGaps.lean idiom)
 
 Typed `sorry`, not `axiom`, so they stay visible in `.sorry-db` and land in the
 `stuck` bucket. Tagged `compression-intelligence` / `permanent-by-design` /
-`DO NOT DISCHARGE`. Their statements are non-contradictory and not syntactically
-vacuous (discriminating existentials) so the project's own `detect-vacuous` /
-`detect-exfalso` scanners pass them. CANDID: the literal statements are weak
-non-vacuous shadows; the sorry marks the *intended* semantic claim (about
-"understanding", the "optimal-compression ideal", "agency") as open.
+`DO NOT DISCHARGE`.
+
+CANDID (corrected by audit 2026-06-11, s646): the audit found the original
+∀-forms of gaps 1 and 3 **false** (refutable at subsingleton `α`, where
+`FinDist (Fin 1)` has exactly one element); both now carry an explicit
+non-degeneracy hypothesis `(∃ r₀, r₀ ≠ p)`. With that fix, all three literal
+Props are true but **provable with degenerate witnesses** (named in each
+docstring) — not open formal problems. The intended semantic claims (about
+"understanding", the "optimal-compression ideal", "agency") are not
+formalizable in this vocabulary; each sorry is the permanent symbolic marker
+of the *intended* claim being open, not the literal one. Discharging a sorry
+with the degenerate witnesses would remove the marker without closing the gap.
 -/
 
 namespace PhysProof.Metatheory.Compression
@@ -323,12 +339,13 @@ theorem compression_claims_audit :
 
 /-! ## The three permanent honest-gap sorrys (HonestGaps.lean idiom)
 
-The ONLY non-tautological statements in the module. Tagged `compression-intelligence`,
-`permanent-by-design`, `DO NOT DISCHARGE`. Typed `sorry`, not `axiom`. Their
-statements are non-contradictory and not syntactically vacuous (discriminating
-existentials, modelled on `is_implies_ought_gap` / `structural_weightiness_gap`) so
-the project's own scanners pass them. CANDID: each literal statement is a weak
-non-vacuous shadow; the sorry marks the *intended* semantic claim as open. -/
+These mark the three open gaps behind the slogan. Tagged
+`compression-intelligence`, `permanent-by-design`, `DO NOT DISCHARGE`. Typed
+`sorry`, not `axiom`. CANDID (corrected by audit 2026-06-11, s646): the original
+∀-forms of gaps 1 and 3 were FALSE at subsingleton `α` and now carry an explicit
+non-degeneracy hypothesis; all three literal Props are provable with degenerate
+witnesses (named in each docstring). The sorrys mark the *intended* semantic
+claims as open, not the literal ones — the intended claims live in prose. -/
 
 /-- **Gap 1 — compression is not understanding. PERMANENT honest-gap sorry.**
 
@@ -340,14 +357,31 @@ non-vacuous shadow; the sorry marks the *intended* semantic claim as open. -/
     of language even are. "Understanding" is not formalized here; the sorry is the
     admission that compression does not supply it.
 
-    DO NOT DISCHARGE — the sorry is the content of the admission. -/
+    CANDOR (audit 2026-06-11, s646). The original form — without the
+    `(∃ r₀, r₀ ≠ p)` hypothesis — was FALSE: for `α := Fin 1` the type
+    `FinDist (Fin 1)` has exactly one element (`sum_one` pins `prob ≡ 1`),
+    so `understands p ∧ ∃ r, ¬ understands r` was unsatisfiable while the
+    hypotheses held. The non-degeneracy hypothesis below repairs that. The
+    repaired Prop is provable with the degenerate witness
+    `understands := (· = p)`, `r := r₀` — the typed vocabulary cannot
+    express semantic grounding, so the admission lives in this prose. The
+    `sorry` is its symbolic permanent marker, not an open formal problem.
+
+    DO NOT DISCHARGE — the sorry is the marker of the admission. -/
 theorem compression_is_not_understanding :
     ∀ {α : Type} [Fintype α] (p q : FinDist α), (∀ i, 0 < q.prob i) →
+      -- Non-degeneracy: the source space carries at least two distinct
+      -- distributions (added s646; the unconditional form was false at
+      -- subsingleton α — see CANDOR in the docstring).
+      (∃ r₀ : FinDist α, r₀ ≠ p) →
       ∃ understands : FinDist α → Prop,
         understands p ∧ ∃ r : FinDist α, ¬ understands r := by
   sorry
   -- HONEST_OPEN_GAP (compression-intelligence). Permanent sorry. Do not discharge.
   -- Low cross-entropy is predictive accuracy, not semantic grounding.
+  -- NOTE (audit 2026-06-11): restated — original was false at Fin 1; the
+  -- repaired literal Prop is provable with degenerate witnesses; the sorry
+  -- is symbolic — see the docstring CANDOR.
 
 /-- **Gap 2 — the optimal compressor is unrealizable. PERMANENT honest-gap sorry.**
 
@@ -361,14 +395,27 @@ theorem compression_is_not_understanding :
     the thesis-level admission that the ideal is not attained by any realizable
     system, only approached.
 
-    DO NOT DISCHARGE — the sorry is the content of the admission. -/
+    CANDOR (audit 2026-06-11, s646): the literal Prop below is provable with
+    degenerate witnesses — `attainsOptimum := (· = fun _ => 0)`,
+    `ℓ_ideal := fun _ => 0`, `ℓ_real := fun _ => 1`, distinct because a
+    `FinDist α` forces `α` nonempty. The typed vocabulary cannot express
+    "Kolmogorov-optimal" or "realizable"; the admission lives in this prose
+    and in `K_not_computable`. The `sorry` is its symbolic permanent marker,
+    not an open formal problem.
+
+    DO NOT DISCHARGE — the sorry is the marker of the admission. -/
 theorem optimal_compressor_unrealizable :
     ∀ {α : Type} [Fintype α] (_p : FinDist α),
+      -- This shape is a weak shadow: "Kolmogorov-optimal" and "realizable"
+      -- are not formalizable here (see CANDOR in the docstring — the Prop
+      -- closes with degenerate witnesses).
       ∃ (attainsOptimum : (α → ℕ) → Prop) (ℓ_ideal : α → ℕ),
         attainsOptimum ℓ_ideal ∧ ∃ ℓ_real : α → ℕ, ¬ attainsOptimum ℓ_real := by
   sorry
   -- HONEST_OPEN_GAP (compression-intelligence). Permanent sorry. Do not discharge.
   -- K is classically uncomputable (in-house: K_not_computable = not a function of length); the optimal compressor is an unreachable ideal.
+  -- NOTE (audit 2026-06-11): literal Prop provable with degenerate
+  -- witnesses; the sorry is symbolic — see the docstring CANDOR.
 
 /-- **Gap 3 — loss minimization is not agency. PERMANENT honest-gap sorry.**
 
@@ -380,14 +427,31 @@ theorem optimal_compressor_unrealizable :
     intentional agency). "Agency" is not formalized here; the sorry is the
     admission.
 
-    DO NOT DISCHARGE — the sorry is the content of the admission. -/
+    CANDOR (audit 2026-06-11, s646). The original form — without the
+    `(∃ r₀, r₀ ≠ p)` hypothesis — was FALSE at subsingleton `α`, exactly as
+    in `compression_is_not_understanding` (the only `r : FinDist (Fin 1)` is
+    `p` itself). The non-degeneracy hypothesis below repairs that. The
+    repaired Prop is provable with the degenerate witness
+    `bearsAgency := (· = p)`, `r := r₀` — the typed vocabulary cannot
+    express goal-bearing, liability-bearing agency, so the admission lives
+    in this prose. The `sorry` is its symbolic permanent marker, not an open
+    formal problem.
+
+    DO NOT DISCHARGE — the sorry is the marker of the admission. -/
 theorem loss_minimization_is_not_agency :
     ∀ {α : Type} [Fintype α] (p : FinDist α),
+      -- Non-degeneracy: at least two distinct distributions (added s646;
+      -- the unconditional form was false at subsingleton α — see CANDOR
+      -- in the docstring).
+      (∃ r₀ : FinDist α, r₀ ≠ p) →
       ∃ bearsAgency : FinDist α → Prop,
         bearsAgency p ∧ ∃ r : FinDist α, ¬ bearsAgency r := by
   sorry
   -- HONEST_OPEN_GAP (compression-intelligence). Permanent sorry. Do not discharge.
   -- A cross-entropy objective is not a goal-bearing, liability-bearing agent.
+  -- NOTE (audit 2026-06-11): restated — original was false at Fin 1; the
+  -- repaired literal Prop is provable with degenerate witnesses; the sorry
+  -- is symbolic — see the docstring CANDOR.
 
 /-- Aggregate: the three permanent admissions of this module, on record. -/
 def compressionPermanentGaps : List String :=

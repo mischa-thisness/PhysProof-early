@@ -56,9 +56,15 @@ def load_json(path, default=None):
 def ensure_fresh_reports():
     """Refresh the 3 auxiliary reports if they're older than sorry-db, then
     sync silent axiom-discharge findings into .sorry-db so the classifier
-    sees them as tracked entries."""
+    sees them as tracked entries.
+
+    Returns a list of failure dicts ({script, report, returncode,
+    stderr_tail}) so the caller can fail loud instead of silently
+    classifying against a stale or missing report (a crashed detector must
+    never inflate the genuine count)."""
+    failures = []
     if not os.path.exists(SORRY_DB):
-        return
+        return failures
     ref_mtime = os.path.getmtime(SORRY_DB)
     for script, report in [
         ("detect-conditional-form.py", CONDITIONAL_REPORT),
@@ -71,16 +77,37 @@ def ensure_fresh_reports():
         elif os.path.getmtime(report) < ref_mtime - 60:
             need_refresh = True
         if need_refresh:
-            subprocess.run(
+            r = subprocess.run(
                 ["python3", f"scripts/{script}", "--summary"],
-                cwd=PROJECT_DIR, capture_output=True,
+                cwd=PROJECT_DIR, capture_output=True, text=True,
             )
+            if r.returncode != 0:
+                tail = (r.stderr or "").strip()[-500:]
+                print(f"WARNING: {script} exited {r.returncode} during report "
+                      f"refresh; stderr tail:\n{tail}", file=sys.stderr)
+                failures.append({
+                    "script": script,
+                    "report": os.path.relpath(report, PROJECT_DIR),
+                    "returncode": r.returncode,
+                    "stderr_tail": tail,
+                })
     # Silent axiom-discharge findings → tracked entries (idempotent no-op
     # when nothing is silent). Must run AFTER detect-axiom-discharge.py.
-    subprocess.run(
+    r = subprocess.run(
         ["python3", "scripts/register-axiom-discharged.py"],
-        cwd=PROJECT_DIR, capture_output=True,
+        cwd=PROJECT_DIR, capture_output=True, text=True,
     )
+    if r.returncode != 0:
+        tail = (r.stderr or "").strip()[-500:]
+        print(f"WARNING: register-axiom-discharged.py exited {r.returncode}; "
+              f"stderr tail:\n{tail}", file=sys.stderr)
+        failures.append({
+            "script": "register-axiom-discharged.py",
+            "report": os.path.relpath(SORRY_DB, PROJECT_DIR),
+            "returncode": r.returncode,
+            "stderr_tail": tail,
+        })
+    return failures
 
 
 def build_classifier():
@@ -142,7 +169,21 @@ def main():
                     help="emit briefing-style markdown block")
     args = ap.parse_args()
 
-    ensure_fresh_reports()
+    detector_failures = ensure_fresh_reports()
+    # Fail loud when a detector crashed AND its report file is absent —
+    # load_json's empty default would classify every done theorem as
+    # 'genuine', silently inflating the honest count.
+    fatal = [
+        f for f in detector_failures
+        if not os.path.exists(os.path.join(PROJECT_DIR, f["report"]))
+    ]
+    if fatal:
+        for f in fatal:
+            print(f"ERROR: {f['script']} failed (exit {f['returncode']}) and "
+                  f"{f['report']} is missing — classification would default "
+                  f"to 'genuine'. Aborting.", file=sys.stderr)
+        return 1
+
     db = load_json(SORRY_DB)
     if not db:
         print("No .sorry-db found.", file=sys.stderr)
@@ -203,6 +244,14 @@ def main():
             "genuine": "default: proof does actual work (or at least typechecks without the above red flags)",
         },
     }
+    if detector_failures:
+        # Surface non-fatal detector crashes (stale-but-present reports) so
+        # the briefing can flag that this classification may be stale.
+        summary["detector_failures"] = detector_failures
+        print(f"WARNING: {len(detector_failures)} detector(s) failed during "
+              f"refresh — classification used stale report(s); see "
+              f"'detector_failures' in {os.path.relpath(SUMMARY_PATH, PROJECT_DIR)}",
+              file=sys.stderr)
 
     # Consistency guard (2026-05-20 audit): the classified headline_done
     # (count of done-status declarations) must agree with .sorry-db's own

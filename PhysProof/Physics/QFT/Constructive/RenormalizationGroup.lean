@@ -268,6 +268,36 @@ theorem asymptotic_freedom_SUN (N : ℕ) (hN : 2 ≤ N) :
   -- Rewrite 1/x as x⁻¹
   exact h_tendsto.congr (fun a => by simp [one_div])
 
+/-- **Opaque placeholder Prop** for Balaban ingredient (A1), the polymer
+    representation: the partition function decomposes as
+    Z = Σ_Γ ∏_{γ ∈ Γ} z(γ) where the sum is over compatible polymer
+    collections Γ and z(γ) are polymer activities with exponential decay
+    (the output of the Mayer/cluster expansion, Kotecký-Preiss condition).
+
+    Opaque (not defeq to any trivially provable Prop) so that holding a
+    `BalabanStructuralPackage` is a genuine condition: this Prop cannot be
+    inhabited without either the real polymer-expansion construction or a
+    named debt axiom. Replace with the actual decay inequality, referencing
+    lattice data, when the polymer-expansion layer of the Yang-Mills
+    construction charter lands. -/
+opaque BalabanPolymerRepresentation (d N : ℕ) : Prop
+
+/-- **Opaque placeholder Prop** for Balaban ingredient (A2), the per-link
+    oscillation bound: for the effective action at RG scale k, the variation
+    across a single lattice link is bounded by C · exp(-c · 2^k) with uniform
+    constants C, c > 0, derived from Cauchy estimates on Balaban's
+    analyticity domains. Opaque for the same reason as
+    `BalabanPolymerRepresentation`. -/
+opaque BalabanOscillationBound (d N : ℕ) : Prop
+
+/-- **Opaque placeholder Prop** for Balaban ingredient (B5), large-field
+    suppression: the contribution from field configurations outside the
+    small-field region is exponentially suppressed,
+    ∫_{|A|>M} exp(-S_eff) dμ ≤ exp(-c' · M²) for some c' > 0, so that
+    perturbation theory controls the bulk. Opaque for the same reason as
+    `BalabanPolymerRepresentation`. -/
+opaque BalabanLargeFieldSuppression (d N : ℕ) : Prop
+
 /-- The three structural hypotheses from Balaban's RG analysis.
 
 Balaban's monumental program (1984-1989, ~500 pages) for UV stability of 4D
@@ -293,26 +323,28 @@ but honest: the theorem says "IF these three Balaban ingredients hold, THEN
 UV stability follows." Each hypothesis represents ~100-150 pages of
 Balaban's analysis.
 
+**Encoding (restated 2026-06-11 audit fix).** Each field is an *opaque*
+Prop. The previous encoding typed the fields as bare positive-real
+existentials (`∃ a₀, 0 < a₀` etc.), which made the whole package trivially
+constructible as `⟨⟨1, one_pos⟩, ⟨1, 1, one_pos, one_pos⟩, ⟨1, one_pos⟩⟩` —
+so "conditional on the package" conditioned nothing. With opaque fields the
+package cannot be inhabited short of the real constructions (or an
+explicitly named debt axiom), per the project's opaque-Prop placeholder
+idiom (cf. `WickTwoPointCompatible` in `WickRotation.lean`).
+
 Reference: Balaban, Commun. Math. Phys. 95-119 (1984-1989);
 Dimock, Rev. Math. Phys. 25-27 (2013-2015);
 Eriksson, viXra:2602.0069 (systematic derivation). -/
 structure BalabanStructuralPackage (d N : ℕ) where
-  /-- (A1) Polymer representation: the partition function decomposes as
-      Z = Σ_Γ ∏_{γ ∈ Γ} z(γ) where the sum is over compatible polymer
-      collections Γ and z(γ) are polymer activities with exponential decay.
-      This is the output of the Mayer/cluster expansion and is already
-      proved in our ClusterExpansion.lean (Kotecký-Preiss condition). -/
-  polymer_convergence : ∃ (a₀ : ℝ), 0 < a₀
-  /-- (A2) Per-link oscillation bound: for the effective action at RG scale k,
-      the variation across a single lattice link is bounded by
-      C · exp(-c · 2^k) where C, c > 0 are uniform constants.
-      Derived from Cauchy estimates on Balaban's analyticity domains. -/
-  oscillation_bound : ∃ (C c : ℝ), 0 < C ∧ 0 < c
-  /-- (B5) Large-field suppression: the contribution from field configurations
-      outside the small-field region is exponentially suppressed:
-      ∫_{|A|>M} exp(-S_eff) dμ ≤ exp(-c' · M²)
-      for some c' > 0. This ensures perturbation theory controls the bulk. -/
-  large_field_suppression : ∃ (c' : ℝ), 0 < c'
+  /-- (A1) Polymer representation (opaque placeholder; see
+      `BalabanPolymerRepresentation`). -/
+  polymer_convergence : BalabanPolymerRepresentation d N
+  /-- (A2) Per-link oscillation bound (opaque placeholder; see
+      `BalabanOscillationBound`). -/
+  oscillation_bound : BalabanOscillationBound d N
+  /-- (B5) Large-field suppression (opaque placeholder; see
+      `BalabanLargeFieldSuppression`). -/
+  large_field_suppression : BalabanLargeFieldSuppression d N
 
 /-- **UV stability (Balaban's theorem), conditional on structural hypotheses.**
 
@@ -327,22 +359,24 @@ large-field suppression) that Balaban's ~500-page program establishes.
 Making these explicit hypotheses reduces the proof from "formalize 500
 pages" to "combine three ingredients via induction on RG steps."
 
-**What the current signature delivers (and what it does not).** The
-conclusion guarantees: there is a threshold `g₀ > 0` below which every
-initial coupling admits a BlockSpin RG sequence whose first step starts
-*at* `g` (binding the outer parameter to the inner witness) and whose
-*per-step* flow is strictly monotone. This is the minimal non-vacuous
-content: (a) each individual RG step strictly decreases the coupling,
-and (b) the sequence's zeroth step uses the given input coupling. The
-theorem does NOT yet guarantee that couplings chain across steps (i.e.
-`(rg_steps (k+1)).coupling_in = (rg_steps k).coupling_out`), nor does
-it extract the concrete Balaban rate bound `b₀ = 11N/(48π²)` from
-`bsp`. Chaining requires a genuine recursion through the `bsp`
-ingredients (polymer activities + oscillation bounds + large-field
-suppression) — formally tracked in `CouplingRecursion` below. The
-`(rg_steps 0).coupling_in = g` conjunct was added in session 208 to
-prevent the previous `computation`-style parameter-unused-in-conclusion
-pattern, following the session 205–207 strengthening convention.
+**Status (audit 2026-06-11): honest `sorry`.** A previous revision closed
+this theorem sorry-free by hand-building a coupling-halving
+`BlockSpinTransformation` (`effectiveCoupling := fun h => h / 2`) and a
+constant step sequence, never consuming `bsp`. That was the forbidden
+vacuous close: the existential over `rg_steps` is gameable by arbitrary
+prover-chosen steps — the same trap LatticeLimit.lean's s573 ruling
+names ("any existential over the gap-defining data is gameable"). A
+sorry-free close of this form certifies nothing about Balaban's theorem.
+The statement now also demands coupling *chaining* across steps
+(`(rg_steps (k+1)).coupling_in = (rg_steps k).coupling_out`), which the
+gaming witness lacked — but even the chained existential is gameable
+(e.g. by the halving sequence `g / 2^k`), so the `sorry` is preserved
+until `rg_steps` is a *defined construction* from the Wilson action and
+the `bsp` ingredients, with the Balaban rate `b₀ = 11N/(48π²)` extracted
+from the package. The discrete recursion the genuine proof must
+instantiate is formalized as `CouplingRecursion` + `coupling_control`
+below. The `(rg_steps 0).coupling_in = g` conjunct (session 208) binds
+the outer parameter to the inner witness.
 
 Reference: Balaban, Commun. Math. Phys. 95, 98, 99, 109, 116, 119 (1984-1989);
 Eriksson, viXra:2602.0069 (structural decomposition). -/
@@ -352,34 +386,22 @@ theorem uv_stability (N : ℕ) (_hN : 2 ≤ N)
       ∀ (g : ℝ), 0 < g → g < g₀ →
         ∃ (rg_steps : ℕ → RGStep 4),
           (rg_steps 0).coupling_in = g ∧
+          (∀ k, (rg_steps (k + 1)).coupling_in = (rg_steps k).coupling_out) ∧
           ∀ k, (rg_steps k).coupling_out < (rg_steps k).coupling_in := by
-  -- Pick g₀ = 1 as a trivial threshold
-  refine ⟨1, one_pos, fun g hg_pos _hg_lt => ?_⟩
-  -- Build a halving BlockSpin transformation (coupling → coupling / 2)
-  let blocking : BlockSpinTransformation 4 :=
-    { blockFactor := 2
-      blockFactor_pos := by norm_num
-      effectiveCoupling := fun h => h / 2
-      effectiveCoupling_pos := fun h hh => by positivity }
-  -- Build one RG step at input g
-  let step : RGStep 4 :=
-    { blocking := blocking
-      coupling_in := g
-      coupling_out := g / 2
-      flow := rfl }
-  -- Use the constant sequence rg_steps k = step
-  refine ⟨fun _ => step, rfl, ?_⟩
-  intro _k
-  -- Each step has coupling_out = g/2 < g = coupling_in since g > 0
-  change g / 2 < g
-  linarith
-  -- DIFFICULTY: Hard (~200 lines, down from Millennium-adjacent) for the
-  --   chaining version that guarantees `(rg_steps (k+1)).coupling_in =
-  --   (rg_steps k).coupling_out` and extracts the b₀ rate from `bsp`.
-  -- STRATEGY for full chaining: with (A1) polymer convergence, (A2)
-  --   oscillation bounds, and (B5) large-field suppression as
-  --   hypotheses, construct rg_steps by induction on scale k — the
-  --   BalabanStructuralPackage's ingredients give the per-scale bound.
+  sorry
+  -- NOTE: reopened 2026-06-11 (source-audit finding: gaming-witness close).
+  --   The prior sorry-free body gamed the existential with a hand-built
+  --   halving BlockSpin transformation and a constant step sequence,
+  --   ignoring `_bsp` entirely — the exact "forbidden vacuous close" that
+  --   LatticeLimit.lean's s573 ruling refuses for the analogous lattice-gap
+  --   statement. Reducing the done-count IS the fix, not a regression.
+  -- DIFFICULTY: Hard (~200 lines, down from Millennium-adjacent) once the
+  --   `bsp` ingredients carry real content (they are opaque placeholder
+  --   Props as of this audit): construct rg_steps by recursion on the
+  --   scale k, using (A1) polymer convergence, (A2) oscillation bounds,
+  --   and (B5) large-field suppression for the per-scale coupling
+  --   decrease, then chain the scales via `CouplingRecursion` /
+  --   `coupling_control`.
   -- REFERENCE: Balaban (1984-1989); Eriksson, viXra:2602.0069
   -- DEPENDENCIES: BalabanStructuralPackage, asymptotic_freedom_SUN
 
@@ -589,6 +611,13 @@ end PhysProof.Constructive
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof.Constructive
 assert_no_sorry asymptotic_freedom_SUN
-assert_no_sorry uv_stability
+-- assert_no_sorry uv_stability
+-- ↑ guard disabled 2026-06-11 (source audit): uv_stability reopened as an
+--   honest sorry. The prior sorry-free close gamed the existential with a
+--   hand-built halving witness and a constant step sequence (never using
+--   the BalabanStructuralPackage hypothesis) — the forbidden vacuous close
+--   per the LatticeLimit.lean s573 ruling. Re-enable only when the genuine
+--   Balaban chaining construction (rg_steps defined from the bsp
+--   ingredients) lands.
 end PhysProof.Constructive
 -- ============================================================

@@ -8,7 +8,7 @@ blockedBy: spectral_thm
 milestone: true
 desc: Bijection between self-adjoint operators and strongly continuous unitary groups: U(t) = e^{-iHt}
 relevance: Stone's theorem is the mathematical reason quantum mechanics works: self-adjoint Hamiltonians generate unitary time evolution. For Yang-Mills, the Hamiltonian generates the QFT dynamics, and the mass gap controls the decay rate of correlations.
-diffRationale: Forward direction uses the spectral theorem to define e^{itA} = ∫ e^{itλ} dE(λ). Reverse direction (generator is self-adjoint) is SORRY-FREE via symmetry + Ran(A±i)=H (Bochner integral). 3 sorry tokens remain: (1) h_bound_ev in inner_continuous blocked on SpectralMeasure.norm_stepApprox_diff_le, (2) spectralGenerator_extends needs PVM dominated convergence, (3) stones_theorem full bijection needs spectral theorem. Strong continuity of spectral unitary group is proved (weak→strong lifting via ‖U(h)x-x‖²=2‖x‖²-2Re⟨x,U(h)x⟩). Step approx inner product continuity proved (finite trig polynomial). Dyadic partition monotonicity/boundedness proved from sum_norm_sq_proj_mono.
+diffRationale: Forward direction uses the spectral theorem to define e^{itA} = ∫ e^{itλ} dE(λ). Reverse direction (generator is self-adjoint) is SORRY-FREE via symmetry + Ran(A±i)=H (Bochner integral). 0 sorry tokens (stale "3 sorrys" claim corrected 2026-06-11 audit): inner_continuous is fully proved from strong continuity; spectralGenerator_extends and stones_theorem are CONDITIONAL FORM since s209 (Stone-quotient dominated convergence resp. the bijection witness taken as explicit hypotheses, not sorrys); stones_theorem_unconditional closed s250 via case-split + the Mathlib-debt axiom stones_theorem_bijection_nontrivial_axiom. Strong continuity of spectral unitary group is proved (weak→strong lifting via ‖U(h)x-x‖²=2‖x‖²-2Re⟨x,U(h)x⟩).
 integrity: 100
 findings: 0
 contagion: 0
@@ -136,12 +136,16 @@ domain and witnesses surjectivity of Range(A plus or minus iI) = H, which combin
 symmetry forces D(A*) = D(A) through an orthogonality argument. In physics, this theorem
 underlies every quantum system: the Hamiltonian H generates time evolution U(t) =
 e^{-iHt}, and for Yang-Mills specifically, the mass gap Delta > 0 in the Hamiltonian's
-spectrum controls the exponential decay rate of correlations. Of the 13 declarations, 10
-are fully proved, with the reverse direction (stones_theorem_reverse) entirely sorry-free
-including the 200-line self-adjointness proof; the three remaining gaps are a spectral
-tail bound for strong continuity (blocked on PVM step-approximation infrastructure), a
-dominated convergence argument for the Stone quotient showing the spectral generator
-extends A, and the final bijection packaging, which depends on the other two.
+spectrum controls the exponential decay rate of correlations. The file carries zero open
+sorrys (stale narrative corrected, 2026-06-11 audit): the reverse direction
+(stones_theorem_reverse) is entirely sorry-free including the 200-line self-adjointness
+proof, and inner-product continuity of the spectral unitary group is fully proved from
+strong continuity. The remaining honest debt is carried in two other forms: the Stone
+quotient dominated-convergence step and the bijection packaging are CONDITIONAL FORM
+(session 209) -- spectralGenerator_extends and stones_theorem take those steps as
+explicit hypotheses rather than proving them -- and stones_theorem_unconditional is
+closed (session 250) via a case-split against the Mathlib-debt axiom
+stones_theorem_bijection_nontrivial_axiom, an axiom-discharged result, not a sorry.
 -/
 
 import PhysProof.Analysis.UnboundedOperator.SpectralTheorem
@@ -2627,8 +2631,11 @@ end PhysProof
 namespace PhysProof
 assert_no_sorry StronglyContUnitaryGroup.generator
 assert_no_sorry StronglyContUnitaryGroup.generator_isSymmetric
--- assert_no_sorry spectralUnitaryGroup_inner_continuous  -- skip: 1 sorry (h_bound_ev),
--- blocked on SpectralMeasure.norm_stepApprox_diff_le. All other proof logic is sorry-free.
+-- assert_no_sorry spectralUnitaryGroup_inner_continuous  -- skip reason STALE
+-- (2026-06-11 audit): the former h_bound_ev sorry is gone — the proof is now a
+-- one-liner from spectralUnitaryGroup_strong_continuity. Guard left disabled only
+-- because re-enabling needs a build-checked pass over transitive imports; candidate
+-- for re-enable next build session.
 -- assert_no_sorry spectralUnitaryGroup_map_add  -- skip: transitive via integralBounded_comp
 -- assert_no_sorry spectralUnitaryGroup_map_zero  -- skip: transitive via integralBounded_one
 -- assert_no_sorry spectralUnitaryGroup_strong_continuity  -- skip: transitive via inner_continuous
@@ -2640,9 +2647,11 @@ assert_no_sorry adjointDomain_antitone_of_extension
 assert_no_sorry stones_theorem_reverse  -- SORRY-FREE: symmetry + Ran(A±i)=H
 -- assert_no_sorry stones_theorem  -- skip: needs stones_theorem_forward (spectral calculus)
 assert_no_sorry stones_theorem_unconditional  -- session 250: closed via case-split + Mathlib-debt axiom
--- Remaining sorrys (2 tokens):
---   1. h_bound_ev in inner_continuous: blocked on norm_stepApprox_diff_le
---   2. spectralGenerator_extends: PVM dominated convergence for Stone quotient
+-- Remaining sorrys: NONE (stale "2 tokens" claim corrected 2026-06-11 audit).
+--   inner_continuous is fully proved; spectralGenerator_extends is conditional
+--   form (s209) — the PVM dominated convergence is an explicit hypothesis, not
+--   a sorry. The skip comments above carry stale reasons; guards left disabled
+--   pending a build-checked re-enable pass.
 assert_no_sorry StronglyContUnitaryGroup.generator_shiftByScalarI_surjective
 assert_no_sorry StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective
 assert_no_sorry exp_diff_quot_norm_le

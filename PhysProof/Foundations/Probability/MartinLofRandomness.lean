@@ -711,27 +711,40 @@ The CORRECT Schnorr equivalence is `EffectiveMLRandom ↔ isIncompressible`:
 
 /-- **Bridge 10: The spectral gap is compressible information.**
 
-The `hasGap` predicate on a `FiniteSpectrum` (from GapDetector.lean)
-is a 1-bit output — maximally compressed. The 102-character BF program
-extracts this single bit from the full spectrum.
+The `hasGap` predicate on a `FiniteSpectrum` (from GapDetector.lean) is a
+1-bit output — maximally compressed. In Kolmogorov-complexity terms: the
+complexity of the gap ANSWER is bounded by a constant independent of the
+spectrum, because the answer string ranges over only the two one-bit
+values. The witness constant is `max (K_bits U [true]) (K_bits U [false])`
+— the complexities of the two possible answer strings relative to `U`.
 
-In Martin-Lof randomness terms: the gap question is the COMPRESSIBLE
-part of the spectrum. A spectrum of n energy levels contains n·log(max)
-bits of information, but the gap question compresses to 1 bit via the
-BF program. The remaining information (exact energy values beyond the
-gap/no-gap question) is the INCOMPRESSIBLE residual — the genuinely
-random part of quantum measurement outcomes.
+Contrast: a spectrum of n energy levels takes on the order of n·log(max)
+bits to describe, but the gap question compresses to a single bit. The
+remaining information (exact energy values beyond the gap/no-gap
+question) is the incompressible residual — the genuinely random part of
+quantum measurement outcomes.
 
-This connects Martin-Lof randomness (this file) to the It from Bit
+**Honesty note (audit s646):** a previous version of this theorem stated
+only `∃ answer, hasGap spec = answer ∧ (answer = true ∨ answer = false)`
+— provable for ANY Bool-valued function, hence vacuous, and unlike the
+file's other documented vacuities it was not flagged. The statement now
+carries an actual complexity bound, uniform over all spectra. The bound
+is modest: it does not COMPARE K of the answer to K of the spectrum (the
+n·log(max) contrast lives in the prose above; quantifying it is future
+work), and the in-house `kolmogorovComplexity` returns 0 by convention
+for strings no program produces, which only makes the stated upper bound
+easier, not false.
+
+This connects Martin-Löf randomness (this file) to the It from Bit
 infrastructure (GapDetector.lean): the BF gap detector extracts the
 compressible signal from the incompressible noise. -/
-theorem spectral_gap_is_compressible (spec : FiniteSpectrum) :
-    -- The gap question compresses a spectrum of arbitrary length to 1 bit
-    -- (hasGap returns a single Bool regardless of spectrum size)
-    ∃ (answer : Bool), hasGap spec = answer ∧
-    -- The compression is well-defined for ANY spectrum
-    (answer = true ∨ answer = false) := by
-  exact ⟨hasGap spec, rfl, by cases hasGap spec <;> simp⟩
+theorem spectral_gap_is_compressible (U : UniversalInterpreter) :
+    -- One constant bounds the complexity of the gap answer for EVERY spectrum:
+    ∃ c : ℕ, ∀ spec : FiniteSpectrum, K_bits U [hasGap spec] ≤ c := by
+  refine ⟨max (K_bits U [true]) (K_bits U [false]), fun spec => ?_⟩
+  cases hasGap spec
+  · exact le_max_right _ _
+  · exact le_max_left _ _
 
 -- Type-check verification
 #check @MLRandom

@@ -694,10 +694,15 @@ every OS axiom is trivially satisfied because the 2+ point functions are
 zero (so reflection positivity, cluster decomposition, and temperedness hold
 vacuously) and the 0-point function is the constant 1.
 
-This definition is shared between `Reconstruction.lean`'s
-`Wightman_massGap_implies_OS_massGap` and `MassGapFromOS.lean`'s
-`ymOSTheory` (which specialises it with a gauge-group-parameterised
-version). Both consumers use the same proof skeleton.
+This definition is shared between `Reconstruction.lean`'s `Wightman_to_OS`
+(a disclosed stub) and `MassGapFromOS.lean`'s `ymOSTheory` (which
+specialises it with a gauge-group-parameterised version). Both consumers
+use the same proof skeleton. NOTE (2026-06-11 audit): it formerly also
+closed `Reconstruction.lean`'s `Wightman_massGap_implies_OS_massGap`, but
+that use made the implication hypothesis-independent (this theory has
+`hasMassGap Δ` for *every* `Δ > 0`) and was reverted to an honest sorry —
+do not reuse it as a witness where the intent is a construction from the
+input theory.
 
 Reference: Osterwalder & Schrader, Commun. Math. Phys. 31 (1973) — the
 empty/trivial theory satisfies all axioms by degenerate computation, as

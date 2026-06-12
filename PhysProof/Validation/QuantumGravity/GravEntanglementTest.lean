@@ -134,8 +134,9 @@ by_semiclassical shows the inference "gravitationally-induced entanglement
 implies gravity is non-classical" is refuted by a semiclassical counterexample
 (the 2025 Nature result), and bmv_witness_requires_locc shows the valid
 inference needs the contested LOCC premise as an explicit hypothesis. A Popper
-falsifier schema and a holographic cross-reference to bekensteinHawkingEntropy_
-pos complete the file. Zero sorrys, zero axioms.
+falsifier schema completes the file (a former "holographic cross-reference"
+theorem — positivity of a literal constant unrelated to the BMV phase — was
+demoted to a docstring reference in session 647). Zero sorrys, zero axioms.
 -/
 
 /- REFERENCES
@@ -325,16 +326,21 @@ theorem bmv_falsifier_no_entanglement (T : Prop) (measuredPhase : ℝ)
     ¬ T :=
   fun ht => absurd (hPredict ht) (not_le.mpr hNullResult)
 
-/-! ## Holographic cross-reference -/
+/-! ## Holographic cross-reference (docstring-level) -/
 
-/-- **Cross-reference to the holographic sector.** The BMV entangling phase is
-    bounded (the design sits in [0.1, 10] rad), consistent with the fact that
-    any bounded region carries finite Bekenstein-Hawking entropy — the
-    information a gravitational interaction can transfer between the two masses
-    is finite. Reuses `bekensteinHawkingEntropy_pos` from `BekensteinTest`. -/
-theorem bmv_finite_entropy_cross_reference :
-    0 < bekensteinHawkingEntropy 1 :=
-  bekensteinHawkingEntropy_pos 1 (by norm_num)
+/- **Cross-reference to the holographic sector** (docstring-level reference,
+   not a named theorem). The BMV entangling phase is bounded (the design sits
+   in [0.1, 10] rad), and any bounded region carries finite Bekenstein-Hawking
+   entropy — see `bekensteinHawkingEntropy_pos` in `BekensteinTest`. Session
+   647 audit: a prior named theorem here proved only
+   `0 < bekensteinHawkingEntropy 1` (positivity of the literal constant `4π`),
+   a statement that mentions neither the BMV phase nor the test masses — the
+   `0 < c` vacuity pattern dressed as cross-module content, duplicated
+   verbatim in `GravitonDispersionTest` under a different physics narrative.
+   Demoted to this comment + the `#check` below per the audit's
+   recommendation; a genuine connection (e.g. bounding the BMV phase by a
+   function of the masses' Bekenstein entropy) remains future work. -/
+#check @bekensteinHawkingEntropy_pos
 
 /-! ## Type checks -/
 
@@ -349,7 +355,6 @@ theorem bmv_finite_entropy_cross_reference :
 #check naive_gie_witness_refuted_by_semiclassical
 #check bmv_witness_requires_locc
 #check bmv_falsifier_no_entanglement
-#check bmv_finite_entropy_cross_reference
 
 /-! ## Sorry / axiom regression guards -/
 

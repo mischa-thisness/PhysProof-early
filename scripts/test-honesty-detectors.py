@@ -74,6 +74,8 @@ CORPUS_MANIFEST = [
         "expected_positive": [
             "fraud_qft_existence",
             "fraud_four_tuple_existence",
+            "fraud_private_conditional",
+            "fraud_lemma_conditional",
         ],
         "expected_negative": [
             "clean_constant_witness",
@@ -89,6 +91,7 @@ CORPUS_MANIFEST = [
             "fraud_term_with_args",
             "fraud_tactic_exact",
             "fraud_tactic_apply",
+            "fraud_private_discharge",
         ],
         "expected_negative": [
             "clean_decide",
@@ -103,6 +106,7 @@ CORPUS_MANIFEST = [
             "fraud_exfalso_high",
             "fraud_exfalso_low",
             "fraud_absurd_entry",
+            "fraud_private_exfalso",
         ],
         "expected_negative": [
             "clean_direct_proof",
@@ -118,6 +122,8 @@ CORPUS_MANIFEST = [
             "fraud_exists_true",
             "fraud_exists_unique_true",
             "vacuous_field",
+            "fraud_private_conclusion_true",
+            "fraud_attr_exists_true",
         ],
         "expected_negative": [
             "clean_real_exists",

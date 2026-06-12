@@ -94,28 +94,30 @@ import Mathlib.Data.Set.Card
 /- REFERENCES
 PAPER: Carneiro 2024
   url: https://arxiv.org/abs/2403.14064
-  doi: 10.29327/5416256
-  arxiv: 2407.07171v3
-  abstract: The costly and time-consuming annotation process to produce large training sets for modelling semantic LiDAR segmentation methods has motivated the development of semi-supervised learning (SSL) methods. However, such SSL approaches often concentra...
-  open_access: https://arxiv.org/pdf/2407.07171v3
+  arxiv: 2403.14064
+  open_access: https://arxiv.org/pdf/2403.14064
   "Lean4Lean: Verifying a Typechecker for Lean, in Lean. The first complete \"
 
 TEXTBOOK: Carneiro 2019
   url: https://github.com/digama0/lean-type-theory/releases/tag/v1.0
-  doi: 10.5194/acp-2019-578-rc1
-  arxiv: 2305.09511v1
-  abstract: In probabilistic structural mechanics, the Hasofer-Lind reliability index problem is a paradigmatic equality constrained problem of searching for the minimum distance from a point to a surface. In practical engineering problems, such surface is de...
-  open_access: https://arxiv.org/pdf/2305.09511v1
   "The Type Theory of Lean. Master's thesis, Carnegie Mellon University. \"
 
 PAPER: Coquand & Abel 2020
   url: https://doi.org/10.1016/j.entcs.2020.08.001
-  doi: 10.1017/cbo9780511526619.003
-  cited_by: 2
   "Failure of Normalization in Impredicative Type Theory with Proof-Irrelevant \"
 
 PAPER: Lean4Lean addDecl (arXiv:2403.14064, Section 7)
 -/
+-- s647 enrichment scrub: the auto-enricher had attached metadata from
+-- UNRELATED papers to the three entries above (a LiDAR semantic-segmentation
+-- abstract + DOI to Carneiro 2024; an atmospheric-chemistry DOI + a
+-- Hasofer-Lind reliability-index abstract to Carneiro 2019; a 1992
+-- Cambridge book-chapter DOI + its citation count to Coquand & Abel 2020).
+-- Those doi/arxiv/abstract/open_access/cited_by fields were removed; the
+-- urls (the correct citations) were kept, and the correct arXiv id was
+-- restored for Carneiro 2024. If enrich-references.py re-runs on this
+-- file, reject any Crossref/S2 match whose title does not fuzzy-match the
+-- citation line.
 
 set_option autoImplicit false
 

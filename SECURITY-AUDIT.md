@@ -160,11 +160,13 @@ connect-src 'self' https://hypothes.is
 ## Deferred Items (Require Manual Action)
 
 ### D1. Set Cloudflare Worker secrets
-The hardcoded analytics fallbacks were removed. Run interactively:
+The hardcoded analytics fallbacks were removed. Run interactively, substituting
+the real values (this committed document does not carry them — pasting secret
+values into the doc would contradict the Worker-secret posture it mandates):
 ```bash
 cd dashboard
-echo "0e9177e2217d7e43ef702b28ef906314" | npx wrangler secret put CF_ACCOUNT_TAG
-echo "d57e276361b840ab9bb2ad1c453dc732" | npx wrangler secret put CF_SITE_TAG
+echo "<ACCOUNT_TAG>" | npx wrangler secret put CF_ACCOUNT_TAG  # = wrangler.toml account_id (public, see table below)
+echo "<SITE_TAG>" | npx wrangler secret put CF_SITE_TAG        # Cloudflare dash → Web Analytics → site tag
 ```
 Until set, the `/api/analytics` endpoint returns "Analytics not configured".
 

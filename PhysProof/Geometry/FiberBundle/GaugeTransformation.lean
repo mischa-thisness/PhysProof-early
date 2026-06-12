@@ -109,11 +109,14 @@ quotient space A/G on which the physical path integral must be defined. The file
 culminates in a precise statement of Singer's 1978 theorem: for non-abelian structure
 groups, no continuous global gauge slice exists, formalizing the topological content of
 the Gribov ambiguity that necessitates Faddeev-Popov ghosts and BRST quantization in the
-physics literature. Of six declarations involving sorry, four are fully proved; the two
-open sorrys are continuity of the inverse gauge transformation (requiring smooth rather
-than merely topological structure) and Singer's theorem itself (a research-level
-formalization challenge requiring Sobolev analysis on infinite-dimensional connection
-spaces), with all group-theoretic and orbit-theoretic results completed.
+physics literature. The file contains zero open sorrys: of the six declarations once
+tracked as sorry-carrying, four are fully proved, and the two remaining analytic gaps --
+continuity of the inverse gauge transformation (requiring smooth rather than merely
+topological structure) and Singer's theorem itself (a research-level formalization
+challenge requiring Sobolev analysis on infinite-dimensional connection spaces) -- are
+carried by two session-239 Mathlib-debt axioms (gaugeElement_inv_continuous_axiom and
+gribov_no_global_gauge_axiom), not by sorrys. All group-theoretic and orbit-theoretic
+results are completed; the two axioms are honest, documented debt rather than proofs.
 -/
 
 namespace PhysProof

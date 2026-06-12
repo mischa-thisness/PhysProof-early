@@ -251,14 +251,22 @@ common sort.
 
 Discharge target: the upstream `Lean4Lean.Theory.Typing.Uniq.IsDefEq.uniq`
 (proved in Lean4Lean master as of 2026-04-13 — this is NOT conjectural
-anymore). -/
+anymore).
+
+**s647 restatement.** The conclusion previously fixed the universe to
+the placeholder `VExpr.sort (.param 0)`, which does not match the
+upstream theorem (it concludes defeq at SOME type, `IsDefEqU`) and is
+out of scope in environments with zero universe parameters. The
+conclusion now existentially quantifies the common sort, matching the
+s647 restatement of `IsDefEq.uniq` in `Soundness.lean`, so the
+discharge route is actually executable. -/
 axiom uniq_through_adapter
     (env : VEnv) (n : Nat) (ctx : VCtx) (e α β : VExpr)
     (_hWF : WFEnv env) (_hOn : OnCtx env n (toVExprCtx ctx))
     (_hCl : CtxClosed (toVExprCtx ctx))
     (_ha : AgreesWithLean4Lean env n ctx e e α)
     (_hb : AgreesWithLean4Lean env n ctx e e β) :
-    AgreesWithLean4Lean env n ctx α β (VExpr.sort (.param 0))
+    ∃ u : VLevel, AgreesWithLean4Lean env n ctx α β (VExpr.sort u)
   -- DISCHARGE: replace with `theorem` delegating to
   -- `Lean4Lean.VEnv.IsDefEq.uniq` when the v4.30 branch lands.
   -- REFERENCE: arXiv:2403.14064, Conjecture 2.7 (now proved upstream).

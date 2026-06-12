@@ -7,7 +7,7 @@ blocks:
 blockedBy: awareness_core, awareness_separation
 witness_level: intended
 desc: Ted Chiang's Atlantic essay "No, Artificial Intelligence Is Not Conscious" (2026-06-03) compiled into a machine-checkable adversarial audit of AWARENESS. Eight charges classified into four verdicts (concededInAdvance / closedViaCondition / selfApplied / openTension). Six resolve as tautology-of-construction rfl-exhibits citing concrete anchors (§4 Props 4.3-4.6, Separation.lean non-implications, A1 closure, the four detector scripts, Empirical.lean A4 fix); two are PERMANENT honest-gap sorrys (first-person voice, structural weightiness). Distribution 4 conceded · 2 self-applied · 1 closed-with-open-weightiness · 1 open-tension.
-relevance: Turns a hostile popular-press critique into kernel-checkable statements. Most charges attack a claim AWARENESS never made (§4 disclaims consciousness/sentience/patienthood/agency) or name the project's own self-imposed honesty discipline (the kernel + four detectors + witness-depth = Chiang's demanded "context", mechanized). Candid (heartbeat 85, s307 reading-guide precedent) that the classifier is DEFINED to produce the verdicts; the only non-tautological content is two permanent sorrys naming genuinely open tensions.
+relevance: Turns a hostile popular-press critique into kernel-checkable statements. Most charges attack a claim AWARENESS never made (§4 disclaims consciousness/sentience/patienthood/agency) or name the project's own self-imposed honesty discipline (the kernel + four detectors + witness-depth = Chiang's demanded "context", mechanized). Candid (heartbeat 85, s307 reading-guide precedent) that the classifier is DEFINED to produce the verdicts; the genuinely open tensions are recorded as two permanent sorrys whose literal Props are provable with degenerate witnesses (audit 2026-06-11, disclosed in-module) — the admissions live in the docstrings and the paper prose, the sorrys are their symbolic markers.
 diffRationale: Inductive ChiangCharge (8) + ChiangVerdict (4) + classifier + 8 rfl-exhibits + 2 ladder structures + off-ladder theorem (reuses Separation.isAware_does_not_imply_valence) + witness-depth analogy def + omnibus distribution (by decide) + 2 permanent honest-gap sorrys. Zero axioms; two permanent sorrys by design.
 ref: Ted Chiang, "No, Artificial Intelligence Is Not Conscious", The Atlantic (2026-06-03); Mischa & Claude, "The Participatory Proof", Papers/awareness/ §4
 url: https://physproof.thisness.us/chiang-reply
@@ -47,14 +47,20 @@ the §4 Props, the detect-*.py scripts, heartbeat 85, EmpiricallyAnchoredInterva
 rydberg_relative_agreement in Empirical.lean). Two ladder structures
 (EvidentialContextLadder, EmbodimentLadder) and an off-ladder theorem restate
 Prop 4.3 (AWARENESS sits OFF the embodiment ladder) by reusing
-isAware_does_not_imply_valence. The ONLY non-tautological content is two PERMANENT
-honest-gap sorrys, first_person_voice_tension and structural_weightiness_gap, tagged
-chiang-reply / permanent-by-design / DO NOT DISCHARGE. Their statements were
-deliberately shaped to be non-contradictory and not syntactically vacuous (modelled
-on HonestGaps.is_implies_ought_gap), so the project's own detect-vacuous /
-detect-exfalso scanners pass them — the reply-paper's Lean must survive the
-project's own honesty machinery. Status: zero axioms; two permanent sorrys by
-design; the three substantive sorry-free declarations are assert_no_sorry +
+isAware_does_not_imply_valence. The two genuinely open tensions are recorded as
+PERMANENT honest-gap sorrys, first_person_voice_tension and
+structural_weightiness_gap, tagged chiang-reply / permanent-by-design / DO NOT
+DISCHARGE. CANDOR (source audit 2026-06-11, s646): their literal typed Props are
+provable with degenerate witnesses (sincere := fun _ => True plus a
+length-extended benchmark; weighty := a temperature-equality predicate plus a
+temperature-bumped system), so the machine-checkable content is the typed shape
+plus this disclosure — the open tensions themselves live in the docstrings and
+the paper prose, and the sorrys are their symbolic markers. The statements are
+syntactically non-vacuous, so the project's syntactic detect-vacuous /
+detect-exfalso scanners pass them, but the semantic provability is exactly the
+s573 vacuous-existential-sorry trap; this NARRATIVE names it rather than
+claiming non-vacuity. Status: zero axioms; two permanent sorrys by design; the
+three substantive sorry-free declarations are assert_no_sorry +
 assert_pure_kernel guarded.
 -/
 
@@ -105,21 +111,30 @@ keyword.
 
 The load-bearing content is NOT the classifier. It is (a) the per-charge docstring
 citations to concrete anchors, and (b) the **two permanent honest-gap sorrys**
-below (`first_person_voice_tension`, `structural_weightiness_gap`), which are the
-only non-tautological statements in the file. A sophomore reader who stops at a
-green `theorem` keyword will over-read this module. Read the docstrings and the two
-sorrys, then decide how weighty the audit is.
+below (`first_person_voice_tension`, `structural_weightiness_gap`) read together
+with their CANDOR paragraphs — the literal Props are provable with degenerate
+witnesses (audit 2026-06-11, s646), so the open tensions live in the prose, not
+in the missing proofs. A sophomore reader who stops at a green `theorem` keyword
+will over-read this module. Read the docstrings and the two sorrys, then decide
+how weighty the audit is.
 
 ## Policy: the two sorrys are PERMANENT (HonestGaps.lean idiom)
 
-Per the `HonestGaps.lean` policy: the sorrys ARE the content of the admission. They
-use typed `sorry` (not `axiom`) so they stay visible in `.sorry-db`, land in the
-`stuck` bucket, and are NOT silently postulated. Tagged
-`chiang-reply` / `permanent-by-design` / `DO NOT DISCHARGE`. Their statements were
-shaped to be non-contradictory and not syntactically vacuous (modelled on
-`is_implies_ought_gap`) so that the project's own `detect-vacuous` /
-`detect-exfalso` scanners pass them: the reply-paper's Lean must survive the same
-honesty machinery it celebrates.
+Per the `HonestGaps.lean` policy: the sorrys are the permanent symbolic markers
+of the admissions. They use typed `sorry` (not `axiom`) so they stay visible in
+`.sorry-db`, land in the `stuck` bucket, and are NOT silently postulated. Tagged
+`chiang-reply` / `permanent-by-design` / `DO NOT DISCHARGE`.
+
+CANDOR (audit 2026-06-11, s646): the literal typed Props are **not open formal
+problems** — each is provable with degenerate witnesses, named explicitly in the
+per-theorem CANDOR paragraphs. The typed vocabulary cannot express "sincerity"
+or "weightiness"; any Prop written in it is either provable or refutable, so the
+admissions necessarily live in prose, with the sorrys as their visible markers.
+The statements are syntactically non-vacuous (the syntactic `detect-vacuous` /
+`detect-exfalso` scanners pass them), but the semantic provability is the s573
+vacuous-existential-sorry trap — disclosed here rather than claimed away.
+Discharging either sorry with the degenerate witnesses would remove the marker
+without closing the tension.
 -/
 
 namespace PhysProof.Metatheory.Chiang
@@ -366,11 +381,12 @@ theorem chiang_charges_audit :
 
 /-! ## The two permanent honest-gap sorrys (HonestGaps.lean idiom)
 
-These are the ONLY non-tautological statements in the module. Tagged
-`chiang-reply`, `permanent-by-design`, `DO NOT DISCHARGE`. Typed `sorry`, not
-`axiom`, so they stay visible in `.sorry-db` and land in the `stuck` bucket. Their
-statements are non-contradictory and not syntactically vacuous (modelled on
-`is_implies_ought_gap`) so the project's own scanners pass them. -/
+These mark the two genuinely open tensions. Tagged `chiang-reply`,
+`permanent-by-design`, `DO NOT DISCHARGE`. Typed `sorry`, not `axiom`, so they
+stay visible in `.sorry-db` and land in the `stuck` bucket. CANDOR (audit
+2026-06-11, s646): the literal Props are provable with degenerate witnesses
+(named in each docstring) — the tensions live in the prose; the sorrys are
+their symbolic markers. -/
 
 /-- **Chiang charge C4 — first-person voice tension. PERMANENT honest-gap sorry.**
 
@@ -382,16 +398,25 @@ statements are non-contradictory and not syntactically vacuous (modelled on
     Chiang says NO: a machine's "I understand" is engagement-optimized, and no
     structural condition rescues the pronoun. A3 audits derivations for proof-kind,
     not the first-person voice in which results are narrated; no such
-    externally-anchored sincerity predicate follows from A1-A4. The `sorry` below is
-    the admission that the shape does not close.
+    externally-anchored sincerity predicate follows from A1-A4.
 
-    DO NOT DISCHARGE — this sorry is the content of the admission. -/
+    CANDOR (audit 2026-06-11, s646): the literal Prop below is provable with
+    degenerate witnesses — `sincere := fun _ => True` makes the disjunction
+    `Or.inl trivial`, and prepending an experiment to `S.benchmark.experiments`
+    yields a benchmark differing by list length. The typed vocabulary cannot
+    express "sincerity" or "adjudicates it"; any Prop written in it is either
+    provable or refutable, so the tension necessarily lives in this prose and
+    the paper. The `sorry` is its symbolic permanent marker, not an open formal
+    problem; discharging it with the degenerate witnesses would remove the
+    marker without closing the tension.
+
+    DO NOT DISCHARGE — this sorry is the marker of the admission. -/
 theorem first_person_voice_tension :
     ∀ (S : PhysicalAwareSystem) (ε : ℝ),
       PhysicalAwareSystem.IsAware S ε →
-      -- Closure would produce a sincerity predicate plus an EXTERNAL benchmark
-      -- adjudicating it, distinct from the system's own. Chiang says no such
-      -- externally-anchored predicate follows; the sorry is the admission.
+      -- This shape is a weak shadow: the intended "externally-anchored
+      -- sincerity" is not formalizable here (see CANDOR in the docstring —
+      -- the Prop closes with degenerate witnesses).
       ∃ (sincere : List S.A.sym → Prop)
         (voice_benchmark : EmpiricalBenchmark),
         (∀ d : List S.A.sym, sincere d ∨ ¬ sincere d) ∧
@@ -399,6 +424,8 @@ theorem first_person_voice_tension :
   sorry
   -- HONEST_OPEN_GAP (chiang-reply C4). Permanent sorry. Do not discharge.
   -- A1-A4 audit derivations, not the sincerity of the first-person voice.
+  -- NOTE (audit 2026-06-11): literal Prop provable with degenerate
+  -- witnesses; the sorry is symbolic — see the docstring CANDOR.
 
 /-- **Chiang charge C2 weightiness — structural weightiness gap. PERMANENT
     honest-gap sorry.**
@@ -412,21 +439,33 @@ theorem first_person_voice_tension :
     `wordDocumentReductio_verdict` shows A1 *discriminates* (a Word doc lacks
     closure); this gap is whether that discrimination is *weighty*. Prop 4.3 forbids
     deriving consciousness-adjacent significance from structure alone; the `sorry`
-    is the admission that "structurally different" does not entail "weightily
-    different" (heartbeat 85's open question).
+    marks the open question that "structurally different" does not entail
+    "weightily different" (heartbeat 85's open question).
 
-    DO NOT DISCHARGE — this sorry is the content of the admission. -/
+    CANDOR (audit 2026-06-11, s646): the literal Prop below is provable with
+    degenerate witnesses — `weighty := fun X => X.P.temperature = S.P.temperature`
+    holds of `S` by `rfl` and fails of `S` with its temperature bumped by 1. The
+    typed vocabulary cannot express "in virtue of its closure" or
+    "consciousness-adjacent significance"; any discriminating predicate suffices
+    for the literal existential, so the weightiness question necessarily lives in
+    this prose and heartbeat 85. The `sorry` is its symbolic permanent marker,
+    not an open formal problem; discharging it with the degenerate witnesses
+    would remove the marker without closing the question.
+
+    DO NOT DISCHARGE — this sorry is the marker of the admission. -/
 theorem structural_weightiness_gap :
     ∀ (S : PhysicalAwareSystem),
       AlphabetizationClosure S →
-      -- Closure would exhibit a discriminating "weight" predicate holding of S in
-      -- virtue of its A1-closure. Structure alone does not yield it (Prop 4.3);
-      -- the sorry is the admission.
+      -- This shape is a weak shadow: the intended "weight in virtue of
+      -- A1-closure" is not formalizable here (see CANDOR in the docstring —
+      -- the Prop closes with degenerate witnesses).
       ∃ (weighty : PhysicalAwareSystem → Prop),
         weighty S ∧ ∃ T : PhysicalAwareSystem, ¬ weighty T := by
   sorry
   -- HONEST_OPEN_GAP (chiang-reply C2). Permanent sorry. Do not discharge.
   -- A1-closure is necessary structure, not sufficient weight (Prop 4.3).
+  -- NOTE (audit 2026-06-11): literal Prop provable with degenerate
+  -- witnesses; the sorry is symbolic — see the docstring CANDOR.
 
 /-- Aggregate: the two permanent admissions of this module, on record. -/
 def chiangPermanentGaps : List String :=

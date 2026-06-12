@@ -31,6 +31,9 @@ from collections import defaultdict
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEAN_DIR = os.path.join(PROJECT_DIR, "PhysProof")
 
+sys.path.insert(0, os.path.join(PROJECT_DIR, "scripts"))
+from _lean_comments import strip_block_comments  # noqa: E402
+
 # ItFromBit files MUST be computable
 COMPUTABLE_REQUIRED = [
     'Foundations/ItFromBit/',
@@ -76,20 +79,17 @@ def audit_sorry_docs(lean_dir):
         try:
             with open(filepath, encoding='utf-8', errors='replace') as f:
                 content = f.read()
-                lines = content.split('\n')
         except OSError:
             continue
 
-        # Find all sorry occurrences (outside comments — simplified check)
-        # Strip block comments first
-        clean = re.sub(r'/-.*?-/', '', content, flags=re.DOTALL)
+        # Find all sorry occurrences (outside comments — simplified check).
+        # strip_block_comments is nested-aware AND shape-preserving (stripped
+        # content becomes same-shape whitespace, newlines kept), so clean-line
+        # index i+1 IS the original line number — no fragile re-matching of
+        # textually-identical bare `sorry` lines back into the original file
+        # (that loop mapped every duplicate to the FIRST occurrence).
+        clean = strip_block_comments(content)
         clean_lines = clean.split('\n')
-
-        # Build mapping from clean-line index to original-file line number.
-        # After stripping block comments, we need to find each clean line
-        # in the original to report correct line numbers.
-        # Strategy: find the sorry in the original file by matching
-        # the surrounding code context.
 
         for i, line in enumerate(clean_lines):
             # Skip line comments
@@ -102,16 +102,7 @@ def audit_sorry_docs(lean_dir):
                 continue
 
             stats['total_sorrys'] += 1
-
-            # Find the original line number by searching for this sorry
-            # in the original file. Use the stripped line's content to match.
-            stripped_sorry_line = line.rstrip()
-            line_num = i + 1  # fallback: stripped line number
-            for orig_idx, orig_line in enumerate(lines):
-                orig_code = orig_line.split('--')[0] if '--' in orig_line else orig_line
-                if re.search(r'\bsorry\b', orig_code) and orig_line.rstrip() == stripped_sorry_line:
-                    line_num = orig_idx + 1
-                    break
+            line_num = i + 1  # shape-preserving strip: indices align
 
             # Look for SORRY STATUS comment within 15 lines after sorry
             # Use clean_lines (not original lines) to match the sorry's

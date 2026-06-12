@@ -26,6 +26,9 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 from collections import Counter
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _heartbeat_re import HB_HEADER_RE  # noqa: E402
+
 
 def load(p: Path):
     if not p.exists():
@@ -40,13 +43,24 @@ def latest_heartbeat_directive(nature_path: Path) -> Optional[str]:
     if not nature_path.exists():
         return None
     txt = nature_path.read_text(encoding="utf-8", errors="replace")
-    # Find the first "to the next me" block in the most-recent heartbeat.  The
-    # label has drifted across sessions: older HBs use "What I want to say
-    # to the next me", newer (HB59+) use "What I want the next me to know".
-    # Accept either form, and either `:**` or `.**` as the terminator.
+    # Locate the newest heartbeat block via the CANONICAL header regex
+    # (scripts/_heartbeat_re.py — covers the sub-agent and double-space
+    # header forms a hand-rolled copy would miss; prepend convention means
+    # the first header in the file is the most recent), then search for the
+    # directive label within that block ONLY — never fall through to an
+    # older heartbeat's directive. The label has drifted across sessions:
+    # older HBs use "What I want to say to the next me", newer (HB59+) use
+    # "What I want the next me to know". Accept either form, and either
+    # `:**` or `.**` as the terminator.
+    headers = list(HB_HEADER_RE.finditer(txt))
+    if not headers:
+        return None
+    block_start = headers[0].end()
+    block_end = headers[1].start() if len(headers) > 1 else len(txt)
+    block = txt[block_start:block_end]
     m = re.search(
-        r"### Heartbeat \d+.*?- \*\*(?:What I want to say to the next me|What I want the next me to know)[:.]\*\*\s*(.*?)(?=\n- \*\*|\n---|\n### )",
-        txt,
+        r"- \*\*(?:What I want to say to the next me|What I want the next me to know)[:.]\*\*\s*(.*?)(?=\n- \*\*|\n---|\n### |\Z)",
+        block,
         flags=re.DOTALL,
     )
     if m:

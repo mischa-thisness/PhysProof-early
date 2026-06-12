@@ -151,11 +151,15 @@ causality, Poincare covariance, vacuum state, and spectrum condition -- into an 
 structure with physically meaningful types throughout. The Poincare action is constructed
 concretely via Mathlib's Unitary.conjStarAlgAut (conjugation by unitary representation
 operators), and the GNS construction delegates entirely to Mathlib's
-PositiveLinearMap.GNS, while a key chain of fully proved theorems connects the mass gap
-to quantum information recovery: exponential clustering of vacuum correlations implies
-the split property, which implies Petz recovery with fidelity error bounded by C
-exp(-2mr), giving the mass gap a precise information-theoretic interpretation aligned
-with Wheeler's "It from Bit" thesis. This information-recovery chain is directly relevant
+PositiveLinearMap.GNS, while a chain of proved quantitative-envelope theorems connects
+the mass gap to quantum information recovery: exponential clustering of vacuum
+correlations (the decay a gap of size m produces) keeps the squared-clustering recovery
+error C eta(r)^2 inside the canonical Petz envelope C exp(-2mr), giving the mass gap a
+precise information-theoretic interpretation aligned with Wheeler's "It from Bit"
+thesis -- the Buchholz-Wichmann derivation of the split property and the construction
+of the Petz recovery channel itself are stated, not derived (build-queue items; the
+SplitProperty structure and the session-647 formalization-status note record this
+honestly). This information-recovery framing is directly relevant
 to lattice QCD, where the measured mass gap of approximately 600 MeV in Yang-Mills theory
 manifests as the exponential decay of glueball correlators observed in Monte Carlo
 simulations. All six declarations that carried sorry's are now fully proved --
@@ -1042,6 +1046,15 @@ This chain — mass gap → clustering → split → recovery — is the quantit
 information-theoretic content of the mass gap: it tells us the vacuum carries
 exponentially localisable quantum information.
 
+Formalization status (audited session 647): the chain above describes the
+PHYSICS literature. What is formalized here is the quantitative envelope —
+`ExponentialClustering` and `petzRecoveryBound` as definitions, the
+`SplitProperty` as a structure (stated, not derived from clustering), and
+the rate arithmetic (`clustering_squared_bound`,
+`massGap_implies_clustering_implies_recovery`, positivity, antitonicity).
+The Buchholz-Wichmann derivation of the split property and the Petz
+recovery channel itself are NOT constructed; they remain build-queue items.
+
 Reference: Buchholz & Wichmann (1986); D'Antoni & Longo (1986);
 Petz (1986); Eriksson, AQFT-Petz recovery paper, Section 16. -/
 
@@ -1158,50 +1171,6 @@ theorem petzRecoveryBound_antitone {m C : ℝ} (hm : 0 < m) (hC : 0 < C) :
   -- exp is monotone, so we need -2mr₂ ≤ -2mr₁, i.e., r₁ ≤ r₂ with negative coefficient.
   nlinarith
 
-/-- Mass gap implies exponential clustering implies Petz recovery.
-
-The fundamental chain of implications connecting the mass gap to quantum
-information recovery:
-
-  mass gap m > 0
-    → vacuum correlations decay as η_vac(r) ≤ e^{-mr}
-    → Split Property (Buchholz-Wichmann theorem)
-    → Petz recovery with fidelity error 1 - F ≤ C · e^{-2mr}
-
-This theorem chains the three implications, taking as input:
-1. A mass gap m > 0 (from the HK theory)
-2. An exponentially clustering correlation function consistent with the gap
-3. A positive constant C (from the split property nuclearity bound)
-
-and producing the recovery bound.
-
-## Physics significance
-This is the QUANTITATIVE information-theoretic consequence of the mass gap:
-the vacuum carries exponentially localisable quantum information. The mass
-gap is not merely a spectral condition — it constrains how quantum information
-can be distributed in spacetime.
-
-## Connection to It from Bit
-- Bekenstein bound: information ≤ 2πRE (bounded by energy × radius)
-- Mass gap m > 0: minimum energy cost m for excitations
-- Together: the vacuum has bounded information content per region
-- Recovery bound: this information can be RECONSTRUCTED from local data
-
-Reference: Haag, Local Quantum Physics, Ch. V;
-Buchholz & Wichmann, CMP 106 (1986);
-Petz, Sufficient subalgebras (2004);
-Eriksson, AQFT-Petz paper, Section 16. -/
-theorem massGap_implies_clustering_implies_recovery
-    (_hk : HKTheory) (m C : ℝ) (η : ℝ → ℝ)
-    (_hclust : ExponentialClustering m η)
-    (_hC : 0 < C) :
-    -- For all r > 0, the recovery error is bounded by C · e^{-2mr}
-    ∀ r, 0 < r → petzRecoveryBound m C r ≤ C * Real.exp (-2 * m * r) := by
-  intro r _
-  -- The bound is definitionally equal by definition of petzRecoveryBound.
-  change C * Real.exp (-2 * m * r) ≤ C * Real.exp (-2 * m * r)
-  exact le_refl _
-
 /-- Exponential clustering gives a bound on the clustering function squared.
 
 If η(r) ≤ e^{-mr}, then η(r)² ≤ e^{-2mr}. This squaring is what produces
@@ -1225,6 +1194,59 @@ theorem clustering_squared_bound {m : ℝ} {η : ℝ → ℝ}
     rw [sq, ← Real.exp_add]
     ring_nf
   linarith
+
+/-- Exponential clustering keeps the squared-clustering recovery error
+inside the canonical Petz envelope.
+
+The physics chain "mass gap → clustering → split → recovery" is carried
+here at the quantitative-envelope level:
+
+* the "mass gap → clustering" leg is the HYPOTHESIS `hclust`
+  (`ExponentialClustering m η` packages 0 < m together with the decay
+  η(r) ≤ e^{-mr} that a gap of size m produces);
+* the "clustering → recovery" leg is the proved inequality: the
+  squared-clustering error C · η(r)² — the quantity the Petz recovery
+  channel produces, since the channel applies the clustering rate twice
+  (state and Petz dual) — is bounded by the canonical envelope
+  `petzRecoveryBound m C r = C · e^{-2mr}`.
+
+Both hypotheses are load-bearing: for η(r) ≡ 2 the conclusion fails, so
+this is a genuine consequence of clustering, not a definitional unfolding.
+
+What is NOT proved here (audited session 647; the previous statement of
+this theorem was the definitional `petzRecoveryBound ≤ C·e^{-2mr}`, i.e.
+x ≤ x, with all hypotheses unused — restated to the present form): the
+Buchholz-Wichmann derivation of the split property from clustering, and
+the construction of the Petz recovery channel whose fidelity error the
+quantity C · η(r)² estimates. Those remain build-queue items; see the
+`SplitProperty` structure above.
+
+## Physics significance
+This is the QUANTITATIVE information-theoretic consequence of the mass gap:
+the vacuum carries exponentially localisable quantum information. The mass
+gap is not merely a spectral condition — it constrains how quantum information
+can be distributed in spacetime.
+
+## Connection to It from Bit
+- Bekenstein bound: information ≤ 2πRE (bounded by energy × radius)
+- Mass gap m > 0: minimum energy cost m for excitations
+- Together: the vacuum has bounded information content per region
+- Recovery bound: this information can be RECONSTRUCTED from local data
+
+Reference: Haag, Local Quantum Physics, Ch. V;
+Buchholz & Wichmann, CMP 106 (1986);
+Petz, Sufficient subalgebras (2004);
+Eriksson, AQFT-Petz paper, Section 16. -/
+theorem massGap_implies_clustering_implies_recovery
+    (m C : ℝ) (η : ℝ → ℝ)
+    (hclust : ExponentialClustering m η)
+    (hC : 0 < C) :
+    -- For all r > 0, the squared-clustering recovery error C · η(r)²
+    -- is within the canonical envelope C · e^{-2mr}
+    ∀ r, 0 < r → C * η r ^ 2 ≤ petzRecoveryBound m C r := by
+  intro r hr
+  unfold petzRecoveryBound
+  exact mul_le_mul_of_nonneg_left (clustering_squared_bound hclust hr) hC.le
 
 /-- The mass gap has information-theoretic content beyond the Wightman axioms.
 

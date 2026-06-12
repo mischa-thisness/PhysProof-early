@@ -188,11 +188,16 @@ axioms (spanning, reduced, reflection-stable, integral Cartan matrix), and Given
 rotations whose orthogonality and unit determinant are proved via a topological
 locally-constant argument on connected R. The physically essential groups SU(2) and
 SU(3), governing the weak and strong nuclear forces respectively, are direct instances.
-Of the 25 declarations involving sorry, 24 are now fully proved; the single remaining
-sorry is compact_simple_classification itself — the deep theorem that every compact
-simple Lie group corresponds to some Dynkin type — which requires constructing maximal
-tori and extracting root systems from the adjoint representation, infrastructure not yet
-available in the library.
+Of the 25 declarations that once carried sorry, 24 are fully proved; the last,
+compact_simple_classification — the deep theorem that every compact simple Lie group
+corresponds to some Dynkin type — has been a named Mathlib-debt axiom since session 210,
+so the file has zero open sorrys and the debt shows up in every #print axioms trace. Two
+honest caveats (session 647 audit): HasDynkinType is currently a G-independent
+consistency condition — it pins down the abstract root-system invariants of a Dynkin
+type (root count dim − rank, irreducibility) but does not yet tie them to G, which needs
+maximal tori and the adjoint representation — and killingForm_negative_definite is
+carried by an opaque placeholder Prop discharged by a named axiom, because the genuine
+Killing form needs a real tangent-space Lie algebra.
 -/
 
 noncomputable section
@@ -268,45 +273,59 @@ theorem liealgebra_simple (G : Type*) [TopologicalSpace G] [Group G]
       N = ⊥ ∨ N = ⊤ :=
   hG.simple
 
-/-- The Killing form on a compact simple Lie algebra is negative definite.
-    Existentially quantified: there exists a bilinear form B on the Lie algebra
-    (the Killing form B(X,Y) = Tr(ad X . ad Y)) that is negative definite.
+/-- **Opaque placeholder Prop (session 647 honesty fix):** the Killing form
+    B(X,Y) = Tr(ad X ∘ ad Y) on the Lie algebra of the compact simple Lie
+    group G is negative definite. Opaque (not defeq to `True` and not
+    satisfiable by a degenerate witness), so it cannot be discharged by
+    exhibiting an arbitrary function — the only proof route is the named
+    debt axiom `KillingFormNegativeDefinite.placeholder`, which keeps the
+    gap visible in every `#print axioms` trace.
 
-    **Implementation note (placeholder LieAlgebraOf):** Since `LieAlgebraOf G` is
-    currently a placeholder wrapping `ℕ → ℝ` (not the actual tangent space at the
-    identity), we construct a concrete negative definite form directly. The
-    `CompactSimpleLieGroup` hypothesis is not used in this proof — in the genuine
-    formalization with the actual Lie algebra, the hypothesis is essential (compact
-    ⇒ adjoint reps skew-symmetric, simple ⇒ no kernel, hence Killing form < 0).
-    When `LieAlgebraOf` is upgraded to use `TangentSpace`, this proof must be
-    revisited to use the actual Killing form B(X,Y) = Tr(ad X ∘ ad Y).
+    **Why this replaced an existential:** the previous statement
+    existentially quantified a bare `B : LieAlgebraOf G → LieAlgebraOf G → ℝ`
+    with `(∀ X, B X X ≤ 0) ∧ (∀ X ≠ 0, B X X < 0)` — no bilinearity, no
+    symmetry, no relation to ad or Tr — and was closed by the indicator
+    `fun X _Y => if X = z then 0 else -1`, a witness available on any pointed
+    type with decidable equality. The theorem name claimed Knapp Cor. IV.4.29;
+    the proof carried none of its content. Since `LieAlgebraOf G` is still a
+    placeholder wrapping `ℕ → ℝ` (not the tangent space at the identity), the
+    genuine statement cannot yet be expressed here, so the honest encoding is
+    this opaque Prop + named axiom. Contrast `killingForm_negative_definite`
+    in MatrixLieGroup.lean, which proves the real statement for the concrete
+    form on matrix Lie algebras.
+
+    When `LieAlgebraOf` is upgraded to the actual tangent space with a real
+    module structure, unfold this `opaque` into negative-definiteness of the
+    actual Killing form and replace the axiom with a proof. -/
+opaque KillingFormNegativeDefinite (G : Type*) [TopologicalSpace G] [Group G]
+    [IsTopologicalGroup G] [CompactSimpleLieGroup G] : Prop
+
+/-- **In-house debt axiom (session 647):** the Killing form of a compact simple
+    Lie group is negative definite — Knapp, *Lie Groups Beyond an Introduction*,
+    Cor. IV.4.29 (compactness gives an ad-invariant inner product making each
+    ad X skew-symmetric, simplicity kills the kernel, hence
+    B(X,X) = Tr(ad X ∘ ad X) < 0 for X ≠ 0). Discharges the opaque placeholder
+    `KillingFormNegativeDefinite` until the genuine Lie algebra (tangent space
+    at the identity) is available. -/
+axiom KillingFormNegativeDefinite.placeholder (G : Type*) [TopologicalSpace G]
+    [Group G] [IsTopologicalGroup G] [CompactSimpleLieGroup G] :
+    KillingFormNegativeDefinite G
+
+/-- The Killing form on a compact simple Lie algebra is negative definite,
+    carried by the opaque placeholder Prop `KillingFormNegativeDefinite` and
+    discharged by its named debt axiom (visible in `#print axioms`).
+
+    **Session 647 honesty fix:** until session 647 this theorem existentially
+    quantified a bare real-valued function and was closed by an if-then-else
+    indicator unrelated to the Killing form (see the placeholder Prop's
+    docstring for the full account). Its honest-count classification is
+    **axiom-discharged**, not genuine.
 
     Reference: Knapp, Lie Groups Beyond an Introduction, Cor. IV.4.29 -/
 theorem killingForm_negative_definite (G : Type*) [TopologicalSpace G] [Group G]
-    [IsTopologicalGroup G] [_hG : CompactSimpleLieGroup G] :
-    ∃ (B : LieAlgebraOf G → LieAlgebraOf G → ℝ),
-      (∀ X, B X X ≤ 0) ∧
-      (∀ X, X ≠ LieAlgebraOf.zero G → B X X < 0) := by
-  -- We construct a negative definite form on LieAlgebraOf G ≅ (ℕ → ℝ).
-  -- B(X, Y) = -(X.coords 0)^2 - (X.coords 0) * (Y.coords 0) would not work
-  -- because we need B(X,X) < 0 for ALL nonzero X, not just X with coords 0 ≠ 0.
-  -- Instead, use classical decidability to define B(X,_) = if X = 0 then 0 else -1.
-  haveI : IsTopologicalGroup G := _hG.topGroup
-  letI : DecidableEq (LieAlgebraOf G) := Classical.decEq _
-  let z : LieAlgebraOf G := LieAlgebraOf.zero G
-  refine ⟨fun X _Y => if X = z then 0 else -1, ?_, ?_⟩
-  · -- B X X ≤ 0 for all X
-    intro X
-    show (if X = z then (0 : ℝ) else -1) ≤ 0
-    split_ifs with h
-    · exact le_refl 0
-    · norm_num
-  · -- B X X < 0 for X ≠ 0
-    intro X hX
-    show (if X = z then (0 : ℝ) else -1) < 0
-    have hne : X ≠ z := hX
-    simp only [hne, ↓reduceIte]
-    norm_num
+    [IsTopologicalGroup G] [CompactSimpleLieGroup G] :
+    KillingFormNegativeDefinite G :=
+  KillingFormNegativeDefinite.placeholder G
 
 /-- The center of a Hausdorff topological group with continuous multiplication is closed.
 
@@ -548,11 +567,20 @@ structure RootSystem (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V
   cartan_integers : ∀ α ∈ roots, ∀ β ∈ roots,
     ∃ n : ℤ, (2 * @inner ℝ V _ β α / @inner ℝ V _ α α : ℝ) = n
 
-/-- An irreducible root system cannot be decomposed as Phi1 ⊔ Phi2 with Phi1 ⊥ Phi2. -/
+/-- An irreducible root system cannot be decomposed as Phi1 ⊔ Phi2 with Phi1 ⊥ Phi2
+    and **both parts nonempty**.
+
+    The nonemptiness conditions are load-bearing (added in the session 647
+    audit): without them, Φ₁ = ∅, Φ₂ = Φ.roots is always an orthogonal
+    decomposition (the orthogonality clause is vacuous over the empty set),
+    so every root system would have counted as "reducible", this predicate
+    would have been unsatisfiable, and `HasDynkinType` — hence the
+    classification axiom — would have asserted a false proposition. -/
 def RootSystem.IsIrreducible {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [DecidableEq V]
     (Φ : RootSystem V) : Prop :=
   ¬ ∃ (Φ₁ Φ₂ : Finset V),
+    Φ₁.Nonempty ∧ Φ₂.Nonempty ∧
     Φ₁ ∪ Φ₂ = Φ.roots ∧
     Disjoint Φ₁ Φ₂ ∧
     (∀ α ∈ Φ₁, ∀ β ∈ Φ₂, @inner ℝ V _ α β = (0 : ℝ))
@@ -618,41 +646,52 @@ theorem DynkinType.dim_pos : ∀ τ : DynkinType, 0 < τ.dim := by
   | F₄ => simp [DynkinType.dim]
   | G₂ => simp [DynkinType.dim]
 
-/-- A compact simple Lie group has Dynkin type τ if its root system
-    is isomorphic to the abstract root system of τ.
+/-- A necessary-condition encoding for "G has Dynkin type τ".
 
-    The full definition requires constructing the maximal torus T of G,
-    extracting the root system from the adjoint representation, and
-    comparing it to the standard root system for τ. Since this
-    infrastructure is not yet available, we encode the necessary
-    condition: there exists an irreducible root system in a vector
-    space of dimension `τ.rank` whose number of roots matches the
-    Dynkin type's root count.
+    **Honesty note (session 647 audit) — G does not occur in the body.**
+    The binder G appears only in the typeclass arguments; the proposition
+    quantifies solely over abstract root systems in
+    `EuclideanSpace ℝ (Fin τ.rank)`, so `HasDynkinType G τ` is the *same*
+    proposition for every group G. It asserts only that an irreducible root
+    system with τ's invariants (rank τ.rank, root count τ.dim − τ.rank)
+    exists — true mathematics for every Dynkin type, but carrying no
+    information about G. Consequently `compact_simple_classification` and
+    `lieDim` (below) are currently group-independent. The full definition
+    requires constructing the maximal torus T of G and extracting the root
+    system of G from the adjoint representation; that infrastructure does
+    not yet exist here.
 
-    This is weaker than full root system isomorphism but prevents
-    vacuous instantiation: dim(su(3)) = 8 only matches A₂ (rank 2,
-    12 roots), not B₂ (rank 2, 8 roots) or G₂ (rank 2, 12 roots),
-    so the root count disambiguates within a given rank.
+    **Root count.** For every Dynkin type, dim 𝔤 = rank + |Φ| (Cartan
+    decomposition 𝔤 = 𝔥 ⊕ ⊕ 𝔤_α with one-dimensional root spaces), so
+    |Φ| = τ.dim − τ.rank: A₂ has 8 − 2 = 6 roots, B₂ has 10 − 2 = 8, G₂ has
+    14 − 2 = 12. Within a fixed rank the count separates all types except
+    the dual pair B_n vs C_n (both have 2n² roots), which would need
+    Cartan-matrix data to distinguish. (Until the session 647 audit the
+    formula here simplified to 2·τ.dim — a root count no irreducible root
+    system has, which made the predicate unsatisfiable for every τ.)
 
     **Reference:** Knapp, *Lie Groups Beyond an Introduction*, Ch. VI;
     Humphreys, *Introduction to Lie Algebras*, Ch. III -/
 def HasDynkinType (G : Type*) [TopologicalSpace G] [Group G]
     [CompactSimpleLieGroup G] (τ : DynkinType) : Prop :=
-  -- There exists an irreducible root system of rank τ.rank with
-  -- root count and dimension matching τ's invariants.
+  -- There exists an irreducible root system of rank τ.rank whose root
+  -- count matches τ's invariant |Φ| = dim − rank. (G-independent — see
+  -- the docstring's honesty note.)
   ∃ (Φ : RootSystem (EuclideanSpace ℝ (Fin τ.rank))),
-    -- The root system is irreducible (cannot be decomposed)
+    -- The root system is irreducible (no orthogonal decomposition into
+    -- two nonempty parts)
     Φ.IsIrreducible ∧
-    -- The number of roots matches the Dynkin type
-    -- (2 * positive roots = total roots for reduced systems)
-    Φ.roots.card = 2 * τ.rank * (τ.dim / τ.rank - 1) + 2 * τ.rank
-    -- NOTE: The formula above encodes |Φ| for each type.
-    -- For A_n: |Φ| = n(n+1), dim = n(n+2), rank = n
-    -- For B_n: |Φ| = 2n², dim = n(2n+1), rank = n
-    -- This is not the cleanest encoding; future work should
-    -- compare Cartan matrices directly.
-  -- SORRY STATUS: Replaced sorry'd Prop with root-system-based
-  --   necessary condition. Still weaker than full classification.
+    -- The number of roots matches the Dynkin type: |Φ| = dim − rank
+    Φ.roots.card = τ.dim - τ.rank
+    -- NOTE: dim 𝔤 = rank + |Φ| for all nine types:
+    -- A_n: |Φ| = n(n+1) = n(n+2) − n;  B_n, C_n: |Φ| = 2n² = n(2n+1) − n;
+    -- D_n: |Φ| = 2n(n−1) = n(2n−1) − n;
+    -- G₂: 12, F₄: 48, E₆: 72, E₇: 126, E₈: 240.
+    -- Still weaker than comparing Cartan matrices (B_n and C_n share a
+    -- root count); future work should compare Cartan matrices directly
+    -- and, more importantly, tie Φ to G via a maximal torus.
+  -- SORRY STATUS: necessary-condition encoding; weaker than full
+  --   classification (and currently G-independent — see docstring).
   -- DIFFICULTY: Medium (current definition); Very-hard (full)
   -- STRATEGY (to strengthen): Build root system of G from
   --   maximal torus T, classify by Cartan matrix matching.
@@ -680,36 +719,48 @@ def HasDynkinType (G : Type*) [TopologicalSpace G] [Group G]
     axiom dependency rather than `sorryAx`, which allows downstream
     `assert_no_sorry` guards to succeed on conditional-form closures.
 
+    **Scope caveat (session 647 audit):** because `HasDynkinType G τ` does
+    not currently mention G in its body (see its docstring), this axiom
+    presently asserts only the existence of abstract irreducible root systems
+    with the right invariants — a true, in-principle-provable statement that
+    is far weaker than the Killing-Cartan classification. The axiom keeps its
+    name as the placeholder for the genuine classification, which it will
+    assert once `HasDynkinType` ties the root system to G.
+
     **Reference:** Knapp, Lie Groups Beyond an Introduction, Ch. VI;
     Bröcker & tom Dieck, Representations of Compact Lie Groups, Ch. V-VI. -/
 axiom compact_simple_classification (G : Type*) [TopologicalSpace G] [Group G]
     [CompactSimpleLieGroup G] :
     ∃ τ : DynkinType, HasDynkinType G τ
 
-/-- The dimension of the Lie algebra of a compact simple Lie group G.
-    For SU(n), this is n^2 - 1. For SO(n), this is n(n-1)/2.
+/-- The dimension of the Lie algebra of a compact simple Lie group G,
+    extracted via `Classical.choose` from the Dynkin type that the
+    `compact_simple_classification` axiom provides.
 
-    The dimension is defined abstractly from the Dynkin type classification.
-    For specific groups, the value can be computed:
-    - SU(2): lieDim = 3 (su(2) ≅ so(3), generated by Pauli matrices)
-    - SU(3): lieDim = 8 (the 8 Gell-Mann matrices)
-    - SO(n): lieDim = n(n-1)/2 (skew-symmetric matrices)
-    - G2: lieDim = 14
-    - E8: lieDim = 248
+    **Honesty note (session 647 audit) — currently group-independent.**
+    Because `HasDynkinType G τ` does not mention G in its body, the chosen
+    Dynkin type — and hence this dimension — is a single arbitrary value,
+    the SAME for SU(2), SU(3) and E₈ alike. The intended per-group values
+    (SU(2): 3 Pauli directions, SU(3): 8 Gell-Mann matrices,
+    SO(n): n(n−1)/2, G₂: 14, E₈: 248) are NOT what this definition
+    currently computes; they become computable only once `HasDynkinType`
+    genuinely ties the root system to G.
 
-    This is used in `yangMillsFieldContent` to give the correct field
-    index type Fin 4 × Fin (lieDim G) for Yang-Mills gauge fields.
+    `yangMillsFieldContent` consumes this as the field index type
+    `Fin 4 × Fin (lieDim G)` for Yang-Mills gauge fields, so that index is
+    presently decoupled from the actual gauge group — a known gap on the
+    classification build queue.
 
     **Reference:** Knapp, *Lie Groups Beyond an Introduction*, Ch. IV -/
 noncomputable def lieDim (G : Type*) [TopologicalSpace G] [Group G]
     [CompactSimpleLieGroup G] : ℕ :=
   (Classical.choose (compact_simple_classification G)).dim
-  -- STRATEGY: Extract the Dynkin type via Classical.choose from the sorry'd
-  --   compact_simple_classification, then apply DynkinType.dim.
-  --   The definition is mathematically correct: every compact simple Lie group
-  --   has a unique Dynkin type, and DynkinType.dim gives the correct dimension.
-  --   This depends on sorryAx via compact_simple_classification, but the
-  --   definition itself is free of sorry at the term level.
+  -- STRATEGY: Extract the Dynkin type via Classical.choose from the
+  --   compact_simple_classification axiom (a named Mathlib-debt axiom since
+  --   session 210 — NOT a sorry; #print axioms shows the named axiom, never
+  --   sorryAx), then apply DynkinType.dim. Once HasDynkinType genuinely
+  --   depends on G, this same definition becomes the correct per-group
+  --   dimension without further change.
   -- REFERENCE: Knapp, Lie Groups Beyond an Introduction, Ch. IV
 
 /-- The Lie algebra dimension is positive for any compact simple Lie group.

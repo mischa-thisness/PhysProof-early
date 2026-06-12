@@ -259,7 +259,8 @@ private def pushforwardPVM (E_B : ProjectionValuedMeasure H) :
 
 This constructs E_T from the bounded transform:
 1. Form B = T(I + T²)^{-1/2} (bounded self-adjoint, proved in PVMBridge)
-2. Get E_B = spectralPVM(B) (PVM for bounded B, sorry'd in PVMBridge)
+2. Get E_B = spectralPVM(B) (PVM for bounded B, axiom-backed in PVMBridge;
+   axiom statement corrected s647 — the pre-647 form was inconsistent)
 3. Push forward: E_T(S) = E_B(ψ⁻¹(S)) where ψ(λ) = λ/√(1+λ²)
 
 The resulting E_T is the unique spectral measure for T. -/
@@ -2934,7 +2935,10 @@ namespace PhysProof
 -- functionalCalculus_comp removed session 194 (RHS was type-level sorry)
 -- assert_no_sorry integralUnbounded_idℂ_eq_of_represents  -- skip: transitive sorry
 -- assert_no_sorry norm_tfc_idℂ_eq_of_represents  -- skip: transitive sorry
--- assert_no_sorry spectral_theorem  -- skip: transitive sorry (bounded_spectral_theorem)
+-- assert_no_sorry spectral_theorem  -- skip: transitive sorry through the TYPE
+-- (SpectralMeasure.Represents → integralUnbounded → stepApprox_convergence), not
+-- via PVMBridge — bounded_spectral_theorem is axiom-backed, and its statement
+-- was corrected in s647 (the pre-647 form was inconsistent; see PVMBridge.lean)
 -- assert_no_sorry spectralMeasure_unique  -- skip: transitive sorry (proj_eq_of_represents)
 -- assert_no_sorry constructSpectralPVM_represents  -- skip: transitive sorry
 -- assert_no_sorry proj_eq_of_represents  -- skip: transitive sorry

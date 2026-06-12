@@ -104,7 +104,7 @@ contagion: 0
   display_name: "GW250114 pre-merger total horizon area (LIGO 2025)"
   lean_def: gw250114_initial_total_area
   value: 240000
-  uncertainty: 12000
+  uncertainty: 24000
   unit: "km^2"
   theory_bound: "[100000, 500000]"
   theory_bound_name: "Stellar-mass BBH inspiral horizon-area range"
@@ -117,7 +117,7 @@ contagion: 0
   display_name: "GW250114 remnant horizon area (LIGO 2025)"
   lean_def: gw250114_final_area
   value: 400000
-  uncertainty: 20000
+  uncertainty: 40000
   unit: "km^2"
   theory_bound: "[200000, 800000]"
   theory_bound_name: "Hawking 1971 area-theorem floor: A_final >= A_initial"
@@ -287,7 +287,7 @@ def gw250114_initial_total_area : Measurement where
   doi := "10.1103/PhysRevLett.kw5g-d732"
   year := 2025
   value := 240000
-  uncertainty := 12000 -- ± 5% (illustrative; LVK paper reports < 10% credible interval)
+  uncertainty := 24000 -- ± 10%: conservative encoding of the LVK paper's "< 10%" credible interval (the paper reports no tighter published half-width; session 647 replaced an invented ± 5% figure)
   uncertainty_nonneg := by norm_num
   dimension := Dimension.area
 
@@ -304,7 +304,7 @@ def gw250114_final_area : Measurement where
   doi := "10.1103/PhysRevLett.kw5g-d732"
   year := 2025
   value := 400000
-  uncertainty := 20000 -- ± 5% (illustrative; LVK paper reports < 10% credible interval)
+  uncertainty := 40000 -- ± 10%: conservative encoding of the LVK paper's "< 10%" credible interval (the paper reports no tighter published half-width; session 647 replaced an invented ± 5% figure)
   uncertainty_nonneg := by norm_num
   dimension := Dimension.area
 
@@ -375,10 +375,19 @@ theorem gravitySpeedTest_consistent :
     4. **GW150914 energy radiated** (`gw150914_energy_radiated`):
        `E_rad = 3.0 ± 0.5 M_sun c²`. 1σ lower edge `2.5`.
 
-    5. **Composition (this theorem)**: at the 1σ-band level,
-       - `M_1_lower + M_2_lower = 31 + 25 = 56 ≤ M_f_upper = 65.9`
-         (mass-energy conservation 1σ-consistent: initial mass-energy
-         lower edge fits under final mass-energy upper edge),
+    5. **Composition (this theorem)**: conservation reads
+       `M_1 + M_2 = M_f + E_rad`; at the 1σ-band level BOTH corner
+       inequalities hold, the central values show the mass deficit,
+       and the radiated energy is robustly positive:
+       - corner 1: `M_1_lo + M_2_lo = 31 + 25 = 56 ≤ M_f_hi + E_hi
+         = 65.9 + 3.5 = 69.4` (initial total cannot exceed the final
+         budget's upper edge),
+       - corner 2: `M_f_lo + E_lo = 58.5 + 2.5 = 61 ≤ M_1_hi + M_2_hi
+         = 41 + 33 = 74` (final budget cannot exceed the initial
+         total's upper edge),
+       - mass deficit: `M_f = 62.2 < 65 = M_1 + M_2` at central
+         values — the final hole is strictly LIGHTER than the
+         inspiral pair (the radiated-energy direction),
        - `E_rad_lower = 2.5 > 0` (gravitational waves radiated robust at 1σ),
        - `c_g/c = 1` exactly (speed-of-gravity GR consistency).
 
@@ -386,11 +395,15 @@ theorem gravitySpeedTest_consistent :
 
     `energy_was_radiated` and `gw150914_mass_positive` cover only the
     1σ-positivity of individual measurements. This theorem composes
-    the FOUR-MEASUREMENT 1σ-corner check that ties them together via
-    GR mass-energy conservation: the LIGO + Virgo result internally
-    consistent across initial/final masses + radiated energy at the
-    reported 1σ level. The speed-of-gravity anchor `c_g = c` (from
-    GW170817) is included as the GR-consistency hinge.
+    the FOUR-MEASUREMENT conservation check `M_1 + M_2 = M_f + E_rad`
+    as a genuine two-sided interval-overlap statement, plus the
+    central-value mass deficit. (Session 647 audit: a prior version
+    proved only the one-sided corner `M_1_lo + M_2_lo ≤ M_f_hi` with
+    E_rad omitted — a statement also satisfied by data in which the
+    final hole was HEAVIER than the pair. Both corners now include
+    E_rad and the deficit direction is explicit.) The speed-of-gravity
+    anchor `c_g = c` (from GW170817) is included as the GR-consistency
+    hinge.
 
     Chain depth: 5 named steps. -/
 theorem gw150914_long_chain_mass_energy_conservation_1sigma :
@@ -399,12 +412,33 @@ theorem gw150914_long_chain_mass_energy_conservation_1sigma :
     ((gw150914_secondary_initial_mass.value : ℝ) -
         (gw150914_secondary_initial_mass.uncertainty : ℝ)) ≤
     ((gw150914_final_mass.value : ℝ) +
-        (gw150914_final_mass.uncertainty : ℝ)) ∧
+        (gw150914_final_mass.uncertainty : ℝ)) +
+    ((gw150914_energy_radiated.value : ℝ) +
+        (gw150914_energy_radiated.uncertainty : ℝ)) ∧
+    ((gw150914_final_mass.value : ℝ) -
+        (gw150914_final_mass.uncertainty : ℝ)) +
+    ((gw150914_energy_radiated.value : ℝ) -
+        (gw150914_energy_radiated.uncertainty : ℝ)) ≤
+    ((gw150914_primary_initial_mass.value : ℝ) +
+        (gw150914_primary_initial_mass.uncertainty : ℝ)) +
+    ((gw150914_secondary_initial_mass.value : ℝ) +
+        (gw150914_secondary_initial_mass.uncertainty : ℝ)) ∧
+    (gw150914_final_mass.value : ℝ) <
+      (gw150914_primary_initial_mass.value : ℝ) +
+      (gw150914_secondary_initial_mass.value : ℝ) ∧
     (gw150914_energy_radiated.value : ℝ) -
       (gw150914_energy_radiated.uncertainty : ℝ) > 0 ∧
     (speed_of_gravity.value : ℝ) = 1 := by
-  refine ⟨?_, ?_, ?_⟩
-  · -- 31 + 25 = 56 ≤ 62.2 + 3.7 = 65.9
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · -- corner 1: 31 + 25 = 56 ≤ (62.2 + 3.7) + (3.0 + 0.5) = 69.4
+    simp [gw150914_primary_initial_mass, gw150914_secondary_initial_mass,
+          gw150914_final_mass, gw150914_energy_radiated]
+    norm_num
+  · -- corner 2: (62.2 − 3.7) + (3.0 − 0.5) = 61 ≤ 41 + 33 = 74
+    simp [gw150914_primary_initial_mass, gw150914_secondary_initial_mass,
+          gw150914_final_mass, gw150914_energy_radiated]
+    norm_num
+  · -- mass deficit at central values: 62.2 < 36 + 29 = 65
     simp [gw150914_primary_initial_mass, gw150914_secondary_initial_mass,
           gw150914_final_mass]
     norm_num

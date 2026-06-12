@@ -22,9 +22,9 @@ contagion: 0
 - name: graviton_mass_upper_limit
   display_name: "Graviton mass 90% CL upper limit (LIGO-Virgo)"
   lean_def: graviton_mass_upper_limit
-  value: 1.3
-  uncertainty: 0
-  unit: "10^-23 eV/c^2 (upper limit)"
+  value: 0.65
+  uncertainty: 0.65
+  unit: "10^-23 eV/c^2 (one-sided limit encoded as interval [0, 1.3])"
   theory_bound: "[0, 2]"
   theory_bound_name: "GR predicts m_g = 0; LIGO-Virgo caps m_g ≤ 1.3×10^-23 eV/c^2"
   pass: true
@@ -101,9 +101,11 @@ channel encodes Steinhauer's 2016 BEC sonic-horizon result as a dimensionless
 agreement ratio (measured/predicted ≈ 1), with the honesty caveat encoded in two
 general theorems: analog_hawking_requires_bridge_to_spacetime makes the
 analog→spacetime bridge an explicit premise, and analog_does_not_prove_spacetime
-_hawking shows the unbridged inference is invalid. A holographic cross-reference
-ties the analog temperature to the real Bekenstein-Hawking entropy structure.
-Zero sorrys, zero axioms.
+_hawking shows the unbridged inference is invalid. The graviton-mass upper limit
+is encoded as the allowed interval [0, 1.3] (one-sided-limit convention, s647),
+so the GR value m_g = 0 is inside it. A former "holographic cross-reference"
+theorem (positivity of a literal constant) was demoted to a docstring reference
+in session 647. Zero sorrys, zero axioms.
 -/
 
 /- REFERENCES
@@ -161,34 +163,46 @@ theorem gravitonDispersion_massless (E : ℝ) :
 /-! ## Graviton-mass Measurement -/
 
 /-- **Graviton mass 90% CL upper limit** (LIGO-Virgo): `m_g ≲ 1.3×10^-23 eV/c^2`.
-    Encoded in units of `10^-23 eV/c^2`, so the value `1.3` is the upper limit.
-    General relativity predicts `m_g = 0`, which lies within this bound. -/
+
+    **One-sided-limit encoding** (cf. the same disclaimer in
+    `LorentzViolationGRBTest.lean`): a 90% CL upper limit is a statement
+    that any `m_g ∈ [0, 1.3]` is allowed — NOT that the graviton mass IS
+    `1.3`. We therefore encode `value := 0.65, uncertainty := 0.65`, so
+    `Measurement.interval = [0, 1.3]` — the allowed region, which contains
+    the GR value `m_g = 0`. (Session 647 audit: a prior encoding stored
+    `1.3 ± 0`, a singleton {1.3} that EXCLUDED `m_g = 0` — the very value
+    the experiment is fully consistent with.)
+    Units: `10^-23 eV/c^2`. -/
 def graviton_mass_upper_limit : Measurement where
   experimentName := "Graviton mass 90% CL upper limit (LIGO-Virgo)"
   source := "Abbott et al. (LIGO-Virgo), PRD 103, 122002 (2021)"
   doi := "10.1103/PhysRevD.103.122002"
   year := 2021
-  value := 13 / 10 -- 1.3 × 10^-23 eV/c²
-  uncertainty := 0
-  uncertainty_nonneg := le_refl 0
+  value := 65 / 100 -- midpoint of the allowed region [0, 1.3] × 10^-23 eV/c²
+  uncertainty := 65 / 100 -- half-width: interval = [0, 1.3] (the allowed region)
+  uncertainty_nonneg := by norm_num
   dimension := Dimension.mass_
 
-/-- The general-relativistic massless graviton (`m_g = 0`) is consistent with the
-    LIGO-Virgo upper limit: `0 ≤ 1.3 × 10^-23 eV/c^2`. -/
+/-- The general-relativistic massless graviton (`m_g = 0`) is consistent with
+    the LIGO-Virgo limit: `0` lies in the allowed interval `[0, 1.3]`
+    (in `10^-23 eV/c^2`). This is the actual physical claim of an upper
+    limit — GR's value is included, not excluded. -/
 theorem graviton_massless_consistent_with_bound :
-    (0 : ℝ) ≤ (graviton_mass_upper_limit.value : ℝ) := by
-  norm_num [graviton_mass_upper_limit]
+    (0 : ℝ) ∈ graviton_mass_upper_limit.interval := by
+  unfold Measurement.interval
+  rw [Set.mem_Icc]
+  constructor <;> norm_num [graviton_mass_upper_limit]
 
 /-- Phantom type for the graviton-mass bound. -/
 inductive GravitonMassTest : Type
 
-/-- The graviton-mass upper limit `1.3 ± 0 ∈ [0, 2]` (in `10^-23 eV/c^2`); GR's
-    `m_g = 0` is the lower edge of the window. -/
+/-- The graviton-mass allowed region `[0, 1.3] ⊆ [0, 2]` (in `10^-23 eV/c^2`);
+    GR's `m_g = 0` is the lower edge of the window. -/
 noncomputable instance : TestablePrediction GravitonMassTest where
   theoreticalBound := Set.Icc 0 2
   measurement := graviton_mass_upper_limit
 
-/-- Consistency: the graviton-mass upper limit `1.3 ∈ [0, 2]`. -/
+/-- Consistency: the graviton-mass allowed region `[0, 1.3] ⊆ [0, 2]`. -/
 theorem gravitonMassTest_consistent :
     TestablePrediction.isConsistent (alpha := GravitonMassTest) := by
   change graviton_mass_upper_limit.consistentWith (Set.Icc 0 2)
@@ -279,13 +293,19 @@ theorem analog_does_not_prove_spacetime_hawking
     ¬ (AnalogThermal → SpacetimeHawking) :=
   fun hNaive => hGap.2 (hNaive hGap.1)
 
-/-- **Cross-reference to the real Bekenstein-Hawking structure.** The analog
-    Hawking temperature is the laboratory shadow of the genuine black-hole
-    Hawking effect, whose entropy `S_BH = 4πM^2` is positive for any positive
-    mass. Reuses `bekensteinHawkingEntropy_pos` from `BekensteinTest`. -/
-theorem analog_hawking_cross_reference_real_bh_entropy :
-    0 < bekensteinHawkingEntropy 1 :=
-  bekensteinHawkingEntropy_pos 1 (by norm_num)
+/- **Cross-reference to the real Bekenstein-Hawking structure** (docstring-level
+   reference, not a named theorem). The analog Hawking temperature is the
+   laboratory shadow of the genuine black-hole Hawking effect, whose entropy
+   `S_BH = 4πM²` is positive for any positive mass — see
+   `bekensteinHawkingEntropy_pos` in `BekensteinTest`. Session 647 audit: a
+   prior named theorem here proved only `0 < bekensteinHawkingEntropy 1`
+   (positivity of the literal constant `4π`), which mentions neither the analog
+   temperature nor any Steinhauer quantity — the `0 < c` vacuity pattern
+   dressed as cross-module content. Demoted to this comment + the `#check`
+   below per the audit's recommendation; a genuine connection (e.g. bounding
+   the analog temperature by a function of the sonic-horizon's entropy analog)
+   remains future work. -/
+#check @bekensteinHawkingEntropy_pos
 
 /-! ## Type checks -/
 
@@ -303,7 +323,6 @@ theorem analog_hawking_cross_reference_real_bh_entropy :
 #check analogHawkingTest_consistent
 #check analog_hawking_requires_bridge_to_spacetime
 #check analog_does_not_prove_spacetime_hawking
-#check analog_hawking_cross_reference_real_bh_entropy
 
 /-! ## Sorry / axiom regression guards -/
 

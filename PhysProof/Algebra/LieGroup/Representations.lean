@@ -113,16 +113,22 @@ identity), to a complete proof that the fundamental representation of SU(n) on C
 irreducible for all n >= 1 -- established by showing that diagonal SU(n) matrices with
 entries in {±1, ±i} isolate individual components of any nonzero invariant vector,
 and plane rotations then sweep out all basis vectors. The file culminates in a proof of
-character orthogonality for compact groups via the averaged-intertwiner technique, using
-Haar measure right-invariance to show the intertwiner respects the group action, then
-applying Schur's lemma to conclude the integral vanishes. These results connect directly
-to the Standard Model: the quark color representation (SU(3) fundamental, dimension 3)
-and gluon representation (SU(3) adjoint, dimension 8 verified via Dynkin classification)
-are constructed as concrete instances. Of 14 declarations with sorry, 13 are fully
-proved; the single remaining sorry is highest_weight_classification (equal characters
-imply isomorphic irreducible representations), rated very hard at an estimated 400-600
-lines because it requires the Peter-Weyl theorem and Bochner integration infrastructure
-for compact groups that Mathlib does not yet provide.
+character orthogonality for inequivalent irreducibles of a compact group via the
+averaged-intertwiner technique, using Haar measure right-invariance to show the
+intertwiner respects the group action, then applying Schur's lemma to conclude the
+integral vanishes — proved from explicit continuity and unitarity hypotheses (which
+become derivable once the smoothness placeholder carries real content), with
+inequivalence stated as the non-existence of a G-equivariant linear isomorphism. These
+results connect directly to the Standard Model: the quark color representation (SU(3)
+fundamental, dimension 3) and gluon representation (SU(3) adjoint; the count 8 is
+recorded as Dynkin-table arithmetic in gluonRep_dim, pending a real Lie algebra) are
+constructed as concrete instances. All 14 declarations that once carried sorry are now
+closed; one of them honestly under-delivers: highest_weight_classification is proved
+only at the dimension level — equal characters yield a linear equivalence
+Nonempty (V ≃ₗ[ℂ] W) via finrank equality, not a G-equivariant isomorphism of
+representations. The genuine equal-characters-imply-isomorphic statement still needs
+the Peter-Weyl theorem and Bochner integration infrastructure for compact groups that
+Mathlib does not yet provide.
 -/
 
 noncomputable section
@@ -1194,9 +1200,13 @@ key consequence of the highest weight theorem (Cartan's theorem of the
 highest weight): the character is determined by the highest weight, and
 the highest weight determines the representation up to isomorphism.
 
-Formally: if V and W are finite-dimensional irreducible representations
-of G and their characters agree as functions G → ℂ, then V ≃ W as
-ℂ-modules (compatible with the G-action).
+Formally — and this is what the statement actually delivers: if V and W
+are finite-dimensional irreducible representations of G and their
+characters agree as functions G → ℂ, then V ≃ W as bare ℂ-vector spaces
+(`Nonempty (V ≃ₗ[ℂ] W)`, which over ℂ is equivalent to dimension
+equality). **No G-equivariance is claimed or delivered** — the
+irreducibility hypotheses are not even used; see the proof note below
+for the gap between this and the genuine classification theorem.
 
 Reference: Hall, Lie Groups, Lie Algebras, and Representations, Thm 9.4. -/
 theorem highest_weight_classification (G : Type*)
@@ -1253,8 +1263,17 @@ open LieGroupRep in
 
 This is a direct consequence of Schur's lemma (`schurs_lemma`): an intertwiner
 between irreducible representations is either zero or bijective. If bijective,
-`LinearEquiv.ofBijective` gives a linear isomorphism V ≃ₗ[ℂ] W, contradicting
-the inequivalence hypothesis.
+`LinearEquiv.ofBijective` gives a linear isomorphism V ≃ₗ[ℂ] W which is
+G-equivariant (by the intertwining property), contradicting the
+inequivalence hypothesis.
+
+The inequivalence hypothesis is the non-existence of a **G-equivariant**
+linear isomorphism. (Session 647 audit strengthening: the previous
+hypothesis `¬ Nonempty (V ≃ₗ[ℂ] W)` demanded the non-existence of ANY
+linear equivalence, which over finite-dimensional ℂ-spaces is just
+dimension inequality — unsatisfiable for same-dimension inequivalent
+irreps such as the 3 and 3̄ of SU(3), precisely the cases where this
+lemma has content.)
 
 This lemma encapsulates the representation-theoretic core of character
 orthogonality: the integral ∫ χ_V · conj(χ_W) dμ = 0 follows because every
@@ -1268,7 +1287,7 @@ theorem intertwiner_eq_zero_of_inequiv
     [AddCommGroup W] [Module ℂ W]
     (ρ : LieGroupRep G V) (hρ : ρ.IsIrreducible)
     (σ : LieGroupRep G W) (hσ : σ.IsIrreducible)
-    (hineq : ¬ Nonempty (V ≃ₗ[ℂ] W))
+    (hineq : ¬ ∃ e : V ≃ₗ[ℂ] W, ∀ (g : G) (v : V), e (ρ.ρ g v) = σ.ρ g (e v))
     (f : V →ₗ[ℂ] W)
     (hf_equiv : ∀ g : G, f.comp (ρ.ρ g) = (σ.ρ g).comp f) :
     f = 0 := by
@@ -1277,7 +1296,10 @@ theorem intertwiner_eq_zero_of_inequiv
   · exact h
   · exfalso
     apply hineq
-    exact ⟨LinearEquiv.ofBijective f ⟨hinj, hsurj⟩⟩
+    refine ⟨LinearEquiv.ofBijective f ⟨hinj, hsurj⟩, fun g v => ?_⟩
+    simpa only [LinearEquiv.ofBijective_apply, LinearMap.coe_comp,
+      LinearMap.comp_apply, Function.comp_apply] using
+      LinearMap.congr_fun (hf_equiv g) v
 
 /-- **Character orthogonality (inequivalent case).**
 
@@ -1301,8 +1323,12 @@ Hypotheses beyond the original statement:
   with the averaged inner product)
 These will become derivable once LieGroupRep.smooth carries real content.
 
-The "inequivalence" hypothesis is encoded as the non-existence of a
-G-equivariant linear isomorphism between V and W.
+The inequivalence hypothesis is the non-existence of a G-equivariant
+linear isomorphism between V and W. (Session 647 audit: the hypothesis
+was strengthened from a bare `¬ Nonempty (V ≃ₗ[ℂ] W)` — which over ℂ is
+equivalent to mere dimension inequality and would have excluded
+same-dimension inequivalent irreps such as the 3 and 3̄ of SU(3) — to the
+genuinely equivariant form this docstring always described.)
 
 Reference: Hall, Lie Groups, Lie Algebras, and Representations, Thm 12.5;
 Brocker & tom Dieck, Representations of Compact Lie Groups, Thm III.4.3. -/
@@ -1315,7 +1341,7 @@ theorem character_orthogonality
     (σ : LieGroupRep G W) (hσ : σ.IsIrreducible)
     (μ : MeasureTheory.Measure G) [μ.IsMulLeftInvariant] [μ.IsMulRightInvariant]
     (hμ : μ Set.univ = 1)
-    (hineq : ¬ Nonempty (V ≃ₗ[ℂ] W))
+    (hineq : ¬ ∃ e : V ≃ₗ[ℂ] W, ∀ (g : G) (v : V), e (ρ.ρ g v) = σ.ρ g (e v))
     -- Continuity of the representation maps (needed because LieGroupRep.smooth is True)
     (hcont_ρ : ∀ v : V, Continuous (fun g => ρ.ρ g v))
     (hcont_σ : ∀ w : W, Continuous (fun g => σ.ρ g w))
@@ -1549,23 +1575,25 @@ def gluonRep :
     LieGroupRep (SpecialUnitaryGroup 3) (LieAlgebraOf (SpecialUnitaryGroup 3)) :=
   adjointRep (SpecialUnitaryGroup 3)
 
-/-- The gluon representation is 8-dimensional: dim(su(3)) = 3^2 - 1 = 8.
+/-- **Dynkin-table arithmetic recording the gluon count (cross-reference:
+`gluonRep`).**
 
-This is the number of gluon species in QCD. More generally, for SU(N),
-the adjoint representation has dimension N^2 - 1, which equals the
-number of generators of the Lie algebra su(N).
+**Honesty note (session 647 audit) — what the literal statement is:** an
+arithmetic identity about the classification table, `DynkinType.dim (.A 2)
+= 2 * (2 + 2) = 8`, closed by `rfl`. Neither `gluonRep` nor
+`LieAlgebraOf (SpecialUnitaryGroup 3)` occurs in the statement: with
+`LieAlgebraOf` still a placeholder wrapping `ℕ → ℝ` (no real
+finite-dimensional structure), the genuine statement
+`Module.finrank ℝ (LieAlgebraOf (SpecialUnitaryGroup 3)) = 8` is not yet
+truthfully expressible, and should replace this theorem when the
+placeholder is upgraded to actual tangent spaces.
 
-The Lie algebra su(3) consists of 3×3 skew-Hermitian traceless complex
-matrices. As a real vector space, this has dimension 3^2 - 1 = 8,
-corresponding to the 8 Gell-Mann matrices (generators of su(3)).
-
-The statement uses the Dynkin classification: SU(3) has Dynkin type A₂,
-and DynkinType.dim(.A 2) = 2 * (2 + 2) = 8. This encodes the same
-dimension fact via the Killing-Cartan classification.
-
-When `LieAlgebraOf` is upgraded to use actual tangent spaces (giving
-it a real vector space structure), a stronger version stating
-`Module.finrank ℝ (LieAlgebraOf SU(3)) = 8` should replace this.
+The physics this number encodes: gluons, the gauge bosons of QCD,
+transform in the adjoint representation of SU(3), whose dimension is
+3² − 1 = 8 — the 8 Gell-Mann generators of su(3) (3×3 skew-Hermitian
+traceless matrices as a real vector space), hence 8 gluon species.
+SU(3) has Dynkin type A₂, and the table value DynkinType.dim (.A 2) = 8
+records the same number via the Killing-Cartan classification.
 
 Reference: Peskin & Schroeder, An Introduction to Quantum Field Theory, Ch. 16. -/
 theorem gluonRep_dim :
@@ -1595,6 +1623,11 @@ assert_no_sorry character_conj_class
 assert_no_sorry character_trivial
 -- mkRotationSU is private, cannot be referenced by assert_no_sorry
 assert_no_sorry character_orthogonality
--- assert_no_sorry highest_weight_classification  -- still sorry'd (very hard, 400-600 lines)
+-- Session 647 audit: the guard below was disabled with a comment calling the
+-- theorem "still sorry'd (very hard, 400-600 lines)". Stale: it has been fully
+-- proved (at its dimension-level conclusion — see its docstring) since the
+-- statement was honestly downgraded to Nonempty (V ≃ₗ[ℂ] W). Re-enabled so a
+-- regression on it is caught.
+assert_no_sorry highest_weight_classification
 end PhysProof
 -- ============================================================

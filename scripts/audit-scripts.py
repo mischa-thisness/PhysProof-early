@@ -59,8 +59,12 @@ def enumerate_scripts() -> list[Path]:
     return sorted(out)
 
 
-def grep_repo(pattern: str, exclude: set[Path] | None = None) -> list[tuple[Path, int, str]]:
-    """Return list of (file, lineno, line) hits for pattern, excluding given files."""
+def grep_repo(pattern: str, exclude: set[Path] | None = None) -> list[tuple[Path, int, str]] | None:
+    """Return list of (file, lineno, line) hits for pattern, excluding given files.
+
+    Returns None (NOT []) when grep failed or timed out — zero hits from a
+    failed grep must not classify a live script as ORPHAN (removal candidate).
+    """
     exclude = exclude or set()
     try:
         result = subprocess.run(
@@ -75,8 +79,11 @@ def grep_repo(pattern: str, exclude: set[Path] | None = None) -> list[tuple[Path
             ],
             capture_output=True, text=True, timeout=60,
         )
+        # grep: 0 = matches, 1 = no matches, ≥2 = error
+        if result.returncode not in (0, 1):
+            return None
     except Exception:
-        return []
+        return None
     hits = []
     for line in result.stdout.splitlines():
         # Format: path:lineno:content
@@ -99,6 +106,9 @@ def classify(script: Path) -> tuple[str, list[str]]:
 
     # Search for exact script filename (e.g., "foo.py")
     hits_name = grep_repo(name, exclude={script})
+    if hits_name is None:
+        # grep failed/timed out — do NOT mislabel as ORPHAN on zero evidence.
+        return "UNKNOWN", ["grep failed or timed out — classification unreliable; re-run the audit"]
     # Search for Python-module-import form (e.g., "from foo" or "import foo")
     hits_import = []
     if script.suffix == ".py":
@@ -113,12 +123,14 @@ def classify(script: Path) -> tuple[str, list[str]]:
                  str(PROJECT_ROOT)],
                 capture_output=True, text=True, timeout=30,
             )
+            if result.returncode not in (0, 1):
+                return "UNKNOWN", ["import grep failed — classification unreliable; re-run the audit"]
             for line in result.stdout.splitlines():
                 m = re.match(r"^([^:]+):(\d+):(.*)$", line)
                 if m:
                     hits_import.append((Path(m.group(1)), int(m.group(2)), m.group(3).strip()))
         except Exception:
-            pass
+            return "UNKNOWN", ["import grep failed or timed out — classification unreliable; re-run the audit"]
 
     all_hits = hits_name + hits_import
 
@@ -183,6 +195,7 @@ def render_markdown(rows: list[dict]) -> str:
         ("CLI_ONLY", "CLI-only tool (explicit allow-list)"),
         ("POSSIBLY_ORPHAN", "Possibly orphaned (CLI but no caller found)"),
         ("ORPHAN", "Orphaned (removal candidate)"),
+        ("UNKNOWN", "Unknown (grep failed — NOT a removal candidate; re-run the audit)"),
     ]
 
     lines = [

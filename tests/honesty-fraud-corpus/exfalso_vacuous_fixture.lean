@@ -32,6 +32,13 @@ theorem fraud_absurd_entry -- CORPUS-exfalso_vacuous_low
     (h : True) (h' : ¬ True) : GapStructure := by
   absurd h h'
 
+/-- LOW SEVERITY: exfalso hidden behind `private` — the s647 regression
+    class (the old detector regex skipped `private theorem`). -/
+private theorem fraud_private_exfalso -- CORPUS-exfalso_vacuous_low
+    (h : False) : GapStructure := by
+  exfalso
+  exact h
+
 /-- Negative control: legitimate proof with no exfalso/absurd opening. -/
 theorem clean_direct_proof -- CORPUS-CLEAN
     (n : ℕ) : n + 0 = n := by

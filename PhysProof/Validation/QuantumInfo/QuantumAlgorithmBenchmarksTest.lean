@@ -7,7 +7,7 @@ difficulty: easy
 blocks:
 blockedBy: testable_prediction
 desc: Three canonical quantum-algorithm bounds confronted with experimental data — Grover's (pi/4) sqrt(N/M) iteration count vs the IBM/IonQ 3-qubit Grover realization (Figgatt et al. 2017), Heisenberg-limited phase estimation vs Higgs-Wiseman multipass NOON-state scaling exponent (Higgins et al. 2007), and the Bravyi-Kitaev 15-to-1 magic-state distillation input-fidelity threshold confronted with a superconducting-qubit protocol-validation experiment (Ye et al. 2023).
-relevance: Quantum algorithms provide three of the cleanest structural predictions in quantum information. Grover's 1996 algorithm proves a quadratic speedup for unstructured search: the optimal number of oracle queries is (pi/4) sqrt(N/M) for M marked items in a database of size N, and Bennett-Bernstein-Brassard-Vazirani (1997) showed this is tight. Experimentally Figgatt et al. (Nature Comms 8 (2017)) demonstrated 3-qubit (N=8, M=1) Grover search on a trapped-ion processor with the theoretical optimum of 2 iterations. Heisenberg-limited phase estimation (Giovannetti-Lloyd-Maccone 2006) predicts phase uncertainty delta-phi ~ 1/N rather than the classical shot-noise 1/sqrt(N); Higgins et al. (Nature 450 (2007)) observed a measured scaling exponent close to unity on a photonic multipass interferometer. The Bravyi-Kitaev (PRA 71 (2005)) 15-to-1 protocol distills magic T states iff input fidelity exceeds F_thr = 1 - 2 cos(3 pi / 14) approximately 0.8585; Ye et al. (Nature 616 (2023)) realized T-state preparation on a superconducting processor with input fidelity well above threshold. Domain quantum_info expands from 10 to 13 benchmarks.
+relevance: Quantum algorithms provide three of the cleanest structural predictions in quantum information. Grover's 1996 algorithm proves a quadratic speedup for unstructured search: the optimal number of oracle queries is (pi/4) sqrt(N/M) for M marked items in a database of size N, and Bennett-Bernstein-Brassard-Vazirani (1997) showed this is tight. Experimentally Figgatt et al. (Nature Comms 8 (2017)) demonstrated 3-qubit (N=8, M=1) Grover search on a trapped-ion processor with the theoretical optimum of 2 iterations. Heisenberg-limited phase estimation (Giovannetti-Lloyd-Maccone 2006) predicts phase uncertainty delta-phi ~ 1/N rather than the classical shot-noise 1/sqrt(N); Higgins et al. (Nature 450 (2007)) observed a measured scaling exponent close to unity on a photonic multipass interferometer. The Bravyi-Kitaev (PRA 71 (2005)) 15-to-1 protocol distills magic T states iff input fidelity exceeds the numerical threshold F_thr approximately 0.8585 (input error-rate threshold approximately 0.1415); Ye et al. (Nature 616 (2023)) realized T-state preparation on a superconducting processor with input fidelity well above threshold. Domain quantum_info expands from 10 to 13 benchmarks.
 diffRationale: Three Measurement structures + three TestablePrediction instances + three consistency theorems + one falsifier (iteration count strictly below optimum is inconsistent with Grover). All numeric facts are rational inequalities closed by norm_num after simp unfolding. Zero sorrys, zero axioms beyond the kernel. Uses Dimension.dimensionless throughout since iteration count, scaling exponent, and fidelity are all dimensionless.
 ref: Grover STOC 1996; Bennett-Bernstein-Brassard-Vazirani SIAM J. Comput. 26 (1997); Figgatt et al. Nature Comms 8 (2017); Higgins et al. Nature 450 (2007); Bravyi-Kitaev PRA 71 (2005); Ye et al. Nature 616 (2023)
 url: https://doi.org/10.1038/s41467-017-01904-7
@@ -28,6 +28,7 @@ contagion: 0
   unit: "oracle queries"
   theory_bound: "[2, 2]"
   theory_bound_name: "Grover: floor((pi/4) sqrt(N/M)) = 2 for N=8, M=1"
+  witness_level: definitional
   pass: true
   reference: "Figgatt et al., Nature Comms 8, 1918 (2017); Grover STOC 1996"
   doi: "10.1038/s41467-017-01904-7"
@@ -53,7 +54,7 @@ contagion: 0
   uncertainty: 0.01
   unit: "dimensionless (Uhlmann fidelity)"
   theory_bound: "[0.8585, 1.0]"
-  theory_bound_name: "Bravyi-Kitaev: F > 1 - 2 cos(3 pi / 14) approx 0.8585 for 15-to-1"
+  theory_bound_name: "Bravyi-Kitaev: F > F_thr approx 0.8585 for 15-to-1 (error-rate threshold approx 0.1415)"
   pass: true
   reference: "Ye et al., Nature 616, 56-60 (2023); Bravyi-Kitaev PRA 71, 022316 (2005)"
   doi: "10.1038/s41586-023-05740-2"
@@ -105,10 +106,13 @@ protocol that takes noisy T-states of fidelity F_in and outputs higher-
 fidelity T-states using Clifford gates and syndrome measurements. The
 15-to-1 protocol converges iff the input fidelity exceeds the threshold
 
-  F_thr = 1 - 2 cos(3 pi / 14) approx 0.8585
+  F_thr approx 0.8585   (input error-rate threshold approx 0.1415)
 
-Below this threshold the output fidelity degrades; above it the
-protocol converges geometrically. Ye et al. (Nature 616 (2023))
+(The threshold is quoted numerically from Bravyi-Kitaev PRA 71, 022316
+(2005). A previously stated closed form "1 - 2 cos(3 pi / 14)" was
+wrong — it evaluates to about -0.564, not 0.8585 — and was removed in
+the session 647 audit.) Below this threshold the output fidelity
+degrades; above it the protocol converges geometrically. Ye et al. (Nature 616 (2023))
 demonstrated fault-tolerant T-state preparation on a superconducting
 processor with measured input fidelity 0.95 plus/minus 0.01, comfortably
 above threshold.
@@ -158,7 +162,7 @@ gives delta-phi ~ 1/N^eta with eta in [1/2, 1], and the Higgins et al. (2007)
 photonic multipass experiment achieved eta approximately 0.85, well into the
 quantum-enhanced regime above the 1/sqrt(N) shot-noise scaling. Bravyi-Kitaev's
 15-to-1 magic-state distillation converges iff input fidelity exceeds
-1 - 2 cos(3 pi / 14) approximately 0.8585; Ye et al. (2023) demonstrated
+the numerical threshold approximately 0.8585; Ye et al. (2023) demonstrated
 logical T-state preparation on a superconducting processor with input fidelity
 0.95 plus/minus 0.01. Each entry is a TestablePrediction with a closed rational
 consistency proof. A Popper-style falsifier rejects sub-optimal Grover query
@@ -201,7 +205,7 @@ PAPER: Bravyi & Kitaev, "Universal quantum computation with ideal Clifford gates
   url: https://doi.org/10.1103/PhysRevA.71.022316
   doi: 10.1103/PhysRevA.71.022316
   cited_by: 2200
-  "Introduces magic-state distillation and the 15-to-1 protocol with threshold F_thr = 1 - 2 cos(3 pi / 14)."
+  "Introduces magic-state distillation and the 15-to-1 protocol with fidelity threshold F_thr approx 0.8585 (error-rate threshold approx 0.1415)."
 
 PAPER: Ye et al., "Logical magic state preparation with fidelity beyond the distillation threshold on a superconducting processor", Nature 616, 56 (2023)
   url: https://doi.org/10.1038/s41586-023-05740-2
@@ -267,9 +271,12 @@ def heisenberg_phase_scaling : Measurement where
 /-! ## Magic-state input fidelity vs 15-to-1 distillation threshold -/
 
 /-- Input T-state fidelity for the Bravyi-Kitaev 15-to-1 magic-state
-    distillation protocol. Convergence threshold is
-    `F_thr = 1 - 2 cos(3π/14) ≈ 0.8585`; above threshold the output
+    distillation protocol. Convergence threshold is `F_thr ≈ 0.8585`
+    (input error-rate threshold `≈ 0.1415`, quoted numerically from
+    Bravyi-Kitaev PRA 71, 022316 (2005)); above threshold the output
     fidelity converges geometrically, below it the protocol diverges.
+    (Session 647 audit: a previously quoted closed form
+    `1 − 2 cos(3π/14)` evaluates to `≈ −0.564` and was removed.)
 
     Ye et al. (Nature 616, 56 (2023)) demonstrated logical T-state
     preparation on a superconducting processor with measured input

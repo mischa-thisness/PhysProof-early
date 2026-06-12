@@ -25,6 +25,7 @@ Usage:
 """
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -428,7 +429,9 @@ def detect_counterexamples(events, state):
         ctx_match = re.search(r'^\+.*?(instance|theorem|lemma|def)\s+(\S+)',
                               diff[:m.start()][-2000:], re.MULTILINE)
         target = ctx_match.group(2)[:80] if ctx_match else 'counterexample'
-        key = f"counterexample:{target}:{hash(snippet) & 0xffff}"
+        # Stable digest — builtin hash() is salted per process (PYTHONHASHSEED),
+        # which defeated the .auto-emit-state.json dedup across runs.
+        key = f"counterexample:{target}:{hashlib.sha1(snippet.encode()).hexdigest()[:8]}"
         if key not in emitted:
             new_events.append({
                 'type': 'counterexample',

@@ -533,9 +533,18 @@ noncomputable def LatticeHamiltonianDesc.finiteVolumeGap
     This is a concrete Prop definition (NOT sorry'd). It uses the
     real-valued function `finiteVolumeGap`, which is also genuine (no sorry).
 
+    **s648 correction.** The pre-s648 definition demanded the bound at EVERY
+    `L ≥ 1` — strictly stronger than CPW Def. 1's asymptotic condition (a
+    Hamiltonian gapped in the thermodynamic limit but with one small
+    finite-size gap at small L would have been classified gapless), which
+    silently changed what the axiom `cubitt_perez_wolf_encoding_halting`
+    below claims the 146-page CPW construction delivers. The definition now
+    uses the eventually-quantified form (∃ Δ > 0, ∃ L₀, ∀ L ≥ L₀, gap ≥ Δ),
+    matching this docstring and CPW Def. 1.
+
     **Reference:** [Cubitt, Perez-Garcia & Wolf, arXiv:1502.04573, Def. 1](https://arxiv.org/abs/1502.04573) -/
 def LatticeHamiltonianDesc.hasSpectralGap (desc : LatticeHamiltonianDesc) : Prop :=
-  ∃ (Δ : ℝ), 0 < Δ ∧ ∀ (L : ℕ), 1 ≤ L → desc.finiteVolumeGap L ≥ Δ
+  ∃ (Δ : ℝ), 0 < Δ ∧ ∃ (L₀ : ℕ), ∀ (L : ℕ), L₀ ≤ L → desc.finiteVolumeGap L ≥ Δ
 
 /-- **Spectral Gap Undecidability** (Cubitt, Perez-Garcia & Wolf, 2015)
 
@@ -745,6 +754,13 @@ axiom cubitt_perez_wolf_encoding_computable :
     (Equivalently: non-halting ↔ gapped. The sign convention is a
     matter of construction choice; we follow the paper's "halting ⇒
     gapless" direction.)
+
+    **s648 note.** `hasSpectralGap` was corrected at s648 to CPW
+    Def. 1's eventually-quantified form (∃ Δ > 0, ∃ L₀, ∀ L ≥ L₀,
+    gap ≥ Δ); the pre-s648 all-`L ≥ 1` form was strictly stronger,
+    which silently changed what this axiom claimed the 146-page CPW
+    construction delivers. The axiom now states exactly the paper's
+    Theorem 1 reduction.
 
     **Why this is principled, not a proof surrogate.** This is the
     heart of the Cubitt-Perez-Garcia-Wolf theorem: the biconditional

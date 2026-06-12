@@ -52,22 +52,25 @@ mystery is resolved: the cancellation follows from group theory.
 
 ## Gravitational anomaly
 
-The mixed gravitational-gauge anomaly requires:
-    Σᵢ dim(Rᵢ) · T(Rᵢ) = 0
+The mixed gravitational-gauge anomaly (triangle diagram with two
+gravitons and one gauge boson) constrains only the abelian factors:
+for each U(1) the multiplicity-weighted sum of charges over all
+left-handed Weyl fermions must vanish,
 
-where T(R) is the Dynkin index. For 5̄ ⊕ 10:
-- T(5̄) · dim(5̄) = 1/2 · 5 = 5/2
-- T(10) · dim(10) = 3/2 · 10 = 15/2... wait, let's be more careful.
+    Tr(Y) = Σᵢ dim(Rᵢ) · Yᵢ = 0.
 
-Actually, the gravitational anomaly condition is just
-    Σᵢ dim(Rᵢ) = 0 (mod something)
-For 5̄ ⊕ 10, we need Tr(Y) = 0 over the representation.
+For non-abelian factors the condition holds automatically because
+Tr(Tᵃ) = 0 for every generator. For one SM generation (equivalently
+the 5̄ ⊕ 10 of SU(5)) the hypercharge trace vanishes — proved below
+in `gravitational_anomaly_cancels'`.
 
 ## Main definitions
 
 * `AnomalyCoefficient` — the cubic anomaly number A(R)
 * `anomaly_cancels_su5` — A(5̄) + A(10) = 0
 * `gravitational_anomaly_cancels` — Tr(Y) = 0 for SM hypercharges
+* `Spin10SpinorAnomalyFreeHolds` — A(16) = 0 for Spin(10), held as a
+  named build-queue axiom (the representation theory is not yet built)
 
 ## References
 
@@ -85,8 +88,12 @@ content 5-bar + 10 is anomaly-free: A(5-bar) = -1 and A(10) = +1 cancel exactly.
 This cancellation is automatic once SM fermions are assigned to SU(5) multiplets
 -- it is a group-theoretic consequence, not a tuning. In the Standard Model, the
 analogous cancellation requires a mysterious relation between quark and lepton
-hypercharges; SU(5) explains this mystery. This file computes the anomaly
-coefficients and proves cancellation for both the cubic and gravitational anomalies.
+hypercharges; SU(5) explains this mystery. This file records the standard anomaly
+coefficients (Bilal, Lectures on Anomalies), proves the SU(5) cubic cancellation
+and the gravitational Tr(Y) = 0 condition as arithmetic over those recorded values
+and the explicit SM hypercharges, and holds the Spin(10) spinor anomaly-safety
+A(16) = 0 as the named build-queue axiom Spin10SpinorAnomalyFreeHolds.placeholder
+(the Spin-group representation theory needed to derive it is not yet built).
 -/
 
 /- REFERENCES
@@ -140,7 +147,7 @@ algebra. For SU(N), A(R) is uniquely determined by the representation.
     Standard values for SU(N):
     - A(fundamental) = 1 (by normalization)
     - A(anti-fundamental) = -1
-    - A(adjoint) = N
+    - A(adjoint) = 0 (self-conjugate, so the cubic anomaly vanishes)
     - A(antisymmetric ∧²) = N - 4
     - A(symmetric S²) = N + 4
 
@@ -167,15 +174,17 @@ def anomaly_antisymmetric (N : ℕ) : AnomalyCoefficient := ⟨(N : ℤ) - 4⟩
 
 /-- Anomaly coefficient of the adjoint representation of SU(N).
 
-    A(adj) = 2N. The adjoint is real for SU(N), so A(adj) = 2N
-    (self-conjugate representations have A proportional to the dimension
-    of the representation minus its conjugate, but the adjoint is
-    real so this is a special case).
+    A(adj) = 0. The adjoint is a real (self-conjugate) representation,
+    and any self-conjugate representation has vanishing cubic anomaly:
+    charge conjugation gives A(R̄) = -A(R), and adj ≅ adj̄ forces
+    A(adj) = -A(adj) = 0.
 
-    Actually, A(adjoint) = 2N for SU(N), N ≥ 3.
+    (Corrected in the s647 audit: the previous value 2N was the
+    normalization-dependent Dynkin index of the adjoint, not its anomaly
+    coefficient, and the "Bilal, Table 1" citation belonged to that index.)
 
-    Reference: Bilal, Table 1 -/
-def anomaly_adjoint (N : ℕ) : AnomalyCoefficient := ⟨2 * (N : ℤ)⟩
+    Reference: Bilal, §4.1 (anomaly-free real representations) -/
+def anomaly_adjoint (_N : ℕ) : AnomalyCoefficient := ⟨0⟩
 
 /-!
 ### Anomaly cancellation in SU(5)
@@ -200,9 +209,18 @@ theorem anomaly_cancels_su5 :
     anomaly_antifundamental.value + (anomaly_antisymmetric 5).value = 0 := by
   simp [anomaly_antifundamental, anomaly_antisymmetric]
 
-/-- Anomaly cancellation for SU(5): equivalent formulation using the
-    explicit anomaly coefficients A(5̄) = -1 and A(10) = 1. -/
-theorem anomaly_cancels_su5' : (-1 : ℤ) + 1 = 0 := by norm_num
+/-- Anomaly cancellation for SU(5), with the explicit coefficient values
+    pinned: A(5̄) = -1, A(10) = A(∧²ℂ⁵) = 5 - 4 = 1, and their sum vanishes.
+
+    (Strengthened in the s647 audit: the previous statement was the bare
+    numeral identity `(-1 : ℤ) + 1 = 0`, which referenced no formal
+    definition; this version checks the values of the actual
+    `AnomalyCoefficient` terms used in `anomaly_cancels_su5`.) -/
+theorem anomaly_cancels_su5' :
+    anomaly_antifundamental.value = -1 ∧
+    (anomaly_antisymmetric 5).value = 1 ∧
+    anomaly_antifundamental.value + (anomaly_antisymmetric 5).value = 0 := by
+  refine ⟨rfl, ?_, ?_⟩ <;> norm_num [anomaly_antifundamental, anomaly_antisymmetric]
 
 /-!
 ### Gravitational anomaly cancellation
@@ -264,33 +282,82 @@ automatic: A(16) = 0 for Spin(10).
 This is even more elegant than SU(5): in SU(5), you need to
 check that 5̄ and 10 cancel; in Spin(10), a single irreducible
 representation is already anomaly-free.
+
+In this file the derivation of A(16) = 0 is not yet built: it is held
+by the named build-queue axiom `Spin10SpinorAnomalyFreeHolds.placeholder`
+(s647 audit), pending in-house Spin(2n) representation theory.
 -/
 
 /-- Anomaly coefficient of the 16-dimensional chiral spinor representation
-    of Spin(10). For Spin(2n) with n ≥ 5, the chiral spinor representations
-    S⁺ and S⁻ are individually anomaly-free: A(S⁺) = A(S⁻) = 0.
+    of Spin(10): the recorded standard-table value A(16) = 0.
+
+    This def RECORDS the literature value (like `anomaly_fundamental` and
+    `anomaly_antisymmetric` above); it does not derive it. The derivation —
+    Spin(10) is "anomaly-safe": for SO(N) with N ≠ 6 the Lie algebra admits
+    no totally symmetric cubic invariant d^{abc}, so EVERY representation
+    has vanishing cubic anomaly — is held by the named build-queue axiom
+    `Spin10SpinorAnomalyFreeHolds.placeholder` below (s647 audit: the old
+    theorem `anomaly_cancels_spin10_spinor : anomaly_spin10_spinor16.value = 0`
+    merely restated this definition, making the deep group-theoretic fact
+    true by construction).
 
     Reference: Georgi (1982), Lie Algebras in Particle Physics, Ch. 29 -/
 def anomaly_spin10_spinor16 : AnomalyCoefficient := ⟨0⟩
 
-/-- Anomaly cancellation is automatic for the spinor of Spin(10).
+/-- The recorded value unfolds as expected (bookkeeping only — this is true
+    by construction of `anomaly_spin10_spinor16`, not a derived fact). -/
+example : anomaly_spin10_spinor16.value = 0 := rfl
 
-    A(16) = 0. This is a consequence of the triality symmetry of Spin(8)
-    and its generalizations to higher Spin groups.
+/-- **Anomaly safety of the Spin(10) chiral spinor** — the genuine
+    group-theoretic statement: the 16-dimensional chiral spinor
+    representation of Spin(10) has vanishing cubic gauge anomaly, A(16) = 0,
+    because 𝔰𝔬(10) admits no totally symmetric cubic invariant d^{abc}
+    (SO(N) is anomaly-safe for N ≠ 6).
 
-    Reference: Georgi (1982), Lie Algebras in Particle Physics, Ch. 29 -/
-theorem anomaly_cancels_spin10_spinor :
-    anomaly_spin10_spinor16.value = 0 := by
-  simp [anomaly_spin10_spinor16]
+    Opaque Prop + named axiom per the project's build-queue idiom (cf.
+    `ElitzurTheoremHolds` in `SymmetryBreaking.lean`): the representation
+    theory of Spin groups needed to DERIVE this is not yet built in-house,
+    and the axiom makes that debt visible in `#print axioms` of every
+    downstream capstone instead of leaving it silently true by construction.
+
+    Reference: Georgi (1982), Lie Algebras in Particle Physics, Ch. 29;
+    Bilal, *Lectures on Anomalies*, §5 (safe groups). -/
+opaque Spin10SpinorAnomalyFreeHolds : Prop
+
+/-- Named placeholder axiom for `Spin10SpinorAnomalyFreeHolds`.
+    Registered in `PhysProof.Axioms.MathLibDebt.frontierResearchItems`
+    (Level 4 physics-extended), alongside its GUT siblings
+    `ElitzurTheoremHolds` and `PatiSalamSpinIsomorphismHolds`.
+    Retirement plan: in-house Spin(2n) representation theory (weights of the
+    chiral spinor + absence of a cubic symmetric invariant for 𝔰𝔬(10)). -/
+axiom Spin10SpinorAnomalyFreeHolds.placeholder : Spin10SpinorAnomalyFreeHolds
+
+/-- Anomaly cancellation is automatic for the spinor of Spin(10): A(16) = 0.
+
+    Held by the named build-queue axiom (s647 audit honesty upgrade — the
+    previous statement `anomaly_spin10_spinor16.value = 0` was true by
+    construction of the def and carried no kernel content). -/
+theorem anomaly_cancels_spin10_spinor : Spin10SpinorAnomalyFreeHolds :=
+  Spin10SpinorAnomalyFreeHolds.placeholder
+  -- SORRY STATUS: Spin(10) spinor anomaly-freedom (axiom-held)
+  -- DIFFICULTY: Hard (needs in-house Spin(2n) representation theory)
+  -- REFERENCE: Georgi (1982) Ch. 29; Bilal arXiv:0802.0634 §5
 
 /-- Three generations times 16 = 48 Weyl fermions total.
 
     Each generation contributes 16 Weyl fermions from the Spin(10) spinor.
-    Three generations (as observed experimentally): 3 × 16 = 48 total. -/
+    Three generations (as observed experimentally): 3 × 16 = 48 total.
+
+    NOTE (s647 audit): dimension bookkeeping only — this records the
+    arithmetic 3 × 16 = 48 against no formal representation object; the
+    generation count 3 is an experimental input, not a derived fact. -/
 theorem three_gen_fermion_count : 3 * 16 = 48 := by norm_num
 
 #check anomaly_cancels_su5
+#check anomaly_cancels_su5'
 #check gravitational_anomaly_cancels
 #check gravitational_anomaly_cancels'
+#check Spin10SpinorAnomalyFreeHolds
+#check anomaly_cancels_spin10_spinor
 
 end PhysProof

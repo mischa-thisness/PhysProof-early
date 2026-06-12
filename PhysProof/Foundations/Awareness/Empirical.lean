@@ -6,9 +6,9 @@ difficulty: hard
 blocks:
 blockedBy: awareness_capstone
 witness_level: intended
-desc: Condition A4 (empirical coupling) proved on a REAL benchmark of nine PDG 2024 / CODATA 2022 measurements across spectroscopy, particle masses, and fundamental constants — not the single zero-deviation stub. Uses interval-membership (measured ∈ theory window), the shape the Validation scaffold actually supports, reusing the existing per-entry consistency theorems. The genuine empirical core is rydberg_relative_agreement: the Lean-DERIVED 1S-2S prediction tracks the Parthey 2011 measurement to 5.4e-4, well inside the 3% budget.
+desc: Condition A4 (empirical coupling) proved on a REAL benchmark of nine PDG 2024 / CODATA 2022 measurements across spectroscopy, particle masses, and fundamental constants — not the single zero-deviation stub. Uses interval-membership (measured ∈ theory window), the shape the Validation scaffold actually supports, reusing the existing per-entry consistency theorems. The genuine empirical core is the Rydberg pair: the Lean-DERIVED 1S-2S prediction tracks the Parthey 2011 measurement, kernel-checked at BOTH bounds — rydberg_relative_agreement (the paper's 3% budget) and rydberg_relative_agreement_tight (the 5.4e-4 headline itself, s647).
 relevance: Moves A4 from "|0-0| ≤ 0.03" (empirically vacuous) to a non-vacuous claim that PhysProof's outputs track external ground truth. Honestly scoped: exactly one entry (Rydberg) is a genuine Lean-derived point prediction; the other eight are consistency checks against wide sanity windows. The σ-budget shape of the Core A4 predicate is physically unsatisfiable for high-precision predictions (Rydberg misses by ~1e11 σ); interval-membership is the honest fix.
-diffRationale: Two interval structures + EmpiricallyAnchoredInterval predicate + nine-entry real benchmark + fin_cases proof reusing Validation consistency theorems + rydberg relative-agreement + IsAwareEmpirical capstone (stub A1/A2/A3 + real A4). Zero axioms, zero sorrys.
+diffRationale: Two interval structures + EmpiricallyAnchoredInterval predicate + nine-entry real benchmark + fin_cases proof reusing Validation consistency theorems + rydberg relative-agreement pair (3% budget + 5.4e-4 tight bound, s647) + IsAwareEmpirical capstone (stub A1/A2/A3 + real A4). Zero axioms, zero sorrys.
 ref: Parthey et al., PRL 107, 203001 (2011); PDG 2024; CODATA 2022; Papers/awareness/ §4.4, §9 (2026)
 url: https://physproof.thisness.us/awareness
 links:
@@ -34,9 +34,12 @@ shape: interval-membership. EmpiricallyAnchoredInterval requires each measuremen
 predictedHi]; physproof_A4_empirical discharges nine such entries (Rydberg 1S-2S, Z
 mass, α⁻¹, proton/electron mass ratio, weak mixing angle, Rydberg constant,
 electron/proton/muon mass) by reusing the corresponding *_consistent theorems
-verbatim. The non-vacuous core is rydberg_relative_agreement: the Lean-derived
+verbatim. The non-vacuous core is the Rydberg pair: the Lean-derived
 prediction and the measurement agree to a relative 5.4e-4, inside the paper's 3%
 budget — A4 moving from "0 = 0" to "PhysProof's derived output tracks PDG/CODATA."
+Both numbers are kernel-checked since s647: rydberg_relative_agreement proves the
+3%-budget bound and rydberg_relative_agreement_tight proves the 5.4e-4 headline
+itself (the exact relative deviation is about 5.35e-4).
 The capstone physproof_isAware_empirical conjoins the stub A1/A2/A3 witnesses with
 this real A4. Honest scope, stated plainly: exactly one entry is a genuine derived
 point prediction; the other eight are consistency checks against deliberately wide
@@ -160,10 +163,33 @@ theorem physproof_A4_empirical :
     measurement agree to a relative `5.4e-4`, comfortably inside the paper's 3%
     budget. This is the one entry where PhysProof genuinely *predicts* a value from
     its own derivation and the prediction tracks external ground truth — A4 moving
-    from "0 = 0" to real empirical content. -/
+    from "0 = 0" to real empirical content.
+
+    **What this theorem's type proves (s647 precision note).** This statement
+    kernel-checks the deviation against the *paper's 3% budget*
+    (`≤ (3/100) · value`). The advertised `5.4e-4` figure itself is kernel-checked
+    by the companion `rydberg_relative_agreement_tight` below
+    (`≤ (54/100000) · value`; the exact relative deviation is
+    `1320057001082 / 2466061413187018 ≈ 5.35e-4`). Before s647 the `5.4e-4`
+    figure lived only in prose. -/
 theorem rydberg_relative_agreement :
     |rydbergPrediction_1s_2s - hydrogen_1s_2s.value|
       ≤ (3 / 100) * hydrogen_1s_2s.value := by
+  rw [rydbergPrediction_1s_2s_val]
+  simp only [hydrogen_1s_2s]
+  rw [abs_of_nonneg (by norm_num)]
+  norm_num
+
+/-- **Rydberg 1S-2S relative agreement at the advertised precision (s647).**
+    Kernel-checks the headline number itself: the Lean-derived prediction
+    deviates from the Parthey 2011 measurement by at most `5.4e-4` of the
+    measured value (`54/100000`). The exact relative deviation is
+    `1320057001082 / 2466061413187018 ≈ 5.35e-4`, so this bound is tight to two
+    significant figures. Companion to `rydberg_relative_agreement`, which
+    records the same deviation against the paper's stated 3% budget. -/
+theorem rydberg_relative_agreement_tight :
+    |rydbergPrediction_1s_2s - hydrogen_1s_2s.value|
+      ≤ (54 / 100000) * hydrogen_1s_2s.value := by
   rw [rydbergPrediction_1s_2s_val]
   simp only [hydrogen_1s_2s]
   rw [abs_of_nonneg (by norm_num)]
@@ -198,9 +224,11 @@ end PhysProof.Awareness
 namespace PhysProof.Awareness
 assert_no_sorry physproof_A4_empirical
 assert_no_sorry rydberg_relative_agreement
+assert_no_sorry rydberg_relative_agreement_tight
 assert_no_sorry physproof_isAware_empirical
 assert_pure_kernel physproof_A4_empirical
 assert_pure_kernel rydberg_relative_agreement
+assert_pure_kernel rydberg_relative_agreement_tight
 assert_pure_kernel physproof_isAware_empirical
 end PhysProof.Awareness
 -- ============================================================

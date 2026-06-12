@@ -7,7 +7,7 @@ blocks: tight_binding, bloch_theory
 blockedBy:
 desc: Bravais lattice, reciprocal lattice, Brillouin zone, periodic potential
 relevance: Foundation for all solid-state physics -- periodic structures that produce band gaps
-diffRationale: 3 sorrys (position, reciprocalBasis, BrillouinZone). Definitions are standard but need careful Mathlib integration with EuclideanSpace and LinearIndependent.
+diffRationale: Definitions (position, reciprocalBasis, BrillouinZone) are proved and guard-protected. One open typed sorry (s647): reciprocalBasis_dual, the duality spec b_i·a_j = 2π δ_ij — needs the linearIndependent → basisMatrix-invertibility bridge plus a PiLp inner-product expansion.
 ref: Ashcroft & Mermin, Solid State Physics, Ch. 4-5
 url: https://en.wikipedia.org/wiki/Bravais_lattice
 links:
@@ -111,8 +111,12 @@ architecture, the PeriodicPotential structure feeds directly into TightBinding a
 BlochTheory, where band gaps are shown to be instances of the same HasMassGap predicate
 used for Yang-Mills — making the condensed-matter spectral gap a concrete, physically
 validated case of the abstract mass gap concept. All three declarations that previously
-carried sorry's — position, reciprocalBasis, and BrillouinZone — are now fully proved and
-protected by assert_no_sorry regression guards, making this module entirely sorry-free.
+carried sorry's — position, reciprocalBasis, and BrillouinZone — are fully proved and
+protected by assert_no_sorry regression guards. One honest gap remains open (s647 audit):
+reciprocalBasis_dual, the duality spec b_i·a_j = 2π δ_ij that the reciprocal-basis
+construction is intended to satisfy, is stated as a typed sorry — the construction uses
+Mathlib's total-function matrix inverse, and the bridge from the structure's
+linearIndependent field to invertibility of the basis matrix is not yet formalized.
 -/
 
 import Mathlib.Analysis.InnerProductSpace.Basic
@@ -168,12 +172,18 @@ noncomputable def BravaisLattice.position {d : ℕ} (_L : BravaisLattice d)
 
 /-- The reciprocal lattice: the dual lattice in momentum space.
 
-The reciprocal lattice vectors b_1, ..., b_d satisfy the orthogonality
-relation b_i . a_j = 2 pi delta_{ij}. The reciprocal lattice Lambda*
-is the set of all integer linear combinations of the b_i. It controls
-the allowed electron momenta via Bloch's theorem: crystal momenta k and
-k + G (where G is a reciprocal lattice vector) label the same physical
-state.
+*Intended* reciprocal lattice vectors b_1, ..., b_d satisfy the
+orthogonality relation b_i . a_j = 2 pi delta_{ij}. The reciprocal
+lattice Lambda* is the set of all integer linear combinations of the
+b_i. It controls the allowed electron momenta via Bloch's theorem:
+crystal momenta k and k + G (where G is a reciprocal lattice vector)
+label the same physical state.
+
+**Honesty note (s647 audit).** This type is a constraint-free alias —
+any d-tuple of vectors inhabits it; the orthogonality relation above is
+NOT enforced by the type. The duality property of the concrete
+construction `BravaisLattice.reciprocalBasis` is stated separately as
+`reciprocalBasis_dual` (currently an open typed sorry).
 
 The Fourier transform of a lattice-periodic function has support only on
 reciprocal lattice vectors, which is why the reciprocal lattice governs
@@ -189,16 +199,46 @@ noncomputable def BravaisLattice.basisMatrix {d : ℕ}
     (L : BravaisLattice d) : Matrix (Fin d) (Fin d) ℝ :=
   Matrix.of fun i j => (EuclideanSpace.equiv (Fin d) ℝ (L.basis i)) j
 
-/-- Construct the reciprocal basis satisfying b_i · a_j = 2π δ_{ij}.
+/-- Construct the reciprocal basis, *intended* to satisfy
+b_i · a_j = 2π δ_{ij}.
 
 The reciprocal basis vectors are the rows of 2π (Aᵀ)⁻¹ where A is the
 matrix of basis vectors. Equivalently, b_i = 2π (A⁻¹)ᵀ e_i, the i-th
-column of 2π (A⁻¹)ᵀ. -/
+column of 2π (A⁻¹)ᵀ.
+
+**Honesty note (s647 audit).** `A⁻¹` here is Mathlib's total-function
+matrix inverse, which silently returns the junk value `0` for
+non-invertible matrices; the bridge from the structure's
+`linearIndependent` field to invertibility of `basisMatrix` is not yet
+formalized, and the duality relation itself is stated (not yet proved)
+as `reciprocalBasis_dual` below. Until that spec is discharged, the
+duality is a docstring claim about the construction, not a theorem. -/
 noncomputable def BravaisLattice.reciprocalBasis {d : ℕ}
     (_L : BravaisLattice d) : ReciprocalLattice d _L :=
   let A := _L.basisMatrix
   let B := (2 * Real.pi) • A⁻¹ᵀ
   fun i => (EuclideanSpace.equiv (Fin d) ℝ).symm (fun j => B i j)
+
+/-- **Duality spec for the reciprocal basis (open target):**
+`⟪b_i, a_j⟫ = 2π δ_{ij}` — the defining property a reciprocal basis must
+satisfy (Ashcroft & Mermin, Solid State Physics, Ch. 5, eq. 5.4).
+Consumers of `reciprocalBasis` (`BrillouinZone`, `BlochTheory`) rely on
+this relation; until it is proved, the construction is unverified and
+this typed sorry tracks the gap. -/
+theorem BravaisLattice.reciprocalBasis_dual {d : ℕ} (L : BravaisLattice d)
+    (i j : Fin d) :
+    @inner ℝ _ _ (L.reciprocalBasis i) (L.basis j) =
+      2 * Real.pi * (if i = j then 1 else 0) := by
+  -- NOTE: open since s647 (audit finding: the duality was claimed in the
+  -- docstring but never proved). Proof path: (1) `L.basisMatrix` is
+  -- invertible — transport `L.linearIndependent` across the continuous
+  -- linear equivalence `EuclideanSpace.equiv` to get linear independence
+  -- of the rows of `basisMatrix`, then use the rows-linear-independent ↔
+  -- IsUnit bridge for square matrices over a field; (2) expand the inner
+  -- product via `PiLp.inner_apply` so the LHS becomes
+  -- `2π · ∑ k, A⁻¹ k i * A j k = 2π · (A * A⁻¹) j i`; (3) close with
+  -- `Matrix.mul_nonsing_inv` and `Matrix.one_apply`.
+  sorry
 
 /-- A reciprocal lattice vector G = sum_i n_i b_i for integer coordinates n.
 
@@ -231,6 +271,15 @@ structure PeriodicPotential (d : ℕ) (L : BravaisLattice d) where
   /-- Periodicity: V(r + R) = V(r) for all lattice translations R -/
   periodic : ∀ (r : EuclideanSpace ℝ (Fin d)) (n : LatticeSiteVec d),
     potential (r + L.position n) = potential r
+
+-- Type-check verification
+#check @BravaisLattice.position
+#check @BravaisLattice.basisMatrix
+#check @BravaisLattice.reciprocalBasis
+#check @BravaisLattice.reciprocalBasis_dual
+#check @BravaisLattice.reciprocalLatticeVec
+#check @BrillouinZone
+#check @PeriodicPotential
 
 end PhysProof
 

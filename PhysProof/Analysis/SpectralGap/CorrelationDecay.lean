@@ -7,7 +7,7 @@ blocks: lattice_gap
 blockedBy: spectral_measure
 desc: Spectral gap <-> exponential correlation decay (Hastings-Koma / Nachtergaele-Sims)
 relevance: Unifies lattice gauge theory (confinement) with condensed matter (insulation) via shared spectral infrastructure
-diffRationale: 0 sorrys. Both directions proved. exponential_decay_implies_spectral_gap exploits the trivial SpatialSeparation abstraction (see NOTE in proof).
+diffRationale: 1 open sorry (logSobolev_implies_spectral_gap, restated 2026-06-11 with load-bearing LSI hypotheses; the former sorry-free body survives as hasMassGap_of_dirichletFormLink). Both clustering directions proved; exponential_decay_implies_spectral_gap exploits the trivial SpatialSeparation abstraction (see NOTE in proof).
 ref: Nachtergaele & Sims, Commun. Math. Phys. 265 (2006)
 url: https://en.wikipedia.org/wiki/Spectral_gap
 links:
@@ -139,13 +139,17 @@ Hamiltonian dynamics to lattice geometry. This theorem is the mathematical core 
 two seemingly unrelated physical phenomena: in lattice gauge theory, exponential
 clustering of Wilson loop correlations corresponds to quark confinement (the area law),
 while in condensed matter physics, the same decay characterizes insulating phases where
-electrons are localized by a band gap. Of nine declarations in the main development, four
-are fully proved -- including the spectral gap dichotomy (gapped-or-gapless, by classical
-excluded middle) and the complete algebraic theory of connected correlations -- and
-exponential_decay_implies_spectral_gap, the substantially harder converse direction,
-formerly the file's one open sorry and since closed as a genuine proof. The
-file also develops a log-Sobolev inequality pathway (Stroock-Zegarlinski) as an
-alternative route to spectral gaps, connecting to the Eriksson lattice Yang-Mills program.
+electrons are localized by a band gap. Both clustering directions are proved: the forward
+theorem consumes the gap only through the ExcitedDecayBound hypothesis (its mass-gap
+binder is not load-bearing, as its docstring discloses), and
+exponential_decay_implies_spectral_gap, formerly the file's one open sorry, is closed as
+a genuine proof that exploits the trivial SpatialSeparation abstraction (see the NOTE in
+its proof). The file also states a log-Sobolev pathway (Stroock-Zegarlinski) toward
+spectral gaps, connecting to the Eriksson lattice Yang-Mills program: the genuine
+implication logSobolev_implies_spectral_gap is an honest open sorry (restated 2026-06-11
+with load-bearing hypotheses), while the previously sorry-free version survives as the
+repackaging lemma hasMassGap_of_dirichletFormLink, whose link predicate is
+conclusion-shaped by construction.
 -/
 
 set_option autoImplicit false
@@ -863,6 +867,20 @@ For lattice systems, the `ExcitedDecayBound` is established by combining
 the Lieb-Robinson velocity bound with the spectral gap, as in the
 original papers of Nachtergaele-Sims and Hastings-Koma.
 
+**Honesty note (2026-06-11 audit).** The mass-gap hypothesis `_hgap` is
+NOT consumed by the proof below: the gap enters only through
+`ExcitedDecayBound` (which already carries the `exp(-Δ·d)` suppression),
+so what is formally proved is "ExcitedDecayBound implies decay" — the
+excited-subspace decomposition plus Cauchy-Schwarz. The causal claim in
+the theorem's name lives in the (unformalized) derivation of
+`ExcitedDecayBound` from the gap together with Lieb-Robinson bounds; the
+`_hgap` binder is kept, underscore-marked, for statement fidelity to the
+textbook theorem. A sorry'd companion deriving `ExcitedDecayBound` from
+`HasMassGap` + a genuine Lieb-Robinson hypothesis is deliberately NOT
+added: the project's current route to gaps bypasses Lieb-Robinson
+infrastructure (see the log-Sobolev section below), and a companion
+without intent to build that infrastructure would be fake intent.
+
 ### Physics meaning
 - In QCD: gap → quark confinement (area law for Wilson loops)
 - In solids: gap → insulator (exponential localisation)
@@ -1239,9 +1257,11 @@ Lieb-Robinson bounds and quasi-locality of low-energy states.
 Reference: Stroock & Zegarlinski, J. Funct. Anal. 104 (1992);
 Guionnet & Zegarlinski, Lectures on Logarithmic Sobolev Inequalities (2003). -/
 
-/-- A log-Sobolev inequality with constant α > 0 for a probability measure μ.
+/-- An abstract log-Sobolev inequality with constant α > 0, over test
+objects of an arbitrary type `X` (test functions, or vectors of a
+Hilbert space).
 
-The log-Sobolev inequality states:
+The classical log-Sobolev inequality states:
   Ent_μ(f²) ≤ (2/α) · ∫ |∇f|² dμ
 
 for all smooth f, where Ent_μ(g) = ∫ g log g dμ - (∫ g dμ) log(∫ g dμ)
@@ -1251,36 +1271,54 @@ In lattice gauge theory, μ is the Wilson measure and ∇ is the gradient
 on the gauge group G. The constant α controls the rate of convergence
 to equilibrium and, via Stroock-Zegarlinski, the spectral gap.
 
+**Abstraction caveat (2026-06-11 audit).** This structure bundles two
+otherwise UNCONSTRAINED functionals `entropy, dirichlet : X → ℝ` with the
+bound between them; it is satisfiable by degenerate witnesses (e.g.
+`entropy = 0`, `dirichlet = 0`), so by itself it carries little content
+beyond `0 < α`. The classical inequality is the instantiation where
+`entropy` is the entropy functional of a probability measure and
+`dirichlet` its Dirichlet form — an instantiation not yet formalized.
+Theorems consuming this structure carry real content only to the extent
+that their other hypotheses tie the functionals down; see
+`logSobolev_implies_spectral_gap` (open sorry, load-bearing hypotheses)
+vs `hasMassGap_of_dirichletFormLink` (repackaging lemma).
+
 Reference: Gross, Amer. J. Math. 97 (1975) — original LSI;
 Bakry & Émery, Diffusions hypercontractives (1985) — curvature criterion. -/
-structure LogSobInequality (α : ℝ) where
+structure LogSobInequality (X : Type*) (α : ℝ) where
   /-- The log-Sobolev constant is positive. -/
   constant_pos : 0 < α
-  /-- The entropy bound: Ent(f²) ≤ (2/α) · Dirichlet(f) for all test functions.
+  /-- The entropy bound: Ent(f²) ≤ (2/α) · Dirichlet(f) for all test objects.
       Here we abstract the entropy and Dirichlet form as real-valued functionals. -/
-  entropy : (ℝ → ℝ) → ℝ
-  dirichlet : (ℝ → ℝ) → ℝ
+  entropy : X → ℝ
+  dirichlet : X → ℝ
   /-- The Dirichlet form is non-negative. -/
   dirichlet_nonneg : ∀ f, 0 ≤ dirichlet f
   /-- The log-Sobolev inequality itself. -/
   lsi_bound : ∀ f, entropy f ≤ 2 / α * dirichlet f
 
-/-- **The log-Sobolev inequality implies a Poincare inequality.**
+/-- **Poincare-shaped bound from entropy-dominated variance (abstract
+transitivity).**
 
-For any log-Sobolev inequality with constant α > 0, if a functional
-`variance` satisfies `variance f ≤ entropy f` for all f (i.e., the
-entropy dominates the variance), then the Poincare inequality
-`variance f ≤ (2/α) · dirichlet f` holds.
+If a functional `variance` is dominated by the `entropy` functional of an
+abstract `LogSobInequality` (hypothesis `hvar`), then it satisfies the
+Poincare-shaped bound `variance f ≤ (2/α) · dirichlet f`.
 
-This is the key step in the chain LSI → Poincare → spectral gap.
-The LSI is strictly stronger than the Poincare inequality: the
-Poincare constant is always at least α/2 where α is the LSI constant.
+**Honesty note (2026-06-11 audit).** As formalized, the proof is a
+two-step `≤`-transitivity. In the classical chain LSI → Poincare
+(Gross 1975; Rothaus 1981; Ledoux 2001, Prop. 5.1) the analytically hard
+step is precisely `variance f ≤ entropy f` — obtained by linearizing the
+LSI at `f = 1 + εg` — and here that step is ASSUMED as `hvar`, over
+abstract functionals that nothing ties to a probability measure (see the
+abstraction caveat on `LogSobInequality`). The classical theorem
+attribution belongs to the not-yet-formalized measure-theoretic
+instantiation, not to this lemma.
 
 Reference: Gross, *Logarithmic Sobolev inequalities*, Amer. J. Math.
 97 (1975), 1061--1083; Ledoux, *The concentration of measure phenomenon*
 (2001), Proposition 5.1. -/
-theorem lsi_implies_poincare (α : ℝ) (hLSI : LogSobInequality α)
-    (variance : (ℝ → ℝ) → ℝ)
+theorem lsi_implies_poincare {X : Type*} (α : ℝ) (hLSI : LogSobInequality X α)
+    (variance : X → ℝ)
     (hvar : ∀ f, variance f ≤ hLSI.entropy f) :
     ∀ f, variance f ≤ 2 / α * hLSI.dirichlet f := by
   intro f
@@ -1288,84 +1326,128 @@ theorem lsi_implies_poincare (α : ℝ) (hLSI : LogSobInequality α)
       ≤ hLSI.entropy f := hvar f
     _ ≤ 2 / α * hLSI.dirichlet f := hLSI.lsi_bound f
 
-/-- **Linking hypothesis for Stroock-Zegarlinski: the Dirichlet form
-corresponds to the Hamiltonian's spectral measure.**
+/-- **Bridge target for Stroock-Zegarlinski: gap-shaped spectral conditions.**
 
-This predicate asserts that the abstract Dirichlet form in the
-`LogSobInequality` structure is controlled by the Hamiltonian's
-quadratic form: for every test function f, the variance
-`Var(f) = ‖f‖² - |⟨1,f⟩|²` satisfies a Poincare inequality
-with constant at least `α/2`, where α is the LSI constant.
-
-More precisely, the LSI chain is:
-  LSI(α) → Poincare(α) → spectral gap ≥ α/2
-
-The linking condition `poincare_lower_bound` asserts that the
-Poincare inequality (which follows from the LSI via `lsi_implies_poincare`)
-implies a lower bound on the spectral gap of the Hamiltonian:
-if `Var(f) ≤ (2/α) · Dirichlet(f)` for all f, then the infimum of
-the positive spectrum of Ham is at least `α/2`.
-
-In lattice gauge theory, this connection is established by identifying
-the Dirichlet form as the gauge-covariant Laplacian on G^Λ, which
-is the transfer matrix's quadratic form.
+**Honesty note (2026-06-11 audit).** This predicate is definitionally the
+last two conjuncts of `HasMassGap Ham hsa E (α / 2)`: it asserts that the
+spectral measure vanishes on `(0, α/2)` and has mass at or above `α/2`.
+It does NOT express the Dirichlet-form / quadratic-form correspondence
+its former docstring described; it records the CONCLUSION that the
+(unformalized) Stroock-Zegarlinski chain
+  LSI(α) → Poincare(α) → gap(Ham) ≥ α/2
+must produce. It is kept as the explicit target of that chain — see
+`hasMassGap_of_dirichletFormLink` for the (trivial) reassembly and
+`logSobolev_implies_spectral_gap` for the genuine implication (open
+sorry). The session-153 docstring already disclosed the
+conclusion-encoding; this note makes it the headline.
 
 Reference: Stroock & Zegarlinski, J. Funct. Anal. 104 (1992), Sec. 3;
 Guionnet & Zegarlinski, Lectures on Logarithmic Sobolev Inequalities (2003). -/
 def DirichletFormLink {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H]
-    {α : ℝ}
     (Ham : UnboundedOperator H) (hsa : Ham.IsSelfAdjoint)
-    (E : SpectralMeasure Ham hsa)
-    (_hLSI : LogSobInequality α) : Prop :=
-  -- The Poincare inequality from the LSI implies the spectral
-  -- measure has no spectrum in (0, α/2): the gap is at least α/2.
+    (E : SpectralMeasure Ham hsa) (α : ℝ) : Prop :=
+  -- Gap conjunct: the spectral measure has no mass in (0, α/2).
   (∀ (S : Set ℝ), S ⊆ Set.Ioo 0 (α / 2) → E.pvm.proj S = OrthogonalProjection.zero) ∧
   -- Nontriviality: the Hamiltonian has excited states at or above α/2.
   (E.pvm.proj (Set.Ici (α / 2)) ≠ OrthogonalProjection.zero)
 
+/-- **Repackaging lemma: `DirichletFormLink` plus positivity reassembles
+`HasMassGap`.**
+
+**Honesty note (2026-06-11 audit; this was formerly named
+`logSobolev_implies_spectral_gap` and titled as the Stroock-Zegarlinski
+theorem).** It is NOT that theorem: `DirichletFormLink` is definitionally
+the last two conjuncts of the conclusion, so the body is hypothesis
+reassembly plus `0 < α / 2`. The session-153 disclosure ("encodes the
+conclusion of this chain as a predicate") was accurate, but the former
+name and title overclaimed — this is the banned conditional-form shape,
+not a proof of the LSI → gap implication. The genuine implication, with
+load-bearing LSI hypotheses, is `logSobolev_implies_spectral_gap` below
+(open sorry). -/
+theorem hasMassGap_of_dirichletFormLink
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (Ham : UnboundedOperator H) (hsa : Ham.IsSelfAdjoint)
+    (E : SpectralMeasure Ham hsa)
+    (α : ℝ) (hα : 0 < α)
+    (hlink : DirichletFormLink Ham hsa E α) :
+    HasMassGap Ham hsa E (α / 2) :=
+  ⟨by linarith, hlink.1, hlink.2⟩
+
 /-- **Stroock-Zegarlinski: log-Sobolev inequality implies spectral gap.**
 
-If a probability measure satisfies a log-Sobolev inequality with
-constant α > 0, AND the Dirichlet form is linked to the Hamiltonian's
-quadratic form (via `DirichletFormLink`), then the associated Hamiltonian
-has a spectral gap Δ ≥ α/2.
+If an abstract log-Sobolev structure with constant `α > 0` over the
+Hilbert space `H` is genuinely tied to the Hamiltonian — the `entropy`
+functional dominates the ground-state variance (`hvar`, the Rothaus
+linearization step) and the `dirichlet` functional is dominated by the
+Hamiltonian's quadratic form (`hform`) — then `Ham` has a mass gap of at
+least `α / 2`.
 
-This provides an alternative path to the mass gap that avoids the
-abstract Hastings-Koma theorem. In lattice gauge theory:
+Unlike the pre-audit statement of this name (which took
+`DirichletFormLink` — definitionally the conclusion — as a hypothesis;
+that repackaging survives as `hasMassGap_of_dirichletFormLink`), every
+hypothesis here is load-bearing and the LSI's `lsi_bound` field is
+genuinely consumed: the chain
+  Var(f) ≤ entropy(f) ≤ (2/α)·dirichlet(f) ≤ (2/α)·Re⟨f, Ham f⟩
+yields the Poincare inequality on the operator domain, whose restriction
+to the orthocomplement of the ground state gives the quadratic-form gap
+`(α/2)·‖f‖² ≤ Re⟨f, Ham f⟩`.
+
+The hypothesis `hcalc` is the one genuinely missing piece of
+infrastructure, stated as an implication: the spectral-calculus step
+carrying a quadratic-form gap on `Ω^⊥` to the vanishing of the spectral
+measure on `(0, α/2)`. Its antecedent must be — and, unlike in the
+pre-audit statement, can only be — earned from the LSI hypotheses. Note
+that `SpectralMeasure` currently carries NO compatibility field linking
+`E.pvm` to `Ham`, so without `hcalc` (or such a field) the conclusion
+would be false for an arbitrary `E`; `hcalc` is exactly the faithfulness
+of `E` for `Ham` in the form needed here.
+
+Lattice Yang-Mills route (Eriksson, viXra:2602.0054):
 1. Establish uniform LSI via Bakry-Émery curvature on G (Ricci ≥ K > 0)
 2. Lift to the product space G^N via tensorization (Gross 1975)
 3. Polymer locality bounds ensure the LSI constant is volume-independent
 4. Invoke Stroock-Zegarlinski to get spectral gap ≥ α/2
 5. This is the spectral gap of the transfer matrix = mass gap
 
-The advantage over Hastings-Koma:
-- No Lieb-Robinson bounds needed
-- No lattice structure needed (works on any probability space)
-- The LSI constant directly gives a quantitative gap bound
-
-### Statement fix (session 153)
-
-The `DirichletFormLink` hypothesis bridges the abstract `LogSobInequality`
-(which knows nothing about H or Ham) to the concrete spectral measure E.
-This is the formalized version of the Stroock-Zegarlinski chain:
-  LSI(α) → Poincare(α) → gap(Ham) ≥ α/2
-
-The `DirichletFormLink` encodes the conclusion of this chain as a
-predicate on the spectral measure, making the theorem statement honest:
-it requires both the LSI AND its connection to the Hamiltonian.
-
 Reference: Stroock & Zegarlinski, J. Funct. Anal. 104 (1992), Theorem 3.1;
 Guionnet & Zegarlinski, Lectures on Logarithmic Sobolev Inequalities (2003);
-Eriksson, viXra:2602.0054 (application to lattice Yang-Mills). -/
+Rothaus, J. Funct. Anal. 42 (1981) — LSI ⇒ Poincare linearization. -/
 theorem logSobolev_implies_spectral_gap
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (Ham : UnboundedOperator H) (hsa : Ham.IsSelfAdjoint)
     (E : SpectralMeasure Ham hsa)
-    (α : ℝ) (hLSI : LogSobInequality α)
-    (hlink : DirichletFormLink Ham hsa E hLSI) :
-    HasMassGap Ham hsa E (α / 2) :=
-  ⟨by linarith [hLSI.constant_pos], hlink.1, hlink.2⟩
+    (α : ℝ) (hLSI : LogSobInequality H α)
+    (Omega : H) (_hOmega : Ham.IsGroundState Omega)
+    -- Nontriviality: excited states exist at or above α/2 (cf. the same
+    -- hypothesis in `exponential_decay_implies_spectral_gap`).
+    (hexcited : E.pvm.proj (Set.Ici (α / 2)) ≠ OrthogonalProjection.zero)
+    -- Rothaus linearization: entropy dominates the ground-state variance.
+    (hvar : ∀ f : H,
+      ‖f‖ ^ 2 - ‖@inner ℂ H _ Omega f‖ ^ 2 ≤ hLSI.entropy f)
+    -- The Dirichlet functional is dominated by the Hamiltonian's
+    -- quadratic form on the operator domain.
+    (hform : ∀ f : H, ∀ hf : f ∈ Ham.domain,
+      hLSI.dirichlet f ≤ (@inner ℂ H _ f (Ham.toFun ⟨f, hf⟩)).re)
+    -- Spectral-calculus step (missing infrastructure, stated as an
+    -- implication whose antecedent must be earned from the LSI above):
+    -- a quadratic-form gap on the orthocomplement of the ground state
+    -- forces the spectral measure to vanish on (0, α/2).
+    (hcalc : (∀ f : H, ∀ hf : f ∈ Ham.domain, @inner ℂ H _ Omega f = 0 →
+        α / 2 * ‖f‖ ^ 2 ≤ (@inner ℂ H _ f (Ham.toFun ⟨f, hf⟩)).re) →
+      ∀ (S : Set ℝ), S ⊆ Set.Ioo 0 (α / 2) →
+        E.pvm.proj S = OrthogonalProjection.zero) :
+    HasMassGap Ham hsa E (α / 2) := by
+  -- NOTE: reopened 2026-06-11 (audit restatement; the former sorry-free body
+  -- was pure hypothesis repackaging and survives as
+  -- hasMassGap_of_dirichletFormLink). What remains here is believed
+  -- elementary: for f in the domain with ⟨Ω, f⟩ = 0, the chain
+  -- hvar f, hLSI.lsi_bound f, hform f hf gives
+  -- ‖f‖² ≤ (2/α) · Re⟨f, Ham f⟩, and multiplying by α/2 > 0
+  -- (hLSI.constant_pos) yields the antecedent of hcalc; then assemble
+  -- ⟨half-pos, hcalc applied, hexcited⟩. Left open pending a build-checked
+  -- session; no statement-level infrastructure is missing.
+  sorry
 
 end PhysProof
 
@@ -1401,6 +1483,10 @@ assert_no_sorry excitedDecayBound_zero_left
 assert_no_sorry excitedDecayBound_zero_right
 assert_no_sorry excitedDecayBound_of_norm_le
 assert_no_sorry lsi_implies_poincare
-assert_no_sorry logSobolev_implies_spectral_gap
+assert_no_sorry hasMassGap_of_dirichletFormLink
+-- assert_no_sorry logSobolev_implies_spectral_gap -- disabled 2026-06-11: restated
+--   with load-bearing LSI hypotheses (audit fix for hypothesis repackaging); now an
+--   honest open sorry. The former sorry-free body survives as
+--   hasMassGap_of_dirichletFormLink (guarded above).
 end PhysProof
 -- ============================================================

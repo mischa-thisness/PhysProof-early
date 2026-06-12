@@ -5,9 +5,9 @@ phase: 0
 difficulty: medium
 blocks: bf_it_from_bit
 blockedBy: bf_gap_detector
-desc: Sorry'd theorems asserting the BF programs correctly compute hasGap: the formal connection between executable BF code and boolean specification
+desc: Proved theorems that the BF programs correctly compute hasGap: the formal connection between executable BF code and boolean specification
 relevance: The correctness theorems are the formal bridge between "the BF program outputs 1" and "hasGap returns true."
-diffRationale: Medium. Requires symbolic tracing of BF execution. 3 open sorrys (unary_correct, bitmap_correct, unary_bitmap_agree).
+diffRationale: Medium. Required symbolic tracing of BF execution. All three main results (unary_correct, bitmap_correct, unary_bitmap_agree) are fully proved and guarded sorry-free.
 ref: Standard program verification technique
 url: https://en.wikipedia.org/wiki/Formal_verification
 links:
@@ -63,10 +63,10 @@ The correctness proof is factored into two independent results:
    capturing the BF program's three-flag logic agrees with `hasGap`. This is
    pure list/boolean reasoning with no BF execution.
 
-2. **`gapDetectorUnary_correct`** (sorry'd): The BF interpreter, when run on
+2. **`gapDetectorUnary_correct`** (proved): The BF interpreter, when run on
    the concrete gap detector program with the unary encoding, produces the
-   same result as the direct function. This requires symbolic tracing of the
-   BF interpreter.
+   same result as the direct function. This required symbolic tracing of the
+   BF interpreter (via the imported computation/frames/structure files).
 
 ## Main results
 
@@ -120,7 +120,7 @@ PAPER: [Standard equational reasoning; this is a corollary of the](https://schol
 -/
 
 /- NARRATIVE
-This file turns Wheeler's "It from Bit" thesis into a machine-checked claim: it proves that two tiny Brainfuck programs correctly decide whether a finite energy spectrum has a spectral gap, the same gap structure at stake in the Yang-Mills Millennium Prize problem. Following the Floyd-Hoare program-verification paradigm (Hoare 1969; Wheeler 1990), the proof factors through gapDetectorDirect, a flag-based functional surrogate for the BF program's logic (ground state present, level 1 absent, some level at or above 2), and first establishes gapDetectorDirect_eq_hasGap by case analysis on the positive-element filtration, supported by private foldl Nat.min/Nat.max helper lemmas and spec_elem_lt_encodeLen. The main theorems gapDetectorUnary_correct and gapDetectorBitmap_correct then symbolically trace the bfRunOnInput interpreter over the unary and bitmap encodings, relating encoding bytes to spectrum membership via flag-correspondence lemmas; unary_bitmap_agree shows the gap verdict is invariant under encoding, a formalization of substrate independence. Eight private native_decide examples exercise all flag combinations as regression tests. As to status: this file contains zero local sorry proof-terms and zero axioms — every theorem and helper here carries a complete tactic proof. The honest caveat the file itself records is that several assert_no_sorry guards (for gapDetectorUnary_correct, gapDetectorBitmap_correct, unary_bitmap_agree) remain commented out because those results inherit a transitive sorry through the imported bitmap native_decide proofs, a Lean v4.29.0-rc6 toolchain regression on large BF execution checks. gapDetectorDirect_eq_hasGap and the four encodeBitmap byte lemmas are guarded sorry-free.
+This file turns Wheeler's "It from Bit" thesis into a machine-checked claim: it proves that two tiny Brainfuck programs correctly decide whether a finite energy spectrum has a spectral gap, the same gap structure at stake in the Yang-Mills Millennium Prize problem. Following the Floyd-Hoare program-verification paradigm (Hoare 1969; Wheeler 1990), the proof factors through gapDetectorDirect, a flag-based functional surrogate for the BF program's logic (ground state present, level 1 absent, some level at or above 2), and first establishes gapDetectorDirect_eq_hasGap by case analysis on the positive-element filtration, supported by private foldl Nat.min/Nat.max helper lemmas and spec_elem_lt_encodeLen. The main theorems gapDetectorUnary_correct and gapDetectorBitmap_correct then symbolically trace the bfRunOnInput interpreter over the unary and bitmap encodings, relating encoding bytes to spectrum membership via flag-correspondence lemmas; unary_bitmap_agree shows the gap verdict is invariant under encoding, a formalization of substrate independence. Eight private native_decide examples exercise all flag combinations as regression tests. As to status: this file contains zero local sorry proof-terms and zero axioms — every theorem and helper here carries a complete tactic proof, and no live sorry remains anywhere in the import cone under Foundations/ItFromBit. The assert_no_sorry guards for gapDetectorUnary_correct, gapDetectorBitmap_correct, unary_bitmap_agree, and the supporting computation lemmas were re-enabled by the 2026-06 audit: they had been commented out for a transitive sorry from a since-resolved Lean v4.29.0-rc6 toolchain regression on large BF execution checks, a justification that had gone stale. gapDetectorDirect_eq_hasGap and the four encodeBitmap byte lemmas were guarded sorry-free throughout.
 -/
 
 set_option autoImplicit false
@@ -629,19 +629,25 @@ end PhysProof
 -- ============================================================
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
--- NOTE: Many guards temporarily disabled — bitmap native_decide proofs sorry'd
--- due to toolchain regression (v4.29.0-rc6 hangs on large BF execution checks).
--- Restore when toolchain is updated.
+-- NOTE (2026-06-12 audit): the six guards below were re-enabled. They had
+-- been commented out with the justification "bitmap native_decide proofs
+-- sorry'd (v4.29.0-rc6 toolchain regression)", but that justification went
+-- stale: no live sorry token remains anywhere under Foundations/ItFromBit/,
+-- and the active guards `assert_no_sorry it_from_bit` (ItFromBit.lean) and
+-- `assert_no_sorry bitmap_nonzero_tail_eq_canonical`
+-- (GapCorrectnessStructure.lean) already pass on the same dependency cone,
+-- so the capstone chain was running without sorry-regression protection
+-- for no remaining reason.
 assert_no_sorry gapDetectorDirect_eq_hasGap
--- assert_no_sorry scanAndOutput_output  -- skip: transitive sorry (bitmap native_decide)
--- assert_no_sorry bfGap_on_bytes  -- skip: transitive sorry (bitmap native_decide)
--- assert_no_sorry gapDetectorUnary_correct  -- skip: transitive sorry
--- assert_no_sorry unary_bitmap_agree  -- skip: transitive sorry
--- assert_no_sorry dm2_loop_correct  -- skip: transitive sorry (bitmap native_decide)
+assert_no_sorry scanAndOutput_output
+assert_no_sorry bfGap_on_bytes
+assert_no_sorry gapDetectorUnary_correct
+assert_no_sorry unary_bitmap_agree
+assert_no_sorry dm2_loop_correct
 assert_no_sorry encodeBitmap_byte0_bit0
 assert_no_sorry encodeBitmap_byte0_bit1
 assert_no_sorry encodeBitmap_byte0_div4_pos
 assert_no_sorry encodeBitmap_tail_nonzero
--- assert_no_sorry gapDetectorBitmap_correct  -- skip: transitive sorry
+assert_no_sorry gapDetectorBitmap_correct
 end PhysProof
 -- ============================================================

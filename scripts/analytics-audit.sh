@@ -18,6 +18,12 @@ NC='\033[0m'
 
 pass=0; warn=0; fail=0
 
+# Per-run temp dir (audit 2026-06-10): fixed /tmp names (triage.log,
+# pk.log) let concurrent runs clobber each other's logs and grep counts
+# out of another run's half-written file.
+AA_TMP=$(umask 077 && mktemp -d /tmp/physproof-analytics-XXXXXX) || exit 1
+trap 'rm -rf "$AA_TMP"' EXIT
+
 emit_row() {
     local tag=$1 name=$2 detail=$3
     case "$tag" in
@@ -101,8 +107,8 @@ else
 fi
 
 # 8) triage-statements
-if python3 scripts/triage-statements.py > /tmp/triage.log 2>&1; then
-    ct=$(grep -oE "[0-9]+ open sorrys analyzed" /tmp/triage.log | awk '{print $1}')
+if python3 scripts/triage-statements.py > "$AA_TMP/triage.log" 2>&1; then
+    ct=$(grep -oE "[0-9]+ open sorrys analyzed" "$AA_TMP/triage.log" | awk '{print $1}')
     emit_row PASS triage-statements "${ct:-?} open sorrys analyzed"
 else
     emit_row FAIL triage-statements "script failed"
@@ -116,8 +122,8 @@ else
 fi
 
 # 10) classify-proof-kind
-if python3 scripts/classify-proof-kind.py --markdown > /tmp/pk.log 2>&1; then
-    honest=$(grep -oE "Honest .proved.*[0-9]+" /tmp/pk.log | head -1)
+if python3 scripts/classify-proof-kind.py --markdown > "$AA_TMP/pk.log" 2>&1; then
+    honest=$(grep -oE "Honest .proved.*[0-9]+" "$AA_TMP/pk.log" | head -1)
     emit_row PASS proof-kind "${honest:-summary produced}"
 else
     emit_row FAIL proof-kind "script failed"

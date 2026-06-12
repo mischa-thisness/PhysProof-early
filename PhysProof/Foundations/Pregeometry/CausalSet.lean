@@ -19,7 +19,7 @@ links:
   - Mathlib LocallyFiniteOrder | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Finset/Defs.html | mathlib
 -/
 /- NARRATIVE
-Causal set theory is the most minimal pregeometric proposal for quantum gravity: spacetime is nothing more than a locally finite partial order, where the order relation encodes causality and local finiteness encodes Planck-scale discreteness. This matters because, by the Hawking-King-McCarthy and Malament (1977) theorems, the causal order alone fixes a spacetime's conformal geometry, and adding element-counting volume recovers the full Lorentzian metric. The file defines the class CausalSet (a Countable, LocallyFiniteOrder PartialOrder built on Mathlib's Finset.Icc), plus causalInterval, causalVolume, IsLink, IsChain, IsAntichain, causalPast, and causalFuture, following Bombelli-Lee-Meyer-Sorkin (1987) and Surya's 2019 review. The empirical hook is sharp: the Bekenstein bound becomes the statement that causal sets are locally finite, witnessed concretely by bekenstein_constrains_causet_size, and the It-from-Bit reading is that each relation x ≤ y is one bit whose totality is the spacetime. On status: the file is sorry-free. Every theorem is genuinely proved, including causalVolume_mono, causalVolume_self, isChain_singleton, isAntichain_singleton, the causalInterval membership lemmas, and the past/future monotonicity lemmas. One honest local axiom remains, order_plus_number_eq_geometry, asserting the opaque placeholder Prop CausalSetDeterminesGeometry (the Malament-plus-counting credo); it is deliberately opaque rather than defeq to True so the audit flags it as Mathlib-debt, to be discharged once Lorentzian differential geometry lands in Mathlib.
+Causal set theory is the most minimal pregeometric proposal for quantum gravity: spacetime is nothing more than a locally finite partial order, where the order relation encodes causality and local finiteness encodes Planck-scale discreteness. This matters because, by the Hawking-King-McCarthy and Malament (1977) theorems, the causal order alone fixes a spacetime's conformal geometry, and adding element-counting volume recovers the full Lorentzian metric. The file defines the class CausalSet (a Countable, LocallyFiniteOrder PartialOrder built on Mathlib's Finset.Icc), plus causalInterval, causalVolume, IsLink, IsChain, IsAntichain, causalPast, and causalFuture, following Bombelli-Lee-Meyer-Sorkin (1987) and Surya's 2019 review. The empirical hook is sharp: the Bekenstein bound becomes the statement that causal sets are locally finite — recorded as the statement-only axiom bekenstein_constrains_causet_size over the opaque Prop BekensteinConstrainsCausetSize (the 2026-06-11 audit retired an earlier theorem-shaped version that proved only positivity of exp(2piRE)) — and the It-from-Bit reading is that each relation x ≤ y is one bit whose totality is the spacetime. On status: the file is sorry-free. Every theorem is genuinely proved, including causalVolume_mono, causalVolume_self, isChain_singleton, isAntichain_singleton, the causalInterval membership lemmas, and the past/future monotonicity lemmas. Two honest local axioms remain, order_plus_number_eq_geometry (asserting the opaque placeholder Prop CausalSetDeterminesGeometry, the Malament-plus-counting credo) and bekenstein_constrains_causet_size (asserting BekensteinConstrainsCausetSize, the cardinality bound for embedded regions); both are deliberately opaque rather than defeq to True so the audit flags them as Mathlib-debt, to be discharged once Lorentzian differential geometry lands in Mathlib.
 -/
 /- REFERENCES
 PAPER: Bombelli, Lee, Meyer, Sorkin, "Space-time as a causal set", Phys. Rev. Lett. 59 (1987) 521-524
@@ -90,6 +90,9 @@ The Bekenstein bound (BekensteinBound.lean) says a region of spacetime
 can store at most S ≤ 2πRE bits. In causal set theory, this becomes:
 the number of causal set elements in a region is bounded by exp(2πRE).
 The Bekenstein bound IS the statement that causal sets are locally finite.
+(Recorded below as the statement-only axiom
+`bekenstein_constrains_causet_size`; the concrete cardinality bound
+awaits a region/embedding type.)
 -/
 
 
@@ -294,19 +297,41 @@ axiom order_plus_number_eq_geometry : CausalSetDeterminesGeometry
   -- DIFFICULTY: Statement-only (needs Lorentzian manifold type)
   -- REFERENCE: Malament, J. Math. Phys. 18 (1977) 1399
 
+/-- **Axiomatic placeholder Prop** for the Bekenstein bound on causal
+    sets: a causal set faithfully embedded in a spacetime region of
+    radius `R` and energy `E` has at most `exp (2πRE)` elements, i.e.
+    `(Fintype.card C : ℝ) ≤ Real.exp (2 * Real.pi * R * E)` for the
+    region's element type `C`.
+
+    Opaque (not defeq to `True`) so that the audit can distinguish this
+    Mathlib-debt claim from content-free placeholders. Stating the
+    inequality concretely requires the notion of a causal set occupying
+    a region of given radius and energy — a faithful-embedding type
+    tying `C` to `(R, E)` that needs the same Lorentzian-geometry
+    infrastructure as `CausalSetDeterminesGeometry`. Once that lands,
+    unfold this opaque into the concrete cardinality bound and replace
+    the axiom `bekenstein_constrains_causet_size` with a real proof. -/
+opaque BekensteinConstrainsCausetSize : Prop
+
 /-- The Bekenstein bound constrains causal set cardinality.
 
 In a region of radius R and energy E, the number of causal set
 elements n satisfies n ≤ exp(2πRE). This connects the Bekenstein
 bound (BekensteinBound.lean) to causal set theory: local finiteness
-IS the Bekenstein bound applied to spacetime itself. -/
-theorem bekenstein_constrains_causet_size :
-    ∀ (R E : ℝ), 0 < R → 0 < E →
-    -- Any physical causal set in a region (R, E) has at most
-    -- exp(2πRE) elements (the Bekenstein bound)
-    0 < Real.exp (2 * Real.pi * R * E) := by
-  intro R E _hR _hE
-  exact Real.exp_pos _
+IS the Bekenstein bound applied to spacetime itself.
+
+Stated via the opaque placeholder `BekensteinConstrainsCausetSize`
+(audit 2026-06-11): an earlier version was a `theorem` whose type
+concluded only `0 < Real.exp (2 * Real.pi * R * E)` — bare positivity
+of the exponential, with both hypotheses `0 < R`, `0 < E` unused and
+no causal set or cardinality anywhere in the statement. The
+opaque-Prop axiom is the same honest idiom as
+`order_plus_number_eq_geometry` above: the claim is stated, visible
+in `#print axioms`, and not falsely closed. -/
+axiom bekenstein_constrains_causet_size : BekensteinConstrainsCausetSize
+  -- SORRY STATUS: Physical axiom (Bekenstein 1981 applied to causal sets)
+  -- DIFFICULTY: Statement-only (needs a region/embedding type tying C to (R, E))
+  -- REFERENCE: Bekenstein, Phys. Rev. D 23 (1981) 287; Bombelli et al. (1987)
 
 
 end PhysProof.Pregeometry

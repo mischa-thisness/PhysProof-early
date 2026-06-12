@@ -619,7 +619,12 @@ where T_A are the broken generators.
 /-- The number of massive gauge bosons after GUT breaking.
 
     SU(5) has 24 generators. The SM has 12 (8 gluons + 3 W + 1 B).
-    The remaining 24 - 12 = 12 become massive X,Y leptoquarks. -/
+    The remaining 24 - 12 = 12 become massive X,Y leptoquarks.
+
+    NOTE (s647 audit): dimension bookkeeping — the statement is the numeral
+    arithmetic dim SU(5) − dim SM, not a derived spectrum of the Higgs
+    mechanism. (Its former verbatim duplicate `goldstone_count` was demoted
+    to an `example` below.) -/
 theorem massive_boson_count : (5 ^ 2 - 1) - (3 ^ 2 - 1 + (2 ^ 2 - 1) + 1) = 12 := by norm_num
 
 /-- The number of Goldstone bosons equals the number of broken generators.
@@ -628,8 +633,13 @@ theorem massive_boson_count : (5 ^ 2 - 1) - (3 ^ 2 - 1 + (2 ^ 2 - 1) + 1) = 12 :
     Goldstone boson. In the Higgs mechanism, these Goldstone bosons are
     "eaten" by the gauge bosons to become their longitudinal components,
     giving mass to the gauge bosons. 12 broken generators → 12 massive
-    gauge bosons. -/
-theorem goldstone_count : (5 ^ 2 - 1) - (3 ^ 2 - 1 + (2 ^ 2 - 1) + 1) = 12 := by norm_num
+    gauge bosons.
+
+    NOTE (s647 audit): demoted from a named theorem (`goldstone_count`) to an
+    `example` — it was a verbatim duplicate of `massive_boson_count` above,
+    double-counting the same dimension arithmetic as two named results. The
+    Goldstone-counting physics lives in this comment, not in the kernel. -/
+example : (5 ^ 2 - 1) - (3 ^ 2 - 1 + (2 ^ 2 - 1) + 1) = 12 := by norm_num
 
 /-!
 ### Elitzur's theorem and the FMS mechanism
@@ -706,8 +716,13 @@ particle physics beyond the Standard Model.
     - Supersymmetry (cancels quadratic divergences)
     - Extra dimensions (Randall-Sundrum)
     - Compositeness (technicolor)
-    - Anthropic selection (landscape) -/
-theorem hierarchy_ratio : (16 : ℕ) - 2 = 14 := by norm_num
+    - Anthropic selection (landscape)
+
+    NOTE (s647 audit): demoted from a named theorem (`hierarchy_ratio`) to an
+    `example` — the statement is exponent arithmetic (16 - 2 = 14) against no
+    formal scale objects; a named "theorem" here inflated the genuine-proof
+    count while the hierarchy-problem physics lives entirely in this comment. -/
+example : (16 : ℕ) - 2 = 14 := by norm_num
 
 #check ScalarField
 #check adjointHiggsPotential

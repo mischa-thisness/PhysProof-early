@@ -8,12 +8,6 @@
             "command": "bash .claude/hooks/prune-worktrees.sh",
             "timeout": 15,
             "statusMessage": "Pruning stale worktrees..."
-          },
-          {
-            "type": "command",
-            "command": "node .claude/hooks/enforce-briefing-ingestion.js",
-            "timeout": 5,
-            "statusMessage": "Checking briefing status..."
           }
         ]
       }
@@ -35,9 +29,9 @@
         "hooks": [
           {
             "type": "command",
-            "command": "jq -r '.tool_input.file_path' | { read -r f; case \"$f\" in *.html) node -e \"require('fs').readFileSync(process.argv[1],'utf8')\" \"$f\" && echo 'HTML valid' ;; esac; } 2>/dev/null || true",
+            "command": "jq -r '.tool_input.file_path' | { read -r f; case \"$f\" in *.html) node -e \"require('fs').readFileSync(process.argv[1],'utf8')\" \"$f\" && echo 'HTML file readable (UTF-8) — no syntax validation performed' ;; esac; } 2>/dev/null || true",
             "timeout": 10,
-            "statusMessage": "Validating HTML..."
+            "statusMessage": "Checking HTML file is readable..."
           },
           {
             "type": "command",
@@ -63,6 +57,17 @@
             "command": "bash .claude/hooks/sorry-db-guard.sh",
             "timeout": 5,
             "statusMessage": "Checking sorry-db guard..."
+          }
+        ]
+      },
+      {
+        "matcher": "Task|Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .claude/hooks/enforce-briefing-ingestion.js",
+            "timeout": 5,
+            "statusMessage": "Checking briefing status..."
           }
         ]
       },

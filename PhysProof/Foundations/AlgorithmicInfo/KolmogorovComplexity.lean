@@ -265,6 +265,26 @@ private theorem K_auxInterp_one : kolmogorovComplexity auxInterp [1] = 0 := by
     simp [auxInterp] at hp
   · rfl
 
+/-- **What this proves (narrower than its name):** there is no function
+`f : ℕ → ℕ` with `K_U(x) = f |x|` for ALL interpreters `U` and strings `x` —
+Kolmogorov complexity is not a function of string length, uniformly in the
+interpreter. The two-witness construction (`auxInterp`, where `K([0]) = 1`
+and `K([1]) = 0` with both strings of length 1) does the work; `f` is an
+arbitrary function and NO computability notion appears in the statement.
+The quantification over all interpreters (including the non-universal
+`auxInterp`) is what makes the refutation possible.
+
+The name is historical and kept stable: published surfaces (README,
+`Papers/compression-intelligence` §1/§5/Appendix A,
+`Metatheory/CompressionIntelligence.lean`) reference it by this name and —
+since the s646 audit — disclose this exact caveat wherever they cite it.
+The FULL classical uncomputability theorem (no computable function computes
+`K_U` for a fixed universal `U`, via a halting-problem reduction or
+Berry's-paradox argument) is NOT yet formalized and remains an open target;
+see the Theorem 6 section comment above.
+
+Reference: Li & Vitányi (2019), Theorem 2.1.1 (the weaker
+length-independence consequence). -/
 theorem K_not_computable :
     ¬ ∃ (f : ℕ → ℕ), ∀ (U : UniversalInterpreter) (x : List UInt8),
       kolmogorovComplexity U x = f x.length := by

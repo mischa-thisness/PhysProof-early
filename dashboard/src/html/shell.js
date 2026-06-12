@@ -213,30 +213,6 @@ const HTML_BODY = `
   </div>
 </div>
 
-<div id="burndown-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
-  <div class="modal-content" style="max-width:720px">
-    <button class="modal-close" aria-label="Close" onclick="closeModal('burndown-modal')">&times;</button>
-    <div style="color:var(--amber);font-size:14px;font-weight:600;margin-bottom:8px">Sorry Burndown</div>
-    <div class="modal-body" id="burndown-modal-body">Loading...</div>
-  </div>
-</div>
-
-<div id="calibration-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
-  <div class="modal-content" style="max-width:560px">
-    <button class="modal-close" aria-label="Close" onclick="closeModal('calibration-modal')">&times;</button>
-    <div style="color:var(--purple);font-size:14px;font-weight:600;margin-bottom:8px">Prediction Calibration</div>
-    <div class="modal-body" id="calibration-modal-body">Loading...</div>
-  </div>
-</div>
-
-<div id="strategy-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
-  <div class="modal-content" style="max-width:640px">
-    <button class="modal-close" aria-label="Close" onclick="closeModal('strategy-modal')">&times;</button>
-    <div style="color:var(--green);font-size:14px;font-weight:600;margin-bottom:8px">Strategy Effectiveness</div>
-    <div class="modal-body" id="strategy-modal-body">Loading...</div>
-  </div>
-</div>
-
 <div class="alffa-video-popup" id="alffa-video-popup"><button class="alffa-video-close" id="alffa-video-close" aria-label="Close">&times;</button><div id="alffa-video-content"></div></div>
 <div class="alffa-video-popup" id="wheeler-video-popup"><button class="alffa-video-close" id="wheeler-video-close" aria-label="Close">&times;</button><div id="wheeler-video-content"></div></div>
 
@@ -1396,7 +1372,7 @@ var LENS_NARRATIVES = {
       massGap: "The Bootstrap pillar carries the 95-byte BF gap detector \\u2014 the smallest stated form of the mass-gap question (K(hasGap) \\u2264 95). It also carries the Cubitt-Perez-Wolf undecidability boundary on the other side, distinguishing the decidable Yang-Mills instance from the undecidable general problem.",
       itFromBit: "This pillar IS Wheeler's program. Each node is a fixed point of the It-from-Bit loop: a theorem about computation (bit) that asserts something about physical reality (it). The bootstrap closes structurally when AWARENESS condition A1 (alphabetization closure) is proved.",
       digitalPhysics: "Zuse / Fredkin / Wolfram conjecture that physics IS a cellular automaton. The Bootstrap pillar formalises the smallest pieces of that conjecture: BF as a Turing-complete CA, BF\\u2192register-machine simulation as a universality witness. Digital physics here is constructed, not assumed.",
-      awareness: "The Bootstrap pillar IS the AWARENESS pillar. \`physproof_isAware\` lives here \\u2014 four-condition predicate, axiom-discharged capstone, honest \`_unconditional\` companion. The pillar's narrative shape is exactly the predicate's: A1 (closure) + A2 (grounding) + A3 (honesty) + A4 (coupling), each anchored in concrete project artefacts."
+      awareness: "The Bootstrap pillar IS the AWARENESS pillar. \`physproof_isAware\` lives here \\u2014 four-condition predicate, genuine capstone since s340 (the four A1\\u2013A4 axioms retired to theorems in s314/s340), honest \`_unconditional\` companion. The pillar's narrative shape is exactly the predicate's: A1 (closure) + A2 (grounding) + A3 (honesty) + A4 (coupling), each anchored in concrete project artefacts."
     },
     riemann: {
       title: "Riemann Spectral Bridge",
@@ -1843,12 +1819,15 @@ function _computeGraphDerivedScalars(nodes, nodeMap, edges) {
     n.ym_distance = (ymDist[n.id] !== undefined) ? ymDist[n.id] : null;
     n.bootstrap_distance = (bootDist[n.id] !== undefined) ? bootDist[n.id] : null;
   });
-  // Trust max: placeholder — set to 1 for nodes with axioms, 0 otherwise.
-  // A full implementation would walk axiom-stratification.json's transitive closure.
+  // Trust max: local lower bounds only — axioms (→2) and open sorrys (→3) are
+  // known from node data; everything else is UNKNOWN (null) until
+  // _mergeIntelTrustIntoNodes() walks /api/intelligence's real trust levels.
+  // (Previously the else branch claimed 0 = pristine, painting clean-but-
+  // mathlib-debt nodes optimistically green on cold load.)
   nodes.forEach(function(n) {
     if (n.axiom_count && n.axiom_count > 0) n.trust_max = 2; // physics-level axioms
     else if (n.sorry && n.sorry > 0) n.trust_max = 3; // open sorry = trust unknown
-    else n.trust_max = 0;
+    else n.trust_max = null; // unknown until intel trust data arrives
   });
   // Last proved session: mined from attempt history if present on sorrys list.
   // (Already reflected in node.session_last for proved nodes via mergeApiData.)
@@ -2107,6 +2086,9 @@ function _renderJournalBody(contentEl, sess) {
 // The dashboard ships only the last 30 in appData.sessions; older journals are
 // pulled per-key when their entry is expanded.
 var _fetchedSessions = {};
+// Per-key fetch-failure counts: a failed journal fetch may retry once on the
+// next expand, then stops (avoids unbounded refetch on every collapse/expand).
+var _failedSessionFetches = {};
 
 // Full uncapped session index [{id,goal,sorrys_proved}] from /api/sessions (s577).
 // Fetched once so the journal browser can list every session, not just the 30
@@ -2153,7 +2135,13 @@ function renderLazyJournalContent(el) {
       }
     })
     .catch(function() {
-      contentEl.innerHTML = '<div style="color:var(--text3);font-size:10px;padding:8px">Failed to load journal.</div>';
+      _failedSessionFetches[mdKey] = (_failedSessionFetches[mdKey] || 0) + 1;
+      var retryable = _failedSessionFetches[mdKey] < 2;
+      contentEl.innerHTML = '<div style="color:var(--text3);font-size:10px;padding:8px">Failed to load journal.'
+        + (retryable ? ' Collapse and re-expand to retry.' : '') + '</div>';
+      // Keep data-lazy for one retry; after that, clear it (matching the
+      // not-found branch) so the entry stops refetching on every expand.
+      if (!retryable) contentEl.removeAttribute('data-lazy');
     });
 }
 
@@ -3165,8 +3153,8 @@ function showStatTip(which) {
     var h0 = hubs[0] || null, h1 = hubs[1] || null;
     var topMu = (sp2.laplacian_eigs_top && sp2.laplacian_eigs_top.length) ? sp2.laplacian_eigs_top[0] : ((sp2.top_eigenvalues && sp2.top_eigenvalues.length) ? sp2.top_eigenvalues[0] : null);
     var hubPhrase = (h0 && h1)
-      ? '<code>' + h0.id + '</code> (degree ' + h0.degree + ') and <code>' + h1.id + '</code> (degree ' + h1.degree + ')'
-      : (h0 ? '<code>' + h0.id + '</code> (degree ' + h0.degree + ')' : 'a few super-hubs');
+      ? '<code>' + esc(h0.id) + '</code> (degree ' + h0.degree + ') and <code>' + esc(h1.id) + '</code> (degree ' + h1.degree + ')'
+      : (h0 ? '<code>' + esc(h0.id) + '</code> (degree ' + h0.degree + ')' : 'a few super-hubs');
     renderMetricReport('spectral-modal', {
       accentColor: 'var(--cyan)',
       header: {
@@ -3205,7 +3193,7 @@ function showStatTip(which) {
             + 'eigs = jacobi_eigenvalues(L)              # sorted ascending' + '\\n'
             + 'spectral_gap = next(e for e in eigs if e > 1e-8)  # smallest nonzero'
       },
-      significance: '<p>For a ' + (sp2.node_count || '?') + '-node graph, <strong>λ₂ &asymp; ' + (gap != null ? gap : '?') + ' is small</strong> &mdash; this graph sits in the <em>bottleneck</em> regime, and honesty (this project&apos;s first discipline) demands we say so. The proof graph is hub-and-spoke: a giant component hangs off ' + (h0 ? '<code>' + h0.id + '</code> (' + (h0.file || '') + ', degree ' + h0.degree + ')' : 'its top hub') + (h1 ? ' and <code>' + h1.id + '</code> (' + (h1.file || '') + ', degree ' + h1.degree + ')' : '') + ', both <strong>articulation points</strong>: deleting the first would shatter the dependency graph. A small λ₂ is precisely the spectrum reporting that single-point-of-failure.</p>'
+      significance: '<p>For a ' + (sp2.node_count || '?') + '-node graph, <strong>λ₂ &asymp; ' + (gap != null ? gap : '?') + ' is small</strong> &mdash; this graph sits in the <em>bottleneck</em> regime, and honesty (this project&apos;s first discipline) demands we say so. The proof graph is hub-and-spoke: a giant component hangs off ' + (h0 ? '<code>' + esc(h0.id) + '</code> (' + esc(h0.file || '') + ', degree ' + h0.degree + ')' : 'its top hub') + (h1 ? ' and <code>' + esc(h1.id) + '</code> (' + esc(h1.file || '') + ', degree ' + h1.degree + ')' : '') + ', both <strong>articulation points</strong>: deleting the first would shatter the dependency graph. A small λ₂ is precisely the spectrum reporting that single-point-of-failure.</p>'
         + '<p>This is the architecture the project actually has, and it is legible. The ' + (comp > 1 ? (comp + ' connected components include isolated declarations &mdash; orphans worth wiring in (a known issue: modules found orphaned from <code>PhysProof.lean</code>). ') : '') + 'Raising λ₂ is a concrete architectural goal: cross-link the giant component to the orphans and distribute load away from the super-hubs. You can watch λ₂ move as that happens &mdash; it recomputes from the live graph every session.</p>'
         + '<p>The <a href="/glossary#cheeger" target="_blank">Cheeger inequality</a> ties λ₂ to the worst edge cut <strong>h(G)</strong>: for the normalized Laplacian, &frac12;λ₂ &le; h(G) &le; &radic;(2λ₂) (used here as a heuristic on the combinatorial L). A near-zero λ₂ forces a near-zero h &mdash; a cheap cut exists, and we can name it: isolate either super-hub. The per-node degree centrality <strong>&epsilon; = deg/&lang;deg&rang;</strong> (a degree proxy, not a true spectral centrality) flags those load-bearing modules.</p>',
       drilldown: (hubs.length) ? {
@@ -3214,8 +3202,8 @@ function showStatTip(which) {
           return {
             tag: 'deg ' + hh.degree,
             tagColor: i < 2 ? 'var(--amber)' : 'var(--cyan)',
-            primary: '<code>' + (hh.id || '?') + '</code>' + (i < 2 ? ' <span style="color:var(--amber);font-size:9px">cut vertex</span>' : ''),
-            secondary: (hh.file || '') + ' &middot; &epsilon;=' + (hh.centrality != null ? hh.centrality : '?')
+            primary: '<code>' + esc(hh.id || '?') + '</code>' + (i < 2 ? ' <span style="color:var(--amber);font-size:9px">cut vertex</span>' : ''),
+            secondary: esc(hh.file || '') + ' &middot; &epsilon;=' + (hh.centrality != null ? hh.centrality : '?')
           };
         })
       } : null,
@@ -3241,7 +3229,7 @@ function showStatTip(which) {
     var qu = dw.quantum_count || 0;
     var dwTotal = cl + dec + qu;
     var tc = dw.top_classical || [];
-    var clEx = tc.slice(0, 3).map(function(t) { return '<code>' + t.id + '</code> (R=' + t.R + ')'; }).join(', ');
+    var clEx = tc.slice(0, 3).map(function(t) { return '<code>' + esc(t.id) + '</code> (R=' + t.R + ')'; }).join(', ');
     renderMetricReport('darwinism-modal', {
       accentColor: 'var(--green)',
       header: {
@@ -3260,7 +3248,7 @@ function showStatTip(which) {
         { valueHtml: dec, label: 'Decoherent (2–4)', sub: 'partially witnessed', color: 'var(--amber)' },
         { valueHtml: qu, label: 'Quantum (R<2)', sub: 'unobserved', color: 'var(--red)' },
         { valueHtml: (dw.avg_redundancy != null ? dw.avg_redundancy : '?'), label: 'Avg R', sub: 'mean redundancy', color: 'var(--text2)' },
-        { valueHtml: (dw.max_redundancy != null ? dw.max_redundancy : '?'), label: 'Max R', sub: (tc[0] ? 'most observed: ' + tc[0].id : 'most observed'), color: 'var(--purple)' }
+        { valueHtml: (dw.max_redundancy != null ? dw.max_redundancy : '?'), label: 'Max R', sub: (tc[0] ? 'most observed: ' + esc(tc[0].id) : 'most observed'), color: 'var(--purple)' }
       ],
       definition: '<p>In <strong>quantum Darwinism</strong> (Zurek, 2003&ndash;2009), classical objectivity emerges when many environment fragments each carry a copy of the system&apos;s information &mdash; an observer can learn the system state by sampling a small fraction of the environment. We measure the <em>same quantity</em> on the proof graph: for each node, count how many distinct downstream modules depend on its interface (redundancy <strong>R</strong> = direct dependents).</p>'
         + '<p><strong>Classical (R&ge;5):</strong> 5+ distinct witnesses &mdash; the definition has been stress-tested by multiple consumers, effectively peer-reviewed-by-use. <strong>Decoherent (R=2&ndash;4):</strong> some usage but not yet multiply confirmed. <strong>Quantum (R&lt;2):</strong> unobserved or minimally observed by the rest of the codebase &mdash; the interface may be subtly wrong with nobody noticing. For a dependency DAG with a few hubs this distribution is expected: ' + qu + '/' + dwTotal + ' nodes are recent or terminal results nothing yet leans on.</p>',
@@ -3449,14 +3437,14 @@ function showStatTip(which) {
     var shapedNames = [], blockedNames = [], shapedN = 0, blockedN = 0, sumPct = 0, curBlockers = 0;
     pPresent.forEach(function(k) {
       var p = pj[k]; sumPct += (p.progress_pct || 0); curBlockers += (p.current_blockers || 0);
-      var nm = (p.name || k).replace(/^Pillar \d+ . /, '');
+      var nm = (p.name || k).replace(/^Pillar [0-9]+ . /, '');
       if (p.verdict === 'SHAPED') { shapedN++; shapedNames.push(nm); } else { blockedN++; blockedNames.push(nm); }
     });
     var nP = pPresent.length || 1;
     var avgPct = (sumPct / nP).toFixed(0);
     var pillarRows = pPresent.map(function(k) {
       var p = pj[k]; var shaped = p.verdict === 'SHAPED';
-      var nm = (p.name || k).replace(/^Pillar \d+ . /, '');
+      var nm = (p.name || k).replace(/^Pillar [0-9]+ . /, '');
       return {
         tag: (p.progress_pct != null ? p.progress_pct.toFixed(0) + '%' : '?'),
         tagColor: shaped ? 'var(--green)' : (p.progress_pct >= 80 ? 'var(--cyan)' : 'var(--amber)'),
@@ -3555,7 +3543,7 @@ function showStatTip(which) {
     var koRatio = (ko.overall_ratio != null) ? (ko.overall_ratio * 100).toFixed(1) : '?';
     var koKB = (ko.total_compressed != null) ? Math.round(ko.total_compressed / 1024).toLocaleString() : '?';
     var koRows = (ko.modules || []).slice(0, 12).map(function(m, i) {
-      return { tag: '#' + (i + 1), tagColor: 'var(--purple)', primary: '<code>' + (m.name || '?').split('.').slice(-1)[0] + '</code>', secondary: m.density + ' B/decl &middot; ' + (m.declarations || '?') + ' decls' };
+      return { tag: '#' + (i + 1), tagColor: 'var(--purple)', primary: '<code>' + esc((m.name || '?').split('.').slice(-1)[0]) + '</code>', secondary: esc(String(m.density)) + ' B/decl &middot; ' + (m.declarations || '?') + ' decls' };
     });
     renderMetricReport('kolmogorov-modal', {
       accentColor: 'var(--purple)',
@@ -3905,7 +3893,7 @@ function showStatTip(which) {
     // ── Glance cards: trust-weighted center stage, then per-bucket counts. ──
     var pkGlance = [];
     if (twData && typeof twData.trust_weighted_done === 'number') {
-      var twRatio = twData.trust_weighted_ratio = twData.trust_ratio || 0;
+      var twRatio = twData.trust_ratio || 0;
       var twPct = (twRatio * 100).toFixed(1);
       var twAccent = twRatio >= 0.85 ? 'var(--green)' : (twRatio >= 0.7 ? 'var(--cyan)' : 'var(--amber)');
       pkGlance.push({
@@ -5030,9 +5018,20 @@ function inlineMd(s) {
         var di = docName.indexOf('docs/');
         if (di >= 0) docName = docName.substring(di + 5);
         if (docName.indexOf('.md') === docName.length - 3) docName = docName.substring(0, docName.length - 3);
-        out += '<a href="#" onclick="loadDoc(&apos;' + docName + '&apos;,this);return false" style="color:var(--amber);text-decoration:underline;cursor:pointer">' + text + '</a>';
-      } else {
+        // Hard-restrict the inline-handler argument to safe path chars — an
+        // apostrophe (or other delimiter) in a doc name would break out of the
+        // &apos;-delimited onclick attribute (the documented inline-handler trap).
+        if (/^[A-Za-z0-9._/-]+$/.test(docName)) {
+          out += '<a href="#" onclick="loadDoc(&apos;' + docName + '&apos;,this);return false" style="color:var(--amber);text-decoration:underline;cursor:pointer">' + text + '</a>';
+        } else {
+          out += text;
+        }
+      } else if (url.indexOf('http') === 0 || url.charAt(0) === '/' || url.charAt(0) === '#' || url.indexOf('mailto:') === 0) {
+        // Scheme allow-list mirroring renderInline()'s guard — never linkify
+        // javascript: or other unexpected schemes from markdown content.
         out += '<a href="' + url + '" style="color:var(--amber);text-decoration:underline" target="_blank" rel="noopener noreferrer">' + text + '</a>';
+      } else {
+        out += text;
       }
       i = pe + 1;
     }
@@ -6586,9 +6585,11 @@ function getNodeStyle(node, isSelected) {
   } else if (mode === 'trust') {
     // Higher trust_max = more dependent on physics axioms or open sorrys.
     // 0 = pristine proof, 1 = mathlib-debt, 2 = physics-axiom, 3 = has open sorry.
-    var t = typeof node.trust_max === 'number' ? node.trust_max : (node.sorry > 0 ? 3 : 0);
+    // null/undefined = trust unknown (intel data not yet loaded) — render gray
+    // rather than optimistically green.
+    var t = typeof node.trust_max === 'number' ? node.trust_max : (node.sorry > 0 ? 3 : null);
     var tMap = ['var(--green)', 'var(--cyan)', 'var(--amber)', 'var(--coral)'];
-    overrideStroke = tMap[t] || 'var(--text3)';
+    overrideStroke = (t === null) ? 'var(--text3)' : (tMap[t] || 'var(--text3)');
     overrideFill = 'color-mix(in srgb, ' + overrideStroke + ' 15%, var(--bg3))';
   } else if (mode === 'heat') {
     // Blocks-count heat: red for hub nodes (high fan-out), blue for leaves.
@@ -6955,7 +6956,9 @@ function initMascotInteractions(container) {
   }
 
   function warpPath(d, t, baseX, baseY) {
-    return d.replace(/(-?\d+\.?\d*),(-?\d+\.?\d*)/g, function(m, xs, ys) {
+    // Literal char classes — \d / \. cook away inside the HTML_BODY template
+    // literal (the cooked regex never matched, so the tail never warped).
+    return d.replace(/(-?[0-9]+[.]?[0-9]*),(-?[0-9]+[.]?[0-9]*)/g, function(m, xs, ys) {
       var x = parseFloat(xs), y = parseFloat(ys);
       var w = warpPoint(x, y, t, baseX, baseY);
       return w.x.toFixed(1) + ',' + w.y.toFixed(1);
@@ -7053,7 +7056,7 @@ function _renderGraphInner(graphEl) {
       var nd = NODE_MAP[ln.id];
       var mod = '';
       if (nd && nd.file) {
-        var fp = nd.file.replace(/\.lean$/, '').split('/');
+        var fp = nd.file.replace(/[.]lean$/, '').split('/');
         fp.pop();
         mod = fp.join('/');
       }
@@ -7431,7 +7434,7 @@ function _renderGraphInner(graphEl) {
   NODES.forEach(function(n) {
     if (!n.file) return;
     if (!layoutMap[n.id]) return; // filtered out by current lens
-    var fp = n.file.replace(/\.lean$/, '').split('/');
+    var fp = n.file.replace(/[.]lean$/, '').split('/');
     fp.pop();
     var mod = fp.join('/');
     if (!mod) return;
@@ -7757,7 +7760,7 @@ function _renderGraphInner(graphEl) {
     var moduleToId = {};
     NODES.forEach(function(n) {
       if (!n.file) return;
-      var mod = n.file.replace(/\.lean$/, '').split('/').join('.');
+      var mod = n.file.replace(/[.]lean$/, '').split('/').join('.');
       moduleToId[mod] = n.id;
     });
     var impSeen = {};
@@ -7825,7 +7828,7 @@ function _renderGraphInner(graphEl) {
       if (!s.file || !s.name) return;
       var sf = (s.file || '').replace("PhysProof/", "").replace(/\\.lean$/, '');
       NODES.forEach(function(n) {
-        var nf = (n.file || '').replace(/\.lean$/, '');
+        var nf = (n.file || '').replace(/[.]lean$/, '');
         if (sf.indexOf(nf) >= 0 || nf.indexOf(sf) >= 0) {
           sorryToNode[s.name] = n.id;
         }
@@ -7968,7 +7971,9 @@ function _renderGraphInner(graphEl) {
     }
     // Also scan the message for sorry/decl names (handles batch events like "parallel_blitz")
     if (aev.message) {
-      var words = aev.message.split(/[\s,;—]+/);
+      // Double-escaped \\s — a single \s cooks to 's' inside the HTML_BODY
+      // template literal, splitting on the letter 's' instead of whitespace.
+      var words = aev.message.split(/[\\s,;—]+/);
       for (var wi = 0; wi < words.length; wi++) {
         var wf = resolveTargetFile(words[wi]);
         if (wf) activeFiles[wf] = activeFiles[wf] || aev.type;
@@ -8466,10 +8471,10 @@ function _renderGraphInner(graphEl) {
     // Last-touched session number + total attempts
     var lastSession = 0, totalAttempts = 0;
     if (n.file && appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) {
-      var nodeP = n.file.replace(/\.lean$/, '');
+      var nodeP = n.file.replace(/[.]lean$/, '');
       appData.state.sorry_db.sorrys.forEach(function(s) {
         if (!s.file) return;
-        var sf = s.file.replace(/\.lean$/, '');
+        var sf = s.file.replace(/[.]lean$/, '');
         if (sf.indexOf(nodeP) < 0 && nodeP.indexOf(sf) < 0) return;
         if (s.attempt_history) {
           totalAttempts += s.attempt_history.length;
@@ -8986,7 +8991,7 @@ function _intelFileConfidence(filePath) {
 function _intelStrategiesForModule(filePath) {
   if (!intelData || !intelData.strategies || !intelData.strategies.by_module) return null;
   if (!filePath) return null;
-  var modPath = filePath.replace(/\.lean$/, '');
+  var modPath = filePath.replace(/[.]lean$/, '');
   if (modPath.indexOf('PhysProof/') === 0) modPath = modPath.substring(10);
   var parts = modPath.split('/');
   for (var i = parts.length; i >= 2; i--) {
@@ -8998,7 +9003,7 @@ function _intelStrategiesForModule(filePath) {
 function _intelEffectivenessForModule(filePath) {
   if (!intelData || !intelData.strategies || !intelData.strategies.effectiveness) return [];
   if (!filePath) return [];
-  var modPath = filePath.replace(/\.lean$/, '');
+  var modPath = filePath.replace(/[.]lean$/, '');
   if (modPath.indexOf('PhysProof/') === 0) modPath = modPath.substring(10);
   var parts = modPath.split('/');
   var moduleKeys = [];
@@ -9068,10 +9073,10 @@ function renderDetail() {
 
   // Pre-fetch sorry-db records for this node (used across multiple sections)
   var _allSorrysEarly = (appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) || [];
-  var _nodePathEarly = n.file ? n.file.replace(/\.lean$/, '') : '';
+  var _nodePathEarly = n.file ? n.file.replace(/[.]lean$/, '') : '';
   var _nodeSorrysEarly = _nodePathEarly ? _allSorrysEarly.filter(function(s) {
     if (!s.file) return false;
-    return s.file.replace(/\.lean$/, '').indexOf(_nodePathEarly) >= 0;
+    return s.file.replace(/[.]lean$/, '').indexOf(_nodePathEarly) >= 0;
   }) : [];
 
   // Derive aggregate fields from sorry records
@@ -9637,7 +9642,7 @@ function renderDetail() {
   if (n.file && n.auditFindings > 0 && appData && appData.state && appData.state._auditFindings) {
     var nodePath2 = 'PhysProof/' + (n.file || '');
     var auditFindings = appData.state._auditFindings.filter(function(f) {
-      return f.file && f.file.indexOf(nodePath2.replace(/\.lean$/, '')) >= 0 && f.severity;
+      return f.file && f.file.indexOf(nodePath2.replace(/[.]lean$/, '')) >= 0 && f.severity;
     });
     if (auditFindings.length > 0) {
       html += '<div class="detail-section">';
@@ -9687,12 +9692,12 @@ function renderDetail() {
   // "Blocked by" / "Unblocks" sections above (those come from hand-authored
   // /- @dashboard -/ tags). Lazily loads /api/intelligence if not present.
   if (n.file && intelData && intelData.module_graph && Array.isArray(intelData.module_graph.edges)) {
-    var _mod = n.file.replace(/\.lean$/, '').split('/').join('.');
+    var _mod = n.file.replace(/[.]lean$/, '').split('/').join('.');
     if (_mod.indexOf('PhysProof.') !== 0) _mod = 'PhysProof.' + _mod;
     var _m2id = {};
     NODES.forEach(function(x) {
       if (!x.file) return;
-      var mm = x.file.replace(/\.lean$/, '').split('/').join('.');
+      var mm = x.file.replace(/[.]lean$/, '').split('/').join('.');
       if (mm.indexOf('PhysProof.') !== 0) mm = 'PhysProof.' + mm;
       _m2id[mm] = x.id;
     });
@@ -9702,7 +9707,7 @@ function renderDetail() {
       if (me.to === _mod) _importedBy.push(me.from);
     });
     function _modRef(m) {
-      var short = m.replace(/^PhysProof\./, '');
+      var short = m.replace(/^PhysProof[.]/, '');
       var nid = _m2id[m];
       if (nid) return '<a href="#" class="dep-nav-link" data-node-id="' + esc(nid) + '" title="' + esc(m) + '">' + esc(short) + '</a>';
       return '<span style="color:var(--text3)" title="' + esc(m) + ' (no graph node)">' + esc(short) + '</span>';
@@ -9806,10 +9811,10 @@ function renderDetail() {
 
   // -- Sorry intelligence sections (proof replay, attempt history, dead ends, difficulty) --
   var allSorrysPI = (appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) || [];
-  var nodePathPI = n.file ? n.file.replace(/\.lean$/, '') : '';
+  var nodePathPI = n.file ? n.file.replace(/[.]lean$/, '') : '';
   var nodeSorrysPI = nodePathPI ? allSorrysPI.filter(function(s) {
     if (!s.file) return false;
-    return s.file.replace(/\.lean$/, '').indexOf(nodePathPI) >= 0;
+    return s.file.replace(/[.]lean$/, '').indexOf(nodePathPI) >= 0;
   }) : [];
 
   // Proof Replay (proved sorrys with tactic traces)
@@ -10031,7 +10036,7 @@ function renderDetail() {
 
     // Curated patterns applicable to this module
     if (intelData && intelData.strategies && intelData.strategies.curated_patterns) {
-      var _modParts = (n.file || '').replace(/\.lean$/, '').split('/');
+      var _modParts = (n.file || '').replace(/[.]lean$/, '').split('/');
       var _curatedMatch = intelData.strategies.curated_patterns.filter(function(p) {
         return (p.modules || []).some(function(m) { return _modParts.some(function(mp) { return m.indexOf(mp) >= 0; }); });
       });
@@ -10143,7 +10148,7 @@ function renderDetail() {
         allSorrys.forEach(function(s) {
           if (!s.file) return;
           var inPhase = NODES.some(function(nn) {
-            return nn.phase === parseInt(pk, 10) && nn.file && s.file.indexOf(nn.file.replace(/\.lean$/, '')) >= 0;
+            return nn.phase === parseInt(pk, 10) && nn.file && s.file.indexOf(nn.file.replace(/[.]lean$/, '')) >= 0;
           });
           if (inPhase) { pTotal++; if (s.status === 'done') pDone++; }
         });
@@ -10317,10 +10322,12 @@ function renderDetail() {
     // Strip URLs, parens, asterisks
     var httpI = k.indexOf('http');
     if (httpI >= 0) k = k.substring(0, httpI);
-    k = k.replace(/[*()\[\]]/g, '');
+    // NOTE: regex backslashes are doubled — single \b/\d/\s cook away inside
+    // the HTML_BODY template literal (\b becomes a literal backspace char).
+    k = k.replace(/[*()\\[\\]]/g, '');
     // Take text before first comma, "Vol", "Ch.", "Thm", "Prop", or year (19xx/20xx)
-    k = k.split(/[,;]|\bvol\b|\bch\.|\bthm\b|\btheorem\b|\bprop\b|\b(?:19|20)\d{2}\b/)[0];
-    k = k.replace(/[^a-z\s&]/g, '').replace(/\s+/g, ' ').trim();
+    k = k.split(/[,;]|\\bvol\\b|\\bch\\.|\\bthm\\b|\\btheorem\\b|\\bprop\\b|\\b(?:19|20)\\d{2}\\b/)[0];
+    k = k.replace(/[^a-z\\s&]/g, '').replace(/\\s+/g, ' ').trim();
     // Keep first 25 chars (author names)
     return k.substring(0, 25);
   }
@@ -11604,6 +11611,7 @@ function renderLegend() {
     html += _legSw('var(--cyan)',  'mathlib-debt',  'trust 1-2: principled Mathlib-debt only.');
     html += _legSw('var(--amber)', 'physics-axiom', 'trust 3-5: physics / placeholder axioms.');
     html += _legSw('var(--coral)', 'open-sorry',    'trust 6: transitive closure still has an open sorry.');
+    html += _legSw('var(--text3)', 'unknown',       'Awaiting /api/intelligence trust data.');
   } else if (_mode === 'heat') {
     html += _legSw('var(--text3)', 'leaf (0)',    'Blocks nothing downstream.');
     html += _legSw('var(--cyan)',  'light (1-3)', 'Unblocks 1-3 downstream nodes.');
@@ -12690,7 +12698,9 @@ function formatEventMessage(e) {
     var end = rest.indexOf('"', 1);
     if (end > 0) {
       quote = rest.substring(1, end);
-      comment = rest.substring(end + 1).replace(/^\s*\u2014\s*/, '');
+      // Literal-space class \u2014 /\s/ would cook to /s/ inside the HTML_BODY
+      // template literal (eating leading 's' letters, never matching ' \u2014 ').
+      comment = rest.substring(end + 1).replace(/^ *\u2014 */, '');
     } else {
       comment = rest;
     }
@@ -12729,6 +12739,14 @@ function gaugeAgeLabel(updatedAt, src) {
   return '<span class="gauge-age' + (stale ? ' gauge-stale' : '') + '"' + dataSrc + '>' + fmtDuration(ageMs) + ' ago</span>';
 }
 
+// Shared gauge-bar id derivation. Survivable literal form: .split(' ').join('')
+// — a /\s/g regex here would cook to /s/g inside the HTML_BODY template
+// literal, deleting 's' letters and keeping whitespace. updateGaugeAgeLabels()
+// derives its selectors from this same helper (no hard-coded id strings).
+function gaugeBarId(label) {
+  return 'bar-' + esc(label).split(' ').join('').toLowerCase();
+}
+
 function renderInlineLimit(label, used, total, resetsAt) {
   if (!total || total <= 0) return '';
   var remainPct = 100 - Math.round(used / total * 100);
@@ -12746,7 +12764,7 @@ function renderInlineLimit(label, used, total, resetsAt) {
     + '<span class="feed-ctx-title">' + esc(label) + '</span>'
     + resetHtml
     + '<span class="feed-ctx">'
-    + '<span class="feed-ctx-bar" id="bar-' + esc(label).replace(/\s/g,'').toLowerCase() + '"><span class="context-meter-fill" style="width:' + remainPct + '%;background:' + color + ';margin-left:auto"></span></span>'
+    + '<span class="feed-ctx-bar" id="' + gaugeBarId(label) + '"><span class="context-meter-fill" style="width:' + remainPct + '%;background:' + color + ';margin-left:auto"></span></span>'
     + '<span class="feed-ctx-pct">' + remainPct + '% remaining</span>'
     + '</span>'
     + '</span>';
@@ -12871,9 +12889,9 @@ function updateGaugeAgeLabels() {
   if (lim && lim.h5 && lim.h5.total > 0) {
     var h5RemainPct = 100 - Math.round(lim.h5.used / lim.h5.total * 100);
     if (lim.h5.resets_at && new Date(lim.h5.resets_at).getTime() < Date.now()) h5RemainPct = 100;
-    var h5Fill = document.querySelector('#bar-5-hour .context-meter-fill');
+    var h5Fill = document.querySelector('#' + gaugeBarId('5-hour') + ' .context-meter-fill');
     if (h5Fill) h5Fill.style.width = h5RemainPct + '%';
-    var h5Bar = document.getElementById('bar-5-hour');
+    var h5Bar = document.getElementById(gaugeBarId('5-hour'));
     if (h5Bar) {
       var h5Pct = h5Bar.parentElement && h5Bar.parentElement.querySelector('.feed-ctx-pct');
       if (h5Pct) h5Pct.textContent = h5RemainPct + '% remaining';
@@ -13227,9 +13245,20 @@ var HEARTBEATS_TTL_MS = 60000;
 // their canonical variant via the fallback in ppResolveDesktop/Mobile.)
 function ppSanitizeSvg(svg) {
   if (!svg) return '';
-  return (typeof DOMPurify !== 'undefined')
-    ? DOMPurify.sanitize(svg, { USE_PROFILES: { svg: true, svgFilters: true }, ADD_ATTR: ['style'] })
-    : svg.replace(/on[a-z]+ *=/gi, 'data-blocked=');
+  if (typeof DOMPurify !== 'undefined') {
+    return DOMPurify.sanitize(svg, { USE_PROFILES: { svg: true, svgFilters: true }, ADD_ATTR: ['style'] });
+  }
+  // Fail-closed fallback when DOMPurify is unavailable (CDN blocked, or the
+  // deferred script hasn't executed yet): strip active-content elements and
+  // neuter non-local hrefs, not just on*= handlers. Backslash-free regexes
+  // only — escapes like \s cook away inside the HTML_BODY template literal.
+  return svg
+    .replace(/<script[^]*?(<[/]script *>|$)/gi, '')
+    .replace(/<foreignobject[^]*?(<[/]foreignobject *>|$)/gi, '')
+    .replace(/<iframe[^]*?(<[/]iframe *>|$)/gi, '')
+    .replace(/<(embed|object)[^>]*>/gi, '')
+    .replace(/on[a-z]+ *=/gi, 'data-blocked=')
+    .replace(/(xlink:href|href)( *= *["']? *)(?!#|https?:)/gi, 'data-blocked-$1$2');
 }
 function ppSvgResponsive(svg) {
   if (!svg) return '';
@@ -13302,12 +13331,23 @@ function fetchHeartbeats(cb) {
   // (avoids a "Loading..." flash) and let the in-flight fetch update it.
   if (heartbeatsLoading) { if (heartbeatsData) cb(heartbeatsData); return; }
   heartbeatsLoading = true;
-  fetch('/api/heartbeats').then(function(r){ return r.json(); }).then(function(d){
+  fetch('/api/heartbeats').then(function(r){
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }).then(function(d){
     heartbeatsData = d || { entries: [], count: 0 };
     heartbeatsFetchedAt = Date.now();
     heartbeatsLoading = false;
     cb(heartbeatsData);
-  }).catch(function(){ heartbeatsLoading = false; });
+  }).catch(function(){
+    heartbeatsLoading = false;
+    // Serve the stale cache if we have one; otherwise surface the failure
+    // instead of stranding the panel on "Loading heartbeats..." (the next
+    // ensureHeartbeats() call retries since heartbeatsData is still null).
+    if (heartbeatsData) { cb(heartbeatsData); return; }
+    var scroll = document.getElementById('hb-scroll');
+    if (scroll) scroll.innerHTML = '<div class="hb-loading">Failed to load heartbeats — retrying on next refresh…</div>';
+  });
 }
 
 function renderHeartbeatsPanel() {
@@ -13545,174 +13585,10 @@ function renderBurndownSpark(w, h) {
     + '</svg>';
 }
 
-function renderBurndownModal() {
-  var hist = deriveBurndownHistory();
-  if (hist.length < 3) return;
-  var W = 640, H = 320, padT = 20, padR = 20, padB = 40, padL = 50;
-  var pw = W - padL - padR, ph = H - padT - padB;
-  var allVals = [];
-  hist.forEach(function(p) { allVals.push(p.open + p.done, p.open, p.done); });
-  var maxY = Math.max.apply(null, allVals) || 1;
-  var n = hist.length;
-  function sx(i) { return padL + (i / (n - 1)) * pw; }
-  function sy(v) { return padT + ph - (v / maxY) * ph; }
-  var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;font-family:monospace">';
-  for (var g = 0; g <= 4; g++) {
-    var gy = padT + (g / 4) * ph;
-    var gv = Math.round(maxY * (1 - g / 4));
-    svg += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy + '" stroke="var(--border)" stroke-width="0.5"/>';
-    svg += '<text x="' + (padL - 6) + '" y="' + (gy + 3) + '" text-anchor="end" fill="var(--text3)" font-size="9">' + gv + '</text>';
-  }
-  var xStep = Math.max(1, Math.floor(n / 10));
-  for (var xi = 0; xi < n; xi += xStep) {
-    svg += '<text x="' + sx(xi) + '" y="' + (H - 8) + '" text-anchor="middle" fill="var(--text3)" font-size="8">#' + hist[xi].session + '</text>';
-  }
-  // Stacked area: done (green) below, open (amber) above
-  var doneArea = 'M' + sx(0) + ',' + sy(0);
-  for (var i = 0; i < n; i++) doneArea += ' L' + sx(i) + ',' + sy(hist[i].done);
-  doneArea += ' L' + sx(n - 1) + ',' + sy(0) + ' Z';
-  svg += '<path d="' + doneArea + '" fill="var(--green)" opacity="0.15"/>';
-  var openArea = 'M' + sx(0) + ',' + sy(hist[0].done);
-  for (var i = 0; i < n; i++) openArea += ' L' + sx(i) + ',' + sy(hist[i].done + hist[i].open);
-  for (var i = n - 1; i >= 0; i--) openArea += ' L' + sx(i) + ',' + sy(hist[i].done);
-  openArea += ' Z';
-  svg += '<path d="' + openArea + '" fill="var(--amber)" opacity="0.12"/>';
-  var doneLine = '', openLine = '';
-  for (var i = 0; i < n; i++) {
-    doneLine += (i === 0 ? 'M' : ' L') + sx(i) + ',' + sy(hist[i].done);
-    openLine += (i === 0 ? 'M' : ' L') + sx(i) + ',' + sy(hist[i].open);
-  }
-  svg += '<path d="' + doneLine + '" fill="none" stroke="var(--green)" stroke-width="2"/>';
-  svg += '<path d="' + openLine + '" fill="none" stroke="var(--amber)" stroke-width="2"/>';
-  // Milestone markers
-  [100, 200, 300, 400, 500].forEach(function(m) {
-    for (var i = 0; i < n; i++) {
-      if (hist[i].done >= m && (i === 0 || hist[i - 1].done < m)) {
-        svg += '<circle cx="' + sx(i) + '" cy="' + sy(hist[i].done) + '" r="4" fill="var(--green)" stroke="var(--bg1)" stroke-width="1.5"/>';
-        svg += '<text x="' + sx(i) + '" y="' + (sy(hist[i].done) - 8) + '" text-anchor="middle" fill="var(--green)" font-size="8" font-weight="600">' + m + '</text>';
-        break;
-      }
-    }
-  });
-  svg += '<text x="' + (W / 2) + '" y="' + (H - 1) + '" text-anchor="middle" fill="var(--text3)" font-size="9">Session</text>';
-  svg += '<text x="14" y="' + (H / 2) + '" text-anchor="middle" fill="var(--text3)" font-size="9" transform="rotate(-90,14,' + (H / 2) + ')">Sorrys</text>';
-  svg += '<rect x="' + (W - 130) + '" y="6" width="10" height="3" fill="var(--green)"/>';
-  svg += '<text x="' + (W - 116) + '" y="10" fill="var(--green)" font-size="8">proved</text>';
-  svg += '<rect x="' + (W - 130) + '" y="16" width="10" height="3" fill="var(--amber)"/>';
-  svg += '<text x="' + (W - 116) + '" y="20" fill="var(--amber)" font-size="8">remaining</text>';
-  svg += '</svg>';
-  var el = document.getElementById('burndown-modal-body');
-  if (el) el.innerHTML = svg;
-  openModal('burndown-modal');
-}
-
-function renderCalibrationModal() {
-  var sdb = (appData && appData.state && appData.state.sorry_db) || {};
-  var sorrys = sdb.sorrys || [];
-  var DIFF_MAP = { TRIVIAL: 1, EASY: 2, MEDIUM: 3, HARD: 4, RESEARCH: 5 };
-  var DIFF_LABELS = ['', 'TRIVIAL', 'EASY', 'MEDIUM', 'HARD', 'RESEARCH'];
-  var points = [];
-  sorrys.forEach(function(s) {
-    if (s.status !== 'done' || !s.difficulty) return;
-    var predicted = DIFF_MAP[s.difficulty] || 3;
-    var attempts = (s.attempts || []).length || 1;
-    var actual = Math.min(5, Math.max(1, Math.ceil(attempts / 2)));
-    points.push({ name: s.name || '?', predicted: predicted, actual: actual, attempts: attempts });
-  });
-  if (points.length < 3) return;
-  var W = 480, H = 480, pad = 60;
-  var pw = W - pad * 2, ph = H - pad * 2;
-  function sx(v) { return pad + ((v - 0.5) / 5) * pw; }
-  function sy(v) { return pad + ph - ((v - 0.5) / 5) * ph; }
-  var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;max-width:480px;height:auto;font-family:monospace">';
-  svg += '<line x1="' + sx(0.5) + '" y1="' + sy(0.5) + '" x2="' + sx(5.5) + '" y2="' + sy(5.5) + '" stroke="var(--text3)" stroke-width="1" stroke-dasharray="4 3" opacity="0.5"/>';
-  svg += '<text x="' + sx(4.2) + '" y="' + (sy(4.5) - 8) + '" fill="var(--text3)" font-size="8" opacity="0.5">perfect calibration</text>';
-  for (var g = 1; g <= 5; g++) {
-    svg += '<line x1="' + sx(g) + '" y1="' + sy(0.5) + '" x2="' + sx(g) + '" y2="' + sy(5.5) + '" stroke="var(--border)" stroke-width="0.5"/>';
-    svg += '<line x1="' + sx(0.5) + '" y1="' + sy(g) + '" x2="' + sx(5.5) + '" y2="' + sy(g) + '" stroke="var(--border)" stroke-width="0.5"/>';
-    svg += '<text x="' + sx(g) + '" y="' + (H - pad + 16) + '" text-anchor="middle" fill="var(--text3)" font-size="8">' + DIFF_LABELS[g] + '</text>';
-    svg += '<text x="' + (pad - 8) + '" y="' + (sy(g) + 3) + '" text-anchor="end" fill="var(--text3)" font-size="8">' + DIFF_LABELS[g] + '</text>';
-  }
-  var grid = {};
-  points.forEach(function(p) {
-    var key = p.predicted + ',' + p.actual;
-    grid[key] = (grid[key] || 0) + 1;
-  });
-  Object.keys(grid).forEach(function(key) {
-    var parts = key.split(',');
-    var px = parseInt(parts[0]), py = parseInt(parts[1]);
-    var count = grid[key];
-    var r = Math.min(20, 4 + count * 1.5);
-    var onDiag = px === py;
-    var color = onDiag ? 'var(--green)' : Math.abs(px - py) === 1 ? 'var(--amber)' : 'var(--red)';
-    svg += '<circle cx="' + sx(px) + '" cy="' + sy(py) + '" r="' + r + '" fill="' + color + '" opacity="0.35" stroke="' + color + '" stroke-width="1"/>';
-    if (count > 1) svg += '<text x="' + sx(px) + '" y="' + (sy(py) + 3) + '" text-anchor="middle" fill="var(--text)" font-size="9" font-weight="600">' + count + '</text>';
-  });
-  svg += '<text x="' + (W / 2) + '" y="' + (H - 10) + '" text-anchor="middle" fill="var(--text2)" font-size="10">Predicted difficulty</text>';
-  svg += '<text x="14" y="' + (H / 2) + '" text-anchor="middle" fill="var(--text2)" font-size="10" transform="rotate(-90,14,' + (H / 2) + ')">Actual difficulty (from attempts)</text>';
-  var onDiagN = 0, offBy1 = 0, offBy2Plus = 0;
-  points.forEach(function(p) {
-    var diff = Math.abs(p.predicted - p.actual);
-    if (diff === 0) onDiagN++;
-    else if (diff === 1) offBy1++;
-    else offBy2Plus++;
-  });
-  var accuracy = Math.round(onDiagN / points.length * 100);
-  svg += '<text x="' + pad + '" y="18" fill="var(--text2)" font-size="10">'
-    + '<tspan fill="var(--green)">' + accuracy + '% exact</tspan>'
-    + ' \\u00b7 <tspan fill="var(--amber)">' + Math.round(offBy1 / points.length * 100) + '% off-by-1</tspan>'
-    + ' \\u00b7 <tspan fill="var(--red)">' + Math.round(offBy2Plus / points.length * 100) + '% off-by-2+</tspan>'
-    + ' \\u00b7 ' + points.length + ' calibrated</text>';
-  svg += '</svg>';
-  var el = document.getElementById('calibration-modal-body');
-  if (el) el.innerHTML = svg;
-  openModal('calibration-modal');
-}
-
-function renderStrategyModal() {
-  var sdb = (appData && appData.state && appData.state.sorry_db) || {};
-  var sorrys = sdb.sorrys || [];
-  var strategies = {};
-  sorrys.forEach(function(s) {
-    (s.attempts || []).forEach(function(a) {
-      if (!a.strategy) return;
-      var key = a.strategy.substring(0, 40);
-      if (!strategies[key]) strategies[key] = { wins: 0, losses: 0 };
-      if (a.result === 'success' || a.result === 'proved') strategies[key].wins++;
-      else strategies[key].losses++;
-    });
-  });
-  var sorted = Object.keys(strategies).map(function(k) {
-    var s = strategies[k];
-    s.name = k; s.total = s.wins + s.losses;
-    s.rate = s.total > 0 ? s.wins / s.total : 0;
-    return s;
-  }).filter(function(s) { return s.total >= 2; })
-    .sort(function(a, b) { return b.rate - a.rate || b.total - a.total; });
-  if (sorted.length < 2) return;
-  var maxTotal = Math.max.apply(null, sorted.map(function(s) { return s.total; }));
-  var barH = 18, gap = 4, W = 560;
-  var H = (barH + gap) * sorted.length + 40;
-  var labelW = 180, barW = W - labelW - 80;
-  var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;font-family:monospace">';
-  svg += '<text x="' + (W / 2) + '" y="14" text-anchor="middle" fill="var(--text2)" font-size="11" font-weight="600">Strategy Effectiveness (' + sorted.length + ' strategies, 2+ uses)</text>';
-  sorted.forEach(function(s, i) {
-    var y = 28 + i * (barH + gap);
-    var bw = (s.total / maxTotal) * barW;
-    var ww = s.rate * bw;
-    var verdict = s.rate >= 0.6 ? 'RECOMMENDED' : s.rate <= 0.2 ? 'AVOID' : '';
-    var verdictColor = s.rate >= 0.6 ? 'var(--green)' : 'var(--red)';
-    svg += '<text x="' + (labelW - 4) + '" y="' + (y + 13) + '" text-anchor="end" fill="var(--text2)" font-size="9">' + esc(s.name) + '</text>';
-    svg += '<rect x="' + labelW + '" y="' + y + '" width="' + bw + '" height="' + barH + '" rx="2" fill="var(--text3)" opacity="0.15"/>';
-    if (ww > 0) svg += '<rect x="' + labelW + '" y="' + y + '" width="' + ww + '" height="' + barH + '" rx="2" fill="var(--green)" opacity="0.5"/>';
-    svg += '<text x="' + (labelW + bw + 4) + '" y="' + (y + 13) + '" fill="var(--text2)" font-size="9">' + Math.round(s.rate * 100) + '% (' + s.wins + '/' + s.total + ')</text>';
-    if (verdict) svg += '<text x="' + (W - 4) + '" y="' + (y + 13) + '" text-anchor="end" fill="' + verdictColor + '" font-size="7" font-weight="600">' + verdict + '</text>';
-  });
-  svg += '</svg>';
-  var el = document.getElementById('strategy-modal-body');
-  if (el) el.innerHTML = svg;
-  openModal('strategy-modal');
-}
+// (renderBurndownModal / renderCalibrationModal / renderStrategyModal were
+// removed 2026-06: dead code with no call sites, and the latter two carried
+// data-schema bugs — .sorry-db stores 'attempts' as an int, not an array.
+// Their #burndown/#calibration/#strategy modal shells were removed with them.)
 
 function generateNarrative() {
   var events = appData && appData.events || [];
@@ -14983,7 +14859,7 @@ function buildDataNodeMaps() {
   _boundNodeMap = {};
 
   function moduleToFile(mod) {
-    return mod.replace(/^PhysProof\./, '').split('.').join('/') + '.lean';
+    return mod.replace(/^PhysProof[.]/, '').split('.').join('/') + '.lean';
   }
 
   function findNodeByModule(mod) {
@@ -14991,7 +14867,7 @@ function buildDataNodeMaps() {
     for (var i = 0; i < NODES.length; i++) {
       var n = NODES[i];
       if (!n.file) continue;
-      if (n.file === filePath || n.file.indexOf(filePath.replace(/\.lean$/, '')) >= 0) return n;
+      if (n.file === filePath || n.file.indexOf(filePath.replace(/[.]lean$/, '')) >= 0) return n;
     }
     return null;
   }
@@ -15579,7 +15455,7 @@ function renderLiveValidationResults() {
         }
 
         html += '<div class="live-validation-row">'
-          + '<div class="live-validation-measurement">' + (valueStr || esc(m.name)) + '</div>'
+          + '<div class="live-validation-measurement">' + (valueStr ? esc(valueStr) : esc(m.name)) + '</div>'
           + '<div class="live-validation-bound-label">' + (m.details.length > 0 ? esc(m.details[0]) : '') + '</div>'
           + '<div class="live-validation-result ' + resultClass + '">' + resultLabel + '</div>'
           + '</div>';
@@ -16320,7 +16196,9 @@ function renderSubgraph(containerEl, graphData) {
   // Click to open source on GitHub
   node.on('click', function(event, d) {
     if (d.file) {
-      if (/^[\w\/.\-]+\.lean$/.test(d.file)) window.open('https://github.com/mischa-robots/PhysProof/blob/main/PhysProof/' + d.file, '_blank', 'noopener,noreferrer');
+      // Literal char class only — \w / \. would cook to 'w' / '.' inside the
+      // HTML_BODY template literal and the test would never match real paths.
+      if (/^[A-Za-z0-9_/.-]+[.]lean$/.test(d.file)) window.open('https://github.com/mischa-robots/PhysProof/blob/main/PhysProof/' + d.file, '_blank', 'noopener,noreferrer');
     }
   });
 
@@ -16438,7 +16316,9 @@ function renderPipeline(containerEl, claimId, animateNow) {
 
 function renderErrorBars(containerEl, evidence) {
   // Parse numeric evidence entries: "1.710 +/- 0.050 GeV" -> {value: 1.710, uncertainty: 0.050}
-  var valueRe = /^([\d.]+)\s*[\u00b1\xb1\+\-\/]+\s*([\d.]+)/;
+  // NOTE: inside the HTML_BODY template literal \u2014 regex backslashes must be
+  // doubled or they cook away (\d -> 'd') before reaching the browser.
+  var valueRe = /^([\\d.]+)\\s*[\\u00b1+\\-\\/]+\\s*([\\d.]+)/;
   var numericData = [];
   evidence.forEach(function(ev) {
     if (!ev.value) return;
@@ -17113,7 +16993,7 @@ function renderMassGapPipeline(sorryDb) {
     if (sorryDb && sorryDb.entries) {
       var modulePrefix = step.leanModule;
       sorryDb.entries.forEach(function(entry) {
-        var entryModule = (entry.file || '').split('/').join('.').replace(/\.lean$/, '');
+        var entryModule = (entry.file || '').split('/').join('.').replace(/[.]lean$/, '');
         if (entryModule === modulePrefix || entryModule.indexOf(modulePrefix + '.') === 0) {
           if (entry.status === 'open' || entry.status === 'stuck') sorryOpen++;
           else if (entry.status === 'done') sorryDone++;
@@ -17423,7 +17303,9 @@ function buildCrossReferences() {
     claim.evidence.forEach(function(ev) {
       // Match by source containing a physproofRef module path
       if (ev.source) {
-        var sourceKey = ev.source.replace(/\s/g, '');
+        // Survivable literal form — /\s/ would cook to /s/ inside the
+        // HTML_BODY template literal and strip the letter 's' instead.
+        var sourceKey = ev.source.split(' ').join('');
         // Check all dataset entries for matching physproofRef
         Object.keys(PHYS_DATASETS).forEach(function(dsKey) {
           PHYS_DATASETS[dsKey].entries.forEach(function(entry) {
@@ -17698,7 +17580,11 @@ function _tryOpenNodeFromHash() {
       return false;
     });
     if (found) {
-      selectedNode = found.id;
+      // Store the node OBJECT (matching focusNode) — renderDetail()
+      // dereferences n.status/n.file/n.label directly, and renderGraph()
+      // reads selectedNode.id; an id string here broke the permalink panel.
+      selectedNode = found;
+      syncAPP();
       if (currentView !== 'graph') {
         try { setView('graph'); } catch (_) {}
       }
@@ -17709,6 +17595,27 @@ function _tryOpenNodeFromHash() {
 }
 
 // =====================================================// Data fetching & initialization
+// ── Stale-data notice: non-destructive poll-failure indicator. A transient
+//    fetch failure (laptop sleep/wake, deploy 500, mobile handoff) must NOT
+//    blank an already-rendered dashboard — the early-return guard in
+//    fetchData skips re-render on idle servers, so a destroyed #content
+//    would otherwise stay destroyed until server data changed. Instead we
+//    keep the view and float this banner; it clears on the next good poll.
+function _showStaleDataNotice(err) {
+  var n = document.getElementById('stale-data-notice');
+  if (!n) {
+    n = document.createElement('div');
+    n.id = 'stale-data-notice';
+    n.style.cssText = 'position:fixed;bottom:12px;right:12px;z-index:9999;background:var(--bg2);color:var(--amber);border:1px solid var(--amber);border-radius:6px;padding:6px 10px;font-size:11px;box-shadow:0 2px 8px rgba(0,0,0,.4)';
+    document.body.appendChild(n);
+  }
+  n.textContent = '⚠ Data refresh failed (' + ((err && err.message) || 'network') + ') — showing last good data; retrying on next poll…';
+}
+function _clearStaleDataNotice() {
+  var n = document.getElementById('stale-data-notice');
+  if (n && n.parentNode) n.parentNode.removeChild(n);
+}
+
 async function fetchData(retries) {
   if (retries === undefined) retries = 2;
   try {
@@ -17719,6 +17626,7 @@ async function fetchData(retries) {
     ]);
     if (!resp.ok) throw new Error('HTTP ' + resp.status);
     var newData = await resp.json();
+    _clearStaleDataNotice();
     if (refResp && refResp.ok) refData = await refResp.json();
     if (narrResp && narrResp.ok) narrativeData = await narrResp.json();
 
@@ -17990,6 +17898,15 @@ async function fetchData(retries) {
       return fetchData(retries - 1);
     }
     console.error('fetchData error:', err);
+    if (appData) {
+      // A view is already rendered from earlier data — keep it. Replacing
+      // #content here would strand the error card: the next successful poll
+      // early-returns without renderCurrentView() when server data is
+      // unchanged. Show a non-destructive notice instead; the poll loop
+      // (and the visibilitychange handler) retry automatically.
+      _showStaleDataNotice(err);
+      return;
+    }
     document.getElementById('content').innerHTML =
       '<div class="state-error" style="margin:24px auto;max-width:560px">'
       + '<div class="state-icon">⚠</div>'

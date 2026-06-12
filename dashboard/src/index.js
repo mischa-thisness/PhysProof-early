@@ -7,6 +7,7 @@ import { CHSH_HTML } from './html/chsh.js';
 import { corsHeaders } from './api/cors.js';
 import { FONTS } from './fonts/fonts.js';
 import { MASCOT_SVG } from './assets/mascot.js';
+import { OG_IMAGE_PNG_BASE64 } from './assets/og-image.js';
 import { AWARENESS_PAPER_HTML, AWARENESS_FIGURES } from './assets/awareness-paper.js';
 import { IN_VERSE_PAPER_HTML, IN_VERSE_FIGURES } from './assets/in-verse-paper.js';
 import { CHIANG_REPLY_PAPER_HTML, CHIANG_REPLY_FIGURES } from './assets/chiang-reply-paper.js';
@@ -57,6 +58,9 @@ function withFramableSecurityHeaders(headers) {
 // Bounded so a pathological ogDesc churn can't grow worker memory unbounded.
 const SPA_SHELL_CACHE = new Map();
 const SPA_SHELL_CACHE_MAX = 16;
+
+// Decode the pre-generated og:image PNG once per isolate (~32 KB).
+const OG_IMAGE_PNG = Uint8Array.from(atob(OG_IMAGE_PNG_BASE64), function (c) { return c.charCodeAt(0); });
 
 // FNV-1a over UTF-16 code units — sync and deterministic (crypto.subtle is
 // async). Combined with body length in the ETag; collision risk is acceptable
@@ -110,8 +114,22 @@ export default {
         return handleApiRequest(request, env, path, url);
       }
 
-      // OG image for social media previews (dynamic stats from KV)
+      // OG image for social media previews. Crawlers (X/Twitter, Facebook)
+      // do not render SVG og:images, so the .png route must serve a real
+      // PNG — this one is pre-generated (see src/assets/og-image.js). The
+      // dynamic-stats SVG stays available at /og-image.svg for in-app use.
       if (path === "/og-image.png") {
+        return new Response(OG_IMAGE_PNG, {
+          headers: withSecurityHeaders({
+            "Content-Type": "image/png",
+            "Cache-Control": "public, max-age=86400"
+          })
+        });
+      }
+
+      // Dynamic OG image source (stats from KV). Kept for in-app use and as
+      // the design template for regenerating the static PNG above.
+      if (path === "/og-image.svg") {
         var done = 0, open = 0;
         try {
           var state = await env.PHYSPROOF.get("current-state", "json");

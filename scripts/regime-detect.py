@@ -50,7 +50,12 @@ Outputs (stdout, when run without flags):
 
 With --json:
   A machine-readable `.regime.json` payload plus exit code:
-    0 = PROOF, 1 = HOUSEKEEPING, 2 = LAND
+    0 = PROOF, 1 = HOUSEKEEPING, 2 = LAND, 3 = regime_error
+  On regime_error (a .sorry-db that EXISTS but cannot be parsed — e.g. a
+  truncated concurrent write) the payload goes to stderr and stdout stays
+  EMPTY, so session-loop.sh's check_regime trips its existing empty-output
+  fail-closed stop instead of reading a confident-looking PROOF verdict.
+  A missing .sorry-db still defaults to PROOF (fresh-clone tolerance).
 
 With --loop-gate:
   Exits 0 in all classified regimes (PROOF, HOUSEKEEPING, LAND).
@@ -120,14 +125,24 @@ def _pillar_blocker_count(pillar: str) -> Optional[int]:
         return None
 
 
+class CorruptSorryDB(Exception):
+    """`.sorry-db` exists but cannot be parsed (e.g. truncated by a
+    concurrent writer). Distinct from the file simply being absent: a
+    corrupt db must produce the fail-closed `regime_error` verdict, not a
+    confident-looking default-PROOF classification."""
+
+
 def _load_sorry_db() -> Optional[dict]:
     p = PROJECT_DIR / ".sorry-db"
     if not p.exists():
         return None
     try:
-        return json.loads(p.read_text(encoding="utf-8", errors="replace"))
-    except Exception:
-        return None
+        data = json.loads(p.read_text(encoding="utf-8", errors="replace"))
+    except Exception as exc:
+        raise CorruptSorryDB(f".sorry-db unparseable: {exc}") from exc
+    if not isinstance(data, dict):
+        raise CorruptSorryDB(".sorry-db parsed but is not a JSON object")
+    return data
 
 
 def _classify_sorrys(db: dict) -> Dict[str, List[dict]]:
@@ -205,12 +220,26 @@ def _loop_consecutive_zero_commits() -> int:
 
 
 def detect() -> dict:
-    db = _load_sorry_db()
+    try:
+        db = _load_sorry_db()
+    except CorruptSorryDB as exc:
+        # Fail CLOSED: the documented regime_error loop-stop. A truncated
+        # .sorry-db must stop the autonomous loop, not silently classify
+        # PROOF with full confidence in garbage data.
+        return {
+            "regime": "regime_error",
+            "confidence": "high",
+            "reason": f"{exc} — fail-closed; rerun `make scan` and re-check",
+            "attackable": None,
+            "fatigued": None,
+            "permanent": None,
+            "housekeeping_signals": [],
+        }
     if not db:
         return {
             "regime": "PROOF",
             "confidence": "low",
-            "reason": ".sorry-db unavailable — defaulting to PROOF",
+            "reason": ".sorry-db missing — defaulting to PROOF",
             "attackable": None,
             "fatigued": None,
             "permanent": None,
@@ -291,7 +320,7 @@ def detect() -> dict:
     }
 
 
-REGIME_EXIT_CODE = {"PROOF": 0, "HOUSEKEEPING": 1, "LAND": 2}
+REGIME_EXIT_CODE = {"PROOF": 0, "HOUSEKEEPING": 1, "LAND": 2, "regime_error": 3}
 
 
 def format_capsule(data: dict) -> str:
@@ -339,7 +368,14 @@ def format_capsule(data: dict) -> str:
             lines.append(f"- {h}")
 
     lines.append("")
-    if r == "PROOF":
+    if r == "regime_error":
+        lines.append(
+            "**Action.** Fail-closed: the regime could not be classified "
+            "(.sorry-db is corrupt/unparseable). Rerun `make scan` and re-check "
+            "before trusting any regime verdict; do NOT continue the loop on "
+            "this iteration."
+        )
+    elif r == "PROOF":
         lines.append(
             "**Action.** Normal autonomous-loop behaviour: pick an attackable target, "
             "apply the Effort Protocol. Token spend on a target is governed by per-target "
@@ -389,17 +425,30 @@ def main() -> int:
 
     if args.loop_gate:
         # s397 charter: LAND no longer halts the loop. All three classified
-        # regimes return 0; only regime_error (caught upstream as "regime not
-        # in the known set") returns 1. The known regimes are PROOF /
-        # HOUSEKEEPING / LAND, all of which return 0 here.
-        return 0 if data["regime"] in ("PROOF", "HOUSEKEEPING", "LAND") else 1
+        # regimes return 0; only regime_error returns 1 (fail-closed) — a
+        # corrupt .sorry-db now genuinely reaches this branch instead of
+        # being silently classified PROOF.
+        if data["regime"] not in ("PROOF", "HOUSEKEEPING", "LAND"):
+            print(f"regime-detect: regime_error — {data.get('reason', '')}",
+                  file=sys.stderr)
+            return 1
+        return 0
 
     if args.json:
+        if data["regime"] == "regime_error":
+            # Empty stdout ON PURPOSE: session-loop.sh's check_regime treats
+            # empty --json output as the fail-closed regime_error stop. A
+            # payload on stdout would read as a classified verdict and let
+            # the loop continue on garbage data.
+            print(f"regime-detect: regime_error — {data.get('reason', '')}",
+                  file=sys.stderr)
+            print(json.dumps(data, indent=2), file=sys.stderr)
+            return REGIME_EXIT_CODE["regime_error"]
         print(json.dumps(data, indent=2))
     else:
         print(format_capsule(data))
 
-    return REGIME_EXIT_CODE.get(data["regime"], 0)
+    return REGIME_EXIT_CODE.get(data["regime"], 3)
 
 
 if __name__ == "__main__":

@@ -91,39 +91,30 @@ sorry, benchmarking the general 4D proof strategy.
 -/
 
 /- REFERENCES
+# Enrichment metadata audit (session 647): the previous auto-enrichment had
+# attached wrong scholarly metadata to several keys below (a lithium-ion
+# battery DOI on Hall Prop. 6.26, a Vafa-Witten/bioRxiv pair on Witten 1991,
+# an Oxford DNB DOI on Douglas & Kazakov, an infinitesimals survey on
+# "Elementary analysis"). Those url/doi/arxiv/abstract/cited_by fields were
+# stripped; only metadata verifiable against the dashboard header of this
+# file is retained. Re-enrichment must verify title/abstract similarity
+# against the PAPER key before accepting a DOI match.
 PAPER: Hall, Ch. 6; Knapp, Ch. IV
 
 PAPER: Hall, Prop. 6.26
-  url: https://doi.org/10.4050/jahs.11.2.11
-  doi: 10.4050/jahs.11.2.11
-  abstract: Electrolyte additives are a promising route to stable solution chemistries needed for improved and next-generation lithium-ion cells. Yet the underlying chemistry remains unknown for most additives and additive blends in use. This work presents po...
-  cited_by: 40
 
 PAPER: Hall, Ch. 6
 
 PAPER: Elementary analysis
-  url: https://doi.org/10.1016/c2013-0-01977-9
-  doi: 10.1016/c2013-0-01977-9
-  arxiv: 1703.00425v1
-  abstract: This is a survey of several approaches to the framework for working with infinitesimals and infinite numbers, originally developed by Abraham Robinson in the 1960s, and their constructive engagement with the Cantor-Dedekind postulate and the Inten...
-  cited_by: 1
-  open_access: https://doi.org/10.14321/realanalexch.42.2.0193
 
 PAPER: Witten (1991), Section 2; standard comparison test
-  url: https://doi.org/10.1101/692681
-  doi: 10.1101/692681
-  arxiv: 2004.14387v3
-  abstract: We derive a holomorphic anomaly equation for the Vafa-Witten partition function for twisted four-dimensional $\mathcal{N} =4$ super Yang-Mills theory on $\mathbb{CP}^{2}$ for the gauge group $SO(3)$ from the path integral of the effective theory o...
-  cited_by: 71
-  open_access: https://doi.org/10.21468/SciPostPhys.9.5.072
+  url: https://doi.org/10.1007/BF02100009
+  doi: 10.1007/BF02100009
+  "On quantum gauge theories in two dimensions, Commun. Math. Phys. 141 (1991)"
 
 PAPER: Elementary analysis; Mathlib Filter.Tendsto
-  url: https://doi.org/10.1007/978-3-540-87849-0_2
-  doi: 10.1007/978-3-540-87849-0_2
 
 PAPER: Douglas & Kazakov (1993); Gross & Matytsin (1995)
-  url: https://doi.org/10.1093/odnb/9780192683120.013.7891
-  doi: 10.1093/odnb/9780192683120.013.7891
 -/
 
 import Mathlib.Analysis.SpecialFunctions.Log.Basic

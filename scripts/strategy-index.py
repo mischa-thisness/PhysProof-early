@@ -27,6 +27,9 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _atomic_json import write_json  # noqa: E402
+
 
 INDEX_PATH = '.strategy-index.json'
 
@@ -444,8 +447,7 @@ def main():
     # Rebuild if requested or if index doesn't exist
     if args.rebuild or not os.path.exists(INDEX_PATH):
         index = build_index()
-        with open(INDEX_PATH, 'w') as f:
-            json.dump(index, f, indent=2)
+        write_json(INDEX_PATH, index, indent=2)
         if not args.summary and not args.json:
             s = index['stats']
             print(f"Rebuilt strategy index: {s['curated']} curated, "

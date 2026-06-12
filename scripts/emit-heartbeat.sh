@@ -190,8 +190,12 @@ TMP=$(mktemp "$NATURE.XXXXXX") || {
 }
 trap 'rm -f "$TMP"' EXIT
 
-if ! awk -v at="$INSERT_AT" -v block="$NEW_BLOCK" '
-    NR == at { print block }
+# Pass the block via the environment, NOT `awk -v` (audit 2026-06-10):
+# -v assignment values undergo awk escape processing, so a body quoting
+# `\n`, `\t`, LaTeX `\(...\)` or regex `\d` is silently rewritten before
+# it ever reaches heartbeats.md. ENVIRON[] performs no escape processing.
+if ! BLOCK="$NEW_BLOCK" awk -v at="$INSERT_AT" '
+    NR == at { print ENVIRON["BLOCK"] }
     { print }
 ' "$NATURE" > "$TMP"; then
     echo "emit-heartbeat: rewrite failed (disk full?) — $NATURE left untouched" >&2

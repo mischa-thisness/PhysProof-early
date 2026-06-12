@@ -2,6 +2,15 @@
 #
 # Usage: make help
 
+# Recipes run under bash with pipefail (audit 2026-06): many recipe lines
+# have the shape `cmd 2>&1 | tail -N | sed ...`; under the default /bin/sh
+# the line's exit status was the last pipe stage's (always 0), so a crashed
+# generator or a Linter.lean compile error scrolled past without failing
+# the target. With pipefail the first failing stage's exit code propagates.
+# Deliberately advisory lines keep their explicit `|| true`.
+SHELL := /bin/bash
+.SHELLFLAGS := -o pipefail -c
+
 .PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic doc-freshness paradigm-data knowledge query-history reclassify strategies metrics loop loop-start loop-end compliance freshness analytics analytics-audit journal-quality journal-lint retro knowledge-query auto-calibrate axiom-matrix conditional-form
 # Aliases (backward compat)
 .PHONY: sorry-list sorry-ready scan-references narratives papers diagrams vacuous-update audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable monitor validate-statements mathlib-gaps nolint-audit triage sketches priority obligations axiom-debt prove watch benchmark module-graph module-graph-md orphan-check build-queue papers-coverage papers-render-check papers-audit
@@ -17,6 +26,11 @@
 .PHONY: check-bounds
 # Audit 2026-06-10 wiring: test umbrella + gate self-tests + hooks installer
 .PHONY: test test-paradigm-data test-bound-widening honesty-self-test install-hooks
+# Audit 2026-06: recipe-only targets that were missing from .PHONY. A root
+# `research/` directory (hyperresearch tooling) made `make research` a silent
+# "up to date" no-op; the rest are latent versions of the same bug. Every new
+# recipe-only target must join a .PHONY line.
+.PHONY: research research-stats archive briefing-doctor crash-log-rotate daemons-list daemons-restart daemons-status daemons-stop doc-stale doc-state heartbeat orphans push register-axiom-discharge stratification sync-nature trust-weighted witness-depth
 
 help:
 	@echo "PhysProof Commands"
@@ -259,15 +273,21 @@ superend:
 parallel:
 	@bash scripts/start-parallel-session.sh $(or $(AGENTS),12)
 
+# Stages ONLY the named paths and prints the staged stat before committing.
+# (Audit 2026-06: the previous `git diff --name-only | xargs git add` sweep
+# staged every modified file repo-wide — the exact concurrent-committer
+# hazard of s575, where a shared index swept a 17-file deletion into an
+# unrelated commit. See memory: project_concurrent_committer_main.)
 quick:
 	@echo "Quick session: build → scan → commit"
 	@bash scripts/lake-build.sh
 	@bash scripts/sorry-scan.sh 2>/dev/null
 	@python3 -c "import json; s=json.load(open('.sorry-db')).get('stats',{}); print(f\"  Sorrys: {s.get('total',0)} open, {s.get('done',0)} done\")"
 	@git add PhysProof/ .sorry-db JOURNAL/ 2>/dev/null || true
-	@git diff --name-only | xargs -r git add 2>/dev/null || true
+	@git diff --cached --stat | sed 's/^/  /' || true
 	@git commit -m "$(or $(MSG),quick session update)" 2>/dev/null && echo "  Committed" || echo "  (nothing to commit)"
-	@git push origin main 2>/dev/null && echo "  Pushed" || echo "  (push failed)"
+	@git push origin main 2>/dev/null && echo "  Pushed (origin)" || echo "  (origin push failed)"
+	@git push sourcehut main 2>/dev/null && echo "  Pushed (sourcehut)" || echo "  (sourcehut push failed)"
 
 status:
 	@bash scripts/status.sh
@@ -363,8 +383,13 @@ else
 	@python3 scripts/detect-vacuous.py || true
 endif
 
+# Compiles the custom linter (a gate: a Linter.lean compile error must fail
+# the integrity suite — pipefail at the top of this Makefile makes the lean
+# exit code survive the `| tail -3`). Serialized against concurrent builds
+# via the same lockfile scripts/lake-build.sh uses (sessions 187/251/253
+# stampede); on a 600s lock timeout flock exits nonzero = loud failure.
 lint:
-	@lake env lean PhysProof/Linter.lean 2>&1 | tail -3
+	@flock -w 600 .lake-build.lock lake env lean PhysProof/Linter.lean 2>&1 | tail -3
 	@bash scripts/run-lint.sh
 
 # Individual checks (usable standalone, not in help)

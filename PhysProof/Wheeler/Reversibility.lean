@@ -53,8 +53,10 @@ We then **reuse** the project's genuinely-proved reversible gates:
 
 Clock and (a)synchrony are captured structurally:
 
-* metaphor 22 (synchronous clock) is `parallelRun` from `Architecture.lean` (every
-  cell updated at one tick);
+* metaphor 22 (synchronous clock) is carried by `parallelRun` from
+  `Architecture.lean` (every cell updated at one tick); the lockstep *claim* is
+  the theorem `parallelRun_iterate`, which the catalogue cites as this
+  metaphor's `reuseCited` anchor (a def alone would only be `structuralOnly`);
 * metaphor 35 (asynchronous) is `asyncStep`, updating exactly one node per tick,
   with the genuine lemma `asyncStep_eq_of_ne` (the other nodes are untouched);
 * metaphor 36 (statistical/indeterministic) is the transition *relation*

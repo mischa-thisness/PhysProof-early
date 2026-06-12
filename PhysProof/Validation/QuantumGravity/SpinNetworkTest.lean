@@ -27,6 +27,7 @@ contagion: 0
   unit: "dimensionless"
   theory_bound: "[1, 1]"
   theory_bound_name: "Minimum nonzero spin is spin-1/2 (j=1 in twice-spin)"
+  witness_level: definitional
   pass: true
   reference: "Rovelli & Smolin, Phys. Rev. D 52, 5743 (1995); Ashtekar-Lewandowski (1997)"
   doi: "10.1103/PhysRevD.52.5743"

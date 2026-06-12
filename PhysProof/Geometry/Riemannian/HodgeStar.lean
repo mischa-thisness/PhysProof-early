@@ -53,7 +53,9 @@ minima of the Yang-Mills action in each topological sector.
 
 * `PhysProof.hodgeStar` -- the Hodge star operator on exterior powers
 * `PhysProof.hodgeStar_hodgeStar` -- **omega = (-1)^{k(n-k)} omega on k-forms
-* `PhysProof.codifferential` -- delta = (-1)^k * d *, the formal adjoint of d
+* `PhysProof.codifferential` -- the unsigned composition * . d . * (the true
+  formal adjoint delta = (-1)^{nk+n+1} * d * needs a grade-dependent sign
+  this def omits; see its docstring)
 
 ## Physics context
 
@@ -121,9 +123,11 @@ decomposition of the triangle number n(n-1)/2. The file specializes this to the
 physically critical case: in four dimensions on 2-forms, (-1)^{2·2} = 1, so ⋆² = id,
 yielding the self-dual/anti-self-dual decomposition that underlies instantons -- the
 topological field configurations that dominate the quantum vacuum of QCD and explain
-phenomena like the resolution of the U(1) problem. A codifferential δ = ⋆ ∘ d ∘ ⋆ is also
-defined, following Warner (Chapter 6), as the composition needed to formulate the
-dynamical Yang-Mills equation D_A⋆F = 0. All six declarations pass assert_no_sorry guards
+phenomena like the resolution of the U(1) problem. A codifferential is also defined as
+the unsigned composition ⋆ ∘ d ∘ ⋆ -- the shape needed to formulate the dynamical
+Yang-Mills equation D_A⋆F = 0, but still missing the grade-dependent sign
+(-1)^{nk+n+1} that would make it the formal L² adjoint of d (Warner, Chapter 6); its
+docstring states this limitation explicitly. All six declarations pass assert_no_sorry guards
 with zero open sorries, making this module fully proved and ready to support the
 downstream Yang-Mills action formalization.
 -/
@@ -359,24 +363,35 @@ theorem hodgeStar_squared_2forms_4d (V : Type*)
     show (-1 : ℝ) ^ 4 = 1 from by norm_num, one_smul] at h
   exact h
 
-/-- The codifferential d = (-1)^{nk+n+1} * d *, the formal adjoint of the
-exterior derivative d with respect to the L2 inner product on differential forms.
+/-- The codifferential **up to a grade-dependent sign**: this def is the
+unsigned composition * . d . * (Hodge star, then d, then Hodge star).
 
-For a k-form w on an oriented Riemannian n-manifold, the codifferential is:
-  dw = (-1)^{nk+n+1} * d * w
+**What this def is NOT (yet).** The true codifferential on a k-form w of an
+oriented Riemannian n-manifold carries a grade-dependent sign:
+  delta w = (-1)^{nk+n+1} * d * w
+and that sign is exactly what makes delta the formal L2 adjoint of d
+(int_M <delta a, b> dvol = int_M <a, d b> dvol for compactly supported a, b).
+Because this def omits the sign, the L2 adjointness identity FAILS for it
+wherever that sign is -1: in even dimension n (including n = 4, the
+Yang-Mills case) the sign is -1 on EVERY grade, so there this def equals
+-delta, never delta. Sign-sensitive formulas (the Hodge-de Rham Laplacian
+decomposition, delta = -div on 0-forms) fail with it likewise; only
+sign-insensitive facts (delta^2 = 0, the harmonic kernel ker d cap ker delta)
+survive the missing sign. Do not cite this def as the L2 adjoint.
 
-The sign convention ensures that d is the formal L2 adjoint of d:
-  int_M <da, b> dvol = int_M <a, db> dvol
+TODO: implement the sign (-1)^{nk+n+1} via projection onto each graded
+component of the exterior algebra; then the properties below become
+statements about this def rather than about its signed correction.
 
-for compactly supported forms a, b. Key properties:
-- d^2 = 0 (since d^2 = 0)
-- The Hodge-de Rham Laplacian is Delta = dd + dd
-- Harmonic forms satisfy dw = 0 and dw = 0 simultaneously
-- On 0-forms (functions), d is (minus) the divergence
+Key properties of the (properly signed) codifferential delta:
+- delta^2 = 0 (since d^2 = 0)
+- The Hodge-de Rham Laplacian is Delta = d delta + delta d
+- Harmonic forms satisfy d w = 0 and delta w = 0 simultaneously
+- On 0-forms (functions), delta is (minus) the divergence
 
 In Yang-Mills theory, the codifferential appears in the Yang-Mills equation:
-the dynamical equation D_A *F_A = 0 can be rewritten as d_A F_A = J
-(with source J = 0 for pure gauge theory), where d_A is the gauge-covariant
+the dynamical equation D_A *F_A = 0 can be rewritten as delta_A F_A = J
+(with source J = 0 for pure gauge theory), where delta_A is the gauge-covariant
 codifferential.
 
 Reference: Warner, Foundations of Differentiable Manifolds and Lie Groups, Ch. 6;
@@ -387,14 +402,15 @@ noncomputable def codifferential (n : ℕ) (V : Type*) [NormedAddCommGroup V]
     (vol : ExteriorAlgebra ℝ V)
     (d : ExteriorAlgebra ℝ V →ₗ[ℝ] ExteriorAlgebra ℝ V) :
     ExteriorAlgebra ℝ V →ₗ[ℝ] ExteriorAlgebra ℝ V :=
-  -- The codifferential is delta = (-1)^{nk+n+1} * d *. The grade-dependent sign
-  -- (-1)^{nk+n+1} ensures delta is the formal L2 adjoint of d. Since the Hodge star
-  -- * already encodes the metric and orientation, the sign is absorbed into the
-  -- double application ** = (-1)^{k(n-k)} on k-forms. We define the codifferential
-  -- as the composition * . d . *, which is correct up to a grade-dependent sign
-  -- that would require projection onto each graded component to implement properly.
-  -- The sign convention used here matches Nakahara (7.175) for even-dimensional manifolds
-  -- when restricted to forms of appropriate degree.
+  -- The true codifferential is delta = (-1)^{nk+n+1} * d *; the grade-dependent
+  -- sign (-1)^{nk+n+1} is what makes delta the formal L2 adjoint of d. We define
+  -- only the unsigned composition * . d . *, which agrees with delta up to that
+  -- grade-dependent sign; implementing the sign would require projection onto
+  -- each graded component of the exterior algebra (see the docstring TODO).
+  -- Sign bookkeeping (Nakahara 7.175): in odd dimension n the sign is (-1)^k,
+  -- so this composition equals delta on even-degree forms there; in even
+  -- dimension n (including n = 4) the sign is -1 on every grade, so this
+  -- composition equals -delta and never delta itself.
   -- REFERENCE: Nakahara, Geometry, Topology and Physics, Section 7.9
   (hodgeStar n V hdim vol).comp (d.comp (hodgeStar n V hdim vol))
 

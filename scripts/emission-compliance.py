@@ -41,6 +41,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 from datetime import datetime
 from pathlib import Path
 
@@ -231,7 +232,13 @@ def parse_session_events(activity_path, session_idx=None):
             'events': current_events,
         })
 
-    if session_idx is None or session_idx == -1:
+    if session_idx is None:
+        # Default: only the last (current) session, per the docstring —
+        # the code used to return ALL sessions here, so a caller trusting
+        # the documented contract would silently aggregate the entire
+        # activity.log history into one report.
+        return sessions[-1:]
+    elif session_idx == -1:
         return sessions
     elif session_idx < 0:
         idx = len(sessions) + session_idx
@@ -379,19 +386,40 @@ def compute_compliance(events):
 
 
 def load_compliance_db():
-    """Load historical compliance data."""
+    """Load historical compliance data.
+
+    A corrupt DB is backed up (.emission-compliance.json.corrupt) and
+    loudly reported instead of being silently reset — the next
+    record_session would otherwise write the empty structure over up to
+    50 sessions of compliance history.
+    """
     if COMPLIANCE_DB.is_file():
         try:
             return json.loads(COMPLIANCE_DB.read_text())
-        except Exception:
-            pass
+        except Exception as exc:
+            backup = COMPLIANCE_DB.with_name(COMPLIANCE_DB.name + '.corrupt')
+            try:
+                os.replace(COMPLIANCE_DB, backup)
+                print(f"  WARNING: {COMPLIANCE_DB.name} is corrupt ({exc}); "
+                      f"backed up to {backup.name}, reinitializing",
+                      file=sys.stderr)
+            except OSError as backup_exc:
+                print(f"  WARNING: {COMPLIANCE_DB.name} is corrupt ({exc}) "
+                      f"and could not be backed up ({backup_exc})",
+                      file=sys.stderr)
     return {'sessions': [], 'updated': None}
 
 
 def save_compliance_db(db):
-    """Save compliance data."""
+    """Save compliance data atomically (tmp + os.replace) — an interrupt
+    mid-write must not leave a truncated/corrupt DB."""
     db['updated'] = datetime.now().isoformat()
-    COMPLIANCE_DB.write_text(json.dumps(db, indent=2))
+    with tempfile.NamedTemporaryFile('w', dir=str(PROJECT_ROOT),
+                                     suffix='.emission-compliance.tmp',
+                                     delete=False) as tmp:
+        tmp.write(json.dumps(db, indent=2))
+        tmp_path = tmp.name
+    os.replace(tmp_path, COMPLIANCE_DB)
 
 
 def record_session(compliance, session_num=None):

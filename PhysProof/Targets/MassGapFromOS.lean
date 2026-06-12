@@ -7,7 +7,7 @@ blocks: ym_mass_gap
 blockedBy:
 desc: Euclidean approach to the mass gap via Osterwalder-Schrader reconstruction
 relevance: Alternative strategy: construct the Euclidean (imaginary time) theory, verify OS axioms including reflection positivity, then reconstruct the Minkowski QFT via the OS reconstruction theorem.
-diffRationale: Hard. 2 sorrys remain (ym_exponential_decay, os_reconstruction_with_mass_gap — both millennium-adjacent). The former ym_os_nontrivial sorry was a statement bug (claimed ALL Wightman theories are nontrivial) and has been folded into os_reconstruction_with_mass_gap. ymOSTheory is SORRY-FREE with all 6 OS axiom fields proved for the trivial vacuum Schwinger function. ym_euclidean_covariance and ym_cluster_decomposition also proved.
+diffRationale: Hard. 0 open sorrys — but read the closures precisely: ym_exponential_decay is proved only for the trivial vacuum (S_n ≡ 0 for n ≥ 1, so |S_2| = 0 satisfies any decay bound; the physically meaningful decay needs the genuine YM measure), and os_reconstruction_with_mass_gap is conditional-form (the reconstructed Wightman theory and gap are hypotheses); its _unconditional companion discharges against the Mathlib-debt axiom os_reconstruction_with_mass_gap_and_nontriviality_axiom. The former ym_os_nontrivial sorry was a statement bug (claimed ALL Wightman theories are nontrivial) and has been folded into os_reconstruction_with_mass_gap. ymOSTheory is SORRY-FREE with all 6 OS axiom fields proved for the trivial vacuum Schwinger function. ym_euclidean_covariance and ym_cluster_decomposition also proved.
 integrity: 25
 findings: 0
 contagion: 0
@@ -87,8 +87,14 @@ S_2(x,y) <= C exp(-Delta |x_0 - y_0|) for some Delta > 0, then reconstruct the
 Minkowski QFT via the OS reconstruction theorem. The exponential decay rate becomes
 the mass gap. This is the second main attack strategy for the Millennium Prize,
 complementing the lattice approach. The ymOSTheory structure is sorry-free with all
-6 OS axiom fields proved for the trivial vacuum Schwinger function; the key open
-sorry is ym_exponential_decay, which is millennium-adjacent.
+6 OS axiom fields proved for the trivial vacuum Schwinger function. The file now has
+zero open sorrys, and that closure is honest only when read precisely: the exponential
+decay theorem ym_exponential_decay holds vacuously for the trivial vacuum (S_2 is
+identically zero, so any decay constant works), and os_reconstruction_with_mass_gap is
+conditional-form (the reconstructed Wightman theory and its gap enter as hypotheses),
+with its _unconditional companion discharged against the OS-reconstruction Mathlib-debt
+axiom. The millennium-adjacent content -- genuine YM Schwinger functions with genuine
+exponential decay -- remains open.
 -/
 
 /- REFERENCES

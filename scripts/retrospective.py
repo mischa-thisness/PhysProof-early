@@ -29,6 +29,9 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 RETRO_DB = PROJECT_ROOT / ".retrospective.json"
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _atomic_json import write_json  # noqa: E402
 SORRY_DB = PROJECT_ROOT / ".sorry-db"
 BRIEFING = PROJECT_ROOT / ".session-briefing.md"
 COMPLIANCE_DB = PROJECT_ROOT / ".emission-compliance.json"
@@ -56,7 +59,7 @@ def load_retro_db():
 
 def save_retro_db(db):
     db['updated'] = datetime.now().isoformat()
-    RETRO_DB.write_text(json.dumps(db, indent=2))
+    write_json(RETRO_DB, db, indent=2)
 
 
 def extract_briefing_targets(briefing_path):

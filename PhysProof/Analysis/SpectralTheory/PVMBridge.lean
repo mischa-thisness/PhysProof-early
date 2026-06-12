@@ -8,7 +8,7 @@ blockedBy: spectral_measure
 milestone: true
 desc: Bridge between Mathlib CFC and projection-valued measures for the unbounded spectral theorem
 relevance: Mathlib has CFC for C*-algebras but NOT projection-valued measures. This builds PVMs directly and shows CFC-compatible bounded operators admit a PVM, creating the base case for the unbounded spectral theorem via bounded transform.
-diffRationale: 3 sorrys (spectralPVM, bounded_spectral_theorem, boundedTransform). 500-1500 lines estimated. Must build PVM infrastructure from scratch (no Mathlib support), then connect to CFC. PR #36520 (compact self-adjoint spectral theorem) opened March 2026 may help.
+diffRationale: Spectral-PVM existence carried by the in-house axiom spectralPVM_exists_axiom (Mathlib-debt; statement corrected s647 — the pre-647 scalarMeasure-univ form was inconsistent, asserting T = I for every bounded self-adjoint T). boundedTransform pipeline fully proved. Retiring the axiom means building the PVM-from-CFC construction (Riesz-Markov), 500-1500 lines estimated. PR #36520 (compact self-adjoint spectral theorem) opened March 2026 may help.
 ref: Reed & Simon Vol. I, Ch. VII
 url: https://en.wikipedia.org/wiki/Projection-valued_measure
 links:
@@ -143,10 +143,15 @@ self-adjoint using a density argument threading through commutativity of the squ
 with T on its domain. In quantum field theory, this machinery is what lets physicists
 write the Hamiltonian as H = integral of lambda dE(lambda) and define the mass gap as the
 infimum of positive spectrum -- the central object in the Yang-Mills Millennium Prize
-problem. Of the file's 57 declarations with regression guards, 55 are fully proved
-(sorry-free and compiler-verified), with the two remaining sorries at the construction of
-the spectral PVM itself and the integration identity T = integral lambda dE(lambda);
-these require bridging Mathlib's CFC to Borel measures via Riesz-Markov-Kakutani, a very
+problem. Of the file's declarations with regression guards, all but the spectral-PVM
+existence cluster are fully proved (sorry-free and compiler-verified). The existence of
+the spectral PVM and the integration identity T = integral lambda dE(lambda) are carried
+by a single in-house axiom (spectralPVM_exists_axiom, Mathlib-debt) whose statement was
+corrected in session 647: the session 239-646 form (scalarMeasure of univ) collapsed via
+E(R) = I to the false claim T = I, making the axiom logically inconsistent (session 646
+source audit, critical finding). The corrected axiom states the genuine representation --
+the dyadic spectral Riemann sums of the identity converge strongly to T. Discharging it
+requires bridging Mathlib's CFC to Borel measures via Riesz-Markov-Kakutani, a very
 hard but self-contained gap that does not block the downstream bounded transform pipeline.
 -/
 
@@ -338,15 +343,42 @@ theorem cfcApply_spectrum [Nontrivial H]
 
 end BoundedSelfAdjoint
 
-/-- **Mathlib debt axiom (session 239):** Spectral PVM existence for bounded
-    self-adjoint operators.
+/-- **Mathlib debt axiom (session 239; statement corrected session 647):**
+    Spectral PVM existence for bounded self-adjoint operators.
 
     **Mathematical content.** For every bounded self-adjoint operator `T` on
     a complex Hilbert space, there exists a projection-valued measure `E`
-    on ℝ such that the scalar measure identity
-    `⟨x, T y⟩ = ⟨x, E(ℝ) y⟩` holds for all `x, y ∈ H`. This is the
-    existence half of the bounded spectral theorem (Reed-Simon Vol I,
-    Thm VII.2).
+    on ℝ representing `T` as the spectral integral `T = ∫ λ dE(λ)`: the
+    dyadic Riemann-Stieltjes sums
+    `(E.stepApprox (fun t => (t : ℂ)) n) x = Σ_k λ_k • E([λ_k, λ_k + 2⁻ⁿ)) x`
+    converge to `T x` for every `x ∈ H`. This is the existence half of the
+    bounded spectral theorem (Reed-Simon Vol I, Thm VII.7-VII.8,
+    projection-valued-measure form), stated in the strong Riemann-sum
+    form on which the file family's integral notion is built
+    (`stepApprox` in SpectralMeasure.lean, `integralBounded` in
+    PVMIntegration.lean).
+
+    **Statement history (honesty-critical).** From session 239 to session
+    646 this axiom was stated as `⟨x, T y⟩ = E.scalarMeasure x y Set.univ`.
+    Since every PVM satisfies `proj_univ : E(univ) = I`, that right-hand
+    side equals `⟨x, y⟩` for ANY `E`, so the old statement asserted
+    `T = I` for every bounded self-adjoint `T` — false for `T ≠ I`, and
+    instantiating `H := ℂ`, `T := 0` made `False` derivable. The session
+    646 source audit flagged the axiom as logically inconsistent; session
+    647 restated it as the genuine spectral representation above. The
+    intended content (`T = ∫ λ dE(λ)`) was always what the docstring
+    claimed; only the formal statement was wrong.
+
+    **Witness uniqueness (remark, not formalized).** The convergence
+    property pins `E` down: each partial sum is a finite combination of
+    `E`-projections (which pairwise commute by `proj_inter`), so the
+    strong limit `T` commutes with every `E(S)`; on the exhausting
+    reducing subspaces `ran E([-m, m))` the sums converge to the
+    compactly supported spectral integral, whose moments are the powers
+    of the restricted `T`, and Stone-Weierstrass uniqueness applies.
+    Hence `spectralPVM` (the `Exists.choose` witness below) denotes
+    *the* spectral measure of `T` — which is what the downstream
+    consumer `constructSpectralPVM` (SpectralTheorem.lean) relies on.
 
     **Mathlib gap.** Mathlib v4.30 has the continuous functional calculus
     for self-adjoint elements of C*-algebras
@@ -356,56 +388,64 @@ end BoundedSelfAdjoint
     arbitrary bounded self-adjoint operators. Constructing the PVM
     either via Riesz-Markov (dualising `f ↦ ⟨x, f(T)y⟩` for continuous
     f) or directly via spectral projections is a 500+ line formalization
-    effort that would land squarely in Mathlib's
-    `Analysis.InnerProductSpace.Spectrum` hierarchy.
-
-    **Why axiom.** Spectral-theorem existence is a cornerstone theorem
-    of functional analysis (Hilbert, von Neumann). Axiomatizing it here
-    unblocks downstream unbounded spectral theory
-    (`Unbounded.spectralTheorem`, `Stone's theorem`,
-    `functional calculus`) without requiring the entire PVM
-    construction.
+    effort — charter build-queue work per
+    docs/YANG-MILLS-CONSTRUCTION.md.
 
     **References.**
-    * Reed & Simon Vol. I, Thm VII.2 (spectral theorem, bounded form).
+    * Reed & Simon Vol. I, Thm VII.7-VII.8 (spectral theorem, PVM form).
     * Birman & Solomyak, *Spectral Theory of Self-Adjoint Operators*,
       Ch. 5.
     * Kato, *Perturbation Theory for Linear Operators*, V.3. -/
 private axiom spectralPVM_exists_axiom (T : BoundedSelfAdjoint H) :
     ∃ (E : ProjectionValuedMeasure H),
-      ∀ (x y : H), @inner ℂ H _ x (T.toClm y) =
-        E.scalarMeasure x y (Set.univ)
+      ∀ (x : H), Filter.Tendsto
+        (fun n : ℕ => (E.stepApprox (fun t : ℝ => (t : ℂ)) n) x)
+        Filter.atTop (nhds (T.toClm x))
 
 /-- Existence of the spectral PVM for a bounded self-adjoint operator.
 
-    Given a bounded self-adjoint T, there exists a PVM E on ℝ such that
-    ⟨x, Ty⟩ = ⟨x, E(ℝ) y⟩ (the scalar measure identity).
+    Given a bounded self-adjoint T, there exists a PVM E on ℝ whose
+    dyadic spectral Riemann sums of the identity function converge
+    strongly to T — i.e. `T = ∫ λ dE(λ)`.
 
-    Discharged in session 239 via `spectralPVM_exists_axiom`
-    (Mathlib-debt; see that axiom for the 500-line construction outline
-    and Mathlib-gap analysis). -/
+    Carried by `spectralPVM_exists_axiom` (Mathlib-debt; see that axiom
+    for the construction outline, the session 647 statement correction,
+    and the Mathlib-gap analysis). -/
 private theorem spectralPVM_exists (T : BoundedSelfAdjoint H) :
     ∃ (E : ProjectionValuedMeasure H),
-      ∀ (x y : H), @inner ℂ H _ x (T.toClm y) =
-        E.scalarMeasure x y (Set.univ) :=
+      ∀ (x : H), Filter.Tendsto
+        (fun n : ℕ => (E.stepApprox (fun t : ℝ => (t : ℂ)) n) x)
+        Filter.atTop (nhds (T.toClm x)) :=
   spectralPVM_exists_axiom T
 
 /-- The spectral PVM for a bounded self-adjoint operator.
     Defined via `Exists.choose` from `spectralPVM_exists`.
-    The existence content lives in the (Prop-valued, since-proved)
+    The existence content lives in the Prop-valued, axiom-backed
     existence theorem, not in the definition body — the placement
     originally chosen to keep the then-open sorry contagion-free. -/
 noncomputable def spectralPVM (T : BoundedSelfAdjoint H) :
     ProjectionValuedMeasure H :=
   (spectralPVM_exists T).choose
 
-/-- The bounded spectral theorem: T = ∫ λ dE(λ).
-    For bounded self-adjoint T, the spectral PVM satisfies
-    ⟨x, Ty⟩ = ∫ λ d⟨x, E(λ)y⟩ for all x, y ∈ H.
-    Proof: immediate from `spectralPVM_exists.choose_spec`. -/
+/-- The bounded spectral theorem: `T = ∫ λ dE(λ)`.
+    For bounded self-adjoint T, the spectral PVM satisfies: for every
+    `x ∈ H`, the dyadic Riemann-Stieltjes sums
+    `Σ_k λ_k • E([λ_k, λ_k + 2⁻ⁿ)) x` converge to `T x`. The weak form
+    `⟨x, T y⟩ = ∫ λ d⟨x, E(λ)y⟩` follows by continuity of the inner
+    product.
+
+    Statement corrected in session 647: the session 239-646 form equated
+    `⟨x, Ty⟩` with `(spectralPVM T).scalarMeasure x y Set.univ`, which
+    `proj_univ` collapses to `⟨x, y⟩` — i.e. it asserted `T = I`, false
+    for `T ≠ I` (inherited from the then-inconsistent
+    `spectralPVM_exists_axiom`; see that axiom's docstring).
+
+    Proof: immediate from `spectralPVM_exists.choose_spec`. The statement
+    is axiom-backed Mathlib-debt, not an in-house proof. -/
 theorem bounded_spectral_theorem (T : BoundedSelfAdjoint H) :
-    ∀ (x y : H), @inner ℂ H _ x (T.toClm y) =
-      (spectralPVM T).scalarMeasure x y (Set.univ) :=
+    ∀ (x : H), Filter.Tendsto
+      (fun n : ℕ => ((spectralPVM T).stepApprox (fun t : ℝ => (t : ℂ)) n) x)
+      Filter.atTop (nhds (T.toClm x)) :=
   (spectralPVM_exists T).choose_spec
 
 /-- For a self-adjoint unbounded operator T, the imaginary unit i is in the
@@ -1864,7 +1904,10 @@ assert_no_sorry boundedTransformClm_isSelfAdjoint
 assert_no_sorry boundedTransform
 assert_no_sorry resolventAtNegI_left_inverse
 assert_no_sorry T_resolventAtNegI_eq
--- assert_no_sorry bounded_spectral_theorem -- skip: transitive sorry via spectralPVM_exists
+-- s647: guard enabled — bounded_spectral_theorem has been axiom-backed (not
+-- sorry-backed) since s239; the old "transitive sorry" skip reason was stale.
+-- Same dependency footprint as the guarded spectralPVM_exists below.
+assert_no_sorry bounded_spectral_theorem
 assert_no_sorry spectralPVM_exists
 end PhysProof
 -- ============================================================

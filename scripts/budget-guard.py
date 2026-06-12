@@ -250,6 +250,18 @@ def main(argv: list[str]) -> int:
     if "--check-pause" in argv:
         # exit 0 if work allowed; 1 if pause needed. Staleness is a warning,
         # not a pause trigger (stale ≠ exhausted) — surface it on stderr.
+        if report["state"] == "unknown":
+            # No limits data at all (daemon never started / fresh or unreadable
+            # log). The gate is running BLIND — classify_state's documented
+            # "treat as ok but emit warning" contract requires this to be
+            # visible in the loop log, not silent.
+            print(
+                "WARN: budget gate is BLIND — no `limits` event found in "
+                "activity.log (emit-sysmetrics daemon dead or never started?); "
+                "allowing work, but refresh with `scripts/emit.sh --stats` or "
+                "restart the daemon.",
+                file=sys.stderr,
+            )
         if stale:
             print(f"WARN: {report['recommendation']}", file=sys.stderr)
         if report["state"] in ("window_wait", "critical"):

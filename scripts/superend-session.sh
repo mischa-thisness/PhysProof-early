@@ -1074,3 +1074,11 @@ fi
 printf "║  %-60s║\n" "$SUMMARY"
 printf "║  %-60s║\n" "Phases: $PASS_COUNT pass, $WARN_COUNT warn, $FAIL_COUNT fail, $SKIP_COUNT skip"
 echo "╚══════════════════════════════════════════════════════════════╝"
+
+# Fail-closed exit (audit 2026-06-10): a failed Phase 0 build gate (all
+# phases skipped) or any FAIL phase previously fell through to the final
+# echo and reported exit 0 to `make superend` / automation. Mirror
+# end-session.sh's PHASE_FAILURES exit so failure is visible to callers.
+if [ "$SKIP_REMAINING" = true ] || [ "$FAIL_COUNT" -gt 0 ]; then
+    exit 1
+fi

@@ -3311,10 +3311,24 @@ assert_no_sorry so3_trace_givens12
 assert_no_sorry so3_pi_rotations_conjugate
 assert_no_sorry so3_conjugate_to_givens12
 assert_no_sorry so3_iterate_to_pi_rotation
--- assert_no_sorry SU2_is_compact_simple  -- skip: transitive sorry via sun_simple / su2_simple chain (psu_simple, son_simple sorry'd)
--- assert_no_sorry SU3_is_compact_simple  -- skip: transitive sorry via sun_simple (psu_simple sorry'd)
--- assert_no_sorry sun_simple  -- depends on sun_center_finite (sorry'd)
--- assert_no_sorry sun_center_finite  -- still sorry'd (van Dantzig topology argument)
+-- Session 647 audit: the four guards below were previously disabled with
+-- comments claiming psu_simple / son_simple / sun_center_finite were
+-- "sorry'd". That was stale: this file contains zero sorrys.
+-- sun_center_finite is fully proved (injection into the finite center of
+-- SL(n,ℂ) via Mathlib's center_equiv_rootsOfUnity'); psu_simple and
+-- son_simple are discharged against the NAMED axioms psu_simple_axiom /
+-- son_simple_axiom (visible in #print axioms — assert_no_sorry rejects only
+-- sorryAx, so named-axiom dependencies pass, as the psu_simple / son_simple
+-- guards below have always demonstrated). Honest-count bucket: the
+-- mathematical content for n = 2 (su2_simple, via the SO(3) double cover)
+-- is genuine, but SU2/SU3_is_compact_simple go through the general
+-- instCompactSimpleLieGroupSU, whose proof term contains the n ≥ 3 branch,
+-- so psu_simple_axiom sits in their axiom closure — axiom-discharged, not
+-- open-sorry.
+assert_no_sorry SU2_is_compact_simple
+assert_no_sorry SU3_is_compact_simple
+assert_no_sorry sun_simple
+assert_no_sorry sun_center_finite
 assert_no_sorry psu_simple
 assert_no_sorry son_simple
 end PhysProof

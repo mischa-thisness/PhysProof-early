@@ -960,8 +960,12 @@ end PhysProof
 namespace PhysProof
 assert_no_sorry scanBody_inputBuf_ext
 assert_no_sorry scanBody_stateEq
--- assert_no_sorry bitmap_nonzero_any_tail
--- skip: transitive sorry via bitmap_nonzero_tail_eq_canonical (circular dep, session 188)
+-- NOTE (2026-06-12 audit): bitmap_nonzero_any_tail guard re-enabled. Its
+-- skip justification ("transitive sorry via bitmap_nonzero_tail_eq_canonical",
+-- session 188) was contradicted by the active guard on
+-- bitmap_nonzero_tail_eq_canonical immediately below, which already passes —
+-- the transitive sorry is long gone.
+assert_no_sorry bitmap_nonzero_any_tail
 assert_no_sorry bitmapScanLoop_postState
 assert_no_sorry bitmap_nonzero_tail_eq_canonical
 end PhysProof

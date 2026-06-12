@@ -48,7 +48,13 @@ Symmetries of the action functional correspond to conserved quantities
 
 ## Sorry status
 
-All proofs are `sorry`-filled stubs.
+Fully proved — no `sorry` anywhere in this file. Five declarations
+(`NoetherCharge`, `noether_conservation`,
+`time_translation_implies_energy_conservation`,
+`translation_symmetry_implies_momentum_conservation`,
+`rotation_symmetry_implies_angular_momentum_conservation`) are locked by
+`assert_no_sorry` regression guards at the end of the file. (Header
+corrected in the s647 audit; it had gone stale after the proofs landed.)
 
 ## Connection to Yang-Mills
 
@@ -697,7 +703,7 @@ theorem time_translation_implies_energy_conservation
   -- Step 3: Apply the algebraic core.
   -- The cancellation dE/dt = (ṗ − ∂L/∂q)·q̇ = 0 is fully proven in
   -- `energy_deriv_zero_of_components`. The Euler-Lagrange equation `hEL t`
-  -- provides ṗ = ∂L/∂q. The three sorry'd hypotheses are regularity:
+  -- provides ṗ = ∂L/∂q. The three regularity hypotheses are discharged below:
   exact energy_deriv_zero_of_components p v q L t dp a
     (by -- HasDerivAt p dp t: momentum is differentiable along the trajectory
       -- It suffices to show p is differentiable at t

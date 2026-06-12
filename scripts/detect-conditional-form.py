@@ -35,6 +35,10 @@ import re
 import sys
 import argparse
 from datetime import datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _lean_decl_re import DECL_PREFIX, decl_re  # noqa: E402
 
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEAN_DIR = os.path.join(PROJECT_DIR, "PhysProof")
@@ -45,6 +49,10 @@ REPORT_PATH = os.path.join(PROJECT_DIR, ".conditional-form-report.json")
 # ============================================================
 # Theorem extraction
 # ============================================================
+
+# Proof-bearing declaration headers (theorem/lemma + modifiers/attributes).
+THEOREM_DECL_RE = decl_re("theorem", "lemma")
+
 
 def find_lean_files(root):
     """Find all .lean files under root."""
@@ -105,12 +113,15 @@ def extract_theorems(filepath):
         # namespaced/dotted decls (e.g. `MyClass.exists_pos_gap`) are reported
         # under their full identifier; otherwise the truncated prefix fails to
         # match `decl_name` in `.sorry-db` and inflates the silent count.
-        m = re.match(r'^\s*(theorem|protected\s+theorem)\s+([\w.]+)', line)
+        # Canonical regex from _lean_decl_re: also covers `lemma`, `private`/
+        # other modifiers, and same-line @[…] attributes — the old in-file
+        # copy skipped every lemma and private theorem.
+        m = THEOREM_DECL_RE.match(line)
         if not m:
             i += 1
             continue
 
-        thm_name = m.group(2)
+        thm_name = m.group("name")
         thm_start_line = i + 1  # 1-indexed
 
         # Capture immediately-preceding docstring / line comments so the
@@ -176,9 +187,13 @@ def extract_theorems(filepath):
             pline = lines[k]
             pstripped = pline.strip()
 
-            # Stop at top-level declarations
+            # Stop at top-level declarations (DECL_PREFIX tolerates @[…]
+            # attributes and private/protected/… modifiers, so a following
+            # `private theorem` ends this proof body instead of bleeding in)
             if re.match(
-                r'^(theorem|def|noncomputable|instance|lemma|class|structure|'
+                DECL_PREFIX +
+                r'(theorem|def|noncomputable|instance|lemma|class|structure|'
+                r'axiom\b|abbrev\b|opaque\b|inductive\b|'
                 r'namespace|section|end\s|#check|#print|#eval|'
                 r'assert_no_sorry|open\s|/-!)',
                 pstripped,
@@ -239,7 +254,7 @@ def extract_hypothesis_names(signature, thm_name):
     names = []
     sig = signature
     m = re.search(
-        r'(?:theorem|protected\s+theorem)\s+' + re.escape(thm_name), sig
+        DECL_PREFIX + r'(?:theorem|lemma)\s+' + re.escape(thm_name), sig
     )
     if m:
         sig = sig[m.end():]
@@ -579,6 +594,10 @@ def main():
                         help="JSON output only (no stderr)")
     parser.add_argument("--summary", action="store_true",
                         help="Summary counts only")
+    parser.add_argument("--gate", action="store_true",
+                        help="Exit 1 when done-counted conditional-form "
+                             "theorems exist (CI/gate mode; fails closed "
+                             "with exit 2 when nothing was scanned)")
     parser.add_argument("--root", type=str, default=None,
                         help="Override Lean source root (skips writing the "
                              "production report file; use for adversarial "
@@ -639,12 +658,36 @@ def main():
         with open(REPORT_PATH, "w") as fh:
             json.dump(report, fh, indent=2)
 
+    # Gate mode: nonzero exit on done-counted findings; fail CLOSED when the
+    # scan saw nothing (a missing/unreadable tree must not pass a gate).
+    gate_exit = 0
+    if args.gate:
+        if total_theorems == 0:
+            print("GATE FAIL (closed): no theorems scanned — missing or "
+                  "unreadable source tree", file=sys.stderr)
+            gate_exit = 2
+        elif done_conditional > 0:
+            gate_exit = 1
+
     if args.json:
         print(json.dumps(report, indent=2))
-        return
+        return gate_exit
 
     # Print summary to stderr
     eprint = lambda *a, **kw: print(*a, file=sys.stderr, **kw)
+
+    if args.summary:
+        # Summary block only — the report file above is still written, so
+        # classify-proof-kind.py's `--summary` refresh path keeps working.
+        eprint(f"SUMMARY: {len(conditional_form)} conditional-form, "
+               f"{len(tautological)} tautological "
+               f"/ {total_theorems} total theorems")
+        if done_conditional > 0:
+            eprint(f"WARNING: {done_conditional} theorems counted as 'done' "
+                   f"are conditional-form")
+        if not skip_report_write:
+            eprint(f"Report: {os.path.relpath(REPORT_PATH, PROJECT_DIR)}")
+        return gate_exit
 
     eprint("=" * 64)
     eprint("CONDITIONAL-FORM TAUTOLOGY DETECTOR")
@@ -687,7 +730,8 @@ def main():
                f"are conditional-form")
     eprint(f"Report: {os.path.relpath(REPORT_PATH, PROJECT_DIR)}")
     eprint("=" * 64)
+    return gate_exit
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

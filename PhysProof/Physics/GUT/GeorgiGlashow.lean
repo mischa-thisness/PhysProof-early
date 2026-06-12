@@ -555,8 +555,12 @@ most notably proton decay: p → e⁺ + π⁰.
 
 /-- The adjoint representation of SU(5) has dimension 24.
 
-    dim(adj SU(5)) = dim(𝔰𝔲(5)) = 5² - 1 = 24. -/
-theorem su5_adjointDim : (5 : ℕ) ^ 2 - 1 = 24 := by norm_num
+    dim(adj SU(5)) = dim(𝔰𝔲(5)) = 5² - 1 = 24.
+
+    NOTE (s647 audit): demoted from a named theorem (`su5_adjointDim`) to an
+    `example` — it was a verbatim duplicate of `su5_dim` (line ~148),
+    double-counting the same numeral arithmetic as two named results. -/
+example : (5 : ℕ) ^ 2 - 1 = 24 := by norm_num
 
 /-- The decomposition of the adjoint 24 under SM is consistent:
     dim = 8 + 3 + 1 + 6 + 6 = 24.

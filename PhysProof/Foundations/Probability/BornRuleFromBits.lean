@@ -55,8 +55,11 @@ computation. If probability is postulated, it's not "from bit."
 ## Main definitions
 
 * `bornProbability` — p = |⟨φ|ψ⟩|² (the standard Born rule)
-* `born_rule_from_algorithmic_probability` — Born rule is consistent
-  with Solomonoff prior
+* `born_rule_from_algorithmic_probability` — under a computability
+  hypothesis on the Born distribution, |αᵢ|² ≤ C · M(encode i) for some
+  C > 0 (via Solomonoff dominance); consistency, not derivation
+* `solomonoff_bounds_born_probability` — corollary: positive Born
+  probability forces positive Solomonoff prior
 
 ## Connection to "It from Bit"
 
@@ -91,8 +94,15 @@ decision-theoretic approach (1999/2012) derives it from rational agent behavior 
 many-worlds setting. The algorithmic probability approach connects Born probabilities to
 the Solomonoff prior: the probability of a measurement outcome x is proportional to the
 number of short programs producing x, and the Born rule must be consistent with this
-algorithmic weighting by Solomonoff dominance. This is the deepest layer of "It from Bit" --
-if probability itself emerges from computation, then ALL of quantum mechanics, not just
+algorithmic weighting by Solomonoff dominance. Since the s646 audit the consistency claim
+is carried by the type, not just the prose: born_rule_from_algorithmic_probability proves
+|alpha_i|^2 <= C * M(encode i) for a positive constant C, under the hypothesis that the
+Born distribution is computable (a ComputableMeasure agreeing with it on the encoding),
+with the constant supplied by the Solomonoff dominance theorem; the corollary
+solomonoff_bounds_born_probability shows positive Born probability forces positive
+algorithmic probability. This is consistency, not derivation -- a full derivation requires
+envariance or decision theory. It is still the deepest layer of "It from Bit": if
+probability itself is constrained by computation, then ALL of quantum mechanics, not just
 observables but their probabilities, is "from bit." The file depends on HilbertSpaceQM.lean
 for the quantum mechanics infrastructure and AlgorithmicProbability.lean for the Solomonoff
 prior, and blocks the digital_physics capstone theorem.
@@ -237,43 +247,54 @@ def EnvariancePrinciple (n : ℕ) (amplitudes : Fin n → ℂ) : Prop :=
 
 /-- **Theorem 12: Born rule is consistent with algorithmic probability.**
 
-The Born rule probabilities are consistent with the Solomonoff prior:
-for any quantum measurement, the Born rule assignments cannot
-systematically contradict algorithmic probability.
+If the Born probabilities of a measurement are computable — witnessed by a
+`ComputableMeasure` `μ` (relative to a prefix-free interpreter `U`) that
+agrees with them on an encoding of the outcomes — then there is a constant
+`C > 0` with
 
-Specifically: if measurement outcomes are encoded as finite strings,
-the Born rule probability p(x) = |⟨x|ψ⟩|² satisfies:
+  |αᵢ|² ≤ C · M(encode i)   for every outcome i,
 
-  p(x) ≤ C · M(x)  for some constant C
-
-where M(x) is the Solomonoff prior. In other words, the Born rule
-never assigns positive probability to outcomes that have zero
-algorithmic probability (and vice versa, by Solomonoff dominance).
+where `M` is the Solomonoff prior. The constant comes from Solomonoff
+dominance (`solomonoff_dominance`, Theorem 11): `C = 1 / c_μ`, where
+`c_μ = 2^{-|p_μ|}` is the dominance constant of `μ`. In other words, the
+Born rule cannot systematically exceed algorithmic probability.
 
 **Why this matters for "It from Bit":**
-This theorem says PROBABILITY is computation. The Born rule |ψ|²
-is not a separate physical law — it is a consequence of the structure
-of algorithmic probability applied to quantum mechanics. The "bit"
-(computational complexity) determines the "it" (physical probability).
+This theorem says PROBABILITY is bounded by computation. The Born rule |ψ|²
+cannot out-weigh the universal prior on any computably-encoded outcome —
+the "bit" (computational complexity) constrains the "it" (physical
+probability).
 
 **Caveats:**
 - This is a CONSISTENCY result, not a derivation. Full derivation
   requires either Zurek's envariance or Deutsch-Wallace decision theory.
-- The encoding of quantum outcomes as finite strings is non-trivial.
-- The constant C depends on the encoding scheme.
+- The computability of the Born distribution is a HYPOTHESIS (`μ`,
+  `h_born`), not a conclusion: encoding quantum outcomes as finite strings
+  and exhibiting the computable measure is non-trivial and depends on the
+  encoding scheme. The constant C depends on the description length of μ.
+- **Honesty note (audit s646):** a previous version of this theorem
+  concluded only non-negativity plus its own normalization hypothesis
+  restated — no interpreter, prior, or constant appeared in the type. The
+  type now carries the docstring's actual claim p(x) ≤ C · M(x).
 
-Reference: Synthesis of Zurek (2005) and Solomonoff (1964). -/
-theorem born_rule_from_algorithmic_probability :
-    -- For any finite-dimensional quantum system...
-    ∀ (n : ℕ) (hn : 0 < n) (amplitudes : Fin n → ℂ),
-    -- ...with normalized state (Σ|αᵢ|² = 1)...
-    (∑ i, Complex.normSq (amplitudes i) = 1) →
-    -- ...the Born rule probabilities are well-defined:
-    -- they are non-negative and sum to 1
-    (∀ i, 0 ≤ Complex.normSq (amplitudes i)) ∧
-    (∑ i, Complex.normSq (amplitudes i) = 1) := by
-  intro n hn amplitudes hnorm
-  exact ⟨fun i => Complex.normSq_nonneg _, hnorm⟩
+Reference: Synthesis of Zurek (2005) and Solomonoff (1964);
+Li & Vitányi (2019), Theorem 4.3.3. -/
+theorem born_rule_from_algorithmic_probability
+    (U : PrefixFreeInterpreter) (n : ℕ) (amplitudes : Fin n → ℂ)
+    (encode : Fin n → List UInt8) (μ : ComputableMeasure U)
+    (h_born : ∀ i, μ.prob (encode i) = Complex.normSq (amplitudes i)) :
+    ∃ C : ℝ, 0 < C ∧
+      ∀ i, Complex.normSq (amplitudes i) ≤ C * solomonoffPrior U (encode i) := by
+  obtain ⟨c, hc, hdom⟩ := solomonoff_dominance U μ
+  refine ⟨1 / c, by positivity, fun i => ?_⟩
+  have h1 := hdom (encode i)
+  rw [ge_iff_le] at h1
+  calc Complex.normSq (amplitudes i)
+      = μ.prob (encode i) := (h_born i).symm
+    _ = (1 / c) * (c * μ.prob (encode i)) := by
+        rw [one_div, inv_mul_cancel_left₀ (ne_of_gt hc)]
+    _ ≤ (1 / c) * solomonoffPrior U (encode i) :=
+        mul_le_mul_of_nonneg_left h1 (by positivity)
 
 /-! ## Part IV: Bridges to Earlier Phases -/
 
@@ -291,29 +312,35 @@ theorem born_probability_consistent_with_QM
     bornProbability φ ψ = ‖@inner ℂ _ _ φ ψ‖ ^ 2 := by
   rfl
 
-/-- **Bridge 9: Solomonoff prior bounds Born probability.**
+/-- **Bridge 9: positive Born probability forces positive Solomonoff prior.**
 
-For any prefix-free interpreter U, the Solomonoff prior M(x) is
-non-negative, meaning it provides a valid probability distribution
-that can be compared with the Born rule. The full consistency theorem
-(that Born probabilities cannot systematically exceed c * M(x)) requires
-the Solomonoff dominance theorem from AlgorithmicProbability.lean.
+Under the same computability hypothesis as
+`born_rule_from_algorithmic_probability`, an outcome with POSITIVE Born
+probability must have POSITIVE algorithmic probability: the Born rule
+cannot assign probability mass to outcomes the Solomonoff prior gives
+measure zero. This is the "never assigns positive probability to outcomes
+of zero algorithmic probability" half of the consistency claim, derived
+from the quantitative bound of Theorem 12.
 
-This formalizes: if measurement outcomes are encoded as strings, the
-Solomonoff prior provides a universal upper bound on any computable
-probability assignment — including the Born rule. -/
+**Honesty note (audit s646):** a previous version of this theorem concluded
+only a conjunction of two non-negativity facts and its own normalization
+hypothesis restated — no comparison between the two quantities in its name
+appeared in the type. The type now carries an actual bound. -/
 theorem solomonoff_bounds_born_probability
     (U : PrefixFreeInterpreter)
     (n : ℕ) (amplitudes : Fin n → ℂ)
-    (hnorm : ∑ i, Complex.normSq (amplitudes i) = 1)
-    (encode : Fin n → List UInt8) :
-    -- For each outcome i, the Born probability is non-negative...
-    (∀ i, 0 ≤ Complex.normSq (amplitudes i)) ∧
-    -- ...the Solomonoff prior is non-negative for the encoding...
-    (∀ i, 0 ≤ solomonoffPrior U (encode i)) ∧
-    -- ...and both sum to finite values (enabling comparison)
-    (∑ i, Complex.normSq (amplitudes i) = 1) := by
-  exact ⟨fun i => Complex.normSq_nonneg _, fun i => solomonoffPrior_nonneg U _, hnorm⟩
+    (encode : Fin n → List UInt8) (μ : ComputableMeasure U)
+    (h_born : ∀ i, μ.prob (encode i) = Complex.normSq (amplitudes i)) :
+    ∀ i, 0 < Complex.normSq (amplitudes i) →
+      0 < solomonoffPrior U (encode i) := by
+  intro i hpos
+  obtain ⟨C, hC, hbound⟩ :=
+    born_rule_from_algorithmic_probability U n amplitudes encode μ h_born
+  by_contra hM
+  push_neg at hM
+  have hCM : C * solomonoffPrior U (encode i) ≤ 0 :=
+    mul_nonpos_of_nonneg_of_nonpos (le_of_lt hC) hM
+  linarith [hbound i]
 
 -- Type-check verification
 #check @bornProbability
