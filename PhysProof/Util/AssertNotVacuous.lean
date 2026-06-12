@@ -158,17 +158,23 @@ elab "assert_not_vacuous " n:ident : command => do
 section AssertNotVacuousTests
 
 /-- A genuinely vacuous existential — the command must reject this. -/
+-- vacuous-by-design: negative test vector for `assert_not_vacuous` (s648)
 private theorem _anv_vacuous_exists : ∃ _ : Nat, True := ⟨0, trivial⟩
 /-- A genuinely vacuous conclusion — the command must reject this. -/
+-- vacuous-by-design: negative test vector for `assert_not_vacuous` (s648)
 private theorem _anv_vacuous_true (n : Nat) : True := trivial
 /-- Nested vacuous existential. -/
+-- vacuous-by-design: negative test vector for `assert_not_vacuous` (s648)
 private theorem _anv_vacuous_nested : ∃ _ : Nat, ∃ _ : Nat, True := ⟨0, 0, trivial⟩
 /-- Reflexive `=` (s579 `n = n` class) — the command must reject this. -/
+-- vacuous-by-design: negative test vector for `assert_not_vacuous` (s648)
 private theorem _anv_refl_eq (n : Nat) : n = n := rfl
 /-- Reflexive `≤` (the s579 `numQuestions ≤ numQuestions := le_refl _` bug
     class) — the command must reject this. -/
+-- vacuous-by-design: negative test vector for `assert_not_vacuous` (s648)
 private theorem _anv_refl_le (n : Nat) : n ≤ n := Nat.le_refl n
 /-- Trivial-witness existential — the witness is forced; command must reject. -/
+-- vacuous-by-design: negative test vector for `assert_not_vacuous` (s648)
 private theorem _anv_trivial_witness : ∃ x : Nat, x = 5 := ⟨5, rfl⟩
 /-- A real, non-vacuous statement — the command must accept this. -/
 private theorem _anv_real : ∃ n : Nat, 0 < n := ⟨1, Nat.zero_lt_one⟩

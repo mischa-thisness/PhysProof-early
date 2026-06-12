@@ -296,6 +296,20 @@ def scan_file(filepath):
         if nolint_synTaut:
             findings = [f for f in findings if f[0] != "reflexive_relation"]
 
+        # Respect an explicit `vacuous-by-design` acknowledgment for ALL
+        # patterns (s648): deliberate negative-test fixtures (e.g. the
+        # `_anv_*` vectors in Util/AssertNotVacuous.lean, which exist so the
+        # `assert_not_vacuous` command has in-tree statements it must FIRE
+        # on) are vacuous on purpose and self-documented. The marker is the
+        # author's in-source acknowledgment, same philosophy as the synTaut
+        # nolint above; un-acknowledged vacuity is still flagged, and the
+        # Lean `assert_not_vacuous` capstone-lock cannot be marked away.
+        if any(
+            "vacuous-by-design" in lines[j]
+            for j in range(max(0, i - 4), i + 1)
+        ):
+            findings = []
+
         for pattern_name, detail in findings:
             pinfo = VACUOUS_PATTERNS[pattern_name]
             results.append({

@@ -608,9 +608,9 @@ theorem cell10AfterScan_nonzero (c10 : UInt8) (tail : List UInt8)
     · -- rest has nonzero byte
       exact ih (cell10Update c10 v) hrest
 
-/-- Two runs from states that are completely equal produce the same result. -/
-private theorem bfRun_deterministic (prog : List BFInstruction) (s : BFState) (fuel : Nat) :
-    bfRun prog s fuel = bfRun prog s fuel := rfl
+-- s648 audit: a private `bfRun_deterministic : bfRun prog s fuel = bfRun prog s fuel := rfl`
+-- was deleted here — reflexive vacuity (the s579 class); `bfRun` is a function, so
+-- "determinism" is definitional and the lemma carried no content. Unreferenced (rg-checked).
 
 /-- The phases 2-4 portion of bitmapPhases14 (after removing the initial .input). -/
 def bitmapPhases24 : List BFInstruction :=
