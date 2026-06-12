@@ -1,11 +1,11 @@
 {
-  "generated": "2026-06-12T09:03:37.023032",
+  "generated": "2026-06-12T16:31:25.462617",
   "stats": {
-    "total": 23,
-    "total_sorry_tokens": 23,
-    "done": 809,
+    "total": 20,
+    "total_sorry_tokens": 20,
+    "done": 812,
     "vacuous": 1,
-    "ready": 15,
+    "ready": 12,
     "blocked": 0,
     "stuck": 8,
     "in_progress": 0,
@@ -17,10 +17,10 @@
         "done_tokens": 58
       },
       "1": {
-        "open": 3,
-        "done": 161,
-        "open_tokens": 3,
-        "done_tokens": 161
+        "open": 1,
+        "done": 163,
+        "open_tokens": 1,
+        "done_tokens": 163
       },
       "2": {
         "open": 1,
@@ -3944,7 +3944,7 @@
       "name": "theorem hilbertSchmidt_isCompact",
       "kind": "theorem",
       "decl_name": "hilbertSchmidt_isCompact",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
       "sorry_count": 1,
       "description": "",
@@ -3958,9 +3958,9 @@
         "perron_frobenius",
         "transfer_positive"
       ],
-      "attempts": 1,
-      "last_attempt": "2026-03-21T00:00:00",
-      "last_attempt_notes": "[session 87] [success] 7 lines. Fintype ONB \u2192 finite-dim \u2192 LocallyCompact \u2192 compact operator",
+      "attempts": 2,
+      "last_attempt": "2026-06-12T16:53:48.277554",
+      "last_attempt_notes": "[success] direct:finite-rank-approximation-via-recon-pinned-lemmas: Proved inline in main after 4-agent parallel Mathlib recon pinned all 12 ingredient names. Route: F s = \u03a3_{n\u2208s} (innerSL \u2102 (b n)).smulRight (T (b n)); rank-one compact via factoring through locally compact \u2102 (isCompactOperator_of_locallyCompactSpace_rng + comp_clm); finite sums compact via compactOperator submodule; tail bound \u2016Tx - F s x\u2016 \u2264 \u221a(\u03a3_{n\u2209s}\u2016Tb_n\u2016\u00b2)\u00b7\u2016x\u2016 via Summable.sum_add_tsum_subtype_compl + norm_tsum_le_tsum_norm + new tsum_mul_le_sqrt_mul_sqrt (tsum Cauchy-Schwarz lifted from Real.sum_mul_le_sqrt_mul_sqrt) + Orthonormal.tsum_inner_products_le (Bessel); closure via tendsto_tsum_compl_atTop_zero + Filter.Tendsto.sqrt + squeeze_zero + isCompactOperator_of_tendsto. 2 build iterations (coercion-of-sum annotation; explicit family for the tail lemma). Axiom-clean [propext, Classical.choice, Quot.sound]. Mathlib has NO Hilbert-Schmidt theory \u2014 in-house charter Layer 1.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -3979,6 +3979,13 @@
           "source": "backfill",
           "strategy": "7 lines. Fintype ONB \u2192 finite-dim \u2192 LocallyCompact \u2192 compact operator",
           "timestamp": "2026-03-21T00:00:00"
+        },
+        {
+          "session": 649,
+          "strategy": "direct:finite-rank-approximation-via-recon-pinned-lemmas",
+          "result": "success",
+          "reason": "Proved inline in main after 4-agent parallel Mathlib recon pinned all 12 ingredient names. Route: F s = \u03a3_{n\u2208s} (innerSL \u2102 (b n)).smulRight (T (b n)); rank-one compact via factoring through locally compact \u2102 (isCompactOperator_of_locallyCompactSpace_rng + comp_clm); finite sums compact via compactOperator submodule; tail bound \u2016Tx - F s x\u2016 \u2264 \u221a(\u03a3_{n\u2209s}\u2016Tb_n\u2016\u00b2)\u00b7\u2016x\u2016 via Summable.sum_add_tsum_subtype_compl + norm_tsum_le_tsum_norm + new tsum_mul_le_sqrt_mul_sqrt (tsum Cauchy-Schwarz lifted from Real.sum_mul_le_sqrt_mul_sqrt) + Orthonormal.tsum_inner_products_le (Bessel); closure via tendsto_tsum_compl_atTop_zero + Filter.Tendsto.sqrt + squeeze_zero + isCompactOperator_of_tendsto. 2 build iterations (coercion-of-sum annotation; explicit family for the tail lemma). Axiom-clean [propext, Classical.choice, Quot.sound]. Mathlib has NO Hilbert-Schmidt theory \u2014 in-house charter Layer 1.",
+          "timestamp": "2026-06-12T16:53:18.934199"
         }
       ],
       "proof_kind": "open"
@@ -4519,9 +4526,9 @@
       "name": "theorem logSobolev_implies_spectral_gap",
       "kind": "theorem",
       "decl_name": "logSobolev_implies_spectral_gap",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "The proof uses hypercontractivity:",
       "reference": "",
@@ -4534,7 +4541,7 @@
         "lattice_gap"
       ],
       "attempts": 1,
-      "last_attempt": "2026-04-04T00:00:00",
+      "last_attempt": "2026-06-12T16:31:25.325170",
       "last_attempt_notes": "[session 153] [success] DirichletFormLink bridge",
       "tags": [],
       "dummy_model_candidate": null,
@@ -4556,7 +4563,7 @@
           "timestamp": "2026-04-04T00:00:00"
         }
       ],
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "attempt_history": [
@@ -14287,9 +14294,9 @@
       "blocks": [
         "digital_physics"
       ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-06-12T11:49:44.281015",
+      "last_attempt_notes": "[fail] verification:statement-verify-and-classify: VERDICT: intentionally-open, do NOT attack. Statement is the s647 honest restatement (marquee self-reference capstone). The body is an honest sorry standing for the composite proof: Godel-encode inputs + RM-simulation-correctness (strong typeCheck_rm_simulable) + RM->BF compile + concrete inp pinning once finite-VEnv lands. The in-file 'Degeneracy boundary' note explicitly forbids cheap closure (a constant-output / input-echoing BF program satisfies the literal Prop but proves nothing). Transitively POISONED by sorry'd def verdictByte. Briefing 'trivial' rating is wrong; this is a charter-layer multi-session build. Preserve as honest sorry.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -14300,6 +14307,15 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
+      "attempt_history": [
+        {
+          "session": 649,
+          "strategy": "verification:statement-verify-and-classify",
+          "result": "fail",
+          "reason": "VERDICT: intentionally-open, do NOT attack. Statement is the s647 honest restatement (marquee self-reference capstone). The body is an honest sorry standing for the composite proof: Godel-encode inputs + RM-simulation-correctness (strong typeCheck_rm_simulable) + RM->BF compile + concrete inp pinning once finite-VEnv lands. The in-file 'Degeneracy boundary' note explicitly forbids cheap closure (a constant-output / input-echoing BF program satisfies the literal Prop but proves nothing). Transitively POISONED by sorry'd def verdictByte. Briefing 'trivial' rating is wrong; this is a charter-layer multi-session build. Preserve as honest sorry.",
+          "timestamp": "2026-06-12T11:49:44.281015"
+        }
+      ],
       "proof_kind": "open"
     },
     {
@@ -20792,9 +20808,9 @@
       "name": "theorem BravaisLattice.reciprocalBasis_dual",
       "kind": "theorem",
       "decl_name": "BravaisLattice.reciprocalBasis_dual",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**Duality spec for the reciprocal basis (open target):** `\u27eab_i, a_j\u27eb = 2\u03c0 \u03b4_{ij}` \u2014 the defining property a reciprocal basis must satisfy (Ashcroft & Mermin, Solid State Physics, Ch. 5, eq. 5.4). Cons",
       "strategy": "",
       "reference": "",
@@ -20805,9 +20821,9 @@
         "digital_physics",
         "tight_binding"
       ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-06-12T15:06:53.183848",
+      "last_attempt_notes": "[success] decomposition: invertibility via Matrix.linearIndependent_rows_iff_isUnit + PiLp.inner_apply expansion + Matrix.mul_nonsing_inv; real-inner via term-mode RCLike.inner_apply'(\ud835\udd5c:=\u211d): Proved. basisMatrix.row lin-indep from L.linearIndependent.map' across EuclideanSpace.equiv; IsUnit via linearIndependent_rows_iff_isUnit; A*A\u207b\u00b9=1; per-component reciprocalBasis i = 2\u03c0\u00b7A\u207b\u00b9 k i (rfl via WithLp.ofLp_toLp), basis j = A j k (rfl); \u27eaa,b\u27eb_\u211d=a*b via RCLike.inner_apply' term-mode to dodge the Inner \u211d \u211d diamond; sum = 2\u03c0\u00b7(A*A\u207b\u00b9) j i = 2\u03c0\u00b7\u03b4.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -20818,7 +20834,16 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "genuine",
+      "attempt_history": [
+        {
+          "session": 649,
+          "strategy": "decomposition: invertibility via Matrix.linearIndependent_rows_iff_isUnit + PiLp.inner_apply expansion + Matrix.mul_nonsing_inv; real-inner via term-mode RCLike.inner_apply'(\ud835\udd5c:=\u211d)",
+          "result": "success",
+          "reason": "Proved. basisMatrix.row lin-indep from L.linearIndependent.map' across EuclideanSpace.equiv; IsUnit via linearIndependent_rows_iff_isUnit; A*A\u207b\u00b9=1; per-component reciprocalBasis i = 2\u03c0\u00b7A\u207b\u00b9 k i (rfl via WithLp.ofLp_toLp), basis j = A j k (rfl); \u27eaa,b\u27eb_\u211d=a*b via RCLike.inner_apply' term-mode to dodge the Inner \u211d \u211d diamond; sum = 2\u03c0\u00b7(A*A\u207b\u00b9) j i = 2\u03c0\u00b7\u03b4.",
+          "timestamp": "2026-06-12T15:06:53.183848"
+        }
+      ]
     },
     {
       "attempt_history": [
@@ -20851,7 +20876,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 45] [success] (from journal)",
-      "line": 258,
+      "line": 314,
       "missing_typeclasses": [],
       "name": "def BrillouinZone",
       "reference": "[Asb\u00f3th et al., A Short Course on Topological Insulators; Ashcroft & Mermin, Solid State Physics](https://link.springer.com/book/10.1007/978-3-319-25607-8)",
@@ -36270,8 +36295,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
@@ -42443,7 +42468,7 @@
       "blockedBy": [],
       "desc": "Bravais lattice, reciprocal lattice, Brillouin zone, periodic potential",
       "relevance": "Foundation for all solid-state physics -- periodic structures that produce band gaps",
-      "diffRationale": "Definitions (position, reciprocalBasis, BrillouinZone) are proved and guard-protected. One open typed sorry (s647): reciprocalBasis_dual, the duality spec b_i\u00b7a_j = 2\u03c0 \u03b4_ij \u2014 needs the linearIndependent \u2192 basisMatrix-invertibility bridge plus a PiLp inner-product expansion.",
+      "diffRationale": "Definitions (position, reciprocalBasis, BrillouinZone) are proved and guard-protected. The duality spec reciprocalBasis_dual (b_i\u00b7a_j = 2\u03c0 \u03b4_ij) was proved s649 via the linearIndependent \u2192 basisMatrix-invertibility bridge plus a PiLp inner-product expansion; the file is now sorry-free.",
       "ref": "Ashcroft & Mermin, Solid State Physics, Ch. 4-5",
       "url": "https://en.wikipedia.org/wiki/Bravais_lattice",
       "integrity": "100",
@@ -42498,8 +42523,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/TightBinding.lean",
@@ -49425,8 +49450,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 0
-  }
+  ]
 }

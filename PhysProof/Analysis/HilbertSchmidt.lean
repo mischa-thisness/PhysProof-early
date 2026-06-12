@@ -7,7 +7,7 @@ blocks: transfer_positive, perron_frobenius
 blockedBy: spectral_thm
 desc: Hilbert-Schmidt and trace class operators — compact operator spectral infrastructure
 relevance: Hilbert-Schmidt operators have ∑‖Te_n‖² < ∞ for any ONB. They form a two-sided ideal in B(H), are always compact, and their composition is trace class. The transfer matrix T for lattice gauge theory is Hilbert-Schmidt (continuous kernel on compact domain), so its spectral decomposition T = Σ λ_n |e_n⟩⟨e_n| follows. Without this, transferMatrix_positive (T = A†A) cannot be proved.
-diffRationale: 1 open sorry (hilbertSchmidt_isCompact, reopened 2026-06-11 when IsHilbertSchmidt was strengthened from the vacuous Fintype form to the genuine Summable form). Requires defining the HS norm, proving basis-independence, establishing compactness via finite-rank approximation, and connecting to Mathlib's IsCompactOperator and LinearMap.trace.
+diffRationale: 0 open sorrys since 2026-06-12 (s649). hilbertSchmidt_isCompact was reopened 2026-06-11 when IsHilbertSchmidt was strengthened from the vacuous Fintype form to the genuine Summable form, then proved s649 via genuine finite-rank approximation (rank-one operators through locally compact ℂ, tail Cauchy-Schwarz + Bessel bound, isCompactOperator_of_tendsto). Mathlib carries no Hilbert-Schmidt theory; this is in-house charter Layer 1 mathematics.
 integrity: 0
 findings: 0
 contagion: 0
@@ -68,12 +68,16 @@ is trace class. For the PhysProof constructive QFT pipeline, the transfer matrix
 of lattice gauge theory has a continuous kernel on a compact domain, making it
 Hilbert-Schmidt, and compactness then yields a spectral decomposition
 T = sum lambda_n |e_n><e_n|, the starting point for extracting the mass gap as
--log(lambda_1/lambda_0). Status after the 2026-06-11 audit: the IsHilbertSchmidt
-predicate was strengthened from a vacuous Fintype form (which was equivalent to
+-log(lambda_1/lambda_0). Status: the 2026-06-11 audit strengthened the
+IsHilbertSchmidt predicate from a vacuous Fintype form (which was equivalent to
 finite-dimensionality of H and discriminated nothing about T) to the genuine
-Summable condition; as a consequence hilbertSchmidt_isCompact is reopened as one
-honest open sorry awaiting the finite-rank approximation argument. The spectral
-decomposition (finite-dimensional setting) and the positive square root
+Summable condition, reopening hilbertSchmidt_isCompact as an honest sorry;
+session 649 (2026-06-12) closed it with the genuine finite-rank approximation
+argument (rank-one operators factoring through the locally compact scalar field,
+a tail Cauchy-Schwarz/Bessel estimate, and norm-closedness of compact operators),
+axiom-clean over the three standard logical axioms. Mathlib itself carries no
+Hilbert-Schmidt theory, so the file is in-house charter Layer 1 mathematics. The
+spectral decomposition (finite-dimensional setting) and the positive square root
 factorization T = A^2 via continuous functional calculus remain genuinely proved;
 the square root enables the Osterwalder-Schrader reconstruction of the physical
 Hilbert space.
@@ -121,7 +125,8 @@ import Mathlib.Util.AssertNoSorry
 
 noncomputable section
 
-open scoped ComplexInnerProductSpace
+open scoped ComplexInnerProductSpace Topology
+open Filter
 
 namespace PhysProof.Analysis
 
@@ -216,31 +221,147 @@ theorem hilbertSchmidtNormSq_basis_independent (T : H →L[ℂ] H)
     exact (LinearMap.trace_eq_sum_inner (↑S : H →ₗ[ℂ] H) b₂).symm
   rw [h1, h2]
 
+/-- **Cauchy-Schwarz for infinite sums.** For square-summable real families,
+∑' f·g ≤ √(∑' f²) · √(∑' g²).
+
+Mathlib (this pin) carries the finite-sum form `Real.sum_mul_le_sqrt_mul_sqrt`
+but no tsum version; this lifts it via `tsum_le_of_sum_le'` (every finite
+partial sum obeys the finite Cauchy-Schwarz bound, whose right side is
+monotone in the index set). No nonnegativity hypotheses are needed: the
+finite-sum form holds signed, and the junk-value tsum convention handles
+non-summable `f*g` (then the LHS is 0 ≤ RHS).
+
+Reference: Reed & Simon, Vol I, Thm II.4 (Cauchy-Schwarz on ℓ²). -/
+theorem tsum_mul_le_sqrt_mul_sqrt {κ : Type*} {f g : κ → ℝ}
+    (hf : Summable (fun k => f k ^ 2)) (hg : Summable (fun k => g k ^ 2)) :
+    ∑' k, f k * g k ≤ Real.sqrt (∑' k, f k ^ 2) * Real.sqrt (∑' k, g k ^ 2) := by
+  refine tsum_le_of_sum_le' (by positivity) (fun t => ?_)
+  calc ∑ k ∈ t, f k * g k
+      ≤ Real.sqrt (∑ k ∈ t, f k ^ 2) * Real.sqrt (∑ k ∈ t, g k ^ 2) :=
+        Real.sum_mul_le_sqrt_mul_sqrt t f g
+    _ ≤ Real.sqrt (∑' k, f k ^ 2) * Real.sqrt (∑' k, g k ^ 2) := by
+        have h1 : ∑ k ∈ t, f k ^ 2 ≤ ∑' k, f k ^ 2 :=
+          hf.sum_le_tsum t (fun k _ => sq_nonneg _)
+        have h2 : ∑ k ∈ t, g k ^ 2 ≤ ∑' k, g k ^ 2 :=
+          hg.sum_le_tsum t (fun k _ => sq_nonneg _)
+        exact mul_le_mul (Real.sqrt_le_sqrt h1) (Real.sqrt_le_sqrt h2)
+          (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+
 /-- Every Hilbert-Schmidt operator is a compact operator.
 
 The key idea: HS operators are limits (in operator norm) of finite-rank operators.
-Define T_N = P_N T where P_N is the projection onto span{e_1,...,e_N}. Then
-T_N has rank ≤ N, and ‖T - T_N‖ ≤ (∑_{n>N} ‖Te_n‖²)^{1/2} → 0 by summability.
-Since finite-rank operators are compact and compact operators are norm-closed,
-T is compact.
+For a finite set s of basis indices, F s = ∑_{n ∈ s} ⟪e_n, ·⟫ • T(e_n) has finite
+rank, and ‖T - F s‖ ≤ (∑_{n ∉ s} ‖Te_n‖²)^{1/2} → 0 along the `atTop` filter of
+finite sets by summability. Since each rank-one summand factors through the
+locally compact scalar field ℂ (hence is compact), the finite sums are compact,
+and compact operators are closed in operator norm (`isCompactOperator_of_tendsto`),
+so T is compact.
 
-**Reopened 2026-06-11 (audit).** The previous sorry-free proof exploited the
-vacuity of the old `Fintype`-based `IsHilbertSchmidt` (it discarded the bound
-and proved compactness from finite-dimensionality alone). With the genuine
-Summable definition, the finite-rank approximation argument above must
-actually be carried out.
+**Reopened 2026-06-11 (audit), proved 2026-06-12 (session 649).** The previous
+sorry-free proof had exploited the vacuity of the old `Fintype`-based
+`IsHilbertSchmidt` (it discarded the bound and proved compactness from
+finite-dimensionality alone). With the genuine Summable definition, the
+finite-rank approximation argument is carried out in full below. Note Mathlib
+(v4.30 pin) carries no Hilbert-Schmidt theory at all — this result is in-house
+per the Yang-Mills construction charter (Layer 1).
 
 Reference: Reed & Simon, Vol I, Thm VI.22;
 Conway, A Course in Functional Analysis, Thm II.4.6. -/
 theorem hilbertSchmidt_isCompact (T : H →L[ℂ] H) (hhs : IsHilbertSchmidt T) :
     IsCompactOperator T := by
-  -- NOTE: reopened 2026-06-11 when IsHilbertSchmidt was strengthened from the
-  -- vacuous Fintype form (equivalent to FiniteDimensional ℂ H) to the genuine
-  -- Summable form. Needs the finite-rank approximation argument: truncate along
-  -- the ONB from hhs, bound the tail by the summable remainder, and use that
-  -- compact operators are closed in operator norm
-  -- (Mathlib: isCompactOperator_of_tendsto / finite-rank operators are compact).
-  sorry
+  classical
+  obtain ⟨ι, b, hsum⟩ := hhs
+  -- (1) Each finite-rank approximant ∑_{n ∈ s} ⟪b n, ·⟫ • T (b n) is compact:
+  -- every rank-one summand factors through the locally compact scalar field ℂ.
+  have hrank1 : ∀ n : ι, IsCompactOperator ((innerSL ℂ (b n)).smulRight (T (b n))) := by
+    intro n
+    have h1 : IsCompactOperator (ContinuousLinearMap.toSpanSingleton ℂ (T (b n))) :=
+      isCompactOperator_of_locallyCompactSpace_rng _
+    have h2 := h1.comp_clm (innerSL ℂ (b n))
+    have heq : ⇑(ContinuousLinearMap.toSpanSingleton ℂ (T (b n))) ∘ ⇑(innerSL ℂ (b n))
+        = ⇑((innerSL ℂ (b n)).smulRight (T (b n))) := by
+      funext y
+      simp [ContinuousLinearMap.toSpanSingleton_apply, ContinuousLinearMap.smulRight_apply,
+        Function.comp]
+    rwa [heq] at h2
+  have hFcompact : ∀ s : Finset ι,
+      IsCompactOperator ⇑(∑ n ∈ s, (innerSL ℂ (b n)).smulRight (T (b n))) := by
+    intro s
+    have : (∑ n ∈ s, (innerSL ℂ (b n)).smulRight (T (b n))) ∈
+        compactOperator (RingHom.id ℂ) H H :=
+      Submodule.sum_mem _ (fun n _ => hrank1 n)
+    exact this
+  -- (2) Pointwise tail bound: ‖T x - (F s) x‖ ≤ √(∑_{n ∉ s} ‖T(b n)‖²) · ‖x‖.
+  have key : ∀ (s : Finset ι) (x : H),
+      ‖T x - (∑ n ∈ s, (innerSL ℂ (b n)).smulRight (T (b n))) x‖ ≤
+        Real.sqrt (∑' n : {n : ι // n ∉ s}, ‖T (b n)‖ ^ 2) * ‖x‖ := by
+    intro s x
+    -- Basis expansion of T x (continuity of T pushes the expansion of x through).
+    have hx : HasSum (fun n => b.repr x n • b n) x := b.hasSum_repr x
+    have hTx : HasSum (fun n => b.repr x n • T (b n)) (T x) := by
+      simpa only [map_smul] using hx.mapL T
+    -- Bessel: the coefficient family is square-summable.
+    have hcsq : Summable (fun n => ‖b.repr x n‖ ^ 2) := by
+      simp_rw [b.repr_apply_apply]
+      exact b.orthonormal.inner_products_summable x
+    -- The summand norms are summable (AM-GM: ab ≤ (a² + b²)/2).
+    have hnorms : Summable (fun n => ‖b.repr x n • T (b n)‖) := by
+      refine Summable.of_nonneg_of_le (fun n => norm_nonneg _) (fun n => ?_)
+        ((hcsq.add hsum).div_const 2)
+      rw [norm_smul]
+      nlinarith [sq_nonneg (‖b.repr x n‖ - ‖T (b n)‖), norm_nonneg (b.repr x n),
+        norm_nonneg (T (b n))]
+    -- F s applied to x is the finite head of the expansion.
+    have happ : (∑ n ∈ s, (innerSL ℂ (b n)).smulRight (T (b n))) x
+        = ∑ n ∈ s, b.repr x n • T (b n) := by
+      rw [ContinuousLinearMap.sum_apply]
+      refine Finset.sum_congr rfl (fun n _ => ?_)
+      rw [ContinuousLinearMap.smulRight_apply, innerSL_apply_apply, b.repr_apply_apply]
+    -- Hence T x - (F s) x is the tail of the expansion.
+    have hdecomp : T x - (∑ n ∈ s, (innerSL ℂ (b n)).smulRight (T (b n))) x
+        = ∑' n : {n : ι // n ∉ s}, b.repr x ↑n • T (b ↑n) := by
+      rw [happ, ← hTx.tsum_eq, ← hTx.summable.sum_add_tsum_subtype_compl s]
+      abel
+    rw [hdecomp]
+    -- Tail estimate: norm-tsum, then Cauchy-Schwarz, then Bessel on the subfamily.
+    calc ‖∑' n : {n : ι // n ∉ s}, b.repr x ↑n • T (b ↑n)‖
+        ≤ ∑' n : {n : ι // n ∉ s}, ‖b.repr x ↑n • T (b ↑n)‖ :=
+          norm_tsum_le_tsum_norm (hnorms.subtype _)
+      _ = ∑' n : {n : ι // n ∉ s}, ‖b.repr x ↑n‖ * ‖T (b ↑n)‖ := by
+          simp_rw [norm_smul]
+      _ ≤ Real.sqrt (∑' n : {n : ι // n ∉ s}, ‖b.repr x ↑n‖ ^ 2) *
+          Real.sqrt (∑' n : {n : ι // n ∉ s}, ‖T (b ↑n)‖ ^ 2) :=
+          tsum_mul_le_sqrt_mul_sqrt (hcsq.subtype _) (hsum.subtype _)
+      _ ≤ ‖x‖ * Real.sqrt (∑' n : {n : ι // n ∉ s}, ‖T (b ↑n)‖ ^ 2) := by
+          have horth : Orthonormal ℂ (⇑b ∘ (Subtype.val : {n : ι // n ∉ s} → ι)) :=
+            b.orthonormal.comp _ Subtype.val_injective
+          have hb2 : ∑' n : {n : ι // n ∉ s}, ‖b.repr x ↑n‖ ^ 2 ≤ ‖x‖ ^ 2 := by
+            simp_rw [b.repr_apply_apply]
+            exact horth.tsum_inner_products_le x
+          have hsqrt := Real.sqrt_le_sqrt hb2
+          rw [Real.sqrt_sq (norm_nonneg x)] at hsqrt
+          exact mul_le_mul_of_nonneg_right hsqrt (Real.sqrt_nonneg _)
+      _ = Real.sqrt (∑' n : {n : ι // n ∉ s}, ‖T (b ↑n)‖ ^ 2) * ‖x‖ := mul_comm _ _
+  -- (3) Operator-norm convergence of the approximants along atTop, and closure.
+  have hop : ∀ s : Finset ι,
+      ‖(∑ n ∈ s, (innerSL ℂ (b n)).smulRight (T (b n))) - T‖ ≤
+        Real.sqrt (∑' n : {n : ι // n ∉ s}, ‖T (b n)‖ ^ 2) := by
+    intro s
+    refine ContinuousLinearMap.opNorm_le_bound _ (Real.sqrt_nonneg _) (fun x => ?_)
+    rw [ContinuousLinearMap.sub_apply, norm_sub_rev]
+    exact key s x
+  have htail : Tendsto
+      (fun s : Finset ι => Real.sqrt (∑' n : {n : ι // n ∉ s}, ‖T (b n)‖ ^ 2))
+      atTop (𝓝 0) := by
+    have h0 : Tendsto (fun s : Finset ι => ∑' n : {n : ι // n ∉ s}, ‖T (b n)‖ ^ 2)
+        atTop (𝓝 0) := tendsto_tsum_compl_atTop_zero (fun n => ‖T (b n)‖ ^ 2)
+    simpa [Real.sqrt_zero] using h0.sqrt
+  have htendsto : Tendsto
+      (fun s : Finset ι => ∑ n ∈ s, (innerSL ℂ (b n)).smulRight (T (b n)))
+      atTop (𝓝 T) := by
+    rw [tendsto_iff_norm_sub_tendsto_zero]
+    exact squeeze_zero (fun s => norm_nonneg _) hop htail
+  exact isCompactOperator_of_tendsto htendsto (Eventually.of_forall hFcompact)
 
 /-- Spectral decomposition for a self-adjoint operator on a finite-dimensional Hilbert space.
 
@@ -399,10 +520,10 @@ end PhysProof.Analysis
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof.Analysis
 assert_no_sorry continuousKernel_hilbertSchmidtNorm_finite
--- assert_no_sorry hilbertSchmidt_isCompact -- disabled 2026-06-11: reopened as an
---   honest sorry when IsHilbertSchmidt was strengthened from the vacuous Fintype
---   form to the genuine Summable form (the old proof used finite-dimensionality,
---   not the HS bound).
+assert_no_sorry hilbertSchmidt_isCompact -- re-enabled 2026-06-12 (s649): proved via
+--   finite-rank approximation (rank-one sums through locally compact ℂ + tail
+--   Cauchy-Schwarz/Bessel bound + isCompactOperator_of_tendsto). Axiom-clean.
+assert_no_sorry tsum_mul_le_sqrt_mul_sqrt
 assert_no_sorry hilbertSchmidtNormSq_basis_independent
 assert_no_sorry positiveSelfAdjoint_sqrtExists
 assert_no_sorry compactSelfAdjoint_spectralDecomp
