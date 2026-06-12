@@ -1,0 +1,30 @@
+{
+  "_comment": "Allowlist for scripts/detect-modesty-drift.py. Every entry requires a reason. Entries are reported in their own bucket, never silently dropped. Review at each paper version bump.",
+  "entries": [
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "match": "stones_quotient_convergence_axiom",
+      "reason": "Abandoned-plan postmortem (s336): the axiom was PROPOSED and never created; the 'Why this was abandoned' qualifier sits one paragraph above the qualifier window. Honest engineering history, not drift."
+    },
+    {
+      "file": "Papers/yang-mills/index.html",
+      "match": "courant_fischer_intermediate_k_axiom",
+      "reason": "V0.1 (2026-05-11) commit-pinned snapshot; the axiom was live at the pin (deleted 2026-05-26, ST-A8). The paper's own §6 carries the explicit evolution disclaimer. Refresh the §7 table at V0.2."
+    },
+    {
+      "file": "Papers/yang-mills/drafts/07-axioms.tex",
+      "match": "courant_fischer_intermediate_k_axiom",
+      "reason": "LaTeX twin of the V0.1 pinned §7 axiom table (see index.html entry). Refresh at V0.2."
+    },
+    {
+      "file": "Papers/yang-mills/index.html",
+      "match": "open companion",
+      "reason": "V0.1 (2026-05-11) pinned snapshot: lattice_to_wightman_unconditional_strong was open at the pin and closed in session 450, after publication. §6 evolution disclaimer applies. Rewrite the §6.4 'strong form is open' passage at V0.2."
+    },
+    {
+      "file": "Papers/yang-mills/drafts/11-limits.tex",
+      "match": "open companion",
+      "reason": "LaTeX twin of the V0.1 pinned 'strong form is open' passage (see index.html entry). Rewrite at V0.2."
+    }
+  ]
+}

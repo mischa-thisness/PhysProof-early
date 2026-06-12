@@ -8,7 +8,7 @@ blockedBy: bf_gap_correctness
 milestone: true
 desc: The philosophical capstone: FiniteSpectrumHasGap <-> hasGap (proved), and the meta-theorem connecting physics to BF computation
 relevance: Wheeler's thesis made literal: the "it" (spectral gap) emerges from "bits" (a BF computation).
-diffRationale: Medium. The hasGap_iff proof is complete (no sorry). The it_from_bit meta-theorem has 1 open sorry depending on gapDetectorUnary_correct.
+diffRationale: Medium. The hasGap_iff proof is complete (no sorry). The it_from_bit meta-theorem's one open sorry closed when gapDetectorUnary_correct was proved; the file is sorry-free.
 ref: Wheeler (1990), "Information, Physics, Quantum: The Search for Links"
 url: https://philpapers.org/rec/WHEIFB
 links:

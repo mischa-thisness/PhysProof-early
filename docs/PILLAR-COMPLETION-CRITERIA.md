@@ -21,8 +21,10 @@ gap is tagged.
 
 ### Pillar 5 — AWARENESS (smallest; do first)
 
-**Status as of session 340**: paper shipped; capstone axiom-discharged
-against 4 instance-axioms (1 retired session 314).
+**Status as of session 340 (refreshed s648)**: paper shipped; capstone
+**genuine** — session 340 itself retired the last 3 instance-axioms to
+stub-witness theorems (A1's had retired in session 314), flipping
+`physproof_isAware` from axiom-discharged to genuine.
 
 **Scope paths**:
 - `PhysProof/Foundations/Awareness/`

@@ -237,7 +237,8 @@ def mathlibDebtItems : List String :=
       --     form. Builds on Mathlib's Rayleigh quotient infrastructure
       --     (InnerProductSpace/Rayleigh.lean) which already covers
       --     smallest and largest cases. The intermediate-k case
-      --     (related: courant_fischer_intermediate_k_axiom) follows by
+      --     (related: the former courant_fischer_intermediate_k_axiom,
+      --     discharged s396 and deleted by ST-A8) follows by
       --     induction on k via eigenvectorBasis + orthogonal-complement
       --     restriction. Closes via continuity of finite-dim min-max
       --     of continuous family of bounded operators.

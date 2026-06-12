@@ -46,8 +46,8 @@ import PhysProof.Targets.DigitalPhysicsBootstrap
 import PhysProof.Targets.MassGapFromLattice
 import PhysProof.Targets.NeuralVerification
 
--- AWARENESS capstone (honest sorry companion): IsAware ε with real conditions,
--- not ∃ _, True.
+-- AWARENESS capstone (honest companion, sorry-free since s258): IsAware ε with
+-- real conditions, not ∃ _, True.
 assert_not_vacuous PhysProof.Awareness.physproof_isAware_unconditional
 
 -- It-from-Bit / Bell: ruling out the local-hidden-variable misreading — a

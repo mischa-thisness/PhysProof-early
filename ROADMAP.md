@@ -29,9 +29,9 @@ Full scaffolding formalized. Theorem statement typechecks. Core proof is `sorry`
 **Near-term:** stable. The framework is done; extensions emerge via new Triangle families (see below).
 
 ### III. AWARENESS (session 257, paper April 2026)
-Four-condition structural predicate: A1 alphabetization closure + A2 thermodynamic grounding + A3 honest self-accounting + A4 empirical coupling. Core file zero sorry / zero axiom; `physproof_isAware` capstone axiom-discharged against 4 instance-specific axioms; honest `_unconditional` sorry companion per session-247 convention.
+Four-condition structural predicate: A1 alphabetization closure + A2 thermodynamic grounding + A3 honest self-accounting + A4 empirical coupling. Core file zero sorry / zero axiom; `physproof_isAware` capstone **genuine since s340** (the 4 instance-specific axioms retired to stub-witness theorems in s314 + s340); `_unconditional` companion sorry-free since s258 per the session-247 convention.
 
-**Near-term:** retire the four AWARENESS instance-axioms one at a time. `physproof_A1_alphabetization_closure_axiom` is the most tractable (retires via ItFromBit glue already in the tree).
+**Done (was near-term):** all four AWARENESS instance-axioms retired — `physproof_A1_alphabetization_closure_axiom` first (s314, via the ItFromBit glue), the remaining three in s340. The intended-witness content (rich BF detector, full Landauer/Bekenstein bounds, live pipeline, full Validation/ benchmark) remains documented future work in the successor theorems' docstrings.
 
 ---
 

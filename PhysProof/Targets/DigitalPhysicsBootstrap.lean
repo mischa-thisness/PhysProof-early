@@ -662,11 +662,13 @@ theorem universe_is_typechecker :
 #check @digital_physics_bootstrap
 #check @it_from_bit
 
--- The axiom trace reveals exactly what we depend on:
+-- The axiom trace reveals exactly what we depend on. Historically it read:
 -- sorryAx (from it_from_bit → gapDetectorUnary_correct) +
--- propext, Quot.sound, Classical.choice (standard Lean axioms)
--- The sorry is the GAP between mathematics and physics.
--- The axioms are the KERNEL of reality.
+-- propext, Quot.sound, Classical.choice (standard Lean axioms);
+-- the sorry was the GAP between mathematics and physics. That particular
+-- sorry has since closed (gapDetectorUnary_correct proved), removing its
+-- sorryAx contribution. The axioms are the KERNEL of reality; the #print
+-- below shows the live trace at every build.
 #print axioms universe_is_typechecker
 
 /-! ## Part VII: The Defense Against Hidden Variables

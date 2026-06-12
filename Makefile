@@ -778,6 +778,20 @@ narrative-audit:
 graph-audit:
 	@python3 scripts/graph-audit.py $(if $(STRICT),--strict,)
 
+# Modesty audit (s648): the INVERSE of the four honest-count detectors.
+# They catch overclaims; this catches UNDER-claiming staleness — prose
+# narrating the formal state as weaker than it is (retired axioms
+# described as live, closed sorrys advertised as open, stale
+# "axiom-discharged" capstone stories). Born from the 2026-06-10
+# all-papers audit, where every drift instance ran this direction.
+# Standalone (not in INTEGRITY_CHECKS; see memory
+# project_doc_count_traps). Advisory by default; STRICT=1 fails on any
+# non-allowlisted finding. Allowlist: .modesty-allowlist.json
+# (reason-required entries; reviewed at paper version bumps).
+.PHONY: modesty-audit
+modesty-audit:
+	@python3 scripts/detect-modesty-drift.py $(if $(STRICT),--strict,)
+
 # Session 311 (O3): parallel-dispatch outcomes matrix.
 # Shows which strategies land / stall per target; identifies hot targets
 # (≥ 2 fails, 0 successes). Writes .parallel-outcomes.json for briefing

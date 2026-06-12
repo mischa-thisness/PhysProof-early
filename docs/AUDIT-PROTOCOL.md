@@ -57,6 +57,7 @@ Wall-clock cost: ~1-2 seconds.
 | **Exfalso-vacuous** | `detect-exfalso-vacuous.py` | `.exfalso-vacuous-report.json` | Proofs opening with `exfalso`/`absurd` from an unsatisfiable hypothesis (False → anything). Session 247: 1 high-severity (`bit_implies_it`). | `make exfalso` |
 | **Unused-hypothesis** | `detect-unused-hypothesis.py` | `.unused-hypothesis-report.json` | Theorems with cosmetic binders that never appear in conclusion, proof body, or any other binder's type. Session 247: 76 findings, 7 with 3+ unused. | `make unused-hyp` |
 | **Proof-kind classifier** | `classify-proof-kind.py` | `.proof-kind-summary.json` | Joins the above + conditional-form + vacuous into a bucketed breakdown per `.sorry-db` entry: `genuine` / `specified` / `axiom_discharged` / `vacuous`. Session 247: 653 genuine / 20 specified / 12 axiom_discharged / 1 vacuous of 686 "done". | `make proof-kind` (or `make honest` for markdown) |
+| **Modesty audit** | `detect-modesty-drift.py` | `.modesty-audit-report.json` | The INVERSE direction: under-claiming staleness — retired axioms narrated as live, closed sorrys advertised as open, stale "axiom-discharged" capstone stories. Born from the 2026-06-10 all-papers audit (65 findings, all under-claims). Advisory standalone (not in `INTEGRITY_CHECKS`); `STRICT=1` gates; allowlist `.modesty-allowlist.json` (reason-required). | `make modesty-audit` |
 
 `make honesty` runs all four plus the classifier with human-readable output.
 Every capstone theorem flagged as conditional-form has an honest `*_unconditional`

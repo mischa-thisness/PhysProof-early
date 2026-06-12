@@ -1,0 +1,74 @@
+{
+  "generated": "2026-06-12T00:25:32.912831+00:00",
+  "dead_axiom_narration": [],
+  "closed_sorry_advertising": [],
+  "stale_discharge_narration": [],
+  "allowlisted": [
+    {
+      "name": "stones_quotient_convergence_axiom",
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 2228,
+      "check": "dead-axiom",
+      "reason": "names no live axiom declaration; no retirement qualifier within the window",
+      "context": "generators). 2. The `stones_quotient_convergence_axiom` is the dominated-conve",
+      "self_annotated": true,
+      "allowlist_reason": "Abandoned-plan postmortem (s336): the axiom was PROPOSED and never created; the 'Why this was abandoned' qualifier sits one paragraph above the qualifier window. Honest engineering history, not drift."
+    },
+    {
+      "name": "courant_fischer_intermediate_k_axiom",
+      "file": "Papers/yang-mills/index.html",
+      "line": 1195,
+      "check": "dead-axiom",
+      "reason": "names no live axiom declaration; no retirement qualifier within the window",
+      "context": "d></tr> <tr><td><code>courant_fischer_intermediate_k_axiom</code></td><td class=",
+      "self_annotated": false,
+      "allowlist_reason": "V0.1 (2026-05-11) commit-pinned snapshot; the axiom was live at the pin (deleted 2026-05-26, ST-A8). The paper's own \u00a76 carries the explicit evolution disclaimer. Refresh the \u00a77 table at V0.2."
+    },
+    {
+      "name": "courant_fischer_intermediate_k_axiom",
+      "file": "Papers/yang-mills/drafts/07-axioms.tex",
+      "line": 277,
+      "check": "dead-axiom",
+      "reason": "names no live axiom declaration; no retirement qualifier within the window",
+      "context": "tions.lean & 6 \\\\ courant_fischer_intermediate_k_axiom & 0 & P/Found",
+      "self_annotated": false,
+      "allowlist_reason": "LaTeX twin of the V0.1 pinned \u00a77 axiom table (see index.html entry). Refresh at V0.2."
+    },
+    {
+      "name": "open companion",
+      "file": "Papers/yang-mills/index.html",
+      "line": 1555,
+      "check": "closed-sorry",
+      "reason": "advertises an open sorry but `lattice_to_wightman_unconditional_strong` is closed (status=done / assert_no_sorry-guarded)",
+      "decl": "lattice_to_wightman_unconditional_strong",
+      "counted_as_done": true,
+      "context": "_strong</code> is declared as an open companion to its proved partner and carrie",
+      "self_annotated": true,
+      "allowlist_reason": "V0.1 (2026-05-11) pinned snapshot: lattice_to_wightman_unconditional_strong was open at the pin and closed in session 450, after publication. \u00a76 evolution disclaimer applies. Rewrite the \u00a76.4 'strong form is open' passage at V0.2."
+    },
+    {
+      "name": "open companion",
+      "file": "Papers/yang-mills/drafts/11-limits.tex",
+      "line": 98,
+      "check": "closed-sorry",
+      "reason": "advertises an open sorry but `lattice_to_wightman_unconditional_strong` is closed (status=done / assert_no_sorry-guarded)",
+      "decl": "lattice_to_wightman_unconditional_strong",
+      "counted_as_done": true,
+      "context": "tional_strong} is declared as an open companion to its proved partner and carrie",
+      "self_annotated": true,
+      "allowlist_reason": "LaTeX twin of the V0.1 pinned 'strong form is open' passage (see index.html entry). Rewrite at V0.2."
+    }
+  ],
+  "stats": {
+    "files_scanned": 424,
+    "lean_files": 295,
+    "doc_files": 129,
+    "live_axioms": 109,
+    "dead_axiom_findings": 0,
+    "closed_sorry_findings": 0,
+    "stale_discharge_findings": 0,
+    "total_findings": 0,
+    "suppressed_by_qualifier": 160,
+    "allowlisted": 5
+  }
+}

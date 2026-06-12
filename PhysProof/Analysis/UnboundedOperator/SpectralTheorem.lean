@@ -8,7 +8,7 @@ blockedBy: spectral_measure
 milestone: true
 desc: T = ∫ λ dE(λ) — the spectral theorem for unbounded self-adjoint operators
 relevance: THE central theorem. Without it, the mass gap of the Yang-Mills Hamiltonian cannot be rigorously defined. Every physical observable's measurement theory rests on this theorem.
-diffRationale: The spectral theorem for unbounded self-adjoint operators is a ~1000-line proof in textbooks. Strategy: bounded transform B = T(I+T²)^{-1/2}, apply Mathlib's CFC for bounded operators, lift back. No existing formalization in any proof assistant. 1 open sorry remains (spectral_theorem). functionalCalculus_comp removed session 194 (placeholder with sorry in RHS).
+diffRationale: The spectral theorem for unbounded self-adjoint operators is a ~1000-line proof in textbooks. Strategy: bounded transform B = T(I+T²)^{-1/2}, apply Mathlib's CFC for bounded operators, lift back. No existing formalization in any proof assistant. The former open sorry (spectral_theorem) closed — currently backed by the private in-house spectral_theorem_axiom, whose discharge is charter Layer-2 build-queue work. functionalCalculus_comp removed session 194 (placeholder with sorry in RHS).
 integrity: 100
 findings: 0
 contagion: 0
@@ -1844,8 +1844,9 @@ and idempotent), this yields the conclusion.
 
 **Session 201 decision**: Defer closure until blocker (1) (bridge lemma) is built
 as its own file (`integralBounded_eq_scalarIntegral` in PVMMeasureIntegration.lean).
-Blocker (2) requires an architectural decision (which fix option above) that is
-out of scope for a single proof session. The sorry is retained as-is.
+Blocker (2) requires an architectural decision (which fix option above) that was
+out of scope for a single proof session. The sorry was retained as-is at that
+session (it has since closed; see the file header for the current posture).
 
 **Bypass route used elsewhere in the codebase**: `scalarMeasure_diag_eq_of_represents`
 still passes the hypothesis `Represents` through; downstream of that

@@ -72,7 +72,7 @@ Open [`PhysProof/Foundations/Awareness/Core.lean`](../PhysProof/Foundations/Awar
 
 - Four predicates: `AlphabetizationClosure`, `ThermodynamicGrounding`, `HonestlyClassifies`, `EmpiricallyAnchored`.
 - Their conjunction: `IsAware ε := A1 ∧ A2 ∧ A3 ∧ A4`.
-- Zero `sorry`, zero axiom. The full discharge chain for PhysProof-as-subject-matter lives in the companion `PhysProof.lean` file, axiom-discharged against four instance-specific axioms.
+- Zero `sorry`, zero axiom. The full proof chain for PhysProof-as-subject-matter lives in the companion `PhysProof.lean` file — genuine since session 340, when the four former instance-specific axioms were retired to stub-witness theorems (A1's in session 314).
 
 That file is a good study-sample for how this project writes Lean: heavy docstrings with physics citations, nothing vacuous, honest `_unconditional` companion sitting alongside for the capstone.
 

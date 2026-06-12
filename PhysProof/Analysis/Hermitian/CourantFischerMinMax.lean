@@ -72,22 +72,22 @@ FiniteDimSpectral.lean:841). The proof strategy is induction on `k`:
   subspace-monotonicity of inf-sup transports the min-max from the
   restricted to the full space.
 
-## Current status (session 476, ST-A8 scaffolding)
+## Status (scaffolded session 476 for ST-A8; completed — refreshed s648)
 
-The file is the scaffold for the charter Layer 1 retirement. Base-case
-proof and the inductive step are open `sorry`s with named referents.
+The file was the scaffold for the charter Layer 1 retirement; the plan
+completed in full. Base case and inductive step are closed (status=done
+in `.sorry-db`):
 
-* `courant_fischer_min_max_base`: open, ~30 LOC plan via Rayleigh
-  scale-invariance + `finrank_eq_one_iff_of_nonzero`.
-* `courant_fischer_min_max_step`: open, ~120 LOC plan via
-  `eigenvectorBasis` restriction + `Submodule.orthogonal` machinery.
+* `courant_fischer_min_max_base`: closed (Rayleigh scale-invariance +
+  `finrank_eq_one_iff_of_nonzero`, as planned).
+* `courant_fischer_min_max_step`: closed (`eigenvectorBasis` restriction
+  + `Submodule.orthogonal` machinery, as planned).
 * `courant_fischer_min_max`: composes the above via `Nat.rec`.
 
-When `courant_fischer_min_max` is closed (zero sorry), update
-`PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean` to
-discharge `courant_fischer_intermediate_k_axiom` against
-`courant_fischer_min_max`, then prune the axiom and its
-`mathlibDebtItems` entry (`PhysProof/Axioms/MathLibDebt.lean:635`).
+The downstream plan also landed: `FiniteDimSpectral.lean` discharged the
+former `courant_fischer_intermediate_k_axiom` (session 396 discharge
+note there), and ST-A8 subsequently deleted the axiom and its
+`mathlibDebtItems` entry outright (commit 533551d20).
 -/
 
 namespace PhysProof.Analysis.Hermitian

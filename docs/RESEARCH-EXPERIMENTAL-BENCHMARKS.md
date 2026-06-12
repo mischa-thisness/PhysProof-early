@@ -330,8 +330,10 @@ is the multi-experiment, multi-substrate, multi-temperature confirmation.
 
 ### 3.2 A4 — empirical anchoring (PDG/CODATA precision floor)
 
-**Predicate.** `pdg_codata_benchmark_axiom` — PhysProof's predictions agree
-with the PDG/CODATA benchmark within tolerance ε.
+**Predicate.** `pdg_codata_benchmark` (stub-witness theorem; the former
+`pdg_codata_benchmark_axiom` was retired in s340) — PhysProof's predictions
+agree with the PDG/CODATA benchmark within tolerance ε; the rich interval-
+membership form landed s612 as `physproof_A4_empirical` (`Awareness/Empirical.lean`).
 
 **Current empirical floor (CODATA 2022).**
 

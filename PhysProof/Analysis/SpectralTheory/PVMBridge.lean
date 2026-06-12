@@ -392,8 +392,9 @@ private theorem spectralPVM_exists (T : BoundedSelfAdjoint H) :
 
 /-- The spectral PVM for a bounded self-adjoint operator.
     Defined via `Exists.choose` from `spectralPVM_exists`.
-    The sorry is now in the existence theorem (Prop-valued),
-    not in the definition body, eliminating contagion risk. -/
+    The existence content lives in the (Prop-valued, since-proved)
+    existence theorem, not in the definition body — the placement
+    originally chosen to keep the then-open sorry contagion-free. -/
 noncomputable def spectralPVM (T : BoundedSelfAdjoint H) :
     ProjectionValuedMeasure H :=
   (spectralPVM_exists T).choose

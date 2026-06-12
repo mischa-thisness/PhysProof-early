@@ -141,10 +141,9 @@ clustering of Wilson loop correlations corresponds to quark confinement (the are
 while in condensed matter physics, the same decay characterizes insulating phases where
 electrons are localized by a band gap. Of nine declarations in the main development, four
 are fully proved -- including the spectral gap dichotomy (gapped-or-gapless, by classical
-excluded middle) and the complete algebraic theory of connected correlations -- leaving
-one open sorry on exponential_decay_implies_spectral_gap, the substantially harder
-converse direction requiring construction of correlation-detecting observables and
-quasi-locality of low-energy states, infrastructure not yet available in the library. The
+excluded middle) and the complete algebraic theory of connected correlations -- and
+exponential_decay_implies_spectral_gap, the substantially harder converse direction,
+formerly the file's one open sorry and since closed as a genuine proof. The
 file also develops a log-Sobolev inequality pathway (Stroock-Zegarlinski) as an
 alternative route to spectral gaps, connecting to the Eriksson lattice Yang-Mills program.
 -/
