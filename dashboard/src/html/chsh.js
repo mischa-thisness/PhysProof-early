@@ -191,6 +191,10 @@ export const CHSH_HTML = `<!DOCTYPE html>
   /* mobile tightening */
   @media (max-width: 520px) {
     body { padding: 1.6rem 0.9rem 4rem; }
+    /* Correlation table: 5 columns x 78px min-width overflowed 320-360px phones.
+       Scroll it horizontally and tighten cells. (mobile-audit P1) */
+    table.corr { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; white-space: nowrap; max-width: 100%; }
+    table.corr th, table.corr td { min-width: 54px; padding: 0.4rem 0.5rem; }
     .slider-row {
       grid-template-columns: 28px 1fr 70px;
       grid-template-areas:

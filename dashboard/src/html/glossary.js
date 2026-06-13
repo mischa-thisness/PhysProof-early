@@ -32,7 +32,7 @@ export const GLOSSARY_HTML = `<!DOCTYPE html>
   p { margin: 0.4rem 0 0.8rem; color: var(--fg); }
   ul { padding-left: 1.2rem; margin: 0.4rem 0 0.8rem; }
   li { margin: 0.25rem 0; }
-  code { font-family: inherit; background: var(--code-bg); padding: 0.08em 0.4em; border-radius: 2px; font-size: 0.92em; color: var(--accent2); }
+  code { font-family: inherit; background: var(--code-bg); padding: 0.08em 0.4em; border-radius: 2px; font-size: 0.92em; color: var(--accent2); overflow-wrap: anywhere; word-break: break-word; }
   .katex { font-size: 1em !important; }
   .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
   .footer-note { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); color: var(--fg-mute); font-size: 11.5px; font-style: italic; }

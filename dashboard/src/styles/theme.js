@@ -23,15 +23,18 @@ export const THEME_CSS = `
   --border2: light-dark(#ced4da, #2a2a2a);
   --border3: light-dark(#adb5bd, #333);
 
-  /* Text hierarchy */
+  /* Text hierarchy — light-theme greys darkened + dark-theme muted lifted so the
+     secondary/tertiary tiers clear WCAG AA (the old --text-muted was 1.97:1 light
+     / 2.61:1 dark, --text3 3.15:1 light); hierarchy preserved text2<text3<muted.
+     (mobile-audit a11y P2) */
   --text: light-dark(#495057, #ccc);
-  --text2: light-dark(#6c757d, #888);
-  --text3: light-dark(#868e96, #888);
-  --text4: light-dark(#6c757d, #999);
+  --text2: light-dark(#656d75, #9a9a9a);
+  --text3: light-dark(#6a7178, #909090);
+  --text4: light-dark(#656d75, #999);
   --heading-color: light-dark(#111111, #eee);
   --text-bright: light-dark(#212529, #ddd);
   --text-dim: light-dark(#495057, #bbb);
-  --text-muted: light-dark(#adb5bd, #555);
+  --text-muted: light-dark(#767d84, #8a8a8a);
   --text-code: light-dark(#8b3a3a, #daa);
 
   /* Brand accent colors (darkened ~12% for WCAG AA on light bg) */

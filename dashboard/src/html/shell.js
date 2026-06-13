@@ -19,8 +19,8 @@ const HTML_HEAD = `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>
 (function(){
-  var t=localStorage.getItem('theme');
-  if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);
+  try{var t=localStorage.getItem('theme');
+  if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(_){}
 })();
 </script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 88'><path d='M 20 18 V 60 A 30 30 0 0 0 80 60 V 22' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><line x1='20' y1='40' x2='40' y2='40' stroke='white' stroke-width='5' stroke-linecap='round'/><line x1='60' y1='40' x2='80' y2='40' stroke='white' stroke-width='5' stroke-linecap='round'/><circle cx='20' cy='11' r='9' fill='white'/><circle cx='80' cy='11' r='9' fill='none' stroke='white' stroke-width='4'/></svg>">
@@ -1067,13 +1067,13 @@ function cycleTheme() {
   var current = html.getAttribute('data-theme');
   if (current === 'dark') {
     html.setAttribute('data-theme', 'light');
-    localStorage.setItem('theme', 'light');
+    try { localStorage.setItem('theme', 'light'); } catch (_) {}
   } else if (current === 'light') {
     html.removeAttribute('data-theme');
-    localStorage.removeItem('theme');
+    try { localStorage.removeItem('theme'); } catch (_) {}
   } else {
     html.setAttribute('data-theme', 'dark');
-    localStorage.setItem('theme', 'dark');
+    try { localStorage.setItem('theme', 'dark'); } catch (_) {}
   }
   applyThemeTransition();
   updateToggleIcon();
@@ -5312,7 +5312,10 @@ function renderHeader() {
       var menu = document.createElement('div');
       menu.id = 'tab-more-menu';
       menu.setAttribute('role', 'menu');
-      menu.style.cssText = 'position:fixed;bottom:calc(56px + env(safe-area-inset-bottom));right:8px;z-index:101;background:var(--bg1);border:1px solid var(--border);border-radius:8px;box-shadow:var(--modal-shadow);padding:6px 0;min-width:180px';
+      // max-height + scroll so all 15 items stay reachable on short phones —
+      // the menu is ~615px tall and the top entries previously overflowed above
+      // the viewport with no way to scroll to them. (mobile-audit P2)
+      menu.style.cssText = 'position:fixed;bottom:calc(var(--tabbar-h, 56px) + 4px);right:8px;z-index:101;background:var(--bg1);border:1px solid var(--border);border-radius:8px;box-shadow:var(--modal-shadow);padding:6px 0;min-width:180px;max-width:calc(100vw - 16px);max-height:calc(100dvh - var(--tabbar-h, 56px) - 16px);overflow-y:auto;-webkit-overflow-scrolling:touch';
       // Inject CSS for menu items once (avoids the inline onmouseover apostrophe trap)
       if (!document.getElementById('more-menu-style')) {
         var ms = document.createElement('style');
@@ -5484,6 +5487,12 @@ function initWelcomeCard() {
 // Handles clicks in drawer (innerHTML copy loses handlers), data view cards,
 // pipeline cards, and any future dynamically-rendered link containers.
 function initLinkDelegation() {
+  // Pure document-level delegation — bind exactly once. renderHeader() runs on
+  // every navigation AND every poll re-render, so an unguarded re-bind stacked
+  // N identical listeners; the SVG-explain panel toggle then fired N times and
+  // went dead at even N (toggle back to start). (mobile-audit P1)
+  if (window._linkDelegationBound) return;
+  window._linkDelegationBound = true;
   document.addEventListener('click', function(e) {
     // Glossary links — /glossary or /glossary#anchor — open the modal overlay
     // instead of navigating away. Existing target="_blank" links across the
@@ -14181,15 +14190,24 @@ function renderSorrysView() {
   var filterRow =
     '<div style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;align-items:center">'
     + '<input type="search" id="sorry-q" placeholder="Filter by name or file\\u2026" value="' + esc(qFilter) + '" aria-label="Filter sorrys" style="background:var(--bg2);border:1px solid var(--border);color:var(--text);padding:5px 9px;border-radius:4px;font-family:inherit;font-size:11px;min-width:200px">'
-    + '<span style="color:var(--text3);font-size:11px;margin-left:8px">Pillar</span>'
+    + '<span class="sorry-filter-group"><span class="sorry-filter-label">Pillar</span>'
     + ['all','yang_mills','gut','bootstrap','riemann'].map(function(k) { return pillBtn(k.replace('_',' '), k, 'pillar', pillarFilter === k); }).join('')
-    + '<span style="color:var(--text3);font-size:11px;margin-left:8px">Difficulty</span>'
+    + '</span>'
+    + '<span class="sorry-filter-group"><span class="sorry-filter-label">Difficulty</span>'
     + ['all','trivial','easy','medium','hard','research','goodfirst'].map(function(k) { return pillBtn(k === 'goodfirst' ? 'Good-First (' + goodFirstCount + ')' : k, k, 'diff', diffFilter === k); }).join('')
-    + '<span style="color:var(--text3);font-size:11px;margin-left:8px">Status</span>'
+    + '</span>'
+    + '<span class="sorry-filter-group"><span class="sorry-filter-label">Status</span>'
     + ['all','open','stuck'].map(function(k) { return pillBtn(k, k, 'tag', tagFilter === k); }).join('')
+    + '</span>'
     + '<span style="color:var(--text3);font-size:11px;margin-left:auto"><strong style="color:var(--amber)">' + filtered.length + '</strong> shown \\u00b7 ' + open.length + ' total open</span>'
     + '</div>'
     + '<style>'
+    // Keep each label glued to its own pills so a wrapping flex row never strands
+    // a label at a line end; on phone each group becomes a full-width block with
+    // its label sitting above its pills. (mobile-audit P2)
+    + '.sorry-filter-group{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}'
+    + '.sorry-filter-label{color:var(--text3);font-size:11px}'
+    + '@media (max-width:599px){.sorry-filter-group{flex-basis:100%;width:100%}.sorry-filter-label{flex-basis:100%;width:100%;margin-bottom:2px}}'
     + '.sorry-filter-pill{background:var(--bg2);border:1px solid var(--border);color:var(--text2);font-size:10px;padding:3px 8px;border-radius:11px;cursor:pointer;font-family:inherit}'
     + '.sorry-filter-pill.active{background:var(--amber);color:var(--bg);border-color:var(--amber)}'
     + '.sorry-filter-pill:hover{border-color:var(--amber)}'
@@ -14418,9 +14436,9 @@ function renderLessonsView() {
     return '<div style="display:flex;gap:10px;padding:10px 14px;border-bottom:1px solid var(--border);align-items:flex-start">'
       + '<span style="flex-shrink:0;font-size:9px;color:' + (byType[l.type] || 'var(--text3)') + ';text-transform:uppercase;letter-spacing:0.6px;min-width:80px">' + esc(l.type) + '</span>'
       + '<div style="flex:1;min-width:0">'
-      + '<div style="font-size:12px;color:var(--text);line-height:1.5">' + esc(l.message) + '</div>'
-      + '<div style="font-size:9px;color:var(--text3);margin-top:4px">'
-      + (l.target ? 'target: <code>' + esc(l.target) + '</code> \\u00b7 ' : '')
+      + '<div style="font-size:12px;color:var(--text);line-height:1.5;overflow-wrap:anywhere">' + esc(l.message) + '</div>'
+      + '<div style="font-size:9px;color:var(--text3);margin-top:4px;overflow-wrap:anywhere">'
+      + (l.target ? 'target: <code style="word-break:break-all">' + esc(l.target) + '</code> \\u00b7 ' : '')
       + 'session ' + esc(String(l.session))
       + '</div>'
       + '</div>'
@@ -14461,24 +14479,48 @@ function renderHonestHistoryView() {
     _surfaceShell('Honest-Count Trajectory', '', '<div class="state-loading"><div class="state-headline">No session history loaded</div></div>');
     return;
   }
-  var w = 1000, h = 300, padX = 50, padY = 20;
-  var maxN = Math.max.apply(null, history.map(function(r) { return r.proved || 0; }).concat([1]));
-  var minS = history.length ? (history[0].session || 0) : 0;
-  var maxS = history.length ? (history[history.length-1].session || 0) : 0;
-  function x(s) { return padX + (maxS === minS ? 0 : (s - minS) / (maxS - minS) * (w - padX*2)); }
-  function y(n) { return h - padY - (n / maxN) * (h - padY*2); }
-  var path = history.map(function(r, i) { return (i ? 'L' : 'M') + x(r.session || 0) + ',' + y(r.proved || 0); }).join(' ');
+  // /api/history records carry { timestamp, done, total, ready, blocked, stuck };
+  // there is no "session"/"proved" field, so the old r.session/r.proved reads
+  // collapsed every point to (x=0, y=0) — a flat degenerate line. Plot the real
+  // shape: x by record index (date-labelled), y by the proved (done) count.
+  // (mobile-audit P1)
+  var w = 1000, h = 300, padX = 56, padY = 24;
+  function val(r) { return r.done != null ? r.done : (r.proved || 0); }
+  var hasSession = history.some(function(r) { return r.session != null; });
+  var vals = history.map(val);
+  var maxN = Math.max.apply(null, vals.concat([1]));
+  var minN = Math.min.apply(null, vals);
+  // Zoom the y-domain to the data range (the recent window is a near-plateau:
+  // a 0-anchored axis would hide all motion). Real endpoint values are printed
+  // on the axis so the slope is never misread.
+  var domLo = (minN === maxN) ? Math.max(0, minN - 1) : minN;
+  var domHi = (minN === maxN) ? minN + 1 : maxN;
+  function x(i) { return padX + (history.length <= 1 ? 0 : i / (history.length - 1) * (w - padX*2)); }
+  function y(n) { return h - padY - ((n - domLo) / (domHi - domLo)) * (h - padY*2); }
+  var path = history.map(function(r, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(val(r)).toFixed(1); }).join(' ');
+  function shortDate(ts) { if (!ts) return ''; var d = new Date(ts); return isNaN(d.getTime()) ? '' : ((d.getMonth()+1) + '/' + d.getDate()); }
+  var firstDate = shortDate(history[0].timestamp);
+  var lastDate = shortDate(history[history.length-1].timestamp);
+  // Framework-inflection annotations are session-indexed; only render them when
+  // the records actually carry session numbers (the recent rolling window does
+  // not — those sessions predate it).
   var ANNOT = [
     { s: 247, label: 'honest-count framework' },
     { s: 273, label: 'silent findings -> 0' },
     { s: 308, label: 'regime detection live' },
     { s: 392, label: 'longest single-target arc' }
   ];
-  var annotMarks = ANNOT.filter(function(a) { return a.s >= minS && a.s <= maxS; }).map(function(a) {
-    var ax = x(a.s);
-    return '<line x1="' + ax + '" y1="' + padY + '" x2="' + ax + '" y2="' + (h-padY) + '" stroke="var(--amber)" stroke-width="0.5" stroke-dasharray="3 3" opacity="0.5"/>'
-      + '<text x="' + ax + '" y="' + (padY-4) + '" font-size="9" fill="var(--amber)" text-anchor="middle">s' + a.s + '</text>';
-  }).join('');
+  var annotMarks = '';
+  if (hasSession) {
+    annotMarks = ANNOT.map(function(a) {
+      var idx = -1;
+      for (var k = 0; k < history.length; k++) { if (history[k].session === a.s) { idx = k; break; } }
+      if (idx < 0) return '';
+      var ax = x(idx);
+      return '<line x1="' + ax + '" y1="' + padY + '" x2="' + ax + '" y2="' + (h-padY) + '" stroke="var(--amber)" stroke-width="0.5" stroke-dasharray="3 3" opacity="0.5"/>'
+        + '<text x="' + ax + '" y="' + (padY-4) + '" font-size="9" fill="var(--amber)" text-anchor="middle">s' + a.s + '</text>';
+    }).join('');
+  }
   var bucketHtml = '';
   if (pk) {
     var c = pk.counts || {};
@@ -14503,15 +14545,15 @@ function renderHonestHistoryView() {
   }
   var chart =
     '<svg class="honest-chart" viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;max-width:1000px;height:auto;background:var(--bg1);border:1px solid var(--border);border-radius:6px;padding:8px">'
-    + '<text x="' + (padX/2) + '" y="' + padY + '" font-size="9" fill="var(--text3)">' + maxN + '</text>'
-    + '<text x="' + (padX/2) + '" y="' + (h-padY) + '" font-size="9" fill="var(--text3)">0</text>'
-    + '<text x="' + padX + '" y="' + (h-4) + '" font-size="9" fill="var(--text3)">session ' + minS + '</text>'
-    + '<text x="' + (w-padX) + '" y="' + (h-4) + '" font-size="9" fill="var(--text3)" text-anchor="end">session ' + maxS + '</text>'
+    + '<text x="' + (padX/2) + '" y="' + (padY+3) + '" font-size="9" fill="var(--text3)">' + maxN + '</text>'
+    + '<text x="' + (padX/2) + '" y="' + (h-padY) + '" font-size="9" fill="var(--text3)">' + domLo + '</text>'
+    + '<text x="' + padX + '" y="' + (h-4) + '" font-size="9" fill="var(--text3)">' + (firstDate || 'start') + '</text>'
+    + '<text x="' + (w-padX) + '" y="' + (h-4) + '" font-size="9" fill="var(--text3)" text-anchor="end">' + (lastDate || 'now') + '</text>'
     + annotMarks
     + '<path d="' + path + '" fill="none" stroke="var(--green)" stroke-width="2" vector-effect="non-scaling-stroke"/>'
     + '</svg>'
-    + '<div style="font-size:10px;color:var(--text3);margin-top:8px">Cumulative proved declarations (sourced from <code>/api/history</code>). Annotated marks: framework inflection points.</div>';
-  _surfaceShell('Honest-Count Trajectory', 'Watching the honest count evolve over ' + (maxS - minS + 1) + ' sessions. Are we proving more <em>genuinely</em>, or just shuffling buckets?', chart + bucketHtml);
+    + '<div style="font-size:10px;color:var(--text3);margin-top:8px">Proved (done) declarations over the last ' + history.length + ' recorded snapshots' + (firstDate && lastDate ? ' (' + firstDate + '\\u2013' + lastDate + ')' : '') + ', sourced from <code>/api/history</code>. Range ' + domLo + '\\u2013' + maxN + '.</div>';
+  _surfaceShell('Honest-Count Trajectory', 'Watching the honest count over the recorded window. Are we proving more <em>genuinely</em>, or just shuffling buckets?', chart + bucketHtml);
 }
 
 // ---- F7: Axiom-discharge simulator ---------------------------------------
@@ -14526,7 +14568,12 @@ function renderAxiomSimulatorView() {
     _surfaceShell('Axiom-Discharge Simulator', '', '<div class="state-loading"><div class="state-headline">Loading axiom stratification\\u2026</div></div>');
     return;
   }
-  var axioms = ax.axioms || ax.entries || (Array.isArray(ax) ? ax : []);
+  // Array.isArray check MUST win first: the live /api/intelligence payload is a
+  // bare 169-element array, and a bare array's ".axioms" is undefined while
+  // ".entries" resolves to Array.prototype.entries (a truthy function) — so the
+  // old "ax.axioms || ax.entries || ..." order bound the function, length 0, and
+  // the view fell through to the empty state on production. (mobile-audit P0)
+  var axioms = Array.isArray(ax) ? ax : (ax.axioms || (Array.isArray(ax.entries) ? ax.entries : []));
   if (!axioms.length && ax.by_level) {
     Object.keys(ax.by_level).forEach(function(lvl) {
       (ax.by_level[lvl] || []).forEach(function(a) { axioms.push(Object.assign({ level: lvl }, a)); });
@@ -17504,7 +17551,7 @@ function refreshFromAPI(apiKey) {
 
 function renderCurrentView() {
   var content = document.getElementById('content');
-  var SCROLLABLE = { sorrys: 1, 'awareness-live': 1, falsifiers: 1, lessons: 1, 'honest-history': 1 };
+  var SCROLLABLE = { sorrys: 1, 'awareness-live': 1, falsifiers: 1, lessons: 1, 'honest-history': 1, 'axiom-sim': 1 };
   if (content) {
     content.style.overflow = SCROLLABLE[currentView] ? 'auto' : 'hidden';
     content.style.padding = '0 20px';
@@ -17586,7 +17633,7 @@ function _tryOpenNodeFromHash() {
       selectedNode = found;
       syncAPP();
       if (currentView !== 'graph') {
-        try { setView('graph'); } catch (_) {}
+        try { navigateTo('graph'); } catch (_) {}
       }
       renderDetail();
       renderGraph();
@@ -17606,7 +17653,11 @@ function _showStaleDataNotice(err) {
   if (!n) {
     n = document.createElement('div');
     n.id = 'stale-data-notice';
-    n.style.cssText = 'position:fixed;bottom:12px;right:12px;z-index:9999;background:var(--bg2);color:var(--amber);border:1px solid var(--amber);border-radius:6px;padding:6px 10px;font-size:11px;box-shadow:0 2px 8px rgba(0,0,0,.4)';
+    // Sit ABOVE the phone bottom-tab bar (--tabbar-h), never on top of it —
+    // a fixed bottom:12px overlay otherwise covered all 5 tabs and ate their
+    // taps while offline. pointer-events:none so it can never intercept a tap.
+    // (mobile-audit P1)
+    n.style.cssText = 'position:fixed;bottom:calc(var(--tabbar-h, 12px) + 8px);right:12px;max-width:calc(100vw - 24px);z-index:9990;background:var(--bg2);color:var(--amber);border:1px solid var(--amber);border-radius:6px;padding:6px 10px;font-size:11px;box-shadow:0 2px 8px rgba(0,0,0,.4);pointer-events:none';
     document.body.appendChild(n);
   }
   n.textContent = '⚠ Data refresh failed (' + ((err && err.message) || 'network') + ') — showing last good data; retrying on next poll…';
@@ -17617,7 +17668,17 @@ function _clearStaleDataNotice() {
 }
 
 async function fetchData(retries) {
-  if (retries === undefined) retries = 2;
+  // In-flight guard: a poll can take seconds to pull the multi-hundred-KB state
+  // blob; a 5s timer or a visibility/popstate resume firing meanwhile would stack
+  // overlapping polls (wasted bandwidth + last-writer-wins races). Skip a fresh
+  // tick while one is running; the retry recursion (retries defined) is exempt.
+  // (mobile-audit P2)
+  var _pollOwner = (retries === undefined);
+  if (_pollOwner) {
+    if (window._fetchInFlight) return;
+    window._fetchInFlight = true;
+    retries = 2;
+  }
   try {
     var [resp, refResp, narrResp] = await Promise.all([
       fetch('/api/state?include=sessions,events,sysmetrics'),
@@ -17895,7 +17956,7 @@ async function fetchData(retries) {
   } catch (err) {
     if (retries > 0) {
       await new Promise(function(r) { setTimeout(r, 1000); });
-      return fetchData(retries - 1);
+      return await fetchData(retries - 1);
     }
     console.error('fetchData error:', err);
     if (appData) {
@@ -17915,6 +17976,10 @@ async function fetchData(retries) {
       + '<div class="state-action"><button onclick="location.reload()">Retry</button></div>'
       + '<details style="margin-top:8px;font-size:10px;color:var(--text3)"><summary style="cursor:pointer">Technical details</summary><pre style="text-align:left;font-size:10px;margin-top:4px;color:var(--text2);white-space:pre-wrap">' + esc(err.stack || '') + '</pre></details>'
       + '</div>';
+  } finally {
+    // Clear the in-flight guard only for the owner call (return await above keeps
+    // the owner pending through the whole retry chain). (mobile-audit P2)
+    if (_pollOwner) window._fetchInFlight = false;
   }
 }
 
@@ -18664,8 +18729,12 @@ _readGraphStateFromURL();
 fetchData();
 loadClaudeMd();
 loadClaudeNatureMeta();
-// Eager-load intelligence data so stat-bar modals (proof-kind, effort) work from any view
-loadIntelData();
+// Intelligence data (~142KB gz) enriches the Trust/Frontier graph lenses + the
+// priority "hard right now" card and backs the stat-bar modals, but it is not
+// needed for first paint. Defer it off the critical boot path so it doesn't
+// compete with the initial state fetch on mobile/cellular; every modal already
+// lazy-loads it on demand via loadIntelData().then(...). (mobile-audit P1)
+(window.requestIdleCallback || function(f) { return setTimeout(f, 1200); })(function() { loadIntelData(); });
 
 // Update self-referential footer after first data load
 var _footerTimer = setInterval(function() {
@@ -18680,11 +18749,24 @@ setInterval(function() {
   updateRelativeTimes();
 }, 30000);
 
-// Periodic refresh — 5s on live view for real-time feel, 30s elsewhere
-var _pollTimer = setInterval(fetchData, currentView === 'live' ? 5000 : 30000);
+// Periodic refresh — 5s on live view for real-time feel, 30s elsewhere. On a
+// metered/slow connection (Save-Data, or 2g/3g effectiveType) back off to >=60s
+// so a phone on cellular isn't re-pulling the state blob every few seconds.
+// (mobile-audit P1)
+function _pollDelay() {
+  var base = (currentView === 'live') ? 5000 : 30000;
+  try {
+    var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (c && (c.saveData || c.effectiveType === '2g' || c.effectiveType === 'slow-2g' || c.effectiveType === '3g')) {
+      return Math.max(base, 60000);
+    }
+  } catch (_) {}
+  return base;
+}
+var _pollTimer = setInterval(fetchData, _pollDelay());
 function resetPollInterval() {
   clearInterval(_pollTimer);
-  _pollTimer = setInterval(fetchData, currentView === 'live' ? 5000 : 30000);
+  _pollTimer = setInterval(fetchData, _pollDelay());
 }
 
 // Pause/resume spinners AND polling when tab hidden/visible
@@ -18705,7 +18787,7 @@ document.addEventListener('visibilitychange', function() {
     if (window._pollPaused) {
       window._pollPaused = false;
       fetchData();
-      _pollTimer = setInterval(fetchData, currentView === 'live' ? 5000 : 30000);
+      _pollTimer = setInterval(fetchData, _pollDelay());
     }
   }
 });

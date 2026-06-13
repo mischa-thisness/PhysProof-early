@@ -2,11 +2,11 @@
 // These rules were lost during the ES module refactor (commit fac1cd9)
 export const BASE_CSS = `
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html { height: 100%; overflow: hidden; }
+html { height: 100%; overflow: hidden; overscroll-behavior: none; }
 body {
   background: var(--bg); color: var(--text);
   font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
-  height: 100vh; height: 100dvh; overflow: hidden;
+  height: 100vh; height: 100dvh; overflow: hidden; overscroll-behavior: none;
   display: flex; flex-direction: column;
 }
 #app-shell { display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; }
@@ -880,7 +880,17 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 @media (max-width: 1023px) {
   /* Grid layouts: single column */
   .main-3col { grid-template-columns: 1fr; height: 100%; overflow-y: auto; }
-  .main { grid-template-columns: 1fr; height: 100%; overflow-y: auto; }
+  /* Live view (Journals + Heartbeats + Feed) for the 600-1023 tablet tier.
+     The old single-column grid stacked left-col/right-col into auto rows, and
+     the panels are flex-basis:0 children — with no row height to grow into they
+     collapsed to ~2px and the whole feed/journal/heartbeats content became
+     unreachable. Flow them as a scrolling flex column with real min-heights so
+     .main scrolls internally (graph uses .main-3col, untouched). (mobile-audit P0) */
+  .main { display: flex; flex-direction: column; grid-template-columns: 1fr; height: 100%; overflow-y: auto; gap: 12px; }
+  .left-col, .right-col { display: flex; flex-direction: column; overflow: visible; gap: 12px; min-height: 0; }
+  .left-col > .journal-panel { flex: 0 0 auto; min-height: 56vh; max-height: none; }
+  .heartbeats-panel { flex: 0 0 auto; min-height: 44vh; max-height: none; }
+  .feed { flex: 0 0 auto; max-height: none; }
   .stats { grid-template-columns: repeat(3, 1fr); }
 
   /* Hide decorative elements */
@@ -900,6 +910,28 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   /* Wide report modal: collapse to single column on tablet & below */
   .mreport { grid-template-columns: 1fr; gap: 14px; padding: 20px 22px 22px; }
   .mreport-aside { border-left: none; border-top: 1px solid var(--border); padding-left: 0; padding-top: 14px; margin-top: 4px; }
+
+  /* ---- mobile-audit tablet-tier (600-1023) fixes ---- */
+  /* Header: stats wrap to their own full-width row so pills pack several across
+     instead of stacking one-per-row beside empty nav (header was ~477px at 768). */
+  .pp-header { row-gap: 6px; }
+  .pp-stats { flex-basis: 100%; margin-left: 0; }
+  /* Typography floor: these UI micro-labels are authored at 6-8px for the dense
+     desktop sidebar and are sub-legible on a tablet. Lift to an 8-9px floor. */
+  .bs-labels span { font-size: 8px; }
+  .spec-pct, .bs-pct, .univ-kname, .univ-kval, .univ-chain,
+  .explain-level-tag, .hardnow-chip, .hardnow-count, .hardnow-note,
+  .gauge-age, .gauge-reset, .thread-count, .feed-ctx-title, .feed-ctx-pct { font-size: 9px; }
+  /* Touch targets: real hit area for the feed lens pills + thread expander. */
+  .feed-lens-pill { min-height: 32px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; padding: 2px 10px; }
+  .thread-bar { padding: 8px; }
+  /* Hypothesis annotation edge-toggle is a 24px hover-only desktop control that
+     opens a 320-360px panel over a 768px tablet — hide through the whole tablet
+     tier, not just phone (was previously only hidden <=599). */
+  .hyp-panel-toggle { display: none !important; }
+  /* Footer glossary link is absolutely centered and collides with the credit
+     line at tablet widths; it stays reachable from the More menu. */
+  .wheeler-fierce-row a[href="/glossary"] { display: none !important; }
 }
 
 /* === PHONE TIER (<600px) — stacks with tablet rules above === */
@@ -952,7 +984,11 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   /* The flagship proved chip carries an inline progress bar and the longest text,
      so allow its contents to wrap to a second line inside the pill rather than
      forcing one nowrap row that could overflow narrow (320px) phones. */
-  .pp-stat-clickable:has(.pp-progress) { flex-wrap: wrap; white-space: normal; row-gap: 3px; }
+  .pp-stat-clickable:has(.pp-progress) { flex-wrap: wrap; white-space: normal; row-gap: 3px; flex-shrink: 1; min-width: 0; max-width: 100%; }
+  /* The base .pp-stat{flex-shrink:0} otherwise pinned the proved pill at its
+     content width, so the label + ratio % clipped at the viewport edge and the
+     s584 wrap rule above never engaged. Let the label ellipsis if still tight. */
+  .pp-stat-clickable:has(.pp-progress) .pp-stat-label { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
   /* Value dominant, label subordinate. Label kept at the s579 ~10px readability floor
      (it sits inline with the value, so it doesn't add pill height). */
   .pp-stat-value { font-size: 13px !important; line-height: 1.1; }
@@ -1114,11 +1150,26 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   #footer { display: none !important; }
   .wheeler-fierce-row { display: none !important; }
 
-  /* Hide the Hypothesis annotation edge-toggle on phone (audit s579 TYPO-04/LIVE-01/FEAT-02):
-     it is a 24px-wide desktop control opening a fixed 320px side panel that covers a ~360px
-     phone screen and floats over the live feed + honest-history chart. Desktop annotation
-     feature; not core mobile UX. */
-  .hyp-panel-toggle { display: none !important; }
+  /* (.hyp-panel-toggle hide now lives in the @media(max-width:1023px) block so it
+     also covers the 600-1023 tablet tier — mobile-audit P2.) */
+
+  /* Header title/subtitle must clear the fixed 44px hamburger button (top:8px;
+     right:12px) so trailing words aren't occluded. (mobile-audit P2) */
+  .pp-header-title, .pp-subtitle { padding-right: 50px; }
+  /* Respect the notch: push the fixed hamburger + header below the status bar on
+     notched iPhones (viewport-fit=cover is set). max() no-ops on flat-top devices
+     and desktop. (mobile-audit P3) */
+  .mobile-menu-btn { top: max(8px, env(safe-area-inset-top, 0px)); }
+  #header { padding-top: max(12px, env(safe-area-inset-top, 0px)); }
+  /* Contain pull-to-refresh / scroll-chaining so a swipe at the top of the feed
+     doesn't reload the page and discard feed position + filters. (mobile-audit P2) */
+  #content { overscroll-behavior-y: contain; }
+  /* Gauge / context meta rows: let the bar + percent + age wrap instead of the
+     percent painting over adjacent text and "REMAINING" truncating at the edge.
+     (mobile-audit P1) */
+  .feed-ctx { flex-wrap: wrap; }
+  .gauge-group { flex-wrap: wrap; white-space: normal; }
+  .gauge-group-bar { flex-basis: 100%; min-width: 0; }
 
   /* Event feed: tighter on phone (audit s579 TYPO-01 — lift read-text off the floor) */
   .event { padding: 8px 10px; }

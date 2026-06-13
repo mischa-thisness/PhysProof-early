@@ -11,7 +11,12 @@ export const COMPONENT_CSS = `
     bottom: 0;
     left: 0;
     right: 0;
-    height: 52px;
+    /* Paint the full --tabbar-h (52px + safe-area inset). With border-box the
+       inset padding then leaves a true 52px content row for the items, instead
+       of the inset eating into a fixed 52px box and collapsing the tappable row
+       to ~17px on home-indicator iPhones. Matches the --tabbar-h reservation
+       that #content/body already use. (mobile-audit P1) */
+    height: var(--tabbar-h, 52px);
     background: color-mix(in srgb, var(--bg1) 90%, transparent);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
