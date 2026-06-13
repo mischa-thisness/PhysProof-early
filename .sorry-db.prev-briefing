@@ -1,11 +1,11 @@
 {
-  "generated": "2026-06-12T16:31:25.462617",
+  "generated": "2026-06-13T07:36:37.469954",
   "stats": {
-    "total": 21,
-    "total_sorry_tokens": 21,
-    "done": 811,
+    "total": 20,
+    "total_sorry_tokens": 20,
+    "done": 812,
     "vacuous": 1,
-    "ready": 13,
+    "ready": 12,
     "blocked": 0,
     "stuck": 8,
     "in_progress": 0,
@@ -17,10 +17,10 @@
         "done_tokens": 58
       },
       "1": {
-        "open": 1,
-        "done": 163,
-        "open_tokens": 1,
-        "done_tokens": 163
+        "open": 0,
+        "done": 164,
+        "open_tokens": 0,
+        "done_tokens": 164
       },
       "2": {
         "open": 1,
@@ -120,12 +120,19 @@
           "result": "fail",
           "reason": "s646: briefing again ranked this #1 'COLD START' (strategy-card shows 0 attempts) but attempt-log shows 3 (s468/s469/s606). Same masked-orphan pattern as s605/s606. Type admits only the physically-meaningless Empty closure (refused per Physical Realism Principle). Named referent unchanged: lcqft_to_hkTheory_recovery bridge in HaagKastler.lean + Lorentzian-metric layer on GlobHypSpacetime (charter-layer, multi-session). NOT re-attacked; redirected to the genuine continuation: momentum operator P = F^-1 Q F via Mathlib fourierTransform L2 unitary (s645 recon).",
           "timestamp": "2026-06-09T19:36:55.386954"
+        },
+        {
+          "session": 649,
+          "strategy": "verification:statement-degenerate-closable",
+          "result": "fail",
+          "reason": "Pre-attempt checklist FAILED at vacuity/counterexample step: the \u03a3-type conclusion is degenerately TRUE \u2014 witness \u27e8fun _ => PEmpty, fun _ _ _ h => h, fun _ e => e.elim\u27e9 typechecks against the live build (probe via lake env lean, 2026-06-12). Closing as stated would be a 5th SUSPICIOUS_DEGENERATE-family instance (META/honest-count-triage-2026-06-12.md), caught while still open. No non-gameable strengthening expressible at current layer: GlobHypSpacetime has no metric/causal structure (spacelike separation unstateable), A.algebra has no Mul (HK locality unstateable; einsteinCausality is synTaut placeholder). Named referent: Lorentzian-metric layer on GlobHypSpacetime + algebra-multiplication layer + lcqft_to_hkTheory_recovery bridge in HaagKastler.lean (charter Layer 7/9 adjacency). In-file DO-NOT-CLOSE warning added at the sorry. Next session: do NOT attempt proof effort; this is a statement-level blocker until the referent lands, then restate against HKTheory.",
+          "timestamp": "2026-06-12T17:01:27.492192"
         }
       ],
       "note": "Stub created by attempt-log --allow-orphan; replace on next `make scan`.",
-      "attempts": 4,
-      "last_attempt": "2026-06-09T19:36:55.386954",
-      "last_attempt_notes": "[fail] verification:masked-phantom-recheck: s646: briefing again ranked this #1 'COLD START' (strategy-card shows 0 attempts) but attempt-log shows 3 (s468/s469/s606). Same masked-orphan pattern as s605/s606. Type admits only the physically-meaningless Empty closure (refused per Physical Realism Principle). Named referent unchanged: lcqft_to_hkTheory_recovery bridge in HaagKastler.lean + Lorentzian-metric layer on GlobHypSpacetime (charter-layer, multi-session). NOT re-attacked; redirected to the genuine continuation: momentum operator P = F^-1 Q F via Mathlib fourierTransform L2 unitary (s645 recon).",
+      "attempts": 5,
+      "last_attempt": "2026-06-12T17:01:27.492192",
+      "last_attempt_notes": "[fail] verification:statement-degenerate-closable: Pre-attempt checklist FAILED at vacuity/counterexample step: the \u03a3-type conclusion is degenerately TRUE \u2014 witness \u27e8fun _ => PEmpty, fun _ _ _ h => h, fun _ e => e.elim\u27e9 typechecks against the live build (probe via lake env lean, 2026-06-12). Closing as stated would be a 5th SUSPICIOUS_DEGENERATE-family instance (META/honest-count-triage-2026-06-12.md), caught while still open. No non-gameable strengthening expressible at current layer: GlobHypSpacetime has no metric/causal structure (spacelike separation unstateable), A.algebra has no Mul (HK locality unstateable; einsteinCausality is synTaut placeholder). Named referent: Lorentzian-metric layer on GlobHypSpacetime + algebra-multiplication layer + lcqft_to_hkTheory_recovery bridge in HaagKastler.lean (charter Layer 7/9 adjacency). In-file DO-NOT-CLOSE warning added at the sorry. Next session: do NOT attempt proof effort; this is a statement-level blocker until the referent lands, then restate against HKTheory.",
       "sorry_count": 0
     },
     {
@@ -2866,7 +2873,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 3157,
+      "line": 3161,
       "name": "lemma son_simple",
       "kind": "lemma",
       "decl_name": "son_simple",
@@ -2934,7 +2941,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 51] [success] (from journal)",
-      "line": 3176,
+      "line": 3180,
       "missing_typeclasses": [],
       "name": "instance SOSimple",
       "reference": "Montgomery-Zippin, Topological Transformation Groups, Ch. 4",
@@ -3925,7 +3932,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T13:31:01.879752",
       "last_attempt_notes": "",
-      "line": 194,
+      "line": 199,
       "missing_typeclasses": [],
       "name": "theorem hilbertSchmidtNormSq_basis_independent",
       "reference": "Reed & Simon, Methods of Modern Math. Physics I, Thm VI.22",
@@ -3940,13 +3947,13 @@
     },
     {
       "file": "PhysProof/Analysis/HilbertSchmidt.lean",
-      "line": 235,
+      "line": 270,
       "name": "theorem hilbertSchmidt_isCompact",
       "kind": "theorem",
       "decl_name": "hilbertSchmidt_isCompact",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Approximate T by finite-rank operators T_N = \u03a3_{n\u2264N} |e_n\u27e9\u27e8Te_n|.",
       "reference": "Reed & Simon, Vol I, Thm VI.22",
@@ -3958,9 +3965,9 @@
         "perron_frobenius",
         "transfer_positive"
       ],
-      "attempts": 1,
-      "last_attempt": "2026-03-21T00:00:00",
-      "last_attempt_notes": "[session 87] [success] 7 lines. Fintype ONB \u2192 finite-dim \u2192 LocallyCompact \u2192 compact operator",
+      "attempts": 2,
+      "last_attempt": "2026-06-12T16:53:48.277554",
+      "last_attempt_notes": "[success] direct:finite-rank-approximation-via-recon-pinned-lemmas: Proved inline in main after 4-agent parallel Mathlib recon pinned all 12 ingredient names. Route: F s = \u03a3_{n\u2208s} (innerSL \u2102 (b n)).smulRight (T (b n)); rank-one compact via factoring through locally compact \u2102 (isCompactOperator_of_locallyCompactSpace_rng + comp_clm); finite sums compact via compactOperator submodule; tail bound \u2016Tx - F s x\u2016 \u2264 \u221a(\u03a3_{n\u2209s}\u2016Tb_n\u2016\u00b2)\u00b7\u2016x\u2016 via Summable.sum_add_tsum_subtype_compl + norm_tsum_le_tsum_norm + new tsum_mul_le_sqrt_mul_sqrt (tsum Cauchy-Schwarz lifted from Real.sum_mul_le_sqrt_mul_sqrt) + Orthonormal.tsum_inner_products_le (Bessel); closure via tendsto_tsum_compl_atTop_zero + Filter.Tendsto.sqrt + squeeze_zero + isCompactOperator_of_tendsto. 2 build iterations (coercion-of-sum annotation; explicit family for the tail lemma). Axiom-clean [propext, Classical.choice, Quot.sound]. Mathlib has NO Hilbert-Schmidt theory \u2014 in-house charter Layer 1.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -3979,9 +3986,16 @@
           "source": "backfill",
           "strategy": "7 lines. Fintype ONB \u2192 finite-dim \u2192 LocallyCompact \u2192 compact operator",
           "timestamp": "2026-03-21T00:00:00"
+        },
+        {
+          "session": 649,
+          "strategy": "direct:finite-rank-approximation-via-recon-pinned-lemmas",
+          "result": "success",
+          "reason": "Proved inline in main after 4-agent parallel Mathlib recon pinned all 12 ingredient names. Route: F s = \u03a3_{n\u2208s} (innerSL \u2102 (b n)).smulRight (T (b n)); rank-one compact via factoring through locally compact \u2102 (isCompactOperator_of_locallyCompactSpace_rng + comp_clm); finite sums compact via compactOperator submodule; tail bound \u2016Tx - F s x\u2016 \u2264 \u221a(\u03a3_{n\u2209s}\u2016Tb_n\u2016\u00b2)\u00b7\u2016x\u2016 via Summable.sum_add_tsum_subtype_compl + norm_tsum_le_tsum_norm + new tsum_mul_le_sqrt_mul_sqrt (tsum Cauchy-Schwarz lifted from Real.sum_mul_le_sqrt_mul_sqrt) + Orthonormal.tsum_inner_products_le (Bessel); closure via tendsto_tsum_compl_atTop_zero + Filter.Tendsto.sqrt + squeeze_zero + isCompactOperator_of_tendsto. 2 build iterations (coercion-of-sum annotation; explicit family for the tail lemma). Axiom-clean [propext, Classical.choice, Quot.sound]. Mathlib has NO Hilbert-Schmidt theory \u2014 in-house charter Layer 1.",
+          "timestamp": "2026-06-12T16:53:18.934199"
         }
       ],
-      "proof_kind": "open"
+      "proof_kind": "genuine"
     },
     {
       "attempts": 0,
@@ -4005,7 +4019,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-03T20:22:53.365870",
       "last_attempt_notes": "proved: Mathlib eigenvectorBasis + Fin n reindex (session 149)",
-      "line": 285,
+      "line": 406,
       "missing_typeclasses": [],
       "name": "theorem compactSelfAdjoint_spectralDecomp",
       "reference": "Reed & Simon, Vol I, Thm VI.16; Conway, Thm II.5.1",
@@ -4040,7 +4054,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T13:31:01.879761",
       "last_attempt_notes": "",
-      "line": 322,
+      "line": 443,
       "missing_typeclasses": [],
       "name": "theorem positiveSelfAdjoint_sqrtExists",
       "reference": "Reed & Simon, Vol I, Thm VI.9",
@@ -4086,7 +4100,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 87] [success] 14 lines. K continuous on compact \u2192 bounded \u2192 integral finite",
-      "line": 370,
+      "line": 491,
       "missing_typeclasses": [],
       "name": "theorem continuousKernel_hilbertSchmidtNorm_finite",
       "reference": "Reed & Simon, Vol I, Thm VI.23",
@@ -23135,7 +23149,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T14:06:43.662208",
       "last_attempt_notes": "session 105: push_id axiom, 2 lines",
-      "line": 427,
+      "line": 443,
       "missing_typeclasses": [],
       "name": "theorem relative_cauchy_evolution",
       "reference": "Brunetti-Fredenhagen-Verch (2003), \u00a76",
@@ -23150,7 +23164,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 451,
+      "line": 467,
       "name": "theorem relative_cauchy_evolution_unconditional",
       "kind": "theorem",
       "decl_name": "relative_cauchy_evolution_unconditional",
@@ -23214,7 +23228,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-26T14:06:43.611144",
       "last_attempt_notes": "session 105: functoriality, 2 lines",
-      "line": 480,
+      "line": 496,
       "missing_typeclasses": [],
       "name": "theorem minkowski_recovers_poincare",
       "reference": "Brunetti-Fredenhagen-Verch (2003), \u00a73",
@@ -23229,7 +23243,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 505,
+      "line": 521,
       "name": "theorem minkowski_recovers_poincare_unconditional",
       "kind": "theorem",
       "decl_name": "minkowski_recovers_poincare_unconditional",
@@ -36111,7 +36125,7 @@
       ],
       "desc": "Hilbert-Schmidt and trace class operators \u2014 compact operator spectral infrastructure",
       "relevance": "Hilbert-Schmidt operators have \u2211\u2016Te_n\u2016\u00b2 < \u221e for any ONB. They form a two-sided ideal in B(H), are always compact, and their composition is trace class. The transfer matrix T for lattice gauge theory is Hilbert-Schmidt (continuous kernel on compact domain), so its spectral decomposition T = \u03a3 \u03bb_n |e_n\u27e9\u27e8e_n| follows. Without this, transferMatrix_positive (T = A\u2020A) cannot be proved.",
-      "diffRationale": "1 open sorry (hilbertSchmidt_isCompact, reopened 2026-06-11 when IsHilbertSchmidt was strengthened from the vacuous Fintype form to the genuine Summable form). Requires defining the HS norm, proving basis-independence, establishing compactness via finite-rank approximation, and connecting to Mathlib's IsCompactOperator and LinearMap.trace.",
+      "diffRationale": "0 open sorrys since 2026-06-12 (s649). hilbertSchmidt_isCompact was reopened 2026-06-11 when IsHilbertSchmidt was strengthened from the vacuous Fintype form to the genuine Summable form, then proved s649 via genuine finite-rank approximation (rank-one operators through locally compact \u2102, tail Cauchy-Schwarz + Bessel bound, isCompactOperator_of_tendsto). Mathlib carries no Hilbert-Schmidt theory; this is in-house charter Layer 1 mathematics.",
       "integrity": "0",
       "findings": "0",
       "contagion": "0",
@@ -36156,8 +36170,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Analysis/PerronFrobenius.lean",

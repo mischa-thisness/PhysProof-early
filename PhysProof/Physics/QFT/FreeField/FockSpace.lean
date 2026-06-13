@@ -4582,42 +4582,113 @@ theorem annihilation_component_eq (f : h) (Ψ : BoseFockSpace h) (n : ℕ) :
   · right; rfl
   · left; rfl
 
-/-- **Mathlib debt axiom (session 239):** Creation/annihilation adjointness on
-    bosonic Fock space.
+/-- **Sector-level completion adjoint** (session 650). The Hilbert-completion
+    lifts `creationH` / `annihilationH` inherit the algebraic sector adjointness
+    `annihilationComponent_adjoint`:
+    `⟪creationH f n x, y⟫_{n+1} = ⟪x, annihilationH f n y⟫_n`
+    for `x : BosonNParticleSpace h n` and `y : BosonNParticleSpace h (n+1)`.
 
-    **Mathematical content.** `⟨a†(f)Φ, Ψ⟩ = ⟨Φ, a(f)Ψ⟩` for every `f ∈ h`
-    and `Φ, Ψ ∈ F_+(h)`. Follows from the sector-level adjointness
-    `annihilationComponent_adjoint` combined with the `lp` direct-sum inner
-    product identity `⟨Φ, Ψ⟩ = ∑'ₙ ⟨Φₙ, Ψₙ⟩`.
+    Both sides are continuous sesquilinear forms; on the dense coe-image of the
+    algebraic symmetric power they reduce, via
+    `ContinuousLinearMap.completion_apply_coe` and
+    `UniformSpace.Completion.inner_coe`, to `annihilationComponent_adjoint`
+    (a fully discharged, sorry-free theorem since the s328-329 Fock refactor).
+    The identity then extends to the whole completion by `Completion.induction_on₂`.
 
-    **Mathlib gap.** PhysProof's `BosonNParticleSpaceAlg.instInnerProductSpace`
-    is a sorry'd instance (blocks on Mathlib's `SymmetricPower` inner
-    product). Also the sector-level `annihilationComponent_adjoint` still
-    contains a partial sorry (session 219 restructuring left two narrow
-    gaps). Until both upstream pieces arrive, this statement is taken as
-    Mathlib debt.
+    Reference: Reed & Simon Vol. II, Ch. X.7 (Prop. X.26). -/
+theorem creationH_adjoint (f : h) (n : ℕ)
+    (x : BosonNParticleSpace h n) (y : BosonNParticleSpace h (n + 1)) :
+    @inner ℂ _ _ (creationH h f n x) y =
+    @inner ℂ _ _ x (annihilationH h f n y) := by
+  refine UniformSpace.Completion.induction_on₂ x y ?_ (fun a b => ?_)
+  · exact isClosed_eq
+      (((creationH h f n).continuous.comp continuous_fst).inner continuous_snd)
+      (continuous_fst.inner ((annihilationH h f n).continuous.comp continuous_snd))
+  · rw [show creationH h f n
+            ((a : BosonNParticleSpaceAlg h n) :
+              UniformSpace.Completion (BosonNParticleSpaceAlg h n))
+          = ((creationComponentL h f n a : BosonNParticleSpaceAlg h (n + 1)) :
+              UniformSpace.Completion (BosonNParticleSpaceAlg h (n + 1))) from
+        (creationComponentL h f n).completion_apply_coe a,
+        show annihilationH h f n
+            ((b : BosonNParticleSpaceAlg h (n + 1)) :
+              UniformSpace.Completion (BosonNParticleSpaceAlg h (n + 1)))
+          = ((annihilationComponentL h f n b : BosonNParticleSpaceAlg h n) :
+              UniformSpace.Completion (BosonNParticleSpaceAlg h n)) from
+        (annihilationComponentL h f n).completion_apply_coe b]
+    erw [UniformSpace.Completion.inner_coe, UniformSpace.Completion.inner_coe]
+    exact annihilationComponent_adjoint h f n a b
 
-    **References.** Reed & Simon Vol. II, Ch. X.7; Bratteli-Robinson Vol. 2,
+/-- The `BoseFockSpace` inner product is the sector-wise `tsum` (the `lp` direct-sum
+    inner product), restated with the project's `instInnerProductSpace` so that `rw`
+    matches the explicit-instance form used throughout this file. -/
+private theorem fock_inner_eq_tsum (F G : BoseFockSpace h) :
+    @inner ℂ _ (instInnerProductSpace h).toInner F G
+      = ∑' n, @inner ℂ _ _ (F.1 n) (G.1 n) :=
+  lp.inner_eq_tsum F G
+
+/-- **Creation is the formal adjoint of annihilation, on the operators' domains**
+    (session 650 — corrected from the FALSE session-239 axiom; see NOTE below).
+
+    For `Φ, Ψ ∈ F₊(h)` whose creation/annihilation images are square-summable
+    (i.e. both operators act within their natural domain, not the
+    extension-by-zero of the `dite`), creation and annihilation are formal
+    adjoints: `⟨a†(f)Φ, Ψ⟩ = ⟨Φ, a(f)Ψ⟩`. Every finite-particle state satisfies
+    the two `Memℓp` hypotheses, so this is the honest adjoint identity on the
+    dense natural domain `D(a†(f)) × D(a(f))`.
+
+    **Proof.** `lp.inner_eq_tsum` expands both inner products sector-by-sector;
+    the creation side's 0-th sector vanishes, so a one-step index shift
+    (`Summable.tsum_eq_zero_add`) aligns it with the annihilation side, and
+    the sector-level `creationH_adjoint` equates the summands termwise.
+
+    **NOTE (session 650): the session-239 `creation_adjoint_axiom` was FALSE and
+    has been removed.** It asserted this identity for ALL `Φ, Ψ` with no domain
+    hypothesis. But `a†(f)` is unbounded — `creationComponent_tprod_sq_decomp`
+    gives `‖a†(f)ψ‖²_{n+2} = ⟨f,f⟩·‖ψ‖²_{n+1} + ‖a(f)ψ‖²_n`, so the per-sector
+    norm grows like `√(n+1)·‖f‖`. The total `dite` therefore sends a
+    domain-escaping `Φ` to `0`. Concretely on `h = ℂ`, `f = 1`: the normalized
+    vectors `v̂ₙ` give `‖a†(1)v̂ₙ‖² = n+1`, so `Φ` with `Φₙ = v̂ₙ/(n+1)` lies in
+    `lp²` (`∑ 1/(n+1)² < ∞`) while its creation image has `∑ 1/(n+1) = ∞`. Hence
+    `a†(1)Φ = 0` and `⟨a†(1)Φ, Ψ⟩ = 0`, yet `⟨Φ, a(1)Ψ⟩ ≠ 0` for a single-particle
+    `Ψ` (e.g. `Ψ = v̂₂`) whose annihilation overlaps `Φ₁`. The unrestricted
+    identity is thus refutable; only the domain-restricted form below is true.
+
+    References: Reed & Simon Vol. II, Ch. X.7; Bratteli-Robinson Vol. 2,
     Prop. 5.2.1. -/
-private axiom creation_adjoint_axiom (h : Type u) [NormedAddCommGroup h]
-    [InnerProductSpace ℂ h] [CompleteSpace h]
-    (f : h) (Φ Ψ : BoseFockSpace h) :
+theorem creation_adjoint (f : h) (Φ Ψ : BoseFockSpace h)
+    (hΦ : Memℓp (fun n => match n with
+        | 0 => (0 : BosonNParticleSpace h 0)
+        | k + 1 => creationH h f k (Φ.1 k)) 2)
+    (hΨ : Memℓp (fun n => annihilationH h f n (Ψ.1 (n + 1))) 2) :
     @inner ℂ _ (instInnerProductSpace h).toInner (creation h f Φ) Ψ =
-    @inner ℂ _ (instInnerProductSpace h).toInner Φ (annihilation h f Ψ)
-
-/-- The creation operator is the adjoint of the annihilation operator:
-    ⟨a†(f)Φ, Ψ⟩ = ⟨Φ, a(f)Ψ⟩ for all Φ, Ψ in appropriate domains.
-
-    Discharged in session 239 via `creation_adjoint_axiom` (Mathlib debt,
-    see that axiom's docstring for citations and Mathlib-gap analysis).
-
-    TODO: State properly once unbounded operator adjoint interface
-    from Analysis.UnboundedOperator.Adjoint is connected. The current
-    statement uses the Fock space inner product directly. -/
-theorem creation_adjoint (f : h) (Φ Ψ : BoseFockSpace h) :
-    @inner ℂ _ (instInnerProductSpace h).toInner (creation h f Φ) Ψ =
-    @inner ℂ _ (instInnerProductSpace h).toInner Φ (annihilation h f Ψ) :=
-  creation_adjoint_axiom h f Φ Ψ
+    @inner ℂ _ (instInnerProductSpace h).toInner Φ (annihilation h f Ψ) := by
+  -- Resolve the `dite` on both operators to their good (square-summable) branch.
+  have hcre : creation h f Φ
+      = (⟨fun n => match n with
+          | 0 => (0 : BosonNParticleSpace h 0)
+          | k + 1 => creationH h f k (Φ.1 k), hΦ⟩ : BoseFockSpace h) := by
+    simp only [creation]; rw [dif_pos hΦ]
+  have hann : annihilation h f Ψ
+      = (⟨fun n => annihilationH h f n (Ψ.1 (n + 1)), hΨ⟩ : BoseFockSpace h) := by
+    simp only [annihilation]; rw [dif_pos hΨ]
+  rw [hcre, hann, fock_inner_eq_tsum, fock_inner_eq_tsum]
+  -- Both sides are now sector-wise tsums.  The creation side's 0-th sector is 0,
+  -- so a one-step index shift aligns it with the annihilation side.
+  have hsumm : Summable (fun n => @inner ℂ _ _
+      ((⟨fun n => match n with
+          | 0 => (0 : BosonNParticleSpace h 0)
+          | k + 1 => creationH h f k (Φ.1 k), hΦ⟩ : BoseFockSpace h).1 n) (Ψ.1 n)) :=
+    lp.summable_inner _ Ψ
+  rw [hsumm.tsum_eq_zero_add]
+  have h0 : @inner ℂ _ _
+      ((⟨fun n => match n with
+          | 0 => (0 : BosonNParticleSpace h 0)
+          | k + 1 => creationH h f k (Φ.1 k), hΦ⟩ : BoseFockSpace h).1 0)
+      (Ψ.1 0) = 0 := inner_zero_left _
+  rw [h0, zero_add]
+  refine tsum_congr (fun n => ?_)
+  exact creationH_adjoint h f n (Φ.1 n) (Ψ.1 (n + 1))
 
 /-- **CCR on the vacuum (special case):**
     a(f)a†(g)|0⟩ - a†(g)a(f)|0⟩ = ⟨f, g⟩|0⟩.
@@ -5062,8 +5133,12 @@ noncomputable def fermionicAnnihilationComponent (f : h) (n : ℕ) :
 Fermionic analogue of the Boson `creationComponent_bounded` /
 `annihilationComponent_bounded` in `FockSpaceContinuityHarness.lean`.
 The Fermion side has historically tracked its non-trivial structural
-content via Mathlib-debt axioms (see `creation_adjoint_axiom`,
-`ccr_axiom`, `car_axiom` in BoseFockSpace and FermiFockSpace below).
+content via Mathlib-debt axioms (see `ccr_axiom`, `car_axiom` in
+BoseFockSpace and FermiFockSpace below). The Boson `creation_adjoint`
+no longer uses such an axiom: its session-239 `creation_adjoint_axiom`
+was found FALSE in session 650 (universal adjointness fails for the
+extension-by-zero of the unbounded operators) and was replaced by the
+proved, domain-restricted `creation_adjoint`.
 Boundedness of the fermionic component maps follows the same pattern:
 the result is well-known (Reed-Simon Vol. II Ch. X.7, "fermionic
 creation and annihilation are bounded operators with norm ‖f‖") but

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-12T17:12:30.101081",
+  "generated": "2026-06-13T08:21:35.089244",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -32107,7 +32107,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::instNormedAddCommGroup": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 4901,
+      "line": 4972,
       "name": "instNormedAddCommGroup",
       "kind": "instance",
       "signature": "noncomputable instance instNormedAddCommGroup : NormedAddCommGroup (FermiFockSpace h)",
@@ -32115,7 +32115,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::instInnerProductSpace": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 4909,
+      "line": 4980,
       "name": "instInnerProductSpace",
       "kind": "instance",
       "signature": "noncomputable instance instInnerProductSpace : InnerProductSpace \u2102 (FermiFockSpace h)",
@@ -32123,7 +32123,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::instCompleteSpace": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 4914,
+      "line": 4985,
       "name": "instCompleteSpace",
       "kind": "instance",
       "signature": "noncomputable instance instCompleteSpace : CompleteSpace (FermiFockSpace h)",
@@ -32131,7 +32131,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::vacuumAlg": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 6136,
+      "line": 6211,
       "name": "vacuumAlg",
       "kind": "def",
       "signature": "noncomputable def vacuumAlg : FermionNParticleSpaceAlg h 0 := \u27e81, set_option backward.isDefEq.respectTransparency false in by simpa only [pow_zero, Submodule.one_eq_span, SetLike.mem_coe] using Submodule.mem_span_singleton_self (1 : ExteriorAlgebra \u2102 h)\u27e9 /",
@@ -32139,7 +32139,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::vacuum": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 6156,
+      "line": 6231,
       "name": "vacuum",
       "kind": "def",
       "signature": "noncomputable def vacuum : FermiFockSpace h :=",
@@ -32571,7 +32571,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::creation": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 6042,
+      "line": 6117,
       "name": "creation",
       "kind": "def",
       "signature": "noncomputable def creation (f : h) : FermiFockSpace h \u2192 FermiFockSpace h",
@@ -32579,7 +32579,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::annihilation": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 6072,
+      "line": 6147,
       "name": "annihilation",
       "kind": "def",
       "signature": "noncomputable def annihilation (f : h) : FermiFockSpace h \u2192 FermiFockSpace h",
@@ -32587,7 +32587,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::vacuum_annihilation": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 6170,
+      "line": 6245,
       "name": "vacuum_annihilation",
       "kind": "theorem",
       "signature": "theorem vacuum_annihilation (f : h) : annihilation h f (vacuum h) = 0",
@@ -32595,7 +32595,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::creation_sector0": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 6084,
+      "line": 6159,
       "name": "creation_sector0",
       "kind": "theorem",
       "signature": "theorem creation_sector0 (f : h) (\u03a8 : FermiFockSpace h) : (creation h f \u03a8).1 0 = 0",
@@ -32603,7 +32603,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::annihilation_zero": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 6090,
+      "line": 6165,
       "name": "annihilation_zero",
       "kind": "theorem",
       "signature": "theorem annihilation_zero (f : h) : annihilation h f (0 : FermiFockSpace h) = 0",
@@ -32611,7 +32611,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::creation_zero": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 6103,
+      "line": 6178,
       "name": "creation_zero",
       "kind": "theorem",
       "signature": "theorem creation_zero (f : h) : creation h f (0 : FermiFockSpace h) = 0",
@@ -32619,7 +32619,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::creation_vacuum_component": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 6193,
+      "line": 6268,
       "name": "creation_vacuum_component",
       "kind": "theorem",
       "signature": "theorem creation_vacuum_component (g : h) (n : \u2115) : (creation h g (vacuum h)).1 n = match n with | 0 => 0 | 1 => fermionicCreationH h g 0 ((vacuum h).1 0) | _ + 2 => 0",
@@ -32627,7 +32627,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::creation_component_eq": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 6423,
+      "line": 6498,
       "name": "creation_component_eq",
       "kind": "lemma",
       "signature": "private lemma creation_component_eq (f : h) (\u03a6 : FermiFockSpace h) (n : \u2115) : (creation h f \u03a6).1 n = if _h_mem : Mem\u2113p (fun n => match n with | 0 => (0 : FermionNParticleSpace h 0) | n + 1 => fermionicCreationH h f n (\u03a6.1 n)) 2 then (match n with | 0 => (0 : FermionNParticleSpace h 0) | n + 1 => fermionicCreationH h f n (\u03a6.1 n)) else (0 : \u21a5(lp (fun n => FermionNParticleSpace h n) 2)).1 n",
@@ -32635,23 +32635,39 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::annihilation_component_eq": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 6123,
+      "line": 6198,
       "name": "annihilation_component_eq",
       "kind": "theorem",
       "signature": "theorem annihilation_component_eq (f : h) (\u03a8 : FermiFockSpace h) (n : \u2115) : (annihilation h f \u03a8).1 n = 0 \u2228 (annihilation h f \u03a8).1 n = fermionicAnnihilationH h f n (\u03a8.1 (n + 1))",
       "hash": "8e465a102876da17"
     },
+    "PhysProof/Physics/QFT/FreeField/FockSpace.lean::creationH_adjoint": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 4599,
+      "name": "creationH_adjoint",
+      "kind": "theorem",
+      "signature": "theorem creationH_adjoint (f : h) (n : \u2115) (x : BosonNParticleSpace h n) (y : BosonNParticleSpace h (n + 1)) : @inner \u2102 _ _ (creationH h f n x) y = @inner \u2102 _ _ x (annihilationH h f n y)",
+      "hash": "e805ed4757d3ef50"
+    },
+    "PhysProof/Physics/QFT/FreeField/FockSpace.lean::fock_inner_eq_tsum": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 4625,
+      "name": "fock_inner_eq_tsum",
+      "kind": "theorem",
+      "signature": "private theorem fock_inner_eq_tsum (F G : BoseFockSpace h) : @inner \u2102 _ (instInnerProductSpace h).toInner F G = \u2211' n, @inner \u2102 _ _ (F.1 n) (G.1 n)",
+      "hash": "5932cab5e0f9c1dd"
+    },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::creation_adjoint": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 4617,
+      "line": 4659,
       "name": "creation_adjoint",
       "kind": "theorem",
-      "signature": "theorem creation_adjoint (f : h) (\u03a6 \u03a8 : BoseFockSpace h) : @inner \u2102 _ (instInnerProductSpace h).toInner (creation h f \u03a6) \u03a8 = @inner \u2102 _ (instInnerProductSpace h).toInner \u03a6 (annihilation h f \u03a8)",
-      "hash": "2bb1ab62ddbde1f0"
+      "signature": "theorem creation_adjoint (f : h) (\u03a6 \u03a8 : BoseFockSpace h) (h\u03a6 : Mem\u2113p (fun n => match n with | 0 => (0 : BosonNParticleSpace h 0) | k + 1 => creationH h f k (\u03a6.1 k)) 2) (h\u03a8 : Mem\u2113p (fun n => annihilationH h f n (\u03a8.1 (n + 1))) 2) : @inner \u2102 _ (instInnerProductSpace h).toInner (creation h f \u03a6) \u03a8 = @inner \u2102 _ (instInnerProductSpace h).toInner \u03a6 (annihilation h f \u03a8)",
+      "hash": "ce0a89fec00472a5"
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::ccr_vacuum": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 4638,
+      "line": 4709,
       "name": "ccr_vacuum",
       "kind": "theorem",
       "signature": "theorem ccr_vacuum (f g : h) : annihilation h f (creation h g (vacuum h)) - creation h g (annihilation h f (vacuum h)) = (inner (\ud835\udd5c",
@@ -32659,7 +32675,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::ccr": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 4853,
+      "line": 4924,
       "name": "ccr",
       "kind": "theorem",
       "signature": "theorem ccr (f g : h) (\u03a8 : BoseFockSpace h) : annihilation h f (creation h g \u03a8) - creation h g (annihilation h f \u03a8) = (inner (\ud835\udd5c",
@@ -32667,7 +32683,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::FermiFockSpace": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 4887,
+      "line": 4958,
       "name": "FermiFockSpace",
       "kind": "def",
       "signature": "noncomputable def FermiFockSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] [CompleteSpace h] : Type u",
@@ -32675,7 +32691,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::\u03b9_mul_mem_exteriorPower": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 4928,
+      "line": 4999,
       "name": "\u03b9_mul_mem_exteriorPower",
       "kind": "lemma",
       "signature": "private lemma \u03b9_mul_mem_exteriorPower (f : h) (n : \u2115) (x : \u22c0[\u2102]^n h) : (ExteriorAlgebra.\u03b9 \u2102 (M",
@@ -32683,7 +32699,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::fermionicCreationComponent": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 4950,
+      "line": 5021,
       "name": "fermionicCreationComponent",
       "kind": "def",
       "signature": "noncomputable def fermionicCreationComponent (f : h) (n : \u2115) : FermionNParticleSpaceAlg h n \u2192\u2097[\u2102] FermionNParticleSpaceAlg h (n + 1) where toFun x",
@@ -32691,7 +32707,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::contractLeft_mem_exteriorPower": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 4974,
+      "line": 5045,
       "name": "contractLeft_mem_exteriorPower",
       "kind": "lemma",
       "signature": "private lemma contractLeft_mem_exteriorPower (d : Module.Dual \u2102 h) (n : \u2115) (x : FermionNParticleSpaceAlg h (n + 1)) : CliffordAlgebra.contractLeft d ((x : \u21a5(\u22c0[\u2102]^(n + 1) h)).val : ExteriorAlgebra \u2102 h) \u2208 (\u22c0[\u2102]^n h : Submodule \u2102 (ExteriorAlgebra \u2102 h))",
@@ -32699,7 +32715,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::fermionicAnnihilationComponent": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 5045,
+      "line": 5116,
       "name": "fermionicAnnihilationComponent",
       "kind": "def",
       "signature": "noncomputable def fermionicAnnihilationComponent (f : h) (n : \u2115) : FermionNParticleSpaceAlg h (n + 1) \u2192\u2097[\u2102] FermionNParticleSpaceAlg h n where toFun x",
@@ -32707,7 +32723,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::fermionicCreationComponent_\u03b9Multi": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 5099,
+      "line": 5174,
       "name": "fermionicCreationComponent_\u03b9Multi",
       "kind": "lemma",
       "signature": "private lemma fermionicCreationComponent_\u03b9Multi (f : h) {n : \u2115} (g : Fin n \u2192 h) : fermionicCreationComponent h f n (exteriorPower.\u03b9Multi \u2102 n g) = exteriorPower.\u03b9Multi \u2102 (n + 1) (Fin.cons f g)",
@@ -32715,7 +32731,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::fermionicCreationComponent_\u03b9Multi_norm_sq_le": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 5133,
+      "line": 5208,
       "name": "fermionicCreationComponent_\u03b9Multi_norm_sq_le",
       "kind": "lemma",
       "signature": "private lemma fermionicCreationComponent_\u03b9Multi_norm_sq_le {n : \u2115} (f : h) (g : Fin n \u2192 h) : \u2016fermionicCreationComponent h f n (exteriorPower.\u03b9Multi \u2102 n g)\u2016 ^ 2 \u2264 ((n + 1).factorial : \u211d) * \u2016f\u2016 ^ 2 * (\u220f i, \u2016g i\u2016 ^ 2)",
@@ -32723,7 +32739,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::fermionicCreationComponent_\u03b9Multi_elim0_norm_sq_le": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 5185,
+      "line": 5260,
       "name": "fermionicCreationComponent_\u03b9Multi_elim0_norm_sq_le",
       "kind": "lemma",
       "signature": "private lemma fermionicCreationComponent_\u03b9Multi_elim0_norm_sq_le (f : h) : \u2016fermionicCreationComponent h f 0 (exteriorPower.\u03b9Multi \u2102 0 (Fin.elim0))\u2016 ^ 2 \u2264 \u2016f\u2016 ^ 2",
@@ -32731,7 +32747,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::contractLeft_\u03b9Multi_eq_alt_sum": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 5212,
+      "line": 5287,
       "name": "contractLeft_\u03b9Multi_eq_alt_sum",
       "kind": "lemma",
       "signature": "private lemma contractLeft_\u03b9Multi_eq_alt_sum (d : Module.Dual \u2102 h) : \u2200 {n : \u2115} (j : Fin (n + 1) \u2192 h), CliffordAlgebra.contractLeft d (ExteriorAlgebra.\u03b9Multi \u2102 (n + 1) j) = \u2211 i : Fin (n + 1), (-1 : \u2102) ^ (i : \u2115) \u2022 d (j i) \u2022 ExteriorAlgebra.\u03b9Multi \u2102 n (j \u2218 Fin.succAbove i)",
@@ -32739,7 +32755,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::fermionicAnnihilationComponent_\u03b9Multi": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 5324,
+      "line": 5399,
       "name": "fermionicAnnihilationComponent_\u03b9Multi",
       "kind": "lemma",
       "signature": "private lemma fermionicAnnihilationComponent_\u03b9Multi (f : h) {n : \u2115} (j : Fin (n + 1) \u2192 h) : fermionicAnnihilationComponent h f n (exteriorPower.\u03b9Multi \u2102 (n + 1) j) = \u2211 i : Fin (n + 1), (-1 : \u2102) ^ (i : \u2115) \u2022 (@inner \u2102 h _ f (j i)) \u2022 exteriorPower.\u03b9Multi \u2102 n (j \u2218 Fin.succAbove i)",
@@ -32747,7 +32763,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::fermionGramDet_cons_laplace": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 5364,
+      "line": 5439,
       "name": "fermionGramDet_cons_laplace",
       "kind": "lemma",
       "signature": "private lemma fermionGramDet_cons_laplace {n : \u2115} (g : h) (k : Fin n \u2192 h) (j : Fin (n + 1) \u2192 h) : fermionGramDet h (Fin.cons g k) j = \u2211 i : Fin (n + 1), (-1 : \u2102) ^ (i : \u2115) * (@inner \u2102 h _ g (j i)) * fermionGramDet h k (j \u2218 Fin.succAbove i)",
@@ -32755,7 +32771,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::fermionicCreationComponent_adjoint_\u03b9Multi": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 5402,
+      "line": 5477,
       "name": "fermionicCreationComponent_adjoint_\u03b9Multi",
       "kind": "lemma",
       "signature": "private lemma fermionicCreationComponent_adjoint_\u03b9Multi {n : \u2115} (f : h) (k : Fin n \u2192 h) (j : Fin (n + 1) \u2192 h) : @inner \u2102 _ (FermionNParticleSpaceAlg.instInnerProductSpace h (n + 1)).toInner (fermionicCreationComponent h f n (exteriorPower.\u03b9Multi \u2102 n k)) (exteriorPower.\u03b9Multi \u2102 (n + 1) j) = @inner \u2102 _ (FermionNParticleSpaceAlg.instInnerProductSpace h n).toInner (exteriorPower.\u03b9Multi \u2102 n k) (fermionicAnnihilationComponent h f n (exteriorPower.\u03b9Multi \u2102 (n + 1) j))",
@@ -32763,7 +32779,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::fermionicCreationComponent_adjoint_\u03b9Multi_general_right": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 5445,
+      "line": 5520,
       "name": "fermionicCreationComponent_adjoint_\u03b9Multi_general_right",
       "kind": "lemma",
       "signature": "private lemma fermionicCreationComponent_adjoint_\u03b9Multi_general_right {n : \u2115} (f : h) (k : Fin n \u2192 h) (\u03c6 : FermionNParticleSpaceAlg h (n + 1)) : @inner \u2102 _ (FermionNParticleSpaceAlg.instInnerProductSpace h (n + 1)).toInner (fermionicCreationComponent h f n (exteriorPower.\u03b9Multi \u2102 n k)) \u03c6 = @inner \u2102 _ (FermionNParticleSpaceAlg.instInnerProductSpace h n).toInner (exteriorPower.\u03b9Multi \u2102 n k) (fermionicAnnihilationComponent h f n \u03c6)",
@@ -32771,7 +32787,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::fermionicCreationComponent_adjoint_general": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 5517,
+      "line": 5592,
       "name": "fermionicCreationComponent_adjoint_general",
       "kind": "lemma",
       "signature": "private lemma fermionicCreationComponent_adjoint_general {n : \u2115} (f : h) (\u03c8 : FermionNParticleSpaceAlg h n) (\u03c6 : FermionNParticleSpaceAlg h (n + 1)) : @inner \u2102 _ (FermionNParticleSpaceAlg.instInnerProductSpace h (n + 1)).toInner (fermionicCreationComponent h f n \u03c8) \u03c6 = @inner \u2102 _ (FermionNParticleSpaceAlg.instInnerProductSpace h n).toInner \u03c8 (fermionicAnnihilationComponent h f n \u03c6)",
@@ -32779,7 +32795,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::car_sector_level": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 5652,
+      "line": 5727,
       "name": "car_sector_level",
       "kind": "theorem",
       "signature": "theorem car_sector_level (f g : h) (x : ExteriorAlgebra \u2102 h) : CliffordAlgebra.contractLeft ((innerSL \u2102 f).toLinearMap) ((ExteriorAlgebra.\u03b9 \u2102 (M",
@@ -32787,7 +32803,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::car_sector_graded": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 5673,
+      "line": 5748,
       "name": "car_sector_graded",
       "kind": "theorem",
       "signature": "theorem car_sector_graded (f g : h) (n : \u2115) (x : FermionNParticleSpaceAlg h n) : (fermionicAnnihilationComponent h f n (fermionicCreationComponent h g n x) : \u21a5(\u22c0[\u2102]^n h)).val + (ExteriorAlgebra.\u03b9 \u2102 (M",
@@ -32795,7 +32811,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::fermion_car_sector_zero": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 5700,
+      "line": 5775,
       "name": "fermion_car_sector_zero",
       "kind": "lemma",
       "signature": "private lemma fermion_car_sector_zero (f : h) (\u03c8 : FermionNParticleSpaceAlg h 0) : fermionicAnnihilationComponent h f 0 (fermionicCreationComponent h f 0 \u03c8) = (((\u2016f\u2016 ^ 2 : \u211d) : \u2102)) \u2022 \u03c8",
@@ -32803,7 +32819,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::fermion_car_sector_succ": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 5720,
+      "line": 5795,
       "name": "fermion_car_sector_succ",
       "kind": "lemma",
       "signature": "private lemma fermion_car_sector_succ (f : h) (n : \u2115) (\u03c8 : FermionNParticleSpaceAlg h (n + 1)) : fermionicAnnihilationComponent h f (n + 1) (fermionicCreationComponent h f (n + 1) \u03c8) + fermionicCreationComponent h f n (fermionicAnnihilationComponent h f n \u03c8) = (((\u2016f\u2016 ^ 2 : \u211d) : \u2102)) \u2022 \u03c8",
@@ -32811,7 +32827,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::fermionicCreationComponent_bounded_sector_zero_proven": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 5744,
+      "line": 5819,
       "name": "fermionicCreationComponent_bounded_sector_zero_proven",
       "kind": "lemma",
       "signature": "private lemma fermionicCreationComponent_bounded_sector_zero_proven (f : h) : \u2200 \u03c8 : FermionNParticleSpaceAlg h 0, \u2016fermionicCreationComponent h f 0 \u03c8\u2016 \u2264 \u2016f\u2016 * \u2016\u03c8\u2016",
@@ -32819,7 +32835,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::fermionicCreationComponent_bounded_sector_succ_proven": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 5778,
+      "line": 5853,
       "name": "fermionicCreationComponent_bounded_sector_succ_proven",
       "kind": "lemma",
       "signature": "private lemma fermionicCreationComponent_bounded_sector_succ_proven (f : h) (n : \u2115) : \u2200 \u03c8 : FermionNParticleSpaceAlg h (n + 1), \u2016fermionicCreationComponent h f (n + 1) \u03c8\u2016 \u2264 \u2016f\u2016 * \u2016\u03c8\u2016",
@@ -32827,7 +32843,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::fermionicCreationComponent_bounded": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 5877,
+      "line": 5952,
       "name": "fermionicCreationComponent_bounded",
       "kind": "theorem",
       "signature": "theorem fermionicCreationComponent_bounded (f : h) (n : \u2115) : \u2203 C : \u211d, \u2200 \u03c8 : FermionNParticleSpaceAlg h n, \u2016fermionicCreationComponent h f n \u03c8\u2016 \u2264 C * \u2016\u03c8\u2016",
@@ -32835,7 +32851,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::fermionicAnnihilationComponent_bounded": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 5895,
+      "line": 5970,
       "name": "fermionicAnnihilationComponent_bounded",
       "kind": "theorem",
       "signature": "theorem fermionicAnnihilationComponent_bounded (f : h) (n : \u2115) : \u2203 C : \u211d, \u2200 \u03c8 : FermionNParticleSpaceAlg h (n + 1), \u2016fermionicAnnihilationComponent h f n \u03c8\u2016 \u2264 C * \u2016\u03c8\u2016",
@@ -32843,7 +32859,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::fermionicCreationComponentL": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 5987,
+      "line": 6062,
       "name": "fermionicCreationComponentL",
       "kind": "def",
       "signature": "noncomputable def fermionicCreationComponentL (f : h) (n : \u2115) : FermionNParticleSpaceAlg h n \u2192L[\u2102] FermionNParticleSpaceAlg h (n + 1)",
@@ -32851,7 +32867,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::fermionicAnnihilationComponentL": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 5995,
+      "line": 6070,
       "name": "fermionicAnnihilationComponentL",
       "kind": "def",
       "signature": "noncomputable def fermionicAnnihilationComponentL (f : h) (n : \u2115) : FermionNParticleSpaceAlg h (n + 1) \u2192L[\u2102] FermionNParticleSpaceAlg h n",
@@ -32859,7 +32875,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::fermionicCreationH": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 6014,
+      "line": 6089,
       "name": "fermionicCreationH",
       "kind": "def",
       "signature": "noncomputable def fermionicCreationH (f : h) (n : \u2115) : FermionNParticleSpace h n \u2192L[\u2102] FermionNParticleSpace h (n + 1)",
@@ -32867,7 +32883,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::fermionicAnnihilationH": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 6019,
+      "line": 6094,
       "name": "fermionicAnnihilationH",
       "kind": "def",
       "signature": "noncomputable def fermionicAnnihilationH (f : h) (n : \u2115) : FermionNParticleSpace h (n + 1) \u2192L[\u2102] FermionNParticleSpace h n",
@@ -32875,7 +32891,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::car_vacuum": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 6253,
+      "line": 6328,
       "name": "car_vacuum",
       "kind": "theorem",
       "signature": "theorem car_vacuum (f g : h) : annihilation h f (creation h g (vacuum h)) + creation h g (annihilation h f (vacuum h)) = (inner (\ud835\udd5c",
@@ -32883,7 +32899,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::car": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 6411,
+      "line": 6486,
       "name": "car",
       "kind": "theorem",
       "signature": "theorem car (f g : h) (\u03a8 : FermiFockSpace h) : annihilation h f (creation h g \u03a8) + creation h g (annihilation h f \u03a8) = (inner (\ud835\udd5c",
@@ -32891,7 +32907,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::pauli_exclusion": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 6448,
+      "line": 6523,
       "name": "pauli_exclusion",
       "kind": "theorem",
       "signature": "theorem pauli_exclusion (f : h) (\u03a8 : FermiFockSpace h) : creation h f (creation h f \u03a8) = 0",
@@ -32899,7 +32915,7 @@
     },
     "PhysProof/Physics/QFT/FreeField/FockSpace.lean::annihilation_sq": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 6552,
+      "line": 6627,
       "name": "annihilation_sq",
       "kind": "theorem",
       "signature": "theorem annihilation_sq (f : h) (\u03a8 : FermiFockSpace h) : annihilation h f (annihilation h f \u03a8) = 0",

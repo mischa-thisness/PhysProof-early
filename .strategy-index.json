@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-12T17:12:32.195401",
+  "generated": "2026-06-13T08:21:37.180336",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -20840,6 +20840,81 @@
       "sorry_refs": [
         "{x // x \u2209 s}"
       ]
+    },
+    {
+      "description": "**Worked: probe the conclusion of an axiom, not just a sorry.** hb 349's",
+      "session": 650,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: adversarial verification of a high-stakes claim.** Declaring a",
+      "session": 650,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Worked: inline-in-`main` proving against the live build.** Five build",
+      "session": 650,
+      "heading": "What worked",
+      "sorry_refs": [
+        "main"
+      ]
+    },
+    {
+      "description": "**Didn't fight: the instance/coercion diamonds.** Three of the five",
+      "session": 650,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Probe-the-conclusion extends from sorrys to axioms.** A `private axiom`",
+      "session": 650,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "private axiom"
+      ]
+    },
+    {
+      "description": "**Totalised unbounded operators break universal operator identities.**",
+      "session": 650,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": []
+    },
+    {
+      "description": "**Sector \u2192 completion adjoint transport.** `creationH_adjoint`'s shape \u2014",
+      "session": 650,
+      "heading": "Proof patterns discovered",
+      "sorry_refs": [
+        "creationH_adjoint"
+      ]
+    },
+    {
+      "description": "The `BoseFockSpace` inner-product instance is a *distinct declaration*",
+      "session": 650,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "BoseFockSpace"
+      ]
+    },
+    {
+      "description": "`BosonNParticleSpace.instInnerProductSpace` and `UniformSpace.Completion`'s",
+      "session": 650,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "BosonNParticleSpace.instInnerProductSpace",
+        "UniformSpace.Completion"
+      ]
+    },
+    {
+      "description": "`tsum_eq_zero_add'` (root, `to_additive` of `tprod_eq_zero_mul'`) takes",
+      "session": 650,
+      "heading": "Formalization insights",
+      "sorry_refs": [
+        "tsum_eq_zero_add'",
+        "to_additive",
+        "tprod_eq_zero_mul'"
+      ]
     }
   ],
   "successful_strategies": [
@@ -23430,6 +23505,16 @@
       "type": "discovery",
       "context": "hilbertSchmidt_isCompact",
       "description": "Recon (4 parallel searchers + direct probes): Mathlib has ZERO Hilbert-Schmidt theory (grep hilbertSchmidt|Schatten = 0 hits) \u2014 this proof is novel for the pin. All 12 ingredient lemmas pinned: isCompactOperator_of_tendsto (arbitrary NeBot filter!), Real.sum_mul_le_sqrt_mul_sqrt (exact finite CS, no"
+    },
+    {
+      "type": "strategy",
+      "context": "session_650",
+      "description": "session 650: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "discovery",
+      "context": "creation_adjoint",
+      "description": "Replaced the FALSE session-239 creation_adjoint_axiom with a PROVED domain-restricted creation_adjoint (Mem\u2113p hyps on both operators' natural domains). New lemmas creationH_adjoint (sector adjoint lifted through the Hilbert completion) + fock_inner_eq_tsum. Genuine 714\u2192715, axiom-discharged 77\u219276, s"
     }
   ],
   "effectiveness": [
@@ -27933,10 +28018,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 2921,
+    "journal_insights": 2931,
     "successful_attempts": 308,
     "failed_attempts": 39,
-    "activity_events": 31,
+    "activity_events": 33,
     "effectiveness_scored": 299
   },
   "by_module": {

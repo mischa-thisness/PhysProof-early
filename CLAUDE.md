@@ -315,7 +315,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-12T17:13:07-06:00 -->
+<!-- Last updated: 2026-06-13T08:22:11-06:00 -->
 
 ## Current Project State
 
@@ -345,16 +345,16 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       649 sessions
+       650 sessions
 
 ### Next Priority
-1. `creation_adjoint_axiom` retirement (`Physics/QFT/FreeField/FockSpace.lean`)
-   — the adversarial review found its s239 blockers (sorry'd
-   `BosonNParticleSpaceAlg.instInnerProductSpace`, partial
-   `annihilationComponent_adjoint`) were resolved by the s328-329 Fock
-   refactor; the lp inner-product tsum identity may now be provable.
-   MEDIUM, est. 100-200 lines. Highest-leverage: a genuine axiom
-   retirement, not just a sorry close.
-2. Register the 6 self-described Mathlib-debt axioms missing from
-   `mathlibDebtItems` (list + pinned citations in
+1. **Audit the sibling operator axioms the same way.** `ccr_axiom`,
+   `car_axiom` (and any universally-quantified bilinear identity over the
+   `dite`-totalised creation/annihilation) should each get the
+   probe-the-conclusion treatment — are they asserted without the domain
+   hypothesis the unbounded operators require? This session showed the
+   pattern is live in this file.
+2. **A pre-attempt "is the conclusion true?" gate for axioms.** The
+   detectors triage sorrys but not asserted axioms. A lightweight gate
+   that, for every `axiom` whose conclusion is a universally-quantified
 - …(truncated — see latest journal)

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-12T23:12:58.741412+00:00",
+  "generated": "2026-06-13T14:22:04.248311+00:00",
   "axioms": [
     {
       "name": "PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite.placeholder",
@@ -1648,22 +1648,9 @@
       ]
     },
     {
-      "name": "PhysProof.BoseFockSpace.creation_adjoint_axiom",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 4602,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": [
-        "holometer_null_result",
-        "landauer_erasure_berut",
-        "landauer_erasure_jun",
-        "planck_length_codata"
-      ]
-    },
-    {
       "name": "PhysProof.BoseFockSpace.ccr_axiom",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 4834,
+      "line": 4905,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": [
@@ -1676,7 +1663,7 @@
     {
       "name": "PhysProof.BoseFockSpace.FermiFockSpace.car_axiom",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 6396,
+      "line": 6471,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -2204,7 +2191,6 @@
       "pass": true,
       "axioms_required": [
         "PhysProof.BoseFockSpace.ccr_axiom",
-        "PhysProof.BoseFockSpace.creation_adjoint_axiom",
         "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
         "PhysProof.E\u2088",
         "PhysProof.G\u2082",
@@ -2269,7 +2255,6 @@
       "pass": true,
       "axioms_required": [
         "PhysProof.BoseFockSpace.ccr_axiom",
-        "PhysProof.BoseFockSpace.creation_adjoint_axiom",
         "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
         "PhysProof.E\u2088",
         "PhysProof.G\u2082",
@@ -2453,7 +2438,6 @@
       "pass": true,
       "axioms_required": [
         "PhysProof.BoseFockSpace.ccr_axiom",
-        "PhysProof.BoseFockSpace.creation_adjoint_axiom",
         "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
         "PhysProof.E\u2088",
         "PhysProof.G\u2082",
@@ -2516,7 +2500,6 @@
       "pass": true,
       "axioms_required": [
         "PhysProof.BoseFockSpace.ccr_axiom",
-        "PhysProof.BoseFockSpace.creation_adjoint_axiom",
         "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
         "PhysProof.E\u2088",
         "PhysProof.G\u2082",
@@ -4080,12 +4063,6 @@
       "landauer_erasure_jun",
       "planck_length_codata"
     ],
-    "PhysProof.BoseFockSpace.creation_adjoint_axiom": [
-      "holometer_null_result",
-      "landauer_erasure_berut",
-      "landauer_erasure_jun",
-      "planck_length_codata"
-    ],
     "PhysProof.BoseFockSpace.ccr_axiom": [
       "holometer_null_result",
       "landauer_erasure_berut",
@@ -4294,12 +4271,12 @@
     ]
   },
   "stats": {
-    "total_axioms": 169,
+    "total_axioms": 168,
     "total_experiments": 54,
-    "axioms_with_experiment_coverage": 72,
-    "coverage_pct": 42.6,
-    "axioms_with_any_usage": 105,
-    "reachable_coverage_pct": 62.1,
+    "axioms_with_experiment_coverage": 71,
+    "coverage_pct": 42.3,
+    "axioms_with_any_usage": 104,
+    "reachable_coverage_pct": 61.9,
     "dead_axioms": 64,
     "reserved_axioms": 33,
     "by_level": {
@@ -4312,8 +4289,8 @@
         "covered": 0
       },
       "physics": {
-        "count": 167,
-        "covered": 72
+        "count": 166,
+        "covered": 71
       },
       "placeholder": {
         "count": 1,
