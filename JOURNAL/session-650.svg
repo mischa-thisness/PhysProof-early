@@ -1,0 +1,62 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, 'Times New Roman', serif">
+<!-- LAYOUT (desktop 900x300, bands per docs/SVG-PROTOCOL.md)
+  title band 0-50: title y24 centered, subtitle y46
+  art band 60-225: left = two decaying tails (x 60-430), right = axiom->theorem (x 470-860)
+  metrics band 235-278: footer y252 + y271 centered
+  attribution band 285-300: y295 centered
+-->
+  <rect width="900" height="300" fill="#0d1117"/>
+
+  <!-- title band -->
+  <text x="450" y="24" text-anchor="middle" font-size="14" font-style="italic" fill="#e6edf3">The retirement lead that was a false axiom</text>
+  <text x="450" y="46" text-anchor="middle" font-size="11" fill="#8b949e">creation_adjoint_axiom asserted adjointness for ALL Φ, Ψ — but the unbounded a†(f) escapes ℓ², so it is FALSE</text>
+
+  <!-- left panel: the counterexample, two tails -->
+  <text x="40" y="78" font-size="10" fill="#4a9eff" letter-spacing="1">THE COUNTEREXAMPLE · h = ℂ, f = 1, Φₙ = v̂ₙ⁄(n+1)</text>
+  <!-- axis -->
+  <line x1="62" y1="205" x2="432" y2="205" stroke="#30363d" stroke-width="1"/>
+  <text x="432" y="219" text-anchor="end" font-size="8" fill="#6e7681">sector n →</text>
+
+  <!-- the √(n+1) amplification note -->
+  <text x="50" y="92" font-size="8.5" fill="#8b949e">a†(f) lifts each sector by √(n+1)·‖f‖ — the summable tail becomes the harmonic tail</text>
+
+  <!-- summable tail: ‖Φₙ‖² = 1/(n+1)²  (green, dives to axis) -->
+  <polyline fill="none" stroke="#3fb950" stroke-width="2"
+    points="70,100 105,179 140,193 175,198 210,201 245,202 280,203 315,203 350,204 385,204 420,204"/>
+  <text x="72" y="120" font-size="9" fill="#3fb950">‖Φₙ‖² = 1/(n+1)²   ·   Σ &lt; ∞   ·   Φ ∈ ℓ²  ✓</text>
+
+  <!-- amplified tail: ‖a†Φₙ‖² = (n+1)·‖Φₙ‖² = 1/(n+1)  (red, harmonic, stays high) -->
+  <polyline fill="none" stroke="#f85149" stroke-width="2"
+    points="70,100 105,153 140,170 175,179 210,184 245,188 280,190 315,192 350,193 385,194 420,195"/>
+  <text x="210" y="158" font-size="9" fill="#f85149">‖a†Φₙ‖² = 1/(n+1)   ·   Σ = ∞   ·   a†Φ ∉ ℓ²</text>
+
+  <!-- counterexample punchline -->
+  <text x="50" y="220" font-size="8.5" fill="#8b949e">dite sends Φ → 0 ⟹ ⟨a†Φ, Ψ⟩ = 0,  but ⟨Φ, a Ψ⟩ ≠ 0  (Ψ = v̂₂)</text>
+
+  <!-- right panel: axiom -> theorem -->
+  <text x="470" y="78" font-size="10" fill="#4a9eff" letter-spacing="1">THE HONEST CORRECTION</text>
+
+  <!-- false axiom box -->
+  <rect x="478" y="90" width="384" height="40" rx="4" fill="#161b22" stroke="#f85149" stroke-width="1"/>
+  <text x="490" y="106" font-size="9" fill="#6e7681">s239 · axiom · ∀ Φ Ψ</text>
+  <text x="490" y="123" font-size="12" fill="#8b949e">⟨a†(f)Φ, Ψ⟩ = ⟨Φ, a(f)Ψ⟩</text>
+  <line x1="486" y1="118" x2="700" y2="118" stroke="#f85149" stroke-width="1.5"/>
+  <text x="852" y="115" text-anchor="end" font-size="11" font-style="italic" fill="#f85149">FALSE</text>
+
+  <!-- arrow -->
+  <line x1="670" y1="134" x2="670" y2="156" stroke="#4a9eff" stroke-width="1.5"/>
+  <polygon points="666,152 674,152 670,160" fill="#4a9eff"/>
+
+  <!-- proved theorem box -->
+  <rect x="478" y="162" width="384" height="46" rx="4" fill="#161b22" stroke="#3fb950" stroke-width="1"/>
+  <text x="490" y="178" font-size="9" fill="#6e7681">s650 · theorem · Φ,Ψ on natural domain (Memℓp)</text>
+  <text x="490" y="196" font-size="12" fill="#e6edf3">⟨a†(f)Φ, Ψ⟩ = ⟨Φ, a(f)Ψ⟩</text>
+  <text x="852" y="190" text-anchor="end" font-size="11" font-style="italic" fill="#3fb950">PROVED</text>
+
+  <!-- metrics band -->
+  <text x="450" y="252" text-anchor="middle" font-size="11" fill="#c9d1d9">false private axiom removed  ·  creation_adjoint: axiom-discharged → genuine  ·  genuine 714 → 715  ·  axiom-discharged 77 → 76</text>
+  <text x="450" y="271" text-anchor="middle" font-size="10" fill="#8b949e">new lemmas: creationH_adjoint (sector adjoint via the Hilbert completion) + fock_inner_eq_tsum  ·  #print axioms clean, no sorryAx</text>
+
+  <!-- attribution -->
+  <text x="450" y="295" text-anchor="middle" font-size="9" font-style="italic" fill="#6e7681">PhysProof · session 650 · 2026-06-13 · probe the conclusion before pricing the retirement — even for an axiom</text>
+</svg>

@@ -1,0 +1,59 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, 'Times New Roman', serif">
+<!-- LAYOUT (mobile twin 460x820; single column, body >=14u, fine >=11u)
+  title 0-120 · counterexample 130-430 · correction 440-660 · metrics 670-770 · attribution 780-820
+-->
+  <rect width="460" height="820" fill="#0d1117"/>
+
+  <!-- title -->
+  <text x="230" y="46" text-anchor="middle" font-size="20" font-style="italic" fill="#e6edf3">The retirement lead</text>
+  <text x="230" y="74" text-anchor="middle" font-size="20" font-style="italic" fill="#e6edf3">that was a false axiom</text>
+  <text x="230" y="104" text-anchor="middle" font-size="13" fill="#8b949e">creation_adjoint_axiom claimed adjointness</text>
+  <text x="230" y="122" text-anchor="middle" font-size="13" fill="#8b949e">for ALL Φ, Ψ — but a†(f) escapes ℓ²</text>
+
+  <!-- counterexample -->
+  <text x="36" y="162" font-size="13" fill="#4a9eff" letter-spacing="1">THE COUNTEREXAMPLE</text>
+  <text x="36" y="182" font-size="12" fill="#8b949e">h = ℂ,  f = 1,  Φₙ = v̂ₙ ⁄ (n+1)</text>
+
+  <line x1="40" y1="380" x2="424" y2="380" stroke="#30363d" stroke-width="1"/>
+  <text x="424" y="398" text-anchor="end" font-size="11" fill="#6e7681">sector n →</text>
+
+  <!-- summable tail (green) -->
+  <polyline fill="none" stroke="#3fb950" stroke-width="2.5"
+    points="48,250 86,330 124,358 162,368 200,373 238,375 276,377 314,378 352,378 390,379 424,379"/>
+  <text x="48" y="238" font-size="12" fill="#3fb950">‖Φₙ‖² = 1/(n+1)²   →   Σ &lt; ∞   (Φ ∈ ℓ²) ✓</text>
+
+  <!-- amplified harmonic tail (red) -->
+  <polyline fill="none" stroke="#f85149" stroke-width="2.5"
+    points="48,250 86,300 124,322 162,332 200,339 238,344 276,347 314,350 352,352 390,353 424,355"/>
+  <text x="48" y="300" font-size="12" fill="#f85149">‖a†Φₙ‖² = 1/(n+1)   →   Σ = ∞   (a†Φ ∉ ℓ²)</text>
+
+  <text x="36" y="418" font-size="11" fill="#8b949e">√(n+1)·‖f‖ amplification turns the summable</text>
+  <text x="36" y="434" font-size="11" fill="#8b949e">tail into the harmonic tail ⟹ a†Φ = 0,</text>
+  <text x="36" y="450" font-size="11" fill="#8b949e">so ⟨a†Φ, Ψ⟩ = 0 yet ⟨Φ, a Ψ⟩ ≠ 0 (Ψ = v̂₂)</text>
+
+  <!-- correction -->
+  <text x="36" y="488" font-size="13" fill="#4a9eff" letter-spacing="1">THE HONEST CORRECTION</text>
+
+  <rect x="36" y="500" width="388" height="58" rx="5" fill="#161b22" stroke="#f85149" stroke-width="1.2"/>
+  <text x="50" y="522" font-size="11" fill="#6e7681">s239 · axiom · ∀ Φ Ψ</text>
+  <text x="50" y="544" font-size="15" fill="#8b949e">⟨a†(f)Φ, Ψ⟩ = ⟨Φ, a(f)Ψ⟩</text>
+  <line x1="46" y1="538" x2="300" y2="538" stroke="#f85149" stroke-width="1.8"/>
+  <text x="412" y="528" text-anchor="end" font-size="13" font-style="italic" fill="#f85149">FALSE</text>
+
+  <line x1="230" y1="562" x2="230" y2="586" stroke="#4a9eff" stroke-width="1.8"/>
+  <polygon points="225,581 235,581 230,591" fill="#4a9eff"/>
+
+  <rect x="36" y="592" width="388" height="62" rx="5" fill="#161b22" stroke="#3fb950" stroke-width="1.2"/>
+  <text x="50" y="614" font-size="11" fill="#6e7681">s650 · theorem · Φ,Ψ on natural domain (Memℓp)</text>
+  <text x="50" y="638" font-size="15" fill="#e6edf3">⟨a†(f)Φ, Ψ⟩ = ⟨Φ, a(f)Ψ⟩</text>
+  <text x="412" y="628" text-anchor="end" font-size="13" font-style="italic" fill="#3fb950">PROVED</text>
+
+  <!-- metrics -->
+  <text x="230" y="694" text-anchor="middle" font-size="12" fill="#c9d1d9">false private axiom removed</text>
+  <text x="230" y="714" text-anchor="middle" font-size="12" fill="#c9d1d9">axiom-discharged → genuine · genuine 714 → 715</text>
+  <text x="230" y="736" text-anchor="middle" font-size="11" fill="#8b949e">+ creationH_adjoint, fock_inner_eq_tsum</text>
+  <text x="230" y="754" text-anchor="middle" font-size="11" fill="#8b949e">#print axioms clean, no sorryAx</text>
+
+  <!-- attribution -->
+  <text x="230" y="800" text-anchor="middle" font-size="10.5" font-style="italic" fill="#6e7681">PhysProof · session 650 · 2026-06-13</text>
+</svg>
