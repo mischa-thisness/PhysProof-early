@@ -1,0 +1,52 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, 'Times New Roman', serif">
+<!-- LAYOUT (desktop 900x300)
+  title 0-50 · art 60-225 (left=sector norms, right=verdict split) · metrics 235-278 · attribution 285-300
+-->
+  <rect width="900" height="300" fill="#0d1117"/>
+
+  <!-- title band -->
+  <text x="450" y="24" text-anchor="middle" font-size="14" font-style="italic" fill="#e6edf3">The class sweep: why one twin is false and the other is sound</text>
+  <text x="450" y="46" text-anchor="middle" font-size="11" fill="#8b949e">a universal identity over a dite-totalised operator survives only if the operator is bounded — the commutator sign decides</text>
+
+  <!-- left panel: sector operator norms -->
+  <text x="40" y="78" font-size="10" fill="#4a9eff" letter-spacing="1">PER-SECTOR OPERATOR NORM ‖a†(f)‖ₙ</text>
+  <line x1="62" y1="205" x2="420" y2="205" stroke="#30363d" stroke-width="1"/>
+  <line x1="62" y1="205" x2="62" y2="92" stroke="#30363d" stroke-width="1"/>
+  <text x="416" y="200" text-anchor="end" font-size="8" fill="#6e7681">n →</text>
+
+  <!-- boson: sqrt(n+1) growth (red, climbs) -->
+  <polyline fill="none" stroke="#f85149" stroke-width="2"
+    points="62,196 105,180 148,168 191,158 234,150 277,143 320,137 363,132 406,127"/>
+  <text x="250" y="138" font-size="9" fill="#f85149">boson  ‖a†‖ₙ = √(n+1)·‖f‖   (unbounded)</text>
+
+  <!-- fermion: flat ‖f‖ (green, level) -->
+  <polyline fill="none" stroke="#3fb950" stroke-width="2"
+    points="62,188 105,188 148,188 191,188 234,188 277,188 320,188 363,188 406,188"/>
+  <text x="120" y="182" font-size="9" fill="#3fb950">fermion  ‖c†‖ₙ = ‖f‖   (uniform · Pauli)</text>
+
+  <text x="50" y="222" font-size="8.5" fill="#8b949e">commutator [a,a†]: +‖aψ‖² term → grows ·  anticommutator {c,c†}: −term → capped at ‖f‖</text>
+
+  <!-- right panel: verdict split -->
+  <text x="470" y="78" font-size="10" fill="#4a9eff" letter-spacing="1">THE SWEEP VERDICT</text>
+
+  <!-- ccr false box -->
+  <rect x="478" y="90" width="384" height="50" rx="4" fill="#161b22" stroke="#f85149" stroke-width="1"/>
+  <text x="490" y="107" font-size="9" fill="#6e7681">ccr_axiom · bosonic · ∀ Ψ</text>
+  <text x="490" y="124" font-size="11" fill="#8b949e">[a(f), a†(g)] Ψ = ⟨f,g⟩·Ψ</text>
+  <text x="852" y="107" text-anchor="end" font-size="11" font-style="italic" fill="#f85149">FALSE → removed</text>
+  <text x="490" y="136" font-size="8" fill="#6e7681">a†Ψ, aΨ escape ℓ² → both 0 → LHS=0 ≠ RHS  ·  ccr restated on finite-particle domain</text>
+
+  <!-- car sound box -->
+  <rect x="478" y="150" width="384" height="50" rx="4" fill="#161b22" stroke="#3fb950" stroke-width="1"/>
+  <text x="490" y="167" font-size="9" fill="#6e7681">car_axiom · fermionic · ∀ Ψ</text>
+  <text x="490" y="184" font-size="11" fill="#e6edf3">{c(f), c†(g)} Ψ = ⟨f,g⟩·Ψ</text>
+  <text x="852" y="167" text-anchor="end" font-size="11" font-style="italic" fill="#3fb950">SOUND → kept</text>
+  <text x="490" y="196" font-size="8" fill="#6e7681">bounded ‖f‖ → image stays in ℓ² → dite bad-branch unreachable → identity holds</text>
+
+  <!-- metrics band -->
+  <text x="450" y="252" text-anchor="middle" font-size="11" fill="#c9d1d9">second false axiom found + removed (after creation_adjoint_axiom, s650)  ·  ccr: axiom-discharged → honest finite-particle sorry  ·  car: confirmed sound, kept</text>
+  <text x="450" y="271" text-anchor="middle" font-size="10" fill="#8b949e">root cause: commutator(+, unbounded) vs anticommutator(−, bounded)  ·  ccr trail now carries sorryAx, not a false axiom  ·  full build clean (8605)</text>
+
+  <!-- attribution -->
+  <text x="450" y="295" text-anchor="middle" font-size="9" font-style="italic" fill="#6e7681">PhysProof · session 651 · 2026-06-13 · the probe became a classifier — bounded twin sound, unbounded twin false</text>
+</svg>

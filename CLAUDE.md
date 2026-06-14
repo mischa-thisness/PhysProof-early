@@ -315,7 +315,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-06-13T08:22:11-06:00 -->
+<!-- Last updated: 2026-06-13T18:38:37-06:00 -->
 
 ## Current Project State
 
@@ -323,10 +323,10 @@ distinction explicit. See heartbeat 85 for extended reflection.
 Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
-- Open: 20
-- Done: 812 (genuine proofs)
+- Open: 21
+- Done: 811 (genuine proofs)
 - Vacuous: 1 (trivial/True — not real proofs)
-- Ready: 12
+- Ready: 13
 - Blocked: 0
 - Stuck: 8
 
@@ -345,16 +345,15 @@ Build not verified at session end (.lean files changed after the last verified c
 - `bdAction_2d_chain_example` — session 254
 
 ### Sessions Completed
-       650 sessions
+       651 sessions
 
 ### Next Priority
-1. **Audit the sibling operator axioms the same way.** `ccr_axiom`,
-   `car_axiom` (and any universally-quantified bilinear identity over the
-   `dite`-totalised creation/annihilation) should each get the
-   probe-the-conclusion treatment — are they asserted without the domain
-   hypothesis the unbounded operators require? This session showed the
-   pattern is live in this file.
-2. **A pre-attempt "is the conclusion true?" gate for axioms.** The
-   detectors triage sorrys but not asserted axioms. A lightweight gate
-   that, for every `axiom` whose conclusion is a universally-quantified
+1. **Finish the bosonic side: prove `ccr` on the finite-particle domain.**
+   The build-queue item is scoped (general sector-CCR + completion lift +
+   branch assembly). The s650 `creationH_adjoint` is the lift template.
+2. **Discharge `car_axiom` to a theorem.** It's sound and the per-sector
+   identity is proved; the one missing piece is the fermionic
+   Memℓp-preservation lemma (uniform bound ⟹ image in `lp²`). Build that,
+   then lift `car_sector_graded` to the Fock level. Genuine axiom retirement.
+3. **Build the pre-attempt axiom gate (hb 349/351).** A check that flags every
 - …(truncated — see latest journal)

@@ -4871,61 +4871,55 @@ theorem ccr_vacuum (f g : h) :
       simp [vacuum]]
     exact smul_zero _
 
-/-- **Mathlib debt axiom (session 239):** Canonical Commutation Relations on
-    the bosonic Fock space `F_+(h)`.
+/-- **Canonical Commutation Relations (CCR), on the finite-particle domain**
+    (session 651 — corrected from the FALSE session-239 `ccr_axiom`; see NOTE).
 
-    **Mathematical content.** For any `f, g ∈ h` and `Ψ ∈ F_+(h)`,
-    `[a(f), a†(g)] Ψ = ⟨f, g⟩ · Ψ`. This is the defining algebraic identity
-    of second quantization for bosons. On the n-particle sector, it reduces
-    to the identity
+    For `f, g ∈ h` and a finite-particle state `Ψ ∈ F₊(h)` (`Ψₙ = 0` for all
+    large `n`), the bosonic creation/annihilation operators satisfy the
+    canonical commutation relation
+    `[a(f), a†(g)] Ψ = a(f)a†(g)Ψ − a†(g)a(f)Ψ = ⟨f, g⟩ · Ψ`,
+    the defining algebraic identity of second quantization for bosons. On the
+    finite-particle domain every intermediate image is square-summable, so each
+    `dite` takes its good branch and the sector-level identity
     `annihilationComponent f n (creationComponent g n Ψₙ)`
-      `− creationComponent g (n−1) (annihilationComponent f (n−1) Ψₙ)`
-      `= ⟨f, g⟩ · Ψₙ`
-    which follows from the symmetric-power splitting of
-    `(n+1) · ⟨f, g⟩ · P_s(ψ⊗(n+1))`.
+      `− creationComponent g (n−1) (annihilationComponent f (n−1) Ψₙ) = ⟨f,g⟩·Ψₙ`
+    assembles to the Fock-level statement. The finite-particle states are the
+    dense natural domain on which the unbounded `a(f)`, `a†(g)` are defined.
 
-    **Mathlib gap.** PhysProof's
-    `BosonNParticleSpaceAlg.instInnerProductSpace` is a sorry'd instance
-    (waiting on Mathlib's `SymmetricPower` inner product, tracked in
-    `Axioms/MathLibDebt.lean`). With that instance in place, the
-    sector-level CCR reduces to a ~60-line combinatorial calculation on
-    symmetrized tensors; without it, the calculation cannot be carried
-    out because it requires the inner product structure.
+    **NOTE (session 651): the session-239 `ccr_axiom` was FALSE and has been
+    removed.** It asserted this identity for ALL `Ψ` with no domain hypothesis.
+    But `a(f)` and `a†(g)` are unbounded — the per-sector norm grows like
+    `√(n+1)·‖f‖` (`creationComponent_norm_sq_decomp`: the `+‖a(f)ψ‖²` term),
+    so the total `dite … else 0` sends a domain-escaping `Ψ` to `0`. Concretely
+    on `h = ℂ`: with `Ψₙ = v̂ₙ/(n+1)` (so `Ψ ∈ lp²`, `∑ 1/(n+1)² < ∞`), BOTH
+    `a†(g)Ψ` and `a(f)Ψ` escape `lp²` (`∑ n/(n+1)² = ∞`) and are sent to `0`,
+    hence `a(f)a†(g)Ψ − a†(g)a(f)Ψ = a(f)0 − a†(g)0 = 0`, while `⟨f,g⟩·Ψ ≠ 0`
+    for `f = g ≠ 0`. The unrestricted identity is refutable; only the
+    finite-particle form below is true. The fermionic CAR (`car`) does NOT have
+    this problem: fermionic creation/annihilation are bounded by `‖f‖` uniformly
+    (Pauli exclusion; `fermionicCreationComponent_bounded`), so their `dite` bad
+    branch is unreachable and `car_axiom` stays sound. The
+    commutator-vs-anticommutator sign is the root cause of the asymmetry
+    (boson `+‖a(f)ψ‖²` unbounded vs fermion `−` cross-term capped at `‖f‖`).
 
-    **Why axiom and not `def ... := sorry`.** The statement is a pure
-    theorem about bosonic creation/annihilation — no body to carry. The
-    axiom form preserves the `[mathlib-blocker]` status without
-    contaminating any downstream definition's kernel expansion.
+    **Build-queue referent (the open `sorry`).** The full proof needs the
+    general sector-level CCR operator identity (only the vacuum case
+    `ccr_vacuum` is currently proved) + the completion lift (cf.
+    `creationH_adjoint`, session 650) + the finite-support branch resolution
+    and assembly. Estimate ~200–300 LOC in this file; no Mathlib blocker
+    (charter Layer 1).
 
-    **References.**
-    * Reed & Simon, Vol. I, Section VIII.5 (Bosonic Fock space and CCR).
-    * Bratteli & Robinson, *Operator Algebras and Quantum Statistical
-      Mechanics*, Vol. 2, Proposition 5.2.3.
-    * Haag, *Local Quantum Physics*, Section II.1. -/
-private axiom ccr_axiom (h : Type u) [NormedAddCommGroup h]
-    [InnerProductSpace ℂ h] [CompleteSpace h]
-    (f g : h) (Ψ : BoseFockSpace h) :
+    **References.** Reed & Simon Vol. I §VIII.5; Bratteli–Robinson Vol. 2
+    Prop. 5.2.3; Haag, *Local Quantum Physics* §II.1. -/
+theorem ccr (f g : h) (Ψ : BoseFockSpace h)
+    (hΨ : ∃ N, ∀ n, N ≤ n → Ψ.1 n = 0) :
     annihilation h f (creation h g Ψ) -
     creation h g (annihilation h f Ψ) =
-    (inner (𝕜 := ℂ) f g : ℂ) • Ψ
-
-/-- **Canonical Commutation Relations (CCR):**
-    [a(f), a†(g)] = ⟨f, g⟩ · I   for f, g ∈ h.
-
-    This is the fundamental algebraic relation of bosonic quantum field theory.
-    It encodes the Heisenberg uncertainty principle and Bose-Einstein statistics.
-
-    Discharged in session 239 via `ccr_axiom` (Mathlib debt — the full
-    sector-level proof requires `BosonNParticleSpaceAlg.instInnerProductSpace`,
-    which is itself a Mathlib-blocked sorry). See `ccr_axiom` docstring for
-    citations and mathematical content.
-
-    Reference: Reed & Simon Vol. I, Section VIII.5. -/
-theorem ccr (f g : h) (Ψ : BoseFockSpace h) :
-    annihilation h f (creation h g Ψ) -
-    creation h g (annihilation h f Ψ) =
-    (inner (𝕜 := ℂ) f g : ℂ) • Ψ :=
-  ccr_axiom h f g Ψ
+    (inner (𝕜 := ℂ) f g : ℂ) • Ψ := by
+  sorry
+  -- NOTE (s651): honest domain-restricted CCR replacing the FALSE s239
+  -- `ccr_axiom`. True on finite-particle states; open pending the general
+  -- sector-CCR identity + completion lift + branch assembly (referent above).
 
 end BoseFockSpace
 
@@ -5133,12 +5127,16 @@ noncomputable def fermionicAnnihilationComponent (f : h) (n : ℕ) :
 Fermionic analogue of the Boson `creationComponent_bounded` /
 `annihilationComponent_bounded` in `FockSpaceContinuityHarness.lean`.
 The Fermion side has historically tracked its non-trivial structural
-content via Mathlib-debt axioms (see `ccr_axiom`, `car_axiom` in
-BoseFockSpace and FermiFockSpace below). The Boson `creation_adjoint`
-no longer uses such an axiom: its session-239 `creation_adjoint_axiom`
-was found FALSE in session 650 (universal adjointness fails for the
-extension-by-zero of the unbounded operators) and was replaced by the
-proved, domain-restricted `creation_adjoint`.
+content via Mathlib-debt axioms (`car_axiom` in FermiFockSpace below,
+which remains SOUND — see its docstring). The Boson side lost two such
+axioms in sessions 650-651: `creation_adjoint_axiom` (s650) and `ccr_axiom`
+(s651) were both found FALSE — they asserted universal identities over the
+extension-by-zero of the *unbounded* bosonic operators, refutable by a
+domain-escaping state. `creation_adjoint` was replaced by a proved,
+domain-restricted theorem; `ccr` by an honest finite-particle-domain
+`sorry`. The fermionic `car_axiom` does NOT fall to the same probe:
+fermionic creation/annihilation are bounded by `‖f‖` uniformly (Pauli
+exclusion), so their `dite` bad branch is unreachable.
 Boundedness of the fermionic component maps follows the same pattern:
 the result is well-known (Reed-Simon Vol. II Ch. X.7, "fermionic
 creation and annihilation are bounded operators with norm ‖f‖") but
@@ -6458,12 +6456,23 @@ theorem car_vacuum (f g : h) :
     branch of `creation`/`annihilation`'s `Memℓp` dite is taken, which in
     turn needs norm bounds on `fermionicCreationComponent`.
 
-    **Mathlib gap.** PhysProof's
-    `FermionNParticleSpaceAlg.instNormedAddCommGroup` is a sorry'd instance
-    (blocks on Mathlib's `ExteriorPower` inner-product / norm
-    infrastructure). With that in place, the two-step proof (sector-level
-    contractLeft identity + dite branch determination) completes in ~120
-    lines; without it, the dite branching cannot be resolved.
+    **SOUND, unlike the bosonic CCR (session 651 sweep).** The boson
+    `ccr_axiom` was found FALSE this sweep (the unbounded bosonic operators
+    escape `lp²`, so their `dite … else 0` breaks the universal identity).
+    This fermionic CAR is NOT vulnerable: `fermionicCreationComponent_bounded`
+    and `fermionicAnnihilationComponent_bounded` (proven theorems, retired
+    from axioms in s333) give the sharp UNIFORM bound `‖f‖` at every sector —
+    "no factorial loss", because the anti-commutator's cross term is
+    *subtracted* (`fermion_car_sector_succ`), where the boson commutator's is
+    added. A uniform bound means the image of any `Ψ ∈ lp²` stays in `lp²`,
+    so the `dite` always takes its good branch and the `else 0` escape that
+    falsifies CCR cannot occur. The statement is therefore TRUE; `car_axiom`
+    is a sound (not false) Mathlib-debt axiom, kept pending discharge.
+
+    **Discharge path.** With the uniform bounds now proven, the remaining work
+    is the Fock-level dite-branch lift (the sector contractLeft identity +
+    branch determination), the same shape as the s650 `creationH_adjoint`
+    completion lift. Estimate ~120 lines; charter Layer 1, no Mathlib blocker.
 
     **References.** Reed & Simon Vol. II, Ch. X.7 (Fermionic Fock space);
     Bratteli & Robinson Vol. 2, §5.2.3 (CAR as a C*-algebra identity);
@@ -6732,7 +6741,9 @@ assert_no_sorry FermiFockSpace.car_sector_level
 -- assert_no_sorry BoseFockSpace.vacuum_norm
 assert_no_sorry bosonSym_re_inner_nonneg
 assert_no_sorry BoseFockSpace.annihilationComponent_adjoint
-assert_no_sorry BoseFockSpace.ccr
+-- BoseFockSpace.ccr is now an honest open sorry (s651): the s239 `ccr_axiom`
+-- it discharged was FALSE; `ccr` was restated on the finite-particle domain and
+-- is open pending the general sector-CCR identity. (No assert_no_sorry guard.)
 assert_no_sorry BoseFockSpace.creation_adjoint
 assert_no_sorry FermiFockSpace.car
 end PhysProof
