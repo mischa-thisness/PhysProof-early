@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-13T14:21:48Z",
+  "generated_at": "2026-06-14T02:48:05Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -8,11 +8,11 @@
     "counterexample_attempts": 1
   },
   "counts": {
-    "total_open": 20,
-    "total_attackable": 12,
+    "total_open": 21,
+    "total_attackable": 13,
     "total_fatigued_blocker": 0,
     "total_permanent": 8,
-    "red": 12,
+    "red": 13,
     "yellow": 0,
     "green": 0,
     "zero_attempts": 2,
@@ -183,6 +183,35 @@
         "strategy families 0/3",
         "probes 0/3",
         "mathlib searches 0/1"
+      ]
+    },
+    {
+      "name": "theorem ccr",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 4914,
+      "status": "open",
+      "difficulty": "mathlib-blocker",
+      "tags": [],
+      "class": "attackable",
+      "verdict": "RED",
+      "raw_verdict": "RED",
+      "attempts": 1,
+      "distinct_families": 0,
+      "probes": 0,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 0,
+      "postmortem_written": false,
+      "ladder_max_step": 0,
+      "family_counts": {
+        "legacy": 1
+      },
+      "sessions_touched": [],
+      "unmet": [
+        "attempts 1/5",
+        "strategy families 0/3",
+        "probes 0/3",
+        "mathlib searches 0/1",
+        "counterexample attempts 0/1"
       ]
     },
     {

@@ -546,6 +546,10 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
    one exists. (Refines the s579 blanket-hide so legible twins survive on mobile.) */
 @media (max-width: 1023px) {
   .hb-card-svg .pp-svg-solo { display: none; }
+  /* Journal session-art is authored at 900-wide too; its solo (no portrait twin)
+     form is ~3px text on a tablet. Hide it like heartbeat solo art — the session
+     journal markdown beneath it carries the real content. (mobile-audit [22]) */
+  .journal-svg .pp-svg-solo { display: none; }
   .pp-svg-has-mobile .pp-svg-desktop { display: none; }
   .pp-svg-has-mobile .pp-svg-mobile { display: block; }
 }
@@ -1076,6 +1080,11 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   /* Hide the Proof Stories pill on phone — the hamburger "Essays" menu already
      lists every milestone, so showing it twice is redundant. */
   .proof-stories-wrap { display: none; }
+  /* Hide ALL journal session-art on phone (even portrait twins): at ~390px the
+     900-wide art is ~3px text — noise above the readable journal markdown. The
+     ≤1023 rule hides only solo art; this covers the byte-identical twins too.
+     (mobile-audit [22]) */
+  .journal-svg { display: none; }
   /* Keep the wordmark + alffa glyph on one centered line and give the alffa SVG real
      left separation, so its internal left whitespace can't slide back over the end of
      "PhysProof". (audit s584 VIS-01) */

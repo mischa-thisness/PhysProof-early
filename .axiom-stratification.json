@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-13T14:21:48.687119+00:00",
+  "generated": "2026-06-14T02:48:05.526280+00:00",
   "axioms": [
     {
       "name": "IsDefEq",
@@ -1028,15 +1028,7 @@
     {
       "name": "car_axiom",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 6471,
-      "level": 4,
-      "level_name": "Physics Extended",
-      "reason": "Unclassified axiom (default level 4)"
-    },
-    {
-      "name": "ccr_axiom",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 4905,
+      "line": 6480,
       "level": 4,
       "level_name": "Physics Extended",
       "reason": "Unclassified axiom (default level 4)"
@@ -1495,7 +1487,6 @@
         "fermionDualMapExt_ιMulti",
         "fermionDualMapExt_add",
         "fermionDualMapExt_smul",
-        "ccr_axiom",
         "car_axiom",
         "freeScalarField_separable_axiom",
         "freeScalarField_poincareRep_axiom",
@@ -1552,6 +1543,57 @@
         "KillingFormNegativeDefinite.placeholder",
         "compact_simple_classification",
         "su_n_simply_connected_axiom"
+      ]
+    },
+    {
+      "node_id": "fock",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "bosonGramPerm_cons_laplace",
+        "fermionDualMapExt",
+        "fermionDualMapExt_ιMulti",
+        "fermionDualMapExt_add",
+        "fermionDualMapExt_smul",
+        "car_axiom",
+        "[open sorry in fock]"
+      ]
+    },
+    {
+      "node_id": "free_field",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "freeScalarField_separable_axiom",
+        "freeScalarField_poincareRep_axiom",
+        "freeScalarField_poincareRep_mul_axiom",
+        "freeScalarField_poincareRep_one_axiom",
+        "freeScalarField_poincareRep_unitary_axiom",
+        "freeScalarField_vacuum_invariant_axiom",
+        "freeScalarField_vacuum_unique_axiom",
+        "freeScalarField_energyMomentumOp_axiom",
+        "freeScalarField_momentum_selfAdjoint_axiom",
+        "freeScalarField_spectralMeasureH_axiom",
+        "freeScalarField_jointSpectralMeasure_axiom",
+        "freeScalarField_spectralCondition_axiom",
+        "freeScalarField_fieldMap_map_add_axiom",
+        "freeScalarField_fieldMap_map_smul_axiom",
+        "freeScalarField_covariance_axiom",
+        "freeScalarField_locality_axiom",
+        "bosonGramPerm_cons_laplace",
+        "fermionDualMapExt",
+        "fermionDualMapExt_ιMulti",
+        "fermionDualMapExt_add",
+        "fermionDualMapExt_smul",
+        "car_axiom",
+        "[open sorry in fock]",
+        "adjointFieldMap_exists_axiom",
+        "stones_theorem_bijection_nontrivial_axiom",
+        "constructSpectralPVM_domain_scalarMeasure_axiom",
+        "proj_inner_diag_of_measurable_agreement",
+        "scalarMeasure_agree_Ico_of_represents",
+        "spectral_theorem_axiom",
+        "tendsto_product_tfc_axiom"
       ]
     },
     {
@@ -1767,7 +1809,6 @@
         "fermionDualMapExt_ιMulti",
         "fermionDualMapExt_add",
         "fermionDualMapExt_smul",
-        "ccr_axiom",
         "car_axiom",
         "freeScalarField_separable_axiom",
         "freeScalarField_poincareRep_axiom",
@@ -1831,7 +1872,6 @@
         "fermionDualMapExt_ιMulti",
         "fermionDualMapExt_add",
         "fermionDualMapExt_smul",
-        "ccr_axiom",
         "car_axiom",
         "freeScalarField_separable_axiom",
         "freeScalarField_poincareRep_axiom",
@@ -1895,7 +1935,6 @@
         "fermionDualMapExt_ιMulti",
         "fermionDualMapExt_add",
         "fermionDualMapExt_smul",
-        "ccr_axiom",
         "car_axiom",
         "freeScalarField_separable_axiom",
         "freeScalarField_poincareRep_axiom",
@@ -1957,7 +1996,6 @@
         "fermionDualMapExt_ιMulti",
         "fermionDualMapExt_add",
         "fermionDualMapExt_smul",
-        "ccr_axiom",
         "car_axiom",
         "freeScalarField_separable_axiom",
         "freeScalarField_poincareRep_axiom",
@@ -2041,7 +2079,6 @@
         "fermionDualMapExt_ιMulti",
         "fermionDualMapExt_add",
         "fermionDualMapExt_smul",
-        "ccr_axiom",
         "car_axiom",
         "freeScalarField_separable_axiom",
         "freeScalarField_poincareRep_axiom",
@@ -2154,7 +2191,6 @@
         "fermionDualMapExt_ιMulti",
         "fermionDualMapExt_add",
         "fermionDualMapExt_smul",
-        "ccr_axiom",
         "car_axiom",
         "freeScalarField_separable_axiom",
         "freeScalarField_poincareRep_axiom",
@@ -2240,7 +2276,6 @@
         "fermionDualMapExt_ιMulti",
         "fermionDualMapExt_add",
         "fermionDualMapExt_smul",
-        "ccr_axiom",
         "car_axiom",
         "freeScalarField_separable_axiom",
         "freeScalarField_poincareRep_axiom",
@@ -2751,57 +2786,6 @@
         "bisectLimit_is_eigenvalue_axiom",
         "bisectNth_converges_to_ith_axiom",
         "mathlib_debt_spectralMeasure_vanishes_off_spectrum"
-      ]
-    },
-    {
-      "node_id": "fock",
-      "trust_level": 4,
-      "trust_name": "Physics Extended",
-      "axioms_in_closure": [
-        "bosonGramPerm_cons_laplace",
-        "fermionDualMapExt",
-        "fermionDualMapExt_ιMulti",
-        "fermionDualMapExt_add",
-        "fermionDualMapExt_smul",
-        "ccr_axiom",
-        "car_axiom"
-      ]
-    },
-    {
-      "node_id": "free_field",
-      "trust_level": 4,
-      "trust_name": "Physics Extended",
-      "axioms_in_closure": [
-        "freeScalarField_separable_axiom",
-        "freeScalarField_poincareRep_axiom",
-        "freeScalarField_poincareRep_mul_axiom",
-        "freeScalarField_poincareRep_one_axiom",
-        "freeScalarField_poincareRep_unitary_axiom",
-        "freeScalarField_vacuum_invariant_axiom",
-        "freeScalarField_vacuum_unique_axiom",
-        "freeScalarField_energyMomentumOp_axiom",
-        "freeScalarField_momentum_selfAdjoint_axiom",
-        "freeScalarField_spectralMeasureH_axiom",
-        "freeScalarField_jointSpectralMeasure_axiom",
-        "freeScalarField_spectralCondition_axiom",
-        "freeScalarField_fieldMap_map_add_axiom",
-        "freeScalarField_fieldMap_map_smul_axiom",
-        "freeScalarField_covariance_axiom",
-        "freeScalarField_locality_axiom",
-        "bosonGramPerm_cons_laplace",
-        "fermionDualMapExt",
-        "fermionDualMapExt_ιMulti",
-        "fermionDualMapExt_add",
-        "fermionDualMapExt_smul",
-        "ccr_axiom",
-        "car_axiom",
-        "adjointFieldMap_exists_axiom",
-        "stones_theorem_bijection_nontrivial_axiom",
-        "constructSpectralPVM_domain_scalarMeasure_axiom",
-        "proj_inner_diag_of_measurable_agreement",
-        "scalarMeasure_agree_Ico_of_represents",
-        "spectral_theorem_axiom",
-        "tendsto_product_tfc_axiom"
       ]
     },
     {
@@ -4372,14 +4356,14 @@
     }
   ],
   "stats": {
-    "total_axioms": 168,
+    "total_axioms": 167,
     "by_level": {
       "2": 33,
       "3": 28,
-      "4": 106,
+      "4": 105,
       "5": 1
     },
-    "avg_trust_level": 2.46,
+    "avg_trust_level": 2.47,
     "nodes_total": 283,
     "nodes_at_level_0_1": 161,
     "nodes_at_level_3_plus": 109
