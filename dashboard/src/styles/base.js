@@ -2,6 +2,10 @@
 // These rules were lost during the ES module refactor (commit fac1cd9)
 export const BASE_CSS = `
 * { margin: 0; padding: 0; box-sizing: border-box; }
+/* Touch devices have no physical keyboard, so "Press /" and the arrow/Enter/Esc
+   hint rows are noise — hide them on coarse pointers. The command palette grows a
+   visible × close button (cmdk-close) for the same reason. (mobile-audit [25]) */
+@media (pointer: coarse) { .kbd-hint-line { display: none !important; } }
 html { height: 100%; overflow: hidden; overscroll-behavior: none; }
 body {
   background: var(--bg); color: var(--text);
@@ -884,8 +888,12 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 
 /* === TABLET TIER (600-1023px) — also applies to phone === */
 @media (max-width: 1023px) {
-  /* Grid layouts: single column */
-  .main-3col { grid-template-columns: 1fr; height: 100%; overflow-y: auto; }
+  /* Grid layouts: single column. height:auto (NOT 100%) because at <=1023 BOTH
+     children — .graph-wrap and .right-sidebar — are display:none (the canonical
+     surface is the list view + drawer). With height:100% the empty .main-3col
+     still filled the viewport and shoved the sibling .graph-list-view ~965px
+     down, leaving the first screenful blank at 768. (mobile-audit [11]) */
+  .main-3col { grid-template-columns: 1fr; height: auto; overflow: visible; }
   /* Live view (Journals + Heartbeats + Feed) for the 600-1023 tablet tier.
      The old single-column grid stacked left-col/right-col into auto rows, and
      the panels are flex-basis:0 children — with no row height to grow into they
@@ -903,8 +911,12 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   #stickbug-canvas, .stickbug-speech { display: none !important; }
   .sysmetrics-widget { display: none; }
 
-  /* Sidebar: stack below graph */
-  .right-sidebar { position: static; }
+  /* Sidebar: hidden through the whole tablet tier — the detail DRAWER is the
+     inspect surface at <=1023 (same as phone), and the graph-wrap it accompanied
+     is display:none here. Leaving it visible put the empty "Click a node" panel +
+     mascot (~710px) ABOVE the list view, so the first ~950px at 768 was blank and
+     the node list started off-screen. (was position:static; mobile-audit [11]) */
+  .right-sidebar { display: none !important; }
 
   /* Constrain popups */
   .logo-tooltip, .strachey-tooltip { width: 380px !important; }
@@ -1068,6 +1080,10 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   /* Modals */
   .modal-content { width: 95% !important; padding: 14px !important; max-height: 90vh !important; }
   .modal-content.modal-content-report { padding: 0 !important; max-height: 95vh !important; }
+  /* The report-modal close X was absolute inside the scroll container, so it
+     scrolled out of reach. Pin it to the viewport corner (the modal nearly
+     fills a phone screen) so it is always tappable. (mobile-audit [24]) */
+  .modal-content.modal-content-report .modal-close.mreport-close { position: fixed !important; top: calc(2.5vh + 8px); right: calc(2.5vw + 8px); z-index: 10; }
   .mreport { padding: 14px 14px 18px !important; gap: 12px !important; }
   .mreport-value { font-size: 36px !important; }
   .mreport-value .mreport-unit { font-size: 16px !important; }
@@ -1126,6 +1142,11 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
     padding: 8px 0;
     min-width: 180px;
     box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    /* Cap height + scroll so the full essays/docs list is reachable on short
+       phones instead of overflowing below the fold. (mobile-audit [24]) */
+    max-height: calc(100dvh - 72px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
   .mobile-menu-panel.open { display: block; }
   .mobile-menu-panel a {

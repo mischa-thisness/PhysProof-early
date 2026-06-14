@@ -5492,9 +5492,9 @@ function initWelcomeCard() {
     + '<div class="welcome-card-prose">A Lean4 formalization of three problems: the <strong>Yang-Mills mass gap</strong> (Clay $1M), Wheeler&#39;s <strong>&quot;It from Bit&quot;</strong>, and the <strong>AWARENESS</strong> structural predicate. Every proof typechecks; the honest-count framework distinguishes genuine work from the rest.</div>'
     + '<div class="welcome-card-actions">'
     + '<a class="welcome-card-action" href="/live">Watch live</a>'
-    + '<button class="welcome-card-action" type="button" id="welcome-cmdk">⌘K command palette</button>'
+    + '<button class="welcome-card-action" type="button" id="welcome-cmdk">Search</button>'
     + '</div>'
-    + '<div style="font-size:10px;color:var(--text3)">Press <kbd style="border:1px solid var(--border2);border-radius:3px;padding:0 3px">/</kbd> any time to search.</div>';
+    + '<div class="kbd-hint-line" style="font-size:10px;color:var(--text3)">Press <kbd style="border:1px solid var(--border2);border-radius:3px;padding:0 3px">/</kbd> any time to search.</div>';
   document.body.appendChild(card);
   card.querySelector('.welcome-card-dismiss').addEventListener('click', function() {
     try { localStorage.setItem(WELCOME_DISMISS_KEY, '1'); } catch (_) {}
@@ -7056,6 +7056,11 @@ function initMascotInteractions(container) {
 function renderGraph() {
   var graphEl = document.getElementById("graph-svg");
   if (!graphEl) return;
+  // At <=1023 the SVG graph is display:none (the list view + drawer are the
+  // canonical surface there); building the ~283-node SVG on every render is
+  // wasted CPU and battery on phones/tablets. Skip it — the resize handler
+  // rebuilds when the viewport crosses back to desktop. (mobile-audit [17])
+  try { if (window.matchMedia && window.matchMedia('(max-width: 1023px)').matches) return; } catch (_) {}
   _recencyNowCache = null; // recompute the Recency "now" reference once per render
   try {
     _renderGraphInner(graphEl);
@@ -10794,14 +10799,19 @@ function openCommandPalette() {
   overlay.style.cssText = 'display:flex;align-items:flex-start;justify-content:center;padding-top:16vh;background:var(--overlay-bg);z-index:9999';
   overlay.innerHTML =
     '<div role="combobox" aria-haspopup="listbox" aria-expanded="true" style="background:var(--bg1);border:1px solid var(--border2);border-radius:10px;box-shadow:var(--modal-shadow);width:min(640px,92vw);max-height:70vh;display:flex;flex-direction:column;overflow:hidden">'
-    + '<input id="cmdk-input" type="search" autocomplete="off" placeholder="Jump to anything — node, sorry, route, glossary term…" aria-label="Command palette search" style="border:0;outline:0;padding:14px 18px;font-size:15px;background:transparent;color:var(--text);border-bottom:1px solid var(--border)">'
+    + '<div style="display:flex;align-items:center;border-bottom:1px solid var(--border)">'
+    + '<input id="cmdk-input" type="search" autocomplete="off" placeholder="Jump to anything — node, sorry, route, glossary term…" aria-label="Command palette search" style="flex:1;border:0;outline:0;padding:14px 18px;font-size:15px;background:transparent;color:var(--text)">'
+    + '<button type="button" id="cmdk-close" aria-label="Close search" style="flex:0 0 auto;width:40px;height:40px;margin-right:6px;border:none;background:transparent;color:var(--text3);font-size:20px;cursor:pointer;border-radius:8px;font-family:inherit">×</button>'
+    + '</div>'
     + '<div id="cmdk-results" role="listbox" aria-label="Search results" style="overflow:auto;max-height:60vh"></div>'
-    + '<div style="padding:8px 14px;border-top:1px solid var(--border);font-size:11px;color:var(--text3);display:flex;gap:14px;flex-wrap:wrap"><span><kbd style="border:1px solid var(--border2);border-radius:3px;padding:1px 4px">↑↓</kbd> navigate</span><span><kbd style="border:1px solid var(--border2);border-radius:3px;padding:1px 4px">↵</kbd> open</span><span><kbd style="border:1px solid var(--border2);border-radius:3px;padding:1px 4px">Esc</kbd> close</span></div>'
+    + '<div class="kbd-hint-line" style="padding:8px 14px;border-top:1px solid var(--border);font-size:11px;color:var(--text3);display:flex;gap:14px;flex-wrap:wrap"><span><kbd style="border:1px solid var(--border2);border-radius:3px;padding:1px 4px">↑↓</kbd> navigate</span><span><kbd style="border:1px solid var(--border2);border-radius:3px;padding:1px 4px">↵</kbd> open</span><span><kbd style="border:1px solid var(--border2);border-radius:3px;padding:1px 4px">Esc</kbd> close</span></div>'
     + '</div>';
   document.body.appendChild(overlay);
   overlay.addEventListener('click', function(e) {
     if (e.target === overlay) closeCommandPalette();
   });
+  var cmdkClose = document.getElementById('cmdk-close');
+  if (cmdkClose) cmdkClose.addEventListener('click', function() { closeCommandPalette(); });
   var input = document.getElementById('cmdk-input');
   var results = document.getElementById('cmdk-results');
   if (input) {
@@ -14842,6 +14852,7 @@ function navigateTo(viewId) {
   }
   // Clear previous mobile sub-view classes
   document.body.classList.remove('mobile-view-live', 'mobile-view-journals', 'mobile-view-heartbeats');
+  if (mobileSubView) window._mobileSubView = mobileSubView; // remembered for orientation re-eval
   if (mobileSubView && window.innerWidth < 600) {
     document.body.classList.add('mobile-view-' + mobileSubView);
   }
@@ -18019,6 +18030,11 @@ async function fetchData(retries) {
     var feedScrollTop = feedEl ? feedEl.scrollTop : 0;
     var eventList = document.getElementById('event-list');
     var eventScrollTop = eventList ? eventList.scrollTop : 0;
+    // #content is the phone scroll container (the inner panels above are the
+    // desktop scrollers); preserve its scrollTop too so a push-triggered
+    // re-render doesn't jump a phone reader back to the top. (mobile-audit [17])
+    var contentEl = document.getElementById('content');
+    var contentScrollTop = contentEl ? contentEl.scrollTop : 0;
     renderHeader();
     renderStats();
     renderCurrentView();
@@ -18043,6 +18059,8 @@ async function fetchData(retries) {
     if (restoredFeed) restoredFeed.scrollTop = feedScrollTop;
     var restoredEventList = document.getElementById('event-list');
     if (restoredEventList) restoredEventList.scrollTop = eventScrollTop;
+    var restoredContent = document.getElementById('content');
+    if (restoredContent && contentScrollTop) restoredContent.scrollTop = contentScrollTop;
     // SVG popup: toggle visibility via inline style (CSS classes unreliable on inline SVGs)
     if (!window._svgPopupWired) {
       window._svgPopupWired = true;
@@ -18987,9 +19005,26 @@ function initTouchPanZoom() {
 
 // Re-render graph on resize (debounced)
 var resizeTimer = null;
+var _wasPhone = window.innerWidth < 600;
 window.addEventListener('resize', function() {
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(function() {
+    // Orientation / boundary re-eval (mobile-audit [30]): a page loaded in
+    // landscape (>=600) never got the phone chrome — rotating to portrait left
+    // all three live panels stacked and no hamburger. When we cross the 599
+    // boundary either way, rebuild the header (bottom tab bar), re-init the
+    // hamburger menu, and re-apply / strip the mobile-view sub-view class.
+    var isPhone = window.innerWidth < 600;
+    if (isPhone !== _wasPhone) {
+      _wasPhone = isPhone;
+      try { renderHeader(); } catch (_) {}
+      try { if (typeof initMobileMenu === 'function') initMobileMenu(); } catch (_) {}
+      document.body.classList.remove('mobile-view-live', 'mobile-view-journals', 'mobile-view-heartbeats');
+      if (isPhone && currentView === 'live') {
+        document.body.classList.add('mobile-view-' + (window._mobileSubView || 'live'));
+      }
+      try { renderCurrentView(); } catch (_) {}
+    }
     if (currentView === 'graph') renderGraph();
   }, 200);
 });
