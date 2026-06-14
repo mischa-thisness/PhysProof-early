@@ -825,7 +825,7 @@ if [ -n "$JOURNAL_QUALITY_OUT" ]; then
     JQ_SCORE=$(echo "$JOURNAL_QUALITY_OUT" | grep -oE '[0-9]+/100' | head -1 \
                | grep -oE '^[0-9]+' || echo 100)
     if [ "$JQ_SCORE" -lt "$JQ_FLOOR" ] 2>/dev/null; then
-        LATEST_J=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1)
+        LATEST_J=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
         # Live, per-dimension gap report — replaces the old static guess.
         JQ_DIAGNOSIS=$(python3 scripts/journal-quality.py --diagnose "$LATEST_J" 2>/dev/null || echo "")
         echo "  ╭─────────────────────────────────────────────────────────────╮"
