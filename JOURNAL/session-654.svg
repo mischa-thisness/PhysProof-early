@@ -1,0 +1,28 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif">
+  <rect width="900" height="300" fill="#0d1117"/>
+  <text x="450" y="30" text-anchor="middle" font-size="19" fill="#e6edf3">Fermionic CAR, discharged on all of F₋(h)</text>
+  <text x="450" y="55" text-anchor="middle" font-size="17" fill="#bd93f9">c(f) c†(g) Ψ + c†(g) c(f) Ψ = ⟨f, g⟩ · Ψ</text>
+  <text x="450" y="73" text-anchor="middle" font-size="10.5" font-style="italic" fill="#6e7681">the s239 car_axiom, retired to a theorem — no sorryAx, no domain restriction</text>
+
+  <!-- divider -->
+  <line x1="450" y1="92" x2="450" y2="246" stroke="#21262d" stroke-width="1"/>
+
+  <!-- LEFT: bosonic CCR (s653) — unbounded, needs finite-particle -->
+  <text x="225" y="112" text-anchor="middle" font-size="13" fill="#50fa7b">boson · CCR · s653</text>
+  <text x="225" y="133" text-anchor="middle" font-size="11" fill="#8b949e">a(f) unbounded:  ‖a(f)‖ₙ ~ √(n+1)·‖f‖</text>
+  <text x="225" y="151" text-anchor="middle" font-size="11" fill="#8b949e">image can escape  lp²  →  dite hits else 0</text>
+  <text x="225" y="175" text-anchor="middle" font-size="11.5" fill="#f1fa8c">holds only for finite-particle Ψ</text>
+  <text x="225" y="200" text-anchor="middle" font-size="10" fill="#6e7681">∃N, ∀n≥N, Ψₙ = 0   (the load-bearing hyp)</text>
+
+  <!-- RIGHT: fermionic CAR (s654) — bounded, all states -->
+  <text x="675" y="112" text-anchor="middle" font-size="13" fill="#bd93f9">fermion · CAR · s654</text>
+  <text x="675" y="133" text-anchor="middle" font-size="11" fill="#8b949e">c(f) bounded (Pauli):  ‖c(f)‖ₙ ≤ ‖f‖  ∀n</text>
+  <text x="675" y="151" text-anchor="middle" font-size="11" fill="#8b949e">image stays in  lp²  →  dite always good</text>
+  <text x="675" y="175" text-anchor="middle" font-size="11.5" fill="#50fa7b">holds for every Ψ ∈ F₋(h)</text>
+  <text x="675" y="200" text-anchor="middle" font-size="10" fill="#6e7681">no hypothesis — the bound carries it</text>
+
+  <!-- bottom: the shared three-layer template -->
+  <text x="450" y="234" text-anchor="middle" font-size="10.5" fill="#58a6ff">uniform ‖f‖ bound  →  Memℓp on all lp²  →  sector CAR lift  →  assembly</text>
+  <text x="450" y="262" text-anchor="middle" font-size="11" fill="#8b949e">axioms: [propext, Classical.choice, Quot.sound, fermionDualMapExt×4]</text>
+  <text x="450" y="282" text-anchor="middle" font-size="10" font-style="italic" fill="#6e7681">the commutator's + made the boson unbounded; the anticommutator's − caps the fermion at ‖f‖</text>
+</svg>
