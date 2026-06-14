@@ -494,6 +494,22 @@ function openModal(modalId, triggerEl) {
   var modal = document.getElementById(modalId);
   if (!modal) return;
   modal.style.display = 'flex';
+  // A11y (mobile-audit): every static modal already carries role=dialog +
+  // aria-modal, but only the glossary modal had an accessible NAME. Set one at
+  // this single choke point (all 39 modals route through openModal) instead of
+  // editing each site: prefer a visible heading inside the modal for
+  // aria-labelledby; else fall back to a humanized aria-label from the id.
+  try {
+    if (!modal.getAttribute('aria-labelledby') && !modal.getAttribute('aria-label')) {
+      var heading = modal.querySelector('.mreport-title, .lean-title, .modal-body h2, .modal-content h2, h2, h3');
+      if (heading && (heading.textContent || '').trim()) {
+        if (!heading.id) heading.id = modalId + '-a11y-title';
+        modal.setAttribute('aria-labelledby', heading.id);
+      } else {
+        modal.setAttribute('aria-label', modalId.replace(/-modal$/, '').replace(/[-_]+/g, ' ').trim() || 'Dialog');
+      }
+    }
+  } catch (_) {}
   trapFocus(modal, triggerEl || document.activeElement);
 }
 
@@ -2149,7 +2165,10 @@ function toggleJournal(sid) {
   var el = document.getElementById('je-' + sid);
   if (!el) return;
   el.classList.toggle('open');
-  if (el.classList.contains('open')) renderLazyJournalContent(el);
+  var open = el.classList.contains('open');
+  var hdr = el.querySelector('.journal-entry-header');
+  if (hdr) hdr.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (open) renderLazyJournalContent(el);
 }
 
 // ====================================================================
@@ -5293,9 +5312,14 @@ function renderHeader() {
     + '<span class="bottom-tab-icon">' + iconGraph + '</span><span>Graph</span></a>'
     + '<a href="/live" class="bottom-tab-item' + (currentView === 'live' ? ' active' : '') + '" data-nav="live">'
     + '<span class="bottom-tab-icon">' + iconLive + '</span><span>Live</span></a>'
-    + '<a class="bottom-tab-item' + (currentView === 'journals' ? ' active' : '') + '" data-nav="journals">'
+    // href="/live" (not /journals|/heartbeats — those aren't Worker routes and
+    // would 404 on new-tab/direct load): these are sub-views INSIDE the live
+    // view. The href makes the tab keyboard-focusable + Enter-activatable; the
+    // data-nav delegated click (preventDefault) switches the sub-view in-app.
+    // (mobile-audit a11y)
+    + '<a href="/live" class="bottom-tab-item' + (currentView === 'journals' ? ' active' : '') + '" data-nav="journals"' + (currentView === 'journals' ? ' aria-current="page"' : '') + '>'
     + '<span class="bottom-tab-icon">' + iconJournals + '</span><span>Journals</span></a>'
-    + '<a class="bottom-tab-item' + (currentView === 'heartbeats' ? ' active' : '') + '" data-nav="heartbeats">'
+    + '<a href="/live" class="bottom-tab-item' + (currentView === 'heartbeats' ? ' active' : '') + '" data-nav="heartbeats"' + (currentView === 'heartbeats' ? ' aria-current="page"' : '') + '>'
     + '<span class="bottom-tab-icon">' + iconHeart + '</span><span>Heartbeats</span></a>'
     + '<button class="bottom-tab-item" id="tab-more-toggle" aria-label="More navigation" aria-expanded="false">'
     + '<span class="bottom-tab-icon">' + iconMore + '</span><span>More</span></button>';
@@ -5442,6 +5466,7 @@ function renderHeader() {
   initLinkDelegation();
   initMobileMenu();
   initWelcomeCard();
+  _a11yEnhance(document);
 }
 
 // =====================================================// Welcome card — first-visit orientation (cookie-gated)
@@ -5483,6 +5508,27 @@ function initWelcomeCard() {
   });
 }
 
+// A11y (mobile-audit): stamp role="button" + tabindex="0" onto click-only
+// controls (divs/spans with an onclick that aren't natively focusable) so they
+// enter the Tab order and the delegated keydown handler in initLinkDelegation
+// can activate them. Idempotent — safe to call after every render. Keeping this
+// a post-render JS pass (rather than ~30 inline string edits) avoids the
+// nested-quote template-literal minefield in the stat-pill onclicks.
+var _A11Y_BUTTON_SEL = '.pp-stat-clickable, .journal-entry-header, .thread-bar, .bs-seg, .lean-sorry-badge, .lean-line-num, .lean-tag, .ax-row';
+function _a11yEnhance(root) {
+  try {
+    var scope = root || document;
+    var els = scope.querySelectorAll(_A11Y_BUTTON_SEL);
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      var tag = el.tagName;
+      if (tag === 'BUTTON' || tag === 'A' || tag === 'INPUT') continue;
+      if (!el.getAttribute('role')) el.setAttribute('role', 'button');
+      if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+    }
+  } catch (_) {}
+}
+
 // =====================================================// Global event delegation for paper, lean, and nav links
 // Handles clicks in drawer (innerHTML copy loses handlers), data view cards,
 // pipeline cards, and any future dynamically-rendered link containers.
@@ -5493,6 +5539,23 @@ function initLinkDelegation() {
   // went dead at even N (toggle back to start). (mobile-audit P1)
   if (window._linkDelegationBound) return;
   window._linkDelegationBound = true;
+
+  // A11y (mobile-audit): keyboard activation for every synthetic [role="button"].
+  // Many controls are click-only <div>/<span> with an onclick; once _a11yEnhance
+  // stamps role="button" + tabindex="0" on them, this single delegated handler
+  // makes Enter/Space activate them (synthesizing a click) — no per-site keydown.
+  // Native controls (button/a/input/...) are skipped; they already do this.
+  document.addEventListener('keydown', function(e) {
+    if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+    var t = e.target;
+    if (!t || typeof t.closest !== 'function' || t.isContentEditable) return;
+    var btn = t.closest('[role="button"]');
+    if (!btn) return;
+    var tag = btn.tagName;
+    if (tag === 'BUTTON' || tag === 'A' || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    e.preventDefault();
+    btn.click();
+  });
   document.addEventListener('click', function(e) {
     // Glossary links — /glossary or /glossary#anchor — open the modal overlay
     // instead of navigating away. Existing target="_blank" links across the
@@ -6421,6 +6484,9 @@ function renderStats() {
 
   var target = document.getElementById('stats-inline') || document.getElementById('stats-row');
   if (target) target.innerHTML = html;
+  // A11y: the stat pills are click-only divs minted here — stamp them focusable
+  // (role=button/tabindex) so the delegated keydown handler can activate them.
+  if (target && typeof _a11yEnhance === 'function') _a11yEnhance(target);
 
   // Bind stats toggle
   var statsToggle = document.getElementById('stats-toggle-btn');
@@ -13384,7 +13450,29 @@ function hydrateHeartbeatsPanel(d) {
       + (latest.time ? ' · ' + esc(latest.time) : '')) : '';
   }
   if (!entries.length) { scroll.innerHTML = '<div class="hb-loading">No heartbeats yet.</div>'; return; }
-  scroll.innerHTML = entries.map(function(e, i){ return renderHeartbeatCardHTML(e, i === 0); }).join('');
+  // Paginate (mobile-audit perf): rendering all ~350 cards built a 600k-px-tall
+  // panel and parsed ~1.3 MB of markdown on every hydrate. Render the newest
+  // HB_PAGE; the rest are already in memory and reveal on tap. (#hb-scroll itself
+  // scrolls, so "earlier" cards extend the existing scroll.)
+  var HB_PAGE = 24;
+  var head = entries.slice(0, HB_PAGE).map(function(e, i){ return renderHeartbeatCardHTML(e, i === 0); }).join('');
+  if (entries.length > HB_PAGE) {
+    head += '<button type="button" id="hb-load-earlier" class="hb-load-earlier" onclick="_hbLoadEarlier()">'
+      + 'Load earlier (' + (entries.length - HB_PAGE) + ' more)</button>';
+  }
+  scroll.innerHTML = head;
+}
+
+// Reveal the remaining heartbeats from the already-fetched in-memory data.
+function _hbLoadEarlier() {
+  var scroll = document.getElementById('hb-scroll');
+  var btn = document.getElementById('hb-load-earlier');
+  var entries = (heartbeatsData && heartbeatsData.entries) || [];
+  if (!scroll || !entries.length) return;
+  var HB_PAGE = 24;
+  var rest = entries.slice(HB_PAGE).map(function(e){ return renderHeartbeatCardHTML(e, false); }).join('');
+  if (btn) btn.remove();
+  scroll.insertAdjacentHTML('beforeend', rest);
 }
 
 function ensureHeartbeats() {
@@ -13961,7 +14049,7 @@ function renderLiveView() {
         contentHtml = '<div class="journal-content" data-lazy="' + sid + '"><div style="color:var(--text3);font-size:10px;padding:8px">Loading...</div></div>';
       }
       return '<div class="journal-entry' + (isFirst ? ' open' : '') + '" id="je-' + sid + '">'
-        + '<div class="journal-entry-header" title="Expand/collapse session journal" onclick="toggleJournal(&#39;' + sid + '&#39;)">'
+        + '<div class="journal-entry-header" role="button" tabindex="0" aria-expanded="' + (isFirst ? 'true' : 'false') + '" title="Expand/collapse session journal" onclick="toggleJournal(&#39;' + sid + '&#39;)">'
         + '<span class="journal-chevron">&#9654;</span>'
         + '<span class="journal-id">#' + sid + '</span>'
         + '<span class="journal-goal-short">' + esc(s.goal || '') + '</span>'
@@ -14035,9 +14123,9 @@ function renderLiveView() {
     + '</div>'
     + renderInverterWidget()
     + renderSysmetricsWidget()
-    + '<div id="new-events-badge" style="display:none;position:sticky;top:0;z-index:2;text-align:center;padding:4px;cursor:pointer;font-size:9px;font-weight:600;color:var(--green);background:color-mix(in srgb, var(--green) 8%, var(--bg1));border-bottom:1px solid var(--green)" onclick="document.getElementById(&#39;event-list&#39;).scrollTop=0;this.style.display=&#39;none&#39;"></div>'
+    + '<button type="button" id="new-events-badge" role="status" aria-live="polite" aria-atomic="true" style="display:none;position:sticky;top:0;z-index:2;width:100%;border:none;border-bottom:1px solid var(--green);text-align:center;padding:4px;cursor:pointer;font-size:9px;font-weight:600;color:var(--green);background:color-mix(in srgb, var(--green) 8%, var(--bg1));font-family:inherit" onclick="document.getElementById(&#39;event-list&#39;).scrollTop=0;this.style.display=&#39;none&#39;"></button>'
     + ppHardNowCard(sorrys)
-    + '<div id="event-list">'
+    + '<div id="event-list" role="log" aria-label="Live proof activity feed" aria-live="polite" aria-relevant="additions">'
     + (evts.length === 0 ? '<div class="empty">No activity yet. Start a Claude Code session and use <code>emit.sh</code> to push events.</div>' : '')
     + ppRenderEventStream(evts.slice(0, 1000))
     + '</div>'
@@ -17464,7 +17552,9 @@ function showPaperFile(path) {
   if (modal) {
     var bodyEl = modal.querySelector('.modal-body') || modal.querySelector('.lean-file-content');
     if (bodyEl) bodyEl.innerHTML = '<div class="loading">Loading paper...</div>';
-    modal.style.display = 'flex';
+    // Route through openModal (mobile-audit a11y): gets the accessible name +
+    // focus trap + Escape-to-close + focus restore the raw display lacked.
+    openModal('lean-file-modal', document.activeElement);
     fetch('/api/paper?path=' + encodeURIComponent(path))
       .then(function(r) { return r.ok ? r.text() : Promise.reject('Not found'); })
       .then(function(html) {
@@ -17589,6 +17679,9 @@ function renderCurrentView() {
   } else if (currentView === 'axiom-sim') {
     renderAxiomSimulatorView();
   }
+  // A11y: stamp role=button/tabindex onto this view's click-only controls
+  // (journal headers, thread bars, ax-rows, lean spans) after it's in the DOM.
+  try { _a11yEnhance(document.getElementById('content') || document); } catch (_) {}
 }
 
 // Handle browser back/forward
@@ -17680,8 +17773,15 @@ async function fetchData(retries) {
     retries = 2;
   }
   try {
+    // LITE poll (mobile-audit perf): once the heavy state blob is cached, every
+    // subsequent poll requests only the fast-changing data (~250 KB) instead of
+    // re-pulling the ~3.2 MB state+sessions+metrics every tick. A full fetch is
+    // forced on first load and whenever the previous poll saw lastSync / the
+    // sessions signature change (i.e. a push landed). _stateHydrated gates it.
+    var useLite = window._stateHydrated && appData && appData.state;
+    var stateUrl = '/api/state?include=sessions,events,sysmetrics' + (useLite ? '&lite=1' : '');
     var [resp, refResp, narrResp] = await Promise.all([
-      fetch('/api/state?include=sessions,events,sysmetrics'),
+      fetch(stateUrl),
       refData ? Promise.resolve(null) : fetch('/api/references').catch(function() { return null; }),
       narrativeData ? Promise.resolve(null) : fetch('/api/narratives').catch(function() { return null; })
     ]);
@@ -17690,6 +17790,31 @@ async function fetchData(retries) {
     _clearStaleDataNotice();
     if (refResp && refResp.ok) refData = await refResp.json();
     if (narrResp && narrResp.ok) narrativeData = await narrResp.json();
+
+    if (newData.lite) {
+      // Splice the cached heavy blobs back in so the wholesale appData=newData
+      // assignment (and every appData.state.* reader) keeps working. These change only on a
+      // push; a stale-heavy detection below refetches them in full when needed.
+      newData.state = appData.state;
+      newData.sessions = appData.sessions;
+      newData.universeMetrics = appData.universeMetrics;
+      newData.mathlibImports = appData.mathlibImports;
+      newData.leanFileIndex = appData.leanFileIndex;
+      newData.history = appData.history;
+      // A push landed (sync rotated) or a new session arrived → the cached heavy
+      // data is stale. Refetch it in full on the next tick (this lite response is
+      // still applied first so events/gauges stay live). Guard against a refetch
+      // storm: only re-arm if we were running lite.
+      var heavyStale = (appData.lastSync !== newData.lastSync)
+        || (appData.sessionsSig !== newData.sessionsSig);
+      if (heavyStale) {
+        window._stateHydrated = false;
+        setTimeout(function() { try { fetchData(); } catch (_) {} }, 80);
+      }
+    } else {
+      // Full fetch landed — the heavy blobs are fresh; switch polls to lite.
+      window._stateHydrated = true;
+    }
 
     // Lazy-fetch history for burndown chart (once, not on every poll)
     if (!newData.history && !(appData && appData.history)) {

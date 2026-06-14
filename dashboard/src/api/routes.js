@@ -94,6 +94,16 @@ export async function handleApiRequest(request, env, path, url) {
         const wantSessions = include.includes("sessions");
         const wantEvents = include.includes("events");
         const wantSysmetrics = include.includes("sysmetrics");
+        // LITE poll mode (mobile-audit perf): the high-frequency poll loop only
+        // needs the things that change on event/telemetry cadence — the event
+        // stream + gauges. The heavy, sync-cadence blobs (state.sorry_db ~2 MB,
+        // sessions ~440 KB, universe-metrics ~140 KB, mathlib-imports,
+        // lean-file-index, history) change only on a push, so a `lite=1` poll
+        // OMITS them; the client keeps its cached copies and triggers ONE full
+        // refetch when lastSync (or the sessions signature) changes. This cuts
+        // the steady-state per-poll body from ~3.2 MB to ~250 KB during an
+        // active session, where the ETag rotates on every event.
+        const lite = url.searchParams.get("lite") === "1";
         // ETag inputs: last-sync changes on push-dashboard.sh sync; last-activity
         // is bumped by every event POST except pure-telemetry sysmetrics ticks
         // (see the /api/event handler) — context/limits arrive at ~60 s cadence
@@ -102,19 +112,51 @@ export async function handleApiRequest(request, env, path, url) {
         // write handler whose key is served here (universe-metrics, session
         // POST/DELETE) must also bump last-activity, or conditional requests
         // keep 304ing on stale data (audit 2026-06-10). include= params
-        // are folded in so different selections don't collide on cache.
-        // Read ONLY these two keys before the If-None-Match check (audit
-        // 2026-06-10): a 304 must not pay the other ~12 KV gets for a ~3 MB
-        // body it never builds.
+        // (and the lite flag) are folded in so different selections don't
+        // collide on cache. Read ONLY these two keys before the If-None-Match
+        // check (audit 2026-06-10): a 304 must not pay the other ~12 KV gets
+        // for a ~3 MB body it never builds.
         const [lastSync, lastActivity] = await Promise.all([
           env.PHYSPROOF.get("last-sync"),
           env.PHYSPROOF.get("last-activity"),
         ]);
-        const etagBase = String(lastSync || '') + '|' + String(lastActivity || '') + '|' + include;
+        const etagBase = String(lastSync || '') + '|' + String(lastActivity || '') + '|' + include + (lite ? '|lite' : '');
         const etag = '"s' + (etagBase.length) + '-' + Math.abs(hashString(etagBase)).toString(16) + '"';
         const ifNoneMatch = request.headers.get('If-None-Match');
         if (ifNoneMatch && ifNoneMatch === etag) {
           return new Response(null, { status: 304, headers: { ...cachedHeaders, "ETag": etag } });
+        }
+        // Events: trim to the newest 400. The feed renders newest-first and the
+        // client caps the DOM at 500; older events rotate out anyway. (was 1000)
+        const EVENTS_TAIL = 400;
+        if (lite) {
+          // Lite body: only the fast-changing data + a sessions signature so the
+          // client can detect a new session push and trigger a full refetch.
+          const [events, contextUsage, usageLimits, sysmetrics, sessionVitals, inverterState, sessionsMeta] = await Promise.all([
+            wantEvents ? env.PHYSPROOF.get("events", "json") : Promise.resolve(null),
+            env.PHYSPROOF.get("context-usage", "json"),
+            env.PHYSPROOF.get("usage-limits", "json"),
+            wantSysmetrics ? env.PHYSPROOF.get("sysmetrics", "json") : Promise.resolve(null),
+            env.PHYSPROOF.get("session-vitals", "json"),
+            env.PHYSPROOF.get("inverter-state", "json"),
+            env.PHYSPROOF.get("sessions", "json"),
+          ]);
+          const safeEvents = events || [];
+          const sm = sessionsMeta || [];
+          const lastSess = sm.length ? sm[sm.length - 1] : null;
+          return Response.json({
+            lite: true,
+            events: safeEvents.slice(-EVENTS_TAIL),
+            lastSync,
+            lastActivity,
+            contextUsage: contextUsage || null,
+            usageLimits: usageLimits || null,
+            sysmetrics: sysmetrics || null,
+            sessionVitals: sessionVitals || null,
+            inverter: inverterState || null,
+            sessionCount: sm.length,
+            sessionsSig: lastSess ? String(lastSess.pushed_at || lastSess.timestamp || '') + '#' + sm.length : '',
+          }, { headers: { ...cachedHeaders, "ETag": etag } });
         }
         const fetches = [
           env.PHYSPROOF.get("current-state", "json"),
@@ -134,12 +176,14 @@ export async function handleApiRequest(request, env, path, url) {
         const safeSessions = sessions || [];
         const safeHistory = history || [];
         const safeEvents = events || [];
+        const lastSess = safeSessions.length ? safeSessions[safeSessions.length - 1] : null;
         return Response.json({
           state: state || defaultState(),
           sessions: safeSessions.slice(-30),
           sessionCount: safeSessions.length,
+          sessionsSig: lastSess ? String(lastSess.pushed_at || lastSess.timestamp || '') + '#' + safeSessions.length : '',
           history: safeHistory.slice(-100),
-          events: safeEvents.slice(-1000),
+          events: safeEvents.slice(-EVENTS_TAIL),
           lastSync,
           lastActivity,
           contextUsage: contextUsage || null,

@@ -519,6 +519,8 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .hb-scroll::-webkit-scrollbar-track { background: transparent; }
 .hb-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
 .hb-loading { color: var(--text3); font-size: 10px; padding: 8px; }
+.hb-load-earlier { align-self: center; margin: 4px auto 8px; padding: 8px 16px; min-height: 36px; background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; color: var(--text2); font-family: inherit; font-size: 11px; cursor: pointer; }
+.hb-load-earlier:hover, .hb-load-earlier:focus-visible { border-color: var(--amber); color: var(--text); outline: none; }
 .hb-card { background: var(--bg2); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 3px; padding: 9px 11px; }
 .hb-card-latest { border-left-color: var(--cyan); }
 .hb-card-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 3px; }
